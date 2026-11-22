@@ -51,6 +51,7 @@ Sieh dir den Abschnitt [So fügst du dein Projekt zum Showcase hinzu](#so-fgst-d
 <a class="mpress-showcase-card" href="/community/showcase/condui/"><img src="/assets/showcase-images/condui.png" alt="Screenshot von Condui" loading="lazy"><span>Condui</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="Bildschirmaufnahme von MQ Studio" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Screenshot von Larvyn" loading="lazy"><span>Larvyn</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/lyyyra/"><img src="/assets/showcase-images/lyyyra.webp" alt="Screenshot von Lyyyra" loading="lazy"><span>Lyyyra</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="Screenshot von WScreenSavers" loading="lazy"><span>WScreenSavers</span></a>
 </div>
 
