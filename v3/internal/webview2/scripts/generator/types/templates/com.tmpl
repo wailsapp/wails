@@ -4,6 +4,7 @@ package {{.PackageName}}
 
 import (
 	"io"
+	"math"
 	"runtime"
 	"syscall"
 	"unsafe"
@@ -415,8 +416,9 @@ func (i *IStream) Release() uint32 {
 }
 
 func (i *IStream) Read(p []byte) (int, error) {
-	bufLen := len(p)
-	if bufLen == 0 {
+	// cb is a ULONG: read at most 4 GiB - 1 bytes per call.
+	cb := uint32(min(uint64(len(p)), math.MaxUint32))
+	if cb == 0 {
 		return 0, nil
 	}
 
@@ -425,7 +427,7 @@ func (i *IStream) Read(p []byte) (int, error) {
 	res, _, _ := i.Vtbl.Read.Call(
 		uintptr(unsafe.Pointer(i)),
 		uintptr(unsafe.Pointer(&p[0])),
-		uintptr(uint32(bufLen)),
+		uintptr(cb),
 		uintptr(unsafe.Pointer(&n)),
 	)
 

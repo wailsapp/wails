@@ -79,7 +79,10 @@ func latestStable(index []byte) (string, error) {
 func DownloadIDL(version string) ([]byte, error) {
 	cache := "WebView2." + version + ".idl"
 	if data, err := os.ReadFile(cache); err == nil {
-		return data, nil
+		if _, err := idlreader.Parse(data); err == nil {
+			return data, nil
+		}
+		fmt.Println("Cached", cache, "does not parse; downloading it again")
 	}
 	url := fmt.Sprintf(nugetPackageURL, version)
 	fmt.Println("Downloading", url)
