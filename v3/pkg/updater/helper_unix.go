@@ -51,7 +51,8 @@ func platformIsAlive(pid int) bool {
 // slot is irreversible without the backup, and neither rename nor the copy
 // fallback can tell a populated directory from a hollow one, so this is the
 // last point at which refusing costs nothing. A refusal wraps
-// errNotInstallable.
+// errNotInstallable. A failure after the directory slot has started to be
+// cleared wraps errTargetModified.
 func replaceTarget(target, newPath string) error {
 	if err := validatePayloadForTarget(newPath, target); err != nil {
 		return err
@@ -59,10 +60,15 @@ func replaceTarget(target, newPath string) error {
 	// Directory-over-directory needs an empty slot so the retry lands clean
 	// instead of merging stale files from the old bundle into the new one.
 	if bothDirs(target, newPath) {
+		// From here on a failure can leave the slot partially cleared or
+		// partially copied, so mark it for the caller's recovery.
 		if err := os.RemoveAll(target); err != nil {
-			return err
+			return fmt.Errorf("%w: %w", errTargetModified, err)
 		}
-		return renameOrCopy(newPath, target)
+		if err := renameOrCopy(newPath, target); err != nil {
+			return fmt.Errorf("%w: %w", errTargetModified, err)
+		}
+		return nil
 	}
 	return renameOrCopy(newPath, target)
 }

@@ -451,3 +451,53 @@ func TestRunHelperSwap_AllReplaceAttemptsFail_RelaunchesIntactOriginal(t *testin
 		t.Errorf("backup should be cleaned up after relaunch: %v", err)
 	}
 }
+
+// A cross-device bundle copy that fails partway leaves a partial bundle at
+// target. Once every attempt is exhausted the helper must not trust that
+// partial target: it restores the backup, relaunches the original and keeps
+// no half-copied replacement in place.
+func TestRunHelperSwap_PartialCrossDeviceDirCopy_RestoresBackup(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root bypasses the unreadable-file fixture")
+	}
+	dir := t.TempDir()
+	target := filepath.Join(dir, "App.app")
+	newPath := filepath.Join(dir, "App.app.new")
+	makeAppBundle(t, target, "old-bin")
+	writeFile(t, filepath.Join(target, "Contents", "Resources", "res"), []byte("old-res"))
+	makeAppBundle(t, newPath, "new-bin")
+	unreadable := filepath.Join(newPath, "Contents", "Resources", "res")
+	writeFile(t, unreadable, []byte("new-res"))
+	if err := os.Chmod(unreadable, 0); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(unreadable, 0o644) })
+
+	withSwapRetryDelay(t, 0)
+	withRenameFunc(t, func(oldpath, newpath string) error {
+		if oldpath == newPath {
+			return &os.LinkError{Op: "rename", Old: oldpath, New: newpath, Err: syscall.EXDEV}
+		}
+		return os.Rename(oldpath, newpath)
+	})
+
+	calls := 0
+	l := &funcLauncher{fn: func(path string) error {
+		calls++
+		return nil
+	}}
+
+	code := runHelperSwap(target, newPath, 0, filepath.Join(dir, "log"), instantWaiter, l)
+	if code != 13 {
+		t.Fatalf("code: %d (want 13)", code)
+	}
+	if calls != 1 {
+		t.Fatalf("launches: %d (want 1)", calls)
+	}
+	if got := readFile(t, filepath.Join(target, "Contents", "MacOS", "exe")); string(got) != "old-bin" {
+		t.Errorf("target exe: %q (want old-bin)", got)
+	}
+	if got := readFile(t, filepath.Join(target, "Contents", "Resources", "res")); string(got) != "old-res" {
+		t.Errorf("target resource: %q (want old-res)", got)
+	}
+}
