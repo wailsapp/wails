@@ -16,6 +16,7 @@ import (
 	"net/url"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/wailsapp/wails/v2/pkg/assetserver"
 
@@ -32,6 +33,10 @@ import (
 )
 
 type Screen = frontend.Screen
+
+// writeTimeout bounds every websocket write, so a client that stops reading
+// cannot hold up broadcasts to the other clients.
+var writeTimeout = 10 * time.Second
 
 var upgrader = websocket.Upgrader{
 	ReadBufferSize:  1024,
@@ -305,11 +310,7 @@ func (d *DevWebServer) handleIPCWebSocket(c echo.Context, cookieName string) err
 			}
 
 			if result != "" {
-				locker.Lock()
-				defer locker.Unlock()
-				if err := conn.WriteMessage(websocket.TextMessage, []byte(result)); err != nil {
-					d.logger.Error("Websocket write message failed %v", err)
-				}
+				d.writeMessage(conn, locker, result)
 			}
 		}(msg)
 	}
@@ -339,12 +340,16 @@ func (d *DevWebServer) broadcast(message string) {
 }
 
 // writeMessage writes message to client under its lock. Writes are synchronous
-// so that messages reach each client in the order they were broadcast.
+// so that messages reach each client in the order they were broadcast. A write
+// that fails or exceeds writeTimeout closes the connection; its read loop in
+// handleIPCWebSocket then fails and unregisters the client.
 func (d *DevWebServer) writeMessage(client *websocket.Conn, locker *sync.Mutex, message string) {
 	locker.Lock()
 	defer locker.Unlock()
+	client.SetWriteDeadline(time.Now().Add(writeTimeout))
 	if err := client.WriteMessage(websocket.TextMessage, []byte(message)); err != nil {
-		d.logger.Error(err.Error())
+		d.logger.Error("Websocket write message failed %v", err)
+		client.Close()
 	}
 }
 

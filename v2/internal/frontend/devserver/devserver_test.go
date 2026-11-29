@@ -411,3 +411,80 @@ func TestBroadcastPreservesOrder(t *testing.T) {
 		t.Errorf("%d clients got no broadcastExcludingSender messages, want 1", excluded)
 	}
 }
+
+// TestBroadcastDropsStalledClient checks that a client which stops reading
+// cannot block broadcasts: its write times out, its connection is closed and it
+// is unregistered, while the other client keeps receiving messages.
+func TestBroadcastDropsStalledClient(t *testing.T) {
+	old := writeTimeout
+	writeTimeout = 200 * time.Millisecond
+	defer func() { writeTimeout = old }()
+
+	d, ts, port := newTestServer(t)
+	h := http.Header{}
+	h.Set("Cookie", ipcauth.CookieName+"_"+port+"="+ipcauth.Token())
+	h.Set("Origin", ts.URL)
+
+	stalled, resp, err := websocket.DefaultDialer.Dial(wsURL(ts), h)
+	if err != nil {
+		t.Fatalf("upgrade failed: %v (status %d)", err, statusOf(resp))
+	}
+	defer stalled.Close()
+	reader, resp, err := websocket.DefaultDialer.Dial(wsURL(ts), h)
+	if err != nil {
+		t.Fatalf("upgrade failed: %v (status %d)", err, statusOf(resp))
+	}
+	defer reader.Close()
+
+	clientCount := func() int {
+		d.socketMutex.Lock()
+		defer d.socketMutex.Unlock()
+		return len(d.websocketClients)
+	}
+	waitFor := func(what string, cond func() bool) {
+		t.Helper()
+		deadline := time.Now().Add(5 * time.Second)
+		for !cond() {
+			if time.Now().After(deadline) {
+				t.Fatalf("timed out waiting for %s", what)
+			}
+			time.Sleep(time.Millisecond)
+		}
+	}
+	waitFor("clients to register", func() bool { return clientCount() == 2 })
+
+	// Keep reading on one client; the other never reads, so its socket buffers
+	// fill up and a write to it blocks.
+	const count = 200
+	received := make(chan int, 1)
+	go func() {
+		n := 0
+		reader.SetReadDeadline(time.Now().Add(30 * time.Second))
+		for n < count {
+			if _, _, err := reader.ReadMessage(); err != nil {
+				break
+			}
+			n++
+		}
+		received <- n
+	}()
+
+	payload := strings.Repeat("x", 1<<20)
+	done := make(chan struct{})
+	go func() {
+		for i := 0; i < count; i++ {
+			d.broadcast(payload)
+		}
+		close(done)
+	}()
+	select {
+	case <-done:
+	case <-time.After(30 * time.Second):
+		t.Fatal("broadcast blocked on a client that stopped reading")
+	}
+
+	waitFor("the stalled client to be unregistered", func() bool { return clientCount() == 1 })
+	if n := <-received; n != count {
+		t.Errorf("reading client got %d messages, want %d", n, count)
+	}
+}
