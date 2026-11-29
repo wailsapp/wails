@@ -3,12 +3,14 @@
 package devserver
 
 import (
+	"fmt"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/gorilla/websocket"
 	"github.com/labstack/echo/v4"
@@ -323,5 +325,89 @@ func TestAllowedHostsEnvVar(t *testing.T) {
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("with %s set, status = %d, want %d", allowedHostsEnvVar, resp.StatusCode, http.StatusNoContent)
+	}
+}
+
+// TestBroadcastPreservesOrder checks that messages broadcast back to back reach
+// every client in the order they were sent, both for broadcast and for
+// broadcastExcludingSender.
+func TestBroadcastPreservesOrder(t *testing.T) {
+	d, ts, port := newTestServer(t)
+	h := http.Header{}
+	h.Set("Cookie", ipcauth.CookieName+"_"+port+"="+ipcauth.Token())
+	h.Set("Origin", ts.URL)
+
+	var clients []*websocket.Conn
+	for i := 0; i < 3; i++ {
+		conn, resp, err := websocket.DefaultDialer.Dial(wsURL(ts), h)
+		if err != nil {
+			t.Fatalf("upgrade failed: %v (status %d)", err, statusOf(resp))
+		}
+		defer conn.Close()
+		clients = append(clients, conn)
+	}
+
+	// The server registers a client just after the upgrade completes.
+	deadline := time.Now().Add(5 * time.Second)
+	var sender *websocket.Conn
+	for sender == nil {
+		d.socketMutex.Lock()
+		if len(d.websocketClients) == len(clients) {
+			for conn := range d.websocketClients {
+				sender = conn
+				break
+			}
+		}
+		d.socketMutex.Unlock()
+		if time.Now().After(deadline) {
+			t.Fatal("timed out waiting for clients to register")
+		}
+		time.Sleep(time.Millisecond)
+	}
+
+	const count = 500
+	go func() {
+		for i := 0; i < count; i++ {
+			d.broadcast(fmt.Sprintf("a%03d", i))
+		}
+		for i := 0; i < count; i++ {
+			d.broadcastExcludingSender(fmt.Sprintf("b%03d", i), sender)
+		}
+		// Sent to everyone, so every client knows the stream is over.
+		d.broadcast("end")
+	}()
+
+	excluded := 0
+	for n, conn := range clients {
+		var got []string
+		conn.SetReadDeadline(time.Now().Add(10 * time.Second))
+		for {
+			_, msg, err := conn.ReadMessage()
+			if err != nil {
+				t.Fatalf("client %d: read after %d messages: %v", n, len(got), err)
+			}
+			if string(msg) == "end" {
+				break
+			}
+			got = append(got, string(msg))
+		}
+		var want []string
+		for i := 0; i < count; i++ {
+			want = append(want, fmt.Sprintf("a%03d", i))
+		}
+		if strings.Contains(strings.Join(got, " "), "b") {
+			// Every client but the sender also gets the b messages.
+			for i := 0; i < count; i++ {
+				want = append(want, fmt.Sprintf("b%03d", i))
+			}
+		} else {
+			excluded++
+		}
+		if strings.Join(got, " ") != strings.Join(want, " ") {
+			t.Errorf("client %d: got %d messages out of order or incomplete, want %d; first: %v", n, len(got), len(want), got[:min(len(got), 10)])
+		}
+	}
+	if excluded != 1 {
+		t.Errorf("%d clients got no broadcastExcludingSender messages, want 1", excluded)
 	}
 }
