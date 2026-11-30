@@ -1092,13 +1092,23 @@ func (w *macosWebviewWindow) maximise() {
 	runOnMain(func() {
 		if get[uint](w.win(), "styleMask")&nsWindowStyleMaskResizable == 0 {
 			// AppKit's -[NSWindow zoom:] is a no-op on non-resizable windows
-			// (DisableResize: true). Size directly to the screen's visibleFrame.
+			// (DisableResize: true). Size directly to the screen's visibleFrame
+			// and preserve the normal frame before the first direct maximisation
+			// so UnMaximise()/Restore() can return to the original bounds.
 			if screen := w.windowScreen(); !screen.isNil() {
+				prev := get[NSRect](w.win(), "frame")
+				w.saveDirectMaximiseRestoreFrame(macosRect{
+					x:      float64(prev.Origin.X),
+					y:      float64(prev.Origin.Y),
+					width:  float64(prev.Size.Width),
+					height: float64(prev.Size.Height),
+				})
 				vf := get[NSRect](screen, "visibleFrame")
 				w.win().send("setFrame:display:animate:", vf, true, false)
 			}
 			return
 		}
+		w.clearDirectMaximiseRestoreFrame()
 		if !w.isMaximised() {
 			w.win().send("zoom:", objc.ID(0))
 		}
@@ -1109,6 +1119,11 @@ func (w *macosWebviewWindow) unmaximise() {
 	// re-enabling size constraints (which can change AppKit's standard frame and
 	// make a second isZoomed check return false).
 	runOnMain(func() {
+		if f, ok := w.takeDirectMaximiseRestoreFrame(); ok {
+			frame := rect(CGFloat(f.x), CGFloat(f.y), CGFloat(f.width), CGFloat(f.height))
+			w.win().send("setFrame:display:animate:", frame, true, false)
+			return
+		}
 		w.win().send("zoom:", objc.ID(0))
 	})
 }
@@ -1158,6 +1173,11 @@ func (w *macosWebviewWindow) isVisible() bool {
 		return get[uint](w.win(), "occlusionState")&nsWindowOcclusionStateVisible == nsWindowOcclusionStateVisible
 	})
 }
+func (w *macosWebviewWindow) isOrderedOnScreen() bool {
+	return w.syncMainThreadReturningBool(func() bool {
+		return get[bool](w.win(), "isVisible")
+	})
+}
 func (w *macosWebviewWindow) isFocused() bool {
 	return w.syncMainThreadReturningBool(func() bool { return get[bool](w.win(), "isKeyWindow") })
 }
@@ -1183,6 +1203,7 @@ func (w *macosWebviewWindow) setResizable(resizable bool) {
 
 func (w *macosWebviewWindow) setSize(width, height int) {
 	runOnMain(func() {
+		w.clearDirectMaximiseRestoreFrame()
 		// cgo windowSetSize: derive the content size from the requested frame
 		// size, set it, then set the frame (animated).
 		content := get[NSRect](w.win(), "contentRectForFrameRect:", rect(0, 0, CGFloat(width), CGFloat(height)))
@@ -1534,7 +1555,10 @@ func (w *macosWebviewWindow) restore() {
 		if get[uint](w.win(), "styleMask")&nsWindowStyleMaskFullScreen != 0 {
 			w.win().send("toggleFullScreen:", objc.ID(0))
 		}
-		if get[bool](w.win(), "isZoomed") {
+		if f, ok := w.takeDirectMaximiseRestoreFrame(); ok {
+			frame := rect(CGFloat(f.x), CGFloat(f.y), CGFloat(f.width), CGFloat(f.height))
+			w.win().send("setFrame:display:animate:", frame, true, false)
+		} else if get[uint](w.win(), "styleMask")&nsWindowStyleMaskResizable != 0 && get[bool](w.win(), "isZoomed") {
 			w.win().send("zoom:", objc.ID(0))
 		}
 		if get[bool](w.win(), "isMiniaturized") {

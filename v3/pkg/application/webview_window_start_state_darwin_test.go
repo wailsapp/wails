@@ -21,6 +21,7 @@ func newDarwinTestWindow(t *testing.T, opts WebviewWindowOptions) (*WebviewWindo
 	}
 
 	prev := globalApplication
+	globalApplication = nil
 	app := New(Options{Name: "StartStateTest"})
 	app.impl = &macosApp{parent: app}
 	globalApplication = app
@@ -34,7 +35,10 @@ func newDarwinTestWindow(t *testing.T, opts WebviewWindowOptions) (*WebviewWindo
 			case ev := <-windowEvents:
 				if w, ok := app.Window.GetByID(ev.WindowID); ok && w != nil {
 					if ww, ok := w.(*WebviewWindow); ok {
-						ww.HandleWindowEvent(ev.EventID)
+						// Mirror App.Run's event pump so a slow handler (e.g.
+						// enqueueEventJS waiting on the UI thread) cannot block
+						// windowEvents and deadlock the main thread.
+						go ww.HandleWindowEvent(ev.EventID)
 					}
 				}
 			case <-stopEvents:
@@ -48,6 +52,7 @@ func newDarwinTestWindow(t *testing.T, opts WebviewWindowOptions) (*WebviewWindo
 		win.destroy()
 		close(stopEvents)
 		<-eventsDone
+		app.cleanup()
 		globalApplication = prev
 	})
 
@@ -91,6 +96,18 @@ func matchesWorkAreaBounds(got, workArea Rect) bool {
 		abs(got.Y-workArea.Y) <= tolerance &&
 		abs(got.Width-workArea.Width) <= tolerance &&
 		abs(got.Height-workArea.Height) <= tolerance
+}
+
+// windowOrderedOnScreen reports AppKit's -[NSWindow isVisible] (whether the
+// window has been ordered into the screen list via Show()). Unlike
+// WebviewWindow.IsVisible(), which checks NSWindowOcclusionStateVisible and
+// returns false whenever the test process is occluded or headless, this
+// deterministically distinguishes hidden windows from shown ones.
+func windowOrderedOnScreen(win *WebviewWindow) bool {
+	if win == nil || win.impl == nil {
+		return false
+	}
+	return win.impl.(*macosWebviewWindow).isOrderedOnScreen()
 }
 
 func TestStartStateMaximised_DefaultResizable(t *testing.T) {
@@ -143,12 +160,12 @@ func TestStartStateMaximised_AutoShowAfterNavigation(t *testing.T) {
 	win.Run()
 
 	ok := waitForDarwinFrameSettle(3000*time.Millisecond, func() bool {
-		return matchesWorkAreaBounds(win.Bounds(), screen.WorkArea) && win.IsMaximised()
+		return windowOrderedOnScreen(win) && matchesWorkAreaBounds(win.Bounds(), screen.WorkArea) && win.IsMaximised()
 	})
 	b := win.Bounds()
 	if !ok {
-		t.Fatalf("after Run with Hidden=false and StartState=WindowStateMaximised: bounds=%+v isMaximised=%v, want workArea=%+v and isMaximised=true",
-			b, win.IsMaximised(), screen.WorkArea)
+		t.Fatalf("after Run with Hidden=false and StartState=WindowStateMaximised: orderedOnScreen=%v bounds=%+v isMaximised=%v, want orderedOnScreen=true, workArea=%+v and isMaximised=true",
+			windowOrderedOnScreen(win), b, win.IsMaximised(), screen.WorkArea)
 	}
 }
 
@@ -178,6 +195,42 @@ func TestStartStateMaximised_DisableResize(t *testing.T) {
 	if win.Resizable() {
 		t.Fatalf("DisableResize=true window unexpectedly reports Resizable()=true")
 	}
+
+	// Repeated maximisation must not overwrite the saved normal frame.
+	InvokeSync(win.impl.maximise)
+
+	// Restore()/UnMaximise() must return the non-resizable window to its saved
+	// normal frame (640x480 content + titlebar) rather than leaving it maximised.
+	win.Restore()
+	restored := waitForDarwinFrameSettle(1500*time.Millisecond, func() bool {
+		rw, rh := win.Size()
+		return !win.IsMaximised() &&
+			rw >= 630 && rw <= 660 &&
+			rh >= 470 && rh <= 540 &&
+			rw < screen.WorkArea.Width && rh < screen.WorkArea.Height
+	})
+	rw, rh := win.Size()
+	if !restored {
+		t.Fatalf("after Restore() on DisableResize=true window: size=%dx%d isMaximised=%v, want near 640x480 (+titlebar) and isMaximised=false",
+			rw, rh, win.IsMaximised())
+	}
+
+	// Maximising and UnMaximise() a second time should continue to round-trip.
+	restoredBounds := win.Bounds()
+	win.Maximise()
+	if !waitForDarwinFrameSettle(1500*time.Millisecond, func() bool {
+		return matchesWorkAreaBounds(win.Bounds(), screen.WorkArea) && win.IsMaximised()
+	}) {
+		t.Fatalf("after second Maximise() on DisableResize=true window: bounds=%+v isMaximised=%v, want workArea=%+v",
+			win.Bounds(), win.IsMaximised(), screen.WorkArea)
+	}
+	win.UnMaximise()
+	if !waitForDarwinFrameSettle(1500*time.Millisecond, func() bool {
+		return !win.IsMaximised() && matchesWorkAreaBounds(win.Bounds(), restoredBounds)
+	}) {
+		t.Fatalf("after second UnMaximise() on DisableResize=true window: bounds=%+v isMaximised=%v, want bounds=%+v and isMaximised=false",
+			win.Bounds(), win.IsMaximised(), restoredBounds)
+	}
 }
 
 func TestStartStateNormal_DisableResize(t *testing.T) {
@@ -199,6 +252,7 @@ func TestStartStateNormal_DisableResize(t *testing.T) {
 	if win.IsMaximised() {
 		t.Fatalf("DisableResize=true window at normal size unexpectedly reports IsMaximised()=true")
 	}
+	normalBounds := win.Bounds()
 
 	// Maximise() called at runtime on a non-resizable window should also fill workArea.
 	win.Maximise()
@@ -208,6 +262,18 @@ func TestStartStateNormal_DisableResize(t *testing.T) {
 	if !ok {
 		t.Fatalf("after runtime Maximise() on DisableResize=true window: bounds=%+v isMaximised=%v, want workArea=%+v and isMaximised=true",
 			win.Bounds(), win.IsMaximised(), screen.WorkArea)
+	}
+
+	// Repeated direct maximisation must not overwrite the saved normal bounds.
+	InvokeSync(win.impl.maximise)
+
+	// UnMaximise() should restore the exact pre-maximise bounds.
+	win.UnMaximise()
+	if !waitForDarwinFrameSettle(1500*time.Millisecond, func() bool {
+		return !win.IsMaximised() && matchesWorkAreaBounds(win.Bounds(), normalBounds)
+	}) {
+		t.Fatalf("after UnMaximise() on DisableResize=true window: bounds=%+v isMaximised=%v, want bounds=%+v and isMaximised=false",
+			win.Bounds(), win.IsMaximised(), normalBounds)
 	}
 }
 
@@ -251,18 +317,18 @@ func TestStartStateMaximised_HiddenDefersUntilShow(t *testing.T) {
 	win.Run()
 	time.Sleep(100 * time.Millisecond)
 
-	if win.IsVisible() {
+	if windowOrderedOnScreen(win) {
 		t.Fatalf("window with Hidden=true became visible before Show()")
 	}
 
 	win.Show()
 	ok := waitForDarwinFrameSettle(1500*time.Millisecond, func() bool {
-		return matchesWorkAreaBounds(win.Bounds(), screen.WorkArea) && win.IsMaximised()
+		return windowOrderedOnScreen(win) && matchesWorkAreaBounds(win.Bounds(), screen.WorkArea) && win.IsMaximised()
 	})
 	b := win.Bounds()
 	if !ok {
-		t.Fatalf("after delayed Show() on Hidden+WindowStateMaximised window: bounds=%+v isMaximised=%v, want workArea=%+v and isMaximised=true",
-			b, win.IsMaximised(), screen.WorkArea)
+		t.Fatalf("after delayed Show() on Hidden+WindowStateMaximised window: orderedOnScreen=%v bounds=%+v isMaximised=%v, want orderedOnScreen=true, workArea=%+v and isMaximised=true",
+			windowOrderedOnScreen(win), b, win.IsMaximised(), screen.WorkArea)
 	}
 
 	// Unmaximising and calling Show() again (e.g. on subsequent navigation)
