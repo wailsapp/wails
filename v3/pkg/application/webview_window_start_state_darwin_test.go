@@ -3,6 +3,7 @@
 package application
 
 import (
+	"sync"
 	"testing"
 	"time"
 )
@@ -28,6 +29,7 @@ func newDarwinTestWindow(t *testing.T, opts WebviewWindowOptions) (*WebviewWindo
 
 	stopEvents := make(chan struct{})
 	eventsDone := make(chan struct{})
+	var handlersWG sync.WaitGroup
 	go func() {
 		defer close(eventsDone)
 		for {
@@ -38,7 +40,11 @@ func newDarwinTestWindow(t *testing.T, opts WebviewWindowOptions) (*WebviewWindo
 						// Mirror App.Run's event pump so a slow handler (e.g.
 						// enqueueEventJS waiting on the UI thread) cannot block
 						// windowEvents and deadlock the main thread.
-						go ww.HandleWindowEvent(ev.EventID)
+						handlersWG.Add(1)
+						go func(eventID uint) {
+							defer handlersWG.Done()
+							ww.HandleWindowEvent(eventID)
+						}(ev.EventID)
 					}
 				}
 			case <-stopEvents:
@@ -49,9 +55,14 @@ func newDarwinTestWindow(t *testing.T, opts WebviewWindowOptions) (*WebviewWindo
 
 	win := app.Window.NewWithOptions(opts)
 	t.Cleanup(func() {
+		// win.destroy() marks the window destroyed and closes/broadcasts its
+		// event queue so any handler blocked in enqueueEventJS unblocks while
+		// the main run loop is still running. Join all handler goroutines
+		// before app.cleanup() and restoring globalApplication.
 		win.destroy()
 		close(stopEvents)
 		<-eventsDone
+		handlersWG.Wait()
 		app.cleanup()
 		globalApplication = prev
 	})
@@ -273,6 +284,37 @@ func TestStartStateNormal_DisableResize(t *testing.T) {
 		return !win.IsMaximised() && matchesWorkAreaBounds(win.Bounds(), normalBounds)
 	}) {
 		t.Fatalf("after UnMaximise() on DisableResize=true window: bounds=%+v isMaximised=%v, want bounds=%+v and isMaximised=false",
+			win.Bounds(), win.IsMaximised(), normalBounds)
+	}
+
+	// Simulate visibleFrame changing after maximising (e.g. Dock auto-hide
+	// toggled so the current frame differs from visibleFrame by >1pt while the
+	// direct-maximise restore frame is still saved). Restore() must still
+	// return to normalBounds instead of skipping the backend.
+	win.Maximise()
+	if !waitForDarwinFrameSettle(1500*time.Millisecond, func() bool {
+		return matchesWorkAreaBounds(win.Bounds(), screen.WorkArea) && win.IsMaximised()
+	}) {
+		t.Fatalf("after second runtime Maximise() on DisableResize=true window: bounds=%+v isMaximised=%v",
+			win.Bounds(), win.IsMaximised())
+	}
+	mw := win.impl.(*macosWebviewWindow)
+	InvokeSync(func() {
+		mw.setAppKitFrame(macosRect{
+			x:      float64(screen.WorkArea.X),
+			y:      float64(screen.WorkArea.Y + 60),
+			width:  float64(screen.WorkArea.Width),
+			height: float64(screen.WorkArea.Height - 60),
+		})
+	})
+	if !win.IsMaximised() {
+		t.Fatalf("DisableResize=true window lost maximised state when frame diverged from visibleFrame while restore frame was saved")
+	}
+	win.Restore()
+	if !waitForDarwinFrameSettle(1500*time.Millisecond, func() bool {
+		return !win.IsMaximised() && matchesWorkAreaBounds(win.Bounds(), normalBounds)
+	}) {
+		t.Fatalf("after Restore() following visibleFrame drift: bounds=%+v isMaximised=%v, want bounds=%+v and isMaximised=false",
 			win.Bounds(), win.IsMaximised(), normalBounds)
 	}
 }

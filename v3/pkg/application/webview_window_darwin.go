@@ -1351,9 +1351,13 @@ func (w *macosWebviewWindow) unminimise() {
 	C.windowUnminimise(w.nsWindow)
 }
 
+func (w *macosWebviewWindow) setAppKitFrame(f macosRect) {
+	C.windowSetAppKitFrame(w.nsWindow, C.double(f.x), C.double(f.y), C.double(f.width), C.double(f.height))
+}
+
 func (w *macosWebviewWindow) unmaximise() {
 	if f, ok := w.takeDirectMaximiseRestoreFrame(); ok {
-		C.windowSetAppKitFrame(w.nsWindow, C.double(f.x), C.double(f.y), C.double(f.width), C.double(f.height))
+		w.setAppKitFrame(f)
 		return
 	}
 	C.windowUnmaximise(w.nsWindow)
@@ -1447,6 +1451,9 @@ func (w *macosWebviewWindow) isMinimised() bool {
 
 func (w *macosWebviewWindow) isMaximised() bool {
 	return w.syncMainThreadReturningBool(func() bool {
+		if w.hasDirectMaximiseRestoreFrame {
+			return true
+		}
 		return bool(C.windowIsMaximised(w.nsWindow))
 	})
 }
@@ -1481,7 +1488,7 @@ func (w *macosWebviewWindow) syncMainThreadReturningBool(fn func() bool) bool {
 
 func (w *macosWebviewWindow) restore() {
 	if f, ok := w.takeDirectMaximiseRestoreFrame(); ok {
-		C.windowSetAppKitFrame(w.nsWindow, C.double(f.x), C.double(f.y), C.double(f.width), C.double(f.height))
+		w.setAppKitFrame(f)
 	}
 	// restore window to normal size
 	C.windowRestore(w.nsWindow)

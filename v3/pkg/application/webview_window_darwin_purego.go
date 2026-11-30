@@ -1114,14 +1114,19 @@ func (w *macosWebviewWindow) maximise() {
 		}
 	})
 }
+func (w *macosWebviewWindow) setAppKitFrame(f macosRect) {
+	runOnMain(func() {
+		frame := rect(CGFloat(f.x), CGFloat(f.y), CGFloat(f.width), CGFloat(f.height))
+		w.win().send("setFrame:display:animate:", frame, true, false)
+	})
+}
 func (w *macosWebviewWindow) unmaximise() {
 	// cgo parity: WebviewWindow.UnMaximise already gates on IsMaximised() before
 	// re-enabling size constraints (which can change AppKit's standard frame and
 	// make a second isZoomed check return false).
 	runOnMain(func() {
 		if f, ok := w.takeDirectMaximiseRestoreFrame(); ok {
-			frame := rect(CGFloat(f.x), CGFloat(f.y), CGFloat(f.width), CGFloat(f.height))
-			w.win().send("setFrame:display:animate:", frame, true, false)
+			w.setAppKitFrame(f)
 			return
 		}
 		w.win().send("zoom:", objc.ID(0))
@@ -1147,6 +1152,9 @@ func (w *macosWebviewWindow) isMinimised() bool {
 }
 func (w *macosWebviewWindow) isMaximised() bool {
 	return w.syncMainThreadReturningBool(func() bool {
+		if w.hasDirectMaximiseRestoreFrame {
+			return true
+		}
 		if get[uint](w.win(), "styleMask")&nsWindowStyleMaskResizable == 0 {
 			screen := w.windowScreen()
 			if screen.isNil() {
@@ -1556,8 +1564,7 @@ func (w *macosWebviewWindow) restore() {
 			w.win().send("toggleFullScreen:", objc.ID(0))
 		}
 		if f, ok := w.takeDirectMaximiseRestoreFrame(); ok {
-			frame := rect(CGFloat(f.x), CGFloat(f.y), CGFloat(f.width), CGFloat(f.height))
-			w.win().send("setFrame:display:animate:", frame, true, false)
+			w.setAppKitFrame(f)
 		} else if get[uint](w.win(), "styleMask")&nsWindowStyleMaskResizable != 0 && get[bool](w.win(), "isZoomed") {
 			w.win().send("zoom:", objc.ID(0))
 		}
