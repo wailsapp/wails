@@ -18,7 +18,11 @@ import { hasDOM } from "./environment.js";
 
 if (hasDOM) {
     window._wails = window._wails || {};
-    window._wails.dispatchWailsEvent = dispatchWailsEvent;
+    const previousDispatchWailsEvent = window._wails.dispatchWailsEvent;
+    window._wails.dispatchWailsEvent = (event: any) => {
+        previousDispatchWailsEvent?.(event);
+        dispatchWailsEvent(event);
+    };
 }
 
 const call = newRuntimeCaller(objectNames.Events);
