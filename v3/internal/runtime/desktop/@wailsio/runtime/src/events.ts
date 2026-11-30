@@ -20,7 +20,11 @@ if (hasDOM) {
     window._wails = window._wails || {};
     const previousDispatchWailsEvent = window._wails.dispatchWailsEvent;
     window._wails.dispatchWailsEvent = (event: any) => {
-        previousDispatchWailsEvent?.(event);
+        try {
+            previousDispatchWailsEvent?.(event);
+        } catch (error) {
+            console.error(error);
+        }
         dispatchWailsEvent(event);
     };
 }

@@ -2,6 +2,7 @@ import { expect, describe, it, afterEach, vi } from 'vitest';
 
 afterEach(() => {
     delete window._wails;
+    vi.restoreAllMocks();
     vi.resetModules();
 });
 
@@ -46,6 +47,24 @@ describe('multiple runtime instances', () => {
         window._wails.dispatchWailsEvent({ name: 'probe', data: null });
 
         expect(previous).toHaveBeenCalledTimes(1);
+        expect(callback).toHaveBeenCalledTimes(1);
+    }, 1000);
+
+    it('still dispatches when the previous dispatcher throws', async () => {
+        const error = new Error('boom');
+        window._wails = {
+            dispatchWailsEvent: () => {
+                throw error;
+            },
+        };
+
+        const events = await import('./events');
+        const callback = vi.fn();
+        events.On('probe', callback);
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+        expect(() => window._wails.dispatchWailsEvent({ name: 'probe', data: null })).not.toThrow();
+        expect(consoleError).toHaveBeenCalledWith(error);
         expect(callback).toHaveBeenCalledTimes(1);
     }, 1000);
 });
