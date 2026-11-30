@@ -564,8 +564,29 @@ void windowSetBackgroundColour(void* nsWindow, int r, int g, int b, int alpha) {
 	[nativeWindow(nsWindow) setBackgroundColor:[NSColor colorWithRed:r/255.0 green:g/255.0 blue:b/255.0 alpha:alpha/255.0]];
 }
 
+static const CGFloat kMaximiseFrameTolerance = 1.0;
+
 bool windowIsMaximised(void* nsWindow) {
-	return [nativeWindow(nsWindow) isZoomed];
+	NSWindow* window = nativeWindow(nsWindow);
+	if (([window styleMask] & NSWindowStyleMaskResizable) == 0) {
+		// AppKit's -[NSWindow isZoomed] returns YES for non-resizable windows
+		// regardless of their size because their standard frame equals their
+		// current frame. Compare directly against the screen's work area.
+		NSScreen* screen = [window screen];
+		if (screen == nil) {
+			screen = [NSScreen mainScreen];
+		}
+		if (screen == nil) {
+			return false;
+		}
+		NSRect frame = [window frame];
+		NSRect visible = [screen visibleFrame];
+		return fabs(frame.origin.x - visible.origin.x) <= kMaximiseFrameTolerance &&
+			fabs(frame.origin.y - visible.origin.y) <= kMaximiseFrameTolerance &&
+			fabs(frame.size.width - visible.size.width) <= kMaximiseFrameTolerance &&
+			fabs(frame.size.height - visible.size.height) <= kMaximiseFrameTolerance;
+	}
+	return [window isZoomed];
 }
 
 bool windowIsFullscreen(void* nsWindow) {
@@ -914,7 +935,24 @@ static void windowFlash(void *window, bool enabled) {
 
 // zoom maximizes the window to the screen dimensions
 static void windowMaximise(void *window) {
-	[nativeWindow(window) zoom:nil];
+	NSWindow* nsWindow = nativeWindow(window);
+	// AppKit's -[NSWindow zoom:] is a no-op when NSWindowStyleMaskResizable is
+	// cleared (DisableResize: true). Size directly to the screen's visibleFrame
+	// so StartState: WindowStateMaximised and Maximise() still fill the work area
+	// without mutating the window's style mask.
+	if (([nsWindow styleMask] & NSWindowStyleMaskResizable) == 0) {
+		NSScreen* screen = [nsWindow screen];
+		if (screen == nil) {
+			screen = [NSScreen mainScreen];
+		}
+		if (screen != nil) {
+			[nsWindow setFrame:[screen visibleFrame] display:YES animate:NO];
+		}
+		return;
+	}
+	if (![nsWindow isZoomed]) {
+		[nsWindow zoom:nil];
+	}
 }
 
 static bool isFullScreen(void *window) {
@@ -1719,15 +1757,9 @@ func (w *macosWebviewWindow) run() {
 			C.windowSetInvisibleTitleBar(w.nsWindow, C.uint(macOptions.InvisibleTitleBarHeight))
 		}
 
-		switch w.parent.options.StartState {
-		case WindowStateMaximised:
-			w.maximise()
-		case WindowStateMinimised:
-			w.minimise()
-		case WindowStateFullscreen:
-			w.fullscreen()
-		case WindowStateNormal:
-		}
+		// Position the window on its target screen before applying StartState so
+		// maximised/fullscreen windows target the right screen, preserve the normal
+		// restore frame, and do not have their zoom state cancelled by setFrame.
 		if w.parent.notchWindow == nil {
 			if options.Screen != nil {
 				cID := C.CString(options.Screen.ID)
@@ -1742,6 +1774,17 @@ func (w *macosWebviewWindow) run() {
 			} else {
 				w.setPosition(options.X, options.Y)
 			}
+		}
+
+		switch w.parent.options.StartState {
+		case WindowStateMaximised:
+			w.parent.DisableSizeConstraints()
+			w.maximise()
+		case WindowStateMinimised:
+			w.minimise()
+		case WindowStateFullscreen:
+			w.fullscreen()
+		case WindowStateNormal:
 		}
 
 		startURL, err := assetserver.GetStartURL(options.URL)
