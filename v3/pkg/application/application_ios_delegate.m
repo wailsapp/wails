@@ -16,8 +16,31 @@ extern void ios_notifications_init(void);
 
 @implementation WailsAppDelegate
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Set global appDelegate reference and bring up a window if needed
+    // Set global appDelegate reference
     appDelegate = self;
+    if (!self.viewControllers) {
+        self.viewControllers = [NSMutableArray array];
+    }
+    // Register the notification-center delegate before launch finishes so local
+    // notifications appear while the app is foregrounded (otherwise iOS delivers
+    // them silently and no banner is shown).
+    ios_notifications_init();
+    // With a UIApplicationSceneManifest, WailsSceneDelegate creates the window
+    // when the scene connects. Older Info.plist files without it use the
+    // legacy path and create the window here.
+    if ([[NSBundle mainBundle] objectForInfoDictionaryKey:@"UIApplicationSceneManifest"] == nil) {
+        [self setupWindowForScene:nil];
+    }
+    return YES;
+}
+
+- (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options {
+    UISceneConfiguration *config = [[UISceneConfiguration alloc] initWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
+    config.delegateClass = [WailsSceneDelegate class];
+    return config;
+}
+
+- (void)setupWindowForScene:(UIWindowScene *)scene {
     if (self.window == nil) {
         // Start the window with the launch-screen colour (a "LaunchBackground"
         // colour asset, also referenced by UILaunchScreen) so there's no white
@@ -26,7 +49,11 @@ extern void ios_notifications_init(void);
         // so it can't colour the initial window. Falls back to white if the
         // asset isn't present.
         UIColor *launchBG = [UIColor colorNamed:@"LaunchBackground"] ?: [UIColor whiteColor];
-        self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+        if (scene != nil) {
+            self.window = [[UIWindow alloc] initWithWindowScene:scene];
+        } else {
+            self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+        }
         self.window.backgroundColor = launchBG;
         UIViewController *rootVC = [[UIViewController alloc] init];
         rootVC.view.backgroundColor = launchBG;
@@ -44,13 +71,6 @@ extern void ios_notifications_init(void);
         self.window.backgroundColor = color;
         self.window.rootViewController.view.backgroundColor = color;
     }
-    if (!self.viewControllers) {
-        self.viewControllers = [NSMutableArray array];
-    }
-    // Register the notification-center delegate before launch finishes so local
-    // notifications appear while the app is foregrounded (otherwise iOS delivers
-    // them silently and no banner is shown).
-    ios_notifications_init();
     // Unconditional launch signal for the Go runtime. platformRun waits on
     // this and emits ApplicationDidFinishLaunching from the Go side once the
     // event listeners are wired up - emitting it from here would race the Go
@@ -62,10 +82,12 @@ extern void ios_notifications_init(void);
     // on a background thread so app.Run()'s blocking loop never touches the main
     // thread. WailsIOSMain -> user main() -> app.Run(); the window's run() then
     // creates the WebView (appDelegate/window are already set above).
-    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        WailsIOSMain();
+    static dispatch_once_t goStarted;
+    dispatch_once(&goStarted, ^{
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            WailsIOSMain();
+        });
     });
-    return YES;
 }
 // GENERATED EVENTS START
 - (void)applicationDidBecomeActive:(UIApplication *)application {
@@ -111,4 +133,39 @@ extern void ios_notifications_init(void);
 }
 
 // GENERATED EVENTS END
+@end
+
+@implementation WailsSceneDelegate
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
+    if (![scene isKindOfClass:[UIWindowScene class]] || appDelegate == nil) {
+        return;
+    }
+    [appDelegate setupWindowForScene:(UIWindowScene *)scene];
+    self.window = appDelegate.window;
+}
+
+// With scenes, UIKit calls these instead of the application delegate methods.
+- (void)sceneDidBecomeActive:(UIScene *)scene {
+    if( hasListeners(EventApplicationDidBecomeActive) ) {
+        processApplicationEvent(EventApplicationDidBecomeActive, NULL);
+    }
+}
+
+- (void)sceneWillResignActive:(UIScene *)scene {
+    if( hasListeners(EventApplicationWillResignActive) ) {
+        processApplicationEvent(EventApplicationWillResignActive, NULL);
+    }
+}
+
+- (void)sceneWillEnterForeground:(UIScene *)scene {
+    if( hasListeners(EventApplicationWillEnterForeground) ) {
+        processApplicationEvent(EventApplicationWillEnterForeground, NULL);
+    }
+}
+
+- (void)sceneDidEnterBackground:(UIScene *)scene {
+    if( hasListeners(EventApplicationDidEnterBackground) ) {
+        processApplicationEvent(EventApplicationDidEnterBackground, NULL);
+    }
+}
 @end
