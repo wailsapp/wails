@@ -16,8 +16,9 @@ func (t *EventIPCTransport) DispatchWailsEvent(event *CustomEvent) {
 	var windows []Window
 	if target := event.Target(); target != nil {
 		// Window-targeted event: deliver only to that window, and only while
-		// it is still registered with the application.
-		if w, ok := t.app.windows[target.ID()]; ok && w == target {
+		// it is still registered with the application. Window IDs are never
+		// reused, so the ID alone identifies the target.
+		if w, ok := t.app.windows[target.ID()]; ok {
 			windows = []Window{w}
 		}
 	} else {
