@@ -64,14 +64,14 @@ CLI、Go 模块和 npm 包`@wailsio/runtime`使用取自`v3/internal/version/ver
 
 发布权限仅限项目负责人（参见治理文档）。贡献者绝不创建标签或发布版本；他们应在 PR 标题或 `## Release notes` 描述章节中说明面向用户的变更。发布自动化会根据精确覆盖已测试提交范围的已合并 PR 生成发布说明；`v3/UNRELEASED_CHANGELOG.md` 已被移除。
 
-所有操作都通过**Nightly + Weekly Release v3**（`.github/workflows/nightly-release-v3.yml`）运行。相关工具仍将双周版渠道称为`weekly`，因此该名称会出现在工作流输入、试运行命令、状态 issue 及其变量中：
+所有操作都通过**Nightly + Fortnightly Release v3**（`.github/workflows/nightly-release-v3.yml`）运行：
 
 - <strong>每夜版（自动）</strong>于 UTC 15:00运行。未发布的变更日志为空时跳过。
 - **每两周（自动）**：每隔一个星期日，在悉尼时间20:00运行。GitHub cron 仅支持 UTC，且无法表达“每隔一周”，因此两个 cron（UTC 09:00和10:00）每个星期日都会运行。一个守卫作业只在两个条件同时满足时才继续执行：悉尼当地时间（已考虑夏令时）为20:00；当天是星期日，且距`FORTNIGHTLY_ANCHOR_SYDNEY`（2026年12月6日）恰好相隔整数个双周。每两周发布须先通过发布门禁，然后选择最新的 CI 全绿提交，递增次版本号，并为该提交打标签，不改动变更日志。之后，它只更新`master`上的版本字段（`version.txt`和各运行时包的版本），因此所选提交之后合并的依赖和锁文件更新都会保留。npm 从该标签发布，而不是从`master`发布。
 - <strong>手动。</strong>使用`channel`、`dry_run`（默认启用）以及可选的`release_version`运行工作流。试运行会输出版本、类型、GitHub 标志、npm dist-tag 和说明，而不会改动 GitHub 或 npm。
 - <strong>GA 或热修复。</strong>设置 `release_version`（`v3.0.0`、`v3.1.1`）。针对旧发布线的热修复还可以设置 `ref: releases/...`；其发布提交会被 cherry-pick 回 `master`。
 
-本地试运行：`cd v3/tasks/release && go run release.go --dry-run --channel weekly`；`go run release.go --print-policy v3.2.0-nightly.20261102`会显示推导出的标志。
+本地试运行：`cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`；`go run release.go --print-policy v3.2.0-nightly.20261102`会显示推导出的标志。
 
 ### 安全保障
 
@@ -90,9 +90,9 @@ CLI、Go 模块和 npm 包`@wailsio/runtime`使用取自`v3/internal/version/ver
 
 **谁可以设置阻塞项。**只有当某标签最近一次 `labeled` 事件（之后没有 `unlabeled`）由 `wailsapp/maintainers` 团队成员或拥有 `maintain`/`admin` 权限的协作者执行时，该标签才有效。其他任何人应用的同一标签都会被忽略并记录到日志中，因此外部人员无法阻塞发布或解除发布阻塞。自动应用的 `high-priority` 标签特意**不**用于此目的。`taliesin-ai`等机器人账户只要拥有 `maintain`，即可通过允许列表检查；这是有意为之，分类代理可以在提供证据的情况下应用阻塞标签。
 
-**失败行为。**门禁采用**失败即阻断**原则：如果无法读取某个警报 API 或允许列表，双周版发布就会停止。失败时，它不会打任何标签，而是将问题列表（附链接）写入作业摘要；如果设置了仓库变量`WEEKLY_STATUS_ISSUE`，还会更新唯一的“Weekly release status”issue 上的一条评论。
+**失败时的行为。**该门禁采用**失败即关闭**策略：如果无法读取某个告警 API 或允许列表，双周发布就会停止。失败时，它不会创建任何标签，而是将列表（附链接）写入作业摘要。如果设置了仓库变量`FORTNIGHTLY_STATUS_ISSUE`，它还会更新唯一的“Fortnightly release status”议题中的一条评论。
 
-**负责人必须在 GitHub 上完成的设置**（不会自动创建任何内容）：创建`P0`、`release-blocker`和`regression`标签；创建“每周发布状态”议题，并将`WEEKLY_STATUS_ISSUE`设为其编号；授予`WAILS_REPO_TOKEN`对议题、拉取请求、管理（协作者权限）、Dependabot 警报、代码扫描警报、密钥扫描警报、仓库安全公告及组织成员的读取权限，并授予议题写入权限以发布状态评论。默认的`GITHUB_TOKEN`无法读取这些内容。
+**所有者必须在 GitHub 上完成的设置**（这些内容都不会自动创建）：创建标签`P0`、`release-blocker`和`regression`；创建“Fortnightly release status”议题，并将`FORTNIGHTLY_STATUS_ISSUE`设置为该议题的编号；为`WAILS_REPO_TOKEN`授予以下各项的读取权限：Issues、Pull requests、Administration（协作者权限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories 以及组织的 Members。此外还需授予 Issues 写入权限，用于发布状态评论。默认的`GITHUB_TOKEN`无法读取这些内容。
 
 **绕过。**`override_reason`（工作流手动触发输入）会跳过门禁。绕过原因、执行者和所有被跳过的阻止项都会写入摘要和状态议题。只有发布负责人才能使用此选项。GitHub 无法将某个输入限制为仅一人可用，因此应在设有必需审核人的环境中运行发布作业（推荐），确保绕过操作必须获得明确批准。
 

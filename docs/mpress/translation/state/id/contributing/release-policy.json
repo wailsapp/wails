@@ -944,16 +944,16 @@
       "updatedAt": "2026-11-02T23:47:27Z"
     },
     "b0087-text-01": {
-      "sourceHash": "5e7750e7819675ad8542c6c61a59747f490c4377f1547ea83e1590a090c28246",
-      "targetHash": "69b553be26f06cf7404ba1e7d80f83d7c6666fe5fa3f5bc5e13f8bb4b4f403b8",
-      "machineHash": "69b553be26f06cf7404ba1e7d80f83d7c6666fe5fa3f5bc5e13f8bb4b4f403b8",
-      "machineText": "Semuanya dijalankan dari **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). Tooling masih menyebut kanal dua mingguan sebagai `weekly`, sehingga nama tersebut muncul di input workflow, perintah dry-run, issue status, dan variabelnya:",
+      "sourceHash": "84d72f1fbad5203cece1217dbdf73c1246dd1fa596ef584c67674094b26d869b",
+      "targetHash": "c82e3155668e496be771ccc352371ccdd6bfe40f83547e341ca10e1eeb21e42f",
+      "machineHash": "c82e3155668e496be771ccc352371ccdd6bfe40f83547e341ca10e1eeb21e42f",
+      "machineText": "Semuanya dijalankan dari **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml`):",
       "status": "machine-translated",
-      "sourcePreview": "Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). T…",
+      "sourcePreview": "Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:50:02Z"
+      "updatedAt": "2026-12-02T10:02:15Z"
     },
     "b0088-text-01": {
       "sourceHash": "3fa6c624dfc1ba759d4330a945f1ad00cd96fcce8c0baaf739050304ec274aac",
@@ -1004,16 +1004,16 @@
       "updatedAt": "2026-10-26T09:27:54Z"
     },
     "b0092-text-01": {
-      "sourceHash": "bd5629d573c0e5a37ced864179813be4012c065a38275aa72aa106ead15391f9",
-      "targetHash": "52acf2b858411f9582fc9352018f7633e4ba5631d203b408b3ba828b65bc00a2",
-      "machineHash": "52acf2b858411f9582fc9352018f7633e4ba5631d203b408b3ba828b65bc00a2",
-      "machineText": "Uji coba lokal: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run release.go --print-policy v3.2.0-nightly.20261102` menampilkan flag yang diturunkan.",
-      "status": "reviewed",
-      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run releas…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
+      "targetHash": "bc1a5548abecc48c01f243e7a0bb90c741416c86ee82016bdd401c354461c5f1",
+      "machineHash": "bc1a5548abecc48c01f243e7a0bb90c741416c86ee82016bdd401c354461c5f1",
+      "machineText": "Uji coba lokal (dry run): `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run release.go --print-policy v3.2.0-nightly.20261102` menampilkan flag yang diturunkan.",
+      "status": "machine-translated",
+      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run r…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:28Z"
+      "updatedAt": "2026-12-02T10:02:15Z"
     },
     "b0093-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
@@ -1148,28 +1148,28 @@
       "updatedAt": "2026-10-26T09:27:54Z"
     },
     "b0104-text-01": {
-      "sourceHash": "c62d88c6575b2cce08a5710a80faa0ce69e43e14678f718c41f81e8b073379ee",
-      "targetHash": "0494db43d86a918b02ba6b3f5597368263b05a849c8ab9a1bce16c835cc35db1",
-      "machineHash": "0494db43d86a918b02ba6b3f5597368263b05a849c8ab9a1bce16c835cc35db1",
-      "machineText": "**Perilaku saat gagal.** Jika gagal, gerbang ini berada dalam kondisi **tertutup**: jika API peringatan atau allowlist tidak dapat dibaca, rilis dua mingguan dihentikan. Saat gagal, gerbang tidak membuat tag apa pun dan menulis daftar pemblokir (beserta tautannya) ke ringkasan job. Jika variabel repositori `WEEKLY_STATUS_ISSUE` disetel, gerbang juga memperbarui sebuah komentar di satu-satunya issue \"Weekly release status\".",
+      "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
+      "targetHash": "9d20e3bb5c8f8ffa37f45bc19ccc09fd605f07d50c17a699f50dbb7bfdd4ac59",
+      "machineHash": "9d20e3bb5c8f8ffa37f45bc19ccc09fd605f07d50c17a699f50dbb7bfdd4ac59",
+      "machineText": "**Perilaku saat gagal.** Gate ini gagal dalam keadaan **tertutup**: jika API peringatan atau allowlist tidak dapat dibaca, rilis dua mingguan dihentikan. Saat gagal, gate tidak membuat tag apa pun, menulis daftarnya (beserta tautan) ke ringkasan job, dan memperbarui komentar pada satu-satunya issue \"Fortnightly release status\" jika variabel repositori `FORTNIGHTLY_STATUS_ISSUE` telah disetel.",
       "status": "machine-translated",
       "sourcePreview": "**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, t…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:50:02Z"
+      "updatedAt": "2026-12-02T10:02:15Z"
     },
     "b0105-text-01": {
-      "sourceHash": "16b367f2cd65e36d1178408f557617c3ada81ee93b0693928d523e9f2745309a",
-      "targetHash": "b26344d2b3ff6057eb24662567cfa6351c8d16a700a71998bed03fd610a3f714",
-      "machineHash": "b26344d2b3ff6057eb24662567cfa6351c8d16a700a71998bed03fd610a3f714",
-      "machineText": "**Penyiapan yang harus dilakukan pemilik di GitHub** (tidak ada yang dibuat secara otomatis): buat label `P0`, `release-blocker`, dan `regression`; buat issue \"Status rilis mingguan\" dan tetapkan `WEEKLY_STATUS_ISSUE` ke nomornya; berikan `WAILS_REPO_TOKEN` akses baca ke Issues, Pull requests, Administration (izin kolaborator), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories, dan Members organisasi, serta akses tulis ke Issues untuk komentar status. `GITHUB_TOKEN` bawaan tidak dapat membacanya.",
-      "status": "reviewed",
+      "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
+      "targetHash": "f17a8d04a486865887a372cc1f634193e8a23b7815090afb6f7900bfb8e122cc",
+      "machineHash": "f17a8d04a486865887a372cc1f634193e8a23b7815090afb6f7900bfb8e122cc",
+      "machineText": "**Penyiapan yang harus dilakukan pemilik di GitHub** (tidak ada yang dibuat secara otomatis): buat label `P0`, `release-blocker`, dan `regression`; buat issue \"Fortnightly release status\" lalu setel `FORTNIGHTLY_STATUS_ISSUE` ke nomor issue tersebut; berikan `WAILS_REPO_TOKEN` akses baca ke Issues, Pull requests, Administration (izin kolaborator), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories, dan Members organisasi, ditambah akses tulis Issues untuk komentar status. `GITHUB_TOKEN` bawaan tidak dapat membaca semua ini.",
+      "status": "machine-translated",
       "sourcePreview": "**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:28Z"
+      "updatedAt": "2026-12-02T10:02:15Z"
     },
     "b0106-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",

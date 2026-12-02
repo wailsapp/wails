@@ -12,7 +12,7 @@ Thanks for your interest in contributing! Wails has two active tracks. Pick the 
 ## v3
 
 - Source: the `v3/` directory on `master`. Target ordinary contributions at `master`; release branches are maintainer-managed.
-- Release scope: fixes and new features ship in the weekly release, which bumps the minor version (`vX.Y.0`); dated nightly pre-releases preview it. Urgent fixes ship as hotfixes, which bump the patch version. See the [release policy](docs/mpress/content/contributing/release-policy.md).
+- Release scope: fixes and new features ship in the fortnightly release, which bumps the minor version (`vX.Y.0`); dated nightly pre-releases preview it. Urgent fixes ship as hotfixes, which bump the patch version. See the [release policy](docs/mpress/content/contributing/release-policy.md).
 - Docs: [wails.io](https://wails.io/).
 - Detailed contributor guide: [wails.io/contributing](https://wails.io/contributing/).
 - **Documentation contributions:** [download M-Press and follow the contributor walkthrough](docs/mpress/content/contributing/documentation.md). You can preview and edit the docs without building Wails.

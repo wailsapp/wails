@@ -64,14 +64,14 @@ CLI、Go 模組與 npm 套件`@wailsio/runtime`採用**相同版本**，取自`v
 
 發布權限僅限專案負責人（請參閱治理文件）。貢獻者絕不建立標籤或發布版本；他們應在 PR 標題或 `## Release notes` 說明區段中描述使用者可見的變更。發布自動化會根據精確涵蓋已測試提交的範圍，從已合併的 PR 產生版本說明；`v3/UNRELEASED_CHANGELOG.md` 已移除。
 
-所有作業都由**Nightly + Weekly Release v3**（`.github/workflows/nightly-release-v3.yml`）執行。工具仍將雙週通道稱為`weekly`，因此這個名稱會出現在工作流程輸入、試執行指令、狀態 issue 及其變數中：
+所有作業皆由**Nightly + Fortnightly Release v3**（`.github/workflows/nightly-release-v3.yml`）執行：
 
 - <strong>夜間版（自動）</strong>於 UTC 15:00執行。未發布的變更記錄為空時會略過。
 - **雙週（自動）**：雪梨時間每隔一個星期日的20:00。GitHub cron 僅支援 UTC，且無法表達「每隔一週」，因此兩個 cron（UTC 09:00與10:00）每個星期日都會執行。只有當雪梨時間為20:00（已考量夏令時間），且當天星期日距離`FORTNIGHTLY_ANCHOR_SYDNEY`（2026年12月6日）恰為整數個雙週時，守衛作業才會繼續執行。雙週發布會通過發布閘門，選取最新的綠燈提交，遞增次版本號，並在不修改變更日誌的情況下為該提交建立標籤。接著它只更新`master`上的版本欄位（`version.txt`與執行階段套件版本），因此所選提交之後才合併的相依套件與鎖定檔更新都會保留。npm 從標籤發布，而不是從`master`發布。
 - <strong>手動。</strong>執行工作流程時使用`channel`、`dry_run`（預設開啟），並可選擇使用`release_version`。試執行會輸出版本、類型、GitHub 旗標、npm dist-tag 與版本資訊，而不會變更 GitHub 或 npm。
 - <strong>GA 或修補版本。</strong>設定`release_version`（`v3.0.0`、`v3.1.1`）。較舊版本線的修補版本也可以設定`ref: releases/...`；其發布提交會以 cherry-pick 方式帶回`master`。
 
-本機模擬執行：`cd v3/tasks/release && go run release.go --dry-run --channel weekly`；`go run release.go --print-policy v3.2.0-nightly.20261102`會顯示推導出的旗標。
+本機試執行：`cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`；`go run release.go --print-policy v3.2.0-nightly.20261102`會顯示推導出的旗標。
 
 ### 安全防護機制
 
@@ -90,9 +90,9 @@ CLI、Go 模組與 npm 套件`@wailsio/runtime`採用**相同版本**，取自`v
 
 **誰可以設定阻擋項目。**只有在某標籤最近一次的`labeled`事件（之後沒有`unlabeled`事件）是由`wailsapp/maintainers`團隊成員，或具有`maintain`／`admin`權限的協作者執行時，該標籤才會生效。其他任何人套用的相同標籤都會被忽略並記錄，因此外部人員無法阻擋或解除阻擋版本發布。自動套用的`high-priority`標籤刻意**不**採用。`taliesin-ai`等機器人帳號若具備`maintain`，即可通過允許清單；這是預期行為，分流代理程式可在提供佐證的情況下套用阻擋標籤。
 
-**失敗時的行為。**此關卡採用**失敗即封閉**原則：如果無法讀取警示 API 或允許清單，雙週發行就會停止。失敗時不會加上任何標籤，並會將清單（含連結）寫入作業摘要；如果已設定存放庫變數`WEEKLY_STATUS_ISSUE`，還會更新唯一一則「Weekly release status」issue 上的留言。
+**失敗時的行為。**此關卡採**失敗即封鎖**原則：若無法讀取警示 API 或允許清單，雙週發布就會停止。失敗時，它不會建立任何標籤，而是將清單（附連結）寫入工作摘要；若已設定儲存庫變數`FORTNIGHTLY_STATUS_ISSUE`，還會更新唯一一個「Fortnightly release status」issue 上的留言。
 
-**擁有者必須在 GitHub 上完成的設定**（系統不會自動建立任何項目）：建立`P0`、`release-blocker`和`regression`標籤；建立「每週發行狀態」問題，並將其編號設為`WEEKLY_STATUS_ISSUE`；授予`WAILS_REPO_TOKEN`對 Issues、Pull requests、Administration（協作者權限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories 及組織 Members 的讀取權限，並授予 Issues 寫入權限以張貼狀態留言。預設的`GITHUB_TOKEN`無法讀取這些項目。
+**擁有者必須在 GitHub 上完成的設定**（不會自動建立任何項目）：建立標籤`P0`、`release-blocker`和`regression`；建立「Fortnightly release status」issue，並將`FORTNIGHTLY_STATUS_ISSUE`設為該 issue 的編號；授予`WAILS_REPO_TOKEN`以下項目的讀取權限：Issues、Pull requests、Administration（協作者權限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories 及組織的 Members，另外還需要 Issues 寫入權限，用於狀態留言。預設的`GITHUB_TOKEN`無法讀取這些項目。
 
 **略過。**`override_reason`（工作流程手動派送輸入）會略過閘門。略過原因、執行者及每個被略過的阻擋項目都會寫入摘要和狀態問題。只有發行負責人應使用此功能。GitHub 無法將某項輸入限制為僅供一人使用，因此請在設有必要審核者的環境中執行發行作業（建議），讓略過閘門必須獲得明確核准。
 

@@ -64,14 +64,14 @@ Fortnightly releases are cut from `master`, but **not from its tip**: the workfl
 
 Release rights are limited to the project Lead (see the governance document). Contributors never tag or publish; they describe user-visible changes in PR titles or a `## Release notes` description section. Release automation generates notes from merged PRs in the exact tested commit range; `v3/UNRELEASED_CHANGELOG.md` has been removed.
 
-Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). The tooling still calls the fortnightly channel `weekly`, so that name appears in workflow inputs, the dry-run command, the status issue and its variable:
+Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml`):
 
 - **Nightly (automatic)** at 15:00 UTC. Skipped when the unreleased changelog is empty.
 - **Fortnightly (automatic)** at 20:00 Sydney time, every second Sunday. GitHub cron is UTC-only and cannot express "every other week", so two crons (09:00 and 10:00 UTC) run every Sunday and a guard job proceeds only when it is 20:00 in Sydney (DST-aware) on a Sunday a whole number of fortnights after `FORTNIGHTLY_ANCHOR_SYDNEY` (6 December 2026). The fortnightly release passes the release gate, selects the newest green commit, bumps the minor, tags that commit without touching the changelog, then updates only the version fields on `master` (`version.txt` and the runtime package versions), so dependency and lockfile updates merged after the selected commit are kept. npm publishes from the tag, not from `master`.
 - **Manual.** Run the workflow with `channel`, `dry_run` (default on) and optionally `release_version`. A dry run prints version, kind, GitHub flags, npm dist-tag and notes without touching GitHub or npm.
 - **GA or hotfix.** Set `release_version` (`v3.0.0`, `v3.1.1`). A hotfix for an older line can also set `ref: releases/...`; its release commit is cherry-picked back to `master`.
 
-Local dry run: `cd v3/tasks/release && go run release.go --dry-run --channel weekly`; `go run release.go --print-policy v3.2.0-nightly.20261102` shows the derived flags.
+Local dry run: `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`; `go run release.go --print-policy v3.2.0-nightly.20261102` shows the derived flags.
 
 ### Safety nets
 
@@ -90,9 +90,9 @@ The **fortnightly release** (never the nightly) refuses to tag while any of thes
 
 **Who can set a blocker.** A label counts only if its most recent `labeled` event (with no later `unlabeled`) was made by a member of the `wailsapp/maintainers` team or a collaborator with `maintain`/`admin` permission. The same label applied by anyone else is ignored and logged, so outsiders cannot block or unblock a release. The auto-applied `high-priority` label is deliberately **not** used. Bot accounts such as `taliesin-ai` pass the allowlist if they hold `maintain`; this is intended, and the triage agent may apply blocker labels with evidence.
 
-**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, the fortnightly release stops. On failure it tags nothing, writes the list (with links) to the job summary, and updates a comment on the single "Weekly release status" issue when the repository variable `WEEKLY_STATUS_ISSUE` is set.
+**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, the fortnightly release stops. On failure it tags nothing, writes the list (with links) to the job summary, and updates a comment on the single "Fortnightly release status" issue when the repository variable `FORTNIGHTLY_STATUS_ISSUE` is set.
 
-**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `release-blocker` and `regression`; create the "Weekly release status" issue and set `WEEKLY_STATUS_ISSUE` to its number; give `WAILS_REPO_TOKEN` read access to Issues, Pull requests, Administration (collaborator permission), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories and organisation Members, plus Issues write for the status comment. The default `GITHUB_TOKEN` cannot read these.
+**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `release-blocker` and `regression`; create the "Fortnightly release status" issue and set `FORTNIGHTLY_STATUS_ISSUE` to its number; give `WAILS_REPO_TOKEN` read access to Issues, Pull requests, Administration (collaborator permission), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories and organisation Members, plus Issues write for the status comment. The default `GITHUB_TOKEN` cannot read these.
 
 **Override.** `override_reason` (workflow-dispatch input) skips the gate. The reason, the actor and every skipped blocker are written to the summary and the status issue. Only the release Lead should use it. GitHub cannot restrict an input to one person, so run the release job in an environment with required reviewers (recommended) so an override needs explicit approval.
 

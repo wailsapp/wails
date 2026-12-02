@@ -944,16 +944,16 @@
       "updatedAt": "2026-11-02T23:47:13Z"
     },
     "b0087-text-01": {
-      "sourceHash": "5e7750e7819675ad8542c6c61a59747f490c4377f1547ea83e1590a090c28246",
-      "targetHash": "c27d8d2f9369519ca499920acb34a8c6803dd6f7855ae6a0097a4e59b9902334",
-      "machineHash": "c27d8d2f9369519ca499920acb34a8c6803dd6f7855ae6a0097a4e59b9902334",
-      "machineText": "所有操作都通过**Nightly + Weekly Release v3**（`.github/workflows/nightly-release-v3.yml`）运行。相关工具仍将双周版渠道称为`weekly`，因此该名称会出现在工作流输入、试运行命令、状态 issue 及其变量中：",
+      "sourceHash": "84d72f1fbad5203cece1217dbdf73c1246dd1fa596ef584c67674094b26d869b",
+      "targetHash": "6df81dc33dbe541ea985b114717e19514c0cb47df2af9c24222e08addebf3362",
+      "machineHash": "6df81dc33dbe541ea985b114717e19514c0cb47df2af9c24222e08addebf3362",
+      "machineText": "所有操作都通过**Nightly + Fortnightly Release v3**（`.github/workflows/nightly-release-v3.yml`）运行：",
       "status": "machine-translated",
-      "sourcePreview": "Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). T…",
+      "sourcePreview": "Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:49:41Z"
+      "updatedAt": "2026-12-02T10:02:02Z"
     },
     "b0088-text-01": {
       "sourceHash": "3fa6c624dfc1ba759d4330a945f1ad00cd96fcce8c0baaf739050304ec274aac",
@@ -1004,16 +1004,16 @@
       "updatedAt": "2026-10-26T09:26:50Z"
     },
     "b0092-text-01": {
-      "sourceHash": "bd5629d573c0e5a37ced864179813be4012c065a38275aa72aa106ead15391f9",
-      "targetHash": "1aecd905f9fe45d453760f67bd11ebea4a62b76e91a5d5f34d6c1d50c01f2539",
-      "machineHash": "1aecd905f9fe45d453760f67bd11ebea4a62b76e91a5d5f34d6c1d50c01f2539",
-      "machineText": "本地试运行：`cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`；`go run release.go --print-policy v3.2.0-nightly.20261102`会显示推导出的标志。",
-      "status": "reviewed",
-      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run releas…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
+      "targetHash": "98663570324fc517b867d2e8e181fb1e3bf0d3fb4ce2388db106e0d9e618a95d",
+      "machineHash": "98663570324fc517b867d2e8e181fb1e3bf0d3fb4ce2388db106e0d9e618a95d",
+      "machineText": "本地试运行：`cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`；`go run release.go --print-policy v3.2.0-nightly.20261102`会显示推导出的标志。",
+      "status": "machine-translated",
+      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run r…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:02Z"
     },
     "b0093-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
@@ -1148,28 +1148,28 @@
       "updatedAt": "2026-10-26T09:26:50Z"
     },
     "b0104-text-01": {
-      "sourceHash": "c62d88c6575b2cce08a5710a80faa0ce69e43e14678f718c41f81e8b073379ee",
-      "targetHash": "80ad2e20c84f969cbde9c434e366d279c3e414881e4bbffff5085aefcaa4144e",
-      "machineHash": "80ad2e20c84f969cbde9c434e366d279c3e414881e4bbffff5085aefcaa4144e",
-      "machineText": "**失败行为。**门禁采用**失败即阻断**原则：如果无法读取某个警报 API 或允许列表，双周版发布就会停止。失败时，它不会打任何标签，而是将问题列表（附链接）写入作业摘要；如果设置了仓库变量`WEEKLY_STATUS_ISSUE`，还会更新唯一的“Weekly release status”issue 上的一条评论。",
+      "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
+      "targetHash": "212acd9331eb12a1b44c3454152c65e26f688e8963756ba1dc74f7f226aeed1c",
+      "machineHash": "212acd9331eb12a1b44c3454152c65e26f688e8963756ba1dc74f7f226aeed1c",
+      "machineText": "**失败时的行为。**该门禁采用**失败即关闭**策略：如果无法读取某个告警 API 或允许列表，双周发布就会停止。失败时，它不会创建任何标签，而是将列表（附链接）写入作业摘要。如果设置了仓库变量`FORTNIGHTLY_STATUS_ISSUE`，它还会更新唯一的“Fortnightly release status”议题中的一条评论。",
       "status": "machine-translated",
       "sourcePreview": "**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, t…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:49:41Z"
+      "updatedAt": "2026-12-02T10:02:02Z"
     },
     "b0105-text-01": {
-      "sourceHash": "16b367f2cd65e36d1178408f557617c3ada81ee93b0693928d523e9f2745309a",
-      "targetHash": "68557c088623230727389aec9f19b6e1dad5bc15486a14a935a231dfa2472422",
-      "machineHash": "68557c088623230727389aec9f19b6e1dad5bc15486a14a935a231dfa2472422",
-      "machineText": "**负责人必须在 GitHub 上完成的设置**（不会自动创建任何内容）：创建`P0`、`release-blocker`和`regression`标签；创建“每周发布状态”议题，并将`WEEKLY_STATUS_ISSUE`设为其编号；授予`WAILS_REPO_TOKEN`对议题、拉取请求、管理（协作者权限）、Dependabot 警报、代码扫描警报、密钥扫描警报、仓库安全公告及组织成员的读取权限，并授予议题写入权限以发布状态评论。默认的`GITHUB_TOKEN`无法读取这些内容。",
-      "status": "reviewed",
+      "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
+      "targetHash": "b1b03857ebb4f4b38d5bc255e6d584810194efcd36ddd4ef7d94cca6bd0c5e93",
+      "machineHash": "b1b03857ebb4f4b38d5bc255e6d584810194efcd36ddd4ef7d94cca6bd0c5e93",
+      "machineText": "**所有者必须在 GitHub 上完成的设置**（这些内容都不会自动创建）：创建标签`P0`、`release-blocker`和`regression`；创建“Fortnightly release status”议题，并将`FORTNIGHTLY_STATUS_ISSUE`设置为该议题的编号；为`WAILS_REPO_TOKEN`授予以下各项的读取权限：Issues、Pull requests、Administration（协作者权限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories 以及组织的 Members。此外还需授予 Issues 写入权限，用于发布状态评论。默认的`GITHUB_TOKEN`无法读取这些内容。",
+      "status": "machine-translated",
       "sourcePreview": "**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:02Z"
     },
     "b0106-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",

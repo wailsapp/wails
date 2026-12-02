@@ -21,7 +21,7 @@ func TestGeneratedNotesReachReleaseAndTag(t *testing.T) {
 	for _, tagOnly := range []bool{false, true} {
 		name, version := "nightly", "v3.1.0-nightly.20261031"
 		if tagOnly {
-			name, version = "weekly", "v3.1.0"
+			name, version = "fortnightly", "v3.1.0"
 		}
 		t.Run(name, func(t *testing.T) {
 			cleanup, root := setupTestEnvironment(t)

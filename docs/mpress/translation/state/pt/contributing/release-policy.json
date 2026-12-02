@@ -944,16 +944,16 @@
       "updatedAt": "2026-11-02T23:47:19Z"
     },
     "b0087-text-01": {
-      "sourceHash": "5e7750e7819675ad8542c6c61a59747f490c4377f1547ea83e1590a090c28246",
-      "targetHash": "6881faecd5550560e62bd44226ae814c0026bf932806115234cd4520f8d33e04",
-      "machineHash": "6881faecd5550560e62bd44226ae814c0026bf932806115234cd4520f8d33e04",
-      "machineText": "Tudo é executado a partir de **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). As ferramentas ainda chamam o canal quinzenal de `weekly`, por isso esse nome aparece nas entradas do workflow, no comando de dry-run, na issue de status e na variável dela:",
+      "sourceHash": "84d72f1fbad5203cece1217dbdf73c1246dd1fa596ef584c67674094b26d869b",
+      "targetHash": "b356801e11920cc484cc7a247d260cac94ebd0aae26ca4e0b2c4a0a95102873a",
+      "machineHash": "b356801e11920cc484cc7a247d260cac94ebd0aae26ca4e0b2c4a0a95102873a",
+      "machineText": "Tudo é executado a partir de **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml`):",
       "status": "machine-translated",
-      "sourcePreview": "Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). T…",
+      "sourcePreview": "Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:47:29Z"
+      "updatedAt": "2026-12-02T10:01:32Z"
     },
     "b0088-text-01": {
       "sourceHash": "3fa6c624dfc1ba759d4330a945f1ad00cd96fcce8c0baaf739050304ec274aac",
@@ -1004,16 +1004,16 @@
       "updatedAt": "2026-10-26T09:27:53Z"
     },
     "b0092-text-01": {
-      "sourceHash": "bd5629d573c0e5a37ced864179813be4012c065a38275aa72aa106ead15391f9",
-      "targetHash": "3eb798bbb6a2fbe5426a16753cb05e038f2e3b315af867af80d4ccb451443f80",
-      "machineHash": "3eb798bbb6a2fbe5426a16753cb05e038f2e3b315af867af80d4ccb451443f80",
-      "machineText": "Simulação local: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run release.go --print-policy v3.2.0-nightly.20261102` mostra os sinalizadores derivados.",
-      "status": "reviewed",
-      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run releas…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
+      "targetHash": "33f0baddacc9f04be7df9990bfe9915123c6b9e1e41f2c54a45bde7017d80e43",
+      "machineHash": "33f0baddacc9f04be7df9990bfe9915123c6b9e1e41f2c54a45bde7017d80e43",
+      "machineText": "Simulação local: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run release.go --print-policy v3.2.0-nightly.20261102` mostra as flags derivadas.",
+      "status": "machine-translated",
+      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run r…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:01:32Z"
     },
     "b0093-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
@@ -1148,28 +1148,28 @@
       "updatedAt": "2026-10-26T09:27:53Z"
     },
     "b0104-text-01": {
-      "sourceHash": "c62d88c6575b2cce08a5710a80faa0ce69e43e14678f718c41f81e8b073379ee",
-      "targetHash": "533d20a290794d12e5eaa4b6a4ef5603f10993c463e4e247b30bd9bcaa574f73",
-      "machineHash": "533d20a290794d12e5eaa4b6a4ef5603f10993c463e4e247b30bd9bcaa574f73",
-      "machineText": "**Comportamento em caso de falha.** O portão falha no modo **fechado**: se uma API de alertas ou a lista de permissões não puder ser lida, o lançamento quinzenal é interrompido. Em caso de falha, nenhuma tag é criada e a lista (com links) é gravada no resumo do job. Se a variável de repositório `WEEKLY_STATUS_ISSUE` estiver definida, um comentário também é atualizado na issue única \"Weekly release status\".",
+      "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
+      "targetHash": "6b8046b0fb6be74693fa0059f037616214bc02f209f1e210e280508022cf1f4d",
+      "machineHash": "6b8046b0fb6be74693fa0059f037616214bc02f209f1e210e280508022cf1f4d",
+      "machineText": "**Comportamento em caso de falha.** O gate falha em modo **fechado**: se uma API de alertas ou a lista de permissões não puder ser lida, a release quinzenal é interrompida. Em caso de falha, ele não cria nenhuma tag, grava a lista (com links) no resumo do job e, quando a variável de repositório `FORTNIGHTLY_STATUS_ISSUE` está definida, atualiza um comentário na issue única \"Fortnightly release status\".",
       "status": "machine-translated",
       "sourcePreview": "**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, t…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:47:29Z"
+      "updatedAt": "2026-12-02T10:01:32Z"
     },
     "b0105-text-01": {
-      "sourceHash": "16b367f2cd65e36d1178408f557617c3ada81ee93b0693928d523e9f2745309a",
-      "targetHash": "f34512ee6945818dbb2681df52c26b51c8ebab3a05581d80c1092d639aade770",
-      "machineHash": "f34512ee6945818dbb2681df52c26b51c8ebab3a05581d80c1092d639aade770",
-      "machineText": "**Configuração que o proprietário deve realizar no GitHub** (nada é criado automaticamente): crie os rótulos `P0`, `release-blocker` e `regression`; crie a issue \"Status do lançamento semanal\" e defina `WEEKLY_STATUS_ISSUE` com o número dela; conceda a `WAILS_REPO_TOKEN` acesso de leitura a Issues, Pull requests, Administration (permissão de colaborador), alertas do Dependabot, alertas de análise de código, alertas de verificação de segredos, avisos de segurança do repositório e membros da organização, além de acesso de gravação a Issues para o comentário de status. O `GITHUB_TOKEN` padrão não pode ler esses dados.",
-      "status": "reviewed",
+      "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
+      "targetHash": "b265b04926ecfb6adc9be031a2914e164dea85d6dac705cf12aa7de7d98d6b63",
+      "machineHash": "b265b04926ecfb6adc9be031a2914e164dea85d6dac705cf12aa7de7d98d6b63",
+      "machineText": "**Configuração que o proprietário precisa fazer no GitHub** (nada é criado automaticamente): crie os rótulos `P0`, `release-blocker` e `regression`; crie a issue \"Fortnightly release status\" e defina `FORTNIGHTLY_STATUS_ISSUE` com o número dela; conceda a `WAILS_REPO_TOKEN` acesso de leitura a Issues, Pull requests, Administration (permissão de colaborador), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories e Members da organização, além de acesso de escrita em Issues para o comentário de status. O `GITHUB_TOKEN` padrão não consegue ler esses dados.",
+      "status": "machine-translated",
       "sourcePreview": "**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:01:32Z"
     },
     "b0106-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",

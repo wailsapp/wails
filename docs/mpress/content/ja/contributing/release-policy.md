@@ -64,14 +64,14 @@ CLI、Go モジュール、npm パッケージ `@wailsio/runtime` は、`v3/inte
 
 リリース権限はプロジェクトリードに限定されます（ガバナンス文書を参照）。コントリビューターがタグ付けや公開を行うことはありません。ユーザー向けの変更内容は、PR のタイトルまたは `## Release notes` 説明セクションに記載します。リリース自動化は、厳密にテストされたコミット範囲内のマージ済み PR からリリースノートを生成します。`v3/UNRELEASED_CHANGELOG.md` は削除されました。
 
-すべての処理は **Nightly + Weekly Release v3**（`.github/workflows/nightly-release-v3.yml`）から実行されます。ツールでは隔週チャネルを今も `weekly` と呼んでいるため、この名前はワークフローの入力、ドライランのコマンド、ステータス Issue とその変数に登場します。
+すべての処理は **Nightly + Fortnightly Release v3**（`.github/workflows/nightly-release-v3.yml`）から実行されます：
 
 - <strong>ナイトリー（自動）</strong>は 15:00 UTC に実行されます。未リリースの変更履歴が空の場合はスキップされます。
 - **隔週（自動）**：隔週の日曜日、シドニー時間の 20:00 に実行されます。GitHub の cron は UTC にしか対応しておらず、「隔週」を表現できません。そのため、2 つの cron（UTC の 09:00 と 10:00）が毎週日曜日に実行され、ガードジョブは、シドニー時間で（夏時間を考慮して）20:00 であり、かつその日曜日が `FORTNIGHTLY_ANCHOR_SYDNEY`（2026 年 12 月 6 日）からちょうど 2 週間の整数倍後にあたる場合にのみ処理を続行します。隔週リリースはリリースゲートを通過したうえで、最新のグリーンなコミットを選択し、マイナーバージョンを上げ、変更履歴には手を加えずにそのコミットにタグを付けます。その後、`master` 上のバージョンフィールド（`version.txt` とランタイムパッケージのバージョン）のみを更新します。このため、選択したコミットより後にマージされた依存関係とロックファイルの更新はそのまま残ります。npm へは `master` からではなく、タグから公開されます。
 - **手動。** `channel`、`dry_run`（デフォルトでオン）、必要に応じて `release_version` を指定してワークフローを実行します。ドライランでは GitHub や npm に変更を加えず、バージョン、種類、GitHub フラグ、npm dist-tag、リリースノートを出力します。
 - **GA または hotfix。** `release_version`（`v3.0.0`、`v3.1.1`）を設定します。古いリリースライン向けの hotfix では `ref: releases/...` も設定できます。そのリリースコミットは `master` にチェリーピックで戻されます。
 
-ローカルでのドライラン: `cd v3/tasks/release && go run release.go --dry-run --channel weekly`。`go run release.go --print-policy v3.2.0-nightly.20261102`を指定すると、導出されたフラグが表示されます。
+ローカルでのドライラン：`cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`。`go run release.go --print-policy v3.2.0-nightly.20261102` は導出されたフラグを表示します。
 
 ### 安全策
 
@@ -90,9 +90,9 @@ CLI、Go モジュール、npm パッケージ `@wailsio/runtime` は、`v3/inte
 
 **ブロッカーを設定できるユーザー。** ラベルがブロッカーとして扱われるのは、そのラベルの最新の `labeled` イベント（後続の `unlabeled` がないもの）が、`wailsapp/maintainers` チームのメンバー、または `maintain`/`admin` 権限を持つコラボレーターによって実行された場合のみです。それ以外のユーザーが同じラベルを適用しても無視され、ログに記録されるため、外部ユーザーがリリースをブロックしたり、ブロックを解除したりすることはできません。自動適用される `high-priority` ラベルは、意図的に使用対象に**含めていません**。`taliesin-ai` などのボットアカウントは、`maintain` を保持していれば許可リストを通過します。これは意図した動作であり、トリアージエージェントは根拠を添えてブロッカーラベルを適用できます。
 
-**失敗時の動作** ゲートは**フェイルクローズ**で動作します。アラート API または許可リストを読み取れない場合、隔週リリースは停止します。失敗時は何もタグ付けせず、該当する項目の一覧（リンク付き）をジョブサマリーに書き込みます。また、リポジトリ変数 `WEEKLY_STATUS_ISSUE` が設定されている場合は、唯一の「Weekly release status」Issue のコメントを更新します。
+**失敗時の動作** ゲートは**フェイルクローズ**で動作します。アラート API または許可リストを読み取れない場合、隔週リリースは停止します。失敗時には何もタグ付けせず、一覧（リンク付き）をジョブサマリーに書き込みます。さらに、リポジトリ変数 `FORTNIGHTLY_STATUS_ISSUE` が設定されている場合は、単一の「Fortnightly release status」issue 上のコメントを更新します。
 
-**オーナーが GitHub 上で行う必要がある設定**（自動的には何も作成されません）: `P0`、`release-blocker`、`regression`の各ラベルを作成します。「Weekly release status」issue を作成し、その番号を`WEEKLY_STATUS_ISSUE`に設定します。`WAILS_REPO_TOKEN`に、Issues、Pull requests、Administration（コラボレーター権限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories、organization Members の読み取り権限と、ステータスコメント用の Issues 書き込み権限を付与します。デフォルトの`GITHUB_TOKEN`では、これらを読み取れません。
+**オーナーが GitHub 上で行う必要がある設定**（自動では何も作成されません）：ラベル `P0`、`release-blocker`、`regression` を作成します。「Fortnightly release status」issue を作成し、`FORTNIGHTLY_STATUS_ISSUE` にその番号を設定します。`WAILS_REPO_TOKEN` に、Issues、Pull requests、Administration（コラボレーター権限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories、および組織の Members への読み取りアクセス権を付与し、加えてステータスコメント用に Issues の書き込み権限を付与します。デフォルトの `GITHUB_TOKEN` ではこれらを読み取れません。
 
 **オーバーライド。**`override_reason`（workflow-dispatch の入力）を指定すると、ゲートをスキップします。理由、実行者、およびスキップされたすべてのブロッカーが、サマリーとステータス issue に書き込まれます。これはリリース Lead のみが使用してください。GitHub では入力の使用者を 1 人に制限できないため、オーバーライドに明示的な承認が必要となるよう、必須レビュー担当者を設定した environment でリリースジョブを実行することを推奨します。
 

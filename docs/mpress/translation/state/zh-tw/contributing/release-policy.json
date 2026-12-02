@@ -944,16 +944,16 @@
       "updatedAt": "2026-11-02T23:47:13Z"
     },
     "b0087-text-01": {
-      "sourceHash": "5e7750e7819675ad8542c6c61a59747f490c4377f1547ea83e1590a090c28246",
-      "targetHash": "ae108bb49a9b1151b8d4391ca6146e740432a692d5c723241a6341cc4c29e34e",
-      "machineHash": "ae108bb49a9b1151b8d4391ca6146e740432a692d5c723241a6341cc4c29e34e",
-      "machineText": "所有作業都由**Nightly + Weekly Release v3**（`.github/workflows/nightly-release-v3.yml`）執行。工具仍將雙週通道稱為`weekly`，因此這個名稱會出現在工作流程輸入、試執行指令、狀態 issue 及其變數中：",
+      "sourceHash": "84d72f1fbad5203cece1217dbdf73c1246dd1fa596ef584c67674094b26d869b",
+      "targetHash": "42ec56648f430c92ff6837e7372306d17c7d17e2ba88c266688d11d109529cfa",
+      "machineHash": "42ec56648f430c92ff6837e7372306d17c7d17e2ba88c266688d11d109529cfa",
+      "machineText": "所有作業皆由**Nightly + Fortnightly Release v3**（`.github/workflows/nightly-release-v3.yml`）執行：",
       "status": "machine-translated",
-      "sourcePreview": "Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). T…",
+      "sourcePreview": "Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:49:46Z"
+      "updatedAt": "2026-12-02T10:02:04Z"
     },
     "b0088-text-01": {
       "sourceHash": "3fa6c624dfc1ba759d4330a945f1ad00cd96fcce8c0baaf739050304ec274aac",
@@ -1004,16 +1004,16 @@
       "updatedAt": "2026-10-26T09:26:52Z"
     },
     "b0092-text-01": {
-      "sourceHash": "bd5629d573c0e5a37ced864179813be4012c065a38275aa72aa106ead15391f9",
-      "targetHash": "53373a6ebabedd4069a317371dfe6a581e3579c251c907d63b9b75cdf204c796",
-      "machineHash": "53373a6ebabedd4069a317371dfe6a581e3579c251c907d63b9b75cdf204c796",
-      "machineText": "本機模擬執行：`cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`；`go run release.go --print-policy v3.2.0-nightly.20261102`會顯示推導出的旗標。",
-      "status": "reviewed",
-      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run releas…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
+      "targetHash": "d7bb064b71ae5861e6b10401f81de7c34a31a0f754348dfba6ef531decb366cb",
+      "machineHash": "d7bb064b71ae5861e6b10401f81de7c34a31a0f754348dfba6ef531decb366cb",
+      "machineText": "本機試執行：`cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`；`go run release.go --print-policy v3.2.0-nightly.20261102`會顯示推導出的旗標。",
+      "status": "machine-translated",
+      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run r…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:04Z"
     },
     "b0093-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
@@ -1148,28 +1148,28 @@
       "updatedAt": "2026-10-26T09:26:52Z"
     },
     "b0104-text-01": {
-      "sourceHash": "c62d88c6575b2cce08a5710a80faa0ce69e43e14678f718c41f81e8b073379ee",
-      "targetHash": "b1cb1ec4e0fdda658e53a33a07f03340f6153855f43cc450c771a22564c039a7",
-      "machineHash": "b1cb1ec4e0fdda658e53a33a07f03340f6153855f43cc450c771a22564c039a7",
-      "machineText": "**失敗時的行為。**此關卡採用**失敗即封閉**原則：如果無法讀取警示 API 或允許清單，雙週發行就會停止。失敗時不會加上任何標籤，並會將清單（含連結）寫入作業摘要；如果已設定存放庫變數`WEEKLY_STATUS_ISSUE`，還會更新唯一一則「Weekly release status」issue 上的留言。",
+      "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
+      "targetHash": "2fd1f85392b37aaf87ba1def03291d54dcdeabc39113b1b5ea34c5eca421321d",
+      "machineHash": "2fd1f85392b37aaf87ba1def03291d54dcdeabc39113b1b5ea34c5eca421321d",
+      "machineText": "**失敗時的行為。**此關卡採**失敗即封鎖**原則：若無法讀取警示 API 或允許清單，雙週發布就會停止。失敗時，它不會建立任何標籤，而是將清單（附連結）寫入工作摘要；若已設定儲存庫變數`FORTNIGHTLY_STATUS_ISSUE`，還會更新唯一一個「Fortnightly release status」issue 上的留言。",
       "status": "machine-translated",
       "sourcePreview": "**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, t…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:49:46Z"
+      "updatedAt": "2026-12-02T10:02:04Z"
     },
     "b0105-text-01": {
-      "sourceHash": "16b367f2cd65e36d1178408f557617c3ada81ee93b0693928d523e9f2745309a",
-      "targetHash": "e73d8b973d83977bcd391c42498e2835e506f7a2323b1a1499e5a3e5045ce892",
-      "machineHash": "e73d8b973d83977bcd391c42498e2835e506f7a2323b1a1499e5a3e5045ce892",
-      "machineText": "**擁有者必須在 GitHub 上完成的設定**（系統不會自動建立任何項目）：建立`P0`、`release-blocker`和`regression`標籤；建立「每週發行狀態」問題，並將其編號設為`WEEKLY_STATUS_ISSUE`；授予`WAILS_REPO_TOKEN`對 Issues、Pull requests、Administration（協作者權限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories 及組織 Members 的讀取權限，並授予 Issues 寫入權限以張貼狀態留言。預設的`GITHUB_TOKEN`無法讀取這些項目。",
-      "status": "reviewed",
+      "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
+      "targetHash": "bb5f5344f409c3c47e3f7677997284433c88dff29ab8410710912dabd70148f4",
+      "machineHash": "bb5f5344f409c3c47e3f7677997284433c88dff29ab8410710912dabd70148f4",
+      "machineText": "**擁有者必須在 GitHub 上完成的設定**（不會自動建立任何項目）：建立標籤`P0`、`release-blocker`和`regression`；建立「Fortnightly release status」issue，並將`FORTNIGHTLY_STATUS_ISSUE`設為該 issue 的編號；授予`WAILS_REPO_TOKEN`以下項目的讀取權限：Issues、Pull requests、Administration（協作者權限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories 及組織的 Members，另外還需要 Issues 寫入權限，用於狀態留言。預設的`GITHUB_TOKEN`無法讀取這些項目。",
+      "status": "machine-translated",
       "sourcePreview": "**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:04Z"
     },
     "b0106-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",

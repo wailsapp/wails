@@ -944,16 +944,16 @@
       "updatedAt": "2026-11-02T23:47:13Z"
     },
     "b0087-text-01": {
-      "sourceHash": "5e7750e7819675ad8542c6c61a59747f490c4377f1547ea83e1590a090c28246",
-      "targetHash": "c185305eab061fd9afca79a1b4ef6a3c263ef05b372d50b1b338739365246080",
-      "machineHash": "c185305eab061fd9afca79a1b4ef6a3c263ef05b372d50b1b338739365246080",
-      "machineText": "すべての処理は **Nightly + Weekly Release v3**（`.github/workflows/nightly-release-v3.yml`）から実行されます。ツールでは隔週チャネルを今も `weekly` と呼んでいるため、この名前はワークフローの入力、ドライランのコマンド、ステータス Issue とその変数に登場します。",
+      "sourceHash": "84d72f1fbad5203cece1217dbdf73c1246dd1fa596ef584c67674094b26d869b",
+      "targetHash": "9a926c80f3ed1058e9bb2b2eff34706ab0619b55ac9248532224808c60f054f1",
+      "machineHash": "9a926c80f3ed1058e9bb2b2eff34706ab0619b55ac9248532224808c60f054f1",
+      "machineText": "すべての処理は **Nightly + Fortnightly Release v3**（`.github/workflows/nightly-release-v3.yml`）から実行されます：",
       "status": "machine-translated",
-      "sourcePreview": "Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). T…",
+      "sourcePreview": "Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:48:42Z"
+      "updatedAt": "2026-12-02T10:01:49Z"
     },
     "b0088-text-01": {
       "sourceHash": "3fa6c624dfc1ba759d4330a945f1ad00cd96fcce8c0baaf739050304ec274aac",
@@ -1004,16 +1004,16 @@
       "updatedAt": "2026-10-26T09:26:53Z"
     },
     "b0092-text-01": {
-      "sourceHash": "bd5629d573c0e5a37ced864179813be4012c065a38275aa72aa106ead15391f9",
-      "targetHash": "5452e6505545d676111aafdfe1a6ef3ca7c6ee9282337746624bb8be4233319f",
-      "machineHash": "5452e6505545d676111aafdfe1a6ef3ca7c6ee9282337746624bb8be4233319f",
-      "machineText": "ローカルでのドライラン: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`。`go run release.go --print-policy v3.2.0-nightly.20261102`を指定すると、導出されたフラグが表示されます。",
-      "status": "reviewed",
-      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run releas…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
+      "targetHash": "c607433b359a0eee0bb3b1ecf4b19796a2d9c807aba176a61e751cff56e43efa",
+      "machineHash": "c607433b359a0eee0bb3b1ecf4b19796a2d9c807aba176a61e751cff56e43efa",
+      "machineText": "ローカルでのドライラン：`cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`。`go run release.go --print-policy v3.2.0-nightly.20261102` は導出されたフラグを表示します。",
+      "status": "machine-translated",
+      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run r…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:01:49Z"
     },
     "b0093-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
@@ -1148,28 +1148,28 @@
       "updatedAt": "2026-10-26T09:26:53Z"
     },
     "b0104-text-01": {
-      "sourceHash": "c62d88c6575b2cce08a5710a80faa0ce69e43e14678f718c41f81e8b073379ee",
-      "targetHash": "a866bf36697c19cb8179017bf0a9c9f505ecfc60856e5adea176e9e00fb4a60c",
-      "machineHash": "a866bf36697c19cb8179017bf0a9c9f505ecfc60856e5adea176e9e00fb4a60c",
-      "machineText": "**失敗時の動作** ゲートは**フェイルクローズ**で動作します。アラート API または許可リストを読み取れない場合、隔週リリースは停止します。失敗時は何もタグ付けせず、該当する項目の一覧（リンク付き）をジョブサマリーに書き込みます。また、リポジトリ変数 `WEEKLY_STATUS_ISSUE` が設定されている場合は、唯一の「Weekly release status」Issue のコメントを更新します。",
+      "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
+      "targetHash": "48e0a3742559f35f071b320f864ef9d7b83acb4a621a3f53d697fd33eb50e08e",
+      "machineHash": "48e0a3742559f35f071b320f864ef9d7b83acb4a621a3f53d697fd33eb50e08e",
+      "machineText": "**失敗時の動作** ゲートは**フェイルクローズ**で動作します。アラート API または許可リストを読み取れない場合、隔週リリースは停止します。失敗時には何もタグ付けせず、一覧（リンク付き）をジョブサマリーに書き込みます。さらに、リポジトリ変数 `FORTNIGHTLY_STATUS_ISSUE` が設定されている場合は、単一の「Fortnightly release status」issue 上のコメントを更新します。",
       "status": "machine-translated",
       "sourcePreview": "**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, t…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:48:42Z"
+      "updatedAt": "2026-12-02T10:01:49Z"
     },
     "b0105-text-01": {
-      "sourceHash": "16b367f2cd65e36d1178408f557617c3ada81ee93b0693928d523e9f2745309a",
-      "targetHash": "d3063e92741eab2e501d8317c76bb4630db27803a3c4ff613b664b52c95f1051",
-      "machineHash": "d3063e92741eab2e501d8317c76bb4630db27803a3c4ff613b664b52c95f1051",
-      "machineText": "**オーナーが GitHub 上で行う必要がある設定**（自動的には何も作成されません）: `P0`、`release-blocker`、`regression`の各ラベルを作成します。「Weekly release status」issue を作成し、その番号を`WEEKLY_STATUS_ISSUE`に設定します。`WAILS_REPO_TOKEN`に、Issues、Pull requests、Administration（コラボレーター権限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories、organization Members の読み取り権限と、ステータスコメント用の Issues 書き込み権限を付与します。デフォルトの`GITHUB_TOKEN`では、これらを読み取れません。",
-      "status": "reviewed",
+      "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
+      "targetHash": "bf783fd22176eee53cc3010d530d3353918c3e34b5551329aa58b7d34f5492d8",
+      "machineHash": "bf783fd22176eee53cc3010d530d3353918c3e34b5551329aa58b7d34f5492d8",
+      "machineText": "**オーナーが GitHub 上で行う必要がある設定**（自動では何も作成されません）：ラベル `P0`、`release-blocker`、`regression` を作成します。「Fortnightly release status」issue を作成し、`FORTNIGHTLY_STATUS_ISSUE` にその番号を設定します。`WAILS_REPO_TOKEN` に、Issues、Pull requests、Administration（コラボレーター権限）、Dependabot alerts、Code scanning alerts、Secret scanning alerts、Repository security advisories、および組織の Members への読み取りアクセス権を付与し、加えてステータスコメント用に Issues の書き込み権限を付与します。デフォルトの `GITHUB_TOKEN` ではこれらを読み取れません。",
+      "status": "machine-translated",
       "sourcePreview": "**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:01:49Z"
     },
     "b0106-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",

@@ -944,16 +944,16 @@
       "updatedAt": "2026-11-02T23:47:13Z"
     },
     "b0087-text-01": {
-      "sourceHash": "5e7750e7819675ad8542c6c61a59747f490c4377f1547ea83e1590a090c28246",
-      "targetHash": "f17ede4611055c8efba0166a4f21e06fdbaedc650d8b58151c9c64b10a54407d",
-      "machineHash": "f17ede4611055c8efba0166a4f21e06fdbaedc650d8b58151c9c64b10a54407d",
-      "machineText": "모든 작업은 **Nightly + Weekly Release v3**(`.github/workflows/nightly-release-v3.yml`)에서 실행됩니다. 도구에서는 여전히 격주 채널을 `weekly`(이)라고 부르므로, 이 이름이 워크플로 입력, 드라이런 명령, 상태 이슈와 해당 변수에 나타납니다.",
+      "sourceHash": "84d72f1fbad5203cece1217dbdf73c1246dd1fa596ef584c67674094b26d869b",
+      "targetHash": "472f9ff4f3526e7e8e32334ec8b639851aad2dad15f5163cdf5592d8d8fde263",
+      "machineHash": "472f9ff4f3526e7e8e32334ec8b639851aad2dad15f5163cdf5592d8d8fde263",
+      "machineText": "모든 작업은 **Nightly + Fortnightly Release v3**(`.github/workflows/nightly-release-v3.yml`)에서 실행됩니다:",
       "status": "machine-translated",
-      "sourcePreview": "Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`). T…",
+      "sourcePreview": "Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:48:54Z"
+      "updatedAt": "2026-12-02T10:02:01Z"
     },
     "b0088-text-01": {
       "sourceHash": "3fa6c624dfc1ba759d4330a945f1ad00cd96fcce8c0baaf739050304ec274aac",
@@ -1004,16 +1004,16 @@
       "updatedAt": "2026-10-26T09:26:52Z"
     },
     "b0092-text-01": {
-      "sourceHash": "bd5629d573c0e5a37ced864179813be4012c065a38275aa72aa106ead15391f9",
-      "targetHash": "b2dadcb6c8bf257f6e83c2c4d991b095f137c0d115529ca8b6f8e68d1a4a215c",
-      "machineHash": "b2dadcb6c8bf257f6e83c2c4d991b095f137c0d115529ca8b6f8e68d1a4a215c",
-      "machineText": "로컬 드라이런: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`. 파생된 플래그는 `go run release.go --print-policy v3.2.0-nightly.20261102`에서 확인할 수 있습니다.",
-      "status": "reviewed",
-      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run releas…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
+      "targetHash": "f5ffb0775b5e57e703e9ce0236e537668b667095359958f54fa43caac72f3758",
+      "machineHash": "f5ffb0775b5e57e703e9ce0236e537668b667095359958f54fa43caac72f3758",
+      "machineText": "로컬 드라이 런: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`. `go run release.go --print-policy v3.2.0-nightly.20261102` 명령은 도출된 플래그를 표시합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run r…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:01Z"
     },
     "b0093-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
@@ -1148,28 +1148,28 @@
       "updatedAt": "2026-10-26T09:26:52Z"
     },
     "b0104-text-01": {
-      "sourceHash": "c62d88c6575b2cce08a5710a80faa0ce69e43e14678f718c41f81e8b073379ee",
-      "targetHash": "a61fd66e8bad940977cde157fd4ba55956c38847bf2d6a664e364da113009042",
-      "machineHash": "a61fd66e8bad940977cde157fd4ba55956c38847bf2d6a664e364da113009042",
-      "machineText": "**실패 시 동작.** 게이트는 실패 시 **차단** 방식으로 동작합니다. 알림 API나 허용 목록을 읽을 수 없으면 격주 릴리스가 중단됩니다. 실패하면 아무것도 태그하지 않고, 목록(링크 포함)을 작업 요약에 기록하며, 저장소 변수 `WEEKLY_STATUS_ISSUE`이(가) 설정된 경우 단일 \"Weekly release status\" 이슈의 댓글을 업데이트합니다.",
+      "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
+      "targetHash": "a66caf3c30c456dd9da96cd89f1fd685a429389ae09858ab4565e96c4e7ed375",
+      "machineHash": "a66caf3c30c456dd9da96cd89f1fd685a429389ae09858ab4565e96c4e7ed375",
+      "machineText": "**실패 시 동작.** 게이트는 실패 시 **차단** 방식으로 동작합니다. 알림 API나 허용 목록을 읽을 수 없으면 격주 릴리스가 중단됩니다. 실패하면 아무것도 태그하지 않고, 목록을 링크와 함께 작업 요약에 기록하며, `FORTNIGHTLY_STATUS_ISSUE` 저장소 변수가 설정되어 있으면 단일 \"Fortnightly release status\" 이슈의 댓글을 업데이트합니다.",
       "status": "machine-translated",
       "sourcePreview": "**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, t…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-01T22:48:54Z"
+      "updatedAt": "2026-12-02T10:02:01Z"
     },
     "b0105-text-01": {
-      "sourceHash": "16b367f2cd65e36d1178408f557617c3ada81ee93b0693928d523e9f2745309a",
-      "targetHash": "20a43b7e5196f5d78234f43ef5431bd496571867950e8cfc29acb494f196dfff",
-      "machineHash": "20a43b7e5196f5d78234f43ef5431bd496571867950e8cfc29acb494f196dfff",
-      "machineText": "**GitHub에서 소유자가 수행해야 하는 설정**(자동으로 생성되는 항목은 없음): `P0`, `release-blocker`, `regression` 레이블을 생성합니다. \"주간 릴리스 상태\" 이슈를 생성하고 `WEEKLY_STATUS_ISSUE`를 해당 이슈 번호로 설정합니다. `WAILS_REPO_TOKEN`에 Issues, Pull requests, Administration(협업자 권한), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories 및 조직 Members에 대한 읽기 권한과 상태 댓글 작성을 위한 Issues 쓰기 권한을 부여합니다. 기본 `GITHUB_TOKEN`는 이러한 항목을 읽을 수 없습니다.",
-      "status": "reviewed",
+      "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
+      "targetHash": "71256e6158fc8da7f50b492fba218870893f85a7f589966d733f2e508d90c408",
+      "machineHash": "71256e6158fc8da7f50b492fba218870893f85a7f589966d733f2e508d90c408",
+      "machineText": "**소유자가 GitHub에서 직접 해야 하는 설정**(자동으로 생성되는 항목은 없습니다): `P0`, `release-blocker`, `regression` 레이블을 만듭니다. \"Fortnightly release status\" 이슈를 만들고 `FORTNIGHTLY_STATUS_ISSUE` 값을 해당 이슈 번호로 설정합니다. `WAILS_REPO_TOKEN`에 Issues, Pull requests, Administration(협업자 권한), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories 및 조직 Members에 대한 읽기 권한을 부여하고, 상태 댓글 작성을 위해 Issues 쓰기 권한도 부여합니다. 기본 `GITHUB_TOKEN`은(는) 이 항목들을 읽을 수 없습니다.",
+      "status": "machine-translated",
       "sourcePreview": "**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:01Z"
     },
     "b0106-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",

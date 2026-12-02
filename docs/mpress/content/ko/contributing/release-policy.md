@@ -64,14 +64,14 @@ CLI, Go 모듈 및 npm 패키지 `@wailsio/runtime`에는 `v3/internal/version/v
 
 릴리스 권한은 프로젝트 리드로 제한됩니다(거버넌스 문서 참조). 기여자는 태그를 지정하거나 게시하지 않으며, PR 제목이나 `## Release notes` 설명 섹션에 사용자에게 표시되는 변경 사항을 기술합니다. 릴리스 자동화는 정확히 테스트한 커밋 범위에 병합된 PR을 바탕으로 릴리스 노트를 생성합니다. `v3/UNRELEASED_CHANGELOG.md`은(는) 제거되었습니다.
 
-모든 작업은 **Nightly + Weekly Release v3**(`.github/workflows/nightly-release-v3.yml`)에서 실행됩니다. 도구에서는 여전히 격주 채널을 `weekly`(이)라고 부르므로, 이 이름이 워크플로 입력, 드라이런 명령, 상태 이슈와 해당 변수에 나타납니다.
+모든 작업은 **Nightly + Fortnightly Release v3**(`.github/workflows/nightly-release-v3.yml`)에서 실행됩니다:
 
 - <strong>나이틀리(자동)</strong>는 UTC 15:00에 실행됩니다. 미릴리스 변경 로그가 비어 있으면 건너뜁니다.
 - **격주(자동)**: 격주 일요일 시드니 시간 20:00에 실행됩니다. GitHub cron은 UTC만 지원하며 "격주"를 표현할 수 없습니다. 그래서 두 개의 cron(UTC 09:00 및 10:00)이 매주 일요일에 실행되고, 가드 작업은 시드니 시간(일광 절약 시간 반영)으로 20:00이면서 `FORTNIGHTLY_ANCHOR_SYDNEY`(2026년 12월 6일)로부터 2주의 정수배만큼 지난 일요일인 경우에만 진행됩니다. 격주 릴리스는 릴리스 게이트를 통과한 뒤 CI를 통과한 가장 최신 커밋을 선택하고 마이너 버전을 올립니다. 이어서 변경 로그를 건드리지 않고 해당 커밋에 태그를 지정한 다음, `master`에서 버전 필드(`version.txt` 및 런타임 패키지 버전)만 업데이트합니다. 따라서 선택된 커밋 이후에 병합된 의존성 및 lockfile 업데이트는 그대로 유지됩니다. npm 패키지는 `master`이 아니라 태그에서 게시됩니다.
 - **수동.** `channel`, `dry_run`(기본적으로 켜짐), 선택적으로 `release_version`을 지정해 워크플로를 실행합니다. 시험 실행은 GitHub 또는 npm을 변경하지 않고 버전, 종류, GitHub 플래그, npm dist-tag 및 노트를 출력합니다.
 - **GA 또는 핫픽스.** `release_version`(`v3.0.0`, `v3.1.1`)을 설정합니다. 이전 릴리스 계열의 핫픽스에는 `ref: releases/...`도 설정할 수 있으며, 해당 릴리스 커밋은 `master`에 다시 체리픽됩니다.
 
-로컬 드라이런: `cd v3/tasks/release && go run release.go --dry-run --channel weekly`. 파생된 플래그는 `go run release.go --print-policy v3.2.0-nightly.20261102`에서 확인할 수 있습니다.
+로컬 드라이 런: `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`. `go run release.go --print-policy v3.2.0-nightly.20261102` 명령은 도출된 플래그를 표시합니다.
 
 ### 안전장치
 
@@ -90,9 +90,9 @@ CLI, Go 모듈 및 npm 패키지 `@wailsio/runtime`에는 `v3/internal/version/v
 
 **차단자를 설정할 수 있는 사람.** 레이블은 가장 최근의 `labeled` 이벤트(그 이후에 `unlabeled` 이벤트가 없는 경우)를 `wailsapp/maintainers` 팀의 구성원이나 `maintain`/`admin` 권한을 가진 협업자가 수행한 경우에만 차단자로 인정됩니다. 다른 사람이 같은 레이블을 적용하면 무시되고 로그에 기록되므로 외부인은 릴리스를 차단하거나 차단을 해제할 수 없습니다. 자동으로 적용되는 `high-priority` 레이블은 의도적으로 사용하지 **않습니다**. `taliesin-ai` 같은 봇 계정도 `maintain` 권한이 있으면 허용 목록 검사를 통과합니다. 이는 의도된 동작이며, 트리아지 에이전트는 근거와 함께 차단 레이블을 적용할 수 있습니다.
 
-**실패 시 동작.** 게이트는 실패 시 **차단** 방식으로 동작합니다. 알림 API나 허용 목록을 읽을 수 없으면 격주 릴리스가 중단됩니다. 실패하면 아무것도 태그하지 않고, 목록(링크 포함)을 작업 요약에 기록하며, 저장소 변수 `WEEKLY_STATUS_ISSUE`이(가) 설정된 경우 단일 "Weekly release status" 이슈의 댓글을 업데이트합니다.
+**실패 시 동작.** 게이트는 실패 시 **차단** 방식으로 동작합니다. 알림 API나 허용 목록을 읽을 수 없으면 격주 릴리스가 중단됩니다. 실패하면 아무것도 태그하지 않고, 목록을 링크와 함께 작업 요약에 기록하며, `FORTNIGHTLY_STATUS_ISSUE` 저장소 변수가 설정되어 있으면 단일 "Fortnightly release status" 이슈의 댓글을 업데이트합니다.
 
-**GitHub에서 소유자가 수행해야 하는 설정**(자동으로 생성되는 항목은 없음): `P0`, `release-blocker`, `regression` 레이블을 생성합니다. "주간 릴리스 상태" 이슈를 생성하고 `WEEKLY_STATUS_ISSUE`를 해당 이슈 번호로 설정합니다. `WAILS_REPO_TOKEN`에 Issues, Pull requests, Administration(협업자 권한), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories 및 조직 Members에 대한 읽기 권한과 상태 댓글 작성을 위한 Issues 쓰기 권한을 부여합니다. 기본 `GITHUB_TOKEN`는 이러한 항목을 읽을 수 없습니다.
+**소유자가 GitHub에서 직접 해야 하는 설정**(자동으로 생성되는 항목은 없습니다): `P0`, `release-blocker`, `regression` 레이블을 만듭니다. "Fortnightly release status" 이슈를 만들고 `FORTNIGHTLY_STATUS_ISSUE` 값을 해당 이슈 번호로 설정합니다. `WAILS_REPO_TOKEN`에 Issues, Pull requests, Administration(협업자 권한), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories 및 조직 Members에 대한 읽기 권한을 부여하고, 상태 댓글 작성을 위해 Issues 쓰기 권한도 부여합니다. 기본 `GITHUB_TOKEN`은(는) 이 항목들을 읽을 수 없습니다.
 
 **재정의.** `override_reason`(workflow-dispatch 입력)은 게이트를 건너뜁니다. 사유, 실행자 및 건너뛴 모든 차단 항목은 요약과 상태 이슈에 기록됩니다. 릴리스 책임자만 이를 사용해야 합니다. GitHub에서는 입력 사용자를 한 사람으로 제한할 수 없으므로, 재정의에 명시적 승인이 필요하도록 필수 검토자가 지정된 환경에서 릴리스 작업을 실행하는 것이 좋습니다.
 
