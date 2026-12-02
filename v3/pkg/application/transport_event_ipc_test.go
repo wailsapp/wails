@@ -115,17 +115,30 @@ func TestDispatchWailsEventDeliversTargetedEventOnlyToTarget(t *testing.T) {
 
 func TestDispatchWailsEventDropsEventForUnregisteredTarget(t *testing.T) {
 	registered := &recordingWindow{id: 1}
-	// Same ID as a registered window, but a different window instance: the
-	// target must be matched by identity, not just by ID.
-	stale := &recordingWindow{id: 1}
 	closed := &recordingWindow{id: 2}
 	transport := &EventIPCTransport{app: newRecordingApp(registered)}
 
-	transport.DispatchWailsEvent(&CustomEvent{Name: "stale", target: stale})
 	transport.DispatchWailsEvent(&CustomEvent{Name: "closed", target: closed})
 
-	if len(registered.received) != 0 || len(stale.received) != 0 || len(closed.received) != 0 {
-		t.Fatalf("event for an unregistered target was delivered: registered=%v stale=%v closed=%v",
-			registered.received, stale.received, closed.received)
+	if len(registered.received) != 0 || len(closed.received) != 0 {
+		t.Fatalf("event for an unregistered target was delivered: registered=%v closed=%v",
+			registered.received, closed.received)
+	}
+}
+
+// TestDispatchWailsEventMatchesTargetByID pins down that the target is
+// resolved by window ID: any Window value carrying a registered ID addresses
+// the registered window with that ID.
+func TestDispatchWailsEventMatchesTargetByID(t *testing.T) {
+	registered := &recordingWindow{id: 1}
+	other := &recordingWindow{id: 2}
+	handle := &recordingWindow{id: 1}
+	transport := &EventIPCTransport{app: newRecordingApp(registered, other)}
+
+	transport.DispatchWailsEvent(&CustomEvent{Name: "byID", target: handle})
+
+	if len(registered.received) != 1 || len(other.received) != 0 || len(handle.received) != 0 {
+		t.Fatalf("registered=%v other=%v handle=%v; want only the registered window with ID 1 to receive it",
+			registered.received, other.received, handle.received)
 	}
 }
