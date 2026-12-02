@@ -3,12 +3,15 @@ name: Nightly + Weekly Release v3
 on:
   schedule:
     - cron: '0 15 * * *'  # 3 PM UTC daily  -> nightly pre-release (vX.(Y+1).0-nightly.YYYYMMDD)
-    # Weekly (minor bump, vX.Y.0) at 20:00 Australia/Sydney. GitHub cron is
-    # UTC-only and has no timezone key, so both DST offsets are scheduled and
-    # the `cadence` job proceeds only when it is really 20:00 in Sydney
-    # (UTC+11 Oct-Apr -> 09:00 UTC, UTC+10 Apr-Oct -> 10:00 UTC).
-    # UNCONFIRMED: the weekday is Sunday; change the two cron day fields AND
-    # WEEKLY_DAY_SYDNEY together.
+    # Fortnightly (minor bump, vX.Y.0) at 20:00 Australia/Sydney. The release
+    # channel is still named `weekly` in inputs and tooling. GitHub cron is
+    # UTC-only, has no timezone key and cannot express "every other week", so
+    # both DST offsets are scheduled every week and the `cadence` job proceeds
+    # only when it is really 20:00 in Sydney (UTC+11 Oct-Apr -> 09:00 UTC,
+    # UTC+10 Apr-Oct -> 10:00 UTC) on a Sunday a whole number of fortnights
+    # after FORTNIGHTLY_ANCHOR_SYDNEY.
+    # UNCONFIRMED: the weekday is Sunday; change the two cron day fields,
+    # WEEKLY_DAY_SYDNEY and FORTNIGHTLY_ANCHOR_SYDNEY together.
     - cron: '0 9 * * 0'
     - cron: '0 10 * * 0'
   workflow_dispatch:
@@ -24,7 +27,7 @@ on:
         default: true
         type: boolean
       channel:
-        description: 'Cadence: nightly = vX.(Y+1).0-nightly.DATE (pre-release); weekly = vX.(Y+1).0 (normal release). Ignored when release_version is set (shape decides).'
+        description: 'Cadence: nightly = vX.(Y+1).0-nightly.DATE (pre-release); weekly = vX.(Y+1).0 (normal release; scheduled fortnightly). Ignored when release_version is set (shape decides).'
         required: false
         default: 'nightly'
         type: choice
@@ -50,6 +53,9 @@ on:
 env:
   WEEKLY_DAY_SYDNEY: '7'   # ISO weekday (1=Mon .. 7=Sun). UNCONFIRMED by the owner.
   WEEKLY_HOUR_SYDNEY: '20'
+  # A Sydney date on which a fortnightly release is due; releases run every
+  # 14 days from it. It must fall on WEEKLY_DAY_SYDNEY.
+  FORTNIGHTLY_ANCHOR_SYDNEY: '2026-12-06'
 
 # Serialise scheduled/manual v3 release pipelines, including validation.
 concurrency:
@@ -88,7 +94,14 @@ jobs:
             SYD_DAY="$(TZ=Australia/Sydney date +%u)"
             if [ "$SYD_HOUR" != "$WEEKLY_HOUR_SYDNEY" ] || [ "$SYD_DAY" != "$WEEKLY_DAY_SYDNEY" ]; then
               PROCEED=false
-              echo "Not weekly time in Sydney (day=$SYD_DAY hour=$SYD_HOUR); skipping this DST-twin cron."
+              echo "Not release time in Sydney (day=$SYD_DAY hour=$SYD_HOUR); skipping this DST-twin cron."
+            else
+              SYD_DATE="$(TZ=Australia/Sydney date +%F)"
+              DAYS=$(( ( $(date -u -d "$SYD_DATE" +%s) - $(date -u -d "$FORTNIGHTLY_ANCHOR_SYDNEY" +%s) ) / 86400 ))
+              if (( DAYS % 14 != 0 )); then
+                PROCEED=false
+                echo "Off-week: $SYD_DATE is $DAYS days from the fortnightly anchor $FORTNIGHTLY_ANCHOR_SYDNEY; skipping."
+              fi
             fi ;;
           '') ;;
           *) CHANNEL=nightly; REF=master ;;
