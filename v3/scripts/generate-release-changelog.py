@@ -160,7 +160,7 @@ def generate(root, repo, target='HEAD', channel='nightly', version='', since=Non
         raise ValueError('Target must equal the checked-out, tested HEAD')
     if version and not VERSION.fullmatch('v' + version.removeprefix('v')):
         raise ValueError('Expected a v3 release version')
-    stable = '-' not in version if version else channel == 'weekly'
+    stable = '-' not in version if version else channel == 'fortnightly'
     start_ref = since or baseline(root, target, stable)
     start = resolve(root, start_ref)
     subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', start, target], check=True)
@@ -203,7 +203,7 @@ def main():
     gen = sub.add_parser('generate')
     gen.add_argument('--repo', default=os.environ.get('GITHUB_REPOSITORY'))
     gen.add_argument('--target', default='HEAD')
-    gen.add_argument('--channel', choices=['nightly', 'weekly'], default='nightly')
+    gen.add_argument('--channel', choices=['nightly', 'fortnightly'], default='nightly')
     gen.add_argument('--version', default='')
     gen.add_argument('--since', help='Explicit ancestor baseline for bootstrapping')
     sync = sub.add_parser('sync')
