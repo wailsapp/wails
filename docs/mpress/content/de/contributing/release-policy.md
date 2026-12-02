@@ -36,7 +36,7 @@ Die CLI, das Go-Modul und das npm-Paket `@wailsio/runtime` verwenden **dieselbe 
 | Mo., 2. Nov. | Nightly (Vorschau auf das nächste zweiwöchentliche Release) | `v3.2.0-nightly.20261102` | `v3.1.0` |
 | Mi., 4. Nov. | Hotfix, manuell, aus einem Release-Branch | `v3.1.1` | `v3.1.1` |
 | So. 6. Dez. 20:00 Sydney | alle zwei Wochen (erstmals am `FORTNIGHTLY_ANCHOR_SYDNEY`) | `v3.2.0` | `v3.2.0` |
-| So. 13. Dez. | Pausenwoche, kein Release | | `v3.2.0` |
+| So. 13. Dez. | Zwischenwoche: kein zweiwöchentliches Release, Nightly-Builds laufen weiter | | `v3.2.0` |
 | So. 20. Dez. 20:00 Sydney | zweiwöchentlich | `v3.3.0` | `v3.3.0` |
 
 Ein zweiwöchentliches Release wird immer über allen Nightlies mit derselben Nummer einsortiert, und ein Nightly wird nie zu `@latest`.

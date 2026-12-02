@@ -36,7 +36,7 @@ La CLI, le module Go et le paquet npm `@wailsio/runtime` portent la **même vers
 | Lun. 2 nov. | nightly (aperçu de la prochaine publication bimensuelle) | `v3.2.0-nightly.20261102` | `v3.1.0` |
 | Mer. 4 nov. | correctif urgent, manuel, depuis une branche de publication | `v3.1.1` | `v3.1.1` |
 | Dim. 6 déc. 20:00, heure de Sydney | toutes les deux semaines (la première le `FORTNIGHTLY_ANCHOR_SYDNEY`) | `v3.2.0` | `v3.2.0` |
-| Dim. 13 déc. | semaine intermédiaire, aucune publication | | `v3.2.0` |
+| Dim. 13 déc. | semaine intermédiaire : pas de version bimensuelle, les versions nightly continuent | | `v3.2.0` |
 | Dim. 20 déc. 20:00, heure de Sydney | bimensuelle | `v3.3.0` | `v3.3.0` |
 
 Une publication bimensuelle est toujours classée au-dessus de toutes les nightlies portant son numéro, et une nightly ne devient jamais `@latest`.

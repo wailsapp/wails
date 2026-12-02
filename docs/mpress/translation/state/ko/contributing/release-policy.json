@@ -671,16 +671,16 @@
       "updatedAt": "2026-12-02T12:45:44Z"
     },
     "b0063-cell-01": {
-      "sourceHash": "50539e66dfce0561c4c551d5f208aa3080e9f6401b7a77a147a8d4f758240b36",
-      "targetHash": "58501cfd144147470039a9e8e051a29e3e930d3a58c03c8f80191c0e35212c88",
-      "machineHash": "58501cfd144147470039a9e8e051a29e3e930d3a58c03c8f80191c0e35212c88",
-      "machineText": "릴리스가 없는 주",
+      "sourceHash": "08c115971bb6683cb0126af0343227ad882a41ab35e826945bd0c6baf02c0b5f",
+      "targetHash": "de51de768da6270c2a92adf9f7b28271ff30d12d26d7adfe49dd154e62610e79",
+      "machineHash": "de51de768da6270c2a92adf9f7b28271ff30d12d26d7adfe49dd154e62610e79",
+      "machineText": "휴식 주간: 격주 릴리스는 없으며 나이틀리 빌드는 계속됩니다",
       "status": "machine-translated",
-      "sourcePreview": "off-week, no release",
+      "sourcePreview": "off-week: no fortnightly release, nightlies continue",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-02T12:45:44Z"
+      "updatedAt": "2026-12-02T17:09:15Z"
     },
     "b0064-cell-01": {
       "sourceHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",

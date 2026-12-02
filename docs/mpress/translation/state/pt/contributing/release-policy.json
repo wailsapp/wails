@@ -671,16 +671,16 @@
       "updatedAt": "2026-12-02T12:45:46Z"
     },
     "b0063-cell-01": {
-      "sourceHash": "50539e66dfce0561c4c551d5f208aa3080e9f6401b7a77a147a8d4f758240b36",
-      "targetHash": "e89c630c47770d4e423235bec4cc43ba21ed4c78b7837822de42517d43893a71",
-      "machineHash": "e89c630c47770d4e423235bec4cc43ba21ed4c78b7837822de42517d43893a71",
-      "machineText": "semana de intervalo, sem lançamento",
+      "sourceHash": "08c115971bb6683cb0126af0343227ad882a41ab35e826945bd0c6baf02c0b5f",
+      "targetHash": "3c0f8bb688339851b32b534067dd71c88066cc2248bfb8b29f14063fd0f8cc09",
+      "machineHash": "3c0f8bb688339851b32b534067dd71c88066cc2248bfb8b29f14063fd0f8cc09",
+      "machineText": "semana de folga: sem lançamento quinzenal; as builds noturnas continuam",
       "status": "machine-translated",
-      "sourcePreview": "off-week, no release",
+      "sourcePreview": "off-week: no fortnightly release, nightlies continue",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-02T12:45:46Z"
+      "updatedAt": "2026-12-02T17:09:16Z"
     },
     "b0064-cell-01": {
       "sourceHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",

@@ -36,7 +36,7 @@ CLI, modul Go, dan paket npm `@wailsio/runtime` menggunakan **versi yang sama**,
 | Sen 2 Nov | nightly (pratinjau rilis dua mingguan berikutnya) | `v3.2.0-nightly.20261102` | `v3.1.0` |
 | Rab 4 Nov | hotfix, manual, dari cabang rilis | `v3.1.1` | `v3.1.1` |
 | Min 6 Des 20:00 Sydney | dua mingguan (yang pertama, pada `FORTNIGHTLY_ANCHOR_SYDNEY`) | `v3.2.0` | `v3.2.0` |
-| Min 13 Des | minggu jeda, tidak ada rilis | | `v3.2.0` |
+| Min 13 Des | minggu jeda: tidak ada rilis dua mingguan, rilis nightly tetap berjalan | | `v3.2.0` |
 | Min 20 Des 20:00 Sydney | dua mingguan | `v3.3.0` | `v3.3.0` |
 
 Rilis dua mingguan selalu diurutkan di atas semua nightly dengan nomor yang sama, dan nightly tidak pernah menjadi `@latest`.

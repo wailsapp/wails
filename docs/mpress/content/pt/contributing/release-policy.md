@@ -36,7 +36,7 @@ A CLI, o módulo Go e o pacote npm `@wailsio/runtime` usam a **mesma versão**, 
 | seg., 2 de nov. | nightly (prévia do próximo lançamento quinzenal) | `v3.2.0-nightly.20261102` | `v3.1.0` |
 | qua., 4 de nov. | correção emergencial, manual, a partir de um branch de lançamento | `v3.1.1` | `v3.1.1` |
 | dom., 6 de dez., 20:00 Sydney | quinzenal (a primeira em `FORTNIGHTLY_ANCHOR_SYDNEY`) | `v3.2.0` | `v3.2.0` |
-| dom., 13 de dez. | semana de intervalo, sem lançamento | | `v3.2.0` |
+| dom., 13 de dez. | semana de folga: sem lançamento quinzenal; as builds noturnas continuam | | `v3.2.0` |
 | dom., 20 de dez., 20:00 Sydney | quinzenal | `v3.3.0` | `v3.3.0` |
 
 Um lançamento quinzenal é sempre ordenado acima de todas as nightlies com o mesmo número, e uma nightly nunca se torna `@latest`.

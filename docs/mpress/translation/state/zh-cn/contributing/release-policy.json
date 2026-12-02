@@ -671,16 +671,16 @@
       "updatedAt": "2026-12-02T12:45:43Z"
     },
     "b0063-cell-01": {
-      "sourceHash": "50539e66dfce0561c4c551d5f208aa3080e9f6401b7a77a147a8d4f758240b36",
-      "targetHash": "189bcad63a6c6a8a5af5def32177dd6a1e1bfa4958354355279e7cdf881603bd",
-      "machineHash": "189bcad63a6c6a8a5af5def32177dd6a1e1bfa4958354355279e7cdf881603bd",
-      "machineText": "间隔周，不发布",
+      "sourceHash": "08c115971bb6683cb0126af0343227ad882a41ab35e826945bd0c6baf02c0b5f",
+      "targetHash": "fab179c670e50cf9711af6c4574a3948b84bc73b1ec2153c49e04d2272858c0d",
+      "machineHash": "fab179c670e50cf9711af6c4574a3948b84bc73b1ec2153c49e04d2272858c0d",
+      "machineText": "空档周：不进行双周发布，每夜构建照常进行",
       "status": "machine-translated",
-      "sourcePreview": "off-week, no release",
+      "sourcePreview": "off-week: no fortnightly release, nightlies continue",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-02T12:45:43Z"
+      "updatedAt": "2026-12-02T17:09:15Z"
     },
     "b0064-cell-01": {
       "sourceHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",
