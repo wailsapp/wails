@@ -32,10 +32,12 @@ A CLI, o módulo Go e o pacote npm `@wailsio/runtime` usam a **mesma versão**, 
 | --- | --- | --- | --- |
 | dom., 25 de out. | GA, lançamento manual | `v3.0.0` | `v3.0.0` |
 | seg., 26 – sáb., 31 de out. | nightlies | `v3.1.0-nightly.20261026` ... `v3.1.0-nightly.20261031` | `v3.0.0` |
-| dom., 1 de nov., às 20:00 no horário de Sydney | quinzenal | `v3.1.0` | `v3.1.0` |
+| dom., 1 de nov., às 20:00 no horário de Sydney | versão minor | `v3.1.0` | `v3.1.0` |
 | seg., 2 de nov. | nightly (prévia do próximo lançamento quinzenal) | `v3.2.0-nightly.20261102` | `v3.1.0` |
 | qua., 4 de nov. | correção emergencial, manual, a partir de um branch de lançamento | `v3.1.1` | `v3.1.1` |
-| Dom 15 nov 20:00 Sydney | quinzenal | `v3.2.0` | `v3.2.0` |
+| dom., 6 de dez., 20:00 Sydney | quinzenal (a primeira em `FORTNIGHTLY_ANCHOR_SYDNEY`) | `v3.2.0` | `v3.2.0` |
+| dom., 13 de dez. | semana de intervalo, sem lançamento | | `v3.2.0` |
+| dom., 20 de dez., 20:00 Sydney | quinzenal | `v3.3.0` | `v3.3.0` |
 
 Um lançamento quinzenal é sempre ordenado acima de todas as nightlies com o mesmo número, e uma nightly nunca se torna `@latest`.
 

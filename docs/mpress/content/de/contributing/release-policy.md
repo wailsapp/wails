@@ -32,10 +32,12 @@ Die CLI, das Go-Modul und das npm-Paket `@wailsio/runtime` verwenden **dieselbe 
 | --- | --- | --- | --- |
 | So., 25. Okt. | GA, manuelles Release | `v3.0.0` | `v3.0.0` |
 | Mo., 26. bis Sa., 31. Okt. | Nightlies | `v3.1.0-nightly.20261026` ... `v3.1.0-nightly.20261031` | `v3.0.0` |
-| So., 1. Nov., 20:00 Uhr Sydney | zweiwöchentlich | `v3.1.0` | `v3.1.0` |
+| So., 1. Nov., 20:00 Uhr Sydney | Minor-Release | `v3.1.0` | `v3.1.0` |
 | Mo., 2. Nov. | Nightly (Vorschau auf das nächste zweiwöchentliche Release) | `v3.2.0-nightly.20261102` | `v3.1.0` |
 | Mi., 4. Nov. | Hotfix, manuell, aus einem Release-Branch | `v3.1.1` | `v3.1.1` |
-| So. 15 Nov. 20:00 Sydney | zweiwöchentlich | `v3.2.0` | `v3.2.0` |
+| So. 6. Dez. 20:00 Sydney | alle zwei Wochen (erstmals am `FORTNIGHTLY_ANCHOR_SYDNEY`) | `v3.2.0` | `v3.2.0` |
+| So. 13. Dez. | Pausenwoche, kein Release | | `v3.2.0` |
+| So. 20. Dez. 20:00 Sydney | zweiwöchentlich | `v3.3.0` | `v3.3.0` |
 
 Ein zweiwöchentliches Release wird immer über allen Nightlies mit derselben Nummer einsortiert, und ein Nightly wird nie zu `@latest`.
 

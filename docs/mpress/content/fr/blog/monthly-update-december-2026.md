@@ -76,6 +76,6 @@ Lors de la sortie de v3.0.0, nous avions indiqué que v2 ne disparaîtrait pas e
 
 Si vous utilisez encore v2, c’est le bon moment pour planifier votre migration. Le [guide de migration v3](/migration/v2-to-v3/) décrit les changements, et vous pouvez poser vos questions sur [Discord](https://discord.gg/JDdSxwjhGf) ou dans [GitHub Discussions](https://github.com/wailsapp/wails/discussions).
 
-Merci de développer avec Wails. À le mois prochain !
+Merci de développer avec Wails. Au mois prochain !
 
 Joyeux Noël à toutes celles et ceux qui le fêtent !

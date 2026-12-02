@@ -32,10 +32,12 @@ The CLI, the Go module and the npm package `@wailsio/runtime` carry the **same v
 | --- | --- | --- | --- |
 | Sun 25 Oct | GA, manual release | `v3.0.0` | `v3.0.0` |
 | Mon 26 - Sat 31 Oct | nightlies | `v3.1.0-nightly.20261026` ... `v3.1.0-nightly.20261031` | `v3.0.0` |
-| Sun 1 Nov 20:00 Sydney | fortnightly | `v3.1.0` | `v3.1.0` |
+| Sun 1 Nov 20:00 Sydney | minor release | `v3.1.0` | `v3.1.0` |
 | Mon 2 Nov | nightly (previews the next fortnightly release) | `v3.2.0-nightly.20261102` | `v3.1.0` |
 | Wed 4 Nov | hotfix, manual, from a release branch | `v3.1.1` | `v3.1.1` |
-| Sun 15 Nov 20:00 Sydney | fortnightly | `v3.2.0` | `v3.2.0` |
+| Sun 6 Dec 20:00 Sydney | fortnightly (the first, on `FORTNIGHTLY_ANCHOR_SYDNEY`) | `v3.2.0` | `v3.2.0` |
+| Sun 13 Dec | off-week, no release | | `v3.2.0` |
+| Sun 20 Dec 20:00 Sydney | fortnightly | `v3.3.0` | `v3.3.0` |
 
 A fortnightly release always sorts above every nightly of its own number, and a nightly never becomes `@latest`.
 

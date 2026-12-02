@@ -24,7 +24,7 @@ Le script de compilation du dépôt télécharge la **dernière version stable d
 
 ### Télécharger un exécutable
 
-Ouvrez la page de la [dernière version stable de M-Press](https://github.com/leaanthony/mpress/releases/tag/v1.0.34) ou téléchargez ci-dessous l’archive correspondante. ARM64 inclut Apple Silicon ; AMD64 est l’architecture habituelle des PC Intel/AMD.
+Ouvrez la [dernière version stable de M-Press](https://github.com/leaanthony/mpress/releases/tag/v1.0.34) ou téléchargez l’archive correspondante ci-dessous. ARM64 inclut Apple Silicon ; AMD64 est l’architecture habituelle des PC Intel/AMD.
 
 | Ordinateur | AMD64 / Intel | ARM64 / Apple Silicon |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ Pour ARM64, remplacez `mpress-windows-arm64.zip`. Pour que la commande reste dis
 
 ### Installer avec Go
 
-Si vous utilisez déjà Go, vous pouvez plutôt compiler la dernière version stable. Consultez son fichier `go.mod` pour connaître la chaîne d’outils requise ; la sélection automatique de la chaîne d’outils de Go peut la télécharger. La version utilisée pour cette passe de documentation nécessite Go 1.26.10 ou une version ultérieure.
+Si vous utilisez déjà Go, vous pouvez plutôt compiler la dernière version stable. Consultez son `go.mod` pour connaître la chaîne d’outils requise ; la sélection automatique de la chaîne d’outils de Go peut la télécharger. La version utilisée pour cette révision de la documentation nécessite Go 1.26.11 ou une version ultérieure.
 
 ```sh
 go install github.com/leaanthony/mpress/cmd/mpress@v1.0.34

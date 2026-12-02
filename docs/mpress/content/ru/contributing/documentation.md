@@ -24,7 +24,7 @@ sourcePath: "contributing/documentation.md"
 
 ### Скачайте исполняемый файл
 
-Откройте страницу [последнего стабильного выпуска M-Press](https://github.com/leaanthony/mpress/releases/tag/v1.0.34) или скачайте соответствующий архив ниже. ARM64 включает Apple Silicon; AMD64 — стандартная архитектура ПК на базе Intel/AMD.
+Откройте [последний стабильный релиз M-Press](https://github.com/leaanthony/mpress/releases/tag/v1.0.34) или скачайте подходящий архив ниже. ARM64 включает Apple Silicon; AMD64 — обычная архитектура ПК с процессорами Intel/AMD.
 
 | Компьютер | AMD64 / Intel | ARM64 / Apple Silicon |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ sourcePath: "contributing/documentation.md"
 | Linux | [mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-linux-amd64.tar.gz) | [mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-linux-arm64.tar.gz) |
 | Windows | [mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-windows-amd64.zip) | [mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-windows-arm64.zip) |
 
-Скачайте файл [checksums.txt](https://github.com/leaanthony/mpress/releases/download/v1.0.34/checksums.txt) из того же выпуска. В каталоге загрузки вычислите SHA-256-хеш архива и сравните его со строкой для этого имени файла в `checksums.txt`:
+Скачайте [checksums.txt](https://github.com/leaanthony/mpress/releases/download/v1.0.34/checksums.txt) из того же релиза. В каталоге загрузки вычислите хеш SHA-256 архива и сравните его со строкой для этого имени файла в `checksums.txt`:
 
 @tabs
 [macOS]
@@ -98,7 +98,7 @@ mpress version
 
 ### Установите с помощью Go
 
-Если вы уже используете Go, вместо этого можно собрать последний стабильный выпуск. Проверьте требования к инструментарию в его файле `go.mod`; функция автоматического выбора инструментария Go может загрузить необходимую версию. Для выпуска, использованного при подготовке этой версии документации, требуется Go 1.26.10 или новее.
+Если вы уже используете Go, вместо этого можно собрать последний стабильный релиз. Требуемый тулчейн указан в его `go.mod`; механизм автоматического выбора тулчейна в Go может его скачать. Релиз, использованный при этой работе над документацией, требует Go 1.26.11 или новее.
 
 ```sh
 go install github.com/leaanthony/mpress/cmd/mpress@v1.0.34

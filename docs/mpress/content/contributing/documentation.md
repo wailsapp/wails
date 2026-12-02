@@ -98,7 +98,7 @@ For ARM64, substitute `mpress-windows-arm64.zip`. Add your user `bin` directory 
 
 ### Install with Go
 
-If you already use Go, you can build the latest stable release instead. Check its `go.mod` for the required toolchain; Go’s automatic toolchain selection may download it. The release used for this documentation pass requires Go 1.26.10 or later.
+If you already use Go, you can build the latest stable release instead. Check its `go.mod` for the required toolchain; Go’s automatic toolchain selection may download it. The release used for this documentation pass requires Go 1.26.11 or later.
 
 ```sh
 go install github.com/leaanthony/mpress/cmd/mpress@v1.0.34

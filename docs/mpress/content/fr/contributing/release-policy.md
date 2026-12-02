@@ -32,10 +32,12 @@ La CLI, le module Go et le paquet npm `@wailsio/runtime` portent la **même vers
 | --- | --- | --- | --- |
 | Dim. 25 oct. | disponibilité générale, publication manuelle | `v3.0.0` | `v3.0.0` |
 | Lun. 26 – sam. 31 oct. | versions nocturnes | `v3.1.0-nightly.20261026` ... `v3.1.0-nightly.20261031` | `v3.0.0` |
-| Dim. 1 nov. 20:00, heure de Sydney | bimensuelle | `v3.1.0` | `v3.1.0` |
+| Dim. 1 nov. 20:00, heure de Sydney | version mineure | `v3.1.0` | `v3.1.0` |
 | Lun. 2 nov. | nightly (aperçu de la prochaine publication bimensuelle) | `v3.2.0-nightly.20261102` | `v3.1.0` |
 | Mer. 4 nov. | correctif urgent, manuel, depuis une branche de publication | `v3.1.1` | `v3.1.1` |
-| Dim. 15 nov. 20:00 Sydney | bimensuelle | `v3.2.0` | `v3.2.0` |
+| Dim. 6 déc. 20:00, heure de Sydney | toutes les deux semaines (la première le `FORTNIGHTLY_ANCHOR_SYDNEY`) | `v3.2.0` | `v3.2.0` |
+| Dim. 13 déc. | semaine intermédiaire, aucune publication | | `v3.2.0` |
+| Dim. 20 déc. 20:00, heure de Sydney | bimensuelle | `v3.3.0` | `v3.3.0` |
 
 Une publication bimensuelle est toujours classée au-dessus de toutes les nightlies portant son numéro, et une nightly ne devient jamais `@latest`.
 
