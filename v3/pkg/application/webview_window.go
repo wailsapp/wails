@@ -216,6 +216,11 @@ type WebviewWindow struct {
 	pendingJS      []string
 	pendingJSMutex sync.Mutex
 
+	// navigationGuard holds the SetNavigationGuard callback. It lives on the
+	// window rather than the platform layer so a guard installed before Run is
+	// not discarded, and so it survives the controller being rebuilt.
+	navigationGuard atomic.Pointer[NavigationGuard]
+
 	// unconditionallyClose marks the window to be unconditionally closed (atomic)
 	unconditionallyClose uint32
 
@@ -225,6 +230,26 @@ type WebviewWindow struct {
 	savedMaxHeight   int
 	constraintsSaved bool
 }
+
+// NavigationGuard is consulted before every navigation starts.
+//
+// target is the URI the WebView is about to navigate to.
+//
+// userInitiated reflects the platform's own "user initiated" flag verbatim - it
+// does not mean "a person clicked a link". WebView2 also reports navigations
+// requested through the host API (SetURL) as user initiated, and script-driven
+// ones too, so it cannot be used on its own to separate a click from a
+// programmatic navigation. Use it as the native hint it is, and decide on the
+// target URI.
+//
+// Returning true means the guard has handled the navigation itself, for example
+// by opening the URI in the system browser; the navigation is then cancelled and
+// the window stays on the current document. Returning false lets it proceed.
+//
+// Guards are supported on Windows. The type is declared on every platform so
+// that code installing one still compiles elsewhere, where it is simply never
+// called.
+type NavigationGuard func(target string, userInitiated bool) bool
 
 // SetMenu sets the window's menu bar on platforms where windows have one
 // (Linux and Windows), replacing the bar it shows. SetMenu(nil) removes the
