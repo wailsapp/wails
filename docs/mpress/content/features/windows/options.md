@@ -824,6 +824,17 @@ On macOS, webview transparency and programmatic inspector opening require the `p
 - `MacBackdropTransparent` - **Private API required for webview transparency.** The webview remains opaque without the tag.
 - `MacBackdropLiquidGlass` - **Private API required for webview transparency.** The glass layer remains behind an opaque webview without the tag; styles use public alternatives.
 
+**TranslucentMaterial** (`NSVisualEffectMaterial`)
+
+The material of the frosted backdrop that `MacBackdropTranslucent` puts behind the window. Use `NSVisualEffectMaterialSidebar` for a sidebar that matches native apps, or any other `NSVisualEffectMaterial` constant. The zero value, `NSVisualEffectMaterialAppearanceBased`, is the material AppKit gives a new effect view, so leaving it unset keeps the existing look. It has no private API dependency of its own, and it is ignored for other backdrops: Liquid Glass has its own `Material`.
+
+```go
+Mac: application.MacWindow{
+    Backdrop:            application.MacBackdropTranslucent,
+    TranslucentMaterial: application.NSVisualEffectMaterialSidebar,
+},
+```
+
 **LiquidGlass** (`MacLiquidGlass`)
 
 | Field or value | Private API dependency on macOS |

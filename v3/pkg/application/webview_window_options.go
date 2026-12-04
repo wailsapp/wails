@@ -615,6 +615,14 @@ const (
 type MacWindow struct {
 	// Backdrop is the backdrop type for the window
 	Backdrop MacBackdrop
+	// TranslucentMaterial is the material of the frosted backdrop that
+	// MacBackdropTranslucent puts behind the window, such as
+	// NSVisualEffectMaterialSidebar for a sidebar that matches native apps. The
+	// zero value, NSVisualEffectMaterialAppearanceBased, is the material AppKit
+	// gives a new effect view, so leaving it unset keeps the existing look.
+	// Negative values are treated as zero. Ignored for other backdrops: Liquid
+	// Glass has its own Material in LiquidGlass.
+	TranslucentMaterial NSVisualEffectMaterial
 	// DisableShadow will disable the window shadow
 	DisableShadow bool
 	// CornerType controls the corner shape of a frameless window.
