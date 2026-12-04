@@ -11,12 +11,13 @@ import (
 
 func TestStoredIDLRegression(t *testing.T) {
 	for _, tt := range []struct{ name, model, output string }{
-		{"WebView2.1.0.1823.32.idl", "6bd6b0cb996f5794b3dacd367e07d5ae9fb0832d9e0a96df129f9b5b6993b670", "6e5c69f7a1ecbd6925deb4aae2ae9219e925ae3c1f0f531d29a9db692c1cba4d"},
-		{"WebView2.1.0.1901.177.idl", "b02844a66b8f7f2fb883467ecb9cf309891e07af1aae25d716444bb39f6fdf11", "cdbc9dd90676eb8d852e663e72495b3b47f1e659057dfb4c62b0b81430dd6a7e"},
-		{"WebView2.1.0.2045.28.idl", "aa7827f4746fb66b4cf4eb7c30682bf9bb3f15aa08ec42e0664526f3483651d4", "1e0e2cd9329c4d7adaa92953d6f95ea5de925ecd341921dfe3617d2b6f995390"},
-		{"WebView2.1.0.2592.51.idl", "6672cfe82773978f52b6807b069e2df02efadd9acc9e0cfdc291aadf04086cea", "0d0ed6cfabef4cb374a8b57f50b78fb3e7c2bd9f1362b896f2772e927ceb5ac1"},
-		{"WebView2.1.0.2739.15.idl", "f304076fd92b8e8e83cd82d5c1870bc5f91d1a1ac5e2716fa0b4b99ba5e0f7a4", "19cb0fbf7a4ba92e451668d009dad0e1bf28a6f38ce840401bd9234c608a91bb"},
-		{"WebView2.1.0.2903.40.idl", "56ee0e044bf47f6fcd0ecca0cd4ef28511a85009151f15dc2ad2a48f43a77443", "b826f8ecc84210ebf561a353e39ee4aa65b4a4250ad5215acfe1e38238363476"},
+		{"WebView2.1.0.1823.32.idl", "be27f89075fc4bb71b796cb37c25f42cd5a11cfb73fef07e9a5932c691b0d58b", "acaa8b09561361bbc594706a3992765668b85654ae0dbc6dd9ff9beb5d028e35"},
+		{"WebView2.1.0.1901.177.idl", "b3824d3897d75addd009186c2e5bd98be254e02fb9f60624869f0cc73785b876", "2e9ccf2a2d02c8a836a69b380bfd5f5e1a954a4b415d00d27e2fb89e1f5b5651"},
+		{"WebView2.1.0.2045.28.idl", "830c02ec9dcc68d955b3ad6b69f53588d6c9e191f81359c4a2209ca94bf9125c", "2fccfea47ee69f2b2a3c8ab6fa362fdebcc238e97086c4d74417ddc7dfff70d0"},
+		{"WebView2.1.0.2592.51.idl", "80d9949fe694a84144c395cabaa9b9174acdb9487c44bfb0cfd95ad38964c6f2", "335572bbb98a007e16e47a8ca341bcf3306830b079bb597ccded8e1ba17b1ebd"},
+		{"WebView2.1.0.2739.15.idl", "edda90cce41a59e2beff50b61c381a2bbf857b2f3d3da2f1b04ea92ea26cb0b2", "ea7659c1299c6c491f16a7bc18e8603178f11046a7cf894d059a15421a60688b"},
+		{"WebView2.1.0.2903.40.idl", "285e5dc40f0c4a075dee4c78b084afc1f9af876c3f04459222587eef358747ed", "6392ef10b791d5790b7874aef9719b75a0ee51ff253eb76e14c2f09b7751c5e3"},
+		{"WebView2.1.0.4370.26.idl", "e27a8a5cb8f5baac1810ad9ca2bfe58806c5b211a24ff50be6b92cf100f4859d", "f9cb9bc3c3f8dc57716f939a5761be6e94c6e2f3c210abac933fb085f78e875a"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			data, err := os.ReadFile("../" + tt.name)
@@ -32,7 +33,7 @@ func TestStoredIDLRegression(t *testing.T) {
 				t.Fatal(err)
 			}
 			if got := fmt.Sprintf("%x", sha256.Sum256(model)); got != tt.model {
-				t.Fatalf("parsed model changed: %s", got)
+				t.Errorf("parsed model changed: %s", got)
 			}
 			files, err := ParseIDL(data)
 			if err != nil {
@@ -47,7 +48,7 @@ func TestStoredIDLRegression(t *testing.T) {
 				t.Fatal(err)
 			}
 			if got := fmt.Sprintf("%x", sha256.Sum256(output)); got != tt.output {
-				t.Fatalf("generated output changed: %s", got)
+				t.Errorf("generated output changed: %s", got)
 			}
 		})
 	}

@@ -1,0 +1,7 @@
+# Generated bindings and their inputs are compared byte for byte by the
+# determinism gate (scripts/pipeline_test.go): keep LF on every platform.
+pkg/webview2/*.go text eol=lf
+pkg/edge/version_map.go text eol=lf
+scripts/*.idl text eol=lf
+scripts/*.txt text eol=lf
+scripts/generator/testfiles/*.txt text eol=lf
