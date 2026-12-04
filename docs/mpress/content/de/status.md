@@ -9,7 +9,7 @@ sourcePath: "status.md"
 
 Den aktuellen Stand finden Sie im [Changelog](/changelog/).
 
-Diese Dokumentation behandelt Wails v3.0.0. Nach v3.0.0 werden Fehlerbehebungen und Verbesserungen in wöchentlichen Releases veröffentlicht, dazwischen gibt es datierte Nightly-Vorabversionen und bei dringenden Problemen Hotfixes. Weitere Informationen finden Sie in der [Release-Richtlinie](/contributing/release-policy/).
+Diese Dokumentation behandelt Wails v3.0.0. Nach v3.0.0 werden Fehlerbehebungen und Verbesserungen in zweiwöchentlichen Releases ausgeliefert. Dazwischen erscheinen datierte Nightly-Vorschauversionen sowie Hotfixes für dringende Probleme. Details enthält die [Release-Richtlinie](/contributing/release-policy/).
 
 ## Desktop-Kompatibilität
 

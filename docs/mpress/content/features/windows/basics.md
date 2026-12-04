@@ -428,7 +428,7 @@ window := app.Window.NewWithOptions(application.WebviewWindowOptions{
 **Backdrop types:**
 
 - `MacBackdropNormal` - Standard window
-- `MacBackdropTranslucent` - Translucent background; **private API required** for webview transparency.
+- `MacBackdropTranslucent` - Translucent background; **private API required** for webview transparency. Choose its material with `TranslucentMaterial`, such as `application.NSVisualEffectMaterialSidebar`; see [Window options](/features/windows/options/).
 - `MacBackdropTransparent` - Fully transparent; **private API required** for webview transparency.
 - `MacBackdropLiquidGlass` - Glass backdrop; **private API required** for webview transparency.
 
