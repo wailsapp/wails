@@ -1,4 +1,4 @@
-//go:build ios && !server
+//go:build ios && !server && !cef
 
 package application
 

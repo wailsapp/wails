@@ -1,4 +1,4 @@
-//go:build linux && !android && !gtk3 && !server
+//go:build linux && !android && !gtk3 && !server && !cef
 
 #ifndef LINUX_CGO_H
 #define LINUX_CGO_H

@@ -1,3 +1,5 @@
+//go:build windows && !cef
+
 package assetserver
 
 import "net/url"

@@ -11,7 +11,7 @@ import (
 
 type windowsMenu struct {
 	menu         *Menu
-	parentWindow *windowsWebviewWindow
+	parentWindow *WebviewWindow
 
 	hWnd          w32.HWND
 	hMenu         w32.HMENU
@@ -108,7 +108,7 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		if item.Hidden() {
 			if item.accelerator != nil && item.callback != nil {
 				if w.parentWindow != nil {
-					w.parentWindow.parent.removeMenuBinding(item.accelerator)
+					w.parentWindow.removeMenuBinding(item.accelerator)
 				} else {
 					globalApplication.KeyBinding.removeMenuBinding(item)
 				}
@@ -145,7 +145,7 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		thisText := item.Label()
 		if item.accelerator != nil && item.callback != nil {
 			if w.parentWindow != nil {
-				w.parentWindow.parent.addMenuBinding(item.accelerator, item)
+				w.parentWindow.addMenuBinding(item.accelerator, item)
 			} else {
 				globalApplication.KeyBinding.addMenuBinding(item)
 			}

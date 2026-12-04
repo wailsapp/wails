@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server && !purego
+//go:build darwin && !ios && !server && !purego && !cef
 
 #import <Foundation/Foundation.h>
 #import <AppKit/AppKit.h>

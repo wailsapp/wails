@@ -46,7 +46,7 @@ func (r *RadioGroup) MenuID(item *MenuItem) int {
 type Win32Menu struct {
 	isPopup       bool
 	menu          w32.HMENU
-	parentWindow  *windowsWebviewWindow
+	parentWindow  *WebviewWindow
 	parent        w32.HWND
 	menuMapping   map[int]*MenuItem
 	checkboxItems map[*MenuItem][]int
@@ -143,7 +143,7 @@ func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 			if item.accelerator != nil {
 				if p.parentWindow != nil {
 					// Remove the accelerator from the keybindings
-					p.parentWindow.parent.removeMenuBinding(item.accelerator)
+					p.parentWindow.removeMenuBinding(item.accelerator)
 				} else {
 					// Remove the global keybindings
 					globalApplication.KeyBinding.removeMenuBinding(item)
@@ -200,7 +200,7 @@ func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 			menuText = menuText + "\t" + item.accelerator.String()
 			if !item.Hidden() && item.callback != nil {
 				if p.parentWindow != nil {
-					p.parentWindow.parent.addMenuBinding(item.accelerator, item)
+					p.parentWindow.addMenuBinding(item.accelerator, item)
 				} else {
 					globalApplication.KeyBinding.addMenuBinding(item)
 				}
@@ -316,10 +316,16 @@ func NewPopupMenu(parent w32.HWND, inputMenu *Menu) *Win32Menu {
 	result.Update()
 	return result
 }
-func NewApplicationMenu(parent *windowsWebviewWindow, inputMenu *Menu) *Win32Menu {
+
+// NewApplicationMenu builds a menu bar for a window. The window is named by
+// its cross-platform *WebviewWindow rather than by one backend's own window
+// type, and its HWND is passed separately because the menu is built before the
+// window exists: both backends create the menu first and hand its HMENU to
+// CreateWindowEx.
+func NewApplicationMenu(parent *WebviewWindow, hwnd w32.HWND, inputMenu *Menu) *Win32Menu {
 	result := &Win32Menu{
 		parentWindow:  parent,
-		parent:        parent.hwnd,
+		parent:        hwnd,
 		menuData:      inputMenu,
 		checkboxItems: make(map[*MenuItem][]int),
 		radioGroups:   make(map[*MenuItem][]*RadioGroup),

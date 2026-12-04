@@ -1,4 +1,4 @@
-//go:build windows && !server && (!production || devtools)
+//go:build windows && !server && (!production || devtools) && !cef
 
 package application
 

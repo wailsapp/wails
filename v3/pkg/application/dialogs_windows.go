@@ -14,7 +14,9 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-func (m *windowsApp) showAboutDialog(title string, message string, _ []byte) {
+// showWindowsAboutDialog puts up the standard about box. Both backends share
+// it: it is a plain message box, with nothing webview-specific about it.
+func showWindowsAboutDialog(title string, message string) {
 	about := newDialogImpl(&MessageDialog{
 		MessageDialogOptions: MessageDialogOptions{
 			DialogType: InfoDialogType,

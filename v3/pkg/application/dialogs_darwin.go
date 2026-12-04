@@ -346,7 +346,10 @@ var (
 	mutex     = &sync.Mutex{}
 )
 
-func (m *macosApp) showAboutDialog(title string, message string, icon []byte) {
+// showAboutDialogNative shows the standard Wails about box. showAboutBox is a
+// static function in this file's cgo preamble, so both the system webview and
+// the CEF backend reach it through here.
+func showAboutDialogNative(title string, message string, icon []byte) {
 	var iconData unsafe.Pointer
 	if icon != nil {
 		iconData = unsafe.Pointer(&icon[0])

@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server && (!production || devtools) && !purego
+//go:build darwin && !ios && !server && (!production || devtools) && !purego && !cef
 
 package application
 

@@ -1,0 +1,486 @@
+---
+title: CEF Build
+description: Build Wails applications against the Chromium Embedded Framework instead of the system webview
+sidebar:
+    order: 53
+---
+
+Wails v3 can render your application with the [Chromium Embedded Framework](https://bitbucket.org/chromiumembedded/cef) instead of the operating system's webview. You get one known Chromium version on every machine, at the cost of a much larger application bundle.
+
+CEF mode is useful when:
+
+- **Rendering must be identical everywhere** - no WebView2 or WKWebView version differences
+- **You depend on a specific Chromium feature** - one you cannot rely on the system webview having
+- **The system webview is unavailable** - locked-down or minimal machines
+- **You need Chrome DevTools Protocol access** - for automated end-to-end testing
+
+:::caution[Trade-offs]
+A CEF application bundle is roughly 200MB larger than a normal Wails app, starts more slowly and uses more memory, because it ships an entire Chromium. Prefer the default system webview unless you specifically need CEF.
+:::
+
+## Quick Start
+
+CEF mode is enabled with the `cef` build tag. **Your application code does not change** - the Wails API is identical:
+
+```bash
+# Fetch the CEF binary distribution (~130MB on macOS, ~170MB on Windows,
+# once per project)
+wails3 task setup:cef
+
+# Build, package and run
+wails3 task run:cef
+
+# Package for distribution
+wails3 task package:cef
+```
+
+The CEF distribution is downloaded into `build/cef`, which the generated `.gitignore` excludes. To use a copy you already have, point `CEF_ROOT` at it:
+
+```bash
+wails3 task package:cef CEF_ROOT=/opt/cef
+```
+
+### Where CEF comes from
+
+`setup:cef` fetches a pinned build - currently CEF 151.3.24, Chromium
+151.0.7922.174 - and checks it against a SHA-1 recorded in the Taskfile before
+unpacking it. The archive is unpacked and then executed, so it is checked
+against a checksum kept with the source rather than one served alongside the
+download: anything able to alter the download can alter a checksum published
+next to it.
+
+Two variables let you fetch it from somewhere else. Mirroring the archives is
+permitted - CEF is BSD licensed - and the checksum makes the source
+untrusted, so a mirror needs no more faith than the upstream CDN:
+
+```bash
+# fetch from your own mirror, verified against the same pinned checksum
+wails3 task setup:cef CEF_BASE_URL=https://cef.example.com/binaries
+
+# move to a different CEF build - without a matching CEF_SHA1 it is refused
+wails3 task setup:cef \
+  CEF_VERSION=151.3.24+g2384915+chromium-151.0.7922.174 \
+  CEF_SHA1=82af2c0cadaafc4ad057f54c14cb3791cc139852
+```
+
+The mirror needs to serve the archives under their upstream names
+(`cef_binary_<version>_<arch>_minimal.tar.bz2`). CEF is only needed to *build*:
+once packaged, the framework lives inside your application bundle, so an outage
+upstream never affects a shipped application.
+
+## Platform support
+
+| Platform | Status |
+|----------|--------|
+| macOS (arm64, amd64) | Supported |
+| Windows (amd64, arm64) | Early - see [what works on Windows](#what-works-on-windows) |
+| Linux (amd64, arm64) | Early - see [what works on Linux](#what-works-on-linux) |
+
+A CEF build on Windows needs cgo, and so a C toolchain - MinGW-w64 gcc on PATH -
+where the default Windows build does not. The backend calls CEF's C API directly
+rather than through a third-party binding, exactly as the macOS one does. The
+Linux backend does the same; the default Linux build already needs cgo, so it
+asks for nothing extra.
+
+## How it works
+
+Normal Wails builds hand assets to the system webview over a custom URL scheme (`wails://`) and bridge JavaScript to Go through that webview's message channel.
+
+A CEF build does the same thing: it registers `wails://` as a custom scheme and serves it from a CEF resource handler that runs the request through the ordinary Wails asset server, in process. The Wails JavaScript runtime already talks to `/wails/runtime` relative to the page origin, so bindings, dialogs, events and window calls all work unchanged - which is why no API change was needed.
+
+:::note[No network listener]
+CEF mode does not bind a socket. Serving the application over a loopback HTTP port would put the asset server, and every bound Go method behind `/wails/runtime`, within reach of any other process on the machine - and of any web page able to reach `127.0.0.1`. The custom scheme keeps all of it inside the application process.
+:::
+
+```
+   ┌────────────────────────── your application ──────────────────────────┐
+   │                                                                      │
+   │   Go services  ──►  bindings  ──►  asset server                       │
+   │                                          │                            │
+   │                          wails:// resource handler (in process)       │
+   │                                          ▼                            │
+   │                                   CEF browser  ──► native window      │
+   │                                          ▲                            │
+   │   app.Event.Emit(...)  ──► execJS ───────┘                            │
+   └──────────────────────────────────────────────────────────────────────┘
+```
+
+## DevTools
+
+Set `WAILS_CEF_DEVTOOLS_PORT` to expose the Chrome DevTools Protocol, so you can attach any Chromium debugger or drive the app from an end-to-end test:
+
+```bash
+WAILS_CEF_DEVTOOLS_PORT=9222 ./bin/MyApp.app/Contents/MacOS/MyApp
+```
+
+```bash
+# List the pages the application is showing
+curl http://127.0.0.1:9222/json
+```
+
+:::caution[This one *is* a listening socket]
+The DevTools protocol allows arbitrary JavaScript execution in your application, so it is off unless you ask for it - in development builds as well as production ones, and `wails3 task run:cef` sets it for the duration of the run. Never set it in a shipped build.
+:::
+
+:::note[No `wails3 dev` for CEF]
+A CEF application only runs from a packaged bundle, so it cannot be driven by `wails3 dev` and its Vite server. `wails3 task run:cef` therefore builds the frontend for production on every run.
+:::
+
+## Building without the Taskfile
+
+The build needs the CEF headers and library, which are passed through the usual cgo variables. On macOS:
+
+```bash
+export CGO_CFLAGS="-I$CEF_ROOT"
+export CGO_LDFLAGS="-F$CEF_ROOT/Release -framework 'Chromium Embedded Framework'"
+go build -tags cef -o myapp .
+```
+
+On Windows, against `libcef.lib` - the MSVC import library, which MinGW-w64's
+linker accepts:
+
+```bash
+export CGO_ENABLED=1
+export CGO_CFLAGS="-I$CEF_ROOT"
+export CGO_LDFLAGS="$CEF_ROOT/Release/libcef.lib"
+go build -tags cef -o myapp.exe .
+```
+
+Use forward slashes in those paths even on Windows: cgo rejects a linker
+argument containing backslashes outright, with `invalid flag in go:cgo_ldflag`.
+
+The resulting binary is **not** runnable on its own. CEF requires the layout described below; `wails3 task package:cef` produces it for you.
+
+## macOS bundle layout
+
+CEF spreads one application across several processes, and macOS requires each to live in its own bundle:
+
+```
+MyApp.app/Contents/
+├── MacOS/MyApp
+└── Frameworks/
+    ├── Chromium Embedded Framework.framework
+    ├── MyApp Helper.app
+    ├── MyApp Helper (GPU).app
+    ├── MyApp Helper (Plugin).app
+    ├── MyApp Helper (Renderer).app
+    └── MyApp Helper (Alerts).app
+```
+
+Each helper contains a copy of your executable. It recognises the `--type=` switch Chromium passes to subprocesses and hands straight to CEF before Wails starts, so you do not need a second binary or any code of your own.
+
+## Windows layout
+
+Windows reuses the same executable for every process CEF spreads the application
+over - it recognises the `--type=` switch Chromium passes it - so there are no
+helper bundles to assemble. What has to be in place is the CEF runtime itself,
+which libcef.dll looks for beside the executable:
+
+```
+bin/
+├── MyApp.exe
+├── libcef.dll, chrome_elf.dll, and the other Release DLLs
+├── icudtl.dat, v8_context_snapshot.bin, *.pak
+└── locales/
+```
+
+`wails3 task windows:package:cef` assembles it. Two files in the distribution's
+`Release` directory are deliberately left out: `libcef.lib` is the import
+library the build links against, and `bootstrap.exe` is only needed by
+applications that ship as a DLL rather than an executable.
+
+## Keychain access
+
+Chromium stores the key for its at-rest storage encryption in the macOS
+Keychain, which makes the OS prompt for Keychain access the first time an app
+runs. CEF builds pass `--use-mock-keychain` so that key lives in the
+application's own data directory instead and the app starts without prompting.
+
+The trade-off is that Chromium's encryption of cookies and similar storage then
+uses a well-known key rather than a Keychain-protected one. That data sits under
+the user's own cache directory either way, so this mainly matters if you intend
+to store secrets in browser storage - don't.
+
+## What works on Windows
+
+The Windows backend is newer than the macOS one and is being brought up in
+stages. Working today: the application window, assets served over `wails://`
+in process, the JavaScript runtime, bindings, application events, `ExecJS`,
+navigation, zoom, window sizing, position and state, window events, screen
+information, the clipboard, native dialogs, the system theme, key bindings,
+menus, the menu bar, context menus, the system tray, fullscreen, frameless
+windows and their dragging, file drops, and DevTools.
+
+Menus, the menu bar and context menus are the same Win32 menus a default build
+shows, not a second implementation: `menu_windows.go`, `menuitem_windows.go` and
+`popupmenu_windows.go` are plain `HMENU` code with nothing WebView2 in them, so
+a CEF build was given them rather than growing its own. Submenus, separators,
+checkboxes, radio groups, disabled and hidden items, item bitmaps and
+accelerator labels therefore behave exactly as they do there, and a menu item
+accelerator is fired through the same key bindings. A window takes its menu from
+`Windows.Menu`, or the application menu if it set `UseApplicationMenu`, in that
+order - which is the order a default build resolves it in too, including that
+`SetApplicationMenu` after a window exists does not reach it. `SetMenu`,
+`ShowMenuBar`, `HideMenuBar` and `ToggleMenuBar` all work, and the browser is
+resized to follow the client area a menu bar takes from it, since Windows sends
+no `WM_SIZE` for a menu bar appearing or going away.
+
+Fullscreen takes the frame off through the window style and sizes the window to
+its monitor, as a default build does, keeping the style, the extended style and
+the window placement so that leaving restores exactly what was there.
+`StartState` is honoured too, so a window can be asked to start fullscreen,
+maximised or minimised. A menu bar is taken off a fullscreen window and put back
+afterwards, but only if there was one: a window whose menu bar the application
+had already hidden does not come back showing it, which is the one place this
+differs from a default build.
+
+A default build suspends a window's size limits around fullscreen and this does
+not, deliberately. That suspension does no work - a window with a maximum size
+smaller than the screen fills the screen either way, because Windows does not
+clamp `SetWindowPos` to the tracking sizes `WM_GETMINMAXINFO` reports - and in a
+default build it costs the window its limits for good, because they are restored
+from the options it zeroed to suspend them.
+
+The system tray is the same code the default Windows build uses, not a second
+implementation: `systemtray_windows.go` is a message-only window, a
+`Shell_NotifyIcon` and a popup menu, with nothing WebView2 in it. Unlike the
+Linux tray, which is pure Go over D-Bus and needed only its build tag widening,
+this one has to be reachable from the backend's window procedure - its window
+carries the application's window class, so its messages arrive wherever that
+class was registered - so a CEF build keeps its own registry of trays by handle
+and routes to it. Icons, the light and dark mode pair, tooltips, the menu with
+its bitmaps, checkboxes and radio groups, click and double-click handlers,
+`PositionWindow` and re-adding the icons when Explorer restarts all behave as
+they do in a default build.
+
+Frameless windows keep the whole overlapped window style and let the client area
+take the entire window, by returning zero from `WM_NCCALCSIZE`. The title bar
+goes with the non-client area, and the styles DWM keys its animations on - Aero
+snap, minimise and restore, the resize borders - stay where they are, which is
+what a default build does and why `SetFrameless` and `ToggleFrameless` work
+after the window exists as well as `Frameless: true` at creation. Dragging and
+resizing are the same two lines of Win32 a default build uses, shared outright
+rather than copied: `ReleaseCapture` and then posting `WM_NCLBUTTONDOWN`, which
+hands the window to Windows' own modal move-or-size loop from wherever the
+pointer already is. Nothing has to be remembered from the mouse press that
+started it, which is the one place Windows is simpler than macOS - AppKit's
+`performWindowDragWithEvent:` demands the originating event, and by the time the
+page has decided the pointer was over a draggable region that event is gone.
+
+Making that work needed one thing that was missing everywhere, not only here. A
+CEF build serves the JavaScript runtime over `wails://` rather than injecting
+`runtime.Core`, and nothing was publishing `window._wails.environment` in its
+place - so the runtime's `IsWindows`, `IsMac` and `IsLinux` all answered false,
+in every CEF build on every platform, and everything keyed on the platform was
+quietly off. Edge resizing of a frameless window is one of those things: the
+runtime watches for the pointer nearing a window edge only on Windows, so a
+frameless CEF window could be dragged but never resized, however it was styled.
+The Windows backend now publishes the environment alongside the flags it already
+injected. The macOS and Linux CEF backends still do not, and should.
+
+File drops are the one thing here that really is WebView2-specific in a default
+build, and so the one thing that could not be shared with it. There is no
+`WM_DROPFILES` or `IDropTarget` anywhere in Wails to borrow: a default Windows
+build leans on WebView2's own external drop and gets the paths to Go through
+`chrome.webview.postMessageWithAdditionalObjects`. A CEF build takes the route
+the macOS backend takes instead - a `cef_drag_handler_t` whose `on_drag_enter`
+hands the paths to Go, because the DOM drop event carries `File` objects that
+have no path. The paths are parked on the page and picked up by the drop
+listener, which knows where the drop landed. The Go half of that is now shared
+with macOS rather than written twice.
+
+:::note[Verified by hand, because nothing else could reach it]
+Files dragged from Explorer arrive with their full paths - `C:\Users\you\file.zip`
+rather than `file.zip` - which is the whole point of the drag handler: the DOM
+drop event carries `File` objects that have no path, so an absolute path in the
+page can only have come from `on_drag_enter`.
+
+That last hop resisted every automated test tried against it. Synthetic mouse
+input will not start an OLE drag out of a drag source, and
+`Input.dispatchDragEvent` over the DevTools protocol reaches the renderer
+without passing through the platform drop target where CEF calls the handler -
+confirmed with a probe in the callback that never fired. It was settled by a
+person dragging four files onto a window. The two bugs the equivalent macOS
+test found - paths arriving as display names, and the parked paths being wiped
+by `dragleave` before the drop - were invisible to synthetic tests there too.
+:::
+
+Key bindings reach the application only if the page has not already used the
+key, which is what the default build does too: there the window sees a key only
+once WebView2 has declined it, and here CEF reports it after the renderer has
+had its chance. A press is named by the same Go code either way, so a binding
+cannot fire in one build and go unnoticed in the other.
+
+Window events carry the same `events.Windows.*` identifiers as a default build,
+and the mapping onto the cross-platform `events.Common.*` events is keyed on the
+operating system rather than on the build tag, so both reach your listeners
+exactly as they do there. Verified by running the same application on both
+backends and comparing what each reported while its window was focused,
+minimised, restored, maximised, moved, hidden, shown and closed: every event
+matched, in the same numbers, but for one redundant focus notification WebView2
+emits while its controller starts up.
+
+Window sizes and positions are in device-independent pixels, as they are in a
+default build, so a window asked for at 1000x618 is that size on a display at
+100% and 1500x927 real pixels on one at 150%. A window reports the screen it is
+actually on rather than always the primary one, and the cached screen layout is
+refreshed when a display is added, removed or rearranged.
+
+## What works on Linux
+
+The Linux backend is the newest of the three. Working today: the application
+window, assets served over `wails://` in process, the JavaScript runtime,
+bindings, `ExecJS`, navigation, zoom, window sizing, position and state, window
+events, screen information, the clipboard, keyboard input, key bindings, message
+and file dialogs, the menu bar, context menus, the system tray, frameless
+windows and their dragging, file drops, and DevTools.
+
+Not wired up yet, so no-ops or errors: printing, single instance, global
+shortcuts, autostart, `SetIcon` and the system accent colour. macOS is missing
+the same set, so this is not somewhere Linux lags behind it.
+
+
+Everything the macOS backend does, this one now does too. Where the two differ,
+Linux is ahead: `SetResizable`, `SetHTML`, a window's own menu and the menu bar
+calls all work here and are no-ops on macOS.
+
+File drops are accepted by GTK rather than by the browser, which is the one
+place this backend cannot do what macOS does. A file dropped on the browser's
+own X window reaches neither CEF's drag handler nor the page. GTK4 marks the
+toplevel it owns as XDND-aware, but so does Chromium on a window deeper in the
+same chain, and an XDND source picks the deepest aware window it finds - so the
+browser won the drag and dropped it on the floor. The backend clears XDND from
+the browser's windows once it exists, leaving the toplevel the only candidate,
+and takes the drop there.
+
+The system tray is the same code the default Linux build uses, not a second
+implementation. It is a StatusNotifierItem published over D-Bus in pure Go,
+with no toolkit in it, so a CEF build shares it and behaves identically -
+including needing a StatusNotifierItem host to be visible at all, which some
+desktops do not run by default.
+
+Menus are GTK4 menus - a `GMenu` model whose items activate actions - which is
+what the default Linux build uses too. Submenus, separators, checkboxes, radio
+groups, disabled items and accelerator labels all work, and a window can have
+its own menu in place of the application one. A menu item's shortcut is
+displayed beside it but fired through Wails' key bindings, so the label and the
+key cannot disagree. Changing a label or hiding an item needs `Menu.Update()`:
+a `GMenu` model cannot be edited in place in any way the built widgets would
+see, so the model is rebuilt. Enabling, disabling and checking are held by the
+item's action rather than the model, so those take effect immediately.
+
+Frameless windows are dragged by giving an element `--wails-draggable: drag`,
+as everywhere else, and resized from their edges. Both are done by following
+the pointer directly rather than by asking the window manager: the button press
+leaves an implicit pointer grab owned by the browser, and neither
+`_NET_WM_MOVERESIZE` nor `gdk_toplevel_begin_move` can take a drag over from
+that.
+
+The window is a GTK4 toplevel, matching the toolkit the default Linux build
+uses, with the browser hosted in an X child window inside it. CEF's Linux
+distribution is X11-only, so GDK is pinned to its X11 backend; a CEF build will
+not run on a Wayland-only session.
+
+Keyboard input is forwarded from GTK into the browser rather than delivered by
+X directly. The browser is a child window and the window manager gives input
+focus to the toplevel, so CEF never sees a key press of its own; the backend
+takes each press from GTK and hands it to CEF. Key bindings ride on the same
+path and are named from the same X11 keysym table the default build uses, so a
+binding cannot fire in one build and go unnoticed in the other.
+
+Window events carry the same `events.Linux.*` identifiers as a default build,
+and the mapping onto the cross-platform `events.Common.*` events is keyed on the
+operating system rather than on the build tag, so both reach your listeners
+exactly as they do there.
+
+Dialogs are GTK4's own - `GtkAlertDialog` and `GtkFileDialog` - so they look and
+behave like the ones a default build shows, with two differences worth knowing:
+a message dialog does not display a custom icon, because `GtkAlertDialog` has no
+icon, and the `ShowHiddenFiles` and `CanCreateDirectories` options are ignored,
+because `GtkFileDialog` does not expose them.
+
+The rest of this page describes the macOS backend.
+
+## Current limitations
+
+Anything on macOS that is plain Cocoa rather than webview-specific is shared with the normal build, so application menus, dialogs, the system tray, clipboard access and the dock service - hiding and showing the icon, and its badge - all behave exactly as they do there, including the default menu bar and its standard Edit shortcuts.
+
+These are not wired up yet and are no-ops or return an error:
+
+- Global shortcuts and autostart, both of which fall through to the unsupported
+  implementations
+- Single instance locking
+- Application-level events - the window's own events are reported, but
+  application activation, theme changes and the like are not
+- Printing
+- Window properties that the normal build can change after the window exists:
+  resizable, enabled, content protection, ignore-mouse-events, the individual
+  title bar button states, attaching a modal window, and `SetHTML`
+- `SetIcon` and the system accent colour
+- `CenterOnScreen` ignores the screen it is given and centres on the current
+  one, and a window's relative position is reported as its absolute position.
+  Neither is visible on a single display
+
+Some things that look missing are not: the window's programmatic edit calls -
+`Cut`, `Copy`, `Paste`, `Undo`, `Redo`, `SelectAll` - along with the menu bar
+calls, `SnapAssist` and `Flash`, are no-ops in the normal macOS build too. The
+edit shortcuts themselves work, because Chromium handles them.
+
+Everything else - bindings, events, window events, key bindings, dialogs, menus, context menus, file drops, frameless windows and their dragging, the system tray, screen information, window sizing and state, zoom, navigation and `ExecJS` - behaves as it does on the system webview.
+
+Key bindings reach the application only if the page has not already used the
+key, which is what the normal build does too: there the window sees a key only
+once the web view has declined it, and here CEF reports it after the renderer
+has had its chance. So a binding does not fire while the user is typing into a
+field that wants the same key.
+
+Frameless windows are dragged the same way, by giving an element
+`--wails-draggable: drag`. Resizing a frameless window is left to macOS, which
+handles it at the window's edges without the page being involved, exactly as in
+the normal build. Turning the frame off after the window exists, with
+`SetFrameless` or `ToggleFrameless`, keeps the page's size and takes the title
+bar's height off the window - again matching the normal build.
+
+:::note[How the page reaches the host]
+The Wails JavaScript runtime sends messages such as `wails:drag` through
+whatever bridge its host webview publishes, and it picks one once, when it is
+first evaluated. CEF publishes neither WebView2's nor WKWebView's, and the
+runtime is bundled into your application from npm, so it cannot be taught about
+CEF after the fact. A CEF build therefore injects a small script into the top of
+every HTML document it serves, early enough to have run first, which gives the
+runtime the bridge it looks for and posts messages back over `wails://`. As with
+assets, nothing is bound to a socket.
+
+Only documents that come through the application's own asset server carry the
+script, which is every page it serves and, in development, the pages it proxies
+from the frontend dev server. Navigate a window to an external site and the page
+has no bridge, so `--wails-draggable` stops working there.
+:::
+
+Window events carry the same identifiers as the system webview build, so both the
+macOS-specific event and the cross-platform one it maps to reach your listeners.
+The window's own lifecycle is reported - focus, resize, move, minimise,
+fullscreen, screen changes, occlusion - while events that belong to AppKit
+features a CEF window does not have, such as sheets and toolbars, are not.
+
+Context menus you define with `--custom-contextmenu` are the same NSMenu the
+normal build shows. Where a page leaves the browser's own menu in place -
+`--default-contextmenu: show`, and every element in a development build - the
+menu that appears is CEF's rather than the system webview's, so its entries
+differ.
+
+:::note[The page is always treated as focused]
+Chromium only paints a browser it believes is on screen, and in windowed mode
+the only lever CEF offers for that is the browser's focus state - so a CEF build
+tells the browser it is focused when the window is shown and after every load.
+The cost is that the page always reports `document.hasFocus()` as true and never
+sees a blur; the alternative is a window that stops repainting the moment your
+application is not the frontmost one, which is what happens while a file is
+dragged onto it from Finder.
+:::
+
+A dialog with no parent window - `Detached: true` from JavaScript, or a Go
+dialog you never call `AttachToWindow` on - is application-modal, so the user
+cannot interact with your windows until it is dismissed. Attach a dialog to a
+window and it is presented as a sheet instead. Either way the application keeps
+serving runtime calls while it is on screen, as it does while a menu is open.

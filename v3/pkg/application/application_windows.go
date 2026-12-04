@@ -1,9 +1,8 @@
-//go:build windows && !server
+//go:build windows && !server && !cef
 
 package application
 
 import (
-	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -21,14 +20,6 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/events"
 	"github.com/wailsapp/wails/v3/pkg/w32"
 )
-
-var (
-	wmTaskbarCreated = w32.RegisterWindowMessage(w32.MustStringToUTF16Ptr("TaskbarCreated"))
-)
-
-// taskbarRestartDebounce is how long TaskbarCreated broadcasts are ignored
-// after the first one, so one Explorer restart re-adds each tray icon once.
-const taskbarRestartDebounce = time.Second
 
 type windowsApp struct {
 	parent *App
@@ -389,6 +380,33 @@ func (m *windowsApp) registerWindow(result *windowsWebviewWindow) {
 	m.windowMapLock.Unlock()
 }
 
+// registerWindowsSystemTray and unregisterWindowsSystemTray are how the shared
+// system tray reaches whichever backend is routing window messages: its own
+// message-only window has to be findable from that backend's window procedure.
+// The CEF backend has its own pair; see cef_systemtray_windows.go.
+func registerWindowsSystemTray(s *windowsSystemTray) {
+	getNativeApplication().registerSystemTray(s)
+}
+
+func unregisterWindowsSystemTray(s *windowsSystemTray) {
+	getNativeApplication().unregisterSystemTray(s)
+}
+
+// windowsSystemTrays returns the registered trays. The CEF backend has its own.
+func windowsSystemTrays() []*windowsSystemTray {
+	app, ok := globalApplication.impl.(*windowsApp)
+	if !ok || app == nil {
+		return nil
+	}
+	app.systrayMapLock.RLock()
+	defer app.systrayMapLock.RUnlock()
+	trays := make([]*windowsSystemTray, 0, len(app.systrayMap))
+	for _, tray := range app.systrayMap {
+		trays = append(trays, tray)
+	}
+	return trays
+}
+
 func (m *windowsApp) registerSystemTray(result *windowsSystemTray) {
 	m.systrayMapLock.Lock()
 	defer m.systrayMapLock.Unlock()
@@ -422,50 +440,10 @@ func (m *windowsApp) reshowSystrays() {
 	}
 }
 
-func setupDPIAwareness() error {
-	// https://learn.microsoft.com/en-us/windows/win32/hidpi/setting-the-default-dpi-awareness-for-a-process
-	// https://learn.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows
+func (m *windowsApp) setupCommonEvents() { setupWindowsCommonEvents(m.parent) }
 
-	// Check if DPI awareness has already been set (e.g., via application manifest).
-	// Windows only allows setting DPI awareness once per process - either via manifest
-	// or API, not both. If already set, skip the API call to avoid "Access is denied" errors.
-	// See: https://github.com/wailsapp/wails/issues/4803 and #4835
-
-	// Prefer the newer GetThreadDpiAwarenessContext (Windows 10 1607+) over the older
-	// GetProcessDpiAwareness (SHCORE) because a manifest entry with permonitorv2 sets the
-	// context via SetProcessDpiAwarenessContext, which GetProcessDpiAwareness may not reflect.
-	if w32.HasGetThreadDpiAwarenessContextFunc() && w32.HasAreDpiAwarenessContextsEqualFunc() {
-		ctx := w32.GetThreadDpiAwarenessContext()
-		if !w32.AreDpiAwarenessContextsEqual(ctx, w32.DPI_AWARENESS_CONTEXT_UNAWARE) {
-			// DPI awareness already set (likely via manifest), skip API call
-			return nil
-		}
-	} else if w32.HasGetProcessDpiAwarenessFunc() {
-		awareness, err := w32.GetProcessDpiAwareness()
-		if err == nil && awareness != w32.PROCESS_DPI_UNAWARE {
-			// DPI awareness already set (likely via manifest), skip API call
-			return nil
-		}
-	}
-
-	if w32.HasSetProcessDpiAwarenessContextFunc() {
-		// This is most recent version with the best results
-		// supported beginning with Windows 10, version 1703
-		return w32.SetProcessDpiAwarenessContext(w32.DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2)
-	}
-
-	if w32.HasSetProcessDpiAwarenessFunc() {
-		// Supported beginning with Windows 8.1
-		return w32.SetProcessDpiAwareness(w32.PROCESS_PER_MONITOR_DPI_AWARE)
-	}
-
-	if w32.HasSetProcessDPIAwareFunc() {
-		// If none of the above is supported, fallback to SetProcessDPIAware
-		// which is supported beginning with Windows Vista
-		return w32.SetProcessDPIAware()
-	}
-
-	return errors.New("no DPI awareness method supported")
+func (m *windowsApp) showAboutDialog(title string, message string, _ []byte) {
+	showWindowsAboutDialog(title, message)
 }
 
 func newPlatformApp(app *App) *windowsApp {

@@ -218,3 +218,155 @@ tasks:
     cmds:
       - task: sign:deb
       - task: sign:rpm
+
+  # --- CEF ------------------------------------------------------------------
+  #
+  # A CEF build swaps WebKitGTK for the Chromium Embedded Framework. It needs
+  # the CEF binary distribution, which is not shipped with Wails; run
+  # `task linux:setup:cef` once to fetch it into build/cef.
+
+  setup:cef:
+    summary: Downloads the pinned CEF binary distribution into build/cef
+    desc: |
+      Fetches the pinned CEF distribution for this machine's architecture
+      (~310MB), checks it against the recorded SHA-1 and unpacks it into
+      build/cef.
+
+      CEF_ROOT       use a copy you already have instead of downloading
+      CEF_BASE_URL   fetch from a mirror rather than the upstream CDN
+      CEF_VERSION    a different build - pass CEF_SHA1 to match, or the
+                     download is refused
+    status:
+      - test -f "{{.CEF_ROOT}}/Release/libcef.so"
+    cmds:
+      - mkdir -p "{{.CEF_ROOT}}"
+      - |
+        set -e
+        NAME="cef_binary_{{.CEF_VERSION}}_{{.CEF_ARCH}}_minimal.tar.bz2"
+        ARCHIVE="{{.CEF_ROOT}}/cef.tar.bz2"
+        echo "Downloading $NAME"
+        echo "  from {{.CEF_BASE_URL}}"
+        curl -fL --progress-bar -o "$ARCHIVE" "{{.CEF_BASE_URL}}/$NAME"
+        # The archive is unpacked and then executed, so it is checked against a
+        # SHA-1 recorded here rather than one served alongside it. Anything that
+        # can alter the download can alter a checksum published next to it.
+        GOT=$(sha1sum "$ARCHIVE" | cut -d' ' -f1)
+        if [ "$GOT" != "{{.CEF_SHA1}}" ]; then
+          rm -f "$ARCHIVE"
+          echo "" >&2
+          echo "The CEF download does not match its pinned checksum and has been discarded." >&2
+          echo "  expected {{.CEF_SHA1}}" >&2
+          echo "  got      $GOT" >&2
+          echo "If you are moving to another CEF build, set CEF_SHA1 to its checksum." >&2
+          exit 1
+        fi
+        tar xjf "$ARCHIVE" -C "{{.CEF_ROOT}}" --strip-components=1
+        rm -f "$ARCHIVE"
+        echo "CEF {{.CEF_VERSION}} unpacked into {{.CEF_ROOT}}"
+    vars:
+      CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'
+      CEF_BASE_URL: '{{.CEF_BASE_URL | default "https://cef-builds.spotifycdn.com"}}'
+      CEF_VERSION: '{{.CEF_VERSION | default "151.3.24+g2384915+chromium-151.0.7922.174"}}'
+      CEF_ARCH: '{{if eq ARCH "arm64"}}linuxarm64{{else}}linux64{{end}}'
+      CEF_SHA1: '{{if .CEF_SHA1}}{{.CEF_SHA1}}{{else}}{{if eq ARCH "arm64"}}95acd2a46975e2c60afa6b427ec50c0a3be6236f{{else}}b1e99d3e3ff4213f99f7cda0211db89454398811{{end}}{{end}}'
+
+  build:cef:
+    summary: Builds the application against CEF instead of WebKitGTK
+    desc: |
+      Usage: task linux:build:cef [DEV=true] [CEF_ROOT=path/to/cef]
+
+      Requires the CEF binary distribution. Run `task linux:setup:cef` first,
+      or point CEF_ROOT at an existing one.
+
+      The default Linux build already needs cgo, and so does this one: the
+      backend calls CEF's C API directly.
+
+      The binary is linked with an $ORIGIN runpath, because a CEF build finds
+      libcef.so beside itself rather than on the system library path.
+    deps:
+      - task: setup:cef
+      # Binding generation is deliberately left on the default tags. It only
+      # analyses the application's own services, which a webview swap does not
+      # change, and running it under -tags cef would make it type-check the
+      # cgo shim and so need the CEF headers on its own command line.
+      - task: common:build:frontend
+        vars:
+          DEV:
+            ref: .DEV
+    preconditions:
+      - sh: test -f "{{.CEF_ROOT}}/Release/libcef.so"
+        msg: "CEF not found in {{.CEF_ROOT}}. Run `task linux:setup:cef` or set CEF_ROOT."
+      - sh: command -v gcc
+        msg: "gcc not found. A CEF build needs cgo; install a C toolchain."
+    cmds:
+      - go build {{.BUILD_FLAGS}} -o "{{.BIN_DIR}}/{{.APP_NAME}}"
+    env:
+      CGO_ENABLED: 1
+      CGO_CFLAGS: '-I{{.CEF_ABS}}'
+      # -L/-lcef resolves libcef.so at link time; the runpath resolves it at
+      # run time, next to the executable where create:cef:runtime puts it.
+      CGO_LDFLAGS: '-L{{.CEF_ABS}}/Release -lcef -Wl,-rpath,$ORIGIN'
+    vars:
+      CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'
+      # Worked out without the directory existing: the variable is resolved
+      # before the setup:cef dependency runs, so on a fresh project there is
+      # nothing to cd into yet.
+      CEF_ABS:
+        sh: p="{{.CEF_ROOT | default "build/cef"}}"; case "$p" in /*|[A-Za-z]:*) echo "$p";; *) echo "$(pwd)/$p";; esac
+      BUILD_FLAGS: '-tags cef{{if ne .DEV "true"}},production -trimpath -ldflags="-w -s"{{end}} -buildvcs=false'
+
+  package:cef:
+    summary: Builds a CEF application and assembles its runtime beside it
+    deps:
+      - task: build:cef
+        vars:
+          DEV:
+            ref: .DEV
+    cmds:
+      - task: create:cef:runtime
+
+  run:cef:
+    summary: Builds, packages and runs the application against CEF
+    desc: |
+      Builds the frontend for production rather than against the Vite dev
+      server: a CEF build runs from its assembled bin directory, not under
+      `wails3 dev`, so there is no Vite server for it to talk to.
+
+      Chrome DevTools is exposed on port 9222 for the duration of the run.
+    deps:
+      - task: package:cef
+    cmds:
+      - '"{{.BIN_DIR}}/{{.APP_NAME}}"'
+    env:
+      WAILS_CEF_DEVTOOLS_PORT: '{{.WAILS_CEF_DEVTOOLS_PORT | default "9222"}}'
+
+  create:cef:runtime:
+    summary: Copies the CEF runtime next to the executable
+    internal: true
+    desc: |
+      CEF spreads one application over several processes, but on Linux they are
+      all this same executable - it recognises the --type= switch Chromium
+      passes it - so there is nothing to assemble but the runtime itself.
+
+      Everything goes in one directory beside the executable: libcef.so, the
+      companion libraries, the .pak files, icudtl.dat and locales/. That flat
+      layout is what CEF's own distribution assumes, and it is not optional -
+      pointing CefSettings at a Resources directory elsewhere fails at startup
+      with "Invalid file descriptor to ICU data received".
+
+      chrome-sandbox is deliberately left behind. It only works when installed
+      as setuid root, which a task target must not do silently, and the backend
+      runs with CefSettings.no_sandbox set.
+    cmds:
+      - mkdir -p "{{.BIN_DIR}}"
+      - cp "{{.CEF_ROOT}}/Release/"*.so "{{.BIN_DIR}}/"
+      - cp "{{.CEF_ROOT}}/Release/"*.so.1 "{{.BIN_DIR}}/"
+      - cp "{{.CEF_ROOT}}/Release/"*.bin "{{.BIN_DIR}}/"
+      - cp "{{.CEF_ROOT}}/Release/"*.json "{{.BIN_DIR}}/"
+      - cp "{{.CEF_ROOT}}/Resources/"*.pak "{{.BIN_DIR}}/"
+      - cp "{{.CEF_ROOT}}/Resources/"*.dat "{{.BIN_DIR}}/"
+      - rm -rf "{{.BIN_DIR}}/locales"
+      - cp -R "{{.CEF_ROOT}}/Resources/locales" "{{.BIN_DIR}}/locales"
+      - 'echo "CEF runtime assembled in {{.BIN_DIR}}"'
+    vars:
+      CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'

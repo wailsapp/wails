@@ -1,4 +1,4 @@
-//go:build linux && !android && !server
+//go:build linux && !android && !server && !cef
 
 package application
 

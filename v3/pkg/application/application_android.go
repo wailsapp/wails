@@ -1,4 +1,4 @@
-//go:build android && cgo && !server
+//go:build android && cgo && !server && !cef
 
 package application
 

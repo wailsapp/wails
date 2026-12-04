@@ -49,6 +49,26 @@ tasks:
     cmds:
       - task: common:setup:docker
 
+  setup:cef:
+    summary: Downloads the CEF binary distribution used by CEF builds
+    cmds:
+      - task: "{{.Opn}}.GOOS{{.Cls}}:setup:cef"
+
+  build:cef:
+    summary: Builds the application against CEF instead of the system webview
+    cmds:
+      - task: "{{.Opn}}.GOOS{{.Cls}}:build:cef"
+
+  package:cef:
+    summary: Packages a CEF build for distribution
+    cmds:
+      - task: "{{.Opn}}.GOOS{{.Cls}}:package:cef"
+
+  run:cef:
+    summary: Builds and runs a CEF development build
+    cmds:
+      - task: "{{.Opn}}.GOOS{{.Cls}}:run:cef"
+
   build:server:
     summary: Builds the application in server mode (no GUI, HTTP server only)
     cmds:

@@ -1,4 +1,4 @@
-//go:build windows && !server
+//go:build windows && !server && !cef
 
 package application
 
@@ -26,17 +26,6 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/events"
 	"github.com/wailsapp/wails/v3/pkg/w32"
 )
-
-var edgeMap = map[string]uintptr{
-	"n-resize":  w32.HTTOP,
-	"ne-resize": w32.HTTOPRIGHT,
-	"e-resize":  w32.HTRIGHT,
-	"se-resize": w32.HTBOTTOMRIGHT,
-	"s-resize":  w32.HTBOTTOM,
-	"sw-resize": w32.HTBOTTOMLEFT,
-	"w-resize":  w32.HTLEFT,
-	"nw-resize": w32.HTTOPLEFT,
-}
 
 type windowsWebviewWindow struct {
 	requestCancellation      *windowsRequestCancellation
@@ -154,7 +143,7 @@ func (w *windowsWebviewWindow) setMenu(menu *Menu) {
 	}
 	menu.Update()
 
-	replacement := NewApplicationMenu(w, menu)
+	replacement := NewApplicationMenu(w.parent, w.hwnd, menu)
 	if !w32.SetMenu(w.hwnd, replacement.menu) {
 		replacement.Destroy()
 		// Restore retained bindings and clear items from the rejected menu.
@@ -170,6 +159,12 @@ func (w *windowsWebviewWindow) setMenu(menu *Menu) {
 	// accelerators go too, except those the replacement still holds.
 	if previous != nil {
 		w.parent.removeMenuBindingsOf(itemsOnlyIn(previous, replacement))
+		previous.Destroy()
+	}
+
+	// Only once the window has been given the new menu: destroying one that is
+	// still assigned to a window leaves it pointing at a freed handle.
+	if previous != nil {
 		previous.Destroy()
 	}
 
@@ -348,22 +343,14 @@ func (w *windowsWebviewWindow) print() error {
 	return nil
 }
 
+// Both of these are shared with the CEF backend; see dragresize_windows.go.
+
 func (w *windowsWebviewWindow) startResize(border string) error {
-	if !w32.ReleaseCapture() {
-		return errors.New("unable to release mouse capture")
-	}
-	// Use PostMessage because we don't want to block the caller until resizing has been finished.
-	w32.PostMessage(w.hwnd, w32.WM_NCLBUTTONDOWN, edgeMap[border], 0)
-	return nil
+	return windowsStartResize(w.hwnd, border)
 }
 
 func (w *windowsWebviewWindow) startDrag() error {
-	if !w32.ReleaseCapture() {
-		return errors.New("unable to release mouse capture")
-	}
-	// Use PostMessage because we don't want to block the caller until dragging has been finished.
-	w32.PostMessage(w.hwnd, w32.WM_NCLBUTTONDOWN, w32.HTCAPTION, 0)
-	return nil
+	return windowsStartDrag(w.hwnd)
 }
 
 func (w *windowsWebviewWindow) attachModal(modalWindow *WebviewWindow) {
@@ -564,14 +551,12 @@ func (w *windowsWebviewWindow) run() {
 		if userMenu != nil {
 			// Explicit window menu takes priority
 			userMenu.Update()
-			w.menu = NewApplicationMenu(w, userMenu)
-			w.menu.parentWindow = w
+			w.menu = NewApplicationMenu(w.parent, w.hwnd, userMenu)
 			appMenu = w.menu.menu
 		} else if options.UseApplicationMenu && !w.parent.menuRemoved && globalApplication.applicationMenu != nil {
 			// Use the global application menu if opted in
 			globalApplication.applicationMenu.Update()
-			w.menu = NewApplicationMenu(w, globalApplication.applicationMenu)
-			w.menu.parentWindow = w
+			w.menu = NewApplicationMenu(w.parent, w.hwnd, globalApplication.applicationMenu)
 			appMenu = w.menu.menu
 		}
 	}
@@ -2411,10 +2396,6 @@ func (w *windowsWebviewWindow) scaleWithWindowDPI(width, height int) (int, int) 
 	return scaledWidth, scaledHeight
 }
 
-func ScaleWithDPI(pixels int, dpi uint) int {
-	return (pixels * int(dpi)) / 96
-}
-
 func (w *windowsWebviewWindow) setWindowMask(imageData []byte) {
 
 	// Set the window to a WS_EX_LAYERED window
@@ -2971,43 +2952,20 @@ func (w *windowsWebviewWindow) processKeyBinding(vkey uint) bool {
 
 	globalApplication.debug("Processing key binding", "vkey", vkey)
 
-	// Get the keyboard state and convert to an accelerator
-	var keyState [256]byte
-	if !w32.GetKeyboardState(keyState[:]) {
+	// A Win32 key message carries the key but not the modifiers, so they have
+	// to be read from the keyboard state.
+	modifiers, ok := windowsModifiersFromKeyboardState()
+	if !ok {
 		globalApplication.error("error getting keyboard state")
 		return false
 	}
 
-	var acc accelerator
-	// Check if CTRL is pressed
-	if keyState[w32.VK_CONTROL]&0x80 != 0 {
-		acc.Modifiers = append(acc.Modifiers, ControlKey)
+	// Named by the same code the CEF backend uses, in accelerator_windows.go,
+	// so that a binding cannot fire in one build and not the other.
+	accKey := windowsAccelerator(vkey, modifiers)
+	if accKey == "" {
+		return false
 	}
-	// Check if ALT is pressed
-	if keyState[w32.VK_MENU]&0x80 != 0 {
-		acc.Modifiers = append(acc.Modifiers, OptionOrAltKey)
-	}
-	// Check if SHIFT is pressed
-	if keyState[w32.VK_SHIFT]&0x80 != 0 {
-		acc.Modifiers = append(acc.Modifiers, ShiftKey)
-	}
-	// Check if WIN is pressed
-	if keyState[w32.VK_LWIN]&0x80 != 0 || keyState[w32.VK_RWIN]&0x80 != 0 {
-		acc.Modifiers = append(acc.Modifiers, SuperKey)
-	}
-
-	if vkey != w32.VK_CONTROL && vkey != w32.VK_MENU && vkey != w32.VK_SHIFT &&
-		vkey != w32.VK_LWIN &&
-		vkey != w32.VK_RWIN {
-		// Convert the vkey to a string
-		accKey, ok := VirtualKeyCodes[vkey]
-		if !ok {
-			return false
-		}
-		acc.Key = accKey
-	}
-
-	accKey := acc.String()
 	globalApplication.debug("Processing key binding", "vkey", vkey, "acc", accKey)
 
 	// Process the key binding
