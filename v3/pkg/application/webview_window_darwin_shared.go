@@ -41,7 +41,7 @@ func (w *macosWebviewWindow) handleKeyEvent(acceleratorString string) {
 func (w *macosWebviewWindow) backdropMaterial(m NSVisualEffectMaterial, field string) int {
 	material, known := effectViewMaterial(m)
 	if !known {
-		globalApplication.warning("unknown macOS backdrop material; using the default", "option", field, "material", int(m), "window", w.parent.id)
+		globalApplication.warning("window %d: %s %d is not a macOS backdrop material; using the default", w.parent.id, field, int(m))
 	}
 	return material
 }
