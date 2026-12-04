@@ -90,6 +90,9 @@ typedef struct {
   NSWindow* window;
   cef_browser_t* browser;
   unsigned int window_id;
+  // transparent asks for a browser with no background of its own, so that a
+  // backdrop behind it shows through.
+  int transparent;
 } wails_window_t;
 
 // A borderless NSWindow answers NO to canBecomeKeyWindow, so a frameless
@@ -238,6 +241,21 @@ static void set_str(cef_string_t* dest, const char* src) {
   (obj)->base.base.has_one_ref = prefix##_has_one_ref;     \
   (obj)->base.base.has_at_least_one_ref = prefix##_has_at_least_one_ref;
 
+// wails_cef_clear_page_background makes the page's own default background
+// transparent, which CEF's settings cannot do for a windowed browser: they
+// fall back to opaque white. The DevTools method is sent in process; no
+// debugging port is opened.
+static void wails_cef_clear_page_background(wails_window_t* win) {
+  if (win->browser == NULL) return;
+  cef_browser_host_t* host = win->browser->get_host(win->browser);
+  if (host == NULL) return;
+  static const char msg[] =
+      "{\"id\":1,\"method\":\"Emulation.setDefaultBackgroundColorOverride\","
+      "\"params\":{\"color\":{\"r\":0,\"g\":0,\"b\":0,\"a\":0}}}";
+  host->send_dev_tools_message(host, msg, sizeof(msg) - 1);
+  host->base.release(&host->base);
+}
+
 #pragma mark - life span handler
 
 typedef struct {
@@ -254,6 +272,9 @@ static void CEF_CALLBACK life_span_on_after_created(
   // Retain the browser for the lifetime of the window.
   browser->base.add_ref(&browser->base);
   h->win->browser = browser;
+  if (h->win->transparent) {
+    wails_cef_clear_page_background(h->win);
+  }
   goCefBrowserCreated(h->win->window_id);
 }
 
@@ -1115,6 +1136,25 @@ void wails_cef_window_set_background_colour(void* handle, int r, int g, int b,
                                                      green:g / 255.0
                                                       blue:b / 255.0
                                                      alpha:a / 255.0]];
+}
+
+void wails_cef_window_set_translucent(void* handle, int material) {
+  wails_window_t* pw = (wails_window_t*)handle;
+  pw->transparent = 1;
+
+  // The same effect view the system webview backend puts behind WKWebView,
+  // here behind the browser's view, which CEF adds to the content view later.
+  NSView* contentView = [pw->window contentView];
+  NSVisualEffectView* effectView =
+      [[NSVisualEffectView alloc] initWithFrame:[contentView bounds]];
+  [effectView setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
+  [effectView setBlendingMode:NSVisualEffectBlendingModeBehindWindow];
+  [effectView setState:NSVisualEffectStateActive];
+  if (material > 0) {
+    [effectView setMaterial:(NSVisualEffectMaterial)material];
+  }
+  [contentView addSubview:effectView positioned:NSWindowBelow relativeTo:nil];
+  [effectView release]; // the content view keeps it
 }
 
 void* wails_cef_window_native_handle(void* handle) {
