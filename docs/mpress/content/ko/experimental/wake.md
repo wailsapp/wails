@@ -27,14 +27,14 @@ Wake와 **Pure Go** 백엔드는 서로 별개의 선택 사항입니다. Wake�
 
 Go, 스타터 프런트엔드용 Node.js와 npm, 그리고 현재 컴퓨터에 필요한 [플랫폼 종속성](/getting-started/installation/#platform-specific-dependencies)이 필요합니다. 새 프로젝트 폴더를 만들 디렉터리에서 시작하십시오. 마법사를 사용하려면 브라우저도 필요합니다.
 
-이 미리 보기가 포함된 CLI 및 프레임워크 리비전을 사용하십시오. 안정 버전 `v3.0.0` CLI를 설치해도 여기에서 설명하는 Wake 프로젝트 생성 화면은 추가되지 않습니다. 다음 명령은 [PR #6531](https://github.com/wailsapp/wails/pull/6531)의 미리 보기 리비전을 고정합니다.
+이 미리 보기가 포함된 CLI 및 프레임워크 리비전을 사용하십시오. 안정 버전 `v3.0.0` CLI를 설치해도 여기에서 설명하는 Wake 프로젝트 생성 화면은 추가되지 않습니다. `master`에서 개발용 CLI를 설치하십시오.
 
 ```sh
 go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
-Go 실행 파일 디렉터리가 `PATH`에 포함되어 있는지 확인하십시오. 자세한 내용은 [설치 가이드](/getting-started/installation/)에서 설명합니다. 이 튜토리얼의 뒷부분에서는 애플리케이션의 Go 종속성도 같은 리비전으로 고정합니다. 더 새로운 미리 보기를 테스트할 때는 두 리비전 인수를 함께 업데이트하십시오.
+Go 실행 파일 디렉터리가 `PATH`에 포함되어 있는지 확인하십시오. 자세한 내용은 [설치 가이드](/getting-started/installation/)에서 설명합니다. 이 튜토리얼의 뒷부분에서는 애플리케이션의 Go 종속성도 `master`를 가리키도록 합니다. 두 명령 모두 계속 변경되는 `master` 브랜치를 따릅니다. 재현 가능한 빌드가 필요하면 CLI와 프레임워크에 동일한 테스트된 커밋을 사용하십시오.
 
 ### 터미널에서 Wake 활성화
 
