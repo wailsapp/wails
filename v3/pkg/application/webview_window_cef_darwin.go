@@ -111,6 +111,9 @@ func (w *cefWebviewWindow) run() {
 	if options.AlwaysOnTop {
 		C.wails_cef_window_set_always_on_top(w.handle, 1)
 	}
+	if options.Mac.Backdrop == MacBackdropTranslucent {
+		C.wails_cef_window_set_translucent(w.handle, C.int(w.backdropMaterial(options.Mac.TranslucentMaterial)))
+	}
 	if options.InitialPosition == WindowCentered {
 		C.wails_cef_window_center(w.handle)
 	} else {
@@ -130,6 +133,17 @@ func (w *cefWebviewWindow) run() {
 	} else {
 		cefPending = append(cefPending, w)
 	}
+}
+
+// backdropMaterial is the material for the translucent backdrop's effect view.
+// A value that is not a material is reported and leaves AppKit's default, as
+// in the system webview backend.
+func (w *cefWebviewWindow) backdropMaterial(m NSVisualEffectMaterial) int {
+	material, known := effectViewMaterial(m)
+	if !known {
+		globalApplication.warning("window %d: Mac.TranslucentMaterial %d is not a macOS backdrop material; using the default", w.parent.id, int(m))
+	}
+	return material
 }
 
 // createBrowser attaches a CEF browser to the window. Main thread only.

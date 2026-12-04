@@ -51,6 +51,10 @@ void wails_cef_window_unfullscreen(void* win);
 int wails_cef_window_is_fullscreen(void* win);
 void wails_cef_window_set_always_on_top(void* win, int on_top);
 void wails_cef_window_set_background_colour(void* win, int r, int g, int b, int a);
+// Puts an NSVisualEffectView behind the browser and creates the browser with
+// a transparent background. material is an NSVisualEffectMaterial; 0 leaves
+// AppKit's default. Call before wails_cef_browser_create.
+void wails_cef_window_set_translucent(void* win, int material);
 void* wails_cef_window_native_handle(void* win);
 // Tells CEF whether the browser is on screen and focused.
 void wails_cef_browser_set_focus(void* win, int focus);
