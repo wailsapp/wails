@@ -111,7 +111,10 @@ func (w *cefWebviewWindow) run() {
 	if options.AlwaysOnTop {
 		C.wails_cef_window_set_always_on_top(w.handle, 1)
 	}
-	if options.Mac.Backdrop == MacBackdropTranslucent {
+	switch options.Mac.Backdrop {
+	case MacBackdropTransparent:
+		C.wails_cef_window_set_transparent(w.handle)
+	case MacBackdropTranslucent:
 		C.wails_cef_window_set_translucent(w.handle, C.int(w.backdropMaterial(options.Mac.TranslucentMaterial)))
 	}
 	if options.InitialPosition == WindowCentered {

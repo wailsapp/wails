@@ -1138,6 +1138,13 @@ void wails_cef_window_set_background_colour(void* handle, int r, int g, int b,
                                                      alpha:a / 255.0]];
 }
 
+void wails_cef_window_set_transparent(void* handle) {
+  wails_window_t* pw = (wails_window_t*)handle;
+  pw->transparent = 1;
+  [pw->window setOpaque:NO];
+  [pw->window setBackgroundColor:[NSColor clearColor]];
+}
+
 void wails_cef_window_set_translucent(void* handle, int material) {
   wails_window_t* pw = (wails_window_t*)handle;
   pw->transparent = 1;
