@@ -51,6 +51,10 @@ void wails_cef_window_unfullscreen(void* win);
 int wails_cef_window_is_fullscreen(void* win);
 void wails_cef_window_set_always_on_top(void* win, int on_top);
 void wails_cef_window_set_background_colour(void* win, int r, int g, int b, int a);
+// Makes the window and the page's default background transparent, so that
+// whatever is behind the window shows through. Call before
+// wails_cef_browser_create.
+void wails_cef_window_set_transparent(void* win);
 // Puts an NSVisualEffectView behind the browser and creates the browser with
 // a transparent background. material is an NSVisualEffectMaterial; 0 leaves
 // AppKit's default. Call before wails_cef_browser_create.

@@ -259,10 +259,11 @@ key bindings, dialogs, menus, context menus, file drops, frameless windows and
 dragging, the system tray, screen information, window size and state, zoom,
 navigation and `ExecJS`.
 
-On macOS, the translucent backdrop (`MacBackdropTranslucent`, with
-`TranslucentMaterial` to pick the material) works as well: transparent parts
-of the page show the effect view behind the browser. The transparent and
-Liquid Glass backdrops do not yet.
+On macOS, the transparent and translucent backdrops work as well
+(`MacBackdropTransparent`, and `MacBackdropTranslucent` with
+`TranslucentMaterial` to pick the material): transparent parts of the page
+show the desktop, or the effect view behind the browser. The Liquid Glass
+backdrop does not yet.
 
 On macOS, CEF builds use `--use-mock-keychain`, so there is no Keychain prompt
 at first launch. As a result, Chromium encrypts stored cookies and similar data
