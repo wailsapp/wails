@@ -573,6 +573,26 @@ const (
 	NSVisualEffectMaterialAuto                  NSVisualEffectMaterial = -1 // Use auto-selection based on Style
 )
 
+// effectViewMaterial is the material to give a translucent backdrop's effect
+// view: m if it is one of the named materials, else 0, which leaves AppKit's
+// default. known is false for a value that is neither a named material nor
+// zero or NSVisualEffectMaterialAuto, which callers report.
+func effectViewMaterial(m NSVisualEffectMaterial) (material int, known bool) {
+	switch m {
+	case NSVisualEffectMaterialAppearanceBased, NSVisualEffectMaterialAuto:
+		return 0, true
+	case NSVisualEffectMaterialLight, NSVisualEffectMaterialDark, NSVisualEffectMaterialTitlebar,
+		NSVisualEffectMaterialSelection, NSVisualEffectMaterialMenu, NSVisualEffectMaterialPopover,
+		NSVisualEffectMaterialSidebar, NSVisualEffectMaterialHeaderView, NSVisualEffectMaterialSheet,
+		NSVisualEffectMaterialWindowBackground, NSVisualEffectMaterialHUDWindow,
+		NSVisualEffectMaterialFullScreenUI, NSVisualEffectMaterialToolTip,
+		NSVisualEffectMaterialContentBackground, NSVisualEffectMaterialUnderWindowBackground,
+		NSVisualEffectMaterialUnderPageBackground:
+		return int(m), true
+	}
+	return 0, false
+}
+
 // MacLiquidGlass contains configuration for the Liquid Glass effect
 type MacLiquidGlass struct {
 	// Style of the glass effect
@@ -620,7 +640,11 @@ type MacWindow struct {
 	// NSVisualEffectMaterialSidebar for a sidebar that matches native apps. The
 	// zero value, NSVisualEffectMaterialAppearanceBased, is the material AppKit
 	// gives a new effect view, so leaving it unset keeps the existing look.
-	// Negative values are treated as zero. Ignored for other backdrops: Liquid
+	// NSVisualEffectMaterialAuto means nothing here, as there is no glass style
+	// to choose from: it keeps the default, as does any value that is not one of
+	// the NSVisualEffectMaterial constants, with a warning in the log.
+	// NSVisualEffectMaterialLight and NSVisualEffectMaterialDark are deprecated
+	// by Apple; prefer a semantic material. Ignored for other backdrops: Liquid
 	// Glass has its own Material in LiquidGlass.
 	TranslucentMaterial NSVisualEffectMaterial
 	// DisableShadow will disable the window shadow

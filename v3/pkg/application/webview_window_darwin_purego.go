@@ -553,7 +553,7 @@ func (w *macosWebviewWindow) applyMacOptions(options WebviewWindowOptions) {
 		w.setTransparentBackdrop()
 		w.setWebviewTransparent()
 	case MacBackdropTranslucent:
-		w.setTranslucentBackdrop(macOptions.TranslucentMaterial)
+		w.setTranslucentBackdrop(w.backdropMaterial(macOptions.TranslucentMaterial, "Mac.TranslucentMaterial"))
 		w.setWebviewTransparent()
 	case MacBackdropLiquidGlass:
 		w.applyLiquidGlass()
@@ -1694,8 +1694,8 @@ func (w *macosWebviewWindow) setWebviewTransparent() {
 }
 
 // setTranslucentBackdrop puts a frosted effect view behind the window. A material
-// above 0 replaces AppKit's default (appearance-based) one.
-func (w *macosWebviewWindow) setTranslucentBackdrop(material NSVisualEffectMaterial) {
+// above 0 replaces AppKit's default (appearance-based) one: see backdropMaterial.
+func (w *macosWebviewWindow) setTranslucentBackdrop(material int) {
 	contentView := w.win().send("contentView")
 	bounds := get[NSRect](contentView, "bounds")
 	const behindWindow = 0
@@ -1707,7 +1707,7 @@ func (w *macosWebviewWindow) setTranslucentBackdrop(material NSVisualEffectMater
 	effectView.send("setBlendingMode:", behindWindow)
 	effectView.send("setState:", stateActive)
 	if material > 0 {
-		effectView.send("setMaterial:", int(material))
+		effectView.send("setMaterial:", material)
 	}
 	contentView.send("addSubview:positioned:relativeTo:", effectView, belowWindow, objc.ID(0))
 	// The content view retains the subview; drop the creation reference.
@@ -1734,8 +1734,10 @@ func (w *macosWebviewWindow) applyLiquidGlass() {
 		options.CornerRadius = 0
 	}
 	if !classExists("NSGlassEffectView") {
+		// Fall back to translucent, in the material asked for if there is one.
+		material := w.backdropMaterial(options.Material, "Mac.LiquidGlass.Material")
 		runOnMain(func() {
-			w.setTranslucentBackdrop(0)
+			w.setTranslucentBackdrop(material)
 			w.setWebviewTransparent()
 		})
 		globalApplication.debug("Liquid Glass not supported on this macOS version, falling back to translucent", "window", w.parent.id)
