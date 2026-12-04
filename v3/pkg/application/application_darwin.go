@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server && !purego
+//go:build darwin && !ios && !server && !purego && !cef
 
 package application
 
@@ -262,6 +262,12 @@ func (m *macosApp) getAccentColor() string {
 	accentColorC := C.getAccentColor()
 	defer C.free(unsafe.Pointer(accentColorC))
 	return C.GoString(accentColorC)
+}
+
+// showAboutDialog wraps showAboutDialogNative, which dialogs_darwin.go shares
+// with the CEF backend.
+func (m *macosApp) showAboutDialog(title string, message string, icon []byte) {
+	showAboutDialogNative(title, message, icon)
 }
 
 func (m *macosApp) hide() {

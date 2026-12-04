@@ -193,3 +193,171 @@ tasks:
       INSTALL_SCOPE: '{{.INSTALL_SCOPE | default "machine"}}'
     cmds:
       - wails3 tool sign --input "build/windows/nsis/{{.APP_NAME}}-installer.exe" {{if .SIGN_CERTIFICATE}}--certificate "{{.SIGN_CERTIFICATE}}"{{end}} {{if .SIGN_THUMBPRINT}}--thumbprint "{{.SIGN_THUMBPRINT}}"{{end}} {{if .TIMESTAMP_SERVER}}--timestamp "{{.TIMESTAMP_SERVER}}"{{end}}
+
+  # --- CEF ------------------------------------------------------------------
+  #
+  # A CEF build swaps the WebView2 control for the Chromium Embedded Framework.
+  # It needs the CEF binary distribution, which is not shipped with Wails; run
+  # `task windows:setup:cef` once to fetch it into build/cef.
+
+  setup:cef:
+    summary: Downloads the pinned CEF binary distribution into build/cef
+    desc: |
+      Fetches the pinned CEF distribution for this machine's architecture
+      (~170MB), checks it against the recorded SHA-1 and unpacks it into
+      build/cef.
+
+      CEF_ROOT       use a copy you already have instead of downloading
+      CEF_BASE_URL   fetch from a mirror rather than the upstream CDN
+      CEF_VERSION    a different build - pass CEF_SHA1 to match, or the
+                     download is refused
+    status:
+      - test -f "{{.CEF_ROOT}}/Release/libcef.dll"
+    # Only the task runner's own shell builtins, PowerShell, and the curl.exe
+    # and tar.exe that ship with Windows: a Windows machine has no mkdir or rm
+    # on PATH unless Git's optional Unix tools are installed. Paths reach
+    # PowerShell through the environment, not quoted into its command line,
+    # so a path with an apostrophe in it still works.
+    cmds:
+      - powershell -NoProfile -Command 'New-Item -ItemType Directory -Force -Path $env:CEF_DIR | Out-Null'
+      - |
+        set -e
+        NAME="cef_binary_{{.CEF_VERSION}}_{{.CEF_ARCH}}_minimal.tar.bz2"
+        export ARCHIVE="{{.CEF_ROOT}}/cef.tar.bz2"
+        echo "Downloading $NAME"
+        echo "  from {{.CEF_BASE_URL}}"
+        curl -fL --progress-bar -o "$ARCHIVE" "{{.CEF_BASE_URL}}/$NAME"
+        # The archive is unpacked and then executed, so it is checked against a
+        # SHA-1 recorded here rather than one served alongside it. Anything that
+        # can alter the download can alter a checksum published next to it.
+        #
+        # Get-FileHash rather than shasum: PowerShell is on every Windows
+        # machine, a POSIX checksum tool is not. It is written out with
+        # Console.Out rather than left to the pipeline, whose CRLF survives
+        # command substitution and would fail every comparison.
+        GOT=$(powershell -NoProfile -Command '[Console]::Out.Write((Get-FileHash -Algorithm SHA1 -LiteralPath $env:ARCHIVE).Hash.ToLower())')
+        if [ "$GOT" != "{{.CEF_SHA1}}" ]; then
+          powershell -NoProfile -Command 'Remove-Item -Force -LiteralPath $env:ARCHIVE'
+          echo "" >&2
+          echo "The CEF download does not match its pinned checksum and has been discarded." >&2
+          echo "  expected {{.CEF_SHA1}}" >&2
+          echo "  got      $GOT" >&2
+          echo "If you are moving to another CEF build, set CEF_SHA1 to its checksum." >&2
+          exit 1
+        fi
+        tar xjf "$ARCHIVE" -C "{{.CEF_ROOT}}" --strip-components=1
+        powershell -NoProfile -Command 'Remove-Item -Force -LiteralPath $env:ARCHIVE'
+        echo "CEF {{.CEF_VERSION}} unpacked into {{.CEF_ROOT}}"
+    env:
+      CEF_DIR: '{{.CEF_ROOT}}'
+    vars:
+      CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'
+      CEF_BASE_URL: '{{.CEF_BASE_URL | default "https://cef-builds.spotifycdn.com"}}'
+      CEF_VERSION: '{{.CEF_VERSION | default "151.3.24+g2384915+chromium-151.0.7922.174"}}'
+      CEF_ARCH: '{{if eq ARCH "arm64"}}windowsarm64{{else}}windows64{{end}}'
+      CEF_SHA1: '{{if .CEF_SHA1}}{{.CEF_SHA1}}{{else}}{{if eq ARCH "arm64"}}2cfa69c278ffc2a202e3b6857207b2fe7192ebe1{{else}}19ed00643db89ad6d04903b3bd0adec57627db17{{end}}{{end}}'
+
+  build:cef:
+    summary: Builds the application against CEF instead of WebView2
+    desc: |
+      Usage: task windows:build:cef [DEV=true] [CEF_ROOT=path/to/cef]
+
+      Requires the CEF binary distribution. Run `task windows:setup:cef` first,
+      or point CEF_ROOT at an existing one.
+
+      Unlike the default Windows build, this needs cgo: the backend calls CEF's
+      C API directly, so a C toolchain - MinGW-w64 gcc - has to be on PATH.
+    deps:
+      - task: setup:cef
+      # Binding generation is deliberately left on the default tags. It only
+      # analyses the application's own services, which a webview swap does not
+      # change, and running it under -tags cef would make it type-check the
+      # cgo shim and so need the CEF headers on its own command line.
+      - task: common:build:frontend
+        vars:
+          DEV:
+            ref: .DEV
+    preconditions:
+      - sh: test -f "{{.CEF_ROOT}}/Release/libcef.lib"
+        msg: "CEF not found in {{.CEF_ROOT}}. Run `task windows:setup:cef` or set CEF_ROOT."
+      - sh: command -v gcc
+        msg: "gcc not found. A CEF build needs cgo; install MinGW-w64 and put its bin directory on PATH."
+    cmds:
+      - task: generate:syso
+        vars:
+          ARCH: '{{.ARCH}}'
+      - go build {{.BUILD_FLAGS}} -o "{{.BIN_DIR}}/{{.APP_NAME}}.exe"
+      - cmd: powershell Remove-item *.syso
+        platforms: [windows]
+      - cmd: rm -f *.syso
+        platforms: [linux, darwin]
+    env:
+      CGO_ENABLED: 1
+      # Forward slashes, not the backslashes pwd reports: cgo refuses a
+      # linker argument containing them outright ("invalid flag in
+      # go:cgo_ldflag"), so a native path fails the build.
+      CGO_CFLAGS: '-I{{.CEF_ABS}}'
+      CGO_LDFLAGS: '{{.CEF_ABS}}/Release/libcef.lib'
+    vars:
+      ARCH: '{{.ARCH | default ARCH}}'
+      CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'
+      # Worked out without the directory existing: the variable is resolved
+      # before the setup:cef dependency runs, so on a fresh project there is
+      # nothing to cd into yet.
+      CEF_ABS_NATIVE:
+        sh: p="{{.CEF_ROOT | default "build/cef"}}"; case "$p" in /*|[A-Za-z]:*) echo "$p";; *) echo "$(pwd)/$p";; esac
+      CEF_ABS: '{{.CEF_ABS_NATIVE | replace "\\" "/"}}'
+      BUILD_FLAGS: '-tags cef{{if ne .DEV "true"}},production -trimpath -ldflags="-w -s -H windowsgui"{{end}} -buildvcs=false'
+
+  package:cef:
+    summary: Builds a CEF application and assembles its runtime beside it
+    deps:
+      - task: build:cef
+        vars:
+          DEV:
+            ref: .DEV
+    cmds:
+      - task: create:cef:runtime
+
+  run:cef:
+    summary: Builds, packages and runs the application against CEF
+    desc: |
+      Builds the frontend for production rather than against the Vite dev
+      server: a CEF build runs from its assembled bin directory, not under
+      `wails3 dev`, so there is no Vite server for it to talk to.
+
+      Chrome DevTools is exposed on port 9222 for the duration of the run.
+    deps:
+      - task: package:cef
+    cmds:
+      - '"{{.BIN_DIR}}/{{.APP_NAME}}.exe"'
+    env:
+      WAILS_CEF_DEVTOOLS_PORT: '{{.WAILS_CEF_DEVTOOLS_PORT | default "9222"}}'
+
+  create:cef:runtime:
+    summary: Copies the CEF runtime next to the executable
+    internal: true
+    desc: |
+      CEF spreads one application over several processes, but on Windows they
+      are all this same executable - it recognises the --type= switch Chromium
+      passes it - so there is nothing to assemble but the runtime itself.
+
+      libcef.dll and the resources it loads are looked for beside the
+      executable, which is the layout CEF's own distribution assumes. Two
+      things in Release/ are deliberately left behind: libcef.lib is the import
+      library the build links against, and bootstrap.exe is only needed by
+      applications that ship as a DLL rather than an executable.
+    # PowerShell rather than cp and rm, which Windows does not have, with the
+    # paths passed through the environment; see setup:cef.
+    cmds:
+      - powershell -NoProfile -Command 'New-Item -ItemType Directory -Force -Path $env:BIN_DIR | Out-Null'
+      # -LiteralPath throughout, so brackets in a path are not read as wildcards.
+      - powershell -NoProfile -Command "Get-ChildItem -LiteralPath (Join-Path \$env:CEF_DIR Release) -File | Where-Object { \$_.Extension -in '.dll','.bin','.json' } | Copy-Item -Destination \$env:BIN_DIR -ErrorAction Stop"
+      - powershell -NoProfile -Command "Get-ChildItem -LiteralPath (Join-Path \$env:CEF_DIR Resources) -File | Where-Object { \$_.Extension -in '.pak','.dat' } | Copy-Item -Destination \$env:BIN_DIR -ErrorAction Stop"
+      - powershell -NoProfile -Command "\$d = Join-Path \$env:BIN_DIR locales; if (Test-Path -LiteralPath \$d) { Remove-Item -Recurse -Force -LiteralPath \$d -ErrorAction Stop }; Copy-Item -Recurse -LiteralPath (Join-Path \$env:CEF_DIR Resources/locales) -Destination \$d -ErrorAction Stop"
+      - 'echo "CEF runtime assembled in {{.BIN_DIR}}"'
+    env:
+      CEF_DIR: '{{.CEF_ROOT}}'
+      BIN_DIR: '{{.BIN_DIR}}'
+    vars:
+      CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'

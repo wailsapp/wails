@@ -2,7 +2,10 @@
 
 #include <Cocoa/Cocoa.h>
 
-@interface StatusItemController : NSObject <NSMenuDelegate>
+// Namespaced: Chromium (and so the CEF framework a CEF build links) defines its
+// own StatusItemController, and two ObjC classes with the same name in one
+// process is undefined behaviour the runtime warns about at launch.
+@interface WailsStatusItemController : NSObject <NSMenuDelegate>
 @property long id;
 @property (assign) NSStatusItem *statusItem;
 @property (assign) NSMenu *cachedMenu;
@@ -28,7 +31,7 @@ int statusBarHeight();
 void systemTrayPositionWindow(void* nsStatusItem, void* nsWindow, int offset);
 
 // systemTrayCoerceEventType maps the raw NSEvent.type observed inside
-// -[StatusItemController statusItemClicked:] to a mouse-button event type
+// -[WailsStatusItemController statusItemClicked:] to a mouse-button event type
 // that Go's processClick can dispatch on. On current macOS betas the
 // currentEvent at action time is no longer the originating mouse-down
 // (typically a later NSEventTypeMouseMoved), so callers fall back to

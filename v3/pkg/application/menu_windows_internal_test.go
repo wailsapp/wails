@@ -1,4 +1,4 @@
-//go:build windows && !server
+//go:build windows && !server && !cef
 
 package application
 
@@ -33,7 +33,7 @@ func TestWin32MenuHiddenAcceleratorBindings(t *testing.T) {
 				OnClick(func(*Context) { clicks <- struct{}{} })
 			var builder *Win32Menu
 			if scope == "window" {
-				builder = NewApplicationMenu(&windowsWebviewWindow{parent: window}, menu)
+				builder = NewApplicationMenu(window, 0, menu)
 			} else {
 				builder = NewPopupMenu(0, menu)
 			}

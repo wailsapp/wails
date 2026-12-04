@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"syscall"
+	"time"
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/pkg/icons"
@@ -17,6 +18,18 @@ import (
 const (
 	wmUserSystray = w32.WM_USER + 1
 )
+
+// wmTaskbarCreated is the message Explorer broadcasts when the taskbar is
+// recreated - which it is whenever Explorer restarts, taking every tray icon
+// with it. Both backends re-add their icons when it arrives. It lives here
+// rather than with either application because it is a tray concern and the
+// tray is shared.
+var wmTaskbarCreated = w32.RegisterWindowMessage(w32.MustStringToUTF16Ptr("TaskbarCreated"))
+
+// taskbarRestartDebounce is how long TaskbarCreated broadcasts are ignored
+// after the first one, so one Explorer restart re-adds each tray icon once.
+// Both backends use it.
+const taskbarRestartDebounce = time.Second
 
 type windowsSystemTray struct {
 	parent *SystemTray
@@ -320,7 +333,7 @@ func (s *windowsSystemTray) run() {
 	})
 
 	// Register the system tray
-	getNativeApplication().registerSystemTray(s)
+	registerWindowsSystemTray(s)
 }
 
 func (s *windowsSystemTray) updateIcon() {
@@ -522,22 +535,16 @@ func (s *windowsSystemTray) updateMenu(menu *Menu) {
 // popup is a separate Win32Menu from the one Menu.Update rebuilds, so without
 // this a tray never shows changes made with Menu.Update (#4719).
 func refreshSystemTrayMenus(menu *Menu) {
-	if globalApplication == nil {
-		return
-	}
-	app, ok := globalApplication.impl.(*windowsApp)
-	if !ok || app == nil {
+	if globalApplication == nil || globalApplication.impl == nil {
 		return
 	}
 	InvokeSync(func() {
-		app.systrayMapLock.RLock()
 		var popups []*Win32Menu
-		for _, tray := range app.systrayMap {
+		for _, tray := range windowsSystemTrays() {
 			if tray.menu != nil && tray.menu.menuData == menu {
 				popups = append(popups, tray.menu)
 			}
 		}
-		app.systrayMapLock.RUnlock()
 		for _, popup := range popups {
 			popup.requestUpdate()
 		}
@@ -587,7 +594,7 @@ func (s *windowsSystemTray) destroy() {
 		s.cancelTheme = nil
 	}
 	// Remove and delete the system tray
-	getNativeApplication().unregisterSystemTray(s)
+	unregisterWindowsSystemTray(s)
 	if s.menu != nil {
 		s.menu.Destroy()
 	}

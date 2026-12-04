@@ -231,3 +231,170 @@ tasks:
       - task: package
     cmds:
       - wails3 tool sign --input "{{.BIN_DIR}}/{{.APP_NAME}}.app" --notarize {{.CLI_ARGS}}
+
+  # --- CEF ------------------------------------------------------------------
+  #
+  # A CEF build swaps the system WKWebView for the Chromium Embedded Framework.
+  # It needs the CEF binary distribution, which is not shipped with Wails; run
+  # `task darwin:setup:cef` once to fetch it into build/cef.
+
+  setup:cef:
+    summary: Downloads the pinned CEF binary distribution into build/cef
+    desc: |
+      Fetches the pinned CEF distribution for this machine's architecture
+      (~130MB), checks it against the recorded SHA-1 and unpacks it into
+      build/cef.
+
+      CEF_ROOT   use a copy you already have instead of downloading
+      CEF_BASE_URL   fetch from a mirror rather than the upstream CDN
+      CEF_VERSION    a different build - pass CEF_SHA1 to match, or the
+                     download is refused
+    # Test for the library and the headers, not just the framework folder: a
+    # copy with its framework binary removed (a disk clean-up does this) would
+    # otherwise count as installed and fail later at link time.
+    status:
+      - test -f "{{.CEF_ROOT}}/Release/Chromium Embedded Framework.framework/Chromium Embedded Framework"
+      - test -f "{{.CEF_ROOT}}/include/capi/cef_app_capi.h"
+    cmds:
+      - mkdir -p "{{.CEF_ROOT}}"
+      - |
+        set -e
+        NAME="cef_binary_{{.CEF_VERSION}}_{{.CEF_ARCH}}_minimal.tar.bz2"
+        URL="{{.CEF_BASE_URL}}/$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))' "$NAME")"
+        ARCHIVE="{{.CEF_ROOT}}/cef.tar.bz2"
+        echo "Downloading $NAME"
+        echo "  from {{.CEF_BASE_URL}}"
+        curl -fL --progress-bar -o "$ARCHIVE" "$URL"
+        # The archive is unpacked and then executed, so it is checked against a
+        # SHA-1 recorded here rather than one served alongside it. Anything that
+        # can alter the download can alter a checksum published next to it.
+        if ! echo "{{.CEF_SHA1}}  $ARCHIVE" | shasum -a 1 -c - >/dev/null; then
+          GOT=$(shasum -a 1 "$ARCHIVE" | cut -d' ' -f1)
+          rm -f "$ARCHIVE"
+          echo "" >&2
+          echo "The CEF download does not match its pinned checksum and has been discarded." >&2
+          echo "  expected {{.CEF_SHA1}}" >&2
+          echo "  got      $GOT" >&2
+          echo "If you are moving to another CEF build, set CEF_SHA1 to its checksum." >&2
+          exit 1
+        fi
+        tar xjf "$ARCHIVE" -C "{{.CEF_ROOT}}" --strip-components=1
+        rm -f "$ARCHIVE"
+        echo "CEF {{.CEF_VERSION}} unpacked into {{.CEF_ROOT}}"
+    vars:
+      CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'
+      CEF_BASE_URL: '{{.CEF_BASE_URL | default "https://cef-builds.spotifycdn.com"}}'
+      CEF_VERSION: '{{.CEF_VERSION | default "151.3.24+g2384915+chromium-151.0.7922.174"}}'
+      CEF_ARCH: '{{if eq ARCH "arm64"}}macosarm64{{else}}macosx64{{end}}'
+      CEF_SHA1: '{{if .CEF_SHA1}}{{.CEF_SHA1}}{{else}}{{if eq ARCH "arm64"}}82af2c0cadaafc4ad057f54c14cb3791cc139852{{else}}0e3e0fcc35eeb13a8938763049845a8294cf34b9{{end}}{{end}}'
+
+  build:cef:
+    summary: Builds the application against CEF instead of the system webview
+    desc: |
+      Usage: task darwin:build:cef [DEV=true] [CEF_ROOT=/path/to/cef]
+
+      Requires the CEF binary distribution. Run `task darwin:setup:cef` first,
+      or point CEF_ROOT at an existing one.
+    deps:
+      - task: setup:cef
+      # Binding generation is deliberately left on the default tags. It only
+      # analyses the application's own services, which a webview swap does not
+      # change, and running it under -tags cef would make it type-check the
+      # cgo shim and so need the CEF headers on its own command line.
+      - task: common:build:frontend
+        vars:
+          DEV:
+            ref: .DEV
+    preconditions:
+      - sh: test -f "{{.CEF_ROOT}}/Release/Chromium Embedded Framework.framework/Chromium Embedded Framework"
+        msg: "CEF not found or incomplete in {{.CEF_ROOT}}. Run `task darwin:setup:cef` or set CEF_ROOT."
+    cmds:
+      - go build {{.BUILD_FLAGS}} -o "{{.BIN_DIR}}/{{.APP_NAME}}"
+    env:
+      CGO_CFLAGS: '-I{{.CEF_ABS}}'
+      CGO_LDFLAGS: '-F{{.CEF_ABS}}/Release -framework "Chromium Embedded Framework"'
+    vars:
+      CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'
+      # Worked out without the directory existing: the variable is resolved
+      # before the setup:cef dependency runs, so on a fresh project there is
+      # nothing to cd into yet.
+      CEF_ABS:
+        sh: p="{{.CEF_ROOT | default "build/cef"}}"; case "$p" in /*|[A-Za-z]:*) echo "$p";; *) echo "$(pwd)/$p";; esac
+      BUILD_FLAGS: '-tags cef{{if ne .DEV "true"}},production -trimpath -ldflags="-w -s"{{end}} -buildvcs=false'
+
+  package:cef:
+    summary: Packages a CEF build into a `.app` bundle with its helper apps
+    deps:
+      - task: build:cef
+        vars:
+          DEV:
+            ref: .DEV
+    cmds:
+      - task: create:cef:app:bundle
+
+  run:cef:
+    summary: Builds, packages and runs the application against CEF
+    desc: |
+      Builds the frontend for production rather than against the Vite dev
+      server: a CEF build runs as a packaged bundle, not under `wails3 dev`,
+      so there is no Vite server for it to talk to.
+
+      Chrome DevTools is exposed on port 9222 for the duration of the run.
+    deps:
+      - task: package:cef
+    cmds:
+      - '"{{.BIN_DIR}}/{{.APP_NAME}}.app/Contents/MacOS/{{.APP_NAME}}"'
+    env:
+      WAILS_CEF_DEVTOOLS_PORT: '{{.WAILS_CEF_DEVTOOLS_PORT | default "9222"}}'
+
+  create:cef:app:bundle:
+    summary: Assembles a CEF `.app` bundle
+    internal: true
+    desc: |
+      CEF spreads one application over several processes. macOS requires each
+      to live in its own bundle, so the executable is copied into five helper
+      apps; it dispatches to cef_execute_process when it sees --type=.
+      The framework's install name is executable-relative, so the helpers'
+      copies are repointed four levels up to the real framework.
+    cmds:
+      - task: create:app:bundle
+      - |
+        set -e
+        APP="{{.BIN_DIR}}/{{.APP_NAME}}.app"
+        CONTENTS="$APP/Contents"
+        FW="Chromium Embedded Framework.framework"
+        CEF_ROOT="{{.CEF_ROOT | default "build/cef"}}"
+
+        mkdir -p "$CONTENTS/Frameworks"
+        rm -rf "$CONTENTS/Frameworks/$FW"
+        cp -R "$CEF_ROOT/Release/$FW" "$CONTENTS/Frameworks/"
+
+        OLD="@executable_path/../Frameworks/$FW/Chromium Embedded Framework"
+        NEW="@executable_path/../../../../Frameworks/$FW/Chromium Embedded Framework"
+        BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$CONTENTS/Info.plist")
+
+        for SUFFIX in "" " (GPU)" " (Plugin)" " (Renderer)" " (Alerts)"; do
+          HELPER="{{.APP_NAME}} Helper$SUFFIX"
+          H="$CONTENTS/Frameworks/$HELPER.app/Contents"
+          rm -rf "$CONTENTS/Frameworks/$HELPER.app"
+          mkdir -p "$H/MacOS"
+          cp "{{.BIN_DIR}}/{{.APP_NAME}}" "$H/MacOS/$HELPER"
+          install_name_tool -change "$OLD" "$NEW" "$H/MacOS/$HELPER" 2>/dev/null || true
+          ID_SUFFIX=$(echo "$SUFFIX" | tr -d ' ()' | tr 'A-Z' 'a-z')
+          cat > "$H/Info.plist" <<PLIST
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0">
+        <dict>
+        	<key>CFBundleExecutable</key><string>$HELPER</string>
+        	<key>CFBundleIdentifier</key><string>$BUNDLE_ID.helper$ID_SUFFIX</string>
+        	<key>CFBundleName</key><string>$HELPER</string>
+        	<key>CFBundlePackageType</key><string>APPL</string>
+        	<key>LSUIElement</key><true/>
+        </dict>
+        </plist>
+        PLIST
+        done
+
+        codesign --force --deep --sign - "$APP"
+        echo "Packaged CEF application: $APP"

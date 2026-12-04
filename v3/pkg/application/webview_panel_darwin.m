@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server && !purego
+//go:build darwin && !ios && !server && !purego && !cef
 
 #import <Cocoa/Cocoa.h>
 #import "webview_panel_darwin.h"

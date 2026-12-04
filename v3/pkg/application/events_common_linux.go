@@ -11,11 +11,14 @@ var commonApplicationEventMap = map[events.ApplicationEventType]events.Applicati
 	events.Linux.SystemDidWake:      events.Common.SystemDidWake,
 }
 
-func (a *linuxApp) setupCommonEvents() {
+// setupLinuxCommonEvents maps this platform's application events onto Wails'
+// common ones. It is a free function taking the application so that the CEF
+// backend can share it, exactly as the Windows one is shared.
+func setupLinuxCommonEvents(app *App) {
 	for sourceEvent, targetEvent := range commonApplicationEventMap {
 		sourceEvent := sourceEvent
 		targetEvent := targetEvent
-		a.parent.Event.OnApplicationEvent(sourceEvent, func(event *ApplicationEvent) {
+		app.Event.OnApplicationEvent(sourceEvent, func(event *ApplicationEvent) {
 			applicationEvents <- &ApplicationEvent{
 				Id:  uint(targetEvent),
 				ctx: event.ctx,

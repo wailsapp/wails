@@ -274,8 +274,10 @@ func allScreens() []*Screen {
 	return screens
 }
 
-func getScreenForWindow(window *macosWebviewWindow) (*Screen, error) {
-	cScreen := C.getScreenForWindow(window.nsWindow)
+// screenForNSWindow returns the screen an NSWindow is on. It takes an untyped
+// pointer so it can serve both the native and CEF window implementations.
+func screenForNSWindow(nsWindow unsafe.Pointer) (*Screen, error) {
+	cScreen := C.getScreenForWindow(nsWindow)
 	return cScreenToScreen(cScreen), nil
 }
 
