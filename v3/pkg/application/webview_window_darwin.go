@@ -532,8 +532,9 @@ void windowExecJSNoAlloc(void* nsWindow, const char* js) {
 	[window.webView evaluateJavaScript:[NSString stringWithUTF8String:js] completionHandler:nil];
 }
 
-// Make NSWindow backdrop translucent
-void windowSetTranslucent(void* nsWindow) {
+// Make NSWindow backdrop translucent. A material above 0 replaces AppKit's
+// default (appearance-based) one.
+void windowSetTranslucent(void* nsWindow, int material) {
 	// Get window
 	NSWindow* window = nativeWindow(nsWindow);
 
@@ -544,6 +545,9 @@ void windowSetTranslucent(void* nsWindow) {
 	[effectView setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
 	[effectView setBlendingMode:NSVisualEffectBlendingModeBehindWindow];
 	[effectView setState:NSVisualEffectStateActive];
+	if (material > 0) {
+		[effectView setMaterial:(NSVisualEffectMaterial)material];
+	}
 	[contentView addSubview:effectView positioned:NSWindowBelow relativeTo:nil];
 }
 
@@ -1670,7 +1674,7 @@ func (w *macosWebviewWindow) run() {
 			C.windowSetTransparent(w.nsWindow)
 			C.webviewSetTransparent(w.nsWindow)
 		case MacBackdropTranslucent:
-			C.windowSetTranslucent(w.nsWindow)
+			C.windowSetTranslucent(w.nsWindow, C.int(w.backdropMaterial(macOptions.TranslucentMaterial, "Mac.TranslucentMaterial")))
 			C.webviewSetTransparent(w.nsWindow)
 		case MacBackdropLiquidGlass:
 			w.applyLiquidGlass()
@@ -1794,8 +1798,8 @@ func (w *macosWebviewWindow) applyLiquidGlass() {
 
 	// Check if liquid glass is supported
 	if !C.isLiquidGlassSupported() {
-		// Fallback to translucent
-		C.windowSetTranslucent(w.nsWindow)
+		// Fallback to translucent, in the material asked for if there is one
+		C.windowSetTranslucent(w.nsWindow, C.int(w.backdropMaterial(options.Material, "Mac.LiquidGlass.Material")))
 		C.webviewSetTransparent(w.nsWindow)
 		globalApplication.debug("Liquid Glass not supported on this macOS version, falling back to translucent", "window", w.parent.id)
 		return
