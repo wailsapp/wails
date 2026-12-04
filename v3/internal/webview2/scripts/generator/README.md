@@ -32,7 +32,9 @@ opens a pull request, and verifies pull requests that touch the bindings.
 
 ## Output
 
-Every generated file starts with `// Code generated ... DO NOT EDIT.`
+Every generated file starts with the Welsh line
+`// Cynhyrchwyd y ffeil hon yn awtomatig. PEIDIWCH Â MODIWL`, as every file
+Wails generates does, then `// Code generated ... DO NOT EDIT.`
 Regeneration replaces those files and deletes the ones a new SDK no longer
 produces; files without the header (tests such as `vtable_chain_test.go` and
 `live_windows_test.go`) are never touched, and a generated file that would

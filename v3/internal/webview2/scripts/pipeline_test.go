@@ -130,8 +130,72 @@ func TestUpdateVersionMapKeepsEntries(t *testing.T) {
 		t.Fatalf("entries %+v", entries)
 	}
 	data, _ := os.ReadFile(path)
+	if !bytes.HasPrefix(data, []byte(welsh+"// Code generated ")) || !bytes.Contains(data, []byte("\n//go:build windows\n")) {
+		t.Errorf("the version map does not start with the Welsh line, or lost its build constraint:\n%.300s", data)
+	}
 	if bytes.Index(data, []byte(`"1.0.4370.26"`)) > bytes.Index(data, []byte(`"1.0.2903.40"`)) {
 		t.Error("newest version should come first")
+	}
+}
+
+// welsh is the line every file Wails generates starts with. It is written
+// out here, not taken from the generator, so a change to it is seen.
+const welsh = "// Cynhyrchwyd y ffeil hon yn awtomatig. PEIDIWCH Â MODIWL\n"
+
+// TestGeneratedFilesStartInWelsh: every file the generator writes starts
+// with the Welsh line, then the line Go tools look for, and keeps its
+// build constraint.
+func TestGeneratedFilesStartInWelsh(t *testing.T) {
+	version := strings.TrimSpace(latestVersionProcessed)
+	idl, err := os.ReadFile("WebView2." + version + ".idl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := generator.ParseIDL(idl)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range files {
+		c := f.Content.String()
+		if !strings.HasPrefix(c, welsh+"// Code generated ") || !strings.Contains(c, "DO NOT EDIT.\n") {
+			t.Errorf("%s does not start with the Welsh line and the DO NOT EDIT line:\n%.200s", f.FileName, c)
+		}
+		if !strings.Contains(c, "\n//go:build windows\n") {
+			t.Errorf("%s lost its build constraint", f.FileName)
+		}
+	}
+}
+
+// TestCommittedVersionMapUpToDate: writing ../pkg/edge/version_map.go
+// again from its own entries, as an update does, gives the committed file,
+// which starts in Welsh.
+func TestCommittedVersionMapUpToDate(t *testing.T) {
+	want, err := os.ReadFile(versionMapFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want = normalize(want)
+	if !bytes.HasPrefix(want, []byte(welsh+"// Code generated ")) {
+		t.Errorf("%s does not start with the Welsh line and the DO NOT EDIT line", versionMapFile)
+	}
+	entries, err := readVersionMap(versionMapFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	latest := entries[strings.TrimSpace(latestVersionProcessed)]
+	if latest == nil {
+		t.Fatalf("%s has no entry for latest_version.txt", versionMapFile)
+	}
+	path := filepath.Join(t.TempDir(), "version_map.go")
+	if err := os.WriteFile(path, want, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := updateVersionMap(path, latest); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := os.ReadFile(path)
+	if !bytes.Equal(got, want) {
+		t.Errorf("the generator writes %s differently from the committed file:\n%.300s", versionMapFile, got)
 	}
 }
 
