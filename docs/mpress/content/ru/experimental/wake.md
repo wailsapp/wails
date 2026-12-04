@@ -30,7 +30,7 @@ Wake и бэкенд **Pure Go** выбираются независимо др�
 Используйте ревизии CLI и фреймворка, включающие эту предварительную версию. Установка стабильной версии CLI `v3.0.0` не добавляет описанные здесь экраны создания проекта Wake. Следующие команды фиксируют предварительную версию из [PR #6531](https://github.com/wailsapp/wails/pull/6531):
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
@@ -129,7 +129,7 @@ Wake может использовать настроенные файлы се�
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 Теперь у вас должны быть `main.go`, модуль Go, каталог `frontend` и нативный `wails.yaml`. Встроенный шаблон использует Wake напрямую; переносить этот новый проект не требуется. Шаблон сообщества может содержать собственные устаревшие задачи, поэтому для него может потребоваться описанная ниже проверка миграции.

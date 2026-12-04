@@ -30,7 +30,7 @@ Anda memerlukan Go, Node.js beserta npm untuk frontend awal, dan [dependensi pla
 Gunakan revisi CLI dan framework yang menyertakan pratinjau ini. Menginstal CLI `v3.0.0` stabil tidak menambahkan layar pembuatan proyek Wake yang dijelaskan di sini. Perintah berikut menetapkan pratinjau dari [PR #6531](https://github.com/wailsapp/wails/pull/6531):
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
@@ -129,7 +129,7 @@ Wizard membuat sumber dan menyimpan pilihan target, paket, serta penandatanganan
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 Sekarang Anda seharusnya memiliki `main.go`, sebuah modul Go, direktori `frontend`, dan `wails.yaml` native. Templat bawaan menggunakan Wake secara langsung; Anda tidak perlu memigrasikan proyek baru ini. Templat komunitas dapat memiliki tugas lama kustom dan mungkin memerlukan peninjauan migrasi yang dijelaskan di bawah.

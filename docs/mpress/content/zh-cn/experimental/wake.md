@@ -30,7 +30,7 @@ Wake 和**纯 Go**后端是两个相互独立的选项。启用 Wake 不会自�
 请使用包含此预览功能的 CLI 和框架修订版本。安装稳定版`v3.0.0` CLI 不会添加此处介绍的 Wake 项目创建界面。以下命令固定使用[PR #6531](https://github.com/wailsapp/wails/pull/6531)中的预览版本：
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
@@ -129,7 +129,7 @@ Wake 可以使用项目外部已配置的证书文件，而无需将私钥或密
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 现在应当已有`main.go`、一个 Go 模块、一个`frontend`目录和一个原生`wails.yaml`。内置模板直接使用 Wake；无需迁移这个新项目。社区模板可能包含自定义旧版任务，因此可能需要执行下文所述的迁移审查。

@@ -30,7 +30,7 @@ Vous devez disposer de Go, de Node.js avec npm pour le frontend de démarrage et
 Utilisez une révision du CLI et du framework qui inclut cette préversion. L’installation du CLI `v3.0.0` stable n’ajoute pas les écrans de création de projet Wake décrits ici. Les commandes suivantes épinglent la préversion issue de la [PR nº 6531](https://github.com/wailsapp/wails/pull/6531) :
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
@@ -129,7 +129,7 @@ L’assistant crée les sources et enregistre les choix de cible, de paquet et d
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 Vous devez maintenant disposer de `main.go`, d’un module Go, d’un répertoire `frontend` et d’un fichier `wails.yaml` natif. Le modèle intégré utilise directement Wake ; vous n’avez pas besoin de migrer ce nouveau projet. Un modèle communautaire peut contenir des tâches héritées personnalisées et nécessiter à la place l’examen de migration décrit ci-dessous.

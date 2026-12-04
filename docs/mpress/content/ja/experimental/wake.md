@@ -30,7 +30,7 @@ Go、スターターフロントエンド用の npm を含む Node.js、お使�
 このプレビューを含む CLI とフレームワークのリビジョンを使用してください。安定版の `v3.0.0` CLI をインストールしても、ここで説明する Wake のプロジェクト作成画面は追加されません。次のコマンドでは、[PR #6531](https://github.com/wailsapp/wails/pull/6531) のプレビューを固定して使用します。
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
@@ -129,7 +129,7 @@ Wake は、秘密鍵やパスワードを `wails.yaml` にコピーせずに、�
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 これで、`main.go`、Go モジュール、`frontend` ディレクトリ、ネイティブの `wails.yaml` が作成されているはずです。組み込みテンプレートは Wake を直接使用するため、この新しいプロジェクトを移行する必要はありません。コミュニティテンプレートには独自のレガシータスクが含まれている場合があり、その場合は後述する移行レビューが必要になることがあります。

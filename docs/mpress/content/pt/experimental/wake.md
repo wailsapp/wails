@@ -30,7 +30,7 @@ Você precisa do Go, do Node.js com npm para o frontend inicial e das [dependên
 Use revisões da CLI e do framework que incluam esta prévia. Instalar a CLI `v3.0.0` estável não adiciona as telas de criação de projetos do Wake descritas aqui. Os comandos a seguir fixam a prévia da [PR nº 6531](https://github.com/wailsapp/wails/pull/6531):
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
@@ -154,7 +154,7 @@ voltar ao terminal. Aguarde a conclusão da criação do projeto e execute:
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 Agora você deve ter `main.go`, um módulo Go, um diretório `frontend` e um
