@@ -174,6 +174,36 @@ class Generation(unittest.TestCase):
         self.assertNotIn('Generic title', self.notes())
         self.assertNotIn('Ignore tests', self.notes())
 
+    def test_breaking_changes_come_first_and_once(self):
+        sha = self.commit('breaking PRs')
+        self.pr(1, sha, 'fix(mobile)!: Return browser launch errors')
+        self.pr(2, sha, 'feat: Add a window option', labels=[{'name': 'Breaking-Change'}])
+        self.pr(3, sha, 'fix: Change OpenURL', body='## Description\nx\n## Breaking changes\n<!-- what users must do -->\n- `OpenURL` returns an <error>.\n- Check it.\n## Tests\nIgnore')
+        self.pr(4, sha, 'chore!: Require Go 1.25')
+        self.pr(5, sha, 'fix: Not breaking', body='## Breaking changes\n<!-- what users must do -->\n\n## Tests\nx')
+        self.pr(6, sha, 'fix: Says none', body='## Breaking changes\nNone.\n')
+        self.pr(7, sha, 'fix!: Hidden', labels=[{'name': 'skip-changelog'}])
+        template = Path(__file__).parents[2] / '.github/pull_request_template.md'
+        self.pr(8, sha, 'fix: Untouched template', body=template.read_text())
+        self.pr(9, sha, 'fix: Ticked', body=template.read_text().replace('- [ ] Breaking change', '- [x] Breaking change'))
+        receipt = self.generate()
+        self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
+                         {1: '', 2: '', 3: '`OpenURL` returns an &lt;error&gt;. Check it.', 4: '', 5: None, 6: None, 8: None, 9: ''})
+        self.assertEqual(receipt['skipped_prs'], [7])
+        notes = self.notes()
+        self.assertLess(notes.index('## Breaking Changes'), notes.index('## Fixed'))
+        breaking = notes[notes.index('## Breaking Changes'):notes.index('## Fixed')]
+        self.assertIn('- Return browser launch errors in [PR]', breaking)
+        self.assertIn('- Change OpenURL. `OpenURL` returns an &lt;error&gt;. Check it. in [PR]', breaking)
+        self.assertIn('- Require Go 1.25 in [PR]', breaking)
+        self.assertNotIn('## Added', notes)
+        for number in (1, 2, 3, 4):
+            self.assertEqual(notes.count(f'/pull/{number})'), 1)
+        fixed = notes[notes.index('## Fixed'):]
+        self.assertIn('Not breaking', fixed)
+        self.assertIn('Says none', fixed)
+        self.assertNotIn('Hidden', notes)
+
     def test_renames_out_of_v3_still_count_as_v3_changes(self):
         sha = self.commit('move code')
         self.pr(1, sha, 'remove: Move legacy v3 tool out of the module')
