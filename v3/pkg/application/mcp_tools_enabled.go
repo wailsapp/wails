@@ -440,7 +440,7 @@ func (m *mcpServer) registerTools() {
 				"'main.GreetService.Greet' with args ['World']. Returns the method's result.",
 			Schema: mcpObjectSchema([]string{"name"}, map[string]any{
 				"name":       mcpProp("string", "Fully qualified method name: package.Service.Method."),
-				"args":       map[string]any{"type": "array", "description": "Positional arguments for the method."},
+				"args":       map[string]any{"type": "array", "items": map[string]any{}, "description": "Positional arguments for the method."},
 				"window":     mcpWindowProp(),
 				"timeout_ms": mcpTimeoutProp(),
 			}),
