@@ -186,9 +186,13 @@ class Generation(unittest.TestCase):
         template = Path(__file__).parents[2] / '.github/pull_request_template.md'
         self.pr(8, sha, 'fix: Untouched template', body=template.read_text())
         self.pr(9, sha, 'fix: Ticked', body=template.read_text().replace('- [ ] Breaking change', '- [x] Breaking change'))
+        self.pr(10, sha, 'fix: Typed in a browser', body='## Breaking changes\r\nRename `Foo`.\r\n## Tests\r\nx')
+        self.pr(11, sha, 'fix: Heading in a comment', body='## Breaking changes\n<!--\n## Example\n-->\n\n## Tests\nx')
+        self.pr(12, sha, 'fix: Listed none', body='## Breaking changes\n- None.\n')
         receipt = self.generate()
         self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
-                         {1: '', 2: '', 3: '`OpenURL` returns an &lt;error&gt;. Check it.', 4: '', 5: None, 6: None, 8: None, 9: ''})
+                         {1: '', 2: '', 3: '`OpenURL` returns an &lt;error&gt;. Check it.', 4: '', 5: None, 6: None, 8: None, 9: '',
+                          10: 'Rename `Foo`.', 11: None, 12: None})
         self.assertEqual(receipt['skipped_prs'], [7])
         notes = self.notes()
         self.assertLess(notes.index('## Breaking Changes'), notes.index('## Fixed'))

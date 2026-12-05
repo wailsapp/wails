@@ -61,11 +61,17 @@ def baseline(root, target, stable):
         raise ValueError('No reachable v3 release tag; use --since to bootstrap explicitly') from error
 
 
+def plain_body(body):
+    """A PR description with LF line ends and no HTML comments."""
+    body = (body or '').replace('\r\n', '\n').replace('\r', '\n')
+    return re.sub(r'<!--.*?-->', '', body, flags=re.S)
+
+
 def description_section(body, heading):
     """The text of one "## heading" section of a PR description, comments removed."""
     # The section ends at the next heading of level 1 or 2 (the PR template uses both).
-    found = re.search(rf'^## {heading}[ \t]*\n(.*?)(?=^#{{1,2}} |\Z)', body or '', re.M | re.S | re.I)
-    return re.sub(r'<!--.*?-->', '', found[1], flags=re.S).strip() if found else ''
+    found = re.search(rf'^## {heading}[ \t]*\n(.*?)(?=^#{{1,2}} |\Z)', plain_body(body), re.M | re.S | re.I)
+    return found[1].strip() if found else ''
 
 
 def one_line(text):
@@ -83,12 +89,12 @@ def breaking_note(pr, bang):
     it. None means it does not break anything.
     """
     labels = {label['name'].lower() for label in pr.get('labels', [])}
-    note = description_section(pr.get('body'), 'Breaking changes?')
+    note = one_line(description_section(pr.get('body'), 'Breaking changes?'))
     if NOT_BREAKING.fullmatch(note):
         note = ''
-    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(pr.get('body') or '')):
+    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(plain_body(pr.get('body')))):
         return None
-    return one_line(note)
+    return note
 
 
 def section_and_title(pr):
