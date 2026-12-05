@@ -2633,6 +2633,7 @@ func (w *windowsWebviewWindow) setupChromium(recovering bool) (ready bool) {
 	chromium.WebResourceRequestedCallback = w.processRequest
 	chromium.ContainsFullScreenElementChangedCallback = w.fullscreenChanged
 	chromium.NavigationStartingCallback = w.navigationStarting
+	wireNavigationGuard(chromium, &w.parent.navigationGuard)
 	chromium.NavigationCompletedCallback = w.navigationCompleted
 	chromium.AcceleratorKeyCallback = w.processKeyBinding
 	chromium.MoveFocusRequestedCallback = w.moveFocusRequested
