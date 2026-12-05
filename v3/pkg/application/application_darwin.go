@@ -322,7 +322,13 @@ func (m *macosApp) run() error {
 			// using (e.g. the terminal that launched a headless server), which a
 			// background app should never do.
 			if m.parent.options.Mac.ActivationPolicy == ActivationPolicyRegular {
-				C.activateIgnoringOtherApps()
+				// This listener runs on a worker goroutine. Activating off the
+				// main thread leaves the startup NSWindow in that thread's
+				// autorelease pool, so Close() does not deallocate it or its
+				// WKWebView.
+				InvokeSync(func() {
+					C.activateIgnoringOtherApps()
+				})
 			}
 			if err := m.processAndCacheScreens(); err != nil {
 				m.parent.handleError(err)
