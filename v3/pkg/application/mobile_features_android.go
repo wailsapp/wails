@@ -2,11 +2,6 @@
 
 package application
 
-import (
-	"errors"
-	"fmt"
-)
-
 // Genuinely-mobile native capabilities for Android, mirroring the iOS surface
 // in mobile_features_ios.go. Each call is forwarded to a matching method on the
 // Java WailsBridge via the reflective bridge helpers. Asynchronous results
@@ -36,14 +31,19 @@ func boolToInt(b bool) int {
 // JSON payload may contain "text" and/or "url" keys.
 func (androidManager) Share(jsonPayload string) { androidBridgeVoidString("share", jsonPayload) }
 
+// openURLError is the error OpenURL returns when the browser does not open.
+type openURLError string
+
+func (e openURLError) Error() string { return string(e) }
+
 // OpenURL opens the given URL in the system browser (Intent.ACTION_VIEW).
 func (androidManager) OpenURL(url string) error {
 	result, ok := androidBridgeStringString("openURL", url)
 	if !ok {
-		return errors.New("android bridge is unavailable")
+		return openURLError("android bridge is unavailable")
 	}
 	if result != "" {
-		return fmt.Errorf("open URL: %s", result)
+		return openURLError("open URL: " + result)
 	}
 	return nil
 }

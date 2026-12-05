@@ -12,7 +12,6 @@ import "C"
 
 import (
 	"encoding/json"
-	"errors"
 	"unsafe"
 )
 
@@ -50,12 +49,17 @@ func (iosManager) Share(jsonPayload string) {
 	C.ios_share(c)
 }
 
+// openURLError is the error OpenURL returns when the browser does not open.
+type openURLError string
+
+func (e openURLError) Error() string { return string(e) }
+
 // OpenURL opens the given URL in the system browser (Safari).
 func (iosManager) OpenURL(url string) error {
 	c, free := cString(url)
 	defer free()
 	if message := cStr(C.ios_open_url(c)); message != "" {
-		return errors.New(message)
+		return openURLError(message)
 	}
 	return nil
 }
