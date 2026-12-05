@@ -28,6 +28,11 @@ _/
 
 ## [Unreleased]
 
+## v3.2.0-nightly.20261205 - 2026-12-05
+
+## Fixed
+- make the WebView2 binding generator produce correct bindings in [PR](https://github.com/wailsapp/wails/pull/6627) by @taliesin-ai
+
 ## v3.2.0-nightly.20261204 - 2026-12-04
 
 ## Added
