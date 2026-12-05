@@ -205,7 +205,7 @@ Open the browser console and call `greetMany()` - you'll see the array of greeti
 When you're ready to distribute your app:
 
 ```bash
-wails3 build
+wails3 package
 ```
 
 **What this does:**
