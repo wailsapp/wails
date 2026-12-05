@@ -1327,3 +1327,23 @@ This temporary input is ignored by Git and is never committed.
 ---
 `
 }
+
+// Generated notes list breaking changes first; the release keeps that
+// section and its place.
+func TestExtractChangelogContent_BreakingChangesFirst(t *testing.T) {
+	cleanup, _ := setupTestEnvironment(t)
+	defer cleanup()
+
+	notes := "# Unreleased Changes\n\n## Breaking Changes\n\n- Return browser launch errors. Check the error from OpenURL. in [PR](https://github.com/o/r/pull/1) by @a\n\n## Fixed\n\n- Correct the window size in [PR](https://github.com/o/r/pull/2) by @b\n"
+	if err := os.WriteFile(unreleasedChangelogFile, []byte(notes), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	content, err := extractChangelogContent()
+	if err != nil {
+		t.Fatal(err)
+	}
+	breaking, fixed := strings.Index(content, "## Breaking Changes"), strings.Index(content, "## Fixed")
+	if breaking != 0 || fixed < breaking || !strings.Contains(content, "Check the error from OpenURL.") {
+		t.Fatalf("the breaking changes are not first:\n%s", content)
+	}
+}
