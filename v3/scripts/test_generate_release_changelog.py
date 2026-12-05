@@ -189,10 +189,12 @@ class Generation(unittest.TestCase):
         self.pr(10, sha, 'fix: Typed in a browser', body='## Breaking changes\r\nRename `Foo`.\r\n## Tests\r\nx')
         self.pr(11, sha, 'fix: Heading in a comment', body='## Breaking changes\n<!--\n## Example\n-->\n\n## Tests\nx')
         self.pr(12, sha, 'fix: Listed none', body='## Breaking changes\n- None.\n')
+        self.pr(13, sha, 'fix: Plus none', body='## Breaking changes\n+ None.\n')
+        self.pr(14, sha, 'fix: Numbered', body='## Breaking changes\n1. Rename `Foo`.\n2. Rebuild.\n')
         receipt = self.generate()
         self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
                          {1: '', 2: '', 3: '`OpenURL` returns an &lt;error&gt;. Check it.', 4: '', 5: None, 6: None, 8: None, 9: '',
-                          10: 'Rename `Foo`.', 11: None, 12: None})
+                          10: 'Rename `Foo`.', 11: None, 12: None, 13: None, 14: 'Rename `Foo`. Rebuild.'})
         self.assertEqual(receipt['skipped_prs'], [7])
         notes = self.notes()
         self.assertLess(notes.index('## Breaking Changes'), notes.index('## Fixed'))

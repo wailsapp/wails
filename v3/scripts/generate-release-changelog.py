@@ -76,7 +76,7 @@ def description_section(body, heading):
 
 def one_line(text):
     """Join a Markdown paragraph or list into one escaped line."""
-    parts = [re.sub(r'^[-*]\s+', '', line.strip()) for line in text.splitlines()]
+    parts = [re.sub(r'^(?:[-*+]|\d+[.)])\s+', '', line.strip()) for line in text.splitlines()]
     # Preserve inline Markdown but prevent raw HTML and line/heading injection.
     return html.escape(' '.join(' '.join(parts).split()), quote=False)
 
