@@ -191,11 +191,12 @@ class Generation(unittest.TestCase):
         self.pr(12, sha, 'fix: Listed none', body='## Breaking changes\n- None.\n')
         self.pr(13, sha, 'fix: Plus none', body='## Breaking changes\n+ None.\n')
         self.pr(15, sha, 'fix: Nested none', body='## Breaking changes\n- + None.\n')
+        self.pr(16, sha, 'fix: Fenced example', body='## Description\n```markdown\n## Breaking changes\nRename Foo.\n```\n')
         self.pr(14, sha, 'fix: Numbered', body='## Breaking changes\n1. Rename `Foo`.\n2. Rebuild.\n')
         receipt = self.generate()
         self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
                          {1: '', 2: '', 3: '`OpenURL` returns an &lt;error&gt;. Check it.', 4: '', 5: None, 6: None, 8: None, 9: '',
-                          10: 'Rename `Foo`.', 11: None, 12: None, 13: None, 14: 'Rename `Foo`. Rebuild.', 15: None})
+                          10: 'Rename `Foo`.', 11: None, 12: None, 13: None, 14: 'Rename `Foo`. Rebuild.', 15: None, 16: None})
         self.assertEqual(receipt['skipped_prs'], [7])
         notes = self.notes()
         self.assertLess(notes.index('## Breaking Changes'), notes.index('## Fixed'))

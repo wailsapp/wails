@@ -62,9 +62,10 @@ def baseline(root, target, stable):
 
 
 def plain_body(body):
-    """A PR description with LF line ends and no HTML comments."""
+    """A PR description with LF line ends, and no HTML comments or fenced examples."""
     body = (body or '').replace('\r\n', '\n').replace('\r', '\n')
-    return re.sub(r'<!--.*?-->', '', body, flags=re.S)
+    body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
+    return re.sub(r'^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[ \t]*$', '', body, flags=re.M | re.S)
 
 
 def description_section(body, heading):
