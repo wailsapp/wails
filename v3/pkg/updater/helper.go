@@ -107,6 +107,10 @@ func (osLauncher) launch(path string) error {
 // focused tests can shorten the retry window without sleeping for 10s.
 var swapRetryDelay = 500 * time.Millisecond
 
+// errTargetModified marks a replace failure that may have left the target
+// changed (cleared or partly copied), so it is no longer the intact original.
+var errTargetModified = errors.New("target modified by failed replace")
+
 // runHelperSwap implements the actual swap logic. It is unexported and
 // dependency-injected so unit tests can drive every branch without process
 // spawning. Returns the exit code the helper should use:
@@ -215,12 +219,16 @@ func runHelperSwap(target, newPath string, parentPID int, logPath string, wait p
 	// it can't delete a recently-running executable but it CAN rename it,
 	// even with the loader still mapping its image.
 	swapped := false
+	targetModified := false
 	for i := 0; i < 20; i++ {
 		// replaceTarget re-validates the payload on every attempt, immediately
 		// before it disturbs the target. A payload that has stopped being
 		// installable will not recover, so that ends the loop at once.
 		if err := replaceTarget(target, newPath); err != nil {
 			lg.logf("replace (attempt %d): %v", i+1, err)
+			if errors.Is(err, errTargetModified) {
+				targetModified = true
+			}
 			if errors.Is(err, errNotInstallable) {
 				break
 			}
@@ -237,6 +245,18 @@ func runHelperSwap(target, newPath string, parentPID int, logPath string, wait p
 		if err := os.Chmod(target, origMode.Perm()); err != nil {
 			lg.logf("chmod restored mode: %v (non-fatal)", err)
 		}
+	}
+
+	if !swapped && targetModified {
+		// A failed attempt cleared or partly rewrote the target — e.g. a
+		// cross-device bundle copy that stopped midway — so whatever is at
+		// target now is not the original. Only the backup is known-good.
+		lg.logf("all swap attempts exhausted with target modified — restoring backup")
+		if err := restoreFromBackup(backup, target, l); err != nil {
+			lg.logf("restore failed: %v", err)
+			return 14
+		}
+		return 13
 	}
 
 	if !swapped {
