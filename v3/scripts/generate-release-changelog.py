@@ -20,6 +20,10 @@ INTERNAL = {'build', 'chore', 'ci', 'docs', 'style', 'test'}
 CONVENTIONAL = re.compile(r'^([a-z]+)(?:\([^)]*\))?(!?):\s*(.+)$', re.I)
 # A "## Breaking changes" section that only says there is none.
 NOT_BREAKING = re.compile(r'(?:none|no|n/?a|-)\.?', re.I)
+# A fenced block in a PR description; a heading in it is content, not a section.
+FENCE = re.compile(r'^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[ \t]*$', re.M | re.S)
+FENCE_LINE = re.compile(r'[ \t]*(?:`{3,}|~{3,})[^`]*')
+HIDDEN = '\x00'
 # The PR template's ticked "Breaking change" type.
 TICKED = re.compile(r'^\s*[-*] \[[xX]\] Breaking change\b', re.M)
 # Keep release boundaries aligned with release.go's releaseTagShape.
@@ -62,22 +66,23 @@ def baseline(root, target, stable):
 
 
 def plain_body(body):
-    """A PR description with LF line ends, and no HTML comments or fenced examples."""
+    """A PR description with LF line ends, no HTML comments, and no headings in fences."""
     body = (body or '').replace('\r\n', '\n').replace('\r', '\n')
     body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
-    return re.sub(r'^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[ \t]*$', '', body, flags=re.M | re.S)
+    return FENCE.sub(lambda block: re.sub(r'^(?=[ \t]*#)', HIDDEN, block[0], flags=re.M), body)
 
 
 def description_section(body, heading):
     """The text of one "## heading" section of a PR description, comments removed."""
     # The section ends at the next heading of level 1 or 2 (the PR template uses both).
     found = re.search(rf'^## {heading}[ \t]*\n(.*?)(?=^#{{1,2}} |\Z)', plain_body(body), re.M | re.S | re.I)
-    return found[1].strip() if found else ''
+    return found[1].replace(HIDDEN, '').strip() if found else ''
 
 
 def one_line(text):
     """Join a Markdown paragraph or list into one escaped line."""
-    parts = [re.sub(r'^(?:(?:[-*+]|\d+[.)])\s+)+', '', line.strip()) for line in text.splitlines()]
+    parts = [re.sub(r'^(?:(?:[-*+]|\d+[.)])\s+)+', '', line.strip()) for line in text.splitlines()
+             if not FENCE_LINE.fullmatch(line)]
     # Preserve inline Markdown but prevent raw HTML and line/heading injection.
     return html.escape(' '.join(' '.join(parts).split()), quote=False)
 
