@@ -27,10 +27,7 @@ func NewSemanticVersion(version string) (*SemanticVersion, error) {
 
 // IsRelease returns true if it's a release version
 func (s *SemanticVersion) IsRelease() bool {
-	if s.Version.Major != majorVersion {
-		return false
-	}
-	return len(s.Version.Prerelease) == 0 && len(s.Version.Metadata) == 0
+	return s.Version.Major == majorVersion && s.Version.Prerelease == ""
 }
 
 // IsPreRelease returns true if it's a prerelease version
@@ -41,9 +38,9 @@ func (s *SemanticVersion) IsPreRelease() bool {
 	return len(s.Version.Prerelease) > 0
 }
 
-// IsWeekly returns true for a weekly release (vX.Y.0, no suffix). Minor
+// IsFortnightly returns true for a fortnightly release (vX.Y.0, no suffix). Minor
 // numbers advance with time, not features.
-func (s *SemanticVersion) IsWeekly() bool {
+func (s *SemanticVersion) IsFortnightly() bool {
 	return s.IsRelease() && s.Version.Patch == 0
 }
 

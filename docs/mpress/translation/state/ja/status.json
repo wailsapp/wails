@@ -31,16 +31,16 @@
       "updatedAt": "2026-10-25T21:50:38Z"
     },
     "b0003-text-01": {
-      "sourceHash": "708f73ec31d2b49e6915fe082b5e0b06367f78b202252faf5438f11a7bd6ceb6",
-      "targetHash": "92a2f63bc4768da5814b734e9fae7a0f0f2f0d36a8c70ce94b27ff637dd4fe81",
-      "machineHash": "92a2f63bc4768da5814b734e9fae7a0f0f2f0d36a8c70ce94b27ff637dd4fe81",
-      "machineText": "このドキュメントでは Wails v3.0.0 を扱います。v3.0.0以降、修正と改善は週次リリースで提供され、その合間には日付付きのナイトリープレビューが提供されます。また、緊急の問題にはホットフィックスが提供されます。[リリースポリシー](/contributing/release-policy/)を参照してください。",
+      "sourceHash": "ef576a1b3f31bc7dde12716437b488c5bb6ba64e8a14b009b789d9b97fcaf106",
+      "targetHash": "adf3237861a986c6a1ad3c7be4c11762fbb8e9e57f0b73d3e4feaf0f7d41c3fd",
+      "machineHash": "adf3237861a986c6a1ad3c7be4c11762fbb8e9e57f0b73d3e4feaf0f7d41c3fd",
+      "machineText": "このドキュメントは Wails v3.0.0 を対象としています。v3.0.0 以降、修正と改善は隔週のリリースで提供されます。リリースの合間には日付付きのナイトリープレビューが公開され、緊急の問題にはホットフィックスで対応します。詳しくは[リリースポリシー](/contributing/release-policy/)を参照してください。",
       "status": "machine-translated",
-      "sourcePreview": "This documentation covers Wails v3.0.0. After v3.0.0, fixes and improvements ship in weekly releases…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "This documentation covers Wails v3.0.0. After v3.0.0, fixes and improvements ship in fortnightly rel…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T08:51:02Z"
+      "updatedAt": "2026-12-01T22:48:48Z"
     },
     "b0004-heading-01": {
       "sourceHash": "01a154329233e99f7f4ca0bc0aca16d4f4be071adfe5fb60e9b163dd5cb2c41c",
@@ -307,16 +307,16 @@
       "updatedAt": "2026-10-25T21:50:38Z"
     },
     "b0026-text-01": {
-      "sourceHash": "f5fb6eabe7d16c4cb37fb8f490deddb04ec949479ba108341e5939b2b41df138",
-      "targetHash": "293cdbfc44ed10ee608bf55d86f5a8ac023a986275a428e81837478c78183029",
-      "machineHash": "293cdbfc44ed10ee608bf55d86f5a8ac023a986275a428e81837478c78183029",
-      "machineText": "このロードマップは、コミュニティからのフィードバックやプロジェクトの優先事項に応じて変更される場合があります。進捗や方向性の変更を反映するため、定期的に更新します。再現可能な問題は Issue として報告し、新機能は [WEP（Wails Enhancement Proposal）](https://github.com/wailsapp/wails/blob/releases/v3.0.0/v3/wep/README.md) の PR を通じて提案してください。",
+      "sourceHash": "48dfcf206977fbc4c3bcf4217220d4012ab514c1c8d27e085ffbb356fed6d09b",
+      "targetHash": "10ffa3c8899469d2a6df3063471982dd5a6d1d3e316e4a3718f8f0179255398f",
+      "machineHash": "10ffa3c8899469d2a6df3063471982dd5a6d1d3e316e4a3718f8f0179255398f",
+      "machineText": "このロードマップは、コミュニティからのフィードバックやプロジェクトの優先事項に応じて変更される可能性があります。進捗や方針の変更を反映するため、定期的に更新します。再現可能な問題は Issue として報告し、新機能は [WEP（Wails Enhancement Proposal）](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md) の PR を通じて提案してください。",
       "status": "machine-translated",
       "sourcePreview": "This roadmap is subject to change based on community feedback and project priorities. We'll update i…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:50:38Z"
+      "updatedAt": "2026-11-06T02:14:59Z"
     },
     "fm-description": {
       "sourceHash": "acbf6f4923696d9bc59f9c891419bb098d49bd9b30e1ecf24ef15e3f1474b434",

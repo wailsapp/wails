@@ -278,7 +278,7 @@ tasks:
           AVD_NAME=$("{{.EMULATOR}}" -list-avds | tail -1)
           if [ -z "$AVD_NAME" ]; then
             echo "No Android Virtual Devices found. Create one with:"
-            echo "  avdmanager create avd --name wails --package 'system-images;android-35;google_apis;{{.ANDROID_ABI}}' --device pixel_7"
+            echo "  avdmanager create avd --name wails --package 'system-images;android-36;google_apis;{{.ANDROID_ABI}}' --device pixel_7"
             exit 1
           fi
 
@@ -332,7 +332,7 @@ tasks:
 
         echo "Deploying {{.BIN_DIR}}/{{.APP_NAME}}.apk to emulator $DEVICE..."
         "{{.ADB}}" -s "$DEVICE" uninstall {{.APP_ID}} 2>/dev/null || true
-        "{{.ADB}}" -s "$DEVICE" install "{{.BIN_DIR}}/{{.APP_NAME}}.apk"
+        "{{.ADB}}" -s "$DEVICE" install "{{.BIN_DIR}}/{{.APP_NAME}}.apk" &&
         "{{.ADB}}" -s "$DEVICE" shell am start -n {{.APP_ID}}/com.wails.app.MainActivity
 
   deploy-device:
@@ -381,7 +381,7 @@ tasks:
 
         echo "Deploying {{.BIN_DIR}}/{{.APP_NAME}}.apk to emulator $DEVICE..."
         "{{.ADB}}" -s "$DEVICE" uninstall {{.APP_ID}} 2>/dev/null || true
-        "{{.ADB}}" -s "$DEVICE" install "{{.BIN_DIR}}/{{.APP_NAME}}.apk"
+        "{{.ADB}}" -s "$DEVICE" install "{{.BIN_DIR}}/{{.APP_NAME}}.apk" &&
         "{{.ADB}}" -s "$DEVICE" shell am start -n {{.APP_ID}}/com.wails.app.MainActivity
 
   run:device:

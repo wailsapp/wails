@@ -428,7 +428,7 @@ window := app.Window.NewWithOptions(application.WebviewWindowOptions{
 **Backdrop types:**
 
 - `MacBackdropNormal` - Standard window
-- `MacBackdropTranslucent` - Translucent background; **private API required** for webview transparency.
+- `MacBackdropTranslucent` - Translucent background; **private API required** for webview transparency. Choose its material with `TranslucentMaterial`, such as `application.NSVisualEffectMaterialSidebar`; see [Window options](/features/windows/options/).
 - `MacBackdropTransparent` - Fully transparent; **private API required** for webview transparency.
 - `MacBackdropLiquidGlass` - Glass backdrop; **private API required** for webview transparency.
 
@@ -622,4 +622,4 @@ Handle window lifecycle events.
 
 ---
 
-**Questions?** Ask in [Discord](https://discord.gg/JDdSxwjhGf) or check the [window examples](https://github.com/wailsapp/wails/tree/releases/v3.0.0/v3/examples).
+**Questions?** Ask in [Discord](https://discord.gg/JDdSxwjhGf) or check the [window examples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples).

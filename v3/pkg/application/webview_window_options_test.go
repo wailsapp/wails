@@ -4,6 +4,29 @@ import (
 	"testing"
 )
 
+func TestEffectViewMaterial(t *testing.T) {
+	for _, c := range []struct {
+		in    NSVisualEffectMaterial
+		want  int
+		known bool
+	}{
+		{NSVisualEffectMaterialAppearanceBased, 0, true}, // AppKit's own default
+		{NSVisualEffectMaterialAuto, 0, true},            // no style to choose from: the default
+		{NSVisualEffectMaterialSidebar, 7, true},
+		{NSVisualEffectMaterialHUDWindow, 13, true},
+		{NSVisualEffectMaterialUnderPageBackground, 22, true},
+		{NSVisualEffectMaterialDark, 2, true}, // deprecated, still a material
+		{NSVisualEffectMaterial(9), 0, false}, // a gap in Apple's numbering
+		{NSVisualEffectMaterial(70), 0, false},
+		{NSVisualEffectMaterial(-5), 0, false},
+	} {
+		got, known := effectViewMaterial(c.in)
+		if got != c.want || known != c.known {
+			t.Errorf("effectViewMaterial(%d) = %d, %t; want %d, %t", c.in, got, known, c.want, c.known)
+		}
+	}
+}
+
 func TestNewRGBA(t *testing.T) {
 	rgba := NewRGBA(100, 150, 200, 255)
 

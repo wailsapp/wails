@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -18,7 +19,7 @@ type UpdateCLIOptions struct {
 	PreRelease bool   `name:"pre" description:"Update to the newest build of any kind, including nightlies"`
 	Nightly    bool   `name:"nightly" description:"Update to the newest nightly pre-release"`
 	Version    string `name:"version" description:"Update to a specific version (eg v3.0.0)"`
-	Latest     bool   `name:"latest" description:"Install the newest release (weekly or hotfix, no nightlies)"`
+	Latest     bool   `name:"latest" description:"Install the newest release (fortnightly or hotfix, no nightlies)"`
 }
 
 func UpdateCLI(options *UpdateCLIOptions) error {
@@ -70,7 +71,7 @@ func UpdateCLI(options *UpdateCLIOptions) error {
 			desiredVersion, err = github.GetLatestPreRelease()
 		} else {
 			desiredVersion, err = github.GetLatestStableRelease()
-			if err != nil {
+			if errors.Is(err, github.ErrNoStableRelease) {
 				pterm.Println("")
 				pterm.Println("No release found for this major version. To update to the newest build (including nightlies), run:")
 				pterm.Println("   wails3 update cli -pre")
@@ -123,7 +124,7 @@ func updateToVersion(targetVersion *github.SemanticVersion, force bool, currentV
 
 		// Release -> Pre-Release = Massage current version to prerelease format
 		if targetVersion.IsPreRelease() && currentVersion.IsRelease() {
-			testVersion, err := github.NewSemanticVersion(compareVersion + "-0")
+			testVersion, err := github.NewSemanticVersion(currentVersion.MainVersion().String() + "-0")
 			if err != nil {
 				return err
 			}

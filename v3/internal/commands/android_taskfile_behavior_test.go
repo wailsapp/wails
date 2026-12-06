@@ -205,8 +205,7 @@ func runAndroidTaskCommands(t *testing.T, data []byte, task, devices, later stri
 	return string(output), string(trace), runErr
 }
 
-const androidFakeCommands = `set -e
-fake_adb() {
+const androidFakeCommands = `fake_adb() {
     printf 'adb %s\n' "$*" >> trace
     case "$1" in
         devices)
