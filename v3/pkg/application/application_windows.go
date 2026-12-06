@@ -43,6 +43,7 @@ type windowsApp struct {
 	systrayMapLock sync.RWMutex
 
 	dispatch             windowsDispatch
+	inMainLoop           bool // owner thread only
 	cleaningUp           bool // owner thread only; cleanup hooks may dispatch inline
 	mainThreadID         w32.HANDLE
 	mainThreadWindowHWND w32.HWND
@@ -250,7 +251,7 @@ func (m *windowsApp) destroy() {
 }
 
 func (m *windowsApp) requestQuit() {
-	if m.stopDispatch() {
+	if m.stopDispatch() && m.inMainLoop {
 		w32.PostQuitMessage(0)
 	}
 }
@@ -312,7 +313,7 @@ func (m *windowsApp) wndProc(hwnd w32.HWND, msg uint32, wParam, lParam uintptr) 
 
 	// Handle the invoke callback
 	if msg == wmInvokeCallback {
-		m.invokeCallback(wParam)
+		m.invokeCallback()
 		return 0
 	}
 

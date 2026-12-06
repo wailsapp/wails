@@ -793,6 +793,15 @@ func (a *App) Run() error {
 	}
 
 	if err := startup(); err != nil {
+		if owner, ok := a.impl.(interface{ finishShutdown() }); ok {
+			// These pre-Run calls were never handed to the native queue.
+			for _, call := range early {
+				if call.cancel != nil {
+					call.cancel()
+				}
+			}
+			owner.finishShutdown()
+		}
 		return err
 	}
 	// Handle signals only after the application is ready to quit.
