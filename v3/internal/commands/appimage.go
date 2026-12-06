@@ -157,7 +157,14 @@ func generateAppImage(options *GenerateAppImageOptions) error {
 		injectedBundle = "libwebkitgtkinjectedbundle.so"
 	}
 	filesNeeded := []string{"WebKitWebProcess", "WebKitNetworkProcess", injectedBundle}
-	files, err := findGTKFiles(filesNeeded)
+	// Only the helpers of the WebKitGTK the binary links belong in the AppDir. A build machine often has several
+	// installed (webkit2gtk-4.0, webkit2gtk-4.1 and webkitgtk-6.0), and bundling another one's helpers makes
+	// linuxdeploy bundle that whole WebKit and its dependencies too.
+	webKitDir := linkedWebKitDir(lddString)
+	if webKitDir == "" {
+		log(p, "Could not tell which WebKitGTK the binary links; bundling the helpers of every installed WebKitGTK.")
+	}
+	files, err := findGTKFiles(webKitDir, filesNeeded)
 	if err != nil {
 		return err
 	}
@@ -244,11 +251,33 @@ func relocateWebKitHelpers(appDir string, helperDirs []string) error {
 	return appimage.RelocateWebKitHelpers(appDir, helperDirs)
 }
 
-func findGTKFiles(files []string) ([]string, error) {
-	return findGTKFilesInRoots([]string{"/usr/lib", "/usr/lib64", "/usr/libexec"}, files)
+// webKitAPIs maps each WebKitGTK library a binary can link to the directory its helper processes and injected
+// bundle are installed under, on every distro (for example /usr/lib/x86_64-linux-gnu/webkitgtk-6.0 on Debian and
+// Ubuntu, /usr/libexec/webkitgtk-6.0 and /usr/lib64/webkitgtk-6.0 on Fedora, /usr/lib/webkitgtk-6.0 on Arch).
+var webKitAPIs = []struct{ library, dir string }{
+	{"libwebkitgtk-6.0.so", "webkitgtk-6.0"},
+	{"libwebkit2gtk-4.1.so", "webkit2gtk-4.1"},
+	{"libwebkit2gtk-4.0.so", "webkit2gtk-4.0"},
 }
 
-func findGTKFilesInRoots(roots []string, files []string) ([]string, error) {
+// linkedWebKitDir is the install directory name of the WebKitGTK that ldd's output shows the binary links, or ""
+// if it links none it knows.
+func linkedWebKitDir(ldd string) string {
+	for _, api := range webKitAPIs {
+		if strings.Contains(ldd, api.library) {
+			return api.dir
+		}
+	}
+	return ""
+}
+
+func findGTKFiles(webKitDir string, files []string) ([]string, error) {
+	return findGTKFilesInRoots([]string{"/usr/lib", "/usr/lib64", "/usr/libexec"}, webKitDir, files)
+}
+
+// findGTKFilesInRoots finds each of files under roots. If webKitDir is not "", only files inside a directory of
+// that name are taken, so that the helpers of other installed WebKitGTK versions are left out.
+func findGTKFilesInRoots(roots []string, webKitDir string, files []string) ([]string, error) {
 	notFound := []string{}
 	found := []string{}
 	// Distros install WebKit's helpers and injected bundle under these. Walking all of /usr also reaches /usr/local and
@@ -266,6 +295,9 @@ func findGTKFilesInRoots(roots []string, files []string) ([]string, error) {
 				return nil
 			}
 
+			if webKitDir != "" && !slices.Contains(strings.Split(filepath.ToSlash(filepath.Dir(path)), "/"), webKitDir) {
+				return nil
+			}
 			for _, fileName := range files {
 				if strings.HasSuffix(path, fileName) {
 					found = append(found, path)
@@ -292,7 +324,11 @@ func findGTKFilesInRoots(roots []string, files []string) ([]string, error) {
 		}
 	}
 	if len(notFound) > 0 {
-		return nil, errors.New("Unable to locate all required files: " + strings.Join(notFound, ", "))
+		message := "Unable to locate all required files: " + strings.Join(notFound, ", ")
+		if webKitDir != "" {
+			message += " (looked in " + webKitDir + " directories)"
+		}
+		return nil, errors.New(message)
 	}
 	return found, nil
 }
