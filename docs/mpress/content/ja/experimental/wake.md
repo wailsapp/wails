@@ -27,14 +27,14 @@ Wake と **Pure Go** バックエンドは、それぞれ独立した選択項�
 
 Go、スターターフロントエンド用の npm を含む Node.js、お使いのコンピューター向けの[プラットフォーム依存関係](/getting-started/installation/#platform-specific-dependencies)が必要です。新しいプロジェクトフォルダーを作成するディレクトリから開始してください。ウィザードを使用するためのブラウザーも必要です。
 
-このプレビューを含む CLI とフレームワークのリビジョンを使用してください。安定版の `v3.0.0` CLI をインストールしても、ここで説明する Wake のプロジェクト作成画面は追加されません。次のコマンドでは、[PR #6531](https://github.com/wailsapp/wails/pull/6531) のプレビューを固定して使用します。
+このプレビューを含む CLI とフレームワークのリビジョンを使用してください。安定版の `v3.0.0` CLI をインストールしても、ここで説明する Wake のプロジェクト作成画面は追加されません。`master` から開発版 CLI をインストールします。
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
-Go の実行ファイルがあるディレクトリを `PATH` に追加してください。手順については、[インストールガイド](/getting-started/installation/)を参照してください。このチュートリアルの後半では、アプリケーションの Go 依存関係を同じリビジョンに固定します。より新しいプレビューをテストする場合は、両方のリビジョン引数を同時に更新してください。
+Go の実行ファイルがあるディレクトリを `PATH` に追加してください。手順については、[インストールガイド](/getting-started/installation/)を参照してください。このチュートリアルの後半では、アプリケーションの Go 依存関係も `master` に向けます。どちらのコマンドも、常に更新される `master` ブランチを追跡します。再現可能なビルドが必要な場合は、CLI とフレームワークに同じテスト済みコミットを使用してください。
 
 ### ターミナルで Wake を有効にする
 
@@ -129,7 +129,7 @@ Wake は、秘密鍵やパスワードを `wails.yaml` にコピーせずに、�
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 これで、`main.go`、Go モジュール、`frontend` ディレクトリ、ネイティブの `wails.yaml` が作成されているはずです。組み込みテンプレートは Wake を直接使用するため、この新しいプロジェクトを移行する必要はありません。コミュニティテンプレートには独自のレガシータスクが含まれている場合があり、その場合は後述する移行レビューが必要になることがあります。
