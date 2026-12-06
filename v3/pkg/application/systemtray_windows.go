@@ -8,6 +8,8 @@ import (
 	"syscall"
 	"unsafe"
 
+	"golang.org/x/sys/windows"
+
 	"github.com/wailsapp/wails/v3/pkg/icons"
 
 	"github.com/wailsapp/wails/v3/pkg/events"
@@ -15,7 +17,15 @@ import (
 )
 
 const (
-	wmUserSystray = w32.WM_USER + 1
+	wmUserSystray        = w32.WM_USER + 1
+	wmWTSSessionChange   = 0x02B1
+	notifyForThisSession = 0
+)
+
+var (
+	wtsapi32                          = windows.NewLazySystemDLL("wtsapi32.dll")
+	procRegisterSessionNotification   = wtsapi32.NewProc("WTSRegisterSessionNotification")
+	procUnregisterSessionNotification = wtsapi32.NewProc("WTSUnRegisterSessionNotification")
 )
 
 type windowsSystemTray struct {
@@ -23,9 +33,11 @@ type windowsSystemTray struct {
 
 	menu *Win32Menu
 
-	cancelTheme func()
-	uid         uint32
-	hwnd        w32.HWND
+	cancelTheme          func()
+	uid                  uint32
+	hwnd                 w32.HWND
+	sessionNotifications bool
+	hidden               bool
 
 	lightModeIcon      w32.HICON
 	lightModeIconOwned bool
@@ -321,6 +333,26 @@ func (s *windowsSystemTray) run() {
 
 	// Register the system tray
 	getNativeApplication().registerSystemTray(s)
+	if err := s.registerSessionNotifications(); err != nil {
+		globalApplication.warning("failed to register systray session notifications: %v", err)
+	}
+}
+
+func (s *windowsSystemTray) registerSessionNotifications() error {
+	// LazyProc.Call panics for missing entry points. Only register if we can
+	// also unregister before destroying the window.
+	if err := procRegisterSessionNotification.Find(); err != nil {
+		return err
+	}
+	if err := procUnregisterSessionNotification.Find(); err != nil {
+		return err
+	}
+	ok, _, err := procRegisterSessionNotification.Call(uintptr(s.hwnd), notifyForThisSession)
+	if ok == 0 {
+		return err
+	}
+	s.sessionNotifications = true
+	return nil
 }
 
 func (s *windowsSystemTray) updateIcon() {
@@ -456,6 +488,13 @@ func newSystemTrayImpl(parent *SystemTray) systemTrayImpl {
 
 func (s *windowsSystemTray) wndProc(msg uint32, wParam, lParam uintptr) uintptr {
 	switch msg {
+	case wmWTSSessionChange:
+		if s.needsReaddOnSessionChange(wParam, w32.ShellNotifyIcon) {
+			if _, err := s.show(); err != nil {
+				globalApplication.warning("failed to re-add system tray icon after unlock: %v", err)
+			}
+		}
+		return 0
 	case wmUserSystray:
 		msg := lParam & 0xffff
 		switch msg {
@@ -582,6 +621,12 @@ func (s *windowsSystemTray) setIconPosition(position IconPosition) {
 }
 
 func (s *windowsSystemTray) destroy() {
+	if s.sessionNotifications {
+		if ok, _, err := procUnregisterSessionNotification.Call(uintptr(s.hwnd)); ok == 0 {
+			globalApplication.warning("failed to unregister systray session notifications: %v", err)
+		}
+		s.sessionNotifications = false
+	}
 	if s.cancelTheme != nil {
 		s.cancelTheme()
 		s.cancelTheme = nil
@@ -626,6 +671,7 @@ func (s *windowsSystemTray) Show() {
 		return
 	}
 
+	s.hidden = false
 	nid := s.newNotifyIconData()
 	nid.UFlags = w32.NIF_STATE
 	nid.DwStateMask = w32.NIS_HIDDEN
@@ -640,6 +686,7 @@ func (s *windowsSystemTray) Hide() {
 		return
 	}
 
+	s.hidden = true
 	nid := s.newNotifyIconData()
 	nid.UFlags = w32.NIF_STATE
 	nid.DwStateMask = w32.NIS_HIDDEN
@@ -649,11 +696,28 @@ func (s *windowsSystemTray) Hide() {
 	}
 }
 
+func (s *windowsSystemTray) needsReaddOnSessionChange(reason uintptr, notify func(uintptr, *w32.NOTIFYICONDATA) bool) bool {
+	if reason != windows.WTS_SESSION_UNLOCK {
+		return false
+	}
+	// Ordinary unlocks keep the registration. Refresh the icon in place;
+	// only use the TaskbarCreated re-add path if Explorer lost it.
+	nid := s.newNotifyIconData()
+	nid.UFlags = w32.NIF_ICON
+	nid.HIcon = s.currentIcon
+	return !notify(w32.NIM_MODIFY, &nid)
+}
+
 func (s *windowsSystemTray) show() (w32.NOTIFYICONDATA, error) {
 	nid := s.newNotifyIconData()
 	nid.UFlags = w32.NIF_ICON | w32.NIF_MESSAGE
 	nid.HIcon = s.currentIcon
 	nid.UCallbackMessage = wmUserSystray
+	if s.hidden {
+		nid.UFlags |= w32.NIF_STATE
+		nid.DwStateMask = w32.NIS_HIDDEN
+		nid.DwState = w32.NIS_HIDDEN
+	}
 
 	if !w32.ShellNotifyIcon(w32.NIM_ADD, &nid) {
 		err := syscall.GetLastError()
