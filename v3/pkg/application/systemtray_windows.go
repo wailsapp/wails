@@ -581,7 +581,12 @@ func (s *windowsSystemTray) setIconPosition(position IconPosition) {
 	// Unsupported - do nothing
 }
 
-func (s *windowsSystemTray) destroy() {
+func (s *windowsSystemTray) destroy() { InvokeSync(s.destroyOnMainThread) }
+
+func (s *windowsSystemTray) destroyOnMainThread() {
+	if s.hwnd == 0 {
+		return
+	}
 	if s.cancelTheme != nil {
 		s.cancelTheme()
 		s.cancelTheme = nil

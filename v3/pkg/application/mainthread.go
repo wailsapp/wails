@@ -1,6 +1,7 @@
 package application
 
 import (
+	"errors"
 	"sync"
 )
 
@@ -20,67 +21,52 @@ func generateFunctionStoreID() uint {
 	}
 }
 
-func InvokeSync(fn func()) {
+// Exactly one of run or cancel completes a synchronous caller.
+type mainThreadCall struct{ run, cancel func() }
+
+var errDispatchStopped = errors.New("main thread dispatch unavailable")
+
+func invokeSync(fn func()) bool {
 	var wg sync.WaitGroup
 	wg.Add(1)
-	globalApplication.dispatchOnMainThread(func() {
-		// handlePanic recovers and returns normally, so releasing the caller
-		// from the closure's last statement would skip it on a panic and leave
-		// wg.Wait() blocked forever. Deferred first, LIFO still runs
-		// handlePanic to completion before the caller is let go.
-		defer wg.Done()
-		defer handlePanic()
-		fn()
+	ran := false
+	globalApplication.dispatchMainThreadCall(mainThreadCall{
+		run: func() {
+			defer wg.Done()
+			defer handlePanic()
+			ran = true
+			fn()
+		},
+		cancel: wg.Done,
 	})
 	wg.Wait()
+	return ran
 }
 
+func InvokeSync(fn func()) { invokeSync(fn) }
+
 func InvokeSyncWithResult[T any](fn func() T) (res T) {
-	var wg sync.WaitGroup
-	wg.Add(1)
-	globalApplication.dispatchOnMainThread(func() {
-		defer wg.Done()
-		defer handlePanic()
-		res = fn()
-	})
-	wg.Wait()
-	return res
+	InvokeSync(func() { res = fn() })
+	return
 }
 
 func InvokeSyncWithError(fn func() error) (err error) {
-	var wg sync.WaitGroup
-	wg.Add(1)
-	globalApplication.dispatchOnMainThread(func() {
-		defer wg.Done()
-		defer handlePanic()
-		err = fn()
-	})
-	wg.Wait()
+	if !invokeSync(func() { err = fn() }) {
+		err = errDispatchStopped
+	}
 	return
 }
 
 func InvokeSyncWithResultAndError[T any](fn func() (T, error)) (res T, err error) {
-	var wg sync.WaitGroup
-	wg.Add(1)
-	globalApplication.dispatchOnMainThread(func() {
-		defer wg.Done()
-		defer handlePanic()
-		res, err = fn()
-	})
-	wg.Wait()
-	return res, err
+	if !invokeSync(func() { res, err = fn() }) {
+		err = errDispatchStopped
+	}
+	return
 }
 
 func InvokeSyncWithResultAndOther[T any, U any](fn func() (T, U)) (res T, other U) {
-	var wg sync.WaitGroup
-	wg.Add(1)
-	globalApplication.dispatchOnMainThread(func() {
-		defer wg.Done()
-		defer handlePanic()
-		res, other = fn()
-	})
-	wg.Wait()
-	return res, other
+	InvokeSync(func() { res, other = fn() })
+	return
 }
 
 func InvokeAsync(fn func()) {

@@ -4,7 +4,7 @@ package application
 
 import (
 	"runtime"
-	"sort"
+	"sync"
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/pkg/w32"
@@ -64,30 +64,62 @@ func (m *windowsApp) runMainLoop() int {
 		w32.DispatchMessage(msg)
 	}
 
+	m.finishShutdown()
 	return int(msg.WParam)
 }
 
-func (m *windowsApp) dispatchOnMainThread(id uint) {
-	mainThreadHWND := m.mainThreadWindowHWND
-	if mainThreadHWND == 0 {
-		panic("initMainLoop was not called")
-	}
+// Posting and stopping share a lock: no sender can retain an HWND across
+// destruction. Delivery claims one call so nested loops cannot cancel a
+// caller whose callback is already running.
+type windowsDispatch struct {
+	sync.Mutex
+	pending map[uintptr]mainThreadCall
+	next    uintptr
+	stopped bool
+}
 
+func (m *windowsApp) dispatchMainThreadCall(call mainThreadCall) {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if m.invokeRequired() {
-		w32.PostMessage(mainThreadHWND, wmInvokeCallback, uintptr(id), 0)
-	} else {
-		mainThreadFunctionStoreLock.Lock()
-		fn := mainThreadFunctionStore[id]
-		delete(mainThreadFunctionStore, id)
-		mainThreadFunctionStoreLock.Unlock()
-
-		if fn == nil {
-			Fatal("dispatchOnMainThread called with invalid id: %v", id)
-		}
-		fn()
+	q := &m.dispatch
+	q.Lock()
+	if m.isOnMainThread() && (!q.stopped || m.cleaningUp) && m.mainThreadWindowHWND != 0 {
+		q.Unlock()
+		call.run() // shutdown hooks and cleanup also dispatch inline
+		return
 	}
+	if !q.stopped && m.mainThreadWindowHWND != 0 && w32.PostMessage(m.mainThreadWindowHWND, wmInvokeCallback, q.next, 0) {
+		if q.pending == nil {
+			q.pending = make(map[uintptr]mainThreadCall)
+		}
+		q.pending[q.next] = call
+		q.next++
+		q.Unlock()
+		return
+	}
+	q.Unlock()
+	if call.cancel != nil {
+		call.cancel()
+	}
+}
+
+func (m *windowsApp) stopDispatch() bool {
+	q := &m.dispatch
+	q.Lock()
+	if q.stopped {
+		q.Unlock()
+		return false
+	}
+	q.stopped = true
+	pending := q.pending
+	q.pending = nil
+	q.Unlock()
+	for _, call := range pending {
+		if call.cancel != nil {
+			call.cancel()
+		}
+	}
+	return true
 }
 
 func (m *windowsApp) invokeRequired() bool {
@@ -99,29 +131,13 @@ func (m *windowsApp) invokeRequired() bool {
 	return mainThreadID != w32.GetCurrentThreadId()
 }
 
-func (m *windowsApp) invokeCallback(wParam, lParam uintptr) {
-	// TODO: Should we invoke just one or all queued? In v2 we always invoked all pendings...
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	if m.invokeRequired() {
-		panic("invokeCallback must always be called on the MainOSThread")
-	}
-
-	mainThreadFunctionStoreLock.Lock()
-	fnIDs := make([]uint, 0, len(mainThreadFunctionStore))
-	for id := range mainThreadFunctionStore {
-		fnIDs = append(fnIDs, id)
-	}
-	sort.Slice(fnIDs, func(i, j int) bool { return fnIDs[i] < fnIDs[j] })
-
-	fns := make([]func(), len(fnIDs))
-	for i, id := range fnIDs {
-		fns[i] = mainThreadFunctionStore[id]
-		delete(mainThreadFunctionStore, id)
-	}
-	mainThreadFunctionStoreLock.Unlock()
-
-	for _, fn := range fns {
-		fn()
+func (m *windowsApp) invokeCallback(id uintptr) {
+	q := &m.dispatch
+	q.Lock()
+	call, ok := q.pending[id]
+	delete(q.pending, id)
+	q.Unlock()
+	if ok {
+		call.run()
 	}
 }

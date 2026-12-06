@@ -42,6 +42,7 @@ type windowsWebviewWindow struct {
 	requestCancellation      *windowsRequestCancellation
 	windowImpl               unsafe.Pointer
 	parent                   *WebviewWindow
+	destroying               bool // owner thread; Close and DestroyWindow can re-enter the WndProc
 	hwnd                     w32.HWND
 	menu                     *Win32Menu
 	currentlyOpenContextMenu *Win32Menu
@@ -618,6 +619,12 @@ func (w *windowsWebviewWindow) run() {
 	}
 
 	if !w.setupChromium(false) {
+		// WebView2 pumps messages while embedding. A quit during startup is
+		// not a controller failure, and this HWND is not registered yet.
+		if getNativeApplication().dispatch.stopped {
+			w.destroy()
+			return
+		}
 		globalApplication.fatal("unable to initialise WebView2 for window %q", options.Title)
 		return
 	}
@@ -636,6 +643,10 @@ func (w *windowsWebviewWindow) run() {
 
 	// Register the window with the application
 	getNativeApplication().registerWindow(w)
+	if atomic.LoadUint32(&w.parent.unconditionallyClose) != 0 {
+		w.destroy()
+		return
+	}
 
 	w.setResizable(!options.DisableResize)
 
@@ -978,16 +989,24 @@ func (w *windowsWebviewWindow) setRelativePosition(x int, y int) {
 }
 
 func (w *windowsWebviewWindow) destroy() {
+	if w.hwnd == 0 || w.destroying {
+		return
+	}
+	w.destroying = true
+	w.parent.markAsDestroyed()
 	w.requestCancellation.close()
+	if w.chromium != nil {
+		w.chromium.Close()
+	}
 	// Re-enable parent window if this was a modal window
 	if w.parentHWND != 0 {
 		w32.EnableWindow(w.parentHWND, true)
 		w.parentHWND = 0
 	}
 
-	w.parent.markAsDestroyed()
-	// destroy the window
 	w32.DestroyWindow(w.hwnd)
+	getNativeApplication().unregisterWindow(w)
+	w.hwnd = 0
 }
 
 func (w *windowsWebviewWindow) reload() {
@@ -1047,6 +1066,11 @@ func (w *windowsWebviewWindow) setZoom(zoom float64) {
 }
 
 func (w *windowsWebviewWindow) close() {
+	// During embedding the host still uses DefWindowProc. Let run finish
+	// the close rather than destroying the HWND under the controller.
+	if getNativeApplication().getWindowForHWND(w.hwnd) != w {
+		return
+	}
 	// Send WM_CLOSE message to trigger the same flow as clicking the X button
 	w32.SendMessage(w.hwnd, w32.WM_CLOSE, 0, 0)
 }
@@ -1752,6 +1776,10 @@ func (w *windowsWebviewWindow) isActive() bool {
 
 func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintptr {
 
+	if w.destroying {
+		return w32.DefWindowProc(w.hwnd, msg, wparam, lparam)
+	}
+
 	// Use the original implementation that works perfectly for maximized
 	processed, code := w32.MenuBarWndProc(w.hwnd, msg, wparam, lparam, w.menubarTheme)
 	if processed {
@@ -1807,22 +1835,8 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 			return 0
 		}
 
-		defer func() {
-			// Re-enable parent window if this was a modal window
-			if w.parentHWND != 0 {
-				w32.EnableWindow(w.parentHWND, true)
-				w.parentHWND = 0
-			}
-
-			windowsApp := globalApplication.impl.(*windowsApp)
-			windowsApp.unregisterWindow(w)
-
-		}()
-
-		// Now do the actual close
-		w.requestCancellation.close()
-		w.chromium.ShuttingDown()
-		return w32.DefWindowProc(w.hwnd, w32.WM_CLOSE, 0, 0)
+		w.destroy()
+		return 0
 	case w32.WM_SETCURSOR:
 		if w.compositionCursor != 0 && w32.LOWORD(uint32(lparam)) == w32.HTCLIENT {
 			w32.SetCursor(w.compositionCursor)
@@ -2638,12 +2652,12 @@ func (w *windowsWebviewWindow) setupChromium(recovering bool) (ready bool) {
 	chromium.MoveFocusRequestedCallback = w.moveFocusRequested
 	chromium.ProcessFailedCallback = w.processFailed
 
-	if recovering {
-		if err := chromium.EmbedWithError(w.hwnd); err != nil {
+	if err := chromium.EmbedWithError(w.hwnd); err != nil {
+		if recovering {
 			globalApplication.error("webview2: controller recovery failed: %v", err)
-			return false
+		} else if !getNativeApplication().dispatch.stopped {
+			globalApplication.handleFatalError(err)
 		}
-	} else if !chromium.Embed(w.hwnd) {
 		return false
 	}
 
