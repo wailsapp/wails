@@ -169,13 +169,13 @@ func TestHasCapability(t *testing.T) {
 		},
 		{
 			name:                   "SharedBuffer supported",
-			webview2RuntimeVersion: "98.0.1108.43",
+			webview2RuntimeVersion: "111.0.1661.34",
 			capability:             SharedBuffer,
 			want:                   true,
 		},
 		{
 			name:                   "SharedBuffer not supported",
-			webview2RuntimeVersion: "98.0.1108.42",
+			webview2RuntimeVersion: "111.0.1661.33",
 			capability:             SharedBuffer,
 			want:                   false,
 		},
