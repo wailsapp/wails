@@ -359,9 +359,10 @@ const webViewRequestHeaderWindowId = "x-wails-window-id"
 const webViewRequestHeaderWindowName = "x-wails-window-name"
 
 type webViewAssetRequest struct {
-	Request    webview.Request
-	windowId   uint
-	windowName string
+	bufferDocument *sharedBufferDocument
+	Request        webview.Request
+	windowId       uint
+	windowName     string
 }
 
 var windowKeyEvents = make(chan *windowKeyEvent, 5)
@@ -381,10 +382,17 @@ func (r *webViewAssetRequest) Method() (string, error) {
 
 // Context preserves native request cancellation through the header-injecting wrapper.
 func (r *webViewAssetRequest) Context() context.Context {
+	var ctx context.Context
 	if contextual, ok := r.Request.(interface{ Context() context.Context }); ok {
-		return contextual.Context()
+		ctx = contextual.Context()
 	}
-	return nil
+	if r.bufferDocument != nil {
+		if ctx == nil {
+			ctx = context.Background()
+		}
+		return context.WithValue(ctx, sharedBufferDocumentKey{}, r.bufferDocument)
+	}
+	return ctx
 }
 
 func (r *webViewAssetRequest) Header() (http.Header, error) {

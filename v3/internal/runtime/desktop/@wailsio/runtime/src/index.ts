@@ -66,6 +66,7 @@ export {
 export { Create };
 
 export * from "./cancellable.js";
+export { SharedBuffers, type SharedBuffer } from "./sharedbuffer.js";
 
 // Export transport interfaces and utilities
 export {

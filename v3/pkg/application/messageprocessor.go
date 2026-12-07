@@ -14,19 +14,20 @@ import (
 // as parameter through every function call.
 
 const (
-	callRequest        = 0
-	clipboardRequest   = 1
-	applicationRequest = 2
-	eventsRequest      = 3
-	contextMenuRequest = 4
-	dialogRequest      = 5
-	windowRequest      = 6
-	screensRequest     = 7
-	systemRequest      = 8
-	browserRequest     = 9
-	cancelCallRequest  = 10
-	iosRequest         = 11
-	androidRequest     = 12
+	callRequest         = 0
+	clipboardRequest    = 1
+	applicationRequest  = 2
+	eventsRequest       = 3
+	contextMenuRequest  = 4
+	dialogRequest       = 5
+	windowRequest       = 6
+	screensRequest      = 7
+	systemRequest       = 8
+	browserRequest      = 9
+	cancelCallRequest   = 10
+	iosRequest          = 11
+	androidRequest      = 12
+	sharedBufferRequest = 13
 )
 
 var objectNames = map[int]string{
@@ -89,6 +90,9 @@ func (m *MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *Ru
 			err = errs.NewInvalidRuntimeCallErrorf("runtime panic detected!")
 		}
 	}()
+	if req.Object == sharedBufferRequest {
+		return sharedBufferControl(ctx, req)
+	}
 	targetWindow, nameOrID := m.getTargetWindow(req)
 
 	var windowNotRequiredRequests = []int{callRequest, eventsRequest, applicationRequest, systemRequest}

@@ -73,6 +73,49 @@ app := application.New(application.Options{
 - Services are **singletons** (one instance)
 - Methods can return `(value, error)`
 
+### Shared buffers on Windows
+
+A bound method can return `*application.SharedBuffer` to share native memory with the calling WebView2 page. Register the service with `application.NewService`. Create the allocation with the method's binding context.
+
+```go
+func (s *Images) Pixel(ctx context.Context) (*application.SharedBuffer, error) {
+    buffer, err := application.NewSharedBuffer(ctx, 4)
+    if err != nil {
+        return nil, err
+    }
+    err = buffer.WithBytes(ctx, func(pixel []byte) error {
+        copy(pixel, []byte{255, 0, 0, 255})
+        return nil
+    })
+    if err != nil {
+        buffer.Close()
+        return nil, err
+    }
+    return buffer, nil
+}
+```
+
+```ts
+import { SharedBuffers } from "@wailsio/runtime";
+import { Pixel } from "./bindings/changeme/images";
+
+if (await SharedBuffers.supported()) {
+    const pixel = await Pixel();
+    try {
+        await pixel.withBytes(bytes => {
+            console.log(bytes[0]); // 255
+            bytes[0] = 128;
+        });
+    } finally {
+        await pixel.close();
+    }
+}
+```
+
+For repeated updates, keep the Go handle and use `WithBytes` for each access. The runtime grants one callback at a time for each allocation. The frontend callback must be synchronous. Its view detaches when it returns. Copy with `bytes.slice()` inside the callback to keep an independent snapshot. Each side can close the buffer, and navigation retires buffers owned by the departing page.
+
+The capability check applies to the local top-level Windows app page and its installed WebView2 runtime. On other platforms and transports, allocation returns `application.ErrSharedBufferUnsupported`. A buffer must be the method's only value result, optionally followed by `error`. Use one allocation per returned handle and close allocations that the service does not return.
+
 ### Service with State
 
 ```go
