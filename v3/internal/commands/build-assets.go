@@ -342,7 +342,20 @@ func taskfileSupportsLinuxHicolorIcons(buildDir string) bool {
 	if err != nil {
 		return false
 	}
-	content := string(data)
+	var taskfile struct {
+		Tasks map[string]struct {
+			Cmds      []string `yaml:"cmds"`
+			Generates []string `yaml:"generates"`
+		} `yaml:"tasks"`
+	}
+	if err := yaml.Unmarshal(data, &taskfile); err != nil {
+		return false
+	}
+	task, ok := taskfile.Tasks["generate:icons"]
+	if !ok {
+		return false
+	}
+	content := strings.Join(task.Cmds, "\n")
 	if !strings.Contains(content, "-linuxoutputdir linux/icons") {
 		return false
 	}
@@ -350,7 +363,15 @@ func taskfileSupportsLinuxHicolorIcons(buildDir string) bool {
 		return false
 	}
 	for _, size := range strings.Split(defaultLinuxIconSizes, ",") {
-		if !strings.Contains(content, "linux/icons/"+size+"x"+size+".png") {
+		expected := "linux/icons/" + size + "x" + size + ".png"
+		found := false
+		for _, generated := range task.Generates {
+			if generated == expected {
+				found = true
+				break
+			}
+		}
+		if !found {
 			return false
 		}
 	}
