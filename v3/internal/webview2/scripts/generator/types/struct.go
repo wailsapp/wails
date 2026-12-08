@@ -1,6 +1,7 @@
 package types
 
 import (
+	"fmt"
 	"io"
 	"log"
 	"text/template"
@@ -17,7 +18,11 @@ type StructDeclaration struct {
 func (d *StructDeclaration) Process(decl *Declaration) error {
 	d.decl = decl
 	for _, f := range d.Fields {
-		f.Process()
+		goType, err := decl.library.storageGoType(f.Type)
+		if err != nil {
+			return fmt.Errorf("struct %s field %s: %w", d.Name, f.Name, err)
+		}
+		f.GoType = goType
 	}
 	return nil
 }
@@ -47,10 +52,7 @@ type StructField struct {
 	Type string
 	Name string
 
-	// process
-	GoType string
-}
-
-func (s *StructField) Process() {
-	s.GoType = IdlTypeToGoType(s.Type)
+	// Derived by Process with the C layout (BOOL is int32); excluded from the
+	// parsed model.
+	GoType string `json:"-"`
 }

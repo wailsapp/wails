@@ -108,7 +108,7 @@ func GetVersionTags() ([]*SemanticVersion, error) {
 	return result, nil
 }
 
-// GetLatestStableRelease gets the newest non-prerelease tag: a weekly
+// GetLatestStableRelease gets the newest non-prerelease tag: a fortnightly
 // (vX.Y.0) or a hotfix (vX.Y.Z). This is exactly what Go resolves "@latest" to.
 func GetLatestStableRelease() (result *SemanticVersion, err error) {
 	tags, err := GetVersionTags()
@@ -141,7 +141,7 @@ func GetLatestNightly() (result *SemanticVersion, err error) {
 	return nil, fmt.Errorf("no nightly tag found")
 }
 
-// GetLatestPreRelease gets the newest build of any kind (nightly, weekly,
+// GetLatestPreRelease gets the newest build of any kind (nightly, fortnightly,
 // hotfix or legacy beta/rc).
 func GetLatestPreRelease() (result *SemanticVersion, err error) {
 	tags, err := GetVersionTags()

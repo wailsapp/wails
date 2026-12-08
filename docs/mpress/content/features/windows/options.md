@@ -794,6 +794,7 @@ Mac: application.MacWindow{
         FullSizeContent:    true,
     },
     Backdrop:                application.MacBackdropTranslucent,
+    TranslucentMaterial:     application.NSVisualEffectMaterialSidebar,
     InvisibleTitleBarHeight: 50,
     WindowClass:             application.MacWindowClassPanel,
     PanelPreferences: application.MacPanelPreferences{
@@ -823,6 +824,17 @@ On macOS, webview transparency and programmatic inspector opening require the `p
 - `MacBackdropTranslucent` - **Private API required for webview transparency.** Native blur remains behind an opaque webview without the tag.
 - `MacBackdropTransparent` - **Private API required for webview transparency.** The webview remains opaque without the tag.
 - `MacBackdropLiquidGlass` - **Private API required for webview transparency.** The glass layer remains behind an opaque webview without the tag; styles use public alternatives.
+
+**TranslucentMaterial** (`NSVisualEffectMaterial`)
+
+The material of the frosted backdrop that `MacBackdropTranslucent` puts behind the window. Use `NSVisualEffectMaterialSidebar` for a sidebar that matches native apps, or any other `NSVisualEffectMaterial` constant. The zero value, `NSVisualEffectMaterialAppearanceBased`, is the material AppKit gives a new effect view, so leaving it unset keeps the existing look. `NSVisualEffectMaterialAuto` has no meaning here and keeps the default too; a number that is not one of the constants keeps the default and logs a warning. Apple deprecates `NSVisualEffectMaterialLight` and `NSVisualEffectMaterialDark`, so prefer a semantic material. It has no private API dependency of its own, and it is ignored for other backdrops: Liquid Glass has its own `Material`, which its translucent fallback on macOS before 26 also uses.
+
+```go
+Mac: application.MacWindow{
+    Backdrop:            application.MacBackdropTranslucent,
+    TranslucentMaterial: application.NSVisualEffectMaterialSidebar,
+},
+```
 
 **LiquidGlass** (`MacLiquidGlass`)
 

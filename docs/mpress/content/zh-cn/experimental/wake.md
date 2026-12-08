@@ -27,14 +27,14 @@ Wake 和**纯 Go**后端是两个相互独立的选项。启用 Wake 不会自�
 
 你需要安装 Go、供初始前端使用且包含 npm 的 Node.js，以及适用于当前计算机的[平台依赖项](/getting-started/installation/#platform-specific-dependencies)。请从你希望在其中创建新项目文件夹的目录开始操作。使用向导还需要浏览器。
 
-请使用包含此预览功能的 CLI 和框架修订版本。安装稳定版`v3.0.0` CLI 不会添加此处介绍的 Wake 项目创建界面。以下命令固定使用[PR #6531](https://github.com/wailsapp/wails/pull/6531)中的预览版本：
+请使用包含此预览功能的 CLI 和框架修订版本。安装稳定版`v3.0.0` CLI 不会添加此处介绍的 Wake 项目创建界面。从 `master` 安装开发版 CLI：
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
-请确保 Go 可执行文件目录位于`PATH`中；[安装指南](/getting-started/installation/)对此有详细说明。稍后在本教程中，你会将应用的 Go 依赖项固定到同一修订版本。测试更新的预览版时，请同时更新两个修订版本参数。
+请确保 Go 可执行文件目录位于`PATH`中；[安装指南](/getting-started/installation/)对此有详细说明。稍后在本教程中，你也会将应用的 Go 依赖项指向 `master`。这两个命令都跟踪不断变化的 `master` 分支。如需可复现的构建，请为 CLI 和框架使用同一个经过测试的提交。
 
 ### 在终端中启用 Wake
 
@@ -129,7 +129,7 @@ Wake 可以使用项目外部已配置的证书文件，而无需将私钥或密
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 现在应当已有`main.go`、一个 Go 模块、一个`frontend`目录和一个原生`wails.yaml`。内置模板直接使用 Wake；无需迁移这个新项目。社区模板可能包含自定义旧版任务，因此可能需要执行下文所述的迁移审查。
