@@ -74,7 +74,7 @@ The `icons` command generates icons for your project.
 | `-input`             | string | Input PNG file                                           | `build/appicon.png`           |
 | `-sizes`             | string | Windows ICO sizes (comma-separated)                       | `256,128,64,48,32,16`         |
 | `-windowsfilename`   | string | Windows icon output                                      | `build/windows/icon.ico`      |
-| `-macfilename`       | string | macOS icon bundle output                                 | `build/darwin/icon.icns`      |
+| `-macfilename`       | string | macOS icon bundle output                                 | `build/darwin/icons.icns`     |
 | `-iconcomposerinput` | string | Input Icon Composer file (`.icon`)                        |                               |
 | `-macassetdir`       | string | Output directory for macOS `Assets.car` and `icons.icns` |                               |
 | `-linuxoutputdir`    | string | Output directory for Linux hicolor PNGs                   |                               |
