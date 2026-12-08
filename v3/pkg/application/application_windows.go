@@ -42,6 +42,9 @@ type windowsApp struct {
 	systrayMap     map[w32.HMENU]*windowsSystemTray
 	systrayMapLock sync.RWMutex
 
+	dispatch             windowsDispatch
+	inMainLoop           bool // owner thread only
+	cleaningUp           bool // owner thread only; cleanup hooks may dispatch inline
 	mainThreadID         w32.HANDLE
 	mainThreadWindowHWND w32.HWND
 
@@ -241,10 +244,36 @@ func (m *windowsApp) run() error {
 }
 
 func (m *windowsApp) destroy() {
-	if !globalApplication.shouldQuit() {
-		return
+	// App.Quit dispatches this to the HWND owner thread.
+	if !m.dispatch.stopped && m.parent.shouldQuit() {
+		m.requestQuit()
 	}
-	globalApplication.cleanup()
+}
+
+func (m *windowsApp) requestQuit() {
+	if m.stopDispatch() && m.inMainLoop {
+		w32.PostQuitMessage(0)
+	}
+}
+
+// Wait for the outer loop to unwind before destroying native resources.
+// Last-window close and external WM_QUIT must not bypass this path.
+func (m *windowsApp) finishShutdown() {
+	m.stopDispatch()
+	m.cleaningUp = true
+	m.parent.cleanupWithNativeWindows(func() {
+		for _, w := range m.windowMap {
+			w.destroy()
+		}
+	})
+	m.cleaningUp = false
+	// PostShutdown can create or remove a managed window or tray.
+	for _, w := range m.windowMap {
+		w.destroy()
+	}
+	for _, tray := range m.systrayMap {
+		tray.destroyOnMainThread()
+	}
 
 	// Release icons, if any
 	if m.currentIcon != 0 {
@@ -254,8 +283,7 @@ func (m *windowsApp) destroy() {
 
 	// destroy the main thread window
 	w32.DestroyWindow(m.mainThreadWindowHWND)
-	// Post a quit message to the main thread
-	w32.PostQuitMessage(0)
+	m.mainThreadWindowHWND = 0
 }
 
 func (m *windowsApp) init() {
@@ -285,7 +313,7 @@ func (m *windowsApp) wndProc(hwnd w32.HWND, msg uint32, wParam, lParam uintptr) 
 
 	// Handle the invoke callback
 	if msg == wmInvokeCallback {
-		m.invokeCallback(wParam, lParam)
+		m.invokeCallback()
 		return 0
 	}
 
@@ -301,8 +329,12 @@ func (m *windowsApp) wndProc(hwnd w32.HWND, msg uint32, wParam, lParam uintptr) 
 	// Quit the application if requested
 	// Reprocess and cache screens when display settings change
 	if hwnd == m.mainThreadWindowHWND {
-		if msg == w32.WM_ENDSESSION || msg == w32.WM_DESTROY || msg == w32.WM_CLOSE {
+		if msg == w32.WM_ENDSESSION || msg == w32.WM_CLOSE {
 			globalApplication.Quit()
+			return 0
+		}
+		if msg == w32.WM_DESTROY {
+			m.requestQuit()
 		}
 		if msg == w32.WM_DISPLAYCHANGE || (msg == w32.WM_SETTINGCHANGE && wParam == w32.SPI_SETWORKAREA) {
 			err := m.processAndCacheScreens()
@@ -408,7 +440,7 @@ func (m *windowsApp) unregisterWindow(w *windowsWebviewWindow) {
 
 	// If this was the last window...
 	if len(m.windowMap) == 0 && !m.parent.options.Windows.DisableQuitOnLastWindowClosed {
-		w32.PostQuitMessage(0)
+		m.requestQuit()
 	}
 }
 
