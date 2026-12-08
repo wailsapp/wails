@@ -328,9 +328,14 @@ BOOL dispatchKeyEquivalent(NSEvent* event, NSWindow* window) {
         targetFrame = self.zoomRestoreFrame;
     }
 
-    // Reduced-motion users should not receive a replacement animation. AppKit
-    // has already applied the correct target and updated its zoom state.
-    if ([self shouldReduceZoomMotion]) {
+    // Reduced-motion users and windows that are not visibly on screen (either
+    // not yet ordered front or fully occluded) should not receive a replacement
+    // animation. AppKit has already applied the correct target and updated its
+    // zoom state; running an incremental CADisplayLink animation on an offscreen
+    // or occluded window snaps the frame back to startFrame while the display
+    // link is paused.
+    BOOL visiblyOnScreen = [self isVisible] && (([self occlusionState] & NSWindowOcclusionStateVisible) != 0);
+    if ([self shouldReduceZoomMotion] || !visiblyOnScreen) {
         if (!targetIsZoomed) {
             self.applyingZoomAnimationFrame = YES;
             [super setFrame:targetFrame display:YES animate:NO];
