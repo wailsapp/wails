@@ -13,8 +13,19 @@ import re
 import subprocess
 
 SECTIONS = ('Added', 'Changed', 'Fixed', 'Deprecated', 'Removed', 'Security')
+# Breaking changes come first, before every other section.
+BREAKING = 'Breaking Changes'
+BREAKING_LABEL = 'breaking-change'
 INTERNAL = {'build', 'chore', 'ci', 'docs', 'style', 'test'}
-CONVENTIONAL = re.compile(r'^([a-z]+)(?:\([^)]*\))?!?:\s*(.+)$', re.I)
+CONVENTIONAL = re.compile(r'^([a-z]+)(?:\([^)]*\))?(!?):\s*(.+)$', re.I)
+# A "## Breaking changes" section that only says there is none.
+NOT_BREAKING = re.compile(r'(?:none|no|n/?a|-)\.?', re.I)
+# A fenced block in a PR description; a heading in it is content, not a section.
+FENCE = re.compile(r'^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[ \t]*$', re.M | re.S)
+FENCE_LINE = re.compile(r'[ \t]*(?:`{3,}|~{3,})[^`]*')
+HIDDEN = '\x00'
+# The PR template's ticked "Breaking change" type.
+TICKED = re.compile(r'^\s*[-*] \[[xX]\] Breaking change\b', re.M)
 # Keep release boundaries aligned with release.go's releaseTagShape.
 VERSION = re.compile(r'v3\.\d+\.\d+(?:-(?:alpha\d*|beta|rc)\.\d+|-nightly\.\d{8}(?:\.\d+)?)?$')
 ARCHIVE = 'docs/mpress/content/changelog.md'
@@ -54,32 +65,70 @@ def baseline(root, target, stable):
         raise ValueError('No reachable v3 release tag; use --since to bootstrap explicitly') from error
 
 
+def plain_body(body):
+    """A PR description with LF line ends, no HTML comments, and no headings in fences."""
+    body = (body or '').replace('\r\n', '\n').replace('\r', '\n')
+    body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
+    return FENCE.sub(lambda block: re.sub(r'^(?=[ \t]*#)', HIDDEN, block[0], flags=re.M), body)
+
+
+def description_section(body, heading):
+    """The text of one "## heading" section of a PR description, comments removed."""
+    # The section ends at the next heading of level 1 or 2 (the PR template uses both).
+    found = re.search(rf'^## {heading}[ \t]*\n(.*?)(?=^#{{1,2}} |\Z)', plain_body(body), re.M | re.S | re.I)
+    return found[1].replace(HIDDEN, '').strip() if found else ''
+
+
+def one_line(text):
+    """Join a Markdown paragraph or list into one escaped line."""
+    parts = [re.sub(r'^(?:(?:[-*+]|\d+[.)])\s+)+', '', line.strip()) for line in text.splitlines()
+             if not FENCE_LINE.fullmatch(line)]
+    # Preserve inline Markdown but prevent raw HTML and line/heading injection.
+    return html.escape(' '.join(' '.join(parts).split()), quote=False)
+
+
+def breaking_note(pr, bang):
+    """Whether a PR breaks compatibility, and what its author says to do.
+
+    A conventional "!" title, the breaking-change label, a "## Breaking
+    changes" section or the PR template's ticked "Breaking change" box marks
+    it. None means it does not break anything.
+    """
+    labels = {label['name'].lower() for label in pr.get('labels', [])}
+    note = one_line(description_section(pr.get('body'), 'Breaking changes?'))
+    if NOT_BREAKING.fullmatch(note):
+        note = ''
+    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(plain_body(pr.get('body')))):
+        return None
+    return note
+
+
 def section_and_title(pr):
     """Explicit category labels override conventional title classification."""
     labels = {label['name'].lower() for label in pr.get('labels', [])}
     if 'skip-changelog' in labels:
         return None
     match = CONVENTIONAL.match(pr['title'].strip())
-    kind, title = (match[1].lower(), match[2]) if match else ('', pr['title'])
+    kind, bang, title = (match[1].lower(), match[2] == '!', match[3]) if match else ('', False, pr['title'])
     explicit = [section for section in SECTIONS if f'changelog:{section.lower()}' in labels]
     if len(explicit) > 1:
         raise ValueError(f'PR #{pr["number"]} has conflicting changelog categories')
-    if not explicit and kind in INTERNAL:
+    breaking = breaking_note(pr, bang)
+    # A breaking change is always user-visible, whatever its type.
+    if not explicit and kind in INTERNAL and breaking is None:
         return None
     section = explicit[0] if explicit else {'feat': 'Added', 'fix': 'Fixed',
                 'security': 'Security', 'deprecate': 'Deprecated', 'remove': 'Removed'}.get(kind, 'Changed')
     # A dedicated Release notes paragraph lets maintainers refine a generic title
     # without editing generated files. Other PR-template sections are ignored.
-    summary = re.search(r'^## Release notes[ \t]*\n(.*?)(?=^## |\Z)', pr.get('body') or '', re.M | re.S | re.I)
+    summary = description_section(pr.get('body'), 'Release notes')
     if summary:
-        text = re.sub(r'<!--.*?-->', '', summary[1], flags=re.S).strip()
-        if text:
-            title = text.removeprefix('- ').removeprefix('* ')
+        title = summary.removeprefix('- ').removeprefix('* ')
     # Preserve inline Markdown but prevent raw HTML and line/heading injection.
     title = html.escape(' '.join(title.split()), quote=False)
     if not title:
         raise ValueError(f'PR #{pr["number"]} has no release-note title')
-    return section, title
+    return section, title, breaking
 
 
 def collect(root, repo, start, target, api=github_pages):
@@ -115,9 +164,12 @@ def collect(root, repo, start, target, api=github_pages):
         author = pr['user']['login']
         if not re.fullmatch(r'[A-Za-z0-9-]+(?:\[bot\])?', author):
             raise ValueError(f'Invalid author for PR #{number}')
-        section, title = category
-        entries.append({'number': number, 'section': section, 'title': title,
-                        'author': author, 'merge_commit': pr['merge_commit_sha']})
+        section, title, breaking = category
+        entry = {'number': number, 'section': section, 'title': title,
+                 'author': author, 'merge_commit': pr['merge_commit_sha']}
+        if breaking is not None:
+            entry['breaking'] = breaking
+        entries.append(entry)
     return entries, skipped, commits
 
 
@@ -137,14 +189,22 @@ def migrate_pending(root, repo, commits, entries):
 
 
 def render(repo, entries):
+    """A breaking PR is listed once, under Breaking Changes, with its note."""
     lines = ['# Unreleased Changes', '']
-    for section in SECTIONS:
-        matching = [entry for entry in entries if entry['section'] == section]
+    for section in (BREAKING, *SECTIONS):
+        if section == BREAKING:
+            matching = [entry for entry in entries if 'breaking' in entry]
+        else:
+            matching = [entry for entry in entries if entry['section'] == section and 'breaking' not in entry]
         if not matching:
             continue
         lines.extend([f'## {section}', ''])
         for entry in matching:
-            lines.append(f'- {entry["title"]} in [PR](https://github.com/{repo}/pull/{entry["number"]}) by @{entry["author"]}')
+            text = entry['title']
+            if entry.get('breaking'):
+                text = text if text.endswith(('.', '!', '?')) else text + '.'
+                text += ' ' + entry['breaking']
+            lines.append(f'- {text} in [PR](https://github.com/{repo}/pull/{entry["number"]}) by @{entry["author"]}')
         lines.append('')
     return '\n'.join(lines) + '\n'
 
