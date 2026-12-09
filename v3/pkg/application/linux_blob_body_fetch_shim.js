@@ -20,18 +20,21 @@
     // serialises the FormData. The sandboxed web process of webkitgtk-6.0
     // cannot open that path, so the read fails with "Unable to read form data
     // file". File.arrayBuffer() does not go through the path, so copy each
-    // file into memory before serialising the FormData.
+    // file into memory before serialising the FormData. The entries are read
+    // before the first await, so the request carries the form as it was when
+    // fetch was called, as it would without the shim.
     async function copyFormDataFiles(form) {
+        var entries = Array.from(form.entries());
         var copy = new FormData();
-        for (var entry of form.entries()) {
-            var value = entry[1];
+        for (var i = 0; i < entries.length; i++) {
+            var value = entries[i][1];
             if (value instanceof File) {
                 value = new File([await value.arrayBuffer()], value.name, {
                     type: value.type,
                     lastModified: value.lastModified
                 });
             }
-            copy.append(entry[0], value);
+            copy.append(entries[i][0], value);
         }
         return copy;
     }

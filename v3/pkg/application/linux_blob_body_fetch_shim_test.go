@@ -135,6 +135,18 @@ assert.match(uploaded, /name="note"\r\n\r\nkept\r\n/);
 assert.match(uploaded, /name="file"; filename="upload.txt"\r\nContent-Type: text\/plain\r\n\r\nfile bytes\r\n/);
 assert.strictEqual(upload.get("file"), pathBackedFile);
 
+// The request carries the form as it was when fetch was called, even if a
+// field changes while the shim copies the files.
+const changing = new FormData();
+changing.append("file", new File(["more bytes"], "more.txt", {type: "text/plain"}));
+changing.append("note", "old");
+const pending = wrappedFetch("wails://wails/changing", {method: "POST", body: changing});
+changing.set("note", "new");
+await pending;
+const changed = new TextDecoder().decode(calls[8][1].body);
+assert.match(changed, /name="note"\r\n\r\nold\r\n/);
+assert.doesNotMatch(changed, /name="note"\r\n\r\nnew/);
+
 install();
 assert.strictEqual(globalThis.fetch, wrappedFetch);
 assert.notStrictEqual(globalThis.fetch, originalFetch);
