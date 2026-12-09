@@ -106,6 +106,35 @@ assert.equal(calls[6][1].headers.get("X-Original"), null);
 assert.equal(calls[6][1].headers.get("X-Override"), "authoritative");
 assert.equal(calls[6][1].headers.get("Content-Type"), "application/octet-stream");
 
+// WebKitGTK 6.0 fails to serialise a FormData whose File entries it has to
+// read by path. Simulate that for the original File: the shim must send an
+// in-memory copy of it instead.
+const pathBackedFile = new File(["file bytes"], "upload.txt", {type: "text/plain"});
+const NativeResponse = globalThis.Response;
+globalThis.Response = class extends NativeResponse {
+  constructor(body, init) {
+    super(body, init);
+    if (body instanceof FormData && Array.from(body.values()).includes(pathBackedFile)) {
+      this.arrayBuffer = async () => {
+        throw new DOMException("Unable to read form data file", "InvalidStateError");
+      };
+    }
+  }
+};
+const upload = new FormData();
+upload.append("note", "kept");
+upload.append("file", pathBackedFile);
+try {
+  await wrappedFetch("wails://wails/upload", {method: "POST", body: upload});
+} finally {
+  globalThis.Response = NativeResponse;
+}
+const uploaded = new TextDecoder().decode(calls[7][1].body);
+assert.match(calls[7][1].headers.get("Content-Type"), /^multipart\/form-data; boundary=/);
+assert.match(uploaded, /name="note"\r\n\r\nkept\r\n/);
+assert.match(uploaded, /name="file"; filename="upload.txt"\r\nContent-Type: text\/plain\r\n\r\nfile bytes\r\n/);
+assert.strictEqual(upload.get("file"), pathBackedFile);
+
 install();
 assert.strictEqual(globalThis.fetch, wrappedFetch);
 assert.notStrictEqual(globalThis.fetch, originalFetch);
