@@ -4,6 +4,7 @@ package application
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -103,6 +104,42 @@ func TestMCPToolsList(t *testing.T) {
 	for _, name := range expected {
 		if !names[name] {
 			t.Errorf("tool %q missing from tools/list", name)
+		}
+	}
+	for _, tool := range tools {
+		toolMap, _ := tool.(map[string]any)
+		toolName, _ := toolMap["name"].(string)
+		schema, _ := toolMap["inputSchema"].(map[string]any)
+		assertArraySchemasHaveItems(t, toolName, schema)
+		if toolName == "call_bound_method" {
+			props, _ := schema["properties"].(map[string]any)
+			argsSchema, _ := props["args"].(map[string]any)
+			items, ok := argsSchema["items"].(map[string]any)
+			if !ok {
+				t.Fatalf("call_bound_method.args missing object items schema: %#v", argsSchema)
+			}
+			if len(items) != 0 {
+				t.Errorf("expected call_bound_method.args items to be {}, got %#v", items)
+			}
+		}
+	}
+}
+
+func assertArraySchemasHaveItems(t *testing.T, path string, node any) {
+	t.Helper()
+	switch v := node.(type) {
+	case map[string]any:
+		if typ, _ := v["type"].(string); typ == "array" {
+			if _, ok := v["items"].(map[string]any); !ok {
+				t.Errorf("%s: array schema is missing object \"items\": %#v", path, v)
+			}
+		}
+		for k, child := range v {
+			assertArraySchemasHaveItems(t, path+"."+k, child)
+		}
+	case []any:
+		for i, child := range v {
+			assertArraySchemasHaveItems(t, fmt.Sprintf("%s[%d]", path, i), child)
 		}
 	}
 }
