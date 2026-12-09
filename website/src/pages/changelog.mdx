@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `wails dev`: events emitted back to back from Go with `runtime.EventsEmit` now reach browser clients of the dev server in the order they were emitted. Each message was previously written to the websocket from its own goroutine, so consecutive messages could overtake each other.
 - Fixed `MessageDialog` not showing the application icon on Windows [#3684](https://github.com/wailsapp/wails/issues/3684) by @DangTAnh
 
 ## v2.17.1 - 2026-11-01
