@@ -12,6 +12,7 @@ unsigned int ios_window_get_id(void* viewController);
 void ios_window_release_handle(void* viewController);
 void ios_window_load_url(void* viewController, const char* url);
 void ios_window_set_html(void* viewController, const char* html);
+void ios_window_add_runtime_script(void* viewController, const char* js);
 void ios_window_set_background_color(void* viewController, unsigned char r, unsigned char g, unsigned char b, unsigned char a);
 */
 import "C"
@@ -19,6 +20,7 @@ import (
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver"
+	"github.com/wailsapp/wails/v3/internal/runtime"
 )
 
 // iosWebviewWindow implements the webviewWindowImpl interface for iOS
@@ -224,6 +226,15 @@ func (w *iosWebviewWindow) run() {
 				w.nativeHandle,
 				C.uchar(rgba.Red), C.uchar(rgba.Green), C.uchar(rgba.Blue), C.uchar(rgba.Alpha),
 			)
+			// Inject the runtime core (environment, flags) before page
+			// scripts run, as the desktop backends do.
+			var flags map[string]any
+			if globalApplication != nil {
+				flags = globalApplication.impl.GetFlags(globalApplication.options)
+			}
+			cjs := C.CString(runtime.Core(flags))
+			C.ios_window_add_runtime_script(w.nativeHandle, cjs)
+			C.free(unsafe.Pointer(cjs))
 			// Load the start URL. This is the only initial navigation: the
 			// native layer no longer issues its own loadRequest, so the page
 			// loads exactly once.
