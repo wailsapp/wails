@@ -39,6 +39,8 @@ var edgeMap = map[string]uintptr{
 }
 
 type windowsWebviewWindow struct {
+	bufferDocument           *sharedBufferDocument
+	bufferOrigin             string
 	requestCancellation      *windowsRequestCancellation
 	windowImpl               unsafe.Pointer
 	parent                   *WebviewWindow
@@ -978,6 +980,7 @@ func (w *windowsWebviewWindow) setRelativePosition(x int, y int) {
 }
 
 func (w *windowsWebviewWindow) destroy() {
+	w.retireSharedBuffers()
 	w.requestCancellation.close()
 	// Re-enable parent window if this was a modal window
 	if w.parentHWND != 0 {
@@ -1821,6 +1824,7 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 
 		// Now do the actual close
 		w.requestCancellation.close()
+		w.retireSharedBuffers()
 		w.chromium.ShuttingDown()
 		return w32.DefWindowProc(w.hwnd, w32.WM_CLOSE, 0, 0)
 	case w32.WM_SETCURSOR:
@@ -2474,6 +2478,12 @@ func (w *windowsWebviewWindow) processMessage(message string, sender *edge.ICore
 		senderSource = ""
 	}
 
+	if release, ok := strings.CutPrefix(message, "wails:shared-buffer:release:"); ok {
+		if senderSource == topSource {
+			w.returnSharedBufferLease(release, senderSource)
+		}
+		return
+	}
 	// We send all messages to the centralised window message buffer
 	windowMessageBuffer <- &windowMessage{
 		windowId: w.parent.id,
@@ -2544,10 +2554,17 @@ func (w *windowsWebviewWindow) processRequest(
 	if w.requestCancellation != nil && !w.requestCancellation.closed {
 		webviewRequest = w.requestCancellation.tracker.Wrap(webviewRequest)
 	}
+	var document *sharedBufferDocument
+	if w.bufferDocument != nil && reqUri.Path == "/wails/runtime" && reqUri.Scheme+"://"+reqUri.Host == w.bufferOrigin {
+		if headers, err := webviewRequest.Header(); err == nil && headers.Get("Origin") == w.bufferOrigin {
+			document = w.bufferDocument
+		}
+	}
 	webviewRequests <- &webViewAssetRequest{
-		Request:    webviewRequest,
-		windowId:   w.parent.id,
-		windowName: w.parent.options.Name,
+		bufferDocument: document,
+		Request:        webviewRequest,
+		windowId:       w.parent.id,
+		windowName:     w.parent.options.Name,
 	}
 }
 
@@ -2632,6 +2649,7 @@ func (w *windowsWebviewWindow) setupChromium(recovering bool) (ready bool) {
 	chromium.MessageWithAdditionalObjectsCallback = w.processMessageWithAdditionalObjects
 	chromium.WebResourceRequestedCallback = w.processRequest
 	chromium.ContainsFullScreenElementChangedCallback = w.fullscreenChanged
+	chromium.ContentLoadingCallback = w.sharedBufferContentLoading
 	chromium.NavigationStartingCallback = w.navigationStarting
 	chromium.NavigationCompletedCallback = w.navigationCompleted
 	chromium.AcceleratorKeyCallback = w.processKeyBinding
@@ -2882,6 +2900,7 @@ func (w *windowsWebviewWindow) flash(enabled bool) {
 }
 
 func (w *windowsWebviewWindow) navigationStarting(_ *edge.ICoreWebView2) {
+	w.retireSharedBuffers()
 	w.setNonClientHitTestRegions(nil)
 }
 
@@ -3369,6 +3388,8 @@ func (w *windowsWebviewWindow) processFailed(_ *edge.ICoreWebView2, args *edge.I
 		globalApplication.info("webview2: process failed (kind=%d); leaving recovery to the browser process", kind)
 		return
 	}
+
+	w.retireSharedBuffers()
 
 	// Work out what recovery would actually do before spending an attempt from
 	// the budget, so a no-op does not eat into it.

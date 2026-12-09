@@ -111,3 +111,27 @@ const $Create = new Proxy({}, {
 		t.Fatalf("generated JavaScript could not be imported: %v\n%s", err, output)
 	}
 }
+
+func TestGeneratedSharedBufferResult(t *testing.T) {
+	const pkg = "github.com/wailsapp/wails/v3/tests/shared-buffer"
+	for _, ts := range []bool{true, false} {
+		dir := t.TempDir()
+		options := &flags.GenerateBindingsOptions{TS: ts, TimeType: "string", ModelsFilename: "models", IndexFilename: "index"}
+		gen := NewGenerator(options, config.DirCreator(dir), config.NullLogger)
+		if _, err := gen.Generate(pkg); err != nil {
+			t.Fatal(err)
+		}
+		ext := ".js"
+		if ts {
+			ext = ".ts"
+		}
+		data, err := os.ReadFile(filepath.Join(dir, pkg, "frames"+ext))
+		if err != nil {
+			t.Fatal(err)
+		}
+		src := string(data)
+		if !strings.Contains(src, `import("@wailsio/runtime").SharedBuffer`) || strings.Contains(src, ".then(") || strings.Contains(src, "/models") {
+			t.Fatalf("unexpected binding:\n%s", src)
+		}
+	}
+}

@@ -10,6 +10,7 @@ The electron alternative for Go
 
 import { CancellablePromise, type CancellablePromiseWithResolvers } from "./cancellable.js";
 import { newRuntimeCaller, objectNames } from "./runtime.js";
+import { NativeSharedBuffer } from "./sharedbuffer.js";
 import { nanoid } from "./nanoid.js";
 
 // Setup
@@ -89,7 +90,10 @@ export function Call(options: CallOptions): CancellablePromise<any> {
 
     request.then((res) => {
         running = false;
-        callResponses.delete(id);
+        if (!callResponses.delete(id) && res instanceof NativeSharedBuffer) {
+            void res.close().catch(console.error);
+            return;
+        }
         result.resolve(res);
     }, (err) => {
         running = false;

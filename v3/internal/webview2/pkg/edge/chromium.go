@@ -95,6 +95,7 @@ type Chromium struct {
 	MessageCallback                          func(message string, sender *ICoreWebView2, args *ICoreWebView2WebMessageReceivedEventArgs)
 	MessageWithAdditionalObjectsCallback     func(message string, sender *ICoreWebView2, args *ICoreWebView2WebMessageReceivedEventArgs)
 	WebResourceRequestedCallback             func(request *ICoreWebView2WebResourceRequest, args *ICoreWebView2WebResourceRequestedEventArgs)
+	ContentLoadingCallback                   func(sender *ICoreWebView2)
 	NavigationStartingCallback               func(sender *ICoreWebView2)
 	NavigationCompletedCallback              func(sender *ICoreWebView2, args *ICoreWebView2NavigationCompletedEventArgs)
 	ProcessFailedCallback                    func(sender *ICoreWebView2, args *ICoreWebView2ProcessFailedEventArgs)
@@ -172,6 +173,7 @@ func (e *Chromium) ShuttingDown() {
 	e.MessageCallback = nil
 	e.MessageWithAdditionalObjectsCallback = nil
 	e.WebResourceRequestedCallback = nil
+	e.ContentLoadingCallback = nil
 	e.NavigationStartingCallback = nil
 	e.NavigationCompletedCallback = nil
 	e.ProcessFailedCallback = nil
@@ -676,6 +678,11 @@ func (e *Chromium) initializeController(controller *ICoreWebView2Controller) uin
 	err = e.webview.AddNavigationStarting(e.navigationStarting, &token)
 	if err != nil {
 		return e.initializationFailed(err)
+	}
+	if e.ContentLoadingCallback != nil {
+		if err := e.webview.AddContentLoading(&ICoreWebView2ContentLoadingEventHandler{vtbl: &contentLoadingMethods, chromium: e}, &token); err != nil {
+			return e.initializationFailed(err)
+		}
 	}
 	err = e.webview.AddNavigationCompleted(e.navigationCompleted, &token)
 	if err != nil {

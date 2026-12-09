@@ -1,0 +1,29 @@
+<!doctype html>
+<title>Shared buffer probe</title>
+<script type="module">
+import { Call, SharedBuffers } from "/wails/runtime.js";
+
+const call = method => Call.ByName("main.Frames." + method);
+try {
+    if (!await SharedBuffers.supported()) throw new Error("WebView2 shared buffers unavailable");
+    if (location.search === "?reloaded") {
+        if (!await call("Closed")) throw new Error("navigation did not retire the old allocation");
+        await call("Resume");
+        await fetch("/done");
+    } else {
+        const buffer = await call("Open");
+        await buffer.withBytes(bytes => {
+            if (bytes.length !== 4 || bytes[0] !== 42) throw new Error("incorrect native bytes");
+            bytes[0] = 73;
+        });
+        if (await call("Read") !== 73) throw new Error("Go did not observe the write");
+        await buffer.close();
+        if (!await call("Closed")) throw new Error("close did not retire the allocation");
+        void call("OpenDelayed").catch(() => {});
+        await call("WaitForAllocation");
+        location.replace("?reloaded");
+    }
+} catch (error) {
+    await fetch("/done?error=" + encodeURIComponent(String(error)));
+}
+</script>

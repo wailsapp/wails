@@ -149,6 +149,12 @@ func (m *MessageProcessor) processCallMethod(ctx context.Context, req *RuntimeRe
 		if err != nil {
 			return nil, errs.WrapBindingCallFailedErrorf(err, "failed to call binding")
 		}
+		if buffer, ok := result.(*SharedBuffer); ok {
+			if !boundMethod.returnsSharedBuffer {
+				return nil, errors.New("a shared buffer must be an explicit service result")
+			}
+			return buffer.result(ctx)
+		}
 		return result, nil
 
 	default:
