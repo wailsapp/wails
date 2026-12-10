@@ -3,8 +3,8 @@
 package application
 
 // enableDevTools turns on the Web Inspector for the window's webview. As in the
-// cgo windowEnableDevTools, macOS 13.3+ uses the public inspectable property;
-// older systems fall back to wailsPrivateEnableWebInspector, which writes the
+// cgo windowEnableDevTools, macOS 13.3+ also sets the public inspectable property;
+// all systems call wailsPrivateEnableWebInspector, which writes the
 // private developerExtrasEnabled preference in private builds and does nothing
 // in public builds.
 func (w *macosWebviewWindow) enableDevTools() {
@@ -12,7 +12,6 @@ func (w *macosWebviewWindow) enableDevTools() {
 		webView := w.webview()
 		if macOSAtLeast(13, 3) && respondsTo(webView, "setInspectable:") {
 			webView.send("setInspectable:", true)
-			return
 		}
 		wailsPrivateEnableWebInspector(webView)
 	})

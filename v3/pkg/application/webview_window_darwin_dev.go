@@ -14,7 +14,6 @@ void windowEnableDevTools(void *window) {
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 130300
     if (@available(macOS 13.3, *)) {
         nsWindow.webView.inspectable = YES;
-        return;
     }
 #endif
     wailsPrivateEnableWebInspector(window);
