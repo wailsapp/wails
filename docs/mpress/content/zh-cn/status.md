@@ -9,7 +9,7 @@ sourcePath: "status.md"
 
 查看[变更日志](/changelog/)，了解最新状态。
 
-本文档涵盖 Wails v3.0.0。v3.0.0 发布后，修复和改进将通过每周版本发布；两次发布之间还会提供带日期的夜间预览版，并针对紧急问题发布热修复。请参阅[发布政策](/contributing/release-policy/)。
+本文档适用于 Wails v3.0.0。v3.0.0之后，修复和改进将通过每两周一次的版本发布交付，两次发布之间会提供带日期的每夜预览版，紧急问题则通过热修复处理。请参阅[发布政策](/contributing/release-policy/)。
 
 ## 桌面端兼容性
 
@@ -34,4 +34,4 @@ v3.0.0兼容性约定涵盖桌面应用程序：
 
 ## 反馈与更新
 
-本路线图可能会根据社区反馈和项目优先级进行调整。我们将定期更新路线图，以反映进展和方向变化。请将可复现的问题报告为议题；新功能请通过[WEP（Wails 增强提案）](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md) PR 提出。
+此路线图可能会根据社区反馈和项目优先级进行调整。我们将定期更新，以反映进展和方向变化。请将可复现的问题报告为 issue；如需提议新功能，请提交[WEP（Wails Enhancement Proposal，Wails 增强提案）](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md) PR。
