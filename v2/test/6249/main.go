@@ -10,14 +10,15 @@
 //
 // The program opens a window with the default macOS options, focuses the first
 // text field and delivers Tab and Shift+Tab key events to the window. It prints
-// the focus order it observed and exits non-zero when a control is skipped.
+// the focus order it observed and exits 0 only when the order matches. It exits
+// 1 when a control is skipped or the window is closed before the check ends.
 // Pass -opt-out to check the other side of the contract instead: with
 // mac.Preferences.TabFocusesLinks disabled, Wails leaves the order to macOS,
 // which skips the controls.
 //
-// The check needs "Keyboard navigation" (System Settings > Keyboard) to be off.
-// With it on, macOS itself tabs to every control and the order is the same with
-// or without the fix, so the program exits with code 2 without checking.
+// With "Keyboard navigation" (System Settings > Keyboard) on, the program
+// exits with code 2 without checking: macOS itself then tabs to every control,
+// so the order is the same with or without the fix.
 package main
 
 /*
@@ -87,6 +88,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v2"
@@ -116,6 +118,8 @@ type App struct {
 	ctx   context.Context
 	want  []string
 	focus chan string
+	// passed is set once the observed order matches, before the app quits.
+	passed atomic.Bool
 }
 
 func (a *App) startup(ctx context.Context) {
@@ -159,6 +163,7 @@ func (a *App) run() {
 		os.Exit(1)
 	}
 	fmt.Println("PASS (#6249)")
+	a.passed.Store(true)
 	runtime.Quit(a.ctx)
 }
 
@@ -191,6 +196,11 @@ func main() {
 	})
 	if err != nil {
 		fmt.Println(err.Error())
+		os.Exit(1)
+	}
+	// wails.Run also returns nil when the window is closed before the check ends.
+	if !app.passed.Load() {
+		fmt.Println("FAIL (#6249): the window was closed before the check completed")
 		os.Exit(1)
 	}
 }
