@@ -27,3 +27,30 @@ TEXT callDouble(SB), NOSPLIT, $16
 	MOVD	R0, doubleCall_hr(R19)
 	MOVD	16(RSP), R19
 	RET
+
+// callMixed is callDouble for any mix of up to eight integer words (R0-R7)
+// and four doubles (F0-F3), loaded from *mixedCall in R0.
+GLOBL ·callMixedABI0(SB), NOPTR|RODATA, $8
+DATA ·callMixedABI0(SB)/8, $callMixed(SB)
+TEXT callMixed(SB), NOSPLIT, $16
+	MOVD	R19, 16(RSP)
+	MOVD	R0, R19
+
+	MOVD	mixedCall_fn(R19), R12
+	FMOVD	(mixedCall_f+0)(R19), F0
+	FMOVD	(mixedCall_f+8)(R19), F1
+	FMOVD	(mixedCall_f+16)(R19), F2
+	FMOVD	(mixedCall_f+24)(R19), F3
+	MOVD	(mixedCall_a+0)(R19), R0
+	MOVD	(mixedCall_a+8)(R19), R1
+	MOVD	(mixedCall_a+16)(R19), R2
+	MOVD	(mixedCall_a+24)(R19), R3
+	MOVD	(mixedCall_a+32)(R19), R4
+	MOVD	(mixedCall_a+40)(R19), R5
+	MOVD	(mixedCall_a+48)(R19), R6
+	MOVD	(mixedCall_a+56)(R19), R7
+	BL	(R12)
+
+	MOVD	R0, mixedCall_hr(R19)
+	MOVD	16(RSP), R19
+	RET

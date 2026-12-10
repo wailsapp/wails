@@ -2,6 +2,7 @@ package application
 
 import (
 	"testing"
+	"time"
 )
 
 func TestNewMenu(t *testing.T) {
@@ -468,4 +469,95 @@ func TestMenu_SetContextData(t *testing.T) {
 
 	// Clean up
 	menu.Destroy()
+}
+
+type spyMenuImpl struct {
+	calls  int
+	onMain []bool
+}
+
+func (s *spyMenuImpl) update() {
+	s.calls++
+	if globalApplication != nil && globalApplication.impl != nil {
+		s.onMain = append(s.onMain, globalApplication.impl.isOnMainThread())
+	}
+}
+
+func TestMenu_UpdateDispatchesToMainThread(t *testing.T) {
+	probe := &threadProbeApp{}
+	prev := globalApplication
+	globalApplication = &App{
+		impl:    probe,
+		running: true,
+	}
+	t.Cleanup(func() { globalApplication = prev })
+
+	spy := &spyMenuImpl{}
+	menu := NewMenu()
+	menu.impl = spy
+	t.Cleanup(menu.Destroy)
+
+	// Calling Menu.Update off the main thread must dispatch to the main thread
+	// rather than running impl.update() on the calling goroutine (#6649).
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		menu.Update()
+	}()
+
+	deadline := time.Now().Add(time.Second)
+	for probe.pendingCount() == 0 {
+		select {
+		case <-done:
+			t.Fatalf("Menu.Update completed without dispatching to main thread (onMain=%v)", spy.onMain)
+		default:
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("timed out waiting for Menu.Update to dispatch to main thread")
+		}
+		time.Sleep(time.Millisecond)
+	}
+
+	if spy.calls != 0 {
+		t.Fatalf("impl.update ran %d times before main thread processed dispatch", spy.calls)
+	}
+
+	probe.runPending()
+	select {
+	case <-done:
+	case <-time.After(time.Second):
+		t.Fatal("Menu.Update did not return after main thread drained dispatch")
+	}
+
+	if len(spy.onMain) != 1 || !spy.onMain[0] {
+		t.Fatalf("impl.update main-thread flags = %v, want [true]", spy.onMain)
+	}
+
+	// Calling Menu.Update on the main thread runs inline without queuing.
+	probe.onMain.Store(true)
+	menu.Update()
+	if probe.pendingCount() != 0 {
+		t.Fatalf("expected inline execution on main thread, got %d pending tasks", probe.pendingCount())
+	}
+	if len(spy.onMain) != 2 || !spy.onMain[1] {
+		t.Fatalf("impl.update main-thread flags = %v, want [true true]", spy.onMain)
+	}
+}
+
+func TestMenu_UpdateWithoutPlatformAppRunsInline(t *testing.T) {
+	prev := globalApplication
+	globalApplication = &App{
+		running: true,
+	}
+	t.Cleanup(func() { globalApplication = prev })
+
+	spy := &spyMenuImpl{}
+	menu := NewMenu()
+	menu.impl = spy
+	t.Cleanup(menu.Destroy)
+
+	menu.Update()
+	if spy.calls != 1 {
+		t.Fatalf("impl.update calls = %d, want 1", spy.calls)
+	}
 }

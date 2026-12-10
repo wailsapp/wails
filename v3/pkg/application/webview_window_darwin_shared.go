@@ -35,6 +35,17 @@ func (w *macosWebviewWindow) handleKeyEvent(acceleratorString string) {
 	w.parent.processKeyBinding(accelerator.String())
 }
 
+// backdropMaterial is the material to give a translucent backdrop's effect view
+// for m, set in the option named field. A value that is not a material is
+// reported and leaves AppKit's default.
+func (w *macosWebviewWindow) backdropMaterial(m NSVisualEffectMaterial, field string) int {
+	material, known := effectViewMaterial(m)
+	if !known {
+		globalApplication.warning("window %d: %s %d is not a macOS backdrop material; using the default", w.parent.id, field, int(m))
+	}
+	return material
+}
+
 func (w *macosWebviewWindow) hideMenuBar() {}
 
 func (w *macosWebviewWindow) isNormal() bool {

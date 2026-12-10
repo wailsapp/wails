@@ -132,10 +132,10 @@ func (g *fakeGitHub) writes() string {
 func (g *fakeGitHub) run(env ...string) (string, int) {
 	g.t.Helper()
 	vars := map[string]string{
-		"GH_TOKEN":         testToken,
-		"GITHUB_API_URL":   g.srv.URL,
-		"LAST_WEEKLY_DATE": "2026-11-01T00:00:00Z",
-		"REPORT_FILE":      filepath.Join(g.dir, "report.md"),
+		"GH_TOKEN":              testToken,
+		"GITHUB_API_URL":        g.srv.URL,
+		"LAST_FORTNIGHTLY_DATE": "2026-11-01T00:00:00Z",
+		"REPORT_FILE":           filepath.Join(g.dir, "report.md"),
 	}
 	for _, kv := range env {
 		k, v, _ := strings.Cut(kv, "=")
@@ -217,7 +217,7 @@ func TestGate_HighPriorityLabelIgnored(t *testing.T) {
 	}
 }
 
-func TestGate_RegressionOlderThanLastWeeklyIgnored(t *testing.T) {
+func TestGate_RegressionOlderThanLastFortnightlyIgnored(t *testing.T) {
 	g := newGate(t)
 	old := `[{"number":5,"title":"old regression","html_url":"u","created_at":"2026-10-01T00:00:00Z"}]`
 	ev := `[{"event":"labeled","label":{"name":"regression"},"actor":{"login":"lea"},"created_at":"2026-10-01T01:00:00Z"}]`
@@ -397,7 +397,7 @@ func TestGate_Pagination(t *testing.T) {
 	// The marker comment is on the second page of comments.
 	g.setPages("repos/wailsapp/wails/issues/12/comments",
 		`[{"id":50,"body":"unrelated"}]`,
-		`[{"id":99,"body":"<!-- weekly-release-status -->\nold"},{"id":100,"body":"later"}]`)
+		`[{"id":99,"body":"<!-- fortnightly-release-status -->\nold"},{"id":100,"body":"later"}]`)
 	out, code := g.run("STATUS_ISSUE=12")
 	if code != 1 || !strings.Contains(out, "[P0] #7 Crash on start") || !strings.Contains(out, "@lea") {
 		t.Fatalf("code=%d\n%s", code, out)
@@ -447,7 +447,7 @@ func TestGate_FailureUpdatesExistingStatusComment(t *testing.T) {
 	g := newGate(t)
 	g.issues(issueP0)
 	g.events(7, labeled("lea"))
-	g.set("repos/wailsapp/wails/issues/12/comments", `[{"id":99,"body":"<!-- weekly-release-status -->\nold"}]`)
+	g.set("repos/wailsapp/wails/issues/12/comments", `[{"id":99,"body":"<!-- fortnightly-release-status -->\nold"}]`)
 	_, code := g.run("STATUS_ISSUE=12")
 	if code != 1 || !strings.Contains(g.writes(), "PATCH repos/wailsapp/wails/issues/comments/99") {
 		t.Fatalf("code=%d calls=%q", code, g.writes())
@@ -464,8 +464,8 @@ func TestGate_ReportOutputs(t *testing.T) {
 		t.Fatal(err)
 	}
 	out, code := g.run("STATUS_ISSUE=12", "GITHUB_STEP_SUMMARY="+summary)
-	want := "<!-- weekly-release-status -->\n" +
-		"## Weekly release gate\n" +
+	want := "<!-- fortnightly-release-status -->\n" +
+		"## Fortnightly release gate\n" +
 		"\n" +
 		"**Blockers (1):**\n" +
 		"- [P0] #7 Crash on start - https://github.com/wailsapp/wails/issues/7 (label set by @lea)\n"

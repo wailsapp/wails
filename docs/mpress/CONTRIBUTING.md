@@ -11,14 +11,14 @@ Fork `wailsapp/wails`, then create your contribution branch from
 
 ## Quick start
 
-Install the **pinned M-Press v1.0.27 release** from the
-[release archives](https://github.com/leaanthony/mpress/releases/tag/v1.0.27), matching the repository build script.
+Install the **pinned M-Press v1.0.34 release** from the
+[release archives](https://github.com/leaanthony/mpress/releases/tag/v1.0.34), matching the repository build script.
 The walkthrough explains archive checksums, extraction and PATH setup. No Go or
 Node.js is needed when using the executable. Alternatively, with Go 1.26.10 or
 later (or automatic toolchain selection):
 
 ```sh
-go install github.com/leaanthony/mpress/cmd/mpress@v1.0.27
+go install github.com/leaanthony/mpress/cmd/mpress@v1.0.34
 mpress version
 ```
 
@@ -92,7 +92,7 @@ source files and examples without thousands of changelog/profile requests.
 Remove the URL-prefix and host filters to audit all external HTML `href`/`src`
 destinations.
 
-The build and audit use `docs/mpress/mpress-version.txt` (v1.0.27), with
+The build and audit use `docs/mpress/mpress-version.txt` (v1.0.34), with
 archive checksum and executable version verification. Update that pin and
 the setup instructions together when upgrading the toolchain.
 For local candidate validation, without downloading a release:

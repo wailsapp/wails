@@ -27,14 +27,14 @@ A migração é **unidirecional**. O Wake não executa Taskfiles, não expande m
 
 Você precisa do Go, do Node.js com npm para o frontend inicial e das [dependências da plataforma](/getting-started/installation/#platform-specific-dependencies) para seu computador. Comece em um diretório no qual deseja criar a nova pasta do projeto. Você também precisa de um navegador para usar o assistente.
 
-Use revisões da CLI e do framework que incluam esta prévia. Instalar a CLI `v3.0.0` estável não adiciona as telas de criação de projetos do Wake descritas aqui. Os comandos a seguir fixam a prévia da [PR nº 6531](https://github.com/wailsapp/wails/pull/6531):
+Use revisões da CLI e do framework que incluam esta prévia. Instalar a CLI `v3.0.0` estável não adiciona as telas de criação de projetos do Wake descritas aqui. Instale a CLI de desenvolvimento a partir de `master`:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
-Verifique se o diretório do executável do Go está em `PATH`; o [guia de instalação](/getting-started/installation/) explica como fazer isso. Mais adiante no tutorial, você fixará a dependência Go do aplicativo na mesma revisão. Ao testar uma prévia mais recente, atualize os dois argumentos de revisão juntos.
+Verifique se o diretório do executável do Go está em `PATH`; o [guia de instalação](/getting-started/installation/) explica como fazer isso. Mais adiante no tutorial, você também apontará a dependência Go do aplicativo para `master`. Os dois comandos acompanham o branch `master`, que muda constantemente. Para builds reproduzíveis, use o mesmo commit testado para a CLI e o framework.
 
 ### Habilite o Wake no terminal
 
@@ -154,7 +154,7 @@ voltar ao terminal. Aguarde a conclusão da criação do projeto e execute:
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 Agora você deve ter `main.go`, um módulo Go, um diretório `frontend` e um

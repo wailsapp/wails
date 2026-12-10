@@ -11,7 +11,7 @@ import (
 {{- end}}
 
 type {{.Name}}Vtbl struct {
-	IUnknownVtbl
+	{{.ParentVtbl}}
 	{{- range .Methods}}
 	{{.ProcessedName}} ComProc
 	{{- end}}
@@ -24,22 +24,30 @@ type {{.Name}} struct {
 	{{- end}}
 }
 
-func (i *{{.Name}}) AddRef() uintptr {
-	refCounter, _, _ := i.Vtbl.AddRef.Call(uintptr(unsafe.Pointer(i)))
-	return refCounter
+// AddRef increments the COM reference count and returns the new count.
+func (i *{{.Name}}) AddRef() uint32 {
+	refCount, _, _ := i.Vtbl.AddRef.Call(uintptr(unsafe.Pointer(i)))
+	return uint32(refCount)
 }
 
-{{if .BaseClass }}
-func (i *ICoreWebView2) Get{{.Name}}() *{{.Name}} {
-	var result *{{.Name}}
+// Release decrements the COM reference count and returns the new count.
+func (i *{{.Name}}) Release() uint32 {
+	refCount, _, _ := i.Vtbl.Release.Call(uintptr(unsafe.Pointer(i)))
+	return uint32(refCount)
+}
 
-	iid{{.Name}} := NewGUID({{.Header.AsString}})
+{{- if .Root }}
+
+// Get{{.Name}} queries the object for {{.Name}}. It returns nil when the
+// installed WebView2 Runtime does not implement it. The caller owns the
+// returned reference and must Release it.
+func (i *{{.Root}}) Get{{.Name}}() *{{.Name}} {
+	var result *{{.Name}}
+	iid := NewGUID({{.Header.AsString}})
 	_, _, _ = i.Vtbl.QueryInterface.Call(
 		uintptr(unsafe.Pointer(i)),
-		uintptr(unsafe.Pointer(iid{{.Name}})),
+		uintptr(unsafe.Pointer(iid)),
 		uintptr(unsafe.Pointer(&result)))
-
 	return result
 }
-
-{{end}}
+{{- end}}
