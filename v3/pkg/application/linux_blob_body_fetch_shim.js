@@ -58,8 +58,8 @@
             }
             bytes = await body.arrayBuffer();
         } else if (body instanceof FormData) {
-            var encoded = new Response(await copyFormDataFiles(body));
             headers = new Headers(hasInitHeaders ? init.headers : request ? request.headers : undefined);
+            var encoded = new Response(await copyFormDataFiles(body));
             var contentType = encoded.headers.get("Content-Type");
             if (contentType && !headers.has("Content-Type")) {
                 headers.set("Content-Type", contentType);

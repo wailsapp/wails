@@ -147,6 +147,16 @@ const changed = new TextDecoder().decode(calls[8][1].body);
 assert.match(changed, /name="note"\r\n\r\nold\r\n/);
 assert.doesNotMatch(changed, /name="note"\r\n\r\nnew/);
 
+// The headers are also the ones given when fetch was called.
+const uploadHeaders = new Headers({"X-Upload": "first"});
+const withHeaders = new FormData();
+withHeaders.append("file", new File(["x"], "x.txt", {type: "text/plain"}));
+const sending = wrappedFetch("wails://wails/headers", {method: "POST", body: withHeaders, headers: uploadHeaders});
+uploadHeaders.set("X-Upload", "second");
+await sending;
+assert.strictEqual(calls[9][1].headers.get("X-Upload"), "first");
+assert.match(calls[9][1].headers.get("Content-Type"), /^multipart\/form-data; boundary=/);
+
 install();
 assert.strictEqual(globalThis.fetch, wrappedFetch);
 assert.notStrictEqual(globalThis.fetch, originalFetch);
