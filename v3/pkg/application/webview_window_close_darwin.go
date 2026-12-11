@@ -7,19 +7,6 @@ package application
 */
 import "C"
 
-//export windowIsHidden
-func windowIsHidden(windowId C.uint) C.bool {
-	window, _ := globalApplication.Window.GetByID(uint(windowId))
-	if window == nil {
-		return C.bool(false)
-	}
-	webviewWindow, ok := window.(*WebviewWindow)
-	if !ok {
-		return C.bool(false)
-	}
-	return C.bool(webviewWindow.options.Hidden)
-}
-
 // windowShouldUnconditionallyClose is the //export entry point for the
 // WindowShouldClose check.
 //
