@@ -851,12 +851,11 @@ void windowSetPositionOnScreen(void* nsWindow, int x, int y, const char* screenI
 	if (targetScreen == nil) {
 		targetScreen = [NSScreen mainScreen];
 	}
-	CGFloat scale = [targetScreen backingScaleFactor];
 	NSRect visibleFrame = [targetScreen visibleFrame];
 	NSRect windowFrame = [window frame];
 	// x,y are in DIP top-origin coords relative to the screen's work area
-	CGFloat newX = visibleFrame.origin.x + (x / scale);
-	CGFloat newY = visibleFrame.origin.y + visibleFrame.size.height - windowFrame.size.height - (y / scale);
+	CGFloat newX = visibleFrame.origin.x + x;
+	CGFloat newY = visibleFrame.origin.y + visibleFrame.size.height - windowFrame.size.height - y;
 	[window setFrameOrigin:NSMakePoint(newX, newY)];
 }
 

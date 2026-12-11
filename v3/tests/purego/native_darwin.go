@@ -9,9 +9,37 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
+func checkScreenRelativePosition(app *application.App, window *application.WebviewWindow) error {
+	screen, err := window.GetScreen()
+	if err != nil {
+		return err
+	}
+	if screen == nil {
+		return fmt.Errorf("window has no screen")
+	}
+	// Nonzero DIP offsets catch accidental backing-scale conversion on Retina.
+	positioned := app.Window.NewWithOptions(application.WebviewWindowOptions{
+		Title: "Screen-relative position", HTML: "<p>Window geometry</p>", Width: 200, Height: 100, Hidden: true,
+		Screen: screen, InitialPosition: application.WindowXY, X: 64, Y: 32,
+	})
+	defer positioned.Close()
+	positioned.Show()
+	if !eventually(positioned.IsVisible) {
+		return fmt.Errorf("position probe window did not appear")
+	}
+	x, y := positioned.Position()
+	if x != screen.WorkArea.X+64 || y != screen.WorkArea.Y+32 {
+		return fmt.Errorf("screen-relative offset = (%d, %d), want (64, 32)", x-screen.WorkArea.X, y-screen.WorkArea.Y)
+	}
+	return nil
+}
+
 // checkPlatform reads back native state the Go API does not expose. It uses
 // purego/objc, so it works with either backend.
 func checkPlatform(app *application.App, window *application.WebviewWindow) error {
+	if err := checkScreenRelativePosition(app, window); err != nil {
+		return err
+	}
 	hasShadow := func(w *application.WebviewWindow) func() bool {
 		return func() bool {
 			var shadow bool
