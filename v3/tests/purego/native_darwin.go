@@ -36,5 +36,27 @@ func checkPlatform(app *application.App, window *application.WebviewWindow) erro
 	if eventually(hasShadow(plain)) {
 		return fmt.Errorf("DisableShadow window has a shadow after Show")
 	}
+	// A borderless window's initial frame must exactly cover the requested DIP rectangle.
+	screen, err := window.GetScreen()
+	if err != nil {
+		return err
+	}
+	if screen == nil {
+		return fmt.Errorf("window has no screen")
+	}
+	want := screen.Bounds
+	cover := app.Window.NewWithOptions(application.WebviewWindowOptions{
+		Title: "Screen coverage", HTML: "<p>Window geometry</p>", Frameless: true, Hidden: true, InitialPosition: application.WindowXY,
+		X: want.X, Y: want.Y, Width: want.Width, Height: want.Height,
+		Mac: application.MacWindow{CornerType: application.MacWindowCornerTypeSquare, WindowLevel: application.MacWindowLevelStatus},
+	})
+	defer cover.Close()
+	cover.Show()
+	if !eventually(cover.IsVisible) {
+		return fmt.Errorf("screen coverage window did not appear")
+	}
+	if got := cover.Bounds(); got != want {
+		return fmt.Errorf("initial borderless bounds = %+v, want %+v", got, want)
+	}
 	return nil
 }
