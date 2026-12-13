@@ -22,7 +22,7 @@ import (
 
 const (
 	itemPath = "/StatusNotifierItem"
-	menuPath = "/StatusNotifierMenu"
+	menuPath = "/StatusNotifierItem/menu"
 )
 
 type linuxSystemTray struct {
