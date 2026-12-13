@@ -245,6 +245,12 @@ func (s *linuxSystemTray) setMenu(menu *Menu) {
 		s.processMenu(menu, 0)
 	}
 	s.menu = menu
+	if s.props != nil {
+		if err := s.props.Set("org.kde.StatusNotifierItem", "ItemIsMenu",
+			dbus.MakeVariant(s.itemIsMenu())); err != nil {
+			globalApplication.error("systray error: failed to set ItemIsMenu prop: %w", err)
+		}
+	}
 	s.refreshLocked()
 }
 
@@ -659,7 +665,7 @@ func (s *linuxSystemTray) createPropSpec() map[string]map[string]*prop.Prop {
 			Callback: nil,
 		},
 		"ItemIsMenu": {
-			Value:    false,
+			Value:    s.itemIsMenu(),
 			Writable: false,
 			Emit:     prop.EmitTrue,
 			Callback: nil,
@@ -697,6 +703,13 @@ func (s *linuxSystemTray) createPropSpec() map[string]map[string]*prop.Prop {
 	return map[string]map[string]*prop.Prop{
 		"org.kde.StatusNotifierItem": props,
 	}
+}
+
+// itemIsMenu tells the host to open the menu on a primary click. This is
+// true only when there is a menu and no click handler, so Activate has
+// nothing to do.
+func (s *linuxSystemTray) itemIsMenu() bool {
+	return s.menu != nil && s.parent != nil && s.parent.clickHandler == nil
 }
 
 func (s *linuxSystemTray) register() bool {
