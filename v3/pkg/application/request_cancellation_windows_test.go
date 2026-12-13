@@ -209,3 +209,32 @@ func TestWindowsCancellationKeepaliveContextLossReleasesAfterHandler(t *testing.
 		t.Fatal("context loss leaked keepalive registration")
 	}
 }
+
+func TestWindowsCancellationNetworkKeepsNoResponseBodies(t *testing.T) {
+	c, f := cancellationFixture(t)
+	c.enableSession("", func(err error) {
+		if err != nil {
+			t.Fatal(err)
+		}
+	})
+	emitCancellation(t, c, "", "Target.attachedToTarget", map[string]string{"sessionId": "worker"})
+	sessions := map[string]bool{}
+	for _, call := range f.calls {
+		if call.method != "Network.enable" {
+			continue
+		}
+		var params map[string]int
+		if err := json.Unmarshal([]byte(call.params), &params); err != nil {
+			t.Fatal(err)
+		}
+		size, ok := params["maxTotalBufferSize"]
+		resource, ok2 := params["maxResourceBufferSize"]
+		if !ok || !ok2 || size != 0 || resource != 0 {
+			t.Fatalf("Network.enable for session %q keeps response bodies: %s", call.session, call.params)
+		}
+		sessions[call.session] = true
+	}
+	if !sessions[""] || !sessions["worker"] {
+		t.Fatalf("Network.enable missing for the page or the worker: %v", sessions)
+	}
+}
