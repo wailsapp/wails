@@ -302,8 +302,7 @@ func (w *WebviewWindow) markAsDestroyed() {
 	// lock order between it and eventQueueMu is always one-way.
 	w.closeEventQueue()
 
-	// Anything parked for this window will never be fetched now. TTL would
-	// eventually reclaim it, but the window is gone, so release immediately.
+	// Anything parked for this window will never be fetched now, so release it.
 	if globalApplication != nil && globalApplication.eventPayloads != nil {
 		globalApplication.eventPayloads.dropWindow(w.id)
 	}
@@ -1504,8 +1503,7 @@ func (w *WebviewWindow) DispatchWailsEvent(event *CustomEvent) {
 				}
 				// The window closed between put and enqueue, so nothing will
 				// ever fetch this. dropWindow has already run by then and
-				// cannot see it, so reclaim it here rather than leaving it for
-				// the TTL sweep.
+				// cannot see it, so reclaim it here.
 				store.take(id, w.id)
 				return
 			}
