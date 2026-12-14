@@ -61,6 +61,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int FILE_PICKER_REQUEST = 7001;
 
     private WebView webView;
+    private Uri devServer;
     private WailsBridge bridge;
     // Battery: system-event receivers are registered only while the activity is
     // in the foreground (onStart) and torn down in onStop, so background battery/
@@ -101,6 +102,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        String devURL = WailsBridge.devServerURL(this);
+        if (devURL != null) devServer = Uri.parse(devURL);
 
         // Initialize the native Go library
         bridge = new WailsBridge(this);
@@ -146,7 +150,9 @@ public class MainActivity extends AppCompatActivity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 // Handle wails.localhost requests
                 if (request.getUrl().getHost() != null &&
-                        request.getUrl().getHost().equals(WAILS_HOST)) {
+                        (request.getUrl().getHost().equals(WAILS_HOST) ||
+                         (devServer != null && request.getUrl().getScheme().equals(devServer.getScheme()) &&
+                          request.getUrl().getAuthority().equals(devServer.getAuthority())))) {
 
                     // For wails API calls (runtime, capabilities, etc.) pass the
                     // full URL including the query string, because
@@ -168,11 +174,25 @@ public class MainActivity extends AppCompatActivity {
                             headers.put("Cache-Control", "no-cache");
                             headers.put("Content-Type", "application/json");
 
+                            // Detect error envelopes: if the body starts with
+                            // {"ok":false, return HTTP 500 so the fallback
+                            // transport's fetch() rejects the promise.
+                            int status = 200;
+                            String reason = "OK";
+                            if (data.length > 12) {
+                                String prefix = new String(data, 0, Math.min(data.length, 20),
+                                        java.nio.charset.StandardCharsets.UTF_8);
+                                if (prefix.contains("\"ok\":false")) {
+                                    status = 500;
+                                    reason = "Internal Error";
+                                }
+                            }
+
                             return new WebResourceResponse(
                                 "application/json",
                                 "UTF-8",
-                                200,
-                                "OK",
+                                status,
+                                reason,
                                 headers,
                                 inputStream
                             );
@@ -192,6 +212,11 @@ public class MainActivity extends AppCompatActivity {
                     // support so <video> can seek/stream a clip of any length.
                     if (path != null && path.startsWith("/__capture__/")) {
                         return serveCaptureFile(path.substring("/__capture__/".length()), request);
+                    }
+
+                    // Vite serves its own HTTP headers and WebSocket endpoint.
+                    if (devServer != null && !request.getUrl().getHost().equals(WAILS_HOST)) {
+                        return super.shouldInterceptRequest(view, request);
                     }
 
                     // For regular assets, use the asset loader
@@ -311,7 +336,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadApplication() {
-        String url = WAILS_SCHEME + "://" + WAILS_HOST + "/";
+        String url = devServer != null ? devServer.toString() + "/" : WAILS_SCHEME + "://" + WAILS_HOST + "/";
         if (DEBUG) Log.d(TAG, "Loading URL: " + url);
         webView.loadUrl(url);
     }
@@ -606,12 +631,19 @@ public class MainActivity extends AppCompatActivity {
                     // reads getData(), so it would drop all but one (and return
                     // null when getData() is empty) — read every item explicitly.
                     int count = data.getClipData().getItemCount();
-                    results = new Uri[count];
+                    java.util.List<Uri> validated = new java.util.ArrayList<>(count);
                     for (int i = 0; i < count; i++) {
-                        results[i] = data.getClipData().getItemAt(i).getUri();
+                        Uri uri = data.getClipData().getItemAt(i).getUri();
+                        if (isFileChooserUriSafe(uri)) validated.add(uri);
+                    }
+                    if (!validated.isEmpty()) {
+                        results = validated.toArray(new Uri[0]);
                     }
                 } else if (data.getData() != null) {
-                    results = new Uri[]{ data.getData() };
+                    Uri uri = data.getData();
+                    if (isFileChooserUriSafe(uri)) {
+                        results = new Uri[]{ uri };
+                    }
                 }
             }
             if (results == null) {
@@ -652,6 +684,23 @@ public class MainActivity extends AppCompatActivity {
             }
             bridge.filePickerDone(callbackID);
         }).start();
+    }
+
+    /**
+     * Validate that a file-chooser URI is safe to pass to the WebView.
+     * Rejects file:// URIs pointing at the app's own private data (a malicious
+     * third-party picker could return such URIs to exfiltrate sensitive files).
+     * Only content:// URIs (the standard document-picker output) are accepted.
+     */
+    private boolean isFileChooserUriSafe(Uri uri) {
+        if (uri == null) return false;
+        String scheme = uri.getScheme();
+        // content:// URIs are the standard, safe output of document pickers.
+        if ("content".equals(scheme)) return true;
+        // Reject file:// URIs — they can point at app-private data.
+        // Also reject anything else (null scheme, unknown schemes).
+        if (DEBUG) Log.w(TAG, "Rejected unsafe file-chooser URI: " + uri);
+        return false;
     }
 
     /**
