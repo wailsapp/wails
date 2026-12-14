@@ -79,15 +79,6 @@ export GTK_EXE_PREFIX="$usr"
 export GI_TYPELIB_PATH="$usr/lib/girepository-1.0"
 export GIO_MODULE_DIR="$usr/lib/gio/modules"
 export GDK_BACKEND="${GDK_BACKEND:-x11}"
-for gtk in "$usr"/lib/gtk-*.0; do
- if [ -d "$gtk" ]; then export GTK_PATH="$gtk"; break; fi
-done
-for cache in "$usr"/lib/gdk-pixbuf-2.0/*/loaders.cache; do
- if [ -f "$cache" ]; then export GDK_PIXBUF_MODULE_FILE="$cache"; break; fi
-done
-for cache in "$usr"/lib/gtk-3.0/*/immodules.cache; do
- if [ -f "$cache" ]; then export GTK_IM_MODULE_FILE="$cache"; break; fi
-done
 `
 	return []byte(strings.Replace(string(Launcher(binary)), "cd \"$usr/lib\"\n", environment+"cd \"$usr/lib\"\n", 1))
 }
