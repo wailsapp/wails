@@ -2388,6 +2388,7 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 		config["section"] = s.Config.Section
 	}
 	setLinuxPackageDependencies(config, s)
+	generateIcons := false
 	if contents, ok := config["contents"].([]any); ok {
 		for _, raw := range contents {
 			entry, ok := raw.(map[string]any)
@@ -2401,6 +2402,17 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 				setLinuxExecutableMode(entry)
 			case strings.HasSuffix(source, "appicon.png"):
 				entry["src"] = filepath.Join(assets, "appicon.png")
+			case strings.Contains(filepath.ToSlash(source), "linux/icons/"):
+				// The hicolor set comes from the Taskfile's generate:icons step,
+				// which this pipeline does not run. Use the project's set when it
+				// has one; otherwise it is generated from appicon.png below.
+				name := filepath.Base(source)
+				if _, statErr := os.Stat(filepath.Join(assets, "linux", "icons", name)); statErr == nil {
+					entry["src"] = filepath.Join(assets, "linux", "icons", name)
+				} else {
+					entry["src"] = filepath.Join(workspace, "icons", name)
+					generateIcons = true
+				}
 			case strings.HasSuffix(source, ".desktop"):
 				entry["src"] = desktop
 			}
@@ -2420,6 +2432,16 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 		"preremove": s.Config.PreRemove, "postremove": s.Config.PostRemove,
 	}
 	err = prepareGeneratedWorkspace(workspace, ".linux-package-stage-*", func(staged string) error {
+		if generateIcons {
+			iconData, readErr := os.ReadFile(filepath.Join(assets, "appicon.png"))
+			if readErr != nil {
+				return fmt.Errorf("generate Linux hicolor icons: %w", readErr)
+			}
+			sizes, _ := parseLinuxIconSizes(defaultLinuxIconSizes)
+			if iconErr := generateLinuxIcons(iconData, sizes, filepath.Join(staged, "icons")); iconErr != nil {
+				return iconErr
+			}
+		}
 		stagedDesktop := filepath.Join(staged, filepath.Base(desktop))
 		generatedDesktop := filepath.Join(assets, "linux", s.Project.BinaryName+".desktop")
 		if _, statErr := os.Stat(generatedDesktop); statErr == nil {
