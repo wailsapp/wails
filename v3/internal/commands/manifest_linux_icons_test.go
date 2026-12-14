@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -99,6 +100,9 @@ func TestLinuxPackageKeepsTheProjectsIcons(t *testing.T) {
 // An icon the packager cannot inspect is an error, not a reason to replace
 // the project's icons.
 func TestLinuxPackageReportsAnUnreadableIcon(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("a Windows directory mode does not stop reading it")
+	}
 	if os.Getuid() == 0 {
 		t.Skip("root can read any directory")
 	}
@@ -114,5 +118,25 @@ func TestLinuxPackageReportsAnUnreadableIcon(t *testing.T) {
 	_, err := handler.packageLinux(spec)
 	if err == nil || !strings.Contains(err.Error(), "16x16.png") {
 		t.Fatalf("err = %v, want an error that names the icon", err)
+	}
+}
+
+// A missing icon does not hide an error on a later one.
+func TestLinuxPackageChecksEveryIcon(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("symbolic links need extra rights on Windows")
+	}
+	handler, spec := linuxPackageFixture(t)
+	dir := filepath.Join(handler.root, "build", "linux", "icons")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	// 16x16.png is missing; 32x32.png is a link to itself.
+	if err := os.Symlink("32x32.png", filepath.Join(dir, "32x32.png")); err != nil {
+		t.Fatal(err)
+	}
+	_, err := handler.packageLinux(spec)
+	if err == nil || !strings.Contains(err.Error(), "32x32.png") {
+		t.Fatalf("err = %v, want an error that names 32x32.png", err)
 	}
 }

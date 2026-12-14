@@ -2417,17 +2417,16 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 	for _, entry := range hicolorIcons {
 		source, _ := entry["src"].(string)
 		own := filepath.Join(h.root, filepath.FromSlash(source))
+		// Check every icon, so an error on a later one is not hidden by an
+		// earlier missing one.
 		info, err := os.Stat(own)
-		if errors.Is(err, fs.ErrNotExist) {
+		switch {
+		case errors.Is(err, fs.ErrNotExist):
 			generateIcons = true
-			break
-		}
-		if err != nil {
+		case err != nil:
 			return "", fmt.Errorf("linux icon %s: %w", source, err)
-		}
-		if !info.Mode().IsRegular() {
+		case !info.Mode().IsRegular():
 			generateIcons = true
-			break
 		}
 	}
 	var generatedIcons []string
