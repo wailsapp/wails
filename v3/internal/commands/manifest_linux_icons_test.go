@@ -70,7 +70,9 @@ func TestLinuxPackageGeneratesHicolorIcons(t *testing.T) {
 // A project with its own build/linux/icons ships those, unchanged.
 func TestLinuxPackageKeepsTheProjectsIcons(t *testing.T) {
 	handler, spec := linuxPackageFixture(t)
-	dir := filepath.Join(handler.root, spec.Assets, "linux", "icons")
+	// The project's own icons are in its build directory, not in the
+	// generated assets the packager is given.
+	dir := filepath.Join(handler.root, "build", "linux", "icons")
 	appicon, err := os.ReadFile(filepath.Join(handler.root, spec.Assets, "appicon.png"))
 	if err != nil {
 		t.Fatal(err)
