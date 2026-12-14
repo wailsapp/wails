@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/buildmeta"
 	"github.com/wailsapp/wails/v3/internal/gosod"
 	"gopkg.in/yaml.v3"
 	"howett.net/plist"
@@ -58,6 +59,9 @@ type BuildAssetsOptions struct {
 type TemplateEnrichment struct {
 	Cls string `description:"A helper for using close template tags safely }}" default:"}}"`
 	Opn string `description:"A helper for using open template tags safely {{" default:"{{"`
+	// LinuxHicolorIcons indicates that the project's preserved common Taskfile
+	// generates the complete Linux hicolor icon set used by the nfpm template.
+	LinuxHicolorIcons bool `yaml:"-"`
 	// BackgroundModes feeds the iOS Info.plist template's UIBackgroundModes block.
 	// It's populated by the iOS Xcode generator from ios.backgroundModes in
 	// build/config.yml; the generic build-assets path leaves it empty (like
@@ -113,6 +117,7 @@ func GenerateBuildAssets(options *BuildAssetsOptions) error {
 	var config BuildConfig
 	config.Cls = "}}"
 	config.Opn = "{{"
+	config.LinuxHicolorIcons = true
 
 	if options.ProductComments == "" {
 		options.ProductComments = fmt.Sprintf("(c) %d %s", time.Now().Year(), options.ProductCompany)
@@ -278,6 +283,7 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 
 	config.Cls = "}}"
 	config.Opn = "{{"
+	config.LinuxHicolorIcons = taskfileSupportsLinuxHicolorIcons(options.Dir)
 
 	// If directory doesn't exist, create it
 	if _, err := os.Stat(options.Dir); os.IsNotExist(err) {
@@ -330,6 +336,47 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 	}
 
 	return nil
+}
+
+func taskfileSupportsLinuxHicolorIcons(buildDir string) bool {
+	data, err := os.ReadFile(filepath.Join(buildDir, "Taskfile.yml"))
+	if err != nil {
+		return false
+	}
+	var taskfile struct {
+		Tasks map[string]struct {
+			Cmds      []string `yaml:"cmds"`
+			Generates []string `yaml:"generates"`
+		} `yaml:"tasks"`
+	}
+	if err := yaml.Unmarshal(data, &taskfile); err != nil {
+		return false
+	}
+	task, ok := taskfile.Tasks["generate:icons"]
+	if !ok {
+		return false
+	}
+	content := strings.Join(task.Cmds, "\n")
+	if !strings.Contains(content, "-linuxoutputdir linux/icons") {
+		return false
+	}
+	if strings.Contains(content, "-linuxsizes") && !strings.Contains(content, "-linuxsizes "+defaultLinuxIconSizes) {
+		return false
+	}
+	for _, size := range strings.Split(defaultLinuxIconSizes, ",") {
+		expected := "linux/icons/" + size + "x" + size + ".png"
+		found := false
+		for _, generated := range task.Generates {
+			if generated == expected {
+				found = true
+				break
+			}
+		}
+		if !found {
+			return false
+		}
+	}
+	return true
 }
 
 func normaliseName(name string) string {
@@ -504,4 +551,18 @@ func sanitizePlistValue(v any) (any, bool) {
 	default:
 		return v, true
 	}
+}
+
+// WindowsVersion is the numeric MSIX identity; display metadata retains semver.
+func (config BuildConfig) WindowsVersion() string {
+	return windowsIdentityVersion(config.ProductVersion)
+}
+func (config UpdateConfig) WindowsVersion() string {
+	return windowsIdentityVersion(config.ProductVersion)
+}
+func windowsIdentityVersion(value string) string {
+	if info, err := buildmeta.Parse(value); err == nil {
+		return info.Core + ".0"
+	}
+	return value
 }

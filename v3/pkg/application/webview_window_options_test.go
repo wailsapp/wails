@@ -4,6 +4,29 @@ import (
 	"testing"
 )
 
+func TestEffectViewMaterial(t *testing.T) {
+	for _, c := range []struct {
+		in    NSVisualEffectMaterial
+		want  int
+		known bool
+	}{
+		{NSVisualEffectMaterialAppearanceBased, 0, true}, // AppKit's own default
+		{NSVisualEffectMaterialAuto, 0, true},            // no style to choose from: the default
+		{NSVisualEffectMaterialSidebar, 7, true},
+		{NSVisualEffectMaterialHUDWindow, 13, true},
+		{NSVisualEffectMaterialUnderPageBackground, 22, true},
+		{NSVisualEffectMaterialDark, 2, true}, // deprecated, still a material
+		{NSVisualEffectMaterial(9), 0, false}, // a gap in Apple's numbering
+		{NSVisualEffectMaterial(70), 0, false},
+		{NSVisualEffectMaterial(-5), 0, false},
+	} {
+		got, known := effectViewMaterial(c.in)
+		if got != c.want || known != c.known {
+			t.Errorf("effectViewMaterial(%d) = %d, %t; want %d, %t", c.in, got, known, c.want, c.known)
+		}
+	}
+}
+
 func TestNewRGBA(t *testing.T) {
 	rgba := NewRGBA(100, 150, 200, 255)
 
@@ -106,6 +129,100 @@ func TestMacBackdrop_Constants(t *testing.T) {
 	}
 	if MacBackdropLiquidGlass != 3 {
 		t.Error("MacBackdropLiquidGlass should be 3")
+	}
+}
+
+func TestMacWindowClassZeroValueCreatesWindow(t *testing.T) {
+	var options WebviewWindowOptions
+	if options.Mac.WindowClass != MacWindowClassWindow {
+		t.Fatalf("zero-value Mac.WindowClass = %d, want MacWindowClassWindow", options.Mac.WindowClass)
+	}
+	if options.Mac.PanelPreferences != (MacPanelPreferences{}) {
+		t.Fatalf("zero-value Mac.PanelPreferences = %#v, want empty preferences", options.Mac.PanelPreferences)
+	}
+}
+
+func TestEffectiveMacWindowLevel(t *testing.T) {
+	tests := []struct {
+		name    string
+		options WebviewWindowOptions
+		want    MacWindowLevel
+	}{
+		{
+			name: "zero value is normal",
+			want: MacWindowLevelNormal,
+		},
+		{
+			name: "always on top defaults to floating",
+			options: WebviewWindowOptions{
+				AlwaysOnTop: true,
+			},
+			want: MacWindowLevelFloating,
+		},
+		{
+			name: "floating panel defaults to floating",
+			options: WebviewWindowOptions{
+				Mac: MacWindow{
+					WindowClass: MacWindowClassPanel,
+					PanelPreferences: MacPanelPreferences{
+						FloatingPanel: true,
+					},
+				},
+			},
+			want: MacWindowLevelFloating,
+		},
+		{
+			name: "panel preferences are ignored for normal windows",
+			options: WebviewWindowOptions{
+				Mac: MacWindow{
+					PanelPreferences: MacPanelPreferences{
+						FloatingPanel: true,
+					},
+				},
+			},
+			want: MacWindowLevelNormal,
+		},
+		{
+			name: "explicit level overrides always on top",
+			options: WebviewWindowOptions{
+				AlwaysOnTop: true,
+				Mac: MacWindow{
+					WindowLevel: MacWindowLevelPopUpMenu,
+				},
+			},
+			want: MacWindowLevelPopUpMenu,
+		},
+		{
+			name: "explicit normal level overrides always on top",
+			options: WebviewWindowOptions{
+				AlwaysOnTop: true,
+				Mac: MacWindow{
+					WindowLevel: MacWindowLevelNormal,
+				},
+			},
+			want: MacWindowLevelNormal,
+		},
+		{
+			name: "explicit level overrides floating panel",
+			options: WebviewWindowOptions{
+				Mac: MacWindow{
+					WindowClass: MacWindowClassPanel,
+					WindowLevel: MacWindowLevelStatus,
+					PanelPreferences: MacPanelPreferences{
+						FloatingPanel: true,
+					},
+				},
+			},
+			want: MacWindowLevelStatus,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			if got := effectiveMacWindowLevel(test.options); got != test.want {
+				t.Fatalf("effectiveMacWindowLevel() = %q, want %q", got, test.want)
+			}
+		})
 	}
 }
 
