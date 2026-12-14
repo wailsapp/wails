@@ -649,7 +649,7 @@ func TestPlannerPrivateHelpersCoverDefensiveAndFormatSpecificPaths(t *testing.T)
 		{"windows", "msix", manifest.PackageFormat{Manifest: "Package.appxmanifest"}, []InputSpec{{Label: "package-resources", Files: []string{"Package.appxmanifest"}}}},
 		{"darwin", "dmg", manifest.PackageFormat{Background: "background.png", VolumeIcon: "volume.icns", FileIcon: "file.icns", Files: map[string]string{"z": "z.txt", "a": "a.txt"}}, []InputSpec{{Label: "package-resources", Files: []string{"background.png", "volume.icns", "file.icns", "a.txt", "z.txt"}}}},
 		{"linux", "appimage", manifest.PackageFormat{Icon: "icon.png", DesktopEntry: "app.desktop"}, []InputSpec{{Label: "package-resources", Files: []string{"icon.png", "app.desktop"}}}},
-		{"linux", "deb", manifest.PackageFormat{PreInstall: "pre", PostInstall: "post", PreRemove: "prerm", PostRemove: "postrm"}, []InputSpec{{Label: "package-resources", Files: []string{"pre", "post", "prerm", "postrm"}}}},
+		{"linux", "deb", manifest.PackageFormat{PreInstall: "pre", PostInstall: "post", PreRemove: "prerm", PostRemove: "postrm"}, []InputSpec{{Label: "package-resources", Files: []string{"pre", "post", "prerm", "postrm", "build/linux/icons/16x16.png", "build/linux/icons/32x32.png", "build/linux/icons/48x48.png", "build/linux/icons/64x64.png", "build/linux/icons/128x128.png", "build/linux/icons/256x256.png", "build/linux/icons/512x512.png"}}}},
 		{"linux", "rpm", manifest.PackageFormat{Template: "template"}, []InputSpec{{Label: "package-template", Root: "template", IncludeAll: true}}},
 		{"linux", "archlinux", manifest.PackageFormat{Template: "template.file"}, []InputSpec{{Label: "package-template", Files: []string{"template.file"}}}},
 	}

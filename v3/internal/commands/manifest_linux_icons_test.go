@@ -95,3 +95,24 @@ func TestLinuxPackageKeepsTheProjectsIcons(t *testing.T) {
 		t.Fatalf("the 16x16 icon is not the project's own: %d bytes", len(got))
 	}
 }
+
+// An icon the packager cannot inspect is an error, not a reason to replace
+// the project's icons.
+func TestLinuxPackageReportsAnUnreadableIcon(t *testing.T) {
+	if os.Getuid() == 0 {
+		t.Skip("root can read any directory")
+	}
+	handler, spec := linuxPackageFixture(t)
+	dir := filepath.Join(handler.root, "build", "linux", "icons")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(dir, 0); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o755) })
+	_, err := handler.packageLinux(spec)
+	if err == nil || !strings.Contains(err.Error(), "16x16.png") {
+		t.Fatalf("err = %v, want an error that names the icon", err)
+	}
+}
