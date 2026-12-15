@@ -16,7 +16,7 @@ import (
 )
 
 // ErrDisabled reports that the experimental toolkit is switched off.
-var ErrDisabled = errors.New("FluidUI is an experiment that is off: set " + features.FluidUIEnv + "=1 to turn it on")
+var ErrDisabled = errors.New("FluidUI is turned off by " + features.FluidUIEnv + "=0")
 
 // keepSettleLimit is how long quitting waits for fluidui.Keep to finish saving.
 const keepSettleLimit = 3 * time.Second
@@ -125,7 +125,8 @@ type hosted struct {
 }
 
 func (h hosted) NewWindow(app *application.App, options application.WebviewWindowOptions) (*application.WebviewWindow, error) {
-	if !features.FluidUIEnabled() {
+	// An application that uses FluidUI has chosen it: only WAILS_EXP_FLUIDUI=0 stops it.
+	if features.FluidUIDisabled() {
 		return nil, ErrDisabled
 	}
 	if app == nil || h.content == nil && h.view == nil {

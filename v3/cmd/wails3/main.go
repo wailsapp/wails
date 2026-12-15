@@ -36,11 +36,13 @@ func init() {
 // nestedEnv tells a wails3 that another wails3 started it.
 const nestedEnv = "WAILS3_NESTED"
 
-// enableWakeFor opts a native project in, whose wails.yaml is all the asking it does.
-// It comes before anything else, because the commands themselves depend on it. A web
-// project is opted in by the environment, as before.
+// enableWakeFor opts a FluidUI project in, to FluidUI and to Wake, whose wails.yaml is
+// all the asking it does: native: true. It comes before anything else, because the
+// commands themselves depend on it. A web project is opted in by the environment, as
+// before.
 func enableWakeFor(directory string) {
-	if features.FluidUIEnabled() && manifest.NativeProject(directory) {
+	if manifest.NativeProject(directory) && !features.FluidUIDisabled() {
+		features.EnableFluidUI()
 		features.EnableWake()
 	}
 }

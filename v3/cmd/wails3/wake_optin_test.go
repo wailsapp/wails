@@ -8,7 +8,8 @@ import (
 	"github.com/wailsapp/wails/v3/internal/features"
 )
 
-// A FluidUI project's wails.yaml opts it into Wake, but only while FluidUI is on.
+// A FluidUI project's wails.yaml opts it into FluidUI and Wake, unless
+// WAILS_EXP_FLUIDUI=0 turns FluidUI off.
 func TestOnlyANativeManifestOptsItselfIn(t *testing.T) {
 	const project = "version: 3\nproject:\n  name: app\n  product_name: App\n  identifier: com.example.app\n  version: 1.0.0\n"
 	for _, tt := range []struct {
@@ -17,12 +18,18 @@ func TestOnlyANativeManifestOptsItselfIn(t *testing.T) {
 	}{
 		{"native", project + "  native: true\n", "1", true},
 		{"native with FluidUI off", project + "  native: true\n", "0", false},
+		{"native, nothing set", project + "  native: true\n", "", true},
 		{"web", project, "1", false},
 		{"explicitly not", project + "  native: false\n", "1", false},
 		{"none", "", "1", false},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Setenv(features.FluidUIEnv, tt.fluidUI)
+			if tt.fluidUI == "" {
+				if err := os.Unsetenv(features.FluidUIEnv); err != nil {
+					t.Fatal(err)
+				}
+			}
 			t.Setenv(features.WakeEnv, "")
 			if err := os.Unsetenv(features.WakeEnv); err != nil {
 				t.Fatal(err)
@@ -36,6 +43,9 @@ func TestOnlyANativeManifestOptsItselfIn(t *testing.T) {
 			enableWakeFor(directory)
 			if got := features.WakeEnabled(); got != tt.want {
 				t.Fatalf("Wake enabled: %v", got)
+			}
+			if got := features.FluidUIEnabled(); tt.manifest != "" && tt.want && !got {
+				t.Fatal("a FluidUI project should turn FluidUI on")
 			}
 		})
 	}

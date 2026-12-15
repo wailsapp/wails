@@ -33,16 +33,15 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 
 You need [Go 1.26](https://go.dev/dl/) or later and Git. On macOS you also need the Xcode Command Line Tools, from `xcode-select --install`. On Linux you need a C compiler and the GTK 4 and WebKitGTK development packages.
 
-Install `wails3` and turn FluidUI on, as [Turn it on](/experimental/fluidui/#turn-it-on) describes:
+Install `wails3`. Making the project from a FluidUI template in the next step is what turns FluidUI on for it, as [Turn it on](/experimental/fluidui/#turn-it-on) describes:
 
 ```bash
 export PATH="$(go env GOPATH)/bin:$PATH"
 go install github.com/wailsapp/wails/v3/cmd/wails3@latest
-export WAILS_EXP_FLUIDUI=1
 wails3 version
 ```
 
-In PowerShell on Windows, the first line is `$env:Path = "$(go env GOPATH)\bin;$env:Path"` and the last is `$env:WAILS_EXP_FLUIDUI = "1"`. The rest are the same.
+In PowerShell on Windows, the first line is `$env:Path = "$(go env GOPATH)\bin;$env:Path"`. The rest are the same.
 
 If `wails3` prints anything unexpected, an older `wails3` may be ahead of the new one on your `PATH`, and `which -a wails3` (`where.exe wails3` in PowerShell) shows every copy in the order they are tried.
 

@@ -846,8 +846,9 @@ func checkNativeOptions(template *Template, options *flags.Init, localModulePath
 		}
 		return nil
 	}
-	if !features.FluidUIEnabled() {
-		return fmt.Errorf("the %s template is part of FluidUI, an experiment that is off: set %s=1 to turn it on", options.TemplateName, features.FluidUIEnv)
+	// Asking for a FluidUI template by name is opting in; only the list waits to be asked.
+	if features.FluidUIDisabled() {
+		return fmt.Errorf("the %s template is part of FluidUI, which %s=0 turns off", options.TemplateName, features.FluidUIEnv)
 	}
 	if debug.LocalModulePath != "" {
 		if err := CheckToolkit(debug.LocalModulePath); err != nil {

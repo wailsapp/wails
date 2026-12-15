@@ -72,8 +72,19 @@ usual way:
 go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
-Then set `WAILS_EXP_FLUIDUI` in every terminal where you use FluidUI.
-For Bash or Zsh:
+Making a project from a FluidUI template is how you opt in:
+
+```sh
+wails3 init -n myapp -t fluid-starter
+```
+
+The project's `wails.yaml` says it is a FluidUI project (`native: true`), so in that
+folder `wails3 build`, `wails3 dev`, `wails3 edit` and `wails3 constructor` work with
+nothing else to set. An application you build with FluidUI runs on any computer, with no
+setting at all.
+
+To see the FluidUI templates in `wails3 init -l`, or to open Constructor's Start screen
+outside a project with `wails3 constructor`, set `WAILS_EXP_FLUIDUI`. For Bash or Zsh:
 
 ```sh
 export WAILS_EXP_FLUIDUI=1
@@ -85,9 +96,8 @@ In PowerShell on Windows:
 $env:WAILS_EXP_FLUIDUI = "1"
 ```
 
-Setting it to `0` or `false`, or unsetting it, turns FluidUI off again. With it off,
-nothing about your existing projects or workflow changes, and the FluidUI templates,
-`wails3 constructor` and `wails3 edit` are not available.
+Setting it to `0` or `false` turns FluidUI off, in projects too. Without a FluidUI
+project or the setting, nothing about your existing projects or workflow changes.
 
 FluidUI projects build with [Wake](/experimental/yaml-builds/), the same opt-in build
 system, and `wails3` turns that on for them automatically. You do not set
@@ -111,7 +121,7 @@ wails3 version
 
 If `wails3` is not found, or is not the one you just installed, the `PATH` line did not
 apply to this terminal. `which -a wails3` (`where.exe wails3` in PowerShell) lists every
-copy in the order they are tried. A command `wails3` does not know is an error that says so.
+copy in the order they are tried.
 
 ## Create an application
 

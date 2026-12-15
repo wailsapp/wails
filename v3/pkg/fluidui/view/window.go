@@ -65,7 +65,8 @@ type hosted struct {
 }
 
 func (h hosted) NewWindow(app *application.App, options application.WebviewWindowOptions) (*application.WebviewWindow, error) {
-	if !features.FluidUIEnabled() {
+	// An application that uses FluidUI has chosen it: only WAILS_EXP_FLUIDUI=0 stops it.
+	if features.FluidUIDisabled() {
 		return nil, ErrDisabled
 	}
 	view := h.view
