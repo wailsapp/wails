@@ -19,6 +19,10 @@ type Surface struct {
 	scale    float64
 }
 
+// Rebuild makes the next Resize create a new backend from the current Options,
+// for example after fallback fonts arrive. The theme and text settings carry over.
+func (s *Surface) Rebuild() { s.scale = 0 }
+
 func (s *Surface) Resize(width, height int, scale float64) (*fluidui.Renderer, error) {
 	// Round up so fractional display densities never clip the final pixel.
 	w, h := int(math.Ceil(float64(width)*scale)), int(math.Ceil(float64(height)*scale))

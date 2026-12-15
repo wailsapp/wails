@@ -12,6 +12,15 @@ type resizeRequest struct {
 	pending       bool
 }
 
+// RebuildRenderer asks the next frame to call ResizeRenderer or
+// ResizeRendererWithScale even though the size is unchanged, and to lay out
+// again. Use it after changing what the callback builds, such as the renderer's
+// fonts. Call it on the UI update goroutine.
+func (g *Stage) RebuildRenderer() {
+	g.rebuild = true
+	g.Invalidate()
+}
+
 // Keep only the latest requested dimensions; no timer or background jobs queue up.
 func (g *Stage) queueResize(width, height int) {
 	if g.renderScale == 0 && g.Renderer != nil {
@@ -21,7 +30,7 @@ func (g *Stage) queueResize(width, height int) {
 		g.layoutError = fmt.Errorf("invalid render scale %g", g.RenderScale)
 		return
 	}
-	g.resize = resizeRequest{width: width, height: height, pending: width != g.Width || height != g.Height}
+	g.resize = resizeRequest{width: width, height: height, pending: width != g.Width || height != g.Height || g.rebuild}
 	if g.ResizeRendererWithScale != nil {
 		g.resize.scale = g.targetRenderScale()
 		g.resize.pending = g.resize.pending || g.resize.scale != g.renderScale
@@ -77,6 +86,7 @@ func (g *Stage) flushResize() error {
 	old := g.Renderer
 	g.Renderer, g.Width, g.Height = renderer, request.width, request.height
 	g.renderScale = request.scale
+	g.rebuild = false
 	g.resize = resizeRequest{}
 	g.Invalidate()
 	// prepareLayout refreshes pointer hit tests. Keep the last logical pointer

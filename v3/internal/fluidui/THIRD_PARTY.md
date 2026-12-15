@@ -19,7 +19,7 @@ work below. Each keeps its own license, in the file named.
 | Manrope | `assets/Manrope.ttf` | SIL OFL 1.1 | `assets/Manrope-OFL.txt` |
 | Ioskeley Mono | `assets/IoskeleyMonoTerm-*.ttf` | SIL OFL 1.1 | `assets/IoskeleyMono-OFL.txt` |
 | Go Mono | `assets/` | BSD-3-Clause | `assets/Go-Mono-LICENSE.txt` |
-| Noto Sans CJK SC | `assets/cjk/` | SIL OFL 1.1 | `assets/cjk/OFL.txt` |
+| Noto Sans CJK SC (downloaded on first use, not in the repository) | `assets/cjk/` (license and source notice only) | SIL OFL 1.1 | `assets/cjk/OFL.txt` |
 | Lucide icons (and Feather) | `pkg/fluidui/lucide/` | ISC; Feather is MIT | `pkg/fluidui/lucide/LICENSE` |
 | Test fonts | `gpu/text/testdata/`, `gpu/testdata/`, `typesetting/font/testdata/`, `pkg/fluidui/testdata/fonts/` | Their own | The license file in each folder |
 

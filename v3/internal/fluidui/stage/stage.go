@@ -101,6 +101,7 @@ type Stage struct {
 	UIClock       func() time.Duration
 	Width, Height int
 	resize        resizeRequest
+	rebuild       bool
 	layoutReady   bool
 	invalidations uint64
 	// ResizeRenderer enables a resizable surface. When both resize callbacks are

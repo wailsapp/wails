@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"sync/atomic"
 	"syscall/js"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/assets"
@@ -70,15 +71,35 @@ func run() error {
 		return borealis.Light()
 	}
 	surface := &demosurface.Surface{Theme: themeFor(dark), Options: gpudraw.Options{
-		FontData: font, FallbackFontData: []gpudraw.FontData{{Bytes: cjk.Regular}},
+		FontData: font,
 	}}
 	width, height := max(320, js.Global().Get("innerWidth").Int()), max(240, js.Global().Get("innerHeight").Int())
 	renderer, err := surface.Resize(width, height, stage.DefaultRenderScale())
 	if err != nil {
 		return err
 	}
-	game := &stage.Stage{UI: app.View(), Renderer: renderer, Width: width, Height: height, OnDemand: true,
-		Tick: app.Tick, GPUFrame: func() *gpu.Image { return surface.Backend.Image() }, ResizeRendererWithScale: surface.Resize}
+	// CJK text renders with the primary and system fonts until the optional CJK
+	// font arrives; then the renderer is rebuilt with it and the UI laid out again.
+	// ?cjkfont=URL serves the font from elsewhere (it must be the pinned file);
+	// ?cjkfont=off never loads it.
+	var cjkFont atomic.Pointer[[]byte]
+	cjkURL := cjk.URL
+	if v := value("cjkfont"); v != "" {
+		cjkURL = v
+	}
+	var game *stage.Stage
+	cjkStarted := false
+	tick := func() bool {
+		if data := cjkFont.Swap(nil); data != nil {
+			log.Printf("CJK fallback font loaded (%d bytes)", len(*data))
+			surface.Options.FallbackFontData = []gpudraw.FontData{{Bytes: *data}}
+			surface.Rebuild()
+			game.RebuildRenderer()
+		}
+		return app.Tick()
+	}
+	game = &stage.Stage{UI: app.View(), Renderer: renderer, Width: width, Height: height, OnDemand: true,
+		Tick: tick, GPUFrame: func() *gpu.Image { return surface.Backend.Image() }, ResizeRendererWithScale: surface.Resize}
 	defer game.Close()
 	game.Preferences = stage.FollowSystemPreferences(borealis.Light(), borealis.Dark(), fluidui.PreferenceAll)
 	if value("theme") != "" {
@@ -122,12 +143,27 @@ func run() error {
 				ReducedMotion      bool                 `json:"reducedMotion"`
 				Selection          [2]int               `json:"selection"`
 				GraphicsGeneration uint64               `json:"graphicsGeneration"`
-			}{app.View().Inspect(), app.Dark, app.View().ReducedMotion, [2]int{anchor, caret}, gpu.GraphicsContextGeneration()})
+			}{app.View().Inspect(), game.Renderer.Theme.Dark, app.View().ReducedMotion, [2]int{anchor, caret}, gpu.GraphicsContextGeneration()})
 			snapshot = string(data)
 			js.Global().Call("fluiduiReady")
 		}
 	} else {
 		game.FrameObserver = func(stage.FrameMetrics) { js.Global().Call("fluiduiReady") }
+	}
+	// Start the download after the first frame, so it never delays it.
+	observer := game.FrameObserver
+	game.FrameObserver = func(frame stage.FrameMetrics) {
+		observer(frame)
+		if !cjkStarted && cjkURL != "off" {
+			cjkStarted = true
+			cjk.Fetch(cjkURL, func(data []byte, err error) {
+				if err != nil {
+					log.Printf("CJK fallback font unavailable: %v", err)
+					return
+				}
+				cjkFont.Store(&data)
+			})
+		}
 	}
 	gpu.SetWindowSize(width, height)
 	gpu.SetWindowResizingMode(gpu.WindowResizingModeEnabled)
