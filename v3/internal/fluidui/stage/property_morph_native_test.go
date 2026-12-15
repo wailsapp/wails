@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpudraw"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -19,7 +19,7 @@ func TestPropertyMorphNativeFrames(t *testing.T) {
 	for _, dark := range []bool{false, true} {
 		for _, scale := range []float64{1, 2} {
 			t.Run(fmt.Sprintf("dark-%t-%gx", dark, scale), func(t *testing.T) {
-				d, err := aurorademo.NewMorphs(dark)
+				d, err := fluiduidemo.NewMorphs(dark)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -28,7 +28,7 @@ func TestPropertyMorphNativeFrames(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				r, err := fluidui.NewGPURenderer(uihost.Key{}, int(1280*scale), int(1000*scale), scale, aurorademo.ApplicationTheme(dark), b)
+				r, err := fluidui.NewGPURenderer(uihost.Key{}, int(1280*scale), int(1000*scale), scale, fluiduidemo.ApplicationTheme(dark), b)
 				if err != nil {
 					b.Close()
 					t.Fatal(err)

@@ -6,7 +6,7 @@ if name not in ('ei', 'xtest'):
     raise ValueError('method must be ei or xtest')
 base = pathlib.Path(output).resolve()
 base.mkdir(parents=True, exist_ok=True)
-if not os.environ.get('XDG_RUNTIME_DIR', '').startswith('/tmp/aurora-border-runtime.'):
+if not os.environ.get('XDG_RUNTIME_DIR', '').startswith('/tmp/fluidui-border-runtime.'):
     raise RuntimeError('owned private compositor required')
 state = base / (name + '-state.json')
 state.unlink(missing_ok=True)

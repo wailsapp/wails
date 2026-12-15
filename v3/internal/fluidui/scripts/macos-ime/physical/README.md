@@ -1,7 +1,7 @@
 # Physical macOS CJK control (#113)
 
 This is the maintained replacement for the unlaunched cache prototype for
-[issue #113](https://github.com/taliesin-ai/aurora/issues/113). Physical user
+[issue #113](https://github.com/wailsapp/wails/issues/113). Physical user
 readiness is still pending. The work here prepares the tooling; it does not
 establish that Pinyin composition or candidate placement works.
 
@@ -16,7 +16,7 @@ On macOS, from this directory:
 
 ```sh
 python3 -m unittest discover -p 'test_*.py' -v
-python3 build.py --output "$HOME/Library/Caches/aurora-physical113-preflight-new"
+python3 build.py --output "$HOME/Library/Caches/fluidui-physical113-preflight-new"
 python3 run.py
 ```
 
@@ -48,7 +48,7 @@ The maintained reference at `../../../artifacts/macos-ime-context/reference.swif
 already emits `firstRect` caret geometry in screen points and primary-screen
 height. The existing capture helper observes only owned/SCIM windows. A first
 physical preedit observation is a discriminator for the earlier literal-text
-failure; it does not complete cancel/commit/undo, candidate geometry or Aurora
+failure; it does not complete cancel/commit/undo, candidate geometry or FluidUI
 native/browser acceptance.
 
 ## Cleanup and limits

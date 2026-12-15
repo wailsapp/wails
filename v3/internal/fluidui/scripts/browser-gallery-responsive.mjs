@@ -20,21 +20,21 @@ try {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.goto(`${process.env.FLUIDUI_WEB_URL || 'http://127.0.0.1:8840/'}?section=shared-controls&test=1`);
-      await page.waitForFunction(() => document.documentElement.dataset.auroraReady === 'true', null, { timeout: 60000 });
-      const widget = id => page.evaluate(id => JSON.parse(auroraInspect()).widgets.find(w => w.id === id), id);
+      await page.waitForFunction(() => document.documentElement.dataset.fluiduiReady === 'true', null, { timeout: 60000 });
+      const widget = id => page.evaluate(id => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === id), id);
       const click = async id => {
         const b = (await widget(id)).bounds;
         await page.mouse.click(b.X + b.W / 2, b.Y + b.H / 2);
       };
       await click('shared-name');
-      await page.waitForFunction(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').focused);
+      await page.waitForFunction(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').focused);
       await page.keyboard.press(`${command}+a`);
-      await page.waitForFunction(() => { const s = JSON.parse(auroraInspect()).selection; return s[0] === 0 && s[1] === 'Aurora workspace'.length; });
+      await page.waitForFunction(() => { const s = JSON.parse(fluiduiInspect()).selection; return s[0] === 0 && s[1] === 'FluidUI workspace'.length; });
       await page.keyboard.type('Retained narrow edit');
-      await page.waitForFunction(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').text === 'Retained narrow edit');
+      await page.waitForFunction(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').text === 'Retained narrow edit');
       for (const width of [320, 412, 680, 1280, 412]) {
         await page.setViewportSize({ width, height: 783 });
-        await page.waitForFunction(width => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'app').bounds.W === width, width);
+        await page.waitForFunction(width => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'app').bounds.W === width, width);
         const compact = width < 640;
         assert.equal((await widget('sidebar')).hidden, compact);
         assert.equal((await widget('compact-navigation')).hidden, !compact);
@@ -52,33 +52,33 @@ try {
         report.cases.push({ colorScheme, width, compact, retainedEditor: true });
       }
       await page.screenshot({ path: new URL(`${colorScheme}-shared.png`, output).pathname });
-      const snapshot = () => page.evaluate(() => JSON.parse(auroraInspect()));
+      const snapshot = () => page.evaluate(() => JSON.parse(fluiduiInspect()));
       const beforeMotion = (await snapshot()).reducedMotion;
       await click('gallery-motion');
-      await page.waitForFunction(before => JSON.parse(auroraInspect()).reducedMotion !== before, beforeMotion);
+      await page.waitForFunction(before => JSON.parse(fluiduiInspect()).reducedMotion !== before, beforeMotion);
       const afterMotion = await snapshot();
       assert.equal((await widget('gallery-motion')).checked, !afterMotion.reducedMotion);
       assert.equal((await widget('dynamic-motion')).checked, !afterMotion.reducedMotion);
       await click('theme');
-      await page.waitForFunction(dark => JSON.parse(auroraInspect()).dark !== dark, colorScheme === 'dark');
+      await page.waitForFunction(dark => JSON.parse(fluiduiInspect()).dark !== dark, colorScheme === 'dark');
       assert.equal((await widget('shared-name')).text, 'Retained narrow edit');
       await click('theme');
-      await page.waitForFunction(dark => JSON.parse(auroraInspect()).dark === dark, colorScheme === 'dark');
+      await page.waitForFunction(dark => JSON.parse(fluiduiInspect()).dark === dark, colorScheme === 'dark');
       report.toolbar.push({fromColorScheme: colorScheme, sharedMotionGate: true, themeChange: true, themeRestored: true, retainedEditor: true});
 
       // Search and select through the real editable combo, without direct
       // model mutation. The compact route reaches the same retained Map.
       await click('gallery-section-picker::input');
-      await page.waitForFunction(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'gallery-section-picker::input').focused);
+      await page.waitForFunction(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'gallery-section-picker::input').focused);
       await page.keyboard.press(`${command}+a`);
       const label = (await widget('gallery-section-picker::input')).text;
-      await page.waitForFunction(length => { const s = JSON.parse(auroraInspect()).selection; return s[0] === 0 && s[1] === length; }, label.length);
+      await page.waitForFunction(length => { const s = JSON.parse(fluiduiInspect()).selection; return s[0] === 0 && s[1] === length; }, label.length);
       await page.keyboard.type('Map');
-      await page.waitForFunction(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'gallery-section-picker::input').text === 'Map');
+      await page.waitForFunction(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'gallery-section-picker::input').text === 'Map');
       await page.keyboard.press('ArrowDown');
       await page.keyboard.press('Enter');
       await page.waitForFunction(() => {
-        const widgets = JSON.parse(auroraInspect()).widgets;
+        const widgets = JSON.parse(fluiduiInspect()).widgets;
         const map = widgets.find(w => w.id === 'maps').bounds;
         const gallery = widgets.find(w => w.id === 'gallery').bounds;
         return map.Y >= gallery.Y - .01 && map.Y < gallery.Y + gallery.H;
@@ -90,7 +90,7 @@ try {
       if (page) {
         const captures = await Promise.allSettled([
           page.screenshot({ path: new URL(`${colorScheme}-failure.png`, output).pathname }),
-          page.evaluate(() => auroraInspect()).then(snapshot =>
+          page.evaluate(() => fluiduiInspect()).then(snapshot =>
             writeFile(new URL(`${colorScheme}-failure.json`, output), snapshot)),
         ]);
         for (const capture of captures) {

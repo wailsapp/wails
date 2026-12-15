@@ -44,7 +44,7 @@ node reference/manrope-font-reference.mjs artifacts/manrope
 FLUIDUI_MANROPE_CAPTURE_DIR="$PWD/artifacts/manrope" \
   CGO_ENABLED=0 go test -buildvcs=false -tags gpu_pixels ./gpudraw \
   -run '^TestManropeBrowserSamples$' -count=1 -timeout=45s
-CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora -hinted-text
+CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo -hinted-text
 ```
 
 The browser uses the existing software-only launch configuration. Native pixel

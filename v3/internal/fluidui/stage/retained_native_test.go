@@ -394,7 +394,7 @@ func TestReusedPartsAreWhatTheyWouldDraw(t *testing.T) {
 		t.Skip("native GPU test")
 	}
 	const width, height, frames = 1040, 760, 120
-	cases := append(replayCases(), replayCase{"aurora-ish rows", func() (*fluidui.UI, func(*fluidui.Renderer)) { return scenarioRows(), nil }})
+	cases := append(replayCases(), replayCase{"fluidui-ish rows", func() (*fluidui.UI, func(*fluidui.Renderer)) { return scenarioRows(), nil }})
 	for _, scale := range []float64{1, 2, 1.5} {
 		for _, c := range cases {
 			t.Run(fmt.Sprintf("%s@%gx", c.name, scale), func(t *testing.T) {

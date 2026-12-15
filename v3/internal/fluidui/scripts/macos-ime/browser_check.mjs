@@ -17,11 +17,11 @@ const evaluate = async expression => {
   return result.result.value;
 };
 const read = () => evaluate(`({
-  widget: JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name'),
-  selection: JSON.parse(auroraInspect()).selection,
+  widget: JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name'),
+  selection: JSON.parse(fluiduiInspect()).selection,
   input: {value: document.getElementById('ebitengine-textinput').value,
     rect: document.getElementById('ebitengine-textinput').getBoundingClientRect().toJSON()},
-  trace: window.auroraIMETrace, composing: window.auroraIMEComposing
+  trace: window.fluiduiIMETrace, composing: window.fluiduiIMEComposing
 })`);
 const report = { browser: browser.version(), input: 'physical CGEvent keycodes through macOS IME', states: {} };
 const wait = async (name, predicate) => {
@@ -35,14 +35,14 @@ const wait = async (name, predicate) => {
 };
 const key = action => execFileSync(keys, [pid, action], { timeout: 10000 });
 try {
-  await evaluate(`window.auroraIMETrace = []; window.auroraIMEComposing = false;
-    window.auroraIMEObserver = event => {
-      auroraIMETrace.push({type:event.type, data:event.data, trusted:event.isTrusted});
-      if(event.type === 'compositionstart') window.auroraIMEComposing = true;
-      if(event.type === 'compositionend') window.auroraIMEComposing = false;
+  await evaluate(`window.fluiduiIMETrace = []; window.fluiduiIMEComposing = false;
+    window.fluiduiIMEObserver = event => {
+      fluiduiIMETrace.push({type:event.type, data:event.data, trusted:event.isTrusted});
+      if(event.type === 'compositionstart') window.fluiduiIMEComposing = true;
+      if(event.type === 'compositionend') window.fluiduiIMEComposing = false;
     };
     for (const type of ['compositionstart','compositionupdate','compositionend'])
-      document.addEventListener(type, auroraIMEObserver, true);`);
+      document.addEventListener(type, fluiduiIMEObserver, true);`);
   const original = await read();
   assert.equal(original.widget.focused, true);
   key('select-all');
@@ -66,7 +66,7 @@ try {
 } finally {
   await writeFile(`${output}.json`, `${JSON.stringify(report, null, 2)}\n`);
   await evaluate(`for (const type of ['compositionstart','compositionupdate','compositionend'])
-    document.removeEventListener(type, window.auroraIMEObserver, true);`);
+    document.removeEventListener(type, window.fluiduiIMEObserver, true);`);
   await cdp.detach();
   await browser.close();
 }

@@ -7,9 +7,9 @@ The browser target uses each browser's WebAssembly and WebGL2 implementation. Th
 Use Firefox 159 or later for BiDi colour-scheme emulation. Start the development server (`python3 scripts/browser.py --serve --port 8842`) and a separate Firefox profile. For a Linux Flatpak installation:
 
 ```sh
-mkdir -p "$HOME/.var/app/org.mozilla.firefox/cache/aurora-bidi-audit"
+mkdir -p "$HOME/.var/app/org.mozilla.firefox/cache/fluidui-bidi-audit"
 flatpak run org.mozilla.firefox --headless --no-remote \
-  --profile "$HOME/.var/app/org.mozilla.firefox/cache/aurora-bidi-audit" \
+  --profile "$HOME/.var/app/org.mozilla.firefox/cache/fluidui-bidi-audit" \
   --remote-debugging-port 9226 about:blank
 ```
 

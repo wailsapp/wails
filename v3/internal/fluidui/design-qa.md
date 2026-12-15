@@ -30,9 +30,9 @@ No actionable P0/P1/P2 findings against the revised application brief.
 
 ## Validation
 
-- `CGO_ENABLED=0 go test ./internal/aurorademo ./aurora` passed.
+- `CGO_ENABLED=0 go test ./internal/fluiduidemo ./fluidui` passed.
 - Application workflow test covers search, creation validation, creation with filter reset, archive/restore, page navigation, shared task completion and host theme callback.
-- `CGO_ENABLED=0 go test -tags gpu_pixels ./gpudraw -run TestAuroraApplicationGPU -count=1` passed on verified llvmpipe, producing 24 native shader captures. These are software-rendered shader checks, not hardware evidence.
+- `CGO_ENABLED=0 go test -tags gpu_pixels ./gpudraw -run TestFluidUIApplicationGPU -count=1` passed on verified llvmpipe, producing 24 native shader captures. These are software-rendered shader checks, not hardware evidence.
 - macOS native launch verified Metal on Apple M4 Max. A bounded run verifies draw submissions; the interactive application is also open.
 
 ## Follow-up polish

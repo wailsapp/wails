@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpudraw"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -29,7 +29,7 @@ func TestComponentEffectsNativeFrames(t *testing.T) {
 		dark := viewCase.dark
 		name := fmt.Sprintf("dark-%t-%dx%d-%gx", dark, viewCase.width, viewCase.height, viewCase.scale)
 		t.Run(name, func(t *testing.T) {
-			demo, err := aurorademo.NewTransitions(dark)
+			demo, err := fluiduidemo.NewTransitions(dark)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39,7 +39,7 @@ func TestComponentEffectsNativeFrames(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			renderer, err := fluidui.NewGPURenderer(uihost.Key{}, pixelWidth, pixelHeight, viewCase.scale, aurorademo.ApplicationTheme(dark), backend)
+			renderer, err := fluidui.NewGPURenderer(uihost.Key{}, pixelWidth, pixelHeight, viewCase.scale, fluiduidemo.ApplicationTheme(dark), backend)
 			if err != nil {
 				backend.Close()
 				t.Fatal(err)

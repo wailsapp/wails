@@ -65,13 +65,13 @@ func main() {
 	app.NewSubCommand("docs", "Open the docs").Action(openDocs)
 	app.NewSubCommandFunction("init", "Initialise a new project", commands.Init)
 	if features.FluidUIEnabled() {
-		constructor := app.NewSubCommand("constructor", "Create, open and edit native projects: wails3 constructor [path] [--start]. With --start, the path is where New Project begins")
+		constructor := app.NewSubCommand("constructor", "Create, open and edit FluidUI projects: wails3 constructor [path] [--start]. With --start, the path is where New Project begins")
 		var constructorOptions commands.ConstructorOptions
 		constructor.AddFlags(&constructorOptions)
 		constructor.Action(func() error {
 			return commands.Constructor(&constructorOptions, constructor.OtherArgs(), applicationArgs)
 		})
-		edit := app.NewSubCommand("edit", "Edit the project's native views in Constructor")
+		edit := app.NewSubCommand("edit", "Edit the project's FluidUI views in Constructor")
 		var editOptions commands.EditOptions
 		edit.AddFlags(&editOptions)
 		edit.Action(func() error { return commands.Edit(&editOptions) })

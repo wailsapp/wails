@@ -107,7 +107,7 @@ func TestSkinStylesPlainWidgetsAndDocking(t *testing.T) {
 		t.Fatal(err)
 	}
 	if skin := Skin().DockChrome(); skin == nil || skin.Frame == nil {
-		t.Fatal("skin has no Aurora dock chrome")
+		t.Fatal("skin has no FluidUI dock chrome")
 	}
 	if err := view.Layout(fluidui.Rect{W: 400, H: 300}); err != nil {
 		t.Fatal(err)

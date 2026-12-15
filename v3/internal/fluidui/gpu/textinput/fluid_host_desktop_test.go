@@ -39,7 +39,7 @@ func TestHostedSessionReusesChannelWithoutResettingNativePreedit(t *testing.T) {
 }
 
 func TestHostedCaretCountsUTF16WithoutPublishingText(t *testing.T) {
-	for text, want := range map[string]int{"": 0, "Aurora": 6, "a🦊界": 4, "e\u0301": 2} {
+	for text, want := range map[string]int{"": 0, "FluidUI": 6, "a🦊界": 4, "e\u0301": 2} {
 		if got := hostedCaretUTF16(text); got != want {
 			t.Errorf("UTF16 offset for %q = %d, want%d", text, got, want)
 		}

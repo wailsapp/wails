@@ -185,7 +185,7 @@ func ParseRichTextHTML(source string) (RichTextDocument, error) {
 	if len(source) > 32<<20 {
 		return RichTextDocument{}, fmt.Errorf("rich HTML exceeds 32 MiB")
 	}
-	decoder := xml.NewDecoder(strings.NewReader("<aurora-fragment>" + source + "</aurora-fragment>"))
+	decoder := xml.NewDecoder(strings.NewReader("<fluidui-fragment>" + source + "</fluidui-fragment>"))
 	decoder.Strict = false
 	decoder.AutoClose = xml.HTMLAutoClose
 	decoder.Entity = xml.HTMLEntity

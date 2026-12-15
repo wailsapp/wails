@@ -44,10 +44,10 @@ export async function verifyAndroidEditing({ adb, read, page, output, report }) 
     adb('shell', 'input', 'tap', String(x), String(y));
     result.nativeKeyTaps.push(name);
   };
-  const currentText = "JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name').text";
+  const currentText = "JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name').text";
   const originalText = await read(currentText);
   await page.keyboard.press('Control+a');
-  await waitFor(`JSON.parse(auroraInspect()).selection.join(',')==='0,${originalText.length}'`, 'select-all failed');
+  await waitFor(`JSON.parse(fluiduiInspect()).selection.join(',')==='0,${originalText.length}'`, 'select-all failed');
   for (const [key, expected] of [['h', 'h'], ['i', 'hi'], ['Space', 'hi '], ['Delete', 'hi'], ['h', 'hih']]) {
     tapKey(key);
     await waitFor(`${currentText}===${JSON.stringify(expected)}`, `native ${key} failed`);
@@ -64,16 +64,16 @@ export async function verifyAndroidEditing({ adb, read, page, output, report }) 
     if(!androidLoss)throw Error('WEBGL_lose_context unavailable');
     window.androidLossCount=0;canvas.addEventListener('webglcontextlost',()=>androidLossCount++);
   })()`);
-  const generation = await read('JSON.parse(auroraInspect()).graphicsGeneration');
+  const generation = await read('JSON.parse(fluiduiInspect()).graphicsGeneration');
   for (let cycle = 1; cycle <= 3; cycle++) {
-    const before = await read('JSON.parse(auroraInspect())');
+    const before = await read('JSON.parse(fluiduiInspect())');
     await read('androidLoss.loseContext()');
     await waitFor(`androidLossCount===${cycle}`, 'context loss was not observed');
     await sleep(100);
     await read('androidLoss.restoreContext()');
-    await waitFor(`JSON.parse(auroraInspect()).graphicsGeneration===${generation + cycle}`, 'graphics generation did not recover');
+    await waitFor(`JSON.parse(fluiduiInspect()).graphicsGeneration===${generation + cycle}`, 'graphics generation did not recover');
     assert.equal(await read('androidRecoveryIdentity===expectedAndroidRecoveryIdentity'), true, 'page reloaded');
-    const after = await read('JSON.parse(auroraInspect())');
+    const after = await read('JSON.parse(fluiduiInspect())');
     assert.equal(after.widgets.find(w => w.id === 'shared-name').text, 'hi ');
     assert.equal(after.widgets.find(w => w.id === 'shared-name').focused, true);
     assert.deepEqual(after.selection, before.selection, 'selection changed across recovery');
@@ -83,7 +83,7 @@ export async function verifyAndroidEditing({ adb, read, page, output, report }) 
   tapKey('h');
   await waitFor(`${currentText}==='hi h'`, 'native input failed after repeated recovery');
   await page.keyboard.press('Tab');
-  await waitFor("!JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name').focused", 'blur failed');
+  await waitFor("!JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name').focused", 'blur failed');
   assert.equal(await read(currentText), 'hi h', 'blur discarded committed native input');
   result.finalText = 'hi h';
   result.blurRetention = true;

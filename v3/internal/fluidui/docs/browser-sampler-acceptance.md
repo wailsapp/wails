@@ -1,6 +1,6 @@
 # WebGL sampler acceptance (#108)
 
-[Issue #108](https://github.com/taliesin-ai/aurora/issues/108) verifies the
+[Issue #108](https://github.com/wailsapp/wails/issues/108) verifies the
 [atlas-local sampler](italic-atlas-precision.md) in actual Chromium 151 and
 Firefox 159, using production source base
 `a6fb57886e5d0ff911a942638b854b6136e016e9`. The

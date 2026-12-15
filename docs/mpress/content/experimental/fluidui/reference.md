@@ -22,28 +22,7 @@ sourcePath: "experimental/fluidui/reference.md"
 
 The commands for views and Constructor are in [Constructor commands](/experimental/constructor/commands/).
 
-To update, run `git pull` in the checkout, then `go install ./cmd/wails3` in `v3`. The renderer
-comes with the pull, like the rest of the toolkit.
-
-If your checkout is from before the renderer was part of the repository, a plain `git pull`
-stops with "Permission denied", because the copies an earlier `wails3` prepared are
-read-only. Delete them first, from the checkout's root, and the pull brings them back. On
-macOS or Linux:
-
-```sh
-chmod -R u+w v3/internal/fluidui/native
-rm -rf v3/internal/fluidui/native/ebiten v3/internal/fluidui/native/typesetting
-git reset --hard && git pull
-```
-
-In PowerShell on Windows:
-
-```powershell
-Remove-Item -Recurse -Force v3\internal\fluidui\native\ebiten, v3\internal\fluidui\native\typesetting
-git reset --hard; git pull
-```
-
-`git reset --hard` puts back what a pull that already stopped part way left behind. It also
-discards any changes of your own in the checkout, so keep a copy of those first.
+To update, run `go install github.com/wailsapp/wails/v3/cmd/wails3@latest` again. The renderer
+comes with the release, like the rest of the toolkit.
 
 Next: [Known limits](/experimental/fluidui/what-to-expect/).

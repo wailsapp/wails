@@ -80,7 +80,7 @@ The image slots use native GPU image rendering. Portraits and gallery images rep
 - Keep panel boundaries visible without heavy shadows. Reserve blue fills for selected/primary states and use text labels alongside status colors.
 - Editable text, selection, composition, undo, textarea resizing, keyboard behavior, and focus ownership remain in the shared engine. `Widget.PaintFrame` skins editor/input-group frames while preserving that content rendering. Editor `Widget.Size` controls text size when supplied; unset values keep the engine's responsive default.
 
-Nova has no browser dependency. The reference's dense board is a desktop composition; reusable controls accept native flex layouts independently of the showcase coordinates. The extraction is tracked in [FluidUI issue #7](https://github.com/leaanthony/aurora/issues/7).
+Nova has no browser dependency. The reference's dense board is a desktop composition; reusable controls accept native flex layouts independently of the showcase coordinates. The extraction is tracked in [FluidUI issue #7](https://github.com/wailsapp/wails/issues/7).
 
 ## Skin
 

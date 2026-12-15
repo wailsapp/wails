@@ -148,14 +148,14 @@ func TestOSMProviderHTTP(t *testing.T) {
 	}))
 	defer server.Close()
 	provider := NewOSMProvider(TileSource{
-		Template: server.URL + "/{z}/{x}/{y}.png", UserAgent: "AuroraMapTest/1.0",
+		Template: server.URL + "/{z}/{x}/{y}.png", UserAgent: "FluidUIMapTest/1.0",
 	})
 	provider.Client = server.Client()
 	img, err := provider.Tile(context.Background(), TileID{Z: 4, X: 5, Y: 6})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if img.Bounds().Dx() != 256 || userAgent != "AuroraMapTest/1.0" {
+	if img.Bounds().Dx() != 256 || userAgent != "FluidUIMapTest/1.0" {
 		t.Fatalf("image or user agent wrong: %dx%d %q", img.Bounds().Dx(), img.Bounds().Dy(), userAgent)
 	}
 	if _, err := provider.Tile(context.Background(), TileID{Z: 4, X: 9, Y: 9}); err == nil {

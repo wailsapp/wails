@@ -40,13 +40,13 @@ func TestPhotonGeocoderParsesFeatures(t *testing.T) {
 	defer server.Close()
 	geocoder := NewPhotonGeocoder(PhotonOptions{
 		Endpoint: server.URL + "/api/", Language: "en",
-		HTTPClient: server.Client(), UserAgent: "AuroraMapTest/1.0",
+		HTTPClient: server.Client(), UserAgent: "FluidUIMapTest/1.0",
 	})
 	places, err := geocoder.Suggest(context.Background(), "paris", 5)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if query != "paris" || limit != "5" || userAgent != "AuroraMapTest/1.0" {
+	if query != "paris" || limit != "5" || userAgent != "FluidUIMapTest/1.0" {
 		t.Fatalf("request mismatch q=%q limit=%q ua=%q", query, limit, userAgent)
 	}
 	if len(places) != 2 {

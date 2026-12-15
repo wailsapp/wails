@@ -443,7 +443,7 @@ func (f *cffFont) wrapSFNT(cffData []byte, cmap map[rune]int) ([]byte, error) {
 	tables["hmtx"] = buildHmtxTable(f.numGlyphs)
 	tables["maxp"] = buildMaxpTable(f.numGlyphs)
 	tables["post"] = buildPostTable()
-	tables["name"] = buildNameTable("AuroraCFF")
+	tables["name"] = buildNameTable("FluidUICFF")
 	tables["cmap"] = buildCmapTable(cmap)
 	return assembleSFNT(tables)
 }

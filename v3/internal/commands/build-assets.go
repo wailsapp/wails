@@ -37,7 +37,7 @@ type ProtocolConfig struct {
 
 // BuildAssetsOptions defines the options for generating build assets.
 type BuildAssetsOptions struct {
-	Native                bool   `description:"Generate Go-only development configuration for a native toolkit app"`
+	Native                bool   `description:"Generate Go-only development configuration for a FluidUI app"`
 	Dir                   string `description:"The directory to generate the files into"            default:"."`
 	Name                  string `description:"The name of the project"`
 	BinaryName            string `description:"The name of the binary"`

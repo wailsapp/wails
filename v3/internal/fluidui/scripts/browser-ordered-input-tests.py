@@ -23,7 +23,7 @@ FIXTURES = ROOT / "scripts/browser_ordered_tests"
 def build(output):
     bundle = output / "bundle"
     output.mkdir(parents=True, exist_ok=True)
-    source = ROOT / "cmd/aurora-web/main_js.go"
+    source = ROOT / "cmd/fluidui-web/main_js.go"
     text = source.read_text()
     for marker, replacement in (
         ('switch view := value("view"); view {',
@@ -54,7 +54,7 @@ def run(output, bundle):
         http.server.SimpleHTTPRequestHandler, directory=str(bundle)))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    report = {"wasmSHA256": hashlib.sha256((bundle / "aurora.wasm").read_bytes()).hexdigest(), "cases": []}
+    report = {"wasmSHA256": hashlib.sha256((bundle / "fluidui.wasm").read_bytes()).hexdigest(), "cases": []}
     cases = [(name, FIXTURES / f"{name}.mjs", None) for name in
              ("semantic", "handoff", "repeat", "cancellation", "clipboard", "picker", "virtual-delete", "pointer")]
     cases += [("startup", ROOT / "scripts/browser-startup-smoke.mjs", ROOT / "artifacts/browser-startup-checks"),

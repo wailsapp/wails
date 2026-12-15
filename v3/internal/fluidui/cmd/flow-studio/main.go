@@ -1,6 +1,6 @@
 // Command flow-studio runs Flow Studio, a standalone showcase for FluidUI's
 // native React Flow port. It is built only from public FluidUI packages:
-// gpudraw, stage, aurora and flow.
+// gpudraw, stage, fluidui and flow.
 //
 // From fluidui/:
 //

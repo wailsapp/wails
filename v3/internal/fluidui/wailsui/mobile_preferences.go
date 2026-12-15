@@ -9,7 +9,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// androidSettings is what WailsGPUView reads of the system's settings.
+// androidSettings is what FluidUIView reads of the system's settings.
 type androidSettings struct {
 	Dark          bool
 	Contrast      int // -1 unknown, 0 standard, 1 more

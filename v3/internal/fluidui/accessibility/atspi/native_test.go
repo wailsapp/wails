@@ -22,7 +22,7 @@ func TestNativeRegistrationLifecycle(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
-	a, err := New(Options{Name: "Aurora AT-SPI probe", Geometry: Geometry{X: 100, Y: 200, Width: 400, Height: 300, Scale: 2, ScreenCoordinates: true}})
+	a, err := New(Options{Name: "FluidUI AT-SPI probe", Geometry: Geometry{X: 100, Y: 200, Width: 400, Height: 300, Scale: 2, ScreenCoordinates: true}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -204,7 +204,7 @@ func TestNativeLibAtspiTraversal(t *testing.T) {
 	if err := exec.CommandContext(ctx, "python3", "-c", check).Run(); err != nil {
 		t.Skip("optional Python GI Atspi binding is unavailable")
 	}
-	a, err := New(Options{Name: "Aurora libatspi probe", Geometry: Geometry{X: 100, Y: 200, Width: 400, Height: 300, Scale: 2, ScreenCoordinates: true}})
+	a, err := New(Options{Name: "FluidUI libatspi probe", Geometry: Geometry{X: 100, Y: 200, Width: 400, Height: 300, Scale: 2, ScreenCoordinates: true}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -217,7 +217,7 @@ func TestNativeLibAtspiTraversal(t *testing.T) {
 	script := check + `
 desktop = Atspi.get_desktop(0)
 apps = [desktop.get_child_at_index(i) for i in range(desktop.get_child_count())]
-app = next(a for a in apps if a.get_name() == "Aurora libatspi probe")
+app = next(a for a in apps if a.get_name() == "FluidUI libatspi probe")
 assert app.get_role() == Atspi.Role.APPLICATION
 window = app.get_child_at_index(0)
 assert window.get_role() == Atspi.Role.FRAME
@@ -290,7 +290,7 @@ func TestNativeRetainedWidgetVisibilityCycles(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			a, err := New(Options{Name: "Aurora visibility probe", Geometry: Geometry{Width: 400, Height: 300}})
+			a, err := New(Options{Name: "FluidUI visibility probe", Geometry: Geometry{Width: 400, Height: 300}})
 			if err != nil {
 				t.Fatal(err)
 			}

@@ -842,7 +842,7 @@ func goModTidy(projectDir string) error {
 func checkNativeOptions(template *Template, options *flags.Init, localModulePath string) error {
 	if !template.Native {
 		if options.Look != "" {
-			return errors.New("--look is for native templates")
+			return errors.New("--look is for FluidUI templates")
 		}
 		return nil
 	}

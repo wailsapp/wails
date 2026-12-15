@@ -23,7 +23,7 @@ func checkNativeAddedFocus(t *testing.T, ctx context.Context, adapter *Adapter, 
 	// A bus-ordered marker drains this publication without wall-clock guesses.
 	consume := func(inspect func(*dbus.Signal)) {
 		t.Helper()
-		const barrier = "org.aurora.Test.Publication"
+		const barrier = "org.fluidui.Test.Publication"
 		if err := adapter.conn.Emit(rootPath, barrier); err != nil {
 			t.Fatal(err)
 		}

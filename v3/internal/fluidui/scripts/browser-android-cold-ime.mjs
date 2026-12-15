@@ -10,11 +10,11 @@ import { verifyAndroidEditing } from './android-browser-editing.mjs';
 const required = name => { assert.ok(process.env[name], `${name} is required`); return process.env[name]; };
 const serial = required('ANDROID_SERIAL'), avd = required('FLUIDUI_ANDROID_AVD');
 const bootID = required('FLUIDUI_ANDROID_BOOT_ID'), subject = required('FLUIDUI_COLD_SUBJECT');
-assert.ok(subject === 'html' || subject === 'aurora', 'subject must be html or aurora');
+assert.ok(subject === 'html' || subject === 'fluidui', 'subject must be html or fluidui');
 const theme = process.env.FLUIDUI_COLD_THEME || 'light';
 assert.ok(theme === 'light' || theme === 'dark', 'theme must be light or dark');
 const editing = process.env.FLUIDUI_ANDROID_EDIT_RECOVERY === '1';
-assert.ok(!editing || subject === 'aurora', 'native editing requires the Aurora subject');
+assert.ok(!editing || subject === 'fluidui', 'native editing requires the FluidUI subject');
 const target = new URL(required('FLUIDUI_WEB_URL'));
 assert.equal(target.hostname, '127.0.0.1', 'cold probe requires an owned loopback server');
 const cdpURL = new URL(required('ANDROID_CDP_URL'));
@@ -54,14 +54,14 @@ try {
         userActive:navigator.userActivation.isActive,x:p.clientX,y:p.clientY});
     },true);` });
   target.searchParams.set('coldIME', bootID);
-  if (subject === 'aurora') {
+  if (subject === 'fluidui') {
     target.searchParams.set('section', 'shared-controls');
     target.searchParams.set('theme', theme);
     target.searchParams.set('test', '1');
   }
   await cdp.send('Page.navigate', { url: target.href });
   let ready = false;
-  const readyExpression = subject === 'aurora' ? "document.documentElement?.dataset.auroraReady==='true'" : "!!document.querySelector('#field')";
+  const readyExpression = subject === 'fluidui' ? "document.documentElement?.dataset.fluiduiReady==='true'" : "!!document.querySelector('#field')";
   for (let i = 0; i < 120; i++) {
     if (await read(readyExpression)) { ready = true; break; }
     await sleep(500);
@@ -74,8 +74,8 @@ try {
   report.noPriorShowRequest = true;
   report.hidden = await observe(false);
   assert.equal(report.hidden.matched, true, 'keyboard was already visible');
-  const geometry = subject === 'aurora'
-    ? "JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name')"
+  const geometry = subject === 'fluidui'
+    ? "JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name')"
     : "(()=>{const b=field.getBoundingClientRect();return {bounds:{X:b.x,Y:b.y,W:b.width,H:b.height},focused:document.activeElement===field}})()";
   report.before = await read(`({height:innerHeight,dpr:devicePixelRatio,visibility:document.visibilityState,
     userActive:navigator.userActivation.isActive,widget:${geometry}})`);
@@ -83,8 +83,8 @@ try {
   assert.equal(report.before.userActive, false, 'inherited transient activation');
   assert.equal(report.before.widget.focused, false, 'editor was already focused');
   const xml = timedCommand(() => {
-    adb('shell', 'uiautomator', 'dump', '/sdcard/aurora-cold-ime.xml');
-    return adb('shell', 'cat', '/sdcard/aurora-cold-ime.xml');
+    adb('shell', 'uiautomator', 'dump', '/sdcard/fluidui-cold-ime.xml');
+    return adb('shell', 'cat', '/sdcard/fluidui-cold-ime.xml');
   });
   report.commands.geometry = xml.command;
   const holder = xml.value.match(/<node[^>]*resource-id="com.android.chrome:id\/compositor_view_holder"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
@@ -134,7 +134,7 @@ try {
   assert.ok(start?.trusted && end?.trusted, 'trusted native touch pair missing');
   assert.ok(Math.abs(start.x - point.x) <= 2 && Math.abs(start.y - point.y) <= 2, 'tap geometry mismatch');
   assert.equal(report.after.widget.focused, true, 'editor did not receive focus');
-  assert.equal(report.after.active, subject === 'aurora' ? 'ebitengine-textinput' : 'field');
+  assert.equal(report.after.active, subject === 'fluidui' ? 'ebitengine-textinput' : 'field');
   assert.equal(report.keyboard, true, 'actual Android keyboard did not open in the maintained observation');
   report.legacyAssertionsPassed = true;
   if (editing) {

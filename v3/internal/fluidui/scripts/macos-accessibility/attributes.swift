@@ -18,7 +18,7 @@ func guardForeground() {
     guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid else { fail("Owned fixture is not foreground") }
 }
 guardForeground()
-let expectedTitle = mode == "collections" ? "Aurora collection reader check" : "Aurora screen reader check"
+let expectedTitle = mode == "collections" ? "FluidUI collection reader check" : "FluidUI screen reader check"
 guard let windows = get(app, "AXWindows") as? [AXUIElement],
       windows.contains(where: { get($0, "AXTitle") as? String == expectedTitle })
 else { fail("Expected synthetic fixture window is absent") }

@@ -214,7 +214,7 @@ func (d *Demo) navigation() fluidui.Element {
 	return sidebar
 }
 
-func paintAuroraTile(r *fluidui.Renderer, b fluidui.Rect) {
+func paintFluidUITile(r *fluidui.Renderer, b fluidui.Rect) {
 	paintBrandGlyph(r, b)
 }
 

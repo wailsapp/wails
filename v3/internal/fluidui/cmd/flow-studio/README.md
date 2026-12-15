@@ -2,7 +2,7 @@
 
 Flow Studio is a standalone FluidUI application that showcases the native React
 Flow port. It is built only from public FluidUI packages (`gpudraw`, `stage`,
-`aurora`, `flow`): no browser, webview, JavaScript runtime or Wails host.
+`fluidui`, `flow`): no browser, webview, JavaScript runtime or Wails host.
 
 
 ## Run
@@ -143,7 +143,7 @@ See [workflows](../../docs/flow.md) for the native canvas and HTML renderer
 APIs.
 # Local import provenance
 
-Imported under [FluidUI #295](https://github.com/leaanthony/aurora/issues/295)
+Imported under [FluidUI #295](https://github.com/wailsapp/wails/issues/295)
 from the completed DSH “Workflow Demo” chat. Source commits `f11372b74`
 (Flow widget) and `aaa2d0bbd` (Flow Studio) were imported individually.
 Their original issue numbers were DSH placeholders, not the GitHub tracking

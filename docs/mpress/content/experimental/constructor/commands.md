@@ -32,7 +32,7 @@ uses, such as `wails3 dev` and `wails3 build`, are in [Command reference](/exper
 | `wails3 edit data remove-field [--force] <object> <field>` | Remove a field. Refused if a view uses it or records hold a value. Its column stays |
 | `wails3 edit data scaffold [--view <name>] [--replace] <object>` | Write a view with a list, a form, New, Save and Delete |
 | `wails3 edit data hook <object> <BeforeSave\|BeforeDelete>` | Add a stub for a hook in handwritten Go |
-| `wails3 edit toolkit` | Rewrite the `replace` lines in `go.mod` after moving a project or the checkout, and add the `require` if it has none |
+| `wails3 edit toolkit` | Repair the project's link to FluidUI after you move the project |
 | `wails3 edit eject [--view <file>]` | Write a view as Go in `views/<name>_view.go`, one way |
 | `wails3 edit check --json` | Validate views, components and themes |
 | `wails3 edit list --json` | List components, properties and theme tokens |

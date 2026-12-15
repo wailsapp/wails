@@ -76,7 +76,7 @@ def execute(args):
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         app, config = build_runner(args.output, safari, args.case)
-        owned = capture(["xcrun", "simctl", "create", "Aurora Safari XCTest Audit",
+        owned = capture(["xcrun", "simctl", "create", "FluidUI Safari XCTest Audit",
                          args.device_type, args.runtime]).strip()
         uuid.UUID(owned)
         if owned in before:
@@ -144,7 +144,7 @@ def main():
     parser.add_argument("--case", choices=CASES, default="light")
     args = parser.parse_args()
     args.web_root, args.output = args.web_root.resolve(), args.output.resolve()
-    required = "input-engine.test.wasm" if args.case == "protocol" else "aurora.wasm"
+    required = "input-engine.test.wasm" if args.case == "protocol" else "fluidui.wasm"
     if not (args.web_root / required).is_file():
         parser.error(f"web-root is missing {required}")
     return execute(args)

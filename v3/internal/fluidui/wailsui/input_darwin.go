@@ -34,13 +34,13 @@ func registerContentView() error {
 					s.schedule.wake()
 				}
 			}},
-			{Cmd: sel("auroraWake:"), Fn: func(self objc.ID, _ objc.SEL, _ objc.ID) {
+			{Cmd: sel("fluiduiWake:"), Fn: func(self objc.ID, _ objc.SEL, _ objc.ID) {
 				if s := viewSurface(self); s != nil {
 					s.updateDisplayLink()
 					s.schedule.wake()
 				}
 			}},
-			{Cmd: sel("auroraTick:"), Fn: func(self objc.ID, _ objc.SEL, _ objc.ID) {
+			{Cmd: sel("fluiduiTick:"), Fn: func(self objc.ID, _ objc.SEL, _ objc.ID) {
 				if s := viewSurface(self); s != nil {
 					s.schedule.tick()
 				}

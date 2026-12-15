@@ -103,7 +103,7 @@ try {
         `${process.env.FLUIDUI_WEB_URL}?view=ordered-fields&test=1${test.query || ""}`,
       );
       await page.waitForFunction(
-        () => document.documentElement.dataset.auroraReady === "true",
+        () => document.documentElement.dataset.fluiduiReady === "true",
         null,
         { timeout: 90000 },
       );
@@ -111,7 +111,7 @@ try {
       await page.waitForFunction(
         () =>
           document.activeElement.id === "ebitengine-textinput" &&
-          JSON.parse(auroraInspect()).widgets.find(
+          JSON.parse(fluiduiInspect()).widgets.find(
             (w) => w.id === "shared-name",
           ).focused,
       );
@@ -165,13 +165,13 @@ try {
       try {
         await page.waitForFunction(
           ({ want, focus, mutation }) => {
-            const w = JSON.parse(auroraInspect()).widgets;
+            const w = JSON.parse(fluiduiInspect()).widgets;
             return (
               ["shared-name", "next-name", "third-name"].every(
                 (id, i) => w.find((w) => w.id === id).text === want[i],
               ) &&
               w.find((w) => w.id === focus).focused &&
-              (!mutation || globalThis.auroraMutationCount === 1)
+              (!mutation || globalThis.fluiduiMutationCount === 1)
             );
           },
           {
@@ -192,7 +192,7 @@ try {
 
       const state = await page.evaluate(() => ({
         events: focusTrace,
-        snapshot: JSON.parse(auroraInspect()),
+        snapshot: JSON.parse(fluiduiInspect()),
         dom: {
           id: document.activeElement.id,
           value: document.activeElement.value,

@@ -6,7 +6,7 @@ import (
 )
 
 // Skin returns FluidUI's look as a skin. Install it with UI.SetSkin to restyle
-// plain ui.* widgets and docking workspaces without calling aurora.New*. The
+// plain ui.* widgets and docking workspaces without calling fluidui.New*. The
 // constructors remain for FluidUI's sizing and extra widgets.
 func Skin() fluidui.Skin { return skin{} }
 

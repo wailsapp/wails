@@ -9,10 +9,10 @@ import (
 
 func TestProductNameSurvivesLdflagsQuoting(t *testing.T) {
 	for name, want := range map[string][]string{
-		"":             nil,
-		"Aurora Trial": {"-X", "'" + productNameSymbol + "=Aurora Trial'"},
-		"Lea's Notes":  {"-X", `"` + productNameSymbol + `=Lea's Notes"`},
-		`Lea's "Best"`: nil,
+		"":              nil,
+		"FluidUI Trial": {"-X", "'" + productNameSymbol + "=FluidUI Trial'"},
+		"Lea's Notes":   {"-X", `"` + productNameSymbol + `=Lea's Notes"`},
+		`Lea's "Best"`:  nil,
 	} {
 		if got := productNameFlags(name); !slices.Equal(got, want) {
 			t.Errorf("%q: %v", name, got)

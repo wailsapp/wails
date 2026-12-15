@@ -78,9 +78,9 @@ func (d *Demo) paintWelcome(r *fluidui.Renderer, b fluidui.Rect) {
 	}
 	innerW := b.W - 2*pad
 
-	paintAuroraTile(r, fluidui.Rect{X: b.X + pad, Y: b.Y + 18, W: 17, H: 17})
+	paintFluidUITile(r, fluidui.Rect{X: b.X + pad, Y: b.Y + 18, W: 17, H: 17})
 	r.Text(fluidui.Rect{X: b.X + pad + 25, Y: b.Y + 17, W: max(0, innerW*.6), H: 20},
-		"AURORA  /  STUDIO", 9.5, 700, mixTone(t.MutedForeground, t.Primary, .45), false)
+		"FLUIDUI  /  STUDIO", 9.5, 700, mixTone(t.MutedForeground, t.Primary, .45), false)
 	date := "THU · 19 OCT 2026"
 	dw, _ := r.Measure(date, 9.5, 700)
 	r.Text(fluidui.Rect{X: b.X + b.W - pad - dw, Y: b.Y + 17, W: dw, H: 20}, date, 9.5, 700, t.MutedForeground, false)
@@ -207,7 +207,7 @@ func (d *Demo) profileCard() fluidui.Element {
 	identity := fluidui.NewFlex("profile-identity", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
 		fluidui.NewText("profile-name", "Avery Quinn", fluidui.TextProps{Size: 16, Weight: 600}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(21), NoShrink: true}),
 		fluidui.Text("profile-role", "Product designer · FluidUI").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		fluidui.Text("profile-address", "avery@aurora.dev").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+		fluidui.Text("profile-address", "avery@example.com").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 	head := fluidui.NewFlex("profile-head", fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
 		avatarElement("profile-avatar", "AQ", "Avery Quinn, signed in", 56), identity)
 

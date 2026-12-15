@@ -1,6 +1,6 @@
 # Browser verification after hot parent walks
 
-[Issue #117](https://github.com/taliesin-ai/aurora/issues/117) records the completed
+[Issue #117](https://github.com/wailsapp/wails/issues/117) records the completed
 verification subset for source `6d06874be7`, including `f41b43a881`'s guarded parent
 walks. Current WASM SHA256:
 `5364d09970475d154663dcc8d0638b29096888298f97c659148c6ce602161834`.

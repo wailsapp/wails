@@ -181,7 +181,7 @@ func (a *Adapter) PublishAnnouncements(notices []fluidui.AccessibilityAnnounceme
 			root.release()
 			return fmt.Errorf("allocate UIA notification: %#x", hr)
 		}
-		activity, hr := stringVariant("aurora.live")
+		activity, hr := stringVariant("fluidui.live")
 		if hr != sOK {
 			freeString.Call(text.data[0])
 			root.release()

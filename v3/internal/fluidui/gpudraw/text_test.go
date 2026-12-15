@@ -30,7 +30,7 @@ func TestBundledDefaultFontMatchesExplicitInter(t *testing.T) {
 	defer bundled.close()
 	explicit := testFontCache(t)
 	defer explicit.close()
-	for _, label := range []string{"Aurora + ASMR", "AV Wails", "Find your flow."} {
+	for _, label := range []string{"FluidUI + ASMR", "AV Wails", "Find your flow."} {
 		a, b := text.Measure(label, bundled.face(16, 16, 500), 0)
 		c, d := text.Measure(label, explicit.face(16, 16, 500), 0)
 		if a != c || b != d {

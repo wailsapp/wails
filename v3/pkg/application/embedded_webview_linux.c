@@ -7,11 +7,11 @@
 // Empty overlay regions must pass pointer events through to the GPU surface.
 typedef struct {
   GtkFixed parent;
-} AuroraBrowserLayer;
+} FluidUIBrowserLayer;
 typedef struct {
   GtkFixedClass parent_class;
-} AuroraBrowserLayerClass;
-G_DEFINE_TYPE(AuroraBrowserLayer, aurora_browser_layer, GTK_TYPE_FIXED)
+} FluidUIBrowserLayerClass;
+G_DEFINE_TYPE(FluidUIBrowserLayer, fluidui_browser_layer, GTK_TYPE_FIXED)
 static gboolean browser_layer_contains(GtkWidget *widget, double x, double y) {
   graphene_point_t point = GRAPHENE_POINT_INIT(x, y), local;
   for (GtkWidget *child = gtk_widget_get_first_child(widget); child;
@@ -23,10 +23,10 @@ static gboolean browser_layer_contains(GtkWidget *widget, double x, double y) {
   }
   return FALSE;
 }
-static void aurora_browser_layer_class_init(AuroraBrowserLayerClass *class) {
+static void fluidui_browser_layer_class_init(FluidUIBrowserLayerClass *class) {
   GTK_WIDGET_CLASS(class)->contains = browser_layer_contains;
 }
-static void aurora_browser_layer_init(AuroraBrowserLayer *layer) {}
+static void fluidui_browser_layer_init(FluidUIBrowserLayer *layer) {}
 
 typedef struct {
   GtkWidget parent;
@@ -35,11 +35,11 @@ typedef struct {
   GArray *clips;
   double radius;
   uintptr_t owner;
-} AuroraEmbeddedBrowser;
+} FluidUIEmbeddedBrowser;
 typedef struct {
   GtkWidgetClass parent_class;
-} AuroraEmbeddedBrowserClass;
-G_DEFINE_TYPE(AuroraEmbeddedBrowser, aurora_embedded_browser, GTK_TYPE_WIDGET)
+} FluidUIEmbeddedBrowserClass;
+G_DEFINE_TYPE(FluidUIEmbeddedBrowser, fluidui_embedded_browser, GTK_TYPE_WIDGET)
 static void embedded_measure(GtkWidget *widget, GtkOrientation orientation,
                              int for_size, int *minimum, int *natural,
                              int *min_baseline, int *nat_baseline) {
@@ -50,7 +50,7 @@ static void embedded_measure(GtkWidget *widget, GtkOrientation orientation,
 }
 static void embedded_allocate(GtkWidget *widget, int width, int height,
                               int baseline) {
-  AuroraEmbeddedBrowser *v = (void *)widget;
+  FluidUIEmbeddedBrowser *v = (void *)widget;
   gtk_widget_allocate(GTK_WIDGET(v->browser), width, height, -1, NULL);
   // WebKit's offscreen GtkTextView exists for IME only. It must not steal
   // pointer events at (0,0), which GTK picks before its parent's region test.
@@ -60,14 +60,14 @@ static void embedded_allocate(GtkWidget *widget, int width, int height,
       gtk_widget_set_can_target(child, FALSE);
 }
 static void embedded_snapshot(GtkWidget *widget, GtkSnapshot *snapshot) {
-  AuroraEmbeddedBrowser *v = (void *)widget;
+  FluidUIEmbeddedBrowser *v = (void *)widget;
   graphene_rect_t bounds = GRAPHENE_RECT_INIT(
       0, 0, gtk_widget_get_width(widget), gtk_widget_get_height(widget));
   GskRoundedRect round;
   gsk_rounded_rect_init_from_rect(&round, &bounds, v->radius);
   gtk_snapshot_push_rounded_clip(snapshot, &round);
   for (guint i = 0; i < v->clips->len; i++) {
-    AuroraWebRect r = g_array_index(v->clips, AuroraWebRect, i);
+    FluidUIWebRect r = g_array_index(v->clips, FluidUIWebRect, i);
     graphene_rect_t clip = GRAPHENE_RECT_INIT(r.x, r.y, r.width, r.height);
     gtk_snapshot_push_clip(snapshot, &clip);
     gtk_widget_snapshot_child(widget, GTK_WIDGET(v->browser), snapshot);
@@ -76,7 +76,7 @@ static void embedded_snapshot(GtkWidget *widget, GtkSnapshot *snapshot) {
   gtk_snapshot_pop(snapshot);
 }
 static gboolean embedded_contains(GtkWidget *widget, double x, double y) {
-  AuroraEmbeddedBrowser *v = (void *)widget;
+  FluidUIEmbeddedBrowser *v = (void *)widget;
   graphene_rect_t bounds = GRAPHENE_RECT_INIT(
       0, 0, gtk_widget_get_width(widget), gtk_widget_get_height(widget));
   double width = bounds.size.width, height = bounds.size.height, r = v->radius;
@@ -86,7 +86,7 @@ static gboolean embedded_contains(GtkWidget *widget, double x, double y) {
   if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > r * r)
     return FALSE;
   for (guint i = 0; i < v->clips->len; i++) {
-    AuroraWebRect r = g_array_index(v->clips, AuroraWebRect, i);
+    FluidUIWebRect r = g_array_index(v->clips, FluidUIWebRect, i);
     if (x >= r.x && y >= r.y && x < r.x + r.width && y < r.y + r.height)
       return TRUE;
   }
@@ -96,30 +96,30 @@ static gboolean embedded_contains(GtkWidget *widget, double x, double y) {
 // the region predicate on the WebKit event target itself as well.
 typedef struct {
   WebKitWebView parent;
-} AuroraWebContent;
+} FluidUIWebContent;
 typedef struct {
   WebKitWebViewClass parent_class;
-} AuroraWebContentClass;
-G_DEFINE_TYPE(AuroraWebContent, aurora_web_content, WEBKIT_TYPE_WEB_VIEW)
+} FluidUIWebContentClass;
+G_DEFINE_TYPE(FluidUIWebContent, fluidui_web_content, WEBKIT_TYPE_WEB_VIEW)
 static gboolean web_content_contains(GtkWidget *widget, double x, double y) {
   GtkWidget *parent = gtk_widget_get_parent(widget);
   return parent && embedded_contains(parent, x, y);
 }
-static void aurora_web_content_class_init(AuroraWebContentClass *class) {
+static void fluidui_web_content_class_init(FluidUIWebContentClass *class) {
   GTK_WIDGET_CLASS(class)->contains = web_content_contains;
 }
-static void aurora_web_content_init(AuroraWebContent *content) {}
+static void fluidui_web_content_init(FluidUIWebContent *content) {}
 static void embedded_dispose(GObject *object) {
-  AuroraEmbeddedBrowser *v = (void *)object;
+  FluidUIEmbeddedBrowser *v = (void *)object;
   if (v->browser) {
     gtk_widget_unparent(GTK_WIDGET(v->browser));
     v->browser = NULL;
   }
   g_clear_pointer(&v->clips, g_array_unref);
-  G_OBJECT_CLASS(aurora_embedded_browser_parent_class)->dispose(object);
+  G_OBJECT_CLASS(fluidui_embedded_browser_parent_class)->dispose(object);
 }
 static void
-aurora_embedded_browser_class_init(AuroraEmbeddedBrowserClass *class) {
+fluidui_embedded_browser_class_init(FluidUIEmbeddedBrowserClass *class) {
   GtkWidgetClass *widget = GTK_WIDGET_CLASS(class);
   widget->measure = embedded_measure;
   widget->size_allocate = embedded_allocate;
@@ -127,14 +127,14 @@ aurora_embedded_browser_class_init(AuroraEmbeddedBrowserClass *class) {
   widget->contains = embedded_contains;
   G_OBJECT_CLASS(class)->dispose = embedded_dispose;
 }
-static void aurora_embedded_browser_init(AuroraEmbeddedBrowser *v) {
-  v->clips = g_array_new(FALSE, FALSE, sizeof(AuroraWebRect));
+static void fluidui_embedded_browser_init(FluidUIEmbeddedBrowser *v) {
+  v->clips = g_array_new(FALSE, FALSE, sizeof(FluidUIWebRect));
   gtk_widget_set_overflow(GTK_WIDGET(v), GTK_OVERFLOW_HIDDEN);
 }
 static gboolean embedded_policy(WebKitWebView *browser,
                                 WebKitPolicyDecision *decision,
                                 WebKitPolicyDecisionType type,
-                                AuroraEmbeddedBrowser *v) {
+                                FluidUIEmbeddedBrowser *v) {
   gboolean allowed = FALSE;
   if (type == WEBKIT_POLICY_DECISION_TYPE_NAVIGATION_ACTION) {
     WebKitNavigationAction *action =
@@ -142,7 +142,7 @@ static gboolean embedded_policy(WebKitWebView *browser,
             WEBKIT_NAVIGATION_POLICY_DECISION(decision));
     WebKitURIRequest *request = webkit_navigation_action_get_request(action);
     allowed = v->owner &&
-              auroraWebNavigation(v->owner,
+              fluiduiWebNavigation(v->owner,
                                   (char *)webkit_uri_request_get_uri(request));
   } else if (type == WEBKIT_POLICY_DECISION_TYPE_RESPONSE)
     allowed = webkit_response_policy_decision_is_mime_type_supported(
@@ -179,23 +179,23 @@ static void embedded_download(WebKitNetworkSession *session,
   webkit_download_cancel(download);
 }
 static void embedded_load(WebKitWebView *browser, WebKitLoadEvent event,
-                          AuroraEmbeddedBrowser *v) {
+                          FluidUIEmbeddedBrowser *v) {
   if (event == WEBKIT_LOAD_FINISHED && v->owner)
-    auroraWebLoaded(v->owner, NULL);
+    fluiduiWebLoaded(v->owner, NULL);
 }
 static gboolean embedded_failure(WebKitWebView *browser, WebKitLoadEvent event,
                                  char *uri, GError *error,
-                                 AuroraEmbeddedBrowser *v) {
+                                 FluidUIEmbeddedBrowser *v) {
   if (v->owner && !g_error_matches(error, WEBKIT_NETWORK_ERROR,
                                    WEBKIT_NETWORK_ERROR_CANCELLED))
-    auroraWebLoaded(v->owner, error->message);
+    fluiduiWebLoaded(v->owner, error->message);
   return TRUE;
 }
-void aurora_web_prepare(void *window) {
+void fluidui_web_prepare(void *window) {
   GtkWindow *parent = GTK_WINDOW(window);
   GtkWidget *root = gtk_window_get_child(parent);
   GtkWidget *fixed =
-      g_object_get_data(G_OBJECT(parent), "aurora-embedded-web-fixed");
+      g_object_get_data(G_OBJECT(parent), "fluidui-embedded-web-fixed");
   if (!fixed) {
     GtkWidget *overlay = gtk_overlay_new();
     g_object_ref(root);
@@ -203,21 +203,21 @@ void aurora_web_prepare(void *window) {
     gtk_overlay_set_child(GTK_OVERLAY(overlay), root);
     g_object_unref(root);
     gtk_window_set_child(parent, overlay);
-    fixed = g_object_new(aurora_browser_layer_get_type(), NULL);
+    fixed = g_object_new(fluidui_browser_layer_get_type(), NULL);
     gtk_widget_set_hexpand(fixed, TRUE);
     gtk_widget_set_vexpand(fixed, TRUE);
     gtk_overlay_add_overlay(GTK_OVERLAY(overlay), fixed);
     gtk_overlay_set_measure_overlay(GTK_OVERLAY(overlay), fixed, FALSE);
-    g_object_set_data(G_OBJECT(parent), "aurora-embedded-web-fixed", fixed);
+    g_object_set_data(G_OBJECT(parent), "fluidui-embedded-web-fixed", fixed);
   }
 }
-void *aurora_web_new(void *window, uintptr_t owner, int javascript) {
+void *fluidui_web_new(void *window, uintptr_t owner, int javascript) {
   GtkWidget *fixed =
-      g_object_get_data(G_OBJECT(window), "aurora-embedded-web-fixed");
+      g_object_get_data(G_OBJECT(window), "fluidui-embedded-web-fixed");
   if (!fixed)
     return NULL;
-  AuroraEmbeddedBrowser *v =
-      g_object_new(aurora_embedded_browser_get_type(), NULL);
+  FluidUIEmbeddedBrowser *v =
+      g_object_new(fluidui_embedded_browser_get_type(), NULL);
   v->owner = owner;
   v->fixed = GTK_FIXED(fixed);
   WebKitNetworkSession *session = webkit_network_session_new_ephemeral();
@@ -228,7 +228,7 @@ void *aurora_web_new(void *window, uintptr_t owner, int javascript) {
   webkit_settings_set_javascript_can_open_windows_automatically(settings,
                                                                 FALSE);
   webkit_settings_set_enable_developer_extras(settings, FALSE);
-  v->browser = g_object_new(aurora_web_content_get_type(), "network-session",
+  v->browser = g_object_new(fluidui_web_content_get_type(), "network-session",
                             session, "settings", settings, NULL);
   g_object_unref(session);
   g_object_unref(settings);
@@ -248,9 +248,9 @@ void *aurora_web_new(void *window, uintptr_t owner, int javascript) {
   gtk_widget_set_visible(GTK_WIDGET(v), FALSE);
   return v;
 }
-void aurora_web_layout(void *view, AuroraWebRect bounds, AuroraWebRect *clips,
+void fluidui_web_layout(void *view, FluidUIWebRect bounds, FluidUIWebRect *clips,
                        int count, double radius) {
-  AuroraEmbeddedBrowser *v = view;
+  FluidUIEmbeddedBrowser *v = view;
   g_array_set_size(v->clips, 0);
   if (count > 0)
     g_array_append_vals(v->clips, clips, count);
@@ -262,15 +262,15 @@ void aurora_web_layout(void *view, AuroraWebRect bounds, AuroraWebRect *clips,
                          count > 0 && bounds.width > 0 && bounds.height > 0);
   gtk_widget_queue_draw(GTK_WIDGET(v));
 }
-void aurora_web_navigate(void *view, const char *url) {
-  webkit_web_view_load_uri(((AuroraEmbeddedBrowser *)view)->browser, url);
+void fluidui_web_navigate(void *view, const char *url) {
+  webkit_web_view_load_uri(((FluidUIEmbeddedBrowser *)view)->browser, url);
 }
-void aurora_web_html(void *view, const char *html) {
-  webkit_web_view_load_html(((AuroraEmbeddedBrowser *)view)->browser, html,
+void fluidui_web_html(void *view, const char *html) {
+  webkit_web_view_load_html(((FluidUIEmbeddedBrowser *)view)->browser, html,
                             "about:blank");
 }
-void aurora_web_focus(void *view) {
-  AuroraEmbeddedBrowser *v = view;
+void fluidui_web_focus(void *view) {
+  FluidUIEmbeddedBrowser *v = view;
   if (gtk_widget_get_visible(GTK_WIDGET(v)))
     gtk_widget_grab_focus(GTK_WIDGET(v->browser));
 }
@@ -280,19 +280,19 @@ static void embedded_evaluated(GObject *object, GAsyncResult *result,
   JSCValue *value = webkit_web_view_evaluate_javascript_finish(
       WEBKIT_WEB_VIEW(object), result, &error);
   char *json = value ? jsc_value_to_json(value, 0) : NULL;
-  auroraWebEvaluated((uintptr_t)data, json ? json : "null",
+  fluiduiWebEvaluated((uintptr_t)data, json ? json : "null",
                      error ? error->message : NULL);
   g_free(json);
   g_clear_object(&value);
   g_clear_error(&error);
 }
-void aurora_web_evaluate(void *view, const char *script, uintptr_t request) {
-  webkit_web_view_evaluate_javascript(((AuroraEmbeddedBrowser *)view)->browser,
+void fluidui_web_evaluate(void *view, const char *script, uintptr_t request) {
+  webkit_web_view_evaluate_javascript(((FluidUIEmbeddedBrowser *)view)->browser,
                                       script, -1, NULL, NULL, NULL,
                                       embedded_evaluated, (gpointer)request);
 }
-void aurora_web_close(void *view) {
-  AuroraEmbeddedBrowser *v = view;
+void fluidui_web_close(void *view) {
+  FluidUIEmbeddedBrowser *v = view;
   v->owner = 0;
   g_signal_handlers_disconnect_by_data(v->browser, v);
   webkit_web_view_stop_loading(v->browser);

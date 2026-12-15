@@ -117,12 +117,12 @@ func TestClippedCachedTextKeepsRawInkWithoutRealizingGlyphs(t *testing.T) {
 	b := &Backend{scale: 1, width: 400, height: 300, shared: &resources{}, text: cache}
 	b.clips = []clip{{box: fluidui.Rect{W: 100, H: 100}}}
 	b.textInks = map[textInkKey]inkBox{
-		{label: "Aurora", size: 14, weight: 400, w: 80, h: 20}: {x0: 2, y0: 2, x1: 70, y1: 18, any: true},
+		{label: "FluidUI", size: 14, weight: 400, w: 80, h: 20}: {x0: 2, y0: 2, x1: 70, y1: 18, any: true},
 	}
 	var rec Recording
 	b.Record(&rec, false)
 	b.dry = true // Exercise normal text preparation without submitting to a GPU.
-	b.Text(fluidui.Rect{X: 200, Y: 200, W: 80, H: 20}, "Aurora", 14, 400, color.NRGBA{A: 255}, false, 0)
+	b.Text(fluidui.Rect{X: 200, Y: 200, W: 80, H: 20}, "FluidUI", 14, 400, color.NRGBA{A: 255}, false, 0)
 	b.StopRecording()
 	if got := rec.Entries[0]; got.Raw != ([4]float32{202, 202, 270, 218}) || got.Ink != ([4]float32{}) {
 		t.Fatalf("cached text lost raw ink: %+v", got)
@@ -145,7 +145,7 @@ func TestTextEffectEscapesStaticGlyphBoundsWithoutCachingThem(t *testing.T) {
 	b.clips = []clip{{box: fluidui.Rect{W: 100, H: 100}}}
 	b.InkBegin()
 	effect := &cullingTextEffect{}
-	b.TextWithEffect(fluidui.Rect{X: 10, Y: 210, W: 80, H: 20}, "Aurora", 14, 400, color.NRGBA{A: 255}, false, 0, effect)
+	b.TextWithEffect(fluidui.Rect{X: 10, Y: 210, W: 80, H: 20}, "FluidUI", 14, 400, color.NRGBA{A: 255}, false, 0, effect)
 	ink := b.InkEnd()
 	if effect.calls == 0 || ink.W <= 0 || ink.Y >= 100 || b.Stats().Primitives == 0 {
 		t.Fatalf("effect was culled before its transform: calls=%d ink=%v primitives=%d", effect.calls, ink, b.Stats().Primitives)

@@ -30,7 +30,7 @@ func newGalleryMap(app *fluidui.UI, provider geomap.TileProvider, changed func(s
 	lifetime, cancel := context.WithCancel(context.Background())
 	m := &galleryMap{ui: app, index: geomap.NewCityIndex(geomap.BuiltinCities()), cancel: cancel, changed: changed}
 	source := geomap.OpenStreetMap()
-	source.UserAgent = "AuroraBorealisGallery/0.1 (+https://github.com/leaanthony/aurora)"
+	source.UserAgent = "FluidUIGallery/1.0 (+https://github.com/wailsapp/wails)"
 	if provider == nil {
 		provider = geomap.NewOSMProvider(source)
 	}

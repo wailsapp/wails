@@ -27,10 +27,10 @@ func withTestPasteboard(t *testing.T, action func(board objc.ID)) {
 
 func TestIOSClipboardFormats(t *testing.T) {
 	formats := map[string][]byte{
-		"application/x-aurora-rich-text+json": []byte(`{"Blocks":[]}`),
-		"text/html":                           []byte("<p><strong>雪🙂</strong></p>"),
-		"text/plain":                          []byte("雪🙂"),
-		"application/x-private":               {0, 1, 2},
+		"application/x-fluidui-rich-text+json": []byte(`{"Blocks":[]}`),
+		"text/html":                            []byte("<p><strong>雪🙂</strong></p>"),
+		"text/plain":                           []byte("雪🙂"),
+		"application/x-private":                {0, 1, 2},
 	}
 	withTestPasteboard(t, func(board objc.ID) {
 		if err := writeIOSBoard(board, formats); err != nil {
@@ -75,8 +75,8 @@ func TestIOSClipboardRefusesHugePayloads(t *testing.T) {
 func TestUniformTypes(t *testing.T) {
 	for name, want := range map[string]string{
 		"text/plain": "public.utf8-plain-text", "text/html": "public.html", "text/rtf": "public.rtf",
-		"text/markdown": "net.daringfireball.markdown", "application/x-aurora-rich-text+json": "net.aurora.rich-text.json",
-		"a/b": "net.aurora.clipboard.612f62",
+		"text/markdown": "net.daringfireball.markdown", "application/x-fluidui-rich-text+json": "net.fluidui.rich-text.json",
+		"a/b": "net.fluidui.clipboard.612f62",
 	} {
 		if got := uniformType(name); got != want {
 			t.Fatalf("%s: %s", name, got)

@@ -59,19 +59,19 @@ func TestAndroidRendererEndToEnd(t *testing.T) {
 	}
 	game := &inputGame{}
 	s := newAndroidSurface(t, Options{NewSession: func(Metrics) (Session, error) { return Session{Game: game}, nil }})
-	frame := func() { Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0) }
+	frame := func() { Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0) }
 
 	surfaceCreated()
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 64, 32, 2)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 64, 32, 2)
 	frame()
 	if s.result.Err() != nil || game.frames != 1 || game.size != [2]int{32, 16} {
 		t.Fatalf("first frame: err=%v frames=%d size=%v", s.result.Err(), game.frames, game.size)
 	}
 
 	// A finger: down, moved, and up in the same frame, which the next frame ends.
-	Java_com_wails_app_WailsGPUView_nativeTouch(nil, 0, 7, touchDown, 10, 10)
-	Java_com_wails_app_WailsGPUView_nativeTouch(nil, 0, 7, touchMoved, 20, 10)
-	Java_com_wails_app_WailsGPUView_nativeTouch(nil, 0, 7, touchUp, 20, 10)
+	Java_com_wails_app_FluidUIView_nativeTouch(nil, 0, 7, touchDown, 10, 10)
+	Java_com_wails_app_FluidUIView_nativeTouch(nil, 0, 7, touchMoved, 20, 10)
+	Java_com_wails_app_FluidUIView_nativeTouch(nil, 0, 7, touchUp, 20, 10)
 	frame()
 	if got := game.touches[len(game.touches)-1]; len(got) != 1 {
 		t.Fatalf("touches while down: %v", got)
@@ -83,11 +83,11 @@ func TestAndroidRendererEndToEnd(t *testing.T) {
 
 	// A mouse: pointer, right button, wheel. A button that does not change, and
 	// one past the last, change nothing.
-	Java_com_wails_app_WailsGPUView_nativePointer(nil, 0, 40, 20)
-	Java_com_wails_app_WailsGPUView_nativeButton(nil, 0, 2, 1) // right, as WailsGPUView numbers it
-	Java_com_wails_app_WailsGPUView_nativeButton(nil, 0, 2, 1)
-	Java_com_wails_app_WailsGPUView_nativeButton(nil, 0, 99, 1)
-	Java_com_wails_app_WailsGPUView_nativeScroll(nil, 0, 0, 2)
+	Java_com_wails_app_FluidUIView_nativePointer(nil, 0, 40, 20)
+	Java_com_wails_app_FluidUIView_nativeButton(nil, 0, 2, 1) // right, as FluidUIView numbers it
+	Java_com_wails_app_FluidUIView_nativeButton(nil, 0, 2, 1)
+	Java_com_wails_app_FluidUIView_nativeButton(nil, 0, 99, 1)
+	Java_com_wails_app_FluidUIView_nativeScroll(nil, 0, 0, 2)
 	s.enqueue(gpu.HostInput{Kind: "scroll", Scroll: gpu.ScrollEvent{DeltaY: 40, Precise: true}})
 	frame()
 	if game.cursor != [2]int{20, 10} || !game.right || game.wheel != 3 {
@@ -95,7 +95,7 @@ func TestAndroidRendererEndToEnd(t *testing.T) {
 	}
 
 	// Keys, text, and a key out of range.
-	Java_com_wails_app_WailsGPUView_nativeKey(nil, 0, 29, 1)
+	Java_com_wails_app_FluidUIView_nativeKey(nil, 0, 29, 1)
 	s.enqueue(gpu.HostInput{Kind: "key", Key: -1, Down: true})
 	s.enqueue(gpu.HostInput{Kind: "text", Text: "雪"})
 	frame()
@@ -104,22 +104,22 @@ func TestAndroidRendererEndToEnd(t *testing.T) {
 	}
 
 	// Losing the focus releases every key, button and finger.
-	Java_com_wails_app_WailsGPUView_nativeTouch(nil, 0, 8, touchDown, 1, 1)
+	Java_com_wails_app_FluidUIView_nativeTouch(nil, 0, 8, touchDown, 1, 1)
 	frame()
-	Java_com_wails_app_WailsGPUView_nativeVisible(nil, 0, 1, 0)
+	Java_com_wails_app_FluidUIView_nativeVisible(nil, 0, 1, 0)
 	frame()
 	if gpu.IsKeyPressed(gpu.KeyA) || gpu.IsMouseButtonPressed(gpu.MouseButtonRight) || len(game.touches[len(game.touches)-1]) != 0 {
 		t.Fatal("focus loss left input held")
 	}
 
 	// A hidden surface updates nothing.
-	Java_com_wails_app_WailsGPUView_nativeVisible(nil, 0, 0, 0)
+	Java_com_wails_app_FluidUIView_nativeVisible(nil, 0, 0, 0)
 	before := game.frames
 	frame()
 	if game.frames != before {
 		t.Fatal("a hidden surface was updated")
 	}
-	Java_com_wails_app_WailsGPUView_nativeVisible(nil, 0, 1, 1)
+	Java_com_wails_app_FluidUIView_nativeVisible(nil, 0, 1, 1)
 
 	// Pausing saves what the game has on the GPU; frames then wait. Resuming in
 	// the same context goes on, and a new context is given what was saved.
@@ -127,7 +127,7 @@ func TestAndroidRendererEndToEnd(t *testing.T) {
 	if !s.saved {
 		t.Fatal("nothing was saved")
 	}
-	Java_com_wails_app_WailsGPUView_nativeVisible(nil, 0, 1, 1)
+	Java_com_wails_app_FluidUIView_nativeVisible(nil, 0, 1, 1)
 	frame()
 	if s.saved || s.result.Err() != nil {
 		t.Fatalf("resume: saved=%v err=%v", s.saved, s.result.Err())

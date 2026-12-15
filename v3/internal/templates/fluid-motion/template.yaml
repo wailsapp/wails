@@ -3,7 +3,7 @@ shortname: fluid-motion
 title: Motion tour
 author: Wails
 description: Every kind of animation in one window, in one main.go you can copy from - presets, enter and exit, transitions and shaders, morphs, text, particles and glass.
-helpurl: https://github.com/wailsapp/wails-gpu
+helpurl: https://v3.wails.io/experimental/fluidui/
 version: v0.0.1
 wailsVersion: 3
 native: true

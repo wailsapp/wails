@@ -311,7 +311,7 @@ func dryRunTask(t *testing.T, name, goos, hasMakensis string, edit func(string) 
 
 // The README says Package writes the file Build does. On Windows that takes the same
 // task, for the icon, the manifest and no console. Web projects have their own Taskfile.
-func TestAuroraViewsBuildIsWhatPackagingBuilds(t *testing.T) {
+func TestFluidUIViewsBuildIsWhatPackagingBuilds(t *testing.T) {
 	unchanged := func(taskfile string) string { return taskfile }
 	windows := dryRunTask(t, "build", "windows", "false", unchanged)
 	for _, want := range []string{"wails3 generate syso", "-H windowsgui", "-tags production", `-o "bin/hello.exe"`, "-windowsfilename windows/icon.ico"} {
@@ -335,7 +335,7 @@ func TestAuroraViewsBuildIsWhatPackagingBuilds(t *testing.T) {
 }
 
 // dryRunTask passes EXTRA_TAGS=purego, so these are tags reaching go build.
-func TestAuroraViewsPassBuildTags(t *testing.T) {
+func TestFluidUIViewsPassBuildTags(t *testing.T) {
 	unchanged := func(taskfile string) string { return taskfile }
 	build := dryRunTask(t, "build", "darwin", "false", unchanged)
 	if want := "go build -tags production,purego "; !strings.Contains(build, want) {
@@ -354,7 +354,7 @@ func TestAuroraViewsPassBuildTags(t *testing.T) {
 	}
 }
 
-func TestAuroraViewsRunClearsWhatARebuildMovedAside(t *testing.T) {
+func TestFluidUIViewsRunClearsWhatARebuildMovedAside(t *testing.T) {
 	source, err := os.ReadFile(legacyViewsTaskfile)
 	if err != nil {
 		t.Fatal(err)
@@ -364,7 +364,7 @@ func TestAuroraViewsRunClearsWhatARebuildMovedAside(t *testing.T) {
 	}
 }
 
-func TestAuroraViewsPackagePlans(t *testing.T) {
+func TestFluidUIViewsPackagePlans(t *testing.T) {
 	unchanged := func(taskfile string) string { return taskfile }
 	linuxAppImageStep := "No AppImage, as those can only be built on Linux."
 	if runtime.GOOS == "linux" {

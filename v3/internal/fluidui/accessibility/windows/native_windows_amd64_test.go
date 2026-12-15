@@ -24,7 +24,7 @@ func nativeTestAdapter(t *testing.T) (*Adapter, uintptr) {
 	}
 	t.Cleanup(func() { ole32.NewProc("CoUninitialize").Call() })
 	class := win.StringToUTF16Ptr("STATIC")
-	name := win.StringToUTF16Ptr("Aurora accessibility test")
+	name := win.StringToUTF16Ptr("FluidUI accessibility test")
 	hwnd, _, err := user32.NewProc("CreateWindowExW").Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(name)), 0x00cf0000, 0, 0, 300, 200, 0, 0, 0, 0)
 	if hwnd == 0 {
 		t.Fatalf("create test HWND: %v", err)

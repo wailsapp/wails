@@ -10,7 +10,7 @@ import (
 	"os"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/borealis"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/internal/fluidui/stage"
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -40,7 +40,7 @@ func main() {
 		OnError: func(err error) { log.Print(err) },
 		NewView: func() (*window.View, *fluidui.DockWorkspace, error) {
 			state.Detached++
-			d, err := aurorademo.NewWorkspace(false)
+			d, err := fluiduidemo.NewWorkspace(false)
 			if err != nil {
 				return nil, nil, err
 			}
@@ -52,7 +52,7 @@ func main() {
 		Window:  application.WebviewWindowOptions{Title: "FluidUI tab cancellation audit", Width: 1000, Height: 700},
 		OnError: func(err error) { log.Fatal(err) },
 		NewView: func() (*window.View, error) {
-			d, err := aurorademo.NewWorkspace(false)
+			d, err := fluiduidemo.NewWorkspace(false)
 			if err != nil {
 				return nil, err
 			}

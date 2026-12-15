@@ -1,6 +1,6 @@
 # Current Android browser acceptance
 
-[Issue #114](https://github.com/taliesin-ai/aurora/issues/114) verifies application
+[Issue #114](https://github.com/wailsapp/wails/issues/114) verifies application
 source `42253800b8`, including mixed GPU batches, unmanaged glyph pages and current
 parent lookup. WASM SHA256:
 `5c215688541f82cabd07458d35133eff0348cd9683d533e6b4fe742f286d96e7`.
@@ -57,7 +57,7 @@ editing/recovery. `FLUIDUI_ANDROID_KEYMAP` supplies screenshot-reviewed physical
 `h`, `i`, `Space`, `Delete` points and the hash of `acceptance-screen.png`.
 
 `browser-android-cjk.mjs` requires `FLUIDUI_CJK_MODE=off` or `on`, configured only
-in the disposable clone. It checks `same`, `plain`, `aurora` in both themes.
+in the disposable clone. It checks `same`, `plain`, `fluidui` in both themes.
 For each label, supply `keys-<label>.json` (screenshot basename/hash and physical
 `n`, `i`, `h`, `a`, `o` points) and `candidate-<label>.json` (screenshot
 basename/hash and candidate `point`). It waits 120 seconds for each map. Reuse
@@ -78,4 +78,4 @@ physical-device performance. Light cold predates only browser-version metadata;
 its executed source is retained. Dark/CJK report Chrome 133.0.6943.137 directly.
 All owned processes exited; source AVD fingerprints remained unchanged. The
 historical root WASM test compile blocker is fixed by
-[issue #115](https://github.com/taliesin-ai/aurora/issues/115).
+[issue #115](https://github.com/wailsapp/wails/issues/115).

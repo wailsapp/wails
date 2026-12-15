@@ -53,7 +53,7 @@ def main():
         parser.error(f'display {args.display} is already reserved')
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='aurora-ime-') as directory:
+    with tempfile.TemporaryDirectory(prefix='fluidui-ime-') as directory:
         private = Path(directory)
         for name in ('config', 'cache', 'data', 'runtime'):
             (private / name).mkdir(mode=0o700)
@@ -82,7 +82,7 @@ def main():
                 raise RuntimeError('private Xvfb did not become ready')
             with (output / 'session.log').open('w') as log:
                 session = subprocess.Popen(['dbus-run-session', '--', 'bash', '-eu', '-c', SESSION,
-                                            'aurora-ime', str(Path(__file__).with_suffix('.mjs'))],
+                                            'fluidui-ime', str(Path(__file__).with_suffix('.mjs'))],
                                            env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
                 processes.append(session)
                 result = session.wait(timeout=180)

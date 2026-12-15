@@ -27,7 +27,7 @@ try {
         update = 0;
       window.orderTrace = [];
       window.orderArmed = false;
-      window.auroraOrderTrace = (phase, key, frame, open) => {
+      window.fluiduiOrderTrace = (phase, key, frame, open) => {
         if (phase === "update") update = frame;
         if (window.orderArmed && window.orderTrace.length < 4096)
           window.orderTrace.push({
@@ -62,12 +62,12 @@ try {
         `${process.env.FLUIDUI_WEB_URL || "http://127.0.0.1:8863/"}?section=shared-controls&test=1`,
       );
       await page.waitForFunction(
-        () => document.documentElement.dataset.auroraReady === "true",
+        () => document.documentElement.dataset.fluiduiReady === "true",
         null,
         { timeout: 60000 },
       );
       const w = await page.evaluate(() =>
-        JSON.parse(auroraInspect()).widgets.find(
+        JSON.parse(fluiduiInspect()).widgets.find(
           (w) => w.id === "gallery-section-picker::input",
         ),
       );
@@ -77,25 +77,25 @@ try {
       );
       await page.waitForFunction(
         () =>
-          JSON.parse(auroraInspect()).widgets.find(
+          JSON.parse(fluiduiInspect()).widgets.find(
             (w) => w.id === "gallery-section-picker::input",
           ).focused,
       );
       const label = await page.evaluate(
         () =>
-          JSON.parse(auroraInspect()).widgets.find(
+          JSON.parse(fluiduiInspect()).widgets.find(
             (w) => w.id === "gallery-section-picker::input",
           ).text,
       );
       await page.keyboard.press("Control+a");
       await page.waitForFunction((n) => {
-        const s = JSON.parse(auroraInspect()).selection;
+        const s = JSON.parse(fluiduiInspect()).selection;
         return s[0] === 0 && s[1] === n;
       }, label.length);
       await page.keyboard.type("Map");
       await page.waitForFunction(
         () =>
-          JSON.parse(auroraInspect()).widgets.find(
+          JSON.parse(fluiduiInspect()).widgets.find(
             (w) => w.id === "gallery-section-picker::input",
           ).text === "Map",
       );
@@ -112,7 +112,7 @@ try {
       );
       const result = await page.evaluate(() => ({
         trace: orderTrace,
-        snapshot: JSON.parse(auroraInspect()),
+        snapshot: JSON.parse(fluiduiInspect()),
       }));
       reports.push({ trial, ...result });
       await page.screenshot({

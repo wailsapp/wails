@@ -45,9 +45,9 @@ static int dispatch(struct ei *ei) {
 
 int main(int argc, char **argv) {
     const char *runtime = getenv("XDG_RUNTIME_DIR");
-    if (argc != 2 || !runtime || strncmp(runtime, "/tmp/aurora-border-runtime.", 26) != 0) return 2;
+    if (argc != 2 || !runtime || strncmp(runtime, "/tmp/fluidui-border-runtime.", 26) != 0) return 2;
     struct ei *ei = ei_new_sender(NULL);
-    ei_configure_name(ei, "Aurora isolated tab cancellation probe");
+    ei_configure_name(ei, "FluidUI isolated tab cancellation probe");
     if (ei_setup_backend_fd(ei, atoi(argv[1])) != 0) return 3;
     struct pollfd fd = {.fd = ei_get_fd(ei), .events = POLLIN};
     for (int i = 0; i < 100 && (!pointer || !keyboard); i++) {

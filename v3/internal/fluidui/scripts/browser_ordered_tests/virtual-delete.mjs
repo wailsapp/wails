@@ -22,11 +22,11 @@ try {
       `${process.env.FLUIDUI_WEB_URL}?section=shared-controls&test=1`,
     );
     await page.waitForFunction(
-      () => document.documentElement.dataset.auroraReady === "true",
+      () => document.documentElement.dataset.fluiduiReady === "true",
     );
     const bounds = await page.evaluate(
       () =>
-        JSON.parse(auroraInspect()).widgets.find((w) => w.id === "shared-name")
+        JSON.parse(fluiduiInspect()).widgets.find((w) => w.id === "shared-name")
           .bounds,
     );
     await page.touchscreen.tap(
@@ -55,14 +55,14 @@ try {
     await page.keyboard.type("X");
     await page.waitForFunction(
       () =>
-        JSON.parse(auroraInspect()).widgets.find((w) => w.id === "shared-name")
-          .text === "Aurora workspacX",
+        JSON.parse(fluiduiInspect()).widgets.find((w) => w.id === "shared-name")
+          .text === "FluidUI workspacX",
     );
     Object.assign(
       report,
       await page.evaluate(() => ({
         events: virtualDeleteEvents,
-        snapshot: JSON.parse(auroraInspect()),
+        snapshot: JSON.parse(fluiduiInspect()),
         coarse: matchMedia("(pointer: coarse)").matches,
       })),
     );
@@ -81,18 +81,18 @@ try {
     await page.keyboard.press("Control+z");
     await page.waitForFunction(
       () =>
-        JSON.parse(auroraInspect()).widgets.find((w) => w.id === "shared-name")
-          .text === "Aurora workspac",
+        JSON.parse(fluiduiInspect()).widgets.find((w) => w.id === "shared-name")
+          .text === "FluidUI workspac",
     );
     await page.keyboard.press("Control+z");
     await page.waitForFunction(
       () =>
-        JSON.parse(auroraInspect()).widgets.find((w) => w.id === "shared-name")
-          .text === "Aurora workspace",
+        JSON.parse(fluiduiInspect()).widgets.find((w) => w.id === "shared-name")
+          .text === "FluidUI workspace",
     );
     report.undo = await page.evaluate(
       () =>
-        JSON.parse(auroraInspect()).widgets.find((w) => w.id === "shared-name")
+        JSON.parse(fluiduiInspect()).widgets.find((w) => w.id === "shared-name")
           .text,
     );
   } catch (error) {
@@ -101,7 +101,7 @@ try {
     report.state = await page
       .evaluate(() => ({
         events: globalThis.virtualDeleteEvents,
-        snapshot: globalThis.auroraInspect?.(),
+        snapshot: globalThis.fluiduiInspect?.(),
       }))
       .catch((e) => ({ error: String(e) }));
   } finally {

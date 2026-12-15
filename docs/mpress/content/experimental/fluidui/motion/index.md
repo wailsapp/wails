@@ -9,8 +9,8 @@ FluidUI draws every widget on the GPU, so anything on screen can move: a card ca
 
 ![A frosted glass pane over a wave of particles that turns in 3D and shifts from gold to teal; the pane blurs the wave as it passes behind](/assets/guides/motion/glass.webp)
 
-@note{type="caution" title="Early access"}
-FluidUI is a private preview in the `wailsapp/wails-gpu` repository. It is not in a Wails release, so the `wails3` you need comes from that repository.
+@note{type="caution" title="Experimental"}
+FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) before you follow this page.
 
 @end
 

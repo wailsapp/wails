@@ -34,7 +34,7 @@ func checkNativeCollectionAttributes(t *testing.T, ctx context.Context, adapter 
 		if _, exists := attributes["posinset"]; exists {
 			t.Fatalf("list container claims a member position: %v", attributes)
 		}
-		const barrier = "org.aurora.Test.CollectionPublication"
+		const barrier = "org.fluidui.Test.CollectionPublication"
 		if err := adapter.conn.Emit(rootPath, barrier); err != nil {
 			t.Fatal(err)
 		}

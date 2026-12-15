@@ -1,11 +1,11 @@
 "use strict";
 
 const status = document.getElementById("status");
-window.auroraReady = () => {
+window.fluiduiReady = () => {
   status.hidden = true;
-  document.documentElement.dataset.auroraReady = "true";
+  document.documentElement.dataset.fluiduiReady = "true";
 };
-window.auroraFailed = (message) => {
+window.fluiduiFailed = (message) => {
   status.hidden = false;
   status.classList.add("error");
   status.textContent = `FluidUI could not open: ${message}`;
@@ -14,12 +14,12 @@ window.auroraFailed = (message) => {
 (async () => {
   try {
     const go = new Go();
-    const response = await fetch("aurora.wasm");
+    const response = await fetch("fluidui.wasm");
     if (!response.ok) throw new Error(`Application download failed (${response.status})`);
     // ArrayBuffer also works on static hosts that omit application/wasm.
     const {instance} = await WebAssembly.instantiate(await response.arrayBuffer(), go.importObject);
     await go.run(instance);
   } catch (error) {
-    window.auroraFailed(error.message || String(error));
+    window.fluiduiFailed(error.message || String(error));
   }
 })();

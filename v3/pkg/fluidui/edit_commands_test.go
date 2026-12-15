@@ -6,7 +6,7 @@ import (
 )
 
 func TestEditCommandUsesExistingSelectionAndHistory(t *testing.T) {
-	app, w := textEditFixture(t, InputKind, "Aurora")
+	app, w := textEditFixture(t, InputKind, "Widget")
 	dispatch := func(c EditCommand) {
 		t.Helper()
 		if ok, err := app.DispatchEditCommand(app.CurrentEditTarget(), c); !ok || err != nil {
@@ -17,7 +17,7 @@ func TestEditCommandUsesExistingSelectionAndHistory(t *testing.T) {
 	expectSelection(t, app, 0, 6)
 	app.TextInput("你好")
 	dispatch(EditUndo)
-	if w.Text != "Aurora" {
+	if w.Text != "Widget" {
 		t.Fatal(w.Text)
 	}
 	dispatch(EditRedo)
@@ -29,7 +29,7 @@ func TestEditCommandUsesExistingSelectionAndHistory(t *testing.T) {
 func TestEditCommandRejectsStaleRegistrationFocusAndUI(t *testing.T) {
 	for _, scenario := range []string{"same pointer", "same ID", "focus", "UI", "disabled", "hidden"} {
 		t.Run(scenario, func(t *testing.T) {
-			app, w := textEditFixture(t, InputKind, "Aurora")
+			app, w := textEditFixture(t, InputKind, "Widget")
 			target := app.CurrentEditTarget()
 			switch scenario {
 			case "same pointer", "same ID":

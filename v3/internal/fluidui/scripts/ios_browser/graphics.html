@@ -1,7 +1,7 @@
 <script>
 // Explicit lifecycle-test graphics stress; this page never edits app input.
 (() => {
-  const audit = window.auroraGraphicsAudit = {
+  const audit = window.fluiduiGraphicsAudit = {
     pageID: crypto.randomUUID(), available: false, lost: 0, ack: 0, error: null,
   };
   let extension, polling = false;
@@ -11,7 +11,7 @@
     try {
       if (!extension) {
         const canvas = document.querySelector('canvas');
-        if (!canvas || typeof auroraInspect !== 'function') return;
+        if (!canvas || typeof fluiduiInspect !== 'function') return;
         extension = canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context');
         if (!extension) return;
         canvas.addEventListener('webglcontextlost', () => audit.lost++);

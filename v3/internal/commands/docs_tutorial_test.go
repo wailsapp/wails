@@ -20,7 +20,7 @@ func TestNotesTutorialBuildsAtEveryStep(t *testing.T) {
 	if _, err := os.Stat(filepath.Join("..", "fluidui", "gpu")); err != nil {
 		t.Skip("the renderer is not prepared in this checkout: " + err.Error())
 	}
-	page, err := os.ReadFile(filepath.Join("..", "..", "..", "docs", "mpress", "content", "tutorials", "05-notes-gpu.md"))
+	page, err := os.ReadFile(filepath.Join("..", "..", "..", "docs", "mpress", "content", "tutorials", "05-notes-fluidui.md"))
 	if err != nil {
 		t.Fatal(err)
 	}

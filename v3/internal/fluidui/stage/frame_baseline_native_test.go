@@ -10,7 +10,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/gallery"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpudraw"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -41,14 +41,14 @@ func frameScenarios() []frameScenario {
 			g.UI.PointerMove(x, y)
 			g.Invalidate()
 		}},
-		{name: "hover sweep (aurora workspace)", frames: 240, build: auroraWorkspace, step: func(g *Stage, frame int) {
+		{name: "hover sweep (fluidui workspace)", frames: 240, build: fluiduiWorkspace, step: func(g *Stage, frame int) {
 			x := float64(20 + frame*5%(scenarioWidth-40))
 			y := float64(60 + frame*3%(scenarioHeight-120))
 			g.UI.PointerMove(x, y)
 			g.Invalidate()
 		}},
-		{name: "idle spinner (aurora workspace)", frames: 240, build: func() *fluidui.UI {
-			app := auroraWorkspace()
+		{name: "idle spinner (fluidui workspace)", frames: 240, build: func() *fluidui.UI {
+			app := fluiduiWorkspace()
 			if err := app.Add(&fluidui.Widget{ID: "scenario-spinner", Kind: fluidui.SpinnerKind, Bounds: fluidui.Rect{X: scenarioWidth - 40, Y: 12, W: 20, H: 20}}); err != nil {
 				panic(err)
 			}
@@ -80,8 +80,8 @@ func frameScenarios() []frameScenario {
 	}
 }
 
-func auroraWorkspace() *fluidui.UI {
-	d, err := aurorademo.NewWorkspace(false)
+func fluiduiWorkspace() *fluidui.UI {
+	d, err := fluiduidemo.NewWorkspace(false)
 	if err != nil {
 		panic(err)
 	}

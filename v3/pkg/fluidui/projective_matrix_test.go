@@ -108,7 +108,7 @@ func TestPerspectiveTransitionInterpolatesInverseDistanceAndMorphSnapshot(t *tes
 
 func TestProjectedCaretAccessibilityAndNativeBrowserGeometry(t *testing.T) {
 	app := NewUI()
-	field := NewInput("text", InputProps{Value: "Aurora"})
+	field := NewInput("text", InputProps{Value: "FluidUI"})
 	field.Widget.Bounds = Rect{X: 24, Y: 30, W: 220, H: 32}
 	field.Widget.Flex = nil
 	parent := NewFlex("panel", FlexStyle{}, field)

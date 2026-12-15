@@ -19,20 +19,20 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     try {
       await page.goto(`${process.env.FLUIDUI_WEB_URL || 'http://127.0.0.1:8840/'}?section=shared-controls&test=1`);
-      await page.waitForFunction(() => document.documentElement.dataset.auroraReady === 'true', null, { timeout: 60000 });
+      await page.waitForFunction(() => document.documentElement.dataset.fluiduiReady === 'true', null, { timeout: 60000 });
       const read = () => page.evaluate(() => ({
-        widget: JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name'),
+        widget: JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name'),
         input: { value: document.getElementById('ebitengine-textinput').value, rect: document.getElementById('ebitengine-textinput').getBoundingClientRect().toJSON() },
         window: { screenX, screenY, innerWidth, innerHeight, outerWidth, outerHeight },
       }));
-      const original = await page.evaluate(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name'));
+      const original = await page.evaluate(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name'));
       const windows = command('xdotool', ['search', '--onlyvisible', '--name', 'FluidUI.*Borealis']).trim().split('\n');
       command('xdotool', ['windowfocus', '--sync', windows.at(-1)]);
       await page.mouse.click(original.bounds.X + 20, original.bounds.Y + original.bounds.H / 2);
-      await page.waitForFunction(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').focused);
+      await page.waitForFunction(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').focused);
       command('xdotool', ['key', 'ctrl+a']);
       await page.waitForFunction(length => {
-        const { selection } = JSON.parse(auroraInspect());
+        const { selection } = JSON.parse(fluiduiInspect());
         return selection[0] === 0 && selection[1] === length;
       }, Array.from(original.text).length);
       command('ibus', ['engine', 'libpinyin']);
@@ -73,13 +73,13 @@ try {
       const popupAckMS = Date.now() - popupStart;
       command('import', ['-window', 'root', `${output}/${colorScheme}-candidate.png`]);
       command('xdotool', ['key', 'space']);
-      await page.waitForFunction(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').text === '你好');
+      await page.waitForFunction(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').text === '你好');
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const committed = await read();
       assert.ok(Math.abs(anchor.x - committed.input.rect.x) <= 1 && Math.abs(anchor.y - committed.input.rect.y) <= 1, 'candidate anchor only moved after commit');
       await page.screenshot({ path: `${output}/${colorScheme}-committed.png` });
       command('xdotool', ['key', 'ctrl+z']);
-      await page.waitForFunction(text => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').text === text, original.text);
+      await page.waitForFunction(text => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').text === text, original.text);
       assert.deepEqual(errors, []);
       report.cases.push({ colorScheme, passed: true, composing, committed, popup, popupAckMS, undo: true });
     } catch (error) {

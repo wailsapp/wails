@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/internal/fluidui/stage"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"github.com/wailsapp/wails/v3/pkg/fluidui/window"
@@ -81,7 +81,7 @@ func (p *interactionProbe) prepare() error {
 	if err != nil {
 		return err
 	}
-	sample, register := aurorademo.StructuralMorphSample(app, func(message string) { log.Fatal(message) })
+	sample, register := fluiduidemo.StructuralMorphSample(app, func(message string) { log.Fatal(message) })
 	if err := ws.AddPanel(fluidui.DockPanel{ID: "load-morph", Title: "Controls", Content: sample.Padding(16)}, fluidui.DockTarget{Node: "documents", Index: -1}); err != nil {
 		return err
 	}

@@ -1,6 +1,6 @@
 # Italic atlas precision (#105)
 
-Issue: <https://github.com/taliesin-ai/aurora/issues/105>. This resolves the
+Issue: <https://github.com/wailsapp/wails/issues/105>. This resolves the
 independent italic-atlas control retained by `agui-vts`, separately from the
 earlier positioned-text reference correction in [manifest.json](../artifacts/text-pixel-oracle/manifest.json).
 
@@ -41,7 +41,7 @@ On Linux's test-only llvmpipe device, the final source passes strict comparisons
   output, unaligned-buffer and memory-guard tests; `go vet ./gpudraw ./stage`.
 
 The old group-opacity clip comparison fails identically on baseline and initial
-candidate. Issue [#107](https://github.com/taliesin-ai/aurora/issues/107) proves
+candidate. Issue [#107](https://github.com/wailsapp/wails/issues/107) proves
 and corrects that independent oracle; the final GPU run includes its unchanged
 production renderer and strict corrected comparison. The ordinary whole
 `stage` unit invocation encounters its existing ungated menu GPU test before

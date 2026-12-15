@@ -19,7 +19,7 @@ func requireBrowserClipboard(t *testing.T) {
 func TestBrowserClipboardTextRoundTrip(t *testing.T) {
 	requireBrowserClipboard(t)
 	c := New()
-	const want = "Aurora café 世界 👩🏽‍💻\nsecond line"
+	const want = "FluidUI café 世界 👩🏽‍💻\nsecond line"
 	if err := c.WriteText(want); err != nil {
 		t.Fatal(err)
 	}
@@ -35,18 +35,18 @@ func TestBrowserClipboardHTMLRoundTrip(t *testing.T) {
 	requireBrowserClipboard(t)
 	c := New()
 	if err := c.WriteFormats(map[string][]byte{
-		"text/plain": []byte("Aurora rich text"),
-		"text/html":  []byte("<p>Aurora <strong>rich</strong> text</p>"),
+		"text/plain": []byte("FluidUI rich text"),
+		"text/html":  []byte("<p>FluidUI <strong>rich</strong> text</p>"),
 	}); err != nil {
 		t.Fatal(err)
 	}
-	mime, body, err := c.ReadFormats([]string{"application/x-aurora-rich-document", "text/html", "text/plain"})
+	mime, body, err := c.ReadFormats([]string{"application/x-fluidui-rich-document", "text/html", "text/plain"})
 	// Browsers may normalize the HTML envelope; semantic markup must survive.
 	if err != nil || mime != "text/html" || !strings.Contains(string(body), "<strong>rich</strong>") {
 		t.Fatalf("ReadFormats = %q, %q, %v", mime, body, err)
 	}
 	mime, body, err = c.ReadFormats([]string{"text/plain"})
-	if err != nil || mime != "text/plain" || string(body) != "Aurora rich text" {
+	if err != nil || mime != "text/plain" || string(body) != "FluidUI rich text" {
 		t.Fatalf("plain ReadFormats = %q, %q, %v", mime, body, err)
 	}
 }

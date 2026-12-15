@@ -1,6 +1,6 @@
 ---
 title: "Windows"
-description: "A second window, how a window looks, web and GPU windows together, and what is beyond the window: menus, tray, dialogs and notifications."
+description: "A second window, how a window looks, web and FluidUI windows together, and what is beyond the window: menus, tray, dialogs and notifications."
 slug: "experimental/fluidui/windows"
 sourcePath: "experimental/fluidui/windows.md"
 ---
@@ -125,7 +125,7 @@ every drop, with the ID of the element in `DropTargetDetails`.
 An option that means nothing here says so in the log rather than doing nothing quietly, and
 so do calls such as `ExecJS`.
 
-| Options | On a GPU window |
+| Options | On a FluidUI window |
 | --- | --- |
 | `Mac.Backdrop`, `DisableShadow`, `CornerRadius`, `TitleBar`, `Appearance`, `InvisibleTitleBarHeight`, `WindowLevel`, `CollectionBehavior`, `TabbingMode`, `LiquidGlass`, `WindowClass`, `PanelPreferences` | Work. A frameless window has square corners unless you set `CornerRadius`, where a web one is rounded |
 | `Mac.WebviewPreferences`, `Mac.EnableFraudulentWebsiteWarnings` | Web only |
@@ -135,11 +135,11 @@ so do calls such as `ExecJS`.
 | `Linux.WebviewGpuPolicy` | Web only |
 | `Linux.Icon`, `WindowIsTranslucent`, `WindowDidMoveDebounceMS` | Do nothing on any Linux window today: use the application's icon and `BackgroundType` |
 
-## Web and GPU windows together
+## Web and FluidUI windows together
 
 A web window can sit beside these. `app.Window.NewWithOptions` opens one in the same
 application, `app.Event.Emit` reaches both, and `app.Event.On` hears both. Calls that
-need a web page, such as `ExecJS` or `SetURL`, do nothing on a GPU window and log a warning.
+need a web page, such as `ExecJS` or `SetURL`, do nothing on a FluidUI window and log a warning.
 
 ## Beyond the window
 
@@ -228,7 +228,7 @@ Windows and Linux, as it does for a web window, and on macOS the menu is at the 
 screen anyway. `KeyBinding` works anywhere in the window: `UI.OnKey` hears a key first, and
 what a focused field types goes to the field. A dialog that waits for an answer belongs in
 an action, and `AttachToWindow` keeps it on top of the window on Linux. A tray icon can open
-a GPU window too, with `tray.AttachWindow`.
+a FluidUI window too, with `tray.AttachWindow`.
 
 A title that depends on what the user chose follows a property with `BindTitle`, and
 `BindDescription` does the same for the line under it. They work on a `Dialog`,

@@ -1,5 +1,5 @@
 {
-  "issue": "https://github.com/taliesin-ai/aurora/issues/108",
+  "issue": "https://github.com/wailsapp/wails/issues/108",
   "sourceBase": "a6fb57886e5d0ff911a942638b854b6136e016e9",
   "productionChanges": false,
   "toolchain": "go1.26.5 js/wasm, CGO_ENABLED=0",
@@ -31,7 +31,7 @@
     "typesettingManifestSHA256": "a715e1c2f3c09e5d667e5733a98be90ad9ec67022e7a102b259efc382129f84d"
   },
   "bundleSHA256": {
-    "aurora.wasm": "298060b47893b0a6cfbf6b12de8467e3484e6bda682ff1396b336c2e9083f046",
+    "fluidui.wasm": "298060b47893b0a6cfbf6b12de8467e3484e6bda682ff1396b336c2e9083f046",
     "gpudraw-pixels.wasm": "1e9ee27a05f245b95542d45734630f5ad3f65c81dc57cfe2d6f572697c71be58",
     "clipboard-test.wasm": "8e6f3eb76a340e746cb5048beea9ba345632788072784fe1e6a2d0b874fa6cfa",
     "wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",

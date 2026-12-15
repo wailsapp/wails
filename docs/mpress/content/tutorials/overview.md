@@ -19,7 +19,7 @@ After your first app, follow the desktop lessons in this order:
 | [TODO list](/tutorials/02-todo-vanilla/) | Creating, updating and deleting application data |
 | [Notes app](/tutorials/03-notes-vanilla/) | Using native dialogs and saving data to files |
 | [Self-updating app](/tutorials/04-self-update-a-wails-app/) | Checking and applying updates from GitHub Releases |
-| [Notes in Go with FluidUI](/tutorials/05-notes-gpu/) | Writing a whole application in Go with no web frontend, drawn by the GPU and stored in SQLite (early access) |
+| [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/) | Writing a whole application in Go with no web frontend, drawn by the GPU and stored in SQLite (experimental) |
 
 For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/). Mobile support is experimental.
 

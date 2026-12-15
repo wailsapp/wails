@@ -93,7 +93,7 @@ class ObserverErrnoTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.directory = tempfile.TemporaryDirectory(prefix="aurora-observer-abi-")
+        cls.directory = tempfile.TemporaryDirectory(prefix="fluidui-observer-abi-")
         cls.addClassCleanup(cls.directory.cleanup)
         cls.root = pathlib.Path(cls.directory.name)
         (cls.root / "provider.c").write_text(PROVIDER)

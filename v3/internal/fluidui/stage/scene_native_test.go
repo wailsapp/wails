@@ -51,9 +51,9 @@ func checkSceneNative(t *testing.T, dark bool, scale float64) {
 	}
 	pages := fluidui.Pages("pages", nav).
 		Scene(fluidui.SceneTransition{Effect: fluidui.TransitionSlide, Angle: 90, Timing: fluidui.Transition{Duration: 1, Easing: fluidui.EaseLinear}}).
-		Page("home", page("home", "Good morning", fluidui.Card("recent", fluidui.Text("recent-name", "Aurora redesign")).Width(fluidui.Px(220)).SceneKey("project"),
+		Page("home", page("home", "Good morning", fluidui.Card("recent", fluidui.Text("recent-name", "FluidUI redesign")).Width(fluidui.Px(220)).SceneKey("project"),
 			fluidui.Text("home-only-home", "Visits 1,204"))).
-		Page("projects", page("projects", "Projects", fluidui.Card("open", fluidui.Text("open-name", "Aurora redesign").FontSize(20), fluidui.Text("open-note", "Eleven screens")).SceneKey("project")))
+		Page("projects", page("projects", "Projects", fluidui.Card("open", fluidui.Text("open-name", "FluidUI redesign").FontSize(20), fluidui.Text("open-note", "Eleven screens")).SceneKey("project")))
 	if err := app.AddTree(fluidui.FlexColumn("root", pages).Size(w, h)); err != nil {
 		t.Fatal(err)
 	}

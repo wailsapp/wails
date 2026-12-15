@@ -780,7 +780,7 @@ The final prototype passed 144 focused text and 24 complete-gallery candidate/re
 
 ### Live tree-query contracts: two shortcuts rejected (2026-11-02)
 
-[Issue #96](https://github.com/taliesin-ai/aurora/issues/96) profiled the current
+[Issue #96](https://github.com/wailsapp/wails/issues/96) profiled the current
 gallery at `8dd7ea0d0c` after the ordered-input changes. Its diagnostic run
 completed 149 new-size swaps in 8.005 seconds (18.61 Hz), with 183 cached swaps
 counted separately. Host busy time was 9.6%. Of 7.59 sampled CPU seconds,
@@ -833,7 +833,7 @@ tabs and modal scope. No test tolerance or existing assertion was relaxed.
 [The bounded evidence](../artifacts/tree-query-contracts/manifest.json) includes
 all measured runs, rejected patches and test logs. Raw traces remain under
 `outputs/external-border/` and `outputs/paint-order/` at the repository root.
-[Issue #97](https://github.com/taliesin-ai/aurora/issues/97) retains the wider
+[Issue #97](https://github.com/wailsapp/wails/issues/97) retains the wider
 resize task; neither these tests nor this investigation completes it.
 
 ## Rejected contiguous AT-SPI snapshot prototype (#97)
@@ -888,7 +888,7 @@ each actual new-size critical path before selecting another small hotspot.
 
 [Bounded receipts and the rejected-source hash](../artifacts/resize-snapshot-97/manifest.json)
 retain the full native-workload source/binary identities, every ABBA run and the diagnostic
-baseline. [Issue #97](https://github.com/taliesin-ai/aurora/issues/97) remains open;
+baseline. [Issue #97](https://github.com/wailsapp/wails/issues/97) remains open;
 the original usable/60 Hz resize objective remains unfinished. This discarded
 Linux-specific prototype was not run on macOS or Windows.
 
@@ -947,7 +947,7 @@ workload and rejected: it did not establish a repeatable resize improvement.
 Only the opt-in observation-readiness instrumentation was retained.
 [Uniform-cache results](../artifacts/resize-uniform-cache-97/manifest.json) record
 the experiment. Tracing itself does not complete
-[issue #97](https://github.com/taliesin-ai/aurora/issues/97) or the original
+[issue #97](https://github.com/wailsapp/wails/issues/97) or the original
 usable/60 Hz resize requirement.
 
 [Trace usage and interpretation](../wailsui/cmd/nativeperf/resize_trace/README.md)
@@ -1032,7 +1032,7 @@ Fresh-layout, input, selection, composition and closed-renderer checks pass,
 as do core/FluidUI/gallery race suites. Five native GPU test groups pass on
 actual Linux, macOS and Windows, with 133/133 test nodes per host. Their
 single-click timing prerequisites were separately corrected in
-[issue #110](https://github.com/taliesin-ai/aurora/issues/110), retaining every
+[issue #110](https://github.com/wailsapp/wails/issues/110), retaining every
 original selection and pixel assertion. A pre-existing combined line-number and
 typography discrepancy was tracked separately in issue #111. Its later correction
 recomputes the gutter after installing current typography and passes 24 focused

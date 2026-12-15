@@ -4,16 +4,16 @@ package gpudraw
 
 import (
 	"fmt"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"image"
 	"testing"
 )
 
-func TestAuroraApplicationGPU(t *testing.T) {
+func TestFluidUIApplicationGPU(t *testing.T) {
 	for _, dark := range []bool{false, true} {
-		d, err := aurorademo.NewApplication(dark)
+		d, err := fluiduidemo.NewApplication(dark)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -22,7 +22,7 @@ func TestAuroraApplicationGPU(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		r, err := fluidui.NewGPURenderer(uihost.Key{}, 1280, 820, 1, aurorademo.ApplicationTheme(dark), b)
+		r, err := fluidui.NewGPURenderer(uihost.Key{}, 1280, 820, 1, fluiduidemo.ApplicationTheme(dark), b)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -42,7 +42,7 @@ func TestAuroraApplicationGPU(t *testing.T) {
 				}
 				r.Clear()
 				d.UI.Draw(r)
-				saveAurora(t, textImagePixels(b.Image()), size, fmt.Sprintf("studio-%s-%dx%d-dark-%t", page, size.X, size.Y, dark))
+				saveFluidUI(t, textImagePixels(b.Image()), size, fmt.Sprintf("studio-%s-%dx%d-dark-%t", page, size.X, size.Y, dark))
 			}
 		}
 	}

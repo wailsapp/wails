@@ -3,7 +3,7 @@
 FluidUI includes a module of OpenStreetMap-backed map primitives. One shared
 implementation feeds two renderers:
 
-- [`fluidui.NewMap`](../aurora/map.go) / [`fluidui.NewMap`](../../../pkg/fluidui/map_widget.go) draws the
+- [`fluidui.NewMap`](../fluidui/map.go) / [`fluidui.NewMap`](../../../pkg/fluidui/map_widget.go) draws the
   scene natively through the FluidUI canvas. Tiles load asynchronously, pan and
   zoom are retained interactions, and city fly-to is animated.
 - [`maps.HTML`](../../../pkg/fluidui/maps/html.go) serializes the same scene as a
@@ -22,7 +22,7 @@ press **Enter** and the map animates to the place.
 
 ```sh
 cd fluidui
-CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-maps
+CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-maps
 ```
 
 - Local autocomplete from the bundled city index is immediate.
@@ -33,12 +33,12 @@ CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-maps
   falls back to a kind-specific zoom otherwise.
 - Start offline and deterministic with synthetic tiles:
   ```sh
-  CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-maps -offline -city Tokyo
+  CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-maps -offline -city Tokyo
   ```
 - Capture a bounded native frame (waits for visible tiles):
   ```sh
-  CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-maps \
-    -city Tokyo -capture ../captures/aurora-map-tokyo.png
+  CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-maps \
+    -city Tokyo -capture ../captures/fluidui-map-tokyo.png
   ```
 - Render the same city through ASMR's HTML renderer:
   ```sh
@@ -93,7 +93,7 @@ own easing; the native widget uses the shared motion system's `EaseInOut`.
 background fetch; `Poll` or `Version` reports completed work for repaint
 scheduling; `Fetch` is the synchronous path for static HTML. The OSM provider:
 
-- identifies itself with a configurable `User-Agent` (default `AuroraMaps/0.1`),
+- identifies itself with a configurable `User-Agent` (default `FluidUIMaps/0.1`),
 - limits each response to 8 MiB and 2048x2048 decoded pixels,
 - keeps tiles in memory for the session and retries failures after a delay.
 
@@ -216,7 +216,7 @@ The optional ASMR package wraps this for the HTML host:
 cd fluidui
 CGO_ENABLED=0 go test ../../pkg/fluidui/maps/ -count=1
 CGO_ENABLED=0 go test . -run 'TestMap' -count=1
-CGO_ENABLED=0 go test ./examples/aurora-maps/ -count=1
+CGO_ENABLED=0 go test ./examples/fluidui-maps/ -count=1
 cd integrations/asmr && CGO_ENABLED=0 go test -run 'TestMap' -count=1
 ```
 
@@ -242,7 +242,7 @@ test paints embedded tiles and marker labels through the actual HTML renderer.
 
 ## Integration provenance
 
-[FluidUI #416](https://github.com/leaanthony/aurora/issues/416) tracks the import
+[FluidUI #416](https://github.com/wailsapp/wails/issues/416) tracks the import
 from completed DSH commits `9f7e6c804` and `bcd516a97`. The upstream import
 includes the standalone easing module, renderer Clip/Stroke helpers and zoom
 key mappings required by the map. Map color helpers retain the source behavior

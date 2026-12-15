@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/borealis"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/internal/fluidui/stage"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	components "github.com/wailsapp/wails/v3/internal/templates/fluid-components/gallery"
@@ -49,7 +49,7 @@ func (p *nativeProbe) newView() (*window.View, error) {
 		}
 		view, workspace, closeDemo = d.UI, d.Workspace, d.Close
 	} else {
-		d, err := aurorademo.NewWorkspace(false)
+		d, err := fluiduidemo.NewWorkspace(false)
 		if err != nil {
 			return nil, err
 		}

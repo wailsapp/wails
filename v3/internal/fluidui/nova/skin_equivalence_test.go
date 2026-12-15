@@ -68,7 +68,7 @@ func TestSkinEquivalenceIsNotVacuous(t *testing.T) {
 	skinned := render(t, Skin(), Dark(), fluidui.Button("c", "Save"))
 	builtin := render(t, nil, Dark(), fluidui.Button("c", "Save"))
 	if bytes.Equal(skinned, builtin) {
-		t.Fatal("Aurora skin renders identically to the built-in look")
+		t.Fatal("FluidUI skin renders identically to the built-in look")
 	}
 }
 

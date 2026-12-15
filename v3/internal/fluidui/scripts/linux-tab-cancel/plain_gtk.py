@@ -9,7 +9,7 @@ p.add_argument('-state', required=True)
 args = p.parse_args()
 path = pathlib.Path(args.state)
 s = {'PID': os.getpid(), 'Tab': {'X': 0, 'Y': 0, 'W': 500, 'H': 200}, 'NormalKeys': 0, 'Started': 0, 'Ended': 0, 'Detached': 0, 'Active': False, 'Cancelled': False, 'Accepted': False, 'LayoutPreserved': True, 'Text': 'Owned plain GTK drag source'}
-app = Gtk.Application(application_id='ai.taliesin.aurora.tabcancel.reference')
+app = Gtk.Application(application_id='ai.taliesin.fluidui.tabcancel.reference')
 
 def activate(app):
     window = Gtk.ApplicationWindow(application=app, title='Owned plain GTK drag source')
@@ -22,7 +22,7 @@ def activate(app):
     window.set_child(box)
     source = Gtk.DragSource()
     source.set_actions(Gdk.DragAction.MOVE)
-    source.set_content(Gdk.ContentProvider.new_for_value('aurora-owned-standard-reference'))
+    source.set_content(Gdk.ContentProvider.new_for_value('fluidui-owned-standard-reference'))
 
     def begin(*_):
         s['Started'] += 1

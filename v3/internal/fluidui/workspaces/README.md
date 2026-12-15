@@ -2,7 +2,7 @@
 
 `workspaces.New` puts a `fluidui.DockWorkspace` in an application that thinks in side
 columns and stages. The dock is the toolkit's: tabs, headers, the panel menu, drags,
-floats and motion are described in [FluidUI workspaces](../docs/aurora-workspaces.md).
+floats and motion are described in [FluidUI workspaces](../docs/fluidui-workspaces.md).
 What is here is a `State` an application can write its arrangements in, and panels
 it can withdraw for now.
 

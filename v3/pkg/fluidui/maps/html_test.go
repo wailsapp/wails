@@ -45,7 +45,7 @@ func TestHTMLSerializesTilesMarkersAndEscapes(t *testing.T) {
 	if !strings.Contains(document, "© OpenStreetMap contributors") {
 		t.Fatal("attribution is missing")
 	}
-	if !strings.Contains(document, "data-aurora-zoom=\"10.00\"") {
+	if !strings.Contains(document, "data-fluidui-zoom=\"10.00\"") {
 		t.Fatalf("zoom data attribute is missing: %s", document)
 	}
 }

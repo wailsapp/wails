@@ -16,8 +16,6 @@ func uniformType(name string) string {
 		return "net.daringfireball.markdown"
 	case "application/x-fluidui-rich-text+json":
 		return "net.fluidui.rich-text.json"
-	case "application/x-aurora-rich-text+json":
-		return "net.aurora.rich-text.json"
 	}
-	return "net.aurora.clipboard." + hex.EncodeToString([]byte(name))
+	return "net.fluidui.clipboard." + hex.EncodeToString([]byte(name))
 }

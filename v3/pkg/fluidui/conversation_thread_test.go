@@ -26,7 +26,7 @@ func conversationTestUI(t *testing.T, options ConversationOptions) (*UI, *Conver
 func TestConversationCompositionActivitiesAndHistory(t *testing.T) {
 	messages := []ConversationMessage{
 		{ID: "user", Role: MessageUser, Text: "Review the current UI.", Author: "You", Initials: "ME", Status: "Delivered"},
-		{ID: "assistant", Role: MessageAssistant, Text: "The native primitives are retained.", Author: "Aurora", Initials: "AU",
+		{ID: "assistant", Role: MessageAssistant, Text: "The native primitives are retained.", Author: "FluidUI", Initials: "AU",
 			Activities: []ConversationActivity{
 				{Label: "Read component catalog", Detail: "12 files", Status: ConversationActivityComplete},
 				{ID: "tool-search", Label: "Search messages", Status: ConversationActivityRunning},

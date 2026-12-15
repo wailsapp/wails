@@ -17,8 +17,8 @@ func note() fluidui.Element {
 ![A card with the muted colour behind it](/assets/fluidui/bg-note-dark.webp?theme=dark)
 ![A card with the muted colour behind it](/assets/fluidui/bg-note-light.webp?theme=light)
 
-@note{type="caution" title="Early access"}
-FluidUI is a private preview in the `wailsapp/wails-gpu` repository. It is not in a Wails release.
+@note{type="caution" title="Experimental"}
+FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) before you follow this page.
 @end
 
 `Background` is paint, not layout: it does not change an element's size. `Fill` is the layout modifier, and has nothing to do with this.
@@ -403,6 +403,6 @@ A `url` finds its file as an image component's `src` does: beside the view or in
 - **Children are not clipped.** A child that reaches a rounded corner paints over it, unless the element has `ClipContent`.
 - **Controls take colors.** A button, input and the like fill themselves, so a view reports a gradient or image on one, and asks for a container around it. In Go, a `Background` on one sits under the fill it paints.
 - **One image per paint.** A morph between two images fades the first out, shows the color and gradient under them at the half way point, and fades the next in. A saved morph snapshot keeps an image's fit and position, not its pixels.
-- **GPU windows only draw all of it.** Without a GPU backend, as in `wails3 shot`, a gradient paints in full but an image is drawn once with no tiling.
+- **FluidUI windows draw all of it.** Without a GPU backend, as in `wails3 shot`, a gradient paints in full but an image is drawn once with no tiling.
 
 Next: [Motion](/experimental/fluidui/motion/).

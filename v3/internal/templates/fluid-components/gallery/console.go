@@ -48,7 +48,7 @@ type quakeConsole struct {
 }
 
 var pngSignature = []byte{137, 80, 78, 71, 13, 10, 26, 10}
-var promptMarker = []byte("__AURORA_PROMPT_7F4C1A__")
+var promptMarker = []byte("__FLUIDUI_PROMPT_7F4C1A__")
 
 const maxConsolePNGBytes = 64 << 20
 

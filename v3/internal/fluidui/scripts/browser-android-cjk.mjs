@@ -17,8 +17,8 @@ assert.equal(endpoint.hostname, '127.0.0.1');
 const output = resolve(required('FLUIDUI_TAP_OUTPUT'));
 const mode = required('FLUIDUI_CJK_MODE');
 assert.ok(mode === 'off' || mode === 'on');
-const subjects = (process.env.FLUIDUI_CJK_SUBJECTS || 'same,plain,aurora').split(',');
-assert.ok(subjects.every(subject => ['same', 'plain', 'aurora'].includes(subject)));
+const subjects = (process.env.FLUIDUI_CJK_SUBJECTS || 'same,plain,fluidui').split(',');
+assert.ok(subjects.every(subject => ['same', 'plain', 'fluidui'].includes(subject)));
 const adb = (...args) => execFileSync('adb', ['-s', serial, ...args], { encoding: 'utf8', timeout: 20000 });
 assert.equal(adb('shell', 'getprop', 'ro.kernel.qemu').trim(), '1');
 assert.equal(adb('shell', 'getprop', 'ro.boot.qemu.avd_name').trim(), avd);
@@ -72,14 +72,14 @@ try {
   };
   for (const subject of subjects) for (const theme of ['light', 'dark']) {
     const label = `${mode}-${subject}-${theme}`;
-    const state = subject === 'aurora' ? 'JSON.parse(auroraInspect())' : '({text:field.value,selection:[field.selectionStart,field.selectionEnd],focused:document.activeElement===field})';
+    const state = subject === 'fluidui' ? 'JSON.parse(fluiduiInspect())' : '({text:field.value,selection:[field.selectionStart,field.selectionEnd],focused:document.activeElement===field})';
     const entry = { theme, subject, mode, nativeKeys: [] };
     report.cases.push(entry);
     const url = new URL(target);
-    if (subject !== 'aurora') url.pathname = `/control-${subject}.html`;
+    if (subject !== 'fluidui') url.pathname = `/control-${subject}.html`;
     url.search = new URLSearchParams({ section: 'shared-controls', theme, test: '1', cjk: theme }).toString();
     await cdp.send('Page.navigate', { url: url.href });
-    await waitFor(subject === 'aurora' ? "document.documentElement?.dataset.auroraReady==='true'" : "!!document.querySelector('#field')", 'owned page did not become ready');
+    await waitFor(subject === 'fluidui' ? "document.documentElement?.dataset.fluiduiReady==='true'" : "!!document.querySelector('#field')", 'owned page did not become ready');
     await read(`(() => {
       window.nativeCJKTrace = [];
       window.nativeDispatch = [];
@@ -97,20 +97,20 @@ try {
         }), true);
       }
     })()`);
-    const before = await read(subject === 'aurora' ? "({height:innerHeight,dpr:devicePixelRatio,widget:JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name')})" : "(()=>{const b=field.getBoundingClientRect();return {height:innerHeight,dpr:devicePixelRatio,widget:{text:field.value,bounds:{X:b.x,Y:b.y,W:b.width,H:b.height}}}})()");
-    adb('shell', 'uiautomator', 'dump', '/sdcard/aurora-cjk-browser.xml');
-    const xml = adb('shell', 'cat', '/sdcard/aurora-cjk-browser.xml');
+    const before = await read(subject === 'fluidui' ? "({height:innerHeight,dpr:devicePixelRatio,widget:JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name')})" : "(()=>{const b=field.getBoundingClientRect();return {height:innerHeight,dpr:devicePixelRatio,widget:{text:field.value,bounds:{X:b.x,Y:b.y,W:b.width,H:b.height}}}})()");
+    adb('shell', 'uiautomator', 'dump', '/sdcard/fluidui-cjk-browser.xml');
+    const xml = adb('shell', 'cat', '/sdcard/fluidui-cjk-browser.xml');
     const holder = xml.match(/<node[^>]*resource-id="com.android.chrome:id\/compositor_view_holder"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
     assert.ok(holder, 'Chrome compositor bounds missing');
-    entry.document = await read("({url:location.href,aurora:typeof auroraInspect,goRuntime:typeof Go,canvasCount:document.querySelectorAll('canvas').length,scripts:[...document.scripts].map(s=>({src:s.src,text:s.textContent}))})");
-    if (subject !== 'aurora') {
-      assert.equal(entry.document.aurora, 'undefined');
+    entry.document = await read("({url:location.href,fluidui:typeof fluiduiInspect,goRuntime:typeof Go,canvasCount:document.querySelectorAll('canvas').length,scripts:[...document.scripts].map(s=>({src:s.src,text:s.textContent}))})");
+    if (subject !== 'fluidui') {
+      assert.equal(entry.document.fluidui, 'undefined');
       assert.equal(entry.document.goRuntime, 'undefined');
       assert.equal(entry.document.canvasCount, 0);
     }
     const b = before.widget.bounds;
     tap([Math.round(Number(holder[1]) + (b.X + 20) * before.dpr), Math.round(Number(holder[4]) - before.height * before.dpr + (b.Y + b.H / 2) * before.dpr)]);
-    await waitFor(`document.activeElement?.id==='${subject==='aurora'?'ebitengine-textinput':'field'}'`, 'native tap did not focus the editor');
+    await waitFor(`document.activeElement?.id==='${subject==='fluidui'?'ebitengine-textinput':'field'}'`, 'native tap did not focus the editor');
     entry.keyboard = await waitForAndroidKeyboard(true, {
       probe: () => timedCommand(() => adb('shell', 'dumpsys', 'input_method')), sleep, timeoutMS: 5000,
     });
@@ -118,7 +118,7 @@ try {
     await screen(`keyboard-${label}-initial.png`);
     const keys = await reviewed(`keys-${label}.json`);
     await page.keyboard.press(mode === 'on' ? 'End' : 'Control+a');
-    await waitFor(subject === 'aurora' ? `JSON.parse(auroraInspect()).selection.join(',')==='${mode === 'on' ? before.widget.text.length : 0},${before.widget.text.length}'` : `field.selectionStart===${mode === 'on' ? before.widget.text.length : 0}&&field.selectionEnd===${before.widget.text.length}`, 'initial selection failed');
+    await waitFor(subject === 'fluidui' ? `JSON.parse(fluiduiInspect()).selection.join(',')==='${mode === 'on' ? before.widget.text.length : 0},${before.widget.text.length}'` : `field.selectionStart===${mode === 'on' ? before.widget.text.length : 0}&&field.selectionEnd===${before.widget.text.length}`, 'initial selection failed');
     for (const key of ['n', 'i', 'h', 'a', 'o']) { tap(keys.keys[key]); entry.nativeKeys.push(key); }
     if (mode === 'on') {
       const ends = await read("nativeCJKTrace.filter(e=>e.type==='compositionend').length");
@@ -127,10 +127,10 @@ try {
       entry.cancel = await read(`({state:${state},events:nativeCJKTrace.slice()})`);
       const end = entry.cancel.events.filter(event => event.type === 'compositionend').at(-1);
       assert.equal(end.data, '', 'native Escape committed rather than cancelling');
-      const cancelledText = subject === 'aurora' ? entry.cancel.state.widgets.find(widget => widget.id === 'shared-name').text : entry.cancel.state.text;
+      const cancelledText = subject === 'fluidui' ? entry.cancel.state.widgets.find(widget => widget.id === 'shared-name').text : entry.cancel.state.text;
       assert.equal(cancelledText, before.widget.text, 'cancel did not restore the original value');
       await page.keyboard.press('Control+a');
-      await waitFor(subject === 'aurora' ? `JSON.parse(auroraInspect()).selection.join(',')==='0,${before.widget.text.length}'` : `field.selectionStart===0&&field.selectionEnd===${before.widget.text.length}`, 'select-all after cancel failed');
+      await waitFor(subject === 'fluidui' ? `JSON.parse(fluiduiInspect()).selection.join(',')==='0,${before.widget.text.length}'` : `field.selectionStart===0&&field.selectionEnd===${before.widget.text.length}`, 'select-all after cancel failed');
       for (const key of ['n', 'i', 'h', 'a', 'o']) { tap(keys.keys[key]); entry.nativeKeys.push(key); }
     }
     await sleep(500);
@@ -140,7 +140,7 @@ try {
     await screen(`candidates-${label}.png`);
     const candidate = await reviewed(`candidate-${label}.json`);
     tap(candidate.point);
-    const text = subject === 'aurora' ? "JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name').text" : 'field.value';
+    const text = subject === 'fluidui' ? "JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name').text" : 'field.value';
     await waitFor(`${text}==='你好'`, 'native candidate did not commit 你好');
     entry.events = await read('nativeCJKTrace');
     entry.authorDispatch = await read('nativeDispatch');
@@ -157,9 +157,9 @@ try {
     entry.undoText = await read(text);
     await page.keyboard.press('Control+Shift+z');
     await waitFor(`${text}==='你好'`, 'redo did not restore the CJK commit');
-    if (subject === 'aurora') await page.keyboard.press('Tab');
+    if (subject === 'fluidui') await page.keyboard.press('Tab');
     else tap([Number(holder[1]) + 30, Math.round(Number(holder[4]) - before.height * before.dpr + 40)]);
-    await waitFor(subject === 'aurora' ? "!JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name').focused" : "document.activeElement!==field", 'blur failed');
+    await waitFor(subject === 'fluidui' ? "!JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name').focused" : "document.activeElement!==field", 'blur failed');
     assert.equal(await read(text), '你好', 'blur discarded CJK text');
     entry.nativeCandidateCommit = true;
     entry.undoRedo = true;

@@ -26,7 +26,7 @@ import (
 )
 
 // surface hosts a GPU window in the Wails Android activity, in place of its
-// WebView. WailsGPUView owns a GLSurfaceView: it makes the OpenGL ES context and
+// WebView. FluidUIView owns a GLSurfaceView: it makes the OpenGL ES context and
 // the surface, and draws on its own thread, where every frame, the session and
 // the renderer live. Touches, keys and the input method arrive on the main
 // thread and are queued for the next frame.
@@ -38,7 +38,7 @@ type surface struct {
 	thread   atomic.Int32 // the thread frames are drawn on
 
 	// The surface's size and density, and whether the activity is shown and
-	// has the focus, as WailsGPUView last reported them.
+	// has the focus, as FluidUIView last reported them.
 	view atomic.Pointer[androidView]
 
 	// saved is set while what the window has on the GPU is saved, from the
@@ -67,7 +67,7 @@ type androidView struct {
 // androidHost is the window on screen. An Android application shows one.
 var androidHost atomic.Pointer[surface]
 
-// androidCalls is how the host reaches WailsGPUView; tests replace it.
+// androidCalls is how the host reaches FluidUIView; tests replace it.
 var androidCalls = struct {
 	requestFrame     func()
 	setPage          func(color.NRGBA)
@@ -78,7 +78,7 @@ var androidCalls = struct {
 	newRenderer      func(gpu.Game, gpu.Host) (mobileRenderer, error)
 	verify           func(*Window) error
 	clipboard        func() (read func() (string, bool), write func(string))
-	// accessibilityChanged and announce reach WailsGPUView's screen-reader bridge.
+	// accessibilityChanged and announce reach FluidUIView's screen-reader bridge.
 	accessibilityChanged func(moved bool, focused int32)
 	announce             func(text string, assertive bool)
 	// setEditor shows Android's text field over the focused field.
@@ -137,7 +137,7 @@ var androidCalls = struct {
 	},
 }
 
-// newSurface runs on the main thread, once the activity has put WailsGPUView on
+// newSurface runs on the main thread, once the activity has put FluidUIView on
 // screen. The session waits for the first frame, which knows the surface's size.
 func newSurface(window *application.WebviewWindow, result *Window, options Options) (*surface, error) {
 	host := &surface{window: window}
@@ -168,7 +168,7 @@ func (s *surface) metrics() Metrics {
 	return Metrics{int(math.Round(float64(v.pixelWidth) / v.density)), int(math.Round(float64(v.pixelHeight) / v.density)), v.pixelWidth, v.pixelHeight, v.density}
 }
 
-// update changes what WailsGPUView reported, from any thread, and asks for a
+// update changes what FluidUIView reported, from any thread, and asks for a
 // frame that shows it.
 func (s *surface) update(change func(*androidView)) {
 	for {
@@ -288,7 +288,7 @@ func (s *surface) NextFrame() gpu.HostFrame {
 func (s *surface) SetCursorShape(int)            {}
 func (s *surface) Command(name string, x, y int) {}
 
-// StartTextInput is ebiten.GPUUITextInputDriver: it seeds WailsGPUView's hidden
+// StartTextInput is ebiten.GPUUITextInputDriver: it seeds FluidUIView's hidden
 // edit text and shows the software keyboard.
 func (s *surface) StartTextInput(text string, selectionStart, selectionEnd, caretX, caretY, caretWidth, caretHeight, generation int) {
 	androidCalls.startTextInput(text, selectionStart, selectionEnd, caretX, caretY, caretWidth, caretHeight, generation)
@@ -303,15 +303,15 @@ func (s *surface) MoveTextInput(caretX, caretY, caretWidth, caretHeight int) {
 // DismissTextInput is ebiten.GPUUITextInputDriver.
 func (s *surface) DismissTextInput() { androidCalls.dismissTextInput() }
 
-// MARK: WailsGPUView's natives
+// MARK: FluidUIView's natives
 
-//export Java_com_wails_app_WailsGPUView_nativeAttach
-func Java_com_wails_app_WailsGPUView_nativeAttach(env *C.JNIEnv, cls C.jclass, view C.jobject) {
+//export Java_com_wails_app_FluidUIView_nativeAttach
+func Java_com_wails_app_FluidUIView_nativeAttach(env *C.JNIEnv, cls C.jclass, view C.jobject) {
 	C.wailsuiAttach(env, view)
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeSurfaceCreated
-func Java_com_wails_app_WailsGPUView_nativeSurfaceCreated(env *C.JNIEnv, cls C.jclass) {
+//export Java_com_wails_app_FluidUIView_nativeSurfaceCreated
+func Java_com_wails_app_FluidUIView_nativeSurfaceCreated(env *C.JNIEnv, cls C.jclass) {
 	surfaceCreated()
 }
 
@@ -338,15 +338,15 @@ func surfaceCreated() {
 	s.finish(errors.New("the OpenGL ES context was lost, and the window's GPU resources with it"))
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeSaveGPUResources
-func Java_com_wails_app_WailsGPUView_nativeSaveGPUResources(env *C.JNIEnv, cls C.jclass) {
+//export Java_com_wails_app_FluidUIView_nativeSaveGPUResources
+func Java_com_wails_app_FluidUIView_nativeSaveGPUResources(env *C.JNIEnv, cls C.jclass) {
 	if s := androidHost.Load(); s != nil {
 		s.saveGPUResources()
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeSurfaceChanged
-func Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(env *C.JNIEnv, cls C.jclass, width, height C.jint, density C.jfloat) {
+//export Java_com_wails_app_FluidUIView_nativeSurfaceChanged
+func Java_com_wails_app_FluidUIView_nativeSurfaceChanged(env *C.JNIEnv, cls C.jclass, width, height C.jint, density C.jfloat) {
 	if s := androidHost.Load(); s != nil {
 		s.update(func(v *androidView) {
 			v.pixelWidth, v.pixelHeight = int(width), int(height)
@@ -357,22 +357,22 @@ func Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(env *C.JNIEnv, cls C.j
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeDensity
-func Java_com_wails_app_WailsGPUView_nativeDensity(env *C.JNIEnv, cls C.jclass, density C.jfloat) {
+//export Java_com_wails_app_FluidUIView_nativeDensity
+func Java_com_wails_app_FluidUIView_nativeDensity(env *C.JNIEnv, cls C.jclass, density C.jfloat) {
 	if s := androidHost.Load(); s != nil && density > 0 {
 		s.update(func(v *androidView) { v.density = float64(density) })
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeDrawFrame
-func Java_com_wails_app_WailsGPUView_nativeDrawFrame(env *C.JNIEnv, cls C.jclass) {
+//export Java_com_wails_app_FluidUIView_nativeDrawFrame
+func Java_com_wails_app_FluidUIView_nativeDrawFrame(env *C.JNIEnv, cls C.jclass) {
 	if s := androidHost.Load(); s != nil {
 		s.frame()
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeVisible
-func Java_com_wails_app_WailsGPUView_nativeVisible(env *C.JNIEnv, cls C.jclass, visible, focused C.jboolean) {
+//export Java_com_wails_app_FluidUIView_nativeVisible
+func Java_com_wails_app_FluidUIView_nativeVisible(env *C.JNIEnv, cls C.jclass, visible, focused C.jboolean) {
 	if s := androidHost.Load(); s != nil {
 		s.update(func(v *androidView) { v.visible, v.focused = visible != 0, focused != 0 })
 	}
@@ -384,24 +384,24 @@ func (s *surface) dip(x, y C.jfloat) (float64, float64) {
 	return float64(x) / density, float64(y) / density
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeTouch
-func Java_com_wails_app_WailsGPUView_nativeTouch(env *C.JNIEnv, cls C.jclass, id, phase C.jint, x, y C.jfloat) {
+//export Java_com_wails_app_FluidUIView_nativeTouch
+func Java_com_wails_app_FluidUIView_nativeTouch(env *C.JNIEnv, cls C.jclass, id, phase C.jint, x, y C.jfloat) {
 	if s := androidHost.Load(); s != nil {
 		dx, dy := s.dip(x, y)
 		s.touch(uintptr(id), int(phase), dx, dy)
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativePointer
-func Java_com_wails_app_WailsGPUView_nativePointer(env *C.JNIEnv, cls C.jclass, x, y C.jfloat) {
+//export Java_com_wails_app_FluidUIView_nativePointer
+func Java_com_wails_app_FluidUIView_nativePointer(env *C.JNIEnv, cls C.jclass, x, y C.jfloat) {
 	if s := androidHost.Load(); s != nil {
 		dx, dy := s.dip(x, y)
 		s.enqueue(gpu.HostInput{Kind: "pointer", X: dx, Y: dy})
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeButton
-func Java_com_wails_app_WailsGPUView_nativeButton(env *C.JNIEnv, cls C.jclass, button C.jint, down C.jboolean) {
+//export Java_com_wails_app_FluidUIView_nativeButton
+func Java_com_wails_app_FluidUIView_nativeButton(env *C.JNIEnv, cls C.jclass, button C.jint, down C.jboolean) {
 	if s := androidHost.Load(); s != nil {
 		s.enqueue(gpu.HostInput{Kind: "button", Key: int(button), Down: down != 0})
 	}
@@ -409,15 +409,15 @@ func Java_com_wails_app_WailsGPUView_nativeButton(env *C.JNIEnv, cls C.jclass, b
 
 // A wheel's notch is one line.
 //
-//export Java_com_wails_app_WailsGPUView_nativeScroll
-func Java_com_wails_app_WailsGPUView_nativeScroll(env *C.JNIEnv, cls C.jclass, dx, dy C.jfloat) {
+//export Java_com_wails_app_FluidUIView_nativeScroll
+func Java_com_wails_app_FluidUIView_nativeScroll(env *C.JNIEnv, cls C.jclass, dx, dy C.jfloat) {
 	if s := androidHost.Load(); s != nil {
 		s.enqueue(gpu.HostInput{Kind: "scroll", Scroll: gpu.ScrollEvent{DeltaX: float64(dx), DeltaY: float64(dy)}})
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeKey
-func Java_com_wails_app_WailsGPUView_nativeKey(env *C.JNIEnv, cls C.jclass, code C.jint, down C.jboolean) {
+//export Java_com_wails_app_FluidUIView_nativeKey
+func Java_com_wails_app_FluidUIView_nativeKey(env *C.JNIEnv, cls C.jclass, code C.jint, down C.jboolean) {
 	s := androidHost.Load()
 	key, ok := androidKeys[int(code)]
 	if s != nil && ok {
@@ -425,24 +425,24 @@ func Java_com_wails_app_WailsGPUView_nativeKey(env *C.JNIEnv, cls C.jclass, code
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeTextInputState
-func Java_com_wails_app_WailsGPUView_nativeTextInputState(env *C.JNIEnv, cls C.jclass, text C.jstring, selectionStart, selectionEnd, composingStart, composingEnd C.jint, passthroughKey C.jboolean, generation C.jlong) {
+//export Java_com_wails_app_FluidUIView_nativeTextInputState
+func Java_com_wails_app_FluidUIView_nativeTextInputState(env *C.JNIEnv, cls C.jclass, text C.jstring, selectionStart, selectionEnd, composingStart, composingEnd C.jint, passthroughKey C.jboolean, generation C.jlong) {
 	if s := androidHost.Load(); s != nil {
 		gpu.UpdateGPUUITextInputState(javaString(env, text), int(selectionStart), int(selectionEnd), int(composingStart), int(composingEnd), passthroughKey != 0, int(generation))
 		s.schedule.wake()
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeTextInputEnded
-func Java_com_wails_app_WailsGPUView_nativeTextInputEnded(env *C.JNIEnv, cls C.jclass) {
+//export Java_com_wails_app_FluidUIView_nativeTextInputEnded
+func Java_com_wails_app_FluidUIView_nativeTextInputEnded(env *C.JNIEnv, cls C.jclass) {
 	if s := androidHost.Load(); s != nil {
 		gpu.DispatchGPUUITextInputEndByUser()
 		s.schedule.wake()
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeVirtualKeyboard
-func Java_com_wails_app_WailsGPUView_nativeVirtualKeyboard(env *C.JNIEnv, cls C.jclass, shown C.jboolean, x, y, width, height C.jint) {
+//export Java_com_wails_app_FluidUIView_nativeVirtualKeyboard
+func Java_com_wails_app_FluidUIView_nativeVirtualKeyboard(env *C.JNIEnv, cls C.jclass, shown C.jboolean, x, y, width, height C.jint) {
 	if s := androidHost.Load(); s != nil {
 		visible := image.Rect(int(x), int(y), int(x+width), int(y+height))
 		gpu.UpdateGPUUIVirtualKeyboard(shown != 0, visible)
@@ -451,8 +451,8 @@ func Java_com_wails_app_WailsGPUView_nativeVirtualKeyboard(env *C.JNIEnv, cls C.
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativePreferences
-func Java_com_wails_app_WailsGPUView_nativePreferences(env *C.JNIEnv, cls C.jclass, dark C.jboolean, contrast C.jint, reducedMotion C.jboolean, fontScale C.jfloat, locale C.jstring, firstWeekday C.jint, hour24, hasAccent C.jboolean, accent C.jint) {
+//export Java_com_wails_app_FluidUIView_nativePreferences
+func Java_com_wails_app_FluidUIView_nativePreferences(env *C.JNIEnv, cls C.jclass, dark C.jboolean, contrast C.jint, reducedMotion C.jboolean, fontScale C.jfloat, locale C.jstring, firstWeekday C.jint, hour24, hasAccent C.jboolean, accent C.jint) {
 	settings := androidSettings{
 		Dark: dark != 0, Contrast: int(contrast), ReducedMotion: reducedMotion != 0, FontScale: float64(fontScale),
 		Locale: javaString(env, locale), FirstWeekday: int(firstWeekday), Hour24: hour24 != 0,
@@ -467,16 +467,16 @@ func Java_com_wails_app_WailsGPUView_nativePreferences(env *C.JNIEnv, cls C.jcla
 	}
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeAcceptsFiles
-func Java_com_wails_app_WailsGPUView_nativeAcceptsFiles(env *C.JNIEnv, cls C.jclass) C.jboolean {
+//export Java_com_wails_app_FluidUIView_nativeAcceptsFiles
+func Java_com_wails_app_FluidUIView_nativeAcceptsFiles(env *C.JNIEnv, cls C.jclass) C.jboolean {
 	if s := androidHost.Load(); s != nil && s.acceptsFiles() {
 		return 1
 	}
 	return 0
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeDropFiles
-func Java_com_wails_app_WailsGPUView_nativeDropFiles(env *C.JNIEnv, cls C.jclass, paths C.jstring, x, y C.jfloat) C.jboolean {
+//export Java_com_wails_app_FluidUIView_nativeDropFiles
+func Java_com_wails_app_FluidUIView_nativeDropFiles(env *C.JNIEnv, cls C.jclass, paths C.jstring, x, y C.jfloat) C.jboolean {
 	return dropFiles(javaString(env, paths), x, y)
 }
 
@@ -494,28 +494,28 @@ func dropFiles(paths string, x, y C.jfloat) C.jboolean {
 	return 0
 }
 
-// MARK: The screen reader's natives. WailsGPUView's ExploreByTouchHelper calls
+// MARK: The screen reader's natives. FluidUIView's ExploreByTouchHelper calls
 // them on the main thread; positions are in the view's pixels, from the
 // content's top left.
 
-//export Java_com_wails_app_WailsGPUView_nativeAccessibilityNodes
-func Java_com_wails_app_WailsGPUView_nativeAccessibilityNodes(env *C.JNIEnv, cls C.jclass) C.jstring {
+//export Java_com_wails_app_FluidUIView_nativeAccessibilityNodes
+func Java_com_wails_app_FluidUIView_nativeAccessibilityNodes(env *C.JNIEnv, cls C.jclass) C.jstring {
 	if s := androidHost.Load(); s != nil {
 		return newJavaString(env, s.semantics.Tree())
 	}
 	return newJavaString(env, "[]")
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeAccessibilityNode
-func Java_com_wails_app_WailsGPUView_nativeAccessibilityNode(env *C.JNIEnv, cls C.jclass, id C.jint) C.jstring {
+//export Java_com_wails_app_FluidUIView_nativeAccessibilityNode
+func Java_com_wails_app_FluidUIView_nativeAccessibilityNode(env *C.JNIEnv, cls C.jclass, id C.jint) C.jstring {
 	if s := androidHost.Load(); s != nil {
 		return newJavaString(env, s.semantics.Node(int32(id)))
 	}
 	return newJavaString(env, "")
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeAccessibilityAt
-func Java_com_wails_app_WailsGPUView_nativeAccessibilityAt(env *C.JNIEnv, cls C.jclass, x, y C.jfloat) C.jint {
+//export Java_com_wails_app_FluidUIView_nativeAccessibilityAt
+func Java_com_wails_app_FluidUIView_nativeAccessibilityAt(env *C.JNIEnv, cls C.jclass, x, y C.jfloat) C.jint {
 	if s := androidHost.Load(); s != nil {
 		dx, dy := s.dip(x, y)
 		return C.jint(s.semantics.At(dx, dy))
@@ -523,8 +523,8 @@ func Java_com_wails_app_WailsGPUView_nativeAccessibilityAt(env *C.JNIEnv, cls C.
 	return 0
 }
 
-//export Java_com_wails_app_WailsGPUView_nativeAccessibilityAction
-func Java_com_wails_app_WailsGPUView_nativeAccessibilityAction(env *C.JNIEnv, cls C.jclass, id C.jint, action, text C.jstring, start, end C.jint, value C.jfloat) C.jboolean {
+//export Java_com_wails_app_FluidUIView_nativeAccessibilityAction
+func Java_com_wails_app_FluidUIView_nativeAccessibilityAction(env *C.JNIEnv, cls C.jclass, id C.jint, action, text C.jstring, start, end C.jint, value C.jfloat) C.jboolean {
 	if s := androidHost.Load(); s != nil && s.semantics.Request(int32(id), javaString(env, action), javaString(env, text), int(start), int(end), float64(value)) {
 		return 1
 	}

@@ -3,7 +3,7 @@ shortname: fluid-sidebar
 title: Translucent sidebar
 author: Wails
 description: "A standard application window: a sidebar of pages over the system's frosted backdrop, beside a solid content area, with the title bar folded into the window on macOS."
-helpurl: https://github.com/wailsapp/wails-gpu
+helpurl: https://v3.wails.io/experimental/fluidui/
 version: v0.0.1
 wailsVersion: 3
 native: true

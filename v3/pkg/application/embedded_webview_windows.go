@@ -38,7 +38,7 @@ func newEmbeddedWebView(parent *WebviewWindow, owner *EmbeddedWebView) (_ embedd
 	if v.hwnd == 0 {
 		return nil, fmt.Errorf("create webview child: %w", err)
 	}
-	v.profile, err = os.MkdirTemp("", "aurora-webview-")
+	v.profile, err = os.MkdirTemp("", "fluidui-webview-")
 	if err != nil {
 		return nil, err
 	}

@@ -10,16 +10,16 @@ From the FluidUI checkout, prepare dependencies and build its private Wails CLI:
 
 ```sh
 cd v3
-go build -o /tmp/aurora-bin/wails3 ./cmd/wails3
+go build -o /tmp/fluidui-bin/wails3 ./cmd/wails3
 ```
 
 From the directory where you want the new project:
 
 ```sh
-/tmp/aurora-bin/wails3 init -n workbench -t fluidui
+/tmp/fluidui-bin/wails3 init -n workbench -t fluidui
 cd workbench
-/tmp/aurora-bin/wails3 build
-/tmp/aurora-bin/wails3 task run
+/tmp/fluidui-bin/wails3 build
+/tmp/fluidui-bin/wails3 task run
 ```
 
 The commands above use a Unix path; on Windows build `wails3.exe` into a directory on your `PATH`. Use this checkout's CLI, because public Wails releases do not contain this private native host. The generated module points back to the prepared checkout. Keep it available or update the relative replacements after moving either directory.
@@ -31,12 +31,12 @@ Windows uses a Wails HWND and Direct3D, macOS uses an NSWindow and Metal, and Li
 From `fluidui/`, the same launcher lists and opens both visual families:
 
 ```sh
-CGO_ENABLED=0 go run ./cmd/aurora --list
-CGO_ENABLED=0 go run ./cmd/aurora --list --family australis --search tabs
-CGO_ENABLED=0 go run ./cmd/aurora --component checkbox --inspect
-CGO_ENABLED=0 go run ./cmd/aurora --family australis --component tabs --inspect
-CGO_ENABLED=0 go run ./cmd/aurora --component rich-text --inspect
-CGO_ENABLED=0 go run ./cmd/aurora --gallery --search map
+CGO_ENABLED=0 go run ./cmd/fluidui-demo --list
+CGO_ENABLED=0 go run ./cmd/fluidui-demo --list --family australis --search tabs
+CGO_ENABLED=0 go run ./cmd/fluidui-demo --component checkbox --inspect
+CGO_ENABLED=0 go run ./cmd/fluidui-demo --family australis --component tabs --inspect
+CGO_ENABLED=0 go run ./cmd/fluidui-demo --component rich-text --inspect
+CGO_ENABLED=0 go run ./cmd/fluidui-demo --gallery --search map
 ```
 
 On Windows set `CGO_ENABLED=0` through your shell's environment syntax instead. `--dark` selects dark appearance. Interactive windows follow desktop preferences until the user overrides them; bounded captures keep their explicit theme.

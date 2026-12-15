@@ -141,7 +141,7 @@ snapshots, not an OS screen-reader bridge.
 From `fluidui`:
 
 ```sh
-CGO_ENABLED=0 go build -o /tmp/aurora-custom-element-demo ./examples/custom-element
+CGO_ENABLED=0 go build -o /tmp/fluidui-custom-element-demo ./examples/custom-element
 CGO_ENABLED=0 go run ./examples/custom-element
 ```
 

@@ -732,7 +732,7 @@ The first run builds the pinned version of M-Press with Go, unless the right ver
 | --- | --- |
 | `--port` | Port to serve on. Defaults to 3000, or the next free port |
 | `--dir` | Wails checkout to serve |
-| `--page` | Page to open, such as `tutorials/05-notes-gpu` |
+| `--page` | Page to open, such as `tutorials/05-notes-fluidui` |
 | `--no-open` | Do not open a browser |
 
 ### `releasenotes`

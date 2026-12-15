@@ -16,11 +16,11 @@ func scenePagesNode(t *testing.T, motion string) *Node {
 	    {"id": "heading_1", "type": "heading", "props": {"text": "Good morning"}},
 	    {"id": "row_1", "type": "row", "children": [
 	      {"id": "stat_1", "type": "stat"}, {"id": "stat_2", "type": "stat"}]},
-	    {"id": "card_1", "type": "card", "children": [{"id": "text_1", "type": "text", "props": {"text": "Aurora"}}]},
+	    {"id": "card_1", "type": "card", "children": [{"id": "text_1", "type": "text", "props": {"text": "FluidUI"}}]},
 	    {"id": "text_2", "type": "text", "props": {"text": "Only here"}}]},
 	  {"id": "column_2", "type": "column", "name": "Projects", "children": [
 	    {"id": "heading_2", "type": "heading", "props": {"text": "Projects"}},
-	    {"id": "card_2", "type": "card", "children": [{"id": "text_3", "type": "text", "props": {"text": "Aurora"}}]},
+	    {"id": "card_2", "type": "card", "children": [{"id": "text_3", "type": "text", "props": {"text": "FluidUI"}}]},
 	    {"id": "stat_3", "type": "stat"},
 	    {"id": "text_4", "type": "text", "props": {"text": "Elsewhere"}}]}]` + motion + `}`
 	var n Node
