@@ -72,7 +72,16 @@ func TestGridNativeLayoutAndInteraction(t *testing.T) {
 					large, _ := app.Lookup("grid-price")
 					small, _ := app.Lookup("grid-unit")
 					lb := large.Bounds.Y + r.MeasureTextBaseline(fluidui.SansFont, 32, 600, large.Bounds.H)
-					sb := small.Bounds.Y + r.MeasureTextBaseline(fluidui.SansFont, small.Size, small.Weight, small.Bounds.H)
+					// Plain text leaves Size and Weight zero and is drawn at 14px/400 (as the layout's
+					// baseline alignment assumes); asking for a zero size measures no text at all.
+					smallSize, smallWeight := small.Size, small.Weight
+					if smallSize == 0 {
+						smallSize = 14
+					}
+					if smallWeight == 0 {
+						smallWeight = 400
+					}
+					sb := small.Bounds.Y + r.MeasureTextBaseline(fluidui.SansFont, smallSize, smallWeight, small.Bounds.H)
 					if math.Abs(lb-sb) > .01 {
 						t.Fatalf("baselines differ: %g vs %g", lb, sb)
 					}

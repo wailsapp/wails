@@ -291,8 +291,9 @@ func (q *commandQueue) flush(graphicsDriver graphicsdriver.Graphics, mode graphi
 		// Release the commands explicitly (#1803).
 		// Apparently, the part of a slice between len and cap-1 still holds references.
 		// Then, resetting the length by [:0] doesn't release the references.
+		intermediate := mode == graphicsdriver.FlushModeIntermediate
 		for i, c := range q.commands {
-			if c, ok := c.(*drawTrianglesCommand); ok {
+			if c, ok := c.(*drawTrianglesCommand); ok && !intermediate {
 				q.drawTrianglesCommandPool.put(c)
 			}
 			q.commands[i] = nil
@@ -301,6 +302,19 @@ func (q *commandQueue) flush(graphicsDriver graphicsdriver.Graphics, mode graphi
 		q.vertices = q.vertices[:0]
 		q.indices = q.indices[:0]
 		q.tmpNumVertexFloats = 0
+		if intermediate {
+			// An intermediate flush (a pixel readback) parks the queue in pending until
+			// the frame completes, and a caller that reads back often within one frame
+			// parks many. The render thread has finished with the vertex and index
+			// storage and with the pooled commands that point into it, so hand them to
+			// the garbage collector instead of keeping every parked queue at the size of
+			// its busiest frame. The queue keeps what its frame-lifetime uniforms need
+			// (uint32sBuffer and finalizers).
+			q.commands = nil
+			q.vertices = nil
+			q.indices = nil
+			q.drawTrianglesCommandPool = drawTrianglesCommandPool{}
+		}
 
 		if mode != graphicsdriver.FlushModeIntermediate && err == nil {
 			q.releaseFrameResources()

@@ -42,6 +42,7 @@ func neutralPalette(t Theme, oklch func(float64, float64, float64) skia.Color) m
 		{rgb(0x262626), oklch(.269, 0, 0)},
 		{rgb(0x737373), oklch(.556, 0, 0)},
 		{rgb(0xa1a1a1), oklch(.708, 0, 0)},
+		{rgb(0x8a8a8a), oklch(.6334, 0, 0)}, // light focus ring, 3:1 against every light surface
 	}
 	destructive := oklch(.577, .245, 27.325)
 	if t.Dark {

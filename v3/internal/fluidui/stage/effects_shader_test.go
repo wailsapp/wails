@@ -51,8 +51,11 @@ func TestDemandGalleryStopsSubmittingWhenReducedAndSettled(t *testing.T) {
 	}
 	app, paint := gallery.FlexGallery(r.Theme)
 	app.ReducedMotion = true
-	g := &Stage{UI: app, Renderer: r, Paint: paint, PaintOnDemand: true, GPUFrame: func() *gpu.Image { return b.Image() }}
+	g := &Stage{UI: app, Renderer: r, Width: 772, Height: 636, Paint: paint, PaintOnDemand: true, GPUFrame: func() *gpu.Image { return b.Image() }}
 	g.Draw(nil)
+	if g.layoutError != nil {
+		t.Fatal(g.layoutError)
+	}
 	// Static gallery photos upload once on the first frame. Only subsequent
 	// effects/idle work must avoid texture uploads.
 	b.ResetStats()
@@ -69,13 +72,16 @@ func TestDemandGalleryStopsSubmittingWhenReducedAndSettled(t *testing.T) {
 		g.stepAnimations()
 		g.Draw(nil)
 	}
-	if stats := b.Stats(); repaints != 0 || stats.DrawCalls != 0 || stats.TextureUploads != 0 {
+	if stats := b.Stats(); repaints != 0 || stats.DrawCalls != 0 || stats.Primitives != 0 || stats.TextureUploads != 0 {
 		t.Fatalf("settled GPU gallery repainted %d times: %+v", repaints, stats)
 	}
 	g.Invalidate()
 	g.Draw(nil)
-	if repaints != 1 || b.Stats().DrawCalls == 0 {
-		t.Fatal("explicit invalidation did not resubmit the scene")
+	// The scene is submitted again: its primitives reach the backend. Whether pixels are
+	// drawn too (DrawCalls) is up to the retained frame, which draws only what differs from
+	// the frame before, and an invalidated but unchanged scene differs nowhere.
+	if stats := b.Stats(); repaints != 1 || stats.Primitives == 0 {
+		t.Fatalf("explicit invalidation did not resubmit the scene: repaints=%d %+v err=%v", repaints, stats, g.layoutError)
 	}
 }
 
@@ -95,7 +101,7 @@ func BenchmarkSettledGallerySubmission(b *testing.B) {
 			}
 			app, paint := gallery.FlexGallery(r.Theme)
 			app.ReducedMotion = true
-			g := &Stage{UI: app, Renderer: r, Paint: paint, PaintOnUpdate: true, PaintOnDemand: demand, GPUFrame: func() *gpu.Image { return backend.Image() }}
+			g := &Stage{UI: app, Renderer: r, Width: 772, Height: 636, Paint: paint, PaintOnUpdate: true, PaintOnDemand: demand, GPUFrame: func() *gpu.Image { return backend.Image() }}
 			g.Draw(nil)
 			backend.ResetStats()
 			b.ReportAllocs()
