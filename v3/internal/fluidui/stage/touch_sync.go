@@ -57,7 +57,7 @@ func (g *Stage) syncTouchEnd() {
 	if g.touch.active || g.touch.blocked {
 		return
 	}
-	es := gpu.TakeGPUUICompleteTap(nil)
+	es := gpu.TakeFluidUICompleteTap(nil)
 	if len(es) == 0 {
 		return
 	}

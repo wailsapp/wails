@@ -37,7 +37,7 @@ sourcePath: "blog/monthly-update-december-2026.md"
 
 以下是用這套工具組重新打造的`wails3 setup`。它與 Web 版精靈具有相同的步驟、文字與行為，只是改以原生方式繪製：
 
-@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="由 GPU UI 工具組繪製的 wails3 設定精靈「Welcome」步驟，畫面上有 Wails 標誌、「Let's Start」按鈕，以及列出七個設定階段的側邊欄。" expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="由 FluidUI 工具組繪製的 wails3 設定精靈「Welcome」步驟，畫面上有 Wails 標誌、「Let's Start」按鈕，以及列出七個設定階段的側邊欄。" expand}
 
 *這套 API 非常靈活，能讓您的 GPU 應用程式看起來與 Web 應用程式一模一樣。*
 

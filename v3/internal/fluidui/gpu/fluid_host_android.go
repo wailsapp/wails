@@ -66,21 +66,21 @@ func (g *HostedGLGame) Close() error {
 // method, which exp/textinput seeds and reads through the functions below.
 type TextInputDriver = ui.TextInputDriver
 
-// SetGPUUITextInputDriver makes driver the editor text input starts.
-func SetGPUUITextInputDriver(driver TextInputDriver) { ui.Get().SetTextInputDriver(driver) }
+// SetFluidUITextInputDriver makes driver the editor text input starts.
+func SetFluidUITextInputDriver(driver TextInputDriver) { ui.Get().SetTextInputDriver(driver) }
 
-// UpdateGPUUITextInputState reports the editor's text, selection and composition,
+// UpdateFluidUITextInputState reports the editor's text, selection and composition,
 // in UTF-16 units. A composition range is negative when there is none.
-func UpdateGPUUITextInputState(text string, selectionStart, selectionEnd, composingStart, composingEnd int, passthroughKey bool, generation int) {
+func UpdateFluidUITextInputState(text string, selectionStart, selectionEnd, composingStart, composingEnd int, passthroughKey bool, generation int) {
 	ui.Get().UpdateTextInputState(text, selectionStart, selectionEnd, composingStart, composingEnd, passthroughKey, generation)
 }
 
-// DispatchGPUUITextInputEndByUser reports that the person ended text input, such
+// DispatchFluidUITextInputEndByUser reports that the person ended text input, such
 // as by hiding the keyboard.
-func DispatchGPUUITextInputEndByUser() { ui.Get().DispatchTextInputEndByUser() }
+func DispatchFluidUITextInputEndByUser() { ui.Get().DispatchTextInputEndByUser() }
 
-// UpdateGPUUIVirtualKeyboard reports the software keyboard: whether it is shown,
+// UpdateFluidUIVirtualKeyboard reports the software keyboard: whether it is shown,
 // and what it leaves visible of the view, in pixels.
-func UpdateGPUUIVirtualKeyboard(shown bool, visible image.Rectangle) {
+func UpdateFluidUIVirtualKeyboard(shown bool, visible image.Rectangle) {
 	ui.Get().UpdateVirtualKeyboardState(shown, visible)
 }

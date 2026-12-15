@@ -37,7 +37,7 @@ sourcePath: "blog/monthly-update-december-2026.md"
 
 Вот `wails3 setup`, воссозданный с помощью этого набора инструментов. У него те же шаги, тексты и поведение, что и у веб-версии мастера, но отрисовка нативная:
 
-@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="Шаг Welcome мастера настройки wails3, отрисованный набором инструментов GPU UI, с логотипом Wails, кнопкой Let's Start и боковой панелью со списком семи этапов настройки." expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="Шаг Welcome мастера настройки wails3, отрисованный набором инструментов FluidUI, с логотипом Wails, кнопкой Let's Start и боковой панелью со списком семи этапов настройки." expand}
 
 *API настолько гибкий, что ваши GPU-приложения могут выглядеть точно так же, как веб-приложения.*
 

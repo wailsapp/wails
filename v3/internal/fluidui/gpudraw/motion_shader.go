@@ -1,6 +1,6 @@
 package gpudraw
 
-// This opt-in hook is supplied by gpu/internal/graphics (ParseGPUUIVertexDirective). All
+// This opt-in hook is supplied by gpu/internal/graphics (ParseFluidUIVertexDirective). All
 // ordinary widget shaders continue to use the unmodified vertex function.
 const motionShader = "//fluidui:vertex\n" + shapeShader + `
 var MotionBounds vec4

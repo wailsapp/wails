@@ -12,11 +12,11 @@ $originalDirectX = $env:EBITENGINE_DIRECTX
 $originalNativeTests = $env:FLUIDUI_NATIVE_TESTS
 . "$PSScriptRoot\assert-gpu-report.ps1"
 Push-Location $projectRoot
-if (-not ('GPUUIProcessExit' -as [type])) {
+if (-not ('FluidUIProcessExit' -as [type])) {
     Add-Type @"
 using System;
 using System.Runtime.InteropServices;
-public static class GPUUIProcessExit {
+public static class FluidUIProcessExit {
     [DllImport("kernel32.dll", SetLastError=true)]
     public static extern bool GetExitCodeProcess(IntPtr process, out uint code);
 }
@@ -39,7 +39,7 @@ function Invoke-Demo([string]$Name, [string[]]$Arguments, [string]$LogName) {
     try {
         if (-not $process.WaitForExit(60000)) { throw "$Name exceeded its bounded 60-second run" }
         [uint32]$code = 0
-        if (-not [GPUUIProcessExit]::GetExitCodeProcess($handle, [ref]$code)) { throw "Cannot read $Name exit code" }
+        if (-not [FluidUIProcessExit]::GetExitCodeProcess($handle, [ref]$code)) { throw "Cannot read $Name exit code" }
         if ($code -ne 0) { throw "$Name failed ($code); see $output\$LogName.stderr.log" }
     } finally {
         if (-not $process.HasExited) { $process.Kill(); $process.WaitForExit() }

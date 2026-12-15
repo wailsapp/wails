@@ -4,29 +4,29 @@
 #include <dlfcn.h>
 #include <stdlib.h>
 
-extern void gpuuiRender(uintptr_t handle);
-extern void gpuuiUnrealize(uintptr_t handle);
-extern void gpuuiPointer(uintptr_t handle, double x, double y);
-extern void gpuuiButton(uintptr_t handle, unsigned int button, int down, double x, double y);
-extern void gpuuiKey(uintptr_t handle, unsigned int key, unsigned int state, int down);
-extern void gpuuiText(uintptr_t handle, char *text);
-extern void gpuuiPreedit(uintptr_t handle, char *text, int cursor);
-extern void gpuuiFocus(uintptr_t handle, int focused);
-extern void gpuuiWindowActive(uintptr_t handle, int active);
-extern void gpuuiScroll(uintptr_t handle, double x, double y, int precise, unsigned int time);
-extern void gpuuiPinch(uintptr_t handle, double change);
-extern char *gpuuiDragPrepare(uintptr_t handle, double x, double y);
-extern int gpuuiDragOver(uintptr_t handle, char *token, double x, double y);
-extern void gpuuiDragLeave(uintptr_t handle);
-extern int gpuuiDragDrop(uintptr_t handle, char *token, double x, double y);
-extern void gpuuiDragEnd(uintptr_t handle, char *token, int dropped, int cancelled);
-extern int gpuuiWindowFrameless(uintptr_t handle);
-extern void gpuuiFilesDropped(uintptr_t handle, char **paths, int count, double x, double y);
-extern int gpuuiWindowDrag(uintptr_t handle, double x, double y);
-extern void gpuuiWindowGesture(uintptr_t handle);
-extern char *gpuuiDragLabel(uintptr_t handle, char *token);
+extern void fluiduiRender(uintptr_t handle);
+extern void fluiduiUnrealize(uintptr_t handle);
+extern void fluiduiPointer(uintptr_t handle, double x, double y);
+extern void fluiduiButton(uintptr_t handle, unsigned int button, int down, double x, double y);
+extern void fluiduiKey(uintptr_t handle, unsigned int key, unsigned int state, int down);
+extern void fluiduiText(uintptr_t handle, char *text);
+extern void fluiduiPreedit(uintptr_t handle, char *text, int cursor);
+extern void fluiduiFocus(uintptr_t handle, int focused);
+extern void fluiduiWindowActive(uintptr_t handle, int active);
+extern void fluiduiScroll(uintptr_t handle, double x, double y, int precise, unsigned int time);
+extern void fluiduiPinch(uintptr_t handle, double change);
+extern char *fluiduiDragPrepare(uintptr_t handle, double x, double y);
+extern int fluiduiDragOver(uintptr_t handle, char *token, double x, double y);
+extern void fluiduiDragLeave(uintptr_t handle);
+extern int fluiduiDragDrop(uintptr_t handle, char *token, double x, double y);
+extern void fluiduiDragEnd(uintptr_t handle, char *token, int dropped, int cancelled);
+extern int fluiduiWindowFrameless(uintptr_t handle);
+extern void fluiduiFilesDropped(uintptr_t handle, char **paths, int count, double x, double y);
+extern int fluiduiWindowDrag(uintptr_t handle, double x, double y);
+extern void fluiduiWindowGesture(uintptr_t handle);
+extern char *fluiduiDragLabel(uintptr_t handle, char *token);
 
-struct GPUUISurface {
+struct FluidUISurface {
     GtkWidget *area;
     GtkWindow *window;
     GtkIMContext *ime;
@@ -53,7 +53,7 @@ static GtkDragSource *active_drag_source;
 static gpointer copy_drag_token(gpointer token) { return g_strdup(token); }
 static GType drag_token_type(void) {
     static GType type;
-    if (!type) type = g_boxed_type_register_static("GPUUIWorkspaceDragToken", copy_drag_token, g_free);
+    if (!type) type = g_boxed_type_register_static("FluidUIWorkspaceDragToken", copy_drag_token, g_free);
     return type;
 }
 
@@ -77,24 +77,24 @@ static GdkGLContext *create_context(GtkGLArea *area, gpointer data) {
 }
 
 static gboolean render(GtkGLArea *area, GdkGLContext *context, gpointer data) {
-    GPUUISurface *surface = data;
-    gpuuiRender(surface->handle);
+    FluidUISurface *surface = data;
+    fluiduiRender(surface->handle);
     return TRUE;
 }
 static void unrealize(GtkWidget *widget, gpointer data) {
-    gpuuiUnrealize(((GPUUISurface *)data)->handle);
+    fluiduiUnrealize(((FluidUISurface *)data)->handle);
 }
 static gboolean continuous_frame(GtkWidget *widget, GdkFrameClock *clock, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     if (gtk_gl_area_get_error(GTK_GL_AREA(widget))) {
         surface->continuous_tick = 0;
-        gpuuiRender(surface->handle);
+        fluiduiRender(surface->handle);
         return G_SOURCE_REMOVE;
     }
     gtk_gl_area_queue_render(GTK_GL_AREA(widget));
     return G_SOURCE_CONTINUE;
 }
-void gpuui_surface_set_continuous(GPUUISurface *surface, int active) {
+void fluidui_surface_set_continuous(FluidUISurface *surface, int active) {
     if (active && !surface->continuous_tick) {
         surface->continuous_tick = gtk_widget_add_tick_callback(surface->area, continuous_frame, surface, NULL);
     } else if (!active && surface->continuous_tick) {
@@ -105,16 +105,16 @@ void gpuui_surface_set_continuous(GPUUISurface *surface, int active) {
 // GtkGLArea may not emit render when context creation fails. One initial
 // frame-clock callback reports that error after Go has received the surface.
 static gboolean bootstrap(GtkWidget *widget, GdkFrameClock *clock, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     surface->bootstrap_tick = 0;
-    if (gtk_gl_area_get_error(GTK_GL_AREA(widget))) gpuuiRender(surface->handle);
+    if (gtk_gl_area_get_error(GTK_GL_AREA(widget))) fluiduiRender(surface->handle);
     else gtk_gl_area_queue_render(GTK_GL_AREA(widget));
     return G_SOURCE_REMOVE;
 }
 // A press on a handle only moves the window once it is a drag, as GtkWindowHandle does.
 // Moving at once hands the pointer to the window manager, and the second press of a
 // double click never reaches us.
-static void window_move_motion(GPUUISurface *surface, GtkEventController *controller, double x, double y) {
+static void window_move_motion(FluidUISurface *surface, GtkEventController *controller, double x, double y) {
     GdkModifierType state = gtk_event_controller_get_current_event_state(controller);
     if (!(state & GDK_BUTTON1_MASK)) { surface->move_armed = FALSE; return; }
     if (!gtk_drag_check_threshold(surface->area, surface->move_x, surface->move_y, x, y)) return;
@@ -127,13 +127,13 @@ static void window_move_motion(GPUUISurface *surface, GtkEventController *contro
                             gtk_event_controller_get_current_event_time(controller));
 }
 static void motion(GtkEventControllerMotion *controller, double x, double y, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     surface->pointer_x = x; surface->pointer_y = y;
     if (surface->move_armed) window_move_motion(surface, GTK_EVENT_CONTROLLER(controller), x, y);
-    gpuuiPointer(surface->handle, x, y);
+    fluiduiPointer(surface->handle, x, y);
 }
-static int window_edge(GPUUISurface *surface, double x, double y) {
-    if (!gpuuiWindowFrameless(surface->handle)) return -1;
+static int window_edge(FluidUISurface *surface, double x, double y) {
+    if (!fluiduiWindowFrameless(surface->handle)) return -1;
     GtkRoot *root = gtk_widget_get_root(surface->area);
     if (!GTK_IS_WINDOW(root)) return -1;
     gboolean left = x < 5, right = x >= gtk_widget_get_width(surface->area)-5;
@@ -148,7 +148,7 @@ static int window_edge(GPUUISurface *surface, double x, double y) {
     return edge;
 }
 
-int gpuui_surface_window_cursor(GPUUISurface *surface, int shape) {
+int fluidui_surface_window_cursor(FluidUISurface *surface, int shape) {
     int edge = window_edge(surface, surface->pointer_x, surface->pointer_y);
     switch (edge) {
     case GDK_SURFACE_EDGE_NORTH_WEST: case GDK_SURFACE_EDGE_SOUTH_EAST: return 6;
@@ -156,13 +156,13 @@ int gpuui_surface_window_cursor(GPUUISurface *surface, int shape) {
     case GDK_SURFACE_EDGE_NORTH: case GDK_SURFACE_EDGE_SOUTH: return 5;
     case GDK_SURFACE_EDGE_WEST: case GDK_SURFACE_EDGE_EAST: return 4;
     }
-    if (gpuuiWindowDrag(surface->handle, surface->pointer_x, surface->pointer_y)) return 0;
+    if (fluiduiWindowDrag(surface->handle, surface->pointer_x, surface->pointer_y)) return 0;
     return shape;
 }
 
 // A frameless window still delegates movement and resizing to the compositor.
 // Use the originating GDK event's device/time, required by Wayland's input serial.
-static gboolean window_gesture(GPUUISurface *surface, GtkGestureClick *gesture, int count, double x, double y) {
+static gboolean window_gesture(FluidUISurface *surface, GtkGestureClick *gesture, int count, double x, double y) {
     if (gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)) != 1) return FALSE;
     GtkRoot *root = gtk_widget_get_root(surface->area);
     if (!GTK_IS_WINDOW(root)) return FALSE;
@@ -170,13 +170,13 @@ static gboolean window_gesture(GPUUISurface *surface, GtkGestureClick *gesture, 
     GdkEvent *event = gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(gesture));
     if (!GDK_IS_TOPLEVEL(native) || !event) return FALSE;
     int edge = window_edge(surface, x, y);
-    if (edge < 0 && !gpuuiWindowDrag(surface->handle, x, y)) return FALSE;
+    if (edge < 0 && !fluiduiWindowDrag(surface->handle, x, y)) return FALSE;
     double sx, sy;
     if (!gdk_event_get_position(event, &sx, &sy)) return FALSE;
     GdkDevice *device = gdk_event_get_device(event);
     if (!device) return FALSE;
     gtk_gesture_set_state(GTK_GESTURE(gesture), GTK_EVENT_SEQUENCE_CLAIMED);
-    gpuuiWindowGesture(surface->handle);
+    fluiduiWindowGesture(surface->handle);
     if (edge >= 0) gdk_toplevel_begin_resize(GDK_TOPLEVEL(native), edge, device, 1, sx, sy, gdk_event_get_time(event));
     else if (count == 2) {
         if (gtk_window_is_maximized(GTK_WINDOW(root))) gtk_window_unmaximize(GTK_WINDOW(root));
@@ -190,16 +190,16 @@ static gboolean window_gesture(GPUUISurface *surface, GtkGestureClick *gesture, 
 }
 
 static void press(GtkGestureClick *gesture, int count, double x, double y, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     if (window_gesture(surface, gesture, count, x, y)) return;
     gtk_widget_grab_focus(surface->area);
-    gpuuiButton(surface->handle, gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)), 1, x, y);
+    fluiduiButton(surface->handle, gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)), 1, x, y);
     // Leave the sequence available to GtkDragSource until it decides whether
     // the original press was on a transferable tab.
 }
 static void release(GtkGestureClick *gesture, int count, double x, double y, gpointer data) {
-    ((GPUUISurface *)data)->move_armed = FALSE;
-    gpuuiButton(((GPUUISurface *)data)->handle, gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)), 0, x, y);
+    ((FluidUISurface *)data)->move_armed = FALSE;
+    fluiduiButton(((FluidUISurface *)data)->handle, gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)), 0, x, y);
 }
 static gboolean key_press(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data) {
     if (active_drag_source) {
@@ -208,56 +208,56 @@ static gboolean key_press(GtkEventControllerKey *controller, guint key, guint co
         }
         return TRUE;
     }
-    gpuuiKey(((GPUUISurface *)data)->handle, key, state, 1);
+    fluiduiKey(((FluidUISurface *)data)->handle, key, state, 1);
     return TRUE;
 }
 static void key_release(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data) {
     if (active_drag_source) return;
-    gpuuiKey(((GPUUISurface *)data)->handle, key, state, 0);
+    fluiduiKey(((FluidUISurface *)data)->handle, key, state, 0);
 }
 static void commit(GtkIMContext *context, char *text, gpointer data) {
     if (active_drag_source) return;
-    gpuuiText(((GPUUISurface *)data)->handle, text);
+    fluiduiText(((FluidUISurface *)data)->handle, text);
 }
 static void preedit(GtkIMContext *context, gpointer data) {
     if (active_drag_source) return;
     char *text = NULL; PangoAttrList *attrs = NULL; int cursor = 0;
     gtk_im_context_get_preedit_string(context, &text, &attrs, &cursor);
-    gpuuiPreedit(((GPUUISurface *)data)->handle, text, cursor);
+    fluiduiPreedit(((FluidUISurface *)data)->handle, text, cursor);
     g_free(text);
     if (attrs) pango_attr_list_unref(attrs);
 }
 static void focus_enter(GtkEventControllerFocus *controller, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     gtk_im_context_focus_in(surface->ime);
-    gpuuiFocus(surface->handle, 1);
+    fluiduiFocus(surface->handle, 1);
 }
 static void focus_leave(GtkEventControllerFocus *controller, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     gtk_im_context_focus_out(surface->ime);
-    gpuuiFocus(surface->handle, 0);
+    fluiduiFocus(surface->handle, 0);
 }
 static gboolean scroll(GtkEventControllerScroll *controller, double x, double y, gpointer data) {
     GdkEvent *event = gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(controller));
     int precise = gtk_event_controller_scroll_get_unit(controller) == GDK_SCROLL_UNIT_SURFACE;
-    gpuuiScroll(((GPUUISurface *)data)->handle, -x, -y, precise, event ? gdk_event_get_time(event) : 0);
+    fluiduiScroll(((FluidUISurface *)data)->handle, -x, -y, precise, event ? gdk_event_get_time(event) : 0);
     return TRUE;
 }
 
 // GTK gives a pinch's scale from where it began, and the UI takes each change.
 static void pinch_begin(GtkGesture *gesture, GdkEventSequence *sequence, gpointer data) {
-    ((GPUUISurface *)data)->pinch_scale = 1;
+    ((FluidUISurface *)data)->pinch_scale = 1;
 }
 static void pinch_change(GtkGestureZoom *gesture, double scale, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     if (scale <= 0 || surface->pinch_scale <= 0) return;
-    gpuuiPinch(surface->handle, scale / surface->pinch_scale - 1);
+    fluiduiPinch(surface->handle, scale / surface->pinch_scale - 1);
     surface->pinch_scale = scale;
 }
 
 static GdkContentProvider *drag_prepare(GtkDragSource *source, double x, double y, gpointer data) {
-    GPUUISurface *surface = data;
-    char *token = gpuuiDragPrepare(surface->handle, x, y);
+    FluidUISurface *surface = data;
+    char *token = fluiduiDragPrepare(surface->handle, x, y);
     if (!token) return NULL;
     g_free(surface->drag_token);
     surface->drag_token = token;
@@ -266,16 +266,16 @@ static GdkContentProvider *drag_prepare(GtkDragSource *source, double x, double 
     return gdk_content_provider_new_typed(drag_token_type(), token);
 }
 static gboolean drag_cancel(GtkDragSource *source, GdkDrag *drag, GdkDragCancelReason reason, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     surface->drag_cancelled = reason != GDK_DRAG_CANCEL_NO_TARGET;
     surface->drag_failed = TRUE;
     return TRUE;
 }
 static void drag_begin(GtkDragSource *source, GdkDrag *drag, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     active_drag_source = source;
     gtk_im_context_reset(surface->ime);
-    char *title = gpuuiDragLabel(surface->handle, surface->drag_token);
+    char *title = fluiduiDragLabel(surface->handle, surface->drag_token);
     GtkWidget *label = gtk_label_new(title);
     g_free(title);
     gtk_widget_set_margin_start(label, 14);
@@ -289,25 +289,25 @@ static void drag_begin(GtkDragSource *source, GdkDrag *drag, gpointer data) {
     gdk_drag_set_hotspot(drag, 12, 12);
 }
 static void drag_end(GtkDragSource *source, GdkDrag *drag, gboolean delete_data, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     if (active_drag_source == source) active_drag_source = NULL;
     char *token = surface->drag_token;
     surface->drag_token = NULL;
     delete_data = delete_data && !surface->drag_failed;
-    if (token) gpuuiDragEnd(surface->handle, token, delete_data, surface->drag_cancelled);
+    if (token) fluiduiDragEnd(surface->handle, token, delete_data, surface->drag_cancelled);
     g_free(token);
 }
-static GdkDragAction evaluate_drag_target(GtkDropTarget *target, GPUUISurface *surface) {
+static GdkDragAction evaluate_drag_target(GtkDropTarget *target, FluidUISurface *surface) {
     const GValue *value = gtk_drop_target_get_value(target);
     // GTK waits for pending preload data before emitting ::drop, where the
     // application validates the token. Advertise a possible move meanwhile so
     // an immediate release isn't misreported to the source as "no target".
     if (!value) return GDK_ACTION_MOVE;
     if (!G_VALUE_HOLDS(value, drag_token_type())) return 0;
-    return gpuuiDragOver(surface->handle, (char *)g_value_get_boxed(value), surface->drop_x, surface->drop_y) ? GDK_ACTION_MOVE : 0;
+    return fluiduiDragOver(surface->handle, (char *)g_value_get_boxed(value), surface->drop_x, surface->drop_y) ? GDK_ACTION_MOVE : 0;
 }
 static GdkDragAction drag_over(GtkDropTarget *target, double x, double y, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     surface->drop_inside = TRUE;
     surface->drop_x = x;
     surface->drop_y = y;
@@ -315,7 +315,7 @@ static GdkDragAction drag_over(GtkDropTarget *target, double x, double y, gpoint
     return action;
 }
 static void drag_value_changed(GtkDropTarget *target, GParamSpec *property, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     GdkDrop *drop = gtk_drop_target_get_current_drop(target);
     if (!surface->drop_inside || !drop || !gtk_drop_target_get_value(target)) return;
     // Preload completion doesn't emit motion. Refresh the docking preview and
@@ -326,22 +326,22 @@ static void drag_value_changed(GtkDropTarget *target, GParamSpec *property, gpoi
     else gtk_widget_unset_state_flags(surface->area, GTK_STATE_FLAG_DROP_ACTIVE);
 }
 static void drag_leave(GtkDropTarget *target, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     surface->drop_inside = FALSE;
-    gpuuiDragLeave(surface->handle);
+    fluiduiDragLeave(surface->handle);
 }
 static gboolean drag_drop(GtkDropTarget *target, const GValue *value, double x, double y, gpointer data) {
     if (!G_VALUE_HOLDS(value, drag_token_type())) return FALSE;
-    return gpuuiDragDrop(((GPUUISurface *)data)->handle, (char *)g_value_get_boxed(value), x, y);
+    return fluiduiDragDrop(((FluidUISurface *)data)->handle, (char *)g_value_get_boxed(value), x, y);
 }
 
 static void window_active_changed(GObject *object, GParamSpec *spec, gpointer data) {
-    GPUUISurface *surface = data;
-    gpuuiWindowActive(surface->handle, gtk_widget_get_visible(GTK_WIDGET(surface->window)) && gtk_window_is_active(surface->window));
+    FluidUISurface *surface = data;
+    fluiduiWindowActive(surface->handle, gtk_widget_get_visible(GTK_WIDGET(surface->window)) && gtk_window_is_active(surface->window));
 }
 
-GPUUISurface *gpuui_surface_new(GtkWindow *window, uintptr_t handle) {
-    GPUUISurface *surface = g_new0(GPUUISurface, 1);
+FluidUISurface *fluidui_surface_new(GtkWindow *window, uintptr_t handle) {
+    FluidUISurface *surface = g_new0(FluidUISurface, 1);
     surface->handle = handle;
     surface->window = window;
     g_signal_connect(window, "notify::is-active", G_CALLBACK(window_active_changed), surface);
@@ -419,7 +419,7 @@ GPUUISurface *gpuui_surface_new(GtkWindow *window, uintptr_t handle) {
 // A file manager offers a GdkFileList. The toolkit's own drags are a different type, on
 // a target of their own.
 static gboolean files_dropped(GtkDropTarget *target, const GValue *value, double x, double y, gpointer data) {
-    GPUUISurface *surface = data;
+    FluidUISurface *surface = data;
     GSList *files = gdk_file_list_get_files(g_value_get_boxed(value));
     int count = g_slist_length(files), i = 0;
     char **paths = g_new0(char *, count);
@@ -427,14 +427,14 @@ static gboolean files_dropped(GtkDropTarget *target, const GValue *value, double
         char *path = g_file_get_path(G_FILE(file->data));
         if (path) paths[i++] = path;
     }
-    if (i) gpuuiFilesDropped(surface->handle, paths, i, x, y);
+    if (i) fluiduiFilesDropped(surface->handle, paths, i, x, y);
     while (i) g_free(paths[--i]);
     g_free(paths);
     g_slist_free(files);
     return TRUE;
 }
 
-void gpuui_surface_accept_files(GPUUISurface *surface) {
+void fluidui_surface_accept_files(FluidUISurface *surface) {
     GtkDropTarget *target = gtk_drop_target_new(GDK_TYPE_FILE_LIST, GDK_ACTION_COPY);
     g_signal_connect(target, "drop", G_CALLBACK(files_dropped), surface);
     gtk_widget_add_controller(surface->area, GTK_EVENT_CONTROLLER(target));
@@ -444,7 +444,7 @@ void gpuui_surface_accept_files(GPUUISurface *surface) {
 // the content is its own title bar, and GTK still rounds the corners (clipping the
 // content to them), draws the shadow and
 // gives the resize edges outside it. Maximised, tiled or full screen, GTK squares them.
-void gpuui_window_round_frameless(GtkWindow *window) {
+void fluidui_window_round_frameless(GtkWindow *window) {
     static gboolean styled = FALSE;
     GdkDisplay *display = gdk_display_get_default();
     if (!styled && display) {
@@ -464,8 +464,8 @@ void gpuui_window_round_frameless(GtkWindow *window) {
     gtk_window_set_decorated(window, TRUE);
 }
 
-void gpuui_surface_close(GPUUISurface *surface) {
-    gpuui_surface_set_continuous(surface, 0);
+void fluidui_surface_close(FluidUISurface *surface) {
+    fluidui_surface_set_continuous(surface, 0);
     if (surface->bootstrap_tick) gtk_widget_remove_tick_callback(surface->area, surface->bootstrap_tick);
 
     g_signal_handlers_disconnect_by_data(surface->window, surface);
@@ -486,13 +486,13 @@ void gpuui_surface_close(GPUUISurface *surface) {
     if (--renderer_surfaces == 0) g_clear_object(&renderer_context);
     g_free(surface);
 }
-GtkWidget *gpuui_surface_widget(GPUUISurface *surface) { return surface->area; }
-void gpuui_surface_make_current(GPUUISurface *surface) { gtk_gl_area_make_current(GTK_GL_AREA(surface->area)); }
-void gpuui_surface_restore_framebuffer(GPUUISurface *surface) {
+GtkWidget *fluidui_surface_widget(FluidUISurface *surface) { return surface->area; }
+void fluidui_surface_make_current(FluidUISurface *surface) { gtk_gl_area_make_current(GTK_GL_AREA(surface->area)); }
+void fluidui_surface_restore_framebuffer(FluidUISurface *surface) {
     gtk_gl_area_make_current(GTK_GL_AREA(surface->area));
     gtk_gl_area_attach_buffers(GTK_GL_AREA(surface->area));
 }
-const char *gpuui_surface_error(GPUUISurface *surface) {
+const char *fluidui_surface_error(FluidUISurface *surface) {
     GError *error = gtk_gl_area_get_error(GTK_GL_AREA(surface->area));
     return error ? error->message : NULL;
 }
@@ -504,13 +504,13 @@ static void *gl_symbol(const char *name) {
     if (!*library) *library = dlopen(use_es ? "libGLESv2.so.2" : "libGL.so.1", RTLD_NOW | RTLD_LOCAL);
     return *library ? dlsym(*library, name) : NULL;
 }
-unsigned int gpuui_framebuffer(void) {
+unsigned int fluidui_framebuffer(void) {
     void (*get_integer)(unsigned int, int *) = gl_symbol("glGetIntegerv");
     int framebuffer = -1;
     if (get_integer) get_integer(0x8CA6 /* GL_DRAW_FRAMEBUFFER_BINDING */, &framebuffer);
     return (unsigned int)framebuffer;
 }
-unsigned int gpuui_read_pixels(unsigned int framebuffer, int width, int height, void *pixels) {
+unsigned int fluidui_read_pixels(unsigned int framebuffer, int width, int height, void *pixels) {
     void (*read_pixels)(int,int,int,int,unsigned int,unsigned int,void *) = gl_symbol("glReadPixels");
     void (*get_integer)(unsigned int,int *) = gl_symbol("glGetIntegerv");
     void (*bind_framebuffer)(unsigned int,unsigned int) = gl_symbol("glBindFramebuffer");
@@ -543,12 +543,12 @@ unsigned int gpuui_read_pixels(unsigned int framebuffer, int width, int height, 
     pixel_store(0x0D04, pack_skip_pixels);
     return error;
 }
-void gpuui_surface_caret(GPUUISurface *surface, int x, int y, int width, int height) {
+void fluidui_surface_caret(FluidUISurface *surface, int x, int y, int width, int height) {
     GdkRectangle rect = {x, y, width, height};
     gtk_im_context_set_cursor_location(surface->ime, &rect);
 }
-void gpuui_surface_reset_ime(GPUUISurface *surface) { gtk_im_context_reset(surface->ime); }
+void fluidui_surface_reset_ime(FluidUISurface *surface) { gtk_im_context_reset(surface->ime); }
 
-void gpuui_clipboard_write(GPUUISurface *surface, const char *text) { gdk_clipboard_set_text(gtk_widget_get_clipboard(surface->area), text); }
+void fluidui_clipboard_write(FluidUISurface *surface, const char *text) { gdk_clipboard_set_text(gtk_widget_get_clipboard(surface->area), text); }
 
-void gpuui_surface_request_frame(GPUUISurface *surface) { gtk_gl_area_queue_render(GTK_GL_AREA(surface->area)); }
+void fluidui_surface_request_frame(FluidUISurface *surface) { gtk_gl_area_queue_render(GTK_GL_AREA(surface->area)); }

@@ -10,7 +10,7 @@ import (
 
 // The package is renderer-neutral: tests, hosts and other renderers use it
 // without FluidUI, so it must never import the root package.
-func TestDoesNotImportGPUUI(t *testing.T) {
+func TestDoesNotImportFluidUI(t *testing.T) {
 	files, _ := filepath.Glob("*.go")
 	for _, name := range files {
 		f, err := parser.ParseFile(token.NewFileSet(), name, nil, parser.ImportsOnly)

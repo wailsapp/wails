@@ -18,7 +18,7 @@ import (
 var errorSnapshotClassID atomic.Uint64
 
 func TestCommandBufferErrorSnapshotOwnsNativeMetadata(t *testing.T) {
-	const domain = "GPUUI.test.échec"
+	const domain = "FluidUI.test.échec"
 	const description = "Benign NSError: 日本語 — completed test"
 	const code = -917
 	snapshot := nativeCommandBufferErrorSnapshot(t, domain, code, description)

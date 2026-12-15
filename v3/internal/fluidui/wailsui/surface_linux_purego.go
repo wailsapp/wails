@@ -54,7 +54,7 @@ func dragTokenType() uint64 {
 	if dragTokenGType == 0 {
 		copyToken, _ := purego.Dlsym(libGLib, "g_strdup")
 		freeToken, _ := purego.Dlsym(libGLib, "g_free")
-		dragTokenGType = g_boxed_type_register_static("GPUUIWorkspaceDragToken", copyToken, freeToken)
+		dragTokenGType = g_boxed_type_register_static("FluidUIWorkspaceDragToken", copyToken, freeToken)
 	}
 	return dragTokenGType
 }
@@ -490,7 +490,7 @@ const framelessCSS = `window.fluidui-frameless.csd:not(.maximized):not(.fullscre
 var framelessStyled bool
 
 // roundFrameless gives a frameless window GTK's rounded corners and shadow; see
-// gpuui_window_round_frameless.
+// fluidui_window_round_frameless.
 func roundFrameless(window unsafe.Pointer) {
 	w := uintptr(window)
 	if display := gdk_display_get_default(); !framelessStyled && display != 0 {

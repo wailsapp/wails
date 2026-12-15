@@ -10,7 +10,7 @@
 // at the cancellable, and that is the case the deadline is for.
 #define CLIPBOARD_READ_MS 2000
 
-extern void gpuuiClipboardRead(uintptr_t id, char *mime, void *data, gsize length, char *error);
+extern void fluiduiClipboardRead(uintptr_t id, char *mime, void *data, gsize length, char *error);
 
 typedef struct {
     gint refs; // one for GDK's callback, one for the deadline
@@ -42,7 +42,7 @@ static void clipboard_read_end(ClipboardRead *read, const char *error) {
         read->deadline = 0;
         clipboard_read_unref(read);
     }
-    gpuuiClipboardRead(read->id, read->mime, read->bytes->data, read->bytes->len, (char *)error);
+    fluiduiClipboardRead(read->id, read->mime, read->bytes->data, read->bytes->len, (char *)error);
 }
 
 static gboolean clipboard_read_late(gpointer data) {
@@ -84,9 +84,9 @@ static void clipboard_text_ready(GObject *object, GAsyncResult *result, gpointer
     clipboard_read_unref(read);
 }
 
-void gpuui_clipboard_read_text(GPUUISurface *surface, uintptr_t id) {
+void fluidui_clipboard_read_text(FluidUISurface *surface, uintptr_t id) {
     ClipboardRead *read = clipboard_read_new(id);
-    gdk_clipboard_read_text_async(gtk_widget_get_clipboard(gpuui_surface_widget(surface)), read->cancel, clipboard_text_ready, read);
+    gdk_clipboard_read_text_async(gtk_widget_get_clipboard(fluidui_surface_widget(surface)), read->cancel, clipboard_text_ready, read);
 }
 
 static void clipboard_bytes_ready(GObject *object, GAsyncResult *result, gpointer data) {
@@ -123,17 +123,17 @@ static void clipboard_formats_ready(GObject *object, GAsyncResult *result, gpoin
     g_input_stream_read_bytes_async(read->stream, 65536, G_PRIORITY_DEFAULT, read->cancel, clipboard_bytes_ready, read);
 }
 
-void gpuui_clipboard_read_formats(GPUUISurface *surface, uintptr_t id, const char *preferred) {
+void fluidui_clipboard_read_formats(FluidUISurface *surface, uintptr_t id, const char *preferred) {
     ClipboardRead *read = clipboard_read_new(id);
     char **types = g_strsplit(preferred, "\n", -1);
-    gdk_clipboard_read_async(gtk_widget_get_clipboard(gpuui_surface_widget(surface)), (const char **)types, G_PRIORITY_DEFAULT, read->cancel, clipboard_formats_ready, read);
+    gdk_clipboard_read_async(gtk_widget_get_clipboard(fluidui_surface_widget(surface)), (const char **)types, G_PRIORITY_DEFAULT, read->cancel, clipboard_formats_ready, read);
     g_strfreev(types);
 }
 
-// gpuui_clipboard_wait is for what cannot be told later. GTK may render another surface
+// fluidui_clipboard_wait is for what cannot be told later. GTK may render another surface
 // meanwhile, so it resumes with the GL context it entered with, and the deadline above
 // is what bounds it. Inside a frame on X11 that is all it can come to.
-void gpuui_clipboard_wait(volatile int *done) {
+void fluidui_clipboard_wait(volatile int *done) {
     GdkGLContext *context = gdk_gl_context_get_current();
     if (context) g_object_ref(context);
     while (!*done) g_main_context_iteration(NULL, TRUE);
@@ -141,14 +141,14 @@ void gpuui_clipboard_wait(volatile int *done) {
     else gdk_gl_context_clear_current();
 }
 
-void gpuui_clipboard_offer_add(GPtrArray *offers, const char *mime, const void *data, gsize length) {
+void fluidui_clipboard_offer_add(GPtrArray *offers, const char *mime, const void *data, gsize length) {
     GBytes *bytes = g_bytes_new(data, length);
     g_ptr_array_add(offers, gdk_content_provider_new_for_bytes(mime, bytes));
     g_bytes_unref(bytes);
 }
-gboolean gpuui_clipboard_offer_commit(GPUUISurface *surface, GPtrArray *offers) {
+gboolean fluidui_clipboard_offer_commit(FluidUISurface *surface, GPtrArray *offers) {
     GdkContentProvider *provider = gdk_content_provider_new_union((GdkContentProvider **)offers->pdata, offers->len);
-    gboolean ok = gdk_clipboard_set_content(gtk_widget_get_clipboard(gpuui_surface_widget(surface)), provider);
+    gboolean ok = gdk_clipboard_set_content(gtk_widget_get_clipboard(fluidui_surface_widget(surface)), provider);
     g_object_unref(provider);
     g_ptr_array_free(offers, TRUE);
     return ok;

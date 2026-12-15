@@ -23,7 +23,7 @@ func TestDragTokenIsABoxedCopy(t *testing.T) {
 		t.Fatal(err)
 	}
 	gtype := dragTokenType()
-	if gtype == 0 || gtype != dragTokenType() || gtype != g_type_from_name("GPUUIWorkspaceDragToken") {
+	if gtype == 0 || gtype != dragTokenType() || gtype != g_type_from_name("FluidUIWorkspaceDragToken") {
 		t.Fatalf("drag token type = %#x", gtype)
 	}
 	const token = "workspace/tab-7/héllo"

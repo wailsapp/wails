@@ -22,7 +22,7 @@ func Fragment(dst vec4, src vec2, color, custom vec4) vec4 {
 }
 `
 
-func TestGPUUIVertexHookCrossBackendCompilation(t *testing.T) {
+func TestFluidUIVertexHookCrossBackendCompilation(t *testing.T) {
 	stock, err := graphics.CompileShader([]byte(vertexProbe))
 	if err != nil {
 		t.Fatal(err)
@@ -51,7 +51,7 @@ func TestGPUUIVertexHookCrossBackendCompilation(t *testing.T) {
 	}
 }
 
-func TestGPUUIVertexHookRejectsInvalidDeclarations(t *testing.T) {
+func TestFluidUIVertexHookRejectsInvalidDeclarations(t *testing.T) {
 	for _, source := range []string{
 		"//fluidui:vertex typo\n" + vertexProbe,
 		"//fluidui:vertex\n//fluidui:vertex\n" + vertexProbe,
@@ -64,7 +64,7 @@ func TestGPUUIVertexHookRejectsInvalidDeclarations(t *testing.T) {
 	}
 }
 
-func TestGPUUIVertexHookRejectsUnsupportedStageOperations(t *testing.T) {
+func TestFluidUIVertexHookRejectsUnsupportedStageOperations(t *testing.T) {
 	for _, expression := range []string{"dfdx(Time)", "dfdy(Time)", "fwidth(Time)", "imageSrc0At(src).x"} {
 		source := "//fluidui:vertex\n" + strings.Replace(vertexProbe, "sin(Time)*custom.x", expression, 1)
 		if _, err := graphics.CompileShader([]byte(source)); err == nil {
@@ -73,7 +73,7 @@ func TestGPUUIVertexHookRejectsUnsupportedStageOperations(t *testing.T) {
 	}
 }
 
-func TestGPUUIStockVertexFingerprint(t *testing.T) {
+func TestFluidUIStockVertexFingerprint(t *testing.T) {
 	program, err := graphics.CompileShader([]byte(vertexProbe))
 	if err != nil {
 		t.Fatal(err)

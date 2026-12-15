@@ -214,7 +214,7 @@ func completeShaderSource(fragmentSrc []byte) []byte {
 	var buf bytes.Buffer
 	// Writing to a bytes.Buffer never fails.
 	_, _ = buf.Write(fragmentSrc)
-	enabled, _ := ParseGPUUIVertexDirective(fragmentSrc)
+	enabled, _ := ParseFluidUIVertexDirective(fragmentSrc)
 	_ = writeShaderBridge(&buf, enabled)
 	return buf.Bytes()
 }
@@ -223,7 +223,7 @@ func completeShaderSource(fragmentSrc []byte) []byte {
 // The source must select the pixel unit with the `//kage:unit pixels` directive.
 // The returned program's FragmentSource holds the given source.
 func CompileShader(fragmentSrc []byte) (*shaderir.Program, error) {
-	if _, err := ParseGPUUIVertexDirective(fragmentSrc); err != nil {
+	if _, err := ParseFluidUIVertexDirective(fragmentSrc); err != nil {
 		return nil, err
 	}
 	value, err := ParseKageUnitDirective(fragmentSrc)
@@ -250,8 +250,8 @@ func CompileShader(fragmentSrc []byte) (*shaderir.Program, error) {
 		return nil, fmt.Errorf("graphics: fragment shader entry point '%s' is missing", frag)
 	}
 
-	if enabled, _ := ParseGPUUIVertexDirective(fragmentSrc); enabled {
-		if err := validateGPUUIVertex(ir); err != nil {
+	if enabled, _ := ParseFluidUIVertexDirective(fragmentSrc); enabled {
+		if err := validateFluidUIVertex(ir); err != nil {
 			return nil, err
 		}
 	}

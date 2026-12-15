@@ -21,7 +21,7 @@ import (
 // Runtime repacking keeps the existing licensed Roboto fixture's real glyphs
 // and all other tables. No additional binary font is needed for these tests.
 // A nil morx omits the table; a nonnil empty slice installs a malformed table.
-func gpuUIMorxDiagnosticFont(t testing.TB, morx []byte) ([]byte, int64) {
+func fluidUIMorxDiagnosticFont(t testing.TB, morx []byte) ([]byte, int64) {
 	t.Helper()
 	src, err := os.ReadFile("testdata/Roboto-Regular.ttf")
 	if err != nil {
@@ -71,7 +71,7 @@ func gpuUIMorxDiagnosticFont(t testing.TB, morx []byte) ([]byte, int64) {
 		}
 		record := out[12+16*i:]
 		binary.BigEndian.PutUint32(record, uint32(tag))
-		binary.BigEndian.PutUint32(record[4:], gpuUIMorxChecksum(out[offset:]))
+		binary.BigEndian.PutUint32(record[4:], fluidUIMorxChecksum(out[offset:]))
 		binary.BigEndian.PutUint32(record[8:], uint32(offset))
 		binary.BigEndian.PutUint32(record[12:], uint32(len(data[tag])))
 		if tag == morxTag {
@@ -81,11 +81,11 @@ func gpuUIMorxDiagnosticFont(t testing.TB, morx []byte) ([]byte, int64) {
 			headOffset = offset
 		}
 	}
-	binary.BigEndian.PutUint32(out[headOffset+8:], 0xb1b0afba-gpuUIMorxChecksum(out))
+	binary.BigEndian.PutUint32(out[headOffset+8:], 0xb1b0afba-fluidUIMorxChecksum(out))
 	return out, morxOffset
 }
 
-func gpuUIMorxChecksum(src []byte) (sum uint32) {
+func fluidUIMorxChecksum(src []byte) (sum uint32) {
 	for i := 0; i < len(src); i += 4 {
 		sum += binary.BigEndian.Uint32(src[i:])
 	}
@@ -94,7 +94,7 @@ func gpuUIMorxChecksum(src []byte) (sum uint32) {
 
 // These valid no-op chains exercise optional-table loading and prefix retention,
 // not shaping substitutions. Their different flags make retained chains visible.
-func gpuUIMorxDiagnosticTable(flags ...uint32) []byte {
+func fluidUIMorxDiagnosticTable(flags ...uint32) []byte {
 	out := make([]byte, 8+16*len(flags))
 	binary.BigEndian.PutUint16(out, 2)
 	binary.BigEndian.PutUint32(out[4:], uint32(len(flags)))
@@ -105,14 +105,14 @@ func gpuUIMorxDiagnosticTable(flags ...uint32) []byte {
 	return out
 }
 
-type gpuUIMorxDiagnosticReader struct {
+type fluidUIMorxDiagnosticReader struct {
 	*bytes.Reader
 	offset int64
 	err    error
 	reads  atomic.Int32
 }
 
-func (r *gpuUIMorxDiagnosticReader) ReadAt(dst []byte, offset int64) (int, error) {
+func (r *fluidUIMorxDiagnosticReader) ReadAt(dst []byte, offset int64) (int, error) {
 	if offset == r.offset {
 		r.reads.Add(1)
 		if r.err != nil {
@@ -122,9 +122,9 @@ func (r *gpuUIMorxDiagnosticReader) ReadAt(dst []byte, offset int64) (int, error
 	return r.Reader.ReadAt(dst, offset)
 }
 
-func gpuUILoadDiagnosticFont(t testing.TB, data []byte, offset int64, readError error) (*Font, *gpuUIMorxDiagnosticReader) {
+func fluidUILoadDiagnosticFont(t testing.TB, data []byte, offset int64, readError error) (*Font, *fluidUIMorxDiagnosticReader) {
 	t.Helper()
-	r := &gpuUIMorxDiagnosticReader{Reader: bytes.NewReader(data), offset: offset, err: readError}
+	r := &fluidUIMorxDiagnosticReader{Reader: bytes.NewReader(data), offset: offset, err: readError}
 	ld, err := ot.NewLoader(r)
 	if err != nil {
 		t.Fatal(err)
@@ -136,16 +136,16 @@ func gpuUILoadDiagnosticFont(t testing.TB, data []byte, offset int64, readError 
 	return font, r
 }
 
-type gpuUIMorxDiagnosticGlyph struct {
+type fluidUIMorxDiagnosticGlyph struct {
 	glyph   GID
 	advance float32
 	outline GlyphOutline
 }
 
-func gpuUIMorxDiagnosticGlyphs(t testing.TB, font *Font) []gpuUIMorxDiagnosticGlyph {
+func fluidUIMorxDiagnosticGlyphs(t testing.TB, font *Font) []fluidUIMorxDiagnosticGlyph {
 	t.Helper()
 	face := NewFace(font)
-	var out []gpuUIMorxDiagnosticGlyph
+	var out []fluidUIMorxDiagnosticGlyph
 	for _, r := range "Az" {
 		glyph, ok := face.NominalGlyph(r)
 		if !ok || glyph == 0 {
@@ -156,18 +156,18 @@ func gpuUIMorxDiagnosticGlyphs(t testing.TB, font *Font) []gpuUIMorxDiagnosticGl
 		if !ok || len(outline.Segments) == 0 || advance <= 0 {
 			t.Fatalf("unusable primary glyph %q", r)
 		}
-		out = append(out, gpuUIMorxDiagnosticGlyph{glyph, advance, outline})
+		out = append(out, fluidUIMorxDiagnosticGlyph{glyph, advance, outline})
 	}
 	return out
 }
 
-func TestGPUUIMorxDiagnosticOptionalTable(t *testing.T) {
-	base, offset := gpuUIMorxDiagnosticFont(t, nil)
-	baseFont, _ := gpuUILoadDiagnosticFont(t, base, offset, nil)
-	wantGlyphs := gpuUIMorxDiagnosticGlyphs(t, baseFont)
-	badFirst := gpuUIMorxDiagnosticTable(3)
+func TestFluidUIMorxDiagnosticOptionalTable(t *testing.T) {
+	base, offset := fluidUIMorxDiagnosticFont(t, nil)
+	baseFont, _ := fluidUILoadDiagnosticFont(t, base, offset, nil)
+	wantGlyphs := fluidUIMorxDiagnosticGlyphs(t, baseFont)
+	badFirst := fluidUIMorxDiagnosticTable(3)
 	binary.BigEndian.PutUint32(badFirst[12:], 15)
-	badSecond := gpuUIMorxDiagnosticTable(3, 7)
+	badSecond := fluidUIMorxDiagnosticTable(3, 7)
 	binary.BigEndian.PutUint32(badSecond[28:], 15)
 	for _, tc := range []struct {
 		name      string
@@ -176,17 +176,17 @@ func TestGPUUIMorxDiagnosticOptionalTable(t *testing.T) {
 		wantError bool
 	}{
 		{"absent", nil, nil, false},
-		{"valid-empty", gpuUIMorxDiagnosticTable(), nil, false},
-		{"valid-chains", gpuUIMorxDiagnosticTable(3, 7), []uint32{3, 7}, false},
+		{"valid-empty", fluidUIMorxDiagnosticTable(), nil, false},
+		{"valid-chains", fluidUIMorxDiagnosticTable(3, 7), []uint32{3, 7}, false},
 		{"present-empty", []byte{}, nil, true},
 		{"truncated-header", []byte{0, 2, 0, 0}, nil, true},
 		{"invalid-first", badFirst, nil, true},
 		{"valid-first-invalid-second", badSecond, []uint32{3}, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			data, offset := gpuUIMorxDiagnosticFont(t, tc.morx)
-			font, reader := gpuUILoadDiagnosticFont(t, data, offset, nil)
-			if got := gpuUIMorxDiagnosticGlyphs(t, font); !reflect.DeepEqual(got, wantGlyphs) {
+			data, offset := fluidUIMorxDiagnosticFont(t, tc.morx)
+			font, reader := fluidUILoadDiagnosticFont(t, data, offset, nil)
+			if got := fluidUIMorxDiagnosticGlyphs(t, font); !reflect.DeepEqual(got, wantGlyphs) {
 				t.Fatal("optional morx changed primary glyph metrics or outlines")
 			}
 			var flags []uint32
@@ -196,7 +196,7 @@ func TestGPUUIMorxDiagnosticOptionalTable(t *testing.T) {
 			if !reflect.DeepEqual(flags, tc.wantFlags) {
 				t.Fatalf("retained chain flags=%v, want %v", flags, tc.wantFlags)
 			}
-			accessor := gpuUIRequireMorxDiagnostic(t, font)
+			accessor := fluidUIRequireMorxDiagnostic(t, font)
 			got := accessor.MorxError()
 			if (got != nil) != tc.wantError {
 				t.Fatalf("MorxError=%v, want error=%v", got, tc.wantError)
@@ -212,7 +212,7 @@ func TestGPUUIMorxDiagnosticOptionalTable(t *testing.T) {
 			if tc.morx == nil {
 				wantReads = 0
 			}
-			gpuUICheckMorxDiagnosticStable(t, accessor, reader, wantReads)
+			fluidUICheckMorxDiagnosticStable(t, accessor, reader, wantReads)
 		})
 	}
 }
@@ -220,7 +220,7 @@ func TestGPUUIMorxDiagnosticOptionalTable(t *testing.T) {
 // An interface assertion lets the unpatched dependency compile: the regression
 // first proves that the font loads and its parsed prefix survives, then reports
 // the missing diagnostic capability instead of merely producing a build error.
-func gpuUIRequireMorxDiagnostic(t testing.TB, font *Font) interface{ MorxError() error } {
+func fluidUIRequireMorxDiagnostic(t testing.TB, font *Font) interface{ MorxError() error } {
 	t.Helper()
 	accessor, ok := any(font).(interface{ MorxError() error })
 	if !ok {
@@ -229,7 +229,7 @@ func gpuUIRequireMorxDiagnostic(t testing.TB, font *Font) interface{ MorxError()
 	return accessor
 }
 
-func gpuUICheckMorxDiagnosticStable(t testing.TB, accessor interface{ MorxError() error }, reader *gpuUIMorxDiagnosticReader, wantReads int32) {
+func fluidUICheckMorxDiagnosticStable(t testing.TB, accessor interface{ MorxError() error }, reader *fluidUIMorxDiagnosticReader, wantReads int32) {
 	t.Helper()
 	want := accessor.MorxError()
 	var changed atomic.Bool
@@ -251,19 +251,19 @@ func gpuUICheckMorxDiagnosticStable(t testing.TB, accessor interface{ MorxError(
 	}
 }
 
-func TestGPUUIMorxDiagnosticReadFailure(t *testing.T) {
-	data, offset := gpuUIMorxDiagnosticFont(t, gpuUIMorxDiagnosticTable(3))
-	wantFont, _ := gpuUILoadDiagnosticFont(t, data, offset, nil)
-	wantGlyphs := gpuUIMorxDiagnosticGlyphs(t, wantFont)
+func TestFluidUIMorxDiagnosticReadFailure(t *testing.T) {
+	data, offset := fluidUIMorxDiagnosticFont(t, fluidUIMorxDiagnosticTable(3))
+	wantFont, _ := fluidUILoadDiagnosticFont(t, data, offset, nil)
+	wantGlyphs := fluidUIMorxDiagnosticGlyphs(t, wantFont)
 	want := errors.New("synthetic optional table read failure")
-	font, reader := gpuUILoadDiagnosticFont(t, data, offset, want)
-	if len(font.Morx) != 0 || !reflect.DeepEqual(gpuUIMorxDiagnosticGlyphs(t, font), wantGlyphs) {
+	font, reader := fluidUILoadDiagnosticFont(t, data, offset, want)
+	if len(font.Morx) != 0 || !reflect.DeepEqual(fluidUIMorxDiagnosticGlyphs(t, font), wantGlyphs) {
 		t.Fatal("optional table read failure changed usable font or retained morx data")
 	}
-	accessor := gpuUIRequireMorxDiagnostic(t, font)
+	accessor := fluidUIRequireMorxDiagnostic(t, font)
 	got := accessor.MorxError()
 	if !errors.Is(got, want) || !strings.Contains(got.Error(), "reading morx") {
 		t.Fatalf("MorxError=%v, want wrapped read cause %v", got, want)
 	}
-	gpuUICheckMorxDiagnosticStable(t, accessor, reader, 1)
+	fluidUICheckMorxDiagnosticStable(t, accessor, reader, 1)
 }

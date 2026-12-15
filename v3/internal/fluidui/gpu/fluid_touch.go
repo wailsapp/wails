@@ -16,9 +16,9 @@ const (
 	TouchCancel = hosttouch.Cancel
 )
 
-// AppendGPUUITouchEvents drains ordered touch edges in logical coordinates.
+// AppendFluidUITouchEvents drains ordered touch edges in logical coordinates.
 // Consumers must not also dispatch the polled touch snapshot for the same host.
-func AppendGPUUITouchEvents(dst []TouchEvent) []TouchEvent {
+func AppendFluidUITouchEvents(dst []TouchEvent) []TouchEvent {
 	return hosttouch.AppendTo(dst)
 }
 
@@ -51,8 +51,8 @@ func SetTouchEnd(f func()) func() {
 	return func() {}
 }
 
-// TakeGPUUICompleteTap atomically takes one complete single-contact gesture.
+// TakeFluidUICompleteTap atomically takes one complete single-contact gesture.
 // Unsupported batches remain queued for ordinary frame polling.
-func TakeGPUUICompleteTap(dst []TouchEvent) []TouchEvent {
+func TakeFluidUICompleteTap(dst []TouchEvent) []TouchEvent {
 	return hosttouch.TakeCompleteTap(dst)
 }

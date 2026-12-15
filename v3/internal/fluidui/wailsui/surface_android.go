@@ -210,7 +210,7 @@ func (s *surface) frame() {
 			s.finish(err)
 			return
 		}
-		gpu.SetGPUUITextInputDriver(s)
+		gpu.SetFluidUITextInputDriver(s)
 		if provider := s.editorUI(); provider != nil {
 			provider.SetHostTextEditing(uihost.Key{}, true)
 		}
@@ -288,7 +288,7 @@ func (s *surface) NextFrame() gpu.HostFrame {
 func (s *surface) SetCursorShape(int)            {}
 func (s *surface) Command(name string, x, y int) {}
 
-// StartTextInput is ebiten.GPUUITextInputDriver: it seeds FluidUIView's hidden
+// StartTextInput is ebiten.FluidUITextInputDriver: it seeds FluidUIView's hidden
 // edit text and shows the software keyboard.
 func (s *surface) StartTextInput(text string, selectionStart, selectionEnd, caretX, caretY, caretWidth, caretHeight, generation int) {
 	androidCalls.startTextInput(text, selectionStart, selectionEnd, caretX, caretY, caretWidth, caretHeight, generation)
@@ -300,7 +300,7 @@ func (s *surface) MoveTextInput(caretX, caretY, caretWidth, caretHeight int) {
 	androidCalls.moveTextInput(caretX, caretY, caretWidth, caretHeight)
 }
 
-// DismissTextInput is ebiten.GPUUITextInputDriver.
+// DismissTextInput is ebiten.FluidUITextInputDriver.
 func (s *surface) DismissTextInput() { androidCalls.dismissTextInput() }
 
 // MARK: FluidUIView's natives
@@ -428,7 +428,7 @@ func Java_com_wails_app_FluidUIView_nativeKey(env *C.JNIEnv, cls C.jclass, code 
 //export Java_com_wails_app_FluidUIView_nativeTextInputState
 func Java_com_wails_app_FluidUIView_nativeTextInputState(env *C.JNIEnv, cls C.jclass, text C.jstring, selectionStart, selectionEnd, composingStart, composingEnd C.jint, passthroughKey C.jboolean, generation C.jlong) {
 	if s := androidHost.Load(); s != nil {
-		gpu.UpdateGPUUITextInputState(javaString(env, text), int(selectionStart), int(selectionEnd), int(composingStart), int(composingEnd), passthroughKey != 0, int(generation))
+		gpu.UpdateFluidUITextInputState(javaString(env, text), int(selectionStart), int(selectionEnd), int(composingStart), int(composingEnd), passthroughKey != 0, int(generation))
 		s.schedule.wake()
 	}
 }
@@ -436,7 +436,7 @@ func Java_com_wails_app_FluidUIView_nativeTextInputState(env *C.JNIEnv, cls C.jc
 //export Java_com_wails_app_FluidUIView_nativeTextInputEnded
 func Java_com_wails_app_FluidUIView_nativeTextInputEnded(env *C.JNIEnv, cls C.jclass) {
 	if s := androidHost.Load(); s != nil {
-		gpu.DispatchGPUUITextInputEndByUser()
+		gpu.DispatchFluidUITextInputEndByUser()
 		s.schedule.wake()
 	}
 }
@@ -445,7 +445,7 @@ func Java_com_wails_app_FluidUIView_nativeTextInputEnded(env *C.JNIEnv, cls C.jc
 func Java_com_wails_app_FluidUIView_nativeVirtualKeyboard(env *C.JNIEnv, cls C.jclass, shown C.jboolean, x, y, width, height C.jint) {
 	if s := androidHost.Load(); s != nil {
 		visible := image.Rect(int(x), int(y), int(x+width), int(y+height))
-		gpu.UpdateGPUUIVirtualKeyboard(shown != 0, visible)
+		gpu.UpdateFluidUIVirtualKeyboard(shown != 0, visible)
 		s.keyboard.visible.Store(&visible)
 		s.schedule.wake()
 	}

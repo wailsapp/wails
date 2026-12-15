@@ -22,10 +22,10 @@ def replace_once(text, before, after):
 
 def patch_driver(text):
     text = replace_once(text, '\t"cmp"\n', '\t"cmp"\n\t"encoding/json"\n\t"os"\n\t"time"\n')
-    text = replace_once(text, 'type Graphics struct {\n', 'type Graphics struct {\n\tgpuUITiming *gpuUITimingProbe\n')
-    text = replace_once(text, '\t\tcolorSpace: colorSpace,\n', '\t\tcolorSpace: colorSpace,\n\t\tgpuUITiming: newGPUUITimingProbe(),\n')
-    text = replace_once(text, '\t\tfor _, cb := range cbs {\n\t\t\tcb.Release()\n', '\t\tif g.gpuUITiming != nil {\n\t\t\tg.gpuUITiming.collect(frame, cbs)\n\t\t}\n\t\tfor _, cb := range cbs {\n\t\t\tcb.Release()\n')
-    text = replace_once(text, '\tconst maxUnusedBuffers = 10\n', '\tg.finishGPUUITimingIfReady()\n\n\tconst maxUnusedBuffers = 10\n')
+    text = replace_once(text, 'type Graphics struct {\n', 'type Graphics struct {\n\tfluidUITiming *fluidUITimingProbe\n')
+    text = replace_once(text, '\t\tcolorSpace: colorSpace,\n', '\t\tcolorSpace: colorSpace,\n\t\tfluidUITiming: newFluidUITimingProbe(),\n')
+    text = replace_once(text, '\t\tfor _, cb := range cbs {\n\t\t\tcb.Release()\n', '\t\tif g.fluidUITiming != nil {\n\t\t\tg.fluidUITiming.collect(frame, cbs)\n\t\t}\n\t\tfor _, cb := range cbs {\n\t\t\tcb.Release()\n')
+    text = replace_once(text, '\tconst maxUnusedBuffers = 10\n', '\tg.finishFluidUITimingIfReady()\n\n\tconst maxUnusedBuffers = 10\n')
     return text + '\n' + (HERE / 'collector.go.txt').read_text()
 
 
@@ -39,7 +39,7 @@ def prepare(repo, output):
         raise ValueError("output must be outside the supplied repository")
     # Validate every anchor before writing any output. The source is opened read-only.
     originals = {DRIVER: (repo / DRIVER).read_bytes(), MTL: (repo / MTL).read_bytes()}
-    if b'GPUUITiming' in originals[DRIVER] or b'GPUUITiming' in originals[MTL]:
+    if b'FluidUITiming' in originals[DRIVER] or b'FluidUITiming' in originals[MTL]:
         raise ValueError("source already contains a FluidUI timing probe")
     if 'func (cb CommandBuffer) Status() CommandBufferStatus' not in originals[MTL].decode():
         raise ValueError("unrecognized Metal command-buffer wrapper")

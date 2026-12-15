@@ -23,7 +23,7 @@ FluidUI is the native GPU-rendered Go UI engine and its widgets, composition/lay
 - Respect the separation between GPU drawing, layout/input, components, and application hosts. Keep GPU device and backend initialization consistent with the existing code.
 - `gpu` is FluidUI's graphics engine, a derivative of Ebitengine that is part of the v3 module and is edited by hand like any other package (see `gpu/README.md`). `typesetting` is the text shaper, a derivative of go-text kept and edited the same way (see `typesetting/README.md`). Other ignored local outputs are not source changes.
 - Keep FluidUI widget changes in `fluidui/` when they are specific to that library; do not assume every root component belongs to FluidUI.
-- Coordinate shared renderer/API changes with ASMR integrations and Wails GPUView where relevant, but do not make FluidUI depend on the Wails module by default.
+- Coordinate shared renderer/API changes with ASMR integrations and the Wails FluidUI window where relevant, but do not make FluidUI depend on the Wails module by default.
 
 ## Widget families and quality
 

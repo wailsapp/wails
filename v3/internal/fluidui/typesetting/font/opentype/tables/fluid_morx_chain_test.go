@@ -13,8 +13,8 @@ import (
 // glyph 0 to itself; distinct flags prove that both chains are parsed.
 // Reuse the maintained subtable fixture; trailing bytes represent padding or
 // v3 glyph coverage, whose semantics are deliberately not interpreted here.
-func gpuUIMorxChainFixture(flags uint32, trailing []byte) []byte {
-	subtable := gpuUIMorxFixture(MorxSubtableVersionNonContextual)
+func fluidUIMorxChainFixture(flags uint32, trailing []byte) []byte {
+	subtable := fluidUIMorxFixture(MorxSubtableVersionNonContextual)
 	binary.BigEndian.PutUint32(subtable[8:], flags)
 	binary.BigEndian.PutUint16(subtable[len(subtable)-2:], 0)
 	src := make([]byte, 28+len(subtable)+len(trailing))
@@ -28,7 +28,7 @@ func gpuUIMorxChainFixture(flags uint32, trailing []byte) []byte {
 	return src
 }
 
-func TestGPUUIMorxChainAdvancesPastTrailingData(t *testing.T) {
+func TestFluidUIMorxChainAdvancesPastTrailingData(t *testing.T) {
 	for _, tc := range []struct {
 		name    string
 		version uint16
@@ -42,7 +42,7 @@ func TestGPUUIMorxChainAdvancesPastTrailingData(t *testing.T) {
 		{"v3-coverage", 3, []byte{0, 0, 0, 4, 0x01, 0, 0, 0}, []byte{0, 0, 0, 4, 0x01, 0, 0, 0}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			first, second := gpuUIMorxChainFixture(3, tc.first), gpuUIMorxChainFixture(7, tc.second)
+			first, second := fluidUIMorxChainFixture(3, tc.first), fluidUIMorxChainFixture(7, tc.second)
 			want := make([]MorxChain, 2)
 			for i, bytes := range [][]byte{first, second} {
 				chain, n, err := ParseMorxChain(bytes, 1)
@@ -77,24 +77,24 @@ func TestGPUUIMorxChainAdvancesPastTrailingData(t *testing.T) {
 	}
 }
 
-func TestGPUUIMorxChainRejectsInvalidLengths(t *testing.T) {
-	fixture := gpuUIMorxChainFixture(3, nil)
+func TestFluidUIMorxChainRejectsInvalidLengths(t *testing.T) {
+	fixture := fluidUIMorxChainFixture(3, nil)
 	for _, length := range []uint32{0, 1, 15, uint32(len(fixture) + 1), 1 << 31, ^uint32(0)} {
 		t.Run(fmt.Sprint(length), func(t *testing.T) {
 			src := append([]byte(nil), fixture...)
 			binary.BigEndian.PutUint32(src[4:], length)
-			gpuUIRequireMorxChainError(t, src)
+			fluidUIRequireMorxChainError(t, src)
 		})
 	}
 	for length := 0; length < len(fixture); length++ {
 		t.Run(fmt.Sprintf("truncated-%d", length), func(t *testing.T) {
-			gpuUIRequireMorxChainError(t, fixture[:length])
+			fluidUIRequireMorxChainError(t, fixture[:length])
 		})
 	}
 }
 
-func TestGPUUIMorxChainRejectsCrossChainReads(t *testing.T) {
-	first, next := gpuUIMorxChainFixture(3, nil), gpuUIMorxChainFixture(7, nil)
+func TestFluidUIMorxChainRejectsCrossChainReads(t *testing.T) {
+	first, next := fluidUIMorxChainFixture(3, nil), fluidUIMorxChainFixture(7, nil)
 	for _, tc := range []struct {
 		name   string
 		offset int
@@ -115,12 +115,12 @@ func TestGPUUIMorxChainRejectsCrossChainReads(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			src := append(append([]byte(nil), first...), next...)
 			binary.BigEndian.PutUint32(src[tc.offset:], tc.value)
-			gpuUIRequireMorxChainError(t, src)
+			fluidUIRequireMorxChainError(t, src)
 		})
 	}
 }
 
-func gpuUIRequireMorxChainError(t *testing.T, src []byte) {
+func fluidUIRequireMorxChainError(t *testing.T, src []byte) {
 	t.Helper()
 	defer func() {
 		if failure := recover(); failure != nil {
@@ -132,7 +132,7 @@ func gpuUIRequireMorxChainError(t *testing.T, src []byte) {
 	}
 }
 
-func TestGPUUIMorxChainCountAndPartialPrefix(t *testing.T) {
+func TestFluidUIMorxChainCountAndPartialPrefix(t *testing.T) {
 	for _, count := range []uint32{0, 1, 2, 1 << 31, ^uint32(0)} {
 		t.Run(fmt.Sprintf("header-count-%d", count), func(t *testing.T) {
 			src := make([]byte, 8)
@@ -152,7 +152,7 @@ func TestGPUUIMorxChainCountAndPartialPrefix(t *testing.T) {
 		src := make([]byte, 8)
 		binary.BigEndian.PutUint16(src, 2)
 		binary.BigEndian.PutUint32(src[4:], 4)
-		src = append(src, gpuUIMorxChainFixture(3, nil)...)
+		src = append(src, fluidUIMorxChainFixture(3, nil)...)
 		// Four chains require at least 64 bytes; only 44 follow the header.
 		// Reject before publishing even the otherwise valid first chain.
 		got, n, err := ParseMorx(src, 1)
@@ -161,7 +161,7 @@ func TestGPUUIMorxChainCountAndPartialPrefix(t *testing.T) {
 		}
 	})
 	t.Run("completed-prefix-on-later-error", func(t *testing.T) {
-		first := gpuUIMorxChainFixture(3, nil)
+		first := fluidUIMorxChainFixture(3, nil)
 		want, _, err := ParseMorxChain(first, 1)
 		if err != nil {
 			t.Fatal(err)
@@ -183,7 +183,7 @@ func TestGPUUIMorxChainCountAndPartialPrefix(t *testing.T) {
 // Only declared length and trailing bytes vary. Counts and the valid payload
 // stay fixed; deterministic tests above cover overflowing feature/subtable
 // and top-level chain counts. This does not fuzz other AAT payload parsers.
-func FuzzGPUUIMorxChainBounds(f *testing.F) {
+func FuzzFluidUIMorxChainBounds(f *testing.F) {
 	f.Add(uint32(44), []byte{})
 	f.Add(uint32(48), []byte{0, 0, 0, 0})
 	f.Add(uint32(52), []byte{0, 0, 0, 4, 0x01, 0, 0, 0})
@@ -193,10 +193,10 @@ func FuzzGPUUIMorxChainBounds(f *testing.F) {
 		if len(tail) > 4096 {
 			t.Skip()
 		}
-		src := append(gpuUIMorxChainFixture(3, nil), tail...)
+		src := append(fluidUIMorxChainFixture(3, nil), tail...)
 		binary.BigEndian.PutUint32(src[4:], length)
 		if length < 16 || uint64(length) > uint64(len(src)) {
-			gpuUIRequireMorxChainError(t, src)
+			fluidUIRequireMorxChainError(t, src)
 			return
 		}
 		got, n, err := ParseMorxChain(src, 1)

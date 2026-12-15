@@ -46,7 +46,7 @@ func registerElementClass() {
 	methods := append(textMethods(), textRangeMethods()...)
 	methods = append(methods, compositeMethods()...)
 	methods = append(methods, semanticAttributeMethods()...)
-	elementClass, registerError = objc.RegisterClass("GPUUIAccessibilityElement", objc.GetClass("NSAccessibilityElement"), nil, nil, append(methods, []objc.MethodDef{
+	elementClass, registerError = objc.RegisterClass("FluidUIAccessibilityElement", objc.GetClass("NSAccessibilityElement"), nil, nil, append(methods, []objc.MethodDef{
 		{Cmd: sel("accessibilityHitTest:"), Fn: hitTestNative},
 		{Cmd: sel("accessibilityPerformPress"), Fn: func(self objc.ID, _ objc.SEL) bool { return enqueueNative(self, fluidui.AccessibilityActivate) }},
 		{Cmd: sel("accessibilityPerformIncrement"), Fn: func(self objc.ID, _ objc.SEL) bool { return enqueueNative(self, fluidui.AccessibilityIncrement) }},

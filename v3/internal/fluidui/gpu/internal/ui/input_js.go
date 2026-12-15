@@ -225,7 +225,7 @@ func (u *UserInterface) recoverCursorPosition() {
 }
 
 func (u *UserInterface) updateTouchesFromEvent(e js.Value) {
-	u.enqueueGPUUITouches(e)
+	u.enqueueFluidUITouches(e)
 	u.touchesInClient = u.touchesInClient[:0]
 
 	touches := e.Get("targetTouches")
@@ -451,7 +451,7 @@ var uiKeyToJSKey = map[Key]js.Value{
 
 // Keep edges which begin and end between frame snapshots. Conversion matches
 // updateInputStateForFrame; upstream AppendTouchIDs polling stays unchanged.
-func (u *UserInterface) enqueueGPUUITouches(e js.Value) {
+func (u *UserInterface) enqueueFluidUITouches(e js.Value) {
 	if u.context == nil {
 		return
 	}
