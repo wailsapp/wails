@@ -102,7 +102,7 @@ func glass() fluidui.Element {
 }
 ```
 
-![A pane of glass over a moving field](/assets/guides/motion/glass.gif)
+![A pane of glass over a moving field](/assets/guides/motion/glass.webp)
 
 `fluidui.GlassClear` is the clearer variant, and `Thickness`, `BevelRadius`, `Saturation` and `Tint` change the material. `ReducedTransparency` paints an opaque surface, and so does a renderer with no backdrop support.
 

@@ -1,21 +1,20 @@
 package componentref
 
 import (
-	_ "embed"
 	"fmt"
 	"image"
 	"image/color"
 	"image/draw"
 
+	components "github.com/wailsapp/wails/v3/internal/templates/fluid-components/gallery"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	geomap "github.com/wailsapp/wails/v3/pkg/fluidui/maps"
 	"github.com/wailsapp/wails/v3/pkg/fluidui/media"
 )
 
-// samplePDF is the document the PDF viewer example opens: Visit Wales's This is Wales.
-//
-//go:embed sample.pdf
-var samplePDF []byte
+// samplePDF is the document the PDF viewer example opens: Visit Wales's This is Wales. The
+// gallery embeds the one copy of the file.
+var samplePDF = components.SamplePDF()
 
 func mapExample() fluidui.Element {
 	status := fluidui.NewText("map-status", "Drag to pan, scroll to zoom, click a marker", fluidui.TextProps{})
