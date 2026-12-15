@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed macOS Tab key skipping buttons, checkboxes and radio buttons unless the Keyboard navigation setting is on in System Settings. This changes the default for every app: Tab now focuses links and form controls, and with that setting off Option+Tab moves between text fields, pop-up menus and lists only. Set `mac.Preferences.TabFocusesLinks` to `mac.Disabled` to restore the previous behaviour [#6249](https://github.com/wailsapp/wails/issues/6249) by @CorentinGS
+
 ## v2.17.2 - 2026-12-08
 
 ### Fixed
