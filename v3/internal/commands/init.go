@@ -283,6 +283,14 @@ func initWithWizard(options *flags.Init, runWizard func(*flags.Init) (*setupwiza
 		}
 	}
 
+	// Install reads the project folder and panics if it cannot, so a native
+	// project looks first and says what is wrong.
+	if nativeTemplate {
+		if err := checkProjectFolder(options); err != nil {
+			return plainInstallError(err)
+		}
+	}
+
 	template, err := templates.Install(options)
 	if err != nil {
 		if nativeTemplate {
@@ -376,6 +384,31 @@ func commitNewProject(options *flags.Init) {
 	if err != nil {
 		term.Warningf("The project was created without a first commit: %v\n", err)
 	}
+}
+
+// checkProjectFolder reports a project folder that cannot be listed, which
+// templates.Install does not handle. A folder that does not exist yet is fine.
+func checkProjectFolder(options *flags.Init) error {
+	base := options.ProjectDir
+	if base == "" || base == "." {
+		wd, err := os.Getwd()
+		if err != nil {
+			return err
+		}
+		base = wd
+	}
+	dir, err := filepath.Abs(filepath.Join(base, options.ProjectName))
+	if err != nil {
+		return err
+	}
+	if _, err := os.Stat(dir); err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	_, err = os.ReadDir(dir)
+	return err
 }
 
 // plainInstallError says what a person can do about a folder they cannot use. A

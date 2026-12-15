@@ -498,10 +498,7 @@ func Install(options *flags.Init) (*Template, error) {
 	// If project directory already exists and is not empty, error
 	if _, err := os.Stat(templateData.ProjectDir); !os.IsNotExist(err) {
 		// Check if the directory is empty
-		files, err := os.ReadDir(templateData.ProjectDir)
-		if err != nil {
-			return nil, err
-		}
+		files := lo.Must(os.ReadDir(templateData.ProjectDir))
 		if len(files) > 0 {
 			return nil, fmt.Errorf("project directory '%s' already exists and is not empty", templateData.ProjectDir)
 		}
