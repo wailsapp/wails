@@ -15,10 +15,6 @@ import (
 // RichTextClipboardFormat is the clipboard format FluidUI writes for rich text.
 const RichTextClipboardFormat = "application/x-fluidui-rich-text+json"
 
-// legacyRichTextClipboardFormat is what rich text was copied as before FluidUI had
-// its name. It is still read, so text copied from an older build pastes.
-const legacyRichTextClipboardFormat = "application/x-aurora-rich-text+json"
-
 // RichClipboard atomically publishes multiple representations of the same
 // selection. ReadFormats returns the first available requested format.
 type RichClipboard interface {
@@ -494,7 +490,7 @@ func (e *RichTextEditor) richClipboardPaste() error {
 	}
 	start, end := e.selectionBounds()
 	revision := e.revision
-	formats := []string{RichTextClipboardFormat, legacyRichTextClipboardFormat, "text/html", "text/markdown", "text/plain"}
+	formats := []string{RichTextClipboardFormat, "text/html", "text/markdown", "text/plain"}
 	// finish makes the document and puts it in. An editor that a person changed meanwhile
 	// has other offsets, so what arrives late is refused like any other change.
 	finish := func(doc RichTextDocument) error {
@@ -565,7 +561,7 @@ func (e *RichTextEditor) richClipboardDocument(format string, data []byte, err e
 		return doc, fmt.Errorf("clipboard text is invalid UTF-8")
 	}
 	switch format {
-	case RichTextClipboardFormat, legacyRichTextClipboardFormat:
+	case RichTextClipboardFormat:
 		err = json.Unmarshal(data, &doc)
 	case "text/html":
 		doc, err = ParseRichTextHTML(string(data))

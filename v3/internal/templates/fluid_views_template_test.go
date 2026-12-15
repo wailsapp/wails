@@ -385,16 +385,9 @@ func TestAnUnknownTemplateIsNotNative(t *testing.T) {
 	}
 }
 
-// TestRetiredTemplateNamesStillResolve keeps `wails3 init -t aurora-views` working
-// after the template became fluid-views.
-func TestRetiredTemplateNamesStillResolve(t *testing.T) {
-	if got := CanonicalName("aurora-views"); got != fluidViewsTemplate {
-		t.Fatalf("CanonicalName(aurora-views) = %q", got)
-	}
+// TestCanonicalNameKeepsOtherNames: a name with no alias is returned unchanged.
+func TestCanonicalNameKeepsOtherNames(t *testing.T) {
 	if got := CanonicalName("vanilla"); got != "vanilla" {
 		t.Fatalf("CanonicalName(vanilla) = %q", got)
-	}
-	if !ValidTemplateName("aurora-views") || !IsNative("aurora-views") {
-		t.Fatal("the old name is not accepted as the new template")
 	}
 }

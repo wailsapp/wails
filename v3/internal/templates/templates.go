@@ -96,9 +96,7 @@ func init() {
 
 // templateAliases maps the names templates used to have to their current names,
 // so that scripts and docs written against an old name keep working.
-var templateAliases = map[string]string{
-	"aurora-views": "fluid-views",
-}
+var templateAliases = map[string]string{}
 
 // CanonicalName returns the current name of a built-in template, resolving a
 // retired name. Any other name is returned unchanged.

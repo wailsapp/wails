@@ -173,7 +173,7 @@ func TestRichTextHTMLNestedContainersAndLists(t *testing.T) {
 	}
 }
 
-func TestRichTextClipboardWritesNewFormatAndReadsOld(t *testing.T) {
+func TestRichTextClipboardWritesTheFluidUIFormat(t *testing.T) {
 	doc := RichTextDocument{Blocks: []RichTextBlock{{Kind: RichTextQuote, Spans: []RichTextSpan{{Text: "Hello", Marks: RichTextBold}}}}}
 	ui, e := richTextTestEditor(t, doc)
 	c := &richMemoryClipboard{}
@@ -184,21 +184,5 @@ func TestRichTextClipboardWritesNewFormatAndReadsOld(t *testing.T) {
 	}
 	if len(c.data["application/x-fluidui-rich-text+json"]) == 0 {
 		t.Fatalf("copy did not write the FluidUI format: %v", c.data)
-	}
-	if _, old := c.data["application/x-aurora-rich-text+json"]; old {
-		t.Fatal("copy still writes the old format")
-	}
-
-	// Text copied by a build from before the rename holds only the old format.
-	c.data = map[string][]byte{
-		"application/x-aurora-rich-text+json": c.data["application/x-fluidui-rich-text+json"],
-		"text/plain":                          []byte("plain"),
-	}
-	_ = e.SetSelection(0, 5)
-	if err := e.paste(); err != nil {
-		t.Fatal(err)
-	}
-	if !reflect.DeepEqual(doc, e.Document()) {
-		t.Fatalf("old rich format did not paste with its styles: %+v", e.Document())
 	}
 }
