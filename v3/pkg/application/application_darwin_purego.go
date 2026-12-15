@@ -461,22 +461,7 @@ func (m *macosApp) setApplicationMenu(menu *Menu) {
 	})
 }
 
-// nameUnbundledApplication names a binary with no bundle, such as one from go run, which
-// would be "exec" in the Dock and go by its file's name in the menu bar. It has to run
-// before AppKit reads the name for the menus. A bundle's Info.plist has the last word.
-func nameUnbundledApplication(name string) {
-	bundle := class("NSBundle").send("mainBundle")
-	if bundle.send("bundleIdentifier") != 0 {
-		return
-	}
-	bundle.send("infoDictionary").send("setObject:forKey:", nsString(name), nsString("CFBundleName"))
-	class("NSProcessInfo").send("processInfo").send("setProcessName:", nsString(name))
-}
-
 func (m *macosApp) run() error {
-	if name := m.parent.options.Name; name != "" {
-		nameUnbundledApplication(name)
-	}
 	if m.parent.options.SingleInstance != nil {
 		startSingleInstanceListener(m.parent.options.SingleInstance.UniqueID)
 	}

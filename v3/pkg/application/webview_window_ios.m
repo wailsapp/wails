@@ -599,7 +599,7 @@ void ios_window_set_background_color(void* viewController, unsigned char r, unsi
     };
     // On the main thread it applies now, so that what is set next, such as native
     // content colouring its own margins, comes after it.
-    if ([NSThread isMainThread]) {
+    if (vc.nativeContent && [NSThread isMainThread]) {
         apply();
     } else {
         dispatch_async(dispatch_get_main_queue(), apply);

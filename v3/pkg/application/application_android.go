@@ -686,7 +686,9 @@ func Java_com_wails_app_WailsBridge_nativeInit(env *C.JNIEnv, obj C.jobject, bri
 	// The application runs once per process. Android ends an activity, such as
 	// with Back, without ending the process, and the next launch makes a new
 	// activity in it: that activity joins the application that is running.
-	if androidMainStarted.Swap(true) {
+	// Only for an application drawn by native content: a web application's activity
+	// starts its main again, as it always has.
+	if androidMainStarted.Swap(true) && androidNativeContentShown.Load() {
 		androidActivityRecreated()
 		return
 	}
