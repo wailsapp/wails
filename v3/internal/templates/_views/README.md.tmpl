@@ -121,7 +121,16 @@ and Show app work on this computer only.
 
 ## Requirements
 
-This project builds against the FluidUI folder you installed from, through the
-`replace` lines in `go.mod`, so keep that folder where it is. If you move this project,
+FluidUI is an experiment: set `WAILS_EXP_FLUIDUI=1` for `wails3` to build and edit this
+project.
+{{- if .LocalModulePath}}
+
+This project builds against the Wails checkout your `wails3` was built from, through the
+`replace` line in `go.mod`, so keep that folder where it is. If you move this project,
 or that folder, run `wails3 edit toolkit` here, or open the project in Constructor and
-choose **Point at this toolkit**. Either rewrites all of those lines.
+choose **Point at this toolkit**. Either rewrites that line.
+{{- else}}
+
+It builds against the Wails release in `go.mod`, like any Go dependency. To move to a
+newer FluidUI, update that line with `go get github.com/wailsapp/wails/v3@latest`.
+{{- end}}

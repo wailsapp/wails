@@ -25,7 +25,7 @@ const setupPackage = "./internal/fluidui/cmd/setup"
 
 // Setup opens the setup wizard: in a window of its own drawn by the FluidUI
 // toolkit, or with --browser in a web browser. The window is compiled from the
-// toolkit's checkout, as Constructor is. When it cannot be, the browser wizard
+// toolkit, as Constructor is: the checkout wails3 was built from, or its release. When it cannot be, the browser wizard
 // opens instead, so that setup works on a machine that lacks what the window
 // needs: that is what setup is for.
 func Setup(options *SetupOptions) error {
@@ -40,6 +40,7 @@ func Setup(options *SetupOptions) error {
 	if !options.Browser {
 		err := runNativeSetup(nativeSetupEnvironment{
 			checkout: debug.LocalModulePath,
+			released: templates.ReleasedToolkit,
 			goos:     runtime.GOOS,
 			enabled:  features.FluidUIEnabled(),
 			look:     exec.LookPath,
@@ -68,6 +69,7 @@ func Setup(options *SetupOptions) error {
 // nativeSetupEnvironment is what runNativeSetup depends on, so tests can supply it.
 type nativeSetupEnvironment struct {
 	checkout string
+	released func() (string, error) // the release's module, for a wails3 with no checkout
 	goos     string
 	enabled  bool
 	look     func(string) (string, error)
@@ -81,17 +83,27 @@ func runNativeSetup(env nativeSetupEnvironment) error {
 	if !env.enabled {
 		return errNoToolkit{fmt.Errorf("its own window needs the FluidUI toolkit, which %s switches off", features.FluidUIEnv)}
 	}
-	if env.checkout == "" {
-		return errNoToolkit{errors.New("its own window needs a wails3 built from a Wails checkout")}
-	}
-	if err := templates.CheckToolkit(env.checkout); err != nil {
-		return err
-	}
-	if err := templates.CheckNativeToolkit(env.checkout); err != nil {
-		return err
-	}
 	if _, err := env.look("go"); err != nil {
 		return errors.New("the window compiles with Go, which is not on your PATH")
+	}
+	var module string
+	if env.checkout != "" {
+		if err := templates.CheckToolkit(env.checkout); err != nil {
+			return err
+		}
+		if err := templates.CheckNativeToolkit(env.checkout); err != nil {
+			return err
+		}
+		module = filepath.Join(env.checkout, "v3")
+	} else {
+		if env.released == nil {
+			return errNoToolkit{errors.New("its own window needs the FluidUI toolkit, and there is none to build it from")}
+		}
+		released, err := env.released()
+		if err != nil {
+			return errNoToolkit{err}
+		}
+		module = released
 	}
 	if err := checkConstructorCompiler(env.goos, env.look, env.tools); err != nil {
 		return errors.New("the window needs Apple's Command Line Tools to compile")
@@ -103,7 +115,7 @@ func runNativeSetup(env nativeSetupEnvironment) error {
 	}
 	defer os.RemoveAll(folder)
 	shown := filepath.Join(folder, "shown")
-	err = env.run(filepath.Join(env.checkout, "v3"), []string{"GOWORK=off", setupwizard.NativeShownEnv + "=" + shown}, setupPackage)
+	err = env.run(module, []string{"GOWORK=off", setupwizard.NativeShownEnv + "=" + shown}, setupPackage)
 	if err != nil {
 		if _, statErr := os.Stat(shown); statErr == nil {
 			return errWindowFailed{err}

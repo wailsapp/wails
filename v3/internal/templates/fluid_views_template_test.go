@@ -13,6 +13,7 @@ import (
 	"testing"
 	"text/template"
 
+	"github.com/wailsapp/wails/v3/internal/debug"
 	"github.com/wailsapp/wails/v3/internal/devrun"
 	"github.com/wailsapp/wails/v3/internal/features"
 	"github.com/wailsapp/wails/v3/internal/flags"
@@ -148,14 +149,33 @@ func TestNativeTemplatesImportWhatTheyUse(t *testing.T) {
 	}
 }
 
-func TestNativeTemplatesNeedACheckout(t *testing.T) {
-	template := &Template{Native: true}
-	err := checkNativeOptions(template, &flags.Init{TemplateName: "local"}, "")
-	if err == nil || !strings.Contains(err.Error(), "wails-gpu checkout") {
-		t.Fatalf("err = %v: a private toolkit cannot resolve without the local checkout", err)
+// A wails3 installed from a release makes FluidUI projects that require the release,
+// like any Go dependency; one built from a checkout points them at the checkout.
+func TestNativeTemplatesBuildAgainstTheReleaseOrTheCheckout(t *testing.T) {
+	previous := debug.LocalModulePath
+	t.Cleanup(func() { debug.LocalModulePath = previous })
+	debug.LocalModulePath = ""
+	native := &Template{Native: true}
+	if err := checkNativeOptions(native, &flags.Init{TemplateName: "local"}, ""); err != nil {
+		t.Fatalf("a release makes FluidUI projects: %v", err)
 	}
-	if err := checkNativeOptions(template, &flags.Init{TemplateName: "local"}, "../"); err != nil {
+	source, err := templates.ReadFile("_views/go.mod.tmpl")
+	if err != nil {
 		t.Fatal(err)
+	}
+	render := func(local string) string {
+		var out strings.Builder
+		parsed := template.Must(template.New("go.mod").Parse(string(source)))
+		if err := parsed.Execute(&out, TemplateOptions{Init: &flags.Init{}, LocalModulePath: local, WailsVersion: "v3.9.9"}); err != nil {
+			t.Fatal(err)
+		}
+		return out.String()
+	}
+	if released := render(""); strings.Contains(released, "replace") || !strings.Contains(released, "require github.com/wailsapp/wails/v3 v3.9.9") {
+		t.Fatalf("a release's project:\n%s", released)
+	}
+	if local := render("../../wails/"); !strings.Contains(local, `replace github.com/wailsapp/wails/v3 => "../../wails/v3"`) {
+		t.Fatalf("a checkout's project:\n%s", local)
 	}
 }
 

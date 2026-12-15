@@ -31,7 +31,8 @@ var createStages = []string{"Checking the toolkit", "Copying the template", "Res
 type startSession struct {
 	editor   *constructor.Editor
 	wails3   projecthost.Command
-	checkout string   // the toolkit this process was built from
+	checkout string   // the checkout this process was built from, or "" for a release
+	module   string   // the v3 module this process was built from: the checkout's, or the release's
 	folder   string   // where the person ran wails3 constructor
 	forward  []string // flags a relaunched Constructor keeps
 	keep     bool     // remember the panel layout once a project opens
@@ -74,10 +75,10 @@ func prepareStart(opt *options) (*startSession, error) {
 	if opt.wails3 == "" {
 		return nil, errors.New("-start needs -wails3, because creating a project runs it")
 	}
-	if debug.LocalModulePath == "" {
-		return nil, errors.New("this Constructor was not built from a wails-gpu checkout")
+	if debug.ModuleDir == "" {
+		return nil, errors.New("this Constructor was built without its source, so it has no templates to start from")
 	}
-	s := &startSession{wails3: projecthost.Command{Path: opt.wails3}, checkout: debug.LocalModulePath, folder: opt.folder, note: opt.note, moved: opt.moved, keep: opt.mcp == "", cache: previewCache(opt.state)}
+	s := &startSession{wails3: projecthost.Command{Path: opt.wails3}, checkout: debug.LocalModulePath, module: debug.ModuleDir, folder: opt.folder, note: opt.note, moved: opt.moved, keep: opt.mcp == "", cache: previewCache(opt.state)}
 	if opt.mcp != "" {
 		s.forward = append(s.forward, "-mcp="+opt.mcp)
 	}
@@ -92,7 +93,7 @@ func prepareStart(opt *options) (*startSession, error) {
 		return nil, err
 	}
 	for _, template := range listed {
-		view, err := copyPreview(filepath.Join(s.checkout, "v3", "internal", "templates", template.Name), template.Preview, filepath.Join(s.cache, template.Name))
+		view, err := copyPreview(filepath.Join(s.module, "internal", "templates", template.Name), template.Preview, filepath.Join(s.cache, template.Name))
 		if err != nil {
 			return nil, fmt.Errorf("preview %s: %w", template.Name, err)
 		}
@@ -202,7 +203,7 @@ func (s *startSession) attach(editor *constructor.Editor) error {
 	s.editor = editor
 	editor.OpenFolder = s.open
 	folder := s.folder
-	if folder == "" || strings.HasPrefix(folder+string(filepath.Separator), s.checkout+string(filepath.Separator)) {
+	if folder == "" || strings.HasPrefix(folder+string(filepath.Separator), s.module+string(filepath.Separator)) || (s.checkout != "" && strings.HasPrefix(folder+string(filepath.Separator), s.checkout+string(filepath.Separator))) {
 		folder, _ = os.UserHomeDir()
 	}
 	return editor.ShowStart(constructor.StartScreen{
@@ -314,6 +315,10 @@ func (s *startSession) open(path string) {
 
 // pointAtToolkit makes a moved project this toolkit's, then opens it as usual.
 func (s *startSession) pointAtToolkit(project string) {
+	if s.checkout == "" {
+		s.editor.ShowMovedProject("This Constructor comes from a Wails release, which has no checkout to point the project at. Remove the replace line from the project's go.mod to build it against the release.", project)
+		return
+	}
 	if _, err := viewgen.PointAtToolkit(project, s.checkout); err != nil {
 		s.editor.ShowMovedProject(err.Error(), project)
 		return
@@ -328,7 +333,7 @@ func (s *startSession) openProject(root, path string) {
 		s.editor.ShowStartNote(err.Error())
 		return
 	}
-	if !sameFolder(target, filepath.Join(s.checkout, "v3")) {
+	if !sameFolder(target, s.module) {
 		s.relaunch(root)
 		return
 	}

@@ -129,7 +129,7 @@ func TestToolkitChecksNameOneFixEach(t *testing.T) {
 	writeProjectFiles(t, checkout, map[string]string{"v3/go.mod": "module x\n"})
 
 	_, err := checkToolkit("", fine)
-	if err == nil || !strings.Contains(err.Error(), "not built from a wails-gpu checkout") || !strings.Contains(err.Error(), "go install ./cmd/wails3") {
+	if err == nil || !strings.Contains(err.Error(), "installed from a release") {
 		t.Fatalf("no checkout: %v", err)
 	}
 	_, err = checkToolkit(filepath.Join(checkout, "gone"), fine)
@@ -236,12 +236,12 @@ func TestEditWithNoProjectPointsAtConstructor(t *testing.T) {
 	}
 }
 
-// Making a project needs the toolkit as Constructor does, and says so in the same words.
+// Making a project from a checkout that has moved fails as Constructor does, in the
+// same words. (With no checkout at all, the project requires the release instead.)
 func TestInitFromANativeTemplateNeedsTheToolkit(t *testing.T) {
 	previous := debug.LocalModulePath
 	t.Cleanup(func() { debug.LocalModulePath = previous })
-	// debug finds no checkout once it has moved, so it is the empty one that happens.
-	for _, checkout := range []string{"", filepath.Join(t.TempDir(), "moved")} {
+	for _, checkout := range []string{filepath.Join(t.TempDir(), "moved")} {
 		debug.LocalModulePath = checkout
 		t.Chdir(t.TempDir())
 		_, want := checkToolkit(checkout, func(string) error { return nil })

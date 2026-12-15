@@ -514,7 +514,7 @@ func Install(options *flags.Init) (*Template, error) {
 		}
 	}
 
-	if template.Native {
+	if template.Native && debug.LocalModulePath != "" {
 		term.Info(StagePrepare)
 		if err := CheckNativeToolkit(debug.LocalModulePath); err != nil {
 			return nil, err
@@ -835,9 +835,10 @@ func goModTidy(projectDir string) error {
 	return nil
 }
 
-// checkNativeOptions refuses what a native project cannot be made from, before
-// anything is written. Native templates depend on a private checkout, its toolkit
-// and prepared renderer, so they cannot resolve against the public Wails module.
+// checkNativeOptions refuses what a FluidUI project cannot be made from, before
+// anything is written. A wails3 built from a checkout makes projects that build against
+// that checkout, so it has to be there; one installed from a release makes projects
+// that require the release.
 func checkNativeOptions(template *Template, options *flags.Init, localModulePath string) error {
 	if !template.Native {
 		if options.Look != "" {
@@ -848,11 +849,10 @@ func checkNativeOptions(template *Template, options *flags.Init, localModulePath
 	if !features.FluidUIEnabled() {
 		return fmt.Errorf("the %s template is part of FluidUI, an experiment that is off: set %s=1 to turn it on", options.TemplateName, features.FluidUIEnv)
 	}
-	if err := CheckToolkit(debug.LocalModulePath); err != nil {
-		return err
-	}
-	if localModulePath == "" {
-		return fmt.Errorf("the %s native template requires a wails3 CLI built from a wails-gpu checkout", options.TemplateName)
+	if debug.LocalModulePath != "" {
+		if err := CheckToolkit(debug.LocalModulePath); err != nil {
+			return err
+		}
 	}
 	if options.Look != "" && !slices.Contains(Looks, options.Look) {
 		return fmt.Errorf("unknown look %q: use one of %s", options.Look, strings.Join(Looks, ", "))

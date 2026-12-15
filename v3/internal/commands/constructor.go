@@ -120,7 +120,7 @@ func newProjectFolder(path string) (string, error) {
 }
 
 func openStartScreen(found viewgen.Location, folder string, forward []string) error {
-	checkout, err := checkToolkit(debug.LocalModulePath, templates.CheckNativeToolkit)
+	module, err := startToolkitModule()
 	if err != nil {
 		return err
 	}
@@ -128,8 +128,26 @@ func openStartScreen(found viewgen.Location, folder string, forward []string) er
 	if err != nil {
 		return err
 	}
-	fmt.Println("Opening Constructor from " + checkout + ". The first time, it has to compile, which takes a minute.")
-	return runConstructor(filepath.Join(checkout, "v3"), []string{"GOWORK=off"}, startArguments(wails3, folder, found, forward)...)
+	fmt.Println("Opening Constructor from " + module + ". The first time, it has to compile, which takes a minute.")
+	return runConstructor(module, []string{"GOWORK=off"}, startArguments(wails3, folder, found, forward)...)
+}
+
+// startToolkitModule is the v3 module Constructor compiles from with no project to go by:
+// the checkout this wails3 was built from, or else its release, fetched into Go's
+// module cache.
+func startToolkitModule() (string, error) {
+	if debug.LocalModulePath != "" {
+		checkout, err := checkToolkit(debug.LocalModulePath, templates.CheckNativeToolkit)
+		if err != nil {
+			return "", err
+		}
+		return filepath.Join(checkout, "v3"), nil
+	}
+	if err := checkGo(); err != nil {
+		return "", err
+	}
+	fmt.Println("Fetching the FluidUI toolkit")
+	return templates.ReleasedToolkit()
 }
 
 func startArguments(wails3, folder string, found viewgen.Location, forward []string) []string {

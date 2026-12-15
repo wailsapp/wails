@@ -51,7 +51,7 @@ func TestTheRepositoryHasTheNativeToolkit(t *testing.T) {
 }
 
 func TestCheckToolkitNamesAFixForAToolkitThatIsGone(t *testing.T) {
-	if err := CheckToolkit(""); err == nil || !strings.Contains(err.Error(), "not built from a wails-gpu checkout") {
+	if err := CheckToolkit(""); err == nil || !strings.Contains(err.Error(), "installed from a release") {
 		t.Fatalf("no checkout: %v", err)
 	}
 	gone := filepath.Join(t.TempDir(), "moved")

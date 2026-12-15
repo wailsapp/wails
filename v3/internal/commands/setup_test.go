@@ -53,6 +53,26 @@ func TestSetupRunsTheNativeWizardFromTheCheckout(t *testing.T) {
 	}
 }
 
+// A wails3 installed from a release has no checkout: the window is built from the
+// release's module, and the browser is the fallback when that can't be fetched.
+func TestSetupBuildsTheNativeWizardFromARelease(t *testing.T) {
+	release := t.TempDir()
+	env, ran := nativeEnv("")
+	env.released = func() (string, error) { return release, nil }
+	if err := runNativeSetup(env); err != nil {
+		t.Fatal(err)
+	}
+	if len(*ran) == 0 || (*ran)[0] != release {
+		t.Fatalf("ran %v", *ran)
+	}
+	env, _ = nativeEnv("")
+	env.released = func() (string, error) { return "", errors.New("offline") }
+	var noToolkit errNoToolkit
+	if err := runNativeSetup(env); !errors.As(err, &noToolkit) {
+		t.Fatalf("a release that can't be fetched should fall back to the browser: %v", err)
+	}
+}
+
 func TestSetupFallsBackWhenTheWindowCannotBeBuilt(t *testing.T) {
 	complete := fakeCheckout(t, true)
 	cases := map[string]func(*nativeSetupEnvironment){
