@@ -183,12 +183,17 @@ func fontFallbackNativeFace(t *testing.T, scale float64) text.Face {
 
 // Bypass gpudraw's resolver, atlas and texture shader. These explicit font
 // choices draw the actual glyph images with Ebitengine's normal triangle path.
-// The baseline is independently anchored to Inter's metrics in logical pixels.
+// The baseline is independently anchored to Inter's metrics in logical pixels, by the
+// browser line-box rule (the one text-baselines-browser.json pins): the rounded ascent
+// plus half the leading left by the rounded ascent and descent, floored.
 func fontFallbackNativeDirectGlyphs(t *testing.T, face text.Face, bounds image.Rectangle, box fluidui.Rect, scale float64, label string, theme fluidui.Theme) *image.RGBA {
 	t.Helper()
 	m := face.Metrics()
-	baseline := math.Round(box.Y + box.H/2 + (m.HAscent-m.HDescent)/(2*scale))
-	x, y := box.X*scale, baseline*scale-m.HAscent
+	ascent, descent := math.Round(m.HAscent/scale), math.Round(m.HDescent/scale)
+	baseline := math.Round(box.Y + ascent + math.Floor((box.H-ascent-descent)/2))
+	// The glyph images are rasterized from the face's fractional ascent; keep them on
+	// whole physical pixels, as the shaped run's origin is, or the linear filter blurs them.
+	x, y := box.X*scale, math.Round(baseline*scale)-math.Floor(m.HAscent)
 	ref := gpu.NewImage(bounds.Dx(), bounds.Dy())
 	defer ref.Deallocate()
 	ref.Fill(theme.Background)
@@ -200,12 +205,14 @@ func fontFallbackNativeDirectGlyphs(t *testing.T, face text.Face, bounds image.R
 		if glyph.ImageBounds.Empty() {
 			continue
 		}
-		img := glyph.Image()
+		// Coverage is realized at the glyph's final physical X, at quarter-pixel phase, as
+		// the backend caches it; the returned bounds already hold the integer translation.
+		img, imageBounds := glyph.ImageAtX(x)
 		if img == nil {
 			t.Fatal("supported fallback glyph has no rasterized image")
 		}
 		drawable++
-		fontFallbackNativeGlyphQuad(ref, img, x+float64(glyph.ImageBounds.Min.X), y+float64(glyph.ImageBounds.Min.Y), theme.Foreground)
+		fontFallbackNativeGlyphQuad(ref, img, float64(imageBounds.Min.X), y+float64(imageBounds.Min.Y), theme.Foreground)
 	}
 	if drawable == 0 {
 		t.Fatal("fallback reference painted no glyphs")
