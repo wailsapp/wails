@@ -21,13 +21,20 @@ func TestGeneratedCodeStartsInWelsh(t *testing.T) {
 	}
 }
 
-// TestRepositoryGeneratedFilesStartInWelsh covers every generator, including
-// ones that run rarely. dbus-codegen-go is a third-party tool that sets its own
+// TestRepositoryGeneratedFilesStartInWelsh covers every FluidUI generator,
+// including ones that run rarely. Only FluidUI's folders are checked: the rest
+// of Wails keeps its generators' own headers. dbus-codegen-go is a third-party tool that sets its own
 // header, and the upstream projects vendored under native and reference are not ours.
 // Nor are the generators of internal/fluidui/gpu and internal/fluidui/typesetting,
 // the copies of Ebitengine and go-text, whose generated files keep upstream's header.
 func TestRepositoryGeneratedFilesStartInWelsh(t *testing.T) {
-	root := filepath.Join("..", "..")
+	for _, root := range []string{filepath.Join("..", "..", "pkg", "fluidui"), filepath.Join("..", "..", "internal", "fluidui"), filepath.Join("..", "..", "internal", "viewgen")} {
+		checkGeneratedHeaders(t, root)
+	}
+}
+
+func checkGeneratedHeaders(t *testing.T, root string) {
+	t.Helper()
 	skip := map[string]bool{"native": true, "reference": true, "node_modules": true, "testdata": true, "examples": true, "dbus": true}
 	err := filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
