@@ -3,7 +3,9 @@ package commands
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -96,12 +98,17 @@ func runMobileApplication(ctx context.Context, options *RunOptions, settings man
 	}
 	identifier, err := runManifestTool(ctx, root, "/usr/libexec/PlistBuddy", "-c", "Print :CFBundleIdentifier", filepath.Join(artifact, "Info.plist"))
 	if err != nil {
-		return err
+		return deployError("read iOS application identifier", err)
 	}
 	identifier = strings.TrimSpace(identifier)
 	var install, launch []string
 	if options.Destination == "device" {
-		install = []string{"devicectl", "device", "install", "app", "--device", device, artifact}
+		app, discard, err := installableIOSApp(root, artifact)
+		if err != nil {
+			return err
+		}
+		defer discard()
+		install = []string{"devicectl", "device", "install", "app", "--device", device, app}
 		launch = iosDeviceRunCommand(device, identifier, settings)
 	} else {
 		install = []string{"simctl", "install", device, artifact}
@@ -113,7 +120,7 @@ func runMobileApplication(ctx context.Context, options *RunOptions, settings man
 		}()
 	}
 	if _, err := runManifestTool(ctx, root, "xcrun", install...); err != nil {
-		return fmt.Errorf("install iOS application: %w", err)
+		return deployError("install iOS application", err)
 	}
 	if options.Destination != "device" {
 		launch = append(launch, settings.Args...)
@@ -125,6 +132,40 @@ func runMobileApplication(ctx context.Context, options *RunOptions, settings man
 		}
 	}
 	return runApplicationProcess(ctx, root, "xcrun", launch, env)
+}
+
+// deployError is a tool's failure before the application runs. It does not wrap the
+// tool's exit, which would be taken for the application's own and leave without a word.
+func deployError(doing string, err error) error {
+	if errors.Is(err, context.Canceled) {
+		return err
+	}
+	return fmt.Errorf("%s: %s", doing, err.Error())
+}
+
+// installableIOSApp is artifact by a name that devicectl installs: it takes a bundle
+// only as a .app, and signing publishes one as .app.signed. discard removes the copy
+// made for that.
+func installableIOSApp(root, artifact string) (app string, discard func(), err error) {
+	name, signed := strings.CutSuffix(filepath.Base(artifact), ".signed")
+	if !signed {
+		return artifact, func() {}, nil
+	}
+	parent := filepath.Join(root, ".wails", "run")
+	if err := os.MkdirAll(parent, 0o755); err != nil {
+		return "", nil, err
+	}
+	stage, err := os.MkdirTemp(parent, "install-")
+	if err != nil {
+		return "", nil, err
+	}
+	discard = func() { os.RemoveAll(stage) }
+	app = filepath.Join(stage, name)
+	if err := copyManifestPath(artifact, app); err != nil {
+		discard()
+		return "", nil, err
+	}
+	return app, discard, nil
 }
 
 func iosDeviceRunCommand(device, identifier string, settings manifest.Run) []string {

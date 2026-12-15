@@ -1,5 +1,5 @@
 ---
-title: "Wake"
+title: "Get started with Wake"
 description: "Create your first Wake project, follow the project creation wizard, build and run it, and migrate an existing Taskfile project."
 slug: "experimental/wake"
 sourcePath: "experimental/wake.md"

@@ -12,4 +12,5 @@ StartupWMClass={{.BinaryName}}
 
 {{if .Protocols -}}
 MimeType={{range $index, $protocol := .Protocols}}x-scheme-handler/{{$protocol.Scheme}};{{end}}
-{{- end}} 
+{{- end}}
+

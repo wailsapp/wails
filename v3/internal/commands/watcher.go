@@ -11,6 +11,7 @@ import (
 	"os/exec"
 	"os/signal"
 	"strings"
+	"sync"
 
 	"github.com/atterpac/refresh/engine"
 	"github.com/atterpac/refresh/process"
@@ -35,6 +36,22 @@ func ensurePrimaryExitPolicy(executes []process.Execute) {
 	}
 }
 
+// followReplacedFiles makes a file replaced on disk count as a change. Tools that
+// save atomically (sed -i, vim, JetBrains "safe write") replace the file, which the
+// engine's event map skips by default: only a write in place rebuilt. Which event
+// reports it depends on the backend: Create on Linux, Rename with FSEvents and on
+// Windows, Remove with kqueue. The ignore rules still apply, so temporary names and
+// ignored directories do not rebuild.
+var followReplacedFiles = sync.OnceFunc(func() {
+	for event, info := range engine.EventMap {
+		switch info.Name {
+		case "Create", "Rename", "Remove", "FileActionRenamedNewName", "FileActionRemoved":
+			info.Reload = true
+			engine.EventMap[event] = info
+		}
+	}
+})
+
 func isInterruptError(err error) bool {
 	var exitErr *exec.ExitError
 	return errors.As(err, &exitErr) && isInterruptProcessState(exitErr.ProcessState)
@@ -42,6 +59,7 @@ func isInterruptError(err error) bool {
 
 type WatcherOptions struct {
 	Config string `description:"The config file including path" default:"."`
+	stop   <-chan struct{}
 }
 
 func Watcher(options *WatcherOptions) error {
@@ -68,18 +86,31 @@ func Watcher(options *WatcherOptions) error {
 		return err
 	}
 
+	followReplacedFiles()
 	watcherEngine, err := engine.NewEngineFromConfig(devconfig.Config)
 	if err != nil {
 		return err
 	}
-	return runWatcherEngine(watcherEngine, devconfig.Config.EnablePause)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	if options.stop != nil {
+		go func() {
+			select {
+			case <-options.stop:
+				cancel()
+			case <-ctx.Done():
+			}
+		}()
+	}
+	return runWatcherEngine(ctx, watcherEngine, devconfig.Config.EnablePause)
 }
 
-// runWatcherEngine runs the engine until it exits or a shutdown signal arrives.
-// The engine's Start only traps SIGINT and SIGTERM, so the watcher owns signal
-// handling and uses Run, which shuts every process group down when ctx is done.
-func runWatcherEngine(watcherEngine *engine.Engine, enablePause bool) error {
-	ctx, stop := signal.NotifyContext(context.Background(), shutdownSignals...)
+// runWatcherEngine runs the engine until it exits, parent ends, or a shutdown
+// signal arrives. The engine's Start only traps SIGINT and SIGTERM, so the watcher
+// owns signal handling and uses Run, which shuts every process group down when ctx
+// is done.
+func runWatcherEngine(parent context.Context, watcherEngine *engine.Engine, enablePause bool) error {
+	ctx, stop := signal.NotifyContext(parent, shutdownSignals...)
 	defer stop()
 	if enablePause {
 		trapPauseSignal(ctx, watcherEngine)

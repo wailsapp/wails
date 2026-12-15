@@ -1,0 +1,82 @@
+package ui
+
+import (
+	"fmt"
+	"testing"
+)
+
+func BenchmarkWailsClothGeometry(b *testing.B) {
+	for _, count := range []int{1800, 4096, 12000, 16384} {
+		for _, trails := range []bool{false, true} {
+			b.Run(fmt.Sprintf("n%d/trails%t", count, trails), func(b *testing.B) {
+				f := MotionField{Shape: "wails", Count: count, Time: 3, Trails: trails}.normalized()
+				if f.Count != count {
+					b.Skipf("count cap is still %d", f.Count)
+				}
+				b.ReportAllocs()
+				for i := 0; i < b.N; i++ {
+					f.Time = 3 + float64(i)/60
+					_ = motionGeometry(Rect{W: 700, H: 500}, f)
+				}
+			})
+		}
+	}
+}
+
+func BenchmarkWailsClothRaster(b *testing.B) {
+	for _, count := range []int{1800, 4096, 12000, 16384} {
+		for _, trails := range []bool{false, true} {
+			b.Run(fmt.Sprintf("n%d/trails%t", count, trails), func(b *testing.B) {
+				f := MotionField{Shape: "wails", Count: count, Time: 3, Grid: true, Trails: trails}.normalized()
+				if f.Count != count {
+					b.Skipf("count cap is still %d", f.Count)
+				}
+				parent, err := NewSkiaRenderer(700, 500, 1, NeutralDark(), SkiaOptions{Library: "native/skia/chromium/libskia.so", FontFile: "assets/Inter.ttf"})
+				if err != nil {
+					b.Fatal(err)
+				}
+				defer parent.Close()
+				r, err := parent.layer("performance", 700, 500)
+				if err != nil {
+					b.Fatal(err)
+				}
+				r.MotionField(Rect{W: 700, H: 500}, f)
+				b.ReportAllocs()
+				b.ResetTimer()
+				for i := 0; i < b.N; i++ {
+					f.Time = 3 + float64(i)/60
+					r.MotionField(Rect{W: 700, H: 500}, f)
+				}
+			})
+		}
+	}
+}
+
+func BenchmarkWailsClothDemo(b *testing.B) {
+	r, err := NewSkiaRenderer(1360, 880, 1, NeutralDark(), SkiaOptions{Library: "native/skia/chromium/libskia.so", FontFile: "assets/Inter.ttf"})
+	if err != nil {
+		b.Fatal(err)
+	}
+	defer r.Close()
+	d, err := NewMotionDemo(NeutralDark())
+	if err != nil {
+		b.Fatal(err)
+	}
+	if err := d.SetShape("wails"); err != nil {
+		b.Fatal(err)
+	}
+	d.Field.Count = 12000
+	if d.Field.normalized().Count != 12000 {
+		b.Skip("12k count not enabled yet")
+	}
+	d.UI.MeasureWidget = r.MeasureWidget
+	d.Paint(r)
+	d.UI.Draw(r)
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		d.Field.Time = 3 + float64(i)/60
+		d.Paint(r)
+		d.UI.Draw(r)
+	}
+}

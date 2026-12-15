@@ -9,10 +9,12 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/report"
 	"github.com/wailsapp/wails/v3/internal/wake/cache"
+	"github.com/wailsapp/wails/v3/internal/wake/events"
 	"golang.org/x/sync/semaphore"
 )
 
@@ -121,6 +123,12 @@ func (e Executor) inspectNode(ctx context.Context, store executorCache, node Nod
 	for index, digest := range inputs {
 		operation.Inputs[index] = InputSnapshot{Label: node.Inputs[index].Label, Digest: digest}
 	}
+	if checker, ok := e.Handler.(SkipChecker); ok {
+		if reason := checker.WouldSkip(node); reason != "" {
+			operation.Decision, operation.Reason = "skip", reason
+			return operation, Result{Key: node.Key, Status: cache.LookupMiss}, nil
+		}
+	}
 	if node.Cache == CacheNever {
 		return operation, Result{Key: node.Key, Status: cache.LookupMiss, Output: node.Output}, nil
 	}
@@ -177,7 +185,24 @@ func inspectionNeedsDependencies(node Node, operations map[NodeKey]OperationInsp
 	return false
 }
 
+// Execute runs a plan. With options.Hook set, everything that happens reaches it in
+// order: see the events package. The hook runs on its own goroutine and cannot hold
+// the build up.
 func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions) (map[NodeKey]Result, error) {
+	stream := events.NewStream(options.Hook)
+	defer stream.Close()
+	started := time.Now()
+	results, err := e.execute(ctx, plan, options, stream)
+	finished := events.Event{Kind: events.BuildFinished, Duration: time.Since(started)}
+	if err != nil {
+		finished.Error = err.Error()
+		finished.Canceled = errors.Is(err, context.Canceled)
+	}
+	stream.Emit(finished)
+	return results, err
+}
+
+func (e Executor) execute(ctx context.Context, plan Plan, options ExecuteOptions, stream *events.Stream) (map[NodeKey]Result, error) {
 	if e.Handler == nil {
 		return nil, fmt.Errorf("wake: executor requires a handler")
 	}
@@ -198,6 +223,7 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 		return nil, err
 	}
 	cacheStore.BeginObservationSession()
+	stream.Emit(events.Event{Kind: events.PlanReady, Verb: plan.Intent.Command, Steps: planSteps(plan)})
 
 	indegree := map[NodeKey]int{}
 	dependents := map[NodeKey][]NodeKey{}
@@ -230,6 +256,8 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 	exclusive := map[string]*sync.Mutex{}
 	failed := map[NodeKey]error{}
 	blocked := map[NodeKey]bool{}
+	// Steps that stood down. Only the collection of results carries on without them.
+	skipped := map[NodeKey]string{}
 	jobs := make(chan NodeKey)
 	outcomes := make(chan nodeOutcome, workers)
 	var wg sync.WaitGroup
@@ -278,8 +306,9 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 				for _, dependency := range node.Dependencies {
 					dependencyResults[dependency] = results[dependency]
 				}
+				node = withoutSkipped(node, skipped)
 				resultsMu.RUnlock()
-				result, err := e.runNode(ctx, cacheStore, &cacheMu, node, dependencyResults, options.Force, reporter, operations.actionKey)
+				result, err := e.runNode(ctx, cacheStore, &cacheMu, node, dependencyResults, options.Force, reporter, stream, operations.actionKey)
 				if exclusiveLock != nil {
 					exclusiveLock.Unlock()
 				}
@@ -290,6 +319,38 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 		}()
 	}
 	running, finished := 0, 0
+	// release lets the steps waiting on one go. Those that cannot run after all are
+	// settled here, and release the steps waiting on them in turn.
+	var release func(key NodeKey, hardFailure bool)
+	release = func(key NodeKey, hardFailure bool) {
+		for _, child := range dependents[key] {
+			indegree[child]--
+			if hardFailure || blocked[key] {
+				blocked[child] = true
+			}
+			if indegree[child] != 0 {
+				continue
+			}
+			if blocked[child] {
+				failed[child] = fmt.Errorf("blocked by failed dependency")
+				finished++
+				stream.Emit(events.Event{Kind: events.StepSkipped, Step: string(child), Message: events.Blocked})
+				release(child, false)
+				continue
+			}
+			if reason, inherited := inheritedSkip(plan.Nodes[child], skipped); inherited {
+				resultsMu.Lock()
+				skipped[child] = reason
+				resultsMu.Unlock()
+				finished++
+				stream.Emit(events.Event{Kind: events.StepSkipped, Step: string(child), Message: reason})
+				release(child, false)
+				continue
+			}
+			ready = append(ready, child)
+			sortReady(ready, critical)
+		}
+	}
 	for finished < len(plan.Nodes) {
 		for running < workers && len(ready) > 0 {
 			key := ready[0]
@@ -303,29 +364,20 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 		outcome := <-outcomes
 		running--
 		finished++
-		if outcome.err != nil {
+		var stoodDown *SkipError
+		switch {
+		case errors.As(outcome.err, &stoodDown):
+			resultsMu.Lock()
+			skipped[outcome.key] = stoodDown.Reason
+			resultsMu.Unlock()
+		case outcome.err != nil:
 			failed[outcome.key] = outcome.err
-		} else {
+		default:
 			resultsMu.Lock()
 			results[outcome.key] = outcome.result
 			resultsMu.Unlock()
 		}
-		for _, child := range dependents[outcome.key] {
-			indegree[child]--
-			if outcome.err != nil || blocked[outcome.key] {
-				blocked[child] = true
-			}
-			if indegree[child] == 0 {
-				if blocked[child] {
-					failed[child] = fmt.Errorf("blocked by failed dependency")
-					finished++
-					markBlocked(child, dependents, indegree, blocked, failed, &finished)
-				} else {
-					ready = append(ready, child)
-					sortReady(ready, critical)
-				}
-			}
-		}
+		release(outcome.key, outcome.err != nil && stoodDown == nil)
 	}
 	close(jobs)
 	wg.Wait()
@@ -350,14 +402,43 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 	return results, nil
 }
 
-func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *sync.Mutex, node Node, deps map[NodeKey]Result, force bool, reporter report.Reporter, actionKey func(string, any, []string, []string) (string, error)) (Result, error) {
+func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *sync.Mutex, node Node, deps map[NodeKey]Result, force bool, reporter report.Reporter, stream *events.Stream, actionKey func(string, any, []string, []string) (string, error)) (Result, error) {
 	id := reporter.StepStart(string(node.Key), node.Label)
+	step := string(node.Key)
 	started := time.Now()
+	stream.Emit(events.Event{Kind: events.StepStarted, Step: step})
+	// A command's Detail is everything it printed, which a hook has already had.
+	var printed atomic.Bool
+	if stream != nil {
+		ctx = events.WithOutput(ctx, func(line string) {
+			printed.Store(true)
+			stream.Emit(events.Event{Kind: events.StepOutput, Step: step, Message: line})
+		})
+	}
+	progress := func(message string) {
+		reporter.StepInfo(id, message)
+		stream.Emit(events.Event{Kind: events.StepProgress, Step: step, Message: message})
+	}
 	fail := func(err error, output string) (Result, error) {
 		if ctxErr := ctx.Err(); ctxErr != nil {
+			stream.Emit(events.Event{Kind: events.StepCanceled, Step: step, Duration: time.Since(started)})
 			return Result{}, ctxErr
 		}
-		reporter.StepFailed(id, report.Failure{Task: string(node.Key), Err: err, ExitCode: exitCode(err), Output: output})
+		// A step can stand down at any point, and a handler often knows while it is
+		// still working out the step's identity.
+		var stoodDown *SkipError
+		if errors.As(err, &stoodDown) {
+			reporter.StepInfo(id, stoodDown.Reason)
+			reporter.StepEnd(id, report.StatusSkipped, time.Since(started))
+			stream.Emit(events.Event{Kind: events.StepSkipped, Step: step, Message: stoodDown.Reason, Duration: time.Since(started)})
+			return Result{}, err
+		}
+		reporter.StepFailed(id, report.Failure{Task: step, Err: err, ExitCode: exitCode(err), Output: output})
+		failure := events.Event{Kind: events.StepFailed, Step: step, Error: err.Error(), ExitCode: exitCode(err), Duration: time.Since(started)}
+		if !printed.Load() {
+			failure.Output = output
+		}
+		stream.Emit(failure)
 		return Result{}, err
 	}
 	var identity, action string
@@ -389,6 +470,7 @@ func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *syn
 			goto execute
 		}
 		reporter.StepEnd(id, report.StatusCached, time.Since(started))
+		stream.Emit(events.Event{Kind: events.StepCached, Step: step, Output: node.Output, Duration: time.Since(started)})
 		return Result{Key: node.Key, Status: cache.LookupHit}, nil
 	}
 	if !force && node.Cache == CacheArtifact && node.Output != "" {
@@ -401,10 +483,11 @@ func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *syn
 		if status == cache.LookupHit || status == cache.LookupRestored {
 			reporter.StepInfo(id, string(status))
 			reporter.StepEnd(id, report.StatusCached, time.Since(started))
+			stream.Emit(events.Event{Kind: events.StepCached, Step: step, Output: node.Output, Duration: time.Since(started)})
 			return Result{Key: node.Key, Status: status, Artifact: artifact, Output: node.Output}, nil
 		}
 		if status == cache.LookupDirty {
-			reporter.StepInfo(id, "generated output modified; rebuilding")
+			progress("generated output modified; rebuilding")
 		}
 	}
 
@@ -418,6 +501,9 @@ execute:
 	}
 	if run.Detail != "" {
 		reporter.StepInfo(id, run.Detail)
+		if !printed.Load() {
+			stream.Emit(events.Event{Kind: events.StepProgress, Step: step, Message: run.Detail})
+		}
 	}
 	result := Result{Key: node.Key, Status: cache.LookupMiss, Output: node.Output}
 	switch node.Cache {
@@ -448,6 +534,7 @@ execute:
 		result.Artifact = artifact
 	}
 	reporter.StepEnd(id, report.StatusOK, time.Since(started))
+	stream.Emit(events.Event{Kind: events.StepFinished, Step: step, Output: node.Output, Duration: time.Since(started)})
 	return result, nil
 }
 
@@ -521,16 +608,34 @@ func sortReady(ready []NodeKey, critical map[NodeKey]int64) {
 		return critical[ready[i]] > critical[ready[j]]
 	})
 }
-func markBlocked(key NodeKey, dependents map[NodeKey][]NodeKey, indegree map[NodeKey]int, blocked map[NodeKey]bool, failed map[NodeKey]error, finished *int) {
-	for _, child := range dependents[key] {
-		indegree[child]--
-		blocked[child] = true
-		if indegree[child] == 0 {
-			failed[child] = fmt.Errorf("blocked by failed dependency")
-			*finished++
-			markBlocked(child, dependents, indegree, blocked, failed, finished)
+
+// inheritedSkip says a step cannot run because one it needs stood down. Only the
+// collection of the results carries on, with what there is.
+func inheritedSkip(node Node, skipped map[NodeKey]string) (string, bool) {
+	if node.Kind == CollectArtifacts {
+		return "", false
+	}
+	for _, dependency := range node.Dependencies {
+		if reason, ok := skipped[dependency]; ok {
+			return reason, true
 		}
 	}
+	return "", false
+}
+
+// withoutSkipped takes what stood down out of what is collected. The plan stays as
+// it was: this is a copy of the one node.
+func withoutSkipped(node Node, skipped map[NodeKey]string) Node {
+	spec, ok := node.Spec.(CollectSpec)
+	if !ok || len(skipped) == 0 {
+		return node
+	}
+	spec.Artifacts = slices.DeleteFunc(slices.Clone(spec.Artifacts), func(artifact ArtifactReference) bool {
+		_, gone := skipped[artifact.Key]
+		return gone
+	})
+	node.Spec = spec
+	return node
 }
 
 type exitCoder interface{ ExitCode() int }

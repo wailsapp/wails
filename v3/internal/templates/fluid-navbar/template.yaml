@@ -1,0 +1,11 @@
+name: Navbar and sidebar
+shortname: fluid-navbar
+title: Navbar and sidebar
+author: Wails
+description: "A navbar across the top with the application's name, a search field and the user, over a sidebar of pages and the page you chose."
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+layout: true
+preview: ../_previews/fluid-navbar/navbar.view.json

@@ -199,3 +199,69 @@ func BenchmarkInstallerWrapper(b *testing.B) {
 		}
 	}
 }
+
+func TestTheInstallerOptionsReachTheScript(t *testing.T) {
+	folder := t.TempDir()
+	options := Options{Script: filepath.Join(folder, "project.nsi"), Output: filepath.Join(folder, "out.exe"), Arch: "amd64", Primary: File{Name: "app.exe", Path: filepath.Join(folder, "app.exe")},
+		Language: "Welsh", License: filepath.Join(folder, "eula.txt"), InstallDirectory: "Acme/Notes", Shortcuts: "start_menu", Compression: "lzma"}
+	if err := options.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	script, err := wrapperScript(options.Script, filepath.Join(folder, "staged.exe"), options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`!define WAILS_LANGUAGE "Welsh"`, `!define WAILS_LICENSE_FILE "` + options.License + `"`, `!define WAILS_INSTALL_DIRECTORY "Acme\Notes"`, `!define WAILS_NO_DESKTOP_SHORTCUT "1"`} {
+		if !strings.Contains(script, want) {
+			t.Fatalf("%q is not in\n%s", want, script)
+		}
+	}
+	if strings.Contains(script, "WAILS_NO_START_MENU_SHORTCUT") {
+		t.Fatalf("the start menu shortcut was left out\n%s", script)
+	}
+	if !strings.HasPrefix(script, "SetCompressor /SOLID lzma\n") {
+		t.Fatalf("the compressor is not first\n%s", script)
+	}
+}
+
+func TestSettingsLeftOutChangeNothing(t *testing.T) {
+	folder := t.TempDir()
+	options := Options{Script: filepath.Join(folder, "project.nsi"), Arch: "amd64", Primary: File{Name: "app.exe", Path: filepath.Join(folder, "app.exe")}}
+	script, err := wrapperScript(options.Script, filepath.Join(folder, "staged.exe"), options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, unwanted := range []string{"SetCompressor", "WAILS_LANGUAGE", "WAILS_LICENSE_FILE", "WAILS_INSTALL_DIRECTORY", "SHORTCUT"} {
+		if strings.Contains(script, unwanted) {
+			t.Fatalf("%q is in\n%s", unwanted, script)
+		}
+	}
+}
+
+func TestBadInstallerSettingsAreRefusedByName(t *testing.T) {
+	folder := t.TempDir()
+	base := Options{Script: filepath.Join(folder, "project.nsi"), Output: filepath.Join(folder, "out.exe"), Arch: "amd64", Primary: File{Name: "app.exe", Path: filepath.Join(folder, "app.exe")}}
+	for name, change := range map[string]func(*Options){
+		"language":    func(o *Options) { o.Language = `English" !system "x` },
+		"shortcuts":   func(o *Options) { o.Shortcuts = "taskbar" },
+		"compression": func(o *Options) { o.Compression = "zstd" },
+		"license":     func(o *Options) { o.License = filepath.Join(folder, "eula.pdf") },
+		"variable":    func(o *Options) { o.InstallDirectory = "$WINDIR" },
+		"quote":       func(o *Options) { o.InstallDirectory = `Acme" /SILENT` },
+		"parent":      func(o *Options) { o.InstallDirectory = `..\\System32` },
+		"rooted":      func(o *Options) { o.InstallDirectory = `C:\\Acme` },
+	} {
+		options := base
+		change(&options)
+		if err := options.Validate(); err == nil {
+			t.Errorf("%s was accepted", name)
+		}
+	}
+	for _, name := range []string{"WAILS_LANGUAGE", "WAILS_LICENSE_FILE", "WAILS_INSTALL_DIRECTORY", "WAILS_NO_DESKTOP_SHORTCUT", "WAILS_NO_START_MENU_SHORTCUT"} {
+		options := base
+		options.Defines = map[string]string{name: "1"}
+		if err := options.Validate(); err == nil {
+			t.Errorf("%s can be defined by hand", name)
+		}
+	}
+}

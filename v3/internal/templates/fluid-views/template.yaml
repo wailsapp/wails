@@ -1,0 +1,10 @@
+name: FluidUI views
+shortname: fluid-views
+title: Settings
+author: Wails
+description: A settings window with text, a checkbox and an appearance choice, all bound to Go, and a Save button that remembers them between runs.
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: views/preferences.view.json

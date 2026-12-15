@@ -1,0 +1,10 @@
+name: Motion tour
+shortname: fluid-motion
+title: Motion tour
+author: Wails
+description: Every kind of animation in one window, in one main.go you can copy from - presets, enter and exit, transitions and shaders, morphs, text, particles and glass.
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: ../_previews/fluid-motion/motion-tour.view.json

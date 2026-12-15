@@ -1,0 +1,8 @@
+module {{.ModulePath}}
+
+go 1.26.0
+
+require github.com/wailsapp/wails/v3 {{.WailsVersion}}
+
+// wails-gpu is private, so this project builds against your local checkout.
+replace github.com/wailsapp/wails/v3 => {{printf "%q" (printf "%sv3" .LocalModulePath)}}

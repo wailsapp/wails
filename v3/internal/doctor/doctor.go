@@ -24,6 +24,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/lo"
 	"github.com/wailsapp/wails/v3/internal/operatingsystem"
 	"github.com/wailsapp/wails/v3/internal/version"
+	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 )
 
 type DoctorReport struct {
@@ -83,7 +84,9 @@ func collectReport(quiet bool) (*DoctorReport, error) {
 	var spinner *pterm.SpinnerPrinter
 	if !quiet {
 		term.Header("Wails Doctor")
-		spinner, _ = pterm.DefaultSpinner.WithRemoveWhenDone().Start("Scanning system - Please wait (this may take a long time)...")
+		if !term.Plain() {
+			spinner, _ = pterm.DefaultSpinner.WithRemoveWhenDone().Start("Scanning system - Please wait (this may take a long time)...")
+		}
 	}
 
 	BuildInfo, ok := debug.ReadBuildInfo()
@@ -122,7 +125,7 @@ func collectReport(quiet bool) (*DoctorReport, error) {
 		report.Ready = false
 	}
 
-	checkPlatformDependencies(report.Dependencies, &report.Ready)
+	checkPlatformDependencies(report.Dependencies, &report.Ready, nativeProjectHere())
 
 	report.System = system
 	report.Build = BuildReport{
@@ -309,4 +312,11 @@ func renderReport(report *DoctorReport) error {
 	}
 
 	return nil
+}
+
+// nativeProjectHere reports whether the current folder is in a native project, which
+// has no web frontend and, built with `wails3 build`, no need of npm or the GTK and
+// WebKit development packages. It uses the same signal as the other commands.
+func nativeProjectHere() bool {
+	return manifest.NativeProject(".")
 }

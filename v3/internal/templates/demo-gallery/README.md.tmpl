@@ -1,0 +1,49 @@
+# {{.ProjectName}}
+
+An image gallery. Filter by album or search, choose a picture to see its details, press
+**Enlarge** or double-click for the full-size view, and mark favourites, which are
+remembered. It comes with twelve generated pictures in `views/assets/gallery/`. Wails
+draws it with the GPU, with no web frontend.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `Grid` in `views/gallery.go` is a `ui.VirtualGrid` in a `go-element`. It paints one card
+  at a time in `paintCard`, and only those in view, so a big collection costs what a
+  screenful does. The arrow keys, Enter and Home and End work with nothing more.
+- `Load` decodes every picture, which is fine in an action because actions run off the
+  UI thread. `views/assets/gallery.json` lists them, so swap that file for your own.
+- The picture in the details and the one in the dialog are `image` nodes whose `src` is
+  bound to `gallery.current.file`, so they follow `Current` with nothing more. The old
+  picture stays until the new one has loaded, off the UI thread.
+- Below them, a `list` bound to `Others` shows the rest of the album, each row an `image`
+  whose `src` is `{row.file}`. Choosing one runs `Show`, which is given the row.
+- `Post` in `main.go` comes from the view, and `show` uses it to change the grid from an
+  action, because only the UI thread may.
+- `views/gallery.view.json` holds the toolbar, the details and the dialog. The fields of
+  `Current` are bound by name, as `gallery.current.title`. `wails3 constructor` shows the
+  view, with a stand-in for the grid's `go-element` node and the list's `sampleRows`, and
+  the Connections graph shows what is wired to what.
+- The details panel slides in with a `motion` key, and `Favourite` and `Enlarge` show how
+  a toggle and a button reach Go.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project on Linux with no C compiler or GTK and
+WebKitGTK development packages. A plain `go build`, `go vet` or gopls does the same with the
+experimental `fluidui` tag. Without it, on a machine with a C compiler, they stop with a
+pkg-config error such as `Package 'webkitgtk-6.0' not found`. Run `go build -tags fluidui .`,
+or use the settings in `.vscode/` and `.zed/` that this project came with. For another
+editor, give gopls `buildFlags` of `-tags=fluidui`.

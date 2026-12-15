@@ -1,0 +1,11 @@
+name: Chat
+shortname: demo-chat
+title: Chat
+author: Wails
+description: A chat that answers from a bundled bird guide, with replies that arrive a word at a time. No account and no network. Shows a side list, a form, a conversation that follows as it grows, and motion.
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+example: true
+preview: ../_previews/demo-chat/chat.view.json

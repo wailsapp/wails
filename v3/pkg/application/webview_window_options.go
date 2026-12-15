@@ -78,6 +78,11 @@ const (
 )
 
 type WebviewWindowOptions struct {
+	NativeContent *NativeContentOptions
+
+	// sizeToContent is set by NewFluidWindow. Read it with SizesToContent.
+	sizeToContent contentAxes
+
 	// Name is a unique identifier that can be given to a window.
 	Name string
 
@@ -176,6 +181,15 @@ type WebviewWindowOptions struct {
 
 	// Hidden will hide the window when it is first created.
 	Hidden bool
+
+	// ShowInactive shows the window behind what is in front, without taking focus
+	// from whatever has it, for a window that comes back rather than one the person
+	// asked for. On macOS an application whose windows all have this stays in the
+	// background at launch, and the window goes behind the active application's. On
+	// Windows it uses SW_SHOWNOACTIVATE and then HWND_BOTTOM. On Linux it applies to
+	// native content windows: under X11 it asks the window manager not to focus the
+	// window and lowers it, and under Wayland the compositor decides.
+	ShowInactive bool
 
 	// Zoom is the zoom level of the window.
 	Zoom float64

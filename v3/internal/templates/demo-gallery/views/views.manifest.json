@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "gallery.album",
+      "type": "string"
+    },
+    {
+      "name": "gallery.count",
+      "type": "string"
+    },
+    {
+      "name": "gallery.current",
+      "type": "Picture",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "album",
+          "type": "string"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        },
+        {
+          "name": "taken",
+          "type": "string"
+        },
+        {
+          "name": "favourite",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "gallery.current.album",
+      "type": "string"
+    },
+    {
+      "name": "gallery.current.favourite",
+      "type": "bool"
+    },
+    {
+      "name": "gallery.current.file",
+      "type": "string"
+    },
+    {
+      "name": "gallery.current.id",
+      "type": "string"
+    },
+    {
+      "name": "gallery.current.place",
+      "type": "string"
+    },
+    {
+      "name": "gallery.current.taken",
+      "type": "string"
+    },
+    {
+      "name": "gallery.current.title",
+      "type": "string"
+    },
+    {
+      "name": "gallery.enlarged",
+      "type": "bool"
+    },
+    {
+      "name": "gallery.favourite",
+      "type": "bool"
+    },
+    {
+      "name": "gallery.others",
+      "type": "[]Picture",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "album",
+          "type": "string"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        },
+        {
+          "name": "taken",
+          "type": "string"
+        },
+        {
+          "name": "favourite",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "gallery.search",
+      "type": "string"
+    }
+  ],
+  "actions": [
+    "gallery.enlarge",
+    "gallery.favoured",
+    "gallery.filter",
+    "gallery.load",
+    "gallery.next",
+    "gallery.previous",
+    "gallery.show"
+  ],
+  "actionArgs": {
+    "gallery.show": "Picture"
+  },
+  "slots": [
+    "gallery.grid"
+  ],
+  "structs": [
+    {
+      "name": "Picture",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "file",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "album",
+          "type": "string"
+        },
+        {
+          "name": "place",
+          "type": "string"
+        },
+        {
+          "name": "taken",
+          "type": "string"
+        },
+        {
+          "name": "favourite",
+          "type": "bool"
+        }
+      ]
+    }
+  ]
+}

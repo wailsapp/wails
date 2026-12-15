@@ -6,3 +6,10 @@
 /blog/tags/v2/ /blog/ 301
 /blog/tags/v3/ /blog/ 301
 /blog/tags/wails/ /blog/ 301
+/guides/motion/ /experimental/fluidui/motion/ 301
+/guides/motion/enter-and-exit/ /experimental/fluidui/motion/enter-and-exit/ 301
+/guides/motion/transitions/ /experimental/fluidui/motion/transitions/ 301
+/guides/motion/morphing/ /experimental/fluidui/motion/morphing/ 301
+/guides/motion/text-and-effects/ /experimental/fluidui/motion/text-and-effects/ 301
+/guides/motion/views/ /experimental/fluidui/motion/views/ 301
+/guides/backgrounds/ /experimental/fluidui/backgrounds/ 301

@@ -18,10 +18,24 @@ import (
 	"github.com/rjeczalik/notify"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/wailsapp/wails/v3/internal/devrun"
 	"github.com/wailsapp/wails/v3/internal/wake/cache"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
 )
+
+func TestDevRefusesASecondRunOfANativeProject(t *testing.T) {
+	root := t.TempDir()
+	t.Chdir(root)
+	require.NoError(t, os.WriteFile("config.yml", []byte("native: true\n"), 0o644))
+	claim, err := devrun.Take(".")
+	require.NoError(t, err)
+	require.NotNil(t, claim)
+	defer claim.Release()
+
+	err = Dev(&DevOptions{Config: "config.yml"})
+	assert.ErrorContains(t, err, "already running this project")
+}
 
 func TestLegacyDevRejectsManifestOnlyFlags(t *testing.T) {
 	t.Chdir(t.TempDir())

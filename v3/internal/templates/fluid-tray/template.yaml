@@ -1,0 +1,11 @@
+name: Tray application
+shortname: fluid-tray
+title: Tray application
+author: Wails
+description: "An application that lives in the system tray: clicking the icon opens a small panel beside it, with a status and two switches, and its menu has Show and Quit."
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+layout: true
+preview: ../_previews/fluid-tray/tray.view.json

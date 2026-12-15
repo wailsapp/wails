@@ -1,0 +1,127 @@
+# {{.ProjectName}}
+
+A native Wails application. Its interface is plain files in `views/`, its logic is Go,
+and Wails draws it with the GPU, with no web frontend.
+
+## Run
+
+```sh
+wails3 dev
+```
+
+Change a file in `views/` and the window updates straight away, keeping its state. A
+change to Go rebuilds and restarts.
+
+## Edit the interface
+
+Run this in the project directory, in a second terminal:
+
+```sh
+wails3 constructor
+```
+
+Constructor opens the view. Press Save and the running application follows.
+
+## Add state or an action
+
+A view pairs with the Go file beside it, such as `views/home.view.json` with
+`views/home.go`. In that file, add a `ui.Property` field of `string`, `bool`, `float64`
+or `[]string` to the type, or a `func() error` method. `wails3 dev` regenerates the
+bindings for you. A `ui.Property` can hold any other type too, for your Go code to use,
+but a view can only bind those four.
+
+`home.message` in a view refers to the `Message` field of `Home`, and `home.greet` to
+its `Greet` method. `views/views_gen.go` and `views/views.manifest.json` are generated,
+so do not edit them.
+
+## Add a view, component or theme
+
+Constructor's Project tab has New view, New component and New theme, and it opens the
+component and theme files for editing. The same three from a terminal:
+
+```sh
+wails3 edit new view settings
+wails3 edit new component stat-tile
+wails3 edit new theme brand
+```
+
+A button shows a new view in its own window with `"events": { "click": "open:settings" }`,
+and `main.go` needs no change.
+
+Components and themes are data, so they need no compile: a running `wails3 dev`
+application picks them up and keeps its state. A view pairs with a Go type, so a new
+view rebuilds and restarts it. Put pictures in `views/assets/` for the same reason.
+
+## Check it
+
+```sh
+wails3 edit check
+wails3 edit shot --out view.png
+```
+
+`AGENTS.md` explains the project to AI agents, and `wails3 edit list --json` prints
+everything a view can use.
+
+## Build
+
+```sh
+wails3 build
+```
+
+The application in `bin/` carries its views with it.
+
+## Package
+
+```sh
+wails3 package
+```
+
+`build/appicon.png` is the icon on every platform. `formats` in the `darwin`, `windows`
+and `linux` blocks of `wails.yaml` lists what is made, and Constructor's Deploy page sets
+both. For iOS and Android, see [Phones](#phones).
+
+This makes a production build you can hand to someone, in `bin/`:
+
+- macOS: `{{.BinaryName}}.app`, signed ad hoc, and `{{.BinaryName}}.dmg`. Try it with `open bin/{{.BinaryName}}.app`.
+  Someone you send it to sees "Not Opened", with only Move to Trash and Done. System
+  Settings > Privacy & Security then lists it with an Open Anyway button, which has not
+  been tested. The real answer is a Developer ID certificate and notarization: put them
+  under `signing` and `notarization` in the `darwin` block of `wails.yaml`, then run
+  `wails3 sign`.
+- Windows: `{{.BinaryName}}.exe`, and an installer if NSIS is installed. Both carry the icon and
+  version.
+- Linux: `.deb`, `.rpm` and Arch packages, which install GTK 4 and WebKitGTK as
+  dependencies, and an AppImage that bundles them. The AppImage can only be made on Linux,
+  and needs an internet connection the first time; if it cannot be made you are told why,
+  and the packages are still there.
+
+The name, version and identifier come from `project` in `wails.yaml`. Everything a build
+generates goes in `.wails/`, which is yours to delete and is not in Git. The icons come
+from `build/appicon.png`, and the disk image's window shows
+`build/darwin/dmg-background.png`.
+
+## Phones
+
+iOS and Android are experimental targets. This project needs no new files for them, because
+Wake generates the Xcode and Gradle projects in `.wails/`. It only has to ask, so open
+Constructor's Deploy page and press **Add** beside iOS or Android, under **Other targets**.
+The Tools page there lists what your computer still needs. iOS takes a Mac with Xcode.
+
+- `wails3 build --targets ios/arm64` makes a `.app` for the iOS Simulator.
+- `wails3 build ios-device` makes an `.ipa`, from the profile that **Add** wrote. A device or
+  the App Store needs a signing identity and a provisioning profile from an Apple Developer
+  account, under `signing` in the `ios` block.
+- `wails3 package --targets android/arm64 --formats aab` makes an unsigned `.aab`. Google Play
+  refuses that, so set up `signing` in the `android` block and use
+  `wails3 sign --targets android/arm64 --formats aab`, which makes a `.signed.aab`.
+
+Uploading to either store is up to you. To try the app on a phone, run
+`wails3 dev --target ios/arm64` or `wails3 dev --target android/arm64`: Constructor's Run, Test
+and Show app work on this computer only.
+
+## Requirements
+
+This project builds against the FluidUI folder you installed from, through the
+`replace` lines in `go.mod`, so keep that folder where it is. If you move this project,
+or that folder, run `wails3 edit toolkit` here, or open the project in Constructor and
+choose **Point at this toolkit**. Either rewrites all of those lines.

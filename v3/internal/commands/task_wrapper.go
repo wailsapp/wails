@@ -12,6 +12,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/buildwarnings"
 	"github.com/wailsapp/wails/v3/internal/features"
 	"github.com/wailsapp/wails/v3/internal/flags"
+	"github.com/wailsapp/wails/v3/internal/nsis"
 	"github.com/wailsapp/wails/v3/internal/term"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
@@ -108,6 +109,9 @@ func buildWithOperations(buildFlags *flags.Build, otherArgs []string, operations
 	}
 	userTags := buildFlags.Tags
 	buildFlags.Tags = mergeTags(buildFlags.Tags, envTags()...)
+	if err := refuseGTK3(buildFlags.Tags, defaultProjectConfig); err != nil {
+		return err
+	}
 	if buildFlags.JSON && !buildFlags.Plan {
 		return fmt.Errorf("--json requires --plan")
 	}
@@ -166,8 +170,12 @@ func Package(options *flags.Package, otherArgs []string) error {
 }
 
 func packageWithOperations(options *flags.Package, otherArgs []string, operations manifestCommandOperations) error {
-	if features.WakeEnabled() {
+	// A native project's formats live in wails.yaml, and this is what makes them.
+	if features.WakeEnabled() && !nativeProject(defaultProjectConfig) {
 		term.Warning("wails3 package is deprecated; use wails3 build with a profile or --formats")
+	}
+	if err := refuseGTK3(options.Tags, defaultProjectConfig); err != nil {
+		return err
 	}
 	active, err := operations.active()
 	if err != nil {
@@ -315,6 +323,11 @@ func wrapTask(action string, otherArgs []string) error {
 	// Match the banner other wails3 commands print; the footer is restored by
 	// leaving DisableFooter at its default so printFooter runs on exit.
 	term.Header(title(action))
+
+	// Packaging finds makensis by name, and winget installs it off PATH.
+	if folder := nsis.Folder(); folder != "" {
+		os.Setenv("PATH", folder+string(os.PathListSeparator)+os.Getenv("PATH"))
+	}
 
 	// Create a per-invocation warnings file so subprocess commands (e.g.
 	// wails3 tool has-cc) can append deprecation notices that we collect

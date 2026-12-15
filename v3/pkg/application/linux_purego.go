@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -585,7 +585,11 @@ func widgetSetVisible(widget pointer, hidden bool) {
 }
 
 func (w *linuxWebviewWindow) close() {
-	webkit_web_view_stop_loading(uintptr(w.webview))
+	// Stop active loads before destroying the view so outstanding custom
+	// scheme requests release their native references and cancel their handlers.
+	if w.webview != nilPointer {
+		webkit_web_view_stop_loading(uintptr(w.webview))
+	}
 	gtk_window_destroy(uintptr(w.window))
 	getNativeApplication().unregisterWindow(windowPointer(w.window))
 }
@@ -599,6 +603,9 @@ func (w *linuxWebviewWindow) disableDND() {
 }
 
 func (w *linuxWebviewWindow) execJS(js string) {
+	if w.webview == nilPointer {
+		return
+	}
 	InvokeAsync(func() {
 		script := cString(js)
 		defer g_free(script)
@@ -668,7 +675,9 @@ func getMousePosition() (int, int, *Screen) {
 }
 
 func (w *linuxWebviewWindow) destroy() {
-	webkit_web_view_stop_loading(uintptr(w.webview))
+	if w.webview != nilPointer {
+		webkit_web_view_stop_loading(uintptr(w.webview))
+	}
 	w.parent.markAsDestroyed()
 	if w.gtkmenu != nilPointer {
 		// GTK4: Different menu destruction
@@ -781,12 +790,18 @@ func setWindowMenuActions(window pointer, enabled bool) {
 }
 
 func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy) (window, webview, vbox, menubar pointer) {
+	return windowNewContent(application, menu, menuStyle, windowId, gpuPolicy, false)
+}
+
+func windowNewContent(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy, native bool) (window, webview, vbox, menubar pointer) {
 	window = pointer(gtk_application_window_new(uintptr(application)))
 	g_object_ref_sink(uintptr(window))
 
 	attachActionGroupToWidget(uintptr(window))
 
-	webview = windowNewWebview(windowId, gpuPolicy)
+	if !native {
+		webview = windowNewWebview(windowId, gpuPolicy)
+	}
 	vbox = pointer(gtk_box_new(gtkOrientationVertical, 0))
 	gtk_widget_set_name(uintptr(vbox), "webview-box")
 
@@ -796,9 +811,11 @@ func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, wind
 		menubar = windowAttachMenuBar(window, vbox, menu, menuStyle)
 	}
 
-	gtk_box_append(uintptr(vbox), uintptr(webview))
-	gtk_widget_set_vexpand(uintptr(webview), 1)
-	gtk_widget_set_hexpand(uintptr(webview), 1)
+	if webview != nilPointer {
+		gtk_box_append(uintptr(vbox), uintptr(webview))
+		gtk_widget_set_vexpand(uintptr(webview), 1)
+		gtk_widget_set_hexpand(uintptr(webview), 1)
+	}
 	return
 }
 
@@ -834,6 +851,7 @@ func unregisterMenuItemAccelerator(itemId uint) {
 }
 
 func windowNewWebview(parentId uint, gpuPolicy WebviewGpuPolicy) pointer {
+	requireWebKit()
 	manager := webkit_user_content_manager_new()
 	shim := webkit_user_script_new(linuxBlobBodyFetchShimJS, 0, 0, 0, 0)
 	webkit_user_content_manager_add_script(manager, shim)
@@ -901,9 +919,8 @@ func (w *linuxWebviewWindow) present() {
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
-	if !w.parent.options.Frameless {
-		gtk_window_set_title(uintptr(w.window), title)
-	}
+	// Frameless windows still need a title for task switchers and accessibility.
+	gtk_window_set_title(uintptr(w.window), title)
 }
 
 func (w *linuxWebviewWindow) setSize(width, height int) {
@@ -1085,6 +1102,9 @@ func (w *linuxWebviewWindow) setupSignalHandlers(emit func(e events.WindowEventT
 	winID := uintptr(w.parent.ID())
 
 	setupWindowEventControllers(uintptr(w.window), uintptr(w.webview), winID)
+	if w.webview == nilPointer {
+		return
+	}
 
 	signalConnect(uintptr(w.webview), "load-changed", handleLoadChangedPtr, winID)
 	signalConnect(uintptr(w.webview), "permission-request", handlePermissionRequestPtr, winID)

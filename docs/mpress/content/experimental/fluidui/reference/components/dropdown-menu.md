@@ -1,0 +1,120 @@
+---
+title: "Dropdown menu"
+description: "A dropdown menu is a button that opens a list of actions. Items can have shortcuts, separators, checkmarks and submenus, and the menu works from the keyboard like a native one."
+slug: "experimental/fluidui/reference/components/dropdown-menu"
+sourcePath: "experimental/fluidui/reference/components/dropdown-menu.md"
+---
+
+<figure class="component-shot">
+<img src="/assets/fluidui/reference/dropdown-menu-dark.webp?theme=dark" alt="An open menu under a My account button listing Profile with a shortcut, Billing, a separator, a checked Compact view, and Help with a submenu arrow" width="281" height="316">
+<img src="/assets/fluidui/reference/dropdown-menu-light.webp?theme=light" alt="An open menu under a My account button listing Profile with a shortcut, Billing, a separator, a checked Compact view, and Help with a submenu arrow" width="281" height="316">
+</figure>
+
+## Example
+
+This is the code that drew the picture above. It returns an `Element`, which you can put
+anywhere a window's tree takes one.
+
+```go
+func dropdownMenuExample() fluidui.Element {
+	status := fluidui.NewText("menu-status", "Choose an action", fluidui.TextProps{})
+	return fluidui.NewFlex("dropdown-menu-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewDropdownMenu("account", "My account", fluidui.DropdownMenuProps{
+			Variant: fluidui.Outline,
+			Options: []fluidui.SelectOption{
+				{Value: "profile", Label: "Profile", Shortcut: "Ctrl+P"},
+				{Value: "billing", Label: "Billing"},
+				{Value: "sep", Kind: fluidui.MenuSeparator},
+				{Value: "compact", Label: "Compact view", Kind: fluidui.MenuCheckbox, Checked: true},
+				{Value: "help", Label: "Help", Children: []fluidui.SelectOption{
+					{Value: "docs", Label: "Documentation"}, {Value: "support", Label: "Contact support"}}},
+			},
+			OnAction: func(value string) { status.Widget.Text = "Chose " + value },
+		}),
+		status)
+}
+```
+
+## API
+
+### NewDropdownMenu
+
+```go
+func NewDropdownMenu(id, text string, props DropdownMenuProps) Element
+```
+
+### DropdownMenuProps
+
+```go
+type DropdownMenuProps struct {
+	Options  []SelectOption
+	Variant  Variant
+	Disabled bool
+	// PopupAnimation overrides the entrance of this menu.
+	PopupAnimation PopupAnimation
+	OnAction       func(string)
+	OnChange       func(MenuChange)
+}
+```
+
+### SelectOption
+
+```go
+type SelectOption struct {
+	Value, Label string
+	// Icons occupies the label row; selection marks, shortcuts and submenu arrows retain their own slots.
+	Icons    IconSlots
+	Disabled bool
+	Kind     MenuItemKind
+	Checked  bool
+	Group    string
+	Variant  Variant
+	// Children turn an action into a submenu trigger. Values are unique across
+	// the whole menu tree so Click and Change identify a single item.
+	Children     []SelectOption
+	SubmenuWidth float64
+	Shortcut     string
+	Inset        bool
+}
+```
+
+SelectOption separates the value delivered to Go from its displayed label.
+
+### MenuItemKind
+
+```go
+type MenuItemKind string
+```
+
+```go
+const (
+	MenuItem MenuItemKind = ""
+	// MenuCheckbox toggles without dismissing the menu. Call UI.CloseSelect in
+	// an event callback to dismiss it explicitly.
+	MenuCheckbox  MenuItemKind = "checkbox"
+	MenuRadio     MenuItemKind = "radio"
+	MenuSeparator MenuItemKind = "separator"
+	MenuLabel     MenuItemKind = "label"
+)
+```
+
+### MenuChange
+
+```go
+type MenuChange struct {
+	Value, Group string
+	Checked      bool
+}
+```
+
+MenuChange identifies a checkable dropdown item whose state changed.
+
+### UI.OpenMenu
+
+```go
+func (ui *UI) OpenMenu(id string) error
+```
+
+OpenMenu opens a dropdown menu. Items share keyboard, wheel and collision handling with Select; action items emit Click with their value string.
+
+To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDropdownMenu`, with any name above.

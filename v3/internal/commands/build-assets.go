@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"reflect"
 	"runtime"
 	"strings"
 	"time"
@@ -23,6 +24,9 @@ var buildAssets embed.FS
 //go:embed updatable_build_assets
 var updatableBuildAssets embed.FS
 
+// defaultProductName is the placeholder that the product name flags default to.
+const defaultProductName = "My Product"
+
 // ProtocolConfig defines the structure for a custom protocol in wails.json/wails.yaml
 type ProtocolConfig struct {
 	Scheme      string `yaml:"scheme"                json:"scheme"`
@@ -33,6 +37,7 @@ type ProtocolConfig struct {
 
 // BuildAssetsOptions defines the options for generating build assets.
 type BuildAssetsOptions struct {
+	Native                bool   `description:"Generate Go-only development configuration for a native toolkit app"`
 	Dir                   string `description:"The directory to generate the files into"            default:"."`
 	Name                  string `description:"The name of the project"`
 	BinaryName            string `description:"The name of the binary"`
@@ -43,6 +48,7 @@ type BuildAssetsOptions struct {
 	ProductCopyright      string `description:"The copyright notice" default:"\u00a9 now, My Company"`
 	ProductComments       string `description:"Comments to add to the generated files" default:"This is a comment"`
 	ProductIdentifier     string `description:"The product identifier, e.g com.mycompany.myproduct"`
+	Maintainer            string `description:"Who a Linux package names as its maintainer, as Name <email>"`
 	CFBundleIconName      string `description:"The macOS icon name (for Assets.car icon bundles)"`
 	MinIOSVersion         string `description:"Minimum iOS version for the generated Info.plist" default:"15.0"`
 	Publisher             string `description:"Publisher name for MSIX package (e.g., CN=CompanyName)"`
@@ -90,9 +96,11 @@ type UpdateBuildAssetsOptions struct {
 	ProductCopyright   string `description:"The copyright notice"                                default:"© now, My Company"`
 	ProductComments    string `description:"Comments to add to the generated files"              default:"This is a comment"`
 	ProductIdentifier  string `description:"The product identifier, e.g com.mycompany.myproduct"`
+	Maintainer         string `description:"Who a Linux package names as its maintainer, as Name <email>"`
 	CFBundleIconName   string `description:"The macOS icon name (for Assets.car icon bundles)"`
 	MinIOSVersion      string `description:"Minimum iOS version for the generated Info.plist"     default:"15.0"`
 	Config             string `description:"The path to the config file"`
+	Only               string `description:"Update one platform's assets and leave the others alone: darwin, ios, linux or windows"`
 	Silent             bool   `description:"Suppress output to console"`
 }
 
@@ -170,6 +178,18 @@ func GenerateBuildAssets(options *BuildAssetsOptions) error {
 	if err != nil {
 		return err
 	}
+	// A native project's icon is build/appicon.png on every platform. These two are the
+	// Wails logo, and macOS would use them whatever that picture was. A project that wants
+	// a Mac icon of its own from Icon Composer adds build/appicon.icon, which then wins.
+	if options.Native {
+		if err := os.RemoveAll(filepath.Join(config.Dir, "appicon.icon")); err != nil {
+			return err
+		}
+		if err := os.Remove(filepath.Join(config.Dir, "darwin", "Assets.car")); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
+
 	// Check if Assets.car exists - if so, set CFBundleIconName if not already set
 	// This must happen BEFORE the updatable_build_assets extraction so CFBundleIconName is available in Info.plist templates
 	assetsCarPath := filepath.Join(config.Dir, "darwin", "Assets.car")
@@ -223,6 +243,7 @@ type WailsConfig struct {
 		Copyright         string `yaml:"copyright"`
 		Comments          string `yaml:"comments"`
 		Version           string `yaml:"version"`
+		Maintainer        string `yaml:"maintainer,omitempty"`
 		CFBundleIconName  string `yaml:"cfBundleIconName,omitempty"`
 	} `yaml:"info"`
 	FileAssociations []FileAssociation `yaml:"fileAssociations,omitempty"`
@@ -254,7 +275,7 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		if options.ProductCompany == "My Company" && wailsConfig.Info.CompanyName != "" {
 			options.ProductCompany = wailsConfig.Info.CompanyName
 		}
-		if options.ProductName == "My Product" && wailsConfig.Info.ProductName != "" {
+		if options.ProductName == defaultProductName && wailsConfig.Info.ProductName != "" {
 			options.ProductName = wailsConfig.Info.ProductName
 		}
 		if options.ProductIdentifier == "" {
@@ -274,6 +295,9 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		}
 		if options.CFBundleIconName == "" && wailsConfig.Info.CFBundleIconName != "" {
 			options.CFBundleIconName = wailsConfig.Info.CFBundleIconName
+		}
+		if options.Maintainer == "" {
+			options.Maintainer = wailsConfig.Info.Maintainer
 		}
 		config.FileAssociations = wailsConfig.FileAssociations
 		config.Protocols = wailsConfig.Protocols
@@ -310,14 +334,28 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
+	target := options.Dir
+	if options.Only != "" {
+		if _, err := fs.Stat(tfs, options.Only); err != nil {
+			return fmt.Errorf("-only %q: use darwin, ios, linux or windows", options.Only)
+		}
+		if tfs, err = fs.Sub(tfs, options.Only); err != nil {
+			return err
+		}
+		target = filepath.Join(options.Dir, options.Only)
+		if err := os.MkdirAll(target, 0o755); err != nil {
+			return err
+		}
+	}
+
 	// Backup existing plist files before extraction
-	backups, err := backupPlistFiles(options.Dir)
+	backups, err := backupPlistFiles(target)
 	if err != nil {
 		return err
 	}
 
 	// Extract new assets (overwrites existing files)
-	err = gosod.New(tfs).Extract(options.Dir, config)
+	err = gosod.New(tfs).Extract(target, config)
 	if err != nil {
 		return err
 	}
@@ -476,6 +514,16 @@ func mergeBackupPlists(backups []plistBackup) error {
 
 		// Merge: start with backup (user's content), apply new values on top
 		mergeMaps(backupDict, newDict)
+
+		// With nothing to change the file keeps its bytes, or running this rewrites
+		// every plist in a project just by formatting them differently.
+		var original map[string]any
+		if _, err := plist.Unmarshal(backupContent, &original); err == nil && reflect.DeepEqual(original, backupDict) {
+			if err := os.WriteFile(backup.originalPath, backupContent, 0o644); err != nil {
+				return fmt.Errorf("failed to restore plist %s: %w", backup.originalPath, err)
+			}
+			continue
+		}
 
 		// Write merged result
 		file, err := os.Create(backup.originalPath)

@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "name": "Board",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Board",
+      "title": "Task board",
+      "width": 1080,
+      "height": 700,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "20px",
+          "scroll": false
+        },
+        "events": {
+          "load": "board.load"
+        },
+        "children": [
+          {
+            "id": "top",
+            "type": "row",
+            "props": {
+              "gap": "16px"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Board"
+                }
+              },
+              {
+                "id": "filter",
+                "type": "toggle-group",
+                "props": {
+                  "options": [
+                    "All",
+                    "Feature",
+                    "Bug",
+                    "Design",
+                    "Docs"
+                  ],
+                  "size": "sm",
+                  "value": "All",
+                  "variant": "outline"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "board.filter",
+                    "mode": "twoWay"
+                  }
+                },
+                "events": {
+                  "change": "board.filtered"
+                }
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "summary",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "size": "sm",
+                  "text": "3 of 11 finished"
+                },
+                "bindings": {
+                  "text": {
+                    "source": "board.summary",
+                    "mode": "oneWay"
+                  }
+                }
+              },
+              {
+                "id": "progress",
+                "type": "progress",
+                "props": {
+                  "max": 100,
+                  "value": 27
+                },
+                "style": {
+                  "width": "140px"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "board.progress",
+                    "mode": "oneWay"
+                  }
+                }
+              },
+              {
+                "id": "clear",
+                "type": "button",
+                "props": {
+                  "label": "Clear finished",
+                  "size": "sm",
+                  "variant": "ghost"
+                },
+                "events": {
+                  "click": "board.clear"
+                }
+              },
+              {
+                "id": "new",
+                "type": "button",
+                "props": {
+                  "icon": "plus",
+                  "label": "New task",
+                  "size": "sm"
+                },
+                "events": {
+                  "click": "board.open"
+                },
+                "motion": {
+                  "tap": {
+                    "scale": 0.96
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "columns",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "14px"
+            },
+            "style": {
+              "flex-grow": "1"
+            },
+            "children": [
+              {
+                "id": "todo-column",
+                "type": "card",
+                "props": {
+                  "gap": "10px",
+                  "padding": "12px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0
+                  }
+                },
+                "children": [
+                  {
+                    "id": "todo-header",
+                    "type": "column-header",
+                    "props": {
+                      "count": "5",
+                      "icon": "circle",
+                      "title": "To do"
+                    },
+                    "bindings": {
+                      "count": {
+                        "source": "board.todoCount",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "todo-cards",
+                    "type": "go-element",
+                    "props": {
+                      "slot": "board.todoCards"
+                    },
+                    "style": {
+                      "flex-grow": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "doing-column",
+                "type": "card",
+                "props": {
+                  "gap": "10px",
+                  "padding": "12px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0.06
+                  }
+                },
+                "children": [
+                  {
+                    "id": "doing-header",
+                    "type": "column-header",
+                    "props": {
+                      "count": "3",
+                      "icon": "circle-dot",
+                      "title": "In progress"
+                    },
+                    "bindings": {
+                      "count": {
+                        "source": "board.doingCount",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "doing-cards",
+                    "type": "go-element",
+                    "props": {
+                      "slot": "board.doingCards"
+                    },
+                    "style": {
+                      "flex-grow": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "done-column",
+                "type": "card",
+                "props": {
+                  "gap": "10px",
+                  "padding": "12px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0.12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "done-header",
+                    "type": "column-header",
+                    "props": {
+                      "count": "3",
+                      "icon": "circle-check",
+                      "title": "Finished"
+                    },
+                    "bindings": {
+                      "count": {
+                        "source": "board.doneCount",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "done-cards",
+                    "type": "go-element",
+                    "props": {
+                      "slot": "board.doneCards"
+                    },
+                    "style": {
+                      "flex-grow": "1"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "add",
+            "type": "dialog",
+            "props": {
+              "description": "It starts in To do.",
+              "size": "sm",
+              "title": "New task"
+            },
+            "bindings": {
+              "open": {
+                "source": "board.adding",
+                "mode": "twoWay"
+              }
+            },
+            "children": [
+              {
+                "id": "add-form",
+                "type": "form",
+                "props": {
+                  "gap": "14px"
+                },
+                "events": {
+                  "submit": "board.add"
+                },
+                "children": [
+                  {
+                    "id": "add-title",
+                    "type": "input",
+                    "props": {
+                      "label": "Title",
+                      "placeholder": "What needs doing?",
+                      "required": true,
+                      "requiredMessage": "A task needs a title"
+                    },
+                    "bindings": {
+                      "value": {
+                        "source": "board.newTitle",
+                        "mode": "twoWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "add-label",
+                    "type": "select",
+                    "props": {
+                      "label": "Label",
+                      "options": [
+                        "Feature",
+                        "Bug",
+                        "Design",
+                        "Docs"
+                      ],
+                      "value": "Feature"
+                    },
+                    "bindings": {
+                      "value": {
+                        "source": "board.newLabel",
+                        "mode": "twoWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "add-due",
+                    "type": "date",
+                    "props": {
+                      "label": "Due"
+                    },
+                    "bindings": {
+                      "value": {
+                        "source": "board.newDue",
+                        "mode": "twoWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "add-buttons",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px",
+                      "justify": "end"
+                    },
+                    "children": [
+                      {
+                        "id": "add-cancel",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "button",
+                          "label": "Cancel",
+                          "variant": "outline"
+                        },
+                        "events": {
+                          "click": "board.close"
+                        }
+                      },
+                      {
+                        "id": "add-save",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Add task"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

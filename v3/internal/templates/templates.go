@@ -1,33 +1,33 @@
 package templates
 
 import (
+	"bytes"
 	"embed"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"slices"
 	"strings"
 
+	"github.com/pterm/pterm"
 	"github.com/wailsapp/wails/v3/internal/buildinfo"
+	"github.com/wailsapp/wails/v3/internal/debug"
 	"github.com/wailsapp/wails/v3/internal/features"
+	"github.com/wailsapp/wails/v3/internal/flags"
+	"github.com/wailsapp/wails/v3/internal/git"
+	"github.com/wailsapp/wails/v3/internal/gosod"
+	"github.com/wailsapp/wails/v3/internal/lo"
+	"github.com/wailsapp/wails/v3/internal/modulename"
 	"github.com/wailsapp/wails/v3/internal/s"
 	"github.com/wailsapp/wails/v3/internal/term"
 	"github.com/wailsapp/wails/v3/internal/version"
+	"github.com/wailsapp/wails/v3/internal/viewgen"
 	"gopkg.in/yaml.v3"
-
-	"errors"
-
-	"github.com/pterm/pterm"
-	"github.com/wailsapp/wails/v3/internal/debug"
-	"github.com/wailsapp/wails/v3/internal/git"
-
-	"github.com/wailsapp/wails/v3/internal/flags"
-
-	"github.com/wailsapp/wails/v3/internal/gosod"
-
-	"github.com/wailsapp/wails/v3/internal/lo"
 )
 
 //go:embed *
@@ -37,9 +37,33 @@ type TemplateData struct {
 	Name        string
 	Description string
 	FS          fs.FS
+	// Title and Preview are for the Start screen: a person's name for the
+	// template, and the view that stands for it, relative to the template.
+	Title   string
+	Preview string
+	Native  bool
+	// Example says the template is something to learn from, which the Start screen
+	// keeps apart from the templates a project starts from.
+	Example bool
+	// Layout says the template is a common shape of application, laid out to fill in,
+	// which the Start screen lists under its own heading.
+	Layout bool
 }
 
 var defaultTemplates = []TemplateData{}
+
+// Looks are the built-in looks a native project can start from. They name the
+// skins in internal/fluidui/skins, which the CLI does not link.
+var Looks = []string{"borealis", "australis"}
+
+// Stages of creating a native project, printed in order so that a tool can show
+// how far it has got.
+const (
+	StagePrepare = "Checking the toolkit"
+	StageCopy    = "Copying the template"
+	StageModules = "Resolving Go modules"
+	StageGit     = "Starting a Git repository"
+)
 
 func init() {
 	dirs, err := templates.ReadDir(".")
@@ -60,19 +84,57 @@ func init() {
 					Name:        dir.Name(),
 					Description: template.Description,
 					FS:          templates,
+					Title:       template.Title,
+					Preview:     template.Preview,
+					Native:      template.Native,
+					Example:     template.Example,
+					Layout:      template.Layout,
 				})
 		}
 	}
 }
 
+// templateAliases maps the names templates used to have to their current names,
+// so that scripts and docs written against an old name keep working.
+var templateAliases = map[string]string{
+	"aurora-views": "fluid-views",
+}
+
+// CanonicalName returns the current name of a built-in template, resolving a
+// retired name. Any other name is returned unchanged.
+func CanonicalName(name string) string {
+	if current, ok := templateAliases[name]; ok {
+		return current
+	}
+	return name
+}
+
 func ValidTemplateName(name string) bool {
+	name = CanonicalName(name)
 	return lo.ContainsBy(defaultTemplates, func(template TemplateData) bool {
 		return template.Name == name
 	})
 }
 
 func GetDefaultTemplates() []TemplateData {
-	return defaultTemplates
+	if features.FluidUIEnabled() {
+		return defaultTemplates
+	}
+	visible := make([]TemplateData, 0, len(defaultTemplates))
+	for _, template := range defaultTemplates {
+		if !template.Native {
+			visible = append(visible, template)
+		}
+	}
+	return visible
+}
+
+// IsNative reports whether the named template is Go-only and supplies its own
+// scaffold instead of the shared web project files.
+func IsNative(name string) bool {
+	name = CanonicalName(name)
+	template, err := getInternalTemplate(name)
+	return err == nil && template != nil && template.Native
 }
 
 // IsTypescript reports whether the named template produces a TypeScript project.
@@ -83,6 +145,7 @@ func GetDefaultTemplates() []TemplateData {
 // and remote templates that predate the flag we fall back to the historical
 // `-ts` suffix convention so community templates keep working.
 func IsTypescript(name string) bool {
+	name = CanonicalName(name)
 	if strings.HasSuffix(name, "-ts") {
 		return true
 	}
@@ -100,21 +163,7 @@ func IsTypescript(name string) bool {
 // NormalizeBinaryName converts a project name into a valid binary/package name:
 // lowercased, with spaces replaced by dashes, and any remaining characters not
 // in [a-z0-9-] replaced by dashes, collapsing runs and trimming edges.
-func NormalizeBinaryName(name string) string {
-	name = strings.ToLower(name)
-	var b strings.Builder
-	prevDash := false
-	for _, r := range name {
-		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
-			b.WriteRune(r)
-			prevDash = false
-		} else if !prevDash {
-			b.WriteRune('-')
-			prevDash = true
-		}
-	}
-	return strings.Trim(b.String(), "-")
-}
+func NormalizeBinaryName(name string) string { return modulename.Normalize(name) }
 
 type TemplateOptions struct {
 	Cls string `description:"A helper for using close template tags safely }}" default:"}}"`
@@ -215,6 +264,17 @@ type Template struct {
 	// Schema is kept for backwards-compatible reading of legacy template.json files.
 	// New templates use template.yaml with WailsVersion instead.
 	Schema uint8 `json:"schema" yaml:"-"`
+
+	// Native templates supply their own Go-only scaffold instead of web assets.
+	Native bool `json:"native,omitempty" yaml:"native,omitempty"`
+	// Title is what a person calls the template.
+	Title string `json:"title,omitempty" yaml:"title,omitempty"`
+	// Preview is the view that stands for the template, relative to it.
+	Preview string `json:"preview,omitempty" yaml:"preview,omitempty"`
+	// Example marks a finished demonstration rather than a place to start.
+	Example bool `json:"example,omitempty" yaml:"example,omitempty"`
+	// Layout marks a common shape of application, laid out ready to fill in.
+	Layout bool `json:"layout,omitempty" yaml:"layout,omitempty"`
 
 	// Other data
 	FS      fs.FS `json:"-" yaml:"-"`
@@ -346,7 +406,10 @@ func getRemoteTemplate(uri string) (*Template, error) {
 	return &parsedTemplate, nil
 }
 
-func Install(options *flags.Init) error {
+// Install creates a project and returns the metadata used for its scaffold.
+// A declined remote-template confirmation returns a nil template without error.
+func Install(options *flags.Init) (*Template, error) {
+	options.TemplateName = CanonicalName(options.TemplateName)
 	var wd = lo.Must(os.Getwd())
 	var projectDir string
 	if options.ProjectDir == "." || options.ProjectDir == "" {
@@ -357,28 +420,28 @@ func Install(options *flags.Init) error {
 	var err error
 	projectDir, err = filepath.Abs(filepath.Join(projectDir, options.ProjectName))
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	buildInfo, err := buildinfo.Get()
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	// Calculate relative path from project directory to LocalModulePath
 	var localModulePath string
 
-	// Use module path if it is set
-	if buildInfo.Development {
+	// Use module path if it is set. A checkout that has moved has none.
+	if buildInfo.Development && debug.LocalModulePath != "" {
 		var relativePath string
 		// Check if the project directory and LocalModulePath are in the same drive
 		if !strings.EqualFold(filepath.VolumeName(projectDir), filepath.VolumeName(debug.LocalModulePath)) {
 			relativePath = debug.LocalModulePath
 		} else {
-			relativePath, err = filepath.Rel(projectDir, debug.LocalModulePath)
+			relativePath, err = filepath.Rel(resolvedProjectDir(projectDir), resolvedPath(debug.LocalModulePath))
 		}
 		if err != nil {
-			return err
+			return nil, err
 		}
 		localModulePath = filepath.ToSlash(relativePath + "/")
 	}
@@ -408,46 +471,62 @@ func Install(options *flags.Init) error {
 	if ValidTemplateName(options.TemplateName) {
 		template, err = getInternalTemplate(options.TemplateName)
 		if err != nil {
-			return err
+			return nil, err
 		}
 	} else {
 		template, err = getLocalTemplate(options.TemplateName)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		if template == nil {
 			template, err = getRemoteTemplate(options.TemplateName)
 			if err != nil {
-				return err
+				return nil, err
 			}
 		}
 	}
 
 	if template == nil {
-		return fmt.Errorf("invalid template name: %s. Use -l flag to view available templates or use a valid filepath / url to a template", options.TemplateName)
+		return nil, fmt.Errorf("invalid template name: %s. Use -l flag to view available templates or use a valid filepath / url to a template", options.TemplateName)
 	}
 
+	if err := checkNativeOptions(template, options, localModulePath); err != nil {
+		return nil, err
+	}
 	templateData.ProjectDir = projectDir
 
 	// If project directory already exists and is not empty, error
 	if _, err := os.Stat(templateData.ProjectDir); !os.IsNotExist(err) {
 		// Check if the directory is empty
-		files := lo.Must(os.ReadDir(templateData.ProjectDir))
+		files, err := os.ReadDir(templateData.ProjectDir)
+		if err != nil {
+			return nil, err
+		}
 		if len(files) > 0 {
-			return fmt.Errorf("project directory '%s' already exists and is not empty", templateData.ProjectDir)
+			return nil, fmt.Errorf("project directory '%s' already exists and is not empty", templateData.ProjectDir)
 		}
 	}
 
 	if template.source == sourceRemote && !options.SkipWarning {
 		var confirmed = confirmRemote(template)
 		if !confirmed {
-			return nil
+			return nil, nil
+		}
+	}
+
+	if template.Native {
+		term.Info(StagePrepare)
+		if err := CheckNativeToolkit(debug.LocalModulePath); err != nil {
+			return nil, err
 		}
 	}
 
 	term.Section("Project")
 
 	language := "JavaScript"
+	if template.Native {
+		language = "Go (FluidUI)"
+	}
 	if UseTypescript {
 		language = "TypeScript"
 	}
@@ -455,6 +534,9 @@ func Install(options *flags.Init) error {
 	framework := strings.TrimSuffix(strings.TrimSuffix(options.TemplateName, "-ts"), "-js")
 	if len(framework) > 0 {
 		framework = strings.ToUpper(framework[:1]) + framework[1:]
+	}
+	if template.Native && template.Title != "" {
+		framework = template.Title
 	}
 
 	frameworkDisplay := framework
@@ -483,24 +565,14 @@ func Install(options *flags.Init) error {
 	}
 
 	fmt.Print(term.RenderTable(rows))
+	if template.Native {
+		term.Info(StageCopy)
+	}
 
 	switch template.source {
 	case sourceInternal:
-		tfs, err := fs.Sub(template.FS, options.TemplateName)
-		if err != nil {
-			return err
-		}
-		common, err := fs.Sub(templates, "_common")
-		if err != nil {
-			return err
-		}
-		err = gosod.New(common).Extract(options.ProjectDir, templateData)
-		if err != nil {
-			return err
-		}
-		err = gosod.New(tfs).Extract(options.ProjectDir, templateData)
-		if err != nil {
-			return err
+		if err := extractInternalTemplate(template, options.TemplateName, templateData); err != nil {
+			return nil, err
 		}
 	case sourceLocal, sourceRemote:
 		publisher := fmt.Sprintf("CN=%s", options.ProductCompany)
@@ -552,19 +624,25 @@ func Install(options *flags.Init) error {
 		if _, err := os.Stat(options.ProjectDir); os.IsNotExist(err) {
 			err = os.Mkdir(options.ProjectDir, 0755)
 			if err != nil {
-				return err
+				return nil, err
+			}
+		}
+		if template.Native {
+			if err := extractSharedViews(options.ProjectDir, data); err != nil {
+				return nil, err
 			}
 		}
 		err = gosod.New(template.FS).Extract(options.ProjectDir, data)
 		if err != nil {
-			return err
+			return nil, err
 		}
 
 		if template.tempDir != "" {
 			s.RMDIR(template.tempDir)
 		}
 	}
-	if !features.WakeEnabled() {
+	// A native project is a Wake project however wails3 was started.
+	if !features.WakeEnabled() && !template.Native {
 		// Local templates generated under the experiment also need a legacy
 		// entry point. Never replace a template author's existing Taskfile.
 		hasTaskfile := false
@@ -575,36 +653,55 @@ func Install(options *flags.Init) error {
 				break
 			}
 			if !os.IsNotExist(err) {
-				return err
+				return nil, err
 			}
 		}
 		if !hasTaskfile {
 			legacy, err := fs.Sub(templates, "_legacy")
 			if err != nil {
-				return err
+				return nil, err
 			}
 			if err := gosod.New(legacy).Extract(options.ProjectDir, templateData); err != nil {
-				return err
+				return nil, err
 			}
 		}
 	}
+	// A template written in Go has no views, and gets no folders for them.
+	if views := filepath.Join(templateData.ProjectDir, "views"); template.Native && isDirectory(views) {
+		if err := viewgen.EnsureFolders(views); err != nil {
+			return nil, err
+		}
+	}
+	if options.TemplateName == blankViewsTemplate {
+		if err := titleBlankWindow(templateData.ProjectDir, options.ProjectName); err != nil {
+			return nil, err
+		}
+	}
+	if template.Native && options.Look != "" {
+		if err := applyLook(templateData.ProjectDir, options.Look); err != nil {
+			return nil, err
+		}
+	}
 	if !options.SkipGoModTidy {
+		if template.Native {
+			term.Info(StageModules)
+		}
 		err = goModTidy(templateData.ProjectDir)
 		if err != nil {
-			return err
+			return nil, err
 		}
 	}
 
 	// Change to project directory
 	err = os.Chdir(templateData.ProjectDir)
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	fmt.Println()
 	fmt.Println(term.OkStyle.Render("✓") + " Project '" + options.ProjectName + "' created successfully.")
 
-	return nil
+	return template, nil
 
 }
 
@@ -736,4 +833,140 @@ func goModTidy(projectDir string) error {
 		return fmt.Errorf("failed to run go mod tidy: %w\n%s", err, string(output))
 	}
 	return nil
+}
+
+// checkNativeOptions refuses what a native project cannot be made from, before
+// anything is written. Native templates depend on a private checkout, its toolkit
+// and prepared renderer, so they cannot resolve against the public Wails module.
+func checkNativeOptions(template *Template, options *flags.Init, localModulePath string) error {
+	if !template.Native {
+		if options.Look != "" {
+			return errors.New("--look is for native templates")
+		}
+		return nil
+	}
+	if !features.FluidUIEnabled() {
+		return fmt.Errorf("the %s template is part of FluidUI, an experiment that is off: set %s=1 to turn it on", options.TemplateName, features.FluidUIEnv)
+	}
+	if err := CheckToolkit(debug.LocalModulePath); err != nil {
+		return err
+	}
+	if localModulePath == "" {
+		return fmt.Errorf("the %s native template requires a wails3 CLI built from a wails-gpu checkout", options.TemplateName)
+	}
+	if options.Look != "" && !slices.Contains(Looks, options.Look) {
+		return fmt.Errorf("unknown look %q: use one of %s", options.Look, strings.Join(Looks, ", "))
+	}
+	return nil
+}
+
+// extractSharedViews writes the files every native project has. A template is
+// extracted over them, so it can replace any of them.
+func extractSharedViews(directory string, data any) error {
+	shared, err := fs.Sub(templates, "_views")
+	if err != nil {
+		return err
+	}
+	return gosod.New(shared).Extract(directory, data)
+}
+
+// blankViewsTemplate is the template whose window is the application, so that it
+// takes the project's name. Its view stays a plain file, as the Start screen shows it.
+const blankViewsTemplate = "views-blank"
+
+// titleBlankWindow names a new project's window after the project.
+func titleBlankWindow(projectDir, name string) error {
+	path := filepath.Join(projectDir, "views", "home.view.json")
+	source, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	title, err := json.Marshal(name)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, bytes.Replace(source, []byte(`"title": "Home"`), append([]byte(`"title": `), title...), 1), 0o644)
+}
+
+var themeFamily = regexp.MustCompile(`"family"\s*:\s*"[^"]*"`)
+
+// applyLook points a new project's views at a built-in look. It edits the text,
+// because a view keeps the order and layout its author gave it.
+func applyLook(projectDir, look string) error {
+	views, err := filepath.Glob(filepath.Join(projectDir, "views", "*.view.json"))
+	if err != nil {
+		return err
+	}
+	for _, view := range views {
+		source, err := os.ReadFile(view)
+		if err != nil {
+			return err
+		}
+		updated := themeFamily.ReplaceAll(source, fmt.Appendf(nil, `"family": %q`, look))
+		if err := os.WriteFile(view, updated, 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// extractInternalTemplate overlays the shared files for its kind of template.
+func extractInternalTemplate(template *Template, name string, data TemplateOptions) error {
+	if template.Native {
+		if err := extractSharedViews(data.ProjectDir, data); err != nil {
+			return err
+		}
+	} else {
+		common, err := fs.Sub(templates, "_common")
+		if err != nil {
+			return err
+		}
+		if err = gosod.New(common).Extract(data.ProjectDir, data); err != nil {
+			return err
+		}
+	}
+	files, err := fs.Sub(template.FS, name)
+	if err != nil {
+		return err
+	}
+	return gosod.New(projectFiles{files}).Extract(data.ProjectDir, data)
+}
+
+// projectFiles is a built-in template's files as a project gets them. A plain _test.go
+// file is the repository's test of the template, which builds and tests the template's
+// Go like any other package, so a project does not get it. A test the project should
+// have is a _test.go.tmpl.
+type projectFiles struct{ fs.FS }
+
+func repositoryTest(name string) bool { return strings.HasSuffix(name, "_test.go") }
+
+func (p projectFiles) Open(name string) (fs.File, error) {
+	if repositoryTest(name) {
+		return nil, &fs.PathError{Op: "open", Path: name, Err: fs.ErrNotExist}
+	}
+	return p.FS.Open(name)
+}
+
+func (p projectFiles) ReadDir(name string) ([]fs.DirEntry, error) {
+	entries, err := fs.ReadDir(p.FS, name)
+	return slices.DeleteFunc(entries, func(e fs.DirEntry) bool { return repositoryTest(e.Name()) }), err
+}
+
+func isDirectory(path string) bool {
+	info, err := os.Stat(path)
+	return err == nil && info.IsDir()
+}
+
+// resolvedPath follows symlinks where it can. go reads a relative replace from the
+// real folder, so a path measured through a symlink (/tmp on macOS) would be wrong.
+func resolvedPath(path string) string {
+	if resolved, err := filepath.EvalSymlinks(path); err == nil {
+		return resolved
+	}
+	return path
+}
+
+// resolvedProjectDir is resolvedPath for a folder that does not exist yet.
+func resolvedProjectDir(path string) string {
+	return filepath.Join(resolvedPath(filepath.Dir(path)), filepath.Base(path))
 }

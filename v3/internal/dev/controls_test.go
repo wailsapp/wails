@@ -164,3 +164,25 @@ func TestFrontendControlRestoresLastSessionAfterFailedReadiness(t *testing.T) {
 		})
 	}
 }
+
+func TestFreshRestartKeepsNothingThenRebuilds(t *testing.T) {
+	var order []string
+	control := sessionControls{
+		Output:  NewOutput(io.Discard, report.Normal),
+		Rebuild: func(force, bindings bool) { order = append(order, "rebuild") },
+		Fresh:   func() { order = append(order, "fresh") },
+	}
+	if quit, err := control.handle("n"); quit || err != nil {
+		t.Fatalf("n quit=%v err=%v", quit, err)
+	}
+	if len(order) != 2 || order[0] != "fresh" || order[1] != "rebuild" {
+		t.Fatalf("n did %v", order)
+	}
+	control.Fresh = nil
+	if _, err := control.handle("n"); err != nil {
+		t.Fatal(err)
+	}
+	if order[len(order)-1] != "rebuild" {
+		t.Fatal("n without a broker did not rebuild")
+	}
+}

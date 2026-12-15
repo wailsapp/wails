@@ -22,7 +22,6 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/browser"
 	"github.com/wailsapp/wails/v3/internal/doctor"
-	"github.com/wailsapp/wails/v3/internal/features"
 	"github.com/wailsapp/wails/v3/internal/operatingsystem"
 	"github.com/wailsapp/wails/v3/internal/version"
 )
@@ -456,22 +455,12 @@ func (w *Wizard) initSystemInfo() {
 }
 
 func (w *Wizard) handleState(rw http.ResponseWriter, r *http.Request) {
-	w.stateMu.RLock()
-	defer w.stateMu.RUnlock()
-
 	rw.Header().Set("Content-Type", "application/json")
-	state := w.state
-	state.WakeEnabled = features.WakeEnabled()
-	json.NewEncoder(rw).Encode(state)
+	json.NewEncoder(rw).Encode(w.State())
 }
 
 func (w *Wizard) handleCheckDependencies(rw http.ResponseWriter, r *http.Request) {
-	deps := w.checkAllDependencies()
-
-	w.stateMu.Lock()
-	w.state.Dependencies = deps
-	w.stateMu.Unlock()
-
+	deps := w.CheckDependencies()
 	rw.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(rw).Encode(deps)
 }
@@ -480,7 +469,7 @@ func (w *Wizard) handleCheckDependencies(rw http.ResponseWriter, r *http.Request
 // mobile platforms, e.g. /api/dependencies/mobile?ios=true&android=true.
 func (w *Wizard) handleCheckMobileDependencies(rw http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
-	deps := w.checkMobileDependencies(q.Get("ios") == "true", q.Get("android") == "true")
+	deps := w.CheckMobileDependencies(q.Get("ios") == "true", q.Get("android") == "true")
 	rw.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(rw).Encode(deps)
 }
@@ -494,41 +483,18 @@ func (w *Wizard) handleComplete(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "Origin not allowed", http.StatusForbidden)
 		return
 	}
-	w.dockerMu.Lock()
-	w.stopping = true
-	dockerBuilding := w.dockerStatus.PullStatus == "pulling"
-	w.dockerMu.Unlock()
-
-	w.stateMu.RLock()
-	state := w.state
-	w.stateMu.RUnlock()
-
-	duration := time.Since(state.StartTime)
-
-	response := map[string]interface{}{
+	dockerBuilding, duration := w.Complete()
+	rw.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(rw).Encode(map[string]interface{}{
 		"status":         "complete",
 		"duration":       duration.String(),
 		"dockerBuilding": dockerBuilding,
-	}
-
-	rw.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(rw).Encode(response)
-
-	go func() {
-		w.buildWg.Wait()
-		w.doneOnce.Do(func() { close(w.done) })
-	}()
+	})
 }
 
 func (w *Wizard) handleClose(rw http.ResponseWriter, r *http.Request) {
 	rw.Header().Set("Content-Type", "application/json")
-
-	// Check if Docker build is in progress
-	w.dockerMu.Lock()
-	w.stopping = true
-	dockerBuilding := w.dockerStatus.PullStatus == "pulling"
-	w.dockerMu.Unlock()
-
+	dockerBuilding := w.Close()
 	response := map[string]interface{}{
 		"status":         "closing",
 		"dockerBuilding": dockerBuilding,
@@ -537,50 +503,16 @@ func (w *Wizard) handleClose(rw http.ResponseWriter, r *http.Request) {
 		response["message"] = "Docker image build will continue in the background"
 	}
 	json.NewEncoder(rw).Encode(response)
-
-	// Wait for any running Docker builds to complete before shutting down
-	go func() {
-		w.buildWg.Wait()
-		w.shutdownOnce.Do(func() { close(w.shutdown) })
-	}()
 }
 
 func (w *Wizard) handleReportBug(rw http.ResponseWriter, r *http.Request) {
 	rw.Header().Set("Content-Type", "application/json")
-
-	// Get current step from query parameter
-	currentStep := r.URL.Query().Get("step")
-	if currentStep == "" {
-		currentStep = "unknown"
-	}
-
-	// Gather system info
-	w.stateMu.RLock()
-	system := w.state.System
-	w.stateMu.RUnlock()
-
-	// Build a concise comment body - description first, then details table
-	var sb strings.Builder
-	sb.WriteString("**What went wrong?**\n\n\n\n")
-	sb.WriteString("**What were you doing when the issue occurred?**\n\n\n\n")
-	sb.WriteString("---\n\n")
-	sb.WriteString("| | |\n")
-	sb.WriteString("|--|--|\n")
-	sb.WriteString(fmt.Sprintf("| Platform | %s |\n", system.OS))
-	sb.WriteString(fmt.Sprintf("| Arch | %s |\n", system.Arch))
-	sb.WriteString(fmt.Sprintf("| Wails | %s |\n", system.WailsVersion))
-	sb.WriteString(fmt.Sprintf("| Go | %s |\n", system.GoVersion))
-	sb.WriteString(fmt.Sprintf("| Step | %s |\n", currentStep))
-
-	issueURL := "https://github.com/wailsapp/wails/issues/4904#issue-comment-box"
-	commentBody := sb.String()
-
-	// Return the body for the frontend to copy to clipboard
-	// Frontend will handle opening the browser after showing the overlay
+	// The frontend copies the body to the clipboard and opens the issue.
+	url, body := w.BugReport(r.URL.Query().Get("step"))
 	json.NewEncoder(rw).Encode(map[string]interface{}{
 		"status": "ready",
-		"url":    issueURL,
-		"body":   commentBody,
+		"url":    url,
+		"body":   body,
 	})
 }
 
@@ -598,24 +530,7 @@ func commandExists(name string) bool {
 }
 
 func (w *Wizard) handleDockerStatus(rw http.ResponseWriter, r *http.Request) {
-	// Get fresh Docker info (installed, running, image status)
-	freshStatus := w.checkDocker()
-
-	w.dockerMu.Lock()
-	if w.dockerStatus.PullStatus == "pulling" || w.dockerStatus.PullStatus == "complete" || w.dockerStatus.PullStatus == "error" {
-		freshStatus.PullStatus = w.dockerStatus.PullStatus
-		freshStatus.PullProgress = w.dockerStatus.PullProgress
-		freshStatus.PullMessage = w.dockerStatus.PullMessage
-		freshStatus.PullError = w.dockerStatus.PullError
-		freshStatus.BytesTotal = w.dockerStatus.BytesTotal
-		freshStatus.BytesDone = w.dockerStatus.BytesDone
-		freshStatus.LayerCount = w.dockerStatus.LayerCount
-		freshStatus.LayersDone = w.dockerStatus.LayersDone
-	}
-	w.dockerStatus = freshStatus
-	status := w.dockerStatus
-	w.dockerMu.Unlock()
-
+	status := w.Docker()
 	rw.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(rw).Encode(status)
 }
@@ -1041,12 +956,8 @@ func (w *Wizard) handleDockerBuild(rw http.ResponseWriter, r *http.Request) {
 }
 
 func (w *Wizard) handleDockerLogs(rw http.ResponseWriter, r *http.Request) {
-	w.dockerMu.RLock()
-	logs := w.dockerBuildLogs
-	w.dockerMu.RUnlock()
-
 	rw.Header().Set("Content-Type", "text/plain")
-	rw.Write([]byte(logs))
+	rw.Write([]byte(w.DockerLogs()))
 }
 
 func (w *Wizard) handleDockerStartBackground(rw http.ResponseWriter, r *http.Request) {
@@ -1280,38 +1191,7 @@ func (w *Wizard) handleInstallDependency(rw http.ResponseWriter, r *http.Request
 	}
 
 	rw.Header().Set("Content-Type", "application/json")
-
-	parts := strings.Fields(req.Command)
-	safeCmd, elevatedCmd, args, ok := getSafeCommand(parts)
-	if !ok {
-		json.NewEncoder(rw).Encode(InstallResponse{
-			Success: false,
-			Error:   "command is not an approved dependency installer command",
-		})
-		return
-	}
-
-	cmdArgs := args
-	if elevatedCmd != "" {
-		cmdArgs = append([]string{elevatedCmd}, args...)
-	}
-
-	cmd := exec.Command(safeCmd, cmdArgs...)
-	output, err := cmd.CombinedOutput()
-
-	if err != nil {
-		json.NewEncoder(rw).Encode(InstallResponse{
-			Success: false,
-			Output:  string(output),
-			Error:   err.Error(),
-		})
-		return
-	}
-
-	json.NewEncoder(rw).Encode(InstallResponse{
-		Success: true,
-		Output:  string(output),
-	})
+	json.NewEncoder(rw).Encode(w.InstallDependency(req.Command))
 }
 
 func (w *Wizard) handleDefaults(rw http.ResponseWriter, r *http.Request) {
@@ -1319,35 +1199,36 @@ func (w *Wizard) handleDefaults(rw http.ResponseWriter, r *http.Request) {
 
 	switch r.Method {
 	case http.MethodGet:
-		defaults, err := LoadGlobalDefaults()
+		defaults, err := w.Defaults()
 		if err != nil {
 			http.Error(rw, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
-		// Try to pre-populate author info from git config if empty
-		if defaults.Author.Name == "" {
-			if name, err := execCommand("git", "config", "--global", "user.name"); err == nil && name != "" {
-				defaults.Author.Name = name
-			}
-		}
-
 		json.NewEncoder(rw).Encode(defaults)
 
 	case http.MethodPost:
 		// Load existing defaults first so that fields absent from the POST body
 		// retain their current values (merge semantics, not replace semantics).
-		existing, err := LoadGlobalDefaults()
+		// A defaults document is a few kilobytes; refuse anything far larger
+		// rather than hold it in memory.
+		body, err := io.ReadAll(http.MaxBytesReader(rw, r.Body, 1<<20))
 		if err != nil {
-			http.Error(rw, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		if err := json.NewDecoder(r.Body).Decode(&existing); err != nil {
 			http.Error(rw, err.Error(), http.StatusBadRequest)
 			return
 		}
-
-		if err := SaveGlobalDefaults(existing); err != nil {
+		var badRequest error
+		err = updateDefaults(func(existing *GlobalDefaults) error {
+			if err := json.Unmarshal(body, existing); err != nil {
+				badRequest = err
+				return err
+			}
+			return nil
+		})
+		if badRequest != nil {
+			http.Error(rw, badRequest.Error(), http.StatusBadRequest)
+			return
+		}
+		if err != nil {
 			http.Error(rw, err.Error(), http.StatusInternalServerError)
 			return
 		}
@@ -1362,9 +1243,7 @@ func (w *Wizard) handleDefaults(rw http.ResponseWriter, r *http.Request) {
 
 func (w *Wizard) handleSigningStatus(rw http.ResponseWriter, r *http.Request) {
 	rw.Header().Set("Content-Type", "application/json")
-
-	status := checkSigningStatus()
-	json.NewEncoder(rw).Encode(status)
+	json.NewEncoder(rw).Encode(w.SigningStatus())
 }
 
 func (w *Wizard) handleSigning(rw http.ResponseWriter, r *http.Request) {
@@ -1372,12 +1251,12 @@ func (w *Wizard) handleSigning(rw http.ResponseWriter, r *http.Request) {
 
 	switch r.Method {
 	case http.MethodGet:
-		defaults, err := LoadGlobalDefaults()
+		signing, err := w.Signing()
 		if err != nil {
 			http.Error(rw, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		json.NewEncoder(rw).Encode(defaults.Signing)
+		json.NewEncoder(rw).Encode(signing)
 
 	case http.MethodPost:
 		var signing SigningDefaults
@@ -1385,20 +1264,10 @@ func (w *Wizard) handleSigning(rw http.ResponseWriter, r *http.Request) {
 			http.Error(rw, err.Error(), http.StatusBadRequest)
 			return
 		}
-
-		defaults, err := LoadGlobalDefaults()
-		if err != nil {
+		if err := w.SaveSigning(signing); err != nil {
 			http.Error(rw, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
-		defaults.Signing = signing
-
-		if err := SaveGlobalDefaults(defaults); err != nil {
-			http.Error(rw, err.Error(), http.StatusInternalServerError)
-			return
-		}
-
 		json.NewEncoder(rw).Encode(map[string]string{"status": "saved"})
 
 	default:
@@ -1468,106 +1337,17 @@ func (w *Wizard) handleNotarizeCreate(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
 	if runtime.GOOS != "darwin" {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "Notarization profiles can only be created on macOS",
-		})
+		json.NewEncoder(rw).Encode(NotarizeResult{Error: "Notarization profiles can only be created on macOS"}.wire())
 		return
 	}
 
 	var req notarizeCreateRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "Invalid request: " + err.Error(),
-		})
+		json.NewEncoder(rw).Encode(NotarizeResult{Error: "Invalid request: " + err.Error()}.wire())
 		return
 	}
-
-	profileName, okProfile := notarizeFieldClean(req.ProfileName)
-	appleID, okAppleID := notarizeFieldClean(req.AppleID)
-	teamID, okTeamID := notarizeFieldClean(req.TeamID)
-	if !okProfile || !okAppleID || !okTeamID {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "Profile name, Apple ID and Team ID are all required",
-		})
-		return
-	}
-
-	w.notarizeMu.Lock()
-	if w.notarizeStarting {
-		w.notarizeMu.Unlock()
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "A terminal window is already opening. Check your screen for it.",
-		})
-		return
-	}
-	if w.notarizeJob != nil {
-		if state, _ := w.notarizeJob.snapshot(); state == notarizeStateRunning {
-			running := w.notarizeJob
-			w.notarizeMu.Unlock()
-			// Answering a create for different credentials with the open window
-			// would store the window's profile, not the one just typed.
-			if !running.matches(profileName, appleID, teamID) {
-				json.NewEncoder(rw).Encode(map[string]interface{}{
-					"success": false,
-					"error":   "A terminal window is already open for different credentials. Finish or cancel it first.",
-				})
-				return
-			}
-			json.NewEncoder(rw).Encode(map[string]interface{}{
-				"success": true,
-				"pending": true,
-				"command": running.command,
-			})
-			return
-		}
-	}
-	// Spawning the window shells out to `open`, so do it with the lock released:
-	// status and cancel have to stay answerable while it happens. The sentinel
-	// keeps a second create from racing in behind it, and the generation catches
-	// a cancel that lands while the window is still opening.
-	w.notarizeStarting = true
-	startGen := w.notarizeCancelGen
-	w.notarizeMu.Unlock()
-
-	job, err := startNotarizeJob(profileName, appleID, teamID)
-
-	w.notarizeMu.Lock()
-	w.notarizeStarting = false
-	wanted := err == nil && w.notarizeCancelGen == startGen
-	if wanted {
-		w.notarizeJob = job
-	}
-	w.notarizeMu.Unlock()
-
-	if err != nil {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   err.Error(),
-		})
-		return
-	}
-	if !wanted {
-		job.abandon()
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "Cancelled while the terminal window was opening.",
-		})
-		return
-	}
-
-	go w.watchNotarizeJob(job)
-
-	json.NewEncoder(rw).Encode(map[string]interface{}{
-		"success": true,
-		"pending": true,
-		"command": job.command,
-	})
+	json.NewEncoder(rw).Encode(w.CreateNotarizationProfile(req.ProfileName, req.AppleID, req.TeamID).wire())
 }
 
 // handleNotarizeStatus reports on the terminal window opened by
@@ -1575,22 +1355,17 @@ func (w *Wizard) handleNotarizeCreate(rw http.ResponseWriter, r *http.Request) {
 func (w *Wizard) handleNotarizeStatus(rw http.ResponseWriter, r *http.Request) {
 	rw.Header().Set("Content-Type", "application/json")
 
-	w.notarizeMu.Lock()
-	job := w.notarizeJob
-	w.notarizeMu.Unlock()
-
-	if job == nil {
+	status := w.NotarizationStatus()
+	if status.State == notarizeStateIdle && status.Command == "" {
 		json.NewEncoder(rw).Encode(map[string]interface{}{
 			"state": notarizeStateIdle,
 		})
 		return
 	}
-
-	state, errMsg := job.snapshot()
 	json.NewEncoder(rw).Encode(map[string]interface{}{
-		"state":   state,
-		"error":   errMsg,
-		"command": job.command,
+		"state":   status.State,
+		"error":   status.Error,
+		"command": status.Command,
 	})
 }
 
@@ -1605,17 +1380,7 @@ func (w *Wizard) handleNotarizeCancel(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
-	w.notarizeMu.Lock()
-	job := w.notarizeJob
-	w.notarizeJob = nil
-	w.notarizeCancelGen++
-	w.notarizeMu.Unlock()
-
-	if job != nil {
-		job.finish(notarizeStateFailed, "Cancelled")
-	}
-
+	w.CancelNotarization()
 	json.NewEncoder(rw).Encode(map[string]interface{}{
 		"success": true,
 	})
@@ -1649,90 +1414,17 @@ func (w *Wizard) handleGPGCreate(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
-	gpg := gpgBinary()
-	if gpg == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "gpg is not installed"})
+	if gpgBinary() == "" {
+		json.NewEncoder(rw).Encode(KeyResult{Error: "gpg is not installed"}.wire())
 		return
 	}
 
 	var req gpgCreateRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Invalid request: " + err.Error()})
+		json.NewEncoder(rw).Encode(KeyResult{Error: "Invalid request: " + err.Error()}.wire())
 		return
 	}
-
-	name, okName := gpgFieldClean(req.Name)
-	email, okEmail := gpgFieldClean(req.Email)
-	if !okName || !okEmail || !strings.Contains(email, "@") {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "A valid name and email are required"})
-		return
-	}
-
-	// Build a batch key-parameter file in a private temp dir. The passphrase, if
-	// any, lives only inside this 0600 file and is removed immediately after.
-	tmpDir, err := os.MkdirTemp("", "wails-gpg-*")
-	if err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Failed to create temp dir: " + err.Error()})
-		return
-	}
-	defer os.RemoveAll(tmpDir)
-
-	var params strings.Builder
-	params.WriteString("Key-Type: RSA\nKey-Length: 4096\n")
-	params.WriteString("Subkey-Type: RSA\nSubkey-Length: 4096\n")
-	params.WriteString("Name-Real: " + name + "\n")
-	params.WriteString("Name-Email: " + email + "\n")
-	params.WriteString("Expire-Date: 0\n")
-	if req.Passphrase == "" {
-		params.WriteString("%no-protection\n")
-	} else {
-		params.WriteString("Passphrase: " + strings.ReplaceAll(strings.Trim(req.Passphrase, "\r\n"), "\n", "") + "\n")
-	}
-	params.WriteString("%commit\n")
-
-	paramFile := filepath.Join(tmpDir, "keyparams")
-	if err := os.WriteFile(paramFile, []byte(params.String()), 0o600); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Failed to write key params: " + err.Error()})
-		return
-	}
-
-	cmd := exec.Command(gpg, "--batch", "--pinentry-mode", "loopback", "--gen-key", paramFile)
-	if out, err := cmd.CombinedOutput(); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": cleanToolError(string(out), err)})
-		return
-	}
-
-	// Find the freshly created key by matching the email in the UID list.
-	keyID := ""
-	for _, k := range listGPGSecretKeys() {
-		if strings.Contains(k.UID, email) {
-			keyID = k.KeyID // last match wins → newest
-		}
-	}
-
-	// Export the key to an armoured file. The build pipeline signs DEB/RPM
-	// packages with a key *file path* (the Taskfile's PGP_KEY var → `wails3 tool
-	// sign --pgp-key`), not a keyring ID — so generating the key alone wouldn't
-	// be usable by a build. Export it and record the path alongside the ID.
-	keyPath := ""
-	if keyID != "" {
-		if p, err := exportGPGSecretKey(gpg, keyID, req.Passphrase); err == nil {
-			keyPath = p
-		}
-		if defs, err := LoadGlobalDefaults(); err == nil {
-			defs.Signing.Linux.GPGKeyID = keyID
-			if keyPath != "" {
-				defs.Signing.Linux.GPGKeyPath = keyPath
-			}
-			if err := SaveGlobalDefaults(defs); err != nil {
-				json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Key created but failed to save config: " + err.Error()})
-				return
-			}
-		}
-	}
-
-	json.NewEncoder(rw).Encode(map[string]any{"success": true, "keyID": keyID, "keyPath": keyPath})
+	json.NewEncoder(rw).Encode(w.CreateGPGKey(req.Name, req.Email, req.Passphrase).wire())
 }
 
 // gpgKeyIDPattern matches a hex GPG key id or fingerprint (16–40 hex chars,
@@ -1799,52 +1491,17 @@ func (w *Wizard) handleGPGExport(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
-	gpg := gpgBinary()
-	if gpg == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "gpg is not installed"})
+	if gpgBinary() == "" {
+		json.NewEncoder(rw).Encode(KeyResult{Error: "gpg is not installed"}.wire())
 		return
 	}
 
 	var req gpgExportRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Invalid request: " + err.Error()})
+		json.NewEncoder(rw).Encode(KeyResult{Error: "Invalid request: " + err.Error()}.wire())
 		return
 	}
-
-	keyID := strings.TrimSpace(req.KeyID)
-	if keyID == "" {
-		if defs, err := LoadGlobalDefaults(); err == nil {
-			keyID = defs.Signing.Linux.GPGKeyID
-		}
-	}
-	if keyID == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "No GPG key id configured to export"})
-		return
-	}
-
-	keyPath, err := exportGPGSecretKey(gpg, keyID, req.Passphrase)
-	if err != nil {
-		// The most common cause of a non-interactive export failure is a
-		// passphrase-protected key with no passphrase supplied.
-		resp := map[string]any{"success": false, "error": cleanToolError("", err)}
-		if req.Passphrase == "" {
-			resp["needsPassphrase"] = true
-		}
-		json.NewEncoder(rw).Encode(resp)
-		return
-	}
-
-	if defs, err := LoadGlobalDefaults(); err == nil {
-		defs.Signing.Linux.GPGKeyID = keyID
-		defs.Signing.Linux.GPGKeyPath = keyPath
-		if err := SaveGlobalDefaults(defs); err != nil {
-			json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Key exported but failed to save config: " + err.Error()})
-			return
-		}
-	}
-
-	json.NewEncoder(rw).Encode(map[string]any{"success": true, "keyID": keyID, "keyPath": keyPath})
+	json.NewEncoder(rw).Encode(w.ExportGPGKey(req.KeyID, req.Passphrase).wire())
 }
 
 type windowsCertCreateRequest struct {
@@ -1859,85 +1516,17 @@ func (w *Wizard) handleWindowsCertCreate(rw http.ResponseWriter, r *http.Request
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
 	if !toolAvailable("openssl") {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "openssl is not installed"})
+		json.NewEncoder(rw).Encode(CertResult{Error: "openssl is not installed"}.wire())
 		return
 	}
 
 	var req windowsCertCreateRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Invalid request: " + err.Error()})
+		json.NewEncoder(rw).Encode(CertResult{Error: "Invalid request: " + err.Error()}.wire())
 		return
 	}
-
-	// CN is passed to openssl -subj. Strip the characters that would let it add
-	// extra subject fields or break the arg. Args go via exec (no shell).
-	cn := strings.TrimSpace(req.CommonName)
-	cn = strings.Map(func(r rune) rune {
-		if r == '/' || r == '\n' || r == '\r' || r == '=' {
-			return -1
-		}
-		return r
-	}, cn)
-	if cn == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "A certificate name is required"})
-		return
-	}
-	if req.Password == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "A password is required to protect the .pfx"})
-		return
-	}
-
-	outDir, err := signingOutputDir()
-	if err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": err.Error()})
-		return
-	}
-
-	tmpDir, err := os.MkdirTemp("", "wails-wincert-*")
-	if err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Failed to create temp dir: " + err.Error()})
-		return
-	}
-	defer os.RemoveAll(tmpDir)
-
-	keyPEM := filepath.Join(tmpDir, "key.pem")
-	certPEM := filepath.Join(tmpDir, "cert.pem")
-	pfxPath := filepath.Join(outDir, "wails-codesign-selfsigned.pfx")
-
-	// 1) Self-signed cert + key with the codeSigning EKU.
-	reqCmd := exec.Command("openssl", "req", "-x509", "-newkey", "rsa:4096",
-		"-keyout", keyPEM, "-out", certPEM, "-days", "3650", "-nodes",
-		"-subj", "/CN="+cn, "-addext", "extendedKeyUsage=codeSigning")
-	if out, err := reqCmd.CombinedOutput(); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": cleanToolError(string(out), err)})
-		return
-	}
-
-	// 2) Bundle into a password-protected .pfx. Password is passed via env, not
-	// argv, so it does not appear in the process list.
-	pfxCmd := exec.Command("openssl", "pkcs12", "-export", "-out", pfxPath,
-		"-inkey", keyPEM, "-in", certPEM, "-name", cn, "-passout", "env:WAILS_PFX_PASS")
-	pfxCmd.Env = append(os.Environ(), "WAILS_PFX_PASS="+req.Password)
-	if out, err := pfxCmd.CombinedOutput(); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": cleanToolError(string(out), err)})
-		return
-	}
-
-	if defs, err := LoadGlobalDefaults(); err == nil {
-		defs.Signing.Windows.CertificatePath = pfxPath
-		if err := SaveGlobalDefaults(defs); err != nil {
-			json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Certificate created but failed to save config: " + err.Error()})
-			return
-		}
-	}
-
-	json.NewEncoder(rw).Encode(map[string]any{
-		"success":  true,
-		"path":     pfxPath,
-		"selfSign": true,
-	})
+	json.NewEncoder(rw).Encode(w.CreateWindowsCert(req.CommonName, req.Password).wire())
 }
 
 // signingOutputDir returns a stable directory for generated signing artifacts.
@@ -1970,15 +1559,15 @@ func cleanToolError(output string, err error) string {
 	return strings.TrimSpace(lines[len(lines)-1])
 }
 
-type signingStatusResponse struct {
+type SigningStatus struct {
 	Host        string               `json:"host"`
-	Darwin      darwinSigningStatus  `json:"darwin"`
-	Windows     windowsSigningStatus `json:"windows"`
-	Linux       linuxSigningStatus   `json:"linux"`
+	Darwin      DarwinSigningStatus  `json:"darwin"`
+	Windows     WindowsSigningStatus `json:"windows"`
+	Linux       LinuxSigningStatus   `json:"linux"`
 	ConfigError string               `json:"configError,omitempty"`
 }
 
-type darwinSigningStatus struct {
+type DarwinSigningStatus struct {
 	HasIdentity     bool     `json:"hasIdentity"`
 	Identity        string   `json:"identity,omitempty"`
 	Identities      []string `json:"identities,omitempty"`
@@ -1987,7 +1576,7 @@ type darwinSigningStatus struct {
 	ConfigSource    string   `json:"configSource,omitempty"`
 }
 
-type windowsSigningStatus struct {
+type WindowsSigningStatus struct {
 	HasCertificate  bool   `json:"hasCertificate"`
 	CertificateType string `json:"certificateType,omitempty"`
 	HasSignTool     bool   `json:"hasSignTool"`
@@ -1997,23 +1586,23 @@ type windowsSigningStatus struct {
 	OpensslAvailable bool `json:"opensslAvailable"`
 }
 
-type linuxSigningStatus struct {
+type LinuxSigningStatus struct {
 	HasGPGKey    bool         `json:"hasGpgKey"`
 	GPGKeyID     string       `json:"gpgKeyID,omitempty"`
 	GPGAvailable bool         `json:"gpgAvailable"`
-	GPGKeys      []gpgKeyInfo `json:"gpgKeys,omitempty"`
+	GPGKeys      []GPGKeyInfo `json:"gpgKeys,omitempty"`
 	ConfigSource string       `json:"configSource,omitempty"`
 }
 
-type gpgKeyInfo struct {
+type GPGKeyInfo struct {
 	KeyID string `json:"keyID"`
 	UID   string `json:"uid"`
 }
 
-func checkSigningStatus() signingStatusResponse {
+func checkSigningStatus() SigningStatus {
 	globalDefaults, err := LoadGlobalDefaults()
 
-	resp := signingStatusResponse{
+	resp := SigningStatus{
 		Host:    runtime.GOOS,
 		Darwin:  checkDarwinSigningStatus(globalDefaults),
 		Windows: checkWindowsSigningStatus(globalDefaults),
@@ -2027,8 +1616,8 @@ func checkSigningStatus() signingStatusResponse {
 	return resp
 }
 
-func checkDarwinSigningStatus(cfg GlobalDefaults) darwinSigningStatus {
-	status := darwinSigningStatus{}
+func checkDarwinSigningStatus(cfg GlobalDefaults) DarwinSigningStatus {
+	status := DarwinSigningStatus{}
 
 	if cfg.Signing.Darwin.P12Path != "" {
 		status.HasIdentity = true
@@ -2059,8 +1648,8 @@ func checkDarwinSigningStatus(cfg GlobalDefaults) darwinSigningStatus {
 	return status
 }
 
-func checkWindowsSigningStatus(cfg GlobalDefaults) windowsSigningStatus {
-	status := windowsSigningStatus{}
+func checkWindowsSigningStatus(cfg GlobalDefaults) WindowsSigningStatus {
+	status := WindowsSigningStatus{}
 
 	if cfg.Signing.Windows.CertificatePath != "" {
 		status.HasCertificate = true
@@ -2091,8 +1680,8 @@ func checkWindowsSigningStatus(cfg GlobalDefaults) windowsSigningStatus {
 	return status
 }
 
-func checkLinuxSigningStatus(cfg GlobalDefaults) linuxSigningStatus {
-	status := linuxSigningStatus{}
+func checkLinuxSigningStatus(cfg GlobalDefaults) LinuxSigningStatus {
+	status := LinuxSigningStatus{}
 
 	status.GPGAvailable = gpgBinary() != ""
 	status.GPGKeys = listGPGSecretKeys()
@@ -2132,7 +1721,7 @@ func gpgBinary() string {
 
 // listGPGSecretKeys returns the secret keys available to gpg, parsed from the
 // stable --with-colons machine format (works identically on macOS/Linux/Windows).
-func listGPGSecretKeys() []gpgKeyInfo {
+func listGPGSecretKeys() []GPGKeyInfo {
 	gpg := gpgBinary()
 	if gpg == "" {
 		return nil
@@ -2148,9 +1737,9 @@ func listGPGSecretKeys() []gpgKeyInfo {
 
 // parseGPGSecretKeys parses `gpg --list-secret-keys --with-colons` output. Split
 // out as a pure function so it can be tested without gpg installed.
-func parseGPGSecretKeys(output []byte) []gpgKeyInfo {
-	var keys []gpgKeyInfo
-	var current *gpgKeyInfo
+func parseGPGSecretKeys(output []byte) []GPGKeyInfo {
+	var keys []GPGKeyInfo
+	var current *GPGKeyInfo
 	for _, line := range strings.Split(string(output), "\n") {
 		fields := strings.Split(line, ":")
 		if len(fields) == 0 {
@@ -2161,7 +1750,7 @@ func parseGPGSecretKeys(output []byte) []gpgKeyInfo {
 			// Field 5 (index 4) is the long key ID. Start a new key; its UID
 			// arrives on the following uid record.
 			if len(fields) > 4 && fields[4] != "" {
-				keys = append(keys, gpgKeyInfo{KeyID: fields[4]})
+				keys = append(keys, GPGKeyInfo{KeyID: fields[4]})
 				current = &keys[len(keys)-1]
 			}
 		case "uid":

@@ -63,6 +63,9 @@ type windowsWebviewWindow struct {
 	// the scale during a mixed-DPI monitor cross is exactly the transient
 	// the re-enable exists to avoid. Main-thread only.
 	monitorScaleDetectionOn bool
+	// contentFailed is that NativeContent could not attach.
+	contentFailed bool
+
 	// lastNavigatedURL is the most recent URL passed to setURL. It is what
 	// setupChromium restores after a WebView2 process failure: the live
 	// webview cannot be queried at that point (its COM objects are dead),
@@ -444,7 +447,7 @@ func (w *windowsWebviewWindow) setMaxSize(width, height int) {
 }
 
 func (w *windowsWebviewWindow) execJS(js string) {
-	if w.chromium == nil {
+	if w.chromium == nil || w.parent.options.NativeContent != nil {
 		return
 	}
 	globalApplication.dispatchOnMainThread(func() {
@@ -453,6 +456,10 @@ func (w *windowsWebviewWindow) execJS(js string) {
 }
 
 func (w *windowsWebviewWindow) setBackgroundColour(color RGBA) {
+	if w.parent.options.NativeContent != nil {
+		w32.SetBackgroundColour(w.hwnd, color.Red, color.Green, color.Blue)
+		return
+	}
 	switch w.parent.options.BackgroundType {
 	case BackgroundTypeSolid:
 		w32.SetBackgroundColour(w.hwnd, color.Red, color.Green, color.Blue)
@@ -463,7 +470,12 @@ func (w *windowsWebviewWindow) setBackgroundColour(color RGBA) {
 }
 
 func (w *windowsWebviewWindow) framelessWithDecorations() bool {
-	return w.parent.options.Frameless && !w.parent.options.Windows.DisableFramelessWindowDecorations
+	options := w.parent.options
+	// Over nothing, the frame the decorations extend is a line around the window.
+	if options.NativeContent != nil && options.BackgroundType == BackgroundTypeTransparent {
+		return false
+	}
+	return options.Frameless && !options.Windows.DisableFramelessWindowDecorations
 }
 
 func (w *windowsWebviewWindow) extendFrameIntoClientArea(extend bool) error {
@@ -617,7 +629,7 @@ func (w *windowsWebviewWindow) run() {
 		w.setSize(options.Width, options.Height)
 	}
 
-	if !w.setupChromium(false) {
+	if options.NativeContent == nil && !w.setupChromium(false) {
 		globalApplication.fatal("unable to initialise WebView2 for window %q", options.Title)
 		return
 	}
@@ -716,7 +728,10 @@ func (w *windowsWebviewWindow) run() {
 			w.maximise()
 		}
 	case WindowStateMinimised:
-		w.minimise()
+		// Native content needs a size to attach to, so it minimises after that.
+		if options.NativeContent == nil {
+			w.minimise()
+		}
 	case WindowStateFullscreen:
 		w.fullscreen()
 	case WindowStateNormal:
@@ -727,17 +742,24 @@ func (w *windowsWebviewWindow) run() {
 		w.setWindowMask(options.Windows.WindowMask)
 	}
 
-	if options.Screen != nil {
+	// A window that fills its screen has nowhere to be placed.
+	switch {
+	case w.isMaximised() || w.isFullscreen():
+	case options.Screen != nil:
 		if options.InitialPosition == WindowCentered {
 			w.centerOnScreen(options.Screen)
 		} else {
 			workArea := options.Screen.WorkArea
 			w.setPosition(workArea.X+options.X, workArea.Y+options.Y)
 		}
-	} else if options.InitialPosition == WindowCentered {
+	case options.InitialPosition == WindowCentered:
 		w.center()
-	} else {
+	default:
 		w.setPosition(options.X, options.Y)
+	}
+
+	if options.NativeContent != nil {
+		w.attachNativeContent()
 	}
 
 	if options.Frameless {
@@ -1432,10 +1454,24 @@ func (w *windowsWebviewWindow) printStyle() {
 func (w *windowsWebviewWindow) show() {
 	// Always show the window container immediately (decouple from WebView state)
 	// This fixes issue #2861 where efficiency mode prevents window visibility
-	w32.ShowWindow(w.hwnd, w32.SW_SHOW)
+	command := w32.SW_SHOW
+	if w.parent.options.ShowInactive {
+		command = w32.SW_SHOWNOACTIVATE
+	}
+	w32.ShowWindow(w.hwnd, command)
+	if w.parent.options.ShowInactive {
+		w32.SetWindowPos(w.hwnd, w32.HWND_BOTTOM, 0, 0, 0, 0, w32.SWP_NOMOVE|w32.SWP_NOSIZE|w32.SWP_NOACTIVATE)
+	} else if w.parent.options.NativeContent != nil && !w.windowShown {
+		// Showing does not take the foreground from what started a slow first frame. This
+		// succeeds where the process has the right to it, and does nothing where it has not.
+		w32.SetForegroundWindow(w.hwnd)
+	}
 	w.windowShown = true
 	w.showRequested = true
 	w.updateContentProtection()
+	if w.parent.options.NativeContent != nil {
+		return
+	}
 
 	// Show WebView if navigation has completed
 	if w.webviewNavigationCompleted {
@@ -2416,6 +2452,10 @@ func ScaleWithDPI(pixels int, dpi uint) int {
 }
 
 func (w *windowsWebviewWindow) setWindowMask(imageData []byte) {
+	if w.parent.options.NativeContent != nil {
+		w.setContentMask(imageData)
+		return
+	}
 
 	// Set the window to a WS_EX_LAYERED window
 	newStyle := w32.GetWindowLong(w.hwnd, w32.GWL_EXSTYLE) | w32.WS_EX_LAYERED

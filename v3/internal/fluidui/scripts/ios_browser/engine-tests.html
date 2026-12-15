@@ -1,0 +1,33 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora engine protocol tests</title>
+<p id="status">Testing browser input protocol</p>
+<script src="wasm_exec.js"></script>
+<script>
+(async () => {
+  const logs = [], originalLog = console.log;
+  console.log = (...args) => {
+    logs.push(args.join(' '));
+    originalLog(...args);
+  };
+  let code = -1;
+  try {
+    const go = new Go();
+    go.argv = ['input-engine', '-test.run',
+      '^TestBrowserReseed|^TestBrowserTargetChange|^TestTargetIdentity', '-test.v'];
+    go.exit = result => code = result;
+    const response = await fetch('input-engine.test.wasm');
+    const {instance} = await WebAssembly.instantiate(await response.arrayBuffer(), go.importObject);
+    await go.run(instance);
+  } catch (error) {
+    logs.push(String(error));
+    code = 1;
+  }
+  document.querySelector('#status').textContent = 'Exit ' + code;
+  await fetch('/__audit/state', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({engineProtocol: true, exit: code,
+      coarse: matchMedia('(pointer:coarse)').matches, logs}),
+  });
+})();
+</script>

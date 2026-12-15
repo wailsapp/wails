@@ -11,12 +11,20 @@ import (
 	"strings"
 )
 
-func checkCommonDependencies(result map[string]string, ok *bool) {
+// notNeededNative is how a native project (drawn by the GPU, with no web frontend)
+// hears about a tool only web projects and cgo builds use.
+const notNeededNative = "[Not needed for this native project] "
+
+func checkCommonDependencies(result map[string]string, ok *bool, native bool) {
 	// Check for npm
 	npmVersion := []byte("Not Installed. Requires npm >= 7.0.0")
 	npmVersion, err := exec.Command("npm", "-v").Output()
 	if err != nil {
-		*ok = false
+		if native {
+			npmVersion = []byte(notNeededNative + "not installed. Only web frontends use npm")
+		} else {
+			*ok = false
+		}
 	} else {
 		npmVersion = bytes.TrimSpace(npmVersion)
 		// Check that it's at least version 7 by converting first byte to int and checking if it's >= 7
@@ -27,8 +35,6 @@ func checkCommonDependencies(result map[string]string, ok *bool) {
 			if major < 7 {
 				*ok = false
 				npmVersion = append(npmVersion, []byte(". Installed, but requires npm >= 7.0.0")...)
-			} else {
-				*ok = true
 			}
 		}
 	}

@@ -38,8 +38,9 @@ func TestStartAndroidAVDCleansUpANewProcessWhenStartupIsCancelled(t *testing.T) 
 		errCh <- err
 	}()
 	require.Eventually(t, func() bool {
-		_, err := os.Stat(pidFile)
-		return err == nil
+		// The shell creates the file before it writes the number.
+		text, err := os.ReadFile(pidFile)
+		return err == nil && len(text) > 0
 	}, 3*time.Second, 10*time.Millisecond, "emulator process did not start")
 	cancel()
 	err := <-errCh

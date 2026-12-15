@@ -306,6 +306,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 	"unsafe"
 
@@ -682,6 +683,14 @@ func Java_com_wails_app_WailsBridge_nativeInit(env *C.JNIEnv, obj C.jobject, bri
 	// Store JavaVM and bridge global reference for JNI callbacks
 	C.storeBridgeRef(env, bridge)
 
+	// The application runs once per process. Android ends an activity, such as
+	// with Back, without ending the process, and the next launch makes a new
+	// activity in it: that activity joins the application that is running.
+	if androidMainStarted.Swap(true) {
+		androidActivityRecreated()
+		return
+	}
+
 	// Start the registered main function in a goroutine
 	androidMainLock.Lock()
 	mainFunc := androidMainFunc
@@ -691,6 +700,20 @@ func Java_com_wails_app_WailsBridge_nativeInit(env *C.JNIEnv, obj C.jobject, bri
 		go mainFunc()
 	} else {
 		androidLogf("error", "No main function registered! Call application.RegisterAndroidMain(main) in init()")
+	}
+}
+
+// androidMainStarted is set once the application's main has started.
+var androidMainStarted atomic.Bool
+
+// androidActivityRecreated brings a new activity up to date with the running
+// application. A window drawn by native content replaces the new activity's
+// WebView again, once the activity has finished being created: this runs inside
+// its onCreate, on the main thread, where InvokeAsync would run at once, so the
+// call is posted from another goroutine, behind onCreate.
+func androidActivityRecreated() {
+	if androidNativeContentShown.Load() {
+		go InvokeAsync(func() { androidBridgeVoid("showNativeContent") })
 	}
 }
 

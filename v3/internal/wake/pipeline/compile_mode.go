@@ -7,13 +7,17 @@ import (
 
 // Resolve after primary selection and companion expansion: executables in the
 // same application may use different backends and CGo dependencies.
-func resolveCompileModes(plan *Plan, request Request) error {
+func resolveCompileModes(plan *Plan, request Request, native bool) error {
 	for key, node := range plan.Nodes {
 		if node.Kind != CompileApplication {
 			continue
 		}
 		spec := node.Spec.(CompileSpec)
-		mode, err := compileMode(spec, request.CGOEnabled)
+		inherited := request.CGOEnabled
+		if nativeWithoutC(spec, request, native) {
+			inherited = "0"
+		}
+		mode, err := compileMode(spec, inherited)
 		if err != nil {
 			return fmt.Errorf("%s: %w", node.Label, err)
 		}
@@ -32,6 +36,19 @@ func resolveCompileModes(plan *Plan, request Request) error {
 		plan.Nodes[key] = node
 	}
 	return nil
+}
+
+// nativeWithoutC reports whether an executable should take the Go-only backend
+// because nobody chose: a native project's window host needs no C on Linux or macOS
+// (Windows builds without it already), so it builds the same way on its own system as
+// from another, with no C compiler, SDK, development packages or container. Phones
+// need C. Anything that says CGO_ENABLED keeps what it says.
+func nativeWithoutC(spec CompileSpec, request Request, native bool) bool {
+	if !native || spec.Console || spec.TargetOS != "linux" && spec.TargetOS != "darwin" {
+		return false
+	}
+	_, declared := spec.Environment["CGO_ENABLED"]
+	return !declared && request.CGOEnabled == ""
 }
 
 // Binding analysis runs on the host. Select its Go-only backend whenever a GUI

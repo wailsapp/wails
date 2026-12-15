@@ -1,0 +1,68 @@
+package main
+
+import (
+	"log"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"{{if eq .Look "australis"}}
+	"github.com/wailsapp/wails/v3/pkg/fluidui/skins"{{end}}
+	"github.com/wailsapp/wails/v3/pkg/fluidui/window"
+)
+
+func main() {
+	nav := fluidui.NewNav("home")
+
+	page := func(id, title, body string) fluidui.Element {
+		return fluidui.FlexColumn(id,
+			fluidui.NewTypography(id+"-title", title, fluidui.TypographyProps{Style: fluidui.Heading3}),
+			fluidui.Text(id+"-body", body).Muted(),
+		).Gap(8)
+	}
+
+	content := func() fluidui.Element {
+		sidebar := fluidui.NewSidebar("sidebar", fluidui.SidebarOptions{
+			Header: []fluidui.Element{
+				fluidui.NewTypography("app-name", "{{.ProjectName}}", fluidui.TypographyProps{Style: fluidui.Heading4}).Padding(36, 8, 4, 8),
+			},
+			Items: []fluidui.SidebarItem{
+				{Value: "home", Text: "Home"},
+				{Value: "projects", Text: "Projects"},
+				{Value: "settings", Text: "Settings"},
+			},
+			Active: "home",
+		}).BindValue(nav).WindowDrag()
+
+		// A scene moves between pages: the titles pair by their IDs (home-title and
+		// projects-title) and turn into one another, and the rest slides in from the side
+		// of the sidebar item picked.
+		pages := fluidui.Pages("pages", nav).
+			Scene(fluidui.SceneTransition{Effect: fluidui.TransitionSlide, Angle: 90, Timing: fluidui.Transition{Duration: .4, Easing: fluidui.EaseInOut}}).
+			Page("home", page("home", "Home", "Start here. Each item in the sidebar shows its own page.")).
+			Page("projects", page("projects", "Projects", "Put your projects here.")).
+			Page("settings", page("settings", "Settings", "Put your settings here."))
+
+		return fluidui.FlexRow("root",
+			sidebar,
+			fluidui.FlexColumn("content", pages).Grow(1).Fill().Padding(32).
+				Background(fluidui.Solid(fluidui.ColorCard)),
+		).Fill()
+	}
+
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidWindow(application.FluidWindowOptions{
+		Title: "{{.ProjectName}}", Width: 900, Height: 600, MinWidth: 600, MinHeight: 400,
+		BackgroundType: application.BackgroundTypeTranslucent,
+		Mac: application.MacWindow{
+			Backdrop: application.MacBackdropTranslucent,
+			TitleBar: application.MacTitleBarHiddenInset,
+		},
+		Windows: application.WindowsWindow{BackdropType: application.Mica},
+		Content: window.Content(content{{if eq .Look "australis"}}, window.Skin(skins.Australis){{end}}),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

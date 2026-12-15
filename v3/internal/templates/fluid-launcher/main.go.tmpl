@@ -1,0 +1,124 @@
+package main
+
+import (
+	"log"
+	"runtime"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"{{if eq .Look "australis"}}
+	"github.com/wailsapp/wails/v3/pkg/fluidui/skins"{{end}}
+	"github.com/wailsapp/wails/v3/pkg/fluidui/window"
+)
+
+// shortcut brings the launcher back from anywhere, even when another application
+// has the focus. CmdOrCtrl is Command on macOS and Control elsewhere.
+const shortcut = "CmdOrCtrl+Shift+Space"
+
+func main() {
+	keys := "Ctrl+Shift+Space"
+	if runtime.GOOS == "darwin" {
+		keys = "⌘⇧Space"
+	}
+	said := fluidui.NewProperty("Press " + keys + " to bring this back. Esc hides it.")
+	// Esc hides the launcher while the shortcut can bring it back, and quits it otherwise.
+	var canComeBack atomic.Bool
+	refused := func(err error) {
+		canComeBack.Store(false)
+		said.Set("Esc quits. This desktop did not allow the " + keys + " shortcut.")
+		log.Println(err)
+	}
+
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		// Some desktops refuse a global shortcut after the application has started,
+		// such as a Wayland one with no portal for it, and say so here.
+		ErrorHandler: func(err error) {
+			if strings.HasPrefix(err.Error(), "global shortcuts") {
+				refused(err)
+				return
+			}
+			log.Println(err)
+		},
+		// On macOS the launcher has no Dock icon, like Spotlight.
+		Mac: application.MacOptions{ActivationPolicy: application.ActivationPolicyAccessory},
+	})
+
+	// Each command is an item below and a case here. Add your own to both.
+	run := func(id string) {
+		switch id {
+		case "time":
+			said.Set("It is " + time.Now().Format("15:04 on Monday 2 January"))
+		case "copy-date":
+			app.Clipboard.SetText(time.Now().Format("2006-01-02"))
+			said.Set("Copied today's date")
+		case "website":
+			_ = app.Browser.OpenURL("https://wails.io")
+		case "quit":
+			app.Quit()
+		}
+	}
+
+	var focusOnce sync.Once
+	content := func() fluidui.Element {
+		return fluidui.FlexColumn("root",
+			fluidui.NewCommand("commands", fluidui.CommandProps{
+				Options: fluidui.CommandOptions{
+					Placeholder: "Type a command",
+					EmptyText:   "No command matches.",
+					Groups: []fluidui.CommandGroup{
+						{ID: "do", Heading: "Commands"},
+						{ID: "app", Heading: "Application", SeparatorBefore: true},
+					},
+					Items: []fluidui.CommandItem{
+						{ID: "time", Text: "What time is it?", Group: "do", Keywords: []string{"clock", "date"}},
+						{ID: "copy-date", Text: "Copy today's date", Group: "do", Keywords: []string{"clipboard"}},
+						{ID: "website", Text: "Open the Wails website", Group: "do", Keywords: []string{"browser", "help"}},
+						{ID: "quit", Text: "Quit", Group: "app", Keywords: []string{"exit", "close"}},
+					},
+				},
+				OnSelect: func(selection fluidui.CommandSelection) { run(selection.ID) },
+			}).Grow(1).WithBeforeLayout(func(u *fluidui.UI, _ *fluidui.Widget) {
+				// Typing goes to the search field from the start.
+				focusOnce.Do(func() { _ = u.Focus("commands::input") })
+			}),
+			fluidui.Text("said", "").BindText(said).Muted().FontSize(12).Padding(0, 12),
+		).Padding(8).Gap(8).Fill().WindowDrag()
+	}
+
+	launcher := app.Window.NewFluidWindow(application.FluidWindowOptions{
+		Name: "launcher", Title: "{{.ProjectName}}", Width: 560, Height: 360,
+		Frameless: true, AlwaysOnTop: true, DisableResize: true,
+		KeyBindings: map[string]func(application.Window){"escape": func(w application.Window) {
+			if canComeBack.Load() {
+				w.Hide()
+			} else {
+				app.Quit()
+			}
+		}},
+		InitialPosition: application.WindowCentered,
+		Mac:             application.MacWindow{CornerRadius: 12},
+		Windows:         application.WindowsWindow{HiddenOnTaskbar: true},
+		Content:         window.Content(content{{if eq .Look "australis"}}, window.Skin(skins.Australis){{end}}),
+	})
+
+	canComeBack.Store(true)
+	if err := app.GlobalShortcut.Register(shortcut, func() {
+		application.InvokeAsync(func() {
+			if launcher.IsVisible() {
+				launcher.Hide()
+			} else {
+				launcher.Show().Focus()
+			}
+		})
+	}); err != nil {
+		refused(err)
+	}
+
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

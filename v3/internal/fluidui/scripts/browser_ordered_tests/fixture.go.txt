@@ -1,0 +1,145 @@
+//go:build js && wasm
+
+// This file is added only by browser-ordered-input-tests.py's Go overlay.
+package main
+
+import (
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"github.com/wailsapp/wails/v3/internal/fluidui/stage"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"syscall/js"
+)
+
+func orderedFields(dark bool) (*aurorademo.Demo, error) {
+	app := &aurorademo.Demo{UI: fluidui.NewUI(), Dark: dark}
+	for i, id := range []string{"shared-name", "next-name", "third-name"} {
+		if err := app.UI.Add(&fluidui.Widget{ID: id, Kind: fluidui.InputKind, Bounds: fluidui.Rect{X: 40, Y: 40 + float64(i)*60, W: 400, H: 32}}); err != nil {
+			return nil, err
+		}
+	}
+	return app, nil
+}
+
+func configureOrderedFixture(game *stage.Stage, app *aurorademo.Demo, value func(string) string) {
+	if value("test") != "1" {
+		return
+	}
+	if value("view") == "ordered-fields" {
+		next, _ := app.UI.Lookup("next-name")
+		if value("prefill") == "1" {
+			next.Text = "Dest"
+		}
+		if mutation := value("mutation"); mutation != "" {
+			next.OnKey = func(k fluidui.Key, m fluidui.Modifiers) bool {
+				if k == fluidui.KeyN {
+					js.Global().Set("auroraMutationCount", 1)
+					switch mutation {
+					case "value":
+						next.Text = "External"
+					case "focus":
+						app.UI.Focus("shared-name")
+					}
+				}
+				return false
+			}
+		}
+	}
+	var update int
+	tick := game.Tick
+	game.Tick = func() bool {
+		update++
+		if tick != nil {
+			return tick()
+		}
+		return false
+	}
+	pause := func() {
+		resume := make(chan struct{})
+		resumed := false
+		callback := js.FuncOf(func(js.Value, []js.Value) any {
+			if !resumed {
+				resumed = true
+				close(resume)
+			}
+			return nil
+		})
+		js.Global().Set("auroraResume", callback)
+		js.Global().Set("auroraYieldUpdate", update)
+		<-resume
+		js.Global().Set("auroraYieldReturned", update)
+		callback.Release()
+	}
+	if w, ok := app.UI.Lookup("shared-name"); ok {
+		if yield := value("yield"); yield != "" {
+			key, event := w.OnKey, w.OnEvent
+			paused := false
+			w.OnKey = func(k fluidui.Key, m fluidui.Modifiers) bool {
+				if yield == "1" && k == fluidui.KeyF2 {
+					pause()
+				}
+				if key != nil {
+					return key(k, m)
+				}
+				return false
+			}
+			w.OnEvent = func(e fluidui.Event) {
+				if event != nil {
+					event(e)
+				}
+				if e.Type == fluidui.Change {
+					js.Global().Set("auroraChangeUpdate", update)
+					js.Global().Set("auroraChangedValue", w.Text)
+					if yield == "commit" && !paused {
+						paused = true
+						pause()
+					}
+				}
+			}
+		}
+		if value("keycontract") == "1" {
+			down, up := w.OnKey, w.OnKeyUp
+			record := func(phase string, k fluidui.Key, m fluidui.Modifiers) {
+				if f := js.Global().Get("auroraKeyContract"); f.Type() == js.TypeFunction {
+					f.Invoke(phase, string(k), m.Control, m.Shift, m.Alt, m.Meta)
+				}
+			}
+			w.OnKey = func(k fluidui.Key, m fluidui.Modifiers) bool {
+				record("down", k, m)
+				if down != nil {
+					return down(k, m)
+				}
+				return false
+			}
+			w.OnKeyUp = func(k fluidui.Key, m fluidui.Modifiers) bool {
+				record("up", k, m)
+				if up != nil {
+					return up(k, m)
+				}
+				return false
+			}
+		}
+	}
+	observer := game.NativeInputObserver
+	game.NativeInputObserver = func(e stage.NativeInputEvent) {
+		if observer != nil {
+			observer(e)
+		}
+		if e.Type == "key" {
+			if f := js.Global().Get("auroraOrderTrace"); f.Type() == js.TypeFunction {
+				f.Invoke("native", string(e.Key), update)
+			}
+		}
+	}
+	frame := game.FrameObserver
+	game.FrameObserver = func(metrics stage.FrameMetrics) {
+		js.Global().Set("auroraFrameUpdate", metrics.Update)
+		if f := js.Global().Get("auroraOrderTrace"); f.Type() == js.TypeFunction {
+			if w, ok := app.UI.Lookup("gallery-section-picker"); ok {
+				f.Invoke("frame", w.Combobox.Selected, metrics.Update, w.Open)
+			}
+		}
+		if frame != nil {
+			frame(metrics)
+		}
+	}
+}

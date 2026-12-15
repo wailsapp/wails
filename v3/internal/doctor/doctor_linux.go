@@ -57,7 +57,7 @@ func getNvidiaDriverInfo() string {
 	return versionStr + " (" + strings.TrimSpace(string(srcVersion)) + ")"
 }
 
-func checkPlatformDependencies(result map[string]string, ok *bool) {
+func checkPlatformDependencies(result map[string]string, ok *bool, native bool) {
 	info, _ := operatingsystem.Info()
 
 	pm := packagemanager.Find(info.ID)
@@ -65,10 +65,21 @@ func checkPlatformDependencies(result map[string]string, ok *bool) {
 	for _, dep := range deps {
 		var status string
 
+		// npm comes from nvm, Homebrew or a distribution package alike, so
+		// checkCommonDependencies looks for the command itself. Judging the
+		// distribution package here would report "not ready" for a working npm.
+		if dep.Name == "npm" {
+			continue
+		}
+
 		switch true {
 		case !dep.Installed:
 			if dep.Optional {
 				status = "[Optional] "
+			} else if native {
+				// A native project is built with Go alone and run on GTK 4, so the
+				// development packages are for builds that import cgo packages.
+				status = notNeededNative
 			} else {
 				*ok = false
 			}
@@ -83,5 +94,5 @@ func checkPlatformDependencies(result map[string]string, ok *bool) {
 		result[dep.Name] = status
 	}
 
-	checkCommonDependencies(result, ok)
+	checkCommonDependencies(result, ok, native)
 }

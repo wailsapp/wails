@@ -1,0 +1,225 @@
+{
+  "issue": "https://github.com/taliesin-ai/aurora/issues/108",
+  "sourceBase": "a6fb57886e5d0ff911a942638b854b6136e016e9",
+  "productionChanges": false,
+  "toolchain": "go1.26.5 js/wasm, CGO_ENABLED=0",
+  "buildVCSStamp": false,
+  "sourceSHA256": {
+    "gpudraw/shaders.go": "d8ef3d508e4f5448774660d2486f079c107008a5299d7920ced4107bba6a8942",
+    "gpudraw/shapes.go": "38e07987b4e03ac2f979e15b2f13cb858eb2d73f12e2509b5412be09140dfd5a",
+    "gpudraw/quad_vertices.go": "b85ea81fa3391bf6bbc72d5d595509623f4a95b81aa8cba821cf59e764d59030",
+    "gpudraw/quad_vertices_generic.go": "3ebe746113265e3296de2c29d39998ce50da7c93bc84735f558b1542bd1e5329",
+    "gpudraw/quad_vertices_test.go": "2839b2521cb454528cc43e8b38b9aa4574b0143e47177522a81d3a7c1cbd913a",
+    "gpudraw/italic_atlas_pixels_test.go": "342e00d80df2ddf128cb5c3fe18127e9e60965cfaaaf00554704a8497a78c3ba",
+    "gpudraw/italic_atlas_diagnostic_pixels_test.go": "351b3ce8ee9a8b22237705c90af9faa08676b2bccd2d945750acb7b44c2845d4",
+    "gpudraw/texture_local_origin_pixels_test.go": "a01db4b29e3da29a70ad7b85e32bdf2378c36b58993fc16e488135d1a2bb9739",
+    "gpudraw/text_pixels_test.go": "3275f81f4ef149e06cff1b7fa048cc3d9bd5e0692a83697a0ea65f2913aa4e4d",
+    "gpudraw/ink_test.go": "81635ded447d1a55554f28db1d9283760451984ec817c826f5ce67182c4d4225",
+    "scripts/browser.py": "2ae0c8ff077230789ffeda8c0dbeb0e9fa0944bf66076dbc8693522cf1c35ff7",
+    "scripts/browser-smoke.mjs": "7c6899a67d0d201718dd7bebb2b5bb99a137b239d758f8e0c69acc33243dde80",
+    "scripts/browser-context-smoke.mjs": "a3b7a6508170b57f43491c292443bdb9a7fee510fc4bde314c82af747a1f7da0",
+    "scripts/browser-firefox-smoke.mjs": "15ef3b224436a0895f5c85bef933f5622b34b85662d4cae90f4f2db1b075c051",
+    "scripts/browser-caret-pixels.mjs": "b7e71bd9a37297c37f69efd825cae8572516c7571f800082f2c986232f58327b",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  "isolatedPreparedDependencies": {
+    "authoritativeScriptsSHA256": {
+      "prepare-ebiten.py": "b4cd2a4fc973e38bf41f2e16febcb58ba863b54cabcb21d81add70b60df0198c",
+      "prepare-typesetting.py": "4f9c0fdff1760737dcdc750e1f2662e6eb2e5e3487c3754b3ff80795ffa6ed6f"
+    },
+    "ebitenManifestSHA256": "549f0252d773117a26d8b962b0206d7614b6e2fbc50acfde7505789e10790a4a",
+    "typesettingManifestSHA256": "a715e1c2f3c09e5d667e5733a98be90ad9ec67022e7a102b259efc382129f84d"
+  },
+  "bundleSHA256": {
+    "aurora.wasm": "298060b47893b0a6cfbf6b12de8467e3484e6bda682ff1396b336c2e9083f046",
+    "gpudraw-pixels.wasm": "1e9ee27a05f245b95542d45734630f5ad3f65c81dc57cfe2d6f572697c71be58",
+    "clipboard-test.wasm": "8e6f3eb76a340e746cb5048beea9ba345632788072784fe1e6a2d0b874fa6cfa",
+    "wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
+    "boot.js": "a88de81de9554160e28ea2e8e96d1aefb3b73c63d03563eb8901b18b1b628ff3",
+    "index.html": "cde279e28336ef464ac58dde9fb00f280ac71df932d2cc2d6fa7a9459b90470c"
+  },
+  "testOnlyBridge": {
+    "changes": [
+      "Run existing testing.M exactly once inside an active WebGL game loop; signal completion while the Go runtime remains alive until the owned page closes.",
+      "Bypass native-only gpudevice policy; inspect actual WebGL2 context through the owned browser.",
+      "Use existing embedded Inter loading for inkBackend and the independent filtering oracle instead of filesystem paths; embedded source bytes are the same assets/Inter.ttf.",
+      "No sample, warmup, scale, theme, direction, geometry, pixel assertion or tolerance changes."
+    ],
+    "SHA256": {
+      "text_pixels_test.go": "d284f57de56f8c4724006f55d2a7d2fafe294bdee415ed0c0183eb97bdf2f866",
+      "ink_test.go": "62f9e811fd604643bd1aebc1ba9c71a7f13120ff51a18b96e65d4b23ce1ed3d2"
+    },
+    "transportPatchSHA256": "52d34cc7060d91510fe6ae4183ee60463c23f2b16ecb52bc7fcf006b4323fd8a",
+    "driverSHA256": {
+      "bundle/pixels.html": "6e8ccc3e2046716661d53ead1e159a2fd7f657a10668ffc2219d83bcf3ee5e92",
+      "bundle/pixels.js": "bd531588857152a59a81638cb2a4ccbaf5f2379ba46e34e28341b19378f763da",
+      "run-chromium-pixels.mjs": "01e407e44b4cdca015069583bc569721fec9349eb4e02a8ffbfecbcd03a96e70",
+      "run-firefox-pixels.mjs": "c851c8ba4ad6c294fb498beb2a699f1e439c3730458d398ff1de25f6efe787f9"
+    }
+  },
+  "samplerCases": {
+    "originalItalicControl": 16,
+    "independentSourceMasks": 16,
+    "sameTextureItalic": 2,
+    "textureTransformCropSubimageMatrix": 96,
+    "preservedOriginalBounds": 8,
+    "mixedNearestFilteredBatch": 1,
+    "independentExistingLinearReferenceGeometries": 3,
+    "portableWriterLayoutRandomizedUnalignedGuardTests": 4,
+    "selectedTopLevelTestsPerEngine": 11,
+    "pixelTolerance": 0
+  },
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "151.0.7922.71",
+      "webgl": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "WebKit WebGL",
+        "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "contextLost": false
+      },
+      "softwareVerified": true,
+      "samplerPassed": true,
+      "samplerPageErrors": [],
+      "workflows": {
+        "passedThemes": [
+          "light",
+          "dark"
+        ],
+        "checks": [
+          "keyboard Unicode editing",
+          "Clipboard API text/HTML and unsupported/oversized data",
+          "composition protocol and undo",
+          "shared-parent morph with retained values",
+          "anchored narrow/wide resize",
+          "live color-scheme/reduced-motion"
+        ],
+        "reportSHA256": "3604e8548630ca64bb2dab948e91cfbe50efda617f3b74bd3b97ce0666987144"
+      },
+      "recovery": {
+        "passedThemes": [
+          "light",
+          "dark"
+        ],
+        "cyclesPerTheme": 3,
+        "exactUnfocusedScreenshotCyclesPerTheme": 2,
+        "focusedSelectionAndUndoRedoCyclePerTheme": 1,
+        "reportSHA256": "f7df47fcd01291a456063d94db68a072536aa9ba664b8638bdbac8e05d5e58a8"
+      }
+    },
+    {
+      "name": "Firefox",
+      "version": "159.0",
+      "webgl": {
+        "version": "WebGL 2.0",
+        "renderer": "NVIDIA GeForce GTX 980, or similar",
+        "unmaskedRenderer": "NVIDIA GeForce GTX 980, or similar",
+        "contextLost": false
+      },
+      "softwareRequestedEnvironment": {
+        "LIBGL_ALWAYS_SOFTWARE": "1"
+      },
+      "softwareVerified": false,
+      "hardwareVerified": false,
+      "deviceLimit": "Browser exposes a sanitized renderer; underlying device class is unverified.",
+      "samplerPassed": true,
+      "samplerPageErrors": [],
+      "workflows": {
+        "passedThemes": [
+          "light",
+          "dark"
+        ],
+        "checks": [
+          "keyboard Unicode editing and undo",
+          "shared-parent morph and captured geometry restoration",
+          "resize value retention"
+        ],
+        "exactRecoveryScreenshotCyclesPerTheme": 2,
+        "reportSHA256": "cb18eeb37e2854ab6cd24f9952ebd0c4e25d62daad0218f5bdf857f0f11e16f8"
+      }
+    }
+  ],
+  "firefoxRestorationWitness": {
+    "identicalObservedSchemes": [
+      "light",
+      "dark"
+    ],
+    "originalInput": {
+      "kind": "input",
+      "parent": "shared-controls-group",
+      "text": "Firefox café",
+      "bounds": {
+        "X": 251,
+        "Y": 223.60000000000036,
+        "W": 452,
+        "H": 32
+      }
+    },
+    "restoredInput": {
+      "kind": "input",
+      "parent": "shared-controls-group",
+      "text": "Firefox café",
+      "bounds": {
+        "X": 251,
+        "Y": 223.60000000000036,
+        "W": 452,
+        "H": 32
+      }
+    },
+    "groupParentRequired": "shared-source",
+    "oldAbsoluteXLimit": 250,
+    "newContract": "Original parent/kind/value and X/Y/W/H restored; same existing Chromium less-than-one-pixel geometry criterion."
+  },
+  "preservedPreAcceptanceFailures": [
+    "Alternate-modfile Go VCS stamping failed; corrected with -buildvcs=false and independent exact source hashes.",
+    "An incomplete bundle lacked wasm_exec.js; no Go or rendering test ran.",
+    "First active sampler trial passed all #105 controls and writer guards, but the separate linear oracle still requested a filesystem font; native-style termination also left browser callbacks racing exit. Only test transport/font loading was corrected.",
+    "Unchanged Firefox workflow timed out on X<250; failure capture and later actual before/after bounds show X=251 with successful restoration. Full restoration assertions replace the stale coordinate."
+  ],
+  "cleanup": [
+    {
+      "receipt": "chromium-smoke-receipt",
+      "ownedServerClosed": true
+    },
+    {
+      "receipt": "chromium-context-receipt",
+      "ownedServerClosed": true
+    },
+    {
+      "receipt": "firefox-pixels-receipt",
+      "ownedServerClosed": true,
+      "profileRemoved": true,
+      "recordedPIDAbsent": true,
+      "ownedBrowserTerminal": true
+    },
+    {
+      "receipt": "firefox-smoke-stale-geometry-receipt",
+      "ownedServerClosed": true,
+      "profileRemoved": true,
+      "recordedPIDAbsent": true,
+      "ownedBrowserTerminal": true
+    },
+    {
+      "receipt": "firefox-smoke-receipt",
+      "ownedServerClosed": true,
+      "profileRemoved": true,
+      "recordedPIDAbsent": true,
+      "ownedBrowserTerminal": true
+    }
+  ],
+  "review": {
+    "rootFocusedReview": "No concrete blocker in stronger Firefox restoration checks.",
+    "CodeRabbit": "Not retried: known exhausted quota.",
+    "ripwireQualityDeltaGating": 0,
+    "nodeSyntaxCheck": true,
+    "gitDiffCheck": true
+  },
+  "limits": [
+    "Actual browser functional and strict framebuffer evidence, not hardware/FPS/resize performance acceptance.",
+    "Firefox renderer class remains unverified; Chromium SwiftShader identity is verified.",
+    "Chromium composition protocol is not OS IME candidate-window acceptance.",
+    "No Safari, Android/iOS, browser screen-reader or complete widget-catalogue claim.",
+    "Any subsequently retained #97 dependency change needs refreshed final browser recovery proof."
+  ]
+}

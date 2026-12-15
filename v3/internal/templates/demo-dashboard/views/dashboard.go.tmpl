@@ -1,0 +1,291 @@
+// Package views holds the application's view and the state behind it.
+//
+// dashboard.view.json pairs with type Dashboard. Each chart binds items to a
+// fluidui.Property[[]string] with one "Label: value, value" line a point, so a chart
+// follows Go with nothing more than Set. A fluidui.Property can be set from any goroutine,
+// which is all that makes the page live: see run.
+package views
+
+import (
+	"encoding/json"
+	"fmt"
+	"math"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+)
+
+// day is one line of assets/sample-sales.json.
+type day struct {
+	Day      string  `json:"day"`
+	Weekday  string  `json:"weekday"`
+	Revenue  float64 `json:"revenue"`
+	Last     float64 `json:"last"`
+	Orders   float64 `json:"orders"`
+	Visitors float64 `json:"visitors"`
+}
+
+type named struct {
+	Name    string  `json:"name"`
+	Share   float64 `json:"share"`
+	Revenue float64 `json:"revenue"`
+}
+
+type sale struct {
+	Customer string  `json:"customer"`
+	Item     string  `json:"item"`
+	Amount   float64 `json:"amount"`
+}
+
+// Order is one row of the recent orders. Tone is the look of its status badge,
+// which the view's badge takes as its variant: accent while it is new, success once
+// it has shipped. Ink is the colour of its amount, a theme colour so that it follows
+// light and dark: the accent while it is new, the muted text once it has shipped.
+type Order struct {
+	ID       string
+	Customer string
+	Item     string
+	Amount   string
+	Status   string
+	Tone     string
+	Ink      string
+}
+
+// The states of an order, and the look of each.
+const (
+	newOrder = "New"
+	shipped  = "Shipped"
+)
+
+var (
+	tones = map[string]string{newOrder: "accent", shipped: "success"}
+	inks  = map[string]string{newOrder: "var(--w-accent)", shipped: "var(--w-muted)"}
+)
+
+// Dashboard is the state behind dashboard.view.json.
+type Dashboard struct {
+	Range fluidui.Property[string] // two-way with the toggle group
+	Live  fluidui.Property[bool]   // two-way with the switch
+
+	Revenue       fluidui.Property[string]
+	RevenueChange fluidui.Property[string]
+	Orders        fluidui.Property[string]
+	OrdersChange  fluidui.Property[string]
+	Visitors      fluidui.Property[string]
+	VisitorsNote  fluidui.Property[string]
+	Average       fluidui.Property[string]
+	AverageNote   fluidui.Property[string]
+
+	Trend    fluidui.Property[[]string]
+	Channels fluidui.Property[[]string]
+	Regions  fluidui.Property[[]string]
+	Recent   fluidui.Property[[]Order]
+	Updated  fluidui.Property[string]
+
+	mu   sync.Mutex
+	data struct {
+		Days     []day   `json:"days"`
+		Channels []named `json:"channels"`
+		Regions  []named `json:"regions"`
+		Orders   []sale  `json:"orders"`
+	}
+	extra float64   // what has come in since the window opened
+	sold  int       // how many orders have arrived
+	pulse []float64 // visitors a minute, oldest first
+}
+
+// Load runs once, when the window first opens.
+func (d *Dashboard) Load() error {
+	source, err := Files.ReadFile("assets/sample-sales.json")
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(source, &d.data); err != nil {
+		return err
+	}
+	d.Range.Set("14 days")
+	d.Live.Set(true)
+	d.pulse = []float64{61, 58, 64, 72, 69, 74, 83, 79, 86, 81, 90, 94, 88, 97, 92, 101, 96, 104, 99, 108}
+	var rows []Order
+	for i, s := range d.data.Orders[:5] {
+		status := shipped
+		if i < 2 {
+			status = newOrder // the two at the top have yet to ship
+		}
+		rows = append(rows, order(i, s, status))
+	}
+	d.Recent.Set(rows)
+	d.sold = 5
+	d.show()
+	go d.run()
+	return nil
+}
+
+// Changed runs as the range changes.
+func (d *Dashboard) Changed() error {
+	d.show()
+	return nil
+}
+
+// run is the source of the live data. It plays the bundled figures back on a timer:
+// swap it for anything that reads a socket, a file or a sensor and nothing else
+// in the project changes.
+func (d *Dashboard) run() {
+	for tick := 1; ; tick++ {
+		time.Sleep(2 * time.Second)
+		if !d.Live.Get() {
+			continue
+		}
+		d.mu.Lock()
+		last := d.pulse[len(d.pulse)-1]
+		next := max(40, last+float64(tick*7%13)-5.5)
+		d.pulse = append(d.pulse[1:], next)
+		if tick%3 == 0 {
+			d.arrive()
+		}
+		d.mu.Unlock()
+		d.show()
+	}
+}
+
+// arrive takes a new order, and ships the ones before the last two. A row that
+// ships changes in place: its badge follows its Tone, and its amount its Ink. d.mu is
+// held.
+func (d *Dashboard) arrive() {
+	s := d.data.Orders[d.sold%len(d.data.Orders)]
+	rows := append([]Order{order(d.sold, s, newOrder)}, d.Recent.Get()...)
+	for i := 2; i < len(rows); i++ {
+		rows[i].Status, rows[i].Tone, rows[i].Ink = shipped, tones[shipped], inks[shipped]
+	}
+	d.Recent.Set(rows[:min(len(rows), 6)])
+	d.extra += s.Amount
+	d.sold++
+}
+
+// show works out everything the page says from the data and the range.
+func (d *Dashboard) show() {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	count, _ := strconv.Atoi(strings.Fields(d.Range.Get() + " 14")[0])
+	days := d.data.Days[len(d.data.Days)-count:]
+	var revenue, last, orders, visitors float64
+	trend := make([]string, 0, count)
+	for i, one := range days {
+		revenue += one.Revenue
+		last += one.Last
+		orders += one.Orders
+		visitors += one.Visitors
+		label := one.Day
+		if count == 7 {
+			label = one.Weekday
+		}
+		if i == len(days)-1 {
+			one.Revenue += d.extra
+		}
+		trend = append(trend, fmt.Sprintf("%s: %.0f, %.0f", label, one.Revenue, one.Last))
+	}
+	revenue += d.extra
+	orders += float64(d.sold - 5)
+	d.Trend.Set(trend)
+	d.Revenue.Set(money(revenue))
+	d.RevenueChange.Set(fmt.Sprintf("%+.1f%% on the period before", 100*(revenue-last)/last))
+	d.Orders.Set(grouped(orders))
+	d.OrdersChange.Set(fmt.Sprintf("%.1f a day", orders/float64(count)))
+	d.Visitors.Set(fmt.Sprintf("%.0f", d.pulse[len(d.pulse)-1]))
+	d.VisitorsNote.Set("visitors a minute")
+	d.Average.Set(money(revenue / orders))
+	d.AverageNote.Set(fmt.Sprintf("%.1f%% of visitors buy", 100*orders/visitors))
+	d.Updated.Set("Updated " + time.Now().Format("15:04:05"))
+	var lines []string
+	left := orders
+	for i, channel := range d.data.Channels {
+		share := math.Round(orders * channel.Share / 100)
+		if i == len(d.data.Channels)-1 {
+			share = left // what rounding left over, so the total is the orders
+		}
+		left -= share
+		lines = append(lines, fmt.Sprintf("%s: %.0f", channel.Name, share))
+	}
+	d.Channels.Set(lines)
+	// The sample holds each region's part of a month's sales: the range shows that part
+	// of what it took, so the bars follow the range and the live orders as the rest do.
+	var whole float64
+	for _, region := range d.data.Regions {
+		whole += region.Revenue
+	}
+	lines, rest := nil, revenue
+	for i, region := range d.data.Regions {
+		part := math.Round(revenue * region.Revenue / whole)
+		if i == len(d.data.Regions)-1 {
+			part = rest // what rounding left over, so the total is the revenue
+		}
+		rest -= part
+		lines = append(lines, fmt.Sprintf("%s: %.0f", region.Name, part))
+	}
+	d.Regions.Set(lines)
+}
+
+// Pulse is the Go in this view: a go-element holding a custom element, which paints
+// bars in theme colours because no widget draws quite this.
+func (d *Dashboard) Pulse() fluidui.Element {
+	return fluidui.NewCustomElement("pulse-bars", &pulseBars{dashboard: d}, fluidui.CustomElementOptions{}).
+		WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(44), NoShrink: true})
+}
+
+// pulseBars is a fluidui.CustomElement. It takes its samples in Update, which is called
+// on each frame, and paints only what it took.
+type pulseBars struct {
+	dashboard *Dashboard
+	samples   []float64
+}
+
+func (*pulseBars) Measure(fluidui.ElementConstraints) fluidui.ElementSize {
+	return fluidui.ElementSize{Width: 200, Height: 44}
+}
+
+func (*pulseBars) Layout(fluidui.ElementSize) {}
+
+func (p *pulseBars) Update(fluidui.CustomElementContext, time.Duration) bool {
+	p.dashboard.mu.Lock()
+	defer p.dashboard.mu.Unlock()
+	if slices.Equal(p.samples, p.dashboard.pulse) {
+		return false
+	}
+	p.samples = slices.Clone(p.dashboard.pulse)
+	return true
+}
+
+func (p *pulseBars) Paint(r *fluidui.Renderer, context fluidui.CustomPaintContext) {
+	if len(p.samples) == 0 {
+		return
+	}
+	b := context.Bounds
+	top, width := slices.Max(p.samples), b.W/float64(len(p.samples))
+	for i, sample := range p.samples {
+		height := max(3, (b.H-2)*sample/top)
+		ink := r.Theme.Primary
+		if i < len(p.samples)-1 {
+			ink.A = 90
+		}
+		r.Fill(fluidui.Rect{X: b.X + float64(i)*width, Y: b.Y + b.H - height, W: width - 3, H: height}, 2, ink)
+	}
+}
+
+func order(number int, s sale, status string) Order {
+	return Order{ID: fmt.Sprintf("#%d", 4120+number), Customer: s.Customer, Item: s.Item, Amount: money(s.Amount), Status: status, Tone: tones[status], Ink: inks[status]}
+}
+
+func money(amount float64) string { return "£" + grouped(amount) }
+
+// grouped writes a whole number with its thousands separated.
+func grouped(amount float64) string {
+	whole := strconv.FormatFloat(amount, 'f', 0, 64)
+	for i := len(whole) - 3; i > 0; i -= 3 {
+		whole = whole[:i] + "," + whole[i:]
+	}
+	return whole
+}

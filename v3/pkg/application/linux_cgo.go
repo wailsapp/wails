@@ -1,4 +1,4 @@
-//go:build linux && cgo && !gtk3 && !android && !server && !purego
+//go:build linux && cgo && !gtk3 && !android && !server && !purego && !fluidui
 
 package application
 
@@ -15,6 +15,7 @@ import (
 
 /*
 #cgo linux pkg-config: gtk4 webkitgtk-6.0
+#cgo linux CFLAGS: -Wno-deprecated-declarations
 
 #include "linux_cgo.h"
 */
@@ -750,7 +751,9 @@ func widgetSetVisible(widget pointer, hidden bool) {
 func (w *linuxWebviewWindow) close() {
 	// Stop active loads before destroying the view so outstanding custom
 	// scheme requests release their native references and cancel their handlers.
-	C.webkit_web_view_stop_loading(C.webkit_web_view((*C.GtkWidget)(w.webview)))
+	if w.webview != nil {
+		C.webkit_web_view_stop_loading(C.webkit_web_view((*C.GtkWidget)(w.webview)))
+	}
 	C.gtk_window_destroy(w.gtkWindow())
 	getNativeApplication().unregisterWindow(windowPointer(w.window))
 }
@@ -764,6 +767,9 @@ func (w *linuxWebviewWindow) disableDND() {
 }
 
 func (w *linuxWebviewWindow) execJS(js string) {
+	if w.webview == nil {
+		return
+	}
 	InvokeAsync(func() {
 		value := C.CString(js)
 		defer C.free(unsafe.Pointer(value))
@@ -897,7 +903,9 @@ func (w *linuxWebviewWindow) destroy() {
 	}
 	// Stop active loads before destroying the view so outstanding custom
 	// scheme requests release their native references and cancel their handlers.
-	C.webkit_web_view_stop_loading(C.webkit_web_view((*C.GtkWidget)(w.webview)))
+	if w.webview != nil {
+		C.webkit_web_view_stop_loading(C.webkit_web_view((*C.GtkWidget)(w.webview)))
+	}
 	C.gtk_window_destroy(w.gtkWindow())
 }
 
@@ -1065,12 +1073,18 @@ func setWindowMenuActions(window pointer, enabled bool) {
 }
 
 func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy) (window, webview, vbox, menubar pointer) {
+	return windowNewContent(application, menu, menuStyle, windowId, gpuPolicy, false)
+}
+
+func windowNewContent(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy, native bool) (window, webview, vbox, menubar pointer) {
 	window = pointer(C.gtk_application_window_new((*C.GtkApplication)(application)))
 	C.g_object_ref_sink(C.gpointer(window))
 
 	C.attach_action_group_to_widget((*C.GtkWidget)(window))
 
-	webview = windowNewWebview(windowId, gpuPolicy)
+	if !native {
+		webview = windowNewWebview(windowId, gpuPolicy)
+	}
 	vbox = pointer(C.gtk_box_new(C.GTK_ORIENTATION_VERTICAL, 0))
 	name := C.CString("webview-box")
 	defer C.free(unsafe.Pointer(name))
@@ -1082,9 +1096,11 @@ func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, wind
 		menubar = windowAttachMenuBar(window, vbox, menu, menuStyle)
 	}
 
-	C.gtk_box_append((*C.GtkBox)(vbox), (*C.GtkWidget)(webview))
-	C.gtk_widget_set_vexpand((*C.GtkWidget)(webview), C.gboolean(1))
-	C.gtk_widget_set_hexpand((*C.GtkWidget)(webview), C.gboolean(1))
+	if webview != nil {
+		C.gtk_box_append((*C.GtkBox)(vbox), (*C.GtkWidget)(webview))
+		C.gtk_widget_set_vexpand((*C.GtkWidget)(webview), C.gboolean(1))
+		C.gtk_widget_set_hexpand((*C.GtkWidget)(webview), C.gboolean(1))
+	}
 	return
 }
 
@@ -1220,15 +1236,35 @@ func (w *linuxWebviewWindow) present() {
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
-	if !w.parent.options.Frameless {
-		cTitle := C.CString(title)
-		C.gtk_window_set_title(w.gtkWindow(), cTitle)
-		C.free(unsafe.Pointer(cTitle))
-	}
+	// Frameless windows still need a title for task switchers and accessibility.
+	cTitle := C.CString(title)
+	C.gtk_window_set_title(w.gtkWindow(), cTitle)
+	C.free(unsafe.Pointer(cTitle))
 }
 
 func (w *linuxWebviewWindow) setSize(width, height int) {
 	C.gtk_window_set_default_size(w.gtkWindow(), C.int(width), C.int(height))
+}
+
+// windowClearBackground lets what is behind a window show through where its content
+// draws nothing. GTK4 does this with style, not a visual.
+func windowClearBackground(window pointer) {
+	css := C.CString("window.wails-see-through, window.wails-see-through #webview-box { background: transparent; }")
+	defer C.free(unsafe.Pointer(css))
+	class := C.CString("wails-see-through")
+	defer C.free(unsafe.Pointer(class))
+	provider := C.gtk_css_provider_new()
+	C.gtk_css_provider_load_from_data(provider, css, -1)
+	C.gtk_style_context_add_provider_for_display(C.gtk_widget_get_display((*C.GtkWidget)(window)), (*C.GtkStyleProvider)(unsafe.Pointer(provider)), C.GTK_STYLE_PROVIDER_PRIORITY_APPLICATION)
+	C.g_object_unref(C.gpointer(provider))
+	C.gtk_widget_add_css_class((*C.GtkWidget)(window), class)
+}
+
+// naturalHeight is how tall a widget wants to be.
+func naturalHeight(widget pointer) int {
+	var natural C.int
+	C.gtk_widget_measure((*C.GtkWidget)(widget), C.GTK_ORIENTATION_VERTICAL, -1, nil, &natural, nil, nil)
+	return int(natural)
 }
 
 func (w *linuxWebviewWindow) setDefaultSize(width int, height int) {
@@ -1261,6 +1297,10 @@ func (w *linuxWebviewWindow) unfullscreen() {
 
 func (w *linuxWebviewWindow) unmaximise() {
 	C.gtk_window_unmaximize(w.gtkWindow())
+}
+
+func (w *linuxWebviewWindow) showInactive() {
+	C.window_show_inactive(w.gtkWindow())
 }
 
 func (w *linuxWebviewWindow) windowShow() {
@@ -1434,6 +1474,9 @@ func (w *linuxWebviewWindow) setupSignalHandlers(emit func(e events.WindowEventT
 	winID := C.uintptr_t(w.parent.ID())
 
 	C.setupWindowEventControllers(w.gtkWindow(), (*C.GtkWidget)(w.webview), winID)
+	if w.webview == nil {
+		return
+	}
 
 	wv := unsafe.Pointer(w.webview)
 	C.signal_connect(wv, c.String("load-changed"), C.handleLoadChanged, winID)
@@ -1502,6 +1545,24 @@ func handleSurfaceStateChanged(object *C.GObject, _ *C.GParamSpec, data C.uintpt
 	for _, eventType := range stateEvents {
 		processWindowEvent(C.uint(data), C.uint(eventType))
 	}
+}
+
+func (w *linuxWebviewWindow) fitFrameWhenShown() {
+	C.window_notify_framed(w.gtkWindow(), C.uintptr_t(w.parent.id))
+}
+
+//export handleWindowFramed
+func handleWindowFramed(data C.uintptr_t) { windowFramed(uint(data)) }
+
+// windowX11Frame is the size of a mapped window's content, the size of that with the
+// window manager's frame, and the work area of its monitor. Only X11 can tell.
+func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int, workArea Rect, ok bool) {
+	var w, h, fw, fh C.int
+	var area C.GdkRectangle
+	if C.window_x11_frame((*C.GtkWindow)(window), &w, &h, &fw, &fh, &area) == 0 {
+		return 0, 0, 0, 0, Rect{}, false
+	}
+	return int(w), int(h), int(fw), int(fh), Rect{X: int(area.x), Y: int(area.y), Width: int(area.width), Height: int(area.height)}, true
 }
 
 //export handleFocusEnter

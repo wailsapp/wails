@@ -1,0 +1,99 @@
+# {{.ProjectName}}
+
+A tour of what moves in a native Wails application: presets, enter and exit, transitions
+and shaders, morphs, text, particles and glass. The whole of it is `main.go`, written by hand
+through the public API, so copy what you need. Wails draws it with the GPU, with no web
+frontend.
+
+Each page says what it shows. **Reduce motion** in the rail does what the system setting does.
+
+## Run
+
+```sh
+wails3 dev
+```
+
+Save a `.go` file and the application rebuilds and restarts.
+
+## See it without a window
+
+```sh
+wails3 shot
+```
+
+This draws the first window to `shot.png`. Add `--dark`, `--width`, `--height` or `--out`.
+
+## Let an agent use it
+
+```sh
+WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
+```
+
+In PowerShell on Windows:
+
+```powershell
+$env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
+```
+
+An AI agent can then connect to the MCP server at `http://127.0.0.1:8765/mcp` to inspect
+the running application, click, type, take a screenshot and read what happened.
+`AGENTS.md` explains how. It is off unless you set the address, because anything on your
+computer could reach it, and a production build does not contain it.
+
+## Find a widget
+
+```sh
+go doc github.com/wailsapp/wails/v3/pkg/fluidui
+go doc github.com/wailsapp/wails/v3/pkg/fluidui Element
+```
+
+`AGENTS.md` explains the project to AI agents, and is a short guide for people too.
+
+## Build
+
+```sh
+wails3 build
+```
+
+The application is in `bin/`.
+
+## Package
+
+```sh
+wails3 package
+```
+
+This makes a production build you can hand to someone, in `bin/`:
+
+- macOS: `{{.BinaryName}}.app`, signed ad hoc. Try it with `open bin/{{.BinaryName}}.app`.
+  Someone you send it to sees "Not Opened", with only Move to Trash and Done. System
+  Settings > Privacy & Security then lists it with an Open Anyway button, which has not
+  been tested. The real answer is a Developer ID certificate and notarization: put them
+  under `signing` and `notarization` in the `darwin` block of `wails.yaml`, then run
+  `wails3 sign`.
+- Windows: `{{.BinaryName}}.exe`, and an installer if NSIS is installed. Both carry the icon and
+  version.
+- Linux: `.deb`, `.rpm` and Arch packages, which install GTK 4 and WebKitGTK as
+  dependencies, and an AppImage that bundles them. The AppImage can only be made on Linux,
+  and needs an internet connection the first time; if it cannot be made you are told why,
+  and the packages are still there.
+
+The name, version and identifier come from `project` in `wails.yaml`. Everything a build
+generates goes in `.wails/`, which is yours to delete and is not in Git. The icons come
+from `build/appicon.png`, and the disk image's window shows
+`build/darwin/dmg-background.png`.
+
+## Requirements
+
+This project builds against the FluidUI folder you installed from, through the
+`replace` lines in `go.mod`, so keep that folder where it is. If you move this project,
+or that folder, run `wails3 edit toolkit` here to rewrite those lines.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project on Linux with no C compiler or GTK and
+WebKitGTK development packages. A plain `go build`, `go vet` or gopls does the same with the
+experimental `fluidui` tag. Without it, on a machine with a C compiler, they stop with a
+pkg-config error such as `Package 'webkitgtk-6.0' not found`. Run `go build -tags fluidui .`,
+or use the settings in `.vscode/` and `.zed/` that this project came with. For another
+editor, give gopls `buildFlags` of `-tags=fluidui`.

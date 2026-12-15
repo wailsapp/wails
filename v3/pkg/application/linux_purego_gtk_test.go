@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -273,11 +273,11 @@ func TestGTKWindowTitle(t *testing.T) {
 		t.Fatalf("title = %q", got)
 	}
 
-	// Frameless windows keep their title unset: setTitle is a no-op there.
+	// Frameless windows still need a title for task switchers and accessibility.
 	w.parent.options.Frameless = true
-	w.setTitle("hidden")
-	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "Wails coverage" {
-		t.Fatalf("frameless window title changed to %q", got)
+	w.setTitle("frameless")
+	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless" {
+		t.Fatalf("frameless window title = %q", got)
 	}
 }
 

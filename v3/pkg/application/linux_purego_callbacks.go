@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -77,7 +77,9 @@ var dispatchCallbackPtr = purego.NewCallback(func(data uintptr) uintptr {
 })
 
 func dispatchOnMainThread(id uint) {
-	g_idle_add(dispatchCallbackPtr, uintptr(id))
+	// Native GPU frame clocks can keep GTK's redraw priority continuously
+	// ready. Window commands and shutdown must not wait for an idle frame.
+	g_idle_add_full(gPriorityDefault, dispatchCallbackPtr, uintptr(id), 0)
 }
 
 // Signal handling (SA_ONSTACK fix, port of install_signal_handlers)
@@ -323,6 +325,10 @@ func setupWindowEventControllers(window, webview uintptr, winID uintptr) {
 	gtk_widget_add_controller(window, focusController)
 	signalConnect(focusController, "enter", handleFocusEnterPtr, winID)
 	signalConnect(focusController, "leave", handleFocusLeavePtr, winID)
+
+	if webview == 0 {
+		return
+	}
 
 	// Click gesture for webview (button press/release)
 	clickGesture := gtk_gesture_click_new()

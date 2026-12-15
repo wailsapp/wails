@@ -1,0 +1,254 @@
+// Package views holds the application's view and the state behind it.
+//
+// board.view.json pairs with type Board. The page, the headers and the New task
+// dialog are in the view. The cards are Go, in the three go-element nodes, because
+// dragging is a thing only Go can ask for: see card in this file. Everything still
+// moves through properties, so the view's counts follow by themselves.
+package views
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/animations"
+)
+
+// The three columns, as a task's Status says them.
+const (
+	todo  = "todo"
+	doing = "doing"
+	done  = "done"
+)
+
+const dragType = "application/task"
+
+// Task is one card.
+type Task struct {
+	ID     string `json:"id"`
+	Title  string `json:"title"`
+	Label  string `json:"label"`
+	Due    string `json:"due"`
+	Status string `json:"status"`
+}
+
+// Board is the state behind board.view.json.
+type Board struct {
+	Todo  fluidui.Property[[]Task]
+	Doing fluidui.Property[[]Task]
+	Done  fluidui.Property[[]Task]
+
+	TodoCount  fluidui.Property[string]
+	DoingCount fluidui.Property[string]
+	DoneCount  fluidui.Property[string]
+	Progress   fluidui.Property[float64]
+	Summary    fluidui.Property[string]
+
+	Filter fluidui.Property[string] // a label, or All
+
+	Adding   fluidui.Property[bool] // the dialog is open
+	NewTitle fluidui.Property[string]
+	NewLabel fluidui.Property[string]
+	NewDue   fluidui.Property[string]
+
+	// A drop arrives on the UI thread and an action on the window's queue, so the
+	// tasks need a lock that a view's properties do not.
+	mu  sync.Mutex
+	all []Task // in order: a column shows the tasks with its Status
+}
+
+func boardFile() (string, error) {
+	folder, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(folder, "{{.BinaryName}}", "board.json"), nil
+}
+
+// Load runs once, when the window first opens. A first run starts from the bundled
+// tasks.
+func (b *Board) Load() error {
+	path, err := boardFile()
+	if err != nil {
+		return err
+	}
+	saved, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		saved, err = Files.ReadFile("assets/sample-tasks.json")
+	}
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(saved, &b.all); err != nil {
+		return fmt.Errorf("read %s: %w", path, err)
+	}
+	b.Filter.Set("All")
+	b.show()
+	return nil
+}
+
+// TodoCards, DoingCards and DoneCards are the go-element nodes of the view.
+func (b *Board) TodoCards() fluidui.Element  { return b.column("todo-cards", todo, &b.Todo) }
+func (b *Board) DoingCards() fluidui.Element { return b.column("doing-cards", doing, &b.Doing) }
+func (b *Board) DoneCards() fluidui.Element  { return b.column("done-cards", done, &b.Done) }
+
+// column is one list of cards, which is also where a card can land at the end.
+func (b *Board) column(id, status string, tasks *fluidui.Property[[]Task]) fluidui.Element {
+	list := fluidui.List(id, tasks, func(t Task) fluidui.Element { return b.card(t) }).
+		Key(func(t Task) string { return t.ID }).Element
+	list.Widget.DropTypes = []string{dragType}
+	list.Widget.OnEvent = func(event fluidui.Event) {
+		if drag, ok := event.Value.(fluidui.DragEvent); ok && event.Type == fluidui.Drop {
+			b.move(drag.Data.(string), "", status)
+		}
+	}
+	return list.Grow(1)
+}
+
+// card is one task. Draggable makes it a thing that can be picked up, by pointer or
+// with space on the keyboard, and DropTypes makes it a place to land: a card dropped
+// on a card goes in front of it.
+func (b *Board) card(t Task) fluidui.Element {
+	card := fluidui.NewCard("card", fluidui.CardProps{},
+		fluidui.Text("title", t.Title).Weight(500),
+		fluidui.FlexRow("meta",
+			fluidui.NewBadge("label", t.Label, labelVariant(t.Label)),
+			fluidui.Text("due", t.Due).FontSize(12).Muted(),
+		).Gap(8),
+	).Gap(8).Padding(12).WithMotion(&fluidui.MotionSpec{
+		WhileHover: animations.NewProps().WithScale(1.015),
+	})
+	card.Widget.Draggable, card.Widget.DragType, card.Widget.DragData = true, dragType, t.ID
+	card.Widget.DropTypes = []string{dragType}
+	card.Widget.OnEvent = func(event fluidui.Event) {
+		if drag, ok := event.Value.(fluidui.DragEvent); ok && event.Type == fluidui.Drop {
+			b.move(drag.Data.(string), t.ID, t.Status)
+		}
+	}
+	return card
+}
+
+func labelVariant(label string) fluidui.Variant {
+	switch label {
+	case "Bug":
+		return fluidui.Destructive
+	case "Design":
+		return fluidui.Secondary
+	}
+	return fluidui.Outline
+}
+
+// move puts a task in front of another, or at the end of a column if before is
+// empty. This one method is the whole of drag and drop: the rest is showing it.
+func (b *Board) move(id, before, status string) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	from := slices.IndexFunc(b.all, func(t Task) bool { return t.ID == id })
+	if from < 0 || id == before {
+		return
+	}
+	task := b.all[from]
+	task.Status = status
+	rest := slices.Delete(slices.Clone(b.all), from, from+1)
+	to := len(rest)
+	if i := slices.IndexFunc(rest, func(t Task) bool { return t.ID == before }); i >= 0 {
+		to = i
+	}
+	b.all = slices.Insert(rest, to, task)
+	b.changed()
+}
+
+// Open shows the New task dialog.
+func (b *Board) Open() error {
+	b.NewTitle.Set("")
+	b.NewLabel.Set("Feature")
+	b.NewDue.Set(time.Now().AddDate(0, 0, 7).Format("2006-01-02"))
+	b.Adding.Set(true)
+	return nil
+}
+
+// Add is the dialog's form.
+func (b *Board) Add() error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	task := Task{ID: strconv.FormatInt(time.Now().UnixNano(), 36), Title: strings.TrimSpace(b.NewTitle.Get()), Label: b.NewLabel.Get(), Status: todo}
+	if due, err := time.Parse("2006-01-02", b.NewDue.Get()); err == nil {
+		task.Due = due.Format("2 Jan")
+	}
+	b.all = append(b.all, task)
+	b.Adding.Set(false)
+	return b.changed()
+}
+
+// Close leaves the dialog without adding anything.
+func (b *Board) Close() error {
+	b.Adding.Set(false)
+	return nil
+}
+
+// Filtered runs as the filter changes.
+func (b *Board) Filtered() error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.show()
+	return nil
+}
+
+// Clear removes every finished task.
+func (b *Board) Clear() error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.all = slices.DeleteFunc(b.all, func(t Task) bool { return t.Status == done })
+	return b.changed()
+}
+
+// show works out what each column holds, and everything said about them.
+func (b *Board) show() {
+	filter := b.Filter.Get()
+	columns := map[string][]Task{}
+	finished := 0
+	for _, task := range b.all {
+		if task.Status == done {
+			finished++
+		}
+		if filter == "All" || filter == "" || task.Label == filter {
+			columns[task.Status] = append(columns[task.Status], task)
+		}
+	}
+	b.Todo.Set(columns[todo])
+	b.Doing.Set(columns[doing])
+	b.Done.Set(columns[done])
+	b.TodoCount.Set(strconv.Itoa(len(columns[todo])))
+	b.DoingCount.Set(strconv.Itoa(len(columns[doing])))
+	b.DoneCount.Set(strconv.Itoa(len(columns[done])))
+	if len(b.all) > 0 {
+		b.Progress.Set(100 * float64(finished) / float64(len(b.all)))
+	}
+	b.Summary.Set(fmt.Sprintf("%d of %d finished", finished, len(b.all)))
+}
+
+// changed shows the tasks and writes them to disk.
+func (b *Board) changed() error {
+	b.show()
+	path, err := boardFile()
+	if err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(b.all, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, data, 0o644)
+}

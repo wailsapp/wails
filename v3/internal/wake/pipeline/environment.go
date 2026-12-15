@@ -330,10 +330,17 @@ func PlanBuildForHost(config manifest.Config, request Request, host HostCapabili
 			if !capability.SupportsHost(host.os) {
 				return Plan{}, annotateHostConfigurationError(config, node, fmt.Errorf("%s requires a %s host", operation, requiredHostName(capability.Hosts)))
 			}
-			if spec.Format == "appimage" && spec.GTKVersion != 0 && spec.Config.RuntimeRoot == "" && (host.os != "linux" || host.arch != spec.TargetArch) {
+			// As with NSIS, a native project goes on to the packages it can make.
+			if spec.Format == "appimage" && spec.GTKVersion != 0 && spec.Config.RuntimeRoot == "" && (host.os != "linux" || host.arch != spec.TargetArch) && !config.Project.Native {
 				return Plan{}, annotateHostConfigurationError(config, node, fmt.Errorf("%s requires packages.appimage.runtime_root containing the target Linux GTK/WebKit runtime", operation))
 			}
 			for index := range int(capability.ToolCount) {
+				// The stock installer is made in Go, and only a project that asks for what
+				// NSIS alone does needs NSIS. In a native project even that costs the
+				// installer only: the step stands down when it comes to run, and says why.
+				if spec.Format == "nsis" && (!NSISRequired(spec.Config) || config.Project.Native) {
+					break
+				}
 				if err := requireHostTools(host, operation, capability.RequiredTool(index)); err != nil {
 					return Plan{}, annotateHostConfigurationError(config, node, err)
 				}
@@ -661,4 +668,11 @@ func uniqueSorted(values []string) []string {
 func containsSorted(values []string, want string) bool {
 	index := sort.SearchStrings(values, want)
 	return index < len(values) && values[index] == want
+}
+
+// NSISRequired reports a Windows installer only NSIS can make: one from a script of the
+// project's own, with NSIS defines, or in a language other than English. The Go
+// installer makes every other.
+func NSISRequired(f manifest.PackageFormat) bool {
+	return f.Template != "" || len(f.Defines) > 0 || f.Language != "" && !strings.EqualFold(f.Language, "English")
 }

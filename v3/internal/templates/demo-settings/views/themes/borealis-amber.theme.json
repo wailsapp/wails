@@ -1,0 +1,16 @@
+{
+  "dark": {
+    "accent": "#78350f",
+    "accentForeground": "#fef3c7",
+    "primary": "#fbbf24"
+  },
+  "extends": "borealis",
+  "light": {
+    "accent": "#fef3c7",
+    "accentForeground": "#92400e",
+    "primary": "#b45309"
+  },
+  "tokens": {
+    "ring": "{primary}"
+  }
+}

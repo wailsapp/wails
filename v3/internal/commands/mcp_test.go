@@ -1,12 +1,17 @@
 package commands
 
 import (
+	"context"
+	"errors"
+	"fmt"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
+	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/stretchr/testify/require"
 )
 
@@ -157,4 +162,210 @@ func TestMCPInitRequiresExplicitExternalApproval(t *testing.T) {
 		Template:     "https://example.invalid/template",
 	})
 	require.ErrorContains(t, err, "allowExternal")
+}
+
+func checksFine(context.Context, string) (string, error) { return "[]", nil }
+
+func TestMCPViewWriteReportsWhatItDoesNotRefuse(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	problems := `[{"file":"views/a.view.json","node":"x","property":"type","message":"unknown type"}]`
+	server := &mcpServer{root: root, token: "secret", editCheck: func(context.Context, string) (string, error) {
+		return problems, errors.New("exit status 1")
+	}}
+	input := mcpViewWriteInput{mcpAuthInput: mcpAuthInput{Token: "secret"}, File: "views/a.view.json", Content: `{"type":"nonsense"}`}
+	_, result, err := server.viewWrite(t.Context(), nil, input)
+	require.NoError(t, err, "agents iterate through files that do not validate yet")
+	require.Equal(t, false, result["ok"])
+	require.Len(t, result["problems"], 1)
+	data, err := os.ReadFile(filepath.Join(root, "views", "a.view.json"))
+	require.NoError(t, err)
+	require.Equal(t, input.Content, string(data), "the file is written all the same")
+
+	server.editCheck = checksFine
+	_, result, err = server.viewWrite(t.Context(), nil, input)
+	require.NoError(t, err)
+	require.Equal(t, true, result["ok"])
+
+	server.editCheck = func(context.Context, string) (string, error) { return "no go.mod", errors.New("exit status 1") }
+	_, result, err = server.viewWrite(t.Context(), nil, input)
+	require.NoError(t, err)
+	require.Equal(t, false, result["ok"])
+	require.Contains(t, result["check_error"], "no go.mod", "a check that could not run is not a clean one")
+}
+
+func TestMCPViewToolsSayWhyAGoProjectHasNoViews(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	require.NoError(t, os.WriteFile(filepath.Join(root, "main.go"), []byte("package main\n"), 0o644))
+	server := &mcpServer{root: root, token: "secret"}
+	ctx, auth := t.Context(), mcpAuthInput{Token: "secret"}
+	for name, call := range map[string]func() error{
+		"read": func() error {
+			_, _, err := server.viewRead(ctx, nil, mcpViewFileInput{File: "views/a.view.json"})
+			return err
+		},
+		"write": func() error {
+			_, _, err := server.viewWrite(ctx, nil, mcpViewWriteInput{mcpAuthInput: auth, File: "views/a.view.json", Content: "{}"})
+			return err
+		},
+		"files": func() error {
+			_, _, err := server.viewFiles(ctx, nil, mcpReadPathInput{})
+			return err
+		},
+		"check": func() error {
+			_, _, err := server.viewCheck(ctx, nil, mcpReadPathInput{})
+			return err
+		},
+		"shot": func() error {
+			_, _, err := server.viewShot(ctx, nil, mcpViewShotInput{})
+			return err
+		},
+		"add property": func() error {
+			_, _, err := server.viewAddProperty(ctx, nil, mcpViewAddPropertyInput{mcpAuthInput: auth, Name: "a.B", Type: "string"})
+			return err
+		},
+		"add action": func() error {
+			_, _, err := server.viewAddAction(ctx, nil, mcpViewAddActionInput{mcpAuthInput: auth, Name: "a.B"})
+			return err
+		},
+		"method read": func() error {
+			_, _, err := server.viewMethodRead(ctx, nil, mcpViewMethodInput{Name: "a.B"})
+			return err
+		},
+		"method write": func() error {
+			_, _, err := server.viewMethodWrite(ctx, nil, mcpViewMethodWriteInput{mcpAuthInput: auth, Name: "a.B"})
+			return err
+		},
+		"remove": func() error {
+			_, _, err := server.viewRemoveProperty(ctx, nil, mcpViewRemoveInput{mcpAuthInput: auth, Name: "a.B"})
+			return err
+		},
+	} {
+		err := call()
+		require.ErrorContains(t, err, "written in Go", name)
+		require.ErrorContains(t, err, "WAILS_FLUIDUI_MCP", name)
+		require.ErrorContains(t, err, "wails3 shot", name)
+	}
+	require.NoDirExists(t, filepath.Join(root, "views"), "a refused tool must leave the project alone")
+}
+
+func TestMCPViewWriteOnlyTouchesViewFiles(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	server := &mcpServer{root: root, token: "secret", editCheck: checksFine}
+	write := func(token, file, content string) error {
+		_, _, err := server.viewWrite(t.Context(), nil, mcpViewWriteInput{mcpAuthInput: mcpAuthInput{Token: token}, File: file, Content: content})
+		return err
+	}
+	require.ErrorContains(t, write("wrong", "views/a.view.json", "{}"), "token")
+	for _, file := range []string{"main.go", "views/a.go", "views/../main.view.json", "views/views.manifest.json", "views/components/x/y.component.json", "../a.view.json"} {
+		require.ErrorContains(t, write("secret", file, "{}"), "not a view", file)
+	}
+	require.ErrorContains(t, write("secret", "views/a.view.json", "{"), "not valid JSON")
+	require.NoError(t, write("secret", "views/components/stat-tile.component.json", `{"version":1}`))
+	data, err := os.ReadFile(filepath.Join(root, "views", "components", "stat-tile.component.json"))
+	require.NoError(t, err)
+	require.JSONEq(t, `{"version":1}`, string(data))
+	entries, err := os.ReadDir(filepath.Join(root, "views", "components"))
+	require.NoError(t, err)
+	require.Len(t, entries, 1, "no temporary file should remain")
+
+	_, listed, err := server.viewFiles(t.Context(), nil, mcpReadPathInput{})
+	require.NoError(t, err)
+	require.Equal(t, []string{"views/components/stat-tile.component.json"}, listed["files"])
+	_, read, err := server.viewRead(t.Context(), nil, mcpViewFileInput{File: "views/components/stat-tile.component.json"})
+	require.NoError(t, err)
+	require.JSONEq(t, `{"version":1}`, read["content"].(string))
+}
+
+// wails3 init makes the project in a folder named after it, inside the directory given,
+// and the tool has to say where that is, or the agent looks in the wrong place.
+func TestMCPInitReturnsTheProjectItMade(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	var ran []string
+	server := &mcpServer{root: root, token: "secret", run: func(_ context.Context, _ string, args ...string) (string, error) {
+		ran = args
+		dir, name := "", ""
+		for i := 0; i+1 < len(args); i++ {
+			switch args[i] {
+			case "-d":
+				dir = args[i+1]
+			case "-n":
+				name = args[i+1]
+			}
+		}
+		project := filepath.Join(dir, name)
+		require.NoError(t, os.MkdirAll(project, 0o755))
+		require.NoError(t, os.WriteFile(filepath.Join(project, "go.mod"), []byte("module pulse\n"), 0o644))
+		require.NoError(t, os.WriteFile(filepath.Join(project, "wails.yaml"), []byte("name: pulse\n"), 0o644))
+		return "", nil
+	}}
+	for _, directory := range []string{"", "apps"} {
+		_, out, err := server.init(t.Context(), nil, mcpInitInput{mcpAuthInput: mcpAuthInput{Token: "secret"}, Name: "pulse", Directory: directory, Template: "fluid-starter"})
+		require.NoError(t, err)
+		require.Equal(t, filepath.Join(root, directory, "pulse"), out.Path)
+		require.True(t, out.GoModule, "it should describe the project, not the folder around it")
+		require.Contains(t, ran, "fluid-starter")
+	}
+}
+
+func TestMCPTemplatesListsTheNativeOnes(t *testing.T) {
+	_, out, err := (&mcpServer{}).templates(t.Context(), nil, mcpReadInput{})
+	require.NoError(t, err)
+	native := map[string]bool{}
+	for _, template := range out["templates"].([]templateListing) {
+		native[template.Name] = template.Native
+	}
+	for _, name := range []string{"fluid-starter", "fluid-sidebar", "views-blank"} {
+		require.True(t, native[name], name)
+	}
+	require.False(t, native["vanilla"])
+}
+
+func TestMCPProjectShotReturnsThePictureOrTheBuildError(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	picture := []byte("\x89PNG\r\n\x1a\nfake")
+	server := &mcpServer{root: root, token: "secret", run: func(_ context.Context, _ string, args ...string) (string, error) {
+		require.Equal(t, "shot", args[0])
+		require.Contains(t, args, "--dark")
+		require.Contains(t, args, "900")
+		out := args[slices.Index(args, "--out")+1]
+		return "", os.WriteFile(out, picture, 0o644)
+	}}
+	result, _, err := server.projectShot(t.Context(), nil, mcpProjectShotInput{Dark: true, Height: 900})
+	require.NoError(t, err)
+	require.Equal(t, picture, result.Content[0].(*mcp.ImageContent).Data)
+
+	build := "building...\n./main.go:45:31: undefined: Undefined\n./main.go:50:2: missing return"
+	server.run = func(context.Context, string, ...string) (string, error) { return build, errors.New("exit status 1") }
+	_, _, err = server.projectShot(t.Context(), nil, mcpProjectShotInput{})
+	require.ErrorContains(t, err, "main.go:45:31")
+	require.ErrorContains(t, err, "main.go:50:2", "every compiler message reaches the agent, not only the last line")
+}
+
+// The guide names every tool wails3 mcp has, so an agent's user can find each one.
+func TestMCPToolsAreAllInTheGuide(t *testing.T) {
+	guide, err := os.ReadFile(filepath.Join("..", "..", "..", "docs", "mpress", "content", "experimental", "constructor", "agents.md"))
+	if errors.Is(err, os.ErrNotExist) {
+		t.Skip("no docs beside this checkout")
+	}
+	require.NoError(t, err)
+	serverSide, clientSide := mcp.NewInMemoryTransports()
+	server := (&mcpServer{root: t.TempDir(), token: "secret"}).protocolServer()
+	serving, err := server.Connect(t.Context(), serverSide, nil)
+	require.NoError(t, err)
+	defer serving.Close()
+	client, err := mcp.NewClient(&mcp.Implementation{Name: "test"}, nil).Connect(t.Context(), clientSide, nil)
+	require.NoError(t, err)
+	defer client.Close()
+	tools, err := client.ListTools(t.Context(), nil)
+	require.NoError(t, err)
+	require.NotEmpty(t, tools.Tools)
+	for _, tool := range tools.Tools {
+		require.Contains(t, string(guide), "`"+tool.Name+"`", "constructor/agents.md does not name %s", tool.Name)
+	}
+	require.Contains(t, string(guide), fmt.Sprintf("It has %d tools.", len(tools.Tools)))
 }

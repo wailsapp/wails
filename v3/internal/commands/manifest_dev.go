@@ -12,6 +12,7 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -37,6 +38,13 @@ type manifestProcess struct {
 	done         chan struct{}
 	mu           sync.Mutex
 	err          error
+	// A debug run's process is Delve, which starts binary with args itself.
+	debug  *debugLaunch
+	binary string
+	args   []string
+	// targets are what Delve started, which a stop ends with Delve: Delve gives them
+	// a process group of their own, which ending Delve's does not reach.
+	targets []int
 }
 
 type manifestWatchSet struct {
@@ -108,9 +116,17 @@ func productionManifestDevOps(options ...*DevOptions) manifestDevOps {
 		},
 		binaryPath: manifestDevBinaryPath,
 		startApp: func(r, b, u string, p int, args []string) (*manifestProcess, error) {
+			if debug := devDebugLaunch(options...); debug != nil {
+				return startManifestDebugApp(debug, r, b, u, p, output, args...)
+			}
 			return startManifestReadyApp(r, b, u, p, output, args...)
 		},
-		waitStable:     waitForManifestRuntime,
+		waitStable: func(c context.Context, p *manifestProcess, t time.Duration) error {
+			if p.debug != nil {
+				t = debugReadinessWait
+			}
+			return waitForManifestRuntime(c, p, t)
+		},
 		startWatches:   startManifestWatches,
 		restartWatches: restartManifestWatches,
 		restoreFrontend: func(c context.Context, r string, cfg manifest.Config, p int, u, h string) (*manifestProcess, error) {
@@ -127,9 +143,20 @@ func checkManifestDevPort(host string, port int) error {
 	return listener.Close()
 }
 
-func runManifestDev(options *DevOptions) error {
+// runManifestDev runs a session until it is interrupted, stdin ends for a tool that
+// asked for that, or stopped closes: another run has been told to replace this one.
+func runManifestDev(options *DevOptions, stopped <-chan struct{}) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	ctx, cancel := cancelOnStdinEnd(ctx)
+	defer cancel()
+	go func() {
+		select {
+		case <-stopped:
+			cancel()
+		case <-ctx.Done():
+		}
+	}()
 	return runManifestDevContext(ctx, options)
 }
 
@@ -217,7 +244,15 @@ func runManifestDevContextWithOps(ctx context.Context, options *DevOptions, ops 
 	if !options.Plan {
 		controls = manifestDevInput(ctx)
 	}
-	err := dev.Run(ctx, dev.Options{Controls: controls, Profile: options.Profile, Target: options.Target, Plan: options.Plan, Secure: options.Secure, VitePort: options.VitePort, Host: options.Host, Output: output, Args: options.applicationArgs}, operations)
+	var freshRestart func()
+	// Phones run the app elsewhere, where the broker's loopback port is not.
+	if !options.Plan && !strings.HasPrefix(options.Target, "ios/") && !strings.HasPrefix(options.Target, "android/") {
+		if broker := keepStateAcrossRebuilds(&operations, options, output); broker != nil {
+			defer broker.Close()
+			freshRestart = func() { broker.Fresh(false) }
+		}
+	}
+	err := dev.Run(ctx, dev.Options{Controls: controls, Profile: options.Profile, Target: options.Target, Plan: options.Plan, Secure: options.Secure, VitePort: options.VitePort, Host: options.Host, Output: output, Args: options.applicationArgs, FreshRestart: freshRestart}, operations)
 	if err != nil {
 		output.Failure(0, "session", "failed", err, "")
 		return report.MarkReported(err)
@@ -280,7 +315,7 @@ func runManifestDevBuild(ctx context.Context, options *DevOptions, loaded *manif
 		"FRONTEND_DEVSERVER_URL=" + frontendURL,
 		wailsVitePort + "=" + strconv.Itoa(port),
 	}
-	return runManifestPipelineResult(manifestRunOptions{Force: dev.IsForcedRebuild(ctx), Context: ctx, Verb: "build", Loaded: loaded, TargetOS: goos, TargetArch: goarch, Environment: environment, Development: true, Tags: manifestDevTags(options)})
+	return runManifestPipelineResult(manifestRunOptions{Force: dev.IsForcedRebuild(ctx), Context: ctx, Verb: "build", Loaded: loaded, TargetOS: goos, TargetArch: goarch, Environment: environment, Development: true, Debug: options.Debug != "", Tags: manifestDevTags(options)})
 }
 
 func manifestDevTags(options *DevOptions) []string {
@@ -565,6 +600,9 @@ func startManifestAppWithArguments(root, binaryPath, frontendURL string, port in
 
 func restoreManifestWindowsApp(ctx context.Context, root string, previous *manifestProcess, frontendURL string, port int, output ...*dev.Output) (*manifestProcess, error) {
 	binaryPath := previous.cmd.Path
+	if previous.debug != nil {
+		binaryPath = previous.binary // the process was Delve
+	}
 	if err := producePathTransactional(binaryPath, ".backend-rollback-*", func(staged string) error {
 		return os.WriteFile(staged, previous.restartImage, 0o755)
 	}); err != nil {
@@ -572,11 +610,13 @@ func restoreManifestWindowsApp(ctx context.Context, root string, previous *manif
 	}
 	var process *manifestProcess
 	var err error
-	if previous.readiness != nil {
-		var out *dev.Output
-		if len(output) > 0 {
-			out = output[0]
-		}
+	var out *dev.Output
+	if len(output) > 0 {
+		out = output[0]
+	}
+	if previous.debug != nil {
+		process, err = startManifestDebugApp(previous.debug, root, binaryPath, frontendURL, port, out, previous.args...)
+	} else if previous.readiness != nil {
 		process, err = startManifestReadyApp(root, binaryPath, frontendURL, port, out, previous.cmd.Args[1:]...)
 	} else {
 		process, err = startManifestAppWithArguments(root, binaryPath, frontendURL, port, nil, previous.cmd.Args[1:], output...)
@@ -590,6 +630,9 @@ func restoreManifestWindowsApp(ctx context.Context, root string, previous *manif
 		wait = waitForManifestRuntime
 		timeout = 30 * time.Second
 	}
+	if process.debug != nil {
+		timeout = debugReadinessWait
+	}
 	if err := wait(ctx, process, timeout); err != nil {
 		process.stop(time.Second)
 		return nil, err
@@ -600,6 +643,12 @@ func startManifestProcess(dir, name string, env []string, args ...string) (*mani
 	return startManifestProcessOutput(nil, dir, name, env, args...)
 }
 func startManifestProcessOutput(output []*dev.Output, dir, name string, env []string, args ...string) (*manifestProcess, error) {
+	return startManifestProcessLabelled(output, filepath.Base(name), dir, name, env, args...)
+}
+
+// startManifestProcessLabelled runs name, with its output under label: a debugger's is
+// the application's.
+func startManifestProcessLabelled(output []*dev.Output, label, dir, name string, env []string, args ...string) (*manifestProcess, error) {
 	cmd := exec.CommandContext(context.Background(), name, args...)
 	cmd.Dir = dir
 	cmd.WaitDelay = 2 * time.Second
@@ -609,7 +658,7 @@ func startManifestProcessOutput(output []*dev.Output, dir, name string, env []st
 	cmd.Stdin = os.Stdin
 	var closeOutput func()
 	if len(output) > 0 && output[0] != nil {
-		stdout, stderr := output[0].Writer(filepath.Base(name), "stdout"), output[0].Writer(filepath.Base(name), "stderr")
+		stdout, stderr := output[0].Writer(label, "stdout"), output[0].Writer(label, "stderr")
 		cmd.Stdout, cmd.Stderr = stdout, stderr
 		closeOutput = func() { stdout.Close(); stderr.Close() }
 	}
@@ -621,7 +670,7 @@ func startManifestProcessOutput(output []*dev.Output, dir, name string, env []st
 		if closeOutput != nil {
 			closeOutput()
 		}
-		return nil, &dev.Diagnostic{Component: filepath.Base(name), Phase: "start", Command: cmd.Args, ExitCode: -1, Err: err}
+		return nil, &dev.Diagnostic{Component: label, Phase: "start", Command: cmd.Args, ExitCode: -1, Err: err}
 	}
 	result := &manifestProcess{cmd: cmd, done: make(chan struct{}), tail: tail}
 	go func() {
@@ -632,6 +681,7 @@ func startManifestProcessOutput(output []*dev.Output, dir, name string, env []st
 		// A wrapper may exit before its descendants. Clean its group immediately,
 		// before exposing completion, instead of signalling a stale PID in stop.
 		cleanup()
+		killDebugTargets(result)
 		result.mu.Lock()
 		result.err = waitErr
 		result.mu.Unlock()
@@ -670,6 +720,7 @@ func (p *manifestProcess) stopWithSignal(grace time.Duration, termination os.Sig
 	case <-p.done:
 		return
 	case <-time.After(grace):
+		killDebugTargets(p)
 		_ = killManifestProcess(p.cmd.Process)
 		<-p.done
 	}
@@ -752,6 +803,12 @@ func ignoreDevEventMatched(root string, config manifest.Config, ignored sourceig
 }
 
 func registerManifestWatches(root string, config manifest.Config, ignored sourceignore.Matcher, events chan<- notify.EventInfo) error {
+	if runtime.GOOS == "darwin" {
+		// FSEvents watches trees, and notify takes a folder below one it already watches
+		// for covered, so watching folder by folder sees only the root. Classify drops
+		// what is excluded.
+		return watchManifestDirectory(filepath.Join(root, "..."), events)
+	}
 	return filepath.WalkDir(root, func(current string, entry os.DirEntry, walkErr error) error {
 		if walkErr != nil {
 			return walkErr
@@ -788,8 +845,10 @@ func devPathExcluded(config manifest.Config, rel string) bool {
 			return true
 		}
 	}
-	paths := []string{config.Frontend.Directory}
-	paths = append(paths, config.Dev.Exclude...)
+	paths := slices.Clone(config.Dev.Exclude)
+	if !config.Frontend.Disabled { // a project with no frontend has no such folder to leave alone
+		paths = append(paths, config.Frontend.Directory)
+	}
 	for _, excluded := range paths {
 		clean := strings.Trim(filepath.ToSlash(excluded), "/")
 		if clean != "" && (rel == clean || strings.HasPrefix(rel, clean+"/")) {

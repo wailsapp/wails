@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "requires": ["wails.native-views/1"],
+  "name": "Backgrounds",
+  "theme": { "family": "borealis", "mode": "light" },
+  "windows": [{
+    "id": "main", "name": "Backgrounds", "title": "Backgrounds", "width": 700, "height": 760,
+    "root": { "id": "page", "type": "page",
+      "style": { "background": "url(dots.png)", "background-color": "var(--w-bg)" },
+      "children": [
+        { "id": "top", "type": "row", "props": { "gap": "12px" }, "children": [
+          { "id": "title", "type": "heading", "props": { "text": "Backgrounds", "level": 3 } },
+          { "id": "theme", "type": "theme-toggle", "props": { "variant": "switch" } }
+        ]},
+        { "id": "columns", "type": "row", "props": { "gap": "24px" }, "children": [
+          { "id": "panels", "type": "go-element", "props": { "slot": "demo.panels" }, "style": { "width": "200px" } },
+          { "id": "view", "type": "column", "props": { "gap": "8px" }, "style": { "width": "400px" }, "children": [
+            { "id": "css-angle", "type": "column", "props": { "padding": "8px" },
+              "style": { "height": "72px", "border-radius": "12px", "background": "linear-gradient(135deg, var(--w-accent), #7c3aed, var(--w-surface))" },
+              "children": [{ "id": "css-angle-label", "type": "text", "props": { "text": "linear-gradient(135deg, ...)" } }] },
+            { "id": "css-side", "type": "column", "props": { "padding": "8px" },
+              "style": { "height": "72px", "border-radius": "12px", "background": "linear-gradient(to right, #0ea5e9, #22c55e 40%, #eab308)", "color": "#ffffff" },
+              "children": [{ "id": "css-side-label", "type": "text", "props": { "text": "to right, with a stop at 40%" } }] },
+            { "id": "css-circle", "type": "column", "props": { "padding": "8px" },
+              "style": { "height": "72px", "border-radius": "36px", "background": "radial-gradient(circle at 25% 75%, #fde68a, #f97316 45%, var(--w-bg))" },
+              "children": [{ "id": "css-circle-label", "type": "text", "props": { "text": "radial-gradient(circle at 25% 75%, ...)" } }] },
+            { "id": "css-cover", "type": "column", "props": { "padding": "8px" },
+              "style": { "height": "88px", "border-radius": "20px", "background": "url(photo.png)", "background-size": "cover", "background-position": "center", "background-repeat": "no-repeat", "color": "#ffffff", "box-shadow": "0 6px 20px #00000055" },
+              "children": [{ "id": "css-cover-label", "type": "text", "props": { "text": "url(photo.png) with cover" } }] },
+            { "id": "css-tile", "type": "column", "props": { "padding": "8px" },
+              "style": { "height": "72px", "border-radius": "12px", "border": "1px solid var(--w-border)", "background": "var(--w-surface) url(dots.png)", "background-repeat": "repeat-x" },
+              "children": [{ "id": "css-tile-label", "type": "text", "props": { "text": "A color under repeat-x" } }] },
+            { "id": "css-scrim", "type": "column", "props": { "padding": "8px" },
+              "style": { "height": "72px", "border-radius": "12px", "background": "url(dots.png), var(--w-surface-2) linear-gradient(90deg, #7c3aed88, #7c3aed00)" },
+              "children": [{ "id": "css-scrim-label", "type": "text", "props": { "text": "Image, gradient and color together" } }] }
+          ]}
+        ]}
+      ]
+    }
+  }]
+}

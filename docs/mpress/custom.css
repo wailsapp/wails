@@ -452,3 +452,34 @@ html[data-theme="light"] .docs-page .mpress-admonition-danger { --notice: hsl(33
 }
 .blog-article-page .blog-article { max-width: 820px; }
 .blog-article-page .blog-article-body > p { max-width: none; }
+
+/* A screenshot comes as a pair, its address ending ?theme=dark or ?theme=light, and the
+   page shows the one that matches the theme it is in, the system's included. */
+html[data-theme="light"] img[src$="?theme=dark"],
+html[data-theme="dark"] img[src$="?theme=light"] { display: none; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] img[src$="?theme=light"],
+  html:not([data-theme]) img[src$="?theme=light"] { display: none; }
+}
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] img[src$="?theme=dark"],
+  html:not([data-theme]) img[src$="?theme=dark"] { display: none; }
+}
+
+/* Go is indented with tabs: show them four columns wide, as editors do. */
+pre, code { tab-size: 4; -moz-tab-size: 4; }
+
+/* A component's picture in the reference, shown larger than life: as wide as it is, up to
+   the text column. One wider than the column is cut off there, its right edge fading. */
+.docs-page figure.component-shot {
+  margin: 1.5rem 0;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.docs-page figure.component-shot img { max-width: none; height: auto; vertical-align: top; }
+.docs-page figure.component-shot.wide {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+}

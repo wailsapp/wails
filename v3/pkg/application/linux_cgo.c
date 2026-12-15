@@ -1,9 +1,10 @@
-//go:build linux && !android && !gtk3 && !purego && !server
+//go:build linux && !android && !gtk3 && !purego && !fluidui && !server
 
 #include "linux_cgo.h"
 
 #ifdef GDK_WINDOWING_X11
 #include <gdk/x11/gdkx.h>
+#include <X11/Xatom.h>
 #include <dlfcn.h>
 
 // Function pointer types for Xlib functions loaded at runtime via dlsym.
@@ -14,12 +15,16 @@ typedef int (*WailsXFlushFunc)(Display*);
 typedef Bool (*WailsXTranslateCoordinatesFunc)(Display*, Window, Window, int, int, int*, int*, Window*);
 typedef Status (*WailsXSendEventFunc)(Display*, Window, Bool, long, XEvent*);
 typedef Atom (*WailsXInternAtomFunc)(Display*, const char*, Bool);
+typedef int (*WailsXGetWindowPropertyFunc)(Display*, Window, Atom, long, long, Bool, Atom, Atom*, int*, unsigned long*, unsigned long*, unsigned char**);
+typedef int (*WailsXFreeFunc)(void*);
 
 static WailsXMoveWindowFunc wails_XMoveWindow = NULL;
 static WailsXFlushFunc wails_XFlush = NULL;
 static WailsXTranslateCoordinatesFunc wails_XTranslateCoordinates = NULL;
 static WailsXSendEventFunc wails_XSendEvent = NULL;
 static WailsXInternAtomFunc wails_XInternAtom = NULL;
+static WailsXGetWindowPropertyFunc wails_XGetWindowProperty = NULL;
+static WailsXFreeFunc wails_XFree = NULL;
 static gboolean x11_funcs_resolved = FALSE;
 
 static void resolve_x11_funcs(void) {
@@ -30,7 +35,23 @@ static void resolve_x11_funcs(void) {
     wails_XTranslateCoordinates = (WailsXTranslateCoordinatesFunc)dlsym(RTLD_DEFAULT, "XTranslateCoordinates");
     wails_XSendEvent = (WailsXSendEventFunc)dlsym(RTLD_DEFAULT, "XSendEvent");
     wails_XInternAtom = (WailsXInternAtomFunc)dlsym(RTLD_DEFAULT, "XInternAtom");
+    wails_XGetWindowProperty = (WailsXGetWindowPropertyFunc)dlsym(RTLD_DEFAULT, "XGetWindowProperty");
+    wails_XFree = (WailsXFreeFunc)dlsym(RTLD_DEFAULT, "XFree");
 }
+
+// GTK 4.18 deprecated its X11 calls, and X11 stays supported here for as long as GTK
+// has it. They are made only in these helpers, so a build is quiet without a blanket
+// flag that would also hide any other deprecation.
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+static Display *x11_display(GdkDisplay *display) { return gdk_x11_display_get_xdisplay(display); }
+static Window x11_window(GdkSurface *surface) { return gdk_x11_surface_get_xid(GDK_X11_SURFACE(surface)); }
+static void x11_clear_user_time(GdkSurface *surface) { gdk_x11_surface_set_user_time(surface, 0); }
+static gboolean x11_work_area(GdkMonitor *monitor, GdkRectangle *area) {
+    if (!GDK_IS_X11_MONITOR(monitor)) return FALSE;
+    gdk_x11_monitor_get_workarea(monitor, area);
+    return TRUE;
+}
+G_GNUC_END_IGNORE_DEPRECATIONS
 #endif
 
 #ifdef WAILS_GTK_DEBUG
@@ -61,7 +82,9 @@ static gboolean dispatchCallback(gpointer data) {
 void dispatchOnMainThread(unsigned int id) {
     CallbackID *args = malloc(sizeof(CallbackID));
     args->value = id;
-    g_idle_add((GSourceFunc)dispatchCallback, (gpointer)args);
+    // Native GPU frame clocks can keep GTK's redraw priority continuously
+    // ready. Window commands and shutdown must not wait for an idle frame.
+    g_idle_add_full(G_PRIORITY_DEFAULT, (GSourceFunc)dispatchCallback, (gpointer)args, NULL);
 }
 
 // ============================================================================
@@ -456,6 +479,8 @@ void setupWindowEventControllers(GtkWindow *window, GtkWidget *webview, uintptr_
     gtk_widget_add_controller(GTK_WIDGET(window), focus_controller);
     g_signal_connect(focus_controller, "enter", G_CALLBACK(handleFocusEnter), (gpointer)winID);
     g_signal_connect(focus_controller, "leave", G_CALLBACK(handleFocusLeave), (gpointer)winID);
+
+    if (webview == NULL) return;
 
     // Click gesture for webview (button press/release)
     GtkGesture *click_gesture = gtk_gesture_click_new();
@@ -1018,6 +1043,29 @@ void clipboard_free_text(char *text) {
 // Window position (X11 only)
 // ============================================================================
 
+// window_show_inactive maps a window without asking for focus: a user time of zero
+// is how a client tells an X11 window manager not to give it any, and present would
+// ask for it. Wayland has no such word, so what happens there is the compositor's.
+void window_show_inactive(GtkWindow *window) {
+#ifdef GDK_WINDOWING_X11
+    gtk_widget_realize(GTK_WIDGET(window));
+    GtkNative *native = gtk_widget_get_native(GTK_WIDGET(window));
+    GdkSurface *surface = native == NULL ? NULL : gtk_native_get_surface(native);
+    if (surface != NULL && GDK_IS_X11_SURFACE(surface)) {
+        x11_clear_user_time(surface);
+    }
+#endif
+    gtk_widget_set_visible(GTK_WIDGET(window), TRUE);
+    window_apply_pending_always_on_top(window);
+    // A window manager raises what it maps, focused or not, and this one is to stay
+    // out of the way. Lowering is a request, so a Wayland compositor may not.
+    GtkNative *shown = gtk_widget_get_native(GTK_WIDGET(window));
+    GdkSurface *mapped = shown == NULL ? NULL : gtk_native_get_surface(shown);
+    if (mapped != NULL && GDK_IS_TOPLEVEL(mapped)) {
+        gdk_toplevel_lower(GDK_TOPLEVEL(mapped));
+    }
+}
+
 void window_move_x11(GtkWindow *window, int x, int y) {
 #ifdef GDK_WINDOWING_X11
     GtkNative *native = gtk_widget_get_native(GTK_WIDGET(window));
@@ -1032,10 +1080,107 @@ void window_move_x11(GtkWindow *window, int x, int y) {
     resolve_x11_funcs();
     if (wails_XMoveWindow == NULL) return;
 
-    Display *xdisplay = gdk_x11_display_get_xdisplay(display);
-    Window xwindow = gdk_x11_surface_get_xid(GDK_X11_SURFACE(surface));
+    Display *xdisplay = x11_display(display);
+    Window xwindow = x11_window(surface);
     wails_XMoveWindow(xdisplay, xwindow, x, y);
     if (wails_XFlush != NULL) wails_XFlush(xdisplay);
+#endif
+}
+
+// window_x11_frame reads what fitting a mapped window needs: the size of its content,
+// the size of that with the window manager's frame, and the work area of its monitor.
+// It returns FALSE where they cannot be known, which is everywhere but X11. A window
+// manager that draws no frame has no extents, and the frame is then the content.
+gboolean window_x11_frame(GtkWindow *window, int *width, int *height, int *frame_width, int *frame_height, GdkRectangle *area) {
+#ifdef GDK_WINDOWING_X11
+    GtkNative *native = gtk_widget_get_native(GTK_WIDGET(window));
+    GdkSurface *surface = native == NULL ? NULL : gtk_native_get_surface(native);
+    if (surface == NULL) return FALSE;
+
+    GdkDisplay *display = gdk_surface_get_display(surface);
+    if (!GDK_IS_X11_DISPLAY(display)) return FALSE;
+
+    GdkMonitor *monitor = gdk_display_get_monitor_at_surface(display, surface);
+    if (monitor == NULL || !x11_work_area(monitor, area)) return FALSE;
+
+    *width = gdk_surface_get_width(surface);
+    *height = gdk_surface_get_height(surface);
+    *frame_width = *width;
+    *frame_height = *height;
+
+    resolve_x11_funcs();
+    if (wails_XGetWindowProperty == NULL || wails_XInternAtom == NULL || wails_XFree == NULL) return TRUE;
+
+    Display *xdisplay = x11_display(display);
+    Atom type;
+    int format;
+    unsigned long count, remaining;
+    unsigned char *data = NULL;
+    Atom extents = wails_XInternAtom(xdisplay, "_NET_FRAME_EXTENTS", False);
+    if (wails_XGetWindowProperty(xdisplay, x11_window(surface), extents, 0, 4, False, XA_CARDINAL,
+                                 &type, &format, &count, &remaining, &data) == Success && data != NULL) {
+        if (type == XA_CARDINAL && format == 32 && count == 4) {
+            const long *sides = (const long *)data; // left, right, top, bottom
+            *frame_width += (int)(sides[0] + sides[1]);
+            *frame_height += (int)(sides[2] + sides[3]);
+        }
+        wails_XFree(data);
+    }
+    return TRUE;
+#else
+    return FALSE;
+#endif
+}
+
+// A window manager frames a window a moment after GDK calls it mapped, and GDK has no
+// signal for that, so this looks for the frame. One that never comes is not a fault: a
+// window manager may draw none, and then the content is the whole window.
+#define WINDOW_FRAME_CHECKS 40
+#define WINDOW_FRAME_CHECK_MS 50
+
+typedef struct {
+    GtkWindow *window;
+    uintptr_t id;
+    int checks;
+} WindowFrameWait;
+
+static gboolean check_window_frame(gpointer data) {
+    WindowFrameWait *wait = data;
+    int width = 0, height = 0, frame_width = 0, frame_height = 0;
+    GdkRectangle area;
+    gboolean framed = window_x11_frame(wait->window, &width, &height, &frame_width, &frame_height, &area) &&
+                      width > 1 && height > 1 && (frame_width > width || frame_height > height);
+    if (!framed && --wait->checks > 0) return G_SOURCE_CONTINUE;
+    if (framed) handleWindowFramed(wait->id);
+    g_object_unref(wait->window);
+    g_free(wait);
+    return G_SOURCE_REMOVE;
+}
+
+static void on_surface_mapped(GdkSurface *surface, GParamSpec *pspec, gpointer data) {
+    if (!gdk_surface_get_mapped(surface)) return;
+    g_signal_handlers_disconnect_by_func(surface, G_CALLBACK(on_surface_mapped), data);
+    WindowFrameWait *wait = data;
+    g_timeout_add(WINDOW_FRAME_CHECK_MS, check_window_frame, wait);
+}
+
+static void on_window_realized_for_frame(GtkWidget *widget, gpointer data) {
+    g_signal_handlers_disconnect_by_func(widget, G_CALLBACK(on_window_realized_for_frame), data);
+    GdkSurface *surface = gtk_native_get_surface(GTK_NATIVE(widget));
+    if (surface != NULL) g_signal_connect(surface, "notify::mapped", G_CALLBACK(on_surface_mapped), data);
+}
+
+// window_notify_framed calls handleWindowFramed once, when the window is first on screen
+// with a frame around it. Only X11 reports one, so anywhere else it never calls.
+void window_notify_framed(GtkWindow *window, uintptr_t winID) {
+#ifdef GDK_WINDOWING_X11
+    if (!GDK_IS_X11_DISPLAY(gtk_widget_get_display(GTK_WIDGET(window)))) return;
+    WindowFrameWait *wait = g_new0(WindowFrameWait, 1);
+    wait->window = g_object_ref(window);
+    wait->id = winID;
+    wait->checks = WINDOW_FRAME_CHECKS;
+    if (gtk_widget_get_realized(GTK_WIDGET(window))) on_window_realized_for_frame(GTK_WIDGET(window), wait);
+    else g_signal_connect(window, "realize", G_CALLBACK(on_window_realized_for_frame), wait);
 #endif
 }
 
@@ -1055,8 +1200,8 @@ void window_get_position_x11(GtkWindow *window, int *x, int *y) {
     resolve_x11_funcs();
     if (wails_XTranslateCoordinates == NULL) return;
 
-    Display *xdisplay = gdk_x11_display_get_xdisplay(display);
-    Window xwindow = gdk_x11_surface_get_xid(GDK_X11_SURFACE(surface));
+    Display *xdisplay = x11_display(display);
+    Window xwindow = x11_window(surface);
 
     Window child;
     Window root = DefaultRootWindow(xdisplay);
@@ -1086,8 +1231,8 @@ static void window_send_always_on_top_x11(GtkWindow *window, gboolean always_on_
     resolve_x11_funcs();
     if (wails_XSendEvent == NULL || wails_XInternAtom == NULL) return;
 
-    Display *xdisplay = gdk_x11_display_get_xdisplay(display);
-    Window xwindow = gdk_x11_surface_get_xid(GDK_X11_SURFACE(surface));
+    Display *xdisplay = x11_display(display);
+    Window xwindow = x11_window(surface);
     Window root = DefaultRootWindow(xdisplay);
 
     Atom net_wm_state = wails_XInternAtom(xdisplay, "_NET_WM_STATE", False);

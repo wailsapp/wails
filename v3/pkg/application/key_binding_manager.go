@@ -14,11 +14,18 @@ func newKeyBindingManager(app *App) *KeyBindingManager {
 	}
 }
 
-// Add adds a key binding
+// Add adds a key binding. An accelerator is any spelling parseAccelerator takes, such
+// as "ctrl+k", "CmdOrCtrl+Shift+P" or "F2". One it cannot read is reported as an error
+// and binds nothing.
 func (kbm *KeyBindingManager) Add(accelerator string, callback func(window Window)) {
+	parsed, err := parseAccelerator(accelerator)
+	if err != nil {
+		kbm.app.error("invalid key binding: %w", err)
+		return
+	}
 	kbm.app.keyBindingsLock.Lock()
 	defer kbm.app.keyBindingsLock.Unlock()
-	kbm.app.keyBindings[accelerator] = callback
+	kbm.app.keyBindings[parsed.String()] = callback
 }
 
 // addMenuBinding keeps native menu shortcuts separate from user key bindings.
@@ -38,6 +45,9 @@ func (kbm *KeyBindingManager) removeMenuBinding(item *MenuItem) {
 
 // Remove removes a key binding
 func (kbm *KeyBindingManager) Remove(accelerator string) {
+	if parsed, err := parseAccelerator(accelerator); err == nil {
+		accelerator = parsed.String()
+	}
 	kbm.app.keyBindingsLock.Lock()
 	defer kbm.app.keyBindingsLock.Unlock()
 	delete(kbm.app.keyBindings, accelerator)
@@ -60,6 +70,15 @@ func (kbm *KeyBindingManager) Process(accelerator string, window Window) bool {
 		return true
 	}
 	return false
+}
+
+// bound reports whether Process would do anything with accelerator in window.
+func (kbm *KeyBindingManager) bound(accelerator string, window Window) bool {
+	kbm.app.keyBindingsLock.RLock()
+	callback := kbm.app.keyBindings[accelerator]
+	item := kbm.menuBindings[accelerator]
+	kbm.app.keyBindingsLock.RUnlock()
+	return callback != nil || item != nil && !suppressesApplicationMenuItem(window, kbm.app.applicationMenu, item)
 }
 
 // KeyBinding represents a key binding with its accelerator and callback

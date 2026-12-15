@@ -23,6 +23,6 @@ type ToolMSIX struct {
 	IconPath       string `name:"icon" description:"Source image for MSIX application icons" default:""`
 
 	// Tool selection
-	UseMsixPackagingTool bool `name:"use-msix-tool" description:"Use the Microsoft MSIX Packaging Tool for packaging" default:"false"`
-	UseMakeAppx          bool `name:"use-makeappx" description:"Use MakeAppx.exe for packaging" default:"true"`
+	UseMsixPackagingTool bool `name:"use-msix-tool" description:"Use the Microsoft MSIX Packaging Tool for packaging (Windows only)" default:"false"`
+	UseMakeAppx          bool `name:"use-makeappx" description:"Accepted for older Taskfiles: the package is written in Go, on any system, with no Windows SDK" default:"true"`
 }

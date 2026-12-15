@@ -1,0 +1,44 @@
+# {{.ProjectName}}
+
+A chat that answers from a local data source: a bird guide in one JSON file, with no
+account and no network. Ask what a kingfisher eats, which birds live by rivers, or choose
+a bird on the left. Wails draws it with the GPU, with no web frontend.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `views/guide.go` is everything that answers. `Answer` is a keyword search over
+  `views/assets/birds.json`. To use a real model, change that method and nothing else.
+- `ask` in `views/chat.go` shows how a slow reply stays out of the way: the action
+  returns, a goroutine does the waiting, and each word is one `Set` on a property the
+  message is bound to.
+- `Conversation` is a `go-element` holding a `ui.MessageScroller`, because messages are
+  different heights and a list's rows are not. The canvas shows a stand-in there.
+- `Post` in `main.go` comes from the view. It runs a function on the UI thread, which
+  is where a widget may be added.
+- `bubble` in `views/chat.go` is a `ui.Card` holding a `ui.Text`: text wraps at the
+  width it is given, so a long message wraps inside the bubble's 78%.
+- `Looking it up` shows and hides through its `motion` key, and each message comes in
+  with a `ui.MotionSpec`.
+- `views/guide_test.go` tests the answers with no window.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project on Linux with no C compiler or GTK and
+WebKitGTK development packages. A plain `go build`, `go vet` or gopls does the same with the
+experimental `fluidui` tag. Without it, on a machine with a C compiler, they stop with a
+pkg-config error such as `Package 'webkitgtk-6.0' not found`. Run `go build -tags fluidui .`,
+or use the settings in `.vscode/` and `.zed/` that this project came with. For another
+editor, give gopls `buildFlags` of `-tags=fluidui`.

@@ -1,0 +1,43 @@
+# {{.ProjectName}}
+
+A settings window: a profile form, notifications, and an Appearance page where the skin,
+light or dark and the accent colour change the whole window as you choose them. **Save**
+writes it all to disk. Wails draws it with the GPU, with no web frontend.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `views/settings.view.json` has every control bound two-way to a field of `Settings`
+  in `views/settings.go`, so `Save` only has to write those fields down.
+- `required`, `requiredMessage` and `inputType` on the fields in the view are all the
+  validation there is. The form's `submit` does not fire until they pass.
+- `ApplyLook` in `main.go` is two calls on the view, `SetFamily` and `SetAppearance`.
+- Each accent is a file in `views/themes`, such as `borealis-teal.theme.json`, which
+  needs no compile. Change a colour while `wails3 dev` runs, or add a file.
+- `views/components/setting-row.component.json` is a custom component with no compile,
+  and its `slot` is where each row's control goes.
+- `Open` runs in `main.go`, before the window exists, so the window opens in the look you
+  saved rather than changing to it.
+- `Unsaved` shows and hides through its `motion` key, driven by the `Changed` property.
+- `wails3 constructor` opens the view. The Connections graph shows what is wired to what.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project on Linux with no C compiler or GTK and
+WebKitGTK development packages. A plain `go build`, `go vet` or gopls does the same with the
+experimental `fluidui` tag. Without it, on a machine with a C compiler, they stop with a
+pkg-config error such as `Package 'webkitgtk-6.0' not found`. Run `go build -tags fluidui .`,
+or use the settings in `.vscode/` and `.zed/` that this project came with. For another
+editor, give gopls `buildFlags` of `-tags=fluidui`.

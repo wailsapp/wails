@@ -1,0 +1,43 @@
+# {{.ProjectName}}
+
+A small task board. Drag a card to another column or between two cards, add one with
+**New task**, and filter by label. The board is saved as you change it. Wails draws it
+with the GPU, with no web frontend, and it starts with sample tasks.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `views/board.view.json` holds the page, the column headers and the dialog.
+  `views/board.go` holds the state and actions. `wails3 constructor` shows the view, and
+  the Connections graph shows what is wired to what.
+- The cards are a `go-element` in each column, so the canvas shows a stand-in where they
+  go. `TodoCards` and its neighbours in `views/board.go` build them, with `ui.List`.
+- `card` is all a drag takes: `Draggable`, `DragType` and `DragData` to pick a card up,
+  `DropTypes` to land on one. `move` is the one method that changes the order. A focused
+  card can be picked up with space too.
+- `views/board_test.go` drags a card with no window open.
+- `views/components/column-header.component.json` is a custom component with no compile.
+  Its `count` is bound to Go in the view. Change it while `wails3 dev` runs.
+- Tasks are saved to `board.json` in your configuration folder.
+  `views/assets/sample-tasks.json` is what a first run starts from.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project on Linux with no C compiler or GTK and
+WebKitGTK development packages. A plain `go build`, `go vet` or gopls does the same with the
+experimental `fluidui` tag. Without it, on a machine with a C compiler, they stop with a
+pkg-config error such as `Package 'webkitgtk-6.0' not found`. Run `go build -tags fluidui .`,
+or use the settings in `.vscode/` and `.zed/` that this project came with. For another
+editor, give gopls `buildFlags` of `-tags=fluidui`.

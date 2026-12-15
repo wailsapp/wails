@@ -30,6 +30,11 @@ Unicode true
 ####
 ## !define REQUEST_EXECUTION_LEVEL "admin"            # Default "admin"  see also https://nsis.sourceforge.io/Docs/Chapter4.html
 ## !define WAILS_INSTALL_SCOPE     "user"             # Default "machine" - set to "user" for per-user install ($LOCALAPPDATA) without UAC prompt
+## !define WAILS_LANGUAGE          "Welsh"            # Default "English" - the name of one of NSIS's language files
+## !define WAILS_LICENSE_FILE      "eula.txt"         # Default none - adds a page that asks for this license to be accepted
+## !define WAILS_INSTALL_DIRECTORY "Acme\Notes"       # Default "Company\Product" for machine, "Product" for user
+## !define WAILS_NO_DESKTOP_SHORTCUT                  # Default is to make one
+## !define WAILS_NO_START_MENU_SHORTCUT               # Default is to make one
 ####
 ## Include the wails tools
 ####
@@ -58,14 +63,19 @@ ManifestDPIAware true
 !define MUI_ABORTWARNING # This will warn the user if they exit from the installer.
 
 !insertmacro MUI_PAGE_WELCOME # Welcome to the installer page.
-# !insertmacro MUI_PAGE_LICENSE "resources\eula.txt" # Adds a EULA page to the installer
+!ifdef WAILS_LICENSE_FILE
+    !insertmacro MUI_PAGE_LICENSE "${WAILS_LICENSE_FILE}" # Adds a EULA page to the installer
+!endif
 !insertmacro MUI_PAGE_DIRECTORY # In which folder install page.
 !insertmacro MUI_PAGE_INSTFILES # Installing page.
 !insertmacro MUI_PAGE_FINISH # Finished installation page.
 
 !insertmacro MUI_UNPAGE_INSTFILES # Uninstalling page
 
-!insertmacro MUI_LANGUAGE "English" # Set the Language of the installer
+!ifndef WAILS_LANGUAGE
+    !define WAILS_LANGUAGE "English"
+!endif
+!insertmacro MUI_LANGUAGE "${WAILS_LANGUAGE}" # Set the Language of the installer
 
 ## The following two statements can be used to sign the installer and the uninstaller. The path to the binaries are provided in %1
 #!uninstfinalize 'signtool --file "%1"'
@@ -74,9 +84,17 @@ ManifestDPIAware true
 Name "${INFO_PRODUCTNAME}"
 OutFile "..\..\..\bin\${INFO_PROJECTNAME}-${ARCH}-installer.exe" # Name of the installer's file.
 !if "${WAILS_INSTALL_SCOPE}" == "user"
-    InstallDir "$LOCALAPPDATA\Programs\${INFO_PRODUCTNAME}"
+    !ifdef WAILS_INSTALL_DIRECTORY
+        InstallDir "$LOCALAPPDATA\Programs\${WAILS_INSTALL_DIRECTORY}"
+    !else
+        InstallDir "$LOCALAPPDATA\Programs\${INFO_PRODUCTNAME}"
+    !endif
 !else
-    InstallDir "$PROGRAMFILES64\${INFO_COMPANYNAME}\${INFO_PRODUCTNAME}"
+    !ifdef WAILS_INSTALL_DIRECTORY
+        InstallDir "$PROGRAMFILES64\${WAILS_INSTALL_DIRECTORY}"
+    !else
+        InstallDir "$PROGRAMFILES64\${INFO_COMPANYNAME}\${INFO_PRODUCTNAME}"
+    !endif
 !endif
 ShowInstDetails show # This will always show the installation details.
 
@@ -93,8 +111,12 @@ Section
     
     !insertmacro wails.files
 
-    CreateShortcut "$SMPROGRAMS\${INFO_PRODUCTNAME}.lnk" "$INSTDIR\${PRODUCT_EXECUTABLE}"
-    CreateShortCut "$DESKTOP\${INFO_PRODUCTNAME}.lnk" "$INSTDIR\${PRODUCT_EXECUTABLE}"
+    !ifndef WAILS_NO_START_MENU_SHORTCUT
+        CreateShortcut "$SMPROGRAMS\${INFO_PRODUCTNAME}.lnk" "$INSTDIR\${PRODUCT_EXECUTABLE}"
+    !endif
+    !ifndef WAILS_NO_DESKTOP_SHORTCUT
+        CreateShortCut "$DESKTOP\${INFO_PRODUCTNAME}.lnk" "$INSTDIR\${PRODUCT_EXECUTABLE}"
+    !endif
 
     !insertmacro wails.associateFiles
     !insertmacro wails.associateCustomProtocols
@@ -105,9 +127,18 @@ SectionEnd
 Section "uninstall" 
     !insertmacro wails.setShellContext
 
+    # A running app keeps its file, so stop here rather than half uninstalling it.
+    ClearErrors
+    Delete "$INSTDIR\${PRODUCT_EXECUTABLE}"
+    ${If} ${Errors}
+        MessageBox MB_OK|MB_ICONEXCLAMATION "Close ${INFO_PRODUCTNAME}, then uninstall it again." /SD IDOK
+        Abort
+    ${EndIf}
+
     RMDir /r "$AppData\${PRODUCT_EXECUTABLE}" # Remove the WebView2 DataPath
 
     RMDir /r $INSTDIR
+    RMDir "$PROGRAMFILES64\${INFO_COMPANYNAME}" # Only if nothing else of the company's is there
 
     Delete "$SMPROGRAMS\${INFO_PRODUCTNAME}.lnk"
     Delete "$DESKTOP\${INFO_PRODUCTNAME}.lnk"

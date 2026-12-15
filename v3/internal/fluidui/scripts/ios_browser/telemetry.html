@@ -1,0 +1,45 @@
+<script>
+(() => {
+  const events = [];
+  let sequence = 0;
+  const names = ['touchstart', 'touchend', 'beforeinput', 'input', 'compositionstart',
+    'compositionend', 'focusin', 'focusout', 'selectionchange', 'keydown', 'keyup'];
+  for (const name of names) document.addEventListener(name, event => {
+    const record = {
+      type: name, trusted: event.isTrusted, data: event.data ?? null,
+      inputType: event.inputType ?? null, key: event.key ?? null,
+      clientX: event.changedTouches?.[0]?.clientX ?? null,
+      clientY: event.changedTouches?.[0]?.clientY ?? null,
+      target: event.target?.id ?? null, value: event.target?.value ?? null,
+      selection: [event.target?.selectionStart ?? null, event.target?.selectionEnd ?? null],
+      time: performance.now(),
+    };
+    events.push(record);
+    queueMicrotask(() => record.defaultPrevented = event.defaultPrevented);
+    if (events.length > 256) events.shift();
+  }, true);
+  setInterval(() => {
+    if (typeof auroraInspect !== 'function') return;
+    const state = JSON.parse(auroraInspect());
+    state.widgets = state.widgets.filter(widget => ['shared-name', 'shared-combine',
+      'shared-split', 'shared-controls-group'].includes(widget.id));
+    state.dom = {
+      active: document.activeElement?.tagName, innerWidth, innerHeight,
+      canvas: document.querySelector('canvas')?.getBoundingClientRect().toJSON(),
+      viewport: visualViewport ? { width: visualViewport.width, height: visualViewport.height,
+        offsetTop: visualViewport.offsetTop, offsetLeft: visualViewport.offsetLeft, scale: visualViewport.scale } : null,
+    };
+    const editor = document.getElementById('ebitengine-textinput');
+    state.dom.dpr = devicePixelRatio;
+    state.dom.editor = editor?.getBoundingClientRect().toJSON();
+    state.dom.scroll = [scrollX, scrollY];
+    state.dom.caret = editor ? { x:parseFloat(editor.style.left), y:parseFloat(editor.style.top),
+      width:parseFloat(editor.style.width), height:parseFloat(editor.style.height) } : null;
+    state.auditSequence = ++sequence;
+    state.events = events;
+    if (window.auroraGraphicsAudit) state.graphicsAudit = window.auroraGraphicsAudit;
+    fetch('/__audit/state', { method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(state) }).catch(() => {});
+  }, 200);
+})();
+</script>

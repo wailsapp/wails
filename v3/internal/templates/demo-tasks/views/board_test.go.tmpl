@@ -1,0 +1,47 @@
+package views
+
+import (
+	"testing"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+)
+
+// Dragging a card is ordinary input, so a test can do it with no window at all.
+func TestDraggingACardMovesIt(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	board := &Board{}
+	if err := board.Load(); err != nil {
+		t.Fatal(err)
+	}
+	screen := fluidui.NewUI()
+	err := screen.AddTree(fluidui.FlexRow("root", board.TodoCards().Width(fluidui.Px(300)).Height(fluidui.Px(600)), board.DoingCards().Width(fluidui.Px(300)).Height(fluidui.Px(600))))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for range 3 { // rows are mounted as they are laid out
+		if err := screen.Layout(fluidui.Rect{W: 700, H: 700}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	x := func(title string) fluidui.Rect {
+		for _, widget := range screen.Inspect() {
+			if widget.Text == title {
+				return widget.Bounds
+			}
+		}
+		t.Fatalf("%q is not on screen", title)
+		return fluidui.Rect{}
+	}
+	from, to := x("Sketch the new start page"), x("Search is slow in big folders")
+	screen.PointerMove(from.X+10, from.Y+8)
+	screen.PointerDown(from.X+10, from.Y+8)
+	screen.PointerMove(from.X+20, from.Y+18)
+	screen.PointerMove(to.X+20, to.Y+8)
+	screen.PointerUp(to.X+20, to.Y+8)
+
+	doing := board.Doing.Get()
+	if len(doing) != 4 || doing[1].Title != "Sketch the new start page" {
+		t.Fatalf("In progress holds %v", doing)
+	}
+}

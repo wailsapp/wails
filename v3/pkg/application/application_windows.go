@@ -61,6 +61,8 @@ type windowsApp struct {
 	currentIcon w32.HICON
 }
 
+func init() { darkModeBeforeRun = (&windowsApp{}).isDarkMode }
+
 func (m *windowsApp) isDarkMode() bool {
 	return w32.IsCurrentlyDarkMode()
 }
@@ -406,11 +408,17 @@ func (m *windowsApp) unregisterWindow(w *windowsWebviewWindow) {
 	delete(m.windowMap, w.hwnd)
 	m.windowMapLock.Unlock()
 
-	// If this was the last window...
-	if len(m.windowMap) == 0 && !m.parent.options.Windows.DisableQuitOnLastWindowClosed {
-		// Quit through destroy so the shutdown hooks run, matching Linux.
-		m.destroy()
+	if len(m.windowMap) != 0 || m.parent.options.Windows.DisableQuitOnLastWindowClosed {
+		return
 	}
+	// A window whose content never attached leaves the quitting to QuitWithError, which
+	// has the failure to exit with, and cleaning up first would lose it.
+	if w.contentFailed {
+		w32.PostQuitMessage(0)
+		return
+	}
+	// This was the last window. Quit through destroy so the shutdown hooks run, matching Linux.
+	m.destroy()
 }
 
 func (m *windowsApp) reshowSystrays() {

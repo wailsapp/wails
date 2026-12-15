@@ -2,6 +2,7 @@ package commands
 
 import (
 	"bytes"
+	"context"
 	"embed"
 	"fmt"
 	"image"
@@ -15,6 +16,7 @@ import (
 	"text/template"
 
 	"github.com/wailsapp/wails/v3/internal/flags"
+	"github.com/wailsapp/wails/v3/internal/windowspackage"
 	"golang.org/x/image/draw"
 	"gopkg.in/yaml.v3"
 )
@@ -43,13 +45,15 @@ type MSIXOptions struct {
 func ToolMSIX(options *flags.ToolMSIX) error {
 	DisableFooter = true
 
-	if manifestHostOS != "windows" {
-		return fmt.Errorf("MSIX packaging is only supported on Windows")
-	}
-
-	// Check if required tools are installed
-	if err := checkMSIXTools(options); err != nil {
-		return err
+	// The package is written and signed in Go on any system. Only the Microsoft MSIX
+	// Packaging Tool, which someone has to ask for, needs Windows.
+	if options.UseMsixPackagingTool {
+		if manifestHostOS != "windows" {
+			return fmt.Errorf("the Microsoft MSIX Packaging Tool runs only on Windows; leave out --use-msix-tool to write the package in Go")
+		}
+		if err := checkMSIXTools(options); err != nil {
+			return err
+		}
 	}
 
 	// Load project configuration
@@ -92,15 +96,36 @@ func ToolMSIX(options *flags.ToolMSIX) error {
 		return err
 	}
 
-	// Create MSIX package
 	if msixOptions.UseMsixPackagingTool {
 		return createMSIXWithPackagingTool(&msixOptions)
-	} else if msixOptions.UseMakeAppx {
-		return createMSIXWithMakeAppx(&msixOptions)
 	}
+	return createMSIXWithGo(context.Background(), &msixOptions)
+}
 
-	// Default to MakeAppx if neither is specified
-	return createMSIXWithMakeAppx(&msixOptions)
+// createMSIXWithGo writes the package with Go's ZIP, XML and SHA-256, as Wake's
+// packaging does, and signs it with Go's Authenticode when given a certificate: no
+// MakeAppx, signtool or Windows.
+func createMSIXWithGo(ctx context.Context, options *MSIXOptions) error {
+	stage, err := os.MkdirTemp("", "wails-msix-")
+	if err != nil {
+		return fmt.Errorf("error creating temporary directory: %w", err)
+	}
+	defer os.RemoveAll(stage)
+	if err := createMSIXPackageStructure(options, stage); err != nil {
+		return fmt.Errorf("error creating MSIX package structure: %w", err)
+	}
+	if err := windowspackage.Create(ctx, windowspackage.Options{Directory: stage, Output: options.OutputPath}); err != nil {
+		return fmt.Errorf("error creating MSIX package: %w", err)
+	}
+	if options.CertificatePath != "" {
+		if err := signWindowsBuiltin(ctx, &flags.Sign{Input: options.OutputPath, Certificate: options.CertificatePath}, options.CertificatePassword); err != nil {
+			return fmt.Errorf("error signing MSIX package: %w", err)
+		}
+	} else {
+		fmt.Println("The package is unsigned: Windows installs it only once it is signed with a certificate it trusts. Pass --cert to sign it.")
+	}
+	fmt.Printf("MSIX package created successfully: %s\n", options.OutputPath)
+	return nil
 }
 
 // checkMSIXTools checks if the required tools for MSIX packaging are installed
@@ -231,61 +256,6 @@ func createMSIXWithPackagingTool(options *MSIXOptions) error {
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
 		return fmt.Errorf("error creating MSIX package: %w", err)
-	}
-
-	fmt.Printf("MSIX package created successfully: %s\n", options.OutputPath)
-	return nil
-}
-
-// createMSIXWithMakeAppx creates an MSIX package using MakeAppx.exe
-func createMSIXWithMakeAppx(options *MSIXOptions) error {
-	// Create a temporary directory for the package structure
-	tempDir, err := os.MkdirTemp("", "wails-msix-")
-	if err != nil {
-		return fmt.Errorf("error creating temporary directory: %w", err)
-	}
-	defer os.RemoveAll(tempDir)
-
-	// Create the package structure
-	if err := createMSIXPackageStructure(options, tempDir); err != nil {
-		return fmt.Errorf("error creating MSIX package structure: %w", err)
-	}
-
-	// Create the MSIX package
-	fmt.Println("Creating MSIX package using MakeAppx.exe...")
-	makeAppx, err := findWindowsSDKTool("MakeAppx.exe")
-	if err != nil {
-		return err
-	}
-	cmd := exec.Command(makeAppx, "pack", "/o", "/d", tempDir, "/p", options.OutputPath)
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	if err := cmd.Run(); err != nil {
-		return fmt.Errorf("error creating MSIX package: %w", err)
-	}
-
-	// Sign the package if certificate is provided
-	if options.CertificatePath != "" {
-		fmt.Println("Signing MSIX package...")
-		signArgs := []string{"sign", "/fd", "SHA256", "/a", "/f", options.CertificatePath}
-
-		// Add certificate password if provided
-		if options.CertificatePassword != "" {
-			signArgs = append(signArgs, "/p", options.CertificatePassword)
-		}
-
-		signArgs = append(signArgs, options.OutputPath)
-
-		signTool, err := findWindowsSDKTool("signtool.exe")
-		if err != nil {
-			return err
-		}
-		cmd = exec.Command(signTool, signArgs...)
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
-		if err := cmd.Run(); err != nil {
-			return fmt.Errorf("error signing MSIX package: %w", err)
-		}
 	}
 
 	fmt.Printf("MSIX package created successfully: %s\n", options.OutputPath)

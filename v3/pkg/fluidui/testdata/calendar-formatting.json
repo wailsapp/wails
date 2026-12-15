@@ -1,0 +1,6 @@
+[
+  {"name":"default","month":"2026-10-01","direction":"ltr","weekStartsOn":0},
+  {"name":"french-caption","month":"2026-12-01","direction":"ltr","weekStartsOn":1,"months":["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]},
+  {"name":"french","month":"2026-12-01","direction":"ltr","weekStartsOn":1,"months":["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],"weekdays":["di","lu","ma","me","je","ve","sa"]},
+  {"name":"arabic","month":"2026-10-01","direction":"rtl","weekStartsOn":6,"months":["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],"weekdays":["أح","إث","ثل","أر","خم","جم","سب"],"digits":"٠١٢٣٤٥٦٧٨٩"}
+]

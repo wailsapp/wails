@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "name": "Chat",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Chat",
+      "title": "Bird guide",
+      "width": 980,
+      "height": 660,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "0px",
+          "padding": "0px",
+          "scroll": false
+        },
+        "style": {
+          "flex-direction": "row"
+        },
+        "children": [
+          {
+            "id": "side",
+            "type": "sidebar",
+            "props": {
+              "gap": "10px",
+              "padding": "12px",
+              "width": "260px"
+            },
+            "children": [
+              {
+                "id": "side-title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Bird guide"
+                },
+                "style": {
+                  "padding": "4px 4px 0 4px"
+                }
+              },
+              {
+                "id": "count",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "size": "sm",
+                  "text": "12 birds in the guide"
+                },
+                "style": {
+                  "padding": "0 4px"
+                }
+              },
+              {
+                "id": "birds",
+                "type": "list",
+                "props": {
+                  "rowKey": "id",
+                  "sampleRows": [
+                    {
+                      "name": "Kingfisher",
+                      "size": "16 cm long"
+                    },
+                    {
+                      "name": "Robin",
+                      "size": "14 cm long and very round when fluffed up."
+                    },
+                    {
+                      "name": "Wren",
+                      "size": "10 cm long"
+                    },
+                    {
+                      "name": "Swallow",
+                      "size": "18 cm long"
+                    },
+                    {
+                      "name": "Barn owl",
+                      "size": "34 cm long"
+                    },
+                    {
+                      "name": "Grey heron",
+                      "size": "95 cm tall"
+                    },
+                    {
+                      "name": "Puffin",
+                      "size": "30 cm long"
+                    },
+                    {
+                      "name": "Goldfinch",
+                      "size": "12 cm long"
+                    },
+                    {
+                      "name": "Skylark",
+                      "size": "18 cm long"
+                    }
+                  ]
+                },
+                "style": {
+                  "flex-grow": "1"
+                },
+                "children": [
+                  {
+                    "id": "bird",
+                    "type": "row",
+                    "props": {
+                      "gap": "10px"
+                    },
+                    "children": [
+                      {
+                        "id": "mark",
+                        "type": "avatar",
+                        "props": {
+                          "name": "{row.name}",
+                          "size": 30
+                        }
+                      },
+                      {
+                        "id": "bird-name",
+                        "type": "text",
+                        "props": {
+                          "text": "{row.name}",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "talk",
+            "type": "column",
+            "props": {
+              "gap": "0px"
+            },
+            "style": {
+              "flex-basis": "0px",
+              "flex-grow": "1",
+              "min-width": "0px"
+            },
+            "children": [
+              {
+                "id": "conversation",
+                "type": "column",
+                "props": {
+                  "gap": "14px",
+                  "padding": "16px 18px"
+                },
+                "style": {
+                  "flex-grow": "1"
+                },
+                "children": [
+                  {
+                    "id": "message1",
+                    "type": "row",
+                    "props": {
+                      "justify": "start"
+                    },
+                    "style": {
+                      "width": "100%"
+                    },
+                    "children": [
+                      {
+                        "id": "bubble1",
+                        "type": "card",
+                        "props": {
+                          "padding": "10px 14px"
+                        },
+                        "style": {
+                          "max-width": "78%"
+                        },
+                        "children": [
+                          {
+                            "id": "text1",
+                            "type": "text",
+                            "props": {
+                              "text": "Ask me about the birds in this guide, or choose one on the left. Everything I know is in one file, views/assets/birds.json, so nothing leaves this computer."
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "message2",
+                    "type": "row",
+                    "props": {
+                      "justify": "end"
+                    },
+                    "style": {
+                      "width": "100%"
+                    },
+                    "children": [
+                      {
+                        "id": "bubble2",
+                        "type": "card",
+                        "props": {
+                          "padding": "10px 14px"
+                        },
+                        "style": {
+                          "max-width": "78%"
+                        },
+                        "children": [
+                          {
+                            "id": "text2",
+                            "type": "text",
+                            "props": {
+                              "text": "What does a kingfisher eat?"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "message3",
+                    "type": "row",
+                    "props": {
+                      "justify": "start"
+                    },
+                    "style": {
+                      "width": "100%"
+                    },
+                    "children": [
+                      {
+                        "id": "bubble3",
+                        "type": "card",
+                        "props": {
+                          "padding": "10px 14px"
+                        },
+                        "style": {
+                          "max-width": "78%"
+                        },
+                        "children": [
+                          {
+                            "id": "text3",
+                            "type": "text",
+                            "props": {
+                              "text": "Eats small fish and water insects, diving from a perch and beating the catch stunned on a branch."
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "composer",
+                "type": "form",
+                "props": {
+                  "padding": "0 18px 18px 18px",
+                  "reset": true
+                },
+                "children": [
+                  {
+                    "id": "composer-row",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "question",
+                        "type": "input",
+                        "props": {
+                          "placeholder": "Ask about a bird, a place or a food"
+                        },
+                        "style": {
+                          "flex-grow": "1"
+                        }
+                      },
+                      {
+                        "id": "send",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "icon": "send",
+                          "label": "Send"
+                        },
+                        "motion": {
+                          "tap": {
+                            "scale": 0.95
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

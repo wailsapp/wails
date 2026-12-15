@@ -53,6 +53,7 @@ type manifestProject struct {
 	VersionSymbol *string `manifest:"version_symbol,optional"`
 	CommitSymbol  *string `manifest:"commit_symbol,optional"`
 	UPXLevel      *int    `manifest:"upx_level,optional" default:"0"`
+	Native        *bool   `manifest:"native,optional" default:"false"`
 
 	SupportedPlatforms *[]string `manifest:"supported_platforms,optional"`
 
@@ -115,6 +116,7 @@ type manifestDev struct {
 }
 
 type manifestPlatform struct {
+	Formats                    *[]string             `manifest:"formats,optional" platforms:"windows,darwin,linux,ios,android"`
 	MicrophoneUsageDescription *string               `manifest:"microphone_usage_description,optional" platforms:"darwin"`
 	ProductName                *string               `manifest:"product_name,optional" platforms:"windows,darwin,linux"`
 	Identifier                 *string               `manifest:"identifier,optional" platforms:"windows,darwin,linux"`
@@ -266,6 +268,7 @@ func documentFromManifest(raw manifestDocument) (Document, error) {
 	project := Project{}
 	setString(&project.Package, raw.Project.Package)
 	setString(&project.Kind, raw.Project.Kind)
+	setBool(&project.Native, raw.Project.Native)
 	setString(&project.VersionFile, raw.Project.VersionFile)
 	setString(&project.VersionSymbol, raw.Project.VersionSymbol)
 	setString(&project.CommitSymbol, raw.Project.CommitSymbol)
@@ -495,6 +498,9 @@ func applyDev(target *Dev, raw *manifestDev) {
 
 func applyPlatform(doc *Document, name string, raw *manifestPlatform) {
 	platform := platformByName(&doc.Targets, name)
+	if raw.Formats != nil {
+		*packageFormatsByName(&doc.Package, name) = append([]string{}, (*raw.Formats)...)
+	}
 	setString(&platform.ProductName, raw.ProductName)
 	setString(&platform.Identifier, raw.Identifier)
 	setString(&platform.MicrophoneUsageDescription, raw.MicrophoneUsageDescription)
@@ -632,10 +638,26 @@ func applyTarget(targets *Targets, raw manifestTarget) error {
 	return nil
 }
 
+// packageFormatsByName is what wails3 package makes for a platform.
+func packageFormatsByName(packages *Packages, name string) *[]string {
+	switch name {
+	case "windows":
+		return &packages.Windows.Formats
+	case "darwin":
+		return &packages.Darwin.Formats
+	case "linux":
+		return &packages.Linux.Formats
+	case "ios":
+		return &packages.IOS.Formats
+	default:
+		return &packages.Android.Formats
+	}
+}
+
 func applyPackage(packages *Packages, raw PackageFormat) error {
 	switch raw.Format {
 	case "nsis":
-		packages.Windows.NSIS = NSISPackage{Defines: cloneStringMapValue(raw.Defines), Template: raw.Template, InstallScope: raw.InstallScope}
+		packages.Windows.NSIS = NSISPackage{Defines: cloneStringMapValue(raw.Defines), Template: raw.Template, InstallScope: raw.InstallScope, Language: raw.Language, License: raw.License, InstallDirectory: raw.Directory, Shortcuts: raw.Shortcuts, Compression: raw.Compression, WebView2: raw.WebView2}
 	case "msix":
 		packages.Windows.MSIX = MSIXPackage{Publisher: raw.Publisher, Manifest: raw.Manifest}
 	case "dmg":
@@ -678,7 +700,7 @@ func ResolvePackageFormat(packages Packages, platform, format string) (PackageFo
 	switch platform + "/" + format {
 	case "windows/nsis":
 		value := packages.Windows.NSIS
-		return PackageFormat{Defines: cloneStringMapValue(value.Defines), Template: value.Template, InstallScope: value.InstallScope}, nil
+		return PackageFormat{Defines: cloneStringMapValue(value.Defines), Template: value.Template, InstallScope: value.InstallScope, Language: value.Language, License: value.License, Directory: value.InstallDirectory, Shortcuts: value.Shortcuts, Compression: value.Compression, WebView2: value.WebView2, GlobalPaths: slices.Clone(value.GlobalPaths)}, nil
 	case "windows/msix":
 		value := packages.Windows.MSIX
 		return PackageFormat{Publisher: value.Publisher, Manifest: value.Manifest}, nil
@@ -686,7 +708,7 @@ func ResolvePackageFormat(packages Packages, platform, format string) (PackageFo
 		return PackageFormat{}, nil
 	case "darwin/dmg":
 		value := packages.Darwin.DMG
-		return PackageFormat{Template: value.Template, Background: value.Background, VolumeIcon: value.VolumeIcon, FileIcon: value.FileIcon, Files: cloneStringMapValue(value.Files), WindowWidth: value.WindowWidth, WindowHeight: value.WindowHeight}, nil
+		return PackageFormat{Template: value.Template, Background: value.Background, VolumeIcon: value.VolumeIcon, FileIcon: value.FileIcon, Files: cloneStringMapValue(value.Files), WindowWidth: value.WindowWidth, WindowHeight: value.WindowHeight, GlobalPaths: slices.Clone(value.GlobalPaths)}, nil
 	case "linux/appimage":
 		value := packages.Linux.AppImage
 		return PackageFormat{RuntimeRoot: value.RuntimeRoot, RuntimePath: value.RuntimePath, GTKVersion: value.GTKVersion, UpdateInfo: value.UpdateInfo, Checksum: value.Checksum, Icon: value.Icon, DesktopEntry: value.DesktopEntry, Categories: append([]string(nil), value.Categories...)}, nil
@@ -847,7 +869,7 @@ func packageAttributeAllowed(format, name string) bool {
 }
 
 func packageConfigured(format PackageFormat) bool {
-	return format.RuntimeRoot != "" || format.RuntimePath != "" || format.GTKVersion != 0 || len(format.Defines) > 0 || format.UpdateInfo != "" || format.Checksum || format.Template != "" || format.InstallScope != "" || format.Publisher != "" || format.Manifest != "" || format.Background != "" || format.VolumeIcon != "" || format.FileIcon != "" || len(format.Files) > 0 || format.WindowWidth != 0 || format.WindowHeight != 0 || format.Icon != "" || format.DesktopEntry != "" || len(format.Categories) > 0 || format.Maintainer != "" || format.Section != "" || format.Dependencies != nil || format.PreInstall != "" || format.PostInstall != "" || format.PreRemove != "" || format.PostRemove != ""
+	return format.RuntimeRoot != "" || format.RuntimePath != "" || format.GTKVersion != 0 || len(format.Defines) > 0 || format.UpdateInfo != "" || format.Checksum || format.Template != "" || format.InstallScope != "" || format.Language != "" || format.License != "" || format.Directory != "" || format.Shortcuts != "" || format.Compression != "" || format.WebView2 != "" || format.Publisher != "" || format.Manifest != "" || format.Background != "" || format.VolumeIcon != "" || format.FileIcon != "" || len(format.Files) > 0 || format.WindowWidth != 0 || format.WindowHeight != 0 || format.Icon != "" || format.DesktopEntry != "" || len(format.Categories) > 0 || format.Maintainer != "" || format.Section != "" || format.Dependencies != nil || format.PreInstall != "" || format.PostInstall != "" || format.PreRemove != "" || format.PostRemove != ""
 }
 
 func platformConfigured(platform Platform) bool {

@@ -1,0 +1,29 @@
+package main
+
+import (
+	"log"
+
+	"{{.ModulePath}}/views"
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/view"
+)
+
+func main() {
+	bindings := view.NewBindings()
+	views.Register(bindings, &views.Notes{})
+	page, err := view.LoadView(views.Files, "notes.view.json", bindings)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidWindow(application.FluidWindowOptions{
+		Content: view.Content(page, view.OnError(func(err error) { log.Print(err) })),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

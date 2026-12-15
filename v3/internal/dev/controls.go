@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-const devControlsHelp = "Controls (press Enter): r rebuild/restart, b bindings, f frontend restart, c clear, q quit, h help"
+const devControlsHelp = "Controls (press Enter): r rebuild/restart, n restart with nothing kept, b bindings, f frontend restart, c clear, q quit, h help"
 
 type forceRebuildKey struct{}
 
@@ -25,8 +25,10 @@ func IsForcedRebuild(ctx context.Context) bool {
 }
 
 type sessionControls struct {
-	Output          *Output
-	Rebuild         func(force, bindings bool)
+	Output  *Output
+	Rebuild func(force, bindings bool)
+	// Fresh makes the next restart keep nothing of the app's state. It may be nil.
+	Fresh           func()
 	RestartFrontend func() error
 }
 
@@ -35,6 +37,11 @@ func (control sessionControls) handle(command string) (bool, error) {
 	case "q", "quit", "exit":
 		return true, nil
 	case "r", "restart":
+		control.Rebuild(true, false)
+	case "n", "fresh":
+		if control.Fresh != nil {
+			control.Fresh()
+		}
 		control.Rebuild(true, false)
 	case "b", "bindings":
 		control.Rebuild(false, true)

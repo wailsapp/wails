@@ -1,0 +1,260 @@
+// Package views holds the application's view and the state behind it.
+//
+// gallery.view.json pairs with type Gallery. The toolbar, the details, the album strip
+// and the dialog are the view: their pictures bind to the file a Picture names, so they
+// follow the one you choose. The grid is Go, in a go-element node, because it paints
+// only the cards in view, so thousands of pictures cost what a screenful does.
+package views
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"image"
+	_ "image/jpeg" // the bundled pictures are JPEGs
+	"io/fs"
+	"maps"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"sync"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+)
+
+// Picture is one image. Current holds a copy, and the view binds to its fields.
+type Picture struct {
+	ID        string `json:"id"`
+	File      string `json:"file"`
+	Title     string `json:"title"`
+	Album     string `json:"album"`
+	Place     string `json:"place"`
+	Taken     string `json:"taken"`
+	Favourite bool   `json:"-"`
+}
+
+// Gallery is the state behind gallery.view.json.
+type Gallery struct {
+	Album     fluidui.Property[string] // the toggle group: an album, Favourites or All
+	Search    fluidui.Property[string]
+	Count     fluidui.Property[string]
+	Current   fluidui.Property[Picture]
+	Others    fluidui.Property[[]Picture] // the strip: the rest of the current picture's album
+	Favourite fluidui.Property[bool]
+	Enlarged  fluidui.Property[bool] // the dialog is open
+
+	// Post runs a function on the UI thread, where the grid may be changed. main.go
+	// sets it to the view's Post.
+	Post func(func()) bool
+
+	pictures []Picture
+	shown    []Picture
+	grid     *fluidui.VirtualGrid
+
+	// Painting is on the UI thread and actions are not, so these two need a lock.
+	mu      sync.RWMutex
+	bitmaps map[string]*fluidui.Bitmap
+	favours map[string]bool
+}
+
+func favouritesFile() (string, error) {
+	folder, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(folder, "{{.BinaryName}}", "favourites.json"), nil
+}
+
+// Load runs once, when the window first opens, and off the UI thread, which is
+// why decoding every picture here does not hold the window up.
+func (g *Gallery) Load() error {
+	source, err := Files.ReadFile("assets/gallery.json")
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(source, &g.pictures); err != nil {
+		return err
+	}
+	bitmaps := make(map[string]*fluidui.Bitmap, len(g.pictures))
+	for _, picture := range g.pictures {
+		file, err := Files.Open(picture.File)
+		if err != nil {
+			return err
+		}
+		decoded, _, err := image.Decode(file)
+		file.Close()
+		if err != nil {
+			return fmt.Errorf("%s: %w", picture.File, err)
+		}
+		if bitmaps[picture.ID], err = fluidui.NewBitmap(decoded); err != nil {
+			return err
+		}
+	}
+	path, err := favouritesFile()
+	if err != nil {
+		return err
+	}
+	var saved []string
+	data, err := os.ReadFile(path)
+	if err == nil {
+		err = json.Unmarshal(data, &saved)
+	}
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	g.mu.Lock()
+	g.bitmaps, g.favours = bitmaps, map[string]bool{}
+	for _, id := range saved {
+		g.favours[id] = true
+	}
+	g.mu.Unlock()
+	g.Album.Set("All")
+	g.show()
+	g.choose(g.pictures[0].ID)
+	return nil
+}
+
+// Grid is the go-element that shows the pictures. A fluidui.VirtualGrid paints each card
+// itself, and only those in view, so thousands of pictures cost what a screenful does.
+func (g *Gallery) Grid() fluidui.Element {
+	return fluidui.NewVirtualGrid("pictures", fluidui.VirtualGridOptions{
+		MinItemWidth: 210, ItemHeight: 164, Gap: 12, Empty: "No pictures match", Label: "Pictures",
+		Paint:           g.paintCard,
+		AccessibleLabel: func(item fluidui.GridItem, _ int) string { return item.Data.(Picture).Title },
+		OnSelect:        g.choose,
+		OnActivate:      func(id string) { g.choose(id); g.Enlarged.Set(true) },
+		Flex:            &fluidui.FlexStyle{Width: fluidui.Percent(100), Grow: 1, Basis: fluidui.Px(0), Direction: fluidui.Column},
+	}).Into(&g.grid)
+}
+
+func (g *Gallery) paintCard(r *fluidui.Renderer, item fluidui.GridItem, _ int, b fluidui.Rect, state fluidui.GridItemState) {
+	picture := item.Data.(Picture)
+	photo := b
+	photo.H -= 30
+	if state.Hovered {
+		photo = photo.Inset(-2)
+	}
+	g.mu.RLock()
+	bitmap, favourite := g.bitmaps[picture.ID], g.favours[picture.ID]
+	g.mu.RUnlock()
+	_ = r.DrawBitmap(photo, bitmap, fluidui.ImageCover, 10)
+	if state.Selected || state.Focused {
+		r.Border(photo.Inset(-2), 12, 2, r.Theme.Primary)
+	}
+	title := picture.Title
+	if favourite {
+		title = "★ " + title
+	}
+	r.Text(fluidui.Rect{X: b.X + 2, Y: b.Y + b.H - 26, W: b.W - 4, H: 22}, title, 13, 500, r.Theme.Foreground, false)
+}
+
+// choose makes a picture the current one. The preview and the dialog bind to its file,
+// so they follow it with nothing more, and the strip shows the rest of its album.
+func (g *Gallery) choose(id string) {
+	i := slices.IndexFunc(g.pictures, func(p Picture) bool { return p.ID == id })
+	if i < 0 {
+		return
+	}
+	current := g.pictures[i]
+	g.Current.Set(current)
+	others := []Picture{}
+	for _, picture := range g.pictures {
+		if picture.Album == current.Album && picture.ID != id {
+			others = append(others, picture)
+		}
+	}
+	g.Others.Set(others)
+	g.mu.RLock()
+	g.Favourite.Set(g.favours[id])
+	g.mu.RUnlock()
+}
+
+// Show runs as a picture in the strip is chosen, and makes it the current one.
+func (g *Gallery) Show(picture Picture) error {
+	g.choose(picture.ID)
+	g.Post(func() {
+		g.grid.Select(picture.ID)
+		g.grid.Reveal(picture.ID)
+	})
+	return nil
+}
+
+// Filter runs as the album or the search changes.
+func (g *Gallery) Filter() error {
+	g.show()
+	return nil
+}
+
+// Enlarge opens the dialog on the current picture.
+func (g *Gallery) Enlarge() error {
+	g.Enlarged.Set(true)
+	return nil
+}
+
+// Next and Previous move through the pictures showing, in the dialog.
+func (g *Gallery) Next() error     { return g.step(1) }
+func (g *Gallery) Previous() error { return g.step(-1) }
+
+func (g *Gallery) step(by int) error {
+	if len(g.shown) == 0 {
+		return nil
+	}
+	at := slices.IndexFunc(g.shown, func(p Picture) bool { return p.ID == g.Current.Get().ID })
+	next := g.shown[(at+by+len(g.shown))%len(g.shown)].ID
+	g.choose(next)
+	g.Post(func() {
+		g.grid.Select(next)
+		g.grid.Reveal(next)
+	})
+	return nil
+}
+
+// Favoured runs as the favourite toggle changes. Only the picture's ID is saved.
+func (g *Gallery) Favoured() error {
+	id := g.Current.Get().ID
+	g.mu.Lock()
+	if g.Favourite.Get() {
+		g.favours[id] = true
+	} else {
+		delete(g.favours, id)
+	}
+	saved := slices.Sorted(maps.Keys(g.favours))
+	g.mu.Unlock()
+	if g.Album.Get() == "Favourites" {
+		g.show()
+	}
+	path, err := favouritesFile()
+	if err != nil {
+		return err
+	}
+	data, err := json.Marshal(saved)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, data, 0o644)
+}
+
+// show works out which pictures the grid holds.
+func (g *Gallery) show() {
+	album, search := g.Album.Get(), strings.ToLower(strings.TrimSpace(g.Search.Get()))
+	g.shown = nil
+	items := []fluidui.GridItem{}
+	g.mu.RLock()
+	defer g.mu.RUnlock()
+	for _, picture := range g.pictures {
+		if album != "All" && album != picture.Album && (album != "Favourites" || !g.favours[picture.ID]) {
+			continue
+		}
+		if !strings.Contains(strings.ToLower(picture.Title+" "+picture.Place), search) {
+			continue
+		}
+		g.shown = append(g.shown, picture)
+		items = append(items, fluidui.GridItem{ID: picture.ID, Data: picture})
+	}
+	g.Count.Set(fmt.Sprintf("%d of %d", len(items), len(g.pictures)))
+	g.Post(func() { _ = g.grid.SetItems(items) })
+}

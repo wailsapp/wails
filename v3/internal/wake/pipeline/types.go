@@ -12,6 +12,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/report"
 	"github.com/wailsapp/wails/v3/internal/wake/buildinfo"
 	"github.com/wailsapp/wails/v3/internal/wake/cache"
+	"github.com/wailsapp/wails/v3/internal/wake/events"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 )
 
@@ -21,6 +22,7 @@ type NodeKind string
 const (
 	InstallFrontendDependencies NodeKind = "InstallFrontendDependencies"
 	GenerateBindings            NodeKind = "GenerateBindings"
+	GenerateViews               NodeKind = "GenerateViews"
 	BuildFrontend               NodeKind = "BuildFrontend"
 	CompileApplication          NodeKind = "CompileApplication"
 	ImportBinary                NodeKind = "ImportBinary"
@@ -158,6 +160,7 @@ type Inspection struct {
 
 type OperationInspection struct {
 	Decision string
+	Reason   string // why, for a step that would skip
 	Status   cache.LookupStatus
 	Inputs   []InputSnapshot
 }
@@ -183,6 +186,8 @@ type ExecuteOptions struct {
 	MemoryLimitMB int64
 	Force         bool
 	Reporter      report.Reporter
+	// Hook receives the plan and everything that happens to its steps. See events.
+	Hook events.Hook
 }
 
 type Target = buildinfo.Target
@@ -200,13 +205,16 @@ type Request struct {
 	Targets                    []Target
 	Formats                    []string
 	Development                bool
-	ExtraTags                  []string
-	GarbleArgs                 []string
-	Obfuscated                 bool
-	resolved                   bool
-	sign                       bool
-	notarize                   bool
-	destination                string
+	// Debug builds a development run for a debugger: no optimisation and no inlining,
+	// so every line can stop and every variable is there to read.
+	Debug       bool
+	ExtraTags   []string
+	GarbleArgs  []string
+	Obfuscated  bool
+	resolved    bool
+	sign        bool
+	notarize    bool
+	destination string
 }
 
 // NodeSpec is a closed set of typed planner data. It deliberately contains no
@@ -293,8 +301,14 @@ type PackageSpec struct {
 type SignSpec struct {
 	BundleSigned                        bool
 	TargetOS, TargetArch, Format, Input string
-	Config                              manifest.SigningPlatform
+	// Output is set when the result is the input under a new folder rather than
+	// beside it, for a macOS app, whose name is part of what it is.
+	Output string
+	Config manifest.SigningPlatform
 }
+
+// ViewsSpec regenerates a native project's Go code from its view files.
+type ViewsSpec struct{ Directory string }
 type PublishSpec struct {
 	Source      string
 	Destination string
@@ -334,6 +348,7 @@ func (PackageSpec) nodeSpec()  {}
 func (SignSpec) nodeSpec()     {}
 func (PublishSpec) nodeSpec()  {}
 func (CollectSpec) nodeSpec()  {}
+func (ViewsSpec) nodeSpec()    {}
 func (HookSpec) nodeSpec()     {}
 
 func (p Plan) Validate(root string) error {
@@ -491,6 +506,9 @@ func validNodeSpec(node Node) bool {
 		return ok
 	case SignArtifact:
 		_, ok := node.Spec.(SignSpec)
+		return ok
+	case GenerateViews:
+		_, ok := node.Spec.(ViewsSpec)
 		return ok
 	case PublishArtifact:
 		_, ok := node.Spec.(PublishSpec)

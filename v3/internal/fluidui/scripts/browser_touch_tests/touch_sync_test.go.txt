@@ -1,0 +1,412 @@
+package stage
+
+import (
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/textinput"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"syscall/js"
+	"testing"
+)
+
+func syncFixture(t *testing.T) (*Stage, *fluidui.Widget) {
+	app, _, _ := touchFixture(t)
+	w, _ := app.Lookup("input")
+	g := &Stage{UI: app, OnDemand: true, Width: 300, Height: 140, layoutReady: true, frameState: frameState{frameValid: true}}
+	g.touchSync.inputEpoch = gpu.BrowserInputEpoch()
+	g.touchSync.drawnOwner = g.UI
+	g.noteTouchDisplay()
+	t.Cleanup(func() {
+		g.touchSync.busy = false
+		g.Close()
+		if g.touchSync.dispose != nil {
+			g.touchSync.dispose()
+		}
+		gpu.AppendGPUUITouchEvents(nil)
+	})
+	return g, w
+}
+func queueSyncTap(x, y float64) {
+	gpu.AppendGPUUITouchEvents(nil)
+	token := gpu.TouchAuditBegin()
+	a, b := touchEvent(gpu.TouchStart, 1, x, y), touchEvent(gpu.TouchEnd, 0, x, y)
+	a.Gesture, b.Gesture = token, token
+	gpu.TouchAuditPush(a)
+	gpu.TouchAuditPush(b)
+}
+func TestTrustedBrowserSynchronousReceiptRejectsStaleRouting(t *testing.T) {
+	for _, kind := range []string{"invalidate", "continuous", "resize", "replacement", "busy", "pending-key", "pending-menu", "overlay-removed", "higher-moved", "hidden", "disabled"} {
+		t.Run(kind, func(t *testing.T) {
+			g, w := syncFixture(t)
+			queueSyncTap(30, 80)
+			switch kind {
+			case "invalidate":
+				w.Bounds.X = 250
+				g.Invalidate()
+			case "continuous":
+				g.OnDemand = false
+			case "resize":
+				g.resize.pending = true
+			case "replacement":
+				g.UI = fluidui.NewUI()
+			case "busy":
+				g.touchSync.busy = true
+			case "pending-key":
+				g.touchSync.inputEpoch--
+			case "pending-menu":
+				g.editCommands.pending = append(g.editCommands.pending, queuedEditCommand{})
+			case "overlay-removed", "higher-moved":
+				overlay := &fluidui.Widget{ID: "cover", Kind: fluidui.ButtonKind, Bounds: w.Bounds}
+				g.UI.Add(overlay)
+				g.frameValid, g.layoutReady = true, true
+				g.noteTouchDisplay()
+				if kind == "overlay-removed" {
+					g.UI.Remove("cover")
+				} else {
+					overlay.Bounds.X = 250
+				}
+				g.Invalidate()
+			case "hidden":
+				w.Hidden = true
+				g.Invalidate()
+			case "disabled":
+				w.Disabled = true
+				g.Invalidate()
+			}
+			g.syncTouchEnd()
+			if g.touchSync.consumed || len(gpu.AppendGPUUITouchEvents(nil)) != 2 {
+				t.Fatal("stale/pending route consumed touch")
+			}
+		})
+	}
+}
+func TestTrustedBrowserSynchronousConsumesExactlyOnceAndRejectsReentry(t *testing.T) {
+	g, w := syncFixture(t)
+	clicks, focus, reentry := 0, 0, false
+	w.OnEvent = func(e fluidui.Event) {
+		if e.Type == fluidui.Focus {
+			focus++
+			reentry = g.Update() != nil
+			g.Layout(900, 900)
+			g.syncTouchEnd()
+		}
+		if e.Type == fluidui.Click {
+			clicks++
+		}
+	}
+	queueSyncTap(30, 80)
+	g.syncTouchEnd()
+	if !g.touchSync.consumed || focus != 1 || !reentry || g.Width != 300 || g.UI.Focused() != w.ID {
+		t.Fatalf("focus=%d reentry=%t consumed=%t", focus, reentry, g.touchSync.consumed)
+	}
+	if !g.pollTouchEvents(true) {
+		t.Fatal("normal Update lost consumed marker")
+	}
+	g.pollTouchEvents(true)
+	if focus != 1 || clicks != 0 || len(gpu.AppendGPUUITouchEvents(nil)) != 0 {
+		t.Fatalf("duplicate delivery focus%d clicks%d", focus, clicks)
+	}
+}
+func TestTrustedBrowserSynchronousCallbackMutationCannotActivate(t *testing.T) {
+	for _, kind := range []string{"moved", "removed", "replace-same-id", "hidden", "disabled", "occluded", "invalidated", "close"} {
+		t.Run(kind, func(t *testing.T) {
+			g, w := syncFixture(t)
+			w.OnEvent = func(e fluidui.Event) {
+				if e.Type != fluidui.Focus {
+					return
+				}
+				switch kind {
+				case "moved":
+					w.Bounds.X = 250
+				case "removed":
+					g.UI.Remove(w.ID)
+				case "replace-same-id":
+					g.UI.Remove(w.ID)
+					g.UI.Add(&fluidui.Widget{ID: w.ID, Kind: fluidui.InputKind, Bounds: w.Bounds})
+					g.UI.Focus(w.ID)
+				case "hidden":
+					w.Hidden = true
+				case "disabled":
+					w.Disabled = true
+				case "occluded":
+					g.UI.Add(&fluidui.Widget{ID: "cover", Kind: fluidui.ButtonKind, Bounds: w.Bounds})
+				case "invalidated":
+					g.Invalidate()
+				case "close":
+					g.Close()
+				}
+			}
+			queueSyncTap(30, 80)
+			g.syncTouchEnd()
+			if g.textInput != nil && g.textInput.session != nil {
+				t.Fatal("callback changed target yet prepared editor")
+			}
+		})
+	}
+}
+func TestTrustedBrowserSynchronousRevokedBatchNeverDispatches(t *testing.T) {
+	g, _ := syncFixture(t)
+	queueSyncTap(30, 80)
+	gpu.TouchAuditRevoke()
+	g.syncTouchEnd()
+	if g.UI.Focused() != "" || g.touchSync.consumed {
+		t.Fatal("revoked batch dispatched")
+	}
+}
+func TestTrustedBrowserDeferredActivationBoundToBackend(t *testing.T) {
+	target := textinput.NewTarget()
+	textinput.ConfigureDeferredActivation(target, func() bool { return true })
+	if !textinput.DeferredActivationMatchesForAudit(target) {
+		t.Fatal("activation was stored on a backend copy")
+	}
+	textinput.CancelDeferredActivation(textinput.NewTarget())
+	if !textinput.DeferredActivationMatchesForAudit(target) {
+		t.Fatal("unrelated cancel revoked target")
+	}
+	textinput.CancelDeferredActivation(target)
+	if textinput.DeferredActivationMatchesForAudit(target) {
+		t.Fatal("exact cancel retained activation")
+	}
+}
+
+func TestTrustedBrowserDeferredExactOnceAndReentrantTargetReplacement(t *testing.T) {
+	for _, kind := range []string{"valid", "cancel", "replace", "reentrant-replace"} {
+		t.Run(kind, func(t *testing.T) {
+			target := textinput.NewTarget()
+			textinput.ConfigureDeferredActivation(target, func() bool {
+				if kind == "reentrant-replace" {
+					textinput.ConfigureDeferredActivation(textinput.NewTarget(), func() bool { return true })
+				}
+				return true
+			})
+			textinput.FreezeDeferredActivationForAudit()
+			if kind == "cancel" {
+				textinput.CancelDeferredActivation(target)
+			}
+			if kind == "replace" {
+				textinput.ConfigureDeferredActivation(textinput.NewTarget(), func() bool { return true })
+			}
+			if textinput.ConsumeDeferredActivationForAudit() != (kind == "valid") {
+				t.Fatal("pending target decision incorrect")
+			}
+			if textinput.ConsumeDeferredActivationForAudit() {
+				t.Fatal("pending activation consumed twice")
+			}
+		})
+	}
+}
+func TestTrustedBrowserPreparedEditorRevokesBeforeBodyHandler(t *testing.T) {
+	for _, kind := range []string{"invalidate", "close", "gesture", "remove-readd", "hidden", "disabled"} {
+		t.Run(kind, func(t *testing.T) {
+			g, w := syncFixture(t)
+			token := gpu.TouchAuditBegin()
+			candidate := g.UI.CaptureTouchActivation(30, 80)
+			g.UI.TouchDown(30, 80)
+			g.UI.TouchUp(30, 80)
+			g.touchSync.candidate = candidate
+			n := newNativeTextInput(g)
+			g.textInput = n
+			n.touchGesture = token
+			opts := n.begin()
+			if opts != nil {
+				textinput.ConfigureDeferredActivation(opts.Target, opts.ActivationValid)
+			}
+			if opts == nil || !textinput.DeferredActivationMatchesForAudit(n.target) {
+				t.Fatal("initial exact editor invalid")
+			}
+			textinput.FreezeDeferredActivationForAudit()
+			switch kind {
+			case "invalidate":
+				g.Invalidate()
+			case "close":
+				g.Close()
+			case "gesture":
+				gpu.TouchAuditRevoke()
+			case "remove-readd":
+				g.UI.Remove(w.ID)
+				g.UI.Add(&fluidui.Widget{ID: w.ID, Kind: fluidui.InputKind, Bounds: w.Bounds})
+				g.UI.Focus(w.ID)
+			case "hidden":
+				w.Hidden = true
+			case "disabled":
+				w.Disabled = true
+			}
+			if textinput.ConsumeDeferredActivationForAudit() {
+				t.Fatal("invalidated owner activated")
+			}
+		})
+	}
+}
+func TestTrustedBrowserPendingDOMEditsPreserveNormalOrder(t *testing.T) {
+	g, _ := syncFixture(t)
+	g.textInput = newNativeTextInput(g)
+	textinput.PendingDOMEditForAudit(true)
+	defer textinput.PendingDOMEditForAudit(false)
+	queueSyncTap(30, 80)
+	g.syncTouchEnd()
+	if g.touchSync.consumed || len(gpu.AppendGPUUITouchEvents(nil)) != 2 {
+		t.Fatal("touch reordered ahead of DOM edit")
+	}
+}
+func TestTrustedBrowserOldRegistrationDisposal(t *testing.T) {
+	g, _ := syncFixture(t)
+	old := g.touchSync.dispose
+	called := 0
+	end := gpu.SetTouchEnd(func() { called++ })
+	defer end()
+	old()
+	gpu.AuditInvokeTouchEnd()
+	if called != 1 {
+		t.Fatal("old disposer removed new owner")
+	}
+	end()
+	gpu.AuditInvokeTouchEnd()
+	if called != 1 {
+		t.Fatal("disposed callback retained")
+	}
+}
+
+func TestTrustedBrowserObsoleteValidationCannotCancelReplacement(t *testing.T) {
+	target := textinput.NewTarget()
+	textinput.ConfigureDeferredActivation(target, func() bool {
+		textinput.ConfigureDeferredActivation(target, func() bool { return true })
+		textinput.FreezeDeferredActivationForAudit()
+		return false
+	})
+	textinput.FreezeDeferredActivationForAudit()
+	if textinput.ConsumeDeferredActivationForAudit() {
+		t.Fatal("obsolete invalid request consumed")
+	}
+	if !textinput.ConsumeDeferredActivationForAudit() {
+		t.Fatal("obsolete validation cancelled replacement generation")
+	}
+}
+
+func TestTrustedBrowserContinuousHostRequiresNewPresentationAfterUpdate(t *testing.T) {
+	g, _ := syncFixture(t)
+	g.OnDemand = false
+	g.touchSync.drawnOwner = g.UI
+	g.touchSync.drawnFrame = g.frames
+	g.noteTouchDisplay()
+	if !g.touchDisplayValid() {
+		t.Fatal("fresh continuous presentation rejected")
+	}
+	if err := g.Update(); err != nil {
+		t.Fatal(err)
+	}
+	if g.touchSync.owner != nil {
+		t.Fatal("real Update failed to stale receipt")
+	}
+	if g.touchDisplayValid() {
+		t.Fatal("continuous Update retained old display receipt")
+	}
+	g.noteTouchDisplay()
+	if g.touchDisplayValid() {
+		t.Fatal("old drawing stamped as a new continuous presentation")
+	}
+	g.frameValid, g.layoutReady = true, true
+	g.touchSync.drawnOwner = g.UI
+	g.touchSync.drawnFrame = g.frames
+	g.noteTouchDisplay()
+	if !g.touchDisplayValid() {
+		t.Fatal("new completed presentation did not recover")
+	}
+	queueSyncTap(30, 80)
+	g.syncTouchEnd()
+	if !g.touchSync.consumed || g.UI.Focused() != "input" {
+		t.Fatal("continuous complete tap lost")
+	}
+}
+
+func TestTrustedBrowserComposerCancelRevokesBeforePlatformSession(t *testing.T) {
+	for _, kind := range []string{"cancel", "provider-nil"} {
+		t.Run(kind, func(t *testing.T) {
+			if !js.Global().Call("matchMedia", "(pointer: coarse)").Get("matches").Bool() {
+				t.Fatal("coarse-pointer fixture required")
+			}
+			js.Global().Get("document").Get("activeElement").Call("blur")
+
+			g, _ := syncFixture(t)
+			queueSyncTap(30, 80)
+			g.syncTouchEnd()
+			n := g.textInput
+			if n == nil || n.session == nil {
+				t.Fatal("core editor not prepared")
+			}
+			c := n.composer.(*textinput.Composer)
+			if textinput.ComposerHasSessionForAudit(c) {
+				t.Fatalf("fixture must defer: active=%s userActivation=%v virtualKeyboard=%v ready=%v", js.Global().Get("document").Get("activeElement").Get("tagName").String(), js.Global().Get("navigator").Get("userActivation").Get("isActive"), js.Global().Get("navigator").Get("virtualKeyboard"), js.Global().Get("_ebitengine_textinput_ready"))
+			}
+			if !textinput.DeferredActivationMatchesForAudit(n.target) {
+				t.Fatal("actual Composer did not configure pending activation")
+			}
+			if kind == "cancel" {
+				g.endTextInput(false)
+			} else {
+				c.OnNewSession = func() *textinput.SessionOptions { return nil }
+				if err := c.PrepareForActivation(); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if textinput.ConsumeDeferredActivationForAudit() {
+				t.Fatal("Composer.Cancel with no platform session retained deferred focus")
+			}
+		})
+	}
+}
+
+func TestTrustedBrowserClippedEditorCoreRevealKeepsSingleTouchActivation(t *testing.T) {
+	for _, kind := range []string{"core", "scroll-move", "scroll-reentry", "focus-scroll"} {
+		t.Run(kind, func(t *testing.T) {
+			g, w := syncFixture(t)
+			scroller := &fluidui.Widget{ID: "scroller", Kind: fluidui.ScrollAreaKind, Bounds: fluidui.Rect{W: 250, H: 100}, ContentHeight: 300}
+			if err := g.UI.Add(scroller); err != nil {
+				t.Fatal(err)
+			}
+			w.Parent = scroller.ID
+			w.Bounds = fluidui.Rect{X: 10, Y: 80, W: 200, H: 40}
+			mutated := false
+			if kind == "scroll-move" || kind == "scroll-reentry" {
+				scroller.OnEvent = func(e fluidui.Event) {
+					if e.Type == fluidui.Scroll && !mutated {
+						mutated = true
+						if kind == "scroll-move" {
+							w.Bounds.X += 5
+						} else {
+							g.UI.ScrollTo(scroller.ID, 0, scroller.ScrollY+5)
+						}
+					}
+				}
+			}
+			if kind == "focus-scroll" {
+				w.OnEvent = func(e fluidui.Event) {
+					if e.Type == fluidui.Focus {
+						g.UI.ScrollTo(scroller.ID, 0, scroller.ScrollY+5)
+					}
+				}
+			}
+			g.frameValid, g.layoutReady = true, true
+			g.noteTouchDisplay()
+			queueSyncTap(30, 90)
+			g.syncTouchEnd()
+			if !g.touchSync.consumed || scroller.ScrollY <= 0 {
+				t.Fatal("fixture did not focus-reveal clipped input")
+			}
+			prepared := g.textInput != nil && g.textInput.session != nil
+			if prepared != (kind == "core") {
+				t.Fatalf("prepared=%t kind=%s scroll=%v", prepared, kind, scroller.ScrollY)
+			}
+		})
+	}
+}
+func TestTrustedBrowserResizeEventRevokesReceiptBeforeLayout(t *testing.T) {
+	g, _ := syncFixture(t)
+	queueSyncTap(30, 80)
+	js.Global().Call("dispatchEvent", js.Global().Get("Event").New("resize"))
+	g.syncTouchEnd()
+	if g.touchSync.consumed {
+		t.Fatal("resize accepted old displayed routing before Layout")
+	}
+	if len(gpu.AppendGPUUITouchEvents(nil)) != 2 {
+		t.Fatal("resize stole queued input")
+	}
+}

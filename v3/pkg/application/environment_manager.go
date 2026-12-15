@@ -12,6 +12,10 @@ type EnvironmentManager struct {
 	app *App
 }
 
+// darkModeBeforeRun reads the desktop's appearance on a platform that can say with no
+// application running: what it reads belongs to the system, not to the application.
+var darkModeBeforeRun func() bool
+
 // newEnvironmentManager creates a new EnvironmentManager instance
 func newEnvironmentManager(app *App) *EnvironmentManager {
 	return &EnvironmentManager{
@@ -32,12 +36,14 @@ func (em *EnvironmentManager) Info() EnvironmentInfo {
 	return result
 }
 
-// IsDarkMode returns true if the system is in dark mode
+// IsDarkMode returns true if the system is in dark mode. On macOS, Windows and Linux it
+// can be asked at any time, before Run as well. On iOS and Android, and on a server, there
+// is nothing to ask until the application is running, and it is false until then.
 func (em *EnvironmentManager) IsDarkMode() bool {
-	if em.app.impl == nil {
-		return false
+	if em.app.impl != nil {
+		return em.app.impl.isDarkMode()
 	}
-	return em.app.impl.isDarkMode()
+	return darkModeBeforeRun != nil && darkModeBeforeRun()
 }
 
 // GetAccentColor returns the system accent color

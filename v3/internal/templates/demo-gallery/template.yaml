@@ -1,0 +1,11 @@
+name: Gallery
+shortname: demo-gallery
+title: Gallery
+author: Wails
+description: An image gallery with a grid that filters as you type, details beside it, a full-size view and favourites that are remembered. Comes with twelve pictures, and shows images, a virtual grid and a dialog.
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+example: true
+preview: ../_previews/demo-gallery/gallery.view.json

@@ -1,0 +1,86 @@
+package main
+
+import (
+	"log"
+	"runtime"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/events"
+	"github.com/wailsapp/wails/v3/pkg/icons"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"{{if eq .Look "australis"}}
+	"github.com/wailsapp/wails/v3/pkg/fluidui/skins"{{end}}
+	"github.com/wailsapp/wails/v3/pkg/fluidui/window"
+)
+
+func main() {
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		// On macOS the application lives in the menu bar, with no Dock icon.
+		Mac: application.MacOptions{ActivationPolicy: application.ActivationPolicyAccessory},
+	})
+
+	running := fluidui.NewProperty(true)
+	notify := fluidui.NewProperty(true)
+	paused := fluidui.Computed(running, func(on bool) bool { return !on })
+	started := time.Now()
+	status := fluidui.Computed(running, func(on bool) string {
+		if on {
+			return "Running since " + started.Format("15:04")
+		}
+		return "Paused"
+	})
+
+	content := func() fluidui.Element {
+		return fluidui.FlexColumn("panel",
+			fluidui.FlexRow("head",
+				fluidui.FlexColumn("titles",
+					fluidui.Text("title", "{{.ProjectName}}").Weight(600),
+					fluidui.Text("status", "").BindText(status).Muted().FontSize(13),
+				).Gap(2).Grow(1),
+				fluidui.NewStatusDot("on", fluidui.StatusDotProps{Tone: fluidui.ToneSuccess, Label: "Running"}).BindVisible(running),
+				fluidui.NewStatusDot("off", fluidui.StatusDotProps{Tone: fluidui.ToneMuted, Label: "Paused"}).BindVisible(paused),
+			).Align(fluidui.AlignCenter),
+			fluidui.NewSeparator("rule"),
+			fluidui.FlexRow("run-row", fluidui.Text("run-label", "Running").Grow(1), fluidui.Switch("run").BindChecked(running)).Align(fluidui.AlignCenter),
+			fluidui.FlexRow("notify-row", fluidui.Text("notify-label", "Notifications").Grow(1), fluidui.Switch("notify").BindChecked(notify)).Align(fluidui.AlignCenter),
+			fluidui.NewSeparator("rule2"),
+			fluidui.FlexRow("actions",
+				fluidui.Button("quit", "Quit").Variant(fluidui.Ghost).OnClick(app.Quit),
+			).Justify(fluidui.JustifyEnd),
+		).Padding(16).Gap(12)
+	}
+
+	panel := app.Window.NewFluidWindow(application.FluidWindowOptions{
+		Name: "panel", Title: "{{.ProjectName}}", Width: 300, SizeToContent: true,
+		Frameless: true, AlwaysOnTop: true, Hidden: true, DisableResize: true,
+		HideOnFocusLost: true, HideOnEscape: true,
+		Windows: application.WindowsWindow{HiddenOnTaskbar: true},
+		Content: window.Content(content{{if eq .Look "australis"}}, window.Skin(skins.Australis){{end}}),
+	})
+	// Closing the panel hides it: the application keeps running in the tray.
+	panel.RegisterHook(events.Common.WindowClosing, func(e *application.WindowEvent) {
+		panel.Hide()
+		e.Cancel()
+	})
+
+	menu := app.Menu.New()
+	menu.Add("Show").OnClick(func(*application.Context) { panel.Show().Focus() })
+	menu.AddSeparator()
+	menu.Add("Quit").OnClick(func(*application.Context) { app.Quit() })
+
+	tray := app.SystemTray.New()
+	tray.SetTooltip("{{.ProjectName}}")
+	if runtime.GOOS == "darwin" {
+		tray.SetTemplateIcon(icons.SystrayMacTemplate)
+	} else {
+		tray.SetIcon(icons.SystrayLight).SetDarkModeIcon(icons.SystrayDark)
+	}
+	// A click on the icon shows the panel beside it, and a right-click the menu.
+	tray.AttachWindow(panel).WindowOffset(6)
+	tray.SetMenu(menu)
+
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/wailsapp/wails/v3/internal/dmgdesign"
 	"github.com/wailsapp/wails/v3/internal/packagesign"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"golang.org/x/mod/modfile"
@@ -239,6 +240,10 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 	if beforeBuild != "" {
 		projectHookDeps = []NodeKey{beforeBuild}
 	}
+	if config.Project.Native && hasViews(config.Root) {
+		projectHookDeps = []NodeKey{add(Node{Key: "project:views", Kind: GenerateViews, Label: "Generate views", Scope: ProjectScope, Dependencies: projectHookDeps,
+			Spec: ViewsSpec{Directory: viewsDirectory}, Cache: CacheNever, Claims: ResourceClaims{CPU: 1, MemoryMB: 256}, EstimateMS: 50})}
+	}
 	publish := func(source NodeKey, destination string) NodeKey {
 		node := plan.Nodes[source]
 		spec, identity := publicationSpec(node, destination)
@@ -329,6 +334,9 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 	if targetSettings.GarbleArgs != nil {
 		garbleArgs = append([]string(nil), targetSettings.GarbleArgs...)
 	}
+	if config.Project.Native {
+		linkerFlags = append(linkerFlags, productNameFlags(config.Project.ProductName)...)
+	}
 	if config.Project.CommitSymbol != "" {
 		linkerFlags = append(linkerFlags, "-X", config.Project.CommitSymbol+"="+config.Project.Revision)
 	}
@@ -343,6 +351,9 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 		// Development drops release settings but preserves the runtime backend.
 		environment = developmentCompileEnvironment(environment)
 		trimPath, strip = false, false
+		if request.Debug {
+			compilerFlags = []string{"all=-N -l"}
+		}
 	}
 	compileTargets := []Target{{OS: request.TargetOS, Arch: request.TargetArch}}
 	if capability.Synthetic() {
@@ -408,7 +419,7 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 		finalOutput := runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget)
 		output := filepath.ToSlash(filepath.Join(generatedRoot, "artifacts", filepath.Base(finalOutput)))
 		if request.Development {
-			output = filepath.ToSlash(filepath.Join(".wails", "dev", request.TargetOS+"-"+request.TargetArch, filepath.Base(finalOutput)))
+			output = filepath.ToSlash(filepath.Join(".wails", "dev", request.TargetOS+"-"+request.TargetArch, config.Project.BinaryName+capability.RunnableSuffix))
 		}
 		packageConfig := registeredPackageFormat(config.Package, request.TargetOS, "app")
 		cachePolicy := CacheArtifact
@@ -418,6 +429,9 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 		lastRunnable = add(Node{Key: NodeKey("assemble:" + target), Kind: AssembleApplication, Label: "Assemble " + target + " application", Scope: TargetScope, Dependencies: assemblyDependencies,
 			Spec:   PackageSpec{Development: request.Development, TargetOS: request.TargetOS, TargetArch: request.TargetArch, Format: "app", Binary: binaryOut, Binaries: append([]ComponentBinary(nil), componentBinaries...), Companions: append([]NamedBinary(nil), companions...), Assets: assetsOut, Output: output, Profile: profileName, Destination: destination, MinimumVersion: targetSettings.MinimumVersion, Config: packageConfig, Project: project, Capabilities: platformSettings.Capabilities, Associations: associations, Protocols: protocols},
 			Inputs: []InputSpec{{Label: "compiled-application", Files: []string{binaryOut, assetsOut}}}, Output: output, Cache: cachePolicy, Claims: ResourceClaims{CPU: 1, MemoryMB: 1024, Exclusive: packageExclusive(request.TargetOS, "app", false)}, EstimateMS: 500, Artifact: ArtifactIdentity{Kind: ArtifactBundle, Target: Target{OS: request.TargetOS, Arch: request.TargetArch}, Format: "app"}})
+		if config.Project.Native && request.TargetOS == "darwin" && !request.Development && !request.sign {
+			lastRunnable = add(adHocSealNode(lastRunnable, plan.Nodes[lastRunnable], generatedRoot, request))
+		}
 	}
 
 	formats := append([]string(nil), request.Formats...)
@@ -600,6 +614,15 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 		}
 		packageRoots = published
 	}
+	// What the packages are made from is what a native project's people run and hand
+	// over too, so it stays in the output folder beside them.
+	if config.Project.Native && !request.Development && !request.sign {
+		destination := finalBinaryOut
+		if capability.Runnable == runnableApp {
+			destination = runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget)
+		}
+		packageRoots = appendUniqueKeys(packageRoots, publish(lastRunnable, destination))
+	}
 	plan.Artifacts = append([]NodeKey(nil), packageRoots...)
 	if len(plan.Roots) == 0 {
 		plan.Roots = packageRoots
@@ -608,6 +631,24 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 		}
 	}
 	return finalizeTargetPlan(plan, config, request, multiTarget)
+}
+
+// viewsDirectory is where a native project keeps its views. One written in Go has none.
+const viewsDirectory = "views"
+
+func hasViews(root string) bool {
+	info, err := os.Stat(filepath.Join(root, viewsDirectory))
+	return err == nil && info.IsDir()
+}
+
+// adHocSealNode signs an assembled app, so that it is a whole bundle that opens on
+// the Mac that made it. Signing for other Macs is still a profile's or wails3 sign's.
+func adHocSealNode(assembled NodeKey, node Node, generatedRoot string, request Request) Node {
+	output := filepath.ToSlash(filepath.Join(generatedRoot, "signed", filepath.Base(node.Output)))
+	return Node{Key: NodeKey(string(assembled) + ":seal"), Kind: SignArtifact, Label: "Sign " + filepath.Base(node.Output), Scope: TargetScope, Dependencies: []NodeKey{assembled},
+		Spec:   SignSpec{TargetOS: request.TargetOS, TargetArch: request.TargetArch, Format: "app", Input: node.Output, Output: output, Config: manifest.SigningPlatform{Enabled: true, Identity: "-"}},
+		Inputs: []InputSpec{{Label: "assembled-application", Files: []string{node.Output}}}, Output: output, Cache: CacheArtifact, Claims: ResourceClaims{CPU: 1, MemoryMB: 256, Exclusive: "sign"}, EstimateMS: 100,
+		Artifact: ArtifactIdentity{Kind: ArtifactBundle, Target: Target{OS: request.TargetOS, Arch: request.TargetArch}, Format: "app", Signed: true}}
 }
 
 func nodeOutputs(plan Plan, keys []NodeKey) []string {
@@ -962,9 +1003,23 @@ func packageInputs(root, platform, format string, f manifest.PackageFormat) []In
 		if format == "msix" {
 			resources = appendNonempty(resources, f.Manifest)
 		}
+		if format == "nsis" {
+			resources = appendNonempty(resources, f.License)
+		}
 	case "darwin":
 		if format == "dmg" {
 			resources = appendNonempty(resources, f.Background, f.VolumeIcon, f.FileIcon)
+			// A disk image's template names its background and icons itself, and a
+			// picture can change while the template stays as it was.
+			if f.Template != "" {
+				path := f.Template
+				if !filepath.IsAbs(path) {
+					path = filepath.Join(root, filepath.FromSlash(path))
+				}
+				if data, err := os.ReadFile(path); err == nil {
+					resources = appendNonempty(resources, dmgdesign.References(data)...)
+				}
+			}
 			fileNames := make([]string, 0, len(f.Files))
 			for name := range f.Files {
 				fileNames = append(fileNames, name)
@@ -1173,11 +1228,15 @@ func packageOutput(c manifest.Config, os, arch, format string, multiTarget bool)
 	if multiTarget {
 		directory = filepath.Join(directory, os+"-"+arch)
 	}
+	name := c.Project.BinaryName
+	if format == "dmg" {
+		name = c.Project.BundleName()
+	}
 	capability, ok := lookupFormat(format)
 	if !ok {
-		return filepath.ToSlash(filepath.Join(directory, c.Project.BinaryName) + "." + format)
+		return filepath.ToSlash(filepath.Join(directory, name) + "." + format)
 	}
-	return capability.OutputPath(directory, c.Project.BinaryName, c.Project.Version, arch)
+	return capability.OutputPath(directory, name, c.Project.Version, arch)
 }
 
 func runnableOutput(c manifest.Config, os, arch string, capability targetCapability, multiTarget bool) string {
@@ -1185,7 +1244,11 @@ func runnableOutput(c manifest.Config, os, arch string, capability targetCapabil
 	if multiTarget {
 		directory = filepath.Join(directory, os+"-"+arch)
 	}
-	return filepath.ToSlash(filepath.Join(directory, c.Project.BinaryName) + capability.RunnableSuffix)
+	name := c.Project.BinaryName
+	if capability.RunnableSuffix == ".app" {
+		name = c.Project.BundleName()
+	}
+	return filepath.ToSlash(filepath.Join(directory, name) + capability.RunnableSuffix)
 }
 func packageExclusive(platform, format string, signing bool) string {
 	if signing {
@@ -1210,7 +1273,8 @@ func max(a, b int) int {
 // Keep platform extensions intact so Finder, Explorer and package installers recognise
 // published signed artifacts. Private staging paths retain their own identity.
 func signedPublicationPath(path, targetOS string) string {
-	if targetOS == "windows" || targetOS == "darwin" {
+	// Google Play and Windows and macOS tools all go by the extension.
+	if targetOS == "windows" || targetOS == "darwin" || targetOS == "android" {
 		extension := filepath.Ext(path)
 		return strings.TrimSuffix(path, extension) + ".signed" + extension
 	}

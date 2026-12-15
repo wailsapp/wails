@@ -1,0 +1,174 @@
+// Package views holds the application's view and the state behind it.
+//
+// settings.view.json pairs with type Settings. Each control binds two-way to a field
+// here, so saving is only writing those fields down. Changing the look is two calls
+// on the view, in main.go, and each accent is a small file in views/themes that needs
+// no compile.
+package views
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+)
+
+// Choices is what gets saved, and all of it is in assets/defaults.json at first.
+type Choices struct {
+	Name     string  `json:"name"`
+	Email    string  `json:"email"`
+	Language string  `json:"language"`
+	Skin     string  `json:"skin"`
+	Mode     string  `json:"mode"`
+	Accent   string  `json:"accent"`
+	Updates  bool    `json:"updates"`
+	Sounds   bool    `json:"sounds"`
+	Digest   bool    `json:"digest"`
+	Quiet    float64 `json:"quiet"`
+}
+
+// Settings is the state behind settings.view.json.
+type Settings struct {
+	Name     fluidui.Property[string]
+	Email    fluidui.Property[string]
+	Language fluidui.Property[string]
+	Skin     fluidui.Property[string]
+	Mode     fluidui.Property[string]
+	Accent   fluidui.Property[string]
+	Updates  fluidui.Property[bool]
+	Sounds   fluidui.Property[bool]
+	Digest   fluidui.Property[bool]
+	Quiet    fluidui.Property[float64] // hours of quiet each night
+
+	// Section is the open tab. A change of look rebuilds the view, and a bound
+	// property is what brings the tab back afterwards.
+	Section   fluidui.Property[string]
+	QuietText fluidui.Property[string]
+	Family    fluidui.Property[string]
+	Changed   fluidui.Property[bool]
+	Status    fluidui.Property[string]
+
+	// ApplyLook changes the window's look. main.go sets it.
+	ApplyLook func(family, mode string) error
+}
+
+func settingsFile() (string, error) {
+	folder, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(folder, "{{.BinaryName}}", "settings.json"), nil
+}
+
+// Open reads the saved settings, or on a first run the bundled ones. main.go calls it
+// before the window exists, so that the window opens in the right look.
+func (s *Settings) Open() error {
+	path, err := settingsFile()
+	if err != nil {
+		return err
+	}
+	status := "Saved settings loaded"
+	saved, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		status = "Using the defaults"
+		saved, err = Files.ReadFile("assets/defaults.json")
+	}
+	if err != nil {
+		return err
+	}
+	var choices Choices
+	if err := json.Unmarshal(saved, &choices); err != nil {
+		return fmt.Errorf("read %s: %w", path, err)
+	}
+	s.show(choices)
+	s.Status.Set(status)
+	return s.look()
+}
+
+// Save is the form: the rules on the fields in the view run first.
+func (s *Settings) Save() error {
+	path, err := settingsFile()
+	if err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(s.choices(), "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		return err
+	}
+	s.Changed.Set(false)
+	s.Status.Set("Saved at " + time.Now().Format("15:04"))
+	return nil
+}
+
+// Defaults goes back to the bundled settings, without saving them.
+func (s *Settings) Defaults() error {
+	source, err := Files.ReadFile("assets/defaults.json")
+	if err != nil {
+		return err
+	}
+	var choices Choices
+	if err := json.Unmarshal(source, &choices); err != nil {
+		return err
+	}
+	s.show(choices)
+	s.Touched()
+	return s.look()
+}
+
+// Touched runs as any control changes.
+func (s *Settings) Touched() error {
+	s.Changed.Set(true)
+	s.Status.Set("Not saved yet")
+	s.QuietText.Set(fmt.Sprintf("%.0f hours from 22:00", s.Quiet.Get()))
+	return nil
+}
+
+// Restyle runs as the skin, the mode or the accent changes.
+func (s *Settings) Restyle() error {
+	s.Touched()
+	return s.look()
+}
+
+// look tells the window what was chosen. A family is a skin on its own, or a theme
+// file named for a skin and an accent, such as australis-teal.
+func (s *Settings) look() error {
+	family := strings.ToLower(s.Skin.Get())
+	if accent := strings.ToLower(s.Accent.Get()); accent != "default" {
+		family += "-" + accent
+	}
+	s.Family.Set("Theme: " + family)
+	if s.ApplyLook == nil {
+		return nil
+	}
+	return s.ApplyLook(family, s.Mode.Get())
+}
+
+func (s *Settings) show(c Choices) {
+	s.Name.Set(c.Name)
+	s.Email.Set(c.Email)
+	s.Language.Set(c.Language)
+	s.Skin.Set(c.Skin)
+	s.Mode.Set(c.Mode)
+	s.Accent.Set(c.Accent)
+	s.Updates.Set(c.Updates)
+	s.Sounds.Set(c.Sounds)
+	s.Digest.Set(c.Digest)
+	s.Quiet.Set(c.Quiet)
+	s.QuietText.Set(fmt.Sprintf("%.0f hours from 22:00", c.Quiet))
+}
+
+func (s *Settings) choices() Choices {
+	return Choices{s.Name.Get(), s.Email.Get(), s.Language.Get(), s.Skin.Get(), s.Mode.Get(), s.Accent.Get(), s.Updates.Get(), s.Sounds.Get(), s.Digest.Get(), s.Quiet.Get()}
+}

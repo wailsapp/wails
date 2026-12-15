@@ -77,6 +77,8 @@ func GenerateAppImage(options *GenerateAppImageOptions) error {
 func generateAppImage(options *GenerateAppImageOptions) error {
 	numberOfSteps := 5
 	p, _ := pterm.DefaultProgressbar.WithTotal(numberOfSteps).WithTitle("Generating AppImage").Start()
+	// The bar ends its line, so that what the next command prints is a line of its own.
+	defer p.Stop()
 
 	// Get the last path of the binary and normalise the name
 	name := normaliseName(filepath.Base(options.Binary))

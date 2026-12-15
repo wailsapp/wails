@@ -1,0 +1,31 @@
+package main
+
+import (
+	"log"
+
+	"{{.ModulePath}}/views"
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/view"
+)
+
+func main() {
+	chat := &views.Chat{}
+	bindings := view.NewBindings()
+	views.Register(bindings, chat)
+	page, err := view.LoadView(views.Files, "chat.view.json", bindings)
+	if err != nil {
+		log.Fatal(err)
+	}
+	chat.Post = page.Post // what lets a reply reach the conversation
+
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidWindow(application.FluidWindowOptions{
+		Content: view.Content(page, view.OnError(func(err error) { log.Print(err) })),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

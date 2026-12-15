@@ -1,0 +1,11 @@
+name: Step by step
+shortname: fluid-wizard
+title: Step by step
+author: Wails
+description: "A setup assistant that takes you through four steps, with a progress bar, Back and Next, fields and switches, and a summary at the end."
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+layout: true
+preview: ../_previews/fluid-wizard/wizard.view.json
