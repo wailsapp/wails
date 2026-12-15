@@ -1855,24 +1855,30 @@ func (w *WebviewWindow) ProcessKeyBinding(accelerator string) bool {
 		return false
 	}
 	key := parsed.String()
-	if !w.boundKey(key) {
+	stored := globalApplication.KeyBinding.stored(key)
+	ownBound := w.boundOwnKey(key)
+	if !ownBound && !globalApplication.KeyBinding.bound(stored, w) {
 		return false
 	}
 	go func() {
 		defer handlePanic()
-		w.processKeyBinding(key)
+		if ownBound {
+			w.processKeyBinding(key)
+		} else {
+			globalApplication.KeyBinding.Process(stored, w)
+		}
 	}()
 	return true
 }
 
-func (w *WebviewWindow) boundKey(accelerator string) bool {
+func (w *WebviewWindow) boundOwnKey(accelerator string) bool {
 	w.menuBindingsLock.RLock()
 	menu := w.menuBindings[accelerator] != nil
 	w.menuBindingsLock.RUnlock()
 	w.keyBindingsLock.RLock()
 	own := w.keyBindings[accelerator] != nil
 	w.keyBindingsLock.RUnlock()
-	return menu || own || globalApplication.KeyBinding.bound(accelerator, w)
+	return menu || own
 }
 
 func (w *WebviewWindow) HandleKeyEvent(acceleratorString string) {

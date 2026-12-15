@@ -390,12 +390,15 @@ func (s *mcpServer) inspect(ctx context.Context, _ *mcp.CallToolRequest, in mcpR
 	if !info.IsDir() {
 		return nil, out, errors.New("project path is not a directory")
 	}
+	// FluidUI projects are built by Wake: a manifest in place of a Taskfile, and a .wails
+	// folder of its state that holds no project files.
+	fluidui := features.FluidUIEnabled()
 	wake := false
 	err = filepath.WalkDir(path, func(p string, d os.DirEntry, walkErr error) error {
 		if walkErr != nil {
 			return walkErr
 		}
-		if d.IsDir() && (d.Name() == ".git" || d.Name() == ".wails" || d.Name() == "node_modules" || d.Name() == "bin") {
+		if d.IsDir() && (d.Name() == ".git" || (fluidui && d.Name() == ".wails") || d.Name() == "node_modules" || d.Name() == "bin") {
 			return filepath.SkipDir
 		}
 		if d.IsDir() {
@@ -415,10 +418,10 @@ func (s *mcpServer) inspect(ctx context.Context, _ *mcp.CallToolRequest, in mcpR
 		if slashRel == "Taskfile.yml" || slashRel == "Taskfile.yaml" {
 			out.Taskfile = true
 		}
-		if slashRel == "build/config.yml" || slashRel == manifest.Filename {
+		if slashRel == "build/config.yml" || (fluidui && slashRel == manifest.Filename) {
 			out.Config = true
 		}
-		if slashRel == manifest.Filename {
+		if fluidui && slashRel == manifest.Filename {
 			wake = true
 		}
 		if slashRel == "go.mod" {

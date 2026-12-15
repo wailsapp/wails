@@ -200,22 +200,6 @@ static unsigned int getCurrentWindowID(void) {
 	return result;
 }
 
-// A binary with no bundle, such as one from go run, would be "exec" in the Dock and go by
-// its file's name in the menu bar. The name has to be in place before AppKit reads it for
-// the menus. A bundle's Info.plist has the last word.
-static void nameUnbundledApplication(const char *name) {
-	NSBundle *bundle = [NSBundle mainBundle];
-	if ([bundle bundleIdentifier] != nil) {
-		return;
-	}
-	NSString *title = [NSString stringWithUTF8String:name];
-	NSMutableDictionary *info = (NSMutableDictionary *)[bundle infoDictionary];
-	if ([info respondsToSelector:@selector(setObject:forKey:)]) {
-		[info setObject:title forKey:@"CFBundleName"];
-	}
-	[[NSProcessInfo processInfo] setProcessName:title];
-}
-
 // Set the application icon
 static void setApplicationIcon(void *icon, int length) {
     // On main thread
@@ -318,24 +302,7 @@ func (m *macosApp) setApplicationMenu(menu *Menu) {
 	C.setApplicationMenu(m.applicationMenu)
 }
 
-// startsInBackground reports an application with windows, all of them coming back
-// quietly. Activating it would bring them in front of the person's work.
-func (m *macosApp) startsInBackground() bool {
-	windows := m.parent.Window.GetAll()
-	for _, window := range windows {
-		if webview, ok := window.(*WebviewWindow); !ok || !webview.options.ShowInactive {
-			return false
-		}
-	}
-	return len(windows) > 0
-}
-
 func (m *macosApp) run() error {
-	if name := m.parent.options.Name; name != "" {
-		cName := C.CString(name)
-		defer C.free(unsafe.Pointer(cName))
-		C.nameUnbundledApplication(cName)
-	}
 	if m.parent.options.SingleInstance != nil {
 		cUniqueID := C.CString(m.parent.options.SingleInstance.UniqueID)
 		defer C.free(unsafe.Pointer(cUniqueID))
@@ -354,7 +321,7 @@ func (m *macosApp) run() error {
 			// force-activating them steals focus from whatever the user was
 			// using (e.g. the terminal that launched a headless server), which a
 			// background app should never do.
-			if m.parent.options.Mac.ActivationPolicy == ActivationPolicyRegular && !m.startsInBackground() {
+			if m.parent.options.Mac.ActivationPolicy == ActivationPolicyRegular {
 				C.activateIgnoringOtherApps()
 			}
 			if err := m.processAndCacheScreens(); err != nil {
@@ -383,8 +350,6 @@ func (m *macosApp) run() error {
 func (m *macosApp) destroy() {
 	C.destroyApp()
 }
-
-func init() { darkModeBeforeRun = (&macosApp{}).isDarkMode }
 
 func newPlatformApp(app *App) *macosApp {
 	C.init()

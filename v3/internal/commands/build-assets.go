@@ -24,32 +24,29 @@ var buildAssets embed.FS
 //go:embed updatable_build_assets
 var updatableBuildAssets embed.FS
 
-// webBuildAssets holds the files of build_assets as a web project has always had them,
-// where a native project's differ and cannot be written as a template: the mobile
-// projects' sources and the platform Taskfiles. They are laid over a web project's.
+// fluidUIBuildAssets holds the files of build_assets as a FluidUI project has them, where
+// they differ from a web project's and cannot be written as a template: the mobile
+// projects' sources and the platform Taskfiles, which use Task's own {{ }} syntax. They
+// are laid over a native project's build assets, so that build_assets itself is what a
+// web project has always had.
 //
-//go:embed all:_build_assets_web
-var webBuildAssets embed.FS
+//go:embed all:_build_assets_fluidui
+var fluidUIBuildAssets embed.FS
 
-// nativeOnlyBuildAssets are files of build_assets that only a native project has.
-var nativeOnlyBuildAssets = []string{"android/app/src/main/java/com/wails/app/FluidUIView.java"}
-
-// useWebBuildAssets puts back what a web project's build assets have always been.
-func useWebBuildAssets(dir string) error {
-	for _, name := range nativeOnlyBuildAssets {
-		if err := os.Remove(filepath.Join(dir, filepath.FromSlash(name))); err != nil && !os.IsNotExist(err) {
-			return err
-		}
-	}
-	return fs.WalkDir(webBuildAssets, "_build_assets_web", func(path string, entry fs.DirEntry, err error) error {
+// useFluidUIBuildAssets lays the FluidUI variants of the build assets over dir.
+func useFluidUIBuildAssets(dir string) error {
+	return fs.WalkDir(fluidUIBuildAssets, "_build_assets_fluidui", func(path string, entry fs.DirEntry, err error) error {
 		if err != nil || entry.IsDir() {
 			return err
 		}
-		data, err := webBuildAssets.ReadFile(path)
+		data, err := fluidUIBuildAssets.ReadFile(path)
 		if err != nil {
 			return err
 		}
-		target := filepath.Join(dir, filepath.FromSlash(strings.TrimPrefix(path, "_build_assets_web/")))
+		target := filepath.Join(dir, filepath.FromSlash(strings.TrimPrefix(path, "_build_assets_fluidui/")))
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+			return err
+		}
 		return os.WriteFile(target, data, 0o644)
 	})
 }
@@ -208,8 +205,8 @@ func GenerateBuildAssets(options *BuildAssetsOptions) error {
 	if err != nil {
 		return err
 	}
-	if !options.Native {
-		if err := useWebBuildAssets(options.Dir); err != nil {
+	if options.Native {
+		if err := useFluidUIBuildAssets(options.Dir); err != nil {
 			return err
 		}
 	}

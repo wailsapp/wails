@@ -188,8 +188,7 @@ type WebviewWindowOptions struct {
 
 	// ShowInactive shows the window behind what is in front, without taking focus
 	// from whatever has it, for a window that comes back rather than one the person
-	// asked for. On macOS an application whose windows all have this stays in the
-	// background at launch, and the window goes behind the active application's. On
+	// asked for. On macOS the window goes behind the active application's. On
 	// Windows it uses SW_SHOWNOACTIVATE and then HWND_BOTTOM. On Linux it applies to
 	// native content windows: under X11 it asks the window manager not to focus the
 	// window and lowers it, and under Wayland the compositor decides.

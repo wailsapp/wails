@@ -742,9 +742,9 @@ func (w *windowsWebviewWindow) run() {
 		w.setWindowMask(options.Windows.WindowMask)
 	}
 
-	// A window that fills its screen has nowhere to be placed.
+	// A window with native content that fills its screen has nowhere to be placed.
 	switch {
-	case w.isMaximised() || w.isFullscreen():
+	case options.NativeContent != nil && (w.isMaximised() || w.isFullscreen()):
 	case options.Screen != nil:
 		if options.InitialPosition == WindowCentered {
 			w.centerOnScreen(options.Screen)

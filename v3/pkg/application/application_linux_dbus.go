@@ -23,8 +23,7 @@ const (
 	appearanceNamespace = "org.freedesktop.appearance"
 	colorSchemeKey      = "color-scheme"
 
-	colorSchemeNoPreference = 0
-	colorSchemePreferDark   = 1
+	colorSchemePreferDark = 1
 
 	// portalReadTimeout bounds a single Settings.Read. godbus's Object.Call
 	// passes context.Background(), so an unresponsive portal would block the
@@ -35,8 +34,6 @@ const (
 	portalReadTimeout = 2 * time.Second
 )
 
-func init() { darkModeBeforeRun = (&linuxApp{}).isDarkMode }
-
 // isDarkMode reports the desktop colour-scheme preference, read from the
 // freedesktop Settings portal on every call.
 //
@@ -46,14 +43,9 @@ func init() { darkModeBeforeRun = (&linuxApp{}).isDarkMode }
 // SettingChanged payloads reports light on every desktop until the first signal
 // arrives. An on-demand read is right whether or not the monitor is running.
 // Callers that need this on a hot path should cache it themselves.
-//
-// The portal comes first. Where it is missing, or has no preference, the desktop's GTK
-// theme decides, or the application and its GTK menu bar would disagree.
 func (a *linuxApp) isDarkMode() bool {
-	if scheme, ok := portalColorScheme(); ok && scheme != colorSchemeNoPreference {
-		return scheme == colorSchemePreferDark
-	}
-	return gtkThemeDark(systemGTKThemeSources())
+	scheme, ok := portalColorScheme()
+	return ok && scheme == colorSchemePreferDark
 }
 
 // portalColorScheme reads org.freedesktop.appearance color-scheme: 0 is no
