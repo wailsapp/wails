@@ -16,7 +16,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/language"
 )
 
-func gpuUIFontFixture(t *testing.T, path string) (*font.Font, Footprint) {
+func fluidUIFontFixture(t *testing.T, path string) (*font.Font, Footprint) {
 	t.Helper()
 	file, err := os.Open(path)
 	if err != nil {
@@ -32,9 +32,9 @@ func gpuUIFontFixture(t *testing.T, path string) (*font.Font, Footprint) {
 	return face.Font, fp
 }
 
-func TestGPUUIFontLoaderPreservesSelection(t *testing.T) {
-	latin, latinFP := gpuUIFontFixture(t, "../font/testdata/Roboto-Regular.ttf")
-	arabic, arabicFP := gpuUIFontFixture(t, "../font/testdata/Amiri-Regular.ttf")
+func TestFluidUIFontLoaderPreservesSelection(t *testing.T) {
+	latin, latinFP := fluidUIFontFixture(t, "../font/testdata/Roboto-Regular.ttf")
+	arabic, arabicFP := fluidUIFontFixture(t, "../font/testdata/Amiri-Regular.ttf")
 	parsed := map[Location]*font.Font{latinFP.Location: latin, arabicFP.Location: arabic}
 	logger := log.New(io.Discard, "", 0)
 	ordinary := NewFontMap(logger)
@@ -84,8 +84,8 @@ func TestGPUUIFontLoaderPreservesSelection(t *testing.T) {
 	}
 }
 
-func TestGPUUIFontLoaderIsolatesFacesAndPassesFullLocation(t *testing.T) {
-	parsed, fp := gpuUIFontFixture(t, "../font/testdata/Roboto-Regular.ttf")
+func TestFluidUIFontLoaderIsolatesFacesAndPassesFullLocation(t *testing.T) {
+	parsed, fp := fluidUIFontFixture(t, "../font/testdata/Roboto-Regular.ttf")
 	fp.Location = Location{File: "virtual-font.ttf", Index: 7, Instance: 3}
 	var locations []Location
 	loader := func(location Location) (*font.Font, error) {
@@ -117,8 +117,8 @@ func TestGPUUIFontLoaderIsolatesFacesAndPassesFullLocation(t *testing.T) {
 	}
 }
 
-func TestGPUUIFontLoaderRejectsInvalidResultsWithoutCaching(t *testing.T) {
-	parsed, fp := gpuUIFontFixture(t, "../font/testdata/Roboto-Regular.ttf")
+func TestFluidUIFontLoaderRejectsInvalidResultsWithoutCaching(t *testing.T) {
+	parsed, fp := fluidUIFontFixture(t, "../font/testdata/Roboto-Regular.ttf")
 	failure := errors.New("font loader failure")
 	for _, supplied := range []error{failure, nil} {
 		fm := NewFontMapWithFontLoader(nil, func(Location) (*font.Font, error) { return nil, supplied })
@@ -139,8 +139,8 @@ func TestGPUUIFontLoaderRejectsInvalidResultsWithoutCaching(t *testing.T) {
 	}
 }
 
-func TestGPUUIFontLoaderFailureRetainsCandidateOrder(t *testing.T) {
-	parsed, first := gpuUIFontFixture(t, "../font/testdata/Roboto-Regular.ttf")
+func TestFluidUIFontLoaderFailureRetainsCandidateOrder(t *testing.T) {
+	parsed, first := fluidUIFontFixture(t, "../font/testdata/Roboto-Regular.ttf")
 	first.Family, first.Location.File = "first", "first.ttf"
 	second := first
 	second.Family, second.Location.File = "second", "second.ttf"

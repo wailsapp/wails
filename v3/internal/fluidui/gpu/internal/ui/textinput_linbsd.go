@@ -91,9 +91,9 @@ func (u *UserInterface) SetX11TextInputHandlersOnMainThread(onPreedit func(text 
 	}
 }
 
-// UpdateGPUUIHostedCaret positions a host-owned IME without looking for an XIC.
+// UpdateFluidUIHostedCaret positions a host-owned IME without looking for an XIC.
 // Coordinates are client-area native pixels, just like the X11 caret path.
-func (u *UserInterface) UpdateGPUUIHostedCaret(x, y, width, height int) bool {
+func (u *UserInterface) UpdateFluidUIHostedCaret(x, y, width, height int) bool {
 	host, ok := u.runningBackend().(interface{ updateHostedTextInputCaret(int, int, int, int) })
 	if ok {
 		host.updateHostedTextInputCaret(x, y, width, height)

@@ -1,10 +1,10 @@
 // Scratch-only diagnostic, appended by prepare_overlay.py. No GPU waits or readback.
 // All mutation happens on the existing graphics execution thread. The writer
 // receives the collector only after it is detached from Graphics.
-const gpuUITimingCapacity = 8192
-const gpuUITimingDuration = 14 * time.Second
+const fluidUITimingCapacity = 8192
+const fluidUITimingDuration = 14 * time.Second
 
-type gpuUITimingRow struct {
+type fluidUITimingRow struct {
 	Frame int64 `json:"engine_frame"`
 	Index int `json:"command_buffer_index"`
 	Count int `json:"frame_command_buffer_count"`
@@ -12,7 +12,7 @@ type gpuUITimingRow struct {
 	End float64 `json:"gpu_end_seconds"`
 }
 
-type gpuUITimingReport struct {
+type fluidUITimingReport struct {
 	Schema string `json:"schema"`
 	PID int `json:"pid"`
 	Args []string `json:"args"`
@@ -30,44 +30,44 @@ type gpuUITimingReport struct {
 	DroppedBuffers int `json:"capacity_dropped_buffers"`
 	PendingFrames int `json:"pending_frames_at_stop"`
 	PendingBuffers int `json:"pending_buffers_at_stop"`
-	Rows []gpuUITimingRow `json:"rows"`
+	Rows []fluidUITimingRow `json:"rows"`
 }
 
-type gpuUITimingProbe struct {
+type fluidUITimingProbe struct {
 	output string
 	started time.Time
-	rows [gpuUITimingCapacity]gpuUITimingRow
+	rows [fluidUITimingCapacity]fluidUITimingRow
 	count int
-	report gpuUITimingReport
+	report fluidUITimingReport
 }
 
-func newGPUUITimingProbe() *gpuUITimingProbe {
+func newFluidUITimingProbe() *fluidUITimingProbe {
 	output := os.Getenv("FLUIDUI_METAL_TIMING_OUTPUT")
 	if output == "" {
 		return nil
 	}
 	now := time.Now()
-	return &gpuUITimingProbe{
+	return &fluidUITimingProbe{
 		output: output,
 		started: now,
-		report: gpuUITimingReport{
+		report: fluidUITimingReport{
 			Schema: "fluidui-metal-command-buffer-v1", PID: os.Getpid(),
 			Args: append([]string(nil), os.Args...), GoVersion: runtime.Version(),
 			Platform: runtime.GOOS + "/" + runtime.GOARCH,
-			StartedUTC: now.UTC().Format(time.RFC3339Nano), Capacity: gpuUITimingCapacity,
+			StartedUTC: now.UTC().Format(time.RFC3339Nano), Capacity: fluidUITimingCapacity,
 		},
 	}
 }
 
 // Called only after the existing loop has confirmed every buffer is Completed.
-func (p *gpuUITimingProbe) collect(frame int64, cbs []mtl.CommandBuffer) {
+func (p *fluidUITimingProbe) collect(frame int64, cbs []mtl.CommandBuffer) {
 	p.report.CompletedFrames++
 	p.report.CompletedBuffers += len(cbs)
 	if len(cbs) == 0 {
 		return
 	}
 	if !p.report.SupportChecked {
-		p.report.Supported = cbs[0].GPUUITimingSupported()
+		p.report.Supported = cbs[0].FluidUITimingSupported()
 		p.report.SupportChecked = true
 	}
 	if !p.report.Supported {
@@ -80,26 +80,26 @@ func (p *gpuUITimingProbe) collect(frame int64, cbs []mtl.CommandBuffer) {
 		return
 	}
 	for index, cb := range cbs {
-		start, end := cb.GPUUITimestamps()
+		start, end := cb.FluidUITimestamps()
 		if start <= 0 || end < start || math.IsNaN(start) || math.IsNaN(end) || math.IsInf(start, 0) || math.IsInf(end, 0) {
 			p.report.InvalidBuffers++
 			continue
 		}
-		p.rows[p.count] = gpuUITimingRow{Frame: frame, Index: index, Count: len(cbs), Start: start, End: end}
+		p.rows[p.count] = fluidUITimingRow{Frame: frame, Index: index, Count: len(cbs), Start: start, End: end}
 		p.count++
 	}
 }
 
 // Called by gcBuffers even if no command buffers have completed. It never drains
 // the GPU. The application must keep rendering for the bounded capture to finish.
-func (g *Graphics) finishGPUUITimingIfReady() {
-	p := g.gpuUITiming
+func (g *Graphics) finishFluidUITimingIfReady() {
+	p := g.fluidUITiming
 	if p == nil {
 		return
 	}
 	elapsed := time.Since(p.started)
 	unsupported := p.report.SupportChecked && !p.report.Supported
-	if elapsed < gpuUITimingDuration && p.report.StopReason == "" && !unsupported {
+	if elapsed < fluidUITimingDuration && p.report.StopReason == "" && !unsupported {
 		return
 	}
 	if unsupported {
@@ -113,11 +113,11 @@ func (g *Graphics) finishGPUUITimingIfReady() {
 		p.report.PendingBuffers += len(cbs)
 	}
 	p.report.Rows = p.rows[:p.count]
-	g.gpuUITiming = nil
+	g.fluidUITiming = nil
 	go p.write()
 }
 
-func (p *gpuUITimingProbe) write() {
+func (p *fluidUITimingProbe) write() {
 	// A unique output path is mandatory: never replace earlier evidence. This
 	// goroutine starts only after collection stops, so IO is outside its window.
 	f, err := os.OpenFile(p.output, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)

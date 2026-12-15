@@ -51,7 +51,7 @@ func (g *Stage) stepScroll(now time.Time) {
 }
 
 func (g *Stage) pollScroll(x, y int, shift, focused bool) bool {
-	g.scrollEvents = gpu.AppendGPUUIScrollEvents(g.scrollEvents[:0])
+	g.scrollEvents = gpu.AppendFluidUIScrollEvents(g.scrollEvents[:0])
 	dx, dy := gpu.Wheel()
 	return g.dispatchScroll(g.scrollEvents, dx, dy, x, y, shift, focused)
 }

@@ -1,16 +1,16 @@
 // Scratch-only diagnostic. Available from macOS 10.15; probe before use.
 var (
-	sel_gpuUITimingStart = objc.RegisterName("GPUStartTime")
-	sel_gpuUITimingEnd = objc.RegisterName("GPUEndTime")
+	sel_fluidUITimingStart = objc.RegisterName("GPUStartTime")
+	sel_fluidUITimingEnd = objc.RegisterName("GPUEndTime")
 )
 
-func (cb CommandBuffer) GPUUITimingSupported() bool {
-	return cb.commandBuffer.Send(sel_respondsToSelector, sel_gpuUITimingStart) != 0 &&
-		cb.commandBuffer.Send(sel_respondsToSelector, sel_gpuUITimingEnd) != 0
+func (cb CommandBuffer) FluidUITimingSupported() bool {
+	return cb.commandBuffer.Send(sel_respondsToSelector, sel_fluidUITimingStart) != 0 &&
+		cb.commandBuffer.Send(sel_respondsToSelector, sel_fluidUITimingEnd) != 0
 }
 
 // The caller must already have observed CommandBufferStatusCompleted.
-func (cb CommandBuffer) GPUUITimestamps() (float64, float64) {
-	return objc.Send[float64](cb.commandBuffer, sel_gpuUITimingStart),
-		objc.Send[float64](cb.commandBuffer, sel_gpuUITimingEnd)
+func (cb CommandBuffer) FluidUITimestamps() (float64, float64) {
+	return objc.Send[float64](cb.commandBuffer, sel_fluidUITimingStart),
+		objc.Send[float64](cb.commandBuffer, sel_fluidUITimingEnd)
 }

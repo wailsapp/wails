@@ -170,7 +170,7 @@ func TestMotionGPUDispatchPreservesBackdropClipAndFallback(t *testing.T) {
 					t.Fatal("particle dispatch lost its clip or preceded the background/grid/registration marks")
 				}
 			} else if backend.calls != 0 {
-				t.Fatal("unsupported study reached the Wails GPU path")
+				t.Fatal("unsupported study reached the GPU path")
 			}
 			if test.shape == "wails" && test.accept {
 				if backend.fills != 1 || backend.lines != 30 || backend.polygons != 0 {

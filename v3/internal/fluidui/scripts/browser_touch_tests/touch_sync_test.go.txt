@@ -21,12 +21,12 @@ func syncFixture(t *testing.T) (*Stage, *fluidui.Widget) {
 		if g.touchSync.dispose != nil {
 			g.touchSync.dispose()
 		}
-		gpu.AppendGPUUITouchEvents(nil)
+		gpu.AppendFluidUITouchEvents(nil)
 	})
 	return g, w
 }
 func queueSyncTap(x, y float64) {
-	gpu.AppendGPUUITouchEvents(nil)
+	gpu.AppendFluidUITouchEvents(nil)
 	token := gpu.TouchAuditBegin()
 	a, b := touchEvent(gpu.TouchStart, 1, x, y), touchEvent(gpu.TouchEnd, 0, x, y)
 	a.Gesture, b.Gesture = token, token
@@ -73,7 +73,7 @@ func TestTrustedBrowserSynchronousReceiptRejectsStaleRouting(t *testing.T) {
 				g.Invalidate()
 			}
 			g.syncTouchEnd()
-			if g.touchSync.consumed || len(gpu.AppendGPUUITouchEvents(nil)) != 2 {
+			if g.touchSync.consumed || len(gpu.AppendFluidUITouchEvents(nil)) != 2 {
 				t.Fatal("stale/pending route consumed touch")
 			}
 		})
@@ -102,7 +102,7 @@ func TestTrustedBrowserSynchronousConsumesExactlyOnceAndRejectsReentry(t *testin
 		t.Fatal("normal Update lost consumed marker")
 	}
 	g.pollTouchEvents(true)
-	if focus != 1 || clicks != 0 || len(gpu.AppendGPUUITouchEvents(nil)) != 0 {
+	if focus != 1 || clicks != 0 || len(gpu.AppendFluidUITouchEvents(nil)) != 0 {
 		t.Fatalf("duplicate delivery focus%d clicks%d", focus, clicks)
 	}
 }
@@ -243,7 +243,7 @@ func TestTrustedBrowserPendingDOMEditsPreserveNormalOrder(t *testing.T) {
 	defer textinput.PendingDOMEditForAudit(false)
 	queueSyncTap(30, 80)
 	g.syncTouchEnd()
-	if g.touchSync.consumed || len(gpu.AppendGPUUITouchEvents(nil)) != 2 {
+	if g.touchSync.consumed || len(gpu.AppendFluidUITouchEvents(nil)) != 2 {
 		t.Fatal("touch reordered ahead of DOM edit")
 	}
 }
@@ -406,7 +406,7 @@ func TestTrustedBrowserResizeEventRevokesReceiptBeforeLayout(t *testing.T) {
 	if g.touchSync.consumed {
 		t.Fatal("resize accepted old displayed routing before Layout")
 	}
-	if len(gpu.AppendGPUUITouchEvents(nil)) != 2 {
+	if len(gpu.AppendFluidUITouchEvents(nil)) != 2 {
 		t.Fatal("resize stole queued input")
 	}
 }

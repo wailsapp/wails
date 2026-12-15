@@ -152,7 +152,7 @@ func (g *checkGame) Update() error {
 	case 10:
 		application.InvokeSync(func() {
 			tree := viewTree(objc.ID(uintptr(g.window.Native.NativeWindow())))
-			if strings.Contains(tree, "WKWebView") || !strings.Contains(tree, "GPUUIWailsContentView[CAMetalLayer]") {
+			if strings.Contains(tree, "WKWebView") || !strings.Contains(tree, "FluidUIWailsContentView[CAMetalLayer]") {
 				g.err = fmt.Errorf("unexpected native tree %s", tree)
 			}
 			fmt.Printf("NATIVE_TREE %s registered_windows=%d\n", tree, len(g.app.Window.GetAll()))

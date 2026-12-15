@@ -36,7 +36,7 @@ var outlineAuxObjects sync.Map
 
 func registerOutlineContentClass() error {
 	var err error
-	outlineAuxClass, err = objc.RegisterClass("GPUUIOutlineContent", objc.GetClass("NSAccessibilityElement"), nil, nil, []objc.MethodDef{
+	outlineAuxClass, err = objc.RegisterClass("FluidUIOutlineContent", objc.GetClass("NSAccessibilityElement"), nil, nil, []objc.MethodDef{
 		{Cmd: sel("isAccessibilitySelectorAllowed:"), Fn: outlineAuxSelectorAllowed},
 		{Cmd: sel("accessibilityIsAttributeSettable:"), Fn: attributeSettable},
 		{Cmd: sel("isAccessibilityElement"), Fn: func(self objc.ID, _ objc.SEL) bool { return lookupOutlineAux(self) != nil }},

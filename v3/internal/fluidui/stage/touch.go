@@ -23,7 +23,7 @@ type touchInput struct {
 func (g *Stage) captureTouchEvents() {
 	g.touch.events = g.touch.events[:0]
 	if runtime.GOOS == "js" && !g.touchSync.consumed {
-		g.touch.events = gpu.AppendGPUUITouchEvents(g.touch.events)
+		g.touch.events = gpu.AppendFluidUITouchEvents(g.touch.events)
 	}
 }
 

@@ -12,6 +12,10 @@ import (
 //go:embed sample.pdf
 var samplePDF []byte
 
+// SamplePDF returns the sample document, so other FluidUI packages can show it
+// without keeping a second copy of the file.
+func SamplePDF() []byte { return samplePDF }
+
 func (d *Demo) pdfSection() fluidui.Element {
 	var viewer fluidui.Element
 	if pdf, err := fluidui.NewPDFViewerFromBytes("catalogue-pdf", samplePDF, fluidui.PDFViewerProps{Label: "Sample document", FitWidth: true}); err != nil {

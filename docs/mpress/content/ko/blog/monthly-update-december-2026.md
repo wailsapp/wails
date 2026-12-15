@@ -37,7 +37,7 @@ v3.0.0를 출시할 때는 매주 새 마이너 버전을 내놓을 계획이었
 
 다음은 이 툴킷으로 다시 만든 `wails3 setup`입니다. 웹 마법사와 단계, 텍스트, 동작이 같으며 네이티브로 그려집니다.
 
-@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="GPU UI 툴킷으로 그린 wails3 설정 마법사의 Welcome 단계. Wails 로고, Let's Start 버튼, 7개의 설정 단계가 나열된 사이드바가 보입니다." expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="FluidUI 툴킷으로 그린 wails3 설정 마법사의 Welcome 단계. Wails 로고, Let's Start 버튼, 7개의 설정 단계가 나열된 사이드바가 보입니다." expand}
 
 *API가 매우 유연해서 GPU 앱을 웹 앱과 똑같은 모습으로 만들 수 있습니다.*
 

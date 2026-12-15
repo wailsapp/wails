@@ -164,8 +164,7 @@ workflow and [host capabilities](../docs/host-capabilities.md) for evidence limi
   not invent Wayland screen coordinates.
 - Actual Linux X11 IBus/libpinyin and Windows Microsoft Pinyin candidate placement,
   composition, commit and undo passed in both themes. Wayland IME and actual
-  macOS CJK composition remain unverified. See [IME checks](../docs/browser-ime.md)
-  and [macOS input-method evidence](../docs/browser-macos-ime.md).
+  macOS CJK composition remain unverified. See [IME checks](../docs/browser-ime.md).
 - Representative Orca, Narrator and VoiceOver workflows passed. The
   [host capability guide](../docs/host-capabilities.md) and platform accessibility
   guides distinguish tested scenarios from complete reader coverage.

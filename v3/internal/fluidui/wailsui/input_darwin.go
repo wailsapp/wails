@@ -162,7 +162,7 @@ func registerContentView() error {
 				}
 			}})
 		}
-		contentClass, contentError = objc.RegisterClass("GPUUIWailsContentView", objc.GetClass("NSView"), []*objc.Protocol{objc.GetProtocol("NSTextInputClient")}, nil, methods)
+		contentClass, contentError = objc.RegisterClass("FluidUIWailsContentView", objc.GetClass("NSView"), []*objc.Protocol{objc.GetProtocol("NSTextInputClient")}, nil, methods)
 	})
 	return contentError
 }

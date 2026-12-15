@@ -57,7 +57,7 @@ func convertToCoreSource(fragmentSrc []byte) ([]byte, Unit, error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	enabled, err := graphics.ParseGPUUIVertexDirective(fragmentSrc)
+	enabled, err := graphics.ParseFluidUIVertexDirective(fragmentSrc)
 	if err != nil {
 		return nil, 0, err
 	}

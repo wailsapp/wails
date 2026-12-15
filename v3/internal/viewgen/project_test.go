@@ -33,10 +33,10 @@ go 1.26.0
 
 require github.com/wailsapp/wails/v3 v3.0.0-dev
 
-// wails-gpu is private, so this project builds against your local checkout.
-replace github.com/wailsapp/wails/v3 => ../wails-gpu/v3
-replace github.com/hajimehoshi/ebiten/v2 => ../wails-gpu/v3/internal/fluidui/native/ebiten
-replace github.com/go-text/typesetting => ../wails-gpu/v3/internal/fluidui/native/typesetting
+// wails-fluidui is a local checkout, so this project builds against it.
+replace github.com/wailsapp/wails/v3 => ../wails-fluidui/v3
+replace github.com/hajimehoshi/ebiten/v2 => ../wails-fluidui/v3/internal/fluidui/native/ebiten
+replace github.com/go-text/typesetting => ../wails-fluidui/v3/internal/fluidui/native/typesetting
 replace example.com/mine => ../mine
 `
 	if err := os.WriteFile(filepath.Join(project, "go.mod"), []byte(module), 0o644); err != nil {
@@ -100,10 +100,10 @@ func TestPointAtToolkitRewritesEveryLine(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(source)
-	if strings.Contains(text, "wails-gpu/v3") {
+	if strings.Contains(text, "wails-fluidui/v3") {
 		t.Fatalf("an old line survived:\n%s", text)
 	}
-	for _, kept := range []string{"example.com/mine => ../mine", "// wails-gpu is private", "require github.com/wailsapp/wails/v3 v3.0.0-dev"} {
+	for _, kept := range []string{"example.com/mine => ../mine", "// wails-fluidui is a local checkout", "require github.com/wailsapp/wails/v3 v3.0.0-dev"} {
 		if !strings.Contains(text, kept) {
 			t.Fatalf("%q was lost:\n%s", kept, text)
 		}

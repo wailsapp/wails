@@ -7,10 +7,10 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/shaderir"
 )
 
-// ParseGPUUIVertexDirective gates this experiment's internal vertex hook. It is
+// ParseFluidUIVertexDirective gates this experiment's internal vertex hook. It is
 // deliberately opt-in; ordinary Kage programs retain Ebitengine's stock vertex
 // function and source hash. Only pixel-unit shaders support the hook.
-func ParseGPUUIVertexDirective(src []byte) (bool, error) {
+func ParseFluidUIVertexDirective(src []byte) (bool, error) {
 	var enabled bool
 	for line := range bytes.Lines(src) {
 		line = bytes.TrimSpace(line)
@@ -28,7 +28,7 @@ func ParseGPUUIVertexDirective(src []byte) (bool, error) {
 // The experimental hook supports arithmetic and uniforms. Texture resources
 // are currently bound only to fragment stages on Metal and DirectX; derivatives,
 // facing and discard likewise have no vertex-stage meaning.
-func validateGPUUIVertex(program *shaderir.Program) error {
+func validateFluidUIVertex(program *shaderir.Program) error {
 	blocks := []*shaderir.Block{program.VertexFunc.Block}
 	for _, function := range program.ReachableFuncsFromBlock(program.VertexFunc.Block) {
 		blocks = append(blocks, function.Block)

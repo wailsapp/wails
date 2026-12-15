@@ -5,10 +5,10 @@ package wailsui
 /*
 #include <glib.h>
 #include <stdint.h>
-extern void gpuuiWebViewsPublish(uintptr_t handle);
-extern void gpuuiWebViewsRelease(uintptr_t handle);
-static gboolean webviews_publish(gpointer data){gpuuiWebViewsPublish((uintptr_t)data);return G_SOURCE_REMOVE;}
-static void webviews_release(gpointer data){gpuuiWebViewsRelease((uintptr_t)data);}
+extern void fluiduiWebViewsPublish(uintptr_t handle);
+extern void fluiduiWebViewsRelease(uintptr_t handle);
+static gboolean webviews_publish(gpointer data){fluiduiWebViewsPublish((uintptr_t)data);return G_SOURCE_REMOVE;}
+static void webviews_release(gpointer data){fluiduiWebViewsRelease((uintptr_t)data);}
 static guint webviews_defer(uintptr_t handle){return g_idle_add_full(G_PRIORITY_HIGH_IDLE,webviews_publish,(gpointer)handle,webviews_release);}
 */
 import "C"
@@ -20,8 +20,8 @@ func idleOnce(handle uintptr) (cancel func()) {
 	return func() { C.g_source_remove(source) }
 }
 
-//export gpuuiWebViewsPublish
-func gpuuiWebViewsPublish(handle C.uintptr_t) { webViewsPublish(uintptr(handle)) }
+//export fluiduiWebViewsPublish
+func fluiduiWebViewsPublish(handle C.uintptr_t) { webViewsPublish(uintptr(handle)) }
 
-//export gpuuiWebViewsRelease
-func gpuuiWebViewsRelease(handle C.uintptr_t) { deleteHostHandle(uintptr(handle)) }
+//export fluiduiWebViewsRelease
+func fluiduiWebViewsRelease(handle C.uintptr_t) { deleteHostHandle(uintptr(handle)) }

@@ -1,4 +1,4 @@
-// Run against an owned Android Chrome test device; see docs/browser-fast-touch.md.
+// Run against an owned Android Chrome test device.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';

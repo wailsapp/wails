@@ -402,34 +402,34 @@ func writeSyntaxCatShellEnv() (string, error) {
 
 const syntaxCatShellFunction = `cat() {
   if [ "$#" -gt 0 ]; then
-    gpuui_highlightable=1
-    for gpuui_file do
-      case "$gpuui_file" in -*|-) gpuui_highlightable=0; break ;; esac
-      if [ ! -f "$gpuui_file" ]; then gpuui_highlightable=0; break; fi
+    fluidui_highlightable=1
+    for fluidui_file do
+      case "$fluidui_file" in -*|-) fluidui_highlightable=0; break ;; esac
+      if [ ! -f "$fluidui_file" ]; then fluidui_highlightable=0; break; fi
     done
-    if [ "$gpuui_highlightable" -eq 1 ]; then
-      gpuui_status=0
-      for gpuui_file do
-        gpuui_language=
-        case "$gpuui_file" in
-          *.[Gg][Oo]) gpuui_language=go ;;
-          *.[Jj][Ss][Oo][Nn]|*.[Jj][Ss][Oo][Nn][Ll]) gpuui_language=json ;;
-          *.[Jj][Ss]|*.[Mm][Jj][Ss]|*.[Cc][Jj][Ss]|*.[Jj][Ss][Xx]) gpuui_language=javascript ;;
-          *.[Tt][Ss]|*.[Mm][Tt][Ss]|*.[Cc][Tt][Ss]|*.[Tt][Ss][Xx]) gpuui_language=typescript ;;
-          *.[Pp][Yy]|*.[Pp][Yy][Ww]) gpuui_language=python ;;
-          *.[Ss][Hh]|*.[Bb][Aa][Ss][Hh]|*.[Zz][Ss][Hh]|*/.bashrc|.bashrc|*/.zshrc|.zshrc|*/.profile|.profile) gpuui_language=shell ;;
+    if [ "$fluidui_highlightable" -eq 1 ]; then
+      fluidui_status=0
+      for fluidui_file do
+        fluidui_language=
+        case "$fluidui_file" in
+          *.[Gg][Oo]) fluidui_language=go ;;
+          *.[Jj][Ss][Oo][Nn]|*.[Jj][Ss][Oo][Nn][Ll]) fluidui_language=json ;;
+          *.[Jj][Ss]|*.[Mm][Jj][Ss]|*.[Cc][Jj][Ss]|*.[Jj][Ss][Xx]) fluidui_language=javascript ;;
+          *.[Tt][Ss]|*.[Mm][Tt][Ss]|*.[Cc][Tt][Ss]|*.[Tt][Ss][Xx]) fluidui_language=typescript ;;
+          *.[Pp][Yy]|*.[Pp][Yy][Ww]) fluidui_language=python ;;
+          *.[Ss][Hh]|*.[Bb][Aa][Ss][Hh]|*.[Zz][Ss][Hh]|*/.bashrc|.bashrc|*/.zshrc|.zshrc|*/.profile|.profile) fluidui_language=shell ;;
         esac
-        if [ -n "$gpuui_language" ]; then
-          printf '\033]777;fluidui;cat;%s\007' "$gpuui_language"
-          command cat "$gpuui_file"
-          gpuui_status=$?
+        if [ -n "$fluidui_language" ]; then
+          printf '\033]777;fluidui;cat;%s\007' "$fluidui_language"
+          command cat "$fluidui_file"
+          fluidui_status=$?
           printf '\033]777;fluidui;end\007'
         else
-          command cat "$gpuui_file"
-          gpuui_status=$?
+          command cat "$fluidui_file"
+          fluidui_status=$?
         fi
       done
-      return "$gpuui_status"
+      return "$fluidui_status"
     fi
   fi
   command cat "$@"

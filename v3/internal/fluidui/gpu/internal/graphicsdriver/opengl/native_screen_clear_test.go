@@ -114,7 +114,7 @@ func TestNativeScreenClearLoadFailureLeavesStateUntouched(t *testing.T) {
 	want := errors.New("unavailable clear function")
 	err := s.beforeDraw(r, true, func(float32, float32, float32, float32) error { return want })
 	if !errors.Is(err, want) || s.cleared || !r.scissoring || len(r.operations) != 0 {
-		t.Fatalf("failed clear changed state: err=%v state=%+v operations=%v", err, s, r.operations)
+		t.Fatalf("failed clear changed state: err=%v cleared=%t operations=%v", err, s.cleared, r.operations)
 	}
 }
 

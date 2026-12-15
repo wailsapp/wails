@@ -63,67 +63,13 @@ selection variables as the interaction suite.
 
 ## Verification status
 
-The atlas-local texture sampler passes its original strict control and the
-texture/filter matrix in actual Chromium and Firefox, together with maintained
-editing, morph, resize and context-recovery checks in both themes. See the
-[WebGL sampler acceptance](browser-sampler-acceptance.md) for source hashes,
-the Firefox geometry-oracle correction and device/coverage limits.
-
-Firefox 159 and actual desktop Safari 27.2 passed editing, undo, shared-control
-morphing, window resize and graphics recovery in both themes. Safari used a
-guarded native test window; its optional WebDriver session still cannot start on
-the tested hosts. No browser restart or settings change was required for the
-native route. See [browser engine verification](browser-engines.md) for evidence
-and limits.
-
-Actual Linux IBus/libpinyin and Windows Microsoft Pinyin preedit, candidate
-placement, commit and undo passed in native and Chromium controls in both themes;
-see [real IME checks](browser-ime.md). The ordinary Chromium composition check
-uses the browser input protocol and does not establish OS candidate-window
-behavior. Actual Android Gboard Pinyin candidate selection, replacement/composition,
-cancellation, commit and Undo now pass against standard HTML controls in both
-themes; see [current Android acceptance](browser-android-current.md).
-Actual macOS CJK composition remains unverified.
-
-The newer [postmerge browser check](browser-postmerge-117.md) passes desktop and
-native Android cold editing/recovery on the hot-parent-walk bundle. Its native
-CJK retry stopped on Gboard language-model readiness in both FluidUI and a clean
-HTML control. A subsequent [offline Trime check](browser-trime-117.md) passes
-native CJK and selected-range cancellation in both themes on that same bundle;
-Gboard readiness remains open. The report preserves the different Undo results
-in standard HTML and FluidUI.
-
-Actual MobileSafari on an owned iOS simulator passed native typing, rotation,
-graphics recovery, landscape keyboard visibility and post-pan edge taps in both
-themes. Trusted visible touches now reach their original editor even when the
-browser reports false document focus, including native keyboard activation for
-a complete tap received between updates. Cancellation and backgrounding revoke
-that authority; global focus remains truthful. The originating browser state of
-the historical first-tap observation remains unproven under `agui-t20`. See
-[iOS verification](browser-ios.md) for supported lifecycle checks and the
-continuous-frame-observer fallback. Current Android checks pass independent
-first keyboard openings, native editing and three graphics recoveries per theme;
-see [current Android acceptance](browser-android-current.md). Earlier warm-keyboard
-checks used a separate standard HTML field and remain separate evidence.
-One earlier run verified eight keyboard openings before
-stopping ahead of the next tap because OS visibility reports disagreed. A later
-bounded rerun passed all 12 strict hidden-to-visible checks, but did not explain
-the earlier observation tracked in `agui-56h`. The stopped trial is not counted
-as a failed tap or a proven keyboard opening. See
-[mobile input](browser-mobile-input.md) and
-[keyboard visibility checks](browser-keyboard-viewport.md).
-
-Earlier Chromium startup stress runs passed, including the throttled initial
-frame. Later unchanged, unpaced runs reproduced key/text ordering failures:
-Select All followed by typing could append to the previous value, and multiple
-navigation keys received in one update could run out of order. The production
-[ordered browser input](browser-ordered-input.md) adapter now fixes both defects,
-with the unchanged unpaced startup sequence passing in both themes at normal and
-throttled execution speeds. Its separate editing, cancellation, clipboard, pointer
-focus and actual-engine regressions are recorded with their source/build hashes;
-the earlier paced geometry checks remain separate evidence.
+The browser target is exercised in actual Chromium and Firefox (and desktop Safari
+through a native test window) for editing, undo, shared-control morphing, window
+resize and graphics recovery, in both themes. Linux and Windows OS input methods,
+Android (Gboard and Trime) and iOS Safari have their own manual checks; see
+[real IME checks](browser-ime.md), [mobile input](browser-mobile-input.md) and
+[ordered browser input](browser-ordered-input.md). Actual macOS CJK composition
+remains unverified, and physical-device performance is not established.
 
 The gallery opts into resize anchoring: responsive reflow preserves the visible
 content instead of retaining an absolute offset that refers to another section.
-These checks do not establish physical-device performance or complete acceptance
-of every browser and input method.

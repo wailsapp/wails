@@ -51,7 +51,7 @@ func TestBrowserCanvasCoordinates(t *testing.T) {
 	changed := js.ValueOf(map[string]any{"length": 1, "item": item})
 	e := js.ValueOf(map[string]any{"type": "touchstart", "targetTouches": []any{touch}, "changedTouches": changed})
 	hosttouch.AppendTo(nil)
-	u.enqueueGPUUITouches(e)
+	u.enqueueFluidUITouches(e)
 	got := hosttouch.AppendTo(nil)
 	scale := theMonitor.DeviceScaleFactor()
 	if len(got) != 1 || got[0].X != 15*scale/3 || got[0].Y != (15*scale+30)/3 {

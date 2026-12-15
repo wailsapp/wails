@@ -153,7 +153,7 @@ func main() {
 }
 
 func checkFlippedView(window objc.ID) {
-	class, err := objc.RegisterClass("GPUUIAccessibilityProbeFlippedView", objc.GetClass("NSView"), nil, nil, []objc.MethodDef{{Cmd: sel("isFlipped"), Fn: func(objc.ID, objc.SEL) bool { return true }}})
+	class, err := objc.RegisterClass("FluidUIAccessibilityProbeFlippedView", objc.GetClass("NSView"), nil, nil, []objc.MethodDef{{Cmd: sel("isFlipped"), Fn: func(objc.ID, objc.SEL) bool { return true }}})
 	must(err)
 	view := objc.Send[objc.ID](objc.ID(class), sel("alloc"))
 	view = objc.Send[objc.ID](view, sel("initWithFrame:"), rect{Size: size{400, 300}})

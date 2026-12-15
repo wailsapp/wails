@@ -46,8 +46,8 @@ func (s *surface) syncEditor() {
 }
 
 func init() {
-	mobileKeyboard.set = gpu.SetGPUUIHostTextBounds
-	mobileKeyboard.clear = gpu.ClearGPUUIHostTextBounds
+	mobileKeyboard.set = gpu.SetFluidUIHostTextBounds
+	mobileKeyboard.clear = gpu.ClearFluidUIHostTextBounds
 	mobileKeyboard.shift = gpu.HostKeyboardShift
 }
 

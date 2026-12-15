@@ -19,7 +19,7 @@ $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 [IO.Directory]::CreateDirectory($OutputDirectory) | Out-Null
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Windows.Forms
-if (-not ('GPUUIDesktopProbe' -as [type])) {
+if (-not ('FluidUIDesktopProbe' -as [type])) {
     Add-Type -ReferencedAssemblies System.Drawing,System.Windows.Forms -TypeDefinition @'
 using System;
 using System.Collections.Generic;
@@ -28,7 +28,7 @@ using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Text;
 
-public static class GPUUIDesktopProbe {
+public static class FluidUIDesktopProbe {
     [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
     [StructLayout(LayoutKind.Sequential)] public struct Point { public int X, Y; }
     public class Frame {
@@ -162,10 +162,10 @@ public static class GPUUIDesktopProbe {
 }
 '@
 }
-[GPUUIDesktopProbe]::EnableDPI()
-$originalForeground = [GPUUIDesktopProbe]::GetForegroundWindow()
-$originalPointer = New-Object GPUUIDesktopProbe+Point
-[GPUUIDesktopProbe]::GetCursorPos([ref]$originalPointer) | Out-Null
+[FluidUIDesktopProbe]::EnableDPI()
+$originalForeground = [FluidUIDesktopProbe]::GetForegroundWindow()
+$originalPointer = New-Object FluidUIDesktopProbe+Point
+[FluidUIDesktopProbe]::GetCursorPos([ref]$originalPointer) | Out-Null
 $script:lastPointer = $null
 $previousDriver = $env:EBITENGINE_GRAPHICS_LIBRARY
 $previousDirectX = $env:EBITENGINE_DIRECTX
@@ -181,37 +181,37 @@ $report = [ordered]@{
 
 function Assert-Owned($run) {
     $run.process.Refresh()
-    if ($run.process.HasExited -or -not [GPUUIDesktopProbe]::Owned($run.hwnd, $run.process.Id)) {
+    if ($run.process.HasExited -or -not [FluidUIDesktopProbe]::Owned($run.hwnd, $run.process.Id)) {
         throw "Owned $($run.name) window exited unexpectedly"
     }
 }
 function Focus-Owned($run) {
     Assert-Owned $run
-    [GPUUIDesktopProbe]::ShowWindow($run.hwnd, 5) | Out-Null
-    [GPUUIDesktopProbe]::SetForegroundWindow($run.hwnd) | Out-Null
+    [FluidUIDesktopProbe]::ShowWindow($run.hwnd, 5) | Out-Null
+    [FluidUIDesktopProbe]::SetForegroundWindow($run.hwnd) | Out-Null
     Start-Sleep -Milliseconds 200
-    if ([GPUUIDesktopProbe]::GetForegroundWindow() -ne $run.hwnd) { throw "Cannot focus owned $($run.name) window on this desktop" }
+    if ([FluidUIDesktopProbe]::GetForegroundWindow() -ne $run.hwnd) { throw "Cannot focus owned $($run.name) window on this desktop" }
 }
 function Save-Frame($run, [string]$label) {
     Assert-Owned $run
-    $frame = [GPUUIDesktopProbe]::Capture($run.hwnd, (Join-Path $OutputDirectory ($run.name + '-' + $label + '.png')))
+    $frame = [FluidUIDesktopProbe]::Capture($run.hwnd, (Join-Path $OutputDirectory ($run.name + '-' + $label + '.png')))
     $run.evidence.frames.Add($frame)
     return $frame
 }
 function Send-Key($run, [int]$key) {
     Assert-Owned $run
-    [GPUUIDesktopProbe]::Key($run.hwnd, $key, $true)
+    [FluidUIDesktopProbe]::Key($run.hwnd, $key, $true)
     Start-Sleep -Milliseconds 120
-    [GPUUIDesktopProbe]::Key($run.hwnd, $key, $false)
+    [FluidUIDesktopProbe]::Key($run.hwnd, $key, $false)
     Start-Sleep -Milliseconds 120
 }
 function Send-Click($run, [int]$x, [int]$y) {
     Focus-Owned $run
-    $script:lastPointer = [GPUUIDesktopProbe]::PositionPointer($run.hwnd, $x, $y)
+    $script:lastPointer = [FluidUIDesktopProbe]::PositionPointer($run.hwnd, $x, $y)
     Start-Sleep -Milliseconds 120
-    [GPUUIDesktopProbe]::Button($run.hwnd, $x, $y, $true)
+    [FluidUIDesktopProbe]::Button($run.hwnd, $x, $y, $true)
     Start-Sleep -Milliseconds 120
-    [GPUUIDesktopProbe]::Button($run.hwnd, $x, $y, $false)
+    [FluidUIDesktopProbe]::Button($run.hwnd, $x, $y, $false)
     Start-Sleep -Milliseconds 250
 }
 function Start-Demo([string]$name, [string[]]$arguments) {
@@ -224,19 +224,19 @@ function Start-Demo([string]$name, [string[]]$arguments) {
         -RedirectStandardOutput (Join-Path $OutputDirectory ($name + '.stdout.log')) -RedirectStandardError (Join-Path $OutputDirectory ($name + '.stderr.log'))
     $evidence = [ordered]@{ name = $name; pid = $process.Id; arguments = $arguments; frames = [Collections.Generic.List[object]]::new(); checks = [Collections.Generic.List[object]]::new() }
     $report.runs.Add($evidence)
-    $run = @{ name = $name; process = $process; hwnd = [IntPtr]::Zero; evidence = $evidence; diagnostics = $diagnostics; exitHandle = [GPUUIDesktopProbe]::RetainProcess($process.Id) }
+    $run = @{ name = $name; process = $process; hwnd = [IntPtr]::Zero; evidence = $evidence; diagnostics = $diagnostics; exitHandle = [FluidUIDesktopProbe]::RetainProcess($process.Id) }
     $script:owned.Add($run)
     $deadline = (Get-Date).AddSeconds(30)
     while ((Get-Date) -lt $deadline) {
         $process.Refresh()
         if ($process.HasExited) { throw "$name exited before displaying its window; inspect $name.stderr.log" }
-        $run.hwnd = [GPUUIDesktopProbe]::Find($process.Id)
+        $run.hwnd = [FluidUIDesktopProbe]::Find($process.Id)
         if ($run.hwnd -ne [IntPtr]::Zero) { break }
         Start-Sleep -Milliseconds 100
     }
     if ($run.hwnd -eq [IntPtr]::Zero) { throw "$name has no visible application window after 30 seconds" }
-    $evidence.title = [GPUUIDesktopProbe]::Title($run.hwnd)
-    $run.dpi = [GPUUIDesktopProbe]::GetDpiForWindow($run.hwnd) / 96.0
+    $evidence.title = [FluidUIDesktopProbe]::Title($run.hwnd)
+    $run.dpi = [FluidUIDesktopProbe]::GetDpiForWindow($run.hwnd) / 96.0
     $evidence.dpiScale = $run.dpi
     Focus-Owned $run
     Start-Sleep -Milliseconds 1000
@@ -250,7 +250,7 @@ function Wait-CleanExit($run) {
     }
     if (-not $run.process.HasExited) { throw "$($run.name) did not exit at its frame limit" }
     $run.process.WaitForExit()
-    $run.evidence.exitCode = [GPUUIDesktopProbe]::ExitCode($run.exitHandle)
+    $run.evidence.exitCode = [FluidUIDesktopProbe]::ExitCode($run.exitHandle)
     if ($run.evidence.exitCode -ne 0) { throw "$($run.name) exited with code $($run.evidence.exitCode)" }
     $gpu = Assert-GPUReport -Path $run.diagnostics
     $run.evidence.device = $gpu.device
@@ -263,15 +263,15 @@ $script:owned = [Collections.Generic.List[object]]::new()
 try {
     if (-not $SkipGallery) {
         $gallery = Start-Demo 'gallery' @('-dark', '-frames', "$Frames")
-        $originalRect = New-Object GPUUIDesktopProbe+Rect
-        [GPUUIDesktopProbe]::GetWindowRect($gallery.hwnd, [ref]$originalRect) | Out-Null
+        $originalRect = New-Object FluidUIDesktopProbe+Rect
+        [FluidUIDesktopProbe]::GetWindowRect($gallery.hwnd, [ref]$originalRect) | Out-Null
         $dark = Save-Frame $gallery 'dark'
         # Theme is the first focusable control in the responsive gallery.
         Send-Key $gallery 9
         Send-Key $gallery 32
         Start-Sleep -Milliseconds 300
         $light = Save-Frame $gallery 'keyboard-light'
-        $themeDifference = [GPUUIDesktopProbe]::Difference($dark.Path, $light.Path)
+        $themeDifference = [FluidUIDesktopProbe]::Difference($dark.Path, $light.Path)
         if ($light.Mean - $dark.Mean -lt 60 -or $themeDifference -lt .5) { throw 'Gallery Tab/Space did not visibly switch dark to light theme' }
         $gallery.evidence.checks.Add(@{ action = 'Tab then Space activates theme'; changedFraction = $themeDifference; brightnessIncrease = $light.Mean - $dark.Mean })
         # Pointer click at the theme toggle, with the cursor restored on exit.
@@ -281,13 +281,13 @@ try {
         $gallery.evidence.checks.Add('Targeted pointer/button interaction restored dark theme')
         foreach ($width in @(420, 1024, 600)) {
             Assert-Owned $gallery
-            [GPUUIDesktopProbe]::ResizeClient($gallery.hwnd, [int]($width * $gallery.dpi), [int](636 * $gallery.dpi))
+            [FluidUIDesktopProbe]::ResizeClient($gallery.hwnd, [int]($width * $gallery.dpi), [int](636 * $gallery.dpi))
             Start-Sleep -Milliseconds 700
             $frame = Save-Frame $gallery ("resized-$width")
             if ([Math]::Abs($frame.Width - $width * $gallery.dpi) -gt 2) { throw "Gallery client width did not follow resize to $width" }
             $gallery.evidence.checks.Add(@{ action = 'Native window resize and nonblank repaint'; logicalWidth = $width; actualWidth = $frame.Width; colors = $frame.Colors })
         }
-        [GPUUIDesktopProbe]::SetWindowPos($gallery.hwnd, [IntPtr]::Zero, $originalRect.Left, $originalRect.Top, $originalRect.Right-$originalRect.Left, $originalRect.Bottom-$originalRect.Top, 0x14) | Out-Null
+        [FluidUIDesktopProbe]::SetWindowPos($gallery.hwnd, [IntPtr]::Zero, $originalRect.Left, $originalRect.Top, $originalRect.Right-$originalRect.Left, $originalRect.Bottom-$originalRect.Top, 0x14) | Out-Null
         Start-Sleep -Milliseconds 700
         $restored = Save-Frame $gallery 'restored'
         if ($restored.Width -ne $dark.Width -or $restored.Height -ne $dark.Height) { throw 'Gallery did not restore original client dimensions' }
@@ -298,7 +298,7 @@ try {
         $first = Save-Frame $motion 'playing-first'
         Start-Sleep -Milliseconds 700
         $second = Save-Frame $motion 'playing-second'
-        $animationDifference = [GPUUIDesktopProbe]::Difference($first.Path, $second.Path)
+        $animationDifference = [FluidUIDesktopProbe]::Difference($first.Path, $second.Path)
         if ($animationDifference -lt .001) { throw 'Motion scene did not visibly animate' }
         $motion.evidence.checks.Add(@{ action = 'Playing animation changes rendered pixels'; changedFraction = $animationDifference })
         # Theme is first in the workspace focus order; validate native keyboard routing.
@@ -308,7 +308,7 @@ try {
         $light = Save-Frame $motion 'keyboard-light'
         if ($light.Mean - $second.Mean -lt 60) { throw 'Motion Tab/Space did not visibly activate light theme' }
         $motion.evidence.checks.Add('Native keyboard activation changed motion theme')
-        [GPUUIDesktopProbe]::ResizeClient($motion.hwnd, [int](420 * $motion.dpi), [int](800 * $motion.dpi))
+        [FluidUIDesktopProbe]::ResizeClient($motion.hwnd, [int](420 * $motion.dpi), [int](800 * $motion.dpi))
         Start-Sleep -Milliseconds 700
         $narrow = Save-Frame $motion 'narrow'
         if ([Math]::Abs($narrow.Width - 420 * $motion.dpi) -gt 2) { throw 'Motion did not resize to narrow client width' }
@@ -326,17 +326,17 @@ try {
             if (-not $run.process.WaitForExit(3000)) { $run.process.Kill(); $run.process.WaitForExit() }
         }
         $run.process.Dispose()
-        [GPUUIDesktopProbe]::CloseHandle($run.exitHandle) | Out-Null
+        [FluidUIDesktopProbe]::CloseHandle($run.exitHandle) | Out-Null
     }
     if ($null -ne $script:lastPointer) {
-        $currentPointer = New-Object GPUUIDesktopProbe+Point
-        [GPUUIDesktopProbe]::GetCursorPos([ref]$currentPointer) | Out-Null
+        $currentPointer = New-Object FluidUIDesktopProbe+Point
+        [FluidUIDesktopProbe]::GetCursorPos([ref]$currentPointer) | Out-Null
         # Do not undo a user's own pointer movement during the check.
         if ($currentPointer.X -eq $script:lastPointer.X -and $currentPointer.Y -eq $script:lastPointer.Y) {
-            [GPUUIDesktopProbe]::SetCursorPos($originalPointer.X, $originalPointer.Y) | Out-Null
+            [FluidUIDesktopProbe]::SetCursorPos($originalPointer.X, $originalPointer.Y) | Out-Null
         }
     }
-    [GPUUIDesktopProbe]::SetForegroundWindow($originalForeground) | Out-Null
+    [FluidUIDesktopProbe]::SetForegroundWindow($originalForeground) | Out-Null
     $env:EBITENGINE_GRAPHICS_LIBRARY = $previousDriver
     $env:EBITENGINE_DIRECTX = $previousDirectX
     $report.finished = (Get-Date).ToString('o')

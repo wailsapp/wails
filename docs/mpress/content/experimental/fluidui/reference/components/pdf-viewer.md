@@ -16,10 +16,10 @@ This is the code that drew the picture above. It returns an `Element`, which you
 anywhere a window's tree takes one.
 
 ```go
-// samplePDF is the document the PDF viewer example opens: Visit Wales's This is Wales.
-//
-//go:embed sample.pdf
-var samplePDF []byte
+// samplePDF is the document the PDF viewer example opens: Visit Wales's This is Wales. Here the
+// gallery embeds the one copy of the file; in your own program, embed yours with
+// //go:embed sample.pdf over a []byte variable.
+var samplePDF = components.SamplePDF()
 
 func pdfViewerExample() fluidui.Element {
 	// samplePDF holds the file's bytes, from go:embed or os.ReadFile. To open a

@@ -134,7 +134,7 @@ func (t *textInputImpl) updateIMEState(bounds image.Rectangle) (discarded bool) 
 			ui.Get().ResetX11InputContextOnMainThread()
 		}
 
-		if ui.Get().UpdateGPUUIHostedCaret(bounds.Min.X, bounds.Min.Y, bounds.Dx(), bounds.Dy()) {
+		if ui.Get().UpdateFluidUIHostedCaret(bounds.Min.X, bounds.Min.Y, bounds.Dx(), bounds.Dy()) {
 			return
 		}
 		ic := ui.Get().X11InputContextOnMainThread()

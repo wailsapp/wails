@@ -18,20 +18,19 @@ acceptance work are listed separately below.
 | System browser children | Not provided | Not provided | Not provided | WKWebView, WebView2 and WebKitGTK6 with retained geometry and explicit browser policies |
 | Idle scheduling | Game/host-dependent | Same | Same | Native events, toolkit work and application deadlines; unknown polling callbacks remain continuous |
 
-See the [Wails host guide](../wailsui/README.md), [native scheduling](native-scheduling.md)
-and [native performance measurements](native-performance.md) for contracts and
-reproducible checks. GTK3 legacy builds reject native GPU content.
+See the [Wails host guide](../wailsui/README.md) and [native scheduling](native-scheduling.md)
+for contracts and reproducible checks. GTK3 legacy builds reject native GPU content.
 
 The [browser target](browser.md) uses the same retained Go controls through
 WebAssembly/WebGL2. It has its own input, clipboard and graphics-recovery checks;
 it does not expose native application windows, OS accessibility adapters or system
 browser children. Browser support is not inferred from native-host test results.
 Actual desktop Safari and Firefox have separate editing, morphing, resize and
-graphics-recovery evidence in the [browser engine guide](browser-engines.md).
+graphics-recovery checks (see [browser](browser.md)).
 The [ordered browser input](browser-ordered-input.md) adapter fixes the reproduced
 unpaced key/text ordering and pointer-focus ownership failures. Its startup,
 editing and actual-engine checks retain their source/build identities separately
-from rendering and OS IME acceptance. Actual [iOS Safari checks](browser-ios.md)
+from rendering and OS IME acceptance. Actual iOS Safari checks
 also pass the planned keyboard and lifecycle scenarios on an owned simulator;
 physical-device and OS candidate-window behavior require separate evidence.
 
@@ -88,8 +87,7 @@ checks alone do not establish spoken output.
 - The macOS host publishes UTF-16 insertion and marked-selection ranges with
   session-owned cleanup, verified through real AppKit calls. Actual macOS CJK
   composition and candidate placement remain open: the test host also delivered
-  literal text in a standard Cocoa field. See [native range checks](native-ime-ranges.md)
-  and [macOS input-method evidence](browser-macos-ime.md).
+  literal text in a standard Cocoa field. See [native range checks](native-ime-ranges.md).
 - Wayland IME and actual mixed-display density transitions still need dedicated
   acceptance. Fixed-density and fractional-target checks do not establish a
   physical monitor crossing.

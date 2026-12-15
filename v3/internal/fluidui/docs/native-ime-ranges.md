@@ -36,8 +36,7 @@ ownership on Linux, macOS and Windows.
 
 This check calls `NSTextInputClient` methods explicitly. It verifies the
 toolkit/host protocol, not operating-system keyboard composition or candidate
-windows. Actual keyboard acceptance and the current test-host limitations are
-recorded in [macOS IME verification](browser-macos-ime.md).
+windows. Actual keyboard acceptance on macOS remains unverified.
 
 On mac-node1 (M2 Pro, Metal), the production check exited zero with its PASS
 marker. The same check built with a Go overlay replacing

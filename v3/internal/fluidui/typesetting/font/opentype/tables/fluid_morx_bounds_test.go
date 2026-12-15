@@ -13,7 +13,7 @@ import (
 // which attributes its corrected example to fonttools and Apple's morx spec.
 // No installed font or new binary fixture is needed.
 // https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6morx.html
-func gpuUIMorxLigatureFixture() []byte {
+func fluidUIMorxLigatureFixture() []byte {
 	return deHexStr(
 		"00 00 00 ca 80 00 00 02 00 00 00 01 00 00 00 07 00 00 00 1c 00 00 00 40" +
 			"00 00 00 78 00 00 00 90 00 00 00 9c 00 00 00 ae 00 02 00 06 00 03 00 0c" +
@@ -28,9 +28,9 @@ func gpuUIMorxLigatureFixture() []byte {
 
 // Tiny no-op state machines exercise the other payload dispatches. One glyph
 // maps to predefined class 3; two states reference the sole no-op entry.
-func gpuUIMorxFixture(kind MorxSubtableVersion) []byte {
+func fluidUIMorxFixture(kind MorxSubtableVersion) []byte {
 	if kind == MorxSubtableVersionLigature {
-		return gpuUIMorxLigatureFixture()
+		return fluidUIMorxLigatureFixture()
 	}
 	header, entry := 16, 4
 	if kind == MorxSubtableVersionContextual || kind == MorxSubtableVersionInsertion {
@@ -52,10 +52,10 @@ func gpuUIMorxFixture(kind MorxSubtableVersion) []byte {
 	return src
 }
 
-func TestGPUUIMorxSubtableIgnoresFollowingPayload(t *testing.T) {
+func TestFluidUIMorxSubtableIgnoresFollowingPayload(t *testing.T) {
 	for _, kind := range []MorxSubtableVersion{0, 1, 2, 4, 5} {
 		t.Run(fmt.Sprint(kind), func(t *testing.T) {
-			src := gpuUIMorxFixture(kind)
+			src := fluidUIMorxFixture(kind)
 			want, n, err := ParseMorxChainSubtable(src, 1)
 			if err != nil || n != len(src) {
 				t.Fatalf("invalid standalone fixture: consumed=%d error=%v", n, err)
@@ -66,7 +66,7 @@ func TestGPUUIMorxSubtableIgnoresFollowingPayload(t *testing.T) {
 					t.Fatalf("original fixture ligatures changed: %v", lig.Ligatures)
 				}
 			}
-			for _, tail := range [][]byte{{0xCA, 0xFE, 0xBE, 0xEF}, gpuUIMorxFixture(MorxSubtableVersionNonContextual)} {
+			for _, tail := range [][]byte{{0xCA, 0xFE, 0xBE, 0xEF}, fluidUIMorxFixture(MorxSubtableVersionNonContextual)} {
 				joined := append(append([]byte(nil), src...), tail...)
 				got, consumed, err := ParseMorxChainSubtable(joined, 1)
 				if err != nil || consumed != len(src) || !reflect.DeepEqual(got, want) {
@@ -76,59 +76,59 @@ func TestGPUUIMorxSubtableIgnoresFollowingPayload(t *testing.T) {
 			// A whole payload present outside the declared header-only length
 			// must not make any of the five payload types parse successfully.
 			binary.BigEndian.PutUint32(src, 12)
-			gpuUIRequireMorxError(t, src)
+			fluidUIRequireMorxError(t, src)
 		})
 	}
 }
 
-func TestGPUUIMorxSubtableRejectsInvalidLengths(t *testing.T) {
-	fixture := gpuUIMorxLigatureFixture()
+func TestFluidUIMorxSubtableRejectsInvalidLengths(t *testing.T) {
+	fixture := fluidUIMorxLigatureFixture()
 	for _, length := range []uint32{0, 1, 11, uint32(len(fixture) + 1), 1 << 31, ^uint32(0)} {
 		t.Run(fmt.Sprint(length), func(t *testing.T) {
 			src := append([]byte(nil), fixture...)
 			binary.BigEndian.PutUint32(src, length)
-			gpuUIRequireMorxError(t, src)
+			fluidUIRequireMorxError(t, src)
 		})
 	}
 	for size := 0; size < len(fixture); size++ {
 		t.Run(fmt.Sprintf("truncated-%d", size), func(t *testing.T) {
-			gpuUIRequireMorxError(t, fixture[:size])
+			fluidUIRequireMorxError(t, fixture[:size])
 		})
 	}
 }
 
-func TestGPUUIMorxSubtableRejectsOffsetsIntoFollowingPayload(t *testing.T) {
+func TestFluidUIMorxSubtableRejectsOffsetsIntoFollowingPayload(t *testing.T) {
 	for _, kind := range []MorxSubtableVersion{0, 1, 2, 5} {
 		t.Run(fmt.Sprintf("class-%d", kind), func(t *testing.T) {
-			src := gpuUIMorxFixture(kind)
+			src := fluidUIMorxFixture(kind)
 			offset := uint32(len(src) - 12 + 4)
 			src = append(src, make([]byte, 64)...)
 			binary.BigEndian.PutUint32(src[16:], offset)
-			gpuUIRequireMorxError(t, src)
+			fluidUIRequireMorxError(t, src)
 		})
 	}
 	for _, field := range []int{28, 32, 36} {
 		t.Run(fmt.Sprintf("ligature-field-%d", field), func(t *testing.T) {
-			src := gpuUIMorxLigatureFixture()
+			src := fluidUIMorxLigatureFixture()
 			offset := uint32(len(src) - 12 + 4)
 			src = append(src, make([]byte, 64)...)
 			binary.BigEndian.PutUint32(src[field:], offset)
 			if field == 32 { // retain sorted component/ligature offsets
 				binary.BigEndian.PutUint32(src[36:], offset+2)
 			}
-			gpuUIRequireMorxError(t, src)
+			fluidUIRequireMorxError(t, src)
 		})
 	}
 	for _, field := range []int{28, 32, 36} {
 		t.Run(fmt.Sprintf("huge-ligature-field-%d", field), func(t *testing.T) {
-			src := gpuUIMorxLigatureFixture()
+			src := fluidUIMorxLigatureFixture()
 			binary.BigEndian.PutUint32(src[field:], ^uint32(0))
-			gpuUIRequireMorxError(t, src)
+			fluidUIRequireMorxError(t, src)
 		})
 	}
 }
 
-func gpuUIRequireMorxError(t *testing.T, src []byte) {
+func fluidUIRequireMorxError(t *testing.T, src []byte) {
 	t.Helper()
 	defer func() {
 		if failure := recover(); failure != nil {
@@ -142,7 +142,7 @@ func gpuUIRequireMorxError(t *testing.T, src []byte) {
 
 // This targets the length boundary and the three ligature-array offsets only;
 // the remaining valid fixture bytes stay fixed. It is not a general font fuzzer.
-func FuzzGPUUIMorxSubtableBounds(f *testing.F) {
+func FuzzFluidUIMorxSubtableBounds(f *testing.F) {
 	f.Add(uint32(202), uint32(144), uint32(156), uint32(174), []byte{0xCA, 0xFE})
 	f.Add(uint32(11), uint32(144), uint32(156), uint32(174), []byte{})
 	f.Add(uint32(202), uint32(144), uint32(156), uint32(194), make([]byte, 64))
@@ -151,13 +151,13 @@ func FuzzGPUUIMorxSubtableBounds(f *testing.F) {
 		if len(tail) > 4096 {
 			t.Skip()
 		}
-		src := append(gpuUIMorxLigatureFixture(), tail...)
+		src := append(fluidUIMorxLigatureFixture(), tail...)
 		binary.BigEndian.PutUint32(src, length)
 		binary.BigEndian.PutUint32(src[28:], action)
 		binary.BigEndian.PutUint32(src[32:], component)
 		binary.BigEndian.PutUint32(src[36:], ligature)
 		if length < 12 || uint64(length) > uint64(len(src)) {
-			gpuUIRequireMorxError(t, src)
+			fluidUIRequireMorxError(t, src)
 			return
 		}
 		got, n, err := ParseMorxChainSubtable(src, 1)

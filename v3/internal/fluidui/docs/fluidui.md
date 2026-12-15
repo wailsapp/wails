@@ -53,8 +53,7 @@ CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo --gallery --hinted-text
 This enables the existing `gpudraw.HintingLight` option for cached glyph masks.
 Composition and window presentation remain on the GPU. It requires FreeType
 (`libfreetype.so.6` on Linux); the portable default remains unhinted. This is an
-improvement to grayscale text, not Chrome's LCD subpixel rendering. See
-[the Manrope comparison](manrope-rendering.md) for measured results.
+improvement to grayscale text, not Chrome's LCD subpixel rendering.
 
 The demo verifies hardware OpenGL on Linux, Metal on macOS or DirectX on Windows. `-frames 30` provides a bounded smoke run. `-test-only-software -frames 30` is an explicit shader test mode, not the normal rendering path. Window presentation keeps the existing opaque, top-left anchored retained GPU target and resize behavior.
 
