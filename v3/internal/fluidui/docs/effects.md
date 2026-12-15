@@ -4,8 +4,6 @@ The shared GPU backend supports procedural surface decoration and bounded group
 composition. These capabilities use Go and Ebitengine shaders on every GPU
 platform, with no new native bridge or production pixel readback.
 
-Implementation and verification evidence are tracked in
-[the implementation checklist](effects-plan.md) and [verification report](effects-verification.md).
 
 ## Component motion
 
@@ -119,7 +117,7 @@ The shader integrates a Gaussian over the rounded shadow shape, using an
 analytic rectangular middle and numerical corner integration. Inset shadows use
 the padding edge, and spread adjusts corner radii using the
 [CSS box-shadow geometry](https://www.w3.org/TR/css-backgrounds-3/#shadow-shape).
-The [browser comparison](effects-verification.md) covers both themes and three
+A browser comparison covers both themes and three
 pixel densities; this is a measured approximation, not bit-identical browser
 rasterization.
 

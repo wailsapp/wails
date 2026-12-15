@@ -28,7 +28,7 @@ count.Update(func(n int) int { return n + 1 })
 
 The runnable [counter example](../examples/reactive-counter) includes imports,
 error handling, a real GPU host, background posts and a reusable test scenario.
-See [testing](testing.md) and the [measured workloads](benchmarks.md).
+See [testing](testing.md).
 
 ## State and scheduling
 

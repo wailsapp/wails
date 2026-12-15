@@ -127,9 +127,8 @@ The standalone native command above imports neither ASMR nor its JS engine.
 `VideoSkinFloating` ports Video.js 10's default player design to native FluidUI.
 It adds an auto-hiding glass control bar, centered play button, keyboard shortcuts,
 seek previews, settings, captions and chapters. `VideoSkinClassic` (the zero
-value) keeps the original controls below the picture. See the
-[reference comparison and feature mapping](video-player-port.md) for scope and
-upstream attribution.
+value) keeps the original controls below the picture. Upstream attribution is in
+`third_party/videojs/README.md`.
 
 ```sh
 CGO_ENABLED=0 go run ./cmd/video \

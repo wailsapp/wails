@@ -2,7 +2,7 @@
 
 A standalone macOS example of the GPU material in this repository. AppKit hosts the window and foreground controls; Metal renders the procedural backdrop, blur, refraction, directional rim highlights, shadows, tint, and saturation. It uses neither `glassEffect` nor `NSVisualEffectView`.
 
-The joined tool shapes and optical lens follow the [official Apple references](../../docs/liquid-glass-references.md). The backdrop and icons are original procedural/vector artwork. This is an independent visual recreation, not a pixel-exact implementation of Apple's private material.
+The joined tool shapes and optical lens follow Apple's published Liquid Glass examples. The backdrop and icons are original procedural/vector artwork. This is an independent visual recreation, not a pixel-exact implementation of Apple's private material.
 
 ## Build and run
 

@@ -20,4 +20,4 @@ Copyright 2025-present Video.js contributors. Upstream's [license and trademark
 notice](LICENSE) are retained here with the full [Apache License 2.0](Apache-2.0.txt).
 FluidUI's adaptations live in `video_skin*.go`, with a different native widget
 hierarchy, responsive layout and host capability interface. Feature mapping and
-limitations are in [the port notes](../../docs/video-player-port.md).
+limitations are described in the `video_skin*.go` sources.

@@ -43,6 +43,6 @@ emulator's bundled SwiftShader crashed before Android finished booting.
 The original build reproduced lost edits; the fixed build passed both the real
 keyboard check and the separate coarse-pointer regression. These are input
 correctness results, not device-performance measurements. Actual Android CJK
-candidates and both Gboard inline modes now have [current native acceptance](browser-android-current.md),
-alongside cold opening and graphics recovery. Physical-device behavior and other
-browser versions need separate checks; see [iOS verification](browser-ios.md) for iOS.
+candidates and both Gboard inline modes pass on a native Android device, alongside cold
+opening and graphics recovery. Physical-device behavior and other browser versions need
+separate checks.

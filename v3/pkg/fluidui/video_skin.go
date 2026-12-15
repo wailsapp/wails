@@ -12,7 +12,7 @@ import (
 )
 
 // The floating skin is a native adaptation of Video.js 10's default video
-// layout and hotkeys. Provenance and feature mapping: docs/video-player-port.md.
+// layout and hotkeys. Provenance: third_party/videojs/README.md.
 func (v *Video) floatingWidgets(id, parent string) []*Widget {
 	v.rootID = id
 	v.controls = make(map[string]*Widget)

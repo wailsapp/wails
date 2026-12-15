@@ -70,6 +70,3 @@ keyboard/pointer, IME, focus, scaling, and accessibility checks for the host and
 being shipped. Existing platform guides and native test suites describe those
 checks. Availability of a semantic snapshot does not demonstrate that a screen
 reader can traverse and activate the application.
-
-For the measured workload and interpretation of timing results, see
-[benchmarks](benchmarks.md).
