@@ -656,18 +656,14 @@ func (s *windowsSystemTray) show() (w32.NOTIFYICONDATA, error) {
 	nid.UCallbackMessage = wmUserSystray
 
 	if !w32.ShellNotifyIcon(w32.NIM_ADD, &nid) {
-		// The shell keeps its icons over a display change, and still broadcasts
-		// TaskbarCreated, so an icon that is already there is not a failure.
-		if w32.ShellNotifyIcon(w32.NIM_MODIFY, &nid) {
-			s.updateIcon()
-			return nid, nil
-		}
-		return nid, shellNotifyFailure("NIM_ADD")
+		err := syscall.GetLastError()
+		return nid, fmt.Errorf("ShellNotifyIcon NIM_ADD failed: %w", err)
 	}
 
 	nid.UVersion = w32.NOTIFYICON_VERSION_4
 	if !w32.ShellNotifyIcon(w32.NIM_SETVERSION, &nid) {
-		return nid, shellNotifyFailure("NIM_SETVERSION")
+		err := syscall.GetLastError()
+		return nid, fmt.Errorf("ShellNotifyIcon NIM_SETVERSION failed: %w", err)
 	}
 
 	s.updateIcon()
@@ -678,15 +674,6 @@ func (s *windowsSystemTray) show() (w32.NOTIFYICONDATA, error) {
 	}
 
 	return nid, nil
-}
-
-// shellNotifyFailure wraps the thread's last error, which Shell_NotifyIcon often
-// leaves unset.
-func shellNotifyFailure(command string) error {
-	if err := syscall.GetLastError(); err != nil {
-		return fmt.Errorf("ShellNotifyIcon %s failed: %w", command, err)
-	}
-	return fmt.Errorf("ShellNotifyIcon %s failed", command)
 }
 
 func truncateUTF16(s string, maxUnits int) string {

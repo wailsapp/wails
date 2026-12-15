@@ -1011,12 +1011,12 @@ func loadStockTaskVariants(role string) []*wakeast.Taskfile {
 		}
 		return result
 	}
-	// A web project's Taskfile is the one in _build_assets_web, where there is one.
+	// A web project's Taskfile is the one in build_assets; a FluidUI project's, where it differs, is the overlay's.
 	var result []*wakeast.Taskfile
 	for _, source := range []struct {
 		files embed.FS
 		dir   string
-	}{{webBuildAssets, "_build_assets_web"}, {buildAssets, "build_assets"}} {
+	}{{buildAssets, "build_assets"}, {fluidUIBuildAssets, "_build_assets_fluidui"}} {
 		data, err := source.files.ReadFile(filepath.ToSlash(filepath.Join(source.dir, role, "Taskfile.yml")))
 		if err != nil {
 			continue

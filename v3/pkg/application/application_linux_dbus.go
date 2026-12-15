@@ -35,8 +35,6 @@ const (
 	portalReadTimeout = 2 * time.Second
 )
 
-func init() { darkModeBeforeRun = (&linuxApp{}).isDarkMode }
-
 // isDarkMode reports the desktop colour-scheme preference, read from the
 // freedesktop Settings portal on every call.
 //

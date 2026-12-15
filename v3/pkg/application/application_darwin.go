@@ -384,8 +384,6 @@ func (m *macosApp) destroy() {
 	C.destroyApp()
 }
 
-func init() { darkModeBeforeRun = (&macosApp{}).isDarkMode }
-
 func newPlatformApp(app *App) *macosApp {
 	C.init()
 	return &macosApp{

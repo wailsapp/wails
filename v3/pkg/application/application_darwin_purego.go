@@ -350,8 +350,6 @@ func pushAppEvent(id events.ApplicationEventType, data map[string]any) {
 // platformApp implementation
 // ---------------------------------------------------------------------------
 
-func init() { darkModeBeforeRun = (&macosApp{}).isDarkMode }
-
 func (m *macosApp) isDarkMode() bool {
 	// Called from arbitrary goroutines (no ambient autorelease pool).
 	var dark bool

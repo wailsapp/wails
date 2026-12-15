@@ -120,14 +120,18 @@ tasks:
     preconditions:
       - sh: '[ "{{.INSTALL_SCOPE}}" = "user" ] || [ "{{.INSTALL_SCOPE}}" = "machine" ]'
         msg: "INSTALL_SCOPE must be 'user' or 'machine', got '{{.INSTALL_SCOPE}}'"
+      # makensis works from build/windows/nsis and goes up to bin, and past Windows' 260
+      # characters it says only that it cannot open project.nsi or the output file.
+      - sh: '{{if or (ne OS "windows") (lt (add (len .ROOT_DIR) (len .APP_NAME)) 207)}}true{{else}}false{{end}}'
+        msg: "The project's path is {{len .ROOT_DIR}} characters long, which is too long for makensis: from build/windows/nsis, the installer is past the 260 characters Windows allows it. Move the project to a shorter path and package again."
     cmds:
-      # Create the Microsoft WebView2 bootstrapper if it doesn't exist
-      - wails3 generate webview2bootstrapper -dir "{{.ROOT_DIR}}/build/windows/nsis"
+      # Create the Microsoft WebView2 bootstrapper if it doesn't exist. WEBVIEW2=none leaves it out.
+      - '{{if eq .WEBVIEW2 "none"}}echo "Leaving WebView2 out of the installer"{{else}}wails3 generate webview2bootstrapper -dir "{{.ROOT_DIR}}/build/windows/nsis"{{end}}'
       - |
         {{if eq OS "windows"}}
-        makensis {{if eq .INSTALL_SCOPE "user"}}-DWAILS_INSTALL_SCOPE=user -DREQUEST_EXECUTION_LEVEL=user {{end}}-DARG_WAILS_{{.ARG_FLAG}}_BINARY="{{.ROOT_DIR}}\{{.BIN_DIR}}\{{.APP_NAME}}.exe" project.nsi
+        makensis {{if eq .INSTALL_SCOPE "user"}}-DWAILS_INSTALL_SCOPE=user -DREQUEST_EXECUTION_LEVEL=user {{end}}{{if eq .WEBVIEW2 "none"}}-DWAILS_SKIP_WEBVIEW2 {{end}}-DARG_WAILS_{{.ARG_FLAG}}_BINARY="{{.ROOT_DIR}}\{{.BIN_DIR}}\{{.APP_NAME}}.exe" project.nsi
         {{else}}
-        makensis {{if eq .INSTALL_SCOPE "user"}}-DWAILS_INSTALL_SCOPE=user -DREQUEST_EXECUTION_LEVEL=user {{end}}-DARG_WAILS_{{.ARG_FLAG}}_BINARY="{{.ROOT_DIR}}/{{.BIN_DIR}}/{{.APP_NAME}}.exe" project.nsi
+        makensis {{if eq .INSTALL_SCOPE "user"}}-DWAILS_INSTALL_SCOPE=user -DREQUEST_EXECUTION_LEVEL=user {{end}}{{if eq .WEBVIEW2 "none"}}-DWAILS_SKIP_WEBVIEW2 {{end}}-DARG_WAILS_{{.ARG_FLAG}}_BINARY="{{.ROOT_DIR}}/{{.BIN_DIR}}/{{.APP_NAME}}.exe" project.nsi
         {{end}}
     vars:
       ARCH: '{{.ARCH | default ARCH}}'

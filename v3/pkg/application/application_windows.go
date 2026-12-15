@@ -61,8 +61,6 @@ type windowsApp struct {
 	currentIcon w32.HICON
 }
 
-func init() { darkModeBeforeRun = (&windowsApp{}).isDarkMode }
-
 func (m *windowsApp) isDarkMode() bool {
 	return w32.IsCurrentlyDarkMode()
 }
@@ -413,7 +411,7 @@ func (m *windowsApp) unregisterWindow(w *windowsWebviewWindow) {
 	}
 	// A window whose content never attached leaves the quitting to QuitWithError, which
 	// has the failure to exit with, and cleaning up first would lose it.
-	if w.contentFailed {
+	if w.contentFailed && w.parent.options.NativeContent != nil {
 		w32.PostQuitMessage(0)
 		return
 	}

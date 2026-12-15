@@ -384,15 +384,6 @@ public class WailsBridge {
         return mode == Configuration.UI_MODE_NIGHT_YES;
     }
 
-    /**
-     * Replace the WebView with a GPU window's view. Called from Go on the main thread.
-     */
-    public void showNativeContent() {
-        if (activity instanceof MainActivity) {
-            ((MainActivity) activity).showNativeContent();
-        }
-    }
-
     public boolean isMainThread() {
         return Looper.myLooper() == Looper.getMainLooper();
     }
@@ -401,10 +392,10 @@ public class WailsBridge {
      * Post a Go callback onto the Android main thread.
      */
     public void runOnMainThread(final int callbackID) {
-        // Always run it: the Go application outlives this bridge's activity, and
-        // a caller waiting for the callback, such as an InvokeSync made while one
-        // activity ends and the next starts, would otherwise wait forever.
-        mainHandler.post(() -> nativeMainThreadCallback(callbackID));
+        // Guard against the callback firing after shutdown() tore down the Go side
+        mainHandler.post(() -> {
+            if (initialized) nativeMainThreadCallback(callbackID);
+        });
     }
 
     // Clipboard (note: reads on Android 10+ require input focus)
