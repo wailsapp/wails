@@ -12,8 +12,9 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui/media"
 )
 
-// samplePDF is the document the PDF viewer example opens: Visit Wales's This is Wales. The
-// gallery embeds the one copy of the file.
+// samplePDF is the document the PDF viewer example opens: Visit Wales's This is Wales. Here the
+// gallery embeds the one copy of the file; in your own program, embed yours with
+// //go:embed sample.pdf over a []byte variable.
 var samplePDF = components.SamplePDF()
 
 func mapExample() fluidui.Element {
