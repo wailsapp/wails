@@ -66,6 +66,22 @@ func TestElementPropertiesNativeFrames(t *testing.T) {
 					t.Fatal(err)
 				}
 				switch frame {
+				case 3:
+					// The inspector starts on the structural sample; edit the first layer.
+					if err := app.Focus("morph-editor-pick"); err != nil {
+						t.Fatal(err)
+					}
+					app.KeyDown(fluidui.KeyEnter, false)
+				case 4:
+					// A press on the row's own padding picks the row, not one of its controls.
+					rect, _ := app.Bounds("morph-demo-layer-0")
+					x, y := rect.X+4, rect.Y+4
+					app.PointerMove(x, y)
+					app.PointerDown(x, y)
+					app.PointerUp(x, y)
+					if target, _ := app.Lookup("morph-editor-target"); target.Choice != "morph-demo-layer-0" {
+						t.Fatalf("picked %q, want the first layer", target.Choice)
+					}
 				case 5:
 					edit("width", "560px")
 				case 6:
