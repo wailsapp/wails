@@ -816,19 +816,19 @@ var catalogueSpecimens = map[string]string{
 	"dynamic-controls":    "application specimen",
 	"projection":          "application specimen",
 	"sliders":             "page of Slider and fluidui.NewDial",
-	"shell":               "application specimen on aurora.NewPanel and NewToolbar",
-	"inspectors":          "application specimen on aurora.NewInspectorRow and NewBoxModel",
+	"shell":               "application specimen on fluidui.NewPanel and NewToolbar",
+	"inspectors":          "application specimen on fluidui.NewInspectorRow and NewBoxModel",
 	"dock-workspace":      "not an Element: NewWorkspace owns its model and is registered with Workspace.Mount",
 	"colors":              "not an Element: ColorPicker lives inside a popup and reaches the tree through ColorPicker.Widgets",
 
-	// Still only in aurora, so not yet in the public API at all.
-	"curve":            "aurora-only widget",
-	"hold-confirm":     "aurora-only widget (NewHoldToConfirm)",
-	"avatars":          "aurora-only widget (NewAvatarGroup)",
-	"image-comparison": "aurora-only widget (NewImageComparison)",
-	"icons":            "aurora-only widgets (NewIcon, NewIconButton, NewIconToggle)",
-	"card-stack":       "aurora-only widget (NewCardStack)",
-	"editable-grid":    "aurora-only specimen on the table components",
+	// Still only in fluidui, so not yet in the public API at all.
+	"curve":            "fluidui-only widget",
+	"hold-confirm":     "fluidui-only widget (NewHoldToConfirm)",
+	"avatars":          "fluidui-only widget (NewAvatarGroup)",
+	"image-comparison": "fluidui-only widget (NewImageComparison)",
+	"icons":            "fluidui-only widgets (NewIcon, NewIconButton, NewIconToggle)",
+	"card-stack":       "fluidui-only widget (NewCardStack)",
+	"editable-grid":    "fluidui-only specimen on the table components",
 }
 
 func TestCatalogueComponentsHaveElementForms(t *testing.T) {

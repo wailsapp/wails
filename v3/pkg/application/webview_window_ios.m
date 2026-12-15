@@ -298,7 +298,7 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
     if (![self.view.backgroundColor getRed:&r green:&g blue:&b alpha:&a] || a < 1) {
         return chosen;
     }
-    // As WailsGPUView.isLight chooses on Android.
+    // As FluidUIView.isLight chooses on Android.
     BOOL light = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5;
     if (@available(iOS 13.0, *)) {
         return light ? UIStatusBarStyleDarkContent : UIStatusBarStyleLightContent;

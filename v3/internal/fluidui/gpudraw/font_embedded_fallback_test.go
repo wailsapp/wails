@@ -27,7 +27,7 @@ func TestEmbeddedFallbackRegistersHintedSource(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer hinted.close()
-	checkHintedShaping(t, hinted, plain, "Aurora 你好日本語한국어", 20)
+	checkHintedShaping(t, hinted, plain, "FluidUI 你好日本語한국어", 20)
 }
 
 func TestEmbeddedFallbackSelectsRealCJKGlyphs(t *testing.T) {
@@ -54,8 +54,8 @@ func TestEmbeddedFallbackSelectsRealCJKGlyphs(t *testing.T) {
 		}
 	}
 	primary := f.face(20, 20, 400)
-	compareGlyphLayout(t, text.AppendLazyGlyphs(nil, "Aurora AV 123", f.textFace(20, 20, 400), nil),
-		text.AppendLazyGlyphs(nil, "Aurora AV 123", primary, nil))
+	compareGlyphLayout(t, text.AppendLazyGlyphs(nil, "FluidUI AV 123", f.textFace(20, 20, 400), nil),
+		text.AppendLazyGlyphs(nil, "FluidUI AV 123", primary, nil))
 	if len(f.seen) != 0 {
 		t.Fatal("font selection allocated GPU textures")
 	}

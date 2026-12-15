@@ -13,7 +13,7 @@ const cases = [
     async (p) => {
       await p.keyboard.press("Home");
       await p.keyboard.type("X");
-      return { text: "XAurora workspace", selection: [1, 1] };
+      return { text: "XFluidUI workspace", selection: [1, 1] };
     },
   ],
   [
@@ -21,7 +21,7 @@ const cases = [
     async (p) => {
       await p.keyboard.press("ArrowLeft");
       await p.keyboard.type("X");
-      return { text: "Aurora workspacXe", selection: [16, 16] };
+      return { text: "FluidUI workspacXe", selection: [16, 16] };
     },
   ],
   [
@@ -30,7 +30,7 @@ const cases = [
       await p.keyboard.type("X");
       await p.keyboard.press("Home");
       await p.keyboard.type("Y");
-      return { text: "YAurora workspaceX", selection: [1, 1] };
+      return { text: "YFluidUI workspaceX", selection: [1, 1] };
     },
   ],
   [
@@ -39,7 +39,7 @@ const cases = [
       await p.keyboard.press("Control+a");
       await p.keyboard.press("Home");
       await p.keyboard.type("X");
-      return { text: "XAurora workspace", selection: [1, 1] };
+      return { text: "XFluidUI workspace", selection: [1, 1] };
     },
   ],
   [
@@ -70,7 +70,7 @@ const cases = [
       await p.keyboard.type("X");
       await p.waitForFunction(
         async () =>
-          (await navigator.clipboard.readText()) === "Aurora workspace",
+          (await navigator.clipboard.readText()) === "FluidUI workspace",
       );
       return { text: "X", selection: [1, 1] };
     },
@@ -83,7 +83,7 @@ const cases = [
       await p.keyboard.type("X");
       await p.waitForFunction(
         async () =>
-          (await navigator.clipboard.readText()) === "Aurora workspace",
+          (await navigator.clipboard.readText()) === "FluidUI workspace",
       );
       return { text: "X", selection: [1, 1] };
     },
@@ -97,18 +97,18 @@ const cases = [
       await p.keyboard.press("Control+c");
       await p.waitForFunction(
         async () =>
-          (await navigator.clipboard.readText()) === "Aurora workspace",
+          (await navigator.clipboard.readText()) === "FluidUI workspace",
         null,
         { timeout: 15000 },
       );
-      return { text: "Aurora workspace", selection: [0, 16] };
+      return { text: "FluidUI workspace", selection: [0, 16] };
     },
   ],
   [
     "select-only",
     async (p) => {
       await p.keyboard.press("Control+a");
-      return { text: "Aurora workspace", selection: [0, 16] };
+      return { text: "FluidUI workspace", selection: [0, 16] };
     },
   ],
   [
@@ -125,7 +125,7 @@ const cases = [
     async (p) => {
       await p.keyboard.type("X");
       await p.keyboard.press("Control+a");
-      return { text: "Aurora workspaceX", selection: [0, 17] };
+      return { text: "FluidUI workspaceX", selection: [0, 17] };
     },
   ],
   [
@@ -135,7 +135,7 @@ const cases = [
       await p.keyboard.insertText("Replacement");
       await expected(p, { text: "Replacement", selection: [11, 11] });
       await p.keyboard.press("Control+z");
-      return { text: "Aurora workspace" };
+      return { text: "FluidUI workspace" };
     },
   ],
   [
@@ -143,7 +143,7 @@ const cases = [
     async (p) => {
       await p.keyboard.press("End");
       await p.keyboard.press("Shift+Home");
-      await expected(p, { text: "Aurora workspace", selection: [16, 0] });
+      await expected(p, { text: "FluidUI workspace", selection: [16, 0] });
       await p.keyboard.press("Control+a");
       await p.keyboard.type("Reverse");
       return { text: "Reverse", selection: [7, 7] };
@@ -161,7 +161,7 @@ const cases = [
 async function expected(p, want) {
   await p.waitForFunction(
     (want) => {
-      const s = JSON.parse(auroraInspect());
+      const s = JSON.parse(fluiduiInspect());
       const w = s.widgets.find((x) => x.id === "shared-name");
       return (
         w.text === want.text &&
@@ -190,18 +190,18 @@ try {
         `${process.env.FLUIDUI_WEB_URL}?section=shared-controls&test=1`,
       );
       await page.waitForFunction(
-        () => document.documentElement.dataset.auroraReady === "true",
+        () => document.documentElement.dataset.fluiduiReady === "true",
       );
       const b = await page.evaluate(
         () =>
-          JSON.parse(auroraInspect()).widgets.find(
+          JSON.parse(fluiduiInspect()).widgets.find(
             (w) => w.id === "shared-name",
           ).bounds,
       );
       await page.mouse.click(b.X + b.W / 2, b.Y + b.H / 2);
       await page.waitForFunction(
         () =>
-          JSON.parse(auroraInspect()).widgets.find(
+          JSON.parse(fluiduiInspect()).widgets.find(
             (w) => w.id === "shared-name",
           ).focused,
       );
@@ -214,11 +214,11 @@ try {
     } finally {
       entry.state = await page
         .evaluate(() => {
-          const s = JSON.parse(auroraInspect());
+          const s = JSON.parse(fluiduiInspect());
           return {
             widget: s.widgets.find((w) => w.id === "shared-name"),
             selection: s.selection,
-            goTrace: window.auroraGoTrace,
+            goTrace: window.fluiduiGoTrace,
             dom: [...document.querySelectorAll("textarea")].map((e) => ({
               id: e.id,
               value: e.value,

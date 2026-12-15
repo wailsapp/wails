@@ -18,7 +18,7 @@ try {
   try {
     await page.addInitScript(() => {
       globalThis.gapTrace = [];
-      globalThis.auroraInputTrace = (phase, value) =>
+      globalThis.fluiduiInputTrace = (phase, value) =>
         gapTrace.push({ phase, value, time: performance.now() });
       for (const type of ["keydown", "keyup", "beforeinput", "input"])
         addEventListener(
@@ -38,17 +38,17 @@ try {
       `${process.env.FLUIDUI_WEB_URL}?section=shared-controls&test=1&yield=1`,
     );
     await page.waitForFunction(
-      () => document.documentElement.dataset.auroraReady === "true",
+      () => document.documentElement.dataset.fluiduiReady === "true",
     );
     const b = await page.evaluate(
       () =>
-        JSON.parse(auroraInspect()).widgets.find((w) => w.id === "shared-name")
+        JSON.parse(fluiduiInspect()).widgets.find((w) => w.id === "shared-name")
           .bounds,
     );
     await page.mouse.click(b.X + b.W / 2, b.Y + b.H / 2);
     await page.waitForFunction(
       () =>
-        JSON.parse(auroraInspect()).widgets.find((w) => w.id === "shared-name")
+        JSON.parse(fluiduiInspect()).widgets.find((w) => w.id === "shared-name")
           .focused,
     );
     await page.evaluate(() => {
@@ -59,30 +59,30 @@ try {
             new Promise((resolve) => {
               globalThis.clipboardRelease = resolve;
               globalThis.clipboardPending = true;
-              auroraInputTrace("clipboard-await", value);
+              fluiduiInputTrace("clipboard-await", value);
             }),
         );
     });
     await page.keyboard.press("F2");
-    await page.waitForFunction(() => globalThis.auroraYieldUpdate > 0);
+    await page.waitForFunction(() => globalThis.fluiduiYieldUpdate > 0);
     await page.keyboard.press("Control+a");
     await page.keyboard.press("Control+x");
-    await page.evaluate(() => auroraResume());
+    await page.evaluate(() => fluiduiResume());
     await page.waitForFunction(() => globalThis.clipboardPending === true);
     await page.keyboard.type("X");
     await page.evaluate(() => {
-      auroraInputTrace("clipboard-return", "");
+      fluiduiInputTrace("clipboard-return", "");
       clipboardRelease();
     });
     await page.waitForFunction(() =>
-      JSON.parse(auroraInspect())
+      JSON.parse(fluiduiInspect())
         .widgets.find((w) => w.id === "shared-name")
         .text.endsWith("X"),
     );
     Object.assign(
       report,
       await page.evaluate(() => ({
-        snapshot: JSON.parse(auroraInspect()),
+        snapshot: JSON.parse(fluiduiInspect()),
         trace: gapTrace,
         dom: [...document.querySelectorAll("textarea")].map((e) => ({
           id: e.id,
@@ -100,7 +100,7 @@ try {
     report.error = String(error);
     report.state = await page
       .evaluate(() => ({
-        snapshot: globalThis.auroraInspect?.(),
+        snapshot: globalThis.fluiduiInspect?.(),
         trace: globalThis.gapTrace,
       }))
       .catch((e) => ({ error: String(e) }));

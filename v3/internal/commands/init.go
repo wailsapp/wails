@@ -344,7 +344,7 @@ func gpuTemplateHint(options *flags.Init) string {
 	if options.Quiet || options.UI || options.TemplateName != "vanilla" || !features.FluidUIEnabled() {
 		return ""
 	}
-	return "For a native application with no web frontend, drawn by the GPU, use: wails3 init -n " + options.ProjectName + " -t fluid-starter"
+	return "For a FluidUI application with no web frontend, drawn by the GPU, use: wails3 init -n " + options.ProjectName + " -t fluid-starter"
 }
 
 // commitNewProject gives a native project a repository and a first commit. The

@@ -52,7 +52,7 @@ func TestDrawSurfaceMatchesAFullDraw(t *testing.T) {
 			}}).WithBounds(fluidui.Rect{X: 100.4, Y: 40.3, W: 240.6, H: 170.35})
 
 			err = u.AddTree(
-				fluidui.NewLabel("title", "Aurora browser").WithBounds(fluidui.Rect{X: 8, Y: 8, W: 200, H: 24}),
+				fluidui.NewLabel("title", "FluidUI browser").WithBounds(fluidui.Rect{X: 8, Y: 8, W: 200, H: 24}),
 				fluidui.NewButton("back", "Back", fluidui.ButtonProps{}).WithBounds(fluidui.Rect{X: 8, Y: 40, W: 80, H: 32}),
 				fluidui.NewButton("forward", "Forward", fluidui.ButtonProps{}).WithBounds(fluidui.Rect{X: 8, Y: 80, W: 80, H: 32}),
 				fluidui.NewLabel("left", "Sidebar text\nthat is not\nthe page").WithBounds(fluidui.Rect{X: 8, Y: 130, W: 88, H: 80}),

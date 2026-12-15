@@ -30,7 +30,7 @@ by `//go:build ios`.
 | Window geometry (SetSize/SetPosition/Minimize/...) | Intentional no-ops (apps are fullscreen) |
 | Menus, system tray | Intentional no-ops |
 | Multiple windows | ⚠️ Only the first window is displayed |
-| GPU windows (`NewFluidWindow`, native toolkit projects) | ✅ Metal, touch and the software keyboard — see [GPU windows](#gpu-windows) |
+| FluidUI windows (`NewFluidWindow`, FluidUI projects) | ✅ Metal, touch and the software keyboard — see [FluidUI windows](#fluidui-windows) |
 | Simulator builds | ✅ `wails3 task ios:run` / `ios:package` |
 | Device builds | ✅ `ios:package IOS_PLATFORM=device` (manual signing) or the generated Xcode project (automatic signing) |
 | App Store submission pipeline | ⚠️ Use the generated Xcode project (`ios:xcode`) for archive/upload |

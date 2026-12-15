@@ -26,7 +26,7 @@ they would need 197 wrappers, which is the layer that was removed.
 | Galleries, catalogue, demos | `internal/fluidui/gallery` |
 
 `constructor`, `automation`, `stage`, `gpudraw`, `nanoui`, `nova` stay internal, and so do
-`aurora` and `borealis`. `native/` stays where it is. The public PR still needs published
+`fluidui` and `borealis`. `native/` stays where it is. The public PR still needs published
 forks of ebiten and typesetting, because `replace` is not transitive.
 
 Style: the fluent `Element` API that already exists. Add typed binding, and `Element` forms of
@@ -120,7 +120,7 @@ The CPU path was left as it is here, on request.
 ## Docking
 
 `DockWorkspace` is the contract: the model, its layout, operations and events, and what
-`pkg/fluidui/window` binds to. `fluidui.Workspace` and `aurora.Workspace` are the same object with a
+`pkg/fluidui/window` binds to. `fluidui.Workspace` and `fluidui.Workspace` are the same object with a
 different `Mount`, and they exist only because the chrome is chosen by hand there. They are not
 merged yet, because that means moving chrome into `Skin`:
 
@@ -129,8 +129,8 @@ merged yet, because that means moving chrome into `Skin`:
 2. Move `GroupID` and `TabID` to `DockWorkspace`, and `TabGroup` and the split helpers stay.
 3. Add `NewWorkspaceElement`-style construction only if a docked layout needs to sit in a tree;
    today `Mount` is the only way in, so Docking has no `Element` form.
-4. Delete `fluidui.Workspace`, `WorkspaceProps` and `aurora.Workspace`, and port `australis-workspace`
-   and `aurorademo`.
+4. Delete `fluidui.Workspace`, `WorkspaceProps` and `fluidui.Workspace`, and port `australis-workspace`
+   and `fluiduidemo`.
 
 ## One system
 

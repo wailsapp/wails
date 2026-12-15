@@ -21,7 +21,7 @@ import (
 // DefaultUserAgent identifies FluidUI when requesting public map services.
 // Applications should set their own product name and contact URL in TileSource
 // and PhotonOptions.
-const DefaultUserAgent = "AuroraMaps/0.1 (+https://github.com/leaanthony/aurora)"
+const DefaultUserAgent = "FluidUIMaps/0.1 (+https://github.com/wailsapp/wails)"
 
 // ErrTileUnavailable is returned by image-backed tile providers for a tile that
 // was not supplied. Hosts can treat it like a transient network failure.

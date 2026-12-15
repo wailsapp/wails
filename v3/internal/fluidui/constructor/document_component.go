@@ -17,7 +17,7 @@ const (
 	// its tree: the project's extra fields go through history, so undo covers it.
 	componentExtra    = "component"
 	componentWindowID = "component"
-	componentStageID  = "aurora-component-stage"
+	componentStageID  = "fluidui-component-stage"
 	componentWidth    = 640
 	componentHeight   = 400
 )

@@ -8,7 +8,7 @@ From `fluidui/`, prepare the pinned dependencies with the normal project setup, 
 python3 scripts/browser.py --serve
 ```
 
-Open `http://127.0.0.1:8840/`. The command compiles `cmd/aurora-web` and copies the **matching Go toolchain's** `wasm_exec.js`. Rebuild after source changes and refresh the page. Build output is `artifacts/browser/`; the directory can be served by a static HTTPS host. The local server binds only to localhost by default. It is a development server.
+Open `http://127.0.0.1:8840/`. The command compiles `cmd/fluidui-web` and copies the **matching Go toolchain's** `wasm_exec.js`. Rebuild after source changes and refresh the page. Build output is `artifacts/browser/`; the directory can be served by a static HTTPS host. The local server binds only to localhost by default. It is a development server.
 
 Supported entry points:
 

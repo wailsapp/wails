@@ -3,7 +3,7 @@
 > Constructor's role has changed since this was written: see
 > [constructor-onboarding.md](constructor-onboarding.md).
 
-Proposal for [FluidUI issue #120](https://github.com/taliesin-ai/aurora/issues/120),
+Proposal for [FluidUI issue #120](https://github.com/wailsapp/wails/issues/120),
 2026-11-04. This records an investigation and a delivery plan for a private early
 access release. The proposed format extensions and Wails public API are not
 implemented by this document.
@@ -44,14 +44,14 @@ in-app button or edit mode.
 | --- | --- |
 | Destination | `wailsapp/wails-gpu` (created; **private only**) |
 | Wails base | `wailsapp/wails` `master`, observed at `b64935046b44` on 2026-11-04 |
-| FluidUI source | `taliesin-ai/aurora` branch `handoff/wails-views-native-ui` at `b27a8a05b`, baseline `e56ce55c09ea54390a34a5522662002df943d3a8` |
+| FluidUI source | `taliesin-ai/fluidui` branch `handoff/wails-views-native-ui` at `b27a8a05b`, baseline `e56ce55c09ea54390a34a5522662002df943d3a8` |
 
 Upstream's default branch is `master`; it has no `main` branch. It holds `v2/` and
 `v3/`, so `pkg/application` work targets `master`.
 
 FluidUI's own `main` (separately observed at
 `4159349558f633876da5121be8cbda83082cb1c8`) has diverged and moved `fluidui/` to
-`gpui/`, with module `github.com/leaanthony/aurora/gpui`. That reconciliation is no
+`gpui/`, with module `github.com/wailsapp/wails/gpui`. That reconciliation is no
 longer on this path: `wails-gpu` takes the pickup branch's `fluidui/` layout. Do not
 force-push over FluidUI `main` or merge the two histories.
 
@@ -87,7 +87,7 @@ treating the feature estimate as committed.
    | `application.go`, `webview_window*.go`, `linux_cgo*`, `templates.go`, `init.go`, `dev.go`, `build-assets.go`, `go.mod` | Three-way merged, without GPUView changes |
    | Linux files changing only `!gpuview` build tags (about 40) | Not carried |
    | GPUView files and `application_server.go` (15) | Not carried; browser work |
-   | `aurora`, `australis`, `fluidui` templates and tests (37) | Held back; they import FluidUI directly, which cannot compile from outside the `v3` module |
+   | `fluidui`, `australis`, `fluidui` templates and tests (37) | Held back; they import FluidUI directly, which cannot compile from outside the `v3` module |
 
 4. Before the first push, confirm that excluded paths appear in no commit, and that
    `go list -deps` on the template and Constructor finds no `asmr` package.
@@ -111,7 +111,7 @@ contain them. Written setup instructions are part of acceptance.
 
 | Excluded | Where it is wired in |
 | --- | --- |
-| `asmr/` | `replace` lines in `v3/go.mod` and the `aurora` and `fluidui` template `go.mod.tmpl` files; a path map in `v3/internal/templates/gpu_ui_template_test.go` |
+| `asmr/` | `replace` lines in `v3/go.mod` and the `fluidui` and `fluidui` template `go.mod.tmpl` files; a path map in `v3/internal/templates/gpu_ui_template_test.go` |
 | `v3/internal/gpuview/` | Imported by `v3/pkg/application/gpuview.go` and `application_gpuview_linux.go`, with `gpuview_disabled.go`, `application_headless.go` and `gpuview` build tags alongside |
 | `fluidui/integrations/asmr/` | Optional integration including its browser command; all other `asmr` imports in `fluidui` sit here |
 | `borealis/`, `htmlview/`, `node/` | Exist on FluidUI `main`, not expected on the pickup branch |
@@ -181,11 +181,11 @@ widget implementation. In particular:
 
 | Current capability on the pickup branch | Consequence for FluidUI |
 | --- | --- |
-| [Borealis](../aurora/AGENTS.md), [Australis](../../../pkg/fluidui/AGENTS.md) and the shared retained tree | Family selects styling. Use existing constructors and behaviour; do not create markup-only widgets. |
+| [Borealis](../fluidui/AGENTS.md), [Australis](../../../pkg/fluidui/AGENTS.md) and the shared retained tree | Family selects styling. Use existing constructors and behaviour; do not create markup-only widgets. |
 | [Catalogue and inspector](start-here.md), [`catalogue_registry.go`](../gallery/catalogue_registry.go) | Check both the application and Constructor catalogues when defining the registry. Not every composed demo entry is a serializable primitive. |
 | [Live property, transition and A/B editor](../transitioneditor/README.md) | Reuse validated editing, picking and transition models. Adapt edits into Constructor undo transactions; raw inspector snapshots are not layouts. |
 | [`structural_morph.go`](../../../pkg/fluidui/structural_morph.go), [animations](animations.md) | Preserve stable identities and the animation/reduced-motion gate. Allow future authored transition/state references; do not build another animation engine or serialize arbitrary runtime morph state. |
-| [Component state transfer](component-state.md), [workspace docking](aurora-workspaces.md) | Retain controller values, selection and ownership through existing transfers. `ComponentState` is explicitly not a file serialization format; hidden-window session state is not restart persistence. |
+| [Component state transfer](component-state.md), [workspace docking](fluidui-workspaces.md) | Retain controller values, selection and ownership through existing transfers. `ComponentState` is explicitly not a file serialization format; hidden-window session state is not restart persistence. |
 | [Retained rendering](../AGENTS.md), [native scheduling](native-scheduling.md) | Bindings invalidate the existing renderer on changes. Idle bindings must not add frame polling. Existing callbacks and unknown pending work retain conservative scheduling. |
 | [Native host/accessibility](host-capabilities.md), [`v3/pkg/fluidui/window`](../../../pkg/fluidui/window/README.md) | Wrap the existing Wails-owned host; retain keyboard, IME, accessibility, scaling, teardown and drag/drop. The proposed public `NativeWindow`/UI boundary is still new work. |
 | [Browser/WASM](browser.md) | Keep document and binding semantics independent of native handles, so browser work can adopt them later. FluidUI's WASM target stays in `wails-gpu`; `asmr`-based browser work does not. Browser acceptance and packaging are out of scope. |
@@ -272,7 +272,7 @@ properties/actions. A selected view supplies content to the proposed
 `app.Window.NewNative(...)`; loading data must not implicitly create windows.
 Names and signatures remain a proposal until that public API is settled.
 
-`internal/aurora` owns execution and rendering. Public signatures must not expose
+`internal/fluidui` owns execution and rendering. Public signatures must not expose
 FluidUI, Constructor, FluidUI or Ebitengine types through aliases. The internal
 adapter may initially call existing implementation modules; avoid moving the
 entire renderer while introducing this slice. Keep renderer/widget construction
@@ -283,7 +283,7 @@ carried over at its existing path. Its aliases of FluidUI types conflict with th
 that is accepted while the repository is private and must be resolved before the
 public PR. New contracts do not add to it. FluidUI sits under `v3/internal`, so the
 compiler enforces that applications use public packages.
-Nothing moves to `internal/aurora`: only new adapter code goes there.
+Nothing moves to `internal/fluidui`: only new adapter code goes there.
 
 ## Constructor CLI
 
@@ -471,7 +471,7 @@ neither it nor Constructor links `asmr`.
 
 Acceptance runs on **`macbook-node1`** for now; report every other host as untested.
 On the pickup branch the native window has Metal, GTK4 and Direct3D hosts, so the code
-does not limit early access to macOS, although `v3/internal/templates/aurora/template.yaml`
+does not limit early access to macOS, although `v3/internal/templates/fluidui/template.yaml`
 still says macOS. GTK3 and headless builds return `ErrUnsupportedPlatform`. Tell testers
 that only macOS has been accepted.
 
@@ -524,7 +524,7 @@ Known issues, none caused by assembly unless stated:
 - Media has no Windows player.
 - `pkg/fluidui/window` is still public, but it only hosts windows; its types expose `internal`
   packages, so applications cannot use it directly.
-- `cmd/aurora` opens at 1440×960, which macOS shrinks on shorter screens just after the
+- `cmd/fluidui-demo` opens at 1440×960, which macOS shrinks on shorter screens just after the
   first frame, so its content visibly drops. It is a development tool, not the template.
 - The Constructor toolbar's Build app, Run app and Stop app buttons have no handlers yet.
   Phase 2 of [Constructor onboarding](constructor-onboarding.md) connects them.
@@ -603,7 +603,7 @@ The core files do not use the editor, so a package or build-tag split can fix th
 
 ## Open decisions
 
-1. Should the `aurora`, `australis` and `fluidui` templates return? They need public
+1. Should the `fluidui`, `australis` and `fluidui` templates return? They need public
    facades, or a rewrite against `pkg/fluidui`.
 
 ## Investigation validation

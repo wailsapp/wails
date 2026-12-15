@@ -15,7 +15,7 @@ import (
 )
 
 // mobileEditor is the focused text field as a platform's text controls read it,
-// encoded as JSON: WailsuiEditor in editor_ios.m, and WailsGPUView's text field.
+// encoded as JSON: WailsuiEditor in editor_ios.m, and FluidUIView's text field.
 // Offsets are in UTF-16 units, as both platforms count them, and geometry is in the
 // content's logical pixels.
 type mobileEditor struct {

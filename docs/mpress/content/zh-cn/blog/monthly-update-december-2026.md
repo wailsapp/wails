@@ -37,7 +37,7 @@ sourcePath: "blog/monthly-update-december-2026.md"
 
 下面是用该工具包重新构建的`wails3 setup`。它与 Web 版向导拥有相同的步骤、文字和行为，只是以原生方式绘制：
 
-@image{light="/assets/screenshots/gpu-ui/setup-welcome-light.png" dark="/assets/screenshots/gpu-ui/setup-welcome-dark.png" alt="由 GPU UI 工具包绘制的 wails3 设置向导欢迎步骤，包含 Wails 标志、Let's Start 按钮，以及列出七个设置阶段的侧边栏。" expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="由 GPU UI 工具包绘制的 wails3 设置向导欢迎步骤，包含 Wails 标志、Let's Start 按钮，以及列出七个设置阶段的侧边栏。" expand}
 
 *API 非常灵活，你可以让 GPU 应用看起来与 Web 应用一模一样。*
 

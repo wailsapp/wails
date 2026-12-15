@@ -16,7 +16,7 @@ Wails ships experiments in the open. An experiment is an idea we think is promis
 
 That means a few things are true of everything in this section:
 
-- **It's opt-in.** Experiments never change the default behaviour of `wails3`. You turn them on deliberately (usually with an environment variable or a build flag), and with them off, nothing about your existing workflow changes. The exceptions are FluidUI and Constructor, which are a private preview: the `wails3` built from the `wailsapp/wails-gpu` repository has them on, and a Wails release does not have them at all.
+- **It's opt-in.** Experiments never change the default behaviour of `wails3`. You turn them on deliberately (usually with an environment variable or a build flag), and with them off, nothing about your existing workflow changes. FluidUI and Constructor work the same way: set `WAILS_EXP_FLUIDUI=1` to [turn them on](/experimental/fluidui/#turn-it-on).
 - **It might not survive.** Some experiments graduate into stable features. Others get reworked beyond recognition, or dropped. We'd rather try things in public and learn fast than ship only what we're already certain about.
 - **The API isn't frozen.** Names, flags, defaults and behaviour can shift between releases while an experiment is finding its shape. Release notes will call out the changes, but don't expect the stability guarantees that stable features carry.
 
@@ -28,7 +28,7 @@ This is the important part. Experiments live or die by what we hear back from pe
 - Was it faster / clearer / nicer — or not worth the switch?
 - What would have to be true for you to use it by default?
 
-The most useful feedback is concrete: what you ran, what you expected, what actually happened. Each experiment has its own thread in the **Experiments** category on GitHub Discussions. FluidUI and Constructor are the exception: as a private preview, their feedback goes to the [wails-gpu issues](https://github.com/wailsapp/wails-gpu/issues) instead.
+The most useful feedback is concrete: what you ran, what you expected, what actually happened. Each experiment has its own thread in the **Experiments** category on GitHub Discussions.
 
 @container{display="grid" columns="2" gap="1rem"}
 @linkcard{title="Experiments Discussions" href="https://github.com/wailsapp/wails/discussions/categories/experiments" description="Find the thread for the experiment you're using and tell us how it worked out, what broke, or what's missing."}

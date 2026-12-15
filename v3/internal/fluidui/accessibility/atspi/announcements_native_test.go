@@ -32,7 +32,7 @@ func checkNativeAnnouncementSources(t *testing.T, ctx context.Context, a *Adapte
 			t.Fatal(err)
 		}
 	}
-	const barrier = "org.aurora.Test.AnnouncementSources"
+	const barrier = "org.fluidui.Test.AnnouncementSources"
 	if err := a.conn.Emit(rootPath, barrier); err != nil {
 		t.Fatal(err)
 	}

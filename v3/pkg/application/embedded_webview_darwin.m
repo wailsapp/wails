@@ -4,13 +4,13 @@
 #import <QuartzCore/QuartzCore.h>
 #import <WebKit/WebKit.h>
 
-@interface AuroraEmbeddedBrowser : NSView <WKNavigationDelegate, WKUIDelegate>
+@interface FluidUIEmbeddedBrowser : NSView <WKNavigationDelegate, WKUIDelegate>
 @property(nonatomic, retain) WKWebView *browser;
 @property(nonatomic, retain) NSArray<NSValue *> *regions;
 @property(nonatomic) uintptr_t owner;
 @property(nonatomic) double radius;
 @end
-@implementation AuroraEmbeddedBrowser
+@implementation FluidUIEmbeddedBrowser
 - (BOOL)isFlipped {
   return YES;
 }
@@ -36,7 +36,7 @@
                     decisionHandler:(void (^)(WKNavigationActionPolicy))decide {
   BOOL allowed =
       self.owner &&
-      auroraWebNavigation(self.owner,
+      fluiduiWebNavigation(self.owner,
                           (char *)action.request.URL.absoluteString.UTF8String);
   decide(allowed ? WKNavigationActionPolicyAllow
                  : WKNavigationActionPolicyCancel);
@@ -51,19 +51,19 @@
 - (void)webView:(WKWebView *)view
     didFinishNavigation:(WKNavigation *)navigation {
   if (self.owner)
-    auroraWebLoaded(self.owner, NULL);
+    fluiduiWebLoaded(self.owner, NULL);
 }
 - (void)webView:(WKWebView *)view
     didFailNavigation:(WKNavigation *)navigation
             withError:(NSError *)error {
   if (self.owner)
-    auroraWebLoaded(self.owner, (char *)error.localizedDescription.UTF8String);
+    fluiduiWebLoaded(self.owner, (char *)error.localizedDescription.UTF8String);
 }
 - (void)webView:(WKWebView *)view
     didFailProvisionalNavigation:(WKNavigation *)navigation
                        withError:(NSError *)error {
   if (self.owner && error.code != NSURLErrorCancelled)
-    auroraWebLoaded(self.owner, (char *)error.localizedDescription.UTF8String);
+    fluiduiWebLoaded(self.owner, (char *)error.localizedDescription.UTF8String);
 }
 - (WKWebView *)webView:(WKWebView *)view
     createWebViewWithConfiguration:(WKWebViewConfiguration *)config
@@ -130,10 +130,10 @@
 }
 @end
 
-void *aurora_web_new(void *window, uintptr_t owner, int javascript) {
+void *fluidui_web_new(void *window, uintptr_t owner, int javascript) {
   NSView *parent = [(NSWindow *)window contentView];
-  AuroraEmbeddedBrowser *container =
-      [[AuroraEmbeddedBrowser alloc] initWithFrame:NSMakeRect(0, 0, 1, 1)];
+  FluidUIEmbeddedBrowser *container =
+      [[FluidUIEmbeddedBrowser alloc] initWithFrame:NSMakeRect(0, 0, 1, 1)];
   container.owner = owner;
   container.hidden = YES;
   container.wantsLayer = YES;
@@ -153,9 +153,9 @@ void *aurora_web_new(void *window, uintptr_t owner, int javascript) {
   [parent addSubview:container];
   return container;
 }
-void aurora_web_layout(void *view, AuroraWebRect bounds, AuroraWebRect *clips,
+void fluidui_web_layout(void *view, FluidUIWebRect bounds, FluidUIWebRect *clips,
                        int count, double radius) {
-  AuroraEmbeddedBrowser *v = view;
+  FluidUIEmbeddedBrowser *v = view;
   NSView *parent = v.superview;
   double y = parent.isFlipped
                  ? bounds.y
@@ -181,35 +181,35 @@ void aurora_web_layout(void *view, AuroraWebRect bounds, AuroraWebRect *clips,
   v.browser.layer.masksToBounds = YES;
   v.hidden = count == 0 || bounds.width <= 0 || bounds.height <= 0;
 }
-void aurora_web_navigate(void *view, const char *url) {
-  AuroraEmbeddedBrowser *v = view;
+void fluidui_web_navigate(void *view, const char *url) {
+  FluidUIEmbeddedBrowser *v = view;
   [v.browser
       loadRequest:[NSURLRequest
                       requestWithURL:
                           [NSURL URLWithString:[NSString
                                                    stringWithUTF8String:url]]]];
 }
-void aurora_web_html(void *view, const char *html) {
-  AuroraEmbeddedBrowser *v = view;
+void fluidui_web_html(void *view, const char *html) {
+  FluidUIEmbeddedBrowser *v = view;
   [v.browser loadHTMLString:[NSString stringWithUTF8String:html] baseURL:nil];
 }
-void aurora_web_focus(void *view) {
-  AuroraEmbeddedBrowser *v = view;
+void fluidui_web_focus(void *view) {
+  FluidUIEmbeddedBrowser *v = view;
   if (!v.hidden)
     [v.window makeFirstResponder:v.browser];
 }
-void aurora_web_evaluate(void *view, const char *script, uintptr_t request) {
-  AuroraEmbeddedBrowser *v = view;
+void fluidui_web_evaluate(void *view, const char *script, uintptr_t request) {
+  FluidUIEmbeddedBrowser *v = view;
   [v.browser
       evaluateJavaScript:[NSString stringWithUTF8String:script]
        completionHandler:^(id result, NSError *error) {
          if (error) {
-           auroraWebEvaluated(request, NULL,
+           fluiduiWebEvaluated(request, NULL,
                               (char *)error.localizedDescription.UTF8String);
            return;
          }
          if (!result || result == [NSNull null]) {
-           auroraWebEvaluated(request, "null", NULL);
+           fluiduiWebEvaluated(request, "null", NULL);
            return;
          }
          NSData *data = [NSJSONSerialization
@@ -221,13 +221,13 @@ void aurora_web_evaluate(void *view, const char *script, uintptr_t request) {
                                            encoding:NSUTF8StringEncoding]
                         autorelease]
                   : nil;
-         auroraWebEvaluated(
+         fluiduiWebEvaluated(
              request, (char *)json.UTF8String,
              error ? (char *)error.localizedDescription.UTF8String : NULL);
        }];
 }
-void aurora_web_close(void *view) {
-  AuroraEmbeddedBrowser *v = view;
+void fluidui_web_close(void *view) {
+  FluidUIEmbeddedBrowser *v = view;
   v.owner = 0;
   v.browser.navigationDelegate = nil;
   v.browser.UIDelegate = nil;

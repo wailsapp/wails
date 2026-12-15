@@ -46,7 +46,7 @@ func TestWindowsClipboardIsolatedRoundTrip(t *testing.T) {
 	}
 	previousStation := call("GetProcessWindowStation")
 	// CREATE_ONLY and a unique name prevent attachment to an existing clipboard.
-	stationName, _ := windows.UTF16PtrFromString(fmt.Sprintf("AuroraClipboard-%d-%d", os.Getpid(), time.Now().UnixNano()))
+	stationName, _ := windows.UTF16PtrFromString(fmt.Sprintf("FluidUIClipboard-%d-%d", os.Getpid(), time.Now().UnixNano()))
 	station, err := checked(user32.NewProc("CreateWindowStationW"), uintptr(unsafe.Pointer(stationName)), 1, 0x2E, 0)
 	runtime.KeepAlive(stationName)
 	if errors.Is(err, windows.ERROR_ACCESS_DENIED) {
@@ -69,7 +69,7 @@ func TestWindowsClipboardIsolatedRoundTrip(t *testing.T) {
 	call("SetThreadDesktop", desktop)
 	defer user32.NewProc("SetThreadDesktop").Call(previousDesktop)
 	c := New()
-	formats := map[string][]byte{"application/x-aurora-rich-text+json": []byte(`{"Blocks":[]}`), "text/html": []byte("<p><strong>雪🙂</strong></p>"), "text/plain": []byte("雪🙂")}
+	formats := map[string][]byte{"application/x-fluidui-rich-text+json": []byte(`{"Blocks":[]}`), "text/html": []byte("<p><strong>雪🙂</strong></p>"), "text/plain": []byte("雪🙂")}
 	if err := c.WriteFormats(formats); err != nil {
 		t.Fatal(err)
 	}

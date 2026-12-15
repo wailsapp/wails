@@ -9,7 +9,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/borealis"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpudraw"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -23,7 +23,7 @@ func TestSharedMorphNativeFramesAndEditing(t *testing.T) {
 				app := fluidui.NewUI()
 				app.SetSkin(borealis.Skin())
 				app.Motion = borealis.Skin().Motion()
-				if err := app.AddTree(aurorademo.SharedMorphSample(app, func(message string) { t.Error(message) }).Padding(24)); err != nil {
+				if err := app.AddTree(fluiduidemo.SharedMorphSample(app, func(message string) { t.Error(message) }).Padding(24)); err != nil {
 					t.Fatal(err)
 				}
 				b, err := gpudraw.New(int(780*scale), int(380*scale), scale, "../assets/Inter.ttf")

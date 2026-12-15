@@ -10,7 +10,7 @@ Run these commands from `fluidui/`:
 ```sh
 go run -buildvcs=false ./cmd/fluidui check
 go run -buildvcs=false ./cmd/fluidui test
-go run -buildvcs=false ./cmd/fluidui test -live -capture /tmp/aurora-counter.png
+go run -buildvcs=false ./cmd/fluidui test -live -capture /tmp/fluidui-counter.png
 go run -buildvcs=false ./cmd/fluidui bench -count 5
 go run -buildvcs=false ./cmd/fluidui bench -live -count 5
 ```

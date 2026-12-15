@@ -22,7 +22,7 @@ func TestNativeCommandResultsThroughDBus(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	a, err := New(Options{Name: "Aurora command adapter probe", Geometry: Geometry{Width: 400, Height: 300}})
+	a, err := New(Options{Name: "FluidUI command adapter probe", Geometry: Geometry{Width: 400, Height: 300}})
 	if err != nil {
 		t.Fatal(err)
 	}

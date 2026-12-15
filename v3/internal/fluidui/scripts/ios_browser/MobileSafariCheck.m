@@ -27,7 +27,7 @@
         NSDictionary *s=[self state]; if (predicate(s)) return s;
         [NSThread sleepForTimeInterval:0.2];
     }
-    XCTFail(@"Aurora model condition timed out");return @{};
+    XCTFail(@"FluidUI model condition timed out");return @{};
 }
 - (void)capture:(XCUIApplication *)app name:(NSString *)name {
     XCTAttachment *a=[XCTAttachment attachmentWithScreenshot:[XCUIScreen mainScreen].screenshot];a.name=name;a.lifetime=XCTAttachmentLifetimeKeepAlways;[self addAttachment:a];
@@ -43,7 +43,7 @@
     [safari typeText:[NSString stringWithFormat:@"http://127.0.0.1:8849/?section=shared-controls&test=1&theme=%@\n",dark?@"dark":@"light"]];
     NSDictionary *ready=[self wait:^BOOL(NSDictionary *s){return [self widget:@"shared-name" state:s]!=nil;}];
     XCTAssertEqual([[self state][@"dark"] boolValue],dark);
-    [self capture:safari name:dark?@"aurora-ios-loaded-dark":@"aurora-ios-loaded-light"];
+    [self capture:safari name:dark?@"fluidui-ios-loaded-dark":@"fluidui-ios-loaded-light"];
     NSLog(@"FLUIDUI_IOS_READY %@",ready);
     XCUIElement *tipClose=safari.popovers.buttons[@"Close"].firstMatch;
     if (tipClose.exists) [tipClose tap];
@@ -58,12 +58,12 @@
     XCUICoordinate *point=[[web coordinateWithNormalizedOffset:CGVectorMake(0,0)] coordinateWithOffset:CGVectorMake(x,y)];
     [point tap];
     NSDictionary *focused=[self wait:^BOOL(NSDictionary *s){return [[self widget:@"shared-name" state:s][@"focused"] boolValue] && [s[@"selection"][1] integerValue]==16;}];
-    [self capture:safari name:@"aurora-ios-focused"];
+    [self capture:safari name:@"fluidui-ios-focused"];
     XCTAssertTrue([safari.keyboards.firstMatch waitForExistenceWithTimeout:10]);
     XCTAssertEqual([focused[@"selection"][1] integerValue],16);
     [safari typeText:@"\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\biOS café"];
     NSDictionary *typed=[self wait:^BOOL(NSDictionary *s){return [[self widget:@"shared-name" state:s][@"text"] isEqual:@"iOS café"];}];
-    [self capture:safari name:dark?@"aurora-ios-typed-dark":@"aurora-ios-typed-light"];
+    [self capture:safari name:dark?@"fluidui-ios-typed-dark":@"fluidui-ios-typed-light"];
     NSLog(@"FLUIDUI_IOS_INPUT_PASS %@",typed);
     if (self.checkKeyboardVisibility) {
         NSDictionary *input=[self widget:@"shared-name" state:typed];
@@ -223,7 +223,7 @@
     XCTAssertEqual([report[@"exit"] integerValue],0);
     XCTAssertTrue([report[@"coarse"] boolValue]);
     NSLog(@"FLUIDUI_IOS_ENGINE_PROTOCOL %@",report);
-    [self capture:safari name:@"aurora-ios-engine-protocol"];
+    [self capture:safari name:@"fluidui-ios-engine-protocol"];
     [safari terminate];
 }
 @end

@@ -10,9 +10,9 @@ sourcePath: "experimental/fluidui/index.md"
 
 *The `demo-dashboard` example, drawn on the GPU. `wails3 init -n dashboard -t demo-dashboard` makes one of your own.*
 
-@note{type="caution" title="Private preview"}
-FluidUI is an early preview, not part of a Wails release, and the file formats may change.
-Please do not share it yet.
+@note{type="caution" title="Experimental"}
+FluidUI is an opt-in experiment. It is off until you [turn it on](#turn-it-on), and its
+APIs and file formats may change between releases.
 
 @end
 
@@ -27,11 +27,11 @@ let an agent see it, and build it. Views, the same widgets described in plain fi
 [Constructor](/experimental/constructor/), the visual editor for them, are optional and
 have a page of their own.
 
-## Install
+## Requirements
 
 You need [Go 1.26](https://go.dev/dl/) or later and Git. Go downloads any newer toolchain
 it needs by itself. The renderer, a patched Ebitengine, and the text shaper are part of the
-checkout, so there is nothing else to install or prepare. If Go is missing, `wails3` says so
+toolkit, so there is nothing else to install or prepare. If Go is missing, `wails3` says so
 and where to get it. Install it, open a new terminal and run the command again.
 
 | Platform | Also needed |
@@ -39,7 +39,7 @@ and where to get it. Install it, open a new terminal and run the command again.
 | macOS | Xcode Command Line Tools: `xcode-select --install` |
 | Windows | Nothing else. No C compiler |
 | iOS and Android | Optional, to run on a phone or tablet: Xcode on a Mac, or the Android SDK, NDK and a JDK. See [Phones and tablets](/experimental/fluidui/mobile/) |
-| Linux | GTK 4: on Ubuntu or Debian, `libgtk-4-1`, which a desktop already has. `wails3` itself installs with or without a C compiler, and `wails3 build`, `wails3 dev` and Constructor build your projects with Go alone, with no C compiler or development packages. A plain `go build` or `go vet` does the same only with the experimental `fluidui` tag. Without it, on a machine with a C compiler, it picks the cgo backend and stops with a pkg-config error such as `Package 'webkitgtk-6.0' not found`. Use `go build -tags fluidui .`, or the editor settings a new project comes with (`.vscode/` and `.zed/`). WebKitGTK 6.0 (`libwebkitgtk-6.0-4`) is needed only by an application that opens a webview, and one that does without it stops and says what to install. A project that imports a package written with cgo needs `CGO_ENABLED: "1"` under `build: environment:` in `wails.yaml`, and then a C compiler and the GTK 4 and WebKitGTK development packages. `wails3 doctor` lists those for your distribution, and in a FluidUI project marks them not needed. GPU windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects. A plain `go build -tags gtk3` can only show pkg-config's own message if GTK 3 is missing |
+| Linux | GTK 4: on Ubuntu or Debian, `libgtk-4-1`, which a desktop already has. `wails3` itself installs with or without a C compiler, and `wails3 build`, `wails3 dev` and Constructor build your projects with Go alone, with no C compiler or development packages. A plain `go build` or `go vet` does the same only with the experimental `fluidui` tag. Without it, on a machine with a C compiler, it picks the cgo backend and stops with a pkg-config error such as `Package 'webkitgtk-6.0' not found`. Use `go build -tags fluidui .`, or the editor settings a new project comes with (`.vscode/` and `.zed/`). WebKitGTK 6.0 (`libwebkitgtk-6.0-4`) is needed only by an application that opens a webview, and one that does without it stops and says what to install. A project that imports a package written with cgo needs `CGO_ENABLED: "1"` under `build: environment:` in `wails.yaml`, and then a C compiler and the GTK 4 and WebKitGTK development packages. `wails3 doctor` lists those for your distribution, and in a FluidUI project marks them not needed. FluidUI windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects. A plain `go build -tags gtk3` can only show pkg-config's own message if GTK 3 is missing |
 
 `wails3 doctor` shows what it finds. Run it inside a FluidUI project and it marks npm, which
 only web projects use, and the GTK and WebKitGTK development packages as not needed, and
@@ -63,52 +63,61 @@ Constructor's Console offers the same switch as a button when your application r
 and a built application started from a desktop offers it in a dialog: see
 [Build and package](/experimental/fluidui/build/).
 
-**If Wails is already installed, check this first.** An older `wails3` earlier on your
-`PATH` than the one you are about to install does not know `constructor` or `edit`, and
-it does not say so: it prints its help and exits as if nothing were wrong. So put Go's
-bin folder first now, and check which `wails3` wins after installing:
+## Turn it on
+
+FluidUI is an experiment, so `wails3` leaves it off until you ask. Install `wails3` the
+usual way:
+
+```sh
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+```
+
+Then set `WAILS_EXP_FLUIDUI` in every terminal where you use FluidUI.
+For Bash or Zsh:
+
+```sh
+export WAILS_EXP_FLUIDUI=1
+```
+
+In PowerShell on Windows:
+
+```powershell
+$env:WAILS_EXP_FLUIDUI = "1"
+```
+
+Setting it to `0` or `false`, or unsetting it, turns FluidUI off again. With it off,
+nothing about your existing projects or workflow changes, and the FluidUI templates,
+`wails3 constructor` and `wails3 edit` are not available.
+
+FluidUI projects build with [Wake](/experimental/yaml-builds/), the same opt-in build
+system, and `wails3` turns that on for them automatically. You do not set
+`WAILS_EXP_USE_WAKE` yourself.
+
+If Wails is already installed, check which `wails3` runs. An older one earlier on your
+`PATH` does not know `constructor` or `edit`, and it does not say so: it prints its help
+and exits as if nothing were wrong. Put Go's bin folder first, and check:
 
 ```sh
 export PATH="$(go env GOPATH)/bin:$PATH"
+wails3 version
 ```
 
 In PowerShell on Windows:
 
 ```powershell
 $env:Path = "$(go env GOPATH)\bin;$env:Path"
-```
-
-Get the code and install the `wails3` command from it:
-
-```sh
-gh repo clone wailsapp/wails-gpu
-cd wails-gpu/v3
-go install ./cmd/wails3
-```
-
-Using **Code → Download ZIP** on GitHub works too: run the same `go install` in the
-`v3` folder of what you unpacked. Then check you are running the right `wails3`:
-
-```sh
 wails3 version
 ```
 
-It must print `v3.0.0-dev`. If you see anything else, or `wails3` is not found, the
-`PATH` line above did not apply to this terminal. `which -a wails3` (`where.exe wails3` in
-PowerShell) lists every copy in the order they are tried. From this version on, a command
-`wails3` does not know is an error that says so.
-
-Keep this folder: your projects build against it, through three `replace` lines in each
-project's `go.mod`. If you move a project or this folder, those lines stop working, and
-Constructor says so and offers **Point at this toolkit**, which rewrites all three.
-`wails3 edit toolkit`, run in the project, does the same.
+If `wails3` is not found, or is not the one you just installed, the `PATH` line did not
+apply to this terminal. `which -a wails3` (`where.exe wails3` in PowerShell) lists every
+copy in the order they are tried. A command `wails3` does not know is an error that says so.
 
 ## Create an application
 
-Move out of the checkout, then make a project:
+Make a project:
 
 ```sh
-cd ../..
 wails3 init -n hello -t fluid-starter
 cd hello
 wails3 dev
@@ -174,8 +183,8 @@ Next: [Your first app](/experimental/fluidui/first-app/).
 
 ## Tell us what you find
 
-This is a private preview, so please report what you find on the
-[wails-gpu repository](https://github.com/wailsapp/wails-gpu/issues), not in the public
-Wails Discussions. Say what you tried, what happened and your platform. Screenshots help.
+FluidUI is an experiment, so we want to hear how it goes. Post in the
+[Experiments category on GitHub Discussions](https://github.com/wailsapp/wails/discussions/categories/experiments).
+Say what you tried, what happened and your platform. Screenshots help.
 We especially want to hear where this guide stopped working, and what you tried to build
 that you could not.

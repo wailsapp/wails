@@ -19,8 +19,8 @@
     if (events.length > 256) events.shift();
   }, true);
   setInterval(() => {
-    if (typeof auroraInspect !== 'function') return;
-    const state = JSON.parse(auroraInspect());
+    if (typeof fluiduiInspect !== 'function') return;
+    const state = JSON.parse(fluiduiInspect());
     state.widgets = state.widgets.filter(widget => ['shared-name', 'shared-combine',
       'shared-split', 'shared-controls-group'].includes(widget.id));
     state.dom = {
@@ -37,7 +37,7 @@
       width:parseFloat(editor.style.width), height:parseFloat(editor.style.height) } : null;
     state.auditSequence = ++sequence;
     state.events = events;
-    if (window.auroraGraphicsAudit) state.graphicsAudit = window.auroraGraphicsAudit;
+    if (window.fluiduiGraphicsAudit) state.graphicsAudit = window.fluiduiGraphicsAudit;
     fetch('/__audit/state', { method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(state) }).catch(() => {});
   }, 200);

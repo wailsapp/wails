@@ -5,7 +5,7 @@ This file is how the implementation is put together.
 
 ## Local integration provenance
 
-Imported for [FluidUI #415](https://github.com/leaanthony/aurora/issues/415)
+Imported for [FluidUI #415](https://github.com/wailsapp/wails/issues/415)
 from the completed DSH chat “Best motion APIs in Go kitchen sink”. Source commits
 `c8b211e89`, `a5fd5d79e`, `e537b36ea`, and `b1a492bde` were cherry-picked
 individually, without the source branch's unrelated Constructor and Flow work.
@@ -508,7 +508,7 @@ section drives a custom painter from source, derived and spring values.
 
 ```sh
 cd fluidui
-CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-motion
+CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-motion
 ```
 
 The kitchen-sink tour uses only FluidUI widgets and exercises all of the APIs
@@ -519,10 +519,10 @@ presence, scroll/in-view, compositor filters, animated color and FLIP.
 Its bounded capture is deterministic and can capture any page offset:
 
 ```sh
-CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-motion \
-  -frames 120 -capture /tmp/aurora-animations.png
-CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-motion \
-  -frames 120 -scroll 1800 -capture /tmp/aurora-motion-bottom.png
+CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-motion \
+  -frames 120 -capture /tmp/fluidui-animations.png
+CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-motion \
+  -frames 120 -scroll 1800 -capture /tmp/fluidui-motion-bottom.png
 ```
 
 ## Verification
@@ -732,7 +732,7 @@ snaps to the new layout; use `UI.SnapLayout()` for continuous direct manipulatio
 Run the native Borealis demonstration with:
 
 ```sh
-go run ./cmd/aurora --study=transitions
+go run ./cmd/fluidui-demo --study=transitions
 ```
 
 It demonstrates expanding icon navigation, coordinated sidebar/list collapse,
@@ -865,7 +865,7 @@ CPU-side widget ownership and validation remain ordinary Go.
 
 ## Controls that combine
 
-Run `go run ./cmd/aurora --study=morphs` (add `--dark` for dark mode). The
+Run `go run ./cmd/fluidui-demo --study=morphs` (add `--dark` for dark mode). The
 example also appears in the transition studio and Dynamic controls gallery.
 The morph study includes the live element editor: choose **Pick element**,
 click a control, and choose **Properties** for size, spacing, colours and radius,
@@ -884,7 +884,7 @@ itself preserves mixed values; moving the shared slider explicitly replaces
 the selected values. Locked members disable the shared slider until unlocked.
 
 This is a composition of retained native widgets, implemented in
-`internal/aurorademo/control_morph.go`. Each row's checkbox and label become
+`internal/fluiduidemo/control_morph.go`. Each row's checkbox and label become
 the group member chip. Individual sliders remain retained while an inert
 subtree removes them from interaction and accessibility; the group exposes
 its own native slider and switch over the same underlying values. Focus moves

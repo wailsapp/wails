@@ -3,7 +3,7 @@
 `NewGrid` is a native container using the same retained elements, themes and
 input engine as flex layout. It is available from the root package and Borealis.
 The gallery's **Grid layout** section contains an editable form and a baseline
-example (`cmd/aurora --gallery --section=grid-layout`).
+example (`cmd/fluidui-demo --gallery --section=grid-layout`).
 
 ```go
 form := fluidui.NewGrid("form", fluidui.GridStyle{

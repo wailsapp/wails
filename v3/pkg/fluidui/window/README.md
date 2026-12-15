@@ -1,15 +1,15 @@
 # FluidUI in embedded Wails
 
-This package is private to `leaanthony/aurora`. It exposes the complete native widget API from the sibling `fluidui/aurora` package, plus a Wails window host. It does not change or publish upstream Wails.
+This package exposes the complete FluidUI widget API, plus a Wails window host. It does not change or publish upstream Wails.
 
 An application opens a window with `app.Window.NewFluidWindow` and `window.Content`. What follows is the layer beneath, for this module's own hosts.
 
 ```go
 app := application.New(application.Options{Name: "My FluidUI app"})
-window, err := aurora.NewWindow(app, aurora.WindowOptions{
+window, err := fw.NewWindow(app, fw.WindowOptions{
     Window: application.WebviewWindowOptions{Title: "My app", Width: 900, Height: 600},
-    NewView: func() (*aurora.View, error) {
-        view := &aurora.View{UI: fluidui.NewUI(), Theme: aurora.Light()}
+    NewView: func() (*fw.View, error) {
+        view := &fw.View{UI: fluidui.NewUI(), Theme: fw.Light()}
         err := view.UI.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{
             Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 12,
         }, fluidui.NewText("title", "Hello, FluidUI", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}),
@@ -20,13 +20,13 @@ window, err := aurora.NewWindow(app, aurora.WindowOptions{
 // Handle err, then app.Run(). window.Native is registered with app.Window.
 ```
 
-Use `github.com/wailsapp/wails/v3/pkg/fluidui/window` for FluidUI components and `github.com/wailsapp/wails/v3/pkg/fluidui` (aliased `ui`) for shared props, elements and flex layout. The generated facade uses type aliases and forwarding functions, preserving identity and methods. Run `go generate ./pkg/fluidui/window` from `v3` after the toolkit's exported API changes.
+Use `github.com/wailsapp/wails/v3/pkg/fluidui/window` for FluidUI components and `github.com/wailsapp/wails/v3/pkg/fluidui` (the shared package, imported as `fluidui` in the example below, with this package imported as `fw`) for shared props, elements and flex layout. The generated facade uses type aliases and forwarding functions, preserving identity and methods. Run `go generate ./pkg/fluidui/window` from `v3` after the toolkit's exported API changes.
 
 `NewView` constructs content on the Wails main thread before rendering starts. Afterwards all view and widget mutations belong to the render thread: the GTK main thread on Linux and a worker on macOS and Windows. Use callbacks or drain service/event channels from `View.Update`. Set `View.Theme` there to switch theme without discarding state. `View.Layout` handles logical-size changes; ordinary flex trees can leave it nil. `View.Close` releases view resources after rendering ends, before native destruction.
 
 ## Application starter
 
-Use `wails3 init -n workbench -t fluidui` for a desktop application with shared documents, docking and multiple windows. The [start guide](../../../internal/fluidui/docs/start-here.md) covers generation, the authoritative catalogue and the integrated inspector. The `aurora` template below remains a learning guide for the component API.
+Use `wails3 init -n workbench -t fluidui` for a desktop application with shared documents, docking and multiple windows. The [start guide](../../../internal/fluidui/docs/start-here.md) covers generation, the authoritative catalogue and the integrated inspector. The `fluidui` template below remains a learning guide for the component API.
 
 ## Interactive documentation example
 
@@ -35,7 +35,7 @@ From the FluidUI root:
 ```sh
 cd v3
 go build -o ../wails3 ./cmd/wails3
-../wails3 init -n toolkit-guide -t aurora -d /path/to/projects
+../wails3 init -n toolkit-guide -t fluidui -d /path/to/projects
 cd /path/to/projects/toolkit-guide
 go run .
 ```
@@ -49,7 +49,7 @@ cd /path/to/projects/toolkit-guide
 CGO_ENABLED=0 go test -tags server ./...
 ```
 
-The same integration can be built without Wails at all. The [FluidUI app tutorial](../../../internal/fluidui/docs/aurora-tutorial.md) walks through a fluidui-only host using `gpudraw` and `stage.Stage`, with a complete example under `fluidui/examples/aurora-starter`.
+The same integration can be built without Wails at all. The [FluidUI app tutorial](../../../internal/fluidui/docs/fluidui-tutorial.md) walks through a fluidui-only host using `gpudraw` and `stage.Stage`, with a complete example under `fluidui/examples/fluidui-starter`.
 
 This host supports multiple native toolkit windows with GTK4 OpenGL/OpenGL ES on Linux, Metal on macOS and Direct3D on Windows. GTK3 and headless builds return `ErrUnsupportedPlatform`. The template requires a local FluidUI checkout and prepared Ebitengine/typography dependencies; it does not resolve against the public Wails module. Native IME, accessibility and mixed-window limitations are documented in `fluidui/wailsui/README.md`.
 

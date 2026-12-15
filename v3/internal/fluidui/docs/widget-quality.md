@@ -69,11 +69,11 @@ Use existing catalogs rather than building a separate demonstration for every vi
 
 ```sh
 CGO_ENABLED=0 go run -buildvcs=false ./cmd/australis-showcase
-CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora
-CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora --gallery
-CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora --study=controls
-CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora --study=workspace
-CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora --study=dynamic
+CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo
+CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo --gallery
+CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo --study=controls
+CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo --study=workspace
+CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo --study=dynamic
 ```
 
 Inspect affected controls in light and dark themes, at ordinary and high density, and in a narrow layout. Include resting, hovered, pressed, keyboard-focused, selected, invalid and disabled states where applicable. Check icon-only controls and long labels as well as the simplest example. Capture actual GPU frames and identify the application, theme and scale; a CPU reference image or a design mockup is not a native rendering check.

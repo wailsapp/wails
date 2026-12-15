@@ -48,7 +48,7 @@ Python Xlib and PyGObject GTK4. No installed desktop settings are changed.
 From `fluidui/wailsui`, build the fixture:
 
 ```sh
-go build -o /tmp/aurora-tabcancel ./cmd/tabcancelcheck
+go build -o /tmp/fluidui-tabcancel ./cmd/tabcancelcheck
 ```
 
 From the repository root, build the small input helper and run the isolated
@@ -56,13 +56,13 @@ comparison. Supply absolute paths for the fixture, output directory and helper:
 
 ```sh
 cc -O2 fluidui/scripts/linux-tab-cancel/input_ei.c \
-  $(pkg-config --cflags --libs libei-1.0) -o /tmp/aurora-tab-input
+  $(pkg-config --cflags --libs libei-1.0) -o /tmp/fluidui-tab-input
 
 fluidui/scripts/linux-tab-cancel/isolated.sh ei \
-  /tmp/aurora-tabcancel /tmp/aurora-tab-ei /tmp/aurora-tab-input
+  /tmp/fluidui-tabcancel /tmp/fluidui-tab-ei /tmp/fluidui-tab-input
 
 fluidui/scripts/linux-tab-cancel/isolated.sh xtest \
-  /tmp/aurora-tabcancel /tmp/aurora-tab-xtest /tmp/aurora-tab-input
+  /tmp/fluidui-tabcancel /tmp/fluidui-tab-xtest /tmp/fluidui-tab-input
 ```
 
 To isolate the standard GTK control, pass the absolute path to

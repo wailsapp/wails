@@ -10,7 +10,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/borealis"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpudraw"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -24,7 +24,7 @@ func TestStructuralMorphNativeFramesAndEditing(t *testing.T) {
 				app := fluidui.NewUI()
 				app.SetSkin(borealis.Skin())
 				app.Motion = borealis.Skin().Motion()
-				sample, register := aurorademo.StructuralMorphSample(app, func(message string) { t.Error(message) })
+				sample, register := fluiduidemo.StructuralMorphSample(app, func(message string) { t.Error(message) })
 				if err := app.AddTree(sample.Padding(24)); err != nil {
 					t.Fatal(err)
 				}

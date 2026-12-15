@@ -1,6 +1,6 @@
 # Offline Android CJK verification
 
-[Issue #117](https://github.com/taliesin-ai/aurora/issues/117) adds native Trime
+[Issue #117](https://github.com/wailsapp/wails/issues/117) adds native Trime
 coverage for source `6d06874be7`, WASM SHA256
 `5364d09970475d154663dcc8d0638b29096888298f97c659148c6ce602161834`.
 No application or maintained runner code changed.

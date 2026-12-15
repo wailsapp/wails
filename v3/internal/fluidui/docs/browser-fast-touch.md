@@ -61,7 +61,7 @@ For a single first-opening diagnostic, `scripts/browser-android-cold-ime.mjs`
 compares the FluidUI field with the ordinary textarea in
 `scripts/android-ime-control.html`. It requires an explicit emulator serial,
 expected AVD name and boot ID, owned loopback URL/output/CDP endpoint and subject
-(`html` or `aurora`); there are no default device targets. It refuses a prior
+(`html` or `fluidui`); there are no default device targets. It refuses a prior
 keyboard show request in the current boot. The caller must supply independent
 cold boots from the same private data baseline and reverse subject order; calling
 both subjects within one boot would warm Gboard for the second. Record boot age,

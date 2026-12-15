@@ -21,7 +21,7 @@ wails3 setup
 
 The wizard guides you through dependency checks, global project defaults, optional cross-platform tools and signing credentials. These preferences can be reused across projects.
 
-It opens in a window of its own, drawn with the [FluidUI toolkit](/experimental/fluidui/). The window needs a `wails3` built from a Wails checkout that has the toolkit, and it compiles from that checkout the first time, which takes a minute. A `wails3` installed from a release, as above, opens the same wizard in your browser. It does the same when the window cannot open, for example without a GPU, a desktop session or, on macOS, Apple's Command Line Tools. Run `wails3 setup --browser` to choose the browser yourself.
+It opens in a window of its own, drawn with the [FluidUI toolkit](/experimental/fluidui/). The window needs the opt-in [FluidUI experiment](/experimental/fluidui/#turn-it-on) (`WAILS_EXP_FLUIDUI=1`), and it compiles the first time, which takes a minute. Without it, `wails3` opens the same wizard in your browser. It does the same when the window cannot open, for example without a GPU, a desktop session or, on macOS, Apple's Command Line Tools. Run `wails3 setup --browser` to choose the browser yourself.
 
 Then you're ready for your first project:
 

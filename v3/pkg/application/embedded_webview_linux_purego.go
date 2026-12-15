@@ -44,7 +44,7 @@ const (
 	webkitPolicyDecisionTypeResponse         = 2
 	webkitNetworkErrorCancelled              = 302 // WebKitNetworkError
 
-	embeddedWebFixedKey = "aurora-embedded-web-fixed"
+	embeddedWebFixedKey = "fluidui-embedded-web-fixed"
 )
 
 // GTypeQuery
@@ -119,9 +119,9 @@ var (
 // The three classes of the C file: the first two once embeddedWebViews has registered
 // them, the web content once embeddedWebContent has.
 var (
-	browserLayerType    uint64  // AuroraBrowserLayer, a GtkFixed
-	embeddedBrowserType uint64  // AuroraEmbeddedBrowser, a GtkWidget
-	webContentType      uint64  // AuroraWebContent, a WebKitWebView
+	browserLayerType    uint64  // FluidUIBrowserLayer, a GtkFixed
+	embeddedBrowserType uint64  // FluidUIEmbeddedBrowser, a GtkWidget
+	webContentType      uint64  // FluidUIWebContent, a WebKitWebView
 	embeddedParentClass uintptr // GtkWidgetClass, for the dispose it chains to
 )
 
@@ -206,11 +206,11 @@ var embeddedWebViews = sync.OnceValue(func() error {
 		}
 	}
 	var err error
-	if browserLayerType, _, err = registerEmbeddedClass(gtk_fixed_get_type(), "AuroraBrowserLayer", browserLayerClassInitPtr); err != nil {
+	if browserLayerType, _, err = registerEmbeddedClass(gtk_fixed_get_type(), "FluidUIBrowserLayer", browserLayerClassInitPtr); err != nil {
 		return err
 	}
 	var browserClass uintptr
-	if embeddedBrowserType, browserClass, err = registerEmbeddedClass(gtk_widget_get_type(), "AuroraEmbeddedBrowser", embeddedBrowserClassInitPtr); err != nil {
+	if embeddedBrowserType, browserClass, err = registerEmbeddedClass(gtk_widget_get_type(), "FluidUIEmbeddedBrowser", embeddedBrowserClassInitPtr); err != nil {
 		return err
 	}
 	embeddedParentClass = g_type_class_peek_parent(browserClass)
@@ -226,7 +226,7 @@ var embeddedWebContent = sync.OnceValue(func() error {
 		return err
 	}
 	var err error
-	webContentType, _, err = registerEmbeddedClass(webkit_web_view_get_type(), "AuroraWebContent", webContentClassInitPtr)
+	webContentType, _, err = registerEmbeddedClass(webkit_web_view_get_type(), "FluidUIWebContent", webContentClassInitPtr)
 	return err
 })
 
@@ -269,7 +269,7 @@ var browserLayerContainsPtr = purego.NewCallback(func(widget uintptr, x, y float
 	return 0
 })
 
-// embeddedBrowser is what the C file keeps in an AuroraEmbeddedBrowser instance. It is
+// embeddedBrowser is what the C file keeps in an FluidUIEmbeddedBrowser instance. It is
 // kept here, by the instance's address, so the instance stays the size of its parent's.
 type embeddedBrowser struct {
 	widget, browser, fixed uintptr

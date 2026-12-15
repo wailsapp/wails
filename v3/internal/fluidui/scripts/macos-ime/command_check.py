@@ -38,13 +38,13 @@ try:
     key('letter-n')
     wait('physicalReplacement', lambda s: s['Text'] == 'n')
     key('undo')
-    wait('physicalUndo', lambda s: s['Text'] == 'Aurora')
+    wait('physicalUndo', lambda s: s['Text'] == 'FluidUI')
     menu('Redo')
     wait('menuRedo', lambda s: s['Text'] == 'n')
     menu('Select All')
     wait('menuSelectAll', lambda s: s['Anchor'] == 0 and s['Caret'] == 1)
     menu('Undo')
-    wait('menuUndo', lambda s: s['Text'] == 'Aurora')
+    wait('menuUndo', lambda s: s['Text'] == 'FluidUI')
     report['passed'] = True
 finally:
     a.output.write_text(json.dumps(report, indent=2) + '\n')

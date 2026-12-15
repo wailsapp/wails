@@ -7,7 +7,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"github.com/wailsapp/wails/v3/internal/fluidui/borealis"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/internal/fluidui/paintcolor"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -19,10 +19,10 @@ import (
 )
 
 // TestMain verifies llvmpipe before permitting any readback.
-func TestAuroraWorkspaceGPU(t *testing.T) {
+func TestFluidUIWorkspaceGPU(t *testing.T) {
 	for _, dark := range []bool{true, false} {
 		t.Run(fmt.Sprint(dark), func(t *testing.T) {
-			d, err := aurorademo.NewWorkspace(dark)
+			d, err := fluiduidemo.NewWorkspace(dark)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -60,7 +60,7 @@ func TestAuroraWorkspaceGPU(t *testing.T) {
 				if !bytes.Equal(before, paint()) {
 					t.Fatal("static workspace is unstable")
 				}
-				saveAurora(t, before, size, fmt.Sprintf("workspace-%dx%d-dark-%t", size.X, size.Y, dark))
+				saveFluidUI(t, before, size, fmt.Sprintf("workspace-%dx%d-dark-%t", size.X, size.Y, dark))
 				if size.X != 1536 {
 					continue
 				}
@@ -70,8 +70,8 @@ func TestAuroraWorkspaceGPU(t *testing.T) {
 	}
 }
 
-func TestAuroraWorkspaceMotionGPU(t *testing.T) {
-	d, err := aurorademo.NewWorkspace(true)
+func TestFluidUIWorkspaceMotionGPU(t *testing.T) {
+	d, err := fluiduidemo.NewWorkspace(true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -110,7 +110,7 @@ func TestAuroraWorkspaceMotionGPU(t *testing.T) {
 		if at == 90*time.Millisecond && bytes.Equal(initial, moving) {
 			t.Fatal("mid-transition frame has no movement")
 		}
-		saveAurora(t, moving, image.Pt(1200, 800), fmt.Sprintf("workspace-motion-%03d", at.Milliseconds()))
+		saveFluidUI(t, moving, image.Pt(1200, 800), fmt.Sprintf("workspace-motion-%03d", at.Milliseconds()))
 	}
 	if !d.UI.Update(duration) {
 		t.Fatal("the transition's last sample was not repainted")
@@ -130,10 +130,10 @@ func TestAuroraWorkspaceMotionGPU(t *testing.T) {
 	}
 }
 
-func checkWorkspaceDragPixels(t *testing.T, d *aurorademo.Demo, size image.Point, dark bool, theme fluidui.Theme, frame *Recording, paint func() []byte) {
+func checkWorkspaceDragPixels(t *testing.T, d *fluiduidemo.Demo, size image.Point, dark bool, theme fluidui.Theme, frame *Recording, paint func() []byte) {
 	t.Helper()
 	before := paint()
-	id := "aurora-workspace::group:" + base64.RawURLEncoding.EncodeToString([]byte("inspector")) + "::tab:properties"
+	id := "fluidui-workspace::group:" + base64.RawURLEncoding.EncodeToString([]byte("inspector")) + "::tab:properties"
 	tab, _ := d.UI.Bounds(id)
 	x, y := tab.X+tab.W/2, tab.Y+tab.H/2
 	d.UI.PointerDown(x, y)
@@ -142,19 +142,19 @@ func checkWorkspaceDragPixels(t *testing.T, d *aurorademo.Demo, size image.Point
 		t.Fatal("drag did not start")
 	}
 	drag := paint()
-	saveAurora(t, drag, size, fmt.Sprintf("workspace-drag-dark-%t", dark))
+	saveFluidUI(t, drag, size, fmt.Sprintf("workspace-drag-dark-%t", dark))
 	if bytes.Equal(before, drag) {
 		t.Fatal("drag is invisible")
 	}
 	d.UI.Update(0)
 	d.UI.Update(90 * time.Millisecond)
-	saveAurora(t, paint(), size, fmt.Sprintf("workspace-live-drag-dark-%t", dark))
+	saveFluidUI(t, paint(), size, fmt.Sprintf("workspace-live-drag-dark-%t", dark))
 	if got := ringBorders(frame, theme); len(got) != 0 {
 		t.Fatalf("a destination showed before the target settled: %+v", got)
 	}
 	// The card goes on shrinking, so comparing whole frames says nothing about the layout.
 	d.UI.Update(200 * time.Millisecond)
-	saveAurora(t, paint(), size, fmt.Sprintf("workspace-live-settled-dark-%t", dark))
+	saveFluidUI(t, paint(), size, fmt.Sprintf("workspace-live-settled-dark-%t", dark))
 	if got := ringBorders(frame, theme); len(got) != 1 {
 		t.Fatalf("a settled target showed %d destinations: %+v", len(got), got)
 	}
@@ -166,7 +166,7 @@ func checkWorkspaceDragPixels(t *testing.T, d *aurorademo.Demo, size image.Point
 	}
 }
 
-func TestAuroraWorkspaceRightEdgeOutlineGPU(t *testing.T) {
+func TestFluidUIWorkspaceRightEdgeOutlineGPU(t *testing.T) {
 	for _, dark := range []bool{false, true} {
 		for _, scale := range []float64{1, 1.25, 1.5, 2} {
 			t.Run(fmt.Sprintf("dark=%t/scale=%g", dark, scale), func(t *testing.T) {
@@ -231,7 +231,7 @@ func checkWorkspaceRightEdgeOutlinePixels(t *testing.T, dark bool, scale float64
 
 	w.d.UI.PointerUp(x, y)
 	w.save(fmt.Sprintf("workspace-right-edge-dark-%t-scale-%g-dropped", dark, scale), w.shot())
-	host, _ := w.d.UI.Bounds("aurora-workspace")
+	host, _ := w.d.UI.Bounds("fluidui-workspace")
 	g, err := w.d.Workspace.Geometry(host)
 	if err != nil {
 		t.Fatal(err)
@@ -266,7 +266,7 @@ func checkWorkspaceRightEdgeOutlinePixels(t *testing.T, dark bool, scale float64
 	w.checkAtRest()
 }
 
-func TestAuroraWorkspaceAddAsTabGPU(t *testing.T) {
+func TestFluidUIWorkspaceAddAsTabGPU(t *testing.T) {
 	for _, dark := range []bool{false, true} {
 		for _, scale := range []float64{1, 2} {
 			t.Run(fmt.Sprintf("dark=%t/scale=%g", dark, scale), func(t *testing.T) {
@@ -324,7 +324,7 @@ func checkWorkspaceAddAsTabPixels(t *testing.T, dark bool, scale float64) {
 // and a recording of the frame last drawn.
 type workspaceDrag struct {
 	t       *testing.T
-	d       *aurorademo.Demo
+	d       *fluiduidemo.Demo
 	b       *Backend
 	r       *fluidui.Renderer
 	theme   fluidui.Theme
@@ -339,7 +339,7 @@ const workspaceFrame = time.Second / 60
 
 func newWorkspaceDrag(t *testing.T, dark bool, scale float64) *workspaceDrag {
 	t.Helper()
-	d, err := aurorademo.NewWorkspace(dark)
+	d, err := fluiduidemo.NewWorkspace(dark)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -389,11 +389,11 @@ func (w *workspaceDrag) shot() []byte {
 
 func (w *workspaceDrag) save(name string, pixels []byte) {
 	w.t.Helper()
-	saveAurora(w.t, pixels, w.pixels, name)
+	saveFluidUI(w.t, pixels, w.pixels, name)
 }
 
 func (w *workspaceDrag) groupID(id string) string {
-	return "aurora-workspace::group:" + base64.RawURLEncoding.EncodeToString([]byte(id))
+	return "fluidui-workspace::group:" + base64.RawURLEncoding.EncodeToString([]byte(id))
 }
 
 func (w *workspaceDrag) group(id string) fluidui.Rect {

@@ -11,7 +11,7 @@ import (
 
 func TestSelectorCacheMatchesRuntimeColdAndWarm(t *testing.T) {
 	var cache selectorCache
-	for _, name := range []string{"new", "setAccessibilityLabel:", "setAccessibilityFrameInParentSpace:", "accessibilityCellForColumn:row:", "auroraSelectorCacheTest:"} {
+	for _, name := range []string{"new", "setAccessibilityLabel:", "setAccessibilityFrameInParentSpace:", "accessibilityCellForColumn:row:", "fluiduiSelectorCacheTest:"} {
 		want := objc.RegisterName(name)
 		for attempt := 0; attempt < 3; attempt++ {
 			if got := cache.lookup(name); got != want {
@@ -26,7 +26,7 @@ func TestSelectorCacheMatchesRuntimeColdAndWarm(t *testing.T) {
 
 func TestSelectorCacheConcurrentColdAndWarm(t *testing.T) {
 	var cache selectorCache
-	names := []string{"auroraConcurrentSelectorCacheTest:", "setAccessibilityValue:", "accessibilitySelectedTextRange"}
+	names := []string{"fluiduiConcurrentSelectorCacheTest:", "setAccessibilityValue:", "accessibilitySelectedTextRange"}
 	want := make([]objc.SEL, len(names))
 	for i, name := range names {
 		want[i] = objc.RegisterName(name)

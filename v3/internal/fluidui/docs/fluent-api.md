@@ -15,7 +15,7 @@ FlexColumn("form",
 - Layout: `FlexRow`, `FlexColumn`; modifiers `Gap`, `Align`, `Justify`, `Wrap`, `Padding`, `Margin`, `Grow`, `NoShrink`, `Fluid` (width 100%), `Fill`, `Width`, `Height`, `Size`, min/max sizes, `Basis`, `Order`, `Absolute`. They work on any element.
 - Controls: `Button`, `Text`, `Input`, `Textarea`, `Checkbox`, `Switch`, `Toggle`, `Slider`, `Select`, `Card`, `ScrollArea`, `Image`, `Avatar`, `Alert`, `Empty`, `Item`.
 - Compound: `Dialog`, `Sheet`, `AlertDialog`, `Popover`, `HoverCard`, `Tabs(...).Tab(...)`, `Accordion(...).Section(...)`, `Field`. These are built when registered with `AddTree`/`AddChildTree`; code that must inspect the result earlier can use the internal `built()`.
-- The `NewX(id, XProps{})` constructors and `FlexStyle` remain for compatibility and for the skinned `aurora`/`nova` packages.
+- The `NewX(id, XProps{})` constructors and `FlexStyle` remain for compatibility and for the skinned `fluidui`/`nova` packages.
 
 ## State and actions
 

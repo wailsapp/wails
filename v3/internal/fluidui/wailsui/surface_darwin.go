@@ -107,7 +107,7 @@ func newSurface(window *application.WebviewWindow, result *Window, options Optio
 	center := objc.Send[objc.ID](objc.ID(objc.GetClass("NSNotificationCenter")), sel("defaultCenter"))
 	for _, name := range []string{"NSWindowDidBecomeKeyNotification", "NSWindowDidResignKeyNotification", "NSWindowDidMoveNotification", "NSWindowDidResizeNotification", "NSWindowDidDeminiaturizeNotification", "NSWindowDidChangeScreenNotification", "NSWindowDidChangeOcclusionStateNotification"} {
 		notification := objc.Send[objc.ID](objc.ID(objc.GetClass("NSString")), sel("stringWithUTF8String:"), name)
-		objc.Send[struct{}](center, sel("addObserver:selector:name:object:"), host.view, sel("auroraWake:"), notification, host.native)
+		objc.Send[struct{}](center, sel("addObserver:selector:name:object:"), host.view, sel("fluiduiWake:"), notification, host.native)
 	}
 	host.followDisplay()
 	host.schedule.init(host.session.Game, host.frame)
@@ -134,7 +134,7 @@ func (s *surface) followDisplay() {
 	if err != nil || !objc.Send[bool](s.view, sel("respondsToSelector:"), sel("displayLinkWithTarget:selector:")) {
 		return
 	}
-	link := objc.Send[objc.ID](s.view, sel("displayLinkWithTarget:selector:"), s.view, sel("auroraTick:"))
+	link := objc.Send[objc.ID](s.view, sel("displayLinkWithTarget:selector:"), s.view, sel("fluiduiTick:"))
 	if link == 0 {
 		return
 	}

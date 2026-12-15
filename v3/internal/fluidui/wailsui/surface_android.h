@@ -4,13 +4,13 @@
 #include <jni.h>
 #include <stdint.h>
 
-// Touch phases, as WailsGPUView reports them.
+// Touch phases, as FluidUIView reports them.
 enum { wailsuiTouchDown = 0, wailsuiTouchMoved = 1, wailsuiTouchUp = 2 };
 
-// wailsuiAttach keeps the WailsGPUView the activity made, for calls into it.
+// wailsuiAttach keeps the FluidUIView the activity made, for calls into it.
 void wailsuiAttach(JNIEnv *env, jobject view);
 
-// These call WailsGPUView from any thread.
+// These call FluidUIView from any thread.
 void wailsuiRequestFrame(void);
 void wailsuiSetPageColour(int32_t argb);
 void wailsuiStartTextInput(const uint16_t *text, int length, int64_t selectionStart, int64_t selectionEnd,

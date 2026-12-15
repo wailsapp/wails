@@ -21,7 +21,7 @@ def main():
     output = (root / args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     environment = dict(os.environ, GOOS="js", GOARCH="wasm", CGO_ENABLED="0")
-    subprocess.run(["go", "build", "-o", str(output / "aurora.wasm"), "./cmd/aurora-web"],
+    subprocess.run(["go", "build", "-o", str(output / "fluidui.wasm"), "./cmd/fluidui-web"],
                    cwd=root, env=environment, check=True)
     goroot = Path(subprocess.check_output(["go", "env", "GOROOT"], cwd=root, text=True).strip())
     shutil.copy2(goroot / "lib/wasm/wasm_exec.js", output / "wasm_exec.js")

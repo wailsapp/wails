@@ -28,7 +28,7 @@ main thread. Close the game to stop monitoring. A binding belongs to one game.
 
 A hosted window takes the same binding through `View.Host(uihost.Key{}).Preferences`, inside this module; `window.Content` follows the system for you. Without one, native
 windows follow contrast, motion, text size and locale with their supplied theme.
-An empty binding disables that policy. The interactive `cmd/aurora` demo follows
+An empty binding disables that policy. The interactive `cmd/fluidui-demo` demo follows
 all settings, with an explicit `--dark` flag or a theme click taking precedence.
 Bounded captures keep their explicit fixture settings.
 

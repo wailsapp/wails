@@ -37,7 +37,7 @@ This is an early preview, and the file formats may change.
   seen to launch, and keeping a field clear of the keyboard has not run on one. Rotating an
   Android device drops a field's selection, and undo there goes back a letter at a time. An
   iPad window floating over others keeps the status bar's text white. Only the first window
-  shows, and a system web view inside a GPU window does not show yet: see
+  shows, and a system web view inside a FluidUI window does not show yet: see
   [Phones and tablets](/experimental/fluidui/mobile/).
 - **Signing:** `wails3 package` signs a macOS app ad hoc. That runs on your own Mac, but
   someone you send it to sees a dialog titled "Not Opened", saying Apple could not verify
@@ -61,7 +61,7 @@ This is an early preview, and the file formats may change.
 
 ### Made before FluidUI
 
-FluidUI was called GPU UI. A project made before the rename imports
+Early-access builds of FluidUI used the names "GPU UI" and "Aurora". A project made with one of them imports
 `github.com/wailsapp/wails/v3/pkg/ui` and stops building. One command moves it across:
 
 ```sh
@@ -80,7 +80,7 @@ To have an AI agent do it, and check its work, give it what `wails3 migrate flui
 --prompt` prints. It runs the command, builds, finds what the command cannot see in comments
 and scripts, and compares a `wails3 shot` from before with one from after.
 
-### Made before GPU windows
+### Made before FluidUI windows
 
 A window is now opened the way Wails opens any other. `view.NewWindow` and
 `view.WindowOptions` have gone, so a project made before that stops building, with

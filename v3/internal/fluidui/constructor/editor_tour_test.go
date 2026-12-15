@@ -1170,20 +1170,20 @@ func TestTheWindowFollowsTheProductName(t *testing.T) {
 	if !ok {
 		t.Fatal("no name field")
 	}
-	w.Text = "Hello Aurora"
+	w.Text = "Hello FluidUI"
 	w.OnEvent(fluidui.Event{Type: fluidui.Commit, ID: w.ID})
 	f.settle(t)
-	if title := e.Document.Project.Windows[0].Title; title != "Hello Aurora" {
+	if title := e.Document.Project.Windows[0].Title; title != "Hello FluidUI" {
 		t.Fatalf("the window is called %q", title)
 	}
 	if e.Document.Dirty() {
 		t.Fatal("the renamed window was left unsaved")
 	}
-	if !strings.Contains(e.Status, "the window is called Hello Aurora too") {
+	if !strings.Contains(e.Status, "the window is called Hello FluidUI too") {
 		t.Fatalf("the status says %q", e.Status)
 	}
 	saved, err := os.ReadFile(e.Path)
-	if err != nil || !strings.Contains(string(saved), `"title": "Hello Aurora"`) {
+	if err != nil || !strings.Contains(string(saved), `"title": "Hello FluidUI"`) {
 		t.Fatalf("the view on disk: %s %v", saved, err)
 	}
 	// A window with a name of its own keeps it.

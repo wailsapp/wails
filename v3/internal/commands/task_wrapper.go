@@ -234,7 +234,7 @@ func manifestProfile(flagValue string, args []string) (string, error) {
 		return flagValue, nil
 	}
 	if len(args) > 1 {
-		return "", fmt.Errorf("native builds accept at most one profile")
+		return "", fmt.Errorf("FluidUI project builds accept at most one profile")
 	}
 	if len(args) == 1 && !strings.Contains(args[0], "=") {
 		if flagValue != "" {
@@ -242,7 +242,7 @@ func manifestProfile(flagValue string, args []string) (string, error) {
 		}
 		return args[0], nil
 	}
-	return "", fmt.Errorf("native builds do not accept Task variables (%s); use a profile name, --targets, or --formats", args[0])
+	return "", fmt.Errorf("FluidUI project builds do not accept Task variables (%s); use a profile name, --targets, or --formats", args[0])
 }
 
 func activeManifestProject() (bool, error) {

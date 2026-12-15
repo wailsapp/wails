@@ -15,7 +15,7 @@ made of views, first as a file and then in Constructor while you watch.
 
 It takes about 20 minutes. You need:
 
-- `wails3` installed from this checkout, as [Overview and Install](/experimental/fluidui/)
+- `wails3` installed with FluidUI turned on, as [Turn it on](/experimental/fluidui/#turn-it-on)
   describes. `wails3 doctor` should pass.
 - An agent that speaks [MCP](https://modelcontextprotocol.io). The commands here are for
   [Claude Code](https://claude.com/claude-code), with the equivalent for Codex and for any

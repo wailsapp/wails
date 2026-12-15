@@ -48,8 +48,8 @@ Calendar parts receive `Direction` for chevrons and range joins; `Column` remain
 - Set the skin before the first layout so metrics apply to natural sizes.
 - `PartChartFrame` is a backdrop only; series are drawn by the engine from `Theme.Chart`.
 - Not routed through the skin: text selection and caret colours, the loading shimmer, and the drag preview ghost. They follow `Theme` (`Ring`, `Foreground`, ...).
-- Shared helpers live in `skinkit` (`Mix`, `WithAlpha`, `FitText`). Surface painting (`aurora.surface`, `nova.paintPanel`) is deliberately per-set: the two looks differ and cannot share code without changing one.
+- Shared helpers live in `skinkit` (`Mix`, `WithAlpha`, `FitText`). Surface painting (`fluidui.surface`, `nova.paintPanel`) is deliberately per-set: the two looks differ and cannot share code without changing one.
 - A set's extra widgets (Nova's pill button, nav item and progress ring; FluidUI's number field and data grid) keep their own sizes; `Metrics` covers the standard controls.
-- Equivalence tests (`aurora/skin_equivalence_test.go`, `nova/skin_equivalence_test.go`) render plain `ui.*` widgets under `Skin()` and compare pixels with the `New*` constructors; copy them for a new set.
+- Equivalence tests (`fluidui/skin_equivalence_test.go`, `nova/skin_equivalence_test.go`) render plain `ui.*` widgets under `Skin()` and compare pixels with the `New*` constructors; copy them for a new set.
 
 `borealis.Skin()` and `nova.Skin()` are the reference implementations.

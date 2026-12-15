@@ -151,8 +151,8 @@ func TestNativeTemplatesImportWhatTheyUse(t *testing.T) {
 func TestNativeTemplatesNeedACheckout(t *testing.T) {
 	template := &Template{Native: true}
 	err := checkNativeOptions(template, &flags.Init{TemplateName: "local"}, "")
-	if err == nil || !strings.Contains(err.Error(), "wails-gpu checkout") {
-		t.Fatalf("err = %v: a private toolkit cannot resolve without the local checkout", err)
+	if err == nil || !strings.Contains(err.Error(), "FluidUI template requires") {
+		t.Fatalf("err = %v: the toolkit cannot resolve without a local module path", err)
 	}
 	if err := checkNativeOptions(template, &flags.Init{TemplateName: "local"}, "../"); err != nil {
 		t.Fatal(err)

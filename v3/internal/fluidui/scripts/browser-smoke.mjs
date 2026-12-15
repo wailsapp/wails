@@ -35,21 +35,21 @@ try {
     page.on('pageerror', e => errors.push(e.message));
     try {
       await page.goto(`${process.env.FLUIDUI_WEB_URL || 'http://127.0.0.1:8840/'}?section=shared-controls&test=1`);
-      await page.waitForFunction(() => document.documentElement.dataset.auroraReady === 'true', null, { timeout: 60000 });
-      const snapshot = () => page.evaluate(() => JSON.parse(auroraInspect()));
+      await page.waitForFunction(() => document.documentElement.dataset.fluiduiReady === 'true', null, { timeout: 60000 });
+      const snapshot = () => page.evaluate(() => JSON.parse(fluiduiInspect()));
       const widget = async id => (await snapshot()).widgets.find(w => w.id === id);
-      const waitText = text => page.waitForFunction(text => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').text === text, text);
+      const waitText = text => page.waitForFunction(text => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').text === text, text);
       const click = async id => {
         const { bounds: b } = await widget(id);
         await page.mouse.click(b.X + b.W / 2, b.Y + b.H / 2);
       };
-      await page.waitForFunction(dark => JSON.parse(auroraInspect()).dark === dark, colorScheme === 'dark');
+      await page.waitForFunction(dark => JSON.parse(fluiduiInspect()).dark === dark, colorScheme === 'dark');
       await click('shared-name');
-      await page.waitForFunction(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').focused);
+      await page.waitForFunction(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').focused);
       await page.keyboard.press(`${command}+a`);
       await page.waitForFunction(() => {
-        const { selection } = JSON.parse(auroraInspect());
-        return selection[0] === 0 && selection[1] === 'Aurora workspace'.length;
+        const { selection } = JSON.parse(fluiduiInspect());
+        return selection[0] === 0 && selection[1] === 'FluidUI workspace'.length;
       });
       await page.keyboard.type('Browser edit');
       await waitText('Browser edit');
@@ -89,7 +89,7 @@ try {
       const originalParent = (await widget('shared-controls-group')).parent;
       await click('shared-combine');
       await page.waitForFunction(() => {
-        const w = JSON.parse(auroraInspect()).widgets;
+        const w = JSON.parse(fluiduiInspect()).widgets;
         const group = w.find(w => w.id === 'shared-controls-group');
         const input = w.find(w => w.id === 'shared-name');
         const destination = w.find(w => w.id === 'shared-destination');
@@ -103,7 +103,7 @@ try {
       await waitText('Browser edit · café');
       await click('shared-split');
       await page.waitForFunction(({ before, originalParent }) => {
-        const w = JSON.parse(auroraInspect()).widgets;
+        const w = JSON.parse(fluiduiInspect()).widgets;
         const group = w.find(w => w.id === 'shared-controls-group');
         const input = w.find(w => w.id === before.id);
         return group.parent === originalParent && input.parent === before.parent
@@ -113,14 +113,14 @@ try {
       await page.screenshot({ path: `${output}${colorScheme}.png` });
       await page.emulateMedia({ colorScheme: colorScheme === 'dark' ? 'light' : 'dark', reducedMotion: 'reduce' });
       await page.waitForFunction(dark => {
-        const state = JSON.parse(auroraInspect());
+        const state = JSON.parse(fluiduiInspect());
         return state.dark === dark && state.reducedMotion;
       }, colorScheme !== 'dark');
       const sectionY = (await widget('shared-controls')).bounds.Y;
       for (const width of [1000, 680, 1280]) {
         await page.setViewportSize({ width, height: 760 });
         await page.waitForFunction(width => {
-          const gallery = JSON.parse(auroraInspect()).widgets.find(w => w.id === 'gallery').bounds;
+          const gallery = JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'gallery').bounds;
           return Math.abs(gallery.X + gallery.W - width) < 1;
         }, width);
         assert.ok(Math.abs((await widget('shared-controls')).bounds.Y - sectionY) < 1, 'responsive reflow lost the reading position');

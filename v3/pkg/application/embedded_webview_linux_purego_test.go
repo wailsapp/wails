@@ -90,11 +90,11 @@ func TestEmbeddedClassesOverrideOnlyTheirOwnFunctions(t *testing.T) {
 		gtype, parent uint64
 		own           map[uintptr]uintptr
 	}{
-		{"AuroraBrowserLayer", browserLayerType, gtk_fixed_get_type(), map[uintptr]uintptr{gtkWidgetClassContains: browserLayerContainsPtr}},
-		{"AuroraEmbeddedBrowser", embeddedBrowserType, gtk_widget_get_type(), map[uintptr]uintptr{
+		{"FluidUIBrowserLayer", browserLayerType, gtk_fixed_get_type(), map[uintptr]uintptr{gtkWidgetClassContains: browserLayerContainsPtr}},
+		{"FluidUIEmbeddedBrowser", embeddedBrowserType, gtk_widget_get_type(), map[uintptr]uintptr{
 			gtkWidgetClassMeasure: embeddedMeasurePtr, gtkWidgetClassSizeAllocate: embeddedAllocatePtr,
 			gtkWidgetClassSnapshot: embeddedSnapshotPtr, gtkWidgetClassContains: embeddedContainsPtr, gObjectClassDispose: embeddedDisposePtr}},
-		{"AuroraWebContent", webContentType, webkit_web_view_get_type(), map[uintptr]uintptr{gtkWidgetClassContains: webContentContainsPtr}},
+		{"FluidUIWebContent", webContentType, webkit_web_view_get_type(), map[uintptr]uintptr{gtkWidgetClassContains: webContentContainsPtr}},
 	} {
 		if class.gtype == 0 || class.gtype != g_type_from_name(class.name) {
 			t.Fatalf("%s is not registered", class.name)
@@ -159,7 +159,7 @@ func TestEmbeddedBrowserAnswersGTK(t *testing.T) {
 	}
 	// Making the class runs WebKit's class_init, which starts JavaScriptCore: a GPU
 	// window with no webview in it must not.
-	if webContentType != 0 || g_type_from_name("AuroraWebContent") != 0 {
+	if webContentType != 0 || g_type_from_name("FluidUIWebContent") != 0 {
 		t.Fatal("preparing a GPU window registered the WebKit class before any webview was made")
 	}
 	layer := g_object_get_data(uintptr(window), embeddedWebFixedKey)

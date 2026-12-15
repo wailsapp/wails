@@ -42,7 +42,7 @@ func userRecentProjectsFile() string {
 	if err != nil || base == "" {
 		return ""
 	}
-	return filepath.Join(base, "Aurora", "Constructor", "recent-projects.json")
+	return filepath.Join(base, "FluidUI", "Constructor", "recent-projects.json")
 }
 
 // ReadRecentProjects reads the persisted project paths in most-recent-first order.

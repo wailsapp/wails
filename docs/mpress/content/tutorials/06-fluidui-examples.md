@@ -7,8 +7,8 @@ sourcePath: "tutorials/06-fluidui-examples.md"
 
 Each example is a small, finished FluidUI application with its own sample data, so it looks alive on first run with no account and no network. Each is short enough to read in a sitting, and each project's `README.md` says what to look at.
 
-@note{type="caution" title="Early access"}
-FluidUI is a private preview in the `wailsapp/wails-gpu` repository. You need the `wails3` installed from it, as [Notes in Go with FluidUI](/tutorials/05-notes-gpu/) describes.
+@note{type="caution" title="Experimental"}
+FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) before you follow this page.
 
 @end
 

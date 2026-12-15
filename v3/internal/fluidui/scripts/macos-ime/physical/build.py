@@ -20,8 +20,8 @@ def build(output):
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     bundle = output / "Cocoa Physical IME113.app/Contents"
     (bundle / "MacOS").mkdir(parents=True)
-    info = {"CFBundleExecutable": "cocoa-context", "CFBundleIdentifier": "ai.taliesin.aurora.physical113",
-            "CFBundleName": "Aurora Physical IME113", "CFBundlePackageType": "APPL",
+    info = {"CFBundleExecutable": "cocoa-context", "CFBundleIdentifier": "ai.taliesin.fluidui.physical113",
+            "CFBundleName": "FluidUI Physical IME113", "CFBundlePackageType": "APPL",
             "LSMinimumSystemVersion": MINIMUM_OS}
     (bundle / "Info.plist").write_bytes(plistlib.dumps(info))
     targets = [

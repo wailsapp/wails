@@ -26,17 +26,17 @@ def build_runner(directory, safari, case):
     developer = Path(output(["xcode-select", "-p"]))
     simulator = developer / "Platforms/iPhoneSimulator.platform/Developer"
     library = simulator / "Library"
-    app = directory / "AuroraSafariCheck-Runner.app"
+    app = directory / "FluidUISafariCheck-Runner.app"
     shutil.copytree(library / "Xcode/Agents/XCTRunner.app", app)
     info = plistlib.loads((app / "Info.plist").read_bytes())
-    info.update(CFBundleIdentifier="org.aurora.audit.SafariCheck.xctrunner",
-                CFBundleName="AuroraSafariCheck-Runner", CFBundleExecutable="XCTRunner")
+    info.update(CFBundleIdentifier="org.fluidui.audit.SafariCheck.xctrunner",
+                CFBundleName="FluidUISafariCheck-Runner", CFBundleExecutable="XCTRunner")
     info.pop("UIRequiredDeviceCapabilities", None)
     (app / "Info.plist").write_bytes(plistlib.dumps(info))
     bundle = app / "PlugIns/SafariCheck.xctest"
     bundle.mkdir(parents=True)
     (bundle / "Info.plist").write_bytes(plistlib.dumps({
-        "CFBundleIdentifier": "org.aurora.audit.SafariCheck",
+        "CFBundleIdentifier": "org.fluidui.audit.SafariCheck",
         "CFBundleExecutable": "SafariCheck", "CFBundlePackageType": "BNDL",
         "CFBundleName": "SafariCheck", "CFBundleVersion": "1",
         "CFBundleShortVersionString": "1.0", "MinimumOSVersion": "17.0",

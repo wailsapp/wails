@@ -8,7 +8,7 @@ or editor surface.
 ```go
 import (
     "github.com/wailsapp/wails/v3/pkg/fluidui"
-    "github.com/wailsapp/wails/v3/internal/fluidui/aurora"
+    "github.com/wailsapp/wails/v3/pkg/fluidui/window"
     "github.com/wailsapp/wails/v3/internal/fluidui/transitioneditor"
 )
 

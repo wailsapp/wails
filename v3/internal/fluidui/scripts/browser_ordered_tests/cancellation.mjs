@@ -22,7 +22,7 @@ try {
         `${process.env.FLUIDUI_WEB_URL}?view=ordered-fields&test=1&yield=${kind === "commit-blur" ? "commit" : "1"}`,
       );
       await page.waitForFunction(
-        () => document.documentElement.dataset.auroraReady === "true",
+        () => document.documentElement.dataset.fluiduiReady === "true",
         null,
         { timeout: 90000 },
       );
@@ -46,7 +46,7 @@ try {
           }
         });
       else await page.keyboard.press("F2");
-      await page.waitForFunction(() => globalThis.auroraYieldUpdate > 0);
+      await page.waitForFunction(() => globalThis.fluiduiYieldUpdate > 0);
       if (kind === "overflow")
         await page.evaluate(() => {
           const e = document.activeElement;
@@ -65,21 +65,21 @@ try {
           kind === "pagehide" ? "pagehide" : "blur",
         );
       if (kind !== "commit-blur") await page.keyboard.type("X");
-      await page.evaluate(() => auroraResume());
+      await page.evaluate(() => fluiduiResume());
       await page.waitForFunction(
         () =>
-          globalThis.auroraYieldReturned > 0 &&
-          globalThis.auroraFrameUpdate >= auroraYieldReturned,
+          globalThis.fluiduiYieldReturned > 0 &&
+          globalThis.fluiduiFrameUpdate >= fluiduiYieldReturned,
       );
       entry.state = await page.evaluate(() => ({
-        snapshot: JSON.parse(auroraInspect()),
+        snapshot: JSON.parse(fluiduiInspect()),
         dom: [...document.querySelectorAll("textarea")].map((e) => ({
           id: e.id,
           value: e.value,
         })),
-        yieldUpdate: auroraYieldUpdate,
-        returnUpdate: auroraYieldReturned,
-        frame: auroraFrameUpdate,
+        yieldUpdate: fluiduiYieldUpdate,
+        returnUpdate: fluiduiYieldReturned,
+        frame: fluiduiFrameUpdate,
       }));
       const expected = kind === "commit-blur" ? "A" : "";
       entry.passed =
@@ -90,10 +90,10 @@ try {
       entry.error = String(error);
       entry.state = await page
         .evaluate(() => ({
-          snapshot: globalThis.auroraInspect?.(),
-          yieldUpdate: globalThis.auroraYieldUpdate,
-          returnUpdate: globalThis.auroraYieldReturned,
-          frame: globalThis.auroraFrameUpdate,
+          snapshot: globalThis.fluiduiInspect?.(),
+          yieldUpdate: globalThis.fluiduiYieldUpdate,
+          returnUpdate: globalThis.fluiduiYieldReturned,
+          frame: globalThis.fluiduiFrameUpdate,
         }))
         .catch((e) => ({ error: String(e) }));
     } finally {

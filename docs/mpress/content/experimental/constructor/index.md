@@ -5,16 +5,16 @@ slug: "experimental/constructor"
 sourcePath: "experimental/constructor/index.md"
 ---
 
-@note{type="caution" title="Private preview"}
-Constructor is an early preview, not part of a Wails release, and the file formats may
-change. Please do not share it yet.
+@note{type="caution" title="Experimental"}
+Constructor is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) first,
+and expect the file formats to change between releases.
 
 @end
 
 Constructor is the visual editor for views: screens described in plain JSON files, made of
 the same widgets as [FluidUI](/experimental/fluidui/) applications written in Go.
 
-Before you start, follow [Install](/experimental/fluidui/#install) on the FluidUI page.
+Before you start, follow [Turn it on](/experimental/fluidui/#turn-it-on) on the FluidUI page.
 This page assumes the `hello` project from
 [Create an application](/experimental/fluidui/#create-an-application) is beside you, and
 the [commands](/experimental/constructor/commands/) and
@@ -148,8 +148,8 @@ lists what changed. It shows once for each set of notes. To read it again, choos
 
 ## Tell us what you find
 
-This is a private preview, so please report what you find on the
-[wails-gpu repository](https://github.com/wailsapp/wails-gpu/issues), not in the public
-Wails Discussions. Say what you tried, what happened and your platform. Screenshots help.
+Constructor is an experiment, so we want to hear how it goes. Post in the
+[Experiments category on GitHub Discussions](https://github.com/wailsapp/wails/discussions/categories/experiments).
+Say what you tried, what happened and your platform. Screenshots help.
 We especially want to hear where this guide stopped working, and what you tried to build
 that you could not.

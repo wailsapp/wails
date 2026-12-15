@@ -9,7 +9,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/borealis"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpudraw"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -121,7 +121,7 @@ func TestStudioNativeDropdownClicks(t *testing.T) {
 	if os.Getenv("FLUIDUI_NATIVE_TESTS") != "1" {
 		t.Skip("set FLUIDUI_NATIVE_TESTS=1 to run inside the graphics test loop")
 	}
-	d, err := aurorademo.NewTransitions(true)
+	d, err := fluiduidemo.NewTransitions(true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -130,7 +130,7 @@ func TestStudioNativeDropdownClicks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	r, err := fluidui.NewGPURenderer(uihost.Key{}, 1440, 1000, 1, aurorademo.ApplicationTheme(true), backend)
+	r, err := fluidui.NewGPURenderer(uihost.Key{}, 1440, 1000, 1, fluiduidemo.ApplicationTheme(true), backend)
 	if err != nil {
 		backend.Close()
 		t.Fatal(err)

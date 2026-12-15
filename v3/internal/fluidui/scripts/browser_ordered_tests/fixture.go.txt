@@ -6,12 +6,12 @@ package main
 import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"github.com/wailsapp/wails/v3/internal/fluidui/stage"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"syscall/js"
 )
 
-func orderedFields(dark bool) (*aurorademo.Demo, error) {
-	app := &aurorademo.Demo{UI: fluidui.NewUI(), Dark: dark}
+func orderedFields(dark bool) (*fluiduidemo.Demo, error) {
+	app := &fluiduidemo.Demo{UI: fluidui.NewUI(), Dark: dark}
 	for i, id := range []string{"shared-name", "next-name", "third-name"} {
 		if err := app.UI.Add(&fluidui.Widget{ID: id, Kind: fluidui.InputKind, Bounds: fluidui.Rect{X: 40, Y: 40 + float64(i)*60, W: 400, H: 32}}); err != nil {
 			return nil, err
@@ -20,7 +20,7 @@ func orderedFields(dark bool) (*aurorademo.Demo, error) {
 	return app, nil
 }
 
-func configureOrderedFixture(game *stage.Stage, app *aurorademo.Demo, value func(string) string) {
+func configureOrderedFixture(game *stage.Stage, app *fluiduidemo.Demo, value func(string) string) {
 	if value("test") != "1" {
 		return
 	}
@@ -32,7 +32,7 @@ func configureOrderedFixture(game *stage.Stage, app *aurorademo.Demo, value func
 		if mutation := value("mutation"); mutation != "" {
 			next.OnKey = func(k fluidui.Key, m fluidui.Modifiers) bool {
 				if k == fluidui.KeyN {
-					js.Global().Set("auroraMutationCount", 1)
+					js.Global().Set("fluiduiMutationCount", 1)
 					switch mutation {
 					case "value":
 						next.Text = "External"
@@ -63,10 +63,10 @@ func configureOrderedFixture(game *stage.Stage, app *aurorademo.Demo, value func
 			}
 			return nil
 		})
-		js.Global().Set("auroraResume", callback)
-		js.Global().Set("auroraYieldUpdate", update)
+		js.Global().Set("fluiduiResume", callback)
+		js.Global().Set("fluiduiYieldUpdate", update)
 		<-resume
-		js.Global().Set("auroraYieldReturned", update)
+		js.Global().Set("fluiduiYieldReturned", update)
 		callback.Release()
 	}
 	if w, ok := app.UI.Lookup("shared-name"); ok {
@@ -87,8 +87,8 @@ func configureOrderedFixture(game *stage.Stage, app *aurorademo.Demo, value func
 					event(e)
 				}
 				if e.Type == fluidui.Change {
-					js.Global().Set("auroraChangeUpdate", update)
-					js.Global().Set("auroraChangedValue", w.Text)
+					js.Global().Set("fluiduiChangeUpdate", update)
+					js.Global().Set("fluiduiChangedValue", w.Text)
 					if yield == "commit" && !paused {
 						paused = true
 						pause()
@@ -99,7 +99,7 @@ func configureOrderedFixture(game *stage.Stage, app *aurorademo.Demo, value func
 		if value("keycontract") == "1" {
 			down, up := w.OnKey, w.OnKeyUp
 			record := func(phase string, k fluidui.Key, m fluidui.Modifiers) {
-				if f := js.Global().Get("auroraKeyContract"); f.Type() == js.TypeFunction {
+				if f := js.Global().Get("fluiduiKeyContract"); f.Type() == js.TypeFunction {
 					f.Invoke(phase, string(k), m.Control, m.Shift, m.Alt, m.Meta)
 				}
 			}
@@ -125,15 +125,15 @@ func configureOrderedFixture(game *stage.Stage, app *aurorademo.Demo, value func
 			observer(e)
 		}
 		if e.Type == "key" {
-			if f := js.Global().Get("auroraOrderTrace"); f.Type() == js.TypeFunction {
+			if f := js.Global().Get("fluiduiOrderTrace"); f.Type() == js.TypeFunction {
 				f.Invoke("native", string(e.Key), update)
 			}
 		}
 	}
 	frame := game.FrameObserver
 	game.FrameObserver = func(metrics stage.FrameMetrics) {
-		js.Global().Set("auroraFrameUpdate", metrics.Update)
-		if f := js.Global().Get("auroraOrderTrace"); f.Type() == js.TypeFunction {
+		js.Global().Set("fluiduiFrameUpdate", metrics.Update)
+		if f := js.Global().Get("fluiduiOrderTrace"); f.Type() == js.TypeFunction {
 			if w, ok := app.UI.Lookup("gallery-section-picker"); ok {
 				f.Invoke("frame", w.Combobox.Selected, metrics.Update, w.Open)
 			}

@@ -18,10 +18,10 @@ try {
     await page.addInitScript(() => {
       globalThis.keyContract = [];
       globalThis.paint = 0;
-      globalThis.auroraOrderTrace = (phase) => {
+      globalThis.fluiduiOrderTrace = (phase) => {
         if (phase === "frame") paint++;
       };
-      globalThis.auroraKeyContract = (phase, key) =>
+      globalThis.fluiduiKeyContract = (phase, key) =>
         keyContract.push({ phase, key, paint });
     });
     try {
@@ -29,13 +29,13 @@ try {
         `${process.env.FLUIDUI_WEB_URL}?section=shared-controls&test=1&keycontract=1`,
       );
       await page.waitForFunction(
-        () => document.documentElement.dataset.auroraReady === "true",
+        () => document.documentElement.dataset.fluiduiReady === "true",
         null,
         { timeout: 90000 },
       );
       const b = await page.evaluate(
         () =>
-          JSON.parse(auroraInspect()).widgets.find(
+          JSON.parse(fluiduiInspect()).widgets.find(
             (w) => w.id === "shared-name",
           ).bounds,
       );
@@ -52,7 +52,7 @@ try {
         await page.waitForFunction(() =>
           keyContract.some((e) => e.phase === "up" && e.key === "left"),
         );
-        expected = { text: "Aurora workspace", selection: [14, 14] };
+        expected = { text: "FluidUI workspace", selection: [14, 14] };
       } else {
         await page.evaluate(() => navigator.clipboard.writeText("Paste"));
         await page.keyboard.press("Control+a");
@@ -79,7 +79,7 @@ try {
       );
       const state = await page.evaluate(() => ({
         events: keyContract,
-        snapshot: JSON.parse(auroraInspect()),
+        snapshot: JSON.parse(fluiduiInspect()),
       }));
       const text = state.snapshot.widgets.find(
         (w) => w.id === "shared-name",

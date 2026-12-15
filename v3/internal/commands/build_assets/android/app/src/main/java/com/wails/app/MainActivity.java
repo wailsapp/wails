@@ -64,7 +64,7 @@ public class MainActivity extends AppCompatActivity {
     private WebView webView;
     // gpuView replaces the WebView for an application whose window is drawn by a
     // GPU toolkit (see showNativeContent).
-    private WailsGPUView gpuView;
+    private FluidUIView gpuView;
     private Uri devServer;
     private WailsBridge bridge;
     // Battery: system-event receivers are registered only while the activity is
@@ -287,7 +287,7 @@ public class MainActivity extends AppCompatActivity {
         }
         webView.stopLoading();
         webView.setVisibility(View.GONE);
-        gpuView = new WailsGPUView(this);
+        gpuView = new FluidUIView(this);
         ViewGroup container = findViewById(R.id.main_container);
         container.addView(gpuView, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         gpuView.requestApplyInsets();

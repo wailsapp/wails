@@ -1,6 +1,6 @@
 # FluidUI
 
-[Start here](docs/start-here.md): one Wails application template, a searchable two-family catalogue and the integrated live inspector. Run `CGO_ENABLED=0 go run ./cmd/aurora --component rich-text --inspect` to try it.
+[Start here](docs/start-here.md): one Wails application template, a searchable two-family catalogue and the integrated live inspector. Run `CGO_ENABLED=0 go run ./cmd/fluidui-demo --component rich-text --inspect` to try it.
 
 [Native grid layout](docs/grid-layout.md) provides shared tracks, spanning cells,
 responsive forms and first-text-baseline alignment alongside the flex engine.
@@ -11,21 +11,21 @@ with explicit state transfer and saved A/B endpoints in the same inspector.
 
 Native GPU-rendered Go widgets and the Forma motion playground. The project was extracted from the Wails rendering experiment; it runs independently of the Wails checkout.
 
-New widget work focuses on two existing visual families: **Australis**, preserving the familiar Australis appearance, and **Borealis** (package `aurora`), an original professional desktop visual system used by the Wails workbench. Both share the native interaction and rendering engine. See [Widget quality](docs/widget-quality.md) for ownership, design conventions and verification; older widget packages remain available to their existing consumers.
+New widget work focuses on two existing visual families: **Australis**, preserving the familiar Australis appearance, and **Borealis** (package `fluidui`), an original professional desktop visual system used by the Wails workbench. Both share the native interaction and rendering engine. See [Widget quality](docs/widget-quality.md) for ownership, design conventions and verification; older widget packages remain available to their existing consumers.
 
 All applications, scene previews and PNG/animation exports use `gpudraw` through Ebitengine. Windows requires DirectX (Direct3D 11 by default), macOS requires Metal, and Linux requires OpenGL. Startup verifies the device actually initialized by the graphics driver and fails on an unknown device, conflicting backend request, or implicit software fallback. There is no Skia/Cairo selection or CPU raster fallback in the application commands.
 
 Layout, input and particle simulation run in Go. GPU shaders draw geometry, particles, clipping, shadows and transparency into GPU targets. Text uses Go shaping and cached glyph textures; initial glyph rasterization occurs on the CPU, followed by GPU composition. Normal window presentation has no full-window CPU bitmap, pixel upload or framebuffer readback. Explicit PNG exports read the completed GPU target once per requested frame.
 
-**[Borealis](docs/aurora.md)** is the original native component library for professional desktop tools, with graphite and porcelain surfaces, a restrained iris accent and compact controls. Run `CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora` for the application demo: a searchable project list, persistent inspector, tasks, files and settings with session-local state. It uses Inter and the shared Borealis light theme; add `--dark` for dark mode. Use `--study=morphs` to combine selected layer editors into a shared control and split them back, `--study=transitions` for coordinated layout, appearance effects, component morphs and a reusable GPU transition editor, `--study=controls` for the matched widget comparison, `--study=workspace` for the stock workspace, `--gallery` for the full interactive component gallery or `--workspace` for the dockable workspace. All command modes use Inter. For a desktop application, use the [supported Wails starter](docs/start-here.md). [Build a FluidUI app from scratch](docs/aurora-tutorial.md) and [`examples/aurora-starter`](examples/aurora-starter) teach the standalone renderer.
+**[Borealis](docs/fluidui.md)** is the original native component library for professional desktop tools, with graphite and porcelain surfaces, a restrained iris accent and compact controls. Run `CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo` for the application demo: a searchable project list, persistent inspector, tasks, files and settings with session-local state. It uses Inter and the shared Borealis light theme; add `--dark` for dark mode. Use `--study=morphs` to combine selected layer editors into a shared control and split them back, `--study=transitions` for coordinated layout, appearance effects, component morphs and a reusable GPU transition editor, `--study=controls` for the matched widget comparison, `--study=workspace` for the stock workspace, `--gallery` for the full interactive component gallery or `--workspace` for the dockable workspace. All command modes use Inter. For a desktop application, use the [supported Wails starter](docs/start-here.md). [Build a FluidUI app from scratch](docs/fluidui-tutorial.md) and [`examples/fluidui-starter`](examples/fluidui-starter) teach the standalone renderer.
 
-[Animations](docs/animations.md) ports the implementation ideas of the JavaScript and CSS motion libraries into the shared renderer: CSS cubic-bezier/steps easing, spring physics, keyframes, timelines, observable motion values, variants and orchestration, drag and pointer gestures, scroll/in-view, layout FLIP, per-glyph text fly-in, animated foreground colors, compositor filters, screen wipes and AnimatePresence-style exits. Native FluidUI widgets and the optional ASMR HTML surface use the same composition and GPU text paths. The package also includes 97 named presets (ported from Animate.css 4.1.1) and a position-aware timeline builder; see the [animations guide](docs/animations.md). Run `CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-motion` for the kitchen-sink tour.
+[Animations](docs/animations.md) ports the implementation ideas of the JavaScript and CSS motion libraries into the shared renderer: CSS cubic-bezier/steps easing, spring physics, keyframes, timelines, observable motion values, variants and orchestration, drag and pointer gestures, scroll/in-view, layout FLIP, per-glyph text fly-in, animated foreground colors, compositor filters, screen wipes and AnimatePresence-style exits. Native FluidUI widgets and the optional ASMR HTML surface use the same composition and GPU text paths. The package also includes 97 named presets (ported from Animate.css 4.1.1) and a position-aware timeline builder; see the [animations guide](docs/animations.md). Run `CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-motion` for the kitchen-sink tour.
 
-[Spatial controls](docs/transforms.md) adds perspective, tilt, skew and backface handling to live widgets, with matching pointer, caret and accessibility geometry. Run `CGO_ENABLED=0 go run ./cmd/aurora --component projection` to try the panel.
+[Spatial controls](docs/transforms.md) adds perspective, tilt, skew and backface handling to live widgets, with matching pointer, caret and accessibility geometry. Run `CGO_ENABLED=0 go run ./cmd/fluidui-demo --component projection` to try the panel.
 
 **[Workflows](docs/flow.md)** ports React Flow's node/edge model and geometry to Go. `fluidui.NewFlow` renders an interactive workflow canvas (pan, zoom, node drag, marquee selection, handles, connections, minimap, controls, culling); `flow.HTML` serializes the same graph for the ASMR HTML renderer and `integrations/asmr/cmd/flow-html` writes a static PNG. Run `CGO_ENABLED=0 go run -buildvcs=false ./cmd/flow-studio` for a full demo with a palette, live inspector, theme switching and versioned JSON save/load.
 
-**[Maps](docs/maps.md)** adds OpenStreetMap-backed geospatial views. `shared/maps` owns Web Mercator projection, camera fitting and fly-to, slippy tiles and caching, Photon/local geocoding, a software renderer and a script-free HTML serializer. `fluidui.NewMap` draws the scene natively. Open it in the Borealis gallery with `--gallery --section=maps`; `examples/aurora-maps` is the larger city explorer with instant autocomplete and Enter-to-fly. `integrations/asmr/cmd/map-html` renders the same city through the HTML renderer.
+**[Maps](docs/maps.md)** adds OpenStreetMap-backed geospatial views. `shared/maps` owns Web Mercator projection, camera fitting and fly-to, slippy tiles and caching, Photon/local geocoding, a software renderer and a script-free HTML serializer. `fluidui.NewMap` draws the scene natively. Open it in the Borealis gallery with `--gallery --section=maps`; `examples/fluidui-maps` is the larger city explorer with instant autocomplete and Enter-to-fly. `integrations/asmr/cmd/map-html` renders the same city through the HTML renderer.
 
 **[Nova](docs/nova.md)** is a separate dark-mode component set extracted from a macOS-inspired widget mock. It provides a midnight-blue theme and native wrappers for the mock's buttons, fields, selection controls, menus, tabs, status, and card surfaces.
 
@@ -57,7 +57,7 @@ For the experimental WebAssembly host, run `python3 scripts/browser.py --serve`.
 See [browser development and verification](docs/browser.md) for supported entry points and remaining limitations.
 
 Install Go 1.26.5 or newer. On macOS or Linux, run in a logged-in desktop session, from
-`v3/internal/fluidui` in a wails-gpu checkout:
+`v3/internal/fluidui` in a Wails checkout:
 
 ```bash
 CGO_ENABLED=0 go run ./cmd/motion --shape wails
@@ -65,10 +65,10 @@ CGO_ENABLED=0 go run ./cmd/motion --shape wails
 CGO_ENABLED=0 go run -buildvcs=false ./cmd/catalog --dark
 ```
 
-To build a standalone FluidUI desktop app with no Wails, ASMR, HTML/CSS or browser, follow [Build a FluidUI app from scratch](docs/aurora-tutorial.md) or run the complete starter:
+To build a standalone FluidUI desktop app with no Wails, ASMR, HTML/CSS or browser, follow [Build a FluidUI app from scratch](docs/fluidui-tutorial.md) or run the complete starter:
 
 ```bash
-CGO_ENABLED=0 go run -buildvcs=false ./examples/aurora-starter
+CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-starter
 ```
 
 `gpu` is the graphics engine, a derivative of Ebitengine kept in the v3 module and edited directly (see `gpu/README.md`). `typesetting` is the text shaper, a derivative of go-text kept the same way (see `typesetting/README.md`), so a checkout builds with Go alone. macOS uses Metal, Windows uses DirectX, and Linux uses OpenGL. All project source, tests, shader code, assets, dependency lockfiles, CPU reference backends and build scripts are included. Generated binaries, downloaded native dependencies, node_modules and local diagnostic artifacts are excluded from Git. GPU builds require no Skia or Rust toolchain.
@@ -102,7 +102,7 @@ The Windows gate separates unit checks from actual rendering. Hardware cases req
 .\artifacts\render.exe --software -dark -png artifacts/gallery-gpu.png -diagnostics artifacts/gallery-gpu.json
 .\artifacts\gallery.exe --software -dark -png artifacts/gallery-preview.png
 .\artifacts\motion-render.exe --software --shape wails --png artifacts/motion-gpu.png
-.\artifacts\motion.exe --software --shape wails --frames 30 --capture artifacts/wails-gpu.png
+.\artifacts\motion.exe --software --shape wails --frames 30 --capture artifacts/fluidui.png
 # Optional separate software shader test; excluded from hardware case totals:
 .\scripts\test-windows.ps1 -TestOnlySoftware
 ```

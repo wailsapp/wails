@@ -54,7 +54,7 @@ func checkNativeCapabilityChanges(t *testing.T, ctx context.Context, adapter *Ad
 		if !reflect.DeepEqual(names, want) {
 			t.Fatalf("step%d interfaces=%v want=%v", index, names, want)
 		}
-		const barrier = "org.aurora.Test.CapabilityPublication"
+		const barrier = "org.fluidui.Test.CapabilityPublication"
 		if err := adapter.conn.Emit(rootPath, barrier); err != nil {
 			t.Fatal(err)
 		}

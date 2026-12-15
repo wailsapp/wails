@@ -23,8 +23,8 @@ try {
         const input = await context.newCDPSession(page);
         await input.send('Emulation.setCPUThrottlingRate', { rate });
         await page.goto(`${process.env.FLUIDUI_WEB_URL || 'http://127.0.0.1:8840/'}?section=shared-controls&test=1`);
-        await page.waitForFunction(() => document.documentElement.dataset.auroraReady === 'true', null, { timeout: 90000 });
-        const bounds = await page.evaluate(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').bounds);
+        await page.waitForFunction(() => document.documentElement.dataset.fluiduiReady === 'true', null, { timeout: 90000 });
+        const bounds = await page.evaluate(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').bounds);
         // Do not wait for a focused-widget snapshot, hidden textarea activation,
         // select-all acknowledgement, or a settling timer between these events.
         await page.mouse.click(bounds.X + bounds.W / 2, bounds.Y + bounds.H / 2);
@@ -32,7 +32,7 @@ try {
         const text = 'Burst0123456789';
         await page.keyboard.type(text);
         await page.waitForFunction(text => {
-          const state = JSON.parse(auroraInspect());
+          const state = JSON.parse(fluiduiInspect());
           return state.widgets.find(w => w.id === 'shared-name').text === text && state.selection.every(n => n === text.length);
         }, text, { timeout: 15000 });
         assert.deepEqual(errors, []);

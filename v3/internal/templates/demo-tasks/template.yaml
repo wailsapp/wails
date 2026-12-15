@@ -3,7 +3,7 @@ shortname: demo-tasks
 title: Task board
 author: Wails
 description: A three-column board where cards drag between columns and reorder, by mouse or keyboard. Comes with sample tasks, and shows drag and drop, a dialog with a form, and a view and Go working side by side.
-helpurl: https://github.com/wailsapp/wails-gpu
+helpurl: https://v3.wails.io/experimental/fluidui/
 version: v0.0.1
 wailsVersion: 3
 native: true

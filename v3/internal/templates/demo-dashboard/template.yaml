@@ -3,7 +3,7 @@ shortname: demo-dashboard
 title: Dashboard
 author: Wails
 description: A sales dashboard with figures, charts and recent orders that update live from bundled data. Shows charts bound to Go, a custom component with no compile, and a custom element that paints itself.
-helpurl: https://github.com/wailsapp/wails-gpu
+helpurl: https://v3.wails.io/experimental/fluidui/
 version: v0.0.1
 wailsVersion: 3
 native: true

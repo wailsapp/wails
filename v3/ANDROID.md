@@ -33,7 +33,7 @@ toolchain) and loaded by a small Java host (`MainActivity` + `WailsBridge`).
 | Window geometry (SetSize/SetPosition/Minimize/...) | Intentional no-ops (apps are fullscreen) |
 | Menus, system tray | Intentional no-ops |
 | Multiple windows | ⚠️ Only the first window is displayed |
-| GPU windows (`NewFluidWindow`, native toolkit projects) | ✅ OpenGL ES, touch and the input method — see [GPU windows](#gpu-windows) |
+| FluidUI windows (`NewFluidWindow`, FluidUI projects) | ✅ OpenGL ES, touch and the input method — see [FluidUI windows](#fluidui-windows) |
 | Emulator + device builds | ✅ emulator: `wails3 task android:run` / `android:deploy-emulator`; physical device: `android:run:device` / `android:deploy-device` |
 | Release signing | ✅ Debug keystore by default; real keystore via env vars |
 | Play Store submission pipeline | ⚠️ Sign a release APK/AAB with your own keystore (see below) |
@@ -202,7 +202,7 @@ OS signals surface as typed application events: `events.Android.BatteryChanged`,
 payload (battery level, network type, dark-mode flag, …) from the event
 context. The `mobile` example forwards these to its frontend as `sys:*` events.
 
-## GPU windows
+## FluidUI windows
 
 A native toolkit project (`wails3 init -t fluid-starter`, or any app built on
 `pkg/fluidui/window`) runs on Android from the same `main.go`. Build and run it with
@@ -213,7 +213,7 @@ wails3 build --targets android/arm64      # APK/AAB in bin/
 wails3 run --target android/arm64         # build, install on the emulator or device, launch, stream logcat
 ```
 
-- The first GPU window replaces the WebView with `WailsGPUView`, a
+- The first FluidUI window replaces the WebView with `FluidUIView`, a
   `GLSurfaceView` the Go side draws in with OpenGL ES 3, on its rendering
   thread. A frame is drawn when something changes or animates, paced by the
   display; an idle window draws nothing.
@@ -233,13 +233,13 @@ wails3 run --target android/arm64         # build, install on the emulator or de
 - The content follows dark mode, the contrast setting (Android 14+), removed
   animations, the font size, the language and region, the 24-hour clock and the
   system accent colour (Android 12+), as they change.
-- Back with a GPU window moves the app to the background, as Home does. The
+- Back with a FluidUI window moves the app to the background, as Home does. The
   activity is not restarted for configuration changes (rotation, dark mode,
   font size, locale, keyboard, density); the window adapts. When Android does
   end the activity and later makes a new one in the same process (for example
   with "Don't keep activities", or a change not listed), the new activity
   joins the running application, which starts once per process, and shows its
-  GPU window again. Web applications join the running application the same way.
+  FluidUI window again. Web applications join the running application the same way.
 - TalkBack reads the content: its text, fields, buttons, checkboxes, sliders
   and scroll areas, with their states, in reading order. Exploring by touch,
   moving between items, double-tapping to activate, editing text, adjusting

@@ -27,7 +27,7 @@ func TestInspectorNativeViewsAndRetainedFrames(t *testing.T) {
 					theme = borealis.Dark()
 				}
 				calls := 0
-				input := fluidui.NewInput("project-name", fluidui.InputProps{Value: "Aurora"})
+				input := fluidui.NewInput("project-name", fluidui.InputProps{Value: "FluidUI"})
 				panel := fluidui.NewCard("project", fluidui.CardProps{Title: "Project settings", Description: "Live controls · shared native engine"}, input, fluidui.NewButton("save", "Save project", fluidui.ButtonProps{OnClick: func() { calls++ }})).WithFlex(fluidui.FlexStyle{Grow: 1, Padding: fluidui.AllEdges(24), Gap: 12, Direction: fluidui.Column}).WithSource(fluidui.SourceLocation{File: "app/project.go", Line: 42})
 				editor := transitioneditor.New("inspector", transitioneditor.Options{Animations: true, Theme: func() fluidui.Theme { return theme }, Performance: func() transitioneditor.PerformanceSnapshot {
 					return transitioneditor.PerformanceSnapshot{Device: "Native renderer test", Draws: 42, Full: 4, Partial: 16, Retained: 22, DrawP50: 100 * time.Microsecond}

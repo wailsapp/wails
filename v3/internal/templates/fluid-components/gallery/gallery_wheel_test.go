@@ -96,7 +96,7 @@ func TestGalleryNestedScrollActivationAndBoundaryHandoff(t *testing.T) {
 	for _, tc := range []struct{ section, widget string }{
 		{"virtual-grid", "asset-grid"},
 		{"markdown", "markdown-viewer"},
-		{"terminal", "aurora-terminal"},
+		{"terminal", "fluidui-terminal"},
 	} {
 		t.Run(tc.section, func(t *testing.T) {
 			d := wheelGallery(t)

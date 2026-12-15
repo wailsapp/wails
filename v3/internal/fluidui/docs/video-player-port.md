@@ -1,6 +1,6 @@
 # Native player port: Video.js 10
 
-Tracked in [FluidUI #41](https://github.com/leaanthony/aurora/issues/41).
+Tracked in [FluidUI #41](https://github.com/wailsapp/wails/issues/41).
 
 ## Choice
 

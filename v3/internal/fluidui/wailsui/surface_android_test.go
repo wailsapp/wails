@@ -16,7 +16,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// fakeAndroid replaces WailsGPUView for a test, and records what the host asked
+// fakeAndroid replaces FluidUIView for a test, and records what the host asked
 // of it.
 type fakeAndroid struct {
 	requests  atomic.Int32
@@ -87,22 +87,22 @@ func TestAndroidSurfaceFrames(t *testing.T) {
 	}
 
 	// No frame before the surface has a size.
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if s.renderer != nil {
 		t.Fatal("a session started without a size")
 	}
 
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 1080, 2400, 2.625)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 1080, 2400, 2.625)
 	if m := s.metrics(); m.Width != 411 || m.Height != 914 || m.PixelWidth != 1080 || m.Scale != 2.625 {
 		t.Fatalf("metrics=%+v", m)
 	}
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 1080, 2400, 0) // a density of nothing keeps the last
-	Java_com_wails_app_WailsGPUView_nativeDensity(nil, 0, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 1080, 2400, 0) // a density of nothing keeps the last
+	Java_com_wails_app_FluidUIView_nativeDensity(nil, 0, 0)
 	if s.metrics().Scale != 2.625 {
 		t.Fatal("a zero density was taken")
 	}
 
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if s.renderer == nil || f.renderer.frames != 1 {
 		t.Fatalf("first frame: renderer=%v frames=%d", s.renderer, f.renderer.frames)
 	}
@@ -123,24 +123,24 @@ func TestAndroidSurfaceFrames(t *testing.T) {
 		t.Fatalf("state=%+v pages=%v", state, f.pages)
 	}
 
-	Java_com_wails_app_WailsGPUView_nativeDensity(nil, 0, 3)
+	Java_com_wails_app_FluidUIView_nativeDensity(nil, 0, 3)
 	if s.metrics().Scale != 3 {
 		t.Fatal("the density change was lost")
 	}
-	Java_com_wails_app_WailsGPUView_nativeVisible(nil, 0, 0, 0)
+	Java_com_wails_app_FluidUIView_nativeVisible(nil, 0, 0, 0)
 	if state := s.NextFrame(); state.Visible || state.Focused {
 		t.Fatalf("hidden: %+v", state)
 	}
 
 	// Frames go on until a failure ends the window.
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	failure := errors.New("draw failed")
 	f.renderer.frameErr = failure
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if !errors.Is(s.result.Err(), failure) || f.renderer.closes != 1 {
 		t.Fatalf("err=%v closes=%d", s.result.Err(), f.renderer.closes)
 	}
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0) // a closed window draws nothing
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0) // a closed window draws nothing
 	if f.renderer.frames != 3 {
 		t.Fatalf("frames=%d", f.renderer.frames)
 	}
@@ -150,8 +150,8 @@ func TestAndroidSurfaceStartFailures(t *testing.T) {
 	f := useFakeAndroid(t)
 	f.rendErr = errors.New("no context")
 	s := newAndroidSurface(t, Options{})
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if !errors.Is(s.result.Err(), f.rendErr) {
 		t.Fatalf("err=%v", s.result.Err())
 	}
@@ -161,8 +161,8 @@ func TestAndroidSurfaceFrameLimitAndDevice(t *testing.T) {
 	f := useFakeAndroid(t)
 	f.verifyErr = errors.New("software renderer")
 	s := newAndroidSurface(t, Options{})
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if !errors.Is(s.result.Err(), f.verifyErr) {
 		t.Fatalf("err=%v", s.result.Err())
 	}
@@ -170,8 +170,8 @@ func TestAndroidSurfaceFrameLimitAndDevice(t *testing.T) {
 	androidHost.Store(nil)
 	f = useFakeAndroid(t)
 	s = newAndroidSurface(t, Options{FrameLimit: 1})
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	select {
 	case <-s.result.Done():
 	default:
@@ -186,9 +186,9 @@ func TestAndroidSurfaceContextLost(t *testing.T) {
 	f := useFakeAndroid(t)
 	s := newAndroidSurface(t, Options{})
 	surfaceCreated()
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
-	Java_com_wails_app_WailsGPUView_nativeSurfaceCreated(nil, 0) // a second context
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceCreated(nil, 0) // a second context
 	if err := s.result.Err(); err == nil || !strings.Contains(err.Error(), "context was lost") || f.renderer.closes != 1 {
 		t.Fatalf("err=%v closes=%d", err, f.renderer.closes)
 	}
@@ -198,8 +198,8 @@ func TestAndroidSurfaceStop(t *testing.T) {
 	f := useFakeAndroid(t)
 	s := newAndroidSurface(t, Options{})
 	surfaceCreated()
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 
 	// From another thread, the next frame releases the window.
 	f.thread = 2
@@ -208,7 +208,7 @@ func TestAndroidSurfaceStop(t *testing.T) {
 		t.Fatalf("err=%v closes=%d", err, f.renderer.closes)
 	}
 	f.thread = 1
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if f.renderer.closes != 1 {
 		t.Fatal("the frame after closing did not release the renderer")
 	}
@@ -223,8 +223,8 @@ func TestAndroidSurfaceStop(t *testing.T) {
 	f = useFakeAndroid(t)
 	s = newAndroidSurface(t, Options{})
 	surfaceCreated()
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if err := s.stop(); err != nil || f.renderer.closes != 1 {
 		t.Fatalf("err=%v closes=%d", err, f.renderer.closes)
 	}
@@ -233,14 +233,14 @@ func TestAndroidSurfaceStop(t *testing.T) {
 func TestAndroidSurfaceInput(t *testing.T) {
 	f := useFakeAndroid(t)
 	s := newAndroidSurface(t, Options{})
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 200, 100, 2)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 200, 100, 2)
 
-	Java_com_wails_app_WailsGPUView_nativeTouch(nil, 0, 0, touchDown, 20, 40)
-	Java_com_wails_app_WailsGPUView_nativePointer(nil, 0, 10, 10)
-	Java_com_wails_app_WailsGPUView_nativeButton(nil, 0, 1, 1)
-	Java_com_wails_app_WailsGPUView_nativeScroll(nil, 0, 0, -1)
-	Java_com_wails_app_WailsGPUView_nativeKey(nil, 0, 29, 1)  // A
-	Java_com_wails_app_WailsGPUView_nativeKey(nil, 0, 999, 1) // not a key the game reads
+	Java_com_wails_app_FluidUIView_nativeTouch(nil, 0, 0, touchDown, 20, 40)
+	Java_com_wails_app_FluidUIView_nativePointer(nil, 0, 10, 10)
+	Java_com_wails_app_FluidUIView_nativeButton(nil, 0, 1, 1)
+	Java_com_wails_app_FluidUIView_nativeScroll(nil, 0, 0, -1)
+	Java_com_wails_app_FluidUIView_nativeKey(nil, 0, 29, 1)  // A
+	Java_com_wails_app_FluidUIView_nativeKey(nil, 0, 999, 1) // not a key the game reads
 	want := []gpu.HostInput{
 		{Kind: "touch", Key: 1, Down: true, X: 10, Y: 20},
 		{Kind: "pointer", X: 5, Y: 5},
@@ -266,9 +266,9 @@ func TestAndroidSurfaceInput(t *testing.T) {
 	if len(f.started) != 1 || f.started[0] != "hello" || f.dismissed != 1 || f.moves != 1 {
 		t.Fatalf("started=%v dismissed=%d", f.started, f.dismissed)
 	}
-	Java_com_wails_app_WailsGPUView_nativeTextInputState(nil, 0, 0, 0, 0, -1, -1, 0, 3)
-	Java_com_wails_app_WailsGPUView_nativeTextInputEnded(nil, 0)
-	Java_com_wails_app_WailsGPUView_nativeVirtualKeyboard(nil, 0, 1, 0, 0, 200, 50)
+	Java_com_wails_app_FluidUIView_nativeTextInputState(nil, 0, 0, 0, 0, -1, -1, 0, 3)
+	Java_com_wails_app_FluidUIView_nativeTextInputEnded(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeVirtualKeyboard(nil, 0, 1, 0, 0, 200, 50)
 
 	if s.NativeWindow() != 0 {
 		t.Fatal("an Android surface has a native window")
@@ -282,19 +282,19 @@ func TestAndroidNativesWithoutWindow(t *testing.T) {
 	useFakeAndroid(t)
 	androidHost.Store(nil)
 	surfaceCreated()
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 1, 1, 1)
-	Java_com_wails_app_WailsGPUView_nativeDensity(nil, 0, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
-	Java_com_wails_app_WailsGPUView_nativeVisible(nil, 0, 1, 1)
-	Java_com_wails_app_WailsGPUView_nativeTouch(nil, 0, 0, 0, 0, 0)
-	Java_com_wails_app_WailsGPUView_nativePointer(nil, 0, 0, 0)
-	Java_com_wails_app_WailsGPUView_nativeButton(nil, 0, 0, 1)
-	Java_com_wails_app_WailsGPUView_nativeScroll(nil, 0, 0, 1)
-	Java_com_wails_app_WailsGPUView_nativeKey(nil, 0, 29, 1)
-	Java_com_wails_app_WailsGPUView_nativeTextInputState(nil, 0, 0, 0, 0, -1, -1, 0, 0)
-	Java_com_wails_app_WailsGPUView_nativeTextInputEnded(nil, 0)
-	Java_com_wails_app_WailsGPUView_nativeVirtualKeyboard(nil, 0, 0, 0, 0, 0, 0)
-	Java_com_wails_app_WailsGPUView_nativePreferences(nil, 0, 0, -1, 0, 1, 0, 0, 0, 0, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 1, 1, 1)
+	Java_com_wails_app_FluidUIView_nativeDensity(nil, 0, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeVisible(nil, 0, 1, 1)
+	Java_com_wails_app_FluidUIView_nativeTouch(nil, 0, 0, 0, 0, 0)
+	Java_com_wails_app_FluidUIView_nativePointer(nil, 0, 0, 0)
+	Java_com_wails_app_FluidUIView_nativeButton(nil, 0, 0, 1)
+	Java_com_wails_app_FluidUIView_nativeScroll(nil, 0, 0, 1)
+	Java_com_wails_app_FluidUIView_nativeKey(nil, 0, 29, 1)
+	Java_com_wails_app_FluidUIView_nativeTextInputState(nil, 0, 0, 0, 0, -1, -1, 0, 0)
+	Java_com_wails_app_FluidUIView_nativeTextInputEnded(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeVirtualKeyboard(nil, 0, 0, 0, 0, 0, 0)
+	Java_com_wails_app_FluidUIView_nativePreferences(nil, 0, 0, -1, 0, 1, 0, 0, 0, 0, 0)
 }
 
 func TestAndroidPreferencesReported(t *testing.T) {
@@ -303,7 +303,7 @@ func TestAndroidPreferencesReported(t *testing.T) {
 	before := s.schedule.request
 	woken := false
 	s.schedule.request = func() { woken = true; before() }
-	Java_com_wails_app_WailsGPUView_nativePreferences(nil, 0, 1, 1, 1, 1.5, 0, 1, 1, 1, -16777216|0x336699)
+	Java_com_wails_app_FluidUIView_nativePreferences(nil, 0, 1, 1, 1, 1.5, 0, 1, 1, 1, -16777216|0x336699)
 	p, err := systemprefs.Read()
 	if err != nil {
 		t.Fatal(err)
@@ -322,7 +322,7 @@ func TestAndroidJavaStringOfNothing(t *testing.T) {
 	}
 }
 
-// The calls into WailsGPUView do nothing before an activity attaches one, and
+// The calls into FluidUIView do nothing before an activity attaches one, and
 // without a current context the renderer refuses to start.
 func TestAndroidCallsWithoutActivity(t *testing.T) {
 	calls := androidCalls
@@ -376,8 +376,8 @@ func TestAndroidSurfaceAccessibility(t *testing.T) {
 	s := newAndroidSurface(t, Options{NewSession: func(Metrics) (Session, error) {
 		return Session{Game: &pageGame{}, Accessibility: semantics}, nil
 	}})
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 400, 400, 2)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 400, 400, 2)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if _, ok := game.(*accessibleGame); !ok {
 		t.Fatalf("the renderer was given %T", game)
 	}
@@ -388,11 +388,11 @@ func TestAndroidSurfaceAccessibility(t *testing.T) {
 	if f.changes == 0 || len(s.semantics.Readable()) != 1 {
 		t.Fatalf("changes=%d readable=%v", f.changes, s.semantics.Readable())
 	}
-	id := Java_com_wails_app_WailsGPUView_nativeAccessibilityAt(nil, 0, 40, 40) // pixels, at density 2
+	id := Java_com_wails_app_FluidUIView_nativeAccessibilityAt(nil, 0, 40, 40) // pixels, at density 2
 	if int32(id) != s.semantics.Readable()[0] {
 		t.Fatalf("At=%d", id)
 	}
-	if Java_com_wails_app_WailsGPUView_nativeAccessibilityAt(nil, 0, 700, 700) != 0 {
+	if Java_com_wails_app_FluidUIView_nativeAccessibilityAt(nil, 0, 700, 700) != 0 {
 		t.Fatal("a node where there is none")
 	}
 	before := f.requests.Load()
@@ -410,7 +410,7 @@ func TestAndroidSurfaceAccessibility(t *testing.T) {
 		t.Fatalf("spoken=%v", f.spoken)
 	}
 	androidHost.Store(nil)
-	if Java_com_wails_app_WailsGPUView_nativeAccessibilityAt(nil, 0, 40, 40) != 0 {
+	if Java_com_wails_app_FluidUIView_nativeAccessibilityAt(nil, 0, 40, 40) != 0 {
 		t.Fatal("a node without a window")
 	}
 }
@@ -435,27 +435,27 @@ func TestAndroidSurfaceSavesGPUResources(t *testing.T) {
 	r := &savingRenderer{restorable: true}
 	androidCalls.newRenderer = func(gpu.Game, gpu.Host) (mobileRenderer, error) { return r, nil }
 	s := newAndroidSurface(t, Options{})
-	Java_com_wails_app_WailsGPUView_nativeSaveGPUResources(nil, 0) // nothing to save before the first frame
+	Java_com_wails_app_FluidUIView_nativeSaveGPUResources(nil, 0) // nothing to save before the first frame
 	surfaceCreated()
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 
 	// Pausing draws the frame that saves, even though the activity is away.
-	Java_com_wails_app_WailsGPUView_nativeVisible(nil, 0, 0, 0)
+	Java_com_wails_app_FluidUIView_nativeVisible(nil, 0, 0, 0)
 	frames := r.frames
-	Java_com_wails_app_WailsGPUView_nativeSaveGPUResources(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSaveGPUResources(nil, 0)
 	if r.saves != 1 || r.frames != frames+1 || !s.saved {
 		t.Fatalf("saves=%d frames=%d saved=%v", r.saves, r.frames-frames, s.saved)
 	}
 	// Resuming in the same context goes on from where it was.
-	Java_com_wails_app_WailsGPUView_nativeVisible(nil, 0, 1, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeVisible(nil, 0, 1, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
 	if r.resumes != 1 || s.saved {
 		t.Fatalf("resumes=%d saved=%v", r.resumes, s.saved)
 	}
 
 	// A new context is given what was saved.
-	Java_com_wails_app_WailsGPUView_nativeSaveGPUResources(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSaveGPUResources(nil, 0)
 	f.pages = nil
 	surfaceCreated()
 	if r.restores != 1 || s.saved || s.result.Err() != nil {
@@ -471,7 +471,7 @@ func TestAndroidSurfaceSavesGPUResources(t *testing.T) {
 	if err := s.result.Err(); err == nil || !strings.Contains(err.Error(), "context was lost") {
 		t.Fatalf("err=%v", err)
 	}
-	Java_com_wails_app_WailsGPUView_nativeSaveGPUResources(nil, 0) // a closed window saves nothing
+	Java_com_wails_app_FluidUIView_nativeSaveGPUResources(nil, 0) // a closed window saves nothing
 	if r.saves != 2 {
 		t.Fatalf("saves=%d", r.saves)
 	}
@@ -482,9 +482,9 @@ func TestAndroidSurfaceRestoreRefused(t *testing.T) {
 	r := &savingRenderer{}
 	androidCalls.newRenderer = func(gpu.Game, gpu.Host) (mobileRenderer, error) { return r, nil }
 	s := newAndroidSurface(t, Options{})
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
-	Java_com_wails_app_WailsGPUView_nativeSaveGPUResources(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 10, 10, 1)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
+	Java_com_wails_app_FluidUIView_nativeSaveGPUResources(nil, 0)
 	surfaceCreated()
 	if r.restores != 1 || s.result.Err() == nil {
 		t.Fatalf("restores=%d err=%v", r.restores, s.result.Err())
@@ -498,26 +498,26 @@ func TestAndroidDropFiles(t *testing.T) {
 	s := newAndroidSurface(t, Options{NewSession: func(Metrics) (Session, error) {
 		return Session{Game: &pageGame{}, DropFiles: func(paths []string, x, y float64) { got, at = paths, [2]float64{x, y} }}, nil
 	}})
-	if Java_com_wails_app_WailsGPUView_nativeAcceptsFiles(nil, 0) != 0 {
+	if Java_com_wails_app_FluidUIView_nativeAcceptsFiles(nil, 0) != 0 {
 		t.Fatal("files taken before the content started")
 	}
-	Java_com_wails_app_WailsGPUView_nativeSurfaceChanged(nil, 0, 100, 100, 2)
-	Java_com_wails_app_WailsGPUView_nativeDrawFrame(nil, 0)
-	if Java_com_wails_app_WailsGPUView_nativeAcceptsFiles(nil, 0) == 0 {
+	Java_com_wails_app_FluidUIView_nativeSurfaceChanged(nil, 0, 100, 100, 2)
+	Java_com_wails_app_FluidUIView_nativeDrawFrame(nil, 0)
+	if Java_com_wails_app_FluidUIView_nativeAcceptsFiles(nil, 0) == 0 {
 		t.Fatal("the content does not take files")
 	}
-	if dropFiles("", 0, 0) != 0 || Java_com_wails_app_WailsGPUView_nativeDropFiles(nil, 0, 0, 1, 1) != 0 {
+	if dropFiles("", 0, 0) != 0 || Java_com_wails_app_FluidUIView_nativeDropFiles(nil, 0, 0, 1, 1) != 0 {
 		t.Fatal("an empty drop was taken")
 	}
 	if dropFiles("/cache/a.txt\x00/cache/b 雪.png", 20, 40) == 0 || len(got) != 2 || got[1] != "/cache/b 雪.png" || at != [2]float64{10, 20} {
 		t.Fatalf("got=%q at=%v", got, at)
 	}
 	s.closed = true
-	if Java_com_wails_app_WailsGPUView_nativeAcceptsFiles(nil, 0) != 0 {
+	if Java_com_wails_app_FluidUIView_nativeAcceptsFiles(nil, 0) != 0 {
 		t.Fatal("a closed window takes files")
 	}
 	androidHost.Store(nil)
-	if dropFiles("/a", 0, 0) != 0 || Java_com_wails_app_WailsGPUView_nativeAcceptsFiles(nil, 0) != 0 {
+	if dropFiles("/a", 0, 0) != 0 || Java_com_wails_app_FluidUIView_nativeAcceptsFiles(nil, 0) != 0 {
 		t.Fatal("files taken without a window")
 	}
 }

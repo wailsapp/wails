@@ -37,7 +37,7 @@ func replayCases() []replayCase {
 		{"calendar", func() (*fluidui.UI, func(*fluidui.Renderer)) { return gallery.CalendarGallery(light) }},
 		{"color picker", func() (*fluidui.UI, func(*fluidui.Renderer)) { return gallery.ColorPickerGallery(dark) }},
 		{"rows", func() (*fluidui.UI, func(*fluidui.Renderer)) { return scenarioRows(), nil }},
-		{"aurora workspace", func() (*fluidui.UI, func(*fluidui.Renderer)) { return auroraWorkspace(), nil }},
+		{"fluidui workspace", func() (*fluidui.UI, func(*fluidui.Renderer)) { return fluiduiWorkspace(), nil }},
 	}
 }
 

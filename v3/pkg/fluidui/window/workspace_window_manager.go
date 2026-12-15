@@ -119,7 +119,7 @@ func (m *WorkspaceWindows) bind(entry *workspaceWindow) {
 				return ""
 			}
 			m.serial++
-			token := fmt.Sprintf("aurora-workspace:%s:%d", m.prefix, m.serial)
+			token := fmt.Sprintf("fluidui-workspace:%s:%d", m.prefix, m.serial)
 			m.drags[token] = &workspaceWindowDrag{source: entry, drag: drag, mode: m.options.DefaultMode}
 			return token
 		},

@@ -17,15 +17,15 @@ try {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`${process.env.FLUIDUI_WEB_URL || 'http://127.0.0.1:8840/'}?section=shared-controls&test=1`);
-      await page.waitForFunction(() => document.documentElement.dataset.auroraReady === 'true', null, { timeout: 60000 });
+      await page.waitForFunction(() => document.documentElement.dataset.fluiduiReady === 'true', null, { timeout: 60000 });
       assert.equal(await page.evaluate(() => matchMedia('(pointer: coarse)').matches), true);
       const input = await context.newCDPSession(page);
       const tap = async (x, y) => {
         await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
         await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       };
-      const widget = () => page.evaluate(() => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name'));
-      const waitText = text => page.waitForFunction(text => JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').text === text, text, { timeout: 5000 });
+      const widget = () => page.evaluate(() => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name'));
+      const waitText = text => page.waitForFunction(text => JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').text === text, text, { timeout: 5000 });
       const original = await widget();
       const focus = async () => {
         const { bounds } = await widget();
@@ -34,11 +34,11 @@ try {
       };
       await focus();
       await page.keyboard.press('Control+a');
-      await page.waitForFunction(length => JSON.parse(auroraInspect()).selection.join(',') === `0,${length}`, original.text.length);
+      await page.waitForFunction(length => JSON.parse(fluiduiInspect()).selection.join(',') === `0,${length}`, original.text.length);
       await page.keyboard.insertText('Mobile café');
       await waitText('Mobile café');
       await tap(250, 120);
-      await page.waitForFunction(() => !JSON.parse(auroraInspect()).widgets.find(w => w.id === 'shared-name').focused);
+      await page.waitForFunction(() => !JSON.parse(fluiduiInspect()).widgets.find(w => w.id === 'shared-name').focused);
       assert.equal((await widget()).text, 'Mobile café', 'ordinary mobile typing was lost on blur');
       await focus();
       await page.keyboard.press('End');

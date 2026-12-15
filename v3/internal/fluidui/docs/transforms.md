@@ -1,6 +1,6 @@
 # Spatial controls
 
-Run `CGO_ENABLED=0 go run ./cmd/aurora --component projection` to try the live Borealis panel. Tilt it on either axis, skew it, flip it, and edit its controls. The gallery's animations gate also controls transform transitions.
+Run `CGO_ENABLED=0 go run ./cmd/fluidui-demo --component projection` to try the live Borealis panel. Tilt it on either axis, skew it, flip it, and edit its controls. The gallery's animations gate also controls transform transitions.
 
 ```go
 panel.Widget.Transform = &fluidui.Transform{

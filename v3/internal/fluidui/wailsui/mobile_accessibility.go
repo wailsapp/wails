@@ -13,7 +13,7 @@ import (
 )
 
 // mobileSemantics puts the toolkit's semantic tree before a mobile screen reader:
-// TalkBack through WailsGPUView's virtual views, VoiceOver through accessibility
+// TalkBack through FluidUIView's virtual views, VoiceOver through accessibility
 // elements of the iOS view. Both read a flat list in reading order, so a node
 // that acts, such as a button, speaks for the plain text inside it, and nodes
 // with nothing to say or do are left out.

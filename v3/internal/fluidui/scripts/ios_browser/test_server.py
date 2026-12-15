@@ -34,7 +34,7 @@ class GraphicsEndpointTests(unittest.TestCase):
 
     def test_normal_native_input_case_has_no_graphics_mutation_endpoint(self):
         with self.server(False) as base:
-            self.assertNotIn(b'auroraGraphicsAudit =', self.request(base, '/'))
+            self.assertNotIn(b'fluiduiGraphicsAudit =', self.request(base, '/'))
             for body in (None, {'action': 'lose'}):
                 with self.assertRaises(HTTPError) as error:
                     self.request(base, '/__audit/graphics', body)
@@ -43,7 +43,7 @@ class GraphicsEndpointTests(unittest.TestCase):
 
     def test_graphics_case_only_accepts_explicit_loss_and_restore(self):
         with self.server(True) as base:
-            self.assertIn(b'auroraGraphicsAudit =', self.request(base, '/'))
+            self.assertIn(b'fluiduiGraphicsAudit =', self.request(base, '/'))
             for body in ({'action': 'input', 'text': 'injected'}, {'action': 'lose', 'script': 'anything'}):
                 with self.assertRaises(HTTPError) as error:
                     self.request(base, '/__audit/graphics', body)

@@ -58,8 +58,8 @@ func TestManropeBrowserSamples(t *testing.T) {
 				if err := b.FontHintingError(); err != nil {
 					t.Fatal(err)
 				}
-				t.Setenv("FLUIDUI_AURORA_CAPTURE_DIR", dir)
-				saveAurora(t, pixels, image.Pt(int(850*scale), int(420*scale)), fmt.Sprintf("native-%g-%d-%t", scale, hint, dark))
+				t.Setenv("FLUIDUI_CAPTURE_DIR", dir)
+				saveFluidUI(t, pixels, image.Pt(int(850*scale), int(420*scale)), fmt.Sprintf("native-%g-%d-%t", scale, hint, dark))
 			}
 			b.Close()
 		}

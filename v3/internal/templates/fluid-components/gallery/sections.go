@@ -205,12 +205,12 @@ func (d *Demo) addTree() error {
 }
 func (d *Demo) addTerminal() error {
 	style := fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}
-	terminal, err := d.UI.AddTerminal(fluidui.TerminalOptions{ID: "aurora-terminal", Parent: "terminal::body", Columns: 54, Rows: 9, Scrollback: 120, Flex: &style})
+	terminal, err := d.UI.AddTerminal(fluidui.TerminalOptions{ID: "fluidui-terminal", Parent: "terminal::body", Columns: 54, Rows: 9, Scrollback: 120, Flex: &style})
 	if err != nil {
 		return err
 	}
 	_, err = terminal.Write([]byte(
-		"\x1b[1mAurora native terminal\x1b[0m\r\n" +
+		"\x1b[1mFluidUI native terminal\x1b[0m\r\n" +
 			"ANSI stream · persistent scrollback · GPU text\r\n\r\n" +
 			fmt.Sprintf("Go runtime: %s\r\n", runtime.Version()) +
 			fmt.Sprintf("Host target: %s/%s\r\n\r\n", runtime.GOOS, runtime.GOARCH) +
@@ -733,16 +733,16 @@ func (d *Demo) addRelationshipGraph() error {
 			{ID: "html", Label: "HTML engine", Group: "documents"},
 			{ID: "gpuview", Label: "GPUView", Group: "integration"},
 			{ID: "constructor", Label: "Constructor", Group: "tools"},
-			{ID: "aurora", Label: "FluidUI", Group: "components"},
+			{ID: "widgets", Label: "Widgets", Group: "components"},
 			{ID: "wails", Label: "Wails", Group: "integration"},
 			{ID: "javascript", Label: "JavaScript", Group: "documents"},
 		},
 		Edges: []fluidui.ForceGraphEdge{
 			{From: "fluidui", To: "renderer"},
-			{From: "fluidui", To: "aurora"},
+			{From: "fluidui", To: "widgets"},
 			{From: "fluidui", To: "gpuview"},
 			{From: "fluidui", To: "constructor"},
-			{From: "aurora", To: "constructor"},
+			{From: "widgets", To: "constructor"},
 			{From: "gpuview", To: "html"},
 			{From: "gpuview", To: "wails"},
 			{From: "html", To: "javascript", Label: "runs"},

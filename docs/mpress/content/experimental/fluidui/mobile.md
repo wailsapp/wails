@@ -82,7 +82,7 @@ Play. Uploading to either store is up to you.
 
 ## On a phone
 
-- **The screen:** the first GPU window is the whole screen. Its content stays inside the safe
+- **The screen:** the first FluidUI window is the whole screen. Its content stays inside the safe
   area, clear of the notch, the status bar and the navigation bar, and the space around it
   takes the page's colour.
 - **Touch:** tapping, dragging and scrolling work as on any touch screen. A finger focuses a
@@ -109,7 +109,7 @@ Play. Uploading to either store is up to you.
   where it was. On Android, Back sends the app to the background, as Home does. An iOS app
   does not quit.
 - **Nothing happens** for window size and position, title bars, cursors and menus, and only
-  the first window is shown. A system web view inside a GPU window does not show yet.
+  the first window is shown. A system web view inside a FluidUI window does not show yet.
 
 ## Share one main.go with the desktop
 

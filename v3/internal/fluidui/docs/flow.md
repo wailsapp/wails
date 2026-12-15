@@ -21,9 +21,9 @@ The native gallery mounts a workflow panel under **Data & structure**; launch
 it directly with:
 
 ```sh
-CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora -section workflow
+CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo -section workflow
 # bounded GPU capture of that section:
-CGO_ENABLED=0 go run -buildvcs=false ./cmd/aurora -section workflow -capture workflow.png
+CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo -section workflow -capture workflow.png
 ```
 
 ## Native flow

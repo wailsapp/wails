@@ -1,6 +1,6 @@
 # Current Android IME check: unresolved cursor jump
 
-[Issue #117](https://github.com/taliesin-ai/aurora/issues/117) retested source
+[Issue #117](https://github.com/wailsapp/wails/issues/117) retested source
 `c5a87ba339de61bd3bd35fc95d96997a88dc25f8`, WASM SHA256
 `ab08bd0961156fed866c4c8cf7001a6653052c2e326fb24c8b5213f284185a5b`.
 The native matrix has 16 successful cases, **and an intermittent preedit cursor
@@ -60,7 +60,7 @@ must not be compared directly across documents.
 
 ## Remaining work and cleanup
 
-Attribution continues in [issue #118](https://github.com/taliesin-ai/aurora/issues/118)
+Attribution continues in [issue #118](https://github.com/wailsapp/wails/issues/118)
 with separately labelled diagnostic builds and controlled caret-geometry
 experiments, recorded in the [#118 investigation](android-preedit-118.md). The acceptance gate and all failed runs stay unchanged.
 Gboard's separate language-model readiness problem remains open; its proposed

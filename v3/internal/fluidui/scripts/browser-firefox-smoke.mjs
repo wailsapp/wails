@@ -38,8 +38,8 @@ async function wait(expression) {
   }
   throw new Error(`Condition timed out: ${expression}`);
 }
-const state = () => evaluate('JSON.parse(auroraInspect())');
-const textIs = text => wait(`JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name').text===${JSON.stringify(text)}`);
+const state = () => evaluate('JSON.parse(fluiduiInspect())');
+const textIs = text => wait(`JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name').text===${JSON.stringify(text)}`);
 async function click(id) {
   const b = (await state()).widgets.find(w => w.id === id).bounds;
   await call('input.performActions', { context, actions: [{ type: 'pointer', id: 'mouse', parameters: { pointerType: 'mouse' }, actions: [
@@ -71,12 +71,12 @@ try {
     await call('browsingContext.setViewport', { context, viewport: { width: 1280, height: 800 }, devicePixelRatio: 1 });
     await call('emulation.setMediaFeaturesOverride', { contexts: [context], features: { 'prefers-color-scheme': scheme } });
     await call('browsingContext.navigate', { context, url: `${process.env.FLUIDUI_WEB_URL || 'http://127.0.0.1:8842/'}?section=shared-controls&test=1`, wait: 'complete' });
-    await wait("document.documentElement.dataset.auroraReady==='true'");
-    await wait(`JSON.parse(auroraInspect()).dark===${scheme==='dark'}`);
+    await wait("document.documentElement.dataset.fluiduiReady==='true'");
+    await wait(`JSON.parse(fluiduiInspect()).dark===${scheme==='dark'}`);
     await click('shared-name');
-    await wait("JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name').focused");
+    await wait("JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name').focused");
     await keys('a', modifier);
-    await wait("JSON.parse(auroraInspect()).selection[0]===0 && JSON.parse(auroraInspect()).selection[1]===16");
+    await wait("JSON.parse(fluiduiInspect()).selection[0]===0 && JSON.parse(fluiduiInspect()).selection[1]===16");
     await keys('Firefox café');
     await textIs('Firefox café');
     await keys('z', modifier); await textIs('Firefox caf');
@@ -87,7 +87,7 @@ try {
     result.originalGroupParent = originalParent;
     await click('shared-combine');
     await wait(`(()=>{
-      const widgets=JSON.parse(auroraInspect()).widgets;
+      const widgets=JSON.parse(fluiduiInspect()).widgets;
       const group=widgets.find(w=>w.id==='shared-controls-group');
       const input=widgets.find(w=>w.id==='shared-name');
       const destination=widgets.find(w=>w.id==='shared-destination');
@@ -98,7 +98,7 @@ try {
     await textIs('Firefox café');
     await click('shared-split');
     await wait(`(()=>{
-      const widgets=JSON.parse(auroraInspect()).widgets;
+      const widgets=JSON.parse(fluiduiInspect()).widgets;
       const group=widgets.find(w=>w.id==='shared-controls-group');
       const input=widgets.find(w=>w.id==='shared-name');
       const before=${JSON.stringify(originalInput)};
@@ -115,7 +115,7 @@ try {
     for (let cycle=1; cycle<=2; cycle++) {
       await evaluate('auditLoss.loseContext()'); await wait(`auditLost===${cycle}`);
       await new Promise(resolve => setTimeout(resolve, 100));
-      await evaluate('auditLoss.restoreContext()'); await wait(`JSON.parse(auroraInspect()).graphicsGeneration===${cycle}`);
+      await evaluate('auditLoss.restoreContext()'); await wait(`JSON.parse(fluiduiInspect()).graphicsGeneration===${cycle}`);
       await textIs('Firefox café'); assert.equal(await evaluate('auditIdentity===auditOriginal'), true);
       await new Promise(resolve => setTimeout(resolve, 500));
       assert.equal((await screenshot(`${scheme}-restored-${cycle}`)).equals(before), true, 'restored pixels changed');

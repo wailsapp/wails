@@ -3,7 +3,7 @@ shortname: fluid-components
 title: Components
 author: Wails
 description: Every FluidUI component live in one window - controls, data grids, charts, maps, a PDF viewer, rich text, docking, conversation and more - written in Go you can copy from, with a search that finds each one.
-helpurl: https://github.com/wailsapp/wails-gpu
+helpurl: https://v3.wails.io/experimental/fluidui/
 version: v0.0.1
 wailsVersion: 3
 native: true

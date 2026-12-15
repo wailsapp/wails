@@ -3,7 +3,7 @@ shortname: views-blank
 title: Blank
 author: Wails
 description: One page, one Go property and one action. The smallest native application, and the best place to see how a view reaches Go.
-helpurl: https://github.com/wailsapp/wails-gpu
+helpurl: https://v3.wails.io/experimental/fluidui/
 version: v0.0.1
 wailsVersion: 3
 native: true

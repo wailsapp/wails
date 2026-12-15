@@ -330,7 +330,7 @@ func TestMarkdownDemoLinkActivation(t *testing.T) {
 		t.Fatal(err)
 	}
 	d.UI.KeyDown(fluidui.KeyEnter, false)
-	if d.message.Text != "Markdown link: https://github.com/leaanthony/aurora/issues/324" {
+	if d.message.Text != "Markdown link: https://github.com/wailsapp/wails/issues/324" {
 		t.Fatalf("markdown link activation: %q", d.message.Text)
 	}
 	table, ok := d.UI.Lookup("markdown-viewer::table:0")

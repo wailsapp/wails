@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpudraw"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/aurorademo"
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/fluiduidemo"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	components "github.com/wailsapp/wails/v3/internal/templates/fluid-components/gallery"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -29,7 +29,7 @@ func TestFullGalleryResizeRetainedFrames(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				r, err := fluidui.NewGPURenderer(uihost.Key{}, int(960*scale), int(640*scale), scale, aurorademo.ApplicationTheme(dark), b)
+				r, err := fluidui.NewGPURenderer(uihost.Key{}, int(960*scale), int(640*scale), scale, fluiduidemo.ApplicationTheme(dark), b)
 				if err != nil {
 					b.Close()
 					t.Fatal(err)

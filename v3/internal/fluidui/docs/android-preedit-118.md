@@ -1,6 +1,6 @@
 # Android preedit cursor investigation (#118)
 
-[Issue #118](https://github.com/taliesin-ai/aurora/issues/118) remains unresolved.
+[Issue #118](https://github.com/wailsapp/wails/issues/118) remains unresolved.
 Inline preedit can reorder while using native Trime in FluidUI, with the wrong
 candidate. These diagnostic controls establish neither a product fix nor a cause.
 The [earlier native matrix](browser-trime-current-117.md) retains its successful
@@ -145,7 +145,7 @@ focus handoff, other providers/browsers and current FluidUI remain unverified.
 No FluidUI adapter was tested; no #118 cause, fix or acceptance follows, and none
 of the earlier gates or verdicts changes. Provider/offline/API provenance and
 owned teardown receipts remain outside the repository with the raw files.
-Optional transport implementation is tracked in [#119](https://github.com/taliesin-ai/aurora/issues/119).
+Optional transport implementation is tracked in [#119](https://github.com/wailsapp/wails/issues/119).
 
 ## Acceptance and retained evidence
 

@@ -384,7 +384,7 @@ func (e *Editor) componentShown(window *viewdoc.Window) *viewdoc.Window {
 		page.Children = append(page.Children, one.DesignRoot())
 	}
 	if len(page.Children) == 0 {
-		page.Children = []*viewdoc.Node{{ID: "aurora-component-empty", Type: "text", Props: map[string]any{"text": "Drag something here from the Library to begin", "muted": true}}}
+		page.Children = []*viewdoc.Node{{ID: "fluidui-component-empty", Type: "text", Props: map[string]any{"text": "Drag something here from the Library to begin", "muted": true}}}
 	}
 	shown := *window
 	shown.Root = &page

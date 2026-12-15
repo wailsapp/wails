@@ -162,7 +162,7 @@ Retained GPU meshes could remove the current roughly 2.8 MB of Wails vertex/inde
 
 Measured on 2026-10-29 with Go 1.26.5, a Ryzen 9 3950X, an NVIDIA RTX 4070
 SUPER, and hardware OpenGL through KDE Wayland/Xwayland on a 59.94 Hz display.
-The full `cmd/aurora --gallery` ran at 1× density with ordinary animations
+The full `cmd/fluidui-demo --gallery` ran at 1× density with ordinary animations
 enabled. An external pointer driver held the window border and resized it
 between approximately 1000×700 and 1600×1000 for eight seconds after warmup.
 Both builds used the same diagnostic wrapper; the baseline was `66ad8b0b9c`.
@@ -257,7 +257,7 @@ The improvement does not establish smooth 30/60 Hz gallery resizing. Follow-up
 work remains tracked in `agui-egy.10`.
 
 The frozen builds, Go overlay inputs, and profiles are retained locally under
-`~/.cache/aurora-borealis-build/gallery-core-pair/` and
+`~/.cache/fluidui-borealis-build/gallery-core-pair/` and
 `artifacts/gallery-transform-{baseline,final}.{json,pprof}`. Performance runs
 exclude pixel readback. `TestFullGalleryResizeRetainedFrames` separately checks
 full-gallery resizing and scrolling in light/dark at 1×/2× against exact full

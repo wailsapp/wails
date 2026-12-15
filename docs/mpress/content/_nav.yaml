@@ -30,7 +30,7 @@
     - label: "Notes"
       link: "/tutorials/03-notes-vanilla/"
     - label: "Notes in Go (FluidUI)"
-      link: "/tutorials/05-notes-gpu/"
+      link: "/tutorials/05-notes-fluidui/"
     - label: "FluidUI examples"
       link: "/tutorials/06-fluidui-examples/"
     - label: "Self-Updating App"

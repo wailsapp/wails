@@ -96,7 +96,7 @@ change preferred/display languages, select a session-wide keyboard or reboot.
 
 Detailed synthetic model reports, source/bundle hashes, candidate and committed
 captures, and the final restoration report are retained at
-`~/.cache/aurora-borealis-build/windows-ime/`. The principal files are
+`~/.cache/fluidui-borealis-build/windows-ime/`. The principal files are
 `native-ime-results.json`, `browser-ime-results.json`, `browser-manifest.json`
 and `ime-final-restoration.json`. This was a bounded native-host acceptance run;
 the maintained Linux runner above does not automate Windows dependency setup.

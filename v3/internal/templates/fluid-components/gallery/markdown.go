@@ -38,7 +38,7 @@ var markdownSampleImage = sync.OnceValue(func() string {
 func markdownSample() string {
 	return "# Native Markdown\n\n" +
 		"A GPU-rendered document with **bold**, *italic*, `inline code`, ~~strikethrough~~ " +
-		"and a [link to the issue](https://github.com/leaanthony/aurora/issues/324).\n\n" +
+		"and a [link to the issue](https://github.com/wailsapp/wails/issues/324).\n\n" +
 		"> Block quotes keep their accent bar. Links inside a quote are still focusable: " +
 		"[mail the team](mailto:team@example.com).\n\n" +
 		"## Inline images\n\n" +

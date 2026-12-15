@@ -40,7 +40,7 @@ applications use the public `pkg/` packages and never FluidUI directly.
 | --- | --- |
 | Destination | `wailsapp/wails-gpu` (created; **private only**) |
 | Wails base | `wailsapp/wails`, branch `master`, observed at `b64935046b44` on 2026-11-04 |
-| FluidUI source | `taliesin-ai/aurora`, branch `handoff/wails-views-native-ui` at `b27a8a05b`, baseline `e56ce55c09ea54390a34a5522662002df943d3a8` |
+| FluidUI source | `taliesin-ai/fluidui`, branch `handoff/wails-views-native-ui` at `b27a8a05b`, baseline `e56ce55c09ea54390a34a5522662002df943d3a8` |
 
 Upstream has no `main` branch. "Upstream main" means `master`, which holds both
 `v2/` and `v3/`.
@@ -48,7 +48,7 @@ Upstream has no `main` branch. "Upstream main" means `master`, which holds both
 Use `gh` for GitHub work:
 
 ```sh
-gh repo clone taliesin-ai/aurora aurora-wails-views -- \
+gh repo clone taliesin-ai/fluidui fluidui-wails-views -- \
   --branch handoff/wails-views-native-ui --single-branch
 ```
 
@@ -80,7 +80,7 @@ This is a prerequisite, not part of the feature timebox. See the proposal's
 - Port the `v3/` integration with three-way merges from shared commit `dff193f2a`.
   Do not copy FluidUI's `v3/` tree over it: that tree is older and would revert
   upstream work.
-- Hold back the `aurora`, `australis` and `fluidui` templates. They import FluidUI
+- Hold back the `fluidui`, `australis` and `fluidui` templates. They import FluidUI
   directly, which cannot compile from outside the `v3` module.
 - Before the first push, confirm that excluded paths appear in no commit, and that
   `go list -deps` on the template and Constructor finds no `asmr` package.
@@ -231,7 +231,7 @@ Known issues, none caused by assembly unless stated:
 - Media has no Windows player.
 - `pkg/fluidui/window` is still public, but it only hosts windows; its types expose `internal`
   packages, so applications cannot use it directly.
-- `cmd/aurora` opens at 1440×960, which macOS shrinks on shorter screens just after the
+- `cmd/fluidui-demo` opens at 1440×960, which macOS shrinks on shorter screens just after the
   first frame, so its content visibly drops. It is a development tool, not the template.
 - The Constructor toolbar's Build app, Run app and Stop app buttons have no handlers yet.
   Phase 2 of [Constructor onboarding](constructor-onboarding.md) connects them.
@@ -334,5 +334,5 @@ Applications do not link the editor: `pkg/fluidui/view` imports `viewdoc`, and o
 
 ## Open decisions
 
-1. Should the `aurora`, `australis` and `fluidui` templates return? They need public
+1. Should the `fluidui`, `australis` and `fluidui` templates return? They need public
    facades, or a rewrite against `pkg/fluidui`.

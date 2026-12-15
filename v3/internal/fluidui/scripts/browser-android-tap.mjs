@@ -48,7 +48,7 @@ try {
       await writeFile(resolve(output, `${name}-${suffix}.txt`), capture.value);
       entry.failureCapture.commands[suffix] = capture.command;
     }
-    entry.failureCapture.dom = await evaluate("({active:document.activeElement?.id,visibility:document.visibilityState,height:innerHeight,viewport:{height:visualViewport.height,top:visualViewport.offsetTop},focused:JSON.parse(auroraInspect()).widgets.filter(w=>w.focused).map(w=>w.id)})");
+    entry.failureCapture.dom = await evaluate("({active:document.activeElement?.id,visibility:document.visibilityState,height:innerHeight,viewport:{height:visualViewport.height,top:visualViewport.offsetTop},focused:JSON.parse(fluiduiInspect()).widgets.filter(w=>w.focused).map(w=>w.id)})");
     entry.failureCapture.finished = new Date().toISOString();
   };
   const observeAfterFailure = async (entry, expected) => {
@@ -77,7 +77,7 @@ try {
         await cdp.send('Page.navigate', { url: url.href });
         let ready = false;
         for (let wait = 0; wait < 120; wait++) {
-          if (await evaluate("document.documentElement?.dataset.auroraReady === 'true'")) { ready = true; break; }
+          if (await evaluate("document.documentElement?.dataset.fluiduiReady === 'true'")) { ready = true; break; }
           await sleep(500);
         }
         assert.ok(ready, 'page readiness timed out');
@@ -89,9 +89,9 @@ try {
           await observeAfterFailure(entry, false);
         }
         assert.equal(hidden.matched, true, 'prior keyboard did not hide before the trial');
-        adb('shell', 'uiautomator', 'dump', '/sdcard/aurora-fast-tap.xml');
-        const xml = adb('shell', 'cat', '/sdcard/aurora-fast-tap.xml');
-        const before = await evaluate("({height:innerHeight, dpr:devicePixelRatio, visibility:document.visibilityState, userActive:navigator.userActivation.isActive, dark:JSON.parse(auroraInspect()).dark, widget:JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name')})");
+        adb('shell', 'uiautomator', 'dump', '/sdcard/fluidui-fast-tap.xml');
+        const xml = adb('shell', 'cat', '/sdcard/fluidui-fast-tap.xml');
+        const before = await evaluate("({height:innerHeight, dpr:devicePixelRatio, visibility:document.visibilityState, userActive:navigator.userActivation.isActive, dark:JSON.parse(fluiduiInspect()).dark, widget:JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name')})");
         assert.equal(before.visibility, 'visible', 'owned test tab is not foreground');
         assert.equal(before.dark, theme === 'dark');
         assert.equal(before.userActive, false, 'trial inherited transient activation');
@@ -108,7 +108,7 @@ try {
         const shown = await waitKeyboard(true);
         const keyboard = shown.matched;
         const keyboardSamples = shown.samples;
-        const after = await evaluate("({active:document.activeElement?.id, widget:JSON.parse(auroraInspect()).widgets.find(w=>w.id==='shared-name'), trace:tapTrace})");
+        const after = await evaluate("({active:document.activeElement?.id, widget:JSON.parse(fluiduiInspect()).widgets.find(w=>w.id==='shared-name'), trace:tapTrace})");
         const entry = { theme, trial, before, physical, tap: tap.command, after,
           keyboard, keyboardSamples, keyboardObservation: { timeoutMS: shown.timeoutMS,
             returnedWithinDeadline: shown.returnedWithinDeadline }, keyboardHidden: hidden };
@@ -121,7 +121,7 @@ try {
         const end = after.trace.find(event => event.type === 'touchend');
         assert.ok(start?.trusted && end?.trusted, 'native trusted touch pair missing');
         assert.ok(Math.abs(start.x - point.x) <= 2 && Math.abs(start.y - point.y) <= 2, 'native tap hit incorrect coordinates');
-        assert.equal(after.widget.focused, true, 'Aurora missed the tap');
+        assert.equal(after.widget.focused, true, 'FluidUI missed the tap');
         assert.equal(after.active, 'ebitengine-textinput', 'DOM editor did not receive focus');
         assert.equal(keyboard, true, 'actual Android keyboard did not open');
         console.log(JSON.stringify({ theme, trial, contactMS: end.time - start.time, keyboard }));

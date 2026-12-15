@@ -841,7 +841,7 @@ func goModTidy(projectDir string) error {
 func checkNativeOptions(template *Template, options *flags.Init, localModulePath string) error {
 	if !template.Native {
 		if options.Look != "" {
-			return errors.New("--look is for native templates")
+			return errors.New("--look is for FluidUI templates")
 		}
 		return nil
 	}
@@ -852,7 +852,7 @@ func checkNativeOptions(template *Template, options *flags.Init, localModulePath
 		return err
 	}
 	if localModulePath == "" {
-		return fmt.Errorf("the %s native template requires a wails3 CLI built from a wails-gpu checkout", options.TemplateName)
+		return fmt.Errorf("the %s FluidUI template requires a wails3 built with the FluidUI experiment", options.TemplateName)
 	}
 	if options.Look != "" && !slices.Contains(Looks, options.Look) {
 		return fmt.Errorf("unknown look %q: use one of %s", options.Look, strings.Join(Looks, ", "))
