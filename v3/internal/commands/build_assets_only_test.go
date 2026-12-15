@@ -44,7 +44,16 @@ func TestUpdateCanLeaveOtherPlatformsAlone(t *testing.T) {
 }
 
 func TestUpdateWithNothingNewKeepsAPlistsBytes(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), "build")
+	// Only a native project's plists are kept as they are.
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "build"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "build", "config.yml"), []byte("native: true\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(root)
+	dir := filepath.Join(root, "build")
 	if err := updatedAssets(t, dir, "darwin"); err != nil {
 		t.Fatal(err)
 	}

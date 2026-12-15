@@ -65,10 +65,9 @@ func checkPlatformDependencies(result map[string]string, ok *bool, native bool) 
 	for _, dep := range deps {
 		var status string
 
-		// npm comes from nvm, Homebrew or a distribution package alike, so
-		// checkCommonDependencies looks for the command itself. Judging the
-		// distribution package here would report "not ready" for a working npm.
-		if dep.Name == "npm" {
+		// A native project has no web frontend: checkCommonDependencies looks for
+		// the npm command itself, and says so when it is not needed.
+		if native && dep.Name == "npm" {
 			continue
 		}
 

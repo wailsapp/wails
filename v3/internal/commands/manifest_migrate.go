@@ -3,6 +3,7 @@ package commands
 import (
 	"bytes"
 	"crypto/sha256"
+	"embed"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -1010,14 +1011,21 @@ func loadStockTaskVariants(role string) []*wakeast.Taskfile {
 		}
 		return result
 	}
-	data, err := buildAssets.ReadFile(filepath.ToSlash(filepath.Join("build_assets", role, "Taskfile.yml")))
-	if err != nil {
-		return nil
+	// A web project's Taskfile is the one in _build_assets_web, where there is one.
+	var result []*wakeast.Taskfile
+	for _, source := range []struct {
+		files embed.FS
+		dir   string
+	}{{webBuildAssets, "_build_assets_web"}, {buildAssets, "build_assets"}} {
+		data, err := source.files.ReadFile(filepath.ToSlash(filepath.Join(source.dir, role, "Taskfile.yml")))
+		if err != nil {
+			continue
+		}
+		if tasks := parseStockTaskfile(data); tasks != nil {
+			result = append(result, tasks)
+		}
 	}
-	if tasks := parseStockTaskfile(data); tasks != nil {
-		return []*wakeast.Taskfile{tasks}
-	}
-	return nil
+	return result
 }
 
 func parseStockTasks(data []byte) map[string]*wakeast.Task {

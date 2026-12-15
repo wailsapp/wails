@@ -15,17 +15,15 @@ func newKeyBindingManager(app *App) *KeyBindingManager {
 }
 
 // Add adds a key binding. An accelerator is any spelling parseAccelerator takes, such
-// as "ctrl+k", "CmdOrCtrl+Shift+P" or "F2". One it cannot read is reported as an error
-// and binds nothing.
+// as "ctrl+k", "CmdOrCtrl+Shift+P" or "F2", and is stored under its canonical spelling.
+// One it cannot read is stored as written.
 func (kbm *KeyBindingManager) Add(accelerator string, callback func(window Window)) {
-	parsed, err := parseAccelerator(accelerator)
-	if err != nil {
-		kbm.app.error("invalid key binding: %w", err)
-		return
+	if parsed, err := parseAccelerator(accelerator); err == nil {
+		accelerator = parsed.String()
 	}
 	kbm.app.keyBindingsLock.Lock()
 	defer kbm.app.keyBindingsLock.Unlock()
-	kbm.app.keyBindings[parsed.String()] = callback
+	kbm.app.keyBindings[accelerator] = callback
 }
 
 // addMenuBinding keeps native menu shortcuts separate from user key bindings.

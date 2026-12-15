@@ -15,7 +15,6 @@ import (
 
 /*
 #cgo linux pkg-config: gtk4 webkitgtk-6.0
-#cgo linux CFLAGS: -Wno-deprecated-declarations
 
 #include "linux_cgo.h"
 */
@@ -1084,6 +1083,8 @@ func windowNewContent(application pointer, menu pointer, menuStyle LinuxMenuStyl
 
 	if !native {
 		webview = windowNewWebview(windowId, gpuPolicy)
+	} else {
+		C.dispatchOnMainThreadAtDefaultPriority()
 	}
 	vbox = pointer(C.gtk_box_new(C.GTK_ORIENTATION_VERTICAL, 0))
 	name := C.CString("webview-box")
@@ -1236,10 +1237,12 @@ func (w *linuxWebviewWindow) present() {
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
-	// Frameless windows still need a title for task switchers and accessibility.
-	cTitle := C.CString(title)
-	C.gtk_window_set_title(w.gtkWindow(), cTitle)
-	C.free(unsafe.Pointer(cTitle))
+	// Frameless native windows still need a title for task switchers and accessibility.
+	if !w.parent.options.Frameless || w.parent.options.NativeContent != nil {
+		cTitle := C.CString(title)
+		C.gtk_window_set_title(w.gtkWindow(), cTitle)
+		C.free(unsafe.Pointer(cTitle))
+	}
 }
 
 func (w *linuxWebviewWindow) setSize(width, height int) {
@@ -1249,15 +1252,7 @@ func (w *linuxWebviewWindow) setSize(width, height int) {
 // windowClearBackground lets what is behind a window show through where its content
 // draws nothing. GTK4 does this with style, not a visual.
 func windowClearBackground(window pointer) {
-	css := C.CString("window.wails-see-through, window.wails-see-through #webview-box { background: transparent; }")
-	defer C.free(unsafe.Pointer(css))
-	class := C.CString("wails-see-through")
-	defer C.free(unsafe.Pointer(class))
-	provider := C.gtk_css_provider_new()
-	C.gtk_css_provider_load_from_data(provider, css, -1)
-	C.gtk_style_context_add_provider_for_display(C.gtk_widget_get_display((*C.GtkWidget)(window)), (*C.GtkStyleProvider)(unsafe.Pointer(provider)), C.GTK_STYLE_PROVIDER_PRIORITY_APPLICATION)
-	C.g_object_unref(C.gpointer(provider))
-	C.gtk_widget_add_css_class((*C.GtkWidget)(window), class)
+	C.window_clear_background((*C.GtkWindow)(window))
 }
 
 // naturalHeight is how tall a widget wants to be.

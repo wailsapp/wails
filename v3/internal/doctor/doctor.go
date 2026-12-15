@@ -84,9 +84,7 @@ func collectReport(quiet bool) (*DoctorReport, error) {
 	var spinner *pterm.SpinnerPrinter
 	if !quiet {
 		term.Header("Wails Doctor")
-		if !term.Plain() {
-			spinner, _ = pterm.DefaultSpinner.WithRemoveWhenDone().Start("Scanning system - Please wait (this may take a long time)...")
-		}
+		spinner, _ = pterm.DefaultSpinner.WithRemoveWhenDone().Start("Scanning system - Please wait (this may take a long time)...")
 	}
 
 	BuildInfo, ok := debug.ReadBuildInfo()

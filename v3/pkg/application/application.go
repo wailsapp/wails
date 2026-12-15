@@ -778,13 +778,13 @@ func (a *App) Run() error {
 		// No need to hold the lock here because
 		//   - a.pendingRun may only change while a.running is false.
 		//   - runnables are scheduled asynchronously anyway.
-		// Windows start one at a time, in the order they were made. Each in a goroutine
-		// of its own would race, and on a screen that stacks them the one made last
-		// could come up behind the others. Nothing else here depends on order, and
-		// something else may take its time.
+		// Windows with native content start one at a time, in the order they were made.
+		// Each in a goroutine of its own would race, and on a screen that stacks them the
+		// one made last could come up behind the others. Web windows and everything else
+		// start concurrently, as they always have.
 		var windows []*WebviewWindow
 		for _, pending := range a.pendingRun {
-			if window, ok := pending.(*WebviewWindow); ok {
+			if window, ok := pending.(*WebviewWindow); ok && window.options.NativeContent != nil {
 				windows = append(windows, window)
 				continue
 			}
@@ -793,14 +793,16 @@ func (a *App) Run() error {
 				pending.Run()
 			}()
 		}
-		go func() {
-			for _, window := range windows {
-				func() {
-					defer handlePanic()
-					window.Run()
-				}()
-			}
-		}()
+		if len(windows) > 0 {
+			go func() {
+				for _, window := range windows {
+					func() {
+						defer handlePanic()
+						window.Run()
+					}()
+				}
+			}()
+		}
 		a.pendingRun = nil
 
 		// Work sent before Run is replayed once startup is done, from another goroutine: on desktop it is posted to
@@ -1044,6 +1046,8 @@ const quitWithErrorTimeout = 3 * time.Second
 // QuitWithError ends an application that cannot go on. Everything shuts down as
 // for Quit, then err is printed to stderr, so it is the last thing the user sees,
 // and the process exits with status 1. Only the first call has any effect.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 func (a *App) QuitWithError(err error) {
 	if !a.exitError.CompareAndSwap(nil, &err) {
 		return

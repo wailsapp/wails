@@ -79,12 +79,19 @@ static gboolean dispatchCallback(gpointer data) {
     return G_SOURCE_REMOVE;
 }
 
+// Native GPU frame clocks can keep GTK's redraw priority continuously ready, so an
+// application with native content dispatches at G_PRIORITY_DEFAULT: window commands and
+// shutdown must not wait for an idle frame. Others keep g_idle_add's priority.
+static gint dispatch_priority = G_PRIORITY_DEFAULT_IDLE;
+
+void dispatchOnMainThreadAtDefaultPriority(void) {
+    g_atomic_int_set(&dispatch_priority, G_PRIORITY_DEFAULT);
+}
+
 void dispatchOnMainThread(unsigned int id) {
     CallbackID *args = malloc(sizeof(CallbackID));
     args->value = id;
-    // Native GPU frame clocks can keep GTK's redraw priority continuously
-    // ready. Window commands and shutdown must not wait for an idle frame.
-    g_idle_add_full(G_PRIORITY_DEFAULT, (GSourceFunc)dispatchCallback, (gpointer)args, NULL);
+    g_idle_add_full(g_atomic_int_get(&dispatch_priority), (GSourceFunc)dispatchCallback, (gpointer)args, NULL);
 }
 
 // ============================================================================
@@ -1065,6 +1072,18 @@ void window_show_inactive(GtkWindow *window) {
         gdk_toplevel_lower(GDK_TOPLEVEL(mapped));
     }
 }
+
+// window_clear_background lets what is behind a window show through where its content
+// draws nothing. GTK4 does this with style, not a visual.
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+void window_clear_background(GtkWindow *window) {
+    GtkCssProvider *provider = gtk_css_provider_new();
+    gtk_css_provider_load_from_data(provider, "window.wails-see-through, window.wails-see-through #webview-box { background: transparent; }", -1);
+    gtk_style_context_add_provider_for_display(gtk_widget_get_display(GTK_WIDGET(window)), GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+    g_object_unref(provider);
+    gtk_widget_add_css_class(GTK_WIDGET(window), "wails-see-through");
+}
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 void window_move_x11(GtkWindow *window, int x, int y) {
 #ifdef GDK_WINDOWING_X11

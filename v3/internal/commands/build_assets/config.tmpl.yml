@@ -6,8 +6,8 @@
 version: '3'
 {{if .Native}}# This app renders native Go widgets and has no frontend dev server.
 native: true
-{{end}}
 
+{{end}}
 # This information is used to generate the build assets.
 info:
 {{if .Native}}  companyName: {{printf "%q" .ProductCompany}} # The name of the company
@@ -66,12 +66,12 @@ dev_mode:
       - "*_test.go"
     watched_extension:
       - "*.go"
-      - "*/go.mod" # A dependency changes what builds. Matched against the whole path, so
+{{if .Native}}      - "*/go.mod" # A dependency changes what builds. Matched against the whole path, so
       - "*/go.sum" # a bare go.mod would never match. A go mod tidy with nothing to do writes neither.
-{{if not .Native}}      - "*.js" # Watch for changes to JS/TS files included using the //wails:include directive.
+{{end}}{{if not .Native}}      - "*.js" # Watch for changes to JS/TS files included using the //wails:include directive.
       - "*.ts" # The frontend directory will be excluded entirely by the setting above.
-{{end}}
-    git_ignore: true
+{{end}}{{if .Native}}
+{{end}}    git_ignore: true
   executes:
 {{if .Native}}    - cmd: wails3 task prepare
       type: blocking

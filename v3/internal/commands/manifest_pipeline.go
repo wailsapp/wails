@@ -249,9 +249,13 @@ func resolveManifestPlanWithOperations(options manifestRunOptions, operations ma
 			signingTargets = []string{chooseString(options.TargetOS != "", options.TargetOS, runtime.GOOS)}
 		}
 	}
-	resolved, err := targetconfig.ApplyDefaults(loaded.Config)
-	if err != nil {
-		return "", nil, pipeline.Plan{}, err
+	resolved := loaded.Config
+	// The user's defaults for deploy targets are for native projects.
+	if resolved.Project.Native {
+		resolved, err = targetconfig.ApplyDefaults(resolved)
+		if err != nil {
+			return "", nil, pipeline.Plan{}, err
+		}
 	}
 	resolved, err = signingconfig.ApplyDefaults(resolved, signingTargets...)
 	if err != nil {
@@ -1622,7 +1626,7 @@ func (h *manifestHandler) assets(s pipeline.AssetsSpec) (pipeline.RunResult, err
 		return pipeline.RunResult{}, err
 	}
 	defer os.RemoveAll(tmp)
-	options := &BuildAssetsOptions{Native: s.Project.Native, Dir: tmp, Name: s.Project.Name, BinaryName: s.Project.BinaryName, ProductName: s.Project.ProductName, ProductDescription: s.Project.Description, ProductVersion: s.Project.Version, ProductCompany: s.Project.CompanyName, ProductIdentifier: s.Project.Identifier, ProductCopyright: s.Project.Copyright, ProductComments: writtenComments(s.Project.Comments), Silent: true, Typescript: h.config.Frontend.Bindings.TypeScript, UseInterfaces: h.config.Frontend.Bindings.Interfaces}
+	options := &BuildAssetsOptions{Native: s.Project.Native, Dir: tmp, Name: s.Project.Name, BinaryName: s.Project.BinaryName, ProductName: s.Project.ProductName, ProductDescription: s.Project.Description, ProductVersion: s.Project.Version, ProductCompany: s.Project.CompanyName, ProductIdentifier: s.Project.Identifier, ProductCopyright: s.Project.Copyright, ProductComments: writtenComments(s.Project.Native, s.Project.Comments), Silent: true, Typescript: h.config.Frontend.Bindings.TypeScript, UseInterfaces: h.config.Frontend.Bindings.Interfaces}
 	if err := GenerateBuildAssets(options); err != nil {
 		return pipeline.RunResult{}, err
 	}
@@ -1652,7 +1656,7 @@ func (h *manifestHandler) assets(s pipeline.AssetsSpec) (pipeline.RunResult, err
 		ProductName: s.Project.ProductName, ProductDescription: s.Project.Description,
 		ProductVersion: s.Project.Version, ProductCompany: s.Project.CompanyName,
 		ProductIdentifier: s.Project.Identifier, ProductCopyright: s.Project.Copyright,
-		ProductComments: writtenComments(s.Project.Comments),
+		ProductComments: writtenComments(s.Project.Native, s.Project.Comments),
 	}); err != nil {
 		return pipeline.RunResult{}, err
 	}
@@ -3507,8 +3511,8 @@ var _ = runtime.GOOS
 
 // writtenComments is a project's comments, unless they are the words wails3 init used to
 // put there for want of any, which would then be shown in Finder.
-func writtenComments(comments string) string {
-	if comments == "This is a comment" {
+func writtenComments(native bool, comments string) string {
+	if native && comments == "This is a comment" {
 		return ""
 	}
 	return comments

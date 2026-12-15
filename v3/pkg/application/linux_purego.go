@@ -801,6 +801,8 @@ func windowNewContent(application pointer, menu pointer, menuStyle LinuxMenuStyl
 
 	if !native {
 		webview = windowNewWebview(windowId, gpuPolicy)
+	} else {
+		dispatchPriority.Store(gPriorityDefault)
 	}
 	vbox = pointer(gtk_box_new(gtkOrientationVertical, 0))
 	gtk_widget_set_name(uintptr(vbox), "webview-box")
@@ -919,8 +921,10 @@ func (w *linuxWebviewWindow) present() {
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
-	// Frameless windows still need a title for task switchers and accessibility.
-	gtk_window_set_title(uintptr(w.window), title)
+	// Frameless native windows still need a title for task switchers and accessibility.
+	if !w.parent.options.Frameless || w.parent.options.NativeContent != nil {
+		gtk_window_set_title(uintptr(w.window), title)
+	}
 }
 
 func (w *linuxWebviewWindow) setSize(width, height int) {

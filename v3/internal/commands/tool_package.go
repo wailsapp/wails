@@ -121,7 +121,20 @@ func buildDMGOptions(options *flags.ToolPackage, appPath, dmgPath string) (dmg.O
 	opts.Files[filepath.Base(appPath)] = appPath
 	// An icon's position is its centre, from the top left of the window's content:
 	// see dmgdesign, which also says where the two go when nobody has placed them.
-	app, applications := dmgdesign.DefaultPositions(windowWidth, windowHeight)
+	// Other projects keep the layout the packaging has always made.
+	var app, applications dmgdesign.Point
+	if nativeProject(defaultProjectConfig) {
+		app, applications = dmgdesign.DefaultPositions(windowWidth, windowHeight)
+	} else {
+		// Finder renders the stored Y from the top of its content area, below a
+		// small title-bar offset. Subtract it so the default row is visibly centred.
+		iconY := windowHeight/2 - 26
+		if iconY < 0 {
+			iconY = windowHeight / 2
+		}
+		app = dmgdesign.Point{X: windowWidth * 28 / 100, Y: iconY}
+		applications = dmgdesign.Point{X: windowWidth * 72 / 100, Y: iconY}
+	}
 	for _, placed := range []struct {
 		flag, name string
 		target     *dmgdesign.Point

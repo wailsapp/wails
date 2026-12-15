@@ -1847,6 +1847,8 @@ func (w *WebviewWindow) processKeyBinding(acceleratorString string) bool {
 // reports whether it is. It is for a window whose NativeContent hears the keyboard
 // itself, so its keys never reach the webview's handlers. The binding runs on a
 // goroutine of its own, so a dialog it opens cannot hold up the caller's frame.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 func (w *WebviewWindow) ProcessKeyBinding(accelerator string) bool {
 	parsed, err := parseAccelerator(accelerator)
 	if err != nil {

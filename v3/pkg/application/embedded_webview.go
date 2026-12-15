@@ -12,6 +12,8 @@ import (
 // window. It has no Wails runtime, service bindings or filesystem URL scheme.
 // Permissions, downloads and new windows are denied. Page navigation stays on
 // the initial origin plus AllowedOrigins; explicit Navigate changes that origin.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 type EmbeddedWebViewOptions struct {
 	URL, HTML      string
 	JavaScript     bool
@@ -31,6 +33,8 @@ type embeddedWebViewImpl interface {
 // EmbeddedWebView is a native child browser. Geometry is in logical client
 // coordinates. Clips are disjoint visible rectangles relative to its bounds.
 // The child must be closed before its parent NativeContent is destroyed.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 type EmbeddedWebView struct {
 	impl          embeddedWebViewImpl
 	options       EmbeddedWebViewOptions
@@ -39,6 +43,7 @@ type EmbeddedWebView struct {
 	closed        bool
 }
 
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 func NewEmbeddedWebView(parent *WebviewWindow, options EmbeddedWebViewOptions) (*EmbeddedWebView, error) {
 	if parent == nil || parent.options.NativeContent == nil {
 		return nil, fmt.Errorf("embedded webviews require a native-content parent")

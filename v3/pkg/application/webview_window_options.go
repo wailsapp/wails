@@ -78,6 +78,10 @@ const (
 )
 
 type WebviewWindowOptions struct {
+	// NativeContent, when set, gives the window content drawn by a native toolkit
+	// instead of a web page. NewFluidWindow fills it in.
+	//
+	// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 	NativeContent *NativeContentOptions
 
 	// sizeToContent is set by NewFluidWindow. Read it with SizesToContent.
@@ -189,6 +193,8 @@ type WebviewWindowOptions struct {
 	// Windows it uses SW_SHOWNOACTIVATE and then HWND_BOTTOM. On Linux it applies to
 	// native content windows: under X11 it asks the window manager not to focus the
 	// window and lowers it, and under Wayland the compositor decides.
+	//
+	// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 	ShowInactive bool
 
 	// Zoom is the zoom level of the window.

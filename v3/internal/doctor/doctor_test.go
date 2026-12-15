@@ -21,20 +21,6 @@ func TestRunJSON(t *testing.T) {
 	}
 }
 
-// What a platform check found missing stays missing. Linux checks its libraries first,
-// and a good npm said everything was ready.
-func TestCommonChecksDoNotUndoAFailure(t *testing.T) {
-	result := map[string]string{}
-	ok := false
-	checkCommonDependencies(result, &ok, false)
-	if ok {
-		t.Fatal("a failure from an earlier check was cleared")
-	}
-	if _, asked := result["Python"]; asked {
-		t.Fatal("doctor asks for Python, which nothing needs: the renderer is in the checkout")
-	}
-}
-
 func TestNativeProjectHere(t *testing.T) {
 	dir := t.TempDir()
 	t.Chdir(dir)

@@ -24,6 +24,36 @@ var buildAssets embed.FS
 //go:embed updatable_build_assets
 var updatableBuildAssets embed.FS
 
+// webBuildAssets holds the files of build_assets as a web project has always had them,
+// where a native project's differ and cannot be written as a template: the mobile
+// projects' sources and the platform Taskfiles. They are laid over a web project's.
+//
+//go:embed all:_build_assets_web
+var webBuildAssets embed.FS
+
+// nativeOnlyBuildAssets are files of build_assets that only a native project has.
+var nativeOnlyBuildAssets = []string{"android/app/src/main/java/com/wails/app/WailsGPUView.java"}
+
+// useWebBuildAssets puts back what a web project's build assets have always been.
+func useWebBuildAssets(dir string) error {
+	for _, name := range nativeOnlyBuildAssets {
+		if err := os.Remove(filepath.Join(dir, filepath.FromSlash(name))); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
+	return fs.WalkDir(webBuildAssets, "_build_assets_web", func(path string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+		data, err := webBuildAssets.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		target := filepath.Join(dir, filepath.FromSlash(strings.TrimPrefix(path, "_build_assets_web/")))
+		return os.WriteFile(target, data, 0o644)
+	})
+}
+
 // defaultProductName is the placeholder that the product name flags default to.
 const defaultProductName = "My Product"
 
@@ -178,6 +208,11 @@ func GenerateBuildAssets(options *BuildAssetsOptions) error {
 	if err != nil {
 		return err
 	}
+	if !options.Native {
+		if err := useWebBuildAssets(options.Dir); err != nil {
+			return err
+		}
+	}
 	// A native project's icon is build/appicon.png on every platform. These two are the
 	// Wails logo, and macOS would use them whatever that picture was. A project that wants
 	// a Mac icon of its own from Icon Composer adds build/appicon.icon, which then wins.
@@ -229,13 +264,16 @@ type FileAssociation struct {
 type UpdateConfig struct {
 	TemplateEnrichment
 	UpdateBuildAssetsOptions
+	// Native is read from the project's config: a native project's assets differ.
+	Native           bool
 	FileAssociations []FileAssociation `yaml:"fileAssociations"`
 	Protocols        []ProtocolConfig  `yaml:"protocols,omitempty"`
 }
 
 // WailsConfig defines the structure for a Wails configuration.
 type WailsConfig struct {
-	Info struct {
+	Native bool `yaml:"native,omitempty"`
+	Info   struct {
 		CompanyName       string `yaml:"companyName"`
 		ProductName       string `yaml:"productName"`
 		ProductIdentifier string `yaml:"productIdentifier"`
@@ -301,6 +339,7 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		}
 		config.FileAssociations = wailsConfig.FileAssociations
 		config.Protocols = wailsConfig.Protocols
+		config.Native = wailsConfig.Native
 	}
 
 	config.UpdateBuildAssetsOptions = *options
@@ -515,10 +554,10 @@ func mergeBackupPlists(backups []plistBackup) error {
 		// Merge: start with backup (user's content), apply new values on top
 		mergeMaps(backupDict, newDict)
 
-		// With nothing to change the file keeps its bytes, or running this rewrites
+		// In a native project, with nothing to change the file keeps its bytes, or running this rewrites
 		// every plist in a project just by formatting them differently.
 		var original map[string]any
-		if _, err := plist.Unmarshal(backupContent, &original); err == nil && reflect.DeepEqual(original, backupDict) {
+		if _, err := plist.Unmarshal(backupContent, &original); err == nil && nativeProject(defaultProjectConfig) && reflect.DeepEqual(original, backupDict) {
 			if err := os.WriteFile(backup.originalPath, backupContent, 0o644); err != nil {
 				return fmt.Errorf("failed to restore plist %s: %w", backup.originalPath, err)
 			}

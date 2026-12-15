@@ -325,7 +325,7 @@ func wrapTask(action string, otherArgs []string) error {
 	term.Header(title(action))
 
 	// Packaging finds makensis by name, and winget installs it off PATH.
-	if folder := nsis.Folder(); folder != "" {
+	if folder := nsis.Folder(); folder != "" && nativeProject(defaultProjectConfig) {
 		os.Setenv("PATH", folder+string(os.PathListSeparator)+os.Getenv("PATH"))
 	}
 
