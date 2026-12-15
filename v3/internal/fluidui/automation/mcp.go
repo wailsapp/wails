@@ -166,8 +166,7 @@ func ServeStdio(ctx context.Context, h Handler) error {
 func HTTPHandler(h Handler) http.Handler {
 	s := NewServer(h)
 	transport := mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server { return s }, &mcp.StreamableHTTPOptions{
-		JSONResponse: true, SessionTimeout: 5 * time.Minute, MaxRequestBodyBytes: 1 << 20,
-		PropagateRequestCancellation: true,
+		JSONResponse: true, SessionTimeout: 5 * time.Minute,
 	})
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !localRequest(r) {
@@ -178,9 +177,13 @@ func HTTPHandler(h Handler) http.Handler {
 			http.NotFound(w, r)
 			return
 		}
+		r.Body = http.MaxBytesReader(w, r.Body, maxRequestBytes)
 		transport.ServeHTTP(w, r)
 	})
 }
+
+// maxRequestBytes bounds one MCP request body.
+const maxRequestBytes = 1 << 20
 
 func localRequest(r *http.Request) bool {
 	peer, _, err := net.SplitHostPort(r.RemoteAddr)

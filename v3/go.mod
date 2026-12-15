@@ -20,7 +20,7 @@ require (
 	github.com/hajimehoshi/bitmapfont/v4 v4.2.0
 	github.com/leaanthony/clir v1.7.0
 	github.com/leaanthony/dmg v0.0.0-20260731074841-5c28840cf819
-	github.com/modelcontextprotocol/go-sdk v1.7.0
+	github.com/modelcontextprotocol/go-sdk v1.6.1
 	github.com/pterm/pterm v0.12.82
 	github.com/stretchr/testify v1.11.1
 	github.com/tc-hib/winres v0.3.1
@@ -37,7 +37,6 @@ require (
 	github.com/go-git/go-billy/v5 v5.9.0 // indirect
 	github.com/go-git/go-git/v5 v5.19.2 // indirect
 	github.com/pierrec/lz4/v4 v4.1.29 // indirect
-	golang.org/x/time v0.15.0 // indirect
 )
 
 require (
