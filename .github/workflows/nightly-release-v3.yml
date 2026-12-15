@@ -89,13 +89,18 @@ jobs:
         case "$EVENT_SCHEDULE" in
           '0 9 * * 0'|'0 10 * * 0')
             CHANNEL=fortnightly; REF=master
-            SYD_HOUR="$(TZ=Australia/Sydney date +%H)"
-            SYD_DAY="$(TZ=Australia/Sydney date +%u)"
+            # Judge the scheduled slot, not the start time: GitHub often starts
+            # scheduled runs late, and a start past 21:00 Sydney would skip a due
+            # release. The slot is today's UTC date at the cron's hour (both
+            # crons are Sunday 09:00/10:00 UTC, so the UTC date never rolls).
+            SLOT_UTC="$(date -u +%F) $(printf '%02d' "$(echo "$EVENT_SCHEDULE" | cut -d' ' -f2)"):00 UTC"
+            SYD_HOUR="$(TZ=Australia/Sydney date -d "$SLOT_UTC" +%H)"
+            SYD_DAY="$(TZ=Australia/Sydney date -d "$SLOT_UTC" +%u)"
             if [ "$SYD_HOUR" != "$FORTNIGHTLY_HOUR_SYDNEY" ] || [ "$SYD_DAY" != "$FORTNIGHTLY_DAY_SYDNEY" ]; then
               PROCEED=false
               echo "Not release time in Sydney (day=$SYD_DAY hour=$SYD_HOUR); skipping this DST-twin cron."
             else
-              SYD_DATE="$(TZ=Australia/Sydney date +%F)"
+              SYD_DATE="$(TZ=Australia/Sydney date -d "$SLOT_UTC" +%F)"
               DAYS=$(( ( $(date -u -d "$SYD_DATE" +%s) - $(date -u -d "$FORTNIGHTLY_ANCHOR_SYDNEY" +%s) ) / 86400 ))
               if (( DAYS % 14 != 0 )); then
                 PROCEED=false
