@@ -28,13 +28,12 @@ defer r.Close() // also closes b; GPU layers retain their shared font cache
 Configure the options when creating each backend, including inside a density-aware `stage.Stage.ResizeRendererWithScale` callback. Keep rendering and measurement on the UI goroutine. Font choices are immutable for a backend's lifetime; create a new backend to change them. `FontFile.Index` is zero-based and only selects a face within that file, not a style or weight. Invalid explicit paths, invalid indices and fatal font-parser errors fail construction. Bundle licensed fallback fonts for deterministic coverage; use system fonts when local installation differences are acceptable.
 
 For browser or packaged applications, `FontData` supplies primary bytes and
-`FallbackFontData` accepts embedded fonts without a filesystem:
+`FallbackFontData` accepts embedded fonts without a filesystem. For example, with
+fonts you bundle yourself:
 
 ```go
-import "github.com/wailsapp/wails/v3/internal/fluidui/assets/cjk"
-
 options := gpudraw.Options{
-    FallbackFontData: []gpudraw.FontData{{Bytes: cjk.Regular}},
+    FallbackFontData: []gpudraw.FontData{{Bytes: myFallbackFont}},
 }
 ```
 
@@ -44,13 +43,28 @@ fallbacks in order, then optional system discovery. Embedded faces are local to
 each backend and do not use the optional shared `FontCache`. Invalid bytes and
 indices fail construction; embedded faces also participate in optional hinting.
 
-The optional `assets/cjk` package contains unmodified Noto Sans CJK SC Regular
-2.004 under the SIL Open Font License. It adds 15.7 MiB before compression only
-when imported, as the browser demo does. It covers Han, kana and Hangul, with
-Simplified Chinese regional forms for shared Han characters; it is not universal
-Unicode coverage. Applications needing different regional forms or scripts can
-supply other licensed faces. Provenance, checksum and the license live alongside
-the asset. The browser build copies its license and source notice beside WASM.
+The optional `assets/cjk` package locates unmodified Noto Sans CJK SC Regular
+2.004 under the SIL Open Font License. The 15.7 MiB font is not in the
+repository or in your binary: it is fetched on first use from a pinned URL
+(`cjk.URL`, by default jsDelivr serving the `Sans2.004` tag of
+notofonts/noto-cjk) and checked against a pinned SHA-256 (`cjk.SHA256`).
+Self-hosters can set `cjk.URL` to their own copy, which must serve the same
+bytes. It covers Han, kana and Hangul, with Simplified Chinese regional forms for
+shared Han characters; it is not universal Unicode coverage. Applications
+needing different regional forms or scripts can supply other licensed faces.
+
+In the browser, `cjk.Fetch(url, done)` loads without blocking, using the browser
+Cache API so later visits skip the download. Because font choices are immutable
+for a backend, the browser demo starts the download after its first frame, then
+builds a new backend with the font and lays out again
+(`stage.Stage.RebuildRenderer`); text renders with the primary and system fonts
+until then. Its page accepts `?cjkfont=URL` to use another URL, or `?cjkfont=off`
+to skip the download. Outside the browser, `cjk.Load(ctx, download)` reads
+`os.UserCacheDir()/wails/fluidui/fonts`, downloading and verifying the font when
+`download` is true and it is missing. The tests that need the font skip unless it
+is cached; set `FLUIDUI_FETCH_FONTS=1` to let them download it. Provenance,
+checksum and the license live alongside the package. The browser build copies the
+license and source notice beside WASM.
 
 The primary font supplies line metrics and the shared baseline. Supported primary text takes the existing shaping path, preserving Latin metrics and pixels. Missing characters resolve as whole extended grapheme clusters: a Japanese base plus combining mark or an emoji sequence is never assigned separate fonts. Explicit fallbacks are tried in order, followed by system candidates covering the whole cluster. System selection considers weight and prefers supported color fonts for emoji presentation. Explicit files retain their order, including for emoji; text presentation selectors keep the primary when it has coverage. If no candidate covers a cluster, the primary font renders it, potentially with missing-glyph boxes.
 

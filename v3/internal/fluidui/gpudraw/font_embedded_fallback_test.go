@@ -1,7 +1,9 @@
 package gpudraw
 
 import (
+	"context"
 	"errors"
+	"os"
 	"strings"
 	"testing"
 
@@ -11,8 +13,20 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/internal/glyphmask"
 )
 
+// cjkRegular returns the optional CJK font from the local cache. It downloads it
+// only when FLUIDUI_FETCH_FONTS=1; otherwise the test is skipped.
+func cjkRegular(t *testing.T) []byte {
+	t.Helper()
+	data, err := cjk.Load(context.Background(), os.Getenv("FLUIDUI_FETCH_FONTS") == "1")
+	if err != nil {
+		t.Skipf("CJK font not available (%v); set FLUIDUI_FETCH_FONTS=1 to download and cache it", err)
+	}
+	return data
+}
+
 func TestEmbeddedFallbackRegistersHintedSource(t *testing.T) {
-	options := Options{FallbackFontData: []FontData{{Bytes: cjk.Regular}}}
+	regular := cjkRegular(t)
+	options := Options{FallbackFontData: []FontData{{Bytes: regular}}}
 	plain, err := newFontCacheWithOptions(options)
 	if err != nil {
 		t.Fatal(err)
@@ -31,8 +45,9 @@ func TestEmbeddedFallbackRegistersHintedSource(t *testing.T) {
 }
 
 func TestEmbeddedFallbackSelectsRealCJKGlyphs(t *testing.T) {
+	regular := cjkRegular(t)
 	f, err := newFontCacheWithOptions(Options{FontData: assets.Manrope,
-		FallbackFontData: []FontData{{Bytes: cjk.Regular}},
+		FallbackFontData: []FontData{{Bytes: regular}},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -75,9 +90,10 @@ func TestEmbeddedFallbackRejectsMalformedDataAndCollectionIndex(t *testing.T) {
 }
 
 func TestEmbeddedFallbackFollowsExplicitFileOrder(t *testing.T) {
+	regular := cjkRegular(t)
 	f, err := newFontCacheWithOptions(Options{
 		FallbackFonts:    []FontFile{{Path: "../assets/Manrope.ttf"}},
-		FallbackFontData: []FontData{{Bytes: assets.Manrope}, {Bytes: cjk.Regular}},
+		FallbackFontData: []FontData{{Bytes: assets.Manrope}, {Bytes: regular}},
 	})
 	if err != nil {
 		t.Fatal(err)

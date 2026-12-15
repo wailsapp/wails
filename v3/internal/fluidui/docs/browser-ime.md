@@ -44,7 +44,7 @@ verifies all of the following:
 - No browser page errors occur.
 
 The captures include the operating-system popup and the committed field.
-The demo imports an optional embedded CJK fallback, so these captures contain
+The demo downloads an optional CJK fallback font on first use, so these captures contain
 readable Han glyphs. See [Font fallback](font-fallback.md) for custom applications.
 
 ## Evidence and limits
