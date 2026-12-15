@@ -24,7 +24,7 @@ class ThemeGenerationTests(unittest.TestCase):
     def test_checked_in_tokens_reproduce_generated_go(self):
         snapshot = json.loads((generator.ROOT/'reference/upstream/theme-presets.json').read_text())
         tweakcn = json.loads((generator.ROOT/'reference/upstream/tweakcn-presets.json').read_text())
-        self.assertEqual(generator.generate(snapshot, tweakcn), (generator.ROOT/'theme_presets.go').read_bytes())
+        self.assertEqual(generator.generate(snapshot, tweakcn), (generator.ROOT.parent.parent/'pkg/fluidui/theme_presets.go').read_bytes())
 
     def test_radius_units_and_invalid_values(self):
         for css, expected in {'0': 0, '0px': 0, '1.4rem': 22.4, '.35rem': 5.6, '12px': 12}.items():
@@ -44,6 +44,12 @@ class ThemeGenerationTests(unittest.TestCase):
         del values['sidebar-ring']
         with self.assertRaises(KeyError):
             generator.theme_lines(values, 'dark')
+
+    def test_focus_rings_reach_three_to_one(self):
+        ring = generator.focus_ring('oklch(0.708 0 0)', ['oklch(1 0 0)', 'oklch(0.97 0 0)'])
+        self.assertGreaterEqual(generator.contrast(ring, 'oklch(1 0 0)'), 3)
+        self.assertGreaterEqual(generator.contrast(ring, 'oklch(0.97 0 0)'), 3)
+        self.assertEqual(generator.focus_ring('oklch(0.5 0 0)', ['oklch(1 0 0)']), 'oklch(0.5 0 0)')
 
     def test_duplicate_presets_are_rejected(self):
         snapshot = json.loads((generator.ROOT/'reference/upstream/theme-presets.json').read_text())

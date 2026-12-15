@@ -129,3 +129,20 @@ func TestNeutralColorsAndChartOverrides(t *testing.T) {
 		t.Fatal("dark chart override lost")
 	}
 }
+
+// Every preset's focus ring keeps 3:1 against the surfaces it is drawn on, in
+// light and dark, as WCAG asks of a focus indicator.
+func TestEveryPresetsFocusRingMeetsThreeToOne(t *testing.T) {
+	for preset, modes := range themePresets {
+		for _, theme := range modes {
+			for name, surface := range map[string]color.NRGBA{"background": theme.Background, "card": theme.Card, "muted": theme.Muted, "popover": theme.Popover} {
+				if ratio := contrast(theme.Ring, surface); ratio < 3 {
+					t.Errorf("%s dark=%t: ring %v on %s %v is %.2f:1", preset, theme.Dark, theme.Ring, name, surface, ratio)
+				}
+			}
+			if ratio := contrast(theme.SidebarRing, theme.Sidebar); ratio < 3 {
+				t.Errorf("%s dark=%t: sidebar ring %v on %v is %.2f:1", preset, theme.Dark, theme.SidebarRing, theme.Sidebar, ratio)
+			}
+		}
+	}
+}
