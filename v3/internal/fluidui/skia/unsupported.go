@@ -58,3 +58,15 @@ func NewWithProfile(string, int, int, Profile) (*Surface, error) { return nil, e
 const LibraryName = ""
 
 func DefaultProfile() Profile { return ChromiumLinux }
+
+// Options mirrors the native options so cross-platform code compiles. Creating a
+// Skia surface on this platform always fails with an error; the browser renders
+// through the GPU backend.
+type Options struct {
+	Library, FontFile string
+	// Profile defaults to DefaultProfile().
+	Profile Profile
+}
+
+// DefaultLibrary is empty: there is no Skia library on this platform.
+func DefaultLibrary() string { return "" }

@@ -91,6 +91,7 @@ func run() error {
 	cjkStarted := false
 	tick := func() bool {
 		if data := cjkFont.Swap(nil); data != nil {
+			log.Printf("CJK fallback font loaded (%d bytes)", len(*data))
 			surface.Options.FallbackFontData = []gpudraw.FontData{{Bytes: *data}}
 			surface.Rebuild()
 			game.RebuildRenderer()
@@ -142,7 +143,7 @@ func run() error {
 				ReducedMotion      bool                 `json:"reducedMotion"`
 				Selection          [2]int               `json:"selection"`
 				GraphicsGeneration uint64               `json:"graphicsGeneration"`
-			}{app.View().Inspect(), app.Dark, app.View().ReducedMotion, [2]int{anchor, caret}, gpu.GraphicsContextGeneration()})
+			}{app.View().Inspect(), game.Renderer.Theme.Dark, app.View().ReducedMotion, [2]int{anchor, caret}, gpu.GraphicsContextGeneration()})
 			snapshot = string(data)
 			js.Global().Call("fluiduiReady")
 		}

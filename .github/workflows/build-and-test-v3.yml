@@ -334,9 +334,19 @@ jobs:
           name: runtime-build-artifacts
           path: v3/internal/runtime/desktop/@wailsio/runtime/
 
+      - name: Build the FluidUI browser demo (js/wasm)
+        working-directory: v3
+        env:
+          GOOS: js
+          GOARCH: wasm
+          CGO_ENABLED: "0"
+        run: go build -o /dev/null ./internal/fluidui/cmd/fluidui-web
+
       - name: Run FluidUI tests (Xvfb, Mesa llvmpipe)
         working-directory: v3
         env:
+          # The CJK fallback font is downloaded and verified on first use.
+          FLUIDUI_FETCH_FONTS: "1"
           FLUIDUI_NATIVE_TESTS: "1"
           WAILS_FLUIDUI_SOFTWARE: "1"
           LIBGL_ALWAYS_SOFTWARE: "1"
