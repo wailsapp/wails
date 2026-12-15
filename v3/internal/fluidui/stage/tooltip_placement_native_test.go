@@ -67,7 +67,7 @@ func TestTooltipPlacementNativeSidesCollisionsAndArrows(t *testing.T) {
 
 func checkTooltipPlacementNative(t *testing.T, r *fluidui.Renderer, backend *gpudraw.Backend, tc tooltipPlacementNativeCase, scale float64) {
 	t.Helper()
-	app := fluidui.NewUI()
+	app := newTooltipNativeUI()
 	if err := app.Add(&fluidui.Widget{ID: "trigger", Kind: fluidui.ButtonKind, Bounds: tc.anchor, Tooltip: "Placement help", TooltipOptions: &tc.options}); err != nil {
 		t.Fatal(err)
 	}
@@ -79,7 +79,13 @@ func checkTooltipPlacementNative(t *testing.T, r *fluidui.Renderer, backend *gpu
 		t.Fatal("GPU readback did not contain the opaque background")
 	}
 	writeTooltipPlacementNativeCapture(t, r.Theme.Dark, scale, tc.name, after)
-	assertTooltipPlacementNativeBody(t, after, tc.want, r.Theme.Foreground, scale)
+	// The bubble is the text colour on a light theme and the popover surface on a dark one,
+	// so that it is not a bright flash there (see tooltipFill).
+	fill := r.Theme.Foreground
+	if r.Theme.Dark {
+		fill = r.Theme.Popover
+	}
+	assertTooltipPlacementNativeBody(t, after, tc.want, fill, scale)
 	for _, side := range []fluidui.TooltipSide{fluidui.TooltipTop, fluidui.TooltipBottom, fluidui.TooltipLeft, fluidui.TooltipRight} {
 		band := tooltipPlacementNativeBand(tc.want, side, 1, 6, scale)
 		changed := tooltipPlacementNativeChanged(before, after, band)
@@ -96,6 +102,7 @@ func checkTooltipPlacementNative(t *testing.T, r *fluidui.Renderer, backend *gpu
 }
 
 func tooltipPlacementNativeFrame(app *fluidui.UI, r *fluidui.Renderer, backend *gpudraw.Backend) *image.RGBA {
+	app.StepTooltips()
 	r.Clear()
 	app.Draw(r)
 	frame := image.NewRGBA(backend.Image().Bounds())

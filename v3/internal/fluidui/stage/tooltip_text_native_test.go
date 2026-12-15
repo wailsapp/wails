@@ -71,7 +71,7 @@ func newTooltipTextNativeFixture(t *testing.T, theme fluidui.Theme, scale float6
 		t.Fatal(err)
 	}
 	t.Cleanup(r.Close)
-	f := &tooltipTextNativeFixture{ui: fluidui.NewUI(), renderer: r, backend: backend, scale: scale}
+	f := &tooltipTextNativeFixture{ui: newTooltipNativeUI(), renderer: r, backend: backend, scale: scale}
 	f.trigger = &fluidui.Widget{ID: "trigger", Kind: fluidui.ButtonKind, Bounds: fluidui.Rect{X: 30, Y: 24, W: 80, H: 32}, Text: "Help", Tooltip: text,
 		TooltipOptions: &fluidui.TooltipOptions{Side: fluidui.TooltipBottom, MaxWidth: 220, CollisionPadding: 8}}
 	covered := &fluidui.Widget{ID: "covered", Kind: fluidui.ButtonKind, Variant: fluidui.Ghost, Bounds: fluidui.Rect{X: 8, Y: 66, W: 384, H: 250}, OnEvent: func(e fluidui.Event) {
@@ -88,6 +88,7 @@ func newTooltipTextNativeFixture(t *testing.T, theme fluidui.Theme, scale float6
 }
 
 func (f *tooltipTextNativeFixture) frame(width int) *image.RGBA {
+	f.ui.StepTooltips()
 	f.renderer.Clear()
 	f.ui.DrawViewport(f.renderer, fluidui.Rect{W: float64(width), H: 360})
 	frame := image.NewRGBA(f.backend.Image().Bounds())
@@ -166,7 +167,9 @@ func tooltipTextNativeInkRows(frame *image.RGBA, body image.Rectangle, scale flo
 	lines, previous := 0, false
 	// Stay clear of rounded corners, but include three pixels of the expected
 	// horizontal padding so text that overflows the content box is observable.
-	for y := body.Min.Y; y < body.Max.Y; y++ {
+	// A dark popover has a 1px outline along its edge: it is not text.
+	edge := int(math.Ceil(scale))
+	for y := body.Min.Y + edge; y < body.Max.Y-edge; y++ {
 		active := false
 		for x := body.Min.X + int(9*scale); x < body.Max.X-int(9*scale); x++ {
 			if frame.RGBAAt(x, y) != fill {
@@ -195,7 +198,10 @@ func assertTooltipTextNativeReflowInput(t *testing.T, f *tooltipTextNativeFixtur
 	if tooltipPlacementNativeChanged(before, f.frame(width), body) != 0 || f.clicks != 0 {
 		t.Fatal("reflowed tooltip content lost visibility or activated the covered button")
 	}
+	// The first move out of the content opens a pointer-grace polygon (as in Radix); the next
+	// move outside it closes the tooltip.
 	f.ui.PointerMove(0, 350)
+	f.ui.PointerMove(0, 349)
 	f.ui.PointerDown(x, y)
 	f.ui.PointerUp(x, y)
 	if f.clicks != 1 {
@@ -209,7 +215,7 @@ func assertTooltipTextNativeShortBody(t *testing.T, f *tooltipTextNativeFixture,
 	f.trigger.Tooltip = text
 	textWidth, _ := f.renderer.Measure(text, 12, 400)
 	bounds := fluidui.Rect{X: 70 - (textWidth+24)/2, Y: 66, W: textWidth + 24, H: 28}
-	crop := tooltipTextNativePixelBounds(bounds, f.scale)
+	crop := tooltipTextNativePixelBounds(bounds, f.scale, f.renderer.Theme.Dark)
 	for _, maxWidth := range []float64{0, 220} {
 		f.trigger.TooltipOptions.MaxWidth = maxWidth
 		f.ui.AnimationTime = 10
@@ -245,7 +251,7 @@ func assertTooltipTextNativeSoftHyphen(t *testing.T, f *tooltipTextNativeFixture
 		actual := f.frame(400)
 		writeTooltipPlacementNativeCapture(t, f.renderer.Theme.Dark, f.scale, fmt.Sprintf("text-soft-hyphen-broken-%t", broken), actual)
 		bounds := fluidui.Rect{X: 70 - width/2, Y: 66, W: width, H: height}
-		crop := tooltipTextNativePixelBounds(bounds, f.scale)
+		crop := tooltipTextNativePixelBounds(bounds, f.scale, f.renderer.Theme.Dark)
 		expected := tooltipTextNativeHyphenReference(f, bounds, broken, true)
 		if tooltipPlacementNativeChanged(actual, expected, crop) != 0 {
 			t.Errorf("soft-hyphen rendering differs from explicit Inter glyphs, broken=%t", broken)
@@ -262,12 +268,17 @@ func tooltipTextNativeHyphenReference(f *tooltipTextNativeFixture, bounds fluidu
 		f.renderer.Tooltip(bounds, "encyclopedia")
 	} else {
 		f.renderer.Tooltip(bounds, "")
+		// The text colour of a tooltip: the page's on a light theme, the popover's on a dark one.
+		ink := f.renderer.Theme.Background
+		if f.renderer.Theme.Dark {
+			ink = f.renderer.Theme.PopoverForeground
+		}
 		first := "encyclo"
 		if showHyphen {
 			first += "\u2010"
 		}
 		for i, line := range []string{first, "pedia"} {
-			f.renderer.Text(fluidui.Rect{X: bounds.X + 12, Y: bounds.Y + 6 + float64(16*i), W: bounds.W - 24, H: 16}, line, 12, 400, f.renderer.Theme.Background, false)
+			f.renderer.Text(fluidui.Rect{X: bounds.X + 12, Y: bounds.Y + 6 + float64(16*i), W: bounds.W - 24, H: 16}, line, 12, 400, ink, false)
 		}
 	}
 	frame := image.NewRGBA(f.backend.Image().Bounds())
@@ -275,6 +286,13 @@ func tooltipTextNativeHyphenReference(f *tooltipTextNativeFixture, bounds fluidu
 	return frame
 }
 
-func tooltipTextNativePixelBounds(bounds fluidui.Rect, scale float64) image.Rectangle {
+// tooltipTextNativePixelBounds is the physical pixel box compared against the legacy manual
+// tooltip. That one paints its bottom arrow over the last 3px of the body; on a dark theme the
+// body has an outline, which the arrow covers there and the attached tooltip keeps (its arrow
+// is drawn apart), so a dark comparison stops short of it.
+func tooltipTextNativePixelBounds(bounds fluidui.Rect, scale float64, dark bool) image.Rectangle {
+	if dark {
+		bounds.H -= 3
+	}
 	return image.Rect(int(math.Ceil(bounds.X*scale)), int(math.Ceil(bounds.Y*scale)), int(math.Floor((bounds.X+bounds.W)*scale)), int(math.Floor((bounds.Y+bounds.H)*scale)))
 }

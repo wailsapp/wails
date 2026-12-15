@@ -132,7 +132,10 @@ func assertTooltipNativeClickProtection(t *testing.T, f *tooltipInteractionNativ
 	if f.coveredClicks != 0 {
 		t.Fatal("clicking tooltip content activated the covered button")
 	}
+	// Leaving the content opens a pointer-grace polygon toward the trigger, as in Radix; the
+	// next move that falls outside it closes the tooltip.
 	f.ui.PointerMove(0, 0)
+	f.ui.PointerMove(0, 1)
 	if !bytes.Equal(hidden, f.pixels(t)) {
 		t.Fatal("moving outside the trigger, content and gap did not dismiss the tooltip")
 	}
@@ -160,14 +163,29 @@ func assertTooltipNativeScrollDismissal(t *testing.T, f *tooltipInteractionNativ
 	if !bytes.Equal(hidden, f.pixels(t)) {
 		t.Fatal("wheel did not dismiss tooltip pixels")
 	}
-	f.ui.AnimationTime = 3.3
-	if !bytes.Equal(hidden, f.pixels(t)) {
-		t.Fatal("tooltip reopened before the post-scroll quiet delay")
-	}
+	// A tooltip dismissed by scrolling stays dismissed while the pointer rests on its
+	// trigger, however long that is; it comes back when the pointer leaves and returns.
 	f.ui.AnimationTime = 3.5
-	if !bytes.Equal(visible, f.pixels(t)) {
-		t.Fatal("tooltip did not recover after the post-scroll quiet delay")
+	if !bytes.Equal(hidden, f.pixels(t)) {
+		t.Fatal("dismissed tooltip reopened under a resting pointer")
 	}
+	f.ui.PointerMove(0, 0)
+	f.ui.PointerMove(0, 1)
+	f.ui.AnimationTime = 4
+	f.ui.PointerMove(90, 90)
+	f.ui.AnimationTime = 4.71
+	if !bytes.Equal(visible, f.pixels(t)) {
+		t.Fatal("tooltip did not recover after the pointer left and returned")
+	}
+}
+
+// newTooltipNativeUI is a UI with the 700ms tooltip open delay these tests are written
+// around (Radix's default). The library's own default is no delay, so it is set here, and
+// the tests advance AnimationTime and step tooltips themselves before each frame.
+func newTooltipNativeUI() *fluidui.UI {
+	ui := fluidui.NewUI()
+	ui.TooltipTiming.OpenDelay = 700 * time.Millisecond
+	return ui
 }
 
 type tooltipInteractionNative struct {
@@ -195,7 +213,7 @@ func newTooltipInteractionNative(t *testing.T, theme fluidui.Theme, scale float6
 		t.Fatal(err)
 	}
 	t.Cleanup(renderer.Close)
-	f := &tooltipInteractionNative{ui: fluidui.NewUI(), renderer: renderer, backend: backend, scale: scale}
+	f := &tooltipInteractionNative{ui: newTooltipNativeUI(), renderer: renderer, backend: backend, scale: scale}
 	f.trigger = &fluidui.Widget{ID: "trigger", Kind: fluidui.ButtonKind, Bounds: fluidui.Rect{X: 40, Y: 76, W: 100, H: 32}, Text: "Hover", Tooltip: "Tooltip help", TooltipBounds: fluidui.Rect{X: 20, Y: 36, W: 140, H: 28}}
 	covered := &fluidui.Widget{ID: "covered", Kind: fluidui.ButtonKind, Variant: fluidui.Ghost, Bounds: f.trigger.TooltipBounds, Text: "Covered button", OnEvent: func(e fluidui.Event) {
 		if e.Type == fluidui.Click {
@@ -212,6 +230,7 @@ func newTooltipInteractionNative(t *testing.T, theme fluidui.Theme, scale float6
 
 func (f *tooltipInteractionNative) pixels(t *testing.T) []byte {
 	t.Helper()
+	f.ui.StepTooltips()
 	f.renderer.Clear()
 	f.ui.Draw(f.renderer)
 	frame := image.NewRGBA(f.backend.Image().Bounds())
