@@ -1,5 +1,8 @@
-// Package data stores Go structs in a database, with no SQL. The struct is the
-// unit: the one a form edits, a list shows and an action is given is the one that is
+// Package data stores Go structs in a database, with no SQL.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
+//
+// The struct is the unit: the one a form edits, a list shows and an action is given is the one that is
 // stored, so a value can go straight from a window to the database.
 //
 //	type Note struct {

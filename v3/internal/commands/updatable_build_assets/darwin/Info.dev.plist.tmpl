@@ -11,7 +11,7 @@
             <string>{{.ProductIdentifier}}</string>
         <key>CFBundleVersion</key>
             <string>{{.ProductVersion}}</string>
-        {{- if .ProductComments}}
+        {{- if or (not .Native) .ProductComments}}
         <key>CFBundleGetInfoString</key>
             <string>{{.ProductComments}}</string>
         {{- end}}

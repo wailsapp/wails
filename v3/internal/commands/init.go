@@ -268,20 +268,27 @@ func initWithWizard(options *flags.Init, runWizard func(*flags.Init) (*setupwiza
 		}
 	}
 
+	// Native projects only: web projects keep the values they were given.
+	nativeTemplate := templates.IsNative(options.TemplateName)
 	var placeholdersLeft []string
-	if !options.UI {
+	if nativeTemplate && !options.UI {
 		placeholdersLeft = fillInitPlaceholders(options)
 	}
 
 	// Refused here, because go mod tidy would say so after the copy, leaving a
 	// half-made project behind.
-	if err := modulename.Check(options.ModulePath); err != nil {
-		return err
+	if nativeTemplate {
+		if err := modulename.Check(options.ModulePath); err != nil {
+			return err
+		}
 	}
 
 	template, err := templates.Install(options)
 	if err != nil {
-		return plainInstallError(err)
+		if nativeTemplate {
+			err = plainInstallError(err)
+		}
+		return err
 	}
 
 	if template == nil {

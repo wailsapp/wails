@@ -22,8 +22,8 @@ type Init struct {
 	SkipWarning        bool   `name:"s" description:"Skips the warning message when using remote templates"`
 	UseInterfaces      bool   `description:"Generate TypeScript interfaces instead of classes for bindings" default:"true"`
 	UI                 bool   `name:"ui" description:"Launch the interactive project setup wizard in the browser"`
-	NoGit              bool   `name:"no-git" description:"Native templates: do not start a Git repository"`
-	Look               string `name:"look" description:"Native templates: the look to start from, borealis or australis"`
+	NoGit              bool   `name:"no-git" description:"FluidUI templates: do not start a Git repository"`
+	Look               string `name:"look" description:"FluidUI templates: the look to start from, borealis or australis"`
 	JSON               bool   `name:"json" description:"With -l, print the templates as JSON"`
 
 	TemplateFromDefaults      bool

@@ -40,8 +40,7 @@ func checkPlatformDependencies(result map[string]string, ok *bool, native bool) 
 	// Check for xcode command line tools
 	output, err := exec.Command("xcode-select", "-v").Output()
 	cliToolsVersion := "N/A. Install by running: `xcode-select --install`"
-	// xcode-select is part of macOS, so that it answers says nothing about the tools.
-	if err != nil || exec.Command("xcode-select", "-p").Run() != nil {
+	if err != nil {
 		*ok = false
 	} else {
 		cliToolsVersion = strings.TrimPrefix(string(output), "xcode-select version ")

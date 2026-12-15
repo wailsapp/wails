@@ -4,6 +4,8 @@ package application
 // callback runs on the Wails main thread after native window configuration.
 // It must return promptly. macOS hosts render on a worker; Linux GTK4 hosts
 // render in the widget's frame callback with its GL context current.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 type NativeContentOptions struct {
 	Attach func(*WebviewWindow) error
 	// Close cancels and joins rendering before calling done. It must never wait
@@ -29,6 +31,8 @@ type NativeContentOptions struct {
 }
 
 // EditAction is a command of an Edit menu.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 type EditAction int
 
 const (
@@ -46,6 +50,8 @@ type contentAxes struct{ width, height bool }
 
 // SizesToContent reports which sides of the window its content decides: what
 // FluidWindowOptions.SizeToContent left open.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 func (o WebviewWindowOptions) SizesToContent() (width, height bool) {
 	return o.sizeToContent.width, o.sizeToContent.height
 }
@@ -95,6 +101,8 @@ func (w *WebviewWindow) sizeToContent() {
 // depends on it. A side with no natural size keeps what the options already have, which
 // is the default size, or a view file's. area is the room on screen with the window's
 // own frame taken off, and can be empty.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 func (o WebviewWindowOptions) FitContent(area Rect, measure func(width, height int) (int, int)) (int, int) {
 	width, height := o.Width, o.Height
 	freeWidth, freeHeight := o.SizesToContent()

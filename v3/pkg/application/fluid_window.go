@@ -11,6 +11,8 @@ import (
 // Content is what a GPU window shows. A toolkit provides it, so that this package
 // needs none of it: an application that opens no GPU window links no renderer.
 // pkg/fluidui/window's Content and pkg/fluidui/view's Content are the usual ones.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 type Content interface {
 	// NewWindow opens the window. It fills in options.NativeContent, the hook that
 	// replaces a window's webview, may fill in what the caller left empty, and
@@ -24,6 +26,8 @@ type Content interface {
 // with the same default, so moving a window from the web to the GPU changes the
 // constructor and the content and nothing else. What only a web page can use, such as
 // URL, HTML or Zoom, is not here.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 type FluidWindowOptions struct {
 	// Content is what the window shows, and it is required.
 	Content Content
@@ -199,6 +203,8 @@ func (o FluidWindowOptions) webviewOptions() WebviewWindowOptions {
 // ErrorHandler or the logger, and to stderr, and a dialog tells someone who started
 // the application from a desktop. Either way the window returned is never shown, and
 // calls on it do nothing.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 func (wm *WindowManager) NewFluidWindow(options FluidWindowOptions) *WebviewWindow {
 	web := options.webviewOptions()
 	wm.app.warnGPUPlatformOptions(options)
@@ -262,12 +268,16 @@ func stderrIsRead() bool {
 // FilesDropped reports files dropped on a window with native content: the same
 // WindowFilesDropped event a web window has. x and y are logical pixels in the window,
 // and elementID is what they landed on.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 func (w *WebviewWindow) FilesDropped(paths []string, x, y int, elementID string) {
 	w.handleDragAndDropMessage(paths, &DropTargetDetails{X: x, Y: y, ElementID: elementID})
 }
 
 // ErrNoWebContent is what a call that needs a web page returns on a window that has
 // none, such as a GPU window.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 var ErrNoWebContent = errors.New("this window has no web content")
 
 // webOnly reports whether this window has no web page for a call to act on, and

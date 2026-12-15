@@ -25,23 +25,6 @@ func IsTerminal() bool {
 	return term.IsTerminal(int(os.Stdout.Fd())) && (os.Getenv("CI") != "true")
 }
 
-var plainOutput bool
-
-// PlainWhenPiped leaves colour, links and animation out of what follows when standard
-// output is not a terminal or NO_COLOR is set, so that a report can be read from a file
-// or pasted in an issue. It is for commands whose output is read by people: a tool that
-// parses output should not depend on the prefixes this removes.
-func PlainWhenPiped() {
-	if term.IsTerminal(int(os.Stdout.Fd())) && os.Getenv("NO_COLOR") == "" {
-		return
-	}
-	plainOutput = true
-	pterm.DisableStyling()
-}
-
-// Plain reports that PlainWhenPiped took effect.
-func Plain() bool { return plainOutput }
-
 type Spinner struct {
 	spinner *pterm.SpinnerPrinter
 }
@@ -141,10 +124,6 @@ func Println(s string) {
 }
 
 func Hyperlink(url, text string) string {
-	if plainOutput {
-		return text
-	}
-
 	// OSC 8 sequence to start a clickable link
 	linkStart := "\x1b]8;;"
 

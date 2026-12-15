@@ -48,8 +48,6 @@ func enableWakeFor(directory string) {
 }
 
 func main() {
-	// Colour is for a terminal: piped into a file, a log or an issue it is escape codes.
-	term.PlainWhenPiped()
 	if directory, err := os.Getwd(); err == nil {
 		enableWakeFor(directory)
 	}
@@ -58,12 +56,15 @@ func main() {
 	if os.Getenv("WAILS_MCP_CHILD") == "1" {
 		commands.DisableFooter = true
 	}
-	// A task runs wails3 again, for each step: only the command someone typed signs off.
-	if os.Getenv(nestedEnv) != "" {
-		commands.DisableFooter = true
+	// With FluidUI on, a task runs wails3 again for each step: only the command someone
+	// typed signs off.
+	if features.FluidUIEnabled() {
+		if os.Getenv(nestedEnv) != "" {
+			commands.DisableFooter = true
+		}
+		_ = os.Setenv(nestedEnv, "1")
 	}
-	_ = os.Setenv(nestedEnv, "1")
-	app := clir.NewCli("wails3", "The Wails3 CLI", "v3")
+	app := clir.NewCli("wails", "The Wails3 CLI", "v3")
 	app.NewSubCommand("docs", "Open the docs").Action(openDocs)
 	app.NewSubCommandFunction("init", "Initialise a new project", commands.Init)
 	if features.FluidUIEnabled() {
@@ -197,7 +198,9 @@ func main() {
 		pkg.AddFlags(&pkgFlags)
 	} else {
 		pkg.AddFlags(&pkgFlags.Common)
-		pkg.StringFlag("tags", "Additional build tags to pass to the Go compiler (comma-separated)", &pkgFlags.Tags)
+		if features.FluidUIEnabled() {
+			pkg.StringFlag("tags", "Additional build tags to pass to the Go compiler (comma-separated)", &pkgFlags.Tags)
+		}
 	}
 	pkg.Action(func() error {
 		return commands.Package(&pkgFlags, pkg.OtherArgs())
@@ -361,28 +364,22 @@ func main() {
 }
 
 func printFooter() {
-	if commands.DisableFooter {
-		return
-	}
-	// Colour and links are for a terminal: leave them out when output is piped
-	// or NO_COLOR is set, so the footer reads cleanly in a file or a log.
-	plain := !term.IsTerminal() || os.Getenv("NO_COLOR") != ""
-	pterm.Println(footerText(plain))
-}
+	if !commands.DisableFooter {
+		docsLink := term.Hyperlink("https://v3.wails.io/getting-started/your-first-app/", "wails3 docs")
 
-// footerText returns the footer. The styles are applied once, here: handing a
-// styled message to a pterm.PrefixPrinter that has its own styles paints it twice.
-func footerText(plain bool) string {
-	docs, sponsor := "wails3 docs", "wails3 sponsor"
-	if plain {
-		return "\nNeed documentation? Run: " + docs + "\n" +
-			"\u2665  If Wails is useful to you or your company, please consider sponsoring the project: " + sponsor
+		pterm.Println(pterm.LightGreen("\nNeed documentation? Run: ") + pterm.LightBlue(docsLink))
+		// Check if we're in a teminal
+		printer := pterm.PrefixPrinter{
+			MessageStyle: pterm.NewStyle(pterm.FgLightGreen),
+			Prefix: pterm.Prefix{
+				Style: pterm.NewStyle(pterm.FgRed, pterm.BgLightWhite),
+				Text:  "♥ ",
+			},
+		}
+
+		linkText := term.Hyperlink("https://github.com/sponsors/leaanthony", "wails3 sponsor")
+		printer.Println("If Wails is useful to you or your company, please consider sponsoring the project: " + pterm.LightBlue(linkText))
 	}
-	docs = term.Hyperlink("https://v3.wails.io/getting-started/your-first-app/", docs)
-	sponsor = term.Hyperlink("https://github.com/sponsors/leaanthony", sponsor)
-	heart := pterm.BgLightWhite.Sprint(pterm.FgRed.Sprint(" \u2665  "))
-	return pterm.LightGreen("\nNeed documentation? Run: ") + pterm.LightBlue(docs) + "\n" +
-		heart + " " + pterm.LightGreen("If Wails is useful to you or your company, please consider sponsoring the project: ") + pterm.LightBlue(sponsor)
 }
 
 func openDocs() error {

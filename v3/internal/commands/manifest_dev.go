@@ -246,7 +246,7 @@ func runManifestDevContextWithOps(ctx context.Context, options *DevOptions, ops 
 	}
 	var freshRestart func()
 	// Phones run the app elsewhere, where the broker's loopback port is not.
-	if !options.Plan && !strings.HasPrefix(options.Target, "ios/") && !strings.HasPrefix(options.Target, "android/") {
+	if !options.Plan && nativeProject(options.Config) && !strings.HasPrefix(options.Target, "ios/") && !strings.HasPrefix(options.Target, "android/") {
 		if broker := keepStateAcrossRebuilds(&operations, options, output); broker != nil {
 			defer broker.Close()
 			freshRestart = func() { broker.Fresh(false) }

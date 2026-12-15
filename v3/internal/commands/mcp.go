@@ -27,6 +27,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/auth"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/wailsapp/wails/v3/internal/features"
 	"github.com/wailsapp/wails/v3/internal/templates"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 )
@@ -124,7 +125,10 @@ func (s *mcpServer) protocolServer() *mcp.Server {
 	if impl.Version == "" {
 		impl.Version = "development"
 	}
-	instructions := fmt.Sprintf("Wails project MCP session. Allowed root: %s. Session token: %s. Include the token in mutating and process-control tool arguments as `token`. The token is scoped to this server process and is not a substitute for user approval. To make an application, call wails_project_templates, then wails_project_init: fluid-starter (or a layout such as fluid-sidebar) is a FluidUI application written in Go, in one main.go; views-blank is one made of JSON views that Constructor edits. Then read the project's AGENTS.md, which says how to work on that kind of project. In a FluidUI project, edit main.go with your own file tools and call wails_project_shot to see it. In a views project, the wails_view_* tools edit views and components, and wails_view_shot draws them.", s.root, s.token)
+	instructions := fmt.Sprintf("Wails project MCP session. Allowed root: %s. Session token: %s. Include the token in mutating and process-control tool arguments as `token`. The token is scoped to this server process and is not a substitute for user approval.", s.root, s.token)
+	if features.FluidUIEnabled() {
+		instructions += " To make an application, call wails_project_templates, then wails_project_init: fluid-starter (or a layout such as fluid-sidebar) is a FluidUI application written in Go, in one main.go; views-blank is one made of JSON views that Constructor edits. Then read the project's AGENTS.md, which says how to work on that kind of project. In a native project, edit main.go with your own file tools and call wails_project_shot to see it. In a views project, the wails_view_* tools edit views and components, and wails_view_shot draws them."
+	}
 	server := mcp.NewServer(impl, &mcp.ServerOptions{Instructions: instructions})
 	s.registerTools(server)
 	return server
@@ -260,9 +264,9 @@ type mcpInspectOutput struct {
 
 type mcpInitInput struct {
 	mcpAuthInput
-	Directory     string `json:"directory,omitempty" jsonschema:"folder to make the project in, relative to the allowed root; the project is <directory>/<name>. Defaults to the root"`
-	Name          string `json:"name" jsonschema:"project name, which is also its folder's name"`
-	Template      string `json:"template,omitempty" jsonschema:"a name from wails_project_templates, such as fluid-starter for a FluidUI application in Go or views-blank for one made of JSON views; defaults to vanilla, a web frontend"`
+	Directory     string `json:"directory,omitempty" jsonschema:"new project directory relative to the allowed root"`
+	Name          string `json:"name" jsonschema:"project name"`
+	Template      string `json:"template,omitempty" jsonschema:"built-in or trusted template name; defaults to vanilla"`
 	Module        string `json:"module,omitempty" jsonschema:"Go module path"`
 	Git           string `json:"git,omitempty" jsonschema:"optional Git remote URL"`
 	AllowExternal bool   `json:"allowExternal,omitempty" jsonschema:"explicitly allow remote templates or Git remotes"`
@@ -297,9 +301,13 @@ type mcpJobReadInput struct {
 
 func (s *mcpServer) registerTools(server *mcp.Server) {
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_inspect", Description: "Inspect a Wails project within the allowed root without modifying it.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.inspect)
-	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_templates", Description: "List the built-in templates wails_project_init takes: name, title, description, and whether each is FluidUI (drawn on the GPU, no web frontend), a layout or an example.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.templates)
-	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_init", Description: "Initialize a new Wails project in <directory>/<name> within the allowed root, and return what was made. Remote templates and Git URLs are external inputs and should be explicitly approved.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(true), DestructiveHint: boolPtr(false)}}, s.init)
-	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_shot", Description: "Build and run a FluidUI project with no window on screen, draw its first window, and return it as a PNG. It shows the first frame, with properties as main set them. A build error comes back as the error. Use it after each change to main.go.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.projectShot)
+	if features.FluidUIEnabled() {
+		mcp.AddTool(server, &mcp.Tool{Name: "wails_project_templates", Description: "List the built-in templates wails_project_init takes: name, title, description, and whether each is FluidUI (drawn on the GPU, no web frontend), a layout or an example.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.templates)
+	}
+	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_init", Description: initDescription(), Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(true), DestructiveHint: boolPtr(false)}}, s.init)
+	if features.FluidUIEnabled() {
+		mcp.AddTool(server, &mcp.Tool{Name: "wails_project_shot", Description: "Build and run a FluidUI project with no window on screen, draw its first window, and return it as a PNG. It shows the first frame, with properties as main set them. A build error comes back as the error. Use it after each change to main.go.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.projectShot)
+	}
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_doctor", Description: "Run Wails environment diagnostics and return machine-readable JSON.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.doctor)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_task_list", Description: "List the Taskfile tasks available in a project without running them.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.taskList)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_build", Description: "Start a Wails build job inside the allowed root.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(false), DestructiveHint: boolPtr(false)}}, s.build)
@@ -308,7 +316,9 @@ func (s *mcpServer) registerTools(server *mcp.Server) {
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_task_run", Description: "Start a named Taskfile task inside the allowed root. Arbitrary shell commands are not accepted as tool input.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(false), DestructiveHint: boolPtr(false)}}, s.task)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_job_status", Description: "Read status and bounded initial output for a Wails MCP job.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.status)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_job_stop", Description: "Stop a Wails MCP job started by this server.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(false), DestructiveHint: boolPtr(false)}}, s.stop)
-	s.addViewTools(server)
+	if features.FluidUIEnabled() {
+		s.addViewTools(server)
+	}
 }
 
 func boolPtr(v bool) *bool { return &v }
@@ -456,6 +466,9 @@ func (s *mcpServer) init(ctx context.Context, _ *mcp.CallToolRequest, in mcpInit
 	result, err := s.runSync(ctx, s.root, args...)
 	if err != nil {
 		return nil, mcpInspectOutput{}, fmt.Errorf("initialize project: %w: %s", err, result)
+	}
+	if !features.FluidUIEnabled() {
+		return nil, mcpInspectOutput{Root: s.root, Path: dir, Exists: true}, nil
 	}
 	// init makes the project in a folder named after it, inside the directory given.
 	made, err := filepath.Rel(s.root, filepath.Join(dir, in.Name))
@@ -854,4 +867,12 @@ func (s *mcpServer) validateMCPArgs(base string, args []string) error {
 		}
 	}
 	return nil
+}
+
+// initDescription describes wails_project_init. With FluidUI on it says where the project is made.
+func initDescription() string {
+	if features.FluidUIEnabled() {
+		return "Initialize a new Wails project in <directory>/<name> within the allowed root, and return what was made. Remote templates and Git URLs are external inputs and should be explicitly approved."
+	}
+	return "Initialize a new Wails project within the allowed root. Remote templates and Git URLs are external inputs and should be explicitly approved."
 }

@@ -35,6 +35,8 @@ func checkCommonDependencies(result map[string]string, ok *bool, native bool) {
 			if major < 7 {
 				*ok = false
 				npmVersion = append(npmVersion, []byte(". Installed, but requires npm >= 7.0.0")...)
+			} else {
+				*ok = true
 			}
 		}
 	}

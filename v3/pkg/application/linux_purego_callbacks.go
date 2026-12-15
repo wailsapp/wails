@@ -11,6 +11,7 @@ package application
 
 import (
 	"sync"
+	"sync/atomic"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -76,10 +77,18 @@ var dispatchCallbackPtr = purego.NewCallback(func(data uintptr) uintptr {
 	return gSourceRemove
 })
 
+// dispatchPriority is the priority of main-thread dispatch: g_idle_add's, until an
+// application has native content. Native GPU frame clocks can keep GTK's redraw
+// priority continuously ready, and window commands and shutdown must not wait for an
+// idle frame, so then it is G_PRIORITY_DEFAULT.
+var dispatchPriority atomic.Int32
+
+const gPriorityDefaultIdle = 200
+
+func init() { dispatchPriority.Store(gPriorityDefaultIdle) }
+
 func dispatchOnMainThread(id uint) {
-	// Native GPU frame clocks can keep GTK's redraw priority continuously
-	// ready. Window commands and shutdown must not wait for an idle frame.
-	g_idle_add_full(gPriorityDefault, dispatchCallbackPtr, uintptr(id), 0)
+	g_idle_add_full(dispatchPriority.Load(), dispatchCallbackPtr, uintptr(id), 0)
 }
 
 // Signal handling (SA_ONSTACK fix, port of install_signal_handlers)

@@ -75,10 +75,10 @@ func TestAToolkitCommandsErrorsAreNotLostInGosOwnOutput(t *testing.T) {
 }
 
 func TestThePlaceholderCommentIsNotShownToAnyone(t *testing.T) {
-	if got := writtenComments("This is a comment"); got != "" {
+	if got := writtenComments(true, "This is a comment"); got != "" {
 		t.Fatalf("got %q", got)
 	}
-	if got := writtenComments("A real note"); got != "A real note" {
+	if got := writtenComments(true, "A real note"); got != "A real note" {
 		t.Fatalf("got %q", got)
 	}
 }

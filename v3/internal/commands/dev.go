@@ -104,7 +104,7 @@ func Dev(options *DevOptions, args ...string) error {
 	defer claim.Release()
 
 	err = Watcher(&WatcherOptions{Config: options.Config, stop: claim.Stopped()})
-	if errors.Is(err, os.ErrNotExist) {
+	if errors.Is(err, os.ErrNotExist) && nativeProject(options.Config) {
 		return fmt.Errorf("no %s here; run wails3 dev from a project directory", options.Config)
 	}
 	return err
