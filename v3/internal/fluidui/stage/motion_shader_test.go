@@ -93,8 +93,10 @@ func TestMotionVertexShaderMatchesCPUPrimitiveRendering(t *testing.T) {
 			}
 			fraction, mean := float64(different)/float64(len(images[0])/4), float64(total)/float64(len(images[0]))
 			t.Logf("changed=%.6f%% max-channel=%d mean-channel=%.8f", fraction*100, maximum, mean)
-			// Float32 shader math may round antialias coverage one byte differently.
-			if fraction > .001 || maximum > 2 {
+			// Float32 shader math may round antialias coverage one byte differently: about
+			// 0.1% of the pixels at most elsewhere, up to 0.11% on Mesa llvmpipe. A displaced or
+			// missing primitive changes whole percents, and a channel by far more than 2.
+			if fraction > .002 || maximum > 2 {
 				t.Fatalf("procedural rendering differs from CPU geometry: %.3f%%, mean %.5f", fraction*100, mean)
 			}
 		})
