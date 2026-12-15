@@ -107,3 +107,64 @@ func debTarMember(t *testing.T, data []byte, member string) []byte {
 	t.Fatalf("missing %s", member)
 	return nil
 }
+
+// Fresh build assets reference the hicolor set that the Taskfile's
+// generate:icons step produces. The manifest pipeline does not run that step,
+// so it uses the project's set when present and otherwise generates one.
+func TestLinuxPackageHicolorIcons(t *testing.T) {
+	for _, projectSet := range []bool{false, true} {
+		t.Run(map[bool]string{false: "generated", true: "project set"}[projectSet], func(t *testing.T) {
+			handler, spec := linuxPackageFixture(t)
+			var custom []byte
+			if projectSet {
+				icons := filepath.Join(handler.root, spec.Assets, "linux", "icons")
+				appicon, err := os.ReadFile(filepath.Join(handler.root, spec.Assets, "appicon.png"))
+				if err != nil {
+					t.Fatal(err)
+				}
+				sizes, _ := parseLinuxIconSizes(defaultLinuxIconSizes)
+				if err := generateLinuxIcons(appicon, sizes, icons); err != nil {
+					t.Fatal(err)
+				}
+				custom, _ = os.ReadFile(filepath.Join(icons, "16x16.png"))
+			}
+			if _, err := handler.packageLinux(spec); err != nil {
+				t.Fatal(err)
+			}
+			data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
+			if err != nil {
+				t.Fatal(err)
+			}
+			payload := debTarMember(t, data, "data.tar.gz")
+			for _, size := range strings.Split(defaultLinuxIconSizes, ",") {
+				name := "usr/share/icons/hicolor/" + size + "x" + size + "/apps/example.png"
+				archive := tar.NewReader(bytes.NewReader(payload))
+				found := false
+				for {
+					entry, err := archive.Next()
+					if err == io.EOF {
+						break
+					}
+					if err != nil {
+						t.Fatal(err)
+					}
+					if strings.TrimPrefix(entry.Name, "./") != name {
+						continue
+					}
+					found = true
+					contents, _ := io.ReadAll(archive)
+					if len(contents) == 0 {
+						t.Errorf("%s is empty", name)
+					}
+					if size == "16" && custom != nil && !bytes.Equal(contents, custom) {
+						t.Errorf("%s does not come from the project's icon set", name)
+					}
+					break
+				}
+				if !found {
+					t.Errorf("missing %s", name)
+				}
+			}
+		})
+	}
+}
