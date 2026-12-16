@@ -7,7 +7,6 @@ import (
 	"net"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -18,6 +17,9 @@ import (
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
 )
+
+// plistBuddyPath is a variable so tests can substitute a fake tool.
+var plistBuddyPath = "/usr/libexec/PlistBuddy"
 
 // mobileDevProcess owns the installed application and its log attachment.
 // The staged artifact survives Stop so a failed replacement can reinstall it.
@@ -69,7 +71,7 @@ func configureMobileDev(ctx context.Context, options *DevOptions, output *dev.Ou
 	if options.Profile != "" {
 		return nil, fmt.Errorf("dev does not accept production profiles")
 	}
-	if goos == "ios" && runtime.GOOS != "darwin" {
+	if goos == "ios" && manifestHostOS != "darwin" {
 		return nil, fmt.Errorf("iOS development requires macOS and Xcode")
 	}
 	if goos == "ios" && arch != "arm64" {
@@ -252,7 +254,7 @@ func launchMobileDev(ctx context.Context, options *DevOptions, output *dev.Outpu
 		success = e == nil
 		return p, e
 	}
-	identifier, e := runManifestTool(ctx, root, "/usr/libexec/PlistBuddy", "-c", "Print :CFBundleIdentifier", filepath.Join(artifact, "Info.plist"))
+	identifier, e := runManifestTool(ctx, root, plistBuddyPath, "-c", "Print :CFBundleIdentifier", filepath.Join(artifact, "Info.plist"))
 	if e != nil {
 		return nil, e
 	}

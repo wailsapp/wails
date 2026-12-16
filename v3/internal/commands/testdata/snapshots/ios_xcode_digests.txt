@@ -1,0 +1,20 @@
+main.xcodeproj/project.pbxproj d5947257fc9c6dc21a6ebea7725b7ca2c2a35521a768405a520436147be9cff3
+main/Assets.xcassets/AppIcon.appiconset/Contents.json 720145a17810bcd3db2e6f94ffbb0b4194da86388e6c8bbc877d9b5a3123b1cf
+main/Assets.xcassets/AppIcon.appiconset/icon-1024.png png 1024x1024
+main/Assets.xcassets/AppIcon.appiconset/icon-20.png png 20x20
+main/Assets.xcassets/AppIcon.appiconset/icon-20@2x.png png 40x40
+main/Assets.xcassets/AppIcon.appiconset/icon-20@3x.png png 60x60
+main/Assets.xcassets/AppIcon.appiconset/icon-29.png png 29x29
+main/Assets.xcassets/AppIcon.appiconset/icon-29@2x.png png 58x58
+main/Assets.xcassets/AppIcon.appiconset/icon-29@3x.png png 87x87
+main/Assets.xcassets/AppIcon.appiconset/icon-40.png png 40x40
+main/Assets.xcassets/AppIcon.appiconset/icon-40@2x.png png 80x80
+main/Assets.xcassets/AppIcon.appiconset/icon-40@3x.png png 120x120
+main/Assets.xcassets/AppIcon.appiconset/icon-60@2x.png png 120x120
+main/Assets.xcassets/AppIcon.appiconset/icon-60@3x.png png 180x180
+main/Assets.xcassets/AppIcon.appiconset/icon-76.png png 76x76
+main/Assets.xcassets/AppIcon.appiconset/icon-76@2x.png png 152x152
+main/Assets.xcassets/AppIcon.appiconset/icon-83.5@2x.png png 167x167
+main/Info.plist 62c26dbf4ad380ffa5e0ce5efa49621a70cb43485ead566208b7ec4a9b65a2ef
+main/LaunchScreen.storyboard 32622b753a71680137d5c276682486a22714fdb374741dfa9c4264c56d468283
+main/main.m 321016670837679b8d7dd0e96f026449ddbcdd8678e0b4008f8779c28f4fc922
