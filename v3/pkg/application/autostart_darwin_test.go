@@ -253,3 +253,51 @@ func TestDarwinAutostartDroppingArgumentsRemovesLaunchAgent(t *testing.T) {
 		t.Errorf("LaunchAgent %s left behind after switching to SMAppService", path)
 	}
 }
+
+func TestDarwinAutostartIdentifierChangeLeavesOneLaunchAgent(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	stubSMAppService(t, false)
+
+	for _, id := range []string{"com.example.a", "com.example.b"} {
+		if err := a.enable(AutostartOptions{Identifier: id, Arguments: []string{"--hidden"}}); err != nil {
+			t.Fatalf("enable %s: %v", id, err)
+		}
+	}
+	paths, err := a.findLaunchAgents()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(paths) != 1 || filepath.Base(paths[0]) != "com.example.b.plist" {
+		t.Fatalf("LaunchAgents = %q, want only com.example.b.plist", paths)
+	}
+	if err := a.disable(); err != nil {
+		t.Fatalf("disable: %v", err)
+	}
+	if paths, _ := a.findLaunchAgents(); len(paths) != 0 {
+		t.Errorf("LaunchAgents left after disable: %q", paths)
+	}
+}
+
+func TestDarwinAutostartCleanupFailureRollsBackSMAppService(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	registered, unregistered := stubSMAppService(t, false)
+
+	if err := a.enable(AutostartOptions{Arguments: []string{"--hidden"}}); err != nil {
+		t.Fatalf("enable with Arguments: %v", err)
+	}
+	dir := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents")
+	if err := os.Chmod(dir, 0555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(dir, 0755) })
+
+	if err := a.enable(AutostartOptions{}); err == nil {
+		t.Fatal("enable returned nil while the LaunchAgent could not be removed")
+	}
+	if *registered != 1 || *unregistered != 2 {
+		t.Errorf("register=%d unregister=%d, want 1 and 2", *registered, *unregistered)
+	}
+	if _, ok, _ := a.findLaunchAgent(); !ok {
+		t.Error("expected the original LaunchAgent to remain")
+	}
+}

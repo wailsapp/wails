@@ -89,7 +89,8 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 		if err := smAppServiceUnregisterFn(); err != nil &&
 			!errors.Is(err, errSMAppServiceUnavailable) &&
 			!errors.Is(err, errSMAppServiceNotRegistered) {
-			return fmt.Errorf("SMAppService unregister: %w", err)
+			// Roll back so the app isn't registered twice.
+			return errors.Join(fmt.Errorf("SMAppService unregister: %w", err), a.removeLaunchAgents(""))
 		}
 		return nil
 	}
@@ -98,8 +99,11 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 	}
 	if err := smAppServiceRegisterFn(); err == nil {
 		// Drop a LaunchAgent left by an earlier Enable with Arguments, or the app would launch twice.
-		if err := a.disableLaunchAgent(); err != nil && a.app != nil {
-			a.app.warning("autostart: remove previous LaunchAgent: %v", err)
+		if err := a.removeLaunchAgents(""); err != nil {
+			if uerr := smAppServiceUnregisterFn(); uerr != nil {
+				return errors.Join(err, fmt.Errorf("SMAppService unregister: %w", uerr))
+			}
+			return err
 		}
 		return nil
 	} else if !errors.Is(err, errSMAppServiceUnavailable) {
@@ -117,7 +121,7 @@ func (a *darwinAutostart) disable() error {
 			errs = append(errs, fmt.Errorf("SMAppService unregister: %w", err))
 		}
 	}
-	if err := a.disableLaunchAgent(); err != nil {
+	if err := a.removeLaunchAgents(""); err != nil {
 		errs = append(errs, err)
 	}
 	return errors.Join(errs...)
@@ -202,42 +206,57 @@ func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
 	}
 	// Best-effort: activate immediately for the current GUI session.
 	_ = launchctlBootstrap(path)
-	return nil
+	// A plist left under an earlier Identifier would launch the app a second time.
+	return a.removeLaunchAgents(path)
 }
 
-func (a *darwinAutostart) disableLaunchAgent() error {
-	path, ok, err := a.findLaunchAgent()
+// removeLaunchAgents removes every LaunchAgent for the current executable
+// except keep.
+func (a *darwinAutostart) removeLaunchAgents(keep string) error {
+	paths, err := a.findLaunchAgents()
 	if err != nil {
 		return err
 	}
-	if !ok {
-		return nil
+	var errs []error
+	for _, path := range paths {
+		if path == keep {
+			continue
+		}
+		_ = launchctlBootout(path)
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			errs = append(errs, fmt.Errorf("autostart: remove plist: %w", err))
+		}
 	}
-	_ = launchctlBootout(path)
-	if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
-		return fmt.Errorf("autostart: remove plist: %w", err)
-	}
-	return nil
+	return errors.Join(errs...)
 }
 
-// findLaunchAgent looks for a plist in ~/Library/LaunchAgents whose
-// ProgramArguments first element equals the current executable.
 func (a *darwinAutostart) findLaunchAgent() (string, bool, error) {
+	paths, err := a.findLaunchAgents()
+	if err != nil || len(paths) == 0 {
+		return "", false, err
+	}
+	return paths[0], true, nil
+}
+
+// findLaunchAgents lists the plists in ~/Library/LaunchAgents whose
+// ProgramArguments first element equals the current executable.
+func (a *darwinAutostart) findLaunchAgents() ([]string, error) {
 	dir, err := a.launchAgentsDir()
 	if err != nil {
-		return "", false, err
+		return nil, err
 	}
 	exe, err := resolvedExecutable()
 	if err != nil {
-		return "", false, err
+		return nil, err
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return "", false, nil
+			return nil, nil
 		}
-		return "", false, fmt.Errorf("autostart: read LaunchAgents dir: %w", err)
+		return nil, fmt.Errorf("autostart: read LaunchAgents dir: %w", err)
 	}
+	var paths []string
 	for _, e := range entries {
 		if e.IsDir() || !strings.HasSuffix(e.Name(), ".plist") {
 			continue
@@ -248,10 +267,10 @@ func (a *darwinAutostart) findLaunchAgent() (string, bool, error) {
 			continue
 		}
 		if plistFirstProgramArg(data) == exe {
-			return full, true, nil
+			paths = append(paths, full)
 		}
 	}
-	return "", false, nil
+	return paths, nil
 }
 
 // runningFromAppBundle reports whether the current executable lives inside a
