@@ -1,0 +1,55 @@
+> POST {}
+200 application/json
+{
+  "error": "openssl is not installed",
+  "success": false
+}
+> GET 
+405 text/plain
+Method not allowed
+> POST {
+200 application/json
+{
+  "error": "Invalid request: unexpected EOF",
+  "success": false
+}
+> POST {"commonName":" /=\n "}
+200 application/json
+{
+  "error": "A certificate name is required",
+  "success": false
+}
+> POST {"commonName":"Me"}
+200 application/json
+{
+  "error": "A password is required to protect the .pfx",
+  "success": false
+}
+> POST {"commonName":"Me/O=Evil","password":"hunter2"}
+200 application/json
+{
+  "path": "$DIR0/.wails/signing/wails-codesign-selfsigned.pfx",
+  "selfSign": true,
+  "success": true
+}
+req pass=
+pkcs12 pass=hunter2
+> POST {"commonName":"Me","password":"p"}
+200 application/json
+{
+  "error": "req: failed badly",
+  "success": false
+}
+> POST {"commonName":"Me","password":"p"}
+200 application/json
+{
+  "error": "last line",
+  "success": false
+}
+> POST {"commonName":"Me","password":"p"}
+200 application/json
+{
+  "path": "$DIR0/.wails/signing/wails-codesign-selfsigned.pfx",
+  "selfSign": true,
+  "success": true
+}

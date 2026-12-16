@@ -539,7 +539,7 @@ func (w *WebviewWindow) Run() {
 	if w.impl != nil {
 		return
 	}
-	w.impl = newWindowImpl(w)
+	w.impl = makeWindowImpl(w)
 
 	// On Linux GTK4, we must wait for the application to be activated
 	// before creating windows with gtk_application_window_new()
