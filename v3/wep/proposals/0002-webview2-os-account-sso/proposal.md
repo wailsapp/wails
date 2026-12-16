@@ -3,7 +3,7 @@
 ## WebView2 single sign-on with the Windows account
 
 **WEP Number**: 0002  
-**Status**: Accepted  
+**Status**: Implemented  
 **Author**: @Grantmartin2002  
 **Created**: 2026-11-19  
 **Discussion**: none  
