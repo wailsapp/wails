@@ -1,0 +1,15 @@
+pbes2 params: asn1: syntax error
+kdf: PFX PBES2 requires PBKDF2
+kdf params: asn1: structure error
+iterations: invalid PFX PBKDF2 iteration count
+salt: invalid PFX PBKDF2 salt
+cipher: PFX PBES2 requires AES-CBC
+key length: PFX PBKDF2 key length differs from AES key size
+prf: unsupported PFX PBKDF2 PRF
+prf params: invalid PFX PBKDF2 PRF parameters
+iv type: asn1: structure error
+iv size: invalid PFX ciphertext or IV length
+ciphertext size: invalid PFX ciphertext or IV length
+3des params: asn1: syntax error
+3des iterations: invalid PFX 3DES parameters
+3des ciphertext: invalid PFX ciphertext or IV length
