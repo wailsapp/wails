@@ -26,7 +26,7 @@ func TestThemesUseNanoUIPalette(t *testing.T) {
 		primary, ring  color.NRGBA
 		expectedRadius float64
 	}{
-		{"light", light, fluidui.RGB(0xf5f5f7), fluidui.RGB(0xffffff), fluidui.RGB(0x1d1d1f), fluidui.RGB(0x6e6e73), fluidui.RGB(0x0a84ff), fluidui.RGB(0x0a84ff), 12},
+		{"light", light, fluidui.RGB(0xf5f5f7), fluidui.RGB(0xffffff), fluidui.RGB(0x1d1d1f), fluidui.RGB(0x6e6e73), fluidui.RGB(0x0a84ff), fluidui.RGB(0x007aff), 12},
 		{"dark", dark, fluidui.RGB(0x1c1c1e), fluidui.RGB(0x2c2c2e), fluidui.RGB(0xf5f5f7), fluidui.RGB(0x98989d), fluidui.RGB(0x0a84ff), fluidui.RGB(0x0a84ff), 12},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

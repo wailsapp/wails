@@ -17,7 +17,7 @@ func demoTheme() fluidui.Theme {
 	t.Background = ink(0xf1f4f8)
 	t.Foreground = ink(0x203248)
 	t.Primary = ink(0x345cd7)
-	t.Ring = ink(0x91a8f2)
+	t.Ring = ink(0x6580df) // 3:1 against every surface it rings
 	t.Muted = ink(0xeaf0f7)
 	t.MutedForeground = ink(0x66768b)
 	t.Border = ink(0xdde5ef)

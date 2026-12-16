@@ -25,7 +25,7 @@ func Light() fluidui.Theme {
 	t.Muted, t.MutedForeground = fluidui.RGB(0xe0e0e5), fluidui.RGB(0x6e6e73)
 	t.Accent, t.AccentForeground = fluidui.RGB(0xe8f2ff), fluidui.RGB(0x0a84ff)
 	t.Destructive, t.DestructiveForeground = fluidui.RGB(0xff3b30), fluidui.RGB(0xffffff)
-	t.Border, t.Input, t.Ring = fluidui.RGB(0xd2d2d7), fluidui.RGB(0xd2d2d7), fluidui.RGB(0x0a84ff)
+	t.Border, t.Input, t.Ring = fluidui.RGB(0xd2d2d7), fluidui.RGB(0xd2d2d7), fluidui.RGB(0x007aff)
 	t.Chart = [5]color.NRGBA{t.Primary, fluidui.RGB(0x34c759), fluidui.RGB(0xff9f0a), t.Destructive, fluidui.RGB(0x5e5ce6)}
 	t.Sidebar, t.SidebarForeground = fluidui.RGB(0xffffff), t.Foreground
 	t.SidebarPrimary, t.SidebarPrimaryForeground = t.Primary, t.PrimaryForeground
