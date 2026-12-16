@@ -331,7 +331,7 @@ func TestScheduledDelivery(t *testing.T) {
 	assert.Empty(t, ln.scheduledTimers)
 }
 
-func TestServiceMethodsValidateBeforeSending(t *testing.T) {
+func TestNotificationMethodsValidateBeforeSending(t *testing.T) {
 	ns, _, _ := useService(t)
 	for name, send := range map[string]func(NotificationOptions) error{
 		"send": ns.SendNotification, "actions": ns.SendNotificationWithActions, "update": ns.UpdateNotification,

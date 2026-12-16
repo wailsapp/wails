@@ -34,7 +34,7 @@ func (r *recorder) SetCustomBadge(label string, o BadgeOptions) error {
 func (r *recorder) RemoveBadge() error { r.add("remove"); return r.err }
 func (r *recorder) GetBadge() *string  { r.add("get"); return r.badge }
 
-func TestServiceDelegates(t *testing.T) {
+func TestDockServiceDelegates(t *testing.T) {
 	want, badge := errors.New("boom"), "7"
 	impl := &recorder{err: want, badge: &badge}
 	service := &DockService{impl: impl}

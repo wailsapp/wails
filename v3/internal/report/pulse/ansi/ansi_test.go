@@ -18,7 +18,7 @@ func TestSequencesGolden(t *testing.T) {
 		fmt.Fprintf(&b, "%q\n", s)
 	}
 	path := filepath.Join("testdata", "golden", "sequences.golden")
-	if os.Getenv("UPDATE_GOLDEN") != "" {
+	if os.Getenv("UPDATE_GOLDEN") == "1" {
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 			t.Fatal(err)
 		}

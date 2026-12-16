@@ -10,7 +10,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
-func TestServiceLifecycleAndQueries(t *testing.T) {
+func TestSQLiteLifecycleAndQueries(t *testing.T) {
 	ctx := context.Background()
 	config := &Config{DBSource: filepath.Join(t.TempDir(), "db.sqlite")}
 	service := NewWithConfig(config)

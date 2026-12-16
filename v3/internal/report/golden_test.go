@@ -34,7 +34,7 @@ func TestWireFormatGolden(t *testing.T) {
 	fmt.Fprintf(&b, "routed=%q\n", r.got)
 	Emit(io.Discard, Event{})
 	path := filepath.Join("testdata", "golden", "wire.golden")
-	if os.Getenv("UPDATE_GOLDEN") != "" {
+	if os.Getenv("UPDATE_GOLDEN") == "1" {
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 			t.Fatal(err)
 		}

@@ -30,6 +30,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 )
 
@@ -167,6 +168,7 @@ func resetIDs() {
 	windowIDLock.Lock()
 	windowID = 0
 	windowIDLock.Unlock()
+	atomic.StoreUintptr(&menuItemID, 0)
 }
 
 // window creates a window and runs it, so that it has a MockWindow behind it.
