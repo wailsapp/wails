@@ -28,6 +28,24 @@ _/
 
 ## [Unreleased]
 
+## v3.2.0-nightly.20261205 - 2026-12-05
+
+## Fixed
+- make the WebView2 binding generator produce correct bindings in [PR](https://github.com/wailsapp/wails/pull/6627) by @taliesin-ai
+
+## v3.2.0-nightly.20261204 - 2026-12-04
+
+## Added
+- macOS windows with `MacBackdropTranslucent` can choose the material of their frosted backdrop with `Mac.TranslucentMaterial`, for example `NSVisualEffectMaterialSidebar`. in [PR](https://github.com/wailsapp/wails/pull/6648) by @taliesin-ai
+
+## Fixed
+- Fixes the log message for an unknown macOS backdrop material. in [PR](https://github.com/wailsapp/wails/pull/6650) by @taliesin-ai
+
+## v3.2.0-nightly.20261123 - 2026-11-23
+
+## Fixed
+- sync timestamp_server description with published field reference in [PR](https://github.com/wailsapp/wails/pull/6617) by @taliesin-ai
+
 ## v3.2.0-nightly.20261103 - 2026-11-03
 
 ## Changed

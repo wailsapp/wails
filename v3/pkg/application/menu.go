@@ -97,11 +97,22 @@ func (m *Menu) Update() {
 		return
 	}
 
-	m.processRadioGroups()
-	if m.impl == nil {
-		m.impl = newMenuImpl(m)
+	update := func() {
+		m.processRadioGroups()
+		if m.impl == nil {
+			m.impl = newMenuImpl(m)
+		}
+		m.impl.update()
 	}
-	m.impl.update()
+
+	// Dispatch native menu creation and updates onto the main thread when the
+	// platform app is running (#6649), while still running inline in unit
+	// tests that mark app.running without starting a platform app.
+	if app.platformAppReady() {
+		InvokeSync(update)
+		return
+	}
+	update()
 }
 
 // Clear all menu items

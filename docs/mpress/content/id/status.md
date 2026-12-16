@@ -9,7 +9,7 @@ sourcePath: "status.md"
 
 Lihat [Catatan Perubahan](/changelog/) untuk mengetahui status terbaru.
 
-Dokumentasi ini membahas Wails v3.0.0. Setelah v3.0.0, perbaikan dan penyempurnaan dirilis setiap minggu, diselingi pratinjau nightly bertanggal serta hotfix untuk masalah mendesak. Lihat [kebijakan rilis](/contributing/release-policy/).
+Dokumentasi ini mencakup Wails v3.0.0. Setelah v3.0.0, perbaikan dan peningkatan dikirimkan dalam rilis dua mingguan, dengan pratinjau nightly bertanggal di antaranya serta hotfix untuk masalah yang mendesak. Lihat [kebijakan rilis](/contributing/release-policy/).
 
 ## Kompatibilitas Desktop
 

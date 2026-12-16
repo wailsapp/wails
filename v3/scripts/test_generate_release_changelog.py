@@ -60,11 +60,11 @@ class Generation(unittest.TestCase):
         self.pr(2, second, 'feat(window): Add a feature')
         nightly = self.generate()
         self.assertEqual([e['number'] for e in nightly['entries']], [2])
-        weekly = self.generate(channel='weekly')
-        self.assertEqual([e['number'] for e in weekly['entries']], [1, 2])
-        self.assertEqual(weekly['baseline'], self.start)
+        fortnightly = self.generate(channel='fortnightly')
+        self.assertEqual([e['number'] for e in fortnightly['entries']], [1, 2])
+        self.assertEqual(fortnightly['baseline'], self.start)
         explicit = self.generate(version='v3.1.1')
-        self.assertEqual(explicit['entries'], weekly['entries'])
+        self.assertEqual(explicit['entries'], fortnightly['entries'])
         self.assertIn('## Added', self.notes())
         self.assertIn('## Fixed', self.notes())
         self.assertNotIn('fix:', self.notes())
@@ -197,13 +197,13 @@ class Generation(unittest.TestCase):
         self.pr(1, sha)
         self.git('tag', 'v3.999.0-tui')
         self.git('tag', 'v3.not-a-release')
-        self.assertEqual(self.generate(channel='weekly')['baseline_ref'], 'v3.0.0')
+        self.assertEqual(self.generate(channel='fortnightly')['baseline_ref'], 'v3.0.0')
         self.assertEqual(self.generate()['baseline_ref'], 'v3.0.0')
         self.git('switch', '-q', '--orphan', 'other-history')
         self.commit('different repository history')
         self.git('tag', 'v3.999.0')
         self.git('switch', '-q', 'master')
-        self.assertEqual(self.generate(channel='weekly')['baseline_ref'], 'v3.0.0')
+        self.assertEqual(self.generate(channel='fortnightly')['baseline_ref'], 'v3.0.0')
 
     def test_cutover_preserves_pending_prose_only_in_its_release_range(self):
         sha = self.commit('pending fix')
@@ -221,17 +221,17 @@ class Generation(unittest.TestCase):
         self.git('tag', 'v3.1.0-nightly.20261030')
         self.commit('release bookkeeping')
         self.assertEqual(self.generate()['entries'], [])
-        self.assertEqual(self.generate(channel='weekly')['entries'], [entry])
+        self.assertEqual(self.generate(channel='fortnightly')['entries'], [entry])
 
     def test_archive_sync_preserves_newer_sections_is_idempotent_and_rejects_conflicts(self):
         path = self.root / MODULE.ARCHIVE
         path.parent.mkdir(parents=True)
         header = 'Header\n\n## [Unreleased]\n\n'
         old = '## v3.0.0 - 2026-10-01\n\n## Fixed\n- Old fix\n'
-        new = '## v3.1.0 - 2026-10-31\n\n## Added\n- Weekly feature\n\n'
+        new = '## v3.1.0 - 2026-10-31\n\n## Added\n- Fortnightly feature\n\n'
         path.write_text(header + new + old)
         self.git('add', MODULE.ARCHIVE)
-        self.git('commit', '-q', '-m', 'weekly release')
+        self.git('commit', '-q', '-m', 'fortnightly release')
         self.git('tag', 'v3.1.0')
         concurrent = '## v3.2.0-nightly.20261101 - 2026-11-01\n\n## Fixed\n- Concurrent fix\n\n'
         path.write_text(header + concurrent + old)
@@ -241,7 +241,7 @@ class Generation(unittest.TestCase):
         self.assertIn(concurrent.strip(), expected)
         MODULE.sync_archive(self.root, 'v3.1.0')
         self.assertEqual(path.read_text(), expected)
-        path.write_text(expected.replace('Weekly feature', 'Conflicting edit'))
+        path.write_text(expected.replace('Fortnightly feature', 'Conflicting edit'))
         with self.assertRaisesRegex(ValueError, 'differs'):
             MODULE.sync_archive(self.root, 'v3.1.0')
         self.git('tag', 'v3.2.0')
