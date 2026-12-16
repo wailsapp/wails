@@ -101,6 +101,17 @@ func TestRedirectPolicy(t *testing.T) {
 	require.NoError(t, policy(nil)(other, via))
 	assert.Equal(t, "secret", same.Header.Get("Authorization"))
 	assert.Empty(t, other.Header.Get("Authorization"))
+	// Leaving https for http drops the header, on that hop and on later ones.
+	secure := []*http.Request{request("https://a.example/x")}
+	for _, chain := range [][]*http.Request{
+		secure,
+		append(secure, request("http://a.example/y")),
+		append(via, request("https://a.example/y")),
+	} {
+		plain := request("http://a.example/z")
+		require.NoError(t, policy(nil)(plain, chain))
+		assert.Empty(t, plain.Header.Get("Authorization"))
+	}
 	ten := make([]*http.Request, 10)
 	for i := range ten {
 		ten[i] = via[0]
