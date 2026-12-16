@@ -141,6 +141,7 @@ func newHarness(t *testing.T, opts ...func(*Options)) *harness {
 		app.cancel()
 		app.eventPayloads.close()
 		app.streams.close()
+		drainWindowEvents()
 		if !h.keepInstalled {
 			platformOverrides = previousOverrides
 			globalApplication = previousApp
@@ -148,6 +149,18 @@ func newHarness(t *testing.T, opts ...func(*Options)) *harness {
 	})
 
 	return h
+}
+
+// drainWindowEvents empties the global window event queue. Outside App.Run it
+// has no reader, so events left by one test would eventually block another.
+func drainWindowEvents() {
+	for {
+		select {
+		case <-windowEvents:
+		default:
+			return
+		}
+	}
 }
 
 func resetIDs() {

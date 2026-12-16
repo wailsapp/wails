@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -233,10 +234,15 @@ func TestHeadlessMgrCustomEvents(t *testing.T) {
 	event := &CustomEvent{Name: "c"}
 	h.app.Event.dispatch(event)
 
+	// The strictevents tag adds "unregistered event" warnings, once per process.
+	mismatches := slices.DeleteFunc(reports.all(), func(report string) bool {
+		return strings.Contains(report, "unregistered event name")
+	})
+
 	h.snapshot("manager/custom_events", map[string]any{
 		"received": received, "cancelled": cancelled, "frontend": sent,
 		"listenersAfterReset": listeners, "typeMismatchCancelled": []bool{mismatch, mismatchEvent},
-		"reports": reports.all(),
+		"reports": mismatches,
 	})
 	if len(sink) != 0 {
 		t.Errorf("cancelled event reached the next transport: %s", <-sink)
