@@ -496,7 +496,8 @@ Tool commands provide utilities for development and debugging. All tool commands
 
 ### `tool checkport`
 
-Checks if a port is open. Useful for testing if vite is running.
+Checks whether a TCP port is open. Useful for testing if Vite is running.
+HTTP and HTTPS URLs use ports 80 and 443 unless an explicit port is provided.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `-port` | Port to check | `9245` |
-| `-host` | Host to check | `localhost` |
+| `-u` | URL to check |  |
+| `-h` | Host to check | `localhost` |
+| `-p` | Port to check (required without `-u`) |  |
 
 ### `tool watcher`
 
