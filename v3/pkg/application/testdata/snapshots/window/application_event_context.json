@@ -1,0 +1,25 @@
+{
+  "empty": {
+    "dark": false,
+    "filename": "",
+    "openedFiles": null,
+    "url": "",
+    "visible": false
+  },
+  "set": {
+    "dark": true,
+    "filename": "f",
+    "openedFiles": [
+      "a"
+    ],
+    "url": "u",
+    "visible": true
+  },
+  "wrongTypes": {
+    "dark": false,
+    "filename": "",
+    "openedFiles": null,
+    "url": "",
+    "visible": false
+  }
+}

@@ -77,6 +77,11 @@ type harness struct {
 	app  *App
 	rec  *recorder
 	plat *mockPlatformApp
+
+	// keepInstalled leaves the application global after the test. It is for
+	// tests that call App.Run in a subprocess: Run's channel readers cannot be
+	// stopped, so restoring the globals underneath them is a data race.
+	keepInstalled bool
 }
 
 // nullTransport stands in for the HTTP transport so that constructing an App
@@ -126,6 +131,7 @@ func newHarness(t *testing.T, opts ...func(*Options)) *harness {
 
 	resetIDs()
 
+	h := &harness{t: t, app: app, rec: rec, plat: plat}
 	t.Cleanup(func() {
 		for _, window := range app.Window.GetAll() {
 			if w, ok := window.(*WebviewWindow); ok {
@@ -135,11 +141,13 @@ func newHarness(t *testing.T, opts ...func(*Options)) *harness {
 		app.cancel()
 		app.eventPayloads.close()
 		app.streams.close()
-		platformOverrides = previousOverrides
-		globalApplication = previousApp
+		if !h.keepInstalled {
+			platformOverrides = previousOverrides
+			globalApplication = previousApp
+		}
 	})
 
-	return &harness{t: t, app: app, rec: rec, plat: plat}
+	return h
 }
 
 func resetIDs() {

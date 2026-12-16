@@ -1,0 +1,11 @@
+{
+  "client": "close StatusNormalClosure ",
+  "close": "<nil>",
+  "closeAgain": "<nil>",
+  "contextDone": true,
+  "hasWindow": false,
+  "name": "closes",
+  "receive": "wails: stream connection closed",
+  "send": "wails: stream connection closed",
+  "trySend": "wails: stream connection closed"
+}
