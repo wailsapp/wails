@@ -2,8 +2,8 @@
 
 ## WebView2 single sign-on with the Windows account
 
-**WEP Number**: (leave blank, assigned on acceptance)  
-**Status**: Draft  
+**WEP Number**: 0002  
+**Status**: Accepted  
 **Author**: @Grantmartin2002  
 **Created**: 2026-11-19  
 **Discussion**: none  
