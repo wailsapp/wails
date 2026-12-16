@@ -11,6 +11,8 @@ package application
 #import <Foundation/Foundation.h>
 #import <ServiceManagement/ServiceManagement.h>
 
+extern bool wailsLaunchedAsLoginItem(void);
+
 // Return codes shared with the Go side.
 enum {
 	SMAS_OK              = 0,
@@ -138,4 +140,8 @@ func smAppServiceIsEnabled() (bool, error) {
 	default:
 		return false, nil
 	}
+}
+
+func launchedAsLoginItem() bool {
+	return bool(C.wailsLaunchedAsLoginItem())
 }

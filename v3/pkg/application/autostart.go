@@ -117,7 +117,8 @@ var ErrAutostartNotSupported = errors.New("autostart is not supported on this pl
 type AutostartOptions struct {
 	// Identifier overrides the auto-derived registration ID.
 	//
-	//   macOS:   launchd Label / SMAppService key (reverse-DNS recommended).
+	//   macOS:   launchd Label (reverse-DNS recommended). Ignored when the
+	//            registration uses SMAppService, which has no identifier.
 	//   Windows: registry value name under HKCU\…\Run.
 	//   Linux:   .desktop filename (without extension).
 	//
@@ -128,6 +129,12 @@ type AutostartOptions struct {
 	Identifier string
 
 	// Arguments are appended to the executable path when launched at login.
+	//
+	// On macOS, SMAppService cannot pass arguments, so a non-empty Arguments
+	// uses a LaunchAgent plist instead. Sandboxed apps cannot write one, so
+	// there Arguments are ignored with a warning. To start hidden on macOS
+	// without arguments, leave Arguments empty and check
+	// AutostartManager.LaunchedAtLogin.
 	Arguments []string
 }
 
@@ -164,4 +171,5 @@ type autostartImpl interface {
 	enable(opts AutostartOptions) error
 	disable() error
 	status() (AutostartStatus, error)
+	launchedAtLogin() bool
 }

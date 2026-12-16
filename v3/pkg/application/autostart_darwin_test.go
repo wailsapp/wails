@@ -147,3 +147,109 @@ func TestRunningFromAppBundle(t *testing.T) {
 		t.Skip("test binary surprisingly looks like it's inside a .app — skipping")
 	}
 }
+
+// stubSMAppService forces the SMAppService strategy and records register and
+// unregister calls instead of touching the real login item.
+func stubSMAppService(t *testing.T, sandboxed bool) (registered, unregistered *int) {
+	t.Helper()
+	registered, unregistered = new(int), new(int)
+	origStrategy, origSandboxed := detectAutostartStrategy, appSandboxed
+	origRegister, origUnregister := smAppServiceRegisterFn, smAppServiceUnregisterFn
+	detectAutostartStrategy = func() AutostartStrategy { return AutostartStrategySMAppService }
+	appSandboxed = func() bool { return sandboxed }
+	smAppServiceRegisterFn = func() error { *registered++; return nil }
+	smAppServiceUnregisterFn = func() error { *unregistered++; return nil }
+	t.Cleanup(func() {
+		detectAutostartStrategy, appSandboxed = origStrategy, origSandboxed
+		smAppServiceRegisterFn, smAppServiceUnregisterFn = origRegister, origUnregister
+	})
+	return registered, unregistered
+}
+
+func TestLaunchAgentPlistSetsLaunchedAtLoginEnv(t *testing.T) {
+	body, err := launchAgentPlist("com.example.foo", "/path/to/exe", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "<key>EnvironmentVariables</key><dict><key>" + launchedAtLoginEnv + "</key><string>1</string></dict>"
+	if !strings.Contains(strings.Join(strings.Fields(string(body)), ""), want) {
+		t.Errorf("plist missing %s=1:\n%s", launchedAtLoginEnv, body)
+	}
+}
+
+func TestDarwinAutostartArgumentsUseLaunchAgent(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	registered, unregistered := stubSMAppService(t, false)
+
+	if err := a.enable(AutostartOptions{Identifier: "com.example.foo", Arguments: []string{"--hidden"}}); err != nil {
+		t.Fatalf("enable: %v", err)
+	}
+	if *registered != 0 {
+		t.Errorf("SMAppService registered %d times, want 0", *registered)
+	}
+	if *unregistered != 1 {
+		t.Errorf("SMAppService unregistered %d times, want 1", *unregistered)
+	}
+	path := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.example.foo.plist")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read plist: %v", err)
+	}
+	if !strings.Contains(string(data), "<string>--hidden</string>") {
+		t.Errorf("plist missing --hidden argument:\n%s", data)
+	}
+}
+
+func TestDarwinAutostartNoArgumentsUseSMAppService(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	registered, unregistered := stubSMAppService(t, false)
+
+	if err := a.enable(AutostartOptions{}); err != nil {
+		t.Fatalf("enable: %v", err)
+	}
+	if *registered != 1 || *unregistered != 0 {
+		t.Errorf("register=%d unregister=%d, want 1 and 0", *registered, *unregistered)
+	}
+}
+
+func TestDarwinAutostartSandboxedIgnoresArguments(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	var warnings []string
+	a.app.options.WarningHandler = func(msg string) { warnings = append(warnings, msg) }
+	registered, unregistered := stubSMAppService(t, true)
+
+	if err := a.enable(AutostartOptions{Identifier: "com.example.foo", Arguments: []string{"--hidden"}}); err != nil {
+		t.Fatalf("enable: %v", err)
+	}
+	if *registered != 1 || *unregistered != 0 {
+		t.Errorf("register=%d unregister=%d, want 1 and 0", *registered, *unregistered)
+	}
+	if len(warnings) != 1 {
+		t.Errorf("warnings=%q, want one", warnings)
+	}
+	path := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.example.foo.plist")
+	if _, err := os.Stat(path); !os.IsNotExist(err) {
+		t.Errorf("sandboxed enable wrote a LaunchAgent: %v", err)
+	}
+}
+
+func TestDarwinAutostartDroppingArgumentsRemovesLaunchAgent(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	registered, _ := stubSMAppService(t, false)
+
+	if err := a.enable(AutostartOptions{Arguments: []string{"--hidden"}}); err != nil {
+		t.Fatalf("enable with Arguments: %v", err)
+	}
+	if _, ok, _ := a.findLaunchAgent(); !ok {
+		t.Fatal("expected a LaunchAgent after enabling with Arguments")
+	}
+	if err := a.enable(AutostartOptions{}); err != nil {
+		t.Fatalf("enable without Arguments: %v", err)
+	}
+	if *registered != 1 {
+		t.Errorf("SMAppService registered %d times, want 1", *registered)
+	}
+	if path, ok, _ := a.findLaunchAgent(); ok {
+		t.Errorf("LaunchAgent %s left behind after switching to SMAppService", path)
+	}
+}

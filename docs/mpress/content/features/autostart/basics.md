@@ -55,7 +55,7 @@ func (m *AutostartManager) EnableWithOptions(opts AutostartOptions) error
 | Field | Type | Description |
 | --- | --- | --- |
 | `Identifier` | `string` | Overrides the auto-derived registration ID. See "Identifier" below. |
-| `Arguments` | `[]string` | Extra arguments appended to the executable path when launched at login (e.g. `--hidden`). |
+| `Arguments` | `[]string` | Extra arguments appended to the executable path when launched at login (e.g. `--hidden`). On macOS this selects a LaunchAgent; see [Arguments on macOS](#arguments-on-macos). |
 
 ### `Disable`
 
@@ -72,6 +72,21 @@ Reports whether a registration exists. Fast — doesn't validate the registered 
 ```go
 func (m *AutostartManager) IsEnabled() (bool, error)
 ```
+
+### `LaunchedAtLogin`
+
+Reports whether this process was started by the app's autostart registration. It is accurate from `ApplicationStarted` onwards.
+
+```go
+func (m *AutostartManager) LaunchedAtLogin() bool
+```
+
+macOS only. On Windows and Linux it always returns `false`; see [Starting hidden at login](#starting-hidden-at-login) for the cross-platform pattern.
+
+On macOS it detects both registration types:
+
+- **SMAppService**: the login launch is recognised from the launch Apple Event (`keyAELaunchedAsLogInItem`), the same check Electron uses for `wasOpenedAtLogin`.
+- **LaunchAgent**: the plist sets `WAILS_LAUNCHED_AT_LOGIN=1`. Wails reads it at startup and removes it from the environment so child processes don't inherit it.
 
 ### `Status`
 
@@ -96,7 +111,7 @@ func (m *AutostartManager) Status() (AutostartStatus, error)
 Two mechanisms are used depending on how the app is packaged:
 
 - **macOS 13+, bundled `.app`**: `SMAppService.mainAppService`. Works for sandboxed apps and Mac App Store builds. No TCC automation prompt (the historical AppleScript approach triggered one).
-- **macOS pre-13, or unbundled binary**: a LaunchAgent plist written to `~/Library/LaunchAgents/<identifier>.plist` with `RunAtLoad=true`.
+- **macOS pre-13, unbundled binary, or `Arguments` set**: a LaunchAgent plist written to `~/Library/LaunchAgents/<identifier>.plist` with `RunAtLoad=true`.
 
 `Status()` returns `AutostartStrategySMAppService` or `AutostartStrategyLaunchAgent` so callers can tell which path was taken.
 
@@ -137,6 +152,46 @@ if err := app.Autostart.Enable(); err != nil {
 ```
 
 @end
+
+## Arguments on macOS
+
+`SMAppService.mainAppService` launches the app with no arguments. When `AutostartOptions.Arguments` is non-empty, Wails writes a LaunchAgent instead so the arguments are passed, and removes any existing SMAppService registration. Enabling again without `Arguments` switches back to SMAppService and removes the LaunchAgent.
+
+A LaunchAgent behaves differently from an SMAppService login item:
+
+- macOS shows a "Background Items Added" notification when it is registered.
+- It is listed under **Allow in the Background** in System Settings > General > Login Items, rather than **Open at Login**.
+
+Sandboxed apps (including Mac App Store builds) can't write to `~/Library/LaunchAgents`, so they keep using SMAppService, `Arguments` are ignored, and a warning is logged. Use `LaunchedAtLogin` there instead.
+
+## Starting hidden at login
+
+A common reason to pass arguments is to start without showing a window. On macOS, leave `Arguments` empty and check `LaunchedAtLogin`, which keeps the SMAppService registration:
+
+```go
+window := app.Window.NewWithOptions(application.WebviewWindowOptions{
+    Hidden: true,
+})
+
+app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
+    if !app.Autostart.LaunchedAtLogin() {
+        window.Show()
+    }
+})
+```
+
+`LaunchedAtLogin` is macOS only. To cover Windows and Linux too, register a flag there and check `os.Args`:
+
+```go
+opts := application.AutostartOptions{}
+if runtime.GOOS != "darwin" {
+    opts.Arguments = []string{"--hidden"}
+}
+err := app.Autostart.EnableWithOptions(opts)
+
+// Later, in the ApplicationStarted handler:
+startedAtLogin := app.Autostart.LaunchedAtLogin() || slices.Contains(os.Args[1:], "--hidden")
+```
 
 ## Identifier
 

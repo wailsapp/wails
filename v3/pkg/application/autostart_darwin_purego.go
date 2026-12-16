@@ -13,6 +13,7 @@ package application
 import (
 	"errors"
 	"sync"
+	"sync/atomic"
 
 	"github.com/ebitengine/purego"
 )
@@ -117,4 +118,28 @@ func smAppServiceIsEnabled() (bool, error) {
 		}
 	})
 	return enabled, out
+}
+
+// Four-char codes from <CoreServices/AE/AppleEvents.h>.
+const (
+	kAEOpenApplication       = 0x6F617070 // 'oapp'
+	keyAEPropData            = 0x70726474 // 'prdt'
+	keyAELaunchedAsLogInItem = 0x6C676974 // 'lgit'
+)
+
+var launchedAsLoginItemFlag atomic.Bool
+
+// captureLaunchedAsLoginItem must run inside applicationDidFinishLaunching:,
+// the only point where the launch Apple Event is current.
+func captureLaunchedAsLoginItem() {
+	event := class("NSAppleEventManager").send("sharedAppleEventManager").send("currentAppleEvent")
+	if event.isNil() || get[uint32](event, "eventID") != kAEOpenApplication {
+		return
+	}
+	prop := event.send("paramDescriptorForKeyword:", uint32(keyAEPropData))
+	launchedAsLoginItemFlag.Store(!prop.isNil() && get[uint32](prop, "enumCodeValue") == keyAELaunchedAsLogInItem)
+}
+
+func launchedAsLoginItem() bool {
+	return launchedAsLoginItemFlag.Load()
 }

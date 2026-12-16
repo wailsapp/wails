@@ -254,3 +254,5 @@ func unescapeDesktopToken(s string) string {
 	}
 	return b.String()
 }
+
+func (a *linuxAutostart) launchedAtLogin() bool { return false }

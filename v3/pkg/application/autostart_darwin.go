@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/wailsapp/wails/v3/pkg/mac"
 )
@@ -20,13 +21,36 @@ type darwinAutostart struct {
 }
 
 func newAutostartImpl(app *App) autostartImpl {
+	launchedFromLaunchAgent()
 	return &darwinAutostart{app: app}
+}
+
+// launchedAtLoginEnv is set by the LaunchAgent plist so a launchd login launch
+// can be told apart from the user opening the app.
+const launchedAtLoginEnv = "WAILS_LAUNCHED_AT_LOGIN"
+
+// launchedFromLaunchAgent is read once and the variable cleared so child
+// processes don't inherit it.
+var launchedFromLaunchAgent = sync.OnceValue(func() bool {
+	v := os.Getenv(launchedAtLoginEnv) == "1"
+	_ = os.Unsetenv(launchedAtLoginEnv)
+	return v
+})
+
+func (a *darwinAutostart) launchedAtLogin() bool {
+	return launchedFromLaunchAgent() || launchedAsLoginItem()
 }
 
 // strategy picks SMAppService when running from a bundled .app on macOS 13+,
 // otherwise the LaunchAgent plist path. Both paths support unbundled binaries
 // (LaunchAgent path) so xbar-style scripts in development still work.
 func (a *darwinAutostart) strategy() AutostartStrategy {
+	return detectAutostartStrategy()
+}
+
+// detectAutostartStrategy, appSandboxed and the smAppService*Fn hooks are
+// variables so tests can exercise the SMAppService branches outside a bundle.
+var detectAutostartStrategy = func() AutostartStrategy {
 	if !runningFromAppBundle() {
 		return AutostartStrategyLaunchAgent
 	}
@@ -40,21 +64,48 @@ func (a *darwinAutostart) strategy() AutostartStrategy {
 	return AutostartStrategySMAppService
 }
 
+var appSandboxed = func() bool {
+	return os.Getenv("APP_SANDBOX_CONTAINER_ID") != ""
+}
+
+var (
+	smAppServiceRegisterFn   = smAppServiceRegister
+	smAppServiceUnregisterFn = smAppServiceUnregister
+)
+
 func (a *darwinAutostart) enable(opts AutostartOptions) error {
 	if err := validateAutostartIdentifier(opts.Identifier); err != nil {
 		return err
 	}
-	switch a.strategy() {
-	case AutostartStrategySMAppService:
-		if err := smAppServiceRegister(); err == nil {
-			return nil
-		} else if !errors.Is(err, errSMAppServiceUnavailable) {
-			return fmt.Errorf("SMAppService register: %w", err)
-		}
-		fallthrough
-	default:
+	if a.strategy() != AutostartStrategySMAppService {
 		return a.enableLaunchAgent(opts)
 	}
+	// SMAppService.mainAppService cannot pass arguments, so honour them with a
+	// LaunchAgent, which a sandboxed app cannot write.
+	if len(opts.Arguments) > 0 && !appSandboxed() {
+		if err := a.enableLaunchAgent(opts); err != nil {
+			return err
+		}
+		if err := smAppServiceUnregisterFn(); err != nil &&
+			!errors.Is(err, errSMAppServiceUnavailable) &&
+			!errors.Is(err, errSMAppServiceNotRegistered) {
+			return fmt.Errorf("SMAppService unregister: %w", err)
+		}
+		return nil
+	}
+	if len(opts.Arguments) > 0 && a.app != nil {
+		a.app.warning("autostart: Arguments are ignored under the App Sandbox; use Autostart.LaunchedAtLogin to detect a login launch")
+	}
+	if err := smAppServiceRegisterFn(); err == nil {
+		// Drop a LaunchAgent left by an earlier Enable with Arguments, or the app would launch twice.
+		if err := a.disableLaunchAgent(); err != nil && a.app != nil {
+			a.app.warning("autostart: remove previous LaunchAgent: %v", err)
+		}
+		return nil
+	} else if !errors.Is(err, errSMAppServiceUnavailable) {
+		return fmt.Errorf("SMAppService register: %w", err)
+	}
+	return a.enableLaunchAgent(opts)
 }
 
 func (a *darwinAutostart) disable() error {
@@ -62,7 +113,7 @@ func (a *darwinAutostart) disable() error {
 	// the other strategy.
 	var errs []error
 	if a.strategy() == AutostartStrategySMAppService {
-		if err := smAppServiceUnregister(); err != nil && !errors.Is(err, errSMAppServiceUnavailable) && !errors.Is(err, errSMAppServiceNotRegistered) {
+		if err := smAppServiceUnregisterFn(); err != nil && !errors.Is(err, errSMAppServiceUnavailable) && !errors.Is(err, errSMAppServiceNotRegistered) {
 			errs = append(errs, fmt.Errorf("SMAppService unregister: %w", err))
 		}
 	}
@@ -267,6 +318,11 @@ func launchAgentPlist(label, exe string, args []string) ([]byte, error) {
 	sb.WriteString("    <true/>\n")
 	sb.WriteString("    <key>KeepAlive</key>\n")
 	sb.WriteString("    <false/>\n")
+	sb.WriteString("    <key>EnvironmentVariables</key>\n")
+	sb.WriteString("    <dict>\n")
+	sb.WriteString("      <key>" + launchedAtLoginEnv + "</key>\n")
+	sb.WriteString("      <string>1</string>\n")
+	sb.WriteString("    </dict>\n")
 	sb.WriteString("  </dict>\n")
 	sb.WriteString("</plist>\n")
 	return []byte(sb.String()), nil
