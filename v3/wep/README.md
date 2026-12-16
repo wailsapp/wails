@@ -108,7 +108,7 @@ Once a WEP has been accepted and an implementation plan has been decided, the fo
 | WEP | Title | Status | Proposal | Implementation |
 |-----|-------|--------|----------|----------------|
 | [0001](proposals/0001-titlebar-buttons/proposal.md) | Customising Window Controls | Implemented | [#3508](https://github.com/wailsapp/wails/pull/3508) | [#3508](https://github.com/wailsapp/wails/pull/3508) |
-| [0002](proposals/0002-webview2-os-account-sso/proposal.md) | WebView2 single sign-on with the Windows account | Accepted | [#6611](https://github.com/wailsapp/wails/pull/6611) | |
+| [0002](proposals/0002-webview2-os-account-sso/proposal.md) | WebView2 single sign-on with the Windows account | Implemented | [#6611](https://github.com/wailsapp/wails/pull/6611) | [#6612](https://github.com/wailsapp/wails/pull/6612) |
 
 **Statuses**: `Draft` (under discussion), `Accepted` (approved, awaiting implementation), `Implemented` (shipped), `Rejected` (declined), `Withdrawn` (closed by the author or for inactivity).
 
