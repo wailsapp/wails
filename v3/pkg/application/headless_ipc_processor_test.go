@@ -466,25 +466,23 @@ func TestHeadlessIPCWithoutWindows(t *testing.T) {
 	h.snapshot("ipc/without_windows", replies)
 }
 
-// Panics inside the processor are not recovered: handlePanic is called from a
-// deferred closure rather than deferred itself, so recover returns nil.
-func TestHeadlessIPCProcessorPanicEscapes(t *testing.T) {
+// A panic inside the processor rejects the call and is reported once.
+func TestHeadlessIPCProcessorPanicRecovered(t *testing.T) {
 	handled := 0
 	c, _ := newIPC(t, func(o *Options) { o.PanicHandler = func(*PanicDetails) { handled++ } })
 
-	recovered := func() (value any) {
-		defer func() { value = recover() }()
-		// A custom transport may leave Args nil.
-		_, _ = c.h.app.messageProcessor.HandleRuntimeCallWithIDs(context.Background(), &RuntimeRequest{
-			Object: clipboardRequest, Method: ClipboardText, WebviewWindowName: "main",
-		})
-		return nil
-	}()
-	if recovered == nil {
-		t.Error("expected the panic to reach the caller")
+	// A custom transport may leave Args nil.
+	response, err := c.h.app.messageProcessor.HandleRuntimeCallWithIDs(context.Background(), &RuntimeRequest{
+		Object: clipboardRequest, Method: ClipboardText, WebviewWindowName: "main",
+	})
+	if response != nil {
+		t.Errorf("response = %v, want nil", response)
 	}
-	if handled != 0 {
-		t.Errorf("PanicHandler called %d times", handled)
+	if err == nil {
+		t.Error("expected an error")
+	}
+	if handled != 1 {
+		t.Errorf("PanicHandler called %d times, want 1", handled)
 	}
 }
 
@@ -525,14 +523,10 @@ func TestHeadlessIPCMobileStubs(t *testing.T) {
 	})
 }
 
-// With no current window (no application window has focus) GetCurrent panics.
+// With no current window (no application window has focus) GetCurrent panics,
+// which the processor turns into a failed call.
 func TestHeadlessIPCScreensCurrentWithoutCurrentWindow(t *testing.T) {
 	c, _ := newIPC(t)
 	c.h.plat.CurrentWindow = 0
-	defer func() {
-		if recover() == nil {
-			t.Error("expected a panic")
-		}
-	}()
-	c.call(screensRequest, ScreensGetCurrent, "")
+	c.h.snapshot("ipc/screens_current_without_window", c.call(screensRequest, ScreensGetCurrent, ""))
 }
