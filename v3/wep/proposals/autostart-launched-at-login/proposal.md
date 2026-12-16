@@ -38,8 +38,8 @@ In `darwinAutostart.enable`:
 
 - No `Arguments`: unchanged. SMAppService for a bundled app on macOS 13+, otherwise a LaunchAgent.
 - `Arguments` set: write the LaunchAgent plist with the arguments in `ProgramArguments`, then unregister any
-  SMAppService registration so the app isn't launched twice. `Status` and `Disable` already handle both
-  mechanisms, so they don't change.
+  SMAppService registration so the app isn't launched twice. Enabling again without `Arguments` goes back to
+  SMAppService and removes the LaunchAgent. `Status` and `Disable` already handle both mechanisms.
 - `Arguments` set in a sandboxed app (`APP_SANDBOX_CONTAINER_ID` is set): the sandbox can't write to
   `~/Library/LaunchAgents`, so register with SMAppService as today and log a warning that the arguments can't be
   delivered and `LaunchedAtLogin` should be used instead.
@@ -163,7 +163,7 @@ argument validation. The environment variable carries no data and is unset at st
 
 ## Reference Implementation
 
-(link once opened)
+https://github.com/wailsapp/wails/pull/6708
 
 ## Maintenance Plan
 
