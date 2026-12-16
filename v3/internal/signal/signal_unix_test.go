@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"log/slog"
 	"os"
+	"os/signal"
 	"strings"
 	"syscall"
 	"testing"
@@ -31,6 +32,8 @@ func TestFirstSignalRunsCleanup(t *testing.T) {
 	handler.Logger = slog.New(slog.NewTextHandler(&log, nil))
 	handler.ExitMessage = func(sig os.Signal) string { return "bye " + sig.String() }
 	handler.Start()
+	// Start never unregisters, so give the signals back to the process.
+	t.Cleanup(func() { signal.Reset(os.Interrupt, syscall.SIGTERM) })
 	require.NoError(t, syscall.Kill(os.Getpid(), syscall.SIGTERM))
 	select {
 	case <-done:
