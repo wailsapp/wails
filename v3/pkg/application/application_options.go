@@ -308,8 +308,8 @@ type WindowsOptions struct {
 	DisabledFeatures      []string
 	AdditionalBrowserArgs []string
 
-	// AllowSingleSignOnUsingOSPrimaryAccount lets pages sign in, without a prompt, with any Entra ID
-	// account connected to Windows and the Microsoft account used to sign in to Windows. Applies to all windows.
+	// AllowSingleSignOnUsingOSPrimaryAccount lets pages sign in, without a prompt, with Entra ID accounts connected
+	// to Windows and shared with all apps, and the Microsoft account used to sign in to Windows. Applies to all windows.
 	AllowSingleSignOnUsingOSPrimaryAccount bool
 
 	// UseVisualHosting forces WebView2 to use IDCompositionVisual hosting
