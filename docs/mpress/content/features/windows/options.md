@@ -1121,6 +1121,8 @@ Linux: application.LinuxWindow{
 
 Some Windows-specific options must be configured at the application level rather than per-window. This is because WebView2 shares a single browser environment per user data path.
 
+Processes that share a `WebviewUserDataPath` must use the same application-level options. WebView2 refuses to create a webview while another instance runs on that folder with different options.
+
 ### Browser Flags
 
 WebView2 browser flags control experimental features and behavior across **all windows** in your application. These must be set in `application.Options.Windows`:
@@ -1211,7 +1213,6 @@ func main() {
 
 - Lets pages sign in to Microsoft Entra ID and Microsoft accounts with the Windows account, without a prompt
 - Covers every Entra ID account connected to Windows and shared with all apps, and the Microsoft account used to sign in to Windows, if any
-- Processes sharing a `WebviewUserDataPath` must use the same setting: WebView2 refuses to create a webview while another instance runs on that folder with different options
 - Default: `false`
 - See [AllowSingleSignOnUsingOSPrimaryAccount](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions#get_allowsinglesignonusingosprimaryaccount)
 
