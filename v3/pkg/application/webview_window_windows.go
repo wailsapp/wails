@@ -1859,7 +1859,10 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 		if w.focusHandoff.shouldRestoreWebview() {
 			w.focus()
 		}
-		w.parent.emit(events.Windows.WindowSetFocus)
+		// Focus coming back from the WebView's own child window never left this window.
+		if prev := w32.HWND(wparam); prev == 0 || !w32.IsChild(w.hwnd, prev) {
+			w.parent.emit(events.Windows.WindowSetFocus)
+		}
 	case w32.WM_MOVE, w32.WM_MOVING:
 		_ = w.chromium.NotifyParentWindowPositionChanged()
 		w.moveDebouncer(func() {
