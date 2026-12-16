@@ -137,3 +137,70 @@ func TestUpdateGoModGoVersion(t *testing.T) {
 		})
 	}
 }
+
+func TestSyncGoVersion(t *testing.T) {
+	tests := []struct {
+		name      string
+		goModText string
+		goVersion string
+		want      string
+		updated   bool
+	}{
+		{
+			name:      "older go directive is raised",
+			goModText: "module changeme\n\ngo 1.19\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			goVersion: "1.20",
+			want:      "module changeme\n\ngo 1.20\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			updated:   true,
+		},
+		{
+			name:      "release candidate go directive newer than the minimum",
+			goModText: "module changeme\n\ngo 1.22rc1\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			goVersion: "1.20",
+			want:      "module changeme\n\ngo 1.22rc1\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			updated:   false,
+		},
+		{
+			name:      "release candidate go directive older than the minimum",
+			goModText: "module changeme\n\ngo 1.20rc1\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			goVersion: "1.20",
+			want:      "module changeme\n\ngo 1.20\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			updated:   true,
+		},
+		{
+			name:      "patch release go directive equal to the minimum",
+			goModText: "module changeme\n\ngo 1.20.0\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			goVersion: "1.20",
+			want:      "module changeme\n\ngo 1.20.0\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			updated:   false,
+		},
+		{
+			name:      "missing go directive is added",
+			goModText: "module changeme\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			goVersion: "1.20",
+			want:      "module changeme\n\ngo 1.20\n\nrequire github.com/wailsapp/wails/v2 v2.9.0\n",
+			updated:   true,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, updated, err := SyncGoVersion([]byte(tt.goModText), tt.goVersion)
+			if err != nil {
+				t.Fatalf("SyncGoVersion() error = %v", err)
+			}
+			if updated != tt.updated {
+				t.Errorf("SyncGoVersion() updated = %t, want %t", updated, tt.updated)
+			}
+			if string(got) != tt.want {
+				t.Errorf("SyncGoVersion() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestSyncGoVersionInvalidTarget(t *testing.T) {
+	_, _, err := SyncGoVersion([]byte("module changeme\n\ngo 1.19\n"), "not-a-version")
+	if err == nil || err.Error() != "Unable to parse Go version: not-a-version" {
+		t.Errorf("SyncGoVersion() error = %v, want %q", err, "Unable to parse Go version: not-a-version")
+	}
+}
