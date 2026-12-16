@@ -1207,12 +1207,11 @@ func main() {
 }
 ```
 
-### Single Sign-On
-
 **AllowSingleSignOnUsingOSPrimaryAccount** (`bool`)
 
 - Lets pages sign in to Microsoft Entra ID and Microsoft accounts with the Windows account, without a prompt
-- Works on Entra-joined and hybrid-joined devices; has no effect elsewhere
+- Covers every Entra ID account connected to Windows and shared with all apps, and the Microsoft account used to sign in to Windows, if any
+- Processes sharing a `WebviewUserDataPath` must use the same setting: WebView2 refuses to create a webview while another instance runs on that folder with different options
 - Default: `false`
 - See [AllowSingleSignOnUsingOSPrimaryAccount](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions#get_allowsinglesignonusingosprimaryaccount)
 
