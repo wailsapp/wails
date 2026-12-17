@@ -253,7 +253,7 @@ func TestDarwinAutostartIdentifierChangeLeavesOneLaunchAgent(t *testing.T) {
 			t.Fatalf("enable %s: %v", id, err)
 		}
 	}
-	paths, err := a.findLaunchAgents(false)
+	paths, err := a.registeredLaunchAgents()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -263,7 +263,7 @@ func TestDarwinAutostartIdentifierChangeLeavesOneLaunchAgent(t *testing.T) {
 	if err := a.disable(); err != nil {
 		t.Fatalf("disable: %v", err)
 	}
-	if paths, _ := a.findLaunchAgents(false); len(paths) != 0 {
+	if paths, _ := a.registeredLaunchAgents(); len(paths) != 0 {
 		t.Errorf("LaunchAgents left after disable: %q", paths)
 	}
 }
@@ -407,5 +407,47 @@ func TestDarwinAutostartEnableKeepsUnrelatedLaunchAgents(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, "com.example.a.plist")); !os.IsNotExist(err) {
 		t.Errorf("the earlier autostart plist should be removed, stat err=%v", err)
+	}
+	if err := a.disable(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(helper); err != nil {
+		t.Errorf("Disable removed an unrelated LaunchAgent: %v", err)
+	}
+	if st, err := a.status(); err != nil || st.Enabled {
+		t.Errorf("status = %+v, %v; the helper plist shouldn't count as autostart", st, err)
+	}
+}
+
+func TestDarwinAutostartFindsOlderCustomIdentifierLaunchAgent(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	exe, err := resolvedExecutable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := launchAgentsDirForTest()
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	// What an older Wails wrote for a custom Identifier: RunAtLoad, no marker.
+	body, err := launchAgentPlist("com.example.custom", exe, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body = []byte(strings.Replace(string(body), launchedAtLoginEnv, "OTHER_ENV", 1))
+	old := filepath.Join(dir, "com.example.custom.plist")
+	if err := os.WriteFile(old, body, 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	st, err := a.status()
+	if err != nil || !st.Enabled || st.Path != old {
+		t.Fatalf("status = %+v, %v; want the older plist", st, err)
+	}
+	if err := a.disable(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(old); !os.IsNotExist(err) {
+		t.Errorf("Disable should remove the older plist, stat err=%v", err)
 	}
 }

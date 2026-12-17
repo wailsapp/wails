@@ -164,7 +164,7 @@ A LaunchAgent behaves differently from an SMAppService login item:
 - macOS shows a "Background Items Added" notification when it is registered.
 - It is listed under **Allow in the Background** in System Settings > General > Login Items, rather than **Open at Login**.
 - A LaunchAgent written by an older Wails version doesn't report `LaunchedAtLogin` until the app calls `Enable` again.
-- When `Enable` replaces a LaunchAgent, it only removes plists Wails generated for autostart: ones with the `WAILS_LAUNCHED_AT_LOGIN` key, or the default-label plist from older versions. Other LaunchAgents that run the same executable, such as an updater job, are left alone.
+- When `Enable` replaces a LaunchAgent, it only removes plists Wails generated for autostart: ones with the `WAILS_LAUNCHED_AT_LOGIN` key, or the default-label plist from older versions. Other LaunchAgents that run the same executable, such as an updater job, are left alone. `Status` and `Disable` look at the same plists; only when there are none do they fall back to a `RunAtLoad` plist for the executable, which is how a custom-`Identifier` registration from an older version is found.
 
 Sandboxed apps (including Mac App Store builds) can't write to `~/Library/LaunchAgents`, so they keep using SMAppService, `Arguments` are ignored, and a warning is logged. Use `LaunchedAtLogin` there instead.
 

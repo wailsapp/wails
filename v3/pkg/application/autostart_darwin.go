@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -244,10 +245,16 @@ func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (string, error
 	return path, nil
 }
 
-// removeLaunchAgents removes the LaunchAgents for the current executable except keep.
-// With autostartOnly, plists the app may have written for other jobs are left alone.
+// removeLaunchAgents removes the autostart LaunchAgents except keep. Without
+// autostartOnly it also falls back to an older registration (see registeredLaunchAgents).
 func (a *darwinAutostart) removeLaunchAgents(keep string, autostartOnly bool) error {
-	paths, err := a.findLaunchAgents(autostartOnly)
+	var paths []string
+	var err error
+	if autostartOnly {
+		paths, _, err = a.findLaunchAgents()
+	} else {
+		paths, err = a.registeredLaunchAgents()
+	}
 	if err != nil {
 		return err
 	}
@@ -265,34 +272,44 @@ func (a *darwinAutostart) removeLaunchAgents(keep string, autostartOnly bool) er
 }
 
 func (a *darwinAutostart) findLaunchAgent() (string, bool, error) {
-	paths, err := a.findLaunchAgents(false)
+	paths, err := a.registeredLaunchAgents()
 	if err != nil || len(paths) == 0 {
 		return "", false, err
 	}
 	return paths[0], true, nil
 }
 
-// findLaunchAgents lists the plists in ~/Library/LaunchAgents whose
-// ProgramArguments first element equals the current executable. With
-// autostartOnly it keeps only plists autostart wrote: those with the
-// launchedAtLoginEnv marker, or at the default label from older versions.
-func (a *darwinAutostart) findLaunchAgents(autostartOnly bool) ([]string, error) {
+// registeredLaunchAgents returns autostart's own plists or, if there are none, the
+// first other RunAtLoad plist for this executable, as an older custom Identifier would be.
+func (a *darwinAutostart) registeredLaunchAgents() ([]string, error) {
+	own, other, err := a.findLaunchAgents()
+	if err != nil || len(own) > 0 || len(other) == 0 {
+		return own, err
+	}
+	return other[:1], nil
+}
+
+var runAtLoadTrue = regexp.MustCompile(`<key>RunAtLoad</key>\s*<true\s*/>`)
+
+// findLaunchAgents lists the plists in ~/Library/LaunchAgents that run the current
+// executable. own were written by autostart: they carry the launchedAtLoginEnv key or
+// use the default label. other are the remaining ones with RunAtLoad true.
+func (a *darwinAutostart) findLaunchAgents() (own, other []string, err error) {
 	dir, err := a.launchAgentsDir()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	exe, err := resolvedExecutable()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return nil, nil
+			return nil, nil, nil
 		}
-		return nil, fmt.Errorf("autostart: read LaunchAgents dir: %w", err)
+		return nil, nil, fmt.Errorf("autostart: read LaunchAgents dir: %w", err)
 	}
-	var paths []string
 	for _, e := range entries {
 		if e.IsDir() || !strings.HasSuffix(e.Name(), ".plist") {
 			continue
@@ -305,13 +322,14 @@ func (a *darwinAutostart) findLaunchAgents(autostartOnly bool) ([]string, error)
 		if plistFirstProgramArg(data) != exe {
 			continue
 		}
-		if autostartOnly && !strings.Contains(string(data), "<key>"+launchedAtLoginEnv+"</key>") &&
-			e.Name() != a.defaultLabel()+".plist" {
-			continue
+		switch {
+		case strings.Contains(string(data), "<key>"+launchedAtLoginEnv+"</key>") || e.Name() == a.defaultLabel()+".plist":
+			own = append(own, full)
+		case runAtLoadTrue.Match(data):
+			other = append(other, full)
 		}
-		paths = append(paths, full)
 	}
-	return paths, nil
+	return own, other, nil
 }
 
 // runningFromAppBundle reports whether the current executable lives inside a
