@@ -24,9 +24,7 @@ type darwinAutostart struct {
 func newAutostartImpl(app *App) autostartImpl {
 	launchedFromLaunchAgent()
 	a := &darwinAutostart{app: app}
-	if runningFromAppBundle() {
-		app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*ApplicationEvent) { a.syncRelaunchOnLogin() })
-	}
+	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*ApplicationEvent) { a.syncRelaunchOnLogin() })
 	return a
 }
 
@@ -94,30 +92,36 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 			return err
 		}
 		cleanupErr := a.removeLaunchAgents(path)
-		if err := smAppServiceUnregisterFn(); err != nil &&
-			!errors.Is(err, errSMAppServiceUnavailable) &&
-			!errors.Is(err, errSMAppServiceNotRegistered) {
+		if err := unregisterSMAppService(); err != nil {
 			// Roll back so the app isn't registered twice.
-			return errors.Join(fmt.Errorf("SMAppService unregister: %w", err), a.removeLaunchAgents(""))
+			return errors.Join(err, a.removeLaunchAgents(""))
 		}
 		return cleanupErr
 	}
-	if len(opts.Arguments) > 0 && a.app != nil {
+	if len(opts.Arguments) > 0 {
 		a.app.warning("autostart: Arguments are ignored under the App Sandbox; use Autostart.LaunchedAtLogin to detect a login launch")
 	}
-	if err := smAppServiceRegisterFn(); err == nil {
-		// Drop a LaunchAgent left by an earlier Enable with Arguments, or the app would launch twice.
-		if err := a.removeLaunchAgents(""); err != nil {
-			if uerr := smAppServiceUnregisterFn(); uerr != nil {
-				return errors.Join(err, fmt.Errorf("SMAppService unregister: %w", uerr))
-			}
-			return err
-		}
-		return nil
-	} else if !errors.Is(err, errSMAppServiceUnavailable) {
+	err := smAppServiceRegisterFn()
+	if errors.Is(err, errSMAppServiceUnavailable) {
+		return a.enableLaunchAgent(opts)
+	}
+	if err != nil {
 		return fmt.Errorf("SMAppService register: %w", err)
 	}
-	return a.enableLaunchAgent(opts)
+	// Drop a LaunchAgent left by an earlier Enable with Arguments, or the app would launch twice.
+	if err := a.removeLaunchAgents(""); err != nil {
+		return errors.Join(err, unregisterSMAppService())
+	}
+	return nil
+}
+
+// unregisterSMAppService treats "unavailable" and "not registered" as success.
+func unregisterSMAppService() error {
+	err := smAppServiceUnregisterFn()
+	if err == nil || errors.Is(err, errSMAppServiceUnavailable) || errors.Is(err, errSMAppServiceNotRegistered) {
+		return nil
+	}
+	return fmt.Errorf("SMAppService unregister: %w", err)
 }
 
 func (a *darwinAutostart) disable() error {
@@ -126,8 +130,8 @@ func (a *darwinAutostart) disable() error {
 	// the other strategy.
 	var errs []error
 	if a.strategy() == AutostartStrategySMAppService {
-		if err := smAppServiceUnregisterFn(); err != nil && !errors.Is(err, errSMAppServiceUnavailable) && !errors.Is(err, errSMAppServiceNotRegistered) {
-			errs = append(errs, fmt.Errorf("SMAppService unregister: %w", err))
+		if err := unregisterSMAppService(); err != nil {
+			errs = append(errs, err)
 		}
 	}
 	if err := a.removeLaunchAgents(""); err != nil {
@@ -142,7 +146,7 @@ var relaunchOnLoginDisabled bool
 // syncRelaunchOnLogin stops "Reopen windows" restoring the app at login while it is
 // an SMAppService login item, so the login item launches it and LaunchedAtLogin is set.
 func (a *darwinAutostart) syncRelaunchOnLogin() {
-	if a.app == nil || !runningFromAppBundle() {
+	if !runningFromAppBundle() {
 		return
 	}
 	a.app.dispatchOnMainThread(func() {

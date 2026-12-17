@@ -190,7 +190,7 @@ func TestDarwinAutostartArgumentsUseLaunchAgent(t *testing.T) {
 	if *unregistered != 1 {
 		t.Errorf("SMAppService unregistered %d times, want 1", *unregistered)
 	}
-	path := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.example.foo.plist")
+	path := filepath.Join(launchAgentsDirForTest(), "com.example.foo.plist")
 	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("read plist: %v", err)
@@ -227,7 +227,7 @@ func TestDarwinAutostartSandboxedIgnoresArguments(t *testing.T) {
 	if len(warnings) != 1 {
 		t.Errorf("warnings=%q, want one", warnings)
 	}
-	path := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.example.foo.plist")
+	path := filepath.Join(launchAgentsDirForTest(), "com.example.foo.plist")
 	if _, err := os.Stat(path); !os.IsNotExist(err) {
 		t.Errorf("sandboxed enable wrote a LaunchAgent: %v", err)
 	}
@@ -285,7 +285,7 @@ func TestDarwinAutostartCleanupFailureRollsBackSMAppService(t *testing.T) {
 	if err := a.enable(AutostartOptions{Arguments: []string{"--hidden"}}); err != nil {
 		t.Fatalf("enable with Arguments: %v", err)
 	}
-	dir := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents")
+	dir := launchAgentsDirForTest()
 	if err := os.Chmod(dir, 0555); err != nil {
 		t.Fatal(err)
 	}
@@ -306,7 +306,7 @@ func TestDarwinAutostartArgumentsCleanupFailureStillUnregistersSMAppService(t *t
 	a := newDarwinAutostartForTest(t, "Test App")
 	_, unregistered := stubSMAppService(t, false)
 
-	dir := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents")
+	dir := launchAgentsDirForTest()
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -325,4 +325,8 @@ func TestDarwinAutostartArgumentsCleanupFailureStillUnregistersSMAppService(t *t
 	if _, err := os.Stat(filepath.Join(dir, "com.example.a.plist")); err != nil {
 		t.Errorf("expected the new LaunchAgent to stay: %v", err)
 	}
+}
+
+func launchAgentsDirForTest() string {
+	return filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents")
 }
