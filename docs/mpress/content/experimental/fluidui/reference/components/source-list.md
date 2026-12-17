@@ -1,6 +1,6 @@
 ---
 title: "Source list"
-description: "A source list is a macOS-style sidebar: a tinted surface with small section headings and rows that each have an icon, with a rounded selection. It collapses away completely, as in Finder."
+description: "A source list is a macOS-style sidebar: a tinted panel with small section headings and rows that each have an icon, with a rounded selection. It collapses away completely, as in Finder."
 slug: "experimental/fluidui/reference/components/source-list"
 sourcePath: "experimental/fluidui/reference/components/source-list.md"
 ---

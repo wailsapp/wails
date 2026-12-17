@@ -90,7 +90,7 @@ type TerminalOptions struct {
 }
 ```
 
-TerminalOptions configures a scrollable native terminal surface. The component renders output written through Terminal.Write; it does not launch a process or own a PTY. Call Resize when the connected PTY changes geometry.
+TerminalOptions configures a scrollable native terminal. The component renders output written through Terminal.Write; it does not launch a process or own a PTY. Call Resize when the connected PTY changes geometry.
 
 ### UI.AddTerminal
 

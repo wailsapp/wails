@@ -1,4 +1,4 @@
-//go:build linux && cgo && !gtk3 && !android && !server && !gpuview
+//go:build linux && cgo && !gtk3 && !android && !server
 
 // Command hostcheck verifies the real GTK4 Wails window and hosted GPU lifecycle.
 package main

@@ -23,7 +23,7 @@ const (
 // the file, cut short to fit. Input and Output are shown when the row is open,
 // each only when it has text, highlighted in InputLanguage and OutputLanguage:
 // syntax.JSON for arguments, syntax.Diff for an edit. Open starts the row open.
-// OnOpenChange hears the user open and close it. Quiet drops the card from a
+// OnOpenChange is called when the user opens or closes it. Quiet drops the card from a
 // closed row, leaving the line and its hover, for timelines with many calls;
 // an open row is framed either way.
 type ToolCallProps struct {
@@ -213,7 +213,7 @@ func (c *ToolCall) SetSummary(summary string) {
 // Open reports whether the row is open.
 func (c *ToolCall) Open() bool { return c.root.Open }
 
-// SetOpen opens or closes the row, as the user would, so OnOpenChange hears it.
+// SetOpen opens or closes the row, as the user would, so OnOpenChange is called.
 func (c *ToolCall) SetOpen(open bool) {
 	if c.ui.byID[c.root.ID] != c.root {
 		c.root.Open = open

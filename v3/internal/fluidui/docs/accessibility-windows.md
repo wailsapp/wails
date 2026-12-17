@@ -165,7 +165,7 @@ native tests:
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go test -c -o /tmp/windows-accessibility.test.exe ./accessibility/windows
 ```
 
-The native suite was executed on `win-node1` on 2026-11-01. It additionally
+The native suite was executed on `win-node1` on 2026-11-01. It also
 verifies Value/Text COM ABI calls, Unicode selection and truncation, password
 redaction, stale text ranges, selection/grid patterns and announcement calls.
 An external UIA client and actual Narrator also exercised the native FluidUI

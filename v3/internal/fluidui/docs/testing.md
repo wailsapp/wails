@@ -1,4 +1,4 @@
-# Application checks from model to live GPU
+# Application checks for the model and the live GPU
 
 The `fluidui` command provides a single entry point for the scoped-state and
 interaction checks introduced with the reactive API. It does not replace the
@@ -55,7 +55,7 @@ It cannot produce screenshots. The live host attaches `automation.NewSession` to
 `Game.Automation`, assigns the scope to `Game.Reactive`, and calls the same
 scenario with `uitest.Live{Session: session}` from a separate goroutine. Session
 requests are dispatched on the host's update loop. Never call the live driver
-from that loop: it would wait for the goroutine it blocks.
+from that loop, because it would wait for the goroutine it blocks.
 
 Keep assertions on observable state rather than widget pointers shared across
 goroutines. Give scenarios a context deadline. When native text measurements are

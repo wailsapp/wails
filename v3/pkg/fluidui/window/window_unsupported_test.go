@@ -1,4 +1,4 @@
-//go:build (!darwin && !linux && !windows) || server || ((ios || android) && !cgo) || (linux && !android && !cgo && !purego && !(fluidui && !gtk3)) || (linux && !android && (gtk3 || gpuview)) || (windows && gpuview)
+//go:build (!darwin && !linux && !windows) || server || ((ios || android) && !cgo) || (linux && !android && !cgo && !purego && !(fluidui && !gtk3)) || (linux && !android && gtk3)
 
 package window
 

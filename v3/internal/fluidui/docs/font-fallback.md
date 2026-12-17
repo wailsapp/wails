@@ -68,7 +68,7 @@ license and source notice beside WASM.
 
 The primary font supplies line metrics and the shared baseline. Supported primary text takes the existing shaping path, preserving Latin metrics and pixels. Missing characters resolve as whole extended grapheme clusters: a Japanese base plus combining mark or an emoji sequence is never assigned separate fonts. Explicit fallbacks are tried in order, followed by system candidates covering the whole cluster. System selection considers weight and prefers supported color fonts for emoji presentation. Explicit files retain their order, including for emoji; text presentation selectors keep the primary when it has coverage. If no candidate covers a cluster, the primary font renders it, potentially with missing-glyph boxes.
 
-HarfBuzz shaping retains surrounding paragraph context across font runs, including Arabic joining. Runs share the primary baseline and preserve script/bidi ordering within the current default left-to-right paragraph. Measurement and drawing consume the same shaping results. A taller fallback glyph can exceed the primary line box: callers still own line spacing and clipping. This API does not add inherited RTL paragraph direction, visual bidi caret navigation, native IME, cross-font kerning or CSS font-family resolution.
+HarfBuzz shaping retains surrounding paragraph context across font runs, including Arabic joining. Runs share the primary baseline and preserve script/bidi ordering within the current default left-to-right paragraph. Measurement and drawing consume the same shaping results. A taller fallback glyph can exceed the primary line box. Callers still own line spacing and clipping. This API does not add inherited RTL paragraph direction, visual bidi caret navigation, native IME, cross-font kerning or CSS font-family resolution.
 
 Shaping, font-file parsing and first-use glyph rasterization run on the CPU. Glyph images continue through the existing GPU atlas and composition path; labels and whole windows are not rasterized into CPU images. Resolution is cached for up to 4096 cluster/primary/weight combinations and shaped lines for up to 512 entries per fallback face. Layers share loaded fonts and glyph textures; closing a parent does not invalidate a live child. This change adds no C bridge.
 
@@ -86,7 +86,7 @@ Keep one zero-value `FontCache` in the application and pass its pointer through 
 
 The cache requires no `Close`: when the final consumer releases a font, the cache does not keep its tables alive. Reuse after garbage collection is not guaranteed. Failed loads are not cached globally, so a later backend can retry; existing backend-local failure handling is unchanged. While cached tables are alive, a matching path uses that font snapshot. Call `fonts.Clear()` before creating a new backend to reread changed files. Existing backends/layers remain valid, and clearing this cache does not refresh the process's system-font discovery index.
 
-System fonts load lazily. Constructing a replacement backend does not by itself acquire its system fonts: `Game` closes the old renderer before layout and paint use the new one. To preserve shared tables across that gap, acquire `release := fonts.Retain()` before closing the old renderer, then call `release()` after the replacement's first text measurement and paint. Release on creation failure and on shutdown if no frame will be painted. The example keeps this scoped hold until its `Paint` callback completes, and safely replaces pending holds if another resize arrives first.
+System fonts load lazily. Constructing a replacement backend does not by itself acquire its system fonts. `Game` closes the old renderer before layout and paint use the new one. To preserve shared tables across that gap, acquire `release := fonts.Retain()` before closing the old renderer, then call `release()` after the replacement's first text measurement and paint. Release on creation failure and on shutdown if no frame will be painted. The example keeps this scoped hold until its `Paint` callback completes, and safely replaces pending holds if another resize arrives first.
 
 `Retain` snapshots only currently live tables in the cache's bounded lookup set. It loads nothing, excludes later loads and evicted entries, and does not keep old GPU targets or mutable faces alive. Each hold is independent; its release function is idempotent and concurrent-safe. A hold keeps tables alive even across GC, but does not restore lookups invalidated by `Clear`. Keeping a hold longer than needed retains its snapshot's font data.
 
@@ -116,7 +116,7 @@ FLUIDUI_NATIVE_TESTS=1 FLUIDUI_SYSTEM_FONT_TESTS=1 CGO_ENABLED=0 \
 
 The example uses the repository's OFL-licensed Noto Sans Arabic fixture and Ebitengine's M PLUS 1p test font. It follows display density and includes a real editable input. Native tests compare unchanged primary pixels exactly, and fallback glyphs/baselines against direct Ebitengine glyph rendering at 1×/2× in both themes. Layer reuse and resource lifetime are checked too.
 
-On macOS, the resize tests exercise the native `Game` replacement path with paint-only system text, synthetic 1× → 2× → 1× density changes and GC before each first paint. They compare exact pixels to independently loaded fonts and cover factory failure and shutdown before paint. The density provider is controlled by the test; these checks do not simulate an OS display move or multiple physical windows. Set `FLUIDUI_SYSTEM_FONT_TESTS=1` when using `check-macos.py` to enable these installed-font cases.
+On macOS, the resize tests exercise the native `Game` replacement path with paint-only system text, synthetic 1×, 2× and 1× density changes and GC before each first paint. They compare exact pixels to independently loaded fonts and cover factory failure and shutdown before paint. The density provider is controlled by the test; these checks do not simulate an OS display move or multiple physical windows. Set `FLUIDUI_SYSTEM_FONT_TESTS=1` when using `check-macos.py` to enable these installed-font cases.
 
 Selected-system-font diagnostic tests cover absent, valid and malformed optional `morx` data, retained chain prefixes, rejected-candidate silence, prior-error precedence and shared-cache consumers with independent faces. The dependency checks distinguish read failures from parse failures, preserve their causes and exercise concurrent read-only access. Primary/explicit policy stays unchanged, and all 120 native comparison captures remained identical after adding the diagnostic.
 
@@ -130,7 +130,7 @@ macOS Metal and installed-font smoke checks exercise the native path. Cross-buil
 
 ## Startup measurements
 
-The opt-in macOS startup harness separates font-cache construction (primary parsing plus system discovery), first shaping, and a second identical shape. Each Latin, CJK, Arabic and emoji case runs in a fresh process. One separate child primes a discovery-index directory; measured cases use either an empty directory or that populated directory. This avoids reusing fontscan's process-global index between cases. These are empty/prepopulated **discovery-index** states, not controlled physical-disk cache states.
+The opt-in macOS startup harness separates font-cache construction (primary parsing plus system discovery), first shaping, and a second identical shape. Each Latin, CJK, Arabic and emoji case runs in a fresh process. One separate child primes a discovery-index directory; measured cases use either an empty directory or that populated directory. This avoids reusing fontscan's process-global index between cases. These are empty/prepopulated discovery-index states, not controlled physical-disk cache states.
 
 ```sh
 CGO_ENABLED=0 go test -c -o /tmp/fluidui-font-startup.test ./gpudraw
@@ -141,7 +141,7 @@ CGO_ENABLED=0 go test -c -o /tmp/fluidui-font-startup.test ./gpudraw
 
 The timers exclude explicit GC, RSS sampling and coverage checks. After timing, the harness verifies selected-font coverage and records post-GC Go heap, sampled process RSS, lifetime peak RSS, selected file/index/size, index bytes and shaping dimensions. Empty/populated pairs must select the same files and produce the same dimensions and glyph count. Priming samples are excluded.
 
-The following baseline predates the `morx` bounds correction described below. On macOS / Apple M4 Max / Go 1.26.5 with 788 indexed faces, three-trial constructor medians were 70.73–71.30 ms with an empty index and 45.12–45.69 ms with a populated index. Representative populated-index medians were:
+The following baseline predates the `morx` bounds correction described below. On macOS / Apple M4 Max / Go 1.26.5 with 788 indexed faces, three-trial constructor medians were 70.73 to 71.30 ms with an empty index and 45.12 to 45.69 ms with a populated index. Representative populated-index medians were:
 
 | Text | First shape | Go heap after GC | Sampled process RSS | Peak process RSS |
 | --- | ---: | ---: | ---: | ---: |
@@ -150,9 +150,9 @@ The following baseline predates the `morx` bounds correction described below. On
 | Arabic | 1.63 ms | 9.38 MiB | 102.36 MiB | 102.42 MiB |
 | Emoji | 20.39 ms | 201.23 MiB | 278.91 MiB | 279.00 MiB |
 
-Repeated shaping took about 1–2 µs. Latin used primary Inter without a fallback file; the other cases each selected one installed font: Hiragino, Arial and Apple Color Emoji respectively. This is not a claimed speedup from preserving discovery errors. A separate before-patch run selected identical fonts and produced identical shaping dimensions. Timings include parsing and shaping, but exclude glyph texture realization, GPU rendering, window creation and first presentation. RSS includes the process, not just font memory; OS file caching and normal measurement variation remain uncontrolled. Actual multi-window/display startup and a font byte-budget policy remain separate work.
+Repeated shaping took about 1 to 2 µs. Latin used primary Inter without a fallback file; the other cases each selected one installed font: Hiragino, Arial and Apple Color Emoji respectively. This is not a claimed speedup from preserving discovery errors. A separate before-patch run selected identical fonts and produced identical shaping dimensions. Timings include parsing and shaping, but exclude glyph texture realization, GPU rendering, window creation and first presentation. RSS includes the process, not just font memory; OS file caching and normal measurement variation remain uncontrolled. Actual multi-window/display startup and a font byte-budget policy remain separate work.
 
-For retained-allocation attribution, set `FLUIDUI_FONT_STARTUP_HEAP_DIR` to an existing absolute directory in a separate startup-harness run. It writes `<workload>.heap` after the timed phases while the font cache is still alive; later index cases overwrite the same workload filename. Use a single child (`FLUIDUI_FONT_STARTUP_WORKLOAD=emoji`, `FLUIDUI_FONT_STARTUP_INDEX=empty`, `FLUIDUI_FONT_STARTUP_CACHE_DIR` set to a new empty directory) to capture one precise state. Keep profile runs separate: writing a profile affects process peak RSS and allocations.
+For retained-allocation attribution, set `FLUIDUI_FONT_STARTUP_HEAP_DIR` to an existing absolute directory in a separate startup-harness run. It writes `<workload>.heap` after the timed phases while the font cache is still alive; later index cases overwrite the same workload filename. Use a single child (`FLUIDUI_FONT_STARTUP_WORKLOAD=emoji`, `FLUIDUI_FONT_STARTUP_INDEX=empty`, `FLUIDUI_FONT_STARTUP_CACHE_DIR` set to a new empty directory) to capture one precise state. Keep profile runs separate, because writing a profile affects process peak RSS and allocations.
 
 ## Memory measurements
 
@@ -165,38 +165,38 @@ CGO_ENABLED=0 go test -c -o /tmp/fluidui-font-memory.test ./gpudraw
   /tmp/fluidui-font-memory.test -test.run '^TestFontMemoryProfile$' -test.v)
 ```
 
-For allocation attribution, create an empty directory and set `FLUIDUI_FONT_MEMORY_HEAP_DIR` to its absolute path in a separate harness run. It writes `<scenario>.heap` after each loaded sample's GC; inspect with `go tool pprof -inuse_space /tmp/fluidui-font-memory.test /path/to/system.heap`. Do not combine that profiling run with the before/after measurement report: writing profiles adds allocations and affects later samples.
+For allocation attribution, create an empty directory and set `FLUIDUI_FONT_MEMORY_HEAP_DIR` to its absolute path in a separate harness run. It writes `<scenario>.heap` after each loaded sample's GC; inspect with `go tool pprof -inuse_space /tmp/fluidui-font-memory.test /path/to/system.heap`. Do not combine that profiling run with the before/after measurement report, because writing profiles adds allocations and affects later samples.
 
 Set `FLUIDUI_FONT_MEMORY_SHARED=1` to compare the optional cache against the default workload. The harness keeps that cache alive through the final GC sample, checking that it does not retain unused parsed tables.
 
 On macOS / Apple M4 Max / Go 1.26.5, replacing whole-file retention with seekable table reads gave these results for the same selected fonts and shaping workload:
 
-| Workload | Retained Go heap before → after | Peak process RSS before → after |
+| Workload | Retained Go heap before and after | Peak process RSS before and after |
 | --- | ---: | ---: |
-| One system-font cache, three-trial median | 720.36 → 507.28 MiB | 768.59 → 560.33 MiB |
-| Three simultaneous system-font caches, one trial | 2154.48 → 1515.22 MiB | 2230.38 → 1575.72 MiB |
-| Three replacements warmed before old close, three-trial median | 720.36 → 507.28 MiB after old caches close | 1679.81 → 1251.39 MiB |
+| One system-font cache, three-trial median | 720.36 to 507.28 MiB | 768.59 to 560.33 MiB |
+| Three simultaneous system-font caches, one trial | 2154.48 to 1515.22 MiB | 2230.38 to 1575.72 MiB |
+| Three replacements warmed before old close, three-trial median | 720.36 to 507.28 MiB after old caches close | 1679.81 to 1251.39 MiB |
 
 The installed-font workload indexed 788 faces and selected four files totalling 213.08 MiB. The one-cache retained-heap reduction was 29.6%. Embedded-Inter-only heap/allocations stayed unchanged; the explicit bundled Arabic/CJK workload fell from 18.08 to 15.59 MiB retained heap. Font selections, measured glyph positions and native comparison images stayed unchanged.
 
 A second increment reuses the parsed tables already loaded by system discovery. Its before measurements use the seekable loader above; results on the same machine and workload were:
 
-| Workload | Retained Go heap before → after | Peak process RSS before → after |
+| Workload | Retained Go heap before and after | Peak process RSS before and after |
 | --- | ---: | ---: |
-| One system-font cache, three-trial median | 507.28 → 259.27 MiB | 560.77 → 305.22 MiB |
-| Three simultaneous system-font caches, one trial | 1515.22 → 771.19 MiB | 1578.39 → 833.12 MiB |
-| Three replacements warmed before old close, three-trial median | 507.28 → 259.27 MiB after old caches close | 1250.89 → 748.55 MiB |
+| One system-font cache, three-trial median | 507.28 to 259.27 MiB | 560.77 to 305.22 MiB |
+| Three simultaneous system-font caches, one trial | 1515.22 to 771.19 MiB | 1578.39 to 833.12 MiB |
+| Three replacements warmed before old close, three-trial median | 507.28 to 259.27 MiB after old caches close | 1250.89 to 748.55 MiB |
 
 The one-cache retained-heap reduction was another 48.9%, or about 64.0% across both increments. Separate sampled heap profiles confirmed that the second dominant font-parsing path disappeared. Latin-only and explicit bundled-font retained heap stayed unchanged. All selected file/index/size records matched, as did exact primary metrics, variable-font shaping and 20 native comparison captures (14 fallback scenes and six bounded emoji cases). Final cache closure reduced live Go heap to 3.32 MiB in this workload; final layer closure reduced it to 4.25 MiB.
 
 The optional shared cache was then measured against the current default with the same selected fonts. Three-trial medians were:
 
-| Workload | Go heap, default → shared | Peak process RSS, default → shared |
+| Workload | Go heap, default and shared | Peak process RSS, default and shared |
 | --- | ---: | ---: |
-| Three simultaneous renderer font caches | 771.19 → 275.18 MiB | 833.20 → 333.22 MiB |
-| Three replacements warmed before old close | 259.27 → 259.27 MiB after old caches close | 748.55 → 318.44 MiB |
+| Three simultaneous renderer font caches | 771.19 to 275.18 MiB | 833.20 to 333.22 MiB |
+| Three replacements warmed before old close | 259.27 to 259.27 MiB after old caches close | 748.55 to 318.44 MiB |
 
-Sharing reduced the three-cache heap by 64.3%. One renderer's retained heap stayed at 259.27 MiB, and its initial cumulative allocations increased from 359.15 to 360.71 MiB. Primary fonts and mutable per-renderer state still consume separate memory. With the shared cache itself kept alive, final renderer closure returned to 3.31–3.32 MiB Go heap and final layer closure to 4.25 MiB, matching independent loading. The cache retains small lookup metadata, not idle parsed-font payloads.
+Sharing reduced the three-cache heap by 64.3%. One renderer's retained heap stayed at 259.27 MiB, and its initial cumulative allocations increased from 359.15 to 360.71 MiB. Primary fonts and mutable per-renderer state still consume separate memory. With the shared cache itself kept alive, final renderer closure returned to 3.31 to 3.32 MiB Go heap and final layer closure to 4.25 MiB, matching independent loading. The cache retains small lookup metadata, not idle parsed-font payloads.
 
 Those replacement workloads shape the new renderer before closing the old one. They demonstrate warmed overlap and do not establish reuse when GC occurs before the replacement's first system-font use. The separate `system-replacement-lazy-gc` scenario constructs an unshaped replacement, closes the old cache, forces GC, then shapes. This follows the native adapter's ordering under a forced-GC stress condition; it is not a physical display-move or frame-time measurement.
 
@@ -210,10 +210,10 @@ Profiling the emoji-only startup case attributed most retention to one 182.28 Mi
 
 Three trials of the same emoji-only workload gave these medians:
 
-| Discovery index | Retained Go heap before → after | Cumulative allocations before → after | Peak process RSS before → after |
+| Discovery index | Retained Go heap before and after | Cumulative allocations before and after | Peak process RSS before and after |
 | --- | ---: | ---: | ---: |
-| Empty | 201.653 → 192.992 MiB | 298.762 → 285.754 MiB | 279.594 → 279.688 MiB |
-| Prepopulated | 201.227 → 192.571 MiB | 266.199 → 253.187 MiB | 278.516 → 283.750 MiB |
+| Empty | 201.653 to 192.992 MiB | 298.762 to 285.754 MiB | 279.594 to 279.688 MiB |
+| Prepopulated | 201.227 to 192.571 MiB | 266.199 to 253.187 MiB | 278.516 to 283.750 MiB |
 
 This avoids about 8.66 MiB retained heap and 13.01 MiB cumulative allocation in the fixture. Peak RSS did not improve; its ranges overlap. All 48 before/after startup cases selected the same files and matched shaping dimensions/counts, and 120 native captures (including the emoji matrix) remained byte-identical. These measurements do not establish a frame-time or GPU-memory improvement. The large bitmap table still dominates retention; a selective storage strategy must preserve source lifetime and all glyph sizes. The subsequent chain-boundary correction is described below; it is not included in these memory measurements.
 
@@ -223,6 +223,6 @@ A `morx` chain can contain padding or version 3 glyph-coverage data after its la
 
 Self-contained two-chain fixtures cover both version 2 padding and version 3 coverage arrays, plus malformed bounds and counts. The correction preserved all 120 native comparison images, including the 96-case emoji size/scale/theme matrix.
 
-Trailing coverage remains opaque; this correction does not implement coverage-based shaping shortcuts or introduce stricter alignment requirements. Public Go APIs, optional-table failure policy and the GPU drawing path remain unchanged. Nonfatal diagnostics for selected system-font `morx` data use the existing `FontFallbackError()` API as described above ([issue #45](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/45)). The example reports that diagnostic when it exits, after exercising lazy fallback selection. Applications can check after shaping or drawing and display or log the warning without closing the renderer.
+Trailing coverage remains opaque; this correction does not implement coverage-based shaping shortcuts or introduce stricter alignment requirements. Public Go APIs, optional-table failure policy and the GPU drawing path remain unchanged. Nonfatal diagnostics for selected system-font `morx` data use the existing `FontFallbackError()` API as described above. The example reports that diagnostic when it exits, after exercising lazy fallback selection. Applications can check after shaping or drawing and display or log the warning without closing the renderer.
 
-These are CPU font-loading/shaping measurements, not GPU-memory or frame-time measurements. Elapsed timings include GC and process sampling and may use warm OS file caches, so they establish no shaping or cold-disk speedup. Closing the final cache/layer releases its Go references, but the Go runtime may keep freed pages resident. Parsed tables still dominate one renderer's system-font heap; a precisely scoped byte budget, cold/warm startup, actual multi-window/display replacements and other-platform runtime measurements remain tracked in [issue #43](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/43).
+These are CPU font-loading/shaping measurements, not GPU-memory or frame-time measurements. Elapsed timings include GC and process sampling and may use warm OS file caches, so they establish no shaping or cold-disk speedup. Closing the final cache/layer releases its Go references, but the Go runtime may keep freed pages resident. Parsed tables still dominate one renderer's system-font heap; a precisely scoped byte budget, cold/warm startup, actual multi-window/display replacements and other-platform runtime measurements remain to be done.

@@ -22,7 +22,7 @@ wails3 package
 This makes a `.app` and a `.dmg` on macOS, the `.exe` and an installer on Windows, and the
 program with `.deb`, `.rpm`, Arch and AppImage packages on Linux, all in `bin/`. The `.app` and
 `.dmg` take the project's product name. A package this computer cannot make is skipped with
-the reason, and the rest are still made: the installer needs NSIS, and an AppImage can only be
+the reason, and the rest are still made. The installer needs NSIS, and an AppImage can only be
 made on Linux.
 
 Your code, views, images and themes are compiled into the application, so there are no files
@@ -66,7 +66,7 @@ the reason to stderr at once, wherever stderr goes, and exits with status 1.
 Started from a file manager, where nothing can read stderr, it also asks in a dialog: **Use
 software rendering** starts it again, and it remembers that for this application, in
 `Wails/software-rendering` in your user config folder. Delete the file there to be asked
-again. The choice only lets it accept a software device: if the computer has a GPU, it uses
+again. The choice only lets it accept a software device. If the computer has a GPU, it uses
 the GPU. There is no dialog when stderr is a terminal, a pipe or a file, or with `CI` or
 `SSH_CONNECTION` set, or with no display, and SIGTERM or SIGINT ends one that is waiting.
 On Windows, a built application run from PowerShell prints its reason after the prompt, and

@@ -1,6 +1,6 @@
 # Constructor onboarding
 
-`wails3 constructor` is the one command that starts the journey to a full application.
+`wails3 constructor` is the one command that creates, edits, runs and builds a project into a full application.
 Decided 2026-11-04. Phases 1 and 2 together are the first complete path to a built app.
 
 ## The rule

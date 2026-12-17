@@ -1,6 +1,6 @@
 ---
 title: "Card"
-description: "A card is a bordered surface that groups related content. With a title, description or actions it gets a header over a hairline, and everything else sits beneath."
+description: "A card is a bordered panel that groups related content. With a title, description or actions it gets a header over a hairline, and everything else sits beneath."
 slug: "experimental/fluidui/reference/components/card"
 sourcePath: "experimental/fluidui/reference/components/card.md"
 ---

@@ -48,7 +48,7 @@ var layoutEntries = []Entry{
 	},
 	{
 		ID: "pan-zoom", Name: "Pan and zoom",
-		Summary: "A pan and zoom surface is an unbounded canvas for ordinary widgets. The wheel or a pinch zooms about the pointer and dragging the background pans, with a dotted background that follows.",
+		Summary: "A pan and zoom canvas is an unbounded area for ordinary widgets. The wheel or a pinch zooms about the pointer and dragging the background pans, with a dotted background that follows.",
 		Alt:     "A dotted canvas holding a card titled Launch poster, with a line of text telling the reader to scroll to zoom and drag the background to pan",
 		API:     []string{"NewPanZoom", "PanZoomOptions", "UI.AddPanZoom", "PanZoom"},
 		Example: panZoomExample,

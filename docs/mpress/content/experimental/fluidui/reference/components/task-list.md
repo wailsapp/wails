@@ -62,7 +62,7 @@ type TaskListProps struct {
 }
 ```
 
-TaskListProps configures a TaskList. Tasks are the plan's steps in order. Open starts the list open. OnOpenChange hears the user open and close it.
+TaskListProps configures a TaskList. Tasks are the plan's steps in order. Open starts the list open. OnOpenChange is called when the user opens or closes it.
 
 ### Task
 
@@ -133,7 +133,7 @@ SetActive starts or stops the shimmer on the running step: stop it when the agen
 func (c *TaskList) SetOpen(open bool)
 ```
 
-SetOpen opens or closes the list, as the user would, so OnOpenChange hears it.
+SetOpen opens or closes the list, as the user would, so OnOpenChange is called.
 
 ```go
 func (c *TaskList) SetTasks(tasks []Task) error

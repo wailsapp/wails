@@ -140,7 +140,7 @@ type DataGridRow struct {
 	// SortKeys, when given, are what a column sorts by in place of its cell's
 	// text (a byte count shown as "12.3 kB" sorts by 12300).
 	SortKeys []string
-	// Link inks the row as something that can be revealed elsewhere.
+	// Link marks the row as something that can be revealed elsewhere.
 	Link bool
 }
 ```

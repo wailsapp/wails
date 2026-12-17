@@ -56,7 +56,7 @@ type WorkGroupProps struct {
 }
 ```
 
-WorkGroupProps configures a WorkGroup. Summary is the line that stands for the folded entries, such as "Ran 3 commands and read 2 files" once they are done, or the step under way, such as "Running go test", while Active. Active sweeps a shimmer across the summary. Failed colours it as an error, for a group whose latest step failed. Open starts it open. OnOpenChange hears the user open and close it.
+WorkGroupProps configures a WorkGroup. Summary is the line that stands for the folded entries, such as "Ran 3 commands and read 2 files" once they are done, or the step under way, such as "Running go test", while Active. Active sweeps a shimmer across the summary. Failed colours it as an error, for a group whose latest step failed. Open starts it open. OnOpenChange is called when the user opens or closes it.
 
 ### WorkGroup
 
@@ -116,7 +116,7 @@ SetFailed colours the summary as an error, or back again.
 func (g *WorkGroup) SetOpen(open bool)
 ```
 
-SetOpen opens or closes the group, as the user would, so OnOpenChange hears it.
+SetOpen opens or closes the group, as the user would, so OnOpenChange is called.
 
 ```go
 func (g *WorkGroup) SetSummary(summary string)

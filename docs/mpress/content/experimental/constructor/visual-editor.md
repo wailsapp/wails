@@ -52,7 +52,7 @@ writes the file in its own tidy order, so it will look different from what you t
 and it picks up changes other tools make while it is open. Closing it with unsaved work
 asks first, and if the file changed underneath you, Save all lets you choose which to keep.
 
-What you change on the canvas stays there until Save all: a binding or a look changes the
+What you change on the canvas stays there until Save all. A binding or a look changes the
 design, and the file and the running application follow when you press it. Run and
 Build save first. Adding a new property or action from a control's menu is the exception,
 because it writes Go, so that saves the view at once as well.
@@ -88,7 +88,7 @@ and **Open code** opens the action's method. Beside it is a graph of what led to
 record and what it led to. Click a node to select that record. A solid line is a cause the
 toolkit knows about, and **certain** marks a control writing a property through a two-way
 binding. A dashed line marked **during** only means a property changed while that action
-was running: Go cannot say which goroutine changed it, so it may be a coincidence, and
+was running. Go cannot say which goroutine changed it, so it may be a coincidence, and
 dotted lines marked **also** are whatever else was running. A **background** change has no
 line, because nothing was running.
 
@@ -109,12 +109,12 @@ too, and today only `fluidui.With` arguments and returned errors are captured, c
 would also need the widget tree to be restored at a record, and a recording that is
 complete rather than the latest 10,000 records.
 
-An agent gets the same records from the `view_trace` tool: see the project's `AGENTS.md`.
+An agent gets the same records from the `view_trace` tool. See the project's `AGENTS.md`.
 
 ## Rebuilds on the Timeline
 
 Saving Go rebuilds and restarts the application, and the build that was running hands its
-state to the one that replaces it:
+state to the one that replaces it.
 [Keep state across a rebuild](/experimental/fluidui/rebuild-state/) says what comes back.
 Each rebuild puts a **rebuild** record on the Run lane, and each value that could not come
 back gets one too, with the reason. **Restart fresh**, beside Stop, starts the application

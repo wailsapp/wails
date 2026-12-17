@@ -1,4 +1,4 @@
-//go:build server || gpuview || (!windows && !(darwin && cgo && !ios) && !(linux && (cgo || purego || fluidui) && !android && !gtk3))
+//go:build server || (!windows && !(darwin && cgo && !ios) && !(linux && (cgo || purego || fluidui) && !android && !gtk3))
 
 package application
 

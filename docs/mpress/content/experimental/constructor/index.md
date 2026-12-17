@@ -56,9 +56,9 @@ created with a Git repository and a first commit, and opens in Constructor strai
 
 You do not need a terminal to run it. Press **Run** in Constructor's toolbar.
 
-A window called Preferences opens behind Constructor, so you stay where you are working:
-press **Show app** to bring it forward. The first build takes a little longer. Leave it
-running for the rest of the tutorial: if your code does not compile, the error appears in
+A window called Preferences opens behind Constructor, so you stay where you are working.
+Press **Show app** to bring it forward. The first build takes a little longer. Leave it
+running for the rest of the tutorial. If your code does not compile, the error appears in
 the Console with a button that opens the file at that line in Constructor's Code workspace,
 the application stays open, and it rebuilds when you fix it. Closing the window ends the run.
 
@@ -72,7 +72,7 @@ This is what Constructor can do for you:
 
 | In Constructor | What it does |
 | --- | --- |
-| **Run** and **Stop** | Save everything, then start the application with live reload, or stop it. The same as `wails3 dev`. A rebuild keeps what the application held: see [Keep state across a rebuild](/experimental/fluidui/rebuild-state/) |
+| **Run** and **Stop** | Save everything, then start the application with live reload, or stop it. The same as `wails3 dev`. A rebuild keeps what the application held. See [Keep state across a rebuild](/experimental/fluidui/rebuild-state/) |
 | **Restart fresh** | While the application runs, stop it and start it again with nothing kept |
 | **Build** | Make the application in `bin/`. The same as `wails3 build` |
 | **Package** | Make what you hand to someone, and list it with **Open** and **Reveal** for each. The same as `wails3 package` |
@@ -88,7 +88,7 @@ This is what Constructor can do for you:
 | Right-click a control, on the canvas or in Layers | Connect it without touching JSON: **On click…** chooses or creates an action, and **Bind text…** chooses or creates a property. The same menu has **Edit code**, **Go to definition**, and **Make component…**, which puts a new component in the control's place, with its text as properties and its events and bindings still connected. Undo brings the control back, and the component stays in the Library |
 | **Edit code** | Open an action's Go in the **Code** workspace. It saves to `views/`, and tells you whether it compiles |
 
-Use Run or `wails3 dev`, not both: a project runs once. If `wails3 dev` is already running
+Use Run or `wails3 dev`, not both, because a project runs once. If `wails3 dev` is already running
 it, Run says so and offers to stop it, and a second `wails3 dev` refuses to start. Closing
 Constructor stops what it started, and asks first.
 

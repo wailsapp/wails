@@ -71,9 +71,9 @@ their actual renderer and measurement boundary.
 
 Real AppKit, COM and D-Bus/libatspi probes validate the accessibility protocols,
 including extended text queries, clipboard actions, scalar/scroll setters and
-native action wakeups. Reader acceptance is separate: actual Narrator and Orca
+native action wakeups. Reader acceptance is separate. Actual Narrator and Orca
 workflows have been exercised.
-VoiceOver caption capture now verifies checkbox state, name editing, live
+VoiceOver caption capture verifies checkbox state, name editing, live
 announcements, modal title and focus return after dismissal, logical virtual-list
 positions, tree navigation, table editing, menu marks and tab activation. Scoped
 reader acceptance and evidence are recorded in `agui-who`; native protocol
@@ -86,7 +86,7 @@ checks alone do not establish spoken output.
   in both themes. See [IME checks](browser-ime.md).
 - The macOS host publishes UTF-16 insertion and marked-selection ranges with
   session-owned cleanup, verified through real AppKit calls. Actual macOS CJK
-  composition and candidate placement remain open: the test host also delivered
+  composition and candidate placement remain open, because the test host also delivered
   literal text in a standard Cocoa field. See [native range checks](native-ime-ranges.md).
 - Wayland IME and actual mixed-display density transitions still need dedicated
   acceptance. Fixed-density and fractional-target checks do not establish a

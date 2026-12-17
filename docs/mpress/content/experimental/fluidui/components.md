@@ -1,6 +1,6 @@
 ---
 title: "Component gallery"
-description: "Make a project with every FluidUI component in it, live, from buttons and charts to a map and a PDF viewer, and copy the Go for any of them."
+description: "Make a project with every FluidUI component in it, live, including buttons, charts, a map and a PDF viewer, and copy the Go for any of them."
 slug: "experimental/fluidui/components"
 sourcePath: "experimental/fluidui/components.md"
 ---
@@ -84,7 +84,7 @@ desktop's choice until you use it.
 ## Find the code
 
 `main.go` opens the window. Everything in it is the `gallery` package, built with
-`github.com/wailsapp/wails/v3/pkg/fluidui` and nothing else of Wails: each section is a method on
+`github.com/wailsapp/wails/v3/pkg/fluidui` and nothing else of Wails. Each section is a method on
 `Demo` that returns its part of the window. To see how one is made, find its method, such as
 `func (d *Demo) maps()` in `gallery/maps.go`, and copy what you need into your own project.
 

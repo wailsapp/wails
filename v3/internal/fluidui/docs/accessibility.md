@@ -1,6 +1,6 @@
 # Accessibility
 
-FluidUI now provides a typed, platform-neutral semantic snapshot and action
+FluidUI provides a typed, platform-neutral semantic snapshot and action
 interface. Opt-in adapters publish it through [macOS NSAccessibility](accessibility-macos.md),
 [Windows UI Automation](accessibility-windows.md) and [Linux AT-SPI](accessibility-linux.md).
 See the [host matrix](host-capabilities.md) for attachment requirements and tested
@@ -107,7 +107,7 @@ Windows consumes this contract for Invoke events; the other adapters currently
 do not consume command completions. The journal contains only IDs and sequence
 numbers, never application values. Producer objects must remain bound to their
 journal while the host retains them. A wrapper that changes its internal delegate
-must retain/drain that delegate's pending journal itself: retaining a wrapper
+must retain/drain that delegate's pending journal itself. Retaining a wrapper
 object does not freeze its mutable fields. This applies to both completion and
 announcement journals.
 
@@ -162,9 +162,9 @@ and retains the usual provider-before-retained-widget ordering.
 `AnnounceAccessibility(message, true)` requests an assertive announcement.
 Each announcement carries a stable `SourceID` and a producer-local `Sequence`.
 Native adapters acknowledge each source independently, so a new source starting
-at sequence1 is audible after an earlier source reached sequence9, and returning
+at sequence 1 is audible after an earlier source reached sequence 9, and returning
 to that earlier source does not repeat its history. They retain only scalar
-source/sequence pairs for the adapter lifetime. Source0 remains compatible with
+source/sequence pairs for the adapter lifetime. Source 0 remains compatible with
 legacy single-source producers. Custom providers can expose
 `AccessibilityAnnouncementSourceID()`; hosts stamp that identity onto their
 detached announcements. IDs must stay unique among sources attached to an adapter.

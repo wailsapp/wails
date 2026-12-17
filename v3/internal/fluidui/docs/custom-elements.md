@@ -1,6 +1,6 @@
 # Native custom elements
 
-Use `CustomElement` when a widget pack needs a new native leaf primitive. For a
+Use `CustomElement` when a widget pack needs a new native leaf widget. For a
 restyled button or editor, use `Skin`, `PaintControl`, or `PaintFrame` so the
 existing control keeps its behavior. For a composite, return an `Element` tree
 built from native containers and controls.
@@ -71,7 +71,7 @@ Create a fresh implementation for simultaneous instances or replacement.
   by the implementation. Read colors and metrics from the active theme or the
   pack's shared tokens.
 - Keep the constructor's `Kind`, `PaintControl` and internal hooks intact.
-  It is a leaf: `Element.Children` cannot turn it into a custom container. Compose
+  It is a leaf, so `Element.Children` cannot turn it into a custom container. Compose
   native `Flex`, `ScrollArea`, etc. around it instead.
 
 ## Optional behavior
@@ -102,7 +102,7 @@ buttons, click counts and IME preedit are not part of this interface.
 `Focusable` opts into native Tab traversal and explicit `Focus`/`FocusWidget`.
 Return true for handled key-down/key-up events and false to allow native routing
 (including Tab/Escape). The engine does not synthesize Enter/Space activation for
-a custom primitive: implement the keys your control needs. Committed text is
+a custom element: implement the keys your control needs. Committed text is
 available, but use native Input/Textarea for editable text, selection and IME.
 Return false from wheel input to allow ancestor scrolling. Wheel positions and
 deltas are local; `Precise` identifies direct touchpad/reduced-motion input.

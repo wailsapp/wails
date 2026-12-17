@@ -167,7 +167,7 @@ offscreen state, sibling overlap, window movement, flipped views and resizing.
 Shared queue/validation/notification tests also run under
 the race detector. The runnable probe is in `accessibility/macos/internal/probe`.
 
-External CUA AX-client inspection of the Wails demo additionally verified control
+External CUA AX-client inspection of the Wails demo also verified control
 discovery, button press, slider increment and Tab/Shift+Tab focus resolution.
 Before the host forwarding fix, the visible control had focus but the external
 client reported the window; afterwards it reported the button or checkbox.
@@ -179,17 +179,17 @@ announcements. The earlier AppleEvents observation failure was avoided through
 keyboard/AX actions and the user's granted capture permission; no AppleEvents
 were sent to VoiceOver in these successful checks.
 
-Actual dialog checks now announce “Confirm settings, group”; Escape returns to
-“Open confirmation, button”. The exposed layout target and one changed-branch
+Actual dialog checks now announce "Confirm settings, group"; Escape returns to
+"Open confirmation, button". The exposed layout target and one changed-branch
 payload provide the title without a demo-only announcement. Embedded dialogs use
 the [Core-AAM application-dialog group mapping](https://www.w3.org/TR/core-aam-1.2/#role-map-dialog);
-AppKit itself describes this role/subrole as “group”. This is distinct from a
+AppKit itself describes this role/subrole as "group". This is distinct from a
 native `NSAlert` sheet, which also reads its body immediately. Caption-only images,
 synthetic action logs and the external observer payload are retained in
 `outputs/voiceover-dialog-context/` at the repository root.
 
 Virtual-list End navigation retains the correct selected row and announces
-“Record 10000, row, (10,000 of 10,000)” while only the viewport's rows exist as
+"Record 10000, row, (10,000 of 10,000)" while only the viewport's rows exist as
 native objects. Shrinking the list also updates the announced position and size.
 Representative VoiceOver checks also verified protected-input privacy, switch
 state, slider increments, disclosure transitions, table editing/commit and page
@@ -201,7 +201,7 @@ custom hosts also need their own reader verification. Separate
 docs describe their observed coverage.
 
 Checkable menu items expose the standard `AXMenuItemMarkChar` in addition to
-`AXValue`. Checked checkbox/radio items return “✓”; unchecked and mixed items
+`AXValue`. Checked checkbox/radio items return "✓"; unchecked and mixed items
 return no mark, matching the [Core-AAM checked-state mapping](https://www.w3.org/TR/core-aam-1.2/#ariaChecked).
 The public legacy attribute bridge forwards ordinary AppKit attributes and keeps
 marks and logical group positions read-only. Native tests cover transitions,
@@ -267,7 +267,7 @@ uses the application as the notification target.
 List items use native row elements. The list exposes its logical item count,
 realized rows, selected rows and logical row indices through AppKit's list/table
 protocol. A native regression checks 10,000 logical items with only three
-realized rows. Logical item positions additionally use `AXARIAPosInSet` and
+realized rows. Logical item positions also use `AXARIAPosInSet` and
 `AXARIASetSize`, documented by [Core-AAM](https://www.w3.org/TR/core-aam-1.2/).
 AppKit has no formal properties for these, so the adapter supplies them through
 the public legacy accessibility attribute interface, preserving normal AppKit
@@ -308,7 +308,7 @@ Cell selection delegates to the existing semantic row action.
 
 A matched native `NSOutlineView` comparison isolated this cell/column
 relationship as the missing hierarchy cue. On the production bridge, actual
-VoiceOver spoke “Project 01, level 1” and “Document, level 2”, while expansion,
+VoiceOver spoke "Project 01, level 1" and "Document, level 2", while expansion,
 collapse, virtualized End/reveal and focus return remained correct. The native
 probe verifies object identity, visible/selected cell relationships, geometry,
 role changes and stale cleanup; disabling this bridge fails the same probe.
@@ -320,8 +320,8 @@ The native AppKit probe passed on `mac-node1` on 2026-11-01 with Unicode selecti
 text replacement, password redaction, stale queued edits and announcement calls.
 This verifies native objects and callbacks, not VoiceOver spoken output.
 
-Actual VoiceOver caption capture on `mac-node1` also verified “Settings saved
-successfully” and “Settings confirmed” on 2026-11-01 after correcting that
+Actual VoiceOver caption capture on `mac-node1` also verified "Settings saved
+successfully" and "Settings confirmed" on 2026-11-01 after correcting that
 notification target. Both came from ordinary button activation. The polite
 confirmation waited behind VoiceOver's longer usage hint; observation continued
 until the announcement appeared before moving focus. Captures and the native
@@ -342,8 +342,8 @@ round trips, and protected-text denial. This is native protocol evidence, not
 VoiceOver speech acceptance.
 
 Live announcement cursors are independent per producer. Actual VoiceOver on
-mac-node1 spoke “First source ready”, “Second source ready”, and “First source
-returned” for producer-local sequences9→1→10 in the maintained
+mac-node1 spoke "First source ready", "Second source ready", and "First source
+returned" for producer-local sequences 9, 1 and 10 in the maintained
 `wailsui/cmd/announcementcheck` fixture. Caption-panel-only captures are retained
 in `outputs/announcement-sources/`; reader state and preferences were restored,
 and the user's original fixture remained open. Host regressions separately verify

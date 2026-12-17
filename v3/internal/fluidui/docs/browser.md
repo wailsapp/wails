@@ -8,7 +8,7 @@ From `fluidui/`, prepare the pinned dependencies with the normal project setup, 
 python3 scripts/browser.py --serve
 ```
 
-Open `http://127.0.0.1:8840/`. The command compiles `cmd/fluidui-web` and copies the **matching Go toolchain's** `wasm_exec.js`. Rebuild after source changes and refresh the page. Build output is `artifacts/browser/`; the directory can be served by a static HTTPS host. The local server binds only to localhost by default. It is a development server.
+Open `http://127.0.0.1:8840/`. The command compiles `cmd/fluidui-web` and copies the matching Go toolchain's `wasm_exec.js`. Rebuild after source changes and refresh the page. Build output is `artifacts/browser/`; the directory can be served by a static HTTPS host. The local server binds only to localhost by default. It is a development server.
 
 Supported entry points:
 
@@ -17,7 +17,7 @@ Supported entry points:
 - `?view=workspace`, `controls`, `dynamic`, or `transitions` opens the corresponding study.
 - `?theme=dark` or `?theme=light` chooses an explicit initial appearance. Without it, appearance follows the system until the user changes the demo's theme switch.
 
-The host follows browser colour scheme, contrast, reduced-motion and regional preferences. It uses bundled fonts; it does not enumerate installed system fonts. Browser clipboard actions exchange text and HTML through the Clipboard API. Availability depends on secure context, permissions and user activation. Denial returns an error to the editor instead of silently substituting a private clipboard. Native application windows, operating-system accessibility bridges, system webview children and CPU reference renderers are not browser APIs.
+The host follows browser color scheme, contrast, reduced-motion and regional preferences. It uses bundled fonts; it does not enumerate installed system fonts. Browser clipboard actions exchange text and HTML through the Clipboard API. Availability depends on secure context, permissions and user activation. Denial returns an error to the editor instead of silently substituting a private clipboard. Native application windows, operating-system accessibility bridges, system webview children and CPU reference renderers are not browser APIs.
 
 ## Interaction verification
 
@@ -27,7 +27,7 @@ Install the pinned Playwright dependency in `reference/`, start the development 
 FLUIDUI_CLIPBOARD_TESTS=1 node scripts/browser-smoke.mjs
 ```
 
-`CHROME_BIN` selects a browser executable. `PLAYWRIGHT_MODULE` can point to an existing Playwright ESM entry point. `FLUIDUI_WEB_URL` selects a running server. The suite explicitly uses SwiftShader software WebGL; it is functional evidence, not a hardware benchmark. It checks actual mouse/keyboard editing, Unicode clipboard copy/paste, Chromium composition and undo, moving controls between parents without losing values, values after resize, and live colour-scheme/reduced-motion changes in both themes. Clipboard tests also verify HTML formatting and unsupported/oversized data. Screenshots and a JSON result are saved under `artifacts/browser-checks/`.
+`CHROME_BIN` selects a browser executable. `PLAYWRIGHT_MODULE` can point to an existing Playwright ESM entry point. `FLUIDUI_WEB_URL` selects a running server. The suite explicitly uses SwiftShader software WebGL; it is functional evidence, not a hardware benchmark. It checks actual mouse/keyboard editing, Unicode clipboard copy/paste, Chromium composition and undo, moving controls between parents without losing values, values after resize, and live color-scheme/reduced-motion changes in both themes. Clipboard tests also verify HTML formatting and unsupported/oversized data. Screenshots and a JSON result are saved under `artifacts/browser-checks/`.
 
 `node scripts/browser-startup-smoke.mjs` additionally checks immediate click, select-all and unpaced typing after the first rendered frame, in both themes at normal and four-times-throttled Chromium CPU speed. It adds no waits for toolkit focus or hidden-textarea activation between those actions. Reports go to `artifacts/browser-startup-checks/`. This is input correctness evidence, not a performance benchmark.
 

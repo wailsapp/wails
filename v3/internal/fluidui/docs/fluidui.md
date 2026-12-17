@@ -31,7 +31,7 @@ The **Animations** switch controls decorative motion throughout the demo, includ
 Window hosts turn this timing on by default with `UI.UseSkinMotion`, an application can set `app.Motion` to choose its own, and it can use `app.ReducedMotion` as the single motion override. Control feedback uses a 120ms ease-out and selection uses 160ms. This policy leaves ordinary layout and entrance animations instant. See [the motion conventions](widget-quality.md#motion-conventions) for component-specific behavior.
 
 
-Borealis is an original component library for professional desktop tools. Import `github.com/wailsapp/wails/v3/pkg/fluidui`. Graphite and porcelain surfaces establish a quiet hierarchy, with iris for actions, selection and focus. Compact controls and connected panes leave room for the user's work. The application and catalog use **Inter**; the standalone starter still demonstrates bundled **Manrope**. The host chooses the typeface.
+Borealis is an original component library for professional desktop tools. Import `github.com/wailsapp/wails/v3/pkg/fluidui`. Graphite and porcelain surfaces establish a quiet hierarchy, with iris for actions, selection and focus. The application and catalog use Inter; the standalone starter still demonstrates bundled Manrope. The host chooses the typeface.
 
 FluidUI shares the retained tree, Go layout, input, menus, text shaping and GPU renderer with the existing Australis library. The root Go package still has the historical name `Australis`; the examples alias it to `ui`. Existing Australis applications keep their appearance. FluidUI is neither a browser UI nor an image of the reference.
 
@@ -135,7 +135,7 @@ renderer.Font = "Manrope"
 view.MeasureWidget = renderer.MeasureWidget
 ```
 
-The FluidUI module embeds `assets.Manrope` and its license as `assets.ManropeOFL`. Pass the bytes as `gpudraw.Options{FontData: assets.Manrope}` to keep the font in the application binary without depending on the launch directory. `FontFile` remains available for application-provided font files. Selecting the actual TTF determines GPU text; setting `Renderer.Font` alone does not load a font. The variable font supports weights 200–800; FluidUI uses 400, 500, 600 and 700. The shaping/measurement pipeline shares the same font and weight as painting, including editable fields and their carets. Monospace content can still explicitly choose the existing `fluidui.MonospaceFont`.
+The FluidUI module embeds `assets.Manrope` and its license as `assets.ManropeOFL`. Pass the bytes as `gpudraw.Options{FontData: assets.Manrope}` to keep the font in the application binary without depending on the launch directory. `FontFile` remains available for application-provided font files. Selecting the actual TTF determines GPU text; setting `Renderer.Font` alone does not load a font. The variable font supports weights 200 to 800; FluidUI uses 400, 500, 600 and 700. The shaping/measurement pipeline shares the same font and weight as painting, including editable fields and their carets. Monospace content can still explicitly choose the existing `fluidui.MonospaceFont`.
 
 `borealis.Dark()` and `borealis.Light()` return independent `fluidui.Theme` values. Customize semantic colors by copying one. Switch with `game.SetTheme(theme)` to invalidate the retained frame without losing edits, selection, scroll positions, or font caches. Standard FluidUI controls use 6px corners and 32px heights. Some specialized panels and gallery cards retain their own geometry. `borealis.SelectionGold` supplies the selection accent and `borealis.SelectionRange` the calendar range accent.
 
@@ -173,7 +173,7 @@ native application; the table below is the complete API map.
 
 `ImageComparisonImage.Loading` and `.Error` represent application-owned asynchronous loading. When either side is not ready, the available image is shown whole, the divider is disabled and the accessible group description reports the side that is loading or failed. Call `SetImages` when assets arrive; the component does not perform I/O or own bitmap lifetime. `SetPosition` clamps and snaps programmatic changes and calls `OnChange`. The comparison uses `Renderer.DrawBitmapClipped`, which preserves object-fit sizing while limiting painting to a destination clip.
 
-`NewAvatarGroup` composes the shared `fluidui.NewAvatar` primitive into a horizontal stack or spaced row. `AvatarGroupProps.Size` defaults to 32 logical pixels and is clamped to 16–96; `Align` controls cross-axis alignment. In stack mode `Overlap` is the hidden fraction of each diameter (default 0.25, clamped to 0.9), while `Layout: AvatarGroupRow` uses `Gap` (default 4) and no overlap. `Max` counts every rendered circle, including the overflow indicator: seven members with `Max: 4` produce three avatars and a `+4` indicator.
+`NewAvatarGroup` composes the shared `fluidui.NewAvatar` primitive into a horizontal stack or spaced row. `AvatarGroupProps.Size` defaults to 32 logical pixels and is clamped to 16 to 96; `Align` controls cross-axis alignment. In stack mode `Overlap` is the hidden fraction of each diameter (default 0.25, clamped to 0.9), while `Layout: AvatarGroupRow` uses `Gap` (default 4) and no overlap. `Max` counts every rendered circle, including the overflow indicator. Seven members with `Max: 4` produce three avatars and a `+4` indicator.
 
 The overlap calculation now matches that contract: three default 32-pixel circles
 occupy 80 pixels, with 24-pixel advances and 8 pixels of overlap. Earlier builds
@@ -200,9 +200,9 @@ The dial uses the slider's horizontal drag range and arrow/Home/End keys, rather
 
 `UI.AddTerminal` uses the active renderer theme for its background and foreground, so `game.SetTheme(borealis.Light())` or `game.SetTheme(borealis.Dark())` updates it with the rest of the interface. Supply `TerminalOptions.Theme` to override its ANSI palette, or start from `fluidui.TerminalLightTheme()` / `fluidui.TerminalDarkTheme()` and edit a copy. The retained terminal accepts streamed byte chunks through `Write`; it handles SGR attributes and colors, cursor movement, line/screen erase and common editing sequences on the GPU-rendered screen. Set `TerminalOptions.OnInput` to forward key input to an application-owned process or PTY, then call `Resize` when that session's cell dimensions change. The component does not manage process or PTY lifecycle.
 
-## Alternative appearance seam
+## Alternative appearance hook
 
-`Widget.PaintControl` receives a display copy, world bounds and `fluidui.ControlState`, including inherited disabled state and pointer press state. Return `true` when the callback painted the control, or `false` to fall back to the standard renderer. The callback must only paint: do not mutate the UI or retain the display copy. It runs inside the normal font, surface, clipping and opacity context. FluidUI uses this seam for actions, tabs, thin sliders and dials; editing and overlay behavior stay in the engine.
+`Widget.PaintControl` receives a display copy, world bounds and `fluidui.ControlState`, including inherited disabled state and pointer press state. Return `true` when the callback painted the control, or `false` to fall back to the standard renderer. The callback must only paint. Do not mutate the UI or retain the display copy. It runs inside the normal font, surface, clipping and opacity context. FluidUI uses this hook for actions, tabs, thin sliders and dials; editing and overlay behavior stay in the engine.
 
 ## Verification
 

@@ -19,7 +19,7 @@ import (
 // composition in progress, so Enter that confirms a composition only confirms
 // it. On submit the field clears and OnSubmit gets the text without its
 // surrounding white space. While Busy the Send button gives way to Stop, which
-// calls OnStop; the draft can still be edited. OnChange hears every change to
+// calls OnStop; the draft can still be edited. OnChange is called for every change to
 // the text, the clearing on submit included. Footer is a row of elements left of
 // the buttons, for hints or a model picker.
 type PromptInputProps struct {
@@ -164,8 +164,8 @@ func (p *PromptInput) Root() *Widget { return p.root }
 // Value returns the draft as typed, surrounding white space included.
 func (p *PromptInput) Value() string { return p.field.Text }
 
-// SetValue replaces the draft and puts the caret at its end. OnChange and a
-// bound Ref hear it.
+// SetValue replaces the draft and puts the caret at its end. OnChange is called and a
+// bound Ref is updated.
 func (p *PromptInput) SetValue(value string) {
 	if p.field.Text == value {
 		return

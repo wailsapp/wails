@@ -67,7 +67,7 @@ targets:
     maintainer: Ada <ada@example.com>
 ```
 
-`wails3 build --plan --json` shows where each value came from: an operation's `origins` name the defaults file for a value taken from it. A path in the defaults has to be a full path. Secrets are not kept here: signing passwords stay in the keychain or the environment.
+`wails3 build --plan --json` shows where each value came from: an operation's `origins` name the defaults file for a value taken from it. A path in the defaults has to be a full path. Secrets are not kept here. Signing passwords stay in the keychain or the environment.
 
 ## Customizing the Installer
 

@@ -59,7 +59,7 @@ type ToolCallProps struct {
 }
 ```
 
-ToolCallProps configures a ToolCall. Name is the tool, such as Bash or Edit, and is required. Summary is one line about this call, such as the command or the file, cut short to fit. Input and Output are shown when the row is open, each only when it has text, highlighted in InputLanguage and OutputLanguage: syntax.JSON for arguments, syntax.Diff for an edit. Open starts the row open. OnOpenChange hears the user open and close it. Quiet drops the card from a closed row, leaving the line and its hover, for timelines with many calls; an open row is framed either way.
+ToolCallProps configures a ToolCall. Name is the tool, such as Bash or Edit, and is required. Summary is one line about this call, such as the command or the file, cut short to fit. Input and Output are shown when the row is open, each only when it has text, highlighted in InputLanguage and OutputLanguage: syntax.JSON for arguments, syntax.Diff for an edit. Open starts the row open. OnOpenChange is called when the user opens or closes it. Quiet drops the card from a closed row, leaving the line and its hover, for timelines with many calls; an open row is framed either way.
 
 ### ToolCallStatus
 
@@ -113,7 +113,7 @@ Root returns the row's collapsible widget.
 func (c *ToolCall) SetOpen(open bool)
 ```
 
-SetOpen opens or closes the row, as the user would, so OnOpenChange hears it.
+SetOpen opens or closes the row, as the user would, so OnOpenChange is called.
 
 ```go
 func (c *ToolCall) SetOutput(output string)

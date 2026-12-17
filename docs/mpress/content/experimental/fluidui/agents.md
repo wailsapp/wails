@@ -35,7 +35,7 @@ hold what `main` gave them, and no button has been pressed. Set a property befor
 
 ## Connect an agent
 
-`wails3 mcp` is an MCP server the agent starts itself, for working on projects: it creates
+`wails3 mcp` is an MCP server the agent starts itself, for working on projects. It creates
 them from a template, draws them, and edits views and data files. Add it in the folder the
 agent will work in, because it works only inside that folder:
 
@@ -79,13 +79,13 @@ codex mcp add app --url http://127.0.0.1:8765/mcp               # Codex
 | `screenshot` | What the window is showing, drawn by the GPU |
 | `view_trace` | What happened as a result: the event, the action and each property that changed |
 | `show_input` | Draws the agent's pointer, its clicks and the keys it typed into the window, so screenshots and recordings show them, as in the picture above |
-| `logs` | What the application logged, as a browser console shows it: see below |
-| `frame_timing` | How smoothly the window drew: see below |
+| `logs` | What the application logged, as a browser console shows it. See below |
+| `frame_timing` | How smoothly the window drew. See below |
 | `start_video`, `stop_video` | A recording of the window |
-| `list_properties`, `get_property`, `set_property` | The named properties, read and changed: see below |
-| `windows`, `select_window`, `raise_window` | The open windows, which one the other tools act on, and asking for it to come forward: see below |
+| `list_properties`, `get_property`, `set_property` | The named properties, read and changed. See below |
+| `windows`, `select_window`, `raise_window` | The open windows, which one the other tools act on, and asking for it to come forward. See below |
 | `close_window` | Asks the window to close, as its close button does |
-| `add_components`, `replace_components` | Change the widgets in memory only, for an experiment: a restart loses them |
+| `add_components`, `replace_components` | Change the widgets in memory only, for an experiment, so a restart loses them |
 
 `input` replies with `ok`, `focused` (the ID of the focused widget), `viewport` and `settled`,
 not the whole tree, which was about 58 KB for each click. Set `"inspect": "changed"` to also
@@ -96,14 +96,14 @@ Smooth scrolling is animated over several frames. An `input` batch that scrolls 
 up to 3 seconds, until it stops before it replies, so `bounds` are where the widgets
 are, and `settled` says whether it did.
 
-A window that is covered or minimised may stop drawing: a Wayland compositor, GNOME's
+A window that is covered or minimised may stop drawing, because a Wayland compositor, GNOME's
 among them, sends a hidden window no frames, and a window is only updated when it draws.
 After about 2 seconds without a frame, `inspect`, `list_properties`, `get_property` and
 `frame_timing` answer from the last frame drawn, with `"stale": true` and
 `last_frame_age_ms`. The tools that need a frame, such as `input` and `screenshot`, fail at
 once with "the window isn't drawing" rather than waiting 30 seconds. Uncover the window and
 they work again. `raise_window` only asks the window system to raise and focus the window,
-and a compositor may refuse: GNOME on Wayland ignores a program's request for focus, though
+and a compositor may refuse. GNOME on Wayland ignores a program's request for focus, though
 the tool replies that it asked. If it does not come forward, bring it forward yourself.
 
 If another run still holds the address, the log says so at once and the window waits up to
@@ -120,7 +120,7 @@ its properties and what was typed.
 
 `list_properties` lists the application's named properties, each with its Go type and
 value, and `get_property` reads one. These are the names a rebuild keeps, such as
-`name.value` for a property bound to the field `name`: see
+`name.value` for a property bound to the field `name`. See
 [Keep state across a rebuild](/experimental/fluidui/rebuild-state/). `set_property` changes
 one while the application runs, as a control would, so what is bound to it follows. The
 value is JSON of the property's type, such as `"Ada"` or `5`, and a value of the wrong type

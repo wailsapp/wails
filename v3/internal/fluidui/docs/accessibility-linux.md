@@ -37,7 +37,7 @@ widget code from a D-Bus callback.
 For another host, call `DrainActions(provider)` on its UI update goroutine,
 complete any resulting layout changes, then call
 `Publish(provider.AccessibilityTree())`. Register `SetWake(func())` when the host
-sleeps while idle: assistive technology can enqueue an action without ordinary
+sleeps while idle, because assistive technology can enqueue an action without ordinary
 mouse or keyboard input. The callback runs after queueing and outside adapter locks. Actions return whether they were accepted into the bounded
 queue; actual execution is revalidated against the latest snapshot and by the
 UI provider during the next drain.
@@ -131,7 +131,7 @@ that the UI provider does not supply:
 - A disconnected or restarted accessibility bus is not automatically reattached.
   The host must close the old adapter and construct a new one.
 
-Actual Orca50.3 on 2026-11-01 spoke field names/values, protected-text roles,
+Actual Orca 50.3 on 2026-11-01 spoke field names/values, protected-text roles,
 checkbox states, slider descriptions, tab/button roles and live announcements.
 Native hide/restore cleared ACTIVE and recovered spoken retained focus. New modal subtree publication also produced the dialog title/button and
 restored opener cue after Escape. Representative menu checkbox/submenu,
@@ -189,7 +189,7 @@ registration cleanup. Representative actual Orca speech acceptance is recorded
 separately in `agui-who` and `agui-who.1`, as described above.
 
 Live announcements acknowledge source/sequence pairs rather than one global
-sequence. The actual private-bus subscriber regression observed source101/9,
-source202/1, and source101/10 exactly once; repeated older records were suppressed.
+sequence. The actual private-bus subscriber regression observed source 101/9,
+source 202/1, and source 101/10 exactly once; repeated older records were suppressed.
 A sender-ordered barrier bounds the no-duplicate assertion. This is native event
 delivery evidence, separate from the earlier Orca speech acceptance.

@@ -62,9 +62,9 @@ public class MainActivity extends AppCompatActivity {
     private static final int FILE_PICKER_REQUEST = 7001;
 
     private WebView webView;
-    // gpuView replaces the WebView for an application whose window is drawn by a
+    // fluidUIView replaces the WebView for an application whose window is drawn by a
     // GPU toolkit (see showNativeContent).
-    private FluidUIView gpuView;
+    private FluidUIView fluidUIView;
     private Uri devServer;
     private WailsBridge bridge;
     // Battery: system-event receivers are registered only while the activity is
@@ -282,15 +282,15 @@ public class MainActivity extends AppCompatActivity {
      * side, on the main thread, when the application opens its first GPU window.
      */
     public void showNativeContent() {
-        if (gpuView != null) {
+        if (fluidUIView != null) {
             return;
         }
         webView.stopLoading();
         webView.setVisibility(View.GONE);
-        gpuView = new FluidUIView(this);
+        fluidUIView = new FluidUIView(this);
         ViewGroup container = findViewById(R.id.main_container);
-        container.addView(gpuView, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        gpuView.requestApplyInsets();
+        container.addView(fluidUIView, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        fluidUIView.requestApplyInsets();
     }
 
     private void loadApplication() {
@@ -911,8 +911,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (gpuView != null) {
-            gpuView.onResume();
+        if (fluidUIView != null) {
+            fluidUIView.onResume();
         }
         if (bridge != null) {
             bridge.onResume();
@@ -922,8 +922,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        if (gpuView != null) {
-            gpuView.onPause();
+        if (fluidUIView != null) {
+            fluidUIView.onPause();
         }
         if (bridge != null) {
             bridge.onPause();
@@ -966,7 +966,7 @@ public class MainActivity extends AppCompatActivity {
     public void onBackPressed() {
         // Back leaves a GPU window's application running in the background, as Home
         // does, so that it comes back as it was without a new activity.
-        if (gpuView != null) {
+        if (fluidUIView != null) {
             moveTaskToBack(true);
             return;
         }

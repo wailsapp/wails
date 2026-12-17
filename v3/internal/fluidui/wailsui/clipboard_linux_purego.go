@@ -1,4 +1,4 @@
-//go:build linux && (purego || fluidui) && !gtk3 && !android && !server && !gpuview
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package wailsui
 

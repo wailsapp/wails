@@ -18,8 +18,8 @@ changes, so most interface work needs no compile.
    theme whatever this computer is set to, unless the view sets `"mode": "dark"`. Add
    `--dark` to see the dark theme, and `--height 900` for anything below the fold. Bound text shows
    its property name, because the application's values are not there. Constructor's
-   canvas shows a bound node's own `props` instead, so give it realistic sample text:
-   the application shows the property's value as soon as it has one.
+   canvas shows a bound node's own `props` instead, so give it realistic sample text.
+   The application shows the property's value as soon as it has one.
 
 In a Linux or Windows virtual machine with no GPU, set `WAILS_FLUIDUI_SOFTWARE=1` for `wails3 dev` and
 `wails3 edit shot`. A built application with no GPU exits with status 1, with the reason on
@@ -41,14 +41,14 @@ in the project, as Wake generates the Xcode and Gradle projects under `.wails/`.
 --targets ios/arm64` makes a `.app` for the Simulator, `wails3 build ios-device` makes an `.ipa`
 from the profile of that name, and `wails3 package --targets android/arm64 --formats aab` makes
 an unsigned `.aab`. A device or a store needs signing, under `signing` in the same block, and an
-`.ipa` or a signed `.aab` needs an account of the person's own: stop and ask for it, because no
+`.ipa` or a signed `.aab` needs an account of the person's own. Stop and ask for it, because no
 tool can make one. Production builds cannot make an `.apk`, only `wails3 dev` and `wails3 run` do.
 
-The project builds with Wake, from `wails.yaml`: `project.native: true` is what says so, and
+The project builds with Wake, from `wails.yaml`. `project.native: true` is what says so, and
 no environment variable is needed. `wails3 build --plan` prints what a build would do, without
 doing it. Change names and versions in `wails.yaml`, or in Constructor's Deploy workspace,
 which edits that file a line at a time and keeps its comments. What a build generates is in
-`.wails/`: it is disposable, and is not where to make a change.
+`.wails/`. It is disposable, and is not where to make a change.
 
 ## What goes where
 
@@ -57,7 +57,7 @@ which edits that file a line at a time and keeps its comments. What a build gene
 | Layout, text, a control | `views/<name>.view.json` | No |
 | A reusable piece of interface | `views/components/<name>.component.json` | No |
 | Colours, sizes, timing | `views/themes/<name>.theme.json` | No |
-| A picture | `views/assets/`, referred to as `assets/<file>`. One that changes binds `src`: see Pictures | No |
+| A picture | `views/assets/`, referred to as `assets/<file>`. One that changes binds `src`. See Pictures | No |
 | New state or an action | `wails3 edit add property <model>.<Name> <type>` or `wails3 edit add action <model>.<Name>`. A `<type>` of `[]Note` is rows of a struct, written with an `ID` and a `Title` if there is none, and `Note` is one. `add action --takes Note` makes an action given a row | Yes |
 | Go inside a view | A method `func() fluidui.Element` on the view's type, and a `go-element` node naming it | Yes |
 | The view as Go, for good | `wails3 edit eject --view <name.view.json>` | Yes |
@@ -81,11 +81,11 @@ where `wails_view_shot` shows a bound property's name. If `WAILS_FLUIDUI_MCP=127
 started, `http://127.0.0.1:8765/mcp` adds `inspect`, `screenshot` and `input` for the
 running application, and `view_trace`, which reads the recording described below. With
 more than one window, `windows` lists them and `select_window` chooses which the other
-tools act on, and `raise_window` asks for that one to come forward (a compositor may ignore it). A covered window may stop drawing, and `input` then fails at once while `inspect` answers from the last frame with `stale: true`. `input` replies with `ok`, `focused`, `viewport` and `settled`; pass `inspect: "changed"` or `"full"` for widgets. `WAILS_FLUIDUI_MCP_CLIPBOARD=system` shares the system clipboard, which is private to the session otherwise. Its `add_components` and `replace_components` tools only change memory, so
+tools act on, and `raise_window` asks for that one to come forward, though a compositor may ignore it. A covered window may stop drawing, and `input` then fails at once while `inspect` answers from the last frame with `stale: true`. `input` replies with `ok`, `focused`, `viewport` and `settled`; pass `inspect: "changed"` or `"full"` for widgets. `WAILS_FLUIDUI_MCP_CLIPBOARD=system` shares the system clipboard, which is private to the session otherwise. Its `add_components` and `replace_components` tools only change memory, so
 do not build with them.
 
 Run `wails3 edit list --json` for every component, the properties each accepts,
-what can be bound, every theme token, every icon name and every style property. Treat that output as the reference: it
+what can be bound, every theme token, every icon name and every style property. Treat that output as the reference. It
 comes from the toolkit you are running. `wails3 edit new view|component|theme <name>`
 creates a working starting file.
 
@@ -120,7 +120,7 @@ embeds their folders whether or not they hold anything, and the running applicat
 them from `views/`. Keep the `.gitkeep` in each folder, because that is what lets an empty
 one compile. A new view does compile, because it adds a Go type. So does the first `.png`,
 `.jpg`, `.jpeg` or `.gif` of each type placed directly in `views/`, because a Go embed
-wildcard must match something: use `views/assets/` to avoid that.
+wildcard must match something. Use `views/assets/` to avoid that.
 
 `wails3 edit add` keeps comments and layout, and refuses with a reason and writes nothing
 if a file does not parse or the name is taken. `wails3 edit code set` and `set-file` add
@@ -133,7 +133,7 @@ the project uses, including `main.go` and tests. Do not edit `views/views_gen.go
 ## Finding out why something happened
 
 A development run can record what it does, whether its windows come from view files or
-from Go. Production builds cannot: the recorder is not compiled in. **Run** in Constructor
+from Go. Production builds cannot, because the recorder is not compiled in. **Run** in Constructor
 turns it on and shows it in the Timeline panel, and `view_trace` on the same run returns
 the same records as the panel shows, in the same order, with the same `seq`, values and
 causes. Use `view_trace` rather than asking a person to read the panel, and open a
@@ -174,7 +174,7 @@ A value is `{"type": "string", "value": "Ada"}`. One longer than 1 KiB is cut, a
 
 The Timeline draws these the same way, and its graph stays within one run. A new process
 starts `seq` and `t` again after a `session` record, so a `cause` only means something
-within its run. Neither the panel nor the file can re-run an action: they show what was
+within its run. Neither the panel nor the file can re-run an action. They show what was
 recorded, and a value it does not hold is not known.
 
 An action's `end` has its `start` as its `cause`. `in` is the value `fluidui.With` read when the
@@ -229,7 +229,7 @@ A view holds one or more windows, each with a tree of nodes:
   Constructor, right-click the page and choose On load.
 - A name follows the Go beside the view: `preferences.name` means the `Name` field of
   type `Preferences`, and `preferences.save` means its `Save` method.
-- A `list` of anything a person can edit, save or delete is rows of a struct: see Lists.
+- A `list` of anything a person can edit, save or delete is rows of a struct. See Lists.
 - Prefer the theme's colours to literal ones, in any colour, so a view follows light and
   dark, a skin and a theme at once. `var(--w-bg)`, `var(--w-surface)` and
   `var(--w-surface-2)` are backgrounds: the page, a card, and a quieter panel.
@@ -304,7 +304,7 @@ A list of records binds `rows` to a `fluidui.Property[[]Note]`, and its one chil
 - `sampleRows` is what Constructor's canvas shows in place of bound rows, which only a
   running application has: a list of objects named by the fields the row uses, such as
   `[{ "title": "Groceries", "when": "7 Nov" }]`. Without it the canvas shows `Title 1`.
-- `{row.title}` in the row's text is the field `Title`, and `{row.id}` is `ID`: the first
+- `{row.title}` in the row's text is the field `Title`, and `{row.id}` is `ID`. The first
   letters are lower-cased, as `URLPath` is `urlPath`. A row is built from its value, so
   nodes in it have no `bindings`, and `wails3 edit check` names a field the struct lacks.
 - A `string`, `bool`, `float64` or `[]string` field of `selected` is a property of its own,
@@ -346,7 +346,7 @@ A row chooses how it looks with the same `{row.name}`, in a property of choices 
   `style.color`, `style.background`, `style.border-color`, `style.width`, `style.height`
   and `style.opacity`. They are one-way, and an empty value shows what the file says:
   `"bindings": { "style.background": { "source": "board.colour", "mode": "oneWay" } }`.
-- `sampleRows` give the canvas real values: put the field in them, as
+- `sampleRows` give the canvas real values. Put the field in them, as
   `{ "status": "New", "tone": "accent" }`. `wails3 edit check` warns when no sample row has a
   field the row names, or one has a value it cannot take, and does not reject the field.
 - In Constructor, a control in a row has How it looks · from a row field in its Row field
@@ -354,7 +354,7 @@ A row chooses how it looks with the same `{row.name}`, in a property of choices 
   field a row reads, as the rows and the field.
 - `wails3 edit eject` writes a row's badge as `viewBadge(id, text, fmt.Sprint(row.Tone))`
   and a button's as `.Variant(viewVariant(...))`, which it adds beside the view. A row's
-  style value, and a bound look, is a TODO: set it in Go with `.Background` or `.Width`. A row's widgets in `inspect` are `design:<list>::rows:row:<slot>:design:<id>`. The slot is
+  style value, and a bound look, is a TODO. Set it in Go with `.Background` or `.Width`. A row's widgets in `inspect` are `design:<list>::rows:row:<slot>:design:<id>`. The slot is
 a reused place on screen, not the row's position, so find a row by its `text`.
 
 ## Pictures and figures that change
@@ -379,7 +379,7 @@ An `image` or `avatar` shows the picture its `src` names, and a `stat` shows a `
   outside the files the application embeds, an `http` URL or another scheme does not load.
 - It loads off the UI thread, once for each path, so a long list of rows with pictures
   stays smooth. The picture shown stays until the next has loaded, so a change never
-  flickers. A bound or row image is 160 high unless its `style` gives a `height`: give it
+  flickers. A bound or row image is 160 high unless its `style` gives a `height`. Give it
   both a `width` and a `height`, and a new picture moves nothing.
 - A picture that is missing or cannot be read shows the image placeholder, and is reported
   once to `view.OnError`, not on every frame. An empty value shows the file's own `src`, as
@@ -419,7 +419,7 @@ run Go.
 
 An Element may only be changed on the UI thread, and an action is not on it. To change one
 from an action, keep `page.Post` on your type in `main.go` and call it there, as in
-`h.Post(func() { _ = h.grid.SetItems(items) })`. Properties need none of this: `Set` works
+`h.Post(func() { _ = h.grid.SetItems(items) })`. Properties need none of this. `Set` works
 from any goroutine.
 
 `page.Element("home")` puts a loaded view in a tree built in Go, as in
@@ -427,7 +427,7 @@ from any goroutine.
 window, its node IDs share that window with the Go around it, and it can be used once.
 
 `wails3 edit eject --view home.view.json` writes `views/home_view.go`, with `func
-HomeView(home *Home) fluidui.Element`. It goes one way: the file is the person's, with no
+HomeView(home *Home) fluidui.Element`. It goes one way. The file is the person's, with no
 generated header, and nothing reads it back. It prints what did not carry over, each also a
 `TODO` in the code. Show the result with `Content: window.Content(...)` in
 `app.Window.NewFluidWindow`, and delete the view.
@@ -603,7 +603,7 @@ to copy, so its clone is a new component holding that widget with its default pr
 with its text exposed and, in a container, a slot. It looks the same and is that widget
 underneath, so a later change to the widget reaches it.
 
-Deleting a component that is in use does not break what uses it: a view naming a component
+Deleting a component that is in use does not break what uses it. A view naming a component
 that is not there does not load. Each use becomes a plain copy of its controls, connected as
 it was, in every view and component, and then the file goes. Undo in Design puts all of that
 back until Constructor closes. After that, use version control.
@@ -621,7 +621,7 @@ top of it without a theme file:
   stay that way. Leaving it out means `system`. On macOS the title bar matches either way.
 - `primary` is the brand colour, used for filled buttons, selection and focus rings, in
   both light and dark. Text on it turns black or white to stay readable.
-- `radius` is the base corner radius in pixels: a button's corner is 0.8 of it, and a
+- `radius` is the base corner radius in pixels. A button's corner is 0.8 of it, and a
   card's 1.4. Popup menus keep the family's own corners.
 - `accent`, the hover and subtle-background colour, is a separate token. Set it in a theme
   file, like every other colour. An older view's `theme.accent` is read as `primary`.

@@ -50,7 +50,7 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 
 Once a window has started, the application logs `View automation: http://127.0.0.1:8765/mcp`.
 If none does, it logs that it is not serving, and why the window refused.
-That is an MCP server, over Streamable HTTP, with no token: the address must be a
+That is an MCP server, over Streamable HTTP, with no token. The address must be a
 loopback IP, and it answers only local clients. It is off unless asked for, and
 production builds do not contain it. Each save restarts the application, so connect
 again after one; its named properties, what was typed and where it was scrolled come back.
@@ -181,7 +181,7 @@ as CSS does, with `var(--w-accent)`-style colours as stops, and `background-size
 
 Children are clipped to rounded corners only with `ClipContent`, or `"overflow": "hidden"` in
 a view. Controls fill themselves, so a gradient goes on a container around one. A `Background`
-on a `Card` or `Dialog` replaces its fill: the skin keeps its border, shadow and corners unless
+on a `Card` or `Dialog` replaces its fill. The skin keeps its border, shadow and corners unless
 `Border`, `Shadow` or `Radius` set them.
 
 ## Lists of records
@@ -202,7 +202,7 @@ makes it safe to save or delete the chosen one: two notes with one title stay tw
 whose key no row has chooses nothing, which is how to start a new record. `OnRow` runs on the
 action queue with the row that was chosen.
 
-Call these first: any `Element` modifier gives a plain `Element`. A list fills its parent
+Call these first, because any `Element` modifier gives a plain `Element`. A list fills its parent
 unless given a height. Inside something that scrolls it is as tall as its rows, up to the
 window, and scrolls the rest itself. Rows are all one height.
 
@@ -231,7 +231,7 @@ Also `BindChecked`, `BindNumber`, `BindItems`, `BindEnabled`, `BindVisible` and 
 `BindItems` gives a select or menu plain entries; `BindOptions` gives it `fluidui.SelectOption`s,
 which keep their icons and check marks.
 `BindImage` shows the picture a path names on an image or avatar, as does
-`fluidui.ImageProps{Source: path}`: it loads off the UI thread, once for each path, and the old
+`fluidui.ImageProps{Source: path}`. It loads off the UI thread, once for each path, and the old
 picture stays until the new one has loaded. A UI reads files under the working directory
 and `data:image` URLs, and nothing over the network, unless `UI.SetImageLoader` says otherwise.
 `fluidui.Textarea` is `fluidui.Input` over several lines, and binds the same way. `fluidui.Computed` works
@@ -302,7 +302,7 @@ fluidui.FormOf("note", current, save,
 ```
 
 `fluidui.Field` adds a label, which focuses the control when pressed, and room for a message.
-A `Required` field cannot be empty: the form says why and moves focus there. The last
+A `Required` field cannot be empty. The form says why and moves focus there. The last
 `Button` of the default variant submits, as Enter does in a single-line field, and is held
 until `save` returns. To put a message on one field, return a `*fluidui.FieldError`. Any
 other error is a toast.
@@ -535,11 +535,11 @@ motion the page changes at once. Record it with `start_video` to see it.
 For a second window, call `app.Window.NewFluidWindow` again, at any time, and give it a `Name`
 to find it with `app.Window.GetByName`. `FluidWindowOptions` has the fields of
 `WebviewWindowOptions` that do not need a web page, and `SizeToContent: true` opens a window
-at the size of what it shows: a `Width` stays fixed and the height follows, so give one when
+at the size of what it shows. A `Width` stays fixed and the height follows, so give one when
 text from `fluidui.Text` or `fluidui.NewTypography` should wrap; `.Truncate()` keeps a `fluidui.Text` to one line. It sizes the content area, once, as the window opens, and `MinWidth` and
 the like limit it. A list asks for its rows, up to 400 pixels high. `content` runs once for
 each window, and a property bound in two windows is one value. When `main.go` grows, split it into more files
-in `package main`: nothing here depends on there being one.
+in `package main`. Nothing here depends on there being one.
 
 ## Move to JSON views
 

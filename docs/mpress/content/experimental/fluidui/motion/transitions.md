@@ -79,8 +79,8 @@ func shader() fluidui.Element {
 
 A shader is compiled when it is first used, which can take a moment, so the first play of a long shader can skip a few frames. `ConfigureComponentTransition` compiles it straight away and returns a compile error without changing the live effect, so call it from a button or at startup if you would rather find out early. Source is limited to 64 KiB, and a window keeps up to 32 shaders.
 
-A shader moves pixels and nothing else: clicks land where the layout says. A shader needs a GPU, so `wails3 shot` shows the component at the end of its transition.
+A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so `wails3 shot` shows the component at the end of its transition.
 
-Shaders are only available from Go. A view file can name a built-in effect, but it has no form for a shader: see [Motion in views](/experimental/fluidui/motion/views/).
+Shaders are only available from Go. A view file can name a built-in effect, but it has no form for a shader. See [Motion in views](/experimental/fluidui/motion/views/).
 
 Next: [Morphing between states](/experimental/fluidui/motion/morphing/).

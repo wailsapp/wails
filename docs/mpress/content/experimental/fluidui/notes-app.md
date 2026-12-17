@@ -156,7 +156,7 @@ the save, and what goes on disk. Nothing copies fields from one shape to another
 
 `notes` is the window, and `window.Content` takes it because a function that returns an
 `Element` is all a window needs. `rows` holds every note. `current` holds the one being
-edited, which is a draft: a change to it reaches `rows` when `save` runs.
+edited, which is a draft. A change to it reaches `rows` when `save` runs.
 
 `fluidui.List` shows `rows`, one `Element` per row, and only the rows in view exist, so ten
 thousand notes cost what a screenful does. `Key` says what identifies a row. `Select`
@@ -183,7 +183,7 @@ save in `os.UserConfigDir()`, not beside the application, which may be somewhere
 cannot write.
 
 An action or a `Keep` that returns an error shows it in a toast, so `store` only has to
-say what went wrong. The default can be replaced: `UI.OnActionError` hears every failure.
+say what went wrong. The default can be replaced. `UI.OnActionError` receives every failure.
 
 ## Lists of records
 

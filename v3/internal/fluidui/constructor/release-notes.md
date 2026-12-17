@@ -7,7 +7,7 @@
 
 ## Move between screens
 
-- Pages can move from one to the next in one movement: a card on one page grows into the header of the next. Select a pages node and open Motion to tune it, and press Play to see it.
+- Pages can move from one to the next in one movement. A card on one page grows into the header of the next. Select a pages node and open Motion to tune it, and press Play to see it.
 
 ## Build with an AI agent
 

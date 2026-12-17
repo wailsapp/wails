@@ -20,7 +20,7 @@ protected text suppresses Copy/Cut and read-only rich text suppresses mutations.
 Actual mac-node1 acceptance on Apple M2 Pro / Metal passed physical-keycode
 Cmd+A, replacement by one physical letter, Cmd+Z, and visible Edit-menu
 Redo, Select All and Undo. Evidence is in `artifacts/macos-edit-commands`.
-An earlier harness incorrectly expected one undo to remove five independent
+An earlier test incorrectly expected one undo to remove five independent
 keystrokes; it correctly removed only the last letter. That failed expectation
 is retained separately and does not support an undo-coalescing claim.
 

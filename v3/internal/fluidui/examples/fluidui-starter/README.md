@@ -57,7 +57,7 @@ offscreen GPU target; normal presentation never reads the framebuffer back.
   canvas change.
 - Toggle **Show grid** in the inspector or with the grid icon in the panel
   header; both stay in sync.
-- Switch between **Canvas** and **Notes** tabs: the textarea keeps its content.
+- Switch between **Canvas** and **Notes** tabs. The textarea keeps its content.
 - Open **Export** to use a modal dialog; cancel or queue the export and read the footer.
 - Tab/Shift+Tab through controls, use arrows on sliders, Enter/Space to
   activate, and Escape to dismiss the dialog.
@@ -78,7 +78,7 @@ CGO_ENABLED=0 go test -buildvcs=false ./examples/fluidui-starter
 CGO_ENABLED=0 go vet -buildvcs=false ./examples/fluidui-starter
 ```
 
-The test process never creates an Ebitengine window or GPU device: `newStudio`
+The test process never creates an Ebitengine window or GPU device. `newStudio`
 builds and lays out the retained tree, and callbacks are exercised directly.
 Window/GPU startup is covered by `-frames 5`, and the repository's `gpu_pixels`
 tests verify the FluidUI renderer's pixels.

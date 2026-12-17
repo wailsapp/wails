@@ -13,7 +13,7 @@ For a self-running presentation with an actual MCP client:
 CGO_ENABLED=0 go run ./cmd/automation-demo
 ```
 
-The cursor glides between native controls, types, toggles a switch, drags a
+The cursor moves between native controls, types, toggles a switch, drags a
 slider, and adds and replaces a preview card. Click rings and translucent
 keycaps are drawn by the GPU. Keys accumulate in a centered row; each new key
 resets the inactivity delay. The row then falls and fades away. The first pass
@@ -271,6 +271,6 @@ The live test uses an official MCP client with no mock handler or renderer. It
 adds a container, clicks a checkbox, enters Unicode text, edits it with keyboard
 shortcuts, scrolls content, rejects an invalid replacement, replaces the subtree,
 and verifies the actual PNG and video pixels before/after. It leaves the
-replacement panel visible. Unit tests additionally cover protocol validation,
+replacement panel visible. Unit tests also cover protocol validation,
 loopback restrictions, cancellation, atomic editing, generated component
 callbacks, bounded queues, recording cadence, resizing and AVI decoding.

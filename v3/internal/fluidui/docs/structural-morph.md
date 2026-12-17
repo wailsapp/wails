@@ -47,7 +47,7 @@ The scalar conversion callback does not serialize arbitrary application models o
 
 ## Save structural A/B states
 
-Register named factories after mounting the component. The root is a flex container whose identity and callbacks persist while its contents change; wrap any widget or composite in a flex container to give it this scope. Each factory returns a fresh destination tree, retained placeholders and explicit correspondence. Only the root’s presentation comes from the factory; its callbacks and controller remain owned by the mounted root.
+Register named factories after mounting the component. The root is a flex container whose identity and callbacks persist while its contents change; wrap any widget or composite in a flex container to give it this scope. Each factory returns a fresh destination tree, retained placeholders and explicit correspondence. Only the root's presentation comes from the factory; its callbacks and controller remain owned by the mounted root.
 
 ```go
 err := app.RegisterStructuralStates("channels", fluidui.StructuralStates{
@@ -61,10 +61,10 @@ err := app.RegisterStructuralStates("channels", fluidui.StructuralStates{
 err = app.MorphStructuralState("channels", "master", timing)
 ```
 
-Builders receive the current state’s name and must not change the application model. Validation calls them too. `OnChange` runs after a successful commit, so it can synchronize the application’s mode and derived values.
+Builders receive the current state's name and must not change the application model. Validation calls them too. `OnChange` runs after a successful commit, so it can synchronize the application's mode and derived values.
 
 In the morph study, select **Channel controls**, edit its properties, and **Save A**. Click **Combine channels**, edit the master state and **Save B**. **To A**, **To B** and **Preview** now rebuild the corresponding controls and apply the captured properties. Retained input values and undo history stay live. The inspector refreshes its hierarchy after a preview.
 
-`CaptureComponentMorph` records the registered state name alongside appearance. `MorphComponent` validates the factory’s complete destination and saved properties before committing them together. `LoadMorphJSON` validates both endpoints without changing the live state. Saved JSON contains names and presentation, not Go callbacks or arbitrary application models. A new application instance must register the same compatible named factories before loading it. Ordinary removal or replacement ends the registration, so an unrelated component cannot inherit an old captured pair.
+`CaptureComponentMorph` records the registered state name alongside appearance. `MorphComponent` validates the factory's complete destination and saved properties before committing them together. `LoadMorphJSON` validates both endpoints without changing the live state. Saved JSON contains names and presentation, not Go callbacks or arbitrary application models. A new application instance must register the same compatible named factories before loading it. Ordinary removal or replacement ends the registration, so an unrelated component cannot inherit an old captured pair.
 
 Verification includes transaction failures, new-application JSON reloads, editor A/B import/preview, whole-component retained state and native retained/full rendering comparisons on Linux, Windows and macOS in both themes at 1× and 2×.

@@ -115,7 +115,7 @@ behave as they did. It also changes what is planned:
 - the application is published to the output folder beside its packages;
 - installers leave out the WebView2 bootstrapper;
 - a disk image uses the project's icon, for its file and its volume;
-- a package this computer cannot make stands down with a reason, and the build
+- a package this computer cannot make is skipped with a reason, and the build
   succeeds: an installer with no NSIS, or an AppImage off Linux.
 
 `formats` in a platform block (`darwin`, `windows`, `linux`, `ios`, `android`) is what
@@ -124,7 +124,7 @@ application alone.
 
 ## Hooking into a build
 
-Set `pipeline.ExecuteOptions.Hook` to hear a build as it happens. The types are in
+Set `pipeline.ExecuteOptions.Hook` to receive events as a build runs. The types are in
 `internal/wake/events`, which uses only the standard library:
 
 ```go
@@ -153,13 +153,13 @@ canceled. A step behind a failed one gets only `StepSkipped`. Events are numbere
 `Seq` in the order they happened, and steps run in parallel, so one step's events are
 in order and two steps' are interleaved.
 
-A hook runs on a goroutine of its own and may take as long as it likes. Emitting only
+A hook runs on its own goroutine and may take as long as it needs. Emitting only
 queues, so a slow or stuck hook cannot hold the build up. Events about a step's life are
-never dropped. Output is, past a bound, and `OutputDropped` counts what went. When the
+never dropped. Output is dropped past a bound, and `OutputDropped` counts what was dropped. When the
 build ends, `Execute` gives the hook a few seconds to catch up, and then returns anyway.
 
-A handler stands a step down with `pipeline.Skip(reason)`: what needs the step stands
-down with it, the rest carries on, and the build succeeds. Implementing
+A handler skips a step with `pipeline.Skip(reason)`. What needs the step is skipped
+with it, the rest carries on, and the build succeeds. Implementing
 `pipeline.SkipChecker` also lets `--plan` show it, as `decision: skip` with a `reason`.
 Output reaches a hook from any command run with `runManifestCommand`. Code that prints
 to stdout from inside `wails3` is not tagged with a step.

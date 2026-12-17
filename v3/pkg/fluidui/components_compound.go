@@ -34,7 +34,7 @@ func NewDatePicker(id string, props DatePickerProps) Element {
 // TimePickerProps composes a native time-of-day field. Options carry the
 // controlled value, precision, hour cycle and optional locale formatting.
 // OnChange fires for committed values, including blur, Enter, Up/Down, wheel
-// and stepper changes. OnCommit additionally reports explicit Enter and step
+// and stepper changes. OnCommit also reports explicit Enter and step
 // completions.
 type TimePickerProps struct {
 	Options           TimePickerOptions

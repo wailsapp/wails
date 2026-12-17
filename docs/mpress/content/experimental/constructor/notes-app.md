@@ -24,7 +24,7 @@ the application's folder under `os.UserConfigDir()`, and are there when it next 
 The first object runs `go mod tidy`, because it is what brings the database into the
 project. A project with no data file has no SQLite in it.
 
-`wails3 edit data new` wrote `views/data/note.data.json`, which is the truth about a note.
+`wails3 edit data new` wrote `views/data/note.data.json`, which is the source of truth for a note.
 It is plain JSON, one object in a file, always in the same order:
 
 ```json
@@ -123,7 +123,7 @@ func (n *Note) BeforeSave() error {
 ```
 
 A hook is Go, so this one does need a build. `BeforeSave` can change the note or return an
-error to stop the save, and `BeforeDelete` is its partner. A type made from a file has no
+error to stop the save, and `BeforeDelete` is its counterpart for deleting. A type made from a file has no
 methods, so while the file is ahead of the build a hook does not run, and the log and the
 command both say so.
 

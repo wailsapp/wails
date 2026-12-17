@@ -15,7 +15,7 @@ panel.Widget.TransformTransition = &fluidui.Transition{Duration: .24}
 
 Angles use radians. Translation and perspective distance use logical pixels. `Rotation` is the existing Z rotation; `RotationX` and `RotationY` tilt the plane. `SkewX` and `SkewY` shear its axes. `Z` moves toward the camera. Zero `Perspective` means orthographic projection, and zero scales retain their existing identity meaning.
 
-The order is scale, skew, X rotation, Y rotation, Z rotation, perspective, then translation. The normalized origin belongs to the widget's border box, including when a larger surface captures shadows. Nested groups flatten into their parent's plane. This is a UI composition model: it does not introduce a depth-sorted 3D scene, lighting engine or arbitrary meshes.
+The order is scale, skew, X rotation, Y rotation, Z rotation, perspective, then translation. The normalized origin belongs to the widget's border box, including when a larger surface captures shadows. Nested groups flatten into their parent's plane. This is a UI composition model. It does not introduce a depth-sorted 3D scene, lighting engine or arbitrary meshes.
 
 ## Shared geometry
 
@@ -27,7 +27,7 @@ Native system webviews cannot be warped into the GPU composition. Their native s
 
 ## Motion and saved states
 
-`TransformTransition` uses the existing interruptible timing and reduced-motion gate. Perspective interpolates inverse distance: switching from orthographic to perspective does not sweep the camera through the control. A/B morph snapshots capture the transform, validate it on load and restore its values without aliasing the saved state. Older snapshots that do not capture transforms leave them unchanged.
+`TransformTransition` uses the existing interruptible timing and reduced-motion gate. Perspective interpolates inverse distance. Switching from orthographic to perspective does not sweep the camera through the control. A/B morph snapshots capture the transform, validate it on load and restore its values without aliasing the saved state. Older snapshots that do not capture transforms leave them unchanged.
 
 Retained draw recordings hash the full projection and backface policy. Projected groups keep bounded source captures and repaint only when their retained geometry or contents change; they do not render into a screen-sized CPU bitmap. Existing composition surface limits also apply to source captures and nested overflow. Scroll pixel-copy optimization is disabled inside projected groups because moving source rows is not a constant screen translation.
 

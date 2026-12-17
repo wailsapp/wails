@@ -19,7 +19,7 @@ var documentEntries = []Entry{
 	},
 	{
 		ID: "rich-text-editor", Name: "Rich text editor",
-		Summary: "A rich text editor edits formatted text with headings, bold, italic, lists and links. The document is a plain value you can save as Markdown or HTML, and you hear about every change.",
+		Summary: "A rich text editor edits formatted text with headings, bold, italic, lists and links. The document is a plain value you can save as Markdown or HTML, and it reports every change.",
 		Alt:     "An editor holding release notes with a heading, a paragraph with bold and italic words, and a bulleted list, with a character count below",
 		API:     []string{"NewRichTextEditor", "RichTextEditorOptions", "RichTextDocument", "ParseRichTextMarkdown", "UI.AddRichTextEditor", "RichTextEditor"},
 		Example: richTextEditorExample,

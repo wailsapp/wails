@@ -1,6 +1,6 @@
 ---
 title: "Rich text editor"
-description: "A rich text editor edits formatted text with headings, bold, italic, lists and links. The document is a plain value you can save as Markdown or HTML, and you hear about every change."
+description: "A rich text editor edits formatted text with headings, bold, italic, lists and links. The document is a plain value you can save as Markdown or HTML, and it reports every change."
 slug: "experimental/fluidui/reference/components/rich-text-editor"
 sourcePath: "experimental/fluidui/reference/components/rich-text-editor.md"
 ---

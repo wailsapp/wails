@@ -37,8 +37,8 @@ composition and animation state disappear.
 
 The target graph is validated before changing parent relationships. Cycles,
 missing parents, escape from the common root and invalid component parents are
-errors. Move complete compound controls: generated implementation children and
-tab internals and splitter/carousel panels must remain with their owners. Moving into a hidden,
+errors. Move complete compound controls. Generated implementation children, tab
+internals and splitter/carousel panels must remain with their owners. Moving into a hidden,
 disabled or inert destination clears focus using the normal focus lifecycle.
 
 A/B state JSON includes parent correspondence. The transition editor's Save A,

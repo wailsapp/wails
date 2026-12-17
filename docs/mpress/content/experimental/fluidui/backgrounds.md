@@ -14,8 +14,8 @@ func note() fluidui.Element {
 }
 ```
 
-![A card with the muted colour behind it](/assets/fluidui/bg-note-dark.webp?theme=dark)
-![A card with the muted colour behind it](/assets/fluidui/bg-note-light.webp?theme=light)
+![A card with the muted color behind it](/assets/fluidui/bg-note-dark.webp?theme=dark)
+![A card with the muted color behind it](/assets/fluidui/bg-note-light.webp?theme=light)
 
 @note{type="caution" title="Experimental"}
 FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) before you follow this page.
@@ -23,11 +23,11 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 
 `Background` is paint, not layout: it does not change an element's size. `Fill` is the layout modifier, and has nothing to do with this.
 
-On a `Card`, `Dialog`, `Sheet`, `Popover` or `HoverCard`, `Background` replaces the fill and nothing else: the skin's border, shadow and corners stay, and follow a change of skin or theme.
+On a `Card`, `Dialog`, `Sheet`, `Popover` or `HoverCard`, `Background` replaces the fill and nothing else. The skin's border, shadow and corners stay, and follow a change of skin or theme.
 
 ## A whole program
 
-This is a whole application with two backgrounds, a theme colour on a card and a gradient on a banner:
+This is a whole application with two backgrounds, a theme color on a card and a gradient on a banner:
 
 <!-- compile: background -->
 ```go
@@ -64,8 +64,8 @@ func main() {
 }
 ```
 
-![The whole program running: a card in the muted theme colour, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-dark.webp?theme=dark)
-![The whole program running: a card in the muted theme colour, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-light.webp?theme=light)
+![The whole program running: a card in the muted theme color, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-dark.webp?theme=dark)
+![The whole program running: a card in the muted theme color, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-light.webp?theme=light)
 
 `fluidui.Solid` is one color, `fluidui.LinearFill` a gradient at a CSS angle, and `fluidui.RadialFill` one
 from the center. `fluidui.BitmapFill` covers the box with an image and `fluidui.TileFill` repeats one,
@@ -95,8 +95,8 @@ func solid() fluidui.Element {
 }
 ```
 
-![Two boxes, one in a colour of its own and one in the theme's primary](/assets/fluidui/bg-solid-dark.webp?theme=dark)
-![Two boxes, one in a colour of its own and one in the theme's primary](/assets/fluidui/bg-solid-light.webp?theme=light)
+![Two boxes, one in a color of its own and one in the theme's primary](/assets/fluidui/bg-solid-dark.webp?theme=dark)
+![Two boxes, one in a color of its own and one in the theme's primary](/assets/fluidui/bg-solid-light.webp?theme=light)
 
 A theme color is looked up each time it draws, so light and dark need no code of yours. There is one for each of `ColorBackground`, `ColorForeground`, `ColorCard`, `ColorPopover`, `ColorPrimary`, `ColorSecondary`, `ColorMuted`, `ColorMutedForeground`, `ColorAccent`, `ColorDestructive`, `ColorBorder` and `ColorSidebar`. A value taken from a theme in Go, such as `theme.Primary`, is a plain color and stays as it is.
 
@@ -268,10 +268,10 @@ func main() {
 }
 ```
 
-Decode each picture once, as here, and share the bitmap: a `Background` that names it costs
-nothing more. A view's pictures are built in for you: see [In a view](#in-a-view).
+Decode each picture once, as here, and share the bitmap. A `Background` that names it costs
+nothing more. A view's pictures are built in for you. See [In a view](#in-a-view).
 
-An image is one logical pixel per image pixel with `fluidui.ImageNone`, which is what `TileFill` uses, and a large image in a small box uploads only the reduction the box needs, once, so it stays still and costs what the box costs. A bitmap is drawn at the size the box shows it: reductions are made when first needed, and kept.
+An image is one logical pixel per image pixel with `fluidui.ImageNone`, which is what `TileFill` uses, and a large image in a small box uploads only the reduction the box needs, once, so it stays still and costs what the box costs. A bitmap is drawn at the size the box shows it. Reductions are made when first needed, and kept.
 
 ## Layers
 
@@ -286,12 +286,12 @@ func layers() fluidui.Element {
 }
 ```
 
-![An image over a colour, in layers](/assets/fluidui/bg-layers-dark.webp?theme=dark)
-![An image over a colour, in layers](/assets/fluidui/bg-layers-light.webp?theme=light)
+![An image over a color, in layers](/assets/fluidui/bg-layers-dark.webp?theme=dark)
+![An image over a color, in layers](/assets/fluidui/bg-layers-light.webp?theme=light)
 
 ## Border, shadow and radius
 
-`Border` and `Shadow` go with `Background` and `Radius`, in any order. A border takes a paint, so it can be a gradient, but not an image: that is an error from `AddTree` that says so. `fluidui.Elevation` makes a shadow from a level. On a widget that paints a panel, each of them replaces that part of the panel and leaves the rest to the skin.
+`Border` and `Shadow` go with `Background` and `Radius`, in any order. A border takes a paint, so it can be a gradient, but not an image. An image is an error from `AddTree` that says so. `fluidui.Elevation` makes a shadow from a level. On a widget that paints a panel, each of them replaces that part of the panel and leaves the rest to the skin.
 
 <!-- compile: framed -->
 ```go
@@ -341,7 +341,7 @@ The corners are the element's `Radius`, or those of the panel its skin paints. C
 ```
 
 `url(file)` names a file from the view's folder. Keep pictures in the project's
-`views/assets` folder and name them as `url(assets/photo.jpg)`: that folder is embedded with
+`views/assets` folder and name them as `url(assets/photo.jpg)`. That folder is embedded with
 the views, so the pictures are in the built application too. A picture anywhere else may show while
 you work on the view, but is left out of the binary.
 
@@ -381,18 +381,18 @@ Gradient angles use `deg`, `grad`, `rad` or `turn`, or `to right`, `to top left`
 
 The theme tokens work anywhere a color does, and follow a theme change, in gradient stops as well, and from a list's row or a binding as from the file:
 
-| Token | Colours |
+| Token | Colors |
 | --- | --- |
 | `--w-bg` | the page's background |
 | `--w-surface` | a card or panel's background |
-| `--w-surface-2` | a quieter panel's background: the muted background |
+| `--w-surface-2` | a quieter panel's background, the muted background |
 | `--w-text` | text |
 | `--w-muted`, `--w-muted-foreground` | quieter text, as a text's `muted` property draws it |
-| `--w-accent` | the brand colour |
+| `--w-accent` | the brand color |
 | `--w-border` | borders and rules |
 | `--w-danger` | errors and what cannot be undone |
 
-`--w-muted` is a text colour, so a background of it does not stand apart from the text on it: use `--w-surface-2`, as `wails3 edit check` suggests.
+`--w-muted` is a text color, so a background of it does not stand apart from the text on it, so use `--w-surface-2`, as `wails3 edit check` suggests.
 
 A view follows the same rule on a `card`, `dialog` or `sheet`: `background` replaces the fill, and the border, shadow and corners are the skin's unless `border`, `box-shadow` or `border-radius` say otherwise. To scroll what overflows, use a `scroll` component: `overflow` only clips.
 
@@ -402,7 +402,7 @@ A `url` finds its file as an image component's `src` does: beside the view or in
 
 - **Children are not clipped.** A child that reaches a rounded corner paints over it, unless the element has `ClipContent`.
 - **Controls take colors.** A button, input and the like fill themselves, so a view reports a gradient or image on one, and asks for a container around it. In Go, a `Background` on one sits under the fill it paints.
-- **One image per paint.** A morph between two images fades the first out, shows the color and gradient under them at the half way point, and fades the next in. A saved morph snapshot keeps an image's fit and position, not its pixels.
+- **One image per paint.** A morph between two images fades the first out, shows the color and gradient under them at the halfway point, and fades the next in. A saved morph snapshot keeps an image's fit and position, not its pixels.
 - **FluidUI windows draw all of it.** Without a GPU backend, as in `wails3 shot`, a gradient paints in full but an image is drawn once with no tiling.
 
 Next: [Motion](/experimental/fluidui/motion/).

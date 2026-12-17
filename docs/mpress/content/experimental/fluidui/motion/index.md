@@ -33,7 +33,7 @@ wails3 dev
 | A named animation | [Presets](/experimental/fluidui/motion/enter-and-exit/#presets) | Stays still |
 | To enter, leave, or respond to hover and press | [`MotionSpec`](/experimental/fluidui/motion/enter-and-exit/) | Stays still until it ends |
 | A wipe, iris, dissolve, ripple or shader of your own | [Component transitions](/experimental/fluidui/motion/transitions/) | Keeps its place |
-| To change size, colour and radius together | [Morph states](/experimental/fluidui/motion/morphing/) | Moves with it |
+| To change size, color and radius together | [Morph states](/experimental/fluidui/motion/morphing/) | Moves with it |
 | To move a control to another parent | [Shared elements](/experimental/fluidui/motion/morphing/#shared-elements) | Moves with it |
 | To turn two controls into one | [Structural morphs](/experimental/fluidui/motion/morphing/#structural-morphs) | Moves with it |
 | To move between screens, with what matches flying across | [Scene transitions](/experimental/fluidui/motion/scenes/) | The new page takes its place |
@@ -108,9 +108,9 @@ With reduced motion on, nothing moves, and everything still ends where it would 
 | Text motion | Ordinary text |
 | Control transitions, tab indicators, popups | At once |
 | `OnFrame` | Stops being called, so a clock stops and the window sleeps |
-| Dragging with `MotionSpec.Drag` | Still works: the user is doing the moving |
+| Dragging with `MotionSpec.Drag` | Still works, because the user is doing the moving |
 
-A paint function that reads a clock must look after itself. `OnFrame` handles this for you. If you use `Widget.OnStep`, check `UI.ReducedMotion`, as a custom element can with `CustomElementContext.ReducedMotion`.
+A paint function that reads a clock has to check for reduced motion itself. `OnFrame` does this for you. If you use `Widget.OnStep`, check `UI.ReducedMotion`, as a custom element can with `CustomElementContext.ReducedMotion`.
 
 ## Check your work
 

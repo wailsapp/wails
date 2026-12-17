@@ -87,7 +87,7 @@ There are two built-in looks, `borealis` and `australis`. To compare them, choos
 under **Look** in the Inspector's **Project** tab. The canvas changes at once, and
 Constructor's own panels stay as they are. Press **Save all** to put it in the view file, and the
 running application follows. By hand, it is `theme.family` at the top of your view. Light
-and dark morph smoothly: try the Dark mode switch.
+and dark morph smoothly. Try the Dark mode switch.
 
 ![The Inspector's Project tab: the look, the theme's primary colour and corner radius, and new views, components and themes](/assets/constructor/project-tab-dark.webp?theme=dark)
 ![The Inspector's Project tab: the look, the theme's primary colour and corner radius, and new views, components and themes](/assets/constructor/project-tab-light.webp?theme=light)

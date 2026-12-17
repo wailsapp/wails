@@ -27,7 +27,7 @@ type ConversationActivity struct {
 }
 
 // ConversationMessage is application-owned turn data. It is converted into
-// retained NewMessage primitives when the conversation mounts or appends;
+// retained NewMessage widgets when the conversation mounts or appends;
 // the component never owns a transport, history, or execution model.
 //
 // Generated widget IDs are:

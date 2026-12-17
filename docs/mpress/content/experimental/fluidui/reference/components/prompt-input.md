@@ -74,7 +74,7 @@ type PromptInputProps struct {
 
 PromptInputProps configures a PromptInput, the composer of a chat with an agent. Value is the starting draft and Placeholder shows while it is empty. SubmitLabel and StopLabel name the buttons, "Send" and "Stop" by default. MinRows and MaxRows bound the field's height, 2 and 10 lines by default: it grows with what is typed, then scrolls.
 
-Enter submits and Shift+Enter starts a new line. Submitting needs text other than white space, a composer that is not Busy or disabled, and no input method composition in progress, so Enter that confirms a composition only confirms it. On submit the field clears and OnSubmit gets the text without its surrounding white space. While Busy the Send button gives way to Stop, which calls OnStop; the draft can still be edited. OnChange hears every change to the text, the clearing on submit included. Footer is a row of elements left of the buttons, for hints or a model picker.
+Enter submits and Shift+Enter starts a new line. Submitting needs text other than white space, a composer that is not Busy or disabled, and no input method composition in progress, so Enter that confirms a composition only confirms it. On submit the field clears and OnSubmit gets the text without its surrounding white space. While Busy the Send button gives way to Stop, which calls OnStop; the draft can still be edited. OnChange is called for every change to the text, the clearing on submit included. Footer is a row of elements left of the buttons, for hints or a model picker.
 
 ### UI.AddPromptInput
 
@@ -124,7 +124,7 @@ SetBusy shows Stop instead of Send while the agent works, and back. Keyboard foc
 func (p *PromptInput) SetValue(value string)
 ```
 
-SetValue replaces the draft and puts the caret at its end. OnChange and a bound Ref hear it.
+SetValue replaces the draft and puts the caret at its end. OnChange is called and a bound Ref is updated.
 
 ```go
 func (p *PromptInput) Submit() bool

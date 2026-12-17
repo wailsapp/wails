@@ -13,7 +13,7 @@ import (
 // accessible name and the tooltip. A dot with no Label is decoration.
 type StatusDotProps struct {
 	Tone Tone
-	// Pulse fades the dot gently in and out, for something in progress. With
+	// Pulse fades the dot in and out, for something in progress. With
 	// reduced motion the dot stays solid.
 	Pulse bool
 	Label string

@@ -14,7 +14,7 @@ import (
 )
 
 // ErrUnsupportedPlatform reports that the native Wails toolkit host is unavailable.
-var ErrUnsupportedPlatform = errors.New("FluidUI native Wails windows require Windows, macOS with cgo, or Linux GTK4 with cgo (without server, gpuview, gtk3, or mobile tags)")
+var ErrUnsupportedPlatform = errors.New("FluidUI native Wails windows require Windows, macOS with cgo, or Linux GTK4 with cgo (without server, gtk3, or mobile tags)")
 
 // View owns a retained UI. Its fields and callbacks belong to the render thread
 // after NewView returns (the native main thread on desktop hosts). Change Theme

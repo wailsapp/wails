@@ -12,7 +12,7 @@ import (
 // ReasoningProps configures a Reasoning row. Text is the model's reasoning, in
 // Markdown. Active means the model is still thinking: the row says "Thinking"
 // and shimmers, and says "Thought" once it is not. Open starts it open.
-// OnOpenChange hears the user open and close it.
+// OnOpenChange is called when the user opens or closes it.
 type ReasoningProps struct {
 	Text         string
 	Active, Open bool
@@ -197,7 +197,7 @@ func (c *Reasoning) SetActive(active bool) {
 // Open reports whether the row shows the whole reasoning.
 func (c *Reasoning) Open() bool { return c.root.Open }
 
-// SetOpen opens or closes the row, as the user would, so OnOpenChange hears it.
+// SetOpen opens or closes the row, as the user would, so OnOpenChange is called.
 func (c *Reasoning) SetOpen(open bool) {
 	if !c.mounted() {
 		c.root.Open = open

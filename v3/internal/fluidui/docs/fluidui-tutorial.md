@@ -735,7 +735,7 @@ the same widget tree repaints with different pixels.
 surface must be interactive or announced, wrap the interaction in real controls
 or give the surrounding panel an accessible name; do not rely on a paint
 callback to provide semantics. For custom *appearance* of a real control, the
-engine's `Widget.PaintControl` seam is the right tool; it receives control state
+engine's `Widget.PaintControl` hook is the right tool; it receives control state
 and paint context and is used by FluidUI itself.
 
 ## 8. Themes at runtime

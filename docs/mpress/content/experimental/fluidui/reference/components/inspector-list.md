@@ -94,12 +94,12 @@ type InspectorRow struct {
 	Plain bool
 	// FontFamily overrides the list's face for this row.
 	FontFamily FontFamily
-	// Color, when set, inks the row's text instead of the property colors.
+	// Color, when set, colours the row's text instead of the property colors.
 	Color  *color.NRGBA
 	Indent int
-	// Action is a small button at the right end of the row (OnAction hears it).
+	// Action is a small button at the right end of the row (OnAction receives its press).
 	Action string
-	// Syntax inks Value as a JavaScript value would be: strings, numbers,
+	// Syntax colours Value as a JavaScript value would be: strings, numbers,
 	// keywords, element tags and property names each in their own color.
 	Syntax bool
 	// MutedName draws Name in the muted ink (an array index, a prototype).

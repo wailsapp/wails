@@ -60,7 +60,7 @@ Delimiter searches use Go assembler on both amd64 (SSE2) and ARM64 (NEON). Both 
 
 The ARM64 scanner and full lexer tests execute under QEMU, including direct assembly/oracle comparisons and protected-page overread tests. This verifies correctness under emulation; it does not establish speed on Apple Silicon or other physical ARM64 processors. Run the benchmarks below on the target hardware to measure that.
 
-Benchmarks on the development Ryzen 9 3950X showed roughly a 2–4× improvement from assembly on the complete long-string highlighting workload, and roughly 10× on 4 KiB delimiter scans. Ordinary short-token source is dominated by token construction and has a much smaller assembly benefit. Profiling also identified keyword lookup and cache allocation costs; replacing repeated keyword-string searches and reusing line buffers reduced those costs. These are CPU lexer measurements, not GPU frame-rate claims. Benchmarks are reproducible:
+Benchmarks on the development Ryzen 9 3950X showed roughly a 2 to 4 times improvement from assembly on the complete long-string highlighting workload, and roughly 10× on 4 KiB delimiter scans. Ordinary short-token source is dominated by token construction and has a much smaller assembly benefit. Profiling also identified keyword lookup and cache allocation costs; replacing repeated keyword-string searches and reusing line buffers reduced those costs. These are CPU lexer measurements, not GPU frame-rate claims. Benchmarks are reproducible:
 
 ```sh
 CGO_ENABLED=0 go test ./syntaxscan -run '^$' -bench . -benchmem
@@ -80,5 +80,3 @@ timeout 45s env CGO_ENABLED=0 go test -buildvcs=false -tags gpu_pixels ./gpudraw
 ```
 
 Tests compare assembly with the Go oracle across lengths, alignment and delimiter positions. Linux guard-page tests check for overreads. Language fixtures, randomized edits and fuzzing exercise token ranges, multiline state and cache equivalence. GPU tests run on verified software rendering before reading pixels; they check exact alpha coverage across colors, font families, directions and scales, plus no new glyph uploads on recoloring. Utility rendering tests cover light/dark and wide/narrow views. Windows amd64 and macOS arm64 cross-builds check portability; native behavior on those systems requires running there.
-
-Implementation tracking: [issue #49](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/49), part of the document-viewer work in [issue #41](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/41).

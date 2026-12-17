@@ -25,7 +25,7 @@ An image's file is found, bundled and followed as an `image` component's `src` i
 that is missing is reported on `background`. An image sits as it does in CSS, so without
 `background-size` it is at its natural size, repeating. A control fills itself, so a gradient
 or image goes on a container around it, and a view says so. On a `card` or `dialog`,
-`background` replaces the fill alone: the skin keeps its border, shadow and corners.
+`background` replaces the fill alone. The skin keeps its border, shadow and corners.
 `"overflow": "hidden"` keeps children inside the rounded box.
 
 ## Convert a shadcn/ui frontend
@@ -73,7 +73,7 @@ with a `state` binding to morph between looks. `wails3 edit check` validates it,
 
 A **Pages** node, in the Library's Layout group, shows one of its pages at a time. Bind its
 value to the same property as a navigation menu or toggle group, and picking an item
-changes page. Select the pages node in Layers and open **Motion**: its **Scene** section
+changes page. Select the pages node in Layers and open **Motion**. Its **Scene** section
 plays the change on the canvas, with what matches on the two pages flying from one to the
 other.
 
@@ -125,7 +125,7 @@ which file that was: after Package, the AppImage on Linux, the `.app` on macOS a
 on Windows. It runs as a customer's copy would, without Constructor's software rendering
 setting, so on a machine with no GPU you see the application's own dialog. **Reveal** selects
 it in a file manager. Package also lists everything it made, with **Open** and **Reveal** for
-each: Open on a `.deb` or `.rpm` hands it to whatever installs those. What Run builds stays
+each. Open on a `.deb` or `.rpm` hands it to whatever installs those. What Run builds stays
 in `.wails/`, out of the list. One command runs at a time, so while the application is
 running, Build and Package offer to stop it first.
 

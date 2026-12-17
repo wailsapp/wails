@@ -9,7 +9,7 @@ import (
 // MotionField describes a native, projected particle sculpture. Rotation and
 // Tilt are radians; Time is seconds and the motion repeats every 20 seconds.
 // The zero value draws a helix with 1440 particles. Grid and Trails are optional.
-// Particle counts are bounded to 64–4096 (16384 for the dense Wails flag); no
+// Particle counts are bounded to between 64 and 4096 (16384 for the dense Wails flag); no
 // history is retained between frames.
 type MotionField struct {
 	Shape                               string

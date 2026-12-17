@@ -10,8 +10,8 @@ import (
 // the folded entries, such as "Ran 3 commands and read 2 files" once they are
 // done, or the step under way, such as "Running go test", while Active. Active
 // sweeps a shimmer across the summary. Failed colours it as an error, for a
-// group whose latest step failed. Open starts it open. OnOpenChange hears the
-// user open and close it.
+// group whose latest step failed. Open starts it open. OnOpenChange is called when the
+// user opens or closes it.
 type WorkGroupProps struct {
 	Summary              string
 	Active, Failed, Open bool
@@ -154,7 +154,7 @@ func (g *WorkGroup) SetFailed(failed bool) {
 // always shows it.
 func (g *WorkGroup) Open() bool { return g.root.Open }
 
-// SetOpen opens or closes the group, as the user would, so OnOpenChange hears it.
+// SetOpen opens or closes the group, as the user would, so OnOpenChange is called.
 func (g *WorkGroup) SetOpen(open bool) {
 	if g.folds() && g.ui != unmounted && g.ui.byID[g.root.ID] == g.root {
 		_ = g.ui.SetCollapsibleOpen(g.root.ID, open)

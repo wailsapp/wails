@@ -28,7 +28,7 @@ const (
 func TerminalCellWidth(fontSize float64) float64 { return fontSize * 0.6 }
 
 // TerminalTheme sets the terminal surface and its ANSI 16-color palette.
-// Indexed colors 16–255 and RGB colors from truecolor sequences are resolved
+// Indexed colors 16 to 255 and RGB colors from truecolor sequences are resolved
 // independently of this palette. A nil TerminalOptions.Theme follows the
 // active UI theme, so light and dark changes update the terminal as well.
 type TerminalTheme struct {
@@ -53,7 +53,7 @@ func terminalTheme(background, foreground, cursor color.NRGBA) TerminalTheme {
 	}}
 }
 
-// TerminalOptions configures a scrollable native terminal surface. The
+// TerminalOptions configures a scrollable native terminal. The
 // component renders output written through Terminal.Write; it does not launch
 // a process or own a PTY. Call Resize when the connected PTY changes geometry.
 type TerminalOptions struct {

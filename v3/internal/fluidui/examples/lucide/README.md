@@ -1,6 +1,6 @@
 # Go + GPU Lucide gallery
 
-A runnable example of fluidui's Lucide API. It shows 24 icons from the 1,866-icon catalog, theme-inherited and explicit colors, sizes from 12 to 48 logical pixels, and the difference between scaled and absolute stroke widths.
+A runnable example of FluidUI's Lucide API. It shows 24 icons from the 1,866-icon catalog, theme-inherited and explicit colors, sizes from 12 to 48 logical pixels, and the difference between scaled and absolute stroke widths.
 
 ![Native Go Lucide gallery](preview.png)
 

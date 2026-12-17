@@ -46,14 +46,14 @@ For all three viewers, call `Game.Invalidate` after programmatic changes when us
 
 | Capability | Current support | Useful extension |
 |---|---|---|
-| Hierarchical navigation | `TreeView`: single selection, lazy population, keyboard navigation, viewport painting | [Multi-selection, per-node drag/drop and platform accessibility](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/40) |
-| Document preview | `TextView`: monospace lines, syntax highlighting, line numbers and two-axis scrolling | [Range selection/copy and horizontal virtualization for long lines](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/41) |
-| Text comparison | `DiffView`: real unified diff, newline markers, block navigation | [Side-by-side layout, intraline spans, context folding and patch import/export](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/41) |
+| Hierarchical navigation | `TreeView`: single selection, lazy population, keyboard navigation, viewport painting | Multi-selection, per-node drag/drop and platform accessibility |
+| Document preview | `TextView`: monospace lines, syntax highlighting, line numbers and two-axis scrolling | Range selection/copy and horizontal virtualization for long lines |
+| Text comparison | `DiffView`: real unified diff, newline markers, block navigation | Side-by-side layout, intraline spans, context folding and patch import/export |
 | Themed application dialogs | Existing `NewDialog`, `NewAlertDialog`, focus/modal management | A reusable file picker composed from the tree and dialog would supplement native dialogs |
-| OS file/folder/save dialogs | No provider API or platform adapters | [Asynchronous native dialogs, filters, cancellation and owner-window handling](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/39) |
-| Structured-data editing | Existing textarea plus JSON tree/value inspection | [Diagnostic byte/line/column annotations through a reusable text-span API](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/41) |
+| OS file/folder/save dialogs | No provider API or platform adapters | Asynchronous native dialogs, filters, cancellation and owner-window handling |
+| Structured-data editing | Existing textarea plus JSON tree/value inspection | Diagnostic byte/line/column annotations through a reusable text-span API |
 
-The implementation and component assessment are tracked in [issue #38](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/38). See [syntax highlighting](syntax.md) for the dependency-free lexer, GPU span rendering and assembly benchmarks. Native accessibility, native file dialogs and multi-selection are not implemented by these utilities.
+See [syntax highlighting](syntax.md) for the dependency-free lexer, GPU span rendering and assembly benchmarks. Native accessibility, native file dialogs and multi-selection are not implemented by these utilities.
 
 ## Verification
 
@@ -66,4 +66,4 @@ timeout 45s env CGO_ENABLED=0 go test -buildvcs=false -tags gpu_pixels ./gpudraw
   -run '^(TestExplorerGPU|TestTextUtilitiesGPU)$' -count=1
 ```
 
-The shader test harness selects and verifies a software device before reading any pixels. Cross-compilation checks buildability on Windows and macOS; it does not verify their native window or clipboard behavior at runtime.
+The shader tests select and verifies a software device before reading any pixels. Cross-compilation checks buildability on Windows and macOS; it does not verify their native window or clipboard behavior at runtime.

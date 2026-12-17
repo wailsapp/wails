@@ -2,7 +2,7 @@
 
 The browser editor commits ordinary software-keyboard edits as they arrive.
 An input event with `isComposing: true` remains provisional until composition
-ends. Pointer type does not decide whether text is committed: treating every
+ends. Pointer type does not decide whether text is committed. Treating every
 touchscreen edit as a composition caused Android typing to disappear on blur.
 Later corrections can still replace surrounding text through the editor's
 replacement-range input path.

@@ -3,7 +3,7 @@
 `transitioneditor` is a native Borealis inspector for retained FluidUI layouts.
 It has no dependency on the demonstration app, particular widget IDs, a browser,
 or a native window host. Mount its element in your own inspector, panel, window,
-or editor surface.
+or editor.
 
 ```go
 import (
@@ -38,14 +38,14 @@ Call `Refresh()` after inserting, removing, replacing or reparenting widgets. It
 keeps the selected widget when possible, discovers new components and reloads
 settings changed outside the inspector. An ID reused for a replacement widget
 gets a new reset baseline. Stale selections refuse edits until refreshed. Avoid
-refreshing every frame: doing so would replace an uncommitted numeric draft.
+refreshing every frame, because that would replace an uncommitted numeric draft.
 All editor methods run on the UI update goroutine, like ordinary widget changes.
 
 ## Layout and appearance
 
 The **Edit** selector separates **Properties** from **Transitions**. Properties
 edits width/height (`auto`, pixels or percentages), flex grow, container gap,
-individual padding/margin edges, background/text/border colours and radius.
+individual padding/margin edges, background/text/border colors and radius.
 Enter or leaving a field applies the change to the retained widget. Invalid
 values keep the previous style. Unsupported spacing fields are disabled;
 unmanaged widgets accept pixel dimensions. Flex grow and parent constraints
@@ -57,7 +57,7 @@ resetting its values, callbacks or transitions. **Copy JSON** exports its curren
 `SetProperty(name, value)` applies the same validation programmatically.
 `SetPropertiesVisible(true)` opens this page.
 
-Container decoration uses `Widget.Surface`; native control colours use a local
+Container decoration uses `Widget.Surface`; native control colors use a local
 `Widget.Theme` palette. Supply `Options.Theme` to resolve the current application
 palette when creating an override (the fallback is Borealis light). A local
 palette remains explicit across application theme changes until reset. Custom
@@ -65,7 +65,7 @@ painters must use the widget's theme/surface to reflect styling. Properties are
 session-local until the host saves them; application-owned layout callbacks may
 subsequently change them. Morph capture includes flex/surface properties,
 unmanaged bounds and local theme palettes, including restoration of inherited
-colours. Borealis actions and input fields honour
+colors. Borealis actions and input fields honor
 nonzero flex padding; clearing all edges restores their built-in text insets.
 
 Choose **Pick element**, hover over the application to see its outline, then
@@ -114,13 +114,13 @@ including when interrupted. **Morph · ms** adjusts the duration without leaving
 Properties. An unconfigured layout previews at 400 ms; configured springs remain
 editable under Transitions. The global Animations switch snaps to the endpoint.
 The property fields show the preview destination, ready for more editing.
-Displaced neighbours use the same timing so resizing an element does not make
+Displaced neighbors use the same timing so resizing an element does not make
 adjacent controls jump into its animated bounds.
 
 The same controls remain available on the Transitions page. They morph the
 retained subtree using its edited timing. Captured
 states include geometry, surface shape/colors/shadows, opacity and local theme
-colours/radius. Nil local palettes restore inheritance. Text editing,
+colors/radius. Nil local palettes restore inheritance. Text editing,
 callbacks and control identity remain in the application. Morphs do not insert,
 remove or substitute components. The engine rejects incompatible snapshots.
 

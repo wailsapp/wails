@@ -1,4 +1,4 @@
-//go:build (darwin && cgo && !ios && !server && !gpuview) || (linux && cgo && !purego && !fluidui && !gtk3 && !android && !server && !gpuview)
+//go:build (darwin && cgo && !ios && !server) || (linux && cgo && !purego && !fluidui && !gtk3 && !android && !server)
 
 package application
 

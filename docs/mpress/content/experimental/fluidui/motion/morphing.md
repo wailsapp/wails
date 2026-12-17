@@ -1,11 +1,11 @@
 ---
 title: "Morphing between states"
-description: "Change a FluidUI component's size, colour and shape, move controls between parents, and turn controls into other controls"
+description: "Change a FluidUI component's size, color and shape, move controls between parents, and turn controls into other controls"
 slug: "experimental/fluidui/motion/morphing"
 sourcePath: "experimental/fluidui/motion/morphing.md"
 ---
 
-A morph changes the component itself. Layout, radius, colours, borders, shadows and opacity all move together, what is around it follows, and it stays a live component the whole way: a field keeps its text and caret, and a button keeps working in mid-flight. An interruption starts from what is on screen.
+A morph changes the component itself. Layout, radius, colors, borders, shadows and opacity all move together, what is around it follows, and it stays a live component the whole way: a field keeps its text and caret, and a button keeps working in mid-flight. An interruption starts from what is on screen.
 
 ## Morph states
 
@@ -35,9 +35,9 @@ func states() fluidui.Element {
 }
 ```
 
-![A tile morphing to a larger size, radius and colour](/assets/guides/motion/morph.gif)
+![A tile morphing to a larger size, radius and color](/assets/guides/motion/morph.gif)
 
-`Part` returns a widget's entry in the capture, for the root or for anything inside it. `Flex` is nil on a widget with no flex style, and `Surface` on one with no surface, so give a widget `WithSurface` if a state changes its colour. `UI.MorphToState` does the same from code, and `OnChange` hears each change.
+`Part` returns a widget's entry in the capture, for the root or for anything inside it. `Flex` is nil on a widget with no flex style, and `Surface` on one with no surface, so give a widget `WithSurface` if a state changes its color. `UI.MorphToState` does the same from code, and `OnChange` hears each change.
 
 ## Morph once
 
@@ -122,7 +122,7 @@ func structural() fluidui.Element {
 
 ![Two sliders combining into one](/assets/guides/motion/structural.gif)
 
-The whole change is checked before anything moves, and a failure leaves the original. `Retain` keeps a component alive through the change: put a placeholder with its ID in the new tree. `UI.RegisterStructuralStates` and `UI.MorphStructuralState` name these as well, as `MorphStates` does for looks.
+The whole change is checked before anything moves, and a failure leaves the original. `Retain` keeps a component alive through the change. Put a placeholder with its ID in the new tree. `UI.RegisterStructuralStates` and `UI.MorphStructuralState` name these as well, as `MorphStates` does for looks.
 
 ## Which do I want?
 

@@ -1,6 +1,6 @@
 # Accessibility demo
 
-A GPU-rendered playground for keyboard interaction and native semantic actions.
+A GPU-rendered demo window for testing keyboard interaction and native semantic actions.
 The retained model in `examples/accessibility` uses the shared Go API; the runnable
 host is currently macOS-only, in `wailsui/cmd/accessibility`.
 
@@ -123,7 +123,7 @@ and [interaction commands](https://support.apple.com/guide/voiceover/interaction
 | Find the demo window and navigate its content | Play preview, Reduce background audio, Remember this setting, Output volume and the three action buttons are discoverable. The semantic inspector is excluded. |
 | Activate Play preview with VO-Space | Preview state toggles. The accessible button name remains Play preview; the status text changes. There is no audio playback or live-region announcement guarantee. |
 | Activate the switch and checkbox | Checked state changes and can be read again. The macOS adapter currently exposes the switch as a checkbox role. |
-| Interact with Output volume | Read its current value, adjust up and down, and verify five-point changes and the 0–100 limits. Record the keys/actions used, spoken value and help availability. |
+| Interact with Output volume | Read its current value, adjust up and down, and verify five-point changes and the limits of 0 and 100. Record the keys/actions used, spoken value and help availability. |
 | Navigate the Preview settings group to Test scroll reveal | The last button is in logical reading order while offscreen. Requesting keyboard focus should reveal it; record how VoiceOver cursor tracking behaves separately. Its action appears in Latest event. |
 | Expand Advanced settings, check Normalize preview audio, then collapse and reopen | Expanded/collapsed state follows the trigger. The nested checkbox disappears while collapsed and retains its checked value on reopening. Record the spoken disclosure role/state and keyboard-focus restoration separately. |
 | Activate Rename label, then revisit the slider | Its accessible name follows the visible label. |
@@ -138,7 +138,7 @@ movement is not itself proof of an application focus change. Use your configured
 VoiceOver commands to pass keys through if Quick Nav intercepts them.
 
 For each row, report pass/fail/not tested, exact spoken output and reproduction
-steps in [#54](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/54). Attach a screenshot
+steps. Attach a screenshot
 or caption/audio evidence when available. A passing inspector value, external AX
 query or `ACCESSIBILITY_DEMO_PASS` marker alone does not pass a VoiceOver row.
 Leave untested scenarios explicitly untested. Restore your previous VoiceOver
@@ -164,17 +164,14 @@ and prefers the control body if the viewport is too small for its ring. Repeatin
 `FocusWidget` (including an accessibility focus request) reveals a target again
 after manual scrolling, without another Focus event. It does not add artificial
 content padding; applications should provide layout space at content edges.
-Custom reveal margins remain a possible follow-up to [#56](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/56).
-
-Track the demo in [#54](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/54) and native
-adapter coverage in [#48](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/48).
+Custom reveal margins remain a possible follow-up.
 
 ### Formatted volume value
 
 The example sets `AccessibilityOptions.FormatValue` on its volume slider. Both the
 semantic inspector and the native AppKit value description show `50 percent`
 initially, `55 percent` after one increment, and `Muted` at zero. The range remains
-numeric (0–100 in steps of five). The formatter reads the actual value at snapshot
+numeric (0 to 100 in steps of five). The formatter reads the actual value at snapshot
 time, so no separate change handler keeps descriptions in sync. Add these states
 to the manual VoiceOver walkthrough above; the native selftest checks publication,
 not what VoiceOver speaks.
@@ -209,7 +206,7 @@ no wrapper container is required.
 On 2026-11-01, actual Narrator on Windows11 spoke field names, protected-text role,
 checkbox states, numeric values, tab position, the confirmation dialog title and
 both save/confirmation announcements. Independent UIA queries verified editing
-and control changes. Actual Orca50.3 spoke controls and announcements, and resumed
+and control changes. Actual Orca 50.3 spoke controls and announcements, and resumed
 retained focus after native hide/restore. Modal subtree publication now emits its initial focus after all ancestry and
 cache entries are installed; Orca spoke the dialog title and button, then the
 opener again after Escape (`agui-al6`).
@@ -235,11 +232,11 @@ normal public component APIs. Toggle short list changes the list to five rows;
 Toggle list availability disables its actions. Synthetic action logs exclude
 edited cell values and do not establish spoken output.
 
-Actual Orca50.3 on 2026-11-01 announced “List with 10000 items”, then “List with
-5 items” after shortening. End revealed Record10000 with only11 semantic children
+Actual Orca 50.3 on 2026-11-01 announced "List with 10000 items", then "List with
+5 items" after shortening. End revealed Record10000 with only 11 semantic children
 exposed, and a retained offscreen reference could no longer act. The reader spoke
 tree expansion/collapse and hierarchy levels, table cell contents and column
-headers, and “Document, row2” on entering the editor. Paging exposed Document026.
+headers, and "Document, row2" on entering the editor. Paging exposed Document026.
 Rows keep stable semantic IDs but leave their accessible name empty so readers
 can describe their labelled cells without substituting internal row IDs.
 
@@ -249,7 +246,7 @@ corresponding property changes. Native tests verify updates and unchanged-event
 suppression. Broader reader acceptance remains tracked in `agui-who.1` and
 `agui-who`; this fixture does not establish VoiceOver speech acceptance.
 
-Actual Narrator on Windows 11 read list positions (“1 of 10000”, then “5 of 5”),
+Actual Narrator on Windows 11 read list positions ("1 of 10000", then "5 of 5"),
 tree levels and expanded state, menu checkbox changes and submenu names, table
 row/column coordinates, edited document text and the next page. Evidence came
 from Narrator's own Speech Recap TextPattern and a capture of that window;

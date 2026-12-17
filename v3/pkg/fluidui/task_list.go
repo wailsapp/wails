@@ -24,8 +24,8 @@ type Task struct {
 }
 
 // TaskListProps configures a TaskList. Tasks are the plan's steps in order.
-// Open starts the list open. OnOpenChange hears the user
-// open and close it.
+// Open starts the list open. OnOpenChange is called when the user
+// opens or closes it.
 type TaskListProps struct {
 	Tasks []Task
 	// Active shimmers the running step, while the agent is at work on it. A
@@ -209,7 +209,7 @@ func (c *TaskList) SetActive(active bool) {
 	}
 }
 
-// SetOpen opens or closes the list, as the user would, so OnOpenChange hears it.
+// SetOpen opens or closes the list, as the user would, so OnOpenChange is called.
 func (c *TaskList) SetOpen(open bool) {
 	if !c.mounted() {
 		c.root.Open = open

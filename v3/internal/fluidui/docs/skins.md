@@ -1,6 +1,6 @@
 # Writing a component-set skin
 
-A **skin** is a component set's appearance. Behavior never moves: state, layout, input, focus, editing, popups, typeahead, docking, drag and drop, and accessibility stay in the root `UI`. A skin only paints and reports sizes, so a new set is a few hundred lines of painting rather than a fork of the widgets.
+A **skin** is a component set's appearance. State, layout, input, focus, editing, popups, typeahead, docking, drag and drop, and accessibility stay in the root `UI`. A skin only paints and reports sizes, so a new set is a few hundred lines of painting rather than a fork of the widgets.
 
 ```go
 type mySkin struct{ fluidui.DefaultSkin } // DefaultSkin paints nothing: every method falls back to the built-in Australis look
@@ -18,22 +18,22 @@ view.SetSkin(mySkin{})
 renderer.SetTheme(myTheme) // colours and radius still come from fluidui.Theme
 ```
 
-Plain `fluidui.NewButton`, `fluidui.NewDialog`, `fluidui.DockWorkspace` and friends now look and size like your set. Ship `New*` constructors only for widgets that exist in your set and not in the engine.
+Plain `fluidui.NewButton`, `fluidui.NewDialog`, `fluidui.DockWorkspace` and the other plain widgets now look and size like your set. Ship `New*` constructors only for widgets that exist in your set and not in the engine.
 
 ## Resolution order
 
 For a leaf control: if the widget has its own `PaintControl`, that is the only custom painter consulted (its `false` falls to the built-in painter, not to the skin); otherwise the skin's `PaintControl`, then the built-in painter. `PaintFrame` resolves the same way. A painter returns `true` when it fully drew the thing and `false` to fall through, so a skin can restyle only some kinds, or only some states.
 
-Do not return `true` from `PaintControl` for editable kinds (`InputKind`, `TextareaKind`): that suppresses the native editor (text, caret, selection, composition). Return `false` after painting a well, or paint the frame in `PaintFrame`. Paint callbacks receive a display copy in world coordinates; they must not mutate the UI or keep the copy.
+Do not return `true` from `PaintControl` for editable kinds (`InputKind`, `TextareaKind`), because that suppresses the native editor (text, caret, selection, composition). Return `false` after painting a well, or paint the frame in `PaintFrame`. Paint callbacks receive a display copy in world coordinates; they must not mutate the UI or keep the copy.
 
 ## What a skin controls
 
 | Skin method | Covers |
 | --- | --- |
-| `PaintControl` | Buttons, toggles, checkboxes, switches, radios, sliders, selects, tabs triggers, badges, cards, progress, alerts, avatars, kbd, separators, inputs/textarea wells, calendar/command/chart/date-picker/OTP/accordion as whole widgets (dispatch on `w.Kind`; `ControlState.Vertical` marks vertical tabs) |
+| `PaintControl` | Buttons, toggles, checkboxes, switches, radios, sliders, selects, tab triggers, badges, cards, progress, alerts, avatars, kbd, separators, inputs/textarea wells, calendar/command/chart/date-picker/OTP/accordion as whole widgets (dispatch on `w.Kind`; `ControlState.Vertical` marks vertical tabs) |
 | `PaintFrame` | Input, textarea and input-group frames. Native text, selection, composition and caret remain engine-drawn |
 | `PaintMenuSurface`, `PaintMenuItem` | Select, dropdown and context menu panels and rows (`MenuItemPaint`) |
-| `PaintSurface` (`SurfacePaint`) | Scrim, dialog, popover (and combobox popup), modal panels (sheet/alert dialog), hover card, tooltip bubble and arrow, tab strip, card, toast, sidebar, drawer. `Ink` is an output for text colour on tooltips |
+| `PaintSurface` (`SurfacePaint`) | Scrim, dialog, popover (and combobox popup), modal panels (sheet/alert dialog), hover card, tooltip bubble and arrow, tab strip, card, toast, sidebar, drawer. `Ink` is an output for text color on tooltips |
 | `PaintPart` (`PartPaint`) | Finer pieces of composite widgets: calendar surface/nav/day, command surface/row, chart frame, carousel buttons, accordion content, OTP slots, scroll thumbs, resize handles, drawer grip, tree rows, table rows, drop-target highlight |
 | `DockChrome` | Workspace frame, tab bar, tabs and group controls for `DockWorkspace` mounted without explicit `DockMountOptions.Chrome` |
 | `Metrics` | Natural sizes: control/button/toggle/tab/badge/textarea/slider/progress heights, checkbox/radio/switch sizes, menu and editor font sizes. `ControlRadius` and `Gap` are for the set's own painters and constructors (the engine takes corners from `Theme.Radius`). Explicit `FlexStyle` sizes always win |
@@ -48,7 +48,7 @@ Calendar parts receive `Direction` for chevrons and range joins; `Column` remain
 - Set the skin before the first layout so metrics apply to natural sizes.
 - `PartChartFrame` is a backdrop only; series are drawn by the engine from `Theme.Chart`.
 - Not routed through the skin: text selection and caret colours, the loading shimmer, and the drag preview ghost. They follow `Theme` (`Ring`, `Foreground`, ...).
-- Shared helpers live in `skinkit` (`Mix`, `WithAlpha`, `FitText`). Surface painting (`fluidui.surface`, `nova.paintPanel`) is deliberately per-set: the two looks differ and cannot share code without changing one.
+- Shared helpers live in `skinkit` (`Mix`, `WithAlpha`, `FitText`). Surface painting (`fluidui.surface`, `nova.paintPanel`) is deliberately per-set, because the two looks differ and cannot share code without changing one.
 - A set's extra widgets (Nova's pill button, nav item and progress ring; FluidUI's number field and data grid) keep their own sizes; `Metrics` covers the standard controls.
 - Equivalence tests (`fluidui/skin_equivalence_test.go`, `nova/skin_equivalence_test.go`) render plain `ui.*` widgets under `Skin()` and compare pixels with the `New*` constructors; copy them for a new set.
 

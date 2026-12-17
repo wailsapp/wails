@@ -1,8 +1,8 @@
 # Flow Studio
 
-Flow Studio is a standalone FluidUI application that showcases the native React
+Flow Studio is a standalone FluidUI application that demonstrates the native React
 Flow port. It is built only from public FluidUI packages (`gpudraw`, `stage`,
-`fluidui`, `flow`): no browser, webview, JavaScript runtime or Wails host.
+`fluidui`, `flow`), with no browser, webview, JavaScript runtime or Wails host.
 
 
 ## Run
@@ -133,26 +133,11 @@ CGO_ENABLED=0 go run -buildvcs=false ./cmd/flow-studio -dark=false -capture capt
 
 ## Files
 
-- `main.go` — Ebitengine/GPU host and bounded capture mode.
-- `app.go` — retained widget tree, live canvas, palette and inspector.
-- `document.go` — versioned JSON save/load and atomic file writes.
-- `sample.go` — starting workflow and node palette definitions.
-- `app_test.go`, `document_test.go` — headless interaction and persistence tests.
+- `main.go` is the Ebitengine/GPU host and bounded capture mode.
+- `app.go` holds the retained widget tree, live canvas, palette and inspector.
+- `document.go` has the versioned JSON save/load and atomic file writes.
+- `sample.go` has the starting workflow and node palette definitions.
+- `app_test.go` and `document_test.go` are the headless interaction and persistence tests.
 
 See [workflows](../../docs/flow.md) for the native canvas and HTML renderer
 APIs.
-# Local import provenance
-
-Imported under [FluidUI #295](https://github.com/wailsapp/wails/issues/295)
-from the completed DSH “Workflow Demo” chat. Source commits `f11372b74`
-(Flow widget) and `aaa2d0bbd` (Flow Studio) were imported individually.
-Their original issue numbers were DSH placeholders, not the GitHub tracking
-issue for this import.
-
-Integration preserves the existing application/gallery selection, native CSS
-demo, and motion renderer helpers. The ASMR engine and browser sources are
-unchanged; the optional Flow HTML helpers are additions in the host integration.
-
-On macOS, Flow Studio, the standard FluidUI app, and the motion demo build.
-Flow Studio launches with Metal on Apple M4 Max. DSH's test and save/load
-reports were reviewed; tests were not rerun for this local import.

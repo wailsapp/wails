@@ -1,4 +1,4 @@
-//go:build (windows && !server) || darwin || (linux && (cgo || purego || fluidui) && !gtk3 && !android && !server && !gpuview)
+//go:build (windows && !server) || darwin || (linux && (cgo || purego || fluidui) && !gtk3 && !android && !server)
 
 package wailsui
 

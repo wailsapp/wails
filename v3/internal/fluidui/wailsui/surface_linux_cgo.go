@@ -1,4 +1,4 @@
-//go:build linux && cgo && !purego && !fluidui && !gtk3 && !android && !server && !gpuview
+//go:build linux && cgo && !purego && !fluidui && !gtk3 && !android && !server
 
 package wailsui
 
@@ -23,7 +23,7 @@ func newNativeSurface(window unsafe.Pointer, handle uintptr) *nativeSurface {
 // roundFrameless gives a frameless window GTK's rounded corners and shadow.
 func roundFrameless(window unsafe.Pointer) { C.fluidui_window_round_frameless((*C.GtkWindow)(window)) }
 
-func (n *nativeSurface) c() *C.FluidUISurface   { return (*C.FluidUISurface)(n) }
+func (n *nativeSurface) c() *C.FluidUISurface { return (*C.FluidUISurface)(n) }
 func (n *nativeSurface) widget() *C.GtkWidget { return C.fluidui_surface_widget(n.c()) }
 func (n *nativeSurface) acceptFiles()         { C.fluidui_surface_accept_files(n.c()) }
 func (n *nativeSurface) requestFrame()        { C.fluidui_surface_request_frame(n.c()) }
@@ -110,7 +110,9 @@ func fluiduiKey(handle C.uintptr_t, keyval, state C.uint, down C.int) {
 }
 
 //export fluiduiText
-func fluiduiText(handle C.uintptr_t, text *C.char) { getSurface(uintptr(handle)).text(C.GoString(text)) }
+func fluiduiText(handle C.uintptr_t, text *C.char) {
+	getSurface(uintptr(handle)).text(C.GoString(text))
+}
 
 //export fluiduiPreedit
 func fluiduiPreedit(handle C.uintptr_t, text *C.char, cursor C.int) {

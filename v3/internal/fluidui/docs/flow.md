@@ -11,7 +11,7 @@ interactions. One graph can be rendered two ways:
   with the HTML renderer; see
   [`integrations/asmr/flow.go`](../integrations/asmr/flow.go).
 
-The implementation is a port, not a wrapper: the graph model, viewport,
+The implementation is a port, not a wrapper. The graph model, viewport,
 handles, Bézier/smooth-step path algorithms, change helpers and connection
 validation live in the dependency-free [`flow`](../../../pkg/fluidui/flow) package. The native
 painter and HTML serializer both consume that package, so edge routing and
@@ -30,7 +30,6 @@ CGO_ENABLED=0 go run -buildvcs=false ./cmd/fluidui-demo -section workflow -captu
 
 ```go
 import (
-    "github.com/wailsapp/wails/v3/pkg/fluidui"
     "github.com/wailsapp/wails/v3/pkg/fluidui"
     "github.com/wailsapp/wails/v3/pkg/fluidui/flow"
 )
@@ -105,7 +104,7 @@ summary.
 
 ## Flow Studio demo
 
-[`cmd/flow-studio`](../cmd/flow-studio/README.md) is a standalone showcase built
+[`cmd/flow-studio`](../cmd/flow-studio/README.md) is a standalone demo built
 on the public APIs. It combines the live canvas with a node palette, a live card
 inspector, FluidUI theme switching, versioned JSON save/load and a static HTML
 export.
@@ -175,8 +174,8 @@ one clip. `FlowState.VisibleNodes`/`VisibleEdges` report what the last paint
 submitted; `DeleteSelected` and `SetData` invalidate the geometry cache.
 Animated edges use the UI clock and sample their dash pattern in screen space.
 
-Two small renderer primitives were added for this canvas and are generally
-useful:
+This canvas added two small renderer methods, which any custom painter can
+use:
 
 - `Renderer.Clip(bounds, radius, draw)` exposes rounded clipping to custom
   painters without changing layout.
@@ -189,7 +188,7 @@ This port covers the React Flow core and the interactions above. It does not
 yet implement parent/sub-flow nodes, `NodeResizer`, `NodeToolbar`,
 `ViewportPortal`, custom edge components or the React hook/store API (the Go
 controller methods replace hooks). `EdgeSimpleBezier` uses the default Bézier
-control points. The HTML renderer is static: it does not include the JavaScript
+control points. The HTML renderer is static. It does not include the JavaScript
 editing runtime, though the ASMR integration can inspect or mutate the parsed
 document.
 

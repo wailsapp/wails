@@ -72,13 +72,13 @@ initial dimensions and size limits; switching modes preserves the current size
 subject to the selected limits. `OnModeChange` lets an application hide its
 surrounding toolbars and restore them when workspace mode returns.
 
-The workspace Tab list offers **Detach tab → component → Detach as Compact
-Window / Detach as Workspace**. Detached windows additionally offer mode choices
+The workspace Tab list offers **Detach tab**, then the component, then **Detach as Compact
+Window** or **Detach as Workspace**. Detached windows additionally offer mode choices
 and **Return to workspace**. `Detach(view, panel, mode)` and `SetMode(view, mode)`
 expose the same operations to application commands. Compact mode requires one
 visible component; dropping or reopening a second component restores workspace
 mode. Closed tabs remain recoverable. Closing a detached window hides it without
-moving its tabs or disposing its components. **Tabs → Hidden windows → window**
+moving its tabs or disposing its components. **Tabs**, then **Hidden windows**, then the window
 restores the same window, layout, presentation and live state. This list is
 available from every workspace and places recently hidden windows first.
 `Hide(view)` and `Focus(view)` expose hiding and restoring to application commands.
@@ -88,7 +88,7 @@ are retained for the current application session; this is not restart persistenc
 
 Linux GTK4 compact windows use a Borealis title header without an additional
 native title bar. Drag the title to move the window, use its edges to resize, or
-drag the header’s docking grip into another workspace, or use the header menu
+drag the header's docking grip into another workspace, or use the header menu
 to return it to the main workspace. Native workspace tabs remain
 draggable between windows. Compact windows accept incoming drops as well.
 

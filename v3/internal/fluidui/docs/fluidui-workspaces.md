@@ -21,7 +21,7 @@ with no skin gets Australis's.
 ## Panel headers
 
 A header holds its tabs and one quiet ⋯ menu. Tabs and empty header space are what
-you drag: there are no handles. The menu holds what applies to the selected tab:
+you drag. There are no handles. The menu holds what applies to the selected tab:
 the panel's own actions, Float or Dock, Maximize or Restore, Auto-hide, Open in
 window, Move to, Tabs (open and closed), Close and Close all tabs, and Pin to header. It opens
 from the button, by Tab and Enter, from the secondary button on a header, and from
@@ -97,14 +97,14 @@ out until it is turned off or Escape is pressed. It slides at `AnimationDuration
 and at once under reduced motion. Dragging its inner edge resizes it, and that is
 the size it keeps with Auto-hide turned off.
 
-The panel stays in the tree and keeps its size at rest, with a clip over it: Tab
+The panel stays in the tree and keeps its size at rest, with a clip over it. Tab
 reaches it, as do screen readers and `UI.Focus`, and focus arriving brings it out.
 Escape puts it away and returns the focus to where it was. `Reveal(panel)` brings it
 out for two seconds for an application with something to show there, as
 `workspaces.Activate` does.
 
 A tab dropped on a strip joins the group, and the panel comes out if the drag rests
-there. A strip has no divider, and is not itself dragged: bring the panel out and
+there. A strip has no divider, and is not itself dragged. Bring the panel out and
 drag its header, undock it from its menu, or turn Auto-hide off.
 
 ## How a drag behaves
@@ -182,9 +182,9 @@ fluidui.DockTarget{Node: group, Edge: fluidui.DockCenter, Index: -1})` to add a 
 Use `workspace.PanelTabID(panelID)` to address its retained tab for focus or
 automation. Closing a tab hides its content; `Reopen` restores just that tab
 and the same controls. `CloseGroup(groupID)` closes every closable tab in one
-transaction, leaving protected tabs open. `OpenTabList(anchorWidgetID)` opens
-the shared tab list below any available widget in the same UI, allowing an
-application to keep a persistent Tabs action in its toolbar.
+transaction and leaves protected tabs open. `OpenTabList(anchorWidgetID)` opens
+the shared tab list below any available widget in the same UI, so an
+application can keep a persistent Tabs action in its toolbar.
 
 The controller embeds the existing `fluidui.DockWorkspace`: `Select`, `Dock`,
 `DockGroup`, `ResizeSplit`, `Float`, `FloatGroup`, `Redock`, `ToggleFloat`, `Pin`,
@@ -206,4 +206,4 @@ The native docking implementation is ported from this repository's Windows
 clipping integration, and GPU texture previews added here. [Trellis UI](https://trellisui.com/)
 informs the nested split/tab interaction model; no Trellis code or runtime is
 included. Free-camera zoom, spring animation and separate OS floating windows
-are outside this layout pass. Tracked in [#57](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/57).
+are outside this layout pass and remain to be done.

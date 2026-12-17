@@ -1,4 +1,4 @@
-# FluidUI Wails Host Guide
+# FluidUI Wails host guide
 
 Read the [FluidUI repository guide](../../AGENTS.md) and the [FluidUI project guide](../AGENTS.md) first. This file scopes the experimental Wails host in `fluidui/wailsui/`.
 
@@ -10,7 +10,7 @@ This is an experimental adapter for running FluidUI applications, including nati
 
 - Treat the module boundary and README as authoritative for current platform support and setup.
 - Keep FluidUI renderer behavior in `fluidui/` and Wails framework behavior in `v3/`; put only the adapter and host-specific code here.
-- This experiment is not the eventual GPUView implementation. GPUView's final Wails-specific code belongs in `v3/internal/gpuview/`.
+- This experiment is not FluidUI's own Wails window, which is in `v3/pkg/fluidui/window/`.
 - Do not expand or promise cross-platform support without a task that addresses the required platform backends.
 
 ## In scope
@@ -19,5 +19,5 @@ This is an experimental adapter for running FluidUI applications, including nati
 
 ## Out of scope
 
-- Core Wails API changes and GPUView implementation.
+- Core Wails API changes and FluidUI's own window.
 - A generalized reusable rendering plugin API unless the user explicitly changes the embedding intent.

@@ -1,6 +1,6 @@
 # Maps
 
-FluidUI includes a module of OpenStreetMap-backed map primitives. One shared
+FluidUI includes a module for OpenStreetMap-backed maps. One shared
 implementation feeds two renderers:
 
 - [`fluidui.NewMap`](../fluidui/map.go) / [`fluidui.NewMap`](../../../pkg/fluidui/map_widget.go) draws the
@@ -239,16 +239,3 @@ test paints embedded tiles and marker labels through the actual HTML renderer.
 - HTML maps are static. Interactive pan/zoom/search belongs to the native map or
   a host that supplies its own scripting.
 - Place labels come from the geocoder; tile labels are baked into the raster.
-
-## Integration provenance
-
-[FluidUI #416](https://github.com/wailsapp/wails/issues/416) tracks the import
-from completed DSH commits `9f7e6c804` and `bcd516a97`. The upstream import
-includes the standalone easing module, renderer Clip/Stroke helpers and zoom
-key mappings required by the map. Map color helpers retain the source behavior
-without requiring the Flow widget. No ASMR engine or browser source changed.
-
-The city explorer, standard FluidUI app and optional map HTML command build on
-macOS. The native city explorer was launched with Sydney selected. DSH reported
-focused tests, race checks and native/HTML captures; those test reports are
-source evidence, and tests were not rerun for this import.

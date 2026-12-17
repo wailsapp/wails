@@ -52,7 +52,7 @@ limited to 32 MiB, and reentrant edits prevent stale paste/cut operations.
 Internally, paragraphs live in an immutable indexed tree. Editing copies the
 changed paragraphs and tree paths; undo retains roots. Layout shapes visible
 paragraphs, an overscan region and the caret's neighbours, retaining estimated
-heights elsewhere. Offscreen estimates settle as content is visited. Extremely
+heights elsewhere. Offscreen estimates settle as content is visited. Long
 long individual paragraphs still require paragraph-wide editing/shaping;
 paragraph virtualization does not imply character-range virtualization. Export,
 full accessibility snapshots and the legacy `OnChange(RichTextDocument)` callback

@@ -1,4 +1,4 @@
-//go:build linux && cgo && !purego && !fluidui && !gtk3 && !android && !server && !gpuview
+//go:build linux && cgo && !purego && !fluidui && !gtk3 && !android && !server
 
 package application
 

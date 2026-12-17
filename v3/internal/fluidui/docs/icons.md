@@ -113,7 +113,7 @@ On first use, normalized vector paths are stroked on the GPU with Ebitengine. Sm
 
 A per-backend LRU cache holds at most 256 GPU tiles and 16 MiB of RGBA coverage. Size, stroke width, fractional physical position and alpha identify a tile; RGB changes reuse it. Integer placement reuses coverage across translations. Layers own independent caches so evictions cannot invalidate another layer's pending commands. Warm icons submit a textured quad through the existing clipping/compositing pipeline. Larger temporary tiles are released after submission. Renderer close releases tiles and shaders.
 
-Lucide rendering uses a GPU backend implementing `fluidui.IconBackend`, or Cairo on the CPU renderer that `wails3 shot` uses; the port adds no C bridge, Cgo, or Skia rendering path. Existing `uihost.Backend` implementations remain source compatible. The repository’s older CPU reference backends do not implement `DrawIcon` and receive an explicit error.
+Lucide rendering uses a GPU backend implementing `fluidui.IconBackend`, or Cairo on the CPU renderer that `wails3 shot` uses; the port adds no C bridge, Cgo, or Skia rendering path. Existing `uihost.Backend` implementations remain source compatible. The repository's older CPU reference backends do not implement `DrawIcon` and receive an explicit error.
 
 ## Run and compare
 

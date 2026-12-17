@@ -33,7 +33,7 @@ toolchain) and loaded by a small Java host (`MainActivity` + `WailsBridge`).
 | Window geometry (SetSize/SetPosition/Minimize/...) | Intentional no-ops (apps are fullscreen) |
 | Menus, system tray | Intentional no-ops |
 | Multiple windows | ⚠️ Only the first window is displayed |
-| FluidUI windows (`NewFluidWindow`, FluidUI projects) | ✅ OpenGL ES, touch and the input method — see [FluidUI windows](#fluidui-windows) |
+| FluidUI windows (`NewFluidWindow`, FluidUI projects) | ✅ OpenGL ES, touch and the input method, see [FluidUI windows](#fluidui-windows) |
 | Emulator + device builds | ✅ emulator: `wails3 task android:run` / `android:deploy-emulator`; physical device: `android:run:device` / `android:deploy-device` |
 | Release signing | ✅ Debug keystore by default; real keystore via env vars |
 | Play Store submission pipeline | ⚠️ Sign a release APK/AAB with your own keystore (see below) |
@@ -219,20 +219,20 @@ wails3 run --target android/arm64         # build, install on the emulator or de
   display; an idle window draws nothing.
 - The content stays clear of the system bars and display cutouts. The area
   around it and the system bars take the content's page colour, with light or
-  dark bar icons to suit it (from Android 15 the bars are transparent over it).
+  dark bar icons to suit it. From Android 15 the bars are transparent over it.
 - Touches reach the toolkit as touches: tap, drag and scroll. The focused text
   field is edited with Android's own text controls, through an `EditText` laid
   out as the toolkit lays out the text it draws: the caret, the selection and
   its handles, the toolbar, the keyboard and its suggestions are Android's. The
   magnifier shows from Android 9. The field is kept above the keyboard.
-- A hardware keyboard reaches the content (every key Ebitengine knows,
-  modifiers and shortcuts included). A mouse or trackpad moves the pointer,
+- A hardware keyboard reaches the content, including every key Ebitengine
+  knows, modifiers and shortcuts. A mouse or trackpad moves the pointer,
   so things show their hover, and its buttons and wheel are a mouse's.
 - Copy and paste use the system clipboard. Android answers a read only while
   the app has the focus, which a paste always has.
-- The content follows dark mode, the contrast setting (Android 14+), removed
+- The content follows dark mode, the contrast setting (Android 14 and later), removed
   animations, the font size, the language and region, the 24-hour clock and the
-  system accent colour (Android 12+), as they change.
+  system accent colour (Android 12 and later), as they change.
 - Back with a FluidUI window moves the app to the background, as Home does. The
   activity is not restarted for configuration changes (rotation, dark mode,
   font size, locale, keyboard, density); the window adapts. When Android does

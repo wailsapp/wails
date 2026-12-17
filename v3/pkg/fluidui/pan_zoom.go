@@ -15,13 +15,13 @@ type PanZoomOptions struct {
 	MinZoom, MaxZoom float64 // Default to the flow canvas's.
 	Background       FlowBackground
 	BackgroundGap    float64
-	// Paint draws over the background and under the content, in the surface's bounds.
+	// Paint draws over the background and under the content, in the canvas's bounds.
 	Paint func(*Renderer, Rect)
 	// OnViewportChange reports every change, a gesture's or a call's.
 	OnViewportChange func(flow.Viewport)
 }
 
-// PanZoom is an unbounded surface for ordinary widgets, moved and scaled by a
+// PanZoom is an unbounded canvas for ordinary widgets, moved and scaled by a
 // flow.Viewport. It is what Flow is to its nodes, for content that is a widget tree: a
 // mouse wheel or a pinch zooms about the pointer, two fingers on a trackpad and dragging
 // empty space pan, and the background follows. Flow and PanZoom share the viewport, what
@@ -89,11 +89,11 @@ func NewPanZoom(id string, options PanZoomOptions) Element {
 
 func (p *PanZoom) Root() *Widget { return p.root }
 
-// Viewport is where the surface is. A point on it maps to the widget's own coordinates
+// Viewport is where the canvas is. A point on it maps to the widget's own coordinates
 // with screen = point*Zoom + (X, Y).
 func (p *PanZoom) Viewport() flow.Viewport { return p.view }
 
-// SetViewport moves the surface, within the zoom limits.
+// SetViewport moves the canvas, within the zoom limits.
 func (p *PanZoom) SetViewport(view flow.Viewport) {
 	p.view = view.Normalize(p.minZoom, p.maxZoom)
 	p.apply()
@@ -115,17 +115,17 @@ func (p *PanZoom) ContentTransform() *Transform {
 }
 
 // SetContentOrigin names the point of the content, in its own pixels, that sits at the
-// surface's 0,0, for content with something around what the viewport is about.
+// canvas's 0,0, for content with something around what the viewport is about.
 func (p *PanZoom) SetContentOrigin(x, y float64) {
 	p.originX, p.originY = x, y
 	p.apply()
 }
 
 // SetGestures turns the wheel and dragging on or off. With them off the content has its
-// own wheel, and the surface stays where it is.
+// own wheel, and the canvas stays where it is.
 func (p *PanZoom) SetGestures(on bool) { p.gestures = on }
 
-// SetGrab makes a press anywhere on the surface pan, over its content too: the usual
+// SetGrab makes a press anywhere on the canvas pan, over its content too: the usual
 // meaning of holding Space. It ends a drag under way if set off.
 func (p *PanZoom) SetGrab(on bool) {
 	p.grab = on
@@ -134,19 +134,19 @@ func (p *PanZoom) SetGrab(on bool) {
 	}
 }
 
-// SetBackground changes the pattern. FlowBackgroundNone leaves the surface plain.
+// SetBackground changes the pattern. FlowBackgroundNone leaves the canvas plain.
 func (p *PanZoom) SetBackground(background FlowBackground) { p.background = background }
 
 // ZoomAt zooms keeping the point at x, y in the widget's own coordinates where it is.
 func (p *PanZoom) ZoomAt(x, y, zoom float64) { p.SetViewport(p.view.ZoomAt(x, y, zoom)) }
 
-// ZoomBy zooms about the middle of the surface.
+// ZoomBy zooms about the middle of the canvas.
 func (p *PanZoom) ZoomBy(factor float64) {
 	p.ZoomAt(p.root.Bounds.W/2, p.root.Bounds.H/2, clamp(p.view.Zoom*factor, p.minZoom, p.maxZoom))
 }
 
-// Fit centres a rectangle of the surface, at no more than maxZoom. padding is the
-// fraction of the surface to leave clear on each side.
+// Fit centres a rectangle of the canvas, at no more than maxZoom. padding is the
+// fraction of the canvas to leave clear on each side.
 func (p *PanZoom) Fit(bounds flow.Rect, maxZoom, padding float64) {
 	if maxZoom <= 0 || maxZoom > p.maxZoom {
 		maxZoom = p.maxZoom

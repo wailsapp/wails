@@ -135,7 +135,7 @@ fluidui.FlexRow("tiles",
 
 Two things make it reusable. Every ID inside starts with the one it was given, because IDs
 are unique in a window, so the second tile's number is `signups-value`. And it takes its
-value as a `fluidui.Ref`, so a property drives it: set `revenue` from an action, and the tile
+value as a `fluidui.Ref`, so a property drives it. Set `revenue` from an action, and the tile
 follows. `Grow(1).Basis(fluidui.Px(0))` gives the three tiles equal shares of the row.
 
 `wails_project_shot` shows the result, the picture at the top of this page, in a window
@@ -239,7 +239,7 @@ a zero `flex-basis` shares the row equally:
 `wails_view_catalog` lists every type a view can use, the new one among them. Each write returns `ok` and any
 `problems`, naming the file, node and property at fault, and the agent fixes what they say.
 `wails_view_shot` draws one view, showing a bound property's name. `wails_project_shot`
-draws the whole application with its real values. Nothing needs a rebuild: a running
+draws the whole application with its real values. Nothing needs a rebuild. A running
 application has the component as soon as the file is written.
 
 ## 6. Build a component in Constructor while you watch
@@ -293,7 +293,7 @@ as `change`, its variant as `tone`, and the text as `period`. Each use can then 
 `{ "change": "-3%", "tone": "danger" }`.
 
 Constructor listens only on this computer, and only while the wizard or the component is
-open. It offers the component tools and nothing else: the agent does not get your mouse, your
+open. It offers the component tools and nothing else. The agent does not get your mouse, your
 keyboard or your close button.
 
 ## If something goes wrong

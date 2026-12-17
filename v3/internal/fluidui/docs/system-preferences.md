@@ -74,8 +74,8 @@ systems and complete CLDR date styles are not implemented.
 Windows reads user theme/accent/text-size settings, public accessibility APIs,
 and native locale information. macOS uses AppKit accessibility/accent and
 Foundation locale APIs; it does not invent a global font scale from display
-resolution or private settings. Linux uses the settings portal (including GNOME
-settings when exported), with environment locale fallback. Browsers use media
+resolution or private settings. Linux uses the settings portal, including GNOME
+settings when exported, with environment locale fallback. Browsers use media
 queries and Intl regional metadata. Each source marks only supported fields.
 
 Native read probes passed on Windows, macOS and Linux. The GPU control regression

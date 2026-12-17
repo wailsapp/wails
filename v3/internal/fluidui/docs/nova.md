@@ -1,6 +1,6 @@
 # Nova dark component set
 
-Nova is a native FluidUI component set extracted from the supplied “Modern Components” dark-mode mock. It is a sibling style package to FluidUI and the historical Australis package; it shares FluidUI's retained layout, editing, focus, input, menu, and rendering engine.
+Nova is a native FluidUI component set extracted from the supplied "Modern Components" dark-mode mock. It is a sibling style package to FluidUI and the historical Australis package; it shares FluidUI's retained layout, editing, focus, input, menu, and rendering engine.
 
 ```go
 import (
@@ -20,7 +20,7 @@ panel := nova.NewCard("account", nil,
 if err := view.AddTree(panel); err != nil { return err }
 ```
 
-For a review surface, register `nova.NewShowcase()` instead. It places live controls in the reference's 1312 × 1199 desktop layout. Smaller windows scroll the board. The sample includes navigation, notifications, the component specimens, and both app-window compositions.
+To review the whole mock, register `nova.NewShowcase()` instead. It places live controls in the reference's 1312 × 1199 desktop layout. Smaller windows scroll the board. The sample includes navigation, notifications, the component specimens, and both app-window compositions.
 
 Run the standalone native sample from the `fluidui/` directory:
 
@@ -30,11 +30,11 @@ CGO_ENABLED=0 go run -buildvcs=false ./cmd/nova
 
 Preparation is needed once in a fresh worktree. Pass `-frames 30` for a bounded launch that exits after 30 updates. The launcher verifies the active GPU and reports rendered-frame evidence before exiting. Ctrl/Cmd+K focuses the search field. The editable field starts focused to show the reference's focus treatment.
 
-Apply `nova.Dark()` to the GPU renderer when constructing it, or call `Renderer.SetTheme` / the host's theme setter. Nova is dark-only. The mock's visual language uses navy surfaces, cool pale text, compact borders, rounded controls, bright blue gradients and focus rings, and green/amber/red semantic feedback.
+Apply `nova.Dark()` to the GPU renderer when constructing it, or call `Renderer.SetTheme` / the host's theme setter. Nova is dark-only. The mock uses navy surfaces, cool pale text, compact borders, rounded controls, bright blue gradients and focus rings, and green/amber/red semantic feedback.
 
 ## Extracted widget inventory
 
-| Mock area | Reusable Nova API / FluidUI primitive |
+| Mock area | Reusable Nova API / FluidUI component |
 | --- | --- |
 | Buttons | `NewButton`, `NewPillButton`, `NewIconButton`; default, secondary, outline, ghost, destructive, and tinted `fluidui.Link` variants |
 | Text inputs | `NewInput`, `NewTextarea`, `NewClearableInput`, and `NewSearchBar` |
@@ -57,7 +57,7 @@ Use IDs unique within each registered UI tree. Callbacks run through FluidUI's n
 
 ## Replaceable media
 
-The hero landscape, portraits, and photo gallery remain application-owned, as requested. No reference screenshot or generated artwork is embedded. Omitted images produce a navy hero, avatar initials, and gallery placeholders. Supply decoded `*fluidui.Bitmap` values when composing the showcase:
+The hero landscape, portraits, and photo gallery remain application-owned. No reference screenshot or generated artwork is embedded. Omitted images produce a navy hero, avatar initials, and gallery placeholders. Supply decoded `*fluidui.Bitmap` values when composing the showcase:
 
 ```go
 showcase := nova.NewShowcaseWithImages(nova.ShowcaseImages{
@@ -74,7 +74,7 @@ The image slots use native GPU image rendering. Portraits and gallery images rep
 - Canvas `#0B1019`; sidebar `#0E141E`; cards `#191F2A`; popup `#181E29`.
 - Foreground `#ECF0FF`; secondary text `#A5B2CC`; borders `#323C4D`.
 - Primary blue `#2265FF`; focus blue `#4193FF`; destructive accent `#FF4D5C`.
-- Primary action gradient `#329AFF` → `#2453FF`; input gradient `#202734` → `#1A202B`.
+- Primary action gradient from `#329AFF` to `#2453FF`; input gradient from `#202734` to `#1A202B`.
 - 36px buttons, 32px fields, 22px switches, 18px checkboxes, 19px radios, 30px badges, 8px progress bars.
 - 7px control/card corners, 40px pill buttons, 14px default card padding; 12px action labels and 13px headings.
 - Keep panel boundaries visible without heavy shadows. Reserve blue fills for selected/primary states and use text labels alongside status colors.

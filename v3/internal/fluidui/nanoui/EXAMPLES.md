@@ -2,7 +2,7 @@
 
 These FluidUI commands recreate the three runnable examples in
 [justrach/nanoui](https://github.com/justrach/nanoui) as native FluidUI apps.
-The existing `cmd/nanoui-demo` remains the widget-port showcase.
+The existing `cmd/nanoui-demo` remains the widget-port demo.
 
 Run from `fluidui/`:
 

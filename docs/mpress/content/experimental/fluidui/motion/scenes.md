@@ -42,7 +42,7 @@ func scenes() fluidui.Element {
 }
 ```
 
-Here the two cards pair because they have the same `SceneKey`, and the titles pair by their IDs: take the page's name out of `home-title` and `projects-title` and both are `-title`. The stats are only on the home page, so they leave with it, sliding as `Effect` says.
+Here the two cards pair because they have the same `SceneKey`, and the titles pair by their IDs. Take the page's name out of `home-title` and `projects-title` and both are `-title`. The stats are only on the home page, so they leave with it, sliding as `Effect` says.
 
 ## How pairs are found
 
@@ -53,7 +53,7 @@ A pair is two components, never two pieces of text that happen to say the same t
 
 A component inside one that flies goes with it, and is not a pair of its own. A component that is all its page holds, such as a column around everything, is the page, so what is inside it pairs instead. `UI.SuggestSceneLinks` lists what it finds, and `UI.SceneLinks` lists it with your changes applied.
 
-Views and Constructor name nodes `card_1` and `heading_2`, which say nothing about the page they are on, so a view suggests its own pairs: see [In views and Constructor](#in-views-and-constructor).
+Views and Constructor name nodes `card_1` and `heading_2`, which say nothing about the page they are on, so a view suggests its own pairs. See [In views and Constructor](#in-views-and-constructor).
 
 ## How a pair moves
 
@@ -115,7 +115,7 @@ A link names its pair either way round, and serves both directions. A part on th
 
 ## While it plays
 
-Pick another page before a scene ends and the next one starts from what is on screen: going straight back reverses it, and nothing jumps. With reduced motion, the page changes at once. When it ends, nothing is left running, and the window sleeps.
+Pick another page before a scene ends and the next one starts from what is on screen. Going straight back reverses it, and nothing jumps. With reduced motion, the page changes at once. When it ends, nothing is left running, and the window sleeps.
 
 `UI.ShowScene` does what `Pages` does for any container whose children are pages, and `UI.SeekScene` holds a scene at a moment, as Constructor's scrub bar does.
 

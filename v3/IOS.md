@@ -30,7 +30,7 @@ by `//go:build ios`.
 | Window geometry (SetSize/SetPosition/Minimize/...) | Intentional no-ops (apps are fullscreen) |
 | Menus, system tray | Intentional no-ops |
 | Multiple windows | ⚠️ Only the first window is displayed |
-| FluidUI windows (`NewFluidWindow`, FluidUI projects) | ✅ Metal, touch and the software keyboard — see [FluidUI windows](#fluidui-windows) |
+| FluidUI windows (`NewFluidWindow`, FluidUI projects) | ✅ Metal, touch and the software keyboard, see [FluidUI windows](#fluidui-windows) |
 | Simulator builds | ✅ `wails3 task ios:run` / `ios:package` |
 | Device builds | ✅ `ios:package IOS_PLATFORM=device` (manual signing) or the generated Xcode project (automatic signing) |
 | App Store submission pipeline | ⚠️ Use the generated Xcode project (`ios:xcode`) for archive/upload |
@@ -157,7 +157,7 @@ OS signals surface as typed application events: `events.IOS.BatteryChanged`,
 payload (battery level, network type, dark-mode flag, …) from the event
 context. The `mobile` example forwards these to its frontend as `sys:*` events.
 
-## GPU windows
+## FluidUI windows
 
 A native toolkit project (`wails3 init -t fluid-starter`, or any app built on
 `pkg/fluidui/window`) runs on iOS from the same `main.go`. Build and run it with
@@ -170,7 +170,7 @@ wails3 run --target ios/arm64 --destination device \
     --device <udid>                                 # a connected device
 ```
 
-- The first GPU window is the screen. Its view controller has no WKWebView;
+- The first FluidUI window is the screen. Its view controller has no WKWebView;
   the content draws in a view kept inside the safe area, and the margins
   around it take the content's page colour.
 - Frames are drawn with Metal on the main thread, paced by a `CADisplayLink`
@@ -180,8 +180,8 @@ wails3 run --target ios/arm64 --destination device \
   screen. The focused text field is edited with
   iOS's own text controls: the caret, the selection and its handles, the
   magnifier, the edit menu and the keyboard are UIKit's, over text the toolkit
-  draws. The software keyboard, a hardware keyboard and input methods all work,
-  and the field is kept above the keyboard.
+  draws. The software keyboard, a hardware keyboard and input methods all work.
+  The field is kept above the keyboard.
 - A hardware keyboard reaches the content when no text field has it: arrows,
   Tab, Escape, modifiers and shortcuts such as ⌘C. A trackpad or mouse on an
   iPad moves the pointer, so things show their hover, and its two-finger or
@@ -204,7 +204,7 @@ wails3 run --target ios/arm64 --destination device \
   (`DropFiles`), where it takes them.
 - Window geometry, title bars, cursors, menus and multiple windows do
   nothing, as for web windows. Embedded system web views are not yet bridged.
-- iOS applications do not quit: a GPU window whose content ends leaves its
+- iOS applications do not quit: a FluidUI window whose content ends leaves its
   view controller showing the page colour.
 
 ## Porting an existing desktop app

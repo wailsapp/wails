@@ -1,4 +1,4 @@
-//go:build windows && !server && !gpuview
+//go:build windows && !server
 
 package application
 

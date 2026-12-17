@@ -13,7 +13,7 @@ The source is published in Video.js's
 [demo defaults](https://github.com/videojs/video.js/blob/48f79b8e69d9173174dcbdbf060c7d4a3e15562b/packages/installation/src/defaults.ts).
 `--source` selects another video; `--title` overrides the example title.
 
-Local paths and `file:`, `http:` and `https:` URLs are accepted. Media loading is asynchronous: a source or codec failure appears in `Player.State().Err` and in the video component. Windows, iOS, and other platforms currently return `media.ErrUnsupported`; applications can inject another `media.Player` implementation.
+Local paths and `file:`, `http:` and `https:` URLs are accepted. Media loading is asynchronous. A source or codec failure appears in `Player.State().Err` and in the video component. Windows, iOS, and other platforms currently return `media.ErrUnsupported`; applications can inject another `media.Player` implementation.
 
 The example defaults to the display's native render density. Its layout remains 1040×720 logical points, with a 2080×1440 GPU target on a 2× Retina display. `--scale 2` selects that density explicitly for reproducible captures.
 
@@ -147,7 +147,7 @@ opaque control-surface fallback.
 Players may implement `media.RateController` without extending `media.Player`.
 The native Linux and macOS implementations support positive rates from 0.25× to
 4×, preserving position and paused/playing intent. A replacement source resets
-the rate to 1×. The menu offers 0.25×–2× and only appears when the capability
+the rate to 1×. The menu offers 0.25× to 2× and only appears when the capability
 exists. A native backend can reject changes when a source is not seekable or
 ready. Linux playback has runtime coverage; macOS rate support is cross-compiled
 but needs runtime testing on macOS. Pitch preservation is not guaranteed.

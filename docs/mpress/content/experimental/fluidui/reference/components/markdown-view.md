@@ -67,7 +67,7 @@ type MarkdownViewOptions struct {
 }
 ```
 
-MarkdownViewOptions configures a read-only Markdown document. The viewer scrolls vertically, wraps text to its viewport and paints through the same GPU text and geometry primitives as the rest of the component library.
+MarkdownViewOptions configures a read-only Markdown document. The viewer scrolls vertically, wraps text to its viewport and paints text and shapes with the same GPU drawing as the rest of the component library.
 
 ### UI.AddMarkdownView
 

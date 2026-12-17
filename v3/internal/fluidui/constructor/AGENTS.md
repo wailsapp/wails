@@ -1,4 +1,4 @@
-# Native Constructor Guide
+# Native Constructor guide
 
 Read the [repository guide](../../../../AGENTS.md) and the [FluidUI project guide](../AGENTS.md) first. This file scopes the native Constructor model/editor package.
 

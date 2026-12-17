@@ -3,20 +3,6 @@
 The guide for applications is `docs/mpress/content/experimental/fluidui/motion`, with code a test builds.
 This file is how the implementation is put together.
 
-## Local integration provenance
-
-Imported for [FluidUI #415](https://github.com/wailsapp/wails/issues/415)
-from the completed DSH chat “Best motion APIs in Go kitchen sink”. Source commits
-`c8b211e89`, `a5fd5d79e`, `e537b36ea`, and `b1a492bde` were cherry-picked
-individually, without the source branch's unrelated Constructor and Flow work.
-The demo's direct `Renderer.Stroke` dependency was included separately, and the
-existing nil-UI error behavior of `AddTree` was retained.
-
-The motion demo, standard FluidUI app, and optional native CSS demo build locally
-on macOS. The motion demo was launched locally. DSH's Linux test reports are
-source evidence; the full test suite was not rerun as part of this import.
-No ASMR engine, browser renderer source, or native CSS demo source was changed.
-
 ## Overview
 
 FluidUI's animation package ports the ideas of the widely used JavaScript and CSS
@@ -464,7 +450,7 @@ the composition wipe itself.
 
 - Presentation transforms do not move layout or accessibility bounds. Use the
   existing `Transform`, `LayoutTransition` and workspace APIs when layout must
-  follow. FLIP is available as a value/animation primitive, not yet as an
+  follow. FLIP is available as a value and animation helper, not yet as an
   automatic widget-layout observer.
 - The native renderer applies translate, scale, rotate, opacity, composition
   filters and wipes. Skew values are carried by `animations.Props` but the root
@@ -591,11 +577,11 @@ starting value is known; this is the same explicit-value policy as `animations.P
 
 ### Position parameters
 
-- `0`, `float64`, `int` — absolute seconds.
-- `nil` — end of the previous track.
-- `"<"` / `">"` — start/end of the previous track; append an offset (`"<0.2"`).
-- `"+=0.5"` / `"-=0.5"` — relative to the current sequence end.
-- `"label"` / `"label+=0.2"` — a named position.
+- `0`, `float64` and `int` are absolute seconds.
+- `nil` is the end of the previous track.
+- `"<"` and `">"` are the start and end of the previous track. Append an offset, as in `"<0.2"`.
+- `"+=0.5"` and `"-=0.5"` are relative to the current sequence end.
+- `"label"` and `"label+=0.2"` are a named position.
 - Unsupported position types panic deliberately; a typo should not silently
   schedule at zero.
 

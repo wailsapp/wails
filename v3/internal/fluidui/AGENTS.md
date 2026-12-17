@@ -15,7 +15,7 @@ FluidUI is the native GPU-rendered Go UI engine and its widgets, composition/lay
 - [`constructor/`](constructor/AGENTS.md) is the native app-builder/editor model and UI.
 - [`wailsui/`](wailsui/AGENTS.md) is the experimental adapter/host for running native FluidUI from Wails.
 - [`integrations/asmr/`](integrations/asmr/AGENTS.md) hosts ASMR documents inside FluidUI as a separate integration.
-- `gpudraw/` and `stage/` contain rendering and lower-level UI primitives.
+- `gpudraw/` and `stage/` contain rendering and lower-level UI building blocks.
 
 ## How to work here
 

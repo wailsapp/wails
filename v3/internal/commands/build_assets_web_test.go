@@ -33,7 +33,7 @@ func read(t *testing.T, dir, name string) string {
 func TestWebBuildAssetsAreUnchanged(t *testing.T) {
 	dir := generateAssets(t, false)
 	if _, err := os.Stat(filepath.Join(dir, "android/app/src/main/java/com/wails/app/FluidUIView.java")); err == nil {
-		t.Error("a web project has the GPU view")
+		t.Error("a web project has the FluidUI view")
 	}
 	absent := map[string][]string{
 		"config.yml":                               {"*/go.mod", "native: true", "maintainer:"},
@@ -43,7 +43,7 @@ func TestWebBuildAssetsAreUnchanged(t *testing.T) {
 		"windows/Taskfile.yml":                     {"WEBVIEW2", "makensis from"},
 		"ios/Taskfile.yml":                         {"CoreHaptics", "plutil"},
 		"android/app/src/main/AndroidManifest.xml": {"screenLayout"},
-		"android/app/src/main/java/com/wails/app/MainActivity.java": {"gpuView"},
+		"android/app/src/main/java/com/wails/app/MainActivity.java": {"FluidUIView"},
 		"android/app/src/main/java/com/wails/app/WailsBridge.java":  {"showNativeContent"},
 	}
 	for name, words := range absent {
@@ -72,10 +72,10 @@ func TestNativeBuildAssetsKeepTheirAdditions(t *testing.T) {
 	dir := generateAssets(t, true)
 	for name, word := range map[string]string{
 		"android/app/src/main/java/com/wails/app/FluidUIView.java": "class",
-		"android/app/build.gradle":                                  "customview",
-		"ios/app_options_default.go":                                "func main()",
-		"linux/nfpm/nfpm.yaml":                                      `maintainer: "A B <a@b.c>"`,
-		"config.yml":                                                "native: true",
+		"android/app/build.gradle":                                 "customview",
+		"ios/app_options_default.go":                               "func main()",
+		"linux/nfpm/nfpm.yaml":                                     `maintainer: "A B <a@b.c>"`,
+		"config.yml":                                               "native: true",
 	} {
 		if !strings.Contains(read(t, dir, name), word) {
 			t.Errorf("%s lost %q", name, word)

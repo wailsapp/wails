@@ -50,7 +50,7 @@ results in their update loop. All UI calls and callbacks belong on that goroutin
 - Nested areas receive input first and pass a new gesture to an ancestor at a
   boundary. An explicit gesture keeps its original target through release and
   momentum. A refreshable child owns downward pulls at its top edge.
-- A gesture over an area that overflows both ways keeps to one axis: the larger
+- A gesture over an area that overflows both ways keeps to one axis, the larger
   of the first few points it travels, a tie being vertical, until it ends. Momentum
   is part of the gesture, and a wheel burst ends when it idles, or changes axis
   with a turn wholly along the other one, which is Shift. `FreeAxes: true`
@@ -64,7 +64,7 @@ results in their update loop. All UI calls and callbacks belong on that goroutin
   for that area until an embedded control or nested scroll area contains focus.
   Click or Tab into a child to scroll, zoom or adjust it. Composite controls may
   keep focus on their root. Open popup lists retain their own input. The option
-  defaults to false, preserving ordinary hover scrolling in standalone apps.
+  defaults to false, which preserves ordinary hover scrolling in standalone apps.
 - `Pull` reports progress, arming and hold changes. `Refresh` fires once when an
   armed gesture ends. Reversing below the threshold disarms it. Cancellation and
   explicitly marked momentum never trigger refresh. `FinishRefresh` releases the
@@ -100,7 +100,7 @@ deliberate activation or the idle interval starts a new target selection.
 | macOS trackpad | Preserves logical point deltas, finger phases and OS momentum through the existing pure-Go Cocoa event path. It consumes native momentum once, without adding a second fling. |
 | Windows/Linux wheel | Converts ticks to 40 logical pixels, then uses shared easing, elasticity and idle release. Shift converts vertical input to horizontal. |
 | Browser wheel | Preserves pixel deltas; converts line and page units explicitly. Browsers do not expose native momentum phases, so release uses the idle heuristic. |
-| Touch | Uses shared `TouchDown`, `TouchMove`, `TouchUp`. Drags become precise scrolling after six logical pixels, suppressing the original tap; sliders, editors, carousels and existing drags keep capture. Multiple/interrupted touches cancel. Touch release springs overscroll home; it currently adds no synthetic fling. |
+| Touch | Uses shared `TouchDown`, `TouchMove`, `TouchUp`. Drags become precise scrolling after six logical pixels and suppress the original tap; sliders, editors, carousels and existing drags keep capture. Multiple/interrupted touches cancel. Touch release springs overscroll home; it currently adds no synthetic fling. |
 
 Unphased streams cannot reliably distinguish a finger release from a platform's
 momentum tail. Hosts with native phase information should provide it. This is a

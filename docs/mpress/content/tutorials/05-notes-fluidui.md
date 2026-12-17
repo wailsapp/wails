@@ -14,14 +14,14 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 
 @end
 
-## What You'll Build
+## What you'll build
 
 - A list of notes on the left and a form to edit one on the right
 - New, save and delete
 - Storage in SQLite, with no SQL and no C compiler
 - A packaged application you can hand to someone
 
-## What You'll Learn
+## What you'll learn
 
 - Why one struct is enough for the row, the form and the stored record
 - How properties connect state to widgets
@@ -50,7 +50,7 @@ Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the applicat
 
 @end
 
-## Build the App
+## Build the app
 
 @steps
 ### Create the project
@@ -624,7 +624,7 @@ Open the packaged application from your file manager, add a note, close it and o
 
 @end
 
-## If Something Goes Wrong
+## If something goes wrong
 
 | What you see | What it means |
 | --- | --- |
@@ -633,7 +633,7 @@ Open the packaged application from your file manager, add a note, close it and o
 | `no required module provides package` or `missing go.sum entry` for `pkg/data` | Run `go mod tidy` in the project. The `go get` line Go suggests is not what you need here |
 | The application refuses to start and mentions rendering | This computer has no GPU the toolkit can use. Set `WAILS_FLUIDUI_SOFTWARE=1` to run it once |
 
-## Next Steps
+## Next steps
 
 - Run `wails3 docs` to read this site on your own computer
 - The [Windows guide](/experimental/fluidui/windows/) covers menus, dialogs and the tray, which are the same as in any Wails application

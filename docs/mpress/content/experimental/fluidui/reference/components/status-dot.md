@@ -53,7 +53,7 @@ NewStatusDot is an 8px round indicator coloured by props.Tone. It centres itself
 ```go
 type StatusDotProps struct {
 	Tone Tone
-	// Pulse fades the dot gently in and out, for something in progress. With
+	// Pulse fades the dot in and out, for something in progress. With
 	// reduced motion the dot stays solid.
 	Pulse bool
 	Label string

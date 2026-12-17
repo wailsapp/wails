@@ -139,6 +139,6 @@ type ChartSelection struct {
 }
 ```
 
-ChartSelection identifies an actual value, not a screen coordinate. The indices are authoritative; labels and Value are refreshed from the dataset. Treemap selections additionally carry the node Key and its root-to-node Path.
+ChartSelection identifies an actual value, not a screen coordinate. The indices are authoritative; labels and Value are refreshed from the dataset. Treemap selections also carry the node Key and its root-to-node Path.
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewChart`, with any name above.

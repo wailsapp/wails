@@ -1,6 +1,6 @@
 ---
 title: "Pan and zoom"
-description: "A pan and zoom surface is an unbounded canvas for ordinary widgets. The wheel or a pinch zooms about the pointer and dragging the background pans, with a dotted background that follows."
+description: "A pan and zoom canvas is an unbounded area for ordinary widgets. The wheel or a pinch zooms about the pointer and dragging the background pans, with a dotted background that follows."
 slug: "experimental/fluidui/reference/components/pan-zoom"
 sourcePath: "experimental/fluidui/reference/components/pan-zoom.md"
 ---
@@ -51,7 +51,7 @@ type PanZoomOptions struct {
 	MinZoom, MaxZoom float64 // Default to the flow canvas's.
 	Background       FlowBackground
 	BackgroundGap    float64
-	// Paint draws over the background and under the content, in the surface's bounds.
+	// Paint draws over the background and under the content, in the canvas's bounds.
 	Paint func(*Renderer, Rect)
 	// OnViewportChange reports every change, a gesture's or a call's.
 	OnViewportChange func(flow.Viewport)
@@ -74,7 +74,7 @@ type PanZoom struct {
 }
 ```
 
-PanZoom is an unbounded surface for ordinary widgets, moved and scaled by a flow.Viewport. It is what Flow is to its nodes, for content that is a widget tree: a mouse wheel or a pinch zooms about the pointer, two fingers on a trackpad and dragging empty space pan, and the background follows. Flow and PanZoom share the viewport, what the wheel means, its curve and the background.
+PanZoom is an unbounded canvas for ordinary widgets, moved and scaled by a flow.Viewport. It is what Flow is to its nodes, for content that is a widget tree: a mouse wheel or a pinch zooms about the pointer, two fingers on a trackpad and dragging empty space pan, and the background follows. Flow and PanZoom share the viewport, what the wheel means, its curve and the background.
 
 Add the content as a child of Root and name it with SetContent. All methods belong on the UI goroutine.
 
@@ -90,7 +90,7 @@ ContentTransform is the transform the viewport gives the content, for a tree bei
 func (p *PanZoom) Fit(bounds flow.Rect, maxZoom, padding float64)
 ```
 
-Fit centres a rectangle of the surface, at no more than maxZoom. padding is the fraction of the surface to leave clear on each side.
+Fit centres a rectangle of the canvas, at no more than maxZoom. padding is the fraction of the canvas to leave clear on each side.
 
 ```go
 func (p *PanZoom) Root() *Widget
@@ -100,7 +100,7 @@ func (p *PanZoom) Root() *Widget
 func (p *PanZoom) SetBackground(background FlowBackground)
 ```
 
-SetBackground changes the pattern. FlowBackgroundNone leaves the surface plain.
+SetBackground changes the pattern. FlowBackgroundNone leaves the canvas plain.
 
 ```go
 func (p *PanZoom) SetContent(id string)
@@ -112,31 +112,31 @@ SetContent names the child that the viewport moves.
 func (p *PanZoom) SetContentOrigin(x, y float64)
 ```
 
-SetContentOrigin names the point of the content, in its own pixels, that sits at the surface's 0,0, for content with something around what the viewport is about.
+SetContentOrigin names the point of the content, in its own pixels, that sits at the canvas's 0,0, for content with something around what the viewport is about.
 
 ```go
 func (p *PanZoom) SetGestures(on bool)
 ```
 
-SetGestures turns the wheel and dragging on or off. With them off the content has its own wheel, and the surface stays where it is.
+SetGestures turns the wheel and dragging on or off. With them off the content has its own wheel, and the canvas stays where it is.
 
 ```go
 func (p *PanZoom) SetGrab(on bool)
 ```
 
-SetGrab makes a press anywhere on the surface pan, over its content too: the usual meaning of holding Space. It ends a drag under way if set off.
+SetGrab makes a press anywhere on the canvas pan, over its content too: the usual meaning of holding Space. It ends a drag under way if set off.
 
 ```go
 func (p *PanZoom) SetViewport(view flow.Viewport)
 ```
 
-SetViewport moves the surface, within the zoom limits.
+SetViewport moves the canvas, within the zoom limits.
 
 ```go
 func (p *PanZoom) Viewport() flow.Viewport
 ```
 
-Viewport is where the surface is. A point on it maps to the widget's own coordinates with screen = point\*Zoom + (X, Y).
+Viewport is where the canvas is. A point on it maps to the widget's own coordinates with screen = point\*Zoom + (X, Y).
 
 ```go
 func (p *PanZoom) ZoomAt(x, y, zoom float64)
@@ -148,6 +148,6 @@ ZoomAt zooms keeping the point at x, y in the widget's own coordinates where it 
 func (p *PanZoom) ZoomBy(factor float64)
 ```
 
-ZoomBy zooms about the middle of the surface.
+ZoomBy zooms about the middle of the canvas.
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewPanZoom`, with any name above.

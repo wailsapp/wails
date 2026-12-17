@@ -18,11 +18,11 @@ The scale-aware callback takes precedence when both callbacks are set. It receiv
 
 The factory must return a new surface and only publish its new `GPUFrame` source after construction succeeds. Return an error without changing that source when allocation fails. `Game` retains the previous surface on an allocation error or nil result, and reports the error from `Update`. After successful replacement it updates measurement/layout, invalidates the retained frame and closes the previous renderer. Application cleanup must close `game.Renderer`, which may differ from the initial renderer.
 
-A factory returning the existing renderer or a different scale is rejected, preventing a closed active surface or repeated rebuilds. A distinct rejected surface is closed. Rounded-up physical pixels are allocation padding: density-aware drawing uses `UI.DrawViewport(renderer, logicalBounds)` and presentation crops to the logical extent at `Renderer.Scale()`. Custom hosts can use the same method to preserve layout at fractional scales; ordinary `UI.Draw` keeps deriving its layout area from physical dimensions divided by scale. `DrawViewport` does not add a clip or alter the renderer's scale.
+A factory returning the existing renderer or a different scale is rejected, preventing a closed active surface or repeated rebuilds. A distinct rejected surface is closed. Rounded-up physical pixels are allocation padding. Density-aware drawing uses `UI.DrawViewport(renderer, logicalBounds)` and presentation crops to the logical extent at `Renderer.Scale()`. Custom hosts can use the same method to preserve layout at fractional scales; ordinary `UI.Draw` keeps deriving its layout area from physical dimensions divided by scale. `DrawViewport` does not add a clip or alter the renderer's scale.
 
 Custom painters must also base responsive decisions on logical bounds, not rounded target dimensions. Forma uses `MotionDemo.PaintViewport` with the committed game dimensions before `UI.DrawViewport`; its original `Paint` method remains available for renderer-derived layouts. Editor typography uses that same explicit viewport, so a 767-point window stays below its 768-point breakpoint even when its half-scale target rounds up to 384 physical pixels.
 
-Automatic density is bounded to 0.5–2. Invalid monitor samples retain the most recent valid observation, falling back to the initial renderer's density or 1 when no renderer is available. Fixed overrides must be finite and positive; the backend still enforces target dimensions and pixel-allocation limits. Legacy `ResizeRenderer` ignores both new scale configuration fields.
+Automatic density is bounded to 0.5 to 2. Invalid monitor samples retain the most recent valid observation, falling back to the initial renderer's density or 1 when no renderer is available. Fixed overrides must be finite and positive; the backend still enforces target dimensions and pixel-allocation limits. Legacy `ResizeRenderer` ignores both new scale configuration fields.
 
 ## Scheduling and examples
 
@@ -35,13 +35,13 @@ CGO_ENABLED=0 go run ./cmd/gallery -view controls
 CGO_ENABLED=0 go run ./cmd/gallery -view controls -scale 1.25
 ```
 
-The automation demo retains its fixed 960×680 logical canvas while allowing target-density replacement. The experimental Wails constructor retains its separate host-driven density path; it does not acquire a dependency on the standalone monitor policy.
+The automation demo retains its fixed 960×680 logical canvas while allowing target-density replacement. The experimental Wails Constructor retains its separate host-driven density path; it does not acquire a dependency on the standalone monitor policy.
 
 ## Platform limits and verification
 
 The adapter follows what Ebitengine reports. Its pinned GLFW backend caches monitor identity for roughly one second at 60 TPS, so the resize deadline starts after observation, not after a physical monitor crossing. macOS reports backing pixels per point; Windows reports effective DPI, including fractional values. The current X11 backend supplies a global content scale rather than independent per-monitor densities. In-place OS scale-setting changes and the browser's cached device-pixel ratio may require upstream reporting improvements.
 
-Deterministic tests cover density transitions, fixed overrides, invalid samples, combined resize deadlines, failed allocation and retained interaction state. The opt-in native Metal test replaces real GPU targets using simulated 1×→2×→1× density and checks physical pixel presentation:
+Deterministic tests cover density transitions, fixed overrides, invalid samples, combined resize deadlines, failed allocation and retained interaction state. The opt-in native Metal test replaces real GPU targets using simulated density changes from 1× to 2× and back to 1× and checks physical pixel presentation:
 
 ```sh
 CGO_ENABLED=0 go test ./stage -run 'Test.*Scale'

@@ -115,7 +115,7 @@ var displayEntries = []Entry{
 	},
 	{
 		ID: "card", Name: "Card",
-		Summary: "A card is a bordered surface that groups related content. With a title, description or actions it gets a header over a hairline, and everything else sits beneath.",
+		Summary: "A card is a bordered panel that groups related content. With a title, description or actions it gets a header over a hairline, and everything else sits beneath.",
 		Alt:     "A card titled Team plan with a Popular badge at its right, a description, a price, a line about seats and a Choose plan button",
 		API:     []string{"NewCard", "CardProps"},
 		Example: cardExample,

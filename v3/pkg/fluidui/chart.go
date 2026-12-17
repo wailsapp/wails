@@ -61,7 +61,7 @@ type ChartOptions struct {
 
 // ChartSelection identifies an actual value, not a screen coordinate. The
 // indices are authoritative; labels and Value are refreshed from the dataset.
-// Treemap selections additionally carry the node Key and its root-to-node Path.
+// Treemap selections also carry the node Key and its root-to-node Path.
 type ChartSelection struct {
 	Index, Series    int
 	Label, SeriesKey string

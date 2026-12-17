@@ -43,17 +43,17 @@ bindings; the limit detects repeated scheduling, not large interfaces.
 
 `scope.Effect(fn)` runs immediately and returns an idempotent cancellation
 function. Each run replaces its dependencies, so conditional reads unsubscribe
-from the old branch. Effects have no ordering guarantee: use a memo for dependent
+from the old branch. Effects have no ordering guarantee. Use a memo for dependent
 calculations, and keep side effects independent. Scopes are explicit lifetimes;
 creating child scopes/effects inside a rerunning effect does not dispose the
 previous children automatically.
 
 `NewMemo(scope, compute)` caches a derived value lazily. Its computation must be
-pure: do not write signals or create effects/scopes inside it. Reading a dirty
+pure. Do not write signals or create effects/scopes inside it. Reading a dirty
 memo refreshes its inputs before returning, including diamond dependencies.
 Dependency changes invalidate downstream effects even when the computed value
 ends up equal. Cyclic memo reads panic. Roots have independent dependency graphs. Keep related state under one root,
-and do not nest effects from different roots: tracking is local to each root.
+and do not nest effects from different roots, because tracking is local to each root.
 
 All state operations, including disposal, belong to the UI goroutine. Only
 `scope.Post(fn)` and `scope.Closed()` are safe from other goroutines. For example,

@@ -6,7 +6,7 @@ sourcePath: "experimental/fluidui/mobile.md"
 ---
 
 The same `main.go` runs on an iPhone, an iPad or an Android device. On iOS the window draws
-with Metal, and on Android with OpenGL ES. Nothing in your code changes: the window you open
+with Metal, and on Android with OpenGL ES. Nothing in your code changes. The window you open
 with `app.Window.NewFluidWindow` fills the screen, and the widgets take touch as well as a
 mouse and keyboard.
 
@@ -117,7 +117,7 @@ Play. Uploading to either store is up to you.
 needs `//go:build darwin && !ios`, because `ios` counts as `darwin`, and one only for a Linux
 desktop needs `//go:build linux && !android`, because `android` counts as `linux`.
 
-A save-file dialog returns an error on both, and Android cannot choose a folder: write inside
+A save-file dialog returns an error on both, and Android cannot choose a folder. Write inside
 the app's own storage instead, and offer to share what you made.
 
 Next: [Command reference](/experimental/fluidui/reference/).
