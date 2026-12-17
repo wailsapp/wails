@@ -57,7 +57,9 @@ func (am *AutostartManager) LaunchedAtLogin() bool
   `NSAppleEventManager.currentAppleEvent` is `kAEOpenApplication` with `keyAEPropData == keyAELaunchedAsLogInItem`.
   This is the check Electron has used for SMAppService since
   [electron#42411](https://github.com/electron/electron/pull/42411). It has to run synchronously in the callback,
-  because the current Apple Event is only set there. Done in both the cgo and purego delegates.
+  because the current Apple Event is only set there. Done in both the cgo and purego delegates. While registered,
+  Wails also calls `[NSApp disableRelaunchOnLogin]`, or "Reopen windows when logging back in" restores the app
+  first and the login item never launches it.
 - **LaunchAgent**: the plist sets `EnvironmentVariables` → `WAILS_LAUNCHED_AT_LOGIN=1`. Wails reads it once at
   startup and unsets it so child processes don't inherit it.
 
