@@ -253,7 +253,7 @@ func TestDarwinAutostartIdentifierChangeLeavesOneLaunchAgent(t *testing.T) {
 			t.Fatalf("enable %s: %v", id, err)
 		}
 	}
-	paths, err := a.findLaunchAgents()
+	paths, err := a.findLaunchAgents(false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -263,7 +263,7 @@ func TestDarwinAutostartIdentifierChangeLeavesOneLaunchAgent(t *testing.T) {
 	if err := a.disable(); err != nil {
 		t.Fatalf("disable: %v", err)
 	}
-	if paths, _ := a.findLaunchAgents(); len(paths) != 0 {
+	if paths, _ := a.findLaunchAgents(false); len(paths) != 0 {
 		t.Errorf("LaunchAgents left after disable: %q", paths)
 	}
 }
@@ -370,5 +370,42 @@ func TestDarwinAutostartUnregisterFailureKeepsOlderLaunchAgent(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, "com.example.b.plist")); !os.IsNotExist(err) {
 		t.Errorf("new LaunchAgent should be rolled back, stat err=%v", err)
+	}
+}
+
+func TestDarwinAutostartEnableKeepsUnrelatedLaunchAgents(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	exe, err := resolvedExecutable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := launchAgentsDirForTest()
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	// An app's own job for the same binary, e.g. an updater; no autostart marker.
+	helper := filepath.Join(dir, "com.example.updater.plist")
+	body := `<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>Label</key><string>com.example.updater</string>
+<key>ProgramArguments</key><array><string>` + xmlEscape(exe) + `</string><string>--update</string></array>
+<key>StartInterval</key><integer>3600</integer>
+</dict></plist>
+`
+	if err := os.WriteFile(helper, []byte(body), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := a.enable(AutostartOptions{Identifier: "com.example.a"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := a.enable(AutostartOptions{Identifier: "com.example.b"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(helper); err != nil {
+		t.Errorf("Enable removed an unrelated LaunchAgent: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "com.example.a.plist")); !os.IsNotExist(err) {
+		t.Errorf("the earlier autostart plist should be removed, stat err=%v", err)
 	}
 }

@@ -92,7 +92,7 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 			}
 			return err
 		}
-		return a.removeLaunchAgents(path)
+		return a.removeLaunchAgents(path, true)
 	}
 	if len(opts.Arguments) > 0 {
 		a.app.warning("autostart: Arguments are ignored under the App Sandbox; use Autostart.LaunchedAtLogin to detect a login launch")
@@ -105,7 +105,7 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 		return fmt.Errorf("SMAppService register: %w", err)
 	}
 	// Drop a LaunchAgent left by an earlier Enable with Arguments, or the app would launch twice.
-	if err := a.removeLaunchAgents(""); err != nil {
+	if err := a.removeLaunchAgents("", true); err != nil {
 		return errors.Join(err, unregisterSMAppService())
 	}
 	return nil
@@ -130,7 +130,7 @@ func (a *darwinAutostart) disable() error {
 			errs = append(errs, err)
 		}
 	}
-	if err := a.removeLaunchAgents(""); err != nil {
+	if err := a.removeLaunchAgents("", false); err != nil {
 		errs = append(errs, err)
 	}
 	return errors.Join(errs...)
@@ -213,7 +213,7 @@ func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
 		return err
 	}
 	// A plist left under an earlier Identifier would launch the app a second time.
-	return a.removeLaunchAgents(path)
+	return a.removeLaunchAgents(path, true)
 }
 
 func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (string, error) {
@@ -244,10 +244,10 @@ func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (string, error
 	return path, nil
 }
 
-// removeLaunchAgents removes every LaunchAgent for the current executable
-// except keep.
-func (a *darwinAutostart) removeLaunchAgents(keep string) error {
-	paths, err := a.findLaunchAgents()
+// removeLaunchAgents removes the LaunchAgents for the current executable except keep.
+// With autostartOnly, plists the app may have written for other jobs are left alone.
+func (a *darwinAutostart) removeLaunchAgents(keep string, autostartOnly bool) error {
+	paths, err := a.findLaunchAgents(autostartOnly)
 	if err != nil {
 		return err
 	}
@@ -265,7 +265,7 @@ func (a *darwinAutostart) removeLaunchAgents(keep string) error {
 }
 
 func (a *darwinAutostart) findLaunchAgent() (string, bool, error) {
-	paths, err := a.findLaunchAgents()
+	paths, err := a.findLaunchAgents(false)
 	if err != nil || len(paths) == 0 {
 		return "", false, err
 	}
@@ -273,8 +273,10 @@ func (a *darwinAutostart) findLaunchAgent() (string, bool, error) {
 }
 
 // findLaunchAgents lists the plists in ~/Library/LaunchAgents whose
-// ProgramArguments first element equals the current executable.
-func (a *darwinAutostart) findLaunchAgents() ([]string, error) {
+// ProgramArguments first element equals the current executable. With
+// autostartOnly it keeps only plists autostart wrote: those with the
+// launchedAtLoginEnv marker, or at the default label from older versions.
+func (a *darwinAutostart) findLaunchAgents(autostartOnly bool) ([]string, error) {
 	dir, err := a.launchAgentsDir()
 	if err != nil {
 		return nil, err
@@ -300,9 +302,14 @@ func (a *darwinAutostart) findLaunchAgents() ([]string, error) {
 		if err != nil {
 			continue
 		}
-		if plistFirstProgramArg(data) == exe {
-			paths = append(paths, full)
+		if plistFirstProgramArg(data) != exe {
+			continue
 		}
+		if autostartOnly && !strings.Contains(string(data), "<key>"+launchedAtLoginEnv+"</key>") &&
+			e.Name() != a.defaultLabel()+".plist" {
+			continue
+		}
+		paths = append(paths, full)
 	}
 	return paths, nil
 }
