@@ -4,7 +4,7 @@ import "fmt"
 
 // BeginNativeDragAt starts a host-owned tab or whole-group drag at logical UI
 // coordinates. Only a tab or unoccupied title-bar space can initiate it; close,
-// add, tab-list and other controls retain their ordinary click behavior. The
+// add, tab-list and other controls retain their ordinary click behaviour. The
 // native host owns capture, cancellation and delivery to other windows.
 func (w *DockWorkspace) BeginNativeDragAt(x, y float64) (*DockDrag, error) {
 	v := w.view

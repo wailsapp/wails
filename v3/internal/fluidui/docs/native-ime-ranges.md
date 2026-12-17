@@ -16,7 +16,7 @@ The bridge binds cleanup to the original host and event channel. Ending an old
 session cannot clear a newer one. Repeated `Start` calls on an open channel
 update caret geometry without resetting preedit. Reset, focus loss and host
 shutdown clear the native range state. Hosts without this optional callback
-retain their existing behavior.
+retain their existing behaviour.
 
 ## Verify
 

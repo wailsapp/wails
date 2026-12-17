@@ -97,7 +97,7 @@ func dynamicLinkedExample(d *Demo) dynamicExample {
 			}
 		}
 		// Leave valid text and its caret untouched while typing. Enter or blur
-		// commits the normalized value and applies bounds to a finite number.
+		// commits the normalised value and applies bounds to a finite number.
 		if commit {
 			field.Text = format(bounded)
 		}

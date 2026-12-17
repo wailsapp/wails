@@ -108,7 +108,7 @@ func (d *Document) AppendSpans(dst []Span, start, end int) []Span {
 	return dst
 }
 
-// Highlight returns all colored source ranges. Reuse Document for live editing.
+// Highlight returns all coloured source ranges. Reuse Document for live editing.
 func Highlight(text string, language Language) []Span {
 	var d Document
 	d.SetText(text, language)

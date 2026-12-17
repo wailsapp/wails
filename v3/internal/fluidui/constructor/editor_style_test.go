@@ -114,7 +114,7 @@ func TestThemeMorphRecoloursThePanelsAndTheCanvasGoesToItsEnd(t *testing.T) {
 	e, target := morphEditor(t)
 	light, dark := e.style.Light, e.style.Dark
 	// A card's fill is its skin's, from the theme it paints in: the canvas's. The tile's
-	// tint is no color, so it has none of its own.
+	// tint is no colour, so it has none of its own.
 	card := func() color.NRGBA {
 		w, ok := e.UI.Lookup(viewdoc.WidgetID("tile1"))
 		if !ok {

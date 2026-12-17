@@ -568,7 +568,7 @@ func (ui *UI) drawCommand(r *Renderer, w *Widget) {
 	if !ui.skinPart(r, &PartPaint{Kind: PartCommandSurface, Bounds: b}) {
 		r.Fill(b, r.Theme.Corner(RadiusMD), r.Theme.Popover)
 		r.Fill(Rect{b.X, b.Y + commandInputHeight*commandScale(w) - 1, b.W, 1}, 0, r.Theme.Border)
-		// Lucide Search: circle center 11,11 radius 8, handle (16.65,16.65)-(21,21).
+		// Lucide Search: circle centre 11,11 radius 8, handle (16.65,16.65)-(21,21).
 		search := Rect{b.X + 12, b.Y + 9.5, 16, 16}
 		r.Border(Rect{search.X + 4./3, search.Y + 4./3, 12, 12}, 6, 4./3, alpha(r.Theme.PopoverForeground, .5))
 		r.svgLine(search.X, search.Y, 16, [][2]float64{{16.65, 16.65}, {21, 21}}, alpha(r.Theme.PopoverForeground, .5))

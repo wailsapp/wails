@@ -3,7 +3,7 @@ package fluidui
 import "fmt"
 
 // FieldProps connects a visible label, description and validation message to
-// a control. Required is displayed explicitly rather than by color alone.
+// a control. Required is displayed explicitly rather than by colour alone.
 type FieldProps struct {
 	Label, Description, Error string
 	Required, Horizontal      bool
@@ -107,7 +107,7 @@ func (ui *UI) focusFieldControl(label *Widget) {
 	}
 }
 
-// NewFieldError creates a validation message in the theme's destructive color,
+// NewFieldError creates a validation message in the theme's destructive colour,
 // hidden while it is empty.
 func NewFieldError(id, message string) Element {
 	errorText := NewTypography(id, message, TypographyProps{Style: SmallText})

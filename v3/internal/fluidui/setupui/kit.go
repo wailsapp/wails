@@ -12,17 +12,17 @@ import (
 type style int
 
 const (
-	// styleBack: px-4 py-2 rounded-lg border-gray-300 text-gray-600, dark gray-600 and gray-400.
+	// styleBack: px-4 py-2 rounded-lg border-gray-300 text-gray-600, dark grey-600 and grey-400.
 	styleBack style = iota
 	// stylePrimary: px-5 py-2 rounded-lg border-red-500 text-red-600, dark text-red-400.
 	stylePrimary
-	// styleLink: the text-xs gray link under a page's buttons ("Not right now").
+	// styleLink: the text-xs grey link under a page's buttons ("Not right now").
 	styleLink
 	// styleSolidRed: bg-red-500 text-white, the signing forms' Save.
 	styleSolidRed
 	// styleSolidBlue: bg-blue-600 text-white, Docker's downloads.
 	styleSolidBlue
-	// styleSoft: bg-gray-100 text-gray-700, dark gray-800 and gray-300.
+	// styleSoft: bg-gray-100 text-gray-700, dark grey-800 and grey-300.
 	styleSoft
 	// styleOutline: border-gray-300 text-gray-600 as Back, filling its width: Cancel.
 	styleOutline
@@ -198,17 +198,17 @@ func heading(id, s string, size float64) fluidui.Element {
 	return fluidui.Text(id, s).FontSize(size).Weight(600).TextAlign(fluidui.TextAlignCenter)
 }
 
-// subtitle is a page's line under its heading: text-base gray-500, dark gray-400.
+// subtitle is a page's line under its heading: text-base grey-500, dark grey-400.
 func subtitle(id, s string) fluidui.Element {
 	return fluidui.Text(id, s).FontSize(16).Muted().TextAlign(fluidui.TextAlignCenter)
 }
 
-// small is text-xs gray-500.
+// small is text-xs grey-500.
 func small(id, s string) fluidui.Element {
 	return fluidui.Text(id, s).FontSize(12).Muted()
 }
 
-// smallCentred is text-xs gray-500, centred.
+// smallCentred is text-xs grey-500, centred.
 func smallCentred(id, s string) fluidui.Element {
 	return small(id, s).TextAlign(fluidui.TextAlignCenter)
 }

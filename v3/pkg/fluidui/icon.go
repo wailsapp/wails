@@ -12,7 +12,7 @@ import (
 // upstream filled details, and a stroke width of 2 viewBox units.
 type IconOptions struct {
 	// Nil inherits Theme.Foreground. A ThemeColor is read from the theme as the icon
-	// draws, so it follows a theme change. Explicit transparent colors draw nothing.
+	// draws, so it follows a theme change. Explicit transparent colours draw nothing.
 	Color color.Color
 	// Zero selects Lucide's default 2; negative or nonfinite widths draw nothing.
 	StrokeWidth float64
@@ -23,12 +23,12 @@ type IconOptions struct {
 
 // IconBackend is an optional GPU capability. width is already in logical
 // pixels; bounds is a square viewport. It must preserve SVG element order,
-// round strokes, clipping and alpha, without CPU rasterization or readback.
+// round strokes, clipping and alpha, without CPU rasterisation or readback.
 type IconBackend interface {
 	DrawIcon(bounds Rect, icon lucide.Icon, width float64, ink color.NRGBA)
 }
 
-// DrawIcon centers an undistorted Lucide icon in bounds (SVG xMidYMid meet).
+// DrawIcon centres an undistorted Lucide icon in bounds (SVG xMidYMid meet).
 // Use a square bounds for Lucide's size prop. Invalid icons/geometry draw
 // nothing. Like an inline SVG, paint is clipped to its viewport. Viewports
 // over 4096 physical pixels return an error, as do unsupported GPU backends.

@@ -6,8 +6,8 @@ sourcePath: "experimental/fluidui/reference/components/virtual-grid.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/virtual-grid-dark.webp?theme=dark" alt="A grid of photo cards, each with a colored preview and a file name, one card selected and a line below saying which" width="827" height="516">
-<img src="/assets/fluidui/reference/virtual-grid-light.webp?theme=light" alt="A grid of photo cards, each with a colored preview and a file name, one card selected and a line below saying which" width="827" height="516">
+<img src="/assets/fluidui/reference/virtual-grid-dark.webp?theme=dark" alt="A grid of photo cards, each with a coloured preview and a file name, one card selected and a line below saying which" width="827" height="516">
+<img src="/assets/fluidui/reference/virtual-grid-light.webp?theme=light" alt="A grid of photo cards, each with a coloured preview and a file name, one card selected and a line below saying which" width="827" height="516">
 </figure>
 
 ## Example
@@ -78,7 +78,7 @@ type VirtualGridOptions struct {
 	Paint func(r *Renderer, item GridItem, index int, b Rect, s GridItemState)
 	// Background paints the viewport behind the cards (optional).
 	Background func(r *Renderer, b Rect)
-	// Empty is painted centered when there are no items ("No items").
+	// Empty is painted centred when there are no items ("No items").
 	Empty string
 	// OnSelect reports a card the user selected by pointer or keyboard,
 	// OnActivate a card the user pressed Enter on or double-clicked, OnHover
@@ -127,7 +127,7 @@ GridItemState is what a card painter is told about its card.
 func (ui *UI) AddVirtualGrid(o VirtualGridOptions) (*VirtualGrid, error)
 ```
 
-AddVirtualGrid adds a responsive, virtualized card grid.
+AddVirtualGrid adds a responsive, virtualised card grid.
 
 ### VirtualGrid
 

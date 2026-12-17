@@ -45,7 +45,7 @@ func DataGridNumberEditor(id, value string) Element {
 }
 
 // dataGridEdit is one open cell editor. The editor widget lives in the list's
-// scroll area, so virtualized scrolling moves it with its row.
+// scroll area, so virtualised scrolling moves it with its row.
 type dataGridEdit struct {
 	rowID, columnID string
 	col             int

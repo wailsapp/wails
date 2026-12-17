@@ -60,7 +60,7 @@ NewPDFViewerFromBytesWithPassword is the encrypted in-memory equivalent of NewPD
 func NewPDFViewerFromFile(id, path string, props PDFViewerProps) (*PDFViewer, error)
 ```
 
-NewPDFViewer creates the viewer but does not add it to a UI. Add Element once with UI.AddTree and call Layout before interaction. A nil provider is a valid empty state; it reports a configuration message rather than panicking. NewPDFViewerFromFile opens a real PDF with the in-repository native reader and returns a viewer backed by it. The document is parsed once; page rasterization remains asynchronous through the viewer's worker. The viewer does not own the file after opening.
+NewPDFViewer creates the viewer but does not add it to a UI. Add Element once with UI.AddTree and call Layout before interaction. A nil provider is a valid empty state; it reports a configuration message rather than panicking. NewPDFViewerFromFile opens a real PDF with the in-repository native reader and returns a viewer backed by it. The document is parsed once; page rasterisation remains asynchronous through the viewer's worker. The viewer does not own the file after opening.
 
 ### NewPDFViewerFromFileWithPassword
 

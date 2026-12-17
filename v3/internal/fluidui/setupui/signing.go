@@ -393,7 +393,7 @@ func (a *App) signingStatusView() fluidui.Element {
 				}
 				return "Configured"
 			})),
-		a.statusRow("status-darwin-notarize", "Notarization",
+		a.statusRow("status-darwin-notarize", "Notarisation",
 			b(func(x setupwizard.SigningStatus) bool { return x.Darwin.HasNotarization }),
 			t(func(x setupwizard.SigningStatus) string {
 				if !x.Darwin.HasNotarization {
@@ -556,7 +556,7 @@ func orLine(id, s string) fluidui.Element {
 }
 
 // signingForm is the identity step: the form of the platform chosen, and Cancel
-// with Save, or Next on a Mac, which goes on to notarization.
+// with Save, or Next on a Mac, which goes on to notarisation.
 func (a *App) signingForm() fluidui.Element {
 	s := a.signing
 	on := func(p string) fluidui.Ref[bool] {
@@ -655,7 +655,7 @@ func (a *App) darwinForm() fluidui.Element {
 		children = append(children,
 			field("darwin-p12", "P12 Certificate Path", "/path/to/certificate.p12", s.p12, "Export from Keychain Access on a Mac, or generate via Apple Developer Portal"),
 			fluidui.FlexColumn("darwin-api-divider").Height(fluidui.Px(1)).Fluid().Background(fluidui.Solid(fluidui.ColorBorder)).Margin(16, 0, 4, 0),
-			fluidui.Text("darwin-api-heading", "App Store Connect API (for notarization from "+hostName+")").FontSize(12).Weight(500).Muted(),
+			fluidui.Text("darwin-api-heading", "App Store Connect API (for notarisation from "+hostName+")").FontSize(12).Weight(500).Muted(),
 			field("darwin-api-key-id", "API Key ID", "ABC123DEF4", s.apiKeyID, ""),
 			field("darwin-api-issuer", "Issuer ID", "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", s.apiIssuer, ""),
 			field("darwin-api-key-path", "API Key Path (.p8 file)", "/path/to/AuthKey_ABC123DEF4.p8", s.apiKeyPath, ""),
@@ -1001,7 +1001,7 @@ func (a *App) notarizationView() fluidui.Element {
 			})),
 	).Gap(16).BindVisible(waiting)
 	formView := fluidui.FlexColumn("notarize-form",
-		fluidui.Text("notarize-intro", "Stores your Apple notarization credentials securely in the macOS Keychain. Requires an app-specific password.").FontSize(14).Muted().Fluid(),
+		fluidui.Text("notarize-intro", "Stores your Apple notarisation credentials securely in the macOS Keychain. Requires an app-specific password.").FontSize(14).Muted().Fluid(),
 		button("notarize-intro-link", "About app-specific passwords ↗", styleTextBlue).Do(a.do(func() { a.open("https://support.apple.com/en-us/102654") })),
 		field("notarize-profile", "Profile Name", "wails-notary", s.profile, ""),
 		field("notarize-apple-id", "Apple ID", "you@example.com", s.appleID, ""),
@@ -1010,7 +1010,7 @@ func (a *App) notarizationView() fluidui.Element {
 			button("notarize-hint-link", "appleid.apple.com ↗", styleTextBlue).Do(a.do(func() { a.open("https://appleid.apple.com/account/manage") })),
 		),
 		errorBox("notarize-form-error"),
-		fluidui.Text("notarize-team", "Go Back and set your Team ID before storing notarization credentials — notarytool needs it.").FontSize(12).Tone(fluidui.ToneWarning).Fluid().BindVisible(teamMissing),
+		fluidui.Text("notarize-team", "Go Back and set your Team ID before storing notarisation credentials — notarytool needs it.").FontSize(12).Tone(fluidui.ToneWarning).Fluid().BindVisible(teamMissing),
 		fluidui.FlexRow("notarize-buttons",
 			button("notarize-back", "Back", styleOutline).OnClick(func() { s.view.Set("identity") }),
 			button("notarize-skip", "Skip", styleOutline).Grow(1).Do(a.do(func() {
@@ -1101,7 +1101,7 @@ func (a *App) createNotarization() {
 }
 
 // OpenSigning shows a platform's signing status, form ("identity") or
-// notarization ("notarize"): for a host that opens the wizard partway, to draw it.
+// notarisation ("notarize"): for a host that opens the wizard partway, to draw it.
 func (a *App) OpenSigning(platform, view string) error {
 	if _, ok := platformNames[platform]; !ok {
 		return fmt.Errorf("no platform %q: darwin, windows or linux", platform)

@@ -70,7 +70,7 @@ func TestWorkspaceDocumentActionsRetainContentAndIcons(t *testing.T) {
 	edited := editor.Text
 	activate(queryTab.ID + "::tabx")
 	if len(workspace.Layout().Hidden) != 1 || workspace.Layout().Root.Active != "schema" {
-		t.Fatal("tab close did not hide that document and select its neighbor")
+		t.Fatal("tab close did not hide that document and select its neighbour")
 	}
 	if err := workspace.Reopen("query"); err != nil {
 		t.Fatal(err)

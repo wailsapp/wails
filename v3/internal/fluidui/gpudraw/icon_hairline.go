@@ -7,10 +7,10 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui/lucide"
 )
 
-// Thin SVG strokes in Chromium's CPU rasterizer use axis-projected hairline
+// Thin SVG strokes in Chromium's CPU rasteriser use axis-projected hairline
 // coverage. Ordinary round stroke geometry is visibly heavier on diagonals.
 // This builder prepares small line segments once; coverage is evaluated by a
-// GPU shader. It never rasterizes pixels or reads the render target on the CPU.
+// GPU shader. It never rasterises pixels or reads the render target on the CPU.
 type hairSegment struct {
 	points [4][2]float32
 	cubic  bool
@@ -116,7 +116,7 @@ func (b *Backend) strokeIconHairline(dst *gpu.Image, element lucide.Element, key
 	for _, points := range path.paths {
 		for i := 1; i < len(points); i++ {
 			a, z := points[i-1], points[i]
-			// Match the reference rasterizer's 1/64-pixel endpoint precision.
+			// Match the reference rasteriser's 1/64-pixel endpoint precision.
 			for k := range 2 {
 				a[k] = float32(math.Trunc(float64(a[k])*64)) / 64
 				z[k] = float32(math.Trunc(float64(z[k])*64)) / 64

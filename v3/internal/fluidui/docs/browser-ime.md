@@ -63,8 +63,8 @@ control. The automated runner above covers the browser; the native evidence is
 recorded separately in the native IME acceptance artifacts.
 
 The browser runs use explicit SwiftShader software WebGL and establish input
-behavior, not GPU performance. These checks do not establish Wayland IME protocols,
-mobile CJK keyboards or macOS operating-system candidate-window behavior. Those
+behaviour, not GPU performance. These checks do not establish Wayland IME protocols,
+mobile CJK keyboards or macOS operating-system candidate-window behaviour. Those
 require their own native input-method checks. Chromium developer-protocol
 composition tests are kept separate from this OS-level evidence.
 Actual Android Latin-keyboard acceptance is recorded in [Mobile input](browser-mobile-input.md).
@@ -82,13 +82,13 @@ both readable Han glyphs and the actual candidate window.
 
 The browser used explicit SwiftShader WebGL and disabled browser GPU compositing
 so an owned-window capture included both browser content and the OS candidate.
-This verifies input behavior, not hardware-browser rendering performance. The
+This verifies input behaviour, not hardware-browser rendering performance. The
 native case used the host's AMD Direct3D11 device. Each assertion waited for the
 application's selection or composition acknowledgement before the next action.
 
 The host initially lacked Chinese Basic Typing. The check temporarily installed
 only `Language.Basic~~~zh-CN~0.0.1.0`, enabled its existing Microsoft Pinyin profile
-and selected it only for owned test processes/threads. Afterward it removed that
+and selected it only for owned test processes/threads. Afterwards it removed that
 capability and verified `NotPresent`, `RestartNeeded=false`, the original exact
 profile-override absence, language/default/preload settings and CHS settings.
 Owned tasks and test processes were removed. The check did not use the clipboard,

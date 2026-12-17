@@ -415,7 +415,7 @@ func TestWheelBurstSurvivesPointerCatchupInSameFrame(t *testing.T) {
 	inner := &Widget{ID: "inner", Kind: ScrollAreaKind, Parent: outer.ID, Bounds: Rect{10, 50, 180, 100}, ContentHeight: 400, ScrollArea: &ScrollAreaOptions{Behavior: ScrollInstant}}
 	addWidget(t, u, inner)
 	u.PointerMove(5, 5)
-	// Native adapters can deliver wheel input before synchronizing the pointer
+	// Native adapters can deliver wheel input before synchronising the pointer
 	// position in the same frame. This is one move, not a second interaction.
 	u.Wheel(20, 20, 0, 40)
 	u.PointerMove(20, 20)

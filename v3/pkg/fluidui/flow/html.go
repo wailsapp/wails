@@ -357,7 +357,7 @@ func htmlEdgeLabels(edges []Edge, nodes []Node, defaults Dimensions, theme HTMLT
 func writeHTMLArrow(b *strings.Builder, tip, direction XYPosition, ink color.NRGBA, width float64, closed bool) {
 	arrow := Arrow(tip, direction, 10+width*2, 7+width*2)
 	// ASMR's SVG path renderer is the reliable primitive for filled triangle
-	// markers; polygon fill is not consistently rasterized by the HTML engine.
+	// markers; polygon fill is not consistently rasterised by the HTML engine.
 	if closed {
 		b.WriteString("<path class=\"rf-arrow\" d=\"M")
 		b.WriteString(cssNumber(arrow[0].X))

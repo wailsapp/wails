@@ -126,7 +126,7 @@ func TestButtonGroupDarkRoundedAndSquareBlendPaths(t *testing.T) {
 		}
 	}
 	if got := r.Image().RGBAAt(100, 30); got != (color.RGBA{21, 21, 21, 255}) {
-		t.Fatalf("square control quantized translucent source before blending: %v", got)
+		t.Fatalf("square control quantised translucent source before blending: %v", got)
 	}
 }
 

@@ -29,7 +29,7 @@ type TextDiff struct {
 	Coarse bool
 }
 
-// CompareText computes a line diff without normalizing line endings. It can run
+// CompareText computes a line diff without normalising line endings. It can run
 // on a worker goroutine. Context cancellation bounds the matching phase; large
 // unmatched inputs use a complete replacement instead of quadratic work.
 func CompareText(ctx context.Context, before, after string) (TextDiff, error) {

@@ -63,7 +63,7 @@ func TestCalendarControlsLimitsAndImmediateSynchronization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if calendar.Calendar.Month != testDate(2025, 11, 1) || month.Choice != "11" || !month.Options[9].Disabled {
-		t.Fatal("programmatic change did not clamp and synchronize")
+		t.Fatal("programmatic change did not clamp and synchronise")
 	}
 	if got := calendar.Calendar.Selected; len(got) != 1 || got[0] != testDate(2026, 10, 15) {
 		t.Fatal("caption navigation changed selection")

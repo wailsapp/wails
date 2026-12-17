@@ -38,8 +38,8 @@ func TestOutlineDisclosureUsesHierarchyInsteadOfSiblingPosition(t *testing.T) {
 	if _, children := outlineRelations(rows, 0); len(children) != 0 {
 		t.Fatal("collapsed row exposes disclosed rows")
 	}
-	// A virtual window can begin within a branch whose ancestor is not realized.
+	// A virtual window can begin within a branch whose ancestor is not realised.
 	if parent, _ := outlineRelations(rows[2:], 0); parent != -1 {
-		t.Fatal("virtual window invented an unrealized disclosure parent")
+		t.Fatal("virtual window invented an unrealised disclosure parent")
 	}
 }

@@ -159,7 +159,7 @@ func (ui *UI) placeLine(line *flexLine, parent FlexStyle, inner Rect, available,
 		free = 0
 	}
 	cursor, extraGap := distributedSpace(free, len(line.items), parent.Justify)
-	// Distributed alignment falls back to safe center on overflow. Chromium
+	// Distributed alignment falls back to safe centre on overflow. Chromium
 	// anchors the physical start edge, including reversed main directions.
 	if free < 0 && (parent.Justify == SpaceAround || parent.Justify == SpaceEvenly) {
 		cursor = 0

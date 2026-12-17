@@ -44,7 +44,7 @@ func (a *TouchActivation) focusReveal(w *Widget) *TouchActivation {
 	return a
 }
 func (a *TouchActivation) didFocusReveal() {
-	// Follow the same original local point through the authorized core translation.
+	// Follow the same original local point through the authorised core translation.
 	// Ordinary pointer dispatch still receives the real event coordinates.
 	x, y := a.matrix.inverse(a.x, a.y)
 	x, y = x-a.bounds.X, y-a.bounds.Y

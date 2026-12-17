@@ -232,7 +232,7 @@ func TestLiveImageAndReplay(t *testing.T) {
 	time.Sleep(200 * time.Millisecond)
 	app.screenshot("fill-image.png")
 
-	// The lists, from the catalog.
+	// The lists, from the catalogue.
 	app.click(app.widget(app.inspectorHas("inspector:tab:Motion"), "inspector:tab:Motion"))
 	app.scrolledTo("inspector:motion:enter")
 	app.chooseLast("inspector:motion:enter")

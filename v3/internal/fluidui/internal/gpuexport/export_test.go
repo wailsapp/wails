@@ -25,7 +25,7 @@ func TestExportRequiresExplicitSoftwareBeforeGraphicsInitialization(t *testing.T
 		t.Fatalf("hardware export error = %v", err)
 	}
 	if evidence.Initialized || evidence.Readbacks != 0 || evidence.CompletedFrames != 0 {
-		t.Fatalf("rejected export initialized graphics: %+v", evidence)
+		t.Fatalf("rejected export initialised graphics: %+v", evidence)
 	}
 }
 

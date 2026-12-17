@@ -65,7 +65,7 @@ type AlertDialogOptions struct {
 }
 ```
 
-AlertDialogOptions configures a confirmation modal. CancelID identifies the enabled descendant that receives initial focus, independent of insertion order. Without an available cancel control, the modal itself receives focus. Buttons can use CloseTarget to dismiss. Outside pointer presses never dismiss it. FooterID optionally names a direct FlexKind child; its responsive arrangement matches AlertDialogFooter. Small uses shadcn's compact, centered 320px variant.
+AlertDialogOptions configures a confirmation modal. CancelID identifies the enabled descendant that receives initial focus, independent of insertion order. Without an available cancel control, the modal itself receives focus. Buttons can use CloseTarget to dismiss. Outside pointer presses never dismiss it. FooterID optionally names a direct FlexKind child; its responsive arrangement matches AlertDialogFooter. Small uses shadcn's compact, centred 320px variant.
 
 ### UI.OpenOverlay
 

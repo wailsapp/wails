@@ -28,7 +28,7 @@ const (
 	tabMinWidth     = 84.0
 	tabMaxWidth     = 220.0
 	tabLabelPoints  = 13
-	tabOverlap      = 7.0  // neighbors interleave by this much; the active tab paints on top
+	tabOverlap      = 7.0  // neighbours interleave by this much; the active tab paints on top
 	tabAddWidth     = 60.0 // the "New Tab" slot
 	stripInset      = 4.0  // gap between the card edge and the strip container
 	workspaceTabTop = 5.0  // a tab is drawn this far below its top
@@ -36,7 +36,7 @@ const (
 )
 
 // workspaceChrome is the built-in look: Australis Card frames and ghost controls
-// with slanted, rounded tabs. Tab colors derive from the active Theme, so light and
+// with slanted, rounded tabs. Tab colours derive from the active Theme, so light and
 // dark need no separate code path.
 func workspaceChrome() *DockChrome {
 	return &DockChrome{

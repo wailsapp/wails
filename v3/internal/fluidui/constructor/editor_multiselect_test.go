@@ -97,7 +97,7 @@ func rowTexts(rows []fluidui.WidgetInfo) []string {
 	return texts
 }
 
-var groupMenu = []string{"Edit properties", "Cut", "Copy", "Paste", "Duplicate", "Move earlier", "Move later", "Align start", "Align center", "Align end", "Delete"}
+var groupMenu = []string{"Edit properties", "Cut", "Copy", "Paste", "Duplicate", "Move earlier", "Move later", "Align start", "Align centre", "Align end", "Delete"}
 
 // A right-click on one of several selected components is about all of them.
 func TestRightClickingASelectedGroupKeepsItAndOpensItsMenu(t *testing.T) {

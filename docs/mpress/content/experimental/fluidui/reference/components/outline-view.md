@@ -130,7 +130,7 @@ type OutlineView struct {
 }
 ```
 
-OutlineView is a virtualised tree whose rows are colored spans of monospace text, with closing rows and collapsed summaries, as a markup inspector shows a document. All methods belong on the UI goroutine.
+OutlineView is a virtualised tree whose rows are coloured spans of monospace text, with closing rows and collapsed summaries, as a markup inspector shows a document. All methods belong on the UI goroutine.
 
 #### Methods
 

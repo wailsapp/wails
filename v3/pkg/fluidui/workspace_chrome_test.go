@@ -66,11 +66,11 @@ func TestAccentIsHorizontalAndSpansTop(t *testing.T) {
 		t.Fatalf("accent should reach within 2px of both top ends (%.1f..%.1f): %+v", left, right, bar)
 	}
 	if math.Abs((bar.X-b.X)-(b.X+b.W-bar.X-bar.W)) > 1e-9 {
-		t.Fatal("accent is not centered")
+		t.Fatal("accent is not centred")
 	}
 }
 
-// The "+" glyph is centered in the part of the New Tab slot not hidden under
+// The "+" glyph is centred in the part of the New Tab slot not hidden under
 // the last tab, measured at mid-height where both slopes cross.
 func TestNewTabGlyphCenteredInVisibleArea(t *testing.T) {
 	const width = tabAddWidth
@@ -80,6 +80,6 @@ func TestNewTabGlyphCenteredInVisibleArea(t *testing.T) {
 	// The painter's own expression, kept in step by this test.
 	center := (visibleLeft + visibleRight) / 2
 	if math.Abs(center-(visibleLeft+(visibleRight-visibleLeft)/2)) > 1e-9 || center <= visibleLeft || center >= visibleRight {
-		t.Fatalf("glyph center %.2f not within visible span [%.2f, %.2f]", center, visibleLeft, visibleRight)
+		t.Fatalf("glyph centre %.2f not within visible span [%.2f, %.2f]", center, visibleLeft, visibleRight)
 	}
 }

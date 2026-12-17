@@ -128,7 +128,7 @@ func TestClippedCachedTextKeepsRawInkWithoutRealizingGlyphs(t *testing.T) {
 		t.Fatalf("cached text lost raw ink: %+v", got)
 	}
 	if len(cache.seen) != 0 || b.Stats().Primitives != 0 {
-		t.Fatal("clipped cached text realized glyphs or submitted geometry")
+		t.Fatal("clipped cached text realised glyphs or submitted geometry")
 	}
 }
 

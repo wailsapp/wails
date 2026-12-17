@@ -210,7 +210,7 @@ func TestStudyRangesFollowDisplayedQuote(t *testing.T) {
 	}
 }
 
-// Capture the text painter's effective opacity without depending on a font rasterizer.
+// Capture the text painter's effective opacity without depending on a font rasteriser.
 type studyTextBackend struct {
 	uihost.Backend[fluidui.Rect]
 	opacity, textOpacity float64

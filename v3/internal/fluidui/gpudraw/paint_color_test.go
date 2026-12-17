@@ -50,8 +50,8 @@ func TestPaintPrecisionReachesEveryPrimitive(t *testing.T) {
 	}
 }
 
-// Variable particle colors exercise interface conversion that a constant color
-// benchmark can optimize away. This measures submission only, without a device.
+// Variable particle colours exercise interface conversion that a constant colour
+// benchmark can optimise away. This measures submission only, without a device.
 func BenchmarkVariablePaintColors(b *testing.B) {
 	for _, borrowed := range []bool{false, true} {
 		name := "value"
@@ -86,6 +86,6 @@ func TestBorrowedPaintColorsAreConsumedBeforeReturning(t *testing.T) {
 	ink = color.NRGBA{B: 255, A: 64}
 	backend.Fill(fluidui.Rect{X: 20, W: 10, H: 10}, 0, &ink)
 	if backend.vertices[0] != first || backend.vertices[4].ColorB != float32(64)/255 || backend.vertices[4].ColorR != 0 {
-		t.Fatal("backend retained a borrowed color")
+		t.Fatal("backend retained a borrowed colour")
 	}
 }

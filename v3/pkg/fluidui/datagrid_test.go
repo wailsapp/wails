@@ -420,7 +420,7 @@ func TestDataGridColumnRTLMirrorsPointerAndKeyboard(t *testing.T) {
 		t.Fatal(err)
 	}
 	// In RTL the first logical column is the rightmost one. Alt+Left moves it
-	// toward the visual left, which is later in display order.
+	// towards the visual left, which is later in display order.
 	app.KeyDownWithModifiers(KeyLeft, Modifiers{Alt: true})
 	layout := g.ColumnLayout()
 	if got := fmt.Sprint([]string{layout[0].ID, layout[1].ID, layout[2].ID}); got != "[name index n]" {

@@ -8,13 +8,13 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui/syntax"
 )
 
-// TextSpan colors a half-open UTF-8 byte range without changing shaping.
+// TextSpan colours a half-open UTF-8 byte range without changing shaping.
 type TextSpan struct {
 	Start, End int
 	Color      color.NRGBA
 }
 
-// gpuTextSpans lets a backend color the glyphs of one complete shaped run.
+// gpuTextSpans lets a backend colour the glyphs of one complete shaped run.
 type gpuTextSpans interface {
 	TextSpans(Rect, string, float64, int, color.Color, []TextSpan)
 }
@@ -39,8 +39,8 @@ func (r *Renderer) TextSpans(b Rect, text string, size float64, weight int, fore
 		gpu.TextSpans(b, text, size*r.TextScale(), weight, foreground, spans)
 		return
 	}
-	// Reference backends redraw a complete run through color clips. The native
-	// GPU path above shapes once and applies colors directly to cached glyphs.
+	// Reference backends redraw a complete run through colour clips. The native
+	// GPU path above shapes once and applies colours directly to cached glyphs.
 	start := 0
 	draw := func(a, z int, ink color.Color) {
 		if a >= z {

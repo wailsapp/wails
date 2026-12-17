@@ -141,7 +141,7 @@ type DockNode struct {
 }
 ```
 
-DockNode is either a tab group (Tabs and Active), or a binary split (Axis, Ratio, First and Second). IDs remain stable when ancestors are normalized. Ratio is the first child's share of the available space, excluding the divider. FirstSize or SecondSize instead keeps that child at a size in logical pixels as the workspace resizes, so that a side column stays put and the middle gives way.
+DockNode is either a tab group (Tabs and Active), or a binary split (Axis, Ratio, First and Second). IDs remain stable when ancestors are normalised. Ratio is the first child's share of the available space, excluding the divider. FirstSize or SecondSize instead keeps that child at a size in logical pixels as the workspace resizes, so that a side column stays put and the middle gives way.
 
 ### TabGroup
 
@@ -189,7 +189,7 @@ type DockLayout struct {
 }
 ```
 
-DockLayout contains only layout state. Application content is registered separately and is never serialized or recreated by RestoreJSON.
+DockLayout contains only layout state. Application content is registered separately and is never serialised or recreated by RestoreJSON.
 
 ### DockWorkspace
 

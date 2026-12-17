@@ -134,7 +134,7 @@ func (s *Surface) At(x, y, scale float64, draw func()) {
 	draw()
 }
 
-// WithColor distinguishes a literal CSS color from a theme token with the same
+// WithColor distinguishes a literal CSS colour from a theme token with the same
 // byte value. Like other surface operations, it runs on the renderer goroutine.
 func (s *Surface) WithColor(argb uint32, c Color, draw func()) {
 	if s.palette == nil {

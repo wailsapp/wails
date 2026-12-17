@@ -76,9 +76,9 @@ Each panel with content supplies `fluidui.DockPanel.Recreate`, returning
 `fluidui.DockContent{Element: ..., Mounted: ...}`. Keep documents and other application
 state outside window-owned controllers. The factory captures the source's text,
 selection, scroll position or component state while the source is still mounted.
-`Mounted` runs after the new Element is registered; it can initialize controllers
+`Mounted` runs after the new Element is registered; it can initialise controllers
 under that Element and restore their state. It must only change the new subtree.
-Factory, registration or initializer failure leaves the source intact. A new
+Factory, registration or initialiser failure leaves the source intact. A new
 native window also finishes renderer and initial layout setup before panels move.
 Handle `fluidui.DockTransferred` to update application ownership or restore focus
 after a successful transfer. Moves inside one workspace retain their controls.
@@ -91,7 +91,7 @@ tokens against your own active transfers before accepting them. GTK's `dropped`
 flag in `End` does not prove an application destination accepted the token. Track
 that acknowledgement separately; an unacknowledged, uncancelled `End` can create
 a detached window. Keep source content until the destination has accepted its transfer or a
-new window has initialized successfully. Different windows own separate `UI`
+new window has initialised successfully. Different windows own separate `UI`
 instances; recreate controls against the destination UI while retaining their
 application model, rather than attaching a controller bound to the source UI.
 For the Linux SQL workbench showcase, select `-t fluidui` during generation. Its

@@ -32,7 +32,7 @@ func TestSwitchThumbFitsTrackAndReachesBothEnds(t *testing.T) {
 						t.Fatalf("track %+v progress %g: thumb escaped inset: %+v", b, amount, thumb)
 					}
 					if thumb.Y+thumb.H/2 != b.Y+b.H/2 || thumb.H != min(b.W, b.H)-2 {
-						t.Fatalf("track %+v: thumb not fitted and centered: %+v", b, thumb)
+						t.Fatalf("track %+v: thumb not fitted and centred: %+v", b, thumb)
 					}
 					left, right := thumb.X-b.X, b.X+b.W-thumb.X-thumb.W
 					if (amount == 0 && left != 1) || (amount == 1 && right != 1) || (amount == .5 && left != right) {
@@ -54,7 +54,7 @@ func TestCheckboxCheckmarkScalesAndCenters(t *testing.T) {
 			if len(g.points) != 3 {
 				t.Fatalf("missing checkmark: %v", g.points)
 			}
-			// The original 24-unit glyph spans x=4..20, symmetric around its center.
+			// The original 24-unit glyph spans x=4..20, symmetric around its centre.
 			if math.Abs((g.points[0][0]+g.points[2][0])/2-(b.X+b.W/2)) > 1e-9 {
 				t.Fatalf("checkmark is off-center in %+v: %v", b, g.points)
 			}

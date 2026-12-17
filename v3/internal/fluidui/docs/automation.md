@@ -15,7 +15,7 @@ CGO_ENABLED=0 go run ./cmd/automation-demo
 
 The cursor moves between native controls, types, toggles a switch, drags a
 slider, and adds and replaces a preview card. Click rings and translucent
-keycaps are drawn by the GPU. Keys accumulate in a centered row; each new key
+keycaps are drawn by the GPU. Keys accumulate in a centred row; each new key
 resets the inactivity delay. The row then falls and fades away. The first pass
 saves screenshots and a 30 FPS recording in `artifacts/automation-demo`; later
 passes replay without recording. `--capture-dir` changes the output directory.
@@ -61,7 +61,7 @@ Do not pass `--scale=1` on Retina unless a lower-resolution render is intended.
 | `inspect` | Returns widgets, state, logical screen bounds, viewport and supported declarative kinds. |
 | `screenshot` | Waits for a rendered frame; returns an inline PNG, capture resource and file metadata. |
 | `start_video` | Starts bounded capture: `fps` 1–30 (default 10), `max_seconds` 1–60 (default 10). |
-| `stop_video` | Finalizes the active recording, or retrieves the last automatically stopped recording. Returns a video resource and frame/duration metadata. |
+| `stop_video` | Finalises the active recording, or retrieves the last automatically stopped recording. Returns a video resource and frame/duration metadata. |
 | `input` | Dispatches ordered virtual pointer, keyboard and Unicode text events. |
 | `add_components` | Adds a validated list of component definitions in parent-before-child order. |
 | `replace_components` | Atomically replaces one component and its entire subtree. |
@@ -155,7 +155,7 @@ This interpolates actual pointer input, including hover and dragging, using
 the app's animation clock. A move allows at most 3000 ms, and a batch at most
 15000 ms in total. Following events wait for the move; the tool returns after
 the sequence completes. Other inspection and capture requests stay responsive.
-Reduced motion snaps to the destination. Canceling a sequence resets pointer
+Reduced motion snaps to the destination. Cancelling a sequence resets pointer
 capture and discards its remaining events.
 
 ### Visible input feedback
@@ -170,7 +170,7 @@ The optional overlay shows the virtual cursor, click rings, shortcuts and typed
 characters. The arrow has a soft glow and a rotating cyan, blue, violet and pink
 border; its tip stays anchored to the actual input coordinates. It appears in
 the app and its captures. Leave `Visuals` nil for clean
-captures. Keycaps are 50% opaque; rapid keypresses extend one centered row without
+captures. Keycaps are 50% opaque; rapid keypresses extend one centred row without
 restarting existing keys' entrance animations. After 1.2 seconds without a key,
 the row accelerates downward and fades over 0.6 seconds. Reduced motion keeps
 the feedback still and clears it after the delay. Repainting stops once all

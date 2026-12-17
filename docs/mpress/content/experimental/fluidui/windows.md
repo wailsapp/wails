@@ -78,7 +78,7 @@ but `Grow` in it has no size to ask for, so it gets the default.
 
 ## Give it a background
 
-Any element takes a color, a gradient or an image behind it, in one line, and theme
+Any element takes a colour, a gradient or an image behind it, in one line, and theme
 colours follow light and dark. [Backgrounds](/experimental/fluidui/backgrounds/) has a whole
 program and everything else about them.
 

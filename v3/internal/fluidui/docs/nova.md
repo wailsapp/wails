@@ -41,7 +41,7 @@ Apply `nova.Dark()` to the GPU renderer when constructing it, or call `Renderer.
 | Toggles and sliders | `NewSwitch`, `NewToggle`, `NewSlider` |
 | Checks and radios | `NewCheckbox`, `NewRadioGroup` |
 | Dropdown and menus | `NewSelect`, `NewDropdownMenu`, `NewOptionList`, and `NewMenuPanel` |
-| Tabs | `NewTabs`, retaining native keyboard and panel behavior |
+| Tabs | `NewTabs`, retaining native keyboard and panel behaviour |
 | Progress and status | `NewProgress`, `NewProgressRing`, `NewStatus`, `NewStatusIcon`; info, success, warning, danger, and waiting tones |
 | Badges | `NewBadge` with `fluidui.Secondary`, `fluidui.Default`, `Success`, `Warning`, `fluidui.Destructive`, and `Info` variants |
 | Cards and panels | `NewCard` and `NewPanel` with native flex layout |
@@ -51,7 +51,7 @@ Apply `nova.Dark()` to the GPU renderer when constructing it, or call `Renderer.
 | Icons and avatars | `NewIcon`, `NewIconButton`, `NewAvatar`; typed Lucide paths and caller-supplied bitmaps |
 | App and window layouts | `NewShowcase` / `NewShowcaseWithImages`; compose production layouts with `fluidui.NewFlex` and Nova controls |
 
-`NewOptionList` is an inline radio group with option-list styling, arrow-key navigation, and an `OnChange` callback. `NewMenuPanel` accepts actions, separators (empty labels), shortcut captions, destructive actions, and native submenu triggers. Shortcut captions describe application shortcuts; applications wire their handlers through `UI.OnKey`. Nova's native select/dropdown popups use 12px labels, including nested menus and exit animations. The shared menu renderer reads the owner's `Widget.Size` for popup text and width measurement; unset values retain its 14px default. Popup geometry and keyboard behavior remain owned by the shared engine.
+`NewOptionList` is an inline radio group with option-list styling, arrow-key navigation, and an `OnChange` callback. `NewMenuPanel` accepts actions, separators (empty labels), shortcut captions, destructive actions, and native submenu triggers. Shortcut captions describe application shortcuts; applications wire their handlers through `UI.OnKey`. Nova's native select/dropdown popups use 12px labels, including nested menus and exit animations. The shared menu renderer reads the owner's `Widget.Size` for popup text and width measurement; unset values retain its 14px default. Popup geometry and keyboard behaviour remain owned by the shared engine.
 
 Use IDs unique within each registered UI tree. Callbacks run through FluidUI's normal event path. Sample actions report their activation at the foot of the board; the example windows do not perform file operations or upload data.
 
@@ -77,8 +77,8 @@ The image slots use native GPU image rendering. Portraits and gallery images rep
 - Primary action gradient from `#329AFF` to `#2453FF`; input gradient from `#202734` to `#1A202B`.
 - 36px buttons, 32px fields, 22px switches, 18px checkboxes, 19px radios, 30px badges, 8px progress bars.
 - 7px control/card corners, 40px pill buttons, 14px default card padding; 12px action labels and 13px headings.
-- Keep panel boundaries visible without heavy shadows. Reserve blue fills for selected/primary states and use text labels alongside status colors.
-- Editable text, selection, composition, undo, textarea resizing, keyboard behavior, and focus ownership remain in the shared engine. `Widget.PaintFrame` skins editor/input-group frames while preserving that content rendering. Editor `Widget.Size` controls text size when supplied; unset values keep the engine's responsive default.
+- Keep panel boundaries visible without heavy shadows. Reserve blue fills for selected/primary states and use text labels alongside status colours.
+- Editable text, selection, composition, undo, textarea resizing, keyboard behaviour, and focus ownership remain in the shared engine. `Widget.PaintFrame` skins editor/input-group frames while preserving that content rendering. Editor `Widget.Size` controls text size when supplied; unset values keep the engine's responsive default.
 
 Nova has no browser dependency. The reference's dense board is a desktop composition; reusable controls accept native flex layouts independently of the showcase coordinates. The extraction is tracked in [FluidUI issue #7](https://github.com/wailsapp/wails/issues/7).
 

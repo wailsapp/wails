@@ -66,8 +66,8 @@ var conversationEntries = []Entry{
 	},
 	{
 		ID: "tool-call", Name: "Tool call",
-		Summary: "A tool call is one row of an agent's work: the tool's name, a one-line summary and a status. Opening it shows the input and the output, colored for JSON, a diff or code.",
-		Alt:     "Four tool call rows: a finished Read, an open Edit with a colored diff, a running Bash row and a failed Bash row",
+		Summary: "A tool call is one row of an agent's work: the tool's name, a one-line summary and a status. Opening it shows the input and the output, coloured for JSON, a diff or code.",
+		Alt:     "Four tool call rows: a finished Read, an open Edit with a coloured diff, a running Bash row and a failed Bash row",
 		API:     []string{"NewToolCall", "ToolCallProps", "ToolCallStatus", "ToolCall"},
 		Example: toolCallExample,
 	},

@@ -31,7 +31,7 @@ const (
 	TextLargeTitle
 )
 
-// TextTone selects a semantic text color from the active theme.
+// TextTone selects a semantic text colour from the active theme.
 type TextTone uint8
 
 const (
@@ -41,7 +41,7 @@ const (
 	TextToneMuted
 	// TextTonePrimary uses the system accent for an emphasized value or link.
 	TextTonePrimary
-	// TextToneDestructive uses the theme's destructive color for warnings.
+	// TextToneDestructive uses the theme's destructive colour for warnings.
 	TextToneDestructive
 )
 
@@ -107,7 +107,7 @@ func validTextSize(size float64) bool {
 }
 
 // textInk resolves a tone against the active theme. Accent and destructive
-// colors are darkened or lightened toward the foreground when needed so small
+// colours are darkened or lightened towards the foreground when needed so small
 // text keeps at least TextMinimumContrast on both the background and card
 // tokens, including after a light/dark theme switch.
 func textInk(theme fluidui.Theme, tone TextTone) color.NRGBA {

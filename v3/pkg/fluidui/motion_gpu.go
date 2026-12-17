@@ -6,15 +6,15 @@ import (
 	"slices"
 )
 
-// MotionSample is an undeformed Wails logo particle. Coordinates are centered,
-// y upwards, normalized by the longest side of the source artwork.
+// MotionSample is an undeformed Wails logo particle. Coordinates are centred,
+// y upwards, normalised by the longest side of the source artwork.
 type MotionSample struct {
 	X, Y  float64
 	Color color.NRGBA
 }
 
 // MotionParticleBackend optionally moves Wails deformation and projection to
-// the GPU. DrawMotionParticles receives normalized settings and logical bounds
+// the GPU. DrawMotionParticles receives normalised settings and logical bounds
 // within the renderer's active clip, after the background has been painted.
 // Samples are immutable and retain their backing storage while Count is unchanged.
 // Order contains sample indices sorted from far to near, with index breaking ties;

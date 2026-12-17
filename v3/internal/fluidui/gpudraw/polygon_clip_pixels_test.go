@@ -35,7 +35,7 @@ func TestRetainedPolygonRevealMatchesFreshPixels(t *testing.T) {
 					actual.frames.prev = previous
 					var revealed Recording
 					if !actual.copyRange(&revealed, reuseRange{from: 0, to: 1}, [2]float64{0, -200}, false) {
-						t.Fatal("quantized polygon could not be revealed by retained scrolling")
+						t.Fatal("quantised polygon could not be revealed by retained scrolling")
 					}
 					actual.Replay(&revealed)
 					actual.Flush()

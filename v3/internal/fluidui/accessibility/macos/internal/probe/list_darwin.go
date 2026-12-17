@@ -22,9 +22,9 @@ func checkVirtualList(window objc.ID) {
 	must(a.Publish(nodes))
 	list := child(view, 0)
 	check(text(list, "accessibilityRole") == "AXList", "list role missing")
-	check(objc.Send[uintptr](list, sel("accessibilityRowCount")) == 10000, "virtual list reports realized count instead of logical count")
+	check(objc.Send[uintptr](list, sel("accessibilityRowCount")) == 10000, "virtual list reports realised count instead of logical count")
 	rows := objc.Send[objc.ID](list, sel("accessibilityRows"))
-	check(objc.Send[uintptr](rows, sel("count")) == 3, "bounded realized list rows missing")
+	check(objc.Send[uintptr](rows, sel("count")) == 3, "bounded realised list rows missing")
 	first := objc.Send[objc.ID](rows, sel("objectAtIndex:"), uintptr(0))
 	check(text(first, "accessibilityRole") == "AXRow", "list item is not a native row")
 	check(objc.Send[uintptr](first, sel("accessibilityIndex")) == 4998, "virtual row index does not reflect logical position")
@@ -36,7 +36,7 @@ func checkVirtualList(window objc.ID) {
 	}
 	must(a.Publish(nodes))
 	check(objc.Send[uintptr](list, sel("accessibilityRowCount")) == 9999, "logical count change was not published")
-	check(child(list, 0) == first && objc.Send[uintptr](objc.Send[objc.ID](list, sel("accessibilityRows")), sel("count")) == 3, "count-only change recreated realized rows")
+	check(child(list, 0) == first && objc.Send[uintptr](objc.Send[objc.ID](list, sel("accessibilityRows")), sel("count")) == 3, "count-only change recreated realised rows")
 	nodes[2].Selected = fluidui.AccessibilityFalse
 	nodes[3].Selected = fluidui.AccessibilityTrue
 	must(a.Publish(nodes))

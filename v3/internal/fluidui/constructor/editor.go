@@ -81,7 +81,7 @@ type Editor struct {
 	frames                                                  map[string]frameChoice            // how each project is shown on the canvas
 	projectStages                                           map[string]stage                  // the stage each project was left in
 	bar                                                     TopBar                            // how the window meets the navbar
-	logoArt                                                 *logoArt                          // the logo, rasterized
+	logoArt                                                 *logoArt                          // the logo, rasterised
 	reorder                                                 *liveReorder                      // the drag moving a control's neighbours, if any
 	clip                                                    componentClipboard                // what Copy or Cut took, kept from view to view
 	progress                                                topProgress                       // the line along the foot of the top bar

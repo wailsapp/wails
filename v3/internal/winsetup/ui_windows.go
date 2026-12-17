@@ -42,7 +42,7 @@ type setupWizard struct {
 	texts    []*uint16
 	pages    map[string][]byte
 	page     string
-	accepted bool // the license, when there is one
+	accepted bool // the licence, when there is one
 	run      bool // start the application at the end
 	done     atomic.Int64
 	total    atomic.Int64
@@ -128,7 +128,7 @@ func (w *setupWizard) build(page string) []byte {
 		c.CommonButtons = tdcbfCancel
 		c.DefaultButton = buttonInstall
 		if w.config.License != "" {
-			c.Verification = w.text("I &accept the license")
+			c.Verification = w.text("I &accept the licence")
 		}
 	case "progress":
 		c.Instruction = w.text("Installing " + version)
@@ -251,7 +251,7 @@ func (w *setupWizard) install() {
 	w.finished.Store(true)
 }
 
-// showLicense opens the license in what opens such a file, which shows any length of
+// showLicense opens the licence in what opens such a file, which shows any length of
 // it, and RTF as well as text.
 func (w *setupWizard) showLicense() {
 	archive, err := zip.NewReader(bytes.NewReader(w.payload), int64(len(w.payload)))

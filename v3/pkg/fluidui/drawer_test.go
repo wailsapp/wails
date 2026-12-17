@@ -144,7 +144,7 @@ func TestDrawerDragSnapsCancelsAndDismisses(t *testing.T) {
 	ui.CancelPointer()
 	ui.Update(time.Second)
 	if d.dragging || d.Root().Bounds.H != 510 {
-		t.Fatal("canceled drag left a transient extent")
+		t.Fatal("cancelled drag left a transient extent")
 	}
 	x, y = startDrag()
 	ui.PointerMove(x, y+450)

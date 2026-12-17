@@ -529,7 +529,7 @@ func bindElement[T any](e Element, r Ref[T], target Target[T]) Element {
 // or at the next edit, which then starts from that value. So a change the user makes
 // is never built from text older than r. A PromptInput binds its field's text. A
 // dropdown or context menu shows no selection: it writes each pick to r, and
-// setting r shows nothing. For a color picker, see ColorPicker.BindValue.
+// setting r shows nothing. For a colour picker, see ColorPicker.BindValue.
 func (e Element) BindValue(r Ref[string]) Element {
 	return bindElement(e, r, Target[string]{Name: "value"})
 }

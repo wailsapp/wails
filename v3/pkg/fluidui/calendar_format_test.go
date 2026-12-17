@@ -143,11 +143,11 @@ func checkCalendarFormattedSelection(t *testing.T, ui *UI, w *Widget, selected t
 	ui.KeyDown(key, false)
 	ui.KeyDown(KeyEnter, false)
 	if len(w.Calendar.Selected) != 1 || !w.Calendar.Selected[0].Equal(selected.AddDate(0, 0, 1)) {
-		t.Fatal("localized keyboard selection did not select the 16th")
+		t.Fatal("localised keyboard selection did not select the 16th")
 	}
 	clickCalendarDate(t, ui, w, selected.AddDate(0, 0, 2))
 	if len(w.Calendar.Selected) != 1 || !w.Calendar.Selected[0].Equal(selected.AddDate(0, 0, 2)) {
-		t.Fatal("localized pointer selection did not select the 17th")
+		t.Fatal("localised pointer selection did not select the 17th")
 	}
 }
 
@@ -240,6 +240,6 @@ func TestDatePickerCalendarFormattersAndTriggerFormat(t *testing.T) {
 	picker.Widget.DatePicker.Format = func(selection CalendarSelection) string { return selection.Dates[0].Format("02/01/2006") }
 	clickCalendarDate(t, ui, popup, selected.AddDate(0, 0, 1))
 	if picker.Widget.Open || datePickerLabel(picker.Widget) != "16/10/2026" || standalone.Widget.Calendar.Selected[0] != selected {
-		t.Fatal("localized picker did not select/close/update its independent trigger")
+		t.Fatal("localised picker did not select/close/update its independent trigger")
 	}
 }

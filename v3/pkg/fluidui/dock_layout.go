@@ -21,7 +21,7 @@ const (
 )
 
 // DockNode is either a tab group (Tabs and Active), or a binary split (Axis,
-// Ratio, First and Second). IDs remain stable when ancestors are normalized.
+// Ratio, First and Second). IDs remain stable when ancestors are normalised.
 // Ratio is the first child's share of the available space, excluding the divider.
 // FirstSize or SecondSize instead keeps that child at a size in logical pixels as
 // the workspace resizes, so that a side column stays put and the middle gives way.
@@ -54,7 +54,7 @@ type DockFloat struct {
 }
 
 // DockOrigin remembers a floating group's former place. Target is the group or
-// split it sat beside, or the group it was a tab of when Edge is center.
+// split it sat beside, or the group it was a tab of when Edge is centre.
 type DockOrigin struct {
 	Target string   `json:"target,omitempty"`
 	Edge   DockEdge `json:"edge,omitempty"`
@@ -65,7 +65,7 @@ type DockOrigin struct {
 	SecondSize float64 `json:"secondSize,omitempty"`
 }
 
-// DockHidden remembers a group's former location. If its neighbor no longer
+// DockHidden remembers a group's former location. If its neighbour no longer
 // exists, Reopen docks the group beside the surviving root.
 type DockHidden struct {
 	Group          *DockNode `json:"group"`
@@ -77,7 +77,7 @@ type DockHidden struct {
 	// Origin and TabOrder reunite individually reopened tabs in their original order.
 	Origin   string   `json:"origin,omitempty"`
 	TabOrder []string `json:"tabOrder,omitempty"`
-	// Ratio restores the removed split when its neighbor still exists.
+	// Ratio restores the removed split when its neighbour still exists.
 	Ratio float64 `json:"ratio,omitempty"`
 	// FloatOrigin keeps a closed floating group's way back to its dock.
 	FloatOrigin *DockOrigin `json:"floatOrigin,omitempty"`
@@ -87,7 +87,7 @@ type DockHidden struct {
 }
 
 // DockLayout contains only layout state. Application content is registered
-// separately and is never serialized or recreated by RestoreJSON.
+// separately and is never serialised or recreated by RestoreJSON.
 type DockLayout struct {
 	Version       int          `json:"version"`
 	Root          *DockNode    `json:"root,omitempty"`
@@ -382,7 +382,7 @@ func (w *DockWorkspace) validate(layout DockLayout) error {
 		}
 		if hidden.PreviousBounds != nil {
 			if hidden.Bounds == nil {
-				return fmt.Errorf("hidden maximized bounds require a floating origin")
+				return fmt.Errorf("hidden maximised bounds require a floating origin")
 			}
 			if err := validDockFloat(*hidden.PreviousBounds); err != nil {
 				return err
@@ -451,7 +451,7 @@ func (v *dockValidation) node(node *DockNode, depth int) error {
 
 func validDockFloat(bounds Rect) error {
 	if !finite(bounds.X) || !finite(bounds.Y) || !finite(bounds.W) || !finite(bounds.H) || bounds.X < 0 || bounds.Y < 0 || bounds.W <= 0 || bounds.H <= 0 || bounds.X+bounds.W > 1.0000001 || bounds.Y+bounds.H > 1.0000001 {
-		return fmt.Errorf("floating dock bounds must fit the normalized workspace")
+		return fmt.Errorf("floating dock bounds must fit the normalised workspace")
 	}
 	return nil
 }

@@ -12,7 +12,7 @@ import (
 )
 
 // Info is actual device evidence captured by the pinned Ebitengine driver patch.
-// Verified means the initialized backend/device passed the requested policy; it
+// Verified means the initialised backend/device passed the requested policy; it
 // does not mean that a frame has completed. Frame evidence is recorded separately.
 type Info struct {
 	GraphicsLibrary  string `json:"graphics_library"`
@@ -41,7 +41,7 @@ func (i Info) String() string {
 }
 
 // Policy must be configured before RunGame and verified inside the game's first
-// Update or Draw, after Ebitengine has initialized its graphics device.
+// Update or Draw, after Ebitengine has initialised its graphics device.
 type Policy struct {
 	library          gpu.GraphicsLibrary
 	testOnlySoftware bool
@@ -85,7 +85,7 @@ func configure(testOnlySoftware, acceptSoftware bool) (*Policy, error) {
 	var current gpu.DebugInfo
 	gpu.ReadDebugInfo(&current)
 	if current.GraphicsLibrary != gpu.GraphicsLibraryUnknown {
-		return nil, fmt.Errorf("GPU policy must be configured before graphics initialization")
+		return nil, fmt.Errorf("GPU policy must be configured before graphics initialisation")
 	}
 	policy, environment, err := configuration(runtime.GOOS, testOnlySoftware, os.Getenv)
 	if err != nil {
@@ -192,7 +192,7 @@ func validateMesaVendor(path string) error {
 }
 
 // GraphicsLibrary must also be passed to ebiten.RunGameOptions so backend
-// selection cannot silently fall back to another API if initialization fails.
+// selection cannot silently fall back to another API if initialisation fails.
 func (p *Policy) GraphicsLibrary() gpu.GraphicsLibrary { return p.library }
 
 // Verify reads actual driver evidence. It never substitutes a requested driver
@@ -219,7 +219,7 @@ func (p *Policy) Verify() (Info, error) {
 
 func (p *Policy) validate(info Info, known bool) error {
 	if info.GraphicsLibrary != p.library.String() {
-		return fmt.Errorf("GPU initialization did not select required backend %s (actual %s)", p.library, info.GraphicsLibrary)
+		return fmt.Errorf("GPU initialisation did not select required backend %s (actual %s)", p.library, info.GraphicsLibrary)
 	}
 	if !known || strings.TrimSpace(info.Device) == "" {
 		return fmt.Errorf("GPU device could not be verified for %s; refusing to run without actual driver evidence", info.GraphicsLibrary)

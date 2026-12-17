@@ -118,7 +118,7 @@ const (
 // empty state; it reports a configuration message rather than panicking.
 // NewPDFViewerFromFile opens a real PDF with the in-repository native reader
 // and returns a viewer backed by it. The document is parsed once; page
-// rasterization remains asynchronous through the viewer's worker. The viewer
+// rasterisation remains asynchronous through the viewer's worker. The viewer
 // does not own the file after opening.
 func NewPDFViewerFromFile(id, path string, props PDFViewerProps) (*PDFViewer, error) {
 	doc, err := pdf.Open(path)

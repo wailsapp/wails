@@ -22,7 +22,7 @@ import (
 )
 
 // Options describes a fixed-size, deterministic sequence. Initialize and
-// RenderFrame execute inside Draw after the graphics device is initialized.
+// RenderFrame execute inside Draw after the graphics device is initialised.
 // RenderFrame owns theme changes, Clear, and painting; its index starts at zero.
 // Run must be called on the main thread and only once in a process, as required
 // by Ebitengine. A working software graphics device and display connection are required.
@@ -41,7 +41,7 @@ type Options struct {
 	FramePath        func(int) string
 }
 
-// Evidence records a verified initialized device and completed framebuffer
+// Evidence records a verified initialised device and completed framebuffer
 // readbacks. Submission counters describe our backend, not driver draw calls.
 type Evidence struct {
 	Renderer            string         `json:"renderer"`
@@ -175,7 +175,7 @@ func (g *exportGame) Draw(screen *gpu.Image) {
 	}
 	if g.renderer == nil {
 		if err := g.initialize(); err != nil {
-			g.err = fmt.Errorf("initialize GPU export: %w", err)
+			g.err = fmt.Errorf("initialise GPU export: %w", err)
 			return
 		}
 	}

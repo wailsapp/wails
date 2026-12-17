@@ -137,7 +137,7 @@ func TestAMismatchedOrUnsafeInstallIsRefused(t *testing.T) {
 	os.WriteFile(app, []byte("x"), 0o644)
 	for name, options := range map[string]Options{
 		"another executable": {Config: config(), Primary: File{Name: "other.exe", Path: app}},
-		"a pdf license":      {Config: config(), Primary: File{Name: "notes.exe", Path: app}, License: "eula.pdf"},
+		"a pdf licence":      {Config: config(), Primary: File{Name: "notes.exe", Path: app}, License: "eula.pdf"},
 		"uninstall.exe":      {Config: config(), Primary: File{Name: "notes.exe", Path: app}, Files: []File{{Name: "Uninstall.exe", Path: app}}},
 		"climbing out":       {Config: config(), Primary: File{Name: "notes.exe", Path: app}, Files: []File{{Name: "../x.dll", Path: app}}},
 	} {

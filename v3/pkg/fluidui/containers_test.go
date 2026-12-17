@@ -60,7 +60,7 @@ func TestNestedWheelAndScrollbarCapture(t *testing.T) {
 	ui.Wheel(20, 20, 0, 500)
 	ui.StepScroll(1)
 	if inner.ScrollY != 300 || outer.ScrollY != 0 {
-		t.Fatal("wheel did not prioritize inner area")
+		t.Fatal("wheel did not prioritise inner area")
 	}
 	ui.Wheel(20, 20, 0, 40)
 	ui.StepScroll(1)

@@ -30,7 +30,7 @@ type TagInputState struct {
 	Errors []TagInputError
 }
 
-// TagInputOptions configures a tokenized text control. Tags are values rather
+// TagInputOptions configures a tokenised text control. Tags are values rather
 // than widget children, so the application owns their meaning. Enter and any
 // configured separator commit the draft; leaving the field commits it too.
 //

@@ -18,7 +18,7 @@ func TestTranslucentBoxPreservesAlphaOverDifferentBackgrounds(t *testing.T) {
 		r.box(b, 0, alpha(r.Theme.Input, .3), r.Theme.Input)
 		got := r.Image().RGBAAt(int(b.X+20), 28)
 		for channel, pair := range [][2]uint8{{got.R, background.R}, {got.G, background.G}, {got.B, background.B}} {
-			// The upstream color is white at 15% × 30% = 4.5%, irrespective
+			// The upstream colour is white at 15% × 30% = 4.5%, irrespective
 			// of the background. The F16 layer must preserve that alpha.
 			want := math.Round(float64(pair[1]) + (255-float64(pair[1]))*.045)
 			if math.Abs(float64(pair[0])-want) > 1 {

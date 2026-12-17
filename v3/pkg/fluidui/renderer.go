@@ -328,8 +328,8 @@ func (r *Renderer) Measure(label string, size float64, weight int) (float64, flo
 	return float64(w) / 1024, float64(h) / 1024
 }
 
-// WithTextTint overrides the foreground color of text painted in draw. It is
-// used by animated color properties and restored even on panic. A nil tint
+// WithTextTint overrides the foreground colour of text painted in draw. It is
+// used by animated colour properties and restored even on panic. A nil tint
 // clears the override.
 func (r *Renderer) WithTextTint(tint color.Color, draw func()) {
 	previous := r.textTint
@@ -388,7 +388,7 @@ func (r *Renderer) Text(b Rect, label string, size float64, weight int, c color.
 }
 
 // bodyText matches the reference's inherited 21px body line height. The text-sm
-// components use 20px; centering the odd line height adds half a logical pixel.
+// components use 20px; centring the odd line height adds half a logical pixel.
 func (r *Renderer) bodyText(b Rect, label string, c color.Color) {
 	b.Y += .5
 	r.Text(b, label, 14, 400, c, false)

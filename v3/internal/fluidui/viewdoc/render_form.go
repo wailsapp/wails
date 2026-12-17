@@ -155,7 +155,7 @@ func validated(n *Node, p Props) bool {
 		slices.ContainsFunc([]string{"pattern", "min", "max", "step"}, func(key string) bool { return strings.TrimSpace(p.str(key)) != "" })
 }
 
-// fieldLabel is a control's caption. Required is stated, not shown by color alone.
+// fieldLabel is a control's caption. Required is stated, not shown by colour alone.
 func fieldLabel(p Props) string {
 	if label := p.str("label"); label != "" && p.flag("required") {
 		return label + " *"

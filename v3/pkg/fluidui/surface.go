@@ -5,8 +5,8 @@ import (
 	"image/color"
 )
 
-// ColorStop is a color at a normalized position in a gradient. Theme, when set,
-// names a color of the active theme and is used instead of Color.
+// ColorStop is a colour at a normalised position in a gradient. Theme, when set,
+// names a colour of the active theme and is used instead of Color.
 type ColorStop struct {
 	Offset float64
 	Color  color.NRGBA
@@ -22,13 +22,13 @@ const (
 	// up and angles turn clockwise. Its stops stay square to the angle in a box of
 	// any shape, and reach the corners, as CSS does.
 	AngledGradient
-	// CircleGradient is a circle centered at (X0,Y0). Its radius is X1 times the
+	// CircleGradient is a circle centred at (X0,Y0). Its radius is X1 times the
 	// distance from there to the box's farthest corner, so X1 of 1 is CSS's default.
 	CircleGradient
 )
 
-// Gradient uses normalized box coordinates. Linear gradients run from (X0,Y0)
-// to (X1,Y1). Radial gradients are ellipses centered at (X0,Y0), with radii
+// Gradient uses normalised box coordinates. Linear gradients run from (X0,Y0)
+// to (X1,Y1). Radial gradients are ellipses centred at (X0,Y0), with radii
 // (X1,Y1). AngledGradient and CircleGradient say what their coordinates mean.
 // Stops are ordered, in [0,1], and limited to eight. Equal offsets make a hard
 // stop. Colors interpolate in premultiplied sRGB.
@@ -40,7 +40,7 @@ type Gradient struct {
 
 // Paint fills a surface in layers, as CSS backgrounds do: Color at the bottom,
 // Gradient over it, Image over both, so a transparent stop or image shows what is
-// under it. Theme, when set, names a color of the active theme and is used
+// under it. Theme, when set, names a colour of the active theme and is used
 // instead of Color, so the paint follows a theme change.
 //
 // A surface's Border takes Color, Theme and Gradient, not Image.
@@ -64,7 +64,7 @@ const (
 // ImagePaint is the image layer of a Paint. Fit sizes one copy of the image in the
 // box as ImageFit does, and an empty Fit is ImageCover; ImageNone keeps one image
 // pixel to one logical pixel. X and Y place that copy like CSS percentages: 0 at
-// the left or top of the box, .5 centered, 1 at the right or bottom. Repeat tiles
+// the left or top of the box, .5 centred, 1 at the right or bottom. Repeat tiles
 // it from there. Fade takes the image out, from 0 (as it is) to 1 (gone), and a
 // morph uses it to change images.
 //
@@ -100,7 +100,7 @@ func (p ImagePaint) Tile(box Rect) Rect {
 // BoxShadow follows CSS box-shadow geometry, in logical pixels. The first
 // shadow in a list paints on top. Inset shadows paint above the fill, below the
 // border and content. Outer shadows never darken the box interior. Theme, when
-// set, names a color of the active theme and is used instead of Color, so the
+// set, names a colour of the active theme and is used instead of Color, so the
 // shadow follows a theme change.
 type BoxShadow struct {
 	X, Y, Blur, Spread float64
@@ -142,7 +142,7 @@ type SurfaceBackend interface {
 
 // DrawSurface paints a CSS-like box decoration. GPU backends render the full style.
 // With no GPU, as in wails3 shot, gradients paint in full, an image is drawn once
-// and inset shadows are left out. Theme colors resolve against r.Theme.
+// and inset shadows are left out. Theme colours resolve against r.Theme.
 func (r *Renderer) DrawSurface(bounds Rect, style SurfaceStyle) error {
 	if err := validateSurface(&style); err != nil {
 		return err
@@ -171,7 +171,7 @@ func (r *Renderer) DrawSurface(bounds Rect, style SurfaceStyle) error {
 			r.shadow(b, max(0, style.Radius+s.Spread), s.Blur, s.Color)
 		})
 	}
-	r.Fill(bounds, style.Radius, style.Fill.Color) // (CSS: the color shows through a gradient)
+	r.Fill(bounds, style.Radius, style.Fill.Color) // (CSS: the colour shows through a gradient)
 	if gradient := style.Fill.Gradient; gradient != nil {
 		if err := r.fillGradient(bounds, style.Radius, gradient); err != nil {
 			return err
@@ -203,7 +203,7 @@ func validateSurface(s *SurfaceStyle) error {
 			return err
 		}
 		if p.Theme > ColorSidebar {
-			return fmt.Errorf("unknown theme color %d", p.Theme)
+			return fmt.Errorf("unknown theme colour %d", p.Theme)
 		}
 	}
 	if s.Border.Image != nil {
@@ -246,7 +246,7 @@ func validateGradient(g *Gradient) error {
 			return fmt.Errorf("gradient stops must be ordered within [0,1]")
 		}
 		if stop.Theme > ColorSidebar {
-			return fmt.Errorf("unknown theme color %d", stop.Theme)
+			return fmt.Errorf("unknown theme colour %d", stop.Theme)
 		}
 		last = stop.Offset
 	}

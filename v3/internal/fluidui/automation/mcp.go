@@ -15,7 +15,7 @@ import (
 )
 
 // Handler is the boundary between MCP requests and the app's update loop.
-// Implementations must serialize app access and respect context cancellation.
+// Implementations must serialise app access and respect context cancellation.
 type Handler interface {
 	Invoke(context.Context, string, json.RawMessage) (Reply, error)
 	ReadResource(context.Context, string) (Resource, error)
@@ -155,7 +155,7 @@ func toolReply(reply Reply) (*mcp.CallToolResult, error) {
 }
 
 // ServeStdio serves one MCP client on stdin/stdout until it disconnects or ctx
-// is canceled. App logs must go to stderr when this transport is active.
+// is cancelled. App logs must go to stderr when this transport is active.
 func ServeStdio(ctx context.Context, h Handler) error {
 	return NewServer(h).Run(ctx, &mcp.StdioTransport{})
 }

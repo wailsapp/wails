@@ -12,7 +12,7 @@ import (
 // opacity ramp and eight-digit hex values. Compact shows a swatch/hex field that
 // opens the picker in a popover. OnChange reports live edits; OnCommit reports a
 // completed pointer gesture, keyboard step, or valid hex edit. Pointer cancel
-// restores the gesture's starting color without committing it.
+// restores the gesture's starting colour without committing it.
 type ColorPickerOptions struct {
 	Color              color.NRGBA
 	Alpha, Compact     bool
@@ -47,7 +47,7 @@ func NewColorPicker(options ColorPickerOptions) *ColorPicker {
 
 func (p *ColorPicker) Color() color.NRGBA { return p.color }
 
-// SetColor updates the picker without invoking callbacks. Achromatic colors
+// SetColor updates the picker without invoking callbacks. Achromatic colours
 // retain the last hue, so dragging through white or black does not reset it.
 func (p *ColorPicker) SetColor(value color.NRGBA) {
 	if !p.options.Alpha {

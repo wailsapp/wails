@@ -49,7 +49,7 @@ func NewPathBar(id string, b *PathBar) Element {
 	}
 	label := "PathBar"
 	e.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityGroup, Label: &label, Children: v}
-	// Keep the public Paint callback callable and honor wrappers installed by
+	// Keep the public Paint callback callable and honour wrappers installed by
 	// consumers such as the ASMR inspector, while receiving inherited state.
 	e.Widget.PaintControl = func(r *Renderer, w *Widget, state ControlState) bool {
 		v.state = state

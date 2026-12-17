@@ -67,7 +67,7 @@ func newModel() (*fluidui.UI, error) {
 	trigger := fluidui.NewButton("advanced-trigger", "Advanced settings", fluidui.ButtonProps{Variant: fluidui.Outline})
 	trigger.Widget.Trigger = "advanced"
 	advanced := fluidui.NewCollapsible("advanced", fluidui.CollapsibleProps{}, trigger,
-		fluidui.NewCollapsibleContent("advanced-content", line("normalize", "Normalize audio", labelled("Normalize audio", fluidui.NewCheckbox("normalize", fluidui.CheckboxProps{})))))
+		fluidui.NewCollapsibleContent("advanced-content", line("normalize", "Normalise audio", labelled("Normalise audio", fluidui.NewCheckbox("normalize", fluidui.CheckboxProps{})))))
 	tabs := fluidui.NewTabs("tabs", fluidui.TabsProps{Items: []fluidui.TabItem{
 		{Value: "general", Text: "General", Children: []fluidui.Element{fluidui.NewText("general-text", "General settings panel", fluidui.TextProps{Truncate: true})}},
 		{Value: "details", Text: "Details", Children: []fluidui.Element{fluidui.NewText("details-text", "Details settings panel", fluidui.TextProps{Truncate: true})}},

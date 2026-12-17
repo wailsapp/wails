@@ -17,7 +17,7 @@ type Variation struct {
 }
 
 // Face owns an independent FreeType library and pinned copy of the font data.
-// Close releases both. Operations on the same face are serialized.
+// Close releases both. Operations on the same face are serialised.
 type Face struct {
 	mu      sync.Mutex
 	api     *api
@@ -142,7 +142,7 @@ func (f *Face) Rasterize(gid uint32, size float64, values []Variation, phase uin
 	delta := vector{x: cLong(phase) * 16}
 	f.api.setTransform(f.face, nil, &delta)
 	// NO_BITMAP | TARGET_LIGHT keeps horizontal layout unhinted while aligning
-	// vertical stems/heights. Embedded color glyphs are handled by the caller.
+	// vertical stems/heights. Embedded colour glyphs are handled by the caller.
 	if err := check("load glyph", f.api.load(f.face, gid, 8|1<<16)); err != nil {
 		return nil, err
 	}
@@ -165,7 +165,7 @@ func copyMask(bitmap bitmap, left, top int) (*image.Alpha, error) {
 		stride = -stride
 	}
 	if bitmap.width > 8192 || bitmap.rows > 8192 || stride < int64(bitmap.width) || stride > 1<<20 || bitmap.buffer == nil || bitmap.mode != 2 || bitmap.grays != 256 {
-		return nil, fmt.Errorf("invalid grayscale glyph bitmap")
+		return nil, fmt.Errorf("invalid greyscale glyph bitmap")
 	}
 	mask := image.NewAlpha(image.Rect(left, top, left+int(bitmap.width), top+int(bitmap.rows)))
 	for row := 0; row < int(bitmap.rows); row++ {

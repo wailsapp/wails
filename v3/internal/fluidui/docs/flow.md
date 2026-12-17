@@ -6,7 +6,7 @@ interactions. One graph can be rendered two ways:
 - [`fluidui.NewFlow`](../../../pkg/fluidui/flow_widget.go) draws it natively through the GPU
   UI canvas, with a mini-map, zoom controls, panning, node dragging, box
   selection, handles and connections.
-- [`flow.HTML`](../../../pkg/fluidui/flow/html.go) serializes the same nodes and edges to
+- [`flow.HTML`](../../../pkg/fluidui/flow/html.go) serialises the same nodes and edges to
   deterministic HTML/SVG. The optional ASMR integration renders that document
   with the HTML renderer; see
   [`integrations/asmr/flow.go`](../integrations/asmr/flow.go).
@@ -14,7 +14,7 @@ interactions. One graph can be rendered two ways:
 The implementation is a port, not a wrapper. The graph model, viewport,
 handles, Bézier/smooth-step path algorithms, change helpers and connection
 validation live in the dependency-free [`flow`](../../../pkg/fluidui/flow) package. The native
-painter and HTML serializer both consume that package, so edge routing and
+painter and HTML serialiser both consume that package, so edge routing and
 handle placement stay identical.
 
 The native gallery mounts a workflow panel under **Data & structure**; launch
@@ -86,7 +86,7 @@ NodePainter: func(r *fluidui.Renderer, node flow.Node, bounds fluidui.Rect, view
 `view` reports `Selected`, `Hovered`, `Dragging`, `Connected`, `Connecting`,
 `Target` and `Zoom`. Bounds are screen coordinates, so a painter that draws text
 must scale its font sizes by `view.Zoom`. `NodeStyle` overrides the default
-card's colors, radius and font sizes without replacing its layout.
+card's colours, radius and font sizes without replacing its layout.
 
 ### Interactions and geometry
 

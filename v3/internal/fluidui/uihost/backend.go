@@ -9,7 +9,7 @@ import (
 // name. Coordinates are logical pixels; layer dimensions and bitmap source
 // rectangles are physical pixels. It owns its textures and must never read back a
 // frame to implement these operations. Font shaping and populating a glyph cache
-// may happen on the CPU. Paint colors are borrowed for the duration of each call.
+// may happen on the CPU. Paint colours are borrowed for the duration of each call.
 // Implementations must consume or copy their components before returning, just
 // like path coordinates.
 type Backend[R any] interface {

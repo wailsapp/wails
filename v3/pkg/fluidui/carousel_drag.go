@@ -142,7 +142,7 @@ func (ui *UI) carouselPointerDown(x, y float64) bool {
 		m = newCarouselMotion(w, g, offset, now)
 	}
 	// Preserve the interpolated painted position on press. The next fixed step
-	// may finish the in-flight physics interval, matching Embla's grab behavior.
+	// may finish the in-flight physics interval, matching Embla's grab behaviour.
 	m.target, m.duration, m.friction = m.location, 0, 0
 	drag := ui.newCarouselDrag(w, x, y)
 	point := ui.carouselPointerPosition(w, x, y)

@@ -55,7 +55,7 @@ func TestWebBuildAssetsAreUnchanged(t *testing.T) {
 		}
 	}
 	if !strings.Contains(read(t, dir, "android/app/src/main/java/com/wails/app/WailsBridge.java"), "if (initialized) nativeMainThreadCallback") {
-		t.Error("the bridge no longer checks that it is initialized")
+		t.Error("the bridge no longer checks that it is initialised")
 	}
 	if !strings.Contains(read(t, dir, "linux/nfpm/nfpm.yaml"), `section: "default"`) {
 		t.Error("the package section changed")

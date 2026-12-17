@@ -17,7 +17,7 @@ const (
 
 // SliderProps configures a NanoUI slider. A zero Max and Min use the shared
 // FluidUI default range of 0..100; a zero Step uses 1. Label and Description
-// provide native accessibility semantics, and FormatValue can localize the
+// provide native accessibility semantics, and FormatValue can localise the
 // range value for assistive technology.
 type SliderProps struct {
 	Value, Min, Max, Step float64

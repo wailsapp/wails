@@ -29,7 +29,7 @@ type CardProps struct {
 
 // NewCard is a native NanoUI card surface: the theme's card fill, rounded
 // corners and a soft shadow. It is a non-interactive grouping container;
-// focusable controls placed inside it retain their own native behavior.
+// focusable controls placed inside it retain their own native behaviour.
 func NewCard(id string, props CardProps, children ...fluidui.Element) fluidui.Element {
 	style := fluidui.FlexStyle{
 		Direction: fluidui.Column,

@@ -380,7 +380,7 @@ func TestCarouselMotionNestedTracksAdvanceOnce(t *testing.T) {
 	if outer == nil || inner.carouselMotion == nil {
 		t.Fatal("nested layout cancelled independent track")
 	}
-	// Both springs share normalized physics despite different track extents.
+	// Both springs share normalised physics despite different track extents.
 	if math.Abs(outer.painted/316-inner.carouselMotion.painted/216) > 1e-8 {
 		t.Fatal("nested track advanced a different number of physics steps")
 	}

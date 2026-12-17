@@ -124,7 +124,7 @@ func (row *keyboardRow) layout(available, now float64, snap bool) {
 		width := visualKeyWidth(cap.label) * scale
 		fresh := cap.width.target == 0
 		if fresh && i > 0 && !snap {
-			// Join the visible edge of the row, then recenter with it. Starting
+			// Join the visible edge of the row, then recentre with it. Starting
 			// at the final target would overlap the last cap while it slides.
 			previous := &row.caps[i-1]
 			px, vx := previous.x.sample(now)

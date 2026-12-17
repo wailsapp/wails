@@ -31,7 +31,7 @@ artifacts/swift-liquid-glass.app/Contents/MacOS/LiquidGlass --frames 120
 artifacts/swift-liquid-glass.app/Contents/MacOS/LiquidGlass --optics --saturation 0 --frames 120
 ```
 
-`--frames 0` runs until the window closes. Other options are `--clear`, `--optics`, and `--saturation 0...3`. Invalid arguments exit with status 2; initialization, encoding, or GPU command errors exit with status 1. The live renderer performs no GPU readback.
+`--frames 0` runs until the window closes. Other options are `--clear`, `--optics`, and `--saturation 0...3`. Invalid arguments exit with status 2; initialisation, encoding, or GPU command errors exit with status 1. The live renderer performs no GPU readback.
 
 ## Container-like API
 
@@ -52,7 +52,7 @@ glass.style.tint = SIMD4<Float>(1, 0.18, 0.36, 0.12)
 // Retain glass: MTKView.delegate is weak.
 ```
 
-Regular defaults to saturation 1.5; Clear defaults to 1.3. Zero is grayscale, one preserves chroma, and the slider reaches three. The shader applies the luminance/RGB mix to straight RGB before tint and highlights, without an additional pass. These example defaults are tunable aesthetic choices, not measured Apple constants. Changing the variant in the demo resets saturation to that variant's default.
+Regular defaults to saturation 1.5; Clear defaults to 1.3. Zero is greyscale, one preserves chroma, and the slider reaches three. The shader applies the luminance/RGB mix to straight RGB before tint and highlights, without an additional pass. These example defaults are tunable aesthetic choices, not measured Apple constants. Changing the variant in the demo resets saturation to that variant's default.
 
 `mergeDistance` smooths nearby shapes into one outline. Spacing changes animate continuously. Pointer movement shifts the lighting; press adds illumination. `reducedTransparency` substitutes an opaque surface. The demo's fixed light canvas uses a matching light AppKit appearance. It does not implement automatic adaptation to system accessibility settings.
 

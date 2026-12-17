@@ -57,7 +57,7 @@ Every action exception uses the same cleanup boundary, including failures before
 the source transaction starts. Cleanup first asks the source runner to finish
 its own rollback, then checks the original full source/private baseline. The
 owned fixture stays alive while the controller restores the original opaque
-window or explicit nil-window identity. Only afterward is the verified owned
+window or explicit nil-window identity. Only afterwards is the verified owned
 fixture terminated. Five fresh reads check foreground/source/private restoration.
 
 Observed external foreground changes stop activation, even if focus later
@@ -72,5 +72,5 @@ restoration requirement.
 The mocked tests cover outer failures before/after launch, qualification,
 transaction and reporting; interrupts; external focus; source/identity drift;
 rollback timeout; and failed restoration. They prove the runner's decisions,
-not real GUI behavior. Until explicit readiness and a separately reviewed run,
+not real GUI behaviour. Until explicit readiness and a separately reviewed run,
 the fixture remains unlaunched and issue #113 remains open.

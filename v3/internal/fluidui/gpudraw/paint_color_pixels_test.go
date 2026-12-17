@@ -15,9 +15,9 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// TestMain in text_pixels_test.go verifies the initialized software device before
+// TestMain in text_pixels_test.go verifies the initialised software device before
 // this test can read a framebuffer. Browser samples come from native CSS draws
-// through both CPU and verified SwiftShader rasterization. Keep both references:
+// through both CPU and verified SwiftShader rasterisation. Keep both references:
 // Chromium's two paths can disagree. Issue #30 retains the one-byte bound.
 func TestPaintOpacityMatchesBrowserSamples(t *testing.T) {
 	var fixtures []struct {

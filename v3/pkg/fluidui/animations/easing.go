@@ -2,7 +2,7 @@ package animations
 
 import "math"
 
-// Easing maps normalized progress to eased progress. Easing functions may
+// Easing maps normalised progress to eased progress. Easing functions may
 // overshoot outside [0,1] (for example BackOut), which is useful for spring-like
 // entrances. A nil Easing is linear.
 type Easing func(t float64) float64
@@ -143,7 +143,7 @@ func BackInOut(overshoot float64) Easing {
 
 // ElasticIn, ElasticOut and ElasticInOut are the classic elastic curves.
 // amplitude controls overshoot (1 is the default) and period controls the
-// oscillation period in normalized time.
+// oscillation period in normalised time.
 func ElasticIn(amplitude, period float64) Easing {
 	if amplitude <= 0 {
 		amplitude = 1

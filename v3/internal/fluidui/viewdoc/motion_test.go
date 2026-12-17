@@ -316,7 +316,7 @@ func TestWalkthroughPlaysEachPhaseOnce(t *testing.T) {
 	}
 }
 
-// What Constructor offers first has to be what the catalog says each one is.
+// What Constructor offers first has to be what the catalogue says each one is.
 func TestCommonPresetsAreWhatTheySayTheyAre(t *testing.T) {
 	catalog := MotionCatalog()
 	for _, c := range []struct{ common, all string }{{"commonEntrances", "entrances"}, {"commonExits", "exits"}} {

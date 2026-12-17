@@ -31,7 +31,7 @@ const (
 	// animation (speed 20). Retargeting starts from the displayed value.
 	SegmentedAnimationDuration = 0.2
 	// SegmentedHoverOpacity is the reference's quiet resting hover: a third of
-	// the surface color over the track for unselected segments.
+	// the surface colour over the track for unselected segments.
 	SegmentedHoverOpacity = 0.35
 	// SegmentedDisabledOpacity keeps disabled controls visible and discoverable.
 	SegmentedDisabledOpacity = 0.45
@@ -149,7 +149,7 @@ func NewSegmentedControl(id string, props SegmentedControlProps) fluidui.Element
 	return root
 }
 
-// segmentedValue normalizes an option's stable choice value. Text is the
+// segmentedValue normalises an option's stable choice value. Text is the
 // reference's identity; the index is a last resort for an empty option.
 func segmentedValue(option SegmentedOption, index int) string {
 	if option.Value != "" {

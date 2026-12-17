@@ -27,7 +27,7 @@ type InspectorRow struct {
 	Trailing string
 	// Strike crosses the declaration out; Muted dims it; Important marks it.
 	Strike, Muted, Important bool
-	// Swatch paints a color square before the value.
+	// Swatch paints a colour square before the value.
 	Swatch *color.NRGBA
 	// Checkable rows show a checkbox in the gutter on hover and selection, and
 	// always when unchecked: a declaration that can be switched off.
@@ -36,13 +36,13 @@ type InspectorRow struct {
 	Plain bool
 	// FontFamily overrides the list's face for this row.
 	FontFamily FontFamily
-	// Color, when set, colours the row's text instead of the property colors.
+	// Color, when set, colours the row's text instead of the property colours.
 	Color  *color.NRGBA
 	Indent int
 	// Action is a small button at the right end of the row (OnAction receives its press).
 	Action string
 	// Syntax colours Value as a JavaScript value would be: strings, numbers,
-	// keywords, element tags and property names each in their own color.
+	// keywords, element tags and property names each in their own colour.
 	Syntax bool
 	// MutedName draws Name in the muted ink (an array index, a prototype).
 	MutedName bool
@@ -63,7 +63,7 @@ type InspectorListOptions struct {
 	NameWidth                     float64
 	OnSelect, OnActivate, OnHover func(id string)
 	// OnToggle reports a press on a row's checkbox, with the state it asks for;
-	// OnSwatch a press on its color swatch, with the swatch's rectangle.
+	// OnSwatch a press on its colour swatch, with the swatch's rectangle.
 	OnToggle func(id string, checked bool)
 	OnSwatch func(id string, swatch Rect)
 	// OnExpand reports a press on an expandable row's disclosure triangle.
@@ -76,7 +76,7 @@ type InspectorListOptions struct {
 }
 
 // InspectorList is a virtualised list of name/value rows with section headers,
-// disclosure, strike-through and color swatches: the shape of a style or
+// disclosure, strike-through and colour swatches: the shape of a style or
 // computed-value pane. All methods belong on the UI goroutine.
 type InspectorList struct {
 	list            *VirtualList

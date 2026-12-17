@@ -154,7 +154,7 @@ func TestTagInputChipKeyboardAndClick(t *testing.T) {
 		t.Fatalf("removal did not return focus to draft: %q", app.Focused())
 	}
 
-	// Locate the remaining chip and click its center.
+	// Locate the remaining chip and click its centre.
 	b, ok := app.Bounds("tags::chip:0")
 	if !ok {
 		t.Fatal("missing remaining chip")

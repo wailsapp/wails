@@ -104,7 +104,7 @@ func (s *Session) startVideo(raw json.RawMessage) (Reply, error) {
 		select {
 		case <-s.lastVideo.done:
 		default:
-			return Reply{}, fmt.Errorf("the previous video is still finalizing")
+			return Reply{}, fmt.Errorf("the previous video is still finalising")
 		}
 	}
 	if args.FPS == 0 {

@@ -74,7 +74,7 @@ func Create(ctx context.Context, o Options) error {
 	if o.License != "" {
 		extension := strings.ToLower(filepath.Ext(o.License))
 		if extension != ".txt" && extension != ".rtf" {
-			return fmt.Errorf("an installer's license must be a .txt or .rtf file, got %q", o.License)
+			return fmt.Errorf("an installer's licence must be a .txt or .rtf file, got %q", o.License)
 		}
 		config.License = ".license" + extension
 	}
@@ -259,7 +259,7 @@ func patch(program []byte, rs *winres.ResourceSet, config winsetup.Config, paylo
 	return out.Bytes(), nil
 }
 
-// pack zips what is installed, with the uninstaller, the license and the WebView2
+// pack zips what is installed, with the uninstaller, the licence and the WebView2
 // bootstrapper under the names winsetup looks for them by.
 func pack(o Options, config winsetup.Config, uninstaller []byte) ([]byte, error) {
 	var out bytes.Buffer

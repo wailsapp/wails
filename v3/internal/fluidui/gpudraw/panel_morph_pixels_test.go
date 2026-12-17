@@ -21,7 +21,7 @@ var (
 
 const morphSize = 240
 
-// morphApp is a window of morphSize points at twice that many pixels, on a colored page
+// morphApp is a window of morphSize points at twice that many pixels, on a coloured page
 // so that a transparent panel can be seen.
 func morphApp(t *testing.T, skin string, dark bool, child fluidui.Element) *backgroundApp {
 	t.Helper()

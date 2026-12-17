@@ -371,7 +371,7 @@ func deleteHostHandle(handle uintptr) {
 func getSurface(handle uintptr) *surface { return hostHandle(handle).(*surface) }
 
 func (s *surface) unrealize() {
-	s.fail(fmt.Errorf("native GPU content was unrealized before its session closed"))
+	s.fail(fmt.Errorf("native GPU content was unrealised before its session closed"))
 	if renderingSurface == nil {
 		s.release()
 	} else {

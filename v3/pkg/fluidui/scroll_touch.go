@@ -15,7 +15,7 @@ type scrollTouch struct {
 const touchSlop = 6
 
 // TouchDown starts a single-finger interaction. Taps use ordinary pointer
-// behavior; after six logical pixels, a drag over a scroll area becomes a precise
+// behaviour; after six logical pixels, a drag over a scroll area becomes a precise
 // scroll gesture. Editors, sliders, existing drags and carousels retain capture.
 func (ui *UI) TouchDown(x, y float64) {
 	if !finite(x) || !finite(y) {

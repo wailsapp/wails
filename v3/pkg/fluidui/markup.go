@@ -4,7 +4,7 @@ import (
 	"image/color"
 )
 
-// MarkupPalette colors source-like text: markup in an outline, CSS in a
+// MarkupPalette colours source-like text: markup in an outline, CSS in a
 // property list. Markup returns the palette for a theme; the dark and light
 // variants keep the same vivid hues at contrast with their backgrounds.
 type MarkupPalette struct {

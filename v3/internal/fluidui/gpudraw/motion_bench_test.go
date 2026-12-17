@@ -10,7 +10,7 @@ import (
 // These benchmarks isolate CPU geometry submission using the context-free
 // Backend fixture from backend_test.go. Coordinates are prepared before timing;
 // buffer capacity is warmed as it is between frames. No GPU draw, upload, or
-// synchronization is included; native frame benchmarks measure those costs.
+// synchronisation is included; native frame benchmarks measure those costs.
 func BenchmarkMotionDiscBatch(b *testing.B) {
 	for _, count := range []int{3000, 12000, 16384} {
 		b.Run(fmt.Sprintf("n%d", count), func(b *testing.B) {

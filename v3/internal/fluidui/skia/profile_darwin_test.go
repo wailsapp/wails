@@ -28,7 +28,7 @@ func TestMacOSProfileUsesGrayscaleVariableFont(t *testing.T) {
 	ink := 0
 	for i := 0; i < len(pixels); i += 4 {
 		if pixels[i] != pixels[i+1] || pixels[i+1] != pixels[i+2] {
-			t.Fatal("macOS profile produced colored text fringes")
+			t.Fatal("macOS profile produced coloured text fringes")
 		}
 		if pixels[i] < 255 {
 			ink++
@@ -49,7 +49,7 @@ func TestMacOSProfileKeepsLinuxSurfaceAndCachesIndependent(t *testing.T) {
 	want := paintProfileText(t, linux)
 	mac := profileTestSurface(t, 180, 40, ChromiumMacOS)
 	if bytes.Equal(want, paintProfileText(t, mac)) {
-		t.Fatal("Linux and macOS profiles unexpectedly share raster behavior")
+		t.Fatal("Linux and macOS profiles unexpectedly share raster behaviour")
 	}
 	mac.Close()
 	if !bytes.Equal(want, paintProfileText(t, linux)) {

@@ -22,7 +22,7 @@ with no skin gets Australis's.
 
 A header holds its tabs and one quiet ⋯ menu. Tabs and empty header space are what
 you drag. There are no handles. The menu holds what applies to the selected tab:
-the panel's own actions, Float or Dock, Maximize or Restore, Auto-hide, Open in
+the panel's own actions, Float or Dock, Maximise or Restore, Auto-hide, Open in
 window, Move to, Tabs (open and closed), Close and Close all tabs, and Pin to header. It opens
 from the button, by Tab and Enter, from the secondary button on a header, and from
 Shift+F10 on a tab. A panel that is `Unclosable` is not offered Close.
@@ -39,7 +39,7 @@ to every closable tab.
 ## Arrange panels
 
 - Drag a tab along its tab bar to reorder it. Beyond the bar the panel lifts away.
-- Drop in a panel's center to add a tab, or in the outer quarter of a panel to
+- Drop in a panel's centre to add a tab, or in the outer quarter of a panel to
   split it. Drag empty header space to move the whole group.
 - Hold Shift to float the panel where you release it, anywhere in the workspace.
 - Dropping a panel where it already was changes nothing.
@@ -47,7 +47,7 @@ to every closable tab.
   `Recreate` and the application uses `WorkspaceWindows`. Otherwise, and on Escape
   or losing focus, the card flies back to where it came from.
 - Drag a divider to resize. Focus a divider and use arrow keys for precise changes.
-- Maximize from the menu, by double-clicking a header, or with Ctrl+Shift+Enter.
+- Maximise from the menu, by double-clicking a header, or with Ctrl+Shift+Enter.
   Escape steps out of framing.
 - If every panel is closed, a recovery button remains in the empty workspace.
 
@@ -114,8 +114,8 @@ leaves its slot, keeping the point you grabbed. The card is the panel painted in
 texture each frame, so what it shows stays live, and the content never lays out at
 the card's size. A target has to settle for `DropSettle` (150 ms) before anything
 moves, so that sweeping across panels disturbs nothing; release always takes the
-target under the pointer. Then the real layout makes room: neighbors move apart and
-leave the slot. Over a panel's center that panel dims and is outlined, with an Add as
+target under the pointer. Then the real layout makes room: neighbours move apart and
+leave the slot. Over a panel's centre that panel dims and is outlined, with an Add as
 tab label. On release the card lands in the slot and the panel takes over from it.
 
 The saved layout changes only on release. Drop zones stay anchored to the layout from
@@ -131,7 +131,7 @@ duration is independent of monitor refresh rate. A second operation starts from 
 current displayed position. Panel contents remain real retained controls throughout;
 hit testing follows their bounds.
 
-Set `workspace.AnimationDuration` to customize the duration, set it to zero for
+Set `workspace.AnimationDuration` to customise the duration, set it to zero for
 immediate updates, or set `workspace.ReducedMotion = true`. With reduced motion a
 drag still settles before it moves anything, and then the layout and the card jump to
 their places. Enabling reduced motion during a transition settles it on the next UI
@@ -196,7 +196,7 @@ programmatic changes outside normal input dispatch.
 
 `SaveJSON` returns layout state; persist it using the application's own storage.
 `RestoreJSON` validates topology, identities, finite dimensions, depth and
-references before applying a change. It does not serialize application documents
+references before applying a change. It does not serialise application documents
 or recreate controls. Restoring a layout retains edited text and control values.
 Minimum sizes are respected when the available space permits; small windows
 share space proportionally without changing stored ratios. Content can scroll.

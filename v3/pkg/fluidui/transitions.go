@@ -128,7 +128,7 @@ func (t *tween) rememberTiming(timing Transition) {
 	}
 }
 
-// stepSpring follows a damped spring toward target; retargeting starts a new
+// stepSpring follows a damped spring towards target; retargeting starts a new
 // spring at the displayed value with the previous spring's velocity.
 func (t *tween) stepSpring(target, now float64, spring *animations.Spring, previous float64) bool {
 	retargeted := t.target != target
@@ -271,7 +271,7 @@ func (ui *UI) stepWidgetEffects(w *Widget) bool {
 		focused = ui.inputGroupFocused(w)
 	}
 	// Visibility only affects a nonzero interaction target; hidden controls still
-	// advance their existing tweens toward zero and retain disabled-state motion.
+	// advance their existing tweens towards zero and retain disabled-state motion.
 	hovered := ui.hover == w.ID
 	enabled := controlEnabled && (hovered || focused) && ui.visible(w)
 	targets := []struct {

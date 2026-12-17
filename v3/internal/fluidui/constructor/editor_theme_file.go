@@ -122,7 +122,7 @@ func (e *Editor) themeFileWidgets(parent, path string, width float64, y *float64
 		defs = append(defs, fields...)
 		*y += 46
 	}
-	colour("theme:primary", "Primary color", "primary", theme.Primary)
+	colour("theme:primary", "Primary colour", "primary", theme.Primary)
 	colour("theme:background", "Background", "background", theme.Background)
 	label("theme:radius", "Corner radius")
 	shown := strings.TrimSuffix(readThemeToken(path, section, "radius"), "px")

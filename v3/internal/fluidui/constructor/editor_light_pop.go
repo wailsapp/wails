@@ -16,8 +16,8 @@ import (
 // Lights are changed in a panel that pops out of a row of buttons, one for each light
 // and one to add a light. The same panel changes the project's lights, from the
 // Inspector, and Constructor's own, from Settings. In it a round pad places the
-// light: around the pad is where it stands, and in toward the middle is higher up,
-// out toward the rim lower down. Beside the pad are the light's strength and colour.
+// light: around the pad is where it stands, and in towards the middle is higher up,
+// out towards the rim lower down. Beside the pad are the light's strength and colour.
 //
 // Moving the light, or its strength, or its colour, shows it at once and keeps
 // nothing; letting go keeps it, one step to undo.

@@ -9,7 +9,7 @@ acceptance work are listed separately below.
 | --- | --- | --- | --- | --- |
 | GPU presentation | Metal | Direct3D 11 | OpenGL | macOS Metal; Windows D3D11/DXGI; Linux GTK4 OpenGL/OpenGL ES |
 | Device policy | Verify the actual device; software rendering is explicit | Same | Same | Same shared policy; tests identify hardware versus software |
-| Pointer, keyboard, focus, resize | Ebitengine/Game input | Ebitengine/Game input | Ebitengine/Game input | Native input queues and serialized UI updates on all three platforms |
+| Pointer, keyboard, focus, resize | Ebitengine/Game input | Ebitengine/Game input | Ebitengine/Game input | Native input queues and serialised UI updates on all three platforms |
 | Composition and caret | Shared composer/macOS input | Shared composer/Windows input | Shared composer/X11 input | AppKit marked text, Windows IME/UTF-16 and GTK IM context paths |
 | Clipboard | Text commands; native text/HTML format exchange | Native text/HTML format exchange | Text via wl-clipboard or xclip/xsel | Native GTK clipboard on Linux; platform text/HTML providers on macOS/Windows |
 | Native accessibility | Explicit NSView attachment | Explicit HWND/UIA attachment, amd64 | Explicit AT-SPI registration/geometry | Managed adapters when a session supplies its accessibility provider; FluidUI views supply their UI |
@@ -32,7 +32,7 @@ unpaced key/text ordering and pointer-focus ownership failures. Its startup,
 editing and actual-engine checks retain their source/build identities separately
 from rendering and OS IME acceptance. Actual iOS Safari checks
 also pass the planned keyboard and lifecycle scenarios on an owned simulator;
-physical-device and OS candidate-window behavior require separate evidence.
+physical-device and OS candidate-window behaviour require separate evidence.
 
 ## Accessibility attachment
 
@@ -97,7 +97,7 @@ checks alone do not establish spoken output.
   during GTK4 dragging still does not reach the cancellation handler. The
   remaining toolkit/compositor investigation is tracked in `agui-vzn`.
 - Native browser children cannot participate in arbitrary GPU transforms, filters
-  or glass sampling. See the host guide for clipping and occlusion behavior.
+  or glass sampling. See the host guide for clipping and occlusion behaviour.
 - Supported native APIs and tested reader scenarios are distinct from complete
   Orca, Narrator, NVDA or VoiceOver acceptance. Current limitations remain explicit
   in each platform guide and the browser engine verification notes.

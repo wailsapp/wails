@@ -465,7 +465,7 @@ func TestBareDrawsNoHeader(t *testing.T) {
 func TestNewRejectsBadPanelsAndLeavesWidgetsAlone(t *testing.T) {
 	app := fluidui.NewUI()
 	if _, err := New(app, "w", []Panel{{ID: "a", Side: Left}}); err == nil {
-		t.Fatal("no center panel accepted")
+		t.Fatal("no centre panel accepted")
 	}
 	if _, err := New(app, "w", []Panel{{ID: "a", Side: Center}, {ID: "a", Side: Left}}); err == nil {
 		t.Fatal("repeated panel accepted")

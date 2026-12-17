@@ -157,6 +157,6 @@ func (v *Video) State() media.State
 func (v *Video) Widgets(id, parent string) []*Widget
 ```
 
-Widgets returns one mountable video tree. Position/size the root before AddTree, then call Bind so playback updates the mounted copies. Mount combines those steps for ordinary use. A Video owns one control tree; other views need another Video. Controls use standard focus, keyboard, tooltip and slider behavior.
+Widgets returns one mountable video tree. Position/size the root before AddTree, then call Bind so playback updates the mounted copies. Mount combines those steps for ordinary use. A Video owns one control tree; other views need another Video. Controls use standard focus, keyboard, tooltip and slider behaviour.
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewVideo`, with any name above.

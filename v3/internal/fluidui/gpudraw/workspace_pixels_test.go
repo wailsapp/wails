@@ -176,7 +176,7 @@ func TestFluidUIWorkspaceRightEdgeOutlineGPU(t *testing.T) {
 	}
 }
 
-// A destination is an outline in the ring color: faint round an empty slot, solid
+// A destination is an outline in the ring colour: faint round an empty slot, solid
 // round a panel the drop would join.
 func checkWorkspaceRightEdgeOutlinePixels(t *testing.T, dark bool, scale float64) {
 	t.Helper()
@@ -199,7 +199,7 @@ func checkWorkspaceRightEdgeOutlinePixels(t *testing.T, dark bool, scale float64
 	// Held there, the neighbours make room around a destination that stays put.
 	w.advance(settle + reflow/2)
 	if w.group("workspace-group") == before {
-		t.Fatal("the neighboring panel had not started moving halfway through the reflow")
+		t.Fatal("the neighbouring panel had not started moving halfway through the reflow")
 	}
 	outline := w.destination(true)
 	w.save(fmt.Sprintf("workspace-right-edge-dark-%t-scale-%g-moving", dark, scale), w.shot())
@@ -291,7 +291,7 @@ func checkWorkspaceAddAsTabPixels(t *testing.T, dark bool, scale float64) {
 	}
 	w.advance(settle + reflow + 2*workspaceFrame)
 	if moved := w.group("workspace-group"); moved.X >= neighbor.X {
-		t.Fatalf("the neighboring panel did not take over the vacated slot: %+v, then %+v", neighbor, moved)
+		t.Fatalf("the neighbouring panel did not take over the vacated slot: %+v, then %+v", neighbor, moved)
 	}
 	outline := w.destination(false)
 	if rectCorners(outline) != rectCorners(target.Inset(1)) {
@@ -422,7 +422,7 @@ func (w *workspaceDrag) advance(to time.Duration) {
 	}
 }
 
-// ringBorders are the outlines in a frame in the ring color, at any opacity.
+// ringBorders are the outlines in a frame in the ring colour, at any opacity.
 func ringBorders(frame *Recording, theme fluidui.Theme) []Entry {
 	var found []Entry
 	for _, entry := range frame.Entries {

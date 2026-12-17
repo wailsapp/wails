@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// CalendarFormatters customizes visible calendar labels. Nil callbacks use
+// CalendarFormatters customises visible calendar labels. Nil callbacks use
 // English captions/weekday names and decimal day numbers; an empty returned
 // string intentionally hides that label. Dates are civil UTC midnights, with
 // captions receiving the first day of the displayed month. Formatting does not

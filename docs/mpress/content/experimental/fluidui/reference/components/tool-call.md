@@ -1,13 +1,13 @@
 ---
 title: "Tool call"
-description: "A tool call is one row of an agent's work: the tool's name, a one-line summary and a status. Opening it shows the input and the output, colored for JSON, a diff or code."
+description: "A tool call is one row of an agent's work: the tool's name, a one-line summary and a status. Opening it shows the input and the output, coloured for JSON, a diff or code."
 slug: "experimental/fluidui/reference/components/tool-call"
 sourcePath: "experimental/fluidui/reference/components/tool-call.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/tool-call-dark.webp?theme=dark" alt="Four tool call rows: a finished Read, an open Edit with a colored diff, a running Bash row and a failed Bash row" width="828" height="488">
-<img src="/assets/fluidui/reference/tool-call-light.webp?theme=light" alt="Four tool call rows: a finished Read, an open Edit with a colored diff, a running Bash row and a failed Bash row" width="828" height="488">
+<img src="/assets/fluidui/reference/tool-call-dark.webp?theme=dark" alt="Four tool call rows: a finished Read, an open Edit with a coloured diff, a running Bash row and a failed Bash row" width="828" height="488">
+<img src="/assets/fluidui/reference/tool-call-light.webp?theme=light" alt="Four tool call rows: a finished Read, an open Edit with a coloured diff, a running Bash row and a failed Bash row" width="828" height="488">
 </figure>
 
 ## Example

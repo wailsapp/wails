@@ -182,7 +182,7 @@ func TestSimulationIsDisabledForUnappliedLogicDraft(t *testing.T) {
 
 func TestAppStartSimulationButtonShowsActionsWithoutRunningThem(t *testing.T) {
 	project := viewdoc.NewProject()
-	rule := viewdoc.LogicRule{ID: "startup", Name: "Initialize", Enabled: true, Trigger: viewdoc.LogicTrigger{Type: "app.start"}, Actions: []viewdoc.LogicAction{{Type: "log", Params: viewdoc.RawParams(map[string]any{"message": "Ready"})}}}
+	rule := viewdoc.LogicRule{ID: "startup", Name: "Initialise", Enabled: true, Trigger: viewdoc.LogicTrigger{Type: "app.start"}, Actions: []viewdoc.LogicAction{{Type: "log", Params: viewdoc.RawParams(map[string]any{"message": "Ready"})}}}
 	if err := project.SetLogic(nil, nil, []viewdoc.LogicRule{rule}); err != nil {
 		t.Fatal(err)
 	}

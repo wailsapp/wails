@@ -72,7 +72,7 @@ ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in 
 type ImageFit string
 ```
 
-ImageFit follows CSS object-fit with centered object-position.
+ImageFit follows CSS object-fit with centred object-position.
 
 ```go
 const (

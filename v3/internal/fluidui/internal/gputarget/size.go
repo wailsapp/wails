@@ -11,7 +11,7 @@ func ValidSize(width, height int) bool {
 	return width > 0 && height > 0 && width <= 16384 && height <= 16384 && int64(width)*int64(height) <= MaxSurfacePixels
 }
 
-// Capacity amortizes drag resizing without retaining an arbitrarily large
+// Capacity amortises drag resizing without retaining an arbitrarily large
 // surface after a substantial shrink. The visible view always has exact bounds.
 func Capacity(width, height int, previous image.Point) image.Point {
 	const bucket = 128

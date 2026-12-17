@@ -74,7 +74,7 @@ func TestAddTreeRejectsGeneratedIDCollisionsAndCycles(t *testing.T) {
 			t.Fatalf("expected generated ID collision, got %v", err)
 		}
 		if len(ui.widgets) != 0 || picker.Widget.DatePicker.Calendar.Mode != "" {
-			t.Fatal("collision left initialized widgets or modified options")
+			t.Fatal("collision left initialised widgets or modified options")
 		}
 	}
 	ui := NewUI()

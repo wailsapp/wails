@@ -23,7 +23,7 @@ type View struct {
 	UI    *fluidui.UI
 	Theme fluidui.Theme
 	// OnThemeFrame receives each theme shown while Theme changes, including the
-	// steps of a morph, for colors resolved ahead of paint.
+	// steps of a morph, for colours resolved ahead of paint.
 	OnThemeFrame func(fluidui.Theme)
 	// FontData optionally supplies the embedded primary text face. Empty uses Inter.
 	FontData []byte

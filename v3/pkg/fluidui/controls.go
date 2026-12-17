@@ -40,7 +40,7 @@ type State struct {
 }
 
 // DisabledOpacity blends to the painter's disabled opacity without delaying
-// disabled behavior. It falls back to Disabled when no transition is supplied.
+// disabled behaviour. It falls back to Disabled when no transition is supplied.
 func (s State) DisabledOpacity(endpoint float64) float64 {
 	if !finite(endpoint) {
 		endpoint = 1
@@ -63,7 +63,7 @@ func (s State) DisabledOpacity(endpoint float64) float64 {
 // Pressed is pointer capture inside the control; Checked is retained selection.
 // Disabled controls retain Checked, Indeterminate and Invalid, but have no hover, focus,
 // press or animated interaction progress, including when an ancestor is disabled.
-// DisabledProgress is separate: painters may fade appearance after behavior has
+// DisabledProgress is separate: painters may fade appearance after behaviour has
 // already become disabled.
 type ControlState struct {
 	State

@@ -20,7 +20,7 @@ game.Preferences.OnChange = func(p australis.SystemPreferences, theme australis.
 Choose a subset of `PreferenceFields` to leave other settings under application
 control. `Game.SetTheme` records a manual scheme override while continuing to
 follow accessibility and regional preferences. Custom theme pairs retain their
-radius and skin; high contrast replaces semantic colors, and system accents use
+radius and skin; high contrast replaces semantic colours, and system accents use
 contrasting black or white label ink. `OnError` receives advisory source errors.
 Unknown fields preserve the last known value. The default polling interval is
 one second; reads run outside rendering and native macOS reads dispatch to its
@@ -64,7 +64,7 @@ callbacks are preserved. Set `WeekStartsOnExplicit` or `HourCycleExplicit` to
 retain Sunday or a 24-hour clock when a locale is installed. Regional number
 formatting is available through `Locale.Number`.
 
-Native macOS ICU identifiers and regional overrides are normalized. An invalid
+Native macOS ICU identifiers and regional overrides are normalised. An invalid
 advisory locale is reported without terminating the application or replacing its
 current locale. The built-in calendar remains Gregorian; alternative calendar
 systems and complete CLDR date styles are not implemented.

@@ -252,7 +252,7 @@ func TestFontStreamColorBitmapRemainsUsableAfterClose(t *testing.T) {
 	}
 	glyphs := text.AppendLazyGlyphs(nil, "\ue901", &text.GoTextFace{Source: source, Size: 24}, nil)
 	if len(glyphs) == 0 || glyphs[0].GID == 0 || glyphs[0].ImageBounds.Empty() || !glyphs[0].Colored() {
-		t.Fatal("closed/wiped stream lost the real color bitmap glyph")
+		t.Fatal("closed/wiped stream lost the real colour bitmap glyph")
 	}
 	if supported, colored := source.GlyphSupport(glyphs[0].GID); !supported || !colored {
 		t.Fatal("closed/wiped stream lost bitmap support data")

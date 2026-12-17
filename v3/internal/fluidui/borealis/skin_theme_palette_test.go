@@ -130,7 +130,7 @@ func TestThemeModesAndSurfaces(t *testing.T) {
 		seen := map[color.NRGBA]bool{}
 		for i, ink := range th.t.Chart {
 			if seen[ink] {
-				t.Fatalf("%s: chart color %d duplicates another series", th.name, i)
+				t.Fatalf("%s: chart colour %d duplicates another series", th.name, i)
 			}
 			seen[ink] = true
 		}
@@ -262,11 +262,11 @@ func TestMarkupPaletteContrast(t *testing.T) {
 		}
 	}
 	if fluidui.MarkupColors(Dark()).Tag == fluidui.MarkupColors(Light()).Tag {
-		t.Fatal("markup tag color should adapt per theme")
+		t.Fatal("markup tag colour should adapt per theme")
 	}
 }
 
-// hueDistance is a cheap RGB distance used to keep semantic colors from
+// hueDistance is a cheap RGB distance used to keep semantic colours from
 // collapsing into each other.
 func hueDistance(a, b color.NRGBA) int {
 	diff := func(x, y uint8) int {

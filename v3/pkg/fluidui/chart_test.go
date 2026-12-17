@@ -198,7 +198,7 @@ func TestChartCircularHitTesting(t *testing.T) {
 	}
 	c.Type = ChartPie
 	if _, ok := chartHit(&c, b, x, y); !ok {
-		t.Fatal("pie center is not selectable")
+		t.Fatal("pie centre is not selectable")
 	}
 	c.Series[0].Values = []float64{0, 0, 0}
 	if _, ok := chartHit(&c, b, x, y); ok {
@@ -263,7 +263,7 @@ func TestChartAllVariantsUseGPUPrimitivesAndRealTooltipValues(t *testing.T) {
 				ui.Draw(r)
 				assertOnlyGPUStorage(t, r)
 				if g.bitmaps != 0 {
-					t.Fatal("chart rasterized a bitmap")
+					t.Fatal("chart rasterised a bitmap")
 				}
 				if g.fills+g.polygons+g.lines == 0 {
 					t.Fatal("chart submitted no native geometry")

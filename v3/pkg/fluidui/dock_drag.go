@@ -104,7 +104,7 @@ func (d *DockDrag) stageDrop(trial *DockWorkspace, target DockTarget, bounds Rec
 	return geometry.Nodes[dockLocate(&trial.layout, d.panels[0]).ID], nil
 }
 
-// PreviewFloat stages an in-app floating destination in normalized coordinates.
+// PreviewFloat stages an in-app floating destination in normalised coordinates.
 func (d *DockDrag) PreviewFloat(bounds Rect) error {
 	trial, err := d.trial()
 	if err != nil {

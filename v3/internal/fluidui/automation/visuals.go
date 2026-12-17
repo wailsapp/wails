@@ -15,7 +15,7 @@ const (
 // InputVisuals draws app-local automation feedback on the GPU. Observe, Step,
 // and Draw belong on the app's UI goroutine. The zero value is ready to use.
 // It never changes input coordinates or intercepts hit testing. Key and text
-// events accumulate in a centered row, then fall away after a quiet interval.
+// events accumulate in a centred row, then fall away after a quiet interval.
 type InputVisuals struct {
 	x, y                 float64
 	pointerAt, releaseAt float64

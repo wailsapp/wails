@@ -37,7 +37,7 @@ type TabsOptions struct {
 	ActivationMode TabsActivationMode
 	revision       uint64
 	roving         string
-	// Retained workspaces can paint selected tabs above their neighbors while
+	// Retained workspaces can paint selected tabs above their neighbours while
 	// keyboard navigation follows the committed document order.
 	navigationOrder *tabsNavigationOrder
 	// flush seats the panel directly under the tab strip, as a tab's own surface.

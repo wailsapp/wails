@@ -89,7 +89,7 @@ func TestWorkspaceWindowCancelledDragKeepsSourceAndRejectsForeignTokens(t *testi
 }
 
 func TestWorkspaceWindowRejectedDropDoesNotFallBackToTearoff(t *testing.T) {
-	failure := errors.New("destination initialization failed")
+	failure := errors.New("destination initialisation failed")
 	var failures []error
 	m := NewWorkspaceWindows(nil, WorkspaceWindowOptions{OnError: func(err error) { failures = append(failures, err) }})
 	source := managerTestSource(t, "source", func(*fluidui.UI) (fluidui.DockContent, error) {
@@ -102,7 +102,7 @@ func TestWorkspaceWindowRejectedDropDoesNotFallBackToTearoff(t *testing.T) {
 	before := source.workspace.Layout()
 	token := managerPrepare(t, source)
 	if target.view.DragDrop.Drop(token, 400, 300) {
-		t.Fatal("failed destination initialization accepted the drop")
+		t.Fatal("failed destination initialisation accepted the drop")
 	}
 	if len(failures) != 1 || !errors.Is(failures[0], failure) {
 		t.Fatalf("failure was not reported: %v", failures)
@@ -242,7 +242,7 @@ func TestWorkspaceWindowWithOnlyClosedTabsStaysRecoverable(t *testing.T) {
 func TestWorkspaceWindowDetachWaitsForSuccessfulHostInitialization(t *testing.T) {
 	for _, outcome := range []string{"success", "view-failure", "closed-before-update", "source-closing"} {
 		t.Run(outcome, func(t *testing.T) {
-			failure := errors.New("view initialization failed")
+			failure := errors.New("view initialisation failed")
 			var failures []error
 			m := NewWorkspaceWindows(nil, WorkspaceWindowOptions{OnError: func(err error) { failures = append(failures, err) }})
 			factories, updates, closed := 0, 0, 0
@@ -266,7 +266,7 @@ func TestWorkspaceWindowDetachWaitsForSuccessfulHostInitialization(t *testing.T)
 			before := source.workspace.Layout()
 			m.stageDetached(target, transfer)
 			if factories != 0 || !reflect.DeepEqual(before, source.workspace.Layout()) || len(workspaceWindowPanels(target.workspace.Layout())) != 0 {
-				t.Fatal("source moved before renderer/layout initialization")
+				t.Fatal("source moved before renderer/layout initialisation")
 			}
 			if outcome == "closed-before-update" {
 				target.view.Close()
@@ -277,7 +277,7 @@ func TestWorkspaceWindowDetachWaitsForSuccessfulHostInitialization(t *testing.T)
 			changed := target.view.Update()
 			if outcome == "success" {
 				if !changed || factories != 1 || updates != 1 || len(failures) != 0 || len(workspaceWindowPanels(source.workspace.Layout())) != 0 || !slices.Equal(workspaceWindowPanels(target.workspace.Layout()), []string{"document"}) {
-					t.Fatal("initialized host did not commit exactly one transfer")
+					t.Fatal("initialised host did not commit exactly one transfer")
 				}
 				if target.view.Update() == true || factories != 1 || updates != 2 {
 					t.Fatal("original updater was not restored after transfer")
@@ -288,13 +288,13 @@ func TestWorkspaceWindowDetachWaitsForSuccessfulHostInitialization(t *testing.T)
 				return
 			}
 			if changed || updates != 0 || !target.allowClose.Load() || !reflect.DeepEqual(before, source.workspace.Layout()) || len(workspaceWindowPanels(target.workspace.Layout())) != 0 {
-				t.Fatal("unsuccessful host initialization retired source content")
+				t.Fatal("unsuccessful host initialisation retired source content")
 			}
 			if outcome == "view-failure" && (len(failures) != 1 || !errors.Is(failures[0], failure)) {
 				t.Fatalf("view failure was not reported: %v", failures)
 			}
 			if outcome == "closed-before-update" && (factories != 0 || closed != 1 || m.windows[target.view] != nil) {
-				t.Fatal("startup cleanup retained a view or initialized after disposal")
+				t.Fatal("startup cleanup retained a view or initialised after disposal")
 			}
 			if err := transfer.drag.CommitTo(target.workspace, fluidui.DockTarget{Index: -1}); err == nil {
 				t.Fatal("failed startup token remained usable")

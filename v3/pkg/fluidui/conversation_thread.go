@@ -47,7 +47,7 @@ type ConversationMessage struct {
 }
 
 // ConversationOptions configure a vertical conversation history. It reuses the
-// native MessageScroller for retained scrolling, follow behavior, and anchoring.
+// native MessageScroller for retained scrolling, follow behaviour, and anchoring.
 // An empty Label uses "Conversation".
 type ConversationOptions struct {
 	ID, Parent    string

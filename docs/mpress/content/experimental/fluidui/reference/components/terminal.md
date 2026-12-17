@@ -1,6 +1,6 @@
 ---
 title: "Terminal"
-description: "A terminal shows the output of a command-line program, with colors, cursor movement and scrollback, and sends the user's keystrokes to your code. It does not start a process: you connect it to a pseudo-terminal of your own."
+description: "A terminal shows the output of a command-line program, with colours, cursor movement and scrollback, and sends the user's keystrokes to your code. It does not start a process: you connect it to a pseudo-terminal of your own."
 slug: "experimental/fluidui/reference/components/terminal"
 sourcePath: "experimental/fluidui/reference/components/terminal.md"
 ---
@@ -164,7 +164,7 @@ SetTheme replaces the custom palette. Pass nil to inherit the active UI theme. T
 func (t *Terminal) Write(p []byte) (int, error)
 ```
 
-Write consumes UTF-8 text and ANSI control sequences. ISO-2022 ESC %@ and ESC % G switch the input encoding between ISO-8859-1 and UTF-8. SGR rendition supports standard and bright colors, 256-color and truecolor foreground/background, bold, faint, italic, underline, inverse and strike-through. Cursor movement, line/screen erasure, insert/delete and scrolling sequences update the buffer.
+Write consumes UTF-8 text and ANSI control sequences. ISO-2022 ESC %@ and ESC % G switch the input encoding between ISO-8859-1 and UTF-8. SGR rendition supports standard and bright colours, 256-color and truecolor foreground/background, bold, faint, italic, underline, inverse and strike-through. Cursor movement, line/screen erasure, insert/delete and scrolling sequences update the buffer.
 
 ```go
 func (t *Terminal) WriteImage(bitmap *Bitmap) error

@@ -5,13 +5,13 @@ import (
 	"fmt"
 )
 
-// BindValue connects the picker to r as a hex color, both ways, as Element.BindValue
+// BindValue connects the picker to r as a hex colour, both ways, as Element.BindValue
 // does for a control. A picker is not an Element: it reaches the tree through
 // Widgets, so call this once those are registered, on the UI thread. An empty value
-// leaves the color as it is.
+// leaves the colour as it is.
 func (p *ColorPicker) BindValue(r Ref[string]) (unbind func(), err error) {
 	if p.app == nil {
-		return nil, errors.New("a color picker binds once its Widgets are registered")
+		return nil, errors.New("a colour picker binds once its Widgets are registered")
 	}
 	unbind, err = Bind(p.app, p.id, r, Target[string]{Name: "value",
 		Apply: func(_ *UI, _ *Widget, value string) error {

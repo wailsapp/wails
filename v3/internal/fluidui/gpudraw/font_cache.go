@@ -24,7 +24,7 @@ const fontCacheEntries = 256
 // metadata, not the memory of fonts in live renderers. Mutable faces, shaping
 // caches, primary fonts and GPU resources are not shared by this cache.
 //
-// Cache operations are safe for concurrent use and serialize first loads.
+// Cache operations are safe for concurrent use and serialise first loads.
 // Backend methods still belong to their application's UI goroutine.
 type FontCache struct {
 	mu      sync.Mutex

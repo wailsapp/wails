@@ -88,7 +88,7 @@ func NewQuestionnaire(id string, options QuestionnaireOptions) Element {
 			enabled := false
 			for _, choice := range question.Options {
 				if strings.TrimSpace(choice.Text) == "" {
-					return failedElement(id, fmt.Errorf("question %q contains an unlabeled choice", question.ID))
+					return failedElement(id, fmt.Errorf("question %q contains an unlabelled choice", question.ID))
 				}
 				enabled = enabled || !choice.Disabled
 			}

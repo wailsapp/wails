@@ -141,7 +141,7 @@ that changed the picture it reports the time since the frame before and the CPU 
 took, as p50, p95, p99 and the slowest, in milliseconds, and the share of those frames
 slower than a refresh at 60, 120 and 144 Hz. While an agent is connected the window also
 draws frames that change nothing, at a steady rate no faster than the display. Those count
-toward frames per second but not toward the times. The agent's own input is handled at the
+towards frames per second but not towards the times. The agent's own input is handled at the
 next of those frames, so the first change after a click waits for one: measure scrolling
 and animation, which draw frame after frame, rather than single clicks. The GPU's own time
 is not measured.

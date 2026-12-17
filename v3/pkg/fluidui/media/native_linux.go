@@ -110,7 +110,7 @@ var loadGStreamer = sync.OnceValues(func() (*gstAPI, error) {
 		if errPointer != nil {
 			a.errorFree(errPointer)
 		}
-		return nil, fmt.Errorf("GStreamer initialization failed")
+		return nil, fmt.Errorf("GStreamer initialisation failed")
 	}
 	return a, nil // The native libraries remain loaded for the process lifetime.
 })

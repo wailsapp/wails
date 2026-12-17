@@ -83,7 +83,7 @@ func TestMotionLogoDensityPreservesExistingParticles(t *testing.T) {
 	for _, count := range []int{64, 600, 1800, 4096, 12000, 16384} {
 		for index := range count {
 			if got, want := motionLogoPoint(index, count), motionLogoPoint(index, 16384); got != want {
-				t.Fatalf("particle %d moved or changed color at density %d", index, count)
+				t.Fatalf("particle %d moved or changed colour at density %d", index, count)
 			}
 		}
 	}

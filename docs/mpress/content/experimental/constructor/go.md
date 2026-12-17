@@ -10,6 +10,8 @@ Views never contain logic. They name Go state and actions, and Wails connects th
 ![The Save button's Properties: its label, variant and bindings, and its Click event, which calls preferences.save](/assets/constructor/events-dark.webp?theme=dark)
 ![The Save button's Properties: its label, variant and bindings, and its Click event, which calls preferences.save](/assets/constructor/events-light.webp?theme=light)
 
+## Bind properties and actions
+
 Add a counter to `views/preferences.go`. There are two new fields in the struct, and one
 new method below it:
 

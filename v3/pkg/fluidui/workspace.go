@@ -6,7 +6,7 @@ import (
 )
 
 // The motion a workspace starts with, measured against panel moves that feel right:
-// neighbors spend a third of a second making room, once the target has settled.
+// neighbours spend a third of a second making room, once the target has settled.
 const (
 	DockAnimationDuration = 320 * time.Millisecond
 	DockDropSettle        = 150 * time.Millisecond

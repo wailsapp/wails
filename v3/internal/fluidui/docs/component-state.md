@@ -13,7 +13,7 @@ graph/viewport. Trees, virtual lists/grids, rich text and Borealis data grids
 register their controller state through the same provider interface. A data
 grid also recreates an active cell editor before its draft/history is restored.
 
-This is a state transfer API, not a serialization format or a clone of a live
+This is a state transfer API, not a serialisation format or a clone of a live
 widget. GPU resources, native handles, callbacks, animation clocks, pointer
 capture, focus and popup lifetimes belong to the new window. Application-owned
 data sources and services remain the factory's responsibility. Scroll offsets
@@ -51,7 +51,7 @@ disposed and the original source stays mounted.
 content. `UI.RestoreComponentState(rootID, snapshot)` restores it into a freshly
 mounted equivalent subtree. Call both on the UI goroutine. Restore does not
 select or focus the component and does not emit action events. An error may
-leave the destination partially initialized; discard that destination. Docking
+leave the destination partially initialised; discard that destination. Docking
 already handles that rollback.
 
 Snapshots can be restored repeatedly. Editing one restored component must not

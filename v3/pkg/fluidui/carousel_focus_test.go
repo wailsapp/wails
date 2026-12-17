@@ -233,7 +233,7 @@ func TestCarouselFocusPopoverBoundary(t *testing.T) {
 		t.Fatal("focus reveal crossed the popover boundary")
 	}
 	if !ui.FocusWidget("after") || popup.Open {
-		t.Fatal("carousel reveal changed existing non-modal outside-focus behavior")
+		t.Fatal("carousel reveal changed existing non-modal outside-focus behaviour")
 	}
 }
 

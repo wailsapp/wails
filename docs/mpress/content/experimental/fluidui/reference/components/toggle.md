@@ -91,6 +91,6 @@ type IconSlots struct {
 }
 ```
 
-IconSlots composes Lucide icons before and after a component's text. It is the preferred way to put an icon in a component: the icons are typed lucide.Icon values checked when the code compiles. Element.Icon(name) does the same from a string name, and NewIcon makes an icon that stands on its own. The component owns size, spacing, state colors and disabled opacity. For a control that shows only its icon, set IconOnly on ButtonProps or ToggleProps. Options overrides the icons' color or stroke, not the label's appearance. Typed icons require the GPU IconBackend, just like Renderer.DrawIcon.
+IconSlots composes Lucide icons before and after a component's text. It is the preferred way to put an icon in a component: the icons are typed lucide.Icon values checked when the code compiles. Element.Icon(name) does the same from a string name, and NewIcon makes an icon that stands on its own. The component owns size, spacing, state colours and disabled opacity. For a control that shows only its icon, set IconOnly on ButtonProps or ToggleProps. Options overrides the icons' colour or stroke, not the label's appearance. Typed icons require the GPU IconBackend, just like Renderer.DrawIcon.
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewToggle`, with any name above.

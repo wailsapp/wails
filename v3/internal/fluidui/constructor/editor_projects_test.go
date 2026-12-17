@@ -198,7 +198,7 @@ func TestSaveAsProtectsExistingProjectsUntilReplaceIsConfirmed(t *testing.T) {
 	}
 	e.resolveSaveAs(false)
 	if e.Path != current || !e.Document.Dirty() {
-		t.Fatal("canceling overwrite changed the active document")
+		t.Fatal("cancelling overwrite changed the active document")
 	}
 	if err := e.RequestSaveAs(target); err != nil {
 		t.Fatal(err)

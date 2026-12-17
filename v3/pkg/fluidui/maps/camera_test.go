@@ -16,7 +16,7 @@ func TestCameraScreenRoundTrip(t *testing.T) {
 	camera := testCamera()
 	center := camera.ScreenPoint(camera.Center)
 	if math.Abs(center.X-500) > 1e-6 || math.Abs(center.Y-350) > 1e-6 {
-		t.Fatalf("center projected to %v", center)
+		t.Fatalf("centre projected to %v", center)
 	}
 	point := Point{X: 321, Y: 654}
 	back := camera.ScreenPoint(camera.LocationAt(point))
@@ -39,7 +39,7 @@ func TestCameraPanAndZoomAnchor(t *testing.T) {
 	}
 	panned := camera.PanBy(120, -40)
 	if panned.Zoom != camera.Zoom || panned.Center == camera.Center {
-		t.Fatalf("pan did not move the center: %+v", panned)
+		t.Fatalf("pan did not move the centre: %+v", panned)
 	}
 	restored := panned.PanBy(-120, 40)
 	if math.Abs(restored.Center.Lat-camera.Center.Lat) > 1e-9 || math.Abs(NormalizeLng(restored.Center.Lng-camera.Center.Lng)) > 1e-9 {
@@ -53,7 +53,7 @@ func TestCameraFitBounds(t *testing.T) {
 	fitted := camera.FitBounds(bounds, .1)
 	view := fitted.ViewBounds()
 	if !view.Contains(bounds.Center()) {
-		t.Fatalf("fitted view %+v does not contain center", view)
+		t.Fatalf("fitted view %+v does not contain centre", view)
 	}
 	if fitted.Zoom < 10 || fitted.Zoom > 15 {
 		t.Fatalf("unexpected fitted zoom %g", fitted.Zoom)
@@ -75,7 +75,7 @@ func TestCameraForPlace(t *testing.T) {
 		t.Fatalf("place zoom = %g", camera.Zoom)
 	}
 	if !camera.ViewBounds().Contains(place.LatLng) {
-		t.Fatal("place center is not visible")
+		t.Fatal("place centre is not visible")
 	}
 	point := Place{Name: "Nowhere", LatLng: LatLng{Lat: 0, Lng: 0}, Type: "town"}
 	if got := CameraForPlace(point, 800, 600); math.Abs(got.Zoom-12) > 1e-9 {

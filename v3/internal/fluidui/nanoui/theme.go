@@ -1,7 +1,7 @@
 // Package nanoui provides a NanoUI-inspired native widget set for FluidUI.
 //
 // Its widgets deliberately live apart from the FluidUI and Nova component
-// catalogs. They compose the lower-level FluidUI renderer, layout, input and
+// catalogues. They compose the lower-level FluidUI renderer, layout, input and
 // accessibility primitives directly, and use semantic theme tokens so the
 // restrained macOS-inspired surfaces remain legible in light and dark modes.
 package nanoui

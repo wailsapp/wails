@@ -8,7 +8,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/paintcolor"
 )
 
-// Theme is a complete, value-based palette. Start with a preset and customize
+// Theme is a complete, value-based palette. Start with a preset and customise
 // its fields. Colors are unpremultiplied sRGB; alpha is preserved. Theme values
 // can be copied and compared, and never share mutable maps or slices.
 type Theme struct {
@@ -68,7 +68,7 @@ func (t Theme) Lit() bool {
 	return false
 }
 
-// ThemeMode selects an explicit color scheme. Applications may resolve an OS
+// ThemeMode selects an explicit colour scheme. Applications may resolve an OS
 // preference themselves and apply the corresponding theme on the UI goroutine.
 type ThemeMode uint8
 
@@ -77,7 +77,7 @@ const (
 	DarkMode
 )
 
-// RGB returns an opaque color from a 24-bit hexadecimal RGB value.
+// RGB returns an opaque colour from a 24-bit hexadecimal RGB value.
 func RGB(value uint32) color.NRGBA {
 	return color.NRGBA{uint8(value >> 16), uint8(value >> 8), uint8(value), 255}
 }

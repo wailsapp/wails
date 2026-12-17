@@ -17,7 +17,7 @@ import (
 //
 // Every surface here is drawn from the active theme tokens, so the same
 // composition works for the graphite dark palette and the porcelain light one.
-// Cards are flat with a fine border and a soft shadow; color lives in the data,
+// Cards are flat with a fine border and a soft shadow; colour lives in the data,
 // not in decorative glass gradients.
 const (
 	dashboardRowHeight      = 268
@@ -44,7 +44,7 @@ func (d *Demo) dashboardTop() fluidui.Element {
 		d.welcomeCard(), d.profileCard())
 }
 
-// dashboardSecondary is the reference's second band: a colorful activity panel
+// dashboardSecondary is the reference's second band: a colourful activity panel
 // and the compact integration list.
 func (d *Demo) dashboardSecondary() fluidui.Element {
 	return fluidui.NewFlex("dash-secondary", fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart},
@@ -60,7 +60,7 @@ func (d *Demo) welcomeCard() fluidui.Element {
 	return e
 }
 
-// paintGlassCard keeps catalog groups on one plane. Floating overlays own
+// paintGlassCard keeps catalogue groups on one plane. Floating overlays own
 // elevation; content and spacing establish the hierarchy within each group.
 func paintGlassCard(r *fluidui.Renderer, b fluidui.Rect, radius float64, accent color.NRGBA) {
 	t := r.Theme
@@ -133,7 +133,7 @@ func paintStatTile(r *fluidui.Renderer, b fluidui.Rect, stat dashboardStat, comp
 		radius = 10
 	}
 	// The tile is a quiet inset inside the welcome card: a flat tint, one
-	// hairline, no shadow or gradient. The icon square is the only color block.
+	// hairline, no shadow or gradient. The icon square is the only colour block.
 	r.Fill(b, radius, mixTone(t.Card, t.Background, chooseAmount(t.Dark, .22, .02)))
 	r.Border(b, radius, 1, mixTone(t.Border, t.Background, .30))
 
@@ -521,7 +521,7 @@ func paintServiceGlyph(r *fluidui.Renderer, b fluidui.Rect, glyph int, ink color
 
 // dashboardTertiary is the reference's third band: a real schedule calendar and
 // a project-tasks table. Both cards keep the same quiet surface language as the
-// opening rows; color lives in the calendar range and the task status chips.
+// opening rows; colour lives in the calendar range and the task status chips.
 func (d *Demo) dashboardTertiary() fluidui.Element {
 	return fluidui.NewFlex("dash-tertiary", fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart},
 		d.scheduleCard(), d.tasksCard())

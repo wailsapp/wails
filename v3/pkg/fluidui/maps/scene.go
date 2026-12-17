@@ -6,7 +6,7 @@ import (
 )
 
 // MarkerKind selects the marker's visual treatment. The kind is presentation
-// intent; native and HTML renderers choose the matching shape and colors.
+// intent; native and HTML renderers choose the matching shape and colours.
 type MarkerKind string
 
 const (
@@ -39,7 +39,7 @@ type MarkerPlacement struct {
 }
 
 // Scene is the renderer-neutral description of one map frame. Both the native
-// painter and the HTML serializer consume the same placement list.
+// painter and the HTML serialiser consume the same placement list.
 type Scene struct {
 	Camera                Camera
 	Tiles                 []TilePlacement

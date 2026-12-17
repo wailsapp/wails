@@ -41,7 +41,7 @@ NewIcon shows one Lucide icon on its own. Its natural size is 24×24. To put an 
 ```go
 type IconOptions struct {
 	// Nil inherits Theme.Foreground. A ThemeColor is read from the theme as the icon
-	// draws, so it follows a theme change. Explicit transparent colors draw nothing.
+	// draws, so it follows a theme change. Explicit transparent colours draw nothing.
 	Color color.Color
 	// Zero selects Lucide's default 2; negative or nonfinite widths draw nothing.
 	StrokeWidth float64

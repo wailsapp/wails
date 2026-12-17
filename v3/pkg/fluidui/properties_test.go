@@ -171,10 +171,10 @@ func TestSyntaxSpans(t *testing.T) {
 		}
 	}
 	if _, ok := got["go"]; ok {
-		t.Error("a function name was colored")
+		t.Error("a function name was coloured")
 	}
 	if _, ok := got["9"]; ok {
-		t.Error("a digit inside a word was colored as a number")
+		t.Error("a digit inside a word was coloured as a number")
 	}
 }
 

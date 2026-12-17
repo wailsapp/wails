@@ -98,7 +98,7 @@ func TestPresetTimingAndKnownFrames(t *testing.T) {
 func TestEveryPresetSamplesFinitely(t *testing.T) {
 	for _, preset := range Presets() {
 		if len(preset.Keyframes) == 0 || preset.Keyframes[0].At != 0 || preset.Keyframes[len(preset.Keyframes)-1].At != 1 {
-			t.Fatalf("%s has unnormalized endpoints: %+v", preset.Name, preset.Keyframes)
+			t.Fatalf("%s has unnormalised endpoints: %+v", preset.Name, preset.Keyframes)
 		}
 		animation := preset.Animation()
 		duration := animation.Duration()

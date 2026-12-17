@@ -164,7 +164,7 @@ func Targets() []Target {
 				{ID: "darwin.certificate", Label: "Certificate file", Tip: "A .p12 file, for signing without the keychain. Its password stays in your keychain or environment", Kind: Path, Places: signing("darwin", "certificate"), Global: []string{"signing", "darwin", "p12Path"}, Signing: true, Task: true},
 				{ID: "darwin.entitlements", Label: "Entitlements", Tip: "A .plist of entitlements", Kind: Path, Places: signing("darwin", "entitlements"), Global: []string{"signing", "darwin", "entitlements"}, Signing: true, Task: true},
 			}},
-			{ID: "notarization", Title: "Notarising", Note: "With Sign on, Package notarizes once a keychain profile or an API key is set here", Fields: []Field{
+			{ID: "notarization", Title: "Notarising", Note: "With Sign on, Package notarises once a keychain profile or an API key is set here", Fields: []Field{
 				{ID: "darwin.keychain_profile", Label: "Keychain profile", Tip: "The name given to xcrun notarytool store-credentials", Kind: Text, Places: notary("credential"), Global: []string{"signing", "darwin", "keychainProfile"}, Signing: true, Task: true, Needs: []string{"xcode-tools"}},
 				{ID: "darwin.api_key", Label: "API key file", Tip: "An App Store Connect .p8 key, instead of a keychain profile", Kind: Path, Places: notary("api_key"), Global: []string{"signing", "darwin", "apiKeyPath"}, Signing: true, Task: true},
 				{ID: "darwin.key_id", Label: "API key ID", Kind: Text, Places: notary("key_id"), Global: []string{"signing", "darwin", "apiKeyID"}, Signing: true, Task: true},

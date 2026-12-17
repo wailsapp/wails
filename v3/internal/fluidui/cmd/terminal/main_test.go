@@ -34,7 +34,7 @@ func TestTerminalShellEnvironmentAdvertisesColorSupport(t *testing.T) {
 		values[key] = append(values[key], value)
 	}
 	if _, exists := values["NO_COLOR"]; exists {
-		t.Fatal("inherited NO_COLOR disables colors in the color-capable terminal")
+		t.Fatal("inherited NO_COLOR disables colours in the color-capable terminal")
 	}
 	for key, want := range map[string]string{"TERM": "xterm-256color", "COLORTERM": "truecolor"} {
 		if got := values[key]; len(got) != 1 || got[0] != want {

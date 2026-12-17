@@ -8,7 +8,7 @@ import (
 )
 
 // Neutral surfaces keep attention on the document or data. Iris identifies
-// actions and selection in both modes; warm colors remain available for status.
+// actions and selection in both modes; warm colours remain available for status.
 const (
 	darkBackground            = 0x24272e
 	darkForeground            = 0xf0f1f4
@@ -42,7 +42,7 @@ const (
 	lightDestructive      = 0xc03d54
 )
 
-// Dark returns FluidUI's graphite palette. Values are copies; customize them
+// Dark returns FluidUI's graphite palette. Values are copies; customise them
 // before passing the theme to a renderer or Game.SetTheme.
 func Dark() fluidui.Theme {
 	t := fluidui.NeutralDark()

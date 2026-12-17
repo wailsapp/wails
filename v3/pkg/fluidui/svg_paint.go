@@ -254,7 +254,7 @@ type svgRasterCache struct {
 	width, height int
 	ink           color.NRGBA
 	bitmap        *Bitmap
-	colors        []*Bitmap // a sweep's clip, in each of its colors
+	colors        []*Bitmap // a sweep's clip, in each of its colours
 }
 
 func (d *svgDocument) rasterPixels(item *svgItem, width, height int, ink color.NRGBA) ([][4]float64, error) {
@@ -505,7 +505,7 @@ func (d *svgDocument) paint(r *Renderer, dest Rect, t float64, reduced bool, ink
 					px1, py1 := place(x1, y1)
 					at = Rect{X: px0, Y: py0, W: px1 - px0, H: py1 - py0}
 				}
-				// At rest on the pixel grid, it is the picture as rasterized, not a resampled copy.
+				// At rest on the pixel grid, it is the picture as rasterised, not a resampled copy.
 				if math.Abs(at.W-whole.W) < 1e-6 && math.Abs(at.H-whole.H) < 1e-6 {
 					pixel := 1 / r.Scale()
 					at = Rect{X: math.Round(at.X/pixel) * pixel, Y: math.Round(at.Y/pixel) * pixel, W: float64(width) * pixel, H: float64(height) * pixel}
@@ -614,7 +614,7 @@ func svgGrow(r Rect, x, y float64) Rect {
 }
 
 // drawSweep draws a filled rectangle that moves under a still clip path: the clip's
-// shape in each of the rectangle's colors, a strip at a time.
+// shape in each of the rectangle's colours, a strip at a time.
 func (d *svgDocument) drawSweep(r *Renderer, item *svgItem, t float64, moved VectorMatrix, alpha float64, ink color.NRGBA,
 	place func(x, y float64) (float64, float64), unit float64, width, height int, whole Rect, masked func(Rect, func())) error {
 	s := item.sweep
@@ -633,7 +633,7 @@ func (d *svgDocument) drawSweep(r *Renderer, item *svgItem, t float64, moved Vec
 			colors = append(colors, stop.Color)
 		}
 	}
-	// The clip's shape, once in each color.
+	// The clip's shape, once in each colour.
 	c := item.cached
 	if c == nil || c.width != width || c.height != height || c.ink != ink || len(c.colors) != len(colors) {
 		c = &svgRasterCache{width: width, height: height, ink: ink}
@@ -689,7 +689,7 @@ func (d *svgDocument) drawSweep(r *Renderer, item *svgItem, t float64, moved Vec
 				if clip.W <= 0 || clip.H <= 0 {
 					continue
 				}
-				// Which two colors it is between there, and how far.
+				// Which two colours it is between there, and how far.
 				lower, upper, f := 0, 0, 0.
 				if g != nil {
 					x, y := mid, box.Y+box.H/2
@@ -816,7 +816,7 @@ func (d *svgDocument) rasterize(width, height int, ink color.NRGBA) (*Bitmap, er
 			over(svgPixels(width, height, view, d.layers(fills, ink, 1)), alpha, weight)
 		case svgSweep:
 			// A sweep that has ended has gone by; one at rest shows the rectangle's
-			// color under the clip.
+			// colour under the clip.
 			continue
 		}
 	}

@@ -17,7 +17,7 @@ const bgraFormat = 0x42475241
 
 // avPlayer delegates demux, decoding, audio and playback time to AVFoundation.
 // Polling avoids callbacks retaining Go objects after Close. Native operations
-// are serialized; no new C bridge, helper process or AVPlayerLayer is involved.
+// are serialised; no new C bridge, helper process or AVPlayerLayer is involved.
 type avPlayer struct {
 	mu                   sync.Mutex
 	api                  *videoAPI

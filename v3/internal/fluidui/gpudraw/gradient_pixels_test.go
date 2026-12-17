@@ -57,7 +57,7 @@ func TestMaterialGradientGPU(t *testing.T) {
 }
 
 // TestSurfaceGradientsMatchTheCPU holds the picture wails3 shot draws to what a window
-// draws, for each way of placing a gradient, over a color and with transparency in it.
+// draws, for each way of placing a gradient, over a colour and with transparency in it.
 func TestSurfaceGradientsMatchTheCPU(t *testing.T) {
 	const size, scale = 64, 2.
 	red, blue, green := color.NRGBA{R: 255, A: 255}, color.NRGBA{B: 255, A: 255}, color.NRGBA{G: 200, A: 255}
@@ -68,7 +68,7 @@ func TestSurfaceGradientsMatchTheCPU(t *testing.T) {
 		"stops":       {Fill: fluidui.LinearFill(120, red, fluidui.Stop(.2, green), fluidui.Stop(.7, green), blue)},
 		"hard stop":   {Fill: fluidui.LinearFill(90, red, fluidui.Stop(.5, red), fluidui.Stop(.5, blue), blue)},
 		"transparent": {Fill: fluidui.LinearFill(200, red, clear)},
-		"over color":  {Fill: fluidui.LinearFill(0, clear, blue).Over(fluidui.Solid(green))},
+		"over colour": {Fill: fluidui.LinearFill(0, clear, blue).Over(fluidui.Solid(green))},
 		"radial":      {Fill: fluidui.RadialFill(red, green, blue)},
 		"radial fade": {Fill: fluidui.RadialFill(blue, clear)},
 		"circle":      {Fill: fluidui.Paint{Gradient: &fluidui.Gradient{Kind: fluidui.CircleGradient, X0: .3, Y0: .6, X1: .8, Stops: []fluidui.ColorStop{{Color: red}, {Offset: 1, Color: blue}}}}},
@@ -90,7 +90,7 @@ func TestSurfaceGradientsMatchTheCPU(t *testing.T) {
 				t.Fatal(err)
 			}
 			picture := cpu.Image()
-			// A pixel's edge is left out: there the two rasterizers cover it differently,
+			// A pixel's edge is left out: there the two rasterisers cover it differently,
 			// which has nothing to do with the gradient.
 			inside := func(x, y int) bool {
 				px, py := (float64(x)+.5)/scale, (float64(y)+.5)/scale
@@ -113,7 +113,7 @@ func TestSurfaceGradientsMatchTheCPU(t *testing.T) {
 					c := picture.RGBAAt(x, y)
 					want := gpu.at(x, y)
 					for i, v := range [4]int{int(c.R), int(c.G), int(c.B), int(c.A)} {
-						// The edge of a stroke is the rasterizers' again.
+						// The edge of a stroke is the rasterisers' again.
 						if style.BorderWidth > 0 && (want[3] < 255 || c.A < 255) {
 							continue
 						}

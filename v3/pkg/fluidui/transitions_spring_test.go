@@ -36,7 +36,7 @@ func TestSpringRetargetKeepsVelocity(t *testing.T) {
 	var tw tween
 	tw.step(0, 0, timing)
 	tw.step(1, 0, timing)
-	for i := 1; i <= 6; i++ { // 0.1 s: moving fast toward 1
+	for i := 1; i <= 6; i++ { // 0.1 s: moving fast towards 1
 		tw.step(1, float64(i)/60, timing)
 	}
 	at, speed := tw.value, tw.velocity

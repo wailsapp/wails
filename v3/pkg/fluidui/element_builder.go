@@ -190,8 +190,8 @@ func (e Element) Radius(r float64) Element {
 	return e.mutate(func(w *Widget) { w.ImageRadius = r }).restyle(SurfaceRadius, func(style *SurfaceStyle) { style.Radius = r })
 }
 
-// Background paints any element's box: fluidui.Solid(color), fluidui.LinearFill(angle,
-// colors...), fluidui.RadialFill(colors...), fluidui.BitmapFill(bitmap) or fluidui.TileFill(bitmap).
+// Background paints any element's box: fluidui.Solid(colour), fluidui.LinearFill(angle,
+// colours...), fluidui.RadialFill(colours...), fluidui.BitmapFill(bitmap) or fluidui.TileFill(bitmap).
 // On a widget that paints a panel, such as a Card, Dialog, Sheet, Popover or HoverCard,
 // it replaces the fill alone: the skin's border, shadow and rounding stay, in any skin
 // and either mode, unless Border, Shadow or Radius replace them too. It changes neither

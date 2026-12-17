@@ -43,13 +43,13 @@ func TestCollapsibleReviewCancelsSpecializedPointerCaptures(t *testing.T) {
 				}
 			}
 			if !captured() {
-				t.Fatal("fixture did not start specialized capture")
+				t.Fatal("fixture did not start specialised capture")
 			}
 			if err := ui.SetCollapsibleOpen(root.ID, false); err != nil {
 				t.Fatal(err)
 			}
 			if captured() {
-				t.Fatal("closing content retained its specialized pointer capture")
+				t.Fatal("closing content retained its specialised pointer capture")
 			}
 		})
 	}

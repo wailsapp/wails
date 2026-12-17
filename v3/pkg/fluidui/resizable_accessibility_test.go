@@ -200,6 +200,6 @@ func TestResizableSemanticScrollRevealUsesGenericRequest(t *testing.T) {
 		t.Fatalf("fixture does not expose offscreen separator reveal: %+v", node)
 	}
 	if !app.PerformAccessibilityAction(node.ID, AccessibilityScrollIntoView) || scroll.Widget.ScrollY <= 0 || separatorNode(t, app, 0).Offscreen {
-		t.Fatal("specialized resize dispatch swallowed the generic scroll-reveal action")
+		t.Fatal("specialised resize dispatch swallowed the generic scroll-reveal action")
 	}
 }

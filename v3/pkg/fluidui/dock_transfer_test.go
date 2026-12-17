@@ -53,10 +53,10 @@ func TestDockNativeTransferUsesFactoriesAndPreservesApplicationState(t *testing.
 		return DockContent{Element: element, Mounted: func() error {
 			mounted++
 			if sourceUI.byID[initial.ID] != initial || removed != 0 {
-				t.Fatal("source retired before destination initialized")
+				t.Fatal("source retired before destination initialised")
 			}
 			if target.byID[initial.ID] != element.Widget {
-				t.Fatal("initializer ran before destination registration")
+				t.Fatal("initialiser ran before destination registration")
 			}
 			return nil
 		}}, nil
@@ -125,7 +125,7 @@ func TestDockNativeTransferFailureLeavesSourceAndDestinationIntact(t *testing.T)
 						if err := target.AddChildTree(id, Input("added-in-initializer")); err != nil {
 							return err
 						}
-						return errors.New("initializer failure")
+						return errors.New("initialiser failure")
 					}
 					return nil
 				}}, nil

@@ -7,7 +7,7 @@ import (
 )
 
 // wails-logo.svg is the animated Wails logo, with its letters in currentColor so
-// that they take the theme's text color.
+// that they take the theme's text colour.
 //
 //go:embed wails-logo.svg
 var wailsLogoSVG []byte

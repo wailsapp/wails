@@ -193,7 +193,7 @@ func (m *carouselMotion) wrap() {
 }
 
 // Callbacks may remove or replace later entries in this captured widget slice.
-// Ordinary widget effects run afterward over the resulting current tree.
+// Ordinary widget effects run afterwards over the resulting current tree.
 func (ui *UI) stepCarouselMotions() bool {
 	changed := false
 	for _, w := range append([]*Widget(nil), ui.widgets...) {

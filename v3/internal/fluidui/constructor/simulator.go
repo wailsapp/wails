@@ -25,7 +25,7 @@ type SimulatedRule struct {
 }
 
 // Constructor platform names used by platform conditions and the editor's
-// target-platform selector. They are editor targets, not serialized project
+// target-platform selector. They are editor targets, not serialised project
 // state, so changing one never edits or dirties the document.
 var constructorPlatformNames = []string{"macos", "windows", "linux", "ios", "android"}
 

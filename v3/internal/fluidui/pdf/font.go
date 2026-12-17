@@ -75,7 +75,7 @@ func (r *renderer) loadFont(dict *Object) *pdfFont {
 // loadProgram reads an embedded font program. FontFile2 normally contains
 // TrueType or OpenType outlines. FontFile3 carries OpenType or a bare CFF
 // (Type1C/CIDFontType0C) program; bare CFF is wrapped in a minimal SFNT so the
-// existing sfnt/opentype rasterizer can consume its Type 2 charstrings.
+// existing sfnt/opentype rasteriser can consume its Type 2 charstrings.
 func (f *pdfFont) loadProgram(dict *Object) {
 	if f.descriptor == nil {
 		return

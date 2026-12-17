@@ -24,7 +24,7 @@ func (r *Renderer) applyTheme(theme Theme) {
 }
 
 // withSurface selects the foreground appropriate to the current component
-// surface. A copy keeps scoped colors from leaking into sibling components.
+// surface. A copy keeps scoped colours from leaking into sibling components.
 func (r *Renderer) withSurface(surface themeSurface, draw func()) {
 	if surface == defaultSurface {
 		draw()

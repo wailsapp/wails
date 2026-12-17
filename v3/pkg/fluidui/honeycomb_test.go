@@ -90,7 +90,7 @@ func TestHoneycombLayoutFitsSmallAndRegularDatasets(t *testing.T) {
 			halfWidth := math.Sqrt(3) * layout.radius / 2
 			for i, center := range layout.centers {
 				if !finite(center[0]) || !finite(center[1]) {
-					t.Fatalf("non-finite center %v", center)
+					t.Fatalf("non-finite centre %v", center)
 				}
 				if center[0]-halfWidth < layout.plot.X-1 || center[0]+halfWidth > layout.plot.X+layout.plot.W+1 ||
 					center[1]-layout.radius < layout.plot.Y-1 || center[1]+layout.radius > layout.plot.Y+layout.plot.H+1 {
@@ -307,7 +307,7 @@ func TestHoneycombSubmitsNativeTileGeometry(t *testing.T) {
 			ui.Draw(r)
 			assertOnlyGPUStorage(t, r)
 			if g.bitmaps != 0 {
-				t.Fatal("honeycomb rasterized a bitmap")
+				t.Fatal("honeycomb rasterised a bitmap")
 			}
 			if g.polygons < len(options.Tiles) {
 				t.Fatalf("hexagon polygons=%d, want at least %d", g.polygons, len(options.Tiles))

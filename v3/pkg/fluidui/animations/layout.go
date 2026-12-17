@@ -5,7 +5,7 @@ import "math"
 // Rect is a renderer-neutral logical rectangle.
 type Rect struct{ X, Y, W, H float64 }
 
-// Center returns the rectangle's center.
+// Center returns the rectangle's centre.
 func (r Rect) Center() (float64, float64) { return r.X + r.W/2, r.Y + r.H/2 }
 
 // Flip captures a First/Last rectangle pair for a layout (FLIP) animation.
@@ -31,7 +31,7 @@ func (f Flip) Inverted() Props {
 		p = p.WithScaleY(f.First.H / f.Last.H)
 	}
 	// Transform origins are the element's top-left for FLIP, so the inverted
-	// position is exact rather than scaling about the center.
+	// position is exact rather than scaling about the centre.
 	p = p.WithOrigin(0, 0)
 	return p
 }

@@ -30,7 +30,7 @@ func TestSyntaxColorsPreserveGlyphGeometry(t *testing.T) {
 						b.TextSpans(box, label, 16, 400, white, []fluidui.TextSpan{{Start: 0, End: 2, Color: fluidui.RGB(0xff0000)}, {Start: 2, End: len(label), Color: fluidui.RGB(0x00ff00)}})
 						colored := textImagePixels(b.Image())
 						if bytes.Equal(plain, colored) {
-							t.Fatal("colors did not reach GPU glyphs")
+							t.Fatal("colours did not reach GPU glyphs")
 						}
 						for i := 3; i < len(plain); i += 4 {
 							if plain[i] != colored[i] {
@@ -38,7 +38,7 @@ func TestSyntaxColorsPreserveGlyphGeometry(t *testing.T) {
 							}
 						}
 						if b.Stats().TextureUploads != 0 {
-							t.Fatal("recoloring uploaded new glyph textures")
+							t.Fatal("recolouring uploaded new glyph textures")
 						}
 					})
 				}

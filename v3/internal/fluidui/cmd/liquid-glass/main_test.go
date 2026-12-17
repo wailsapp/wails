@@ -52,7 +52,7 @@ func TestGlassRunRequiresExplicitBoundedSoftwareForCapture(t *testing.T) {
 	} {
 		_, err := commandForTest(t, args...)
 		if err == nil || !strings.Contains(err.Error(), "--software") {
-			t.Fatalf("invalid capture/software request %v reached graphics initialization: %v", args, err)
+			t.Fatalf("invalid capture/software request %v reached graphics initialisation: %v", args, err)
 		}
 	}
 }

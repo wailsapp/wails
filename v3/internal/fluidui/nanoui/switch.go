@@ -19,7 +19,7 @@ const (
 )
 
 // SwitchProps configures a NanoUI pill switch. Checked is the initial value;
-// the native switch behavior toggles it and reports the new value via OnChange.
+// the native switch behaviour toggles it and reports the new value via OnChange.
 type SwitchProps struct {
 	Checked  bool
 	Disabled bool
@@ -31,7 +31,7 @@ type SwitchProps struct {
 type ToggleProps = SwitchProps
 
 // NewSwitch creates a standalone NanoUI pill switch. The widget keeps the
-// native switch input, focus, keyboard and accessibility behavior; only its
+// native switch input, focus, keyboard and accessibility behaviour; only its
 // appearance is supplied by the NanoUI painter.
 func NewSwitch(id string, props SwitchProps) fluidui.Element {
 	e := fluidui.NewSwitch(id, fluidui.SwitchProps{
@@ -116,9 +116,9 @@ func paintSwitch(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState)
 	return true
 }
 
-// switchOnInk resolves the on-track color from the theme. NanoUI's light and
+// switchOnInk resolves the on-track colour from the theme. NanoUI's light and
 // dark palettes define the second chart token as the system success green used
-// by its toggle, so the port stays on theme values rather than fixed colors.
+// by its toggle, so the port stays on theme values rather than fixed colours.
 func switchOnInk(theme fluidui.Theme) color.NRGBA { return theme.Chart[1] }
 
 // switchKnobInk matches the reference knob: white in the light palette and the

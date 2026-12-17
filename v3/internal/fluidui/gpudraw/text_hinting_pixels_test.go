@@ -34,7 +34,7 @@ func TestHintedGlyphTexturePhasesAndReuse(t *testing.T) {
 		for _, shift := range []int{-3, 1, 8} {
 			got, box := f.glyphImage(glyph, float64(phase)/4+float64(shift))
 			if got != img || box != bounds.Add(image.Pt(shift, 0)) {
-				t.Fatal("integer movement rasterized a new glyph")
+				t.Fatal("integer movement rasterised a new glyph")
 			}
 		}
 	}
@@ -71,11 +71,11 @@ func TestHintedTextPreservesColorGlyphs(t *testing.T) {
 			captures = append(captures, textImagePixels(b.Image()))
 		}
 		if !bytes.Equal(captures[0], captures[1]) {
-			t.Fatalf("hinting changed colored glyph %q", label)
+			t.Fatalf("hinting changed coloured glyph %q", label)
 		}
 	}
 	if len(hinted.text.hinted.glyphs) != 0 {
-		t.Fatal("color glyph entered monochrome cache")
+		t.Fatal("colour glyph entered monochrome cache")
 	}
 }
 
@@ -113,19 +113,19 @@ func TestHintedTextLayerResizeAndRasterizationFailure(t *testing.T) {
 	if b.Stats().TextureUploads != uploads {
 		t.Fatal("resize discarded hinted glyphs")
 	}
-	// Simulate a failed native rasterizer on an uncached glyph: drawing still
+	// Simulate a failed native rasteriser on an uncached glyph: drawing still
 	// uses the portable outline and records the failure for the application.
 	b.text.hinted.sources[b.text.source].Close()
 	fallback := paint(b, "Z")
 	if b.FontHintingError() == nil {
-		t.Fatal("missing rasterization error")
+		t.Fatal("missing rasterisation error")
 	}
 	saved := b.text.hinted
 	b.text.hinted = nil
 	portable := paint(b, "Z")
 	b.text.hinted = saved
 	if !bytes.Equal(fallback, portable) {
-		t.Fatal("rasterization failure lost text")
+		t.Fatal("rasterisation failure lost text")
 	}
 }
 

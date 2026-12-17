@@ -11,7 +11,7 @@ type gpuBackendGradient interface {
 	FillVerticalGradient(Rect, float64, color.Color, color.Color)
 }
 
-// FillVerticalGradient interpolates premultiplied colors from top to bottom.
+// FillVerticalGradient interpolates premultiplied colours from top to bottom.
 // The native GPU backend batches gradient geometry with ordinary shapes.
 func (r *Renderer) FillVerticalGradient(b Rect, radius float64, top, bottom color.Color) {
 	if !validRenderBounds(b) || !finite(radius) {

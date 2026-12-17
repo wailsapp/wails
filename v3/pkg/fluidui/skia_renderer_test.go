@@ -110,7 +110,7 @@ func TestSkiaDisabledControlPreservesLCDText(t *testing.T) {
 		}
 	}
 	if colored == 0 {
-		t.Fatal("opacity layer converted LCD glyph edges to grayscale")
+		t.Fatal("opacity layer converted LCD glyph edges to greyscale")
 	}
 }
 
@@ -119,9 +119,9 @@ func TestSkiaDarkDestructiveColor(t *testing.T) {
 	r.Theme = NeutralDark()
 	r.Clear()
 	r.Button(Rect{20, 20, 108, 36}, "", Destructive, State{})
-	// Measured from the unchanged Chromium reference: CSS Oklch color at
+	// Measured from the unchanged Chromium reference: CSS Oklch colour at
 	// 60% opacity, composited into sRGB without premature gamut clipping.
 	if p := r.Image().RGBAAt(60, 30); p != (color.RGBA{158, 64, 66, 255}) {
-		t.Fatalf("destructive CSS color was clipped or rounded before compositing: %v", p)
+		t.Fatalf("destructive CSS colour was clipped or rounded before compositing: %v", p)
 	}
 }

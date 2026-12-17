@@ -21,9 +21,9 @@ at, so content has nothing to lay out when it does.
 `Activate`, `Reorder`, `Float`, `FloatGroup`, `SetVisible`, `Zoom`, `ZoomGroup`,
 and `Unzoom` provide the same operations to application commands. The legacy
 `Move(panel, Left/Right)` API preserves side-column layouts and leaves unrelated
-custom groups intact once the layout has been customized.
+custom groups intact once the layout has been customised.
 
-A panel registered with `Side: Bottom` starts under the center panel, so the side
+A panel registered with `Side: Bottom` starts under the centre panel, so the side
 columns keep their height. `SetAvailable(panel, false)` withdraws a panel that does
 not apply for now from the layout and the tray; it is not saved, unlike `SetVisible`.
 
@@ -42,7 +42,7 @@ rectangle. Preferred widths and floating bounds survive temporary small windows.
 All methods and callbacks run on the UI update goroutine.
 
 Committed docking and zooming animate as the dock does. Set `workspace.Transition`
-to customize or disable that timing;
+to customise or disable that timing;
 `UI.ReducedMotion` overrides it. Pointer resizing and viewport changes remain
 immediate. Use `ContentBounds(panelID)` when reflowing application children:
 it returns target geometry, while `UI.Bounds` returns the currently displayed

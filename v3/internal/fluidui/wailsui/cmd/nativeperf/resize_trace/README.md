@@ -9,7 +9,7 @@ clock brackets rather than guessing a clock conversion.
 The runtime file also records scheduler/GC events for deeper inspection.
 
 Go's parsed debug output repeats full stack dumps and can be much larger than
-the binary trace. Keep the event headers consumed by this analyzer:
+the binary trace. Keep the event headers consumed by this analyser:
 
 ```sh
 set -o pipefail
@@ -17,9 +17,9 @@ go tool trace -d=parsed /absolute/run.trace |
   rg '^M=.* (RegionBegin|RegionEnd|Log) ' > /absolute/run.events.txt
 ```
 
-Wait for that pipeline to exit successfully before analyzing its output. Filtering
+Wait for that pipeline to exit successfully before analysing its output. Filtering
 removes unconsumed scheduler/stack dumps; it retains all region and log headers,
-including the clock anchors. The analyzer also streams an unfiltered parsed file
+including the clock anchors. The analyser also streams an unfiltered parsed file
 when necessary, without retaining its stack dumps in memory.
 
 The private-display driver supplies the exact owned process/window and sync

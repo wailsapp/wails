@@ -39,7 +39,7 @@ func projectJSON(t *testing.T, p *viewdoc.Project) string {
 
 func TestPrototypeSettingsRoundTrip(t *testing.T) {
 	// Generated unchanged from upstream templates.Get("settings-hub") at the
-	// catalog's pinned revision; it includes three windows, ten rules and menus.
+	// catalogue's pinned revision; it includes three windows, ten rules and menus.
 	source, err := os.ReadFile("testdata/settings-hub.json")
 	if err != nil {
 		t.Fatal(err)

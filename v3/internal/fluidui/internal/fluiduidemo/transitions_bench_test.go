@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// CPU update/layout work only; font rasterization and GPU submission are separate.
+// CPU update/layout work only; font rasterisation and GPU submission are separate.
 func BenchmarkTransitionStudioFrame(b *testing.B) {
 	d, err := NewTransitions(true)
 	if err != nil {

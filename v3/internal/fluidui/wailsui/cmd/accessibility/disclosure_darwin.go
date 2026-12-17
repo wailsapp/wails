@@ -19,7 +19,7 @@ func checkDemoDisclosure(window *wailsui.Window, frame int, checked *bool) error
 	application.InvokeSync(func() {
 		view := objc.ID(uintptr(window.Native.NativeWindow())).Send(objc.RegisterName("contentView"))
 		trigger := findNative(view, "Advanced settings", "AXDisclosureTriangle")
-		child := findNative(view, "Normalize preview audio", "AXCheckBox")
+		child := findNative(view, "Normalise preview audio", "AXCheckBox")
 		expectOpen := frame == 32 || frame == 36 || frame == 44
 		if trigger == 0 || objc.Send[bool](trigger, objc.RegisterName("isAccessibilityExpanded")) != expectOpen || (child != 0) != expectOpen {
 			failure = fmt.Errorf("disclosure state/children incorrect at frame %d", frame)

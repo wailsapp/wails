@@ -19,7 +19,7 @@ func cloneNode(n *LayoutNode) *LayoutNode {
 	return &c
 }
 
-// legacyTree makes the default arrangement. A Bottom panel sits under the center
+// legacyTree makes the default arrangement. A Bottom panel sits under the centre
 // one, so the side columns keep their full height.
 func legacyTree(s State) *LayoutNode {
 	root := &LayoutNode{ID: "columns"}

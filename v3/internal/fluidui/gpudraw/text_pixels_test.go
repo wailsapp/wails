@@ -91,7 +91,7 @@ func TestGlyphFinalPositionUsesQuarterPixelCoverage(t *testing.T) {
 			img, bounds := word.ImageAtX(.25 - word.OriginX - word.OriginOffsetX)
 			_, want := glyph.ImageAtX(.25)
 			if word.GID != glyph.GID || img != phases[1] || bounds != want || glyph != before || glyph.Image() != original {
-				t.Fatal("final positioning changed shaping or quantized its terms separately")
+				t.Fatal("final positioning changed shaping or quantised its terms separately")
 			}
 		}
 	}
@@ -149,7 +149,7 @@ func TestPositionedTextMatchesUnfilteredGlyphCopies(t *testing.T) {
 // This oracle bypasses gpudraw's atlas, textured geometry and shader. Its glyph
 // positions are copied 1:1 so any accidental second filtering fails exactly.
 // Paint and group opacity stay fractional, as the public rendering calls do.
-// The independent DrawImage path must not quantize either to an 8-bit tint.
+// The independent DrawImage path must not quantise either to an 8-bit tint.
 type textPixelOpacity struct {
 	paint float64
 	group float64
@@ -224,7 +224,7 @@ func TestScaledTexturesRetainBilinearFiltering(t *testing.T) {
 		b.Clear(color.NRGBA{})
 		b.drawTexture(texture, fluidui.Rect{W: 2, H: 2}, box, color.NRGBA{255, 255, 255, 255})
 		ref := gpu.NewImage(32, 32)
-		// DrawImage quantizes fractional destination vertices to thirds of a
+		// DrawImage quantises fractional destination vertices to thirds of a
 		// pixel. DrawTriangles preserves this test's exact preview geometry.
 		vertices := []gpu.Vertex{
 			{DstX: float32(box.X), DstY: float32(box.Y), SrcX: 0, SrcY: 0, ColorR: 1, ColorG: 1, ColorB: 1, ColorA: 1},

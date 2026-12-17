@@ -30,7 +30,7 @@ func TestMotionGPUOrderMatchesReference(t *testing.T) {
 					}
 					point := motionLogoPoint(particle.index, count)
 					if cache.samples[particle.index] != (MotionSample{X: point.x, Y: point.y, Color: particle.color}) {
-						t.Fatalf("sample %d changed source position or color", particle.index)
+						t.Fatalf("sample %d changed source position or colour", particle.index)
 					}
 				}
 			}
@@ -164,7 +164,7 @@ func TestMotionGPUDispatchPreservesBackdropClipAndFallback(t *testing.T) {
 			r.MotionField(bounds, field)
 			if test.shape == "wails" {
 				if backend.calls != 1 || backend.bounds != bounds || backend.field != field.normalized() || len(backend.samples) != 64 || len(backend.order) != 64 {
-					t.Fatal("optional backend did not receive the normalized particle batch")
+					t.Fatal("optional backend did not receive the normalised particle batch")
 				}
 				if !reflect.DeepEqual(backend.activeClips, []Rect{bounds}) || backend.priorFills != 1 || backend.priorLines != 30 {
 					t.Fatal("particle dispatch lost its clip or preceded the background/grid/registration marks")

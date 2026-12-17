@@ -121,14 +121,14 @@ func TestEveryThemeColorResolves(t *testing.T) {
 	theme := NeutralDark()
 	for c := ColorBackground; c <= ColorSidebar; c++ {
 		if c.In(theme).A == 0 {
-			t.Fatalf("theme color %d is empty", c)
+			t.Fatalf("theme colour %d is empty", c)
 		}
 		if r, g, b, a := c.RGBA(); r|g|b|a == 0 {
-			t.Fatalf("theme color %d reads as nothing", c)
+			t.Fatalf("theme colour %d reads as nothing", c)
 		}
 	}
 	if (ThemeColor(0)).In(theme) != (color.NRGBA{}) {
-		t.Fatal("no theme color resolved to something")
+		t.Fatal("no theme colour resolved to something")
 	}
 }
 
@@ -145,7 +145,7 @@ func TestResolveSurfaceLeavesTheOriginal(t *testing.T) {
 	}
 	plain := SurfaceStyle{Fill: LinearFill(90, color.Black, color.White)}
 	if resolveSurface(plain, theme).Fill.Gradient != plain.Fill.Gradient {
-		t.Fatal("a style with no theme colors was copied")
+		t.Fatal("a style with no theme colours was copied")
 	}
 }
 
@@ -157,7 +157,7 @@ func TestValidateSurfaceImagePaint(t *testing.T) {
 		"unknown image repeat":                {Fill: BitmapFill(bitmap).Repeat(9)},
 		"image fade":                          {Fill: Paint{Image: &ImagePaint{Bitmap: bitmap, Fade: 2}}},
 		"image position":                      {Fill: BitmapFill(bitmap).Position(2e4, 0)},
-		"unknown theme color":                 {Fill: Paint{Theme: 200}},
+		"unknown theme colour":                {Fill: Paint{Theme: 200}},
 	} {
 		err := validateSurface(&style)
 		if err == nil || !strings.Contains(err.Error(), name) {
@@ -346,7 +346,7 @@ func TestReuseKeySeesEveryPartOfAnImage(t *testing.T) {
 		}
 	}
 	if rpaint(1, LinearFill(90, ColorPrimary, color.White)) == rpaint(1, LinearFill(90, ColorAccent, color.White)) {
-		t.Fatal("changing a stop's theme color kept the key")
+		t.Fatal("changing a stop's theme colour kept the key")
 	}
 }
 

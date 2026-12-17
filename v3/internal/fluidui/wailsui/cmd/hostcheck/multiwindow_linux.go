@@ -61,7 +61,7 @@ func runMultiwindow(app *application.App, svc *service) {
 	}
 	create(0)
 	go func() {
-		// InvokeSync is unavailable before App.Run initializes its native host.
+		// InvokeSync is unavailable before App.Run initialises its native host.
 		// A signal from the first game's fourth update proves both host and
 		// renderer are live, without polling fields owned by the GTK thread.
 		select {

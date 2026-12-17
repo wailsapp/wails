@@ -114,7 +114,7 @@ func TestDatabaseFormCreatesPreservesValidationInputAndEditsBoundRows(t *testing
 		}
 	}
 	if !hasEditAction {
-		t.Fatal("table edit action should be added by the native catalog overlay")
+		t.Fatal("table edit action should be added by the native catalogue overlay")
 	}
 
 	component, ok := Component("database-form")

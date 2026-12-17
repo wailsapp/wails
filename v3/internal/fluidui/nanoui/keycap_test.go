@@ -242,7 +242,7 @@ func TestKeycapAutoMeasuresSquareMinimumAndGrowsWithLabel(t *testing.T) {
 		t.Fatal("single keycap label has no layout bounds")
 	}
 	if math.Abs((label.X+label.W/2)-(singleBounds.X+singleBounds.W/2)) > .01 {
-		t.Fatalf("label %+v is not centered in keycap %+v", label, singleBounds)
+		t.Fatalf("label %+v is not centred in keycap %+v", label, singleBounds)
 	}
 
 	wideBounds, ok := view.Bounds("wide")

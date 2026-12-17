@@ -16,7 +16,7 @@ type CardStackCard struct {
 }
 
 // CardStackProps configures a stack of ordered cards. The active card is the
-// only interactive card; its neighbors remain visible behind it for context.
+// only interactive card; its neighbours remain visible behind it for context.
 //
 // Depth is the number of cards visible behind the active card. Zero uses the
 // default of 3; a negative value shows only the active card. Cards are clamped
@@ -70,7 +70,7 @@ type CardStack struct {
 
 // NewCardStack composes retained flex cards with a focusable stack root. The
 // root exposes the active position and label as a group. Each visible card is
-// a labeled group; its title and description text are omitted from the
+// a labelled group; its title and description text are omitted from the
 // accessibility tree so labels are not repeated.
 //
 // Keyboard: Left/Up and Right/Down move between cards, Home/End jump to an end.

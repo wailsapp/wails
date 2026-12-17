@@ -14,7 +14,7 @@ const (
 )
 
 // PixelGridCell is one addressable cell in a PixelGrid. Color is the cell fill;
-// a zero alpha leaves the grid background visible. Text is painted centered and
+// a zero alpha leaves the grid background visible. Text is painted centred and
 // is also reported for inspection, which lets the same grid show pixel art and
 // small data values.
 type PixelGridCell struct {
@@ -76,7 +76,7 @@ type PixelGridEdit struct {
 // PixelGridOptions configures a two-dimensional, zoomable cell grid.
 //
 // The grid is painted from top-left when its content exceeds the widget and is
-// centered when it fits. Cell positions and sizes are snapped to the renderer's
+// centred when it fits. Cell positions and sizes are snapped to the renderer's
 // device pixel grid, so boundaries stay crisp at every zoom level and display
 // density instead of accumulating fractional seams. Cells is row-major and may
 // be shorter than Rows*Cols; the remaining cells are empty.
@@ -424,7 +424,7 @@ func (g *PixelGrid) CellAt(x, y float64) (PixelGridPoint, PixelGridCell, bool) {
 }
 
 // PointAt resolves a window point to a cell. Points in the margin around a
-// centered grid, or outside the widget, do not identify a cell.
+// centred grid, or outside the widget, do not identify a cell.
 func (g *PixelGrid) PointAt(x, y float64) (PixelGridPoint, bool) {
 	if g.ui.byID[g.root.ID] != g.root {
 		return PixelGridPoint{}, false
@@ -461,7 +461,7 @@ func (g *PixelGrid) pitch() float64 {
 	return math.Max(g.snap(2), g.snap(g.cellSize*g.zoom))
 }
 
-// origin centers content that fits and otherwise aligns it to the top-left.
+// origin centres content that fits and otherwise aligns it to the top-left.
 func (g *PixelGrid) origin(b Rect) (float64, float64) {
 	pitch := g.pitch()
 	width, height := float64(g.cols)*pitch, float64(g.rows)*pitch

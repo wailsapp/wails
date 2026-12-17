@@ -87,7 +87,7 @@ func (ui *UI) scrollTo(id string, x, y float64, reveal *TouchActivation) error {
 	if reveal != nil {
 		reveal.didFocusReveal()
 	}
-	// Application scroll callbacks cannot inherit core reveal authorization.
+	// Application scroll callbacks cannot inherit core reveal authorisation.
 	activation := ui.touchActivation
 	ui.touchActivation = nil
 	defer func() { ui.touchActivation = activation }()

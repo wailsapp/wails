@@ -40,7 +40,7 @@ type MapInteraction struct {
 	KeyboardPanPixels float64
 }
 
-// DefaultMapInteraction is the expected desktop map behavior.
+// DefaultMapInteraction is the expected desktop map behaviour.
 func DefaultMapInteraction() MapInteraction {
 	return MapInteraction{
 		PanOnDrag: true, ZoomOnScroll: true, ZoomOnDoubleClick: true, ZoomOnKeys: true,
@@ -301,7 +301,7 @@ func NewMap(id string, props MapProps) *Map {
 // Root returns the map's widget for advanced configuration.
 func (m *Map) Root() *Widget { return m.root }
 
-// Camera returns a normalized copy of the current view.
+// Camera returns a normalised copy of the current view.
 func (m *Map) Camera() geomap.Camera {
 	if m == nil {
 		return geomap.Camera{}
@@ -350,14 +350,14 @@ func (m *Map) CenterOn(point geomap.LatLng) {
 	m.SetCamera(camera)
 }
 
-// SetZoom jumps to a zoom level centered on the current view.
+// SetZoom jumps to a zoom level centred on the current view.
 func (m *Map) SetZoom(zoom float64) {
 	camera := m.viewportCamera()
 	camera.Zoom = zoom
 	m.SetCamera(camera)
 }
 
-// ZoomIn and ZoomOut change the zoom around the viewport center.
+// ZoomIn and ZoomOut change the zoom around the viewport centre.
 func (m *Map) ZoomIn()  { m.zoomBy(1.35, m.viewportCenter()) }
 func (m *Map) ZoomOut() { m.zoomBy(1/1.35, m.viewportCenter()) }
 

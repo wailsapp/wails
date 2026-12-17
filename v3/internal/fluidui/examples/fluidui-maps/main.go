@@ -8,7 +8,7 @@
 //	CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-maps -offline -city Tokyo
 //
 // The shared/maps package owns the projection, camera, tile cache, geocoders and
-// HTML serializer. This command is only the native host and application wiring.
+// HTML serialiser. This command is only the native host and application wiring.
 package main
 
 import (
@@ -161,7 +161,7 @@ func newApp(options appOptions) (*app, error) {
 	about := fluidui.NewCard("about", fluidui.CardProps{
 		Title:       "Shared map stack",
 		Description: "One implementation, two renderers.",
-	}, fluidui.NewText("about-copy", "Tiles © OpenStreetMap contributors (ODbL). The native canvas and the HTML serializer both consume shared/maps.", fluidui.TextProps{Truncate: true}))
+	}, fluidui.NewText("about-copy", "Tiles © OpenStreetMap contributors (ODbL). The native canvas and the HTML serialiser both consume shared/maps.", fluidui.TextProps{Truncate: true}))
 
 	sidebar := fluidui.NewFlex("sidebar", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(300), NoShrink: true}, details, quick, about)
 	body := fluidui.NewFlex("body", fluidui.FlexStyle{Gap: 14, Grow: 1, MinHeight: fluidui.Px(0)}, mapElement, sidebar)

@@ -84,7 +84,7 @@ type DialogProps struct {
 	OnOpenChange       func(bool)
 }
 
-// NewDialog centers on the viewport. Its ordinary children form a vertical
+// NewDialog centres on the viewport. Its ordinary children form a vertical
 // content stack with a 16px gap. ContentID selects a custom content container;
 // FooterID keeps a named footer outside that stack, and without one a last child that
 // is a row of buttons is the footer. ManualPosition uses children and Bounds as

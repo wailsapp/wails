@@ -198,7 +198,7 @@ func TestTabsIndependentNestedAndLegacyScopes(t *testing.T) {
 		}
 	}
 	// A legacy group may use the same choice and group strings without merging
-	// into a managed root. Its original event and keyboard behavior remain intact.
+	// into a managed root. Its original event and keyboard behaviour remain intact.
 	for _, value := range []string{"a", "b"} {
 		addWidget(t, ui, &Widget{ID: "legacy-" + value, Kind: TabKind, Group: root.ID, Choice: value, Checked: value == "a"})
 	}
@@ -439,7 +439,7 @@ func TestTabsCancelsSpecializedCaptures(t *testing.T) {
 				t.Fatal(err)
 			}
 			if ui.scrollDrag != nil || ui.carouselDrag != nil || ui.resizableDrag != nil {
-				t.Fatal("inactive panel retained specialized capture")
+				t.Fatal("inactive panel retained specialised capture")
 			}
 		})
 	}

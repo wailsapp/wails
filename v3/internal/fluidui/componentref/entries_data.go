@@ -38,7 +38,7 @@ var dataEntries = []Entry{
 	{
 		ID: "virtual-grid", Name: "Virtual grid",
 		Summary: "A virtual grid shows many equal-sized cards in as many columns as fit, and wraps them again when the window is resized. Like the virtual list it paints only the cards on screen, so a collection of thousands stays quick.",
-		Alt:     "A grid of photo cards, each with a colored preview and a file name, one card selected and a line below saying which",
+		Alt:     "A grid of photo cards, each with a coloured preview and a file name, one card selected and a line below saying which",
 		API:     []string{"NewVirtualGrid", "VirtualGridOptions", "GridItem", "GridItemState", "UI.AddVirtualGrid", "VirtualGrid"},
 		Example: virtualGridExample,
 	},
@@ -51,8 +51,8 @@ var dataEntries = []Entry{
 	},
 	{
 		ID: "inspector-list", Name: "Inspector list",
-		Summary: "An inspector list shows named values in the style of a browser's developer tools. Rows can have a checkbox to switch them off, a color swatch, a struck-out value and a source on the right.",
-		Alt:     "A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one color with a blue swatch and one declaration crossed out",
+		Summary: "An inspector list shows named values in the style of a browser's developer tools. Rows can have a checkbox to switch them off, a colour swatch, a struck-out value and a source on the right.",
+		Alt:     "A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one colour with a blue swatch and one declaration crossed out",
 		API:     []string{"NewInspectorList", "InspectorListOptions", "InspectorRow", "InspectorRowKind", "UI.AddInspectorList", "InspectorList"},
 		Example: inspectorListExample,
 	},
@@ -72,15 +72,15 @@ var dataEntries = []Entry{
 	},
 	{
 		ID: "pixel-grid", Name: "Pixel grid",
-		Summary: "A pixel grid is a zoomable grid of colored cells, for pixel art, sprite editors and small tables of values. Cells stay crisp at every zoom, and the app can allow or reject edits.",
+		Summary: "A pixel grid is a zoomable grid of coloured cells, for pixel art, sprite editors and small tables of values. Cells stay crisp at every zoom, and the app can allow or reject edits.",
 		Alt:     "A grid of cells in which red cells form a heart, with a line below saying which row and column is under the pointer",
 		API:     []string{"NewPixelGrid", "PixelGridOptions", "PixelGridCell", "PixelGridPoint", "PixelGridSelection", "UI.AddPixelGrid", "PixelGrid"},
 		Example: pixelGridExample,
 	},
 	{
 		ID: "force-graph", Name: "Force graph",
-		Summary: "A force graph draws a relationship graph. Nodes push apart and edges pull together until the layout settles. The user can drag to pan, scroll to zoom and pick a node, and groups get their own colors.",
-		Alt:     "A graph of seven Go packages as colored circles joined by lines, with the server package selected and a line below naming it",
+		Summary: "A force graph draws a relationship graph. Nodes push apart and edges pull together until the layout settles. The user can drag to pan, scroll to zoom and pick a node, and groups get their own colours.",
+		Alt:     "A graph of seven Go packages as coloured circles joined by lines, with the server package selected and a line below naming it",
 		API:     []string{"NewForceGraph", "ForceGraphProps", "ForceGraphNode", "ForceGraphEdge", "ForceGraph"},
 		Example: forceGraphExample,
 		Frames:  120,

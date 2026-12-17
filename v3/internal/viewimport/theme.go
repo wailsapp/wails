@@ -201,13 +201,13 @@ func cssColor(value string) (string, error) {
 				return hexColor([3]float64{parts[0] / 255, parts[1] / 255, parts[2] / 255}, alpha), nil
 			}
 		}
-		return "", fmt.Errorf("unsupported color %q", value)
+		return "", fmt.Errorf("unsupported colour %q", value)
 	}
 	parts, alpha, err := colorArguments(value)
 	if err == nil && len(parts) == 3 {
 		return hexColor(hsl(parts[0], parts[1], parts[2]), alpha), nil
 	}
-	return "", fmt.Errorf("unsupported color %q", value)
+	return "", fmt.Errorf("unsupported colour %q", value)
 }
 
 // colorArguments reads "0.5 0.1 200 / 40%" or "200, 50%, 40%". Percentages stay

@@ -14,8 +14,8 @@ const (
 	GlassClear
 )
 
-// GlassInteraction positions the material's lighting in normalized coordinates:
-// -1 is the left/top edge, 1 is the right/bottom edge, and zero is the center.
+// GlassInteraction positions the material's lighting in normalised coordinates:
+// -1 is the left/top edge, 1 is the right/bottom edge, and zero is the centre.
 // Widgets derive this state from pointer input; direct drawing may supply it.
 type GlassInteraction struct {
 	X, Y             float64
@@ -42,7 +42,7 @@ type GlassOptions struct {
 	MergeDistance float64
 	Tint          color.NRGBA
 	// Saturation defaults to 1.5 for regular glass and 1.3 for clear glass.
-	// Zero is grayscale, one is neutral; values clamp to [0,3], and nonfinite
+	// Zero is greyscale, one is neutral; values clamp to [0,3], and nonfinite
 	// values use the preset. The renderer never changes the pointed-to value.
 	Saturation *float64
 	// Frost is how much of what is behind is diffused, from 0, a clear lens that only bends
@@ -57,7 +57,7 @@ type GlassOptions struct {
 }
 
 // LiquidGlassBackend is an optional GPU capability. DrawLiquidGlass receives
-// normalized options and logical bounds. It captures only previously painted
+// normalised options and logical bounds. It captures only previously painted
 // content, respects the active clip, and never reads pixels back to the CPU.
 // Return false without drawing when unsupported; the renderer paints a fallback.
 type LiquidGlassBackend interface {
@@ -72,7 +72,7 @@ type GlassRegion struct {
 }
 
 // LiquidGlassGroupBackend optionally joins up to eight regions using one
-// backdrop. Regions and options are normalized and borrowed for this call.
+// backdrop. Regions and options are normalised and borrowed for this call.
 // Return false without drawing to select the opaque fallback.
 type LiquidGlassGroupBackend interface {
 	DrawLiquidGlassGroup(regions []GlassRegion, options GlassOptions) bool

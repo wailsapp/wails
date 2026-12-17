@@ -148,7 +148,7 @@ func newFontCacheWithOptions(options Options) (*fontCache, error) {
 
 // FontFallbackError reports nonfatal system-font discovery/loading errors and
 // malformed optional morx data in accepted system fonts. A morx warning does
-// not discard the source; primary and explicit font behavior stays unchanged.
+// not discard the source; primary and explicit font behaviour stays unchanged.
 func (b *Backend) FontFallbackError() error {
 	if b.text == nil || b.text.fallback == nil {
 		return nil

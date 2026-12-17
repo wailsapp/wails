@@ -109,7 +109,7 @@ func TestTheSignedProfileMakesWhatTheProjectMakes(t *testing.T) {
 	}
 	e, config := targetFixture(t, signingProject, globals, fakeTools())
 	turnSign(t, e, config, system, true)
-	// Notarizing is asked for when there is something to notarize with, and only then.
+	// Notarizing is asked for when there is something to notarise with, and only then.
 	if got := string(mustRead(t, config)); strings.Contains(got, "notarize: true") != (system == "darwin") {
 		t.Fatalf("wails.yaml:\n%s", got)
 	}
@@ -248,13 +248,13 @@ func TestSharingSaysWhatSignDoes(t *testing.T) {
 		t.Fatalf("off: %q", got)
 	}
 	turnSign(t, e, config, "darwin", true)
-	if got := sharing("darwin"); got != "Signed and notarized" {
+	if got := sharing("darwin"); got != "Signed and notarised" {
 		t.Fatalf("on, with a keychain profile: %q", got)
 	}
 	if got := sharing("windows"); got != "Signed" {
 		t.Fatalf("on: %q", got)
 	}
-	if short, full := sharingNote("darwin", true, true, false); short != "Signed, not notarized" || !strings.Contains(full, "under Notarising") {
+	if short, full := sharingNote("darwin", true, true, false); short != "Signed, not notarised" || !strings.Contains(full, "under Notarising") {
 		t.Fatalf("%q, %q", short, full)
 	}
 	if short, _ := sharingNote("linux", true, true, false); short == "" {

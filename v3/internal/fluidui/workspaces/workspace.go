@@ -71,7 +71,7 @@ type FloatingGroup struct {
 	Bounds fluidui.Rect `json:"bounds"`
 	// Origin is where the group goes when it docks again.
 	Origin *fluidui.DockOrigin `json:"origin,omitempty"`
-	// Maximized holds the bounds a maximized float returns to, as fractions.
+	// Maximized holds the bounds a maximised float returns to, as fractions.
 	Maximized *fluidui.Rect `json:"maximized,omitempty"`
 }
 
@@ -129,7 +129,7 @@ func New(app *fluidui.UI, id string, panels []Panel) (*Workspace, error) {
 		}
 	}
 	if centers != 1 {
-		return nil, fmt.Errorf("workspace requires exactly one center panel")
+		return nil, fmt.Errorf("workspace requires exactly one centre panel")
 	}
 	w := &Workspace{app: app, id: id, panels: append([]Panel(nil), panels...), withdrawn: map[string]bool{}, Transition: fluidui.Transition{Duration: fluidui.DockAnimationDuration.Seconds(), Easing: fluidui.EaseOut}}
 	w.state = w.defaults()
@@ -280,7 +280,7 @@ func (w *Workspace) Layout(bounds fluidui.Rect) error {
 	return w.app.Layout(w.app.Viewport)
 }
 
-// bottomShare is a Bottom panel's height against the center panel's 1.
+// bottomShare is a Bottom panel's height against the centre panel's 1.
 const bottomShare = .4
 
 func (w *Workspace) defaults() State {
@@ -396,7 +396,7 @@ func (w *Workspace) validatePanelState(p PanelState, s State, seen map[string]bo
 		return fmt.Errorf("invalid workspace panel %q", p.ID)
 	}
 	if (w.panels[i].Side == Center) != (p.Side == Center) {
-		return fmt.Errorf("center marker must remain on the registered center panel")
+		return fmt.Errorf("centre marker must remain on the registered centre panel")
 	}
 	n, ok := s.Shares[p.ID]
 	if !ok || !finite(n) || n <= 0 || n > 100 {

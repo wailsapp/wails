@@ -25,7 +25,7 @@ var actionEntries = []Entry{
 	{
 		ID: "toggle-group", Name: "Toggle group",
 		Summary: "A toggle group is a row of toggles that belong together. By default one can be on at a time, like radio buttons; with Multiple any number can be.",
-		Alt:     "A joined row of three outlined toggles with icons, Left (pressed and tinted), Center and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed",
+		Alt:     "A joined row of three outlined toggles with icons, Left (pressed and tinted), Centre and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed",
 		API:     []string{"NewToggleGroup", "ToggleGroupProps", "Choice", "Variant"},
 		Example: toggleGroupExample,
 	},

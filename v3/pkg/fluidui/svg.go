@@ -13,7 +13,7 @@ import (
 )
 
 // An image can be an SVG, still or animated. It is read once into a document, and
-// drawn by rasterizing what does not move once for each size it is shown at, then
+// drawn by rasterising what does not move once for each size it is shown at, then
 // compositing that each frame with what moves: opacity, translation and scale from
 // CSS animations, strokes traced along their length, and wipes through a mask or a
 // clip path. That keeps an animation to a few bitmaps and strokes a frame.

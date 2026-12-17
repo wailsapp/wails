@@ -29,7 +29,7 @@ func TestColorInterfaceReachesRendererBackend(t *testing.T) {
 	r.Border(Rect{W: 20, H: 20}, 3, 1, ink)
 	r.Text(Rect{W: 100, H: 20}, "precision", 14, 400, ink, false)
 	if probe.shapes[0].color != ink || probe.shapes[1].color != ink || probe.text["precision"] != ink {
-		t.Fatal("renderer quantized a standard Go color")
+		t.Fatal("renderer quantised a standard Go colour")
 	}
 }
 

@@ -79,7 +79,7 @@ type ChartOptions struct {
 }
 ```
 
-ChartOptions describes categorical data. Line, area and grouped bar charts accept multiple series. Pie, donut and radial charts accept one nonnegative series; Colors optionally supplies a color per category. A radial chart shows each value as a concentric progress arc against Max (or the largest value). Treemap charts use Nodes instead of Labels and Series, tiling hierarchical values into nested rectangles.
+ChartOptions describes categorical data. Line, area and grouped bar charts accept multiple series. Pie, donut and radial charts accept one nonnegative series; Colors optionally supplies a colour per category. A radial chart shows each value as a concentric progress arc against Max (or the largest value). Treemap charts use Nodes instead of Labels and Series, tiling hierarchical values into nested rectangles.
 
 Cartesian domains include zero unless Min/Max override the bounds. Axes, legends and tooltips are visible by default. Selection is updated on click or keyboard navigation; hover is temporary. Change carries ChartSelection, or nil when Escape clears selection. Options and data must not be mutated during Draw.
 
@@ -93,7 +93,7 @@ type ChartSeries struct {
 }
 ```
 
-ChartSeries maps one value to each ChartOptions.Labels entry. An omitted color uses the theme palette; DarkColor optionally overrides Color in dark mode.
+ChartSeries maps one value to each ChartOptions.Labels entry. An omitted colour uses the theme palette; DarkColor optionally overrides Color in dark mode.
 
 ### ChartType
 

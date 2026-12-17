@@ -105,7 +105,7 @@ func TestDockLiveTabReorderMakesGapAndCancels(t *testing.T) {
 	b := ui.worldBounds(preview)
 	startLiveDockDrag(t, w, ui, editor.ID, b.X+b.W-5, b.Y+b.H/2)
 	if preview.Bounds.X >= initial.X {
-		t.Fatal("neighboring tab did not move into the vacated slot")
+		t.Fatal("neighbouring tab did not move into the vacated slot")
 	}
 	ui.KeyDown(KeyEscape, false)
 	ui.Update(400 * time.Millisecond)

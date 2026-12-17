@@ -9,12 +9,12 @@ func (b *widgetCompiler) colorPicker(n *Node, w *fluidui.Widget, p Props) {
 	value, valid := parseColor(p.str("value"), b.theme())
 	if !valid {
 		value = b.theme().Primary
-		b.issueOn(n, "value", "Color picker value is not a supported color")
+		b.issueOn(n, "value", "Color picker value is not a supported colour")
 	}
 	compact := p.flag("compact")
 	if compact && b.options.UI == nil {
 		compact = false
-		b.note(n, "compact", "Compact color picker preview requires RenderOptions.UI")
+		b.note(n, "compact", "Compact colour picker preview requires RenderOptions.UI")
 	}
 	picker := fluidui.NewColorPicker(fluidui.ColorPickerOptions{Color: value, Alpha: p.flag("alpha"), Compact: compact, OnChange: func(changed color.NRGBA) {
 		if b.options.OnColorChange != nil {

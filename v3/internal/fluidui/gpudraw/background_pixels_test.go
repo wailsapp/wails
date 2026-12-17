@@ -54,7 +54,7 @@ func (a *backgroundApp) frame() FrameReport {
 }
 
 // A view file, through the compiler that a window uses, follows a theme change with
-// nothing compiled again: colors, gradient stops and borders are theme colors to the
+// nothing compiled again: colours, gradient stops and borders are theme colours to the
 // end, and the retained frame sees that they changed.
 func TestViewBackgroundFollowsATheme(t *testing.T) {
 	light, dark := fluidui.NeutralLight(), fluidui.NeutralDark()

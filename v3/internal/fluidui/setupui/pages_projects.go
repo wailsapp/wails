@@ -238,7 +238,7 @@ func (a *App) bindingPage() fluidui.Element {
 				[]string{"Lightweight types", "No runtime code", "Simpler output"}, blue400),
 			card("binding-classes", "Classes", false,
 				[]string{"class Person {", "  name: string;", "  age: number;", "  constructor(src) {", "    Object.assign(this, src);", "  }", "  static createFrom(src) {", "    return new Person(src);", "  }", "}"},
-				[]string{"Factory methods", "Default initialization", "More verbose"}, purple400),
+				[]string{"Factory methods", "Default initialisation", "More verbose"}, purple400),
 		).Gap(16).Align(fluidui.AlignStretch),
 		gap("binding-choices-gap", 32),
 		actions("binding-actions", []fluidui.Element{

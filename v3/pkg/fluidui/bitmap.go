@@ -81,7 +81,7 @@ func (b *Bitmap) Pixels() *image.RGBA {
 	return b.pixels
 }
 
-// ImageFit follows CSS object-fit with centered object-position.
+// ImageFit follows CSS object-fit with centred object-position.
 type ImageFit string
 
 const (
@@ -114,7 +114,7 @@ func bitmapRects(bounds Rect, width, height int, fit ImageFit) (Rect, Rect, erro
 	return source, destination, nil
 }
 
-// DrawBitmap paints an image with centered fitting and rounded clipping. Alpha
+// DrawBitmap paints an image with centred fitting and rounded clipping. Alpha
 // pixels reveal the existing canvas, and WithOpacity can fade the whole image.
 // A nil/empty bitmap or nonpositive box draws nothing.
 func (r *Renderer) DrawBitmap(bounds Rect, bitmap *Bitmap, fit ImageFit, radius float64) error {

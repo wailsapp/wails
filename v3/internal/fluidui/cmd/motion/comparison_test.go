@@ -40,7 +40,7 @@ func TestComparisonCaptureKeepsInitialClockAndViewport(t *testing.T) {
 	demo.SetPlaying(false)
 	demo.Advance(0)
 	game := &motionGame{Stage: &stage.Stage{UI: demo.UI, Renderer: &fluidui.Renderer{}, Width: 1360, Height: 880}, demo: demo, start: time.Now().Add(-time.Hour)}
-	// This unit test exercises clocks and layout without initializing a device.
+	// This unit test exercises clocks and layout without initialising a device.
 	game.device.Verified = true
 	game.configureComparisonCapture(1360, 880)
 	for i := 0; i < 3; i++ {

@@ -96,7 +96,7 @@ func (o HTMLOptions) normalized(scene Scene) HTMLOptions {
 	return o
 }
 
-// HTML serializes a rendered scene as a standalone, script-free HTML document.
+// HTML serialises a rendered scene as a standalone, script-free HTML document.
 // Tiles are embedded as data URLs so the document has no external image
 // dependencies and can be painted by ASMR, a browser or a screenshot tool.
 func HTML(scene Scene, options HTMLOptions) (string, error) {

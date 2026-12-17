@@ -5,7 +5,7 @@ import "testing"
 func TestWindowsProfileSurvivesSibling(t *testing.T) {
 	s := profileTestSurface(t, 32, 32, "")
 	if s.Profile() != ChromiumWindows {
-		t.Fatalf("default Windows surface is labeled %q", s.Profile())
+		t.Fatalf("default Windows surface is labelled %q", s.Profile())
 	}
 	layer, err := s.NewSibling(32, 32)
 	if err != nil {

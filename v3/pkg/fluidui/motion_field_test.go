@@ -23,7 +23,7 @@ func TestMotionFieldFiniteBoundedGeometry(t *testing.T) {
 			requested := f.Count
 			f = f.normalized()
 			if f.Shape != shape {
-				t.Fatalf("normalization changed study %s to %s", shape, f.Shape)
+				t.Fatalf("normalisation changed study %s to %s", shape, f.Shape)
 			}
 			if requested > limit && f.Count != limit {
 				t.Fatalf("%s particle cap=%d, want %d", shape, f.Count, limit)

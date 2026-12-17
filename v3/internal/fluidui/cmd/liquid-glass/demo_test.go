@@ -21,7 +21,7 @@ func TestSceneNamesAndBackdropShaderCompile(t *testing.T) {
 	for _, scene := range []string{"controls", "music", "optics"} {
 		d := demoForTest(t, scene)
 		if d.scene != scene || d.backdrop == nil {
-			t.Fatalf("scene %q was not initialized", scene)
+			t.Fatalf("scene %q was not initialised", scene)
 		}
 		if d.material.Thickness != 11 || d.material.BevelRadius != 9 {
 			t.Fatalf("scene %q lost the optical presets", scene)

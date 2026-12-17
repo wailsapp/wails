@@ -115,7 +115,7 @@ type svgMaskUse struct {
 	strips bool
 	axis   int
 	rects  []svgMaskRect
-	// Any other mask is still, and rasterized with what it masks.
+	// Any other mask is still, and rasterised with what it masks.
 	fills []svgFill
 }
 

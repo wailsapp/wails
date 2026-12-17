@@ -40,14 +40,14 @@ type SheetOptions struct {
 // Without an available cancel control, the modal itself receives focus. Buttons
 // can use CloseTarget to dismiss. Outside pointer presses never dismiss it.
 // FooterID optionally names a direct FlexKind child; its responsive arrangement
-// matches AlertDialogFooter. Small uses shadcn's compact, centered 320px variant.
+// matches AlertDialogFooter. Small uses shadcn's compact, centred 320px variant.
 type AlertDialogOptions struct {
 	Small    bool
 	CancelID string
 	FooterID string
 }
 
-// DialogOptions uses shadcn's centered, viewport-relative placement. The default
+// DialogOptions uses shadcn's centred, viewport-relative placement. The default
 // width is capped at 512px from the 640px breakpoint and leaves 16px side margins
 // below it. Height encloses the header, children and optional FooterID flex child.
 // ContentID optionally names a direct flex or scroll-area child; it fills the
@@ -616,7 +616,7 @@ func (ui *UI) drawModalHeader(r *Renderer, w *Widget, b Rect) {
 		titleY := y
 		if w.Kind == AlertDialogKind {
 			// The 18px font's CSS baseline in a 28px line box is one pixel
-			// above the generic font-metric centering used by Renderer.Text.
+			// above the generic font-metric centring used by Renderer.Text.
 			titleY--
 		}
 		r.Text(Rect{x, titleY, width, lineHeight}, line, size, 600, r.Theme.Foreground, centered)

@@ -4,7 +4,7 @@ package assets
 import "embed"
 
 // Fonts lets GPU applications use Inter without a filesystem, including on web
-// and mobile. Its license is distributed alongside Inter.ttf in this directory.
+// and mobile. Its licence is distributed alongside Inter.ttf in this directory.
 //
 //go:embed Inter.ttf
 var Fonts embed.FS
@@ -39,7 +39,7 @@ var Media embed.FS
 //go:embed Manrope.ttf
 var Manrope []byte
 
-// ManropeOFL is the license for the embedded Manrope face.
+// ManropeOFL is the licence for the embedded Manrope face.
 //
 //go:embed Manrope-OFL.txt
 var ManropeOFL []byte

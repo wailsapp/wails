@@ -42,7 +42,7 @@ type VirtualGridOptions struct {
 	Paint func(r *Renderer, item GridItem, index int, b Rect, s GridItemState)
 	// Background paints the viewport behind the cards (optional).
 	Background func(r *Renderer, b Rect)
-	// Empty is painted centered when there are no items ("No items").
+	// Empty is painted centred when there are no items ("No items").
 	Empty string
 	// OnSelect reports a card the user selected by pointer or keyboard,
 	// OnActivate a card the user pressed Enter on or double-clicked, OnHover
@@ -91,7 +91,7 @@ type VirtualGrid struct {
 	lastPressItem                     string
 }
 
-// AddVirtualGrid adds a responsive, virtualized card grid.
+// AddVirtualGrid adds a responsive, virtualised card grid.
 func (ui *UI) AddVirtualGrid(o VirtualGridOptions) (*VirtualGrid, error) {
 	return addMounted[*VirtualGrid](ui, NewVirtualGrid(o.ID, o))
 }

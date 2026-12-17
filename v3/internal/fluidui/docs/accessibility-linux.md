@@ -76,7 +76,7 @@ for external inspection.
 Snapshots must be parent-before-child and have valid roles, IDs, bounds, and
 ranges. Validation finishes before publication. Snapshot ranges are copied, so
 the UI can reuse its data after `Publish` returns. Publication, geometry
-and activation updates are serialized; D-Bus readers only access detached snapshots under a
+and activation updates are serialised; D-Bus readers only access detached snapshots under a
 read lock. `Close` rejects further calls and disconnects the private connection;
 the registry removes the application when it sees the disconnection. Closing is
 idempotent.
@@ -92,7 +92,7 @@ The implementation provides AT-SPI `Accessible`, `Application`, `Component`,
 `Action`, and `Cache` interfaces, plus `Value` for nodes with a numeric range.
 `GetInterfaces` and introspection report the interfaces applicable to each node.
 
-| Shared semantics | AT-SPI behavior |
+| Shared semantics | AT-SPI behaviour |
 | --- | --- |
 | Button, checkbox, radio, slider, progress, text, group | Push button, check box, radio button, slider, progress bar, label, panel roles |
 | Switch | Check box role with checked state |
@@ -138,7 +138,7 @@ restored opener cue after Escape. Representative menu checkbox/submenu,
 10,000-item virtual-list End/count-shrink, tree expansion/levels and table
 cell/editor navigation and paging also passed (`agui-who.1`). These are actual reader
 observations, separate from the D-Bus/libatspi protocol checks for Unicode text,
-selection and announcement delivery. Magnifier behavior and arbitrary custom
+selection and announcement delivery. Magnifier behaviour and arbitrary custom
 applications were not part of this acceptance.
 
 ## Verification

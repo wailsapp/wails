@@ -97,7 +97,7 @@ func (b *Backend) glassArea(regions []fluidui.GlassRegion, options fluidui.Glass
 	// pixels beyond the silhouette. Smooth union can extend it by k/4 per join.
 	thickness, _ := glassOptics(options)
 	// The shadow moves by 3*thickness/11 and falls off over 4*thickness/11.
-	// Six falloff widths leave less than half a color byte at the crop edge.
+	// Six falloff widths leave less than half a colour byte at the crop edge.
 	pad := (max(48, 27*thickness/11) + merge*float64(len(regions)-1)/4) * b.scale
 	// Anchor the reduced-resolution grid to the target, including when a
 	// moving material's capture reaches a viewport edge. Otherwise clamping the

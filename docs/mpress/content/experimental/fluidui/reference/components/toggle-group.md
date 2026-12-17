@@ -6,8 +6,8 @@ sourcePath: "experimental/fluidui/reference/components/toggle-group.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/toggle-group-dark.webp?theme=dark" alt="A joined row of three outlined toggles with icons, Left (pressed and tinted), Center and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed" width="439" height="217">
-<img src="/assets/fluidui/reference/toggle-group-light.webp?theme=light" alt="A joined row of three outlined toggles with icons, Left (pressed and tinted), Center and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed" width="439" height="217">
+<img src="/assets/fluidui/reference/toggle-group-dark.webp?theme=dark" alt="A joined row of three outlined toggles with icons, Left (pressed and tinted), Centre and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed" width="439" height="217">
+<img src="/assets/fluidui/reference/toggle-group-light.webp?theme=light" alt="A joined row of three outlined toggles with icons, Left (pressed and tinted), Centre and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed" width="439" height="217">
 </figure>
 
 ## Example
@@ -25,7 +25,7 @@ func toggleGroupExample() fluidui.Element {
 			Values:  []string{"left"},
 			Options: []fluidui.Choice{
 				{Value: "left", Text: "Left", Icons: fluidui.IconSlots{Leading: lucide.TextAlignStart}},
-				{Value: "center", Text: "Center", Icons: fluidui.IconSlots{Leading: lucide.TextAlignCenter}},
+				{Value: "center", Text: "Centre", Icons: fluidui.IconSlots{Leading: lucide.TextAlignCenter}},
 				{Value: "right", Text: "Right", Icons: fluidui.IconSlots{Leading: lucide.TextAlignEnd}},
 			},
 			OnChange: func(values []string) {

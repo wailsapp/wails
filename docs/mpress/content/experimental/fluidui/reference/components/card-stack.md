@@ -35,7 +35,7 @@ func cardStackExample() fluidui.Element {
 func NewCardStack(id string, props CardStackProps, cards ...CardStackCard) Element
 ```
 
-NewCardStack composes retained flex cards with a focusable stack root. The root exposes the active position and label as a group. Each visible card is a labeled group; its title and description text are omitted from the accessibility tree so labels are not repeated.
+NewCardStack composes retained flex cards with a focusable stack root. The root exposes the active position and label as a group. Each visible card is a labelled group; its title and description text are omitted from the accessibility tree so labels are not repeated.
 
 Keyboard: Left/Up and Right/Down move between cards, Home/End jump to an end. Pointer: dragging the active card horizontally switches cards, and pressing a card behind the active one brings it forward. The generated previous and next controls provide ordinary button activation, including accessibility actions. Generated IDs are "\<id>::card:\<index>", "\<id>::previous", "\<id>::next", "\<id>::position", "\<id>::controls" and "\<id>::focus-ring". Use Into to reach its \*CardStack.
 
@@ -55,7 +55,7 @@ type CardStackProps struct {
 }
 ```
 
-CardStackProps configures a stack of ordered cards. The active card is the only interactive card; its neighbors remain visible behind it for context.
+CardStackProps configures a stack of ordered cards. The active card is the only interactive card; its neighbours remain visible behind it for context.
 
 Depth is the number of cards visible behind the active card. Zero uses the default of 3; a negative value shows only the active card. Cards are clamped to the available count. Height defaults to 240 logical pixels.
 

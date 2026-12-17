@@ -66,7 +66,7 @@ and host threads synchronously wait on each other. Take care to propagate
 `publishErr`; custom unsupported roles should not silently leave stale semantics.
 Custom rendering views must also implement `accessibilityFocusedUIElement`.
 When AppKit asks the view that owns keyboard focus, return the borrowed native
-address from `adapter.FocusedElement()`; use the superclass behavior when it
+address from `adapter.FocusedElement()`; use the superclass behaviour when it
 returns zero. This method reads the last published snapshot, does not focus a
 widget, and does not determine whether the application/window is active. It
 returns `ErrMainThread` off the AppKit main thread and `ErrClosed` after close.
@@ -126,7 +126,7 @@ stay unchanged. Manually authored snapshots must supply finite, nonnegative
 `VisibleBounds`; an empty visible rectangle cannot be hit.
 
 Clipping remains a rectangular approximation. This does not establish exact
-rounded/transformed contour hits, popup overflow or arbitrary stacking behavior
+rounded/transformed contour hits, popup overflow or arbitrary stacking behaviour
 beyond the published hierarchy; those cases need further acceptance tests.
 Use a host whose view coordinates correspond 1:1 to the UI's logical points;
 backing pixels must not be multiplied into the snapshot a second time.
@@ -265,15 +265,15 @@ message; [AppKit's announcement contract](https://developer.apple.com/documentat
 uses the application as the notification target.
 
 List items use native row elements. The list exposes its logical item count,
-realized rows, selected rows and logical row indices through AppKit's list/table
+realised rows, selected rows and logical row indices through AppKit's list/table
 protocol. A native regression checks 10,000 logical items with only three
-realized rows. Logical item positions also use `AXARIAPosInSet` and
+realised rows. Logical item positions also use `AXARIAPosInSet` and
 `AXARIASetSize`, documented by [Core-AAM](https://www.w3.org/TR/core-aam-1.2/).
 AppKit has no formal properties for these, so the adapter supplies them through
 the public legacy accessibility attribute interface, preserving normal AppKit
 attributes. Values are read-only integers; absent or retired metadata is not
 exposed. This keeps both native object storage and semantic publication bounded
-by the realized viewport. Actual VoiceOver verified the logical ordinal on
+by the realised viewport. Actual VoiceOver verified the logical ordinal on
 `mac-node1`; caption-only evidence is in `outputs/voiceover-list-position/`.
 Count changes post `AXRowCountChanged` on the container. Row selection changes
 post one `AXSelectedRowsChanged` on each affected live container after installing
@@ -281,7 +281,7 @@ the complete hierarchy, including selected-row removal or reparenting.
 
 Outline rows also expose disclosed state, immediate disclosed rows and the
 disclosing parent row. These relationships follow semantic indentation within
-the realized window; an unrealized ancestor is not invented. The native
+the realised window; an unrealised ancestor is not invented. The native
 disclosure setter queues the shared expand/collapse action. Tree row indices
 refer to the flattened outline, while sibling positions remain separate. The
 AppKit probe verifies nested relationships, collapse/expand, logical counts and
@@ -295,21 +295,21 @@ moving native keyboard focus. This follows a standard `NSOutlineView` reference
 and prevents VoiceOver from reselecting its previous cursor row after an arrow
 key. Ordinary controls and list/table focus retain their existing mapping.
 
-Actual VoiceOver on `mac-node1` verified child selection, virtualized End/reveal,
+Actual VoiceOver on `mac-node1` verified child selection, virtualised End/reveal,
 Home, child-to-parent navigation, collapse and leaving/returning to the tree.
 Native getters and the selected row were checked after every step. The native
 AppKit probe also verifies container/row focus, selection, ordinary-button focus
-and blur. Realized rows also have one read-only text cell, owned by the row,
+and blur. Realised rows also have one read-only text cell, owned by the row,
 and the outline's single text column references those same cells. The column
 never becomes a second accessibility parent. Auxiliary objects keep their
 identity while the row survives; removal, role changes and Close clear their
-parent/window links and retained content. No offscreen rows are materialized.
+parent/window links and retained content. No offscreen rows are materialised.
 Cell selection delegates to the existing semantic row action.
 
 A matched native `NSOutlineView` comparison isolated this cell/column
 relationship as the missing hierarchy cue. On the production bridge, actual
 VoiceOver spoke "Project 01, level 1" and "Document, level 2", while expansion,
-collapse, virtualized End/reveal and focus return remained correct. The native
+collapse, virtualised End/reveal and focus return remained correct. The native
 probe verifies object identity, visible/selected cell relationships, geometry,
 role changes and stale cleanup; disabling this bridge fails the same probe.
 Read-only text is checked through the external AX API: it is advertised as

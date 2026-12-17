@@ -161,7 +161,7 @@ func (w *Wizard) SaveSigning(signing SigningDefaults) error {
 	})
 }
 
-// NotarizeResult answers a request to store notarization credentials.
+// NotarizeResult answers a request to store notarisation credentials.
 type NotarizeResult struct {
 	Success bool
 	// Pending is true while the terminal window asking for the password is open.
@@ -183,7 +183,7 @@ func (r NotarizeResult) wire() map[string]any {
 // NotarizationStatus follows that window.
 func (w *Wizard) CreateNotarizationProfile(profileName, appleID, teamID string) NotarizeResult {
 	if runtime.GOOS != "darwin" {
-		return NotarizeResult{Error: "Notarization profiles can only be created on macOS"}
+		return NotarizeResult{Error: "Notarisation profiles can only be created on macOS"}
 	}
 	profileName, okProfile := notarizeFieldClean(profileName)
 	appleID, okAppleID := notarizeFieldClean(appleID)

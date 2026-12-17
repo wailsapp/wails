@@ -109,7 +109,7 @@ func TestActionContentPreservesIconSlotsAndState(t *testing.T) {
 					t.Fatalf("icon identity or geometry changed: %+v", gpu.icons)
 				}
 				if label.bounds.X != leading.bounds.X+24 || trailing.bounds.X != label.bounds.X+label.bounds.W+8 || (leading.bounds.X+trailing.bounds.X+16)/2 != 90 {
-					t.Fatalf("icons and label are not centered together with gaps: %+v %+v", gpu.icons, label)
+					t.Fatalf("icons and label are not centred together with gaps: %+v %+v", gpu.icons, label)
 				}
 			}
 		}
@@ -162,7 +162,7 @@ func TestActionContentIconOnlyAndExplicitColor(t *testing.T) {
 	button.Widget.Bounds = fluidui.Rect{X: 10, Y: 20, W: 32, H: 32}
 	gpu := paintActionContent(t, Dark(), button, fluidui.ControlState{})
 	if len(gpu.icons) != 1 || len(gpu.labels) != 0 || gpu.icons[0].bounds != (fluidui.Rect{X: 18, Y: 28, W: 16, H: 16}) || gpu.icons[0].ink != ink {
-		t.Fatalf("icon-only button lost its centered symbol or explicit color: %+v", gpu)
+		t.Fatalf("icon-only button lost its centred symbol or explicit colour: %+v", gpu)
 	}
 }
 

@@ -308,7 +308,7 @@ func (a *liveApp) verifyVideo(root fluidui.Rect) {
 	video := a.readCapture(a.call("stop_video", nil), "video/x-msvideo")
 	a.save("capture.avi", video)
 	if len(video) < 224 || string(video[:4]) != "RIFF" || string(video[8:12]) != "AVI " || int(binary.LittleEndian.Uint32(video[4:8]))+8 != len(video) {
-		a.t.Fatal("video resource is not a finalized RIFF AVI file")
+		a.t.Fatal("video resource is not a finalised RIFF AVI file")
 	}
 	frames := liveVideoFrames(a.t, video)
 	var blue, green bool

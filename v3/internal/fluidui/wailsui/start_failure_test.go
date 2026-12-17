@@ -23,7 +23,7 @@ import (
 
 const (
 	failureChild = "WAILSUI_START_FAILURE_CHILD"
-	refusal      = "hardware GPU required, but OpenGL initialized software device \"llvmpipe\""
+	refusal      = "hardware GPU required, but OpenGL initialised software device \"llvmpipe\""
 	// failureStop is how long a stopped process may take. A dialog must not hold it.
 	failureStop = 10 * time.Second
 )

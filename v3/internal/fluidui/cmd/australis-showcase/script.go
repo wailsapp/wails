@@ -214,7 +214,7 @@ func (d *driver) mapAndPDF() {
 	d.snap("31-map-sydney.png")
 
 	d.open("pdf")
-	d.wait(90) // pages rasterize on a worker goroutine
+	d.wait(90) // pages rasterise on a worker goroutine
 	d.snap("32-pdf.png")
 	label := func(want string) error {
 		w, ok := d.app.ui.Lookup("pdf-viewer::page-label")
@@ -346,7 +346,7 @@ func (d *driver) animatedSwitch() {
 	})
 	d.snap("08-switch-mid.png")
 	d.wait(2)
-	d.check("switch thumb keeps moving toward on", func() error {
+	d.check("switch thumb keeps moving towards on", func() error {
 		p, _ := d.app.ui.InteractionProgress("switch-airplane")
 		if p.Checked <= first {
 			return fmt.Errorf("thumb stalled: %.3f after %.3f", p.Checked, first)

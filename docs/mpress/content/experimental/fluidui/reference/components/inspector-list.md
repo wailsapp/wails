@@ -1,13 +1,13 @@
 ---
 title: "Inspector list"
-description: "An inspector list shows named values in the style of a browser's developer tools. Rows can have a checkbox to switch them off, a color swatch, a struck-out value and a source on the right."
+description: "An inspector list shows named values in the style of a browser's developer tools. Rows can have a checkbox to switch them off, a colour swatch, a struck-out value and a source on the right."
 slug: "experimental/fluidui/reference/components/inspector-list"
 sourcePath: "experimental/fluidui/reference/components/inspector-list.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/inspector-list-dark.webp?theme=dark" alt="A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one color with a blue swatch and one declaration crossed out" width="794" height="211">
-<img src="/assets/fluidui/reference/inspector-list-light.webp?theme=light" alt="A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one color with a blue swatch and one declaration crossed out" width="794" height="211">
+<img src="/assets/fluidui/reference/inspector-list-dark.webp?theme=dark" alt="A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one colour with a blue swatch and one declaration crossed out" width="794" height="211">
+<img src="/assets/fluidui/reference/inspector-list-light.webp?theme=light" alt="A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one colour with a blue swatch and one declaration crossed out" width="794" height="211">
 </figure>
 
 ## Example
@@ -59,7 +59,7 @@ type InspectorListOptions struct {
 	NameWidth                     float64
 	OnSelect, OnActivate, OnHover func(id string)
 	// OnToggle reports a press on a row's checkbox, with the state it asks for;
-	// OnSwatch a press on its color swatch, with the swatch's rectangle.
+	// OnSwatch a press on its colour swatch, with the swatch's rectangle.
 	OnToggle func(id string, checked bool)
 	OnSwatch func(id string, swatch Rect)
 	// OnExpand reports a press on an expandable row's disclosure triangle.
@@ -85,7 +85,7 @@ type InspectorRow struct {
 	Trailing string
 	// Strike crosses the declaration out; Muted dims it; Important marks it.
 	Strike, Muted, Important bool
-	// Swatch paints a color square before the value.
+	// Swatch paints a colour square before the value.
 	Swatch *color.NRGBA
 	// Checkable rows show a checkbox in the gutter on hover and selection, and
 	// always when unchecked: a declaration that can be switched off.
@@ -94,13 +94,13 @@ type InspectorRow struct {
 	Plain bool
 	// FontFamily overrides the list's face for this row.
 	FontFamily FontFamily
-	// Color, when set, colours the row's text instead of the property colors.
+	// Color, when set, colours the row's text instead of the property colours.
 	Color  *color.NRGBA
 	Indent int
 	// Action is a small button at the right end of the row (OnAction receives its press).
 	Action string
 	// Syntax colours Value as a JavaScript value would be: strings, numbers,
-	// keywords, element tags and property names each in their own color.
+	// keywords, element tags and property names each in their own colour.
 	Syntax bool
 	// MutedName draws Name in the muted ink (an array index, a prototype).
 	MutedName bool
@@ -144,7 +144,7 @@ type InspectorList struct {
 }
 ```
 
-InspectorList is a virtualised list of name/value rows with section headers, disclosure, strike-through and color swatches: the shape of a style or computed-value pane. All methods belong on the UI goroutine.
+InspectorList is a virtualised list of name/value rows with section headers, disclosure, strike-through and colour swatches: the shape of a style or computed-value pane. All methods belong on the UI goroutine.
 
 #### Methods
 

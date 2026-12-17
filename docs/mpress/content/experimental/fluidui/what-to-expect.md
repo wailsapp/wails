@@ -44,7 +44,7 @@ This is an early preview, and the file formats may change.
   the app, with only **Move to Trash** and **Done**. System Settings > Privacy & Security
   then lists the app with an **Open Anyway** button; we have seen it offered, and have not
   checked that pressing it opens the app. The real answer is a Developer ID certificate and
-  notarization: put them under `signing` and `notarization` in the `darwin` block of
+  notarisation: put them under `signing` and `notarization` in the `darwin` block of
   `wails.yaml`, then run `wails3 sign`.
 
 ## GNOME on Wayland

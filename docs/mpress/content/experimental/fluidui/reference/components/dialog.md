@@ -38,7 +38,7 @@ func dialogExample() fluidui.Element {
 func NewDialog(id string, props DialogProps, children ...Element) Element
 ```
 
-NewDialog centers on the viewport. Its ordinary children form a vertical content stack with a 16px gap. ContentID selects a custom content container; FooterID keeps a named footer outside that stack, and without one a last child that is a row of buttons is the footer. ManualPosition uses children and Bounds as supplied.
+NewDialog centres on the viewport. Its ordinary children form a vertical content stack with a 16px gap. ContentID selects a custom content container; FooterID keeps a named footer outside that stack, and without one a last child that is a row of buttons is the footer. ManualPosition uses children and Bounds as supplied.
 
 The dialog is as tall as its title, content and footer, up to the window less a 16px margin. Past that the content scrolls, inside a scroll area ID::scroll that becomes Options.ContentID, and the title and footer stay put. A Height on the dialog sets its height instead.
 
@@ -65,7 +65,7 @@ type DialogOptions struct {
 }
 ```
 
-DialogOptions uses shadcn's centered, viewport-relative placement. The default width is capped at 512px from the 640px breakpoint and leaves 16px side margins below it. Height encloses the header, children and optional FooterID flex child. ContentID optionally names a direct flex or scroll-area child; it fills the space between the header and footer with 24px side padding and 16px gaps. A scroll area with no Height of its own takes the height of what it holds, and the dialog grows with it up to the window less 16px margins; past that the scroll area scrolls and the header and footer stay put. A dialog's Height, MinHeight, MaxHeight or Bounds height sets its height instead. While it is open a change in its content's height eases it to its new size about its centre. Child coordinates start inside the border, as with sheets and alert dialogs. ManualPosition retains the supplied Bounds and ancestor-relative coordinates.
+DialogOptions uses shadcn's centred, viewport-relative placement. The default width is capped at 512px from the 640px breakpoint and leaves 16px side margins below it. Height encloses the header, children and optional FooterID flex child. ContentID optionally names a direct flex or scroll-area child; it fills the space between the header and footer with 24px side padding and 16px gaps. A scroll area with no Height of its own takes the height of what it holds, and the dialog grows with it up to the window less 16px margins; past that the scroll area scrolls and the header and footer stay put. A dialog's Height, MinHeight, MaxHeight or Bounds height sets its height instead. While it is open a change in its content's height eases it to its new size about its centre. Child coordinates start inside the border, as with sheets and alert dialogs. ManualPosition retains the supplied Bounds and ancestor-relative coordinates.
 
 ### UI.OpenOverlay
 

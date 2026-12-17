@@ -6,7 +6,7 @@ import (
 	geomap "github.com/wailsapp/wails/v3/pkg/fluidui/maps"
 )
 
-// preloadTiles warms a bounded neighborhood only after visible requests have
+// preloadTiles warms a bounded neighbourhood only after visible requests have
 // settled. Background loads use at most two slots, leaving room for navigation.
 func (m *Map) preloadTiles(scene geomap.Scene, visible []geomap.TileID) {
 	loader := m.options.Loader

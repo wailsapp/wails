@@ -22,11 +22,11 @@ func (r *Renderer) updatePalette() {
 	r.skia.SetPalette(palette)
 }
 
-// Retain the upstream CSS colors through compositing. Rounding a token to eight
+// Retain the upstream CSS colours through compositing. Rounding a token to eight
 // bits before applying opacity changes borders and antialiased corners.
 func neutralPalette(t Theme, oklch func(float64, float64, float64) skia.Color) map[uint32]skia.Color {
 	if t != NeutralLight() && t != NeutralDark() {
-		return nil // Custom themes keep the caller's byte colors.
+		return nil // Custom themes keep the caller's byte colours.
 	}
 	tokens := []struct {
 		key color.NRGBA

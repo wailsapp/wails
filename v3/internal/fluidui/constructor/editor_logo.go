@@ -15,7 +15,7 @@ import (
 
 // The logo plays once as Constructor opens, and is then a still picture that asks for no
 // frames. Its shapes come from assets.WailsLogoAnimatedSVG, and the timeline here is that
-// file's stylesheet: the same delays, durations and curves. Fills and glows are rasterized
+// file's stylesheet: the same delays, durations and curves. Fills and glows are rasterised
 // once and only composited after that, so the animation costs a few bitmaps and strokes
 // a frame.
 const (
@@ -106,15 +106,15 @@ func parseLogoShapes(svg string, count int) ([]logoShape, error) {
 	return shapes, nil
 }
 
-// logoArt is what is rasterized once, for one size and appearance.
+// logoArt is what is rasterised once, for one size and appearance.
 type logoArt struct {
 	width, height int
 	dark          bool
 	ink           color.NRGBA
 	shapes        []logoShape
 	logo          *fluidui.Bitmap   // the finished logo
-	beam          *fluidui.Bitmap   // its shape in the beam's bright color
-	edge          *fluidui.Bitmap   // its shape in the beam's warm color
+	beam          *fluidui.Bitmap   // its shape in the beam's bright colour
+	edge          *fluidui.Bitmap   // its shape in the beam's warm colour
 	markGlow      *fluidui.Bitmap   // the mark, blurred
 	letterGlow    []*fluidui.Bitmap // each letter, blurred
 }
@@ -294,7 +294,7 @@ func (a *logoArt) paint(r *fluidui.Renderer, b fluidui.Rect, t float64) {
 	whole := fluidui.Rect{X: x, Y: y, W: view.W * k, H: view.H * k}
 	pixel := 1 / r.Scale()
 	if settle > .9999 {
-		// At rest it sits on the pixel grid at the size it was rasterized, or every
+		// At rest it sits on the pixel grid at the size it was rasterised, or every
 		// frame from here on would be a resampled, softer copy.
 		whole = fluidui.Rect{X: math.Round(x/pixel) * pixel, Y: math.Round(y/pixel) * pixel, W: float64(a.width) * pixel, H: float64(a.height) * pixel}
 	}

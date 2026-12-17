@@ -7,7 +7,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui/skins"
 )
 
-// themeJSON is the web wizard's palette as theme tokens: Tailwind's gray scale for
+// themeJSON is the web wizard's palette as theme tokens: Tailwind's grey scale for
 // text and surfaces, and Wails red for the accent. The web wizard's card is
 // translucent over a backdrop, so the card and sidebar tokens carry its alpha.
 const themeJSON = `{

@@ -117,7 +117,7 @@ func checkCarouselSizingResult(t *testing.T, ui *UI, want carouselSizingResult) 
 	for _, slide := range want.Visible {
 		expected = append(expected, slide.ID)
 		b := ui.byID[slide.ID].Bounds
-		// CSS flex geometry is quantized to 1/64px; Embla's measurements are
+		// CSS flex geometry is quantised to 1/64px; Embla's measurements are
 		// integer pixels. This permits only that subpixel measurement difference.
 		if math.Abs(b.X-slide.X) > .51 || math.Abs(b.Y-slide.Y) > .51 || math.Abs(b.W-slide.W) > .51 || math.Abs(b.H-slide.H) > .51 {
 			t.Errorf("slide %s bounds=%+v browser=%+v", slide.ID, b, slide)
@@ -178,7 +178,7 @@ func TestCarouselVisibleNeighborsAndClippedInput(t *testing.T) {
 	for _, id := range []string{"0", "1", "2"} {
 		button := ui.byID[id+"-button"]
 		if !ui.available(button) || !ui.tabStop(button) {
-			t.Fatalf("visible neighbor %s is unavailable", id)
+			t.Fatalf("visible neighbour %s is unavailable", id)
 		}
 		clicked := false
 		button.OnEvent = func(e Event) { clicked = clicked || e.Type == Click }
@@ -187,7 +187,7 @@ func TestCarouselVisibleNeighborsAndClippedInput(t *testing.T) {
 		ui.PointerDown(x, y)
 		ui.PointerUp(x, y)
 		if !clicked {
-			t.Errorf("visible neighbor %s swallowed a click", id)
+			t.Errorf("visible neighbour %s swallowed a click", id)
 		}
 		if ui.pointVisible(button, 59, y) || ui.pointVisible(button, 381, y) {
 			t.Errorf("slide %s allowed a clipped hit", id)
@@ -212,11 +212,11 @@ func TestCarouselVisiblePopupSurvivesNavigation(t *testing.T) {
 	menu := ui.selectMenu
 	_ = ui.CarouselNext("carousel")
 	if ui.selectMenu != menu {
-		t.Fatal("navigation dismissed a still-visible neighbor's menu")
+		t.Fatal("navigation dismissed a still-visible neighbour's menu")
 	}
 	_ = ui.SetCarouselIndex("carousel", 4)
 	if ui.selectMenu != nil {
-		t.Fatal("navigation retained an offscreen neighbor's menu")
+		t.Fatal("navigation retained an offscreen neighbour's menu")
 	}
 }
 
@@ -253,7 +253,7 @@ func TestCarouselSizingBasisShowsRetainedNeighbors(t *testing.T) {
 		t.Fatalf("half-basis slide width = %v, want 142 including the 16px slot gutter", got)
 	}
 	if !ui.available(ui.byID["second-label"]) {
-		t.Fatal("visible neighboring slide remained unavailable")
+		t.Fatal("visible neighbouring slide remained unavailable")
 	}
 }
 

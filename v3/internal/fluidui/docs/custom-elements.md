@@ -2,7 +2,7 @@
 
 Use `CustomElement` when a widget pack needs a new native leaf widget. For a
 restyled button or editor, use `Skin`, `PaintControl`, or `PaintFrame` so the
-existing control keeps its behavior. For a composite, return an `Element` tree
+existing control keeps its behaviour. For a composite, return an `Element` tree
 built from native containers and controls.
 
 This API takes phase separation from [GPUI's Element trait](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/element.rs).
@@ -68,13 +68,13 @@ Create a fresh implementation for simultaneous instances or replacement.
   is clipped to its own bounds inside that composition.
 - `CustomPaintContext.State` supplies hover, pressed, disabled and focus-ring
   state. Paint the focus indicator inside the bounds; its appearance is owned
-  by the implementation. Read colors and metrics from the active theme or the
+  by the implementation. Read colours and metrics from the active theme or the
   pack's shared tokens.
 - Keep the constructor's `Kind`, `PaintControl` and internal hooks intact.
   It is a leaf, so `Element.Children` cannot turn it into a custom container. Compose
   native `Flex`, `ScrollArea`, etc. around it instead.
 
-## Optional behavior
+## Optional behaviour
 
 Implement only the interfaces needed:
 
@@ -113,8 +113,8 @@ requests layout and paint on the next `UI.Update`; `Focus` requests native focus
 The context checks the original widget incarnation, so an old context cannot
 change a replacement with the same ID. `Update` receives total monotonic elapsed
 time, runs even while hidden, and returns true when state changed. It must not
-block. Native `stage.Stage` honors this invalidation automatically; a custom
-host must honor `UI.Update`'s return value. External programmatic mutations still
+block. Native `stage.Stage` honours this invalidation automatically; a custom
+host must honour `UI.Update`'s return value. External programmatic mutations still
 need context or host invalidation.
 
 `Remove`, `RemoveTree`, and `Replace` invoke `Removed` after detachment. Dispose
@@ -125,7 +125,7 @@ can participate. The API installs no worker goroutines or global resources.
 ## Accessibility
 
 Set role, label and description with ordinary `AccessibilityOptions`. Role/name
-metadata alone cannot implement behavior. The optional semantic interface adds
+metadata alone cannot implement behaviour. The optional semantic interface adds
 current checked/pressed/expanded state, a copied numeric range, value text and
 advertised actions. `Accessibility` must be pure.
 
@@ -149,4 +149,4 @@ The demo includes an adjustable level, a disabled level, keyboard navigation,
 accessibility increment/decrement handlers, resizing and an animation toggle.
 `--frames=N` supports a bounded run; `--test-only-software` requires a positive
 frame limit. Build success establishes external API usability; runtime interaction,
-visual behavior, and platform accessibility require their own validation.
+visual behaviour, and platform accessibility require their own validation.

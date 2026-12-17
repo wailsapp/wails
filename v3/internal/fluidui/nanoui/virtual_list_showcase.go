@@ -16,17 +16,17 @@ const (
 	VirtualListDemoDisabledID = "nanoui-virtual-list-disabled"
 	// VirtualListDemoEmptyID shows the empty-collection edge state.
 	VirtualListDemoEmptyID = "nanoui-virtual-list-empty"
-	// VirtualListDemoLargeID is the ten-thousand-row virtualization proof.
+	// VirtualListDemoLargeID is the ten-thousand-row virtualisation proof.
 	VirtualListDemoLargeID = "nanoui-virtual-list-large"
 )
 
-// VirtualListDemoSection describes NanoUI's virtualized list for the shared
+// VirtualListDemoSection describes NanoUI's virtualised list for the shared
 // native demo app. The host containers are part of the element tree; call
 // MountVirtualListDemo after AddTree to attach the native virtual lists.
 func VirtualListDemoSection() DemoSection {
 	return DemoSection{
 		ID:          "virtual-list",
-		Title:       "Virtualized List",
+		Title:       "Virtualised List",
 		Description: "Uniform 36 px rows painted on demand with stable identities, a quiet hover wash, an accent selection and keyboard navigation.",
 		Content:     virtualListStates(),
 	}
@@ -50,7 +50,7 @@ func virtualListStates() fluidui.Element {
 			"Input is ignored while the selected row and muted metadata stay legible.",
 			VirtualListDemoDisabledID, 100),
 		virtualListPanel("nanoui-virtual-list-panel-empty", "Empty collection",
-			"The viewport keeps its geometry and paints a centered empty label.",
+			"The viewport keeps its geometry and paints a centred empty label.",
 			VirtualListDemoEmptyID, 64),
 		virtualListPanel("nanoui-virtual-list-panel-large", "Large collection · end",
 			"Ten thousand rows share one viewport; only the visible rows are painted.",
@@ -114,7 +114,7 @@ func MountVirtualListDemo(view *fluidui.UI) error {
 	if _, err := AddVirtualList(view, VirtualListDemoLargeID, VirtualListProps{
 		Parent:      VirtualListDemoLargeID + "-host",
 		Items:       demoVirtualListItems("large", 10000),
-		Label:       "Large virtualized list",
+		Label:       "Large virtualised list",
 		Description: "Ten thousand rows.",
 	}); err != nil {
 		return err

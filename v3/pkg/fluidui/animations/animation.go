@@ -41,13 +41,13 @@ type Transition struct {
 }
 
 // IsZero reports whether the transition is the zero value. The zero transition
-// normalizes to the default 300 ms ease-out tween.
+// normalises to the default 300 ms ease-out tween.
 func (tr Transition) IsZero() bool {
 	return tr.Type == TweenType && tr.Duration == 0 && tr.Delay == 0 && tr.Easing == nil &&
 		tr.Spring == (Spring{}) && tr.Repeat == 0 && tr.RepeatType == RepeatLoop && tr.RepeatDelay == 0
 }
 
-// DefaultTransition is the normalized zero transition.
+// DefaultTransition is the normalised zero transition.
 func DefaultTransition() Transition {
 	return Transition{Duration: .3, Easing: EaseOut}
 }
@@ -106,7 +106,7 @@ func (tr Transition) normalized() Transition {
 	return tr
 }
 
-// Keyframe is one stop in a multi-step animation. At is normalized to the
+// Keyframe is one stop in a multi-step animation. At is normalised to the
 // active interval. Easing applies from this stop to the next; nil falls back to
 // the transition's easing.
 type Keyframe struct {
@@ -139,7 +139,7 @@ func To(to Props, tr Transition) Animation { return Tween(Identity(), to, tr) }
 func From(from Props, tr Transition) Animation { return Tween(from, Identity(), tr) }
 
 // KeyframeAnimation builds a multi-stop animation. Missing or duplicate times
-// are normalized: stops are sorted, clamped to [0,1], and the endpoints are
+// are normalised: stops are sorted, clamped to [0,1], and the endpoints are
 // supplied when omitted.
 func KeyframeAnimation(tr Transition, frames ...Keyframe) Animation {
 	normalized := make([]Keyframe, len(frames))
@@ -565,7 +565,7 @@ func (r *Runner) Value() Props { return r.value }
 // Done reports whether the last Step finished.
 func (r *Runner) Done() bool { return r.done }
 
-// Progress returns normalized progress through the active interval, excluding
+// Progress returns normalised progress through the active interval, excluding
 // delay. It is 0 before the animation starts.
 func (r *Runner) Progress() float64 {
 	tr := r.animation.Transition

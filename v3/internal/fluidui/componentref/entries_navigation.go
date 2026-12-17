@@ -65,7 +65,7 @@ var navigationEntries = []Entry{
 	{
 		ID: "source-list", Name: "Source list",
 		Summary: "A source list is a macOS-style sidebar: a tinted panel with small section headings and rows that each have an icon, with a rounded selection. It collapses away completely, as in Finder.",
-		Alt:     "A tinted sidebar with a Favorites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection",
+		Alt:     "A tinted sidebar with a Favourites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection",
 		API:     []string{"NewSourceList", "SourceListProps", "SourceListSection", "SourceListItem", "SourceList"},
 		Example: sourceListExample,
 	},

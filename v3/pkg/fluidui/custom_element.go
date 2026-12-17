@@ -13,7 +13,7 @@ type ElementSize struct{ Width, Height float64 }
 // ElementConstraints describes the space proposed by native flex layout. It is
 // not a hard maximum: return the intrinsic size and let FlexStyle apply limits.
 // Either dimension can be +Inf when unconstrained. Measure must be pure; layout
-// may ask several times. Negative/NaN proposals are normalized to zero.
+// may ask several times. Negative/NaN proposals are normalised to zero.
 type ElementConstraints struct{ AvailableWidth, AvailableHeight float64 }
 
 // CustomElement is a retained native leaf primitive. Create one implementation
@@ -40,7 +40,7 @@ type CustomPaintContext struct {
 }
 
 // CustomElementOptions configures native participation. Focusable controls must
-// supply meaningful Accessibility metadata and implement keyboard behavior.
+// supply meaningful Accessibility metadata and implement keyboard behaviour.
 // Pointer input is enabled by implementing CustomElementInput. All custom paint
 // is clipped to the allocated bounds; reserve inset space for focus rings.
 type CustomElementOptions struct {
@@ -117,14 +117,14 @@ func (c CustomElementContext) valid() bool {
 }
 
 // Invalidate requests layout and paint on the next UI.Update. A custom host must
-// honor Update's result and call Layout before DrawPrepared.
+// honour Update's result and call Layout before DrawPrepared.
 func (c CustomElementContext) Invalidate() {
 	if c.valid() {
 		c.widget.custom.dirty = true
 	}
 }
 
-// Focus uses native focus availability, scroll reveal and keyboard-ring behavior.
+// Focus uses native focus availability, scroll reveal and keyboard-ring behaviour.
 func (c CustomElementContext) Focus() bool {
 	return c.valid() && c.widget.custom.options.Focusable && c.ui.FocusWidget(c.widget.ID)
 }
@@ -326,7 +326,7 @@ func (ui *UI) customHoverMove(x, y float64) {
 	ui.customEvent(w, CustomElementEvent{Kind: CustomPointer, Pointer: ui.customPointer(w, PointerMove, x, y)})
 }
 
-// Keep custom-only scheduling and allocation separate from built-in behavior.
+// Keep custom-only scheduling and allocation separate from built-in behaviour.
 func (ui *UI) stepCustomElements(elapsed time.Duration) bool {
 	if !ui.hasCustom {
 		return false

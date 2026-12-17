@@ -182,7 +182,7 @@ func (f *Fixture) SaveSigning(s setupwizard.SigningDefaults) error {
 
 func (f *Fixture) CreateNotarizationProfile(profileName, appleID, teamID string) setupwizard.NotarizeResult {
 	f.call("CreateNotarizationProfile")
-	return setupwizard.NotarizeResult{Error: "Notarization profiles can only be created on macOS"}
+	return setupwizard.NotarizeResult{Error: "Notarisation profiles can only be created on macOS"}
 }
 
 func (f *Fixture) NotarizationStatus() setupwizard.NotarizeStatus {

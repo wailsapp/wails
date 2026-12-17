@@ -100,7 +100,7 @@ func (e Element) WithBeforeLayout(prepare func(*UI, *Widget)) Element {
 
 // WithTabStop restricts keyboard traversal using current state. FocusWidget
 // respects this for ordinary controls; its explicit composite-focus exceptions
-// (tabs, calendars and carousels) retain their existing behavior.
+// (tabs, calendars and carousels) retain their existing behaviour.
 // The predicate runs on the UI goroutine and must be pure. Existing component
 // restrictions still apply; this does not enable otherwise noninteractive
 // decorations or disable pointer input or descendants. Input hooks remain owned
@@ -176,7 +176,7 @@ func (e Element) WithTooltip(text string) Element {
 	return e
 }
 
-// WithTooltipOptions configures placement, delay and hover behavior of WithTooltip.
+// WithTooltipOptions configures placement, delay and hover behaviour of WithTooltip.
 func (e Element) WithTooltipOptions(options TooltipOptions) Element {
 	if e.Widget != nil {
 		e.Widget.TooltipOptions = &options
@@ -281,7 +281,7 @@ func (ui *UI) addElementTree(parent string, elements ...Element) error {
 			return fmt.Errorf("element %q: %w", w.ID, err)
 		}
 	}
-	// Add performs initialization that creates closures capturing its receiver.
+	// Add performs initialisation that creates closures capturing its receiver.
 	// Register on the live receiver after validation, rather than moving widgets
 	// out of the trial UI and retaining callbacks bound to a detached receiver.
 	restore, deliver := ui.deferElementEvents(entries)

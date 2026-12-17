@@ -36,7 +36,7 @@ func TestCompositionWipeMasks(t *testing.T) {
 			}
 		case animations.WipeCircle:
 			if alpha(32, 32) < 200 {
-				t.Fatalf("circle wipe hid its center: %d", alpha(32, 32))
+				t.Fatalf("circle wipe hid its centre: %d", alpha(32, 32))
 			}
 			if alpha(2, 2) > 16 {
 				t.Fatalf("circle wipe showed a corner: %d", alpha(2, 2))

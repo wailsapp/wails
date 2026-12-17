@@ -12,8 +12,8 @@ import (
 var motionLogoSVG = assets.WailsLogoSVG
 
 // Generated from the actual SVG's opaque filled interiors. Each seven-byte
-// record is little-endian int16 x/y followed by the original SVG's RGB color.
-// Coordinates are centered, y upwards, normalized by the longest viewBox side.
+// record is little-endian int16 x/y followed by the original SVG's RGB colour.
+// Coordinates are centred, y upwards, normalised by the longest viewBox side.
 //
 //go:generate python3 ../../internal/fluidui/scripts/generate-motion-logo.py
 var motionLogoPoints = assets.WailsLogoPoints

@@ -22,7 +22,7 @@ func (skin) PaintPart(r *fluidui.Renderer, part *fluidui.PartPaint) bool {
 }
 
 // paintScrollThumb matches NanoUI's quiet macOS-style indicator: a 4px rounded
-// capsule inset from the native 7px thumb, using the muted system color at half
+// capsule inset from the native 7px thumb, using the muted system colour at half
 // opacity. The inset leaves the native hit target intact.
 func paintScrollThumb(r *fluidui.Renderer, b fluidui.Rect, vertical bool) {
 	ink := r.Theme.MutedForeground

@@ -11,7 +11,7 @@ type ScrollLink struct {
 	Clamp      bool    // clamp outside the offset range
 }
 
-// Progress returns normalized position in [0,1], or outside that range when
+// Progress returns normalised position in [0,1], or outside that range when
 // Clamp is false.
 func (s ScrollLink) Progress(offset float64) float64 {
 	span := s.End - s.Start

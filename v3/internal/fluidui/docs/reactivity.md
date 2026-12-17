@@ -2,7 +2,7 @@
 
 `reactive` adds signals, derived values and effects to the existing retained UI.
 It has no rendering, window-system or Wails dependency. Existing imperative
-controllers remain valid; importing this package does not change their behavior.
+controllers remain valid; importing this package does not change their behaviour.
 The implementation is original FluidUI code and contains no NSGo source.
 
 Create one root per application UI and assign it to `stage.Stage.Reactive`.

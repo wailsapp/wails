@@ -12,7 +12,7 @@ import (
 // catalog.json is generated from leaanthony/constructor at
 // f8b9f80491858ea3c444c320d7454f1e5fd83a5c, v3/internal/constructor/catalog.
 // It retains every prototype component, property, and containment constraint.
-// See CATALOG_LICENSE for the upstream MIT license.
+// See CATALOG_LICENSE for the upstream MIT licence.
 //
 //go:embed catalog.json
 var catalogJSON []byte

@@ -136,7 +136,7 @@ func TestSessionCancelledQueuedEditDoesNotExecute(t *testing.T) {
 	r.ctx = ctx
 	cancel()
 	if s.Update(app) || len(app.Inspect()) != 0 {
-		t.Fatal("canceled edit executed")
+		t.Fatal("cancelled edit executed")
 	}
 	if result := <-r.result; result.err != context.Canceled {
 		t.Fatalf("wrong cancellation: %v", result.err)

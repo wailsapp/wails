@@ -25,7 +25,7 @@ func TestBrowserClipboardTextRoundTrip(t *testing.T) {
 	}
 	got, err := c.ReadText()
 	// Windows browsers expose the system clipboard's CRLF convention. The
-	// editor normalizes it when inserting; clipboard transport preserves it.
+	// editor normalises it when inserting; clipboard transport preserves it.
 	if err != nil || strings.ReplaceAll(got, "\r\n", "\n") != want {
 		t.Fatalf("ReadText = %q, %v; want %q", got, err, want)
 	}
@@ -41,7 +41,7 @@ func TestBrowserClipboardHTMLRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	mime, body, err := c.ReadFormats([]string{"application/x-fluidui-rich-document", "text/html", "text/plain"})
-	// Browsers may normalize the HTML envelope; semantic markup must survive.
+	// Browsers may normalise the HTML envelope; semantic markup must survive.
 	if err != nil || mime != "text/html" || !strings.Contains(string(body), "<strong>rich</strong>") {
 		t.Fatalf("ReadFormats = %q, %q, %v", mime, body, err)
 	}

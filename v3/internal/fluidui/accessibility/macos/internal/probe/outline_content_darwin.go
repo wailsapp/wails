@@ -33,7 +33,7 @@ func checkOutlineContent(window objc.ID) {
 	cell := child(row, 0)
 	label := child(cell, 0)
 	check(text(column, "accessibilityRole") == "AXColumn" && text(cell, "accessibilityRole") == "AXGroup" && text(label, "accessibilityRole") == "AXStaticText", "outline content roles incorrect")
-	check(arrayCount(outline, "accessibilityRows") == 2 && arrayCount(column, "accessibilityRows") == 2, "outline materialized unrealized rows")
+	check(arrayCount(outline, "accessibilityRows") == 2 && arrayCount(column, "accessibilityRows") == 2, "outline materialised unrealised rows")
 	check(arrayItem(column, "accessibilityRows", 0) == cell, "column copied rather than referenced row cell")
 	check(arrayCount(column, "accessibilityVisibleRows") == 1 && arrayItem(column, "accessibilityVisibleRows", 0) == cell, "column includes offscreen cell")
 	check(objc.Send[objc.ID](cell, sel("accessibilityParent")) == row && objc.Send[objc.ID](label, sel("accessibilityParent")) == cell && objc.Send[objc.ID](column, sel("accessibilityParent")) == outline, "outline content parent ownership incorrect")

@@ -149,7 +149,7 @@ func TestAnalyseProjectResolvesSymlinkedProjectRoot(t *testing.T) {
 	}
 	canonicalRoot, _ := filepath.EvalSymlinks(root)
 	if analysis.Directory != canonicalRoot || analysis.ModulePath != "example.test/real" || len(analysis.Services) != 1 {
-		t.Fatalf("symlinked root was not analyzed: %+v", analysis)
+		t.Fatalf("symlinked root was not analysed: %+v", analysis)
 	}
 }
 

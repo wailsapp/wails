@@ -12,8 +12,8 @@ var documentEntries = []Entry{
 	},
 	{
 		ID: "text-view", Name: "Text view",
-		Summary: "A text view shows read-only text in a monospaced face, optionally with line numbers and syntax colors. The user can scroll and select text, and your code keeps the copy.",
-		Alt:     "A Go source file with line numbers and syntax-colored keywords, strings and function calls",
+		Summary: "A text view shows read-only text in a monospaced face, optionally with line numbers and syntax colours. The user can scroll and select text, and your code keeps the copy.",
+		Alt:     "A Go source file with line numbers and syntax-coloured keywords, strings and function calls",
 		API:     []string{"NewTextView", "TextViewOptions", "UI.AddTextView", "TextView"},
 		Example: textViewExample,
 	},
@@ -26,14 +26,14 @@ var documentEntries = []Entry{
 	},
 	{
 		ID: "diff-view", Name: "Diff view",
-		Summary: "A diff view shows what changed between two texts, line by line, with old and new line numbers, plus and minus markers and shaded rows. Added and removed lines keep their syntax colors.",
+		Summary: "A diff view shows what changed between two texts, line by line, with old and new line numbers, plus and minus markers and shaded rows. Added and removed lines keep their syntax colours.",
 		Alt:     "A unified diff of a Go function where one line is removed in red and two lines are added in green, with line numbers on the left",
 		API:     []string{"NewDiffView", "DiffViewOptions", "CompareText", "TextDiff", "UI.AddDiffView", "DiffView"},
 		Example: diffViewExample,
 	},
 	{
 		ID: "terminal", Name: "Terminal",
-		Summary: "A terminal shows the output of a command-line program, with colors, cursor movement and scrollback, and sends the user's keystrokes to your code. It does not start a process: you connect it to a pseudo-terminal of your own.",
+		Summary: "A terminal shows the output of a command-line program, with colours, cursor movement and scrollback, and sends the user's keystrokes to your code. It does not start a process: you connect it to a pseudo-terminal of your own.",
 		Alt:     "A Run tests button above a terminal with a green prompt, the command go test, one passing package line and one line with FAIL in red, and a new prompt",
 		API:     []string{"NewTerminal", "TerminalOptions", "UI.AddTerminal", "Terminal"},
 		Example: terminalExample,

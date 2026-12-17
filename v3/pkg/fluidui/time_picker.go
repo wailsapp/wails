@@ -8,7 +8,7 @@ import (
 )
 
 // TimePrecision selects the smallest unit a time picker edits and displays.
-// Lower units are normalized to zero, so an hour-precision value always has
+// Lower units are normalised to zero, so an hour-precision value always has
 // zero minutes and seconds.
 type TimePrecision string
 
@@ -258,7 +258,7 @@ func (ui *UI) TimePickerValue(id string) (TimeOfDay, error) {
 	return w.TimePicker.Value, nil
 }
 
-// SetTimePickerValue validates and applies a controlled value, normalizing
+// SetTimePickerValue validates and applies a controlled value, normalising
 // lower units to the picker's precision. It emits Change when the value differs
 // and clears an invalid draft, including its uncommitted text.
 func (ui *UI) SetTimePickerValue(id string, value TimeOfDay) error {

@@ -129,7 +129,7 @@ func New(dark bool) (_ *Demo, err error) {
 }
 func (d *Demo) status(message string) { d.message.Text = message }
 
-// SetThemeState synchronizes the demo controls after a host preference change
+// SetThemeState synchronises the demo controls after a host preference change
 // without treating it as a user request to override the system theme.
 func (d *Demo) SetThemeState(dark bool) {
 	d.Dark = dark
@@ -141,7 +141,7 @@ func (d *Demo) SetThemeState(dark bool) {
 	}
 }
 
-// setDark synchronizes controls and publishes an explicit user theme choice.
+// setDark synchronises controls and publishes an explicit user theme choice.
 func (d *Demo) setDark(dark bool) {
 	d.SetThemeState(dark)
 	if d.OnTheme != nil {

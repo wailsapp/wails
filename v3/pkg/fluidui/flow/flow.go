@@ -4,7 +4,7 @@
 // nodes and edges, handles, the viewport transform, edge-path algorithms,
 // selection and change helpers, connection validation, and graph utilities.
 // The package has no UI dependency, so one graph can be painted by the native
-// FluidUI renderer and serialized to HTML for the ASMR HTML renderer.
+// FluidUI renderer and serialised to HTML for the ASMR HTML renderer.
 //
 // The API follows React Flow where Go allows it. Nodes and edges are
 // application-owned values. Renderers copy the values they retain and never
@@ -333,7 +333,7 @@ func NodeIcon(node Node) string {
 	return ""
 }
 
-// NodeAccent returns the standard accent color. A zero color means the
+// NodeAccent returns the standard accent colour. A zero colour means the
 // renderer chooses from its palette.
 func NodeAccent(node Node) color.NRGBA {
 	switch data := node.Data.(type) {
@@ -462,7 +462,7 @@ const (
 	MarkerArrowClosed MarkerType = "arrowclosed"
 )
 
-// EdgeStyle controls an edge's appearance. Zero colors mean "renderer
+// EdgeStyle controls an edge's appearance. Zero colours mean "renderer
 // default"; a zero Width means 1.5; zero Opacity means 1.
 type EdgeStyle struct {
 	Color           color.NRGBA
@@ -754,7 +754,7 @@ func FitViewport(bounds Rect, width, height, minZoom, maxZoom, padding float64) 
 	return view
 }
 
-// GetViewportForBounds returns a centered viewport that fits bounds inside a
+// GetViewportForBounds returns a centred viewport that fits bounds inside a
 // width x height viewport with the supplied fractional padding. It is the Go
 // equivalent of React Flow's getViewportForBounds.
 func GetViewportForBounds(bounds Rect, width, height, minZoom, maxZoom, padding float64) Viewport {

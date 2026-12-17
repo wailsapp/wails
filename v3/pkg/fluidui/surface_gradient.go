@@ -13,8 +13,8 @@ import (
 
 // A surface's gradient on a renderer with no GPU, which is what wails3 shot draws with.
 // The gradient is worked out here, pixel by pixel, and the renderer only places the
-// result. Cairo has gradients of its own, but it mixes straight colors, so a fade to
-// transparent goes through black on the way: a gradient here mixes premultiplied colors.
+// result. Cairo has gradients of its own, but it mixes straight colours, so a fade to
+// transparent goes through black on the way: a gradient here mixes premultiplied colours.
 //
 // gradientPosition and gradientInk are gradientAxis and paintAt, the GPU's versions in
 // gpudraw/surface.go and surface_shader.go. They have to agree: this picture is how an
@@ -64,8 +64,8 @@ func gradientInks(stops []ColorStop) []gradientStopInk {
 	return inks
 }
 
-// gradientInk is the premultiplied color at t. Equal offsets make a hard stop, and past
-// the first and last stops their colors carry on.
+// gradientInk is the premultiplied colour at t. Equal offsets make a hard stop, and past
+// the first and last stops their colours carry on.
 func gradientInk(stops []gradientStopInk, t float64) [4]float64 {
 	ink := stops[0].ink
 	for i := 1; i < len(stops); i++ {
@@ -189,7 +189,7 @@ func (r *Renderer) strokeGradient(b Rect, radius, width float64, g *Gradient) (e
 	})
 }
 
-// cairoGradient makes a gradient's picture, stretched over box, the color that paint
+// cairoGradient makes a gradient's picture, stretched over box, the colour that paint
 // draws with. A source keeps the scale it was set under, and the scale has to be gone
 // again by the time paint draws: it would change the width of a stroke.
 func (r *Renderer) cairoGradient(box Rect, bitmap *Bitmap, paint func()) error {

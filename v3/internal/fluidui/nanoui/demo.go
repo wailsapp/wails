@@ -37,7 +37,7 @@ func TextFieldDemoSection() DemoSection {
 	return DemoSection{
 		ID:          "text-field",
 		Title:       "Text Field",
-		Description: "A 34 px single-line field with a calm surface, blue accent focus border and glow, native selection, IME and caret behavior.",
+		Description: "A 34 px single-line field with a calm surface, blue accent focus border and glow, native selection, IME and caret behaviour.",
 		Content:     textFieldDemoStates(),
 	}
 }
@@ -128,7 +128,7 @@ func RichTextDemoSection() DemoSection {
 	return DemoSection{
 		ID:          "rich-text",
 		Title:       "Rich Text",
-		Description: "Styled runs and syntax color in one selectable paragraph.",
+		Description: "Styled runs and syntax colour in one selectable paragraph.",
 		Content:     richTextStates(),
 	}
 }
@@ -161,7 +161,7 @@ func SliderDemoSection() DemoSection {
 	return DemoSection{
 		ID:          "slider",
 		Title:       "Slider",
-		Description: "A slim rounded track, accent range and raised thumb with native keyboard and accessibility behavior.",
+		Description: "A slim rounded track, accent range and raised thumb with native keyboard and accessibility behaviour.",
 		Content:     sliderShowcaseSection(),
 	}
 }
@@ -294,7 +294,7 @@ func badgeDemoStates() fluidui.Element {
 		NewBadge("badge-demo-count-total", "1,204", BadgeProps{Variant: BadgeNeutral, Label: "1,204 archived items"}),
 	)
 	left := textStatePanel("badge-demo-variants-panel", "Variants",
-		"Each semantic color tints the pill to 15% and keeps the label at full strength.",
+		"Each semantic colour tints the pill to 15% and keeps the label at full strength.",
 		fluidui.NewFlex("badge-demo-variants-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true},
 			variants,
 			NewDivider("badge-demo-variants-rule"),
@@ -380,7 +380,7 @@ func textDemoStates() fluidui.Element {
 		Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		textStatePanel("text-panel-tones", "Tones and weights",
-			"Semantic theme colors stay above the 4.5:1 reading threshold.",
+			"Semantic theme colours stay above the 4.5:1 reading threshold.",
 			fluidui.NewFlex("text-tone-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
 				NewText("text-tone-default", "Default reading text", TextProps{Variant: TextBody, Tone: TextToneDefault}),
 				NewText("text-tone-muted", "Muted supporting text", TextProps{Variant: TextBody, Tone: TextToneMuted}),
@@ -499,7 +499,7 @@ func iconDemoStates() fluidui.Element {
 				NewIcon("icon-demo-bell", lucide.Bell, IconProps{Size: 20, Weight: IconWeightMedium}),
 				NewIcon("icon-demo-star", lucide.Star, IconProps{Size: 24, Weight: IconWeightSemibold}),
 			)),
-		textStatePanel("icon-demo-framed-panel", "Aligned frame", "The symbol stays centered inside a larger toolbar square.",
+		textStatePanel("icon-demo-framed-panel", "Aligned frame", "The symbol stays centred inside a larger toolbar square.",
 			NewIcon("icon-demo-framed", lucide.Settings, IconProps{Size: 16, Frame: 32, Label: "Settings"}),
 		),
 	)
@@ -556,7 +556,7 @@ func richTextStates() fluidui.Element {
 		richTextStateCard("rich-text-card-basic", "Styled runs", "Bold and inline code share the paragraph's line box.", basic),
 		richTextStateCard("rich-text-card-wrap", "Wrapped runs", "Styles survive line breaks and a narrow column.", wrapped),
 		richTextStateCard("rich-text-card-selection", "Selection", "Pointer drags and Shift+arrows select; Ctrl/Cmd+C copies.", selection),
-		richTextStateCard("rich-text-card-syntax", "Syntax color", "FluidUI's shared lexical palette with NanoUI typography.", syntax),
+		richTextStateCard("rich-text-card-syntax", "Syntax colour", "FluidUI's shared lexical palette with NanoUI typography.", syntax),
 	)
 }
 
@@ -946,7 +946,7 @@ func segmentedControlDemoStates(prefix string) fluidui.Element {
 		segmentedDemoRow(prefix+"-disabled", "Disabled control",
 			segmentedFrame(prefix+"-disabled-control", 280, SegmentedControlProps{
 				Label:    "Alignment",
-				Options:  []SegmentedOption{{Value: "left", Text: "Left"}, {Value: "center", Text: "Center"}, {Value: "right", Text: "Right"}},
+				Options:  []SegmentedOption{{Value: "left", Text: "Left"}, {Value: "center", Text: "Centre"}, {Value: "right", Text: "Right"}},
 				Value:    "center",
 				Disabled: true,
 			})),

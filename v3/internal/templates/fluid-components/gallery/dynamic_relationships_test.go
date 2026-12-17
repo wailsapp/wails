@@ -144,7 +144,7 @@ func TestDynamicEditorSaveCancelAndFocus(t *testing.T) {
 	relationshipText(t, d, "dynamic-editor-notes", "Approved for release")
 	studyActivate(t, d, "dynamic-editor-save")
 	if name.Text != "Updated guidelines" || !name.Inert || d.UI.Focused() != "dynamic-editor-edit" {
-		t.Fatal("Save failed to commit normalized values and return focus")
+		t.Fatal("Save failed to commit normalised values and return focus")
 	}
 	studyActivate(t, d, "dynamic-editor-edit")
 	relationshipText(t, d, name.ID, "Discard this title")

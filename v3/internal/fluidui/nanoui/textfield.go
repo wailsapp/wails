@@ -28,7 +28,7 @@ const (
 // TextFieldProps configures a NanoUI single-line text field.
 //
 // Value, Placeholder, Disabled, Invalid, OnChange and OnCommit retain FluidUI's
-// native input behavior, including keyboard editing, selection, clipboard,
+// native input behaviour, including keyboard editing, selection, clipboard,
 // undo/redo, IME composition, platform key bindings and accessibility actions.
 // Password masks the presented text through the native input flag.
 //
@@ -44,7 +44,7 @@ type TextFieldProps struct {
 }
 
 // NewTextField creates an accessible NanoUI text field. It is a native
-// FluidUI InputKind, so focus traversal, editing, IME and caret behavior are
+// FluidUI InputKind, so focus traversal, editing, IME and caret behaviour are
 // unchanged. Only the frame is replaced with the reference's calm surface,
 // rounded geometry, blue accent focus border and eased accent glow.
 //
@@ -78,7 +78,7 @@ func NewTextField(id string, props TextFieldProps) fluidui.Element {
 
 // paintTextFieldFrame draws NanoUI's field frame while leaving native text,
 // selection, composition and caret paint to FluidUI. The resting surface is the
-// theme's card token; focus mixes the border toward the system accent, doubles
+// theme's card token; focus mixes the border towards the system accent, doubles
 // its width and adds the reference's restrained accent glow. Invalid fields use
 // the destructive token, and disabled fields fade the frame without changing
 // geometry.

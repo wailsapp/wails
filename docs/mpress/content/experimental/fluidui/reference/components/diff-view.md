@@ -1,6 +1,6 @@
 ---
 title: "Diff view"
-description: "A diff view shows what changed between two texts, line by line, with old and new line numbers, plus and minus markers and shaded rows. Added and removed lines keep their syntax colors."
+description: "A diff view shows what changed between two texts, line by line, with old and new line numbers, plus and minus markers and shaded rows. Added and removed lines keep their syntax colours."
 slug: "experimental/fluidui/reference/components/diff-view"
 sourcePath: "experimental/fluidui/reference/components/diff-view.md"
 ---
@@ -60,7 +60,7 @@ type DiffViewOptions struct {
 func CompareText(ctx context.Context, before, after string) (TextDiff, error)
 ```
 
-CompareText computes a line diff without normalizing line endings. It can run on a worker goroutine. Context cancellation bounds the matching phase; large unmatched inputs use a complete replacement instead of quadratic work.
+CompareText computes a line diff without normalising line endings. It can run on a worker goroutine. Context cancellation bounds the matching phase; large unmatched inputs use a complete replacement instead of quadratic work.
 
 ### TextDiff
 

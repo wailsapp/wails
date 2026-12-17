@@ -17,14 +17,14 @@ go run -buildvcs=false ./cmd/fluidui bench -live -count 5
 
 `check` verifies the Go executable, module location, and prepared dependency files.
 On Linux it checks `DISPLAY`, which the current desktop host uses through X11 or
-XWayland. An available display is only permission to attempt initialization;
+XWayland. An available display is only permission to attempt initialisation;
 actual device evidence is obtained inside the running host. The CLI itself has
 no windowing imports, so model checks also run with `DISPLAY` unset.
 
 | Command or test | What a pass establishes | What it does not establish |
 | --- | --- | --- |
 | `fluidui test` | Signal propagation, scope disposal, widget binding lifetime, retained-model interactions, deterministic workload parity | Rendered pixels or platform integration |
-| `fluidui test -live` | The same interaction scenario through an automation session; verified hardware; non-identical before/after GPU captures; retained/whole-frame agreement | Physical input delivery, IME behavior, screen-reader acceptance |
+| `fluidui test -live` | The same interaction scenario through an automation session; verified hardware; non-identical before/after GPU captures; retained/whole-frame agreement | Physical input delivery, IME behaviour, screen-reader acceptance |
 | `bench/updates` | CPU update/layout cost, allocations, and observable state equality | GPU cost, power, or user-visible latency |
 | `bench/live` | Actual device identity, CPU submission timing, retained damage counts and final state | GPU execution time, compositor cost, or input-to-photon latency |
 

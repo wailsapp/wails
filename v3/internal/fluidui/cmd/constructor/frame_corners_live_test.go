@@ -13,7 +13,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// liveCornersView fills the page to its edges with a color no frame has. The button is
+// liveCornersView fills the page to its edges with a colour no frame has. The button is
 // there to be chosen: a chosen page draws a square outline over its own corners.
 const liveCornersView = `{
   "version": 1,

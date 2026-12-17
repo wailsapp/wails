@@ -11,7 +11,7 @@ import (
 
 // AppKit outlines describe one text column through row-owned cells. Columns
 // reference those same cells; they do not become a second accessibility parent.
-// Only realized semantic rows get objects, preserving virtualization bounds.
+// Only realised semantic rows get objects, preserving virtualisation bounds.
 type outlineContent struct {
 	columns map[fluidui.AccessibilityID]*outlineAux
 	rows    map[fluidui.AccessibilityID]outlineCell

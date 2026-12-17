@@ -221,7 +221,7 @@ func (e *Editor) buildProjectInspector(parent string, width float64) error {
 				}
 			})...)
 		} else {
-			defs = append(defs, &fluidui.Widget{ID: "settings:primary:label", Parent: root.ID, Kind: fluidui.TextKind, Text: "Primary color", Size: 11, Weight: 500, Flex: absolute(0, y, width, 18)})
+			defs = append(defs, &fluidui.Widget{ID: "settings:primary:label", Parent: root.ID, Kind: fluidui.TextKind, Text: "Primary colour", Size: 11, Weight: 500, Flex: absolute(0, y, width, 18)})
 			y += 21
 			initial, ok := viewdoc.ParseColor(settings.Theme.Primary, e.designTheme())
 			if !ok {
@@ -229,7 +229,7 @@ func (e *Editor) buildProjectInspector(parent string, width float64) error {
 			}
 			picker := fluidui.NewColorPicker(fluidui.ColorPickerOptions{Color: initial, Compact: true, OnCommit: func(c color.NRGBA) {
 				value := fluidui.FormatHexColor(c, false)
-				restyle("Set primary color", func(s *viewdoc.ProjectSettings) { s.Theme.Primary = value })
+				restyle("Set primary colour", func(s *viewdoc.ProjectSettings) { s.Theme.Primary = value })
 			}})
 			fields := picker.Widgets(e.UI, "settings:primary", root.ID)
 			fields[0].Flex = absolute(0, y, width, 32)
@@ -376,7 +376,7 @@ func (e *Editor) buildAnalysisInspector(parent string, width float64) error {
 	}})
 	y += 38
 	if e.OnAnalyze != nil {
-		defs = append(defs, &fluidui.Widget{ID: "analysis:rescan", Parent: root.ID, Kind: fluidui.ButtonKind, Text: "Analyze directory", Variant: fluidui.Ghost, Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
+		defs = append(defs, &fluidui.Widget{ID: "analysis:rescan", Parent: root.ID, Kind: fluidui.ButtonKind, Text: "Analyse directory", Variant: fluidui.Ghost, Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
 			if ev.Type == fluidui.Click {
 				e.OnAnalyze(e.AnalysisDirectory)
 			}

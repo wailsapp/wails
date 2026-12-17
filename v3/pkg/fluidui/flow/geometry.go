@@ -188,7 +188,7 @@ func TransformPoints(dst, points []XYPosition, viewport Viewport) []XYPosition {
 
 // NodesInRect returns node IDs whose boxes intersect rect in flow coordinates.
 // When fully is true a node must be completely inside rect (React Flow's
-// box-selection behavior when not partially selecting).
+// box-selection behaviour when not partially selecting).
 func NodesInRect(nodes []Node, defaults Dimensions, rect Rect, fully bool) []string {
 	ids := make([]string, 0)
 	for _, node := range nodes {

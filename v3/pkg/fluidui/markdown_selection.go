@@ -88,7 +88,7 @@ func (v *MarkdownView) SelectedText() string {
 	return string(runes[start:end])
 }
 
-// SelectedMarkdown returns the original normalized Markdown covering the
+// SelectedMarkdown returns the original normalised Markdown covering the
 // selected visual lines. Partial selections expand to the whole source block
 // that backs each touched line, so the result is always valid Markdown. The
 // boolean is false when any touched line lacks a source range.

@@ -23,7 +23,7 @@ func (a *constructorLive) closePicker() {
 
 func TestLiveConstructorColorPicker(t *testing.T) {
 	app := launchConstructor(t)
-	app.typeInto(app.widget(app.inspect(), "editor:search"), "color picker")
+	app.typeInto(app.widget(app.inspect(), "editor:search"), "colour picker")
 	state := app.waitFor(func(s []fluidui.WidgetInfo) bool {
 		return findConstructorWidget(s, "palette:color-picker").ID != ""
 	})

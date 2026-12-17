@@ -95,11 +95,11 @@ func TestVideoCannotStartUntilFinalized(t *testing.T) {
 	s.Capture(videoPixels(color.RGBA{R: 255, A: 255}), v.started)
 	s.finishVideoAt(v.started.Add(time.Millisecond))
 	if _, err := s.startVideo(nil); err == nil {
-		t.Fatal("started concurrent encoder while previous video was finalizing")
+		t.Fatal("started concurrent encoder while previous video was finalising")
 	}
 	videoResult(t, s, v)
 	if _, err := s.startVideo(nil); err != nil {
-		t.Fatalf("finalized video prevented a new recording: %v", err)
+		t.Fatalf("finalised video prevented a new recording: %v", err)
 	}
 }
 
@@ -141,7 +141,7 @@ func TestVideoStopWaitsOffUpdateGoroutine(t *testing.T) {
 	s.stopVideo(r)
 	select {
 	case <-r.result:
-		t.Fatal("stop returned before encoder finalized")
+		t.Fatal("stop returned before encoder finalised")
 	default:
 	}
 	videoResult(t, s, v)

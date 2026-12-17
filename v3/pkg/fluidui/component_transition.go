@@ -36,8 +36,8 @@ type ComponentTransitionSpec struct {
 }
 
 // TransitionShader is a GPU transition function, written in Kage:
-// func Transition(uv vec2, progress float, params vec4, color vec4) vec4.
-// UV spans the capture rectangle; color and the return value are premultiplied.
+// func Transition(uv vec2, progress float, params vec4, colour vec4) vec4.
+// UV spans the capture rectangle; colour and the return value are premultiplied.
 // Configuration copies this value. Compile it through the host before applying.
 type TransitionShader struct {
 	Name, Source string

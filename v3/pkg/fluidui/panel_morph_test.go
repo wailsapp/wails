@@ -62,7 +62,7 @@ func (s *morphScreen) frame(at float64) []paintOp {
 	return s.log.ops
 }
 
-// inkOfFill is a fill's color, or the top of a skin's gradient.
+// inkOfFill is a fill's colour, or the top of a skin's gradient.
 func inkOfFill(op paintOp) color.NRGBA {
 	if op.kind != "surface" {
 		return op.ink

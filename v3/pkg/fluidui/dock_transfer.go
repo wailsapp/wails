@@ -149,7 +149,7 @@ func (w *DockWorkspace) TransferPanels(destination *DockWorkspace, panels []stri
 	}
 	// Publish both ownership registries before any removal hooks or application
 	// notifications run. Destination creation has completed, so source cleanup
-	// cannot lose content because a new native view failed to initialize.
+	// cannot lose content because a new native view failed to initialise.
 	w.panels, w.layout, w.serial = plan.source.panels, plan.source.layout, plan.source.serial
 	destination.panels, destination.layout, destination.serial = plan.destination.panels, plan.destination.layout, plan.destination.serial
 	w.revision++
@@ -216,7 +216,7 @@ func (v *dockView) mountTransferred(plan *dockTransfer, source *UI) (func(), err
 	groups, panels, dividers := maps.Clone(v.groups), maps.Clone(v.panels), maps.Clone(v.dividers)
 	rollback := func() {
 		// Initializers may add generated child widgets. Remove every new root,
-		// including a partially initialized controller, through normal disposal.
+		// including a partially initialised controller, through normal disposal.
 		for _, widget := range append([]*Widget(nil), v.ui.widgets...) {
 			if before[widget.ID] == nil && v.ui.byID[widget.ID] == widget && (widget.Parent == "" || before[widget.Parent] != nil) {
 				_ = v.ui.Remove(widget.ID)
@@ -243,7 +243,7 @@ func (v *dockView) mountTransferred(plan *dockTransfer, source *UI) (func(), err
 		if content.Mounted != nil {
 			if err := content.Mounted(); err != nil {
 				rollback()
-				return nil, fmt.Errorf("initialize transferred panel: %w", err)
+				return nil, fmt.Errorf("initialise transferred panel: %w", err)
 			}
 		}
 		if states[i].root != "" {

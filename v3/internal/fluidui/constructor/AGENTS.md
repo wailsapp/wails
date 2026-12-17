@@ -4,11 +4,11 @@ Read the [repository guide](../../../../AGENTS.md) and the [FluidUI project guid
 
 ## Intent
 
-This directory contains the native Constructor editor: documents and their history, editor state, property editing and supporting APIs. The project model, component catalog, validation, the table of what can bind and the compiler are in `../viewdoc`, which `pkg/fluidui/view` imports; an application never links this package. The native app entry point is under `fluidui/cmd/constructor/`.
+This directory contains the native Constructor editor: documents and their history, editor state, property editing and supporting APIs. The project model, component catalogue, validation, the table of what can bind and the compiler are in `../viewdoc`, which `pkg/fluidui/view` imports; an application never links this package. The native app entry point is under `fluidui/cmd/constructor/`.
 
 ## How to work here
 
-- Keep project serialization and migration behavior deliberate. Maintain compatibility with existing `constructor.json` projects unless a breaking migration is requested.
+- Keep project serialisation and migration behaviour deliberate. Maintain compatibility with existing `constructor.json` projects unless a breaking migration is requested.
 - Use FluidUI widget patterns for rendering and interaction; avoid coupling the editor to Wails or ASMR internals.
 - A run of Constructor that is a test, by hand as well, stays out of the person's recent list and panel layout: pass `-state FOLDER`, or set `WAILS_CONSTRUCTOR_STATE=FOLDER` for `wails3 constructor` and `wails3 edit`. The tests in `cmd/constructor` set it for everything they start.
 
@@ -18,7 +18,7 @@ This directory contains the native Constructor editor: documents and their histo
 
 ## In scope
 
-- Native app-builder model, editor behavior, component catalog, persistence, preview, and its tests.
+- Native app-builder model, editor behaviour, component catalogue, persistence, preview, and its tests.
 
 ## Out of scope
 

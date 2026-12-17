@@ -12,7 +12,7 @@ import (
 )
 
 // Render composites a scene into an RGBA image using the same placement list as
-// the native painter and HTML serializer. It is the software reference path for
+// the native painter and HTML serialiser. It is the software reference path for
 // static previews, offline exports and pixel tests; it deliberately draws no
 // text (renderers that can shape text own labels and attribution).
 func Render(scene Scene, options HTMLOptions) *image.RGBA {

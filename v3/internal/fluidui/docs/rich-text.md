@@ -28,7 +28,7 @@ are stored in the document; `ResolveAttachment` optionally supplies a bitmap.
 Without a bitmap it displays a labelled attachment. The editor does not fetch
 URLs or read attachment files. The application controls resolution and access.
 
-`Document()` returns a detached serializable value. `SetDocument` replaces the
+`Document()` returns a detached serialisable value. `SetDocument` replaces the
 content and clears history. Selection, editing, paragraph formatting, attachment
 insertion and clipboard paste use the same undo history. `ReadOnly` disables
 changes while retaining selection/copy. Grapheme-aware arrow/delete operations
@@ -54,7 +54,7 @@ changed paragraphs and tree paths; undo retains roots. Layout shapes visible
 paragraphs, an overscan region and the caret's neighbours, retaining estimated
 heights elsewhere. Offscreen estimates settle as content is visited. Long
 long individual paragraphs still require paragraph-wide editing/shaping;
-paragraph virtualization does not imply character-range virtualization. Export,
+paragraph virtualisation does not imply character-range virtualisation. Export,
 full accessibility snapshots and the legacy `OnChange(RichTextDocument)` callback
 necessarily traverse the complete document. Omit `OnChange` when a large editor
 only needs explicit save/export operations.

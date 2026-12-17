@@ -42,7 +42,7 @@ Focus remains on retained controls. For replacement, focus follows the first app
 
 A new structural morph starts from the currently displayed geometry, so combine/split can reverse during movement. `UI.ReducedMotion`, zero-duration transitions and snapping apply the new tree immediately. Layout and conversions are validated before committing. An invalid tree, correspondence, state restore or focus target leaves the original tree intact. The normal removal callbacks run once after a successful commit.
 
-The scalar conversion callback does not serialize arbitrary application models or controller closures. Keep those in the application model or use the existing component-state provider protocol.
+The scalar conversion callback does not serialise arbitrary application models or controller closures. Keep those in the application model or use the existing component-state provider protocol.
 
 
 ## Save structural A/B states
@@ -61,7 +61,7 @@ err := app.RegisterStructuralStates("channels", fluidui.StructuralStates{
 err = app.MorphStructuralState("channels", "master", timing)
 ```
 
-Builders receive the current state's name and must not change the application model. Validation calls them too. `OnChange` runs after a successful commit, so it can synchronize the application's mode and derived values.
+Builders receive the current state's name and must not change the application model. Validation calls them too. `OnChange` runs after a successful commit, so it can synchronise the application's mode and derived values.
 
 In the morph study, select **Channel controls**, edit its properties, and **Save A**. Click **Combine channels**, edit the master state and **Save B**. **To A**, **To B** and **Preview** now rebuild the corresponding controls and apply the captured properties. Retained input values and undo history stay live. The inspector refreshes its hierarchy after a preview.
 

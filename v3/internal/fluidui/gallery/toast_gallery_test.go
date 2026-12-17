@@ -31,7 +31,7 @@ func TestToastCatalogActionDrawsNotificationInsideViewport(t *testing.T) {
 	}
 	app.KeyDown(KeyEnter, false)
 	if len(catalog.toaster.State()) != 1 {
-		t.Fatal("catalog action did not queue a toast")
+		t.Fatal("catalogue action did not queue a toast")
 	}
 	app.Draw(r)
 	state := catalog.toaster.State()[0]
@@ -44,6 +44,6 @@ func TestToastCatalogActionDrawsNotificationInsideViewport(t *testing.T) {
 		found = found || label == "Changes saved"
 	}
 	if !found {
-		t.Fatal("catalog notification text did not reach native renderer")
+		t.Fatal("catalogue notification text did not reach native renderer")
 	}
 }

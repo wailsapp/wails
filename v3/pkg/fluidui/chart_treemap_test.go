@@ -235,7 +235,7 @@ func TestChartTreemapUsesGPUPrimitivesAndHoverDetails(t *testing.T) {
 			ui.Draw(r)
 			assertOnlyGPUStorage(t, r)
 			if g.bitmaps != 0 {
-				t.Fatal("treemap rasterized a bitmap")
+				t.Fatal("treemap rasterised a bitmap")
 			}
 			if g.fills+g.polygons+g.lines == 0 {
 				t.Fatal("treemap submitted no native geometry")

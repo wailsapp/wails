@@ -1,13 +1,13 @@
 ---
 title: "Force graph"
-description: "A force graph draws a relationship graph. Nodes push apart and edges pull together until the layout settles. The user can drag to pan, scroll to zoom and pick a node, and groups get their own colors."
+description: "A force graph draws a relationship graph. Nodes push apart and edges pull together until the layout settles. The user can drag to pan, scroll to zoom and pick a node, and groups get their own colours."
 slug: "experimental/fluidui/reference/components/force-graph"
 sourcePath: "experimental/fluidui/reference/components/force-graph.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/force-graph-dark.webp?theme=dark" alt="A graph of seven Go packages as colored circles joined by lines, with the server package selected and a line below naming it" width="828" height="516">
-<img src="/assets/fluidui/reference/force-graph-light.webp?theme=light" alt="A graph of seven Go packages as colored circles joined by lines, with the server package selected and a line below naming it" width="828" height="516">
+<img src="/assets/fluidui/reference/force-graph-dark.webp?theme=dark" alt="A graph of seven Go packages as coloured circles joined by lines, with the server package selected and a line below naming it" width="828" height="516">
+<img src="/assets/fluidui/reference/force-graph-light.webp?theme=light" alt="A graph of seven Go packages as coloured circles joined by lines, with the server package selected and a line below naming it" width="828" height="516">
 </figure>
 
 ## Example

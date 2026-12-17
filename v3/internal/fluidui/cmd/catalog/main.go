@@ -25,7 +25,7 @@ func main() {
 
 func run() error {
 	component := flag.String("component", "button", "initial component ID; --list shows all IDs")
-	list := flag.Bool("list", false, "list the native component catalog and exit")
+	list := flag.Bool("list", false, "list the native component catalogue and exit")
 	listThemes := flag.Bool("list-themes", false, "list built-in theme IDs and exit")
 	dark := flag.Bool("dark", false, "use the selected palette in dark mode")
 	width := flag.Int("width", 1200, "logical window width")

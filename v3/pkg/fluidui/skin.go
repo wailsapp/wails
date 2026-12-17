@@ -3,7 +3,7 @@ package fluidui
 import "image/color"
 
 // Skin supplies the appearance of a component set without touching widget
-// behavior. State, layout, input, focus, editing, popups, docking and
+// behaviour. State, layout, input, focus, editing, popups, docking and
 // accessibility stay in UI; a skin only paints. Implement Skin (embed
 // DefaultSkin to override a subset) and install it with UI.SetSkin.
 //

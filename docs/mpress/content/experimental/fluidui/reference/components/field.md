@@ -50,7 +50,7 @@ type FieldProps struct {
 }
 ```
 
-FieldProps connects a visible label, description and validation message to a control. Required is displayed explicitly rather than by color alone.
+FieldProps connects a visible label, description and validation message to a control. Required is displayed explicitly rather than by colour alone.
 
 ### NewFieldError
 
@@ -58,6 +58,6 @@ FieldProps connects a visible label, description and validation message to a con
 func NewFieldError(id, message string) Element
 ```
 
-NewFieldError creates a validation message in the theme's destructive color, hidden while it is empty.
+NewFieldError creates a validation message in the theme's destructive colour, hidden while it is empty.
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewField`, with any name above.

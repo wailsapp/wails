@@ -4,7 +4,7 @@
 
 ## Go API
 
-The original `ResizeRenderer func(int, int) (*Renderer, error)` remains available and keeps its fixed-density behavior. Opt into density changes with the additive callback:
+The original `ResizeRenderer func(int, int) (*Renderer, error)` remains available and keeps its fixed-density behaviour. Opt into density changes with the additive callback:
 
 ```go
 game.ResizeRendererWithScale = createRenderer // func(w, h int, scale float64) (*australis.Renderer, error)
@@ -48,4 +48,4 @@ CGO_ENABLED=0 go test ./stage -run 'Test.*Scale'
 FLUIDUI_NATIVE_TESTS=1 EBITENGINE_GRAPHICS_LIBRARY=metal CGO_ENABLED=0 go test ./stage -run TestScaleResizeNative
 ```
 
-Simulated density tests do not establish physical mixed-monitor behavior. Actual monitor moves on macOS, Windows and Linux remain manual platform acceptance checks. No performance improvement is claimed without measurements.
+Simulated density tests do not establish physical mixed-monitor behaviour. Actual monitor moves on macOS, Windows and Linux remain manual platform acceptance checks. No performance improvement is claimed without measurements.

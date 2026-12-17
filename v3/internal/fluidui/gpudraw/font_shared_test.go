@@ -63,7 +63,7 @@ func TestFontSharedPreferredRetainsFontAndIsolatesMutableFaces(t *testing.T) {
 		t.Fatal("repeated selection did not reuse this fallback's source cache")
 	}
 	if x, y := candidate.Ppem(); x != 31 || y != 43 || !reflect.DeepEqual(candidate.Coords(), wantCoords) {
-		t.Fatal("source initialization or support checks mutated FontMap's face")
+		t.Fatal("source initialisation or support checks mutated FontMap's face")
 	}
 }
 

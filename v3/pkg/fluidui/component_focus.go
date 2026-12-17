@@ -9,7 +9,7 @@ package fluidui
 // Missing, hidden, disabled and inert targets leave the current focus unchanged.
 // An empty ID clears focus. Call on the application's update goroutine.
 // Scroll reveal reserves four local logical pixels for built-in focus indicators,
-// subject to content limits. Tight viewports prioritize the control body. Repeating
+// subject to content limits. Tight viewports prioritise the control body. Repeating
 // a request reveals the target again without emitting a duplicate Focus event.
 func (ui *UI) FocusWidget(id string) bool { return ui.focusWidget(id, true) }
 

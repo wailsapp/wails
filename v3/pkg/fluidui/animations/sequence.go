@@ -32,7 +32,7 @@ type SequenceTrack struct {
 }
 
 // SequenceHooks receive lifecycle notifications for one track. Start runs when
-// the track becomes active, Update receives normalized progress (including the
+// the track becomes active, Update receives normalised progress (including the
 // final 1), and Complete runs once when the track finishes.
 type SequenceHooks struct {
 	Start    func()

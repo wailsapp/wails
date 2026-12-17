@@ -165,7 +165,7 @@ func TestTerminalColonTruecolorWithoutColorSpaceSlot(t *testing.T) {
 		t.Errorf("compact colon truecolor foreground = %#v, want %#v", cell.style.foreground, want)
 	}
 	if !cell.style.bold {
-		t.Error("SGR after colon truecolor was consumed as a color component")
+		t.Error("SGR after colon truecolor was consumed as a colour component")
 	}
 }
 
@@ -1069,7 +1069,7 @@ func TestTerminalSynchronizedOutputKeepsDisplayedFrameUntilReset(t *testing.T) {
 	gpu.labels = nil
 	term.paint(renderer, Rect{W: 240, H: 100})
 	if !reflect.DeepEqual(gpu.labels, []string{"stable"}) {
-		t.Fatalf("synchronized frame drew %q, want the previous stable contents", gpu.labels)
+		t.Fatalf("synchronised frame drew %q, want the previous stable contents", gpu.labels)
 	}
 	if want := []string{"\x1b[?2026;1$y"}; !reflect.DeepEqual(responses, want) {
 		t.Fatalf("synchronized-output mode query = %#v, want %#v", responses, want)
@@ -1083,7 +1083,7 @@ func TestTerminalSynchronizedOutputKeepsDisplayedFrameUntilReset(t *testing.T) {
 	gpu.labels = nil
 	term.paint(renderer, Rect{W: 240, H: 100})
 	if !reflect.DeepEqual(gpu.labels, []string{"stableframe"}) {
-		t.Fatalf("completed synchronized frame drew %q, want the new contents", gpu.labels)
+		t.Fatalf("completed synchronised frame drew %q, want the new contents", gpu.labels)
 	}
 }
 
@@ -1592,7 +1592,7 @@ func TestTerminalCANAndSUBCancelIncompleteSequences(t *testing.T) {
 				t.Fatalf("text after canceled CSI = %q, want %q", got, want)
 			}
 			if term.style.foreground != (terminalColor{}) {
-				t.Fatalf("canceled CSI changed rendition: %#v", term.style.foreground)
+				t.Fatalf("cancelled CSI changed rendition: %#v", term.style.foreground)
 			}
 
 			// OSC/DCS strings are terminated by CAN/SUB as well. Their payload
@@ -2768,7 +2768,7 @@ func TestTerminalIndexControlsDoNotScrollOutsideMargins(t *testing.T) {
 		}
 	}
 
-	// RI above the top margin moves toward the screen edge without scrolling
+	// RI above the top margin moves towards the screen edge without scrolling
 	// the margin rows.
 	if _, err := term.Write([]byte("\x1b[1;2H\x1bM")); err != nil {
 		t.Fatal(err)

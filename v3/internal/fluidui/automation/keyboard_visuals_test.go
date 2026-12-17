@@ -61,7 +61,7 @@ func TestKeyboardVisualsRecenterContinuouslyDuringFastRepeatedKeys(t *testing.T)
 	left := f.caps[0].x
 	right := f.caps[11].x + f.caps[11].width
 	if math.Abs(left+right) > 1e-9 {
-		t.Fatalf("complete row is not centered: [%f,%f]", left, right)
+		t.Fatalf("complete row is not centred: [%f,%f]", left, right)
 	}
 	if len(k.active.caps) != 12 {
 		t.Fatal("repeated keys should append individually")

@@ -98,7 +98,7 @@ var formEntries = []Entry{
 	},
 	{
 		ID: "native-select", Name: "Native select",
-		Summary: "A native select is the platform's own drop-down, drawn by the operating system. Use it where the system look or its behavior on touch devices matters.",
+		Summary: "A native select is the platform's own drop-down, drawn by the operating system. Use it where the system look or its behaviour on touch devices matters.",
 		Alt:     "A drop-down box with the placeholder Choose a language and a chevron, above the line Pick a language",
 		API:     []string{"NewNativeSelect", "NativeSelectProps", "SelectOption"},
 		Example: nativeSelectExample,
@@ -151,8 +151,8 @@ var formEntries = []Entry{
 	},
 	{
 		ID: "color-picker", Name: "Color picker",
-		Summary: "A color picker chooses a color from a saturation and brightness square and a hue slider, with a hex field and optional alpha. NewColorPicker returns a controller you turn into an element.",
-		Alt:     "A color picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED",
+		Summary: "A colour picker chooses a colour from a saturation and brightness square and a hue slider, with a hex field and optional alpha. NewColorPicker returns a controller you turn into an element.",
+		Alt:     "A colour picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED",
 		API:     []string{"NewColorPicker", "ColorPickerOptions", "ColorPicker"},
 		Example: colorPickerExample,
 	},

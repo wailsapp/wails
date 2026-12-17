@@ -91,7 +91,7 @@ func (ui *UI) commitStructure(plan *structurePlan, timing Transition) {
 	ui.snapEffects = true
 	ui.commitTreeEdit(plan.staged, retired, plan.definitions, plan.prepared)
 	ui.snapEffects = snap
-	// Layout owns the destination bounds. Install the source pose afterward so
+	// Layout owns the destination bounds. Install the source pose afterwards so
 	// retained layout caches cannot accidentally capture a half-morphed endpoint.
 	if !ui.ReducedMotion && !ui.snapEffects && (timing.Duration > 0 || timing.Spring != nil) {
 		for id, from := range plan.starts {

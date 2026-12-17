@@ -239,7 +239,7 @@ func TestHoldToConfirmDisabledReducedMotionAndAccessibility(t *testing.T) {
 	view.ReducedMotion = true
 	view.Update(2150 * time.Millisecond)
 	if got := hold.displayProgress(); math.Abs(got-.25) > .001 {
-		t.Fatalf("reduced-motion progress was not quantized: %v", got)
+		t.Fatalf("reduced-motion progress was not quantised: %v", got)
 	}
 	w.Disabled = true
 	changed := view.Update(2300 * time.Millisecond)

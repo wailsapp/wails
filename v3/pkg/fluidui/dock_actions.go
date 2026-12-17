@@ -85,7 +85,7 @@ func (v *dockView) commands(group *DockNode) []dockCommand {
 	if v.maximized(group.ID) {
 		builtin(DockActionMaximize, "Restore", lucide.Minimize2, func() error { return w.ToggleMaximize(group.ID) }).action.Shortcut = "Ctrl+Shift+Enter"
 	} else {
-		builtin(DockActionMaximize, "Maximize", lucide.Maximize2, func() error { return w.ToggleMaximize(group.ID) }).action.Shortcut = "Ctrl+Shift+Enter"
+		builtin(DockActionMaximize, "Maximise", lucide.Maximize2, func() error { return w.ToggleMaximize(group.ID) }).action.Shortcut = "Ctrl+Shift+Enter"
 	}
 	if !floating && !fixed {
 		on := !group.AutoHide
@@ -336,7 +336,7 @@ func (v *dockView) menuButton(node string) Element {
 	e.Widget.Icons = IconSlots{Leading: lucide.Ellipsis}
 	e.Widget.component = &componentHooks{headerControl: true}
 	label := "Panel menu"
-	e.Widget.Accessibility = &AccessibilityOptions{Label: &label, Description: "Float, dock, maximize, close and pin this panel's actions"}
+	e.Widget.Accessibility = &AccessibilityOptions{Label: &label, Description: "Float, dock, maximise, close and pin this panel's actions"}
 	e.Widget.Tooltip = "Panel menu"
 	e.Widget.TooltipOptions = &TooltipOptions{CollisionPadding: 8, MaxWidth: 240, OpenDelay: dockTooltipDelay()}
 	return e

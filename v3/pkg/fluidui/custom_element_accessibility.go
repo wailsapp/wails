@@ -24,7 +24,7 @@ type CustomElementAccessibility interface {
 	PerformAccessibilityAction(CustomElementContext, AccessibilityAction) bool
 }
 
-// CustomElementAccessibilityRequest adds parameterized requests such as values
+// CustomElementAccessibilityRequest adds parameterised requests such as values
 // and text ranges. It runs on the UI goroutine with the same live-target checks.
 type CustomElementAccessibilityRequest interface {
 	PerformAccessibilityRequest(CustomElementContext, AccessibilityRequest) bool

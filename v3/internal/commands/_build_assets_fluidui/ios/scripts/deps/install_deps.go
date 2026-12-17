@@ -276,7 +276,7 @@ func main() {
 		fmt.Println()
 		fmt.Println("Quick setup guide:")
 		fmt.Println("1. Install Xcode from Mac App Store (if not installed)")
-		fmt.Println("2. Open Xcode once and agree to the license")
+		fmt.Println("2. Open Xcode once and agree to the licence")
 		fmt.Println("3. Install additional components when prompted")
 		fmt.Println("4. Run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer")
 		fmt.Println("5. Download iOS simulators: Xcode → Settings → Platforms → iOS")

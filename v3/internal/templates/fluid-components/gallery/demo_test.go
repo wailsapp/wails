@@ -445,14 +445,14 @@ func TestUnifiedPatchDemo(t *testing.T) {
 		t.Fatal("unified patch diff is missing from the kitchen-sink demo")
 	}
 	if _, ok := d.UI.Lookup("patch-source"); !ok {
-		t.Fatal("serialized unified patch is missing from the kitchen-sink demo")
+		t.Fatal("serialised unified patch is missing from the kitchen-sink demo")
 	}
 	if d.patchSource == nil {
-		t.Fatal("serialized unified patch view was not retained")
+		t.Fatal("serialised unified patch view was not retained")
 	}
 	source := d.patchSource.Text()
 	if !strings.Contains(source, "@@ -") || !strings.Contains(source, "+++ docs/release-notes.md") {
-		t.Fatalf("demo patch text was not serialized: %q", source)
+		t.Fatalf("demo patch text was not serialised: %q", source)
 	}
 }
 
@@ -490,7 +490,7 @@ func TestRichTextDemo(t *testing.T) {
 	}
 	data, err := json.Marshal(document)
 	if err != nil || len(data) == 0 {
-		t.Fatalf("serialize document: %v (%d bytes)", err, len(data))
+		t.Fatalf("serialise document: %v (%d bytes)", err, len(data))
 	}
 	var restored fluidui.RichTextDocument
 	if err = json.Unmarshal(data, &restored); err != nil || len(restored.Blocks) != len(document.Blocks) {
@@ -881,7 +881,7 @@ func TestWorkflowDemo(t *testing.T) {
 	if !ok || bounds.W <= 0 || bounds.Y < 0 || bounds.Y > 1024 {
 		t.Fatalf("workflow canvas is not visible: %+v", bounds)
 	}
-	// The trigger node is at (0,100) with a 180x68 card. Click its center.
+	// The trigger node is at (0,100) with a 180x68 card. Click its centre.
 	x, y := bounds.X+90, bounds.Y+134
 	d.UI.PointerDown(x, y)
 	d.UI.PointerUp(x, y)

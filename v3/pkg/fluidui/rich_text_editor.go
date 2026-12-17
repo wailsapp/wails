@@ -20,7 +20,7 @@ const (
 )
 
 // RichTextEditorOptions configures an editable rich-text document. Document is
-// copied and normalized; OnChange receives a detached copy after every content
+// copied and normalised; OnChange receives a detached copy after every content
 // or formatting change. Label supplies the accessible name.
 type RichTextEditorOptions struct {
 	ID, Parent        string

@@ -6,7 +6,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// Isolate current-state derivation without layout, rasterization or host pacing.
+// Isolate current-state derivation without layout, rasterisation or host pacing.
 // Whole native resize and scrolling measurements remain the acceptance test.
 func BenchmarkGalleryStepEffects(b *testing.B) {
 	d, err := New(false)

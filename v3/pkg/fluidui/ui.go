@@ -128,13 +128,13 @@ type Widget struct {
 	accessibilityID AccessibilityID
 	// Theme overrides the complete palette for this widget and its descendants.
 	// Nil inherits the nearest ancestor override, then the renderer's palette.
-	// Copy a base Theme before changing individual colors.
+	// Copy a base Theme before changing individual colours.
 	Theme *Theme
 	// Recolor gives this widget and its descendants a colour of their own over the
 	// palette they would otherwise draw with, Theme or the one they inherit. It is
 	// read each time they draw, so a ThemeColor in it follows a change of theme,
 	// skin or appearance at once, where a Theme made from the palette of the moment
-	// keeps that palette's colors.
+	// keeps that palette's colours.
 	Recolor *Recolor
 	// Direction inherits from the nearest ancestor when empty, then defaults to
 	// LeftToRight. Carousels, calendars and date-picker calendars use this setting.
@@ -143,14 +143,14 @@ type Widget struct {
 	// chooses the control's normal cursor; CursorDefault forces an arrow.
 	CursorOverride *Cursor
 	// Transform affects rendering and input without changing flex layout.
-	// Origins are normalized to this widget's border box. Child widgets inherit
+	// Origins are normalised to this widget's border box. Child widgets inherit
 	// the transform; popup portals escape ancestor transforms.
 	Transform *Transform
 	// TransformTransition overrides the theme's layout timing for transforms.
 	TransformTransition *Transition
 	// Motion opts into declarative entrance, gesture and text motion. It
 	// overrides Transform and TransformTransition while active. Nil keeps the
-	// existing instant or theme-transition behavior.
+	// existing instant or theme-transition behaviour.
 	Motion *MotionSpec
 	// LayoutTransition overrides the theme's bounds/expansion timing.
 	LayoutTransition *Transition
@@ -340,7 +340,7 @@ type Widget struct {
 	// OnPointer receives captured pointer input in widget-local coordinates.
 	// OnKey receives focused keyboard input before application shortcuts.
 	// Return true to consume the input; false continues to ancestors and then
-	// the built-in behavior. Menus, overlays and active drags retain priority.
+	// the built-in behaviour. Menus, overlays and active drags retain priority.
 	OnPointer func(PointerEvent) bool
 	OnKey     func(Key, Modifiers) bool
 	// OnKeyUp receives a matching release for keys handled by OnKey. It also
@@ -1296,7 +1296,7 @@ func (ui *UI) CancelPointer() {
 }
 
 func (ui *UI) resize(w *Widget, x, y float64) {
-	// Keep the capture basis fixed as resizing moves a centered origin.
+	// Keep the capture basis fixed as resizing moves a centred origin.
 	_, y = ui.resizeInverse.point(x, y)
 	height := max(64, ui.resizeHeight+y-ui.resizeStartY)
 	if height != w.Bounds.H {

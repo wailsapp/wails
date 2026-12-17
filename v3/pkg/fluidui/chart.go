@@ -23,7 +23,7 @@ const (
 )
 
 // ChartSeries maps one value to each ChartOptions.Labels entry. An omitted
-// color uses the theme palette; DarkColor optionally overrides Color in dark mode.
+// colour uses the theme palette; DarkColor optionally overrides Color in dark mode.
 type ChartSeries struct {
 	Key, Label       string
 	Values           []float64
@@ -32,7 +32,7 @@ type ChartSeries struct {
 
 // ChartOptions describes categorical data. Line, area and grouped bar charts
 // accept multiple series. Pie, donut and radial charts accept one nonnegative
-// series; Colors optionally supplies a color per category. A radial chart shows
+// series; Colors optionally supplies a colour per category. A radial chart shows
 // each value as a concentric progress arc against Max (or the largest value).
 // Treemap charts use Nodes instead of Labels and Series, tiling hierarchical
 // values into nested rectangles.
@@ -490,7 +490,7 @@ func (ui *UI) drawChart(r *Renderer, w *Widget, s State) {
 }
 
 // Chart draws directly through the selected renderer's vector and text APIs.
-// Use a ChartKind widget for pointer, focus and keyboard behavior.
+// Use a ChartKind widget for pointer, focus and keyboard behaviour.
 func (r *Renderer) Chart(b Rect, c *ChartOptions, s State) {
 	if c == nil || b.W <= 0 || b.H <= 0 {
 		return

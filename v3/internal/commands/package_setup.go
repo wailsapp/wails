@@ -96,7 +96,7 @@ func (h *manifestHandler) setupOptions(s pipeline.PackageSpec) (setupbuild.Optio
 	}
 	if s.Config.License != "" {
 		if options.License, err = h.packagePath(s, s.Config.License); err != nil {
-			return options, cleanup, fmt.Errorf("package nsis license: %w", err)
+			return options, cleanup, fmt.Errorf("package nsis licence: %w", err)
 		}
 	}
 	if packageNeedsWebView2(s) {

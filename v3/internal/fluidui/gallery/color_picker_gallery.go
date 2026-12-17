@@ -9,7 +9,7 @@ import (
 func ColorPickerGallery(theme Theme) (*UI, func(*Renderer)) {
 	app := NewUI()
 	selected := color.NRGBA{59, 130, 246, 210}
-	status := "Drag the color field, or use arrow keys. Shift makes larger steps."
+	status := "Drag the colour field, or use arrow keys. Shift makes larger steps."
 	inline := NewColorPicker(ColorPickerOptions{Color: selected, Alpha: true, OnChange: func(c color.NRGBA) { selected = c }, OnCommit: func(c color.NRGBA) { status = "Selected " + FormatHexColor(c, true) }})
 	widgets := inline.Widgets(app, "color-inline", "")
 	widgets[0].Bounds = Rect{X: 32, Y: 110, W: 330, H: 276}

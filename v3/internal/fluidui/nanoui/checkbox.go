@@ -17,7 +17,7 @@ const (
 	CheckboxLabelSize   = 13
 	CheckboxLabelWeight = 400
 	// CheckboxGlyphSize and CheckboxGlyphWeight match the reference checkmark,
-	// which is a bold 12 px glyph centered in the box.
+	// which is a bold 12 px glyph centred in the box.
 	CheckboxGlyphSize   = 12
 	CheckboxGlyphWeight = 700
 	// CheckboxAnimationDuration approximates the reference's eased 22/20 speed
@@ -38,7 +38,7 @@ const (
 // supplies optional supporting accessibility text.
 //
 // Checked, Disabled, Invalid and OnChange retain FluidUI's native checkbox
-// behavior, including keyboard activation and accessibility actions.
+// behaviour, including keyboard activation and accessibility actions.
 type CheckboxProps struct {
 	Label       string
 	Description string
@@ -89,7 +89,7 @@ func NewCheckbox(id string, props CheckboxProps) fluidui.Element {
 }
 
 // paintCheckbox draws the reference's box and aligned label. Hover mixes the
-// card surface toward the secondary surface while unchecked; checked status
+// card surface towards the secondary surface while unchecked; checked status
 // fills the box with the system accent. The checkmark and its state changes
 // follow ControlState.Progress, so hosts that advance AnimationTime get the
 // reference's eased reveal without any extra timers. Focus, invalid and

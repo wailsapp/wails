@@ -30,7 +30,7 @@ err = renderer.DrawIcon(
 )
 ```
 
-Handle returned errors in application code. Nil `Color` inherits `Theme.Foreground`; explicit transparent colors paint nothing. `StrokeWidth: 0` selects Lucide's default 2 viewBox units. Negative/nonfinite widths and invalid/empty bounds paint nothing. Size comes from bounds; non-square bounds center an undistorted square icon. Stroke caps and joins are round. Retina scale applies to both regular and absolute strokes. Viewports above 4,096 physical pixels and renderers without a GPU `IconBackend` return errors.
+Handle returned errors in application code. Nil `Color` inherits `Theme.Foreground`; explicit transparent colours paint nothing. `StrokeWidth: 0` selects Lucide's default 2 viewBox units. Negative/nonfinite widths and invalid/empty bounds paint nothing. Size comes from bounds; non-square bounds centre an undistorted square icon. Stroke caps and joins are round. Retina scale applies to both regular and absolute strokes. Viewports above 4,096 physical pixels and renderers without a GPU `IconBackend` return errors.
 
 `Color` supplies both stroke and `currentColor` filled details. The equivalent web reference sets **both** the Lucide `color` prop and CSS `color`; setting the prop alone does not change SVG `fill="currentColor"` in browsers. Parent `WithOpacity` fades the composed icon; a translucent `Color` follows SVG's separate-element blending instead.
 
@@ -46,7 +46,7 @@ err := fluidui.Add(&fluidui.Widget{
 })
 ```
 
-Place it in a labeled interactive parent when it represents an action. Existing string icon slots in alerts, empty states and items now accept canonical Lucide names. `lucide.Lookup("arrow-up-right")` returns `(Icon, bool)` for data-driven UIs, and `lucide.All()` iterates canonical names. Deprecated upstream aliases are excluded. `lucide.Invalid` draws nothing. Persist `icon.Name()`, since numeric IDs can change when the catalog is regenerated.
+Place it in a labelled interactive parent when it represents an action. Existing string icon slots in alerts, empty states and items now accept canonical Lucide names. `lucide.Lookup("arrow-up-right")` returns `(Icon, bool)` for data-driven UIs, and `lucide.All()` iterates canonical names. Deprecated upstream aliases are excluded. `lucide.Invalid` draws nothing. Persist `icon.Name()`, since numeric IDs can change when the catalogue is regenerated.
 
 ## Icons inside components
 
@@ -77,7 +77,7 @@ fluidui.Add(&fluidui.Widget{
 })
 ```
 
-An empty label gives an icon-only control. Natural button size is 36×36 with one icon; explicit bounds or flex dimensions override it. Icon-and-text buttons measure both together, use the upstream 16px icon / 8px gap / 12px horizontal padding, and center them as a group. Badges use 12px icons with 4px gaps; tabs use 16px with 6px gaps. Input-group button sizes keep their existing 14/16px icons and 4/6px gaps. Long labels clip before the end icon. Icons inherit theme, hover/selected/destructive colors, ancestor clipping and disabled opacity. `Icons.Options` can override color or stroke without changing the label.
+An empty label gives an icon-only control. Natural button size is 36×36 with one icon; explicit bounds or flex dimensions override it. Icon-and-text buttons measure both together, use the upstream 16px icon / 8px gap / 12px horizontal padding, and centre them as a group. Badges use 12px icons with 4px gaps; tabs use 16px with 6px gaps. Input-group button sizes keep their existing 14/16px icons and 4/6px gaps. Long labels clip before the end icon. Icons inherit theme, hover/selected/destructive colours, ancestor clipping and disabled opacity. `Icons.Options` can override colour or stroke without changing the label.
 
 | Component | Slots |
 | --- | --- |
@@ -98,7 +98,7 @@ renderer.ButtonWithIcons(bounds, "Download", fluidui.Default,
     fluidui.State{}, fluidui.IconSlots{Leading: lucide.Download})
 ```
 
-Typed component icons require `IconBackend`; like an `IconKind` widget, they panic on an unsupported renderer rather than substitute a different glyph. The default GPU gallery demonstrates these slots with light/dark themes, disabled controls, a favorite toggle, badges, an input-group copy action, joined buttons and menu actions:
+Typed component icons require `IconBackend`; like an `IconKind` widget, they panic on an unsupported renderer rather than substitute a different glyph. The default GPU gallery demonstrates these slots with light/dark themes, disabled controls, a favourite toggle, badges, an input-group copy action, joined buttons and menu actions:
 
 ```bash
 CGO_ENABLED=0 go run ./cmd/gallery
@@ -109,7 +109,7 @@ The responsive `flex` gallery now requires the GPU renderer. Fixed CPU reference
 
 ## GPU implementation
 
-On first use, normalized vector paths are stroked on the GPU with Ebitengine. Small icons use 4× coverage supersampling plus a GPU resolve; very thin strokes use a dedicated hairline coverage shader to approximate Chromium's CPU rasterization. CPU work prepares geometry only. There is no CPU icon bitmap, per-frame SVG parsing, or production GPU readback.
+On first use, normalised vector paths are stroked on the GPU with Ebitengine. Small icons use 4× coverage supersampling plus a GPU resolve; very thin strokes use a dedicated hairline coverage shader to approximate Chromium's CPU rasterisation. CPU work prepares geometry only. There is no CPU icon bitmap, per-frame SVG parsing, or production GPU readback.
 
 A per-backend LRU cache holds at most 256 GPU tiles and 16 MiB of RGBA coverage. Size, stroke width, fractional physical position and alpha identify a tile; RGB changes reuse it. Integer placement reuses coverage across translations. Layers own independent caches so evictions cannot invalidate another layer's pending commands. Warm icons submit a textured quad through the existing clipping/compositing pipeline. Larger temporary tiles are released after submission. Renderer close releases tiles and shaders.
 
@@ -129,11 +129,11 @@ FLUIDUI_NATIVE_TESTS=1 FLUIDUI_LUCIDE_REFERENCE="$PWD/artifacts/lucide" \
 # Repeat with EBITENGINE_GRAPHICS_LIBRARY=opengl to test the alternate backend.
 ```
 
-The browser harness renders actual `lucide-react` components independently of the generated Go catalog. Nested SVG viewport coordinates preserve fractional positions, matching a canvas API; CSS layout may separately snap standalone SVG element boxes. Tests compare all icons at 24px plus representative 12/16/20/24/32/48px icons, 1.5/2/3-width strokes, absolute strokes, translucent colors, light/dark backgrounds and fractional offsets, at 1×/1.25×/2× density: **7,056 cases**. Native tests also cover cache reuse, zero CPU texture uploads, ancestor clipping, opacity layers and eviction.
+The browser harness renders actual `lucide-react` components independently of the generated Go catalogue. Nested SVG viewport coordinates preserve fractional positions, matching a canvas API; CSS layout may separately snap standalone SVG element boxes. Tests compare all icons at 24px plus representative 12/16/20/24/32/48px icons, 1.5/2/3-width strokes, absolute strokes, translucent colours, light/dark backgrounds and fractional offsets, at 1×/1.25×/2× density: **7,056 cases**. Native tests also cover cache reuse, zero CPU texture uploads, ancestor clipping, opacity layers and eviction.
 
-**Rasterization is not byte-identical to Chrome.** Geometry and stroke semantics match; antialiasing differs, especially for one-pixel curved hairlines. The regression metric divides absolute RGB error by the browser icon's painted contrast, so empty atlas background cannot hide errors. Its per-icon limits are 15% for strokes at least two physical pixels wide and 25% below that. See generated `differences.json` for every case, rather than interpreting a whole-page similarity score as exact pixel equality.
+**Rasterisation is not byte-identical to Chrome.** Geometry and stroke semantics match; antialiasing differs, especially for one-pixel curved hairlines. The regression metric divides absolute RGB error by the browser icon's painted contrast, so empty atlas background cannot hide errors. Its per-icon limits are 15% for strokes at least two physical pixels wide and 25% below that. See generated `differences.json` for every case, rather than interpreting a whole-page similarity score as exact pixel equality.
 
-## Regeneration and licenses
+## Regeneration and licences
 
 ```bash
 npm ci --prefix reference
@@ -141,6 +141,6 @@ node reference/generate-lucide.mjs
 CGO_ENABLED=0 go test ./lucide
 ```
 
-The generator validates the installed version against the exact dependency pin, rejects unsupported SVG attributes, normalizes paths with pinned `svgpath`, copies the complete upstream license, and writes deterministic Go source. Node is only a development dependency. Update the pin and review the full browser matrix when upgrading.
+The generator validates the installed version against the exact dependency pin, rejects unsupported SVG attributes, normalises paths with pinned `svgpath`, copies the complete upstream licence, and writes deterministic Go source. Node is only a development dependency. Update the pin and review the full browser matrix when upgrading.
 
 Redistribute `pkg/fluidui/lucide/LICENSE` with the library/icons: it includes Lucide's ISC terms and the MIT notice for Feather-derived icons. GPU hairline subdivision and coverage conventions were informed by Skia's `SkScan_Hairline.cpp` and `SkScan_Antihair.cpp`, revision `14c2431eaed7c0a097d197caa3669cda996c63b7`; retain `gpudraw/SKIA-LICENSE` for that adaptation.

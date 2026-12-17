@@ -82,7 +82,7 @@ func Gallery() App {
 
 	content := fluidui.NewFlex("gallery-page-content", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(28), Gap: 18},
 		nanoui.NewHeading("gallery-title-heading", "Gallery", nanoui.HeadingProps{Level: nanoui.HeadingLevel1}),
-		nanoui.NewText("gallery-subtitle", "A tour of native controls, tasks, typography, virtualization and material.", nanoui.TextProps{Tone: nanoui.TextToneMuted}),
+		nanoui.NewText("gallery-subtitle", "A tour of native controls, tasks, typography, virtualisation and material.", nanoui.TextProps{Tone: nanoui.TextToneMuted}),
 		controls, tasks, typography, listCard, glassCard,
 	)
 	page := nanoui.NewScrollView("gallery-page", nanoui.ScrollViewProps{Label: "Gallery", Description: "Scrollable tour of NanoUI example components"}, content).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)})
@@ -95,7 +95,7 @@ func Gallery() App {
 			for i := range items {
 				items[i] = nanoui.ListItem{ID: fmt.Sprintf("gallery-row-%d", i), Title: fmt.Sprintf("%s · %02d", titles[i%len(titles)], i+1), Icon: icons[i%len(icons)], Trailing: fmt.Sprintf("#%04d", i)}
 			}
-			_, err := nanoui.AddVirtualList(view, galleryListID, nanoui.VirtualListProps{Parent: galleryListID + "-host", Items: items, Label: "Large virtualized list", Description: "Ten thousand rows"})
+			_, err := nanoui.AddVirtualList(view, galleryListID, nanoui.VirtualListProps{Parent: galleryListID + "-host", Items: items, Label: "Large virtualised list", Description: "Ten thousand rows"})
 			return err
 		},
 		AfterLayout: func(view *fluidui.UI) { _ = view.ScrollTo(galleryListID, 0, 0) },

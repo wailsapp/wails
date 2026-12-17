@@ -234,7 +234,7 @@ func TestCalendarValidationAndInitialization(t *testing.T) {
 	}
 	ui, w := calendarFixture(t, &CalendarOptions{Mode: CalendarRange, Selected: []time.Time{testDate(2024, time.February, 4), testDate(2024, time.February, 4)}})
 	if len(w.Calendar.Selected) != 2 {
-		t.Fatal("initialization collapsed a completed one-day range")
+		t.Fatal("initialisation collapsed a completed one-day range")
 	}
 	if _, err := ui.CalendarSelection("missing"); err == nil {
 		t.Fatal("missing calendar accepted by selection API")

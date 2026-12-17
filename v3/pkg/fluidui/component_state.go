@@ -79,7 +79,7 @@ func (ui *UI) CaptureComponentState(root string) (ComponentState, error) {
 // incompatible state providers are errors, never silent state loss.
 //
 // Restore does not change focus or call application action handlers. A provider
-// error can leave this destination partly initialized; callers must discard it.
+// error can leave this destination partly initialised; callers must discard it.
 // Native docking does so transactionally and leaves the source untouched.
 func (ui *UI) RestoreComponentState(root string, state ComponentState) error {
 	if state.root == "" || len(state.widgets) == 0 || ui.byID[root] == nil {

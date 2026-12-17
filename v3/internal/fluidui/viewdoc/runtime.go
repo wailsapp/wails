@@ -295,7 +295,7 @@ func ProgressFraction(n *Node, value float64) float64 {
 	return max(0, min(1, value/max(1, NodeProps(n).num("max", 100))))
 }
 
-// ParseColor reads a color property value.
+// ParseColor reads a colour property value.
 func ParseColor(value string, theme fluidui.Theme) (color.NRGBA, bool) {
 	return parseColor(value, theme)
 }

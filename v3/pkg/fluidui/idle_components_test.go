@@ -150,7 +150,7 @@ func TestMotionTimersSettleAndRetarget(t *testing.T) {
 	}}
 	addWidget(t, app, w)
 	if !app.HasPendingTimers() {
-		t.Fatal("uninitialized motion lost first update")
+		t.Fatal("uninitialised motion lost first update")
 	}
 	for _, now := range []float64{0, .3, .6} {
 		app.AnimationTime = now

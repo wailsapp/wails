@@ -16,7 +16,7 @@ import (
 type FontHinting uint8
 
 const (
-	// HintingNone uses the portable Go outline rasterizer, requiring no native
+	// HintingNone uses the portable Go outline rasteriser, requiring no native
 	// font library. This is the default.
 	HintingNone FontHinting = iota
 	// HintingLight uses FreeType's vertical hinting for cached glyph masks.
@@ -168,8 +168,8 @@ func (f *fontCache) glyphImage(glyph text.LazyGlyph, x float64) (*gpu.Image, ima
 	return glyph.ImageAtX(x)
 }
 
-// FontHintingError reports the first glyph rasterization error after successful
-// initialization. Affected glyphs use the portable rasterizer so text remains
+// FontHintingError reports the first glyph rasterisation error after successful
+// initialisation. Affected glyphs use the portable rasteriser so text remains
 // visible. Missing libraries or invalid font data fail NewWithOptions instead.
 func (b *Backend) FontHintingError() error {
 	if b.text == nil || b.text.hinted == nil {

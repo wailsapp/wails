@@ -290,7 +290,7 @@ func (h *host) prepare() error {
 			}
 			opt.analyse = directory
 			editor.SetProjectAnalysis(updated)
-			editor.Status = fmt.Sprintf("Analyzed %s · %d files", updated.Directory, updated.FilesScanned)
+			editor.Status = fmt.Sprintf("Analysed %s · %d files", updated.Directory, updated.FilesScanned)
 		}
 	}
 	interfaceFont, codeFont, codeBold := editor.FontData()

@@ -176,7 +176,7 @@ func StaggerTimes(count int, each, delay float64) []float64 {
 	return times
 }
 
-// StaggerDelays maps a count to normalized stagger fractions. It is convenient
+// StaggerDelays maps a count to normalised stagger fractions. It is convenient
 // for CSS-style plans where the total stagger is known: the last unit starts at
 // fraction, the first at zero.
 func StaggerFractions(count int, fraction float64) []float64 {

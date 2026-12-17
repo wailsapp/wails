@@ -23,7 +23,7 @@ func (v *dockView) tabListButton(id, text string, compact bool) Element {
 	return e
 }
 
-// The zero-sized menu owner keeps popup behavior in the existing menu system.
+// The zero-sized menu owner keeps popup behaviour in the existing menu system.
 // It is not a tab stop or an invisible hit target. Its visible invoking button
 // owns return focus, including a button outside the workspace.
 func (v *dockView) tabListMenu() Element {

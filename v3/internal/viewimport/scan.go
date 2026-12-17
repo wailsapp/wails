@@ -447,7 +447,7 @@ func TailwindRule(class string) string {
 		return "style max-width: " + strconv.Itoa(width) + "px"
 	}
 	if match := gradientDirection.FindStringSubmatch(class); match != nil {
-		return "style background: linear-gradient(to " + gradientSides[match[1]] + ", ...), with the from-, via- and to- colors as its stops"
+		return "style background: linear-gradient(to " + gradientSides[match[1]] + ", ...), with the from-, via- and to- colours as its stops"
 	}
 	if gradientColor.MatchString(class) {
 		return "a stop of the style background: linear-gradient(...) that bg-gradient-to- starts"

@@ -12,7 +12,7 @@ func typeaheadFixture(t *testing.T) (*UI, *Widget) {
 	w := &Widget{ID: "select", Kind: SelectKind, Choice: "black", Bounds: Rect{20, 20, 200, 36}, Options: []SelectOption{
 		{Value: "black", Label: "Black"},
 		{Value: "blue", Label: "Blue"},
-		{Value: "blue-gray", Label: "Blue gray"},
+		{Value: "blue-gray", Label: "Blue grey"},
 		{Value: "brown", Label: "Brown", Disabled: true},
 		{Value: "green", Label: "Green"},
 		{Value: "new-york", Label: "New York"},

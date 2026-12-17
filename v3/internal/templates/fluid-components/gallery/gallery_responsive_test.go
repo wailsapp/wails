@@ -115,7 +115,7 @@ func TestGalleryToolbarSharesMotionPreference(t *testing.T) {
 		t.Fatal(err)
 	}
 	if studyWidget(t, d, "gallery-motion").Checked || studyWidget(t, d, "dynamic-motion").Checked || studyWidget(t, d, "shared-name") != field || field.Text != "Keep this edit" {
-		t.Fatal("host motion preference lost synchronization or editor state")
+		t.Fatal("host motion preference lost synchronisation or editor state")
 	}
 }
 

@@ -242,7 +242,7 @@ func TestBoundDocumentMeasurerLiveReplacementAndRetention(t *testing.T) {
 	}
 	trial := app.elementTrial()
 	if trial.rendererMeasurer.Value() != nil || documentMeasurement(trial, 1)("copied callback", 14, 400, SansFont) != 424 {
-		t.Fatal("copied legacy callback changed renderer behavior")
+		t.Fatal("copied legacy callback changed renderer behaviour")
 	}
 	runtime.KeepAlive(original)
 
@@ -289,7 +289,7 @@ func TestBoundDocumentMeasurerGCAndWeakFallback(t *testing.T) {
 	runtime.KeepAlive(saved)
 	app.rendererMeasurer = weak.Pointer[rendererMeasurerBinding]{}
 	if documentMeasurement(app, 1)("fallback", 14, 400, SansFont) != 172 {
-		t.Fatal("weak-nil fallback changed legacy callback behavior")
+		t.Fatal("weak-nil fallback changed legacy callback behaviour")
 	}
 	app.SetRendererMeasurer(nil)
 	if app.MeasureWidget != nil || app.rendererMeasurer.Value() != nil {

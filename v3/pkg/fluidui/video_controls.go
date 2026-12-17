@@ -51,7 +51,7 @@ func (v *Video) Mount(ui *UI, root *Widget) error {
 // AddTree, then call Bind so playback updates the mounted copies. Mount combines
 // those steps for ordinary use. A Video owns one control tree; other views need
 // another Video.
-// Controls use standard focus, keyboard, tooltip and slider behavior.
+// Controls use standard focus, keyboard, tooltip and slider behaviour.
 func (v *Video) Widgets(id, parent string) []*Widget {
 	if v.options.Skin == VideoSkinFloating {
 		return v.floatingWidgets(id, parent)

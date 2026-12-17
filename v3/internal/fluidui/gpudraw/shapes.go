@@ -198,7 +198,7 @@ func (b *Backend) lineJoint(points [][2]float64, width float64, c color.Color) {
 	if !b.quad(destination, local, [4]float64{length, cx, cy, radius}, c) {
 		return
 	}
-	// Shader vertex colors are arbitrary floats, not clamped by Ebitengine.
+	// Shader vertex colours are arbitrary floats, not clamped by Ebitengine.
 	// A negative alpha tags the two-segment union; the shader restores its
 	// sign before blending. RGB keeps its original premultiplied values.
 	for i := len(b.vertices) - 4; i < len(b.vertices); i++ {
@@ -337,7 +337,7 @@ func (b *Backend) drawTexture(texture *gpu.Image, source, destination fluidui.Re
 }
 
 // drawItalicTexture shears the cached glyph quad on the GPU. It keeps glyph
-// coverage in the shared atlas and avoids rasterizing styled strings on CPU.
+// coverage in the shared atlas and avoids rasterising styled strings on CPU.
 func (b *Backend) drawItalicTexture(texture *gpu.Image, source, destination fluidui.Rect, c color.Color) {
 	if b.closed || texture == nil || paintcolor.Alpha(c) == 0 || !validRect(source) || !validRect(destination) {
 		return

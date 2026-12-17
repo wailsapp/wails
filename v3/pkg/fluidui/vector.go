@@ -14,7 +14,7 @@ import (
 type VectorMatrix [6]float64
 
 // VectorPath is a shape, parsed from SVG path data and flattened to straight lines. It is
-// static: draw it by rasterizing it with RasterizeVector, which needs doing once, or
+// static: draw it by rasterising it with RasterizeVector, which needs doing once, or
 // stroke part of it with Portion and Renderer.Stroke.
 type VectorPath struct {
 	loops  [][][2]float64
@@ -90,7 +90,7 @@ func ParseVectorPath(data string) (VectorPath, error) {
 		}
 		x, y = x3, y3
 	}
-	// A flag is a single 0 or 1, which an optimizer may write with nothing after it.
+	// A flag is a single 0 or 1, which an optimiser may write with nothing after it.
 	flag := func() (bool, error) {
 		skip()
 		if at < len(data) && (data[at] == '0' || data[at] == '1') {
@@ -100,7 +100,7 @@ func ParseVectorPath(data string) (VectorPath, error) {
 		return false, fmt.Errorf("vector path: a flag was expected at %d", at)
 	}
 	// arc follows an elliptical arc to (x2, y2), as the SVG implementation notes work it out:
-	// from the two endpoints to the center and the angles it sweeps.
+	// from the two endpoints to the centre and the angles it sweeps.
 	arc := func(rx, ry, rotation float64, large, sweep bool, x2, y2 float64) {
 		x1, y1 := x, y
 		x, y = x2, y2
@@ -347,14 +347,14 @@ func (p VectorPath) Portion(from, to float64) [][][2]float64 {
 	return parts
 }
 
-// VectorStop is a color at a place along a gradient, from 0 to 1.
+// VectorStop is a colour at a place along a gradient, from 0 to 1.
 type VectorStop struct {
 	Offset float64
 	Color  color.NRGBA
 }
 
 // VectorGradient runs in a straight line between two points, in the coordinates of the
-// path it fills, and holds its end colors beyond them.
+// path it fills, and holds its end colours beyond them.
 type VectorGradient struct {
 	X1, Y1, X2, Y2 float64
 	Stops          []VectorStop

@@ -79,22 +79,22 @@ func alwaysMade(system string) packageFormat {
 }
 
 // sharingNote is what happens to what Package makes on someone else's computer, in a
-// few words and in full: with Sign off, on, and on with notarizing. Unsigned, nothing
+// few words and in full: with Sign off, on, and on with notarising. Unsigned, nothing
 // needs saying on Linux beyond what the formats say.
 func sharingNote(system string, wake, signed, notarized bool) (short, full string) {
 	switch system {
 	case "darwin":
 		switch {
 		case signed && notarized:
-			return "Signed and notarized", "Signed with your identity and notarized by Apple, so it opens on someone else's Mac."
+			return "Signed and notarised", "Signed with your identity and notarised by Apple, so it opens on someone else's Mac."
 		case signed:
-			return "Signed, not notarized", "Signed with your identity. Someone who downloads it is still warned until it is notarized: set a keychain profile or an API key in the macOS settings, under Notarising."
+			return "Signed, not notarised", "Signed with your identity. Someone who downloads it is still warned until it is notarised: set a keychain profile or an API key in the macOS settings, under Notarising."
 		}
 		next := "run wails3 setup, then wails3 task darwin:sign:notarize."
 		if wake {
 			next = "run wails3 setup, then turn on Sign."
 		}
-		return "Signed for this Mac only", "Someone you send it to sees \"Not Opened\", with only Move to Trash and Done. To share it you need a Developer ID certificate and notarization: " + next
+		return "Signed for this Mac only", "Someone you send it to sees \"Not Opened\", with only Move to Trash and Done. To share it you need a Developer ID certificate and notarisation: " + next
 	case "windows":
 		if signed {
 			return "Signed", "Signed with your certificate. SmartScreen can still warn about a certificate it has not seen much of."

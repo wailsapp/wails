@@ -18,7 +18,7 @@ func (c translucent) RGBA() (r, g, b, a uint32) {
 }
 
 // Components returns premultiplied sRGB components without reducing opacity to
-// a byte. Standard Go colors retain their documented premultiplied semantics.
+// a byte. Standard Go colours retain their documented premultiplied semantics.
 func Components(c color.Color) (r, g, b, a float32) {
 	switch c := c.(type) {
 	case translucent:
@@ -48,7 +48,7 @@ func Alpha(c color.Color) float32 {
 	return a
 }
 
-// StraightComponents adapts premultiplied colors for native reference APIs.
+// StraightComponents adapts premultiplied colours for native reference APIs.
 func StraightComponents(c color.Color) (r, g, b, a float32) {
 	r, g, b, a = Components(c)
 	if a > 0 {
@@ -57,7 +57,7 @@ func StraightComponents(c color.Color) (r, g, b, a float32) {
 	return
 }
 
-// Base separates a paint multiplier from its source color. Reference renderers
+// Base separates a paint multiplier from its source colour. Reference renderers
 // can resolve source theme tokens before applying the same multiplier.
 func Base(c color.Color) (color.Color, float64) {
 	if c, ok := c.(translucent); ok {

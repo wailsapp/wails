@@ -37,7 +37,7 @@ func holdToConfirmExample() fluidui.Element {
 func NewHoldToConfirm(id, text string, props HoldToConfirmProps) Element
 ```
 
-NewHoldToConfirm creates a compact button with hold-to-confirm behavior. The button keeps its visible text as its accessible name and adds instructions for pointer, keyboard and assistive activation.
+NewHoldToConfirm creates a compact button with hold-to-confirm behaviour. The button keeps its visible text as its accessible name and adds instructions for pointer, keyboard and assistive activation.
 
 Generated state is internal; mount Element once and call controller methods on the UI goroutine. Use Into to reach its \*HoldToConfirm.
 
@@ -58,7 +58,7 @@ HoldToConfirmProps configures a destructive or high-consequence action that comp
 
 Duration defaults to 1.5s. Zero or a negative value selects the default; a positive duration is used exactly as supplied. OnConfirm runs once per hold after the duration has elapsed. OnCancel runs once if the pointer is released or leaves the control, the matching key is released, focus moves away, or the control becomes disabled, hidden or loading before completion.
 
-Description overrides the accessible description. The generated description explains both the hold duration and the cancellation behavior.
+Description overrides the accessible description. The generated description explains both the hold duration and the cancellation behaviour.
 
 ### HoldToConfirm
 

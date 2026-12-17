@@ -259,7 +259,7 @@ func TestScrollShortContentReducedMotionAndDisabledElasticity(t *testing.T) {
 	w.ContentHeight = 900
 	ui.Wheel(20, 20, 0, 100)
 	if w.ScrollY != 100 {
-		t.Fatal("instant behavior eased")
+		t.Fatal("instant behaviour eased")
 	}
 }
 

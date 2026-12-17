@@ -210,7 +210,7 @@ func TestDataGridEditFollowsVirtualizedScroll(t *testing.T) {
 	after, _ := app.Bounds(editor)
 	row = g.list.RowBounds(5)
 	if after.Y != row.Y || after.Y >= before.Y {
-		t.Fatalf("editor did not scroll with the virtualized row: before %+v after %+v row %+v", before, after, row)
+		t.Fatalf("editor did not scroll with the virtualised row: before %+v after %+v row %+v", before, after, row)
 	}
 
 	// The edit session survives scrolling and still commits.

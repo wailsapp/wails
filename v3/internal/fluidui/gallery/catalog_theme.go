@@ -79,7 +79,7 @@ func (c *ComponentCatalog) chooseTheme(preset ThemePreset, mode ThemeMode) {
 	}
 }
 
-// SetTheme updates the catalog without remounting its selected example. The
+// SetTheme updates the catalogue without remounting its selected example. The
 // mode button uses the selected built-in palette (Neutral for a custom value).
 // Set OnThemeChange to game.SetTheme in an on-demand native host.
 func (c *ComponentCatalog) SetTheme(theme Theme) error {

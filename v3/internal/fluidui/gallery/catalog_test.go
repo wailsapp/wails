@@ -21,7 +21,7 @@ func TestCatalogCoversDistinctFamilies(t *testing.T) {
 	}
 	entries[0].ID = "modified"
 	if Components()[0].ID == "modified" {
-		t.Fatal("Components exposes catalog storage")
+		t.Fatal("Components exposes catalogue storage")
 	}
 }
 

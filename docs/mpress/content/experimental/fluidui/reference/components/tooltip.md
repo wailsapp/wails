@@ -44,7 +44,7 @@ WithTooltip adds a tooltip to the element's root widget.
 func (e Element) WithTooltipOptions(options TooltipOptions) Element
 ```
 
-WithTooltipOptions configures placement, delay and hover behavior of WithTooltip.
+WithTooltipOptions configures placement, delay and hover behaviour of WithTooltip.
 
 ### TooltipOptions
 
@@ -66,7 +66,7 @@ type TooltipOptions struct {
 }
 ```
 
-TooltipOptions controls an attached tooltip. Defaults match Australis: top, center, zero side offset, and viewport collisions enabled. The measured 10px arrow is added to SideOffset. Start/end follow the trigger's text direction. Explicit positive TooltipBounds width and height retain manual placement.
+TooltipOptions controls an attached tooltip. Defaults match Australis: top, centre, zero side offset, and viewport collisions enabled. The measured 10px arrow is added to SideOffset. Start/end follow the trigger's text direction. Explicit positive TooltipBounds width and height retain manual placement.
 
 ### TooltipTiming
 

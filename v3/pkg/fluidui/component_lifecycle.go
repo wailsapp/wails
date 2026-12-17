@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// Component behavior remains inside the same retained tree and input loop.
+// Component behaviour remains inside the same retained tree and input loop.
 // These hooks are private; applications compose Elements and typed controllers.
 type componentHooks struct {
 	// name is what errors call this widget, where its Kind says nothing.

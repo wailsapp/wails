@@ -53,7 +53,7 @@ func TestWidgetInputBubblesAndPreservesDefaultBehavior(t *testing.T) {
 	app.PointerUp(10, 10)
 	app.KeyDown(KeyEnter, false)
 	if !reflect.DeepEqual(order, []string{"button:press", "parent:press", "button:release", "parent:release", "button:key", "parent:key"}) {
-		t.Fatal("handled callback did not consume built-in behavior", order)
+		t.Fatal("handled callback did not consume built-in behaviour", order)
 	}
 }
 

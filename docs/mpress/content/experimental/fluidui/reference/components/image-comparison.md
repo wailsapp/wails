@@ -116,7 +116,7 @@ Loading and Error describe application-owned loading state. Loading takes preced
 type ImageFit string
 ```
 
-ImageFit follows CSS object-fit with centered object-position.
+ImageFit follows CSS object-fit with centred object-position.
 
 ```go
 const (

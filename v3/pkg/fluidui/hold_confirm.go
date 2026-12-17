@@ -21,7 +21,7 @@ const (
 // control becomes disabled, hidden or loading before completion.
 //
 // Description overrides the accessible description. The generated description
-// explains both the hold duration and the cancellation behavior.
+// explains both the hold duration and the cancellation behaviour.
 type HoldToConfirmProps struct {
 	Variant     Variant
 	Disabled    bool
@@ -64,7 +64,7 @@ type HoldToConfirm struct {
 }
 
 // NewHoldToConfirm creates a compact button with hold-to-confirm
-// behavior. The button keeps its visible text as its accessible name and adds
+// behaviour. The button keeps its visible text as its accessible name and adds
 // instructions for pointer, keyboard and assistive activation.
 //
 // Generated state is internal; mount Element once and call controller methods

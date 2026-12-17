@@ -42,7 +42,7 @@ func (a *App) backVisible() fluidui.Ref[bool] {
 	return fluidui.Computed(a.step, func(string) bool { return a.canGoBack() })
 }
 
-// spinner is the web wizard's loading ring: gray with a red quarter, turning
+// spinner is the web wizard's loading ring: grey with a red quarter, turning
 // once a second.
 func spinner(id string, size, width float64) fluidui.Element {
 	var turn float64

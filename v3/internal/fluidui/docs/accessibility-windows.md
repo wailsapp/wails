@@ -11,7 +11,7 @@ It uses Windows system DLLs and does not require cgo or a C compiler.
 
 ## Host integration
 
-The host creates and owns the HWND, its message loop, COM initialization, and
+The host creates and owns the HWND, its message loop, COM initialisation, and
 the UI. Call `New(hwnd)` on that HWND's owning OS thread. The HWND must belong
 to this process and must not already have this adapter attached. Use a dedicated
 GPU surface HWND with no competing UIA provider for its client area.
@@ -151,7 +151,7 @@ go test -race ./accessibility/windows
 
 The package includes Windows native tests that create a real HWND, call the COM
 vtables through the Windows ABI, check floating-point hit-test arguments, range
-read-only behavior, Unicode properties, identity, stale callbacks and window
+read-only behaviour, Unicode properties, identity, stale callbacks and window
 destruction. Run those tests on Windows:
 
 ```sh
@@ -174,7 +174,7 @@ modal title/focus and live announcements. Narrator spoke both save/confirmation
 messages. Representative menus, virtual-list navigation/count changes, tree
 levels/disclosure and table editing/paging also passed (`agui-who.1`), using
 Narrator Speech Recap TextPattern without clipboard access. NVDA, magnifier
-behavior and broader multi-DPI workflows were outside this acceptance; these
+behaviour and broader multi-DPI workflows were outside this acceptance; these
 results do not imply every reader or application is verified.
 
 ## Platform references
@@ -189,10 +189,10 @@ The extended real-HWND suite passed on `win-node1` on 2026-11-01, including
 attribute search across default/formatted intervals, scroll setters through the
 floating-point COM ABI, action wake callbacks without lock reentry, and geometry
 refresh preserving snapshot identity. Representative actual reader coverage is recorded separately
-in `agui-who`; the protocol suite alone does not establish spoken behavior.
+in `agui-who`; the protocol suite alone does not establish spoken behaviour.
 
 Announcement acknowledgements are scoped by producer identity, independently of
-its local sequence. A dedicated publication lock serializes check/raise/ack;
+its local sequence. A dedicated publication lock serialises check/raise/ack;
 native provider queries remain available during the call, and failed raises do
 not advance the cursor. The real UIA5 subscriber regression uses a separate
 process, verifies high-to-low sequence replacement and return without replay,

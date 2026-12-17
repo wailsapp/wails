@@ -7,7 +7,7 @@ See the [host matrix](host-capabilities.md) for attachment requirements and test
 platforms. Native runtime probes run on Linux, Windows and macOS. Representative
 spoken workflows were separately verified with VoiceOver, Narrator and Orca in
 `agui-who`; these checks do not establish every reader, custom host or application.
-The final macOS check includes matched native tree nesting cues, virtualized
+The final macOS check includes matched native tree nesting cues, virtualised
 navigation and read-only attribute permissions; evidence is retained in
 `outputs/voiceover-outline-content/` at the repository root.
 
@@ -67,13 +67,13 @@ controls remain discoverable but cannot act. Hidden/inert subtrees, collapsed
 resizable panels and content outside the active modal are excluded. An explicit
 accessibility `Hidden` excludes the subtree; `AccessibilityPresentation` flattens
 only that node. Transparent widgets retain semantics, matching their retained
-input behavior. Custom painted controls can supply text or semantic children through
+input behaviour. Custom painted controls can supply text or semantic children through
 `AccessibilityTextSource` and `AccessibilityChildrenSource`.
 
 IDs identify widget incarnations, remain stable across layout/state changes and
 unrelated tree edits, and change on replacement or reinsertion. Dispatch rejects
 stale IDs, IDs from another UI, newly hidden/disabled targets, unsupported actions
-and combined action masks. Activation reuses normal Click/Change behavior and
+and combined action masks. Activation reuses normal Click/Change behaviour and
 does not move keyboard focus. Focus uses `FocusWidget`, including scroll reveal.
 
 Bounds are logical screen-aligned rectangles including scrolling and transforms;
@@ -93,7 +93,7 @@ ordinary input, wrap the actual command in `CustomElementContext.Invoke` or
 `UI.InvokeAccessibilityChild`; return false for a rejected command. Nested
 accessibility and ordinary routes avoid duplicate records, while distinct
 reentrant commands preserve completion order. Hosts use `AccessibilityInvocationPublication.Begin` before input/actions and
-`Publish` afterward, before retiring a replacement native tree. This flushes the
+`Publish` afterwards, before retiring a replacement native tree. This flushes the
 entry producer even when a callback replaces the UI. Hosts with distinct UI and
 native actors use `PrepareBegin` and `PreparePublish` on the UI actor, then run
 the returned operations synchronously through their native dispatcher. Source
@@ -111,7 +111,7 @@ must retain/drain that delegate's pending journal itself. Retaining a wrapper
 object does not freeze its mutable fields. This applies to both completion and
 announcement journals.
 
-A role override alone does not add control behavior. Native adapters continue to
+A role override alone does not add control behaviour. Native adapters continue to
 receive detached snapshots; changes produce native property, text, selection and
 structure events. Universal automatic attachment outside supported Wails hosts
 and fully incremental snapshot generation are not provided.
@@ -145,7 +145,7 @@ its existing page controls to expose the remaining rows.
 
 Command palettes retain their real search editor first in reading order, followed
 by a bounded result list with group headings and previous/next range controls.
-The generated search editor has an explicit localized name, "Search commands"
+The generated search editor has an explicit localised name, "Search commands"
 (`command-search-label` catalogue key). Its placeholder remains a separate hint.
 Locale changes preserve caller input labels, references and other metadata.
 Results expose selection, disabled state, shortcut descriptions and painted
@@ -211,11 +211,11 @@ Accessibility: &fluidui.AccessibilityOptions{
 ```
 
 Each slice contains widget IDs from the same UI, in reading order. Snapshots
-resolve the current sources, deduplicate repeated IDs and normalize whitespace
+resolve the current sources, deduplicate repeated IDs and normalise whitespace
 between words. A source contributes its explicit `Label`, otherwise its `Text`;
 editable field values never contribute. Explicitly referenced hidden/inert text
 may contribute without adding its widget to the semantic tree. Referencing a
-label does not give it click-to-activate behavior.
+label does not give it click-to-activate behaviour.
 
 If at least one referenced widget exists, the combined text takes precedence
 over the control's literal `Label`/`Description`, even when it is empty. If all
@@ -236,7 +236,7 @@ Use `AccessibilityOptions.FormatValue` when a raw number needs units or a meanin
 name. The formatter receives the current valid slider value; it is evaluated on
 the UI goroutine during semantic snapshot/action queries, so pointer, keyboard,
 native adjustment and direct value changes all use the same formatting. It must
-be fast, side-effect-free and must not mutate the UI. Localize its returned text
+be fast, side-effect-free and must not mutate the UI. Localise its returned text
 in the application. Captured application state has the same UI-thread ownership.
 
 ```go
@@ -268,11 +268,11 @@ and value changes; see the platform validation sections and
 
 A `ButtonKind` with `Trigger` naming a `CollapsibleKind` automatically exposes
 `AccessibilityNode.Expanded` from that container's `Open` state. There is no
-separate accessibility state to synchronize. `"false"` means collapsed, `"true"`
+separate accessibility state to synchronise. `"false"` means collapsed, `"true"`
 means expanded, and `""` means the control does not support disclosure semantics.
 Ordinary buttons, missing targets and other target kinds expose no expanded state.
 
-Activation uses the existing button behavior. Collapsed content leaves the
+Activation uses the existing button behaviour. Collapsed content leaves the
 semantic tree, reopening preserves the retained child IDs, and closing content
 that contains focus restores focus to an available trigger. Disabled triggers
 remain discoverable with their current expanded state but cannot activate.
@@ -300,10 +300,10 @@ a button and a `NewDropdownMenu`: give the menu's half an `AccessibleName`.
 
 ## Keyboard focus contrast
 
-Built-in focus outlines use the full `Theme.Ring` color and caller-specified alpha
+Built-in focus outlines use the full `Theme.Ring` colour and caller-specified alpha
 at settled keyboard focus, rather than silently halving it. Neutral light and
 dark themes both use `#737373`; invalid/destructive outlines use the full
-`Theme.Destructive` color. Focus transitions still interpolate opacity, disabled
+`Theme.Destructive` colour. Focus transitions still interpolate opacity, disabled
 controls suppress the ring, and slider hover uses half strength. This deliberately
 differs from the upstream CSS half-opacity ring for clearer native keyboard use.
 Existing ring widths, rounded geometry and scroll-reveal margins are unchanged.
@@ -384,6 +384,6 @@ FLUIDUI_NATIVE_TESTS=1 go test ./stage -run '^TestCommandAccessibilityNative$' -
 The adapter probes verify the named search editor, native result selection,
 deferred activation and rejection after filtering. Rendering checks cover both
 themes, 1x/2x density and narrow/ordinary allocations. These establish native
-protocol and renderer behavior; spoken-reader and CJK workflows need their own
+protocol and renderer behaviour; spoken-reader and CJK workflows need their own
 acceptance evidence. Bounded receipts are in
 `artifacts/command-accessibility-104/manifest.json`.

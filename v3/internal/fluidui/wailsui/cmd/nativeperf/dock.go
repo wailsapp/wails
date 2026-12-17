@@ -26,7 +26,7 @@ func dockSweep(points []dockPoint, each int) []dockPoint {
 }
 
 // prepareDock adds extra tab groups so that frame cost can be compared on a
-// large layout. Each group splits a neighbor, alternating axes and sides.
+// large layout. Each group splits a neighbour, alternating axes and sides.
 func (p *interactionProbe) prepareDock(groups int) error {
 	targets := []string{"documents", "inspector", "assets-group", "navigator-group"}
 	for i := range groups {

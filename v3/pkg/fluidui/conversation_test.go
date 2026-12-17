@@ -28,7 +28,7 @@ func TestAttachmentValidationUpdatesAndRealActions(t *testing.T) {
 	}
 	layoutAt(t, ui, 600, 400)
 	if ui.byID["file::status"].Text != "Ready" {
-		t.Fatal("zero attachment status was not normalized")
+		t.Fatal("zero attachment status was not normalised")
 	}
 	clickElement(t, ui, "file::action:0")
 	clickElement(t, ui, "file::action:1")

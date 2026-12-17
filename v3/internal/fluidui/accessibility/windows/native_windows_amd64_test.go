@@ -20,7 +20,7 @@ func nativeTestAdapter(t *testing.T) (*Adapter, uintptr) {
 	ole32 := win.NewLazySystemDLL("ole32.dll")
 	hr, _, _ := ole32.NewProc("CoInitializeEx").Call(0, 2)
 	if int32(hr) < 0 {
-		t.Fatalf("initialize COM: %#x", hr)
+		t.Fatalf("initialise COM: %#x", hr)
 	}
 	t.Cleanup(func() { ole32.NewProc("CoUninitialize").Call() })
 	class := win.StringToUTF16Ptr("STATIC")

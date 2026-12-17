@@ -120,7 +120,7 @@ func TestLiquidGlassGroupBoundsRadiiAndFallback(t *testing.T) {
 	gpu.handled = false
 	r.LiquidGlassGroup(regions[:2], GlassOptions{MergeDistance: math.Inf(1)})
 	if gpu.groupOptions.MergeDistance != 0 || len(gpu.painted) != 13 {
-		t.Fatal("declined group did not normalize and paint its fallback")
+		t.Fatal("declined group did not normalise and paint its fallback")
 	}
 }
 
@@ -141,10 +141,10 @@ func TestLiquidGlassSaturationDefaultsAndExplicitValues(t *testing.T) {
 			source := GlassOptions{Variant: variant, Saturation: &value}
 			r.LiquidGlassGroup([]GlassRegion{{Bounds: Rect{W: 100, H: 100}}}, source)
 			if gpu.groupOptions.Saturation == &value || *gpu.groupOptions.Saturation != test.want || math.Float64bits(value) != math.Float64bits(test.value) {
-				t.Fatalf("saturation normalization mutated or misread %g: got %g, want %g", test.value, *gpu.groupOptions.Saturation, test.want)
+				t.Fatalf("saturation normalisation mutated or misread %g: got %g, want %g", test.value, *gpu.groupOptions.Saturation, test.want)
 			}
 			if err := NewUI().Add(&Widget{ID: "glass", Kind: FlexKind, Glass: &source}); err != nil {
-				t.Fatalf("saturation settings should normalize safely: %v", err)
+				t.Fatalf("saturation settings should normalise safely: %v", err)
 			}
 		}
 	}
@@ -168,14 +168,14 @@ func TestLiquidGlassOpticalSizesNormalizeWithoutChangingOutlineOrInput(t *testin
 		r.LiquidGlassGroup([]GlassRegion{{Bounds: bounds}}, source)
 		for _, got := range []GlassOptions{gpu.surfaces[len(gpu.surfaces)-1].options, gpu.groupOptions} {
 			if got.Thickness != test.wantThickness || got.BevelRadius != test.wantBevel || got.Radius != 2 {
-				t.Fatalf("optical sizes %+v normalized to %+v", test, got)
+				t.Fatalf("optical sizes %+v normalised to %+v", test, got)
 			}
 		}
 		if math.Float64bits(source.Thickness) != math.Float64bits(test.thickness) || math.Float64bits(source.BevelRadius) != math.Float64bits(test.bevel) {
-			t.Fatal("optical normalization changed caller-owned options")
+			t.Fatal("optical normalisation changed caller-owned options")
 		}
 	}
-	// A retained widget shares its options pointer across draws; normalization
+	// A retained widget shares its options pointer across draws; normalisation
 	// must reach the backend without changing those caller-owned settings.
 	source := GlassOptions{Radius: 2, Thickness: 200, BevelRadius: .01}
 	ui := NewUI()
@@ -183,7 +183,7 @@ func TestLiquidGlassOpticalSizesNormalizeWithoutChangingOutlineOrInput(t *testin
 	ui.drawTree(r, "")
 	got := gpu.surfaces[len(gpu.surfaces)-1].options
 	if got.Thickness != 64 || got.BevelRadius != .5 || source.Thickness != 200 || source.BevelRadius != .01 {
-		t.Fatal("widget optical normalization changed shared settings or failed to bound backend inputs")
+		t.Fatal("widget optical normalisation changed shared settings or failed to bound backend inputs")
 	}
 }
 

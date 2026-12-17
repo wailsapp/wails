@@ -20,8 +20,8 @@ func testFontCache(t *testing.T) *fontCache {
 	return cache
 }
 
-// These tests only parse and shape fonts. They never initialize a renderer,
-// realize a glyph image, or read pixels from a GPU surface.
+// These tests only parse and shape fonts. They never initialise a renderer,
+// realise a glyph image, or read pixels from a GPU surface.
 func TestBundledDefaultFontMatchesExplicitInter(t *testing.T) {
 	bundled, err := newFontCache("")
 	if err != nil {
@@ -121,7 +121,7 @@ func TestTextOriginSnapsLogicalBaselineBeforeScaling(t *testing.T) {
 	bounds := fluidui.Rect{X: 10, Y: 7, W: 101, H: 21}
 	x, y := textOrigin(bounds, 40.005, 13.25, 3.5, 1, true)
 	if x != 40.484375 {
-		t.Fatalf("centered text lost the reference's 1/64 pixel rounding: %g", x)
+		t.Fatalf("centred text lost the reference's 1/64 pixel rounding: %g", x)
 	}
 	if baseline := y + 13; baseline != 22 {
 		t.Fatalf("baseline not snapped in logical pixels: %g", baseline)
@@ -164,7 +164,7 @@ func TestInterGlyphImagesRetainSnappedBaselines(t *testing.T) {
 			if top != math.Trunc(top) {
 				t.Fatalf("%gpx at %gx: glyph bitmap falls between device pixels at %g", tc.size, tc.scale, top)
 			}
-			// LazyGlyph's real origin is quantized by the rasterizer before
+			// LazyGlyph's real origin is quantised by the rasteriser before
 			// producing ImageBounds, independently of our placement helper.
 			if baseline := y*tc.scale + math.Trunc(glyph.OriginY); baseline != tc.baselinePixels {
 				t.Fatalf("%gpx at %gx: composed baseline %gpx, want %gpx", tc.size, tc.scale, baseline, tc.baselinePixels)

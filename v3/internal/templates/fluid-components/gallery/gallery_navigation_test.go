@@ -51,7 +51,7 @@ func TestGallerySpecializedComponentsAreDiscoverable(t *testing.T) {
 		studyWidget(t, d, "nav-"+id)
 	}
 	if d.mapView == nil || d.inspector == nil || d.Workspace == nil {
-		t.Fatal("specialized components must be live, not navigation placeholders")
+		t.Fatal("specialised components must be live, not navigation placeholders")
 	}
 	if err := d.UI.Layout(fluidui.Rect{W: 1440, H: 960}); err != nil {
 		t.Fatal(err)

@@ -65,7 +65,7 @@ if err := player.Play(); err != nil { return err }
 game.Tick = video.Update
 ```
 
-`Mount` adds and binds the component atomically. For composition, use `video.Widgets(id, parent)` with `AddWidgets` or `Replace`, then `video.Bind(ui)`. Those methods copy widget definitions, so `Bind` connects state updates to their mounted copies. Bind again after replacing the video subtree. The component uses ordinary flex containers, buttons, sliders, and a custom painter: keyboard focus, pointer handling, tooltips, clipping and GPU composition retain the existing widget behavior.
+`Mount` adds and binds the component atomically. For composition, use `video.Widgets(id, parent)` with `AddWidgets` or `Replace`, then `video.Bind(ui)`. Those methods copy widget definitions, so `Bind` connects state updates to their mounted copies. Bind again after replacing the video subtree. The component uses ordinary flex containers, buttons, sliders, and a custom painter: keyboard focus, pointer handling, tooltips, clipping and GPU composition retain the existing widget behaviour.
 
 Controls are a bitmask. `VideoDefaultControls` includes play/pause, seek timeline, time display, mute, and volume. Zero displays only the picture. Add `VideoFullscreen` and supply a `Fullscreen` callback when the host supports it. The component does not assume who owns the application window. `Video.Load` replaces the source, clears the old picture, and starts paused. A live/unknown duration disables seeking.
 
@@ -75,9 +75,9 @@ A successful `NewVideo` takes ownership of its player. Call `Video.Close` before
 
 The public `media.Player`, `media.FrameSource`, `VideoPresenter`, and optional `VideoFrameBackend` interfaces can be replaced independently. Native handles do not enter widgets. A renderer that lacks dynamic video support returns `ErrVideoPresentationUnsupported`; it does not allocate cached immutable bitmaps as a fallback.
 
-The native presenter and ASMR GPU renderer share `gpudraw.VideoTexture`, which owns one Ebitengine texture per video, reuses it at the same resolution, uploads only when `Frame.Sequence` changes, and disposes it when replaced or closed. The macOS decoder honors native BGRA row padding; Linux negotiates packed RGBA. Frames are not stored in the immutable bitmap cache. Renderer replacement creates a presenter for the new target and releases the old one.
+The native presenter and ASMR GPU renderer share `gpudraw.VideoTexture`, which owns one Ebitengine texture per video, reuses it at the same resolution, uploads only when `Frame.Sequence` changes, and disposes it when replaced or closed. The macOS decoder honours native BGRA row padding; Linux negotiates packed RGBA. Frames are not stored in the immutable bitmap cache. Renderer replacement creates a presenter for the new target and releases the old one.
 
-For tracks with display transforms, AVFoundation's native video compositor applies rotation and other track geometry before frame delivery. Portrait metadata is respected without rotating pixels on the CPU. The player preloads asset duration/tracks asynchronously, creates the composition only after the item is ready, and attaches frame output afterwards so the first delivered picture already uses the correct geometry. This uses Apple's [asset-property composition](https://developer.apple.com/documentation/avfoundation/avvideocomposition/init(propertiesof:)); the synchronous initializer remains available for older supported macOS versions and operates on the preloaded properties.
+For tracks with display transforms, AVFoundation's native video compositor applies rotation and other track geometry before frame delivery. Portrait metadata is respected without rotating pixels on the CPU. The player preloads asset duration/tracks asynchronously, creates the composition only after the item is ready, and attaches frame output afterwards so the first delivered picture already uses the correct geometry. This uses Apple's [asset-property composition](https://developer.apple.com/documentation/avfoundation/avvideocomposition/init(propertiesof:)); the synchronous initialiser remains available for older supported macOS versions and operates on the preloaded properties.
 
 AVFoundation chooses the native decoder. Hardware decoding is not asserted or measured by this implementation. Decoded pixels currently undergo a CPU BGRA-to-RGBA copy and GPU texture upload; this is real playback, but it is not a zero-copy pipeline. Direct Core Video/Metal texture import requires a separate Ebitengine image-import path and retaining the native texture until GPU completion. The current frame contract intentionally leaves room for a different source/presenter without coupling UI controls to that platform work.
 
@@ -125,7 +125,7 @@ The standalone native command above imports neither ASMR nor its JS engine.
 ## Floating player controls
 
 `VideoSkinFloating` ports Video.js 10's default player design to native FluidUI.
-It adds an auto-hiding glass control bar, centered play button, keyboard shortcuts,
+It adds an auto-hiding glass control bar, centred play button, keyboard shortcuts,
 seek previews, settings, captions and chapters. `VideoSkinClassic` (the zero
 value) keeps the original controls below the picture. Upstream attribution is in
 `third_party/videojs/README.md`.

@@ -39,7 +39,7 @@ type AvatarMember struct {
 // with Max 4 render three avatars and a "+5" indicator.
 //
 // Label prefixes the group's accessible name; the member count is appended
-// automatically. Ring supplies the separator color behind overlapping members;
+// automatically. Ring supplies the separator colour behind overlapping members;
 // nil follows the active theme's background.
 type AvatarGroupProps struct {
 	Label      string
@@ -55,7 +55,7 @@ type AvatarGroupProps struct {
 
 // NewAvatarGroup composes retained NewAvatar widgets in a flex row and adds
 // a focusable overflow button when members exceed Max. The group exposes a
-// labeled group node, each rendered avatar exposes its member name, and the
+// labelled group node, each rendered avatar exposes its member name, and the
 // overflow button is a keyboard-operable button whose accessible label and
 // tooltip list the hidden members and their count.
 //

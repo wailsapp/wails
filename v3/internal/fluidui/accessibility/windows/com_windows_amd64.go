@@ -240,7 +240,7 @@ func comOptions(this, out uintptr) uintptr {
 	}
 	return withElement(this, func(_ *element, _ fluidui.AccessibilityNode) uintptr {
 		// ServerSideProvider. UIA may call from any thread; the snapshot lock
-		// provides synchronization. Do not claim a COM apartment model.
+		// provides synchronisation. Do not claim a COM apartment model.
 		*(*int32)(unsafe.Pointer(out)) = 2
 		return sOK
 	})

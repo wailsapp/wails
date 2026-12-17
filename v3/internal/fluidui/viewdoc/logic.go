@@ -315,7 +315,7 @@ func (p *Project) Logic() ([]ServiceReference, []EventDefinition, []LogicRule, e
 }
 
 // ValidateLogic checks references without rejecting unknown rule/action types,
-// which may belong to a newer Constructor catalog.
+// which may belong to a newer Constructor catalogue.
 func (p *Project) ValidateLogic() []Issue {
 	services, events, rules, err := p.Logic()
 	if err != nil {

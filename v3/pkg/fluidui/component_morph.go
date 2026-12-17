@@ -473,7 +473,7 @@ func blendPaint(a, b Paint, t float64) Paint {
 }
 
 // blendImage changes one image for another by fading out what was there, showing
-// the color and gradient under it at the half way point, and fading in the next.
+// the colour and gradient under it at the half way point, and fading in the next.
 // Images are not mixed: a paint holds one. The same bitmap stays up throughout,
 // with the target's fit and position.
 func blendImage(a, b *ImagePaint, t float64) *ImagePaint {

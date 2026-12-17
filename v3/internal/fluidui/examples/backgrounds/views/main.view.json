@@ -29,10 +29,10 @@
               "children": [{ "id": "css-cover-label", "type": "text", "props": { "text": "url(photo.png) with cover" } }] },
             { "id": "css-tile", "type": "column", "props": { "padding": "8px" },
               "style": { "height": "72px", "border-radius": "12px", "border": "1px solid var(--w-border)", "background": "var(--w-surface) url(dots.png)", "background-repeat": "repeat-x" },
-              "children": [{ "id": "css-tile-label", "type": "text", "props": { "text": "A color under repeat-x" } }] },
+              "children": [{ "id": "css-tile-label", "type": "text", "props": { "text": "A colour under repeat-x" } }] },
             { "id": "css-scrim", "type": "column", "props": { "padding": "8px" },
               "style": { "height": "72px", "border-radius": "12px", "background": "url(dots.png), var(--w-surface-2) linear-gradient(90deg, #7c3aed88, #7c3aed00)" },
-              "children": [{ "id": "css-scrim-label", "type": "text", "props": { "text": "Image, gradient and color together" } }] }
+              "children": [{ "id": "css-scrim-label", "type": "text", "props": { "text": "Image, gradient and colour together" } }] }
           ]}
         ]}
       ]

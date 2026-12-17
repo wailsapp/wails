@@ -7,7 +7,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// toneCurve is a transfer-function editor, not a simulated audio analyzer.
+// toneCurve is a transfer-function editor, not a simulated audio analyser.
 // Every plotted sample is evaluated from the three live controls.
 type toneCurve struct{ gamma, gain, blend float64 }
 

@@ -162,7 +162,7 @@ func TestAnAgentBuildsAComponentARunningViewThenUses(t *testing.T) {
 
 	catalog := call("component_catalog", map[string]any{})
 	if entries, _ := catalog["components"].([]any); len(entries) == 0 {
-		t.Fatalf("catalog %v", catalog)
+		t.Fatalf("catalogue %v", catalog)
 	}
 	state := call("component_create", map[string]any{"name": "stat-tile", "label": "Stat tile", "description": "One number", "category": "display"})
 	if state["saved"] != false || state["name"] != "stat-tile" {

@@ -304,7 +304,7 @@ silently choose another API.
 ### Device verification and capture
 
 This repository's pinned Ebitengine exposes `gpu.ReadDebugInfo`. The starter
-wraps the game and checks the device after Ebitengine has initialized it:
+wraps the game and checks the device after Ebitengine has initialised it:
 
 ```go
 func (g *appGame) Update() error {
@@ -399,7 +399,7 @@ fluidui.NewFlex("body", fluidui.FlexStyle{
 }, s.sidebar(), s.center(), s.inspector())
 ```
 
-The sidebar and inspector have fixed widths and `NoShrink: true`; the center
+The sidebar and inspector have fixed widths and `NoShrink: true`; the centre
 grows and may shrink to zero:
 
 ```go
@@ -413,7 +413,7 @@ Width: fluidui.Px(300), NoShrink: true
 Grow: 1, MinWidth: fluidui.Px(0)
 ```
 
-The minimum window size is 960×700, so the center always has usable room. The
+The minimum window size is 960×700, so the centre always has usable room. The
 inspector panel fills the body height by growing its root, and a paint-only
 spacer pushes the action row to the bottom:
 
@@ -464,7 +464,7 @@ there. Never call `Game.SetTheme`, `UI.AddTree`, `Widget.Text = ...` or
 invalidates automatically for input, component timers, resize and theme changes.
 Programmatic mutations outside normal input dispatch need an explicit request.
 
-The starter centralizes that in one method and wires it to the game:
+The starter centralises that in one method and wires it to the game:
 
 ```go
 func (s *studio) setStatus(message string) {
@@ -648,7 +648,7 @@ func (s *studio) exportDialog() fluidui.Element {
 }
 ```
 
-The engine handles focus trapping, Escape dismissal and click-outside behavior.
+The engine handles focus trapping, Escape dismissal and click-outside behaviour.
 `UI.OpenOverlay`/`UI.CloseOverlay` are available when an application action
 needs to control visibility directly. Dialog content is ordinary widgets, so
 inputs and sliders inside it work exactly as they do in the inspector.
@@ -667,8 +667,8 @@ notice := fluidui.NewNotification("render-notice", fluidui.NotificationProps{
 })
 ```
 
-Severity is carried by both color and a status symbol, so it does not rely on
-color alone. The success badge in the sidebar uses the same component.
+Severity is carried by both colour and a status symbol, so it does not rely on
+colour alone. The success badge in the sidebar uses the same component.
 
 ### Progress and disclosure
 
@@ -720,7 +720,7 @@ Rules for a paint callback:
 - Do not read the framebuffer. `Renderer.Image()` panics on the GPU path.
 - Read model fields through the `studio` pointer; the values are stable on the
   UI goroutine.
-- Use `r.Theme` instead of hard-coded colors so light/dark switching is
+- Use `r.Theme` instead of hard-coded colours so light/dark switching is
   automatic. The starter's `blend` and `alpha` helpers preserve alpha.
 - If the paint depends on state changed outside input dispatch, invalidate the
   host. A slider callback already does that.
@@ -741,7 +741,7 @@ and paint context and is used by FluidUI itself.
 ## 8. Themes at runtime
 
 `borealis.Dark()` and `borealis.Light()` return complete `fluidui.Theme` values. They are
-copies: customize fields before applying them.
+copies: customise fields before applying them.
 
 ```go
 theme := borealis.Dark()
@@ -790,7 +790,7 @@ DISPLAY=:0 /tmp/fluidui-starter -dark=false -capture /tmp/nimbus-light.png
 
 ## 9. Keyboard, focus and accessibility
 
-The engine supplies the keyboard behavior; FluidUI supplies visible focus rings
+The engine supplies the keyboard behaviour; FluidUI supplies visible focus rings
 and compact hit targets.
 
 - **Tab / Shift+Tab** move focus through buttons, inputs, sliders, switches,
@@ -848,7 +848,7 @@ The tests cover:
 - layout at 1280×840 and at the 960×700 minimum;
 - the custom canvas receiving a non-zero in-viewport size;
 - opening and closing the export dialog;
-- reset synchronizing model and widget values;
+- reset synchronising model and widget values;
 - navigation variant changes through `Lookup`.
 
 This is the main reason `newStudio` takes no renderer. Keep host concerns in
@@ -876,7 +876,7 @@ FLUIDUI_CAPTURE_DIR=/tmp/fluidui-captures \
 ```
 
 Those captures prove shader execution and frame stability. They do not prove OS
-accessibility integration, physical input behavior or pixel identity with an
+accessibility integration, physical input behaviour or pixel identity with an
 external design.
 
 ## 11. Troubleshooting
@@ -902,7 +902,7 @@ external design.
 - **Dockable workspaces:** [FluidUI workspaces](fluidui-workspaces.md) for nested
   splits, floating groups, tabs and layout persistence.
 - **Terminal:** `UI.AddTerminal` provides a GPU-rendered terminal with ANSI
-  colors and a theme that follows FluidUI light/dark.
+  colours and a theme that follows FluidUI light/dark.
 - **Data grid:** `UI.AddDataGrid` provides a dense sortable/filterable table
   with column resizing, reordering and paging.
 - **Icons:** the [Lucide port](icons.md) (1,866 typed icons) and FluidUI's built-in

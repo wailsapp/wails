@@ -49,7 +49,7 @@ func checkHintedShaping(t *testing.T, hinted, plain *fontCache, label string, si
 		}
 		face := g.GoTextFace()
 		if face == nil || hinted.hinted.sources[face.Source] == nil {
-			t.Fatalf("missing rasterizer for %q glyph %d", label, g.GID)
+			t.Fatalf("missing rasteriser for %q glyph %d", label, g.GID)
 		}
 	}
 }

@@ -96,7 +96,7 @@ func runCommand(cmd command, value string, read bool) (string, error) {
 }
 
 // ReadFormats prefers native multi-format exchange and preserves plain-text
-// behavior for command-based clipboard providers.
+// behaviour for command-based clipboard providers.
 func (c *Clipboard) ReadFormats(preferred []string) (string, []byte, error) {
 	if c != nil && c.readFormats != nil {
 		return c.readFormats(preferred)

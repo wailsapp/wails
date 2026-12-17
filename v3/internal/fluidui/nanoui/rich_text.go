@@ -23,11 +23,11 @@ const (
 	RichTextMonoScale = 0.9
 )
 
-// RichTextSpan describes a byte range of RichText that has a color, a font
+// RichTextSpan describes a byte range of RichText that has a colour, a font
 // style, or both. Start and End are UTF-8 byte offsets and follow FluidUI's
-// existing span model: ranges are half-open, ordered and may overlap. A color
-// with zero alpha inherits the text color. Style fields are independent, so a
-// syntax color span and a bold span can overlap.
+// existing span model: ranges are half-open, ordered and may overlap. A colour
+// with zero alpha inherits the text colour. Style fields are independent, so a
+// syntax colour span and a bold span can overlap.
 type RichTextSpan struct {
 	Start, End int
 	Color      color.NRGBA
@@ -44,8 +44,8 @@ type RichTextSpan struct {
 	Strike     bool
 }
 
-// TextSpan returns the color portion of the span in FluidUI's shared text-span
-// form. Style-only spans return the zero color and are not useful as text
+// TextSpan returns the colour portion of the span in FluidUI's shared text-span
+// form. Style-only spans return the zero colour and are not useful as text
 // spans; callers usually pass both forms side by side.
 func (s RichTextSpan) TextSpan() fluidui.TextSpan {
 	return fluidui.TextSpan{Start: s.Start, End: s.End, Color: s.Color}
@@ -70,8 +70,8 @@ type RichTextProps struct {
 	NoWrap  bool
 	// Color inks unmarked text. Zero alpha uses the active theme's foreground.
 	Color color.NRGBA
-	// Syntax applies FluidUI's lexical color model to uncolored bytes. Explicit
-	// RichTextSpan colors take precedence over syntax colors.
+	// Syntax applies FluidUI's lexical colour model to uncoloured bytes. Explicit
+	// RichTextSpan colours take precedence over syntax colours.
 	Syntax syntax.Language
 	// Selection is an optional initial selection. Offsets clamp to the text.
 	Selection *RichTextRange
@@ -201,8 +201,8 @@ func (t *richText) fontFamily(s richTextStyle) fluidui.FontFamily {
 }
 
 // styleAt resolves the cumulative NanoUI style at one rune. Later font spans
-// win, while the first visible color wins so syntax coloring and an explicit
-// color span can coexist predictably.
+// win, while the first visible colour wins so syntax colouring and an explicit
+// colour span can coexist predictably.
 func (t *richText) styleAt(r *fluidui.Renderer, index int) richTextStyle {
 	style := richTextStyle{weight: t.props.Weight, color: t.defaultColor(r)}
 	byteAt := t.byteOffsets[min(index, len(t.byteOffsets)-1)]

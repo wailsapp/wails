@@ -30,12 +30,12 @@ type BackgroundGradient struct {
 	Radial bool
 	// Direction is what comes before the first stop, as written: "135deg" or
 	// "to right" for a linear gradient, "circle at 25% 75%" for a radial one. Empty
-	// is CSS's default for the kind: to bottom, or an ellipse from the center.
+	// is CSS's default for the kind: to bottom, or an ellipse from the centre.
 	Direction string
 	Stops     []BackgroundStop
 }
 
-// BackgroundStop is a color in a gradient. Position is a percentage as written, such
+// BackgroundStop is a colour in a gradient. Position is a percentage as written, such
 // as "25%", and empty leaves it to be spaced evenly.
 type BackgroundStop struct {
 	Color    string
@@ -44,7 +44,7 @@ type BackgroundStop struct {
 
 const backgroundExample = `use a color, linear-gradient(...), radial-gradient(...) or url(...), such as "linear-gradient(135deg, #1e3a8a, var(--w-accent))"`
 
-// ParseBackground reads a background value: a color, a gradient, url(file), or those
+// ParseBackground reads a background value: a colour, a gradient, url(file), or those
 // in layers, as in "#102030 url(paper.png)" or "url(leaf.png), linear-gradient(to
 // right, #000, #fff)". An empty value is an empty Background. The error is written for
 // the person who wrote the value. Fit and repeat are the separate properties
@@ -241,8 +241,8 @@ func parseAngle(value string) (float64, bool) {
 	return n * degree, true
 }
 
-// sideAxis is where a to-side or to-corner gradient runs in normalized box
-// coordinates. A corner is CSS's magic corner: normalized, the stops stay square to
+// sideAxis is where a to-side or to-corner gradient runs in normalised box
+// coordinates. A corner is CSS's magic corner: normalised, the stops stay square to
 // the diagonal, which is what puts the middle stop through the other two corners.
 func sideAxis(value string) ([4]float64, bool) {
 	sides := strings.Fields(strings.TrimPrefix(value, "to "))
@@ -276,7 +276,7 @@ func sideAxis(value string) ([4]float64, bool) {
 }
 
 // radialShape reads what comes before a radial gradient's stops: whether it is a
-// circle, and its center.
+// circle, and its centre.
 func radialShape(value string) (circle bool, center [2]float64, err error) {
 	center = [2]float64{.5, .5}
 	shape, position, positioned := strings.Cut(" "+value+" ", " at ")
@@ -300,7 +300,7 @@ func radialShape(value string) (circle bool, center [2]float64, err error) {
 }
 
 // parsePosition reads a CSS position: one or two percentages or keywords, x before y
-// unless keywords say otherwise. A missing second value is centered, as it is in CSS.
+// unless keywords say otherwise. A missing second value is centred, as it is in CSS.
 func parsePosition(value string) (x, y float64, ok bool) {
 	parts := strings.Fields(value)
 	if len(parts) == 0 || len(parts) > 2 {
@@ -386,7 +386,7 @@ func (g *BackgroundGradient) String() string {
 }
 
 // BackgroundPaint is what a parsed background draws, apart from its image, which a
-// view loads through its project's resolver: theme colors stay theme colors.
+// view loads through its project's resolver: theme colours stay theme colours.
 func BackgroundPaint(parsed Background) fluidui.Paint {
 	var paint fluidui.Paint
 	if parsed.Color != "" {
@@ -485,7 +485,7 @@ func colorProblem(value string) string {
 		}
 		return fmt.Sprintf("%q is not a theme colour; use %s", value, strings.Join(names, ", "))
 	}
-	return fmt.Sprintf("%q is not a color; use #rrggbb, rgb(...), a color name or var(--w-accent)", value)
+	return fmt.Sprintf("%q is not a colour; use #rrggbb, rgb(...), a colour name or var(--w-accent)", value)
 }
 
 // mutedBackgroundNote says what to use where a background asks for --w-muted, the
@@ -507,7 +507,7 @@ func mutedBackgroundNote(key, value string) string {
 	}
 }
 
-// themeToken finds the theme color a var(...) value names.
+// themeToken finds the theme colour a var(...) value names.
 func themeToken(value string) (fluidui.ThemeColor, bool) {
 	value = strings.TrimSpace(strings.ToLower(value))
 	if !strings.HasPrefix(value, "var(") || !strings.HasSuffix(value, ")") {
@@ -518,7 +518,7 @@ func themeToken(value string) (fluidui.ThemeColor, bool) {
 	return theme, ok
 }
 
-// paintColor is a value as a paint holds it: a theme color stays one, so that it
+// paintColor is a value as a paint holds it: a theme colour stays one, so that it
 // follows the theme. The value has been validated.
 func paintColor(value string) color.Color {
 	if theme, ok := themeToken(value); ok {
@@ -528,7 +528,7 @@ func paintColor(value string) color.Color {
 	return ink
 }
 
-// setPaintColor gives a paint a color, in place of the one it had. A theme color is
+// setPaintColor gives a paint a colour, in place of the one it had. A theme colour is
 // held as one and drawn from the theme of the moment, with its value in theme in Color
 // for what reads the compiled widget.
 func setPaintColor(p *fluidui.Paint, value string, theme fluidui.Theme) {
@@ -578,12 +578,12 @@ func backgroundProblem(typeName, value string) string {
 		return err.Error()
 	}
 	if (parsed.Gradient != nil || parsed.Image != "") && paintsOverBackground(typeName) {
-		return fmt.Sprintf("%q is not a color; a %s fills itself and takes a color, so put a gradient or image on a container around it", value, typeName)
+		return fmt.Sprintf("%q is not a colour; a %s fills itself and takes a colour, so put a gradient or image on a container around it", value, typeName)
 	}
 	return ""
 }
 
-// FillsItself reports a component whose background can only be a color, because it
+// FillsItself reports a component whose background can only be a colour, because it
 // paints all of itself: a gradient or image is for the container around it.
 func FillsItself(typeName string) bool { return paintsOverBackground(typeName) }
 

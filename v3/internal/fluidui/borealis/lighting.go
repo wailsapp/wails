@@ -30,7 +30,7 @@ import (
 type lamp struct {
 	amount float64     // intensity, 0 to 2, 1 being a normal light
 	ink    color.NRGBA // the light's colour, opaque
-	// dx, dy point from a surface toward the light, on the screen: (0, -1) is above.
+	// dx, dy point from a surface towards the light, on the screen: (0, -1) is above.
 	dx, dy float64
 	// angle is the light's, in degrees clockwise from above.
 	angle float64
@@ -78,7 +78,7 @@ func lampOf(l fluidui.Light) (lamp, bool) {
 	return lamp{amount: amount, ink: ink, dx: sin, dy: -cos, angle: l.Angle, reach: reach}, true
 }
 
-// toward moves c's colour toward to, keeping c's alpha.
+// toward moves c's colour towards to, keeping c's alpha.
 func toward(c, to color.NRGBA, amount float64) color.NRGBA {
 	a := c.A
 	c = Mix(color.NRGBA{R: c.R, G: c.G, B: c.B, A: 255}, color.NRGBA{R: to.R, G: to.G, B: to.B, A: 255}, clampAmount(amount))

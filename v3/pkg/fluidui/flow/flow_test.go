@@ -189,7 +189,7 @@ func TestViewportAndBounds(t *testing.T) {
 	}
 	center := viewport.Point(XYPosition{X: 200, Y: 120})
 	if math.Abs(center.X-400) > 1e-6 || math.Abs(center.Y-300) > 1e-6 {
-		t.Fatalf("bounds center maps to %+v", center)
+		t.Fatalf("bounds centre maps to %+v", center)
 	}
 	inverse := viewport.Inverse(center)
 	if math.Abs(inverse.X-200) > 1e-6 || math.Abs(inverse.Y-120) > 1e-6 {
@@ -221,7 +221,7 @@ func TestHTMLDocument(t *testing.T) {
 	if strings.Contains(document, "<script") {
 		t.Fatal("HTML renderer emitted script")
 	}
-	// A light theme is available with opaque colors.
+	// A light theme is available with opaque colours.
 	light := HTML(nodes, edges, HTMLOptions{Width: 100, Height: 100, Theme: LightHTMLTheme()})
 	if !strings.Contains(light, "#f3efe8") {
 		t.Fatal("light background missing")

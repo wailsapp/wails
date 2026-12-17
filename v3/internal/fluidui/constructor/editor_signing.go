@@ -88,7 +88,7 @@ func signGap(system string, facts targetFacts) string {
 	return ""
 }
 
-// notarizes reports a Mac build that Apple can be asked to notarize: a keychain
+// notarizes reports a Mac build that Apple can be asked to notarise: a keychain
 // profile, or the three parts of an API key.
 func notarizes(system string, facts targetFacts) bool {
 	return system == "darwin" && (facts.has("darwin.keychain_profile") ||

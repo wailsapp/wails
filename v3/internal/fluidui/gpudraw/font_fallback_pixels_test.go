@@ -64,7 +64,7 @@ func TestFallbackAtlasMatchesGlyphCopies(t *testing.T) {
 						b.WithTextDirection(direction, func() {
 							for _, glyph := range text.AppendLazyGlyphs(nil, label, b.text.textFace(24*scale, 24, 500), nil) {
 								if glyph.GID == 0 || colorLabels[label] && !glyph.Colored() {
-									t.Fatal("fallback used a missing or monochrome glyph for a color fixture")
+									t.Fatal("fallback used a missing or monochrome glyph for a colour fixture")
 								}
 							}
 							b.Opacity(.57, func() { b.Text(box, label, 24, 500, theme.Foreground, true, .15) })

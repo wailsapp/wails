@@ -1,5 +1,5 @@
-// motion-render exports real Forma UI frames using CPU Skia rasterization.
-// It deliberately does not import Ebitengine or initialize a display connection.
+// motion-render exports real Forma UI frames using CPU Skia rasterisation.
+// It deliberately does not import Ebitengine or initialise a display connection.
 package main
 
 import (

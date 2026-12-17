@@ -385,7 +385,7 @@ func TestReducedMotionFinishesExistingExitAndRemovalOnce(t *testing.T) {
 				t.Fatal("exit was not retained, inert, and scheduled before interruption")
 			}
 			ui.ReducedMotion = true
-			// No elapsed time is required to honor the changed preference.
+			// No elapsed time is required to honour the changed preference.
 			if !ui.StepEffects() {
 				t.Fatal("interrupting an exit did not request the removal frame")
 			}
@@ -671,7 +671,7 @@ func TestMotionSpecAnimatesTextColor(t *testing.T) {
 	ui.StepEffects()
 	ui.Draw(r)
 	if len(backend.colors) == 0 {
-		t.Fatal("colored label did not paint")
+		t.Fatal("coloured label did not paint")
 	}
 	first := color.NRGBAModel.Convert(backend.colors[0]).(color.NRGBA)
 	if first.R < 200 || first.B > 30 {

@@ -1,5 +1,5 @@
 // Copyright 2016 The Chromium Authors. Portions adapted from Chromium's
-// backspace_state_machine.cc; BSD license in scripts/Chromium-LICENSE.
+// backspace_state_machine.cc; BSD licence in scripts/Chromium-LICENSE.
 // Source: https://github.com/chromium/chromium/blob/2a22940a3d54c5aff38e996e4bce97dc4b1a3e02/third_party/blink/renderer/core/editing/state_machines/backspace_state_machine.cc
 
 package fluidui

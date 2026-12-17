@@ -26,7 +26,7 @@ func (a *App) platformIcons(id string, size, spacing float64) fluidui.Element {
 }
 
 // dockerIcon is the Docker whale in its rounded square, as the cross-compiler
-// pages show it; gray and faded while Docker is not running.
+// pages show it; grey and faded while Docker is not running.
 func (a *App) dockerIcon(id string, idle bool) fluidui.Element {
 	return custom(id, 64, 64, func(r *fluidui.Renderer, b fluidui.Rect) {
 		ink := dockerBlue
@@ -163,7 +163,7 @@ func (a *App) sdkLicensePage() fluidui.Element {
 	return centred("sdk-license",
 		heading("sdk-license-title", "Apple SDK License Agreement", 18),
 		gap("sdk-license-title-gap", 4),
-		fluidui.Text("sdk-license-body", "Cross-platform builds for macOS require the Apple SDK. Please review and accept the license terms.").
+		fluidui.Text("sdk-license-body", "Cross-platform builds for macOS require the Apple SDK. Please review and accept the licence terms.").
 			FontSize(14).Muted().TextAlign(fluidui.TextAlignCenter).MaxWidth(fluidui.Px(448)),
 		gap("sdk-license-body-gap", 16),
 		fluidui.FlexColumn("sdk-license-document", document).Width(fluidui.Px(672)).MaxWidth(fluidui.Percent(100)).Height(fluidui.Px(288)).
@@ -178,7 +178,7 @@ func (a *App) sdkLicensePage() fluidui.Element {
 	)
 }
 
-// agreeButton is the licence page's Continue: red once agreed, gray before.
+// agreeButton is the licence page's Continue: red once agreed, grey before.
 func (a *App) agreeButton(agreed *fluidui.Property[bool]) fluidui.Element {
 	b := fluidui.Button("sdk-license-continue", "Continue").Width(fluidui.Px(textWidth("Continue", 14, 500) + 42)).Height(fluidui.Px(40)).BindEnabled(agreed).Do(a.do(func() {
 		a.docker.Set(a.backend.Docker())

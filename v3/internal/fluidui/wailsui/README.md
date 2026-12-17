@@ -61,7 +61,7 @@ its window/event loop. GTK can replace the framebuffer on resize, so its current
 framebuffer is supplied on every frame. Actual driver information must pass the
 shared hardware-device policy before the first frame.
 
-Native event/deadline scheduling drives serialized frames: GTK uses its frame
+Native event/deadline scheduling drives serialised frames: GTK uses its frame
 clock while work is continuous; macOS and Windows use main-thread callbacks and
 timers. Hosts sleep when declared work settles. See
 [native scheduling](../docs/native-scheduling.md). Native callbacks queue immutable
@@ -99,7 +99,7 @@ is uncancelled and no application destination has accepted it. `Label` supplies
 the title for GTK's drag preview. Native
 coordinates are local logical pixels, so this path does not require global
 pointer positions, which Wayland does not expose. The payload uses a private
-boxed GTK type without a MIME serializer, so tokens stay within this process;
+boxed GTK type without a MIME serialiser, so tokens stay within this process;
 the desktop cannot mistake them for text or a URL. The application still validates
 each token before accepting a transfer.
 

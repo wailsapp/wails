@@ -3,15 +3,15 @@ package fluidui
 import "math"
 
 // Every logo sample belongs to the same continuous flag surface. Its original
-// position and color remain stable while scrubbing or changing particle density.
+// position and colour remain stable while scrubbing or changing particle density.
 func motionWailsPosition(f MotionField, index int, seconds float64) motionVector {
 	sample := motionLogoPoint(index, f.Count)
 	return motionFlagPosition(f, sample.x, sample.y, seconds)
 }
 
 // motionFlagPosition deforms a plane with x/y in [-1,1], y upwards. Callers
-// provide normalized field settings. The left edge stays fixed; neighboring
-// positions follow smooth traveling waves whose amplitude grows toward the
+// provide normalised field settings. The left edge stays fixed; neighbouring
+// positions follow smooth travelling waves whose amplitude grows towards the
 // free edge. Twist changes spatial wavelength, never the 20-second period.
 func motionFlagPosition(f MotionField, x, y, seconds float64) motionVector {
 	phase := math.Mod(seconds, 20) * (2 * math.Pi / 20)

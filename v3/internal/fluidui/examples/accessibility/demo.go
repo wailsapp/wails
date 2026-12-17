@@ -40,7 +40,7 @@ func New() (*Demo, error) {
 		{ID: "advanced-trigger", Parent: "advanced", Kind: fluidui.ButtonKind, Text: "Advanced settings", Trigger: "advanced", Variant: fluidui.Outline, Icons: fluidui.IconSlots{Trailing: lucide.ChevronRight}, Flex: &fluidui.FlexStyle{Height: fluidui.Px(38), NoShrink: true}},
 		{ID: "advanced-content", Parent: "advanced", Kind: fluidui.CollapsibleContentKind, Flex: &fluidui.FlexStyle{Direction: fluidui.Row, Gap: 12, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(38), NoShrink: true}},
 		{ID: "normalize", Parent: "advanced-content", Kind: fluidui.CheckboxKind, Flex: &fluidui.FlexStyle{Width: fluidui.Px(22), Height: fluidui.Px(22), NoShrink: true}, Accessibility: &fluidui.AccessibilityOptions{LabelledBy: []string{"normalize-label"}}},
-		{ID: "normalize-label", Parent: "advanced-content", Kind: fluidui.TextKind, Text: "Normalize preview audio", Size: 15, Flex: &fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(26)}},
+		{ID: "normalize-label", Parent: "advanced-content", Kind: fluidui.TextKind, Text: "Normalise preview audio", Size: 15, Flex: &fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(26)}},
 		{ID: "disable", Kind: fluidui.ButtonKind, Text: "Disable preview", Variant: fluidui.Outline},
 		{ID: "rename", Kind: fluidui.ButtonKind, Text: "Rename label", Variant: fluidui.Outline},
 		{ID: "remove", Kind: fluidui.ButtonKind, Text: "Remove preview", Variant: fluidui.Outline},

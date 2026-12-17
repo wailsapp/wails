@@ -44,7 +44,7 @@ func TestSpringCriticalAndOverdampedDoNotOvershoot(t *testing.T) {
 }
 
 func TestSpringVelocityCarry(t *testing.T) {
-	// A spring started with positive velocity should move toward the target
+	// A spring started with positive velocity should move towards the target
 	// faster than one started from rest.
 	rest := NewSpringSolver(SpringDefault(), 0, 100, 0)
 	moving := NewSpringSolver(SpringDefault(), 0, 100, 800)
@@ -59,6 +59,6 @@ func TestSpringsNormalizeBadSettings(t *testing.T) {
 	s := NewSpringSolver(Spring{Stiffness: -1, Damping: math.NaN(), Mass: 0, Velocity: math.Inf(1), RestDelta: -2}, 0, 1, math.NaN())
 	v, _ := s.Sample(.1)
 	if math.IsNaN(v) || math.IsInf(v, 0) {
-		t.Fatalf("normalized spring produced %v", v)
+		t.Fatalf("normalised spring produced %v", v)
 	}
 }

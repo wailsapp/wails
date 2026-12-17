@@ -12,7 +12,7 @@ import (
 
 var _ fluidui.IconBackend = (*Backend)(nil)
 
-// The cache retains GPU-rendered tiles, not CPU rasterizations. Color changes
+// The cache retains GPU-rendered tiles, not CPU rasterisations. Color changes
 // reuse coverage; alpha belongs in the key because separate SVG elements blend.
 // Exact fractional placement is retained, avoiding snapped moving icons.
 const iconCachePixels = 4 * 1024 * 1024 // 16 MiB RGBA, per backend.

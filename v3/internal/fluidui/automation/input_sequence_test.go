@@ -68,7 +68,7 @@ func TestTimedInputDragsAndCancellationReleasesCapture(t *testing.T) {
 	}
 	app.PointerMove(118, 20)
 	if slider.Value != 50 {
-		t.Fatal("canceled pointer still dragging")
+		t.Fatal("cancelled pointer still dragging")
 	}
 }
 

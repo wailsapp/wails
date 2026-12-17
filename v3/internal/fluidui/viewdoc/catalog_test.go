@@ -6,7 +6,7 @@ import (
 
 func TestCatalogPreservesPrototypeDefaultsAndConstraints(t *testing.T) {
 	if len(readCatalog()) != 57 {
-		t.Fatalf("imported prototype catalog has %d components", len(readCatalog()))
+		t.Fatalf("imported prototype catalogue has %d components", len(readCatalog()))
 	}
 	if CanContain("page", "tab") || !CanContain("tabs", "tab") || CanContain("tabs", "button") || CanContain("button", "text") {
 		t.Fatal("prototype containment rules lost")
@@ -21,7 +21,7 @@ func TestCatalogPreservesPrototypeDefaultsAndConstraints(t *testing.T) {
 	second, _ := NewNode("tabs", "other-tabs")
 	tabs.Children[0].Props["label"] = "Changed"
 	if second.Children[0].Props["label"] != "General" {
-		t.Fatal("catalog defaults alias editable instances")
+		t.Fatal("catalogue defaults alias editable instances")
 	}
 }
 
@@ -31,6 +31,6 @@ func TestNativeColorPickerKeepsTheImportedCatalogue(t *testing.T) {
 	}
 	spec, ok := Component("color-picker")
 	if !ok || spec.Category != "inputs" || !CanContain("page", spec.Type) {
-		t.Fatal("native color picker is unavailable to the palette")
+		t.Fatal("native colour picker is unavailable to the palette")
 	}
 }

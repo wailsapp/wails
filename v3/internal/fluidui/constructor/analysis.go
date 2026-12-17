@@ -239,7 +239,7 @@ func AnalyzeProject(directory string) (*ProjectAnalysis, error) { return Analyse
 
 // ImportProjectAnalysis makes discovered methods and events available as
 // project metadata while retaining existing unknown JSON fields and rows.
-// It does not copy or alter any file in the analyzed application directory.
+// It does not copy or alter any file in the analysed application directory.
 func ImportProjectAnalysis(project *viewdoc.Project, analysis *ProjectAnalysis) error {
 	if project == nil || analysis == nil {
 		return fmt.Errorf("project and analysis are required")

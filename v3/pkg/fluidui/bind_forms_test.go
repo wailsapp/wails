@@ -203,7 +203,7 @@ func TestAColorPickerBinds(t *testing.T) {
 	tint.Set("blue-ish")
 	view.Flush()
 	if refused == nil {
-		t.Fatal("a value that is not a color passed silently")
+		t.Fatal("a value that is not a colour passed silently")
 	}
 	unbind()
 	if len(tint.watchers) != 0 {

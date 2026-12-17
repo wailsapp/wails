@@ -10,7 +10,7 @@ import (
 )
 
 // DrawParticles borrows a depth-sorted batch for one synchronous native call.
-// It preserves each particle's trail, glow and dot order and literal ARGB color.
+// It preserves each particle's trail, glow and dot order and literal ARGB colour.
 // Older custom libraries can omit this optional ABI and use the caller's fallback.
 func (s *Surface) DrawParticles(particles []Particle) error {
 	if s == nil || s.native == 0 || s.api.DrawParticles == nil {

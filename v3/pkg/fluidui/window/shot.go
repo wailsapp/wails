@@ -33,7 +33,7 @@ const (
 	defaultHeight = 600
 )
 
-// NewWindow creates a Wails-owned native toolkit window. The host initializes
+// NewWindow creates a Wails-owned native toolkit window. The host initialises
 // GPU rendering, scaling, input, accessibility, and orderly renderer shutdown.
 //
 // Outside production builds, wails3 shot asks through the environment for a

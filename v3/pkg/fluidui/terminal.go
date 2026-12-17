@@ -28,7 +28,7 @@ const (
 func TerminalCellWidth(fontSize float64) float64 { return fontSize * 0.6 }
 
 // TerminalTheme sets the terminal surface and its ANSI 16-color palette.
-// Indexed colors 16 to 255 and RGB colors from truecolor sequences are resolved
+// Indexed colours 16 to 255 and RGB colours from truecolor sequences are resolved
 // independently of this palette. A nil TerminalOptions.Theme follows the
 // active UI theme, so light and dark changes update the terminal as well.
 type TerminalTheme struct {
@@ -700,7 +700,7 @@ func (t *Terminal) SendPaste(text string) error {
 
 // Write consumes UTF-8 text and ANSI control sequences. ISO-2022 ESC %@ and
 // ESC % G switch the input encoding between ISO-8859-1 and UTF-8. SGR
-// rendition supports standard and bright colors, 256-color and truecolor foreground/background,
+// rendition supports standard and bright colours, 256-color and truecolor foreground/background,
 // bold, faint, italic, underline, inverse and strike-through. Cursor movement,
 // line/screen erasure, insert/delete and scrolling sequences update the buffer.
 func (t *Terminal) Write(p []byte) (int, error) {
@@ -1998,7 +1998,7 @@ func (t *Terminal) executeControl(b byte) {
 		if t.conformanceLevel >= 62 {
 			t.singleShift = 3
 		}
-	case 0x9a: // SCI is reserved for future standardization in ECMA-48.
+	case 0x9a: // SCI is reserved for future standardisation in ECMA-48.
 		// Keep the introducer itself inert. DECID uses ESC Z or CSI c; treating
 		// the 8-bit SCI byte as a device-attributes request makes arbitrary C1
 		// text spuriously emit a reply to the host.
@@ -3565,7 +3565,7 @@ func (t *Terminal) csi(cmd ansi.Cmd, params ansi.Params) {
 		if prefix == 0 && intermediate == '$' && t.onResponse != nil {
 			for i := range params {
 				mode, _, _ := params.Param(i, 0)
-				state := 0 // Unsupported ANSI modes are reported as not recognized.
+				state := 0 // Unsupported ANSI modes are reported as not recognised.
 				switch mode {
 				case 2:
 					state = 2
@@ -4171,7 +4171,7 @@ func terminalExtendedColor(params ansi.Params, start int) (terminalColor, int, b
 		component := start + 2
 		consumed := 4
 		if colon {
-			// ISO color syntax carries an optional color-space slot between
+			// ISO colour syntax carries an optional color-space slot between
 			// mode and RGB; TUIs commonly leave it empty (38:2::R:G:B).
 			switch colonCount {
 			case 5: // 38:2:R:G:B (no color-space slot)

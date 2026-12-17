@@ -191,7 +191,7 @@ func (ui *UI) dismissCarouselPopups(carousel *Widget) {
 	}
 }
 
-// Reflow can move a visible neighbor offscreen without changing the snap index.
+// Reflow can move a visible neighbour offscreen without changing the snap index.
 // Reconcile only after the entire layout is stable, so popup/focus callbacks
 // never observe a partially resized nested carousel tree.
 func (ui *UI) reconcileCarouselLayout() {
@@ -222,7 +222,7 @@ func (ui *UI) carouselPopupInactive(w, carousel *Widget) bool {
 	return false
 }
 
-// CarouselNext animates to the next snap, respecting the configured end behavior.
+// CarouselNext animates to the next snap, respecting the configured end behaviour.
 func (ui *UI) CarouselNext(id string) error {
 	state, err := ui.CarouselState(id)
 	if err != nil {
@@ -308,7 +308,7 @@ func (ui *UI) layoutCarouselControls(w *Widget, state CarouselState) {
 }
 
 // Visible slides participate in interaction. During a swipe capture remains
-// with the carousel even as neighboring slides enter the viewport.
+// with the carousel even as neighbouring slides enter the viewport.
 func (ui *UI) carouselAvailable(w *Widget) bool {
 	for child, depth := w, 0; child != nil && depth <= len(ui.widgets); depth++ {
 		parent := ui.parentOf(child)

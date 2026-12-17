@@ -140,7 +140,7 @@ func sourceListExample() fluidui.Element {
 	status := fluidui.NewText("source-status", "Recents", fluidui.TextProps{})
 	list, err := fluidui.NewSourceList("places", fluidui.SourceListProps{
 		Sections: []fluidui.SourceListSection{
-			{Title: "Favorites", Items: []fluidui.SourceListItem{
+			{Title: "Favourites", Items: []fluidui.SourceListItem{
 				{ID: "recents", Title: "Recents", Icon: lucide.Clock},
 				{ID: "documents", Title: "Documents", Icon: lucide.FileText},
 				{ID: "downloads", Title: "Downloads", Icon: lucide.Download},

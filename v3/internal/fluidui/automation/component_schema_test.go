@@ -105,7 +105,7 @@ func TestComponentSchemaMatchesExportedWidgetSpecAndJSON(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := resolveComponentSchema(t, schema).Validate(componentJSON(t, string(data))); err != nil {
-		t.Fatalf("public WidgetSpec marshaling does not match its schema: %v\n%s", err, data)
+		t.Fatalf("public WidgetSpec marshalling does not match its schema: %v\n%s", err, data)
 	}
 }
 

@@ -1,11 +1,11 @@
 ---
 title: "Backgrounds"
-description: "Give any container a color, gradient or image, from Go and from a JSON view, with theme colors that follow light and dark"
+description: "Give any container a colour, gradient or image, from Go and from a JSON view, with theme colours that follow light and dark"
 slug: "experimental/fluidui/backgrounds"
 sourcePath: "experimental/fluidui/backgrounds.md"
 ---
 
-Any element can have a color, a gradient or an image behind it, in one line:
+Any element can have a colour, a gradient or an image behind it, in one line:
 
 <!-- compile: note -->
 ```go
@@ -14,8 +14,8 @@ func note() fluidui.Element {
 }
 ```
 
-![A card with the muted color behind it](/assets/fluidui/bg-note-dark.webp?theme=dark)
-![A card with the muted color behind it](/assets/fluidui/bg-note-light.webp?theme=light)
+![A card with the muted colour behind it](/assets/fluidui/bg-note-dark.webp?theme=dark)
+![A card with the muted colour behind it](/assets/fluidui/bg-note-light.webp?theme=light)
 
 @note{type="caution" title="Experimental"}
 FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) before you follow this page.
@@ -27,7 +27,7 @@ On a `Card`, `Dialog`, `Sheet`, `Popover` or `HoverCard`, `Background` replaces 
 
 ## A whole program
 
-This is a whole application with two backgrounds, a theme color on a card and a gradient on a banner:
+This is a whole application with two backgrounds, a theme colour on a card and a gradient on a banner:
 
 <!-- compile: background -->
 ```go
@@ -64,14 +64,14 @@ func main() {
 }
 ```
 
-![The whole program running: a card in the muted theme color, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-dark.webp?theme=dark)
-![The whole program running: a card in the muted theme color, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-light.webp?theme=light)
+![The whole program running: a card in the muted theme colour, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-dark.webp?theme=dark)
+![The whole program running: a card in the muted theme colour, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-light.webp?theme=light)
 
-`fluidui.Solid` is one color, `fluidui.LinearFill` a gradient at a CSS angle, and `fluidui.RadialFill` one
-from the center. `fluidui.BitmapFill` covers the box with an image and `fluidui.TileFill` repeats one,
-and either goes over a color with `Over`. `Background`, `Radius`, `Border` and `Shadow` work
+`fluidui.Solid` is one colour, `fluidui.LinearFill` a gradient at a CSS angle, and `fluidui.RadialFill` one
+from the centre. `fluidui.BitmapFill` covers the box with an image and `fluidui.TileFill` repeats one,
+and either goes over a colour with `Over`. `Background`, `Radius`, `Border` and `Shadow` work
 in any order, and none of them changes the layout. `fluidui.ColorPrimary` and the other theme
-colors follow light and dark, as stops in a gradient as well. A `Background` on a `Card` or
+colours follow light and dark, as stops in a gradient as well. A `Background` on a `Card` or
 `Dialog` replaces its fill, and the skin keeps its border, shadow and corners unless you set
 those too. Children are not clipped to rounded corners unless you call `ClipContent`.
 
@@ -81,9 +81,9 @@ To see everything on this page in one window, run this from `v3`:
 go run ./internal/fluidui/examples/backgrounds
 ```
 
-## Colors
+## Colours
 
-`fluidui.Solid` takes any `color.Color`, or a theme color, which follows the theme:
+`fluidui.Solid` takes any `color.Color`, or a theme colour, which follows the theme:
 
 <!-- compile: solid -->
 ```go
@@ -95,14 +95,14 @@ func solid() fluidui.Element {
 }
 ```
 
-![Two boxes, one in a color of its own and one in the theme's primary](/assets/fluidui/bg-solid-dark.webp?theme=dark)
-![Two boxes, one in a color of its own and one in the theme's primary](/assets/fluidui/bg-solid-light.webp?theme=light)
+![Two boxes, one in a colour of its own and one in the theme's primary](/assets/fluidui/bg-solid-dark.webp?theme=dark)
+![Two boxes, one in a colour of its own and one in the theme's primary](/assets/fluidui/bg-solid-light.webp?theme=light)
 
-A theme color is looked up each time it draws, so light and dark need no code of yours. There is one for each of `ColorBackground`, `ColorForeground`, `ColorCard`, `ColorPopover`, `ColorPrimary`, `ColorSecondary`, `ColorMuted`, `ColorMutedForeground`, `ColorAccent`, `ColorDestructive`, `ColorBorder` and `ColorSidebar`. A value taken from a theme in Go, such as `theme.Primary`, is a plain color and stays as it is.
+A theme colour is looked up each time it draws, so light and dark need no code of yours. There is one for each of `ColorBackground`, `ColorForeground`, `ColorCard`, `ColorPopover`, `ColorPrimary`, `ColorSecondary`, `ColorMuted`, `ColorMutedForeground`, `ColorAccent`, `ColorDestructive`, `ColorBorder` and `ColorSidebar`. A value taken from a theme in Go, such as `theme.Primary`, is a plain colour and stays as it is.
 
 ## Gradients
 
-`fluidui.LinearFill` takes an angle in CSS degrees: 0 runs up, 90 to the right, 180 down. `fluidui.RadialFill` is CSS's default ellipse from the center. Both take two to eight colors, spaced evenly, and theme colors work as stops:
+`fluidui.LinearFill` takes an angle in CSS degrees: 0 runs up, 90 to the right, 180 down. `fluidui.RadialFill` is CSS's default ellipse from the centre. Both take two to eight colours, spaced evenly, and theme colours work as stops:
 
 <!-- compile: gradients -->
 ```go
@@ -117,7 +117,7 @@ func gradients() fluidui.Element {
 ![A linear gradient from the primary to violet, and a radial one from amber](/assets/fluidui/bg-gradients-dark.webp?theme=dark)
 ![A linear gradient from the primary to violet, and a radial one from amber](/assets/fluidui/bg-gradients-light.webp?theme=light)
 
-`fluidui.Stop` places a color, from 0 to 1, and the colors around it are spaced as CSS spaces them. Two stops at one place make a hard edge:
+`fluidui.Stop` places a colour, from 0 to 1, and the colours around it are spaced as CSS spaces them. Two stops at one place make a hard edge:
 
 <!-- compile: stops -->
 ```go
@@ -134,7 +134,7 @@ For anything else, set `fluidui.Paint{Gradient: &fluidui.Gradient{...}}` yoursel
 
 ## Images
 
-`fluidui.BitmapFill` covers the box with an image, cropped to keep its shape and centered, which is what a photo wants. `fluidui.TileFill` repeats one at its natural size, which is what a pattern wants. Load a bitmap once and share it:
+`fluidui.BitmapFill` covers the box with an image, cropped to keep its shape and centred, which is what a photo wants. `fluidui.TileFill` repeats one at its natural size, which is what a pattern wants. Load a bitmap once and share it:
 
 <!-- compile: setup -->
 ```go
@@ -275,7 +275,7 @@ An image is one logical pixel per image pixel with `fluidui.ImageNone`, which is
 
 ## Layers
 
-A paint holds a color, a gradient over it and an image over both, as CSS does. `Over` puts one on another, so a transparent image or stop shows what is under it:
+A paint holds a colour, a gradient over it and an image over both, as CSS does. `Over` puts one on another, so a transparent image or stop shows what is under it:
 
 <!-- compile: layers -->
 ```go
@@ -286,8 +286,8 @@ func layers() fluidui.Element {
 }
 ```
 
-![An image over a color, in layers](/assets/fluidui/bg-layers-dark.webp?theme=dark)
-![An image over a color, in layers](/assets/fluidui/bg-layers-light.webp?theme=light)
+![An image over a colour, in layers](/assets/fluidui/bg-layers-dark.webp?theme=dark)
+![An image over a colour, in layers](/assets/fluidui/bg-layers-light.webp?theme=light)
 
 ## Border, shadow and radius
 
@@ -330,7 +330,7 @@ The corners are the element's `Radius`, or those of the panel its skin paints. C
 
 ## In a view
 
-`background` in a JSON view takes what CSS's does, for colors, `linear-gradient(...)`, `radial-gradient(...)` and `url(file)`:
+`background` in a JSON view takes what CSS's does, for colours, `linear-gradient(...)`, `radial-gradient(...)` and `url(file)`:
 
 <!-- view: gradient -->
 ```json
@@ -360,14 +360,14 @@ An image sits as it does in CSS, at its natural size from the top left and repea
 
 | Property | Values |
 | --- | --- |
-| `background` | A color, a gradient, `url(file)`, or layers of them |
-| `background-color` | A color, under what `background` holds |
+| `background` | A colour, a gradient, `url(file)`, or layers of them |
+| `background-color` | A colour, under what `background` holds |
 | `background-size` | `auto`, `cover`, `contain` or `100% 100%` |
 | `background-repeat` | `repeat`, `no-repeat`, `repeat-x` or `repeat-y` |
 | `background-position` | Keywords or percentages, such as `center`, `top left` or `50% 25%` |
 | `overflow` | `hidden` or `clip` keeps the children inside the rounded box, as `ClipContent` does. `visible` is the default |
 
-Layers read as they do in CSS, with a color in the last one. An image goes above a gradient:
+Layers read as they do in CSS, with a colour in the last one. An image goes above a gradient:
 
 <!-- view: layers -->
 ```json
@@ -379,20 +379,20 @@ Layers read as they do in CSS, with a color in the last one. An image goes above
 
 Gradient angles use `deg`, `grad`, `rad` or `turn`, or `to right`, `to top left` and the like. Stop positions are percentages from 0% to 100%. Radial gradients take `circle` or `ellipse`, and `at` with a position. `conic-gradient`, `repeating-linear-gradient`, stops in pixels and sizes such as `closest-side` are not drawn, and a view that uses one says so.
 
-The theme tokens work anywhere a color does, and follow a theme change, in gradient stops as well, and from a list's row or a binding as from the file:
+The theme tokens work anywhere a colour does, and follow a theme change, in gradient stops as well, and from a list's row or a binding as from the file:
 
-| Token | Colors |
+| Token | Colours |
 | --- | --- |
 | `--w-bg` | the page's background |
 | `--w-surface` | a card or panel's background |
 | `--w-surface-2` | a quieter panel's background, the muted background |
 | `--w-text` | text |
 | `--w-muted`, `--w-muted-foreground` | quieter text, as a text's `muted` property draws it |
-| `--w-accent` | the brand color |
+| `--w-accent` | the brand colour |
 | `--w-border` | borders and rules |
 | `--w-danger` | errors and what cannot be undone |
 
-`--w-muted` is a text color, so a background of it does not stand apart from the text on it, so use `--w-surface-2`, as `wails3 edit check` suggests.
+`--w-muted` is a text colour, so a background of it does not stand apart from the text on it, so use `--w-surface-2`, as `wails3 edit check` suggests.
 
 A view follows the same rule on a `card`, `dialog` or `sheet`: `background` replaces the fill, and the border, shadow and corners are the skin's unless `border`, `box-shadow` or `border-radius` say otherwise. To scroll what overflows, use a `scroll` component: `overflow` only clips.
 
@@ -401,8 +401,8 @@ A `url` finds its file as an image component's `src` does: beside the view or in
 ## What a background does not do
 
 - **Children are not clipped.** A child that reaches a rounded corner paints over it, unless the element has `ClipContent`.
-- **Controls take colors.** A button, input and the like fill themselves, so a view reports a gradient or image on one, and asks for a container around it. In Go, a `Background` on one sits under the fill it paints.
-- **One image per paint.** A morph between two images fades the first out, shows the color and gradient under them at the halfway point, and fades the next in. A saved morph snapshot keeps an image's fit and position, not its pixels.
+- **Controls take colours.** A button, input and the like fill themselves, so a view reports a gradient or image on one, and asks for a container around it. In Go, a `Background` on one sits under the fill it paints.
+- **One image per paint.** A morph between two images fades the first out, shows the colour and gradient under them at the halfway point, and fades the next in. A saved morph snapshot keeps an image's fit and position, not its pixels.
 - **FluidUI windows draw all of it.** Without a GPU backend, as in `wails3 shot`, a gradient paints in full but an image is drawn once with no tiling.
 
 Next: [Motion](/experimental/fluidui/motion/).

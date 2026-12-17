@@ -113,7 +113,7 @@ func skiaColor(c color.Color) skia.Color {
 }
 
 // skiaPaint uses the reference palette for byte theme tokens and preserves
-// fractional components for other standard Go colors and paint multipliers.
+// fractional components for other standard Go colours and paint multipliers.
 func (r *Renderer) skiaPaint(c color.Color, draw func(uint32)) {
 	base, opacity := paintcolor.Base(c)
 	key := argb(base)

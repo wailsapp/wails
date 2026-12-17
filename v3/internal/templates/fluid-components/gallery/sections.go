@@ -33,7 +33,7 @@ func (d *Demo) shell() fluidui.Element {
 		}}))
 }
 func (d *Demo) colors() fluidui.Element {
-	return section("colors", "Color", "Saturation and value, hue and a hex field", 280, 304,
+	return section("colors", "Colour", "Saturation and value, hue and a hex field", 280, 304,
 		colorEditor("color-editor", fluidui.RGB(0x3a7bff), func(c color.NRGBA) { d.status(fmt.Sprintf("Color: #%02X%02X%02X", c.R, c.G, c.B)) }))
 }
 func (d *Demo) disclosures() fluidui.Element {
@@ -194,7 +194,7 @@ func (d *Demo) tree() fluidui.Element {
 	return section("tree", "Lists & Trees", "Arrow keys, type to select, collapse branches", 320, 284)
 }
 func (d *Demo) terminal() fluidui.Element {
-	return section("terminal", "Terminal", "Scrollback, ANSI colors and live FluidUI theming", 500, 320,
+	return section("terminal", "Terminal", "Scrollback, ANSI colours and live FluidUI theming", 500, 320,
 		fluidui.Text("terminal-caption", "Native GPU text · 16-color, 256-color and truecolor output").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 }
 func (d *Demo) addTree() error {
@@ -287,7 +287,7 @@ func (d *Demo) cardStack() fluidui.Element {
 }
 
 func (d *Demo) typography() fluidui.Element {
-	return section("type", "Typography & Foundations", "Inter · semantic colors · compact spacing", 380, 220,
+	return section("type", "Typography & Foundations", "Inter · semantic colours · compact spacing", 380, 220,
 		fluidui.NewText("heading-one", "Designed for focus", fluidui.TextProps{Size: 26, Weight: 600}),
 		fluidui.NewText("heading-two", "A precise, quieter workspace", fluidui.TextProps{Size: 18, Weight: 500}),
 		fluidui.NewText("body-type", "Inter shapes every label and editable field.", fluidui.TextProps{Truncate: true}),
@@ -314,7 +314,7 @@ func (d *Demo) addConversation() error {
 		Messages: []fluidui.ConversationMessage{
 			{ID: "chat-user-0", Role: fluidui.MessageUser, Text: "Can the conversation use application-owned data?", Author: "You", Initials: "ME", Status: "Delivered"},
 			{ID: "chat-assistant-0", Role: fluidui.MessageAssistant, Text: "Yes. Each reply is a plain value that the application appends.", Author: "FluidUI", Initials: "AU",
-				Activities: []fluidui.ConversationActivity{{Label: "Read the component catalog", Detail: "Native message primitives", Status: fluidui.ConversationActivityComplete}}},
+				Activities: []fluidui.ConversationActivity{{Label: "Read the component catalogue", Detail: "Native message primitives", Status: fluidui.ConversationActivityComplete}}},
 		},
 	})
 	if err != nil {
@@ -412,12 +412,12 @@ func (d *Demo) relationshipGraph() fluidui.Element {
 }
 
 func (d *Demo) virtualGrid() fluidui.Element {
-	return section("virtual-grid", "Virtual Grid", "A responsive, virtualized collection of 1,200 cards", 560, 360,
+	return section("virtual-grid", "Virtual Grid", "A responsive, virtualised collection of 1,200 cards", 560, 360,
 		fluidui.Text("virtual-grid-hint", "Arrow keys move by card or row · Enter opens · resize the window to reflow").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 }
 
 func (d *Demo) editableGrid() fluidui.Element {
-	return section("editable-grid", "Editable Grid", "In-place cell editors with validation, keyboard navigation and virtualized scrolling", 560, 380,
+	return section("editable-grid", "Editable Grid", "In-place cell editors with validation, keyboard navigation and virtualised scrolling", 560, 380,
 		fluidui.Text("editable-grid-hint", "Arrow keys move · Enter or F2 edits · Enter commits · Escape cancels · double-click a cell to edit").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 }
 
@@ -487,7 +487,7 @@ func (d *Demo) addEditableGrid() error {
 }
 
 func (d *Demo) dataGridSection() fluidui.Element {
-	return section("data-grid", "Data Grid", "Virtualized rows with resizable, reorderable columns", 760, 420,
+	return section("data-grid", "Data Grid", "Virtualised rows with resizable, reorderable columns", 760, 420,
 		fluidui.Text("data-grid-hint", "Drag a separator to resize · drag a header grip to reorder · arrows choose a column · Shift+arrows resize · Alt+arrows reorder · Enter sorts").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		row("data-grid-actions", fluidui.Button("data-grid-reset", "Reset columns").Variant(fluidui.Outline).OnClick(func() {
 			if d.columnGrid != nil {

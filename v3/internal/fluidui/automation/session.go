@@ -87,7 +87,7 @@ func NewSession(directory string) (*Session, error) {
 	return &Session{queue: make(chan *request, 32), done: make(chan struct{}), captureSlots: make(chan struct{}, 4), directory: directory, temporary: temporary, assets: make(map[string]asset)}, nil
 }
 
-// Invoke is safe from MCP request goroutines. A canceled request that has not
+// Invoke is safe from MCP request goroutines. A cancelled request that has not
 // reached Update is never executed. Calls have a maximum 30-second wait, but a
 // window that has stopped drawing answers at once: see stalled.
 func (s *Session) Invoke(ctx context.Context, method string, args json.RawMessage) (Reply, error) {
@@ -116,7 +116,7 @@ func (s *Session) Invoke(ctx context.Context, method string, args json.RawMessag
 		case <-ctx.Done():
 			return Reply{}, ctx.Err()
 		case <-watch.C:
-			// The window stopped drawing while this waited. The request is canceled on
+			// The window stopped drawing while this waited. The request is cancelled on
 			// return, and the next Update drops it, or ends its input batch.
 			if age, stalled := s.stallAge(); stalled {
 				return s.answerStalled(method, args, age)
@@ -319,7 +319,7 @@ func (s *Session) Capture(pixels *image.RGBA, now time.Time) {
 }
 
 // Close must be called after the app render loop stops. It releases waiting
-// clients, finalizes a recording, and removes captures only for a temporary dir.
+// clients, finalises a recording, and removes captures only for a temporary dir.
 func (s *Session) Close() error {
 	s.closeOnce.Do(func() { close(s.done); s.finishVideo(); s.workers.Wait() })
 	if s.temporary {

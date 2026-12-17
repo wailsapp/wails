@@ -331,7 +331,7 @@ func (b *widgetCompiler) surface(n *Node, w *fluidui.Widget) {
 	theme := b.theme()
 	style := fluidui.SurfaceStyle{Radius: max(0, cssPixels(n.Style["border-radius"], 0))}
 	if w.Variant == fluidui.Outline && (w.Kind == fluidui.FlexKind || w.Kind == fluidui.DialogKind || w.Kind == fluidui.SheetKind) {
-		// A border's color or width alone keeps the other as a panel has it.
+		// A border's colour or width alone keeps the other as a panel has it.
 		style.Border.Color, style.Border.Theme = theme.Border, fluidui.ColorBorder
 		style.BorderWidth = 1
 	}
@@ -388,7 +388,7 @@ func (b *widgetCompiler) background(n *Node, fill *fluidui.Paint) bool {
 	}
 	if ink != "" {
 		setPaintColor(fill, ink, b.theme())
-		_, valid := parseColor(ink, b.theme()) // transparent is a color
+		_, valid := parseColor(ink, b.theme()) // transparent is a colour
 		painted = valid
 	}
 	if parsed.Gradient != nil {
@@ -422,7 +422,7 @@ func (b *widgetCompiler) controlTheme(n *Node, w *fluidui.Widget) {
 	w.Recolor = nodeRecolor(n, w.Kind)
 }
 
-// nodeRecolor is what a node's colors change of the palette it and what it holds draw
+// nodeRecolor is what a node's colours change of the palette it and what it holds draw
 // with, or nil if they change nothing. A theme token stays one, read as the widget
 // draws, so it follows a change of theme, skin or appearance at once, wherever the
 // value came from: the file, a row or a binding. A layout's background is its surface

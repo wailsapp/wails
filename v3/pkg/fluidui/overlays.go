@@ -154,7 +154,7 @@ func (ui *UI) CloseOverlay(id string) error {
 		}
 	}
 	// Publish the stack before callbacks. An OpenChange handler may reopen an
-	// overlay; assigning the old stack afterward would orphan that new popup.
+	// overlay; assigning the old stack afterwards would orphan that new popup.
 	ui.overlays = remaining
 	if ui.selectMenu != nil && ui.descendant(ui.byID[ui.selectMenu.owner], id) {
 		ui.CloseSelect()

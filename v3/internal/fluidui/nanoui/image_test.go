@@ -119,7 +119,7 @@ func TestImageContainFitsBoundsAndPreservesAspectRatio(t *testing.T) {
 	if !ok || bounds.W != 120 || bounds.H != 120 {
 		t.Fatalf("bounds = %+v, present=%t", bounds, ok)
 	}
-	// A 2:1 bitmap contained in a square occupies 120x60, centered vertically.
+	// A 2:1 bitmap contained in a square occupies 120x60, centred vertically.
 	if got := pixelAt(frame, 80, 25); got != fluidui.RGB(0xf5f5f7) {
 		t.Fatalf("letterbox pixel = %v, want background", got)
 	}

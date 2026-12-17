@@ -106,7 +106,7 @@ func wakeLook(step events.Step) pipelineStep {
 // signedWith is what a signed build signs with, where Sign turns signing on.
 var signedWith = map[string]string{"darwin": "Your identity", "windows": "Your certificate", "linux": "Your PGP key"}
 
-const signedAndNotarized = "Your identity, notarized"
+const signedAndNotarized = "Your identity, notarised"
 
 // wakeHidden is what happens to a result rather than what makes it. Publishing and
 // collecting are not steps a person thinks of, so they show on the step they follow.

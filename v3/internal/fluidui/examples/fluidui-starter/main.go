@@ -191,10 +191,10 @@ func verifyGPU() (gpu.DebugInfo, error) {
 		return info, fmt.Errorf("GPU device was not verified for %s; check the display and graphics driver", info.GraphicsLibrary)
 	}
 	if info.GraphicsLibrary != graphicsLibrary() {
-		return info, fmt.Errorf("requested %s but initialized %s", graphicsLibrary(), info.GraphicsLibrary)
+		return info, fmt.Errorf("requested %s but initialised %s", graphicsLibrary(), info.GraphicsLibrary)
 	}
 	if info.GraphicsDevice.Software {
-		return info, fmt.Errorf("hardware GPU required, but %s initialized software device %q",
+		return info, fmt.Errorf("hardware GPU required, but %s initialised software device %q",
 			info.GraphicsLibrary, info.GraphicsDevice.Description)
 	}
 	return info, nil

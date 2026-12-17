@@ -14,7 +14,7 @@ Omit `-dark` for the neutral light theme. Each command opens its own application
 
 ## File Explorer
 
-Enter a directory path and press Enter or Open. Expand folders with their chevrons or the Right arrow. Select a file to display its UTF-8 contents; Copy text copies the displayed document. Up navigates to the parent directory. Refresh reloads the current directory. Drag the center divider to resize the tree and preview.
+Enter a directory path and press Enter or Open. Expand folders with their chevrons or the Right arrow. Select a file to display its UTF-8 contents; Copy text copies the displayed document. Up navigates to the parent directory. Refresh reloads the current directory. Drag the centre divider to resize the tree and preview.
 
 Directories load one level at a time in background workers. Old navigation and selection results cannot replace the current document. The explorer is read-only. Links, devices, sockets and pipes are not opened as preview files. Binary and invalid UTF-8 files produce a visible explanation. Text previews retain at most 1 MiB, with truncation identified in the detail label. A directory is limited to 20,000 entries. Closing the window cancels result publication without waiting on a slow filesystem.
 
@@ -28,7 +28,7 @@ Line endings are compared exactly. The result marks CRLF lines and a missing fin
 
 Paste one JSON value into Input. Validation populates the Structure tree and a formatted value preview. Select a node to inspect that value. Format and Compact transform the current input; Copy value copies the selected preview. Invalid input clears prior results and displays the parser error.
 
-Numbers use `json.Number`, preserving large integer and decimal spellings rather than converting through float64. Object keys are sorted for stable display. Duplicate object names follow Go's `encoding/json` behavior: the last value wins. Documents are limited to 1 MiB, 20,000 values and 128 levels. Parsing and formatting run in the same bounded worker pattern as the comparison tool.
+Numbers use `json.Number`, preserving large integer and decimal spellings rather than converting through float64. Object keys are sorted for stable display. Duplicate object names follow Go's `encoding/json` behaviour: the last value wins. Documents are limited to 1 MiB, 20,000 values and 128 levels. Parsing and formatting run in the same bounded worker pattern as the comparison tool.
 
 ## Reusable Go components
 
@@ -47,7 +47,7 @@ For all three viewers, call `Game.Invalidate` after programmatic changes when us
 | Capability | Current support | Useful extension |
 |---|---|---|
 | Hierarchical navigation | `TreeView`: single selection, lazy population, keyboard navigation, viewport painting | Multi-selection, per-node drag/drop and platform accessibility |
-| Document preview | `TextView`: monospace lines, syntax highlighting, line numbers and two-axis scrolling | Range selection/copy and horizontal virtualization for long lines |
+| Document preview | `TextView`: monospace lines, syntax highlighting, line numbers and two-axis scrolling | Range selection/copy and horizontal virtualisation for long lines |
 | Text comparison | `DiffView`: real unified diff, newline markers, block navigation | Side-by-side layout, intraline spans, context folding and patch import/export |
 | Themed application dialogs | Existing `NewDialog`, `NewAlertDialog`, focus/modal management | A reusable file picker composed from the tree and dialog would supplement native dialogs |
 | OS file/folder/save dialogs | No provider API or platform adapters | Asynchronous native dialogs, filters, cancellation and owner-window handling |
@@ -57,7 +57,7 @@ See [syntax highlighting](syntax.md) for the dependency-free lexer, GPU span ren
 
 ## Verification
 
-Behavioral tests use real temporary files, actual widget keyboard/text dispatch, asynchronous workers, randomized diff reconstruction and invalid/cancelled inputs. The optional shader tests drive those same applications with real inputs, render light/dark frames at 1100×720 and 680×420, and check that repeated frames neither change pixels nor upload glyphs again:
+Behavioural tests use real temporary files, actual widget keyboard/text dispatch, asynchronous workers, randomised diff reconstruction and invalid/cancelled inputs. The optional shader tests drive those same applications with real inputs, render light/dark frames at 1100×720 and 680×420, and check that repeated frames neither change pixels nor upload glyphs again:
 
 ```sh
 CGO_ENABLED=0 go test -buildvcs=false ./...
@@ -66,4 +66,4 @@ timeout 45s env CGO_ENABLED=0 go test -buildvcs=false -tags gpu_pixels ./gpudraw
   -run '^(TestExplorerGPU|TestTextUtilitiesGPU)$' -count=1
 ```
 
-The shader tests select and verifies a software device before reading any pixels. Cross-compilation checks buildability on Windows and macOS; it does not verify their native window or clipboard behavior at runtime.
+The shader tests select and verifies a software device before reading any pixels. Cross-compilation checks buildability on Windows and macOS; it does not verify their native window or clipboard behaviour at runtime.

@@ -620,7 +620,7 @@ func (r *renderer) drawText(data []byte) {
 			continue
 		}
 		// Trm = [Tfs*Th 0 0 Tfs 0 Trise] * Tm * CTM. Glyph outlines are in
-		// font em units (the sfnt rasterizer is asked for a 1000-unit em), so
+		// font em units (the sfnt rasteriser is asked for a 1000-unit em), so
 		// this matrix also incorporates the 1/1000 glyph-space scale.
 		trm := r.state.ctm.mul(r.text.matrix).mul(matrix{
 			r.state.fontSize * r.state.hScale, 0, 0, r.state.fontSize, 0, r.state.rise,
@@ -639,7 +639,7 @@ func (r *renderer) drawText(data []byte) {
 	}
 }
 
-// drawGlyphOutline rasterizes a glyph through an arbitrary text matrix, so
+// drawGlyphOutline rasterises a glyph through an arbitrary text matrix, so
 // rotated, skewed and horizontally scaled glyph runs stay attached to their
 // baseline instead of being painted upright.
 func (r *renderer) drawGlyphOutline(prog *sfnt.Font, gid sfnt.GlyphIndex, trm matrix) {

@@ -62,7 +62,7 @@ func TestComponentIconLayoutAndState(t *testing.T) {
 			}
 			a, z, l := g.icons[0].bounds, g.icons[1].bounds, g.labels[0]
 			if l.opacity != .5 || l.ink != ink || l.bounds.X != a.X+24 || z.X != l.bounds.X+l.bounds.W+8 || (a.X+z.X+16)/2 != 90 {
-				t.Fatalf("%s: content not centered or spaced together: %+v %+v", v, g.icons, g.labels)
+				t.Fatalf("%s: content not centred or spaced together: %+v %+v", v, g.icons, g.labels)
 			}
 		}
 		g.icons, g.labels = nil, nil
@@ -76,7 +76,7 @@ func TestComponentIconLayoutAndState(t *testing.T) {
 		g.icons = nil
 		r.ButtonWithIcons(Rect{W: 36, H: 36}, "", Outline, State{}, IconSlots{Trailing: lucide.Play})
 		if g.icons[0].bounds != (Rect{10, 10, 16, 16}) {
-			t.Fatal("icon-only centering")
+			t.Fatal("icon-only centring")
 		}
 	}
 }
@@ -142,7 +142,7 @@ func TestComponentIconMenuSlotsAndPrecedence(t *testing.T) {
 		if i.glyph == lucide.UserRound {
 			leading = i.bounds
 			if i.ink != r.Theme.Destructive {
-				t.Fatal("destructive menu icon color")
+				t.Fatal("destructive menu icon colour")
 			}
 		}
 		if i.glyph == lucide.ArrowRight {

@@ -363,7 +363,7 @@ func (ui *UI) ResizableLayout(id string) ([]ResizablePanelSize, error) {
 	return layout, nil
 }
 
-// SetResizableLayout normalizes the supplied shares and enforces panel limits.
+// SetResizableLayout normalises the supplied shares and enforces panel limits.
 // The map must contain exactly the visible panel IDs. It emits Change on change.
 func (ui *UI) SetResizableLayout(id string, sizes map[string]float64) error {
 	w := ui.byID[id]
@@ -518,7 +518,7 @@ func (ui *UI) setPanelCollapsed(id, panelID string, collapsed bool) error {
 		}
 		next := resizePanelShares(sizes, constraints, index, delta, true)
 		if math.Abs(next[i]-target) > 1e-6 {
-			return fmt.Errorf("neighboring panel limits prevent requested size")
+			return fmt.Errorf("neighbouring panel limits prevent requested size")
 		}
 		if ui.resizableDrag != nil && ui.resizableDrag.owner == w.ID {
 			ui.resizableDrag = nil

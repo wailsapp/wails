@@ -169,7 +169,7 @@ func TestUnifiedPatchRoundTripLineEndings(t *testing.T) {
 			patch := roundTripPatch(t, "sample.txt", test.before, test.after)
 			serialized := patch.String()
 			if test.name == "crlf" && !strings.Contains(serialized, "x\r\n") {
-				t.Fatalf("CRLF content was normalized:\n%q", serialized)
+				t.Fatalf("CRLF content was normalised:\n%q", serialized)
 			}
 			parsed, err := ParseUnifiedPatch(serialized)
 			if err != nil {

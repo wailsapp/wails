@@ -163,7 +163,7 @@ func fieldName(name string) string {
 	return string(unicode.ToLower(rune(name[0]))) + name[1:]
 }
 
-// ColorTokens lists the names a theme file may set for its colors.
+// ColorTokens lists the names a theme file may set for its colours.
 func ColorTokens() []string {
 	return sortedNames(reflect.TypeOf(fluidui.Theme{}), func(field reflect.StructField) bool {
 		return field.Type == reflect.TypeOf(color.NRGBA{}) || field.Name == "Radius"
@@ -357,7 +357,7 @@ func sortedKeys(tokens map[string]json.RawMessage) []string {
 func parseColor(value any) (color.NRGBA, error) {
 	text, ok := value.(string)
 	if !ok || !strings.HasPrefix(text, "#") {
-		return color.NRGBA{}, fmt.Errorf("want a #rrggbb color, not %v", value)
+		return color.NRGBA{}, fmt.Errorf("want a #rrggbb colour, not %v", value)
 	}
 	hex := text[1:]
 	if len(hex) == 3 || len(hex) == 4 {
@@ -373,7 +373,7 @@ func parseColor(value any) (color.NRGBA, error) {
 	}
 	bits, err := strconv.ParseUint(hex, 16, 32)
 	if len(hex) != 8 || err != nil {
-		return color.NRGBA{}, fmt.Errorf("want a #rrggbb color, not %q", text)
+		return color.NRGBA{}, fmt.Errorf("want a #rrggbb colour, not %q", text)
 	}
 	return color.NRGBA{R: uint8(bits >> 24), G: uint8(bits >> 16), B: uint8(bits >> 8), A: uint8(bits)}, nil
 }

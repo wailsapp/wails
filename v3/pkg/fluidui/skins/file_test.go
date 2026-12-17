@@ -110,10 +110,10 @@ func TestThemeErrorsNameTheSectionThatIsWrong(t *testing.T) {
 
 func TestThemeFileErrorsTeachTheFormat(t *testing.T) {
 	for name, test := range map[string]struct{ theme, want string }{
-		"unknown color":   {`{"tokens":{"primry":"#000"}}`, "use one of"},
+		"unknown colour":  {`{"tokens":{"primry":"#000"}}`, "use one of"},
 		"unknown metric":  {`{"metrics":{"buttonHight":1}}`, "buttonHeight"},
 		"unknown motion":  {`{"motion":{"contrl":1}}`, "control"},
-		"bad color":       {`{"tokens":{"primary":"blue"}}`, "#rrggbb"},
+		"bad colour":      {`{"tokens":{"primary":"blue"}}`, "#rrggbb"},
 		"short hex":       {`{"tokens":{"primary":"#12"}}`, "#rrggbb"},
 		"alias cycle":     {`{"tokens":{"primary":"{ring}","ring":"{primary}"}}`, "alias cycle"},
 		"missing alias":   {`{"tokens":{"primary":"{nope}"}}`, "not set here"},

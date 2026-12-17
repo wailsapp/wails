@@ -37,7 +37,7 @@ func TestColorPickerPointerCaptureAndAtomicCommit(t *testing.T) {
 	app.PointerDown(b.X+b.W, b.Y+b.H)
 	app.CancelPointer()
 	if p.Color() != before || len(*commits) != 1 {
-		t.Fatal("cancel did not restore starting color without commit")
+		t.Fatal("cancel did not restore starting colour without commit")
 	}
 	app.PointerDown(b.X, b.Y)
 	app.PointerMove(b.X+b.W+100, b.Y-100)
@@ -54,7 +54,7 @@ func TestColorPickerKeyboardAlphaAndHex(t *testing.T) {
 	}
 	_ = app.KeyDownWithModifiers(KeyRight, Modifiers{Shift: true})
 	if p.Color().G == 0 || len(*commits) != 1 {
-		t.Fatal("keyboard hue did not change color", p.Color())
+		t.Fatal("keyboard hue did not change colour", p.Color())
 	}
 	app.FocusWidget("color:alpha")
 	app.KeyDown(KeyHome, false)
@@ -81,7 +81,7 @@ func TestColorPickerKeyboardAlphaAndHex(t *testing.T) {
 	}
 	app.FocusWidget("color:hue")
 	if p.Color() != before || app.byID["color:hex"].Text != "#12345678" {
-		t.Fatal("invalid hex blur failed to restore committed color", p.Color())
+		t.Fatal("invalid hex blur failed to restore committed colour", p.Color())
 	}
 }
 
@@ -113,7 +113,7 @@ func TestColorPickerHexFormatsAndHSVConversion(t *testing.T) {
 			t.Fatal("rejected valid hex", text)
 		}
 		if got, ok := ParseHexColor(FormatHexColor(c, true)); !ok || got != c {
-			t.Fatal("hex roundtrip changed color", text)
+			t.Fatal("hex roundtrip changed colour", text)
 		}
 	}
 	for _, text := range []string{"", "#12", "#gggggg", "#12345", "red"} {
@@ -125,7 +125,7 @@ func TestColorPickerHexFormatsAndHSVConversion(t *testing.T) {
 		h, s, v := colorHSV(c)
 		got := hsvColor(h, s, v, c.A)
 		if math.Abs(float64(got.R)-float64(c.R))+math.Abs(float64(got.G)-float64(c.G))+math.Abs(float64(got.B)-float64(c.B)) > 1 || got.A != c.A {
-			t.Fatal("HSV roundtrip changed color", c, got)
+			t.Fatal("HSV roundtrip changed colour", c, got)
 		}
 	}
 }

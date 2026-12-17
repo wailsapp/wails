@@ -180,7 +180,7 @@ func (ui *UI) ReadClipboardText(done func(string, error)) {
 }
 
 // Paste reads plain text from the host clipboard, then replaces the selection.
-// Inputs discard line breaks; textareas normalize CRLF and CR to LF. With an
+// Inputs discard line breaks; textareas normalise CRLF and CR to LF. With an
 // AsyncClipboard the text arrives after Paste returns, and a read that fails then
 // emits ClipboardError, as there is no caller left to return it to.
 func (ui *UI) Paste(id string) error {

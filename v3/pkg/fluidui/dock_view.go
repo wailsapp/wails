@@ -370,7 +370,7 @@ func (v *dockView) sync() {
 			panel.trigger.Checked = id == group.Active
 			panel.trigger.Flex.Order = index
 			if v.chrome.TabOverlap > 0 && id == group.Active {
-				// Overlapping tabs: the active one paints above its neighbors.
+				// Overlapping tabs: the active one paints above its neighbours.
 				panel.trigger.Flex.Order = 1000 + index
 			}
 			panel.trigger.component = &componentHooks{clip: !v.chrome.TabOverflow}

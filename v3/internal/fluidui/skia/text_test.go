@@ -37,7 +37,7 @@ func TestGrayscaleTextDoesNotContaminateCachedLCDText(t *testing.T) {
 	lcdPixels := 0
 	for i := 0; i < len(gray.Pix); i += 4 {
 		if gray.Pix[i] != gray.Pix[i+1] || gray.Pix[i+1] != gray.Pix[i+2] {
-			t.Fatal("grayscale text retained RGB subpixel fringes")
+			t.Fatal("greyscale text retained RGB subpixel fringes")
 		}
 		if lcd.Pix[i] != lcd.Pix[i+1] || lcd.Pix[i+1] != lcd.Pix[i+2] {
 			lcdPixels++
@@ -49,7 +49,7 @@ func TestGrayscaleTextDoesNotContaminateCachedLCDText(t *testing.T) {
 	s.Clear(0xffffffff)
 	draw()
 	if !bytes.Equal(s.Image().Pix, lcd.Pix) {
-		t.Fatal("grayscale mode changed a subsequent cached LCD draw")
+		t.Fatal("greyscale mode changed a subsequent cached LCD draw")
 	}
 }
 

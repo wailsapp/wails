@@ -133,7 +133,7 @@ func (r *Recording) Frames() int {
 	return len(r.index)
 }
 
-// Close finalizes the seek index and headers, then closes the file. It is
+// Close finalises the seek index and headers, then closes the file. It is
 // idempotent and reports any earlier file write failure. Empty recordings return
 // an error because they do not contain a playable video.
 func (r *Recording) Close() error {

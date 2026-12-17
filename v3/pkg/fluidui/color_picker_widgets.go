@@ -10,7 +10,7 @@ func (p *ColorPicker) Widgets(app *UI, id, parent string) []*Widget {
 		return append([]*Widget{root}, p.body(id, ":hex")...)
 	}
 	root.Flex = &FlexStyle{Direction: Row, Width: Px(260), Height: Px(32), Gap: 8}
-	swatch := &Widget{ID: id + ":swatch", Parent: id, Kind: CustomKind, Flex: &FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true}, Tooltip: "Choose color", Paint: p.paintSwatch, OnPointer: func(e PointerEvent) bool {
+	swatch := &Widget{ID: id + ":swatch", Parent: id, Kind: CustomKind, Flex: &FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true}, Tooltip: "Choose colour", Paint: p.paintSwatch, OnPointer: func(e PointerEvent) bool {
 		if e.Phase == PointerRelease && e.Bounds.Contains(e.X, e.Y) {
 			p.open()
 		}
@@ -60,7 +60,7 @@ func (p *ColorPicker) body(parent, hexSuffix string) []*Widget {
 
 func (p *ColorPicker) hexField(parent, suffix string) *Widget {
 	id := p.id + suffix
-	return &Widget{ID: id, Parent: parent, Kind: InputKind, Text: FormatHexColor(p.color, p.options.Alpha), Tooltip: "Hex color", Placeholder: "#rrggbb", Flex: &FlexStyle{Height: Px(32), NoShrink: true}, OnEvent: func(e Event) {
+	return &Widget{ID: id, Parent: parent, Kind: InputKind, Text: FormatHexColor(p.color, p.options.Alpha), Tooltip: "Hex colour", Placeholder: "#rrggbb", Flex: &FlexStyle{Height: Px(32), NoShrink: true}, OnEvent: func(e Event) {
 		switch e.Type {
 		case Focus:
 			p.hexEditing = id

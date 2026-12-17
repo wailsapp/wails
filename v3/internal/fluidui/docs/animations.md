@@ -22,7 +22,7 @@ The implementation has two layers:
   wipes and per-glyph text styles, so the optional ASMR HTML host and native
   FluidUI widgets use the same code.
 
-Nil values preserve the existing instant behavior. Motion changes presentation
+Nil values preserve the existing instant behaviour. Motion changes presentation
 only; layout, hit testing and accessible bounds are unchanged until the host
 retargets them through the existing layout animation APIs.
 
@@ -41,7 +41,7 @@ retargets them through the existing layout animation APIs.
 | Layout (FLIP) transitions | `animations.Flip`, `FlipView` |
 | Motion values | `animations.Value`, `OnChange`, `Derive`, `SpringValue` |
 | Drag gestures | `MotionSpec.Drag`, `WhileDrag`, `DragConstraints`, momentum and snap-back |
-| Filters and animated color | `fluidui.Filter` on `Composition`, `animations.Props` filters, foreground colors through `Renderer.WithTextTint` |
+| Filters and animated colour | `fluidui.Filter` on `Composition`, `animations.Props` filters, foreground colours through `Renderer.WithTextTint` |
 | Text splitting and reveals | `animations.Split`, `TextMotion` on a widget, per-glyph `TextEffect`, `Typewriter` |
 | Clip-path wipes | `animations.Wipe` and the shared GPU composition shader |
 | Paths | `animations.MotionPath` (position along a polyline), `DrawPath` (partial stroke) |
@@ -178,7 +178,7 @@ view.Motion = fluidui.DefaultMotion()
 view.Motion.Popup = fluidui.PopupScale
 ```
 
-Slides run toward the trigger whichever side the panel opens on (above, below,
+Slides run towards the trigger whichever side the panel opens on (above, below,
 or beside it for submenus). Exits replay in reverse, and `ReducedMotion` makes
 every style immediate. `UI.PopupPresence(id)` reports the live open amount.
 `fluidui.PopupAnimations()` lists the styles, for building a picker.
@@ -275,7 +275,7 @@ to a set of widgets with `DelayChildren`, `StaggerChildren` and
 layouts that need to compute their own schedule. A delayed retarget is one-shot:
 the delay applies to the next target change, not to every following frame.
 
-### Filters and colors
+### Filters and colours
 
 ```go
 card.WithMotion(&fluidui.MotionSpec{
@@ -286,14 +286,14 @@ card.WithMotion(&fluidui.MotionSpec{
 ```
 
 The shared composition shader applies blur, brightness, saturation, contrast,
-grayscale and sepia to the whole captured group. `fluidui.Filter` can also be used
+greyscale and sepia to the whole captured group. `fluidui.Filter` can also be used
 directly with `Composition`. Filters compose with opacity, transforms and wipes
 in one GPU pass. A brightness or saturation of exactly zero is valid; the zero
 `Filter` value is neutral.
 
 `animations.Props.Color` animates text foreground through
 `Renderer.WithTextTint`; it covers native text and custom `Paint` callbacks that
-call `Renderer.Text`. Background color on themed controls is not retinted
+call `Renderer.Text`. Background colour on themed controls is not retinted
 automatically: the control's surface token still owns it.
 
 ### Text flying in
@@ -331,7 +331,7 @@ screen := fluidui.NewFlex("screen", fluidui.FlexStyle{Direction: fluidui.Column}
 ```
 
 `WipeRect` moves a straight edge in `Angle` degrees, `WipeCircle` grows from a
-normalized origin and `WipeClock` sweeps an angular edge. `Softness` feathers the
+normalised origin and `WipeClock` sweeps an angular edge. `Softness` feathers the
 edge. The mask is applied in the shared GPU composition pass, so a widget group,
 a bitmap, or an HTML surface receives the same wipe.
 
@@ -454,14 +454,14 @@ the composition wipe itself.
   automatic widget-layout observer.
 - The native renderer applies translate, scale, rotate, opacity, composition
   filters and wipes. Skew values are carried by `animations.Props` but the root
-  `Transform` type does not skew. Foreground color animates text; background
-  color on themed controls is not retinted and remains a surface-token decision.
+  `Transform` type does not skew. Foreground colour animates text; background
+  colour on themed controls is not retinted and remains a surface-token decision.
 - Text effects use the label of each `Renderer.Text` call as their unit source.
   A painter that emits a sentence in several calls restarts staggering per call.
 - A spring does not loop. `Repeat`/`RepeatReverse` apply to tween animation;
   spring animations settle to their deadline.
 - Wipe, filters and text effects require the shared GPU backend. CPU/Skia
-  reference paths keep ordinary text and opacity behavior.
+  reference paths keep ordinary text and opacity behaviour.
 - Browser scroll timelines, SVG mask/path animation, 3D perspective and
   `backdrop-filter` interpolation are not implemented. `MotionSpec.Drag` uses
   pointer capture, not a browser pointer-event model.
@@ -501,7 +501,7 @@ The kitchen-sink tour uses only FluidUI widgets and exercises all of the APIs
 above: easing curves, **all 97 named presets**, a live spring playground,
 motion values, timelines/stagger/plugins, keyframes, timeline transport,
 variants/orchestration, hover/tap/focus/drag, per-glyph text, wipes, animated
-presence, scroll/in-view, compositor filters, animated color and FLIP.
+presence, scroll/in-view, compositor filters, animated colour and FLIP.
 Its bounded capture is deterministic and can capture any page offset:
 
 ```sh
@@ -587,7 +587,7 @@ starting value is known; this is the same explicit-value policy as `animations.P
 
 ### Stagger
 
-`StaggerOrigin` supports start, end, center, edges and deterministic random. `Each`
+`StaggerOrigin` supports start, end, centre, edges and deterministic random. `Each`
 wins over `Amount`. `Grid` and `Axis` are carried for callers that want to compute
 a grid distance themselves; the built-in order is linear.
 
@@ -657,7 +657,7 @@ names := animations.PresetNames()
 attention := animations.PresetsByCategory("attention")
 ```
 
-`fluidui.AnimationPresetNames()` and `fluidui.AnimationPresetCategories()` expose the catalog.
+`fluidui.AnimationPresetNames()` and `fluidui.AnimationPresetCategories()` expose the catalogue.
 
 ## Fidelity
 
@@ -762,9 +762,9 @@ size for layout motion; scaling and pixelation intentionally transform pixels.
 
 `CaptureComponentMorph(rootID)` captures independent copies of a subtree's flex
 layout, surfaces and opacity. `MorphComponent` interpolates geometry, corner
-radius, solid/gradient colors, borders, shadows and opacity together. Interruption
+radius, solid/gradient colours, borders, shadows and opacity together. Interruption
 starts from the current presentation. All controls, callbacks, focus and editing
-history remain live. Existing per-widget layout timings resume afterward. Captures
+history remain live. Existing per-widget layout timings resume afterwards. Captures
 store configured target styles, even during an unfinished morph. Apply after the
 UI has been laid out with a valid viewport.
 
@@ -787,7 +787,7 @@ retained component states, not replacement trees. Add/remove lifecycle and
 visibility remain explicit operations. Surface styles decorate the component;
 a custom painter must allow that surface to remain visible. A gradient's kind
 and a shadow's inset/outset mode switch to their target mode; numeric fields
-and colors interpolate. Reduced motion and viewport resizing settle geometry
+and colours interpolate. Reduced motion and viewport resizing settle geometry
 and surfaces immediately.
 
 ## Custom GPU transition shaders
@@ -815,8 +815,8 @@ err := app.ConfigureComponentTransition("details", fluidui.ComponentTransitionSp
 ```
 
 Source uses Ebitengine's Kage language and defines the shown `Transition`
-function. UV is normalized to the component capture, progress is in [0,1], and
-color input/output are premultiplied. Return valid premultiplied color. The host
+function. UV is normalised to the component capture, progress is in [0,1], and
+colour input/output are premultiplied. Return valid premultiplied colour. The host
 supplies four numeric parameters. Effects settle to the unmodified component at
 progress 1 and hide at 0. Shaders affect pixels; semantic hit geometry follows
 layout and transforms, rather than arbitrary shader displacement. The source

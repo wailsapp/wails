@@ -222,10 +222,10 @@ func TestPixelGridPointerSelectionInspectionAndActivation(t *testing.T) {
 		},
 		OnActivate: func(PixelGridSelection) { activations++ },
 	})
-	// 4×4 at 20px is 80×80, centered in the 400×320 body.
+	// 4×4 at 20px is 80×80, centred in the 400×320 body.
 	first := grid.CellBounds(PixelGridPoint{Row: 2, Col: 1})
 	if first.X != 180 || first.Y != 160 || first.W != 20 || first.H != 20 {
-		t.Fatalf("centered cell bounds %+v", first)
+		t.Fatalf("centred cell bounds %+v", first)
 	}
 	x, y := first.X+first.W/2, first.Y+first.H/2
 	app.PointerDown(x, y)
@@ -353,7 +353,7 @@ func TestPixelGridSetSelectionAndPointResolution(t *testing.T) {
 		t.Fatal(err)
 	}
 	if grid.Selection() != (PixelGridRegion{1, 1, 3, 3}) || grid.Cursor() != (PixelGridPoint{Row: 3, Col: 3}) {
-		t.Fatalf("normalized selection %+v cursor %+v", grid.Selection(), grid.Cursor())
+		t.Fatalf("normalised selection %+v cursor %+v", grid.Selection(), grid.Cursor())
 	}
 	if err := grid.SetSelection(PixelGridRegion{0, 0, 4, 4}); err == nil {
 		t.Fatal("out-of-range selection accepted")
@@ -367,7 +367,7 @@ func TestPixelGridSetSelectionAndPointResolution(t *testing.T) {
 		t.Fatalf("CellAt %+v %+v %v", p, cell, ok)
 	}
 	if _, ok := grid.PointAt(0, 0); ok {
-		t.Fatal("margin around a centered grid resolved to a cell")
+		t.Fatal("margin around a centred grid resolved to a cell")
 	}
 	if _, _, ok := grid.CellAt(-1, -1); ok {
 		t.Fatal("outside point resolved to a cell")

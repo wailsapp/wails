@@ -68,7 +68,7 @@ func TestScheduleTasksDashboard(t *testing.T) {
 	}
 
 	// The calendar range resolves to the pink/coral selection token, not the
-	// destructive action color, in both themes.
+	// destructive action colour, in both themes.
 	for _, tc := range []struct {
 		name  string
 		theme fluidui.Theme

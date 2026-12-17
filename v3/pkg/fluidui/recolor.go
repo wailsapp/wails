@@ -2,7 +2,7 @@ package fluidui
 
 import "image/color"
 
-// Recolor changes colours of a palette, as CSS's color and background-color change
+// Recolor changes colours of a palette, as CSS's colour and background-color change
 // what an element and its children draw with. Each is a color.Color: a ThemeColor is
 // read from the palette it changes, so ColorPrimary is that palette's Primary, and nil
 // keeps the palette's own. Both are read from the palette before either changes it.

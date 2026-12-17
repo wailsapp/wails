@@ -59,7 +59,7 @@ type RichTextEditorOptions struct {
 }
 ```
 
-RichTextEditorOptions configures an editable rich-text document. Document is copied and normalized; OnChange receives a detached copy after every content or formatting change. Label supplies the accessible name.
+RichTextEditorOptions configures an editable rich-text document. Document is copied and normalised; OnChange receives a detached copy after every content or formatting change. Label supplies the accessible name.
 
 ### RichTextDocument
 
@@ -69,7 +69,7 @@ type RichTextDocument struct {
 }
 ```
 
-RichTextDocument is the serializable value edited by a RichTextEditor. Every text run belongs to exactly one block; blocks are separated by a logical newline. Adjacent spans with equal marks are merged by Normalized.
+RichTextDocument is the serialisable value edited by a RichTextEditor. Every text run belongs to exactly one block; blocks are separated by a logical newline. Adjacent spans with equal marks are merged by Normalized.
 
 ### ParseRichTextMarkdown
 

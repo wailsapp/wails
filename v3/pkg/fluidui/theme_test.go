@@ -122,7 +122,7 @@ func TestNeutralColorsAndChartOverrides(t *testing.T) {
 	}
 	options := &ChartOptions{Series: []ChartSeries{{Color: RGB(0x123456), DarkColor: RGB(0xabcdef)}}}
 	if chartColor(options, theme, 0) != RGB(0x123456) {
-		t.Fatal("chart color override lost")
+		t.Fatal("chart colour override lost")
 	}
 	theme.Dark = true
 	if chartColor(options, theme, 0) != RGB(0xabcdef) {

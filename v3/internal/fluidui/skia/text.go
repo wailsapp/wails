@@ -316,7 +316,7 @@ func (s *Surface) Text(b Box, family, file, text string, size float64, weight in
 	s.api.DrawBlob(s.canvas, t.blob, float32(x), float32(y), s.paint)
 }
 
-// WithGrayscale selects grayscale glyph coverage without changing layer
+// WithGrayscale selects greyscale glyph coverage without changing layer
 // compositing. The text cache includes this mode in its font key.
 func (s *Surface) WithGrayscale(draw func()) {
 	previous := s.grayscaleText

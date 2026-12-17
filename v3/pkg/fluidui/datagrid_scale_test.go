@@ -22,6 +22,6 @@ func TestDataGridScaleAlignsRowsHeaderEditorAndLocale(t *testing.T) {
 	fr, _ := NewLocale("fr-FR")
 	app.SetLocale(fr)
 	if g.prev.Text != "Page précédente" || g.sizeButton.Text != "25 / page" || g.summary.Text != "1–25 sur 100" {
-		t.Fatalf("generated labels not localized: %s %s %s", g.prev.Text, g.sizeButton.Text, g.summary.Text)
+		t.Fatalf("generated labels not localised: %s %s %s", g.prev.Text, g.sizeButton.Text, g.summary.Text)
 	}
 }

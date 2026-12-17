@@ -33,14 +33,14 @@ Do not return `true` from `PaintControl` for editable kinds (`InputKind`, `Texta
 | `PaintControl` | Buttons, toggles, checkboxes, switches, radios, sliders, selects, tab triggers, badges, cards, progress, alerts, avatars, kbd, separators, inputs/textarea wells, calendar/command/chart/date-picker/OTP/accordion as whole widgets (dispatch on `w.Kind`; `ControlState.Vertical` marks vertical tabs) |
 | `PaintFrame` | Input, textarea and input-group frames. Native text, selection, composition and caret remain engine-drawn |
 | `PaintMenuSurface`, `PaintMenuItem` | Select, dropdown and context menu panels and rows (`MenuItemPaint`) |
-| `PaintSurface` (`SurfacePaint`) | Scrim, dialog, popover (and combobox popup), modal panels (sheet/alert dialog), hover card, tooltip bubble and arrow, tab strip, card, toast, sidebar, drawer. `Ink` is an output for text color on tooltips |
+| `PaintSurface` (`SurfacePaint`) | Scrim, dialog, popover (and combobox popup), modal panels (sheet/alert dialog), hover card, tooltip bubble and arrow, tab strip, card, toast, sidebar, drawer. `Ink` is an output for text colour on tooltips |
 | `PaintPart` (`PartPaint`) | Finer pieces of composite widgets: calendar surface/nav/day, command surface/row, chart frame, carousel buttons, accordion content, OTP slots, scroll thumbs, resize handles, drawer grip, tree rows, table rows, drop-target highlight |
 | `DockChrome` | Workspace frame, tab bar, tabs and group controls for `DockWorkspace` mounted without explicit `DockMountOptions.Chrome` |
 | `Metrics` | Natural sizes: control/button/toggle/tab/badge/textarea/slider/progress heights, checkbox/radio/switch sizes, menu and editor font sizes. `ControlRadius` and `Gap` are for the set's own painters and constructors (the engine takes corners from `Theme.Radius`). Explicit `FlexStyle` sizes always win |
 
 Parts that need the engine's text, icons or caret keep drawing them (for example `PartCommandItem` paints the row backing and sets `Ink`; the engine draws icon, label and shortcut). The calendar day part is the exception that hands the label to the skin because the label is the cell.
 
-Calendar parts receive `Direction` for chevrons and range joins; `Column` remains the logical weekday column. `RangeComplete` distinguishes a connected range from a pending first endpoint. When `CustomContent` is true, omit the label and keep the day backing: the engine invokes `CalendarOptions.PaintDay` afterward within the cell clip. `ContentOpacity` starts at 1 and lets the skin match that custom content to its disabled treatment. Calendar navigation already receives the engine's disabled opacity; its skin should suppress active feedback without dimming it a second time.
+Calendar parts receive `Direction` for chevrons and range joins; `Column` remains the logical weekday column. `RangeComplete` distinguishes a connected range from a pending first endpoint. When `CustomContent` is true, omit the label and keep the day backing: the engine invokes `CalendarOptions.PaintDay` afterwards within the cell clip. `ContentOpacity` starts at 1 and lets the skin match that custom content to its disabled treatment. Calendar navigation already receives the engine's disabled opacity; its skin should suppress active feedback without dimming it a second time.
 
 ## Notes and limits
 

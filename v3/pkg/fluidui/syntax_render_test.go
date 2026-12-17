@@ -38,7 +38,7 @@ func TestSyntaxEditorPreservesCaretAndSource(t *testing.T) {
 	defer r.Close()
 	ui.Draw(r)
 	if len(g.runs) != 2 {
-		t.Fatalf("colored runs: %+v", g.runs)
+		t.Fatalf("coloured runs: %+v", g.runs)
 	}
 	if got := g.runs[1]; got.text != "world`" || len(got.spans) != 1 || got.spans[0].Start != 0 || got.spans[0].End != len(got.text) {
 		t.Fatal("lost multiline string state", got)

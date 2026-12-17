@@ -10,9 +10,9 @@ import (
 // preferred way to put an icon in a component: the icons are typed lucide.Icon
 // values checked when the code compiles. Element.Icon(name) does the same from a
 // string name, and NewIcon makes an icon that stands on its own. The
-// component owns size, spacing, state colors and disabled opacity. For a
+// component owns size, spacing, state colours and disabled opacity. For a
 // control that shows only its icon, set IconOnly on ButtonProps or ToggleProps.
-// Options overrides the icons' color or stroke, not the label's appearance.
+// Options overrides the icons' colour or stroke, not the label's appearance.
 // Typed icons require the GPU IconBackend, just like Renderer.DrawIcon.
 type IconSlots struct {
 	Leading, Trailing lucide.Icon
@@ -73,8 +73,8 @@ var tabLabelStyle = iconLabelStyle{14, 16, 6, 500, true}
 var menuLabelStyle = iconLabelStyle{14, 16, 8, 400, false}
 
 // DrawControlLabel draws an action label and its leading/trailing icons without
-// painting a control surface: centered, unless the widget sets LabelStart. Skins
-// supply the content bounds, text style and state color; icons retain the
+// painting a control surface: centred, unless the widget sets LabelStart. Skins
+// supply the content bounds, text style and state colour; icons retain the
 // standard 16px size and 8px gap. Long labels are ellipsized and all content is
 // clipped to bounds. Zero text style fields use the standard 14px medium label.
 func (r *Renderer) DrawControlLabel(bounds Rect, w *Widget, textStyle TextProps, ink color.Color) {

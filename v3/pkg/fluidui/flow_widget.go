@@ -64,7 +64,7 @@ type FlowInteraction struct {
 	DeleteKey          bool
 }
 
-// DefaultFlowInteraction is React Flow's editing behavior: drag empty space to
+// DefaultFlowInteraction is React Flow's editing behaviour: drag empty space to
 // pan, wheel to zoom, drag nodes and connect handles, click to select.
 func DefaultFlowInteraction() FlowInteraction {
 	return FlowInteraction{
@@ -499,7 +499,7 @@ func (f *Flow) FitView() {
 	f.options.fitPending = true
 }
 
-// ZoomIn and ZoomOut step the zoom around the canvas center.
+// ZoomIn and ZoomOut step the zoom around the canvas centre.
 func (f *Flow) ZoomIn()  { f.zoomBy(1.2, f.root.Bounds.W/2, f.root.Bounds.H/2) }
 func (f *Flow) ZoomOut() { f.zoomBy(1/1.2, f.root.Bounds.W/2, f.root.Bounds.H/2) }
 

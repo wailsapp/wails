@@ -7,7 +7,7 @@ import (
 )
 
 func TestVectorPathReadsCompactNumbers(t *testing.T) {
-	// As an optimizer writes them: no separators where a sign or a dot will do.
+	// As an optimiser writes them: no separators where a sign or a dot will do.
 	path, err := ParseVectorPath("m.883-.081-.762.162.135-.144z")
 	if err != nil {
 		t.Fatal(err)
@@ -64,7 +64,7 @@ func TestVectorArcSweepFlagPicksTheSide(t *testing.T) {
 		return math.Abs(point[0]-x) < 1e-6 && math.Abs(point[1]-y) < 1e-6
 	}
 	// Both arcs run from (10, 0) to (0, 10). With the sweep flag the angle grows, so it
-	// goes around the center at (0, 0); without it, around the one at (10, 10).
+	// goes around the centre at (0, 0); without it, around the one at (10, 10).
 	for _, test := range []struct {
 		data string
 		x, y float64

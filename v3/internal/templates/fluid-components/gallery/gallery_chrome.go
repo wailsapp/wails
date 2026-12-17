@@ -54,7 +54,7 @@ var galleryNavigation = []navGroup{
 		{id: "inputs", label: "Controls", terms: []string{"checkbox checkbox shared controls", "combobox combobox shared controls", "field field shared controls", "form-of form on a struct shared controls", "input input shared controls", "input-group input group shared controls", "native-select native select shared controls", "number-input number input shared controls", "radio-group radio group shared controls", "select select shared controls", "switch switch shared controls", "textarea textarea shared controls", "inputs controls controls"}},
 		{id: "tags", label: "Tag input", terms: []string{"tags tag input controls"}},
 		{id: "date-time", label: "Date & time", terms: []string{"calendar calendar shared controls", "date-picker date picker shared controls", "time-picker time picker media and time", "date-time date & time controls"}},
-		{id: "colors", label: "Color", terms: []string{"colors color controls"}},
+		{id: "colors", label: "Colour", terms: []string{"colors color colours colour controls"}},
 		{id: "sliders", label: "Sliders & dials", terms: []string{"slider slider shared controls", "sliders sliders & dials controls"}},
 		{id: "menus", label: "Menus", terms: []string{"command command shared controls", "context-menu context menu shared controls", "dropdown-menu dropdown menu shared controls", "menubar menubar shared controls", "navigation-menu navigation menu shared controls", "popover popover shared controls", "menus menus controls"}},
 		{id: "icons", label: "Icons & tools", terms: []string{"icons icons & tools controls"}},

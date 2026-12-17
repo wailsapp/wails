@@ -36,7 +36,7 @@ func TestGradientPositionFollowsCSS(t *testing.T) {
 		{"45 reaches the top right corner", 45, 200, 0, 1},
 		{"135 reaches the top left corner", 135, 0, 0, 0},
 		{"135 reaches the bottom right corner", 135, 200, 100, 1},
-		{"the center of any angle is half way", 33, 100, 50, .5},
+		{"the centre of any angle is half way", 33, 100, 50, .5},
 	} {
 		near(c.name, gradientPosition(&Gradient{Kind: AngledGradient, X0: c.angle}, w, h)(c.x, c.y), c.at)
 	}
@@ -46,7 +46,7 @@ func TestGradientPositionFollowsCSS(t *testing.T) {
 	near("and goes on past it", linear(200, 0), 1.5)
 	radial := RadialFill(gradientRed, gradientBlue).Gradient
 	position := gradientPosition(radial, w, h)
-	near("RadialFill starts at the center", position(100, 50), 0)
+	near("RadialFill starts at the centre", position(100, 50), 0)
 	near("and reaches the corners", position(200, 100), 1)
 	near("as an ellipse: the side is the same on both axes", position(200, 50), position(100, 100))
 	circle := gradientPosition(&Gradient{Kind: CircleGradient, X0: .5, Y0: .5, X1: 1}, w, h)
@@ -141,7 +141,7 @@ func TestATransparentGradientShowsWhatIsUnderItWithNoGPU(t *testing.T) {
 		t.Fatal(err)
 	}
 	img := r.Image()
-	// Half of the red over white. Mixing straight colors gives a dark rose here.
+	// Half of the red over white. Mixing straight colours gives a dark rose here.
 	expectPixel(t, img, 50, 10, color.RGBA{255, 129, 129, 255}, 2)
 	expectPixel(t, img, 99, 10, color.RGBA{255, 254, 254, 255}, 3)
 }

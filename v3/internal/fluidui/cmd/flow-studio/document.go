@@ -22,7 +22,7 @@ const (
 
 // workflowDocument is the save format of Flow Studio. It is deliberately
 // renderer-independent: the same nodes and edges can be opened by the native
-// canvas, serialized with flow.HTML, or read by another host. Node data is
+// canvas, serialised with flow.HTML, or read by another host. Node data is
 // typed because this demo owns the standard card data rather than arbitrary
 // application payloads.
 type workflowDocument struct {

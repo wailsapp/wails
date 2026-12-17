@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// ComponentInfo identifies one family in the official shadcn/ui catalog.
+// ComponentInfo identifies one family in the official shadcn/ui catalogue.
 // Family coverage is separate from variant and pixel-fidelity coverage.
 type ComponentInfo struct{ ID, Name string }
 
@@ -42,7 +42,7 @@ type ComponentExample struct {
 type ComponentCatalog struct {
 	UI    *UI
 	Theme Theme
-	// OnThemeChange applies a validated theme to the host before the catalog updates.
+	// OnThemeChange applies a validated theme to the host before the catalogue updates.
 	OnThemeChange func(Theme) error
 	OnSelect      func(string)
 	selected      string

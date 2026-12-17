@@ -67,7 +67,7 @@ func TestWindowSizePresetsAndRotationAreSingleUndoableEdits(t *testing.T) {
 		t.Fatal("preset changed a different window")
 	}
 	if windowSizePresetFor(844, 390) != "phone" {
-		t.Fatal("rotated preset was not recognized")
+		t.Fatal("rotated preset was not recognised")
 	}
 	if err := d.RotateWindow("main"); err != nil {
 		t.Fatal(err)

@@ -95,7 +95,7 @@ type ScrollTrigger struct {
 	Clamp      bool
 }
 
-// Progress returns the normalized scrolled range.
+// Progress returns the normalised scrolled range.
 func (s ScrollTrigger) Progress(offset float64) float64 {
 	span := s.End - s.Start
 	if span == 0 {
@@ -151,7 +151,7 @@ func (p MotionPath) path() []Point {
 	return out
 }
 
-// PropsAt returns the transform at normalized progress.
+// PropsAt returns the transform at normalised progress.
 func (p MotionPath) PropsAt(progress float64) Props {
 	points := p.path()
 	if len(points) == 0 {

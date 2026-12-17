@@ -218,7 +218,7 @@ func writePNG(img image.Image, path string) error {
 }
 
 // validateGlassRun applies the same bounded software and capture policy as the
-// other application launchers, before graphics initialization.
+// other application launchers, before graphics initialisation.
 func validateGlassRun(software bool, capture string, frames int) error {
 	if capture != "" && !software {
 		return fmt.Errorf("--capture requires explicit --software; hardware readback is disabled")

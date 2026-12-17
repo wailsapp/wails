@@ -219,7 +219,7 @@ func decodeCCITT(data []byte, w, h int, parm *Object, p *parser) image.Image {
 }
 
 type colorSpaceInfo struct {
-	kind       string // gray, rgb, cmyk, indexed
+	kind       string // grey, rgb, cmyk, indexed
 	components int
 	palette    []color.RGBA
 	base       *colorSpaceInfo

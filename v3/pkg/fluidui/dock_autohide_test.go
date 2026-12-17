@@ -196,14 +196,14 @@ func TestAutoHideMaximizedGroupIsWhole(t *testing.T) {
 	}
 	g, _ := w.Geometry(autoHideView)
 	if g.Nodes["tools"] != autoHideView || len(g.Strips) != 0 {
-		t.Fatalf("maximized group folded: %+v", g)
+		t.Fatalf("maximised group folded: %+v", g)
 	}
 	if err := w.ToggleMaximize("tools"); err != nil {
 		t.Fatal(err)
 	}
 	g, _ = w.Geometry(autoHideView)
 	if _, folded := g.Strips["tools"]; !folded {
-		t.Fatal("group lost auto-hide through maximize")
+		t.Fatal("group lost auto-hide through maximise")
 	}
 }
 
@@ -676,7 +676,7 @@ func TestAutoHideMenuOffersItOnlyWhereItMeansSomething(t *testing.T) {
 		t.Fatal(err)
 	}
 	if command := find("tools"); command == nil || !command.disabled {
-		t.Fatal("a maximized group offers Auto-hide")
+		t.Fatal("a maximised group offers Auto-hide")
 	}
 	if err := w.ToggleMaximize("tools"); err != nil {
 		t.Fatal(err)

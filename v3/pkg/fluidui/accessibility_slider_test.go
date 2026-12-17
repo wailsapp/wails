@@ -130,6 +130,6 @@ func TestAccessibilitySliderRangeAvailability(t *testing.T) {
 	addWidget(t, app, &Widget{ID: "custom", Kind: ButtonKind, Accessibility: &AccessibilityOptions{Role: AccessibilitySlider}})
 	custom := accessibleNode(t, app, "custom")
 	if custom.Range != nil || app.PerformAccessibilityAction(custom.ID, AccessibilityIncrement) {
-		t.Fatal("role override manufactured slider behavior")
+		t.Fatal("role override manufactured slider behaviour")
 	}
 }

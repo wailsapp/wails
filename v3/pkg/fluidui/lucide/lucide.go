@@ -1,4 +1,4 @@
-// Package lucide contains the pinned Lucide icon catalog. Icons are immutable,
+// Package lucide contains the pinned Lucide icon catalogue. Icons are immutable,
 // safe to share, and own no graphics resources. See LICENSE for attribution.
 package lucide
 
@@ -39,7 +39,7 @@ func Lookup(name string) (Icon, bool) {
 	return Invalid, false
 }
 
-// All iterates the catalog in canonical name order without allocating.
+// All iterates the catalogue in canonical name order without allocating.
 func All() iter.Seq[Icon] {
 	return func(yield func(Icon) bool) {
 		for i := 1; i < len(definitions); i++ {
@@ -100,7 +100,7 @@ type PathCommand struct {
 	Args [6]float32
 }
 
-// PathBuilder receives the normalized geometry; Ebitengine's vector.Path
+// PathBuilder receives the normalised geometry; Ebitengine's vector.Path
 // implements it directly. Close preserves the SVG closed-subpath join.
 type PathBuilder interface {
 	MoveTo(float32, float32)
@@ -110,7 +110,7 @@ type PathBuilder interface {
 	Close()
 }
 
-// Trace appends transformed commands without exposing mutable catalog slices.
+// Trace appends transformed commands without exposing mutable catalogue slices.
 func (p Element) Trace(dst PathBuilder, scale, x, y float32) {
 	for _, c := range p.commands {
 		a := c.Args

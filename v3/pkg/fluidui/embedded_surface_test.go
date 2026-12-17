@@ -53,7 +53,7 @@ func TestEmbeddedSurfaceInputOwnership(t *testing.T) {
 	u.PointerDown(180, 50)
 	u.PointerUp(180, 50)
 	if clicks != 1 || text != "abc" {
-		t.Fatal("native neighbor lost input ownership")
+		t.Fatal("native neighbour lost input ownership")
 	}
 	u.PointerDown(35, 50)
 	u.CancelPointer()

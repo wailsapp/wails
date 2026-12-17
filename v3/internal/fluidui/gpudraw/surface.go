@@ -29,7 +29,7 @@ func (b *Backend) DrawSurface(bounds fluidui.Rect, style fluidui.SurfaceStyle) b
 	radius := math.Min(style.Radius*b.scale, math.Min(r.W, r.H)/2)
 	for _, inset := range []bool{false, true} {
 		if inset {
-			if style.Fill.Gradient != nil { // (CSS: the color shows through the gradient)
+			if style.Fill.Gradient != nil { // (CSS: the colour shows through the gradient)
 				b.surfacePaint(r, radius, 0, fluidui.Paint{Color: style.Fill.Color}, nil)
 			}
 			b.surfacePaint(r, radius, 0, style.Fill, nil)
@@ -70,7 +70,7 @@ func (b *Backend) surfacePaint(r fluidui.Rect, radius, stroke float64, paint flu
 
 // gradientAxis is the gradient's geometry as the shader reads it, in physical pixels
 // from the box's corner: for a linear gradient a point and the rate its stops advance
-// along each axis, and for a radial one a center and radii. An AngledGradient and a
+// along each axis, and for a radial one a centre and radii. An AngledGradient and a
 // CircleGradient depend on the box's shape, so they can only be known here.
 func gradientAxis(g *fluidui.Gradient, box fluidui.Rect) [4]float32 {
 	w, h := box.W, box.H

@@ -19,7 +19,7 @@ Use `FLUIDUI_WEB_URL` for a server other than `http://127.0.0.1:8840/` and
 `PLAYWRIGHT_MODULE` for an existing Playwright installation. This suite exercises
 Chromium's coarse-pointer path in both themes: touch focus, ordinary text commit,
 blur retention, replacement text, provisional composition and commit, and undo. It uses
-software WebGL and emulated touch; it does not establish OS keyboard behavior.
+software WebGL and emulated touch; it does not establish OS keyboard behaviour.
 Results are written to `artifacts/browser-mobile-input/report.json`.
 
 ## Actual Android acceptance
@@ -44,5 +44,5 @@ The original build reproduced lost edits; the fixed build passed both the real
 keyboard check and the separate coarse-pointer regression. These are input
 correctness results, not device-performance measurements. Actual Android CJK
 candidates and both Gboard inline modes pass on a native Android device, alongside cold
-opening and graphics recovery. Physical-device behavior and other browser versions need
+opening and graphics recovery. Physical-device behaviour and other browser versions need
 separate checks.

@@ -172,7 +172,7 @@ func tabsPanel() fluidui.Element {
 	tabs := NewTabs("nova-tabs", fluidui.TabsProps{Items: []fluidui.TabItem{
 		{Value: "general", Text: "General", Children: []fluidui.Element{panel("nova-tab-general", "Title", "A clean and modern tab interface for your settings.")}},
 		{Value: "appearance", Text: "Appearance", Children: []fluidui.Element{panel("nova-tab-appearance", "Appearance", "Midnight surfaces and luminous blue actions.")}},
-		{Value: "advanced", Text: "Advanced", Children: []fluidui.Element{panel("nova-tab-advanced", "Advanced", "Native keyboard and input behavior.")}},
+		{Value: "advanced", Text: "Advanced", Children: []fluidui.Element{panel("nova-tab-advanced", "Advanced", "Native keyboard and input behaviour.")}},
 	}})
 	tabs.Widget.Flex.Gap = 12
 	return specimen("nova-tabs-panel", "Tabs", at(tabs, 15, 39, 269, 115))

@@ -109,7 +109,7 @@ type RichTextBlock struct {
 	Spans   []RichTextSpan    `json:"spans,omitempty"`
 }
 
-// RichTextDocument is the serializable value edited by a RichTextEditor. Every
+// RichTextDocument is the serialisable value edited by a RichTextEditor. Every
 // text run belongs to exactly one block; blocks are separated by a logical
 // newline. Adjacent spans with equal marks are merged by Normalized.
 type RichTextDocument struct {

@@ -79,7 +79,7 @@ func toggleGroupExample() fluidui.Element {
 			Values:  []string{"left"},
 			Options: []fluidui.Choice{
 				{Value: "left", Text: "Left", Icons: fluidui.IconSlots{Leading: lucide.TextAlignStart}},
-				{Value: "center", Text: "Center", Icons: fluidui.IconSlots{Leading: lucide.TextAlignCenter}},
+				{Value: "center", Text: "Centre", Icons: fluidui.IconSlots{Leading: lucide.TextAlignCenter}},
 				{Value: "right", Text: "Right", Icons: fluidui.IconSlots{Leading: lucide.TextAlignEnd}},
 			},
 			OnChange: func(values []string) {

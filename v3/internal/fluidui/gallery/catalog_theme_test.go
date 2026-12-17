@@ -88,7 +88,7 @@ func TestCatalogImportedPresetRadiusAndMode(t *testing.T) {
 	for _, option := range palette.Options {
 		if option.Value == "neo-brutalism" {
 			if option.Label != "Neo Brutalism" {
-				t.Fatal("catalog does not use upstream labels")
+				t.Fatal("catalogue does not use upstream labels")
 			}
 			return
 		}
@@ -110,12 +110,12 @@ func TestCatalogThemeRejectsInvalidAndFailedApplication(t *testing.T) {
 	bad := before
 	bad.Radius = math.Inf(1)
 	if err := c.SetTheme(bad); err == nil || c.Theme != before {
-		t.Fatal("invalid theme mutated catalog")
+		t.Fatal("invalid theme mutated catalogue")
 	}
 	want := errors.New("host unavailable")
 	c.OnThemeChange = func(Theme) error { return want }
 	if err := c.SetTheme(NeutralLight()); !errors.Is(err, want) || c.Theme != before || byID(c.UI, "catalog-theme").Text != "Light mode" {
-		t.Fatal("failed host application mutated catalog")
+		t.Fatal("failed host application mutated catalogue")
 	}
 }
 

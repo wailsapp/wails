@@ -70,7 +70,7 @@ type cachedGlyph struct {
 }
 
 // fontCache is shared by the window and its GPU layers. The text package owns
-// its glyph atlas and shaping caches; we never rasterize a label or UI surface.
+// its glyph atlas and shaping caches; we never rasterise a label or UI surface.
 type fontCache struct {
 	source         *text.GoTextFaceSource
 	mono, monoBold *text.GoTextFaceSource
@@ -360,7 +360,7 @@ func glyphDestination(bounds image.Rectangle, x, y, scale float64) fluidui.Rect 
 
 // trackingOffsets spaces shaping clusters, keeping ligatures and combining
 // marks together. The final cluster includes trailing tracking, matching the
-// existing renderer's letter-spacing width for centered labels.
+// existing renderer's letter-spacing width for centred labels.
 func trackingOffsets(glyphs []text.LazyGlyph, tracking float64, visit func(int, float64)) float64 {
 	var offset, longest float64
 	for i, glyph := range glyphs {
@@ -410,7 +410,7 @@ func (b *Backend) TextSpans(bounds fluidui.Rect, label string, size float64, wei
 	b.drawText(bounds, label, size, weight, tint, false, 0, spans, nil)
 }
 
-// TextSpansWithEffect combines syntax colors with a per-cluster text effect.
+// TextSpansWithEffect combines syntax colours with a per-cluster text effect.
 func (b *Backend) TextSpansWithEffect(bounds fluidui.Rect, label string, size float64, weight int, tint color.Color, spans []fluidui.TextSpan, effect fluidui.TextEffect) {
 	if b.recording() {
 		call := &textEffectCall{source: effect, spans: append([]fluidui.TextSpan(nil), spans...)}
@@ -530,7 +530,7 @@ draw:
 			}
 		}
 		// Include the final X position in cached coverage instead of rounding
-		// centering and tracking away, or filtering the glyph a second time.
+		// centring and tracking away, or filtering the glyph a second time.
 		img, positioned := f.glyphImage(glyph, x*b.scale+offset)
 		if img == nil {
 			return
@@ -589,8 +589,8 @@ draw:
 	}
 }
 
-// Preserve the full ink footprint even when clipping avoids glyph realization.
-// Hinted, colored and transformed glyphs retain the normal quad path.
+// Preserve the full ink footprint even when clipping avoids glyph realisation.
+// Hinted, coloured and transformed glyphs retain the normal quad path.
 func (b *Backend) clippedOutlineGlyph(bounds fluidui.Rect, tint color.Color) bool {
 	bounds = b.physical(bounds)
 	x1, y1 := bounds.X+bounds.W, bounds.Y+bounds.H

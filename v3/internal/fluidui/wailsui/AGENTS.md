@@ -9,7 +9,7 @@ This is an experimental adapter for running FluidUI applications, including nati
 ## How to work here
 
 - Treat the module boundary and README as authoritative for current platform support and setup.
-- Keep FluidUI renderer behavior in `fluidui/` and Wails framework behavior in `v3/`; put only the adapter and host-specific code here.
+- Keep FluidUI renderer behaviour in `fluidui/` and Wails framework behaviour in `v3/`; put only the adapter and host-specific code here.
 - This experiment is not FluidUI's own Wails window, which is in `v3/pkg/fluidui/window/`.
 - Do not expand or promise cross-platform support without a task that addresses the required platform backends.
 
@@ -20,4 +20,4 @@ This is an experimental adapter for running FluidUI applications, including nati
 ## Out of scope
 
 - Core Wails API changes and FluidUI's own window.
-- A generalized reusable rendering plugin API unless the user explicitly changes the embedding intent.
+- A generalised reusable rendering plugin API unless the user explicitly changes the embedding intent.

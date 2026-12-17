@@ -64,16 +64,16 @@ func (d *Demo) richTextSection() fluidui.Element {
 				d.status("Rich text: nothing to redo")
 			}
 		}),
-		richTextAction(d, "rich-text-serialize", "Serialize", func() {
+		richTextAction(d, "rich-text-serialize", "Serialise", func() {
 			if d.richText == nil {
 				return
 			}
 			data, err := json.Marshal(d.richText.Document())
 			if err != nil {
-				d.status("Rich text serialization: " + err.Error())
+				d.status("Rich text serialisation: " + err.Error())
 				return
 			}
-			d.status(fmt.Sprintf("Rich text serialized: %d bytes, %d blocks", len(data), len(d.richText.Document().Blocks)))
+			d.status(fmt.Sprintf("Rich text serialised: %d bytes, %d blocks", len(data), len(d.richText.Document().Blocks)))
 		}))
 	styles := fluidui.NewFlex("rich-text-styles", fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, NoShrink: true},
 		fluidui.Select("rich-text-block").WithWidth(fluidui.TextPx(128)).Value("paragraph").Options([]fluidui.SelectOption{{Value: "paragraph", Label: "Paragraph"}, {Value: "h1", Label: "Heading 1"}, {Value: "h2", Label: "Heading 2"}, {Value: "quote", Label: "Quotation"}, {Value: "code-block", Label: "Code block"}, {Value: "task", Label: "Task list"}}).OnChange(func(v string) {

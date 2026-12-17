@@ -1,13 +1,13 @@
 ---
 title: "Text view"
-description: "A text view shows read-only text in a monospaced face, optionally with line numbers and syntax colors. The user can scroll and select text, and your code keeps the copy."
+description: "A text view shows read-only text in a monospaced face, optionally with line numbers and syntax colours. The user can scroll and select text, and your code keeps the copy."
 slug: "experimental/fluidui/reference/components/text-view"
 sourcePath: "experimental/fluidui/reference/components/text-view.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/text-view-dark.webp?theme=dark" alt="A Go source file with line numbers and syntax-colored keywords, strings and function calls" width="814" height="425">
-<img src="/assets/fluidui/reference/text-view-light.webp?theme=light" alt="A Go source file with line numbers and syntax-colored keywords, strings and function calls" width="814" height="425">
+<img src="/assets/fluidui/reference/text-view-dark.webp?theme=dark" alt="A Go source file with line numbers and syntax-coloured keywords, strings and function calls" width="814" height="425">
+<img src="/assets/fluidui/reference/text-view-light.webp?theme=light" alt="A Go source file with line numbers and syntax-coloured keywords, strings and function calls" width="814" height="425">
 </figure>
 
 ## Example

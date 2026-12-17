@@ -28,7 +28,7 @@ func TestConversationCompositionActivitiesAndHistory(t *testing.T) {
 		{ID: "user", Role: MessageUser, Text: "Review the current UI.", Author: "You", Initials: "ME", Status: "Delivered"},
 		{ID: "assistant", Role: MessageAssistant, Text: "The native primitives are retained.", Author: "FluidUI", Initials: "AU",
 			Activities: []ConversationActivity{
-				{Label: "Read component catalog", Detail: "12 files", Status: ConversationActivityComplete},
+				{Label: "Read component catalogue", Detail: "12 files", Status: ConversationActivityComplete},
 				{ID: "tool-search", Label: "Search messages", Status: ConversationActivityRunning},
 			}},
 	}
@@ -37,7 +37,7 @@ func TestConversationCompositionActivitiesAndHistory(t *testing.T) {
 	for id, want := range map[string]string{
 		"user::message::bubble::text":      "Review the current UI.",
 		"assistant::message::bubble::text": "The native primitives are retained.",
-		"assistant::activity:0::label":     "Read component catalog",
+		"assistant::activity:0::label":     "Read component catalogue",
 		"assistant::activity:0::detail":    "12 files",
 		"tool-search::label":               "Search messages",
 	} {

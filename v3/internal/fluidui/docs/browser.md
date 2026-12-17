@@ -17,7 +17,7 @@ Supported entry points:
 - `?view=workspace`, `controls`, `dynamic`, or `transitions` opens the corresponding study.
 - `?theme=dark` or `?theme=light` chooses an explicit initial appearance. Without it, appearance follows the system until the user changes the demo's theme switch.
 
-The host follows browser color scheme, contrast, reduced-motion and regional preferences. It uses bundled fonts; it does not enumerate installed system fonts. Browser clipboard actions exchange text and HTML through the Clipboard API. Availability depends on secure context, permissions and user activation. Denial returns an error to the editor instead of silently substituting a private clipboard. Native application windows, operating-system accessibility bridges, system webview children and CPU reference renderers are not browser APIs.
+The host follows browser colour scheme, contrast, reduced-motion and regional preferences. It uses bundled fonts; it does not enumerate installed system fonts. Browser clipboard actions exchange text and HTML through the Clipboard API. Availability depends on secure context, permissions and user activation. Denial returns an error to the editor instead of silently substituting a private clipboard. Native application windows, operating-system accessibility bridges, system webview children and CPU reference renderers are not browser APIs.
 
 ## Interaction verification
 

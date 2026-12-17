@@ -1,9 +1,9 @@
 // Package maps provides renderer-neutral geographic maps: Web Mercator
 // projection, slippy-map tiles, a camera/view transform, visible-tile scenes,
-// OpenStreetMap tile loading, geocoding and a script-free HTML serializer.
+// OpenStreetMap tile loading, geocoding and a script-free HTML serialiser.
 //
 // The package has no FluidUI, Wails or ASMR dependency, so one scene can be
-// painted by the native FluidUI map widget and serialized for an HTML renderer.
+// painted by the native FluidUI map widget and serialised for an HTML renderer.
 // It is the map counterpart of animations: state and geometry are ordinary
 // Go values, and presentation belongs to the host.
 //
@@ -190,7 +190,7 @@ func Unproject(p Point, zoom float64) LatLng {
 	return UnprojectWorld(Point{X: p.X / size, Y: p.Y / size})
 }
 
-// TileID identifies one slippy-map tile. X is normalized to [0, 2^Z); Y is
+// TileID identifies one slippy-map tile. X is normalised to [0, 2^Z); Y is
 // limited to the same range.
 type TileID struct {
 	Z, X, Y int

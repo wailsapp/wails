@@ -13,7 +13,7 @@ func TestTextViewDocumentAndScrolling(t *testing.T) {
 		t.Fatal(err)
 	}
 	if v.Text() != source || len(v.lines) != 3 {
-		t.Fatal("document was normalized")
+		t.Fatal("document was normalised")
 	}
 	if err = v.SetText(strings.Repeat("line\n", 500)); err != nil {
 		t.Fatal(err)

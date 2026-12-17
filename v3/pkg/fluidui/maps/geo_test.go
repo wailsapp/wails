@@ -40,7 +40,7 @@ func TestLatLngNormalization(t *testing.T) {
 		}
 	}
 	if got := (LatLng{math.NaN(), 10}).Normalized(); got != (LatLng{}) {
-		t.Fatalf("non-finite normalizes to %v", got)
+		t.Fatalf("non-finite normalises to %v", got)
 	}
 }
 

@@ -7,7 +7,7 @@ sourcePath: "experimental/constructor/more.md"
 
 ## Backgrounds in a view
 
-`background` takes what CSS's does: colors, `linear-gradient(...)`, `radial-gradient(...)`,
+`background` takes what CSS's does: colours, `linear-gradient(...)`, `radial-gradient(...)`,
 `url(file)`, and layers of them, with `background-size`, `background-repeat` and
 `background-position` beside it. The `var(--w-accent)` tokens work as stops, and follow a
 theme change:

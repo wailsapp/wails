@@ -42,7 +42,7 @@ func TestClippedOutlineRevealMatchesRealizedPixels(t *testing.T) {
 					t.Run(fmt.Sprintf("%gx/dark=%t/%s/%s", scale, theme.Dark, direction, mode), func(t *testing.T) {
 						actual := inkBackend(t, scale)
 						// An unregistered hinting face falls back to the original
-						// ImageAtX realization, with no early outline culling.
+						// ImageAtX realisation, with no early outline culling.
 						fallback := &hintedFonts{faces: make(map[*text.GoTextFace]fontKey), glyphs: make(map[hintedKey]hintedGlyph)}
 						for _, frame := range []struct{ width, clipHeight float64 }{{80, 20}, {180, 20}, {180, 50}, {180, 80}} {
 							actual.text.hinted = nil

@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-// Drop zones stay in their pre-drag positions: moving a neighboring panel must
+// Drop zones stay in their pre-drag positions: moving a neighbouring panel must
 // not turn a stationary pointer into a different docking command.
 type dockArrangement struct {
 	layout   *DockLayout

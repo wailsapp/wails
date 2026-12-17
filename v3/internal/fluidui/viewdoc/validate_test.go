@@ -135,12 +135,12 @@ func TestValidationTeaches(t *testing.T) {
 		"bad rows":          {Node{Type: "table", Props: map[string]any{"rows": []any{3.}}}, "rows", []string{"row 1"}},
 		"bad length":        {Node{Type: "card", Props: map[string]any{"padding": "wide"}}, "padding", []string{"16px"}},
 		"percent spacing":   {Node{Type: "row", Props: map[string]any{"gap": "10%"}}, "gap", []string{"16px"}},
-		"bad color":         {Node{Type: "icon", Props: map[string]any{"color": "reddish"}}, "color", []string{"not a color"}},
+		"bad colour":        {Node{Type: "icon", Props: map[string]any{"color": "reddish"}}, "color", []string{"not a colour"}},
 		"hidden property":   {Node{Type: "titlebar", Props: map[string]any{"macInset": true}}, "macInset", []string{"not available in view files", "platform-specific"}},
 		"hidden option":     {Node{Type: "tabs", Props: map[string]any{"variant": "pills"}}, "variant", []string{"not available in view files", "segmented"}},
 		"misspelt style":    {Node{Type: "button", Style: map[string]string{"colr": "red"}}, "colr", []string{"unknown style property", "did you mean color?"}},
 		"bad style length":  {Node{Type: "button", Style: map[string]string{"margin-top": "lots"}}, "margin-top", []string{"16px"}},
-		"bad style color":   {Node{Type: "button", Style: map[string]string{"background": "linear-gradient(red, blue)"}}, "background", []string{"not a color"}},
+		"bad style colour":  {Node{Type: "button", Style: map[string]string{"background": "linear-gradient(red, blue)"}}, "background", []string{"not a colour"}},
 		"bad style choice":  {Node{Type: "row", Style: map[string]string{"align-items": "middle"}}, "align-items", []string{"use one of", "center"}},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -162,7 +162,7 @@ func TestValidationAcceptsWhatTheRendererDoes(t *testing.T) {
 		"list as text":     {Type: "select", Props: map[string]any{"options": "a\nb"}},
 		"pipe option":      {Type: "select", Props: map[string]any{"options": []any{"a|Apple"}}},
 		"null":             {Type: "image", Props: map[string]any{"src": nil}},
-		"theme color":      {Type: "icon", Props: map[string]any{"color": "var(--w-accent)"}},
+		"theme colour":     {Type: "icon", Props: map[string]any{"color": "var(--w-accent)"}},
 		"four edges":       {Type: "card", Props: map[string]any{"padding": "1px 2px 3px 4rem"}},
 		"percent width":    {Type: "image", Props: map[string]any{"width": "50%", "height": "auto"}},
 		"default hidden":   {Type: "titlebar", Props: map[string]any{"macInset": false, "bordered": true}},

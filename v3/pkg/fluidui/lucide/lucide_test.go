@@ -11,7 +11,7 @@ func TestCatalogRoundTrips(t *testing.T) {
 	for icon := range All() {
 		count++
 		if icon.Name() <= previous {
-			t.Fatalf("catalog order at %s", icon.Name())
+			t.Fatalf("catalogue order at %s", icon.Name())
 		}
 		previous = icon.Name()
 		got, ok := Lookup(icon.Name())
@@ -45,7 +45,7 @@ func TestCatalogRoundTrips(t *testing.T) {
 		}
 	}
 	if count != 1866 || Version != "1.51.0" {
-		t.Fatalf("review catalog upgrade: %d / %s", count, Version)
+		t.Fatalf("review catalogue upgrade: %d / %s", count, Version)
 	}
 	for _, name := range []string{"", "missing", "Search", "alert-circle"} {
 		if _, ok := Lookup(name); ok {
@@ -65,7 +65,7 @@ func TestCommandsAreImmutableCopies(t *testing.T) {
 		}
 		for c := range p.Commands() {
 			if c.Args[0] != 20 {
-				t.Fatal("catalog mutated")
+				t.Fatal("catalogue mutated")
 			}
 			break
 		}

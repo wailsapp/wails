@@ -1,9 +1,9 @@
 # Third-party code and assets in FluidUI
 
 FluidUI is MIT licensed, like the rest of Wails. It includes, or is derived from, the
-work below. Each keeps its own license, in the file named.
+work below. Each keeps its own licence, in the file named.
 
-| What | Where | License | License file |
+| What | Where | Licence | Licence file |
 | --- | --- | --- | --- |
 | Ebitengine v2.10.4, modified (see its README) | `gpu/` | Apache-2.0 | `gpu/LICENSE` |
 | Code Ebitengine bundles (GLFW and others) | `gpu/` | Their own | `gpu/NOTICE.md` |
@@ -19,9 +19,9 @@ work below. Each keeps its own license, in the file named.
 | Manrope | `assets/Manrope.ttf` | SIL OFL 1.1 | `assets/Manrope-OFL.txt` |
 | Ioskeley Mono | `assets/IoskeleyMonoTerm-*.ttf` | SIL OFL 1.1 | `assets/IoskeleyMono-OFL.txt` |
 | Go Mono | `assets/` | BSD-3-Clause | `assets/Go-Mono-LICENSE.txt` |
-| Noto Sans CJK SC (downloaded on first use, not in the repository) | `assets/cjk/` (license and source notice only) | SIL OFL 1.1 | `assets/cjk/OFL.txt` |
+| Noto Sans CJK SC (downloaded on first use, not in the repository) | `assets/cjk/` (licence and source notice only) | SIL OFL 1.1 | `assets/cjk/OFL.txt` |
 | Lucide icons (and Feather) | `pkg/fluidui/lucide/` | ISC; Feather is MIT | `pkg/fluidui/lucide/LICENSE` |
-| Test fonts | `gpu/text/testdata/`, `gpu/testdata/`, `typesetting/font/testdata/`, `pkg/fluidui/testdata/fonts/` | Their own | The license file in each folder |
+| Test fonts | `gpu/text/testdata/`, `gpu/testdata/`, `typesetting/font/testdata/`, `pkg/fluidui/testdata/fonts/` | Their own | The licence file in each folder |
 
 Paths are relative to `v3/internal/fluidui`, except `pkg/fluidui/...`, which is relative
 to `v3`.

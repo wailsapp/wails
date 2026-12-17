@@ -28,7 +28,7 @@ func TestAccessibilityTreeRowsKeepGlobalAndSiblingPositions(t *testing.T) {
 			index++
 		}
 		if index != count {
-			t.Fatalf("realized%d rows, want%d", index, count)
+			t.Fatalf("realised%d rows, want%d", index, count)
 		}
 	}
 	checkRows(5)

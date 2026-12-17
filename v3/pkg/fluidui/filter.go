@@ -5,7 +5,7 @@ import "math"
 // Filter applies post-processing to a composed group. The zero value is
 // neutral/disabled. Use the With methods to enable individual effects; an
 // enabled filter supports exact zero values (for example brightness 0 or
-// saturation 0 for a grayscale image).
+// saturation 0 for a greyscale image).
 type Filter struct {
 	Enabled    bool
 	Blur       float64 // logical pixels
@@ -26,7 +26,7 @@ const (
 )
 
 // Normalize fills neutral values for non-finite fields and clamps bounded
-// channels. A disabled filter normalizes to the neutral value.
+// channels. A disabled filter normalises to the neutral value.
 func (f Filter) Normalize() Filter {
 	if !f.Enabled {
 		return Filter{Brightness: 1, Saturation: 1, Contrast: 1}
@@ -90,8 +90,8 @@ func (f Filter) WithContrast(v float64) Filter {
 	return f
 }
 
-// WithGrayscale enables the filter and mixes toward luminance.
+// WithGrayscale enables the filter and mixes towards luminance.
 func (f Filter) WithGrayscale(v float64) Filter { f.Enabled, f.Grayscale = true, v; return f }
 
-// WithSepia enables the filter and mixes toward the sepia matrix.
+// WithSepia enables the filter and mixes towards the sepia matrix.
 func (f Filter) WithSepia(v float64) Filter { f.Enabled, f.Sepia = true, v; return f }

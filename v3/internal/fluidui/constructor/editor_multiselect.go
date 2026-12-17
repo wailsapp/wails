@@ -26,7 +26,7 @@ func (e *Editor) buildMultiInspector(parent string, width float64) error {
 	alignmentEnabled := e.sameParent(nodes)
 	defs = append(defs, &fluidui.Widget{ID: "inspector:multi:alignment-title", Parent: root.ID, Kind: fluidui.TextKind, Text: "Align within parent", Size: 12, Weight: 600, Flex: absolute(0, y, width, 20)})
 	y += 23
-	for i, choice := range []struct{ value, label string }{{"start", "Start"}, {"center", "Center"}, {"end", "End"}} {
+	for i, choice := range []struct{ value, label string }{{"start", "Start"}, {"center", "Centre"}, {"end", "End"}} {
 		value := choice.value
 		defs = append(defs, &fluidui.Widget{ID: "inspector:multi:align:" + value, Parent: root.ID, Kind: fluidui.ButtonKind, Text: choice.label, Variant: fluidui.Outline, Disabled: !alignmentEnabled, Tooltip: "Set cross-axis alignment for selected siblings", Flex: absolute(float64(i)*(width/3), y, width/3-4, 30), OnEvent: func(ev fluidui.Event) {
 			if ev.Type != fluidui.Click || !alignmentEnabled {
@@ -117,8 +117,8 @@ func (e *Editor) groupOptions() []fluidui.SelectOption {
 		{Value: "down", Label: "Move later", Disabled: !siblings || fixed},
 		{Kind: fluidui.MenuSeparator},
 	}
-	for _, value := range []string{"start", "center", "end"} {
-		options = append(options, fluidui.SelectOption{Value: alignAction + value, Label: "Align " + value, Disabled: !siblings})
+	for _, align := range []struct{ value, label string }{{"start", "start"}, {"center", "centre"}, {"end", "end"}} {
+		options = append(options, fluidui.SelectOption{Value: alignAction + align.value, Label: "Align " + align.label, Disabled: !siblings})
 	}
 	return append(options, fluidui.SelectOption{Kind: fluidui.MenuSeparator}, fluidui.SelectOption{Value: "delete", Label: "Delete", Disabled: fixed || nested, Variant: fluidui.Destructive})
 }

@@ -8,7 +8,7 @@ import (
 
 // UnifiedPatch is a conventional unified diff for one or more text files.
 // Content lines retain their exact line endings, so LF and CRLF files can be
-// parsed, applied, and serialized without normalization.
+// parsed, applied, and serialised without normalisation.
 type UnifiedPatch struct {
 	Files []UnifiedFilePatch
 }
@@ -351,7 +351,7 @@ func patchSpans(changed []int, length, context int) [][2]int {
 	return spans
 }
 
-// FormatUnifiedPatch serializes a computed diff into a unified patch that
+// FormatUnifiedPatch serialises a computed diff into a unified patch that
 // ParseUnifiedPatch can read back. Content bytes, including CRLF endings, are
 // preserved; file and hunk headers use LF.
 func FormatUnifiedPatch(path string, diff TextDiff) (string, error) {
@@ -362,7 +362,7 @@ func FormatUnifiedPatch(path string, diff TextDiff) (string, error) {
 	return patch.String(), nil
 }
 
-// String serializes the patch in conventional unified-diff form.
+// String serialises the patch in conventional unified-diff form.
 func (p UnifiedPatch) String() string {
 	var out strings.Builder
 	for _, file := range p.Files {

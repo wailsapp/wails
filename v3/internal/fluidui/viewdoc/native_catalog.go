@@ -86,9 +86,9 @@ func honourOptions(spec *ComponentSpec) {
 func nativeCatalog() []ComponentSpec {
 	return []ComponentSpec{{
 		Type: "color-picker", Label: "Color picker", Category: "inputs", Icon: "palette", DefaultName: "Color picker",
-		Description: "Choose a color with saturation, brightness, hue, opacity and hex controls.",
+		Description: "Choose a colour with saturation, brightness, hue, opacity and hex controls.",
 		Props: []PropertySpec{
-			{Key: "value", Label: "Color", Type: "color", Group: "Content", Default: "#3b82f6"},
+			{Key: "value", Label: "Colour", Type: "color", Group: "Content", Default: "#3b82f6"},
 			{Key: "alpha", Label: "Allow transparency", Type: "bool", Group: "Appearance", Default: true},
 			{Key: "compact", Label: "Compact popover", Type: "bool", Group: "Appearance", Default: false},
 			{Key: "disabled", Label: "Disabled", Type: "bool", Group: "State", Default: false},

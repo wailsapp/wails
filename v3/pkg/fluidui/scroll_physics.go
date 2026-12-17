@@ -183,7 +183,7 @@ func validateScrollOptions(w *Widget) error {
 	}
 	o := scrollOptions(w)
 	if o.Behavior > ScrollInstant || o.HorizontalElasticity > ScrollElasticAllowed || o.VerticalElasticity > ScrollElasticAllowed {
-		return fmt.Errorf("invalid scroll behavior or elasticity")
+		return fmt.Errorf("invalid scroll behaviour or elasticity")
 	}
 	if !finite(o.RefreshThreshold) || !finite(o.RefreshHold) || o.RefreshThreshold < 0 || o.RefreshHold < 0 {
 		return fmt.Errorf("refresh threshold and hold must be finite and nonnegative")

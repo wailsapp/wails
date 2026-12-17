@@ -54,8 +54,8 @@ func TestAccessibilityEvalProjectedModalCallbackFreshness(t *testing.T) {
 		}
 	}
 	want := AccessibilityNode{ID: target.accessibilityID, Parent: lower.accessibilityID, WidgetID: target.ID, Role: AccessibilityButton, Name: "Target", Bounds: Rect{16, 27, 80, 24}, VisibleBounds: Rect{16, 27, 80, 24}}
-	// Preserve the unoptimized snapshot's callback count and order as well
-	// as its target node: 26 reads before TextSource, then four afterward.
+	// Preserve the unoptimised snapshot's callback count and order as well
+	// as its target node: 26 reads before TextSource, then four afterwards.
 	wantTrace := make([]string, 26, 31)
 	for i := range wantTrace {
 		wantTrace[i] = "upper-bounds"

@@ -315,7 +315,7 @@ func (ui *UI) drawHoneycomb(r *Renderer, w *Widget, s State) {
 }
 
 // Honeycomb draws a hexagonal tile chart directly through the renderer. Use a
-// honeycombKind widget for pointer, focus, keyboard and accessibility behavior.
+// honeycombKind widget for pointer, focus, keyboard and accessibility behaviour.
 func (r *Renderer) honeycomb(b Rect, c *honeycombOptions, s State) {
 	if c == nil || b.W <= 0 || b.H <= 0 {
 		return

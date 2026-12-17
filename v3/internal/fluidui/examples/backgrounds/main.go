@@ -1,6 +1,6 @@
-// Command backgrounds puts a color, a gradient and an image on containers, from Go on
+// Command backgrounds puts a colour, a gradient and an image on containers, from Go on
 // the left of the window and from a view file on the right. The switch at the top
-// changes the theme, and everything that names a theme color follows it.
+// changes the theme, and everything that names a theme colour follows it.
 //
 // From v3:
 //
@@ -66,7 +66,7 @@ func panels(photo *fluidui.Bitmap) fluidui.Element {
 		return fluidui.FlexColumn(id, label(id+"-label", text)).Size(200, 72).Padding(8)
 	}
 	return fluidui.FlexColumn("go",
-		box("solid", "Solid theme color").Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12),
+		box("solid", "Solid theme colour").Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12),
 		box("linear", "LinearFill at 135").Background(fluidui.LinearFill(135, fluidui.ColorPrimary, fluidui.RGB(0x7c3aed), fluidui.ColorCard)).Radius(12),
 		box("radial", "RadialFill").Background(fluidui.RadialFill(fluidui.RGB(0xfde68a), fluidui.Stop(.6, fluidui.RGB(0xf97316)), fluidui.ColorBackground)).Border(1, fluidui.Solid(fluidui.ColorBorder)),
 		box("photo", "A 3000px bitmap").Radius(16).Background(fluidui.BitmapFill(photo)).Shadow(fluidui.Elevation(2)...).Border(2, fluidui.Solid(fluidui.ColorPrimary)),

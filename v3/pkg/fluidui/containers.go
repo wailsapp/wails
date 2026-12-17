@@ -332,7 +332,7 @@ func (ui *UI) paintOrder() []*Widget { return ui.treeOrder(true) }
 func (ui *UI) focusOrder() []*Widget { return ui.treeOrder(false) }
 
 // Input-group addons are the only current kind with an implicit flex order.
-// Keep their normalization authoritative without resolving unrelated dimensions,
+// Keep their normalisation authoritative without resolving unrelated dimensions,
 // direction and text scaling for every ordinary sibling comparison.
 func paintOrderValue(w *Widget) int {
 	if w.Kind == InputGroupAddonKind {

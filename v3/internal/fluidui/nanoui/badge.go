@@ -18,7 +18,7 @@ const (
 	// BadgeRadius is the reference's 10-pixel corner radius. A badge is shorter
 	// than twice the radius, so the painted corners resolve to a full pill.
 	BadgeRadius = 10
-	// BadgeBackgroundOpacity is the reference's 15% tint of the selected color.
+	// BadgeBackgroundOpacity is the reference's 15% tint of the selected colour.
 	BadgeBackgroundOpacity = 0.15
 )
 
@@ -40,7 +40,7 @@ const (
 	BadgeNeutral
 )
 
-// BadgeProps configures a badge. Variant maps NanoUI's color parameter onto
+// BadgeProps configures a badge. Variant maps NanoUI's colour parameter onto
 // the theme tokens above.
 //
 // Label overrides the visible text for assistive technology when a badge is an
@@ -56,7 +56,7 @@ type BadgeProps struct {
 
 // NewBadge creates NanoUI's compact pill badge: an 8 x 2 inset around an
 // 11-point semibold label, a 10-pixel rounded background tinted to 15% of the
-// variant color, and the same color at full strength for the text.
+// variant colour, and the same colour at full strength for the text.
 //
 // The badge is a non-interactive flex row, so FluidUI's native layout measures
 // it from the label. Its surface and text resolve against the active light or

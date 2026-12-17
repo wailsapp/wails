@@ -88,7 +88,7 @@ func TestScanListsTheWork(t *testing.T) {
 		t.Fatalf("button %+v", button)
 	}
 	if card := usage(t, report.Components, "Card"); card.Target != "card" || card.Count != 4 {
-		t.Fatalf("compound parts should count toward the card: %+v", card)
+		t.Fatalf("compound parts should count towards the card: %+v", card)
 	}
 	if calendar := usage(t, report.Components, "Calendar"); calendar.Target != "calendar" {
 		t.Fatalf("calendar %+v", calendar)

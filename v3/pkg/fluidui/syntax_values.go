@@ -6,7 +6,7 @@ import (
 	"unicode/utf8"
 )
 
-// syntaxSpans colors the one-line preview of a JavaScript value, as a console
+// syntaxSpans colours the one-line preview of a JavaScript value, as a console
 // prints it: quoted strings, numbers, keywords, <element> tags, ƒ functions,
 // [Circular], and the names before a colon in {a: 1}. Offsets are bytes.
 func syntaxSpans(text string, pal MarkupPalette) []TextSpan {

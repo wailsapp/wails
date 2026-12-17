@@ -228,8 +228,8 @@ func TestFallbackMeasurementsMatchBrowser(t *testing.T) {
 		f.direction = tc.Direction
 		face := f.textFace(tc.Size, tc.Size, tc.Weight)
 		width, _ := text.Measure(tc.Label, face, 0)
-		// go-text quantizes each glyph's advance/positioning at 1/64px;
-		// Chromium retains finer advances before quantizing layout. Allow one
+		// go-text quantises each glyph's advance/positioning at 1/64px;
+		// Chromium retains finer advances before quantising layout. Allow one
 		// unit per glyph plus the final layout unit, not a percentage of width.
 		// This checks font selection/shaping, not exact browser raster fidelity.
 		glyphs := text.AppendLazyGlyphs(nil, tc.Label, face, nil)
@@ -270,7 +270,7 @@ func TestInstalledSystemFontFallback(t *testing.T) {
 			t.Logf("%q -> %s; %d glyphs", label, source.Metadata().Family, len(glyphs))
 			if emojiCluster(cluster) {
 				if supported, colored := sourceSupports(source, cluster); !supported || !colored {
-					t.Fatal("installed emoji fallback is not a supported color font")
+					t.Fatal("installed emoji fallback is not a supported colour font")
 				}
 				if len(glyphs) != 1 {
 					t.Fatalf("emoji cluster split into %d glyphs", len(glyphs))

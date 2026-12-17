@@ -103,7 +103,7 @@ func TestDockNestedFramingAndMaximizeRestore(t *testing.T) {
 		}
 	}
 	if w.layout.Frame != "work" {
-		t.Fatal("maximize lost prior nested framing")
+		t.Fatal("maximise lost prior nested framing")
 	}
 	if err := w.Frame("documents"); err != nil {
 		t.Fatal(err)

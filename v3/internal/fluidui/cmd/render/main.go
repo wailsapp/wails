@@ -1,4 +1,4 @@
-// render exports a gallery scene from the initialized GPU renderer.
+// render exports a gallery scene from the initialised GPU renderer.
 package main
 
 import (

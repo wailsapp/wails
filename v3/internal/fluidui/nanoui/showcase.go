@@ -57,12 +57,12 @@ func NewShowcase() fluidui.Element {
 
 	textFieldHeader := fluidui.NewFlex("nanoui-textfield-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-textfield-title", "Text Field", HeadingProps{Level: HeadingLevel1}),
-		NewText("nanoui-textfield-subtitle", "A 34 px single-line field with a calm card surface, rounded geometry, a blue accent focus border and glow, and native selection, IME and caret behavior.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
+		NewText("nanoui-textfield-subtitle", "A 34 px single-line field with a calm card surface, rounded geometry, a blue accent focus border and glow, and native selection, IME and caret behaviour.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
 	)
 
 	richHeader := fluidui.NewFlex("nanoui-rich-text-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-rich-text-title", "Rich text", HeadingProps{Level: HeadingLevel1}),
-		NewText("nanoui-rich-text-subtitle", "Styled runs, selection and syntax color in a single native paragraph.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
+		NewText("nanoui-rich-text-subtitle", "Styled runs, selection and syntax colour in a single native paragraph.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
 	)
 	labelHeader := fluidui.NewFlex("nanoui-label-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewText("nanoui-label-title", "Label", TextProps{Variant: TextLargeTitle}),
@@ -80,7 +80,7 @@ func NewShowcase() fluidui.Element {
 	)
 	sliderHeader := fluidui.NewFlex("nanoui-slider-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-slider-title", "Slider", HeadingProps{Level: HeadingLevel1}),
-		NewText("nanoui-slider-subtitle", "A slim accent range and raised thumb with native pointer, keyboard and accessibility behavior.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
+		NewText("nanoui-slider-subtitle", "A slim accent range and raised thumb with native pointer, keyboard and accessibility behaviour.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
 	)
 	buttonHeader := fluidui.NewFlex("nanoui-button-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewText("nanoui-button-title", "Buttons", TextProps{Variant: TextLargeTitle}),
@@ -89,7 +89,7 @@ func NewShowcase() fluidui.Element {
 
 	badgeHeader := fluidui.NewFlex("nanoui-badge-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewText("nanoui-badge-title", "Badge", TextProps{Variant: TextLargeTitle}),
-		NewText("nanoui-badge-subtitle", "A compact pill with softly tinted semantic surfaces, semibold colored labels and no interaction state by design.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
+		NewText("nanoui-badge-subtitle", "A compact pill with softly tinted semantic surfaces, semibold coloured labels and no interaction state by design.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
 	)
 
 	keycapHeader := fluidui.NewFlex("nanoui-keycap-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
@@ -117,7 +117,7 @@ func NewShowcase() fluidui.Element {
 	)
 
 	virtualListHeader := fluidui.NewFlex("nanoui-virtual-list-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
-		NewHeading("nanoui-virtual-list-title", "Virtualized List", HeadingProps{Level: HeadingLevel1}),
+		NewHeading("nanoui-virtual-list-title", "Virtualised List", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-virtual-list-subtitle", "Uniform 36 px rows painted on demand, with stable identities, an accent selection and native keyboard navigation.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
 	)
 
@@ -369,7 +369,7 @@ func checkboxShowcaseSection() fluidui.Element {
 		NewText("nanoui-checkbox-edges-copy", "Long labels truncate inside the pressable row and an empty label keeps the box compact.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
 		NewCheckbox("nanoui-checkbox-long", CheckboxProps{Label: "Send a weekly summary of every workspace activity and unread mention"}),
 		NewCheckbox("nanoui-checkbox-described", CheckboxProps{Label: "Share anonymous usage data", Description: "No document contents are collected"}),
-		NewCheckbox("nanoui-checkbox-invalid-checked", CheckboxProps{Label: "Renew license", Checked: true, Invalid: true}),
+		NewCheckbox("nanoui-checkbox-invalid-checked", CheckboxProps{Label: "Renew licence", Checked: true, Invalid: true}),
 		checkboxShowcaseUnlabelled(),
 	)
 	return fluidui.NewFlex("nanoui-checkbox-showcase", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, states, edges)
@@ -451,7 +451,7 @@ func headingShowcaseSection() fluidui.Element {
 		},
 	},
 		NewHeading("nanoui-heading-context::title", "Headings in context", HeadingProps{Level: HeadingLevel3}),
-		paragraph("nanoui-heading-context::body", "Heading ink comes from the active theme's foreground token. Switching to the dark palette keeps the same hierarchy legible without hard-coded colors.", 0),
+		paragraph("nanoui-heading-context::body", "Heading ink comes from the active theme's foreground token. Switching to the dark palette keeps the same hierarchy legible without hard-coded colours.", 0),
 		sized(NewDivider("nanoui-heading-context::rule"), 0, DividerThickness),
 		headingSample("nanoui-heading-context::card-title", "A card title", HeadingLevel4),
 		headingSample("nanoui-heading-context::body-title", "A supporting heading", HeadingLevel5),
@@ -559,7 +559,7 @@ func labelShowcaseSection() fluidui.Element {
 		},
 	},
 		NewText("nanoui-label-treatments::title", "Secondary labels", TextProps{Variant: TextTitle}),
-		NewLabel("nanoui-label-treatments::intro", "Labels use the muted system color at the small type step."),
+		NewLabel("nanoui-label-treatments::intro", "Labels use the muted system colour at the small type step."),
 		labelValueRow("nanoui-label-field", "Field label", "Display name"),
 		labelValueRow("nanoui-label-description", "Secondary description", "Visible to workspace members"),
 		labelValueRow("nanoui-label-metadata", "Metadata", "Updated 2 minutes ago"),
@@ -697,7 +697,7 @@ func textShowcaseSection() fluidui.Element {
 	)
 	tones := NewCard("nanoui-text-tones", CardProps{
 		Label:       "Text tones and weights",
-		Description: "Semantic theme colors and consistent emphasis weights.",
+		Description: "Semantic theme colours and consistent emphasis weights.",
 		Layout: &fluidui.FlexStyle{
 			Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(18),
 			Width: fluidui.Px(548), Height: fluidui.Px(320), NoShrink: true,
@@ -968,7 +968,7 @@ func segmentedControlShowcaseSection() fluidui.Element {
 		}),
 		segmentedFrame("nanoui-segmented-disabled", 300, SegmentedControlProps{
 			Label:    "Alignment",
-			Options:  []SegmentedOption{{Value: "left", Text: "Left"}, {Value: "center", Text: "Center"}, {Value: "right", Text: "Right"}},
+			Options:  []SegmentedOption{{Value: "left", Text: "Left"}, {Value: "center", Text: "Centre"}, {Value: "right", Text: "Right"}},
 			Value:    "center",
 			Disabled: true,
 		}),

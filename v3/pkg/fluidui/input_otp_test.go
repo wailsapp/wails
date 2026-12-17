@@ -102,7 +102,7 @@ func TestInputOTPPasteValidationTransformationAndClipboard(t *testing.T) {
 		t.Fatal(err)
 	}
 	if w.Text != "123456" {
-		t.Fatalf("paste did not honor max length: %q", w.Text)
+		t.Fatalf("paste did not honour max length: %q", w.Text)
 	}
 	ui.SetSelection(w.ID, 0, 6)
 	clipboard.text = "12x456"

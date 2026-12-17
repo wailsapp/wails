@@ -7,7 +7,7 @@ import (
 )
 
 // FillVerticalGradient uses vertex interpolation and the existing rounded shape
-// shader. Constant-color fringe strips preserve endpoint colors and antialiasing
+// shader. Constant-color fringe strips preserve endpoint colours and antialiasing
 // without extrapolating alpha into the shader's signed-alpha line encoding.
 func (b *Backend) FillVerticalGradient(bounds fluidui.Rect, radius float64, top, bottom color.Color) {
 	if b.closed || !validRect(bounds) || !finite(radius) {
@@ -54,7 +54,7 @@ func (b *Backend) FillVerticalGradient(bounds fluidui.Rect, radius float64, top,
 }
 
 // FillLinearGradient is FillVerticalGradient at any angle: from at the side the angle
-// points away from, to at the side it points toward. The angle is CSS's, in degrees
+// points away from, to at the side it points towards. The angle is CSS's, in degrees
 // clockwise from pointing up, so 180 is FillVerticalGradient. A two-stop linear gradient is linear
 // across the box, so one quad whose corners carry their colours draws it exactly. The
 // antialiasing fringe takes the colour of the box edge it is beside rather than running
@@ -82,7 +82,7 @@ func (b *Backend) FillLinearGradient(bounds fluidui.Rect, radius, angle float64,
 		return
 	}
 	sin, cos := math.Sincos(angle * math.Pi / 180)
-	dx, dy := sin, -cos // toward to, on the screen
+	dx, dy := sin, -cos // towards to, on the screen
 	half := math.Abs(dx)*hw + math.Abs(dy)*hh
 	if half <= 0 {
 		half = 1

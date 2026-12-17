@@ -167,7 +167,7 @@ func (s *SpringSolver) Duration() float64 {
 	return 60
 }
 
-// RestDelta and RestSpeed expose the solver's normalized thresholds.
+// RestDelta and RestSpeed expose the solver's normalised thresholds.
 func (s *SpringSolver) RestDelta() float64 { return s.spring.RestDelta }
 func (s *SpringSolver) RestSpeed() float64 { return s.spring.RestSpeed }
 

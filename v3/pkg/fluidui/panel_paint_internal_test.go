@@ -40,8 +40,8 @@ func TestAnEqualGradientIsNoChange(t *testing.T) {
 	}
 }
 
-// A color changing to a gradient is that gradient, in one color, from the first frame: if
-// it stayed under it too, a translucent color would show twice.
+// A colour changing to a gradient is that gradient, in one colour, from the first frame: if
+// it stayed under it too, a translucent colour would show twice.
 func TestAColorBecomingAGradientPaintsOnce(t *testing.T) {
 	glass := color.NRGBA{R: 255, A: 128}
 	gradient := LinearFill(90, color.NRGBA{B: 255, A: 255}, color.NRGBA{G: 255, A: 255})
@@ -55,6 +55,6 @@ func TestAColorBecomingAGradientPaintsOnce(t *testing.T) {
 	}
 	over := gradient.Over(Solid(glass))
 	if kept := blendPaint(over, over, .5); kept.Color != glass {
-		t.Fatalf("a color under a gradient on both sides stays: %+v", kept)
+		t.Fatalf("a colour under a gradient on both sides stays: %+v", kept)
 	}
 }

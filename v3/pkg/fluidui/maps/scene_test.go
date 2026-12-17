@@ -79,7 +79,7 @@ func TestBuildSceneMarkers(t *testing.T) {
 		t.Fatalf("default marker kind = %q", scene.Markers[0].Marker.Kind)
 	}
 	if !scene.Markers[0].Visible {
-		t.Fatal("center marker is not visible")
+		t.Fatal("centre marker is not visible")
 	}
 	if scene.Markers[1].Visible {
 		t.Fatal("off-screen marker is visible")

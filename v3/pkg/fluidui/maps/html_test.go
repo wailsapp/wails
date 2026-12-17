@@ -28,7 +28,7 @@ func TestHTMLSerializesTilesMarkersAndEscapes(t *testing.T) {
 		t.Fatal("document does not begin with a doctype")
 	}
 	if strings.Contains(document, "<script>") {
-		t.Fatal("HTML serializer emitted a script element")
+		t.Fatal("HTML serialiser emitted a script element")
 	}
 	if !strings.Contains(document, "&lt;script&gt;") {
 		t.Fatal("title was not escaped")

@@ -1,6 +1,6 @@
 # Go + GPU Lucide gallery
 
-A runnable example of FluidUI's Lucide API. It shows 24 icons from the 1,866-icon catalog, theme-inherited and explicit colors, sizes from 12 to 48 logical pixels, and the difference between scaled and absolute stroke widths.
+A runnable example of FluidUI's Lucide API. It shows 24 icons from the 1,866-icon catalogue, theme-inherited and explicit colours, sizes from 12 to 48 logical pixels, and the difference between scaled and absolute stroke widths.
 
 ![Native Go Lucide gallery](preview.png)
 
@@ -34,6 +34,6 @@ err := renderer.DrawIcon(
 )
 ```
 
-Set `IconOptions.Color` for an explicit color, `StrokeWidth` for a custom stroke, or `AbsoluteStrokeWidth: true` to keep the stroke width fixed as the icon grows. `main.go` contains the complete example, including window setup, GPU backend ownership, painting, and optional PNG capture.
+Set `IconOptions.Color` for an explicit colour, `StrokeWidth` for a custom stroke, or `AbsoluteStrokeWidth: true` to keep the stroke width fixed as the icon grows. `main.go` contains the complete example, including window setup, GPU backend ownership, painting, and optional PNG capture.
 
-See the [Lucide API and validation guide](../../docs/icons.md) for flex-layout icons, dynamic lookup, catalog generation, browser comparisons, and rasterization tolerances. Redistribute the [Lucide license](../../../../pkg/fluidui/lucide/LICENSE) and [hairline algorithm notice](../../gpudraw/SKIA-LICENSE) with the library.
+See the [Lucide API and validation guide](../../docs/icons.md) for flex-layout icons, dynamic lookup, catalogue generation, browser comparisons, and rasterisation tolerances. Redistribute the [Lucide license](../../../../pkg/fluidui/lucide/LICENSE) and [hairline algorithm notice](../../gpudraw/SKIA-LICENSE) with the library.

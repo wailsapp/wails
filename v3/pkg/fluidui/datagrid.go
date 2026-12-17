@@ -685,7 +685,7 @@ func (g *DataGrid) columnEdges(width float64) []float64 {
 func (g *DataGrid) rtl() bool { return g.root != nil && g.root.Direction == RightToLeft }
 
 // logicalX converts a header-local pointer x into the leading-to-trailing
-// coordinate used by order and widths, so pointer behavior mirrors in RTL.
+// coordinate used by order and widths, so pointer behaviour mirrors in RTL.
 func (g *DataGrid) logicalX(x, width float64) float64 {
 	if g.rtl() {
 		return width - x

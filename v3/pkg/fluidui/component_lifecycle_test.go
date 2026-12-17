@@ -18,7 +18,7 @@ func TestRemovePreservesUnrelatedPointerCapture(t *testing.T) {
 	}
 	ui.PointerUp(30, 30)
 	if clicks != 1 {
-		t.Fatal("removing unrelated widget canceled a valid click")
+		t.Fatal("removing unrelated widget cancelled a valid click")
 	}
 }
 

@@ -19,7 +19,7 @@ func TestTooltipTextCollapsesOnlyCSSWhitespace(t *testing.T) {
 		{"Keep\vvertical\u2003space", "Keep\vvertical\u2003space"},
 	} {
 		if got := collapseTooltipWhitespace(tc.text); got != tc.want {
-			t.Errorf("normalize %q: got %q, want %q", tc.text, got, tc.want)
+			t.Errorf("normalise %q: got %q, want %q", tc.text, got, tc.want)
 		}
 	}
 }
@@ -299,7 +299,7 @@ func TestTooltipTextShortZeroAndManualCompatibility(t *testing.T) {
 	gpu.centered = nil
 	ui.drawTooltip(r)
 	if ui.tooltip.size.H != 28 || ui.tooltip.size.W <= ui.Viewport.W || len(gpu.labels) != 1 || gpu.labels[0].text != trigger.Tooltip || !gpu.centered[0] {
-		t.Fatal("zero maximum opted legacy tooltip into normalization or wrapping")
+		t.Fatal("zero maximum opted legacy tooltip into normalisation or wrapping")
 	}
 	trigger.TooltipBounds = Rect{11, 13, 140, 40}
 	trigger.TooltipOptions.MaxWidth = 24

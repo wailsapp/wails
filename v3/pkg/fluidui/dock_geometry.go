@@ -270,7 +270,7 @@ func (w *DockWorkspace) placeStrips(g *DockGeometry, bounds Rect) {
 
 // DropTarget resolves the visible destination at a logical pointer position.
 // Floating groups take precedence, then the outer frame, divider seams, panel
-// edges and centers. Preview uses the same bounds that determine the target.
+// edges and centres. Preview uses the same bounds that determine the target.
 func (w *DockWorkspace) DropTarget(bounds Rect, x, y float64) (DockTarget, Rect, bool) {
 	return w.dropTarget(bounds, x, y, "")
 }

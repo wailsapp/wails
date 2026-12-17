@@ -29,7 +29,7 @@ func DefaultCamera() Camera {
 }
 
 // Normalized returns a copy with finite bounds, default zoom limits, a clamped
-// center and a valid tile size. A zero value is a valid zoom-0 world view; the
+// centre and a valid tile size. A zero value is a valid zoom-0 world view; the
 // native and HTML hosts choose their own starting camera.
 func (c Camera) Normalized() Camera {
 	if !finite(c.Zoom) {
@@ -105,7 +105,7 @@ func (c Camera) LocationAt(p Point) LatLng {
 }
 
 // PanBy moves the map by a screen-space delta. A positive dx moves the content
-// right, so the center moves west.
+// right, so the centre moves west.
 func (c Camera) PanBy(dx, dy float64) Camera {
 	c = c.Normalized()
 	if !finite(dx) || !finite(dy) {
@@ -119,7 +119,7 @@ func (c Camera) PanBy(dx, dy float64) Camera {
 }
 
 // SetZoomAt sets a clamped zoom while keeping the geographic point under at
-// fixed on screen. This is the cursor-anchored wheel and pinch behavior.
+// fixed on screen. This is the cursor-anchored wheel and pinch behaviour.
 func (c Camera) SetZoomAt(zoom float64, at Point) Camera {
 	c = c.Normalized()
 	if !finite(zoom) {
@@ -144,7 +144,7 @@ func (c Camera) ZoomByAt(factor float64, at Point) Camera {
 	return c.SetZoomAt(c.Zoom+math.Log2(factor), at)
 }
 
-// CenterOn returns a copy centered on the supplied point.
+// CenterOn returns a copy centred on the supplied point.
 func (c Camera) CenterOn(p LatLng) Camera {
 	c = c.Normalized()
 	c.Center = p.Normalized()
@@ -229,7 +229,7 @@ type CameraTween struct {
 	Duration float64
 }
 
-// NewCameraTween creates a normalized tween. Nonpositive durations are stored
+// NewCameraTween creates a normalised tween. Nonpositive durations are stored
 // as zero; At clamps progress to 1.
 func NewCameraTween(from, to Camera, duration float64) CameraTween {
 	if !finite(duration) || duration < 0 {
@@ -266,7 +266,7 @@ func (t CameraTween) At(progress float64) Camera {
 	}.Normalized()
 }
 
-// String reports the center and zoom for diagnostics and accessible summaries.
+// String reports the centre and zoom for diagnostics and accessible summaries.
 func (c Camera) String() string {
 	c = c.Normalized()
 	return "center " + c.Center.String() + ", zoom " + strconv.FormatFloat(c.Zoom, 'f', 2, 64)

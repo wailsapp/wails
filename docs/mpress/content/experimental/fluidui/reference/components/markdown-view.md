@@ -60,7 +60,7 @@ type MarkdownViewOptions struct {
 	// Padding is the space around the document. Nil keeps 16 on every side.
 	// A transcript sets it smaller so a reply lines up with the rows around it.
 	Padding *Edges
-	// OnLink receives a sanitized destination after a click, Enter or Space.
+	// OnLink receives a sanitised destination after a click, Enter or Space.
 	// The viewer never launches a browser itself. Links with active content
 	// schemes (javascript:, data:, vbscript:, file:) are not activated.
 	OnLink func(url string)
@@ -121,7 +121,7 @@ SelectAll selects the complete plain text of the document.
 func (v *MarkdownView) SelectedMarkdown() (string, bool)
 ```
 
-SelectedMarkdown returns the original normalized Markdown covering the selected visual lines. Partial selections expand to the whole source block that backs each touched line, so the result is always valid Markdown. The boolean is false when any touched line lacks a source range.
+SelectedMarkdown returns the original normalised Markdown covering the selected visual lines. Partial selections expand to the whole source block that backs each touched line, so the result is always valid Markdown. The boolean is false when any touched line lacks a source range.
 
 ```go
 func (v *MarkdownView) SelectedText() string

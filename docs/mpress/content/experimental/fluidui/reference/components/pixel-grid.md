@@ -1,6 +1,6 @@
 ---
 title: "Pixel grid"
-description: "A pixel grid is a zoomable grid of colored cells, for pixel art, sprite editors and small tables of values. Cells stay crisp at every zoom, and the app can allow or reject edits."
+description: "A pixel grid is a zoomable grid of coloured cells, for pixel art, sprite editors and small tables of values. Cells stay crisp at every zoom, and the app can allow or reject edits."
 slug: "experimental/fluidui/reference/components/pixel-grid"
 sourcePath: "experimental/fluidui/reference/components/pixel-grid.md"
 ---
@@ -107,7 +107,7 @@ type PixelGridOptions struct {
 
 PixelGridOptions configures a two-dimensional, zoomable cell grid.
 
-The grid is painted from top-left when its content exceeds the widget and is centered when it fits. Cell positions and sizes are snapped to the renderer's device pixel grid, so boundaries stay crisp at every zoom level and display density instead of accumulating fractional seams. Cells is row-major and may be shorter than Rows\*Cols; the remaining cells are empty.
+The grid is painted from top-left when its content exceeds the widget and is centred when it fits. Cell positions and sizes are snapped to the renderer's device pixel grid, so boundaries stay crisp at every zoom level and display density instead of accumulating fractional seams. Cells is row-major and may be shorter than Rows\*Cols; the remaining cells are empty.
 
 ### PixelGridCell
 
@@ -118,7 +118,7 @@ type PixelGridCell struct {
 }
 ```
 
-PixelGridCell is one addressable cell in a PixelGrid. Color is the cell fill; a zero alpha leaves the grid background visible. Text is painted centered and is also reported for inspection, which lets the same grid show pixel art and small data values.
+PixelGridCell is one addressable cell in a PixelGrid. Color is the cell fill; a zero alpha leaves the grid background visible. Text is painted centred and is also reported for inspection, which lets the same grid show pixel art and small data values.
 
 ### PixelGridPoint
 
@@ -205,7 +205,7 @@ Ink returns the configured paint colour. A zero alpha means the theme primary.
 func (g *PixelGrid) PointAt(x, y float64) (PixelGridPoint, bool)
 ```
 
-PointAt resolves a window point to a cell. Points in the margin around a centered grid, or outside the widget, do not identify a cell.
+PointAt resolves a window point to a cell. Points in the margin around a centred grid, or outside the widget, do not identify a cell.
 
 ```go
 func (g *PixelGrid) Root() *Widget

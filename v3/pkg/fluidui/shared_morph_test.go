@@ -166,6 +166,6 @@ func TestSharedMorphMovesCompleteTabsWithoutReinitializingThem(t *testing.T) {
 		t.Fatal(err)
 	}
 	if tabs.Tabs != before || tabs.Tabs.Value != "b" || app.byID["input-b"].Text != "b" {
-		t.Fatal("moving complete tabs reinitialized its controller")
+		t.Fatal("moving complete tabs reinitialised its controller")
 	}
 }

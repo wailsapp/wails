@@ -62,7 +62,7 @@ func (i *AppIdentity) UnmarshalJSON(data []byte) error {
 
 // ThemeSettings is the supported subset of the project's "theme" object. Family
 // chooses the look and Mode the appearance. Primary is the brand colour, as any
-// color accepted by the Constructor style parser, and Radius the base corner
+// colour accepted by the Constructor style parser, and Radius the base corner
 // radius. Both go over the family in both appearances, in the editor and in a
 // running application alike. Radius is a pointer so a missing radius remains
 // missing rather than becoming zero. Lights are the theme's lights, at most
@@ -103,7 +103,7 @@ func (l LightSettings) Issues() []string {
 	}
 	if l.Color != "" {
 		if _, ok := parseColor(l.Color, fluidui.NeutralLight()); !ok {
-			issues = append(issues, fmt.Sprintf("color %q is not a supported color", l.Color))
+			issues = append(issues, fmt.Sprintf("colour %q is not a supported colour", l.Color))
 		}
 	}
 	return issues
@@ -258,7 +258,7 @@ func (s ThemeSettings) Apply(base fluidui.Theme) (fluidui.Theme, error) {
 	if s.Primary != "" {
 		primary, ok := parseColor(s.Primary, base)
 		if !ok {
-			return base, fmt.Errorf("primary %q is not a supported color", s.Primary)
+			return base, fmt.Errorf("primary %q is not a supported colour", s.Primary)
 		}
 		ink := fluidui.ContrastingInk(primary)
 		base.Primary, base.PrimaryForeground, base.Ring = primary, ink, primary
@@ -332,13 +332,13 @@ func validateURLScheme(value string) error {
 	return nil
 }
 
-// FileAssociationExtensions returns the declared extensions in a normalized,
+// FileAssociationExtensions returns the declared extensions in a normalised,
 // duplicate-free form suitable for Wails application options and rule matching.
 func (s ProjectSettings) FileAssociationExtensions() []string {
 	return normalizedEntries(s.Identity.FileAssociations, validateFileExtension, NormalizeFileExtension)
 }
 
-// URLSchemeNames returns the declared schemes in a normalized, duplicate-free
+// URLSchemeNames returns the declared schemes in a normalised, duplicate-free
 // form suitable for Wails package configuration and rule matching.
 func (s ProjectSettings) URLSchemeNames() []string {
 	return normalizedEntries(s.Identity.URLSchemes, validateURLScheme, NormalizeURLScheme)
@@ -410,7 +410,7 @@ func (s ProjectSettings) Diagnostics() []string {
 	}
 	if s.Theme.Primary != "" {
 		if _, ok := parseColor(s.Theme.Primary, fluidui.NeutralLight()); !ok {
-			issues = append(issues, fmt.Sprintf("theme.primary %q is not a supported color", s.Theme.Primary))
+			issues = append(issues, fmt.Sprintf("theme.primary %q is not a supported colour", s.Theme.Primary))
 		}
 	}
 	if s.Theme.Radius != nil && (!Finite(*s.Theme.Radius) || *s.Theme.Radius < 0 || *s.Theme.Radius > 16384) {

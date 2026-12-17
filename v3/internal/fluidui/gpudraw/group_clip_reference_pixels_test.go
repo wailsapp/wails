@@ -83,7 +83,7 @@ func checkGroupClipScope(t *testing.T, pixels []byte, width int, scale float64, 
 }
 
 // Use independent Ebitengine source-over operations to preserve the actual
-// device's intermediate render-target quantization. No gpudraw shader is used.
+// device's intermediate render-target quantisation. No gpudraw shader is used.
 func groupClipReferencePixel(coverage float32, blue, outer bool) [4]byte {
 	redImage, blueImage := gpu.NewImage(1, 1), gpu.NewImage(1, 1)
 	group, result := gpu.NewImage(1, 1), gpu.NewImage(1, 1)

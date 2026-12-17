@@ -63,7 +63,7 @@ func (ui *UI) prepareHoverCardText(w *Widget) {
 		y += 4
 	}
 	// Prefix offsets use one space between wrapped lines, or the newline
-	// between the title/body. Both address the normalized selectable value.
+	// between the title/body. Both address the normalised selectable value.
 	start = len([]rune(title))
 	if title != "" && body != "" {
 		start++

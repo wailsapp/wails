@@ -190,7 +190,7 @@ func (a *app) filtersSection() fluidui.Element {
 				},
 			})
 	}
-	colorText := fluidui.NewText("filter-color-text", "Foreground color animates through Renderer.WithTextTint.", fluidui.TextProps{Truncate: true})
+	colorText := fluidui.NewText("filter-color-text", "Foreground colour animates through Renderer.WithTextTint.", fluidui.TextProps{Truncate: true})
 	colorText.Widget.Motion = &fluidui.MotionSpec{
 		Initial: animations.NewProps().WithColor(animations.RGB(56, 189, 248)),
 		Animate: animations.NewProps().WithColor(animations.RGB(236, 72, 153)),
@@ -201,10 +201,10 @@ func (a *app) filtersSection() fluidui.Element {
 	}
 	cards := row("filter-cards",
 		makeFilter(0, "Blur", "composition blur", animations.NewProps().WithBlur(3), animations.NewProps().WithBlur(10)),
-		makeFilter(1, "Saturation", "grayscale mix", animations.NewProps().WithSaturation(.85), animations.NewProps().WithSaturation(0)),
-		makeFilter(2, "Sepia + contrast", "color matrix", animations.NewProps().WithSepia(.15).WithContrast(1.05), animations.NewProps().WithSepia(1).WithContrast(1.4)),
+		makeFilter(1, "Saturation", "greyscale mix", animations.NewProps().WithSaturation(.85), animations.NewProps().WithSaturation(0)),
+		makeFilter(2, "Sepia + contrast", "colour matrix", animations.NewProps().WithSepia(.15).WithContrast(1.05), animations.NewProps().WithSepia(1).WithContrast(1.4)),
 	)
-	return a.sectionElement("filters-panel", "Compositor filters and color", "Blur, brightness, saturation, contrast, grayscale and sepia animate on the group; foreground color animates per text draw.", colorText, cards)
+	return a.sectionElement("filters-panel", "Compositor filters and colour", "Blur, brightness, saturation, contrast, grayscale and sepia animate on the group; foreground color animates per text draw.", colorText, cards)
 }
 
 func (a *app) inViewSection() fluidui.Element {

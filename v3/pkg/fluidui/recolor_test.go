@@ -61,7 +61,7 @@ func TestRecolorReadsThePaletteItChanges(t *testing.T) {
 		t.Fatalf("plain ink: %+v", got)
 	}
 	if got := (*Recolor)(nil).Over(theme); got != theme {
-		t.Fatal("a nil Recolor changed the palette")
+		t.Fatal("a nil Recolour changed the palette")
 	}
 	// A child drawn with its parent's palette as the fallback is not recoloured again.
 	app := NewUI()

@@ -31,7 +31,7 @@ type MarkdownViewOptions struct {
 	// Padding is the space around the document. Nil keeps 16 on every side.
 	// A transcript sets it smaller so a reply lines up with the rows around it.
 	Padding *Edges
-	// OnLink receives a sanitized destination after a click, Enter or Space.
+	// OnLink receives a sanitised destination after a click, Enter or Space.
 	// The viewer never launches a browser itself. Links with active content
 	// schemes (javascript:, data:, vbscript:, file:) are not activated.
 	OnLink func(url string)

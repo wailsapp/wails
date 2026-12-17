@@ -151,7 +151,7 @@ func (w *DockWorkspace) insert(layout *DockLayout, group *DockNode, target DockT
 	}
 	if target.Edge == DockCenter || target.Edge == "" {
 		if node.Axis != "" || target.Index < -1 || target.Index > len(node.Tabs) {
-			return fmt.Errorf("center docking requires a tab group and valid index")
+			return fmt.Errorf("centre docking requires a tab group and valid index")
 		}
 		index := target.Index
 		if index == -1 {
@@ -428,7 +428,7 @@ func (w *DockWorkspace) hide(source *DockNode, panels []string) error {
 }
 
 // dockMergeTabOrder keeps the live ordering and inserts already closed tabs at
-// their former neighbor, so reopening in a different order remains predictable.
+// their former neighbour, so reopening in a different order remains predictable.
 func dockMergeTabOrder(current, previous []string) []string {
 	result := slices.Clone(current)
 	for i, panel := range previous {
@@ -509,7 +509,7 @@ func (w *DockWorkspace) Reopen(panel string) error {
 				other.TabOrder = slices.Clone(hidden.TabOrder)
 			}
 		}
-		// The requested tab must be visible even if another group was maximized.
+		// The requested tab must be visible even if another group was maximised.
 		if layout.Frame != "" && dockPanelGroup(dockFind(layout.Root, layout.Frame), panel) == nil && dockPanelGroup(layout.Root, panel) != nil {
 			layout.Frame, layout.PreviousFrame = "", ""
 		}

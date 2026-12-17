@@ -33,7 +33,7 @@ func text() fluidui.Element {
 
 ## Wipes and filters
 
-A `MotionSpec` can reveal an element through a wipe, and animate blur, brightness, saturation, contrast, grayscale and sepia. These apply to the widget and all its children:
+A `MotionSpec` can reveal an element through a wipe, and animate blur, brightness, saturation, contrast, greyscale and sepia. These apply to the widget and all its children:
 
 <!-- compile: wipe -->
 ```go

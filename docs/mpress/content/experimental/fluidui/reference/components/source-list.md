@@ -6,8 +6,8 @@ sourcePath: "experimental/fluidui/reference/components/source-list.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/source-list-dark.webp?theme=dark" alt="A tinted sidebar with a Favorites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection" width="457" height="420">
-<img src="/assets/fluidui/reference/source-list-light.webp?theme=light" alt="A tinted sidebar with a Favorites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection" width="457" height="420">
+<img src="/assets/fluidui/reference/source-list-dark.webp?theme=dark" alt="A tinted sidebar with a Favourites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection" width="457" height="420">
+<img src="/assets/fluidui/reference/source-list-light.webp?theme=light" alt="A tinted sidebar with a Favourites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection" width="457" height="420">
 </figure>
 
 ## Example
@@ -20,7 +20,7 @@ func sourceListExample() fluidui.Element {
 	status := fluidui.NewText("source-status", "Recents", fluidui.TextProps{})
 	list, err := fluidui.NewSourceList("places", fluidui.SourceListProps{
 		Sections: []fluidui.SourceListSection{
-			{Title: "Favorites", Items: []fluidui.SourceListItem{
+			{Title: "Favourites", Items: []fluidui.SourceListItem{
 				{ID: "recents", Title: "Recents", Icon: lucide.Clock},
 				{ID: "documents", Title: "Documents", Icon: lucide.FileText},
 				{ID: "downloads", Title: "Downloads", Icon: lucide.Download},

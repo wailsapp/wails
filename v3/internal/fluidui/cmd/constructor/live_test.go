@@ -401,7 +401,7 @@ func (a *constructorLive) saveVideo() {
 			}
 			data := resource.Contents[0].Blob
 			if len(data) < 224 || string(data[:4]) != "RIFF" || string(data[8:12]) != "AVI " {
-				a.t.Fatal("video resource is not a finalized AVI")
+				a.t.Fatal("video resource is not a finalised AVI")
 			}
 			if err := os.WriteFile(filepath.Join(a.directory, "rehearsal.avi"), data, 0600); err != nil {
 				a.t.Fatal(err)

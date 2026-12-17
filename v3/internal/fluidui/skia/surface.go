@@ -23,7 +23,7 @@ type rect struct{ Left, Top, Right, Bottom float32 }
 
 // Profile selects a browser's native font and raster conventions.
 
-// DefaultProfile preserves Linux/Fontations behavior on Unix and selects
+// DefaultProfile preserves Linux/Fontations behaviour on Unix and selects
 // DirectWrite on Windows. The macOS browser profile requires an explicit choice.
 // Options selects the library, the font and the raster conventions.
 type Options struct {
@@ -175,7 +175,7 @@ func (s *Surface) CSSOklch(l, c, h float64) Color {
 	return color
 }
 
-// SetPalette preserves unquantized CSS colors behind the renderer's byte-color
+// SetPalette preserves unquantised CSS colours behind the renderer's byte-color
 // API. Colors absent from the palette keep their supplied byte values.
 func (s *Surface) SetPalette(colors map[uint32]Color) { s.palette = colors }
 
@@ -251,7 +251,7 @@ func newSurface(api api, manager uintptr, width, height int, rgba bool, profile 
 	s.fontFaces = make(map[string]uintptr)
 	s.pin.Pin(&s.pixels.Pix[0])
 	// The gallery is an opaque RGB-horizontal surface, matching the captured
-	// browser's LCD text rasterization. Transparent layers use grayscale AA.
+	// browser's LCD text rasterisation. Transparent layers use greyscale AA.
 	info := imageInfo{ColorType: 6, AlphaType: 1, Width: int32(width), Height: int32(height)}
 	geometry := int32(1)
 	if profile == ChromiumMacOS {
@@ -259,7 +259,7 @@ func newSurface(api api, manager uintptr, width, height int, rgba bool, profile 
 	}
 	if rgba {
 		info.ColorType, info.AlphaType = 4, 2 // RGBA_8888, premultiplied alpha.
-		geometry = 0                          // Layers can be translucent, so their text uses grayscale AA.
+		geometry = 0                          // Layers can be translucent, so their text uses greyscale AA.
 	}
 	props := s.api.SurfaceProps(0, geometry)
 	s.native = s.api.MakeSurface(&info, &s.pixels.Pix[0], uintptr(s.pixels.Stride), props)

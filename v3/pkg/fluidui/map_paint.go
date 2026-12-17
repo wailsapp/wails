@@ -5,7 +5,7 @@ import (
 )
 
 // drawMap paints a retained map. The scene, camera and tile loader are shared
-// with the HTML serializer; this function is only the GPU presentation.
+// with the HTML serialiser; this function is only the GPU presentation.
 func (ui *UI) drawMap(r *Renderer, w *Widget, s State) {
 	if w == nil || w.Map == nil || !validRenderBounds(w.Bounds) {
 		return

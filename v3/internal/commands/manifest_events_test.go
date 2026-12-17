@@ -285,7 +285,7 @@ func TestTheEndOfStdinCancelsTheBuild(t *testing.T) {
 	defer cancel()
 	select {
 	case <-ctx.Done():
-		t.Fatal("canceled with stdin open")
+		t.Fatal("cancelled with stdin open")
 	case <-time.After(20 * time.Millisecond):
 	}
 	require.NoError(t, write.Close())

@@ -551,7 +551,7 @@ func (s *studio) paintCanvas(r *fluidui.Renderer, b fluidui.Rect) {
 	r.Text(fluidui.Rect{X: inner.X + inner.W - 132, Y: inner.Y + inner.H - 40, W: 112, H: 20}, "GPU · Manrope", 11, 500, alpha(t.MutedForeground, 180), true)
 }
 
-// blend mixes two opaque theme colors. Alpha is mixed too so translucent paint
+// blend mixes two opaque theme colours. Alpha is mixed too so translucent paint
 // stays intentional.
 func blend(a, b color.NRGBA, t float64) color.NRGBA {
 	t = max(0, min(1, t))
@@ -561,7 +561,7 @@ func blend(a, b color.NRGBA, t float64) color.NRGBA {
 	return color.NRGBA{R: mix(a.R, b.R), G: mix(a.G, b.G), B: mix(a.B, b.B), A: mix(a.A, b.A)}
 }
 
-// alpha replaces a color's alpha channel.
+// alpha replaces a colour's alpha channel.
 func alpha(c color.NRGBA, a uint8) color.NRGBA {
 	c.A = a
 	return c

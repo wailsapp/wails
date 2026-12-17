@@ -49,8 +49,8 @@ func TestDecodeBitmapPNGPreservesAlpha(t *testing.T) {
 		t.Fatal(err)
 	}
 	opacityBackends(t, func(t *testing.T, r *Renderer) {
-		// Odd magnification puts source pixel centers on destination pixel
-		// centers, so these samples test decoded alpha without interpolation.
+		// Odd magnification puts source pixel centres on destination pixel
+		// centres, so these samples test decoded alpha without interpolation.
 		if err := r.DrawBitmap(Rect{8, 8, 63, 21}, bitmap, ImageFill, 0); err != nil {
 			t.Fatal(err)
 		}
@@ -74,8 +74,8 @@ func TestBitmapFitsRenderCenteredContent(t *testing.T) {
 		x, y int
 		want color.RGBA
 	}
-	// A wide image fills a square, letterboxes, or crops its center depending
-	// on object-fit. Samples are deliberately inside color bands, away from AA.
+	// A wide image fills a square, letterboxes, or crops its centre depending
+	// on object-fit. Samples are deliberately inside colour bands, away from AA.
 	for _, test := range []struct {
 		name    string
 		fit     ImageFit

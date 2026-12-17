@@ -72,7 +72,7 @@ func (e Element) AlignSelf(a FlexAlign) Element {
 // Justify distributes children on the main axis.
 func (e Element) Justify(j FlexJustify) Element { return e.edit(func(s *FlexStyle) { s.Justify = j }) }
 
-// Center centers children on both axes.
+// Center centres children on both axes.
 func (e Element) Center() Element {
 	return e.edit(func(s *FlexStyle) { s.Justify, s.AlignItems = JustifyCenter, AlignCenter })
 }

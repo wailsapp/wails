@@ -5,15 +5,15 @@ import (
 	"math"
 )
 
-// RGBA is a non-premultiplied color with channels in 0..255. It is a plain
+// RGBA is a non-premultiplied colour with channels in 0..255. It is a plain
 // value so motions can be compared and stored without retaining image/color
 // interfaces or pointers.
 type RGBA struct{ R, G, B, A float64 }
 
-// RGB builds an opaque color.
+// RGB builds an opaque colour.
 func RGB(r, g, b uint8) RGBA { return RGBA{float64(r), float64(g), float64(b), 255} }
 
-// FromColor converts a standard color, including color.NRGBA64 and alpha.
+// FromColor converts a standard colour, including color.NRGBA64 and alpha.
 func FromColor(c color.Color) RGBA {
 	if c == nil {
 		return RGBA{}
@@ -30,7 +30,7 @@ func FromColor(c color.Color) RGBA {
 	}
 }
 
-// Color returns the standard non-premultiplied color.
+// Color returns the standard non-premultiplied colour.
 func (c RGBA) Color() color.NRGBA {
 	return color.NRGBA{clampByte(c.R), clampByte(c.G), clampByte(c.B), clampByte(c.A)}
 }
@@ -57,10 +57,10 @@ const (
 	WipeClock
 )
 
-// Wipe is a normalized reveal mask. Progress 0 hides the content and 1 shows
+// Wipe is a normalised reveal mask. Progress 0 hides the content and 1 shows
 // it. Angle is in degrees; 0 reveals left-to-right, 90 top-to-bottom. Softness
 // is the fade width as a fraction of the capture diagonal. OriginX/Y are
-// normalized capture coordinates for radial shapes.
+// normalised capture coordinates for radial shapes.
 type Wipe struct {
 	Shape            WipeShape
 	Progress         float64
@@ -136,7 +136,7 @@ type Props struct {
 	ScaleX, ScaleY         float64
 	Rotate                 float64 // degrees
 	SkewX, SkewY           float64 // degrees
-	OriginX, OriginY       float64 // normalized; default .5,.5
+	OriginX, OriginY       float64 // normalised; default .5,.5
 	Opacity                float64
 	Blur                   float64 // logical pixels
 	Brightness, Saturation float64 // 1 is unchanged
@@ -266,8 +266,8 @@ func (p Props) HasTransform() bool {
 	return p.set&(propX|propY|propXPercent|propYPercent|propScaleX|propScaleY|propRotate|propSkewX|propSkewY|propOriginX|propOriginY) != 0
 }
 
-// HasForeground reports whether a foreground color is specified. A background
-// color alone leaves text painting unchanged.
+// HasForeground reports whether a foreground colour is specified. A background
+// colour alone leaves text painting unchanged.
 func (p Props) HasForeground() bool { return p.set&propColor != 0 }
 
 // HasOpacity reports whether opacity is explicitly specified.
@@ -276,7 +276,7 @@ func (p Props) HasOpacity() bool { return p.set&propOpacity != 0 }
 // HasWipe reports whether a wipe mask is explicitly specified.
 func (p Props) HasWipe() bool { return p.set&propWipe != 0 }
 
-// HasColor reports whether a foreground or background color is specified.
+// HasColor reports whether a foreground or background colour is specified.
 func (p Props) HasColor() bool { return p.set&(propColor|propBackground) != 0 }
 
 // HasFilter reports whether any compositor filter property is specified.

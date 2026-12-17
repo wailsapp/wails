@@ -243,7 +243,7 @@ func motionMix(a, b color.NRGBA, amount float64) color.NRGBA {
 // owns an ink background independently of the surrounding UI's light/dark theme.
 // Trails sample previous positions of the same mathematical particles; there
 // is no accumulating framebuffer or random frame-to-frame state. The Wails
-// study animates colored points sampled from the original white-text SVG.
+// study animates coloured points sampled from the original white-text SVG.
 func (r *Renderer) MotionField(b Rect, f MotionField) {
 	if !validRenderBounds(b) {
 		return

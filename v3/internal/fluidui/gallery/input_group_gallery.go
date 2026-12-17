@@ -43,7 +43,7 @@ func InputGroupGallery(theme Theme) (*UI, func(*Renderer)) {
 	addon("focused-addon", "inputgroup-focused", InputGroupInlineEnd)
 	text("focused-unit", "focused-addon", "px")
 	focusWidget(app, byID(app, "focused-input"), true)
-	status := "Addons share the frame. Editing and buttons keep their behavior."
+	status := "Addons share the frame. Editing and buttons keep their behaviour."
 	app.OnEvent = func(e Event) {
 		if e.Type == Click || e.Type == Change {
 			status = eventText(e)

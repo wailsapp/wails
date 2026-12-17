@@ -124,10 +124,10 @@ func TestIconInvalidInputStaysQuietAndNonInteractive(t *testing.T) {
 			t.Fatalf("invalid glyph painted %d icons", len(gpu.icons))
 		}
 	})
-	t.Run("transparent color", func(t *testing.T) {
+	t.Run("transparent colour", func(t *testing.T) {
 		gpu := paintIconElement(t, NewIcon("icon", lucide.Search, IconProps{Color: color.NRGBA{}}), Light(), fluidui.Rect{W: 16, H: 16})
 		if len(gpu.icons) != 0 {
-			t.Fatalf("transparent color painted %d icons", len(gpu.icons))
+			t.Fatalf("transparent colour painted %d icons", len(gpu.icons))
 		}
 	})
 	t.Run("empty bounds", func(t *testing.T) {

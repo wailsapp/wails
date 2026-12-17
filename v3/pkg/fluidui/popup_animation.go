@@ -101,10 +101,10 @@ func (ui *UI) popupSideFor(w *Widget, depth int, box Rect) popupSide {
 }
 
 // popupEnter is the pose a panel enters from, expressed as animation Props
-// that interpolate to identity. toward is the unit vector pointing at the
+// that interpolate to identity. towards is the unit vector pointing at the
 // anchor; originX/Y (0..1) are the grow origin within the panel.
 func popupEnter(style PopupAnimation, side popupSide) (start animations.Props, wipe animations.Wipe) {
-	var tx, ty, ox, oy float64 // toward the anchor, and the edge nearest it
+	var tx, ty, ox, oy float64 // towards the anchor, and the edge nearest it
 	switch side {
 	case popupBelow:
 		ty, ox, oy = -1, .5, 0

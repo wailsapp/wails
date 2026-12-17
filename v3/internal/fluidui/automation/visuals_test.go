@@ -29,7 +29,7 @@ func TestInputVisualsFollowDispatchedPointerAndKeepClickAnchored(t *testing.T) {
 func TestInputVisualsInvalidateFinalFadeAndThenSleep(t *testing.T) {
 	var v InputVisuals
 	if v.Step(0, false) {
-		t.Fatal("unused visualizer should remain idle")
+		t.Fatal("unused visualiser should remain idle")
 	}
 	v.Observe(InputEvent{Type: "move", X: 8, Y: 10}, 0)
 	if !v.Step(0, false) || v.Step(.5, false) {

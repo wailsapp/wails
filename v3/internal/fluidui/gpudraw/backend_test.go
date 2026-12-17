@@ -58,7 +58,7 @@ func TestDenseParticleFlagFitsOneGeometryBatch(t *testing.T) {
 	}
 	last := b.vertices[len(b.vertices)-1]
 	if last.ColorR != last.ColorA || last.ColorA != float32(128)/255 {
-		t.Fatal("particle color is not premultiplied")
+		t.Fatal("particle colour is not premultiplied")
 	}
 }
 

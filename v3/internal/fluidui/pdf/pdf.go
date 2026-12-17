@@ -1,4 +1,4 @@
-// Package pdf implements a native PDF reader and rasterizer for the FluidUI
+// Package pdf implements a native PDF reader and rasteriser for the FluidUI
 // Workbench PDFViewer. It handles classic and compressed cross-reference
 // tables, object streams, the Standard Security Handler, embedded TrueType and
 // CFF fonts, transformed text, vector paths and clipping, images and shadings.
@@ -51,7 +51,7 @@ func OpenWithPassword(path, password string) (*Document, error) {
 	return openBytes(data, password, true)
 }
 
-// OpenBytes parses PDF data. See Open for password behavior.
+// OpenBytes parses PDF data. See Open for password behaviour.
 func OpenBytes(data []byte) (*Document, error) {
 	return openBytes(data, "", false)
 }
@@ -119,7 +119,7 @@ func (d *Document) Title() string {
 	return d.title
 }
 
-// RenderPage rasterizes a zero-based page at dpi. A dpi <= 0 uses 150.
+// RenderPage rasterises a zero-based page at dpi. A dpi <= 0 uses 150.
 func (d *Document) RenderPage(page int, dpi float64) (image.Image, error) {
 	if d == nil || d.parser == nil {
 		return nil, fmt.Errorf("pdf: document is closed")

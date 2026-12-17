@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	// ListRowHeight is NanoUI's default virtualized-list row height. The
+	// ListRowHeight is NanoUI's default virtualised-list row height. The
 	// reference gallery uses 36 px rows with a single 13 px label line.
 	ListRowHeight = 36
 	// ListRowRadius is the reference row's rounded hover/selection surface.
@@ -36,7 +36,7 @@ const (
 	ListSelectionOpacity = 1.0
 )
 
-// ListItem is one stable row in a NanoUI virtualized list. ID is required and
+// ListItem is one stable row in a NanoUI virtualised list. ID is required and
 // unique: selection, hover and focus follow the ID when the collection is
 // reordered, filtered or replaced. Title is the primary line; Subtitle,
 // Trailing and Icon are optional.
@@ -51,12 +51,12 @@ type ListItem struct {
 	Disabled bool
 }
 
-// VirtualListProps configures a NanoUI virtualized list. RowHeight defaults to
+// VirtualListProps configures a NanoUI virtualised list. RowHeight defaults to
 // ListRowHeight. SelectedID is the initial stable row identity, not an index.
 //
 // Label and Description name the list for accessibility adapters. OnSelect,
 // OnActivate and OnHover report stable row IDs; the empty string means no row.
-// Empty is painted centered for an empty collection and defaults to "No items".
+// Empty is painted centred for an empty collection and defaults to "No items".
 type VirtualListProps struct {
 	Items       []ListItem
 	RowHeight   float64
@@ -73,7 +73,7 @@ type VirtualListProps struct {
 	OnHover     func(id string)
 }
 
-// VirtualList is NanoUI's presentation of FluidUI's native virtualized list. It
+// VirtualList is NanoUI's presentation of FluidUI's native virtualised list. It
 // paints only the rows intersecting the viewport, so a collection of a hundred
 // thousand items costs no more than a screenful. All methods belong on the UI
 // goroutine.
@@ -95,12 +95,12 @@ type VirtualList struct {
 	painted     int
 }
 
-// AddVirtualList adds a NanoUI virtualized list to app. The optional parent and
+// AddVirtualList adds a NanoUI virtualised list to app. The optional parent and
 // flex are expressed through the usual UI.AddVirtualList conventions: the list
 // fills its parent unless the caller gives its root explicit bounds.
 //
 // The underlying list owns pointer, wheel, touch, keyboard and accessibility
-// behavior. NanoUI contributes the reference row treatment: 36 px rows, a 12 px
+// behaviour. NanoUI contributes the reference row treatment: 36 px rows, a 12 px
 // inset, rounded 6 px hover/selection fills, a blue accent selection, muted
 // metadata and a disabled row opacity.
 func AddVirtualList(app *fluidui.UI, id string, props VirtualListProps) (*VirtualList, error) {

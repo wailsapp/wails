@@ -48,7 +48,7 @@ func TestDockMenuListsWhatApplies(t *testing.T) {
 		return menuLabels(w.view.panelMenuOptions(dockGroup(&w.layout, group)))
 	}
 	docked := labels("documents")
-	for _, want := range []string{"Float", "Maximize", "Open in window", "Move to", "Tabs", "Close", "Pin to header"} {
+	for _, want := range []string{"Float", "Maximise", "Open in window", "Move to", "Tabs", "Close", "Pin to header"} {
 		if !slices.Contains(docked, want) {
 			t.Fatalf("%q missing from %v", want, docked)
 		}
@@ -435,7 +435,7 @@ func TestDockDoublePressRedocksAFloatAndMaximizesADock(t *testing.T) {
 	}
 	press("documents")
 	if w.layout.Frame != "documents" {
-		t.Fatal("double press did not maximize the docked group")
+		t.Fatal("double press did not maximise the docked group")
 	}
 }
 

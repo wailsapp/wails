@@ -129,7 +129,7 @@ func (ui *UI) Locale() Locale {
 }
 
 // SetLocale refreshes default calendar, date/time and search-control labels.
-// Explicit formatter callbacks and custom labels keep their original behavior.
+// Explicit formatter callbacks and custom labels keep their original behaviour.
 func (ui *UI) SetLocale(locale Locale) {
 	old := ui.Locale()
 	ui.locale = &locale

@@ -64,7 +64,7 @@ type TagInputOptions struct {
 }
 ```
 
-TagInputOptions configures a tokenized text control. Tags are values rather than widget children, so the application owns their meaning. Enter and any configured separator commit the draft; leaving the field commits it too.
+TagInputOptions configures a tokenised text control. Tags are values rather than widget children, so the application owns their meaning. Enter and any configured separator commit the draft; leaving the field commits it too.
 
 Separators defaults to a comma when nil. A non-nil empty slice allows only Enter to commit. Validate runs after trimming, duplicate and MaxTags checks. Duplicate comparison ignores case unless AllowDuplicates is set. All methods and callbacks belong on the UI update goroutine.
 

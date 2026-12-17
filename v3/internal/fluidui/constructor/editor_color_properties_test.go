@@ -13,7 +13,7 @@ func TestInspectorColorPickerCommitsOneUndoableGestureAndResets(t *testing.T) {
 	e.inspectorTab, e.inspectorDirty = "Style", true
 	e.Tick()
 	if !e.UI.FocusWidget("style:color:swatch") {
-		t.Fatal("color swatch missing")
+		t.Fatal("colour swatch missing")
 	}
 	e.UI.KeyDown(fluidui.KeyEnter, false)
 	before := len(e.Document.undo)
@@ -21,20 +21,20 @@ func TestInspectorColorPickerCommitsOneUndoableGestureAndResets(t *testing.T) {
 	e.UI.PointerDown(b.X+b.W*.6, b.Y+b.H*.2)
 	e.UI.PointerMove(b.X+b.W*.7, b.Y+b.H*.3)
 	if len(e.Document.undo) != before {
-		t.Fatal("color preview created intermediate history entries")
+		t.Fatal("colour preview created intermediate history entries")
 	}
 	e.UI.PointerUp(b.X+b.W*.7, b.Y+b.H*.3)
 	e.Tick()
 	if len(e.Document.undo) != before+1 || e.Document.Node("heading").Style["color"] == "" {
-		t.Fatal("color gesture did not commit exactly once")
+		t.Fatal("colour gesture did not commit exactly once")
 	}
 	e.UI.KeyDown(fluidui.KeyEscape, false)
 	activateInspectorAction(t, e, "style:color:clear")
 	if _, present := e.Document.Node("heading").Style["color"]; present {
-		t.Fatal("color reset did not remove the override")
+		t.Fatal("colour reset did not remove the override")
 	}
 	if !e.Document.Undo() || e.Document.Node("heading").Style["color"] == "" {
-		t.Fatal("color reset could not be undone")
+		t.Fatal("colour reset could not be undone")
 	}
 }
 
@@ -50,11 +50,11 @@ func TestNativeColorPickerPreviewKeepsTheSavedValue(t *testing.T) {
 	initial := e.Document.Node(id).Props["value"]
 	field := viewdoc.WidgetID(id) + ":hue"
 	if !e.UI.FocusWidget(field) {
-		t.Fatal("preview did not mount a native color picker", field)
+		t.Fatal("preview did not mount a native colour picker", field)
 	}
 	e.UI.KeyDown(fluidui.KeyRight, false)
 	if e.Document.Node(id).Props["value"] != initial {
-		t.Fatal("preview color interaction mutated the saved initial value")
+		t.Fatal("preview colour interaction mutated the saved initial value")
 	}
 }
 
@@ -68,7 +68,7 @@ func TestTheColourPickerOpensInViewRightAligned(t *testing.T) {
 		e.inspectorTab, e.inspectorDirty = "Style", true
 		e.Tick()
 		if !e.UI.FocusWidget("style:color:swatch") {
-			t.Fatal("color swatch missing")
+			t.Fatal("colour swatch missing")
 		}
 		e.UI.KeyDown(fluidui.KeyEnter, false)
 		e.Tick()

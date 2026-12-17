@@ -357,7 +357,7 @@ func sampleButtons(labels ...string) []*viewdoc.Node {
 	for i, label := range labels {
 		button, err := viewdoc.NewNode("button", fmt.Sprintf("library-preview-sample-%d", i))
 		if err != nil {
-			panic(err) // the catalog has buttons
+			panic(err) // the catalogue has buttons
 		}
 		button.Props["label"], button.Props["variant"] = label, "outline"
 		nodes = append(nodes, button)
@@ -368,7 +368,7 @@ func sampleButtons(labels ...string) []*viewdoc.Node {
 func sampleText(text, id string) *viewdoc.Node {
 	node, err := viewdoc.NewNode("text", id)
 	if err != nil {
-		panic(err) // the catalog has text
+		panic(err) // the catalogue has text
 	}
 	node.Props["text"] = text
 	return node

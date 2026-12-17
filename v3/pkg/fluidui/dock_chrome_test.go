@@ -141,7 +141,7 @@ func TestDockNestedWorkspaceRetainsIndependentFrameAndContent(t *testing.T) {
 		t.Fatal(err)
 	}
 	if inner.layout.Frame != "documents" || outer.layout.Frame != "" {
-		t.Fatal("inner maximize changed outer navigation")
+		t.Fatal("inner maximise changed outer navigation")
 	}
 	if err := outer.Float("nested", Rect{X: .2, Y: .15, W: .7, H: .7}); err != nil {
 		t.Fatal(err)
@@ -215,7 +215,7 @@ func TestDockFloatingMaximizeSurvivesCloseSaveAndReopen(t *testing.T) {
 		t.Fatal(err)
 	}
 	if w.layout.Floating[0].Bounds != (Rect{W: 1, H: 1}) {
-		t.Fatal("floating maximize did not fill workspace")
+		t.Fatal("floating maximise did not fill workspace")
 	}
 	if err := w.Close("editor"); err != nil {
 		t.Fatal(err)
@@ -268,14 +268,14 @@ func TestDockMaximizeActionTracksDockedAndFloatingState(t *testing.T) {
 	w, _ := mountedDockFixture(t)
 	check := func(group string, restored bool) {
 		t.Helper()
-		label := "Maximize"
+		label := "Maximise"
 		if restored {
 			label = "Restore"
 		}
 		commands := w.view.commands(dockGroup(&w.layout, group))
 		index := slices.IndexFunc(commands, func(c dockCommand) bool { return c.action.ID == DockActionMaximize })
 		if index < 0 || commands[index].action.Label != label {
-			t.Fatalf("maximize action does not match the layout: want %q in %+v", label, commands)
+			t.Fatalf("maximise action does not match the layout: want %q in %+v", label, commands)
 		}
 	}
 	for _, floating := range []bool{false, true} {

@@ -45,7 +45,7 @@ type MessageScroller struct {
 	followEnabled, following            bool
 	initialized, inLayout, programmatic bool
 	pending, latest                     bool
-	// away means the reader scrolled toward older messages and has not come
+	// away means the reader scrolled towards older messages and has not come
 	// back to the very end. It stops following even inside the tail
 	// threshold, so a slow swipe up is not snapped back a pixel at a time.
 	away           bool

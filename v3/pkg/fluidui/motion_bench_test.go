@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// BenchmarkMotionGeometryAdvancing measures normalization, projection, trails,
+// BenchmarkMotionGeometryAdvancing measures normalisation, projection, trails,
 // and depth ordering at 60 Hz. Preview and main-study counts stay explicit so
 // results remain comparable if the application defaults change.
 func BenchmarkMotionGeometryAdvancing(b *testing.B) {

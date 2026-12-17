@@ -190,7 +190,7 @@ func valueProblem(typeName string, field PropertySpec, value any) string {
 	case "color":
 		text, ok := value.(string)
 		if !ok {
-			return "must be a color as text, not " + describe(value)
+			return "must be a colour as text, not " + describe(value)
 		}
 		return colorProblem(text)
 	case "css":
@@ -422,7 +422,7 @@ func styleProblem(typeName, key, value string) string {
 			return fmt.Sprintf(`%q is not a border; use a value such as "1px solid #cccccc" or none`, value)
 		}
 		if _, ok := parseColor(strings.Join(parts[2:], " "), fluidui.Theme{}); !ok {
-			return fmt.Sprintf("%q has no color the renderer can read", value)
+			return fmt.Sprintf("%q has no colour the renderer can read", value)
 		}
 	case "box-shadow":
 		if _, ok := parseShadows(value, fluidui.Theme{}); !ok && value != "none" {

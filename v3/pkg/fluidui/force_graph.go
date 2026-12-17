@@ -718,7 +718,7 @@ func validateForceGraph(w *Widget) error {
 	if err := normalizeForceGraph(w.Graph); err != nil {
 		return err
 	}
-	// Public queries may have laid out unnormalized constructor data before
+	// Public queries may have laid out unnormalised constructor data before
 	// the graph was mounted. Rebuild once with the validated defaults.
 	w.Graph.initialized = false
 	w.Graph.ensureLayout()
@@ -730,7 +730,7 @@ func (ui *UI) drawForceGraph(r *Renderer, w *Widget, s State) {
 }
 
 // ForceGraph draws a graph and its frame directly. Use a ForceGraphKind widget
-// for pointer, wheel, focus and keyboard behavior.
+// for pointer, wheel, focus and keyboard behaviour.
 func (r *Renderer) ForceGraph(b Rect, o *ForceGraphOptions, s State) {
 	if o == nil || b.W <= 0 || b.H <= 0 {
 		return

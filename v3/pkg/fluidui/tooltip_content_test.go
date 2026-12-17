@@ -157,7 +157,7 @@ func TestTooltipBalancedTextAndUnicodeBreaks(t *testing.T) {
 		}
 	}
 	if got := collapseTooltipWhitespace(" \tKeep\nthis\u00a0pair\r\ntogether \f"); got != "Keep this\u00a0pair together" {
-		t.Fatalf("CSS whitespace normalization changed nonbreaking text: %q", got)
+		t.Fatalf("CSS whitespace normalisation changed nonbreaking text: %q", got)
 	}
 }
 

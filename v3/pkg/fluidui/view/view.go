@@ -905,7 +905,7 @@ func (v *View) applyTheme(theme fluidui.Theme) {
 }
 
 // recolorRoot restores what the compiler resolves ahead of time: the root's two
-// colors. Everything else follows the view's theme at paint time, the colors nodes
+// colours. Everything else follows the view's theme at paint time, the colours nodes
 // set for themselves included, from the file, a row or a binding. What is compiled
 // from now on, a row or a bound value, is compiled with the theme being shown.
 func (v *View) recolorRoot(theme fluidui.Theme) {
@@ -984,7 +984,7 @@ func (v *View) mount() (*window.View, error) {
 		defer func() { root.Flex.Width, root.Flex.Height = width, height }()
 		measure()
 	}
-	// A view opened light or dark has the binding too, without the color scheme, so that
+	// A view opened light or dark has the binding too, without the colour scheme, so that
 	// choosing System later can follow the desktop from then on.
 	fields := fluidui.PreferenceHighContrast | fluidui.PreferenceReducedMotion
 	if v.appearance == AppearanceSystem {

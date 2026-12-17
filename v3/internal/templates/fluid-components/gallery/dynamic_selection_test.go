@@ -121,7 +121,7 @@ func TestDynamicSelectionReplacementAndOffsetClamping(t *testing.T) {
 	studyActivate(t, d, "dynamic-selection-set-all")
 	selectionValues(t, d, "25%", "100%", "100%", "100%", "50%")
 	if studyWidget(t, d, "dynamic-selection-set-value::input").Text != "100" {
-		t.Fatal("replacement was not normalized by the number editor")
+		t.Fatal("replacement was not normalised by the number editor")
 	}
 }
 

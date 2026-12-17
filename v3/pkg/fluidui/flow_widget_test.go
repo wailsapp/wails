@@ -13,7 +13,7 @@ func flowTestProps() FlowProps {
 		Label: "Workflow",
 		Nodes: []flow.Node{
 			{ID: "start", Type: "input", Data: flow.NodeData{Label: "Start", Description: "Webhook", Icon: "zap"}, Position: flow.XYPosition{X: 20, Y: 20}, Selected: true},
-			{ID: "work", Data: flow.NodeData{Label: "Transform", Description: "Normalize"}, Position: flow.XYPosition{X: 300, Y: 20}},
+			{ID: "work", Data: flow.NodeData{Label: "Transform", Description: "Normalise"}, Position: flow.XYPosition{X: 300, Y: 20}},
 			{ID: "store", Data: flow.NodeData{Label: "Store", Description: "Postgres", Badge: "DB", Icon: "database"}, Position: flow.XYPosition{X: 300, Y: 160}},
 		},
 		Edges: []flow.Edge{

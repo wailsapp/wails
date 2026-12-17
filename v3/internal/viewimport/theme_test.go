@@ -91,7 +91,7 @@ func TestImportThemeReadsOlderForms(t *testing.T) {
 func TestImportThemeRejectsWhatItCannotRead(t *testing.T) {
 	for name, test := range map[string]struct{ css, want string }{
 		"no variables":  {`body { color: red; }`, ":root"},
-		"bad color":     {`:root { --primary: color-mix(in srgb, red, blue); }`, "--primary"},
+		"bad colour":    {`:root { --primary: color-mix(in srgb, red, blue); }`, "--primary"},
 		"bad reference": {`:root { --primary: var(--font-sans); }`, "--font-sans"},
 		"bad radius":    {`:root { --radius: large; }`, "radius"},
 	} {

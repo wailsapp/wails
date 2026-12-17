@@ -15,7 +15,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui/lucide"
 )
 
-// motionNone is the choice of nothing, which cannot be a name in the catalog: "default"
+// motionNone is the choice of nothing, which cannot be a name in the catalogue: "default"
 // is a spring. motionWritten is a phase made of properties, which only a file can say.
 const (
 	motionNone    = "(none)"

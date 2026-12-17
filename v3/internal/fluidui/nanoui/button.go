@@ -46,7 +46,7 @@ const (
 // ButtonProps configures a NanoUI button. Size and Icon mirror the reference's
 // options; zero Size uses ButtonSize and an invalid Icon omits the symbol.
 //
-// Trigger, CloseTarget and OnClick retain FluidUI's native button behavior.
+// Trigger, CloseTarget and OnClick retain FluidUI's native button behaviour.
 // Label and Description supply accessibility semantics for icon-only buttons
 // or when the visible title needs a longer spoken name.
 type ButtonProps struct {
@@ -71,7 +71,7 @@ func ButtonHeight(size float64) float64 {
 
 // NewButton creates a native NanoUI button. It is a retained FluidUI
 // ButtonKind, so keyboard activation, focus traversal, pointer capture,
-// tooltips, triggers and accessibility keep their native behavior. Only the
+// tooltips, triggers and accessibility keep their native behaviour. Only the
 // appearance is replaced with NanoUI's rounded, calm surface treatment.
 func NewButton(id, text string, props ButtonProps) fluidui.Element {
 	size := props.Size
@@ -112,7 +112,7 @@ func NewButton(id, text string, props ButtonProps) fluidui.Element {
 	return element
 }
 
-// buttonAppearance resolves the reference's variant colors for one animation
+// buttonAppearance resolves the reference's variant colours for one animation
 // frame. Hover and press are clamped progress values in [0,1].
 type buttonAppearance struct {
 	fill, border, ink color.NRGBA
@@ -205,7 +205,7 @@ func paintButton(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlSt
 	})
 }
 
-// paintButtonContent centers the optional symbol and title with NanoUI's 0.4
+// paintButtonContent centres the optional symbol and title with NanoUI's 0.4
 // em icon gap. Text is clipped by the button's layout width, which is measured
 // from the same label and icon slots.
 func paintButtonContent(r *fluidui.Renderer, b fluidui.Rect, w *fluidui.Widget, ink color.NRGBA) {
@@ -279,7 +279,7 @@ func buttonAlpha(ink color.NRGBA, amount float64) color.NRGBA {
 	return ink
 }
 
-// buttonMix linearly interpolates colors in the same way as the reference,
+// buttonMix linearly interpolates colours in the same way as the reference,
 // including alpha. Fully transparent endpoints keep their channels so a ghost
 // button's hover tint fades in over the surrounding surface.
 func buttonMix(from, to color.NRGBA, amount float64) color.NRGBA {

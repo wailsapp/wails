@@ -230,7 +230,7 @@ func cloneComponent(source, name string) (*viewdoc.ProjectComponent, error) {
 func blankComponent(name string) *viewdoc.ProjectComponent {
 	root, err := viewdoc.NewNode("card", "card")
 	if err != nil {
-		panic(err) // the catalog has cards
+		panic(err) // the catalogue has cards
 	}
 	root.Name = ""
 	return &viewdoc.ProjectComponent{Version: viewdoc.SchemaVersion, Type: name, Root: root}

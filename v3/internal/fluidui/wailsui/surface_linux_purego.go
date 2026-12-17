@@ -44,7 +44,7 @@ func surfaceOf(data uintptr) (*surface, *nativeSurface) {
 	return s, s.native
 }
 
-// A private boxed value has no MIME serializer. GTK can transfer it between
+// A private boxed value has no MIME serialiser. GTK can transfer it between
 // windows in this process, but the desktop cannot interpret a workspace token
 // as text, a URI or a file to open. GLib copies and frees the token itself: the
 // functions it is given are its own, not callbacks into Go.

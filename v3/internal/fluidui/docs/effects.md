@@ -23,15 +23,15 @@ button := &australis.Widget{
 }
 ```
 
-Nil `UI.Motion` and nil `Widget.Transition` keep existing instant behavior.
-The default theme uses 140 ms for controls. Hover/focus colors, checkbox checks,
+Nil `UI.Motion` and nil `Widget.Transition` keep existing instant behaviour.
+The default theme uses 140 ms for controls. Hover/focus colours, checkbox checks,
 switch thumb movement, radio marks, press feedback and disclosure arrows interpolate. Tabs and
 toggle groups sharing a parent and nonempty `Group` have a moving selection
 indicator. Timings can be interrupted and reverse from the current value.
 
 Popup widgets fade, translate and zoom from 95% on entry; exit reverses these
 effects. The zoom origin follows the anchor-facing edge after placement. Dialogs
-zoom around their center, sheets translate without zoom, and menus fade. Closing content
+zoom around their centre, sheets translate without zoom, and menus fade. Closing content
 remains paintable until its exit finishes but immediately stops accepting input.
 `Widget.Presence` overrides the theme's 180 ms presence transition.
 
@@ -61,7 +61,7 @@ the browser's `prefers-reduced-motion` media query, or the
 Linux requires `gdbus` and a portal implementing `reduced-motion`; the query has
 a 500 ms timeout. An unavailable preference returns an error. This is a one-shot
 read, not an OS change subscription; applications retain control of the explicit
-preference. The main gallery initializes from it and provides a manual override.
+preference. The main gallery initialises from it and provides a manual override.
 
 Custom hosts advance `UI.AnimationTime` in seconds, call `UI.StepEffects()` after
 input, and repaint when it returns true. The Ebitengine adapter calls it
@@ -106,11 +106,11 @@ Children remain separate and crisp; surfaces do not implicitly clip children.
 `Glass` remains the dedicated backdrop material.
 
 Gradients support two to eight ordered stops, including equal positions for hard
-edges. Coordinates are normalized to the box. A radial gradient uses `(X0,Y0)`
-as its center and positive `(X1,Y1)` as its horizontal/vertical radii. Colors
+edges. Coordinates are normalised to the box. A radial gradient uses `(X0,Y0)`
+as its centre and positive `(X1,Y1)` as its horizontal/vertical radii. Colors
 interpolate in premultiplied sRGB. Fills and borders accept independent paints.
 
-`BoxShadow` has X/Y offset, blur, spread, color and `Inset`, in logical pixels.
+`BoxShadow` has X/Y offset, blur, spread, colour and `Inset`, in logical pixels.
 Up to eight shadows can be layered, first listed on top. Outer shadows exclude
 the box interior; inset shadows appear above the fill and below the border.
 The shader integrates a Gaussian over the rounded shadow shape, using an
@@ -119,7 +119,7 @@ the padding edge, and spread adjusts corner radii using the
 [CSS box-shadow geometry](https://www.w3.org/TR/css-backgrounds-3/#shadow-shape).
 A browser comparison covers both themes and three
 pixel densities; this is a measured approximation, not bit-identical browser
-rasterization.
+rasterisation.
 
 ## Composition and content
 
@@ -129,14 +129,14 @@ fades in one compositing pass. Include all shadows and overflowing content in
 capture bounds. `Composition.FadeBounds` can supply a separate mask rectangle.
 Nested groups apply opacity once, preserving overlapping child alpha. The
 `Transform` type provides `Point` and `InversePoint`. Zero scale means identity,
-rotation is in radians, and composition origins are normalized relative to
+rotation is in radians, and composition origins are normalised relative to
 capture bounds.
 
 Clip scope determines edge compositing. A clip established outside a composition
 masks the completed group once; a clip inside the capture masks each child.
 For two overlapping opaque children at fractional clip coverage `k` and group
 opacity `a`, the resulting alpha is `a*k` for the outer clip and
-`a*(2*k-k*k)` for the inner clip, before render-target quantization. These scopes
+`a*(2*k-k*k)` for the inner clip, before render-target quantisation. These scopes
 agree at coverage zero or one, and can produce different antialiased edge colours.
 `TestGroupOpacityKeepsClipCoverage` checks each scope against independent GPU
 source-over operations and retains exact whole-frame equality at binary coverage.

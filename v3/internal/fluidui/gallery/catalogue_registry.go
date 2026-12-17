@@ -20,7 +20,7 @@ type CatalogueGroup struct {
 
 // CatalogueExample identifies a runnable component preview or gallery section.
 // A section example can demonstrate a composed application/workload as well as
-// primitive controls. Family describes styling, not a second behavior engine.
+// primitive controls. Family describes styling, not a second behaviour engine.
 type CatalogueExample struct {
 	Family             CatalogueFamily
 	Component, Section string
@@ -98,7 +98,7 @@ var catalogueGroups = []CatalogueGroup{
 		{"dynamic-controls", "Dynamic controls"},
 		{"shell", "App shell"}, {"buttons", "Buttons"}, {"hold-confirm", "Hold to confirm"},
 		{"avatars", "Avatar groups"}, {"image-comparison", "Image comparison"}, {"inputs", "Controls"},
-		{"tags", "Tag input"}, {"date-time", "Date & time"}, {"colors", "Color"},
+		{"tags", "Tag input"}, {"date-time", "Date & time"}, {"colors", "Colour"},
 		{"sliders", "Sliders & dials"}, {"menus", "Menus"}, {"icons", "Icons & tools"},
 	}},
 	{"Data & structure", []CatalogueSection{

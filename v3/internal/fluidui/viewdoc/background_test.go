@@ -94,12 +94,12 @@ func TestBackgroundProblems(t *testing.T) {
 		"url(a.png) center":                      `set fit and repeat with background-size`,
 		"url()":                                  `names no image`,
 		"linear-gradient(#000000)":               `needs two to eight colors`,
-		"linear-gradient(1x, #000000, #ffffff)":  `"1x" is not a color`,
+		"linear-gradient(1x, #000000, #ffffff)":  `"1x" is not a colour`,
 		"linear-gradient(to middle, #000, #fff)": `is not a direction`,
 		"linear-gradient(to left right, #000, #fff)": `is not a direction`,
 		"linear-gradient(#000000, #ffffff 120%)":     `is not a stop position`,
 		"linear-gradient(#000000, #ffffff 20px)":     `is not a stop position`,
-		"linear-gradient(#000000, nope)":             `"nope" is not a color`,
+		"linear-gradient(#000000, nope)":             `"nope" is not a colour`,
 		"linear-gradient(#000000, #ffffff":           `is not closed`,
 		"conic-gradient(#000000, #ffffff)":           `use linear-gradient(...) or radial-gradient(...)`,
 		"radial-gradient(closest-side, #000, #fff)":  `is not a shape the renderer can draw`,
@@ -269,7 +269,7 @@ func TestABackgroundLeavesAContainerOnTheWindowsTheme(t *testing.T) {
 	}
 }
 
-// A node's own colors are read as it draws, so they follow a theme it was not compiled
+// A node's own colours are read as it draws, so they follow a theme it was not compiled
 // in, a token from the theme being shown and a plain colour as it is.
 func TestANodesOwnColorsFollowTheTheme(t *testing.T) {
 	light, dark := fluidui.NeutralLight(), fluidui.NeutralDark()
@@ -386,7 +386,7 @@ func TestAControlsRadiusAddsNoBorder(t *testing.T) {
 	}
 }
 
-// A border's color alone keeps a panel's width, and its width alone keeps the color.
+// A border's colour alone keeps a panel's width, and its width alone keeps the colour.
 func TestCardBorderPartsKeepTheOther(t *testing.T) {
 	theme := fluidui.NeutralLight()
 	root := &Node{ID: "root", Type: "column", Children: []*Node{

@@ -98,7 +98,7 @@ func checkRecordingFrame(t *testing.T, data, entry []byte, movi, i int) {
 	r, g, b, _ := frame.At(16, 12).RGBA()
 	channels := []uint32{r, g, b}
 	if channels[i] < 60000 || channels[(i+1)%3] > 5000 || channels[(i+2)%3] > 5000 {
-		t.Fatalf("frame %d has wrong color: %v", i, channels)
+		t.Fatalf("frame %d has wrong colour: %v", i, channels)
 	}
 }
 
@@ -208,7 +208,7 @@ func TestRecordingFFmpeg(t *testing.T) {
 	for i := range 3 {
 		pixel := pixels[i*32*24*3 : i*32*24*3+3]
 		if pixel[i] < 240 || pixel[(i+1)%3] > 15 || pixel[(i+2)%3] > 15 {
-			t.Fatalf("decoded frame %d has wrong color: %v", i, pixel)
+			t.Fatalf("decoded frame %d has wrong colour: %v", i, pixel)
 		}
 	}
 }

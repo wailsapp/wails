@@ -63,7 +63,7 @@ func IconStrokeWidth(weight IconWeight) float64 {
 
 // NewIcon creates a non-interactive NanoUI icon leaf. It uses FluidUI's typed
 // Lucide geometry and DrawIcon path, so it inherits the renderer's round caps,
-// clipping and opacity. A Frame larger than Size centers the symbol in the
+// clipping and opacity. A Frame larger than Size centres the symbol in the
 // square, matching NanoUI's optional icon frame.
 //
 // Icons are decoration by default: they do not take focus or input and are
@@ -106,8 +106,8 @@ func NewIcon(id string, glyph lucide.Icon, props IconProps) fluidui.Element {
 	return element
 }
 
-// paintIcon centers the symbol's Size square inside the element bounds and
-// draws it with the active theme color when no explicit ink is supplied.
+// paintIcon centres the symbol's Size square inside the element bounds and
+// draws it with the active theme colour when no explicit ink is supplied.
 func paintIcon(r *fluidui.Renderer, bounds fluidui.Rect, glyph lucide.Icon, size float64, weight IconWeight, ink color.Color) {
 	if r == nil || !glyph.Valid() || !finitePositive(size) || bounds.W <= 0 || bounds.H <= 0 {
 		return

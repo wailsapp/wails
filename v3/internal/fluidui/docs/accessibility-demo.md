@@ -38,7 +38,7 @@ can select another `.app` path. A failed Go build leaves an existing bundle
 untouched. The script neither bootstraps dependencies nor launches the app.
 Use the native Go toolchain for this machine, without cross-compilation overrides.
 
-This is a local development bundle, with no distribution signing or notarization
+This is a local development bundle, with no distribution signing or notarisation
 step. The macOS-only host and existing Wails cgo requirements still apply.
 Application code continues to use the same `Session.Accessibility` interface.
 
@@ -64,7 +64,7 @@ Run bounded checks directly through the generated bundle to retain console outpu
 - Disable preview to test action rejection. Remove and restore it to test retirement
   of native elements and creation of a fresh semantic identity.
 - Continue past Test scroll reveal to Advanced settings. Space expands or collapses
-  the group; its chevron follows the state. Tab enters Normalize preview audio
+  the group; its chevron follows the state. Tab enters Normalise preview audio
   only while expanded. Its checked value survives collapse and reopening. This
   setting demonstrates retained state; the demo does not process audio.
 - Rename the volume label to see its accessible name update.
@@ -109,23 +109,23 @@ error propagation, opt-out and forwarding the Retina final-screen interface.
 Use the generated bundle with an interactive window, without `-selftest`.
 Record the commit, macOS version, display scale, theme, and VoiceOver modifier,
 Quick Nav and cursor-tracking settings with each result. These steps describe
-checks to perform, not previously verified VoiceOver behavior.
+checks to perform, not previously verified VoiceOver behaviour.
 
-Enable VoiceOver using Command-F5 (function-key behavior can require Fn).
+Enable VoiceOver using Command-F5 (function-key behaviour can require Fn).
 `VO` below means your configured VoiceOver modifier, normally Control-Option or
 Caps Lock. Move through items with VO-Right/Left Arrow; enter a group with
 VO-Shift-Down Arrow and leave with VO-Shift-Up Arrow. VO-Space invokes the current
 item's default action. See Apple's [getting-started guide](https://support.apple.com/guide/voiceover/get-started-with-voiceover-vo4be8816d70/mac)
 and [interaction commands](https://support.apple.com/guide/voiceover/interaction-commands-cpvokys07/mac).
 
-| Check | Expected application behavior; record what VoiceOver actually speaks |
+| Check | Expected application behaviour; record what VoiceOver actually speaks |
 | --- | --- |
 | Find the demo window and navigate its content | Play preview, Reduce background audio, Remember this setting, Output volume and the three action buttons are discoverable. The semantic inspector is excluded. |
 | Activate Play preview with VO-Space | Preview state toggles. The accessible button name remains Play preview; the status text changes. There is no audio playback or live-region announcement guarantee. |
 | Activate the switch and checkbox | Checked state changes and can be read again. The macOS adapter currently exposes the switch as a checkbox role. |
 | Interact with Output volume | Read its current value, adjust up and down, and verify five-point changes and the limits of 0 and 100. Record the keys/actions used, spoken value and help availability. |
 | Navigate the Preview settings group to Test scroll reveal | The last button is in logical reading order while offscreen. Requesting keyboard focus should reveal it; record how VoiceOver cursor tracking behaves separately. Its action appears in Latest event. |
-| Expand Advanced settings, check Normalize preview audio, then collapse and reopen | Expanded/collapsed state follows the trigger. The nested checkbox disappears while collapsed and retains its checked value on reopening. Record the spoken disclosure role/state and keyboard-focus restoration separately. |
+| Expand Advanced settings, check Normalise preview audio, then collapse and reopen | Expanded/collapsed state follows the trigger. The nested checkbox disappears while collapsed and retains its checked value on reopening. Record the spoken disclosure role/state and keyboard-focus restoration separately. |
 | Activate Rename label, then revisit the slider | Its accessible name follows the visible label. |
 | Activate Disable preview, then revisit Play preview | It remains discoverable as disabled; activation does not change playback state. Enable it again. |
 | Remove preview, then restore it | The removed control disappears from navigation; the restored control is discoverable and actionable. Old references must not activate it. |
@@ -147,14 +147,14 @@ state after the walkthrough.
 ## Remaining acceptance work
 
 The smoke check calls in-process AppKit APIs, including host focused-element
-forwarding and hit-testing the preview button at its screen center. Separately, external CUA AX-client checks on macOS 26.4.1 discovered
+forwarding and hit-testing the preview button at its screen centre. Separately, external CUA AX-client checks on macOS 26.4.1 discovered
 the demo's controls, pressed the preview button, incremented the slider, and
 verified that Tab identifies the button/switch as focused and Space toggles the
 switch. The bundle command above makes the same app identity and Retina metadata
 used by those external checks reproducible.
 
 These checks do **not** prove completed VoiceOver support.
-VoiceOver reading order, focus announcements, resize/move behavior through an
+VoiceOver reading order, focus announcements, resize/move behaviour through an
 external client, VoiceOver-driven scroll reveal, and an explicit reduced-motion demonstration
 remain to be validated or added. Windows UIA and Linux AT-SPI host adapters are implemented; their
 runtime and spoken acceptance are described in the platform guides. This demo must not be presented as complete screen-reader support.
@@ -176,7 +176,7 @@ time, so no separate change handler keeps descriptions in sync. Add these states
 to the manual VoiceOver walkthrough above; the native selftest checks publication,
 not what VoiceOver speaks.
 
-The built-in keyboard rings now use full theme color at settled focus. The light
+The built-in keyboard rings now use full theme colour at settled focus. The light
 palette ring was darkened so it is clearly visible as well. Scroll-reveal margins
 are unchanged; use the focused Test scroll reveal button to check all four
 light/dark and 1×/2× combinations. See the [focus contrast measurements](accessibility.md#keyboard-focus-contrast)

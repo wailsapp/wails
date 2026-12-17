@@ -276,7 +276,7 @@ func innerTarget(nodeType, key string, active []string) (BindingTarget, bool) {
 	return BindingTarget{Name: key, Kind: BindingKind(spec.Props[index].Type)}, true
 }
 
-// BindingKind turns a type from a component file or the catalog into a value kind.
+// BindingKind turns a type from a component file or the catalogue into a value kind.
 func BindingKind(propertyType string) string {
 	switch propertyType {
 	case KindBool:

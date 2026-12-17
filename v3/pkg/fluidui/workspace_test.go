@@ -196,7 +196,7 @@ func TestPointerDragGroupOntoCenterMergesTabs(t *testing.T) {
 	app.PointerUp(ex, ey)
 	root := w.Layout().Root
 	if root.Axis != "" || len(root.Tabs) != 3 {
-		t.Fatalf("center drop did not merge all tabs into one group: %+v", root)
+		t.Fatalf("centre drop did not merge all tabs into one group: %+v", root)
 	}
 }
 

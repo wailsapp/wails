@@ -74,7 +74,7 @@ func cloneGrid(style *GridStyle) *GridStyle {
 }
 
 // Bounding axes also bounds sparse placement and rejects accidentally enormous
-// serialized layouts before constructing occupancy or track arrays.
+// serialised layouts before constructing occupancy or track arrays.
 const maxGridTracks = 4096
 
 func validateGrid(w *Widget) error {

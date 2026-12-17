@@ -102,7 +102,7 @@ func (s *surface) inputMessage(msg uint32, w, l uintptr) bool {
 			return false
 		}
 		s.input = append(s.input, gpu.HostInput{Kind: "key", Key: int(key), Down: msg == 0x100 || msg == 0x104})
-		// Let Windows retain Alt+F4 and native system-menu behavior.
+		// Let Windows retain Alt+F4 and native system-menu behaviour.
 		return msg != 0x104 && msg != 0x105
 	case 0x102: // WM_CHAR carries UTF-16, not Unicode scalar values.
 		u := uint16(w)

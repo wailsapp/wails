@@ -348,7 +348,7 @@ func inputGroupTextWeight(w *Widget) int {
 }
 
 // Clicking decorative addons focuses the adjacent input; embedded buttons keep
-// their own click and keyboard behavior.
+// their own click and keyboard behaviour.
 func (ui *UI) inputGroupPointerDown(x, y float64) bool {
 	if hit := ui.hit(x, y); hit != nil && hit.Kind != InputGroupAddonKind {
 		return false

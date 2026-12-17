@@ -80,7 +80,7 @@ type Geocoder interface {
 // PhotonOptions configures the Photon geocoder. Photon (photon.komoot.io) is an
 // OpenStreetMap-based search service with an autocomplete-friendly API. Public
 // instances have fair-use limits; production applications should host or
-// license a suitable endpoint.
+// licence a suitable endpoint.
 type PhotonOptions struct {
 	Endpoint   string
 	Language   string
@@ -459,7 +459,7 @@ func hasWordPrefix(value, query string) bool {
 }
 
 // MergePlaces combines result lists in order, removing duplicates by ID and by
-// normalized label. It is how instant local suggestions are merged with a live
+// normalised label. It is how instant local suggestions are merged with a live
 // geocoder without moving local matches down.
 func MergePlaces(groups ...[]Place) []Place {
 	var merged []Place

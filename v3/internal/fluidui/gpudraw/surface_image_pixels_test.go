@@ -111,7 +111,7 @@ func TestSurfaceImageRoundedCorners(t *testing.T) {
 				t.Fatalf("image escaped its rounded corner: %v", p)
 			}
 			// the corner's edge is antialiased: the diagonal goes from clear to solid
-			// through a covered pixel, as a color fill's does
+			// through a covered pixel, as a colour fill's does
 			var coverage []int
 			for i := 0; i < s(10); i++ {
 				coverage = append(coverage, c.at(s(8)+i, s(8)+i)[3])
@@ -166,7 +166,7 @@ func TestSurfaceColorShowsThroughGradient(t *testing.T) {
 		t.Fatal(err)
 	}
 	if p := c.at(16, 0); p[1] < 240 || p[3] != 255 {
-		t.Fatalf("top of the scrim shows the color: %v", p)
+		t.Fatalf("top of the scrim shows the colour: %v", p)
 	}
 	if p := c.at(16, 31); p[1] > 15 || p[3] != 255 {
 		t.Fatalf("bottom of the scrim: %v", p)
@@ -252,7 +252,7 @@ func TestSurfaceImageTiles(t *testing.T) {
 }
 
 // A texel read from past the image is whatever the texture holds there, usually
-// nothing. Under an opaque tile anything but its own color is that, so every pixel is
+// nothing. Under an opaque tile anything but its own colour is that, so every pixel is
 // compared, across seams that fall at every multiple of the tile's side.
 func TestSurfaceTileHasNoSeams(t *testing.T) {
 	ink, under := color.NRGBA{R: 0xf3, G: 0x40, B: 0x20, A: 255}, color.NRGBA{B: 255, A: 255}
@@ -484,8 +484,8 @@ func TestRadialGradientReachesTheCorners(t *testing.T) {
 	if p := c.at(0, 0); p[0] < 245 {
 		t.Fatalf("corner: %v", p)
 	}
-	// the ellipse has the box's shape, so a pixel's value is its normalized distance
-	// from the center over the normalized radius, measured at the pixel's centre
+	// the ellipse has the box's shape, so a pixel's value is its normalised distance
+	// from the centre over the normalised radius, measured at the pixel's centre
 	for _, at := range [][2]int{{24, 24}, {48, 12}, {72, 36}} {
 		dx, dy := (float64(at[0])+.5-48)/96, (float64(at[1])+.5-24)/48
 		want := 255 * math.Hypot(dx, dy) / (math.Sqrt2 / 2)
@@ -508,7 +508,7 @@ func TestCircleGradientIsRoundInAWideBox(t *testing.T) {
 	}
 	want := 16 / math.Hypot(48, 24) * 255
 	if math.Abs(float64(across)-want) > 4 {
-		t.Fatalf("at 16px from the center: %d, want %.1f", across, want)
+		t.Fatalf("at 16px from the centre: %d, want %.1f", across, want)
 	}
 }
 

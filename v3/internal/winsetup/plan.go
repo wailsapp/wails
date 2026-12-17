@@ -50,7 +50,7 @@ type Config struct {
 	InstallDirectory string `json:"installDirectory,omitempty"`
 	StartMenu        bool   `json:"startMenu"`
 	Desktop          bool   `json:"desktop"`
-	// License is the name of the license file in the payload, which is shown and has
+	// License is the name of the licence file in the payload, which is shown and has
 	// to be accepted before anything is installed.
 	License      string        `json:"license,omitempty"`
 	Associations []Association `json:"associations,omitempty"`

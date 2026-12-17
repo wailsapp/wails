@@ -55,7 +55,7 @@ type RenderOptions struct {
 	// SystemInfo overrides system-info fields the compiler cannot know.
 	SystemInfo map[string]string
 	// ColorPickers receives each color-picker node's live picker, keyed by node
-	// ID, so a host can set its color. OnColorChange reports the user's edits.
+	// ID, so a host can set its colour. OnColorChange reports the user's edits.
 	ColorPickers  map[string]*fluidui.ColorPicker
 	OnColorChange func(nodeID string, value color.NRGBA)
 	// DesignPanes names, by tabs or carousel node, the child the canvas shows.

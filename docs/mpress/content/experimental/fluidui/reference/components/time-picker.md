@@ -88,7 +88,7 @@ TimeOfDay is a wall-clock time without a date or location. Fields are validated 
 type TimePrecision string
 ```
 
-TimePrecision selects the smallest unit a time picker edits and displays. Lower units are normalized to zero, so an hour-precision value always has zero minutes and seconds.
+TimePrecision selects the smallest unit a time picker edits and displays. Lower units are normalised to zero, so an hour-precision value always has zero minutes and seconds.
 
 ```go
 const (

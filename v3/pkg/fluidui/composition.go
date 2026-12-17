@@ -7,14 +7,14 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui/animations"
 )
 
-// Transform acts around a normalized origin in the supplied bounds. Translation
+// Transform acts around a normalised origin in the supplied bounds. Translation
 // is in logical pixels and rotation is in radians. Zero scale means identity;
 // use Opacity to hide a group. The zero transform is identity.
 type Transform struct {
 	X, Y, ScaleX, ScaleY, Rotation float64
 	OriginX, OriginY               float64
 	// Angles are radians; Perspective is camera distance in logical pixels.
-	// Zero perspective is orthographic. Z translates toward the camera.
+	// Zero perspective is orthographic. Z translates towards the camera.
 	SkewX, SkewY, RotationX, RotationY, Perspective, Z float64
 	BackfaceHidden                                     bool
 }
@@ -78,7 +78,7 @@ type Composition struct {
 	// Wipe reveals the composed group through a moving mask. Nil keeps the
 	// ordinary opacity and edge-fade composition.
 	Wipe *animations.Wipe
-	// Filter applies blur, brightness, saturation, contrast, grayscale and
+	// Filter applies blur, brightness, saturation, contrast, greyscale and
 	// sepia to the composed group. The zero value is neutral.
 	Filter Filter
 	Shader *TransitionShaderEffect

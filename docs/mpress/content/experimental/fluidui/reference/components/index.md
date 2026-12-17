@@ -25,8 +25,8 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![Three outlined toggle buttons in a row, Bold, Italic (pressed) and an icon-only Underline, above a line saying Bold is off](/assets/fluidui/reference/toggle-light.webp?theme=light)
 ---
 [Toggle group](/experimental/fluidui/reference/components/toggle-group/)
-![A joined row of three outlined toggles with icons, Left (pressed and tinted), Center and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed](/assets/fluidui/reference/toggle-group-dark.webp?theme=dark)
-![A joined row of three outlined toggles with icons, Left (pressed and tinted), Center and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed](/assets/fluidui/reference/toggle-group-light.webp?theme=light)
+![A joined row of three outlined toggles with icons, Left (pressed and tinted), Centre and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed](/assets/fluidui/reference/toggle-group-dark.webp?theme=dark)
+![A joined row of three outlined toggles with icons, Left (pressed and tinted), Centre and Right, above the line Alignment: left, and a second row of Bold, Italic and Underline with Bold and Italic pressed](/assets/fluidui/reference/toggle-group-light.webp?theme=light)
 ---
 [Hold to confirm](/experimental/fluidui/reference/components/hold-to-confirm/)
 ![A red Delete project button above a line saying Press and hold to delete](/assets/fluidui/reference/hold-to-confirm-dark.webp?theme=dark)
@@ -117,8 +117,8 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [Color picker](/experimental/fluidui/reference/components/color-picker/)
-![A color picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)
-![A color picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED](/assets/fluidui/reference/color-picker-light.webp?theme=light)
+![A colour picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)
+![A colour picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED](/assets/fluidui/reference/color-picker-light.webp?theme=light)
 @end
 
 ## Display
@@ -289,8 +289,8 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A tall sidebar headed Acme listing Inbox, Projects, Calendar and Settings with Inbox active and a footer reading Signed in as Alex, beside a line of text saying to pick a destination](/assets/fluidui/reference/sidebar-light.webp?theme=light)
 ---
 [Source list](/experimental/fluidui/reference/components/source-list/)
-![A tinted sidebar with a Favorites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection](/assets/fluidui/reference/source-list-dark.webp?theme=dark)
-![A tinted sidebar with a Favorites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection](/assets/fluidui/reference/source-list-light.webp?theme=light)
+![A tinted sidebar with a Favourites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection](/assets/fluidui/reference/source-list-dark.webp?theme=dark)
+![A tinted sidebar with a Favourites section holding Recents, Documents and Downloads and a Locations section holding Macintosh HD and Cloud, with Recents selected, beside the name of the selection](/assets/fluidui/reference/source-list-light.webp?theme=light)
 ---
 [Carousel](/experimental/fluidui/reference/components/carousel/)
 ![A card titled Mountains, Photo 1 of 4, in a carousel, with a round previous and a round next arrow button on either side of it](/assets/fluidui/reference/carousel-dark.webp?theme=dark)
@@ -357,16 +357,16 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A scrolling list of numbered log lines in a monospaced face with a line below saying which one](/assets/fluidui/reference/virtual-list-light.webp?theme=light)
 ---
 [Virtual grid](/experimental/fluidui/reference/components/virtual-grid/)
-![A grid of photo cards, each with a colored preview and a file name, one card selected and a line below saying which](/assets/fluidui/reference/virtual-grid-dark.webp?theme=dark)
-![A grid of photo cards, each with a colored preview and a file name, one card selected and a line below saying which](/assets/fluidui/reference/virtual-grid-light.webp?theme=light)
+![A grid of photo cards, each with a coloured preview and a file name, one card selected and a line below saying which](/assets/fluidui/reference/virtual-grid-dark.webp?theme=dark)
+![A grid of photo cards, each with a coloured preview and a file name, one card selected and a line below saying which](/assets/fluidui/reference/virtual-grid-light.webp?theme=light)
 ---
 [Chart](/experimental/fluidui/reference/components/chart/)
 ![A bar chart of monthly visits for six months, with a blue Web bar and a second Mobile bar for each month, a legend, and a line below it](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![A bar chart of monthly visits for six months, with a blue Web bar and a second Mobile bar for each month, a legend, and a line below it](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
 [Inspector list](/experimental/fluidui/reference/components/inspector-list/)
-![A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one color with a blue swatch and one declaration crossed out](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
-![A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one color with a blue swatch and one declaration crossed out](/assets/fluidui/reference/inspector-list-light.webp?theme=light)
+![A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one colour with a blue swatch and one declaration crossed out](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
+![A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one colour with a blue swatch and one declaration crossed out](/assets/fluidui/reference/inspector-list-light.webp?theme=light)
 ---
 [Outline view](/experimental/fluidui/reference/components/outline-view/)
 ![An outline of an HTML document with html, body and main open, each element drawn as a tag, and a line below saying which element is selected](/assets/fluidui/reference/outline-view-dark.webp?theme=dark)
@@ -381,8 +381,8 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A grid of cells in which red cells form a heart, with a line below saying which row and column is under the pointer](/assets/fluidui/reference/pixel-grid-light.webp?theme=light)
 ---
 [Force graph](/experimental/fluidui/reference/components/force-graph/)
-![A graph of seven Go packages as colored circles joined by lines, with the server package selected and a line below naming it](/assets/fluidui/reference/force-graph-dark.webp?theme=dark)
-![A graph of seven Go packages as colored circles joined by lines, with the server package selected and a line below naming it](/assets/fluidui/reference/force-graph-light.webp?theme=light)
+![A graph of seven Go packages as coloured circles joined by lines, with the server package selected and a line below naming it](/assets/fluidui/reference/force-graph-dark.webp?theme=dark)
+![A graph of seven Go packages as coloured circles joined by lines, with the server package selected and a line below naming it](/assets/fluidui/reference/force-graph-light.webp?theme=light)
 ---
 [Flow](/experimental/fluidui/reference/components/flow/)
 ![A workflow canvas on a dotted background with a Webhook node linked to Validate and Save nodes, which both link to a Notify node, with arrows and a label on one line](/assets/fluidui/reference/flow-dark.webp?theme=dark)
@@ -397,8 +397,8 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A Markdown document with a Getting started heading, a link, a two-column table of commands, a Go code block, and a line below for the last link](/assets/fluidui/reference/markdown-view-light.webp?theme=light)
 ---
 [Text view](/experimental/fluidui/reference/components/text-view/)
-![A Go source file with line numbers and syntax-colored keywords, strings and function calls](/assets/fluidui/reference/text-view-dark.webp?theme=dark)
-![A Go source file with line numbers and syntax-colored keywords, strings and function calls](/assets/fluidui/reference/text-view-light.webp?theme=light)
+![A Go source file with line numbers and syntax-coloured keywords, strings and function calls](/assets/fluidui/reference/text-view-dark.webp?theme=dark)
+![A Go source file with line numbers and syntax-coloured keywords, strings and function calls](/assets/fluidui/reference/text-view-light.webp?theme=light)
 ---
 [Rich text editor](/experimental/fluidui/reference/components/rich-text-editor/)
 ![An editor holding release notes with a heading, a paragraph with bold and italic words, and a bulleted list, with a character count below](/assets/fluidui/reference/rich-text-editor-dark.webp?theme=dark)
@@ -473,8 +473,8 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![Two reasoning rows: an open Thought row with two paragraphs of Markdown, and a Thinking row that is still running](/assets/fluidui/reference/reasoning-light.webp?theme=light)
 ---
 [Tool call](/experimental/fluidui/reference/components/tool-call/)
-![Four tool call rows: a finished Read, an open Edit with a colored diff, a running Bash row and a failed Bash row](/assets/fluidui/reference/tool-call-dark.webp?theme=dark)
-![Four tool call rows: a finished Read, an open Edit with a colored diff, a running Bash row and a failed Bash row](/assets/fluidui/reference/tool-call-light.webp?theme=light)
+![Four tool call rows: a finished Read, an open Edit with a coloured diff, a running Bash row and a failed Bash row](/assets/fluidui/reference/tool-call-dark.webp?theme=dark)
+![Four tool call rows: a finished Read, an open Edit with a coloured diff, a running Bash row and a failed Bash row](/assets/fluidui/reference/tool-call-light.webp?theme=light)
 ---
 [Work group](/experimental/fluidui/reference/components/work-group/)
 ![A folded work group reading Ran 2 commands and read 2 files, above an open running group that shows a finished Read and a running go test](/assets/fluidui/reference/work-group-dark.webp?theme=dark)

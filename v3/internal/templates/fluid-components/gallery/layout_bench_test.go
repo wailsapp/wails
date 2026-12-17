@@ -6,7 +6,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// Measure the real gallery's layout tree without font rasterization, GPU work,
+// Measure the real gallery's layout tree without font rasterisation, GPU work,
 // or presentation. Native resize profiling measures those separate costs.
 func BenchmarkGalleryResizeLayout(b *testing.B) {
 	d, err := New(false)

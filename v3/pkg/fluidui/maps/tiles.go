@@ -111,7 +111,7 @@ func (s TileSource) URL(t TileID) string {
 	return url
 }
 
-// TileProvider loads one raster tile. Implementations should honor the context
+// TileProvider loads one raster tile. Implementations should honour the context
 // deadline and return an error for non-success responses.
 type TileProvider interface {
 	Tile(ctx context.Context, id TileID) (image.Image, error)
@@ -260,7 +260,7 @@ func NewTileLoader(provider TileProvider, options TileLoaderOptions) *TileLoader
 	return &TileLoader{provider: provider, options: options, entries: make(map[TileID]*tileEntry)}
 }
 
-// Options returns the loader's normalized options.
+// Options returns the loader's normalised options.
 func (l *TileLoader) Options() TileLoaderOptions { return l.options }
 
 // Image returns a decoded tile, if cached, and marks it recently used.

@@ -6,13 +6,13 @@ implementation feeds two renderers:
 - [`fluidui.NewMap`](../fluidui/map.go) / [`fluidui.NewMap`](../../../pkg/fluidui/map_widget.go) draws the
   scene natively through the FluidUI canvas. Tiles load asynchronously, pan and
   zoom are retained interactions, and city fly-to is animated.
-- [`maps.HTML`](../../../pkg/fluidui/maps/html.go) serializes the same scene as a
+- [`maps.HTML`](../../../pkg/fluidui/maps/html.go) serialises the same scene as a
   script-free HTML document. The optional
   [ASMR integration](../integrations/asmr/map.go) renders that document with the
   HTML renderer, including embedded tile data URLs and markers.
 
 Renderer-neutral values and algorithms live in [`shared/maps`](../../../pkg/fluidui/maps), while presentation
-stays with the host. The native painter, the HTML serializer and the software
+stays with the host. The native painter, the HTML serialiser and the software
 renderer consume the same tile placements and marker points.
 
 ## Run the city example
@@ -66,7 +66,7 @@ CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-maps
 | HTML renderer | `HTML`, `HTMLOptions`, `DarkHTMLTheme`, `LightHTMLTheme` |
 
 A camera is immutable; methods return copies. `Camera.Normalized` clamps the
-center, zoom and viewport, so a zero value is safe. A scene chooses the tile
+centre, zoom and viewport, so a zero value is safe. A scene chooses the tile
 level with `floor(zoom)`, repeats the world at low zoom, wraps tiles across the
 antimeridian, and reports placements in screen coordinates:
 
@@ -101,7 +101,7 @@ The native map warms one tile beyond each viewport edge, followed by the next
 higher zoom level over that area. Visible tiles load first; warming waits until
 they have images or a recorded error and uses at most two background slots.
 The default native cache holds 384 tiles. A smaller host-provided cache limits
-the warm set, with edge tiles prioritized over zoom children. Tile IDs are
+the warm set, with edge tiles prioritised over zoom children. Tile IDs are
 deduplicated across wrapped worlds, latitude stays within the tile grid, and
 warming stops at the source/camera maximum zoom. Static HTML exports still
 request only their visible tiles.
@@ -130,7 +130,7 @@ matches with network results while preserving local order.
 `SearchSession` runs the latest query, cancels stale requests, discards late
 responses and exposes results through `Poll`. It does not debounce; the example
 waits 240 ms after the last keystroke before calling it. Public Photon instances
-have fair-use limits; production applications should self-host or license an
+have fair-use limits; production applications should self-host or licence an
 endpoint.
 
 ## Native map
@@ -173,9 +173,9 @@ Interactions:
 
 - drag to pan; wheel scroll zooms around the cursor; double-click zooms;
 - the top-right controls zoom in, zoom out and fit markers;
-- `+`/`=` and `-` zoom, arrow keys pan, `Home`/`0` fit, `Enter` centers the
+- `+`/`=` and `-` zoom, arrow keys pan, `Home`/`0` fit, `Enter` centres the
   selected/visible marker, `Escape` cancels a fly-to;
-- the canvas is an accessible group whose label includes the center, zoom and
+- the canvas is an accessible group whose label includes the centre, zoom and
   marker summary.
 
 Tiles paint as they arrive; missing tiles show a placeholder and a bounded

@@ -28,7 +28,7 @@ Native diffs render in FluidUI.
 `
 
 func (d *Demo) unifiedPatch() fluidui.Element {
-	return section("unified-patch", "Unified Patches", "Import, apply and serialize review diffs without external tools", 560, 400, d.patchCaption())
+	return section("unified-patch", "Unified Patches", "Import, apply and serialise review diffs without external tools", 560, 400, d.patchCaption())
 }
 
 func (d *Demo) addUnifiedPatch() error {

@@ -72,7 +72,7 @@ func TestTokenRangesAndCache(t *testing.T) {
 	}
 	d.SetText(source, Plain)
 	if len(d.AppendSpans(nil, 0, len(source))) != 0 {
-		t.Fatal("plain text retained colors")
+		t.Fatal("plain text retained colours")
 	}
 }
 

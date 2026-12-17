@@ -35,7 +35,7 @@ updates the first item, calls `FinishRefresh`, and springs back. The gallery
 simulates completion in its paint callback; applications should drain background
 results in their update loop. All UI calls and callbacks belong on that goroutine.
 
-## Behavior and state
+## Behaviour and state
 
 - Nil `ScrollArea` options select smooth wheel/key movement and automatic
   elasticity. Precise gestures follow the finger without additional easing.
@@ -95,7 +95,7 @@ moves beneath it. At a scroll boundary it may pass to an ancestor, but it does
 not jump to a newly arrived child or overlapping sibling. Pointer movement,
 deliberate activation or the idle interval starts a new target selection.
 
-| Input source | Adapter behavior |
+| Input source | Adapter behaviour |
 | --- | --- |
 | macOS trackpad | Preserves logical point deltas, finger phases and OS momentum through the existing pure-Go Cocoa event path. It consumes native momentum once, without adding a second fling. |
 | Windows/Linux wheel | Converts ticks to 40 logical pixels, then uses shared easing, elasticity and idle release. Shift converts vertical input to horizontal. |
@@ -115,4 +115,4 @@ The input and presentation changes are in `gpu`.
 
 Set `ScrollAreaOptions.AnchorOnResize` to preserve the first visible descendant's vertical position when the application viewport changes size. The gallery enables this for responsive reflow. The default retains absolute scroll offsets.
 
-Anchoring uses layout coordinates and stops at nested scroll viewports. It preserves active gestures, velocity and their shifted destinations; it does not reveal whichever control has keyboard focus. Explicit scrolling from a layout callback takes priority. At content boundaries the offset still clamps, and a page already at the top remains there. Ordinary layout passes at the same viewport size retain their existing behavior.
+Anchoring uses layout coordinates and stops at nested scroll viewports. It preserves active gestures, velocity and their shifted destinations; it does not reveal whichever control has keyboard focus. Explicit scrolling from a layout callback takes priority. At content boundaries the offset still clamps, and a page already at the top remains there. Ordinary layout passes at the same viewport size retain their existing behaviour.
