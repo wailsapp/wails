@@ -89,16 +89,18 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 	// SMAppService.mainAppService cannot pass arguments, so honour them with a
 	// LaunchAgent, which a sandboxed app cannot write.
 	if len(opts.Arguments) > 0 && !appSandboxed() {
-		if err := a.enableLaunchAgent(opts); err != nil {
+		path, err := a.writeLaunchAgent(opts)
+		if err != nil {
 			return err
 		}
+		cleanupErr := a.removeLaunchAgents(path)
 		if err := smAppServiceUnregisterFn(); err != nil &&
 			!errors.Is(err, errSMAppServiceUnavailable) &&
 			!errors.Is(err, errSMAppServiceNotRegistered) {
 			// Roll back so the app isn't registered twice.
 			return errors.Join(fmt.Errorf("SMAppService unregister: %w", err), a.removeLaunchAgents(""))
 		}
-		return nil
+		return cleanupErr
 	}
 	if len(opts.Arguments) > 0 && a.app != nil {
 		a.app.warning("autostart: Arguments are ignored under the App Sandbox; use Autostart.LaunchedAtLogin to detect a login launch")
@@ -206,16 +208,26 @@ func (a *darwinAutostart) defaultLabel() string {
 }
 
 func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
-	exe, err := resolvedExecutable()
+	path, err := a.writeLaunchAgent(opts)
 	if err != nil {
 		return err
+	}
+	// A plist left under an earlier Identifier would launch the app a second time.
+	return a.removeLaunchAgents(path)
+}
+
+// writeLaunchAgent writes and loads the plist for opts and returns its path.
+func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (string, error) {
+	exe, err := resolvedExecutable()
+	if err != nil {
+		return "", err
 	}
 	dir, err := a.launchAgentsDir()
 	if err != nil {
-		return err
+		return "", err
 	}
 	if err := os.MkdirAll(dir, 0755); err != nil {
-		return fmt.Errorf("autostart: create LaunchAgents dir: %w", err)
+		return "", fmt.Errorf("autostart: create LaunchAgents dir: %w", err)
 	}
 	label := opts.Identifier
 	if label == "" {
@@ -224,15 +236,14 @@ func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
 	path := filepath.Join(dir, label+".plist")
 	body, err := launchAgentPlist(label, exe, opts.Arguments)
 	if err != nil {
-		return err
+		return "", err
 	}
 	if err := writeFileAtomic(path, body, 0644); err != nil {
-		return fmt.Errorf("autostart: write plist: %w", err)
+		return "", fmt.Errorf("autostart: write plist: %w", err)
 	}
 	// Best-effort: activate immediately for the current GUI session.
 	_ = launchctlBootstrap(path)
-	// A plist left under an earlier Identifier would launch the app a second time.
-	return a.removeLaunchAgents(path)
+	return path, nil
 }
 
 // removeLaunchAgents removes every LaunchAgent for the current executable

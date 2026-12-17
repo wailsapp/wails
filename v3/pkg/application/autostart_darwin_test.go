@@ -301,3 +301,28 @@ func TestDarwinAutostartCleanupFailureRollsBackSMAppService(t *testing.T) {
 		t.Error("expected the original LaunchAgent to remain")
 	}
 }
+
+func TestDarwinAutostartArgumentsCleanupFailureStillUnregistersSMAppService(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	_, unregistered := stubSMAppService(t, false)
+
+	dir := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents")
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	// Writable but not listable: the plist is written, the cleanup scan fails.
+	if err := os.Chmod(dir, 0300); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(dir, 0755) })
+
+	if err := a.enable(AutostartOptions{Identifier: "com.example.a", Arguments: []string{"--hidden"}}); err == nil {
+		t.Fatal("enable returned nil while the LaunchAgents dir could not be read")
+	}
+	if *unregistered != 1 {
+		t.Errorf("unregister=%d, want 1 so SMAppService doesn't also launch the app", *unregistered)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "com.example.a.plist")); err != nil {
+		t.Errorf("expected the new LaunchAgent to stay: %v", err)
+	}
+}
