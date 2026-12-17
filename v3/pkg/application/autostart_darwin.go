@@ -143,17 +143,17 @@ func (a *darwinAutostart) disable() error {
 // relaunchOnLoginDisabled is only read and written on the main thread.
 var relaunchOnLoginDisabled bool
 
-// syncRelaunchOnLogin stops "Reopen windows" restoring the app at login while it is
-// an SMAppService login item, so the login item launches it and LaunchedAtLogin is set.
+// syncRelaunchOnLogin stops "Reopen windows" restoring the app at login while autostart
+// is registered, so only the registration launches it and LaunchedAtLogin is set.
 func (a *darwinAutostart) syncRelaunchOnLogin() {
 	if !runningFromAppBundle() {
 		return
 	}
 	a.app.dispatchOnMainThread(func() {
-		registered, _ := smAppServiceIsEnabled()
-		if registered != relaunchOnLoginDisabled {
-			relaunchOnLoginDisabled = registered
-			setRelaunchOnLoginDisabled(registered)
+		st, _ := a.status()
+		if st.Enabled != relaunchOnLoginDisabled {
+			relaunchOnLoginDisabled = st.Enabled
+			setRelaunchOnLoginDisabled(st.Enabled)
 		}
 	})
 }
@@ -220,7 +220,7 @@ func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
 	return a.removeLaunchAgents(path)
 }
 
-// writeLaunchAgent writes and loads the plist for opts and returns its path.
+// writeLaunchAgent writes the plist for opts and returns its path.
 func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (string, error) {
 	exe, err := resolvedExecutable()
 	if err != nil {
@@ -245,8 +245,7 @@ func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (string, error
 	if err := writeFileAtomic(path, body, 0644); err != nil {
 		return "", fmt.Errorf("autostart: write plist: %w", err)
 	}
-	// Best-effort: activate immediately for the current GUI session.
-	_ = launchctlBootstrap(path)
+	// Not bootstrapped: with RunAtLoad that would start a second instance now.
 	return path, nil
 }
 
@@ -262,7 +261,7 @@ func (a *darwinAutostart) removeLaunchAgents(keep string) error {
 		if path == keep {
 			continue
 		}
-		_ = launchctlBootout(path)
+		// Not booted out: that would SIGTERM an instance the agent launched.
 		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
 			errs = append(errs, fmt.Errorf("autostart: remove plist: %w", err))
 		}
@@ -338,22 +337,6 @@ func darwinMajorVersion() (int, error) {
 		ver = ver[:i]
 	}
 	return strconv.Atoi(ver)
-}
-
-// launchctlBootstrap loads a plist into the current GUI session. Best effort —
-// errors are ignored (the plist will still be picked up at next login).
-//
-// Indirected through a package-level variable so unit tests can replace it
-// with a no-op: a test plist with RunAtLoad=true that successfully bootstraps
-// would respawn the test binary recursively.
-var launchctlBootstrap = func(plistPath string) error {
-	target := fmt.Sprintf("gui/%d", os.Getuid())
-	return exec.Command("launchctl", "bootstrap", target, plistPath).Run()
-}
-
-var launchctlBootout = func(plistPath string) error {
-	target := fmt.Sprintf("gui/%d", os.Getuid())
-	return exec.Command("launchctl", "bootout", target, plistPath).Run()
 }
 
 // --- plist marshalling ------------------------------------------------------

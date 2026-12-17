@@ -12,21 +12,10 @@ import (
 // newDarwinAutostartForTest builds an impl rooted at a temp HOME with a known
 // Options.Name. The returned impl always uses the LaunchAgent fallback path
 // (running under `go test` we're not in a .app bundle, so SMAppService is
-// skipped). Also stubs out launchctlBootstrap/Bootout — otherwise a successful
-// bootstrap would respawn the test binary via launchd (RunAtLoad=true) and
-// recurse.
+// skipped).
 func newDarwinAutostartForTest(t *testing.T, name string) *darwinAutostart {
 	t.Helper()
 	t.Setenv("HOME", t.TempDir())
-
-	origBootstrap := launchctlBootstrap
-	origBootout := launchctlBootout
-	launchctlBootstrap = func(string) error { return nil }
-	launchctlBootout = func(string) error { return nil }
-	t.Cleanup(func() {
-		launchctlBootstrap = origBootstrap
-		launchctlBootout = origBootout
-	})
 
 	app := &App{options: Options{Name: name}}
 	return &darwinAutostart{app: app}
@@ -279,6 +268,7 @@ func TestDarwinAutostartIdentifierChangeLeavesOneLaunchAgent(t *testing.T) {
 }
 
 func TestDarwinAutostartCleanupFailureRollsBackSMAppService(t *testing.T) {
+	skipIfRoot(t)
 	a := newDarwinAutostartForTest(t, "Test App")
 	registered, unregistered := stubSMAppService(t, false)
 
@@ -303,6 +293,7 @@ func TestDarwinAutostartCleanupFailureRollsBackSMAppService(t *testing.T) {
 }
 
 func TestDarwinAutostartArgumentsCleanupFailureStillUnregistersSMAppService(t *testing.T) {
+	skipIfRoot(t)
 	a := newDarwinAutostartForTest(t, "Test App")
 	_, unregistered := stubSMAppService(t, false)
 
@@ -329,4 +320,11 @@ func TestDarwinAutostartArgumentsCleanupFailureStillUnregistersSMAppService(t *t
 
 func launchAgentsDirForTest() string {
 	return filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents")
+}
+
+// skipIfRoot skips tests that rely on directory permissions, which root ignores.
+func skipIfRoot(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("directory permissions don't apply to root")
+	}
 }

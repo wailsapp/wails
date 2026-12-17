@@ -63,12 +63,8 @@ func (am *AutostartManager) Status() (AutostartStatus, error) {
 	return am.impl.status()
 }
 
-// LaunchedAtLogin reports whether this process was started by the
-// application's autostart registration. It is accurate from the
-// ApplicationStarted event onwards.
-//
-// macOS only. On Windows and Linux it returns false; pass a flag in
-// AutostartOptions.Arguments and check os.Args instead.
+// LaunchedAtLogin reports whether autostart launched this process, from ApplicationStarted
+// onwards. macOS only; elsewhere pass a flag in AutostartOptions.Arguments.
 func (am *AutostartManager) LaunchedAtLogin() bool {
 	return am.impl.launchedAtLogin()
 }

@@ -128,13 +128,8 @@ type AutostartOptions struct {
 	// (i.e. application.Options.Name from application.New).
 	Identifier string
 
-	// Arguments are appended to the executable path when launched at login.
-	//
-	// On macOS, SMAppService cannot pass arguments, so a non-empty Arguments
-	// uses a LaunchAgent plist instead. Sandboxed apps cannot write one, so
-	// there Arguments are ignored with a warning. To start hidden on macOS
-	// without arguments, leave Arguments empty and check
-	// AutostartManager.LaunchedAtLogin.
+	// Arguments are appended to the executable path when launched at login. On macOS
+	// they force a LaunchAgent instead of SMAppService, and are ignored when sandboxed.
 	Arguments []string
 }
 
