@@ -18,12 +18,14 @@ import (
 )
 
 type darwinAutostart struct {
-	app *App
+	app             *App
+	fromLaunchAgent bool
 }
 
 func newAutostartImpl(app *App) autostartImpl {
-	launchedFromLaunchAgent()
-	a := &darwinAutostart{app: app}
+	// Cleared so child processes don't inherit it.
+	a := &darwinAutostart{app: app, fromLaunchAgent: os.Getenv(launchedAtLoginEnv) == "1"}
+	_ = os.Unsetenv(launchedAtLoginEnv)
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*ApplicationEvent) { a.syncRelaunchOnLogin() })
 	return a
 }
@@ -32,16 +34,8 @@ func newAutostartImpl(app *App) autostartImpl {
 // can be told apart from the user opening the app.
 const launchedAtLoginEnv = "WAILS_LAUNCHED_AT_LOGIN"
 
-// launchedFromLaunchAgent is read once and the variable cleared so child
-// processes don't inherit it.
-var launchedFromLaunchAgent = sync.OnceValue(func() bool {
-	v := os.Getenv(launchedAtLoginEnv) == "1"
-	_ = os.Unsetenv(launchedAtLoginEnv)
-	return v
-})
-
 func (a *darwinAutostart) launchedAtLogin() bool {
-	return launchedFromLaunchAgent() || launchedAsLoginItem()
+	return a.fromLaunchAgent || launchedAsLoginItem()
 }
 
 // strategy picks SMAppService when running from a bundled .app on macOS 13+,
@@ -223,7 +217,6 @@ func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
 	return a.removeLaunchAgents(path)
 }
 
-// writeLaunchAgent writes the plist for opts and returns its path.
 func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (string, error) {
 	exe, err := resolvedExecutable()
 	if err != nil {
@@ -330,7 +323,8 @@ func runningFromAppBundle() bool {
 		strings.HasSuffix(appDir, ".app")
 }
 
-func darwinMajorVersion() (int, error) {
+// darwinMajorVersion is cached because status() runs at every startup.
+var darwinMajorVersion = sync.OnceValues(func() (int, error) {
 	out, err := exec.Command("sw_vers", "-productVersion").Output()
 	if err != nil {
 		return 0, err
@@ -340,7 +334,7 @@ func darwinMajorVersion() (int, error) {
 		ver = ver[:i]
 	}
 	return strconv.Atoi(ver)
-}
+})
 
 // --- plist marshalling ------------------------------------------------------
 
