@@ -1,0 +1,331 @@
+{
+  "ids": {
+    "Block": 620319524,
+    "Echo": 3949300002,
+    "Fail": 1789849511,
+    "FailTwice": 2467917089,
+    "NilPointer": 2012348811,
+    "Nine": 1089127315,
+    "Nothing": 3954820556,
+    "Pair": 1433270203,
+    "Panics": 3645974055,
+    "Point": 2532706995,
+    "Succeed": 1314178633,
+    "Sum": 1595216446,
+    "Triple": 1174484215,
+    "Unmarshalable": 3366524134,
+    "Window": 2707102355
+  },
+  "panics": [
+    "boom"
+  ],
+  "replies": [
+    {
+      "name": "no result",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Nothing\",\"args\":[]}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {}
+      }
+    },
+    {
+      "name": "string result is plain text",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Echo\",\"args\":[\"hi <&>\"]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "hi <&>"
+      }
+    },
+    {
+      "name": "empty string",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Echo\",\"args\":[\"\"]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": ""
+      }
+    },
+    {
+      "name": "two results",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Pair\",\"args\":[1,\"a\"]}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": [
+          1,
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "three results",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Triple\",\"args\":[]}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "struct",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Point\",\"args\":[{\"X\":1,\"Y\":2}]}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "X": 1,
+          "Y": 2
+        }
+      }
+    },
+    {
+      "name": "typed nil",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.NilPointer\",\"args\":[]}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": null
+      }
+    },
+    {
+      "name": "variadic",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Sum\",\"args\":[[1,2,3]]}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": 6
+      }
+    },
+    {
+      "name": "variadic spread is rejected",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Sum\",\"args\":[1,2]}",
+      "reply": {
+        "status": 422,
+        "contentType": "application/json",
+        "body": {
+          "kind": "TypeError",
+          "message": "github.com/wailsapp/wails/v3/pkg/application.ipcService.Sum expects 1 arguments, got 2"
+        }
+      }
+    },
+    {
+      "name": "nine arguments",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Nine\",\"args\":[1,2,3,4,5,6,7,8,9]}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": 10
+      }
+    },
+    {
+      "name": "error",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Fail\",\"args\":[]}",
+      "reply": {
+        "status": 422,
+        "contentType": "application/json",
+        "body": {
+          "cause": {},
+          "kind": "RuntimeError",
+          "message": "it failed"
+        }
+      }
+    },
+    {
+      "name": "two errors",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.FailTwice\",\"args\":[]}",
+      "reply": {
+        "status": 422,
+        "contentType": "application/json",
+        "body": {
+          "cause": [
+            {},
+            {}
+          ],
+          "kind": "RuntimeError",
+          "message": "one\ntwo"
+        }
+      }
+    },
+    {
+      "name": "nil error",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Succeed\",\"args\":[]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "ok"
+      }
+    },
+    {
+      "name": "unmarshalable result",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Unmarshalable\",\"args\":[]}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": ""
+      }
+    },
+    {
+      "name": "panic",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Panics\",\"args\":[]}",
+      "reply": {
+        "status": 422,
+        "contentType": "application/json",
+        "body": {
+          "kind": "RuntimeError",
+          "message": "github.com/wailsapp/wails/v3/pkg/application.ipcService.Panics: panic: boom"
+        }
+      }
+    },
+    {
+      "name": "window from context",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Window\",\"args\":[]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "main"
+      }
+    },
+    {
+      "name": "too few arguments",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Echo\",\"args\":[]}",
+      "reply": {
+        "status": 422,
+        "contentType": "application/json",
+        "body": {
+          "kind": "TypeError",
+          "message": "github.com/wailsapp/wails/v3/pkg/application.ipcService.Echo expects 1 arguments, got 0"
+        }
+      }
+    },
+    {
+      "name": "too many arguments",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Nothing\",\"args\":[1]}",
+      "reply": {
+        "status": 422,
+        "contentType": "application/json",
+        "body": {
+          "kind": "TypeError",
+          "message": "github.com/wailsapp/wails/v3/pkg/application.ipcService.Nothing expects 0 arguments, got 1"
+        }
+      }
+    },
+    {
+      "name": "wrong type",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Echo\",\"args\":[5]}",
+      "reply": {
+        "status": 422,
+        "contentType": "application/json",
+        "body": {
+          "cause": "<json error cause>",
+          "kind": "TypeError",
+          "message": "could not parse argument #0: <json error>"
+        }
+      }
+    },
+    {
+      "name": "unknown name",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Missing\",\"args\":[]}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Binding call failed: unknown bound method name 'github.com/wailsapp/wails/v3/pkg/application.ipcService.Missing'"
+      }
+    },
+    {
+      "name": "by id",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodID\":3949300002,\"args\":[\"id\"]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "id"
+      }
+    },
+    {
+      "name": "unknown id",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"methodID\":1}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Binding call failed: unknown bound method id 1"
+      }
+    },
+    {
+      "name": "neither name nor id",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\"}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Binding call failed: unknown bound method id 0"
+      }
+    },
+    {
+      "name": "bad options",
+      "method": 0,
+      "args": "{\"call-id\":\"c1\",\"args\":5}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid binding call: error parsing call options: <json error>"
+      }
+    },
+    {
+      "name": "missing call id",
+      "method": 0,
+      "args": "{}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid binding call: missing argument 'call-id'"
+      }
+    },
+    {
+      "name": "empty call id",
+      "method": 0,
+      "args": "{\"call-id\":\"\"}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid binding call: missing argument 'call-id'"
+      }
+    },
+    {
+      "name": "unknown method",
+      "method": 9,
+      "args": "{\"call-id\":\"c1\"}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid binding call: unknown method: 9"
+      }
+    }
+  ]
+}

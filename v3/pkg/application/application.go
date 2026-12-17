@@ -678,7 +678,7 @@ func (a *App) Run() error {
 
 	// Built outside earlyDispatchLock: construction can call back into dispatch (an ErrorHandler, a window
 	// procedure interceptor), which would wait on the lock. Work sent meanwhile still queues.
-	impl := newPlatformApp(a)
+	impl := makePlatformApp(a)
 	a.earlyDispatchLock.Lock()
 	a.impl = impl
 	early := a.earlyDispatch
