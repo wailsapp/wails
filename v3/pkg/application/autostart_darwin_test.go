@@ -373,6 +373,31 @@ func TestDarwinAutostartUnregisterFailureKeepsOlderLaunchAgent(t *testing.T) {
 	}
 }
 
+func TestDarwinAutostartUnregisterFailureRestoresSameLabelLaunchAgent(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	stubSMAppService(t, false)
+	if err := a.enable(AutostartOptions{Identifier: "com.example.a", Arguments: []string{"--old"}}); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(launchAgentsDirForTest(), "com.example.a.plist")
+	before, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	smAppServiceUnregisterFn = func() error { return errors.New("unregister failed") }
+
+	if err := a.enable(AutostartOptions{Identifier: "com.example.a", Arguments: []string{"--new"}}); err == nil {
+		t.Fatal("enable returned nil although SMAppService could not be unregistered")
+	}
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("previous LaunchAgent should be restored: %v", err)
+	}
+	if string(after) != string(before) {
+		t.Errorf("LaunchAgent not restored:\n%s", after)
+	}
+}
+
 func TestDarwinAutostartEnableKeepsUnrelatedLaunchAgents(t *testing.T) {
 	a := newDarwinAutostartForTest(t, "Test App")
 	exe, err := resolvedExecutable()

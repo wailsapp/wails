@@ -82,16 +82,13 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 	// SMAppService.mainAppService cannot pass arguments, so honour them with a
 	// LaunchAgent, which a sandboxed app cannot write.
 	if len(opts.Arguments) > 0 && !appSandboxed() {
-		path, err := a.writeLaunchAgent(opts)
+		path, prev, err := a.writeLaunchAgent(opts)
 		if err != nil {
 			return err
 		}
 		// Unregister before removing older plists, so a failure leaves them intact.
 		if err := unregisterSMAppService(); err != nil {
-			if rerr := os.Remove(path); rerr != nil && !os.IsNotExist(rerr) {
-				err = errors.Join(err, fmt.Errorf("autostart: remove plist: %w", rerr))
-			}
-			return err
+			return errors.Join(err, restoreLaunchAgent(path, prev))
 		}
 		return a.removeLaunchAgents(path, true)
 	}
@@ -209,7 +206,7 @@ func (a *darwinAutostart) defaultLabel() string {
 }
 
 func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
-	path, err := a.writeLaunchAgent(opts)
+	path, _, err := a.writeLaunchAgent(opts)
 	if err != nil {
 		return err
 	}
@@ -217,32 +214,47 @@ func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
 	return a.removeLaunchAgents(path, true)
 }
 
-func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (string, error) {
+func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions) (path string, prev []byte, err error) {
 	exe, err := resolvedExecutable()
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	dir, err := a.launchAgentsDir()
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	if err := os.MkdirAll(dir, 0755); err != nil {
-		return "", fmt.Errorf("autostart: create LaunchAgents dir: %w", err)
+		return "", nil, fmt.Errorf("autostart: create LaunchAgents dir: %w", err)
 	}
 	label := opts.Identifier
 	if label == "" {
 		label = a.defaultLabel()
 	}
-	path := filepath.Join(dir, label+".plist")
+	path = filepath.Join(dir, label+".plist")
 	body, err := launchAgentPlist(label, exe, opts.Arguments)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
+	prev, _ = os.ReadFile(path)
 	if err := writeFileAtomic(path, body, 0644); err != nil {
-		return "", fmt.Errorf("autostart: write plist: %w", err)
+		return "", nil, fmt.Errorf("autostart: write plist: %w", err)
 	}
 	// Not bootstrapped: with RunAtLoad that would start a second instance now.
-	return path, nil
+	return path, prev, nil
+}
+
+// restoreLaunchAgent puts back what writeLaunchAgent replaced, or removes the plist if it was new.
+func restoreLaunchAgent(path string, prev []byte) error {
+	var err error
+	if prev != nil {
+		err = writeFileAtomic(path, prev, 0644)
+	} else if err = os.Remove(path); os.IsNotExist(err) {
+		err = nil
+	}
+	if err != nil {
+		return fmt.Errorf("autostart: restore plist: %w", err)
+	}
+	return nil
 }
 
 // removeLaunchAgents removes the autostart LaunchAgents except keep. Without
