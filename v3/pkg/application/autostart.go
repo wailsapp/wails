@@ -27,6 +27,12 @@ func resolvedExecutable() (string, error) {
 // same directory, so a partial write never leaves a half-formed plist or
 // .desktop file in place.
 func writeFileAtomic(path string, data []byte, perm os.FileMode) error {
+	return writeFileAtomicAfter(path, data, perm, nil)
+}
+
+// writeFileAtomicAfter runs beforeRename, if set, once the tempfile is written
+// and leaves path untouched when it fails.
+func writeFileAtomicAfter(path string, data []byte, perm os.FileMode, beforeRename func() error) error {
 	dir := filepath.Dir(path)
 	tmp, err := os.CreateTemp(dir, "."+filepath.Base(path)+".*.tmp")
 	if err != nil {
@@ -54,6 +60,12 @@ func writeFileAtomic(path string, data []byte, perm os.FileMode) error {
 	if err := tmp.Close(); err != nil {
 		cleanup()
 		return err
+	}
+	if beforeRename != nil {
+		if err := beforeRename(); err != nil {
+			cleanup()
+			return err
+		}
 	}
 	if err := os.Rename(tmpName, path); err != nil {
 		cleanup()
