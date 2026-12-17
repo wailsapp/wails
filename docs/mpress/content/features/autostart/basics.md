@@ -85,7 +85,7 @@ macOS only. On Windows and Linux it always returns `false`; see [Starting hidden
 
 On macOS it detects both registration types:
 
-- **SMAppService**: the login launch is recognised from the launch Apple Event (`keyAELaunchedAsLogInItem`), the same check Electron uses for `wasOpenedAtLogin`.
+- **SMAppService**: the login launch is recognised from the launch Apple Event (`keyAELaunchedAsLogInItem`), the same check Electron uses for `wasOpenedAtLogin`. While registered, Wails calls `disableRelaunchOnLogin` so "Reopen windows when logging back in" doesn't restore the app before the login item can launch it.
 - **LaunchAgent**: the plist sets `WAILS_LAUNCHED_AT_LOGIN=1`. Wails reads it at startup and removes it from the environment so child processes don't inherit it.
 
 ### `Status`

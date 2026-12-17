@@ -143,3 +143,28 @@ func captureLaunchedAsLoginItem() {
 func launchedAsLoginItem() bool {
 	return launchedAsLoginItemFlag.Load()
 }
+
+var relaunchOnLoginDisabled bool
+
+// syncRelaunchOnLogin must run on the main thread. It stops "Reopen windows"
+// relaunching the app at login, so the login item starts it and
+// keyAELaunchedAsLogInItem is set.
+func syncRelaunchOnLogin() {
+	withAutoreleasePool(func() {
+		nsApp := class("NSApplication").send("sharedApplication")
+		svc := mainAppService()
+		if nsApp.isNil() || svc.isNil() {
+			return
+		}
+		registered := get[int](svc, "status") == smAppServiceStatusEnabled
+		if registered == relaunchOnLoginDisabled {
+			return
+		}
+		relaunchOnLoginDisabled = registered
+		if registered {
+			nsApp.send("disableRelaunchOnLogin")
+		} else {
+			nsApp.send("enableRelaunchOnLogin")
+		}
+	})
+}

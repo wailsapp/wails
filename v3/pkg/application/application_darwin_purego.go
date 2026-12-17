@@ -100,6 +100,7 @@ func registerAppDelegateClass() id {
 				Fn: func(self objc.ID, cmd objc.SEL, notif objc.ID) {
 					if ev == events.Mac.ApplicationDidFinishLaunching {
 						captureLaunchedAsLoginItem()
+						syncRelaunchOnLogin()
 					}
 					pushAppEvent(ev, nil)
 				},

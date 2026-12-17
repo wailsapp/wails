@@ -6,6 +6,7 @@ extern bool hasListeners(unsigned int);
 extern bool shouldQuitApplication();
 extern void cleanup();
 extern void handleSecondInstanceData(char * message);
+extern void wailsSyncRelaunchOnLogin(void);
 static bool launchedAsLoginItem = false;
 bool wailsLaunchedAsLoginItem(void) { return launchedAsLoginItem; }
 // The launch Apple Event is only current inside applicationDidFinishLaunching:, before Go sees ApplicationStarted.
@@ -145,6 +146,7 @@ static void captureLaunchedAsLoginItem(void) {
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
     captureLaunchedAsLoginItem();
+    wailsSyncRelaunchOnLogin();
     if( hasListeners(EventApplicationDidFinishLaunching) ) {
         processApplicationEvent(EventApplicationDidFinishLaunching, NULL);
     }

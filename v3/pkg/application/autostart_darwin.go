@@ -77,6 +77,7 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 	if err := validateAutostartIdentifier(opts.Identifier); err != nil {
 		return err
 	}
+	defer a.syncRelaunchOnLogin()
 	if a.strategy() != AutostartStrategySMAppService {
 		return a.enableLaunchAgent(opts)
 	}
@@ -113,6 +114,7 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 }
 
 func (a *darwinAutostart) disable() error {
+	defer a.syncRelaunchOnLogin()
 	// Try both paths and merge errors — a previous version may have used
 	// the other strategy.
 	var errs []error
@@ -125,6 +127,12 @@ func (a *darwinAutostart) disable() error {
 		errs = append(errs, err)
 	}
 	return errors.Join(errs...)
+}
+
+func (a *darwinAutostart) syncRelaunchOnLogin() {
+	if a.app != nil {
+		a.app.dispatchOnMainThread(syncRelaunchOnLogin)
+	}
 }
 
 func (a *darwinAutostart) status() (AutostartStatus, error) {

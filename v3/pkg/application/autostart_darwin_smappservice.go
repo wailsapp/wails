@@ -8,10 +8,32 @@ package application
 
 #include <stdlib.h> // free
 #include <string.h> // strdup
-#import <Foundation/Foundation.h>
+#import <AppKit/AppKit.h>
 #import <ServiceManagement/ServiceManagement.h>
 
 extern bool wailsLaunchedAsLoginItem(void);
+
+static bool relaunchOnLoginDisabled = false;
+
+// Main thread only. Stops "Reopen windows" relaunching the app at login, so the
+// login item starts it and keyAELaunchedAsLogInItem is set.
+void wailsSyncRelaunchOnLogin(void) {
+	if (NSApp == nil) {
+		return;
+	}
+	if (@available(macOS 13.0, *)) {
+		bool registered = [SMAppService mainAppService].status == SMAppServiceStatusEnabled;
+		if (registered == relaunchOnLoginDisabled) {
+			return;
+		}
+		relaunchOnLoginDisabled = registered;
+		if (registered) {
+			[NSApp disableRelaunchOnLogin];
+		} else {
+			[NSApp enableRelaunchOnLogin];
+		}
+	}
+}
 
 // Return codes shared with the Go side.
 enum {
@@ -144,4 +166,8 @@ func smAppServiceIsEnabled() (bool, error) {
 
 func launchedAsLoginItem() bool {
 	return bool(C.wailsLaunchedAsLoginItem())
+}
+
+func syncRelaunchOnLogin() {
+	C.wailsSyncRelaunchOnLogin()
 }
