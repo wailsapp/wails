@@ -240,6 +240,11 @@ writes enqueue idempotent requests; the UI's retained collapsible remains author
 Ordinary buttons do not advertise the expanded getter. Removing disclosure
 semantics restores the ordinary role and clears its former numeric state.
 
+A button whose `Popup` is `AccessibilityMenu` (a dropdown menu's button) is an
+`AXMenuButton` instead: it keeps `accessibilityExpanded` and the press action, and
+publishes no value, so VoiceOver says "menu button" rather than "disclosure
+triangle, 0". Collapsible and accordion triggers remain disclosure triangles.
+
 Expansion changes post `AXValueChanged`; published child/role changes also cause
 the existing coalesced layout notification. An unchanged snapshot stays quiet.
 The native probe exercises expand/collapse, descendant removal, focus restoration,

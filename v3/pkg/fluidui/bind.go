@@ -13,8 +13,9 @@ import (
 // control of your own, or to change one part of what those do.
 type Target[T any] struct {
 	// Name is the property: value, checked, text, label, enabled, visible, open,
-	// items or src (an image's source), or any name of your own, which then needs Apply. The toolkit supplies
-	// what is left out of the rest. A float64 "value" is what BindNumber binds.
+	// items, options (a menu's SelectOptions) or src (an image's source), or any
+	// name of your own, which then needs Apply. The toolkit supplies what is left
+	// out of the rest. A float64 "value" is what BindNumber binds.
 	Name string
 	// Node is what recordings call the control. Empty uses the widget's ID.
 	Node string
@@ -575,6 +576,14 @@ func (e Element) BindError(r Ref[string]) Element {
 // edits its entries, so that way round it goes both ways.
 func (e Element) BindItems(r Ref[[]string]) Element {
 	return bindElement(e, r, Target[[]string]{Name: "items"})
+}
+
+// BindOptions shows r as the entries of a select, dropdown menu or context menu, one
+// way, as Options would: each keeps its icons, kind, group and check, which BindItems
+// cannot give. A select whose choice has gone takes the first entry it can choose.
+// An open menu closes first.
+func (e Element) BindOptions(r Ref[[]SelectOption]) Element {
+	return bindElement(e, r, Target[[]SelectOption]{Name: "options"})
 }
 
 // BindEnabled enables or disables the element from r, one way. Tabs and accordions

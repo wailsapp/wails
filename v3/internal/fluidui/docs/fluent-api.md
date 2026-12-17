@@ -35,11 +35,12 @@ FlexColumn("note",
 )
 ```
 
-- Bindings: `BindValue`, `BindChecked`, `BindNumber`, `BindOpen` go both ways. `BindText`, `BindItems`, `BindEnabled`, `BindVisible` go one way, except that a tag input edits its items. An element that cannot bind a target fails `AddTree`, and leaves the UI as it was.
+- Bindings: `BindValue`, `BindChecked`, `BindNumber`, `BindOpen` go both ways. `BindText`, `BindItems`, `BindOptions`, `BindEnabled`, `BindVisible` go one way, except that a tag input edits its items. `BindItems` gives a menu plain entries; `BindOptions` gives it `SelectOption`s, with their icons, kinds and checks. An element that cannot bind a target fails `AddTree`, and leaves the UI as it was.
 - `BindValue` holds a string: the text of a field, the choice of a select, radio group, toggle group, tabs, combobox, command or input OTP, the page of a pagination, the place in a breadcrumb or sidebar, the selection of a tree view, the open sections of an accordion, a date as YYYY-MM-DD and a time as HH:MM:SS. A dropdown or context menu writes each pick and shows none. `BindNumber` is for a slider, carousel or progress bar. `BindOpen` on an accordion opens its first section, or closes them all.
 - A color picker is not an element, so it binds with `ColorPicker.BindValue`, once its `Widgets` are registered.
 - `Set` is safe from any goroutine: the change reaches the control on the UI thread. A focused text field keeps what the user is typing, and takes the latest value on blur. A binding ends with its widget, or when the UI closes.
 - `Mapped` presents a `Ref` as another type, such as a `type Mode string` as a `Ref[string]`.
+- `AccessibleName` names an element for assistive technology, such as a button that shows only an icon. `Label` is a `Field`'s label, and names nothing else.
 - `Bind` and `Target` connect a control of your own, or a widget added with `AddWidgets`.
 
 `Do` runs a `func() error` on the window's queue: one at a time, in order, off the UI thread.

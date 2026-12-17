@@ -182,6 +182,9 @@ var nativeRoles = map[fluidui.AccessibilityRole]string{
 }
 
 func nativeRole(n fluidui.AccessibilityNode) string {
+	if n.Role == fluidui.AccessibilityButton && n.Popup == fluidui.AccessibilityMenu {
+		return "AXMenuButton" // VoiceOver: "menu button", and AXExpanded while its menu is open
+	}
 	if n.Role == fluidui.AccessibilityButton && n.Expanded != "" {
 		return "AXDisclosureTriangle"
 	}

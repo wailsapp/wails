@@ -144,7 +144,10 @@ type AccessibilityNode struct {
 	Checked, Pressed         AccessibilityBoolean
 	// Expanded is supported by buttons whose Trigger names a collapsible.
 	// Empty means unsupported; false is a supported, collapsed disclosure.
-	Expanded                                     AccessibilityBoolean
+	Expanded AccessibilityBoolean
+	// Popup is the role of what the control opens, as aria-haspopup: AccessibilityMenu
+	// for a dropdown menu's button. Empty opens nothing.
+	Popup                                        AccessibilityRole
 	Scroll                                       *AccessibilityScroll
 	Range                                        *AccessibilityRange
 	Actions                                      AccessibilityAction

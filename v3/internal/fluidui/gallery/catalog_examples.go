@@ -200,7 +200,11 @@ func (c *ComponentCatalog) groupExample(id string) (bool, error) {
 			Tab("account", "Account", Field("demo-account", Input("demo-displayname").Value("Alex")).Label("Display name")).
 			Tab("security", "Security", Switch("demo-security").Checked())}
 	case "button-group":
-		nodes = []Element{NewButtonGroup("demo-buttons", ButtonGroupOptions{}, Button("demo-undo", "Undo").Variant(Outline).OnClick(c.report("Undo invoked")), NewButtonGroupSeparator("demo-button-rule", ButtonGroupSeparatorOptions{}), Button("demo-redo", "Redo").Variant(Outline).OnClick(c.report("Redo invoked")))}
+		nodes = []Element{NewButtonGroup("demo-buttons", ButtonGroupOptions{}, Button("demo-undo", "Undo").Variant(Outline).OnClick(c.report("Undo invoked")), NewButtonGroupSeparator("demo-button-rule", ButtonGroupSeparatorOptions{}), Button("demo-redo", "Redo").Variant(Outline).OnClick(c.report("Redo invoked"))),
+			// a split button: the menu's half shows only an icon, so it is named
+			NewButtonGroup("demo-split", ButtonGroupOptions{}, Button("demo-save", "Save").OnClick(c.report("Save invoked")),
+				NewDropdownMenu("demo-save-more", "", DropdownMenuProps{Options: []SelectOption{{Value: "as", Label: "Save As…"}, {Value: "copy", Label: "Save a Copy"}},
+					OnAction: func(v string) { c.status("Save: " + v) }}).Icon("chevron-down").AccessibleName("More ways to save"))}
 	case "breadcrumb":
 		nodes = []Element{NewBreadcrumb("demo-breadcrumb", BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}, {Value: "components", Text: "Components"}, {Value: "current", Text: "Breadcrumb", Current: true}}, OnNavigate: func(v string) { c.status("Navigate: " + v) }})}
 	case "pagination":

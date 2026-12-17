@@ -255,7 +255,7 @@ Navigation settles immediately. Momentum, animated settling, and keyboard Tab re
 | Breadcrumb | `NewBreadcrumb` |
 | Bubble | `NewBubble` |
 | Button | `NewButton` |
-| Button Group | `NewButtonGroup`, `NewButtonGroupText`, `NewButtonGroupSeparator` |
+| Button Group | `NewButtonGroup`, `NewButtonGroupText`, `NewButtonGroupSeparator`; a split button is a group of a `Button` and a `NewDropdownMenu` named with `AccessibleName` |
 | Calendar | `NewCalendar`, `NewCalendarControls` |
 | Card | `NewCard` |
 | Carousel | `NewCarousel` |

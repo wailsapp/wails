@@ -66,6 +66,10 @@ func (t *Target[T]) builtIn() {
 		if t.Name == "items" {
 			target.Apply, target.Read = applyItems, readItems
 		}
+	case *Target[[]SelectOption]:
+		if t.Name == "options" {
+			target.Apply = applyOptions
+		}
 	}
 }
 
@@ -120,6 +124,11 @@ func bindable(name string, w *Widget) bool {
 		}
 		switch kind {
 		case SelectKind, DropdownKind, ContextMenuKind, ComboboxKind, CommandKind:
+			return true
+		}
+	case "options":
+		switch kind {
+		case SelectKind, DropdownKind, ContextMenuKind:
 			return true
 		}
 	case "open":
@@ -513,6 +522,32 @@ func readOpen(view *UI, w *Widget, event Event) (bool, bool) {
 func readItems(_ *UI, _ *Widget, event Event) ([]string, bool) {
 	state, ok := event.Value.(TagInputState)
 	return state.Tags, ok && event.Type == Change
+}
+
+// applyOptions replaces a menu's entries whole. Entries that fail validation leave
+// the old ones in place, and an open menu stays open; otherwise an open menu closes
+// first, so it leaves with the entries it showed.
+func applyOptions(view *UI, w *Widget, options []SelectOption) error {
+	next := cloneSelectOptions(options)
+	choice := w.Choice
+	if w.Kind == SelectKind && !slices.ContainsFunc(next, func(o SelectOption) bool { return optionSelectable(o) && o.Value == choice }) {
+		choice = ""
+		if i := slices.IndexFunc(next, optionSelectable); i >= 0 {
+			choice = next[i].Value
+		}
+	}
+	before, chose := w.Options, w.Choice
+	w.Options, w.Choice = next, choice
+	err := validateSelect(w)
+	w.Options, w.Choice = before, chose
+	if err != nil {
+		return err
+	}
+	if view.SelectOpen(w.ID) {
+		view.CloseSelect()
+	}
+	w.Options, w.Choice = next, choice
+	return nil
 }
 
 func applyItems(view *UI, w *Widget, items []string) error {

@@ -20,6 +20,10 @@ button := &fluidui.Widget{
 }
 ```
 
+With elements, `Element.AccessibleName` sets that label: use it on a button that
+shows only an icon, such as a dropdown menu's chevron. `Element.Label` is a `Field`'s
+visible label and names nothing else.
+
 `Widget.Accessibility` can override the role, label and description. A nil label
 uses visible text; a pointer to an empty string deliberately clears the literal
 name. Existing `LabelledBy` references take precedence over these defaults. Tooltip
@@ -280,9 +284,19 @@ The shared role remains `button`, following the
 The macOS adapter publishes a disclosure-triangle role with expanded and numeric
 boolean state, using the existing press action. This adds no native drawing or
 new bridge. It does not yet describe disclosure target relationships, accordion
-items, menu popups or tree rows; those require their own semantics. Native AppKit
-checks are distinct from actual VoiceOver observation, which also verified
-expanded/collapsed cues, child activation and return to the disclosure trigger.
+items or tree rows; those require their own semantics. Native AppKit checks are
+distinct from actual VoiceOver observation, which also verified expanded/collapsed
+cues, child activation and return to the disclosure trigger.
+
+## Menu buttons
+
+A dropdown menu's button opens a menu, so its node sets `AccessibilityNode.Popup`
+to `AccessibilityMenu`, as `aria-haspopup="menu"` does, alongside the expanded state
+of its menu. The role stays `button`. macOS publishes it as a menu button
+(`AXMenuButton`, expanded while open, with no numeric value), Linux adds the
+`has-popup` state, and Windows keeps a button with the expand/collapse pattern, which
+is how UI Automation describes a menu button. A split button is a `NewButtonGroup` of
+a button and a `NewDropdownMenu`: give the menu's half an `AccessibleName`.
 
 ## Keyboard focus contrast
 

@@ -157,6 +157,18 @@ fluidui.FlexRow("toolbar",
 ).Gap(8)
 ```
 
+A button with a menu beside it, a split button, is a button group of a button and a
+dropdown menu. The menu's half shows only an icon, so name it with `AccessibleName` for
+VoiceOver. (`Label` labels a `fluidui.Field`, and nothing else.)
+
+```go
+fluidui.NewButtonGroup("save-group", fluidui.ButtonGroupOptions{},
+	fluidui.Button("save", "Save").OnClick(save),
+	fluidui.NewDropdownMenu("save-more", "", fluidui.DropdownMenuProps{Options: ways, OnAction: saveAs}).
+		Icon("chevron-down").AccessibleName("More ways to save"),
+)
+```
+
 A widget that holds data has a controller. Keep it with `Into`, and call it from a
 callback, which runs on the UI thread:
 
@@ -262,6 +274,8 @@ fluidui.Button("send", "Send").DoWith(fluidui.With(title, send)) // given the va
 ```
 
 Also `BindChecked`, `BindNumber`, `BindItems`, `BindEnabled`, `BindVisible` and `BindOpen`.
+`BindItems` gives a select or menu plain entries; `BindOptions` gives it `fluidui.SelectOption`s,
+which keep their icons and check marks.
 `BindImage` shows the picture a path names on an image or avatar, as does
 `fluidui.ImageProps{Source: path}`: it loads off the UI thread, once for each path, and the old
 picture stays until the new one has loaded. A UI reads files under the working directory

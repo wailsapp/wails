@@ -523,7 +523,7 @@ var stateNames = map[uint32]string{
 	7: "editable", 16: "modal", 17: "multi-line", 22: "selectable", 23: "selected", 26: "single-line", 43: "read-only",
 	3: "busy", 4: "checked", 5: "collapsed", 8: "enabled", 9: "expandable", 10: "expanded",
 	11: "focusable", 12: "focused", 20: "pressed", 24: "sensitive", 25: "showing", 30: "visible",
-	32: "indeterminate", 36: "invalid-entry", 41: "checkable",
+	32: "indeterminate", 36: "invalid-entry", 41: "checkable", 42: "has-popup",
 }
 
 func entryStates(e entry) []uint32 {
@@ -573,6 +573,7 @@ func stateBits(n fluidui.AccessibilityNode) [2]uint32 {
 	set(32, n.Checked == fluidui.AccessibilityMixed)
 	set(36, n.Invalid)
 	set(41, n.Checked != "")
+	set(42, n.Popup != "")
 	return result
 }
 

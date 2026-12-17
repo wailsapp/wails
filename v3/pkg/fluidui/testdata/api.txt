@@ -30,6 +30,7 @@ pkg/fluidui AccessibilityNode.Name string
 pkg/fluidui AccessibilityNode.Offscreen bool
 pkg/fluidui AccessibilityNode.Parent AccessibilityID
 pkg/fluidui AccessibilityNode.Placeholder string
+pkg/fluidui AccessibilityNode.Popup AccessibilityRole
 pkg/fluidui AccessibilityNode.PositionInSet int
 pkg/fluidui AccessibilityNode.Pressed AccessibilityBoolean
 pkg/fluidui AccessibilityNode.Range *AccessibilityRange
@@ -4262,6 +4263,7 @@ pkg/fluidui func (DefaultSkin) PaintPart(*Renderer, *PartPaint) bool
 pkg/fluidui func (DefaultSkin) PaintSurface(*Renderer, *SurfacePaint) bool
 pkg/fluidui func (EditCommandTarget) Supports(command EditCommand) bool
 pkg/fluidui func (Element) Absolute(top, right, bottom, left Length) Element
+pkg/fluidui func (Element) AccessibleName(name string) Element
 pkg/fluidui func (Element) ActivationMode(m TabsActivationMode) Element
 pkg/fluidui func (Element) Align(a FlexAlign) Element
 pkg/fluidui func (Element) AlignContent(a FlexAlign) Element
@@ -4281,6 +4283,7 @@ pkg/fluidui func (Element) BindMorphState(r Ref[string]) Element
 pkg/fluidui func (Element) BindMotionVariant(r Ref[string]) Element
 pkg/fluidui func (Element) BindNumber(r Ref[float64]) Element
 pkg/fluidui func (Element) BindOpen(r Ref[bool]) Element
+pkg/fluidui func (Element) BindOptions(r Ref[[]SelectOption]) Element
 pkg/fluidui func (Element) BindText(r Ref[string]) Element
 pkg/fluidui func (Element) BindTitle(r Ref[string]) Element
 pkg/fluidui func (Element) BindValue(r Ref[string]) Element

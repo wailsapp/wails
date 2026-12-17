@@ -114,6 +114,9 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 		n.Pressed = accessibilityBoolean(w.Checked)
 	}
 	n.Expanded = ui.accessibilityExpanded(w)
+	if w.Kind == DropdownKind {
+		n.Popup = AccessibilityMenu
+	}
 	n.Range, n.ValueText = accessibilityValue(w)
 	if list, ok := w.StateProvider.(*VirtualList); ok {
 		n.SetSize = list.Count()

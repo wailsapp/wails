@@ -150,6 +150,24 @@ func (e Element) WithLayoutGroup(timing Transition) Element {
 	return e
 }
 
+// AccessibleName is what assistive technology calls the element, in place of its
+// text: the name of a button that shows only an icon, say. A tooltip is not a name.
+// (Label is a Field's visible label, and names nothing else.)
+func (e Element) AccessibleName(name string) Element {
+	if build := e.build; build != nil {
+		e.build = func(shell Element) Element { return build(shell).AccessibleName(name) }
+		return e
+	}
+	return e.mutate(func(w *Widget) {
+		a := AccessibilityOptions{}
+		if w.Accessibility != nil {
+			a = *w.Accessibility // a copy: options may be shared between widgets
+		}
+		a.Label = &name
+		w.Accessibility = &a
+	})
+}
+
 // WithTooltip adds a tooltip to the element's root widget.
 func (e Element) WithTooltip(text string) Element {
 	if e.Widget != nil {

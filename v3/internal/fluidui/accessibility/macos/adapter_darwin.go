@@ -197,7 +197,7 @@ func setNativeValue(object objc.ID, node fluidui.AccessibilityNode) {
 		if node.ValueText != "" {
 			description = nsString(node.ValueText)
 		}
-	case node.Expanded != "":
+	case node.Expanded != "" && node.Popup == "": // a disclosure's value is its state; a menu button has none
 		value = number(boolNumber(node.Expanded == fluidui.AccessibilityTrue))
 	case node.Checked != "":
 		value = number(checkedValue(node.Checked))

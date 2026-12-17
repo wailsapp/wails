@@ -365,6 +365,8 @@ func Field(id string, control Element) Element {
 	return e
 }
 
+// Label sets a Field's visible label. It does nothing to any other element: to
+// name a control for assistive technology, use AccessibleName.
 func (e Element) Label(s string) Element {
 	if p, ok := e.spec.(*FieldProps); ok {
 		p.Label = s

@@ -100,6 +100,7 @@ The implementation provides AT-SPI `Accessible`, `Application`, `Component`,
 | Parent and reading order | Parent references, indexed children, bulk cache |
 | Disabled, focused, offscreen, busy, invalid | Enabled/sensitive, focused, showing, busy, invalid-entry states |
 | Checked, pressed, expanded | Checked/checkable, pressed, expandable/expanded/collapsed states |
+| Popup (a dropdown menu's button) | Has-popup state |
 | Activate, increment, decrement | Queued `Action` operations |
 | Focus | Queued `Component.GrabFocus` |
 | Bounds and visible bounds | Pixel extents and clipped hit testing |
