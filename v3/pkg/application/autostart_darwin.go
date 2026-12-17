@@ -93,8 +93,11 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 		}
 		cleanupErr := a.removeLaunchAgents(path)
 		if err := unregisterSMAppService(); err != nil {
-			// Roll back so the app isn't registered twice.
-			return errors.Join(err, a.removeLaunchAgents(""))
+			// Roll back by path: the directory scan may be what failed.
+			if rerr := os.Remove(path); rerr != nil && !os.IsNotExist(rerr) {
+				err = errors.Join(err, fmt.Errorf("autostart: remove plist: %w", rerr))
+			}
+			return err
 		}
 		return cleanupErr
 	}

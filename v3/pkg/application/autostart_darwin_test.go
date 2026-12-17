@@ -3,6 +3,7 @@
 package application
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -326,5 +327,28 @@ func launchAgentsDirForTest() string {
 func skipIfRoot(t *testing.T) {
 	if os.Geteuid() == 0 {
 		t.Skip("directory permissions don't apply to root")
+	}
+}
+
+func TestDarwinAutostartArgumentsRollbackWhenUnregisterAndCleanupFail(t *testing.T) {
+	skipIfRoot(t)
+	a := newDarwinAutostartForTest(t, "Test App")
+	stubSMAppService(t, false)
+	smAppServiceUnregisterFn = func() error { return errors.New("unregister failed") }
+
+	dir := launchAgentsDirForTest()
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(dir, 0300); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(dir, 0755) })
+
+	if err := a.enable(AutostartOptions{Identifier: "com.example.a", Arguments: []string{"--hidden"}}); err == nil {
+		t.Fatal("enable returned nil although SMAppService could not be unregistered")
+	}
+	if _, err := os.Stat(filepath.Join(dir, "com.example.a.plist")); !os.IsNotExist(err) {
+		t.Errorf("new LaunchAgent should be rolled back while SMAppService stays registered, stat err=%v", err)
 	}
 }
