@@ -85,15 +85,14 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 		if err != nil {
 			return err
 		}
-		cleanupErr := a.removeLaunchAgents(path)
+		// Unregister before removing older plists, so a failure leaves them intact.
 		if err := unregisterSMAppService(); err != nil {
-			// Roll back by path: the directory scan may be what failed.
 			if rerr := os.Remove(path); rerr != nil && !os.IsNotExist(rerr) {
 				err = errors.Join(err, fmt.Errorf("autostart: remove plist: %w", rerr))
 			}
 			return err
 		}
-		return cleanupErr
+		return a.removeLaunchAgents(path)
 	}
 	if len(opts.Arguments) > 0 {
 		a.app.warning("autostart: Arguments are ignored under the App Sandbox; use Autostart.LaunchedAtLogin to detect a login launch")
@@ -147,8 +146,8 @@ func (a *darwinAutostart) syncRelaunchOnLogin() {
 		return
 	}
 	a.app.dispatchOnMainThread(func() {
-		st, _ := a.status()
-		if st.Enabled != relaunchOnLoginDisabled {
+		st, err := a.status()
+		if err == nil && st.Enabled != relaunchOnLoginDisabled {
 			relaunchOnLoginDisabled = st.Enabled
 			setRelaunchOnLoginDisabled(st.Enabled)
 		}

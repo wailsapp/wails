@@ -352,3 +352,23 @@ func TestDarwinAutostartArgumentsRollbackWhenUnregisterAndCleanupFail(t *testing
 		t.Errorf("new LaunchAgent should be rolled back while SMAppService stays registered, stat err=%v", err)
 	}
 }
+
+func TestDarwinAutostartUnregisterFailureKeepsOlderLaunchAgent(t *testing.T) {
+	a := newDarwinAutostartForTest(t, "Test App")
+	stubSMAppService(t, false)
+	if err := a.enable(AutostartOptions{Identifier: "com.example.a", Arguments: []string{"--old"}}); err != nil {
+		t.Fatal(err)
+	}
+	smAppServiceUnregisterFn = func() error { return errors.New("unregister failed") }
+
+	if err := a.enable(AutostartOptions{Identifier: "com.example.b", Arguments: []string{"--new"}}); err == nil {
+		t.Fatal("enable returned nil although SMAppService could not be unregistered")
+	}
+	dir := launchAgentsDirForTest()
+	if _, err := os.Stat(filepath.Join(dir, "com.example.a.plist")); err != nil {
+		t.Errorf("older LaunchAgent should survive a failed enable: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "com.example.b.plist")); !os.IsNotExist(err) {
+		t.Errorf("new LaunchAgent should be rolled back, stat err=%v", err)
+	}
+}
