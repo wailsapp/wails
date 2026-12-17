@@ -941,6 +941,7 @@ github.com/wailsapp/wails/v3/pkg/application: method (*AutostartManager) Disable
 github.com/wailsapp/wails/v3/pkg/application: method (*AutostartManager) Enable() error
 github.com/wailsapp/wails/v3/pkg/application: method (*AutostartManager) EnableWithOptions(AutostartOptions) error
 github.com/wailsapp/wails/v3/pkg/application: method (*AutostartManager) IsEnabled() (bool, error)
+github.com/wailsapp/wails/v3/pkg/application: method (*AutostartManager) LaunchedAtLogin() bool
 github.com/wailsapp/wails/v3/pkg/application: method (*AutostartManager) Status() (AutostartStatus, error)
 github.com/wailsapp/wails/v3/pkg/application: method (*Bindings) Add(Service) error
 github.com/wailsapp/wails/v3/pkg/application: method (*Bindings) Get(*CallOptions) *BoundMethod
