@@ -3,6 +3,7 @@
 package fluidui
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -20,6 +21,15 @@ func recordingRun(t *testing.T) *viewtrace.Recorder {
 	session := viewtrace.NewSession(1000)
 	t.Cleanup(viewtrace.Use(session))
 	return session.Recorder
+}
+
+// traceJSON is a captured JSON value as text. Before Go 1.27 a json.RawMessage
+// prints as its bytes, not as JSON.
+func traceJSON(data any) string {
+	if raw, ok := data.(json.RawMessage); ok {
+		return string(raw)
+	}
+	return fmt.Sprint(data)
 }
 
 func held(r *viewtrace.Recorder, kind viewtrace.Kind) []viewtrace.Record {
@@ -329,7 +339,7 @@ func TestAFieldIsRecordedUnderItsOwnNameAndLeavesTheWholeAlone(t *testing.T) {
 	view.Flush()
 	changes := held(r, viewtrace.KindProperty)
 	if len(changes) != 1 || changes[0].Name != "tracedComputer" || changes[0].Before.Type != "json" || changes[0].After.Type != "json" ||
-		strings.Contains(fmt.Sprint(changes[0].Before.Data), "true") || !strings.Contains(fmt.Sprint(changes[0].After.Data), `"PreventSleep":true`) {
+		strings.Contains(traceJSON(changes[0].Before.Data), "true") || !strings.Contains(traceJSON(changes[0].After.Data), `"PreventSleep":true`) {
 		t.Fatalf("%+v", changes)
 	}
 }
