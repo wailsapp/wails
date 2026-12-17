@@ -13,6 +13,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/wailsapp/wails/v3/pkg/events"
 	"github.com/wailsapp/wails/v3/pkg/mac"
 )
 
@@ -22,7 +23,11 @@ type darwinAutostart struct {
 
 func newAutostartImpl(app *App) autostartImpl {
 	launchedFromLaunchAgent()
-	return &darwinAutostart{app: app}
+	a := &darwinAutostart{app: app}
+	if runningFromAppBundle() {
+		app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*ApplicationEvent) { a.syncRelaunchOnLogin() })
+	}
+	return a
 }
 
 // launchedAtLoginEnv is set by the LaunchAgent plist so a launchd login launch
@@ -129,10 +134,22 @@ func (a *darwinAutostart) disable() error {
 	return errors.Join(errs...)
 }
 
+// relaunchOnLoginDisabled is only read and written on the main thread.
+var relaunchOnLoginDisabled bool
+
+// syncRelaunchOnLogin stops "Reopen windows" restoring the app at login while it is
+// an SMAppService login item, so the login item launches it and LaunchedAtLogin is set.
 func (a *darwinAutostart) syncRelaunchOnLogin() {
-	if a.app != nil {
-		a.app.dispatchOnMainThread(syncRelaunchOnLogin)
+	if a.app == nil || !runningFromAppBundle() {
+		return
 	}
+	a.app.dispatchOnMainThread(func() {
+		registered, _ := smAppServiceIsEnabled()
+		if registered != relaunchOnLoginDisabled {
+			relaunchOnLoginDisabled = registered
+			setRelaunchOnLoginDisabled(registered)
+		}
+	})
 }
 
 func (a *darwinAutostart) status() (AutostartStatus, error) {

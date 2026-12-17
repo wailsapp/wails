@@ -13,25 +13,11 @@ package application
 
 extern bool wailsLaunchedAsLoginItem(void);
 
-static bool relaunchOnLoginDisabled = false;
-
-// Main thread only. Stops "Reopen windows" relaunching the app at login, so the
-// login item starts it and keyAELaunchedAsLogInItem is set.
-void wailsSyncRelaunchOnLogin(void) {
-	if (NSApp == nil) {
-		return;
-	}
-	if (@available(macOS 13.0, *)) {
-		bool registered = [SMAppService mainAppService].status == SMAppServiceStatusEnabled;
-		if (registered == relaunchOnLoginDisabled) {
-			return;
-		}
-		relaunchOnLoginDisabled = registered;
-		if (registered) {
-			[NSApp disableRelaunchOnLogin];
-		} else {
-			[NSApp enableRelaunchOnLogin];
-		}
+static void setRelaunchOnLoginDisabled(bool disabled) {
+	if (disabled) {
+		[NSApp disableRelaunchOnLogin];
+	} else {
+		[NSApp enableRelaunchOnLogin];
 	}
 }
 
@@ -168,6 +154,6 @@ func launchedAsLoginItem() bool {
 	return bool(C.wailsLaunchedAsLoginItem())
 }
 
-func syncRelaunchOnLogin() {
-	C.wailsSyncRelaunchOnLogin()
+func setRelaunchOnLoginDisabled(disabled bool) {
+	C.setRelaunchOnLoginDisabled(C.bool(disabled))
 }

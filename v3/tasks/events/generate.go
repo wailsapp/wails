@@ -292,7 +292,7 @@ func main() {
 			if strings.HasPrefix(event, "Application") {
 				capture := ""
 				if eventTitle == "ApplicationDidFinishLaunching" {
-					capture = "    captureLaunchedAsLoginItem();\n    wailsSyncRelaunchOnLogin();\n"
+					capture = "    captureLaunchedAsLoginItem();\n"
 				}
 				applicationDelegateEvents.WriteString(`- (void)` + delegateEventFunction + `:(NSNotification *)notification {
 ` + capture + `    if( hasListeners(Event` + eventTitle + `) ) {
