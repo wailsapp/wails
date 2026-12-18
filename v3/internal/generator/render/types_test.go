@@ -9,6 +9,7 @@ import (
 	"go/types"
 	"math/big"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -194,4 +195,50 @@ func TestEventIdentifierAndCollisions(t *testing.T) {
 		Defs:    []*collect.EventInfo{{Name: "a:b"}, {Name: "a-b"}, {Name: "a b"}, {Name: "q\"\\"}},
 	}))
 	snapshot(t, "eventnames_collisions.txt", b.String())
+}
+
+func TestStructDefaultWithOptionalFields(t *testing.T) {
+	const src = `package p
+type Envelope struct {
+	Inline struct {
+		Optional int    ` + "`json:\"optional,omitempty\"`" + `
+		Name     string ` + "`json:\"name\"`" + `
+		Count    int    ` + "`json:\"count\"`" + `
+	} ` + "`json:\"inline\"`" + `
+}
+func F(
+	firstOpt struct{ A int ` + "`json:\"a,omitempty\"`" + `; B string ` + "`json:\"b\"`" + `; C int ` + "`json:\"c\"`" + ` },
+	twoLeadingOpts struct{ A int ` + "`json:\"a,omitempty\"`" + `; B string ` + "`json:\"b,omitzero\"`" + `; C bool ` + "`json:\"c\"`" + ` },
+	middleOpt struct{ A int ` + "`json:\"a\"`" + `; B string ` + "`json:\"b,omitempty\"`" + `; C bool ` + "`json:\"c\"`" + ` },
+	allOpts struct{ A int ` + "`json:\"a,omitempty\"`" + `; B string ` + "`json:\"b,omitzero\"`" + ` },
+) {}
+`
+	fset := token.NewFileSet()
+	file, err := parser.ParseFile(fset, "p.go", src, 0)
+	require.NoError(t, err)
+	info := &types.Info{Defs: map[*ast.Ident]types.Object{}, Types: map[ast.Expr]types.TypeAndValue{}}
+	pkg, err := (&types.Config{Importer: importer.Default()}).Check("p", fset, []*ast.File{file}, info)
+	require.NoError(t, err)
+
+	want := map[string]string{"firstOpt": `{"b": "", "c": 0}`, "twoLeadingOpts": `{"c": false}`, "middleOpt": `{"a": 0, "c": false}`, "allOpts": `{}`}
+	for _, tsMode := range []bool{false, true} {
+		opts := flags.GenerateBindingsOptions{ModelsFilename: "models", IndexFilename: "index", UseBundledRuntime: true, TimeType: "string", TS: tsMode, NoEvents: true}
+		collector := collect.NewCollector([]*packages.Package{{PkgPath: "p", Name: "p", Types: pkg, TypesInfo: info, Fset: fset, Syntax: []*ast.File{file}}}, nil, &config.SystemPaths{TimePackage: "time", ApplicationPackage: "app"}, &opts, syncScheduler{}, config.NullLogger)
+		renderer := NewRenderer(collector, &opts)
+		m := &module{Renderer: renderer, GenerateBindingsOptions: &opts, Imports: &collect.ImportMap{Self: "p", ImportModels: true}}
+		for v := range pkg.Scope().Lookup("F").Type().(*types.Signature).Params().Variables() {
+			assert.Equal(t, want[v.Name()], m.JSDefault(v.Type(), false), v.Name())
+		}
+		model := collector.Model(pkg.Scope().Lookup("Envelope").(*types.TypeName)).Collect()
+		var rendered strings.Builder
+		require.NoError(t, renderer.Models(&rendered, &collect.ImportMap{Self: "p"}, []*collect.ModelInfo{model}))
+		assert.Contains(t, rendered.String(), `this["inline"] = {"name": "", "count": 0};`)
+		if node, err := exec.LookPath("node"); !tsMode && err == nil {
+			script := strings.Replace(rendered.String(), `import { Create as $Create } from "/wails/runtime.js";`, "const $Create = {};", 1) + "\nconst env = new Envelope();\nif (JSON.stringify(env.inline) !== '{\"name\":\"\",\"count\":0}') throw new Error(JSON.stringify(env.inline));\n"
+			mjs := filepath.Join(t.TempDir(), "models.mjs")
+			require.NoError(t, os.WriteFile(mjs, []byte(script), 0o600))
+			out, runErr := exec.Command(node, mjs).CombinedOutput()
+			require.NoErrorf(t, runErr, "node execution failed:\n%s", out)
+		}
+	}
 }
