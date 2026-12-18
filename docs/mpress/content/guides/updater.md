@@ -65,7 +65,9 @@ You can read the current state with `app.Updater.State()` at any time. Every tra
 
 `Restart` waits for the helper to reach `application.New` before asking the running app to quit. The default startup timeout is 30 seconds. If your app performs lengthy initialization before `application.New`, set `Config.HelperReadyTimeout` to a longer duration, such as `time.Minute`. Zero selects the default; negative durations are rejected. If startup times out, `Restart` returns `updater.ErrHelperNotReady` and keeps the running app open.
 
-The update is staged in a `wails-update-*` directory beside the installed binary (on macOS, beside the `.app` bundle), so the swap is a same-filesystem rename. When that directory is not writable, for example a standard (non-admin) macOS user running an app from `/Applications`, the update is staged in the system temporary directory instead. The swap itself still needs write access to the install location: an application that installs there through an elevated path of its own can use `DownloadedPath` as the source.
+The update is staged in a `wails-update-*` directory beside the installed binary (on macOS, beside the `.app` bundle), so the swap is a same-filesystem rename. When creating that directory is denied for lack of permission, for example a standard (non-admin) macOS user running an app from `/Applications`, the update is staged in the system temporary directory instead. Other failures, such as a read-only filesystem, are not covered by this fallback and fail the download.
+
+The swap itself still needs write access to the install location. When it is denied, `Restart` returns an error wrapping `fs.ErrPermission` and emits an install-stage `EventError` without quitting; the update stays staged. An application that installs there through an elevated path of its own can use `DownloadedPath` as the source.
 
 Inside an AppImage the updater replaces and relaunches the `.AppImage` file named by `$APPIMAGE` rather than the read-only mount.
 
