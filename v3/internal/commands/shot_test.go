@@ -99,13 +99,8 @@ func TestToolsBuildAsWakePlansTheProject(t *testing.T) {
 	}
 	mode, pureGo, ok := plannedBackend(nativeToolProject(t, ""))
 	require.True(t, ok)
-	if runtime.GOOS == "linux" {
-		assert.Equal(t, "0", mode)
-		assert.True(t, pureGo)
-	} else {
-		assert.Equal(t, "1", mode)
-		assert.False(t, pureGo)
-	}
+	assert.Equal(t, "0", mode) // a native project needs no C on Linux or macOS
+	assert.True(t, pureGo)
 	declared := nativeToolProject(t, "build:\n  environment:\n    CGO_ENABLED: \"0\"\n")
 	mode, pureGo, ok = plannedBackend(declared)
 	require.True(t, ok)
@@ -114,11 +109,9 @@ func TestToolsBuildAsWakePlansTheProject(t *testing.T) {
 	flags, environment := toolBackend(declared)
 	assert.Equal(t, []string{"-tags", "purego"}, flags)
 	assert.Equal(t, []string{"CGO_ENABLED=0"}, environment)
-	if runtime.GOOS == "linux" {
-		mode, pureGo, _ = plannedBackend(nativeToolProject(t, "build:\n  environment:\n    CGO_ENABLED: \"1\"\n"))
-		assert.Equal(t, "1", mode)
-		assert.False(t, pureGo)
-	}
+	mode, pureGo, _ = plannedBackend(nativeToolProject(t, "build:\n  environment:\n    CGO_ENABLED: \"1\"\n"))
+	assert.Equal(t, "1", mode)
+	assert.False(t, pureGo)
 }
 
 func TestToolsFallBackForAProjectWakeCannotPlan(t *testing.T) {

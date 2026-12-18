@@ -100,7 +100,7 @@ func TestIOSDeployDeviceChoosesAConnectedDevice(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			for _, taskfile := range []string{
-				"build_assets/ios/Taskfile.yml", "../../examples/ios/build/ios/Taskfile.yml", "../../examples/mobile/build/ios/Taskfile.yml",
+				"_build_assets_fluidui/ios/Taskfile.yml", "../../examples/ios/build/ios/Taskfile.yml", "../../examples/mobile/build/ios/Taskfile.yml",
 			} {
 				installed, output, err := runDeployDevice(t, taskfile, test.given, test.devices, test.broken)
 				if test.want != "" {
