@@ -19,6 +19,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -467,6 +468,67 @@ func TestDownloadAndInstall_FailedFlow_RemovesStagingDir(t *testing.T) {
 	after := countStagingDirs(t, appDir)
 	if after > before {
 		t.Errorf("staging dir leaked: %d → %d wails-update-* directories under %s", before, after, appDir)
+	}
+}
+
+// A target whose directory the user cannot write — a standard macOS user
+// running an app from /Applications — must still get the update downloaded,
+// verified and staged. The staging dir falls back to os.TempDir; failing here
+// would leave an application that installs through an elevated path of its
+// own with nothing at DownloadedPath to install.
+func TestDownloadAndInstall_UnwritableTargetDir_StagesInTempDir(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("directory permission bits are not enforced on Windows")
+	}
+	if os.Geteuid() == 0 {
+		t.Skip("root bypasses directory permissions")
+	}
+	appDir := t.TempDir()
+	if err := os.Chmod(appDir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	// Restore write access so t.TempDir's cleanup can remove appDir.
+	t.Cleanup(func() { _ = os.Chmod(appDir, 0o755) })
+	tmpRoot := t.TempDir()
+	t.Setenv("TMPDIR", tmpRoot)
+	t.Cleanup(updater.SetSelfExecutableForTest(func() (string, error) {
+		return filepath.Join(appDir, "app"), nil
+	}))
+
+	body := []byte("staged-despite-readonly-dir")
+	sum := sha256.Sum256(body)
+	rel := &updater.Release{
+		Version:  "2.0.0",
+		Artifact: updater.Artifact{Filename: "app.bin", Size: int64(len(body))},
+		Verification: &updater.Verification{
+			DigestAlgo: "sha256",
+			Digest:     sum[:],
+		},
+	}
+	u := newConfigured(t, &fakeHost{}, &fakeProvider{name: "p", rel: rel, body: body})
+
+	if _, err := u.Check(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if err := u.DownloadAndInstall(context.Background()); err != nil {
+		t.Fatalf("DownloadAndInstall: %v", err)
+	}
+	if u.State() != updater.StateReady {
+		t.Errorf("state: %s", u.State())
+	}
+	staging := filepath.Dir(u.DownloadedPath())
+	if got := filepath.Dir(staging); got != tmpRoot {
+		t.Errorf("staged under %s, want the temp dir %s", got, tmpRoot)
+	}
+	if !strings.HasPrefix(filepath.Base(staging), "wails-update-") {
+		t.Errorf("staging dir %s lacks the wails-update- prefix the helper's cleanup relies on", staging)
+	}
+	got, err := os.ReadFile(u.DownloadedPath())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, body) {
+		t.Errorf("staged payload differs from the download")
 	}
 }
 
