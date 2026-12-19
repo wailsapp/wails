@@ -22,7 +22,11 @@ const bindingIDMetadataFile = "wails_obfuscated.gen.go"
 func (generator *Generator) generateBindingIDMetadataAggregate() {
 	registrations := generator.drainObfuscatedRegistrations()
 	if len(registrations) == 0 {
-		return
+		// The main package still gets its file: a build expects it there, and
+		// the IDs of services that no longer exist would not compile.
+		if generator.options.ObfuscatedOutput != "" || generator.mainPackageDirErr != nil {
+			return
+		}
 	}
 
 	outputDir, packageName, ok := generator.resolveObfuscatedOutput()
@@ -36,10 +40,16 @@ func (generator *Generator) generateBindingIDMetadataAggregate() {
 	// invalid Go).
 	selfPkgPath := generator.dirToPkgPath[outputDir]
 
-	source, err := bindingIDMetadataSource(packageName, selfPkgPath, registrations)
-	if err != nil {
-		generator.logger.Errorf("obfuscated bindings: %v", err)
-		return
+	var source []byte
+	if len(registrations) == 0 {
+		source = emptyBindingIDMetadataSource(packageName)
+	} else {
+		var err error
+		source, err = bindingIDMetadataSource(packageName, selfPkgPath, registrations)
+		if err != nil {
+			generator.logger.Errorf("obfuscated bindings: %v", err)
+			return
+		}
 	}
 
 	if generator.options.DryRun {
@@ -186,6 +196,14 @@ func bindingIDMetadataSource(packageName, selfPkgPath string, registrations []bi
 		return nil, fmt.Errorf("format.Source: %w", err)
 	}
 	return source, nil
+}
+
+// emptyBindingIDMetadataSource renders the file of an application that has no
+// service methods.
+func emptyBindingIDMetadataSource(packageName string) []byte {
+	var buf bytes.Buffer
+	writeMetadataHeader(&buf, packageName)
+	return append(bytes.TrimSpace(buf.Bytes()), '\n')
 }
 
 func writeMetadataHeader(buf *bytes.Buffer, packageName string) {

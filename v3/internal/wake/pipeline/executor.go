@@ -559,11 +559,12 @@ func exitCode(err error) int {
 }
 
 // requiredFilesPresent reports whether every file a node writes outside its
-// cached Output still exists, so a cache hit cannot leave one missing. An
-// error other than a missing file is returned.
+// cached Output still exists, so a cache hit cannot leave one missing. A link
+// to a missing file counts as missing. An error other than a missing file is
+// returned.
 func requiredFilesPresent(root string, node Node) (bool, error) {
 	for _, file := range node.RequiredFiles {
-		_, err := os.Lstat(filepath.Join(root, filepath.FromSlash(file)))
+		_, err := os.Stat(filepath.Join(root, filepath.FromSlash(file)))
 		if errors.Is(err, fs.ErrNotExist) {
 			return false, nil
 		}

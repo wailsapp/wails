@@ -55,6 +55,24 @@ func TestObfuscatedBindingsRegenerateWhenIDFileIsMissing(t *testing.T) {
 	assert.Zero(t, run(), "the next run uses the cache again")
 }
 
+// A link whose file is gone is a missing file: the build cannot read it.
+func TestObfuscatedIDFileLinkToMissingFileIsMissing(t *testing.T) {
+	root := t.TempDir()
+	node := Node{RequiredFiles: []string{"wails_obfuscated.gen.go"}}
+	target := filepath.Join(root, "target.go")
+	if err := os.Symlink(target, filepath.Join(root, "wails_obfuscated.gen.go")); err != nil {
+		t.Skip("cannot create a link: ", err)
+	}
+	present, err := requiredFilesPresent(root, node)
+	require.NoError(t, err)
+	assert.False(t, present)
+
+	require.NoError(t, os.WriteFile(target, []byte("package main\n"), 0o644))
+	present, err = requiredFilesPresent(root, node)
+	require.NoError(t, err)
+	assert.True(t, present)
+}
+
 // A path that cannot be checked is an error, not a missing file.
 func TestRequiredFileCheckReturnsFilesystemErrors(t *testing.T) {
 	if runtime.GOOS == "windows" {

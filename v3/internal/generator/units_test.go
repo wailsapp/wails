@@ -2,6 +2,7 @@ package generator
 
 import (
 	"go/ast"
+	"go/format"
 	"go/token"
 	"os"
 	"path/filepath"
@@ -263,6 +264,25 @@ func TestGenerateBindingIDMetadataAggregate(t *testing.T) {
 	})
 	assert.False(t, g.logger.HasErrors())
 	assert.Contains(t, readFile(t, filepath.Join(dir, bindingIDMetadataFile)), "((*E).M, 6)")
+
+	// Without service methods the file registers nothing, and replaces the
+	// IDs of an earlier run.
+	g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = dir, nil })
+	assert.False(t, g.logger.HasErrors())
+	empty := readFile(t, filepath.Join(dir, bindingIDMetadataFile))
+	assert.True(t, strings.HasSuffix(empty, "\n\npackage main\n"), empty)
+	assert.True(t, strings.HasPrefix(empty, "//go:build wails_obfuscated\n"), empty)
+	formatted, err := format.Source([]byte(empty))
+	require.NoError(t, err)
+	assert.Equal(t, string(formatted), empty)
+
+	// There is nothing to write for a library, or for another destination.
+	g = run(func(g *Generator) { g.mainPackageDirErr, g.obfuscatedRegistrations = errNoMainPackage, nil })
+	assert.False(t, g.logger.HasErrors())
+	unused := filepath.Join(t.TempDir(), "ids")
+	g = run(func(g *Generator) { g.options.ObfuscatedOutput, g.obfuscatedRegistrations = unused, nil })
+	assert.False(t, g.logger.HasErrors())
+	assert.NoDirExists(t, unused)
 
 	g = run(func(g *Generator) { g.mainPackageDirErr = errNoMainPackage })
 	assert.Equal(t, []string{"obfuscated bindings: " + errNoMainPackage.Error() + "; pass -obfuscated-output to set the destination directory explicitly"}, g.logger.Errors())
