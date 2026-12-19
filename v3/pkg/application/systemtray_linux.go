@@ -582,7 +582,15 @@ func (s *linuxSystemTray) openMenu() {
 func (s *linuxSystemTray) setLabel(label string) {
 	s.label = label
 
-	if err := s.props.Set("org.kde.StatusNotifierItem", "Title", dbus.MakeVariant(label)); err != nil {
+	// destroy closes the connection, and nothing can be sent after that.
+	s.itemMapLock.RLock()
+	conn, props := s.conn, s.props
+	s.itemMapLock.RUnlock()
+	if conn == nil || props == nil {
+		return
+	}
+
+	if err := props.Set("org.kde.StatusNotifierItem", "Title", dbus.MakeVariant(label)); err != nil {
 		globalApplication.error("systray error: failed to set Title prop: %w", err)
 		return
 	}
@@ -590,11 +598,7 @@ func (s *linuxSystemTray) setLabel(label string) {
 	// The tooltip repeats the name as its title, so it follows the label.
 	s.updateToolTip()
 
-	if s.conn == nil {
-		return
-	}
-
-	if err := notifier.Emit(s.conn, &notifier.StatusNotifierItem_NewTitleSignal{
+	if err := notifier.Emit(conn, &notifier.StatusNotifierItem_NewTitleSignal{
 		Path: itemPath,
 		Body: &notifier.StatusNotifierItem_NewTitleSignalBody{},
 	}); err != nil {

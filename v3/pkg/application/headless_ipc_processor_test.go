@@ -439,6 +439,16 @@ func TestHeadlessIPCWindowTargeting(t *testing.T) {
 		"negative object":              c.do(ipcRequest(ipcBody(-1, 0, ""), webViewRequestHeaderWindowName, "main")),
 	})
 
+	// A page can name another window for a window command, but not pass as that
+	// window to a bound method or an event listener.
+	for object, want := range map[int]string{windowRequest: "main", callRequest: "second", eventsRequest: "second"} {
+		window, _ := c.transport.messageProcessor.getTargetWindow(&RuntimeRequest{
+			Object: object, WebviewWindowName: "main", WebviewWindowID: uint32(second.ID())})
+		if window == nil || window.Name() != want {
+			t.Errorf("%s from second that names main: window %v, want %s", objectNames[object], window, want)
+		}
+	}
+
 	// With no window headers one of the windows is picked from a map, so which
 	// one is not deterministic.
 	reply := probe()
