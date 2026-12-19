@@ -464,12 +464,30 @@ func verifyUpdaterArtifact(path string, a *updaterManifestArtifact, pub crypto.P
 		if ecPub.Curve != elliptic.P256() {
 			return fmt.Errorf("ecdsa-p256 requires a P-256 key, got %s", ecPub.Curve.Params().Name)
 		}
-		r, s, err := splitUpdaterECDSASig(sig)
+		r, s, err := splitUpdaterECDSASig(sig, 32)
 		if err != nil {
 			return err
 		}
 		if !ecdsa.Verify(ecPub, digest, r, s) {
 			return errors.New("ecdsa-p256 signature did not verify")
+		}
+	case "ecdsa-p384":
+		ecPub, ok := pub.(*ecdsa.PublicKey)
+		if !ok {
+			return fmt.Errorf("ecdsa-p384 requires an ECDSA public key, got %T", pub)
+		}
+		if ecPub.Curve != elliptic.P384() {
+			return fmt.Errorf("ecdsa-p384 requires a P-384 key, got %s", ecPub.Curve.Params().Name)
+		}
+		if strings.ToLower(a.DigestAlgo) != "sha384" {
+			return fmt.Errorf("ecdsa-p384 requires a sha384 digest, manifest declares %q", a.DigestAlgo)
+		}
+		r, s, err := splitUpdaterECDSASig(sig, 48)
+		if err != nil {
+			return err
+		}
+		if !ecdsa.Verify(ecPub, digest, r, s) {
+			return errors.New("ecdsa-p384 signature did not verify")
 		}
 	default:
 		return fmt.Errorf("cannot verify signature algorithm %q with this CLI", a.SignatureAlgo)
@@ -478,11 +496,11 @@ func verifyUpdaterArtifact(path string, a *updaterManifestArtifact, pub crypto.P
 }
 
 // splitUpdaterECDSASig accepts the same two encodings the framework's
-// verifier does: raw r||s (64 bytes for P-256) or ASN.1 DER with no
-// trailing data.
-func splitUpdaterECDSASig(sig []byte) (r, s *big.Int, err error) {
-	if len(sig) == 64 {
-		return new(big.Int).SetBytes(sig[:32]), new(big.Int).SetBytes(sig[32:]), nil
+// verifier does: raw r||s (scalarLen bytes each: 32 for P-256, 48 for P-384)
+// or ASN.1 DER with no trailing data.
+func splitUpdaterECDSASig(sig []byte, scalarLen int) (r, s *big.Int, err error) {
+	if len(sig) == 2*scalarLen {
+		return new(big.Int).SetBytes(sig[:scalarLen]), new(big.Int).SetBytes(sig[scalarLen:]), nil
 	}
 	var seq struct{ R, S *big.Int }
 	rest, err := asn1.Unmarshal(sig, &seq)
@@ -532,6 +550,8 @@ func hashUpdaterFile(path, algo string) ([]byte, int64, error) {
 	switch strings.ToLower(algo) {
 	case "", "sha256":
 		h = sha256.New()
+	case "sha384":
+		h = sha512.New384()
 	case "sha512":
 		h = sha512.New()
 	default:
