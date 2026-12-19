@@ -440,8 +440,8 @@ func TestHeadlessIPCWindowTargeting(t *testing.T) {
 	})
 
 	// A page can name another window for a window command, but not pass as that
-	// window to a bound method or an event listener.
-	for object, want := range map[int]string{windowRequest: "main", callRequest: "second", eventsRequest: "second"} {
+	// window to a bound method or an event listener, or open its dialog there.
+	for object, want := range map[int]string{windowRequest: "main", callRequest: "second", eventsRequest: "second", dialogRequest: "second"} {
 		window, _ := c.transport.messageProcessor.getTargetWindow(&RuntimeRequest{
 			Object: object, WebviewWindowName: "main", WebviewWindowID: uint32(second.ID())})
 		if window == nil || window.Name() != want {

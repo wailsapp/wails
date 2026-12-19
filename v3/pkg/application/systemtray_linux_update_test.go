@@ -52,3 +52,21 @@ func trayItemIDs(s *linuxSystemTray) []int32 {
 	}
 	return ids
 }
+
+// Each tray has its own connection, so a second Run must end the first one.
+func TestLinuxSystemTrayRunAgainEndsThePreviousIcon(t *testing.T) {
+	tray := &SystemTray{}
+	first := newSystemTrayImpl(tray).(*linuxSystemTray)
+	tray.impl = first
+	second := newSystemTrayImpl(tray).(*linuxSystemTray)
+	select {
+	case <-first.quitChan:
+	default:
+		t.Error("the first icon was not destroyed")
+	}
+	select {
+	case <-second.quitChan:
+		t.Error("the new icon was destroyed")
+	default:
+	}
+}

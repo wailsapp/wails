@@ -555,6 +555,10 @@ func (s *linuxSystemTray) setTemplateIcon(icon []byte) {
 }
 
 func newSystemTrayImpl(s *SystemTray) systemTrayImpl {
+	// A second Run replaces the first icon, so that one must leave the panel.
+	if previous, ok := s.impl.(*linuxSystemTray); ok {
+		previous.destroy()
+	}
 	label := s.label
 	if label == "" {
 		label = "Wails"
