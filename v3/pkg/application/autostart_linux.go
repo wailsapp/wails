@@ -85,6 +85,17 @@ func (a *linuxAutostart) disable() error {
 	return nil
 }
 
+func (a *linuxAutostart) disableIdentifier(id string) error {
+	dir, err := a.autostartDir()
+	if err != nil {
+		return err
+	}
+	if err := os.Remove(filepath.Join(dir, id+".desktop")); err != nil && !os.IsNotExist(err) {
+		return fmt.Errorf("remove desktop file: %w", err)
+	}
+	return nil
+}
+
 func (a *linuxAutostart) status() (AutostartStatus, error) {
 	dir, err := a.autostartDir()
 	if err != nil {

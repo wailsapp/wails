@@ -58,6 +58,30 @@ func (a *darwinAutostart) enable(opts AutostartOptions) error {
 }
 
 func (a *darwinAutostart) disable() error {
+	return a.disableWith(a.disableLaunchAgent)
+}
+
+// disableIdentifier removes the LaunchAgent plist with the exact label, and
+// also unregisters SMAppService like disable.
+func (a *darwinAutostart) disableIdentifier(label string) error {
+	return a.disableWith(func() error {
+		dir, err := a.launchAgentsDir()
+		if err != nil {
+			return err
+		}
+		path := filepath.Join(dir, label+".plist")
+		if _, err := os.Stat(path); err != nil {
+			return nil
+		}
+		_ = launchctlBootout(path)
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			return fmt.Errorf("autostart: remove plist: %w", err)
+		}
+		return nil
+	})
+}
+
+func (a *darwinAutostart) disableWith(disableLaunchAgent func() error) error {
 	// Try both paths and merge errors — a previous version may have used
 	// the other strategy.
 	var errs []error
@@ -66,7 +90,7 @@ func (a *darwinAutostart) disable() error {
 			errs = append(errs, fmt.Errorf("SMAppService unregister: %w", err))
 		}
 	}
-	if err := a.disableLaunchAgent(); err != nil {
+	if err := disableLaunchAgent(); err != nil {
 		errs = append(errs, err)
 	}
 	return errors.Join(errs...)
