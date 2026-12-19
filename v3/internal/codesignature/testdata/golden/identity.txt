@@ -1,0 +1,10 @@
+empty: signing requires a private key and certificate
+ecdsa: portable signing requires a 2048–8192 bit RSA key
+other key: signing certificate does not match the private key
+expired: signing certificate is outside its validity period
+not yet valid: signing certificate is outside its validity period
+key usage: certificate does not permit digital signatures
+extended usage: certificate does not permit code signing
+any usage: <nil>
+serial: invalid signing certificate serial number
+mismatch: PFX certificate does not match the private key

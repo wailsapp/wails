@@ -1,0 +1,118 @@
+[missing]
+{
+  "name": "Go",
+  "installed": false,
+  "status": "not_installed",
+  "required": true,
+  "message": "Go 1.25+ is required",
+  "installCommand": "Download from https://go.dev/dl/",
+  "helpUrl": "https://go.dev/dl/",
+  "imageBuilt": false
+}
+[current]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.26.1",
+  "status": "installed",
+  "required": true,
+  "imageBuilt": false
+}
+[beta]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.27beta1",
+  "status": "installed",
+  "required": true,
+  "imageBuilt": false
+}
+[unparsable]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "devel",
+  "status": "installed",
+  "required": true,
+  "imageBuilt": false
+}
+[bad minor]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.x",
+  "status": "installed",
+  "required": true,
+  "imageBuilt": false
+}
+[short output]
+{
+  "name": "Go",
+  "installed": true,
+  "status": "installed",
+  "required": true,
+  "imageBuilt": false
+}
+[old, toolchain off]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.22.0",
+  "status": "needs_update",
+  "required": true,
+  "message": "Go 1.25+ is required (found 1.22.0)",
+  "helpUrl": "https://go.dev/dl/",
+  "imageBuilt": false
+}
+[old, pinned toolchain]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.22.0",
+  "status": "installed",
+  "required": true,
+  "message": "Go 1.25 available via GOTOOLCHAIN (1.25.3)",
+  "imageBuilt": false
+}
+[old, old pin, cached toolchain]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.22.0",
+  "status": "installed",
+  "required": true,
+  "message": "Go 1.25 available via GOTOOLCHAIN (1.26.2)",
+  "imageBuilt": false
+}
+[old, cached without patch]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.22.0",
+  "status": "installed",
+  "required": true,
+  "message": "Go 1.25 available via GOTOOLCHAIN (1.25)",
+  "imageBuilt": false
+}
+[old, empty modcache setting]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.22.0",
+  "status": "needs_update",
+  "required": true,
+  "message": "Go 1.25+ is required (found 1.22.0)",
+  "helpUrl": "https://go.dev/dl/",
+  "imageBuilt": false
+}
+[old, unreadable modcache]
+{
+  "name": "Go",
+  "installed": true,
+  "version": "1.22.0",
+  "status": "needs_update",
+  "required": true,
+  "message": "Go 1.25+ is required (found 1.22.0)",
+  "helpUrl": "https://go.dev/dl/",
+  "imageBuilt": false
+}

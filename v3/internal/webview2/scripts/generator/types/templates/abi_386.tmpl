@@ -1,0 +1,16 @@
+//go:build windows
+
+package {{.PackageName}}
+
+import (
+	"runtime"
+	"unsafe"
+)
+
+// appendValueArg appends the call words for a by-value argument of size
+// bytes at p. Windows x86 stdcall pushes the whole value onto the stack, so
+// it occupies size/4 consecutive 4-byte words (a RECT is four, a 64-bit
+// integer or POINT two).
+func appendValueArg(args []uintptr, _ *runtime.Pinner, p unsafe.Pointer, size uintptr) []uintptr {
+	return loadWords(args, p, size, 4)
+}

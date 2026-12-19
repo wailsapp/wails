@@ -1,0 +1,11 @@
+extra top level: application bundle must contain only a Contents directory
+bad plist: bundle Info.plist: plist: error parsing XML property list: XML syntax error on line 1: unexpected EOF
+bad executable: invalid CFBundleExecutable
+no identifier: bundle needs CFBundleIdentifier
+huge plist: Info.plist exceeds size limit
+missing executable: lstat $DIR/Out.app/Contents/MacOS/probe: no such file or directory
+directory executable: bundle executable must be a regular file
+script in code directory: non-Mach-O file in nested-code location: MacOS/script
+escaping link: bundle symlink escapes application: Contents/out
+absolute link: bundle symlink escapes application: Contents/abs
+unsupported nested bundle: application bundle must contain only a Contents directory

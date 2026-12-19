@@ -1,0 +1,23 @@
+./
+Contents/
+Contents/Helpers/
+Contents/Helpers/Child.app/
+Contents/Helpers/Child.app/Contents/
+Contents/Helpers/Child.app/Contents/Info.plist 63bbee297d0ab6e532f09d6d8e9369e57ed4f8f005b29cd454087217495cf621
+Contents/Helpers/Child.app/Contents/MacOS/
+Contents/Helpers/Child.app/Contents/MacOS/helper 58fabe753ebfbe62884e81b74bc55b1a91e1643326d3355013c2f3a760cd1acd
+Contents/Helpers/Child.app/Contents/MacOS/probe d442bb297afb0f6a023a3013f822ee12df9d264e0186cfd3c9af4b8635679f3e
+Contents/Helpers/Child.app/Contents/Resources/
+Contents/Helpers/Child.app/Contents/Resources/data b9a312104008a888ba719dd470b3847c184807379a225a46a424acb45f3168a9
+Contents/Helpers/Child.app/Contents/Resources/link -> data
+Contents/Helpers/Child.app/Contents/_CodeSignature/
+Contents/Helpers/Child.app/Contents/_CodeSignature/CodeResources abaee34656869a423267d25f831d5e9d3183a80ffc38fa69a06b22fe2588c5df
+Contents/Info.plist 63bbee297d0ab6e532f09d6d8e9369e57ed4f8f005b29cd454087217495cf621
+Contents/MacOS/
+Contents/MacOS/helper 58fabe753ebfbe62884e81b74bc55b1a91e1643326d3355013c2f3a760cd1acd
+Contents/MacOS/probe a4bdafe75660eef604c46566f5e2119acfc469e3dbf93934976c1eedf8816a6c
+Contents/Resources/
+Contents/Resources/data b9a312104008a888ba719dd470b3847c184807379a225a46a424acb45f3168a9
+Contents/Resources/link -> data
+Contents/_CodeSignature/
+Contents/_CodeSignature/CodeResources d5552c85edadc3ed0967840f67518badd42d4e2ef340289d0576956a0c2028c9

@@ -51,18 +51,19 @@ for your computer. Start from a directory where you want the new project folder
 to be created. You also need a browser for the wizard.
 
 Use a CLI and framework revision that include this preview. Installing the
-stable `v3.0.0` CLI does not add the Wake project creation screens described here. The
-following commands pin the preview from [PR #6531](https://github.com/wailsapp/wails/pull/6531):
+stable `v3.0.0` CLI does not add the Wake project creation screens described here.
+Install the development CLI from `master`:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
 Make sure the Go executable directory is on `PATH`; the
 [installation guide](/getting-started/installation/) explains this. Later in
-the tutorial, you will pin the application's Go dependency to the same revision.
-When testing a newer preview, update both revision arguments together.
+the tutorial, you will point the application's Go dependency at `master` too.
+Both commands track the moving `master` branch. For reproducible builds, use
+the same tested commit for the CLI and framework.
 
 ### Enable Wake in your terminal
 
@@ -204,7 +205,7 @@ return to the terminal. Wait for project creation to finish, then run:
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 You should now have `main.go`, a Go module, a `frontend` directory and a native

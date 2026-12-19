@@ -25,9 +25,12 @@ Not every change needs a proposal. As a rule of thumb:
 - **WEP required**: new functionality, a new public API or option, a change to
   public behaviour, breaking changes, cross-platform work, or significant
   platform-specific work.
-- **No WEP needed**: a confirmed bug fix, documentation-only change, or
-  internal refactoring with no externally observable behaviour change. Use the
-  standard PR process.
+- **No WEP needed**: a confirmed bug fix, documentation-only change, internal
+  refactoring with no externally observable behaviour change, or work on an
+  experiment: mobile (iOS and Android), the CGO-free backend and the MCP server.
+  Experiments are outside the stable compatibility contract (see Experimental
+  Features). When an experiment becomes stable, its public API goes through a
+  WEP. Use the standard PR process.
 
 If you are unsure, ask in the [Ideas](https://github.com/wailsapp/wails/discussions/categories/ideas) category on GitHub Discussions or on [Discord](https://discord.gg/JDdSxwjhGf).
 
@@ -105,6 +108,7 @@ Once a WEP has been accepted and an implementation plan has been decided, the fo
 | WEP | Title | Status | Proposal | Implementation |
 |-----|-------|--------|----------|----------------|
 | [0001](proposals/0001-titlebar-buttons/proposal.md) | Customising Window Controls | Implemented | [#3508](https://github.com/wailsapp/wails/pull/3508) | [#3508](https://github.com/wailsapp/wails/pull/3508) |
+| [0002](proposals/0002-webview2-os-account-sso/proposal.md) | WebView2 single sign-on with the Windows account | Implemented | [#6611](https://github.com/wailsapp/wails/pull/6611) | [#6612](https://github.com/wailsapp/wails/pull/6612) |
 
 **Statuses**: `Draft` (under discussion), `Accepted` (approved, awaiting implementation), `Implemented` (shipped), `Rejected` (declined), `Withdrawn` (closed by the author or for inactivity).
 
