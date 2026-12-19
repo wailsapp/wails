@@ -563,7 +563,36 @@ func (wn *windowsNotifier) buildToastXML(options NotificationOptions, category *
 	if err != nil {
 		return "", fmt.Errorf("failed to marshal toast xml: %w", err)
 	}
-	return xml.Header + string(body), nil
+	return escapeSupplementaryRunes(xml.Header + string(body)), nil
+}
+
+// escapeSupplementaryRunes escapes runes above U+FFFF as XML numeric character
+// references (&#x...;). go-toast/v2 passes the XML string to go-ole.NewHString,
+// which uses utf8.RuneCountInString instead of UTF-16 code unit length; any
+// surrogate-pair rune (> U+FFFF) would otherwise cause the end of the XML
+// document to be truncated and fail XmlDocument.LoadXml with 0xC00CE55F.
+func escapeSupplementaryRunes(s string) string {
+	hasSupplementary := false
+	for _, r := range s {
+		if r > 0xFFFF {
+			hasSupplementary = true
+			break
+		}
+	}
+	if !hasSupplementary {
+		return s
+	}
+
+	var b strings.Builder
+	b.Grow(len(s))
+	for _, r := range s {
+		if r > 0xFFFF {
+			fmt.Fprintf(&b, "&#x%X;", r)
+		} else {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
 }
 
 // encodePayload combines an action ID and user data into a single encoded string
