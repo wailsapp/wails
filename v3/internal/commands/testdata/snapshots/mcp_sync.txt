@@ -1,0 +1,49 @@
+## inspect project
+{"config":true,"exists":true,"fileCount":4,"files":["Taskfile.yml","build/config.yml","frontend/package.json","go.mod"],"frontend":true,"goModule":true,"isWailsProject":true,"path":"<root>/app","root":"<root>","taskfile":true,"truncated":false}
+## inspect missing
+{"config":false,"exists":false,"fileCount":0,"frontend":false,"goModule":false,"isWailsProject":false,"path":"<root>/nope","root":"<root>","taskfile":false,"truncated":false}
+## inspect file
+error: project path is not a directory
+## inspect outside
+error: path "../x" is outside the allowed MCP root
+## doctor
+{"report":{"ok":true},"root":"<root>"}
+## tasks
+{"path":"<root>/app","tasks":"not json"}
+## tasks outside
+error: path "/" is outside the allowed MCP root
+## init bad token
+error: invalid or missing MCP session token
+## init no name
+error: name is required
+## init remote
+error: remote templates and Git remotes require allowExternal=true
+## init remote template
+error: remote templates and Git remotes require allowExternal=true
+## init outside
+error: path ".." is outside the allowed MCP root
+## init ok
+{"config":false,"exists":true,"fileCount":0,"frontend":false,"goModule":false,"isWailsProject":false,"path":"<root>/new","root":"<root>","taskfile":false,"truncated":false}
+## init failure
+error: initialize project: exit status 3: boom init -n char-fail -d <root> -q
+
+## build bad token
+error: invalid or missing MCP session token
+## build outside
+error: path ".." is outside the allowed MCP root
+## build bad arg
+error: flag "-config" requires a path value
+## task empty
+error: task is required and may not contain newlines
+## status unknown
+error: unknown job
+## stop bad token
+error: invalid or missing MCP session token
+## stop unknown
+error: unknown job
+## doctor failure
+error: doctor: exit status 3: boom doctor --json
+
+## tasks failure
+error: list tasks: exit status 3: boom task --list --json
+

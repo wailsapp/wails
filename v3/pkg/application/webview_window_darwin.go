@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server
+//go:build darwin && !ios && !server && !purego
 
 package application
 
@@ -8,6 +8,7 @@ package application
 
 #include "application_darwin.h"
 #include "webview_window_darwin.h"
+#include "mac_private_api_darwin.h"
 #include "webview_panel_darwin.h"
 #include "webview_notch_window_darwin.h"
 #include <stdlib.h>
@@ -367,6 +368,16 @@ void windowSetTabbingMode(void* nsWindow, int mode) {
 #endif
 }
 
+// Install a script that runs at document start in every frame of the window's
+// webview (the asset-request body shim, darwin_body_fetch_shim.go).
+void windowAddDocumentStartScript(void* nsWindow, const char* source) {
+	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
+	WKUserScript* script = [[WKUserScript alloc] initWithSource:[NSString stringWithUTF8String:source]
+		injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:NO];
+	[window.webView.configuration.userContentController addUserScript:script];
+	[script release];
+}
+
 // Load URL in NSWindow
 void navigationLoadURL(void* nsWindow, char* url) {
 	// Load URL on main thread
@@ -412,42 +423,51 @@ void windowSetMaxSize(void* nsWindow, int width, int height) {
 	[window setMaxSize:size];
 }
 
+static double webViewGetPageZoom(WKWebView* webView) {
+	if (@available(macOS 11.0, *)) {
+		return webView.pageZoom;
+	}
+	return webView.magnification;
+}
+
+static void webViewSetPageZoom(WKWebView* webView, double zoom) {
+	if (@available(macOS 11.0, *)) {
+		webView.pageZoom = zoom;
+		return;
+	}
+	[webView setMagnification:zoom];
+}
+
 // windowZoomReset
 void windowZoomReset(void* nsWindow) {
 	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
+	webViewSetPageZoom(window.webView, 1.0);
 	[window.webView setMagnification:1.0];
 }
 
 // windowZoomSet
 void windowZoomSet(void* nsWindow, double zoom) {
 	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
-	// Reset zoom
-	[window.webView setMagnification:zoom];
+	webViewSetPageZoom(window.webView, zoom);
 }
 
 // windowZoomGet
 float windowZoomGet(void* nsWindow) {
 	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
-	// Get zoom
-	return [window.webView magnification];
+	return webViewGetPageZoom(window.webView);
 }
 
 // windowZoomIn
 void windowZoomIn(void* nsWindow) {
 	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
-	// Zoom in
-	[window.webView setMagnification:window.webView.magnification + 0.05];
+	webViewSetPageZoom(window.webView, webViewGetPageZoom(window.webView) + 0.05);
 }
 
 // windowZoomOut
 void windowZoomOut(void* nsWindow) {
 	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
-	// Zoom out
-	if( window.webView.magnification > 1.05 ) {
-		[window.webView setMagnification:window.webView.magnification - 0.05];
-	} else {
-		[window.webView setMagnification:1.0];
-	}
+	double zoom = webViewGetPageZoom(window.webView);
+	webViewSetPageZoom(window.webView, zoom > 1.05 ? zoom - 0.05 : 1.0);
 }
 
 // windowReload reloads the current page using the cached version.
@@ -480,7 +500,11 @@ void createModalWindow(void* parentWindowPtr, void* modalWindowPtr) {
 	});
 }
 
-// set the window position relative to the screen
+// Set the window position relative to the top-left of its screen's work area
+// (NSScreen visibleFrame, which excludes the menu bar and dock), matching the
+// documented SetRelativePosition contract and the Windows implementation.
+// Previously this used the full NSScreen frame, so windows were placed under
+// the menu bar (and under a left-side dock) on macOS (issue #4300).
 void windowSetRelativePosition(void* nsWindow, int x, int y) {
 	NSWindow* window = nativeWindow(nsWindow);
 	NSScreen* screen = [window screen];
@@ -488,9 +512,9 @@ void windowSetRelativePosition(void* nsWindow, int x, int y) {
 		screen = [NSScreen mainScreen];
 	}
 	NSRect windowFrame = [window frame];
-	NSRect screenFrame = [screen frame];
-	windowFrame.origin.x = screenFrame.origin.x + (float)x;
-	windowFrame.origin.y = (screenFrame.origin.y + screenFrame.size.height) - windowFrame.size.height - (float)y;
+	NSRect workArea = [screen visibleFrame];
+	windowFrame.origin.x = workArea.origin.x + (CGFloat)x;
+	windowFrame.origin.y = (workArea.origin.y + workArea.size.height) - windowFrame.size.height - (CGFloat)y;
 
 	[window setFrame:windowFrame display:TRUE animate:FALSE];
 }
@@ -508,8 +532,9 @@ void windowExecJSNoAlloc(void* nsWindow, const char* js) {
 	[window.webView evaluateJavaScript:[NSString stringWithUTF8String:js] completionHandler:nil];
 }
 
-// Make NSWindow backdrop translucent
-void windowSetTranslucent(void* nsWindow) {
+// Make NSWindow backdrop translucent. A material above 0 replaces AppKit's
+// default (appearance-based) one.
+void windowSetTranslucent(void* nsWindow, int material) {
 	// Get window
 	NSWindow* window = nativeWindow(nsWindow);
 
@@ -520,21 +545,22 @@ void windowSetTranslucent(void* nsWindow) {
 	[effectView setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
 	[effectView setBlendingMode:NSVisualEffectBlendingModeBehindWindow];
 	[effectView setState:NSVisualEffectStateActive];
+	if (material > 0) {
+		[effectView setMaterial:(NSVisualEffectMaterial)material];
+	}
 	[contentView addSubview:effectView positioned:NSWindowBelow relativeTo:nil];
 }
 
 // Make webview background transparent
 void webviewSetTransparent(void* nsWindow) {
 	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
-	// Set webview background transparent
-	[window.webView setValue:@NO forKey:@"drawsBackground"];
+	wailsPrivateSetWebviewTransparent((void*)window.webView);
 }
 
 // Set webview background colour
 void webviewSetBackgroundColour(void* nsWindow, int r, int g, int b, int alpha) {
 	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
-	// Set webview background color
-	[window.webView setValue:[NSColor colorWithRed:r/255.0 green:g/255.0 blue:b/255.0 alpha:alpha/255.0] forKey:@"backgroundColor"];
+	wailsPrivateSetWebviewBackgroundColour((void*)window.webView, r, g, b, alpha);
 }
 
 // Set the window background colour
@@ -730,14 +756,14 @@ int windowGetHeight(void* nsWindow) {
 	return [nativeWindow(nsWindow) frame].size.height;
 }
 
-// Get the window position relative to its screen's NSScreen frame origin:
-// X from the screen's left edge, Y from the screen's top edge (Y-down).
-// Uses NSScreen frame (full extent, including menu bar/dock) rather than
-// visibleFrame. Must mirror windowSetRelativePosition exactly so Get/Set
+// Get the window position relative to its screen's work area (NSScreen
+// visibleFrame): X from the work area's left edge, Y from its top edge
+// (Y-down). Must mirror windowSetRelativePosition exactly so Get/Set
 // round-trip on every screen: previously X was returned absolute (missing
-// the screenFrame.origin.x subtraction) and Y omitted screenFrame.origin.y,
-// so each axis was wrong only on screens whose corresponding NSScreen
-// frame.origin component is non-zero (issue #5408).
+// the origin.x subtraction) and Y omitted origin.y, so each axis was wrong
+// only on screens whose corresponding origin component is non-zero
+// (issue #5408). Both now use visibleFrame rather than frame so the
+// position excludes the menu bar and dock, as on Windows (issue #4300).
 void windowGetRelativePosition(void* nsWindow, int* x, int* y) {
 	NSWindow* window = nativeWindow(nsWindow);
 	NSRect frame = [window frame];
@@ -746,9 +772,9 @@ void windowGetRelativePosition(void* nsWindow, int* x, int* y) {
 	if( screen == NULL ) {
 		screen = [NSScreen mainScreen];
 	}
-	NSRect screenFrame = [screen frame];
-	*x = frame.origin.x - screenFrame.origin.x;
-	*y = (screenFrame.origin.y + screenFrame.size.height) - frame.origin.y - frame.size.height;
+	NSRect workArea = [screen visibleFrame];
+	*x = frame.origin.x - workArea.origin.x;
+	*y = (workArea.origin.y + workArea.size.height) - frame.origin.y - frame.size.height;
 }
 
 // Get absolute window position in the canonical Wails coordinate space:
@@ -1141,7 +1167,6 @@ import (
 	"fmt"
 	"sync"
 	"sync/atomic"
-	"time"
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver"
@@ -1150,20 +1175,9 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
-type macosWebviewWindow struct {
-	nsWindow unsafe.Pointer
-	parent   *WebviewWindow
-}
-
-func (w *macosWebviewWindow) handleKeyEvent(acceleratorString string) {
-	// Parse acceleratorString
-	accelerator, err := parseAccelerator(acceleratorString)
-	if err != nil {
-		globalApplication.error("unable to parse accelerator: %w", err)
-		return
-	}
-	w.parent.processKeyBinding(accelerator.String())
-}
+// macosWindowNative is empty: the cgo backend keeps a window's native state
+// in its Objective-C classes.
+type macosWindowNative struct{}
 
 func (w *macosWebviewWindow) getBorderSizes() *LRTB {
 	return &LRTB{}
@@ -1212,13 +1226,6 @@ func (w *macosWebviewWindow) getZoom() float64 {
 	return float64(C.windowZoomGet(w.nsWindow))
 }
 
-func (w *macosWebviewWindow) setZoom(zoom float64) {
-	if zoom < 1.0 {
-		zoom = 1.0
-	}
-	C.windowZoomSet(w.nsWindow, C.double(zoom))
-}
-
 func (w *macosWebviewWindow) setFrameless(frameless bool) {
 	C.windowSetFrameless(w.nsWindow, C.bool(frameless), C.bool(w.parent.options.Mac.CornerType == MacWindowCornerTypeSquare), C.double(w.parent.options.Mac.CornerRadius))
 	if frameless {
@@ -1257,14 +1264,6 @@ func (w *macosWebviewWindow) hide() {
 	globalApplication.debug("Window hiding", "windowId", w.parent.id, "title", w.parent.options.Title)
 	animated, duration := w.notchAnimation()
 	C.windowHide(w.nsWindow, C.bool(animated), C.double(duration))
-}
-
-func (w *macosWebviewWindow) notchAnimation() (bool, float64) {
-	if w.parent.notchWindow == nil {
-		return false, 0
-	}
-	return w.parent.notchWindow.animated,
-		float64(w.parent.notchWindow.animationSpeed) / float64(time.Second)
 }
 
 func (w *macosWebviewWindow) notchConfiguration() (int, int, string) {
@@ -1381,10 +1380,6 @@ func (w *macosWebviewWindow) isFullscreen() bool {
 	return w.syncMainThreadReturningBool(func() bool {
 		return bool(C.windowIsFullscreen(w.nsWindow))
 	})
-}
-
-func (w *macosWebviewWindow) isNormal() bool {
-	return !w.isMinimised() && !w.isMaximised() && !w.isFullscreen()
 }
 
 func (w *macosWebviewWindow) isVisible() bool {
@@ -1652,6 +1647,9 @@ func (w *macosWebviewWindow) run() {
 			C.int(notchContentHeight),
 			cNotchScreenID,
 		)
+		bodyShim := C.CString(darwinBodyFetchShimJS)
+		C.windowAddDocumentStartScript(w.nsWindow, bodyShim)
+		C.free(unsafe.Pointer(bodyShim))
 		if macOptions.DisableEscapeExitsFullscreen {
 			C.windowSetDisableEscapeExitsFullscreen(w.nsWindow, C.bool(true))
 		}
@@ -1676,7 +1674,7 @@ func (w *macosWebviewWindow) run() {
 			C.windowSetTransparent(w.nsWindow)
 			C.webviewSetTransparent(w.nsWindow)
 		case MacBackdropTranslucent:
-			C.windowSetTranslucent(w.nsWindow)
+			C.windowSetTranslucent(w.nsWindow, C.int(w.backdropMaterial(macOptions.TranslucentMaterial, "Mac.TranslucentMaterial")))
 			C.webviewSetTransparent(w.nsWindow)
 		case MacBackdropLiquidGlass:
 			w.applyLiquidGlass()
@@ -1800,8 +1798,8 @@ func (w *macosWebviewWindow) applyLiquidGlass() {
 
 	// Check if liquid glass is supported
 	if !C.isLiquidGlassSupported() {
-		// Fallback to translucent
-		C.windowSetTranslucent(w.nsWindow)
+		// Fallback to translucent, in the material asked for if there is one
+		C.windowSetTranslucent(w.nsWindow, C.int(w.backdropMaterial(options.Material, "Mac.LiquidGlass.Material")))
 		C.webviewSetTransparent(w.nsWindow)
 		globalApplication.debug("Liquid Glass not supported on this macOS version, falling back to translucent", "window", w.parent.id)
 		return
@@ -1928,13 +1926,6 @@ func (w *macosWebviewWindow) setCloseButtonState(state ButtonState) {
 	C.setCloseButtonState(w.nsWindow, C.int(state))
 }
 
-func (w *macosWebviewWindow) applyWindowButtonStates() {
-	states := effectiveMacWindowButtonStates(w.parent.options)
-	w.setMinimiseButtonState(states.minimise)
-	w.setCloseButtonState(states.close)
-	w.setMaximiseButtonState(states.zoom)
-}
-
 func (w *macosWebviewWindow) isIgnoreMouseEvents() bool {
 	return bool(C.isIgnoreMouseEvents(w.nsWindow))
 }
@@ -1982,8 +1973,7 @@ func (w *macosWebviewWindow) delete() {
 func (w *macosWebviewWindow) redo() {
 }
 
-func (w *macosWebviewWindow) showMenuBar()    {}
-func (w *macosWebviewWindow) hideMenuBar()    {}
-func (w *macosWebviewWindow) toggleMenuBar()  {}
-func (w *macosWebviewWindow) setMenu(_ *Menu) {}
-func (w *macosWebviewWindow) snapAssist()     {} // No-op on macOS
+// setNativeZoom sets the WKWebView magnification.
+func (w *macosWebviewWindow) setNativeZoom(zoom float64) {
+	C.windowZoomSet(w.nsWindow, C.double(zoom))
+}

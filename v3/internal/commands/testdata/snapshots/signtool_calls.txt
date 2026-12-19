@@ -1,0 +1,2 @@
+signtool.exe sign /f c.pfx /p hunter2 /tr http://timestamp.digicert.com /td SHA256 /fd SHA256 <stage>
+signtool.exe sign /sha1 AB /tr http://ts.invalid /td SHA256 /fd SHA256 <stage>

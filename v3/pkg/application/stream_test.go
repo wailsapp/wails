@@ -1002,18 +1002,17 @@ func TestStreamSessionAdmissionBoundAtHTTPBoundary(t *testing.T) {
 func TestStreamOpenAckPrecedesHandlerOutput(t *testing.T) {
 	mgr, s := newTestSession(t)
 
-	started := make(chan struct{})
+	sent := make(chan struct{})
 	mgr.handlers["greet"] = func(c *StreamConn) {
-		close(started)
 		_ = c.Send([]byte("first"))
+		// Send returns once its frame is queued, and open queued the ack
+		// before starting this handler, so both are queued by now.
+		close(sent)
 		<-c.Context().Done()
 	}
 
 	s.open(9, "greet")
-	<-started
-
-	// Give the handler's Send time to land.
-	time.Sleep(50 * time.Millisecond)
+	<-sent
 
 	s.mu.Lock()
 	frames, _ := s.drainLocked(streamMaxResponseBytes)
@@ -1219,6 +1218,11 @@ func TestStreamControlStateBoundedWithoutPolling(t *testing.T) {
 			case <-c.Context().Done():
 			case <-time.After(time.Second):
 				t.Fatalf("connection %d did not close after its handler returned", id)
+			}
+			// Cancellation starts Close; its queue and connection bookkeeping may
+			// still be running. Join the idempotent Close before the next open.
+			if err := c.Close(); err != nil {
+				t.Fatalf("close %d: %v", id, err)
 			}
 		}
 		if err := s.open(maxConnections+1, "short"); !errors.Is(err, ErrStreamFull) {

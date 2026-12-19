@@ -195,6 +195,9 @@ type WebviewWindowOptions struct {
 	Permissions map[PermissionType]Permission
 
 	// OpenInspectorOnStartup will open the inspector when the window is first shown.
+	// On macOS this uses a private WebKit API and is ignored unless built with
+	// -tags private_mac_apis. Safari inspection remains available on macOS 13.3+
+	// in development builds or with -tags devtools.
 	OpenInspectorOnStartup bool
 
 	// Mac options
@@ -498,7 +501,8 @@ type ThemeSettings struct {
 
 /****** Mac Options *******/
 
-// MacBackdrop is the backdrop type for macOS
+// MacBackdrop is the backdrop type for macOS. Making the webview transparent
+// requires -tags private_mac_apis; otherwise it remains opaque above the backdrop.
 type MacBackdrop int
 
 const (
@@ -528,7 +532,9 @@ const (
 	MacToolbarStyleUnifiedCompact
 )
 
-// MacLiquidGlassStyle defines the style of the Liquid Glass effect
+// MacLiquidGlassStyle defines the style of the Liquid Glass effect.
+// Without -tags private_mac_apis, styles use public regular/clear values and
+// light/dark appearances instead of undocumented native style values.
 type MacLiquidGlassStyle int
 
 const (
@@ -567,6 +573,26 @@ const (
 	NSVisualEffectMaterialAuto                  NSVisualEffectMaterial = -1 // Use auto-selection based on Style
 )
 
+// effectViewMaterial is the material to give a translucent backdrop's effect
+// view: m if it is one of the named materials, else 0, which leaves AppKit's
+// default. known is false for a value that is neither a named material nor
+// zero or NSVisualEffectMaterialAuto, which callers report.
+func effectViewMaterial(m NSVisualEffectMaterial) (material int, known bool) {
+	switch m {
+	case NSVisualEffectMaterialAppearanceBased, NSVisualEffectMaterialAuto:
+		return 0, true
+	case NSVisualEffectMaterialLight, NSVisualEffectMaterialDark, NSVisualEffectMaterialTitlebar,
+		NSVisualEffectMaterialSelection, NSVisualEffectMaterialMenu, NSVisualEffectMaterialPopover,
+		NSVisualEffectMaterialSidebar, NSVisualEffectMaterialHeaderView, NSVisualEffectMaterialSheet,
+		NSVisualEffectMaterialWindowBackground, NSVisualEffectMaterialHUDWindow,
+		NSVisualEffectMaterialFullScreenUI, NSVisualEffectMaterialToolTip,
+		NSVisualEffectMaterialContentBackground, NSVisualEffectMaterialUnderWindowBackground,
+		NSVisualEffectMaterialUnderPageBackground:
+		return int(m), true
+	}
+	return 0, false
+}
+
 // MacLiquidGlass contains configuration for the Liquid Glass effect
 type MacLiquidGlass struct {
 	// Style of the glass effect
@@ -582,10 +608,14 @@ type MacLiquidGlass struct {
 	// Tint color for the glass (optional, nil for no tint)
 	TintColor *RGBA
 
-	// Group identifier for merging multiple glass windows
+	// Group identifier for merging multiple glass windows.
+	// This uses a private AppKit API and is ignored unless built with
+	// -tags private_mac_apis.
 	GroupID string
 
-	// Spacing between grouped glass elements (in points)
+	// Spacing between grouped glass elements (in points).
+	// This uses a private AppKit API and is ignored unless built with
+	// -tags private_mac_apis.
 	GroupSpacing float64
 }
 
@@ -605,6 +635,18 @@ const (
 type MacWindow struct {
 	// Backdrop is the backdrop type for the window
 	Backdrop MacBackdrop
+	// TranslucentMaterial is the material of the frosted backdrop that
+	// MacBackdropTranslucent puts behind the window, such as
+	// NSVisualEffectMaterialSidebar for a sidebar that matches native apps. The
+	// zero value, NSVisualEffectMaterialAppearanceBased, is the material AppKit
+	// gives a new effect view, so leaving it unset keeps the existing look.
+	// NSVisualEffectMaterialAuto means nothing here, as there is no glass style
+	// to choose from: it keeps the default, as does any value that is not one of
+	// the NSVisualEffectMaterial constants, with a warning in the log.
+	// NSVisualEffectMaterialLight and NSVisualEffectMaterialDark are deprecated
+	// by Apple; prefer a semantic material. Ignored for other backdrops: Liquid
+	// Glass has its own Material in LiquidGlass.
+	TranslucentMaterial NSVisualEffectMaterial
 	// DisableShadow will disable the window shadow
 	DisableShadow bool
 	// CornerType controls the corner shape of a frameless window.
