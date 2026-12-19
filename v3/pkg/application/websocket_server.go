@@ -147,12 +147,29 @@ func (b *WebSocketBroadcaster) removeClient(conn *websocket.Conn, runtimeClientI
 }
 
 // DispatchWailsEvent implements WailsEventListener interface.
-// It broadcasts the event to all connected WebSocket clients.
+// It broadcasts the event to all connected WebSocket clients, or only to the
+// client of the event's target window when one is set.
 func (b *WebSocketBroadcaster) DispatchWailsEvent(event *CustomEvent) {
 	b.mu.RLock()
 	defer b.mu.RUnlock()
 
+	target := event.Target()
 	for _, client := range b.clients {
+		if target != nil && !isEventTarget(client.window, target) {
+			continue
+		}
 		client.events.Send(event)
 	}
+}
+
+// isEventTarget reports whether events addressed to target belong to the
+// browser client represented by window. Clients are matched by their runtime
+// clientId, which stays the same when a tab's event WebSocket reconnects even
+// though the reconnect creates a new BrowserWindow. Without a clientId the
+// window instance itself is the only identity available.
+func isEventTarget(window *BrowserWindow, target Window) bool {
+	if t, ok := target.(*BrowserWindow); ok && t.clientID != "" {
+		return t.clientID == window.clientID
+	}
+	return Window(window) == target
 }
