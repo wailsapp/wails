@@ -18,6 +18,9 @@ import (
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 )
 
+// storeSigningSecret is a variable so tests never write to the real keychain.
+var storeSigningSecret = keychain.Set
+
 type signingSetupSave func(platform string, signing manifest.SigningPlatform, taskfileVars map[string]string) error
 
 var (
@@ -289,7 +292,7 @@ func setupWindowsSigning(save signingSetupSave) error {
 
 	// Store password in keychain if provided
 	if certPassword != "" {
-		err = keychain.Set(keychain.KeyWindowsCertPassword, certPassword)
+		err = storeSigningSecret(keychain.KeyWindowsCertPassword, certPassword)
 		if err != nil {
 			return fmt.Errorf("failed to store password in keychain: %w", err)
 		}
@@ -437,7 +440,7 @@ func setupLinuxSigning(save signingSetupSave) error {
 
 	// Store password in keychain if provided
 	if keyPassword != "" {
-		err = keychain.Set(keychain.KeyPGPPassword, keyPassword)
+		err = storeSigningSecret(keychain.KeyPGPPassword, keyPassword)
 		if err != nil {
 			return fmt.Errorf("failed to store password in keychain: %w", err)
 		}

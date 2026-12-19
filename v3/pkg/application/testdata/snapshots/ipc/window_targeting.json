@@ -1,0 +1,47 @@
+{
+  "by id": {
+    "status": 200,
+    "contentType": "text/plain",
+    "body": "second"
+  },
+  "by name": {
+    "status": 200,
+    "contentType": "text/plain",
+    "body": "second"
+  },
+  "name wins over id": {
+    "status": 200,
+    "contentType": "text/plain",
+    "body": "main"
+  },
+  "negative object": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: unknown object -1"
+  },
+  "unknown client id is ignored": {
+    "status": 200,
+    "contentType": "text/plain",
+    "body": "second"
+  },
+  "unknown id": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '999' not found"
+  },
+  "unknown name with valid id": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window 'nope' not found"
+  },
+  "unknown object": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: unknown object 99"
+  },
+  "window method, unknown": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid window call: Unknown method 999"
+  }
+}

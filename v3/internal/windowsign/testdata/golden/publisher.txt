@@ -1,0 +1,22 @@
+"CN=\"a+b\"+OU=u, O=\"Acme, \"\"Pty\"\"\", C=AU" => true <nil>
+"OU=u + cn=a\\+b,O=Acme\\, \\22Pty\\22,OID.2.5.4.6=AU" => true <nil>
+"CN=a\\2Bb+2.5.4.11=u, o=Acme\\2C \\\"Pty\\\", C=AU" => true <nil>
+"C=AU, O=\"Acme, \"\"Pty\"\"\", CN=\"a+b\"+OU=u" => false <nil>
+"CN=\"a+b\", O=\"Acme, \"\"Pty\"\"\", C=AU" => false <nil>
+"CN=\"a+b\"+OU=u, C=AU" => false <nil>
+"CN=\"a+b\"+CN=\"a+b\", O=\"Acme, \"\"Pty\"\"\", C=AU" => false <nil>
+"" => false empty publisher attribute
+"CN=x," => false empty publisher attribute
+",CN=x" => false empty publisher attribute
+"CN=\"x" => false unterminated publisher quote
+"CN=x\\" => false truncated publisher escape
+"CN, O=x, C=AU" => false <nil>
+"XX=1, O=x, C=AU" => false <nil>
+"1.x=1, O=x, C=AU" => false <nil>
+"3.1=1, O=x, C=AU" => false <nil>
+"1.40=1, O=x, C=AU" => false <nil>
+"CN=a\"b+OU=u, O=x, C=AU" => false unterminated publisher quote
+"CN=\"a\"b\"+OU=u, O=x, C=AU" => false unterminated publisher quote
+"CN=\"+OU=u, O=x, C=AU" => false unterminated publisher quote
+"CN=\\ff+OU=u, O=x, C=AU" => false invalid UTF-8 publisher value
+"CN=\"a+b\"+OU=u, O=\"x\"y, C=AU" => false invalid quoted publisher value

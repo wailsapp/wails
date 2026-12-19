@@ -1,0 +1,4 @@
+[
+  "menu.update([])",
+  "menu.update([{\"label\":\"A\",\"type\":\"text\"}])"
+]

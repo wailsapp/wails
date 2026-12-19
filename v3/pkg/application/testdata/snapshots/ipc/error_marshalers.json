@@ -1,0 +1,37 @@
+[
+  {
+    "name": "custom",
+    "method": 0,
+    "args": "{\"call-id\":\"c\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Fail\",\"args\":[]}",
+    "reply": {
+      "status": 422,
+      "contentType": "application/json",
+      "body": {
+        "cause": {
+          "custom": "it failed"
+        },
+        "kind": "RuntimeError",
+        "message": "it failed"
+      }
+    }
+  },
+  {
+    "name": "custom with fallback",
+    "method": 0,
+    "args": "{\"call-id\":\"c\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.FailTwice\",\"args\":[]}",
+    "reply": {
+      "status": 422,
+      "contentType": "application/json",
+      "body": {
+        "cause": [
+          {
+            "custom": "one"
+          },
+          {}
+        ],
+        "kind": "RuntimeError",
+        "message": "one\ntwo"
+      }
+    }
+  }
+]

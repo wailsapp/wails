@@ -1,0 +1,143 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`WML confirmation and errors > answering No 1`] = `
+{
+  "args": {
+    "Buttons": [
+      {
+        "Label": "Yes",
+      },
+      {
+        "IsDefault": true,
+        "Label": "No",
+      },
+    ],
+    "Detached": false,
+    "Message": "Sure?",
+    "Title": "Confirm",
+  },
+  "method": 3,
+  "object": 5,
+  "window": undefined,
+}
+`;
+
+exports[`WML confirmation and errors > answering Yes 1`] = `
+{
+  "args": {
+    "Buttons": [
+      {
+        "Label": "Yes",
+      },
+      {
+        "IsDefault": true,
+        "Label": "No",
+      },
+    ],
+    "Detached": false,
+    "Message": "Sure?",
+    "Title": "Confirm",
+  },
+  "method": 3,
+  "object": 5,
+  "window": undefined,
+}
+`;
+
+exports[`WML with AbortSignal registry > runs event, window method and URL effects 1`] = `
+[
+  {
+    "args": {
+      "data": null,
+      "name": "hello",
+    },
+    "method": 0,
+    "object": 3,
+    "window": undefined,
+  },
+  {
+    "method": 1,
+    "object": 6,
+    "window": "w2",
+  },
+  {
+    "args": {
+      "url": "https://a",
+    },
+    "method": 0,
+    "object": 9,
+    "window": undefined,
+  },
+  {
+    "args": {
+      "data": null,
+      "name": "d",
+    },
+    "method": 0,
+    "object": 3,
+    "window": undefined,
+  },
+  {
+    "method": 11,
+    "object": 6,
+    "window": "w3",
+  },
+  {
+    "args": {
+      "url": "https://b",
+    },
+    "method": 0,
+    "object": 9,
+    "window": undefined,
+  },
+]
+`;
+
+exports[`WML with WeakMap registry > runs event, window method and URL effects 1`] = `
+[
+  {
+    "args": {
+      "data": null,
+      "name": "hello",
+    },
+    "method": 0,
+    "object": 3,
+    "window": undefined,
+  },
+  {
+    "method": 1,
+    "object": 6,
+    "window": "w2",
+  },
+  {
+    "args": {
+      "url": "https://a",
+    },
+    "method": 0,
+    "object": 9,
+    "window": undefined,
+  },
+  {
+    "args": {
+      "data": null,
+      "name": "d",
+    },
+    "method": 0,
+    "object": 3,
+    "window": undefined,
+  },
+  {
+    "method": 11,
+    "object": 6,
+    "window": "w3",
+  },
+  {
+    "args": {
+      "url": "https://b",
+    },
+    "method": 0,
+    "object": 9,
+    "window": undefined,
+  },
+]
+`;

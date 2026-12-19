@@ -1,0 +1,138 @@
+{
+  "handler": [
+    "name echo",
+    "window main",
+    "got 1",
+    "bad json rejected",
+    "unmarshalable rejected",
+    "then bye true",
+    "name echo",
+    "window main",
+    "receive: wails: stream connection closed"
+  ],
+  "steps": [
+    {
+      "step": "open",
+      "status": 204
+    },
+    {
+      "step": "poll ack",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "frames": [
+        {
+          "conn": 1,
+          "kind": 1
+        }
+      ]
+    },
+    {
+      "step": "data",
+      "status": 204
+    },
+    {
+      "step": "bad json",
+      "status": 204
+    },
+    {
+      "step": "poll reply",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "frames": [
+        {
+          "conn": 1,
+          "kind": 0,
+          "data": "{\"n\":2}"
+        }
+      ]
+    },
+    {
+      "step": "nothing to poll",
+      "status": 204,
+      "headers": {
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "step": "last",
+      "status": 204
+    },
+    {
+      "step": "poll close",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "frames": [
+        {
+          "conn": 1,
+          "kind": 2
+        }
+      ]
+    },
+    {
+      "step": "data after close",
+      "status": 410,
+      "body": "unknown connection\n"
+    },
+    {
+      "step": "open unknown stream",
+      "status": 204
+    },
+    {
+      "step": "poll refusal",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "frames": [
+        {
+          "conn": 2,
+          "kind": 3,
+          "data": "no handler registered for stream nope"
+        }
+      ]
+    },
+    {
+      "step": "open again",
+      "status": 204
+    },
+    {
+      "step": "duplicate",
+      "status": 409,
+      "body": "duplicate connection id\n"
+    },
+    {
+      "step": "poll ack 3",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "frames": [
+        {
+          "conn": 3,
+          "kind": 1
+        }
+      ]
+    },
+    {
+      "step": "close from page",
+      "status": 204
+    },
+    {
+      "step": "close unknown",
+      "status": 204
+    },
+    {
+      "step": "no close echoed",
+      "status": 204,
+      "headers": {
+        "cache-control": "no-store"
+      }
+    }
+  ]
+}

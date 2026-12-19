@@ -1,0 +1,12 @@
+# Golden files and snapshots are compared byte for byte, so check them out with
+# LF line endings on every platform. text=auto leaves binary fixtures alone.
+**/testdata/snapshots/** text=auto eol=lf
+**/testdata/golden/** text=auto eol=lf
+**/__snapshots__/** text=auto eol=lf
+**/__fixtures__/** text=auto eol=lf
+tests/apisnapshot/testdata/** text=auto eol=lf
+internal/generator/collect/testdata/fixture/** text=auto eol=lf
+internal/puregogen/testdata/** text=auto eol=lf
+internal/s/testdata/** text=auto eol=lf
+internal/term/testdata/** text=auto eol=lf
+pkg/events/testdata/** text=auto eol=lf

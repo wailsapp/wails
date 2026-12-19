@@ -1,0 +1,39 @@
+{
+  "borderSizes": null,
+  "bounds": {
+    "X": 0,
+    "Y": 0,
+    "Width": 0,
+    "Height": 0
+  },
+  "clientID": "client-1",
+  "focused": false,
+  "fullscreen": false,
+  "height": 0,
+  "id": 7,
+  "ignoreMouse": false,
+  "maximised": false,
+  "minimised": false,
+  "name": "browser-7",
+  "nativeNil": true,
+  "position": [
+    0,
+    0
+  ],
+  "print": null,
+  "relativePosition": [
+    0,
+    0
+  ],
+  "resizable": false,
+  "screen": null,
+  "screenErr": null,
+  "size": [
+    0,
+    0
+  ],
+  "unconditionallyClose": true,
+  "visible": true,
+  "width": 0,
+  "zoom": 1
+}
