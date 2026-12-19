@@ -104,10 +104,10 @@ tasks:
     deps:
       - task: build
     cmds:
-      - task: create:appimage
       - task: create:deb
       - task: create:rpm
       - task: create:aur
+      - task: create:appimage
 
   create:appimage:
     summary: Creates an AppImage
