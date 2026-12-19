@@ -4,6 +4,8 @@ package application
 
 import (
 	"context"
+	"fmt"
+	"net"
 	"net/http"
 	"sync"
 	"sync/atomic"
@@ -168,13 +170,74 @@ func TestServerMode_Defaults(t *testing.T) {
 	}
 }
 
+// waitForListener returns once addr accepts connections; run registers its signal channel before listening.
+func waitForListener(t *testing.T, addr string) {
+	t.Helper()
+	deadline := time.Now().Add(3 * time.Second)
+	for time.Now().Before(deadline) {
+		if conn, err := net.Dial("tcp", addr); err == nil {
+			_ = conn.Close()
+			return
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatalf("server did not listen on %s", addr)
+}
+
+// freePort is a port nothing listens on, so the readiness check cannot be answered by another process.
+func freePort(t *testing.T) int {
+	t.Helper()
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	return l.Addr().(*net.TCPAddr).Port
+}
+
+// Code after a Quit may use what the hooks leave behind, so Quit returns only once they have finished, also when Run
+// notices first that the server is closed. Which one is first is a race, so this is tried several times.
+func TestServerMode_QuitWaitsForShutdownHooks(t *testing.T) {
+	for range 10 {
+		resetGlobalApp()
+
+		var done atomic.Bool
+		port := freePort(t)
+		app := New(Options{
+			Name:   "Test Server",
+			Server: ServerOptions{Host: "127.0.0.1", Port: port},
+			OnShutdown: func() {
+				time.Sleep(50 * time.Millisecond)
+				done.Store(true)
+			},
+		})
+		errCh := make(chan error, 1)
+		go func() { errCh <- app.Run() }()
+		waitForListener(t, fmt.Sprintf("127.0.0.1:%d", port))
+
+		app.Quit()
+		if !done.Load() {
+			t.Fatal("Quit returned before the OnShutdown hook finished")
+		}
+		select {
+		case err := <-errCh:
+			if err != nil {
+				t.Fatalf("app.Run() returned error: %v", err)
+			}
+		case <-time.After(3 * time.Second):
+			t.Fatal("timeout waiting for shutdown")
+		}
+	}
+}
+
 func TestServerMode_RunWaitsForShutdownHooksStartedElsewhere(t *testing.T) {
 	resetGlobalApp()
 
 	var done atomic.Bool
+	port := freePort(t)
 	app := New(Options{
 		Name:   "Test Server",
-		Server: ServerOptions{Host: "127.0.0.1", Port: 18090},
+		Server: ServerOptions{Host: "127.0.0.1", Port: port},
 		OnShutdown: func() {
 			time.Sleep(300 * time.Millisecond)
 			done.Store(true)
@@ -182,7 +245,7 @@ func TestServerMode_RunWaitsForShutdownHooksStartedElsewhere(t *testing.T) {
 	})
 	errCh := make(chan error, 1)
 	go func() { errCh <- app.Run() }()
-	time.Sleep(200 * time.Millisecond)
+	waitForListener(t, fmt.Sprintf("127.0.0.1:%d", port))
 
 	// The default signal handler's Quit reaches cleanup on its own goroutine; starting it directly makes that
 	// goroutine the one running the hooks every time rather than only when it wins the race.

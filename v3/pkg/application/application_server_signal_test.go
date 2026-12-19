@@ -4,38 +4,12 @@ package application
 
 import (
 	"fmt"
-	"net"
 	"os"
 	"os/signal"
 	"syscall"
 	"testing"
 	"time"
 )
-
-// waitForListener returns once addr accepts connections; run registers its signal channel before listening.
-func waitForListener(t *testing.T, addr string) {
-	t.Helper()
-	deadline := time.Now().Add(3 * time.Second)
-	for time.Now().Before(deadline) {
-		if conn, err := net.Dial("tcp", addr); err == nil {
-			_ = conn.Close()
-			return
-		}
-		time.Sleep(10 * time.Millisecond)
-	}
-	t.Fatalf("server did not listen on %s", addr)
-}
-
-// freePort is a port nothing listens on, so the readiness check cannot be answered by another process.
-func freePort(t *testing.T) int {
-	t.Helper()
-	l, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer l.Close()
-	return l.Addr().(*net.TCPAddr).Port
-}
 
 // The default signal handler is off, so only serverApp.run's own shutdown path can run the hooks.
 func TestServerMode_SignalRunsShutdownHooks(t *testing.T) {

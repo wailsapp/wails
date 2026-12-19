@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
+	"sync/atomic"
 	"syscall"
 	"time"
 	"unsafe"
@@ -29,6 +30,9 @@ type serverApp struct {
 	listener    net.Listener
 	broadcaster *WebSocketBroadcaster
 	bindHost    string
+	// destroying is set by the first destroy, and destroyed is closed when that one has run the app's cleanup.
+	destroying atomic.Bool
+	destroyed  chan struct{}
 }
 
 // newPlatformApp creates a new server-mode platform app.
@@ -36,7 +40,8 @@ type serverApp struct {
 func newPlatformApp(app *App) *serverApp {
 	app.info("Server mode enabled (built with -tags server)")
 	return &serverApp{
-		app: app,
+		app:       app,
+		destroyed: make(chan struct{}),
 	}
 }
 
@@ -157,6 +162,11 @@ func (h *serverApp) run() error {
 		if err != nil && !errors.Is(err, http.ErrServerClosed) {
 			return err
 		}
+		// Only destroy closes the server before this point. It runs the shutdown hooks itself, so that Quit returns
+		// after they have finished; starting them here could make Quit return first.
+		<-h.destroyed
+		h.app.info("Server stopped")
+		return nil
 	case <-quit:
 		h.app.info("Shutdown signal received")
 	case <-h.app.ctx.Done():
@@ -254,6 +264,9 @@ func (h *serverApp) createHandler() http.Handler {
 
 // destroy stops the server and cleans up.
 func (h *serverApp) destroy() {
+	if h.destroying.CompareAndSwap(false, true) {
+		defer close(h.destroyed)
+	}
 	if h.server != nil {
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
