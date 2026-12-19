@@ -2,7 +2,14 @@
 
 package application
 
-import "testing"
+import (
+	"io"
+	"net"
+	"testing"
+
+	"github.com/godbus/dbus/v5"
+	"github.com/godbus/dbus/v5/prop"
+)
 
 type systrayUpdateTestApp struct{ platformApp }
 
@@ -51,4 +58,49 @@ func trayItemIDs(s *linuxSystemTray) []int32 {
 		ids = append(ids, id)
 	}
 	return ids
+}
+
+// A click opens the menu only while there is a menu and no click handler. The
+// host must see each change, also after the tray is shown.
+func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
+	prev := globalApplication
+	globalApplication = &App{impl: &systrayUpdateTestApp{}, running: true}
+	t.Cleanup(func() { globalApplication = prev })
+
+	// No bus is needed: the property is read from the tray's own object.
+	ours, theirs := net.Pipe()
+	go func() { _, _ = io.Copy(io.Discard, theirs) }()
+	conn, err := dbus.NewConn(ours)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { conn.Close(); theirs.Close() })
+
+	tray := &SystemTray{}
+	impl := &linuxSystemTray{parent: tray, conn: conn}
+	tray.impl = impl
+	if impl.props, err = prop.Export(conn, itemPath, impl.createPropSpec()); err != nil {
+		t.Fatal(err)
+	}
+	check := func(after string, want bool) {
+		t.Helper()
+		got, err := impl.props.Get("org.kde.StatusNotifierItem", "ItemIsMenu")
+		if err != nil || got.Value() != want {
+			t.Errorf("after %s: ItemIsMenu = %v, %v; want %v", after, got, err, want)
+		}
+	}
+	check("start", false)
+	impl.setMenu(NewMenu())
+	check("setMenu", true)
+	tray.OnClick(func() {})
+	check("OnClick", false)
+	tray.OnClick(nil)
+	check("OnClick(nil)", true)
+	impl.setMenu(nil)
+	check("setMenu(nil)", false)
+
+	// A closed connection must not panic.
+	conn.Close()
+	impl.setMenu(NewMenu())
+	tray.OnClick(func() {})
 }

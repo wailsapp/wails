@@ -245,12 +245,7 @@ func (s *linuxSystemTray) setMenu(menu *Menu) {
 		s.processMenu(menu, 0)
 	}
 	s.menu = menu
-	if s.props != nil {
-		if err := s.props.Set("org.kde.StatusNotifierItem", "ItemIsMenu",
-			dbus.MakeVariant(s.itemIsMenu())); err != nil {
-			globalApplication.error("systray error: failed to set ItemIsMenu prop: %w", err)
-		}
-	}
+	s.publishItemIsMenuLocked()
 	s.refreshLocked()
 }
 
@@ -712,6 +707,24 @@ func (s *linuxSystemTray) itemIsMenu() bool {
 	return s.menu != nil && s.parent != nil && s.parent.clickHandler == nil
 }
 
+// publishItemIsMenuLocked tells the host when a menu or a click handler is
+// set or removed. The property is read-only for the host, and Set honours that
+// for this process too, so it takes SetMust. That panics if the connection is
+// closed. The caller holds itemMapLock.
+func (s *linuxSystemTray) publishItemIsMenuLocked() {
+	if s.props == nil || s.conn == nil || !s.conn.Connected() {
+		return
+	}
+	s.props.SetMust("org.kde.StatusNotifierItem", "ItemIsMenu", s.itemIsMenu())
+}
+
+// clickHandlerChanged is called by OnClick.
+func (s *linuxSystemTray) clickHandlerChanged() {
+	s.itemMapLock.Lock()
+	defer s.itemMapLock.Unlock()
+	s.publishItemIsMenuLocked()
+}
+
 func (s *linuxSystemTray) register() bool {
 	obj := s.conn.Object("org.kde.StatusNotifierWatcher", "/StatusNotifierWatcher")
 	call := obj.Call("org.kde.StatusNotifierWatcher.RegisterStatusNotifierItem", 0, itemPath)
@@ -775,7 +788,7 @@ func (s *linuxSystemTray) Event(id int32, eventID string, data dbus.Variant, tim
 		}
 	case "opened":
 		// Not the click handler: "opened" says the host is about to show the
-		// context menu, which is the secondary button. ItemIsMenu is false, so
+		// context menu. With a click handler ItemIsMenu is false, so
 		// a primary click arrives as Activate and is handled there — firing the
 		// click handler here as well makes every right-click do whatever a
 		// left-click does, on top of opening the menu.
