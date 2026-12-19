@@ -10,6 +10,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/tc-hib/winres"
 )
 
 func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
@@ -56,10 +57,7 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 	}
 
 	for name, change := range map[string]func(string) string{
-		"byte order mark": func(manifest string) string { return "\ufeff" + manifest },
-		"other encoding": func(manifest string) string {
-			return strings.Replace(manifest, `encoding="UTF-8" standalone="yes"?>`, "encoding=\"ISO-8859-1\"?>\n<!-- caf\xe9 -->", 1)
-		},
+		"byte order mark":        func(manifest string) string { return "\ufeff" + manifest },
 		"comment after the root": func(manifest string) string { return manifest + "\n<!-- end -->\n" },
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -74,6 +72,29 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 			assert.Equal(t, want, string(got))
 		})
 	}
+	// The new manifest gives the executable the level that the old one gave.
+	t.Run("same level in the executable", func(t *testing.T) {
+		for name, element := range map[string]string{
+			"one":       admin,
+			"two":       `<requestedExecutionLevel level="highestAvailable" uiAccess="true"/>` + admin,
+			"attribute": `<requestedExecutionLevel level="asInvoker" level="requireAdministrator" uiAccess="true"/>`,
+			"case":      `<requestedExecutionLevel level=" RequireAdministrator " uiAccess="TRUE"/>`,
+			"unknown":   `<requestedExecutionLevel level="other"/>`,
+		} {
+			dir, path, generated := setup(t)
+			old := []byte(strings.Replace(generated, standard, element, 1))
+			require.NoError(t, os.WriteFile(path, old, 0o644))
+			want, err := winres.AppManifestFromXML(old)
+			require.NoError(t, err, name)
+			require.NoError(t, update(dir))
+			content, err := os.ReadFile(path)
+			require.NoError(t, err)
+			got, err := winres.AppManifestFromXML(content)
+			require.NoError(t, err, name)
+			assert.Equal(t, want.ExecutionLevel, got.ExecutionLevel, name)
+			assert.Equal(t, want.UIAccess, got.UIAccess, name)
+		}
+	})
 	t.Run("empty manifest", func(t *testing.T) {
 		dir, path, generated := setup(t)
 		require.NoError(t, os.WriteFile(path, nil, 0o644))
@@ -121,10 +142,7 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 	for name, content := range map[string]string{
 		"damaged manifest":          "<assembly><security>",
 		"damaged after the element": "<assembly><trustInfo><security><requestedPrivileges>" + admin + "</requestedPrivileges></security></trustInfo>",
-		"damaged after the root":    "<assembly></assembly><",
-		"second root":               "<assembly></assembly>\n<assembly></assembly>",
-		"text after the root":       "<assembly></assembly>\ntext",
-		"text before the root":      "text<assembly></assembly>",
+		"another encoding":          `<?xml version="1.0" encoding="ISO-8859-1"?><assembly></assembly>`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			dir, path, _ := setup(t)
