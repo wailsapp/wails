@@ -90,3 +90,22 @@ func TestIOSXcodeGenToolPath(t *testing.T) {
 	assert.Less(t, load, strings.Index(project, "wails3 ios overlay:gen"), "the tools must be set before wails3 runs")
 	assert.Less(t, load, strings.Index(project, "go build -buildmode=c-archive"), "the tools must be set before go runs")
 }
+
+// A go that is found only through the current folder could come with the
+// project: it is not recorded.
+func TestIOSXcodeGenIgnoresGoInTheCurrentFolder(t *testing.T) {
+	work := t.TempDir()
+	t.Chdir(work)
+	require.NoError(t, os.WriteFile(filepath.Join(work, "go"), []byte("#!/bin/sh\necho planted\n"), 0o755))
+	t.Setenv("PATH", "."+string(os.PathListSeparator)+"/usr/bin:/bin")
+	found, err := exec.LookPath("go")
+	require.ErrorIs(t, err, exec.ErrDot)
+	require.NotEmpty(t, found)
+	charWrite(t, "build/config.yml", "info:\n  productName: Tool Path\n  productIdentifier: com.example.toolpath\n  version: 1.0.0\n")
+	require.NoError(t, IOSXcodeGenCmd())
+
+	env := charRead(t, "build/ios/xcode/wails-path.env")
+	assert.Contains(t, env, "wails3() {")
+	assert.NotContains(t, env, "go() {")
+	assert.NotContains(t, env, work)
+}

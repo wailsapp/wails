@@ -269,8 +269,16 @@ func IOSXcodeGen(options *IOSXcodeGenOptions) error {
 	projectPbxproj := filepath.Join(xcodeprojDir, "project.pbxproj")
 	// Before the project, which loads it: an interrupted run leaves no new
 	// project with an old tool file.
-	wails3, _ := os.Executable()
-	goBin, _ := exec.LookPath("go")
+	wails3, err := os.Executable()
+	if err != nil {
+		wails3 = ""
+	}
+	// With an error, LookPath can still return a path: a go in the current
+	// folder, which must not be used.
+	goBin, err := exec.LookPath("go")
+	if err != nil {
+		goBin = ""
+	}
 	if err := writeIOSToolPath(outDir, wails3, goBin); err != nil {
 		return fmt.Errorf("write wails-path.env: %w", err)
 	}
