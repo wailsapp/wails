@@ -41,6 +41,7 @@ Check out the [How to add my project in showcase](#how-to-add-my-project-in-show
 <a class="mpress-showcase-card" href="/community/showcase/wailsterm/"><img src="/assets/showcase-images/wailsterm.webp" alt="WailsTerm screenshot" loading="lazy"><span>WailsTerm</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wally/"><img src="/assets/showcase-images/wally.webp" alt="Wally screenshot" loading="lazy"><span>Wally</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/warmine/"><img src="/assets/showcase-images/warmine1.png" alt="WarMine screenshot" loading="lazy"><span>WarMine</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/whatsup/"><img src="/assets/showcase-images/whatsup-bubbly-midnight.png" alt="WhatsUp chat in the Bubbly Midnight theme" loading="lazy"><span>WhatsUp</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wombat/"><img src="/assets/showcase-images/wombat.webp" alt="Wombat screenshot" loading="lazy"><span>Wombat</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/xensql/"><img src="/assets/showcase-images/xensql-1.png" alt="XenSQL screenshot" loading="lazy"><span>XenSQL</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ytd/"><img src="/assets/showcase-images/ytd.webp" alt="Ytd screenshot" loading="lazy"><span>Ytd</span></a>
