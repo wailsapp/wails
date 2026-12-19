@@ -239,6 +239,7 @@ class Generation(unittest.TestCase):
             23: ('\\``<b>` [a](b) `c`', '\\``<b>` [a] (b) `c`'),
             26: ('Rename Foo.<!-- x --> Keep <!-- and Bar.', 'Rename Foo. Keep &lt;!-- and Bar.'),
             24: ('A single ` tick <b>', 'A single ` tick &lt;b&gt;'),
+            30: ('Remove `old\n#123 <!-- x -->\nnew`, caf\u00e9@someone.', 'Remove <code>old &#35;123 &#60;&#33;&#45;&#45; x &#45;&#45;&#62; new</code>, caf\u00e9&#64;someone.'),
             18: ('Rename Foo.\n  ## Notes\nNot this.', 'Rename Foo.'),
             19: ('Rename Foo.\n#\tNotes\nNot this.', 'Rename Foo.'),
             20: ('Rename Foo.\n##\nNot this.', 'Rename Foo.'),
@@ -262,6 +263,10 @@ class Generation(unittest.TestCase):
                           25: 'See [guide][G] and [other]. [g]: https://wails.io/a [other]: b.md'})
         self.assertNotIn('## [Unreleased]', self.notes())
         self.assertIn('Move ## &#91;Unreleased] first.', self.notes())
+        # A single backtick in the title does not take the link into the code of the note.
+        self.pr(31, sha, 'fix!: Change ` and `Bar`', body='## Breaking changes\nUse `Foo`.')
+        self.generate()
+        self.assertIn('- Change ` and `Bar&#96; in [PR](', self.notes())
         # release.go leaves out each line with a comment mark.
         self.assertNotIn('<!--', self.notes())
         line = next(line for line in self.notes().splitlines() if 'pull/7)' in line)

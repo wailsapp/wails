@@ -28,9 +28,9 @@ COMMENT_OR_CODE = re.compile(
     r'<!--.*?-->'
     r'|^[ \t]*(?:(`{3,})(?!`)[^`\n]*(?:\n(?:.*?\n)??[ \t]*\1`*[ \t]*$|\n.*\Z|\Z)'
     r'|(~{3,})(?!~)[^\n]*(?:\n(?:.*?\n)??[ \t]*\2~*[ \t]*$|\n.*\Z|\Z))'
-    r'|\\[\\`]|(?P<span>(?P<ticks>`+)(?!`)(?:[^\n]|\n(?![ \t]*[\n#]))*?(?<!`)(?P=ticks)(?!`)|`+)', re.M | re.S)
+    r'|\\[\\`]|(?P<span>(?P<ticks>`+)(?!`)(?:[^\n]|\n(?![ \t]*(?:\n|#{1,6}(?:\s|\Z))))*?(?<!`)(?P=ticks)(?!`)|`+)', re.M | re.S)
 # The @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
-GITHUB_NAME = r'(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))'
+GITHUB_NAME = r'(?<![A-Za-z0-9_./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![A-Za-z0-9_/-]))'
 # The text of a note. First what stays as it is: an escaped backslash or backtick, a
 # code span, other backticks. Then the middle of an inline link or image, HTML,
 # and the @ of a GitHub login.
@@ -40,6 +40,8 @@ NOTE_TEXT = re.compile(
 # A link that works in the PR can be broken in the release or on the website, and a
 # broken link stops the website build. With a space in it, it is text.
 NOTE_ESCAPES = {'](': '] (', '&': '&amp;', '<': '&lt;', '>': '&gt;', '@': '&#64;'}
+# A backtick without a partner. Group 1 is what stays.
+LONE_TICKS = re.compile(r'(\\[\\`]|(`+)(?!`).*?(?<!`)\2(?!`))|`+')
 # Code with one of these would end a comment, an archive section or a credit in the
 # tools that read the notes as text: release.go, sync_archive and SponsorKit.
 TOOL_MARK = re.compile(r'<!--|-->|## \[Unreleased|' + GITHUB_NAME)
@@ -265,7 +267,11 @@ def render(repo, entries):
             continue
         lines.extend([f'## {section}', ''])
         for entry in matching:
-            line = f'- {entry["title"]} in [PR](https://github.com/{repo}/pull/{entry["number"]}) by @{entry["author"]}'
+            title = entry['title']
+            if entry.get('breaking'):
+                # Else it can form a code span with a backtick of the note, around the link.
+                title = LONE_TICKS.sub(lambda found: found[1] or '&#96;' * len(found[0]), title)
+            line = f'- {title} in [PR](https://github.com/{repo}/pull/{entry["number"]}) by @{entry["author"]}'
             # The note comes last: the first link of a line is its source.
             line = f'{line}. {entry["breaking"]}' if entry.get('breaking') else line
             # The release tools look for this heading in the archive, also inside a line.
