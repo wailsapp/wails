@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strings"
 	"time"
@@ -316,8 +317,16 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
+	// Keep the user's execution level of the Windows manifests
+	executionLevels := readManifestExecutionLevels(filepath.Join(options.Dir, "windows"))
+
 	// Extract new assets (overwrites existing files)
 	err = gosod.New(tfs).Extract(options.Dir, config)
+	if err != nil {
+		return err
+	}
+
+	err = restoreManifestExecutionLevels(executionLevels)
 	if err != nil {
 		return err
 	}
@@ -490,6 +499,39 @@ func mergeBackupPlists(backups []plistBackup) error {
 			return fmt.Errorf("failed to encode merged plist %s: %w", backup.originalPath, err)
 		}
 		file.Close()
+	}
+	return nil
+}
+
+var executionLevelRegex = regexp.MustCompile(`<requestedExecutionLevel\b[^>]*>`)
+
+// readManifestExecutionLevels returns the requestedExecutionLevel element of each manifest in dir
+func readManifestExecutionLevels(dir string) map[string]string {
+	levels := map[string]string{}
+	matches, _ := filepath.Glob(filepath.Join(dir, "*.manifest"))
+	for _, path := range matches {
+		content, err := os.ReadFile(path)
+		if err != nil {
+			continue
+		}
+		if element := executionLevelRegex.Find(content); element != nil {
+			levels[path] = string(element)
+		}
+	}
+	return levels
+}
+
+// restoreManifestExecutionLevels writes the saved requestedExecutionLevel elements back into the manifests
+func restoreManifestExecutionLevels(levels map[string]string) error {
+	for path, element := range levels {
+		content, err := os.ReadFile(path)
+		if err != nil {
+			continue
+		}
+		updated := executionLevelRegex.ReplaceAllLiteral(content, []byte(element))
+		if err := os.WriteFile(path, updated, 0644); err != nil {
+			return fmt.Errorf("failed to update manifest %s: %w", path, err)
+		}
 	}
 	return nil
 }
