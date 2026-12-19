@@ -1,0 +1,3 @@
+[
+  "window:w.openContextMenu([{\"label\":\"Copy\",\"type\":\"text\"}], {\"id\":\"ctx\",\"x\":3,\"y\":4,\"data\":\"payload\"})"
+]

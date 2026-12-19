@@ -130,7 +130,7 @@ func (d *MessageDialog) Show() {
 		return
 	}
 	if d.impl == nil {
-		d.impl = newDialogImpl(d)
+		d.impl = makeMessageDialogImpl(d)
 	}
 	InvokeSync(d.impl.show)
 }
@@ -290,7 +290,7 @@ func (d *OpenFileDialogStruct) PromptForSingleSelection() (string, error) {
 	}
 	d.allowsMultipleSelection = false
 	if d.impl == nil {
-		d.impl = newOpenFileDialogImpl(d)
+		d.impl = makeOpenFileDialogImpl(d)
 	}
 
 	var result string
@@ -321,7 +321,7 @@ func (d *OpenFileDialogStruct) PromptForMultipleSelection() ([]string, error) {
 	}
 	d.allowsMultipleSelection = true
 	if d.impl == nil {
-		d.impl = newOpenFileDialogImpl(d)
+		d.impl = makeOpenFileDialogImpl(d)
 	}
 
 	selections, err := InvokeSyncWithResultAndError(d.impl.show)
@@ -500,7 +500,7 @@ func (d *SaveFileDialogStruct) PromptForSingleSelection() (string, error) {
 		return "", nil
 	}
 	if d.impl == nil {
-		d.impl = newSaveFileDialogImpl(d)
+		d.impl = makeSaveFileDialogImpl(d)
 	}
 
 	var result string

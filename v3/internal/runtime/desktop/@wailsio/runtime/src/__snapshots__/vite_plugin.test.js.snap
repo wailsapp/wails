@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`wails-typed-events plugin > redirects the runtime's ./events.js import to a virtual module 1`] = `
+"import "resolved:/bindings/github.com/wailsapp/wails/v3/internal/eventcreate";
+export * from "resolved:./events.js";"
+`;
+
+exports[`wails-typed-events plugin > reports external bindings 1`] = `
+[
+  "Event bindings module not found at import specifier '/bindings/github.com/wailsapp/wails/v3/internal/eventcreate'. Please verify that the wails tool is up to date and the binding generator runs successfully. If you moved the bindings to a custom location, ensure you supplied the correct root path as the first argument to \`wailsTypedEventsPlugin\`",
+]
+`;
+
+exports[`wails-typed-events plugin > reports missing bindings 1`] = `
+[
+  "Event bindings module not found at import specifier '/bindings/github.com/wailsapp/wails/v3/internal/eventcreate'. Please verify that the wails tool is up to date and the binding generator runs successfully. If you moved the bindings to a custom location, ensure you supplied the correct root path as the first argument to \`wailsTypedEventsPlugin\`",
+]
+`;
+
+exports[`wails-typed-events plugin > reports unresolvable events module 1`] = `
+[
+  "Could not resolve events module within @wailsio/runtime package. Please verify that the module is correctly installed and up to date.",
+]
+`;

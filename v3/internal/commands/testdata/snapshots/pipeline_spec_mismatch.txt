@@ -1,0 +1,18 @@
+ImportBinary run: wake: ImportBinary node carries <nil>, expected pipeline.PrebuiltSpec
+InstallFrontendDependencies run: wake: InstallFrontendDependencies node carries <nil>, expected pipeline.InstallSpec
+GenerateBindings run: wake: GenerateBindings node carries <nil>, expected pipeline.BindingsSpec
+BuildFrontend run: wake: BuildFrontend node carries <nil>, expected pipeline.FrontendSpec
+CompileApplication run: wake: CompileApplication node carries <nil>, expected pipeline.CompileSpec
+MergeUniversalBinaries run: wake: MergeUniversalBinaries node carries <nil>, expected pipeline.MergeSpec
+GeneratePlatformAssets run: wake: GeneratePlatformAssets node carries <nil>, expected pipeline.AssetsSpec
+AssembleApplication run: wake: AssembleApplication node carries <nil>, expected pipeline.PackageSpec
+PackageArtifact run: wake: PackageArtifact node carries <nil>, expected pipeline.PackageSpec
+SignArtifact run: wake: SignArtifact node carries <nil>, expected pipeline.SignSpec
+PublishArtifact run: wake: PublishArtifact node carries <nil>, expected pipeline.PublishSpec
+CollectArtifacts run: wake: CollectArtifacts node carries <nil>, expected pipeline.CollectSpec
+RunHook run: wake: RunHook node carries <nil>, expected pipeline.HookSpec
+Nope run: wake: no handler for Nope
+ImportBinary identity: wake: ImportBinary node carries <nil>, expected pipeline.PrebuiltSpec
+BuildFrontend identity: invalid frontend spec for BuildFrontend
+PackageArtifact identity: wake: PackageArtifact node carries <nil>, expected pipeline.PackageSpec
+RunHook identity: wake: RunHook node carries <nil>, expected pipeline.HookSpec

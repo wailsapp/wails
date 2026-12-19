@@ -244,8 +244,11 @@ func relocateWebKitHelpers(appDir string, helperDirs []string) error {
 	return appimage.RelocateWebKitHelpers(appDir, helperDirs)
 }
 
+// gtkSearchRoots is a variable so tests can point the search at a fake tree.
+var gtkSearchRoots = []string{"/usr/lib", "/usr/lib64", "/usr/libexec"}
+
 func findGTKFiles(files []string) ([]string, error) {
-	return findGTKFilesInRoots([]string{"/usr/lib", "/usr/lib64", "/usr/libexec"}, files)
+	return findGTKFilesInRoots(gtkSearchRoots, files)
 }
 
 func findGTKFilesInRoots(roots []string, files []string) ([]string, error) {

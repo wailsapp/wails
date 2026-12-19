@@ -1,0 +1,78 @@
+200 application/json
+[
+  {
+    "name": "Go",
+    "installed": true,
+    "version": "1.26.0",
+    "status": "installed",
+    "required": true,
+    "imageBuilt": false
+  },
+  {
+    "name": "gcc",
+    "installed": true,
+    "version": "12.2.0",
+    "status": "installed",
+    "required": true,
+    "imageBuilt": false
+  },
+  {
+    "name": "gtk3 (legacy)",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "installCommand": "sudo apt install libgtk-3-dev",
+    "imageBuilt": false
+  },
+  {
+    "name": "gtk4",
+    "installed": true,
+    "status": "installed",
+    "required": true,
+    "imageBuilt": false
+  },
+  {
+    "name": "pkg-config",
+    "installed": true,
+    "version": "1.8",
+    "status": "installed",
+    "required": true,
+    "imageBuilt": false
+  },
+  {
+    "name": "webkit2gtk (legacy)",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "installCommand": "sudo apt install libwebkit2gtk-4.1-dev",
+    "imageBuilt": false
+  },
+  {
+    "name": "webkitgtk-6.0",
+    "installed": false,
+    "status": "not_installed",
+    "required": true,
+    "installCommand": "sudo apt install libwebkitgtk-6.0-dev",
+    "imageBuilt": false
+  },
+  {
+    "name": "npm",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "Required for frontend development",
+    "installCommand": "Install Node.js from https://nodejs.org/",
+    "helpUrl": "https://nodejs.org/",
+    "imageBuilt": false
+  },
+  {
+    "name": "docker",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "Enables cross-platform builds",
+    "installCommand": "Install Docker from https://docs.docker.com/get-docker/",
+    "helpUrl": "https://docs.docker.com/get-docker/",
+    "imageBuilt": false
+  }
+]
