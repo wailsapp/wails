@@ -10,6 +10,7 @@ frontend/node_modules/
 
 # iOS generated (per-machine; overlay holds absolute paths)
 build/ios/xcode/overlay.json
+build/ios/xcode/wails-path.env
 build/ios/xcode/gen/
 build/ios/xcode/main.xcodeproj/
 
