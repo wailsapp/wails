@@ -202,8 +202,8 @@ func freePort(t *testing.T) int {
 	return l.Addr().(*net.TCPAddr).Port
 }
 
-// Code after a Quit may use what the hooks leave behind, so Quit returns only once they have finished, also when Run
-// notices first that the server is closed. Which one is first is a race, so this is tried several times.
+// Code after a Quit may use what the hooks leave behind, so Quit returns only once they have finished. Run and Quit
+// both wait for the open request here, and either can be the first to see it end, so this is tried several times.
 func TestServerMode_QuitWaitsForShutdownHooks(t *testing.T) {
 	useOwnAddress(t)
 	for range 10 {
@@ -211,9 +211,16 @@ func TestServerMode_QuitWaitsForShutdownHooks(t *testing.T) {
 
 		var done atomic.Bool
 		port := freePort(t)
+		entered := make(chan struct{})
 		app := New(Options{
 			Name:   "Test Server",
 			Server: ServerOptions{Host: "127.0.0.1", Port: port},
+			Assets: AssetOptions{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.URL.Path == "/slow" {
+					close(entered)
+					time.Sleep(50 * time.Millisecond)
+				}
+			})},
 			OnShutdown: func() {
 				time.Sleep(50 * time.Millisecond)
 				done.Store(true)
@@ -222,6 +229,17 @@ func TestServerMode_QuitWaitsForShutdownHooks(t *testing.T) {
 		errCh := make(chan error, 1)
 		go func() { errCh <- app.Run() }()
 		waitForListener(t, fmt.Sprintf("127.0.0.1:%d", port))
+
+		go func() {
+			if resp, err := http.Get(fmt.Sprintf("http://127.0.0.1:%d/slow", port)); err == nil {
+				_ = resp.Body.Close()
+			}
+		}()
+		select {
+		case <-entered:
+		case <-time.After(3 * time.Second):
+			t.Fatal("the request did not arrive")
+		}
 
 		app.Quit()
 		if !done.Load() {
