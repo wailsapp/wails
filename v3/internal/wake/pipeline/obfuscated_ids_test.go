@@ -94,3 +94,22 @@ func TestRequiredFileCheckReturnsFilesystemErrors(t *testing.T) {
 	assert.ErrorContains(t, err, "check generated file")
 	assert.NoFileExists(t, filepath.Join(config.Root, "wails_obfuscated.gen.go"), "the generator must not run")
 }
+
+// The build shows the reason when a file cannot be checked. No system allows
+// the name in this test.
+func TestRequiredFileCheckErrorIsReported(t *testing.T) {
+	config := performanceConfig(t)
+	plan, err := PlanBuild(config, Request{Verb: "build", TargetOS: "linux", TargetArch: "amd64", Obfuscated: true})
+	require.NoError(t, err)
+	node := plan.Nodes["frontend:bindings"]
+	node.RequiredFiles = []string{"wails\x00.gen.go"}
+	plan.Nodes["frontend:bindings"] = node
+	handler := obfuscatedIDsHandler{&fakeHandler{root: config.Root}}
+	reporter := &failureReporter{}
+
+	_, err = (Executor{Handler: handler}).Execute(context.Background(), plan, ExecuteOptions{Root: config.Root, Reporter: reporter})
+	require.ErrorContains(t, err, "check generated file")
+	assert.Equal(t, "frontend:bindings", reporter.failure.Task)
+	assert.ErrorContains(t, reporter.failure.Err, "check generated file")
+	assert.Zero(t, countNodeRuns(handler.runs, "frontend:bindings"))
+}

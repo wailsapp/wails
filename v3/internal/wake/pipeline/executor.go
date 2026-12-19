@@ -290,11 +290,7 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 					dependencyResults[dependency] = results[dependency]
 				}
 				resultsMu.RUnlock()
-				result := Result{Key: node.Key}
-				present, err := requiredFilesPresent(options.Root, node)
-				if err == nil {
-					result, err = e.runNode(ctx, cacheStore, &cacheMu, node, dependencyResults, options.Force || !present, reporter, operations.actionKey)
-				}
+				result, err := e.runNode(ctx, options.Root, cacheStore, &cacheMu, node, dependencyResults, options.Force, reporter, operations.actionKey)
 				if exclusiveLock != nil {
 					exclusiveLock.Unlock()
 				}
@@ -365,7 +361,7 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 	return results, nil
 }
 
-func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *sync.Mutex, node Node, deps map[NodeKey]Result, force bool, reporter report.Reporter, actionKey func(string, any, []string, []string) (string, error)) (Result, error) {
+func (e Executor) runNode(ctx context.Context, root string, store executorCache, cacheMu *sync.Mutex, node Node, deps map[NodeKey]Result, force bool, reporter report.Reporter, actionKey func(string, any, []string, []string) (string, error)) (Result, error) {
 	id := reporter.StepStart(string(node.Key), node.Label)
 	started := time.Now()
 	fail := func(err error, output string) (Result, error) {
@@ -375,6 +371,11 @@ func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *syn
 		reporter.StepFailed(id, report.Failure{Task: string(node.Key), Err: err, ExitCode: exitCode(err), Output: output})
 		return Result{}, err
 	}
+	present, err := requiredFilesPresent(root, node)
+	if err != nil {
+		return fail(err, "")
+	}
+	force = force || !present
 	var identity, action string
 	var depArtifacts []string
 	if node.Cache != CacheNever {

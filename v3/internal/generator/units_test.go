@@ -284,6 +284,15 @@ func TestGenerateBindingIDMetadataAggregate(t *testing.T) {
 	assert.False(t, g.logger.HasErrors())
 	assert.NoDirExists(t, unused)
 
+	// A link into a directory that does not exist is replaced.
+	linked := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(linked, "main.go"), []byte("package main\n"), 0o644))
+	if os.Symlink(filepath.Join(linked, "missing", "ids.go"), filepath.Join(linked, bindingIDMetadataFile)) == nil {
+		g = run(func(g *Generator) { g.mainPackageDir = linked })
+		assert.Empty(t, g.logger.Errors())
+		assert.Contains(t, readFile(t, filepath.Join(linked, bindingIDMetadataFile)), "RegisterBindingMethodID")
+	}
+
 	g = run(func(g *Generator) { g.mainPackageDirErr = errNoMainPackage })
 	assert.Equal(t, []string{"obfuscated bindings: " + errNoMainPackage.Error() + "; pass -obfuscated-output to set the destination directory explicitly"}, g.logger.Errors())
 

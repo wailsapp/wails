@@ -7,6 +7,7 @@ import (
 	"go/format"
 	"go/parser"
 	"go/token"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -125,7 +126,13 @@ func (generator *Generator) writeObfuscatedBindingsFile(dir string, source []byt
 		return
 	}
 	path := filepath.Join(dir, bindingIDMetadataFile)
-	if err := os.WriteFile(path, source, 0o644); err != nil {
+	err := os.WriteFile(path, source, 0o644)
+	// The directory exists, so this is a link to a directory that does not:
+	// replace the link with the file.
+	if errors.Is(err, fs.ErrNotExist) && os.Remove(path) == nil {
+		err = os.WriteFile(path, source, 0o644)
+	}
+	if err != nil {
 		generator.logger.Errorf("obfuscated bindings: failed to write %s: %v", path, err)
 	}
 }
