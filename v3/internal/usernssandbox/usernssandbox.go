@@ -102,7 +102,7 @@ type Result struct {
 	Status Status
 	// Reasons lists the restrictions that were observed.
 	Reasons []string
-	// ProbeOutput is bwrap's output when the probe failed.
+	// ProbeOutput is bwrap's output when the probe failed, or else the error.
 	ProbeOutput string
 	// ProbeTimedOut is true when bwrap did not finish in time.
 	ProbeTimedOut bool
@@ -172,14 +172,15 @@ func Check(e Env, probe bool) Result {
 	if errors.Is(err, context.DeadlineExceeded) {
 		res.Status, res.ProbeTimedOut = Unknown, true
 	} else if err != nil {
+		res.Status = Unknown
+		res.ProbeOutput = strings.TrimSpace(string(out))
 		var exitErr *exec.ExitError
-		// Only a bwrap failure counts; a start error proves nothing.
-		if errors.As(err, &exitErr) || e.Run != nil {
-			res.Status = Unknown
-			res.ProbeOutput = strings.TrimSpace(string(out))
-			if deniesNamespace(res.ProbeOutput) {
-				res.Status = Blocked
-			}
+		// Only bwrap's own answer counts; a start error proves nothing.
+		if (errors.As(err, &exitErr) || e.Run != nil) && deniesNamespace(res.ProbeOutput) {
+			res.Status = Blocked
+		}
+		if res.ProbeOutput == "" {
+			res.ProbeOutput = err.Error()
 		}
 	}
 	return res

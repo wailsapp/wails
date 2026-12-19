@@ -158,3 +158,28 @@ func TestOtherProbeFailureIsNotBlocked(t *testing.T) {
 		t.Errorf("result = %+v, message %q", res, res.Message())
 	}
 }
+
+// bwrap is installed here, but says nothing: it cannot start, or a signal ends
+// it. That is not "fine", and not "not installed".
+func TestSilentProbeFailureIsReported(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("needs a shell script")
+	}
+	for name, script := range map[string]string{
+		"cannot start": "#!/no/such/interpreter\n",
+		"killed":       "#!/bin/sh\nkill -TERM $$\n",
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			if err := os.WriteFile(filepath.Join(dir, "bwrap"), []byte(script), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			t.Setenv("PATH", dir)
+			t.Setenv(DisableEnvVar, "")
+			res := Check(Env{}, true)
+			if m := res.Message(); res.Status != Unknown || res.ProbeOutput == "" || !strings.Contains(m, "bwrap failed") {
+				t.Errorf("result = %+v, message %q", res, m)
+			}
+		})
+	}
+}
