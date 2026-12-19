@@ -887,7 +887,8 @@ func TestMenuRadioGroupActivation(t *testing.T) {
 
 	// The shortcut of a disabled item arrives too: it must change nothing,
 	// also when the item has no callback and so no signal handler.
-	addToMenuItemMap(a)
+	// The menu can show a clone, so the original in the registry does not count.
+	addToMenuItemMap(&MenuItem{id: a.id, itemType: radio})
 	t.Cleanup(func() { removeMenuItemByID(a.id) })
 	gtkSignalToMenuItemLock.Lock()
 	delete(gtkSignalToMenuItem, a.id)

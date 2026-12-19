@@ -3,6 +3,8 @@
 package application
 
 import (
+	"sync"
+
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
@@ -120,13 +122,17 @@ func nextDialogRequestID() uint {
 	return uint(dialogRequestCounter)
 }
 
+// installedRadioItems has the radio items that native menus show, by ID. It is
+// not menuItemMap, which has the original of a cloned menu's item, and not
+// gtkSignalToMenuItem, which has only the items with a callback.
+var installedRadioItems sync.Map
+
 // radioItemEnabled says whether a radio item may become its group's selection.
 // The items of a group share one action, so a disabled item cannot disable the
 // action: its shortcut still arrives, and the action handler must ignore it.
 func radioItemEnabled(id uint) bool {
-	// Not gtkSignalToMenuItem: it has only the items with a callback.
-	item := getMenuItemByID(id)
-	return item == nil || item.Enabled()
+	item, ok := installedRadioItems.Load(id)
+	return !ok || item.(*MenuItem).Enabled()
 }
 
 // menuItemActivatedByID reports a click, toggle or radio selection of the menu

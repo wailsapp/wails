@@ -287,12 +287,14 @@ func (p *Win32Menu) Update() {
 		p.freeBitmaps()
 		p.detachedSubmenus.destroyAll()
 		w32.DestroyMenu(newHMENU)
+		p.unbindAccelerators()
 		p.menu = oldHMENU
 		p.menuMapping = oldMapping
 		p.checkboxItems = oldCheckboxes
 		p.radioGroups = oldRadios
 		p.bitmaps = oldBitmaps
 		p.detachedSubmenus = oldDetachedSubmenus
+		p.bindAccelerators()
 		return
 	}
 
@@ -303,6 +305,15 @@ func (p *Win32Menu) Update() {
 		w32.DestroyMenu(oldHMENU)
 	}
 	p.updateRadioGroups()
+}
+
+// unbindAccelerators drops every accelerator bound to one of the menu's items.
+func (p *Win32Menu) unbindAccelerators() {
+	if p.parentWindow != nil {
+		p.parentWindow.parent.removeMenuBindingsTo(p.menuMapping)
+	} else {
+		globalApplication.KeyBinding.removeMenuBindingsTo(p.menuMapping)
+	}
 }
 
 // bindAccelerators binds the accelerators of the menu's shown items with

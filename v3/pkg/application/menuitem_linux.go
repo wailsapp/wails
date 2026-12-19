@@ -159,6 +159,7 @@ func newCheckMenuItemImpl(item *MenuItem) *linuxMenuItem {
 }
 
 func newRadioMenuItemImpl(item *MenuItem, groupId uint, checkedId uint) *linuxMenuItem {
+	installedRadioItems.Store(item.id, item)
 	result := &linuxMenuItem{
 		menuItem: item,
 		native:   menuRadioItemNewWithGroup(item.label, item.id, groupId, checkedId),

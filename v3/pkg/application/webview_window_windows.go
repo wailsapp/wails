@@ -189,11 +189,19 @@ func (w *windowsWebviewWindow) replaceMenu(menu *Menu, update bool) {
 	}
 
 	replacement := NewApplicationMenu(w, menu)
-	if !w32.SetMenu(w.hwnd, replacement.menu) {
+	// Without a handle the build failed, and SetMenu would remove the bar.
+	if replacement.menu == 0 || !w32.SetMenu(w.hwnd, replacement.menu) {
+		replacement.unbindAccelerators()
 		replacement.Destroy()
 		// Restore retained bindings and clear items from the rejected menu.
 		for _, item := range replacement.menuMapping {
 			item.impl = previousImpls[item]
+		}
+		if previous != nil {
+			for item, impl := range previousImpls {
+				item.impl = impl
+			}
+			previous.bindAccelerators()
 		}
 		return
 	}

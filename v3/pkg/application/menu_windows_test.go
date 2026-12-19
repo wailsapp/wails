@@ -345,3 +345,42 @@ func TestWindowsMenuUpdateRebuildsWindowBar(t *testing.T) {
 		t.Error("the refresh rebuilt a bar its window was replacing")
 	}
 }
+
+// A rebuild that fails half way keeps the bar and its accelerators, and takes
+// back the accelerators of the items it had already added.
+func TestWindowsMenuUpdateFailureKeepsTheBar(t *testing.T) {
+	withTestApplication(t)
+
+	w := newTestMenuWindow(t)
+	w.parent.menuBindings = map[string]*MenuItem{}
+	menu := NewMenu()
+	kept := menu.Add("Kept").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
+	w.setMenu(menu)
+	bar, impl := w.menu, kept.impl
+
+	added := menu.Add("Added").SetAccelerator("Ctrl+J").OnClick(func(*Context) {})
+	thief := menu.Add("Same shortcut").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
+	broken := menu.Add("Broken icon")
+	broken.bitmap = []byte("not an image")
+	w.replaceMenu(menu, false)
+
+	if w.menu != bar || !w32.IsMenu(bar.menu) || w32.GetMenu(w.hwnd) != bar.menu {
+		t.Error("the window lost its menu bar")
+	}
+	if kept.impl != impl {
+		t.Error("the shown item no longer reaches its native item")
+	}
+	if got := w.parent.menuBindings[kept.accelerator.String()]; got != kept {
+		t.Errorf("the shown item's shortcut belongs to %v (the item that was never shown: %t)", got, got == thief)
+	}
+	if got := w.parent.menuBindings[added.accelerator.String()]; got != nil {
+		t.Error("an item that was never shown kept its shortcut")
+	}
+
+	broken.bitmap = nil
+	thief.SetHidden(true)
+	w.replaceMenu(menu, false)
+	if w.menu == bar || w.parent.menuBindings[added.accelerator.String()] != added {
+		t.Error("the next rebuild did not work")
+	}
+}
