@@ -70,8 +70,10 @@ func (a *darwinAutostart) disableIdentifier(label string) error {
 			return err
 		}
 		path := filepath.Join(dir, label+".plist")
-		if _, err := os.Stat(path); err != nil {
+		if _, err := os.Stat(path); os.IsNotExist(err) {
 			return nil
+		} else if err != nil {
+			return fmt.Errorf("autostart: stat plist: %w", err)
 		}
 		_ = launchctlBootout(path)
 		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
