@@ -20,6 +20,10 @@ on:
         description: Run every platform and template check
         type: boolean
         default: true
+  # The merge queue runs the full suite on exactly what will land, so pull
+  # requests from maintainers can use quick CI.
+  merge_group:
+    types: [checks_requested]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     # The branch ruleset requiring "v3 Build Results" covers master and
@@ -36,10 +40,11 @@ concurrency:
 
 jobs:
   # The workflow runs on every PR so that "v3 Build Results" always reports and
-  # can be a required check. Every PR gets the full suite; manual and
-  # workflow_call runs can still request quick CI with full: false. The test
-  # jobs only run when v3 changed; otherwise they are skipped and the results
-  # job passes.
+  # can be a required check. PRs from authors with write access get quick CI;
+  # other PRs and every merge queue run get the full suite, so nothing reaches
+  # master or releases/** without it. Manual and workflow_call runs get the
+  # full suite unless they pass full: false. The test jobs only run when v3
+  # changed; otherwise they are skipped and the results job passes.
   changes:
     name: Detect v3 changes
     runs-on: ubuntu-latest
@@ -56,32 +61,56 @@ jobs:
 
       - name: Choose CI scope
         id: scope
+        uses: actions/github-script@v7
         env:
-          EVENT_NAME: ${{ github.event_name }}
           REQUEST_FULL: ${{ inputs.full }}
-        run: |
-          if [[ "$EVENT_NAME" == pull_request || "$REQUEST_FULL" != false ]]; then
-            echo "full=true" >> "$GITHUB_OUTPUT"
-            echo "Full CI"
-          else
-            echo "full=false" >> "$GITHUB_OUTPUT"
-            echo "Quick CI"
-          fi
+        with:
+          script: |
+            let full;
+            if (context.eventName === 'merge_group') {
+              full = true;
+            } else if (context.eventName !== 'pull_request') {
+              full = process.env.REQUEST_FULL !== 'false';
+            } else {
+              // The author decides eligibility, never the actor who reruns CI.
+              let maintainer = false;
+              try {
+                const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                  ...context.repo,
+                  username: context.payload.pull_request.user.login,
+                });
+                maintainer = ['admin', 'maintain', 'write'].includes(data.permission);
+              } catch (error) {
+                core.warning(`Cannot verify maintainer permissions; running full CI: ${error.message}`);
+              }
+              full = !maintainer;
+            }
+            core.setOutput('full', full);
+            core.info(full ? 'Full CI' : 'Quick CI');
 
       - name: Check for changes under v3/
         id: diff
-        # The checked-out PR merge commit has the base branch as its first
-        # parent, so this lists exactly what the PR changes. The diff runs
-        # outside the condition so a git failure fails the step instead of
-        # reading as "no v3 changes".
+        # A PR's checked-out merge commit has the base branch as its first
+        # parent. A merge group is compared with the base it was built on,
+        # which can be several commits back. The diff runs outside the
+        # condition so a git failure fails the step instead of reading as
+        # "no v3 changes".
         env:
           EVENT_NAME: ${{ github.event_name }}
+          MERGE_GROUP_BASE: ${{ github.event.merge_group.base_sha }}
         run: |
-          if [[ "$EVENT_NAME" != pull_request ]]; then
-            echo "v3=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          files="$(git diff --name-only HEAD^1 HEAD)"
+          case "$EVENT_NAME" in
+            pull_request) base=HEAD^1 ;;
+            merge_group)
+              git fetch --no-tags --depth=1 origin "$MERGE_GROUP_BASE"
+              base="$MERGE_GROUP_BASE"
+              ;;
+            *)
+              echo "v3=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
+          files="$(git diff --name-only "$base" HEAD)"
           if grep -qE '^(v3/|\.github/workflows/(build-and-test|cross-compile-test|gtk3-menu-test|msix-smoke)-v3\.yml$|\.github/scripts/prune-runner-apt-sources\.sh$)' <<< "$files"; then
             echo "v3=true" >> "$GITHUB_OUTPUT"
           else

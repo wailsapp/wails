@@ -1,4 +1,5 @@
 """Exercise release CI decisions using the scripts shipped in the workflows."""
+import json
 import os
 from pathlib import Path
 import re
@@ -25,24 +26,63 @@ class ReleaseCI(unittest.TestCase):
         self.build = workflow('build-and-test-v3')['jobs']
         self.release = workflow('nightly-release-v3')['jobs']
 
-    def test_every_pr_gets_full_ci(self):
-        script = step(self.build['changes'], 'Choose CI scope')['run']
-        for event, request_full, expected in [
-            ('pull_request', '', 'full=true'),
-            ('pull_request', 'false', 'full=true'),
-            ('workflow_dispatch', 'true', 'full=true'),
-            ('workflow_dispatch', 'false', 'full=false'),
-            ('workflow_call', 'true', 'full=true'),
-            ('workflow_call', 'false', 'full=false'),
-            ('workflow_call', '', 'full=true'),
-        ]:
-            with self.subTest(event=event, request_full=request_full), tempfile.TemporaryDirectory() as directory:
-                output = Path(directory) / 'output'
+    def test_ci_scope(self):
+        script = step(self.build['changes'], 'Choose CI scope')['with']['script']
+        harness = '''
+const assert = require('node:assert/strict');
+const context = {eventName: process.env.TEST_EVENT, actor: 'maintainer-rerunning-ci',
+  repo: {owner: 'wailsapp', repo: 'wails'},
+  payload: {pull_request: {user: {login: 'pr-author'}}}};
+const core = {setOutput: (k, v) => console.log(JSON.stringify(v)), warning: () => {}, info: () => {}};
+const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
+  assert.equal(context.eventName, 'pull_request');
+  assert.equal(args.username, 'pr-author');
+  if (process.env.TEST_PERMISSION === 'error') throw new Error('API unavailable');
+  return {data: {permission: process.env.TEST_PERMISSION}};
+}}}};
+'''
+        cases = [('pull_request', permission, '', permission not in ['admin', 'maintain', 'write'])
+                 for permission in ['admin', 'maintain', 'write', 'read', 'triage', 'none', 'error']]
+        cases += [
+            ('merge_group', 'write', '', True),
+            ('workflow_dispatch', '', 'true', True),
+            ('workflow_dispatch', '', 'false', False),
+            ('workflow_call', '', 'true', True),
+            ('workflow_call', '', 'false', False),
+            ('workflow_call', '', '', True),
+        ]
+        for event, permission, request_full, expected in cases:
+            with self.subTest(event=event, permission=permission, request_full=request_full):
+                result = subprocess.run(['node', '-e', harness + '(async () => {\n' + script + '\n})()'],
+                                        env={**os.environ, 'TEST_EVENT': event, 'TEST_PERMISSION': permission,
+                                             'REQUEST_FULL': request_full},
+                                        capture_output=True, text=True, check=True)
+                self.assertEqual(json.loads(result.stdout), expected)
+
+    def test_merge_group_diff_uses_group_base(self):
+        script = step(self.build['changes'], 'Check for changes under v3/')['run']
+        for path, expected in [('v3/main.go', 'v3=true'), ('docs/readme.md', 'v3=false')]:
+            with self.subTest(path=path), tempfile.TemporaryDirectory() as directory:
+                def git(*args):
+                    return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args],
+                                          cwd=directory, check=True, capture_output=True, text=True).stdout.strip()
+                git('init', '-q')
+                git('commit', '-q', '--allow-empty', '-m', 'base')
+                base = git('rev-parse', 'HEAD')
+                changed = Path(directory) / path
+                changed.parent.mkdir(parents=True, exist_ok=True)
+                changed.write_text('x')
+                git('add', '.')
+                git('commit', '-q', '-m', 'queued change')
+                # A later PR in the same group: HEAD^1 alone would miss the change above.
+                git('commit', '-q', '--allow-empty', '-m', 'second queued PR')
+                git('remote', 'add', 'origin', directory)
+                output = Path(directory) / '.git' / 'output'
                 result = subprocess.run(['bash', '-e', '-c', script], cwd=directory,
-                                        env={**os.environ, 'EVENT_NAME': event, 'REQUEST_FULL': request_full,
+                                        env={**os.environ, 'EVENT_NAME': 'merge_group', 'MERGE_GROUP_BASE': base,
                                              'GITHUB_OUTPUT': str(output)},
-                                        capture_output=True)
-                self.assertEqual(result.returncode, 0)
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(output.read_text().strip(), expected)
 
     def test_release_runs_do_not_use_pr_path_filters(self):
