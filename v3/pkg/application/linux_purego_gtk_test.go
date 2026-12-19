@@ -885,7 +885,13 @@ func TestMenuRadioGroupActivation(t *testing.T) {
 		t.Fatalf("radio group state = %q, want %d", got, second)
 	}
 
-	// The shortcut of a disabled item arrives too: it must change nothing.
+	// The shortcut of a disabled item arrives too: it must change nothing,
+	// also when the item has no callback and so no signal handler.
+	addToMenuItemMap(a)
+	t.Cleanup(func() { removeMenuItemByID(a.id) })
+	gtkSignalToMenuItemLock.Lock()
+	delete(gtkSignalToMenuItem, a.id)
+	gtkSignalToMenuItemLock.Unlock()
 	a.disabled = true
 	tGActionGroupActivateAction(group, action, g_variant_new_string(fmt.Sprintf("%d", first)))
 	if got := testGStringVariant(tGActionGroupGetActionState(group, action)); got != fmt.Sprintf("%d", second) {

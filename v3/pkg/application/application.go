@@ -404,8 +404,11 @@ func (r *webViewAssetRequest) Header() (http.Header, error) {
 	// The ID is always the requesting window's. A runtime call keeps a name the
 	// page sent: it is the window the call targets (Window.Get(name) in the
 	// frontend), and overwriting it made every such call act on the caller. In
-	// any other request the name is the requesting window's too.
-	if r.windowName != "" && (hh.Get(webViewRequestHeaderWindowName) == "" || !r.isRuntimeCall()) {
+	// any other request the name is the requesting window's too, or none.
+	if hh.Get(webViewRequestHeaderWindowName) != "" && !r.isRuntimeCall() {
+		hh.Del(webViewRequestHeaderWindowName)
+	}
+	if r.windowName != "" && hh.Get(webViewRequestHeaderWindowName) == "" {
 		hh.Set(webViewRequestHeaderWindowName, r.windowName)
 	}
 	return hh, nil

@@ -61,6 +61,12 @@ func TestAssetRequestWindowHeaders(t *testing.T) {
 		{"asset with a name", "/private.js", "main", "caller"},
 		{"asset that looks like a call", "/x?/wails/runtime", "main", "caller"},
 	}
+	// A window that is already gone has no name, and the page gives it none.
+	gone := &webViewAssetRequest{windowId: 7, Request: headerAssetRequest{url: "wails://localhost/private.js",
+		header: http.Header{http.CanonicalHeaderKey(webViewRequestHeaderWindowName): {"main"}}}}
+	if h, err := gone.Header(); err != nil || h.Get(webViewRequestHeaderWindowName) != "" {
+		t.Errorf("no window: headers %v, error %v", h, err)
+	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
 			sent := http.Header{}
