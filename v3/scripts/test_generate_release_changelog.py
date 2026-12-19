@@ -227,13 +227,20 @@ class Generation(unittest.TestCase):
             # A name is not a credit; a package and code stay as they are.
             6: ('Thanks @someone, use @wailsio/runtime and `@Input`.', 'Thanks &#64;someone, use @wailsio/runtime and `@Input`.'),
             7: ('See [PR](https://github.com/fixture/private/pull/99).', 'See [PR](https://github.com/fixture/private/pull/99).'),
+            9: ('Use ``@Input`` or ``a ` @b``, @someone.', 'Use ``@Input`` or ``a ` @b``, &#64;someone.'),
+            10: ('Move `## [Unreleased]` first.', 'Move `## [Unreleased]` first.'),
         }
         for number, (text, _) in notes.items():
             self.pr(number, sha, 'fix: Change Foo', body=f'## Breaking changes\n{text}\n## Tests\nx')
         self.pr(8, sha, 'fix: Ticked example', body='## Description\n```markdown\n- [x] Breaking change\n```\n')
+        # A block without a closing fence goes on to the end.
+        self.pr(11, sha, 'fix: Open example', body='## Description\n```markdown\n- [x] Breaking change\n## Breaking changes\nRename Foo.')
+        self.pr(12, sha, 'fix: Open note', body='## Breaking changes\n```\n# Rename Foo.')
         receipt = self.generate()
         self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
-                         {**{number: note for number, (_, note) in notes.items()}, 8: None})
+                         {**{number: note for number, (_, note) in notes.items()}, 8: None, 11: None, 12: '# Rename Foo.'})
+        self.assertNotIn('## [Unreleased]', self.notes())
+        self.assertIn('Move `## &#91;Unreleased]` first.', self.notes())
         line = next(line for line in self.notes().splitlines() if 'pull/7)' in line)
         self.assertLess(line.index('pull/7)'), line.index('pull/99)'))
 

@@ -21,13 +21,15 @@ CONVENTIONAL = re.compile(r'^([a-z]+)(?:\([^)]*\))?(!?):\s*(.+)$', re.I)
 # A "## Breaking changes" section that only says there is none.
 NOT_BREAKING = re.compile(r'(?:none|no|n/?a|-)\.?', re.I)
 # An HTML comment or a fenced block, whichever starts first: each can contain the
-# other as plain text. The closing fence has at least as many marks as the opening.
+# other as plain text. The closing fence has at least as many marks as the opening;
+# without one the block goes on to the end.
 COMMENT_OR_FENCE = re.compile(
     r'<!--.*?-->'
-    r'|^[ \t]*(?:(`{3,})(?!`)[^`\n]*\n(?:.*?\n)??[ \t]*\1`*'
-    r'|(~{3,})(?!~)[^\n]*\n(?:.*?\n)??[ \t]*\2~*)[ \t]*$', re.M | re.S)
-# A GitHub login that SponsorKit would count as a credit; not a package scope.
-CREDIT = re.compile(r'(`[^`]*`)|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
+    r'|^[ \t]*(?:(`{3,})(?!`)[^`\n]*(?:\n(?:.*?\n)??[ \t]*\1`*[ \t]*$|\n.*\Z|\Z)'
+    r'|(~{3,})(?!~)[^\n]*(?:\n(?:.*?\n)??[ \t]*\2~*[ \t]*$|\n.*\Z|\Z))', re.M | re.S)
+# A code span, or the @ of a GitHub login that SponsorKit would count as a credit;
+# not a package scope.
+CREDIT = re.compile(r'((?<!`)(`+)(?!`).*?(?<!`)\2(?!`))|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
 FENCE_LINE = re.compile(r'[ \t]*(?:`{3,}|~{3,})[^`]*')
 HIDDEN = '\x00'
 # The PR template's ticked "Breaking change" type.
@@ -216,7 +218,9 @@ def render(repo, entries):
         for entry in matching:
             line = f'- {entry["title"]} in [PR](https://github.com/{repo}/pull/{entry["number"]}) by @{entry["author"]}'
             # The note comes last: the first link of a line is its source.
-            lines.append(f'{line}. {entry["breaking"]}' if entry.get('breaking') else line)
+            line = f'{line}. {entry["breaking"]}' if entry.get('breaking') else line
+            # The release tools look for this heading in the archive, also inside a line.
+            lines.append(line.replace('## [Unreleased]', '## &#91;Unreleased]'))
         lines.append('')
     return '\n'.join(lines) + '\n'
 
