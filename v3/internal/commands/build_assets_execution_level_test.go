@@ -55,6 +55,34 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 		})
 	}
 
+	for name, change := range map[string]func(string) string{
+		"byte order mark": func(manifest string) string { return "\ufeff" + manifest },
+		"other encoding": func(manifest string) string {
+			return strings.Replace(manifest, `encoding="UTF-8" standalone="yes"?>`, "encoding=\"ISO-8859-1\"?>\n<!-- caf\xe9 -->", 1)
+		},
+		"comment after the root": func(manifest string) string { return manifest + "\n<!-- end -->\n" },
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir, path, generated := setup(t)
+			want := strings.Replace(generated, standard, admin, 1)
+			old := change(want)
+			require.NotEqual(t, want, old)
+			require.NoError(t, os.WriteFile(path, []byte(old), 0o644))
+			require.NoError(t, update(dir))
+			got, err := os.ReadFile(path)
+			require.NoError(t, err)
+			assert.Equal(t, want, string(got))
+		})
+	}
+	t.Run("empty manifest", func(t *testing.T) {
+		dir, path, generated := setup(t)
+		require.NoError(t, os.WriteFile(path, nil, 0o644))
+		require.NoError(t, update(dir))
+		got, err := os.ReadFile(path)
+		require.NoError(t, err)
+		assert.Equal(t, generated, string(got))
+	})
+
 	// Windows and winres ignore an element of that name in another place.
 	t.Run("another place", func(t *testing.T) {
 		dir, path, generated := setup(t)
@@ -94,6 +122,9 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 		"damaged manifest":          "<assembly><security>",
 		"damaged after the element": "<assembly><trustInfo><security><requestedPrivileges>" + admin + "</requestedPrivileges></security></trustInfo>",
 		"damaged after the root":    "<assembly></assembly><",
+		"second root":               "<assembly></assembly>\n<assembly></assembly>",
+		"text after the root":       "<assembly></assembly>\ntext",
+		"text before the root":      "text<assembly></assembly>",
 	} {
 		t.Run(name, func(t *testing.T) {
 			dir, path, _ := setup(t)

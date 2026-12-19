@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"bytes"
 	"embed"
 	"encoding/xml"
 	"errors"
@@ -512,36 +513,25 @@ func mergeBackupPlists(backups []plistBackup) error {
 // it makes the resources of the executable. A value that the manifest does not
 // have, or a missing manifest, gives "".
 func readManifestExecutionLevel(path string) (level, uiAccess string, err error) {
-	file, err := os.Open(path)
+	content, err := os.ReadFile(path)
 	if errors.Is(err, fs.ErrNotExist) {
 		return "", "", nil
 	}
-	fail := func(err error) (string, string, error) {
-		return "", "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
-	}
-	if err != nil {
-		return fail(err)
-	}
-	defer file.Close()
-
 	var manifest struct {
 		RequestedExecutionLevel struct {
 			Level    string `xml:"level,attr"`
 			UIAccess string `xml:"uiAccess,attr"`
 		} `xml:"trustInfo>security>requestedPrivileges>requestedExecutionLevel"`
 	}
-	decoder := xml.NewDecoder(file)
-	// The names and values are ASCII: a declared encoding changes nothing.
-	decoder.CharsetReader = func(_ string, input io.Reader) (io.Reader, error) { return input, nil }
-	if err := decoder.Decode(&manifest); err != nil && err != io.EOF { // io.EOF: an empty file
-		return fail(err)
+	if err == nil {
+		content = bytes.TrimPrefix(content, []byte("\ufeff"))
+		err = checkXMLDocument(content)
 	}
-	// Decode stops after the root element.
-	for err == nil {
-		_, err = decoder.Token()
+	if err == nil {
+		err = newASCIIDecoder(content).Decode(&manifest)
 	}
-	if err != io.EOF {
-		return fail(err)
+	if err != nil && err != io.EOF { // io.EOF: the file has no element
+		return "", "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
 	}
 
 	escape := func(value string) string {
@@ -551,6 +541,54 @@ func readManifestExecutionLevel(path string) (level, uiAccess string, err error)
 	}
 	element := manifest.RequestedExecutionLevel
 	return escape(element.Level), escape(element.UIAccess), nil
+}
+
+// newASCIIDecoder returns a decoder for a document of which only ASCII text is
+// used. In another encoding than UTF-8, all other text becomes "?".
+func newASCIIDecoder(content []byte) *xml.Decoder {
+	decoder := xml.NewDecoder(bytes.NewReader(content))
+	decoder.CharsetReader = func(_ string, input io.Reader) (io.Reader, error) {
+		data, err := io.ReadAll(input)
+		for i, b := range data {
+			if b >= 0x80 {
+				data[i] = '?'
+			}
+		}
+		return bytes.NewReader(data), err
+	}
+	return decoder
+}
+
+// checkXMLDocument reads a document to its end. Besides the errors of the
+// decoder, it finds text and a second element outside the root element.
+func checkXMLDocument(content []byte) error {
+	decoder := newASCIIDecoder(content)
+	depth, roots := 0, 0
+	for {
+		token, err := decoder.Token()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		switch token := token.(type) {
+		case xml.StartElement:
+			if depth == 0 {
+				roots++
+			}
+			depth++
+		case xml.EndElement:
+			depth--
+		case xml.CharData:
+			if depth == 0 && len(bytes.TrimSpace(token)) > 0 {
+				return errors.New("text outside the root element")
+			}
+		}
+		if roots > 1 {
+			return errors.New("more than one root element")
+		}
+	}
 }
 
 // cleanupBackups removes the backup files after successful merge
