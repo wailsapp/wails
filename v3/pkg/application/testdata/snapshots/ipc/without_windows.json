@@ -1,0 +1,72 @@
+{
+  "Android": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  },
+  "Application": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid application call: unknown method 99"
+  },
+  "Browser": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  },
+  "Call": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid binding call: missing argument 'call-id'"
+  },
+  "CancelCall": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  },
+  "Clipboard": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  },
+  "ContextMenu": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  },
+  "Dialog": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  },
+  "Events": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": false
+  },
+  "Screens": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  },
+  "System": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid system call: unknown method: 99"
+  },
+  "Window": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  },
+  "Window by name": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window 'ghost' not found"
+  },
+  "iOS": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: window '' not found"
+  }
+}

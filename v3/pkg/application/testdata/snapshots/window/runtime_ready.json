@@ -1,0 +1,5 @@
+[
+  "window:w.setResizable(false)",
+  "window:w.execJS(\"first()\")",
+  "window:w.execJS(\"second()\")"
+]

@@ -127,16 +127,16 @@
       "updatedAt": "2026-10-25T21:33:14Z"
     },
     "b0011-text-01": {
-      "sourceHash": "4ecc18cff159235826e9db77ce75adb427fef416c00f1beb292a9a865ee4f8f4",
-      "targetHash": "6850859befd835bfe17d52b9a3aaca07b95c76841fd2e885a72b74f6a9ec3ef6",
-      "machineHash": "6850859befd835bfe17d52b9a3aaca07b95c76841fd2e885a72b74f6a9ec3ef6",
-      "machineText": "[最新の安定版 M-Press リリース](https://github.com/leaanthony/mpress/releases/latest)を開くか、以下から対応するアーカイブをダウンロードしてください。ARM64 には Apple Silicon が含まれます。AMD64 は、一般的な Intel/AMD PC のアーキテクチャです。",
+      "sourceHash": "74c83c9c187f22c58ec05dbb5417933e635a4404e450646e598cc26dbdc7491d",
+      "targetHash": "184090b24c91d2cc468b7844fbb90f401dcadf2d065b06aa1b1af2de032a78b4",
+      "machineHash": "184090b24c91d2cc468b7844fbb90f401dcadf2d065b06aa1b1af2de032a78b4",
+      "machineText": "[M-Press の最新安定版リリース](https://github.com/leaanthony/mpress/releases/tag/v1.0.34)を開くか、下の表から該当するアーカイブをダウンロードしてください。ARM64 には Apple Silicon が含まれます。AMD64 は一般的な Intel/AMD 製 PC のアーキテクチャです。",
       "status": "machine-translated",
-      "sourcePreview": "Open the [latest stable M-Press release](https://github.com/leaanthony/mpress/releases/latest), or d…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "Open the [latest stable M-Press release](https://github.com/leaanthony/mpress/releases/tag/v1.0.34),…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0012-cell-01": {
       "sourceHash": "76ed42d22129dc354362704eb4b54208041b68736f976932aada43bc0035f7c0",
@@ -187,28 +187,28 @@
       "updatedAt": "2026-10-25T21:33:14Z"
     },
     "b0016-cell-01": {
-      "sourceHash": "29fe1a84bcf0333d6831bbc0c2d0f125e99d353ee7ebd9b3f20bdeed24a0e3b0",
-      "targetHash": "29fe1a84bcf0333d6831bbc0c2d0f125e99d353ee7ebd9b3f20bdeed24a0e3b0",
-      "machineHash": "29fe1a84bcf0333d6831bbc0c2d0f125e99d353ee7ebd9b3f20bdeed24a0e3b0",
-      "machineText": "[mpress-darwin-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/latest/download/mpress-darwin-amd64.tar.gz)",
+      "sourceHash": "60913237a6d4f00a2f18ed38353cc915436cf8a5c0660bc6e804d8accbb28b96",
+      "targetHash": "60913237a6d4f00a2f18ed38353cc915436cf8a5c0660bc6e804d8accbb28b96",
+      "machineHash": "60913237a6d4f00a2f18ed38353cc915436cf8a5c0660bc6e804d8accbb28b96",
+      "machineText": "[mpress-darwin-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-darwin-amd64.tar.gz)",
       "status": "machine-translated",
-      "sourcePreview": "[mpress-darwin-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/latest/download/mpress-da…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "[mpress-darwin-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-d…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0017-cell-01": {
-      "sourceHash": "e6c89e19ef51a1b4022df8661a58d9c771e169619603b24b5eb356f98891af62",
-      "targetHash": "e6c89e19ef51a1b4022df8661a58d9c771e169619603b24b5eb356f98891af62",
-      "machineHash": "e6c89e19ef51a1b4022df8661a58d9c771e169619603b24b5eb356f98891af62",
-      "machineText": "[mpress-darwin-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/latest/download/mpress-darwin-arm64.tar.gz)",
+      "sourceHash": "40ffcf1f8ab62c126d322a905e5b246d4f1abdb4de3353e347ac37ed019312e6",
+      "targetHash": "40ffcf1f8ab62c126d322a905e5b246d4f1abdb4de3353e347ac37ed019312e6",
+      "machineHash": "40ffcf1f8ab62c126d322a905e5b246d4f1abdb4de3353e347ac37ed019312e6",
+      "machineText": "[mpress-darwin-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-darwin-arm64.tar.gz)",
       "status": "machine-translated",
-      "sourcePreview": "[mpress-darwin-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/latest/download/mpress-da…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "[mpress-darwin-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-d…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0018-cell-01": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -223,28 +223,28 @@
       "updatedAt": "2026-10-25T21:33:14Z"
     },
     "b0019-cell-01": {
-      "sourceHash": "fbf33e73e10b8d65439a9aa147667795736857a56620ceac700358fd70bc267e",
-      "targetHash": "fbf33e73e10b8d65439a9aa147667795736857a56620ceac700358fd70bc267e",
-      "machineHash": "fbf33e73e10b8d65439a9aa147667795736857a56620ceac700358fd70bc267e",
-      "machineText": "[mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/latest/download/mpress-linux-amd64.tar.gz)",
+      "sourceHash": "3bd05fba32dda6c2fc113d3040073cf16a9ce361b7e55d9529615311b7d09d10",
+      "targetHash": "3bd05fba32dda6c2fc113d3040073cf16a9ce361b7e55d9529615311b7d09d10",
+      "machineHash": "3bd05fba32dda6c2fc113d3040073cf16a9ce361b7e55d9529615311b7d09d10",
+      "machineText": "[mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-linux-amd64.tar.gz)",
       "status": "machine-translated",
-      "sourcePreview": "[mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/latest/download/mpress-lin…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "[mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-li…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0020-cell-01": {
-      "sourceHash": "357f25f4159eb4f5b2ff477997456168ec2d0ee6f6f11149afac007a1f3f5b31",
-      "targetHash": "357f25f4159eb4f5b2ff477997456168ec2d0ee6f6f11149afac007a1f3f5b31",
-      "machineHash": "357f25f4159eb4f5b2ff477997456168ec2d0ee6f6f11149afac007a1f3f5b31",
-      "machineText": "[mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/latest/download/mpress-linux-arm64.tar.gz)",
+      "sourceHash": "22c3446471bc2fcc48eabaf75a8e8e8ac1e19bdb9e633f5d1f412a9f0ea6227b",
+      "targetHash": "22c3446471bc2fcc48eabaf75a8e8e8ac1e19bdb9e633f5d1f412a9f0ea6227b",
+      "machineHash": "22c3446471bc2fcc48eabaf75a8e8e8ac1e19bdb9e633f5d1f412a9f0ea6227b",
+      "machineText": "[mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-linux-arm64.tar.gz)",
       "status": "machine-translated",
-      "sourcePreview": "[mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/latest/download/mpress-lin…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "[mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-li…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0021-cell-01": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -259,40 +259,40 @@
       "updatedAt": "2026-10-25T21:33:14Z"
     },
     "b0022-cell-01": {
-      "sourceHash": "e287aa816ab8a77f0498b8efcbb8b380b829d37d2333bd9aa16c5c7bea1d0e94",
-      "targetHash": "e287aa816ab8a77f0498b8efcbb8b380b829d37d2333bd9aa16c5c7bea1d0e94",
-      "machineHash": "e287aa816ab8a77f0498b8efcbb8b380b829d37d2333bd9aa16c5c7bea1d0e94",
-      "machineText": "[mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/latest/download/mpress-windows-amd64.zip)",
+      "sourceHash": "38bdafbe43b800d4757bdf2045eb60bd9763cbd22fd1c689f22ae37a339864bd",
+      "targetHash": "38bdafbe43b800d4757bdf2045eb60bd9763cbd22fd1c689f22ae37a339864bd",
+      "machineHash": "38bdafbe43b800d4757bdf2045eb60bd9763cbd22fd1c689f22ae37a339864bd",
+      "machineText": "[mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-windows-amd64.zip)",
       "status": "machine-translated",
-      "sourcePreview": "[mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/latest/download/mpress-wind…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "[mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-win…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0023-cell-01": {
-      "sourceHash": "3995836afa5cee9cdea9990f50ed01b32234657bf872a96ee951b92f3c620356",
-      "targetHash": "3995836afa5cee9cdea9990f50ed01b32234657bf872a96ee951b92f3c620356",
-      "machineHash": "3995836afa5cee9cdea9990f50ed01b32234657bf872a96ee951b92f3c620356",
-      "machineText": "[mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/latest/download/mpress-windows-arm64.zip)",
+      "sourceHash": "2454f9a9833cd0da45e8c10244d10166da4ad778a7f81a3d4096804240a7d40e",
+      "targetHash": "2454f9a9833cd0da45e8c10244d10166da4ad778a7f81a3d4096804240a7d40e",
+      "machineHash": "2454f9a9833cd0da45e8c10244d10166da4ad778a7f81a3d4096804240a7d40e",
+      "machineText": "[mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-windows-arm64.zip)",
       "status": "machine-translated",
-      "sourcePreview": "[mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/latest/download/mpress-wind…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "[mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-win…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0024-text-01": {
-      "sourceHash": "aafac93b53e0c3b6722f62462355bd34c88c8ceb4ffbac45a3d86b4080f25556",
-      "targetHash": "5d87d149eeaf65eaf6e15e9b1d04dd2ffbf930ea3d4a66ae7178abc7525189e6",
-      "machineHash": "5d87d149eeaf65eaf6e15e9b1d04dd2ffbf930ea3d4a66ae7178abc7525189e6",
-      "machineText": "同じリリースから[checksums.txt](https://github.com/leaanthony/mpress/releases/latest/download/checksums.txt)をダウンロードしてください。ダウンロード先のディレクトリでアーカイブの SHA-256 ハッシュを計算し、`checksums.txt`内の該当ファイル名の行と比較します。",
+      "sourceHash": "42cb372f17074ba361d284cfa1dc6da56e528ea35cd8ba8f39504ffcca7384cc",
+      "targetHash": "d177b74e88b9fa1fb28aa6fa682aa1349f179bb4847f3dbe1d6bbab58b45d064",
+      "machineHash": "d177b74e88b9fa1fb28aa6fa682aa1349f179bb4847f3dbe1d6bbab58b45d064",
+      "machineText": "同じリリースから [checksums.txt](https://github.com/leaanthony/mpress/releases/download/v1.0.34/checksums.txt) をダウンロードします。ダウンロード先のディレクトリでアーカイブの SHA-256 ハッシュを計算し、`checksums.txt` 内の該当するファイル名の行と比較してください。",
       "status": "machine-translated",
-      "sourcePreview": "Download [checksums.txt](https://github.com/leaanthony/mpress/releases/latest/download/checksums.txt…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "Download [checksums.txt](https://github.com/leaanthony/mpress/releases/download/v1.0.34/checksums.tx…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0025-text-01": {
       "sourceHash": "1e33dd116bf76f6eaba5282e661a19405f07d9a28b298f5530f880843871ca3e",
@@ -391,16 +391,16 @@
       "updatedAt": "2026-10-25T21:33:14Z"
     },
     "b0033-text-01": {
-      "sourceHash": "7b9f04b5b54d9e205a1409c2bd198f78ba79639985504272ecd2c65be78901a8",
-      "targetHash": "9e71c48f2b3288f89273465a5c699dcb9c6f5fce652cd9ebf5eccea8a5b39eb5",
-      "machineHash": "9e71c48f2b3288f89273465a5c699dcb9c6f5fce652cd9ebf5eccea8a5b39eb5",
-      "machineText": "すでに Go を使用している場合は、代わりに最新の安定版リリースをビルドできます。必要なツールチェーンについては、そのリリースの`go.mod`を確認してください。Go のツールチェーン自動選択機能によって、そのツールチェーンがダウンロードされる場合があります。このドキュメント更新で使用したリリースには、Go 1.26.10以降が必要です。",
+      "sourceHash": "d3bd95e2c841c530b4376b835732712dad9a5bbfd20ff57b50004ba82628daa1",
+      "targetHash": "05f095c3134862d797a9f41ba820f676c6e0cb705976cf0e0db30289c9039fd2",
+      "machineHash": "05f095c3134862d797a9f41ba820f676c6e0cb705976cf0e0db30289c9039fd2",
+      "machineText": "すでに Go を使用している場合は、代わりに最新の安定版リリースをビルドすることもできます。必要なツールチェーンはそのリリースの `go.mod` で確認してください。Go の自動ツールチェーン選択によって、そのツールチェーンがダウンロードされる場合があります。このドキュメントの作成時に使用したリリースには、Go 1.26.11 以降が必要です。",
       "status": "machine-translated",
       "sourcePreview": "If you already use Go, you can build the latest stable release instead. Check its `go.mod` for the r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:59:43Z"
+      "updatedAt": "2026-12-02T12:45:53Z"
     },
     "b0034-text-01": {
       "sourceHash": "3a125c2a5bf48e7d40ff6ec502030138141dfec0be9e62f86361929934aea5df",

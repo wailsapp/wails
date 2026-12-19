@@ -1,0 +1,235 @@
+name: WebView2 bindings (v3)
+
+# The generated WebView2 bindings in v3/internal/webview2/pkg/webview2 come
+# from the WebView2 SDK IDL (v3/internal/webview2/scripts).
+#
+# update: weekly (and on demand) looks up the newest stable SDK on NuGet,
+#         downloads its IDL, regenerates the bindings, tests them on Windows
+#         and opens a pull request with the result.
+# verify: on pull requests that touch the bindings or the generator, checks
+#         that the committed bindings are exactly what the generator emits
+#         and that they build and pass their tests on every Windows arch.
+
+on:
+  schedule:
+    - cron: "23 4 * * 1" # Mondays 04:23 UTC
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "SDK version to generate from (default: newest stable on NuGet)"
+        required: false
+        type: string
+      force:
+        description: "Regenerate even if the SDK version is not newer"
+        required: false
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - "v3/internal/webview2/scripts/**"
+      - "v3/internal/webview2/pkg/webview2/**"
+      - "v3/internal/webview2/pkg/doublecall/**"
+      - ".github/workflows/webview2-bindings-v3.yml"
+
+permissions:
+  contents: read
+
+# Pull requests cancel their own stale runs; scheduled and manual updates
+# share one group and queue, so two never race on the same SDK branch.
+concurrency:
+  group: webview2-bindings-${{ github.event_name == 'pull_request' && github.ref || 'update' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GOWORK: "off"
+
+jobs:
+  verify:
+    name: Verify generated bindings
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: v3/go.mod
+          cache-dependency-path: v3/go.sum
+
+      - name: Generator tests and determinism gate
+        working-directory: v3/internal/webview2/scripts
+        run: go test -count=1 ./...
+
+      - name: Vet bindings on every Windows architecture
+        working-directory: v3
+        run: |
+          for arch in amd64 386 arm64; do
+            echo "::group::GOARCH=$arch"
+            GOARCH=$arch go vet ./internal/webview2/pkg/webview2/ ./internal/webview2/pkg/doublecall/
+            echo "::endgroup::"
+          done
+
+      - name: Binding tests (amd64, 386)
+        working-directory: v3
+        run: |
+          go test -count=1 ./internal/webview2/pkg/webview2/
+          GOARCH=386 go test -count=1 ./internal/webview2/pkg/webview2/
+
+      - name: Live WebView2 round trip
+        # Needs the WebView2 Runtime and a desktop session; hosted runners
+        # have both, but report rather than block if the session lacks one.
+        continue-on-error: true
+        working-directory: v3
+        env:
+          WEBVIEW2_LIVE: "1"
+        run: go test -count=1 -v -run TestLiveRoundTrip ./internal/webview2/pkg/webview2/
+
+  update:
+    name: Update to the newest WebView2 SDK
+    if: github.event_name != 'pull_request' && github.repository == 'wailsapp/wails'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: v3/go.mod
+          cache-dependency-path: v3/go.sum
+
+      - name: Check for a newer SDK
+        id: check
+        working-directory: v3/internal/webview2/scripts
+        env:
+          VERSION: ${{ inputs.version }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          current=$(tr -d '\r\n' < latest_version.txt)
+          if [ -n "$VERSION" ]; then
+            target="$VERSION"
+          else
+            # -check exits 0 when current, 1 when a newer SDK exists; anything
+            # else (build or network failure) must fail the job.
+            status=0
+            output=$(go run . -check) || status=$?
+            echo "$output"
+            case "$status" in
+              0) target="$current" ;;
+              1) target=$(echo "$output" | awk '/is newer than/ {print $2}') ;;
+              *) echo "::error::updater check failed (exit $status)"; exit "$status" ;;
+            esac
+            if [ -z "$target" ]; then
+              echo "::error::could not read the newer SDK version from: $output"
+              exit 1
+            fi
+          fi
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          if [ "$target" = "$current" ] && [ "$FORCE" != "true" ]; then
+            echo "SDK $current is current."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Updating SDK $current -> $target"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Skip if an update pull request already exists
+        id: existing
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/webview2-sdk-${{ steps.check.outputs.target }}
+        run: |
+          open_prs=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')
+          if [ -n "$open_prs" ]; then
+            echo "An open pull request already updates to this SDK."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Regenerate bindings
+        if: steps.check.outputs.changed == 'true' && steps.existing.outputs.skip != 'true'
+        working-directory: v3/internal/webview2/scripts
+        env:
+          TARGET: ${{ steps.check.outputs.target }}
+        run: go run . -force -version "$TARGET"
+
+      - name: Generator tests and determinism gate
+        if: steps.check.outputs.changed == 'true' && steps.existing.outputs.skip != 'true'
+        working-directory: v3/internal/webview2/scripts
+        run: go test -count=1 ./...
+
+      - name: Vet and test bindings
+        if: steps.check.outputs.changed == 'true' && steps.existing.outputs.skip != 'true'
+        working-directory: v3
+        run: |
+          for arch in amd64 386 arm64; do
+            GOARCH=$arch go vet ./internal/webview2/pkg/webview2/ ./internal/webview2/pkg/doublecall/ ./internal/webview2/pkg/edge/
+          done
+          go test -count=1 ./internal/webview2/pkg/webview2/
+          GOARCH=386 go test -count=1 ./internal/webview2/pkg/webview2/
+
+      - name: Live WebView2 round trip
+        id: live
+        if: steps.check.outputs.changed == 'true' && steps.existing.outputs.skip != 'true'
+        continue-on-error: true
+        working-directory: v3
+        env:
+          WEBVIEW2_LIVE: "1"
+        run: go test -count=1 -v -run TestLiveRoundTrip ./internal/webview2/pkg/webview2/
+
+      - name: Open pull request
+        if: steps.check.outputs.changed == 'true' && steps.existing.outputs.skip != 'true'
+        env:
+          # A PR opened with GITHUB_TOKEN does not trigger CI; prefer the
+          # repository token when it is configured.
+          GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN || github.token }}
+          CURRENT: ${{ steps.check.outputs.current }}
+          TARGET: ${{ steps.check.outputs.target }}
+          LIVE: ${{ steps.live.outcome }}
+        run: |
+          branch="automation/webview2-sdk-$TARGET"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add v3/internal/webview2
+          if git diff --cached --quiet; then
+            echo "Regeneration produced no changes."
+            exit 0
+          fi
+          git commit -m "chore(v3/webview2): update generated bindings to WebView2 SDK $TARGET"
+          # The branch is owned by this job; replace any left by an earlier
+          # run whose pull request was closed.
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$branch"
+          {
+            echo "Regenerates \`v3/internal/webview2/pkg/webview2\` from the WebView2 SDK $TARGET IDL (was $CURRENT)."
+            echo
+            echo "- Generator tests and the determinism gate passed."
+            echo "- Bindings vet on windows/amd64, 386 and arm64; binding tests passed on amd64 and 386."
+            echo "- Live round trip against the runner's WebView2 Runtime: **$LIVE**."
+            echo
+            echo "## WebView2 SDK $TARGET notes"
+            echo
+            # A tilde fence: the notes are Markdown and may contain ``` blocks.
+            echo '~~~~~~~~'
+            cat v3/internal/webview2/scripts/latest_release_notes.txt
+            echo '~~~~~~~~'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base master --head "$branch" \
+            --title "chore(v3/webview2): update generated bindings to WebView2 SDK $TARGET" \
+            --body-file "$RUNNER_TEMP/body.md" --label skip-changelog || \
+          gh pr create --base master --head "$branch" \
+            --title "chore(v3/webview2): update generated bindings to WebView2 SDK $TARGET" \
+            --body-file "$RUNNER_TEMP/body.md"

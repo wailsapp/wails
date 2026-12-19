@@ -1,0 +1,112 @@
+[
+  {
+    "Input": "a",
+    "Output": "A",
+    "Error": ""
+  },
+  {
+    "Input": "A",
+    "Output": "A",
+    "Error": ""
+  },
+  {
+    "Input": "plus",
+    "Output": "+",
+    "Error": ""
+  },
+  {
+    "Input": "F1",
+    "Output": "F1",
+    "Error": ""
+  },
+  {
+    "Input": "f35",
+    "Output": "F35",
+    "Error": ""
+  },
+  {
+    "Input": "Forward Delete",
+    "Output": "FORWARD DELETE",
+    "Error": ""
+  },
+  {
+    "Input": "page up",
+    "Output": "PAGE UP",
+    "Error": ""
+  },
+  {
+    "Input": "numlock",
+    "Output": "NUMLOCK",
+    "Error": ""
+  },
+  {
+    "Input": " ",
+    "Output": " ",
+    "Error": ""
+  },
+  {
+    "Input": "Shift+a",
+    "Output": "Shift+A",
+    "Error": ""
+  },
+  {
+    "Input": "SHIFT+Escape",
+    "Output": "Shift+ESCAPE",
+    "Error": ""
+  },
+  {
+    "Input": "Shift+Shift+x",
+    "Output": "Shift+X",
+    "Error": ""
+  },
+  {
+    "Input": "Shift+plus",
+    "Output": "Shift++",
+    "Error": ""
+  },
+  {
+    "Input": "",
+    "Output": "",
+    "Error": "'' is not a valid key"
+  },
+  {
+    "Input": "f36",
+    "Output": "",
+    "Error": "'f36' is not a valid key"
+  },
+  {
+    "Input": "ab",
+    "Output": "",
+    "Error": "'ab' is not a valid key"
+  },
+  {
+    "Input": "é",
+    "Output": "",
+    "Error": "'é' is not a valid key"
+  },
+  {
+    "Input": "\u0001",
+    "Output": "",
+    "Error": "'\u0001' is not a valid key"
+  },
+  {
+    "Input": "Shift+",
+    "Output": "",
+    "Error": "'' is not a valid key"
+  },
+  {
+    "Input": "Hyper+a",
+    "Output": "",
+    "Error": "'Hyper' is not a valid modifier"
+  },
+  {
+    "Input": "Shift++",
+    "Output": "",
+    "Error": "'' is not a valid modifier"
+  },
+  {
+    "Input": "a+Shift",
+    "Output": "",
+    "Error": "'a' is not a valid modifier"
+  }
+]

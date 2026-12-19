@@ -1,3 +1,4 @@
+
 func {{.Name}}IUnknownQueryInterface(this *{{.Declaration.Name}}, refiid, object uintptr) uintptr {
 	return this.impl.QueryInterface(refiid, object)
 }
@@ -10,17 +11,19 @@ func {{.Declaration.Name}}IUnknownRelease(this *{{.Declaration.Name}}) uintptr {
 	return this.impl.Release()
 }
 
-func {{.Declaration.Name}}Invoke(this *{{.Declaration.Name}}, {{.InvokeMethod.GoInputs}}) uintptr {
-	return this.impl.{{.InvokeMethod.GoMethodName}}({{.InvokeMethod.InputParamNames}})
+// {{.Declaration.Name}}Invoke receives the native call: strings arrive as
+// UTF-16 pointers owned by the caller and BOOLs as 4-byte ints.
+func {{.Declaration.Name}}Invoke(this *{{.Declaration.Name}}, {{.RawInputs}}) uintptr {
+	return this.impl.{{.InvokeMethod.GoMethodName}}({{.Arguments}})
 }
 
 type {{.Declaration.Name}}Impl interface {
 	IUnknownImpl
-	{{.InvokeMethod.GoMethodName}}({{.InvokeMethod.GoInputs}}) uintptr
+	{{.InvokeMethod.GoMethodName}}({{.GoInputs}}) uintptr
 }
 
 var {{.Declaration.Name}}Fn = {{.Declaration.Name}}Vtbl{
-	IUnknownVtbl {
+	IUnknownVtbl{
 		NewComProc({{.Declaration.Name}}IUnknownQueryInterface),
 		NewComProc({{.Declaration.Name}}IUnknownAddRef),
 		NewComProc({{.Declaration.Name}}IUnknownRelease),
@@ -28,6 +31,9 @@ var {{.Declaration.Name}}Fn = {{.Declaration.Name}}Vtbl{
 	NewComProc({{.Declaration.Name}}Invoke),
 }
 
+// New{{.Declaration.Name}} returns a handler backed by impl. COM holds only
+// a raw pointer to it: keep the returned value reachable from Go until the
+// native side has released it.
 func New{{.Declaration.Name}}(impl {{.Declaration.Name}}Impl) *{{.Declaration.Name}} {
 	return &{{.Declaration.Name}}{
 		Vtbl: &{{.Declaration.Name}}Fn,

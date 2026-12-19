@@ -135,7 +135,7 @@ func statusItemClickedIMP(self objc.ID, cmd objc.SEL, sender objc.ID) {
 
 // menuWillOpenIMP backs the NSMenuDelegate menuWillOpen:. It marks the tray
 // menu as on screen so Menu.Clear keeps retired item IDs resolvable (#4719).
-// Port of -[StatusItemController menuWillOpen:] (systemtray_darwin.m).
+// Port of -[WailsStatusItemController menuWillOpen:] (systemtray_darwin.m).
 func menuWillOpenIMP(self objc.ID, cmd objc.SEL, menu objc.ID) {
 	s := lookupSystrayController(self)
 	if s == nil {
@@ -146,7 +146,7 @@ func menuWillOpenIMP(self objc.ID, cmd objc.SEL, menu objc.ID) {
 
 // menuDidCloseIMP backs the NSMenuDelegate menuDidClose:. It detaches the menu
 // from the status item so subsequent clicks invoke the action handler again.
-// Order matches -[StatusItemController menuDidClose:]: the displayed callback
+// Order matches -[WailsStatusItemController menuDidClose:]: the displayed callback
 // runs first, then the status item menu and the menu delegate are cleared.
 func menuDidCloseIMP(self objc.ID, cmd objc.SEL, menu objc.ID) {
 	s := lookupSystrayController(self)
