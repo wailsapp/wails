@@ -153,7 +153,7 @@ main.go e61a14e981e7ba7c
 	"install_vanilla": `README.md 6277847d0ae328e3
 Taskfile.yml 7417a86e85ac7b06
 frontend/Inter Font License.txt 6e6410f2892d6181
-frontend/index.html 3fd84d1179bb1170
+frontend/index.html d2e639c8a179b01f
 frontend/npmrc 15f75ddd2ccf5181
 frontend/package.json 646af82fcfb0768a
 frontend/public/Inter-Medium.ttf 2e4695c2c1ca3505
