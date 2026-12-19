@@ -317,6 +317,12 @@ func pressDialogKey(title, key string) error {
 			if err := exec.Command("xdotool", "windowfocus", "--sync", id).Run(); err != nil {
 				lastErr = fmt.Errorf("xdotool windowfocus %s: %w", id, err)
 			} else if err := exec.Command("xdotool", "key", "--window", id, key).Run(); err != nil {
+				// The key press can close the dialog before xdotool sends the
+				// release, and xdotool then fails because the window is gone.
+				// The caller checks what the dialog returned.
+				if exec.Command("xdotool", "getwindowname", id).Run() != nil {
+					return nil
+				}
 				lastErr = fmt.Errorf("xdotool key %s %s: %w", key, id, err)
 			} else {
 				return nil
