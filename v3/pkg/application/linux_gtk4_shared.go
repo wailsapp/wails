@@ -230,12 +230,15 @@ func (a *linuxApp) showAllWindows() {
 		a.windowMapLock.Lock()
 		id := a.windowMap[windowPointer(window)]
 		a.windowMapLock.Unlock()
-		if w, ok := globalApplication.Window.GetByID(id); ok {
-			if w, ok := w.(*WebviewWindow); ok {
-				if impl, ok := w.impl.(*linuxWebviewWindow); ok {
-					impl.applyPendingPosition()
-				}
-			}
+		globalApplication.windowsLock.RLock()
+		w, _ := globalApplication.windows[id].(*WebviewWindow)
+		globalApplication.windowsLock.RUnlock()
+		if w == nil {
+			continue
+		}
+		if impl, ok := w.impl.(*linuxWebviewWindow); ok {
+			// App.Show can run on any goroutine; move() uses the GTK thread.
+			InvokeAsync(impl.applyPendingPosition)
 		}
 	}
 }
