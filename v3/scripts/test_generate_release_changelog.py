@@ -226,15 +226,14 @@ class Generation(unittest.TestCase):
             5: ('<!--\n```\n-->\nRename Foo.\n', 'Rename Foo.'),
             # A name is not a credit; a package and code stay as they are.
             6: ('Thanks @someone, use @wailsio/runtime and `@Input`.', 'Thanks &#64;someone, use @wailsio/runtime and `@Input`.'),
-            7: ('See [PR](https://github.com/fixture/private/pull/99).', 'See [PR](https://github.com/fixture/private/pull/99).'),
+            7: ('See [PR](https://github.com/fixture/private/pull/99).', 'See [PR] (https://github.com/fixture/private/pull/99).'),
             9: ('Use ``@Input`` or ``a ` @b``, @someone.', 'Use ``@Input`` or ``a ` @b``, &#64;someone.'),
             13: ('Use \\`@someone\\` literally.', 'Use \\`&#64;someone\\` literally.'),
             14: ('Use \\\\`@Input`, @someone.', 'Use \\\\`@Input`, &#64;someone.'),
-            # A link that only works beside the PR becomes text.
-            15: ('See [guide](docs/a.md), [top](#top "Top"), ![image](a.png), `[a](b)` and [site](https://wails.io/a).',
-                 'See guide, top, image, `[a](b)` and [site](https://wails.io/a).'),
-            16: ('See [site](HTTPS://wails.io/a), [guide](docs/a_(b).md) and [c](d(e)f "T").', 'See [site](HTTPS://wails.io/a), guide and c.'),
-            17: ('![](migration.png)', ''),
+            # A link becomes text with its address, code stays.
+            15: ('See [guide](docs/a.md), ![image](a.png "A") and `[a](b)`.', 'See [guide] (docs/a.md), ![image] (a.png "A") and `[a](b)`.'),
+            16: ('[Use `Foo[0]`](docs/a_(b(c)).md) [![x](y)](z)', '[Use `Foo[0]`] (docs/a_(b(c)).md) [![x] (y)] (z)'),
+            17: ('![](migration.png)', '![] (migration.png)'),
             18: ('Rename Foo.\n  ## Notes\nNot this.', 'Rename Foo.'),
             19: ('Rename Foo.\n#\tNotes\nNot this.', 'Rename Foo.'),
             20: ('Rename Foo.\n##\nNot this.', 'Rename Foo.'),
@@ -245,7 +244,7 @@ class Generation(unittest.TestCase):
         self.pr(8, sha, 'fix: Ticked example', body='## Description\n```markdown\n- [x] Breaking change\n```\n')
         # A block without a closing fence goes on to the end.
         self.pr(11, sha, 'fix: Open example', body='## Description\n```markdown\n- [x] Breaking change\n## Breaking changes\nRename Foo.')
-        self.pr(21, sha, 'fix: Indented heading', body='  ##\tBreaking changes\nRename Foo.')
+        self.pr(21, sha, 'fix: Indented heading', body='  ##\tBreaking changes ##\nRename Foo.')
         self.pr(12, sha, 'fix: Open note', body='## Breaking changes\n```\n# Rename Foo.')
         receipt = self.generate()
         self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
@@ -261,7 +260,7 @@ class Generation(unittest.TestCase):
             self.pr(number, sha, 'fix!: Change Foo', body='## Breaking changes\n' + 'a' * 59_000)
         self.assertEqual(len(self.generate()['entries']), 2)
         self.pr(3, sha, 'fix!: Change Foo', body='## Breaking changes\n' + 'a' * 3_000)
-        with self.assertRaisesRegex(ValueError, 'GitHub accepts'):
+        with self.assertRaisesRegex(ValueError, 'the limit is 120000'):
             self.generate()
         self.assertFalse((self.root / 'v3/release_changelog.md').exists())
 

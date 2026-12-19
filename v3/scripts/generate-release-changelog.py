@@ -31,8 +31,8 @@ COMMENT_OR_FENCE = re.compile(
 LITERAL = r'(\\[\\`]|(?<!`)(`+)(?!`).*?(?<!`)\2(?!`))'
 # The @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
 CREDIT = re.compile(LITERAL + r'|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
-# A link that only works beside the PR, not in the release or on the website.
-RELATIVE_LINK = re.compile(LITERAL + r'|!?\[([^\[\]]*)\]\((?!(?:&lt;)?(?i:https?|mailto):)(?:[^()\s]|\([^()\s]*\))*(?:\s[^()]*)?\)')
+# The middle of an inline link or image. With a space there it is plain text.
+INLINE_LINK = re.compile(LITERAL + r'|\]\(')
 # GitHub refuses a release text over 125,000 characters, and release.go adds a few
 # lines. Stop here, before anything is tagged.
 NOTES_LIMIT = 120_000
@@ -95,7 +95,7 @@ def plain_body(body, fences=True):
 def description_section(body, heading):
     """The text of one "## heading" section of a PR description, comments removed."""
     # The section ends at the next heading of level 1 or 2 (the PR template uses both).
-    found = re.search(rf'^ {{0,3}}##[ \t]+{heading}[ \t]*\n(.*?)(?=^ {{0,3}}#{{1,2}}(?:[ \t]|$)|\Z)', plain_body(body), re.M | re.S | re.I)
+    found = re.search(rf'^ {{0,3}}##[ \t]+{heading}(?:[ \t]+#+)?[ \t]*\n(.*?)(?=^ {{0,3}}#{{1,2}}(?:[ \t]|$)|\Z)', plain_body(body), re.M | re.S | re.I)
     return found[1].replace(HIDDEN, '').strip() if found else ''
 
 
@@ -118,12 +118,12 @@ def breaking_note(pr, bang):
     note = one_line(description_section(pr.get('body'), 'Breaking changes?'))
     if NOT_BREAKING.fullmatch(note):
         note = ''
-    # A section with only an image still marks a breaking change.
-    described = bool(note)
-    note = RELATIVE_LINK.sub(lambda found: found[1] or found[3], note)
+    # A link that works in the PR can be broken in the release or on the website,
+    # and a broken link stops the website build. Show the address as text.
+    note = INLINE_LINK.sub(lambda found: found[1] or '] (', note)
     # A person named in the note did not make the change.
     note = CREDIT.sub(lambda found: found[1] or '&#64;', note)
-    if not (bang or BREAKING_LABEL in labels or described or TICKED.search(plain_body(pr.get('body'), fences=False))):
+    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(plain_body(pr.get('body'), fences=False))):
         return None
     return note
 
@@ -262,7 +262,7 @@ def generate(root, repo, target='HEAD', channel='nightly', version='', since=Non
     entries = migrate_pending(root, repo, set(commits), entries, excluded)
     notes = render(repo, entries)
     if len(notes) > NOTES_LIMIT:
-        raise ValueError(f'The release notes have {len(notes)} characters; GitHub accepts about {NOTES_LIMIT}')
+        raise ValueError(f'The release notes have {len(notes)} characters; the limit is {NOTES_LIMIT}, see RELEASE_NOTES_CREATION.md')
     receipt = {'notes_sha256': hashlib.sha256(notes.encode()).hexdigest(), 'repository': repo, 'target': target, 'baseline': start, 'baseline_ref': start_ref,
                'entries': entries, 'skipped_prs': skipped, 'commit_count': len(commits)}
     # Only write after every API page and validation succeeds. Errors leave no

@@ -50,6 +50,12 @@ once, under Breaking Changes, not again under Added, Fixed or another section. A
 breaking change is always user-visible, so an internal type such as `chore!` is
 included too. `skip-changelog` still excludes the PR.
 
+A link in that text is shown as plain text with its address, because an address
+that works in the PR can be broken in the release or on the website. The
+generator stops if all notes together have more than 120,000 characters: GitHub
+refuses a release text over 125,000, and the release tool adds its own text.
+Shorten the notes in the PR descriptions and generate them again.
+
 After generation, the existing release commands consume the same notes:
 
 ```sh
