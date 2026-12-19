@@ -1,0 +1,22 @@
+[build] build host (2 steps)
+[compile] info
+[compile] $ go build
+[compile] line
+[compile] cached (1ms)
+[compile] skipped (1ms)
+[compile] failed (1ms)
+[compile] exit 2
+$ go build
+broken
+[build] Build complete in 1s
+[build] Build failed in 1s
+[build] Build superseded or session stopped
+[build] bin/app
+[app/stdout] one
+[app/stdout] two
+[app/stdout] part
+[app/stderr] <64KiB>
+[app/stderr] aaa
+[c] c p: bad
+kept
+[H[2J

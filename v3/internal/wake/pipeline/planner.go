@@ -980,6 +980,14 @@ func packageInputs(root, platform, format string, f manifest.PackageFormat) []In
 			resources = appendNonempty(resources, f.Icon, f.DesktopEntry)
 		case "deb", "rpm", "archlinux", "void":
 			resources = appendNonempty(resources, f.PreInstall, f.PostInstall, f.PreRemove, f.PostRemove)
+			if f.Template == "" {
+				// The default nfpm template packages the project's own hicolor
+				// icons when it has them all. A missing file is skipped, so
+				// adding, changing or removing one invalidates the package.
+				for _, size := range LinuxHicolorIconSizes {
+					resources = append(resources, fmt.Sprintf("build/linux/icons/%dx%d.png", size, size))
+				}
+			}
 		}
 	}
 	if len(resources) > 0 {
@@ -987,6 +995,9 @@ func packageInputs(root, platform, format string, f manifest.PackageFormat) []In
 	}
 	return result
 }
+
+// LinuxHicolorIconSizes are the icon sizes the default nfpm template lists.
+var LinuxHicolorIconSizes = []int{16, 32, 48, 64, 128, 256, 512}
 
 func appendNonempty(destination []string, values ...string) []string {
 	for _, value := range values {

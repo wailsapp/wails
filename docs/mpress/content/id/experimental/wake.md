@@ -27,14 +27,14 @@ Migrasi bersifat **satu arah**. Wake tidak mengeksekusi Taskfile, memperluas tem
 
 Anda memerlukan Go, Node.js beserta npm untuk frontend awal, dan [dependensi platform](/getting-started/installation/#platform-specific-dependencies) untuk komputer Anda. Mulailah dari direktori tempat Anda ingin folder proyek baru dibuat. Anda juga memerlukan browser untuk menggunakan wizard.
 
-Gunakan revisi CLI dan framework yang menyertakan pratinjau ini. Menginstal CLI `v3.0.0` stabil tidak menambahkan layar pembuatan proyek Wake yang dijelaskan di sini. Perintah berikut menetapkan pratinjau dari [PR #6531](https://github.com/wailsapp/wails/pull/6531):
+Gunakan revisi CLI dan framework yang menyertakan pratinjau ini. Menginstal CLI `v3.0.0` stabil tidak menambahkan layar pembuatan proyek Wake yang dijelaskan di sini. Instal CLI pengembangan dari `master`:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
-Pastikan direktori executable Go berada di `PATH`; [panduan instalasi](/getting-started/installation/) menjelaskan hal ini. Nanti dalam tutorial, Anda akan menetapkan dependensi Go aplikasi ke revisi yang sama. Saat menguji pratinjau yang lebih baru, perbarui kedua argumen revisi secara bersamaan.
+Pastikan direktori executable Go berada di `PATH`; [panduan instalasi](/getting-started/installation/) menjelaskan hal ini. Nanti dalam tutorial, Anda juga akan mengarahkan dependensi Go aplikasi ke `master`. Kedua perintah mengikuti branch `master` yang terus berubah. Untuk build yang dapat direproduksi, gunakan commit teruji yang sama untuk CLI dan framework.
 
 ### Aktifkan Wake di terminal Anda
 
@@ -129,7 +129,7 @@ Wizard membuat sumber dan menyimpan pilihan target, paket, serta penandatanganan
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 Sekarang Anda seharusnya memiliki `main.go`, sebuah modul Go, direktori `frontend`, dan `wails.yaml` native. Templat bawaan menggunakan Wake secara langsung; Anda tidak perlu memigrasikan proyek baru ini. Templat komunitas dapat memiliki tugas lama kustom dan mungkin memerlukan peninjauan migrasi yang dijelaskan di bawah.

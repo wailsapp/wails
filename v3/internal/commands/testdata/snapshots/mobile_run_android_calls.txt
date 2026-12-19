@@ -1,0 +1,3 @@
+adb -s phone install -r /out/app.apk
+adb -s phone shell am start -n com.example.char/com.wails.app.MainActivity
+adb -s phone shell am force-stop com.example.char

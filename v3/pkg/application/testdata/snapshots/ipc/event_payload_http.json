@@ -1,0 +1,111 @@
+{
+  "head consumed it": {
+    "headers": {
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ]
+    },
+    "status": 404
+  },
+  "head with bad window id": {
+    "headers": {
+      "Cache-Control": [
+        "no-store"
+      ],
+      "Content-Length": [
+        "8218"
+      ],
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "status": 200
+  },
+  "no store": 404,
+  "non-hex id": {
+    "headers": {
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ]
+    },
+    "status": 404
+  },
+  "other window": {
+    "headers": {
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ]
+    },
+    "status": 404
+  },
+  "owner": {
+    "headers": {
+      "Cache-Control": [
+        "no-store"
+      ],
+      "Content-Length": [
+        "8218"
+      ],
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "status": 200
+  },
+  "post": {
+    "headers": {
+      "Allow": [
+        "GET, HEAD"
+      ],
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ]
+    },
+    "status": 405
+  },
+  "second fetch": {
+    "headers": {
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ]
+    },
+    "status": 404
+  },
+  "short id": {
+    "headers": {
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ]
+    },
+    "status": 404
+  },
+  "unknown id": {
+    "headers": {
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ]
+    },
+    "status": 404
+  }
+}

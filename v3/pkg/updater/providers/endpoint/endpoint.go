@@ -23,6 +23,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 
@@ -505,16 +506,19 @@ func filetypeFromFilename(name string) string {
 }
 
 // wrapStripAuthOnRedirect installs a CheckRedirect on c that drops the
-// Authorization header when a redirect crosses hosts (e.g. update server to
-// CDN or object storage) or downgrades from https to http on the same host.
+// Authorization header when a redirect leaves the original request's host (e.g.
+// update server to CDN or object storage) or downgrades it from https to http.
 func wrapStripAuthOnRedirect(c *http.Client) *http.Client {
 	clone := *c
 	prev := clone.CheckRedirect
 	clone.CheckRedirect = func(req *http.Request, via []*http.Request) error {
 		if len(via) > 0 {
-			last := via[len(via)-1].URL
-			crossHost := !strings.EqualFold(last.Host, req.URL.Host)
-			downgrade := strings.EqualFold(last.Scheme, "https") && strings.EqualFold(req.URL.Scheme, "http")
+			// Compare with the first request, not the previous hop: the
+			// client copies its headers afresh onto every redirect.
+			first := via[0].URL
+			crossHost := !strings.EqualFold(first.Host, req.URL.Host)
+			downgrade := strings.EqualFold(req.URL.Scheme, "http") &&
+				slices.ContainsFunc(via, func(hop *http.Request) bool { return strings.EqualFold(hop.URL.Scheme, "https") })
 			if crossHost || downgrade {
 				req.Header.Del("Authorization")
 			}
