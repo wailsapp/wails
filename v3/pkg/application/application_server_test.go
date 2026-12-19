@@ -170,6 +170,13 @@ func TestServerMode_Defaults(t *testing.T) {
 	}
 }
 
+// useOwnAddress removes the overrides that would move the server away from the address a test waits for.
+func useOwnAddress(t *testing.T) {
+	t.Helper()
+	t.Setenv("WAILS_SERVER_HOST", "")
+	t.Setenv("WAILS_SERVER_PORT", "")
+}
+
 // waitForListener returns once addr accepts connections; run registers its signal channel before listening.
 func waitForListener(t *testing.T, addr string) {
 	t.Helper()
@@ -198,6 +205,7 @@ func freePort(t *testing.T) int {
 // Code after a Quit may use what the hooks leave behind, so Quit returns only once they have finished, also when Run
 // notices first that the server is closed. Which one is first is a race, so this is tried several times.
 func TestServerMode_QuitWaitsForShutdownHooks(t *testing.T) {
+	useOwnAddress(t)
 	for range 10 {
 		resetGlobalApp()
 
@@ -231,6 +239,7 @@ func TestServerMode_QuitWaitsForShutdownHooks(t *testing.T) {
 }
 
 func TestServerMode_RunWaitsForShutdownHooksStartedElsewhere(t *testing.T) {
+	useOwnAddress(t)
 	resetGlobalApp()
 
 	var done atomic.Bool

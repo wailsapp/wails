@@ -13,6 +13,7 @@ import (
 
 // The default signal handler is off, so only serverApp.run's own shutdown path can run the hooks.
 func TestServerMode_SignalRunsShutdownHooks(t *testing.T) {
+	useOwnAddress(t)
 	resetGlobalApp()
 
 	// While any channel is registered SIGTERM is delivered rather than exiting, so a signal that misses the server

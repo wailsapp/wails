@@ -164,7 +164,9 @@ func (h *serverApp) run() error {
 		}
 		// Only destroy closes the server before this point. It runs the shutdown hooks itself, so that Quit returns
 		// after they have finished; starting them here could make Quit return first.
+		// When two Quits race, the other one may be the one that runs them.
 		<-h.destroyed
+		h.app.waitForCleanup()
 		h.app.info("Server stopped")
 		return nil
 	case <-quit:
