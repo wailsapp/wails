@@ -320,7 +320,8 @@ func pressDialogKey(title, key string) error {
 				// The key press can close the dialog before xdotool sends the
 				// release, and xdotool then fails because the window is gone.
 				// The caller checks what the dialog returned.
-				if exec.Command("xdotool", "getwindowname", id).Run() != nil {
+				var gone *exec.ExitError
+				if errors.As(exec.Command("xdotool", "getwindowname", id).Run(), &gone) {
 					return nil
 				}
 				lastErr = fmt.Errorf("xdotool key %s %s: %w", key, id, err)
