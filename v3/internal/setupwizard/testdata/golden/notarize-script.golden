@@ -1,0 +1,24 @@
+#!/bin/sh
+# Created by `wails3 setup` to store your Apple notarization credentials.
+# It is removed automatically once the setup wizard has read the result.
+
+printf '\n  Wails · macOS notarization setup\n'
+printf '  ================================\n\n'
+printf '  Enter your app-specific password at the prompt below.\n'
+printf '  It is not echoed as you type and is never passed on the\n'
+printf '  command line, so it cannot be read out of the process list.\n\n'
+printf '  Running:\n\n'
+printf '    %s\n\n' 'xcrun notarytool store-credentials '\''my profile'\'' --apple-id a@b.c --team-id TEAM --validate'
+
+xcrun notarytool store-credentials 'my profile' --apple-id a@b.c --team-id TEAM --validate
+__wails_status=$?
+
+if [ "$__wails_status" -eq 0 ]; then
+	printf '\n  Credentials stored. Head back to the setup wizard in your browser.\n\n'
+else
+	printf '\n  notarytool exited with status %s. Read the error above, then head\n' "$__wails_status"
+	printf '  back to the setup wizard in your browser to try again.\n\n'
+fi
+
+# Written last: the wizard is watching for this file.
+printf '%s' "$__wails_status" > '/tmp/dir with space/status.tmp' && mv '/tmp/dir with space/status.tmp' '/tmp/dir with space/status'

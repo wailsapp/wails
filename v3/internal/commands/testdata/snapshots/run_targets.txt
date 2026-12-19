@@ -1,0 +1,10 @@
+linux android {SkipBuild:false AppArgs:[] Device: Emulator: Destination:device Tags: Target: Plan:false}: err=--destination is only valid for iOS os="android" formats=[] profile={Name: Targets:[]}
+linux android {SkipBuild:false AppArgs:[] Device:a Emulator:b Destination: Tags: Target: Plan:false}: err=--device and --emulator are mutually exclusive os="android" formats=[] profile={Name: Targets:[]}
+linux android {SkipBuild:false AppArgs:[] Device: Emulator: Destination: Tags: Target: Plan:false}: err=<nil> os="android" formats=[apk] profile={Name: Targets:[]}
+linux ios {SkipBuild:false AppArgs:[] Device: Emulator: Destination: Tags: Target: Plan:false}: err=iOS run requires macOS and Xcode os="ios" formats=[] profile={Name: Targets:[]}
+darwin ios {SkipBuild:false AppArgs:[] Device: Emulator:e Destination: Tags: Target: Plan:false}: err=use --device to select an iOS simulator os="ios" formats=[] profile={Name: Targets:[]}
+darwin ios {SkipBuild:false AppArgs:[] Device: Emulator: Destination:x Tags: Target: Plan:false}: err=iOS --destination must be simulator or device os="ios" formats=[] profile={Name: Targets:[]}
+darwin ios {SkipBuild:false AppArgs:[] Device: Emulator: Destination:device Tags: Target: Plan:false}: err=physical iOS run requires --device os="ios" formats=[] profile={Name: Targets:[]}
+darwin ios {SkipBuild:false AppArgs:[] Device:d Emulator: Destination:device Tags: Target: Plan:false}: err=<nil> os="" formats=[] profile={Name:_wails_run_device Targets:[{Target:ios/arm64 Formats:[] Sign:true Notarize:false Destination:device}]}
+linux linux {SkipBuild:false AppArgs:[] Device:d Emulator: Destination: Tags: Target: Plan:false}: err=device, emulator and destination options require a mobile target os="linux" formats=[] profile={Name: Targets:[]}
+linux linux {SkipBuild:false AppArgs:[] Device: Emulator: Destination: Tags: Target: Plan:false}: err=<nil> os="linux" formats=[] profile={Name: Targets:[]}

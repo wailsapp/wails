@@ -1,0 +1,34 @@
+[empty, no gpg]
+  {"darwin":{"hasIdentity":false,"hasNotarization":false},"windows":{"hasCertificate":false,"hasSignTool":false,"timestampServer":"http://timestamp.digicert.com"},"linux":{"hasGpgKey":false}}
+  Linux Signing = "Not configured (GPG)"
+  Windows Signing = "Not configured"
+  macOS Signing = "Not configured"
+[gpg keyring]
+  {"darwin":{"hasIdentity":false,"hasNotarization":false},"windows":{"hasCertificate":false,"hasSignTool":false,"timestampServer":"http://timestamp.digicert.com"},"linux":{"hasGpgKey":true,"gpgKeyID":"ABCDEF0123456789","configSource":"gpg"}}
+  Linux Signing = "GPG key: ABCDEF0123456789"
+  Windows Signing = "Not configured"
+  macOS Signing = "Not configured"
+[gpg without key id]
+  {"darwin":{"hasIdentity":false,"hasNotarization":false},"windows":{"hasCertificate":false,"hasSignTool":false,"timestampServer":"http://timestamp.digicert.com"},"linux":{"hasGpgKey":false}}
+  Linux Signing = "Not configured (GPG)"
+  Windows Signing = "Not configured"
+  macOS Signing = "Not configured"
+[identity, profile, file cert, key path]
+  {"darwin":{"hasIdentity":true,"identity":"Developer ID Application: A Very Long Company Name Indeed (TEAM123456)","hasNotarization":true,"teamID":"TEAM123456","configSource":"defaults.yaml"},"windows":{"hasCertificate":true,"certificateType":"file","hasSignTool":false,"timestampServer":"http://ts.invalid","configSource":"defaults.yaml"},"linux":{"hasGpgKey":true,"gpgKeyID":"KEY1","configSource":"defaults.yaml"}}
+  Linux Signing = "GPG key: KEY1"
+  Windows Signing = "Configured (file)"
+  macOS Signing = "Developer ID Application: A Very Long Company N... (notarization configured)"
+[api key, thumbprint]
+  {"darwin":{"hasIdentity":false,"hasNotarization":true},"windows":{"hasCertificate":true,"certificateType":"store","hasSignTool":false,"timestampServer":"http://timestamp.digicert.com","configSource":"defaults.yaml"},"linux":{"hasGpgKey":false}}
+  Linux Signing = "Not configured (GPG)"
+  Windows Signing = "Configured (store)"
+  macOS Signing = "Not configured"
+[cloud]
+  {"darwin":{"hasIdentity":false,"hasNotarization":false},"windows":{"hasCertificate":true,"certificateType":"cloud:azure","hasSignTool":false,"timestampServer":"http://timestamp.digicert.com","configSource":"defaults.yaml"},"linux":{"hasGpgKey":false}}
+  Linux Signing = "Not configured (GPG)"
+  Windows Signing = "Configured (cloud:azure)"
+  macOS Signing = "Not configured"
+[signtool]
+  Linux Signing = "Not configured (GPG)"
+  Windows Signing = "Configured (store) - signtool available"
+  macOS Signing = "Not configured"

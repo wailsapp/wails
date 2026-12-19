@@ -27,14 +27,14 @@ Die Migration ist eine **Einbahnstraße**. Wake führt keine Taskfiles aus, expa
 
 Du benötigst Go, Node.js mit npm für das Starter-Frontend, die [Plattformabhängigkeiten](/getting-started/installation/#platform-specific-dependencies) für deinen Computer sowie einen Browser für den Assistenten. Beginne in dem Verzeichnis, in dem der neue Projektordner erstellt werden soll.
 
-Verwende eine CLI- und Framework-Revision, die diese Vorschau enthält. Durch die Installation der stabilen `v3.0.0`-CLI werden die hier beschriebenen Wake-Ansichten zur Projekterstellung nicht hinzugefügt. Mit den folgenden Befehlen legst du die Vorschau aus [PR Nr. 6531](https://github.com/wailsapp/wails/pull/6531) fest:
+Verwende eine CLI- und Framework-Revision, die diese Vorschau enthält. Durch die Installation der stabilen `v3.0.0`-CLI werden die hier beschriebenen Wake-Ansichten zur Projekterstellung nicht hinzugefügt. Installiere die Entwicklungs-CLI aus `master`:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@master
 wails3 version
 ```
 
-Stelle sicher, dass sich das Verzeichnis der Go-Programmdateien in `PATH` befindet; der [Installationsleitfaden](/getting-started/installation/) erläutert dies. Später im Tutorial legst du für die Go-Abhängigkeit der Anwendung dieselbe Revision fest. Wenn du eine neuere Vorschau testest, aktualisiere beide Revisionsargumente gemeinsam.
+Stelle sicher, dass sich das Verzeichnis der Go-Programmdateien in `PATH` befindet; der [Installationsleitfaden](/getting-started/installation/) erläutert dies. Später im Tutorial verweist du auch die Go-Abhängigkeit der Anwendung auf `master`. Beide Befehle folgen dem sich ändernden `master`-Branch. Verwende für reproduzierbare Builds denselben getesteten Commit für CLI und Framework.
 
 ### Wake im Terminal aktivieren
 
@@ -129,7 +129,7 @@ Der Assistent erstellt den Quellcode und speichert die Ziel-, Paket- und Signier
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@master
 ```
 
 Sie sollten nun über `main.go`, ein Go-Modul, ein Verzeichnis `frontend` und eine native `wails.yaml` verfügen. Die integrierte Vorlage verwendet Wake direkt; dieses neue Projekt müssen Sie nicht migrieren. Eine Community-Vorlage kann benutzerdefinierte Legacy-Tasks enthalten und stattdessen die unten beschriebene Migrationsprüfung erfordern.

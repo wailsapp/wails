@@ -1,0 +1,50 @@
+[
+  {
+    "name": "missing url",
+    "method": 0,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid browser call: missing argument 'url'"
+    }
+  },
+  {
+    "name": "javascript",
+    "method": 0,
+    "args": "{\"url\":\"javascript:alert(1)\"}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid browser call: invalid URL: scheme not allowed"
+    }
+  },
+  {
+    "name": "file",
+    "method": 0,
+    "args": "{\"url\":\"file:///etc/passwd\"}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid browser call: invalid URL: scheme not allowed"
+    }
+  },
+  {
+    "name": "number",
+    "method": 0,
+    "args": "{\"url\":1}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid browser call: invalid URL: scheme not allowed"
+    }
+  },
+  {
+    "name": "unknown",
+    "method": 99,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid browser call: unknown method: 99"
+    }
+  }
+]
