@@ -1,0 +1,24 @@
+{
+  "calls": [],
+  "contextCancelled": true,
+  "error": "error starting service 'bad': no",
+  "log": [
+    "start one",
+    "start bad",
+    "stop one"
+  ],
+  "reports": [
+    "error: error shutting down service 'one': stuck"
+  ],
+  "routes": [
+    [
+      200,
+      "routed"
+    ],
+    [
+      503,
+      "Service 'application.mgrPlainService' does not handle HTTP requests"
+    ]
+  ],
+  "secondRun": "application is running or a previous run has failed"
+}

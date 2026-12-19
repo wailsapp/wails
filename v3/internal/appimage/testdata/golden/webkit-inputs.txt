@@ -1,0 +1,14 @@
+usr/lib/gio/modules/libgiognutls.so
+usr/lib/girepository-1.0/Gtk-4.0.typelib
+usr/lib/libX11.so.6
+usr/lib/libgio-2.0.so.0
+usr/lib/libglib-2.0.so.0
+usr/lib/libgobject-2.0.so.0
+usr/lib/libgtk-4.so.1
+usr/lib/libjavascriptcoregtk-6.0.so.1
+usr/lib/libsoup-3.0.so.0
+usr/lib/libwebkitgtk-6.0.so.4
+usr/lib/webkitgtk-6.0/WebKitNetworkProcess
+usr/lib/webkitgtk-6.0/WebKitWebProcess
+usr/lib/webkitgtk-6.0/injected-bundle/libwebkitgtkinjectedbundle.so
+usr/share/glib-2.0/schemas/gschemas.compiled

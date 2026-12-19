@@ -496,7 +496,8 @@ Les commandes d’outils fournissent des utilitaires de développement et de dé
 
 ### `tool checkport`
 
-Vérifie si un port est ouvert. Utile pour vérifier si vite est en cours d’exécution.
+Vérifie si un port TCP est ouvert. Utile pour vérifier si Vite est en cours d’exécution.
+Les URL HTTP et HTTPS utilisent les ports 80 et 443, sauf si un port est indiqué explicitement.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Option | Description | Valeur par défaut |
 | --- | --- | --- |
-| `-port` | Port à vérifier | `9245` |
-| `-host` | Hôte à vérifier | `localhost` |
+| `-u` | URL à vérifier |  |
+| `-h` | Hôte à vérifier | `localhost` |
+| `-p` | Port à vérifier (obligatoire sans `-u`) |  |
 
 ### `tool watcher`
 
@@ -661,7 +663,23 @@ wails3 tool has-cc
 
 ## Commandes de mise à jour
 
-Les commandes de mise à jour permettent de gérer et d’actualiser les ressources du projet. Toutes utilisent la commande de base : `wails3 update <command>`.
+Les commandes de mise à jour gèrent l’installation de la CLI et les ressources du projet.
+
+### `update`
+
+Met à jour sur place la CLI en cours d’exécution, y compris les installations situées hors du répertoire de binaires Go par défaut.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+Les versions stables reçoivent par défaut les mises à jour stables. Les versions dotées d’un suffixe de préversion (y compris les builds beta, RC et dev) reçoivent par défaut les mises à jour nightly, qui utilisent le dernier tag `vX.Y.0-nightly.DATE`. Les deux options de canal ne peuvent pas être combinées. Un changement explicite de canal peut installer une version inférieure ; les mises à jour automatiques ne rétrogradent jamais. Si un canal est indisponible, la commande renvoie une erreur sans modifier la CLI installée.
+
+La commande nécessite Go et un accès en écriture au répertoire d’installation de la CLI. Elle compile le fichier de remplacement dans un répertoire temporaire à côté de l’exécutable, conserve les permissions, puis remplace l’original. Un lancement par un lien symbolique met à jour la cible du lien. Si la compilation échoue, l’exécutable d’origine reste intact. Sous Windows, le remplacement renomme l’image en cours d’exécution et revient en arrière si l’installation du nouveau binaire échoue ; une sauvegarde verrouillée est supprimée lors d’une mise à jour ultérieure.
+
+Cette commande met à jour l’installation de la CLI. Mettez à jour séparément la dépendance Wails de votre projet si nécessaire. Les sous-commandes `update cli` et `update build-assets` restent disponibles.
 
 ### `update cli`
 

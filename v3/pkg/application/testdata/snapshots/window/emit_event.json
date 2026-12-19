@@ -1,0 +1,17 @@
+[
+  {
+    "data": null,
+    "sender": "w"
+  },
+  {
+    "data": "one",
+    "sender": "w"
+  },
+  {
+    "data": [
+      "one",
+      2
+    ],
+    "sender": "w"
+  }
+]

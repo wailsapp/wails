@@ -177,4 +177,4 @@ Native bottom-tab selections arrive as a `nativeTabSelected` event on `window`.
 
 - Desktop code builds for iOS unchanged — window, menu and system-tray calls simply do nothing.
 - Replace save-file dialogs with a write into the app's sandbox plus a share.
-- Design the frontend responsively; safe areas are handled for you.
+- Design the frontend responsively. By default, the page stays inside the safe area. To fill the screen, add `viewport-fit=cover` to the viewport meta tag, as the standard templates do, and keep content clear of the notch with `env(safe-area-inset-*)`.
