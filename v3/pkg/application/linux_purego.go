@@ -948,7 +948,7 @@ func (w *linuxWebviewWindow) move(x, y int) {
 // the window was hidden. The show paths call it after gtk_window_present, so
 // the move reaches the window manager after the map request.
 func (w *linuxWebviewWindow) applyPendingPosition() {
-	if !w.hasPendingPosition || w.window == nilPointer {
+	if !w.hasPendingPosition || w.window == nilPointer || w.parent.isDestroyed() {
 		return
 	}
 	x, y := w.pendingX, w.pendingY
