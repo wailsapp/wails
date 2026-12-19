@@ -95,13 +95,17 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 			assert.Equal(t, want.UIAccess, got.UIAccess, name)
 		}
 	})
-	t.Run("empty manifest", func(t *testing.T) {
-		dir, path, generated := setup(t)
-		require.NoError(t, os.WriteFile(path, nil, 0o644))
-		require.NoError(t, update(dir))
-		got, err := os.ReadFile(path)
+	// A quote in the identifier does not damage the new manifest.
+	t.Run("quote in the identifier", func(t *testing.T) {
+		dir := t.TempDir()
+		for range 2 {
+			require.NoError(t, UpdateBuildAssets(&UpdateBuildAssetsOptions{Dir: dir, Name: "Level", ProductIdentifier: `com."a".b`, ProductVersion: "1.2.3", Silent: true}))
+		}
+		content, err := os.ReadFile(filepath.Join(dir, "windows", "wails.exe.manifest"))
 		require.NoError(t, err)
-		assert.Equal(t, generated, string(got))
+		manifest, err := winres.AppManifestFromXML(content)
+		require.NoError(t, err)
+		assert.Equal(t, `com."a".b`, manifest.Identity.Name)
 	})
 
 	// Windows and winres ignore an element of that name in another place.
@@ -140,6 +144,7 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 		assert.NoFileExists(t, plist+".bak")
 	}
 	for name, content := range map[string]string{
+		"empty manifest":            "",
 		"damaged manifest":          "<assembly><security>",
 		"damaged after the element": "<assembly><trustInfo><security><requestedPrivileges>" + admin + "</requestedPrivileges></security></trustInfo>",
 		"another encoding":          `<?xml version="1.0" encoding="ISO-8859-1"?><assembly></assembly>`,

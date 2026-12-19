@@ -5,7 +5,6 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -510,8 +509,8 @@ func mergeBackupPlists(backups []plistBackup) error {
 // readManifestExecutionLevel returns the level and uiAccess values of a
 // Windows manifest, escaped for XML. It reads the manifest as winres does when
 // it makes the resources of the executable: it finds the same values, and a
-// manifest that winres cannot read is an error. A value that the manifest does
-// not have, or a missing or empty manifest, gives "".
+// manifest that winres cannot read, also an empty one, is an error. A value that
+// the manifest does not have, or a missing manifest, gives "".
 func readManifestExecutionLevel(path string) (level, uiAccess string, err error) {
 	content, err := os.ReadFile(path)
 	if errors.Is(err, fs.ErrNotExist) {
@@ -526,7 +525,7 @@ func readManifestExecutionLevel(path string) (level, uiAccess string, err error)
 	if err == nil {
 		err = xml.Unmarshal(content, &manifest)
 	}
-	if err != nil && err != io.EOF { // io.EOF: the file has no element
+	if err != nil {
 		return "", "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
 	}
 
