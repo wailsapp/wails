@@ -10,7 +10,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strconv"
 	"strings"
 
@@ -181,13 +180,19 @@ func generateMacIcon(iconData []byte, options *IconsOptions) error {
 	return os.WriteFile(options.MacFilename, output.Bytes(), 0644)
 }
 
+// Variables so tests can substitute the macOS version probe and actool.
+var (
+	macOSInfo  = operatingsystem.Info
+	actoolPath = "/usr/bin/actool"
+)
+
 func generateMacAsset(options *IconsOptions) error {
 	//Check if running on darwin (macOS), because this will only run on a mac
-	if runtime.GOOS != "darwin" {
+	if manifestHostOS != "darwin" {
 		return &macAssetNotSupportedError{message: "mac asset generation is only supported on macOS 26 or later"}
 	}
 	// Get system info, because this will only run on macOS 26 or later
-	info, err := operatingsystem.Info()
+	info, err := macOSInfo()
 	if err != nil {
 		return &macAssetNotSupportedError{message: "failed to determine macOS version"}
 	}
@@ -203,11 +208,11 @@ func generateMacAsset(options *IconsOptions) error {
 		return &macAssetNotSupportedError{message: fmt.Sprintf("mac asset generation requires macOS 26 or later (detected macOS %s)", info.Version)}
 	}
 
-	if _, statErr := os.Stat("/usr/bin/actool"); statErr != nil {
+	if _, statErr := os.Stat(actoolPath); statErr != nil {
 		return &macAssetNotSupportedError{message: "actool not found at /usr/bin/actool (install Xcode 26+)"}
 	}
 
-	cmd := exec.Command("/usr/bin/actool", "--version")
+	cmd := exec.Command(actoolPath, "--version")
 	versionPlist, err := cmd.Output()
 	if err != nil {
 		return &macAssetNotSupportedError{message: "actool 26+ is required (install Xcode 26+)"}
@@ -255,7 +260,7 @@ func generateMacAsset(options *IconsOptions) error {
 	iconComposerFilename := filepath.Base(iconComposerPath)
 	iconComposerFilename = strings.TrimSuffix(iconComposerFilename, filepath.Ext(iconComposerFilename))
 
-	cmd = exec.Command("/usr/bin/actool", iconComposerPath,
+	cmd = exec.Command(actoolPath, iconComposerPath,
 		"--compile", macAssetDirPath,
 		"--notices", "--warnings", "--errors",
 		"--output-partial-info-plist", filepath.Join(macAssetDirPath, "temp.plist"),

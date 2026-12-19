@@ -2388,6 +2388,11 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 		config["section"] = s.Config.Section
 	}
 	setLinuxPackageDependencies(config, s)
+	// The template lists the hicolor icons by their path in the project
+	// (./build/linux/icons/NxN.png). The project's own files are packaged when
+	// it has them all; otherwise all of them are generated from appicon.png
+	// and staged in the workspace.
+	var hicolorIcons []map[string]any
 	if contents, ok := config["contents"].([]any); ok {
 		for _, raw := range contents {
 			entry, ok := raw.(map[string]any)
@@ -2403,7 +2408,35 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 				entry["src"] = filepath.Join(assets, "appicon.png")
 			case strings.HasSuffix(source, ".desktop"):
 				entry["src"] = desktop
+			case strings.Contains(filepath.ToSlash(source), "linux/icons/") && isLinuxIconFilename(filepath.Base(source)):
+				hicolorIcons = append(hicolorIcons, entry)
 			}
+		}
+	}
+	generateIcons := false
+	for _, entry := range hicolorIcons {
+		source, _ := entry["src"].(string)
+		own := filepath.Join(h.root, filepath.FromSlash(source))
+		// Check every icon, so an error on a later one is not hidden by an
+		// earlier missing one.
+		info, err := os.Stat(own)
+		switch {
+		case errors.Is(err, fs.ErrNotExist):
+			generateIcons = true
+		case err != nil:
+			return "", fmt.Errorf("linux icon %s: %w", source, err)
+		case !info.Mode().IsRegular():
+			generateIcons = true
+		}
+	}
+	var generatedIcons []string
+	for _, entry := range hicolorIcons {
+		source, _ := entry["src"].(string)
+		if generateIcons {
+			generatedIcons = append(generatedIcons, filepath.Base(source))
+			entry["src"] = filepath.Join(workspace, "icons", filepath.Base(source))
+		} else {
+			entry["src"] = filepath.Join(h.root, filepath.FromSlash(source))
 		}
 	}
 	appendCompanionPackageContents(config, h.root, s.Companions)
@@ -2428,6 +2461,9 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 			}
 		} else if generateErr := generateDotDesktop(&DotDesktopOptions{OutputFile: stagedDesktop, Type: "Application", Name: s.Project.ProductName, Exec: s.Project.BinaryName, Icon: s.Project.BinaryName, Comment: s.Project.Description, Categories: "Utility;", Version: "1.0"}); generateErr != nil {
 			return generateErr
+		}
+		if err := generateLinuxHicolorIcons(assets, filepath.Join(staged, "icons"), generatedIcons); err != nil {
+			return err
 		}
 		if len(configuredScripts) > 0 {
 			scripts, _ := config["scripts"].(map[string]any)
@@ -2464,6 +2500,27 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 		return os.WriteFile(filepath.Join(staged, "nfpm.yaml"), resolved, 0o644)
 	})
 	return configPath, err
+}
+
+// generateLinuxHicolorIcons makes the named hicolor icons (such as
+// 16x16.png) in dir from the generated appicon.png.
+func generateLinuxHicolorIcons(assets, dir string, names []string) error {
+	if len(names) == 0 {
+		return nil
+	}
+	sizes := make([]int, 0, len(names))
+	for _, name := range names {
+		size, err := strconv.Atoi(strings.SplitN(name, "x", 2)[0])
+		if err != nil {
+			return fmt.Errorf("linux icon %s: %w", name, err)
+		}
+		sizes = append(sizes, size)
+	}
+	icon, err := os.ReadFile(filepath.Join(assets, "appicon.png"))
+	if err != nil {
+		return fmt.Errorf("linux icons: %w", err)
+	}
+	return generateLinuxIcons(icon, sizes, dir)
 }
 
 func (h *manifestHandler) packageNSIS(ctx context.Context, s pipeline.PackageSpec) (pipeline.RunResult, error) {

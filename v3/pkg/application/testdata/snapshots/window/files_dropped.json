@@ -1,0 +1,48 @@
+[
+  {
+    "listener": "first",
+    "files": [
+      "/a",
+      "/b"
+    ],
+    "target": null
+  },
+  {
+    "listener": "second",
+    "files": [
+      "/a",
+      "/b"
+    ],
+    "target": null
+  },
+  {
+    "listener": "first",
+    "files": null,
+    "target": {
+      "x": 1,
+      "y": 2,
+      "id": "drop",
+      "classList": [
+        "c"
+      ],
+      "attributes": {
+        "k": "v"
+      }
+    }
+  },
+  {
+    "listener": "second",
+    "files": null,
+    "target": {
+      "x": 1,
+      "y": 2,
+      "id": "drop",
+      "classList": [
+        "c"
+      ],
+      "attributes": {
+        "k": "v"
+      }
+    }
+  }
+]

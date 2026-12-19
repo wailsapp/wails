@@ -323,8 +323,10 @@ func TestGate_SecretAndAdvisory(t *testing.T) {
 	}
 	g = newGate(t)
 	g.set("repos/wailsapp/wails/security-advisories", `[{"ghsa_id":"GHSA-xxxx","html_url":"u","summary":"RCE"}]`)
-	if out, code := g.run(); code != 1 || !strings.Contains(out, "[advisory/triage] GHSA-xxxx") {
+	if out, code := g.run(); code != 1 || !strings.Contains(out, "[advisory/triage] 1 repository security advisories awaiting triage") {
 		t.Fatalf("code=%d\n%s", code, out)
+	} else if strings.Contains(out, "GHSA-xxxx") || strings.Contains(out, "RCE") {
+		t.Fatalf("report names an unpublished advisory:\n%s", out)
 	}
 }
 

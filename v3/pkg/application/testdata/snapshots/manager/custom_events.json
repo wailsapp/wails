@@ -1,0 +1,29 @@
+{
+  "cancelled": [
+    false,
+    false,
+    false
+  ],
+  "frontend": [
+    "e null",
+    "e \"one\"",
+    "e [\"one\",2]"
+  ],
+  "listenersAfterReset": 0,
+  "received": [
+    null,
+    "one",
+    [
+      "one",
+      2
+    ]
+  ],
+  "reports": [
+    "error: data of type int for event 'headless_mgr:typed' does not match registered data type string",
+    "error: data of type int for event 'headless_mgr:typed' does not match registered data type string"
+  ],
+  "typeMismatchCancelled": [
+    true,
+    true
+  ]
+}

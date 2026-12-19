@@ -1,0 +1,32 @@
+t T parametric any typeParam
+u U parametric any typeParam mapKey
+gt p.G[T, int] parametric class
+gi p.G[int, int] class
+gu p.G[int, T] parametric class
+arr [2]T parametric
+ptr *T parametric any typeParam
+sl []int
+ch chan T parametric any
+mp map[T]int parametric
+mv map[int]T parametric
+mi map[int]int
+sig func(T) parametric any
+sigr func(int) T parametric any
+st0 struct{}
+st struct{a T; b int} parametric
+st2 struct{a int; b T} parametric
+iface interface{X(T)} parametric any
+iface0 interface{} any
+s p.Str stringAlias mapKey
+n p.Num numberAlias mapKey
+m p.M any
+pm *p.M any
+pt p.PT stringAlias
+ppt *p.PT stringAlias mapKey
+w p.Wrong class
+i p.I mapKey
+as p.AliasStr stringAlias mapKey
+b bool
+c complex64 any
+f func() any
+gopen p.G[T, U] parametric class

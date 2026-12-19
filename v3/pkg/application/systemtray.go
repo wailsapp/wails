@@ -150,7 +150,7 @@ func (s *SystemTray) Run() {
 	}
 
 	s.applySmartDefaults()
-	s.impl = newSystemTrayImpl(s)
+	s.impl = makeSystemTrayImpl(s)
 	InvokeSync(s.impl.run)
 }
 
