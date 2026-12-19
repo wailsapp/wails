@@ -58,6 +58,18 @@ extern void ios_notifications_init(void);
         UIViewController *rootVC = [[UIViewController alloc] init];
         rootVC.view.backgroundColor = launchBG;
         self.window.rootViewController = rootVC;
+        // Apply app-wide background colour if configured. Only on creation: a
+        // reattached window keeps whatever colour SetBackgroundColour gave it.
+        unsigned char r = 255, g = 255, b = 255, a = 255;
+        if (ios_get_app_background_color(&r, &g, &b, &a)) {
+            CGFloat fr = ((CGFloat)r) / 255.0;
+            CGFloat fg = ((CGFloat)g) / 255.0;
+            CGFloat fb = ((CGFloat)b) / 255.0;
+            CGFloat fa = ((CGFloat)a) / 255.0;
+            UIColor *color = [UIColor colorWithRed:fr green:fg blue:fb alpha:fa];
+            self.window.backgroundColor = color;
+            rootVC.view.backgroundColor = color;
+        }
         [self.window makeKeyAndVisible];
     } else if (scene != nil && self.window.windowScene != scene) {
         // UIKit can disconnect a scene to reclaim memory and connect a new one
@@ -65,17 +77,6 @@ extern void ios_notifications_init(void);
         // runtime outlive the old scene, so move the window to the new scene.
         self.window.windowScene = scene;
         [self.window makeKeyAndVisible];
-    }
-    // Apply app-wide background colour if configured
-    unsigned char r = 255, g = 255, b = 255, a = 255;
-    if (ios_get_app_background_color(&r, &g, &b, &a)) {
-        CGFloat fr = ((CGFloat)r) / 255.0;
-        CGFloat fg = ((CGFloat)g) / 255.0;
-        CGFloat fb = ((CGFloat)b) / 255.0;
-        CGFloat fa = ((CGFloat)a) / 255.0;
-        UIColor *color = [UIColor colorWithRed:fr green:fg blue:fb alpha:fa];
-        self.window.backgroundColor = color;
-        self.window.rootViewController.view.backgroundColor = color;
     }
     // Unconditional launch signal for the Go runtime. platformRun waits on
     // this and emits ApplicationDidFinishLaunching from the Go side once the
