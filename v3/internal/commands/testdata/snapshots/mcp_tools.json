@@ -1,0 +1,548 @@
+[
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read status and bounded initial output for a Wails MCP job.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "description": "job ID returned by a process-control tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "type": "object"
+    },
+    "name": "wails_job_status",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "jobId",
+        "state",
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "description": "Stop a Wails MCP job started by this server.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "description": "job ID returned by a process-control tool",
+          "type": "string"
+        },
+        "token": {
+          "description": "session token from server instructions",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token",
+        "jobId"
+      ],
+      "type": "object"
+    },
+    "name": "wails_job_stop",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "jobId",
+        "state",
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "description": "Start a Wails build job inside the allowed root.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "description": "additional validated Wails CLI arguments",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "path": {
+          "description": "project path relative to the allowed root",
+          "type": "string"
+        },
+        "token": {
+          "description": "session token from server instructions",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token"
+      ],
+      "type": "object"
+    },
+    "name": "wails_project_build",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "jobId",
+        "state",
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "description": "Start Wails development mode inside the allowed root.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "description": "additional validated Wails CLI arguments",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "path": {
+          "description": "project path relative to the allowed root",
+          "type": "string"
+        },
+        "token": {
+          "description": "session token from server instructions",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token"
+      ],
+      "type": "object"
+    },
+    "name": "wails_project_dev_start",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "jobId",
+        "state",
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Run Wails environment diagnostics and return machine-readable JSON.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "name": "wails_project_doctor",
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "description": "Start Wails Go-to-TypeScript binding generation inside the allowed root.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "description": "additional validated Wails CLI arguments",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "path": {
+          "description": "project path relative to the allowed root",
+          "type": "string"
+        },
+        "token": {
+          "description": "session token from server instructions",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token"
+      ],
+      "type": "object"
+    },
+    "name": "wails_project_generate_bindings",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "jobId",
+        "state",
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "description": "Initialize a new Wails project within the allowed root. Remote templates and Git URLs are external inputs and should be explicitly approved.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "allowExternal": {
+          "description": "explicitly allow remote templates or Git remotes",
+          "type": "boolean"
+        },
+        "directory": {
+          "description": "new project directory relative to the allowed root",
+          "type": "string"
+        },
+        "git": {
+          "description": "optional Git remote URL",
+          "type": "string"
+        },
+        "module": {
+          "description": "Go module path",
+          "type": "string"
+        },
+        "name": {
+          "description": "project name",
+          "type": "string"
+        },
+        "template": {
+          "description": "built-in or trusted template name; defaults to vanilla",
+          "type": "string"
+        },
+        "token": {
+          "description": "session token from server instructions",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token",
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "wails_project_init",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "type": "boolean"
+        },
+        "exists": {
+          "type": "boolean"
+        },
+        "fileCount": {
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "frontend": {
+          "type": "boolean"
+        },
+        "goModule": {
+          "type": "boolean"
+        },
+        "isWailsProject": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string"
+        },
+        "root": {
+          "type": "string"
+        },
+        "taskfile": {
+          "type": "boolean"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "root",
+        "path",
+        "exists",
+        "isWailsProject",
+        "taskfile",
+        "config",
+        "goModule",
+        "frontend",
+        "fileCount",
+        "truncated"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Inspect a Wails project within the allowed root without modifying it.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "path relative to the allowed project root; defaults to the root",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wails_project_inspect",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "type": "boolean"
+        },
+        "exists": {
+          "type": "boolean"
+        },
+        "fileCount": {
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "frontend": {
+          "type": "boolean"
+        },
+        "goModule": {
+          "type": "boolean"
+        },
+        "isWailsProject": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string"
+        },
+        "root": {
+          "type": "string"
+        },
+        "taskfile": {
+          "type": "boolean"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "root",
+        "path",
+        "exists",
+        "isWailsProject",
+        "taskfile",
+        "config",
+        "goModule",
+        "frontend",
+        "fileCount",
+        "truncated"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "List the Taskfile tasks available in a project without running them.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "path relative to the allowed project root; defaults to the root",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "wails_project_task_list",
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "description": "Start a named Taskfile task inside the allowed root. Arbitrary shell commands are not accepted as tool input.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "description": "additional validated Wails CLI arguments",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "null",
+            "array"
+          ]
+        },
+        "path": {
+          "description": "project path relative to the allowed root",
+          "type": "string"
+        },
+        "task": {
+          "description": "Taskfile task name",
+          "type": "string"
+        },
+        "token": {
+          "description": "session token from server instructions",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token",
+        "task"
+      ],
+      "type": "object"
+    },
+    "name": "wails_project_task_run",
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "jobId",
+        "state",
+        "path"
+      ],
+      "type": "object"
+    }
+  }
+]

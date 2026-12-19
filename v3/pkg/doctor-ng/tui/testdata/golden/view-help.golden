@@ -1,0 +1,48 @@
+  Wails Doctor
+
+
+System
+
+   OS           TestOS 1
+   Platform     linux/amd64
+   CPU          cpu
+   GPU          gpu (vendor)
+   Memory       8GB
+   a long key   1
+   b            2
+
+Build Environment
+
+   Wails   v0
+   Go      go0
+   CGO     true
+
+Dependencies
+
+  ✓ gcc                       12
+  ✗ gtk4                      not installed
+  ! warn                      not installed (optional)
+  ✗ err                       not installed (optional)
+  ? unknown                   not installed (optional)
+
+Issues Found
+
+  ✗ E: error
+    Fix: fix it
+  ! W: warning
+  i I: info
+
+✗ System has issues
+
+Press 'i' to install missing dependencies
+
+╭──────────────────────────────────────────────╮
+│                                              │
+│  Keyboard Shortcuts:                         │
+│    c           Copy report to clipboard      │
+│    r           Refresh / re-scan system      │
+│    i           Install missing dependencies  │
+│    ?           Toggle help                   │
+│    q           Quit                          │
+│                                              │
+╰──────────────────────────────────────────────╯

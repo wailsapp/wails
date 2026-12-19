@@ -97,11 +97,22 @@ func (m *Menu) Update() {
 		return
 	}
 
-	m.processRadioGroups()
-	if m.impl == nil {
-		m.impl = newMenuImpl(m)
+	update := func() {
+		m.processRadioGroups()
+		if m.impl == nil {
+			m.impl = makeMenuImpl(m)
+		}
+		m.impl.update()
 	}
-	m.impl.update()
+
+	// Dispatch native menu creation and updates onto the main thread when the
+	// platform app is running (#6649), while still running inline in unit
+	// tests that mark app.running without starting a platform app.
+	if app.platformAppReady() {
+		InvokeSync(update)
+		return
+	}
+	update()
 }
 
 // Clear all menu items
@@ -286,4 +297,22 @@ func NewSubmenu(s string, items *Menu) *MenuItem {
 	result := NewSubMenuItem(s)
 	result.submenu = items
 	return result
+}
+
+// suppressesApplicationMenuItem applies only to a window that removed its bar.
+func suppressesApplicationMenuItem(window Window, menu *Menu, item *MenuItem) bool {
+	w, ok := window.(*WebviewWindow)
+	return ok && w.menuRemoved && menuContainsItem(menu, item)
+}
+
+func menuContainsItem(menu *Menu, target *MenuItem) bool {
+	if menu == nil {
+		return false
+	}
+	for _, item := range menu.items {
+		if item == target || menuContainsItem(item.submenu, target) {
+			return true
+		}
+	}
+	return false
 }

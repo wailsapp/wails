@@ -1,0 +1,38 @@
+{
+  "invalid data": {},
+  "nil number": null,
+  "nil receiver": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "no data": {},
+  "raw": "{\"s\":\"x\",\"i\":3.7,\"u\":300,\"f\":1.5,\"b\":true,\"n\":null,\"neg\":-1}",
+  "values": [
+    "x",
+    "3.7",
+    "true",
+    null,
+    null,
+    3,
+    null,
+    null,
+    -1,
+    44,
+    3,
+    null,
+    300,
+    null,
+    1.5,
+    null,
+    null,
+    true,
+    null,
+    null,
+    5,
+    null
+  ]
+}

@@ -1,0 +1,144 @@
+[
+  {
+    "message": "wails:drag",
+    "calls": [
+      "window:w.startDrag()"
+    ],
+    "errors": null
+  },
+  {
+    "message": "wails:drag",
+    "case": "platform error",
+    "calls": [
+      "window:w.startDrag()"
+    ],
+    "errors": [
+      "in window 'w': failed to start drag: drag refused"
+    ]
+  },
+  {
+    "message": "wails:resize:n-resize",
+    "calls": [
+      "window:w.startResize(\"n-resize\")"
+    ],
+    "errors": null
+  },
+  {
+    "message": "wails:resize:",
+    "case": "empty border",
+    "calls": [
+      "window:w.startResize(\"\")"
+    ],
+    "errors": null
+  },
+  {
+    "message": "wails:resize:a:b",
+    "case": "too many parts",
+    "calls": [],
+    "errors": [
+      "in window 'w': unknown message returned from dispatcher: wails:resize:a:b"
+    ]
+  },
+  {
+    "message": "wails:resize:e-resize",
+    "case": "platform error",
+    "calls": [
+      "window:w.startResize(\"e-resize\")"
+    ],
+    "errors": [
+      "in window 'w': resize refused"
+    ]
+  },
+  {
+    "message": "wails:drag",
+    "case": "fullscreen",
+    "calls": [],
+    "errors": null
+  },
+  {
+    "message": "wails:drag:doubleclick",
+    "case": "fullscreen",
+    "calls": [],
+    "errors": null
+  },
+  {
+    "message": "wails:resize:n-resize",
+    "case": "fullscreen",
+    "calls": [],
+    "errors": null
+  },
+  {
+    "message": "wails:resize:a:b",
+    "case": "fullscreen, too many parts",
+    "calls": [],
+    "errors": null
+  },
+  {
+    "message": "wails:non-client-region:{\"version\":1,\"regions\":[{\"kind\":\"Caption\",\"left\":0,\"top\":0,\"right\":10,\"bottom\":10},{\"kind\":\"minimize\",\"left\":10,\"top\":0,\"right\":20,\"bottom\":10},{\"kind\":\"maximize\",\"left\":20,\"top\":0,\"right\":30,\"bottom\":10},{\"kind\":\"CLOSE\",\"left\":30,\"top\":0,\"right\":40,\"bottom\":10},{\"kind\":\"caption\",\"left\":5,\"top\":0,\"right\":5,\"bottom\":10},{\"kind\":\"caption\",\"left\":0,\"top\":10,\"right\":5,\"bottom\":10},{\"kind\":\"menu\",\"left\":0,\"top\":0,\"right\":1,\"bottom\":1},{\"left\":0,\"top\":0,\"right\":1,\"bottom\":1}]}",
+    "calls": [
+      "window:w.setNonClientHitTestRegions([{\"kind\":\"caption\",\"left\":0,\"top\":0,\"right\":10,\"bottom\":10},{\"kind\":\"minimize\",\"left\":10,\"top\":0,\"right\":20,\"bottom\":10},{\"kind\":\"maximize\",\"left\":20,\"top\":0,\"right\":30,\"bottom\":10},{\"kind\":\"close\",\"left\":30,\"top\":0,\"right\":40,\"bottom\":10}])"
+    ],
+    "errors": [
+      "in window 'w': region 4: invalid rectangle",
+      "in window 'w': region 5: invalid rectangle",
+      "in window 'w': region 6: unknown region kind \"menu\"",
+      "in window 'w': region 7: unknown region kind \"\""
+    ]
+  },
+  {
+    "message": "wails:non-client-region:{}",
+    "case": "no regions",
+    "calls": [
+      "window:w.setNonClientHitTestRegions([])"
+    ],
+    "errors": null
+  },
+  {
+    "message": "wails:non-client-region:{",
+    "case": "bad json",
+    "calls": [],
+    "errors": [
+      "in window 'w': failed to parse non-client regions: <json error>"
+    ]
+  },
+  {
+    "message": "wails:event:emit:hello",
+    "case": "event emit not allowed",
+    "calls": [],
+    "errors": [
+      "in window 'w': wails:event:emit received but AllowSimpleEventEmit is not set on this window: wails:event:emit:hello"
+    ]
+  },
+  {
+    "message": "something else",
+    "case": "unknown",
+    "calls": [],
+    "errors": [
+      "in window 'w': unknown message sent via 'invoke' on frontend: something else"
+    ]
+  },
+  {
+    "message": "wails:drag",
+    "case": "notch window",
+    "calls": [],
+    "errors": null
+  },
+  {
+    "message": "wails:drag:doubleclick",
+    "case": "notch window",
+    "calls": [],
+    "errors": null
+  },
+  {
+    "message": "wails:drag",
+    "case": "destroyed",
+    "calls": [],
+    "errors": null
+  },
+  {
+    "message": "wails:resize:n-resize",
+    "case": "destroyed",
+    "calls": [],
+    "errors": null
+  }
+]

@@ -311,6 +311,7 @@ import (
 
 	"encoding/json"
 
+	"github.com/wailsapp/wails/v3/internal/runtime"
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
@@ -810,6 +811,17 @@ func Java_com_wails_app_WailsBridge_nativeOnPageFinished(env *C.JNIEnv, obj C.jo
 	}
 }
 
+// Java_com_wails_app_WailsBridge_nativeGetRuntimeScript returns the runtime
+// core (window._wails.environment etc.) that the Activity injects at document
+// start, as the desktop backends do.
+//
+//export Java_com_wails_app_WailsBridge_nativeGetRuntimeScript
+func Java_com_wails_app_WailsBridge_nativeGetRuntimeScript(env *C.JNIEnv, obj C.jobject) C.jstring {
+	cjs := C.CString(runtime.CoreMobile(nil))
+	defer C.free(unsafe.Pointer(cjs))
+	return C.createJString(env, cjs)
+}
+
 //export Java_com_wails_app_WailsBridge_nativeServeAsset
 func Java_com_wails_app_WailsBridge_nativeServeAsset(env *C.JNIEnv, obj C.jobject, jpath C.jstring, jmethod C.jstring, jheaders C.jstring) C.jbyteArray {
 	cPath := C.jstringToC(env, jpath)
@@ -1171,4 +1183,17 @@ func getMimeTypeForPath(path string) string {
 
 func endsWith(s, suffix string) bool {
 	return len(s) >= len(suffix) && s[len(s)-len(suffix):] == suffix
+}
+
+//export Java_com_wails_app_WailsBridge_nativeConfigureDev
+func Java_com_wails_app_WailsBridge_nativeConfigureDev(env *C.JNIEnv, obj C.jobject, url, ready, token C.jstring) {
+	convert := func(value C.jstring) string {
+		p := C.jstringToC(env, value)
+		if p == nil {
+			return ""
+		}
+		defer C.releaseJString(env, value, p)
+		return C.GoString(p)
+	}
+	configureDevRuntime(convert(url), convert(ready), convert(token))
 }
