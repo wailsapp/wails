@@ -202,11 +202,16 @@ func (s *linuxSystemTray) processMenu(menu *Menu, parentId int32) {
 	}
 }
 
+var trayErrorLock sync.Mutex
+
 // reportTrayError does not wait for the application's error handler: the caller
-// holds itemMapLock, and the handler can call a method that takes it.
+// holds itemMapLock, and the handler can call a method that takes it. The
+// handler gets one tray error at a time.
 func reportTrayError(message string, args ...any) {
 	go func() {
 		defer handlePanic()
+		trayErrorLock.Lock()
+		defer trayErrorLock.Unlock()
 		globalApplication.error(message, args...)
 	}()
 }
@@ -588,6 +593,9 @@ func (s *linuxSystemTray) setLabel(label string) {
 }
 
 func (s *linuxSystemTray) destroy() {
+	// Under the lock, so nothing is published after this returns.
+	s.itemMapLock.Lock()
+	defer s.itemMapLock.Unlock()
 	close(s.quitChan)
 }
 
