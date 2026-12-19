@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "collision": "oh wow, we're sorry about this! Amazingly, a hash collision was detected for method 'github.com/wailsapp/wails/v3/pkg/application.ipcCollider.Hit' (it generates the same hash as 'github.com/wailsapp/wails/v3/pkg/application.ipcService.Echo'). To use this method, please rename it. Sorry :(",
+    "function": "github.com/wailsapp/wails/v3/pkg/application.ipcFunction is a function, not a pointer to named type. Wails v2 has deprecated the binding of functions. Please define your functions as methods on a struct and bind a pointer to that struct",
+    "generic": "github.com/wailsapp/wails/v3/pkg/application.application.ipcGeneric[int] is a generic type. Generic bound types are not supported",
+    "internal methods": "",
+    "pointer to unnamed": "*struct { A int } is not a pointer to named type",
+    "register non-function": "binding method ID registration expects a function, got int",
+    "twice": "bound method 'github.com/wailsapp/wails/v3/pkg/application.ipcService.Block' is already registered. Please note that you can register at most one service of each type; additional instances must be wrapped in dedicated structs",
+    "value": "application.ipcPoint is a named type, not a pointer to named type"
+  },
+  "signatures": [
+    "Block(context.Context,) error",
+    "Echo(string,) string",
+    "Fail() string error",
+    "FailTwice() error error",
+    "NilPointer() *application.ipcPoint",
+    "Nine(int,int,int,int,int,int,int,int,int,) int",
+    "Nothing()",
+    "Pair(int,string,) int string",
+    "Panics()",
+    "Point(application.ipcPoint,) *application.ipcPoint",
+    "Succeed() string error",
+    "Sum([]int,) int",
+    "Triple() int int int",
+    "Unmarshalable() interface {}",
+    "Window(context.Context,) string"
+  ]
+}

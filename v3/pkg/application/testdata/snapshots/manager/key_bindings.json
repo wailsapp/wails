@@ -1,0 +1,23 @@
+{
+  "all": [
+    "Shift+A",
+    "Shift+M",
+    "Shift+N",
+    "shift+b"
+  ],
+  "handled": {
+    "A after removal": false,
+    "M after foreign removal": true,
+    "M after removal": false,
+    "Shift+A": true,
+    "Shift+B": false,
+    "Shift+M": true,
+    "Shift+N": false,
+    "Shift+Z": false
+  },
+  "log": [
+    "binding A in main",
+    "menu click: menu M",
+    "GetAll click: menu M"
+  ]
+}

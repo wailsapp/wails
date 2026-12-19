@@ -7,6 +7,7 @@ import (
 	"go/format"
 	"go/parser"
 	"go/token"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -22,7 +23,11 @@ const bindingIDMetadataFile = "wails_obfuscated.gen.go"
 func (generator *Generator) generateBindingIDMetadataAggregate() {
 	registrations := generator.drainObfuscatedRegistrations()
 	if len(registrations) == 0 {
-		return
+		// The main package still gets its file: a build expects it there, and
+		// the IDs of services that no longer exist would not compile.
+		if generator.options.ObfuscatedOutput != "" || generator.mainPackageDirErr != nil {
+			return
+		}
 	}
 
 	outputDir, packageName, ok := generator.resolveObfuscatedOutput()
@@ -36,17 +41,23 @@ func (generator *Generator) generateBindingIDMetadataAggregate() {
 	// invalid Go).
 	selfPkgPath := generator.dirToPkgPath[outputDir]
 
-	source, err := bindingIDMetadataSource(packageName, selfPkgPath, registrations)
-	if err != nil {
-		generator.logger.Errorf("obfuscated bindings: %v", err)
-		return
+	var source []byte
+	if len(registrations) == 0 {
+		source = emptyBindingIDMetadataSource(packageName)
+	} else {
+		var err error
+		source, err = bindingIDMetadataSource(packageName, selfPkgPath, registrations)
+		if err != nil {
+			generator.logger.Errorf("obfuscated bindings: %v", err)
+			return
+		}
 	}
 
 	if generator.options.DryRun {
 		return
 	}
 
-	generator.writeObfuscatedBindingsFile(outputDir, source)
+	generator.writeObfuscatedBindingsFile(outputDir, source, len(registrations) != 0)
 }
 
 func (generator *Generator) drainObfuscatedRegistrations() []bindingIDRegistration {
@@ -96,6 +107,11 @@ func (generator *Generator) resolveObfuscatedOutput() (dir, packageName string, 
 		return "", "", false
 	}
 	dir = absDir
+	if generator.options.ObfuscatedOutput == "" {
+		// The directory of the main package can also have files of another
+		// package that the build ignores.
+		return dir, "main", true
+	}
 
 	packageName, err = resolveTargetPackageName(dir)
 	if err != nil {
@@ -109,15 +125,38 @@ func (generator *Generator) resolveObfuscatedOutput() (dir, packageName string, 
 	return dir, packageName, true
 }
 
-func (generator *Generator) writeObfuscatedBindingsFile(dir string, source []byte) {
+func (generator *Generator) writeObfuscatedBindingsFile(dir string, source []byte, hasIDs bool) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		generator.logger.Errorf("obfuscated bindings: failed to create %s: %v", dir, err)
 		return
 	}
 	path := filepath.Join(dir, bindingIDMetadataFile)
-	if err := os.WriteFile(path, source, 0o644); err != nil {
-		generator.logger.Errorf("obfuscated bindings: failed to write %s: %v", path, err)
+	err := replaceGeneratedFile(path, source)
+	if err == nil {
+		return
 	}
+	if _, statErr := os.Lstat(path); !hasIDs && errors.Is(statErr, fs.ErrNotExist) {
+		// The application has no IDs to register, so it also builds without the file.
+		generator.logger.Warningf("obfuscated bindings: failed to write %s: %v", path, err)
+		return
+	}
+	generator.logger.Errorf("obfuscated bindings: failed to write %s: %v", path, err)
+}
+
+// replaceGeneratedFile replaces path in one step. An interrupted write does not
+// leave a part of the file, and a link is replaced, not the file it points to.
+func replaceGeneratedFile(path string, content []byte) error {
+	// The go command ignores files whose name starts with a dot.
+	temporary, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(temporary.Name())
+	_, err = temporary.Write(content)
+	if err = errors.Join(err, temporary.Chmod(0o644), temporary.Close()); err != nil {
+		return err
+	}
+	return os.Rename(temporary.Name(), path)
 }
 
 type bindingIDRegistration struct {
@@ -186,6 +225,14 @@ func bindingIDMetadataSource(packageName, selfPkgPath string, registrations []bi
 		return nil, fmt.Errorf("format.Source: %w", err)
 	}
 	return source, nil
+}
+
+// emptyBindingIDMetadataSource renders the file of an application that has no
+// service methods.
+func emptyBindingIDMetadataSource(packageName string) []byte {
+	var buf bytes.Buffer
+	writeMetadataHeader(&buf, packageName)
+	return append(bytes.TrimSpace(buf.Bytes()), '\n')
 }
 
 func writeMetadataHeader(buf *bytes.Buffer, packageName string) {

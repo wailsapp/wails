@@ -11,6 +11,7 @@ var interfaceTestData = []byte(`
 
 [uuid(26d34152-879f-4065-bea2-3daa2cfadfb8), version(1.0)]
 library WebView2 {
+interface ICoreWebView2_2;
 
 [uuid(A0D6DF20-3B92-416D-AA0C-437A9C727857), object, pointer_default(unique)]
 interface ICoreWebView2_3 : ICoreWebView2_2 {

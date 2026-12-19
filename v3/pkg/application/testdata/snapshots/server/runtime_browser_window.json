@@ -1,0 +1,52 @@
+{
+  "lookups": {
+    "alpha": "id=1 name=browser-1 clientID=alpha",
+    "beta": "id=3 name=browser-3 clientID=beta",
+    "beta after disconnect": "nil",
+    "missing": "nil"
+  },
+  "responses": [
+    {
+      "request": "bound method from a browser client",
+      "status": 200,
+      "contentType": "text/plain",
+      "body": "*application.BrowserWindow browser-3"
+    },
+    {
+      "request": "bound method without a client id",
+      "status": 200,
+      "contentType": "text/plain",
+      "body": "no window"
+    },
+    {
+      "request": "Window.Width",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "0"
+    },
+    {
+      "request": "Window.GetZoom",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "1"
+    },
+    {
+      "request": "Window.IsFocused",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "false"
+    },
+    {
+      "request": "Window.GetScreen",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "null"
+    },
+    {
+      "request": "Window.Width, unknown client",
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid runtime call: window '' not found"
+    }
+  ]
+}
