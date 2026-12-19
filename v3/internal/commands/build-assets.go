@@ -2,7 +2,8 @@ package commands
 
 import (
 	"embed"
-
+	"encoding/xml"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -68,6 +69,10 @@ type TemplateEnrichment struct {
 	// MinIOSVersion there, it doesn't read the ios: section), so no
 	// UIBackgroundModes key is emitted unless configured.
 	BackgroundModes []string `yaml:"-"`
+	// ManifestLevel and ManifestUIAccess are the execution level of the Windows
+	// manifest, escaped for XML. The template has a default for both.
+	ManifestLevel    string `yaml:"-"`
+	ManifestUIAccess string `yaml:"-"`
 }
 
 // BuildConfig defines the configuration for generating build assets.
@@ -310,6 +315,13 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
+	// The new manifest keeps the user's execution level. Read it before
+	// anything changes.
+	config.ManifestLevel, config.ManifestUIAccess, err = readManifestExecutionLevel(filepath.Join(options.Dir, "windows", "wails.exe.manifest"))
+	if err != nil {
+		return err
+	}
+
 	// Backup existing plist files before extraction
 	backups, err := backupPlistFiles(options.Dir)
 	if err != nil {
@@ -492,6 +504,38 @@ func mergeBackupPlists(backups []plistBackup) error {
 		file.Close()
 	}
 	return nil
+}
+
+// readManifestExecutionLevel returns the level and uiAccess values of a
+// Windows manifest, escaped for XML. It reads the manifest as winres does when
+// it makes the resources of the executable: it finds the same values, and a
+// manifest that winres cannot read, also an empty one, is an error. A value that
+// the manifest does not have, or a missing manifest, gives "".
+func readManifestExecutionLevel(path string) (level, uiAccess string, err error) {
+	content, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return "", "", nil
+	}
+	var manifest struct {
+		RequestedExecutionLevel struct {
+			Level    string `xml:"level,attr"`
+			UIAccess string `xml:"uiAccess,attr"`
+		} `xml:"trustInfo>security>requestedPrivileges>requestedExecutionLevel"`
+	}
+	if err == nil {
+		err = xml.Unmarshal(content, &manifest)
+	}
+	if err != nil {
+		return "", "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
+	}
+
+	escape := func(value string) string {
+		var result strings.Builder
+		_ = xml.EscapeText(&result, []byte(value)) // a Builder does not fail
+		return result.String()
+	}
+	element := manifest.RequestedExecutionLevel
+	return escape(element.Level), escape(element.UIAccess), nil
 }
 
 // cleanupBackups removes the backup files after successful merge

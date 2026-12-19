@@ -1,0 +1,36 @@
+== install npm
+node $TOOLS/npm install --no-audit --no-fund
+PRODUCTION=
+== build npm
+node $TOOLS/npm run build --silent
+PRODUCTION=true
+== install pnpm
+pnpm install
+PRODUCTION=
+== build pnpm
+pnpm run build
+PRODUCTION=true
+== install yarn
+yarn install
+PRODUCTION=
+== build yarn
+yarn build
+PRODUCTION=true
+== install bun
+bun install
+PRODUCTION=
+== build bun
+bun run build
+PRODUCTION=true
+== install weird
+weird install
+PRODUCTION=
+== build weird
+weird 
+PRODUCTION=true
+== install arguments
+custom a
+PRODUCTION=
+== build arguments
+custom b
+PRODUCTION=false

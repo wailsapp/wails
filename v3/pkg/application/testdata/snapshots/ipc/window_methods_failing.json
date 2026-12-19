@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Print",
+    "method": 51,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Window.Print failed: no printer",
+      "calls": [
+        "window:main.print()"
+      ]
+    }
+  },
+  {
+    "name": "GetScreen",
+    "method": 8,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Window.GetScreen failed: no screen",
+      "calls": [
+        "window:main.getScreen()"
+      ]
+    }
+  }
+]

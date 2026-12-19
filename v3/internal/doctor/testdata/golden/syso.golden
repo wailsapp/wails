@@ -1,0 +1,2 @@
+false Found .syso file(s): a.syso, b.syso. These may cause issues when building on macOS
+Check for .syso file /troubleshooting/mac-syso
