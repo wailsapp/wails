@@ -205,7 +205,10 @@ func (s *linuxSystemTray) processMenu(menu *Menu, parentId int32) {
 // reportTrayError does not wait for the application's error handler: the caller
 // holds itemMapLock, and the handler can call a method that takes it.
 func reportTrayError(message string, args ...any) {
-	go globalApplication.error(message, args...)
+	go func() {
+		defer handlePanic()
+		globalApplication.error(message, args...)
+	}()
 }
 
 // refreshLocked bumps the menu revision and emits the dbusmenu LayoutUpdated
@@ -710,7 +713,7 @@ func (s *linuxSystemTray) createPropSpec() map[string]map[string]*prop.Prop {
 // true only when there is a menu and no click handler, so Activate has
 // nothing to do.
 func (s *linuxSystemTray) itemIsMenu() bool {
-	return s.menu != nil && s.parent != nil && s.parent.clickHandler == nil
+	return s.menu != nil && s.parent != nil && s.parent.currentClickHandler() == nil
 }
 
 // publishItemIsMenuLocked tells the host when a menu or a click handler is
@@ -720,6 +723,11 @@ func (s *linuxSystemTray) itemIsMenu() bool {
 func (s *linuxSystemTray) publishItemIsMenuLocked() {
 	if s.props == nil || s.conn == nil || !s.conn.Connected() {
 		return
+	}
+	select {
+	case <-s.quitChan: // destroyed: a new tray can use the same path now
+		return
+	default:
 	}
 	defer func() {
 		if err := recover(); err != nil {
@@ -905,8 +913,8 @@ func (s *linuxSystemTray) Activate(x int32, y int32) (err *dbus.Error) {
 	s.lastClickX = int(x)
 	s.lastClickY = int(y)
 	globalApplication.debug("systray Activate called", "x", x, "y", y)
-	if s.parent.clickHandler != nil {
-		s.parent.clickHandler()
+	if handler := s.parent.currentClickHandler(); handler != nil {
+		handler()
 	}
 	return
 }

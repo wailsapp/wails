@@ -95,13 +95,14 @@ func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 	ours, theirs := net.Pipe()
 	go func() { _, _ = io.Copy(io.Discard, theirs) }()
 	transport := &failingConn{Conn: ours}
-	conn, err := dbus.NewConn(transport)
+	signals := 0
+	conn, err := dbus.NewConn(transport, dbus.WithOutgoingInterceptor(func(*dbus.Message) { signals++ }))
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { conn.Close(); theirs.Close() })
 
-	impl := &linuxSystemTray{parent: tray, conn: conn}
+	impl := &linuxSystemTray{parent: tray, conn: conn, quitChan: make(chan struct{})}
 	tray.impl = impl
 	if impl.props, err = prop.Export(conn, itemPath, impl.createPropSpec()); err != nil {
 		t.Fatal(err)
@@ -122,6 +123,16 @@ func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 	check("OnClick(nil)", true)
 	impl.setMenu(nil)
 	check("setMenu(nil)", false)
+
+	// A destroyed tray says nothing more: a new one can use its path.
+	sent := signals
+	impl.destroy()
+	impl.setMenu(NewMenu())
+	if signals != sent {
+		t.Errorf("a destroyed tray sent %d signals", signals-sent)
+	}
+	check("destroy", false)
+	impl.quitChan = make(chan struct{})
 
 	// A signal that cannot be sent is reported, and does not panic.
 	if len(reported) != 0 {
