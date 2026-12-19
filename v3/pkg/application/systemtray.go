@@ -150,8 +150,14 @@ func (s *SystemTray) Run() {
 	}
 
 	s.applySmartDefaults()
-	s.impl = makeSystemTrayImpl(s)
-	InvokeSync(s.impl.run)
+	// impl is set on the main thread, in the same call that runs it: a
+	// SetMenu or SetIcon that sees it set then always runs after run, never
+	// before the native tray exists (on Windows, a popup made then keeps no
+	// owner window and never opens).
+	InvokeSync(func() {
+		s.impl = makeSystemTrayImpl(s)
+		s.impl.run()
+	})
 }
 
 func (s *SystemTray) applySmartDefaults() {

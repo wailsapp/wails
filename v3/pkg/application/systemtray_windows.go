@@ -506,8 +506,16 @@ func (s *windowsSystemTray) wndProc(msg uint32, wParam, lParam uintptr) uintptr 
 }
 
 func (s *windowsSystemTray) updateMenu(menu *Menu) {
+	if s.hwnd == 0 {
+		// The tray's window does not exist yet (or is destroyed): a popup
+		// made now would keep 0 as its owner, and TrackPopupMenuEx refuses
+		// that with ERROR_INVALID_WINDOW_HANDLE for as long as the app runs.
+		// run builds it from parent.menu once the window exists.
+		return
+	}
 	if s.menu != nil && menu != nil {
 		// Rebuild in place rather than destroying the popup: it may be open.
+		s.menu.parent = s.hwnd
 		s.menu.menuData = menu
 		s.menu.requestUpdate()
 		return
