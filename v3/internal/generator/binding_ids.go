@@ -107,6 +107,11 @@ func (generator *Generator) resolveObfuscatedOutput() (dir, packageName string, 
 		return "", "", false
 	}
 	dir = absDir
+	if generator.options.ObfuscatedOutput == "" {
+		// The directory of the main package can also have files of another
+		// package that the build ignores.
+		return dir, "main", true
+	}
 
 	packageName, err = resolveTargetPackageName(dir)
 	if err != nil {

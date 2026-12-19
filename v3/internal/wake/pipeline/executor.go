@@ -377,7 +377,7 @@ func (e Executor) runNode(ctx context.Context, root string, store executorCache,
 	}
 	force = force || !present
 	var identity, action string
-	var depArtifacts []string
+	var inputs, depArtifacts []string
 	if node.Cache != CacheNever {
 		var err error
 		identity, err = e.Handler.Identity(ctx, node)
@@ -386,10 +386,10 @@ func (e Executor) runNode(ctx context.Context, root string, store executorCache,
 		}
 		cacheMu.Lock()
 		node = resolveCompileInputs(node)
-		inputs, snapshotErr := snapshotNodeInputs(store, node)
+		inputs, err = snapshotNodeInputs(store, node)
 		cacheMu.Unlock()
-		if snapshotErr != nil {
-			return fail(snapshotErr, "")
+		if err != nil {
+			return fail(err, "")
 		}
 		depArtifacts = nodeDependencyArtifacts(node, deps)
 		action, err = actionKey(string(node.Kind), nodeActionSpec(node, identity), inputs, depArtifacts)
@@ -456,6 +456,20 @@ execute:
 		cacheMu.Unlock()
 	case CacheArtifact:
 		cacheMu.Lock()
+		if len(node.RequiredFiles) > 0 {
+			// The required files can be inputs too. If this run changed them, the
+			// output does not belong to the old files: a later build that has them
+			// again must run the step. No lookup uses a key with both states.
+			store.InvalidateObservations()
+			postInputs, err := snapshotNodeInputs(store, node)
+			if err == nil && !slices.Equal(inputs, postInputs) {
+				action, err = actionKey(string(node.Kind), nodeActionSpec(node, identity), append(postInputs, inputs...), depArtifacts)
+			}
+			if err != nil {
+				cacheMu.Unlock()
+				return fail(err, "")
+			}
+		}
 		artifact, err := store.RecordAction(action, node.Output)
 		cacheMu.Unlock()
 		if err != nil {

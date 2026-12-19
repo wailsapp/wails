@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -53,6 +54,50 @@ func TestObfuscatedBindingsRegenerateWhenIDFileIsMissing(t *testing.T) {
 	assert.Equal(t, 1, run(), "bindings must regenerate the missing obfuscated ID file instead of restoring from cache")
 	assert.FileExists(t, idFile)
 	assert.Zero(t, run(), "the next run uses the cache again")
+}
+
+// serviceIDsHandler writes an ID file that depends on main.go, as the bindings
+// generator does.
+type serviceIDsHandler struct{ *fakeHandler }
+
+func (h serviceIDsHandler) Run(ctx context.Context, node Node) (RunResult, error) {
+	result, err := h.fakeHandler.Run(ctx, node)
+	if err != nil || node.Kind != GenerateBindings {
+		return result, err
+	}
+	source, err := os.ReadFile(filepath.Join(h.root, "main.go"))
+	if err != nil {
+		return result, err
+	}
+	ids := "package main\n"
+	if strings.Contains(string(source), "service()") {
+		ids += "\nfunc init() { register() }\n"
+	}
+	return result, os.WriteFile(filepath.Join(h.root, "wails_obfuscated.gen.go"), []byte(ids), 0o644)
+}
+
+// The bindings of an application with services must not come back from the cache
+// beside the empty ID file of the application without them.
+func TestObfuscatedBindingsAreNotRestoredBesideOtherIDs(t *testing.T) {
+	config := performanceConfig(t)
+	plan, err := PlanBuild(config, Request{Verb: "build", TargetOS: "linux", TargetArch: "amd64", Obfuscated: true})
+	require.NoError(t, err)
+	executor := Executor{Handler: serviceIDsHandler{&fakeHandler{root: config.Root}}}
+	build := func(body string) string {
+		t.Helper()
+		require.NoError(t, os.WriteFile(filepath.Join(config.Root, "main.go"), []byte("package main\n\nfunc main() { "+body+" }\n"), 0o644))
+		_, err := executor.Execute(context.Background(), plan, ExecuteOptions{Root: config.Root, Reporter: report.Nop{}})
+		require.NoError(t, err)
+		ids, err := os.ReadFile(filepath.Join(config.Root, "wails_obfuscated.gen.go"))
+		require.NoError(t, err)
+		return string(ids)
+	}
+	require.NotContains(t, build("none()"), "register()")
+	require.Contains(t, build("service()"), "register()")
+	require.NotContains(t, build("none()"), "register()")
+
+	require.NoError(t, os.RemoveAll(filepath.Join(config.Root, plan.Nodes["frontend:bindings"].Output)))
+	assert.Contains(t, build("service()"), "register()")
 }
 
 // A link whose file is gone is a missing file: the build cannot read it.

@@ -284,6 +284,16 @@ func TestGenerateBindingIDMetadataAggregate(t *testing.T) {
 	assert.False(t, g.logger.HasErrors())
 	assert.NoDirExists(t, unused)
 
+	// A file that the build ignores does not name the package.
+	mixed := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(mixed, "a_tool.go"), []byte("//go:build ignore\n\npackage tool\n"), 0o644))
+	require.NoError(t, os.WriteFile(filepath.Join(mixed, "main.go"), []byte("package main\n"), 0o644))
+	for _, ids := range [][]bindingIDRegistration{nil, registrations()} {
+		g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = mixed, ids })
+		assert.False(t, g.logger.HasErrors())
+		assert.Contains(t, readFile(t, filepath.Join(mixed, bindingIDMetadataFile)), "\npackage main\n")
+	}
+
 	// A link into a directory that does not exist is replaced.
 	linked := t.TempDir()
 	require.NoError(t, os.WriteFile(filepath.Join(linked, "main.go"), []byte("package main\n"), 0o644))
