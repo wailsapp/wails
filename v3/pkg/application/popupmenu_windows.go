@@ -13,7 +13,32 @@ import (
 
 const (
 	MenuItemMsgID = w32.WM_APP + 1024
+
+	// lastMenuCommandID is the highest command ID: WM_COMMAND carries it in
+	// the low word of wParam.
+	lastMenuCommandID = 0xFFFF
 )
+
+// menuCommandID is the command ID handed out last to a Win32Menu row.
+var menuCommandID atomic.Uint32
+
+// nextMenuCommandID hands out the next command ID above MenuItemMsgID,
+// going round after lastMenuCommandID. IDs are not reused per menu or per
+// rebuild: a WM_COMMAND still queued from a menu that was rebuilt, replaced
+// or cleared, or one from a context menu, never matches a row of another
+// build, it misses every menuMapping instead.
+func nextMenuCommandID() int {
+	for {
+		last := menuCommandID.Load()
+		next := last + 1
+		if next <= MenuItemMsgID || next > lastMenuCommandID {
+			next = MenuItemMsgID + 1
+		}
+		if menuCommandID.CompareAndSwap(last, next) {
+			return int(next)
+		}
+	}
+}
 
 type RadioGroupMember struct {
 	ID       int
@@ -52,7 +77,6 @@ type Win32Menu struct {
 	checkboxItems map[*MenuItem][]int
 	radioGroups   map[*MenuItem][]*RadioGroup
 	menuData      *Menu
-	currentMenuID int
 	onMenuClose   func()
 	onMenuOpen    func()
 	isShowing     atomic.Bool // guards against concurrent TrackPopupMenuEx calls
@@ -130,8 +154,7 @@ func (p *Win32Menu) newMenu() w32.HMENU {
 func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 	currentRadioGroup := RadioGroup{}
 	for _, item := range inputMenu.items {
-		p.currentMenuID++
-		itemID := p.currentMenuID
+		itemID := nextMenuCommandID()
 		p.menuMapping[itemID] = item
 
 		menuItemImpl := newMenuItemImpl(item, parentMenu, itemID)
@@ -276,7 +299,6 @@ func (p *Win32Menu) Update() {
 	p.menuMapping = make(map[int]*MenuItem)
 	p.checkboxItems = make(map[*MenuItem][]int)
 	p.radioGroups = make(map[*MenuItem][]*RadioGroup)
-	p.currentMenuID = MenuItemMsgID
 	p.bitmaps = nil
 	p.detachedSubmenus = make(detachedSubmenuSet)
 
