@@ -98,6 +98,9 @@ func registerAppDelegateClass() id {
 			methods = append(methods, objc.MethodDef{
 				Cmd: sel_(le.sel),
 				Fn: func(self objc.ID, cmd objc.SEL, notif objc.ID) {
+					if ev == events.Mac.ApplicationDidFinishLaunching {
+						captureLaunchedAsLoginItem()
+					}
 					pushAppEvent(ev, nil)
 				},
 			})
