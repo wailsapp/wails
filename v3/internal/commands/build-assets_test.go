@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -1059,7 +1060,18 @@ func TestUpdateBuildAssetsKeepsPlistFiles(t *testing.T) {
 			t.Errorf("%s: got %q, %v", info, got, err)
 		}
 	}
-	if left, _ := filepath.Glob(filepath.Join(dir, ".update-*")); len(left) != 0 {
-		t.Errorf("temporary folders stay: %v", left)
+
+	// The new file has the mode of the old one, and no temporary file stays.
+	if err := os.Chmod(dev, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := update(dir); err != nil {
+		t.Fatal(err)
+	}
+	if stat, err := os.Stat(dev); err != nil || runtime.GOOS != "windows" && stat.Mode().Perm() != 0o600 {
+		t.Errorf("%s: mode %v, %v", dev, stat.Mode(), err)
+	}
+	if left, _ := filepath.Glob(filepath.Join(dir, "darwin", ".Info*")); len(left) != 0 {
+		t.Errorf("temporary files stay: %v", left)
 	}
 }

@@ -322,9 +322,9 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
-	// Make the new files in a folder of their own and merge the user's plist files
+	// Make the new files in a temporary folder and merge the user's plist files
 	// there, so that an error does not change a file of the user.
-	staged, err := os.MkdirTemp(options.Dir, ".update-")
+	staged, err := os.MkdirTemp("", "wails-build-assets-")
 	if err != nil {
 		return err
 	}
@@ -435,22 +435,40 @@ func walkBuildAssets(staged, dir string, visit func(path, target string) error) 
 	})
 }
 
-// publishBuildAssets puts the staged files into dir. A plist file replaces the
-// old one in one step: an interruption leaves the old or the new file.
+// publishBuildAssets puts the staged files into dir.
 func publishBuildAssets(staged, dir string) error {
 	return walkBuildAssets(staged, dir, func(path, target string) error {
 		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
 			return err
 		}
-		if strings.HasSuffix(path, ".plist") {
-			return os.Rename(path, target)
-		}
 		content, err := os.ReadFile(path)
 		if err != nil {
 			return err
 		}
+		if _, err := os.Lstat(target); err == nil && strings.HasSuffix(path, ".plist") {
+			return replacePlistFile(target, content)
+		}
 		return os.WriteFile(target, content, 0o666)
 	})
+}
+
+// replacePlistFile replaces an existing plist file by a rename, so that a failed
+// write does not damage the user's file. The new file has the mode of the old one.
+func replacePlistFile(path string, content []byte) error {
+	mode := fs.FileMode(0o644)
+	if info, err := os.Stat(path); err == nil {
+		mode = info.Mode().Perm()
+	}
+	temporary, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(temporary.Name())
+	_, err = temporary.Write(content)
+	if err = errors.Join(err, temporary.Chmod(mode), temporary.Close()); err != nil {
+		return err
+	}
+	return os.Rename(temporary.Name(), path)
 }
 
 // mergePlistFiles merges the content of the user's plist files in dir into the
