@@ -512,6 +512,9 @@ func (w *windowsWebviewWindow) run() {
 
 	exStyle := w32.WS_EX_CONTROLPARENT
 	if options.BackgroundType != BackgroundTypeSolid {
+		// Transparent/translucent composition via DirectComposition. Without it a
+		// layered window gets an opaque redirection bitmap and shows white (#6088).
+		exStyle |= w32.WS_EX_NOREDIRECTIONBITMAP
 		if w.parent.options.IgnoreMouseEvents {
 			// WS_EX_TRANSPARENT makes WM_NCHITTEST return HTTRANSPARENT, so the window
 			// passes mouse input through to whatever is behind it. Only apply it when
@@ -519,9 +522,6 @@ func (w *windowsWebviewWindow) run() {
 			// frameless + transparent window causes clicks to fall through to the desktop
 			// in any area the child WebView2 HWND does not currently cover (issue #4871).
 			exStyle |= w32.WS_EX_TRANSPARENT | w32.WS_EX_LAYERED
-		} else {
-			// Transparent/translucent composition via DirectComposition.
-			exStyle |= w32.WS_EX_NOREDIRECTIONBITMAP
 		}
 	}
 	if options.AlwaysOnTop {
