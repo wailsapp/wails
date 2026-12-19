@@ -29,7 +29,7 @@ COMMENT_OR_FENCE = re.compile(
     r'|(~{3,})(?!~)[^\n]*(?:\n(?:.*?\n)??[ \t]*\2~*[ \t]*$|\n.*\Z|\Z))', re.M | re.S)
 # A code span, or the @ of a GitHub login that SponsorKit would count as a credit;
 # not a package scope.
-CREDIT = re.compile(r'((?<!`)(`+)(?!`).*?(?<!`)\2(?!`))|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
+CREDIT = re.compile(r'((?<![`\\])(`+)(?!`).*?(?<!`)\2(?!`))|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
 FENCE_LINE = re.compile(r'[ \t]*(?:`{3,}|~{3,})[^`]*')
 HIDDEN = '\x00'
 # The PR template's ticked "Breaking change" type.
@@ -200,7 +200,11 @@ def migrate_pending(root, repo, commits, entries):
     pending = {entry['number']: entry for entry in seed['entries']
                if entry['merge_commit'] in commits}
     current = {entry['number']: entry for entry in entries}
-    current.update(pending)
+    for number, entry in pending.items():
+        # The prose of the entry stays; whether the PR breaks something is read live.
+        if 'breaking' in current.get(number, {}):
+            entry = {**entry, 'breaking': current[number]['breaking']}
+        current[number] = entry
     return [entry for _, entry in sorted(current.items())]
 
 

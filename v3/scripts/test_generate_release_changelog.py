@@ -228,6 +228,7 @@ class Generation(unittest.TestCase):
             6: ('Thanks @someone, use @wailsio/runtime and `@Input`.', 'Thanks &#64;someone, use @wailsio/runtime and `@Input`.'),
             7: ('See [PR](https://github.com/fixture/private/pull/99).', 'See [PR](https://github.com/fixture/private/pull/99).'),
             9: ('Use ``@Input`` or ``a ` @b``, @someone.', 'Use ``@Input`` or ``a ` @b``, &#64;someone.'),
+            13: ('Use \\`@someone\\` literally.', 'Use \\`&#64;someone\\` literally.'),
             10: ('Move `## [Unreleased]` first.', 'Move `## [Unreleased]` first.'),
         }
         for number, (text, _) in notes.items():
@@ -288,6 +289,13 @@ class Generation(unittest.TestCase):
         self.assertEqual(self.notes().count('Original approved pending entry'), 1)
         self.assertNotIn('differently worded', self.notes())
         self.assertEqual(MODULE.migrate_pending(self.root, 'other/repo', {sha}, []), [])
+        # The entry keeps its prose and moves to the breaking changes.
+        pulls = self.responses[f'repos/{self.repo}/pulls?state=closed&per_page=100']
+        pulls[0]['body'] = '## Breaking changes\nRename Foo.'
+        self.assertEqual(self.generate()['entries'], [{**entry, 'breaking': 'Rename Foo.'}])
+        self.assertIn('## Breaking Changes\n\n- Original approved pending entry in [PR]', self.notes())
+        self.assertNotIn('## Fixed', self.notes())
+        pulls[0]['body'] = ''
         self.git('tag', 'v3.1.0-nightly.20261030')
         self.commit('release bookkeeping')
         self.assertEqual(self.generate()['entries'], [])
