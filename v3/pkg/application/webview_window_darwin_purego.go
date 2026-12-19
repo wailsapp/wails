@@ -167,7 +167,7 @@ func registerWindowDelegateClass() id {
 				if windowShouldUnconditionallyClose(wid) {
 					return true
 				}
-				if windowIsHidden(wid) {
+				if windowIgnoresCloseRequest(id(sender)) {
 					return false
 				}
 				processWindowEvent(wid, shouldCloseID)
