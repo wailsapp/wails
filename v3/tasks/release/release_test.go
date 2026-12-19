@@ -1334,7 +1334,7 @@ func TestExtractChangelogContent_BreakingChangesFirst(t *testing.T) {
 	cleanup, _ := setupTestEnvironment(t)
 	defer cleanup()
 
-	notes := "# Unreleased Changes\n\n## Breaking Changes\n\n- Return browser launch errors. Check the error from OpenURL. in [PR](https://github.com/o/r/pull/1) by @a\n\n## Fixed\n\n- Correct the window size in [PR](https://github.com/o/r/pull/2) by @b\n"
+	notes := "# Unreleased Changes\n\n## Breaking Changes\n\n- Return browser launch errors in [PR](https://github.com/o/r/pull/1) by @a. Check the error from OpenURL.\n\n## Fixed\n\n- Correct the window size in [PR](https://github.com/o/r/pull/2) by @b\n"
 	if err := os.WriteFile(unreleasedChangelogFile, []byte(notes), 0o644); err != nil {
 		t.Fatal(err)
 	}

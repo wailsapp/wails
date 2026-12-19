@@ -20,8 +20,14 @@ INTERNAL = {'build', 'chore', 'ci', 'docs', 'style', 'test'}
 CONVENTIONAL = re.compile(r'^([a-z]+)(?:\([^)]*\))?(!?):\s*(.+)$', re.I)
 # A "## Breaking changes" section that only says there is none.
 NOT_BREAKING = re.compile(r'(?:none|no|n/?a|-)\.?', re.I)
-# A fenced block in a PR description; a heading in it is content, not a section.
-FENCE = re.compile(r'^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[ \t]*$', re.M | re.S)
+# An HTML comment or a fenced block, whichever starts first: each can contain the
+# other as plain text. The closing fence has at least as many marks as the opening.
+COMMENT_OR_FENCE = re.compile(
+    r'<!--.*?-->'
+    r'|^[ \t]*(?:(`{3,})(?!`)[^`\n]*\n(?:.*?\n)??[ \t]*\1`*'
+    r'|(~{3,})(?!~)[^\n]*\n(?:.*?\n)??[ \t]*\2~*)[ \t]*$', re.M | re.S)
+# A GitHub login that SponsorKit would count as a credit; not a package scope.
+CREDIT = re.compile(r'(`[^`]*`)|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
 FENCE_LINE = re.compile(r'[ \t]*(?:`{3,}|~{3,})[^`]*')
 HIDDEN = '\x00'
 # The PR template's ticked "Breaking change" type.
@@ -65,11 +71,17 @@ def baseline(root, target, stable):
         raise ValueError('No reachable v3 release tag; use --since to bootstrap explicitly') from error
 
 
-def plain_body(body):
-    """A PR description with LF line ends, no HTML comments, and no headings in fences."""
-    body = (body or '').replace('\r\n', '\n').replace('\r', '\n')
-    body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
-    return FENCE.sub(lambda block: re.sub(r'^(?=[ \t]*#)', HIDDEN, block[0], flags=re.M), body)
+def plain_body(body, fences=True):
+    """A PR description with LF line ends and no HTML comments.
+
+    A fenced block is an example or the content of a section, so a heading in
+    it is hidden. Without fences, the blocks are left out.
+    """
+    def replace(found):
+        if found[0].startswith('<!--') or not fences:
+            return ''
+        return re.sub(r'^(?=[ \t]*#)', HIDDEN, found[0], flags=re.M)
+    return COMMENT_OR_FENCE.sub(replace, (body or '').replace('\r\n', '\n').replace('\r', '\n'))
 
 
 def description_section(body, heading):
@@ -98,7 +110,9 @@ def breaking_note(pr, bang):
     note = one_line(description_section(pr.get('body'), 'Breaking changes?'))
     if NOT_BREAKING.fullmatch(note):
         note = ''
-    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(plain_body(pr.get('body')))):
+    # A person named in the note did not make the change.
+    note = CREDIT.sub(lambda found: found[1] or '&#64;', note)
+    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(plain_body(pr.get('body'), fences=False))):
         return None
     return note
 
@@ -200,11 +214,9 @@ def render(repo, entries):
             continue
         lines.extend([f'## {section}', ''])
         for entry in matching:
-            text = entry['title']
-            if entry.get('breaking'):
-                text = text if text.endswith(('.', '!', '?')) else text + '.'
-                text += ' ' + entry['breaking']
-            lines.append(f'- {text} in [PR](https://github.com/{repo}/pull/{entry["number"]}) by @{entry["author"]}')
+            line = f'- {entry["title"]} in [PR](https://github.com/{repo}/pull/{entry["number"]}) by @{entry["author"]}'
+            # The note comes last: the first link of a line is its source.
+            lines.append(f'{line}. {entry["breaking"]}' if entry.get('breaking') else line)
         lines.append('')
     return '\n'.join(lines) + '\n'
 

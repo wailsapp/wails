@@ -203,7 +203,8 @@ class Generation(unittest.TestCase):
         self.assertLess(notes.index('## Breaking Changes'), notes.index('## Fixed'))
         breaking = notes[notes.index('## Breaking Changes'):notes.index('## Fixed')]
         self.assertIn('- Return browser launch errors in [PR]', breaking)
-        self.assertIn('- Change OpenURL. `OpenURL` returns an &lt;error&gt;. Check it. in [PR]', breaking)
+        self.assertIn('- Change OpenURL in [PR](https://github.com/fixture/private/pull/3) by @fixture. '
+                      '`OpenURL` returns an &lt;error&gt;. Check it.\n', breaking)
         self.assertIn('- Require Go 1.25 in [PR]', breaking)
         self.assertNotIn('## Added', notes)
         for number in (1, 2, 3, 4):
@@ -212,6 +213,29 @@ class Generation(unittest.TestCase):
         self.assertIn('Not breaking', fixed)
         self.assertIn('Says none', fixed)
         self.assertNotIn('Hidden', notes)
+
+    def test_breaking_note_with_fences_comments_and_names(self):
+        sha = self.commit('breaking notes')
+        notes = {
+            # A longer closing fence ends the block, a shorter one does not.
+            1: ('```\n# Rename Foo.\n````\n', '# Rename Foo.'),
+            2: ('````\n```\n# Rename Foo.\n````\n', '# Rename Foo.'),
+            3: ('~~~\n# Rename Foo.\n~~~~\n', '# Rename Foo.'),
+            # A comment in a fenced block is content, and a fence in a comment is not.
+            4: ('```html\n<!-- wails -->\n```\n', '&lt;!-- wails --&gt;'),
+            5: ('<!--\n```\n-->\nRename Foo.\n', 'Rename Foo.'),
+            # A name is not a credit; a package and code stay as they are.
+            6: ('Thanks @someone, use @wailsio/runtime and `@Input`.', 'Thanks &#64;someone, use @wailsio/runtime and `@Input`.'),
+            7: ('See [PR](https://github.com/fixture/private/pull/99).', 'See [PR](https://github.com/fixture/private/pull/99).'),
+        }
+        for number, (text, _) in notes.items():
+            self.pr(number, sha, 'fix: Change Foo', body=f'## Breaking changes\n{text}\n## Tests\nx')
+        self.pr(8, sha, 'fix: Ticked example', body='## Description\n```markdown\n- [x] Breaking change\n```\n')
+        receipt = self.generate()
+        self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
+                         {**{number: note for number, (_, note) in notes.items()}, 8: None})
+        line = next(line for line in self.notes().splitlines() if 'pull/7)' in line)
+        self.assertLess(line.index('pull/7)'), line.index('pull/99)'))
 
     def test_renames_out_of_v3_still_count_as_v3_changes(self):
         sha = self.commit('move code')
