@@ -113,11 +113,6 @@ func (h *serverApp) run() error {
 		idleTimeout = 120 * time.Second
 	}
 
-	shutdownTimeout := opts.ShutdownTimeout
-	if shutdownTimeout == 0 {
-		shutdownTimeout = 30 * time.Second
-	}
-
 	addr := fmt.Sprintf("%s:%d", host, port)
 
 	// Create HTTP handler from asset server
@@ -172,7 +167,7 @@ func (h *serverApp) run() error {
 	}
 
 	// Graceful shutdown
-	ctx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
+	ctx, cancel := context.WithTimeout(context.Background(), h.shutdownTimeout())
 	defer cancel()
 
 	// A signal ends server mode here rather than through Quit, so the app's shutdown hooks (OnShutdown) run now.
@@ -266,13 +261,22 @@ func (h *serverApp) createHandler() http.Handler {
 	return requireAllowedHost(mux, h.app, h.bindHost, h.app.options.Server)
 }
 
+// shutdownTimeout is how long open requests may take to finish when the server stops.
+func (h *serverApp) shutdownTimeout() time.Duration {
+	if timeout := h.app.options.Server.ShutdownTimeout; timeout != 0 {
+		return timeout
+	}
+	return 30 * time.Second
+}
+
 // destroy stops the server and cleans up.
 func (h *serverApp) destroy() {
 	if h.destroying.CompareAndSwap(false, true) {
 		defer close(h.destroyed)
 	}
 	if h.server != nil {
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		// Run waits for this too, so it may not take longer than the configured timeout.
+		ctx, cancel := context.WithTimeout(context.Background(), min(5*time.Second, h.shutdownTimeout()))
 		defer cancel()
 		h.server.Shutdown(ctx)
 	}

@@ -256,6 +256,49 @@ func TestServerMode_QuitWaitsForShutdownHooks(t *testing.T) {
 	}
 }
 
+// A request that does not end holds up neither Quit nor Run for longer than ShutdownTimeout, and Run reports it.
+func TestServerMode_QuitKeepsShutdownTimeout(t *testing.T) {
+	useOwnAddress(t)
+	resetGlobalApp()
+
+	port := freePort(t)
+	entered, release := make(chan struct{}), make(chan struct{})
+	defer close(release)
+	app := New(Options{
+		Name:   "Test Server",
+		Server: ServerOptions{Host: "127.0.0.1", Port: port, ShutdownTimeout: 100 * time.Millisecond},
+		Assets: AssetOptions{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == "/stuck" {
+				close(entered)
+				<-release
+			}
+		})},
+	})
+	errCh := make(chan error, 1)
+	go func() { errCh <- app.Run() }()
+	waitForListener(t, fmt.Sprintf("127.0.0.1:%d", port))
+	go func() {
+		if resp, err := http.Get(fmt.Sprintf("http://127.0.0.1:%d/stuck", port)); err == nil {
+			_ = resp.Body.Close()
+		}
+	}()
+	select {
+	case <-entered:
+	case <-time.After(3 * time.Second):
+		t.Fatal("the request did not arrive")
+	}
+
+	go app.Quit()
+	select {
+	case err := <-errCh:
+		if err == nil {
+			t.Error("Run did not report the request that it cut short")
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("Run took longer than ShutdownTimeout")
+	}
+}
+
 func TestServerMode_RunWaitsForShutdownHooksStartedElsewhere(t *testing.T) {
 	useOwnAddress(t)
 	resetGlobalApp()
