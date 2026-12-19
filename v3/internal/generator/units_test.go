@@ -2,6 +2,7 @@ package generator
 
 import (
 	"go/ast"
+	"go/format"
 	"go/token"
 	"os"
 	"path/filepath"
@@ -263,6 +264,76 @@ func TestGenerateBindingIDMetadataAggregate(t *testing.T) {
 	})
 	assert.False(t, g.logger.HasErrors())
 	assert.Contains(t, readFile(t, filepath.Join(dir, bindingIDMetadataFile)), "((*E).M, 6)")
+
+	// Without service methods the file registers nothing, and replaces the
+	// IDs of an earlier run.
+	g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = dir, nil })
+	assert.False(t, g.logger.HasErrors())
+	empty := readFile(t, filepath.Join(dir, bindingIDMetadataFile))
+	assert.True(t, strings.HasSuffix(empty, "\n\npackage main\n"), empty)
+	assert.True(t, strings.HasPrefix(empty, "//go:build wails_obfuscated\n"), empty)
+	formatted, err := format.Source([]byte(empty))
+	require.NoError(t, err)
+	assert.Equal(t, string(formatted), empty)
+
+	// There is nothing to write for a library, or for another destination.
+	g = run(func(g *Generator) { g.mainPackageDirErr, g.obfuscatedRegistrations = errNoMainPackage, nil })
+	assert.False(t, g.logger.HasErrors())
+	unused := filepath.Join(t.TempDir(), "ids")
+	g = run(func(g *Generator) { g.options.ObfuscatedOutput, g.obfuscatedRegistrations = unused, nil })
+	assert.False(t, g.logger.HasErrors())
+	assert.NoDirExists(t, unused)
+
+	// A file that the build ignores does not name the package.
+	mixed := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(mixed, "a_tool.go"), []byte("//go:build ignore\n\npackage tool\n"), 0o644))
+	require.NoError(t, os.WriteFile(filepath.Join(mixed, "main.go"), []byte("package main\n"), 0o644))
+	for _, ids := range [][]bindingIDRegistration{nil, registrations()} {
+		g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = mixed, ids })
+		assert.False(t, g.logger.HasErrors())
+		assert.Contains(t, readFile(t, filepath.Join(mixed, bindingIDMetadataFile)), "\npackage main\n")
+	}
+
+	// A link into a directory that does not exist is replaced.
+	linked := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(linked, "main.go"), []byte("package main\n"), 0o644))
+	if os.Symlink(filepath.Join(linked, "missing", "ids.go"), filepath.Join(linked, bindingIDMetadataFile)) == nil {
+		g = run(func(g *Generator) { g.mainPackageDir = linked })
+		assert.Empty(t, g.logger.Errors())
+		assert.Contains(t, readFile(t, filepath.Join(linked, bindingIDMetadataFile)), "RegisterBindingMethodID")
+	}
+
+	// So is a link to a file: that file does not change.
+	target := filepath.Join(t.TempDir(), "other.go")
+	require.NoError(t, os.WriteFile(target, []byte("package other\n"), 0o644))
+	shared := t.TempDir()
+	if os.Symlink(target, filepath.Join(shared, bindingIDMetadataFile)) == nil {
+		g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = shared, nil })
+		assert.Empty(t, g.logger.Errors())
+		assert.Contains(t, readFile(t, filepath.Join(shared, bindingIDMetadataFile)), "\npackage main\n")
+		assert.Equal(t, "package other\n", readFile(t, target))
+	}
+	entries, err := os.ReadDir(dir)
+	require.NoError(t, err)
+	assert.Len(t, entries, 2, "no temporary file stays")
+
+	// An application without IDs also builds without the file. Without the IDs
+	// that it has, or with old ones, it does not.
+	if runtime.GOOS != "windows" && os.Geteuid() != 0 {
+		locked := t.TempDir()
+		require.NoError(t, os.Chmod(locked, 0o555))
+		g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = locked, nil })
+		assert.Empty(t, g.logger.Errors())
+		assert.Len(t, g.logger.Warnings(), 1)
+		g = run(func(g *Generator) { g.mainPackageDir = locked })
+		assert.Len(t, g.logger.Errors(), 1)
+		require.NoError(t, os.Chmod(locked, 0o755))
+		require.NoError(t, os.WriteFile(filepath.Join(locked, bindingIDMetadataFile), []byte("package main\n"), 0o644))
+		require.NoError(t, os.Chmod(locked, 0o555))
+		g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = locked, nil })
+		assert.Len(t, g.logger.Errors(), 1)
+		require.NoError(t, os.Chmod(locked, 0o755))
+	}
 
 	g = run(func(g *Generator) { g.mainPackageDirErr = errNoMainPackage })
 	assert.Equal(t, []string{"obfuscated bindings: " + errNoMainPackage.Error() + "; pass -obfuscated-output to set the destination directory explicitly"}, g.logger.Errors())
