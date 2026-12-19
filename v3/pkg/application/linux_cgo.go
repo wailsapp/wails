@@ -977,7 +977,13 @@ func (w *linuxWebviewWindow) getScreen() (*Screen, error) {
 func (w *linuxWebviewWindow) getCurrentMonitorGeometry() (x int, y int, width int, height int, scaleFactor float64) {
 	monitor := w.getCurrentMonitor()
 	if monitor == nil {
-		return -1, -1, -1, -1, 1
+		// A hidden or not-yet-mapped window has no surface, so it has no
+		// monitor. Use the primary monitor so Center works before it maps.
+		screen, err := getPrimaryScreen()
+		if err != nil {
+			return -1, -1, -1, -1, 1
+		}
+		return screen.X, screen.Y, screen.Size.Width, screen.Size.Height, float64(screen.ScaleFactor)
 	}
 	var result C.GdkRectangle
 	C.gdk_monitor_get_geometry(monitor, &result)
@@ -1217,6 +1223,7 @@ func (w *linuxWebviewWindow) webKitWebView() *C.WebKitWebView {
 
 func (w *linuxWebviewWindow) present() {
 	C.gtk_window_present(w.gtkWindow())
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
@@ -1241,8 +1248,31 @@ func (w *linuxWebviewWindow) setResizable(resizable bool) {
 }
 
 func (w *linuxWebviewWindow) move(x, y int) {
-	// C-side GDK_IS_X11_DISPLAY check handles X11 vs Wayland correctly,
-	// including XWayland and GDK_BACKEND=x11 scenarios.
+	if w.window == nilPointer {
+		return
+	}
+	// GTK4 has no gtk_window_move on Wayland or before the window surface
+	// exists. A position set on a hidden or not-yet-mapped window must wait
+	// until the window is shown. The C-side GDK_IS_X11_DISPLAY check handles
+	// X11 vs Wayland correctly, including XWayland and GDK_BACKEND=x11.
+	if !widgetIsVisible(w.window) {
+		w.pendingX, w.pendingY = x, y
+		w.hasPendingPosition = true
+		return
+	}
+	w.hasPendingPosition = false
+	C.window_move_x11(w.gtkWindow(), C.int(x), C.int(y))
+}
+
+// applyPendingPosition moves the window to the position stored by move() while
+// the window was hidden. The show paths call it after gtk_window_present, so
+// the move reaches the window manager after the map request.
+func (w *linuxWebviewWindow) applyPendingPosition() {
+	if !w.hasPendingPosition || w.window == nilPointer {
+		return
+	}
+	x, y := w.pendingX, w.pendingY
+	w.hasPendingPosition = false
 	C.window_move_x11(w.gtkWindow(), C.int(x), C.int(y))
 }
 
@@ -1270,6 +1300,7 @@ func (w *linuxWebviewWindow) windowShow() {
 	C.gtk_window_present(w.gtkWindow())
 	// Re-apply always-on-top state now that the surface exists.
 	C.window_apply_pending_always_on_top(w.gtkWindow())
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setAlwaysOnTop(alwaysOnTop bool) {
