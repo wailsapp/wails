@@ -563,7 +563,41 @@ func (wn *windowsNotifier) buildToastXML(options NotificationOptions, category *
 	if err != nil {
 		return "", fmt.Errorf("failed to marshal toast xml: %w", err)
 	}
-	return xml.Header + string(body), nil
+	return escapeNonBMPRunes(xml.Header + string(body)), nil
+}
+
+// escapeNonBMPRunes encodes supplementary-plane runes (r > 0xFFFF, e.g. 4-byte
+// emojis) as XML numeric character references (&#xXXXXX;).
+//
+// go-toast's WinRT LoadXml path passes the XML string through go-ole.NewHString,
+// which reports utf8.RuneCountInString instead of the UTF-16 code unit count to
+// WindowsCreateString. Each surrogate-pair rune (r > 0xFFFF) therefore truncates
+// one trailing character from the XML document (turning </toast> into </toa)
+// and fails with 0xC00CE55F (XML_E_UNCLOSEDENDTAG). Escaping them as ASCII
+// character references keeps rune count equal to UTF-16 code unit count, and
+// WinRT XmlDocument.LoadXml decodes them back to the original characters.
+func escapeNonBMPRunes(s string) string {
+	hasNonBMP := false
+	for _, r := range s {
+		if r > 0xFFFF {
+			hasNonBMP = true
+			break
+		}
+	}
+	if !hasNonBMP {
+		return s
+	}
+
+	var b strings.Builder
+	b.Grow(len(s) + 16)
+	for _, r := range s {
+		if r > 0xFFFF {
+			fmt.Fprintf(&b, "&#x%X;", r)
+		} else {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
 }
 
 // encodePayload combines an action ID and user data into a single encoded string
