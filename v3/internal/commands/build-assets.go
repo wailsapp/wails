@@ -475,6 +475,10 @@ func replacePlistFile(path string, content []byte) error {
 		if err := os.Chmod(path, 0o666); err != nil {
 			return err
 		}
+		if err := os.Rename(temporary, path); err != nil {
+			return errors.Join(err, os.Chmod(path, info.Mode().Perm()))
+		}
+		return nil
 	}
 	return os.Rename(temporary, path)
 }
