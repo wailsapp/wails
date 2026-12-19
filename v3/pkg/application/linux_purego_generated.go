@@ -104,6 +104,7 @@ var (
 	_native_gdk_toplevel_begin_resize                                   func(uintptr, int32, uintptr, int32, float64, float64, uint32)
 	_native_gdk_toplevel_get_state                                      func(uintptr) int32
 	_native_gdk_unicode_to_keyval                                       func(uint32) uint32
+	_native_gdk_x11_display_get_primary_monitor                         func(uintptr) uintptr
 	_native_gdk_x11_display_get_xdisplay                                func(uintptr) uintptr
 	_native_gdk_x11_surface_get_xid                                     func(uintptr) uint64
 	_native_gtk_accelerator_name                                        func(uint32, int32) uintptr
@@ -365,6 +366,7 @@ func registerGeneratedNativeFunctions() {
 	register(&_native_gdk_toplevel_begin_resize, libGtk, "gdk_toplevel_begin_resize")
 	register(&_native_gdk_toplevel_get_state, libGtk, "gdk_toplevel_get_state")
 	register(&_native_gdk_unicode_to_keyval, libGtk, "gdk_unicode_to_keyval")
+	registerOptional(&_native_gdk_x11_display_get_primary_monitor, libGtk, "gdk_x11_display_get_primary_monitor")
 	registerOptional(&_native_gdk_x11_display_get_xdisplay, libGtk, "gdk_x11_display_get_xdisplay")
 	registerOptional(&_native_gdk_x11_surface_get_xid, libGtk, "gdk_x11_surface_get_xid")
 	register(&_native_gtk_accelerator_name, libGtk, "gtk_accelerator_name")
@@ -1023,6 +1025,11 @@ func gdk_toplevel_get_state(p0 uintptr) int32 {
 //go:uintptrescapes
 func gdk_unicode_to_keyval(p0 uint32) uint32 {
 	return _native_gdk_unicode_to_keyval(p0)
+}
+
+//go:uintptrescapes
+func gdk_x11_display_get_primary_monitor(p0 uintptr) uintptr {
+	return _native_gdk_x11_display_get_primary_monitor(p0)
 }
 
 //go:uintptrescapes

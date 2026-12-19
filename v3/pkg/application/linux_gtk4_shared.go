@@ -226,6 +226,17 @@ func (a *linuxApp) hideAllWindows() {
 func (a *linuxApp) showAllWindows() {
 	for _, window := range a.getWindows() {
 		windowPresent(window)
+		// A position set while the window was hidden applies now, as in present().
+		a.windowMapLock.Lock()
+		id := a.windowMap[windowPointer(window)]
+		a.windowMapLock.Unlock()
+		if w, ok := globalApplication.Window.GetByID(id); ok {
+			if w, ok := w.(*WebviewWindow); ok {
+				if impl, ok := w.impl.(*linuxWebviewWindow); ok {
+					impl.applyPendingPosition()
+				}
+			}
+		}
 	}
 }
 

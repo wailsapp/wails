@@ -561,7 +561,7 @@ func getScreenByIndex(display uintptr, index int) *Screen {
 		return nil
 	}
 	defer g_object_unref(monitor)
-	return buildScreen(fmt.Sprintf("%d", index), monitor, index == 0)
+	return buildScreen(fmt.Sprintf("%d", index), monitor, index == primaryMonitorIndex(display))
 }
 
 func getScreens(app pointer) ([]*Screen, error) {
@@ -1284,20 +1284,33 @@ func runQuestionDialog(parent pointer, options *MessageDialog) int {
 func getPrimaryScreen() (*Screen, error) {
 	display := gdk_display_get_default()
 	monitors := gdk_display_get_monitors(display)
-	if monitors == 0 {
+	if monitors == 0 || g_list_model_get_n_items(monitors) == 0 {
 		return nil, fmt.Errorf("no monitors found")
 	}
-	count := g_list_model_get_n_items(monitors)
-	if count == 0 {
-		return nil, fmt.Errorf("no monitors found")
-	}
-	monitor := g_list_model_get_item(monitors, 0)
-	if monitor == 0 {
+	screen := getScreenByIndex(display, primaryMonitorIndex(display))
+	if screen == nil {
 		return nil, fmt.Errorf("failed to get primary monitor")
 	}
-	defer g_object_unref(monitor)
+	return screen, nil
+}
 
-	return buildScreen("0", monitor, true), nil
+// primaryMonitorIndex is the place of the primary monitor in GDK's list. GDK
+// does not move it to the front if the user makes another monitor primary. Only
+// X11 has a primary monitor; elsewhere the first one counts.
+func primaryMonitorIndex(display uintptr) int {
+	if !isX11Display(display) || _native_gdk_x11_display_get_primary_monitor == nil {
+		return 0
+	}
+	primary := gdk_x11_display_get_primary_monitor(display)
+	monitors := gdk_display_get_monitors(display)
+	for i := range int(g_list_model_get_n_items(monitors)) {
+		monitor := g_list_model_get_item(monitors, uint32(i))
+		g_object_unref(monitor)
+		if monitor == primary {
+			return i
+		}
+	}
+	return 0
 }
 
 func openDevTools(wv pointer) {
