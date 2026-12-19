@@ -1,0 +1,640 @@
+[
+  {
+    "name": "Position",
+    "method": 0,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "x": 10,
+        "y": 20
+      }
+    }
+  },
+  {
+    "name": "Center",
+    "method": 1,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.center()"
+      ]
+    }
+  },
+  {
+    "name": "Close",
+    "method": 2,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {}
+    }
+  },
+  {
+    "name": "DisableSizeConstraints",
+    "method": 3,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {}
+    }
+  },
+  {
+    "name": "EnableSizeConstraints",
+    "method": 4,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {}
+    }
+  },
+  {
+    "name": "Focus",
+    "method": 5,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.focus()"
+      ]
+    }
+  },
+  {
+    "name": "ForceReload",
+    "method": 6,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.forceReload()"
+      ]
+    }
+  },
+  {
+    "name": "Fullscreen",
+    "method": 7,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.fullscreen()"
+      ]
+    }
+  },
+  {
+    "name": "GetScreen",
+    "method": 8,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "Bounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "ID": "mock-screen",
+        "IsPrimary": true,
+        "Name": "Mock Screen",
+        "PhysicalBounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "PhysicalWorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "Rotation": 0,
+        "ScaleFactor": 1,
+        "Size": {
+          "Height": 1080,
+          "Width": 1920
+        },
+        "WorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "X": 0,
+        "Y": 0
+      },
+      "calls": [
+        "window:main.getScreen()"
+      ]
+    }
+  },
+  {
+    "name": "GetZoom",
+    "method": 9,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": 1.5
+    }
+  },
+  {
+    "name": "Height",
+    "method": 10,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": 600
+    }
+  },
+  {
+    "name": "Hide",
+    "method": 11,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.hide()"
+      ]
+    }
+  },
+  {
+    "name": "IsFocused",
+    "method": 12,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": true
+    }
+  },
+  {
+    "name": "IsFullscreen",
+    "method": 13,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": true
+    }
+  },
+  {
+    "name": "IsMaximised",
+    "method": 14,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": false
+    }
+  },
+  {
+    "name": "IsMinimised",
+    "method": 15,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": false
+    }
+  },
+  {
+    "name": "Maximise",
+    "method": 16,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.maximise()"
+      ]
+    }
+  },
+  {
+    "name": "Minimise",
+    "method": 17,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.minimise()"
+      ]
+    }
+  },
+  {
+    "name": "Name",
+    "method": 18,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "text/plain",
+      "body": "main"
+    }
+  },
+  {
+    "name": "OpenDevTools",
+    "method": 19,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.openDevTools()"
+      ]
+    }
+  },
+  {
+    "name": "RelativePosition",
+    "method": 20,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "x": 10,
+        "y": 20
+      }
+    }
+  },
+  {
+    "name": "Reload",
+    "method": 21,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.reload()"
+      ]
+    }
+  },
+  {
+    "name": "Resizable",
+    "method": 22,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": true
+    }
+  },
+  {
+    "name": "Restore",
+    "method": 23,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.unminimise()"
+      ]
+    }
+  },
+  {
+    "name": "SetPosition",
+    "method": 24,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'x'"
+    }
+  },
+  {
+    "name": "SetAlwaysOnTop",
+    "method": 25,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'alwaysOnTop'"
+    }
+  },
+  {
+    "name": "SetBackgroundColour",
+    "method": 26,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'r'"
+    }
+  },
+  {
+    "name": "SetFrameless",
+    "method": 27,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'frameless'"
+    }
+  },
+  {
+    "name": "SetFullscreenButtonEnabled",
+    "method": 28,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'enabled'"
+    }
+  },
+  {
+    "name": "SetMaxSize",
+    "method": 29,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'width'"
+    }
+  },
+  {
+    "name": "SetMinSize",
+    "method": 30,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'width'"
+    }
+  },
+  {
+    "name": "SetRelativePosition",
+    "method": 31,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'x'"
+    }
+  },
+  {
+    "name": "SetResizable",
+    "method": 32,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'resizable'"
+    }
+  },
+  {
+    "name": "SetSize",
+    "method": 33,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'width'"
+    }
+  },
+  {
+    "name": "SetTitle",
+    "method": 34,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'title'"
+    }
+  },
+  {
+    "name": "SetZoom",
+    "method": 35,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'zoom'"
+    }
+  },
+  {
+    "name": "Show",
+    "method": 36,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.show()"
+      ]
+    }
+  },
+  {
+    "name": "Size",
+    "method": 37,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "height": 600,
+        "width": 800
+      }
+    }
+  },
+  {
+    "name": "ToggleFullscreen",
+    "method": 38,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.unfullscreen()"
+      ]
+    }
+  },
+  {
+    "name": "ToggleMaximise",
+    "method": 39,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.unmaximise()"
+      ]
+    }
+  },
+  {
+    "name": "ToggleFrameless",
+    "method": 40,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setFrameless(true)"
+      ]
+    }
+  },
+  {
+    "name": "UnFullscreen",
+    "method": 41,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {}
+    }
+  },
+  {
+    "name": "UnMaximise",
+    "method": 42,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {}
+    }
+  },
+  {
+    "name": "UnMinimise",
+    "method": 43,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {}
+    }
+  },
+  {
+    "name": "Width",
+    "method": 44,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": 800
+    }
+  },
+  {
+    "name": "Zoom",
+    "method": 45,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.zoom()"
+      ]
+    }
+  },
+  {
+    "name": "ZoomIn",
+    "method": 46,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.zoomIn()"
+      ]
+    }
+  },
+  {
+    "name": "ZoomOut",
+    "method": 47,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.zoomOut()"
+      ]
+    }
+  },
+  {
+    "name": "ZoomReset",
+    "method": 48,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.zoomReset()"
+      ]
+    }
+  },
+  {
+    "name": "SnapAssist",
+    "method": 49,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.snapAssist()"
+      ]
+    }
+  },
+  {
+    "name": "Print",
+    "method": 51,
+    "args": "{}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.print()"
+      ]
+    }
+  },
+  {
+    "name": "SetScreen",
+    "method": 52,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'screenID'"
+    }
+  },
+  {
+    "name": "unknown",
+    "method": 999,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: Unknown method 999"
+    }
+  }
+]

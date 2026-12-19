@@ -496,7 +496,8 @@ Tool commands provide utilities for development and debugging. All tool commands
 
 ### `tool checkport`
 
-Checks if a port is open. Useful for testing if vite is running.
+Checks whether a TCP port is open. Useful for testing if Vite is running.
+HTTP and HTTPS URLs use ports 80 and 443 unless an explicit port is provided.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `-port` | Port to check | `9245` |
-| `-host` | Host to check | `localhost` |
+| `-u` | URL to check |  |
+| `-h` | Host to check | `localhost` |
+| `-p` | Port to check (required without `-u`) |  |
 
 ### `tool watcher`
 
@@ -663,7 +665,23 @@ wails3 tool has-cc
 
 ## Update Commands
 
-Update commands help manage and update project assets. All update commands use the base command: `wails3 update <command>`.
+Update commands manage the CLI installation and project assets.
+
+### `update`
+
+Updates the running CLI in place, including installations outside the default Go binary directory.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+Stable versions default to stable updates. Versions with a prerelease suffix (including beta, RC, and dev builds) default to nightly updates, which use the latest `vX.Y.0-nightly.DATE` tag. The two channel flags cannot be combined. Explicitly switching channels can install a lower version; automatic updates never downgrade. An unavailable channel produces an error without changing the installed CLI.
+
+The command requires Go and write access to the CLI's installation directory. It builds a replacement in a temporary directory beside the executable, preserves permissions, and then replaces the original. Launching through a symlink updates its target. Failed builds leave the original executable intact. On Windows, replacement renames the running image aside and rolls back if installing the new binary fails; a locked backup is cleaned up by a subsequent update.
+
+This updates the CLI installation. Update your project's Wails dependency separately when needed. The `update cli` and `update build-assets` subcommands remain available.
 
 ### `update cli`
 

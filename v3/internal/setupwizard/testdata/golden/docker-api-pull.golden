@@ -1,0 +1,36 @@
+{"status":"Pulling from wailsapp/wails-cross","id":""}
+  0% "Connecting" total=0 done=0 layers=0/0
+{"status":"Pulling fs layer","id":"a"}
+  0% "Preparing 1 layers" total=0 done=0 layers=0/1
+{"status":"Pulling fs layer","id":"b"}
+  0% "Preparing 2 layers" total=0 done=0 layers=0/2
+{"status":"Downloading","id":"a","progressDetail":{"current":524288,"total":1048576}}
+  45% "0.5 MB/1 MB" total=1048576 done=524288 layers=0/2
+{"status":"Downloading","id":"b","progressDetail":{"current":1048576,"total":3145728}}
+  33% "2 MB/4 MB" total=4194304 done=1572864 layers=0/2
+{"status":"Download complete","id":"a"}
+  45% "2 MB/4 MB" total=4194304 done=2097152 layers=0/2
+{"status":"Download complete","id":"b"}
+  90% "Extracting" total=4194304 done=4194304 layers=0/2
+{"status":"Extracting","id":"a","progressDetail":{"current":524288,"total":1048576}}
+  95% "Extracting" total=4194304 done=4194304 layers=0/2
+{"status":"Pull complete","id":"a"}
+  100% "Extracting" total=4194304 done=4194304 layers=1/2
+{"status":"Already exists","id":"c"}
+  100% "Extracting" total=4194304 done=4194304 layers=2/3
+{"status":"Pull complete","id":"b"}
+  100% "Finalizing" total=4194304 done=4194304 layers=3/3
+request: POST /v1.44/images/create?fromImage=ghcr.io/wailsapp/wails-cross&tag=latest
+final: complete 100% "Complete" built=true size="1.2GB"
+logs:
+ Pulling from wailsapp/wails-cross 
+a Pulling fs layer 
+b Pulling fs layer 
+a Downloading 
+b Downloading 
+a Download complete 
+b Download complete 
+a Extracting 
+a Pull complete 
+c Already exists 
+b Pull complete 

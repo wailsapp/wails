@@ -1,0 +1,45 @@
+{
+  "cancel": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {}
+  },
+  "cancel empty id": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid binding call: missing argument 'call-id'"
+  },
+  "cancel missing id": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid binding call: missing argument 'call-id'"
+  },
+  "cancel unknown": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {}
+  },
+  "cancelled call": {
+    "status": 422,
+    "contentType": "application/json",
+    "body": {
+      "cause": {},
+      "kind": "RuntimeError",
+      "message": "context canceled"
+    }
+  },
+  "duplicate call id": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid binding call: ambiguous call id: a"
+  },
+  "window cancelled": {
+    "status": 422,
+    "contentType": "application/json",
+    "body": {
+      "cause": {},
+      "kind": "RuntimeError",
+      "message": "context canceled"
+    }
+  }
+}

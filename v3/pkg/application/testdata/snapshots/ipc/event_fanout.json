@@ -1,0 +1,5 @@
+[
+  "window:main.execJS(\"if(window._wails\\u0026\\u0026window._wails.dispatchWailsEvent){var w=window._wails;if(w.__eq){w.__eq=w.__eq.then(function(){w.dispatchWailsEvent({\\\"name\\\":\\\"both\\\",\\\"data\\\":null});}).catch(function(){});}else{w.dispatchWailsEvent({\\\"name\\\":\\\"both\\\",\\\"data\\\":null});}}\")",
+  "window:second.execJS(\"if(window._wails\\u0026\\u0026window._wails.dispatchWailsEvent){var w=window._wails;if(w.__eq){w.__eq=w.__eq.then(function(){w.dispatchWailsEvent({\\\"name\\\":\\\"both\\\",\\\"data\\\":null});}).catch(function(){});}else{w.dispatchWailsEvent({\\\"name\\\":\\\"both\\\",\\\"data\\\":null});}}\")",
+  "window:main.execJS(\"if(window._wails\\u0026\\u0026window._wails.dispatchWailsEvent){var w=window._wails;if(w.__eq){w.__eq=w.__eq.then(function(){w.dispatchWailsEvent({\\\"name\\\":\\\"after destroy\\\",\\\"data\\\":null});}).catch(function(){});}else{w.dispatchWailsEvent({\\\"name\\\":\\\"after destroy\\\",\\\"data\\\":null});}}\")"
+]

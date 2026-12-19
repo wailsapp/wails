@@ -28,6 +28,35 @@ _/
 
 ## [Unreleased]
 
+## v3.2.0-nightly.20261216 - 2026-12-16
+
+## Added
+- generate Linux hicolor icons in [PR](https://github.com/wailsapp/wails/pull/6180) by @leaanthony
+- add AllowSingleSignOnUsingOSPrimaryAccount option for WebView2 in [PR](https://github.com/wailsapp/wails/pull/6612) by @Grantmartin2002
+- wails3 update replaces the running CLI and keeps its channel in [PR](https://github.com/wailsapp/wails/pull/6702) by @taliesin-ai
+
+## Changed
+- [WEP] WebView2 single sign-on with the Windows account in [PR](https://github.com/wailsapp/wails/pull/6611) by @Grantmartin2002
+
+## Fixed
+- fix two startup panics on 32-bit Windows (GOARCH=386) in [PR](https://github.com/wailsapp/wails/pull/5836) by @gilad-ch
+- make GTK4 windows transparent when the background is not solid in [PR](https://github.com/wailsapp/wails/pull/6197) by @AlbinoGeek
+- release the single-instance lock at the start of shutdown in [PR](https://github.com/wailsapp/wails/pull/6240) by @AlbinoGeek
+- run without single instance when the session bus is unavailable instead of exiting in [PR](https://github.com/wailsapp/wails/pull/6281) by @AlbinoGeek
+- run without notifications on Linux when the session bus is unavailable in [PR](https://github.com/wailsapp/wails/pull/6282) by @AlbinoGeek
+- run shutdown hooks when the last window closes in [PR](https://github.com/wailsapp/wails/pull/6507) by @DangTAnh
+- detect NVIDIA's driver inside a Flatpak, whose /sys has no module/ in [PR](https://github.com/wailsapp/wails/pull/6526) by @AlbinoGeek
+- prevent window centering from stealing focus in [PR](https://github.com/wailsapp/wails/pull/6557) by @MeshyIce
+- stop two flaky dev session tests failing on macOS in [PR](https://github.com/wailsapp/wails/pull/6579) by @AlbinoGeek
+- open http(s) links whose path or query contains a semicolon in [PR](https://github.com/wailsapp/wails/pull/6582) by @AlbinoGeek
+- fix data race between SetResizable and window event hooks in [PR](https://github.com/wailsapp/wails/pull/6601) by @xmasdev
+- keep the system tray tooltip after an icon update in [PR](https://github.com/wailsapp/wails/pull/6606) by @jasikpark
+- destroy every window synchronously when the app quits in [PR](https://github.com/wailsapp/wails/pull/6615) by @wayneforrest
+- dispatch Menu.Update onto the main thread in [PR](https://github.com/wailsapp/wails/pull/6651) by @aloneangel45
+- rename StatusItemController to WailsStatusItemController in [PR](https://github.com/wailsapp/wails/pull/6664) by @cyriltovena
+- Fixes Linux packages (deb, rpm, archlinux) built by the wake pipeline. They failed with `"./build/linux/icons/16x16.png": file does not exist`. in [PR](https://github.com/wailsapp/wails/pull/6693) by @taliesin-ai
+- wails3 tool checkport uses ports 80 and 443 for URLs without a port in [PR](https://github.com/wailsapp/wails/pull/6701) by @taliesin-ai
+
 ## v3.2.0-nightly.20261205 - 2026-12-05
 
 ## Fixed
