@@ -40,9 +40,10 @@ concurrency:
 
 jobs:
   # The workflow runs on every PR so that "v3 Build Results" always reports and
-  # can be a required check. PRs from authors with write access get quick CI;
-  # other PRs and every merge queue run get the full suite, so nothing reaches
-  # master or releases/** without it. Manual and workflow_call runs get the
+  # can be a required check. PRs into the default branch from authors with
+  # write access get quick CI; the merge queue, other PRs and every PR into
+  # releases/** (which cannot use a merge queue) get the full suite, so
+  # nothing merges without it. Manual and workflow_call runs get the
   # full suite unless they pass full: false. The test jobs only run when v3
   # changed; otherwise they are skipped and the results job passes.
   changes:
@@ -71,6 +72,10 @@ jobs:
               full = true;
             } else if (context.eventName !== 'pull_request') {
               full = process.env.REQUEST_FULL !== 'false';
+            } else if (context.payload.pull_request.base.ref !== context.payload.repository.default_branch) {
+              // Merge queues only cover the default branch, so PRs into
+              // releases/** must pass the full suite before merging.
+              full = true;
             } else {
               // The author decides eligibility, never the actor who reruns CI.
               let maintainer = false;

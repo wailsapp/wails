@@ -32,7 +32,8 @@ class ReleaseCI(unittest.TestCase):
 const assert = require('node:assert/strict');
 const context = {eventName: process.env.TEST_EVENT, actor: 'maintainer-rerunning-ci',
   repo: {owner: 'wailsapp', repo: 'wails'},
-  payload: {pull_request: {user: {login: 'pr-author'}}}};
+  payload: {repository: {default_branch: 'master'},
+    pull_request: {user: {login: 'pr-author'}, base: {ref: process.env.TEST_BASE}}}};
 const core = {setOutput: (k, v) => console.log(JSON.stringify(v)), warning: () => {}, info: () => {}};
 const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
   assert.equal(context.eventName, 'pull_request');
@@ -41,20 +42,22 @@ const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
   return {data: {permission: process.env.TEST_PERMISSION}};
 }}}};
 '''
-        cases = [('pull_request', permission, '', permission not in ['admin', 'maintain', 'write'])
+        # (event, PR base branch, author permission, requested full input, expected full)
+        cases = [('pull_request', 'master', permission, '', permission not in ['admin', 'maintain', 'write'])
                  for permission in ['admin', 'maintain', 'write', 'read', 'triage', 'none', 'error']]
         cases += [
-            ('merge_group', 'write', '', True),
-            ('workflow_dispatch', '', 'true', True),
-            ('workflow_dispatch', '', 'false', False),
-            ('workflow_call', '', 'true', True),
-            ('workflow_call', '', 'false', False),
-            ('workflow_call', '', '', True),
+            ('pull_request', 'releases/3.1', 'write', '', True),
+            ('merge_group', '', 'write', '', True),
+            ('workflow_dispatch', '', '', 'true', True),
+            ('workflow_dispatch', '', '', 'false', False),
+            ('workflow_call', '', '', 'true', True),
+            ('workflow_call', '', '', 'false', False),
+            ('workflow_call', '', '', '', True),
         ]
-        for event, permission, request_full, expected in cases:
-            with self.subTest(event=event, permission=permission, request_full=request_full):
+        for event, base, permission, request_full, expected in cases:
+            with self.subTest(event=event, base=base, permission=permission, request_full=request_full):
                 result = subprocess.run(['node', '-e', harness + '(async () => {\n' + script + '\n})()'],
-                                        env={**os.environ, 'TEST_EVENT': event, 'TEST_PERMISSION': permission,
+                                        env={**os.environ, 'TEST_EVENT': event, 'TEST_BASE': base, 'TEST_PERMISSION': permission,
                                              'REQUEST_FULL': request_full},
                                         capture_output=True, text=True, check=True)
                 self.assertEqual(json.loads(result.stdout), expected)
