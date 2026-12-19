@@ -108,3 +108,76 @@ func TestSystemTrayClearedTooltipFallsBackToLabel(t *testing.T) {
 		t.Fatalf("tooltipOrLabel() = %q, want %q", got, "label")
 	}
 }
+
+// mainLoopApp runs what is dispatched to the main thread on one goroutine,
+// in order, as the real main loop does. No caller is ever on that thread.
+type mainLoopApp struct {
+	platformApp
+	ids chan uint
+}
+
+func (*mainLoopApp) isOnMainThread() bool { return false }
+
+func (m *mainLoopApp) dispatchOnMainThread(id uint) { m.ids <- id }
+
+func (m *mainLoopApp) loop() {
+	for id := range m.ids {
+		mainThreadFunctionStoreLock.Lock()
+		fn := mainThreadFunctionStore[id]
+		delete(mainThreadFunctionStore, id)
+		mainThreadFunctionStoreLock.Unlock()
+		fn()
+	}
+}
+
+// recordingTrayImpl records the menu run read and every menu set after it.
+type recordingTrayImpl struct {
+	systemTrayImpl
+	tray  *SystemTray
+	atRun *Menu
+	set   []*Menu
+}
+
+func (r *recordingTrayImpl) run()               { r.atRun = r.tray.menu }
+func (r *recordingTrayImpl) setMenu(menu *Menu) { r.set = append(r.set, menu) }
+
+// A SetMenu racing Run's start always reaches the tray: either run reads
+// the stored menu, or the menu is set on the tray after run.
+func TestSystemTraySetMenuRacingRunReachesTheTray(t *testing.T) {
+	loop := &mainLoopApp{ids: make(chan uint)}
+	prev := globalApplication
+	globalApplication = &App{impl: loop}
+	loopDone := make(chan struct{})
+	go func() {
+		defer close(loopDone)
+		loop.loop()
+	}()
+	t.Cleanup(func() {
+		close(loop.ids)
+		<-loopDone
+		globalApplication = prev
+	})
+
+	for i := 0; i < 200; i++ {
+		tray := newSystemTray(1)
+		impl := &recordingTrayImpl{tray: tray}
+		menu := NewMenu()
+		done := make(chan struct{})
+		go func() {
+			tray.SetMenu(menu)
+			close(done)
+		}()
+		InvokeSync(func() {
+			tray.attach(impl)
+			tray.impl.run()
+		})
+		<-done
+		got := impl.atRun == menu
+		for _, m := range impl.set {
+			got = got || m == menu
+		}
+		if !got {
+			t.Fatalf("run %d: the menu set while the tray started never reached it", i)
+		}
+	}
+}

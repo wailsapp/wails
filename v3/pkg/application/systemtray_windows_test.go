@@ -3,6 +3,7 @@
 package application
 
 import (
+	"runtime"
 	"testing"
 
 	"github.com/wailsapp/wails/v3/pkg/w32"
@@ -11,6 +12,10 @@ import (
 // messageWindow makes a message-only window standing in for the tray's own.
 func messageWindow(t *testing.T) w32.HWND {
 	t.Helper()
+	// DestroyWindow only works on the thread that made the window: keep the
+	// test on it until the window is gone (cleanups run last-in first-out).
+	runtime.LockOSThread()
+	t.Cleanup(runtime.UnlockOSThread)
 	hwnd := w32.CreateWindowEx(0, w32.MustStringToUTF16Ptr("STATIC"), nil, 0, 0, 0, 0, 0,
 		w32.HWND_MESSAGE, 0, 0, nil)
 	if hwnd == 0 {
@@ -67,5 +72,27 @@ func TestTrayMenuRebuiltTakesTheTrayWindow(t *testing.T) {
 	}
 	if popup.parent != s.hwnd {
 		t.Fatalf("popup owner = %#x, want the tray window %#x", popup.parent, s.hwnd)
+	}
+}
+
+// Clearing the menu of a running tray destroys its popup instead of building
+// one from nil, which panicked and ended the app.
+func TestTrayMenuClearedOnALiveWindow(t *testing.T) {
+	s := &windowsSystemTray{parent: &SystemTray{}, hwnd: messageWindow(t)}
+	s.setMenu(trayMenu())
+	if s.menu == nil {
+		t.Fatal("no popup made")
+	}
+	s.setMenu(nil)
+	if s.menu != nil {
+		t.Fatal("the popup was kept after the menu was cleared")
+	}
+	s.setMenu(trayMenu())
+	if s.menu == nil {
+		t.Fatal("no popup made for a menu set again")
+	}
+	t.Cleanup(s.menu.Destroy)
+	if s.menu.parent != s.hwnd {
+		t.Fatalf("popup owner = %#x, want the tray window %#x", s.menu.parent, s.hwnd)
 	}
 }

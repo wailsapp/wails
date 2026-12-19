@@ -520,6 +520,14 @@ func (s *windowsSystemTray) updateMenu(menu *Menu) {
 		s.menu.requestUpdate()
 		return
 	}
+	if menu == nil {
+		// Clearing the menu: building a popup from nil would panic.
+		if s.menu != nil {
+			s.menu.Destroy()
+			s.menu = nil
+		}
+		return
+	}
 	if s.menu != nil {
 		s.menu.Destroy()
 	}

@@ -81,6 +81,7 @@ type systemTrayImpl interface {
 type SystemTray struct {
 	id           uint
 	textLock     sync.RWMutex // guards label and tooltip
+	implLock     sync.Mutex   // guards impl, and menu while impl is unset
 	label        string
 	tooltip      string
 	icon         []byte
@@ -155,9 +156,17 @@ func (s *SystemTray) Run() {
 	// before the native tray exists (on Windows, a popup made then keeps no
 	// owner window and never opens).
 	InvokeSync(func() {
-		s.impl = makeSystemTrayImpl(s)
+		s.attach(makeSystemTrayImpl(s))
 		s.impl.run()
 	})
+}
+
+// attach sets impl under implLock: a SetMenu either stored its menu before,
+// and run reads it, or sees impl set and goes to the main thread after run.
+func (s *SystemTray) attach(impl systemTrayImpl) {
+	s.implLock.Lock()
+	s.impl = impl
+	s.implLock.Unlock()
 }
 
 func (s *SystemTray) applySmartDefaults() {
@@ -271,14 +280,17 @@ func (s *SystemTray) SetDarkModeIcon(icon []byte) *SystemTray {
 }
 
 func (s *SystemTray) SetMenu(menu *Menu) *SystemTray {
+	s.implLock.Lock()
 	if s.impl == nil {
 		s.menu = menu
-	} else {
-		InvokeSync(func() {
-			s.menu = menu
-			s.impl.setMenu(menu)
-		})
+		s.implLock.Unlock()
+		return s
 	}
+	s.implLock.Unlock()
+	InvokeSync(func() {
+		s.menu = menu
+		s.impl.setMenu(menu)
+	})
 	return s
 }
 
