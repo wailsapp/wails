@@ -21,6 +21,9 @@ func detectCompositor() string {
 	if os.Getenv("I3SOCK") != "" {
 		return "i3"
 	}
+	if os.Getenv("NIRI_SOCKET") != "" {
+		return "niri"
+	}
 	if desktop := os.Getenv("XDG_CURRENT_DESKTOP"); desktop != "" {
 		return strings.ToLower(desktop)
 	}
@@ -30,7 +33,7 @@ func detectCompositor() string {
 func detectFocusFollowsMouse() bool {
 	compositor := detectCompositor()
 	switch compositor {
-	case "hyprland", "sway", "i3":
+	case "hyprland", "sway", "i3", "niri":
 		return true
 	}
 	return false
