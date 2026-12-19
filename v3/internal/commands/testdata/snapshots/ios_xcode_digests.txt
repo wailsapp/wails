@@ -15,6 +15,6 @@ main/Assets.xcassets/AppIcon.appiconset/icon-60@3x.png png 180x180
 main/Assets.xcassets/AppIcon.appiconset/icon-76.png png 76x76
 main/Assets.xcassets/AppIcon.appiconset/icon-76@2x.png png 152x152
 main/Assets.xcassets/AppIcon.appiconset/icon-83.5@2x.png png 167x167
-main/Info.plist 62c26dbf4ad380ffa5e0ce5efa49621a70cb43485ead566208b7ec4a9b65a2ef
+main/Info.plist 244d14e5f03283964ec473964858d31ebac14f0eb6e01c88e831eae756b8441c
 main/LaunchScreen.storyboard 32622b753a71680137d5c276682486a22714fdb374741dfa9c4264c56d468283
 main/main.m 321016670837679b8d7dd0e96f026449ddbcdd8678e0b4008f8779c28f4fc922
