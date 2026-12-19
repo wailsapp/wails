@@ -240,6 +240,8 @@ class Generation(unittest.TestCase):
             26: ('Rename Foo.<!-- x --> Keep <!-- and Bar.', 'Rename Foo. Keep &lt;!-- and Bar.'),
             24: ('A single ` tick <b>', 'A single ` tick &lt;b&gt;'),
             30: ('Remove `old\n#123 <!-- x -->\nnew`, caf\u00e9@someone.', 'Remove <code>old &#35;123 &#60;&#33;&#45;&#45; x &#45;&#45;&#62; new</code>, caf\u00e9&#64;someone.'),
+            32: ('Remove `old\n#\u00a0x <!-- x -->\n    ## y` now.', 'Remove <code>old &#35; x &#60;&#33;&#45;&#45; x &#45;&#45;&#62; &#35;&#35; y</code> now.'),
+            33: ('Write `[a@b](https://github.com/c)`.', 'Write <code>&#91;a&#64;b&#93;&#40;https&#58;&#47;&#47;github&#46;com&#47;c&#41;</code>.'),
             18: ('Rename Foo.\n  ## Notes\nNot this.', 'Rename Foo.'),
             19: ('Rename Foo.\n#\tNotes\nNot this.', 'Rename Foo.'),
             20: ('Rename Foo.\n##\nNot this.', 'Rename Foo.'),

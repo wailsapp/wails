@@ -28,7 +28,7 @@ COMMENT_OR_CODE = re.compile(
     r'<!--.*?-->'
     r'|^[ \t]*(?:(`{3,})(?!`)[^`\n]*(?:\n(?:.*?\n)??[ \t]*\1`*[ \t]*$|\n.*\Z|\Z)'
     r'|(~{3,})(?!~)[^\n]*(?:\n(?:.*?\n)??[ \t]*\2~*[ \t]*$|\n.*\Z|\Z))'
-    r'|\\[\\`]|(?P<span>(?P<ticks>`+)(?!`)(?:[^\n]|\n(?![ \t]*(?:\n|#{1,6}(?:\s|\Z))))*?(?<!`)(?P=ticks)(?!`)|`+)', re.M | re.S)
+    r'|\\[\\`]|(?P<span>(?P<ticks>`+)(?!`)(?:[^\n]|\n(?![ \t]*\n| {0,3}#{1,6}(?:[ \t\n]|\Z)))*?(?<!`)(?P=ticks)(?!`)|`+)', re.M | re.S)
 # The @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
 GITHUB_NAME = r'(?<![A-Za-z0-9_./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![A-Za-z0-9_/-]))'
 # The text of a note. First what stays as it is: an escaped backslash or backtick, a
@@ -44,7 +44,7 @@ NOTE_ESCAPES = {'](': '] (', '&': '&amp;', '<': '&lt;', '>': '&gt;', '@': '&#64;
 LONE_TICKS = re.compile(r'(\\[\\`]|(`+)(?!`).*?(?<!`)\2(?!`))|`+')
 # Code with one of these would end a comment, an archive section or a credit in the
 # tools that read the notes as text: release.go, sync_archive and SponsorKit.
-TOOL_MARK = re.compile(r'<!--|-->|## \[Unreleased|' + GITHUB_NAME)
+TOOL_MARK = re.compile(r'<!--|-->|## \[Unreleased|\]\(https?://(?:www\.)?github\.com/|' + GITHUB_NAME)
 # The address of a reference link such as [guide][g].
 LINK_ADDRESS = re.compile(r'^ {0,3}\[([^\[\]\n]+)\]:[ \t]*\n?[ \t]*(\S+)', re.M)
 # GitHub refuses a release text over 125,000 characters, and release.go adds a few
