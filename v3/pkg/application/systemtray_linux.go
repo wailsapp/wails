@@ -522,13 +522,19 @@ func (s *linuxSystemTray) setIcon(icon []byte) {
 		globalApplication.error("systray error: failed to convert icon to PX: %w", err)
 		return
 	}
-	s.props.SetMust("org.kde.StatusNotifierItem", "IconPixmap", []PX{iconPx})
-
-	if s.conn == nil {
+	// destroy closes the connection, and nothing can be sent after that.
+	s.itemMapLock.RLock()
+	conn, props := s.conn, s.props
+	s.itemMapLock.RUnlock()
+	if conn == nil || props == nil {
+		return
+	}
+	if err := props.Set("org.kde.StatusNotifierItem", "IconPixmap", dbus.MakeVariant([]PX{iconPx})); err != nil {
+		globalApplication.error("systray error: failed to set IconPixmap prop: %w", err)
 		return
 	}
 
-	err = notifier.Emit(s.conn, &notifier.StatusNotifierItem_NewIconSignal{
+	err = notifier.Emit(conn, &notifier.StatusNotifierItem_NewIconSignal{
 		Path: itemPath,
 		Body: &notifier.StatusNotifierItem_NewIconSignalBody{},
 	})
