@@ -1401,11 +1401,10 @@ func (w *macosWebviewWindow) centerOnScreen(screen *Screen) {
 func (w *macosWebviewWindow) setPositionOnScreen(x, y int, screenID string) {
 	runOnMain(func() {
 		target := screenByID(screenID)
-		scale := get[CGFloat](target, "backingScaleFactor")
 		vf := get[NSRect](target, "visibleFrame")
 		frame := get[NSRect](w.win(), "frame")
-		newX := vf.Origin.X + CGFloat(x)/scale
-		newY := vf.Origin.Y + vf.Size.Height - frame.Size.Height - CGFloat(y)/scale
+		newX := vf.Origin.X + CGFloat(x)
+		newY := vf.Origin.Y + vf.Size.Height - frame.Size.Height - CGFloat(y)
 		w.win().send("setFrameOrigin:", CGPoint{X: newX, Y: newY})
 	})
 }
