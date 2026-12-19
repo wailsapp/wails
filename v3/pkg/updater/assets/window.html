@@ -683,7 +683,15 @@ body {
   if (els.btnRemind)  els.btnRemind.addEventListener ("click", function () { Events.Emit("wails:updater:user:remind"); });
   if (els.btnCancel)  els.btnCancel.addEventListener ("click", function () { Events.Emit("wails:updater:user:cancel"); });
   if (els.btnRestart) els.btnRestart.addEventListener("click", function () { Events.Emit("wails:updater:user:restart"); });
-  if (els.btnRetry)   els.btnRetry.addEventListener  ("click", function () { Events.Emit("wails:updater:user:install"); });
+  /* Try Again starts a new attempt: clear the error latch and the rank
+     before asking for it, or the new attempt's events would all be
+     rejected and the window would stay on Update Failed. The out-of-order
+     guard still applies within the new attempt. */
+  if (els.btnRetry)   els.btnRetry.addEventListener  ("click", function () {
+    errored = false;
+    rank = 0;
+    Events.Emit("wails:updater:user:install");
+  });
 
   /* Wails queues ExecJS calls (including dispatchWailsEvent pushes) until
      the page invokes "wails:runtime:ready" — see HandleMessage in

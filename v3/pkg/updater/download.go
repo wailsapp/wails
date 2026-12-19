@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"hash"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"time"
@@ -29,9 +30,7 @@ func (u *Updater) download(ctx context.Context, p Provider, rel *Release) (path,
 	if err != nil {
 		return "", "", fmt.Errorf("updater: resolve self: %w", err)
 	}
-	// Stage beside the target so the helper's swap is a same-filesystem
-	// rename; os.TempDir is often a tmpfs.
-	dir, err = os.MkdirTemp(filepath.Dir(target), "wails-update-*")
+	dir, err = makeStagingDir(target)
 	if err != nil {
 		return "", "", fmt.Errorf("updater: staging dir: %w", err)
 	}
@@ -214,4 +213,30 @@ func (c *countingWriter) Write(p []byte) (int, error) {
 		c.onWrite(n)
 	}
 	return n, err
+}
+
+// makeStagingDir creates the wails-update-* directory the download is staged
+// in.
+//
+// It goes beside target first, so the helper's swap is a same-filesystem
+// rename: os.TempDir is often a tmpfs. When the target's directory refuses
+// the entry, the staging dir falls back to os.TempDir instead of failing the
+// whole update. On macOS that is the common case of a standard (non-admin)
+// user running an app installed in /Applications, which is root:admin 0775.
+// The download, verification and extraction then still succeed: the helper's
+// cross-device copy fallback covers the swap when it can write the target,
+// and an application that installs through an elevated path of its own has a
+// payload at DownloadedPath to work from.
+//
+// Only a permission error falls back. Any other failure is returned as is.
+func makeStagingDir(target string) (string, error) {
+	dir, err := os.MkdirTemp(filepath.Dir(target), "wails-update-*")
+	if err == nil || !errors.Is(err, fs.ErrPermission) {
+		return dir, err
+	}
+	dir, tmpErr := os.MkdirTemp("", "wails-update-*")
+	if tmpErr != nil {
+		return "", errors.Join(err, tmpErr)
+	}
+	return dir, nil
 }

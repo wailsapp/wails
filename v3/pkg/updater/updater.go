@@ -412,8 +412,10 @@ func (u *Updater) CheckAndInstall(ctx context.Context) error {
 //
 // Returns ErrNotReady if DownloadAndInstall has not produced an installed
 // artifact yet, and ErrRestartPending if an earlier Restart has already
-// started a helper. If the helper spawn fails the error is surfaced and Quit
-// is not called — the caller's process stays alive on the old binary.
+// started a helper. If the target's directory is not writable (the error
+// wraps fs.ErrPermission, and EventError is emitted) or the helper spawn
+// fails, the error is surfaced and Quit is not called — the caller's process
+// stays alive on the old binary, with the update still staged.
 //
 // On success Restart returns once the helper has started and Quit has been
 // dispatched. The caller's process will exit asynchronously as the host's
@@ -455,6 +457,17 @@ func (u *Updater) Restart(_ context.Context) error {
 	u.mu.Unlock()
 
 	target := bundleTarget(self)
+	// The helper backs the target up beside itself and swaps it in place, so
+	// it must be able to create entries in the target's directory. When that
+	// is refused, say so now, while the application is still running, instead
+	// of quitting into a helper that can only relaunch the original. The
+	// staged payload stays reachable through DownloadedPath for an application
+	// that installs through an elevated path of its own.
+	if err := checkInstallDirWritable(target); err != nil {
+		u.reclaimStaging(ownedDir)
+		u.host.Emit(EventError, ErrorInfo{Stage: StageInstall, Message: err.Error()})
+		return err
+	}
 	// Include PID so concurrent helpers (e.g. test runs, multiple installed
 	// Wails apps updating at the same time) don't truncate each other's logs.
 	logPath := filepath.Join(os.TempDir(), fmt.Sprintf("wails-update-%d.log", os.Getpid()))
