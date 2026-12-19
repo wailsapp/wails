@@ -120,6 +120,16 @@ func nextDialogRequestID() uint {
 	return uint(dialogRequestCounter)
 }
 
+// radioItemEnabled says whether a radio item may become its group's selection.
+// The items of a group share one action, so a disabled item cannot disable the
+// action: its shortcut still arrives, and the action handler must ignore it.
+func radioItemEnabled(id uint) bool {
+	gtkSignalToMenuItemLock.RLock()
+	item, ok := gtkSignalToMenuItem[id]
+	gtkSignalToMenuItemLock.RUnlock()
+	return !ok || item.Enabled()
+}
+
 // menuItemActivatedByID reports a click, toggle or radio selection of the menu
 // item registered under id. Both backends call it from their GTK action handler.
 func menuItemActivatedByID(id uint) {

@@ -243,6 +243,14 @@ func menuActionActivated(id C.guint) {
 	menuItemActivatedByID(uint(id))
 }
 
+//export menuRadioItemEnabled
+func menuRadioItemEnabled(id C.guint) C.gboolean {
+	if radioItemEnabled(uint(id)) {
+		return C.gboolean(1)
+	}
+	return C.gboolean(0)
+}
+
 func menuNewSection() pointer {
 	return pointer(C.g_menu_new())
 }

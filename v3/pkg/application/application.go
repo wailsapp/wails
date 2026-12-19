@@ -8,6 +8,7 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
 	"runtime"
 	"slices"
@@ -400,13 +401,23 @@ func (r *webViewAssetRequest) Header() (http.Header, error) {
 
 	hh := h.Clone()
 	hh.Set(webViewRequestHeaderWindowId, strconv.FormatUint(uint64(r.windowId), 10))
-	// The ID is always the requesting window's. A name the page sent is kept:
-	// it names the window a runtime call targets (Window.Get(name) in the
-	// frontend), and overwriting it made every such call act on the caller.
-	if r.windowName != "" && hh.Get(webViewRequestHeaderWindowName) == "" {
+	// The ID is always the requesting window's. A runtime call keeps a name the
+	// page sent: it is the window the call targets (Window.Get(name) in the
+	// frontend), and overwriting it made every such call act on the caller. In
+	// any other request the name is the requesting window's too.
+	if r.windowName != "" && (hh.Get(webViewRequestHeaderWindowName) == "" || !r.isRuntimeCall()) {
 		hh.Set(webViewRequestHeaderWindowName, r.windowName)
 	}
 	return hh, nil
+}
+
+func (r *webViewAssetRequest) isRuntimeCall() bool {
+	address, err := r.Request.URL()
+	if err != nil {
+		return false
+	}
+	parsed, err := url.Parse(address)
+	return err == nil && parsed.Path == "/wails/runtime"
 }
 
 func (r *webViewAssetRequest) Body() (io.ReadCloser, error) {

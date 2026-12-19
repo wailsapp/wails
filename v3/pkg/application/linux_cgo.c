@@ -268,8 +268,9 @@ GMenuItem* create_check_menu_item(const char *label, const char *action_name, gu
 
 static void on_radio_action_activated(GSimpleAction *action, GVariant *parameter, gpointer user_data) {
     const gchar *target = g_variant_get_string(parameter, NULL);
-    g_simple_action_set_state(action, g_variant_new_string(target));
     guint item_id = (guint)atoi(target);
+    if (!menuRadioItemEnabled(item_id)) return;
+    g_simple_action_set_state(action, g_variant_new_string(target));
     menuActionActivated(item_id);
 }
 
@@ -1059,6 +1060,7 @@ void window_move_x11(GtkWindow *window, int x, int y) {
 #endif
 }
 
+#ifdef GDK_WINDOWING_X11
 // x11_frame_window returns the window manager's frame around w: its ancestor
 // that is a child of the root. XMoveWindow on a window a window manager has
 // reparented places the frame at the point (NorthWest gravity), so the
@@ -1076,6 +1078,7 @@ static Window x11_frame_window(Display *xdisplay, Window w) {
     }
     return w;
 }
+#endif
 
 void window_get_position_x11(GtkWindow *window, int *x, int *y) {
     *x = 0;

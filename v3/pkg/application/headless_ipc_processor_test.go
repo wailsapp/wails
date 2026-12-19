@@ -448,6 +448,12 @@ func TestHeadlessIPCWindowTargeting(t *testing.T) {
 			t.Errorf("%s from second that names main: window %v, want %s", objectNames[object], window, want)
 		}
 	}
+	// Files are dropped on the page that reports them.
+	dropped, _ := c.transport.messageProcessor.getTargetWindow(&RuntimeRequest{
+		Object: windowRequest, Method: WindowFilesDropped, WebviewWindowName: "main", WebviewWindowID: uint32(second.ID())})
+	if dropped == nil || dropped.Name() != "second" {
+		t.Errorf("files dropped on second, reported for %v", dropped)
+	}
 
 	// With no window headers one of the windows is picked from a map, so which
 	// one is not deterministic.

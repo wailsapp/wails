@@ -884,6 +884,18 @@ func TestMenuRadioGroupActivation(t *testing.T) {
 	if got := testGStringVariant(tGActionGroupGetActionState(group, action)); got != fmt.Sprintf("%d", second) {
 		t.Fatalf("radio group state = %q, want %d", got, second)
 	}
+
+	// The shortcut of a disabled item arrives too: it must change nothing.
+	a.disabled = true
+	tGActionGroupActivateAction(group, action, g_variant_new_string(fmt.Sprintf("%d", first)))
+	if got := testGStringVariant(tGActionGroupGetActionState(group, action)); got != fmt.Sprintf("%d", second) {
+		t.Errorf("a disabled radio item was selected: state %q, want %d", got, second)
+	}
+	select {
+	case id := <-menuItemClicked:
+		t.Errorf("a disabled radio item reported a click: %d", id)
+	default:
+	}
 }
 
 // TestMenuRadioItemCheckedReadsBack checks that a radio item reads back as

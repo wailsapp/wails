@@ -563,7 +563,6 @@ var onActionActivatedPtr = purego.NewCallback(func(action, parameter, data uintp
 // target and fires the menu item encoded in the target string.
 var onRadioActionActivatedPtr = purego.NewCallback(func(action, parameter, data uintptr) uintptr {
 	target := goString(g_variant_get_string(parameter, 0))
-	g_simple_action_set_state(action, g_variant_new_string(target))
 	itemId := 0
 	for i := 0; i < len(target); i++ {
 		if target[i] < '0' || target[i] > '9' {
@@ -571,6 +570,10 @@ var onRadioActionActivatedPtr = purego.NewCallback(func(action, parameter, data 
 		}
 		itemId = itemId*10 + int(target[i]-'0')
 	}
+	if !radioItemEnabled(uint(itemId)) {
+		return 0
+	}
+	g_simple_action_set_state(action, g_variant_new_string(target))
 	menuActionActivated(uint(itemId))
 	return 0
 })

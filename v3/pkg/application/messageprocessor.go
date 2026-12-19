@@ -166,9 +166,11 @@ func (m *MessageProcessor) getTargetWindow(req *RuntimeRequest) (Window, string)
 		}
 	}
 	// The name is the page's choice: it selects the window that a window command
-	// acts on. Everything else (a bound method, an event, a dialog) belongs to
-	// the window that sent it, which is the ID that the platform sets.
-	if req.WebviewWindowName != "" && (req.Object == windowRequest || req.WebviewWindowID == 0) {
+	// acts on. Everything else (a bound method, an event, a dialog, files
+	// dropped on the page) belongs to the window that sent it, which is the ID
+	// that the platform sets.
+	named := req.Object == windowRequest && req.Method != WindowFilesDropped
+	if req.WebviewWindowName != "" && (named || req.WebviewWindowID == 0) {
 		window, _ := globalApplication.Window.GetByName(req.WebviewWindowName)
 		return window, req.WebviewWindowName
 	}

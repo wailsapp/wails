@@ -42,19 +42,24 @@ func TestAssetRequestWithoutNativeContext(t *testing.T) {
 type headerAssetRequest struct {
 	webview.Request
 	header http.Header
+	url    string
 }
 
+func (r headerAssetRequest) URL() (string, error)         { return r.url, nil }
 func (r headerAssetRequest) Header() (http.Header, error) { return r.header, nil }
 
 func TestAssetRequestWindowHeaders(t *testing.T) {
 	cases := []struct {
-		name, sent, want string
+		name, path, sent, want string
 	}{
 		// A runtime call from the page names its target window, as
 		// Window.Get("main") does: that name is kept.
-		{"page names a target", "main", "main"},
+		{"page names a target", "/wails/runtime", "main", "main"},
 		// Otherwise the request carries its own window's name.
-		{"no name sent", "", "caller"},
+		{"no name sent", "/wails/runtime", "", "caller"},
+		// The application sees other requests: there the name is the sender.
+		{"asset with a name", "/private.js", "main", "caller"},
+		{"asset that looks like a call", "/x?/wails/runtime", "main", "caller"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -64,7 +69,7 @@ func TestAssetRequestWindowHeaders(t *testing.T) {
 			}
 			// The ID always comes from the platform: a page cannot pick it.
 			sent.Set(webViewRequestHeaderWindowId, "99")
-			r := &webViewAssetRequest{Request: headerAssetRequest{header: sent}, windowId: 7, windowName: "caller"}
+			r := &webViewAssetRequest{Request: headerAssetRequest{header: sent, url: "wails://localhost" + c.path}, windowId: 7, windowName: "caller"}
 			h, err := r.Header()
 			if err != nil {
 				t.Fatal(err)
