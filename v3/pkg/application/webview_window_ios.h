@@ -44,6 +44,7 @@ void ios_execute_javascript(unsigned int windowID, const char* js);
 void ios_window_exec_js(void* viewController, const char* js);
 void ios_window_load_url(void* viewController, const char* url);
 void ios_window_set_html(void* viewController, const char* html);
+void ios_window_add_runtime_script(void* viewController, const char* js);
 unsigned int ios_window_get_id(void* viewController);
 void ios_window_release_handle(void* viewController);
 

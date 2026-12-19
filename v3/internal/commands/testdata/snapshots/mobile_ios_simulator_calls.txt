@@ -1,0 +1,3 @@
+xcrun simctl list devices booted -j
+xcrun simctl bootstatus SIM-1 -b
+xcrun simctl bootstatus CHOSEN -b

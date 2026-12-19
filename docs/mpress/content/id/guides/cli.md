@@ -496,7 +496,8 @@ Perintah alat menyediakan utilitas untuk pengembangan dan penelusuran kesalahan.
 
 ### `tool checkport`
 
-Memeriksa apakah suatu port terbuka. Berguna untuk menguji apakah vite sedang berjalan.
+Memeriksa apakah suatu port TCP terbuka. Berguna untuk menguji apakah Vite sedang berjalan.
+URL HTTP dan HTTPS menggunakan port 80 dan 443 kecuali port dinyatakan secara eksplisit.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Flag | Deskripsi | Default |
 | --- | --- | --- |
-| `-port` | Port yang akan diperiksa | `9245` |
-| `-host` | Host yang akan diperiksa | `localhost` |
+| `-u` | URL yang akan diperiksa |  |
+| `-h` | Host yang akan diperiksa | `localhost` |
+| `-p` | Port yang akan diperiksa (wajib tanpa `-u`) |  |
 
 ### `tool watcher`
 
@@ -663,7 +665,23 @@ wails3 tool has-cc
 
 ## Perintah Pembaruan
 
-Perintah pembaruan membantu mengelola dan memperbarui aset proyek. Semua perintah pembaruan menggunakan perintah dasar: `wails3 update <command>`.
+Perintah pembaruan mengelola instalasi CLI dan aset proyek.
+
+### `update`
+
+Memperbarui CLI yang sedang berjalan langsung di tempatnya, termasuk instalasi di luar direktori biner Go default.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+Versi stabil secara default menerima pembaruan stabil. Versi dengan sufiks prarilis (termasuk build beta, RC, dan dev) secara default menerima pembaruan nightly, yang menggunakan tag `vX.Y.0-nightly.DATE` terbaru. Kedua flag kanal tidak dapat digabungkan. Beralih kanal secara eksplisit dapat memasang versi yang lebih rendah; pembaruan otomatis tidak pernah menurunkan versi. Jika kanal tidak tersedia, perintah menampilkan galat tanpa mengubah CLI yang terpasang.
+
+Perintah ini memerlukan Go dan akses tulis ke direktori instalasi CLI. Perintah ini membangun berkas pengganti di direktori sementara di samping berkas yang dapat dieksekusi, mempertahankan izin, lalu mengganti berkas aslinya. Menjalankan melalui symlink akan memperbarui targetnya. Jika build gagal, berkas asli tetap utuh. Di Windows, penggantian mengganti nama image yang sedang berjalan dan mengembalikannya jika pemasangan biner baru gagal; cadangan yang terkunci dibersihkan oleh pembaruan berikutnya.
+
+Perintah ini memperbarui instalasi CLI. Perbarui dependensi Wails proyek Anda secara terpisah jika diperlukan. Subperintah `update cli` dan `update build-assets` tetap tersedia.
 
 ### `update cli`
 

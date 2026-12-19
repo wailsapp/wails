@@ -1,0 +1,13 @@
+on wails:updater:user:install
+on wails:updater:user:cancel
+on wails:updater:user:skip
+on wails:updater:user:remind
+on wails:updater:user:restart
+on wails:updater:window:ready
+off wails:updater:user:install
+off wails:updater:user:cancel
+off wails:updater:user:skip
+off wails:updater:user:remind
+off wails:updater:user:restart
+off wails:updater:window:ready
+close window

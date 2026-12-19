@@ -509,3 +509,35 @@ For issues with cross-platform builds:
 - [Go Cross Compilation](https://golang.org/doc/install/cross)
 - [GTK Development Libraries](https://www.gtk.org/docs/installations/linux)
 - [Task Runner Documentation](https://taskfile.dev/)
+
+## Headless characterisation tests
+
+These tests record what v3 does today, so that a change in behaviour shows up as
+a test failure. None of them needs a display.
+
+`pkg/application/headless_harness_test.go` and `headless_mocks_test.go` provide
+`newHarness(t)`: an `App` whose windows (`MockWindow`), menus, tray, dialogs,
+clipboard, global shortcuts and platform layer are recording mocks. Platform
+objects are built through the unexported overrides in `platform_factory.go`,
+which are nil in a real application. Harness tests share the process-global
+application, so they must not call `t.Parallel`.
+
+`tests/apisnapshot` records the exported API of every public package for each
+platform build configuration.
+
+When a change in behaviour or API is intended, rewrite the fixtures and review
+the diff:
+
+| Area | Command |
+|------|---------|
+| Application behaviour | `go test ./pkg/application -update` (add `-tags server` for server snapshots) |
+| Public API | `go test ./tests/apisnapshot -update` |
+| CLI commands (Linux only) | `CHAR_UPDATE=1 go test ./internal/commands/...` |
+| Other Go packages | `UPDATE_GOLDEN=1 go test ./internal/... ./pkg/...` |
+| TypeScript runtime | `npx vitest run -u` in `internal/runtime/desktop/@wailsio/runtime` |
+
+Some tests start a real GTK application or send synthetic key presses with
+`xdotool` when `DISPLAY` is set. Unset `DISPLAY` and `WAYLAND_DISPLAY`, or use
+`xvfb-run`, to keep them away from your desktop.
+
+Coverage for some packages only counts tests that run on Linux.
