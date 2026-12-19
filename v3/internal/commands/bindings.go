@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/wailsapp/wails/v3/internal/flags"
 	"github.com/wailsapp/wails/v3/internal/generator"
@@ -13,7 +14,40 @@ import (
 )
 
 func GenerateBindings(options *flags.GenerateBindingsOptions, patterns []string) error {
-	return generateBindingsWithEnvironment(options, patterns, nil)
+	var environment []string
+	if os.Getenv("GOOS") == "" && hasAndroidBuildTag(options) {
+		// Load packages in the Android build context, with the non-cgo stubs,
+		// so that host platform files are not mixed with Android files.
+		environment = append(os.Environ(), "GOOS=android", "CGO_ENABLED=0")
+	}
+	return generateBindingsWithEnvironment(options, patterns, environment)
+}
+
+// hasAndroidBuildTag reports whether the build flags select the android tag.
+func hasAndroidBuildTag(options *flags.GenerateBindingsOptions) bool {
+	buildFlags, err := options.BuildFlags()
+	if err != nil {
+		return false
+	}
+	for i, flag := range buildFlags {
+		var tags string
+		switch {
+		case (flag == "-tags" || flag == "--tags") && i+1 < len(buildFlags):
+			tags = buildFlags[i+1]
+		case strings.HasPrefix(flag, "-tags="):
+			tags = strings.TrimPrefix(flag, "-tags=")
+		case strings.HasPrefix(flag, "--tags="):
+			tags = strings.TrimPrefix(flag, "--tags=")
+		default:
+			continue
+		}
+		for _, tag := range strings.FieldsFunc(tags, func(r rune) bool { return r == ',' || r == ' ' }) {
+			if tag == "android" {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func generateBindingsWithEnvironment(options *flags.GenerateBindingsOptions, patterns, environment []string) error {
