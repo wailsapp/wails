@@ -1,0 +1,12 @@
+{
+  "results": {
+    "already marked": "<script data-wails-inline-event-shim></script>",
+    "comment first": "<!-- c --><!doctype html>\n<script data-wails-inline-event-shim>\n<shim>\n</script>\n<p>",
+    "doctype": "<!DOCTYPE html>\n<script data-wails-inline-event-shim>\n<shim>\n</script>\n<html></html>",
+    "empty": "",
+    "fragment": "<script data-wails-inline-event-shim>\n<shim>\n</script>\n<p>hi</p>",
+    "not allowed": "<p>",
+    "unclosed doctype": "<script data-wails-inline-event-shim>\n<shim>\n</script>\n<!doctype"
+  },
+  "shim sha256": "21d629282494dbd0593a460f0dd612aad61bb12121c2317f6c14f13496354604"
+}

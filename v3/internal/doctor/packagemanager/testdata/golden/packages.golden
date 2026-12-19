@@ -1,0 +1,84 @@
+[apt] name=apt
+  gcc: build-essential system=true library=false optional=false check=false | sudo apt install build-essential
+  gtk3 (legacy): libgtk-3-dev system=true library=true optional=true check=false | sudo apt install libgtk-3-dev
+  gtk4: libgtk-4-dev system=true library=true optional=false check=false | sudo apt install libgtk-4-dev
+  npm: npm system=true library=false optional=false check=false | sudo apt install npm
+  pkg-config: pkg-config system=true library=false optional=false check=false | sudo apt install pkg-config
+  webkit2gtk (legacy): libwebkit2gtk-4.1-dev system=true library=true optional=true check=false | sudo apt install libwebkit2gtk-4.1-dev
+  webkitgtk-6.0: libwebkitgtk-6.0-dev system=true library=true optional=false check=false | sudo apt install libwebkitgtk-6.0-dev
+[dnf] name=dnf
+  gcc: gcc-c++ system=true library=false optional=false check=false | sudo dnf install gcc-c++
+  gtk3 (legacy): gtk3-devel system=true library=true optional=true check=false | sudo dnf install gtk3-devel
+  gtk4: gtk4-devel system=true library=true optional=false check=false | sudo dnf install gtk4-devel
+  npm: npm system=true library=false optional=false check=false | sudo dnf install npm
+  npm: nodejs-npm system=true library=false optional=false check=false | sudo dnf install nodejs-npm
+  pkg-config: pkgconf-pkg-config system=true library=false optional=false check=false | sudo dnf install pkgconf-pkg-config
+  webkit2gtk (legacy): webkit2gtk4.1-devel system=true library=true optional=true check=false | sudo dnf install webkit2gtk4.1-devel
+  webkitgtk-6.0: webkitgtk6.0-devel system=true library=true optional=false check=false | sudo dnf install webkitgtk6.0-devel
+[dnf-atomic] name=dnf
+  gcc: gcc-c++ system=true library=false optional=false check=false | sudo rpm-ostree install gcc-c++
+  gtk3 (legacy): gtk3-devel system=true library=true optional=true check=false | sudo rpm-ostree install gtk3-devel
+  gtk4: gtk4-devel system=true library=true optional=false check=false | sudo rpm-ostree install gtk4-devel
+  npm: npm system=true library=false optional=false check=false | sudo rpm-ostree install npm
+  npm: nodejs-npm system=true library=false optional=false check=false | sudo rpm-ostree install nodejs-npm
+  pkg-config: pkgconf-pkg-config system=true library=false optional=false check=false | sudo rpm-ostree install pkgconf-pkg-config
+  webkit2gtk (legacy): webkit2gtk4.1-devel system=true library=true optional=true check=false | sudo rpm-ostree install webkit2gtk4.1-devel
+  webkitgtk-6.0: webkitgtk6.0-devel system=true library=true optional=false check=false | sudo rpm-ostree install webkitgtk6.0-devel
+[emerge] name=emerge
+  gcc: sys-devel/gcc system=true library=false optional=false check=false | sudo emerge sys-devel/gcc
+  gtk3 (legacy): x11-libs/gtk+:3 system=true library=true optional=true check=false | sudo emerge x11-libs/gtk+:3
+  gtk4: gui-libs/gtk system=true library=true optional=false check=false | sudo emerge gui-libs/gtk
+  npm: net-libs/nodejs system=true library=false optional=false check=false | sudo emerge net-libs/nodejs
+  pkg-config: dev-util/pkgconf system=true library=false optional=false check=false | sudo emerge dev-util/pkgconf
+  webkit2gtk (legacy): net-libs/webkit-gtk:4.1 system=true library=true optional=true check=false | sudo emerge net-libs/webkit-gtk:4.1
+  webkit2gtk (legacy): net-libs/webkit-gtk:4 system=true library=true optional=true check=false | sudo emerge net-libs/webkit-gtk:4
+  webkitgtk-6.0: net-libs/webkit-gtk:6 system=true library=true optional=false check=false | sudo emerge net-libs/webkit-gtk:6
+[eopkg] name=eopkg
+  gcc: gcc system=true library=false optional=false check=false | sudo eopkg it gcc
+  gtk3 (legacy): libgtk-3-devel system=true library=true optional=true check=false | sudo eopkg it libgtk-3-devel
+  gtk4: libgtk-4-devel system=true library=true optional=false check=false | sudo eopkg it libgtk-4-devel
+  npm: nodejs system=true library=false optional=false check=false | sudo eopkg it nodejs
+  pkg-config: pkg-config system=true library=false optional=false check=false | sudo eopkg it pkg-config
+  webkit2gtk (legacy): libwebkit-gtk-devel system=true library=true optional=true check=false | sudo eopkg it libwebkit-gtk-devel
+  webkitgtk-6.0: libwebkit-gtk6-devel system=true library=true optional=false check=false | sudo eopkg it libwebkit-gtk6-devel
+[nix] name=nixpkgs
+  gcc: nixpkgs.gcc system=true library=false optional=false check=false | nix-env -iA nixpkgs.gcc
+  gtk3 (legacy): nixpkgs.gtk3 system=true library=true optional=true check=false | nix-env -iA nixpkgs.gtk3
+  gtk4: nixpkgs.gtk4 system=true library=true optional=false check=false | nix-env -iA nixpkgs.gtk4
+  npm: nixpkgs.nodejs system=true library=false optional=false check=false | nix-env -iA nixpkgs.nodejs
+  pkg-config: nixpkgs.pkg-config system=true library=false optional=false check=false | nix-env -iA nixpkgs.pkg-config
+  webkit2gtk (legacy): nixpkgs.webkitgtk_4_1 system=true library=true optional=true check=false | nix-env -iA nixpkgs.webkitgtk_4_1
+  webkitgtk-6.0: nixpkgs.webkitgtk_6_0 system=true library=true optional=false check=false | nix-env -iA nixpkgs.webkitgtk_6_0
+[nixos] name=nixpkgs
+  gcc: nixos.gcc system=true library=false optional=false check=false | nix-env -iA nixos.gcc
+  gtk3 (legacy): nixos.gtk3 system=true library=true optional=true check=false | nix-env -iA nixos.gtk3
+  gtk4: nixos.gtk4 system=true library=true optional=false check=false | nix-env -iA nixos.gtk4
+  npm: nixos.nodejs system=true library=false optional=false check=false | nix-env -iA nixos.nodejs
+  pkg-config: nixos.pkg-config system=true library=false optional=false check=false | nix-env -iA nixos.pkg-config
+  webkit2gtk (legacy): nixos.webkitgtk_4_1 system=true library=true optional=true check=false | nix-env -iA nixos.webkitgtk_4_1
+  webkitgtk-6.0: nixos.webkitgtk_6_0 system=true library=true optional=false check=false | nix-env -iA nixos.webkitgtk_6_0
+[pacman] name=pacman
+  gcc: gcc system=true library=false optional=false check=false | sudo pacman -S gcc
+  gtk3 (legacy): gtk3 system=true library=true optional=true check=false | sudo pacman -S gtk3
+  gtk4: gtk4 system=true library=true optional=false check=false | sudo pacman -S gtk4
+  npm: npm system=true library=false optional=false check=false | sudo pacman -S npm
+  pkg-config: pkgconf system=true library=false optional=false check=false | sudo pacman -S pkgconf
+  webkit2gtk (legacy): webkit2gtk-4.1 system=true library=true optional=true check=false | sudo pacman -S webkit2gtk-4.1
+  webkitgtk-6.0: webkitgtk-6.0 system=true library=true optional=false check=false | sudo pacman -S webkitgtk-6.0
+[xbps] name=xbps
+  docker: docker system=true library=false optional=true check=false | sudo xbps-install -Sy docker
+  gcc: gcc system=true library=false optional=false check=false | sudo xbps-install -Sy gcc
+  libgtk-3: gtk+3-devel system=true library=true optional=false check=false | sudo xbps-install -Sy gtk+3-devel
+  libwebkit: libwebkit2gtk41-devel system=true library=true optional=false check=false | sudo xbps-install -Sy libwebkit2gtk41-devel
+  npm: nodejs system=true library=false optional=false check=false | sudo xbps-install -Sy nodejs
+  pkg-config: pkg-config system=true library=false optional=false check=false | sudo xbps-install -Sy pkg-config
+  upx: upx system=true library=false optional=true check=false | sudo xbps-install -Sy upx
+[zypper] name=zypper
+  gcc: gcc-c++ system=true library=false optional=false check=false | sudo zypper in gcc-c++
+  gtk3 (legacy): gtk3-devel system=true library=true optional=true check=false | sudo zypper in gtk3-devel
+  gtk4: gtk4-devel system=true library=true optional=false check=false | sudo zypper in gtk4-devel
+  npm: npm10 system=true library=false optional=false check=false | sudo zypper in npm10
+  pkg-config: pkg-config system=true library=false optional=false check=false | sudo zypper in pkg-config
+  pkg-config: pkgconf-pkg-config system=true library=false optional=false check=false | sudo zypper in pkgconf-pkg-config
+  webkit2gtk (legacy): webkit2gtk3-devel system=true library=true optional=true check=false | sudo zypper in webkit2gtk3-devel
+  webkitgtk-6.0: webkitgtk-6_0-devel system=true library=true optional=false check=false | sudo zypper in webkitgtk-6_0-devel

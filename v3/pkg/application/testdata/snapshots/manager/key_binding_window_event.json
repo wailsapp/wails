@@ -1,0 +1,8 @@
+{
+  "calls": [
+    "window:main.handleKeyEvent(\"Shift+A\")"
+  ],
+  "reports": [
+    "warning: WebviewWindow #999 not found"
+  ]
+}

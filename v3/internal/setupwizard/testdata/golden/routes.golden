@@ -1,0 +1,10 @@
+/api/nope 404 text/plain; charset=utf-8
+/ 200 text/html; charset=utf-8
+/some/spa/route 200 text/html; charset=utf-8
+/favicon.ico 200 image/x-icon
+/wails-logo.png 200 image/png
+/digital_wales_master.webp 200 image/webp
+/assets/apple-sdk-license.pdf 200 application/pdf
+/api/init 200 application/json
+/api/wake/setup 200 application/json
+/api/signing/notarize/status 200 application/json

@@ -1,0 +1,33 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`combinator results > skips inputs that cannot be cancelled and reports cancel failures 1`] = `
+[
+  [
+    "CancelledRejectionError",
+    "Unhandled exception in cancel method. Reason: Error: sync",
+  ],
+  [
+    "CancelledRejectionError",
+    "Unhandled rejection in cancel method. Reason: Error: async",
+  ],
+]
+`;
+
+exports[`edge cases > describes reasons of any shape 1`] = `
+[
+  "Info. Reason: Error: e",
+  "Info. Reason: s",
+  "Info. Reason: undefined",
+  "Info. Reason: {"a":1}",
+  "Info. Reason: [object Object]",
+  "Info. Reason: [object Object]",
+  "Info. Reason: <could not convert error to string>",
+]
+`;
+
+exports[`edge cases > reports a throwing or rejecting oncancelled callback 1`] = `
+[
+  "Unhandled exception in oncancelled callback. Reason: Error: sync",
+  "Unhandled rejection in oncancelled callback. Reason: Error: async",
+]
+`;
