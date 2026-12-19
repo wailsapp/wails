@@ -6,8 +6,10 @@ import (
 	"errors"
 	"io"
 	"net"
+	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/godbus/dbus/v5"
 	"github.com/godbus/dbus/v5/prop"
@@ -78,9 +80,15 @@ func (c *failingConn) Write(b []byte) (int, error) {
 // host must see each change, also after the tray is shown.
 func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 	prev := globalApplication
-	var reported []error
+	tray := &SystemTray{}
+	reported := make(chan error, 10)
+	var once sync.Once
 	globalApplication = &App{impl: &systrayUpdateTestApp{}, running: true,
-		options: Options{ErrorHandler: func(err error) { reported = append(reported, err) }}}
+		options: Options{ErrorHandler: func(err error) {
+			// A handler may use the tray.
+			once.Do(func() { tray.SetMenu(nil) })
+			reported <- err
+		}}}
 	t.Cleanup(func() { globalApplication = prev })
 
 	// No bus is needed: the property is read from the tray's own object.
@@ -93,7 +101,6 @@ func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 	}
 	t.Cleanup(func() { conn.Close(); theirs.Close() })
 
-	tray := &SystemTray{}
 	impl := &linuxSystemTray{parent: tray, conn: conn}
 	tray.impl = impl
 	if impl.props, err = prop.Export(conn, itemPath, impl.createPropSpec()); err != nil {
@@ -118,12 +125,16 @@ func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 
 	// A signal that cannot be sent is reported, and does not panic.
 	if len(reported) != 0 {
-		t.Fatalf("errors before the failure: %v", reported)
+		t.Fatalf("error before the failure: %v", <-reported)
 	}
 	transport.fail.Store(true)
 	tray.OnClick(nil)
-	if len(reported) != 1 {
-		t.Errorf("reported errors = %v, want one", reported)
+	for range 2 { // the second one comes from SetMenu in the handler
+		select {
+		case <-reported:
+		case <-time.After(10 * time.Second):
+			t.Fatal("the failed signal was not reported")
+		}
 	}
 
 	// A closed connection must not panic.

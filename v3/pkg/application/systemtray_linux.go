@@ -202,6 +202,12 @@ func (s *linuxSystemTray) processMenu(menu *Menu, parentId int32) {
 	}
 }
 
+// reportTrayError does not wait for the application's error handler: the caller
+// holds itemMapLock, and the handler can call a method that takes it.
+func reportTrayError(message string, args ...any) {
+	go globalApplication.error(message, args...)
+}
+
 // refreshLocked bumps the menu revision and emits the dbusmenu LayoutUpdated
 // signal. The caller must hold itemMapLock for writing: this guarantees that
 // (a) the (layout, revision) pair observed by GetLayout under RLock is always
@@ -215,7 +221,7 @@ func (s *linuxSystemTray) refreshLocked() {
 	}
 	if err := s.menuProps.Set("com.canonical.dbusmenu", "Version",
 		dbus.MakeVariant(v)); err != nil {
-		globalApplication.error("systray error: failed to update menu version: %w", err)
+		reportTrayError("systray error: failed to update menu version: %w", err)
 		return
 	}
 	if err := menu.Emit(s.conn, &menu.Dbusmenu_LayoutUpdatedSignal{
@@ -224,7 +230,7 @@ func (s *linuxSystemTray) refreshLocked() {
 			Revision: v,
 		},
 	}); err != nil {
-		globalApplication.error("systray error: failed to emit layout updated signal: %w", err)
+		reportTrayError("systray error: failed to emit layout updated signal: %w", err)
 	}
 }
 
@@ -717,7 +723,7 @@ func (s *linuxSystemTray) publishItemIsMenuLocked() {
 	}
 	defer func() {
 		if err := recover(); err != nil {
-			globalApplication.error("systray error: failed to update ItemIsMenu: %v", err)
+			reportTrayError("systray error: failed to update ItemIsMenu: %v", err)
 		}
 	}()
 	s.props.SetMust("org.kde.StatusNotifierItem", "ItemIsMenu", s.itemIsMenu())
