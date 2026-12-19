@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"bytes"
 	"embed"
 	"encoding/xml"
 	"errors"
@@ -322,26 +323,20 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
-	// Backup existing plist files before extraction
-	backups, err := backupPlistFiles(options.Dir)
+	// The new plist files get the user's content back after extraction.
+	plists, err := readPlistFiles(options.Dir)
 	if err != nil {
 		return err
 	}
 
 	// Extract new assets (overwrites existing files)
 	err = gosod.New(tfs).Extract(options.Dir, config)
-	if err != nil {
-		return err
+	if err == nil {
+		err = mergePlistFiles(plists)
 	}
-
-	// Merge backed-up content into newly extracted plists
-	err = mergeBackupPlists(backups)
 	if err != nil {
-		return err
+		return errors.Join(err, restorePlistFiles(plists))
 	}
-
-	// Clean up backup files
-	cleanupBackups(backups)
 
 	if !options.Silent {
 		println("Successfully updated build assets in " + options.Dir)
@@ -424,16 +419,15 @@ func mergeMaps(dst, src map[string]any) {
 	}
 }
 
-// plistBackup holds the original path and backup path for a plist file
-type plistBackup struct {
-	originalPath string
-	backupPath   string
+// plistFile is a plist file of the user as it was before the update.
+type plistFile struct {
+	path    string
+	content []byte
 }
 
-// backupPlistFiles finds all .plist files in dir and renames them to .plist.bak
-func backupPlistFiles(dir string) ([]plistBackup, error) {
-	var backups []plistBackup
-
+// readPlistFiles reads all .plist files in dir.
+func readPlistFiles(dir string) ([]plistFile, error) {
+	var files []plistFile
 	err := filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
@@ -441,30 +435,46 @@ func backupPlistFiles(dir string) ([]plistBackup, error) {
 		if info.IsDir() || !strings.HasSuffix(path, ".plist") {
 			return nil
 		}
-
-		backupPath := path + ".bak"
-		if err := os.Rename(path, backupPath); err != nil {
-			return fmt.Errorf("failed to backup plist %s: %w", path, err)
+		content, err := os.ReadFile(path)
+		if err != nil {
+			return fmt.Errorf("failed to read plist %s: %w", path, err)
 		}
-		backups = append(backups, plistBackup{originalPath: path, backupPath: backupPath})
+		files = append(files, plistFile{path: path, content: content})
 		return nil
 	})
-
-	return backups, err
+	return files, err
 }
 
-// mergeBackupPlists merges the backed-up plist content into the newly extracted plists
-func mergeBackupPlists(backups []plistBackup) error {
-	for _, backup := range backups {
-		// Read the backup (original user content)
-		backupContent, err := os.ReadFile(backup.backupPath)
+// restorePlistFiles gives the files the content that they had before the update.
+func restorePlistFiles(files []plistFile) error {
+	var result error
+	for _, file := range files {
+		if content, err := os.ReadFile(file.path); err == nil && bytes.Equal(content, file.content) {
+			continue
+		}
+		if err := os.WriteFile(file.path, file.content, 0o644); err != nil {
+			result = errors.Join(result, fmt.Errorf("failed to restore plist %s: %w", file.path, err))
+		}
+	}
+	return result
+}
+
+// mergePlistFiles merges the user's content into the newly extracted plists.
+func mergePlistFiles(files []plistFile) error {
+	for _, original := range files {
+		// Read the newly extracted plist
+		newContent, err := os.ReadFile(original.path)
 		if err != nil {
-			return fmt.Errorf("failed to read backup %s: %w", backup.backupPath, err)
+			return fmt.Errorf("failed to read new plist %s: %w", original.path, err)
+		}
+		if bytes.Equal(newContent, original.content) {
+			// The templates have no such file, or nothing changed.
+			continue
 		}
 
-		var backupDict map[string]any
-		if _, err := plist.Unmarshal(backupContent, &backupDict); err != nil {
-			return fmt.Errorf("failed to parse backup plist %s: %w", backup.backupPath, err)
+		var userDict map[string]any
+		if _, err := plist.Unmarshal(original.content, &userDict); err != nil {
+			return fmt.Errorf("failed to parse plist %s: %w", original.path, err)
 		}
 
 		// Remove any string values that contain Go template syntax. Older
@@ -472,34 +482,27 @@ func mergeBackupPlists(backups []plistBackup) error {
 		// file; the XML parser treats block-level directives as text nodes
 		// (dropping them) but captures inner <string>{{.Ext}}</string> literals
 		// as real values, which would otherwise appear as garbage in the output.
-		backupDict = sanitizePlistDict(backupDict)
-
-		// Read the newly extracted plist
-		newContent, err := os.ReadFile(backup.originalPath)
-		if err != nil {
-			// New file might not exist if template didn't generate one for this path
-			continue
-		}
+		userDict = sanitizePlistDict(userDict)
 
 		var newDict map[string]any
 		if _, err := plist.Unmarshal(newContent, &newDict); err != nil {
-			return fmt.Errorf("failed to parse new plist %s: %w", backup.originalPath, err)
+			return fmt.Errorf("failed to parse new plist %s: %w", original.path, err)
 		}
 
 		// Merge: start with backup (user's content), apply new values on top
-		mergeMaps(backupDict, newDict)
+		mergeMaps(userDict, newDict)
 
 		// Write merged result
-		file, err := os.Create(backup.originalPath)
+		file, err := os.Create(original.path)
 		if err != nil {
-			return fmt.Errorf("failed to create merged plist %s: %w", backup.originalPath, err)
+			return fmt.Errorf("failed to create merged plist %s: %w", original.path, err)
 		}
 
 		encoder := plist.NewEncoder(file)
 		encoder.Indent("\t")
-		if err := encoder.Encode(backupDict); err != nil {
+		if err := encoder.Encode(userDict); err != nil {
 			file.Close()
-			return fmt.Errorf("failed to encode merged plist %s: %w", backup.originalPath, err)
+			return fmt.Errorf("failed to encode merged plist %s: %w", original.path, err)
 		}
 		file.Close()
 	}
@@ -536,13 +539,6 @@ func readManifestExecutionLevel(path string) (level, uiAccess string, err error)
 	}
 	element := manifest.RequestedExecutionLevel
 	return escape(element.Level), escape(element.UIAccess), nil
-}
-
-// cleanupBackups removes the backup files after successful merge
-func cleanupBackups(backups []plistBackup) {
-	for _, backup := range backups {
-		os.Remove(backup.backupPath)
-	}
 }
 
 // sanitizePlistDict recursively removes any plist entries whose string values

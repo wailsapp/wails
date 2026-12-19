@@ -971,3 +971,74 @@ func TestWindowsInfoJSONLanguage(t *testing.T) {
 		t.Errorf("Rendered info.json must not contain language key \"0000\" - Explorer hides version details for the neutral language")
 	}
 }
+
+// An update must not lose a plist file of the user.
+func TestUpdateBuildAssetsKeepsPlistFiles(t *testing.T) {
+	update := func(dir string) error {
+		return UpdateBuildAssets(&UpdateBuildAssetsOptions{Dir: dir, Name: "Plist", ProductVersion: "1.2.3", Silent: true})
+	}
+	dir := t.TempDir()
+	if err := update(dir); err != nil {
+		t.Fatal(err)
+	}
+	info := filepath.Join(dir, "darwin", "Info.plist")
+	// Files that the templates do not have. They need not have a dictionary.
+	want := map[string]string{
+		filepath.Join(dir, "ios", "GoogleService-Info.plist"): `<?xml version="1.0"?><plist version="1.0"><dict><key>API</key><string>{{.Key}}</string></dict></plist>`,
+		filepath.Join(dir, "darwin", "list.plist"):            `<plist version="1.0"><array><string>a</string></array></plist>`,
+		info + ".bak": "from an earlier update",
+	}
+	write := func(path, content string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	check := func() {
+		t.Helper()
+		for path, content := range want {
+			got, err := os.ReadFile(path)
+			if err != nil || string(got) != content {
+				t.Errorf("%s: got %q, %v", path, got, err)
+			}
+		}
+	}
+	for path, content := range want {
+		write(path, content)
+	}
+	if err := update(dir); err != nil {
+		t.Fatal(err)
+	}
+	check()
+
+	// If a file cannot be merged, the user gets all files back, also after a retry.
+	dev := filepath.Join(dir, "darwin", "Info.dev.plist")
+	want[dev] = `<plist version="1.0"><dict><key>Mine</key><string>yes</string></dict></plist>`
+	want[info] = "<plist><dict>"
+	write(dev, want[dev])
+	write(info, want[info])
+	for range 2 {
+		if err := update(dir); err == nil || !strings.Contains(err.Error(), info) {
+			t.Errorf("error %v does not name %s", err, info)
+		}
+		check()
+	}
+
+	// The repaired file is merged as before.
+	write(info, want[dev])
+	delete(want, info)
+	delete(want, dev)
+	if err := update(dir); err != nil {
+		t.Fatal(err)
+	}
+	check()
+	for _, path := range []string{info, dev} {
+		got, err := os.ReadFile(path)
+		if err != nil || !strings.Contains(string(got), "<key>Mine</key>") || !strings.Contains(string(got), "1.2.3") {
+			t.Errorf("%s: got %q, %v", path, got, err)
+		}
+	}
+}
