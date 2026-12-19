@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -98,7 +99,11 @@ func (e Executor) Inspect(ctx context.Context, plan Plan, root string) (Inspecti
 		if inspectErr != nil {
 			return Inspection{}, fmt.Errorf("%s: %w", key, inspectErr)
 		}
-		if !requiredFilesPresent(root, node) {
+		present, err := requiredFilesPresent(root, node)
+		if err != nil {
+			return Inspection{}, fmt.Errorf("%s: %w", key, err)
+		}
+		if !present {
 			operation.Decision, operation.Status = "run", cache.LookupMiss
 			result = Result{Key: node.Key, Status: cache.LookupMiss, Output: node.Output}
 		}
@@ -285,7 +290,11 @@ func (e Executor) Execute(ctx context.Context, plan Plan, options ExecuteOptions
 					dependencyResults[dependency] = results[dependency]
 				}
 				resultsMu.RUnlock()
-				result, err := e.runNode(ctx, cacheStore, &cacheMu, node, dependencyResults, options.Force || !requiredFilesPresent(options.Root, node), reporter, operations.actionKey)
+				result := Result{Key: node.Key}
+				present, err := requiredFilesPresent(options.Root, node)
+				if err == nil {
+					result, err = e.runNode(ctx, cacheStore, &cacheMu, node, dependencyResults, options.Force || !present, reporter, operations.actionKey)
+				}
 				if exclusiveLock != nil {
 					exclusiveLock.Unlock()
 				}
@@ -550,12 +559,17 @@ func exitCode(err error) int {
 }
 
 // requiredFilesPresent reports whether every file a node writes outside its
-// cached Output still exists, so a cache hit cannot leave one missing.
-func requiredFilesPresent(root string, node Node) bool {
+// cached Output still exists, so a cache hit cannot leave one missing. An
+// error other than a missing file is returned.
+func requiredFilesPresent(root string, node Node) (bool, error) {
 	for _, file := range node.RequiredFiles {
-		if _, err := os.Lstat(filepath.Join(root, filepath.FromSlash(file))); err != nil {
-			return false
+		_, err := os.Lstat(filepath.Join(root, filepath.FromSlash(file)))
+		if errors.Is(err, fs.ErrNotExist) {
+			return false, nil
+		}
+		if err != nil {
+			return false, fmt.Errorf("check generated file: %w", err)
 		}
 	}
-	return true
+	return true, nil
 }
