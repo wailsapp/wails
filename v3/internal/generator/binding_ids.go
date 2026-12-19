@@ -57,7 +57,7 @@ func (generator *Generator) generateBindingIDMetadataAggregate() {
 		return
 	}
 
-	generator.writeObfuscatedBindingsFile(outputDir, source)
+	generator.writeObfuscatedBindingsFile(outputDir, source, len(registrations) != 0)
 }
 
 func (generator *Generator) drainObfuscatedRegistrations() []bindingIDRegistration {
@@ -125,21 +125,38 @@ func (generator *Generator) resolveObfuscatedOutput() (dir, packageName string, 
 	return dir, packageName, true
 }
 
-func (generator *Generator) writeObfuscatedBindingsFile(dir string, source []byte) {
+func (generator *Generator) writeObfuscatedBindingsFile(dir string, source []byte, hasIDs bool) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		generator.logger.Errorf("obfuscated bindings: failed to create %s: %v", dir, err)
 		return
 	}
 	path := filepath.Join(dir, bindingIDMetadataFile)
-	err := os.WriteFile(path, source, 0o644)
-	// The directory exists, so this is a link to a directory that does not:
-	// replace the link with the file.
-	if errors.Is(err, fs.ErrNotExist) && os.Remove(path) == nil {
-		err = os.WriteFile(path, source, 0o644)
+	err := replaceGeneratedFile(path, source)
+	if err == nil {
+		return
 	}
+	if _, statErr := os.Lstat(path); !hasIDs && errors.Is(statErr, fs.ErrNotExist) {
+		// The application has no IDs to register, so it also builds without the file.
+		generator.logger.Warningf("obfuscated bindings: failed to write %s: %v", path, err)
+		return
+	}
+	generator.logger.Errorf("obfuscated bindings: failed to write %s: %v", path, err)
+}
+
+// replaceGeneratedFile replaces path in one step. An interrupted write does not
+// leave a part of the file, and a link is replaced, not the file it points to.
+func replaceGeneratedFile(path string, content []byte) error {
+	// The go command ignores files whose name starts with a dot.
+	temporary, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".*")
 	if err != nil {
-		generator.logger.Errorf("obfuscated bindings: failed to write %s: %v", path, err)
+		return err
 	}
+	defer os.Remove(temporary.Name())
+	_, err = temporary.Write(content)
+	if err = errors.Join(err, temporary.Chmod(0o644), temporary.Close()); err != nil {
+		return err
+	}
+	return os.Rename(temporary.Name(), path)
 }
 
 type bindingIDRegistration struct {

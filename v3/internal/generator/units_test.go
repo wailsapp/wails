@@ -303,6 +303,38 @@ func TestGenerateBindingIDMetadataAggregate(t *testing.T) {
 		assert.Contains(t, readFile(t, filepath.Join(linked, bindingIDMetadataFile)), "RegisterBindingMethodID")
 	}
 
+	// So is a link to a file: that file does not change.
+	target := filepath.Join(t.TempDir(), "other.go")
+	require.NoError(t, os.WriteFile(target, []byte("package other\n"), 0o644))
+	shared := t.TempDir()
+	if os.Symlink(target, filepath.Join(shared, bindingIDMetadataFile)) == nil {
+		g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = shared, nil })
+		assert.Empty(t, g.logger.Errors())
+		assert.Contains(t, readFile(t, filepath.Join(shared, bindingIDMetadataFile)), "\npackage main\n")
+		assert.Equal(t, "package other\n", readFile(t, target))
+	}
+	entries, err := os.ReadDir(dir)
+	require.NoError(t, err)
+	assert.Len(t, entries, 2, "no temporary file stays")
+
+	// An application without IDs also builds without the file. Without the IDs
+	// that it has, or with old ones, it does not.
+	if runtime.GOOS != "windows" && os.Geteuid() != 0 {
+		locked := t.TempDir()
+		require.NoError(t, os.Chmod(locked, 0o555))
+		g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = locked, nil })
+		assert.Empty(t, g.logger.Errors())
+		assert.Len(t, g.logger.Warnings(), 1)
+		g = run(func(g *Generator) { g.mainPackageDir = locked })
+		assert.Len(t, g.logger.Errors(), 1)
+		require.NoError(t, os.Chmod(locked, 0o755))
+		require.NoError(t, os.WriteFile(filepath.Join(locked, bindingIDMetadataFile), []byte("package main\n"), 0o644))
+		require.NoError(t, os.Chmod(locked, 0o555))
+		g = run(func(g *Generator) { g.mainPackageDir, g.obfuscatedRegistrations = locked, nil })
+		assert.Len(t, g.logger.Errors(), 1)
+		require.NoError(t, os.Chmod(locked, 0o755))
+	}
+
 	g = run(func(g *Generator) { g.mainPackageDirErr = errNoMainPackage })
 	assert.Equal(t, []string{"obfuscated bindings: " + errNoMainPackage.Error() + "; pass -obfuscated-output to set the destination directory explicitly"}, g.logger.Errors())
 

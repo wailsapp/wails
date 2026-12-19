@@ -41,6 +41,8 @@ func (stages frontendStages) plan() NodeKey {
 				// The generator writes stable binding IDs beside the main package,
 				// outside the cached bindings directory.
 				required = []string{filepath.ToSlash(filepath.Join(filepath.Clean(stages.config.Project.Package), "wails_obfuscated.gen.go"))}
+				// The scan above leaves out some folders, and the main package can be in one.
+				bindingInputs = append(bindingInputs, InputSpec{Label: "go-binding-ids", Files: required})
 			}
 			bindings = stages.add(Node{RequiredFiles: required, Key: "frontend:bindings", Kind: GenerateBindings, Label: "Generate bindings", Scope: ProjectScope, Dependencies: stages.dependencies,
 				Spec:   BindingsSpec{Package: stages.config.Project.Package, Config: stages.config.Frontend.Bindings, Tags: primaryBuildTags(stages.config, stages.tags), Obfuscated: stages.obfuscated},
