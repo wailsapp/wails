@@ -20,19 +20,26 @@ INTERNAL = {'build', 'chore', 'ci', 'docs', 'style', 'test'}
 CONVENTIONAL = re.compile(r'^([a-z]+)(?:\([^)]*\))?(!?):\s*(.+)$', re.I)
 # A "## Breaking changes" section that only says there is none.
 NOT_BREAKING = re.compile(r'(?:none|no|n/?a|-)\.?', re.I)
-# An HTML comment or a fenced block, whichever starts first: each can contain the
-# other as plain text. The closing fence has at least as many marks as the opening;
-# without one the block goes on to the end.
-COMMENT_OR_FENCE = re.compile(
+# An HTML comment, a fenced block or a code span, whichever starts first: each can
+# contain the others as plain text. The closing fence has at least as many marks as
+# the opening; without one the block goes on to the end. A code span ends at the
+# same number of backticks in its paragraph.
+COMMENT_OR_CODE = re.compile(
     r'<!--.*?-->'
     r'|^[ \t]*(?:(`{3,})(?!`)[^`\n]*(?:\n(?:.*?\n)??[ \t]*\1`*[ \t]*$|\n.*\Z|\Z)'
-    r'|(~{3,})(?!~)[^\n]*(?:\n(?:.*?\n)??[ \t]*\2~*[ \t]*$|\n.*\Z|\Z))', re.M | re.S)
-# An escaped backslash or backtick, or a code span: text that stays as it is.
-LITERAL = r'(\\[\\`]|(?<!`)(`+)(?!`).*?(?<!`)\2(?!`))'
-# The @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
-CREDIT = re.compile(LITERAL + r'|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
-# The middle of an inline link or image. With a space there it is plain text.
-INLINE_LINK = re.compile(LITERAL + r'|\]\(')
+    r'|(~{3,})(?!~)[^\n]*(?:\n(?:.*?\n)??[ \t]*\2~*[ \t]*$|\n.*\Z|\Z))'
+    r'|\\`|(?P<span>(?P<ticks>`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)(?P=ticks)(?!`)|`+)', re.M | re.S)
+# The text of a note. First what stays as it is: an escaped backslash or backtick, a
+# code span, other backticks. Then the middle of an inline link or image, HTML, and
+# the @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
+NOTE_TEXT = re.compile(
+    r'(\\[\\`]|(`+)(?!`).*?(?<!`)\2(?!`)|`+)'
+    r'|\]\(|[&<>]|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
+# A link that works in the PR can be broken in the release or on the website, and a
+# broken link stops the website build. With a space in it, it is text.
+NOTE_ESCAPES = {'](': '] (', '&': '&amp;', '<': '&lt;', '>': '&gt;', '@': '&#64;'}
+# The address of a reference link such as [guide][g].
+LINK_ADDRESS = re.compile(r'^ {0,3}\[([^\[\]\n]+)\]:[ \t]*(\S+)', re.M)
 # GitHub refuses a release text over 125,000 characters, and release.go adds a few
 # lines. Stop here, before anything is tagged.
 NOTES_LIMIT = 120_000
@@ -86,10 +93,16 @@ def plain_body(body, fences=True):
     it is hidden. Without fences, the blocks are left out.
     """
     def replace(found):
+        if found[0] == '\\`' or found['span']:
+            return found[0]
         if found[0].startswith('<!--') or not fences:
             return ''
         return re.sub(r'^(?=[ \t]*#)', HIDDEN, found[0], flags=re.M)
-    return COMMENT_OR_FENCE.sub(replace, (body or '').replace('\r\n', '\n').replace('\r', '\n'))
+    text = (body or '').replace('\r\n', '\n').replace('\r', '\n')
+    # After the last end mark no comment starts. Without this, each start mark there
+    # is compared with the complete rest of the text.
+    closed, mark, rest = text.rpartition('-->')
+    return COMMENT_OR_CODE.sub(replace, closed + mark + rest.replace('<!--', f'<!{HIDDEN}--'))
 
 
 def description_section(body, heading):
@@ -100,11 +113,10 @@ def description_section(body, heading):
 
 
 def one_line(text):
-    """Join a Markdown paragraph or list into one escaped line."""
+    """Join a Markdown paragraph or list into one line."""
     parts = [re.sub(r'^(?:(?:[-*+]|\d+[.)])\s+)+', '', line.strip()) for line in text.splitlines()
              if not FENCE_LINE.fullmatch(line)]
-    # Preserve inline Markdown but prevent raw HTML and line/heading injection.
-    return html.escape(' '.join(' '.join(parts).split()), quote=False)
+    return ' '.join(' '.join(parts).split())
 
 
 def breaking_note(pr, bang):
@@ -116,14 +128,15 @@ def breaking_note(pr, bang):
     """
     labels = {label['name'].lower() for label in pr.get('labels', [])}
     note = one_line(description_section(pr.get('body'), 'Breaking changes?'))
+    visible = plain_body(pr.get('body'), fences=False)
     if NOT_BREAKING.fullmatch(note):
         note = ''
-    # A link that works in the PR can be broken in the release or on the website,
-    # and a broken link stops the website build. Show the address as text.
-    note = INLINE_LINK.sub(lambda found: found[1] or '] (', note)
-    # A person named in the note did not make the change.
-    note = CREDIT.sub(lambda found: found[1] or '&#64;', note)
-    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(plain_body(pr.get('body'), fences=False))):
+    # A reference link needs its address, which is often at the end of the description.
+    for label, address in LINK_ADDRESS.findall(visible) if note else ():
+        if f'[{label}]'.lower() in note.lower() and f'[{label}]:'.lower() not in note.lower():
+            note += f' [{label}]: {address}'
+    note = NOTE_TEXT.sub(lambda found: found[1] or NOTE_ESCAPES[found[0]], note)
+    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(visible)):
         return None
     return note
 

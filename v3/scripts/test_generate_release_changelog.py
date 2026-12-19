@@ -234,6 +234,11 @@ class Generation(unittest.TestCase):
             15: ('See [guide](docs/a.md), ![image](a.png "A") and `[a](b)`.', 'See [guide] (docs/a.md), ![image] (a.png "A") and `[a](b)`.'),
             16: ('[Use `Foo[0]`](docs/a_(b(c)).md) [![x](y)](z)', '[Use `Foo[0]`] (docs/a_(b(c)).md) [![x] (y)] (z)'),
             17: ('![](migration.png)', '![] (migration.png)'),
+            # Code stays as the author wrote it, also beside an escaped backtick.
+            22: ('Remove `<!-- wails -->`, use `chan<- T` && ``a ` <b>``.<!-- x -->', 'Remove `<!-- wails -->`, use `chan<- T` &amp;&amp; ``a ` <b>``.'),
+            23: ('\\``<b>` [a](b) `c`', '\\``<b>` [a] (b) `c`'),
+            26: ('Rename Foo.<!-- x --> Keep <!-- and Bar.', 'Rename Foo. Keep &lt;!-- and Bar.'),
+            24: ('A single ` tick <b>', 'A single ` tick &lt;b&gt;'),
             18: ('Rename Foo.\n  ## Notes\nNot this.', 'Rename Foo.'),
             19: ('Rename Foo.\n#\tNotes\nNot this.', 'Rename Foo.'),
             20: ('Rename Foo.\n##\nNot this.', 'Rename Foo.'),
@@ -244,11 +249,13 @@ class Generation(unittest.TestCase):
         self.pr(8, sha, 'fix: Ticked example', body='## Description\n```markdown\n- [x] Breaking change\n```\n')
         # A block without a closing fence goes on to the end.
         self.pr(11, sha, 'fix: Open example', body='## Description\n```markdown\n- [x] Breaking change\n## Breaking changes\nRename Foo.')
+        self.pr(25, sha, 'fix: Reference links', body='## Breaking changes\nSee [guide][G] and [other].\n## Links\n[g]: https://wails.io/a\n[other]: b.md "B"\n[unused]: c.md')
         self.pr(21, sha, 'fix: Indented heading', body='  ##\tBreaking changes ##\nRename Foo.')
         self.pr(12, sha, 'fix: Open note', body='## Breaking changes\n```\n# Rename Foo.')
         receipt = self.generate()
         self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
-                         {**{number: note for number, (_, note) in notes.items()}, 8: None, 11: None, 12: '# Rename Foo.', 21: 'Rename Foo.'})
+                         {**{number: note for number, (_, note) in notes.items()}, 8: None, 11: None, 12: '# Rename Foo.', 21: 'Rename Foo.',
+                          25: 'See [guide][G] and [other]. [g]: https://wails.io/a [other]: b.md'})
         self.assertNotIn('## [Unreleased]', self.notes())
         self.assertIn('Move `## &#91;Unreleased]` first.', self.notes())
         line = next(line for line in self.notes().splitlines() if 'pull/7)' in line)
