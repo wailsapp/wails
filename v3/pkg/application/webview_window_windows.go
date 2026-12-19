@@ -26,6 +26,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/webview2/pkg/edge"
 	"github.com/wailsapp/wails/v3/pkg/events"
 	"github.com/wailsapp/wails/v3/pkg/w32"
+	"golang.org/x/sys/windows"
 )
 
 var edgeMap = map[string]uintptr{
@@ -3068,7 +3069,7 @@ func (w *windowsWebviewWindow) processKeyBinding(vkey uint) bool {
 		for _, k := range []int{w32.VK_CONTROL, w32.VK_LCONTROL, w32.VK_RCONTROL, w32.VK_MENU, w32.VK_LMENU, w32.VK_RMENU} {
 			typing[k] = 0 // the character as typed, not a control character
 		}
-		shifted, _ := w32.ToUnicodeNoState(vkey, 0, &typing)
+		shifted, _ := typedCharacter(vkey, &typing)
 		for _, candidate := range punctuationAcceleratorCandidates(acc.Modifiers, unicode.ToLower(unshifted), shifted, acc.Key) {
 			if w.parent.processKeyBinding(candidate) {
 				return true
@@ -3088,6 +3089,22 @@ func (w *windowsWebviewWindow) processKeyBinding(vkey uint) bool {
 	}
 
 	return false
+}
+
+var procToUnicode = windows.NewLazySystemDLL("user32.dll").NewProc("ToUnicode")
+
+// typedCharacter returns the character the key produces with keyState held, on
+// the active layout, without changing the keyboard state (flag 0x4, Windows 10
+// 1607 and later): a pending dead key is left for the next key. It reports
+// false when the key produces no single character.
+func typedCharacter(vKey uint, keyState *[256]byte) (rune, bool) {
+	var buf [4]uint16
+	n, _, _ := procToUnicode.Call(uintptr(vKey), 0, uintptr(unsafe.Pointer(&keyState[0])),
+		uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)), 0x4)
+	if int32(n) != 1 {
+		return 0, false
+	}
+	return rune(buf[0]), true
 }
 
 func (w *windowsWebviewWindow) processMessageWithAdditionalObjects(
