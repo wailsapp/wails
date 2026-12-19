@@ -155,3 +155,19 @@ func TestEveryKeyNameCanBeParsed(t *testing.T) {
 		}
 	}
 }
+
+// A Mac keypad's digits have key codes of their own (kVK_ANSI_Keypad0 to 9).
+// Unnamed, a press of one produced no accelerator at all, so Cmd+1 on the
+// keypad never ran the binding written for Cmd+1.
+func TestKeypadDigitsAreNamedAsDigits(t *testing.T) {
+	keypad := map[uint16]string{
+		82: "0", 83: "1", 84: "2", 85: "3", 86: "4",
+		87: "5", 88: "6", 89: "7", 91: "8", 92: "9",
+	}
+	for keyCode, digit := range keypad {
+		got := macAccelerator(keyCode, macModifierCommand, rune(digit[0]), true)
+		if want := "cmd+" + digit; got != want {
+			t.Errorf("keypad key code %d with Command held was named %q, not %q", keyCode, got, want)
+		}
+	}
+}
