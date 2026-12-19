@@ -31,6 +31,9 @@ const (
 	procMaxUserNS      = "/proc/sys/user/max_user_namespaces"
 )
 
+// probeTimeout bounds the bwrap probe, and then the wait for its output.
+var probeTimeout = 5 * time.Second
+
 // Env abstracts the system so detection can be tested.
 type Env struct {
 	// ReadFile reads a file (os.ReadFile when nil).
@@ -68,9 +71,16 @@ func (e Env) run(name string, args ...string) ([]byte, error) {
 	if e.Run != nil {
 		return e.Run(name, args...)
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), probeTimeout)
 	defer cancel()
-	return exec.CommandContext(ctx, name, args...).CombinedOutput()
+	cmd := exec.CommandContext(ctx, name, args...)
+	// A child of the probe can keep the output open after the probe is killed.
+	cmd.WaitDelay = probeTimeout / 5
+	out, err := cmd.CombinedOutput()
+	if ctx.Err() != nil {
+		return out, ctx.Err()
+	}
+	return out, err
 }
 
 // Status is the outcome of Check.
@@ -81,8 +91,8 @@ const (
 	OK Status = iota
 	// Blocked means bwrap was run and could not create a user namespace.
 	Blocked
-	// Unknown means restrictions are visible but could not be confirmed
-	// (bwrap is not installed, so it cannot be probed).
+	// Unknown means it could not be confirmed: restrictions are visible but
+	// bwrap is not installed, or bwrap did not finish in time.
 	Unknown
 )
 
@@ -93,6 +103,8 @@ type Result struct {
 	Reasons []string
 	// ProbeOutput is bwrap's output when the probe failed.
 	ProbeOutput string
+	// ProbeTimedOut is true when bwrap did not finish in time.
+	ProbeTimedOut bool
 	// SandboxDisabled is true when DisableEnvVar is set, so WebKit will not use bwrap at all.
 	SandboxDisabled bool
 }
@@ -144,9 +156,11 @@ func Check(e Env, probe bool) Result {
 		return res
 	}
 	out, err := e.run("bwrap", "--unshare-user", "--ro-bind", "/", "/", "true")
-	if err != nil {
+	if errors.Is(err, context.DeadlineExceeded) {
+		res.Status, res.ProbeTimedOut = Unknown, true
+	} else if err != nil {
 		var exitErr *exec.ExitError
-		// Only a bwrap failure counts; a timeout/start error proves nothing.
+		// Only a bwrap failure counts; a start error proves nothing.
 		if errors.As(err, &exitErr) || e.Run != nil {
 			res.Status = Blocked
 			res.ProbeOutput = strings.TrimSpace(string(out))
@@ -155,9 +169,19 @@ func Check(e Env, probe bool) Result {
 	return res
 }
 
-// Advice is actionable text for a Blocked or Unknown result.
-func Advice() string {
-	return `WebKitGTK's sandbox (bubblewrap) cannot create a user namespace, so the web view will crash on start (SIGTRAP, "bwrap: setting up uid map: Permission denied").
+// Advice is actionable text for a Blocked or Unknown result, or "" when there
+// is nothing to advise. Only a Blocked result says that the web view will crash.
+func (r Result) Advice() string {
+	lead := ""
+	switch r.Status {
+	case Blocked:
+		lead = `WebKitGTK's sandbox (bubblewrap) cannot create a user namespace, so the web view will crash on start (SIGTRAP, "bwrap: setting up uid map: Permission denied").`
+	case Unknown:
+		lead = `This was not confirmed. If the web view crashes on start (SIGTRAP, "bwrap: setting up uid map: Permission denied"), this is the reason.`
+	default:
+		return ""
+	}
+	return lead + `
 This is typically AppArmor restricting unprivileged user namespaces (Ubuntu 23.10+/24.04). To fix, either:
   - allow your app (or bwrap) via an AppArmor profile with "userns," permission, e.g. /etc/apparmor.d/<app>:
         abi <abi/4.0>,
@@ -185,6 +209,9 @@ func (r Result) Message() string {
 		}
 		return s
 	case Unknown:
+		if r.ProbeTimedOut {
+			return "bwrap did not finish in time, so it is not known whether WebKitGTK's sandbox can start"
+		}
 		return "user namespaces look restricted (" + strings.Join(r.Reasons, ", ") + ") and bwrap is not installed to confirm"
 	}
 	return ""

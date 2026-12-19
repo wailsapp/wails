@@ -89,17 +89,20 @@ func checkPlatformDependencies(result map[string]string, ok *bool) {
 	checkCommonDependencies(result, ok)
 }
 
+// webKitSandbox is replaced in tests: the answer depends on the machine.
+var webKitSandbox = func() usernssandbox.Result { return usernssandbox.Check(usernssandbox.Env{}, true) }
+
 // checkWebKitSandbox verifies bwrap can create a user namespace, which
 // WebKitGTK's sandbox needs (https://github.com/wailsapp/wails/issues/6172).
 func checkWebKitSandbox(result map[string]string, ok *bool) {
 	const key = "WebKit sandbox (bwrap)"
-	res := usernssandbox.Check(usernssandbox.Env{}, true)
+	res := webKitSandbox()
 	switch {
 	case res.SandboxDisabled:
 		result[key] = "[Warning] " + usernssandbox.DisableEnvVar + " is set: WebKit runs without its sandbox"
 	case res.Status == usernssandbox.Blocked:
 		*ok = false
-		result[key] = "user namespaces blocked: " + res.Message() + "\n" + usernssandbox.Advice()
+		result[key] = "user namespaces blocked: " + res.Message() + "\n" + res.Advice()
 	case res.Status == usernssandbox.Unknown:
 		result[key] = "[Warning] " + res.Message()
 	}

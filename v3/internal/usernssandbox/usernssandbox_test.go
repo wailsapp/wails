@@ -1,11 +1,58 @@
 package usernssandbox
 
 import (
+	"context"
 	"errors"
 	"os"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
+	"time"
 )
+
+// The probe runs while an app starts: a bwrap that hangs, with a child that
+// keeps its output open, must not hold the app up or count as a failure.
+func TestProbeIsBounded(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("needs a shell script")
+	}
+	old := probeTimeout
+	probeTimeout = 300 * time.Millisecond
+	t.Cleanup(func() { probeTimeout = old })
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "bwrap"), []byte("#!/bin/sh\n/bin/sleep 20 &\nwait\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", dir)
+	t.Setenv(DisableEnvVar, "")
+	start := time.Now()
+	res := Check(Env{}, true)
+	if took := time.Since(start); took > 10*time.Second {
+		t.Errorf("the probe took %v", took)
+	}
+	if res.Status != Unknown || !res.ProbeTimedOut {
+		t.Errorf("result = %+v, want an unknown one", res)
+	}
+}
+
+func TestAdviceClaimsACrashOnlyWhenConfirmed(t *testing.T) {
+	const crash = "will crash"
+	if a := (Result{Status: Blocked}).Advice(); !strings.Contains(a, crash) || !strings.Contains(a, "apparmor_parser") {
+		t.Errorf("blocked: %q", a)
+	}
+	for _, r := range []Result{{Status: Unknown}, {Status: Unknown, ProbeTimedOut: true}} {
+		if a := r.Advice(); strings.Contains(a, crash) || !strings.Contains(a, "apparmor_parser") {
+			t.Errorf("%+v: %q", r, a)
+		}
+		if r.Message() == "" {
+			t.Errorf("%+v has no message", r)
+		}
+	}
+	if a := (Result{}).Advice(); a != "" {
+		t.Errorf("nothing wrong, but advises %q", a)
+	}
+}
 
 func fakeEnv(files map[string]string, env map[string]string, bwrap bool, runErr error, out string, ran *int) Env {
 	return Env{
@@ -49,6 +96,7 @@ func TestCheck(t *testing.T) {
 		{"restricted and bwrap fails", restricted, nil, true, errors.New("exit 1"), false, Blocked, 1, false},
 		{"restricted but bwrap works (profile allows)", restricted, nil, true, nil, false, OK, 1, false},
 		{"restricted and no bwrap", restricted, nil, false, nil, false, Unknown, 0, false},
+		{"restricted and bwrap times out", restricted, nil, true, context.DeadlineExceeded, false, Unknown, 1, false},
 		{"userns_clone off", map[string]string{procUsernsClone: "0"}, nil, true, errors.New("x"), false, Blocked, 1, false},
 		{"max_user_namespaces zero", map[string]string{procMaxUserNS: "0"}, nil, true, errors.New("x"), false, Blocked, 1, false},
 		{"doctor probes even when unrestricted", nil, nil, true, errors.New("x"), true, Blocked, 1, false},

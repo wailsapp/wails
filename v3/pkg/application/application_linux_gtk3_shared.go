@@ -28,6 +28,7 @@ func (a *App) logPlatformInfo() {
 }
 
 func (a *linuxApp) run() error {
+	warnIfWebKitSandboxBlocked(a.parent)
 
 	if len(os.Args) == 2 { // Case: program + 1 argument
 		arg1 := os.Args[1]
@@ -98,8 +99,6 @@ func (a *linuxApp) unregisterWindow(w windowPointer) {
 }
 
 func newPlatformApp(parent *App) *linuxApp {
-	warnIfWebKitSandboxBlocked(parent)
-
 	appID, err := applicationID(parent.options)
 	if err != nil {
 		parent.error("invalid Linux.ApplicationID: %w; falling back to %q", err, appID)

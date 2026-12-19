@@ -2,9 +2,14 @@
 
 package application
 
-import "github.com/wailsapp/wails/v3/internal/usernssandbox"
+import (
+	"fmt"
+	"os"
 
-// warnIfWebKitSandboxBlocked logs actionable guidance when WebKitGTK's bwrap
+	"github.com/wailsapp/wails/v3/internal/usernssandbox"
+)
+
+// warnIfWebKitSandboxBlocked gives actionable guidance when WebKitGTK's bwrap
 // sandbox cannot start (typically AppArmor restricting unprivileged user
 // namespaces on Ubuntu 24.04), which otherwise ends in an opaque SIGTRAP when
 // the first web view is created. It only reports; the sandbox is never disabled.
@@ -14,5 +19,20 @@ func warnIfWebKitSandboxBlocked(app *App) {
 	if res.Status == usernssandbox.OK {
 		return
 	}
-	app.warning("WebKitGTK sandbox is likely to fail: %s\n%s", res.Message(), usernssandbox.Advice())
+	reportWebKitSandbox(app, res.Message()+"\n"+res.Advice())
+}
+
+func reportWebKitSandbox(app *App, message string) {
+	switch {
+	case app.options.WarningHandler != nil:
+		// The handler may open a dialog, which needs the main loop: the caller
+		// is the goroutine that is about to run it.
+		go app.warning("%s", message)
+	case app.options.Logger == nil && !app.isDebugMode:
+		// A production build has no logger by default. The app may be about to
+		// crash for this reason, so say it where a terminal or journal shows it.
+		fmt.Fprintln(os.Stderr, message)
+	default:
+		app.warning("%s", message)
+	}
 }
