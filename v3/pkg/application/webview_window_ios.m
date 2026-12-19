@@ -228,9 +228,12 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
     }
     // Inspector
     BOOL inspectorOn = ios_is_inspectable_disabled() ? NO : YES;
+#if defined(__IPHONE_16_4) && __IPHONE_OS_VERSION_MAX_ALLOWED >= 160400
     if (@available(iOS 16.4, *)) {
         self.webView.inspectable = inspectorOn;
-    } else {
+    } else
+#endif
+    {
         @try { [self.webView setValue:@(inspectorOn) forKey:@"inspectable"]; } @catch (__unused NSException *e) {}
     }
     [self.view addSubview:self.webView];
