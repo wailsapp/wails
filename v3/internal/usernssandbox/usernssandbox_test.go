@@ -132,3 +132,29 @@ func TestMessage(t *testing.T) {
 		t.Error("OK result should have empty message")
 	}
 }
+
+// Advice names the limit that was found: an AppArmor profile does not help
+// when the kernel allows no user namespaces.
+func TestAdviceFitsTheRestriction(t *testing.T) {
+	const denied = "bwrap: No permissions to create new namespace"
+	for _, c := range []struct {
+		name, path, value string
+		want, not         string
+	}{
+		{"apparmor", procRestrictUserns, "1", "apparmor_parser", "administrator must"},
+		{"clone", procUsernsClone, "0", "unprivileged_userns_clone to 1", "apparmor_parser"},
+		{"max", procMaxUserNS, "0", "max_user_namespaces to more than 0", "apparmor_parser"},
+	} {
+		res := Check(fakeEnv(map[string]string{c.path: c.value}, nil, true, errors.New("exit 1"), denied, nil), false)
+		if a := res.Advice(); res.Status != Blocked || !strings.Contains(a, c.want) || strings.Contains(a, c.not) {
+			t.Errorf("%s: status %v, advice %q", c.name, res.Status, a)
+		}
+	}
+}
+
+func TestOtherProbeFailureIsNotBlocked(t *testing.T) {
+	res := Check(fakeEnv(nil, nil, true, errors.New("exit 1"), "bwrap: execvp true: No such file or directory", nil), true)
+	if res.Status != Unknown || !strings.Contains(res.Message(), "execvp") {
+		t.Errorf("result = %+v, message %q", res, res.Message())
+	}
+}

@@ -92,7 +92,8 @@ const (
 	// Blocked means bwrap was run and could not create a user namespace.
 	Blocked
 	// Unknown means it could not be confirmed: restrictions are visible but
-	// bwrap is not installed, or bwrap did not finish in time.
+	// bwrap is not installed, bwrap did not finish in time, or bwrap failed
+	// without naming user namespaces.
 	Unknown
 )
 
@@ -136,6 +137,18 @@ func restrictions(e Env) []string {
 	return r
 }
 
+// deniesNamespace says whether bwrap's output blames the user namespace. bwrap
+// can fail for other reasons, and the advice does not help with those.
+func deniesNamespace(output string) bool {
+	output = strings.ToLower(output)
+	for _, sign := range []string{"uid map", "gid map", "namespace", "userns"} {
+		if strings.Contains(output, sign) {
+			return true
+		}
+	}
+	return false
+}
+
 // Check reports whether WebKitGTK's sandbox is likely to fail. It is cheap when
 // no restriction is visible: bwrap is only run when a sysctl suggests trouble,
 // unless probe is true (used by "wails3 doctor"), which always runs it.
@@ -162,12 +175,26 @@ func Check(e Env, probe bool) Result {
 		var exitErr *exec.ExitError
 		// Only a bwrap failure counts; a start error proves nothing.
 		if errors.As(err, &exitErr) || e.Run != nil {
-			res.Status = Blocked
+			res.Status = Unknown
 			res.ProbeOutput = strings.TrimSpace(string(out))
+			if deniesNamespace(res.ProbeOutput) {
+				res.Status = Blocked
+			}
 		}
 	}
 	return res
 }
+
+const appArmorAdvice = `This is typically AppArmor restricting unprivileged user namespaces (Ubuntu 23.10+/24.04). To fix, either:
+  - allow your app (or bwrap) via an AppArmor profile with "userns," permission, e.g. /etc/apparmor.d/<app>:
+        abi <abi/4.0>,
+        include <tunables/global>
+        profile myapp /path/to/myapp flags=(unconfined) {
+          userns,
+          include if exists <local/myapp>
+        }
+    then run: sudo apparmor_parser -r /etc/apparmor.d/<app>
+  - or, system-wide (weakens a host protection): sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`
 
 // Advice is actionable text for a Blocked or Unknown result, or "" when there
 // is nothing to advise. Only a Blocked result says that the web view will crash.
@@ -181,17 +208,22 @@ func (r Result) Advice() string {
 	default:
 		return ""
 	}
-	return lead + `
-This is typically AppArmor restricting unprivileged user namespaces (Ubuntu 23.10+/24.04). To fix, either:
-  - allow your app (or bwrap) via an AppArmor profile with "userns," permission, e.g. /etc/apparmor.d/<app>:
-        abi <abi/4.0>,
-        include <tunables/global>
-        profile myapp /path/to/myapp flags=(unconfined) {
-          userns,
-          include if exists <local/myapp>
-        }
-    then run: sudo apparmor_parser -r /etc/apparmor.d/<app>
-  - or, system-wide (weakens a host protection): sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+	var fixes []string
+	appArmor := len(r.Reasons) == 0
+	for _, reason := range r.Reasons {
+		switch {
+		case strings.HasPrefix(reason, "kernel.unprivileged_userns_clone"):
+			fixes = append(fixes, "The kernel forbids user namespaces for normal users. An administrator must set kernel.unprivileged_userns_clone to 1.")
+		case strings.HasPrefix(reason, "user.max_user_namespaces"):
+			fixes = append(fixes, "The kernel allows no user namespaces at all. An administrator must set user.max_user_namespaces to more than 0.")
+		default:
+			appArmor = true
+		}
+	}
+	if appArmor {
+		fixes = append(fixes, appArmorAdvice)
+	}
+	return lead + "\n" + strings.Join(fixes, "\n") + `
 As a last resort for local development only, set ` + DisableEnvVar + `=1 to run WebKit WITHOUT its sandbox. Wails never sets this for you.
 See https://github.com/wailsapp/wails/issues/6172`
 }
@@ -211,6 +243,9 @@ func (r Result) Message() string {
 	case Unknown:
 		if r.ProbeTimedOut {
 			return "bwrap did not finish in time, so it is not known whether WebKitGTK's sandbox can start"
+		}
+		if r.ProbeOutput != "" {
+			return "bwrap failed (" + r.ProbeOutput + "), so WebKitGTK's sandbox may not start"
 		}
 		return "user namespaces look restricted (" + strings.Join(r.Reasons, ", ") + ") and bwrap is not installed to confirm"
 	}
