@@ -232,7 +232,7 @@ func (w *iosWebviewWindow) run() {
 			if globalApplication != nil {
 				flags = globalApplication.impl.GetFlags(globalApplication.options)
 			}
-			cjs := C.CString(runtime.Core(flags))
+			cjs := C.CString(runtime.CoreMobile(flags))
 			C.ios_window_add_runtime_script(w.nativeHandle, cjs)
 			C.free(unsafe.Pointer(cjs))
 			// Load the start URL. This is the only initial navigation: the

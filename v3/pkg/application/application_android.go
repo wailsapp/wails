@@ -817,7 +817,7 @@ func Java_com_wails_app_WailsBridge_nativeOnPageFinished(env *C.JNIEnv, obj C.jo
 //
 //export Java_com_wails_app_WailsBridge_nativeGetRuntimeScript
 func Java_com_wails_app_WailsBridge_nativeGetRuntimeScript(env *C.JNIEnv, obj C.jobject) C.jstring {
-	cjs := C.CString(runtime.Core(nil))
+	cjs := C.CString(runtime.CoreMobile(nil))
 	defer C.free(unsafe.Pointer(cjs))
 	return C.createJString(env, cjs)
 }
