@@ -445,30 +445,38 @@ func publishBuildAssets(staged, dir string) error {
 		if err != nil {
 			return err
 		}
-		if _, err := os.Lstat(target); err == nil && strings.HasSuffix(path, ".plist") {
+		if strings.HasSuffix(path, ".plist") {
 			return replacePlistFile(target, content)
 		}
 		return os.WriteFile(target, content, 0o666)
 	})
 }
 
-// replacePlistFile replaces an existing plist file by a rename, so that a failed
-// write does not damage the user's file. The new file has the mode of the old one.
+// replacePlistFile writes a plist file in a folder beside it and renames it into
+// its place, so that a failed write does not leave a part of a file. It keeps the
+// mode of the old file.
 func replacePlistFile(path string, content []byte) error {
-	mode := fs.FileMode(0o644)
-	if info, err := os.Stat(path); err == nil {
-		mode = info.Mode().Perm()
-	}
-	temporary, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".*")
+	folder, err := os.MkdirTemp(filepath.Dir(path), ".update-")
 	if err != nil {
 		return err
 	}
-	defer os.Remove(temporary.Name())
-	_, err = temporary.Write(content)
-	if err = errors.Join(err, temporary.Chmod(mode), temporary.Close()); err != nil {
+	defer os.RemoveAll(folder)
+	temporary := filepath.Join(folder, filepath.Base(path))
+	if err := os.WriteFile(temporary, content, 0o666); err != nil {
 		return err
 	}
-	return os.Rename(temporary.Name(), path)
+	if info, err := os.Stat(path); err == nil {
+		if err := os.Chmod(temporary, info.Mode().Perm()); err != nil {
+			return err
+		}
+	}
+	// Windows does not replace a read-only file.
+	if info, err := os.Lstat(path); err == nil && runtime.GOOS == "windows" && info.Mode().IsRegular() {
+		if err := os.Chmod(path, 0o666); err != nil {
+			return err
+		}
+	}
+	return os.Rename(temporary, path)
 }
 
 // mergePlistFiles merges the content of the user's plist files in dir into the
