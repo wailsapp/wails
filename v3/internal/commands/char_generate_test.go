@@ -133,6 +133,9 @@ func TestCharIOSXcodeGenAndOverlays(t *testing.T) {
 	t.Chdir(work)
 	charWrite(t, "build/config.yml", "info:\n  productName: Char Product\n  productIdentifier: com.example.char\n  version: 2.3.4\n  companyName: Char Co\n  comments: c\n  copyright: (c)\n  description: d\nios:\n  bundleID: com.example.char.ios\n  minIOSVersion: \"16.0\"\n  backgroundModes: [audio, fetch]\n")
 	require.NoError(t, IOSXcodeGenCmd())
+	// wails-path.env names folders of this machine (see
+	// TestIOSXcodeGenToolPath): it is not in the snapshot.
+	require.NoError(t, os.Remove("build/ios/xcode/wails-path.env"))
 	charSnapshot(t, "ios_xcode_digests.txt", charDigestTree(t, "build/ios/xcode", work, "<work>"))
 	charSnapshot(t, "ios_xcode_files.txt", charFiles(t, "build/ios/xcode", []string{"main/Info.plist", "main.xcodeproj/project.pbxproj"}, work, "<work>"))
 
