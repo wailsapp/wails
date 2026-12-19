@@ -281,7 +281,7 @@ func TestWin32MenuRequestUpdateDefersWhileShowing(t *testing.T) {
 	if popup.menu != hmenu {
 		t.Fatal("requestUpdate rebuilt the HMENU while the popup was showing")
 	}
-	if popup.menuMapping[MenuItemMsgID+1] != gen0 {
+	if commandIDOf(popup, gen0) == 0 {
 		t.Fatal("requestUpdate replaced the command mapping while the popup was showing")
 	}
 	if !popup.updatePending.Load() {
@@ -291,7 +291,82 @@ func TestWin32MenuRequestUpdateDefersWhileShowing(t *testing.T) {
 	popup.isShowing.Store(false)
 	popup.updatePending.Store(false)
 	popup.requestUpdate()
-	if popup.menuMapping[MenuItemMsgID+1] != gen1 {
+	if commandIDOf(popup, gen1) == 0 {
 		t.Fatal("requestUpdate did not rebuild once the popup closed")
+	}
+}
+
+// commandIDOf returns the command ID popup maps to item, or 0.
+func commandIDOf(popup *Win32Menu, item *MenuItem) int {
+	for id, mapped := range popup.menuMapping {
+		if mapped == item {
+			return id
+		}
+	}
+	return 0
+}
+
+// A WM_COMMAND still queued from a build of a popup that was rebuilt since
+// matches no row of the new build, rather than the row now at that position.
+func TestWin32MenuRebuildGivesNewCommandIDs(t *testing.T) {
+	menu := NewMenu()
+	old := menu.Add("Old")
+	popup := NewPopupMenu(0, menu)
+	defer popup.Destroy()
+	oldID := commandIDOf(popup, old)
+	if oldID == 0 {
+		t.Fatal("no command ID for the first build's row")
+	}
+
+	menu.Clear()
+	clicked := false
+	menu.Add("New").OnClick(func(*Context) { clicked = true })
+	popup.requestUpdate()
+
+	if popup.ProcessCommand(oldID) {
+		t.Fatal("a command of the previous build was taken by the rebuilt menu")
+	}
+	if clicked {
+		t.Fatal("a command of the previous build ran a row of the rebuilt menu")
+	}
+}
+
+// Two popups, such as a tray menu cleared and set again, never share a
+// command ID, nor does a context menu with a window's menu.
+func TestWin32MenuPopupsGetDistinctCommandIDs(t *testing.T) {
+	first := NewMenu()
+	a := first.Add("A")
+	one := NewPopupMenu(0, first)
+	defer one.Destroy()
+	second := NewMenu()
+	b := second.Add("B")
+	two := NewPopupMenu(0, second)
+	defer two.Destroy()
+
+	idA, idB := commandIDOf(one, a), commandIDOf(two, b)
+	if idA == 0 || idB == 0 || idA == idB {
+		t.Fatalf("command IDs %d and %d: want two distinct ones", idA, idB)
+	}
+	if two.ProcessCommand(idA) {
+		t.Fatal("the second popup took the first popup's command")
+	}
+}
+
+// Command IDs stay above MenuItemMsgID and within WM_COMMAND's low word,
+// going round after the last one.
+func TestNextMenuCommandIDGoesRound(t *testing.T) {
+	saved := menuCommandID.Load()
+	t.Cleanup(func() { menuCommandID.Store(saved) })
+
+	menuCommandID.Store(lastMenuCommandID - 1)
+	if got := nextMenuCommandID(); got != lastMenuCommandID {
+		t.Fatalf("next = %#x, want %#x", got, lastMenuCommandID)
+	}
+	if got := nextMenuCommandID(); got != MenuItemMsgID+1 {
+		t.Fatalf("after the last ID next = %#x, want %#x", got, MenuItemMsgID+1)
+	}
+	menuCommandID.Store(0)
+	if got := nextMenuCommandID(); got != MenuItemMsgID+1 {
+		t.Fatalf("first ID = %#x, want %#x", got, MenuItemMsgID+1)
 	}
 }
