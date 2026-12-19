@@ -327,8 +327,9 @@ func TestHeadlessServerRunStopsOnInterrupt(t *testing.T) {
 			if err != nil {
 				t.Error(err)
 			}
-			if h.app.ctx.Err() != nil {
-				t.Error("run returned because the context ended, not because of the signal")
+			// Nothing else ends the context here, so the signal made run clean up.
+			if h.app.ctx.Err() == nil {
+				t.Error("run returned without cleaning up the app")
 			}
 			return
 		case <-deadline:

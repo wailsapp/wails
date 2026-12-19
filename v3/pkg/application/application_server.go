@@ -157,18 +157,14 @@ func (h *serverApp) run() error {
 	}()
 
 	// Wait for shutdown signal or error
+	quitting := false
 	select {
 	case err := <-errCh:
 		if err != nil && !errors.Is(err, http.ErrServerClosed) {
 			return err
 		}
-		// Only destroy closes the server before this point. It runs the shutdown hooks itself, so that Quit returns
-		// after they have finished; starting them here could make Quit return first.
-		// When two Quits race, the other one may be the one that runs them.
-		<-h.destroyed
-		h.app.waitForCleanup()
-		h.app.info("Server stopped")
-		return nil
+		// Only destroy closes the server before this point.
+		quitting = true
 	case <-quit:
 		h.app.info("Shutdown signal received")
 	case <-h.app.ctx.Done():
@@ -184,7 +180,13 @@ func (h *serverApp) run() error {
 	// on, so another goroutine may already be running the hooks; Run must not return, letting the process exit,
 	// until they have finished.
 	defer func() {
-		h.app.cleanup()
+		if quitting {
+			// destroy runs the hooks itself, so that Quit returns after they have finished; starting them here could
+			// make Quit return first.
+			<-h.destroyed
+		} else {
+			h.app.cleanup()
+		}
 		h.app.waitForCleanup()
 	}()
 	if err := h.server.Shutdown(ctx); err != nil {
