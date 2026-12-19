@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/wailsapp/wails/v3/internal/flags"
@@ -24,11 +25,13 @@ func GenerateBindings(options *flags.GenerateBindingsOptions, patterns []string)
 }
 
 // hasAndroidBuildTag reports whether the build flags select the android tag.
+// As in the go command, the last -tags flag replaces the ones before it.
 func hasAndroidBuildTag(options *flags.GenerateBindingsOptions) bool {
 	buildFlags, err := options.BuildFlags()
 	if err != nil {
 		return false
 	}
+	android := false
 	for i, flag := range buildFlags {
 		var tags string
 		switch {
@@ -41,13 +44,9 @@ func hasAndroidBuildTag(options *flags.GenerateBindingsOptions) bool {
 		default:
 			continue
 		}
-		for _, tag := range strings.FieldsFunc(tags, func(r rune) bool { return r == ',' || r == ' ' }) {
-			if tag == "android" {
-				return true
-			}
-		}
+		android = slices.Contains(strings.FieldsFunc(tags, func(r rune) bool { return r == ',' || r == ' ' }), "android")
 	}
-	return false
+	return android
 }
 
 func generateBindingsWithEnvironment(options *flags.GenerateBindingsOptions, patterns, environment []string) error {
