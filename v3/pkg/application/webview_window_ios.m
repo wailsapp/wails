@@ -223,9 +223,9 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
     sv.showsHorizontalScrollIndicator = indicatorsDisabled ? NO : YES;
     sv.contentInset = UIEdgeInsetsZero;
     sv.scrollIndicatorInsets = UIEdgeInsetsZero;
-    if (@available(iOS 11.0, *)) {
-        sv.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
-    }
+    // Leave contentInsetAdjustmentBehavior alone: WebKit then follows the page's
+    // viewport-fit. The page stays in the safe area, or fills the web view with
+    // viewport-fit=cover.
     // Inspector
     BOOL inspectorOn = ios_is_inspectable_disabled() ? NO : YES;
 #if defined(__IPHONE_16_4) && __IPHONE_OS_VERSION_MAX_ALLOWED >= 160400
@@ -259,22 +259,21 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
 }
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    // Layout webView and optional tabBar respecting safe area
+    // The webView goes to the edges of the screen; see viewport-fit in viewDidLoad.
+    // Only the optional tabBar takes space from it.
     UIEdgeInsets safe = UIEdgeInsetsZero;
     if (@available(iOS 11.0, *)) {
         safe = self.view.safeAreaInsets;
     }
     CGFloat width = self.view.bounds.size.width;
     CGFloat height = self.view.bounds.size.height;
-    CGFloat tabH = 0;
+    CGFloat webHeight = height;
     if (self.tabBar && !self.tabBar.isHidden) {
         CGSize size = [self.tabBar sizeThatFits:CGSizeMake(width, CGFLOAT_MAX)];
-        tabH = size.height;
-        self.tabBar.frame = CGRectMake(0, height - safe.bottom - tabH, width, tabH);
+        webHeight = height - safe.bottom - size.height;
+        self.tabBar.frame = CGRectMake(0, webHeight, width, size.height);
     }
-    CGFloat webTop = safe.top;
-    CGFloat webBottom = safe.bottom + tabH;
-    self.webView.frame = UIEdgeInsetsInsetRect(self.view.bounds, UIEdgeInsetsMake(webTop, safe.left, webBottom, safe.right));
+    self.webView.frame = CGRectMake(0, 0, width, webHeight);
 }
 // Orientation lock and status-bar appearance are driven by global state set
 // from Go (see mobile_features_ios.m). These overrides feed UIKit the current
