@@ -1,0 +1,76 @@
+[
+  {
+    "request": "GET /health",
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\"status\":\"ok\"}"
+  },
+  {
+    "request": "POST /health",
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\"status\":\"ok\"}"
+  },
+  {
+    "request": "GET /health (Host rebound.example)",
+    "status": 403,
+    "contentType": "text/plain; charset=utf-8",
+    "body": "Forbidden"
+  },
+  {
+    "request": "GET /",
+    "status": 200,
+    "contentType": "text/plain",
+    "body": "asset /"
+  },
+  {
+    "request": "GET /some/page",
+    "status": 200,
+    "contentType": "text/plain",
+    "body": "asset /some/page"
+  },
+  {
+    "request": "GET /wails/custom.js",
+    "status": 200,
+    "contentType": "application/javascript"
+  },
+  {
+    "request": "GET /wails/runtime.js",
+    "status": 200,
+    "contentType": "text/javascript; charset=utf-8"
+  },
+  {
+    "request": "GET /wails/transport.js",
+    "status": 200,
+    "contentType": "text/javascript; charset=utf-8"
+  },
+  {
+    "request": "GET /wails/runtime",
+    "status": 405,
+    "allow": "POST",
+    "contentType": "text/plain; charset=utf-8",
+    "body": "Method Not Allowed"
+  },
+  {
+    "request": "GET /wails/events",
+    "status": 426,
+    "contentType": "text/plain; charset=utf-8"
+  },
+  {
+    "request": "GET /wails/stream/ws",
+    "status": 400,
+    "contentType": "text/plain; charset=utf-8",
+    "body": "invalid stream name"
+  },
+  {
+    "request": "GET /wails/stream/ws?name=unknown",
+    "status": 404,
+    "contentType": "text/plain; charset=utf-8",
+    "body": "no handler registered for stream unknown"
+  },
+  {
+    "request": "GET /wails/stream/ws?name=known",
+    "status": 426,
+    "contentType": "text/plain; charset=utf-8"
+  }
+]

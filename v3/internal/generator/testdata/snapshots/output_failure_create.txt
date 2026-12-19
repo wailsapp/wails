@@ -1,0 +1,29 @@
+create refused
+event creation code generation failed
+event data table generation failed
+event names generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/complex_method: index generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/complex_method: models generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/complex_method: type GreetService: service code generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives/otherpackage: could not write included file 'test_t.ts'
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives/otherpackage: could not write included file 'test_tc.ts'
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives/otherpackage: index generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives/otherpackage: models generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: could not write included file 'test.js'
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: could not write included file 'test_all.js'
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: could not write included file 'test_c.js'
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: could not write included file 'test_t.ts'
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: could not write included file 'test_tc.ts'
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: index generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: models generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: type InternalService: service code generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: type Service: service code generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/directives: type unexportedService: service code generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/events_only: index generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/events_only: models generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/function_single: index generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/function_single: type GreetService: service code generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/no_bindings_here/more: index generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/no_bindings_here/more: models generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/no_bindings_here: index generation failed
+package github.com/wailsapp/wails/v3/internal/generator/testcases/no_bindings_here: models generation failed

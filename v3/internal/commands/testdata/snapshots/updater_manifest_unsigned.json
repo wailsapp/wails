@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.2.3",
+  "channel": "beta",
+  "name": "N",
+  "notes": "# Notes\n",
+  "publishedAt": "<time>",
+  "artifacts": [
+    {
+      "url": "https://example.invalid/d/app-darwin-arm64.zip",
+      "platform": "darwin",
+      "arch": "arm64",
+      "size": 31,
+      "digestAlgo": "sha512",
+      "digest": "YI279Cyvg5xIrO/Dm4LOgT/5P82GTZCIn+u5DEM0E+LYqS6SJYZj/bVing8kl8xCpFoExC0yr6ckJY2WepAJmw=="
+    },
+    {
+      "url": "https://example.invalid/d/app-windows-amd64.exe",
+      "platform": "windows",
+      "arch": "amd64",
+      "size": 32,
+      "digestAlgo": "sha512",
+      "digest": "mXFtCyS4N7e6q87SmFfjlS5btcRdUxICIESu8zEGQKmIspEKSxDl9QroTBNqrLQbmJc+gIbWWoimlKyfMbxpKg=="
+    },
+    {
+      "url": "https://example.invalid/d/app_linux_x86_64.tar.gz",
+      "platform": "linux",
+      "arch": "amd64",
+      "size": 34,
+      "digestAlgo": "sha512",
+      "digest": "NCnEwHAzaaVI6MQw1yXKj9frEtbVaOcJOwY/TOgTfUxc5RSjZ3qqUKnNwk7J5665DUERwHb2d3mwyCXDAatHbg=="
+    },
+    {
+      "url": "https://example.invalid/d/tool.bin",
+      "size": 19,
+      "digestAlgo": "sha512",
+      "digest": "O0lGQvzXc0yTcZWsWM1WpxVi5uAe6sxgbeVwhNNG8rR1va8k/Vwuf9aEzkJRi7uJ9KZ425zCgDzl6AJ27RRL/w=="
+    }
+  ]
+}

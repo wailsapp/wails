@@ -100,7 +100,7 @@ func (m *Menu) Update() {
 	update := func() {
 		m.processRadioGroups()
 		if m.impl == nil {
-			m.impl = newMenuImpl(m)
+			m.impl = makeMenuImpl(m)
 		}
 		m.impl.update()
 	}

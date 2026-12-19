@@ -1,0 +1,22 @@
+{
+  "accelerator": "Shift+A",
+  "after": "",
+  "calls": [
+    "menuitem:i.setLabel(\"label\")",
+    "menuitem:i.setTooltip(\"tip\")",
+    "menuitem:i.setDisabled(true)",
+    "menuitem:i.setChecked(true)",
+    "menuitem:i.setHidden(true)",
+    "menuitem:i.setBitmap(3)",
+    "menuitem:i.setAccelerator(\"Shift+A\")",
+    "menuitem:i.setAccelerator(\"\")",
+    "menuitem:i.setAccelerator(\"\")",
+    "menuitem:a.setChecked(false)",
+    "menuitem:b.setChecked(true)"
+  ],
+  "checked": [
+    false,
+    true
+  ],
+  "role": 15
+}

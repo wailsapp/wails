@@ -1,0 +1,2 @@
+MakeAppx.exe pack /o /d <tmp> /p CharApp.msix
+signtool.exe sign /fd SHA256 /a /f cert.pfx /p pw CharApp.msix
