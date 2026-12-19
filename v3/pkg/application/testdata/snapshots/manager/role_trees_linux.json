@@ -42,8 +42,7 @@
     {
       "label": "Delete",
       "type": "text",
-      "role": 20,
-      "accelerator": "BACKSPACE"
+      "role": 20
     }
   ],
   "EditMenu": [
@@ -88,8 +87,7 @@
         {
           "label": "Delete",
           "type": "text",
-          "role": 20,
-          "accelerator": "BACKSPACE"
+          "role": 20
         },
         {
           "type": "separator"
