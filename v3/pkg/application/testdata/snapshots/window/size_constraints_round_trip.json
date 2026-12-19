@@ -1,0 +1,220 @@
+[
+  {
+    "calls": [
+      "window:w.setMinSize(0, 0)",
+      "window:w.setMaxSize(0, 0)",
+      "window:w.maximise()"
+    ],
+    "max": [
+      1000,
+      800
+    ],
+    "min": [
+      100,
+      50
+    ],
+    "saved": true,
+    "step": "maximise"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(200, 150)"
+    ],
+    "max": [
+      1000,
+      800
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": true,
+    "step": "set min while maximised"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(0, 0)",
+      "window:w.setMaxSize(0, 0)",
+      "window:w.fullscreen()"
+    ],
+    "max": [
+      1000,
+      800
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": true,
+    "step": "fullscreen while maximised"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(0, 0)",
+      "window:w.setMaxSize(0, 0)"
+    ],
+    "max": [
+      1000,
+      800
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": true,
+    "step": "disable again"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(200, 150)",
+      "window:w.setMaxSize(1000, 800)",
+      "window:w.unfullscreen()"
+    ],
+    "max": [
+      1000,
+      800
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": false,
+    "step": "unfullscreen"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(200, 150)",
+      "window:w.setMaxSize(1000, 800)",
+      "window:w.unmaximise()"
+    ],
+    "max": [
+      1000,
+      800
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": false,
+    "step": "unmaximise"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(0, 0)",
+      "window:w.setMaxSize(0, 0)"
+    ],
+    "max": [
+      1000,
+      800
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": true,
+    "step": "disable"
+  },
+  {
+    "calls": [
+      "window:w.setMaxSize(900, 700)"
+    ],
+    "max": [
+      900,
+      700
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": true,
+    "step": "set max while disabled"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(200, 150)",
+      "window:w.setMaxSize(900, 700)"
+    ],
+    "max": [
+      900,
+      700
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": false,
+    "step": "enable"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(200, 150)",
+      "window:w.setMaxSize(900, 700)"
+    ],
+    "max": [
+      900,
+      700
+    ],
+    "min": [
+      200,
+      150
+    ],
+    "saved": false,
+    "step": "enable without saved values"
+  },
+  {
+    "calls": [
+      "window:w.setMinSize(0, 0)"
+    ],
+    "max": [
+      900,
+      700
+    ],
+    "min": [
+      0,
+      0
+    ],
+    "saved": false,
+    "step": "clear min"
+  },
+  {
+    "calls": [
+      "window:w.setMaxSize(0, 0)"
+    ],
+    "max": [
+      0,
+      0
+    ],
+    "min": [
+      0,
+      0
+    ],
+    "saved": false,
+    "step": "clear max"
+  },
+  {
+    "calls": [],
+    "max": [
+      0,
+      0
+    ],
+    "min": [
+      0,
+      0
+    ],
+    "saved": true,
+    "step": "disable with none"
+  },
+  {
+    "calls": [],
+    "max": [
+      0,
+      0
+    ],
+    "min": [
+      0,
+      0
+    ],
+    "saved": false,
+    "step": "enable with none"
+  }
+]

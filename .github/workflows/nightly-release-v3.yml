@@ -1,14 +1,16 @@
-name: Nightly + Weekly Release v3
+name: Nightly + Fortnightly Release v3
 
 on:
   schedule:
     - cron: '0 15 * * *'  # 3 PM UTC daily  -> nightly pre-release (vX.(Y+1).0-nightly.YYYYMMDD)
-    # Weekly (minor bump, vX.Y.0) at 20:00 Australia/Sydney. GitHub cron is
-    # UTC-only and has no timezone key, so both DST offsets are scheduled and
-    # the `cadence` job proceeds only when it is really 20:00 in Sydney
-    # (UTC+11 Oct-Apr -> 09:00 UTC, UTC+10 Apr-Oct -> 10:00 UTC).
-    # UNCONFIRMED: the weekday is Sunday; change the two cron day fields AND
-    # WEEKLY_DAY_SYDNEY together.
+    # Fortnightly (minor bump, vX.Y.0) at 20:00 Australia/Sydney. GitHub cron is
+    # UTC-only, has no timezone key and cannot express "every other week", so
+    # both DST offsets are scheduled every week and the `cadence` job proceeds
+    # only when it is really 20:00 in Sydney (UTC+11 Oct-Apr -> 09:00 UTC,
+    # UTC+10 Apr-Oct -> 10:00 UTC) on a Sunday a whole number of fortnights
+    # after FORTNIGHTLY_ANCHOR_SYDNEY.
+    # UNCONFIRMED: the weekday is Sunday; change the two cron day fields,
+    # FORTNIGHTLY_DAY_SYDNEY and FORTNIGHTLY_ANCHOR_SYDNEY together.
     - cron: '0 9 * * 0'
     - cron: '0 10 * * 0'
   workflow_dispatch:
@@ -24,15 +26,15 @@ on:
         default: true
         type: boolean
       channel:
-        description: 'Cadence: nightly = vX.(Y+1).0-nightly.DATE (pre-release); weekly = vX.(Y+1).0 (normal release). Ignored when release_version is set (shape decides).'
+        description: 'Cadence: nightly = vX.(Y+1).0-nightly.DATE (pre-release); fortnightly = vX.(Y+1).0 (normal release). Ignored when release_version is set (shape decides).'
         required: false
         default: 'nightly'
         type: choice
         options:
           - nightly
-          - weekly
+          - fortnightly
       override_reason:
-        description: 'RELEASE LEAD ONLY. Non-empty skips the weekly release gate (blockers are recorded in the summary and status issue). Protect with an environment that requires reviewers.'
+        description: 'RELEASE LEAD ONLY. Non-empty skips the fortnightly release gate (blockers are recorded in the summary and status issue). Protect with an environment that requires reviewers.'
         required: false
         default: ''
         type: string
@@ -48,8 +50,11 @@ on:
         type: string
 
 env:
-  WEEKLY_DAY_SYDNEY: '7'   # ISO weekday (1=Mon .. 7=Sun). UNCONFIRMED by the owner.
-  WEEKLY_HOUR_SYDNEY: '20'
+  FORTNIGHTLY_DAY_SYDNEY: '7'   # ISO weekday (1=Mon .. 7=Sun). UNCONFIRMED by the owner.
+  FORTNIGHTLY_HOUR_SYDNEY: '20'
+  # A Sydney date on which a fortnightly release is due; releases run every
+  # 14 days from it. It must fall on FORTNIGHTLY_DAY_SYDNEY.
+  FORTNIGHTLY_ANCHOR_SYDNEY: '2026-12-06'
 
 # Serialise scheduled/manual v3 release pipelines, including validation.
 concurrency:
@@ -83,12 +88,19 @@ jobs:
         PROCEED=true
         case "$EVENT_SCHEDULE" in
           '0 9 * * 0'|'0 10 * * 0')
-            CHANNEL=weekly; REF=master
+            CHANNEL=fortnightly; REF=master
             SYD_HOUR="$(TZ=Australia/Sydney date +%H)"
             SYD_DAY="$(TZ=Australia/Sydney date +%u)"
-            if [ "$SYD_HOUR" != "$WEEKLY_HOUR_SYDNEY" ] || [ "$SYD_DAY" != "$WEEKLY_DAY_SYDNEY" ]; then
+            if [ "$SYD_HOUR" != "$FORTNIGHTLY_HOUR_SYDNEY" ] || [ "$SYD_DAY" != "$FORTNIGHTLY_DAY_SYDNEY" ]; then
               PROCEED=false
-              echo "Not weekly time in Sydney (day=$SYD_DAY hour=$SYD_HOUR); skipping this DST-twin cron."
+              echo "Not release time in Sydney (day=$SYD_DAY hour=$SYD_HOUR); skipping this DST-twin cron."
+            else
+              SYD_DATE="$(TZ=Australia/Sydney date +%F)"
+              DAYS=$(( ( $(date -u -d "$SYD_DATE" +%s) - $(date -u -d "$FORTNIGHTLY_ANCHOR_SYDNEY" +%s) ) / 86400 ))
+              if (( DAYS % 14 != 0 )); then
+                PROCEED=false
+                echo "Off-week: $SYD_DATE is $DAYS days from the fortnightly anchor $FORTNIGHTLY_ANCHOR_SYDNEY; skipping."
+              fi
             fi ;;
           '') ;;
           *) CHANNEL=nightly; REF=master ;;
@@ -97,7 +109,7 @@ jobs:
           case "$REF" in master|releases/*) ;; *) echo "::error::live release ref must be master or releases/**"; exit 1;; esac
         fi
         if [ "$INPUT_DRY_RUN" != true ] && [ "$REF" != master ] && [ -z "$INPUT_VERSION" ]; then
-          echo "::error::releases from $REF need an explicit release_version (GA or hotfix); nightly/weekly are cut from master"; exit 1
+          echo "::error::releases from $REF need an explicit release_version (GA or hotfix); nightly/fortnightly are cut from master"; exit 1
         fi
         echo "proceed=$PROCEED" >> "$GITHUB_OUTPUT"
         echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
@@ -204,24 +216,24 @@ jobs:
         # Configure git to use the token for authentication
         git config --global url."https://x-access-token:${{ secrets.WAILS_REPO_TOKEN || github.token }}@github.com/".insteadOf "https://github.com/"
 
-    - name: Release gate (weekly)
+    - name: Release gate (fortnightly)
       # Runs from the tested snapshot. Fails without tagging when a blocker exists. Nightlies
       # never run the gate. Needs WAILS_REPO_TOKEN with the scopes listed in
       # v3/tasks/releasegate/main.go; the gate FAILS CLOSED without them.
-      if: env.CHANNEL == 'weekly' && inputs.release_version == ''
+      if: env.CHANNEL == 'fortnightly' && inputs.release_version == ''
       working-directory: v3
       env:
         GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
         REPO: ${{ github.repository }}
         OVERRIDE_REASON: ${{ inputs.override_reason }}
-        STATUS_ISSUE: ${{ vars.WEEKLY_STATUS_ISSUE }}
+        STATUS_ISSUE: ${{ vars.FORTNIGHTLY_STATUS_ISSUE }}
       run: go run ./tasks/releasegate
 
     - name: Refuse a stale release snapshot
-      # Weekly tag-only releases do not push the source branch. Other releases
+      # Fortnightly tag-only releases do not push the source branch. Other releases
       # must not rebase onto changes that arrived while CI was running. The
       # release script's non-force push also catches movement after this check.
-      if: env.CHANNEL != 'weekly' || env.RELEASE_REF != 'master'
+      if: env.CHANNEL != 'fortnightly' || env.RELEASE_REF != 'master'
       env:
         TESTED_SHA: ${{ needs.cadence.outputs.sha }}
       run: |
@@ -310,7 +322,7 @@ jobs:
     - name: Early exit - No changes detected
       if: |
         steps.quick_check.outputs.should_continue == 'false' && 
-        needs.cadence.outputs.channel != 'weekly' &&
+        needs.cadence.outputs.channel != 'fortnightly' &&
         github.event.inputs.force_release != 'true' &&
         inputs.release_version == ''
       run: |
@@ -330,7 +342,7 @@ jobs:
     - name: Continue with release process
       if: |
         steps.quick_check.outputs.should_continue == 'true' || 
-        needs.cadence.outputs.channel == 'weekly' ||
+        needs.cadence.outputs.channel == 'fortnightly' ||
         github.event.inputs.force_release == 'true' ||
         inputs.release_version != ''
       run: |
@@ -343,7 +355,7 @@ jobs:
       id: release
       if: |
         steps.quick_check.outputs.should_continue == 'true' || 
-        needs.cadence.outputs.channel == 'weekly' ||
+        needs.cadence.outputs.channel == 'fortnightly' ||
         github.event.inputs.force_release == 'true' ||
         inputs.release_version != ''
       env:
@@ -360,8 +372,8 @@ jobs:
       run: |
         cd v3/tasks/release
         ARGS=(--channel "$CHANNEL" --branch "$RELEASE_REF" --target "$TESTED_SHA")
-        if [ "$CHANNEL" == weekly ] && [ "$RELEASE_REF" == master ]; then
-          # Weekly releases retain the existing tag-only publication policy.
+        if [ "$CHANNEL" == fortnightly ] && [ "$RELEASE_REF" == master ]; then
+          # Fortnightly releases retain the existing tag-only publication policy.
           ARGS=(--channel "$CHANNEL" --branch "$RELEASE_REF" --target "$TESTED_SHA" --tag-only)
         fi
         if [ "$DRY_RUN" == "true" ]; then
@@ -375,7 +387,7 @@ jobs:
     - name: Sync release commit back to master
       # Keeps master's version.txt monotonic: otherwise the next nightly would
       # compute a lower/duplicate version (the release tool also refuses that).
-      #  - weekly cut from the tested SHA (tag-only): copy the three version files
+      #  - fortnightly cut from the tested SHA (tag-only): copy the three version files
       #    from the tag onto master HEAD and insert its changelog section without
       #    overwriting sections published since the tested snapshot.
       #  - release from releases/**: cherry-pick the release commit (version,
@@ -383,10 +395,10 @@ jobs:
       if: >-
         steps.release.outcome == 'success' &&
         inputs.dry_run != true &&
-        (env.CHANNEL == 'weekly' || env.RELEASE_REF != 'master')
+        (env.CHANNEL == 'fortnightly' || env.RELEASE_REF != 'master')
       env:
         TAG: ${{ steps.release.outputs.release_tag }}
-        TAG_ONLY: ${{ env.CHANNEL == 'weekly' && env.RELEASE_REF == 'master' }}
+        TAG_ONLY: ${{ env.CHANNEL == 'fortnightly' && env.RELEASE_REF == 'master' }}
         PUSH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN || github.token }}
       run: |
         set -euo pipefail
@@ -395,7 +407,7 @@ jobs:
           git fetch origin master
           git checkout -B sync-master origin/master
           if [ "$TAG_ONLY" == true ]; then
-            # Copy only the version fields: a weekly is cut from a tested
+            # Copy only the version fields: a fortnightly is cut from a tested
             # commit, so checking out whole files from the tag would revert
             # dependency and lockfile updates merged to master since then.
             git show "$TAG:v3/internal/version/version.txt" > v3/internal/version/version.txt

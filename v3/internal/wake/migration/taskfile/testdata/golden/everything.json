@@ -1,0 +1,460 @@
+{
+  "Version": "3",
+  "Includes": {
+    "long": {
+      "Taskfile": "./Long.yml",
+      "Dir": "sub",
+      "Optional": true,
+      "Internal": true,
+      "Aliases": [
+        "l",
+        "lng"
+      ],
+      "Resolved": null,
+      "Vars": {
+        "A": {
+          "Literal": true,
+          "Definition": "b",
+          "Static": "b",
+          "Shell": "",
+          "Ref": "",
+          "Value": ""
+        }
+      },
+      "Unsupported": [
+        "checksum",
+        "flatten"
+      ]
+    },
+    "short": {
+      "Taskfile": "./Short.yml",
+      "Dir": "",
+      "Optional": false,
+      "Internal": false,
+      "Aliases": null,
+      "Resolved": null,
+      "Vars": null,
+      "Unsupported": null
+    }
+  },
+  "Vars": {
+    "LIST": {
+      "Literal": false,
+      "Definition": [
+        "a",
+        "b"
+      ],
+      "Static": "",
+      "Shell": "",
+      "Ref": "",
+      "Value": ""
+    },
+    "MAP": {
+      "Literal": false,
+      "Definition": {
+        "map": "thing"
+      },
+      "Static": "thing",
+      "Shell": "",
+      "Ref": "",
+      "Value": ""
+    },
+    "REF": {
+      "Literal": false,
+      "Definition": {
+        "ref": ".STATIC"
+      },
+      "Static": "",
+      "Shell": "",
+      "Ref": ".STATIC",
+      "Value": ""
+    },
+    "SHELL": {
+      "Literal": false,
+      "Definition": {
+        "sh": "uname"
+      },
+      "Static": "",
+      "Shell": "uname",
+      "Ref": "",
+      "Value": ""
+    },
+    "STATIC": {
+      "Literal": true,
+      "Definition": "value",
+      "Static": "value",
+      "Shell": "",
+      "Ref": "",
+      "Value": ""
+    }
+  },
+  "Tasks": {
+    "empty": {
+      "Definition": null,
+      "Name": "empty",
+      "Summary": "",
+      "Desc": "",
+      "Aliases": null,
+      "Label": "",
+      "Dir": "",
+      "Silent": false,
+      "Internal": false,
+      "Interactive": false,
+      "Prompt": "",
+      "Vars": null,
+      "Deps": null,
+      "Cmds": null,
+      "Platforms": null,
+      "Sources": null,
+      "Generates": null,
+      "Status": null,
+      "Precondition": null,
+      "Env": null,
+      "Method": "",
+      "Run": "",
+      "Short": "",
+      "Defer": null,
+      "Interval": ""
+    },
+    "full": {
+      "Definition": {
+        "aliases": [
+          "f"
+        ],
+        "cmds": [
+          "echo plain",
+          {
+            "cmd": "echo struct",
+            "ignore_error": true,
+            "platforms": [
+              "linux",
+              "windows/amd64"
+            ],
+            "silent": true,
+            "vars": {
+              "X": 3
+            }
+          },
+          {
+            "task": "called"
+          },
+          {
+            "cmd": "echo scalar",
+            "for": "LIST"
+          },
+          {
+            "for": [
+              "a",
+              "b"
+            ],
+            "task": "each"
+          },
+          {
+            "for": {
+              "items": [
+                "c",
+                "d"
+              ],
+              "task": "each",
+              "var": "LIST",
+              "vars": {
+                "Y": 4
+              }
+            }
+          },
+          {
+            "for": {
+              "items": "not-a-list"
+            }
+          },
+          {
+            "echo": "shorthand"
+          }
+        ],
+        "defer": [
+          "echo done"
+        ],
+        "deps": [
+          "plain",
+          {
+            "silent": true,
+            "task": "other",
+            "vars": {
+              "W": 2
+            }
+          }
+        ],
+        "desc": "the description",
+        "dir": "work",
+        "env": {
+          "E": "f"
+        },
+        "generates": [
+          "bin/app"
+        ],
+        "interactive": true,
+        "internal": true,
+        "interval": "2s",
+        "label": "Full",
+        "method": "checksum",
+        "platforms": [
+          "darwin"
+        ],
+        "preconditions": [
+          {
+            "msg": "missing",
+            "sh": "test -d ."
+          },
+          "bare"
+        ],
+        "prompt": "sure?",
+        "run": "always",
+        "short": "s",
+        "silent": true,
+        "sources": [
+          "**/*.go",
+          {
+            "exclude": "vendor/**"
+          },
+          {
+            "other": "kept"
+          }
+        ],
+        "status": [
+          "test -f x"
+        ],
+        "summary": "the summary",
+        "unrecognised": "kept in definition",
+        "vars": {
+          "V": 1
+        }
+      },
+      "Name": "full",
+      "Summary": "the summary",
+      "Desc": "the description",
+      "Aliases": [
+        "f"
+      ],
+      "Label": "Full",
+      "Dir": "work",
+      "Silent": true,
+      "Internal": true,
+      "Interactive": true,
+      "Prompt": "sure?",
+      "Vars": {
+        "V": {
+          "Literal": true,
+          "Definition": 1,
+          "Static": "1",
+          "Shell": "",
+          "Ref": "",
+          "Value": ""
+        }
+      },
+      "Deps": [
+        {
+          "Task": "plain",
+          "Vars": null,
+          "Silent": false
+        },
+        {
+          "Task": "other",
+          "Vars": {
+            "W": {
+              "Literal": true,
+              "Definition": 2,
+              "Static": "2",
+              "Shell": "",
+              "Ref": "",
+              "Value": ""
+            }
+          },
+          "Silent": true
+        }
+      ],
+      "Cmds": [
+        {
+          "Cmd": "echo plain",
+          "Task": "",
+          "For": null,
+          "Silent": false,
+          "IgnoreError": false,
+          "Platforms": null,
+          "Vars": null
+        },
+        {
+          "Cmd": "echo struct",
+          "Task": "",
+          "For": null,
+          "Silent": true,
+          "IgnoreError": true,
+          "Platforms": [
+            "linux",
+            "windows/amd64"
+          ],
+          "Vars": {
+            "X": {
+              "Literal": true,
+              "Definition": 3,
+              "Static": "3",
+              "Shell": "",
+              "Ref": "",
+              "Value": ""
+            }
+          }
+        },
+        {
+          "Cmd": "",
+          "Task": "called",
+          "For": null,
+          "Silent": false,
+          "IgnoreError": false,
+          "Platforms": null,
+          "Vars": null
+        },
+        {
+          "Cmd": "echo scalar",
+          "Task": "",
+          "For": {
+            "Var": "LIST",
+            "Items": null,
+            "Task": "",
+            "Vars": null
+          },
+          "Silent": false,
+          "IgnoreError": false,
+          "Platforms": null,
+          "Vars": null
+        },
+        {
+          "Cmd": "",
+          "Task": "each",
+          "For": {
+            "Var": "",
+            "Items": [
+              "a",
+              "b"
+            ],
+            "Task": "",
+            "Vars": null
+          },
+          "Silent": false,
+          "IgnoreError": false,
+          "Platforms": null,
+          "Vars": null
+        },
+        {
+          "Cmd": "",
+          "Task": "",
+          "For": {
+            "Var": "LIST",
+            "Items": [
+              "c",
+              "d"
+            ],
+            "Task": "each",
+            "Vars": {
+              "Y": {
+                "Literal": true,
+                "Definition": 4,
+                "Static": "4",
+                "Shell": "",
+                "Ref": "",
+                "Value": ""
+              }
+            }
+          },
+          "Silent": false,
+          "IgnoreError": false,
+          "Platforms": null,
+          "Vars": null
+        },
+        {
+          "Cmd": "",
+          "Task": "",
+          "For": {
+            "Var": "",
+            "Items": null,
+            "Task": "",
+            "Vars": null
+          },
+          "Silent": false,
+          "IgnoreError": false,
+          "Platforms": null,
+          "Vars": null
+        },
+        {
+          "Cmd": "echo",
+          "Task": "",
+          "For": null,
+          "Silent": false,
+          "IgnoreError": false,
+          "Platforms": null,
+          "Vars": null
+        }
+      ],
+      "Platforms": [
+        "darwin"
+      ],
+      "Sources": [
+        "**/*.go",
+        "exclude: vendor/**",
+        "kept"
+      ],
+      "Generates": [
+        "bin/app"
+      ],
+      "Status": [
+        "test -f x"
+      ],
+      "Precondition": [
+        {
+          "Sh": "test -d .",
+          "Msg": "missing"
+        },
+        {
+          "Sh": "",
+          "Msg": ""
+        }
+      ],
+      "Env": {
+        "E": "f"
+      },
+      "Method": "checksum",
+      "Run": "always",
+      "Short": "s",
+      "Defer": [
+        "echo done"
+      ],
+      "Interval": "2s"
+    }
+  },
+  "Env": {
+    "KEY": "value"
+  },
+  "Shopt": [
+    "globstar"
+  ],
+  "Silent": true,
+  "Location": "Taskfile.yml",
+  "Dotenv": [
+    ".env",
+    ".env.local"
+  ],
+  "Output": "prefixed",
+  "Run": "once",
+  "Requires": {
+    "Preconditions": [
+      "NAME"
+    ]
+  },
+  "Interval": "1s",
+  "Unsupported": {
+    "unknown": {
+      "nested": [
+        1,
+        "two"
+      ]
+    }
+  }
+}

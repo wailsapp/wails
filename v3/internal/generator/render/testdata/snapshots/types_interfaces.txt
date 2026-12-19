@@ -1,0 +1,38 @@
+b: type="boolean" quoted="`${boolean}`" default="false" qdefault="\"false\"" create=false
+i: type="number" quoted="`${number}`" default="0" qdefault="\"0\"" create=false
+u8: type="number" quoted="`${number}`" default="0" qdefault="\"0\"" create=false
+f: type="number" quoted="`${number}`" default="0" qdefault="\"0\"" create=false
+s: type="string" quoted="`\"${string}\"`" default="\"\"" qdefault="'\"\"'" create=false
+c: type="any" quoted="string" default="null" qdefault="\"\"" create=false
+e: type="any" quoted="any" default="null" qdefault="null" create=false
+a: type="any" quoted="any" default="null" qdefault="null" create=false
+bs: type="string | null" quoted="string | null" default="\"\"" qdefault="\"\"" create=true
+sl: type="number[] | null" quoted="number[] | null" default="[]" qdefault="[]" create=true
+ssl: type="((number | null)[] | null)[] | null" quoted="((number | null)[] | null)[] | null" default="[]" qdefault="[]" create=true
+arr0: type="number[]" quoted="number[]" default="[]" qdefault="[]" create=false
+arr: type="$models.Str[]" quoted="$models.Str[]" default="Array.from({ length: 3 }, () => \"\")" qdefault="Array.from({ length: 3 }, () => \"\")" create=false
+ptr: type="number | null" quoted="number | null" default="null" qdefault="null" create=false
+pp: type="number | null" quoted="number | null" default="null" qdefault="null" create=false
+ms: type="{ [_ in string]?: number } | null" quoted="{ [_ in string]?: number } | null" default="{}" qdefault="{}" create=true
+mi: type="{ [_ in `${number}`]?: string } | null" quoted="{ [_ in `${number}`]?: string } | null" default="{}" qdefault="{}" create=true
+mb: type="{ [_ in string]?: number } | null" quoted="{ [_ in string]?: number } | null" default="{}" qdefault="{}" create=true
+mn: type="{ [_ in $models.Num]?: number } | null" quoted="{ [_ in $models.Num]?: number } | null" default="{}" qdefault="{}" create=true
+mstr: type="{ [_ in $models.Str]?: number } | null" quoted="{ [_ in $models.Str]?: number } | null" default="{}" qdefault="{}" create=true
+mptr: type="{ [_ in string]?: number } | null" quoted="{ [_ in string]?: number } | null" default="{}" qdefault="{}" create=true
+mas: type="{ [_ in $models.AliasStr]?: $models.Cls | null } | null" quoted="{ [_ in $models.AliasStr]?: $models.Cls | null } | null" default="{}" qdefault="{}" create=true
+str: type="$models.Str" quoted="`\"${string}\"`" default="\"\"" qdefault="'\"\"'" create=false
+num: type="$models.Num" quoted="`${number}`" default="0" qdefault="\"0\"" create=false
+cls: type="$models.Cls" quoted="$models.Cls" default="(new $models.Cls())" qdefault="(new $models.Cls())" create=true
+pcls: type="$models.Cls | null" quoted="$models.Cls | null" default="null" qdefault="null" create=true
+g: type="$models.G<number>" quoted="$models.G<number>" default="(new $models.G())" qdefault="(new $models.G())" create=true
+gt: type="$models.G<T>" quoted="$models.G<T>" default="(new $models.G())" qdefault="(new $models.G())" create=true
+named: type="$models.Slice" quoted="$models.Slice" default="[]" qdefault="[]" create=true
+m: type="$models.M" quoted="$models.M" default="null" qdefault="null" create=false
+as: type="$models.AliasStr" quoted="`\"${string}\"`" default="\"\"" qdefault="'\"\"'" create=false
+ai: type="$models.AliasInt" quoted="`${number}`" default="0" qdefault="\"0\"" create=false
+cyc: type="$models.Cyc" quoted="$models.Cyc" default="(new $models.Cyc())" qdefault="(new $models.Cyc())" create=true
+tp: type="T" quoted="(T | string)" create=true
+ch: type="any" quoted="any" default="null" qdefault="null" create=false
+fn: type="any" quoted="any" default="null" qdefault="null" create=false
+st0: type="{}" quoted="{}" default="{}" qdefault="{}" create=false
+st: type="{\"a\"?: number, \"B\": $models.Str | null, \"C\": `${number}`}" quoted="{\"a\"?: number, \"B\": $models.Str | null, \"C\": `${number}`}" default="{, \"B\": null, \"C\": \"0\"}" qdefault="{, \"B\": null, \"C\": \"0\"}" create=false

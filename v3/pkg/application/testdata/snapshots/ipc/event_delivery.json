@@ -1,0 +1,8 @@
+{
+  "large": [
+    "window:main.execJS(\"if(window._wails\\u0026\\u0026window._wails.dispatchWailsEvent){var w=window._wails;w.__eq=(w.__eq||Promise.resolve()).then(function(){return fetch(\\\"/wails/eventpayload/<id>\\\",{cache:'no-store'}).then(function(r){return r.json();}).then(function(e){w.dispatchWailsEvent(e);});}).catch(function(){});}\")"
+  ],
+  "small": [
+    "window:main.execJS(\"if(window._wails\\u0026\\u0026window._wails.dispatchWailsEvent){var w=window._wails;if(w.__eq){w.__eq=w.__eq.then(function(){w.dispatchWailsEvent({\\\"name\\\":\\\"small\\\",\\\"data\\\":{\\\"a\\\":\\\"\\\\u003c/script\\\\u003e\\\\u2028\\\"},\\\"sender\\\":\\\"main\\\"});}).catch(function(){});}else{w.dispatchWailsEvent({\\\"name\\\":\\\"small\\\",\\\"data\\\":{\\\"a\\\":\\\"\\\\u003c/script\\\\u003e\\\\u2028\\\"},\\\"sender\\\":\\\"main\\\"});}}\")"
+  ]
+}
