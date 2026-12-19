@@ -233,6 +233,11 @@ class Generation(unittest.TestCase):
             # A link that only works beside the PR becomes text.
             15: ('See [guide](docs/a.md), [top](#top "Top"), ![image](a.png), `[a](b)` and [site](https://wails.io/a).',
                  'See guide, top, image, `[a](b)` and [site](https://wails.io/a).'),
+            16: ('See [site](HTTPS://wails.io/a), [guide](docs/a_(b).md) and [c](d(e)f "T").', 'See [site](HTTPS://wails.io/a), guide and c.'),
+            17: ('![](migration.png)', ''),
+            18: ('Rename Foo.\n  ## Notes\nNot this.', 'Rename Foo.'),
+            19: ('Rename Foo.\n#\tNotes\nNot this.', 'Rename Foo.'),
+            20: ('Rename Foo.\n##\nNot this.', 'Rename Foo.'),
             10: ('Move `## [Unreleased]` first.', 'Move `## [Unreleased]` first.'),
         }
         for number, (text, _) in notes.items():
@@ -240,10 +245,11 @@ class Generation(unittest.TestCase):
         self.pr(8, sha, 'fix: Ticked example', body='## Description\n```markdown\n- [x] Breaking change\n```\n')
         # A block without a closing fence goes on to the end.
         self.pr(11, sha, 'fix: Open example', body='## Description\n```markdown\n- [x] Breaking change\n## Breaking changes\nRename Foo.')
+        self.pr(21, sha, 'fix: Indented heading', body='  ##\tBreaking changes\nRename Foo.')
         self.pr(12, sha, 'fix: Open note', body='## Breaking changes\n```\n# Rename Foo.')
         receipt = self.generate()
         self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
-                         {**{number: note for number, (_, note) in notes.items()}, 8: None, 11: None, 12: '# Rename Foo.'})
+                         {**{number: note for number, (_, note) in notes.items()}, 8: None, 11: None, 12: '# Rename Foo.', 21: 'Rename Foo.'})
         self.assertNotIn('## [Unreleased]', self.notes())
         self.assertIn('Move `## &#91;Unreleased]` first.', self.notes())
         line = next(line for line in self.notes().splitlines() if 'pull/7)' in line)

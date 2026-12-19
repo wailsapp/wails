@@ -32,14 +32,14 @@ LITERAL = r'(\\[\\`]|(?<!`)(`+)(?!`).*?(?<!`)\2(?!`))'
 # The @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
 CREDIT = re.compile(LITERAL + r'|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
 # A link that only works beside the PR, not in the release or on the website.
-RELATIVE_LINK = re.compile(LITERAL + r'|!?\[([^\[\]]*)\]\((?!(?:&lt;)?(?:https?|mailto):)[^()\s]*(?:\s[^()]*)?\)')
+RELATIVE_LINK = re.compile(LITERAL + r'|!?\[([^\[\]]*)\]\((?!(?:&lt;)?(?i:https?|mailto):)(?:[^()\s]|\([^()\s]*\))*(?:\s[^()]*)?\)')
 # GitHub refuses a release text over 125,000 characters, and release.go adds a few
 # lines. Stop here, before anything is tagged.
 NOTES_LIMIT = 120_000
 FENCE_LINE = re.compile(r'[ \t]*(?:`{3,}|~{3,})[^`]*')
 HIDDEN = '\x00'
 # The PR template's ticked "Breaking change" type.
-TICKED = re.compile(r'^\s*[-*] \[[xX]\] Breaking change\b', re.M)
+TICKED = re.compile(r'^[ \t]*[-*] \[[xX]\] Breaking change\b', re.M)
 # Keep release boundaries aligned with release.go's releaseTagShape.
 VERSION = re.compile(r'v3\.\d+\.\d+(?:-(?:alpha\d*|beta|rc)\.\d+|-nightly\.\d{8}(?:\.\d+)?)?$')
 ARCHIVE = 'docs/mpress/content/changelog.md'
@@ -95,7 +95,7 @@ def plain_body(body, fences=True):
 def description_section(body, heading):
     """The text of one "## heading" section of a PR description, comments removed."""
     # The section ends at the next heading of level 1 or 2 (the PR template uses both).
-    found = re.search(rf'^## {heading}[ \t]*\n(.*?)(?=^#{{1,2}} |\Z)', plain_body(body), re.M | re.S | re.I)
+    found = re.search(rf'^ {{0,3}}##[ \t]+{heading}[ \t]*\n(.*?)(?=^ {{0,3}}#{{1,2}}(?:[ \t]|$)|\Z)', plain_body(body), re.M | re.S | re.I)
     return found[1].replace(HIDDEN, '').strip() if found else ''
 
 
@@ -118,10 +118,12 @@ def breaking_note(pr, bang):
     note = one_line(description_section(pr.get('body'), 'Breaking changes?'))
     if NOT_BREAKING.fullmatch(note):
         note = ''
+    # A section with only an image still marks a breaking change.
+    described = bool(note)
     note = RELATIVE_LINK.sub(lambda found: found[1] or found[3], note)
     # A person named in the note did not make the change.
     note = CREDIT.sub(lambda found: found[1] or '&#64;', note)
-    if not (bang or BREAKING_LABEL in labels or note or TICKED.search(plain_body(pr.get('body'), fences=False))):
+    if not (bang or BREAKING_LABEL in labels or described or TICKED.search(plain_body(pr.get('body'), fences=False))):
         return None
     return note
 
