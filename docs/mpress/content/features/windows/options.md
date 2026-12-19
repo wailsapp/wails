@@ -78,7 +78,7 @@ type WebviewWindowOptions struct {
 
 `WebviewWindowOptions` has no `Parent` field — for parent/modal relationships use `parentWindow.AttachModal(childWindow)`. It also has no `Assets` field — asset configuration lives on `application.Options` (`Assets AssetOptions`).
 
-Full source: [`v3/pkg/application/webview_window_options.go`](https://github.com/wailsapp/wails/blob/releases/v3.0.0/v3/pkg/application/webview_window_options.go).
+Full source: [`v3/pkg/application/webview_window_options.go`](https://github.com/wailsapp/wails/blob/v3.0.0/v3/pkg/application/webview_window_options.go).
 
 ## Core Options
 
@@ -794,6 +794,7 @@ Mac: application.MacWindow{
         FullSizeContent:    true,
     },
     Backdrop:                application.MacBackdropTranslucent,
+    TranslucentMaterial:     application.NSVisualEffectMaterialSidebar,
     InvisibleTitleBarHeight: 50,
     WindowClass:             application.MacWindowClassPanel,
     PanelPreferences: application.MacPanelPreferences{
@@ -823,6 +824,17 @@ On macOS, webview transparency and programmatic inspector opening require the `p
 - `MacBackdropTranslucent` - **Private API required for webview transparency.** Native blur remains behind an opaque webview without the tag.
 - `MacBackdropTransparent` - **Private API required for webview transparency.** The webview remains opaque without the tag.
 - `MacBackdropLiquidGlass` - **Private API required for webview transparency.** The glass layer remains behind an opaque webview without the tag; styles use public alternatives.
+
+**TranslucentMaterial** (`NSVisualEffectMaterial`)
+
+The material of the frosted backdrop that `MacBackdropTranslucent` puts behind the window. Use `NSVisualEffectMaterialSidebar` for a sidebar that matches native apps, or any other `NSVisualEffectMaterial` constant. The zero value, `NSVisualEffectMaterialAppearanceBased`, is the material AppKit gives a new effect view, so leaving it unset keeps the existing look. `NSVisualEffectMaterialAuto` has no meaning here and keeps the default too; a number that is not one of the constants keeps the default and logs a warning. Apple deprecates `NSVisualEffectMaterialLight` and `NSVisualEffectMaterialDark`, so prefer a semantic material. It has no private API dependency of its own, and it is ignored for other backdrops: Liquid Glass has its own `Material`, which its translucent fallback on macOS before 26 also uses.
+
+```go
+Mac: application.MacWindow{
+    Backdrop:            application.MacBackdropTranslucent,
+    TranslucentMaterial: application.NSVisualEffectMaterialSidebar,
+},
+```
 
 **LiquidGlass** (`MacLiquidGlass`)
 
@@ -1109,6 +1121,8 @@ Linux: application.LinuxWindow{
 
 Some Windows-specific options must be configured at the application level rather than per-window. This is because WebView2 shares a single browser environment per user data path.
 
+Processes that share a `WebviewUserDataPath` must use the same application-level options. WebView2 refuses to create a webview while another instance runs on that folder with different options.
+
 ### Browser Flags
 
 WebView2 browser flags control experimental features and behavior across **all windows** in your application. These must be set in `application.Options.Windows`:
@@ -1195,6 +1209,27 @@ func main() {
 }
 ```
 
+**AllowSingleSignOnUsingOSPrimaryAccount** (`bool`)
+
+- Lets pages sign in to Microsoft Entra ID and Microsoft accounts with the Windows account, without a prompt
+- Covers every Entra ID account connected to Windows and shared with all apps, and the Microsoft account used to sign in to Windows, if any
+- Default: `false`
+- See [AllowSingleSignOnUsingOSPrimaryAccount](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions#get_allowsinglesignonusingosprimaryaccount)
+
+```go
+app := application.New(application.Options{
+    Name: "My App",
+    Windows: application.WindowsOptions{
+        AllowSingleSignOnUsingOSPrimaryAccount: true,
+    },
+})
+```
+
+@note{type="caution" title="Security"}
+Any page loaded in the app can sign in as the Windows user. Only enable this for trusted content. It is an application option, so it covers every window.
+
+@end
+
 ## Complete Example
 
 Here's a production-ready window configuration:
@@ -1271,4 +1306,4 @@ Frontend assets are served at the application level (`application.Options.Assets
 
 ---
 
-**Questions?** Ask in [Discord](https://discord.gg/JDdSxwjhGf) or check the [examples](https://github.com/wailsapp/wails/tree/releases/v3.0.0/v3/examples).
+**Questions?** Ask in [Discord](https://discord.gg/JDdSxwjhGf) or check the [examples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples).

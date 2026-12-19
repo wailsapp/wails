@@ -111,9 +111,12 @@ wails3 build -tags server
 
 # Multiple tags
 wails3 build -tags gtk3,customtag
+
+# Experimental CGO-free macOS/Linux backend
+wails3 build -tags purego
 ```
 
-タグは、基盤となる Taskfile に`EXTRA_TAGS`として転送されます。
+タグは `EXTRA_TAGS` として基盤の Taskfile に渡されます。`WAILS_PUREGO=1` を設定すると、フラグを指定しなくても `build`、`package`、`dev` に `purego` タグが追加されます。[CGO を使用しないビルド](/experimental/#cgo-free-builds-purego)を参照してください。
 
 @note{type="info"}
 これは`wails3 task build`を実行するのと同等で、プロジェクトのメイン Taskfile にある`build`タスクを実行します。`build`に渡した CLI 変数は、基盤となるタスクに転送されます。`Taskfile.yml`ファイルを編集して、ビルド処理をカスタマイズできます。
@@ -132,6 +135,14 @@ wails3 package [CLI variables...]
 
 ```bash
 wails3 package ARCH=amd64
+```
+
+| フラグ | 説明 | デフォルト |
+|------|-------------|---------|
+| `-tags` | 追加の Go ビルドタグ（カンマ区切り）。`EXTRA_TAGS` として渡されます |  |
+
+```bash
+wails3 package -tags purego
 ```
 
 `VERSION` と `OUTPUT` が影響するのは、これらの変数を明示的に読み取るカスタム Taskfile のみです。標準のパッケージバージョンやファイル名は上書きされません。
@@ -332,10 +343,12 @@ wails3 generate icons [flags]
 | `-input` | 入力 PNG ファイル | 必須 |
 | `-windowsfilename` | Windows 用出力ファイル名 |  |
 | `-macfilename` | macOS 用出力ファイル名 |  |
-| `-sizes` | アイコンサイズ（カンマ区切り） | `256,128,64,48,32,16` |
+| `-sizes` | 1～256 ピクセルのアイコンサイズ（カンマ区切り。ゼロは無視されます） | `256,128,64,48,32,16` |
 | `-example` | サンプルアイコンを生成 | `false` |
 | `-iconcomposerinput` | 入力 Icon Composer ファイル（`.icon`） |  |
 | `-macassetdir` | Mac アセット（Assets.car + icns）の出力ディレクトリ |  |
+
+ゼロ以外のサイズを少なくとも1つ指定する必要があります。
 
 #### Icon Composer（macOS）
 
@@ -401,10 +414,11 @@ wails3 generate .desktop [flags]
 
 ### `generate runtime`
 
-ビルド済みのランタイムを生成します。
+CLI に埋め込まれているビルド済みランタイムを、`runtime.js`（本番用）および `runtime-debug.js`（デバッグ用）としてエクスポートします。Wails のソースツリーにアクセスできないインストール済みの CLI からも使用でき、`-trimpath` を使用して作成されたビルドにも対応します。
 
 ```bash
 wails3 generate runtime
+wails3 generate runtime -d ./runtime-assets
 ```
 
 ### `generate constants`
@@ -482,7 +496,8 @@ wails3 service init [flags]
 
 ### `tool checkport`
 
-ポートが開いているかどうかを確認します。vite が実行中かどうかをテストする際に便利です。
+TCP ポートが開いているかどうかを確認します。Vite が実行中かどうかをテストする際に便利です。
+ポートが明示されていない場合、HTTP と HTTPS の URL ではそれぞれポート 80 と 443 を使用します。
 
 ```bash
 wails3 tool checkport [flags]
@@ -492,8 +507,9 @@ wails3 tool checkport [flags]
 
 | フラグ | 説明 | デフォルト |
 | --- | --- | --- |
-| `-port` | 確認するポート | `9245` |
-| `-host` | 確認するホスト | `localhost` |
+| `-u` | 確認する URL |  |
+| `-h` | 確認するホスト | `localhost` |
+| `-p` | 確認するポート（`-u` を指定しない場合は必須） |  |
 
 ### `tool watcher`
 
@@ -513,10 +529,10 @@ wails3 tool watcher [flags]
 
 ### `tool cp`
 
-ファイルをコピーします。
+1つのソースファイルを1つの宛先ファイルにコピーします。既存のファイルは上書きされ、現在のパーミッションが維持されます。新しいファイルにはソースのパーミッションが使用されますが、Unix ではシステムの umask の影響を受けます。親ディレクトリはあらかじめ存在している必要があります。
 
 ```bash
-wails3 tool cp
+wails3 tool cp SOURCE DESTINATION
 ```
 
 ### `tool buildinfo`
@@ -647,7 +663,23 @@ wails3 tool has-cc
 
 ## 更新コマンド
 
-更新コマンドは、プロジェクトアセットの管理と更新に使用します。すべての更新コマンドは、ベースコマンド`wails3 update <command>`を使用します。
+更新コマンドは、CLI のインストールとプロジェクトアセットを管理します。
+
+### `update`
+
+実行中の CLI をその場で更新します。デフォルトの Go バイナリディレクトリ以外にインストールされた CLI も対象です。
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+安定版は、デフォルトで安定版に更新されます。プレリリースのサフィックスが付いたバージョン（beta、RC、dev ビルドを含む）は、デフォルトで nightly に更新され、最新の `vX.Y.0-nightly.DATE` タグを使用します。2 つのチャンネルフラグを同時に指定することはできません。チャンネルを明示的に切り替えると、より低いバージョンがインストールされることがあります。自動更新でダウングレードされることはありません。利用できないチャンネルを指定するとエラーになり、インストール済みの CLI は変更されません。
+
+このコマンドには、Go と、CLI のインストールディレクトリへの書き込み権限が必要です。実行ファイルの隣の一時ディレクトリで置き換え用のファイルをビルドし、権限を維持したまま元のファイルを置き換えます。シンボリックリンクから起動した場合は、リンク先を更新します。ビルドに失敗した場合、元の実行ファイルはそのまま残ります。Windows では、実行中のイメージの名前を変更してから置き換え、新しいバイナリのインストールに失敗した場合は元に戻します。ロックされたバックアップは、次回以降の更新で削除されます。
+
+これは CLI のインストールを更新するコマンドです。必要に応じて、プロジェクトの Wails 依存関係は別途更新してください。`update cli` と `update build-assets` サブコマンドは引き続き使用できます。
 
 ### `update cli`
 

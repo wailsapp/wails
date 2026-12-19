@@ -1,4 +1,4 @@
-//go:build linux && !android && !gtk3 && !server
+//go:build linux && !android && !gtk3 && !purego && !server
 
 #include "linux_cgo.h"
 
@@ -359,6 +359,28 @@ gboolean get_action_state(const char *action_name) {
         }
     }
     return FALSE;
+}
+
+// Radio group actions carry a string state: the selected item's target.
+// get_action_state_string returns a g_strdup copy the caller frees with g_free,
+// or NULL when the action is missing.
+char* get_action_state_string(const char *action_name) {
+    if (app_action_group == NULL) return NULL;
+    GAction *action = g_action_map_lookup_action(G_ACTION_MAP(app_action_group), action_name);
+    if (action == NULL) return NULL;
+    GVariant *state = g_action_get_state(action);
+    if (state == NULL) return NULL;
+    char *result = g_strdup(g_variant_get_string(state, NULL));
+    g_variant_unref(state);
+    return result;
+}
+
+void set_action_state_string(const char *action_name, const char *value) {
+    if (app_action_group == NULL) return;
+    GAction *action = g_action_map_lookup_action(G_ACTION_MAP(app_action_group), action_name);
+    if (action != NULL && G_IS_SIMPLE_ACTION(action)) {
+        g_simple_action_set_state(G_SIMPLE_ACTION(action), g_variant_new_string(value));
+    }
 }
 
 void menu_remove_item(GMenu *menu, gint position) {
@@ -995,6 +1017,20 @@ void clipboard_free_text(char *text) {
 // ============================================================================
 // Window position (X11 only)
 // ============================================================================
+
+// primary_monitor_x11 returns the monitor that the user made primary, or NULL if
+// the display is not X11 or has none. The caller does not own it.
+GdkMonitor *primary_monitor_x11(GdkDisplay *display) {
+    GdkMonitor *monitor = NULL;
+#ifdef GDK_WINDOWING_X11
+    if (GDK_IS_X11_DISPLAY(display)) {
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+        monitor = gdk_x11_display_get_primary_monitor(display);
+        G_GNUC_END_IGNORE_DEPRECATIONS
+    }
+#endif
+    return monitor;
+}
 
 void window_move_x11(GtkWindow *window, int x, int y) {
 #ifdef GDK_WINDOWING_X11

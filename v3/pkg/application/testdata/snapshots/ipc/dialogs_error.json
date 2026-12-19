@@ -1,0 +1,41 @@
+[
+  {
+    "name": "open single",
+    "method": 4,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid dialog call: Dialog.OpenFile failed, error getting selection: dialog broke",
+      "calls": [
+        "dialog:open.show(\"\", false, null)"
+      ]
+    }
+  },
+  {
+    "name": "open multiple",
+    "method": 4,
+    "args": "{\"AllowsMultipleSelection\":true}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid dialog call: Dialog.OpenFile failed: error getting selection: dialog broke",
+      "calls": [
+        "dialog:open.show(\"\", true, null)"
+      ]
+    }
+  },
+  {
+    "name": "save",
+    "method": 5,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid dialog call: Dialog.SaveFile failed: error getting selection: dialog broke",
+      "calls": [
+        "dialog:save.show(\"\", \"\", null)"
+      ]
+    }
+  }
+]

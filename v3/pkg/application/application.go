@@ -19,6 +19,9 @@ import (
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 	"github.com/wailsapp/wails/v3/internal/capabilities"
 	"github.com/wailsapp/wails/v3/pkg/updater"
+
+	// A clear error, not hundreds, when no native backend is selected.
+	_ "github.com/wailsapp/wails/v3/internal/buildguard"
 )
 
 //go:embed assets/*
@@ -211,7 +214,12 @@ func New(appOptions Options) *App {
 				}
 				os.Exit(appOptions.SingleInstance.ExitCode)
 			}
-			result.fatal("failed to initialize single instance manager: %w", err)
+			if !errors.Is(err, errSessionBusUnavailable) {
+				result.fatal("failed to initialize single instance manager: %w", err)
+			}
+			// Without a session bus (a bare TTY, a container) the app still runs; it just cannot hand launches to
+			// an earlier instance.
+			fmt.Fprintf(os.Stderr, "wails: single instance disabled: %v\n", err)
 		} else {
 			result.singleInstanceManager = manager
 		}
@@ -673,7 +681,7 @@ func (a *App) Run() error {
 
 	// Built outside earlyDispatchLock: construction can call back into dispatch (an ErrorHandler, a window
 	// procedure interceptor), which would wait on the lock. Work sent meanwhile still queues.
-	impl := newPlatformApp(a)
+	impl := makePlatformApp(a)
 	a.earlyDispatchLock.Lock()
 	a.impl = impl
 	early := a.earlyDispatch
@@ -962,6 +970,11 @@ func (a *App) cleanup() {
 	defer a.cleanupRunning.Unlock()
 	a.shutdownLock.Unlock()
 
+	// Before the shutdown hooks, which may take a while: an instance launched
+	// from here on must start fresh rather than hand off to this one. On the
+	// main thread, which owns the Windows lock's message window.
+	InvokeSync(a.singleInstanceManager.cleanup)
+
 	// No need to hold the lock here because a.shutdownTasks
 	// may only change while a.performingShutdown is false.
 	for _, shutdownTask := range a.shutdownTasks {
@@ -975,23 +988,13 @@ func (a *App) cleanup() {
 	}
 	InvokeSync(func() {
 		a.shutdownServices()
-		a.windowsLock.Lock()
-		for _, window := range a.windows {
-			window.Close()
-		}
-		a.windows = nil
-		a.windowsLock.Unlock()
+		a.closeAllWindows()
 		a.systemTraysLock.Lock()
 		for _, systray := range a.systemTrays {
 			systray.destroy()
 		}
 		a.systemTrays = nil
 		a.systemTraysLock.Unlock()
-
-		// Cleanup single instance manager
-		if a.singleInstanceManager != nil {
-			a.singleInstanceManager.cleanup()
-		}
 
 		a.postQuit()
 
@@ -1008,6 +1011,34 @@ func (a *App) waitForCleanup() {
 	a.cleanupRunning.Unlock()
 }
 
+// closeAllWindows destroys every window synchronously, then empties the window
+// map. It must not queue the closes: Window.Close only emits a WindowClosing
+// event, which is handled later by looking the window up in a.windows, and the
+// map is emptied here, so a queued close finds no window and nothing is ever
+// destroyed (on Windows the WebView2 browser process then exits with its
+// windows still open). WindowClosing hooks are bypassed: the app is quitting,
+// so "hide to tray and cancel" no longer applies.
+func (a *App) closeAllWindows() {
+	// finishCloseOnMainThread removes the window from the map, which takes windowsLock, so
+	// iterate over a copy and do not hold the lock while closing.
+	a.windowsLock.RLock()
+	windows := make([]Window, 0, len(a.windows))
+	for _, window := range a.windows {
+		windows = append(windows, window)
+	}
+	a.windowsLock.RUnlock()
+
+	for _, window := range windows {
+		if closer, ok := window.(interface{ finishCloseOnMainThread() }); ok {
+			closer.finishCloseOnMainThread()
+		}
+	}
+
+	a.windowsLock.Lock()
+	a.windows = nil
+	a.windowsLock.Unlock()
+}
+
 func (a *App) Quit() {
 	if a.impl != nil {
 		InvokeSync(a.impl.destroy)
@@ -1018,6 +1049,15 @@ func (a *App) SetIcon(icon []byte) {
 	if a.impl != nil {
 		a.impl.setIcon(icon)
 	}
+}
+
+// platformAppReady reports whether the platform application exists yet. It is
+// the condition dispatchOnMainThread needs in order to run work rather than
+// queue it for Run to replay.
+func (a *App) platformAppReady() bool {
+	a.earlyDispatchLock.Lock()
+	defer a.earlyDispatchLock.Unlock()
+	return a.impl != nil
 }
 
 func (a *App) dispatchOnMainThread(fn func()) {

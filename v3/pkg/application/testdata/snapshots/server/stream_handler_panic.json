@@ -1,0 +1,7 @@
+{
+  "client": [
+    "MessageBinary before",
+    "close StatusNormalClosure "
+  ],
+  "panic": "handler failed"
+}

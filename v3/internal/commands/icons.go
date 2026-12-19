@@ -10,12 +10,10 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strconv"
 	"strings"
 
-	"github.com/jackmordaunt/icns/v2"
-	"github.com/leaanthony/winicon"
+	"github.com/wailsapp/wails/v3/internal/iconfile"
 	"github.com/wailsapp/wails/v3/internal/operatingsystem"
 	"howett.net/plist"
 )
@@ -33,11 +31,13 @@ func (e *macAssetNotSupportedError) Error() string {
 type IconsOptions struct {
 	Example           bool   `description:"Generate example icon file (appicon.png) in the current directory"`
 	Input             string `description:"The input image file" default:"build/appicon.png"`
-	Sizes             string `description:"The sizes to generate in .ico file (comma separated)" default:"256,128,64,48,32,16"`
+	Sizes             string `description:"The sizes to generate in .ico file (comma separated, 1-256 pixels)" default:"256,128,64,48,32,16"`
 	WindowsFilename   string `description:"The output filename for the Windows icon" default:"build/windows/icon.ico"`
-	MacFilename       string `description:"The output filename for the Mac icon bundle" default:"build/darwin/icon.icns"`
+	MacFilename       string `description:"The output filename for the Mac icon bundle" default:"build/darwin/icons.icns"`
 	IconComposerInput string `description:"The input Icon Composer file (.icon)"`
 	MacAssetDir       string `description:"The output directory for the Mac assets (Assets.car and icons.icns)"`
+	LinuxOutputDir    string `description:"The output directory for Linux hicolor PNG icons"`
+	LinuxSizes        string `description:"The sizes to generate as Linux PNG icons (comma separated)" default:"16,32,48,64,128,256,512"`
 }
 
 func GenerateIcons(options *IconsOptions) error {
@@ -50,9 +50,12 @@ func GenerateIcons(options *IconsOptions) error {
 	if options.Input == "" && options.IconComposerInput == "" {
 		return fmt.Errorf("either input or icon composer input is required")
 	}
+	if options.LinuxOutputDir != "" && options.Input == "" {
+		return fmt.Errorf("input is required for Linux icon generation")
+	}
 
-	if options.Input != "" && options.WindowsFilename == "" && options.MacFilename == "" {
-		return fmt.Errorf("either windows filename or mac filename is required")
+	if options.Input != "" && options.WindowsFilename == "" && options.MacFilename == "" && options.LinuxOutputDir == "" {
+		return fmt.Errorf("at least one Windows, Mac, or Linux output is required")
 	}
 
 	if options.IconComposerInput != "" && options.MacAssetDir == "" {
@@ -64,6 +67,14 @@ func GenerateIcons(options *IconsOptions) error {
 	var err error
 	if options.Sizes != "" {
 		sizes, err = parseSizes(options.Sizes)
+		if err != nil {
+			return err
+		}
+	}
+
+	var linuxSizes []int
+	if options.LinuxOutputDir != "" {
+		linuxSizes, err = parseLinuxIconSizes(options.LinuxSizes)
 		if err != nil {
 			return err
 		}
@@ -112,6 +123,12 @@ func GenerateIcons(options *IconsOptions) error {
 				return err
 			}
 		}
+
+		if options.LinuxOutputDir != "" {
+			if err := generateLinuxIcons(iconData, linuxSizes, options.LinuxOutputDir); err != nil {
+				return err
+			}
+		}
 	}
 
 	return nil
@@ -137,10 +154,15 @@ func parseSizes(sizes string) ([]int, error) {
 		if s == 0 {
 			continue
 		}
+		if s < 1 || s > 256 {
+			return nil, fmt.Errorf("icon size must be between 1 and 256 pixels: %d", s)
+		}
 		result = append(result, s)
 	}
 
-	// put all integers in a slice and return
+	if len(result) == 0 {
+		return nil, fmt.Errorf("at least one nonzero icon size is required")
+	}
 	return result, nil
 }
 
@@ -151,27 +173,26 @@ func generateMacIcon(iconData []byte, options *IconsOptions) error {
 		return err
 	}
 
-	dest, err := os.Create(options.MacFilename)
-	if err != nil {
+	var output bytes.Buffer
+	if err := iconfile.EncodeMac(&output, srcImg); err != nil {
 		return err
-
 	}
-	defer func() {
-		err = dest.Close()
-		if err == nil {
-			return
-		}
-	}()
-	return icns.Encode(dest, srcImg)
+	return os.WriteFile(options.MacFilename, output.Bytes(), 0644)
 }
+
+// Variables so tests can substitute the macOS version probe and actool.
+var (
+	macOSInfo  = operatingsystem.Info
+	actoolPath = "/usr/bin/actool"
+)
 
 func generateMacAsset(options *IconsOptions) error {
 	//Check if running on darwin (macOS), because this will only run on a mac
-	if runtime.GOOS != "darwin" {
+	if manifestHostOS != "darwin" {
 		return &macAssetNotSupportedError{message: "mac asset generation is only supported on macOS 26 or later"}
 	}
 	// Get system info, because this will only run on macOS 26 or later
-	info, err := operatingsystem.Info()
+	info, err := macOSInfo()
 	if err != nil {
 		return &macAssetNotSupportedError{message: "failed to determine macOS version"}
 	}
@@ -187,11 +208,11 @@ func generateMacAsset(options *IconsOptions) error {
 		return &macAssetNotSupportedError{message: fmt.Sprintf("mac asset generation requires macOS 26 or later (detected macOS %s)", info.Version)}
 	}
 
-	if _, statErr := os.Stat("/usr/bin/actool"); statErr != nil {
+	if _, statErr := os.Stat(actoolPath); statErr != nil {
 		return &macAssetNotSupportedError{message: "actool not found at /usr/bin/actool (install Xcode 26+)"}
 	}
 
-	cmd := exec.Command("/usr/bin/actool", "--version")
+	cmd := exec.Command(actoolPath, "--version")
 	versionPlist, err := cmd.Output()
 	if err != nil {
 		return &macAssetNotSupportedError{message: "actool 26+ is required (install Xcode 26+)"}
@@ -239,7 +260,7 @@ func generateMacAsset(options *IconsOptions) error {
 	iconComposerFilename := filepath.Base(iconComposerPath)
 	iconComposerFilename = strings.TrimSuffix(iconComposerFilename, filepath.Ext(iconComposerFilename))
 
-	cmd = exec.Command("/usr/bin/actool", iconComposerPath,
+	cmd = exec.Command(actoolPath, iconComposerPath,
 		"--compile", macAssetDirPath,
 		"--notices", "--warnings", "--errors",
 		"--output-partial-info-plist", filepath.Join(macAssetDirPath, "temp.plist"),
@@ -317,7 +338,7 @@ func generateWindowsIcon(iconData []byte, sizes []int, options *IconsOptions) er
 
 	var output bytes.Buffer
 
-	err := winicon.GenerateIcon(bytes.NewBuffer(iconData), &output, sizes)
+	err := iconfile.Encode(&output, bytes.NewReader(iconData), sizes)
 	if err != nil {
 		return err
 	}

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -33,7 +34,7 @@ const (
 )
 
 var (
-	unreleasedChangelogFile = "../../UNRELEASED_CHANGELOG.md"
+	unreleasedChangelogFile = "../../release_changelog.md"
 )
 
 type releaseOptions struct {
@@ -41,15 +42,15 @@ type releaseOptions struct {
 	dryRun  bool
 	branch  string
 	target  string
-	// channel selects the release cadence: "nightly" (patch bump), "weekly"
+	// channel selects the release cadence: "nightly" (patch bump), "fortnightly"
 	// (minor bump, patch reset to 0) or "" / "auto" (derive from an explicit
 	// version's shape, otherwise nightly).
 	channel string
 	// tagOnly cuts the release from the checked-out commit (typically a
-	// detached, CI-verified master commit older than HEAD): only the version
+	// detached, CI-verified master commit older than HEAD): only release
 	// metadata is committed, the branch is NOT pushed (it would not be a
-	// fast-forward) and the changelog is left alone. The caller syncs the
-	// version files back to the branch afterwards.
+	// fast-forward) and the caller syncs version metadata and the new changelog
+	// section back to the branch afterwards.
 	tagOnly bool
 }
 
@@ -62,59 +63,7 @@ func checkError(err error) {
 	}
 }
 
-// getUnreleasedChangelogTemplate returns the template content for UNRELEASED_CHANGELOG.md
-func getUnreleasedChangelogTemplate() string {
-	return `# Unreleased Changes
-
-<!--
-AUTO-GENERATED FILE: do not edit in ordinary contribution PRs.
-
-The Auto Changelog (v3) workflow generates entries after PRs merge.
-Describe the user-visible change in the PR title and description instead.
-Release tooling moves staged entries into docs/mpress/content/changelog.md
-and resets this file. Do not delete or reset it by hand.
-
-For changes to this automation or explicitly requested release-note corrections,
-follow the changelog ownership policy in AGENTS.md and preserve existing entries.
--->
-
-## Added
-<!-- New features, capabilities, or enhancements -->
-
-## Changed
-<!-- Changes in existing functionality -->
-
-## Fixed
-<!-- Bug fixes -->
-
-## Deprecated
-<!-- Soon-to-be removed features -->
-
-## Removed
-<!-- Features removed in this release -->
-
-## Security
-<!-- Security-related changes -->
-
----
-`
-}
-
-// clearUnreleasedChangelog clears the UNRELEASED_CHANGELOG.md file and resets it with the template
-func clearUnreleasedChangelog() error {
-	template := getUnreleasedChangelogTemplate()
-
-	// Write the template back to the file
-	err := os.WriteFile(unreleasedChangelogFile, []byte(template), 0o644)
-	if err != nil {
-		return fmt.Errorf("failed to reset UNRELEASED_CHANGELOG.md: %w", err)
-	}
-
-	fmt.Printf("Successfully reset %s with template content\n", unreleasedChangelogFile)
-	return nil
-}
-
-// extractChangelogContent extracts the actual changelog content from UNRELEASED_CHANGELOG.md
+// extractChangelogContent extracts the actual changelog content from release_changelog.md
 // It returns the content between the section headers and the example section
 func extractChangelogContent() (string, error) {
 	content, err := os.ReadFile(unreleasedChangelogFile)
@@ -217,7 +166,7 @@ func extractChangelogContent() (string, error) {
 	return strings.Join(result, "\n"), nil
 }
 
-// hasUnreleasedContent checks if UNRELEASED_CHANGELOG.md has actual content beyond the template
+// hasUnreleasedContent checks if release_changelog.md has actual content beyond the template
 func hasUnreleasedContent() (bool, error) {
 	content, err := extractChangelogContent()
 	if err != nil {
@@ -359,22 +308,22 @@ func syncRuntimePackageVersion(repoDir, releaseVersion string) error {
 
 // Release model (v3.0.0 and later). Tags are chosen so that Go's "@latest"
 // (the highest tag WITHOUT a pre-release suffix) can only ever resolve to a
-// weekly or hotfix release, never to a nightly:
+// fortnightly or hotfix release, never to a nightly:
 //
-//	vX.Y.0                    weekly   - minor advances with TIME, not features
-//	vX.Y.Z (Z>0)              hotfix   - rare, manual, on top of a weekly
-//	vX.(Y+1).0-nightly.DATE   nightly  - preview of the NEXT weekly (UTC date)
+//	vX.Y.0                    fortnightly - minor advances with TIME, not features
+//	vX.Y.Z (Z>0)              hotfix      - rare, manual, on top of a fortnightly
+//	vX.(Y+1).0-nightly.DATE   nightly     - preview of the NEXT fortnightly (UTC date)
 //	vX.Y.Z-alpha/beta/rc.N    legacy pre-GA builds
 const (
-	kindPrerelease = "prerelease"
-	kindWeekly     = "weekly"
-	kindHotfix     = "hotfix"
-	kindNightly    = "nightly"
+	kindPrerelease  = "prerelease"
+	kindFortnightly = "fortnightly"
+	kindHotfix      = "hotfix"
+	kindNightly     = "nightly"
 )
 
 // releasePolicy is everything the pipeline derives from a version's shape.
 type releasePolicy struct {
-	Kind       string // prerelease | weekly | hotfix | nightly
+	Kind       string // prerelease | fortnightly | hotfix | nightly
 	Prerelease bool   // GitHub release "prerelease" flag
 	MakeLatest string // GitHub release "make_latest": "true" | "false"
 	NPMTag     string // npm dist-tag for @wailsio/runtime
@@ -397,23 +346,23 @@ func versionKind(version string) (string, error) {
 	case m[4] != "":
 		return kindPrerelease, nil
 	case m[3] == "0":
-		return kindWeekly, nil
+		return kindFortnightly, nil
 	}
 	return kindHotfix, nil
 }
 
 // policyFor maps a version to GitHub release flags and the npm dist-tag.
 //
-//	weekly / hotfix -> normal release, make_latest=true,  npm "latest"
-//	nightly         -> prerelease,     make_latest=false, npm "nightly"
-//	legacy -beta.N  -> prerelease,     make_latest=false, npm "latest" (unchanged pre-GA behaviour)
+//	fortnightly / hotfix -> normal release, make_latest=true,  npm "latest"
+//	nightly              -> prerelease,     make_latest=false, npm "nightly"
+//	legacy -beta.N       -> prerelease,     make_latest=false, npm "latest" (unchanged pre-GA behaviour)
 func policyFor(version string) (releasePolicy, error) {
 	kind, err := versionKind(version)
 	if err != nil {
 		return releasePolicy{}, err
 	}
 	switch kind {
-	case kindWeekly, kindHotfix:
+	case kindFortnightly, kindHotfix:
 		return releasePolicy{Kind: kind, Prerelease: false, MakeLatest: "true", NPMTag: "latest"}, nil
 	case kindNightly:
 		return releasePolicy{Kind: kind, Prerelease: true, MakeLatest: "false", NPMTag: "nightly"}, nil
@@ -461,8 +410,8 @@ func highestReleaseTag(repoDir string) string { return highestOf(listReleaseTags
 // (pre-releases ignored), so the result never depends on version.txt being in
 // sync with the tags:
 //
-//	weekly  -> v<M>.<m+1>.0
-//	nightly -> v<M>.<m+1>.0-nightly.<UTC yyyymmdd>[.N]
+//	fortnightly -> v<M>.<m+1>.0
+//	nightly     -> v<M>.<m+1>.0-nightly.<UTC yyyymmdd>[.N]
 //
 // Before any v3 release tag exists (the beta series) a nightly keeps counting
 // the legacy pre-release (v3.0.0-beta.34 -> v3.0.0-beta.35).
@@ -470,8 +419,8 @@ func nextAutoVersion(versionTxt, channel string, tags []string, now time.Time) (
 	if channel == "" || channel == "auto" {
 		channel = kindNightly
 	}
-	if channel != kindWeekly && channel != kindNightly {
-		return "", fmt.Errorf("unknown channel %q (want auto, nightly or weekly)", channel)
+	if channel != kindFortnightly && channel != kindNightly {
+		return "", fmt.Errorf("unknown channel %q (want auto, nightly or fortnightly)", channel)
 	}
 	base := highestOf(tags, true)
 	if base == "" {
@@ -484,9 +433,9 @@ func nextAutoVersion(versionTxt, channel string, tags []string, now time.Time) (
 			if channel == kindNightly {
 				return computeNextVersion(versionTxt), nil
 			}
-			return "", fmt.Errorf("weekly release needs a release tag or release version.txt, got %q: pass an explicit --version (e.g. v3.0.0) to leave the pre-release series", versionTxt)
+			return "", fmt.Errorf("fortnightly release needs a release tag or release version.txt, got %q: pass an explicit --version (e.g. v3.0.0) to leave the pre-release series", versionTxt)
 		case kindNightly:
-			// version.txt already names the upcoming weekly; use its M.m.0 as target.
+			// version.txt already names the upcoming fortnightly; use its M.m.0 as target.
 			m := versionShape.FindStringSubmatch(strings.TrimSpace(versionTxt))
 			minor, _ := strconv.Atoi(m[2])
 			base = fmt.Sprintf("v%s.%d.0", m[1], minor-1)
@@ -503,7 +452,7 @@ func nextAutoVersion(versionTxt, channel string, tags []string, now time.Time) (
 	}
 	minor, _ := strconv.Atoi(m[2])
 	target := fmt.Sprintf("v%s.%d.0", m[1], minor+1)
-	if channel == kindWeekly {
+	if channel == kindFortnightly {
 		return target, nil
 	}
 	tag := fmt.Sprintf("%s-nightly.%s", target, now.UTC().Format("20060102"))
@@ -642,12 +591,6 @@ func main() {
 				os.Exit(1)
 			}
 			os.Exit(0)
-		case "--reset-changelog":
-			if err := handleResetChangelog(); err != nil {
-				fmt.Println(err.Error())
-				os.Exit(1)
-			}
-			os.Exit(0)
 		case "--create-release-notes":
 			releaseNotesPath := "../../release_notes.md"
 			if len(args) > 1 && strings.TrimSpace(args[1]) != "" {
@@ -697,20 +640,13 @@ func handleExtractChangelog() error {
 	return nil
 }
 
-func handleResetChangelog() error {
-	if err := clearUnreleasedChangelog(); err != nil {
-		return fmt.Errorf("Error: Failed to reset changelog: %w", err)
-	}
-	return nil
-}
-
 func handleCreateReleaseNotes(targetPath string) error {
 	changelogContent, err := extractChangelogContent()
 	if err != nil {
 		return fmt.Errorf("Error: Failed to extract unreleased changelog content: %w", err)
 	}
 	if strings.TrimSpace(changelogContent) == "" {
-		return errors.New("Error: No changelog content found in UNRELEASED_CHANGELOG.md")
+		return errors.New("Error: No changelog content found in release_changelog.md")
 	}
 	if err := os.WriteFile(targetPath, []byte(changelogContent), 0o644); err != nil {
 		return fmt.Errorf("Error: Failed to write release notes to %s: %w", targetPath, err)
@@ -726,8 +662,8 @@ func parseReleaseArgs(args []string) (releaseOptions, error) {
 	dryRun := fs.Bool("dry-run", false, "simulate the release without pushing changes or creating a GitHub release")
 	branch := fs.String("branch", defaultReleaseBranch, "git branch to push release changes to")
 	target := fs.String("target", defaultReleaseTarget, "target reference for the GitHub release (usually the same as branch)")
-	channel := fs.String("channel", "auto", "release cadence: auto, nightly (patch bump) or weekly (minor bump, patch 0)")
-	tagOnly := fs.Bool("tag-only", false, "commit version metadata, push only the tag (for releasing a detached, CI-verified commit); changelog untouched")
+	channel := fs.String("channel", "auto", "release cadence: auto, nightly (patch bump) or fortnightly (minor bump, patch 0)")
+	tagOnly := fs.Bool("tag-only", false, "commit release metadata and changelog, push only the tag (for releasing a detached, CI-verified commit)")
 	versionFlag := fs.String("version", "", "explicit release version (overrides automatic increment)")
 
 	if err := fs.Parse(args); err != nil {
@@ -755,6 +691,46 @@ func parseReleaseArgs(args []string) (releaseOptions, error) {
 	}, nil
 }
 
+// validateGeneratedChangelog refuses stale notes before any release mutation.
+func validateGeneratedChangelog(repoDir, target string) error {
+	var receipt struct {
+		Target      string `json:"target"`
+		Repository  string `json:"repository"`
+		NotesSHA256 string `json:"notes_sha256"`
+	}
+	data, err := os.ReadFile(filepath.Join(repoDir, "v3", "release_changelog.json"))
+	if err != nil {
+		return fmt.Errorf("generate release notes and provenance before releasing: %w", err)
+	}
+	if err := json.Unmarshal(data, &receipt); err != nil {
+		return fmt.Errorf("invalid release-note provenance: %w", err)
+	}
+	git := newGitRunner(repoDir)
+	head, err := git.runCapture("rev-parse", "--verify", "HEAD^{commit}")
+	if err != nil {
+		return err
+	}
+	source, err := git.runCapture("rev-parse", "--verify", "--end-of-options", target+"^{commit}")
+	if err != nil {
+		return err
+	}
+	repo, err := resolveRepoSlug(repoDir)
+	if err != nil {
+		return err
+	}
+	if receipt.Target != head || receipt.Target != source || receipt.Repository != repo {
+		return errors.New("release-note provenance does not match the checked-out repository and release target")
+	}
+	notes, err := os.ReadFile(unreleasedChangelogFile)
+	if err != nil {
+		return err
+	}
+	if fmt.Sprintf("%x", sha256.Sum256(notes)) != receipt.NotesSHA256 {
+		return errors.New("generated release notes differ from their provenance; regenerate them")
+	}
+	return nil
+}
+
 func runRelease(opts releaseOptions) error {
 	fmt.Println("🚀 Starting release workflow")
 
@@ -764,13 +740,19 @@ func runRelease(opts releaseOptions) error {
 	}
 	repoDir := filepath.Clean(filepath.Join(releaseDir, "..", "..", ".."))
 
+	if !opts.dryRun {
+		if err := validateGeneratedChangelog(repoDir, opts.target); err != nil {
+			return err
+		}
+	}
+
 	changelogContent, err := extractChangelogContent()
 	if err != nil {
 		return fmt.Errorf("failed to extract unreleased changelog content: %w", err)
 	}
 	changelogContent = strings.TrimSpace(changelogContent)
-	if changelogContent == "" && strings.TrimSpace(opts.version) == "" && opts.channel != kindWeekly {
-		fmt.Println("ℹ️  UNRELEASED_CHANGELOG.md has no unreleased entries. Skipping release.")
+	if changelogContent == "" && strings.TrimSpace(opts.version) == "" && opts.channel != kindFortnightly {
+		fmt.Println("ℹ️  release_changelog.md has no unreleased entries. Skipping release.")
 		writeGitHubOutput("release_skipped", "true")
 		writeGitHubOutput("release_reason", "no_unreleased_changelog_content")
 		writeGitHubOutput("release_outcome", "skipped")
@@ -779,7 +761,7 @@ func runRelease(opts releaseOptions) error {
 
 	// Resolve the repository and validate the token BEFORE touching any
 	// files: discovering a dead token after the version bump and changelog
-	// reset have been written (and committed) would leave local side effects
+	// update have been written (and committed) would leave local side effects
 	// even though nothing was pushed — both in CI and when run locally.
 	// Dry runs never push, so they need no token at all.
 	var repoSlug, token string
@@ -832,12 +814,12 @@ func runRelease(opts releaseOptions) error {
 	}
 	fmt.Printf("🏷️  Release kind: %s (prerelease=%t, make_latest=%s, npm tag=%s)\n", policy.Kind, policy.Prerelease, policy.MakeLatest, policy.NPMTag)
 
-	if opts.tagOnly || (policy.Kind == kindWeekly && changelogContent == "") {
+	if policy.Kind == kindFortnightly && changelogContent == "" {
 		prev := highestReleaseTag(repoDir)
 		if prev == "" {
 			prev = "the previous release"
 		}
-		changelogContent = fmt.Sprintf("Weekly release: everything merged to master and verified by CI since %s. See the changelog for the individual entries.", prev)
+		changelogContent = fmt.Sprintf("Fortnightly release: everything merged to master and verified by CI since %s. See the changelog for the individual entries.", prev)
 	}
 
 	if !opts.dryRun {
@@ -851,10 +833,8 @@ func runRelease(opts releaseOptions) error {
 		if err := syncRuntimePackageVersion(repoDir, newVersion); err != nil {
 			return err
 		}
-		if !opts.tagOnly {
-			if err := applyChangelogUpdates(newVersion, changelogContent); err != nil {
-				return err
-			}
+		if err := applyChangelogUpdates(newVersion, changelogContent); err != nil {
+			return err
 		}
 	}
 
@@ -888,9 +868,7 @@ func runRelease(opts releaseOptions) error {
 		runtimePackageJSON,
 		runtimePackageLock,
 	}
-	if !opts.tagOnly {
-		filesToAdd = append(filesToAdd, "docs/mpress/content/changelog.md", "v3/UNRELEASED_CHANGELOG.md")
-	}
+	filesToAdd = append(filesToAdd, "docs/mpress/content/changelog.md")
 	if err := git.add(filesToAdd...); err != nil {
 		return fmt.Errorf("failed to stage release files: %w", err)
 	}
@@ -941,7 +919,7 @@ func runRelease(opts releaseOptions) error {
 // selectAPIToken picks the token used for git pushes and the GitHub REST
 // API, validating it against the API BEFORE anything is pushed. Discovering
 // a dead token after the version bump and tag have been pushed leaves a
-// half-released state (a tag with no GitHub release and a reset changelog),
+// half-released state (a tag with no GitHub release and an updated changelog),
 // which is exactly what happened when WAILS_REPO_TOKEN expired: git
 // operations still succeeded via the checkout step's persisted credentials,
 // then the release API call failed with 401.
@@ -1033,12 +1011,6 @@ func applyChangelogUpdates(newVersion, changelogContent string) error {
 	}
 	fmt.Println("📝 Updated docs changelog with new release entry.")
 
-	if err := safeFileOperation(unreleasedChangelogFile, func() error {
-		return clearUnreleasedChangelog()
-	}); err != nil {
-		return fmt.Errorf("failed to reset %s: %w", unreleasedChangelogFile, err)
-	}
-	fmt.Printf("🧹 Reset %s to template.\n", unreleasedChangelogFile)
 	return nil
 }
 
@@ -1077,12 +1049,12 @@ func buildReleaseBodyFor(version, changelogContent string, pol releasePolicy) st
 		if channel != "" {
 			heading = fmt.Sprintf("## Wails v3 %s Release - %s", channel, version)
 		}
-	case kindWeekly:
-		heading = fmt.Sprintf("## Wails v3 Weekly Release - %s", version)
-		footer = "🗓️ This is a **weekly** release. Minor version numbers advance with time, not with features: a new minor is not a feature milestone. Nightly previews are published between weekly releases as `-nightly` pre-releases."
+	case kindFortnightly:
+		heading = fmt.Sprintf("## Wails v3 Fortnightly Release - %s", version)
+		footer = "🗓️ This is a **fortnightly** release. Minor version numbers advance with time, not with features: a new minor is not a feature milestone. Nightly previews are published between fortnightly releases as `-nightly` pre-releases."
 	case kindHotfix:
 		heading = fmt.Sprintf("## Wails v3 Hotfix Release - %s", version)
-		footer = "🩹 This is a **hotfix** release on top of the previous weekly release."
+		footer = "🩹 This is a **hotfix** release on top of the previous fortnightly release."
 	case kindNightly:
 		heading = fmt.Sprintf("## Wails v3 Nightly - %s", version)
 		intro = fmt.Sprintf("Nightly preview of the upcoming %s.", nightlyTarget(version))
@@ -1120,7 +1092,7 @@ func buildReleaseBodyFor(version, changelogContent string, pol releasePolicy) st
 	return strings.Join(sections, "\n")
 }
 
-// nightlyTarget returns the weekly a nightly previews: v3.2.0-nightly.20261102 -> v3.2.0.
+// nightlyTarget returns the fortnightly a nightly previews: v3.2.0-nightly.20261102 -> v3.2.0.
 func nightlyTarget(version string) string {
 	if i := strings.Index(version, "-"); i >= 0 {
 		return version[:i]

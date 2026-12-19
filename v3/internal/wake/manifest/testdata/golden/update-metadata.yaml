@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://v3.wails.io/schemas/wails.v3.json
+version: 3
+project:
+  name: demo
+  product_name: Demo
+  identifier: com.example.demo
+  version: 1.2.3
+  binary_name: demo
+frontend:
+  directory: frontend
+  install: [npm, install]
+  build: [npm, run, build]
+  dev: [npm, run, dev]
+  output: frontend/dist
+  bindings:
+    typescript: false
+    interfaces: false
+build:
+  output: bin

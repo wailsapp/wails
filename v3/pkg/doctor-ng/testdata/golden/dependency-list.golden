@@ -1,0 +1,6 @@
+required=missing,warn,nocmd
+optional=optional
+all=false empty=true
+categories=map[gtk:nocmd other:ok,missing,warn,optional]
+commands=["get missing" "get warn" "get optional"]
+required commands=["get missing" "get warn"]
