@@ -59,6 +59,12 @@ extern void ios_notifications_init(void);
         rootVC.view.backgroundColor = launchBG;
         self.window.rootViewController = rootVC;
         [self.window makeKeyAndVisible];
+    } else if (scene != nil && self.window.windowScene != scene) {
+        // UIKit can disconnect a scene to reclaim memory and connect a new one
+        // when the user returns. The window, its view controllers and the Go
+        // runtime outlive the old scene, so move the window to the new scene.
+        self.window.windowScene = scene;
+        [self.window makeKeyAndVisible];
     }
     // Apply app-wide background colour if configured
     unsigned char r = 255, g = 255, b = 255, a = 255;
