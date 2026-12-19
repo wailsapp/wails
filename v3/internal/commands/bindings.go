@@ -32,21 +32,30 @@ func androidBindingsEnvironment() []string {
 	return append(os.Environ(), "GOOS=android", "GOARCH=arm64", "CGO_ENABLED=0")
 }
 
-// selectsAndroidOnHost reports whether the build flags select the android tag
-// while the target is the host. The go command gives the answer: it has its
-// own rules for the value of -tags, and can have a target in its settings.
+// selectsAndroidOnHost reports whether the packages would load with the android
+// tag while the target is the host. The go command gives the answer, in the
+// directory of the packages: it has its own rules for the value of -tags, and
+// can have tags and a target in its settings.
 func selectsAndroidOnHost(options *flags.GenerateBindingsOptions) bool {
 	buildFlags, err := options.BuildFlags()
-	if err != nil || !strings.Contains(strings.Join(buildFlags, " "), "android") {
+	if err != nil {
 		return false
 	}
 	args := append([]string{"list", "-f", "{{context.GOOS}}{{range context.BuildTags}}\n{{.}}{{end}}"}, buildFlags...)
-	output, err := exec.Command("go", append(args, "unsafe")...).Output()
-	if err != nil {
-		return false // loading the packages reports the error
+	probe := func(environment []string) ([]string, error) {
+		command := exec.Command("go", append(args, "unsafe")...)
+		command.Dir, command.Env = options.PackageDirectory, environment
+		output, err := command.Output()
+		return strings.Split(strings.TrimSpace(string(output)), "\n"), err
 	}
-	lines := strings.Split(strings.TrimSpace(string(output)), "\n")
-	return lines[0] == runtime.GOOS && slices.Contains(lines[1:], "android")
+	// Loading the packages reports an error of the go command.
+	context, err := probe(nil)
+	if err != nil || context[0] != runtime.GOOS || !slices.Contains(context[1:], "android") {
+		return false
+	}
+	// Some flags, such as -race, are not possible for Android without cgo.
+	_, err = probe(androidBindingsEnvironment())
+	return err == nil
 }
 
 func generateBindingsWithEnvironment(options *flags.GenerateBindingsOptions, patterns, environment []string) error {

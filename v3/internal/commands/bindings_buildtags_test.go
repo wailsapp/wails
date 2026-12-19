@@ -44,6 +44,23 @@ func TestSelectsAndroidOnHost(t *testing.T) {
 		assert.Equal(t, want, selects(buildFlags), "%q", buildFlags)
 	}
 
+	// Tags can come from GOFLAGS, and the flags of the command replace them.
+	t.Setenv("GOFLAGS", "-tags=android")
+	assert.True(t, selects(""))
+	assert.False(t, selects("-tags debug"))
+	t.Setenv("GOFLAGS", "")
+
+	// Android without cgo has no race detector: the flags stay as they are.
+	assert.False(t, selects("-race -tags android"))
+
+	// Paths in the flags are relative to the directory of the packages.
+	app := t.TempDir()
+	for _, name := range []string{"go.mod", "alt.mod"} {
+		require.NoError(t, os.WriteFile(filepath.Join(app, name), []byte("module example.com/app\n\ngo 1.25\n"), 0o644))
+	}
+	t.Setenv("GOWORK", "off")
+	assert.True(t, selectsAndroidOnHost(&flags.GenerateBindingsOptions{BuildFlagsString: "-tags android -modfile=alt.mod", PackageDirectory: app}))
+
 	// A target that the user saved with "go env -w" stays.
 	require.NoError(t, os.WriteFile(settings, []byte("GOOS=plan9\nGOARCH=amd64\n"), 0o644))
 	assert.False(t, selects("-tags android"))
