@@ -71,16 +71,17 @@ func (p *Parameter) IsError() bool {
 // bound to the Wails application.
 // Field order is optimized to minimize struct padding (136 bytes vs 144 bytes).
 type BoundMethod struct {
-	Method       reflect.Value `json:"-"`
-	Name         string        `json:"name"`
-	FQN          string        `json:"-"`
-	Comments     string        `json:"comments,omitempty"`
-	Inputs       []*Parameter  `json:"inputs,omitempty"`
-	Outputs      []*Parameter  `json:"outputs,omitempty"`
-	marshalError func(error) []byte
-	ID           uint32 `json:"id"`
-	needsContext bool
-	isVariadic   bool // cached at registration to avoid reflect call per invocation
+	Method              reflect.Value `json:"-"`
+	Name                string        `json:"name"`
+	FQN                 string        `json:"-"`
+	Comments            string        `json:"comments,omitempty"`
+	Inputs              []*Parameter  `json:"inputs,omitempty"`
+	Outputs             []*Parameter  `json:"outputs,omitempty"`
+	marshalError        func(error) []byte
+	ID                  uint32 `json:"id"`
+	returnsSharedBuffer bool
+	needsContext        bool
+	isVariadic          bool // cached at registration to avoid reflect call per invocation
 }
 
 type Bindings struct {
@@ -280,6 +281,12 @@ func getMethods(value any) ([]*BoundMethod, error) {
 		var outputs []*Parameter
 		for outputIndex := 0; outputIndex < outputParamCount; outputIndex++ {
 			output := methodType.Out(outputIndex)
+			if output == reflect.TypeFor[*SharedBuffer]() {
+				if outputIndex != 0 || !(outputParamCount == 1 || outputParamCount == 2 && methodType.Out(1) == errorType) {
+					return nil, fmt.Errorf("%s: SharedBuffer must be the sole result or followed by error", fqn)
+				}
+				boundMethod.returnsSharedBuffer = true
+			}
 			thisParam := newParameter("", output)
 			outputs = append(outputs, thisParam)
 		}

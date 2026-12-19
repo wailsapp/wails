@@ -349,6 +349,11 @@ func (t *HTTPTransport) processBody(rw http.ResponseWriter, r *http.Request, bod
 		return
 	}
 
+	if id, ok := resp.(sharedBufferResult); ok {
+		rw.Header().Set("Content-Type", "application/vnd.wails.shared-buffer")
+		_, _ = io.WriteString(rw, string(id))
+		return
+	}
 	if stringResp, ok := resp.(string); ok {
 		t.text(rw, stringResp)
 		return

@@ -33,6 +33,8 @@ const (
 	GetAdditionalObjects = Capability("113.0.1774.30") // Additional objects support
 )
 
+const SharedBuffer = Capability("111.0.1661.34")
+
 // WebView2 Runtime Version 100.0.1185.39 (Released: April 2022)
 const (
 	AllowExternalDrop       = Capability("100.0.1185.39") // External drop support
@@ -44,7 +46,6 @@ const (
 const (
 	CustomScheme      = Capability("98.0.1108.43") // Custom scheme support
 	PrintToPdf        = Capability("98.0.1108.43") // Print to PDF functionality
-	SharedBuffer      = Capability("98.0.1108.43") // Shared buffer for performance
 	ServerCertificate = Capability("98.0.1108.43") // Server certificate handling
 	FrameNavigation   = Capability("98.0.1108.43") // Frame navigation events
 )

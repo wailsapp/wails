@@ -8,7 +8,7 @@ const assets = new URL('../../../../../assetserver/bundledassets/', import.meta.
 const exports = [
     'Android', 'Application', 'Browser', 'Call', 'CancelError', 'CancellablePromise',
     'CancelledRejectionError', 'Clipboard', 'Create', 'Dialogs', 'Events', 'Flags',
-    'IOS', 'JSONStream', 'Screens', 'Stream', 'System', 'Updater', 'WML', 'WailsSocket',
+    'IOS', 'JSONStream', 'Screens', 'SharedBuffers', 'Stream', 'System', 'Updater', 'WML', 'WailsSocket',
     'Window', 'clientId', 'getTransport', 'loadOptionalScript', 'objectNames', 'setTransport',
 ].sort();
 

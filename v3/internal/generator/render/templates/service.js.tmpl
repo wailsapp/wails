@@ -47,7 +47,9 @@ import * as $models from "./{{js $models}}";
  * @param { {{- $module.JSType .Type}}{{if .Variadic}}[]{{end -}} } {{jsparam $i .}}
 {{- end}}
  * @returns {$CancellablePromise<
-    {{- if eq 0 (len .Results) -}}
+    {{- if .SharedBuffer -}}
+        import("{{js $runtime}}").SharedBuffer
+    {{- else if eq 0 (len .Results) -}}
         void
     {{- else if eq 1 (len .Results)}}
         {{- $module.JSType (index .Results 0)}}
@@ -68,7 +70,7 @@ import * as $models from "./{{js $models}}";
     {{- else}}
     return $Call.ByID({{.ID}}
     {{- end}}{{range $i, $param := .Params}}, {{jsparam $i .}}{{end}})
-    {{- if or $useInterfaces (not .Results) ($module.SkipCreate .Results) -}}
+    {{- if or .SharedBuffer $useInterfaces (not .Results) ($module.SkipCreate .Results) -}}
     ;
     {{- else -}}
     .then(/** @type {($result: any) => any} */(($result) => {

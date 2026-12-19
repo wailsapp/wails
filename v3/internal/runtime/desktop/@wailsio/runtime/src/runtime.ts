@@ -8,6 +8,7 @@ The electron alternative for Go
 (c) Lea Anthony 2019-present
 */
 
+import { NativeSharedBuffer } from "./sharedbuffer.js";
 import { nanoid } from "./nanoid.js";
 import { hasDOM } from "./environment.js";
 
@@ -60,6 +61,7 @@ export const objectNames = Object.freeze({
     CancelCall: 10,
     IOS: 11,
     Android: 12,
+    SharedBuffer: 13,
 });
 export let clientId = nanoid();
 
@@ -177,6 +179,10 @@ async function runtimeCallWithID(objectID: number, method: number, windowName: s
           throw err
       }
       throw new Error(await response.text());
+    }
+
+    if (response.headers.get("Content-Type") === "application/vnd.wails.shared-buffer") {
+        return NativeSharedBuffer.accept(await response.text());
     }
 
     if ((response.headers.get("Content-Type")?.indexOf("application/json") ?? -1) !== -1) {

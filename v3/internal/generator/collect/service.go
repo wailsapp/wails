@@ -45,11 +45,12 @@ type (
 	// to render JS/TS code for a service method.
 	ServiceMethodInfo struct {
 		*MethodInfo
-		FQN      string
-		ID       string
-		Internal bool
-		Params   []*ParamInfo
-		Results  []types.Type
+		FQN          string
+		ID           string
+		Internal     bool
+		Params       []*ParamInfo
+		Results      []types.Type
+		SharedBuffer bool
 	}
 
 	// ParamInfo records all information that is required
@@ -322,11 +323,30 @@ func (info *ServiceInfo) collectMethod(method *types.Func) *ServiceMethodInfo {
 		}
 
 		// Record type dependencies.
-		info.Imports.AddType(result.Type())
+		if isSharedBuffer(result.Type(), collector.systemPaths.ApplicationPackage) {
+			results := signature.Results()
+			if i != 0 || !(results.Len() == 1 || results.Len() == 2 && types.Identical(results.At(1).Type(), typeError)) {
+				collector.logger.Errorf("%s: SharedBuffer must be the sole result or followed by error", fqn)
+				return nil
+			}
+			methodInfo.SharedBuffer = true
+		}
+		if !methodInfo.SharedBuffer {
+			info.Imports.AddType(result.Type())
+		}
 
 		// Record result.
 		methodInfo.Results = append(methodInfo.Results, result.Type())
 	}
 
 	return methodInfo
+}
+
+func isSharedBuffer(t types.Type, applicationPath string) bool {
+	ptr, ok := types.Unalias(t).(*types.Pointer)
+	if !ok {
+		return false
+	}
+	named, ok := types.Unalias(ptr.Elem()).(*types.Named)
+	return ok && named.Obj().Name() == "SharedBuffer" && named.Obj().Pkg() != nil && named.Obj().Pkg().Path() == applicationPath
 }
