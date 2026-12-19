@@ -32,19 +32,27 @@ func TestObfuscatedBindingsRegenerateWhenIDFileIsMissing(t *testing.T) {
 	handler := obfuscatedIDsHandler{&fakeHandler{root: config.Root}}
 	executor := Executor{Handler: handler}
 	options := ExecuteOptions{Root: config.Root, Reporter: report.Nop{}}
-	_, err = executor.Execute(context.Background(), plan, options)
-	require.NoError(t, err)
+	run := func() (bindingsRuns int) {
+		t.Helper()
+		before := countNodeRuns(handler.runs, "frontend:bindings")
+		_, err := executor.Execute(context.Background(), plan, options)
+		require.NoError(t, err)
+		return countNodeRuns(handler.runs, "frontend:bindings") - before
+	}
 	idFile := filepath.Join(config.Root, "wails_obfuscated.gen.go")
+	require.Equal(t, 1, run())
 	require.FileExists(t, idFile)
 
-	_, err = executor.Execute(context.Background(), plan, options)
-	require.NoError(t, err)
+	// The new file is a Go source too, so the next build may run the
+	// generator once more.
+	run()
+	assert.Zero(t, run(), "a warm run uses the cache")
 	assert.FileExists(t, idFile, "a warm run keeps the file")
 
 	require.NoError(t, os.Remove(idFile))
-	_, err = executor.Execute(context.Background(), plan, options)
-	require.NoError(t, err)
-	assert.FileExists(t, idFile, "bindings must regenerate the missing obfuscated ID file instead of restoring from cache")
+	assert.Equal(t, 1, run(), "bindings must regenerate the missing obfuscated ID file instead of restoring from cache")
+	assert.FileExists(t, idFile)
+	assert.Zero(t, run(), "the next run uses the cache again")
 }
 
 // A path that cannot be checked is an error, not a missing file.
