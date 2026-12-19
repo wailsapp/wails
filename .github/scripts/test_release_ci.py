@@ -1,5 +1,4 @@
 """Exercise release CI decisions using the scripts shipped in the workflows."""
-import json
 import os
 from pathlib import Path
 import re
@@ -26,26 +25,25 @@ class ReleaseCI(unittest.TestCase):
         self.build = workflow('build-and-test-v3')['jobs']
         self.release = workflow('nightly-release-v3')['jobs']
 
-    def test_pr_scope_uses_author_permissions_and_fails_closed(self):
-        script = step(self.build['changes'], 'Choose CI scope from PR author permissions')['with']['script']
-        for permission in ['admin', 'maintain', 'write', 'read', 'triage', 'none', 'error']:
-            with self.subTest(permission=permission):
-                harness = '''
-const assert = require('node:assert/strict');
-const context = {eventName: 'pull_request', actor: 'maintainer-rerunning-ci',
-  repo: {owner: 'wailsapp', repo: 'wails'},
-  payload: {pull_request: {user: {login: 'pr-author'}}}};
-const core = {setOutput: (k, v) => console.log(JSON.stringify(v)), warning: () => {}, info: () => {}};
-const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
-  assert.equal(args.username, 'pr-author');
-  if (process.env.TEST_PERMISSION === 'error') throw new Error('API unavailable');
-  return {data: {permission: process.env.TEST_PERMISSION}};
-}}}};
-'''
-                result = subprocess.run(['node', '-e', harness + '(async () => {\n' + script + '\n})()'],
-                                        env={**os.environ, 'TEST_PERMISSION': permission},
-                                        capture_output=True, text=True, check=True)
-                self.assertEqual(json.loads(result.stdout), permission not in ['admin', 'maintain', 'write'])
+    def test_every_pr_gets_full_ci(self):
+        script = step(self.build['changes'], 'Choose CI scope')['run']
+        for event, request_full, expected in [
+            ('pull_request', '', 'full=true'),
+            ('pull_request', 'false', 'full=true'),
+            ('workflow_dispatch', 'true', 'full=true'),
+            ('workflow_dispatch', 'false', 'full=false'),
+            ('workflow_call', 'true', 'full=true'),
+            ('workflow_call', 'false', 'full=false'),
+            ('workflow_call', '', 'full=true'),
+        ]:
+            with self.subTest(event=event, request_full=request_full), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / 'output'
+                result = subprocess.run(['bash', '-e', '-c', script], cwd=directory,
+                                        env={**os.environ, 'EVENT_NAME': event, 'REQUEST_FULL': request_full,
+                                             'GITHUB_OUTPUT': str(output)},
+                                        capture_output=True)
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(output.read_text().strip(), expected)
 
     def test_release_runs_do_not_use_pr_path_filters(self):
         scripts = [
