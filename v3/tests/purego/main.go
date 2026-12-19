@@ -3,11 +3,13 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"os/exec"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -191,6 +193,9 @@ func checkNativeAPIs(app *application.App, window *application.WebviewWindow) er
 	if err := checkPlatform(app, window); err != nil {
 		return err
 	}
+	if err := checkHiddenPlacement(app); err != nil {
+		return err
+	}
 	// Checking a radio item unchecks the rest of its group (pg-n5z).
 	radios := application.NewMenu()
 	first := radios.AddRadio("First", true)
@@ -227,6 +232,61 @@ func checkNativeAPIs(app *application.App, window *application.WebviewWindow) er
 			return err
 		}
 		fmt.Println("PASS: message dialog callback and file dialog cancellation")
+	}
+	return nil
+}
+
+// checkHiddenPlacement shows windows that were created hidden. Each must open at
+// its position (#6714, #6704). Only X11 lets an application place its windows.
+func checkHiddenPlacement(app *application.App) error {
+	if runtime.GOOS != "linux" || os.Getenv("GDK_BACKEND") != "x11" {
+		return nil
+	}
+	// A hidden window is on no monitor yet, so it opens on the primary one.
+	screen := app.Screen.GetPrimary()
+	if screen == nil {
+		return errors.New("no primary screen")
+	}
+	const width, height = 300, 200
+	centreX, centreY := screen.X+(screen.Size.Width-width)/2, screen.Y+(screen.Size.Height-height)/2
+	initialX, initialY := screen.X+150, screen.Y+120
+	var failed []string
+	for _, test := range []struct {
+		name    string
+		initial application.WindowStartPosition
+		move    func(*application.WebviewWindow)
+		show    func(*application.WebviewWindow)
+		x, y    int
+	}{
+		{"initial position", application.WindowXY, nil, nil, initialX, initialY},
+		{"initially centred", application.WindowCentered, nil, nil, centreX, centreY},
+		{"SetPosition", application.WindowCentered, func(w *application.WebviewWindow) { w.SetPosition(90, 70) }, nil, 90, 70},
+		{"Center", application.WindowXY, func(w *application.WebviewWindow) { w.Center() }, nil, centreX, centreY},
+		// App.Show uses GTK on the calling goroutine, which GTK3 does not allow.
+		{"App.Show", application.WindowXY, nil, func(*application.WebviewWindow) { application.InvokeSync(app.Show) }, initialX, initialY},
+		{"Focus", application.WindowXY, nil, func(w *application.WebviewWindow) { w.Focus() }, initialX, initialY},
+	} {
+		w := app.Window.NewWithOptions(application.WebviewWindowOptions{Title: test.name, Width: width, Height: height,
+			Hidden: true, InitialPosition: test.initial, X: 150, Y: 120, HTML: "<p>" + test.name})
+		if test.move != nil {
+			test.move(w)
+		}
+		if test.show != nil {
+			test.show(w)
+		} else {
+			w.Show()
+		}
+		placed := eventually(func() bool { x, y := w.Position(); return x == test.x && y == test.y })
+		x, y := w.Position()
+		line := fmt.Sprintf("hidden window, %s: at %d,%d, want %d,%d", test.name, x, y, test.x, test.y)
+		fmt.Println(line)
+		if !placed {
+			failed = append(failed, line)
+		}
+		w.Close()
+	}
+	if len(failed) > 0 {
+		return errors.New(strings.Join(failed, "; "))
 	}
 	return nil
 }
