@@ -835,6 +835,7 @@ github.com/wailsapp/wails/v3/pkg/application: func Java_com_wails_app_WailsBridg
 github.com/wailsapp/wails/v3/pkg/application: func Java_com_wails_app_WailsBridge_nativeFilePickerDone(*C.JNIEnv, C.jobject, C.jint)
 github.com/wailsapp/wails/v3/pkg/application: func Java_com_wails_app_WailsBridge_nativeFilePickerResult(*C.JNIEnv, C.jobject, C.jint, C.jstring)
 github.com/wailsapp/wails/v3/pkg/application: func Java_com_wails_app_WailsBridge_nativeGetAssetMimeType(*C.JNIEnv, C.jobject, C.jstring) C.jstring
+github.com/wailsapp/wails/v3/pkg/application: func Java_com_wails_app_WailsBridge_nativeGetRuntimeScript(*C.JNIEnv, C.jobject) C.jstring
 github.com/wailsapp/wails/v3/pkg/application: func Java_com_wails_app_WailsBridge_nativeHandleMessage(*C.JNIEnv, C.jobject, C.jstring) C.jstring
 github.com/wailsapp/wails/v3/pkg/application: func Java_com_wails_app_WailsBridge_nativeHandleRuntimeCall(*C.JNIEnv, C.jobject, C.jstring) C.jstring
 github.com/wailsapp/wails/v3/pkg/application: func Java_com_wails_app_WailsBridge_nativeInit(*C.JNIEnv, C.jobject, C.jobject)
