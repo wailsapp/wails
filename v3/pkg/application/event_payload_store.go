@@ -40,20 +40,15 @@ const (
 	// costing a round trip rather than correctness.
 	maxInlineEventPayload = 8192
 
-	// eventPayloadTTL bounds how long an unfetched payload is held. A page
-	// reload or a window close between dispatch and fetch would otherwise
-	// strand it forever — which would just move the leak into Go.
-	eventPayloadTTL = 30 * time.Second
-
-	// eventPayloadSweep is deliberately shorter than the TTL. Sweeping once per
-	// TTL would let an entry created just after a sweep survive until the one
-	// after that, holding it for nearly twice the documented bound.
-	eventPayloadSweep = eventPayloadTTL / 4
-
 	// eventPayloadStoreMaxBytes caps total parked bytes. On overflow the caller
 	// falls back to inline delivery: that event then pays the out-of-line
 	// retention cost, which is strictly better than dropping it or letting the
 	// store grow without bound.
+	//
+	// There is deliberately no TTL. The webview fetches parked payloads one at
+	// a time, in order, so a slow listener can leave a payload unfetched for an
+	// unbounded time. Expiring it would silently lose the event (#6619). This
+	// cap, take, dropWindow and close are the only ways an entry leaves.
 	eventPayloadStoreMaxBytes = 64 * 1024 * 1024
 
 	eventPayloadPath = "/wails/eventpayload/"
@@ -87,15 +82,11 @@ type eventPayloadStore struct {
 	items   map[string]parkedEventPayload
 	bytes   int
 	closed  bool // guarded by mu; put refuses once shutdown has begun
-	janitor sync.Once
-	once    sync.Once // guards close of stop, so repeated close is safe
-	stop    chan struct{}
 }
 
 func newEventPayloadStore() *eventPayloadStore {
 	return &eventPayloadStore{
 		items: make(map[string]parkedEventPayload),
-		stop:  make(chan struct{}),
 	}
 }
 
@@ -112,7 +103,7 @@ func (s *eventPayloadStore) put(windowID uint, data []byte) (id string, ok bool)
 	defer s.mu.Unlock()
 
 	// Refuse once shutdown has begun. Storing here afterwards would strand the
-	// payload: the reaper is gone, so nothing would ever expire it.
+	// payload: close has already cleared the store.
 	if s.closed {
 		return "", false
 	}
@@ -121,8 +112,6 @@ func (s *eventPayloadStore) put(windowID uint, data []byte) (id string, ok bool)
 	}
 	s.items[id] = parkedEventPayload{data: data, windowID: windowID, created: time.Now()}
 	s.bytes += len(data)
-
-	s.janitor.Do(func() { go s.reap() })
 	return id, true
 }
 
@@ -157,36 +146,12 @@ func (s *eventPayloadStore) dropWindow(windowID uint) {
 	}
 }
 
-func (s *eventPayloadStore) reap() {
-	ticker := time.NewTicker(eventPayloadSweep)
-	defer ticker.Stop()
-	for {
-		select {
-		case <-s.stop:
-			return
-		case now := <-ticker.C:
-			s.mu.Lock()
-			for id, item := range s.items {
-				// Expired once the deadline is reached, not strictly past it.
-				if !item.created.Add(eventPayloadTTL).After(now) {
-					delete(s.items, id)
-					s.bytes -= len(item.data)
-				}
-			}
-			s.mu.Unlock()
-		}
-	}
-}
-
-// close stops the reaper and refuses further payloads. Safe to call more than
-// once and concurrently with put.
+// close discards everything parked and refuses further payloads. Safe to call
+// more than once and concurrently with put.
 func (s *eventPayloadStore) close() {
 	s.mu.Lock()
 	s.closed = true
 	s.items = map[string]parkedEventPayload{}
 	s.bytes = 0
 	s.mu.Unlock()
-
-	s.janitor.Do(func() {}) // consume the Once so reap can never start later
-	s.once.Do(func() { close(s.stop) })
 }
