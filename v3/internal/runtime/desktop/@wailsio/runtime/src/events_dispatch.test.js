@@ -85,19 +85,17 @@ describe("dispatch", () => {
         expect(again).toHaveBeenCalledTimes(1);
     });
 
-    // CURRENT behaviour (suspected bug): `name in Create.Events` walks the
-    // prototype chain, so these names are run through Object.prototype members.
-    it("event names that exist on Object.prototype corrupt the data", async () => {
-        const { Events, Create, dispatch } = await load();
+    it("event names that exist on Object.prototype keep their data", async () => {
+        const { Events, dispatch } = await load();
         const seen = {};
         for (const name of ["toString", "constructor", "valueOf"]) {
             Events.On(name, (ev) => { seen[name] = ev.data; });
         }
         dispatch({ name: "toString", data: "payload" });
         dispatch({ name: "constructor", data: "payload" });
-        expect(seen.toString).toBe("[object Object]");
-        expect(seen.constructor).toBeInstanceOf(String);
         dispatch({ name: "valueOf", data: "payload" });
-        expect(seen.valueOf).toBe(Create.Events); // the creator table itself
+        expect(seen.toString).toBe("payload");
+        expect(seen.constructor).toBe("payload");
+        expect(seen.valueOf).toBe("payload");
     });
 });
