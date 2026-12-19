@@ -4,7 +4,9 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 
@@ -16,37 +18,35 @@ import (
 
 func GenerateBindings(options *flags.GenerateBindingsOptions, patterns []string) error {
 	var environment []string
-	if os.Getenv("GOOS") == "" && hasAndroidBuildTag(options) {
-		// Load packages in the Android build context, with the non-cgo stubs,
-		// so that host platform files are not mixed with Android files.
-		environment = append(os.Environ(), "GOOS=android", "CGO_ENABLED=0")
+	if os.Getenv("GOOS") == "" && selectsAndroidOnHost(options) {
+		environment = androidBindingsEnvironment()
 	}
 	return generateBindingsWithEnvironment(options, patterns, environment)
 }
 
-// hasAndroidBuildTag reports whether the build flags select the android tag.
-// As in the go command, the last -tags flag replaces the ones before it.
-func hasAndroidBuildTag(options *flags.GenerateBindingsOptions) bool {
+// androidBindingsEnvironment loads packages in the Android build context, with
+// the non-cgo stubs, so that host platform files are not mixed with Android
+// files and no NDK is needed. The architecture is always arm64: it is the only
+// one for which the go command loads an Android application without cgo.
+func androidBindingsEnvironment() []string {
+	return append(os.Environ(), "GOOS=android", "GOARCH=arm64", "CGO_ENABLED=0")
+}
+
+// selectsAndroidOnHost reports whether the build flags select the android tag
+// while the target is the host. The go command gives the answer: it has its
+// own rules for the value of -tags, and can have a target in its settings.
+func selectsAndroidOnHost(options *flags.GenerateBindingsOptions) bool {
 	buildFlags, err := options.BuildFlags()
-	if err != nil {
+	if err != nil || !strings.Contains(strings.Join(buildFlags, " "), "android") {
 		return false
 	}
-	android := false
-	for i, flag := range buildFlags {
-		var tags string
-		switch {
-		case (flag == "-tags" || flag == "--tags") && i+1 < len(buildFlags):
-			tags = buildFlags[i+1]
-		case strings.HasPrefix(flag, "-tags="):
-			tags = strings.TrimPrefix(flag, "-tags=")
-		case strings.HasPrefix(flag, "--tags="):
-			tags = strings.TrimPrefix(flag, "--tags=")
-		default:
-			continue
-		}
-		android = slices.Contains(strings.FieldsFunc(tags, func(r rune) bool { return r == ',' || r == ' ' }), "android")
+	args := append([]string{"list", "-f", "{{context.GOOS}}{{range context.BuildTags}}\n{{.}}{{end}}"}, buildFlags...)
+	output, err := exec.Command("go", append(args, "unsafe")...).Output()
+	if err != nil {
+		return false // loading the packages reports the error
 	}
-	return android
+	lines := strings.Split(strings.TrimSpace(string(output)), "\n")
+	return lines[0] == runtime.GOOS && slices.Contains(lines[1:], "android")
 }
 
 func generateBindingsWithEnvironment(options *flags.GenerateBindingsOptions, patterns, environment []string) error {
