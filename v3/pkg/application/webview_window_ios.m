@@ -506,6 +506,17 @@ void ios_window_set_html(void* viewController, const char* html) {
         [vc.webView loadHTMLString:htmlString baseURL:[NSURL URLWithString:@"wails://localhost/"]];
     });
 }
+// Inject a script at document start for every later navigation (runtime core)
+void ios_window_add_runtime_script(void* viewController, const char* js) {
+    if (!viewController || !js) return;
+    WailsViewController *vc = (__bridge WailsViewController *)viewController;
+    NSString *jsString = [NSString stringWithUTF8String:js];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        WKUserScript *script = [[WKUserScript alloc] initWithSource:jsString
+            injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:YES];
+        [vc.webView.configuration.userContentController addUserScript:script];
+    });
+}
 unsigned int ios_window_get_id(void* viewController) {
     if (!viewController) return 0;
     WailsViewController *vc = (__bridge WailsViewController *)viewController;
