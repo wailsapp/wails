@@ -593,7 +593,7 @@ func (s *linuxSystemTray) setLabel(label string) {
 }
 
 func (s *linuxSystemTray) destroy() {
-	// Under the lock, so nothing is published after this returns.
+	// Under the lock, so ItemIsMenu is not published after this returns.
 	s.itemMapLock.Lock()
 	defer s.itemMapLock.Unlock()
 	close(s.quitChan)
