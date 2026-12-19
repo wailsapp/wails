@@ -150,22 +150,24 @@ func (s *SystemTray) Run() {
 		return
 	}
 
-	s.applySmartDefaults()
 	// impl is set on the main thread, in the same call that runs it: a
 	// SetMenu or SetIcon that sees it set then always runs after run, never
 	// before the native tray exists (on Windows, a popup made then keeps no
 	// owner window and never opens).
 	InvokeSync(func() {
-		s.attach(makeSystemTrayImpl(s))
+		s.attach(makeSystemTrayImpl)
 		s.impl.run()
 	})
 }
 
-// attach sets impl under implLock: a SetMenu either stored its menu before,
-// and run reads it, or sees impl set and goes to the main thread after run.
-func (s *SystemTray) attach(impl systemTrayImpl) {
+// attach picks the default handlers and makes impl under implLock, as both
+// read the menu (the macOS and Linux impls copy it): a SetMenu either stored
+// its menu before, and they and run read it, or sees impl set and goes to
+// the main thread after run. run itself is called outside the lock.
+func (s *SystemTray) attach(newImpl func(*SystemTray) systemTrayImpl) {
 	s.implLock.Lock()
-	s.impl = impl
+	s.applySmartDefaults()
+	s.impl = newImpl(s)
 	s.implLock.Unlock()
 }
 

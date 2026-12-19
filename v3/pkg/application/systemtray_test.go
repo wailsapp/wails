@@ -130,10 +130,12 @@ func (m *mainLoopApp) loop() {
 	}
 }
 
-// recordingTrayImpl records the menu run read and every menu set after it.
+// recordingTrayImpl records the menu it was made with, as the macOS and
+// Linux impls copy it, the menu run read, and every menu set after it.
 type recordingTrayImpl struct {
 	systemTrayImpl
 	tray  *SystemTray
+	atNew *Menu
 	atRun *Menu
 	set   []*Menu
 }
@@ -141,12 +143,13 @@ type recordingTrayImpl struct {
 func (r *recordingTrayImpl) run()               { r.atRun = r.tray.menu }
 func (r *recordingTrayImpl) setMenu(menu *Menu) { r.set = append(r.set, menu) }
 
-// A SetMenu racing Run's start always reaches the tray: either run reads
-// the stored menu, or the menu is set on the tray after run.
+// A SetMenu racing Run's start always reaches the tray: either the impl is
+// made with the stored menu and run reads it, or the menu is set on the tray
+// after run.
 func TestSystemTraySetMenuRacingRunReachesTheTray(t *testing.T) {
 	loop := &mainLoopApp{ids: make(chan uint)}
 	prev := globalApplication
-	globalApplication = &App{impl: loop}
+	globalApplication = &App{impl: loop, running: true}
 	loopDone := make(chan struct{})
 	go func() {
 		defer close(loopDone)
@@ -156,23 +159,25 @@ func TestSystemTraySetMenuRacingRunReachesTheTray(t *testing.T) {
 		close(loop.ids)
 		<-loopDone
 		globalApplication = prev
+		platformOverrides.systemTray = nil
 	})
 
 	for i := 0; i < 200; i++ {
 		tray := newSystemTray(1)
-		impl := &recordingTrayImpl{tray: tray}
+		var impl *recordingTrayImpl
+		platformOverrides.systemTray = func(s *SystemTray) systemTrayImpl {
+			impl = &recordingTrayImpl{tray: s, atNew: s.menu}
+			return impl
+		}
 		menu := NewMenu()
 		done := make(chan struct{})
 		go func() {
 			tray.SetMenu(menu)
 			close(done)
 		}()
-		InvokeSync(func() {
-			tray.attach(impl)
-			tray.impl.run()
-		})
+		tray.Run()
 		<-done
-		got := impl.atRun == menu
+		got := impl.atNew == menu && impl.atRun == menu
 		for _, m := range impl.set {
 			got = got || m == menu
 		}
