@@ -169,8 +169,10 @@ func find(title string) (windows.HWND, error) {
 }
 
 // focus brings the window to the foreground. Windows gives the foreground
-// only to the process that has the user's last input: an Alt press first
-// makes that this process, as the documented SetForegroundWindow rules allow.
+// only to the process that has the user's last input. If it refuses, an Alt
+// press makes that this process, as the documented SetForegroundWindow rules
+// allow. It is not pressed first: it opens menu mode, where the page gets no
+// pointer motion.
 func (d *winDriver) focus(title string) error {
 	h, err := find(title)
 	if err != nil {
@@ -179,13 +181,16 @@ func (d *winDriver) focus(title string) error {
 	if iconic, _, _ := procIsIconic.Call(uintptr(h)); iconic != 0 {
 		procShowWindow.Call(uintptr(h), swRestore)
 	}
-	for deadline := time.Now().Add(3 * time.Second); time.Now().Before(deadline); {
+	deadline := time.Now().Add(3 * time.Second)
+	for try := 0; time.Now().Before(deadline); try++ {
 		if fg, _, _ := procGetForegroundWindow.Call(); windows.HWND(fg) == h {
 			time.Sleep(eventDelay)
 			return nil
 		}
-		_ = keyDown(vkMenu)
-		_ = keyUp(vkMenu)
+		if try > 0 {
+			_ = keyDown(vkMenu)
+			_ = keyUp(vkMenu)
+		}
 		procSetForegroundWindow.Call(uintptr(h))
 		time.Sleep(100 * time.Millisecond)
 	}
