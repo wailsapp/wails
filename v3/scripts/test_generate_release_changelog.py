@@ -174,6 +174,45 @@ class Generation(unittest.TestCase):
         self.assertNotIn('Generic title', self.notes())
         self.assertNotIn('Ignore tests', self.notes())
 
+    def test_breaking_changes_come_first_and_once(self):
+        sha = self.commit('breaking PRs')
+        self.pr(1, sha, 'fix(mobile)!: Return browser launch errors')
+        self.pr(2, sha, 'feat: Add a window option', labels=[{'name': 'Breaking-Change'}])
+        self.pr(3, sha, 'fix: Change OpenURL', body='## Description\nx\n## Breaking changes\n<!-- what users must do -->\n- `OpenURL` returns an <error>.\n- Check it.\n## Tests\nIgnore')
+        self.pr(4, sha, 'chore!: Require Go 1.25')
+        self.pr(5, sha, 'fix: Not breaking', body='## Breaking changes\n<!-- what users must do -->\n\n## Tests\nx')
+        self.pr(6, sha, 'fix: Says none', body='## Breaking changes\nNone.\n')
+        self.pr(7, sha, 'fix!: Hidden', labels=[{'name': 'skip-changelog'}])
+        template = Path(__file__).parents[2] / '.github/pull_request_template.md'
+        self.pr(8, sha, 'fix: Untouched template', body=template.read_text())
+        self.pr(9, sha, 'fix: Ticked', body=template.read_text().replace('- [ ] Breaking change', '- [x] Breaking change'))
+        self.pr(10, sha, 'fix: Typed in a browser', body='## Breaking changes\r\nRename `Foo`.\r\n## Tests\r\nx')
+        self.pr(11, sha, 'fix: Heading in a comment', body='## Breaking changes\n<!--\n## Example\n-->\n\n## Tests\nx')
+        self.pr(12, sha, 'fix: Listed none', body='## Breaking changes\n- None.\n')
+        self.pr(13, sha, 'fix: Plus none', body='## Breaking changes\n+ None.\n')
+        self.pr(15, sha, 'fix: Nested none', body='## Breaking changes\n- + None.\n')
+        self.pr(16, sha, 'fix: Fenced example', body='## Description\n```markdown\n## Breaking changes\nRename Foo.\n```\n')
+        self.pr(17, sha, 'fix: Fenced note', body='## Breaking changes\n```text\n# Rename Foo to Bar.\n```\n## Tests\nx')
+        self.pr(14, sha, 'fix: Numbered', body='## Breaking changes\n1. Rename `Foo`.\n2. Rebuild.\n')
+        receipt = self.generate()
+        self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
+                         {1: '', 2: '', 3: '`OpenURL` returns an &lt;error&gt;. Check it.', 4: '', 5: None, 6: None, 8: None, 9: '',
+                          10: 'Rename `Foo`.', 11: None, 12: None, 13: None, 14: 'Rename `Foo`. Rebuild.', 15: None, 16: None, 17: '# Rename Foo to Bar.'})
+        self.assertEqual(receipt['skipped_prs'], [7])
+        notes = self.notes()
+        self.assertLess(notes.index('## Breaking Changes'), notes.index('## Fixed'))
+        breaking = notes[notes.index('## Breaking Changes'):notes.index('## Fixed')]
+        self.assertIn('- Return browser launch errors in [PR]', breaking)
+        self.assertIn('- Change OpenURL. `OpenURL` returns an &lt;error&gt;. Check it. in [PR]', breaking)
+        self.assertIn('- Require Go 1.25 in [PR]', breaking)
+        self.assertNotIn('## Added', notes)
+        for number in (1, 2, 3, 4):
+            self.assertEqual(notes.count(f'/pull/{number})'), 1)
+        fixed = notes[notes.index('## Fixed'):]
+        self.assertIn('Not breaking', fixed)
+        self.assertIn('Says none', fixed)
+        self.assertNotIn('Hidden', notes)
+
     def test_renames_out_of_v3_still_count_as_v3_changes(self):
         sha = self.commit('move code')
         self.pr(1, sha, 'remove: Move legacy v3 tool out of the module')
