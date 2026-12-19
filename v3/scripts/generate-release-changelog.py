@@ -28,18 +28,23 @@ COMMENT_OR_CODE = re.compile(
     r'<!--.*?-->'
     r'|^[ \t]*(?:(`{3,})(?!`)[^`\n]*(?:\n(?:.*?\n)??[ \t]*\1`*[ \t]*$|\n.*\Z|\Z)'
     r'|(~{3,})(?!~)[^\n]*(?:\n(?:.*?\n)??[ \t]*\2~*[ \t]*$|\n.*\Z|\Z))'
-    r'|\\`|(?P<span>(?P<ticks>`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)(?P=ticks)(?!`)|`+)', re.M | re.S)
+    r'|\\[\\`]|(?P<span>(?P<ticks>`+)(?!`)(?:[^\n]|\n(?![ \t]*[\n#]))*?(?<!`)(?P=ticks)(?!`)|`+)', re.M | re.S)
+# The @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
+GITHUB_NAME = r'(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))'
 # The text of a note. First what stays as it is: an escaped backslash or backtick, a
-# code span, other backticks. Then the middle of an inline link or image, HTML, and
-# the @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
+# code span, other backticks. Then the middle of an inline link or image, HTML,
+# and the @ of a GitHub login.
 NOTE_TEXT = re.compile(
     r'(\\[\\`]|(`+)(?!`).*?(?<!`)\2(?!`)|`+)'
-    r'|\]\(|[&<>]|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
+    r'|\]\(|[&<>]|' + GITHUB_NAME)
 # A link that works in the PR can be broken in the release or on the website, and a
 # broken link stops the website build. With a space in it, it is text.
 NOTE_ESCAPES = {'](': '] (', '&': '&amp;', '<': '&lt;', '>': '&gt;', '@': '&#64;'}
+# Code with one of these would end a comment, an archive section or a credit in the
+# tools that read the notes as text: release.go, sync_archive and SponsorKit.
+TOOL_MARK = re.compile(r'<!--|-->|## \[Unreleased|' + GITHUB_NAME)
 # The address of a reference link such as [guide][g].
-LINK_ADDRESS = re.compile(r'^ {0,3}\[([^\[\]\n]+)\]:[ \t]*(\S+)', re.M)
+LINK_ADDRESS = re.compile(r'^ {0,3}\[([^\[\]\n]+)\]:[ \t]*\n?[ \t]*(\S+)', re.M)
 # GitHub refuses a release text over 125,000 characters, and release.go adds a few
 # lines. Stop here, before anything is tagged.
 NOTES_LIMIT = 120_000
@@ -93,7 +98,7 @@ def plain_body(body, fences=True):
     it is hidden. Without fences, the blocks are left out.
     """
     def replace(found):
-        if found[0] == '\\`' or found['span']:
+        if found[0][0] == '\\' or found['span']:
             return found[0]
         if found[0].startswith('<!--') or not fences:
             return ''
@@ -110,6 +115,19 @@ def description_section(body, heading):
     # The section ends at the next heading of level 1 or 2 (the PR template uses both).
     found = re.search(rf'^ {{0,3}}##[ \t]+{heading}(?:[ \t]+#+)?[ \t]*\n(.*?)(?=^ {{0,3}}#{{1,2}}(?:[ \t]|$)|\Z)', plain_body(body), re.M | re.S | re.I)
     return found[1].replace(HIDDEN, '').strip() if found else ''
+
+
+def note_text(found):
+    """The replacement of one NOTE_TEXT match."""
+    if not found[1]:
+        return NOTE_ESCAPES[found[0]]
+    if not found[2] or not TOOL_MARK.search(found[0]):
+        return found[0]
+    # The same code as an HTML element, where entities are shown as characters.
+    code = found[0][len(found[2]):-len(found[2])]
+    if code[0] == code[-1] == ' ' and code.strip():
+        code = code[1:-1]
+    return '<code>' + re.sub(r'[^A-Za-z0-9 ]', lambda mark: f'&#{ord(mark[0])};', code) + '</code>'
 
 
 def one_line(text):
@@ -135,7 +153,7 @@ def breaking_note(pr, bang):
     for label, address in LINK_ADDRESS.findall(visible) if note else ():
         if f'[{label}]'.lower() in note.lower() and f'[{label}]:'.lower() not in note.lower():
             note += f' [{label}]: {address}'
-    note = NOTE_TEXT.sub(lambda found: found[1] or NOTE_ESCAPES[found[0]], note)
+    note = NOTE_TEXT.sub(note_text, note)
     if not (bang or BREAKING_LABEL in labels or note or TICKED.search(visible)):
         return None
     return note

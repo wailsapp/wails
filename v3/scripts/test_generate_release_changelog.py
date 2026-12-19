@@ -225,39 +225,45 @@ class Generation(unittest.TestCase):
             4: ('```html\n<!-- wails -->\n```\n', '&lt;!-- wails --&gt;'),
             5: ('<!--\n```\n-->\nRename Foo.\n', 'Rename Foo.'),
             # A name is not a credit; a package and code stay as they are.
-            6: ('Thanks @someone, use @wailsio/runtime and `@Input`.', 'Thanks &#64;someone, use @wailsio/runtime and `@Input`.'),
+            6: ('Thanks @someone, use @wailsio/runtime and `@Input`.', 'Thanks &#64;someone, use @wailsio/runtime and <code>&#64;Input</code>.'),
             7: ('See [PR](https://github.com/fixture/private/pull/99).', 'See [PR] (https://github.com/fixture/private/pull/99).'),
-            9: ('Use ``@Input`` or ``a ` @b``, @someone.', 'Use ``@Input`` or ``a ` @b``, &#64;someone.'),
+            9: ('Use ``@Input`` or ``a ` @b``, @someone.', 'Use <code>&#64;Input</code> or <code>a &#96; &#64;b</code>, &#64;someone.'),
             13: ('Use \\`@someone\\` literally.', 'Use \\`&#64;someone\\` literally.'),
-            14: ('Use \\\\`@Input`, @someone.', 'Use \\\\`@Input`, &#64;someone.'),
+            14: ('Use \\\\`@Input`, @someone.', 'Use \\\\<code>&#64;Input</code>, &#64;someone.'),
             # A link becomes text with its address, code stays.
             15: ('See [guide](docs/a.md), ![image](a.png "A") and `[a](b)`.', 'See [guide] (docs/a.md), ![image] (a.png "A") and `[a](b)`.'),
             16: ('[Use `Foo[0]`](docs/a_(b(c)).md) [![x](y)](z)', '[Use `Foo[0]`] (docs/a_(b(c)).md) [![x] (y)] (z)'),
             17: ('![](migration.png)', '![] (migration.png)'),
             # Code stays as the author wrote it, also beside an escaped backtick.
-            22: ('Remove `<!-- wails -->`, use `chan<- T` && ``a ` <b>``.<!-- x -->', 'Remove `<!-- wails -->`, use `chan<- T` &amp;&amp; ``a ` <b>``.'),
+            22: ('Remove `<!-- wails -->`, use `chan<- T` && ``a ` <b>``.<!-- x -->', 'Remove <code>&#60;&#33;&#45;&#45; wails &#45;&#45;&#62;</code>, use `chan<- T` &amp;&amp; ``a ` <b>``.'),
             23: ('\\``<b>` [a](b) `c`', '\\``<b>` [a] (b) `c`'),
             26: ('Rename Foo.<!-- x --> Keep <!-- and Bar.', 'Rename Foo. Keep &lt;!-- and Bar.'),
             24: ('A single ` tick <b>', 'A single ` tick &lt;b&gt;'),
             18: ('Rename Foo.\n  ## Notes\nNot this.', 'Rename Foo.'),
             19: ('Rename Foo.\n#\tNotes\nNot this.', 'Rename Foo.'),
             20: ('Rename Foo.\n##\nNot this.', 'Rename Foo.'),
-            10: ('Move `## [Unreleased]` first.', 'Move `## [Unreleased]` first.'),
+            10: ('Move `## [Unreleased]` first.', 'Move <code>&#35;&#35; &#91;Unreleased&#93;</code> first.'),
+            27: ('Move ## [Unreleased] first.', 'Move ## [Unreleased] first.'),
+            29: ('Use \\\\`<!-- x -->` and `npm i @wailsio/runtime`.', 'Use \\\\<code>&#60;&#33;&#45;&#45; x &#45;&#45;&#62;</code> and `npm i @wailsio/runtime`.'),
         }
         for number, (text, _) in notes.items():
             self.pr(number, sha, 'fix: Change Foo', body=f'## Breaking changes\n{text}\n## Tests\nx')
         self.pr(8, sha, 'fix: Ticked example', body='## Description\n```markdown\n- [x] Breaking change\n```\n')
         # A block without a closing fence goes on to the end.
         self.pr(11, sha, 'fix: Open example', body='## Description\n```markdown\n- [x] Breaking change\n## Breaking changes\nRename Foo.')
-        self.pr(25, sha, 'fix: Reference links', body='## Breaking changes\nSee [guide][G] and [other].\n## Links\n[g]: https://wails.io/a\n[other]: b.md "B"\n[unused]: c.md')
+        # A code span does not go past a heading.
+        self.pr(28, sha, 'fix: Open backtick', body='Use `old\n## Breaking changes\n<!-- none -->\n## Tests\nUse `new`.')
+        self.pr(25, sha, 'fix: Reference links', body='## Breaking changes\nSee [guide][G] and [other].\n## Links\n[g]:\n  https://wails.io/a\n[other]: b.md "B"\n[unused]: c.md')
         self.pr(21, sha, 'fix: Indented heading', body='  ##\tBreaking changes ##\nRename Foo.')
         self.pr(12, sha, 'fix: Open note', body='## Breaking changes\n```\n# Rename Foo.')
         receipt = self.generate()
         self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
-                         {**{number: note for number, (_, note) in notes.items()}, 8: None, 11: None, 12: '# Rename Foo.', 21: 'Rename Foo.',
+                         {**{number: note for number, (_, note) in notes.items()}, 8: None, 11: None, 28: None, 12: '# Rename Foo.', 21: 'Rename Foo.',
                           25: 'See [guide][G] and [other]. [g]: https://wails.io/a [other]: b.md'})
         self.assertNotIn('## [Unreleased]', self.notes())
-        self.assertIn('Move `## &#91;Unreleased]` first.', self.notes())
+        self.assertIn('Move ## &#91;Unreleased] first.', self.notes())
+        # release.go leaves out each line with a comment mark.
+        self.assertNotIn('<!--', self.notes())
         line = next(line for line in self.notes().splitlines() if 'pull/7)' in line)
         self.assertLess(line.index('pull/7)'), line.index('pull/99)'))
 
