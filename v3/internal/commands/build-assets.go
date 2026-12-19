@@ -1,7 +1,6 @@
 package commands
 
 import (
-	"bytes"
 	"embed"
 	"encoding/xml"
 	"errors"
@@ -11,7 +10,6 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
-	"slices"
 	"strings"
 	"time"
 
@@ -72,6 +70,10 @@ type TemplateEnrichment struct {
 	// MinIOSVersion there, it doesn't read the ios: section), so no
 	// UIBackgroundModes key is emitted unless configured.
 	BackgroundModes []string `yaml:"-"`
+	// ManifestLevel and ManifestUIAccess are the execution level of the Windows
+	// manifest, escaped for XML. The template has a default for both.
+	ManifestLevel    string `yaml:"-"`
+	ManifestUIAccess string `yaml:"-"`
 }
 
 // BuildConfig defines the configuration for generating build assets.
@@ -314,9 +316,9 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
-	// Read the user's execution level before anything changes
-	manifestPath := filepath.Join(options.Dir, "windows", "wails.exe.manifest")
-	executionLevel, err := readManifestExecutionLevel(manifestPath)
+	// The new manifest keeps the user's execution level. Read it before
+	// anything changes.
+	config.ManifestLevel, config.ManifestUIAccess, err = readManifestExecutionLevel(filepath.Join(options.Dir, "windows", "wails.exe.manifest"))
 	if err != nil {
 		return err
 	}
@@ -341,11 +343,6 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 
 	// Clean up backup files
 	cleanupBackups(backups)
-
-	// Last, so that an error here leaves no plist backup behind
-	if err := restoreManifestExecutionLevel(manifestPath, executionLevel); err != nil {
-		return err
-	}
 
 	if !options.Silent {
 		println("Successfully updated build assets in " + options.Dir)
@@ -510,90 +507,50 @@ func mergeBackupPlists(backups []plistBackup) error {
 	return nil
 }
 
-// findExecutionLevel returns the attributes of the requestedExecutionLevel
-// element of a Windows manifest, and the position of the complete element.
-// It returns no attributes if the manifest has no such element.
-func findExecutionLevel(content []byte) (attrs []xml.Attr, start, end int64, err error) {
-	decoder := xml.NewDecoder(bytes.NewReader(content))
+// readManifestExecutionLevel returns the level and uiAccess values of a
+// Windows manifest, escaped for XML. It looks for them where winres does when
+// it makes the resources of the executable. A value that the manifest does not
+// have, or a missing manifest, gives "".
+func readManifestExecutionLevel(path string) (level, uiAccess string, err error) {
+	file, err := os.Open(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return "", "", nil
+	}
+	fail := func(err error) (string, string, error) {
+		return "", "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
+	}
+	if err != nil {
+		return fail(err)
+	}
+	defer file.Close()
+
+	var manifest struct {
+		RequestedExecutionLevel struct {
+			Level    string `xml:"level,attr"`
+			UIAccess string `xml:"uiAccess,attr"`
+		} `xml:"trustInfo>security>requestedPrivileges>requestedExecutionLevel"`
+	}
+	decoder := xml.NewDecoder(file)
 	// The names and values are ASCII: a declared encoding changes nothing.
 	decoder.CharsetReader = func(_ string, input io.Reader) (io.Reader, error) { return input, nil }
-	for {
-		start = decoder.InputOffset()
-		token, err := decoder.Token()
-		if err == io.EOF {
-			return nil, 0, 0, nil
-		}
-		if err != nil {
-			return nil, 0, 0, err
-		}
-		element, ok := token.(xml.StartElement)
-		if !ok || element.Name.Local != "requestedExecutionLevel" {
-			continue
-		}
-		if err := decoder.Skip(); err != nil {
-			return nil, 0, 0, err
-		}
-		return element.Attr, start, decoder.InputOffset(), nil
+	if err := decoder.Decode(&manifest); err != nil && err != io.EOF { // io.EOF: an empty file
+		return fail(err)
 	}
-}
+	// Decode stops after the root element.
+	for err == nil {
+		_, err = decoder.Token()
+	}
+	if err != io.EOF {
+		return fail(err)
+	}
 
-// readManifestExecutionLevel returns the level and uiAccess attributes that
-// the manifest has, as text for the new element. It returns "" if there is no
-// manifest or no such element.
-func readManifestExecutionLevel(path string) (string, error) {
-	content, err := os.ReadFile(path)
-	if errors.Is(err, fs.ErrNotExist) {
-		return "", nil
+	escape := func(value string) string {
+		var result strings.Builder
+		_ = xml.EscapeText(&result, []byte(value)) // a Builder does not fail
+		return result.String()
 	}
-	if err != nil {
-		return "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
-	}
-	attrs, _, _, err := findExecutionLevel(content)
-	if err != nil {
-		return "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
-	}
-	var result strings.Builder
-	for _, attr := range attrs {
-		if attr.Name.Space != "" || (attr.Name.Local != "level" && attr.Name.Local != "uiAccess") {
-			continue
-		}
-		result.WriteString(" " + attr.Name.Local + `="`)
-		if err := xml.EscapeText(&result, []byte(attr.Value)); err != nil {
-			return "", err
-		}
-		result.WriteString(`"`)
-	}
-	return result.String(), nil
-}
-
-// restoreManifestExecutionLevel puts the attributes that
-// readManifestExecutionLevel returned into the new manifest.
-func restoreManifestExecutionLevel(path, attributes string) error {
-	if attributes == "" {
-		return nil
-	}
-	fail := func(err error) error {
-		return fmt.Errorf("failed to keep the execution level of %s, set <requestedExecutionLevel%s/> in it: %w", path, attributes, err)
-	}
-	content, err := os.ReadFile(path)
-	if err != nil {
-		return fail(err)
-	}
-	attrs, start, end, err := findExecutionLevel(content)
-	if err != nil {
-		return fail(err)
-	}
-	if attrs == nil {
-		return fail(errors.New("the new manifest has no such element"))
-	}
-	updated := slices.Concat(content[:start], []byte("<requestedExecutionLevel"+attributes+"/>"), content[end:])
-	if bytes.Equal(content, updated) {
-		return nil
-	}
-	if err := os.WriteFile(path, updated, 0o644); err != nil {
-		return fail(err)
-	}
-	return nil
+	element := manifest.RequestedExecutionLevel
+	return escape(element.Level), escape(element.UIAccess), nil
 }
 
 // cleanupBackups removes the backup files after successful merge

@@ -37,6 +37,8 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 		"older comment":    {"<!-- " + standard + " -->\n" + admin, admin},
 		"prefix and lines": {"<v3:requestedExecutionLevel xmlns:v3=\"urn:schemas-microsoft-com:asm.v3\"\n level='highestAvailable'\n uiAccess='true' />", `<requestedExecutionLevel level="highestAvailable" uiAccess="true"/>`},
 		"no element":       {"", standard},
+		"only a level":     {`<requestedExecutionLevel level="requireAdministrator"/>`, admin},
+		"escaped value":    {`<requestedExecutionLevel level="a&quot;&lt;b" uiAccess="false"/>`, `<requestedExecutionLevel level="a&#34;&lt;b" uiAccess="false"/>`},
 	} {
 		t.Run(name, func(t *testing.T) {
 			dir, path, generated := setup(t)
@@ -53,6 +55,29 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 		})
 	}
 
+	// Windows and winres ignore an element of that name in another place.
+	t.Run("another place", func(t *testing.T) {
+		dir, path, generated := setup(t)
+		other := strings.Replace(generated, "<dependency>", admin+"\n    <dependency>", 1)
+		require.NotEqual(t, generated, other)
+		require.NoError(t, os.WriteFile(path, []byte(other), 0o644))
+		require.NoError(t, update(dir))
+		got, err := os.ReadFile(path)
+		require.NoError(t, err)
+		assert.Equal(t, generated, string(got))
+	})
+	t.Run("a plist that cannot be merged", func(t *testing.T) {
+		dir, path, generated := setup(t)
+		want := strings.Replace(generated, standard, admin, 1)
+		require.NoError(t, os.WriteFile(path, []byte(want), 0o644))
+		plist := filepath.Join(dir, "darwin", "Info.plist")
+		require.NoError(t, os.WriteFile(plist, []byte("<plist><dict>"), 0o644))
+		assert.Error(t, update(dir))
+		got, err := os.ReadFile(path)
+		require.NoError(t, err)
+		assert.Equal(t, want, string(got))
+	})
+
 	// The update stops before it changes a file, and names the manifest.
 	stops := func(t *testing.T, dir, path string) {
 		t.Helper()
@@ -65,11 +90,17 @@ func TestUpdateBuildAssetsKeepsExecutionLevel(t *testing.T) {
 		assert.Equal(t, string(before), string(after))
 		assert.NoFileExists(t, plist+".bak")
 	}
-	t.Run("damaged manifest", func(t *testing.T) {
-		dir, path, _ := setup(t)
-		require.NoError(t, os.WriteFile(path, []byte("<assembly><security>"), 0o644))
-		stops(t, dir, path)
-	})
+	for name, content := range map[string]string{
+		"damaged manifest":          "<assembly><security>",
+		"damaged after the element": "<assembly><trustInfo><security><requestedPrivileges>" + admin + "</requestedPrivileges></security></trustInfo>",
+		"damaged after the root":    "<assembly></assembly><",
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir, path, _ := setup(t)
+			require.NoError(t, os.WriteFile(path, []byte(content), 0o644))
+			stops(t, dir, path)
+		})
+	}
 	t.Run("unreadable manifest", func(t *testing.T) {
 		if runtime.GOOS == "windows" || os.Geteuid() == 0 {
 			t.Skip("the file mode does not prevent the read")
