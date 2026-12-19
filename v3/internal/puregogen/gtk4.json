@@ -478,6 +478,11 @@
       "library": "libGtk"
     },
     {
+      "name": "gdk_x11_display_get_primary_monitor",
+      "library": "libGtk",
+      "optional": true
+    },
+    {
       "name": "gdk_x11_display_get_xdisplay",
       "library": "libGtk",
       "optional": true

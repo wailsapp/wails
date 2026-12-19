@@ -235,6 +235,20 @@ func (a *linuxApp) hideAllWindows() {
 func (a *linuxApp) showAllWindows() {
 	for _, window := range a.getWindows() {
 		windowPresent(window)
+		// A position set while the window was hidden applies now, as in present().
+		a.windowMapLock.Lock()
+		id := a.windowMap[windowPointer(window)]
+		a.windowMapLock.Unlock()
+		globalApplication.windowsLock.RLock()
+		w, _ := globalApplication.windows[id].(*WebviewWindow)
+		globalApplication.windowsLock.RUnlock()
+		if w == nil {
+			continue
+		}
+		if impl, ok := w.impl.(*linuxWebviewWindow); ok {
+			// App.Show can run on any goroutine; move() uses the GTK thread.
+			InvokeAsync(impl.applyPendingPosition)
+		}
 	}
 }
 

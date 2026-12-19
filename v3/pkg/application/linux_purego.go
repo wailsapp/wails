@@ -573,7 +573,7 @@ func getScreenByIndex(display uintptr, index int) *Screen {
 		return nil
 	}
 	defer g_object_unref(monitor)
-	return buildScreen(fmt.Sprintf("%d", index), monitor, index == 0)
+	return buildScreen(fmt.Sprintf("%d", index), monitor, index == primaryMonitorIndex(display))
 }
 
 func getScreens(app pointer) ([]*Screen, error) {
@@ -717,7 +717,13 @@ func (w *linuxWebviewWindow) getScreen() (*Screen, error) {
 func (w *linuxWebviewWindow) getCurrentMonitorGeometry() (x int, y int, width int, height int, scaleFactor float64) {
 	monitor := w.getCurrentMonitor()
 	if monitor == 0 {
-		return -1, -1, -1, -1, 1
+		// A hidden or not-yet-mapped window has no surface, so it has no
+		// monitor. Use the primary monitor so Center works before it maps.
+		screen, err := getPrimaryScreen()
+		if err != nil {
+			return -1, -1, -1, -1, 1
+		}
+		return screen.X, screen.Y, screen.Size.Width, screen.Size.Height, float64(screen.ScaleFactor)
 	}
 	geometry := monitorGeometry(monitor)
 	scaleFactor = monitorScale(monitor)
@@ -936,6 +942,7 @@ func (w *linuxWebviewWindow) webKitWebView() uintptr {
 
 func (w *linuxWebviewWindow) present() {
 	gtk_window_present(uintptr(w.window))
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
@@ -958,8 +965,32 @@ func (w *linuxWebviewWindow) setResizable(resizable bool) {
 }
 
 func (w *linuxWebviewWindow) move(x, y int) {
-	// The GDK_IS_X11_DISPLAY-equivalent check inside handles X11 vs Wayland
-	// correctly, including XWayland and GDK_BACKEND=x11 scenarios.
+	if w.window == nilPointer {
+		return
+	}
+	// GTK4 has no gtk_window_move on Wayland or before the window surface
+	// exists. A position set on a hidden or not-yet-mapped window must wait
+	// until the window is shown. The GDK_IS_X11_DISPLAY-equivalent check
+	// inside handles X11 vs Wayland correctly, including XWayland and
+	// GDK_BACKEND=x11 scenarios.
+	if !widgetIsVisible(w.window) {
+		w.pendingX, w.pendingY = x, y
+		w.hasPendingPosition = true
+		return
+	}
+	w.hasPendingPosition = false
+	windowMoveX11(uintptr(w.window), x, y)
+}
+
+// applyPendingPosition moves the window to the position stored by move() while
+// the window was hidden. The show paths call it after gtk_window_present, so
+// the move reaches the window manager after the map request.
+func (w *linuxWebviewWindow) applyPendingPosition() {
+	if !w.hasPendingPosition || w.window == nilPointer || w.parent.isDestroyed() {
+		return
+	}
+	x, y := w.pendingX, w.pendingY
+	w.hasPendingPosition = false
 	windowMoveX11(uintptr(w.window), x, y)
 }
 
@@ -984,6 +1015,7 @@ func (w *linuxWebviewWindow) windowShow() {
 	gtk_window_present(uintptr(w.window))
 	// Re-apply always-on-top state now that the surface exists.
 	windowApplyPendingAlwaysOnTop(uintptr(w.window))
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setAlwaysOnTop(alwaysOnTop bool) {
@@ -1292,20 +1324,33 @@ func runQuestionDialog(parent pointer, options *MessageDialog) int {
 func getPrimaryScreen() (*Screen, error) {
 	display := gdk_display_get_default()
 	monitors := gdk_display_get_monitors(display)
-	if monitors == 0 {
+	if monitors == 0 || g_list_model_get_n_items(monitors) == 0 {
 		return nil, fmt.Errorf("no monitors found")
 	}
-	count := g_list_model_get_n_items(monitors)
-	if count == 0 {
-		return nil, fmt.Errorf("no monitors found")
-	}
-	monitor := g_list_model_get_item(monitors, 0)
-	if monitor == 0 {
+	screen := getScreenByIndex(display, primaryMonitorIndex(display))
+	if screen == nil {
 		return nil, fmt.Errorf("failed to get primary monitor")
 	}
-	defer g_object_unref(monitor)
+	return screen, nil
+}
 
-	return buildScreen("0", monitor, true), nil
+// primaryMonitorIndex is the place of the primary monitor in GDK's list. GDK
+// does not move it to the front if the user makes another monitor primary. Only
+// X11 has a primary monitor; elsewhere the first one counts.
+func primaryMonitorIndex(display uintptr) int {
+	if !isX11Display(display) || _native_gdk_x11_display_get_primary_monitor == nil {
+		return 0
+	}
+	primary := gdk_x11_display_get_primary_monitor(display)
+	monitors := gdk_display_get_monitors(display)
+	for i := range int(g_list_model_get_n_items(monitors)) {
+		monitor := g_list_model_get_item(monitors, uint32(i))
+		g_object_unref(monitor)
+		if monitor == primary {
+			return i
+		}
+	}
+	return 0
 }
 
 func openDevTools(wv pointer) {

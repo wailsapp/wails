@@ -703,7 +703,7 @@ func getScreenByIndex(display *C.GdkDisplay, index int) *Screen {
 	return &Screen{
 		ID:          fmt.Sprintf("%d", index),
 		Name:        C.GoString(name),
-		IsPrimary:   index == 0,
+		IsPrimary:   index == primaryMonitorIndex(display),
 		ScaleFactor: float32(scaleFactor),
 		X:           x,
 		Y:           y,
@@ -989,7 +989,13 @@ func (w *linuxWebviewWindow) getScreen() (*Screen, error) {
 func (w *linuxWebviewWindow) getCurrentMonitorGeometry() (x int, y int, width int, height int, scaleFactor float64) {
 	monitor := w.getCurrentMonitor()
 	if monitor == nil {
-		return -1, -1, -1, -1, 1
+		// A hidden or not-yet-mapped window has no surface, so it has no
+		// monitor. Use the primary monitor so Center works before it maps.
+		screen, err := getPrimaryScreen()
+		if err != nil {
+			return -1, -1, -1, -1, 1
+		}
+		return screen.X, screen.Y, screen.Size.Width, screen.Size.Height, float64(screen.ScaleFactor)
 	}
 	var result C.GdkRectangle
 	C.gdk_monitor_get_geometry(monitor, &result)
@@ -1253,6 +1259,7 @@ func (w *linuxWebviewWindow) webKitWebView() *C.WebKitWebView {
 
 func (w *linuxWebviewWindow) present() {
 	C.gtk_window_present(w.gtkWindow())
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
@@ -1277,8 +1284,31 @@ func (w *linuxWebviewWindow) setResizable(resizable bool) {
 }
 
 func (w *linuxWebviewWindow) move(x, y int) {
-	// C-side GDK_IS_X11_DISPLAY check handles X11 vs Wayland correctly,
-	// including XWayland and GDK_BACKEND=x11 scenarios.
+	if w.window == nilPointer {
+		return
+	}
+	// GTK4 has no gtk_window_move on Wayland or before the window surface
+	// exists. A position set on a hidden or not-yet-mapped window must wait
+	// until the window is shown. The C-side GDK_IS_X11_DISPLAY check handles
+	// X11 vs Wayland correctly, including XWayland and GDK_BACKEND=x11.
+	if !widgetIsVisible(w.window) {
+		w.pendingX, w.pendingY = x, y
+		w.hasPendingPosition = true
+		return
+	}
+	w.hasPendingPosition = false
+	C.window_move_x11(w.gtkWindow(), C.int(x), C.int(y))
+}
+
+// applyPendingPosition moves the window to the position stored by move() while
+// the window was hidden. The show paths call it after gtk_window_present, so
+// the move reaches the window manager after the map request.
+func (w *linuxWebviewWindow) applyPendingPosition() {
+	if !w.hasPendingPosition || w.window == nilPointer || w.parent.isDestroyed() {
+		return
+	}
+	x, y := w.pendingX, w.pendingY
+	w.hasPendingPosition = false
 	C.window_move_x11(w.gtkWindow(), C.int(x), C.int(y))
 }
 
@@ -1306,6 +1336,7 @@ func (w *linuxWebviewWindow) windowShow() {
 	C.gtk_window_present(w.gtkWindow())
 	// Re-apply always-on-top state now that the surface exists.
 	C.window_apply_pending_always_on_top(w.gtkWindow())
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setAlwaysOnTop(alwaysOnTop bool) {
@@ -2003,69 +2034,33 @@ func runQuestionDialog(parent pointer, options *MessageDialog) int {
 func getPrimaryScreen() (*Screen, error) {
 	display := C.gdk_display_get_default()
 	monitors := C.gdk_display_get_monitors(display)
-	if monitors == nil {
+	if monitors == nil || C.g_list_model_get_n_items(monitors) == 0 {
 		return nil, fmt.Errorf("no monitors found")
 	}
-	count := C.g_list_model_get_n_items(monitors)
-	if count == 0 {
-		return nil, fmt.Errorf("no monitors found")
-	}
-	monitor := (*C.GdkMonitor)(C.g_list_model_get_item(monitors, 0))
-	if monitor == nil {
+	screen := getScreenByIndex(display, primaryMonitorIndex(display))
+	if screen == nil {
 		return nil, fmt.Errorf("failed to get primary monitor")
 	}
-	defer C.g_object_unref(C.gpointer(monitor))
+	return screen, nil
+}
 
-	var geometry C.GdkRectangle
-	C.gdk_monitor_get_geometry(monitor, &geometry)
-	// Use gdk_monitor_get_scale (GTK 4.14+) for fractional scaling support
-	scaleFactor := float64(C.gdk_monitor_get_scale(monitor))
-	name := C.gdk_monitor_get_model(monitor)
-
-	// GTK4's gdk_monitor_get_geometry returns logical (DIP) coordinates.
-	// PhysicalBounds needs physical pixel dimensions for proper DPI scaling.
-	x := int(geometry.x)
-	y := int(geometry.y)
-	width := int(geometry.width)
-	height := int(geometry.height)
-
-	return &Screen{
-		ID:        "0",
-		Name:      C.GoString(name),
-		IsPrimary: true,
-		X:         x,
-		Y:         y,
-		Size: Size{
-			Height: height,
-			Width:  width,
-		},
-		Bounds: Rect{
-			X:      x,
-			Y:      y,
-			Height: height,
-			Width:  width,
-		},
-		ScaleFactor: float32(scaleFactor),
-		WorkArea: Rect{
-			X:      x,
-			Y:      y,
-			Height: height,
-			Width:  width,
-		},
-		PhysicalBounds: Rect{
-			X:      int(float64(x) * scaleFactor),
-			Y:      int(float64(y) * scaleFactor),
-			Height: int(float64(height) * scaleFactor),
-			Width:  int(float64(width) * scaleFactor),
-		},
-		PhysicalWorkArea: Rect{
-			X:      int(float64(x) * scaleFactor),
-			Y:      int(float64(y) * scaleFactor),
-			Height: int(float64(height) * scaleFactor),
-			Width:  int(float64(width) * scaleFactor),
-		},
-		Rotation: 0.0,
-	}, nil
+// primaryMonitorIndex is the place of the primary monitor in GDK's list. GDK
+// does not move it to the front if the user makes another monitor primary. Only
+// X11 has a primary monitor; elsewhere the first one counts.
+func primaryMonitorIndex(display *C.GdkDisplay) int {
+	primary := C.primary_monitor_x11(display)
+	if primary == nil {
+		return 0
+	}
+	monitors := C.gdk_display_get_monitors(display)
+	for i := range int(C.g_list_model_get_n_items(monitors)) {
+		monitor := C.g_list_model_get_item(monitors, C.guint(i))
+		C.g_object_unref(monitor)
+		if (*C.GdkMonitor)(monitor) == primary {
+			return i
+		}
+	}
+	return 0
 }
 
 func openDevTools(wv pointer) {
