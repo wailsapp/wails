@@ -3,8 +3,10 @@
 package application
 
 import (
+	"errors"
 	"io"
 	"net"
+	"sync/atomic"
 	"testing"
 
 	"github.com/godbus/dbus/v5"
@@ -60,17 +62,32 @@ func trayItemIDs(s *linuxSystemTray) []int32 {
 	return ids
 }
 
+type failingConn struct {
+	net.Conn
+	fail atomic.Bool
+}
+
+func (c *failingConn) Write(b []byte) (int, error) {
+	if c.fail.Load() {
+		return 0, errors.New("write failed")
+	}
+	return c.Conn.Write(b)
+}
+
 // A click opens the menu only while there is a menu and no click handler. The
 // host must see each change, also after the tray is shown.
 func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 	prev := globalApplication
-	globalApplication = &App{impl: &systrayUpdateTestApp{}, running: true}
+	var reported []error
+	globalApplication = &App{impl: &systrayUpdateTestApp{}, running: true,
+		options: Options{ErrorHandler: func(err error) { reported = append(reported, err) }}}
 	t.Cleanup(func() { globalApplication = prev })
 
 	// No bus is needed: the property is read from the tray's own object.
 	ours, theirs := net.Pipe()
 	go func() { _, _ = io.Copy(io.Discard, theirs) }()
-	conn, err := dbus.NewConn(ours)
+	transport := &failingConn{Conn: ours}
+	conn, err := dbus.NewConn(transport)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -98,6 +115,16 @@ func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 	check("OnClick(nil)", true)
 	impl.setMenu(nil)
 	check("setMenu(nil)", false)
+
+	// A signal that cannot be sent is reported, and does not panic.
+	if len(reported) != 0 {
+		t.Fatalf("errors before the failure: %v", reported)
+	}
+	transport.fail.Store(true)
+	tray.OnClick(nil)
+	if len(reported) != 1 {
+		t.Errorf("reported errors = %v, want one", reported)
+	}
 
 	// A closed connection must not panic.
 	conn.Close()

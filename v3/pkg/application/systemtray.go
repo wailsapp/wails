@@ -324,9 +324,10 @@ func (s *SystemTray) destroy() {
 
 func (s *SystemTray) OnClick(handler func()) *SystemTray {
 	s.clickHandler = handler
-	// Linux tells the desktop whether a click opens the menu instead.
+	// Linux tells the desktop whether a click opens the menu instead. OnClick
+	// does not wait for that, so a service can call it while it shuts down.
 	if impl, ok := s.impl.(interface{ clickHandlerChanged() }); ok {
-		InvokeSync(impl.clickHandlerChanged)
+		InvokeAsync(impl.clickHandlerChanged)
 	}
 	return s
 }

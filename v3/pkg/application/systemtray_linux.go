@@ -709,12 +709,17 @@ func (s *linuxSystemTray) itemIsMenu() bool {
 
 // publishItemIsMenuLocked tells the host when a menu or a click handler is
 // set or removed. The property is read-only for the host, and Set honours that
-// for this process too, so it takes SetMust. That panics if the connection is
-// closed. The caller holds itemMapLock.
+// for this process too, so it takes SetMust. That panics if the signal cannot be
+// sent, which must not end the application. The caller holds itemMapLock.
 func (s *linuxSystemTray) publishItemIsMenuLocked() {
 	if s.props == nil || s.conn == nil || !s.conn.Connected() {
 		return
 	}
+	defer func() {
+		if err := recover(); err != nil {
+			globalApplication.error("systray error: failed to update ItemIsMenu: %v", err)
+		}
+	}()
 	s.props.SetMust("org.kde.StatusNotifierItem", "ItemIsMenu", s.itemIsMenu())
 }
 
