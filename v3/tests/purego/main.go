@@ -260,7 +260,8 @@ func checkHiddenPlacement(app *application.App, window *application.WebviewWindo
 		{"initially centred", application.WindowCentered, nil, nil, centreX, centreY},
 		{"SetPosition", application.WindowCentered, func(w *application.WebviewWindow) { w.SetPosition(90, 70) }, nil, 90, 70},
 		{"Center", application.WindowXY, func(w *application.WebviewWindow) { w.Center() }, nil, centreX, centreY},
-		{"App.Show", application.WindowXY, nil, func(*application.WebviewWindow) { app.Show() }, 150, 120},
+		// App.Show uses GTK on the calling goroutine, which GTK3 does not allow.
+		{"App.Show", application.WindowXY, nil, func(*application.WebviewWindow) { application.InvokeSync(app.Show) }, 150, 120},
 		{"Focus", application.WindowXY, nil, func(w *application.WebviewWindow) { w.Focus() }, 150, 120},
 	} {
 		w := app.Window.NewWithOptions(application.WebviewWindowOptions{Title: test.name, Width: width, Height: height,
