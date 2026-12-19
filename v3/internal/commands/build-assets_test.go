@@ -1014,7 +1014,7 @@ func TestUpdateBuildAssetsKeepsPlistFiles(t *testing.T) {
 	}
 	check()
 
-	// If a file cannot be merged, the user gets all files back, also after a retry.
+	// If a file cannot be merged, no file changes, also after a retry.
 	dev := filepath.Join(dir, "darwin", "Info.dev.plist")
 	want[dev] = `<plist version="1.0"><dict><key>Mine</key><string>yes</string></dict></plist>`
 	want[info] = "<plist><dict>"
@@ -1040,5 +1040,26 @@ func TestUpdateBuildAssetsKeepsPlistFiles(t *testing.T) {
 		if err != nil || !strings.Contains(string(got), "<key>Mine</key>") || !strings.Contains(string(got), "1.2.3") {
 			t.Errorf("%s: got %q, %v", path, got, err)
 		}
+	}
+
+	// A link is replaced. The file that it points to does not change.
+	linked := filepath.Join(t.TempDir(), "other.plist")
+	want[linked] = `<plist version="1.0"><dict><key>Mine</key><string>yes</string></dict></plist>`
+	write(linked, want[linked])
+	if err := os.Remove(info); err != nil {
+		t.Fatal(err)
+	}
+	if os.Symlink(linked, info) == nil {
+		if err := update(dir); err != nil {
+			t.Fatal(err)
+		}
+		check()
+		got, err := os.ReadFile(info)
+		if err != nil || !strings.Contains(string(got), "<key>Mine</key>") || !strings.Contains(string(got), "1.2.3") {
+			t.Errorf("%s: got %q, %v", info, got, err)
+		}
+	}
+	if left, _ := filepath.Glob(filepath.Join(dir, ".update-*")); len(left) != 0 {
+		t.Errorf("temporary folders stay: %v", left)
 	}
 }

@@ -1,7 +1,6 @@
 package commands
 
 import (
-	"bytes"
 	"embed"
 	"encoding/xml"
 	"errors"
@@ -323,19 +322,22 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
-	// The new plist files get the user's content back after extraction.
-	plists, err := readPlistFiles(options.Dir)
+	// Make the new files in a folder of their own and merge the user's plist files
+	// there, so that an error does not change a file of the user.
+	staged, err := os.MkdirTemp(options.Dir, ".update-")
 	if err != nil {
 		return err
 	}
-
-	// Extract new assets (overwrites existing files)
-	err = gosod.New(tfs).Extract(options.Dir, config)
+	defer os.RemoveAll(staged)
+	err = gosod.New(tfs).Extract(staged, config)
 	if err == nil {
-		err = mergePlistFiles(plists)
+		err = mergePlistFiles(staged, options.Dir)
+	}
+	if err == nil {
+		err = publishBuildAssets(staged, options.Dir)
 	}
 	if err != nil {
-		return errors.Join(err, restorePlistFiles(plists))
+		return err
 	}
 
 	if !options.Silent {
@@ -419,62 +421,55 @@ func mergeMaps(dst, src map[string]any) {
 	}
 }
 
-// plistFile is a plist file of the user as it was before the update.
-type plistFile struct {
-	path    string
-	content []byte
-}
-
-// readPlistFiles reads all .plist files in dir.
-func readPlistFiles(dir string) ([]plistFile, error) {
-	var files []plistFile
-	err := filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
+// walkBuildAssets calls visit for each file in staged, with the path that it gets in dir.
+func walkBuildAssets(staged, dir string, visit func(path, target string) error) error {
+	return filepath.Walk(staged, func(path string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() {
+			return err
+		}
+		relative, err := filepath.Rel(staged, path)
 		if err != nil {
 			return err
 		}
-		if info.IsDir() || !strings.HasSuffix(path, ".plist") {
-			return nil
+		return visit(path, filepath.Join(dir, relative))
+	})
+}
+
+// publishBuildAssets puts the staged files into dir. A plist file replaces the
+// old one in one step: an interruption leaves the old or the new file.
+func publishBuildAssets(staged, dir string) error {
+	return walkBuildAssets(staged, dir, func(path, target string) error {
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+			return err
+		}
+		if strings.HasSuffix(path, ".plist") {
+			return os.Rename(path, target)
 		}
 		content, err := os.ReadFile(path)
 		if err != nil {
-			return fmt.Errorf("failed to read plist %s: %w", path, err)
+			return err
 		}
-		files = append(files, plistFile{path: path, content: content})
-		return nil
+		return os.WriteFile(target, content, 0o666)
 	})
-	return files, err
 }
 
-// restorePlistFiles gives the files the content that they had before the update.
-func restorePlistFiles(files []plistFile) error {
-	var result error
-	for _, file := range files {
-		if content, err := os.ReadFile(file.path); err == nil && bytes.Equal(content, file.content) {
-			continue
+// mergePlistFiles merges the content of the user's plist files in dir into the
+// new ones in staged.
+func mergePlistFiles(staged, dir string) error {
+	return walkBuildAssets(staged, dir, func(path, target string) error {
+		if !strings.HasSuffix(path, ".plist") {
+			return nil
 		}
-		if err := os.WriteFile(file.path, file.content, 0o644); err != nil {
-			result = errors.Join(result, fmt.Errorf("failed to restore plist %s: %w", file.path, err))
+		userContent, err := os.ReadFile(target)
+		if errors.Is(err, fs.ErrNotExist) {
+			return nil
 		}
-	}
-	return result
-}
-
-// mergePlistFiles merges the user's content into the newly extracted plists.
-func mergePlistFiles(files []plistFile) error {
-	for _, original := range files {
-		// Read the newly extracted plist
-		newContent, err := os.ReadFile(original.path)
 		if err != nil {
-			return fmt.Errorf("failed to read new plist %s: %w", original.path, err)
+			return fmt.Errorf("failed to read plist %s: %w", target, err)
 		}
-		if bytes.Equal(newContent, original.content) {
-			// The templates have no such file, or nothing changed.
-			continue
-		}
-
 		var userDict map[string]any
-		if _, err := plist.Unmarshal(original.content, &userDict); err != nil {
-			return fmt.Errorf("failed to parse plist %s: %w", original.path, err)
+		if _, err := plist.Unmarshal(userContent, &userDict); err != nil {
+			return fmt.Errorf("failed to parse plist %s: %w", target, err)
 		}
 
 		// Remove any string values that contain Go template syntax. Older
@@ -484,29 +479,23 @@ func mergePlistFiles(files []plistFile) error {
 		// as real values, which would otherwise appear as garbage in the output.
 		userDict = sanitizePlistDict(userDict)
 
+		newContent, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
 		var newDict map[string]any
 		if _, err := plist.Unmarshal(newContent, &newDict); err != nil {
-			return fmt.Errorf("failed to parse new plist %s: %w", original.path, err)
+			return fmt.Errorf("failed to parse new plist %s: %w", target, err)
 		}
 
-		// Merge: start with backup (user's content), apply new values on top
+		// Merge: start with the user's content, apply new values on top
 		mergeMaps(userDict, newDict)
-
-		// Write merged result
-		file, err := os.Create(original.path)
+		merged, err := plist.MarshalIndent(userDict, plist.XMLFormat, "\t")
 		if err != nil {
-			return fmt.Errorf("failed to create merged plist %s: %w", original.path, err)
+			return fmt.Errorf("failed to encode merged plist %s: %w", target, err)
 		}
-
-		encoder := plist.NewEncoder(file)
-		encoder.Indent("\t")
-		if err := encoder.Encode(userDict); err != nil {
-			file.Close()
-			return fmt.Errorf("failed to encode merged plist %s: %w", original.path, err)
-		}
-		file.Close()
-	}
-	return nil
+		return os.WriteFile(path, merged, 0o644)
+	})
 }
 
 // readManifestExecutionLevel returns the level and uiAccess values of a
