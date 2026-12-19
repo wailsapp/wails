@@ -229,6 +229,10 @@ class Generation(unittest.TestCase):
             7: ('See [PR](https://github.com/fixture/private/pull/99).', 'See [PR](https://github.com/fixture/private/pull/99).'),
             9: ('Use ``@Input`` or ``a ` @b``, @someone.', 'Use ``@Input`` or ``a ` @b``, &#64;someone.'),
             13: ('Use \\`@someone\\` literally.', 'Use \\`&#64;someone\\` literally.'),
+            14: ('Use \\\\`@Input`, @someone.', 'Use \\\\`@Input`, &#64;someone.'),
+            # A link that only works beside the PR becomes text.
+            15: ('See [guide](docs/a.md), [top](#top "Top"), ![image](a.png), `[a](b)` and [site](https://wails.io/a).',
+                 'See guide, top, image, `[a](b)` and [site](https://wails.io/a).'),
             10: ('Move `## [Unreleased]` first.', 'Move `## [Unreleased]` first.'),
         }
         for number, (text, _) in notes.items():
@@ -244,6 +248,16 @@ class Generation(unittest.TestCase):
         self.assertIn('Move `## &#91;Unreleased]` first.', self.notes())
         line = next(line for line in self.notes().splitlines() if 'pull/7)' in line)
         self.assertLess(line.index('pull/7)'), line.index('pull/99)'))
+
+    def test_notes_that_github_refuses_stop_the_release(self):
+        sha = self.commit('large')
+        for number in (1, 2):
+            self.pr(number, sha, 'fix!: Change Foo', body='## Breaking changes\n' + 'a' * 59_000)
+        self.assertEqual(len(self.generate()['entries']), 2)
+        self.pr(3, sha, 'fix!: Change Foo', body='## Breaking changes\n' + 'a' * 3_000)
+        with self.assertRaisesRegex(ValueError, 'GitHub accepts'):
+            self.generate()
+        self.assertFalse((self.root / 'v3/release_changelog.md').exists())
 
     def test_renames_out_of_v3_still_count_as_v3_changes(self):
         sha = self.commit('move code')
@@ -296,6 +310,10 @@ class Generation(unittest.TestCase):
         self.assertIn('## Breaking Changes\n\n- Original approved pending entry in [PR]', self.notes())
         self.assertNotIn('## Fixed', self.notes())
         pulls[0]['body'] = ''
+        pulls[0]['labels'] = [{'name': 'Skip-Changelog'}]
+        receipt = self.generate()
+        self.assertEqual((receipt['entries'], receipt['skipped_prs']), ([], [1]))
+        pulls[0]['labels'] = []
         self.git('tag', 'v3.1.0-nightly.20261030')
         self.commit('release bookkeeping')
         self.assertEqual(self.generate()['entries'], [])

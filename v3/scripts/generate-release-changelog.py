@@ -27,9 +27,15 @@ COMMENT_OR_FENCE = re.compile(
     r'<!--.*?-->'
     r'|^[ \t]*(?:(`{3,})(?!`)[^`\n]*(?:\n(?:.*?\n)??[ \t]*\1`*[ \t]*$|\n.*\Z|\Z)'
     r'|(~{3,})(?!~)[^\n]*(?:\n(?:.*?\n)??[ \t]*\2~*[ \t]*$|\n.*\Z|\Z))', re.M | re.S)
-# A code span, or the @ of a GitHub login that SponsorKit would count as a credit;
-# not a package scope.
-CREDIT = re.compile(r'((?<![`\\])(`+)(?!`).*?(?<!`)\2(?!`))|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
+# An escaped backslash or backtick, or a code span: text that stays as it is.
+LITERAL = r'(\\[\\`]|(?<!`)(`+)(?!`).*?(?<!`)\2(?!`))'
+# The @ of a GitHub login that SponsorKit would count as a credit; not a package scope.
+CREDIT = re.compile(LITERAL + r'|(?<![\w./@])@(?=[A-Za-z0-9][A-Za-z0-9-]*(?![\w/-]))')
+# A link that only works beside the PR, not in the release or on the website.
+RELATIVE_LINK = re.compile(LITERAL + r'|!?\[([^\[\]]*)\]\((?!(?:&lt;)?(?:https?|mailto):)[^()\s]*(?:\s[^()]*)?\)')
+# GitHub refuses a release text over 125,000 characters, and release.go adds a few
+# lines. Stop here, before anything is tagged.
+NOTES_LIMIT = 120_000
 FENCE_LINE = re.compile(r'[ \t]*(?:`{3,}|~{3,})[^`]*')
 HIDDEN = '\x00'
 # The PR template's ticked "Breaking change" type.
@@ -112,6 +118,7 @@ def breaking_note(pr, bang):
     note = one_line(description_section(pr.get('body'), 'Breaking changes?'))
     if NOT_BREAKING.fullmatch(note):
         note = ''
+    note = RELATIVE_LINK.sub(lambda found: found[1] or found[3], note)
     # A person named in the note did not make the change.
     note = CREDIT.sub(lambda found: found[1] or '&#64;', note)
     if not (bang or BREAKING_LABEL in labels or note or TICKED.search(plain_body(pr.get('body'), fences=False))):
@@ -164,6 +171,8 @@ def collect(root, repo, start, target, api=github_pages):
         selected[pr['number']] = pr
     entries = []
     skipped = []
+    excluded = {number for number, pr in selected.items()
+                if any(label['name'].lower() == 'skip-changelog' for label in pr.get('labels', []))}
     for number, pr in sorted(selected.items()):
         category = section_and_title(pr)
         if category is None:
@@ -186,11 +195,14 @@ def collect(root, repo, start, target, api=github_pages):
         if breaking is not None:
             entry['breaking'] = breaking
         entries.append(entry)
-    return entries, skipped, commits
+    return entries, skipped, commits, excluded
 
 
-def migrate_pending(root, repo, commits, entries):
-    """Retain approved pre-cutover prose only while its merge is in range."""
+def migrate_pending(root, repo, commits, entries, excluded=()):
+    """Retain approved pre-cutover prose only while its merge is in range.
+
+    The skip-changelog label removes it too.
+    """
     path = root / 'v3/tasks/release/changelog-migration.json'
     if not path.exists():
         return entries
@@ -198,7 +210,7 @@ def migrate_pending(root, repo, commits, entries):
     if seed['repository'] != repo:
         return entries
     pending = {entry['number']: entry for entry in seed['entries']
-               if entry['merge_commit'] in commits}
+               if entry['merge_commit'] in commits and entry['number'] not in excluded}
     current = {entry['number']: entry for entry in entries}
     for number, entry in pending.items():
         # The prose of the entry stays; whether the PR breaks something is read live.
@@ -244,9 +256,11 @@ def generate(root, repo, target='HEAD', channel='nightly', version='', since=Non
     start_ref = since or baseline(root, target, stable)
     start = resolve(root, start_ref)
     subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', start, target], check=True)
-    entries, skipped, commits = collect(root, repo, start, target, api)
-    entries = migrate_pending(root, repo, set(commits), entries)
+    entries, skipped, commits, excluded = collect(root, repo, start, target, api)
+    entries = migrate_pending(root, repo, set(commits), entries, excluded)
     notes = render(repo, entries)
+    if len(notes) > NOTES_LIMIT:
+        raise ValueError(f'The release notes have {len(notes)} characters; GitHub accepts about {NOTES_LIMIT}')
     receipt = {'notes_sha256': hashlib.sha256(notes.encode()).hexdigest(), 'repository': repo, 'target': target, 'baseline': start, 'baseline_ref': start_ref,
                'entries': entries, 'skipped_prs': skipped, 'commit_count': len(commits)}
     # Only write after every API page and validation succeeds. Errors leave no
