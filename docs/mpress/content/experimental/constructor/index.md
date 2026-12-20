@@ -38,21 +38,25 @@ cd ..
 wails3 constructor
 ```
 
-The first time, this compiles Constructor, which takes a minute. Then a Start screen opens, with your recent projects, the templates, and a
-preview of the one you have selected.
+The first time, this compiles Constructor, which takes a minute. Then the Start screen opens.
+The first time it has the tutorials, and under them the templates, each a picture of its
+window. Once you have projects, they come first, with the templates beside them.
 
-![The Start screen: recent projects and the templates on the left, a preview of the chosen template in the middle, and what it is on the right](/assets/constructor/start-dark.webp?theme=dark)
-![The Start screen: recent projects and the templates on the left, a preview of the chosen template in the middle, and what it is on the right](/assets/constructor/start-light.webp?theme=light)
+![The Start screen the first time: a welcome, the six tutorials, and the templates as pictures of their windows](/assets/constructor/start-dark.webp?theme=dark)
+![The Start screen the first time: a welcome, the six tutorials, and the templates as pictures of their windows](/assets/constructor/start-light.webp?theme=light)
 
-![The Start screen with Examples open and the Notes example chosen, its window previewed in the middle](/assets/constructor/start-examples-dark.webp?theme=dark)
-![The Start screen with Examples open and the Notes example chosen, its window previewed in the middle](/assets/constructor/start-examples-light.webp?theme=light)
+The templates come in three tabs: **Starters** to begin from, **Layouts**, and **Examples**.
 
-Choose **Settings**, press **Use this…**, name the project `prefs` and press **Create**.
-You can see the path it will use before you commit to it, and pick a look. The project is
+![The Start screen with the Examples tab open, a picture of each example's window](/assets/constructor/start-examples-dark.webp?theme=dark)
+![The Start screen with the Examples tab open, a picture of each example's window](/assets/constructor/start-examples-light.webp?theme=light)
+
+Choose **Settings**, name the project `prefs` and press **Create project**. You can see the
+path it will use before you commit to it, and pick a look: the dialog pictures the template
+in the look you choose. The project is
 created with a Git repository and a first commit, and opens in Constructor straight away.
 
-![The New project dialog: a name, the folder it goes in, the template and the look, and a Git repository](/assets/constructor/new-project-dark.webp?theme=dark)
-![The New project dialog: a name, the folder it goes in, the template and the look, and a Git repository](/assets/constructor/new-project-light.webp?theme=light)
+![The New project dialog: a picture of the template in the look chosen, beside a name, the folder it goes in, the template and the look, and a Git repository](/assets/constructor/new-project-dark.webp?theme=dark)
+![The New project dialog: a picture of the template in the look chosen, beside a name, the folder it goes in, the template and the look, and a Git repository](/assets/constructor/new-project-light.webp?theme=light)
 
 You do not need a terminal to run it. Press **Run** in Constructor's toolbar.
 
@@ -121,10 +125,10 @@ other:
 [Create an application](/experimental/fluidui/#create-an-application). Constructor makes it, then
 stays on the Start screen and tells you where to go next, because it has no views to draw.
 
-**Start from a layout** lists six more projects written in Go, each a common shape of
-application already laid out: a translucent sidebar, a tray application, a navbar over a
-sidebar, a list beside its details, a step-by-step setup and a command launcher. Choose
-one to see it, and **Use this…** makes it as it makes Blank Go.
+**Layouts** lists six more projects written in Go, each a common shape of application
+already laid out: a translucent sidebar, a tray application, a navbar over a sidebar, a list
+beside its details, a step-by-step setup and a command launcher. Choose one and Constructor
+makes it as it makes Blank Go.
 [Start from a layout](/experimental/fluidui/#start-from-a-layout) says what each one is.
 
 ## What's new

@@ -154,7 +154,7 @@ func walkTour(t *testing.T, look, label string) {
 	if status := w.card(); status.Active {
 		t.Fatalf("the tour is running before it was accepted: %+v", status)
 	}
-	if !hasWidget(state, "editor:start-tour") {
+	if !hasWidget(state, "editor:start-first-tutorial") {
 		t.Error("the Start screen has no way into the tour")
 	}
 	w.screenshot(look + "-tour-00-offer.png")

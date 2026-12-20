@@ -14,7 +14,7 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 
 ## Get one
 
-In Constructor, open **Examples** on the Start screen, choose one to preview it, then press **Use this…** and pick a folder. From a terminal:
+In Constructor, open the **Examples** tab on the Start screen, choose one, and give it a name and a folder. From a terminal:
 
 ```bash
 wails3 init -n tasks -t demo-tasks

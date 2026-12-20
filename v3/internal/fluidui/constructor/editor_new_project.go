@@ -20,10 +20,15 @@ import (
 const (
 	newProjectDialogID = "editor:new-project-dialog"
 	folderDialogID     = "editor:folder-dialog"
-	newProjectWidth    = 460
+	newProjectWidth    = 460 // the form's
 	newProjectHeight   = 344
-	maxOutputLines     = 400
-	maxFolderRows      = 200
+	// The template is pictured to the left of the form, in the look chosen.
+	newProjectPictureWide = 320
+	newProjectPictureTall = 200
+	newProjectFormX       = newProjectPictureWide + 24
+	newProjectBodyWide    = newProjectFormX + newProjectWidth
+	maxOutputLines        = 400
+	maxFolderRows         = 200
 )
 
 // ProjectRequest is what the New Project dialog asks the host to create.
@@ -76,14 +81,19 @@ func (e *Editor) mountNewProjectDialog() error {
 	dialog := &e.start.dialog
 	templates := make([]fluidui.SelectOption, 0, len(e.start.Templates))
 	for _, template := range e.start.Templates {
+		if template.Tutorial {
+			continue // a practice project is made by starting its tutorial
+		}
 		templates = append(templates, fluidui.SelectOption{Value: template.Name, Label: template.Title})
 	}
 	looks := []fluidui.SelectOption{{Value: skins.Borealis, Label: "Borealis"}, {Value: skins.Australis, Label: "Australis"}}
 	widgets := []*fluidui.Widget{
-		{ID: newProjectDialogID, Kind: fluidui.DialogKind, Text: "New project", Dialog: &fluidui.DialogOptions{ContentID: "editor:new-body", FooterID: "editor:new-footer", StayOpen: true}},
-		{ID: "editor:new-body", Parent: newProjectDialogID, Kind: fluidui.FlexKind, Bounds: fluidui.Rect{W: newProjectWidth, H: newProjectHeight}, Flex: &fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(newProjectWidth), Height: fluidui.Px(newProjectHeight)}},
-		{ID: "editor:new-form", Parent: "editor:new-body", Kind: fluidui.FlexKind, Flex: absolute(0, 0, newProjectWidth, newProjectHeight)},
-		{ID: "editor:new-progress", Parent: "editor:new-body", Kind: fluidui.FlexKind, Hidden: true, Flex: absolute(0, 0, newProjectWidth, newProjectHeight)},
+		{ID: newProjectDialogID, Kind: fluidui.DialogKind, Text: "New project", Dialog: &fluidui.DialogOptions{ContentID: "editor:new-body", FooterID: "editor:new-footer", StayOpen: true},
+			Flex: &fluidui.FlexStyle{Width: fluidui.Px(newProjectBodyWide + 50), MaxWidth: fluidui.Px(newProjectBodyWide + 50)}},
+		{ID: "editor:new-body", Parent: newProjectDialogID, Kind: fluidui.FlexKind, Bounds: fluidui.Rect{W: newProjectBodyWide, H: newProjectHeight}, Flex: &fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(newProjectBodyWide), Height: fluidui.Px(newProjectHeight)}},
+		{ID: "editor:new-caption", Parent: "editor:new-body", Kind: fluidui.TextKind, Size: 12, Tone: fluidui.ToneMuted, Inert: true, Flex: absolute(0, newProjectPictureTall+10, newProjectPictureWide, 40)},
+		{ID: "editor:new-form", Parent: "editor:new-body", Kind: fluidui.FlexKind, Flex: absolute(newProjectFormX, 0, newProjectWidth, newProjectHeight)},
+		{ID: "editor:new-progress", Parent: "editor:new-body", Kind: fluidui.FlexKind, Hidden: true, Flex: absolute(newProjectFormX, 0, newProjectWidth, newProjectHeight)},
 	}
 	widgets = append(widgets, field("editor:new-name", "Name", 0)...)
 	widgets = append(widgets, input("editor:new-name", 20, newProjectWidth, func(value string) { dialog.Name = value }))
@@ -108,14 +118,14 @@ func (e *Editor) mountNewProjectDialog() error {
 	widgets = append(widgets,
 		choice("editor:new-template", 0, 202, templates, func(value string) {
 			dialog.Template = value
-			index := slices.IndexFunc(e.start.Templates, func(template StartTemplate) bool { return template.Name == value })
-			if index >= 0 {
-				e.selectStartTemplate(index)
+			if index := slices.IndexFunc(e.start.Templates, func(template StartTemplate) bool { return template.Name == value }); index >= 0 {
+				e.start.selected = index
 			}
+			e.showDialogPicture()
 		}),
 		choice("editor:new-look", newProjectWidth/2+6, 202, looks, func(value string) {
 			dialog.Look = value
-			e.previewLook(value)
+			e.showDialogPicture()
 		}),
 		&fluidui.Widget{ID: "editor:new-git-row", Parent: "editor:new-form", Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Position: fluidui.Absolute, Top: fluidui.Px(250), Left: fluidui.Px(0), Width: fluidui.Px(newProjectWidth), Height: fluidui.Px(24), Direction: fluidui.Row, AlignItems: fluidui.AlignCenter, Gap: 8}},
 		&fluidui.Widget{ID: "editor:new-git", Parent: "editor:new-git-row", Kind: fluidui.CheckboxKind, Checked: true, Flex: &fluidui.FlexStyle{NoShrink: true}, OnEvent: func(ev fluidui.Event) {
@@ -128,7 +138,7 @@ func (e *Editor) mountNewProjectDialog() error {
 			e.paragraph(dialog.problem, 12, 500, func() color.NRGBA { return e.Theme.Destructive })(r, b)
 		}},
 		&fluidui.Widget{ID: "editor:new-output", Parent: "editor:new-progress", Kind: fluidui.TextareaKind, ReadOnly: true, Size: 12, Flex: absolute(0, 124, newProjectWidth, newProjectHeight-124)},
-		&fluidui.Widget{ID: "editor:new-footer", Parent: newProjectDialogID, Kind: fluidui.FlexKind, Bounds: fluidui.Rect{W: newProjectWidth, H: 38}, Flex: &fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8}},
+		&fluidui.Widget{ID: "editor:new-footer", Parent: newProjectDialogID, Kind: fluidui.FlexKind, Bounds: fluidui.Rect{W: newProjectBodyWide, H: 38}, Flex: &fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8}},
 	)
 	for i := range e.start.Stages {
 		widgets = append(widgets,
@@ -137,15 +147,16 @@ func (e *Editor) mountNewProjectDialog() error {
 	}
 	for _, button := range []struct {
 		id, text string
+		width    float64
 		variant  fluidui.Variant
 		action   func()
 	}{
-		{"editor:new-create", "Create", fluidui.Default, e.createProject},
-		{"editor:new-retry", "Retry", fluidui.Default, e.retryProject},
-		{"editor:new-cancel", "Cancel", fluidui.Outline, e.closeNewProject},
+		{"editor:new-create", "Create project", 132, fluidui.Default, e.createProject},
+		{"editor:new-retry", "Retry", 104, fluidui.Default, e.retryProject},
+		{"editor:new-cancel", "Cancel", 104, fluidui.Outline, e.closeNewProject},
 	} {
 		action := button.action
-		widgets = append(widgets, &fluidui.Widget{ID: button.id, Parent: "editor:new-footer", Kind: fluidui.ButtonKind, Text: button.text, Variant: button.variant, Bounds: fluidui.Rect{W: 104, H: 34}, OnEvent: func(ev fluidui.Event) {
+		widgets = append(widgets, &fluidui.Widget{ID: button.id, Parent: "editor:new-footer", Kind: fluidui.ButtonKind, Text: button.text, Variant: button.variant, Bounds: fluidui.Rect{W: button.width, H: 34}, OnEvent: func(ev fluidui.Event) {
 			if ev.Type == fluidui.Click {
 				action()
 			}
@@ -162,7 +173,10 @@ func (e *Editor) mountNewProjectDialog() error {
 func (e *Editor) showNewProjectDialog() {
 	dialog := &e.start.dialog
 	template := e.start.Templates[e.start.selected]
-	dialog.Template, dialog.Look = template.Name, e.start.look
+	dialog.Template = template.Name
+	if dialog.Look == "" {
+		dialog.Look = startLook
+	}
 	dialog.Git = e.widgets["editor:new-git"].Checked
 	if dialog.Folder == "" {
 		dialog.Folder = e.start.Folder
@@ -173,8 +187,27 @@ func (e *Editor) showNewProjectDialog() {
 	e.widgets["editor:new-look"].Choice = dialog.Look
 	e.showNewProjectForm()
 	e.validateNewProject()
+	e.showDialogPicture()
 	if err := e.UI.OpenOverlay(newProjectDialogID); err != nil {
 		e.report(err)
+	}
+}
+
+// showDialogPicture pictures the template chosen in the look chosen, so that what the
+// dialog will make can be seen before it is made.
+func (e *Editor) showDialogPicture() {
+	template, look := e.start.Templates[e.start.selected], e.start.dialog.Look
+	name := look
+	for _, option := range e.widgets["editor:new-look"].Options {
+		if option.Value == look {
+			name = option.Label
+		}
+	}
+	caption := e.widgets["editor:new-caption"]
+	caption.Text = fmt.Sprintf("Picture of %s in %s", template.Title, name)
+	at := fluidui.Rect{W: newProjectPictureWide, H: newProjectPictureTall}
+	if err := e.mountStartPicture("editor:new-picture", "editor:new-body", template, look, at); err != nil {
+		caption.Text = template.Title + " cannot be shown: " + err.Error()
 	}
 }
 

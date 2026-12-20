@@ -101,29 +101,25 @@ func (a *constructorLive) chooseLast(id string) {
 func TestLiveStartCreatesAProject(t *testing.T) {
 	app := launchStart(t, liveWails3(t))
 	state := app.waitFor(func(s []fluidui.WidgetInfo) bool {
-		return findConstructorWidget(s, "editor:start-title").Text == "Blank" && findConstructorWidget(s, "design:title").Text == "Hello"
+		return hasWidget(s, "editor:start-welcome") && hasWidget(s, "editor:start-picture:views-blank")
 	})
-	for _, id := range []string{"editor:save", "editor:undo", "editor:more", "editor:search"} {
+	for _, id := range []string{"editor:save", "editor:undo", "editor:more", "editor:search", "workspace"} {
 		if hasWidget(state, id) {
 			t.Errorf("%s shows on the Start screen", id)
 		}
 	}
-	if !hasWidget(state, "editor:start-recent-empty") {
-		t.Error("no sign that there are no recent projects")
+	if hasWidget(state, "editor:start-recent-title") {
+		t.Error("someone with no projects is shown a list of them")
 	}
-	app.screenshot("start-blank.png")
+	app.settled()
+	app.screenshot("start-first-run.png")
 
-	app.click(app.widget(state, "editor:start-template:fluid-views"))
-	state = app.waitFor(func(s []fluidui.WidgetInfo) bool {
-		return findConstructorWidget(s, "design:title").Text == "Preferences" && findConstructorWidget(s, "editor:start-title").Text == "Settings"
-	})
-	app.screenshot("start-settings.png")
-
-	// Blank again, in the other look.
+	// Blank, in the other look.
 	app.click(app.widget(state, "editor:start-template:views-blank"))
-	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "design:title").Text == "Hello" })
-	app.click(app.widget(state, "editor:start-use"))
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open })
+	if got := app.widget(state, "editor:new-caption").Text; got != "Picture of Blank in Borealis" {
+		t.Errorf("the dialog pictures %q", got)
+	}
 	if !app.widget(state, "editor:new-create").Disabled {
 		t.Error("Create is on with no name")
 	}
@@ -131,6 +127,9 @@ func TestLiveStartCreatesAProject(t *testing.T) {
 		t.Error("Git is not on by default")
 	}
 	app.chooseLast("editor:new-look")
+	app.waitFor(func(s []fluidui.WidgetInfo) bool {
+		return strings.HasSuffix(findConstructorWidget(s, "editor:new-caption").Text, " in Australis")
+	})
 	app.settled()
 	app.screenshot("new-project-empty.png")
 
@@ -152,7 +151,7 @@ func TestLiveStartCreatesAProject(t *testing.T) {
 	app.click(app.widget(state, "editor:new-create"))
 
 	state = app.waitLonger(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:more") && hasWidget(s, "editor:search") })
-	if hasWidget(state, "editor:start-title") {
+	if hasWidget(state, "editor:start-page") {
 		t.Error("the Start screen stayed")
 	}
 	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "design:title").Text == "Hello" })
@@ -204,8 +203,8 @@ func TestLiveStartCreatesAProject(t *testing.T) {
 // TestLiveStartWithoutGit leaves the repository out when asked.
 func TestLiveStartWithoutGit(t *testing.T) {
 	app := launchStart(t, liveWails3(t))
-	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-use") })
-	app.click(app.widget(state, "editor:start-use"))
+	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-new") })
+	app.click(app.widget(state, "editor:start-new"))
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open })
 	app.click(app.widget(state, "editor:new-git"))
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return !findConstructorWidget(s, "editor:new-git").Checked })
@@ -224,10 +223,9 @@ func TestLiveStartMakesAGoProject(t *testing.T) {
 	app := launchStart(t, liveWails3(t))
 	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-template:fluid-starter") })
 	app.click(app.widget(state, "editor:start-template:fluid-starter"))
-	app.screenshot("blank-go-preview.png")
-	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-use") })
-	app.click(app.widget(state, "editor:start-use"))
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open })
+	app.settled()
+	app.screenshot("blank-go-preview.png")
 	app.typeInto(app.widget(state, "editor:new-name"), "byhand")
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return !findConstructorWidget(s, "editor:new-create").Disabled })
 	app.click(app.widget(state, "editor:new-create"))
@@ -298,8 +296,8 @@ func logged(t *testing.T, path string) string {
 func TestLiveStartFailureOffersRetry(t *testing.T) {
 	wails3, log := fakeWails3(t, `echo "Resolving Go modules"; echo "the proxy said no" >&2; exit 3`)
 	app := launchStart(t, wails3)
-	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-use") })
-	app.click(app.widget(state, "editor:start-use"))
+	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-new") })
+	app.click(app.widget(state, "editor:start-new"))
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open })
 	app.typeInto(app.widget(state, "editor:new-name"), "hello")
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return !findConstructorWidget(s, "editor:new-create").Disabled })
@@ -428,36 +426,35 @@ func TestLiveStartFixesAMovedProject(t *testing.T) {
 	app.screenshot("start-moved-fixed.png")
 }
 
-// TestLiveStartShowsBothLooks keeps pictures of each look, in each appearance.
+// TestLiveStartShowsBothLooks keeps pictures of the page in each appearance, and of the
+// New project dialog picturing each look.
 func TestLiveStartShowsBothLooks(t *testing.T) {
 	app := launchStart(t, liveWails3(t))
-	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-use") })
-	app.click(app.widget(state, "editor:theme"))
+	australis := func(s []fluidui.WidgetInfo) bool {
+		return strings.HasSuffix(findConstructorWidget(s, "editor:new-caption").Text, " in Australis")
+	}
+	app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-picture:fluid-views") })
 	app.settled()
-	time.Sleep(time.Second)
-	app.screenshot("start-borealis-dark.png")
-	app.click(app.widget(app.inspect(), "editor:theme"))
-	app.settled()
-	app.click(app.widget(app.inspect(), "editor:start-use"))
+	app.screenshot("start-light.png")
+	app.click(app.widget(app.inspect(), "editor:start-template:fluid-views"))
 	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open })
-	app.chooseLast("editor:new-look")
 	app.settled()
+	app.screenshot("new-project-borealis.png")
+	app.chooseLast("editor:new-look")
+	app.waitFor(australis)
+	app.settled()
+	app.screenshot("new-project-australis.png")
 	app.click(app.widget(app.inspect(), "editor:new-cancel"))
 	app.waitFor(func(s []fluidui.WidgetInfo) bool { return !findConstructorWidget(s, "editor:new-project-dialog").Open })
+
+	app.chooseLast("editor:theme") // Dark
 	app.settled()
 	time.Sleep(time.Second)
-	app.screenshot("start-australis.png")
+	app.screenshot("start-dark.png")
 	app.click(app.widget(app.inspect(), "editor:start-template:fluid-views"))
-	app.waitFor(func(s []fluidui.WidgetInfo) bool {
-		return findConstructorWidget(s, "design:title").Text == "Preferences"
-	})
+	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open && australis(s) })
 	app.settled()
-	time.Sleep(time.Second)
-	app.screenshot("start-australis-settings.png")
-	app.click(app.widget(app.inspect(), "editor:theme"))
-	app.settled()
-	time.Sleep(time.Second)
-	app.screenshot("start-australis-dark.png")
+	app.screenshot("new-project-australis-dark.png")
 }
 
 // TestLiveOpenFolderExplainsWhatItFound leaves a web project alone.

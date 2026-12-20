@@ -165,12 +165,14 @@ type Editor struct {
 	pendingSaveAsPath                                       string
 	pendingClose, closing                                   bool
 	start                                                   *startState
-	chrome                                                  string // what Tick last saw of the header and status bar
-	wiring                                                  wiringState
-	tour                                                    tourGuide
-	notes                                                   releaseNotesState
-	wiringOff                                               map[string]bool               // projects with the graph turned off, by folder
-	frameFolder                                             struct{ path, folder string } // frameKey's last answer
+	// pictureSkins paint the templates pictured on the Start screen, by their themes.
+	pictureSkins map[fluidui.Theme]fluidui.Skin
+	chrome       string // what Tick last saw of the header and status bar
+	wiring       wiringState
+	tour         tourGuide
+	notes        releaseNotesState
+	wiringOff    map[string]bool               // projects with the graph turned off, by folder
+	frameFolder  struct{ path, folder string } // frameKey's last answer
 
 	// rowLook is the property or style value of a node in a row template that the
 	// Inspector is choosing a row's field for. See addRowLook.
@@ -446,9 +448,8 @@ func (e *Editor) Layout(bounds fluidui.Rect) error {
 	e.UI.Viewport = bounds
 	e.widgets[chromeSurface].Bounds = bounds
 	e.headerHeight = e.layoutToolbar(bounds)
-	left, right := e.startInsets()
 	bar := e.tour.barHeight() // a tutorial's bar has the foot of the window to itself
-	if err := e.Workspace.Layout(fluidui.Rect{X: bounds.X + left, Y: bounds.Y + e.headerHeight + 1, W: bounds.W - left - right, H: max(100, bounds.H-e.headerHeight-workspaceFoot-bar)}); err != nil {
+	if err := e.Workspace.Layout(fluidui.Rect{X: bounds.X, Y: bounds.Y + e.headerHeight + 1, W: bounds.W, H: max(100, bounds.H-e.headerHeight-workspaceFoot-bar)}); err != nil {
 		return err
 	}
 	e.tour.placeBar(bounds)

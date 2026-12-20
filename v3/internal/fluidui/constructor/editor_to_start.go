@@ -24,6 +24,6 @@ func (e *Editor) StartAfterClose() (start, examples bool) {
 // ShowExamples opens the Start screen's Examples.
 func (e *Editor) ShowExamples() {
 	if e.start != nil {
-		e.start.examples, e.start.dirty = true, true
+		e.start.tab, e.start.dirty, e.start.toGallery = examplesTab, true, true
 	}
 }

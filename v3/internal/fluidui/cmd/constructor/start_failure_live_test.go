@@ -19,8 +19,8 @@ func realWails3(t *testing.T) string {
 
 func (a *liveStart) openNewProject() []fluidui.WidgetInfo {
 	a.t.Helper()
-	state := a.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-use") })
-	a.click(a.widget(state, "editor:start-use"))
+	state := a.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-new") })
+	a.click(a.widget(state, "editor:start-new"))
 	return a.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open })
 }
 

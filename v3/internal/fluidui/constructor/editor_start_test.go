@@ -2,6 +2,7 @@ package constructor
 
 import (
 	"errors"
+	"math"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -101,14 +102,9 @@ func (f *startFixture) info(t *testing.T, id string) fluidui.WidgetInfo {
 
 func TestStartHidesEverythingAboutADocument(t *testing.T) {
 	f := startEditor(t)
-	for _, id := range []string{"editor:save", "editor:undo", "editor:preview", "editor:more", "editor:window", "editor:zoom"} {
+	for _, id := range []string{"editor:save", "editor:undo", "editor:preview", "editor:more", "editor:window", "editor:zoom", editorWorkspace} {
 		if !f.info(t, id).Hidden {
 			t.Errorf("%s still shows", id)
-		}
-	}
-	for _, panel := range []string{"library", "inspector"} {
-		if !f.info(t, f.e.Workspace.ContentID(panel)).Hidden {
-			t.Errorf("%s still shows", panel)
 		}
 	}
 	// The navbar is the editor's, with only what applies before there is a project.
@@ -117,68 +113,94 @@ func TestStartHidesEverythingAboutADocument(t *testing.T) {
 			t.Errorf("the Start screen's navbar has no %s", id)
 		}
 	}
-	if !f.e.Preview {
-		t.Error("the canvas is not in Preview")
-	}
 	if got := f.e.statusLine(); !strings.HasPrefix(got, "Toolkit: ") {
 		t.Errorf("status line = %q", got)
 	}
-	// The canvas is in its own panel between the two side panels, under its header.
-	canvas, ok := f.e.Workspace.ContentBounds("canvas")
-	left, right := f.e.startPanels(f.e.bounds)
-	if !ok || canvas.X < left.X+left.W || canvas.X+canvas.W > right.X || canvas.W < 1440-startLeftWidth-startRightWidth-24 || canvas.Y <= left.Y {
-		t.Errorf("canvas = %+v between %+v and %+v", canvas, left, right)
+	// The page is a column in the middle of the window, under the title bar.
+	page, column := f.info(t, startPage).Bounds, f.info(t, startColumn).Bounds
+	if page.Y < f.e.headerHeight || column.W != startWidth(f.e.bounds.W) || math.Abs((column.X-page.X)-(page.X+page.W-column.X-column.W)) > 1 {
+		t.Errorf("column %+v on page %+v", column, page)
 	}
 }
 
-func TestExamplesWaitBehindTheirOwnRow(t *testing.T) {
+func (f *startFixture) shown(id string) bool {
+	_, ok := f.e.UI.Lookup(id)
+	return ok
+}
+
+func TestTemplatesAreTabbed(t *testing.T) {
 	f := startEditor(t)
-	shown := func(id string) bool {
-		for _, w := range f.e.UI.Inspect() {
-			if w.ID == id {
-				return true
-			}
+	if !f.shown("editor:start-template:blank") || !f.shown("editor:start-template:settings") {
+		t.Fatal("the starters should show")
+	}
+	if f.shown("editor:start-template:sidebar") || f.shown("editor:start-template:notes") {
+		t.Fatal("a layout or an example sits among the starters")
+	}
+	for _, tab := range []struct{ tab, template string }{{"layouts", "sidebar"}, {"examples", "notes"}} {
+		f.press(t, "editor:start-tab:"+tab.tab)
+		if !f.shown("editor:start-template:"+tab.template) || f.shown("editor:start-template:blank") {
+			t.Fatalf("%s does not show %s alone", tab.tab, tab.template)
 		}
-		return false
-	}
-	if !shown("editor:start-template:blank") || !shown("editor:start-template:settings") || !shown("editor:start-examples") {
-		t.Fatal("the templates and the Examples row should show")
-	}
-	if shown("editor:start-template:notes") {
-		t.Fatal("an example sits among the templates")
-	}
-	f.press(t, "editor:start-examples")
-	if !shown("editor:start-template:notes") {
-		t.Fatal("Examples did not open")
+		if !f.shown("editor:start-picture:" + tab.template) {
+			t.Fatalf("%s has no picture", tab.template)
+		}
 	}
 	f.press(t, "editor:start-template:notes")
-	if f.e.start.Templates[f.e.start.selected].Name != "notes" {
-		t.Fatalf("selected %d", f.e.start.selected)
+	if f.e.start.Templates[f.e.start.selected].Name != "notes" || !f.info(t, newProjectDialogID).Open {
+		t.Fatalf("selected %d, dialog open %v", f.e.start.selected, f.info(t, newProjectDialogID).Open)
 	}
-	f.press(t, "editor:start-examples")
-	if shown("editor:start-template:notes") {
-		t.Fatal("Examples did not close")
+	if got := f.e.widgets["editor:new-template"].Choice; got != "notes" {
+		t.Fatalf("the dialog chose %q", got)
 	}
 }
 
-// The layouts are a list of their own, under their own heading, between the
-// templates to start blank from and the examples.
-func TestLayoutsHaveTheirOwnHeading(t *testing.T) {
+func TestNewProjectStartsFromTheFirstStarter(t *testing.T) {
 	f := startEditor(t)
-	top := map[string]float64{}
-	for _, w := range f.e.UI.Inspect() {
-		top[w.ID] = w.Bounds.Y
+	f.press(t, "editor:start-tab:examples")
+	f.press(t, "editor:start-new")
+	if got := f.e.widgets["editor:new-template"].Choice; got != "blank" {
+		t.Fatalf("the dialog chose %q", got)
 	}
-	heading, sidebar, settings, examples := top["editor:start-layout-title"], top["editor:start-template:sidebar"], top["editor:start-template:settings"], top["editor:start-examples"]
-	if heading == 0 || sidebar == 0 || examples == 0 {
-		t.Fatalf("heading %v, layout %v, examples %v", heading, sidebar, examples)
+}
+
+// Someone with nothing open before is welcomed; someone with projects has them first.
+func TestFirstRunAndReturningPages(t *testing.T) {
+	f := startEditor(t)
+	if !f.shown("editor:start-welcome") || f.shown("editor:start-recent-title") {
+		t.Fatal("the first run is not welcomed")
 	}
-	if !(settings < heading && heading < sidebar && sidebar < examples) {
-		t.Fatalf("order: settings %v, heading %v, layout %v, examples %v", settings, heading, sidebar, examples)
+	if got := f.e.UI.Focused(); got != "editor:start-new" {
+		t.Fatalf("focus is on %q", got)
 	}
-	f.press(t, "editor:start-template:sidebar")
-	if f.e.start.Templates[f.e.start.selected].Name != "sidebar" {
-		t.Fatalf("selected %d", f.e.start.selected)
+	f.e.RecentProjects = []string{t.TempDir()}
+	f.e.start.dirty = true
+	f.e.Tick()
+	if f.shown("editor:start-welcome") || !f.shown("editor:start-recent-title") || !f.shown("editor:start-recent:0") {
+		t.Fatal("the returning page does not list the project")
+	}
+	recent, gallery := f.info(t, "editor:start-recent-title").Bounds, f.info(t, "editor:start-template-title").Bounds
+	if gallery.X <= recent.X+recent.W/2 {
+		t.Fatalf("the templates are not beside the projects: %+v, %+v", recent, gallery)
+	}
+}
+
+// A window resized within a step keeps the page, which only moves its column.
+func TestResizingMovesTheColumnWithoutBuildingAgain(t *testing.T) {
+	f := startEditor(t)
+	f.e.reportBuild(f.e.Layout(fluidui.Rect{W: 1400, H: 900}))
+	f.e.Tick()
+	built := f.e.start.built
+	page, _ := f.e.UI.Lookup(startColumn)
+	f.e.reportBuild(f.e.Layout(fluidui.Rect{W: 1500, H: 900}))
+	if f.e.tickStart() || f.e.start.built != built {
+		t.Fatal("the page was built again")
+	}
+	if again, _ := f.e.UI.Lookup(startColumn); again != page || again.Flex.Left.Value != startMargin(f.e.startPageBounds(f.e.bounds).W, 1500) {
+		t.Fatal("the column did not move")
+	}
+	f.e.reportBuild(f.e.Layout(fluidui.Rect{W: 1000, H: 900}))
+	if !f.e.tickStart() {
+		t.Fatal("a narrower step kept the wide page")
 	}
 }
 
@@ -188,7 +210,7 @@ func TestLeavingStartBringsTheEditorBack(t *testing.T) {
 		t.Fatal(err)
 	}
 	f.e.Tick()
-	for _, id := range []string{"editor:undo", "editor:preview", "editor:more"} {
+	for _, id := range []string{"editor:undo", "editor:preview", "editor:more", editorWorkspace} {
 		if f.info(t, id).Hidden {
 			t.Errorf("%s stayed hidden", id)
 		}
@@ -200,9 +222,6 @@ func TestLeavingStartBringsTheEditorBack(t *testing.T) {
 	}
 	if f.e.Preview || f.e.Starting() {
 		t.Error("still on the Start screen")
-	}
-	if len(f.e.Workspace.Snapshot().ZoomPath) != 0 {
-		t.Error("the canvas stayed zoomed")
 	}
 	for _, w := range f.e.UI.Inspect() {
 		if strings.HasPrefix(w.ID, "editor:start-") || strings.HasPrefix(w.ID, "editor:new-") || w.ID == folderDialogID {
@@ -216,10 +235,6 @@ func TestPreviewCopiesNeverEnterRecents(t *testing.T) {
 	if err := f.e.RecordCurrentProject(); err != nil {
 		t.Fatal(err)
 	}
-	f.press(t, "editor:start-template:settings")
-	if filepath.Base(filepath.Dir(filepath.Dir(f.e.Path))) != "Settings" {
-		t.Fatalf("selected %s", f.e.Path)
-	}
 	if len(f.e.RecentProjects) != 0 {
 		t.Fatalf("recents = %v", f.e.RecentProjects)
 	}
@@ -229,6 +244,21 @@ func TestPreviewCopiesNeverEnterRecents(t *testing.T) {
 	// A list written before this rule, or by another version, must not show them.
 	f.e.RecentProjects = []string{f.e.Path}
 	if got := f.e.startRecents(); len(got) != 0 {
+		t.Fatalf("shown = %v", got)
+	}
+}
+
+// A tutorial's practice project is reached through the tutorial: listed among recents,
+// it would turn the page for someone new into the page for someone with work.
+func TestPracticeProjectsStayOutOfRecents(t *testing.T) {
+	f := startEditor(t)
+	practice := filepath.Join(t.TempDir(), tutorialFolder, "first-screen")
+	if err := os.MkdirAll(practice, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	mine := t.TempDir()
+	f.e.RecentProjects = []string{practice, mine}
+	if got := f.e.startRecents(); !slices.Equal(got, []string{mine}) {
 		t.Fatalf("shown = %v", got)
 	}
 }
@@ -302,30 +332,36 @@ func TestKeysDoNothingOnStart(t *testing.T) {
 	if f.e.key(fluidui.KeyS, fluidui.Modifiers{Meta: true}) || f.e.key(fluidui.KeyEscape, fluidui.Modifiers{}) {
 		t.Fatal("a key reached the editor")
 	}
-	if len(f.e.Workspace.Snapshot().ZoomPath) == 0 {
-		t.Fatal("Escape unzoomed the canvas")
-	}
 }
 
-func TestLookPreviewsThroughTheCacheOnly(t *testing.T) {
+// The dialog pictures what it will make, from the template's copy, which it never
+// writes to.
+func TestTheDialogPicturesTheTemplateInTheLook(t *testing.T) {
 	f := startEditor(t)
-	f.e.previewLook(skins.Australis)
-	data, err := os.ReadFile(f.e.Path)
+	view := f.e.start.Templates[1].View
+	before, err := os.ReadFile(view)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(data), `"family": "australis"`) {
-		t.Fatalf("cache copy = %s", data)
+	f.press(t, "editor:start-template:settings")
+	if got := f.e.widgets["editor:new-caption"].Text; got != "Picture of Settings in Borealis" {
+		t.Fatalf("caption = %q", got)
 	}
-	if name, _ := f.e.Document.Project.Theme(); name != skins.Australis {
-		t.Fatalf("document family = %q", name)
+	if !f.shown("editor:new-picture") {
+		t.Fatal("no picture")
+	}
+	f.e.widgets["editor:new-look"].OnEvent(fluidui.Event{Type: fluidui.Change, ID: "editor:new-look", Value: skins.Australis})
+	if got := f.e.widgets["editor:new-caption"].Text; got != "Picture of Settings in Australis" {
+		t.Fatalf("caption = %q", got)
+	}
+	if after, _ := os.ReadFile(view); string(after) != string(before) {
+		t.Fatal("picturing a look wrote to the template")
 	}
 	if f.e.Document.Dirty() {
-		t.Fatal("previewing a look made the document dirty")
+		t.Fatal("picturing a look made the document dirty")
 	}
-	f.press(t, "editor:start-template:settings")
-	if name, _ := f.e.Document.Project.Theme(); name != skins.Australis {
-		t.Fatalf("the next template lost the look: %q", name)
+	if f.e.start.dialog.Look != skins.Australis {
+		t.Fatalf("look = %q", f.e.start.dialog.Look)
 	}
 }
 
@@ -406,7 +442,6 @@ func TestProjectPathMatchesWhatInitMakes(t *testing.T) {
 func TestNewProjectDialogFlow(t *testing.T) {
 	f := startEditor(t)
 	f.press(t, "editor:start-template:settings")
-	f.press(t, "editor:start-use")
 	if !f.info(t, newProjectDialogID).Open {
 		t.Fatal("dialog did not open")
 	}
@@ -463,7 +498,7 @@ func TestNewProjectDialogFlow(t *testing.T) {
 
 func TestEnterCreatesTheProject(t *testing.T) {
 	f := startEditor(t)
-	f.press(t, "editor:start-use")
+	f.press(t, "editor:start-new")
 	enter := func() {
 		t.Helper()
 		if err := f.e.UI.Focus("editor:new-name"); err != nil {
@@ -488,7 +523,7 @@ func TestEnterCreatesTheProject(t *testing.T) {
 
 func TestNewProjectDialogStartsAfreshAfterAFailure(t *testing.T) {
 	f := startEditor(t)
-	f.press(t, "editor:start-use")
+	f.press(t, "editor:start-new")
 	f.typeIn(t, "editor:new-name", "hello")
 	f.press(t, "editor:new-create")
 	f.e.CreateFailed(os.ErrPermission)
@@ -497,7 +532,7 @@ func TestNewProjectDialogStartsAfreshAfterAFailure(t *testing.T) {
 	if f.info(t, newProjectDialogID).Open {
 		t.Fatal("Close did not close")
 	}
-	f.press(t, "editor:start-use")
+	f.press(t, "editor:start-new")
 	if got := f.e.widgets[newProjectDialogID].Text; got != "New project" {
 		t.Fatalf("title = %q", got)
 	}
@@ -513,13 +548,13 @@ func TestClosingAFailedCreateClearsItsFolder(t *testing.T) {
 	f := startEditor(t)
 	var abandoned []ProjectRequest
 	f.e.start.OnAbandon = func(request ProjectRequest) { abandoned = append(abandoned, request) }
-	f.press(t, "editor:start-use")
+	f.press(t, "editor:start-new")
 	f.typeIn(t, "editor:new-name", "hello")
 	f.press(t, "editor:new-cancel")
 	if len(abandoned) != 0 {
 		t.Fatal("cancelling a form that never failed cleared a folder")
 	}
-	f.press(t, "editor:start-use")
+	f.press(t, "editor:start-new")
 	f.press(t, "editor:new-create")
 	f.e.CreateFailed(errors.New("exit status 1"))
 	f.e.Tick()
@@ -534,7 +569,7 @@ func TestClosingAFailedCreateClearsItsFolder(t *testing.T) {
 
 func TestAnExitStatusAddsNothingToWhatTheCommandSaid(t *testing.T) {
 	f := startEditor(t)
-	f.press(t, "editor:start-use")
+	f.press(t, "editor:start-new")
 	f.typeIn(t, "editor:new-name", "hello")
 	f.press(t, "editor:new-create")
 	f.e.CreateProgress([]string{"You do not have permission to use /x"})
@@ -546,7 +581,7 @@ func TestAnExitStatusAddsNothingToWhatTheCommandSaid(t *testing.T) {
 
 func TestAProblemOpeningTheNewProjectIsNotHiddenByTheDialog(t *testing.T) {
 	f := startEditor(t)
-	f.press(t, "editor:start-use")
+	f.press(t, "editor:start-new")
 	f.typeIn(t, "editor:new-name", "hello")
 	f.press(t, "editor:new-create")
 	f.e.ShowStartNote("views_gen.go could not be written")
@@ -640,5 +675,34 @@ func TestOpenProjectAcceptsAProjectFolder(t *testing.T) {
 	e.OpenFolder = func(path string) { asked = path }
 	if err := e.OpenProject(root); err != nil || asked != root {
 		t.Fatalf("host asked for %q, err = %v", asked, err)
+	}
+}
+
+// Two pictures of one template, as the page and the dialog have, are two sets of widgets.
+func TestATemplateCanBePicturedTwice(t *testing.T) {
+	f := startEditor(t)
+	radio := `{"id": "appearance", "type": "radio-group", "props": {"options": ["System", "Light"], "value": "System"}}`
+	view := f.e.start.Templates[1].View
+	writeStartFile(t, view, strings.Replace(strings.ReplaceAll(startView, "%NAME%", "Settings"), `"props": {"text": "Settings"}}`, `"props": {"text": "Settings"}}, `+radio, 1))
+	delete(f.e.start.docs, "settings")
+	f.e.start.dirty = true
+	f.e.Tick()
+	f.press(t, "editor:start-template:settings")
+	if got := f.e.widgets["editor:new-caption"].Text; got != "Picture of Settings in Borealis" {
+		t.Fatalf("caption = %q", got)
+	}
+}
+
+// Examples… opens the Start screen at its examples, which may be below the fold.
+func TestExamplesOpensAtTheGallery(t *testing.T) {
+	f := startEditor(t)
+	f.e.reportBuild(f.e.Layout(fluidui.Rect{W: 1440, H: 400}))
+	f.e.ShowExamples()
+	f.e.Tick()
+	if !f.shown("editor:start-template:notes") {
+		t.Fatal("the examples are not showing")
+	}
+	if got := f.info(t, startPage).ScrollY; got <= 0 {
+		t.Fatalf("the page is at %v", got)
 	}
 }

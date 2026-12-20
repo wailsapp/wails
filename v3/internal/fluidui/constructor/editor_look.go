@@ -17,11 +17,18 @@ type lookSkin struct {
 	canvas         fluidui.Theme
 	// sheen lights a panel's frame from above, over the chrome's own paint.
 	sheen func(*fluidui.Renderer, fluidui.Rect)
+	// pictures is the skin of a template pictured on the Start screen, by its theme.
+	pictures func(fluidui.Theme) (fluidui.Skin, bool)
 }
 
 func (s *lookSkin) painting(r *fluidui.Renderer) fluidui.Skin {
 	if r.Theme == s.canvas {
 		return s.design
+	}
+	if s.pictures != nil {
+		if skin, ok := s.pictures(r.Theme); ok {
+			return skin
+		}
 	}
 	return s.chrome
 }
@@ -94,7 +101,7 @@ func (e *Editor) wearChrome() {
 		e.UI.SetSkin(nil)
 		return
 	}
-	look := &lookSkin{chrome: e.own.Skin, design: e.style.Skin, canvas: e.designTheme(), sheen: e.panelSheen}
+	look := &lookSkin{chrome: e.own.Skin, design: e.style.Skin, canvas: e.designTheme(), sheen: e.panelSheen, pictures: e.pictureSkin}
 	if look.chrome == nil {
 		look.chrome = fluidui.DefaultSkin{}
 	}

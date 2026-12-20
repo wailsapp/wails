@@ -311,11 +311,11 @@ func TestLiveFromNothingToAPackage(t *testing.T) {
 	wails3 := liveWails3(t)
 	useSmallScreen(t)
 	app := launchStart(t, wails3, "--width=1200", "--height=720")
-	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:start-use").ID != "" })
+	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:start-new").ID != "" })
 	if hasWidget(state, "editor:run-app") || hasWidget(state, "editor:package-app") || hasWidget(state, "editor:console-copy") {
 		t.Fatal("the Start screen offers what only a project can do")
 	}
-	app.click(app.widget(state, "editor:start-use"))
+	app.click(app.widget(state, "editor:start-new"))
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open })
 	app.typeInto(app.widget(state, "editor:new-name"), "Journey")
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return !findConstructorWidget(s, "editor:new-create").Disabled })

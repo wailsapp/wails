@@ -777,6 +777,7 @@ func (f *startFixture) withTutorials(t *testing.T) {
 		f.e.start.Templates = append(f.e.start.Templates, StartTemplate{Name: u.template, Title: u.title, Description: u.summary, View: view, Tutorial: true})
 	}
 	f.e.start.dirty = true
+	f.e.start.focused = false // as a page first built with them gives the focus
 }
 
 func TestSomeoneNewIsShownTheFirstTutorialAndNothingPopsUp(t *testing.T) {
@@ -790,18 +791,15 @@ func TestSomeoneNewIsShownTheFirstTutorialAndNothingPopsUp(t *testing.T) {
 	if f.e.tour.active || !f.e.widgets[tourLayer].Hidden {
 		t.Fatal("something popped up over the Start screen")
 	}
-	if got := f.e.start.Templates[f.e.start.selected]; !got.Tutorial || got.Name != tutorials[0].template {
-		t.Fatalf("chosen first: %+v", got)
-	}
 	for _, u := range tutorials {
 		if _, ok := f.e.UI.Lookup("editor:start-tutorial:" + u.id); !ok {
 			t.Fatalf("%s is not listed", u.id)
 		}
 	}
-	if w, _ := f.e.UI.Lookup("editor:start-use"); w == nil || w.Text != "Start tutorial" {
+	if w, _ := f.e.UI.Lookup("editor:start-first-tutorial"); w == nil || w.Text != "Start the first tutorial" || f.e.UI.Focused() != w.ID {
 		t.Fatalf("the button is %+v", w)
 	}
-	f.press(t, "editor:start-use")
+	f.press(t, "editor:start-first-tutorial")
 	f.e.Tick()
 	if len(asked) != 1 || asked[0].Template != tutorials[0].template || !strings.Contains(asked[0].Folder, tutorialFolder) {
 		t.Fatalf("asked %+v", asked)
@@ -839,11 +837,16 @@ func TestAFinishedTutorialIsTickedAndCanBeDoneAgain(t *testing.T) {
 	if f.e.tour.active || !f.e.widgets[tourLayer].Hidden {
 		t.Fatal("it came back")
 	}
-	f.press(t, "editor:start-tutorial:"+tutorials[0].id)
-	if w, _ := f.e.UI.Lookup("editor:start-use"); w == nil || w.Text != "Start again" {
-		t.Fatalf("the button is %+v", w)
+	if w, _ := f.e.UI.Lookup("editor:start-tutorial-done:" + tutorials[0].id); w == nil {
+		t.Fatal("the finished tutorial is not ticked")
 	}
-	f.press(t, "editor:start-use")
+	if w, _ := f.e.UI.Lookup("editor:start-tutorial-state:" + tutorials[0].id); w == nil || !strings.HasPrefix(w.Text, "Done") {
+		t.Fatalf("its card says %+v", w)
+	}
+	if w, _ := f.e.UI.Lookup("editor:start-first-tutorial"); w == nil || w.Text != "Start the next tutorial" {
+		t.Fatalf("the welcome offers %+v", w)
+	}
+	f.press(t, "editor:start-tutorial:"+tutorials[0].id)
 	f.e.Tick()
 	if asked != 1 {
 		t.Fatalf("asked %d times", asked)
