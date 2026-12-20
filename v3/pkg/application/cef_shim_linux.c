@@ -264,7 +264,7 @@ int wails_cef_initialize(int argc, char** argv, const char* subprocess_path,
   // initialisation with "Invalid file descriptor to ICU data received".
 
   // A NULL cef_app_t here reports success and then traps at browser creation.
-  return cef_initialize(&args, &settings, app_create(), NULL);
+  return wails_cef_initialize_keeping_signals(&args, &settings, app_create());
 }
 
 

@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "include/capi/cef_app_capi.h"
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_browser_capi.h"
 #include "include/capi/cef_client_capi.h"
@@ -85,6 +86,18 @@ static inline void set_str(cef_string_t* dest, const char* src) {
   (obj)->base.base.release = prefix##_release;         \
   (obj)->base.base.has_one_ref = prefix##_has_one_ref; \
   (obj)->base.base.has_at_least_one_ref = prefix##_has_at_least_one_ref;
+
+// --- starting CEF (cef_shim_browser.c) --------------------------------------
+
+#ifndef _WIN32
+// cef_initialize, without its effect on SIGINT, SIGTERM and SIGHUP. Chromium
+// installs handlers of its own, also if disable_signal_handlers is set. The
+// handler Wails had installed then never runs, nor do the shutdown hooks of the
+// application.
+int wails_cef_initialize_keeping_signals(const cef_main_args_t* args,
+                                         const cef_settings_t* settings,
+                                         cef_app_t* app);
+#endif
 
 // --- windows and their browsers (cef_shim_browser.c) -----------------------
 

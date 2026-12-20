@@ -2,6 +2,10 @@
 
 #include "cef_shim_common.h"
 
+#ifndef _WIN32
+#include <signal.h>
+#endif
+
 #include "include/capi/cef_app_capi.h"
 #include "include/capi/cef_frame_capi.h"
 #include "include/capi/cef_life_span_handler_capi.h"
@@ -13,6 +17,21 @@ extern void goCefBrowserCreated(unsigned int window_id);
 extern void goCefLoadEnd(unsigned int window_id);
 extern void goCefWindowShouldClose(unsigned int window_id);
 
+
+// --- starting -------------------------------------------------------------
+
+#ifndef _WIN32
+int wails_cef_initialize_keeping_signals(const cef_main_args_t* args,
+                                         const cef_settings_t* settings,
+                                         cef_app_t* app) {
+  static const int signals[] = {SIGINT, SIGTERM, SIGHUP};
+  struct sigaction kept[3];
+  for (int i = 0; i < 3; i++) sigaction(signals[i], NULL, &kept[i]);
+  int ok = cef_initialize(args, settings, app, NULL);
+  for (int i = 0; i < 3; i++) sigaction(signals[i], &kept[i], NULL);
+  return ok;
+}
+#endif
 
 // --- quitting -------------------------------------------------------------
 

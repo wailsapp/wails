@@ -504,7 +504,7 @@ int wails_cef_initialize(int argc, char** argv, const char* framework_dir,
   set_str(&settings.browser_subprocess_path, subprocess_path);
   set_str(&settings.root_cache_path, cache_path);
 
-  return cef_initialize(&main_args, &settings, app_create(), NULL);
+  return wails_cef_initialize_keeping_signals(&main_args, &settings, app_create());
 }
 
 
