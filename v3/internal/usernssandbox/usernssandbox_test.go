@@ -205,7 +205,10 @@ func TestBlockedNeedsProof(t *testing.T) {
 		{failed + "Cannot allocate memory", none, Unknown},
 		{failed + "No space left on device", nil, Unknown},
 		{failed + "No space left on device", none, Blocked},
+		{failed + "nesting depth or /proc/sys/user/max_*_namespaces exceeded (ENOSPC)", nil, Unknown},
+		{failed + "nesting depth or /proc/sys/user/max_*_namespaces exceeded (ENOSPC)", none, Blocked},
 		{failed + "Operation not permitted", nil, Blocked},
+		{"bwrap: setting up uid map: Invalid argument", nil, Unknown},
 		{"bwrap: No permissions to creating new namespace, likely because the kernel does not allow non-privileged user namespaces.", nil, Blocked},
 		{"bwrap: setting up uid map: Permission denied", nil, Blocked},
 	} {

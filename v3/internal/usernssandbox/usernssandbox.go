@@ -147,16 +147,14 @@ const noUserNamespaces = "user.max_user_namespaces = 0"
 func deniesNamespace(output string, reasons []string) bool {
 	output = strings.ToLower(output)
 	has := func(text string) bool { return strings.Contains(output, text) }
-	switch {
-	case has("uid map"), has("gid map"):
-		return true
-	case !has("namespace") && !has("userns"):
+	if !has("uid map") && !has("gid map") && !has("namespace") && !has("userns") {
 		return false
-	case has("permission"), has("not permitted"):
+	}
+	if has("permission") || has("not permitted") {
 		return true
 	}
-	// The kernel's answer when the limit on namespaces is reached.
-	return has("no space left on device") && slices.Contains(reasons, noUserNamespaces)
+	// The limit on namespaces is reached: the kernel's text, or bwrap's own.
+	return (has("no space left on device") || has("enospc")) && slices.Contains(reasons, noUserNamespaces)
 }
 
 // Check reports whether WebKitGTK's sandbox is likely to fail. It is cheap when
