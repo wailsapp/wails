@@ -327,20 +327,25 @@ func (w *Window) WndProc(msg uint32, wparam, lparam uintptr) uintptr {
 	switch msg {
 	case w32.WM_ENABLE:
 		if wparam == 0 {
+			// A new modal cycle (another dialog opening) supersedes any
+			// deferred request from the previous one.
 			w.deferredFocus.cancel()
 		} else {
-			w.restoreDeferredFocus(msg)
+			w.restoreDeferredFocus()
 		}
 	case w32.WM_ACTIVATE:
 		if isInactiveActivation(wparam) {
+			// The window lost activation; a deferred request must not pull
+			// focus back when it is no longer the active window.
 			w.deferredFocus.cancel()
 		} else {
-			w.restoreDeferredFocus(msg)
+			w.restoreDeferredFocus()
 		}
 	case w32.WM_KILLFOCUS:
+		// Focus went elsewhere; do not replay the old request later.
 		w.deferredFocus.cancel()
 	case w32.WM_NULL:
-		w.restoreDeferredFocus(msg)
+		w.restoreDeferredFocus()
 	}
 
 	return result

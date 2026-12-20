@@ -162,38 +162,33 @@ func TestFocusDeferralRecheckAfterRetry(t *testing.T) {
 		name                         string
 		pending                      bool
 		enabled, focused, foreground bool
-		msg                          uint32
 		want                         bool
 	}{
 		{
 			name:    "focused but not foreground waits for the next message",
-			pending: true, enabled: true, focused: true, foreground: false, msg: w32.WM_ENABLE, want: true,
-		},
-		{
-			name:    "the posted recheck does not post another message",
-			pending: true, enabled: true, focused: true, foreground: false, msg: w32.WM_NULL, want: false,
+			pending: true, enabled: true, focused: true, foreground: false, want: true,
 		},
 		{
 			name:    "already foreground needs no recheck",
-			pending: true, enabled: true, focused: true, foreground: true, msg: w32.WM_ENABLE, want: false,
+			pending: true, enabled: true, focused: true, foreground: true, want: false,
 		},
 		{
 			name:    "not focused needs no recheck",
-			pending: true, enabled: true, focused: false, foreground: false, msg: w32.WM_ENABLE, want: false,
+			pending: true, enabled: true, focused: false, foreground: false, want: false,
 		},
 		{
 			name:    "disabled needs no recheck",
-			pending: true, enabled: false, focused: true, foreground: false, msg: w32.WM_ENABLE, want: false,
+			pending: true, enabled: false, focused: true, foreground: false, want: false,
 		},
 		{
 			name:    "no pending request needs no recheck",
-			pending: false, enabled: true, focused: true, foreground: false, msg: w32.WM_ENABLE, want: false,
+			pending: false, enabled: true, focused: true, foreground: false, want: false,
 		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			d := focusDeferral{pending: tt.pending}
-			if got := d.recheckAfterRetry(tt.enabled, tt.focused, tt.foreground, tt.msg); got != tt.want {
+			if got := d.recheckAfterRetry(tt.enabled, tt.focused, tt.foreground); got != tt.want {
 				t.Errorf("recheckAfterRetry() = %v, want %v", got, tt.want)
 			}
 		})
@@ -204,21 +199,12 @@ func TestFocusDeferralRechecksAreBounded(t *testing.T) {
 	var d focusDeferral
 	d.request(false)
 
-	// The posted WM_NULL is the re-check itself; it must not consume the budget
-	// or ask for another message.
-	if d.recheckAfterRetry(true, true, false, w32.WM_NULL) {
-		t.Fatal("WM_NULL requested another re-check")
-	}
-	if d.rechecks != 0 {
-		t.Fatal("WM_NULL consumed a re-check")
-	}
-
 	for i := 0; i < maxFocusRechecks; i++ {
-		if !d.recheckAfterRetry(true, true, false, w32.WM_ACTIVATE) {
+		if !d.recheckAfterRetry(true, true, false) {
 			t.Fatalf("re-check %d was not requested", i+1)
 		}
 	}
-	if d.recheckAfterRetry(true, true, false, w32.WM_ACTIVATE) {
+	if d.recheckAfterRetry(true, true, false) {
 		t.Fatal("re-check was requested past the bound")
 	}
 	if d.pending {
@@ -227,7 +213,7 @@ func TestFocusDeferralRechecksAreBounded(t *testing.T) {
 
 	// A new focus request starts a fresh budget.
 	d.request(false)
-	if !d.recheckAfterRetry(true, true, false, w32.WM_ENABLE) {
+	if !d.recheckAfterRetry(true, true, false) {
 		t.Fatal("a new request did not get a fresh re-check budget")
 	}
 }
