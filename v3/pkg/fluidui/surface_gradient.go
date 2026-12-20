@@ -133,13 +133,30 @@ func cachedGradientBitmap(g *Gradient, box Rect, scale float64) *Bitmap {
 // FillGradient paints a gradient over a rounded box, as Fill paints one colour. Its
 // coordinates are the box's, X0..X1 and Y0..Y1 from 0 to 1 across it for a linear one.
 func (r *Renderer) FillGradient(b Rect, radius float64, g Gradient) error {
+	if r.gpuGradient(b, SurfaceStyle{Radius: radius, Fill: Paint{Gradient: &g}}) {
+		return nil
+	}
 	return r.fillGradient(b, radius, &g)
 }
 
 // BorderGradient strokes a rounded box's border with a gradient, as Border does with
 // one colour.
 func (r *Renderer) BorderGradient(b Rect, radius, width float64, g Gradient) error {
+	if width > 0 && r.gpuGradient(b, SurfaceStyle{Radius: radius, BorderWidth: width, Border: Paint{Gradient: &g}}) {
+		return nil
+	}
 	return r.strokeGradient(b, radius, width, &g)
+}
+
+// gpuGradient has a GPU work a gradient out as it draws it, as it does a surface's. The
+// picture fillGradient makes is for a renderer with no GPU: made again for every size a
+// box passes through, a window being resized would make one a frame, pixel by pixel.
+func (r *Renderer) gpuGradient(b Rect, style SurfaceStyle) bool {
+	backend, ok := r.gpu.(SurfaceBackend)
+	if !ok || !validRenderBounds(b) || validateSurface(&style) != nil {
+		return false
+	}
+	return backend.DrawSurface(b, style)
 }
 
 // fillGradient paints g over a rounded box.
