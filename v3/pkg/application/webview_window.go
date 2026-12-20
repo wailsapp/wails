@@ -1808,29 +1808,25 @@ func (w *WebviewWindow) SetEnabled(enabled bool) {
 }
 
 func (w *WebviewWindow) processKeyBinding(acceleratorString string) bool {
-	// Check menu bindings
-	if w.menuBindings != nil {
-		w.menuBindingsLock.RLock()
-		defer w.menuBindingsLock.RUnlock()
-		// A disabled item's shortcut does nothing, as its greyed-out row does.
-		if menuItem := w.menuBindings[acceleratorString]; menuItem != nil && menuItem.Enabled() {
-			menuItem.handleClick()
-			return true
-		}
+	// Nothing runs while a lock is held: a callback may change the bindings.
+	w.menuBindingsLock.RLock()
+	menuItem := w.menuBindings[acceleratorString]
+	w.menuBindingsLock.RUnlock()
+	// A disabled item's shortcut does nothing, as its greyed-out row does.
+	if menuItem != nil && menuItem.Enabled() {
+		menuItem.handleClick()
+		return true
 	}
 
-	// Check key bindings
-	if w.keyBindings != nil {
-		w.keyBindingsLock.RLock()
-		defer w.keyBindingsLock.RUnlock()
-		if callback := w.keyBindings[acceleratorString]; callback != nil {
-			// Execute callback
-			go func() {
-				defer handlePanic()
-				callback(w)
-			}()
-			return true
-		}
+	w.keyBindingsLock.RLock()
+	callback := w.keyBindings[acceleratorString]
+	w.keyBindingsLock.RUnlock()
+	if callback != nil {
+		go func() {
+			defer handlePanic()
+			callback(w)
+		}()
+		return true
 	}
 
 	return globalApplication.KeyBinding.Process(acceleratorString, w)
