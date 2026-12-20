@@ -104,6 +104,7 @@ func (d *focusDeferral) recheckAfterRetry(enabled, focused, foreground bool) boo
 	}
 	if d.rechecks >= maxFocusRechecks {
 		d.pending = false
+		log.Printf("Dropping deferred WebView focus after %d re-checks", maxFocusRechecks)
 		return false
 	}
 	d.rechecks++
