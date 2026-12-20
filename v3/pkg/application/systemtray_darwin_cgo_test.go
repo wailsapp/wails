@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server && !purego
+//go:build darwin && !ios && !server && !purego && !cef
 
 package application
 
@@ -11,7 +11,8 @@ import (
 // TestStatusItemControllerObjCClassName verifies that the cgo system tray
 // controller class is registered with a Wails-prefixed Objective-C class name
 // rather than the unprefixed StatusItemController name (which collides with
-// Chromium / CEF's StatusItemController at runtime).
+// Chromium / CEF's StatusItemController at runtime). A CEF build does not run
+// it: there, Chromium's own class is expected to be registered.
 func TestStatusItemControllerObjCClassName(t *testing.T) {
 	if cls := objc.GetClass("WailsStatusItemController"); cls == 0 {
 		t.Fatal("Objective-C class WailsStatusItemController is not registered")

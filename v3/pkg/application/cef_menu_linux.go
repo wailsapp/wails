@@ -44,6 +44,8 @@ type cefMenu struct {
 }
 
 func (m *cefMenu) update() {
+	defer refreshSystemTrayMenus(m.menu)
+
 	m.rebuild()
 	// A menu already on screen has to be re-attached: the menu bar widget was
 	// built from the model that has just been thrown away.
