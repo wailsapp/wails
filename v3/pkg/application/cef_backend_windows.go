@@ -78,7 +78,7 @@ func resolveCefPaths(appName string) (cefPaths, error) {
 		subprocess: exe,
 		resources:  dir,
 		locales:    filepath.Join(dir, "locales"),
-		cachePath:  filepath.Join(cache, appName, "cef"),
+		cachePath:  cefProfilePath(cache, appName),
 	}, nil
 }
 

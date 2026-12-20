@@ -87,7 +87,7 @@ func resolveCefPaths(appName string) (cefPaths, error) {
 		// The subprocesses are this same executable. init() above hands them
 		// to CEF before Wails starts, so no second binary is needed.
 		subprocess: exe,
-		cachePath:  filepath.Join(cache, appName, "cef"),
+		cachePath:  cefProfilePath(cache, appName),
 	}, nil
 }
 
@@ -205,7 +205,6 @@ func (c *cefApp) runMessageLoop() error {
 func (c *cefApp) quitMessageLoop(force bool) {
 	C.wails_cef_quit_message_loop(cefBool(force))
 }
-
 
 // dispatchOnMainThread schedules the stored function on the main thread, by
 // posting to the GMainContext the CEF message loop is servicing.

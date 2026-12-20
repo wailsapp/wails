@@ -93,7 +93,7 @@ func resolveCefPaths(appName string) (cefPaths, error) {
 		mainBundle:   filepath.Dir(contents),
 		frameworkDir: filepath.Join(frameworks, "Chromium Embedded Framework.framework"),
 		subprocess:   filepath.Join(frameworks, helperName+".app", "Contents", "MacOS", helperName),
-		cachePath:    filepath.Join(cache, appName, "cef"),
+		cachePath:    cefProfilePath(cache, appName),
 	}, nil
 }
 

@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strings"
 )
 
 // cefProfileLimit is how many copies of an application can each have a profile
@@ -15,6 +17,32 @@ const cefProfileLimit = 100
 // cefProfileLock keeps the profile lock open. The operating system drops the
 // lock when the process ends, however it ends, so nothing has to release it.
 var cefProfileLock *os.File
+
+// cefDeviceName matches names that mean a device on Windows, with or without an
+// extension.
+var cefDeviceName = regexp.MustCompile(`(?i)^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$`)
+
+// cefProfilePath is the directory, below the user's cache directory, for the
+// profile of the application called appName. A name can hold characters that a
+// file name cannot. The rules of Windows are the strictest, and apply everywhere.
+func cefProfilePath(cache, appName string) string {
+	dir := strings.Map(func(r rune) rune {
+		if r < ' ' || strings.ContainsRune(`<>:"/\|?*`, r) {
+			return '-'
+		}
+		return r
+	}, appName)
+	// Windows drops a dot or a space at the end. This also leaves nothing of
+	// "." and "..", which name other directories.
+	dir = strings.TrimRight(dir, ". ")
+	if dir == "" {
+		dir = "wails"
+	}
+	if cefDeviceName.MatchString(dir) {
+		dir = "_" + dir
+	}
+	return filepath.Join(cache, dir, "cef")
+}
 
 // claimCefProfile returns a profile directory that no other running copy of the
 // application uses.

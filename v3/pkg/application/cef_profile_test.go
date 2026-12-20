@@ -58,3 +58,21 @@ func TestCefProfileWithoutLockingIsStillUsable(t *testing.T) {
 		t.Errorf("got %q with lock %v, want %q without one", dir, lock, base)
 	}
 }
+
+func TestProfilePathIsOneDirectoryBelowTheCache(t *testing.T) {
+	for name, want := range map[string]string{
+		"My App":       "My App",
+		"Acme: Editor": "Acme- Editor",
+		`a/b\c`:        "a-b-c",
+		"..":           "wails",
+		"":             "wails",
+		"Notes.":       "Notes",
+		"Café":         "Café",
+		"NUL.txt":      "_NUL.txt",
+		"Console":      "Console",
+	} {
+		if got := cefProfilePath("cache", name); got != filepath.Join("cache", want, "cef") {
+			t.Errorf("%q: got %q, want the directory %q", name, got, want)
+		}
+	}
+}
