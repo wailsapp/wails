@@ -508,6 +508,22 @@ int wails_cef_initialize(int argc, char** argv, const char* framework_dir,
 }
 
 
+void wails_cef_stop_application(void) {
+  if (![NSApp isRunning]) return;
+  [NSApp stop:nil];
+  // It only looks whether it has to stop after it has handled an event.
+  [NSApp postEvent:[NSEvent otherEventWithType:NSEventTypeApplicationDefined
+                                      location:NSZeroPoint
+                                 modifierFlags:0
+                                     timestamp:0
+                                  windowNumber:0
+                                       context:nil
+                                       subtype:0
+                                         data1:0
+                                         data2:0]
+           atStart:NO];
+}
+
 void wails_cef_dispatch(unsigned int id) {
   // Blocks posted to the main dispatch queue are not delivered while AppKit
   // runs a nested modal loop - an open menu, or an alert with no parent window

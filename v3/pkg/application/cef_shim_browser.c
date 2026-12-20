@@ -74,10 +74,17 @@ void wails_cef_shutdown(void) {
   cef_shutdown();
 }
 
+static void stop_message_loop(void) {
+  cef_quit_message_loop();
+#ifdef __APPLE__
+  wails_cef_stop_application();
+#endif
+}
+
 static void quit_if_done(void) {
   if (quitting && loop_running && live_browsers == NULL &&
       creating_browsers == 0) {
-    cef_quit_message_loop();
+    stop_message_loop();
   }
 }
 
@@ -90,7 +97,7 @@ static void close_browser(cef_browser_t* browser) {
 
 void wails_cef_quit_message_loop(int force) {
   if (force) {
-    if (loop_running) cef_quit_message_loop();
+    if (loop_running) stop_message_loop();
     return;
   }
   quitting = 1;

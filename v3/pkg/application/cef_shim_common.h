@@ -105,6 +105,14 @@ static inline void set_str(cef_string_t* dest, const char* src) {
 int wails_cef_initialize_keeping_signals(const cef_main_args_t* args,
                                          const cef_settings_t* settings,
                                          cef_app_t* app);
+
+#ifdef __APPLE__
+// Stops the NSApplication that CEF runs its message loop in, if CEF did not.
+// After cef_quit_message_loop it normally has stopped. But CEF leaves it running
+// while a message dialog is open, and sometimes when another copy of the
+// application has crashed. Then the process would never end.
+void wails_cef_stop_application(void);
+#endif
 #endif
 
 // --- windows and their browsers (cef_shim_browser.c) -----------------------
