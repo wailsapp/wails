@@ -45,6 +45,11 @@ type Window struct {
 	// 此标志用于防止无边框窗口在最小化/恢复过程中的不必要重绘
 	// Reference: https://github.com/wailsapp/wails/issues/3951
 	isMinimizing bool
+
+	// deferredFocus records a WM_SETFOCUS that arrived while the window was
+	// disabled (a modal dialog disables the window that owns it) so it can be
+	// replayed once the window is enabled and active again.
+	deferredFocus focusDeferral
 }
 
 func NewWindow(parent winc.Controller, appoptions *options.App, versionInfo *operatingsystem.WindowsVersionInfo, chromium *edge.Chromium) *Window {
@@ -314,7 +319,28 @@ func (w *Window) WndProc(msg uint32, wparam, lparam uintptr) uintptr {
 			}
 		}
 	}
-	return w.Form.WndProc(msg, wparam, lparam)
+	result := w.Form.WndProc(msg, wparam, lparam)
+
+	switch msg {
+	case w32.WM_ENABLE:
+		if wparam == 0 {
+			w.deferredFocus.cancel()
+		} else {
+			w.restoreDeferredFocus(msg)
+		}
+	case w32.WM_ACTIVATE:
+		if isInactiveActivation(wparam) {
+			w.deferredFocus.cancel()
+		} else {
+			w.restoreDeferredFocus(msg)
+		}
+	case w32.WM_KILLFOCUS:
+		w.deferredFocus.cancel()
+	case w32.WM_NULL:
+		w.restoreDeferredFocus(msg)
+	}
+
+	return result
 }
 
 func (w *Window) IsMaximised() bool {

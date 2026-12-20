@@ -1040,7 +1040,7 @@ func (f *Frontend) ShowWindow() {
 }
 
 func (f *Frontend) onFocus(arg *winc.Event) {
-	f.chromium.Focus()
+	f.mainWindow.handleSetFocus()
 }
 
 func (f *Frontend) startSecondInstanceProcessor() {
