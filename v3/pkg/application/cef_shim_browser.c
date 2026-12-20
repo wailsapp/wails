@@ -65,6 +65,12 @@ void wails_cef_run_message_loop(void) {
   loop_running = 1;
   cef_run_message_loop();
   loop_running = 0;
+#ifdef _WIN32
+  // Take back what stop_message_loop posted, or cef_shutdown can find it.
+  MSG msg;
+  while (PeekMessageW(&msg, NULL, WM_QUIT, WM_QUIT, PM_REMOVE)) {
+  }
+#endif
 }
 
 void wails_cef_shutdown(void) {
@@ -76,8 +82,11 @@ void wails_cef_shutdown(void) {
 
 static void stop_message_loop(void) {
   cef_quit_message_loop();
-#ifdef __APPLE__
+#if defined(__APPLE__)
   wails_cef_stop_application();
+#elif defined(_WIN32)
+  // A message dialog has a loop of its own, inside that of CEF. This ends it.
+  PostQuitMessage(0);
 #endif
 }
 
