@@ -35,8 +35,15 @@ func moveWebViewFocus(controller webViewFocusController, logf func(format string
 // focusDeferral remembers a focus request that arrived while the host window
 // was disabled, so it can be honoured once the window can take focus again.
 type focusDeferral struct {
-	pending bool
+	pending  bool
+	rechecks int
 }
+
+// maxFocusRechecks bounds how many times a deferred request may ask for a
+// WM_NULL re-check. The window's foreground state can lag behind the
+// activation messages, but a window that never becomes foreground must not
+// keep the request alive forever.
+const maxFocusRechecks = 2
 
 // request records a WM_SETFOCUS and reports whether the WebView should be
 // focused immediately. While the window is disabled the request is kept.
@@ -45,9 +52,11 @@ func (d *focusDeferral) request(enabled bool) bool {
 		// A modal dialog disables the window it owns, but Windows can still
 		// deliver WM_SETFOCUS to that window before re-enabling it.
 		d.pending = true
+		d.rechecks = 0
 		return false
 	}
 	d.pending = false
+	d.rechecks = 0
 	return true
 }
 
@@ -57,7 +66,9 @@ func (d *focusDeferral) request(enabled bool) bool {
 // A request is dropped once focus has moved to another window so that it
 // cannot pull focus back later. It is kept while the window is focused but
 // not yet the foreground window, because the foreground window can still be
-// the dialog that is closing.
+// the dialog that is closing. focused means the host window itself holds
+// focus; if one of its children already has it, the WebView already has it
+// too and clearing the request is correct.
 func (d *focusDeferral) retry(enabled, focused, foreground bool) bool {
 	if !d.pending || !enabled {
 		return false
@@ -77,13 +88,24 @@ func (d *focusDeferral) retry(enabled, focused, foreground bool) bool {
 // again after the current message has been dispatched. A window that is
 // focused but not yet foreground may still have the closing dialog as the
 // foreground window; the posted WM_NULL re-check must not post another one.
+// After maxFocusRechecks re-checks the request is dropped so it cannot stay
+// pending forever.
 func (d *focusDeferral) recheckAfterRetry(enabled, focused, foreground bool, msg uint32) bool {
-	return d.pending && enabled && focused && !foreground && msg != w32.WM_NULL
+	if !d.pending || !enabled || !focused || foreground || msg == w32.WM_NULL {
+		return false
+	}
+	if d.rechecks >= maxFocusRechecks {
+		d.pending = false
+		return false
+	}
+	d.rechecks++
+	return true
 }
 
 // cancel drops a deferred request.
 func (d *focusDeferral) cancel() {
 	d.pending = false
+	d.rechecks = 0
 }
 
 // isInactiveActivation reports whether a WM_ACTIVATE wParam describes the
@@ -120,6 +142,7 @@ func (w *Window) restoreDeferredFocus(msg uint32) {
 		// once more after the current message has been dispatched.
 		if !w32.PostMessage(w.Handle(), w32.WM_NULL, 0, 0) {
 			log.Printf("Unable to post WM_NULL to retry deferred WebView focus")
+			w.deferredFocus.cancel()
 		}
 	}
 }
@@ -133,6 +156,7 @@ func (w *Window) focusWebView() {
 	}
 	controller := w.chromium.GetController()
 	if controller == nil {
+		log.Printf("Unable to focus the WebView: controller is not available")
 		return
 	}
 	moveWebViewFocus(controller, log.Printf)

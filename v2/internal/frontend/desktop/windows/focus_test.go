@@ -200,6 +200,38 @@ func TestFocusDeferralRecheckAfterRetry(t *testing.T) {
 	}
 }
 
+func TestFocusDeferralRechecksAreBounded(t *testing.T) {
+	var d focusDeferral
+	d.request(false)
+
+	// The posted WM_NULL is the re-check itself; it must not consume the budget
+	// or ask for another message.
+	if d.recheckAfterRetry(true, true, false, w32.WM_NULL) {
+		t.Fatal("WM_NULL requested another re-check")
+	}
+	if d.rechecks != 0 {
+		t.Fatal("WM_NULL consumed a re-check")
+	}
+
+	for i := 0; i < maxFocusRechecks; i++ {
+		if !d.recheckAfterRetry(true, true, false, w32.WM_ACTIVATE) {
+			t.Fatalf("re-check %d was not requested", i+1)
+		}
+	}
+	if d.recheckAfterRetry(true, true, false, w32.WM_ACTIVATE) {
+		t.Fatal("re-check was requested past the bound")
+	}
+	if d.pending {
+		t.Fatal("request stayed pending after its re-check budget was exhausted")
+	}
+
+	// A new focus request starts a fresh budget.
+	d.request(false)
+	if !d.recheckAfterRetry(true, true, false, w32.WM_ENABLE) {
+		t.Fatal("a new request did not get a fresh re-check budget")
+	}
+}
+
 func TestFocusWebViewWithoutControllerIsNoOp(t *testing.T) {
 	w := &Window{}
 	w.focusWebView()
