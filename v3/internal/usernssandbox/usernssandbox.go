@@ -153,6 +153,9 @@ func deniesNamespace(output string, reasons []string) bool {
 	if has("permission") || has("not permitted") {
 		return true
 	}
+	if has("uid map") || has("gid map") {
+		return false
+	}
 	// The limit on namespaces is reached: the kernel's text, or bwrap's own.
 	return (has("no space left on device") || has("enospc")) && slices.Contains(reasons, noUserNamespaces)
 }
