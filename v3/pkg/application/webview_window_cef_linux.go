@@ -133,9 +133,6 @@ func (w *cefWebviewWindow) run() {
 		w.setMaxSize(options.MaxWidth, options.MaxHeight)
 	}
 
-	// The window must be on screen before the browser is attached: CEF paints
-	// into an X child of it, and a child of an unmapped window is not shown
-	// when the parent later is.
 	if !options.Hidden {
 		C.wails_cef_window_show(w.handle)
 	}

@@ -73,6 +73,10 @@ typedef struct {
   GtkWidget* area;     // the browser's share of the window
   GtkEventController* keys;
   Window child;        // X child window the browser is parented to
+  int positioned;      // x and y are still to be applied, when it is shown
+  int x, y;
+  int on_top;
+  int max_width, max_height;  // logical pixels, 0 for no limit
   Colormap colormap;   // of that window
   int width, height;
 
@@ -96,6 +100,14 @@ static Display* wails_display(void) {
   GdkDisplay* d = gdk_display_get_default();
   if (d == NULL) return NULL;
   return GDK_DISPLAY_XDISPLAY(d);
+}
+
+// GTK and Wails measure in logical pixels, the X server in physical ones. On a
+// screen with scaling there are window_scale physical pixels to a logical one.
+// Every size or position that goes to or comes from the X server needs this.
+static int window_scale(wails_window_t* w) {
+  int scale = w->window != NULL ? gtk_widget_get_scale_factor(w->window) : 1;
+  return scale > 0 ? scale : 1;
 }
 
 // --- browser process handler and app --------------------------------------
@@ -315,41 +327,93 @@ static Window browser_xid(wails_window_t* w) {
   return xid;
 }
 
-// on_area_resize keeps the X child, and the browser inside it, filling the
-// window. The browser is a plain X child, so it does not follow on its own -
-// was_resized is off-screen rendering only and does nothing here.
-static void on_area_resize(GtkDrawingArea* area, int width, int height,
-                           gpointer user_data) {
-  wails_window_t* w = (wails_window_t*)user_data;
-  if (w == NULL || width <= 0 || height <= 0) return;
-  w->width = width;
-  w->height = height;
-
-  Display* dpy = wails_display();
-  if (dpy == NULL) return;
-
-  // Where the drawing area sits inside the toplevel. With a menu bar above it
-  // that is not the origin any more, and the X child does not follow GTK's
-  // layout on its own.
+// area_rect is where the browser goes inside the toplevel, in physical pixels.
+// With a menu bar above it that is not the origin.
+static XRectangle area_rect(wails_window_t* w) {
+  int scale = window_scale(w);
   int x = 0, y = 0;
   graphene_rect_t bounds;
   if (gtk_widget_compute_bounds(w->area, w->window, &bounds)) {
     x = (int)bounds.origin.x;
     y = (int)bounds.origin.y;
   }
+  XRectangle r = {(short)(x * scale), (short)(y * scale),
+                  (unsigned short)(w->width * scale),
+                  (unsigned short)(w->height * scale)};
+  return r;
+}
 
-  if (w->child != 0) {
-    XMoveResizeWindow(dpy, w->child, x, y, width, height);
-  }
+// layout_browser keeps the X child, and the browser inside it, filling the
+// window. The browser is a plain X child, so it does not follow GTK's layout on
+// its own - was_resized is off-screen rendering only and does nothing here.
+static void layout_browser(wails_window_t* w) {
+  Display* dpy = wails_display();
+  if (dpy == NULL || w->child == 0) return;
+  XRectangle r = area_rect(w);
+  XMoveResizeWindow(dpy, w->child, r.x, r.y, r.width, r.height);
   Window bx = browser_xid(w);
-  if (bx != 0) {
-    XMoveResizeWindow(dpy, bx, 0, 0, width, height);
-  }
+  if (bx != 0) XMoveResizeWindow(dpy, bx, 0, 0, r.width, r.height);
   XFlush(dpy);
+}
 
+// apply_max_size gives the window manager the maximum size. GTK4 has no maximum
+// size, and writes size hints without one when it lays out the window, so this
+// runs after each of its frames. The page is drawn by the browser, so GTK has few
+// of them. always is for a limit that has just been changed or removed.
+static void apply_max_size(wails_window_t* w, int always) {
+  if (!always && w->max_width == 0 && w->max_height == 0) return;
+  // GTK itself sets both limits of a window that cannot be resized.
+  if (!gtk_window_get_resizable(GTK_WINDOW(w->window))) return;
+  Display* dpy = wails_display();
+  unsigned long xid = wails_cef_window_xid(w);
+  if (dpy == NULL || xid == 0) return;
+  XSizeHints hints = {0};
+  long supplied = 0;
+  XGetWMNormalHints(dpy, (Window)xid, &hints, &supplied);
+  int scale = window_scale(w);
+  int width = w->max_width > 0 ? w->max_width * scale : G_MAXSHORT;
+  int height = w->max_height > 0 ? w->max_height * scale : G_MAXSHORT;
+  if ((hints.flags & PMaxSize) && hints.max_width == width &&
+      hints.max_height == height) {
+    return;
+  }
+  hints.flags |= PMaxSize;
+  hints.max_width = width;
+  hints.max_height = height;
+  XSetWMNormalHints(dpy, (Window)xid, &hints);
+  XFlush(dpy);
+}
+
+static void on_frame_done(GdkFrameClock* clock, gpointer user_data) {
+  apply_max_size((wails_window_t*)user_data, 0);
+}
+
+// frame_clock is there while the window is realized.
+static GdkFrameClock* frame_clock(wails_window_t* w) {
+  GdkSurface* surface = gtk_native_get_surface(GTK_NATIVE(w->window));
+  return surface != NULL ? gdk_surface_get_frame_clock(surface) : NULL;
+}
+
+static void on_area_resize(GtkDrawingArea* area, int width, int height,
+                           gpointer user_data) {
+  wails_window_t* w = (wails_window_t*)user_data;
+  if (w == NULL || width <= 0 || height <= 0) return;
+  w->width = width;
+  w->height = height;
+  layout_browser(w);
   goCefWindowEvent(w->base.window_id, kEventDidResize);
 }
 
+// The window can have changed size while its browser was being made.
+static void on_browser_created(wails_window_base_t* base) {
+  layout_browser((wails_window_t*)base);
+}
+
+// The window has moved to a screen with another scale.
+static void on_scale_changed(GObject* object, GParamSpec* pspec,
+                             gpointer user_data) {
+  layout_browser((wails_window_t*)user_data);
+}
 
 // --- keyboard -------------------------------------------------------------
 //
@@ -661,56 +725,14 @@ void wails_cef_window_destroy(void* handle) {
     w->focus_source = 0;
   }
   g_signal_handlers_disconnect_by_data(w->window, w);
+  GdkFrameClock* clock = frame_clock(w);
+  if (clock != NULL) g_signal_handlers_disconnect_by_data(clock, w);
   gtk_widget_set_visible(w->window, FALSE);
   wails_window_release(&w->base);
 }
 
-void* wails_cef_window_create(unsigned int window_id, int width, int height,
-                              const char* title, int frameless) {
-  wails_window_t* w = (wails_window_t*)calloc(1, sizeof(wails_window_t));
-  w->base.ref_count = 1;
-  w->base.window_id = window_id;
-  w->base.close_native = close_native;
-  w->base.browser_first = 1;
-  w->width = width > 0 ? width : 800;
-  w->height = height > 0 ? height : 600;
-  w->drag_edge = WAILS_DRAG_IDLE;
-
-  w->window = gtk_window_new();
-  if (title != NULL) gtk_window_set_title(GTK_WINDOW(w->window), title);
-  gtk_window_set_default_size(GTK_WINDOW(w->window), w->width, w->height);
-  if (frameless) gtk_window_set_decorated(GTK_WINDOW(w->window), FALSE);
-
-  // A vertical box so that a menu bar can be put above the browser later. The
-  // drawing area is a layout placeholder: it takes the rest of the window and
-  // its resize signal reports the size and position the browser has to match.
-  w->box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-  gtk_window_set_child(GTK_WINDOW(w->window), w->box);
-
-  w->area = gtk_drawing_area_new();
-  gtk_widget_set_hexpand(w->area, TRUE);
-  gtk_widget_set_vexpand(w->area, TRUE);
-  gtk_box_append(GTK_BOX(w->box), w->area);
-  g_signal_connect(w->area, "resize", G_CALLBACK(on_area_resize), w);
-  g_signal_connect(w->window, "close-request", G_CALLBACK(on_close_request), w);
-  g_signal_connect(w->window, "notify::is-active", G_CALLBACK(on_window_active),
-                   w);
-
-  // Keys are taken at the capture phase, before any GTK widget can claim them,
-  // and forwarded to the browser.
-  GtkEventController* keys = gtk_event_controller_key_new();
-  gtk_event_controller_set_propagation_phase(keys, GTK_PHASE_CAPTURE);
-  g_signal_connect(keys, "key-pressed", G_CALLBACK(on_key_pressed), w);
-  g_signal_connect(keys, "key-released", G_CALLBACK(on_key_released), w);
-  gtk_widget_add_controller(w->window, keys);
-  w->keys = keys;
-
-  return w;
-}
-
-// ensure_child creates the X window the browser is parented to. It can only be
-// made once the toplevel has a surface, so it is deferred until the window is
-// first shown.
+// ensure_child creates the X window the browser is parented to. The toplevel has
+// to be realized.
 static void ensure_child(wails_window_t* w) {
   if (w == NULL || w->child != 0) return;
 
@@ -737,14 +759,8 @@ static void ensure_child(wails_window_t* w) {
   attrs.border_pixel = 0;
   attrs.background_pixel = 0;
 
-  int cx = 0, cy = 0;
-  graphene_rect_t area_bounds;
-  if (gtk_widget_compute_bounds(w->area, w->window, &area_bounds)) {
-    cx = (int)area_bounds.origin.x;
-    cy = (int)area_bounds.origin.y;
-  }
-
-  w->child = XCreateWindow(dpy, top, cx, cy, w->width, w->height, 0,
+  XRectangle r = area_rect(w);
+  w->child = XCreateWindow(dpy, top, r.x, r.y, r.width, r.height, 0,
                            DefaultDepth(dpy, screen), InputOutput,
                            DefaultVisual(dpy, screen),
                            CWColormap | CWBorderPixel | CWBackPixel, &attrs);
@@ -754,11 +770,65 @@ static void ensure_child(wails_window_t* w) {
   XSync(dpy, False);
 }
 
+void* wails_cef_window_create(unsigned int window_id, int width, int height,
+                              const char* title, int frameless) {
+  wails_window_t* w = (wails_window_t*)calloc(1, sizeof(wails_window_t));
+  w->base.ref_count = 1;
+  w->base.window_id = window_id;
+  w->base.close_native = close_native;
+  w->base.browser_first = 1;
+  w->base.browser_created = on_browser_created;
+  w->width = width > 0 ? width : 800;
+  w->height = height > 0 ? height : 600;
+  w->drag_edge = WAILS_DRAG_IDLE;
+
+  w->window = gtk_window_new();
+  if (title != NULL) gtk_window_set_title(GTK_WINDOW(w->window), title);
+  gtk_window_set_default_size(GTK_WINDOW(w->window), w->width, w->height);
+  if (frameless) gtk_window_set_decorated(GTK_WINDOW(w->window), FALSE);
+
+  // A vertical box so that a menu bar can be put above the browser later. The
+  // drawing area is a layout placeholder: it takes the rest of the window and
+  // its resize signal reports the size and position the browser has to match.
+  w->box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+  gtk_window_set_child(GTK_WINDOW(w->window), w->box);
+
+  w->area = gtk_drawing_area_new();
+  gtk_widget_set_hexpand(w->area, TRUE);
+  gtk_widget_set_vexpand(w->area, TRUE);
+  gtk_box_append(GTK_BOX(w->box), w->area);
+  g_signal_connect(w->area, "resize", G_CALLBACK(on_area_resize), w);
+  g_signal_connect(w->window, "close-request", G_CALLBACK(on_close_request), w);
+  g_signal_connect(w->window, "notify::is-active", G_CALLBACK(on_window_active),
+                   w);
+  g_signal_connect(w->window, "notify::scale-factor",
+                   G_CALLBACK(on_scale_changed), w);
+
+  // Keys are taken at the capture phase, before any GTK widget can claim them,
+  // and forwarded to the browser.
+  GtkEventController* keys = gtk_event_controller_key_new();
+  gtk_event_controller_set_propagation_phase(keys, GTK_PHASE_CAPTURE);
+  g_signal_connect(keys, "key-pressed", G_CALLBACK(on_key_pressed), w);
+  g_signal_connect(keys, "key-released", G_CALLBACK(on_key_released), w);
+  gtk_widget_add_controller(w->window, keys);
+  w->keys = keys;
+
+  // The browser needs an X window to live in, also when the window starts
+  // hidden. Realizing makes one without showing it.
+  gtk_widget_realize(w->window);
+  ensure_child(w);
+  GdkFrameClock* clock = frame_clock(w);
+  if (clock != NULL) {
+    g_signal_connect(clock, "after-paint", G_CALLBACK(on_frame_done), w);
+  }
+
+  return w;
+}
+
 int wails_cef_browser_create(void* handle, const char* url) {
   wails_window_t* w = (wails_window_t*)handle;
   if (w == NULL) return 0;
 
-  ensure_child(w);
   if (w->child == 0) return 0;
 
   cef_window_info_t window_info = {0};
@@ -766,6 +836,7 @@ int wails_cef_browser_create(void* handle, const char* url) {
   window_info.parent_window = (cef_window_handle_t)w->child;
   window_info.bounds.x = 0;
   window_info.bounds.y = 0;
+  // CEF scales these itself, so they are logical pixels.
   window_info.bounds.width = w->width;
   window_info.bounds.height = w->height;
   window_info.runtime_style = CEF_RUNTIME_STYLE_ALLOY;
@@ -923,15 +994,25 @@ void wails_cef_window_set_position(void* handle, int x, int y) {
   wails_window_t* w = (wails_window_t*)handle;
   Display* dpy = wails_display();
   if (w == NULL || dpy == NULL) return;
+  if (!gtk_widget_get_mapped(w->window)) {
+    // The window manager places a window when it appears.
+    w->positioned = 1;
+    w->x = x;
+    w->y = y;
+    return;
+  }
   unsigned long xid = wails_cef_window_xid(handle);
   if (xid == 0) return;
-  XMoveWindow(dpy, (Window)xid, x, y);
+  int scale = window_scale(w);
+  XMoveWindow(dpy, (Window)xid, x * scale, y * scale);
   XFlush(dpy);
 }
 
 void wails_cef_window_get_position(void* handle, int* x, int* y) {
-  if (x != NULL) *x = 0;
-  if (y != NULL) *y = 0;
+  wails_window_t* w = (wails_window_t*)handle;
+  if (x != NULL) *x = w != NULL && w->positioned ? w->x : 0;
+  if (y != NULL) *y = w != NULL && w->positioned ? w->y : 0;
+  if (w == NULL || w->positioned) return;
   Display* dpy = wails_display();
   unsigned long xid = wails_cef_window_xid(handle);
   if (dpy == NULL || xid == 0) return;
@@ -943,44 +1024,37 @@ void wails_cef_window_get_position(void* handle, int* x, int* y) {
   int rx = 0, ry = 0;
   if (XTranslateCoordinates(dpy, (Window)xid, DefaultRootWindow(dpy), 0, 0, &rx,
                             &ry, &child)) {
-    if (x != NULL) *x = rx;
-    if (y != NULL) *y = ry;
+    int scale = window_scale(w);
+    if (x != NULL) *x = rx / scale;
+    if (y != NULL) *y = ry / scale;
   }
 }
 
 void wails_cef_window_set_min_size(void* handle, int width, int height) {
   wails_window_t* w = (wails_window_t*)handle;
-  Display* dpy = wails_display();
-  if (w == NULL || dpy == NULL) return;
-  unsigned long xid = wails_cef_window_xid(handle);
-  if (xid == 0) return;
-  XSizeHints hints = {0};
-  hints.flags = PMinSize;
-  hints.min_width = width;
-  hints.min_height = height;
-  XSetWMNormalHints(dpy, (Window)xid, &hints);
-  XFlush(dpy);
+  if (w == NULL) return;
+  // GTK writes the window's size hints itself, from this.
+  gtk_widget_set_size_request(w->window, width > 0 ? width : -1,
+                              height > 0 ? height : -1);
 }
 
 void wails_cef_window_set_max_size(void* handle, int width, int height) {
   wails_window_t* w = (wails_window_t*)handle;
-  Display* dpy = wails_display();
-  if (w == NULL || dpy == NULL) return;
-  unsigned long xid = wails_cef_window_xid(handle);
-  if (xid == 0) return;
-  XSizeHints hints = {0};
-  hints.flags = PMaxSize;
-  hints.max_width = width;
-  hints.max_height = height;
-  XSetWMNormalHints(dpy, (Window)xid, &hints);
-  XFlush(dpy);
+  if (w == NULL) return;
+  w->max_width = width > 0 ? width : 0;
+  w->max_height = height > 0 ? height : 0;
+  apply_max_size(w, 1);
 }
 
 void wails_cef_window_show(void* handle) {
   wails_window_t* w = (wails_window_t*)handle;
   if (w == NULL) return;
   gtk_window_present(GTK_WINDOW(w->window));
-  ensure_child(w);
+  if (w->positioned) {
+    w->positioned = 0;
+    wails_cef_window_set_position(w, w->x, w->y);
+  }
+  if (w->on_top) wails_cef_window_set_always_on_top(w, 1);
 }
 
 void wails_cef_window_hide(void* handle) {
@@ -1089,8 +1163,9 @@ static gboolean drag_tick(gpointer data) {
     return drag_end(w);
   }
 
-  int dx = root_x - w->drag_origin_x;
-  int dy = root_y - w->drag_origin_y;
+  int scale = window_scale(w);
+  int dx = (root_x - w->drag_origin_x) / scale;
+  int dy = (root_y - w->drag_origin_y) / scale;
 
   if (w->drag_edge == WAILS_DRAG_MOVE) {
     wails_cef_window_set_position(w, w->drag_start_x + dx,
@@ -1156,6 +1231,12 @@ void wails_cef_window_set_resizable(void* handle, int resizable) {
 // GTK4 dropped gtk_window_set_keep_above, so always-on-top is asked of the
 // window manager directly through the EWMH state protocol.
 void wails_cef_window_set_always_on_top(void* handle, int on_top) {
+  wails_window_t* w = (wails_window_t*)handle;
+  if (w == NULL) return;
+  // The window manager only listens for a window that is there, and forgets when
+  // the window is hidden, so this is asked for again when it is shown.
+  w->on_top = on_top;
+  if (!gtk_widget_get_mapped(w->window)) return;
   Display* dpy = wails_display();
   unsigned long xid = wails_cef_window_xid(handle);
   if (dpy == NULL || xid == 0) return;
