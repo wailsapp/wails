@@ -25,6 +25,9 @@ type StartTemplate struct {
 	// Layout puts it under Start from a layout: a common shape of application, laid
 	// out ready to fill in.
 	Layout bool
+	// Tutorial is a tutorial's practice project, listed under Tutorials by the
+	// tutorial's name, and made only by starting it.
+	Tutorial bool
 }
 
 // StartScreen is what the host supplies. Creating and opening are the host's,
@@ -61,6 +64,7 @@ type startState struct {
 	StartScreen
 	selected int
 	examples bool // Examples is open
+	chosen   bool // the first selection has been made, which for someone new is a tutorial
 	look     string
 	note     string
 	moved    string            // the project the note offers to fix
@@ -207,7 +211,7 @@ const (
 // startPanels are where the two side panels are drawn, and their contents go.
 func (e *Editor) startPanels(bounds fluidui.Rect) (left, right fluidui.Rect) {
 	top := bounds.Y + e.headerHeight + 1 + 2
-	height := max(100, bounds.H-e.headerHeight-workspaceFoot-3)
+	height := max(100, bounds.H-e.headerHeight-workspaceFoot-3-e.tour.barHeight())
 	left = fluidui.Rect{X: bounds.X + startPanelEdge, Y: top, W: startLeftWidth - startPanelEdge - startPanelGap/2, H: height}
 	right = fluidui.Rect{X: bounds.X + bounds.W - startRightWidth + startPanelGap/2, Y: top, W: startRightWidth - startPanelEdge - startPanelGap/2, H: height}
 	return left, right
@@ -233,6 +237,10 @@ func (e *Editor) layoutStart(bounds fluidui.Rect) {
 func (e *Editor) paintStartPanel(title, icon string) func(*fluidui.Renderer, fluidui.Rect) {
 	glyph, _ := lucide.Lookup(icon)
 	return func(r *fluidui.Renderer, b fluidui.Rect) {
+		title, glyph := title, glyph
+		if title == "Template" && e.start != nil && e.start.selected < len(e.start.Templates) && e.start.Templates[e.start.selected].Tutorial {
+			title, glyph = "Tutorial", lucide.GraduationCap
+		}
 		head := fluidui.Rect{X: b.X, Y: b.Y, W: b.W, H: startHeadTall}
 		if chrome := e.UI.Skin().DockChrome(); chrome != nil && chrome.Frame != nil {
 			chrome.Frame(r, b)
@@ -304,8 +312,47 @@ func (e *Editor) startSection(rows []*fluidui.Widget, id, text string, y float64
 func (e *Editor) buildStart() error {
 	width := float64(startLeftInner - 2*startInset)
 	list := &fluidui.Widget{ID: "editor:start-list", Parent: "editor:start-left", Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(startLeftInner)}}
-	rows, y := e.startSection(nil, "editor:start-recent-title", "Recent projects", 16)
 	recents := e.startRecents()
+	if !e.start.chosen && e.OnTourProject != nil {
+		// Someone new starts with the first tutorial chosen, its steps beside it. Nothing
+		// pops up over the screen to offer it.
+		e.start.chosen = true
+		if at := e.startTutorialIndex(tutorials[0]); len(recents) == 0 && at >= 0 {
+			e.selectStartTemplate(at)
+		}
+	}
+	var rows []*fluidui.Widget
+	y := 16.
+	tutorialRows := func() {
+		if e.OnTourProject == nil || !slices.ContainsFunc(e.start.Templates, func(t StartTemplate) bool { return t.Tutorial }) {
+			return
+		}
+		rows, y = e.startSection(rows, "editor:start-tutorial-title", "Tutorials", y)
+		for _, u := range tutorials {
+			at := e.startTutorialIndex(u)
+			if at < 0 {
+				continue
+			}
+			variant, icon := fluidui.Ghost, lucide.GraduationCap
+			if at == e.start.selected {
+				variant = fluidui.Secondary
+			}
+			if e.tour.done(u.id) {
+				icon = lucide.CircleCheck
+			}
+			rows = append(rows, &fluidui.Widget{ID: "editor:start-tutorial:" + u.id, Parent: list.ID, Kind: fluidui.ButtonKind, Text: u.title, Size: 13, Variant: variant, LabelStart: true, Tooltip: u.summary, Icons: fluidui.IconSlots{Leading: icon}, Flex: absolute(startInset, y, width, startRowHeight), OnEvent: func(ev fluidui.Event) {
+				if ev.Type == fluidui.Click {
+					e.selectStartTemplate(at)
+				}
+			}})
+			y += startRowHeight + 2
+		}
+		y += 16
+	}
+	if len(recents) == 0 {
+		tutorialRows() // someone new learns first
+	}
+	rows, y = e.startSection(rows, "editor:start-recent-title", "Recent projects", y)
 	if len(recents) == 0 {
 		rows = append(rows, &fluidui.Widget{ID: "editor:start-recent-empty", Parent: list.ID, Kind: fluidui.TextKind, Text: "Nothing yet", Size: 12, Flex: absolute(startInset, y, width, startRowHeight)})
 		y += startRowHeight
@@ -335,7 +382,7 @@ func (e *Editor) buildStart() error {
 	rows, y = e.startSection(rows, "editor:start-template-title", "Start from a template", y)
 	templateRows := func(examples, layouts bool, icon lucide.Icon) {
 		for i, template := range e.start.Templates {
-			if template.Example != examples || !examples && template.Layout != layouts {
+			if template.Tutorial || template.Example != examples || !examples && template.Layout != layouts {
 				continue
 			}
 			variant := fluidui.Ghost
@@ -356,6 +403,10 @@ func (e *Editor) buildStart() error {
 		rows, y = e.startSection(rows, "editor:start-layout-title", "Start from a layout", y)
 		templateRows(false, true, lucide.PanelsTopLeft)
 		y += 4
+	}
+	if len(recents) > 0 {
+		y += 12
+		tutorialRows()
 	}
 	if slices.ContainsFunc(e.start.Templates, func(template StartTemplate) bool { return template.Example }) {
 		icon := lucide.ChevronRight
@@ -380,7 +431,7 @@ func (e *Editor) buildStart() error {
 		}
 	}})
 	y += startRowHeight + 2
-	if e.OnTourProject != nil {
+	if r := &e.tour.record; e.OnTourProject != nil && r.running() && folderThere(r.Project) {
 		rows = append(rows, &fluidui.Widget{ID: "editor:start-tour", Parent: list.ID, Kind: fluidui.ButtonKind, Text: e.tour.entry(), Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.GraduationCap}, Flex: absolute(startInset, y, width, startRowHeight), OnEvent: func(ev fluidui.Event) {
 			if ev.Type == fluidui.Click {
 				e.tour.queued = e.StartTour
@@ -417,6 +468,14 @@ func (e *Editor) buildStartDetail() error {
 		}
 		y += 8
 	}
+	if template.Tutorial {
+		if u, ok := e.tutorialFor(template); ok {
+			children, y = e.tutorialDetail(detail.ID, u, children, y, width)
+			detail.Flex.Height = fluidui.Px(y)
+			e.widgets["editor:start-right"].ContentHeight = y
+			return e.UI.Replace(detail.ID, append([]*fluidui.Widget{detail}, children...)...)
+		}
+	}
 	description := paragraphHeight(template.Description, width, 14)
 	children = append(children,
 		&fluidui.Widget{ID: "editor:start-title", Parent: detail.ID, Kind: fluidui.TextKind, Text: template.Title, Size: 22, Weight: 600, Truncate: true, Flex: absolute(startInset, y, width, 32)},
@@ -452,8 +511,55 @@ func paragraphHeight(text string, width, size float64) float64 {
 	return float64(lines) * size * paragraphLeading
 }
 
+// startTutorialIndex is where a tutorial's practice project is among the templates.
+func (e *Editor) startTutorialIndex(u tutorial) int {
+	return slices.IndexFunc(e.start.Templates, func(t StartTemplate) bool { return t.Tutorial && t.Name == u.template })
+}
+
+func (e *Editor) tutorialFor(template StartTemplate) (tutorial, bool) {
+	for _, u := range tutorials {
+		if u.template == template.Name {
+			return u, true
+		}
+	}
+	return tutorial{}, false
+}
+
+// tutorialDetail is a tutorial on the Start screen: what it covers, its steps, and the
+// button that starts it, picks it up where it was left, or starts it again.
+func (e *Editor) tutorialDetail(parent string, u tutorial, children []*fluidui.Widget, y, width float64) ([]*fluidui.Widget, float64) {
+	about := fmt.Sprintf("About %d minutes", u.minutes)
+	if e.tour.done(u.id) {
+		about += " · done"
+	}
+	summary := paragraphHeight(u.summary, width, 14)
+	children = append(children,
+		&fluidui.Widget{ID: "editor:start-title", Parent: parent, Kind: fluidui.TextKind, Text: u.title, Size: 22, Weight: 600, Truncate: true, Flex: absolute(startInset, y, width, 32)},
+		&fluidui.Widget{ID: "editor:start-about", Parent: parent, Kind: fluidui.TextKind, Text: about, Size: 12, Flex: absolute(startInset, y+36, width, 18)},
+		&fluidui.Widget{ID: "editor:start-description", Parent: parent, Kind: fluidui.CustomKind, Text: u.summary, Size: 14, Flex: absolute(startInset, y+62, width, summary), Paint: e.paragraph(u.summary, 14, 400, func() color.NRGBA { return e.Theme.MutedForeground })})
+	y += 62 + summary + 8
+	for i, id := range u.steps {
+		text := fmt.Sprintf("%d. %s", i+1, stepByID(id).title)
+		children = append(children, &fluidui.Widget{ID: fmt.Sprintf("editor:start-step:%d", i), Parent: parent, Kind: fluidui.TextKind, Text: text, Size: 13, Truncate: true, Flex: absolute(startInset, y, width, 22)})
+		y += 24
+	}
+	label := "Start tutorial"
+	switch r := &e.tour.record; {
+	case r.running() && r.Tutorial == u.id && folderThere(r.Project):
+		label = "Continue"
+	case e.tour.done(u.id):
+		label = "Start again"
+	}
+	children = append(children, &fluidui.Widget{ID: "editor:start-use", Parent: parent, Kind: fluidui.ButtonKind, Text: label, Icons: fluidui.IconSlots{Leading: lucide.GraduationCap}, Flex: absolute(startInset, y+16, width, 36), OnEvent: func(ev fluidui.Event) {
+		if ev.Type == fluidui.Click {
+			e.tour.queued = func() { e.StartTutorial(u.id) }
+		}
+	}})
+	return children, y + 16 + 36 + 24
+}
+
 func (e *Editor) selectStartTemplate(index int) {
-	e.start.selected = index
+	e.start.selected, e.start.chosen = index, true
 	e.start.dirty = true
 	if err := e.OpenProject(e.start.Templates[index].View); err != nil {
 		e.start.note = err.Error()

@@ -2,6 +2,7 @@ package stage
 
 import (
 	"errors"
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"image"
 	"math"
@@ -20,7 +21,7 @@ func newScaleResizeTestGame(t *testing.T, initial float64) (*Stage, *float64, *[
 	t.Helper()
 	g, _ := newResizeTestGame(t, 1)
 	create := func(width, height int, scale float64) (*fluidui.Renderer, error) {
-		r, err := fluidui.NewRenderer(int(math.Ceil(float64(width)*scale)), int(math.Ceil(float64(height)*scale)), scale, fluidui.NeutralLight())
+		r, err := testrender.New(int(math.Ceil(float64(width)*scale)), int(math.Ceil(float64(height)*scale)), scale, fluidui.NeutralLight())
 		if err == nil {
 			t.Cleanup(r.Close)
 		}
@@ -62,7 +63,7 @@ func TestScaleResizeSameLogicalSizeRoundTripAndNoUnchangedAllocation(t *testing.
 		if len(*calls) != i+1 || g.Renderer == old || g.Renderer.Scale() != scale {
 			t.Fatalf("density did not commit: calls=%v scale=%g", *calls, g.Renderer.Scale())
 		}
-		if got := g.Renderer.Image().Bounds().Size(); got != image.Pt(int(320*scale), int(240*scale)) {
+		if got := testrender.Size(g.Renderer); got != image.Pt(int(320*scale), int(240*scale)) {
 			t.Fatalf("wrong physical target: %v", got)
 		}
 		if g.Width != 320 || g.Height != 240 || g.UI.Viewport != (fluidui.Rect{W: 320, H: 240}) || !g.needsRasterize() {
@@ -83,7 +84,7 @@ func TestScaleResizeFractionalFactoryRoundsPhysicalDimensionsUp(t *testing.T) {
 	if err := g.flushResize(); err != nil {
 		t.Fatal(err)
 	}
-	if len(*calls) != 1 || (*calls)[0] != (scaleAllocation{321, 241, 1.25}) || g.Renderer.Image().Bounds().Size() != image.Pt(402, 302) {
+	if len(*calls) != 1 || (*calls)[0] != (scaleAllocation{321, 241, 1.25}) || testrender.Size(g.Renderer) != image.Pt(402, 302) {
 		t.Fatalf("fractional density was rounded before the factory: %v", *calls)
 	}
 }
@@ -254,7 +255,7 @@ func TestScaleResizeFailurePreservesUsableRendererAndReports(t *testing.T) {
 			t.Fatal("density allocation error did not reach Update")
 		}
 		old.Clear()
-		if old.Image().Bounds().Size() != image.Pt(320, 240) {
+		if testrender.Size(old) != image.Pt(320, 240) {
 			t.Fatal("density allocation failure closed the old surface")
 		}
 	}
@@ -292,7 +293,7 @@ func TestScaleResizeRejectsReusedOrWrongScaleRenderer(t *testing.T) {
 			t.Fatal("malformed factory error did not reach Update")
 		}
 		old.Clear()
-		if old.Image().Bounds().Size() != image.Pt(320, 240) {
+		if testrender.Size(old) != image.Pt(320, 240) {
 			t.Fatal("rejecting a malformed factory result closed the old renderer")
 		}
 	}

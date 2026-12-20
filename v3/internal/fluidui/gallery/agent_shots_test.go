@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	. "github.com/wailsapp/wails/v3/pkg/fluidui"
 	"github.com/wailsapp/wails/v3/pkg/fluidui/skins"
 	"github.com/wailsapp/wails/v3/pkg/fluidui/syntax"
@@ -21,9 +22,9 @@ type agentShot struct {
 	after         func(t *testing.T, app *UI)
 }
 
-// drawAgentShots paints each shot in both skins, light and dark, on the CPU
-// renderer with its text measurer, as a window does. Set AGENT_SHOTS to a folder
-// to keep the pictures; without it the shots are still drawn and checked.
+// drawAgentShots lays out and draws each shot in both skins, light and dark, with the
+// text measurer a window uses. Set AGENT_SHOTS to a folder, and build with the
+// reference tag, to keep the pictures; without it the shots are still drawn and checked.
 func drawAgentShots(t *testing.T, shots []agentShot) {
 	t.Helper()
 	folder := os.Getenv("AGENT_SHOTS")
@@ -39,7 +40,7 @@ func drawAgentShots(t *testing.T, shots []agentShot) {
 			}
 			for _, shot := range shots {
 				t.Run(name+"/"+mode+"/"+shot.name, func(t *testing.T) {
-					renderer, err := NewRenderer(shot.width, shot.height, 1, theme)
+					renderer, err := testRenderer(shot.width, shot.height, 1, theme)
 					if err != nil {
 						t.Skip("no CPU renderer here: ", err)
 					}
@@ -72,6 +73,9 @@ func drawAgentShots(t *testing.T, shots []agentShot) {
 					app.Draw(renderer)
 					if folder == "" {
 						return
+					}
+					if renderer.GPU() {
+						t.Fatal("AGENT_SHOTS needs the CPU renderer: go test -tags reference")
 					}
 					file, err := os.Create(filepath.Join(folder, name+"-"+mode+"-"+shot.name+".png"))
 					if err != nil {
@@ -179,7 +183,7 @@ func TestPromptInputHeightMatchesItsDrawnLines(t *testing.T) {
 	for _, name := range []string{skins.Borealis, skins.Australis} {
 		family, _ := skins.Lookup(name)
 		for _, width := range []int{300, 420, 640, 900} {
-			renderer, err := NewRenderer(width, 600, 1, family.Light)
+			renderer, err := testrender.New(width, 600, 1, family.Light)
 			if err != nil {
 				t.Skip("no CPU renderer here: ", err)
 			}

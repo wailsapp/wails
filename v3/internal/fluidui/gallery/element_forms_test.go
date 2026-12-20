@@ -883,18 +883,25 @@ func drawForm(t *testing.T, form elementForm, family skins.Family, out string) (
 	if form.prepare != nil {
 		form.prepare(t)
 	}
-	blank, err := NewRenderer(width, height, 1, family.Light)
+	blank, err := testRenderer(width, height, 1, family.Light)
 	if err != nil {
 		t.Skip("no CPU renderer here: ", err)
 	}
 	defer blank.Close()
 	NewUI().Draw(blank)
-	renderer, err := NewRenderer(width, height, 1, family.Light)
+	renderer, err := testRenderer(width, height, 1, family.Light)
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(renderer.Close)
 	app.Draw(renderer)
+	if renderer.GPU() {
+		// Only the reference build has pixels to count.
+		if out != "" {
+			t.Fatal("ELEMENT_FORM_SHOTS needs the CPU renderer: go test -tags reference")
+		}
+		return app, -1
+	}
 	before, frame := blank.Image(), renderer.Image()
 	changed := 0
 	for i := 0; i < len(frame.Pix); i += 4 {
@@ -916,8 +923,9 @@ func drawForm(t *testing.T, form elementForm, family skins.Family, out string) (
 }
 
 // TestElementFormsDrawAndWorkInBothSkins mounts each form in Borealis and
-// Australis, paints it on the CPU renderer and drives it. Set ELEMENT_FORM_SHOTS
-// to a folder to look at the pictures.
+// Australis, draws it and drives it. The reference build paints it on the CPU and
+// checks that it drew something; set ELEMENT_FORM_SHOTS to a folder there to look at
+// the pictures.
 func TestElementFormsDrawAndWorkInBothSkins(t *testing.T) {
 	forms := elementForms()
 	ids := slices.Sorted(maps.Keys(forms))
@@ -935,7 +943,7 @@ func TestElementFormsDrawAndWorkInBothSkins(t *testing.T) {
 					out = filepath.Join(shots, strings.Join([]string{name, id}, "-")+".png")
 				}
 				app, changed := drawForm(t, form, family, out)
-				if changed < 20 {
+				if changed >= 0 && changed < 20 {
 					t.Fatalf("drew only %d pixels", changed)
 				}
 				if form.use != nil {

@@ -146,7 +146,7 @@ func TestMount(t *testing.T) {
 `)
 	cmd := exec.Command("go", "test", ".")
 	cmd.Dir = project
-	cmd.Env = append(os.Environ(), "GOWORK=off", "GOFLAGS=-mod=mod")
+	cmd.Env = childGoEnv()
 	if output, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("%v\n%s", err, visibleBuildOutput(string(output)))
 	}

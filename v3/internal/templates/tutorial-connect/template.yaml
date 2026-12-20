@@ -1,0 +1,11 @@
+name: Connect to Go
+shortname: tutorial-connect
+title: Connect to Go
+author: Wails
+description: A page with a heading, a line of text bound to Go and a button with nothing attached.
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: views/home.view.json
+tutorial: true

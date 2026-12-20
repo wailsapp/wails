@@ -181,16 +181,21 @@ func TestATargetOpensWherePipelineWasAndPackageComesBack(t *testing.T) {
 		t.Fatal("no Pipeline to start with")
 	}
 	before, _ := e.Workspace.ContentBounds(pipelinePanel)
-	pressWidget(t, e, "settings:target:windows:open")
+	// Other targets are the systems this computer is not.
+	other, field := "windows", "nsis.language"
+	if runtime.GOOS == "windows" {
+		other, field = "linux", "linux.maintainer"
+	}
+	pressWidget(t, e, "settings:target:"+other+":open")
 	layoutEditor(t, e, fluidui.Rect{W: 1280, H: 800})
-	if e.targets.page != "windows" {
+	if e.targets.page != other {
 		t.Fatalf("page %q", e.targets.page)
 	}
 	page, shown := e.Workspace.ContentBounds(targetsPanel)
 	if !shown || page.H <= before.H || page.W < 800 {
 		t.Fatalf("the page has %+v, where the Pipeline had %+v", page, before)
 	}
-	lookup(t, e, fieldWidgetID("nsis.language"))
+	lookup(t, e, fieldWidgetID(field))
 	e.OnPackage = func() {}
 	pressWidget(t, e, deployPackage)
 	layoutEditor(t, e, fluidui.Rect{W: 1280, H: 800})

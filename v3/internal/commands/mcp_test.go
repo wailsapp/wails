@@ -26,6 +26,7 @@ func TestResolveMCPRootDefaultsToWorkingDirectory(t *testing.T) {
 }
 
 func TestMCPProjectPathRejectsEscapes(t *testing.T) {
+	needSymlinks(t)
 	root, err := filepath.EvalSymlinks(t.TempDir())
 	require.NoError(t, err)
 	server := &mcpServer{root: root, token: "test"}
@@ -46,6 +47,7 @@ func TestMCPProjectPathRejectsEscapes(t *testing.T) {
 }
 
 func TestMCPProjectPathRejectsSymlinkedParentOfMissingChild(t *testing.T) {
+	needSymlinks(t)
 	root, err := filepath.EvalSymlinks(t.TempDir())
 	require.NoError(t, err)
 	server := &mcpServer{root: root, token: "test"}

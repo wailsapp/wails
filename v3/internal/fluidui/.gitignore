@@ -8,7 +8,6 @@ native/windows/
 __pycache__/
 /render
 /compare
-/skia-probe
 
 /motion
 /motion-render

@@ -3,6 +3,7 @@ package gallery
 import (
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -81,7 +82,7 @@ func TestInspectorPropertyActionsAndBreadcrumbs(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			d := inspectorFixture(t)
 			s := d.inspector
-			r, err := fluidui.NewRenderer(1100, 600, 1, theme)
+			r, err := testrender.New(1100, 600, 1, theme)
 			if err != nil {
 				t.Skip(err)
 			}

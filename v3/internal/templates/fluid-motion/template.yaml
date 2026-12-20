@@ -1,6 +1,6 @@
-name: Motion tour
+name: Motion showcase
 shortname: fluid-motion
-title: Motion tour
+title: Motion showcase
 author: Wails
 description: Every kind of animation in one window, in one main.go you can copy from - presets, enter and exit, transitions and shaders, morphs, text, particles and glass.
 helpurl: https://v3.wails.io/experimental/fluidui/

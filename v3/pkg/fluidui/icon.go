@@ -62,7 +62,7 @@ func (r *Renderer) DrawIcon(bounds Rect, icon lucide.Icon, options IconOptions) 
 		backend.DrawIcon(bounds, icon, width, ink)
 		return nil
 	}
-	if r.gpu == nil && r.skia == nil {
+	if r.gpu == nil {
 		r.cairoIcon(bounds, icon, width, ink)
 		return nil
 	}

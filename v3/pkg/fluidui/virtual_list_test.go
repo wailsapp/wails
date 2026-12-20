@@ -76,7 +76,7 @@ func TestVirtualListCountAndReveal(t *testing.T) {
 		t.Fatalf("shrinking kept a removed selection (%d) or a stale offset (%v)", list.Selected(), list.Root().ScrollY)
 	}
 	*painted = (*painted)[:0]
-	r, err := NewRenderer(400, 300, 1, NeutralLight())
+	r, err := newTestRenderer(400, 300, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}

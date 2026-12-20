@@ -23,15 +23,6 @@ func recordingRun(t *testing.T) *viewtrace.Recorder {
 	return session.Recorder
 }
 
-// traceJSON is a captured JSON value as text. Before Go 1.27 a json.RawMessage
-// prints as its bytes, not as JSON.
-func traceJSON(data any) string {
-	if raw, ok := data.(json.RawMessage); ok {
-		return string(raw)
-	}
-	return fmt.Sprint(data)
-}
-
 func held(r *viewtrace.Recorder, kind viewtrace.Kind) []viewtrace.Record {
 	return slices.DeleteFunc(r.Since(0, 0).Records, func(record viewtrace.Record) bool { return record.Kind != kind })
 }
@@ -221,7 +212,9 @@ func TestEveryChangeReachesTheRecordWhenRecording(t *testing.T) {
 func TestAGoBuiltUIReachesTheFile(t *testing.T) {
 	file := filepath.Join(t.TempDir(), "trace.jsonl")
 	t.Setenv(viewtrace.FileEnv, file)
-	t.Cleanup(viewtrace.Use(viewtrace.FromEnv()))
+	session := viewtrace.FromEnv()
+	t.Cleanup(session.Close) // the file goes before its folder does
+	t.Cleanup(viewtrace.Use(session))
 	title := NewProperty("a")
 	view := mountTree(t, Input("title").BindValue(title))
 	view.Dispatch(Event{Type: Change, ID: "title", Value: "from the user"})
@@ -339,7 +332,10 @@ func TestAFieldIsRecordedUnderItsOwnNameAndLeavesTheWholeAlone(t *testing.T) {
 	view.Flush()
 	changes := held(r, viewtrace.KindProperty)
 	if len(changes) != 1 || changes[0].Name != "tracedComputer" || changes[0].Before.Type != "json" || changes[0].After.Type != "json" ||
-		strings.Contains(traceJSON(changes[0].Before.Data), "true") || !strings.Contains(traceJSON(changes[0].After.Data), `"PreventSleep":true`) {
+		strings.Contains(jsonText(changes[0].Before.Data), "true") || !strings.Contains(jsonText(changes[0].After.Data), `"PreventSleep":true`) {
+		if len(changes) == 1 && changes[0].Before != nil && changes[0].After != nil {
+			t.Fatalf("%s changed from %s to %s", changes[0].Name, jsonText(changes[0].Before.Data), jsonText(changes[0].After.Data))
+		}
 		t.Fatalf("%+v", changes)
 	}
 }
@@ -352,4 +348,13 @@ func TestANamedWholeKeepsItsNameForItsFields(t *testing.T) {
 	if whole.labelled() != "computers" || recordingOf(sleep).labelled() != "computers.PreventSleep" {
 		t.Fatalf("whole %q, field %q", whole.labelled(), recordingOf(sleep).labelled())
 	}
+}
+
+// jsonText is a json value's text. fmt prints a json.RawMessage as numbers or as
+// text depending on the Go release, so it is not to be relied on.
+func jsonText(data any) string {
+	if raw, ok := data.(json.RawMessage); ok {
+		return string(raw)
+	}
+	return fmt.Sprint(data)
 }

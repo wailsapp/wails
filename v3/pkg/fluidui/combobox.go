@@ -2,7 +2,6 @@ package fluidui
 
 import (
 	"fmt"
-	"github.com/wailsapp/wails/v3/internal/fluidui/skia"
 	"math"
 	"strconv"
 	"strings"
@@ -722,11 +721,7 @@ func (ui *UI) drawComboboxPopup(r *Renderer, popup *Widget) bool {
 	}
 	// Base UI's integer-translated popup paints into its parent on macOS;
 	// Radix portals retain the separate compositor layer used by r.portal.
-	if r.skia != nil && r.skia.Profile() == skia.ChromiumMacOS {
-		paint()
-	} else {
-		r.portal(paint)
-	}
+	r.portal(paint)
 	return true
 }
 

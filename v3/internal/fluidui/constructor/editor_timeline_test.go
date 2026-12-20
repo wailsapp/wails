@@ -8,11 +8,13 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewtrace"
 	"github.com/wailsapp/wails/v3/internal/fluidui/workspaces"
@@ -524,7 +526,8 @@ func TestSaveAndOpenATrace(t *testing.T) {
 		t.Fatalf("status %q", e.Status)
 	}
 	info, err := os.Stat(path)
-	if err != nil || info.Mode().Perm()&0o077 != 0 {
+	// Only the owner may read it; Windows keeps that in ACLs, not mode bits.
+	if err != nil || runtime.GOOS != "windows" && info.Mode().Perm()&0o077 != 0 {
 		t.Fatalf("%v, %v", info, err)
 	}
 	// Saving again leaves what is there.
@@ -755,7 +758,7 @@ func fullTimeline(b *testing.B) (*Editor, *fluidui.Renderer) {
 	}
 	e.timeline.extend()
 	e.timeline.element.size = fluidui.ElementSize{Width: 1000, Height: 200}
-	renderer, err := fluidui.NewRenderer(1040, 240, 1, fluidui.NeutralDark())
+	renderer, err := testrender.New(1040, 240, 1, fluidui.NeutralDark())
 	if err != nil {
 		b.Fatal(err)
 	}

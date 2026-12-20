@@ -175,7 +175,7 @@ func TestPDFRailThumbnailsEveryPageItShows(t *testing.T) {
 	if p.thumbBusy || p.root.OnStepPending() {
 		t.Fatal("a rail that was never drawn asked for thumbnails")
 	}
-	r, err := NewRenderer(400, 400, 1, NeutralLight())
+	r, err := newTestRenderer(400, 400, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -206,7 +206,7 @@ func TestPDFPagesRenderForTheDisplayDensity(t *testing.T) {
 		t.Fatalf("first render at scale %v, want 1", p.requested.scale)
 	}
 	width, height := p.displaySize()
-	r, err := NewRenderer(200, 200, 2, NeutralLight())
+	r, err := newTestRenderer(200, 200, 2, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

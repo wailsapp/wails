@@ -4,13 +4,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"image/color"
 	"math"
 	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -34,24 +34,20 @@ const (
 	tourNoteBox = "tour:note-box"
 	tourPrimary = "tour:primary"
 	tourFooter  = "tour:footer"
+	tourLead    = "tour:lead"
+	tourBody    = "tour:body"
 	tourBack    = "tour:back"
 	tourSkip    = "tour:skip"
 	tourLeave   = "tour:leave"
 	tourGlow    = "tour:glow"
 
 	tourStateFile = "tour.json"
-	tourName      = "my-first-app"
-	tourTemplate  = "views-blank"
 
-	tourCardWide   = 324.
-	tourCardNarrow = 286.
-	tourCardInset  = 16.
-	tourEdge       = 12.  // what the card keeps from the window's edge
-	tourGap        = 14.  // and from what it is pointing at
-	tourHolePad    = 4.   // how far a hole stands off what it shows
+	tourBarInset   = 12.  // inside the bar
+	tourBarLowest  = 64.  // the bar, whatever it says: a steady height keeps the canvas still
+	tourLeadWide   = 180. // the tutorial's place, at the bar's start
+	tourHolePad    = 4.   // how far the outline stands off what it marks
 	tourHoleCorner = 8.   // its corners
-	tourDimLight   = 110. // of 255
-	tourDimDark    = 150.
 
 	tourGlide      = 220 * time.Millisecond // the spotlight going to its next target
 	tourSettleTime = 1100 * time.Millisecond
@@ -62,7 +58,7 @@ const (
 )
 
 // ErrNoTourStep is what ShowTourStep says of a name no step has.
-var ErrNoTourStep = errors.New("no such tour step")
+var ErrNoTourStep = errors.New("no such tutorial step")
 
 // tourRecord is what is kept between sessions, in the state folder. Nothing about the
 // tour is in a project.
@@ -82,6 +78,8 @@ type tourRecord struct {
 	Marks    map[string]bool `json:"marks,omitempty"`    // what cannot be read back from the editor
 	Skipped  []string        `json:"skipped,omitempty"`
 	ReturnTo string          `json:"returnTo,omitempty"` // the project the tour took them from
+	Tutorial string          `json:"tutorial,omitempty"` // the one under way
+	Done     []string        `json:"done,omitempty"`     // the tutorials finished
 }
 
 func (r *tourRecord) running() bool { return r.Project != "" && r.Step != "" }
@@ -97,6 +95,7 @@ type tourGuide struct {
 // tourState is the tour as the editor has it.
 type tourState struct {
 	record     tourRecord
+	steps      []tourStep // the tutorial's
 	file       string
 	options    TourOptions
 	active     bool // the card is showing a step
@@ -126,7 +125,7 @@ type tourState struct {
 	savedAt    time.Time // when the Save that is being watched happened
 	buildsAt   int       // the compiles begun before it, so that its rebuild can be told apart
 	clickAt    uint64    // the Timeline's last press of the button then, which trying it goes past
-	glowAt     time.Time // the finish
+	barTall    float64   // the bar's height, which the workspace leaves room for
 	snap       bool      // nothing eases: a picture is being taken
 	noWait     bool      // conditions count at once, for a test
 	clock      func() time.Time
@@ -155,7 +154,6 @@ type tourView struct {
 	leaveDo                    func() // in place of leaving, on a card with nothing to leave
 	back                       bool
 	ids                        []string
-	keepClear                  []string // not pointed at, and not covered by the card
 	panel                      string
 	rects                      []fluidui.Rect
 	key                        string
@@ -164,65 +162,60 @@ type tourView struct {
 
 func (t *tourGuide) mount() error {
 	e := t.e
-	label := "Tour"
-	if err := e.add(&fluidui.Widget{ID: tourDim, Kind: fluidui.CustomKind, Guide: true, Inert: true, Hidden: true, Paint: e.tour.paintDim}); err != nil {
+	label := "Tutorial"
+	// The outline goes round what to use next. It covers nothing and takes no input.
+	if err := e.add(&fluidui.Widget{ID: tourDim, Kind: fluidui.CustomKind, Guide: true, Inert: true, Hidden: true, Paint: e.tour.paintRing}); err != nil {
 		return err
 	}
-	// The layer is there to hold the card: a place in a flex parent can change, and a
-	// root's cannot. It takes no input of its own.
+	// The layer holds the bar: a place in a flex parent can change, and a root's cannot.
+	// It takes no input of its own.
 	layer := &fluidui.Widget{ID: tourLayer, Kind: fluidui.FlexKind, Guide: true, Hidden: true, Flex: &fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}}
 	if err := e.add(layer); err != nil {
 		return err
 	}
+	// The bar sits under the workspace, in room the workspace gives up for it, so it is
+	// never over what a step asks for.
 	card := &fluidui.Widget{ID: tourCard, Parent: tourLayer, Kind: fluidui.FlexKind, Paint: e.tour.paintCard, PaintsPanel: true,
-		Flex:          &fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(40), Top: fluidui.Px(40), Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(tourCardInset), Width: fluidui.Px(tourCardWide)},
+		Flex: &fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(0), Direction: fluidui.Row, Gap: 16, AlignItems: fluidui.AlignCenter,
+			Padding: fluidui.AllEdges(tourBarInset), Width: fluidui.Percent(100), Height: fluidui.Px(tourBarLowest)},
 		Accessibility: &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityGroup, Label: &label}}
 	if err := e.add(card); err != nil {
 		return err
 	}
-	button := func(id, parent string, variant fluidui.Variant, press func()) *fluidui.Widget {
-		return &fluidui.Widget{ID: id, Parent: parent, Kind: fluidui.ButtonKind, Variant: variant, Size: 12, Flex: &fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true}, OnEvent: func(ev fluidui.Event) {
+	button := func(id string, variant fluidui.Variant, press func()) *fluidui.Widget {
+		return &fluidui.Widget{ID: id, Parent: tourFooter, Kind: fluidui.ButtonKind, Variant: variant, Size: 12, Flex: &fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true}, OnEvent: func(ev fluidui.Event) {
 			if ev.Type == fluidui.Click {
 				e.tour.queued = press
 			}
 		}}
 	}
-	// The footer's buttons are secondary and share the row evenly, however many show.
-	footer := func(id string, press func()) *fluidui.Widget {
-		w := button(id, tourFooter, fluidui.Secondary, press)
-		w.Flex.Grow, w.Flex.Basis, w.Flex.MinWidth, w.Flex.NoShrink = 1, fluidui.Px(0), fluidui.Px(0), false
-		return w
-	}
-	text := deployNote(tourText, tourCard, "", func(t fluidui.Theme) color.NRGBA { return t.Foreground })
-	text.Flex.NoShrink = true // its lines are painted whatever room it is given
-	note := deployNote(tourNote, tourNoteBox, "", func(t fluidui.Theme) color.NRGBA {
-		if e.tour.view.problem {
-			return t.Destructive
-		}
-		return t.MutedForeground
-	})
-	note.Flex.Width, note.Flex.Grow, note.Flex.Basis, note.Flex.MinWidth = fluidui.Length{}, 1, fluidui.Px(0), fluidui.Px(0)
-	snippet := &fluidui.Widget{ID: tourSnippet, Parent: tourCard, Kind: fluidui.TextKind, FontFamily: fluidui.MonospaceFont, Size: 11, Hidden: true, Flex: &fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true}}
+	// Two lines, always: what to do, and under it the line to type or how it is going.
+	// What does not fit is in the tooltip, and all of it is in what a screen reader hears.
+	line := &fluidui.Widget{ID: tourText, Parent: tourBody, Kind: fluidui.CustomKind, Flex: &fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(20), NoShrink: true}, Paint: e.tour.paintLine}
+	note := &fluidui.Widget{ID: tourNote, Parent: tourNoteBox, Kind: fluidui.CustomKind, Flex: &fluidui.FlexStyle{Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0), Height: fluidui.Px(18)}, Paint: e.tour.paintNote}
+	snippet := &fluidui.Widget{ID: tourSnippet, Parent: tourNoteBox, Kind: fluidui.TextKind, FontFamily: fluidui.MonospaceFont, Size: 12, Hidden: true, Flex: &fluidui.FlexStyle{Height: fluidui.Px(18), NoShrink: true}}
 	children := []*fluidui.Widget{
-		{ID: tourCount, Parent: tourCard, Kind: fluidui.TextKind, Size: 11, Weight: 500, Flex: &fluidui.FlexStyle{Height: fluidui.Px(16), NoShrink: true}},
-		{ID: tourBar, Parent: tourCard, Kind: fluidui.CustomKind, Inert: true, Flex: &fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(3), NoShrink: true}, Paint: e.tour.paintBar},
-		{ID: tourTitle, Parent: tourCard, Kind: fluidui.TextKind, Size: 15, Weight: 600, Flex: &fluidui.FlexStyle{Height: fluidui.Px(22), NoShrink: true}},
-		text, snippet,
-		{ID: tourNoteBox, Parent: tourCard, Kind: fluidui.FlexKind, Hidden: true, Flex: &fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart, NoShrink: true}},
-		{ID: tourSpinner, Parent: tourNoteBox, Kind: fluidui.SpinnerKind, Hidden: true, Flex: &fluidui.FlexStyle{Width: fluidui.Px(14), Height: fluidui.Px(14), NoShrink: true}},
-		note,
-		button(tourPrimary, tourCard, fluidui.Default, e.tour.pressPrimary),
-		{ID: tourFooter, Parent: tourCard, Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Width: fluidui.Percent(100), AlignItems: fluidui.AlignCenter, Height: fluidui.Px(30), NoShrink: true}},
-		footer(tourBack, e.tour.goBack),
-		footer(tourSkip, e.tour.pressSecondary),
-		footer(tourLeave, e.tour.pressLeave),
+		{ID: tourLead, Parent: tourCard, Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(tourLeadWide), NoShrink: true}},
+		{ID: tourCount, Parent: tourLead, Kind: fluidui.TextKind, Size: 12, Weight: 600, Truncate: true, Flex: &fluidui.FlexStyle{Height: fluidui.Px(16), NoShrink: true}},
+		{ID: tourBar, Parent: tourLead, Kind: fluidui.CustomKind, Inert: true, Flex: &fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(8), NoShrink: true}, Paint: e.tour.paintBar},
+		{ID: tourBody, Parent: tourCard, Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)}},
+		{ID: tourTitle, Parent: tourBody, Kind: fluidui.TextKind, Hidden: true, Flex: &fluidui.FlexStyle{Height: fluidui.Px(0)}}, // painted with the line
+		line,
+		{ID: tourNoteBox, Parent: tourBody, Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Width: fluidui.Percent(100), AlignItems: fluidui.AlignCenter, Height: fluidui.Px(18), NoShrink: true}},
+		{ID: tourSpinner, Parent: tourNoteBox, Kind: fluidui.SpinnerKind, Hidden: true, Flex: &fluidui.FlexStyle{Width: fluidui.Px(12), Height: fluidui.Px(12), NoShrink: true}},
+		snippet, note,
+		{ID: tourFooter, Parent: tourCard, Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(30), NoShrink: true}},
+		button(tourBack, fluidui.Ghost, e.tour.goBack),
+		button(tourSkip, fluidui.Ghost, e.tour.pressSecondary),
+		button(tourPrimary, fluidui.Default, e.tour.pressPrimary),
+		button(tourLeave, fluidui.Secondary, e.tour.pressLeave),
 	}
 	for _, w := range children {
 		if err := e.add(w); err != nil {
 			return err
 		}
 	}
-	e.widgets[tourBack].Text, e.widgets[tourSkip].Text, e.widgets[tourLeave].Text = "Back", "Skip step", "Leave tour"
+	e.widgets[tourBack].Text, e.widgets[tourSkip].Text, e.widgets[tourLeave].Text = "Back", "Skip step", "Leave tutorial"
 	return nil
 }
 
@@ -233,11 +226,6 @@ func (e *Editor) UseTour(options TourOptions) {
 	t.options = options
 	t.file = tourStateFilePath()
 	t.record = readTourRecord(t.file)
-	if r := &t.record; e.start != nil && options.Offer && !r.Offered && !r.Finished && !r.Declined && !r.running() {
-		r.Offered = true
-		e.tour.save()
-		t.offering = len(e.startRecents()) == 0 // someone with projects is not new here
-	}
 	if e.start != nil {
 		e.start.dirty = true
 	}
@@ -269,8 +257,8 @@ func (t *tourGuide) save() {
 	if t.file == "" {
 		return
 	}
-	if t.active && t.step < len(tourSteps) {
-		t.record.Step = tourSteps[t.step].id
+	if t.active && t.step < len(t.steps) {
+		t.record.Step = t.steps[t.step].id
 	}
 	data, err := json.MarshalIndent(t.record, "", "  ")
 	if err == nil {
@@ -280,17 +268,22 @@ func (t *tourGuide) save() {
 		err = writeFileAtomically(t.file, data)
 	}
 	if err != nil {
-		e.Status = "Tour progress not saved: " + err.Error()
+		e.Status = "Tutorial progress not saved: " + err.Error()
 	}
 }
 
-// entry is what the Start screen and the menu call the tour at the moment.
+// entry is what the Start screen and the ⋯ menu call the tutorials at the moment.
 func (t *tourGuide) entry() string {
-	e := t.e
-	if r := &e.tour.record; r.running() && folderThere(r.Project) {
-		return "Continue the tour"
+	if t.resumable() {
+		return "Continue: " + t.current().title
 	}
-	return "Take the tour"
+	return "Tutorials…"
+}
+
+// resumable reports a tutorial left part way, whose project is still there.
+func (t *tourGuide) resumable() bool {
+	r := &t.record
+	return r.running() && folderThere(r.Project)
 }
 
 func folderThere(path string) bool {
@@ -301,38 +294,74 @@ func folderThere(path string) bool {
 // TourRunning reports whether the tour is on screen.
 func (e *Editor) TourRunning() bool { return e.tour.active }
 
-// StartTour is the person asking for the tour: where they got to, if a run is under
-// way and its project is still there, and a new practice project otherwise. Unlike the
-// offer it is never refused for having been finished or declined.
+// StartTour is the person asking for a tutorial: the one under way, where they got to,
+// if its project is still there, and otherwise the first they have not finished.
 func (e *Editor) StartTour() {
 	t := &e.tour
-	if e.OnTourProject == nil {
-		e.Status = "The tour makes a project with wails3, which this session does not have. Open Constructor with wails3 constructor"
+	e.tour.load()
+	if r := &t.record; r.running() && folderThere(r.Project) {
+		e.StartTutorial(r.Tutorial)
 		return
 	}
-	if t.active {
+	for _, u := range tutorials {
+		if !t.done(u.id) {
+			e.StartTutorial(u.id)
+			return
+		}
+	}
+	e.StartTutorial(tutorials[0].id)
+}
+
+// StartTutorial starts one tutorial, or goes back to it where they got to. Unlike the
+// offer it is never refused for having been finished or declined.
+func (e *Editor) StartTutorial(id string) {
+	t := &e.tour
+	u, ok := tutorialByID(id)
+	if !ok {
+		e.Status = "There is no tutorial called " + id
+		return
+	}
+	if e.OnTourProject == nil {
+		e.Status = "A tutorial makes a project with wails3, which this session does not have. Open Constructor with wails3 constructor"
+		return
+	}
+	if t.active && t.record.Tutorial == id {
 		return
 	}
 	t.offering = false
-	if t.file == "" && t.options == (TourOptions{}) {
-		t.file = tourStateFilePath()
-		t.record = readTourRecord(t.file)
-	}
+	e.tour.load()
 	r := &t.record
-	if r.running() && folderThere(r.Project) {
+	if r.running() && r.Tutorial == id && folderThere(r.Project) {
+		e.tour.use(u)
 		r.Left = false
 		t.active, t.holding, t.arrived = true, false, false
-		t.step = max(0, tourIndex(r.Step))
+		t.step = max(0, t.index(r.Step))
 		t.reached = t.step
 		e.tour.save()
 		e.tour.openProject()
 		return
 	}
-	request := e.tour.request()
-	*r = tourRecord{Offered: true, Declined: r.Declined, Finished: r.Finished, Project: request.Path(), ReturnTo: e.tour.returnTo()}
+	if t.active {
+		e.tour.hide()
+	}
+	request := e.tour.request(u)
+	if err := os.MkdirAll(request.Folder, 0o755); err != nil {
+		e.Status = "The tutorial's folder could not be made: " + err.Error()
+		return
+	}
+	*r = tourRecord{Offered: true, Declined: r.Declined, Finished: r.Finished, Done: r.Done, Project: request.Path(), ReturnTo: e.tour.returnTo()}
+	e.tour.use(u)
 	t.active, t.step, t.reached, t.holding, t.arrived, t.creating, t.failed = true, 0, 0, false, false, true, ""
 	e.tour.save()
 	e.OnTourProject(request)
+}
+
+// load reads what is remembered, for a session that has not yet.
+func (t *tourGuide) load() {
+	if t.file == "" && t.options == (TourOptions{}) {
+		t.file = tourStateFilePath()
+		t.record = readTourRecord(t.file)
+	}
 }
 
 // returnTo is the project they came from, which Leave goes back to.
@@ -345,29 +374,32 @@ func (t *tourGuide) returnTo() string {
 }
 
 // request chooses a folder nobody has: nothing that is there already is ever used.
-func (t *tourGuide) request() ProjectRequest {
+func (t *tourGuide) request(u tutorial) ProjectRequest {
 	e := t.e
 	folder := e.tour.folder()
-	name := tourName
+	base := "tutorial-" + u.id
+	name := base
 	for i := 2; ; i++ {
 		if _, err := os.Lstat(filepath.Join(folder, name)); errors.Is(err, os.ErrNotExist) {
 			break
 		}
-		name = fmt.Sprintf("%s-%d", tourName, i)
+		name = fmt.Sprintf("%s-%d", base, i)
 	}
-	return ProjectRequest{Name: name, Folder: folder, Template: tourTemplate}
+	return ProjectRequest{Name: name, Folder: folder, Template: u.template}
 }
+
+// tutorialFolder holds every practice project, so that they are together and apart
+// from the person's own.
+const tutorialFolder = "Constructor tutorials"
 
 // folder is somewhere the person can see, and outside the project that is open.
 func (t *tourGuide) folder() string {
 	e := t.e
 	folder := e.tour.options.Folder
-	if e.start != nil && e.start.Folder != "" {
-		folder = e.start.Folder
-	}
 	if folder == "" {
 		folder, _ = os.UserHomeDir()
 	}
+	folder = filepath.Join(folder, tutorialFolder)
 	if e.start == nil && viewdoc.IsViewFile(e.Path) && insideFolder(folder, e.projectFolder()) {
 		folder = filepath.Dir(e.projectFolder())
 	}
@@ -425,15 +457,32 @@ func (t *tourGuide) inProject() bool {
 func (t *tourGuide) projectOpened() {
 	e := t.e
 	if r := &t.record; !t.active && r.running() && !r.Left && e.tour.inProject() {
+		e.tour.use(e.tour.current())
 		t.active, t.holding, t.arrived = true, false, false
-		t.step = max(0, tourIndex(r.Step))
+		t.step = max(0, t.index(r.Step))
 		t.reached = t.step
 	}
 }
 
-func tourIndex(id string) int {
-	return slices.IndexFunc(tourSteps, func(s tourStep) bool { return s.id == id })
+func (t *tourGuide) index(id string) int {
+	return slices.IndexFunc(t.steps, func(s tourStep) bool { return s.id == id })
 }
+
+// current is the tutorial under way, or the first.
+func (t *tourGuide) current() tutorial {
+	if u, ok := tutorialByID(t.record.Tutorial); ok {
+		return u
+	}
+	return tutorials[0]
+}
+
+// use takes up a tutorial's steps.
+func (t *tourGuide) use(u tutorial) {
+	t.record.Tutorial, t.steps = u.id, u.stepList()
+}
+
+// done reports a tutorial finished before.
+func (t *tourGuide) done(id string) bool { return slices.Contains(t.record.Done, id) }
 
 // mark notes what the editor does not keep, such as Play having been pressed.
 func (t *tourGuide) mark(name string) {
@@ -455,7 +504,7 @@ func (t *tourGuide) marked(name string) bool { e := t.e; return e.tour.record.Ma
 // onStep reports whether the tour is showing a step, in its own project.
 func (t *tourGuide) onStep(id string) bool {
 	e := t.e
-	return t.active && t.step < len(tourSteps) && tourSteps[t.step].id == id && e.tour.inProject()
+	return t.active && t.step < len(t.steps) && t.steps[t.step].id == id && e.tour.inProject()
 }
 
 // enterStep moves to a step, which something on the way there may already have done.
@@ -465,7 +514,7 @@ func (t *tourGuide) enterStep(index int) {
 	t.settling, t.aim, t.focused, t.savedAt, t.buildsAt, t.clickAt = time.Time{}, "", "", time.Time{}, 0, 0
 	t.reached = max(t.reached, index)
 	e.tour.save()
-	if tourSteps[index].id == tourFinish {
+	if t.steps[index].id == tourFinish {
 		e.tour.startGlow()
 	}
 }
@@ -483,7 +532,7 @@ func (t *tourGuide) goBack() {
 // on, and only in the tour's own project.
 func (t *tourGuide) skipStep() {
 	e := t.e
-	s := &tourSteps[t.step]
+	s := &t.steps[t.step]
 	if !e.tour.inProject() {
 		return // nothing of theirs is filled in, and the card offers the way back
 	}
@@ -493,7 +542,7 @@ func (t *tourGuide) skipStep() {
 	if !slices.Contains(t.record.Skipped, s.id) {
 		t.record.Skipped = append(t.record.Skipped, s.id)
 	}
-	if t.step+1 < len(tourSteps) {
+	if t.step+1 < len(t.steps) {
 		e.tour.enterStep(t.step + 1)
 	}
 }
@@ -509,7 +558,7 @@ func (t *tourGuide) leave() {
 	t.record.Left = true
 	e.tour.save()
 	e.tour.hide()
-	e.Status = "Tour left · " + e.tour.entry() + " is in the ⋯ menu"
+	e.Status = "Tutorial left · " + e.tour.entry() + " is in the ⋯ menu"
 	if back := t.record.ReturnTo; back != "" {
 		if _, err := os.Stat(back); err == nil {
 			e.report(e.OpenProject(back))
@@ -519,11 +568,20 @@ func (t *tourGuide) leave() {
 
 func (t *tourGuide) finish() {
 	e := t.e
+	// The project is theirs to keep as it is now, and the next tutorial or the Start
+	// screen should not stop to ask about it.
+	if t.inProject() && e.Document.Dirty() {
+		e.report(e.SaveProject(e.Path))
+	}
 	t.active = false
-	t.record = tourRecord{Offered: true, Declined: t.record.Declined, Finished: true}
+	done := t.record.Done
+	if id := t.record.Tutorial; id != "" && !slices.Contains(done, id) {
+		done = append(done, id)
+	}
+	t.record = tourRecord{Offered: true, Declined: t.record.Declined, Finished: true, Done: done}
 	e.tour.save()
 	e.tour.hide()
-	e.Status = "Tour finished · your app is yours to keep"
+	e.Status = "Tutorial finished · the project is yours to keep"
 }
 
 func (t *tourGuide) decline() {
@@ -538,6 +596,7 @@ func (t *tourGuide) hide() {
 	e := t.e
 	t.holes, t.glideNew, t.viewed, t.aim, t.spoken = nil, nil, false, "", ""
 	e.widgets[tourDim].Hidden, e.widgets[tourLayer].Hidden = true, true
+	e.reportBuild(e.Layout(e.bounds)) // the workspace has the bar's room back
 	if strings.HasPrefix(e.UI.Focused(), "tour:") {
 		e.UI.FocusWidget("")
 	}
@@ -613,15 +672,15 @@ func (t *tourGuide) tick(now time.Time) bool {
 // a step done from somewhere unexpected is still done.
 func (t *tourGuide) follow(now time.Time) {
 	e := t.e
-	for range len(tourSteps) {
-		if t.step >= len(tourSteps) {
+	for range len(t.steps) {
+		if t.step >= len(t.steps) {
 			return
 		}
-		s := &tourSteps[t.step]
+		s := &t.steps[t.step]
 		if t.step > 0 && !e.tour.inProject() {
 			return // another project does not count for anything
 		}
-		if s.id == tourFirstStep && t.record.Baseline == nil && e.tour.inProject() {
+		if t.step == 1 && t.record.Baseline == nil && e.tour.inProject() {
 			e.tour.takeBaseline()
 		}
 		if t.held || s.done == nil || !s.done(e, &t.record) {
@@ -659,6 +718,12 @@ func (t *tourGuide) takeBaseline() {
 	if e.manifest != nil {
 		r.Actions = slices.Clone(e.manifest.Actions)
 	}
+	// A tutorial whose project has its control works on that one.
+	if id := e.tour.current().node; id != "" {
+		if node := e.design().Node(id); node != nil {
+			r.Node, r.Label = id, fmt.Sprint(node.Props["label"])
+		}
+	}
 	e.tour.save()
 }
 
@@ -666,23 +731,42 @@ func (t *tourGuide) takeBaseline() {
 func (t *tourGuide) viewNow(now time.Time) tourView {
 	e := t.e
 	if t.offering {
-		return tourView{title: "New to Constructor?", text: "The tour takes about ten minutes, and you build a small working app of your own as you go. It uses a practice project, so nothing of yours is touched.",
-			primary: "Take the tour", primaryDo: e.StartTour, leave: "Not now", key: "offer", ids: []string{"editor:start-tour"}}
+		return tourView{title: "New to Constructor?", text: "The tutorial takes about ten minutes, and you build a small working app of your own as you go. It uses a practice project, so nothing of yours is touched.",
+			primary: "Start the tutorial", primaryDo: e.StartTour, leave: "Not now", key: "offer", ids: []string{"editor:start-tour"}}
 	}
-	s := &tourSteps[t.step]
-	v := tourView{title: s.title, text: s.text, snippet: s.snippet, index: t.step, total: len(tourSteps) - 1, leave: "Leave tour", back: t.step > 1, key: s.id, panel: s.panel}
+	s := &t.steps[t.step]
+	v := tourView{title: s.title, text: s.text, snippet: s.snippet, index: t.step, total: len(t.steps) - 1, leave: "Leave tutorial", back: t.step > 1, key: s.id, panel: s.panel}
 	if t.step > 0 && !s.ack {
 		v.secondary, v.secondaryDo = "Skip step", e.tour.skipStep
+		if s.fill != nil {
+			v.secondary = "Do it for me" // what the steps after it need is then there
+		}
 	}
 	if t.step == 0 {
 		v = e.tour.projectView(v)
 		return v
 	}
 	if !e.tour.inProject() {
-		v.title = "The tour is waiting"
+		v.title = "The tutorial is waiting"
 		v.text = fmt.Sprintf("It is working in %s, and what is open now is not touched.", filepath.Base(t.record.Project))
-		v.snippet, v.primary, v.primaryDo, v.key = "", "Back to the tour", e.tour.openProject, "project"
+		v.snippet, v.primary, v.primaryDo, v.key = "", "Back to the tutorial", e.tour.openProject, "project"
 		return v
+	}
+	// Arriving puts them where the step is: its stage, its control selected, and its
+	// Inspector tab. Going somewhere else afterwards is theirs, and the bar offers the
+	// way back.
+	if !t.arrived {
+		if s.stage != "" && e.stage != s.stage {
+			e.ShowStage(s.stage)
+		}
+		if s.selects {
+			if node := tourNode(e, &t.record); node != nil && e.Document.Selected != node.ID {
+				e.selectNode(node.ID)
+			}
+		}
+		if s.tab != "" {
+			e.inspectorTab, e.inspectorDirty = s.tab, true
+		}
 	}
 	if e.Preview && s.stage == stageDesign {
 		v.text, v.snippet = "Preview is on. This step needs the design, so press the pencil to go back to editing.", ""
@@ -712,7 +796,6 @@ func (t *tourGuide) viewNow(now time.Time) tourView {
 			v.snippet = ""
 		}
 		v.ids, v.rects, v.note, v.busy, v.problem, v.ringOnly = aim.ids, aim.rects, aim.note, aim.busy, aim.problem, aim.ringOnly
-		v.keepClear = aim.keepClear
 		if aim.panel != "" {
 			v.panel = aim.panel
 		}
@@ -733,11 +816,11 @@ func (t *tourGuide) viewNow(now time.Time) tourView {
 				s.alsoDo(e)
 			}
 		}
-		v.leave, v.leaveDo = "", nil
-		if s.otherDo != nil && e.OnStartScreen {
-			// Three ways on do not fit a narrow card's row with Back, and the finish has
-			// nothing to go back to: Package is done.
-			v.leave, v.leaveDo, v.back = s.otherLabel, func() { s.otherDo(e) }, false
+		// The end has nothing to go back to, and nothing to leave: what is next takes
+		// those places.
+		v.leave, v.leaveDo, v.back = "", nil, false
+		if s.otherDo != nil {
+			v.leave, v.leaveDo = s.otherLabel, func() { s.otherDo(e) }
 		}
 	}
 	if s.done != nil && t.holding && s.done(e, &t.record) {
@@ -895,42 +978,25 @@ func (t *tourGuide) showView(v tourView, now time.Time) bool {
 	}
 	changed := e.tour.fillCard(v)
 	t.view, t.viewed = v, true
-	card, dim, layer := e.widgets[tourCard], e.widgets[tourDim], e.widgets[tourLayer]
+	dim, layer := e.widgets[tourDim], e.widgets[tourLayer]
 	if layer.Hidden {
 		layer.Hidden, changed = false, true
 	}
-	width := tourCardWide
-	if e.bounds.W < 1000 {
-		width = tourCardNarrow
-	}
-	if card.Flex.Width != fluidui.Px(width) {
-		card.Flex.Width, changed = fluidui.Px(width), true
-	}
 	if changed {
 		e.reportBuild(e.UI.Layout(e.bounds))
+	}
+	// The bar is as tall as what it says, and the workspace gives up that much room.
+	if tall := e.tour.barNeeds(); tall != t.barTall {
+		t.barTall, changed = tall, true
+		e.reportBuild(e.Layout(e.bounds))
+		rects, _ = e.tour.rects(&v)
 	}
 	holes := make([]fluidui.Rect, len(rects))
 	for i, r := range rects {
 		holes[i] = fluidui.Rect{X: math.Round(r.X - tourHolePad), Y: math.Round(r.Y - tourHolePad), W: math.Round(r.W + 2*tourHolePad), H: math.Round(r.H + 2*tourHolePad)}
 	}
-	// The card takes the height of what it holds now. A height kept from what it said
-	// before squeezed longer words under the snippet, the spinner and the buttons.
-	height := e.tour.cardHeight()
-	var clear []fluidui.Rect
-	for _, id := range v.keepClear {
-		if b, ok := e.UI.Bounds(id); ok && e.UI.Visible(id) {
-			clear = append(clear, b)
-		}
-	}
-	place := tourPlace(e.bounds, holes, clear, width, height, v.busy)
-	if card.Flex.Left != fluidui.Px(place.X) || card.Flex.Top != fluidui.Px(place.Y) {
-		card.Flex.Left, card.Flex.Top, changed = fluidui.Px(place.X), fluidui.Px(place.Y), true
-	}
-	// With nothing to point at there is nothing to hold them to, least of all while a
-	// compile goes on, except at the finish.
-	dimmed := !t.offering && (len(holes) > 0 || t.active && tourSteps[t.step].ack)
-	if dim.Hidden != !dimmed {
-		dim.Hidden, changed = !dimmed, true
+	if dim.Hidden != (len(holes) == 0) {
+		dim.Hidden, changed = len(holes) == 0, true
 	}
 	dim.Bounds = e.bounds
 	if e.tour.moveHoles(v, holes, now) {
@@ -984,22 +1050,33 @@ func panelTitle(id string) string {
 	return id
 }
 
-// cardHeight is what the card's contents came to, for placing it.
-func (t *tourGuide) cardHeight() float64 {
-	e := t.e
-	top, okTop := e.UI.Bounds(tourCard)
-	foot, okFoot := e.UI.Bounds(tourFooter)
-	if !okTop || !okFoot {
-		return 160
+// barNeeds is the bar's height. It is the same whatever the step says, so the
+// workspace does not jump from step to step.
+func (t *tourGuide) barNeeds() float64 { return tourBarLowest }
+
+// barHeight is the room the workspace leaves for the bar, nothing when it is away.
+func (t *tourGuide) barHeight() float64 {
+	if !t.viewed || t.e.widgets[tourLayer] == nil || t.e.widgets[tourLayer].Hidden {
+		return 0
 	}
-	return foot.Y + foot.H + tourCardInset - top.Y
+	return t.barTall
+}
+
+// placeBar puts the bar in the room under the workspace.
+func (t *tourGuide) placeBar(bounds fluidui.Rect) {
+	card := t.e.widgets[tourCard]
+	if card == nil {
+		return
+	}
+	tall := max(t.barTall, tourBarLowest)
+	card.Flex.Left, card.Flex.Top, card.Flex.Width, card.Flex.Height = fluidui.Px(bounds.X), fluidui.Px(bounds.Y+bounds.H-tall), fluidui.Px(bounds.W), fluidui.Px(tall)
 }
 
 // showTarget brings a target back. Focus scrolls its panel, and the step puts right
 // what it knows about, such as the Library's tab.
 func (t *tourGuide) showTarget(v *tourView) {
 	e := t.e
-	if s := &tourSteps[t.step]; s.arrive != nil {
+	if s := &t.steps[t.step]; s.arrive != nil {
 		s.arrive(e, &t.record)
 	}
 	if v.panel != "" {
@@ -1050,7 +1127,7 @@ func (t *tourGuide) speech(v tourView) string {
 	e := t.e
 	parts := []string{}
 	if v.total > 0 {
-		parts = append(parts, fmt.Sprintf("Tour step %d of %d.", v.index, v.total))
+		parts = append(parts, fmt.Sprintf("Tutorial step %d of %d.", v.index, v.total))
 	}
 	parts = append(parts, v.title+".", v.text)
 	if v.snippet != "" {
@@ -1059,12 +1136,12 @@ func (t *tourGuide) speech(v tourView) string {
 	if v.note != "" {
 		parts = append(parts, v.note)
 	}
-	if e.tour.active && e.tour.step < len(tourSteps) {
-		if speak := tourSteps[e.tour.step].speak; speak != "" {
+	if e.tour.active && e.tour.step < len(t.steps) {
+		if speak := t.steps[e.tour.step].speak; speak != "" {
 			parts = append(parts, speak)
 		}
 	}
-	parts = append(parts, "Press F1 for the tour's buttons.")
+	parts = append(parts, "Press F1 for the tutorial's buttons.")
 	return strings.Join(parts, " ")
 }
 
@@ -1081,29 +1158,28 @@ func (t *tourGuide) fillCard(v tourView) bool {
 			w.Hidden, changed = text == "", true
 		}
 	}
-	count := ""
-	if v.total > 0 {
-		count = fmt.Sprintf("%d of %d", v.index, v.total)
-		if v.index >= v.total {
-			count = "Finished"
-		}
-	}
-	set(tourCount, count)
-	e.widgets[tourBar].Hidden = count == ""
+	// The start of the bar is which tutorial this is, and its steps as dots.
+	set(tourCount, e.tour.current().title)
+	e.widgets[tourBar].Hidden = v.total == 0
 	set(tourTitle, v.title)
+	e.widgets[tourTitle].Hidden = true // the line paints it, before what to do
 	set(tourText, v.text)
 	set(tourSnippet, v.snippet)
 	set(tourNote, v.note)
-	box := e.widgets[tourNoteBox]
-	if box.Hidden != (v.note == "") {
-		box.Hidden, changed = v.note == "", true
-	}
+	e.widgets[tourText].Tooltip = strings.TrimSpace(v.title + ". " + v.text)
+	e.widgets[tourNote].Tooltip = v.note
 	if spinner := e.widgets[tourSpinner]; spinner.Hidden != !v.busy {
 		spinner.Hidden, changed = !v.busy, true
 	}
 	set(tourPrimary, v.primary)
 	set(tourSkip, v.secondary)
 	set(tourLeave, v.leave)
+	// At least room for the words before anything is drawn, which is when a button
+	// first learns how wide they are.
+	for _, id := range []string{tourBack, tourSkip, tourPrimary, tourLeave} {
+		w := e.widgets[id]
+		w.Flex.MinWidth = fluidui.Px(float64(utf8.RuneCountInString(w.Text))*6.5 + 24)
+	}
 	if back := e.widgets[tourBack]; back.Hidden != !v.back {
 		back.Hidden, changed = !v.back, true
 	}
@@ -1113,185 +1189,93 @@ func (t *tourGuide) fillCard(v tourView) bool {
 	return changed
 }
 
-// tourPlace finds room for the card beside what it points at, without covering it.
-// With nothing to point at it stays out of the middle of the work, near the foot, and
-// in the corner if it is only waiting.
-// clear is what the card keeps off besides the holes: it is placed beside the first hole
-// and all of these together.
-func tourPlace(view fluidui.Rect, holes, clear []fluidui.Rect, width, height float64, waiting bool) fluidui.Rect {
-	clamp := func(x, y float64) fluidui.Rect {
-		return fluidui.Rect{X: max(view.X+tourEdge, min(x, view.X+view.W-width-tourEdge)), Y: max(view.Y+tourEdge, min(y, view.Y+view.H-height-tourEdge)), W: width, H: height}
+// paintLine is the step's title, then what to do, on one line.
+func (t *tourGuide) paintLine(r *fluidui.Renderer, b fluidui.Rect) {
+	e, v := t.e, t.view
+	x := b.X
+	if v.title != "" {
+		w, _ := r.Measure(v.title, 13, 600)
+		r.Text(fluidui.Rect{X: x, Y: b.Y, W: w + 1, H: b.H}, v.title, 13, 600, e.Theme.Foreground, false)
+		x += w + 10
 	}
-	if len(holes) == 0 && waiting {
-		return clamp(view.X+view.W, view.Y+view.H-workspaceFoot)
+	if room := b.X + b.W - x; room > 8 {
+		r.Text(fluidui.Rect{X: x, Y: b.Y, W: room, H: b.H}, fitText(r, v.text, room, 13, 400), 13, 400, e.Theme.Foreground, false)
 	}
-	if len(holes) == 0 {
-		return clamp(view.X+(view.W-width)/2, view.Y+(view.H-height)*.62)
-	}
-	covers := func(r fluidui.Rect) float64 {
-		area := 0.
-		for _, hole := range append(slices.Clone(holes), clear...) {
-			if clipped, ok := tourClip(hole.Inset(-4), r); ok {
-				area += clipped.W * clipped.H
-			}
-		}
-		return area
-	}
-	target := holes[0]
-	for _, c := range clear {
-		x0, y0 := min(target.X, c.X), min(target.Y, c.Y)
-		target = fluidui.Rect{X: x0, Y: y0, W: max(target.X+target.W, c.X+c.W) - x0, H: max(target.Y+target.H, c.Y+c.H) - y0}
-	}
-	// Too big to stand beside, as the code is. What is in it starts at the left.
-	if target.W*target.H > .3*view.W*view.H {
-		return clamp(view.X+view.W, view.Y+view.H-workspaceFoot)
-	}
-	options := []fluidui.Rect{
-		clamp(target.X+target.W+tourGap, target.Y-8),
-		clamp(target.X-width-tourGap, target.Y-8),
-		clamp(target.X+(target.W-width)/2, target.Y+target.H+tourGap),
-		clamp(target.X+(target.W-width)/2, target.Y-height-tourGap),
-		clamp(view.X+view.W, view.Y+view.H), clamp(view.X, view.Y+view.H),
-		clamp(view.X+view.W, view.Y), clamp(view.X, view.Y),
-	}
-	best, least := options[0], math.Inf(1)
-	for _, option := range options {
-		if area := covers(option); area < least {
-			best, least = option, area
-		}
-	}
-	return best
 }
 
-// tourHoleBands cuts the window into rectangles that leave the holes out: what paints
-// one solid colour, as overlapping fills would not.
-func tourHoleBands(view fluidui.Rect, holes []fluidui.Rect) []fluidui.Rect {
-	cuts := []float64{view.Y, view.Y + view.H}
-	for _, hole := range holes {
-		for _, y := range []float64{hole.Y, hole.Y + hole.H} {
-			if y > view.Y && y < view.Y+view.H {
-				cuts = append(cuts, y)
-			}
-		}
+// paintNote is how it is going: muted, or in the problem colour, on one line.
+func (t *tourGuide) paintNote(r *fluidui.Renderer, b fluidui.Rect) {
+	e, v := t.e, t.view
+	ink := e.Theme.MutedForeground
+	if v.problem {
+		ink = e.Theme.Destructive
 	}
-	slices.Sort(cuts)
-	cuts = slices.Compact(cuts)
-	var bands []fluidui.Rect
-	for i := 0; i+1 < len(cuts); i++ {
-		top, bottom := cuts[i], cuts[i+1]
-		var gaps [][2]float64
-		for _, hole := range holes {
-			if hole.Y <= top && hole.Y+hole.H >= bottom {
-				gaps = append(gaps, [2]float64{max(hole.X, view.X), min(hole.X+hole.W, view.X+view.W)})
-			}
-		}
-		slices.SortFunc(gaps, func(a, b [2]float64) int { return int(math.Copysign(1, a[0]-b[0])) })
-		x := view.X
-		for _, gap := range gaps {
-			if gap[0] > x {
-				bands = append(bands, fluidui.Rect{X: x, Y: top, W: gap[0] - x, H: bottom - top})
-			}
-			x = max(x, gap[1])
-		}
-		if right := view.X + view.W; right > x {
-			bands = append(bands, fluidui.Rect{X: x, Y: top, W: right - x, H: bottom - top})
-		}
-	}
-	return bands
+	r.Text(b, fitText(r, v.note, b.W, 12, 400), 12, 400, ink, false)
 }
 
-func tourCorner(x, y, sx, sy, radius float64) [][2]float64 {
-	points := [][2]float64{{x, y}}
-	const segments = 6
-	for i := 0; i <= segments; i++ {
-		angle := float64(i) / segments * math.Pi / 2
-		points = append(points, [2]float64{x + sx*radius*(1-math.Cos(angle)), y + sy*radius*(1-math.Sin(angle))})
+// fitText shortens text to width, ending it with an ellipsis.
+func fitText(r *fluidui.Renderer, text string, width, size float64, weight int) string {
+	if w, _ := r.Measure(text, size, weight); w <= width {
+		return text
 	}
-	return points
+	runes := []rune(text)
+	lo, hi := 0, len(runes)
+	for lo < hi {
+		mid := (lo + hi + 1) / 2
+		if w, _ := r.Measure(string(runes[:mid])+"…", size, weight); w <= width {
+			lo = mid
+		} else {
+			hi = mid - 1
+		}
+	}
+	return strings.TrimRight(string(runes[:lo]), " ,.") + "…"
 }
 
-func (t *tourGuide) paintDim(r *fluidui.Renderer, b fluidui.Rect) {
+// paintRing outlines what to use next. Nothing else is dimmed or covered.
+func (t *tourGuide) paintRing(r *fluidui.Renderer, _ fluidui.Rect) {
 	e := t.e
-	alpha := uint8(tourDimLight)
-	if e.Theme.Dark {
-		alpha = tourDimDark
+	for _, hole := range t.holes {
+		radius := min(tourHoleCorner, hole.W/2, hole.H/2)
+		r.Border(hole.Inset(-2), radius+2, 2, withAlpha(e.Theme.Primary, 70))
+		r.Border(hole, radius, 2, e.Theme.Primary)
 	}
-	ink := color.NRGBA{A: alpha}
-	if !t.offering {
-		if !t.view.ringOnly {
-			for _, band := range tourHoleBands(b, t.holes) {
-				r.Fill(band, 0, ink)
-			}
-		}
-		for _, hole := range t.holes {
-			radius := min(tourHoleCorner, hole.W/2, hole.H/2)
-			if !t.view.ringOnly {
-				r.Polygon(tourCorner(hole.X, hole.Y, 1, 1, radius), ink)
-				r.Polygon(tourCorner(hole.X+hole.W, hole.Y, -1, 1, radius), ink)
-				r.Polygon(tourCorner(hole.X, hole.Y+hole.H, 1, -1, radius), ink)
-				r.Polygon(tourCorner(hole.X+hole.W, hole.Y+hole.H, -1, -1, radius), ink)
-			}
-			r.Border(hole, radius, 2, e.Theme.Primary)
-		}
-	}
-	e.tour.paintGlow(r)
 }
 
 func (t *tourGuide) paintCard(r *fluidui.Renderer, b fluidui.Rect) {
 	e := t.e
-	corner := e.Theme.Corner(fluidui.RadiusLG)
-	r.Shadow(b, corner, 24, color.NRGBA{A: 90})
-	r.Fill(b, corner, e.Theme.Card)
-	r.Border(b, corner, 1, e.Theme.Border)
+	r.Fill(b, 0, e.Theme.Card)
+	r.Fill(fluidui.Rect{X: b.X, Y: b.Y, W: b.W, H: 1}, 0, e.Theme.Border)
 }
 
+// paintBar is a dot a step: the ones done filled, the one now wider.
 func (t *tourGuide) paintBar(r *fluidui.Renderer, b fluidui.Rect) {
-	e := t.e
-	r.Fill(b, 1.5, e.Theme.Muted)
-	if v := t.view; v.total > 0 {
-		done := b
-		done.W = max(3, b.W*float64(v.index)/float64(v.total))
-		r.Fill(done, 1.5, e.Theme.Primary)
+	e, v := t.e, t.view
+	steps := v.total - 1 // the end is not a step
+	if steps <= 0 {
+		return
+	}
+	const dot, gap, now = 6., 6., 16.
+	x := b.X
+	for i := 1; i <= steps; i++ {
+		w, ink := dot, e.Theme.Muted
+		switch {
+		case i == v.index:
+			w, ink = now, e.Theme.Primary
+		case i < v.index:
+			ink = e.Theme.Primary
+		}
+		r.Fill(fluidui.Rect{X: x, Y: b.Y + (b.H-dot)/2, W: w, H: dot}, dot/2, ink)
+		x += w + gap
 	}
 }
 
-// startGlow is the finish: the logo plays, as it does at the start, and light opens
-// out behind the card. With reduced motion the card says so on its own.
+// startGlow is the finish: the logo plays, as it does at the start.
 func (t *tourGuide) startGlow() {
 	e := t.e
 	if e.UI.ReducedMotion || e.tour.snap {
 		return
 	}
-	e.tour.glowAt = time.Now()
 	e.PlayLogo()
-}
-
-func (t *tourGuide) glowing(now time.Time) bool {
-	e := t.e
-	return !e.tour.glowAt.IsZero() && !e.tour.snap && now.Sub(e.tour.glowAt) < tourGlowTime
-}
-
-func (t *tourGuide) paintGlow(r *fluidui.Renderer) {
-	e := t.e
-	now := time.Now()
-	if !e.tour.glowing(now) {
-		return
-	}
-	at := now.Sub(t.glowAt).Seconds() / tourGlowTime.Seconds()
-	card, ok := e.UI.Bounds(tourCard)
-	if !ok {
-		return
-	}
-	for ring := range 3 {
-		part := max(0, min(1, at*1.6-float64(ring)*.3))
-		if part <= 0 {
-			continue
-		}
-		reach := 1 - (1-part)*(1-part)
-		spread := reach * 90
-		fade := uint8((1 - part) * 170)
-		r.Border(card.Inset(-spread), e.Theme.Corner(fluidui.RadiusLG)+spread, 2, withAlpha(e.Theme.Primary, fade))
-	}
 }
 
 // key is F1: the card, from wherever the keyboard is.
@@ -1310,12 +1294,11 @@ func (t *tourGuide) key(key fluidui.Key) bool {
 
 // wait is how long the window may sleep with the tour on screen. What it watches
 // mostly changes by itself, from a file or a job.
-func (t *tourGuide) wait(now time.Time) time.Duration {
-	e := t.e
+func (t *tourGuide) wait(_ time.Time) time.Duration {
 	switch {
 	case !t.active && !t.offering:
 		return -1
-	case !t.glideAt.IsZero() || e.tour.glowing(now):
+	case !t.glideAt.IsZero():
 		return time.Millisecond
 	}
 	return 200 * time.Millisecond
@@ -1354,7 +1337,7 @@ func (e *Editor) TourStatusNow() TourStatus {
 	if !t.active {
 		return status
 	}
-	s := &tourSteps[t.step]
+	s := &t.steps[t.step]
 	v := t.view
 	status.Step, status.Index, status.Total, status.Title, status.Text, status.Note, status.Problem, status.Waiting = s.id, v.index, v.total, v.title, v.text, v.note, v.problem, v.busy
 	status.Done = s.done != nil && e.tour.inProject() && s.done(e, &t.record)
@@ -1385,7 +1368,7 @@ func (e *Editor) TourAction(action string) error {
 	case "back":
 		e.tour.goBack()
 	case "skip":
-		if !t.active || t.step == 0 || tourSteps[t.step].ack {
+		if !t.active || t.step == 0 || t.steps[t.step].ack {
 			return errors.New("there is no step to skip")
 		}
 		e.tour.skipStep()
@@ -1397,7 +1380,7 @@ func (e *Editor) TourAction(action string) error {
 		}
 		t.view.primaryDo()
 	default:
-		return fmt.Errorf("tour action must be start, back, skip, leave, next or press, not %q", action)
+		return fmt.Errorf("tutorial action must be start, back, skip, leave, next or press, not %q", action)
 	}
 	e.Tick()
 	return nil

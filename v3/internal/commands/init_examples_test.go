@@ -32,7 +32,9 @@ func TestEveryExampleBuildsAndItsViewsValidate(t *testing.T) {
 				t.Fatalf("views do not validate: %v", err)
 			}
 			for _, step := range [][]string{{"build", "./..."}, {"test", "./..."}} {
-				if output, err := exec.Command("go", step...).CombinedOutput(); err != nil {
+				command := exec.Command("go", step...)
+				command.Env = childBuildEnv()
+				if output, err := command.CombinedOutput(); err != nil {
 					t.Fatalf("go %v: %v\n%s", step, err, output)
 				}
 			}

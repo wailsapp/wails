@@ -114,6 +114,7 @@ func TestAnalyseProjectReportsMalformedAndOversizedFiles(t *testing.T) {
 }
 
 func TestAnalyseProjectSkipsSymlinkedSourceFiles(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	outside := t.TempDir()
 	writeAnalysisFile(t, outside, "external.ts", "Events.Emit('outside:project')\n")
@@ -135,6 +136,7 @@ func TestAnalyseProjectSkipsSymlinkedSourceFiles(t *testing.T) {
 }
 
 func TestAnalyseProjectResolvesSymlinkedProjectRoot(t *testing.T) {
+	needSymlinks(t)
 	base := t.TempDir()
 	root := filepath.Join(base, "real-project")
 	writeAnalysisFile(t, root, "go.mod", "module example.test/real\n")
@@ -154,6 +156,7 @@ func TestAnalyseProjectResolvesSymlinkedProjectRoot(t *testing.T) {
 }
 
 func TestAnalyseProjectDoesNotReadConfigurationThroughExternalSymlink(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	outside := t.TempDir()
 	writeAnalysisFile(t, outside, "config.yml", "info:\n  productName: secret outside value\n")

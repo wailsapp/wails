@@ -236,19 +236,20 @@ func TestABreakpointPlacesThroughALinkedFolder(t *testing.T) {
 }
 
 func TestPathDifference(t *testing.T) {
+	p := filepath.FromSlash // the paths are this system's, separators and all
 	for _, c := range []struct{ built, real, wantBuilt, wantReal string }{
-		{"/home/user/p/main.go", "/var/home/user/p/main.go", "", "/var"},
-		{"/p/main.go", "/p/main.go", "/p/main.go", "/p/main.go"},
+		{p("/home/ada/p/main.go"), p("/var/home/ada/p/main.go"), "", p("/var")},
+		{p("/p/main.go"), p("/p/main.go"), p("/p/main.go"), p("/p/main.go")},
 	} {
 		if b, r := pathDifference(c.built, c.real); c.built != c.real && (b != c.wantBuilt || r != c.wantReal) {
 			t.Errorf("pathDifference(%q, %q) = %q, %q", c.built, c.real, b, r)
 		}
 	}
-	s := &dapSession{built: "/home", real: "/var/home"}
-	if got := s.builtPath("/var/home/user/p/views/a.go"); got != "/home/user/p/views/a.go" {
+	s := &dapSession{built: p("/home"), real: p("/var/home")}
+	if got := s.builtPath(p("/var/home/ada/p/views/a.go")); got != p("/home/ada/p/views/a.go") {
 		t.Errorf("builtPath = %q", got)
 	}
-	if got := s.builtPath("/var/homestead/a.go"); got != "/var/homestead/a.go" {
+	if got := s.builtPath(p("/var/homestead/a.go")); got != p("/var/homestead/a.go") {
 		t.Errorf("a folder that only starts the same was changed: %q", got)
 	}
 }

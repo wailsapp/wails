@@ -123,6 +123,7 @@ func TestLegacyMigrationUnbuiltStockFrontend(t *testing.T) {
 }
 
 func TestLegacyMigrationMissingOutputDoesNotGuessCustomConfiguration(t *testing.T) {
+	needSymlinks(t)
 	var stockConfig, stockPackage []byte
 	for _, template := range templates.GetDefaultTemplates() {
 		if template.Name == "vanilla-js" {

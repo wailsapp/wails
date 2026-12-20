@@ -49,18 +49,6 @@ func (r *Renderer) layer(name string, width, height int) (*Renderer, error) {
 			return nil, err
 		}
 		next.Font = r.Font
-	} else if r.skia != nil {
-		surface, createErr := r.skia.NewSibling(width, height)
-		if createErr != nil {
-			return nil, createErr
-		}
-		if err = surface.FontReady(r.fontFile); err != nil {
-			surface.Close()
-			return nil, err
-		}
-		surface.Scale(r.scale)
-		next = &Renderer{skia: surface, fontFile: r.fontFile, width: width, height: height, scale: r.scale, Theme: r.Theme, Font: r.Font, skin: r.skin}
-		next.updatePalette()
 	} else {
 		next, err = NewRenderer(width, height, r.scale, r.Theme)
 		if err != nil {
@@ -82,7 +70,7 @@ func (r *Renderer) layer(name string, width, height int) (*Renderer, error) {
 }
 
 func (r *Renderer) open() bool {
-	return r != nil && (r.gpu != nil || r.skia != nil || r.context != 0)
+	return r != nil && (r.gpu != nil || r.context != 0)
 }
 
 // drawLayer samples an existing native surface with bilinear filtering. It does
@@ -91,7 +79,7 @@ func (r *Renderer) drawLayer(bounds Rect, layer *Renderer, fit ImageFit, radius 
 	if !r.open() || !layer.open() {
 		return fmt.Errorf("layer draw requires open renderers")
 	}
-	if r == layer || (r.gpu != nil) != (layer.gpu != nil) || (r.skia != nil) != (layer.skia != nil) {
+	if r == layer || (r.gpu != nil) != (layer.gpu != nil) {
 		return fmt.Errorf("layer draw requires distinct renderers with matching backends")
 	}
 	for _, value := range [...]float64{bounds.X, bounds.Y, bounds.W, bounds.H, bounds.X + bounds.W, bounds.Y + bounds.H, radius} {
@@ -114,10 +102,6 @@ func (r *Renderer) drawLayer(bounds Rect, layer *Renderer, fit ImageFit, radius 
 	r.clip(bounds, math.Max(0, radius), func() {
 		if r.gpu != nil {
 			err = r.gpu.DrawLayer(layer.gpu, source, destination)
-			return
-		}
-		if r.skia != nil {
-			err = r.skia.DrawSurface(layer.skia, skiaBox(source), skiaBox(destination))
 			return
 		}
 		r.clip(destination, 0, func() {

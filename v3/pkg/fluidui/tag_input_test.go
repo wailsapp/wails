@@ -14,7 +14,7 @@ func tagInputFixture(t *testing.T, options TagInputOptions) (*UI, *TagInput, *Re
 	if err != nil {
 		t.Fatal(err)
 	}
-	r, err := NewRenderer(420, 260, 1, NeutralLight())
+	r, err := newTestRenderer(420, 260, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/data"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
@@ -20,7 +21,7 @@ func noteKey(n note) string { return n.ID }
 func shown(t *testing.T, elements ...fluidui.Element) *fluidui.UI {
 	t.Helper()
 	view := fluidui.NewUI()
-	renderer, err := fluidui.NewRenderer(800, 600, 1, fluidui.NeutralLight())
+	renderer, err := testrender.New(800, 600, 1, fluidui.NeutralLight())
 	must(t, err)
 	t.Cleanup(func() { renderer.Close() })
 	t.Cleanup(view.Close)

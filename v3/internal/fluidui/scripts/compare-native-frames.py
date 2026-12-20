@@ -76,7 +76,7 @@ def image_tag(image, zoom=1, css=""):
 
 
 def comparison_figures(reference, candidate, baseline=None, zoom=1):
-    figures = f'<figure><figcaption>CPU Skia reference</figcaption>{image_tag(reference, zoom)}</figure>'
+    figures = f'<figure><figcaption>CPU reference</figcaption>{image_tag(reference, zoom)}</figure>'
     if baseline is not None:
         figures += f'<figure><figcaption>GPU before · software driver</figcaption>{image_tag(baseline, zoom)}</figure>'
     figures += '<figure><figcaption>GPU after · software driver <span class="toggle-note"></span></figcaption>'

@@ -9,7 +9,7 @@ import (
 // laidOut gives a UI a real measurer and viewport, so pointer input lands.
 func laidOut(t *testing.T, view *UI) {
 	t.Helper()
-	renderer, err := NewRenderer(800, 600, 1, NeutralLight())
+	renderer, err := newTestRenderer(800, 600, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

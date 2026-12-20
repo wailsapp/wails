@@ -46,7 +46,7 @@ func TestNotesTutorialBuildsAtEveryStep(t *testing.T) {
 		}
 		cmd := exec.Command("go", "build", "-o", filepath.Join(t.TempDir(), "notes"), ".")
 		cmd.Dir = project
-		cmd.Env = append(os.Environ(), "GOWORK=off", "GOFLAGS=-mod=mod")
+		cmd.Env = childGoEnv()
 		if output, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("%s: %v\n%s", name, err, visibleBuildOutput(string(output)))
 		}

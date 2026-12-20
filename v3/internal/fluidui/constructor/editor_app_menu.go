@@ -85,7 +85,7 @@ func AppMenus() []AppMenu {
 			{ID: "reset", Label: "Reset Layout"},
 			fullScreen,
 		}},
-		{"Help", []AppCommand{{ID: "tour", Label: "Take the Tour"}, {ID: menuReleaseNotes, Label: "What's New in FluidUI"}}},
+		{"Help", helpCommands()},
 	}
 }
 
@@ -175,7 +175,7 @@ func (e *Editor) MenuStates() map[string]CommandState {
 	states := map[string]CommandState{
 		"project":        {"Project…", !document},
 		"start":          {"Start Screen…", !document || !e.OnStartScreen},
-		"tour":           {strings.Replace(e.tour.entry(), "tour", "Tour", 1), e.OnTourProject == nil},
+		"tour":           {tutorialsLabel(e.tour.resumable()), e.OnTourProject == nil},
 		menuReleaseNotes: {"What's New in FluidUI", false},
 		"save":           {"Save All", !document},
 		"settings":       {"Settings…", false},
@@ -202,7 +202,29 @@ func (e *Editor) MenuStates() map[string]CommandState {
 	for _, s := range stages {
 		states[stageCommand(s.id)] = CommandState{s.label, !document || !e.stagesAvailable() && s.id != stageDesign}
 	}
+	for _, u := range tutorials {
+		states[tutorialCommand+u.id] = CommandState{"Tutorial: " + u.title, e.OnTourProject == nil}
+	}
 	return states
+}
+
+func tutorialsLabel(resumable bool) string {
+	if resumable {
+		return "Continue the Tutorial"
+	}
+	return "Tutorials…"
+}
+
+// tutorialCommand starts the commands that start one tutorial each.
+const tutorialCommand = "tutorial-"
+
+// helpCommands are the tutorials, each by name, then what is new.
+func helpCommands() []AppCommand {
+	commands := []AppCommand{{ID: "tour", Label: tutorialsLabel(false)}}
+	for i, u := range tutorials {
+		commands = append(commands, AppCommand{ID: tutorialCommand + u.id, Label: "Tutorial: " + u.title, Separator: i == 0})
+	}
+	return append(commands, AppCommand{ID: menuReleaseNotes, Label: "What's New in FluidUI", Separator: true})
 }
 
 func stageCommand(s stage) string { return "stage-" + string(s) }
@@ -228,8 +250,19 @@ func (e *Editor) RunMenuCommand(id string) {
 		e.pressButton("editor:" + id)
 		return
 	case "tour":
-		e.tour.queued = e.StartTour
+		// Picking one up where it was left, or choosing one on the Start screen.
+		if e.tour.resumable() {
+			e.tour.queued = e.StartTour
+		} else {
+			e.GoToStart(false)
+		}
 		return
+	}
+	if id, ok := strings.CutPrefix(id, tutorialCommand); ok {
+		e.tour.queued = func() { e.StartTutorial(id) }
+		return
+	}
+	switch id {
 	case menuReleaseNotes:
 		e.ShowReleaseNotes()
 		return

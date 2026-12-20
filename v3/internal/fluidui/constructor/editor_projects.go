@@ -443,6 +443,10 @@ func (e *Editor) rememberProject(path string) error {
 	if e.isPreviewCopy(path) || e.RecentProjectsFile == userRecentProjectsFile() && inTemporaryFolder(path) {
 		return nil
 	}
+	// A tutorial's practice project is found under Tutorials, not among their own.
+	if strings.Contains(filepath.ToSlash(path), "/"+tutorialFolder+"/") {
+		return nil
+	}
 	e.RecentProjects = prependRecentProject(e.RecentProjects, recentEntry(path))
 	err := WriteRecentProjects(e.RecentProjectsFile, e.RecentProjects)
 	if widget := e.widgets["editor:recent-projects"]; widget != nil {

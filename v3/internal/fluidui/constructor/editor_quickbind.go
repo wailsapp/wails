@@ -765,7 +765,9 @@ func (e *Editor) quickCreate(q *quickBind, record string) bool {
 	gesture := &codeGesture{view: e.Path, ref: e.modelName() + "." + name, kind: kind, takes: takes}
 	if err := e.addGesture(gesture); err != nil {
 		q.note = err.Error()
-		e.widgets[quickNote].Text = q.note
+		if note := e.widgets[quickNote]; note != nil { // the tutorial does this with no popover
+			note.Text = q.note
+		}
 		e.Status = q.note
 		return false
 	}

@@ -107,7 +107,7 @@ func gpuRoutingRenderer(t *testing.T, width, height int, scale float64, theme Th
 
 func assertOnlyGPUStorage(t *testing.T, r *Renderer) {
 	t.Helper()
-	if !r.GPU() || r.skia != nil || r.context != 0 || r.surface != 0 || r.pangoContext != 0 {
+	if !r.GPU() || r.context != 0 || r.surface != 0 || r.pangoContext != 0 {
 		t.Fatal("GPU painting allocated or switched to a CPU renderer")
 	}
 	for _, layer := range r.layers {

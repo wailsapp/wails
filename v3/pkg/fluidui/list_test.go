@@ -31,7 +31,7 @@ func someNotes(count int) []listNote {
 func listView(t testing.TB, list Element) *UI {
 	t.Helper()
 	view := NewUI()
-	renderer, err := NewRenderer(800, 600, 1, NeutralLight())
+	renderer, err := newTestRenderer(800, 600, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -674,7 +674,7 @@ func BenchmarkScrollARow(b *testing.B) {
 func TestAListInsideAScrollAreaIsAsTallAsItsRows(t *testing.T) {
 	notes := NewProperty(someNotes(3))
 	view := NewUI()
-	renderer, err := NewRenderer(800, 600, 1, NeutralLight())
+	renderer, err := newTestRenderer(800, 600, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -705,7 +705,7 @@ func TestAListInsideAScrollAreaIsAsTallAsItsRows(t *testing.T) {
 func TestAListGivenAHeightKeepsIt(t *testing.T) {
 	notes := NewProperty(someNotes(3))
 	view := NewUI()
-	renderer, err := NewRenderer(800, 600, 1, NeutralLight())
+	renderer, err := newTestRenderer(800, 600, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

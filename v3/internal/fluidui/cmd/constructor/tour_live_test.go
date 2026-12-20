@@ -149,7 +149,7 @@ func walkTour(t *testing.T, look, label string) {
 	// The offer, made because nobody has been here: the state folder is new.
 	state := w.waitFor(func(s []fluidui.WidgetInfo) bool {
 		card := findConstructorWidget(s, "tour:primary")
-		return card.ID != "" && !card.Hidden && card.Text == "Take the tour"
+		return card.ID != "" && !card.Hidden && card.Text == "Start the tutorial"
 	})
 	if status := w.card(); status.Active {
 		t.Fatalf("the tour is running before it was accepted: %+v", status)
@@ -158,7 +158,7 @@ func walkTour(t *testing.T, look, label string) {
 		t.Error("the Start screen has no way into the tour")
 	}
 	w.screenshot(look + "-tour-00-offer.png")
-	w.press("tour:primary", "Take the tour")
+	w.press("tour:primary", "Start the tutorial")
 
 	// Its practice project is made with wails3 init, where the Start screen makes projects.
 	w.during("project", buildLimit, func(constructor.TourStatus) bool { return false })

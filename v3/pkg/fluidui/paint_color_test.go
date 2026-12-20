@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/paintcolor"
-	"github.com/wailsapp/wails/v3/internal/fluidui/skia"
 )
 
 func TestComponentPaintOpacityRemainsFractional(t *testing.T) {
@@ -31,29 +30,4 @@ func TestColorInterfaceReachesRendererBackend(t *testing.T) {
 	if probe.shapes[0].color != ink || probe.shapes[1].color != ink || probe.text["precision"] != ink {
 		t.Fatal("renderer quantised a standard Go colour")
 	}
-}
-
-func TestSkiaPaintOpacityRetainsThemePrecisionAndRestoresPalette(t *testing.T) {
-	// This exercises the Go palette boundary without allocating a native
-	// raster surface. Pixel tests separately require the optional Skia library.
-	r := &Renderer{Theme: NeutralLight(), skia: &skia.Surface{}}
-	key := argb(r.Theme.Primary)
-	r.skia.SetPalette(map[uint32]skia.Color{key: {R: .12345, G: .23456, B: .34567, A: 1}})
-	before := r.skia.ResolveColor(key)
-	r.skiaPaint(alpha(alpha(r.Theme.Primary, .6), .9), func(got uint32) {
-		c := r.skia.ResolveColor(got)
-		if c.R != before.R || c.G != before.G || c.B != before.B || math.Abs(float64(c.A)-float64(before.A)*.54) > 1e-7 {
-			t.Fatalf("palette lost CSS precision: %+v", c)
-		}
-	})
-	if r.skia.ResolveColor(key) != before {
-		t.Fatal("paint scope leaked its opacity into the theme")
-	}
-	ink := color.NRGBA64{R: 12345, G: 45678, B: 23456, A: 321}
-	r.skiaPaint(ink, func(got uint32) {
-		c := r.skia.ResolveColor(got)
-		if math.Abs(float64(c.A)-321./65535) > 1e-7 {
-			t.Fatalf("16-bit alpha reduced at reference boundary: %g", c.A)
-		}
-	})
 }

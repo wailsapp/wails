@@ -689,37 +689,31 @@ func (ui *UI) drawNodeContent(r *Renderer, w *Widget) {
 		if ui.presentationTransform(w).identity() {
 			ui.drawScrim(r)
 		}
-		r.browserComposited(func() {
-			r.grayscaleText(func() {
-				if ui.drawPanelSurface(r, w, b) {
-					r.dialogText(b, w.Text, w.Content)
-				} else {
-					ui.drawPanel(r, w, b, func() {
-						if !ui.skinSurface(r, &SurfacePaint{Kind: SurfaceDialog, Bounds: b, Title: w.Text, Description: w.Content}) {
-							r.DialogContent(b, w.Text, w.Content)
-						}
-					})
+		if ui.drawPanelSurface(r, w, b) {
+			r.dialogText(b, w.Text, w.Content)
+		} else {
+			ui.drawPanel(r, w, b, func() {
+				if !ui.skinSurface(r, &SurfacePaint{Kind: SurfaceDialog, Bounds: b, Title: w.Text, Description: w.Content}) {
+					r.DialogContent(b, w.Text, w.Content)
 				}
-				ui.drawTree(r, w.ID)
 			})
-		})
+		}
+		ui.drawTree(r, w.ID)
 	case PopoverKind:
 		if ui.drawComboboxPopup(r, w) {
 			break
 		}
 		r.portal(func() {
-			r.grayscaleText(func() {
-				if ui.drawPanelSurface(r, w, b) {
-					r.popoverText(b, w.Text, w.Content)
-				} else {
-					ui.drawPanel(r, w, b, func() {
-						if !ui.skinSurface(r, &SurfacePaint{Kind: SurfacePopover, Bounds: b, Title: w.Text, Description: w.Content}) {
-							r.Popover(b, w.Text, w.Content)
-						}
-					})
-				}
-				ui.drawTree(r, w.ID)
-			})
+			if ui.drawPanelSurface(r, w, b) {
+				r.popoverText(b, w.Text, w.Content)
+			} else {
+				ui.drawPanel(r, w, b, func() {
+					if !ui.skinSurface(r, &SurfacePaint{Kind: SurfacePopover, Bounds: b, Title: w.Text, Description: w.Content}) {
+						r.Popover(b, w.Text, w.Content)
+					}
+				})
+			}
+			ui.drawTree(r, w.ID)
 		})
 	default:
 		ui.drawControl(r, w)

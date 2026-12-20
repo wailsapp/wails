@@ -416,9 +416,7 @@ func (ui *UI) drawHoverCard(r *Renderer, w *Widget) {
 				}
 			})
 		}
-		r.grayscaleText(func() {
-			ui.drawHoverCardText(r, w)
-			ui.drawTree(r, w.ID)
-		})
+		ui.drawHoverCardText(r, w)
+		ui.drawTree(r, w.ID)
 	})
 }

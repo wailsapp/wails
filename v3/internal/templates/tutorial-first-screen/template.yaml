@@ -1,0 +1,11 @@
+name: Your first screen
+shortname: tutorial-first-screen
+title: Your first screen
+author: Wails
+description: A page with a heading and one line of text, ready for you to add a button.
+helpurl: https://github.com/wailsapp/wails-gpu
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: views/home.view.json
+tutorial: true

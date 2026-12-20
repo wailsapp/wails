@@ -48,6 +48,9 @@ type TemplateData struct {
 	// Layout says the template is a common shape of application, laid out to fill in,
 	// which the Start screen lists under its own heading.
 	Layout bool
+	// Tutorial says the template is a tutorial's practice project, which only the
+	// tutorial makes.
+	Tutorial bool
 }
 
 var defaultTemplates = []TemplateData{}
@@ -89,6 +92,7 @@ func init() {
 					Native:      template.Native,
 					Example:     template.Example,
 					Layout:      template.Layout,
+					Tutorial:    template.Tutorial,
 				})
 		}
 	}
@@ -273,6 +277,8 @@ type Template struct {
 	Example bool `json:"example,omitempty" yaml:"example,omitempty"`
 	// Layout marks a common shape of application, laid out ready to fill in.
 	Layout bool `json:"layout,omitempty" yaml:"layout,omitempty"`
+	// Tutorial marks a tutorial's practice project, which only the tutorial makes.
+	Tutorial bool `json:"tutorial,omitempty" yaml:"tutorial,omitempty"`
 
 	// Other data
 	FS      fs.FS `json:"-" yaml:"-"`

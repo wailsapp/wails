@@ -152,7 +152,7 @@ func TestHoldToConfirmKeyboardUsesSameDurationAndCancelsOnRelease(t *testing.T) 
 }
 
 func TestHoldToConfirmPaintsProgressAndCancelFeedback(t *testing.T) {
-	renderer, err := NewRenderer(400, 700, 1, NeutralDark())
+	renderer, err := newTestRenderer(400, 700, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}

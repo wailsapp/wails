@@ -4,7 +4,6 @@ import (
 	"slices"
 	"time"
 
-	"github.com/wailsapp/wails/v3/internal/fluidui/skia"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 )
 
@@ -29,11 +28,6 @@ func (ui *UI) ImagesBusy(_ uihost.Key) bool { return ui.imagesBusy() }
 // Ownership of backend transfers to the renderer only on success.
 func NewGPURenderer(_ uihost.Key, width, height int, scale float64, theme Theme, backend uihost.Backend[Rect]) (*Renderer, error) {
 	return newGPURenderer(width, height, scale, theme, backend)
-}
-
-// NewSkiaRenderer is the CPU reference renderer behind the browser comparisons.
-func NewSkiaRenderer(_ uihost.Key, width, height int, scale float64, theme Theme, options skia.Options) (*Renderer, error) {
-	return newSkiaRenderer(width, height, scale, theme, options)
 }
 
 // WithGPU paints external GPU content within the current clipping and opacity

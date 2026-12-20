@@ -23,7 +23,7 @@ func TestMenusHaveWhatAMacUserLooksFor(t *testing.T) {
 		"File": {"Project…", "Start Screen…", "Save All", "Settings…"},
 		"Edit": {"Undo", "Redo", "Cut", "Copy", "Paste", "Select All", "Find…"},
 		"View": {"Design", "Code", "Test", "Deploy", "Zoom to Fit", "Actual Size", "Zoom In", "Zoom Out", "Preview", "Use System Appearance", "Use Light Appearance", "Use Dark Appearance", "Reset Layout", "Enter Full Screen"},
-		"Help": {"Take the Tour", "What's New in FluidUI"},
+		"Help": {"Tutorials…", "Tutorial: Your first screen", "Tutorial: Connect to Go", "Tutorial: See what your app did", "Tutorial: Bring it to life", "Tutorial: Make a component", "Tutorial: Ship it", "What's New in FluidUI"},
 	}
 	if runtime.GOOS != "darwin" {
 		// Elsewhere Quit is in File: macOS has it in the application's own menu.

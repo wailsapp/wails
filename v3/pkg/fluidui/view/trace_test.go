@@ -35,6 +35,7 @@ func recordedIn(t testing.TB, capacity int) (*Bindings, *viewtrace.Recorder) {
 
 // recording makes session the process's recording for the rest of the test.
 func recording(t testing.TB, session *viewtrace.Session) (*Bindings, *viewtrace.Recorder) {
+	t.Cleanup(session.Close) // after Use's restore: the file goes before its folder does
 	t.Cleanup(viewtrace.Use(session))
 	return NewBindings(), session.Recorder
 }

@@ -5,6 +5,7 @@ import (
 	"os"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
@@ -45,7 +46,7 @@ func TestTheDemoDialogsFitTheirContent(t *testing.T) {
 			}
 			view := fluidui.NewUI()
 			theme := fluidui.NeutralLight()
-			r, err := fluidui.NewRenderer(window.Width, window.Height, 1, theme)
+			r, err := testrender.New(window.Width, window.Height, 1, theme)
 			if err != nil {
 				t.Fatal(err)
 			}

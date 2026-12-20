@@ -16,7 +16,7 @@ func accessibleCommandFixture(t *testing.T, height float64) (*UI, *Widget, *[]Co
 		Items:  []CommandItem{{ID: "open", Text: "Open", Group: "files", Shortcut: "Ctrl+O"}, {ID: "save", Text: "Save", Group: "files"}, {ID: "disabled", Text: "Unavailable", Group: "files", Disabled: true}, {ID: "preferences", Text: "Preferences", Group: "settings"}, {ID: "profile", Text: "Profile", Group: "settings"}},
 	}, OnSelect: func(selection CommandSelection) { commits = append(commits, selection) }}).Width(Px(220)).Height(Px(height))
 	app := NewUI()
-	r, err := NewRenderer(300, 360, 1, NeutralLight())
+	r, err := newTestRenderer(300, 360, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

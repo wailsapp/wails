@@ -23,7 +23,7 @@ func navigationFixture(t *testing.T, kind Kind, multiple bool) (*UI, *Widget, *[
 		root = NewToggleGroup("nav", ToggleGroupProps{Options: []Choice{{Value: "a", Text: "Bold"}, {Value: "b", Text: "Italic"}, {Value: "c", Text: "Underline", Disabled: true}}, Values: []string{"a"}, Multiple: multiple, OnChange: func(value []string) { calls = append(calls, strings.Join(value, ",")) }})
 	}
 	ui := NewUI()
-	r, err := NewRenderer(360, 160, 1, NeutralLight())
+	r, err := newTestRenderer(360, 160, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

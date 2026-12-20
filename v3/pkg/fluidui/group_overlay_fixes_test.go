@@ -31,7 +31,7 @@ func TestSkinsLearnWhereGroupedControlsJoin(t *testing.T) {
 	if err := view.Layout(Rect{W: 400, H: 400}); err != nil {
 		t.Fatal(err)
 	}
-	r, err := NewRenderer(400, 400, 1, NeutralLight())
+	r, err := newTestRenderer(400, 400, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -48,7 +48,7 @@ func TestSkinsLearnWhereGroupedControlsJoin(t *testing.T) {
 }
 
 func TestPaintJoinedLeavesAnUnjoinedBodyAlone(t *testing.T) {
-	r, err := NewRenderer(100, 100, 1, NeutralLight())
+	r, err := newTestRenderer(100, 100, 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -181,8 +181,6 @@ func (ui *UI) prepareTextPresentation(r *Renderer, viewportWidth float64) {
 		font := r.Font + "\x00" + r.fontFile + "\x00" + string(widgetFontFamily(w)) + "\x00" + string(widgetDirection(w))
 		if r.gpu != nil {
 			font += "\x00gpu"
-		} else if r.skia != nil {
-			font += "\x00skia"
 		}
 		if changed || p.font != font || p.scale != r.scale*r.TextScale() || p.fontSize != size || p.lineHeight != lineHeight {
 			if p.fontSize != size {

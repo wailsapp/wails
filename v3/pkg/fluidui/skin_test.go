@@ -31,7 +31,7 @@ func drawSkinned(t *testing.T, ui *UI, root Element) {
 	if err := ui.Layout(Rect{W: 300, H: 200}); err != nil {
 		t.Fatal(err)
 	}
-	r, err := NewRenderer(300, 200, 1, NeutralLight())
+	r, err := newTestRenderer(300, 200, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -148,7 +148,7 @@ func TestSkinPaintsMenuSurfaceAndItems(t *testing.T) {
 	if ui.selectMenu == nil {
 		t.Fatal("dropdown did not open")
 	}
-	r, err := NewRenderer(300, 300, 1, NeutralLight())
+	r, err := newTestRenderer(300, 300, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -177,7 +177,7 @@ func TestSkinPaintsOverlaySurfaces(t *testing.T) {
 		Popover("pop").Title("T").Open(),
 		Dialog("dlg").Title("D").Open(),
 	))
-	r, err := NewRenderer(400, 400, 1, NeutralLight())
+	r, err := newTestRenderer(400, 400, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -200,7 +200,7 @@ func TestSkinPaintsTooltipSurface(t *testing.T) {
 	b := ui.worldBounds(ui.byID["hint"])
 	ui.PointerMove(b.X+4, b.Y+4)
 	ui.Update(time.Second)
-	r, err := NewRenderer(400, 400, 1, NeutralLight())
+	r, err := newTestRenderer(400, 400, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -247,7 +247,7 @@ type metricSkin struct{ DefaultSkin }
 func (metricSkin) Metrics() Metrics { return Metrics{ButtonHeight: 50, CheckboxSize: 24} }
 
 func TestSkinMetricsOverrideNaturalSizesOnly(t *testing.T) {
-	r, err := NewRenderer(300, 200, 1, NeutralLight())
+	r, err := newTestRenderer(300, 200, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -333,7 +333,7 @@ func TestSkinPaintsComposedComponents(t *testing.T) {
 		t.Fatal(err)
 	}
 	ui.Update(time.Second)
-	r, err := NewRenderer(900, 700, 1, NeutralLight())
+	r, err := newTestRenderer(900, 700, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}

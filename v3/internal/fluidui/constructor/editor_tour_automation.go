@@ -24,9 +24,9 @@ const (
 // editor having been used.
 func TourTools() []automation.ToolDefinition {
 	return []automation.ToolDefinition{
-		{Name: toolTourState, ReadOnly: true, Description: "Read the Constructor tour: its step, what the card says, what it points at, with bounds to click or drag, and what is on the card.",
+		{Name: toolTourState, ReadOnly: true, Description: "Read the Constructor tutorial: its step, what the card says, what it points at, with bounds to click or drag, and what is on the card.",
 			Schema: json.RawMessage(`{"type":"object","properties":{},"additionalProperties":false}`)},
-		{Name: toolTourAction, Description: "Do what the tour's card does: start it, go back, skip a step, leave, or press its main button.",
+		{Name: toolTourAction, Description: "Do what the tutorial's card does: start it, go back, skip a step, leave, or press its main button.",
 			Schema: json.RawMessage(`{"type":"object","properties":{"action":{"type":"string","enum":["start","back","skip","leave","next","press"]}},"required":["action"],"additionalProperties":false}`)},
 	}
 }
@@ -74,6 +74,8 @@ var tourPictureStates = map[string]func(*Editor, *tourRecord){
 		tourPictureRecords(e, r)
 		e.timeline.selectRecord(e.timeline.log.Find(1, 1))
 	},
+	"wire:pins":       func(e *Editor, r *tourRecord) { e.selectNode(r.Node); e.wiring.open = r.Node },
+	"wire:deselected": func(e *Editor, _ *tourRecord) { e.selectNode(e.Document.CurrentWindow().Root.ID) },
 	"wire:action": func(e *Editor, r *tourRecord) {
 		e.requestQuick(r.Node, "click", true, fluidui.Rect{X: 700, Y: 400, W: 1, H: 1})
 	},
@@ -147,26 +149,45 @@ func (e *Editor) ShowTourStep(name string) error {
 		t.offering = true
 		return nil
 	}
+	// A step is found in the first tutorial that has it, or one named first, as
+	// connect/run; finish is the end of the tutorial named, or the first.
+	u := tutorials[0]
+	if named, step, ok := strings.Cut(id, "/"); ok {
+		found, known := tutorialByID(named)
+		if !known {
+			return fmt.Errorf("%w: %q", ErrNoTourStep, name)
+		}
+		u, id = found, step
+	} else if found, known := tutorialWith(id); known {
+		u = found
+	}
+	e.tour.use(u)
 	if id == "making" {
-		t.active, t.step, t.creating, t.record.Project = true, 0, state == "", "/Users/you/projects/my-first-app"
+		t.active, t.step, t.creating, t.record.Project = true, 0, state == "", "/Users/you/projects/tutorial-"+u.id
 		t.progress = "Resolving Go modules"
 		if state == "failed" {
 			t.failed = "The folder could not be written: permission denied"
 		}
 		return nil
 	}
-	index := tourIndex(id)
+	index := t.index(id)
 	if index <= 0 {
 		return fmt.Errorf("%w: %q", ErrNoTourStep, name)
 	}
 	if !viewdoc.IsViewFile(e.Path) {
 		return errors.New("-tour needs a view file")
 	}
-	t.record = tourRecord{Project: e.projectFolder(), Offered: true}
+	t.record = tourRecord{Project: e.projectFolder(), Offered: true, Tutorial: u.id}
 	t.active, t.step, t.held = true, 1, true
 	e.tour.takeBaseline()
+	if r := &t.record; u.node != "" && tourNode(e, r) == nil {
+		// A picture of a tutorial whose practice project is not the one open: a button
+		// stands in for the one it came with.
+		r.Node = ""
+		fillButton(e, r)
+	}
 	for i := 1; i < index; i++ {
-		if fill := tourSteps[i].fill; fill != nil {
+		if fill := t.steps[i].fill; fill != nil {
 			fill(e, &t.record)
 		}
 	}
@@ -174,14 +195,14 @@ func (e *Editor) ShowTourStep(name string) error {
 	if state == "" {
 		return nil
 	}
-	if s := &tourSteps[index]; s.stage != "" && state != "away" {
+	if s := &t.steps[index]; s.stage != "" && state != "away" {
 		e.ShowStage(s.stage)
 	}
 	if state == "there" {
 		e.inspectorTab, e.inspectorDirty = tourPictureTabs[id], true
 		return nil
 	}
-	show, known := tourPictureStates[name]
+	show, known := tourPictureStates[id+":"+state]
 	if !known {
 		return fmt.Errorf("%w: %q", ErrNoTourStep, name)
 	}

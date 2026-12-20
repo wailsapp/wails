@@ -28,7 +28,7 @@ func attachTour(h *host) *tourProjects {
 func (t *tourProjects) make(request constructor.ProjectRequest) {
 	wails3, err := wails3Path()
 	if err != nil {
-		t.editor.TourProjectFailed(fmt.Errorf("The tour needs wails3 to make its project. %w", err))
+		t.editor.TourProjectFailed(fmt.Errorf("The tutorial needs wails3 to make its project. %w", err))
 		return
 	}
 	job, err := projecthost.Command{Path: wails3}.Start("", initArguments(request)...)

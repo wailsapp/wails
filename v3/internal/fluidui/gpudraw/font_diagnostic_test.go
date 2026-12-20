@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -86,7 +87,7 @@ func TestFontDiagnosticAcceptedSystemSource(t *testing.T) {
 			if (diagnostic != nil) != wantError {
 				t.Fatalf("diagnostic=%v, want warning=%v", diagnostic, wantError)
 			}
-			if wantError && (!strings.Contains(diagnostic.Error(), "morx") || !strings.Contains(diagnostic.Error(), path)) {
+			if wantError && (!strings.Contains(diagnostic.Error(), "morx") || !strings.Contains(diagnostic.Error(), strconv.Quote(path))) {
 				t.Fatalf("diagnostic lost its table or source: %v", diagnostic)
 			}
 			wantChains := 0

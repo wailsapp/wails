@@ -808,10 +808,11 @@ func TestConsoleOpenFileFallsBackToTheSystemEditor(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(filepath.Dir(view), "go.mod"), []byte("module x\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	e.console.banner = consoleBanner{kind: compileBanner, action: "Open file", file: "/elsewhere/notes.go", line: 3}
+	elsewhere := filepath.Join(t.TempDir(), "elsewhere", "notes.go") // absolute on every system
+	e.console.banner = consoleBanner{kind: compileBanner, action: "Open file", file: elsewhere, line: 3}
 	e.bannerAction()
 	waitOpened(t, e)
-	if len(code.opened) != 1 || code.opened[0].File != "/elsewhere/notes.go" || code.opened[0].Line != 3 {
+	if len(code.opened) != 1 || code.opened[0].File != elsewhere || code.opened[0].Line != 3 {
 		t.Fatalf("opened %+v", code.opened)
 	}
 }

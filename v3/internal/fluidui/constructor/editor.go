@@ -169,7 +169,8 @@ type Editor struct {
 	wiring                                                  wiringState
 	tour                                                    tourGuide
 	notes                                                   releaseNotesState
-	wiringOff                                               map[string]bool // projects with the graph turned off, by folder
+	wiringOff                                               map[string]bool               // projects with the graph turned off, by folder
+	frameFolder                                             struct{ path, folder string } // frameKey's last answer
 
 	// rowLook is the property or style value of a node in a row template that the
 	// Inspector is choosing a row's field for. See addRowLook.
@@ -446,8 +447,13 @@ func (e *Editor) Layout(bounds fluidui.Rect) error {
 	e.widgets[chromeSurface].Bounds = bounds
 	e.headerHeight = e.layoutToolbar(bounds)
 	left, right := e.startInsets()
-	if err := e.Workspace.Layout(fluidui.Rect{X: bounds.X + left, Y: bounds.Y + e.headerHeight + 1, W: bounds.W - left - right, H: max(100, bounds.H-e.headerHeight-workspaceFoot)}); err != nil {
+	bar := e.tour.barHeight() // a tutorial's bar has the foot of the window to itself
+	if err := e.Workspace.Layout(fluidui.Rect{X: bounds.X + left, Y: bounds.Y + e.headerHeight + 1, W: bounds.W - left - right, H: max(100, bounds.H-e.headerHeight-workspaceFoot-bar)}); err != nil {
 		return err
+	}
+	e.tour.placeBar(bounds)
+	if e.notices.toaster != nil {
+		e.notices.toaster.KeepFootClear(bar)
 	}
 	e.layoutStart(bounds)
 	// The workspace's own layouts spend the viewport change, so the canvas needs an

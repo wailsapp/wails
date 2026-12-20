@@ -53,7 +53,14 @@ func hostFrame() string {
 }
 
 // frameKey is the project a choice belongs to: the folder of its views.
-func (e *Editor) frameKey() string { return filepath.Dir(e.Path) }
+// frameKey is the folder of the open view. It is asked every frame, and on Windows
+// filepath.Dir allocates, so the answer is kept until the view changes.
+func (e *Editor) frameKey() string {
+	if e.frameFolder.folder == "" || e.frameFolder.path != e.Path {
+		e.frameFolder.path, e.frameFolder.folder = e.Path, filepath.Dir(e.Path)
+	}
+	return e.frameFolder.folder
+}
 
 func (e *Editor) frameChosen() frameChoice {
 	choice, ok := e.frames[e.frameKey()]

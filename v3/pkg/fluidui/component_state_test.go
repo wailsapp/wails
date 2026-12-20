@@ -146,7 +146,7 @@ func TestComponentStateRichTextPreservesUndo(t *testing.T) {
 }
 
 func TestComponentStateEditorScrollSurvivesInitialFocusAndReflow(t *testing.T) {
-	r, err := NewRenderer(500, 400, 1, NeutralDark())
+	r, err := newTestRenderer(500, 400, 1, NeutralDark())
 	if err != nil {
 		t.Fatal(err)
 	}

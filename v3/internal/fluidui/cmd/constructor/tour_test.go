@@ -84,11 +84,11 @@ func TestTheTourMakesItsProjectWithWails3AndOpensIt(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(called), "init -n my-first-app -d "+home+" -t views-blank") || !strings.Contains(string(called), "--no-git") {
+	if !strings.Contains(string(called), "init -n tutorial-first-screen -d "+filepath.Join(home, "Constructor tutorials")+" -t tutorial-first-screen") || !strings.Contains(string(called), "--no-git") {
 		t.Fatalf("wails3 was told %q", called)
 	}
 	status := h.editor.TourStatusNow()
-	if !status.Active || status.Step != "button" || filepath.Base(status.Project) != "my-first-app" {
+	if !status.Active || status.Step != "button" || filepath.Base(status.Project) != "tutorial-first-screen" {
 		t.Fatalf("status %+v, open %s", status, h.editor.Path)
 	}
 }

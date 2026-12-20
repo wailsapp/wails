@@ -34,6 +34,7 @@ func TestDelveHoldsTheAppForTheDebugger(t *testing.T) {
 }
 
 func TestDebugNeedsAWakeProjectOnThisComputer(t *testing.T) {
+	keepDevEnvironment(t)
 	if err := Dev(&DevOptions{Debug: "127.0.0.1:2345", Target: "ios/arm64"}); err == nil {
 		t.Fatal("a debug run was allowed for a phone or a project without wails.yaml")
 	}

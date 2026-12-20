@@ -71,6 +71,26 @@ func read() (fluidui.SystemPreferences, error) {
 	// Do not infer a scale from screen density or private preference keys.
 	return p, nil
 }
+
+// readAppearance reads AppleInterfaceStyle, as read does. NSUserDefaults may be read
+// from any thread, unlike the NSWorkspace and NSColor values read takes as well.
+func readAppearance() (fluidui.SystemPreferences, bool) {
+	var p fluidui.SystemPreferences
+	appKitOnce.Do(func() {
+		_, appKitError = purego.Dlopen("/System/Library/Frameworks/AppKit.framework/AppKit", purego.RTLD_NOW|purego.RTLD_GLOBAL)
+	})
+	if appKitError != nil {
+		return p, false
+	}
+	pool := objc.ID(objc.GetClass("NSAutoreleasePool")).Send(objc.RegisterName("new"))
+	defer pool.Send(objc.RegisterName("drain"))
+	defaults := objc.ID(objc.GetClass("NSUserDefaults")).Send(objc.RegisterName("standardUserDefaults"))
+	value := defaults.Send(objc.RegisterName("stringForKey:"), nsString("AppleInterfaceStyle"))
+	p.Dark = goString(value) == "Dark"
+	p.Known |= fluidui.PreferenceColorScheme
+	return p, true
+}
+
 func setWindowDark(window uintptr, dark bool) {
 	if window == 0 {
 		return

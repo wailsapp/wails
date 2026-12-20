@@ -114,7 +114,7 @@ A paint function that reads a clock has to check for reduced motion itself. `OnF
 
 ## Check your work
 
-`wails3 shot` draws the first frame with reduced motion on, on the CPU where it can, so it shows where motion ends, not the movement, and it leaves out GPU effects such as glass and transitions. To watch motion, run the application with an address and record it:
+`wails3 shot` draws with reduced motion on, so it shows where motion ends, not the movement. To watch motion, run the application with an address and record it:
 
 ```sh
 WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev

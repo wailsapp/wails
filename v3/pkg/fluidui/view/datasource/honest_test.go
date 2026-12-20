@@ -3,6 +3,7 @@ package datasource_test
 import (
 	"bytes"
 	"errors"
+	"go/build"
 	"log"
 	"os"
 	"os/exec"
@@ -12,6 +13,7 @@ import (
 	"testing/fstest"
 
 	"github.com/wailsapp/wails/v3/internal/dataobject"
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/data"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"github.com/wailsapp/wails/v3/pkg/fluidui/view"
@@ -136,7 +138,11 @@ func TestTheProductionTagRefusesAStaleStruct(t *testing.T) {
 	if testing.Short() {
 		t.Skip("runs the go tool")
 	}
-	output, err := exec.Command("go", "test", "-tags", "production", "-run", "TestProductionTag", ".").CombinedOutput()
+	tags := "production"
+	if !build.Default.CgoEnabled {
+		tags += ",purego" // a build without cgo needs the purego backend
+	}
+	output, err := exec.Command("go", "test", "-tags", tags, "-run", "TestProductionTag", ".").CombinedOutput()
 	if err != nil {
 		t.Fatalf("%v\n%s", err, output)
 	}
@@ -264,7 +270,7 @@ func TestASourceWorksInPlainGo(t *testing.T) {
 	must(t, err)
 	title := fluidui.FieldOf[noteByHand, string](source.Current, func(n *noteByHand) *string { return &n.Title })
 	host := fluidui.NewUI()
-	renderer, err := fluidui.NewRenderer(400, 300, 1, fluidui.NeutralLight())
+	renderer, err := testrender.New(400, 300, 1, fluidui.NeutralLight())
 	must(t, err)
 	defer renderer.Close()
 	defer host.Close()

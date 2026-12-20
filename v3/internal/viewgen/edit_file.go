@@ -34,9 +34,10 @@ func ReadFile(dir, target string) (FileSource, error) {
 	if err != nil {
 		return FileSource{}, err
 	}
-	result := FileSource{MemberLocation{target, path, line}, string(f.text), f.hash(), ""}
+	result := FileSource{MemberLocation{target, filepath.ToSlash(f.path), line}, string(f.text), f.hash(), ""}
 	if err := f.parse(); err != nil {
-		result.Problem = firstError(err).Error()
+		// The problem names the file as the result does.
+		result.Problem = strings.ReplaceAll(firstError(err).Error(), f.path, result.File)
 	}
 	return result, nil
 }

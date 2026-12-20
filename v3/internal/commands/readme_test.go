@@ -173,7 +173,7 @@ func TestReadmeCodeBuildsAndRuns(t *testing.T) {
 		t.Helper()
 		cmd := exec.Command("go", args...)
 		cmd.Dir = project
-		cmd.Env = append(os.Environ(), "GOWORK=off", "GOFLAGS=-mod=mod")
+		cmd.Env = childGoEnv()
 		if output, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("go %v: %v\n%s", args, err, visibleBuildOutput(string(output)))
 		}
@@ -200,6 +200,8 @@ func TestReadmeCodeBuildsAndRuns(t *testing.T) {
 
 	write("main.go", blocks["notes"])
 	write("notes_test.go", readmeNotesTest)
+	write("shared_windows_test.go", readmeSharedWindows)
+	write("shared_other_test.go", readmeSharedOther)
 	goTool("test", ".")
 	shot()
 
@@ -208,8 +210,10 @@ func TestReadmeCodeBuildsAndRuns(t *testing.T) {
 		t.Fatal("the notes app has no main")
 	}
 	write("main.go", strings.Replace(before, "pkg/fluidui\"\n", "pkg/fluidui\"\n\t\"github.com/wailsapp/wails/v3/pkg/fluidui/skins\"\n", 1)+blocks["theme"])
-	if err := os.Remove(filepath.Join(project, "notes_test.go")); err != nil {
-		t.Fatal(err)
+	for _, name := range []string{"notes_test.go", "shared_windows_test.go", "shared_other_test.go"} {
+		if err := os.Remove(filepath.Join(project, name)); err != nil {
+			t.Fatal(err)
+		}
 	}
 	goTool("build", "-o", filepath.Join(t.TempDir(), "themed"), ".")
 
@@ -233,11 +237,49 @@ func TestReadmeCodeBuildsAndRuns(t *testing.T) {
 }
 
 // readmeNotesTest presses the buttons of the guide's notes app, with no window.
+// readmeSharedWindows reads a file the way other systems do, so that the program can
+// replace it meanwhile, which Go's own os.ReadFile does not allow on Windows.
+const readmeSharedWindows = `package main
+
+import (
+	"io"
+	"os"
+	"syscall"
+)
+
+func readShared(name string) ([]byte, error) {
+	path, err := syscall.UTF16PtrFromString(name)
+	if err != nil {
+		return nil, err
+	}
+	handle, err := syscall.CreateFile(path, syscall.GENERIC_READ, syscall.FILE_SHARE_READ|syscall.FILE_SHARE_WRITE|syscall.FILE_SHARE_DELETE, nil, syscall.OPEN_EXISTING, syscall.FILE_ATTRIBUTE_NORMAL, 0)
+	if err != nil {
+		return nil, &os.PathError{Op: "open", Path: name, Err: err}
+	}
+	file := os.NewFile(uintptr(handle), name)
+	defer file.Close()
+	return io.ReadAll(file)
+}
+`
+
+const readmeSharedOther = `//go:build !windows
+
+package main
+
+import "os"
+
+func readShared(name string) ([]byte, error) { return os.ReadFile(name) }
+`
+
 const readmeNotesTest = `package main
 
 import (
+	"encoding/json"
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"testing"
 	"time"
@@ -302,8 +344,21 @@ func TestNotes(t *testing.T) {
 	}
 	stored := func(want ...string) func() bool {
 		return func() bool {
-			notes, err := load(file)
+			// The app replaces the file as the test reads it. Windows refuses both while
+			// the other has the file, unless the reader shares it as readShared does,
+			// and even then an open can meet the moment of replacing: look again.
+			var notes []Note
+			data, err := readShared(file)
+			if errors.Is(err, fs.ErrNotExist) {
+				data, err = []byte("null"), nil
+			}
+			if err != nil && runtime.GOOS == "windows" {
+				return false
+			}
 			if err != nil {
+				t.Fatal(err)
+			}
+			if err := json.Unmarshal(data, &notes); err != nil {
 				t.Fatal(err)
 			}
 			titles := make([]string, len(notes))

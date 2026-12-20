@@ -1,7 +1,6 @@
 package window
 
 import (
-	"path/filepath"
 	"runtime"
 	"testing"
 
@@ -11,31 +10,8 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// A Go-built window has no Update of its own, so a shot has to drain what bindings
-// post, or an overlay bound open would be drawn shut.
-func TestAShotShowsWhatABindingPosted(t *testing.T) {
-	open := fluidui.NewProperty(true)
-	var built *fluidui.UI
-	options := WindowOptions{NewView: func() (*View, error) {
-		built = fluidui.NewUI()
-		err := built.AddTree(fluidui.Dialog("dialog").Title("Hello").BindOpen(open))
-		return &View{UI: built}, err
-	}}
-	if err := takeShot(uihost.Shot{Path: filepath.Join(t.TempDir(), "shot.png"), Width: 320, Height: 240}, options); err != nil {
-		t.Fatal(err)
-	}
-	dialog, ok := built.Lookup("dialog")
-	if !ok || !dialog.Open {
-		t.Fatal("the shot never applied the bound value")
-	}
-	open.Set(false)
-	if built.Flush() {
-		t.Fatal("a shot left its bindings connected")
-	}
-}
-
-// Where the CPU cannot draw, a real window takes the picture, and it has to be the
-// picture that was asked for.
+// A real window takes the picture, off the screen, and it has to be the picture that
+// was asked for.
 func TestAShotWindowDrawsWhatWasAskedFor(t *testing.T) {
 	light, dark := fluidui.NeutralLight(), fluidui.NeutralDark()
 	for _, tt := range []struct {
@@ -130,5 +106,56 @@ func TestAShotOfATranslucentWindowIsSolid(t *testing.T) {
 	shotWindow(&options, uihost.Shot{})
 	if seeThrough(options.Window) {
 		t.Fatal("the picture would be see-through")
+	}
+}
+
+// A window that takes its size from its content is drawn at that size: only what the
+// shot asked for, or what the window fixes, is held.
+func TestAShotOfAWindowThatSizesToItsContentLeavesThatSideFree(t *testing.T) {
+	app := application.New(application.Options{Name: "Shot"})
+	var sized application.WebviewWindowOptions
+	app.Window.NewFluidWindow(application.FluidWindowOptions{Width: 300, SizeToContent: true, Content: capturedOptions{&sized}})
+	if free, fixed := sized.SizesToContent(); free || !fixed {
+		t.Fatalf("the fixture's sides: width free %v, height free %v", free, fixed)
+	}
+	for _, tt := range []struct {
+		name   string
+		shot   uihost.Shot
+		height int
+	}{
+		{name: "its content's height", height: 0},
+		{name: "the height asked for", shot: uihost.Shot{Height: 150}, height: 150},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			options := WindowOptions{Window: sized}
+			shotWindow(&options, tt.shot)
+			window := options.Window
+			if window.Width != 300 || window.MinWidth != 300 || window.MaxWidth != 300 {
+				t.Fatalf("the width the window fixed moved: %d, %d to %d", window.Width, window.MinWidth, window.MaxWidth)
+			}
+			height := tt.height
+			if height > 0 && runtime.GOOS == "windows" {
+				height--
+			}
+			if window.MinHeight != height || window.MaxHeight != height {
+				t.Fatalf("height limits %d to %d, want %d", window.MinHeight, window.MaxHeight, height)
+			}
+		})
+	}
+}
+
+// A picture shows where motion ends, and what loads before it is taken.
+func TestAShotWindowsViewHasNoMotion(t *testing.T) {
+	options := WindowOptions{Window: application.WebviewWindowOptions{Width: 300, Height: 200}, NewView: func() (*View, error) {
+		return &View{UI: fluidui.NewUI()}, nil
+	}}
+	shotWindow(&options, uihost.Shot{})
+	view, err := options.NewView()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer view.UI.Close()
+	if !view.UI.ReducedMotion {
+		t.Fatal("the picture would catch an animation part of the way through")
 	}
 }

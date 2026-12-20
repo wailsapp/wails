@@ -139,8 +139,6 @@ func (r *Renderer) DrawBitmap(bounds Rect, bitmap *Bitmap, fit ImageFit, radius 
 	r.clip(bounds, math.Max(0, radius), func() {
 		if r.gpu != nil {
 			r.gpu.Bitmap(bitmap.pixels, source, destination)
-		} else if r.skia != nil {
-			err = r.skia.DrawRGBA(bitmap.pixels.Pix, width, height, bitmap.pixels.Stride, skiaBox(source), skiaBox(destination))
 		} else {
 			err = r.drawCairoBitmap(bitmap, source, destination)
 		}

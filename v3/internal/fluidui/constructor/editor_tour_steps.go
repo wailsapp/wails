@@ -2,6 +2,8 @@ package constructor
 
 import (
 	"fmt"
+	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -44,6 +46,10 @@ type tourStep struct {
 	arrive func(*Editor, *tourRecord)
 	// fill is Skip step: what the steps after this one build on.
 	fill func(*Editor, *tourRecord)
+	// tab is the Inspector tab the step is on, opened on arriving.
+	tab string
+	// selects selects the control the steps work on, on arriving.
+	selects bool
 	// ack is a step with nothing to wait for, which the card's button ends.
 	ack                             bool
 	ackLabel, alsoLabel, otherLabel string
@@ -54,7 +60,6 @@ type tourStep struct {
 type tourAim struct {
 	ids         []string       // widgets to point at, the first one first
 	rects       []fluidui.Rect // places to point at that are not widgets
-	keepClear   []string       // widgets the card keeps off as well, which are not pointed at
 	panel       string
 	say         string // in place of the step's text
 	keepSnippet bool
@@ -69,62 +74,147 @@ type tourAim struct {
 	alsoPress   func(*Editor)
 }
 
-// tourSteps is the tour, set in init because its steps read the editor, which reads this.
-var tourSteps []tourStep
+// tourStepTable is every step a tutorial can have, set in init because its steps read
+// the editor, which reads this. A tutorial lists the ones it takes, by ID.
+var tourStepTable []tourStep
+
+// enterKey is what the key that ends a field is called here.
+var enterKey = map[bool]string{true: "Return", false: "Enter"}[runtime.GOOS == "darwin"]
 
 func init() {
-	tourSteps = []tourStep{
+	tourStepTable = []tourStep{
 		{id: "project", title: "Making your practice project", done: func(e *Editor, _ *tourRecord) bool { return e.tour.inProject() }},
-		{id: tourFirstStep, title: "Add a button", text: "Drag Button from the Library onto the page. It is the real control, in a real app.",
-			speak: "To add it from the keyboard, press Return on it.",
+		{id: tourFirstStep, title: "Add a button", text: "Drag Button from the Library onto the page.",
+			speak: "Or move to Button in the Library and press " + enterKey + ".",
 			stage: stageDesign, panel: "library", arrive: tourShowLibrary, aim: aimButton, done: tourHasButton, fill: fillButton},
-		{id: "label", title: "Say what it does", text: "Type new words in Label. The canvas follows as you type.",
-			stage: stageDesign, panel: "inspector", aim: aimLabel, done: tourLabelChanged, settles: true, fill: fillLabel},
-		{id: "size", title: "Make it wider", text: "Number fields drag: press on Width and pull sideways, or type a number such as 240 and press Return.",
-			stage: stageDesign, panel: "inspector", aim: aimSize, done: tourSized, settles: true},
-		{id: "run", title: "Run it", text: "Press Run to build your app and open it in a window of its own.",
+		{id: "label", title: "Say what it does", text: "Type what the button says in Label.",
+			stage: stageDesign, panel: "inspector", tab: "Properties", selects: true, aim: aimLabel, done: tourLabelChanged, settles: true, fill: fillLabel},
+		{id: "size", title: "Make it wider", text: "Type 240 in Width and press " + enterKey + ".",
+			stage: stageDesign, panel: "inspector", tab: "Style", selects: true, aim: aimSize, done: tourSized, settles: true, fill: fillSize},
+		{id: "run", title: "Run it", text: "Press Run to open your app in a window of its own.",
 			stage: "", aim: aimRun, done: tourAppTried},
-		{id: "wire", title: "Connect it to Go", text: "Click the pin beside your button to show its list, then drag OnClick onto the empty canvas. That asks for an action.",
-			speak: "From the keyboard: in the Inspector's Properties, open Click under Events, and choose New… from its list.",
-			stage: stageDesign, aim: aimWire, done: tourWired, fill: fillWire},
-		{id: "code", title: "See the Go it wrote", text: "Your wire wrote this method, and it runs when the button is pressed. Put this line inside it, above return nil, then press Save.",
-			snippet: tourGoLine, stage: stageCode, panel: codePanelID, arrive: arriveCode, aim: aimCode, done: tourCodeSaved},
-		{id: "enter", title: "Bring it in with motion", text: "Choose how your button comes into view.",
-			stage: stageDesign, panel: "inspector", aim: aimEnter, done: tourHasEntrance, settles: true, fill: fillEntrance},
-		{id: "play", title: "Play it", text: "Press Play to watch it here on the canvas. Nothing in your design changes.",
-			stage: stageDesign, panel: "inspector", aim: aimPlay, done: tourPlayed},
-		{id: "component", title: "Make a component", text: "A component is a control of your own, kept in the Library. Press New component.",
-			stage: "", aim: aimComponent, done: tourHasComponent},
-		{id: "timeline", title: "See what happened", text: "The Timeline records your running app.",
+		{id: "wire", title: "Wire the button", text: "Click the pin beside your button.",
+			speak: "Or, in the Inspector, open Click under Events and choose New…",
+			stage: stageDesign, selects: true, aim: aimWire, done: tourWired, fill: fillWire},
+		{id: "code", title: "Write what it does", text: "Add this line above return nil, then press Save.",
+			snippet: tourGoLine, stage: stageCode, panel: codePanelID, arrive: arriveCode, aim: aimCode, done: tourCodeSaved, fill: fillCode},
+		{id: "enter", title: "Give it an entrance", text: "Choose an entrance under Enter.",
+			stage: stageDesign, panel: "inspector", tab: "Motion", selects: true, aim: aimEnter, done: tourHasEntrance, settles: true, fill: fillEntrance},
+		{id: "play", title: "Play it", text: "Press Play to watch it on the canvas.",
+			stage: stageDesign, panel: "inspector", tab: "Motion", selects: true, aim: aimPlay, done: tourPlayed},
+		{id: "component", title: "Make a component", text: "Press New component.",
+			aim: aimComponent, done: tourHasComponent, arrive: func(e *Editor, _ *tourRecord) { e.ShowStage(stageDesign) }}, // a component has a canvas of its own, so no one stage
+		{id: "place", title: "Use it", text: "Drag your component from the Library onto the page.",
+			stage: stageDesign, panel: "library", aim: aimPlace, done: tourPlaced, fill: fillPlace},
+		{id: "timeline", title: "See what happened", text: "The Timeline records what your running app does.",
 			stage: stageTest, panel: timelinePanel, arrive: arriveTimeline, aim: aimTimeline, done: tourTimelineOnly},
-		{id: "name", title: "Name your app", text: "This is the name people will see. Type one and press Return. The icon is beside it, for when you have one.",
+		{id: "name", title: "Name your app", text: "Type the name people will see in Product name and press " + enterKey + ".",
 			stage: stageDeploy, panel: deployPanelID, aim: aimName, done: func(e *Editor, _ *tourRecord) bool { return e.tour.marked("named") }},
 		{id: "package", title: "Package it", text: "Press Package to make something you can hand to someone.",
 			stage: stageDeploy, panel: pipelinePanel, aim: aimPackage, done: tourPackaged},
-		{id: tourFinish, title: "You made an app", text: tourFinishText("It runs, it does what you told it to, and it is packaged."),
-			aim: aimFinish, ack: true, ackLabel: "Done", ackDo: func(e *Editor) { e.tour.finish() }, alsoLabel: "Connect an agent", alsoDo: func(e *Editor) {
-				e.tour.finish()
-				e.showComponentWizard()
-				e.wizard.start = startAgent
-				e.wizard.sync()
-			}, otherLabel: "Examples", otherDo: func(e *Editor) {
-				e.tour.finish()
-				e.GoToStart(true)
-			}},
+		{id: tourFinish, title: "Done", aim: aimFinish, ack: true, ackLabel: "Done", ackDo: func(e *Editor) { e.tour.finish() }},
 	}
 }
 
-// tourFinishText is where to go next, after whatever can honestly be said of the app.
-func tourFinishText(made string) string {
-	return made + " Your project stays where it is. Examples are finished apps to open and take apart, and an agent can build components with you."
+// tutorial is one short tutorial: a few steps, in a practice project made for them, so
+// that each can be taken on its own and in any order.
+type tutorial struct {
+	id, title string
+	summary   string // what it covers, for the list it is chosen from
+	minutes   int
+	template  string   // what wails3 init makes its project from
+	node      string   // the control its steps work on, which the template has; "" when a step adds it
+	steps     []string // its steps, in order
+	made      string   // what they have done, said at the end
+}
+
+// tutorials are in the order the Start screen lists them, which is the order of the
+// stages: design, then Go, then testing and shipping.
+var tutorials = []tutorial{
+	{id: "first-screen", title: "Your first screen", minutes: 3, template: "tutorial-first-screen",
+		summary: "Add a button, say what it does, make it wider and run your app.",
+		steps:   []string{"button", "label", "size", "run"}, made: "You laid out a screen and ran it as an app of its own."},
+	{id: "connect", title: "Connect to Go", minutes: 4, template: "tutorial-connect", node: "greet",
+		summary: "Wire a button to Go, write one line of it, and try it in your app.",
+		steps:   []string{"wire", "code", "run"}, made: "Your button runs Go that you wrote."},
+	{id: "timeline", title: "See what your app did", minutes: 3, template: "tutorial-timeline", node: "count",
+		summary: "Run your app, press a button in it, and find that press on the Timeline.",
+		steps:   []string{"run", "timeline"}, made: "You can see what your app did, and what happened to one control."},
+	{id: "motion", title: "Bring it to life", minutes: 2, template: "tutorial-motion", node: "start",
+		summary: "Give a button an entrance, and play it on the canvas. No build needed.",
+		steps:   []string{"enter", "play"}, made: "Your button comes into view with motion."},
+	{id: "components", title: "Make a component", minutes: 3, template: "tutorial-components",
+		summary: "Make a control of your own, keep it in the Library and use it on the page.",
+		steps:   []string{"component", "place"}, made: "Your component is in the Library, ready to use on any page."},
+	{id: "ship", title: "Ship it", minutes: 3, template: "tutorial-ship",
+		summary: "Name your app and package it for someone else.",
+		steps:   []string{"name", "package"}, made: "Your app is packaged, ready to hand to someone."},
+}
+
+func tutorialByID(id string) (tutorial, bool) {
+	for _, u := range tutorials {
+		if u.id == id {
+			return u, true
+		}
+	}
+	return tutorial{}, false
+}
+
+// tutorialWith is the first tutorial that has a step, for automation that names one.
+func tutorialWith(step string) (tutorial, bool) {
+	for _, u := range tutorials {
+		if slices.Contains(u.steps, step) {
+			return u, true
+		}
+	}
+	return tutorial{}, false
+}
+
+func stepByID(id string) tourStep {
+	for _, s := range tourStepTable {
+		if s.id == id {
+			return s
+		}
+	}
+	panic("no tutorial step " + id)
+}
+
+// stepList is a tutorial's steps: making its project, its own, and the end.
+func (u tutorial) stepList() []tourStep {
+	list := []tourStep{stepByID("project")}
+	for _, id := range u.steps {
+		list = append(list, stepByID(id))
+	}
+	end := stepByID(tourFinish)
+	end.title, end.text = u.title+": done", u.made+" The project is yours to keep."
+	if next, ok := u.next(); ok {
+		end.ackLabel, end.ackDo = "Next: "+next.title, func(e *Editor) { e.tour.finish(); e.StartTutorial(next.id) }
+	}
+	end.alsoLabel, end.alsoDo = "All tutorials", func(e *Editor) { e.tour.finish(); e.GoToStart(false) }
+	if slices.Contains(u.steps, "package") {
+		// What was made is the point: the folder it is in, to hand over.
+		end.otherLabel, end.otherDo = "Show in folder", func(e *Editor) {
+			if e.OnOpenBuilt != nil && e.console.banner.path != "" {
+				e.OnOpenBuilt(e.console.banner.path)
+			}
+		}
+	}
+	return append(list, end)
+}
+
+// next is the tutorial after this one.
+func (u tutorial) next() (tutorial, bool) {
+	at := slices.IndexFunc(tutorials, func(o tutorial) bool { return o.id == u.id })
+	if at < 0 || at+1 >= len(tutorials) {
+		return tutorial{}, false
+	}
+	return tutorials[at+1], true
 }
 
 // aimFinish does not claim what was skipped.
-func aimFinish(_ *Editor, r *tourRecord) tourAim {
-	for _, id := range []string{"run", "code", "package"} {
-		if containsID(r.Skipped, id) {
-			return tourAim{say: tourFinishText("That is the whole way from a first control to something to hand over, and every step you skipped is still there to try.")}
-		}
+func aimFinish(e *Editor, r *tourRecord) tourAim {
+	if len(r.Skipped) > 0 {
+		return tourAim{say: "That is the end of " + e.tour.current().title + ". The steps you skipped are still there to try: start it again from Tutorials."}
 	}
 	return tourAim{}
 }
@@ -279,7 +369,11 @@ func tourShowApp(aim tourAim) tourAim {
 
 func aimRun(e *Editor, r *tourRecord) tourAim {
 	if tourAppUp(e, r) {
-		return tourShowApp(tourAim{say: "Your app is open in a window of its own. Press Say hello in it, and the words come from Go. Then come back to this window.",
+		if !e.tour.marked("app-shown") {
+			e.tour.mark("app-shown")
+			e.showApp() // it opened behind Constructor, where nobody would see it
+		}
+		return tourShowApp(tourAim{say: tourTryText(e, r),
 			step: "try", primary: "Next", press: func(e *Editor) { e.tour.mark("app-tried") }})
 	}
 	if e.AppRunning() {
@@ -292,6 +386,16 @@ func aimRun(e *Editor, r *tourRecord) tourAim {
 			primary: "Open the Console", press: func(e *Editor) { e.ShowStage(stageTest) }}
 	}
 	return tourAim{ids: []string{"editor:run-app"}}
+}
+
+// tourTryText is what to do in the app: press the button, if it does something.
+func tourTryText(e *Editor, r *tourRecord) string {
+	if node := tourNode(e, r); node != nil {
+		if events, _ := node.Events(); events["click"] != "" {
+			return fmt.Sprintf("Your app is open in a window of its own. Press %s in it, then come back to this window.", fmt.Sprint(node.Props["label"]))
+		}
+	}
+	return "Your app is open in a window of its own, with your button in it. Have a look, then come back to this window."
 }
 
 // tourStageAim points at a stage's tab, for a step that can start from more than one.
@@ -349,10 +453,19 @@ func fillWire(e *Editor, r *tourRecord) {
 	if tourNode(e, r) == nil {
 		return
 	}
-	if actions := e.actionsFor(r.Node); len(actions) > 0 {
+	// What New… does: a method of its own, written, as the wire would have asked for.
+	// A tutorial's project has none to choose, so picking one is not doing it for them.
+	q := &quickBind{view: e.Path, nodeID: r.Node, event: true, target: "click", title: "On click"}
+	q.suggested = e.suggestedName(q)
+	if e.quickCreate(q, "") {
+		if e.code.written != "" {
+			e.Status, e.code.written = e.code.written, ""
+		}
+	} else if actions := e.actionsFor(r.Node); len(actions) > 0 {
+		// Go could not be written here: one it has will do.
 		e.report(e.Document.SetEvent(r.Node, "click", actions[0]))
-		e.inspectorDirty = true
 	}
+	e.inspectorDirty = true
 }
 
 // arriveCode shows the method in the Code panel, at its line. This stays in Constructor:
@@ -481,15 +594,7 @@ func aimCode(e *Editor, r *tourRecord) tourAim {
 	if tourWiredToOld(e, r) {
 		aim.say = "Your button runs this method, which the project came with. Put this line inside it, above return nil, then press Save."
 	}
-	if e.UI.Clipboard != nil {
-		aim.primary, aim.press = "Copy the line", func(e *Editor) {
-			if err := e.UI.Clipboard.WriteText(tourGoLine); err != nil {
-				e.Status = "Clipboard: " + err.Error()
-				return
-			}
-			e.Status = "Copied"
-		}
-	}
+	aim.primary, aim.press = "Insert it for me", func(e *Editor) { insertGoLine(e) }
 	return aim
 }
 
@@ -524,7 +629,7 @@ func tourPlayed(e *Editor, _ *tourRecord) bool { return e.tour.marked("played") 
 
 func aimPlay(e *Editor, r *tourRecord) tourAim {
 	if e.motionPlay != nil && tourNode(e, r) != nil {
-		return tourAim{ids: []string{viewdoc.WidgetID(r.Node)}, say: "Watch your button come in. When it has, the tour goes on.", step: "playing", panel: "canvas"}
+		return tourAim{ids: []string{viewdoc.WidgetID(r.Node)}, say: "Watch your button come in. When it has, the tutorial goes on.", step: "playing", panel: "canvas"}
 	}
 	if aim, ready := tourSelect(e, r); !ready {
 		return aim
@@ -532,8 +637,7 @@ func aimPlay(e *Editor, r *tourRecord) tourAim {
 	if e.inspectorTab != "Motion" {
 		return tourAim{ids: []string{"inspector:tab:Motion"}, say: "Open the Motion tab in the Inspector.", step: "tab"}
 	}
-	// What Enter was set to is what Play shows, so the card stays off it.
-	return tourAim{ids: []string{"inspector:motion:replay"}, keepClear: []string{"inspector:motion:enter"}}
+	return tourAim{ids: []string{"inspector:motion:replay"}}
 }
 
 func tourHasComponent(e *Editor, _ *tourRecord) bool {
@@ -621,4 +725,83 @@ func aimPackage(e *Editor, _ *tourRecord) tourAim {
 			primary: "Try again", press: func(e *Editor) { e.pressButton(deployPackage) }}
 	}
 	return tourAim{ids: []string{deployPackage}, panel: deployPanelID}
+}
+
+// fillSize is Do it for me on the Width step.
+func fillSize(e *Editor, r *tourRecord) {
+	if tourNode(e, r) != nil {
+		e.report(e.Document.Update(r.Node, "Set width", func(n *viewdoc.Node) {
+			if n.Style == nil {
+				n.Style = map[string]string{}
+			}
+			n.Style["width"] = "240px"
+		}))
+	}
+}
+
+// insertGoLine puts the line the Code step asks for above the method's return nil.
+func insertGoLine(e *Editor) bool {
+	w := e.widgets[codeSource]
+	if w == nil || e.code.panel == nil || strings.Contains(w.Text, tourGoLine) {
+		return false
+	}
+	at, ok := returnPosition(w.Text, 1)
+	if !ok {
+		return false
+	}
+	e.report(e.UI.ReplaceText(codeSource, at, at, tourGoLine+"\n\t"))
+	return true
+}
+
+// fillCode is Do it for me on the Code step: the line, saved.
+func fillCode(e *Editor, r *tourRecord) {
+	arriveCode(e, r)
+	if insertGoLine(e) || e.code.dirty() {
+		e.saveCode()
+	}
+}
+
+// tourComponentType is the project's component to place: the one just made, or the first.
+func tourComponentType(e *Editor) string {
+	if c := e.component; c != nil && c.disk != nil {
+		return c.name
+	}
+	names := make([]string, 0, len(viewdoc.CurrentProjectComponents()))
+	for name := range viewdoc.CurrentProjectComponents() {
+		names = append(names, name)
+	}
+	slices.Sort(names)
+	if len(names) == 0 {
+		return ""
+	}
+	return names[0]
+}
+
+// tourPlaced is a component of the project's on the page, which it did not have before.
+func tourPlaced(e *Editor, r *tourRecord) bool {
+	components := viewdoc.CurrentProjectComponents()
+	found := false
+	e.design().CurrentWindow().Root.Walk(func(n *viewdoc.Node) bool {
+		if _, ok := components[n.Type]; ok && !containsID(r.Baseline, n.ID) {
+			found = true
+		}
+		return !found
+	})
+	return found
+}
+
+func aimPlace(e *Editor, _ *tourRecord) tourAim {
+	name := tourComponentType(e)
+	if name == "" {
+		return tourAim{say: "Your component is not in the Library yet. Go back a step and save it.", step: "none"}
+	}
+	tourShowLibraryOnce(e)
+	return tourAim{ids: []string{"palette:" + name, e.canvasRoot}, panel: "library"}
+}
+
+func fillPlace(e *Editor, _ *tourRecord) {
+	if name := tourComponentType(e); name != "" {
+		e.selectNode(e.design().CurrentWindow().Root.ID)
+		e.insert(name)
+	}
 }

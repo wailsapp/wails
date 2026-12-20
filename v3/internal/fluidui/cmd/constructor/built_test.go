@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"testing"
 )
@@ -17,13 +18,18 @@ func TestBuiltApplicationIsWhatCanBeRun(t *testing.T) {
 		}
 		return path
 	}
-	put("notes-dev", 0o755)
+	// Windows runs what ends in .exe; elsewhere it is what may be executed.
+	exe := ""
+	if runtime.GOOS == "windows" {
+		exe = ".exe"
+	}
+	put("notes-dev"+exe, 0o755)
 	put("notes.deb", 0o644)
 	put("notes.rpm", 0o644)
 	if _, err := builtApplication(folder); err == nil {
 		t.Fatal("a folder of packages and the dev binary has nothing to open")
 	}
-	binary := put("notes", 0o755)
+	binary := put("notes"+exe, 0o755)
 	if got, err := builtApplication(folder); err != nil || got != binary {
 		t.Fatalf("got %q, %v", got, err)
 	}

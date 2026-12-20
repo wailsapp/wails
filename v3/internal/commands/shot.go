@@ -32,8 +32,8 @@ type ShotOptions struct {
 }
 
 // Shot draws an application's first window to a PNG file with no window on
-// screen and no GPU. The project is built and run with a request in its
-// environment; the window host draws on the CPU and ends the process, so what is
+// screen. The project is built and run with a request in its environment; the
+// window host draws it in a window off the screen and ends the process, so what is
 // drawn is what the project's Go code builds. Services the application has not
 // started yet are not in the picture.
 func Shot(options *ShotOptions) error {

@@ -46,6 +46,16 @@ type Toaster struct {
 	options ToasterOptions
 	entries []*toastEntry
 	next    uint64
+	foot    float64
+}
+
+// KeepFootClear keeps toasts in a bottom corner this far above the window's foot, for
+// a bar the application has put there. Zero gives the foot back.
+func (t *Toaster) KeepFootClear(height float64) {
+	if height < 0 || height != height {
+		height = 0
+	}
+	t.foot = height
 }
 
 func (ui *UI) AddToaster(options ToasterOptions) (*Toaster, error) {
@@ -260,7 +270,7 @@ func (t *Toaster) layout(ui *UI, _ *Widget) {
 		}
 	}
 	x := ui.Viewport.W - width - margin
-	y := max(16, ui.Viewport.H-height-16)
+	y := max(16, ui.Viewport.H-height-16-t.foot)
 	if t.options.Position == ToastBottomLeft || t.options.Position == ToastTopLeft {
 		x = margin
 	}

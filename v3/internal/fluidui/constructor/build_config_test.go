@@ -108,7 +108,8 @@ func TestBuildInfoChangesOneValueAndNothingElse(t *testing.T) {
 		if err != nil || values[key] != `Acme "Ltd"` {
 			t.Errorf("%s: read back %q, %v", key, values[key], err)
 		}
-		if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0o640 {
+		// Windows keeps no permission bits for the file to keep.
+		if info, err := os.Stat(path); err != nil || runtime.GOOS != "windows" && info.Mode().Perm() != 0o640 {
 			t.Errorf("%s: mode %v, %v", key, info.Mode(), err)
 		}
 	}

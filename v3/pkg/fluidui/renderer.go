@@ -7,7 +7,6 @@ import (
 	"math"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/paintcolor"
-	"github.com/wailsapp/wails/v3/internal/fluidui/skia"
 )
 
 type Rect struct{ X, Y, W, H float64 }
@@ -29,7 +28,6 @@ func (b Rect) pixelSnapped() Rect {
 
 type Renderer struct {
 	gpu              gpuBackend
-	skia             *skia.Surface
 	fontFile         string
 	surface, context uintptr
 	pangoContext     uintptr
@@ -41,7 +39,6 @@ type Renderer struct {
 	textScale        float64
 	inTooltip        bool
 	textDirection    Direction
-	paletteTheme     Theme
 	layers           map[string]*Renderer
 	motionGPU        motionGPUCache
 	textEffect       TextEffect
@@ -106,10 +103,6 @@ func (r *Renderer) Close() {
 		native.p.Unref(r.pangoContext)
 		r.pangoContext = 0
 	}
-	if r.skia != nil {
-		r.skia.Close()
-		r.skia = nil
-	}
 	if r.context != 0 {
 		native.c.Destroy(r.context)
 		native.c.SurfaceDestroy(r.surface)
@@ -121,9 +114,6 @@ func (r *Renderer) Close() {
 func (r *Renderer) Image() *image.RGBA {
 	if r.gpu != nil {
 		panic("GPU renderer has no CPU frame image; present its GPU render target")
-	}
-	if r.skia != nil {
-		return r.skia.Image()
 	}
 	img := image.NewRGBA(image.Rect(0, 0, r.width, r.height))
 	copySurface(r.surface, img.Pix, r.width, r.height)
@@ -137,11 +127,6 @@ func (r *Renderer) source(c color.Color) {
 func (r *Renderer) Clear() {
 	if r.gpu != nil {
 		r.gpu.Clear(r.Theme.Background)
-		return
-	}
-	if r.skia != nil {
-		r.updatePalette()
-		r.skia.Clear(argb(r.Theme.Background))
 		return
 	}
 	r.source(r.Theme.Background)
@@ -171,10 +156,6 @@ func (r *Renderer) Fill(b Rect, radius float64, c color.Color) {
 		r.gpu.Fill(b, radius, c)
 		return
 	}
-	if r.skia != nil {
-		r.skiaPaint(c, func(ink uint32) { r.skia.Fill(skiaBox(b), radius, ink) })
-		return
-	}
 	r.roundedPath(b, radius)
 	r.source(c)
 	native.c.Fill(r.context)
@@ -190,10 +171,6 @@ func (r *Renderer) Border(b Rect, radius, width float64, c color.Color) {
 		r.gpu.Border(b, radius, width, c)
 		return
 	}
-	if r.skia != nil {
-		r.skiaPaint(c, func(ink uint32) { r.skia.Border(skiaBox(b), radius, width, ink) })
-		return
-	}
 	r.roundedPath(b.Inset(width/2), math.Max(0, radius-width/2))
 	r.source(c)
 	native.c.LineWidth(r.context, width)
@@ -207,15 +184,6 @@ func (r *Renderer) box(b Rect, radius float64, bg, border color.Color) {
 	if r.panel != nil && r.panelBox(b, radius, bg, border) {
 		return
 	}
-	if r.skia != nil && radius > 0 && paintcolor.Alpha(bg) > 0 && paintcolor.Alpha(bg) < 1 && paintcolor.Alpha(border) > 0 && paintcolor.Alpha(border) < 1 {
-		r.clip(b, radius, func() {
-			r.opacity(1, func() {
-				r.Fill(b, 0, bg)
-				r.skiaPaint(border, func(ink uint32) { r.skia.InverseFill(skiaBox(b.Inset(1)), math.Max(0, radius-1), ink) })
-			})
-		})
-		return
-	}
 	if paintcolor.Alpha(bg) > 0 {
 		paint := func() {
 			if paintcolor.Alpha(border) == 1 && radius > 0 {
@@ -224,15 +192,7 @@ func (r *Renderer) box(b Rect, radius float64, bg, border color.Color) {
 				r.Fill(b, radius, bg)
 			}
 		}
-		if r.skia != nil && paintcolor.Alpha(bg) < 1 {
-			// The byte raster fast path rounds source alpha before blending.
-			// Keep unlayered CSS backgrounds in floating point until restore;
-			// the rounded translucent border branch above deliberately uses
-			// the browser's separate byte layer instead.
-			r.skia.FloatLayer(skiaBox(b), paint)
-		} else {
-			paint()
-		}
+		paint()
 	}
 	if paintcolor.Alpha(border) > 0 {
 		r.Border(b, radius, 1, border)
@@ -242,10 +202,6 @@ func (r *Renderer) box(b Rect, radius float64, bg, border color.Color) {
 func (r *Renderer) clip(b Rect, radius float64, draw func()) {
 	if r.gpu != nil {
 		r.gpu.Clip(b, radius, draw)
-		return
-	}
-	if r.skia != nil {
-		r.skia.Clip(skiaBox(b), radius, draw)
 		return
 	}
 	native.c.Save(r.context)
@@ -258,10 +214,6 @@ func (r *Renderer) clip(b Rect, radius float64, draw func()) {
 func (r *Renderer) composited(alpha float64, draw func()) {
 	if r.gpu != nil {
 		r.gpu.Opacity(alpha, draw)
-		return
-	}
-	if r.skia != nil {
-		r.skia.Composited(alpha, draw)
 		return
 	}
 	r.opacity(alpha, draw)
@@ -286,18 +238,6 @@ func (r *Renderer) portal(draw func()) {
 		r.gpu.Portal(draw)
 		return
 	}
-	if r.skia != nil {
-		r.skia.Portal(draw)
-		return
-	}
-	draw()
-}
-
-func (r *Renderer) grayscaleText(draw func()) {
-	if r.skia != nil {
-		r.skia.WithGrayscale(draw)
-		return
-	}
 	draw()
 }
 
@@ -316,10 +256,6 @@ func (r *Renderer) Measure(label string, size float64, weight int) (float64, flo
 	size *= r.TextScale()
 	if r.gpu != nil {
 		return r.gpu.Measure(label, size, weight)
-	}
-	if r.skia != nil {
-		family, file := r.fontForText(weight)
-		return r.skia.MeasureText(family, file, label, size, weight)
 	}
 	l := r.layout(label, size, weight)
 	defer native.p.Unref(l)
@@ -363,15 +299,6 @@ func (r *Renderer) Text(b Rect, label string, size float64, weight int, c color.
 		r.gpu.Text(b, label, size, weight, c, center, 0)
 		return
 	}
-	if r.skia != nil {
-		family, file := r.fontForText(weight)
-		if !center && r.textDirection == RightToLeft {
-			width, _ := r.skia.MeasureText(family, file, label, size, weight)
-			b.X += b.W - width
-		}
-		r.skiaPaint(c, func(ink uint32) { r.skia.Text(skiaBox(b), family, file, label, size, weight, ink, center) })
-		return
-	}
 	l := r.layout(label, size, weight)
 	defer native.p.Unref(l)
 	var w, h int32
@@ -397,10 +324,6 @@ func (r *Renderer) bodyText(b Rect, label string, c color.Color) {
 func (r *Renderer) line(points [][2]float64, width float64, c color.Color) {
 	if r.gpu != nil {
 		r.gpu.Line(points, width, c)
-		return
-	}
-	if r.skia != nil {
-		r.skiaPaint(c, func(ink uint32) { r.skia.Line(points, width, ink) })
 		return
 	}
 	if len(points) == 0 {
@@ -435,7 +358,7 @@ func (r *Renderer) ClipOutside(bounds Rect, radius float64, draw func()) {
 		return
 	}
 	radius = max(0, radius)
-	if r.gpu != nil || r.skia != nil {
+	if r.gpu != nil {
 		r.outside(bounds, radius, draw)
 		return
 	}
@@ -522,10 +445,6 @@ func (r *Renderer) StrokeDashed(points [][2]float64, width float64, c color.Colo
 
 func (r *Renderer) svgLine(x, y, size float64, points [][2]float64, c color.Color) {
 	scale := size / 24
-	if r.skia != nil {
-		r.skiaPaint(c, func(ink uint32) { r.skia.At(x, y, scale, func() { r.skia.Line(points, 2, ink) }) })
-		return
-	}
 	world := make([][2]float64, len(points))
 	for i, p := range points {
 		world[i] = [2]float64{x + p[0]*scale, y + p[1]*scale}
@@ -533,23 +452,11 @@ func (r *Renderer) svgLine(x, y, size float64, points [][2]float64, c color.Colo
 	r.line(world, 2*scale, c)
 }
 func (r *Renderer) svgCircle(x, y, size float64, c color.Color) {
-	if r.skia != nil {
-		r.skia.At(x, y, size/24, func() {
-			r.skiaPaint(c, func(ink uint32) { r.skia.Fill(skia.Box{X: 2, Y: 2, W: 20, H: 20}, 10, ink) })
-			r.skiaPaint(c, func(ink uint32) { r.skia.Border(skia.Box{X: 1, Y: 1, W: 22, H: 22}, 11, 2, ink) })
-		})
-		return
-	}
 	b := Rect{x + size/24, y + size/24, size * 22 / 24, size * 22 / 24}
 	r.Fill(b, b.W/2, c)
 }
 
 func (r *Renderer) literalColor(c color.Color, draw func()) {
-	if r.skia != nil {
-		base, _ := paintcolor.Base(c)
-		r.skia.WithColor(argb(base), skiaColor(base), draw)
-		return
-	}
 	draw()
 }
 
@@ -560,12 +467,8 @@ func (r *Renderer) resizer(b Rect) {
 	paths := [][2][2]float64{{{x, y + 7}, {x - 7, y + 14}}, {{x, y + 11}, {x - 3, y + 14}}}
 	for _, c := range []color.Color{alpha(rgb(0), .6), alpha(rgb(0xffffff), .6)} {
 		r.literalColor(c, func() {
-			if r.skia != nil {
-				r.skiaPaint(c, func(ink uint32) { r.skia.Hairlines(paths, 1, ink) })
-			} else {
-				for _, path := range paths {
-					r.line(path[:], 1, c)
-				}
+			for _, path := range paths {
+				r.line(path[:], 1, c)
 			}
 		})
 		for i := range paths {

@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"github.com/wailsapp/wails/v3/pkg/fluidui/skins"
@@ -17,7 +18,7 @@ const prose = "The quick brown fox jumps over the lazy dog, and then the dog get
 func sized(t *testing.T, skin string, tree func() fluidui.Element) *fluidui.UI {
 	t.Helper()
 	family, _ := skins.Lookup(skin)
-	renderer, err := fluidui.NewRenderer(1, 1, 2, family.Light)
+	renderer, err := testrender.New(1, 1, 2, family.Light)
 	if err != nil {
 		t.Skip("no CPU renderer here: ", err)
 	}

@@ -554,7 +554,7 @@ func (ui *UI) drawModalPanel(r *Renderer, w *Widget) {
 	if ui.presentationTransform(w).identity() {
 		ui.drawScrim(r)
 	}
-	r.browserComposited(func() { ui.drawModalPanelContent(r, w) })
+	ui.drawModalPanelContent(r, w)
 }
 
 func (ui *UI) drawModalPanelContent(r *Renderer, w *Widget) {
@@ -562,10 +562,8 @@ func (ui *UI) drawModalPanelContent(r *Renderer, w *Widget) {
 	if !ui.drawPanelSurface(r, w, b) {
 		ui.drawPanel(r, w, b, func() { ui.paintModalPanel(r, w, b) })
 	}
-	r.grayscaleText(func() {
-		ui.drawModalHeader(r, w, b)
-		ui.drawTree(r, w.ID)
-	})
+	ui.drawModalHeader(r, w, b)
+	ui.drawTree(r, w.ID)
 }
 
 // paintModalPanel draws the backing of a modal panel, from the skin if it has one.

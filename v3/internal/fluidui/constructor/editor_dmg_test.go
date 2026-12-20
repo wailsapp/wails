@@ -144,8 +144,9 @@ func TestTheFirstChangeMovesTheDiskImageIntoItsDesign(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer file.Close()
-	if size, _, err := image.DecodeConfig(file); err != nil || size.Width != 600 || size.Height != 380 {
+	size, _, err := image.DecodeConfig(file)
+	file.Close() // the next change replaces the picture, which Windows refuses while it is open
+	if err != nil || size.Width != 600 || size.Height != 380 {
 		t.Fatalf("the gradient is %+v (%v)", size, err)
 	}
 
@@ -160,7 +161,7 @@ func TestTheFirstChangeMovesTheDiskImageIntoItsDesign(t *testing.T) {
 	openPage(t, e, "darwin")
 	leave(t, e, fieldWidgetID("dmg.volume_icon"), "art/other.icns")
 	if got := string(savedDesign(t, config).Other["volume_icon"]); got != `"art/other.icns"` {
-		t.Fatalf("the volume's icon is %s", got)
+		t.Fatalf("the volume's icon is %s; status %q", got, e.Status)
 	}
 	leave(t, e, fieldWidgetID("dmg.file_icon"), "art/volume.icns")
 	leave(t, e, fieldWidgetID("dmg.volume_icon"), "")

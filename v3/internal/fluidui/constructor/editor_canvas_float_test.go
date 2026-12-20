@@ -5,6 +5,7 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -297,7 +298,7 @@ func TestPanelsPaintOverWhatIsOnTheCanvas(t *testing.T) {
 	if err := e.UI.Add(over); err != nil {
 		t.Fatal(err)
 	}
-	r, err := fluidui.NewRenderer(1280, 800, 1, fluidui.NeutralLight())
+	r, err := testrender.New(1280, 800, 1, fluidui.NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

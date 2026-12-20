@@ -3890,6 +3890,7 @@ pkg/fluidui func (*TextView) SetText(text string) error
 pkg/fluidui func (*TextView) Text() string
 pkg/fluidui func (*Toaster) Add(options ToastOptions) (string, error)
 pkg/fluidui func (*Toaster) Dismiss(id string) error
+pkg/fluidui func (*Toaster) KeepFootClear(height float64)
 pkg/fluidui func (*Toaster) Root() *Widget
 pkg/fluidui func (*Toaster) State() []ToastState
 pkg/fluidui func (*Toaster) Update(id string, options ToastOptions) error
@@ -4662,7 +4663,6 @@ pkg/fluidui func NewSeparator(id string) Element
 pkg/fluidui func NewSheet(id string, props SheetProps, children ...Element) Element
 pkg/fluidui func NewSidebar(id string, options SidebarOptions) Element
 pkg/fluidui func NewSkeleton(id string) Element
-pkg/fluidui func NewSkiaRenderer(_ uihost.Key, width, height int, scale float64, theme Theme, options skia.Options) (*Renderer, error)
 pkg/fluidui func NewSlider(id string, props SliderProps) Element
 pkg/fluidui func NewSourceList(id string, p SourceListProps) (*SourceList, error)
 pkg/fluidui func NewSpinner(id string) Element

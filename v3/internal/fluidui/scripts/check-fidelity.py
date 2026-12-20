@@ -27,11 +27,10 @@ def write_environment(summary, args, viewport_suffix):
     environments = {str(density): read_metadata(ROOT / f'artifacts/browser-environment{viewport_suffix}{suffix}.json')
                     for density, suffix in ((1, ''), (2, '@2x'))}
     metadata = {'scope': 'historical CPU raster comparison; not GPU validation',
-                'renderer': 'reference/cpu/render (Skia CPU raster)',
-                'platform': sys.platform, 'architecture': platform.machine(), 'profile': args.profile,
+                'renderer': 'reference/cpu/render (Cairo CPU raster)',
+                'platform': sys.platform, 'architecture': platform.machine(),
                 'pixel_tolerance': 0 if args.exact else .01, 'browser_environments': environments,
-                'font_sha256': hashlib.sha256((ROOT / 'assets/Inter.ttf').read_bytes()).hexdigest(),
-                'skia_build': read_metadata(ROOT / 'native/skia/chromium/build.json')}
+                'font_sha256': hashlib.sha256((ROOT / 'assets/Inter.ttf').read_bytes()).hexdigest()}
     (ROOT / 'artifacts' / summary.replace('summary', 'environment', 1)).write_text(json.dumps(metadata, indent=2) + '\n')
 
 
@@ -42,9 +41,6 @@ def main():
     parser.add_argument('--view', choices=VIEWS, help='verify one reference scene')
     parser.add_argument('--width', type=int, default=772, help='logical viewport width')
     parser.add_argument('--height', type=int, default=636, help='logical viewport height')
-    parser.add_argument('--profile', choices=('chromium-linux', 'chromium-macos', 'chromium-windows'),
-                        default={'darwin': 'chromium-macos', 'win32': 'chromium-windows'}.get(sys.platform, 'chromium-linux'),
-                        help='native raster profile (defaults to the host browser platform)')
     args = parser.parse_args()
     if not 1 <= args.width <= 4096 or not 1 <= args.height <= 4096:
         parser.error('viewport dimensions must be between 1 and 4096')
@@ -66,10 +62,10 @@ def main():
             actual = 'artifacts/go' + suffix + '.png'
             expected = 'artifacts/browser' + suffix + '.png'
             report = 'artifacts/fidelity' + suffix + '.json'
-            run(render, '-profile', args.profile, '-view', view, '-scale', str(density), '-width', str(args.width), '-height', str(args.height), '-png', actual, *(['-dark'] if theme == 'dark' else []), check=True)
+            run(render, '-view', view, '-scale', str(density), '-width', str(args.width), '-height', str(args.height), '-png', actual, *(['-dark'] if theme == 'dark' else []), check=True)
             result = run(compare, '-view', view, '-logical-width', str(args.width), '-logical-height', str(args.height), '-actual', actual, '-expected', expected, '-report', report, '-tolerance', '0' if args.exact else '.01')
             failed |= result.returncode != 0
-            results.append({'view': view, 'theme': theme, 'density': density, 'width': args.width, 'height': args.height, 'profile': args.profile, **json.loads((ROOT / report).read_text())[0]})
+            results.append({'view': view, 'theme': theme, 'density': density, 'width': args.width, 'height': args.height, **json.loads((ROOT / report).read_text())[0]})
     summary = 'fidelity-summary' + ('-' + args.view if args.view else '') + viewport_suffix + '.json'
     (ROOT / 'artifacts' / summary).write_text(json.dumps(results, indent=2) + '\n')
     write_environment(summary, args, viewport_suffix)

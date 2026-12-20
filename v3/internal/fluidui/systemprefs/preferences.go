@@ -22,6 +22,17 @@ func Read() (fluidui.SystemPreferences, error) {
 	return chosenAppearance(p), err
 }
 
+// ReadAppearance reads only light or dark, from any goroutine. It is what a window's
+// first frame needs, where Read on macOS would wait for a main thread that is busy
+// opening the window. ok is false where only Read can say.
+func ReadAppearance() (p fluidui.SystemPreferences, ok bool) {
+	p, ok = readAppearance()
+	if ok {
+		p = chosenAppearance(p)
+	}
+	return p, ok
+}
+
 // AppearanceEnv overrides the system's light or dark for one run, with "light" or
 // "dark", so that a capture can be taken in either without changing the desktop.
 const AppearanceEnv = "WAILS_FLUIDUI_APPEARANCE"

@@ -53,6 +53,7 @@ type listedTemplate struct {
 	Native      bool   `json:"native"`
 	Example     bool   `json:"example"`
 	Layout      bool   `json:"layout"`
+	Tutorial    bool   `json:"tutorial"`
 }
 
 // group places a template on the Start screen: starters, then layouts, then examples.
@@ -97,7 +98,7 @@ func prepareStart(opt *options) (*startSession, error) {
 		if err != nil {
 			return nil, fmt.Errorf("preview %s: %w", template.Name, err)
 		}
-		s.previews = append(s.previews, constructor.StartTemplate{Name: template.Name, Title: template.Title, Description: template.Description, View: view, Example: template.Example, Layout: template.Layout})
+		s.previews = append(s.previews, constructor.StartTemplate{Name: template.Name, Title: template.Title, Description: template.Description, View: view, Example: template.Example, Layout: template.Layout, Tutorial: template.Tutorial})
 	}
 	opt.project = s.previews[0].View
 	return s, nil

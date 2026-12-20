@@ -36,6 +36,8 @@ type PreferenceBinding struct {
 	baseTheme   fluidui.Theme
 	themed      bool
 	haveBase    bool
+	// readOnlyMine keeps the first frame to Read, for a test whose Read is the system.
+	readOnlyMine bool
 }
 type preferenceResult struct {
 	value fluidui.SystemPreferences
@@ -124,25 +126,26 @@ func (g *Stage) updatePreferences() error {
 		return nil
 	}
 	if b.updates == nil {
-		b.start()
-	}
-	select {
-	case result := <-b.updates:
-		if result.err != nil && b.OnError != nil {
-			b.OnError(result.err)
-		}
-		result.value = b.current.Merge(result.value)
-		if err := result.value.Validate(); err != nil {
-			if b.OnError != nil {
-				b.OnError(err)
+		// The first reading is waited for, so that the first frame is drawn in the
+		// system's light or dark. Taken when it came, the window opened light and then
+		// turned dark. A desktop slow to answer opens in the application's theme.
+		if p, err, read := b.readFirst(); read {
+			b.receive(preferenceResult{p, err})
+			b.start()
+		} else {
+			b.start()
+			select {
+			case result := <-b.updates:
+				b.receive(result)
+			case <-time.After(firstPreferenceWait):
 			}
-			return nil
 		}
-		if !b.haveCurrent || b.current != result.value {
-			b.current, b.haveCurrent = result.value, true
-			b.renderer = nil
+	} else {
+		select {
+		case result := <-b.updates:
+			b.receive(result)
+		default:
 		}
-	default:
 	}
 	if b.haveCurrent && b.renderer != g.Renderer {
 		if err := b.Apply(g, b.current); err != nil {
@@ -151,6 +154,39 @@ func (g *Stage) updatePreferences() error {
 		b.renderer = g.Renderer
 	}
 	return nil
+}
+
+// readFirst reads what it can at once for the first frame. A window's Read is set
+// too, to reach the main thread, which is busy until that frame is drawn, so it does
+// not stop this: only a test standing in for the system does.
+func (b *PreferenceBinding) readFirst() (fluidui.SystemPreferences, error, bool) {
+	if b.readOnlyMine {
+		return fluidui.SystemPreferences{}, nil, false
+	}
+	return readHereFirst()
+}
+
+// firstPreferenceWait is how long the first frame waits for the system's settings. The
+// Linux portal read gives up at 500ms; most desktops answer in a few.
+const firstPreferenceWait = 300 * time.Millisecond
+
+// receive takes a reading from the worker, keeping the last known value of anything
+// it does not have.
+func (b *PreferenceBinding) receive(result preferenceResult) {
+	if result.err != nil && b.OnError != nil {
+		b.OnError(result.err)
+	}
+	result.value = b.current.Merge(result.value)
+	if err := result.value.Validate(); err != nil {
+		if b.OnError != nil {
+			b.OnError(err)
+		}
+		return
+	}
+	if !b.haveCurrent || b.current != result.value {
+		b.current, b.haveCurrent = result.value, true
+		b.renderer = nil
+	}
 }
 
 // Apply applies an already captured snapshot immediately, on the UI goroutine.

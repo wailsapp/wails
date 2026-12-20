@@ -213,7 +213,7 @@ func TestSkinIsOfferedTheShrunkThumb(t *testing.T) {
 	ui.SetSkin(skin)
 	_, rest, _ := ui.scrollBar(area, false)
 	scrollPast(t, ui, area, 50, 50, 0, -80)
-	r, err := NewRenderer(400, 300, 1, NeutralLight())
+	r, err := newTestRenderer(400, 300, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}

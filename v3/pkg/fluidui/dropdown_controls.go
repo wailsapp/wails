@@ -71,7 +71,7 @@ func (r *Renderer) dropdownItem(b Rect, option SelectOption, s State, style icon
 		}
 	}
 	if option.Disabled {
-		r.opacity(.5, func() { r.grayscaleText(draw) })
+		r.opacity(.5, func() { draw() })
 		return
 	}
 	if s.Focused {

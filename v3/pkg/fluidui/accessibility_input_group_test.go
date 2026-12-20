@@ -13,7 +13,7 @@ func accessibleInputGroupFixture(t *testing.T, theme Theme, width float64) (*UI,
 	group := NewInputGroup("compose", Input("editor").Value("Retained draft"),
 		NewInputGroupAddon("tools", InputGroupAddonOptions{Align: InputGroupInlineEnd}, button)).Width(Px(width)).Height(Px(36))
 	app := NewUI()
-	r, err := NewRenderer(int(width), 120, 1, theme)
+	r, err := newTestRenderer(int(width), 120, 1, theme)
 	if err != nil {
 		t.Fatal(err)
 	}

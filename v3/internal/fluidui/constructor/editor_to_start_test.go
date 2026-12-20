@@ -46,7 +46,7 @@ func TestStartScreenAsksAboutUnsavedWorkAndCancelStays(t *testing.T) {
 	}
 }
 
-func TestTheFinishOffersExamples(t *testing.T) {
+func TestTheFinishOffersEveryTutorial(t *testing.T) {
 	f := tourFixture(t)
 	e := f.e
 	e.OnStartScreen = true
@@ -54,15 +54,15 @@ func TestTheFinishOffersExamples(t *testing.T) {
 		t.Fatal(err)
 	}
 	f.settle(t)
-	if e.tour.view.leave != "Examples" {
-		t.Fatalf("the finish offers %q", e.tour.view.leave)
+	if e.tour.view.secondary != "All tutorials" {
+		t.Fatalf("the finish offers %q", e.tour.view.secondary)
 	}
-	f.press(t, tourLeave)
-	if e.Closing() {
-		t.Fatal("closed over the tour's unsaved work")
+	f.press(t, tourSkip)
+	// The practice project is saved on the way, so nothing stops to ask about it.
+	if e.Document.Dirty() {
+		t.Fatal("left the practice project unsaved")
 	}
-	e.resolvePendingOpen("save")
-	if start, examples := e.StartAfterClose(); !start || !examples {
+	if start, examples := e.StartAfterClose(); !start || examples {
 		t.Fatalf("start %v examples %v", start, examples)
 	}
 }

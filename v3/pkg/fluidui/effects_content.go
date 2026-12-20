@@ -96,13 +96,7 @@ func (ui *UI) drawScrollContent(r *Renderer, w *Widget) {
 	draw := func() {
 		r.clip(view, max(0, r.Theme.Corner(RadiusMD)-scrollInset(w)), func() {
 			r.scrollContent(w.ID, view, offset, func() {
-				r.browserComposited(func() {
-					if r.scale > 1 {
-						r.grayscaleText(func() { ui.drawTree(r, w.ID) })
-					} else {
-						ui.drawTree(r, w.ID)
-					}
-				})
+				ui.drawTree(r, w.ID)
 			})
 		})
 	}

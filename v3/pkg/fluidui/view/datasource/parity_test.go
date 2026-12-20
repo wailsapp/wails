@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/dataobject"
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uitest"
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
@@ -340,7 +341,7 @@ type window struct {
 func show(t *testing.T, v *view.View) *window {
 	t.Helper()
 	host := fluidui.NewUI()
-	renderer, err := fluidui.NewRenderer(600, 560, 1, fluidui.NeutralLight())
+	renderer, err := testrender.New(600, 560, 1, fluidui.NeutralLight())
 	must(t, err)
 	t.Cleanup(func() { renderer.Close() })
 	t.Cleanup(host.Close)

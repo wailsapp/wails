@@ -2,10 +2,6 @@ package window
 
 import (
 	"errors"
-	"image/color"
-	"image/png"
-	"os"
-	"path/filepath"
 	"runtime"
 	"strings"
 	"testing"
@@ -162,81 +158,6 @@ func TestContentRefusesWhatCannotStart(t *testing.T) {
 	}
 }
 
-func TestShotDrawsTheViewWithoutAWindow(t *testing.T) {
-	if probe, err := fluidui.NewRenderer(1, 1, 1, fluidui.NeutralLight()); err != nil {
-		t.Skip("no CPU renderer here: ", err)
-	} else {
-		probe.Close()
-	}
-	for _, dark := range []bool{false, true} {
-		path := filepath.Join(t.TempDir(), "made", "for", "shot.png")
-		host := hosted{content: content, settings: collect(nil)}.windowOptions(application.WebviewWindowOptions{Title: "Notes", Width: 300, Height: 200})
-		if err := takeShot(uihost.Shot{Path: path, Dark: dark, Height: 150}, host); err != nil {
-			t.Fatal(err)
-		}
-		file, err := os.Open(path)
-		if err != nil {
-			t.Fatal(err)
-		}
-		defer file.Close()
-		picture, err := png.Decode(file)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if size := picture.Bounds().Size(); size.X != 300*shotScale || size.Y != 150*shotScale {
-			t.Fatal("size", size)
-		}
-		family, _ := skins.Lookup("")
-		want := family.Light.Background
-		if dark {
-			want = family.Dark.Background
-		}
-		r, g, b, _ := picture.At(1, 1).RGBA()
-		wr, wg, wb, _ := want.RGBA()
-		if r>>8 != wr>>8 || g>>8 != wg>>8 || b>>8 != wb>>8 {
-			t.Fatalf("dark %v: the corner is not the theme's background: %v", dark, picture.At(1, 1))
-		}
-	}
-}
-
-func TestAShotPaintsGradients(t *testing.T) {
-	if probe, err := fluidui.NewRenderer(1, 1, 1, fluidui.NeutralLight()); err != nil {
-		t.Skip("no CPU renderer here: ", err)
-	} else {
-		probe.Close()
-	}
-	red, blue := color.NRGBA{R: 255, A: 255}, color.NRGBA{B: 255, A: 255}
-	root := func() fluidui.Element {
-		return fluidui.FlexColumn("root").Background(fluidui.LinearFill(90, red, blue))
-	}
-	host := hosted{content: root, settings: collect(nil)}.windowOptions(application.WebviewWindowOptions{Width: 300, Height: 100})
-	path := filepath.Join(t.TempDir(), "shot.png")
-	if err := takeShot(uihost.Shot{Path: path}, host); err != nil {
-		t.Fatal(err)
-	}
-	file, err := os.Open(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer file.Close()
-	picture, err := png.Decode(file)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, c := range []struct {
-		x    int
-		r, b uint32
-	}{{4, 255, 1}, {300, 128, 127}, {596, 1, 254}} {
-		r, _, b, _ := picture.At(c.x, 100).RGBA()
-		if diff := int(r>>8) - int(c.r); diff > 3 || diff < -3 {
-			t.Fatalf("at %d the red is %d, not %d: is the gradient flat?", c.x, r>>8, c.r)
-		}
-		if diff := int(b>>8) - int(c.b); diff > 3 || diff < -3 {
-			t.Fatalf("at %d the blue is %d, not %d: is the gradient flat?", c.x, b>>8, c.b)
-		}
-	}
-}
-
 func TestProjectsCanAskForAShot(t *testing.T) {
 	request := uihost.Shot{Path: "/tmp/a.png", Dark: true, Width: 300, Height: 200}
 	for _, entry := range request.Environment() {
@@ -278,33 +199,6 @@ type capturedOptions struct {
 func (c capturedOptions) NewWindow(_ *application.App, options application.WebviewWindowOptions) (*application.WebviewWindow, error) {
 	*c.options = options
 	return nil, errors.New("no window here")
-}
-
-func TestAShotOfAWindowThatSizesToItsContentIsThatSize(t *testing.T) {
-	if probe, err := fluidui.NewRenderer(1, 1, 1, fluidui.NeutralLight()); err != nil {
-		t.Skip("no CPU renderer here: ", err)
-	} else {
-		probe.Close()
-	}
-	app := application.New(application.Options{Name: "Run"})
-	var options application.WebviewWindowOptions
-	app.Window.NewFluidWindow(application.FluidWindowOptions{Width: 300, SizeToContent: true, Content: capturedOptions{&options}})
-	path := filepath.Join(t.TempDir(), "shot.png")
-	if err := takeShot(uihost.Shot{Path: path}, hosted{content: content, settings: collect(nil)}.windowOptions(options)); err != nil {
-		t.Fatal(err)
-	}
-	file, err := os.Open(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer file.Close()
-	picture, err := png.Decode(file)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if size := picture.Bounds().Size(); size.X != 300*shotScale || size.Y >= 200*shotScale || size.Y < 40*shotScale {
-		t.Fatalf("a button in 16 pixels of padding: %v", size)
-	}
 }
 
 func TestASeeThroughWindowHasNoPage(t *testing.T) {

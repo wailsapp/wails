@@ -26,16 +26,13 @@ func editorResizeSnapshot(ui *UI, w *Widget) editorResizeState {
 }
 
 func TestEditorResizePreparationMatchesFresh(t *testing.T) {
-	if err := RegisterFont("../../internal/fluidui/assets/Inter.ttf"); err != nil {
-		t.Fatal(err)
-	}
 	for _, theme := range []struct {
 		name  string
 		value Theme
 	}{{"light", NeutralLight()}, {"dark", NeutralDark()}} {
 		for _, kind := range []Kind{InputKind, TextareaKind} {
 			t.Run(theme.name+"/"+string(kind), func(t *testing.T) {
-				r, err := NewRenderer(640, 300, 1, theme.value)
+				r, err := newTestRenderer(640, 300, 1, theme.value)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -108,12 +105,9 @@ func TestEditorResizePreparationMatchesFresh(t *testing.T) {
 }
 
 func TestEditorResizeCompositionMatchesFresh(t *testing.T) {
-	if err := RegisterFont("../../internal/fluidui/assets/Inter.ttf"); err != nil {
-		t.Fatal(err)
-	}
 	for _, kind := range []Kind{InputKind, TextareaKind} {
 		t.Run(string(kind), func(t *testing.T) {
-			r, err := NewRenderer(640, 200, 1, NeutralLight())
+			r, err := newTestRenderer(640, 200, 1, NeutralLight())
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -159,12 +153,9 @@ func TestEditorResizeCompositionMatchesFresh(t *testing.T) {
 }
 
 func TestEditorResizeFallbackAfterRendererClose(t *testing.T) {
-	if err := RegisterFont("../../internal/fluidui/assets/Inter.ttf"); err != nil {
-		t.Fatal(err)
-	}
 	for _, kind := range []Kind{InputKind, TextareaKind} {
 		t.Run(string(kind), func(t *testing.T) {
-			r, err := NewRenderer(640, 200, 1, NeutralDark())
+			r, err := newTestRenderer(640, 200, 1, NeutralDark())
 			if err != nil {
 				t.Fatal(err)
 			}

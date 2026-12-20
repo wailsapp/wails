@@ -1,9 +1,9 @@
 package constructor
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
-	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -20,7 +20,9 @@ const tourHome = `{"version": 1, "requires": ["wails.native-views/1"], "name": "
  "windows": [{"id": "main", "name": "Home", "title": "Home", "width": 560, "height": 360,
   "root": {"id": "content", "type": "page", "props": {"padding": "32px", "gap": "16px"}, "children": [
    {"id": "title", "type": "heading", "props": {"text": "Hello", "level": 2}},
-   {"id": "greet", "type": "button", "props": {"label": "Say hello"}, "events": {"click": "home.greet"}}]}}]}`
+   {"id": "greet", "type": "button", "props": {"label": "Say hello"}},
+   {"id": "count", "type": "button", "props": {"label": "Count"}},
+   {"id": "start", "type": "button", "props": {"label": "Start"}}]}}]}`
 
 const tourGo = "package views\n\n// Home is the state.\ntype Home struct{}\n\n// Greet answers the button.\nfunc (h *Home) Greet() error {\n\treturn nil\n}\n"
 
@@ -137,7 +139,7 @@ func (f *tourTest) step() string {
 	if !f.e.tour.active {
 		return ""
 	}
-	return tourSteps[f.e.tour.step].id
+	return f.e.tour.steps[f.e.tour.step].id
 }
 
 func (f *tourTest) settle(t *testing.T) {
@@ -165,13 +167,27 @@ func (f *tourTest) wantStep(t *testing.T, id string) {
 	}
 }
 
-// began starts the tour and gets it to its first real step.
+// began starts the first tutorial and gets it to its first real step.
 func (f *tourTest) began(t *testing.T) {
 	t.Helper()
 	f.e.StartTour()
 	f.settle(t)
 	f.settle(t)
 	f.wantStep(t, tourFirstStep)
+}
+
+// beganWith starts the tutorial that has step, and gets it to its first real step.
+func (f *tourTest) beganWith(t *testing.T, step string) tutorial {
+	t.Helper()
+	u, ok := tutorialWith(step)
+	if !ok {
+		t.Fatalf("no tutorial has %q", step)
+	}
+	f.e.StartTutorial(u.id)
+	f.settle(t)
+	f.settle(t)
+	f.wantStep(t, u.steps[0])
+	return u
 }
 
 // tourPerson does each step as a person does, in the real editor. Every step in the
@@ -203,7 +219,7 @@ var tourPerson = map[string]func(*testing.T, *tourTest){
 		if key := f.e.tour.view.key; key != "run:try" || f.e.tour.view.secondary != "Show app" {
 			t.Fatalf("with the app up the card is on %q, offering %q", key, f.e.tour.view.secondary)
 		}
-		f.pressInApp(t, "greet")
+		f.pressInApp(t, cmp.Or(f.e.tour.record.Node, "greet"))
 	},
 	"wire": func(t *testing.T, f *tourTest) {
 		e := f.e
@@ -229,7 +245,7 @@ var tourPerson = map[string]func(*testing.T, *tourTest){
 			t.Fatalf("the card is on %q", f.e.tour.view.key)
 		}
 		// The card names what the menu says.
-		if !strings.Contains(f.e.tour.view.text, "New…") || !strings.Contains(tourSteps[tourIndex("wire")].text, "OnClick") {
+		if !strings.Contains(f.e.tour.view.text, "New…") {
 			t.Fatalf("the card says %q", f.e.tour.view.text)
 		}
 		e.UI.KeyDown(fluidui.KeyEnter, false)
@@ -246,7 +262,11 @@ var tourPerson = map[string]func(*testing.T, *tourTest){
 		if got := e.tour.view.ids; len(got) != 1 || got[0] != "editor:save" {
 			t.Fatalf("after typing it points at %v", got)
 		}
+		running := e.AppRunning()
 		f.press(t, "editor:save")
+		if !running {
+			return // nothing to reload: saved is done
+		}
 		if f.step() != "code" {
 			t.Fatal("moved on before the app reloaded")
 		}
@@ -307,6 +327,12 @@ var tourPerson = map[string]func(*testing.T, *tourTest){
 		}
 		f.press(t, componentSave)
 	},
+	"place": func(t *testing.T, f *tourTest) {
+		e := f.e
+		f.press(t, stageID(stageDesign))
+		page := editorBounds(t, e, e.canvasRoot)
+		dragTo(t, e, "palette:"+tourComponentType(e), page.X+page.W/2, page.Y+page.H-40)
+	},
 	"timeline": func(t *testing.T, f *tourTest) {
 		e := f.e
 		f.press(t, stageID(stageTest))
@@ -343,13 +369,17 @@ var tourPerson = map[string]func(*testing.T, *tourTest){
 	},
 	"package": func(t *testing.T, f *tourTest) {
 		e := f.e
+		running := e.AppRunning()
 		f.press(t, deployPackage)
 		f.wantStep(t, "package")
-		if got := e.tour.view.ids; len(got) != 1 || got[0] != "editor:console-action" {
-			t.Fatalf("with the app running it points at %v", got)
+		if running {
+			// Packaging waits for the running app to stop, and the card says where.
+			if got := e.tour.view.ids; len(got) != 1 || got[0] != "editor:console-action" {
+				t.Fatalf("with the app running it points at %v", got)
+			}
+			f.press(t, "editor:console-action")
+			f.settle(t)
 		}
-		f.press(t, "editor:console-action")
-		f.settle(t)
 		if e.console.kind != PackageJob {
 			t.Fatalf("not packaging: %s", e.console.headline)
 		}
@@ -362,7 +392,7 @@ var tourPerson = map[string]func(*testing.T, *tourTest){
 
 func TestEveryStepHasAConditionAndWordsAndIsWalked(t *testing.T) {
 	seen := map[string]bool{}
-	for i, s := range tourSteps {
+	for i, s := range tourStepTable {
 		if s.id == "" || seen[s.id] {
 			t.Fatalf("step %d has id %q", i, s.id)
 		}
@@ -370,7 +400,7 @@ func TestEveryStepHasAConditionAndWordsAndIsWalked(t *testing.T) {
 		if s.title == "" {
 			t.Errorf("%s has no title", s.id)
 		}
-		if s.id == "project" {
+		if s.id == "project" || s.id == tourFinish { // the end says what its tutorial made
 			continue
 		}
 		if s.text == "" || len(s.text) > 240 {
@@ -385,35 +415,44 @@ func TestEveryStepHasAConditionAndWordsAndIsWalked(t *testing.T) {
 	}
 }
 
-func TestTheWholeTourByDoingIt(t *testing.T) {
+func TestEveryTutorialByDoingIt(t *testing.T) {
 	skipSlow(t)
 	f := tourFixture(t)
 	before := snapshotTree(t, f.own)
-	f.began(t)
-	if len(f.made) != 1 || f.made[0].Template != tourTemplate || !f.e.tour.inProject() {
-		t.Fatalf("made %+v, open %s", f.made, f.e.Path)
-	}
-	for _, s := range tourSteps[1:] {
-		if s.id == tourFinish {
-			break
-		}
-		f.wantStep(t, s.id)
-		tourPerson[s.id](t, f)
+	for i, u := range tutorials {
+		f.e.StartTutorial(u.id)
 		f.settle(t)
-		if f.step() == s.id {
-			t.Fatalf("%s did not move on by itself; card says %q, status %q", s.id, f.e.tour.view.text, f.e.Status)
+		f.settle(t)
+		if len(f.made) != i+1 || f.made[i].Template != u.template || !f.e.tour.inProject() {
+			t.Fatalf("%s: made %+v, open %s", u.id, f.made, f.e.Path)
 		}
-	}
-	f.wantStep(t, tourFinish)
-	if !strings.Contains(f.e.tour.view.text, "Examples") || !strings.Contains(f.e.tour.view.text, "It runs") || f.e.tour.view.secondary != "Connect an agent" {
-		t.Fatalf("the finish says %+v", f.e.tour.view)
-	}
-	f.press(t, tourPrimary)
-	if f.e.TourRunning() {
-		t.Fatal("still running")
-	}
-	if !readTourRecord(tourStateFilePath()).Finished {
-		t.Fatal("finishing was not remembered")
+		for _, id := range u.steps {
+			f.wantStep(t, id)
+			tourPerson[id](t, f)
+			f.settle(t)
+			if f.step() == id {
+				t.Fatalf("%s/%s did not move on by itself; card says %q, status %q", u.id, id, f.e.tour.view.text, f.e.Status)
+			}
+		}
+		f.wantStep(t, tourFinish)
+		if !strings.Contains(f.e.tour.view.text, u.made) {
+			t.Fatalf("%s: the finish says %+v", u.id, f.e.tour.view)
+		}
+		if next, ok := u.next(); ok && f.e.tour.view.primary != "Next: "+next.title {
+			t.Fatalf("%s: the finish offers %q", u.id, f.e.tour.view.primary)
+		}
+		f.e.tour.finish()
+		f.settle(t)
+		if f.e.TourRunning() || !f.e.tour.done(u.id) {
+			t.Fatalf("%s: running %v, done %v", u.id, f.e.TourRunning(), f.e.tour.done(u.id))
+		}
+		if !slices.Contains(readTourRecord(tourStateFilePath()).Done, u.id) {
+			t.Fatalf("%s: finishing was not remembered", u.id)
+		}
+		// The app from one tutorial is stopped before the next, as Run on another project does.
+		f.e.OnStop()
+		f.settle(t)
+		f.e.console.ended = time.Now().Add(-time.Minute) // a person takes longer than the guard on Run
 	}
 	if diff := diffTree(before, snapshotTree(t, f.own)); diff != "" {
 		t.Fatalf("their project changed: %s", diff)
@@ -453,12 +492,14 @@ func diffTree(a, b map[string]string) string {
 
 func TestThePracticeProjectGoesNowhereAnythingIs(t *testing.T) {
 	f := tourFixture(t)
-	writeTree(t, filepath.Join(f.e.tour.options.Folder, tourName), map[string]string{"keep.txt": "mine"})
+	name := "tutorial-" + tutorials[0].id
+	there := filepath.Join(f.e.tour.options.Folder, tutorialFolder, name)
+	writeTree(t, there, map[string]string{"keep.txt": "mine"})
 	f.began(t)
-	if got := f.made[0].Name; got != tourName+"-2" {
-		t.Fatalf("named %s", got)
+	if got := f.made[0]; got.Name != name+"-2" || got.Folder != filepath.Dir(there) {
+		t.Fatalf("made %+v", got)
 	}
-	if data, err := os.ReadFile(filepath.Join(f.e.tour.options.Folder, tourName, "keep.txt")); err != nil || string(data) != "mine" {
+	if data, err := os.ReadFile(filepath.Join(there, "keep.txt")); err != nil || string(data) != "mine" {
 		t.Fatal("what was there has changed")
 	}
 }
@@ -501,17 +542,26 @@ func TestSkipLeavesWhatTheNextStepsNeed(t *testing.T) {
 	f.press(t, tourSkip) // size
 	f.wantStep(t, "run")
 	f.press(t, tourSkip) // run, with no app
-	f.wantStep(t, "wire")
-	f.press(t, tourSkip)
-	events, _ := f.e.Document.Node(node).Events()
-	if events["click"] != "home.greet" {
-		t.Fatalf("not wired: %v", events)
-	}
-	if got := f.e.tour.record.Skipped; len(got) != 5 {
+	f.wantStep(t, tourFinish)
+	if got := f.e.tour.record.Skipped; len(got) != 4 {
 		t.Fatalf("skipped %v", got)
 	}
+	f.e.tour.finish()
+	// Do it for me on the wire writes a method of its own, as New… does.
+	f.beganWith(t, "wire")
+	if f.e.tour.view.secondary != "Do it for me" {
+		t.Fatalf("the wire step offers %q", f.e.tour.view.secondary)
+	}
+	f.press(t, tourSkip)
+	f.wantStep(t, "code")
+	events, _ := f.e.Document.Node(f.e.tour.record.Node).Events()
+	if events["click"] == "" {
+		t.Fatalf("not wired: %v", events)
+	}
+	f.e.tour.finish()
+	f.beganWith(t, "timeline")
 	f.e.ShowStage(stageTest)
-	f.e.tour.step = tourIndex("timeline")
+	f.e.tour.step = f.e.tour.index("timeline")
 	f.settle(t)
 	if f.e.tour.view.key != "timeline:run" {
 		t.Fatalf("with no app the card is on %q", f.e.tour.view.key)
@@ -546,7 +596,7 @@ func TestLeaveAndComeBackToTheSameStep(t *testing.T) {
 	if f.e.TourRunning() {
 		t.Fatal("it came back by itself after they left it")
 	}
-	if f.e.tour.entry() != "Continue the tour" {
+	if f.e.tour.entry() != "Continue: "+tutorials[0].title {
 		t.Fatalf("offered as %q", f.e.tour.entry())
 	}
 	f.e.RunMenuCommand("tour")
@@ -589,7 +639,7 @@ func TestAProjectThatHasGoneMeansStartingAgain(t *testing.T) {
 	if err := os.RemoveAll(project); err != nil {
 		t.Fatal(err)
 	}
-	if f.e.tour.entry() != "Take the tour" {
+	if f.e.tour.entry() != "Tutorials…" {
 		t.Fatalf("offered as %q", f.e.tour.entry())
 	}
 	f.began(t)
@@ -685,7 +735,7 @@ func TestAnotherProjectIsLeftAloneAndTheCardOffersTheWayBack(t *testing.T) {
 		t.Fatal(err)
 	}
 	f.settle(t)
-	if e.tour.view.primary != "Back to the tour" {
+	if e.tour.view.primary != "Back to the tutorial" {
 		t.Fatalf("the card says %+v", e.tour.view)
 	}
 	// A control of theirs satisfies nothing, and Skip step fills in nothing.
@@ -709,79 +759,94 @@ func TestAnotherProjectIsLeftAloneAndTheCardOffersTheWayBack(t *testing.T) {
 	}
 }
 
-func TestTheOfferIsMadeOnceToSomeoneNew(t *testing.T) {
-	t.Setenv(StateEnv, t.TempDir())
-	f := startEditor(t)
-	f.e.OnTourProject = func(ProjectRequest) {}
-	f.e.UseTour(TourOptions{Offer: true})
-	f.e.Tick()
-	if !f.e.tour.offering || f.e.widgets[tourLayer].Hidden {
-		t.Fatal("no offer on a first run")
-	}
-	if f.e.tour.view.primary != "Take the tour" {
-		t.Fatalf("offers %+v", f.e.tour.view)
-	}
-	// Next time it stays away, whether or not it was answered.
-	f.e.tour.tourState = tourState{}
-	f.e.UseTour(TourOptions{Offer: true})
-	f.e.Tick()
-	if f.e.tour.offering {
-		t.Fatal("it asked twice")
+// withTutorials puts the tutorials' practice projects among the Start screen's templates.
+func (f *startFixture) settle(t *testing.T) {
+	t.Helper()
+	for range 4 {
+		f.e.Tick()
+		if err := f.e.UI.Layout(f.e.bounds); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
 
-func TestDecliningSticksAndNothingShowsByItself(t *testing.T) {
+func (f *startFixture) withTutorials(t *testing.T) {
+	t.Helper()
+	view := f.e.start.Templates[0].View
+	for _, u := range tutorials {
+		f.e.start.Templates = append(f.e.start.Templates, StartTemplate{Name: u.template, Title: u.title, Description: u.summary, View: view, Tutorial: true})
+	}
+	f.e.start.dirty = true
+}
+
+func TestSomeoneNewIsShownTheFirstTutorialAndNothingPopsUp(t *testing.T) {
 	t.Setenv(StateEnv, t.TempDir())
 	f := startEditor(t)
-	f.e.OnTourProject = func(ProjectRequest) {}
+	asked := []ProjectRequest{}
+	f.e.OnTourProject = func(r ProjectRequest) { asked = append(asked, r) }
+	f.withTutorials(t)
 	f.e.UseTour(TourOptions{Offer: true})
-	f.e.Tick()
-	f.press(t, tourLeave)
-	if f.e.tour.offering || !f.e.widgets[tourLayer].Hidden {
-		t.Fatal("still offering")
+	f.settle(t)
+	if f.e.tour.active || !f.e.widgets[tourLayer].Hidden {
+		t.Fatal("something popped up over the Start screen")
 	}
-	if record := readTourRecord(tourStateFilePath()); !record.Declined {
-		t.Fatalf("remembered %+v", record)
+	if got := f.e.start.Templates[f.e.start.selected]; !got.Tutorial || got.Name != tutorials[0].template {
+		t.Fatalf("chosen first: %+v", got)
 	}
-	f.e.tour.tourState = tourState{}
-	f.e.UseTour(TourOptions{Offer: true})
+	for _, u := range tutorials {
+		if _, ok := f.e.UI.Lookup("editor:start-tutorial:" + u.id); !ok {
+			t.Fatalf("%s is not listed", u.id)
+		}
+	}
+	if w, _ := f.e.UI.Lookup("editor:start-use"); w == nil || w.Text != "Start tutorial" {
+		t.Fatalf("the button is %+v", w)
+	}
+	f.press(t, "editor:start-use")
 	f.e.Tick()
-	if f.e.tour.offering || f.e.tour.active {
-		t.Fatal("back after being declined")
+	if len(asked) != 1 || asked[0].Template != tutorials[0].template || !strings.Contains(asked[0].Folder, tutorialFolder) {
+		t.Fatalf("asked %+v", asked)
 	}
 }
 
-func TestAFinishedTourIsOffForGoodAndAskedForStillWorks(t *testing.T) {
+func TestSomeoneWithProjectsSeesThemFirst(t *testing.T) {
 	t.Setenv(StateEnv, t.TempDir())
-	if err := writeFileAtomically(tourStateFilePath(), []byte(`{"offered":true,"finished":true}`)); err != nil {
+	f := startEditor(t)
+	f.e.RecentProjects = []string{t.TempDir()}
+	f.e.OnTourProject = func(ProjectRequest) {}
+	f.withTutorials(t)
+	f.settle(t)
+	if f.e.start.Templates[f.e.start.selected].Tutorial {
+		t.Fatal("a tutorial was chosen for someone with projects")
+	}
+	recent, _ := f.e.UI.Bounds("editor:start-recent-title")
+	tutorial, _ := f.e.UI.Bounds("editor:start-tutorial-title")
+	if tutorial.Y < recent.Y {
+		t.Fatal("tutorials come before their projects")
+	}
+}
+
+func TestAFinishedTutorialIsTickedAndCanBeDoneAgain(t *testing.T) {
+	t.Setenv(StateEnv, t.TempDir())
+	if err := writeFileAtomically(tourStateFilePath(), []byte(`{"offered":true,"done":["`+tutorials[0].id+`"]}`)); err != nil {
 		t.Fatal(err)
 	}
 	f := startEditor(t)
 	asked := 0
 	f.e.OnTourProject = func(ProjectRequest) { asked++ }
+	f.withTutorials(t)
 	f.e.UseTour(TourOptions{Offer: true})
-	f.e.Tick()
-	if f.e.tour.offering || f.e.tour.active || !f.e.widgets[tourLayer].Hidden {
+	f.settle(t)
+	if f.e.tour.active || !f.e.widgets[tourLayer].Hidden {
 		t.Fatal("it came back")
 	}
-	f.e.Tick()
-	f.press(t, "editor:start-tour")
+	f.press(t, "editor:start-tutorial:"+tutorials[0].id)
+	if w, _ := f.e.UI.Lookup("editor:start-use"); w == nil || w.Text != "Start again" {
+		t.Fatalf("the button is %+v", w)
+	}
+	f.press(t, "editor:start-use")
 	f.e.Tick()
 	if asked != 1 {
 		t.Fatalf("asked %d times", asked)
-	}
-}
-
-func TestSomeoneWithProjectsIsNotOffered(t *testing.T) {
-	t.Setenv(StateEnv, t.TempDir())
-	f := startEditor(t)
-	project := t.TempDir()
-	f.e.RecentProjects = []string{project}
-	f.e.OnTourProject = func(ProjectRequest) {}
-	f.e.UseTour(TourOptions{Offer: true})
-	f.e.Tick()
-	if f.e.tour.offering {
-		t.Fatal("offered to someone who has projects")
 	}
 }
 
@@ -830,7 +895,7 @@ func TestAFailedRunSaysWhatToDo(t *testing.T) {
 	f.job().say(f.e, "task: [run] ./bin/app")
 	f.settle(t)
 	f.press(t, tourPrimary) // Next, having looked at the app
-	f.wantStep(t, "wire")
+	f.wantStep(t, tourFinish)
 }
 
 func TestItStaysInTheAccessibilityTreeAndSpeaks(t *testing.T) {
@@ -838,7 +903,7 @@ func TestItStaysInTheAccessibilityTreeAndSpeaks(t *testing.T) {
 	f.began(t)
 	found := false
 	for _, a := range f.e.UI.AccessibilityAnnouncements(0) {
-		found = found || strings.Contains(a.Text, "Add a button") && strings.Contains(a.Text, "F1") && strings.Contains(a.Text, "keyboard")
+		found = found || strings.Contains(a.Text, "Add a button") && strings.Contains(a.Text, "F1") && strings.Contains(a.Text, "press "+enterKey)
 	}
 	if !found {
 		t.Fatalf("not announced: %+v", f.e.UI.AccessibilityAnnouncements(0))
@@ -858,10 +923,6 @@ func TestReducedMotionMovesTheSpotlightAtOnce(t *testing.T) {
 	if !f.e.tour.glideAt.IsZero() {
 		t.Fatal("it eased")
 	}
-	f.e.tour.enterStep(tourIndex(tourFinish))
-	if !f.e.tour.glowAt.IsZero() {
-		t.Fatal("it celebrated in motion")
-	}
 }
 
 func TestTheSpotlightLeavesItsTargetClickable(t *testing.T) {
@@ -876,9 +937,8 @@ func TestTheSpotlightLeavesItsTargetClickable(t *testing.T) {
 
 func TestTheCardWorksOverTheWizard(t *testing.T) {
 	f := tourFixture(t)
-	f.began(t)
+	f.beganWith(t, "component")
 	e := f.e
-	e.tour.step = tourIndex("component")
 	f.settle(t)
 	f.press(t, paletteNewComponent)
 	if !e.wizard.open {
@@ -896,7 +956,7 @@ func TestTheCardWorksOverTheWizard(t *testing.T) {
 // walkTo does every step before id as a person does.
 func (f *tourTest) walkTo(t *testing.T, id string) {
 	t.Helper()
-	f.began(t)
+	f.beganWith(t, id)
 	for f.step() != id {
 		step := f.step()
 		tourPerson[step](t, f)
@@ -905,6 +965,15 @@ func (f *tourTest) walkTo(t *testing.T, id string) {
 			t.Fatalf("%s did not move on; card says %q", step, f.e.tour.view.text)
 		}
 	}
+}
+
+// runApp starts the practice project's app, as Run does.
+func (f *tourTest) runApp(t *testing.T) {
+	t.Helper()
+	f.e.console.ended = time.Now().Add(-time.Minute) // a person takes longer than the guard on Run
+	f.press(t, "editor:run-app")
+	f.job().say(f.e, "task: [run] ./bin/app")
+	f.settle(t)
 }
 
 // saveCode puts line above the method's return, in place of whatever an earlier try
@@ -930,6 +999,7 @@ func TestAFixedMistakeInTheCodeStepGoesOnOnceTheAppRebuilds(t *testing.T) {
 	f := tourFixture(t)
 	f.walkTo(t, "code")
 	e := f.e
+	f.runApp(t)
 	f.press(t, stageID(stageCode))
 	f.saveCode(t, `h.Message.Set("It works"`)
 	f.job().say(e, "task: [sync] wails3 edit sync", "# practice/views", "views/home.go:9:30: syntax error: unexpected newline in argument list")
@@ -954,7 +1024,7 @@ func TestAFixedMistakeInTheCodeStepGoesOnOnceTheAppRebuilds(t *testing.T) {
 		t.Fatalf("after the rebuild the card is on %q", key)
 	}
 	f.press(t, tourPrimary)
-	f.wantStep(t, "enter")
+	f.wantStep(t, "run")
 }
 
 // A second mistake is caught as the first was, and does not count as done.
@@ -963,6 +1033,7 @@ func TestASecondMistakeIsStillAMistake(t *testing.T) {
 	f := tourFixture(t)
 	f.walkTo(t, "code")
 	e := f.e
+	f.runApp(t)
 	f.press(t, stageID(stageCode))
 	for _, line := range []string{"h.Message.Set(", `h.Message.Set("It works"`} {
 		f.saveCode(t, line)
@@ -982,6 +1053,7 @@ func TestASlowRebuildSaysWhereToLook(t *testing.T) {
 	f := tourFixture(t)
 	f.walkTo(t, "code")
 	e := f.e
+	f.runApp(t)
 	f.press(t, stageID(stageCode))
 	f.saveCode(t, tourGoLine)
 	f.job().say(e, "task: [sync] wails3 edit sync")
@@ -1022,73 +1094,41 @@ func TestTheTimelineWaitsForAPressOfTheButton(t *testing.T) {
 	}
 }
 
-// cardFits checks that the card is laid out as a fresh one would be: what it said
-// before must not decide how much room what it says now gets.
-func (f *tourTest) cardFits(t *testing.T, when string) {
+// barFits checks the bar is its one height whatever it says, across the bottom of the
+// window under the workspace, with its buttons inside it.
+func (f *tourTest) barFits(t *testing.T, when string) {
 	t.Helper()
 	e := f.e
 	f.settle(t)
 	if !e.tour.active {
 		return
 	}
-	heights := func() map[string]float64 {
-		got := map[string]float64{}
-		for _, id := range []string{tourCard, tourText, tourSnippet, tourNoteBox, tourNote, tourPrimary, tourFooter} {
-			if b, ok := e.UI.Bounds(id); ok && !e.widgets[id].Hidden {
-				got[id] = b.H
-			}
-		}
-		return got
+	bar, _ := e.UI.Bounds(tourCard)
+	if bar.H != tourBarLowest || bar.Y+bar.H < e.bounds.Y+e.bounds.H-0.5 || bar.W < e.bounds.W-0.5 {
+		t.Fatalf("%s: the bar is at %v in %v", when, bar, e.bounds)
 	}
-	before := heights()
-	e.widgets[tourCard].Flex.Height = fluidui.Length{}
-	f.settle(t)
-	if after := heights(); !maps.Equal(before, after) {
-		t.Fatalf("%s: the card was laid out as %v, and fresh it is %v", when, before, after)
+	if work, ok := e.UI.Bounds("editor:workspace"); ok && work.Y+work.H > bar.Y+0.5 {
+		t.Fatalf("%s: the workspace at %v runs under the bar at %v", when, work, bar)
 	}
-	// Its buttons are inside it.
-	card, _ := e.UI.Bounds(tourCard)
-	for _, id := range []string{tourBack, tourSkip, tourLeave, tourPrimary} {
-		if b, ok := e.UI.Bounds(id); ok && !e.widgets[id].Hidden && b.W > 0 && b.X+b.W > card.X+card.W-tourCardInset+0.5 {
-			sk, _ := e.UI.Bounds(tourSkip)
-			bk, _ := e.UI.Bounds(tourBack)
-			t.Fatalf("%s: %s at %v runs past the card at %v; skip %v back %v hidden %v", when, id, b, card, sk, bk, e.widgets[tourBack].Hidden)
+	for _, id := range []string{tourBack, tourSkip, tourLeave, tourPrimary, tourText, tourNote} {
+		if b, ok := e.UI.Bounds(id); ok && !e.widgets[id].Hidden && b.W > 0 && (b.X+b.W > bar.X+bar.W+0.5 || b.Y < bar.Y-0.5 || b.Y+b.H > bar.Y+bar.H+0.5) {
+			t.Fatalf("%s: %s at %v is outside the bar at %v", when, id, b, bar)
 		}
-	}
-	// And nothing in it overlaps what follows it.
-	var last fluidui.Rect
-	for _, id := range []string{tourCount, tourBar, tourTitle, tourText, tourSnippet, tourNoteBox, tourPrimary, tourFooter} {
-		b, ok := e.UI.Bounds(id)
-		if !ok || e.widgets[id].Hidden || b.H == 0 {
-			continue
-		}
-		if b.Y < last.Y+last.H-0.5 {
-			t.Fatalf("%s: %s at %v overlaps what is above it at %v", when, id, b, last)
-		}
-		last = b
 	}
 }
 
-// The card kept the height its first words needed, and squeezed longer ones under the
-// snippet, the spinner and the buttons.
-func TestTheCardMeasuresWhatItSaysNow(t *testing.T) {
+func TestTheBarStaysStillAndHoldsItsButtons(t *testing.T) {
 	skipSlow(t)
 	f := tourFixture(t)
 	f.began(t)
-	for _, s := range tourSteps[1:] {
-		if s.id == tourFinish {
-			break
-		}
-		f.cardFits(t, s.id)
-		tourPerson[s.id](t, f)
-		f.cardFits(t, s.id+" done")
+	for _, id := range tutorials[0].steps {
+		f.barFits(t, id)
+		tourPerson[id](t, f)
+		f.barFits(t, id+" done")
 	}
-	f.cardFits(t, "finish")
-	f.e.tour.record.Skipped = []string{"run"}
-	f.cardFits(t, "finish after skipping")
-	f.e.OnStartScreen = true
+	f.barFits(t, "finish")
 	layoutEditor(t, f.e, fluidui.Rect{W: 900, H: 600})
-	f.cardFits(t, "finish at 900 with Examples")
+	f.barFits(t, "finish at 900")
 }
 
 // A floated Inspector came back over the page, over the button the card pointed at, and
@@ -1134,17 +1174,12 @@ func TestARingedFieldHasTheKeyboard(t *testing.T) {
 	f := tourFixture(t)
 	f.walkTo(t, "size")
 	e := f.e
-	f.press(t, "inspector:tab:Style")
 	f.settle(t)
 	if got := e.UI.Focused(); got != "style:width::input" {
 		t.Fatalf("on Width the keyboard is at %q", got)
 	}
-	for f.step() != "name" {
-		step := f.step()
-		tourPerson[step](t, f)
-		f.settle(t)
-	}
-	f.press(t, tourPrimary) // Take me there
+	e.tour.finish()
+	f.beganWith(t, "name") // which takes them to Deploy
 	f.settle(t)
 	if got := e.UI.Focused(); !strings.HasPrefix(got, "settings:productName") {
 		t.Fatalf("on the name the keyboard is at %q", got)
@@ -1159,7 +1194,7 @@ func TestTheWindowFollowsTheProductName(t *testing.T) {
 	f.walkTo(t, "name")
 	e := f.e
 	window := e.Document.Project.Windows[0]
-	if err := e.Document.SetWindowTitle(window.ID, "my-first-app"); err != nil {
+	if err := e.Document.SetWindowTitle(window.ID, filepath.Base(e.projectFolder())); err != nil {
 		t.Fatal(err)
 	}
 	if err := e.SaveProject(e.Path); err != nil {
@@ -1223,25 +1258,23 @@ func TestAWidthOfNothingIsNotWider(t *testing.T) {
 func TestASecondTourStartsFromNothing(t *testing.T) {
 	skipSlow(t)
 	f := tourFixture(t)
-	f.walkTo(t, tourFinish)
-	f.press(t, tourPrimary)
-	if f.e.console.headline != "Packaged" || f.e.timeline.filter == "" {
-		t.Fatalf("the first tour left %q and filter %q", f.e.console.headline, f.e.timeline.filter)
+	f.walkTo(t, "package")
+	tourPerson["package"](t, f)
+	f.wantStep(t, tourFinish)
+	if f.e.console.headline != "Packaged" {
+		t.Fatalf("the first tutorial left %q", f.e.console.headline)
 	}
 	first := f.e.tour.record.Project
+	f.press(t, tourPrimary) // Done
 	f.e.StartTour()
+	f.settle(t)
 	f.settle(t)
 	f.wantStep(t, tourFirstStep)
 	if f.e.tour.record.Project == first {
-		t.Fatal("the second tour is in the first one's project")
+		t.Fatal("the second tutorial is in the first one's project")
 	}
 	if len(f.e.console.made) != 0 || f.e.console.headline != consoleIdle {
 		t.Fatalf("the Console still speaks for the first project: %q %v", f.e.console.headline, f.e.console.made)
-	}
-	for _, id := range []string{"timeline", "package"} {
-		f.e.tour.enterStep(tourIndex(id))
-		f.settle(t)
-		f.wantStep(t, id)
 	}
 }
 
@@ -1249,7 +1282,11 @@ func TestASecondTourStartsFromNothing(t *testing.T) {
 func TestBackIntoTheCodeStepDoesNotWaitForARebuild(t *testing.T) {
 	skipSlow(t)
 	f := tourFixture(t)
-	f.walkTo(t, "enter")
+	f.beganWith(t, "wire")
+	for f.step() != "run" {
+		tourPerson[f.step()](t, f)
+		f.settle(t)
+	}
 	f.press(t, tourBack)
 	f.wantStep(t, "code")
 	f.press(t, stageID(stageCode))
@@ -1258,17 +1295,16 @@ func TestBackIntoTheCodeStepDoesNotWaitForARebuild(t *testing.T) {
 		t.Fatalf("back on the step the card is busy=%v with %q: %q", v.busy, v.primary, v.text)
 	}
 	f.press(t, tourPrimary)
-	f.wantStep(t, "enter")
+	f.wantStep(t, "run")
 }
 
 // A person on this step stays in Constructor. Nothing else may be opened for them, and a
 // fake is the only thing here that can notice: the real one starts the system's editor.
 func TestTheCodeStepNeverLeavesConstructor(t *testing.T) {
 	f := tourFixture(t)
-	f.began(t)
-	fillButton(f.e, &f.e.tour.record)
+	f.beganWith(t, "code")
 	fillWire(f.e, &f.e.tour.record)
-	f.e.tour.enterStep(tourIndex("code"))
+	f.e.tour.enterStep(f.e.tour.index("code"))
 	f.e.ShowStage(stageCode)
 	f.settle(t)
 	if f.e.code.panel == nil || !f.e.code.panel.file {
@@ -1309,10 +1345,10 @@ func TestStartingFromUnsavedWorkAsksAndCancelLeavesAWayBack(t *testing.T) {
 func TestTheFinishDoesNotClaimWhatWasSkipped(t *testing.T) {
 	f := tourFixture(t)
 	f.began(t)
-	f.e.tour.record.Skipped = []string{"package"}
-	f.e.tour.enterStep(tourIndex(tourFinish))
+	f.e.tour.record.Skipped = []string{"run"}
+	f.e.tour.enterStep(f.e.tour.index(tourFinish))
 	f.settle(t)
-	if strings.Contains(f.e.tour.view.text, "It runs") {
+	if strings.Contains(f.e.tour.view.text, tutorials[0].made) || !strings.Contains(f.e.tour.view.text, "skipped") {
 		t.Fatalf("the finish says %q", f.e.tour.view.text)
 	}
 }
@@ -1320,7 +1356,7 @@ func TestTheFinishDoesNotClaimWhatWasSkipped(t *testing.T) {
 func TestACompileIsNotDimmedAndKeepsToTheCorner(t *testing.T) {
 	f := tourFixture(t)
 	f.began(t)
-	f.e.tour.step = tourIndex("run")
+	f.e.tour.step = f.e.tour.index("run")
 	f.press(t, "editor:run-app")
 	f.wantStep(t, "run")
 	if !f.e.widgets[tourDim].Hidden {
@@ -1337,7 +1373,7 @@ func TestRunIsOnDeployToo(t *testing.T) {
 	f := tourFixture(t)
 	f.began(t)
 	f.e.ShowStage(stageDeploy)
-	f.e.tour.step = tourIndex("run")
+	f.e.tour.step = f.e.tour.index("run")
 	f.settle(t)
 	if v := f.e.tour.view; len(v.ids) != 1 || v.ids[0] != "editor:run-app" || v.primary != "" {
 		t.Fatalf("on Deploy the card says %+v", v)
@@ -1380,7 +1416,10 @@ var shownAsNamed = []string{"play:playing", "run:try", "code:problem", "code:rel
 
 func TestEveryPictureStateCanBeShown(t *testing.T) {
 	skipSlow(t)
-	for _, s := range tourSteps[1:] {
+	for _, s := range tourStepTable {
+		if s.id == "project" {
+			continue
+		}
 		if err := tourFixture(t).e.ShowTourStep(s.id); err != nil {
 			t.Errorf("%s: %v", s.id, err)
 		}
@@ -1395,7 +1434,10 @@ func TestEveryPictureStateCanBeShown(t *testing.T) {
 			t.Errorf("%s shows %s", name, key)
 		}
 	}
-	for _, s := range tourSteps[1:] {
+	for _, s := range tourStepTable {
+		if s.id == "project" {
+			continue
+		}
 		f := tourFixture(t)
 		if err := f.e.ShowTourStep(s.id + ":there"); err != nil {
 			t.Errorf("%s: %v", s.id, err)
@@ -1410,28 +1452,6 @@ func TestEveryPictureStateCanBeShown(t *testing.T) {
 	}
 }
 
-func TestHoleBandsCoverEverythingButTheHoles(t *testing.T) {
-	view := fluidui.Rect{W: 100, H: 100}
-	holes := []fluidui.Rect{{X: 10, Y: 10, W: 20, H: 20}, {X: 20, Y: 20, W: 30, H: 30}}
-	bands := tourHoleBands(view, holes)
-	for x := 0.5; x < 100; x += 3 {
-		for y := 0.5; y < 100; y += 3 {
-			inHole := holes[0].Contains(x, y) || holes[1].Contains(x, y)
-			count := 0
-			for _, band := range bands {
-				if band.Contains(x, y) {
-					count++
-				}
-			}
-			if inHole && count != 0 || !inHole && count != 1 {
-				t.Fatalf("(%v,%v) in %d bands, hole %v", x, y, count, inHole)
-			}
-		}
-	}
-}
-
-// A button named as a method the project came with is offered that method, and the card
-// says so in place of promising Go that will not be written.
 func TestAButtonNamedAsAnOldMethodIsToldItIsUsed(t *testing.T) {
 	skipSlow(t)
 	f := tourFixture(t)
@@ -1458,7 +1478,7 @@ func TestANewMethodIsSaidToBeWritten(t *testing.T) {
 	f := tourFixture(t)
 	f.walkTo(t, "code")
 	f.press(t, stageID(stageCode))
-	if text := f.e.tour.view.text; !strings.Contains(text, "Your wire wrote this method") {
+	if text := f.e.tour.view.text; text != stepByID("code").text {
 		t.Fatalf("the Code step says %q", text)
 	}
 }
@@ -1476,18 +1496,5 @@ func TestTheCodeStepPutsTheCaretOnTheReturn(t *testing.T) {
 	}
 	if _, ok := returnPosition("func (h *Home) Greet() error {\n\treturn errors.New(\"no\")\n}\n", 1); ok {
 		t.Fatal("a method with no return nil has a place for the line")
-	}
-}
-
-func TestTheCardKeepsOffWhatItIsToldToLeaveClear(t *testing.T) {
-	view := fluidui.Rect{W: 1440, H: 870}
-	play := fluidui.Rect{X: 1411, Y: 299, W: 84, H: 36}
-	enter := fluidui.Rect{X: 1218, Y: 359, W: 270, H: 32}
-	covers := func(card fluidui.Rect) bool { return overlaps(card, enter) }
-	if card := tourPlace(view, []fluidui.Rect{play}, nil, tourCardWide, 165, false); !covers(card) {
-		t.Skipf("the card was not over the field to begin with: %+v", card)
-	}
-	if card := tourPlace(view, []fluidui.Rect{play}, []fluidui.Rect{enter}, tourCardWide, 165, false); covers(card) || overlaps(card, play) {
-		t.Fatalf("the card is over the field or its target: %+v", card)
 	}
 }

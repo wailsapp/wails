@@ -1,3 +1,5 @@
+//go:build !linux || (cgo && !gtk3)
+
 // Command wakecheck verifies native committed text wakes a dormant FluidUI view.
 // It injects at the OS toolkit event boundary, not through UI.TextInput.
 package main

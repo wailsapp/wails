@@ -157,3 +157,23 @@ func TestAChosenThemeHoldsUntilTheSystemIsFollowedAgain(t *testing.T) {
 		t.Fatal("the desktop is not followed after choosing it again")
 	}
 }
+
+// The window opens in the system's dark, not light then dark: the first frame waits for
+// the first reading, which the worker takes on a goroutine of its own.
+func TestTheFirstFrameIsDrawnInTheSystemsAppearance(t *testing.T) {
+	renderer := &fluidui.Renderer{Theme: fluidui.NeutralLight()}
+	binding := FollowSystemPreferences(fluidui.NeutralLight(), fluidui.NeutralDark(), fluidui.PreferenceAll)
+	binding.Read = func() (fluidui.SystemPreferences, error) {
+		time.Sleep(40 * time.Millisecond) // a D-Bus round trip, say
+		return fluidui.SystemPreferences{Known: fluidui.PreferenceColorScheme, Dark: true}, nil
+	}
+	binding.readOnlyMine = true // the worker's reading is the one waited for
+	game := &Stage{UI: fluidui.NewUI(), Renderer: renderer, Preferences: binding}
+	defer binding.close()
+	if err := game.updatePreferences(); err != nil {
+		t.Fatal(err)
+	}
+	if !renderer.Theme.Dark {
+		t.Fatal("the first frame is light on a dark desktop")
+	}
+}

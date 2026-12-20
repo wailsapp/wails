@@ -22,6 +22,8 @@ type Session struct {
 
 	viewLoaded atomic.Bool
 	follow     sync.Once
+	stop, done chan struct{}
+	closing    sync.Once
 }
 
 // NewSession returns a recording kept only in memory.
@@ -67,17 +69,35 @@ func (s *Session) Follow() {
 		return
 	}
 	s.follow.Do(func() {
+		s.stop, s.done = make(chan struct{}), make(chan struct{})
 		go func() {
+			defer close(s.done)
 			defer s.Recorder.Guard()
 			file, err := os.OpenFile(s.File, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 			if err == nil {
 				defer file.Close()
-				err = s.Recorder.Follow(file, nil)
+				err = s.Recorder.Follow(file, s.stop)
 			}
 			if err != nil {
 				log.Printf("view trace: %v", err)
 			}
 		}()
+	})
+}
+
+// Close stops writing to the file, once what has been recorded is in it, and lets
+// the file go, which Windows needs before anything can remove it. The recording
+// itself goes on in memory. A session that never followed has nothing to close.
+func (s *Session) Close() {
+	if s == nil {
+		return
+	}
+	s.follow.Do(func() {}) // a Follow after Close starts nothing
+	s.closing.Do(func() {
+		if s.stop != nil {
+			close(s.stop)
+			<-s.done
+		}
 	})
 }
 

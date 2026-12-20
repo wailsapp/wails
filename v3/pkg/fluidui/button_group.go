@@ -3,8 +3,6 @@ package fluidui
 import (
 	"image/color"
 	"math"
-
-	"github.com/wailsapp/wails/v3/internal/fluidui/paintcolor"
 )
 
 // ButtonGroupOptions joins the corners and borders of direct children. Nested
@@ -173,13 +171,6 @@ func (r *Renderer) boxShape(b Rect, radius float64, bg, border color.Color, shap
 			// Blink composites the entire translucent rounded control in one
 			// layer, including its square corners. Keep the same blend path in
 			// every slice rather than mixing rounded and rectangular painting.
-			if r.skia != nil && !shape.allSquare() && cornerRadius == 0 && paintcolor.Alpha(bg) > 0 && paintcolor.Alpha(bg) < 1 && paintcolor.Alpha(border) > 0 && paintcolor.Alpha(border) < 1 {
-				r.opacity(1, func() {
-					r.Fill(paintBounds, 0, bg)
-					r.skiaPaint(border, func(ink uint32) { r.skia.InverseFill(skiaBox(paintBounds.Inset(1)), 0, ink) })
-				})
-				return
-			}
 			r.box(paintBounds, cornerRadius, bg, border)
 		})
 	})

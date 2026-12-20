@@ -1,7 +1,6 @@
 package fluidui
 
 import (
-	"github.com/wailsapp/wails/v3/internal/fluidui/skia"
 	"image/color"
 
 	"github.com/wailsapp/wails/v3/pkg/fluidui/lucide"
@@ -228,10 +227,6 @@ func (r *Renderer) icon(b Rect, name string, c color.Color) {
 // Preserve the historical Linux approximation; the macOS browser profile uses
 // the exact CSS shadow-lg pair on its separately composited modal content.
 func (r *Renderer) largeShadow(b Rect, radius float64) {
-	if r.skia != nil && r.skia.Profile() == skia.ChromiumMacOS {
-		r.modalPanelShadow(b, radius)
-		return
-	}
 	r.shadowClip(b, radius, true, func() {
 		r.shadow(Rect{b.X + 3, b.Y + 13, b.W - 6, b.H - 6}, max(0, radius-3), 13, alpha(rgb(0), .1))
 	})
@@ -243,10 +238,6 @@ func (r *Renderer) Polygon(points [][2]float64, c color.Color) {
 	}
 	if r.gpu != nil {
 		r.gpu.Polygon(points, c)
-		return
-	}
-	if r.skia != nil {
-		r.skiaPaint(c, func(ink uint32) { r.skia.Polygon(points, ink) })
 		return
 	}
 	native.c.NewPath(r.context)
@@ -262,10 +253,6 @@ func (r *Renderer) Polygon(points [][2]float64, c color.Color) {
 func (r *Renderer) trackedText(b Rect, text string, size float64, weight int, c color.Color, spacing float64) {
 	if r.gpu != nil {
 		r.gpu.Text(b, text, size, weight, c, false, spacing)
-		return
-	}
-	if r.skia != nil {
-		r.skia.WithTracking(spacing, func() { r.Text(b, text, size, weight, c, false) })
 		return
 	}
 	for _, glyph := range text {

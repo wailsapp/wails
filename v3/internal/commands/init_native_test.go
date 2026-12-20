@@ -9,6 +9,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -325,9 +326,13 @@ func TestInitExplainsAFolderItCannotUse(t *testing.T) {
 	if os.Getuid() == 0 {
 		t.Skip("root reads everything")
 	}
+	if runtime.GOOS == "windows" {
+		t.Skip("Windows keeps access in ACLs, so mode bits cannot lock a folder")
+	}
 	t.Setenv(features.FluidUIEnv, "1")
 	for name, mode := range map[string]os.FileMode{"unreadable": 0, "read only": 0o555} {
 		t.Run(name, func(t *testing.T) {
+			t.Chdir(".") // init moves into a project it made; the next test starts here
 			directory := t.TempDir()
 			if err := os.Chmod(directory, mode); err != nil {
 				t.Fatal(err)

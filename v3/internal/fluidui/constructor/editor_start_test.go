@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -375,6 +376,9 @@ func TestProjectRequestValidation(t *testing.T) {
 func TestAFolderThatCannotBeReadIsNamedAndRefused(t *testing.T) {
 	if os.Getuid() == 0 {
 		t.Skip("root reads everything")
+	}
+	if runtime.GOOS == "windows" {
+		t.Skip("Windows keeps access in ACLs, so mode bits cannot lock a folder")
 	}
 	base := t.TempDir()
 	locked := filepath.Join(base, "locked")

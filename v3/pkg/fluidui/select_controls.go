@@ -94,7 +94,7 @@ func (r *Renderer) selectItemWithIcons(b Rect, label string, s State, icons Icon
 		// The portal's transform uses greyscale text unless the item supplies
 		// its own opaque accent background.
 		if s.Disabled {
-			r.opacity(.5, func() { r.grayscaleText(draw) })
+			r.opacity(.5, func() { draw() })
 		} else {
 			r.composited(1, draw)
 		}

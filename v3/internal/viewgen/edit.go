@@ -22,7 +22,7 @@ import (
 // MemberLocation says where a model's member lives.
 type MemberLocation struct {
 	Name string `json:"name"` // the manifest name, such as notes.save
-	File string `json:"file"` // the file, joined to the views directory
+	File string `json:"file"` // the file, joined to the views directory, with forward slashes
 	Line int    `json:"line"`
 }
 
@@ -711,7 +711,7 @@ func LocateMember(dir, ref string) (MemberLocation, error) {
 	}
 	location := MemberLocation{Name: manifestName(model, name)}
 	if f, fn := findMethod(files, model, name); fn != nil {
-		location.File, location.Line = f.path, f.lineOf(f.offset(fn.Pos()))
+		location.File, location.Line = filepath.ToSlash(f.path), f.lineOf(f.offset(fn.Pos()))
 		return location, nil
 	}
 	file, spec, err := findType(files, model)
@@ -723,7 +723,7 @@ func LocateMember(dir, ref string) (MemberLocation, error) {
 			for _, field := range structure.Fields.List {
 				for _, ident := range field.Names {
 					if ident.Name == name {
-						location.File, location.Line = file.path, file.lineOf(file.offset(ident.Pos()))
+						location.File, location.Line = filepath.ToSlash(file.path), file.lineOf(file.offset(ident.Pos()))
 						return location, nil
 					}
 				}
@@ -780,7 +780,7 @@ func ReadMethod(dir, ref string) (Method, error) {
 		return Method{}, err
 	}
 	start, end := methodRange(f, fn)
-	return Method{MemberLocation{manifestName(model, name), f.path, f.lineOf(start)}, string(f.text[start:end]), f.hash()}, nil
+	return Method{MemberLocation{manifestName(model, name), filepath.ToSlash(f.path), f.lineOf(start)}, string(f.text[start:end]), f.hash()}, nil
 }
 
 // WriteMethod replaces an action's byte range with source, which must parse as

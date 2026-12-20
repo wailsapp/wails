@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -16,7 +17,7 @@ func TestViewTextIsAsTallAsGoText(t *testing.T) {
 		for _, text := range []string{"Settings", "The quick brown fox jumps over the lazy dog, and then it does it all over again for good measure."} {
 			name := fmt.Sprintf("%s/%d", tc.size, len(text))
 			theme := fluidui.NeutralLight()
-			r, err := fluidui.NewRenderer(400, 600, 1, theme)
+			r, err := testrender.New(400, 600, 1, theme)
 			if err != nil {
 				t.Fatal(err)
 			}

@@ -2,6 +2,7 @@ package stage
 
 import (
 	"errors"
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"math"
 	"testing"
@@ -34,7 +35,7 @@ func TestDensityTransitionsWithoutLogicalResize(t *testing.T) {
 	var scales []float64
 	g.ResizeRendererWithScale = func(w, h int, scale float64) (*fluidui.Renderer, error) {
 		scales = append(scales, scale)
-		r, err := fluidui.NewRenderer(int(math.Ceil(float64(w)*scale)), int(math.Ceil(float64(h)*scale)), scale, g.Renderer.Theme)
+		r, err := testrender.New(int(math.Ceil(float64(w)*scale)), int(math.Ceil(float64(h)*scale)), scale, g.Renderer.Theme)
 		if err == nil {
 			t.Cleanup(r.Close)
 		}

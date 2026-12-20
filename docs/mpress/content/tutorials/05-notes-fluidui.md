@@ -589,7 +589,7 @@ wails3 shot --out notes.png
 wails3 shot --dark --width 800 --height 600 --out dark.png
 ```
 
-`wails3 shot` builds and runs the project with no window on screen, draws the first frame of the first window on the CPU and stops. A build error comes back as text. `go doc` is the reference, and it covers every widget:
+`wails3 shot` builds and runs the project, draws its first window in a window off the screen and stops. A build error comes back as text. `go doc` is the reference, and it covers every widget:
 
 ```bash
 go doc github.com/wailsapp/wails/v3/pkg/fluidui

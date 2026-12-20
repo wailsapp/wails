@@ -44,7 +44,6 @@ try {
     # applications nor their GPU validation gate require this opt-in setup.
     if ($ReferenceCPU) {
         & "$PSScriptRoot\setup-windows-native.ps1" -MsysRoot $MsysRoot
-        & "$PSScriptRoot\build-skia-windows.ps1" -Python $python -Toolchain (Join-Path $MsysRoot 'ucrt64\bin')
         New-Item -ItemType Directory -Force -Path artifacts/reference-cpu | Out-Null
         Invoke-SetupCommand go @('build', '-o', './artifacts/reference-cpu/', './reference/cpu/...')
     }

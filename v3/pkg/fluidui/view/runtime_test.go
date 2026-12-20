@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/constructor"
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uitest"
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
@@ -68,7 +69,7 @@ func libraryView(t *testing.T, family string, types ...string) (fsys fstest.MapF
 
 func layOut(t *testing.T, native *window.View) fluidui.Rect {
 	t.Helper()
-	renderer, err := fluidui.NewRenderer(900, 700, 1, native.Theme)
+	renderer, err := testrender.New(900, 700, 1, native.Theme)
 	if err != nil {
 		t.Fatal(err)
 	}

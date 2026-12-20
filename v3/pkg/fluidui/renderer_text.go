@@ -3,8 +3,6 @@ package fluidui
 import (
 	"reflect"
 	"weak"
-
-	"github.com/wailsapp/wails/v3/internal/fluidui/assets"
 )
 
 // FontFamily selects the bundled UI or monospace font. Empty inherits the
@@ -104,10 +102,6 @@ func (r *Renderer) WithTextDirection(direction Direction, draw func()) {
 		context.WithTextDirection(direction, draw)
 		return
 	}
-	if r.skia != nil {
-		r.skia.WithTextDirection(direction == RightToLeft, draw)
-		return
-	}
 	draw()
 }
 
@@ -144,17 +138,7 @@ func (r *Renderer) fontForText(weight int) (family, file string) {
 	if r.textFamily != MonospaceFont {
 		return r.Font, r.fontFile
 	}
-	if r.skia == nil {
-		// Pango resolves the platform's real monospace family. The GPU and Skia
-		// paths use the same embedded Ioskeley Mono Term faces.
-		return "monospace", ""
-	}
-	file, data := "builtin:ioskeley-mono-term-regular", assets.IoskeleyMonoTermRegular
-	if weight >= 600 {
-		file, data = "builtin:ioskeley-mono-term-semibold", assets.IoskeleyMonoTermSemiBold
-	}
-	if err := r.skia.FontReadyData(file, data); err != nil {
-		panic(err)
-	}
-	return "Ioskeley Mono Term", file
+	// Pango resolves the platform's real monospace family. The GPU path uses the
+	// embedded Ioskeley Mono Term faces.
+	return "monospace", ""
 }

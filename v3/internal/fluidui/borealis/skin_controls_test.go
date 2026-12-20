@@ -3,6 +3,7 @@ package borealis
 import (
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -115,7 +116,7 @@ func TestSkinStylesPlainWidgetsAndDocking(t *testing.T) {
 }
 
 func TestSkinSetsControlSizes(t *testing.T) {
-	r, err := fluidui.NewRenderer(400, 700, 1, fluidui.NeutralLight())
+	r, err := testrender.New(400, 700, 1, fluidui.NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

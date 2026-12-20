@@ -181,6 +181,7 @@ func TestAMissingInstallerCompilerIsASkipAndNotAFailure(t *testing.T) {
 	goTool, err := exec.LookPath("go")
 	require.NoError(t, err)
 	t.Setenv("PATH", filepath.Dir(goTool))
+	hideInstalledNSIS(t)
 	t.Setenv("CGO_ENABLED", "0")
 	t.Chdir(root)
 	var made heardEvents
@@ -214,6 +215,7 @@ func TestAPlanShowsTheStepThatWillStandDown(t *testing.T) {
 	goTool, err := exec.LookPath("go")
 	require.NoError(t, err)
 	t.Setenv("PATH", filepath.Dir(goTool))
+	hideInstalledNSIS(t)
 	t.Setenv("CGO_ENABLED", "0")
 	t.Chdir(root)
 	inspect := func(packages string) pipeline.OperationInspection {
@@ -407,4 +409,13 @@ func TestAWakeProjectIsAProjectToTheMCPServer(t *testing.T) {
 	_, out, err := (&mcpServer{root: root}).inspect(t.Context(), nil, mcpReadPathInput{})
 	require.NoError(t, err)
 	assert.True(t, out.IsProject, "it has a manifest instead of a Taskfile")
+}
+
+// hideInstalledNSIS keeps an NSIS installed where Windows puts it out of a test that
+// is about a computer without it.
+func hideInstalledNSIS(t *testing.T) {
+	t.Helper()
+	empty := t.TempDir()
+	t.Setenv("ProgramFiles", empty)
+	t.Setenv("ProgramFiles(x86)", empty)
 }

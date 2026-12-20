@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate GPU applications and bounded shader regressions on a logged-in macOS desktop.
 
-Requires Go and the prepared Ebitengine source, with no Cairo/Pango/Skia setup.
+Requires Go and the prepared Ebitengine source, with no Cairo or Pango setup.
 Unit tests, native presentation tests, and verified Metal runs are counted
 separately. Historical CPU/browser comparisons are not GPU validation.
 """

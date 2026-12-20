@@ -42,7 +42,7 @@ func TestPropertyListRowsAndSelection(t *testing.T) {
 	if len(activated) != 1 || activated[0] != "a" {
 		t.Fatalf("activated %v", activated)
 	}
-	r, err := NewRenderer(400, 300, 1, NeutralDark())
+	r, err := newTestRenderer(400, 300, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -59,7 +59,7 @@ func TestPathBarsClick(t *testing.T) {
 	if err := app.Layout(Rect{W: 400, H: 100}); err != nil {
 		t.Fatal(err)
 	}
-	r, err := NewRenderer(400, 100, 1, NeutralDark())
+	r, err := newTestRenderer(400, 100, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -121,7 +121,7 @@ func TestPropertyListCheckboxSwatchAndTriangle(t *testing.T) {
 	if err = app.Layout(Rect{W: 400, H: 300}); err != nil {
 		t.Fatal(err)
 	}
-	r, err := NewRenderer(400, 300, 1, NeutralDark())
+	r, err := newTestRenderer(400, 300, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -197,7 +197,7 @@ func TestPropertyListActionsAndKeys(t *testing.T) {
 	if err = app.Layout(Rect{W: 400, H: 300}); err != nil {
 		t.Fatal(err)
 	}
-	r, err := NewRenderer(400, 300, 1, NeutralDark())
+	r, err := newTestRenderer(400, 300, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}

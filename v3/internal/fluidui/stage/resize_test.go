@@ -6,13 +6,14 @@ import (
 	"testing"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
 func newResizeTestGame(t *testing.T, scale int) (*Stage, *[]image.Point) {
 	t.Helper()
 	renderer := func(width, height int) (*fluidui.Renderer, error) {
-		r, err := fluidui.NewRenderer(width*scale, height*scale, float64(scale), fluidui.NeutralLight())
+		r, err := testrender.New(width*scale, height*scale, float64(scale), fluidui.NeutralLight())
 		if err == nil {
 			t.Cleanup(r.Close)
 		}
@@ -78,12 +79,11 @@ func TestResizeQueueKeepsLatestAndCanCancel(t *testing.T) {
 func TestResizeReturningSameRendererDoesNotCloseIt(t *testing.T) {
 	g, _ := newResizeTestGame(t, 1)
 	retained := g.Renderer
-	// A retained backend updates its target in this callback. This CPU fixture
-	// exercises adapter ownership independently of native GPU execution.
+	// A retained backend updates its target in this callback. This fixture, which
+	// draws nothing, exercises adapter ownership independently of native GPU execution.
 	g.ResizeRenderer = func(int, int) (*fluidui.Renderer, error) { return retained, nil }
 	g.layout(400, 300)
-	retained.Clear()
-	if retained.Image().Bounds().Empty() || g.Renderer != retained {
+	if !retained.GPU() || g.Renderer != retained { // a closed renderer has let its backend go
 		t.Fatal("adapter closed retained renderer")
 	}
 }
@@ -129,7 +129,7 @@ func TestResizeErrorsPreserveLastValidSurfaceAndReachUpdate(t *testing.T) {
 				t.Fatalf("Update did not report resize error before input: %v", err)
 			}
 			old.Clear()
-			if old.Image().Bounds().Size() != image.Pt(320, 240) {
+			if testrender.Size(old) != image.Pt(320, 240) {
 				t.Fatal("failed resize closed the existing surface")
 			}
 		})

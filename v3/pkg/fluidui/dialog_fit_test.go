@@ -10,7 +10,7 @@ import (
 func fitDialog(t *testing.T, fields int, view Rect, more ...func(Element) Element) *UI {
 	t.Helper()
 	ui := NewUI()
-	r, err := NewRenderer(int(view.W), int(view.H), 1, NeutralLight())
+	r, err := newTestRenderer(int(view.W), int(view.H), 1, NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

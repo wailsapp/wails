@@ -566,13 +566,14 @@ type templateListing struct {
 	Native      bool   `json:"native,omitempty"`
 	Example     bool   `json:"example,omitempty"`
 	Layout      bool   `json:"layout,omitempty"`
+	Tutorial    bool   `json:"tutorial,omitempty"`
 }
 
 func printTemplatesJSON(out io.Writer) error {
 	available := templates.GetDefaultTemplates()
 	listing := make([]templateListing, 0, len(available))
 	for _, template := range available {
-		listing = append(listing, templateListing{Name: template.Name, Title: template.Title, Description: template.Description, Preview: template.Preview, Native: template.Native, Example: template.Example, Layout: template.Layout})
+		listing = append(listing, templateListing{Name: template.Name, Title: template.Title, Description: template.Description, Preview: template.Preview, Native: template.Native, Example: template.Example, Layout: template.Layout, Tutorial: template.Tutorial})
 	}
 	encoder := json.NewEncoder(out)
 	encoder.SetIndent("", "  ")

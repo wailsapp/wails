@@ -230,7 +230,7 @@ func TestVirtualGridPaintsOnlyVisibleRows(t *testing.T) {
 	}})
 	grid.Select("item-0900")
 	painted = map[string]int{}
-	r, err := NewRenderer(400, 300, 1, NeutralLight())
+	r, err := newTestRenderer(400, 300, 1, NeutralLight())
 	if err != nil {
 		t.Skip(err)
 	}

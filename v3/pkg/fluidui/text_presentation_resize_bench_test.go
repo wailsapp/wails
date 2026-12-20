@@ -19,10 +19,7 @@ func BenchmarkEditorResizePreparation(b *testing.B) {
 			inputBeforePaint bool
 		}{{"direct", false}, {"input-before-paint", true}} {
 			b.Run(tc.name+"/"+mode.name, func(b *testing.B) {
-				if err := RegisterFont("../../internal/fluidui/assets/Inter.ttf"); err != nil {
-					b.Fatal(err)
-				}
-				r, err := NewRenderer(640, 240, 1, NeutralLight())
+				r, err := newTestRenderer(640, 240, 1, NeutralLight())
 				if err != nil {
 					b.Fatal(err)
 				}

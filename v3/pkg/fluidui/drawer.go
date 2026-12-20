@@ -344,7 +344,7 @@ func (d *Drawer) paint(r *Renderer, b Rect) {
 			}
 		})
 	}
-	r.clip(b, r.Theme.Radius*1.2, func() { r.grayscaleText(func() { d.ui.drawTree(r, d.root.ID) }) })
+	r.clip(b, r.Theme.Radius*1.2, func() { d.ui.drawTree(r, d.root.ID) })
 }
 
 func (d *Drawer) key(key Key, _ Modifiers) bool {

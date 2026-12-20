@@ -12,6 +12,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/borealis"
 	"github.com/wailsapp/wails/v3/internal/fluidui/constructor"
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uitest"
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -516,7 +517,7 @@ func TestCheckboxPaintsThroughItsTransition(t *testing.T) {
 	if err := native.UI.Layout(bounds); err != nil {
 		t.Fatal(err)
 	}
-	renderer, err := fluidui.NewRenderer(480, 400, 1, native.Theme)
+	renderer, err := testrender.New(480, 400, 1, native.Theme)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -595,7 +596,7 @@ func TestFamilyChoosesSkinMetricsAndMotion(t *testing.T) {
 			if got := native.UI.Motion.Selection.Spring != nil; got != test.spring {
 				t.Fatalf("selection spring = %v", got)
 			}
-			renderer, err := fluidui.NewRenderer(480, 400, 1, native.Theme)
+			renderer, err := testrender.New(480, 400, 1, native.Theme)
 			if err != nil {
 				t.Fatal(err)
 			}

@@ -13,7 +13,7 @@ Native GPU-rendered Go widgets and the Forma motion playground. The project was 
 
 New widget work focuses on two existing visual families: **Australis**, preserving the familiar Australis appearance, and **Borealis** (package `fluidui`), an original professional desktop visual system used by the Wails workbench. Both share the native interaction and rendering engine. See [Widget quality](docs/widget-quality.md) for ownership, design conventions and verification; older widget packages remain available to their existing consumers.
 
-All applications, scene previews and PNG/animation exports use `gpudraw` through Ebitengine. Windows requires DirectX (Direct3D 11 by default), macOS requires Metal, and Linux requires OpenGL. Startup verifies the device initialised by the graphics driver and fails on an unknown device, conflicting backend request, or implicit software fallback. There is no Skia/Cairo selection or CPU raster fallback in the application commands.
+All applications, scene previews and PNG/animation exports use `gpudraw` through Ebitengine. Windows requires DirectX (Direct3D 11 by default), macOS requires Metal, and Linux requires OpenGL. Startup verifies the device actually initialised by the graphics driver and fails on an unknown device, conflicting backend request, or implicit software fallback. There is no Cairo selection or CPU raster fallback in the application commands.
 
 Layout, input and particle simulation run in Go. GPU shaders draw geometry, particles, clipping, shadows and transparency into GPU targets. Text uses Go shaping and cached glyph textures; initial glyph rasterisation occurs on the CPU, followed by GPU composition. Normal window presentation has no full-window CPU bitmap, pixel upload or framebuffer readback. Explicit PNG exports read the completed GPU target once per requested frame.
 
@@ -71,9 +71,9 @@ To build a standalone FluidUI desktop app with no Wails, ASMR, HTML/CSS or brows
 CGO_ENABLED=0 go run -buildvcs=false ./examples/fluidui-starter
 ```
 
-`gpu` is the graphics engine, a derivative of Ebitengine kept in the v3 module and edited directly (see `gpu/README.md`). `typesetting` is the text shaper, a derivative of go-text kept the same way (see `typesetting/README.md`), so a checkout builds with Go alone. macOS uses Metal, Windows uses DirectX, and Linux uses OpenGL. All project source, tests, shader code, assets, dependency lockfiles, CPU reference backends and build scripts are included. Generated binaries, downloaded native dependencies, node_modules and local diagnostic artifacts are excluded from Git. GPU builds require no Skia or Rust toolchain.
+`gpu` is the graphics engine, a derivative of Ebitengine kept in the v3 module and edited directly (see `gpu/README.md`). `typesetting` is the text shaper, a derivative of go-text kept the same way (see `typesetting/README.md`), so a checkout builds with Go alone. macOS uses Metal, Windows uses DirectX, and Linux uses OpenGL. All project source, tests, shader code, assets, dependency lockfiles, the CPU reference backend and build scripts are included. Generated binaries, downloaded native dependencies, node_modules and local diagnostic artifacts are excluded from Git.
 
-Local experimental port of the official New York v4 components with neutral light and dark themes. The module is independent of Wails' webview runtime. UI state, layout, interaction handling and callbacks live in Go. The live Forma application and gallery default to GPU rendering through Ebitengine: shaders draw widget geometry, particles, clipping, shadows and transparency into GPU render targets. Text uses Go shaping and cached glyph textures; first-use glyph rasterisation happens on the CPU, followed by GPU composition. macOS, Linux and Windows builds use `CGO_ENABLED=0` and purego for native graphics calls. The live GPU path requires neither Skia nor Rust. Skia and Cairo/Pango remain explicit CPU reference backends for offline comparisons.
+Local experimental port of the official New York v4 components with neutral light and dark themes. The module is independent of Wails' webview runtime. UI state, layout, interaction handling and callbacks live in Go. The live Forma application and gallery default to GPU rendering through Ebitengine: shaders draw widget geometry, particles, clipping, shadows and transparency into GPU render targets. Text uses Go shaping and cached glyph textures; first-use glyph rasterisation happens on the CPU, followed by GPU composition. macOS, Linux and Windows builds use `CGO_ENABLED=0` and purego for native graphics calls. Cairo/Pango remains an explicit CPU reference backend for offline comparisons.
 
 The port now includes all 64 families in the current shadcn component catalogue, including charts, data tables, drawers, sidebars, navigation menus, questionnaires, notifications and conversation components. The searchable `cmd/catalog` application provides a live example for every family in light and dark themes. See [the component API reference](docs/components.md) for the complete mapping, lifecycle requirements and scope.
 
@@ -81,7 +81,7 @@ Use typed `NewButton`, `NewInput`, `NewCard` and other constructors to compose `
 
 Family coverage is separate from pixel fidelity and complete upstream variant coverage. The original 21 browser reference scenes still provide 84 desktop comparisons across neutral light/dark themes at 1×/2× density. The interim target is at most 1% differing pixels per reference scene; it has not been established across the catalogue. Exact pixel identity remains a refinement target.
 
-The full test suite also exercises the optional Cairo backend and needs the system Cairo, Pango and fontconfig libraries. Skia-specific tests skip when its optional library has not been built. Browser reference checks use `npm ci` in `reference/` and an installed Chrome executable (`CHROME` overrides `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` on macOS and `/usr/bin/google-chrome` on Linux).
+The test suite needs no native library: tests lay out and measure text as the GPU renderer does, with `internal/fluidui/testrender`, which draws nothing. Tests that check pixels draw with the optional Cairo backend and sit behind the `reference` build tag; `go test -tags reference` runs them and needs the system Cairo, Pango and fontconfig libraries. Browser reference checks use `npm ci` in `reference/` and an installed Chrome executable (`CHROME` overrides `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` on macOS and `/usr/bin/google-chrome` on Linux).
 
 ### Windows
 
@@ -159,11 +159,11 @@ OKLCH inputs are converted into the renderer's 8-bit sRGB colours with channel c
 
 ## macOS checks and reference backends
 
-The GPU applications run without Homebrew libraries. To run the full Go test suite and use the optional Cairo reference backend, install `brew install cairo pango fontconfig`. To build the Skia/Fontations reference backend as well, install Xcode Command Line Tools and `brew install harfbuzz libpng pkgconf rust`, then run `python3 scripts/build-fontations.py`. Its Darwin library keeps the `native/skia/chromium/libskia.so` compatibility filename but contains a native Mach-O dynamic library.
+The GPU applications run without Homebrew libraries. To run the `reference` tests and use the optional Cairo reference backend, install `brew install cairo pango fontconfig`.
 
 Run `python3 scripts/check-macos.py` to prepare Ebitengine, build the application commands, run GPU-related unit tests and vet, then launch bounded Metal checks. It includes native Retina pixel and glass/motion shader regressions, all four motion studies in both themes, the interaction and logical-resize exercise, all 22 gallery views in both themes at 1× and 2×, and the three glass studies at both scales plus reduced transparency. Windows close automatically. Logs, motion submission diagnostics, and the final case list are written to `artifacts/macos/`. The check requires a logged-in desktop session. It does not run the optional CPU reference tests or full-frame exports. These checks exercise shader execution and Go interaction logic; physical keyboard/mouse input, window dragging, and full-scene pixel fidelity need their corresponding interactive or reference checks.
 
-`--software` and GPU PNG capture use Linux Mesa or Windows WARP and are unavailable on macOS. Use `reference/cpu/render` or `reference/cpu/motion-render` with the optional Skia backend for offline PNG export. The NVIDIA journal supervisor and X11 resize-capture script are Linux-specific; invoke the native applications directly on macOS.
+`--software` and GPU PNG capture use Linux Mesa or Windows WARP and are unavailable on macOS. Use `reference/cpu/render` with the optional Cairo backend for offline PNG export. The NVIDIA journal supervisor and X11 resize-capture script are Linux-specific; invoke the native applications directly on macOS.
 
 The live applications follow the current display density (up to 2×), rebuilding GPU targets when the window moves between densities, even if its logical size stays unchanged. Window sizes and pointer coordinates stay in logical points; themes, focus, selection and scrolling survive the move. Ordinary resizes retain font/shader caches. Where available, an explicit `--scale 1` or `--scale 2` fixes the density; bounded captures also keep their startup density. Linux uses the density reported by the graphics host, which can be a shared desktop scale under X11/Xwayland.
 
@@ -250,26 +250,29 @@ Frame-limited runs continue while unfocused, so captures and scripted exercises 
   --diagnostics artifacts/gpu-exercise.json
 ```
 
-The gallery supports mouse input, focus navigation, Unicode editing, slider dragging, menus, dialogs, resizable layouts and 47 component families across 22 scenes. For example, `go run ./cmd/gallery -view command -dark` opens a window; `go run ./cmd/gallery --software -view controls -png artifacts/controls.png` exports through the same GPU renderer. `-scale 2` doubles the target density. No `-backend` or `-skia-library` option exists in application commands.
+The gallery supports mouse input, focus navigation, Unicode editing, slider dragging, menus, dialogs, resizable layouts and 47 component families across 22 scenes. For example, `go run ./cmd/gallery -view command -dark` launches a GPU view; `go run ./cmd/gallery --software -view controls -png artifacts/controls.png` exports through the same GPU renderer. `-scale 2` doubles the target density. No `-backend` option exists in application commands.
 
 Hardware framebuffer capture is rejected by the launcher. The GPU renderer's CPU `Renderer.Image()` API also panics rather than silently reading the target back.
 
-For a deterministic pixel comparison against the optional CPU Skia renderer, use the same paused scene, viewport, theme, scale and font:
+The optional tour dispatches actual widget input to change studies and parameters, toggle the theme and scrub the timeline. Animation output directories include `capture.json`; use `--diagnostics` for single-frame device/rendering evidence. A graphics device and desktop connection are required for every export. The GPU renderer's CPU `Renderer.Image()` API still panics; intentional export readback goes through `internal/gpuexport` after device verification.
+
+On Linux/NVIDIA, `python3 scripts/motion-gpu-supervisor.py --shape wails` runs the built `artifacts/motion` with a kernel-log monitor. `--exercise` runs bounded interaction checks and `--smoke` runs a bounded animation check. It stops its own child on a detected NVIDIA fault without restarting it. X11 resize capture is Linux-specific; use the native Windows desktop check on Windows.
+
+Frame-limited runs continue while unfocused, so captures and scripted exercises can finish while another desktop window is active.
 
 ```bash
-CGO_ENABLED=0 go run -buildvcs=false ./reference/cpu/motion-render \
-  --paused --shape wails --time 2 --png artifacts/cpu-dark.png
-./artifacts/motion --software --comparison-capture --paused \
-  --shape wails --time 2 --frames 30 --capture artifacts/gpu-dark.png
-python3 scripts/compare-native-frames.py --cpu artifacts/cpu-dark.png \
-  --gpu artifacts/gpu-dark.png --output artifacts/comparison-dark
+./artifacts/motion --software --shape wails --exercise \
+  --capture-update 15 --capture artifacts/gpu-drag.png \
+  --diagnostics artifacts/gpu-exercise.json
 ```
 
-The comparison script needs Pillow and writes a standalone HTML report, enlarged text crops, exact RGBA pixel metrics and an amplified difference image. Add `--light` to both render commands for the light theme. `--comparison-capture` freezes UI clocks, input and logical dimensions; it requires a paused software-driver capture. These captures execute the GPU shaders through llvmpipe and do not establish hardware pixel identity or performance.
+The gallery supports mouse input, focus navigation, Unicode editing, slider dragging, menus, dialogs, resizable layouts and 47 component families across 22 scenes. For example, `go run ./cmd/gallery -view command -dark` launches a GPU view; `go run ./cmd/gallery --software -view controls -png artifacts/controls.png` exports through the same GPU renderer. `-scale 2` doubles the target density. No `-backend` option exists in application commands.
 
-The font comparison found and corrected a fractional-baseline offset and a go-text coverage-digest bug that skipped kerning pairs. The correction is in `typesetting`. With bundled Inter, the title measures 204.109375px through Go shaping versus 204.111557px through the CPU reference. Final horizontal glyph coverage now includes centring, RTL alignment and letter spacing before rounding to the nearest quarter physical pixel, matching the reference's position quantisation. Integer texture copies use nearest sampling, including opacity layers; scaled previews and fractional image translations retain bilinear sampling. These changes keep cached text sharp without discarding its fractional layout position.
+Hardware framebuffer capture is rejected by the launcher. The GPU renderer's CPU `Renderer.Image()` API also panics rather than silently reading the target back.
 
-Rendering is still not byte-identical: the CPU reference uses LCD antialiasing with slight hinting, while the default GPU text atlas uses unhinted greyscale coverage. Optional `gpudraw.HintingLight` supplies cached FreeType glyph masks without changing GPU composition; the catalogue exposes it as `--hinted-text`. See [font configuration](docs/components.md#rendering-and-lifecycle) for dependencies and validation limits. The following paused Wails comparisons use the default rasteriser at a 1360×880 logical viewport, including non-text edges:
+A comparison with the former CPU Skia reference found and corrected a fractional-baseline offset and a go-text coverage-digest bug that skipped kerning pairs. The correction is in `typesetting`. With bundled Inter, the title measures 204.109375px through Go shaping versus 204.111557px through the CPU reference. Final horizontal glyph coverage now includes centering, RTL alignment and letter spacing before rounding to the nearest quarter physical pixel, matching the reference's position quantization. Integer texture copies use nearest sampling, including opacity layers; scaled previews and fractional image translations retain bilinear sampling. These changes keep cached text sharp without discarding its fractional layout position.
+
+Rendering was not byte-identical: the CPU reference used LCD antialiasing with slight hinting, while the default GPU text atlas uses unhinted greyscale coverage. Optional `gpudraw.HintingLight` supplies cached FreeType glyph masks without changing GPU composition; the catalog exposes it as `--hinted-text`. See [font configuration](docs/components.md#rendering-and-lifecycle) for dependencies and validation limits. The following paused Wails comparisons use the default rasterizer at a 1360×880 logical viewport, including non-text edges:
 
 | Scale | Theme | Exact differing pixels | Mean absolute RGB error (0–255) |
 |---|---|---|---|
@@ -314,10 +317,9 @@ CGO_ENABLED=0 go run -buildvcs=false ./cmd/motion-render --software --frames 432
 
 The optional tour dispatches actual widget input to change studies and parameters, toggle the theme, and scrub the timeline. Captures are native rendered frames, with no browser, prerecorded artwork, or image-generation assets. Geometry and UI integration tests cover loop continuity, parameter effects, playback, pause/resume, keyboard control, drag/drop cancellation, themes, and responsive scrolling. These checks do not establish physical window responsiveness or GPU-driver stability.
 
-For the optional CPU reference tools and Skia fidelity tests on Linux amd64, build the local Skia/Fontations shared library first. The GPU applications do not need this library. This needs Python 3, Git, GCC/G++, Rust/Cargo, and libpng/zlib development libraries. The build fetches pinned upstream source and tools into the ignored `native/skia/` directory. Runtime dependencies include HarfBuzz and those reported by `ldd native/skia/chromium/libskia.so`:
+To build, test and run the gallery:
 
 ```bash
-python3 scripts/build-fontations.py
 CGO_ENABLED=0 go test ./...
 CGO_ENABLED=0 go vet ./...
 CGO_ENABLED=0 go run ./cmd/gallery
@@ -578,7 +580,7 @@ renderer.WithOpacity(.65, func() {
 })
 ```
 
-`WithOpacity` keeps the current clip and supports GPU, Skia and Cairo backends. The GPU backend composites through reusable GPU targets. Values clamp to [0, 1], and NaN uses 1. At 0 the drawing callback is skipped; at 1 no extra layer is allocated. Transparent groups use greyscale text antialiasing to avoid coloured fringes when blended. This adds transparency within the UI; the native window background remains opaque.
+`WithOpacity` keeps the current clip and supports GPU and Cairo backends. The GPU backend composites through reusable GPU targets. Values clamp to [0, 1], and NaN uses 1. At 0 the drawing callback is skipped; at 1 no extra layer is allocated. Transparent groups use greyscale text antialiasing to avoid colored fringes when blended. This adds transparency within the UI; the native window background remains opaque.
 
 Native file drops use `DropTypes: []string{australis.FilesDropType}`. The Ebitengine adapter forwards dropped files even if the window lacks keyboard focus. A `Drop` event supplies `DragEvent.Files` as an `fs.FS`; the application chooses what to read or save. No files are moved automatically. Other adapters can call `fluidui.DropFiles(x, y, files)` directly. Native drag-hover feedback and dragging data out to another desktop application are not implemented yet.
 
@@ -588,7 +590,7 @@ The reference build compiles the actual downloaded upstream React components, ra
 
 Button widgets with an omitted `Variant` use `Default`, including animated hover feedback and disabled behaviour. After building the reference below, run `node reference/button-hover-check.mjs` from the repository root to compare actual Australis buttons with omitted and explicit defaults at 1×/2× in both themes. Native pixels are checked with `FLUIDUI_NATIVE_TESTS=1 CGO_ENABLED=0 go test ./stage -run '^TestButtonHoverNativeZeroVariantMatchesDefault$'`. Omitted/explicit variants match exactly within each renderer; native hover fills still differ from Chromium by one RGB level, tracked separately from this behaviour check.
 
-The CPU Skia reference backend passes all 84 current desktop comparisons at the interim 1% gate. This result does not certify the new GPU backend; its antialiasing, shadows and text rasterisation still need a separate fidelity comparison. The largest difference is 0.9628% for the light Sheet scene at 2×. These are static reference captures; they do not establish complete interaction-state or viewport coverage.
+The former CPU Skia reference backend passed all 84 desktop comparisons at the interim 1% gate before it was removed. This result does not certify the new GPU backend; its antialiasing, shadows and text rasterisation still need a separate fidelity comparison. The largest difference is 0.9628% for the light Sheet scene at 2×. These are static reference captures; they do not establish complete interaction-state or viewport coverage.
 
 ```bash
 cd reference
@@ -674,22 +676,4 @@ Drag a separator, or focus it with Tab and use arrows, Home/End, or Enter to col
 
 The fidelity harness accepts `--width` and `--height`, with separate artifacts for each viewport. At 420×636, all four Sheet comparisons and both dark AlertDialog comparisons pass the 1% gate. The light AlertDialog retains a shadow mismatch: 2.57% at 1× and 2.28% at 2×. This is outside the desktop reference guarantee and remains a refinement target. Input and Textarea follow the upstream breakpoint: 16px text below 768 logical pixels, 14px from 768; Command inputs stay at 14px. Caret, selection, wrapping and scrolling use those same metrics.
 
-## Historical CPU native rendering
-
-`skia` uses Skia revision `14c2431eaed7c0a097d197caa3669cda996c63b7`, matching Chromium 151.0.7922.71. Windows text uses Skia's DirectWrite backend and Chromium's Windows contrast/sRGB gamma defaults. Linux text uses Fontations (`skrifa` 0.43.2) and the Linux browser settings. `scripts/build-fontations.py` builds both configurations as a CPU raster library; its Cargo lock pins the Rust dependencies. No Cgo is used by the Go program. Skia's upstream BSD licence is retained in the downloaded source checkout.
-
-The bridge binds the variable Inter font directly, applies weight and optical-size axes, and draws HarfBuzz-shaped glyphs into a pinned sRGB surface. Disabled-control layers preserve LCD text; transparent composited groups use greyscale edges. Unlayered translucent control backgrounds use bounded F16 layers, retaining fractional alpha until compositing; rounded translucent borders keep the browser's separate border/background layer. Linux text contrast and gamma match the [Chromium 151 build configuration](https://chromium.googlesource.com/chromium/src/+/151.0.7922.71/skia/BUILD.gn). CSS colour conversion follows Chromium's float path through XYZ D50. The unmixed dark input border alpha has an interim CPU rounding calibration, and the dialog shadow is a measured approximation. The exact comparison still exposes differences; these changes do not establish pixel-perfect fidelity.
-
-An existing local Skia library must be rebuilt with `python3 scripts/build-fontations.py` to provide the new `float_layer` bridge export. The build links a `.next` library and replaces the active library atomically after success. The legacy bridge source has the same export. The existing Fontations/Rust dependency setup is unchanged.
-
-An older FreeType backend remains available for comparison:
-
-```bash
-bash scripts/build-skia.sh
-CGO_ENABLED=0 go run ./reference/cpu/render -skia-library native/skia/libskia.so
-CGO_ENABLED=0 go run ./reference/cpu/skia-probe -library native/skia/libskia.so
-```
-
-That script downloads [cskia v0.142.0](https://github.com/richardwilkes/cskia) (MPL-2.0), fetches matching headers, and links the archive with the local export bridge. It also requires curl and fontconfig, FreeType and GL link libraries. The separate probe examines button geometry; it does not establish component or font fidelity.
-
-Current limitations include incomplete upstream variant/state coverage, popup animations and COLRv1 color-font paint graphs. Composition support depends on the host; see the [host capability matrix](docs/host-capabilities.md) for standalone composer plumbing and the Wails host limitations. GPU text now supports explicit and installed fallback fonts while preserving grapheme clusters and the primary baseline; see [font configuration](docs/components.md#rendering-and-lifecycle). Dialogs follow the viewport; popovers, tooltips, date pickers, hover cards and navigation menus are anchored. Direction contexts now provide inherited RTL layout and paragraph shaping; code typography uses bundled Ioskeley Mono Term faces on the GPU and Skia paths. Input and Textarea use grapheme boundaries for arrow navigation, pointer placement, wrapping and forward Delete. Their public selection APIs retain rune offsets, including explicit selections within a grapheme; OTP retains rune slots. Backspace follows Chromium's separate rules for accents, joined emoji, flags, variation selectors and tag sequences, using pinned Unicode 17.0.0 data. Shared browser fixtures pass on Linux; macOS/Windows browser runtime verification is not done yet. Visual caret order in bidirectional text also remains unfinished. Calendars support custom localised captions, weekdays and day labels; built-in locale tables, alternate calendars, multiple months, week numbers and month/year dropdowns remain unfinished. The Skia font uses the supplied font file; changing `Renderer.Font` does not select another font file. Skia reference tests skip if that library has not been built. GPU routing, batching, shader compilation and text shaping tests do not require Skia; visual shader execution uses the explicitly selected software driver.
+Current limitations include incomplete upstream variant/state coverage, popup animations and COLRv1 colour-font paint graphs. Composition support depends on the host; see the [host capability matrix](docs/host-capabilities.md) for standalone composer plumbing and the Wails host limitations. GPU text now supports explicit and installed fallback fonts while preserving grapheme clusters and the primary baseline; see [font configuration](docs/components.md#rendering-and-lifecycle). Dialogs follow the viewport; popovers, tooltips, date pickers, hover cards and navigation menus are anchored. Direction contexts now provide inherited RTL layout and paragraph shaping; code typography uses bundled Ioskeley Mono Term faces on the GPU path. Input and Textarea use grapheme boundaries for arrow navigation, pointer placement, wrapping and forward Delete. Their public selection APIs retain rune offsets, including explicit selections within a grapheme; OTP retains rune slots. Backspace follows Chromium's separate rules for accents, joined emoji, flags, variation selectors and tag sequences, using pinned Unicode 17.0.0 data. Shared browser fixtures pass on Linux; macOS/Windows browser runtime verification remains tracked in [issue #20](https://github.com/wailsapp/wails/v3/internal/fluidui/issues/20). Visual caret order in bidirectional text also remains unfinished. Calendars support custom localized captions, weekdays and day labels; built-in locale tables, alternate calendars, multiple months, week numbers and month/year dropdowns remain unfinished. Visual shader execution in tests uses the explicitly selected software driver.

@@ -1,6 +1,7 @@
 package stage
 
 import (
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"testing"
 	"time"
@@ -8,7 +9,7 @@ import (
 
 func morphGame(t *testing.T) (*Stage, *time.Time) {
 	t.Helper()
-	renderer, err := fluidui.NewRenderer(32, 32, 1, fluidui.NeutralLight())
+	renderer, err := testrender.New(32, 32, 1, fluidui.NeutralLight())
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -3,6 +3,7 @@ package viewdoc
 import (
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -12,7 +13,7 @@ func openSheet(t *testing.T, side string, children ...*Node) *fluidui.UI {
 	sheet := &Node{ID: "d", Type: "sheet", Props: map[string]any{"title": "Filters", "description": "Narrow the list.", "open": true, "side": side}, Children: children}
 	view := fluidui.NewUI()
 	theme := fluidui.NeutralLight()
-	r, err := fluidui.NewRenderer(800, 600, 1, theme)
+	r, err := testrender.New(800, 600, 1, theme)
 	if err != nil {
 		t.Fatal(err)
 	}

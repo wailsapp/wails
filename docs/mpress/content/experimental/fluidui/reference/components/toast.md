@@ -72,6 +72,12 @@ func (t *Toaster) Dismiss(id string) error
 ```
 
 ```go
+func (t *Toaster) KeepFootClear(height float64)
+```
+
+KeepFootClear keeps toasts in a bottom corner this far above the window's foot, for a bar the application has put there. Zero gives the foot back.
+
+```go
 func (t *Toaster) Root() *Widget
 ```
 

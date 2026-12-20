@@ -62,6 +62,7 @@ func TestBuildAssetsNativeDevelopment(t *testing.T) {
 }
 
 func TestNativeDevDoesNotReserveFrontendPort(t *testing.T) {
+	keepDevEnvironment(t)
 	listener, err := net.Listen("tcp", "localhost:0")
 	if err != nil {
 		t.Fatal(err)
@@ -299,7 +300,8 @@ func dryRunTask(t *testing.T, name, goos, hasMakensis string, edit func(string) 
 	}
 	call := &ast.Call{Task: name, Vars: &ast.Vars{}}
 	// purego keeps the host out of it: every target builds natively, with no Docker check.
-	for name, value := range map[string]string{"GOOS": goos, "ARCH": "amd64", "EXTRA_TAGS": "purego"} {
+	// That is a build without cgo, whatever CGO_ENABLED the test run has.
+	for name, value := range map[string]string{"GOOS": goos, "ARCH": "amd64", "EXTRA_TAGS": "purego", "CGO_ENABLED": "0"} {
 		call.Vars.Set(name, ast.Var{Value: value})
 		executor.Taskfile.Vars.Set(name, ast.Var{Value: value})
 	}

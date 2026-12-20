@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -14,7 +15,7 @@ func openDialog(t *testing.T, style map[string]string, children ...*Node) *fluid
 	dialog := &Node{ID: "d", Type: "dialog", Props: map[string]any{"title": "New task", "description": "It starts in To do.", "open": true}, Style: style, Children: children}
 	view := fluidui.NewUI()
 	theme := fluidui.NeutralLight()
-	r, err := fluidui.NewRenderer(800, 600, 1, theme)
+	r, err := testrender.New(800, 600, 1, theme)
 	if err != nil {
 		t.Fatal(err)
 	}

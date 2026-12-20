@@ -151,7 +151,7 @@ func TestDataGridSelectionActivationAndPaging(t *testing.T) {
 
 func TestDataGridHeaderClicksSort(t *testing.T) {
 	app, g := newGrid(t, 30, DataGridOptions{PageSize: 10})
-	r, err := NewRenderer(500, 400, 1, NeutralDark())
+	r, err := newTestRenderer(500, 400, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -218,7 +218,7 @@ func TestDataGridColumnResizeEnforcesBoundsAndReports(t *testing.T) {
 	app, g := newGrid(t, 20, DataGridOptions{PageSize: 10, OnColumnsChange: func(layout []DataGridColumnLayout) {
 		changes = append(changes, layout)
 	}})
-	r, err := NewRenderer(500, 400, 1, NeutralDark())
+	r, err := newTestRenderer(500, 400, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -321,7 +321,7 @@ func TestDataGridColumnReorderKeepsIdentityAndSort(t *testing.T) {
 	g.SetFilter("item")
 	g.SetSort("name", false)
 	sorted := g.Visible()[0].ID
-	r, err := NewRenderer(500, 400, 1, NeutralDark())
+	r, err := newTestRenderer(500, 400, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -360,7 +360,7 @@ func TestDataGridColumnKeyboardAndRestore(t *testing.T) {
 	app, g := newGrid(t, 10, DataGridOptions{PageSize: 10, OnColumnsChange: func(layout []DataGridColumnLayout) {
 		changes = append(changes, layout)
 	}})
-	r, err := NewRenderer(500, 400, 1, NeutralDark())
+	r, err := newTestRenderer(500, 400, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}
@@ -408,7 +408,7 @@ func TestDataGridColumnKeyboardAndRestore(t *testing.T) {
 
 func TestDataGridColumnRTLMirrorsPointerAndKeyboard(t *testing.T) {
 	app, g := newGrid(t, 10, DataGridOptions{PageSize: 10, Direction: RightToLeft})
-	r, err := NewRenderer(500, 400, 1, NeutralDark())
+	r, err := newTestRenderer(500, 400, 1, NeutralDark())
 	if err != nil {
 		t.Skip(err)
 	}

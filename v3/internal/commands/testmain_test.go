@@ -5,6 +5,8 @@ import (
 	"os"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/devrun"
+	"github.com/wailsapp/wails/v3/internal/devstate"
 	"github.com/wailsapp/wails/v3/internal/features"
 )
 
@@ -25,4 +27,19 @@ func TestMain(m *testing.M) {
 	code := m.Run()
 	os.RemoveAll(folder)
 	os.Exit(code)
+}
+
+// keepDevEnvironment puts back, when t ends, what wails3 dev sets in this process's
+// environment for the programs it starts, so the next test does not find a frontend
+// server or a dev session that has gone.
+func keepDevEnvironment(t *testing.T) {
+	t.Helper()
+	for _, name := range []string{"FRONTEND_DEVSERVER_URL", wailsVitePort, "EXTRA_TAGS", liveViewsEnv,
+		devrun.WindowStateEnv, devstate.Env, devstate.LaunchEnv} {
+		value, set := os.LookupEnv(name)
+		t.Setenv(name, value)
+		if !set {
+			os.Unsetenv(name)
+		}
+	}
 }
