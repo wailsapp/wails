@@ -606,10 +606,24 @@ static void CEF_CALLBACK bph_on_context_initialized(
   goCefContextInitialized();
 }
 
+// CEF calls this in the first process when a second one was started on the same
+// profile directory. Its default is to open a plain Chromium window, which Wails
+// knows nothing about and which keeps the application alive after Quit. Returning
+// 1 says the launch was dealt with. cef_profile.go gives each process a profile
+// of its own, so this is only reached if that could not be done.
+static int CEF_CALLBACK bph_on_already_running_app_relaunch(
+    cef_browser_process_handler_t* self, cef_command_line_t* command_line,
+    const cef_string_t* current_directory) {
+  CEF_RELEASE(command_line);
+  return 1;
+}
+
 static wails_bph_t* bph_create(void) {
   wails_bph_t* h = (wails_bph_t*)calloc(1, sizeof(wails_bph_t));
   REFCOUNT_INIT(bph, h, sizeof(cef_browser_process_handler_t))
   h->base.on_context_initialized = bph_on_context_initialized;
+  h->base.on_already_running_app_relaunch =
+      bph_on_already_running_app_relaunch;
   return h;
 }
 

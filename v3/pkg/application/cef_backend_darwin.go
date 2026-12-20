@@ -122,7 +122,8 @@ func (c *cefApp) initBrowserLayer() error {
 	if _, err := os.Stat(paths.frameworkDir); err != nil {
 		return &cefBundleError{path: paths.frameworkDir}
 	}
-	if err := os.MkdirAll(paths.cachePath, 0o755); err != nil {
+	paths.cachePath, cefProfileLock, err = claimCefProfile(paths.cachePath)
+	if err != nil {
 		return err
 	}
 
@@ -161,6 +162,11 @@ func (c *cefApp) initBrowserLayer() error {
 func (c *cefApp) runMessageLoop() error {
 	if err := c.initBrowserLayer(); err != nil {
 		return err
+	}
+	if single := c.app.options.SingleInstance; single != nil {
+		cUniqueID := C.CString(single.UniqueID)
+		C.wails_cef_listen_for_second_instance(cUniqueID)
+		C.free(unsafe.Pointer(cUniqueID))
 	}
 	C.wails_cef_run_message_loop()
 	return nil

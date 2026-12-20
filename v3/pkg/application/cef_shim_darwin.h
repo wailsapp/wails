@@ -70,6 +70,9 @@ const char* wails_cef_titlebar_double_click_preference(void);
 void wails_cef_window_start_drag(void* win);
 void wails_cef_window_set_frameless(void* win, int frameless);
 
+// Passes the arguments of later launches with this id to Go.
+void wails_cef_listen_for_second_instance(const char* unique_id);
+
 // Appearance.
 int wails_cef_is_dark_mode(void);
 

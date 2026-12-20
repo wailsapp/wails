@@ -1,4 +1,4 @@
-//go:build windows && !server && !cef
+//go:build windows && !server
 
 package application
 

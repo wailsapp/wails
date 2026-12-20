@@ -3,7 +3,6 @@
 package application
 
 import (
-	"errors"
 	"sync"
 	"unsafe"
 )
@@ -152,18 +151,4 @@ func (a *App) platformEnvironment() map[string]any {
 // fatalHandler sets up fatal error handling for CEF mode.
 func fatalHandler(errFunc func(error)) {
 	// Fatal errors are handled via the standard mechanisms in CEF mode.
-}
-
-// --- Single instance ---------------------------------------------------
-
-func newPlatformLock(manager *singleInstanceManager) (platformLock, error) {
-	return &cefLock{}, nil
-}
-
-type cefLock struct{}
-
-func (l *cefLock) acquire(uniqueID string) error { return nil }
-func (l *cefLock) release()                      {}
-func (l *cefLock) notify(data string) error {
-	return errors.New("single instance is not supported in CEF mode")
 }

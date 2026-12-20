@@ -152,7 +152,8 @@ func (c *cefApp) initBrowserLayer() error {
 	if _, err := os.Stat(filepath.Join(paths.runtimeDir, "libcef.so")); err != nil {
 		return &cefRuntimeError{path: paths.runtimeDir}
 	}
-	if err := os.MkdirAll(paths.cachePath, 0o755); err != nil {
+	paths.cachePath, cefProfileLock, err = claimCefProfile(paths.cachePath)
+	if err != nil {
 		return err
 	}
 

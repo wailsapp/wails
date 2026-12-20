@@ -1,4 +1,4 @@
-//go:build !darwin || ios || server || cef
+//go:build !darwin || ios || server
 
 package application
 
