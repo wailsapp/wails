@@ -50,6 +50,9 @@ var (
 	g_value_set_boxed                    func(*gValue, uintptr)
 	g_value_get_boxed                    func(uintptr) uintptr
 	g_value_unset                        func(*gValue)
+	g_value_get_int                      func(*gValue) int32
+	g_object_get_property                func(uintptr, string, *gValue)
+	gtk_settings_get_default             func() uintptr
 	g_list_model_get_n_items             func(uintptr) uint32
 	g_list_model_get_item                func(uintptr, uint32) uintptr
 	g_file_get_path                      func(uintptr) uintptr
@@ -300,6 +303,8 @@ func hostBindings() []hostBinding {
 		{&g_boxed_type_register_static, gobject, "g_boxed_type_register_static"},
 		{&g_value_init, gobject, "g_value_init"}, {&g_value_set_boxed, gobject, "g_value_set_boxed"},
 		{&g_value_get_boxed, gobject, "g_value_get_boxed"}, {&g_value_unset, gobject, "g_value_unset"},
+		{&g_value_get_int, gobject, "g_value_get_int"}, {&g_object_get_property, gobject, "g_object_get_property"},
+		{&gtk_settings_get_default, gtk, "gtk_settings_get_default"},
 		{&g_list_model_get_n_items, gio, "g_list_model_get_n_items"}, {&g_list_model_get_item, gio, "g_list_model_get_item"},
 		{&g_file_get_path, gio, "g_file_get_path"}, {&g_cancellable_new, gio, "g_cancellable_new"},
 		{&g_cancellable_cancel, gio, "g_cancellable_cancel"},

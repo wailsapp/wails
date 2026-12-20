@@ -6,6 +6,8 @@ package wailsui
 // for call, and a change to one belongs in the other.
 
 import (
+	"math"
+	"sync"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -24,9 +26,9 @@ type nativeSurface struct {
 	dragCancelled, dragFailed        bool
 	dropInside                       bool
 	dropX, dropY, pointerX, pointerY float64
-	moveArmed                        bool
-	moveX, moveY                     float64
-	moveSurfaceX, moveSurfaceY       float64
+	// The last press on a handle, by its event's time, for telling a double click.
+	lastPressTime          uint32
+	lastPressX, lastPressY float64
 }
 
 // Ebitengine owns one atlas/device per process. All areas reuse this exact
@@ -145,34 +147,51 @@ func (n *nativeSurface) toplevel() (root, native uintptr) {
 	return root, native
 }
 
-// A press on a handle only moves the window once it is a drag, as GtkWindowHandle does.
-// Moving at once hands the pointer to the window manager, and the second press of a
-// double click never reaches us.
-func (n *nativeSurface) windowMoveMotion(controller uintptr, x, y float64) {
-	if gtk_event_controller_get_current_event_state(controller)&gdkButton1Mask == 0 {
-		n.moveArmed = false
-		return
+// doubleClick reports a press on a handle close enough in time and place to the last
+// to make a double click. GTK cannot count one: the window manager has taken the first
+// press, and its release, to move the window.
+func (n *nativeSurface) doubleClick(time uint32, x, y float64) bool {
+	interval, distance := doubleClickSettings()
+	double := n.lastPressTime != 0 && time-n.lastPressTime <= interval && math.Abs(x-n.lastPressX) <= distance && math.Abs(y-n.lastPressY) <= distance
+	if double {
+		n.lastPressTime = 0
+	} else {
+		n.lastPressTime, n.lastPressX, n.lastPressY = time, x, y
 	}
-	// C converts the doubles to the ints this takes.
-	if gtk_drag_check_threshold(n.area, int32(n.moveX), int32(n.moveY), int32(x), int32(y)) == 0 {
-		return
-	}
-	n.moveArmed = false
-	device := gtk_event_controller_get_current_event_device(controller)
-	_, native := n.toplevel()
-	if device == 0 || native == 0 {
-		return
-	}
-	gdk_toplevel_begin_move(native, device, 1, n.moveSurfaceX, n.moveSurfaceY, gtk_event_controller_get_current_event_time(controller))
+	return double
 }
+
+// doubleClickSettings are GTK's, as the person set them, read once.
+var doubleClickSettings = sync.OnceValues(func() (uint32, float64) {
+	interval, distance := uint32(400), 5. // GTK's own defaults
+	settings := gtk_settings_get_default()
+	if settings == 0 {
+		return interval, distance
+	}
+	read := func(name string) (int32, bool) {
+		var value gValue
+		g_value_init(&value, gTypeInt)
+		defer g_value_unset(&value)
+		g_object_get_property(settings, name, &value)
+		got := g_value_get_int(&value)
+		return got, got > 0
+	}
+	if v, ok := read("gtk-double-click-time"); ok {
+		interval = uint32(v)
+	}
+	if v, ok := read("gtk-double-click-distance"); ok {
+		distance = float64(v)
+	}
+	return interval, distance
+})
+
+// gTypeInt is G_TYPE_INT, a fundamental type: its number shifted by two.
+const gTypeInt = 6 << 2
 
 // motionCallback is for a pointer that moves and for one that enters.
 var motionCallback = purego.NewCallback(func(controller uintptr, x, y float64, data uintptr) {
 	s, n := surfaceOf(data)
 	n.pointerX, n.pointerY = x, y
-	if n.moveArmed {
-		n.windowMoveMotion(controller, x, y)
-	}
 	s.pointer(x, y)
 })
 
@@ -255,16 +274,19 @@ func (n *nativeSurface) windowGesture(gesture uintptr, count int32, x, y float64
 	switch {
 	case edge >= 0:
 		gdk_toplevel_begin_resize(native, int32(edge), device, 1, sx, sy, gdk_event_get_time(event))
-	case count == 2:
+	case count == 2 || n.doubleClick(gdk_event_get_time(event), x, y):
+		n.lastPressTime = 0
 		if gtk_window_is_maximized(root) != 0 {
 			gtk_window_unmaximize(root)
 		} else {
 			gtk_window_maximize(root)
 		}
 	default:
-		n.moveArmed = true
-		n.moveX, n.moveY = x, y
-		n.moveSurfaceX, n.moveSurfaceY = sx, sy
+		// The move starts on the press. Waiting for the pointer to pass a threshold
+		// first, as GtkWindowHandle does, loses the way it has gone by then: a Wayland
+		// compositor holds the window where it is under the pointer as the move starts,
+		// and on a busy main thread the motion that passes the threshold comes late.
+		gdk_toplevel_begin_move(native, device, 1, sx, sy, gdk_event_get_time(event))
 	}
 	return true
 }
@@ -281,8 +303,7 @@ var pressCallback = purego.NewCallback(func(gesture uintptr, count int32, x, y f
 })
 
 var releaseCallback = purego.NewCallback(func(gesture uintptr, count int32, x, y float64, data uintptr) {
-	s, n := surfaceOf(data)
-	n.moveArmed = false
+	s, _ := surfaceOf(data)
 	s.button(gtk_gesture_single_get_current_button(gesture), false, x, y)
 })
 

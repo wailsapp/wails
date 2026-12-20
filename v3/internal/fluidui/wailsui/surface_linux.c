@@ -2,6 +2,7 @@
 
 #include "surface_linux.h"
 #include <dlfcn.h>
+#include <math.h>
 #include <stdlib.h>
 
 extern void fluiduiRender(uintptr_t handle);
@@ -36,8 +37,9 @@ struct FluidUISurface {
     double pinch_scale;
     gboolean drag_cancelled, drag_failed, drop_inside;
     double drop_x, drop_y, pointer_x, pointer_y;
-    gboolean move_armed;
-    double move_x, move_y, move_surface_x, move_surface_y;
+    // The last press on a handle, by its event's time, for telling a double click.
+    guint32 last_press_time;
+    double last_press_x, last_press_y;
 };
 
 // Ebitengine owns one atlas/device per process. All areas reuse this exact
@@ -111,25 +113,22 @@ static gboolean bootstrap(GtkWidget *widget, GdkFrameClock *clock, gpointer data
     else gtk_gl_area_queue_render(GTK_GL_AREA(widget));
     return G_SOURCE_REMOVE;
 }
-// A press on a handle only moves the window once it is a drag, as GtkWindowHandle does.
-// Moving at once hands the pointer to the window manager, and the second press of a
-// double click never reaches us.
-static void window_move_motion(FluidUISurface *surface, GtkEventController *controller, double x, double y) {
-    GdkModifierType state = gtk_event_controller_get_current_event_state(controller);
-    if (!(state & GDK_BUTTON1_MASK)) { surface->move_armed = FALSE; return; }
-    if (!gtk_drag_check_threshold(surface->area, surface->move_x, surface->move_y, x, y)) return;
-    surface->move_armed = FALSE;
-    GtkRoot *root = gtk_widget_get_root(surface->area);
-    GdkDevice *device = gtk_event_controller_get_current_event_device(controller);
-    GdkSurface *native = GTK_IS_WINDOW(root) ? gtk_native_get_surface(GTK_NATIVE(root)) : NULL;
-    if (!device || !GDK_IS_TOPLEVEL(native)) return;
-    gdk_toplevel_begin_move(GDK_TOPLEVEL(native), device, 1, surface->move_surface_x, surface->move_surface_y,
-                            gtk_event_controller_get_current_event_time(controller));
+// A press on a handle close enough in time and place to the last makes a double click.
+// GTK cannot count one: the window manager has taken the first press, and its release,
+// to move the window.
+static gboolean double_click(FluidUISurface *surface, guint32 time, double x, double y) {
+    int interval = 400, distance = 5; // GTK's own defaults
+    GtkSettings *settings = gtk_settings_get_default();
+    if (settings) g_object_get(settings, "gtk-double-click-time", &interval, "gtk-double-click-distance", &distance, NULL);
+    gboolean twice = surface->last_press_time != 0 && time - surface->last_press_time <= (guint32)interval &&
+                     fabs(x - surface->last_press_x) <= distance && fabs(y - surface->last_press_y) <= distance;
+    if (twice) surface->last_press_time = 0;
+    else { surface->last_press_time = time; surface->last_press_x = x; surface->last_press_y = y; }
+    return twice;
 }
 static void motion(GtkEventControllerMotion *controller, double x, double y, gpointer data) {
     FluidUISurface *surface = data;
     surface->pointer_x = x; surface->pointer_y = y;
-    if (surface->move_armed) window_move_motion(surface, GTK_EVENT_CONTROLLER(controller), x, y);
     fluiduiPointer(surface->handle, x, y);
 }
 static int window_edge(FluidUISurface *surface, double x, double y) {
@@ -178,13 +177,16 @@ static gboolean window_gesture(FluidUISurface *surface, GtkGestureClick *gesture
     gtk_gesture_set_state(GTK_GESTURE(gesture), GTK_EVENT_SEQUENCE_CLAIMED);
     fluiduiWindowGesture(surface->handle);
     if (edge >= 0) gdk_toplevel_begin_resize(GDK_TOPLEVEL(native), edge, device, 1, sx, sy, gdk_event_get_time(event));
-    else if (count == 2) {
+    else if (count == 2 || double_click(surface, gdk_event_get_time(event), x, y)) {
+        surface->last_press_time = 0;
         if (gtk_window_is_maximized(GTK_WINDOW(root))) gtk_window_unmaximize(GTK_WINDOW(root));
         else gtk_window_maximize(GTK_WINDOW(root));
     } else {
-        surface->move_armed = TRUE;
-        surface->move_x = x; surface->move_y = y;
-        surface->move_surface_x = sx; surface->move_surface_y = sy;
+        // The move starts on the press. Waiting for the pointer to pass a threshold
+        // first, as GtkWindowHandle does, loses the way it has gone by then: a Wayland
+        // compositor holds the window where it is under the pointer as the move starts,
+        // and on a busy main thread the motion that passes the threshold comes late.
+        gdk_toplevel_begin_move(GDK_TOPLEVEL(native), device, 1, sx, sy, gdk_event_get_time(event));
     }
     return TRUE;
 }
@@ -198,7 +200,6 @@ static void press(GtkGestureClick *gesture, int count, double x, double y, gpoin
     // the original press was on a transferable tab.
 }
 static void release(GtkGestureClick *gesture, int count, double x, double y, gpointer data) {
-    ((FluidUISurface *)data)->move_armed = FALSE;
     fluiduiButton(((FluidUISurface *)data)->handle, gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)), 0, x, y);
 }
 static gboolean key_press(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data) {
