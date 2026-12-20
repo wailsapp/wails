@@ -187,6 +187,7 @@ func (c *cefApp) runMessageLoop() error {
 		return err
 	}
 	C.wails_cef_run_message_loop()
+	stopCefRequests()
 	// The loop only returns once the application is quitting, and CEF has to be
 	// shut down before the process ends or its subprocesses are left running.
 	C.wails_cef_shutdown()

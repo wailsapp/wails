@@ -4,17 +4,7 @@
 #include <string.h>
 #include <strings.h>
 
-// CEF versions its API. The version must be pinned before the CEF headers are
-// included, and configured in the library with cef_api_hash() before any other
-// CEF call in every process, otherwise struct validation fails with
-// "invalid version -1".
-//
-// This pins the floor (CEF_API_VERSION_MIN) rather than the ceiling, for the
-// same reason the macOS and Windows shims do: the struct layouts a given
-// version describes are frozen, so building against the oldest supported
-// version lets one Wails release work with any CEF distribution new enough to
-// still offer it. The three shims must agree on the number.
-#define CEF_API_VERSION 13300
+#include "cef_shim_common.h"
 
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
@@ -31,9 +21,6 @@
 #include "include/capi/cef_frame_capi.h"
 #include "include/capi/cef_life_span_handler_capi.h"
 #include "include/capi/cef_load_handler_capi.h"
-#include "include/capi/cef_resource_handler_capi.h"
-#include "include/capi/cef_response_capi.h"
-#include "include/capi/cef_scheme_capi.h"
 #include "include/cef_api_hash.h"
 
 // Implemented in Go.
@@ -54,76 +41,7 @@ extern void goCefDropFiles(unsigned int window_id, char** paths, int count,
                            int x, int y);
 extern void goCefMainThreadCallback(unsigned int id);
 
-// Asset requests are served in Go, in process. goCefServeRequest runs the
-// request through the Wails asset server and returns an id the accessors below
-// read the buffered response from; goCefReleaseResponse frees it.
-extern int goCefServeRequest(const char* url, const char* method,
-                             const char* headers, const void* body,
-                             int body_len, int body_incomplete);
-extern int goCefResponseStatus(int id);
-extern const char* goCefResponseHeaders(int id);
-extern const void* goCefResponseBody(int id, int* length);
-extern void goCefReleaseResponse(int id);
-
-static void set_str(cef_string_t* dest, const char* src) {
-  if (src == NULL || *src == '\0') return;
-  cef_string_utf8_to_utf16(src, strlen(src), dest);
-}
-
-static char* str_to_utf8(cef_string_userfree_t src) {
-  if (src == NULL) return NULL;
-  cef_string_utf8_t out = {0};
-  cef_string_utf16_to_utf8(src->str, src->length, &out);
-  char* copy = out.str ? strdup(out.str) : NULL;
-  cef_string_utf8_clear(&out);
-  cef_string_userfree_free(src);
-  return copy;
-}
-
 // --- reference counting ---------------------------------------------------
-
-// CEF hands a callback one reference to every object argument, and expects the
-// callback to give it back. An argument that is not released stays in memory
-// until the application exits; for a request, that includes its whole body.
-// CEF_RELEASE returns that reference. A callback that keeps an argument keeps
-// this reference instead of taking another.
-#define CEF_RELEASE(object)                         \
-  do {                                              \
-    if ((object) != NULL) {                         \
-      (object)->base.release(&(object)->base);      \
-    }                                               \
-  } while (0)
-
-// Every CEF struct begins with cef_base_ref_counted_t. REFCOUNT_IMPL emits the
-// four functions CEF requires for a heap allocated wrapper whose first member
-// is the CEF struct and which carries an int ref_count.
-#define REFCOUNT_IMPL(prefix, type)                                            \
-  static void CEF_CALLBACK prefix##_add_ref(cef_base_ref_counted_t* self) {     \
-    ((type*)self)->ref_count++;                                                \
-  }                                                                            \
-  static int CEF_CALLBACK prefix##_release(cef_base_ref_counted_t* self) {      \
-    type* o = (type*)self;                                                     \
-    if (--o->ref_count == 0) {                                                 \
-      free(o);                                                                 \
-      return 1;                                                                \
-    }                                                                          \
-    return 0;                                                                  \
-  }                                                                            \
-  static int CEF_CALLBACK prefix##_has_one_ref(cef_base_ref_counted_t* self) {  \
-    return ((type*)self)->ref_count == 1;                                      \
-  }                                                                            \
-  static int CEF_CALLBACK prefix##_has_at_least_one_ref(                       \
-      cef_base_ref_counted_t* self) {                                          \
-    return ((type*)self)->ref_count >= 1;                                      \
-  }
-
-#define REFCOUNT_INIT(prefix, obj, structsize)         \
-  (obj)->ref_count = 1;                                \
-  (obj)->base.base.size = structsize;                  \
-  (obj)->base.base.add_ref = prefix##_add_ref;         \
-  (obj)->base.base.release = prefix##_release;         \
-  (obj)->base.base.has_one_ref = prefix##_has_one_ref; \
-  (obj)->base.base.has_at_least_one_ref = prefix##_has_at_least_one_ref;
 
 // --- windows --------------------------------------------------------------
 
@@ -189,7 +107,7 @@ typedef struct {
   wails_window_t* win;
 } wails_life_span_t;
 
-REFCOUNT_IMPL(life_span, wails_life_span_t)
+REFCOUNT_IMPL(life_span, wails_life_span_t, free)
 
 static void CEF_CALLBACK life_span_on_after_created(
     cef_life_span_handler_t* self, cef_browser_t* browser) {
@@ -217,7 +135,7 @@ typedef struct {
   wails_window_t* win;
 } wails_load_handler_t;
 
-REFCOUNT_IMPL(load_handler, wails_load_handler_t)
+REFCOUNT_IMPL(load_handler, wails_load_handler_t, free)
 
 static void CEF_CALLBACK load_handler_on_load_end(cef_load_handler_t* self,
                                                   cef_browser_t* browser,
@@ -251,7 +169,7 @@ typedef struct {
   wails_load_handler_t* load_handler;
 } wails_client_t;
 
-REFCOUNT_IMPL(client, wails_client_t)
+REFCOUNT_IMPL(client, wails_client_t, free)
 
 static cef_life_span_handler_t* CEF_CALLBACK client_get_life_span_handler(
     cef_client_t* self) {
@@ -277,246 +195,6 @@ static cef_client_t* client_create(wails_window_t* win) {
   return &c->base;
 }
 
-// --- scheme handler -------------------------------------------------------
-
-// WAILS_SCHEME serves the application's assets. Using a custom scheme rather
-// than a loopback HTTP listener keeps the asset server, and with it every bound
-// Go method behind /wails/runtime, unreachable from outside this process.
-#define WAILS_SCHEME "wails"
-#define WAILS_HOST "localhost"
-
-typedef struct {
-  cef_resource_handler_t base;
-  int ref_count;
-  int response_id;  // -1 until the request has been served
-  int offset;
-} wails_resource_t;
-
-REFCOUNT_IMPL(resource, wails_resource_t)
-
-static int CEF_CALLBACK resource_open(cef_resource_handler_t* self,
-                                      cef_request_t* request,
-                                      int* handle_request,
-                                      cef_callback_t* callback) {
-  wails_resource_t* r = (wails_resource_t*)self;
-
-  char* url = str_to_utf8(request->get_url(request));
-  char* method = str_to_utf8(request->get_method(request));
-
-  // Collect any request body so POSTs to /wails/runtime carry their payload.
-  void* body = NULL;
-  int body_len = 0;
-  // Chromium does not give the browser process the bytes of a Blob, a File or
-  // a stream: such a body arrives as an element with no bytes in it. Go is told,
-  // so that the request is refused rather than served with part of its body
-  // missing. The page script in cef_bridge.go sends plain bytes instead.
-  int body_incomplete = 0;
-  cef_post_data_t* post = request->get_post_data(request);
-  if (post != NULL) {
-    body_incomplete = post->has_excluded_elements(post) != 0;
-    size_t count = post->get_element_count(post);
-    if (count > 0) {
-      // get_elements takes the array as input as well as output: CEF wraps
-      // whatever each slot already points at, so it must start zeroed.
-      cef_post_data_element_t** elements = (cef_post_data_element_t**)calloc(
-          count, sizeof(cef_post_data_element_t*));
-      size_t n = count;
-      post->get_elements(post, &n, elements);
-      for (size_t i = 0; i < n; i++) {
-        if (elements[i] == NULL) continue;
-        if (elements[i]->get_type(elements[i]) != PDE_TYPE_BYTES) {
-          body_incomplete = 1;
-        }
-        size_t sz = elements[i]->get_bytes_count(elements[i]);
-        if (sz > 0) {
-          body = realloc(body, body_len + sz);
-          elements[i]->get_bytes(elements[i], sz, (char*)body + body_len);
-          body_len += (int)sz;
-        }
-        elements[i]->base.release(&elements[i]->base);
-      }
-      free(elements);
-    }
-    post->base.release(&post->base);
-  }
-
-  // Flatten the request headers into "name\nvalue\n" pairs. The runtime
-  // identifies itself with x-wails-client-id and x-wails-window-name.
-  cef_string_multimap_t map = cef_string_multimap_alloc();
-  request->get_header_map(request, map);
-  size_t header_count = cef_string_multimap_size(map);
-  size_t header_cap = 1;
-  char* headers = (char*)calloc(header_cap, 1);
-  for (size_t i = 0; i < header_count; i++) {
-    cef_string_t key = {0};
-    cef_string_t value = {0};
-    cef_string_multimap_key(map, i, &key);
-    cef_string_multimap_value(map, i, &value);
-
-    cef_string_utf8_t key8 = {0};
-    cef_string_utf8_t value8 = {0};
-    cef_string_utf16_to_utf8(key.str, key.length, &key8);
-    cef_string_utf16_to_utf8(value.str, value.length, &value8);
-
-    if (key8.str != NULL && strchr(key8.str, '\n') == NULL &&
-        (value8.str == NULL || strchr(value8.str, '\n') == NULL)) {
-      size_t add = strlen(key8.str) + (value8.str ? strlen(value8.str) : 0) + 2;
-      headers = (char*)realloc(headers, header_cap + add);
-      strcat(headers, key8.str);
-      strcat(headers, "\n");
-      if (value8.str) strcat(headers, value8.str);
-      strcat(headers, "\n");
-      header_cap += add;
-    }
-
-    cef_string_utf8_clear(&key8);
-    cef_string_utf8_clear(&value8);
-    cef_string_clear(&key);
-    cef_string_clear(&value);
-  }
-  cef_string_multimap_free(map);
-
-  r->response_id = goCefServeRequest(url ? url : "", method ? method : "GET",
-                                     headers, body, body_len,
-                                     body_incomplete);
-  r->offset = 0;
-
-  free(url);
-  free(method);
-  free(headers);
-  free(body);
-  CEF_RELEASE(request);
-  CEF_RELEASE(callback);
-
-  *handle_request = 1;
-  return r->response_id >= 0 ? 1 : 0;
-}
-
-static void CEF_CALLBACK resource_get_response_headers(
-    cef_resource_handler_t* self, cef_response_t* response,
-    int64_t* response_length, cef_string_t* redirectUrl) {
-  wails_resource_t* r = (wails_resource_t*)self;
-  if (r->response_id < 0) {
-    response->set_status(response, 500);
-    *response_length = 0;
-    CEF_RELEASE(response);
-    return;
-  }
-
-  response->set_status(response, goCefResponseStatus(r->response_id));
-
-  // Headers arrive as repeated "name\nvalue\n" pairs.
-  const char* headers = goCefResponseHeaders(r->response_id);
-  if (headers != NULL) {
-    char* buf = strdup(headers);
-    char* saveptr = NULL;
-    for (;;) {
-      char* name = strtok_r(saveptr ? NULL : buf, "\n", &saveptr);
-      if (name == NULL) break;
-      char* value = strtok_r(NULL, "\n", &saveptr);
-      if (value == NULL) break;
-      cef_string_t cname = {0};
-      cef_string_t cvalue = {0};
-      set_str(&cname, name);
-      set_str(&cvalue, value);
-      if (strcasecmp(name, "Content-Type") == 0) {
-        // CEF wants the bare mime type; any charset or other parameters are
-        // carried by the Content-Type header itself.
-        char* bare = strdup(value);
-        char* semi = strchr(bare, ';');
-        if (semi != NULL) *semi = '\0';
-        cef_string_t cmime = {0};
-        set_str(&cmime, bare);
-        response->set_mime_type(response, &cmime);
-        cef_string_clear(&cmime);
-        free(bare);
-      }
-      response->set_header_by_name(response, &cname, &cvalue, 1);
-      cef_string_clear(&cname);
-      cef_string_clear(&cvalue);
-    }
-    free(buf);
-  }
-
-  int length = 0;
-  goCefResponseBody(r->response_id, &length);
-  *response_length = length;
-  CEF_RELEASE(response);
-}
-
-static int CEF_CALLBACK resource_read(cef_resource_handler_t* self,
-                                      void* data_out, int bytes_to_read,
-                                      int* bytes_read,
-                                      cef_resource_read_callback_t* callback) {
-  // The data is always ready, so the callback is never needed.
-  CEF_RELEASE(callback);
-  wails_resource_t* r = (wails_resource_t*)self;
-  *bytes_read = 0;
-  if (r->response_id < 0) return 0;
-
-  int length = 0;
-  const void* body = goCefResponseBody(r->response_id, &length);
-  if (body == NULL || r->offset >= length) return 0;
-
-  int remaining = length - r->offset;
-  int n = bytes_to_read < remaining ? bytes_to_read : remaining;
-  memcpy(data_out, (const char*)body + r->offset, n);
-  r->offset += n;
-  *bytes_read = n;
-  return 1;
-}
-
-static void CEF_CALLBACK resource_cancel(cef_resource_handler_t* self) {
-  wails_resource_t* r = (wails_resource_t*)self;
-  if (r->response_id >= 0) {
-    goCefReleaseResponse(r->response_id);
-    r->response_id = -1;
-  }
-}
-
-static cef_resource_handler_t* resource_create(void) {
-  wails_resource_t* r = (wails_resource_t*)calloc(1, sizeof(wails_resource_t));
-  REFCOUNT_INIT(resource, r, sizeof(cef_resource_handler_t))
-  r->response_id = -1;
-  r->base.open = resource_open;
-  r->base.get_response_headers = resource_get_response_headers;
-  r->base.read = resource_read;
-  r->base.cancel = resource_cancel;
-  return &r->base;
-}
-
-typedef struct {
-  cef_scheme_handler_factory_t base;
-  int ref_count;
-} wails_scheme_factory_t;
-
-REFCOUNT_IMPL(scheme_factory, wails_scheme_factory_t)
-
-static cef_resource_handler_t* CEF_CALLBACK scheme_factory_create(
-    cef_scheme_handler_factory_t* self, cef_browser_t* browser,
-    cef_frame_t* frame, const cef_string_t* scheme_name,
-    cef_request_t* request) {
-  CEF_RELEASE(browser);
-  CEF_RELEASE(frame);
-  CEF_RELEASE(request);
-  return resource_create();
-}
-
-static void register_scheme_handler_factory(void) {
-  wails_scheme_factory_t* f =
-      (wails_scheme_factory_t*)calloc(1, sizeof(wails_scheme_factory_t));
-  REFCOUNT_INIT(scheme_factory, f, sizeof(cef_scheme_handler_factory_t))
-  f->base.create = scheme_factory_create;
-
-  cef_string_t scheme = {0};
-  cef_string_t host = {0};
-  set_str(&scheme, WAILS_SCHEME);
-  set_str(&host, WAILS_HOST);
-  cef_register_scheme_handler_factory(&scheme, &host, &f->base);
-  cef_string_clear(&scheme);
-  cef_string_clear(&host);
-}
-
 // --- browser process handler and app --------------------------------------
 
 typedef struct {
@@ -524,11 +202,11 @@ typedef struct {
   int ref_count;
 } wails_bph_t;
 
-REFCOUNT_IMPL(bph, wails_bph_t)
+REFCOUNT_IMPL(bph, wails_bph_t, free)
 
 static void CEF_CALLBACK bph_on_context_initialized(
     cef_browser_process_handler_t* self) {
-  register_scheme_handler_factory();
+  wails_cef_register_scheme();
   goCefContextInitialized();
 }
 
@@ -559,7 +237,7 @@ typedef struct {
   wails_bph_t* bph;
 } wails_app_t;
 
-REFCOUNT_IMPL(app, wails_app_t)
+REFCOUNT_IMPL(app, wails_app_t, free)
 
 // on_register_custom_schemes must run in every process, browser and subprocess
 // alike, or the renderer will not treat wails:// as a real origin.

@@ -6,9 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"regexp"
 	"strconv"
-	"strings"
 )
 
 // The Wails JavaScript runtime sends messages to the host with invoke(), and
@@ -206,11 +204,6 @@ var cefBridgeJS = cefBodyJS + fmt.Sprintf(`(function () {
 // run by the time the runtime picks its transport.
 const cefBridgeTag = `<script src="` + cefBridgePath + `"></script>`
 
-var (
-	cefHeadOpen = regexp.MustCompile(`(?i)<head[^>]*>`)
-	cefHTMLOpen = regexp.MustCompile(`(?i)<html[^>]*>`)
-)
-
 // serveCefBridge answers the two requests the bridge makes for itself,
 // reporting whether it handled the request. Neither reaches the asset server.
 func serveCefBridge(rw *cefResponseWriter, req *http.Request) bool {
@@ -245,34 +238,4 @@ func handleCefInvoke(rw *cefResponseWriter, req *http.Request) {
 	}
 	windowMessageBuffer <- &windowMessage{windowId: uint(id), message: string(body)}
 	rw.WriteHeader(http.StatusNoContent)
-}
-
-// injectCefBridge adds the bridge script to an HTML response.
-func injectCefBridge(rw *cefResponseWriter) {
-	if !strings.Contains(strings.ToLower(rw.header.Get("Content-Type")), "text/html") {
-		return
-	}
-	// Inserting into an encoded body would corrupt it.
-	if rw.header.Get("Content-Encoding") != "" {
-		return
-	}
-
-	body := rw.body.Bytes()
-	at := 0
-	if m := cefHeadOpen.FindIndex(body); m != nil {
-		at = m[1]
-	} else if m := cefHTMLOpen.FindIndex(body); m != nil {
-		at = m[1]
-	}
-
-	out := make([]byte, 0, len(body)+len(cefBridgeTag))
-	out = append(out, body[:at]...)
-	out = append(out, cefBridgeTag...)
-	out = append(out, body[at:]...)
-
-	rw.body.Reset()
-	rw.body.Write(out)
-	if rw.header.Get("Content-Length") != "" {
-		rw.header.Set("Content-Length", strconv.Itoa(len(out)))
-	}
 }

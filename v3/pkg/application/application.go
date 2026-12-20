@@ -141,12 +141,14 @@ func New(appOptions Options) *App {
 					// transport before any module body runs. It cannot be
 					// deferred to custom.js — see stream_prelude_server.go.
 					err := assetserver.ServeFile(rw, path, runtimeJSWithPrelude())
-					if err != nil {
+					// The page can go away while this is sent.
+					if err != nil && req.Context().Err() == nil {
 						result.fatal("unable to serve runtime.js: %w", err)
 					}
 				case "/wails/transport.js":
 					err := assetserver.ServeFile(rw, path, transport.JSClient())
-					if err != nil {
+					// The page can go away while this is sent.
+					if err != nil && req.Context().Err() == nil {
 						result.fatal("unable to serve transport.js: %w", err)
 					}
 				case "/wails/custom.js":

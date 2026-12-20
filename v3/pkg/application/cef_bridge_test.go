@@ -11,13 +11,15 @@ import (
 	"time"
 )
 
-func htmlResponse(body string) *cefResponseWriter {
-	rw := &cefResponseWriter{header: http.Header{}}
-	rw.header.Set("Content-Type", "text/html; charset=utf-8")
-	rw.header.Set("Content-Length", strconv.Itoa(len(body)))
-	rw.WriteHeader(http.StatusOK)
+// servedPage runs an HTML body through a response, and returns the response and
+// what the browser gets.
+func servedPage(body string) (*cefResponseWriter, string) {
+	rw := newCefResponseWriter(http.MethodGet, nil)
+	rw.Header().Set("Content-Type", "text/html; charset=utf-8")
+	rw.Header().Set("Content-Length", strconv.Itoa(len(body)))
 	_, _ = rw.Write([]byte(body))
-	return rw
+	rw.finish()
+	return rw, string(rw.body)
 }
 
 // The bridge has to be running before the page's own JavaScript is evaluated,
@@ -25,10 +27,7 @@ func htmlResponse(body string) *cefResponseWriter {
 // keeps whatever it found. Inside <head> is early enough; anywhere after the
 // application's own script tag is not.
 func TestBridgeIsInjectedAtTheTopOfTheHead(t *testing.T) {
-	rw := htmlResponse(`<!DOCTYPE html><html><head><title>x</title></head><body><script type="module" src="/main.js"></script></body></html>`)
-	injectCefBridge(rw)
-
-	out := rw.body.String()
+	rw, out := servedPage(`<!DOCTYPE html><html><head><title>x</title></head><body><script type="module" src="/main.js"></script></body></html>`)
 	at := strings.Index(out, cefBridgeTag)
 	if at < 0 {
 		t.Fatalf("the bridge was not injected: %s", out)
@@ -39,7 +38,7 @@ func TestBridgeIsInjectedAtTheTopOfTheHead(t *testing.T) {
 	if at > strings.Index(out, "/main.js") {
 		t.Error("the bridge was injected after the page's own script, so the runtime will have chosen its transport already")
 	}
-	if got := rw.header.Get("Content-Length"); got != strconv.Itoa(len(out)) {
+	if got := rw.sent.Get("Content-Length"); got != strconv.Itoa(len(out)) {
 		t.Errorf("Content-Length is %s, but the body is %d bytes long", got, len(out))
 	}
 }
@@ -56,25 +55,24 @@ func TestBridgeTagBlocksParsing(t *testing.T) {
 }
 
 func TestBridgeIsInjectedWithoutAHead(t *testing.T) {
-	rw := htmlResponse(`<html><body>hello</body></html>`)
-	injectCefBridge(rw)
-	if !strings.HasPrefix(rw.body.String(), `<html>`+cefBridgeTag) {
-		t.Errorf("the bridge was not injected after the html tag: %s", rw.body.String())
-	}
-
-	rw = htmlResponse(`hello`)
-	injectCefBridge(rw)
-	if !strings.HasPrefix(rw.body.String(), cefBridgeTag) {
-		t.Errorf("the bridge was not injected at the start of a bare document: %s", rw.body.String())
+	for body, want := range map[string]string{
+		`<html><body>hello</body></html>`:       `<html>` + cefBridgeTag,
+		`hello`:                                 cefBridgeTag,
+		`<html><header class="x">a</header>`:    `<html>` + cefBridgeTag,
+		"<!doctype html>\n<title>x</title><p>a": `<!doctype html>` + cefBridgeTag,
+	} {
+		if _, out := servedPage(body); !strings.HasPrefix(out, want) {
+			t.Errorf("%s: the page starts %s, not %s", body, out, want)
+		}
 	}
 }
 
 func TestBridgeIsNotInjectedIntoOtherContent(t *testing.T) {
-	rw := &cefResponseWriter{header: http.Header{}}
-	rw.header.Set("Content-Type", "application/javascript")
+	rw := newCefResponseWriter(http.MethodGet, nil)
+	rw.Header().Set("Content-Type", "application/javascript")
 	_, _ = rw.Write([]byte(`const head = "<head>";`))
-	injectCefBridge(rw)
-	if strings.Contains(rw.body.String(), cefBridgePath) {
+	rw.finish()
+	if strings.Contains(string(rw.body), cefBridgePath) {
 		t.Error("the bridge was injected into a script, which would break it")
 	}
 }
@@ -82,21 +80,23 @@ func TestBridgeIsNotInjectedIntoOtherContent(t *testing.T) {
 // Splicing a string into a compressed body corrupts it, and the page then
 // fails to load at all rather than merely missing the bridge.
 func TestBridgeIsNotInjectedIntoAnEncodedBody(t *testing.T) {
-	rw := htmlResponse(`<html><head></head></html>`)
-	rw.header.Set("Content-Encoding", "gzip")
-	before := rw.body.String()
-	injectCefBridge(rw)
-	if rw.body.String() != before {
+	rw := newCefResponseWriter(http.MethodGet, nil)
+	rw.Header().Set("Content-Type", "text/html")
+	rw.Header().Set("Content-Encoding", "gzip")
+	const body = `<html><head></head></html>`
+	_, _ = rw.Write([]byte(body))
+	rw.finish()
+	if string(rw.body) != body {
 		t.Error("an encoded body was rewritten, which corrupts it")
 	}
 }
 
 func TestBridgeScriptIsServed(t *testing.T) {
-	rw := &cefResponseWriter{header: http.Header{}}
+	rw := newCefResponseWriter(http.MethodGet, nil)
 	if !serveCefBridge(rw, httptest.NewRequest(http.MethodGet, cefBridgePath, nil)) {
 		t.Fatal("the bridge script was not served, so the tag injected into every page 404s")
 	}
-	body := rw.body.String()
+	body := string(rw.body)
 	if !strings.Contains(body, cefInvokePath) || !strings.Contains(body, cefWindowIDHeader) {
 		t.Error("the bridge script does not post to the invoke endpoint")
 	}
@@ -112,7 +112,7 @@ func TestInvokeIsRoutedToTheWindowThatSentIt(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, cefInvokePath, strings.NewReader("wails:drag"))
 	req.Header.Set(cefWindowIDHeader, "7")
 
-	rw := &cefResponseWriter{header: http.Header{}}
+	rw := newCefResponseWriter(http.MethodGet, nil)
 	if !serveCefBridge(rw, req) {
 		t.Fatal("the invoke endpoint was not handled, so it fell through to the asset server")
 	}
@@ -136,7 +136,7 @@ func TestInvokeWithoutAWindowIsRejected(t *testing.T) {
 		if id != "" {
 			req.Header.Set(cefWindowIDHeader, id)
 		}
-		rw := &cefResponseWriter{header: http.Header{}}
+		rw := newCefResponseWriter(http.MethodGet, nil)
 		serveCefBridge(rw, req)
 		if rw.status != http.StatusBadRequest {
 			t.Errorf("a message from window id %q was accepted with status %d", id, rw.status)
@@ -152,15 +152,15 @@ func TestInvokeWithoutAWindowIsRejected(t *testing.T) {
 // Chromium withholds the bytes of a Blob, File or stream body. The page script
 // must be on every page to send them another way.
 func TestBridgeScriptSendsBlobBodiesAsBytes(t *testing.T) {
-	rw := &cefResponseWriter{header: http.Header{}}
+	rw := newCefResponseWriter(http.MethodGet, nil)
 	serveCefBridge(rw, httptest.NewRequest(http.MethodGet, cefBridgePath, nil))
-	if !strings.HasPrefix(rw.body.String(), cefBodyJS) {
+	if !strings.HasPrefix(string(rw.body), cefBodyJS) {
 		t.Error("the script that converts request bodies is not served to the page")
 	}
 }
 
 func TestIncompleteBodyIsRefused(t *testing.T) {
-	rw := newCefResponseWriter()
+	rw := newCefResponseWriter(http.MethodGet, nil)
 	refuseIncompleteCefBody(rw)
 	if rw.status != http.StatusNotImplemented {
 		t.Errorf("a body that did not arrive was answered with status %d, so the page cannot tell that it was lost", rw.status)

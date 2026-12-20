@@ -72,7 +72,8 @@ func (a *AssetServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	}
 	wrapped := newContentTypeSniffer(rw)
 	defer func() {
-		if _, err := wrapped.complete(); err != nil {
+		// A response that nobody waits for any more is not an error.
+		if _, err := wrapped.complete(); err != nil && req.Context().Err() == nil {
 			a.options.Logger.ErrorContext(req.Context(), "Error writing response data.", "uri", req.RequestURI, "error", err)
 		}
 	}()

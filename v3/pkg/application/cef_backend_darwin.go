@@ -169,6 +169,7 @@ func (c *cefApp) runMessageLoop() error {
 		C.free(unsafe.Pointer(cUniqueID))
 	}
 	C.wails_cef_run_message_loop()
+	stopCefRequests()
 	return nil
 }
 
