@@ -16,6 +16,8 @@ import (
 	"path/filepath"
 	"sync"
 	"unsafe"
+
+	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
 // This file wires Wails' platform layer onto the Chromium Embedded Framework
@@ -167,6 +169,12 @@ func (c *cefApp) runMessageLoop() error {
 		cUniqueID := C.CString(single.UniqueID)
 		C.wails_cef_listen_for_second_instance(cUniqueID)
 		C.free(unsafe.Pointer(cUniqueID))
+	}
+	// The default build reports this from its application delegate, which this
+	// backend does not have.
+	applicationEvents <- &ApplicationEvent{
+		Id:  uint(events.Mac.ApplicationDidFinishLaunching),
+		ctx: blankApplicationEventContext,
 	}
 	C.wails_cef_run_message_loop()
 	stopCefRequests()

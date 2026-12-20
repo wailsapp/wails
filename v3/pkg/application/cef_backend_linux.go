@@ -186,6 +186,12 @@ func (c *cefApp) runMessageLoop() error {
 	if err := c.initBrowserLayer(); err != nil {
 		return err
 	}
+	// The default build reports this from the GTK application's startup, which
+	// this backend does not use.
+	applicationEvents <- &ApplicationEvent{
+		Id:  uint(events.Linux.ApplicationStartup),
+		ctx: blankApplicationEventContext,
+	}
 	C.wails_cef_run_message_loop()
 	stopCefRequests()
 	// The loop only returns once the application is quitting, and CEF has to be
