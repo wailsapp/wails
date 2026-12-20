@@ -253,8 +253,8 @@ Also on macOS:
 
 - application-level events, such as activation and theme changes (window
   events work)
-- `SetResizable`, `SetHTML`, a window's own menu, and the menu bar calls (these
-  work on Linux)
+- `SetResizable`, a window's own menu, and the menu bar calls (these work on
+  Linux)
 
 Request bodies and running copies behave differently from the system webview:
 
@@ -269,6 +269,14 @@ Request bodies and running copies behave differently from the system webview:
 - When two copies of the application run at the same time, each has its own
   cookies and local storage, because Chromium allows one process for each
   profile directory. Use the `SingleInstance` option if only one copy must run.
+- All windows that show the application's own pages share one zoom level.
+  `SetZoom` and the `Zoom` option of one window change the others too. The
+  application starts at 100%, whatever the zoom was when it last ran.
+- The first page of a window made with `HTML`, or after `SetHTML`, has the
+  address `/?wails-window-html=<window id>`. Relative URLs in it go to the
+  application's assets.
+- Under XWayland on the Weston compositor, `document.hasFocus()` is false in a
+  window that has the focus. Other Wayland desktops have not been tested.
 
 Other features work as on the system webview: bindings, events, window events,
 key bindings, dialogs, menus, context menus, file drops, frameless windows and

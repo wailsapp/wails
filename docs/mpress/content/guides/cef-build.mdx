@@ -341,8 +341,8 @@ the same set, so this is not somewhere Linux lags behind it.
 
 
 Everything the macOS backend does, this one now does too. Where the two differ,
-Linux is ahead: `SetResizable`, `SetHTML`, a window's own menu and the menu bar
-calls all work here and are no-ops on macOS.
+Linux is ahead: `SetResizable`, a window's own menu and the menu bar calls all
+work here and are no-ops on macOS.
 
 File drops are accepted by GTK rather than by the browser, which is the one
 place this backend cannot do what macOS does. A file dropped on the browser's
@@ -409,18 +409,18 @@ These are not wired up yet and are no-ops or return an error:
 
 - Global shortcuts and autostart, both of which fall through to the unsupported
   implementations
-- Application-level events - the window's own events are reported, but
-  application activation, theme changes and the like are not
+- Application-level events - the window's own events and `ApplicationStarted`
+  are reported, but application activation, theme changes and the like are not
 - Printing
 - Window properties that the normal build can change after the window exists:
   resizable, enabled, content protection, ignore-mouse-events, the individual
-  title bar button states, attaching a modal window, and `SetHTML`
+  title bar button states, and attaching a modal window
 - `SetIcon` and the system accent colour
 - `CenterOnScreen` ignores the screen it is given and centres on the current
   one, and a window's relative position is reported as its absolute position.
   Neither is visible on a single display
 
-Two things behave differently from the system webview on every platform:
+These behave differently from the system webview on every platform:
 
 - Chromium does not give the application the contents of a `Blob`, `File`,
   `FormData` or stream request body. A script that Wails adds to every page it
@@ -433,6 +433,12 @@ Two things behave differently from the system webview on every platform:
 - When two copies of the application run at the same time, each has its own
   cookies and local storage, because Chromium allows one process for each
   profile directory. Use the `SingleInstance` option if only one copy must run.
+- All windows that show the application's own pages share one zoom level.
+  `SetZoom` and the `Zoom` option of one window change the others too. The
+  application starts at 100%, whatever the zoom was when it last ran.
+- The first page of a window made with `HTML`, or after `SetHTML`, has the
+  address `/?wails-window-html=<window id>`. Relative URLs in it go to the
+  application's assets.
 
 Some things that look missing are not: the window's programmatic edit calls -
 `Cut`, `Copy`, `Paste`, `Undo`, `Redo`, `SelectAll` - along with the menu bar
