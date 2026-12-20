@@ -10,12 +10,7 @@
 #include "cef_shim_darwin.h"
 
 #include "include/capi/cef_app_capi.h"
-#include "include/capi/cef_browser_capi.h"
-#include "include/capi/cef_client_capi.h"
 #include "include/capi/cef_frame_capi.h"
-#include "include/capi/cef_life_span_handler_capi.h"
-#include "include/capi/cef_keyboard_handler_capi.h"
-#include "include/capi/cef_load_handler_capi.h"
 
 // The same window event identifiers the system webview backend reports, so an
 // application listening for them behaves the same either way.
@@ -27,9 +22,7 @@
 // Implemented in Go.
 extern void goCefMainThreadCallback(unsigned int id);
 extern void goCefContextInitialized(void);
-extern void goCefBrowserCreated(unsigned int window_id);
 extern void goCefWindowShouldClose(unsigned int window_id);
-extern void goCefLoadEnd(unsigned int window_id);
 extern void goCefScreensChanged(void);
 extern void goCefDragEnter(unsigned int window_id, char** paths, int count);
 extern void goCefWindowEvent(unsigned int window_id, unsigned int event_id);
@@ -62,9 +55,8 @@ void wails_cef_browser_set_focus(void* handle, int focus);
 @end
 
 typedef struct {
+  wails_window_base_t base;
   NSWindow* window;
-  cef_browser_t* browser;
-  unsigned int window_id;
   // transparent asks for a browser with no background of its own, so that a
   // backdrop behind it shows through.
   int transparent;
@@ -157,7 +149,7 @@ void wails_cef_listen_for_second_instance(const char* unique_id) {
 
 @implementation WailsCefWindowDelegate
 - (BOOL)windowShouldClose:(NSWindow*)sender {
-  goCefWindowShouldClose(win->window_id);
+  goCefWindowShouldClose(win->base.window_id);
   return NO;  // Wails decides whether the window actually closes.
 }
 // AppKit reports the window's life through its delegate; the system webview
@@ -165,125 +157,58 @@ void wails_cef_listen_for_second_instance(const char* unique_id) {
 // gets nothing from a CEF build without them.
 - (void)windowDidBecomeKey:(NSNotification*)note {
   wails_cef_browser_set_focus(win, 1);
-  goCefWindowEvent(win->window_id, EventWindowDidBecomeKey);
+  goCefWindowEvent(win->base.window_id, EventWindowDidBecomeKey);
 }
 - (void)windowDidResignKey:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidResignKey);
+  goCefWindowEvent(win->base.window_id, EventWindowDidResignKey);
 }
 - (void)windowDidBecomeMain:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidBecomeMain);
+  goCefWindowEvent(win->base.window_id, EventWindowDidBecomeMain);
 }
 - (void)windowDidResignMain:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidResignMain);
+  goCefWindowEvent(win->base.window_id, EventWindowDidResignMain);
 }
 - (void)windowDidResize:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidResize);
+  goCefWindowEvent(win->base.window_id, EventWindowDidResize);
 }
 - (void)windowDidMove:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidMove);
+  goCefWindowEvent(win->base.window_id, EventWindowDidMove);
 }
 - (void)windowDidMiniaturize:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidMiniaturize);
+  goCefWindowEvent(win->base.window_id, EventWindowDidMiniaturize);
 }
 - (void)windowDidDeminiaturize:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidDeminiaturize);
+  goCefWindowEvent(win->base.window_id, EventWindowDidDeminiaturize);
 }
 - (void)windowDidEnterFullScreen:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidEnterFullScreen);
+  goCefWindowEvent(win->base.window_id, EventWindowDidEnterFullScreen);
 }
 - (void)windowDidExitFullScreen:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidExitFullScreen);
+  goCefWindowEvent(win->base.window_id, EventWindowDidExitFullScreen);
 }
 - (void)windowDidChangeScreen:(NSNotification*)note {
-  goCefWindowEvent(win->window_id, EventWindowDidChangeScreen);
+  goCefWindowEvent(win->base.window_id, EventWindowDidChangeScreen);
 }
 - (void)windowDidChangeOcclusionState:(NSNotification*)note {
   BOOL visible = ([win->window occlusionState] & NSWindowOcclusionStateVisible) != 0;
-  goCefWindowEvent(win->window_id, EventWindowDidChangeOcclusionState);
-  goCefWindowEvent(win->window_id, visible ? EventWindowShow : EventWindowHide);
+  goCefWindowEvent(win->base.window_id, EventWindowDidChangeOcclusionState);
+  goCefWindowEvent(win->base.window_id, visible ? EventWindowShow : EventWindowHide);
 }
 @end
-
-#pragma mark - reference counting
 
 // wails_cef_clear_page_background makes the page's own default background
 // transparent, which CEF's settings cannot do for a windowed browser: they
 // fall back to opaque white. The DevTools method is sent in process; no
 // debugging port is opened.
-static void wails_cef_clear_page_background(wails_window_t* win) {
-  if (win->browser == NULL) return;
-  cef_browser_host_t* host = win->browser->get_host(win->browser);
+static void wails_cef_clear_page_background(wails_window_base_t* win) {
+  if (!((wails_window_t*)win)->transparent) return;
+  cef_browser_host_t* host = wails_window_host(win);
   if (host == NULL) return;
   static const char msg[] =
       "{\"id\":1,\"method\":\"Emulation.setDefaultBackgroundColorOverride\","
       "\"params\":{\"color\":{\"r\":0,\"g\":0,\"b\":0,\"a\":0}}}";
   host->send_dev_tools_message(host, msg, sizeof(msg) - 1);
   host->base.release(&host->base);
-}
-
-#pragma mark - life span handler
-
-typedef struct {
-  cef_life_span_handler_t base;
-  int ref_count;
-  wails_window_t* win;
-} wails_life_span_t;
-
-REFCOUNT_IMPL(life_span, wails_life_span_t, free)
-
-static void CEF_CALLBACK life_span_on_after_created(
-    cef_life_span_handler_t* self, cef_browser_t* browser) {
-  wails_life_span_t* h = (wails_life_span_t*)self;
-  // The window keeps the reference this callback was given, and gives it back
-  // when it is destroyed.
-  h->win->browser = browser;
-  if (h->win->transparent) {
-    wails_cef_clear_page_background(h->win);
-  }
-  goCefBrowserCreated(h->win->window_id);
-}
-
-static wails_life_span_t* life_span_create(wails_window_t* win) {
-  wails_life_span_t* h =
-      (wails_life_span_t*)calloc(1, sizeof(wails_life_span_t));
-  REFCOUNT_INIT(life_span, h, sizeof(cef_life_span_handler_t))
-  h->win = win;
-  h->base.on_after_created = life_span_on_after_created;
-  return h;
-}
-
-
-#pragma mark - load handler
-
-typedef struct {
-  cef_load_handler_t base;
-  int ref_count;
-  wails_window_t* win;
-} wails_load_handler_t;
-
-REFCOUNT_IMPL(load_handler, wails_load_handler_t, free)
-
-static void CEF_CALLBACK load_handler_on_load_end(cef_load_handler_t* self,
-                                                  cef_browser_t* browser,
-                                                  cef_frame_t* frame,
-                                                  int httpStatusCode) {
-  wails_load_handler_t* h = (wails_load_handler_t*)self;
-  // Only the main frame signals that the page, and with it the Wails
-  // JavaScript runtime, has finished loading.
-  if (frame != NULL && frame->is_main(frame)) {
-    goCefLoadEnd(h->win->window_id);
-  }
-  CEF_RELEASE(frame);
-  CEF_RELEASE(browser);
-}
-
-static wails_load_handler_t* load_handler_create(wails_window_t* win) {
-  wails_load_handler_t* h =
-      (wails_load_handler_t*)calloc(1, sizeof(wails_load_handler_t));
-  REFCOUNT_INIT(load_handler, h, sizeof(cef_load_handler_t))
-  h->win = win;
-  h->base.on_load_end = load_handler_on_load_end;
-  return h;
 }
 
 #pragma mark - drag handler
@@ -294,7 +219,12 @@ typedef struct {
   wails_window_t* win;
 } wails_drag_handler_t;
 
-REFCOUNT_IMPL(drag_handler, wails_drag_handler_t, free)
+static void drag_handler_destroy(wails_drag_handler_t* h) {
+  wails_window_unref(&h->win->base);
+  free(h);
+}
+
+REFCOUNT_IMPL(drag_handler, wails_drag_handler_t, drag_handler_destroy)
 
 // Called when a drag enters the browser. The file paths are only available
 // here - the DOM drop event carries File objects without a path - so hand them
@@ -329,7 +259,7 @@ static int CEF_CALLBACK drag_handler_on_drag_enter(cef_drag_handler_t* self,
   }
   cef_string_list_free(names);
 
-  goCefDragEnter(h->win->window_id, paths, (int)count);
+  goCefDragEnter(h->win->base.window_id, paths, (int)count);
 
   for (size_t i = 0; i < count; i++) {
     free(paths[i]);
@@ -339,13 +269,14 @@ static int CEF_CALLBACK drag_handler_on_drag_enter(cef_drag_handler_t* self,
   return 0;
 }
 
-static wails_drag_handler_t* drag_handler_create(wails_window_t* win) {
+static cef_drag_handler_t* drag_handler_create(wails_window_t* win) {
   wails_drag_handler_t* h =
       (wails_drag_handler_t*)calloc(1, sizeof(wails_drag_handler_t));
   REFCOUNT_INIT(drag_handler, h, sizeof(cef_drag_handler_t))
   h->win = win;
+  wails_window_ref(&win->base);
   h->base.on_drag_enter = drag_handler_on_drag_enter;
-  return h;
+  return &h->base;
 }
 
 #pragma mark - keyboard handler
@@ -356,7 +287,12 @@ typedef struct {
   wails_window_t* win;
 } wails_keyboard_handler_t;
 
-REFCOUNT_IMPL(keyboard_handler, wails_keyboard_handler_t, free)
+static void keyboard_handler_destroy(wails_keyboard_handler_t* h) {
+  wails_window_unref(&h->win->base);
+  free(h);
+}
+
+REFCOUNT_IMPL(keyboard_handler, wails_keyboard_handler_t, keyboard_handler_destroy)
 
 // Key bindings are dispatched from on_key_event rather than on_pre_key_event
 // so that the page gets first refusal, which is what the system webview
@@ -387,7 +323,7 @@ static int CEF_CALLBACK keyboard_handler_on_key_event(
   int has_character = characters.length > 0;
   unichar character = has_character ? [characters characterAtIndex:0] : 0;
 
-  goCefKeyDown(h->win->window_id, (unsigned short)[ns_event keyCode],
+  goCefKeyDown(h->win->base.window_id, (unsigned short)[ns_event keyCode],
                (unsigned long)[ns_event modifierFlags], (unsigned int)character,
                has_character);
 
@@ -396,76 +332,21 @@ static int CEF_CALLBACK keyboard_handler_on_key_event(
   return 0;
 }
 
-static wails_keyboard_handler_t* keyboard_handler_create(wails_window_t* win) {
+static cef_keyboard_handler_t* keyboard_handler_create(wails_window_t* win) {
   wails_keyboard_handler_t* h = (wails_keyboard_handler_t*)calloc(
       1, sizeof(wails_keyboard_handler_t));
   REFCOUNT_INIT(keyboard_handler, h, sizeof(cef_keyboard_handler_t))
   h->win = win;
+  wails_window_ref(&win->base);
   h->base.on_key_event = keyboard_handler_on_key_event;
-  return h;
-}
-
-#pragma mark - client
-
-typedef struct {
-  cef_client_t base;
-  int ref_count;
-  wails_life_span_t* life_span;
-  wails_load_handler_t* load_handler;
-  wails_drag_handler_t* drag_handler;
-  wails_keyboard_handler_t* keyboard_handler;
-} wails_client_t;
-
-REFCOUNT_IMPL(client, wails_client_t, free)
-
-static cef_life_span_handler_t* CEF_CALLBACK client_get_life_span_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->life_span->base.base.add_ref(&c->life_span->base.base);
-  return &c->life_span->base;
-}
-
-static cef_load_handler_t* CEF_CALLBACK client_get_load_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->load_handler->base.base.add_ref(&c->load_handler->base.base);
-  return &c->load_handler->base;
-}
-
-static cef_drag_handler_t* CEF_CALLBACK client_get_drag_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->drag_handler->base.base.add_ref(&c->drag_handler->base.base);
-  return &c->drag_handler->base;
-}
-
-static cef_keyboard_handler_t* CEF_CALLBACK client_get_keyboard_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->keyboard_handler->base.base.add_ref(&c->keyboard_handler->base.base);
-  return &c->keyboard_handler->base;
+  return &h->base;
 }
 
 static cef_client_t* client_create(wails_window_t* win) {
-  wails_client_t* c = (wails_client_t*)calloc(1, sizeof(wails_client_t));
-  REFCOUNT_INIT(client, c, sizeof(cef_client_t))
-  c->life_span = life_span_create(win);
-  c->load_handler = load_handler_create(win);
-  c->drag_handler = drag_handler_create(win);
-  c->keyboard_handler = keyboard_handler_create(win);
-  c->base.get_life_span_handler = client_get_life_span_handler;
-  c->base.get_load_handler = client_get_load_handler;
-  c->base.get_drag_handler = client_get_drag_handler;
-  c->base.get_keyboard_handler = client_get_keyboard_handler;
-  return &c->base;
+  return wails_client_create(&win->base, drag_handler_create(win),
+                             keyboard_handler_create(win));
 }
 
-
-#pragma mark - scheme handler
-
-// WAILS_SCHEME serves the application's assets. Using a custom scheme rather
-// than a loopback HTTP listener keeps the asset server, and with it every bound
-// Go method behind /wails/runtime, unreachable from outside this process.
 #pragma mark - browser process handler and app
 
 typedef struct {
@@ -626,9 +507,6 @@ int wails_cef_initialize(int argc, char** argv, const char* framework_dir,
   return cef_initialize(&main_args, &settings, app_create(), NULL);
 }
 
-void wails_cef_run_message_loop(void) { cef_run_message_loop(); }
-void wails_cef_quit_message_loop(void) { cef_quit_message_loop(); }
-void wails_cef_shutdown(void) { cef_shutdown(); }
 
 void wails_cef_dispatch(unsigned int id) {
   // Blocks posted to the main dispatch queue are not delivered while AppKit
@@ -643,10 +521,28 @@ void wails_cef_dispatch(unsigned int id) {
 
 #pragma mark - windows
 
+// close_native closes the window. CEF destroys the browser when its view is
+// deallocated, so the view is taken out here: AppKit can keep the window alive
+// for some time after this, for an animation.
+static void close_native(wails_window_base_t* base) {
+  wails_window_t* pw = (wails_window_t*)base;
+  if (pw->window == nil) return;
+  NSWindow* window = pw->window;
+  pw->window = nil;
+  @autoreleasepool {
+    [window close];
+    [[window contentView] setSubviews:@[]];
+    [window release];
+  }
+}
+
 void* wails_cef_window_create(unsigned int window_id, int width, int height,
                               const char* title, int frameless, int resizable) {
   wails_window_t* pw = (wails_window_t*)calloc(1, sizeof(wails_window_t));
-  pw->window_id = window_id;
+  pw->base.ref_count = 1;
+  pw->base.window_id = window_id;
+  pw->base.close_native = close_native;
+  pw->base.browser_created = wails_cef_clear_page_background;
 
   NSUInteger style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
                      NSWindowStyleMaskMiniaturizable;
@@ -701,36 +597,18 @@ int wails_cef_browser_create(void* handle, const char* url) {
   window_info.bounds.height = (int)bounds.size.height;
   window_info.runtime_style = CEF_RUNTIME_STYLE_ALLOY;
 
-  cef_browser_settings_t browser_settings = {0};
-  browser_settings.size = sizeof(cef_browser_settings_t);
-
-  cef_string_t cef_url = {0};
-  set_str(&cef_url, url);
-
-  // Asynchronous creation; on_after_created delivers the browser.
-  int ok = cef_browser_host_create_browser(&window_info, client_create(pw),
-                                           &cef_url, &browser_settings, NULL,
-                                           NULL);
-  cef_string_clear(&cef_url);
-  return ok;
+  return wails_window_create_browser(&pw->base, &window_info, client_create(pw),
+                                     url);
 }
 
 void wails_cef_window_destroy(void* handle) {
   wails_window_t* pw = (wails_window_t*)handle;
   if (pw == NULL) return;
-  if (pw->browser != NULL) {
-    cef_browser_host_t* host = pw->browser->get_host(pw->browser);
-    if (host != NULL) {
-      host->close_browser(host, 1);
-      host->base.release(&host->base);
-    }
-    pw->browser->base.release(&pw->browser->base);
-    pw->browser = NULL;
-  }
+  id delegate = [pw->window delegate];
   [pw->window setDelegate:nil];
-  [pw->window close];
-  pw->window = nil;
-  free(pw);
+  [delegate release];
+  if (pw->base.creating) [pw->window orderOut:nil];
+  wails_window_release(&pw->base);
 }
 
 void wails_cef_window_set_title(void* handle, const char* title) {
@@ -796,14 +674,10 @@ void wails_cef_window_center(void* handle) {
 // whenever the application is not frontmost - which is exactly the state a
 // window is in while a file is dragged onto it from Finder.
 static void wails_cef_notify_visible(wails_window_t* pw, int visible) {
-  if (pw == NULL || pw->browser == NULL) {
-    return;
-  }
-  cef_browser_host_t* host = pw->browser->get_host(pw->browser);
-  if (host == NULL) {
-    return;
-  }
+  cef_browser_host_t* host = wails_window_host((wails_window_base_t*)pw);
+  if (host == NULL) return;
   host->set_focus(host, visible);
+  CEF_RELEASE(host);
 }
 
 void wails_cef_window_show(void* handle) {
@@ -1003,7 +877,7 @@ unsigned int wails_cef_current_window_id(void) {
     // wails_cef_window_create carry our delegate and therefore an ID.
     id delegateObj = [window delegate];
     if ([delegateObj isKindOfClass:[WailsCefWindowDelegate class]]) {
-      result = ((WailsCefWindowDelegate*)delegateObj)->win->window_id;
+      result = ((WailsCefWindowDelegate*)delegateObj)->win->base.window_id;
     }
   };
   if ([NSThread isMainThread]) {
@@ -1029,9 +903,9 @@ int wails_cef_is_dark_mode(void) {
 
 void wails_cef_browser_load_url(void* handle, const char* url) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
+  if (pw == NULL || pw->base.browser == NULL) return;
 
-  cef_frame_t* frame = pw->browser->get_main_frame(pw->browser);
+  cef_frame_t* frame = pw->base.browser->get_main_frame(pw->base.browser);
   if (frame == NULL) return;
 
   cef_string_t cef_url = {0};
@@ -1043,9 +917,9 @@ void wails_cef_browser_load_url(void* handle, const char* url) {
 
 void wails_cef_exec_js(void* handle, const char* code) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
+  if (pw == NULL || pw->base.browser == NULL) return;
 
-  cef_frame_t* frame = pw->browser->get_main_frame(pw->browser);
+  cef_frame_t* frame = pw->base.browser->get_main_frame(pw->base.browser);
   if (frame == NULL) return;
 
   cef_string_t cef_code = {0};
@@ -1058,19 +932,19 @@ void wails_cef_exec_js(void* handle, const char* code) {
 
 void wails_cef_reload(void* handle, int ignore_cache) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
+  if (pw == NULL || pw->base.browser == NULL) return;
   if (ignore_cache) {
-    pw->browser->reload_ignore_cache(pw->browser);
+    pw->base.browser->reload_ignore_cache(pw->base.browser);
   } else {
-    pw->browser->reload(pw->browser);
+    pw->base.browser->reload(pw->base.browser);
   }
 }
 
 void wails_cef_open_devtools(void* handle) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
+  if (pw == NULL || pw->base.browser == NULL) return;
 
-  cef_browser_host_t* host = pw->browser->get_host(pw->browser);
+  cef_browser_host_t* host = pw->base.browser->get_host(pw->base.browser);
   if (host == NULL) return;
 
   cef_window_info_t window_info = {0};
@@ -1087,9 +961,9 @@ void wails_cef_open_devtools(void* handle) {
 
 double wails_cef_get_zoom(void* handle) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return 1.0;
+  if (pw == NULL || pw->base.browser == NULL) return 1.0;
 
-  cef_browser_host_t* host = pw->browser->get_host(pw->browser);
+  cef_browser_host_t* host = pw->base.browser->get_host(pw->base.browser);
   if (host == NULL) return 1.0;
   double level = host->get_zoom_level(host);
   host->base.release(&host->base);
@@ -1098,9 +972,9 @@ double wails_cef_get_zoom(void* handle) {
 
 void wails_cef_set_zoom(void* handle, double level) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
+  if (pw == NULL || pw->base.browser == NULL) return;
 
-  cef_browser_host_t* host = pw->browser->get_host(pw->browser);
+  cef_browser_host_t* host = pw->base.browser->get_host(pw->base.browser);
   if (host == NULL) return;
   host->set_zoom_level(host, level);
   host->base.release(&host->base);

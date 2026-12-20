@@ -22,7 +22,9 @@ int wails_cef_initialize(int argc, char** argv, const char* subprocess_path,
                          const char* cache_path, int devtools,
                          const char* log_file);
 void wails_cef_run_message_loop(void);
-void wails_cef_quit_message_loop(void);
+// wails_cef_quit_message_loop ends the loop when every browser has gone, or at
+// once if force is set. The application's windows must be closed first.
+void wails_cef_quit_message_loop(int force);
 void wails_cef_shutdown(void);
 
 // wails_cef_init_application starts GTK. Wails creates windows during startup,
@@ -47,12 +49,13 @@ void wails_cef_set_event_ids(unsigned int did_resize, unsigned int focus_in,
 // will be parented to, and returns the handle the calls below take.
 void* wails_cef_window_create(unsigned int window_id, int width, int height,
                               const char* title, int frameless);
-void wails_cef_window_release(void* win);
+// wails_cef_window_destroy closes the window and its browser. The handle must
+// not be used after it.
+void wails_cef_window_destroy(void* win);
 
 // wails_cef_browser_create attaches a browser to the window's X child.
 // Creation is asynchronous; goCefBrowserCreated reports it.
 int wails_cef_browser_create(void* win, const char* url);
-void wails_cef_browser_destroy(void* win);
 void wails_cef_browser_set_focus(void* win, int focus);
 
 // --- window properties ----------------------------------------------------
@@ -95,7 +98,6 @@ void wails_cef_window_focus(void* win);
 int wails_cef_window_is_focused(void* win);
 void wails_cef_window_set_background_colour(void* win, int r, int g, int b,
                                             int a);
-void wails_cef_window_close(void* win);
 // wails_cef_window_xid returns the toplevel's X window id, which is what the
 // public NativeWindow handle exposes on this platform.
 unsigned long wails_cef_window_xid(void* win);

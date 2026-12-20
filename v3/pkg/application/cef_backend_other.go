@@ -20,7 +20,7 @@ func (c *cefApp) initBrowserLayer() error { return errCefUnsupported }
 
 func (c *cefApp) runMessageLoop() error { return errCefUnsupported }
 
-func (c *cefApp) shutdownBrowserLayer() {}
+func (c *cefApp) quitMessageLoop(force bool) {}
 
 // dispatchOnMainThread queues a main-thread function-store ID. Nothing drains
 // the queue on these platforms because the message loop never starts.

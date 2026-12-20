@@ -283,6 +283,9 @@ func (w *cefWebviewWindow) run() {
 
 // createBrowser attaches a CEF browser to the window. Main thread only.
 func (w *cefWebviewWindow) createBrowser() {
+	if w.handle == nil {
+		return // closed while it waited for CEF
+	}
 	startURL, err := assetserver.GetStartURL(w.parent.options.URL)
 	if err != nil {
 		w.parent.Error("cef: cannot resolve start URL: %s", err)
@@ -466,14 +469,16 @@ func (w *cefWebviewWindow) wndProc(msg uint32, wParam, lParam uintptr) uintptr {
 			w.parent.emit(events.Windows.WindowClosing)
 			return 0
 		}
-		w.releaseBrowser()
-		w.unregister()
-		return w32.DefWindowProc(w.hwnd, w32.WM_CLOSE, 0, 0)
+		w.destroy()
+		return 0
 
 	case w32.WM_DESTROY:
-		w.releaseBrowser()
-		w.destroyMenus()
-		w.unregister()
+		// destroy() gives the handle up before it comes here, so this is a
+		// window that something else destroys.
+		if w.handle != nil {
+			C.wails_cef_window_gone(w.handle)
+			w.destroy()
+		}
 
 	case w32.WM_SETFOCUS:
 		// Focus arrives at the frame window; hand it to the browser, which is
@@ -609,15 +614,6 @@ func (w *cefWebviewWindow) wndProc(msg uint32, wParam, lParam uintptr) uintptr {
 		w.parent.emit(events.Windows.WindowDPIChanged)
 	}
 	return w32.DefWindowProc(w.hwnd, msg, wParam, lParam)
-}
-
-// releaseBrowser closes the browser attached to this window, if there is one.
-// Safe to call more than once: the shim ignores a window with no browser.
-func (w *cefWebviewWindow) releaseBrowser() {
-	if w.handle != nil {
-		C.wails_cef_browser_destroy(w.handle)
-	}
-	w.browserReady = false
 }
 
 // unregister forgets the window, so a message arriving after it has gone does
@@ -811,18 +807,19 @@ func (w *cefWebviewWindow) isNormal() bool {
 	return !w.isMinimised() && !w.isMaximised() && !w.isFullscreen()
 }
 
+// destroy destroys the window and everything that belongs to it. Safe to call
+// more than once.
 func (w *cefWebviewWindow) destroy() {
-	w.releaseBrowser()
+	if w.handle == nil {
+		return
+	}
+	handle := w.handle
+	w.handle = nil
+	w.browserReady = false
+	C.wails_cef_window_destroy(handle)
+	w.destroyMenus()
 	w.unregister()
-
-	if w.hwnd != 0 {
-		w32.DestroyWindow(w.hwnd)
-		w.hwnd = 0
-	}
-	if w.handle != nil {
-		C.wails_cef_window_release(w.handle)
-		w.handle = nil
-	}
+	w.hwnd = 0
 }
 
 // close asks the window to close by the same route the close button takes, so

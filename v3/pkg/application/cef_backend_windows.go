@@ -323,9 +323,17 @@ func (c *cefApp) runMessageLoop() error {
 	return nil
 }
 
-// shutdownBrowserLayer stops the CEF message loop.
-func (c *cefApp) shutdownBrowserLayer() {
-	InvokeAsync(func() { C.wails_cef_quit_message_loop() })
+// quitMessageLoop ends the CEF message loop once every browser has gone, or at
+// once if force is set. Main thread only.
+func (c *cefApp) quitMessageLoop(force bool) {
+	C.wails_cef_quit_message_loop(cefBool(force))
+}
+
+func cefBool(v bool) C.int {
+	if v {
+		return 1
+	}
+	return 0
 }
 
 // --- callbacks from CEF ---------------------------------------------------
@@ -348,6 +356,16 @@ func goCefBrowserCreated(windowID C.uint) {
 		return
 	}
 	w.onBrowserCreated()
+}
+
+//export goCefWindowShouldClose
+func goCefWindowShouldClose(windowID C.uint) {
+	w := cefWindowByID(uint(windowID))
+	if w == nil {
+		return
+	}
+	// Route through Wails so that cancellable close events are honoured.
+	go w.parent.Close()
 }
 
 //export goCefLoadEnd

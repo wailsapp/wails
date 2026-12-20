@@ -23,6 +23,10 @@
 #include <string.h>
 
 #include "include/capi/cef_base_capi.h"
+#include "include/capi/cef_browser_capi.h"
+#include "include/capi/cef_client_capi.h"
+#include "include/capi/cef_drag_handler_capi.h"
+#include "include/capi/cef_keyboard_handler_capi.h"
 #include "include/internal/cef_string.h"
 
 // --- strings --------------------------------------------------------------
@@ -81,6 +85,57 @@ static inline void set_str(cef_string_t* dest, const char* src) {
   (obj)->base.base.release = prefix##_release;         \
   (obj)->base.base.has_one_ref = prefix##_has_one_ref; \
   (obj)->base.base.has_at_least_one_ref = prefix##_has_at_least_one_ref;
+
+// --- windows and their browsers (cef_shim_browser.c) -----------------------
+
+// The part of a window that is the same on every platform. Each shim's
+// wails_window_t starts with one, so a pointer to either is a pointer to both.
+//
+// Go and every handler given to CEF hold a reference. CEF keeps the handlers
+// for as long as the browser lives, which is longer than the window is open, so
+// a callback can arrive for a window that Go has closed. released says so.
+//
+// Except for the reference count, all of it belongs to the main thread.
+typedef struct wails_window_base {
+  int ref_count;
+  unsigned int window_id;
+  cef_browser_t* browser;  // NULL until on_after_created, and after the close
+  int creating;            // CEF was asked for a browser, and has not made it
+  int released;            // Go closed the window
+  // close_native destroys the native window, and the browser's window in it.
+  // On macOS and Windows that makes CEF destroy the browser. CEF on Linux does
+  // not notice. There browser_first is set: the browser is closed first, and
+  // the native window when it has gone.
+  void (*close_native)(struct wails_window_base* win);
+  int browser_first;
+  // browser_created runs before Go hears of the browser. It can be NULL.
+  void (*browser_created)(struct wails_window_base* win);
+} wails_window_base_t;
+
+void wails_window_ref(wails_window_base_t* win);
+void wails_window_unref(wails_window_base_t* win);
+
+// wails_window_create_browser asks CEF for the window's browser. It takes over
+// the caller's reference to client. It returns 0 if CEF refused.
+int wails_window_create_browser(wails_window_base_t* win,
+                                const cef_window_info_t* window_info,
+                                cef_client_t* client, const char* url);
+
+// wails_window_release closes the window and gives back Go's reference. The
+// native window can stay for a moment, so the caller hides it. For example, CEF
+// must not be left with a parent that is gone while it makes the browser.
+void wails_window_release(wails_window_base_t* win);
+
+// wails_window_host returns the host of the window's browser with a reference
+// that the caller gives back, or NULL.
+cef_browser_host_t* wails_window_host(wails_window_base_t* win);
+
+// wails_client_create makes the client of a window's browser, with the handlers
+// that every platform needs. The other two can be NULL, and the client takes
+// over the caller's reference to them.
+cef_client_t* wails_client_create(wails_window_base_t* win,
+                                  cef_drag_handler_t* drag_handler,
+                                  cef_keyboard_handler_t* keyboard_handler);
 
 // --- scheme handler (cef_shim_scheme.c) -----------------------------------
 

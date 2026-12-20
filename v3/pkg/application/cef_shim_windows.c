@@ -10,91 +10,21 @@
 #include "cef_shim_windows.h"
 
 #include "include/capi/cef_app_capi.h"
-#include "include/capi/cef_browser_capi.h"
-#include "include/capi/cef_client_capi.h"
-#include "include/capi/cef_drag_handler_capi.h"
 #include "include/capi/cef_frame_capi.h"
-#include "include/capi/cef_keyboard_handler_capi.h"
-#include "include/capi/cef_life_span_handler_capi.h"
-#include "include/capi/cef_load_handler_capi.h"
 #include "include/cef_api_hash.h"
 
 // Implemented in Go.
 extern void goCefContextInitialized(void);
-extern void goCefBrowserCreated(unsigned int window_id);
-extern void goCefLoadEnd(unsigned int window_id);
 extern void goCefKeyDown(unsigned int window_id, unsigned int vkey, int ctrl,
                          int alt, int shift, int super);
 extern void goCefDragEnter(unsigned int window_id, char** paths, int count);
 
 typedef struct {
-  HWND hwnd;               // the window Go created, which hosts the browser
-  cef_browser_t* browser;  // NULL until on_after_created
-  unsigned int window_id;
+  wails_window_base_t base;
+  HWND hwnd;  // the window Go created, which hosts the browser
 } wails_window_t;
 
 // --- reference counting ---
-
-// --- life span handler ---
-
-typedef struct {
-  cef_life_span_handler_t base;
-  int ref_count;
-  wails_window_t* win;
-} wails_life_span_t;
-
-REFCOUNT_IMPL(life_span, wails_life_span_t, free)
-
-static void CEF_CALLBACK life_span_on_after_created(
-    cef_life_span_handler_t* self, cef_browser_t* browser) {
-  wails_life_span_t* h = (wails_life_span_t*)self;
-  // The window keeps the reference this callback was given, and gives it back
-  // when it is destroyed.
-  h->win->browser = browser;
-  goCefBrowserCreated(h->win->window_id);
-}
-
-static wails_life_span_t* life_span_create(wails_window_t* win) {
-  wails_life_span_t* h =
-      (wails_life_span_t*)calloc(1, sizeof(wails_life_span_t));
-  REFCOUNT_INIT(life_span, h, sizeof(cef_life_span_handler_t))
-  h->win = win;
-  h->base.on_after_created = life_span_on_after_created;
-  return h;
-}
-
-// --- load handler ---
-
-typedef struct {
-  cef_load_handler_t base;
-  int ref_count;
-  wails_window_t* win;
-} wails_load_handler_t;
-
-REFCOUNT_IMPL(load_handler, wails_load_handler_t, free)
-
-static void CEF_CALLBACK load_handler_on_load_end(cef_load_handler_t* self,
-                                                  cef_browser_t* browser,
-                                                  cef_frame_t* frame,
-                                                  int httpStatusCode) {
-  wails_load_handler_t* h = (wails_load_handler_t*)self;
-  // Only the main frame signals that the page, and with it the Wails
-  // JavaScript runtime, has finished loading.
-  if (frame != NULL && frame->is_main(frame)) {
-    goCefLoadEnd(h->win->window_id);
-  }
-  CEF_RELEASE(frame);
-  CEF_RELEASE(browser);
-}
-
-static wails_load_handler_t* load_handler_create(wails_window_t* win) {
-  wails_load_handler_t* h =
-      (wails_load_handler_t*)calloc(1, sizeof(wails_load_handler_t));
-  REFCOUNT_INIT(load_handler, h, sizeof(cef_load_handler_t))
-  h->win = win;
-  h->base.on_load_end = load_handler_on_load_end;
-  return h;
-}
 
 // --- keyboard handler ---
 
@@ -104,7 +34,12 @@ typedef struct {
   wails_window_t* win;
 } wails_keyboard_handler_t;
 
-REFCOUNT_IMPL(keyboard_handler, wails_keyboard_handler_t, free)
+static void keyboard_handler_destroy(wails_keyboard_handler_t* h) {
+  wails_window_unref(&h->win->base);
+  free(h);
+}
+
+REFCOUNT_IMPL(keyboard_handler, wails_keyboard_handler_t, keyboard_handler_destroy)
 
 // Key bindings are dispatched from on_key_event rather than on_pre_key_event
 // so that the page gets first refusal, which is what the system webview
@@ -126,7 +61,7 @@ static int CEF_CALLBACK keyboard_handler_on_key_event(
   // twice.
   if (event->type != KEYEVENT_RAWKEYDOWN) return 0;
 
-  goCefKeyDown(h->win->window_id, (unsigned int)event->windows_key_code,
+  goCefKeyDown(h->win->base.window_id, (unsigned int)event->windows_key_code,
                (event->modifiers & EVENTFLAG_CONTROL_DOWN) != 0,
                (event->modifiers & EVENTFLAG_ALT_DOWN) != 0,
                (event->modifiers & EVENTFLAG_SHIFT_DOWN) != 0,
@@ -137,13 +72,14 @@ static int CEF_CALLBACK keyboard_handler_on_key_event(
   return 0;
 }
 
-static wails_keyboard_handler_t* keyboard_handler_create(wails_window_t* win) {
+static cef_keyboard_handler_t* keyboard_handler_create(wails_window_t* win) {
   wails_keyboard_handler_t* h =
       (wails_keyboard_handler_t*)calloc(1, sizeof(wails_keyboard_handler_t));
   REFCOUNT_INIT(keyboard_handler, h, sizeof(cef_keyboard_handler_t))
   h->win = win;
+  wails_window_ref(&win->base);
   h->base.on_key_event = keyboard_handler_on_key_event;
-  return h;
+  return &h->base;
 }
 
 // --- drag handler ---
@@ -154,7 +90,12 @@ typedef struct {
   wails_window_t* win;
 } wails_drag_handler_t;
 
-REFCOUNT_IMPL(drag_handler, wails_drag_handler_t, free)
+static void drag_handler_destroy(wails_drag_handler_t* h) {
+  wails_window_unref(&h->win->base);
+  free(h);
+}
+
+REFCOUNT_IMPL(drag_handler, wails_drag_handler_t, drag_handler_destroy)
 
 // Called when a drag enters the browser. The file paths are only available
 // here - the DOM drop event carries File objects, which have no path - so hand
@@ -192,7 +133,7 @@ static int CEF_CALLBACK drag_handler_on_drag_enter(
   }
   cef_string_list_free(names);
 
-  goCefDragEnter(h->win->window_id, paths, (int)count);
+  goCefDragEnter(h->win->base.window_id, paths, (int)count);
 
   for (size_t i = 0; i < count; i++) {
     free(paths[i]);
@@ -205,68 +146,19 @@ static int CEF_CALLBACK drag_handler_on_drag_enter(
   return 0;
 }
 
-static wails_drag_handler_t* drag_handler_create(wails_window_t* win) {
+static cef_drag_handler_t* drag_handler_create(wails_window_t* win) {
   wails_drag_handler_t* h =
       (wails_drag_handler_t*)calloc(1, sizeof(wails_drag_handler_t));
   REFCOUNT_INIT(drag_handler, h, sizeof(cef_drag_handler_t))
   h->win = win;
+  wails_window_ref(&win->base);
   h->base.on_drag_enter = drag_handler_on_drag_enter;
-  return h;
-}
-
-// --- client ---
-
-typedef struct {
-  cef_client_t base;
-  int ref_count;
-  wails_life_span_t* life_span;
-  wails_load_handler_t* load_handler;
-  wails_keyboard_handler_t* keyboard_handler;
-  wails_drag_handler_t* drag_handler;
-} wails_client_t;
-
-REFCOUNT_IMPL(client, wails_client_t, free)
-
-static cef_life_span_handler_t* CEF_CALLBACK client_get_life_span_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->life_span->base.base.add_ref(&c->life_span->base.base);
-  return &c->life_span->base;
-}
-
-static cef_load_handler_t* CEF_CALLBACK client_get_load_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->load_handler->base.base.add_ref(&c->load_handler->base.base);
-  return &c->load_handler->base;
-}
-
-static cef_keyboard_handler_t* CEF_CALLBACK client_get_keyboard_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->keyboard_handler->base.base.add_ref(&c->keyboard_handler->base.base);
-  return &c->keyboard_handler->base;
-}
-
-static cef_drag_handler_t* CEF_CALLBACK client_get_drag_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->drag_handler->base.base.add_ref(&c->drag_handler->base.base);
-  return &c->drag_handler->base;
+  return &h->base;
 }
 
 static cef_client_t* client_create(wails_window_t* win) {
-  wails_client_t* c = (wails_client_t*)calloc(1, sizeof(wails_client_t));
-  REFCOUNT_INIT(client, c, sizeof(cef_client_t))
-  c->life_span = life_span_create(win);
-  c->load_handler = load_handler_create(win);
-  c->keyboard_handler = keyboard_handler_create(win);
-  c->drag_handler = drag_handler_create(win);
-  c->base.get_life_span_handler = client_get_life_span_handler;
-  c->base.get_load_handler = client_get_load_handler;
-  c->base.get_keyboard_handler = client_get_keyboard_handler;
-  c->base.get_drag_handler = client_get_drag_handler;
-  return &c->base;
+  return wails_client_create(&win->base, drag_handler_create(win),
+                             keyboard_handler_create(win));
 }
 
 // --- browser process handler and app ---
@@ -394,23 +286,33 @@ int wails_cef_initialize(const char* subprocess_path, const char* cache_path,
   return cef_initialize(&args, &settings, app_create(), NULL);
 }
 
-void wails_cef_run_message_loop(void) { cef_run_message_loop(); }
-void wails_cef_quit_message_loop(void) { cef_quit_message_loop(); }
-void wails_cef_shutdown(void) { cef_shutdown(); }
 
 // --- windows ---
 
+static void close_native(wails_window_base_t* base) {
+  wails_window_t* pw = (wails_window_t*)base;
+  HWND hwnd = pw->hwnd;
+  pw->hwnd = NULL;
+  if (hwnd != NULL) DestroyWindow(hwnd);
+}
+
 void* wails_cef_window_register(unsigned int window_id, void* hwnd) {
   wails_window_t* pw = (wails_window_t*)calloc(1, sizeof(wails_window_t));
-  pw->window_id = window_id;
+  pw->base.ref_count = 1;
+  pw->base.window_id = window_id;
+  pw->base.close_native = close_native;
   pw->hwnd = (HWND)hwnd;
   return pw;
 }
 
-void wails_cef_window_release(void* handle) {
+void wails_cef_window_gone(void* handle) {
+  ((wails_window_t*)handle)->hwnd = NULL;
+}
+
+void wails_cef_window_destroy(void* handle) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL) return;
-  free(pw);
+  if (pw->base.creating && pw->hwnd != NULL) ShowWindow(pw->hwnd, SW_HIDE);
+  wails_window_release(&pw->base);
 }
 
 int wails_cef_browser_create(void* handle, int width, int height,
@@ -428,37 +330,14 @@ int wails_cef_browser_create(void* handle, int width, int height,
   window_info.bounds.height = height;
   window_info.runtime_style = CEF_RUNTIME_STYLE_ALLOY;
 
-  cef_browser_settings_t browser_settings = {0};
-  browser_settings.size = sizeof(cef_browser_settings_t);
-
-  cef_string_t cef_url = {0};
-  set_str(&cef_url, url);
-
-  // Asynchronous creation; on_after_created delivers the browser.
-  int ok = cef_browser_host_create_browser(&window_info, client_create(pw),
-                                           &cef_url, &browser_settings, NULL,
-                                           NULL);
-  cef_string_clear(&cef_url);
-  return ok;
+  return wails_window_create_browser(&pw->base, &window_info, client_create(pw),
+                                     url);
 }
 
 // browser_host returns the browser's host with a reference held; the caller
 // releases it.
 static cef_browser_host_t* browser_host(wails_window_t* pw) {
-  if (pw == NULL || pw->browser == NULL) return NULL;
-  return pw->browser->get_host(pw->browser);
-}
-
-void wails_cef_browser_destroy(void* handle) {
-  wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
-  cef_browser_host_t* host = browser_host(pw);
-  if (host != NULL) {
-    host->close_browser(host, 1);
-    host->base.release(&host->base);
-  }
-  pw->browser->base.release(&pw->browser->base);
-  pw->browser = NULL;
+  return wails_window_host((wails_window_base_t*)pw);
 }
 
 void* wails_cef_browser_window(void* handle) {
@@ -489,8 +368,8 @@ void wails_cef_browser_set_focus(void* handle, int focus) {
 
 void wails_cef_browser_load_url(void* handle, const char* url) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
-  cef_frame_t* frame = pw->browser->get_main_frame(pw->browser);
+  if (pw == NULL || pw->base.browser == NULL) return;
+  cef_frame_t* frame = pw->base.browser->get_main_frame(pw->base.browser);
   if (frame == NULL) return;
   cef_string_t cef_url = {0};
   set_str(&cef_url, url);
@@ -501,8 +380,8 @@ void wails_cef_browser_load_url(void* handle, const char* url) {
 
 void wails_cef_exec_js(void* handle, const char* code) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
-  cef_frame_t* frame = pw->browser->get_main_frame(pw->browser);
+  if (pw == NULL || pw->base.browser == NULL) return;
+  cef_frame_t* frame = pw->base.browser->get_main_frame(pw->base.browser);
   if (frame == NULL) return;
   cef_string_t script = {0};
   cef_string_t url = {0};
@@ -515,11 +394,11 @@ void wails_cef_exec_js(void* handle, const char* code) {
 
 void wails_cef_reload(void* handle, int ignore_cache) {
   wails_window_t* pw = (wails_window_t*)handle;
-  if (pw == NULL || pw->browser == NULL) return;
+  if (pw == NULL || pw->base.browser == NULL) return;
   if (ignore_cache) {
-    pw->browser->reload_ignore_cache(pw->browser);
+    pw->base.browser->reload_ignore_cache(pw->base.browser);
   } else {
-    pw->browser->reload(pw->browser);
+    pw->base.browser->reload(pw->base.browser);
   }
 }
 

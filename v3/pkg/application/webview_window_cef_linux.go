@@ -170,6 +170,9 @@ func (w *cefWebviewWindow) run() {
 
 // createBrowser attaches a CEF browser to the window. Main thread only.
 func (w *cefWebviewWindow) createBrowser() {
+	if w.handle == nil {
+		return // closed while it waited for CEF
+	}
 	startURL, err := assetserver.GetStartURL(w.parent.options.URL)
 	if err != nil {
 		w.parent.Error("cef: cannot resolve start URL: %s", err)
@@ -326,10 +329,9 @@ func (w *cefWebviewWindow) close() {
 	if w.handle == nil {
 		return
 	}
-	C.wails_cef_browser_destroy(w.handle)
-	C.wails_cef_window_close(w.handle)
-	C.wails_cef_window_release(w.handle)
+	C.wails_cef_window_destroy(w.handle)
 	w.handle = nil
+	w.browserReady = false
 
 	cefWindowRegistryLock.Lock()
 	delete(cefWindowRegistry, w.parent.id)

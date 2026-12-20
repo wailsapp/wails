@@ -4,6 +4,7 @@ package application
 
 import (
 	"sync"
+	"time"
 	"unsafe"
 )
 
@@ -63,9 +64,17 @@ func (c *cefApp) destroy() {
 	c.quitOnce.Do(func() {
 		close(c.quit)
 	})
-	c.shutdownBrowserLayer()
+	// This closes the windows, which the message loop has to outlive.
 	c.app.cleanup()
+	c.quitMessageLoop(false)
+	// A browser that does not go must not keep the application alive.
+	time.AfterFunc(cefQuitTimeout, func() {
+		InvokeAsync(func() { c.quitMessageLoop(true) })
+	})
 }
+
+// cefQuitTimeout is how long the application waits for its browsers to close.
+const cefQuitTimeout = 3 * time.Second
 
 // invokeMainThreadFunction runs the queued function with the given ID.
 func invokeMainThreadFunction(id uint) {

@@ -15,7 +15,9 @@ int wails_cef_initialize(int argc, char** argv, const char* framework_dir,
                          const char* cache_path, int devtools,
                          const char* log_file);
 void wails_cef_run_message_loop(void);
-void wails_cef_quit_message_loop(void);
+// wails_cef_quit_message_loop ends the loop when every browser has gone, or at
+// once if force is set. The application's windows must be closed first.
+void wails_cef_quit_message_loop(int force);
 void wails_cef_shutdown(void);
 
 // wails_cef_dispatch schedules goCefMainThreadCallback(id) on the main thread.

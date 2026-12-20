@@ -173,9 +173,17 @@ func (c *cefApp) runMessageLoop() error {
 	return nil
 }
 
-// shutdownBrowserLayer stops the CEF message loop.
-func (c *cefApp) shutdownBrowserLayer() {
-	InvokeAsync(func() { C.wails_cef_quit_message_loop() })
+// quitMessageLoop ends the CEF message loop once every browser has gone, or at
+// once if force is set. Main thread only.
+func (c *cefApp) quitMessageLoop(force bool) {
+	C.wails_cef_quit_message_loop(cefBool(force))
+}
+
+func cefBool(v bool) C.int {
+	if v {
+		return 1
+	}
+	return 0
 }
 
 // dispatchOnMainThread schedules the stored function on the CEF UI thread,

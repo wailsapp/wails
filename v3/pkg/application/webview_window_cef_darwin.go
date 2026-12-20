@@ -151,6 +151,9 @@ func (w *cefWebviewWindow) backdropMaterial(m NSVisualEffectMaterial) int {
 
 // createBrowser attaches a CEF browser to the window. Main thread only.
 func (w *cefWebviewWindow) createBrowser() {
+	if w.handle == nil {
+		return // closed while it waited for CEF
+	}
 	startURL, err := assetserver.GetStartURL(w.parent.options.URL)
 	if err != nil {
 		w.parent.Error("cef: cannot resolve start URL: %s", err)

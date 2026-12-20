@@ -15,18 +15,12 @@
 #include "cef_shim_linux.h"
 
 #include "include/capi/cef_app_capi.h"
-#include "include/capi/cef_browser_capi.h"
-#include "include/capi/cef_client_capi.h"
 #include "include/capi/cef_command_line_capi.h"
 #include "include/capi/cef_frame_capi.h"
-#include "include/capi/cef_life_span_handler_capi.h"
-#include "include/capi/cef_load_handler_capi.h"
 #include "include/cef_api_hash.h"
 
 // Implemented in Go.
 extern void goCefContextInitialized(void);
-extern void goCefBrowserCreated(unsigned int window_id);
-extern void goCefLoadEnd(unsigned int window_id);
 extern void goCefWindowShouldClose(unsigned int window_id);
 extern void goCefWindowEvent(unsigned int window_id, unsigned int event_id);
 extern void goCefKeyDown(unsigned int window_id, unsigned int keyval,
@@ -72,13 +66,14 @@ void wails_cef_set_event_ids(unsigned int did_resize, unsigned int focus_in,
 #define WAILS_DRAG_MOVE (-1)
 
 typedef struct {
-  unsigned int window_id;
+  wails_window_base_t base;
   GtkWidget* window;   // the GTK4 toplevel
   GtkWidget* box;      // vertical: menu bar above, browser area below
   GtkWidget* menubar;  // NULL when the window has no menu
   GtkWidget* area;     // the browser's share of the window
+  GtkEventController* keys;
   Window child;        // X child window the browser is parented to
-  cef_browser_t* browser;  // NULL until on_after_created
+  Colormap colormap;   // of that window
   int width, height;
 
   // Drag state, while the window is being moved or resized by its own content.
@@ -89,6 +84,7 @@ typedef struct {
   int drag_start_y;
   int drag_start_w;
   int drag_start_h;
+  guint drag_source;  // the timer that follows the pointer, 0 if there is none
 } wails_window_t;
 
 // The X display GTK is using. CEF opens its own connection; window ids are
@@ -97,102 +93,6 @@ static Display* wails_display(void) {
   GdkDisplay* d = gdk_display_get_default();
   if (d == NULL) return NULL;
   return GDK_DISPLAY_XDISPLAY(d);
-}
-
-// --- life span handler ----------------------------------------------------
-
-typedef struct {
-  cef_life_span_handler_t base;
-  int ref_count;
-  wails_window_t* win;
-} wails_life_span_t;
-
-REFCOUNT_IMPL(life_span, wails_life_span_t, free)
-
-static void CEF_CALLBACK life_span_on_after_created(
-    cef_life_span_handler_t* self, cef_browser_t* browser) {
-  wails_life_span_t* h = (wails_life_span_t*)self;
-  // The window keeps the reference this callback was given, and gives it back
-  // when it is destroyed.
-  h->win->browser = browser;
-  goCefBrowserCreated(h->win->window_id);
-}
-
-static wails_life_span_t* life_span_create(wails_window_t* win) {
-  wails_life_span_t* h =
-      (wails_life_span_t*)calloc(1, sizeof(wails_life_span_t));
-  REFCOUNT_INIT(life_span, h, sizeof(cef_life_span_handler_t))
-  h->win = win;
-  h->base.on_after_created = life_span_on_after_created;
-  return h;
-}
-
-// --- load handler ---------------------------------------------------------
-
-typedef struct {
-  cef_load_handler_t base;
-  int ref_count;
-  wails_window_t* win;
-} wails_load_handler_t;
-
-REFCOUNT_IMPL(load_handler, wails_load_handler_t, free)
-
-static void CEF_CALLBACK load_handler_on_load_end(cef_load_handler_t* self,
-                                                  cef_browser_t* browser,
-                                                  cef_frame_t* frame,
-                                                  int httpStatusCode) {
-  wails_load_handler_t* h = (wails_load_handler_t*)self;
-  // Only the main frame signals that the page, and with it the Wails
-  // JavaScript runtime, has finished loading.
-  if (frame != NULL && frame->is_main(frame)) {
-    goCefLoadEnd(h->win->window_id);
-  }
-  CEF_RELEASE(frame);
-  CEF_RELEASE(browser);
-}
-
-static wails_load_handler_t* load_handler_create(wails_window_t* win) {
-  wails_load_handler_t* h =
-      (wails_load_handler_t*)calloc(1, sizeof(wails_load_handler_t));
-  REFCOUNT_INIT(load_handler, h, sizeof(cef_load_handler_t))
-  h->win = win;
-  h->base.on_load_end = load_handler_on_load_end;
-  return h;
-}
-
-// --- client ---------------------------------------------------------------
-
-typedef struct {
-  cef_client_t base;
-  int ref_count;
-  wails_life_span_t* life_span;
-  wails_load_handler_t* load_handler;
-} wails_client_t;
-
-REFCOUNT_IMPL(client, wails_client_t, free)
-
-static cef_life_span_handler_t* CEF_CALLBACK client_get_life_span_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->life_span->base.base.add_ref(&c->life_span->base.base);
-  return &c->life_span->base;
-}
-
-static cef_load_handler_t* CEF_CALLBACK client_get_load_handler(
-    cef_client_t* self) {
-  wails_client_t* c = (wails_client_t*)self;
-  c->load_handler->base.base.add_ref(&c->load_handler->base.base);
-  return &c->load_handler->base;
-}
-
-static cef_client_t* client_create(wails_window_t* win) {
-  wails_client_t* c = (wails_client_t*)calloc(1, sizeof(wails_client_t));
-  REFCOUNT_INIT(client, c, sizeof(cef_client_t))
-  c->life_span = life_span_create(win);
-  c->load_handler = load_handler_create(win);
-  c->base.get_life_span_handler = client_get_life_span_handler;
-  c->base.get_load_handler = client_get_load_handler;
-  return &c->base;
 }
 
 // --- browser process handler and app --------------------------------------
@@ -364,9 +264,6 @@ int wails_cef_initialize(int argc, char** argv, const char* subprocess_path,
   return cef_initialize(&args, &settings, app_create(), NULL);
 }
 
-void wails_cef_run_message_loop(void) { cef_run_message_loop(); }
-void wails_cef_quit_message_loop(void) { cef_quit_message_loop(); }
-void wails_cef_shutdown(void) { cef_shutdown(); }
 
 // --- application ----------------------------------------------------------
 
@@ -403,8 +300,7 @@ void wails_cef_dispatch(unsigned int id) {
 // browser_host returns the browser's host with a reference held; the caller
 // releases it.
 static cef_browser_host_t* browser_host(wails_window_t* w) {
-  if (w == NULL || w->browser == NULL) return NULL;
-  return w->browser->get_host(w->browser);
+  return wails_window_host((wails_window_base_t*)w);
 }
 
 // browser_xid is the X window CEF created for the browser, 0 if there is none.
@@ -448,7 +344,7 @@ static void on_area_resize(GtkDrawingArea* area, int width, int height,
   }
   XFlush(dpy);
 
-  goCefWindowEvent(w->window_id, kEventDidResize);
+  goCefWindowEvent(w->base.window_id, kEventDidResize);
 }
 
 
@@ -656,7 +552,7 @@ static gboolean on_key_pressed(GtkEventControllerKey* controller, guint keyval,
   // Offer the same press to Wails' key bindings. The keyval is passed rather
   // than the Windows code CEF works in, because the default Linux build names
   // accelerators from X11 keysyms and the two builds must agree.
-  goCefKeyDown(w->window_id, (unsigned int)keyval, (unsigned int)state);
+  goCefKeyDown(w->base.window_id, (unsigned int)keyval, (unsigned int)state);
 
   // Handled: the browser has the key, and letting GTK also act on it would
   // double up on anything the toolkit binds.
@@ -687,27 +583,61 @@ static void on_key_released(GtkEventControllerKey* controller, guint keyval,
 static void on_window_active(GObject* object, GParamSpec* pspec,
                              gpointer user_data) {
   wails_window_t* w = (wails_window_t*)user_data;
-  if (w == NULL || w->browser == NULL) return;
+  if (w == NULL || w->base.browser == NULL) return;
   int active = gtk_window_is_active(GTK_WINDOW(w->window)) ? 1 : 0;
   wails_cef_browser_set_focus(w, active);
-  goCefWindowEvent(w->window_id, active ? kEventFocusIn : kEventFocusOut);
+  goCefWindowEvent(w->base.window_id, active ? kEventFocusIn : kEventFocusOut);
 }
 
 static gboolean on_close_request(GtkWindow* window, gpointer user_data) {
   wails_window_t* w = (wails_window_t*)user_data;
   if (w != NULL) {
-    goCefWindowEvent(w->window_id, kEventDeleteEvent);
+    goCefWindowEvent(w->base.window_id, kEventDeleteEvent);
     // Route through Wails so cancellable close events are honoured; it calls
     // back into close() if the window really should go.
-    goCefWindowShouldClose(w->window_id);
+    goCefWindowShouldClose(w->base.window_id);
   }
   return TRUE;  // handled: do not destroy the window here
+}
+
+// close_native destroys the toplevel. The X server destroys the windows inside
+// it, and CEF notices that its own has gone.
+static void close_native(wails_window_base_t* base) {
+  wails_window_t* w = (wails_window_t*)base;
+  if (w->window == NULL) return;
+  GtkWidget* window = w->window;
+  w->window = NULL;
+  // GTK can keep the widgets alive a little longer than this.
+  g_signal_handlers_disconnect_by_data(w->area, w);
+  g_signal_handlers_disconnect_by_data(w->keys, w);
+  g_signal_handlers_disconnect_by_data(window, w);
+  gtk_window_destroy(GTK_WINDOW(window));
+
+  Display* dpy = wails_display();
+  if (dpy != NULL && w->colormap != 0) {
+    XFreeColormap(dpy, w->colormap);
+    XFlush(dpy);
+  }
+}
+
+void wails_cef_window_destroy(void* handle) {
+  wails_window_t* w = (wails_window_t*)handle;
+  if (w == NULL) return;
+  if (w->drag_source != 0) {
+    g_source_remove(w->drag_source);
+    w->drag_source = 0;
+  }
+  gtk_widget_set_visible(w->window, FALSE);
+  wails_window_release(&w->base);
 }
 
 void* wails_cef_window_create(unsigned int window_id, int width, int height,
                               const char* title, int frameless) {
   wails_window_t* w = (wails_window_t*)calloc(1, sizeof(wails_window_t));
-  w->window_id = window_id;
+  w->base.ref_count = 1;
+  w->base.window_id = window_id;
+  w->base.close_native = close_native;
+  w->base.browser_first = 1;
   w->width = width > 0 ? width : 800;
   w->height = height > 0 ? height : 600;
   w->drag_edge = WAILS_DRAG_IDLE;
@@ -739,6 +669,7 @@ void* wails_cef_window_create(unsigned int window_id, int width, int height,
   g_signal_connect(keys, "key-pressed", G_CALLBACK(on_key_pressed), w);
   g_signal_connect(keys, "key-released", G_CALLBACK(on_key_released), w);
   gtk_widget_add_controller(w->window, keys);
+  w->keys = keys;
 
   return w;
 }
@@ -766,9 +697,9 @@ static void ensure_child(wails_window_t* w) {
   // still loading and no window ever appearing - to create its browser under a
   // parent whose visual is not the display default.
   XSetWindowAttributes attrs;
-  attrs.colormap =
-      XCreateColormap(dpy, RootWindow(dpy, screen), DefaultVisual(dpy, screen),
-                      AllocNone);
+  w->colormap = XCreateColormap(dpy, RootWindow(dpy, screen),
+                                DefaultVisual(dpy, screen), AllocNone);
+  attrs.colormap = w->colormap;
   attrs.border_pixel = 0;
   attrs.background_pixel = 0;
 
@@ -789,12 +720,6 @@ static void ensure_child(wails_window_t* w) {
   XSync(dpy, False);
 }
 
-void wails_cef_window_release(void* handle) {
-  wails_window_t* w = (wails_window_t*)handle;
-  if (w == NULL) return;
-  free(w);
-}
-
 int wails_cef_browser_create(void* handle, const char* url) {
   wails_window_t* w = (wails_window_t*)handle;
   if (w == NULL) return 0;
@@ -811,30 +736,8 @@ int wails_cef_browser_create(void* handle, const char* url) {
   window_info.bounds.height = w->height;
   window_info.runtime_style = CEF_RUNTIME_STYLE_ALLOY;
 
-  cef_browser_settings_t browser_settings = {0};
-  browser_settings.size = sizeof(cef_browser_settings_t);
-
-  cef_string_t cef_url = {0};
-  set_str(&cef_url, url);
-
-  // Asynchronous creation; on_after_created delivers the browser.
-  int ok = cef_browser_host_create_browser(&window_info, client_create(w),
-                                           &cef_url, &browser_settings, NULL,
-                                           NULL);
-  cef_string_clear(&cef_url);
-  return ok;
-}
-
-void wails_cef_browser_destroy(void* handle) {
-  wails_window_t* w = (wails_window_t*)handle;
-  if (w == NULL || w->browser == NULL) return;
-  cef_browser_host_t* host = browser_host(w);
-  if (host != NULL) {
-    host->close_browser(host, 1);
-    host->base.release(&host->base);
-  }
-  w->browser->base.release(&w->browser->base);
-  w->browser = NULL;
+  return wails_window_create_browser(
+      &w->base, &window_info, wails_client_create(&w->base, NULL, NULL), url);
 }
 
 void wails_cef_browser_set_focus(void* handle, int focus) {
@@ -942,15 +845,15 @@ void wails_cef_window_enable_drops(void* handle) {
   gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(target),
                                              GTK_PHASE_CAPTURE);
   g_signal_connect(target, "accept", G_CALLBACK(on_drop_accept),
-                   GUINT_TO_POINTER(w->window_id));
+                   GUINT_TO_POINTER(w->base.window_id));
   g_signal_connect(target, "enter", G_CALLBACK(on_drop_enter),
-                   GUINT_TO_POINTER(w->window_id));
+                   GUINT_TO_POINTER(w->base.window_id));
   g_signal_connect(target, "leave", G_CALLBACK(on_drop_leave),
-                   GUINT_TO_POINTER(w->window_id));
+                   GUINT_TO_POINTER(w->base.window_id));
   g_signal_connect(target, "motion", G_CALLBACK(on_drop_motion),
-                   GUINT_TO_POINTER(w->window_id));
+                   GUINT_TO_POINTER(w->base.window_id));
   g_signal_connect(target, "drop", G_CALLBACK(on_drop),
-                   GUINT_TO_POINTER(w->window_id));
+                   GUINT_TO_POINTER(w->base.window_id));
   gtk_widget_add_controller(w->window, GTK_EVENT_CONTROLLER(target));
 }
 
@@ -1128,26 +1031,28 @@ void wails_cef_window_set_frameless(void* handle, int frameless) {
 // of this because its webview is a GTK widget, so GTK owns the grab and
 // gdk_toplevel_begin_move simply works.
 
+static gboolean drag_end(wails_window_t* w) {
+  w->drag_edge = WAILS_DRAG_IDLE;
+  w->drag_source = 0;
+  return G_SOURCE_REMOVE;
+}
+
 static gboolean drag_tick(gpointer data) {
   wails_window_t* w = (wails_window_t*)data;
   Display* dpy = wails_display();
-  if (w == NULL || dpy == NULL || w->drag_edge == WAILS_DRAG_IDLE) {
-    return G_SOURCE_REMOVE;
-  }
+  if (dpy == NULL || w->drag_edge == WAILS_DRAG_IDLE) return drag_end(w);
 
   Window root = DefaultRootWindow(dpy), child = 0;
   int root_x = 0, root_y = 0, win_x = 0, win_y = 0;
   unsigned int mask = 0;
   if (!XQueryPointer(dpy, root, &root, &child, &root_x, &root_y, &win_x, &win_y,
                      &mask)) {
-    w->drag_edge = WAILS_DRAG_IDLE;
-    return G_SOURCE_REMOVE;
+    return drag_end(w);
   }
 
   // The drag lasts as long as the button is held.
   if (!(mask & Button1Mask)) {
-    w->drag_edge = WAILS_DRAG_IDLE;
-    return G_SOURCE_REMOVE;
+    return drag_end(w);
   }
 
   int dx = root_x - w->drag_origin_x;
@@ -1205,7 +1110,7 @@ void wails_cef_window_begin_moveresize(void* handle, int edge) {
   w->drag_origin_y = root_y;
   w->drag_edge = edge;
 
-  g_timeout_add(16, drag_tick, w);
+  w->drag_source = g_timeout_add(16, drag_tick, w);
 }
 
 void wails_cef_window_set_resizable(void* handle, int resizable) {
@@ -1292,12 +1197,6 @@ void wails_cef_window_set_background_colour(void* handle, int r, int g, int b,
   XSetWindowBackground(dpy, w->child, pixel);
   XClearWindow(dpy, w->child);
   XFlush(dpy);
-}
-
-void wails_cef_window_close(void* handle) {
-  wails_window_t* w = (wails_window_t*)handle;
-  if (w == NULL) return;
-  gtk_window_destroy(GTK_WINDOW(w->window));
 }
 
 unsigned long wails_cef_window_xid(void* handle) {
@@ -1551,8 +1450,8 @@ void wails_cef_window_context_menu(void* handle, void* menu, int x, int y) {
 
 void wails_cef_browser_load_url(void* handle, const char* url) {
   wails_window_t* w = (wails_window_t*)handle;
-  if (w == NULL || w->browser == NULL) return;
-  cef_frame_t* frame = w->browser->get_main_frame(w->browser);
+  if (w == NULL || w->base.browser == NULL) return;
+  cef_frame_t* frame = w->base.browser->get_main_frame(w->base.browser);
   if (frame == NULL) return;
   cef_string_t cef_url = {0};
   set_str(&cef_url, url);
@@ -1563,8 +1462,8 @@ void wails_cef_browser_load_url(void* handle, const char* url) {
 
 void wails_cef_exec_js(void* handle, const char* code) {
   wails_window_t* w = (wails_window_t*)handle;
-  if (w == NULL || w->browser == NULL) return;
-  cef_frame_t* frame = w->browser->get_main_frame(w->browser);
+  if (w == NULL || w->base.browser == NULL) return;
+  cef_frame_t* frame = w->base.browser->get_main_frame(w->base.browser);
   if (frame == NULL) return;
   cef_string_t script = {0};
   cef_string_t url = {0};
@@ -1577,11 +1476,11 @@ void wails_cef_exec_js(void* handle, const char* code) {
 
 void wails_cef_reload(void* handle, int ignore_cache) {
   wails_window_t* w = (wails_window_t*)handle;
-  if (w == NULL || w->browser == NULL) return;
+  if (w == NULL || w->base.browser == NULL) return;
   if (ignore_cache) {
-    w->browser->reload_ignore_cache(w->browser);
+    w->base.browser->reload_ignore_cache(w->base.browser);
   } else {
-    w->browser->reload(w->browser);
+    w->base.browser->reload(w->base.browser);
   }
 }
 

@@ -15,21 +15,26 @@ int wails_cef_initialize(const char* subprocess_path, const char* cache_path,
                          const char* resources_dir, const char* locales_dir,
                          int devtools, const char* log_file);
 void wails_cef_run_message_loop(void);
-void wails_cef_quit_message_loop(void);
+// wails_cef_quit_message_loop ends the loop when every browser has gone, or at
+// once if force is set. The application's windows must be closed first.
+void wails_cef_quit_message_loop(int force);
 void wails_cef_shutdown(void);
 
 // Windows. A window here is the Go-created HWND plus the browser attached to
 // it; all of these must be called on the main thread.
 
 // wails_cef_window_register records an HWND created in Go and returns the
-// handle the calls below take. wails_cef_window_release forgets it.
+// handle the calls below take.
 void* wails_cef_window_register(unsigned int window_id, void* hwnd);
-void wails_cef_window_release(void* win);
+// wails_cef_window_destroy destroys the HWND and the browser in it. The handle
+// must not be used after it.
+void wails_cef_window_destroy(void* win);
+// wails_cef_window_gone says that Windows is destroying the HWND already.
+void wails_cef_window_gone(void* win);
 
 // wails_cef_browser_create attaches a browser to the window's client area.
 // Creation is asynchronous; goCefBrowserCreated reports it.
 int wails_cef_browser_create(void* win, int width, int height, const char* url);
-void wails_cef_browser_destroy(void* win);
 
 // wails_cef_browser_resize keeps the browser's child window filling the
 // client area. Called from the window's WM_SIZE.
