@@ -43,6 +43,9 @@ type Settings struct {
 	RuntimeGoroutines bool `json:"runtimeGoroutines"`
 	// ReduceMotion stills the animation of panels, the stage pill and progress.
 	ReduceMotion bool `json:"reduceMotion"`
+	// HideTutorials leaves the tutorials off the Start screen. They are still in the
+	// menu, and choosing them there shows them again.
+	HideTutorials bool `json:"hideTutorials,omitempty"`
 }
 
 const (

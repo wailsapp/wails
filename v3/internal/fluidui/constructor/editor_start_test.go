@@ -706,3 +706,59 @@ func TestExamplesOpensAtTheGallery(t *testing.T) {
 		t.Fatalf("the page is at %v", got)
 	}
 }
+
+// Someone who does not want the tutorials hides them, and they stay hidden: the page,
+// the next start and the first run's button all leave them out, until they are asked
+// for again.
+func TestTutorialsCanBeHiddenForGood(t *testing.T) {
+	t.Setenv(StateEnv, t.TempDir())
+	f := startEditor(t)
+	settings := filepath.Join(t.TempDir(), "settings.json")
+	if err := f.e.SetSettingsFile(settings); err != nil {
+		t.Fatal(err)
+	}
+	f.e.OnTourProject = func(ProjectRequest) {}
+	f.withTutorials(t)
+	f.settle(t)
+	if !f.shown("editor:start-tutorial-title") || !f.shown("editor:start-first-tutorial") {
+		t.Fatal("the tutorials should show to begin with")
+	}
+	f.press(t, "editor:start-hide-tutorials")
+	f.settle(t)
+	for _, id := range []string{"editor:start-tutorial-title", "editor:start-first-tutorial", "editor:start-reassure", "editor:start-tutorial:first-screen"} {
+		if f.shown(id) {
+			t.Errorf("%s still shows", id)
+		}
+	}
+	if !f.shown("editor:start-tutorials-hidden") || f.e.UI.Focused() == "editor:start-first-tutorial" {
+		t.Fatal("the page does not say where they went")
+	}
+	if read, err := LoadSettings(settings); err != nil || !read.HideTutorials {
+		t.Fatalf("not kept: %+v, %v", read, err)
+	}
+
+	f.press(t, "editor:start-show-tutorials")
+	f.settle(t)
+	if !f.shown("editor:start-tutorial-title") || f.shown("editor:start-tutorials-hidden") {
+		t.Fatal("Undo did not bring them back")
+	}
+
+	// Hidden, Constructor starts again without them, and with no undo to offer.
+	f.e.hideStartTutorials(true)
+	f.e.start.hidTutorials = false
+	f.e.start.dirty = true
+	f.settle(t)
+	if f.shown("editor:start-tutorial-title") || f.shown("editor:start-tutorials-hidden") {
+		t.Fatal("a new start shows them, or the undo")
+	}
+	if w, _ := f.e.UI.Lookup("editor:start-new"); w == nil || w.Variant != fluidui.Default {
+		t.Fatal("New project should be the first thing to do")
+	}
+
+	// Asking for the tutorials from the menu shows them again.
+	f.e.RunMenuCommand("tour")
+	f.settle(t)
+	if f.e.settings.HideTutorials || !f.shown("editor:start-tutorial-title") {
+		t.Fatal("Tutorials… did not bring them back")
+	}
+}

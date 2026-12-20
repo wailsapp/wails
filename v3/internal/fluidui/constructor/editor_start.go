@@ -92,11 +92,14 @@ type startState struct {
 	focused  bool   // the first focus has been given
 	// toGallery scrolls the page to the templates once it is built, for Examples….
 	toGallery bool
-	opening   string // a project to open once input has been dispatched
-	creating  *ProjectRequest
-	dialog    newProjectDialog
-	browsing  bool                 // dialog.browsed changed and its rows are out of date
-	docs      map[string]*Document // the templates, read once for their pictures
+	// hidTutorials is the tutorials hidden from this page, which offers to undo it
+	// until Constructor next starts.
+	hidTutorials bool
+	opening      string // a project to open once input has been dispatched
+	creating     *ProjectRequest
+	dialog       newProjectDialog
+	browsing     bool                 // dialog.browsed changed and its rows are out of date
+	docs         map[string]*Document // the templates, read once for their pictures
 }
 
 // The Start screen is a page of its own under the title bar: no dock, no panels and
@@ -244,7 +247,7 @@ func (e *Editor) startCompact() bool { return e.bounds.H < startCompactHeight }
 
 // startShape is what the page depends on besides what it lists.
 func (e *Editor) startShape() string {
-	return fmt.Sprint(startWidth(e.bounds.W), e.startCompact(), e.themeTarget.Dark)
+	return fmt.Sprint(startWidth(e.bounds.W), e.startCompact(), e.themeTarget.Dark, e.startTutorials())
 }
 
 // layoutStart puts the page under the title bar, with its column in the middle.
@@ -441,7 +444,10 @@ func (b *startBuilder) firstRun(y, width float64) float64 {
 	b.text("editor:start-about", "Lay out your app's screens, connect them to Go, and ship it.", 0, y, width, 24, 15, 400, fluidui.ToneMuted)
 	y += 40
 	x := 0.
-	next, label := e.startNextTutorial()
+	next, label := "", ""
+	if e.startTutorials() {
+		next, label = e.startNextTutorial()
+	}
 	if next != "" {
 		w := b.button("editor:start-first-tutorial", label, fluidui.Default, lucide.GraduationCap, x, y, func() { e.tour.queued = func() { e.StartTutorial(next) } })
 		b.focus = w.ID
@@ -464,8 +470,10 @@ func (b *startBuilder) firstRun(y, width float64) float64 {
 		b.text("editor:start-reassure", fmt.Sprintf("About %d minutes. It uses a practice project, so nothing of yours is touched.", u.minutes), 0, y, width, 20, 13, 400, fluidui.ToneMuted)
 		y += 20
 	}
-	if e.tutorialsAvailable() {
+	if e.startTutorials() {
 		y = b.tutorials(y+startSection, 0, width, !e.startCompact())
+	} else if e.start.hidTutorials {
+		y = b.tutorialsHidden(y+startSection, 0, width)
 	}
 	return b.gallery(y+startSection, 0, width)
 }
@@ -495,14 +503,16 @@ func (b *startBuilder) returning(y, width float64, recents []string) float64 {
 		}
 	}
 	ry := y + 8
-	if r := &e.tour.record; e.tutorialsAvailable() && e.tour.resumable() {
+	if r := &e.tour.record; e.startTutorials() && e.tour.resumable() {
 		if u, ok := tutorialByID(r.Tutorial); ok {
 			ry = b.inProgress(u, ry, rx, right) + 28
 		}
 	}
 	ry = b.gallery(ry, rx, right)
-	if e.tutorialsAvailable() {
+	if e.startTutorials() {
 		ry = b.tutorials(ry+startSection, rx, right, false)
+	} else if e.start.hidTutorials {
+		ry = b.tutorialsHidden(ry+startSection, rx, right)
 	}
 	return max(ly, ry)
 }
@@ -576,7 +586,11 @@ func (b *startBuilder) inProgress(u tutorial, y, x, width float64) float64 {
 func (b *startBuilder) tutorials(y, x, width float64, cards bool) float64 {
 	e := b.e
 	b.heading("editor:start-tutorial-title", "Tutorials", x, y)
-	b.add(&fluidui.Widget{ID: "editor:start-tutorial-summary", Kind: fluidui.TextKind, Text: e.tutorialsSummary(), Size: 13, Tone: fluidui.ToneMuted, Truncate: true, Inert: true, TextAlign: fluidui.TextAlignEnd, Flex: absolute(x+width-300, y+4, 300, 20)})
+	hide := b.button("editor:start-hide-tutorials", "Hide", fluidui.Ghost, lucide.EyeOff, 0, y-4, func() { e.hideStartTutorials(true) })
+	hide.Flex.Left = fluidui.Px(x + width - hide.Flex.Width.Value)
+	hide.Tooltip = "Take the tutorials off the Start screen. Settings brings them back"
+	summary := width - hide.Flex.Width.Value - 12
+	b.add(&fluidui.Widget{ID: "editor:start-tutorial-summary", Kind: fluidui.TextKind, Text: e.tutorialsSummary(), Size: 13, Tone: fluidui.ToneMuted, Truncate: true, Inert: true, TextAlign: fluidui.TextAlignEnd, Flex: absolute(x+summary-300, y+4, 300, 20)})
 	y += 38
 	if !cards {
 		half := (width - startGap) / 2
@@ -708,6 +722,33 @@ func (b *startBuilder) gallery(y, x, width float64) float64 {
 	}
 	rows := (shown + columns - 1) / columns
 	return y + float64(rows)*(cardTall+startGap) - startGap
+}
+
+// tutorialsHidden is what is left of the tutorials just after they are hidden: where
+// they went, and a way to change one's mind.
+func (b *startBuilder) tutorialsHidden(y, x, width float64) float64 {
+	e := b.e
+	text := "Tutorials hidden. Turn them back on in Settings, or choose Tutorials… from the menu."
+	undo := b.button("editor:start-show-tutorials", "Undo", fluidui.Outline, 0, 0, y, func() { e.hideStartTutorials(false) })
+	undo.Flex.Left = fluidui.Px(x + width - undo.Flex.Width.Value)
+	b.text("editor:start-tutorials-hidden", text, x, y+8, width-undo.Flex.Width.Value-12, 20, 13, 400, fluidui.ToneMuted)
+	return y + startButtonTall
+}
+
+// hideStartTutorials takes the tutorials off the Start screen, or puts them back, and
+// keeps the choice.
+func (e *Editor) hideStartTutorials(hide bool) {
+	e.changeSettings(func(s *Settings) { s.HideTutorials = hide })
+	if e.start != nil {
+		e.start.hidTutorials = hide
+		e.start.dirty = true
+	}
+}
+
+// startTutorials is whether the Start screen shows the tutorials: when there are
+// any, and the person has not hidden them.
+func (e *Editor) startTutorials() bool {
+	return e.tutorialsAvailable() && !e.settings.HideTutorials
 }
 
 // tutorialsAvailable is a session that can make a practice project.

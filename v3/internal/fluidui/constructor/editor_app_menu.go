@@ -254,6 +254,9 @@ func (e *Editor) RunMenuCommand(id string) {
 		if e.tour.resumable() {
 			e.tour.queued = e.StartTour
 		} else {
+			if e.settings.HideTutorials {
+				e.changeSettings(func(s *Settings) { s.HideTutorials = false }) // asked for, so shown again
+			}
 			e.GoToStart(false)
 		}
 		return

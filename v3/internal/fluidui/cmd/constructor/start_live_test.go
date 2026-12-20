@@ -452,7 +452,9 @@ func TestLiveStartShowsBothLooks(t *testing.T) {
 	time.Sleep(time.Second)
 	app.screenshot("start-dark.png")
 	app.click(app.widget(app.inspect(), "editor:start-template:fluid-views"))
-	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:new-project-dialog").Open && australis(s) })
+	app.waitFor(func(s []fluidui.WidgetInfo) bool {
+		return findConstructorWidget(s, "editor:new-project-dialog").Open && australis(s)
+	})
 	app.settled()
 	app.screenshot("new-project-australis-dark.png")
 }

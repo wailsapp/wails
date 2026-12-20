@@ -50,6 +50,7 @@ func settingRows() []struct {
 			{id: "uifont", label: "Interface font, from next start", fonts: true,
 				value: func(s Settings) string { return s.InterfaceFont }, set: func(s *Settings, v string) { s.InterfaceFont = v }},
 			{id: "motion", label: "Reduce motion", on: func(s Settings) bool { return s.ReduceMotion }, turn: func(s *Settings, on bool) { s.ReduceMotion = on }},
+			{id: "tutorials", label: "Tutorials on the Start screen", on: func(s Settings) bool { return !s.HideTutorials }, turn: func(s *Settings, on bool) { s.HideTutorials = !on }},
 		}},
 		{"Code editor", []settingRow{
 			{id: "codefont", label: "Font, from next start", fonts: true,

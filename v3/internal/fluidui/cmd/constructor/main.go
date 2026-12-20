@@ -3,6 +3,7 @@
 package main
 
 import (
+	"cmp"
 	_ "embed"
 	"flag"
 	"fmt"
@@ -197,8 +198,8 @@ func (h *host) prepare() error {
 	}
 	h.editor = editor
 	// The person's settings first, so that a flag on the command line overrides them.
-	if opt.state != "" {
-		if err := editor.SetSettingsFile(filepath.Join(opt.state, "settings.json")); err != nil {
+	if file := settingsFile(opt.state); file != "" {
+		if err := editor.SetSettingsFile(file); err != nil {
 			log.Printf("settings: %v", err)
 		}
 	}
@@ -560,4 +561,13 @@ func (h *host) windowControl(control constructor.WindowControl) {
 	case constructor.WindowClose:
 		h.window.Close() // which asks first about anything unsaved
 	}
+}
+
+// settingsFile is where the person's settings are kept: in the state folder given, or
+// their own, which is where Constructor keeps everything else it remembers.
+func settingsFile(state string) string {
+	if state = cmp.Or(state, constructor.StateFolder()); state == "" {
+		return ""
+	}
+	return filepath.Join(state, "settings.json")
 }
