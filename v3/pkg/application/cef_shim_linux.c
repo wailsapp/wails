@@ -85,6 +85,9 @@ typedef struct {
   int drag_start_w;
   int drag_start_h;
   guint drag_source;  // the timer that follows the pointer, 0 if there is none
+
+  int focused;         // what the browser and the application were last told
+  guint focus_source;  // the timer that confirms a loss of focus, 0 if none
 } wails_window_t;
 
 // The X display GTK is using. CEF opens its own connection; window ids are
@@ -574,19 +577,46 @@ static void on_key_released(GtkEventControllerKey* controller, guint keyval,
   host->base.release(&host->base);
 }
 
+static void set_focused(wails_window_t* w, int focused) {
+  if (w->focused == focused) return;
+  w->focused = focused;
+  wails_cef_browser_set_focus(w, focused);
+  goCefWindowEvent(w->base.window_id, focused ? kEventFocusIn : kEventFocusOut);
+}
+
+static gboolean on_focus_lost(gpointer data) {
+  wails_window_t* w = (wails_window_t*)data;
+  w->focus_source = 0;
+  if (!gtk_window_is_active(GTK_WINDOW(w->window))) set_focused(w, 0);
+  return G_SOURCE_REMOVE;
+}
+
 // on_window_active hands focus to the browser when the window gains it, so that
 // Chromium knows it is focused and paints a caret rather than a dead field.
 //
-// It does not deliver the keys themselves: X input focus stays on the GTK
-// toplevel and CEF's browser window never selects for KeyPress. Those are
-// forwarded from GTK by on_key_pressed above.
+// It does not deliver the keys themselves: CEF's browser window never selects
+// for KeyPress, so GTK gets them, and on_key_pressed above forwards them.
+//
+// When CEF is given focus it moves the X input focus to its own window, inside
+// this one. GTK then reports that this window is not active, and that it is
+// again, perhaps after the window manager has moved the focus back. To pass that
+// on would make CEF take the focus once more, and so on without end. So focus
+// counts as lost only if it does not come back, and it is given to the browser
+// only when the window did not have it.
+#define WAILS_FOCUS_SETTLE_MS 100
+
 static void on_window_active(GObject* object, GParamSpec* pspec,
                              gpointer user_data) {
   wails_window_t* w = (wails_window_t*)user_data;
-  if (w == NULL || w->base.browser == NULL) return;
-  int active = gtk_window_is_active(GTK_WINDOW(w->window)) ? 1 : 0;
-  wails_cef_browser_set_focus(w, active);
-  goCefWindowEvent(w->base.window_id, active ? kEventFocusIn : kEventFocusOut);
+  if (gtk_window_is_active(GTK_WINDOW(w->window))) {
+    if (w->focus_source != 0) {
+      g_source_remove(w->focus_source);
+      w->focus_source = 0;
+    }
+    set_focused(w, 1);
+  } else if (w->focused && w->focus_source == 0) {
+    w->focus_source = g_timeout_add(WAILS_FOCUS_SETTLE_MS, on_focus_lost, w);
+  }
 }
 
 static gboolean on_close_request(GtkWindow* window, gpointer user_data) {
@@ -610,7 +640,6 @@ static void close_native(wails_window_base_t* base) {
   // GTK can keep the widgets alive a little longer than this.
   g_signal_handlers_disconnect_by_data(w->area, w);
   g_signal_handlers_disconnect_by_data(w->keys, w);
-  g_signal_handlers_disconnect_by_data(window, w);
   gtk_window_destroy(GTK_WINDOW(window));
 
   Display* dpy = wails_display();
@@ -627,6 +656,11 @@ void wails_cef_window_destroy(void* handle) {
     g_source_remove(w->drag_source);
     w->drag_source = 0;
   }
+  if (w->focus_source != 0) {
+    g_source_remove(w->focus_source);
+    w->focus_source = 0;
+  }
+  g_signal_handlers_disconnect_by_data(w->window, w);
   gtk_widget_set_visible(w->window, FALSE);
   wails_window_release(&w->base);
 }
@@ -1181,7 +1215,7 @@ void wails_cef_window_focus(void* handle) {
 int wails_cef_window_is_focused(void* handle) {
   wails_window_t* w = (wails_window_t*)handle;
   if (w == NULL) return 0;
-  return gtk_window_is_active(GTK_WINDOW(w->window)) ? 1 : 0;
+  return w->focused;
 }
 
 void wails_cef_window_set_background_colour(void* handle, int r, int g, int b,

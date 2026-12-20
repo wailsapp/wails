@@ -209,11 +209,6 @@ func (w *cefWebviewWindow) onBrowserCreated() {
 
 	if !w.parent.options.Hidden {
 		C.wails_cef_window_show(w.handle)
-		// The window may already be active, in which case notify::is-active has
-		// fired before there was a browser to hand focus to.
-		if C.wails_cef_window_is_focused(w.handle) == 1 {
-			C.wails_cef_browser_set_focus(w.handle, 1)
-		}
 	}
 }
 
@@ -225,6 +220,11 @@ func (w *cefWebviewWindow) onBrowserCreated() {
 // send it and the window would queue every outbound call forever. The main
 // frame finishing its load is the equivalent signal here.
 func (w *cefWebviewWindow) onLoadEnd() {
+	// The window can be active before there is a browser to give focus to, and
+	// Chromium does not keep what it is told before it has a page.
+	if w.handle != nil && C.wails_cef_window_is_focused(w.handle) == 1 {
+		C.wails_cef_browser_set_focus(w.handle, 1)
+	}
 	w.injectRuntimeState()
 	if w.runtimeReady {
 		return
@@ -571,6 +571,8 @@ func (w *cefWebviewWindow) focus() {
 		return
 	}
 	C.wails_cef_window_focus(w.handle)
+	// The browser gets the focus when the window does; see on_window_active. This
+	// is for a window that is active already.
 	C.wails_cef_browser_set_focus(w.handle, 1)
 }
 
