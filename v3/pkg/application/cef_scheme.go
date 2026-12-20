@@ -148,7 +148,7 @@ func goCefRequestStart(id C.int, cURL, cMethod, cHeaders *C.char, body unsafe.Po
 		case bodyIncomplete != 0:
 			app.error("cef: refused %s %s: Chromium does not give the application the contents of this request body", req.Method, req.RequestURI)
 			refuseIncompleteCefBody(rw)
-		case serveCefBridge(rw, req):
+		case serveCefBridge(rw, req), serveCefHTML(rw, req):
 		default:
 			app.assets.ServeHTTP(rw, req)
 		}

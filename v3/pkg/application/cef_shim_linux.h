@@ -77,6 +77,7 @@ void wails_cef_window_show(void* win);
 void wails_cef_window_hide(void* win);
 int wails_cef_window_is_visible(void* win);
 void wails_cef_window_minimise(void* win);
+int wails_cef_window_is_minimised(void* win);
 void wails_cef_window_unminimise(void* win);
 void wails_cef_window_maximise(void* win);
 void wails_cef_window_unmaximise(void* win);

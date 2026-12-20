@@ -16,7 +16,6 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/wailsapp/wails/v3/internal/assetserver"
 	"github.com/wailsapp/wails/v3/internal/debounce"
 	"github.com/wailsapp/wails/v3/internal/runtime"
 	"github.com/wailsapp/wails/v3/pkg/events"
@@ -60,6 +59,7 @@ func newWindowImpl(parent *WebviewWindow) *cefWebviewWindow {
 
 type cefWebviewWindow struct {
 	parent *WebviewWindow
+	cefPage
 
 	// hwnd is the window this process created; handle points at the C side
 	// wails_window_t that ties it to a browser. Both are only touched on the
@@ -286,7 +286,7 @@ func (w *cefWebviewWindow) createBrowser() {
 	if w.handle == nil {
 		return // closed while it waited for CEF
 	}
-	startURL, err := assetserver.GetStartURL(w.parent.options.URL)
+	startURL, err := w.startURL()
 	if err != nil {
 		w.parent.Error("cef: cannot resolve start URL: %s", err)
 		return
@@ -306,6 +306,10 @@ func (w *cefWebviewWindow) createBrowser() {
 func (w *cefWebviewWindow) onBrowserCreated() {
 	globalApplication.debug("cef: browser created", "id", w.parent.id)
 	w.browserReady = true
+	if next := w.nextURL; next != "" {
+		w.nextURL = ""
+		w.setURL(next)
+	}
 
 	for _, js := range w.pendingJS {
 		w.execJSNow(js)
@@ -336,6 +340,7 @@ func (w *cefWebviewWindow) onLoadEnd() {
 	// assuming the window cannot be resized. Without this a frameless window
 	// stops being resizable from its edges after any reload.
 	w.setResizable(!w.parent.options.DisableResize)
+	w.applyPageOptions(!w.runtimeReady)
 	if w.runtimeReady {
 		return
 	}
@@ -644,6 +649,10 @@ func (w *cefWebviewWindow) execJS(js string) {
 }
 
 func (w *cefWebviewWindow) setURL(url string) {
+	if !w.browserReady {
+		w.nextURL = url
+		return
+	}
 	s := cstr(url)
 	defer freeStr(s)
 	C.wails_cef_browser_load_url(w.handle, s)
@@ -913,7 +922,6 @@ func (w *cefWebviewWindow) dpi() uint {
 	return 96
 }
 func (w *cefWebviewWindow) setBackgroundColour(colour RGBA)                     {}
-func (w *cefWebviewWindow) setHTML(html string)                                 {}
 func (w *cefWebviewWindow) on(eventID uint)                                     {}
 func (w *cefWebviewWindow) setEnabled(enabled bool)                             {}
 func (w *cefWebviewWindow) flash(enabled bool)                                  {}

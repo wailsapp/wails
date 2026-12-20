@@ -69,6 +69,7 @@ func newWindowImpl(parent *WebviewWindow) *cefWebviewWindow {
 
 type cefWebviewWindow struct {
 	parent *WebviewWindow
+	cefPage
 
 	// handle points at the C side wails_window_t that ties the GTK toplevel,
 	// the X child and the browser together. Only touched on the main thread.
@@ -126,6 +127,9 @@ func (w *cefWebviewWindow) run() {
 	if options.EnableFileDrop {
 		C.wails_cef_window_enable_drops(w.handle)
 	}
+	if options.BackgroundColour != (RGBA{}) {
+		w.setBackgroundColour(options.BackgroundColour)
+	}
 	if options.MinWidth > 0 || options.MinHeight > 0 {
 		w.setMinSize(options.MinWidth, options.MinHeight)
 	}
@@ -156,6 +160,20 @@ func (w *cefWebviewWindow) run() {
 
 	w.attachMenu()
 
+	// The state the window was asked to start in. GTK keeps it for a window that
+	// is not on screen yet.
+	switch options.StartState {
+	case WindowStateMaximised:
+		if w.parent.Resizable() {
+			w.maximise()
+		}
+	case WindowStateMinimised:
+		w.minimise()
+	case WindowStateFullscreen:
+		w.fullscreen()
+	case WindowStateNormal:
+	}
+
 	// CEF cannot create browsers until its context is initialised. Windows
 	// created before that point are queued and created from the callback.
 	if cefContextReady {
@@ -170,7 +188,7 @@ func (w *cefWebviewWindow) createBrowser() {
 	if w.handle == nil {
 		return // closed while it waited for CEF
 	}
-	startURL, err := assetserver.GetStartURL(w.parent.options.URL)
+	startURL, err := w.startURL()
 	if err != nil {
 		w.parent.Error("cef: cannot resolve start URL: %s", err)
 		return
@@ -188,6 +206,10 @@ func (w *cefWebviewWindow) createBrowser() {
 func (w *cefWebviewWindow) onBrowserCreated() {
 	globalApplication.debug("cef: browser created", "id", w.parent.id)
 	w.browserReady = true
+	if next := w.nextURL; next != "" {
+		w.nextURL = ""
+		w.setURL(next)
+	}
 
 	for _, js := range w.pendingJS {
 		w.execJSNow(js)
@@ -202,10 +224,6 @@ func (w *cefWebviewWindow) onBrowserCreated() {
 		// XDND source picks the deepest aware window, and Chromium marks one
 		// deeper than the toplevel GTK is listening on.
 		C.wails_cef_window_claim_drops(w.handle)
-	}
-
-	if !w.parent.options.Hidden {
-		C.wails_cef_window_show(w.handle)
 	}
 }
 
@@ -223,6 +241,7 @@ func (w *cefWebviewWindow) onLoadEnd() {
 		C.wails_cef_browser_set_focus(w.handle, 1)
 	}
 	w.injectRuntimeState()
+	w.applyPageOptions(!w.runtimeReady)
 	if w.runtimeReady {
 		return
 	}
@@ -269,6 +288,10 @@ func (w *cefWebviewWindow) setURL(url string) {
 	if w.handle == nil {
 		return
 	}
+	if !w.browserReady {
+		w.nextURL = url
+		return
+	}
 	target, err := assetserver.GetStartURL(url)
 	if err != nil {
 		w.parent.Error("cef: cannot resolve URL: %s", err)
@@ -288,18 +311,6 @@ func (w *cefWebviewWindow) execJS(js string) {
 		return
 	}
 	w.execJSNow(js)
-}
-
-func (w *cefWebviewWindow) setHTML(html string) {
-	// CEF has no direct "load this string" call that keeps the wails:// origin,
-	// and a data: URL would lose it - and with it the runtime. Writing the
-	// document from script keeps the page where it is.
-	encoded, err := json.Marshal(html)
-	if err != nil {
-		w.parent.Error("cef: could not encode HTML: %s", err)
-		return
-	}
-	w.execJS(fmt.Sprintf("document.open();document.write(%s);document.close();", encoded))
 }
 
 func (w *cefWebviewWindow) reload() {
@@ -497,7 +508,7 @@ func (w *cefWebviewWindow) isMinimised() bool {
 	if w.handle == nil {
 		return false
 	}
-	return !w.isVisible()
+	return C.wails_cef_window_is_minimised(w.handle) == 1
 }
 
 func (w *cefWebviewWindow) isMaximised() bool {

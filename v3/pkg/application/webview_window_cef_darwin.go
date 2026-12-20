@@ -18,7 +18,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/wailsapp/wails/v3/internal/assetserver"
 	"github.com/wailsapp/wails/v3/pkg/events"
 
 	"github.com/wailsapp/wails/v3/internal/runtime"
@@ -57,6 +56,7 @@ func newWindowImpl(parent *WebviewWindow) *cefWebviewWindow {
 
 type cefWebviewWindow struct {
 	parent *WebviewWindow
+	cefPage
 
 	// handle points at the C side wails_window_t. It is only touched on the
 	// main thread.
@@ -129,6 +129,18 @@ func (w *cefWebviewWindow) run() {
 		C.wails_cef_window_show(w.handle)
 	}
 
+	switch options.StartState {
+	case WindowStateMaximised:
+		if w.parent.Resizable() {
+			w.maximise()
+		}
+	case WindowStateMinimised:
+		w.minimise()
+	case WindowStateFullscreen:
+		w.fullscreen()
+	case WindowStateNormal:
+	}
+
 	// CEF cannot create browsers until its context is initialised. Windows
 	// created before that point are queued and created from the callback.
 	if cefContextReady {
@@ -154,7 +166,7 @@ func (w *cefWebviewWindow) createBrowser() {
 	if w.handle == nil {
 		return // closed while it waited for CEF
 	}
-	startURL, err := assetserver.GetStartURL(w.parent.options.URL)
+	startURL, err := w.startURL()
 	if err != nil {
 		w.parent.Error("cef: cannot resolve start URL: %s", err)
 		return
@@ -172,6 +184,10 @@ func (w *cefWebviewWindow) createBrowser() {
 func (w *cefWebviewWindow) onBrowserCreated() {
 	globalApplication.debug("cef: browser created", "id", w.parent.id)
 	w.browserReady = true
+	if next := w.nextURL; next != "" {
+		w.nextURL = ""
+		w.setURL(next)
+	}
 
 	for _, js := range w.pendingJS {
 		w.execJSNow(js)
@@ -181,7 +197,7 @@ func (w *cefWebviewWindow) onBrowserCreated() {
 	if js := w.parent.options.JS; js != "" {
 		w.execJSNow(js)
 	}
-	if !w.parent.options.Hidden {
+	if !w.parent.options.Hidden && w.parent.options.StartState != WindowStateMinimised {
 		C.wails_cef_window_show(w.handle)
 	}
 	w.parent.emit(events.Common.WindowDidMove)
@@ -196,6 +212,7 @@ func (w *cefWebviewWindow) onBrowserCreated() {
 // frame finishing its load is the equivalent signal here.
 func (w *cefWebviewWindow) onLoadEnd() {
 	w.injectRuntimeState()
+	w.applyPageOptions(!w.runtimeReady)
 	if w.runtimeReady {
 		return
 	}
@@ -278,6 +295,10 @@ func (w *cefWebviewWindow) execJS(js string) {
 }
 
 func (w *cefWebviewWindow) setURL(url string) {
+	if !w.browserReady {
+		w.nextURL = url
+		return
+	}
 	s := cstr(url)
 	defer freeStr(s)
 	C.wails_cef_browser_load_url(w.handle, s)
@@ -441,7 +462,6 @@ func (w *cefWebviewWindow) openContextMenu(menu *Menu, data *ContextMenuData) {
 // Not yet implemented for CEF.
 
 func (w *cefWebviewWindow) setResizable(resizable bool)                {}
-func (w *cefWebviewWindow) setHTML(html string)                        {}
 func (w *cefWebviewWindow) on(eventID uint)                            {}
 func (w *cefWebviewWindow) setEnabled(enabled bool)                    {}
 func (w *cefWebviewWindow) flash(enabled bool)                         {}

@@ -1081,6 +1081,15 @@ void wails_cef_window_unminimise(void* handle) {
   gtk_window_unminimize(GTK_WINDOW(w->window));
 }
 
+int wails_cef_window_is_minimised(void* handle) {
+  wails_window_t* w = (wails_window_t*)handle;
+  if (w == NULL) return 0;
+  GdkSurface* surface = gtk_native_get_surface(GTK_NATIVE(w->window));
+  if (surface == NULL || !GDK_IS_TOPLEVEL(surface)) return 0;
+  GdkToplevelState state = gdk_toplevel_get_state(GDK_TOPLEVEL(surface));
+  return (state & GDK_TOPLEVEL_STATE_MINIMIZED) != 0;
+}
+
 void wails_cef_window_maximise(void* handle) {
   wails_window_t* w = (wails_window_t*)handle;
   if (w == NULL) return;
