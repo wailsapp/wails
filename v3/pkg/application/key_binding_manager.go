@@ -1,5 +1,10 @@
 package application
 
+import (
+	"maps"
+	"slices"
+)
+
 // KeyBindingManager manages all key binding operations
 type KeyBindingManager struct {
 	app          *App
@@ -42,6 +47,16 @@ func (kbm *KeyBindingManager) removeMenuBindingsTo(items map[int]*MenuItem) {
 	kbm.app.keyBindingsLock.Lock()
 	defer kbm.app.keyBindingsLock.Unlock()
 	removeBindingsTo(kbm.menuBindings, items)
+}
+
+// inMenuOrder returns the items of a menu mapping in the order they were built,
+// so that binding them again gives a shared shortcut to the same item.
+func inMenuOrder(items map[int]*MenuItem) []*MenuItem {
+	result := make([]*MenuItem, 0, len(items))
+	for _, id := range slices.Sorted(maps.Keys(items)) {
+		result = append(result, items[id])
+	}
+	return result
 }
 
 // removeBindingsTo deletes the bindings whose item is one of items.

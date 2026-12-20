@@ -893,7 +893,8 @@ func TestMenuRadioGroupActivation(t *testing.T) {
 	gtkSignalToMenuItemLock.Lock()
 	delete(gtkSignalToMenuItem, a.id)
 	gtkSignalToMenuItemLock.Unlock()
-	a.disabled = true
+	a.SetEnabled(false)
+	t.Cleanup(func() { a.SetEnabled(true) })
 	tGActionGroupActivateAction(group, action, g_variant_new_string(fmt.Sprintf("%d", first)))
 	if got := testGStringVariant(tGActionGroupGetActionState(group, action)); got != fmt.Sprintf("%d", second) {
 		t.Errorf("a disabled radio item was selected: state %q, want %d", got, second)
@@ -1184,7 +1185,7 @@ func TestGTKMenuItemSettersReachNativeWidget(t *testing.T) {
 	if !runGTKTestInChild(t) {
 		return
 	}
-	newTestLinuxApp(t)
+	app := newTestLinuxApp(t)
 	initAppActionGroup()
 
 	parentNative := pointer(menuNew())
@@ -1208,6 +1209,17 @@ func TestGTKMenuItemSettersReachNativeWidget(t *testing.T) {
 	impl.setHidden(false)
 	if n := tGMenuModelGetNItems(uintptr(parentNative)); n != 1 {
 		t.Fatalf("shown item missing (%d items)", n)
+	}
+
+	// A shortcut set while the item is hidden waits until the item is shown.
+	item.SetHidden(true)
+	item.SetAccelerator("Ctrl+J")
+	if got := acceleratorsFor(uintptr(app.application), "app."+name); len(got) != 0 {
+		t.Errorf("the hidden item has the shortcut %v", got)
+	}
+	item.SetHidden(false)
+	if got := acceleratorsFor(uintptr(app.application), "app."+name); len(got) != 1 {
+		t.Errorf("the shown item has the shortcuts %v, want one", got)
 	}
 	// Tooltips and bitmaps are not supported by GMenu; the calls are no-ops.
 	impl.setTooltip("tip")

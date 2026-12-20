@@ -92,7 +92,8 @@ func (l *linuxMenuItem) setAccelerator(accelerator *accelerator) {
 	InvokeSync(func() {
 		l.eachNative(func(p *linuxMenuItem) {
 			p.clearAccelerator()
-			if accelerator == nil {
+			// A hidden item gets its shortcut when it is shown.
+			if accelerator == nil || l.menuItem != nil && l.menuItem.hidden {
 				return
 			}
 			key := gtk3AcceleratorKeyval(accelerator.Key)

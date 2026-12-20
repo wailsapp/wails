@@ -81,6 +81,13 @@ func (l linuxMenuItem) isChecked() bool {
 }
 
 func (l linuxMenuItem) setDisabled(disabled bool) {
+	if l.menuItem != nil && l.menuItem.itemType == radio {
+		if disabled {
+			disabledRadioItems.Store(l.menuItem.id, true)
+		} else {
+			disabledRadioItems.Delete(l.menuItem.id)
+		}
+	}
 	InvokeSync(func() {
 		menuItemSetDisabled(l.native, disabled)
 	})
@@ -111,13 +118,14 @@ func (l *linuxMenuItem) setHidden(hidden bool) {
 	l.isHidden = hidden
 }
 
-// setAccelerator binds the shortcut to the action; nil removes the binding.
+// setAccelerator binds the shortcut to the action; nil removes the binding. A
+// hidden item gets its shortcut when it is shown.
 func (l linuxMenuItem) setAccelerator(accelerator *accelerator) {
 	if l.menuItem == nil {
 		return
 	}
 	InvokeSync(func() {
-		if accelerator == nil {
+		if accelerator == nil || l.menuItem.hidden {
 			clearMenuItemAccelerator(l.menuItem.id)
 			return
 		}
@@ -159,7 +167,6 @@ func newCheckMenuItemImpl(item *MenuItem) *linuxMenuItem {
 }
 
 func newRadioMenuItemImpl(item *MenuItem, groupId uint, checkedId uint) *linuxMenuItem {
-	installedRadioItems.Store(item.id, item)
 	result := &linuxMenuItem{
 		menuItem: item,
 		native:   menuRadioItemNewWithGroup(item.label, item.id, groupId, checkedId),

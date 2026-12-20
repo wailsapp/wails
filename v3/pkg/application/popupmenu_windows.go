@@ -319,7 +319,7 @@ func (p *Win32Menu) unbindAccelerators() {
 // bindAccelerators binds the accelerators of the menu's shown items with
 // handlers, as buildMenu does while it builds the menu.
 func (p *Win32Menu) bindAccelerators() {
-	for _, item := range p.menuMapping {
+	for _, item := range inMenuOrder(p.menuMapping) {
 		if item.accelerator == nil || item.callback == nil || item.Hidden() {
 			continue
 		}

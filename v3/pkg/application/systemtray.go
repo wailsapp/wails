@@ -149,9 +149,13 @@ func (s *SystemTray) Run() {
 		return
 	}
 
-	s.applySmartDefaults()
-	s.impl = makeSystemTrayImpl(s)
-	InvokeSync(s.impl.run)
+	// All of it on the main thread: each of two calls at once then sees, and
+	// replaces, the icon of the one before it.
+	InvokeSync(func() {
+		s.applySmartDefaults()
+		s.impl = makeSystemTrayImpl(s)
+		s.impl.run()
+	})
 }
 
 func (s *SystemTray) applySmartDefaults() {

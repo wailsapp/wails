@@ -68,11 +68,7 @@ func (w *windowsMenu) update() {
 
 	// The rebuild binds each item's current accelerator; drop the old
 	// bindings first, or one changed with SetAccelerator keeps firing.
-	if w.parentWindow != nil {
-		w.parentWindow.parent.removeMenuBindingsTo(oldMapping)
-	} else {
-		globalApplication.KeyBinding.removeMenuBindingsTo(oldMapping)
-	}
+	w.unbindAccelerators(oldMapping)
 
 	w.hMenu = newHMENU
 	w.menuMapping = make(map[int]*MenuItem)
@@ -85,6 +81,7 @@ func (w *windowsMenu) update() {
 		w.freeBitmaps()
 		w.detachedSubmenus.destroyAll()
 		w32.DestroyMenu(newHMENU)
+		w.unbindAccelerators(w.menuMapping)
 		w.hMenu = oldHMENU
 		w.menuMapping = oldMapping
 		w.bitmaps = oldBitmaps
@@ -100,10 +97,19 @@ func (w *windowsMenu) update() {
 	}
 }
 
+// unbindAccelerators drops every accelerator bound to one of items.
+func (w *windowsMenu) unbindAccelerators(items map[int]*MenuItem) {
+	if w.parentWindow != nil {
+		w.parentWindow.parent.removeMenuBindingsTo(items)
+	} else {
+		globalApplication.KeyBinding.removeMenuBindingsTo(items)
+	}
+}
+
 // bindAccelerators binds the accelerators of the shown items with handlers,
 // as processMenu does while it builds the menu.
 func (w *windowsMenu) bindAccelerators(items map[int]*MenuItem) {
-	for _, item := range items {
+	for _, item := range inMenuOrder(items) {
 		if item.accelerator == nil || item.callback == nil || item.Hidden() {
 			continue
 		}

@@ -122,17 +122,17 @@ func nextDialogRequestID() uint {
 	return uint(dialogRequestCounter)
 }
 
-// installedRadioItems has the radio items that native menus show, by ID. It is
-// not menuItemMap, which has the original of a cloned menu's item, and not
-// gtkSignalToMenuItem, which has only the items with a callback.
-var installedRadioItems sync.Map
+// disabledRadioItems has the IDs of the radio items that are disabled in the
+// native menus. menuItemMap cannot tell: it has the original of a cloned menu's
+// item. An ID alone keeps no item in memory.
+var disabledRadioItems sync.Map
 
 // radioItemEnabled says whether a radio item may become its group's selection.
 // The items of a group share one action, so a disabled item cannot disable the
 // action: its shortcut still arrives, and the action handler must ignore it.
 func radioItemEnabled(id uint) bool {
-	item, ok := installedRadioItems.Load(id)
-	return !ok || item.(*MenuItem).Enabled()
+	_, disabled := disabledRadioItems.Load(id)
+	return !disabled
 }
 
 // menuItemActivatedByID reports a click, toggle or radio selection of the menu
