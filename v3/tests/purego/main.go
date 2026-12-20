@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -213,7 +214,8 @@ func checkNativeAPIs(app *application.App, window *application.WebviewWindow) er
 		dialog := app.Dialog.Info().SetTitle("Parity message").SetMessage("Native dialog callback")
 		dialog.AddButton("Accept").SetAsDefault().OnClick(func() { result <- struct{}{} })
 		keys := make(chan error, 1)
-		go func() { keys <- pressDialogKey("Parity message", "Return") }()
+		before := visibleWindows()
+		go func() { keys <- pressDialogKey("Parity message", "Return", before) }()
 		dialog.Show()
 		if err := <-keys; err != nil {
 			return err
@@ -223,7 +225,7 @@ func checkNativeAPIs(app *application.App, window *application.WebviewWindow) er
 		case <-time.After(5 * time.Second):
 			return fmt.Errorf("message dialog callback timed out")
 		}
-		go func() { keys <- pressDialogKey("Parity file", "Escape") }()
+		go func() { keys <- pressDialogKey("Parity file", "Escape", nil) }()
 		file, err := app.Dialog.OpenFile().SetTitle("Parity file").AttachToWindow(window).AddFilter("Text", "*.txt").PromptForSingleSelection()
 		if err != nil || file != "" {
 			return fmt.Errorf("cancelled file dialog returned %q, %v", file, err)
@@ -284,6 +286,10 @@ func checkHiddenPlacement(app *application.App) error {
 			failed = append(failed, line)
 		}
 		w.Close()
+		// Closing is asynchronous, and the dialog checks must not find this window.
+		if !eventually(func() bool { _, open := app.Window.GetByID(w.ID()); return !open }) {
+			failed = append(failed, fmt.Sprintf("hidden window, %s: did not close", test.name))
+		}
 	}
 	if len(failed) > 0 {
 		return errors.New(strings.Join(failed, "; "))
@@ -291,23 +297,31 @@ func checkHiddenPlacement(app *application.App) error {
 	return nil
 }
 
-// Only enable dialog automation inside an isolated X server.
-func pressDialogKey(title, key string) error {
+// visibleWindows are the IDs of this process's visible X windows.
+func visibleWindows() []string {
+	output, _ := exec.Command("xdotool", "search", "--onlyvisible", "--pid", strconv.Itoa(os.Getpid())).Output()
+	return strings.Fields(string(output))
+}
+
+// Only enable dialog automation inside an isolated X server. before are the
+// windows that were there already, so none of them is the dialog.
+func pressDialogKey(title, key string, before []string) error {
 	deadline := time.Now().Add(5 * time.Second)
 	var lastErr error
 	for time.Now().Before(deadline) {
 		output, err := exec.Command("xdotool", "search", "--onlyvisible", "--name", "^"+title+"$").Output()
 		ids := strings.Fields(string(output))
 		// GTK4's message dialog renders the title as a heading inside an
-		// otherwise untitled window. Find that application's other window.
+		// otherwise untitled window. Find that application's new window.
 		if title == "Parity message" && (err != nil || len(ids) == 0) {
-			output, err = exec.Command("xdotool", "search", "--onlyvisible", "--pid", strconv.Itoa(os.Getpid())).Output()
-			for _, id := range strings.Fields(string(output)) {
+			ids = nil
+			for _, id := range visibleWindows() {
 				name, nameErr := exec.Command("xdotool", "getwindowname", id).Output()
-				if nameErr == nil && strings.TrimSpace(string(name)) != "Native API probe" {
+				if nameErr == nil && strings.TrimSpace(string(name)) != "Native API probe" && !slices.Contains(before, id) {
 					ids = append(ids, id)
 				}
 			}
+			err = nil
 		}
 		if err == nil && len(ids) != 0 {
 			// A dialog can be found before it is mapped and able to take
@@ -317,6 +331,13 @@ func pressDialogKey(title, key string) error {
 			if err := exec.Command("xdotool", "windowfocus", "--sync", id).Run(); err != nil {
 				lastErr = fmt.Errorf("xdotool windowfocus %s: %w", id, err)
 			} else if err := exec.Command("xdotool", "key", "--window", id, key).Run(); err != nil {
+				// The key press can close the dialog before xdotool sends the
+				// release, and xdotool then fails because the window is gone.
+				// The caller checks what the dialog returned.
+				var gone *exec.ExitError
+				if errors.As(exec.Command("xdotool", "getwindowname", id).Run(), &gone) {
+					return nil
+				}
 				lastErr = fmt.Errorf("xdotool key %s %s: %w", key, id, err)
 			} else {
 				return nil
