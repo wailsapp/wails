@@ -2,7 +2,10 @@
 
 package application
 
-import "testing"
+import (
+	"testing"
+	"time"
+)
 
 type systrayUpdateTestApp struct{ platformApp }
 
@@ -51,4 +54,75 @@ func trayItemIDs(s *linuxSystemTray) []int32 {
 		ids = append(ids, id)
 	}
 	return ids
+}
+
+// Each tray has its own connection, so a second Run must end the first one.
+func TestLinuxSystemTrayRunAgainEndsThePreviousIcon(t *testing.T) {
+	tray := &SystemTray{}
+	first := newSystemTrayImpl(tray).(*linuxSystemTray)
+	tray.impl = first
+	second := newSystemTrayImpl(tray).(*linuxSystemTray)
+	select {
+	case <-first.quitChan:
+	default:
+		t.Error("the first icon was not destroyed")
+	}
+	select {
+	case <-second.quitChan:
+		t.Error("the new icon was destroyed")
+	default:
+	}
+}
+
+// systrayQueueTestApp runs main thread functions only when the test says so.
+type systrayQueueTestApp struct {
+	platformApp
+	queue chan uint
+}
+
+func (*systrayQueueTestApp) isOnMainThread() bool { return false }
+
+func (a *systrayQueueTestApp) dispatchOnMainThread(id uint) { a.queue <- id }
+
+// Of two Run calls at the same time, one must replace the icon of the other.
+func TestLinuxSystemTrayOverlappingRunsLeaveOneIcon(t *testing.T) {
+	t.Setenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent") // no real icon
+	prev := globalApplication
+	t.Cleanup(func() { globalApplication = prev })
+	app := &systrayQueueTestApp{queue: make(chan uint, 2)}
+	globalApplication = &App{impl: app, running: true, options: Options{ErrorHandler: func(error) {}}}
+
+	tray := &SystemTray{id: 1}
+	done := make(chan struct{}, 2)
+	for range 2 {
+		go func() { tray.Run(); done <- struct{}{} }()
+	}
+	var ids []uint
+	for range 2 {
+		select {
+		case id := <-app.queue:
+			ids = append(ids, id)
+		case <-time.After(5 * time.Second):
+			t.Fatal("Run did not reach the main thread")
+		}
+	}
+	var icons []*linuxSystemTray
+	for _, id := range ids {
+		executeOnMainThread(id)
+		<-done
+		icons = append(icons, tray.impl.(*linuxSystemTray))
+	}
+	if icons[0] == icons[1] {
+		t.Fatal("the second Run made no icon of its own")
+	}
+	select {
+	case <-icons[0].quitChan:
+	default:
+		t.Error("the first icon stays on the panel")
+	}
+	select {
+	case <-icons[1].quitChan:
+		t.Error("the second icon was destroyed")
+	default:
+	}
 }

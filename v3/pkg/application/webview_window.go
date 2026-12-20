@@ -1808,28 +1808,25 @@ func (w *WebviewWindow) SetEnabled(enabled bool) {
 }
 
 func (w *WebviewWindow) processKeyBinding(acceleratorString string) bool {
-	// Check menu bindings
-	if w.menuBindings != nil {
-		w.menuBindingsLock.RLock()
-		defer w.menuBindingsLock.RUnlock()
-		if menuItem := w.menuBindings[acceleratorString]; menuItem != nil {
-			menuItem.handleClick()
-			return true
-		}
+	// Nothing runs while a lock is held: a callback may change the bindings.
+	w.menuBindingsLock.RLock()
+	menuItem := w.menuBindings[acceleratorString]
+	w.menuBindingsLock.RUnlock()
+	// A disabled item's shortcut does nothing, as its greyed-out row does.
+	if menuItem != nil && menuItem.Enabled() {
+		menuItem.handleClick()
+		return true
 	}
 
-	// Check key bindings
-	if w.keyBindings != nil {
-		w.keyBindingsLock.RLock()
-		defer w.keyBindingsLock.RUnlock()
-		if callback := w.keyBindings[acceleratorString]; callback != nil {
-			// Execute callback
-			go func() {
-				defer handlePanic()
-				callback(w)
-			}()
-			return true
-		}
+	w.keyBindingsLock.RLock()
+	callback := w.keyBindings[acceleratorString]
+	w.keyBindingsLock.RUnlock()
+	if callback != nil {
+		go func() {
+			defer handlePanic()
+			callback(w)
+		}()
+		return true
 	}
 
 	return globalApplication.KeyBinding.Process(acceleratorString, w)
@@ -1871,19 +1868,35 @@ func (w *WebviewWindow) removeMenuBinding(a *accelerator) {
 	w.menuBindings[a.String()] = nil
 }
 
-// removeMenuBindingsOf unregisters the accelerators that items hold in this
-// window, leaving any accelerator that now belongs to another item alone.
-func (w *WebviewWindow) removeMenuBindingsOf(items []*MenuItem) {
+// replaceMenuBindings: see KeyBindingManager.replaceMenuBindings.
+func (w *WebviewWindow) replaceMenuBindings(old, built map[int]*MenuItem, shown []*MenuItem) {
 	w.menuBindingsLock.Lock()
 	defer w.menuBindingsLock.Unlock()
-	for _, item := range items {
-		if item.accelerator == nil {
-			continue
-		}
-		if key := item.accelerator.String(); w.menuBindings[key] == item {
-			delete(w.menuBindings, key)
-		}
+	if w.menuBindings == nil {
+		w.menuBindings = make(map[string]*MenuItem)
 	}
+	replaceBindings(w.menuBindings, old, built, shown)
+}
+
+// removeMenuBindingsOf unregisters the accelerators that items hold in this
+// window, leaving any accelerator that now belongs to another item alone. It
+// goes by item: after SetAccelerator the window still has the old accelerator
+// until the menu is rebuilt.
+func (w *WebviewWindow) removeMenuBindingsOf(items []*MenuItem) {
+	byIndex := make(map[int]*MenuItem, len(items))
+	for i, item := range items {
+		byIndex[i] = item
+	}
+	w.removeMenuBindingsTo(byIndex)
+}
+
+// removeMenuBindingsTo unregisters every accelerator bound to one of items,
+// whatever the accelerator: a menu rebuild calls it before binding the items
+// afresh, so a shortcut changed with SetAccelerator stops firing.
+func (w *WebviewWindow) removeMenuBindingsTo(items map[int]*MenuItem) {
+	w.menuBindingsLock.Lock()
+	defer w.menuBindingsLock.Unlock()
+	removeBindingsTo(w.menuBindings, items)
 }
 
 func (w *WebviewWindow) addMenuBinding(a *accelerator, menuItem *MenuItem) {

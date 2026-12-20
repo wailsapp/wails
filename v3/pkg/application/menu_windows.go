@@ -26,6 +26,8 @@ type windowsMenu struct {
 	// detachedSubmenus owns submenu handles whose parent rows are hidden and
 	// therefore are not part of the hMenu tree destroyed by DestroyMenu.
 	detachedSubmenus detachedSubmenuSet
+
+	shortcuts menuShortcuts
 }
 
 func (w *windowsMenu) freeBitmaps() {
@@ -45,6 +47,7 @@ func newMenuImpl(menu *Menu) *windowsMenu {
 
 func (w *windowsMenu) update() {
 	defer refreshSystemTrayMenus(w.menu)
+	defer refreshWindowMenus(w.menu)
 
 	// Stage the rebuild into a fresh HMENU and fresh mapping, only swapping
 	// the old state out once processMenu returns successfully. See
@@ -70,6 +73,7 @@ func (w *windowsMenu) update() {
 	w.currentMenuID = 0
 	w.bitmaps = nil
 	w.detachedSubmenus = make(detachedSubmenuSet)
+	w.shortcuts = menuShortcuts{}
 
 	if err := w.processMenu(newHMENU, w.menu); err != nil {
 		globalApplication.error("menu rebuild failed, keeping previous menu: %v", err)
@@ -82,12 +86,44 @@ func (w *windowsMenu) update() {
 		w.detachedSubmenus = oldDetachedSubmenus
 		return
 	}
+	replaceMenuBindings(w.parentWindow, oldMapping, w.menuMapping, w.shortcuts.shown)
 
 	oldDetachedSubmenus.destroyAll()
 	if oldHMENU != 0 {
 		releaseMenuBitmaps(oldBitmaps, oldMapping)
 		w32.DestroyMenu(oldHMENU)
 	}
+}
+
+// replaceMenuBindings gives a native menu's shortcuts to their holder: the
+// menu's window, or the application.
+func replaceMenuBindings(window *windowsWebviewWindow, old, built map[int]*MenuItem, shown []*MenuItem) {
+	if window != nil {
+		window.parent.replaceMenuBindings(old, built, shown)
+	} else if globalApplication != nil && globalApplication.KeyBinding != nil {
+		globalApplication.KeyBinding.replaceMenuBindings(old, built, shown)
+	}
+}
+
+// menuShortcuts collects the items that get a shortcut while a menu is built.
+type menuShortcuts struct {
+	shown         []*MenuItem
+	hiddenParents int // how many of the submenus around the current one are hidden
+}
+
+func (s *menuShortcuts) add(item *MenuItem) {
+	if s.hiddenParents == 0 && item.accelerator != nil && item.callback != nil && !item.Hidden() {
+		s.shown = append(s.shown, item)
+	}
+}
+
+// inSubmenu builds the submenu of item.
+func (s *menuShortcuts) inSubmenu(item *MenuItem, build func() error) error {
+	if item.Hidden() {
+		s.hiddenParents++
+		defer func() { s.hiddenParents-- }()
+	}
+	return build()
 }
 
 // processMenu populates parentMenu from inputMenu. Any native AppendMenu or
@@ -104,16 +140,6 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		menuItemImpl.parent = inputMenu
 		menuItemImpl.detachedSubmenus = w.detachedSubmenus
 		item.impl = menuItemImpl
-
-		if item.Hidden() {
-			if item.accelerator != nil && item.callback != nil {
-				if w.parentWindow != nil {
-					w.parentWindow.parent.removeMenuBinding(item.accelerator)
-				} else {
-					globalApplication.KeyBinding.removeMenuBinding(item)
-				}
-			}
-		}
 
 		flags := uint32(w32.MF_STRING)
 		if item.disabled {
@@ -132,7 +158,7 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		if item.submenu != nil {
 			flags = flags | w32.MF_POPUP
 			newSubmenu := w32.CreateMenu()
-			if err := w.processMenu(newSubmenu, item.submenu); err != nil {
+			if err := w.shortcuts.inSubmenu(item, func() error { return w.processMenu(newSubmenu, item.submenu) }); err != nil {
 				// Submenu was allocated but never attached, so the outer
 				// DestroyMenu on parentMenu won't reach it. Free it here.
 				w32.DestroyMenu(newSubmenu)
@@ -143,12 +169,8 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		}
 
 		thisText := item.Label()
-		if item.accelerator != nil && item.callback != nil {
-			if w.parentWindow != nil {
-				w.parentWindow.parent.addMenuBinding(item.accelerator, item)
-			} else {
-				globalApplication.KeyBinding.addMenuBinding(item)
-			}
+		w.shortcuts.add(item)
+		if item.accelerator != nil && item.callback != nil && !item.Hidden() {
 			thisText = thisText + "\t" + item.accelerator.String()
 		}
 		var menuText = w32.MustStringToUTF16Ptr(thisText)
@@ -220,4 +242,24 @@ func DefaultApplicationMenu() *Menu {
 	menu.AddRole(WindowMenu)
 	menu.AddRole(HelpMenu)
 	return menu
+}
+
+// refreshWindowMenus rebuilds the menu bar of every window that shows menu.
+// Window bars are their own Win32Menu, built when the menu was set, so
+// without this Menu.Update reached the application's bindings and the system
+// trays but not the bars: a window kept its old accelerators, and new or
+// removed items did not appear.
+func refreshWindowMenus(menu *Menu) {
+	if globalApplication == nil {
+		return
+	}
+	for _, window := range globalApplication.Window.GetAll() {
+		ww, ok := window.(*WebviewWindow)
+		if !ok || ww.isDestroyed() {
+			continue
+		}
+		if impl, ok := ww.impl.(*windowsWebviewWindow); ok {
+			InvokeSync(func() { impl.refreshMenu(menu) })
+		}
+	}
 }

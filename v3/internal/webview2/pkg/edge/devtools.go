@@ -3,6 +3,7 @@
 package edge
 
 import (
+	"errors"
 	"syscall"
 	"unsafe"
 
@@ -58,6 +59,8 @@ func (a *devToolsEventArgs) json() (string, error) {
 	return windows.UTF16PtrToString(value), nil
 }
 
+var errNoWebView = errors.New("the web view is closed")
+
 // CallDevTools invokes CDP in process; it does not enable a remote debugging port.
 // done receives asynchronous protocol errors as well as the result JSON.
 func (e *Chromium) CallDevTools(method, params string, done func(string, error)) error {
@@ -66,6 +69,10 @@ func (e *Chromium) CallDevTools(method, params string, done func(string, error))
 
 // CallDevToolsForSession addresses a worker or frame session attached with Target.setAutoAttach.
 func (e *Chromium) CallDevToolsForSession(session, method, params string, done func(string, error)) error {
+	// The web view is gone while it recovers from a failed process.
+	if e.webview == nil || e.shuttingDown {
+		return errNoWebView
+	}
 	m, err := windows.UTF16PtrFromString(method)
 	if err != nil {
 		return err

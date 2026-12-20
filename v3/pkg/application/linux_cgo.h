@@ -69,6 +69,7 @@ extern gboolean handleKeyPressed(GtkEventControllerKey*, guint, guint, GdkModifi
 extern void onProcessRequest(WebKitURISchemeRequest *request, uintptr_t user_data);
 extern void sendMessageToBackend(WebKitUserContentManager *contentManager, JSCValue *value, void *data);
 extern void menuActionActivated(guint id);
+extern gboolean menuRadioItemEnabled(guint id);
 extern void fileDialogCallback(guint request_id, char **files, int count, gboolean cancelled);
 extern void alertDialogCallback(guint request_id, int button_index);
 extern void onDropEnter(uintptr_t);

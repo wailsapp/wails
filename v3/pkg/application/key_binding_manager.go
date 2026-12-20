@@ -36,6 +36,49 @@ func (kbm *KeyBindingManager) removeMenuBinding(item *MenuItem) {
 	}
 }
 
+// removeMenuBindingsTo unregisters every accelerator bound to one of items;
+// see WebviewWindow.removeMenuBindingsTo.
+func (kbm *KeyBindingManager) removeMenuBindingsTo(items map[int]*MenuItem) {
+	kbm.app.keyBindingsLock.Lock()
+	defer kbm.app.keyBindingsLock.Unlock()
+	removeBindingsTo(kbm.menuBindings, items)
+}
+
+// replaceMenuBindings gives the shortcuts of a menu that was just built to its
+// shown items, in the order they were built, and drops those of the menu it
+// replaces. A build that fails never gets here, so it changes no shortcut.
+func (kbm *KeyBindingManager) replaceMenuBindings(old, built map[int]*MenuItem, shown []*MenuItem) {
+	kbm.app.keyBindingsLock.Lock()
+	defer kbm.app.keyBindingsLock.Unlock()
+	replaceBindings(kbm.menuBindings, old, built, shown)
+}
+
+func replaceBindings(bindings map[string]*MenuItem, old, built map[int]*MenuItem, shown []*MenuItem) {
+	removeBindingsTo(bindings, old)
+	removeBindingsTo(bindings, built)
+	for _, item := range shown {
+		if item.accelerator != nil {
+			bindings[item.accelerator.String()] = item
+		}
+	}
+}
+
+// removeBindingsTo deletes the bindings whose item is one of items.
+func removeBindingsTo(bindings map[string]*MenuItem, items map[int]*MenuItem) {
+	if len(items) == 0 {
+		return
+	}
+	set := make(map[*MenuItem]bool, len(items))
+	for _, item := range items {
+		set[item] = true
+	}
+	for key, item := range bindings {
+		if set[item] {
+			delete(bindings, key)
+		}
+	}
+}
+
 // Remove removes a key binding
 func (kbm *KeyBindingManager) Remove(accelerator string) {
 	kbm.app.keyBindingsLock.Lock()
@@ -55,7 +98,7 @@ func (kbm *KeyBindingManager) Process(accelerator string, window Window) bool {
 		callback(window)
 		return true
 	}
-	if item != nil && !suppressesApplicationMenuItem(window, kbm.app.applicationMenu, item) {
+	if item != nil && item.Enabled() && !suppressesApplicationMenuItem(window, kbm.app.applicationMenu, item) {
 		item.handleClick()
 		return true
 	}

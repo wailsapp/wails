@@ -3,6 +3,7 @@
 package application
 
 import (
+	"fmt"
 	"runtime"
 	"syscall"
 	"testing"
@@ -308,5 +309,173 @@ func TestWindowsSetMenuRetainsItemBindingsOnFailure(t *testing.T) {
 	}
 	if info.FState&w32.MFS_DISABLED == 0 {
 		t.Error("item update did not reach the retained native menu")
+	}
+}
+
+// Menu.Update rebuilds the bar of a window showing the menu, so a changed
+// accelerator reaches the window's bindings, and SetMenu with the menu the
+// window already shows replaces it once: the refresh Menu.Update starts must
+// not destroy the menu SetMenu is replacing.
+func TestWindowsMenuUpdateRebuildsWindowBar(t *testing.T) {
+	withTestApplication(t)
+	w := newTestMenuWindow(t)
+	w.parent.menuBindings = map[string]*MenuItem{}
+	menu := NewMenu()
+	item := menu.Add("Rebound").SetAccelerator("Ctrl+E").OnClick(func(*Context) {})
+	w.setMenu(menu)
+	first := w.menu.menu
+	oldKey := item.accelerator.String()
+	if w.parent.menuBindings[oldKey] != item {
+		t.Fatalf("setMenu bound %v", w.parent.menuBindings)
+	}
+
+	item.SetAccelerator("Ctrl+O")
+	w.refreshMenu(menu)
+	if w32.IsMenu(first) || !w32.IsMenu(w.menu.menu) {
+		t.Fatal("the refresh did not replace the window's bar")
+	}
+	if w.parent.menuBindings[oldKey] != nil || w.parent.menuBindings[item.accelerator.String()] != item {
+		t.Errorf("bindings after the refresh: %v", w.parent.menuBindings)
+	}
+
+	w.replacingMenu = true
+	second := w.menu.menu
+	w.refreshMenu(menu)
+	w.replacingMenu = false
+	if w.menu.menu != second {
+		t.Error("the refresh rebuilt a bar its window was replacing")
+	}
+}
+
+// A rebuild that fails half way, as Menu.Update or as the window's own rebuild,
+// keeps the bar and its accelerators, and takes back the accelerators of the
+// items it had already added.
+func TestWindowsMenuUpdateFailureKeepsTheBar(t *testing.T) {
+	for _, update := range []bool{false, true} {
+		t.Run(fmt.Sprintf("Menu.Update=%t", update), func(t *testing.T) {
+			withTestApplication(t)
+			w := newTestMenuWindow(t)
+			w.parent.menuBindings = map[string]*MenuItem{}
+			menu := NewMenu()
+			// The last item with a shortcut has it.
+			var kept *MenuItem
+			for range 8 {
+				kept = menu.Add("Kept").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
+			}
+			w.setMenu(menu)
+			bar, impl, shown := w.menu, kept.impl, kept.accelerator.String()
+
+			// The bar goes on showing Ctrl+K until a rebuild succeeds.
+			kept.SetAccelerator("Ctrl+L")
+			added := menu.Add("Added").SetAccelerator("Ctrl+J").OnClick(func(*Context) {})
+			thief := menu.Add("Same shortcut").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
+			broken := menu.Add("Broken icon")
+			broken.bitmap = []byte("not an image")
+			w.replaceMenu(menu, update)
+
+			if w.menu != bar || !w32.IsMenu(bar.menu) || w32.GetMenu(w.hwnd) != bar.menu {
+				t.Error("the window lost its menu bar")
+			}
+			if kept.impl != impl {
+				t.Error("the shown item no longer reaches its native item")
+			}
+			for scope, bindings := range map[string]map[string]*MenuItem{
+				"window": w.parent.menuBindings, "application": globalApplication.KeyBinding.menuBindings,
+			} {
+				if bindings[kept.accelerator.String()] != nil {
+					t.Errorf("%s: a shortcut that the bar does not show works", scope)
+				}
+				if got := bindings[shown]; got != kept {
+					t.Errorf("%s: the shown item lost its shortcut (to the item that was never shown: %t)", scope, got == thief)
+				}
+				if bindings[added.accelerator.String()] != nil {
+					t.Errorf("%s: an item that was never shown kept its shortcut", scope)
+				}
+			}
+
+			broken.bitmap = nil
+			thief.SetHidden(true)
+			w.replaceMenu(menu, update)
+			if w.menu == bar || w.parent.menuBindings[added.accelerator.String()] != added {
+				t.Error("the next rebuild did not work")
+			}
+		})
+	}
+}
+
+// Of the items that share an accelerator, a rebuild gives it to the same one,
+// and never to a hidden one.
+func TestWindowsMenuKeepsShortcutOwners(t *testing.T) {
+	withTestApplication(t)
+	w := newTestMenuWindow(t)
+	w.parent.menuBindings = map[string]*MenuItem{}
+	menu := NewMenu()
+	submenu := menu.AddSubmenu("Parent")
+	submenu.Add("Child").SetAccelerator("Ctrl+P").OnClick(func(*Context) {})
+	parent := menu.ItemAt(0).SetAccelerator("Ctrl+P").OnClick(func(*Context) {})
+	visible := menu.Add("Visible").SetAccelerator("Ctrl+H").OnClick(func(*Context) {})
+	menu.Add("Hidden").SetAccelerator("Ctrl+H").OnClick(func(*Context) {}).SetHidden(true)
+	for i := range 2 {
+		w.setMenu(menu)
+		for _, want := range []*MenuItem{parent, visible} {
+			if got := w.parent.menuBindings[want.accelerator.String()]; got != want {
+				t.Errorf("build %d: %s does not belong to %q", i+1, want.accelerator, want.label)
+			}
+		}
+	}
+}
+
+// The children of a hidden submenu are not shown, so they have no shortcut.
+func TestWindowsMenuHiddenSubmenuHasNoShortcuts(t *testing.T) {
+	withTestApplication(t)
+	w := newTestMenuWindow(t)
+	w.parent.menuBindings = map[string]*MenuItem{}
+	menu := NewMenu()
+	visible := menu.Add("Visible").SetAccelerator("Ctrl+H").OnClick(func(*Context) {})
+	outer := menu.AddSubmenu("Outer")
+	inner := outer.AddSubmenu("Inner")
+	inner.Add("Same").SetAccelerator("Ctrl+H").OnClick(func(*Context) {})
+	child := inner.Add("Child").SetAccelerator("Ctrl+J").OnClick(func(*Context) {})
+	menu.ItemAt(1).SetHidden(true)
+	for _, shown := range []bool{false, true, false} {
+		menu.ItemAt(1).SetHidden(!shown)
+		w.setMenu(menu)
+		for scope, bindings := range map[string]map[string]*MenuItem{
+			"window": w.parent.menuBindings, "application": globalApplication.KeyBinding.menuBindings,
+		} {
+			if got := bindings[child.accelerator.String()] == child; got != shown {
+				t.Errorf("%s, submenu shown %t: the child has its shortcut: %t", scope, shown, got)
+			}
+			if !shown && bindings[visible.accelerator.String()] != visible {
+				t.Errorf("%s: a child of a hidden submenu took the shortcut of a shown item", scope)
+			}
+		}
+	}
+}
+
+// After SetAccelerator the bar keeps the old shortcut until a rebuild. Removing
+// the accelerator, or the menu, must remove that one too.
+func TestWindowsRemoveDropsTheShownShortcut(t *testing.T) {
+	for name, remove := range map[string]func(*windowsWebviewWindow, *MenuItem){
+		"RemoveAccelerator": func(_ *windowsWebviewWindow, item *MenuItem) { item.RemoveAccelerator() },
+		"SetMenu(nil)":      func(w *windowsWebviewWindow, _ *MenuItem) { w.setMenu(nil) },
+	} {
+		t.Run(name, func(t *testing.T) {
+			withTestApplication(t)
+			w := newTestMenuWindow(t)
+			w.parent.menuBindings = map[string]*MenuItem{}
+			menu := NewMenu()
+			item := menu.Add("Item").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
+			w.setMenu(menu)
+			globalApplication.windows[1] = w.parent
+			item.SetAccelerator("Ctrl+L")
+			remove(w, item)
+			if len(w.parent.menuBindings) != 0 {
+				t.Errorf("the window still has the shortcuts %v", w.parent.menuBindings)
+			}
+			if name == "RemoveAccelerator" && len(globalApplication.KeyBinding.menuBindings) != 0 {
+				t.Error("the application still has the shortcut")
+			}
+		})
 	}
 }

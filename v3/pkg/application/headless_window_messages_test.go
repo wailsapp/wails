@@ -335,10 +335,10 @@ func TestHeadlessWindowRemoveMenuBindingsOf(t *testing.T) {
 	}
 }
 
-// Application key bindings run while processKeyBinding still holds the window's
-// binding locks, so a callback that changes this window's bindings would
-// deadlock. TryLock records that without deadlocking.
-func TestHeadlessWindowKeyBindingLocksHeldDuringAppBinding(t *testing.T) {
+// An application key binding runs on the caller's goroutine and may change this
+// window's bindings, so processKeyBinding must hold neither lock by then.
+// TryLock checks that without a deadlock.
+func TestHeadlessWindowKeyBindingLocksFreeDuringAppBinding(t *testing.T) {
 	h := newWinHarness(t)
 	w := h.window(WebviewWindowOptions{Name: "w"})
 	w.RegisterKeyBinding("f1", func(Window) {})
@@ -355,7 +355,7 @@ func TestHeadlessWindowKeyBindingLocksHeldDuringAppBinding(t *testing.T) {
 	if !w.processKeyBinding("f2") {
 		t.Fatal("not handled")
 	}
-	if menuLockFree || keyLockFree {
+	if !menuLockFree || !keyLockFree {
 		t.Errorf("locks free during the app binding: menu=%v key=%v", menuLockFree, keyLockFree)
 	}
 }
