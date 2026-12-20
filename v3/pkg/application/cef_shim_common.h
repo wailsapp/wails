@@ -90,10 +90,18 @@ static inline void set_str(cef_string_t* dest, const char* src) {
 // --- starting CEF (cef_shim_browser.c) --------------------------------------
 
 #ifndef _WIN32
-// cef_initialize, without its effect on SIGINT, SIGTERM and SIGHUP. Chromium
-// installs handlers of its own, also if disable_signal_handlers is set. The
-// handler Wails had installed then never runs, nor do the shutdown hooks of the
-// application.
+// cef_initialize, without its effect on the signal handlers of Go. Chromium
+// changes them, also if disable_signal_handlers is set:
+//
+// - It handles SIGINT, SIGTERM and SIGHUP itself. The handler that Wails had
+//   installed then never runs, nor do the shutdown hooks of the application.
+// - It puts back the default for SIGSEGV and the other signals of a fault. Go
+//   needs those to turn a nil pointer into a panic. Without them it ends the
+//   process, with no message, also where the application would recover.
+// - It handles SIGCHLD on the stack of the thread that gets it. In a thread of
+//   Go that is the small stack of a goroutine, and the handler writes over the
+//   memory next to it. An application that ran another program crashed in the
+//   garbage collector. Such a handler stays, but with SA_ONSTACK.
 int wails_cef_initialize_keeping_signals(const cef_main_args_t* args,
                                          const cef_settings_t* settings,
                                          cef_app_t* app);

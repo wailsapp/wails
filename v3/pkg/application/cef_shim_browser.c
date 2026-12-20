@@ -24,11 +24,22 @@ extern void goCefWindowShouldClose(unsigned int window_id);
 int wails_cef_initialize_keeping_signals(const cef_main_args_t* args,
                                          const cef_settings_t* settings,
                                          cef_app_t* app) {
-  static const int signals[] = {SIGINT, SIGTERM, SIGHUP};
-  struct sigaction kept[3];
-  for (int i = 0; i < 3; i++) sigaction(signals[i], NULL, &kept[i]);
+  static const int signals[] = {SIGINT, SIGTERM, SIGHUP, SIGSEGV, SIGBUS,
+                                SIGFPE, SIGILL,  SIGTRAP, SIGABRT};
+  enum { count = sizeof(signals) / sizeof(signals[0]) };
+  struct sigaction kept[count];
+  for (int i = 0; i < count; i++) sigaction(signals[i], NULL, &kept[i]);
   int ok = cef_initialize(args, settings, app, NULL);
-  for (int i = 0; i < 3; i++) sigaction(signals[i], &kept[i], NULL);
+  for (int i = 0; i < count; i++) sigaction(signals[i], &kept[i], NULL);
+
+  for (int i = 1; i < NSIG; i++) {
+    struct sigaction action;
+    if (sigaction(i, NULL, &action) != 0) continue;
+    if (action.sa_handler == SIG_DFL || action.sa_handler == SIG_IGN) continue;
+    if (action.sa_flags & SA_ONSTACK) continue;
+    action.sa_flags |= SA_ONSTACK | SA_RESTART;
+    sigaction(i, &action, NULL);
+  }
   return ok;
 }
 #endif
