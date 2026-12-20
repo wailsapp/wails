@@ -148,3 +148,21 @@ func TestInvokeWithoutAWindowIsRejected(t *testing.T) {
 		}
 	}
 }
+
+// Chromium withholds the bytes of a Blob, File or stream body. The page script
+// must be on every page to send them another way.
+func TestBridgeScriptSendsBlobBodiesAsBytes(t *testing.T) {
+	rw := &cefResponseWriter{header: http.Header{}}
+	serveCefBridge(rw, httptest.NewRequest(http.MethodGet, cefBridgePath, nil))
+	if !strings.HasPrefix(rw.body.String(), cefBodyJS) {
+		t.Error("the script that converts request bodies is not served to the page")
+	}
+}
+
+func TestIncompleteBodyIsRefused(t *testing.T) {
+	rw := newCefResponseWriter()
+	refuseIncompleteCefBody(rw)
+	if rw.status != http.StatusNotImplemented {
+		t.Errorf("a body that did not arrive was answered with status %d, so the page cannot tell that it was lost", rw.status)
+	}
+}

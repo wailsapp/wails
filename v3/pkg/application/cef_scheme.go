@@ -41,7 +41,7 @@ var (
 const cefHeaderSeparator = "\n"
 
 //export goCefServeRequest
-func goCefServeRequest(cURL, cMethod *C.char, cHeaders *C.char, body unsafe.Pointer, bodyLen C.int) C.int {
+func goCefServeRequest(cURL, cMethod *C.char, cHeaders *C.char, body unsafe.Pointer, bodyLen, bodyIncomplete C.int) C.int {
 	app := globalApplication
 	if app == nil || app.assets == nil {
 		return -1
@@ -92,7 +92,10 @@ func goCefServeRequest(cURL, cMethod *C.char, cHeaders *C.char, body unsafe.Poin
 	}
 
 	rw := newCefResponseWriter()
-	if !serveCefBridge(rw, req) {
+	if bodyIncomplete != 0 {
+		app.error("cef: refused %s %s: Chromium does not give the application the contents of this request body", method, target)
+		refuseIncompleteCefBody(rw)
+	} else if !serveCefBridge(rw, req) {
 		app.assets.ServeHTTP(rw, req)
 		injectCefBridge(rw)
 	}

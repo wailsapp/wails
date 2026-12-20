@@ -57,7 +57,7 @@ void wails_cef_browser_set_focus(void* handle, int focus);
 // below read the buffered response from; goCefReleaseResponse frees it.
 extern int goCefServeRequest(const char* url, const char* method,
                              const char* headers, const void* body,
-                             int body_len);
+                             int body_len, int body_incomplete);
 extern int goCefResponseStatus(int id);
 extern const char* goCefResponseHeaders(int id);
 extern const void* goCefResponseBody(int id, int* length);
@@ -547,8 +547,14 @@ static int CEF_CALLBACK resource_open(cef_resource_handler_t* self,
   // Collect any request body so POSTs to /wails/runtime carry their payload.
   void* body = NULL;
   int body_len = 0;
+  // Chromium does not give the browser process the bytes of a Blob, a File or
+  // a stream: such a body arrives as an element with no bytes in it. Go is told,
+  // so that the request is refused rather than served with part of its body
+  // missing. The page script in cef_bridge.go sends plain bytes instead.
+  int body_incomplete = 0;
   cef_post_data_t* post = request->get_post_data(request);
   if (post != NULL) {
+    body_incomplete = post->has_excluded_elements(post) != 0;
     size_t count = post->get_element_count(post);
     if (count > 0) {
       // get_elements takes the array as input as well as output: CEF wraps
@@ -559,6 +565,9 @@ static int CEF_CALLBACK resource_open(cef_resource_handler_t* self,
       post->get_elements(post, &n, elements);
       for (size_t i = 0; i < n; i++) {
         if (elements[i] == NULL) continue;
+        if (elements[i]->get_type(elements[i]) != PDE_TYPE_BYTES) {
+          body_incomplete = 1;
+        }
         size_t sz = elements[i]->get_bytes_count(elements[i]);
         if (sz > 0) {
           body = realloc(body, body_len + sz);
@@ -609,7 +618,8 @@ static int CEF_CALLBACK resource_open(cef_resource_handler_t* self,
   cef_string_multimap_free(map);
 
   r->response_id = goCefServeRequest(url ? url : "", method ? method : "GET",
-                                     headers, body, body_len);
+                                     headers, body, body_len,
+                                     body_incomplete);
   r->offset = 0;
 
   free(url);
