@@ -5,8 +5,7 @@ slug: "experimental/fluidui"
 sourcePath: "experimental/fluidui/index.md"
 ---
 
-![A sales dashboard drawn by FluidUI: stat tiles, a line chart, a donut chart, a bar chart and a table of recent orders, in the dark theme](/assets/fluidui/dashboard-dark.webp?theme=dark)
-![A sales dashboard drawn by FluidUI: stat tiles, a line chart, a donut chart, a bar chart and a table of recent orders, in the dark theme](/assets/fluidui/dashboard-light.webp?theme=light)
+@image{light="/assets/fluidui/dashboard-light.webp" dark="/assets/fluidui/dashboard-dark.webp" alt="A sales dashboard drawn by FluidUI: stat tiles, a line chart, a donut chart, a bar chart and a table of recent orders, in the dark theme" expand}
 
 *The `demo-dashboard` example, drawn on the GPU. `wails3 init -n dashboard -t demo-dashboard` makes one of your own.*
 
@@ -34,12 +33,46 @@ it needs by itself. The renderer, a patched Ebitengine, and the text shaper are 
 toolkit, so there is nothing else to install or prepare. If Go is missing, `wails3` says so
 and where to get it. Install it, open a new terminal and run the command again.
 
-| Platform | Also needed |
-| --- | --- |
-| macOS | Xcode Command Line Tools: `xcode-select --install` |
-| Windows | Nothing else. No C compiler |
-| iOS and Android | Optional, to run on a phone or tablet: Xcode on a Mac, or the Android SDK, NDK and a JDK. See [Phones and tablets](/experimental/fluidui/mobile/) |
-| Linux | GTK 4: on Ubuntu or Debian, `libgtk-4-1`, which a desktop already has. `wails3` itself installs with or without a C compiler, and `wails3 build`, `wails3 dev` and Constructor build your projects with Go alone, with no C compiler or development packages. A plain `go build` or `go vet` does the same only with the experimental `fluidui` tag. Without it, on a machine with a C compiler, it picks the cgo backend and stops with a pkg-config error such as `Package 'webkitgtk-6.0' not found`. Use `go build -tags fluidui .`, or the editor settings a new project comes with (`.vscode/` and `.zed/`). WebKitGTK 6.0 (`libwebkitgtk-6.0-4`) is needed only by an application that opens a webview, and one that does without it stops and says what to install. A project that imports a package written with cgo needs `CGO_ENABLED: "1"` under `build: environment:` in `wails.yaml`, and then a C compiler and the GTK 4 and WebKitGTK development packages. `wails3 doctor` lists those for your distribution, and in a FluidUI project marks them not needed. FluidUI windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects. A plain `go build -tags gtk3` can only show pkg-config's own message if GTK 3 is missing |
+What else your system needs:
+
+@tabs{sync-key="platform"}
+[macOS]
+The Xcode Command Line Tools:
+
+```sh
+xcode-select --install
+```
+
+[Windows]
+Nothing else. No C compiler.
+
+[Linux]
+GTK 4: on Ubuntu or Debian, `libgtk-4-1`, which a desktop already has.
+
+`wails3` installs with or without a C compiler. `wails3 build`, `wails3 dev` and
+Constructor build your projects with Go alone, with no C compiler or development
+packages.
+
+A plain `go build` or `go vet` does the same only with the experimental `fluidui` tag.
+Without it, on a machine with a C compiler, it picks the cgo backend and stops with a
+pkg-config error such as `Package 'webkitgtk-6.0' not found`. Use `go build -tags fluidui .`,
+or the editor settings a new project comes with (`.vscode/` and `.zed/`).
+
+WebKitGTK 6.0 (`libwebkitgtk-6.0-4`) is needed only by an application that opens a
+webview, and one that does without it stops and says what to install.
+
+A project that imports a package written with cgo needs `CGO_ENABLED: "1"` under
+`build: environment:` in `wails.yaml`, and then a C compiler and the GTK 4 and WebKitGTK
+development packages. `wails3 doctor` lists those for your distribution, and in a FluidUI
+project marks them not needed.
+
+GPU windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects. A plain
+`go build -tags gtk3` can only show pkg-config's own message if GTK 3 is missing.
+
+@end
+
+To run on a phone or tablet as well, which is optional, you need Xcode on a Mac, or the
+Android SDK, NDK and a JDK. See [Phones and tablets](/experimental/fluidui/mobile/).
 
 `wails3 doctor` shows what it finds. Run it inside a FluidUI project and it marks npm, which
 only web projects use, and the GTK and WebKitGTK development packages as not needed, and
@@ -48,15 +81,25 @@ does not count them against being ready. Run elsewhere, it asks for them.
 Views are drawn by the GPU. In a virtual machine with no GPU, run this in every terminal
 you use, or the application refuses to start and tells you why:
 
+@tabs{sync-key="platform"}
+[macOS]
 ```sh
 export WAILS_FLUIDUI_SOFTWARE=1
 ```
 
-In PowerShell on Windows:
+[Windows]
+In PowerShell:
 
 ```powershell
 $env:WAILS_FLUIDUI_SOFTWARE = "1"
 ```
+
+[Linux]
+```sh
+export WAILS_FLUIDUI_SOFTWARE=1
+```
+
+@end
 
 
 Constructor's Console offers the same switch as a button when your application refuses,
@@ -107,17 +150,28 @@ If Wails is already installed, check which `wails3` runs. An older one earlier o
 `PATH` does not know `constructor` or `edit`, and it does not say so: it prints its help
 and exits as if nothing were wrong. Put Go's bin folder first, and check:
 
+@tabs{sync-key="platform"}
+[macOS]
 ```sh
 export PATH="$(go env GOPATH)/bin:$PATH"
 wails3 version
 ```
 
-In PowerShell on Windows:
+[Windows]
+In PowerShell:
 
 ```powershell
 $env:Path = "$(go env GOPATH)\bin;$env:Path"
 wails3 version
 ```
+
+[Linux]
+```sh
+export PATH="$(go env GOPATH)/bin:$PATH"
+wails3 version
+```
+
+@end
 
 If `wails3` is not found, or is not the one you just installed, the `PATH` line did not
 apply to this terminal. `which -a wails3` (`where.exe wails3` in PowerShell) lists every
@@ -137,8 +191,7 @@ The first time, `wails3 init` resolves the Go modules, and the first build compi
 toolkit, so this takes a minute or two. Then a window opens and asks who you are. Type a
 name and press **Greet**. Leave it running for the next page.
 
-![The starter application: a heading that asks who you are, a name field and a Greet button](/assets/fluidui/starter-dark.webp?theme=dark)
-![The starter application: a heading that asks who you are, a name field and a Greet button](/assets/fluidui/starter-light.webp?theme=light)
+@image{light="/assets/fluidui/starter-light.webp" dark="/assets/fluidui/starter-dark.webp" alt="The starter application: a heading that asks who you are, a name field and a Greet button" expand}
 
 These are the files you will work with:
 

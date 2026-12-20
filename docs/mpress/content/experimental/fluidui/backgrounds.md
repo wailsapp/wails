@@ -14,8 +14,7 @@ func note() fluidui.Element {
 }
 ```
 
-![A card with the muted colour behind it](/assets/fluidui/bg-note-dark.webp?theme=dark)
-![A card with the muted colour behind it](/assets/fluidui/bg-note-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-note-light.webp" dark="/assets/fluidui/bg-note-dark.webp" alt="A card with the muted colour behind it" expand}
 
 @note{type="caution" title="Experimental"}
 FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) before you follow this page.
@@ -64,8 +63,7 @@ func main() {
 }
 ```
 
-![The whole program running: a card in the muted theme colour, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-dark.webp?theme=dark)
-![The whole program running: a card in the muted theme colour, and a banner in a gradient from the primary to violet with a shadow](/assets/fluidui/bg-background-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-background-light.webp" dark="/assets/fluidui/bg-background-dark.webp" alt="The whole program running: a card in the muted theme colour, and a banner in a gradient from the primary to violet with a shadow" expand}
 
 `fluidui.Solid` is one colour, `fluidui.LinearFill` a gradient at a CSS angle, and `fluidui.RadialFill` one
 from the centre. `fluidui.BitmapFill` covers the box with an image and `fluidui.TileFill` repeats one,
@@ -95,8 +93,7 @@ func solid() fluidui.Element {
 }
 ```
 
-![Two boxes, one in a colour of its own and one in the theme's primary](/assets/fluidui/bg-solid-dark.webp?theme=dark)
-![Two boxes, one in a colour of its own and one in the theme's primary](/assets/fluidui/bg-solid-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-solid-light.webp" dark="/assets/fluidui/bg-solid-dark.webp" alt="Two boxes, one in a colour of its own and one in the theme's primary" expand}
 
 A theme colour is looked up each time it draws, so light and dark need no code of yours. There is one for each of `ColorBackground`, `ColorForeground`, `ColorCard`, `ColorPopover`, `ColorPrimary`, `ColorSecondary`, `ColorMuted`, `ColorMutedForeground`, `ColorAccent`, `ColorDestructive`, `ColorBorder` and `ColorSidebar`. A value taken from a theme in Go, such as `theme.Primary`, is a plain colour and stays as it is.
 
@@ -114,8 +111,7 @@ func gradients() fluidui.Element {
 }
 ```
 
-![A linear gradient from the primary to violet, and a radial one from amber](/assets/fluidui/bg-gradients-dark.webp?theme=dark)
-![A linear gradient from the primary to violet, and a radial one from amber](/assets/fluidui/bg-gradients-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-gradients-light.webp" dark="/assets/fluidui/bg-gradients-dark.webp" alt="A linear gradient from the primary to violet, and a radial one from amber" expand}
 
 `fluidui.Stop` places a colour, from 0 to 1, and the colours around it are spaced as CSS spaces them. Two stops at one place make a hard edge:
 
@@ -127,8 +123,7 @@ func stops() fluidui.Element {
 }
 ```
 
-![A progress bar drawn with gradient stops](/assets/fluidui/bg-stops-dark.webp?theme=dark)
-![A progress bar drawn with gradient stops](/assets/fluidui/bg-stops-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-stops-light.webp" dark="/assets/fluidui/bg-stops-dark.webp" alt="A progress bar drawn with gradient stops" expand}
 
 For anything else, set `fluidui.Paint{Gradient: &fluidui.Gradient{...}}` yourself. `fluidui.Gradient` can start and end anywhere in the box, and its `CircleGradient` kind is a true circle in a box of any shape.
 
@@ -182,8 +177,7 @@ func images() fluidui.Element {
 }
 ```
 
-![A photo covering a box with rounded corners, and a paper pattern tiled across another](/assets/fluidui/bg-images-dark.webp?theme=dark)
-![A photo covering a box with rounded corners, and a paper pattern tiled across another](/assets/fluidui/bg-images-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-images-light.webp" dark="/assets/fluidui/bg-images-dark.webp" alt="A photo covering a box with rounded corners, and a paper pattern tiled across another" expand}
 
 `Fit` takes the same `fluidui.ImageFit` as an image, `Repeat` takes `fluidui.Repeat`, `fluidui.RepeatX`, `fluidui.RepeatY` or `fluidui.NoRepeat`, and `Position` places the image like CSS percentages, from 0,0 at the top left to 1,1 at the bottom right. Each returns a new paint, so one bitmap can be used many ways:
 
@@ -194,8 +188,7 @@ func placed() fluidui.Element {
 }
 ```
 
-![A banner showing the top of the photo](/assets/fluidui/bg-placed-dark.webp?theme=dark)
-![A banner showing the top of the photo](/assets/fluidui/bg-placed-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-placed-light.webp" dark="/assets/fluidui/bg-placed-dark.webp" alt="A banner showing the top of the photo" expand}
 
 <!-- compile: band -->
 ```go
@@ -204,8 +197,7 @@ func band() fluidui.Element {
 }
 ```
 
-![The paper pattern repeated across a band only](/assets/fluidui/bg-band-dark.webp?theme=dark)
-![The paper pattern repeated across a band only](/assets/fluidui/bg-band-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-band-light.webp" dark="/assets/fluidui/bg-band-dark.webp" alt="The paper pattern repeated across a band only" expand}
 
 ### Images built into the application
 
@@ -286,8 +278,7 @@ func layers() fluidui.Element {
 }
 ```
 
-![An image over a colour, in layers](/assets/fluidui/bg-layers-dark.webp?theme=dark)
-![An image over a colour, in layers](/assets/fluidui/bg-layers-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-layers-light.webp" dark="/assets/fluidui/bg-layers-dark.webp" alt="An image over a colour, in layers" expand}
 
 ## Border, shadow and radius
 
@@ -304,8 +295,7 @@ func framed() fluidui.Element {
 }
 ```
 
-![A card with a border, a shadow and rounded corners of its own](/assets/fluidui/bg-framed-dark.webp?theme=dark)
-![A card with a border, a shadow and rounded corners of its own](/assets/fluidui/bg-framed-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-framed-light.webp" dark="/assets/fluidui/bg-framed-dark.webp" alt="A card with a border, a shadow and rounded corners of its own" expand}
 
 `WithSurface` sets a whole `fluidui.SurfaceStyle` at once, and replaces what was there, the skin's panel included.
 
@@ -323,8 +313,7 @@ func clipped() fluidui.Element {
 }
 ```
 
-![A photo clipped to its card's rounded corners, above a caption](/assets/fluidui/bg-clipped-dark.webp?theme=dark)
-![A photo clipped to its card's rounded corners, above a caption](/assets/fluidui/bg-clipped-light.webp?theme=light)
+@image{light="/assets/fluidui/bg-clipped-light.webp" dark="/assets/fluidui/bg-clipped-dark.webp" alt="A photo clipped to its card's rounded corners, above a caption" expand}
 
 The corners are the element's `Radius`, or those of the panel its skin paints. Children stop inside the border, so it stays whole, and the element's own shadow is outside the clip. A click on what is clipped off does not reach the child. Layout does not change, and a child that opens an overlay still opens it over everything.
 

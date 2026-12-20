@@ -25,7 +25,7 @@ func transition() fluidui.Element {
 }
 ```
 
-![An iris closing on a tile](/assets/guides/motion/iris.gif)
+@image{src="/assets/guides/motion/iris.gif" alt="An iris closing on a tile" expand}
 
 ## Effects
 
@@ -43,7 +43,7 @@ func transition() fluidui.Element {
 | `TransitionNone` | Immediate | |
 | `TransitionCustom` | Your shader | See below |
 
-![Dissolve, pixelate and ripple](/assets/guides/motion/effects.gif)
+@image{src="/assets/guides/motion/effects.gif" alt="Dissolve, pixelate and ripple" expand}
 
 Zero amounts use a sensible default. `Timing` can be a tween or a `Spring`, and an interruption reverses from the current progress.
 
@@ -73,7 +73,7 @@ func shader() fluidui.Element {
 }
 ```
 
-![A custom shader wiping a tile](/assets/guides/motion/shader.gif)
+@image{src="/assets/guides/motion/shader.gif" alt="A custom shader wiping a tile" expand}
 
 `uv` runs from 0 to 1 across the component, and `progress` from 0 when hidden to 1 when shown. `color` is the component's premultiplied colour at that point, and what you return must be premultiplied too. `params` holds the four `Parameters`, which can change without compiling anything.
 

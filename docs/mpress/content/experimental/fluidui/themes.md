@@ -47,8 +47,7 @@ func main() {
 }
 ```
 
-![The notes app in a theme of its own: violet buttons, rounder corners and taller controls](/assets/fluidui/themed-dark.webp?theme=dark)
-![The notes app in a theme of its own: violet buttons, rounder corners and taller controls](/assets/fluidui/themed-light.webp?theme=light)
+@image{light="/assets/fluidui/themed-light.webp" dark="/assets/fluidui/themed-dark.webp" alt="The notes app in a theme of its own: violet buttons, rounder corners and taller controls" expand}
 
 The look belongs to the content and not to the window, so it is an option of
 `window.Content`, and two windows can have two looks. Every control follows, because a
@@ -145,8 +144,7 @@ func main() {
 }
 ```
 
-![The motion example: a tile, with Show or hide and Morph](/assets/fluidui/motion-dark.webp?theme=dark)
-![The motion example: a tile, with Show or hide and Morph](/assets/fluidui/motion-light.webp?theme=light)
+@image{light="/assets/fluidui/motion-light.webp" dark="/assets/fluidui/motion-dark.webp" alt="The motion example: a tile, with Show or hide and Morph" expand}
 
 Motion changes what is painted, so layout and clicks stay put until an exit ends. A morph
 changes the component itself, and its controls keep working as it moves. A window follows the

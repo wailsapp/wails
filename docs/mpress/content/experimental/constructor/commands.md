@@ -36,6 +36,6 @@ uses, such as `wails3 dev` and `wails3 build`, are in [Command reference](/exper
 | `wails3 edit eject [--view <file>]` | Write a view as Go in `views/<name>_view.go`, one way |
 | `wails3 edit check --json` | Validate views, components and themes |
 | `wails3 edit list --json` | List components, properties and theme tokens |
-| `wails3 edit shot --out <file>` | Draw a view to a PNG. Bound text shows its property name. `--dark`, `--width` and `--height` are optional |
+| `wails3 edit shot --out <file>` | Draw a view to a PNG. Bound text shows its property name. `--view`, `--dark`, `--width` and `--height` are optional |
 | `wails3 edit import theme <css> <name>` | Convert a shadcn stylesheet |
 | `wails3 edit import shadcn <directory>` | Produce a conversion work list |

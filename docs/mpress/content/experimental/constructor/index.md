@@ -26,10 +26,24 @@ Constructor is a visual editor for views, the JSON files that [View files](/expe
 quick way to lay out a screen, on the same toolkit and the same widgets as your Go. It
 does not edit Go-built UI, so it has nothing to open in `hello`, and says so.
 
-Constructor is a Wails application, compiled on your machine the first time it runs. On
-macOS that needs the Xcode Command Line Tools (`xcode-select --install`). On Linux and
-Windows it needs no compiler, and on Linux only GTK 4, not WebKitGTK. If what it needs is
-missing, it says so.
+Constructor is a Wails application, compiled on your machine the first time it runs. If
+what it needs is missing, it says so.
+
+@tabs{sync-key="platform"}
+[macOS]
+It needs the Xcode Command Line Tools:
+
+```sh
+xcode-select --install
+```
+
+[Windows]
+It needs nothing else, and no compiler.
+
+[Linux]
+It needs no compiler, and only GTK 4, not WebKitGTK.
+
+@end
 
 Move out of `hello`, then start Constructor:
 
@@ -38,25 +52,28 @@ cd ..
 wails3 constructor
 ```
 
+If it says `wails3 has no command "constructor"`, the `wails3` you ran is not the one built
+from the wails-gpu checkout. Only that one has Constructor: a Wails release does not. Run
+`wails3 version`, which must print `v3.0.0-dev`. If it prints anything else, follow
+[Install](/experimental/fluidui/#install) again, from `go install ./cmd/wails3` in the
+checkout's `v3` folder, and check which `wails3` comes first on your `PATH`.
+
 The first time, this compiles Constructor, which takes a minute. Then the Start screen opens.
 The first time it has the tutorials, and under them the templates, each a picture of its
 window. Once you have projects, they come first, with the templates beside them.
 
-![The Start screen the first time: a welcome, the six tutorials, and the templates as pictures of their windows](/assets/constructor/start-dark.webp?theme=dark)
-![The Start screen the first time: a welcome, the six tutorials, and the templates as pictures of their windows](/assets/constructor/start-light.webp?theme=light)
+@image{light="/assets/constructor/start-light.webp" dark="/assets/constructor/start-dark.webp" alt="The Start screen the first time: a welcome, the six tutorials, and the templates as pictures of their windows" expand}
 
 The templates come in three tabs: **Starters** to begin from, **Layouts**, and **Examples**.
 
-![The Start screen with the Examples tab open, a picture of each example's window](/assets/constructor/start-examples-dark.webp?theme=dark)
-![The Start screen with the Examples tab open, a picture of each example's window](/assets/constructor/start-examples-light.webp?theme=light)
+@image{light="/assets/constructor/start-examples-light.webp" dark="/assets/constructor/start-examples-dark.webp" alt="The Start screen with the Examples tab open, a picture of each example's window" expand}
 
 Choose **Settings**, name the project `prefs` and press **Create project**. You can see the
 path it will use before you commit to it, and pick a look: the dialog pictures the template
 in the look you choose. The project is
 created with a Git repository and a first commit, and opens in Constructor straight away.
 
-![The New project dialog: a picture of the template in the look chosen, beside a name, the folder it goes in, the template and the look, and a Git repository](/assets/constructor/new-project-dark.webp?theme=dark)
-![The New project dialog: a picture of the template in the look chosen, beside a name, the folder it goes in, the template and the look, and a Git repository](/assets/constructor/new-project-light.webp?theme=light)
+@image{light="/assets/constructor/new-project-light.webp" dark="/assets/constructor/new-project-dark.webp" alt="The New project dialog: a picture of the template in the look chosen, beside a name, the folder it goes in, the template and the look, and a Git repository" expand}
 
 You do not need a terminal to run it. Press **Run** in Constructor's toolbar.
 
@@ -99,7 +116,7 @@ Constructor stops what it started, and asks first.
 Constructor does nothing the command line cannot. Underneath, the Start screen ran:
 
 ```sh
-wails3 init -n prefs -d . -t fluid-views -mod prefs
+wails3 init -n prefs -d . -t fluid-views -mod prefs -productname prefs --look borealis
 ```
 
 Use that yourself if you prefer, or in a script. `wails3 init -l` lists the templates:
@@ -108,7 +125,7 @@ action, and `fluid-starter` is Blank Go. In a folder that holds a project, `wail
 does. Add `--start` for the Start screen instead, and give it a path to begin New Project
 there.
 
-**Examples** at the end of that list opens six small finished applications, each with
+The **Examples** tab on the Start screen has six small finished applications, each with
 sample data and a README saying what to look at. In a terminal they are templates like any
 other:
 
@@ -121,11 +138,11 @@ other:
 | `demo-gallery` | An image gallery with favourites | Images, a virtual grid, a details panel, a full-size dialog |
 | `demo-settings` | Settings with live skins, light and dark, and accents | Validated forms, theme files, saving to disk |
 
-**Blank Go** on the Start screen is the project from
+**Blank Go**, under **Starters**, is the project from
 [Create an application](/experimental/fluidui/#create-an-application). Constructor makes it, then
 stays on the Start screen and tells you where to go next, because it has no views to draw.
 
-**Layouts** lists six more projects written in Go, each a common shape of application
+The **Layouts** tab has six more projects written in Go, each a common shape of application
 already laid out: a translucent sidebar, a tray application, a navbar over a sidebar, a list
 beside its details, a step-by-step setup and a command launcher. Choose one and Constructor
 makes it as it makes Blank Go.
@@ -141,14 +158,21 @@ lists what changed. It shows once for each set of notes. To read it again, choos
 
 1. [Using the editor](/experimental/constructor/visual-editor/): the four stages, changing
    a view while the application runs, and the Timeline.
-2. [View files](/experimental/constructor/views/): what a view is, and editing one by hand.
-3. [Connect views to Go](/experimental/constructor/go/): properties, actions, forms, lists
+2. [The Constructor window](/experimental/constructor/window/): every panel, where things
+   are kept, and the keyboard shortcuts.
+3. [View files](/experimental/constructor/views/): what a view is, and editing one by hand.
+4. [Connect views to Go](/experimental/constructor/go/): properties, actions, forms, lists
    and data, and mixing Go with views.
-4. [A notes app from a data file](/experimental/constructor/notes-app/).
-5. [Components and themes](/experimental/constructor/components-themes/) of your own.
-6. [Work with an AI agent](/experimental/constructor/agents/).
-7. [Backgrounds, shadcn import, motion, windows and builds](/experimental/constructor/more/): backgrounds, shadcn/ui, motion, more
+5. [A notes app from a data file](/experimental/constructor/notes-app/).
+6. [Components and themes](/experimental/constructor/components-themes/) of your own.
+7. [Work with an AI agent](/experimental/constructor/agents/).
+8. [Test and debug](/experimental/constructor/test/): Run, the Console, breakpoints and
+   stepping.
+9. [Build, package and sign](/experimental/constructor/deploy/): the application's
+   identity, packages for each system, signing and the Pipeline.
+10. [Backgrounds, shadcn import, motion, windows and builds](/experimental/constructor/more/): backgrounds, shadcn/ui, motion, more
    windows and building.
+11. [Settings, tutorials and the Start screen](/experimental/constructor/settings/).
 
 ## Tell us what you find
 

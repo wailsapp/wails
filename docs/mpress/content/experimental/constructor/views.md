@@ -9,8 +9,7 @@ A view is a plain file that describes a screen. It compiles to the same widgets 
 your Go, and the running application redraws it on save with no compile. This section uses
 the project you made with Constructor.
 
-![preferences.view.json open in Constructor's Code stage: the view's JSON, with the project's files beside it](/assets/constructor/view-json-dark.webp?theme=dark)
-![preferences.view.json open in Constructor's Code stage: the view's JSON, with the project's files beside it](/assets/constructor/view-json-light.webp?theme=light)
+@image{light="/assets/constructor/view-json-light.webp" dark="/assets/constructor/view-json-dark.webp" alt="preferences.view.json open in Constructor's Code stage: the view's JSON, with the project's files beside it" expand}
 
 Have a look around the project. These are the files you will work with:
 

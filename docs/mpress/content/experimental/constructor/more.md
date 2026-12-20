@@ -50,8 +50,7 @@ become Go.
 
 Any node can have a `motion` key, which is the same motion as Go, on the same widgets:
 
-![The Inspector's Motion tab for the Save button: how it enters and leaves, what it does on hover and press, and its timing](/assets/constructor/motion-tab-dark.webp?theme=dark)
-![The Inspector's Motion tab for the Save button: how it enters and leaves, what it does on hover and press, and its timing](/assets/constructor/motion-tab-light.webp?theme=light)
+@image{light="/assets/constructor/motion-tab-light.webp" dark="/assets/constructor/motion-tab-dark.webp" alt="The Inspector's Motion tab for the Save button: how it enters and leaves, what it does on hover and press, and its timing" expand}
 
 ```json
 {
@@ -77,8 +76,7 @@ changes page. Select the pages node in Layers and open **Motion**. Its **Scene**
 plays the change on the canvas, with what matches on the two pages flying from one to the
 other.
 
-![The Scene section for a pages node: From Home to Projects, Play and Back, a scrub bar, the pages sliding in from below, and the two pairs it suggests, the headings and the cards](/assets/constructor/scene-section-dark.webp?theme=dark)
-![The Scene section for a pages node: From Home to Projects, Play and Back, a scrub bar, the pages sliding in from below, and the two pairs it suggests, the headings and the cards](/assets/constructor/scene-section-light.webp?theme=light)
+@image{light="/assets/constructor/scene-section-light.webp" dark="/assets/constructor/scene-section-dark.webp" alt="The Scene section for a pages node: From Home to Projects, Play and Back, a scrub bar, the pages sliding in from below, and the two pairs it suggests, the headings and the cards" expand}
 
 It suggests the pairs, by what the components are and where they are, and writes nothing
 until you change something. Switch a pair off, give it a fit, a fade or a delay, add one
@@ -113,12 +111,12 @@ title or size you leave out there comes from the view file.
 
 Build and Package, at the foot of the Deploy panel, are `wails3 build` and `wails3 package`. Your
 views, components and themes are embedded in the application, so it needs no other files,
-and it does not watch for changes. The Deploy page's Pipeline draws the steps from Wake's plan
+and it does not watch for changes. The Deploy page's Pipeline draws the steps from the plan of
+[Wake](/experimental/wake/), the build system that `wails.yaml` configures,
 and follows them as they happen: click a finished step to reveal what it made, or a failed one
 to read why.
 
-![The Deploy page: what Package makes, with Build and Package at the foot of the panel, and the Pipeline](/assets/constructor/deploy-dark.webp?theme=dark)
-![The Deploy page: what Package makes, with Build and Package at the foot of the panel, and the Pipeline](/assets/constructor/deploy-light.webp?theme=light)
+@image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="The Deploy page: what Package makes, with Build and Package at the foot of the panel, and the Pipeline" expand}
 
 When one finishes, the Console offers **Open built app** to run it, and the status line says
 which file that was: after Package, the AppImage on Linux, the `.app` on macOS and the `.exe`

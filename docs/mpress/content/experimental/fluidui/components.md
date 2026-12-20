@@ -14,53 +14,43 @@ wails3 dev
 ```
 
 @carousel{label="The component gallery"}
-![The component gallery: a sidebar of sections with a search box above it, and a dashboard of stat tiles, charts, a calendar and a task table](/assets/fluidui/components-dark.webp?theme=dark)
-![The component gallery: a sidebar of sections with a search box above it, and a dashboard of stat tiles, charts, a calendar and a task table](/assets/fluidui/components-light.webp?theme=light)
+@image{light="/assets/fluidui/components-light.webp" dark="/assets/fluidui/components-dark.webp" alt="The component gallery: a sidebar of sections with a search box above it, and a dashboard of stat tiles, charts, a calendar and a task table" expand}
 
 **Dashboard.** The sidebar lists each section. Type in **Find a component** to narrow it, and choose a section to go to it.
 ---
-![Buttons in four variants, a hold-to-confirm button, avatar groups, an image comparison with a divider, inputs, a tag input, date and time pickers, sliders and a dial](/assets/fluidui/components-buttons-dark.webp?theme=dark)
-![Buttons in four variants, a hold-to-confirm button, avatar groups, an image comparison with a divider, inputs, a tag input, date and time pickers, sliders and a dial](/assets/fluidui/components-buttons-light.webp?theme=light)
+@image{light="/assets/fluidui/components-buttons-light.webp" dark="/assets/fluidui/components-buttons-dark.webp" alt="Buttons in four variants, a hold-to-confirm button, avatar groups, an image comparison with a divider, inputs, a tag input, date and time pickers, sliders and a dial" expand}
 
 **Controls.** Buttons, a button that confirms only when held, avatars, an image comparison, inputs, tags, date and time, sliders and a dial.
 ---
-![A bar chart of weekly activity by region, a donut chart with a total, and a treemap of workspace storage](/assets/fluidui/components-charts-dark.webp?theme=dark)
-![A bar chart of weekly activity by region, a donut chart with a total, and a treemap of workspace storage](/assets/fluidui/components-charts-light.webp?theme=light)
+@image{light="/assets/fluidui/components-charts-light.webp" dark="/assets/fluidui/components-charts-dark.webp" alt="A bar chart of weekly activity by region, a donut chart with a total, and a treemap of workspace storage" expand}
 
 **Charts.** Bars, a donut and a treemap, with hover, selection and legends.
 ---
-![A data grid of 800 files with resizable columns and paging, a pixel grid drawing a heart, and a rich text editor with its toolbar](/assets/fluidui/components-data-grid-dark.webp?theme=dark)
-![A data grid of 800 files with resizable columns and paging, a pixel grid drawing a heart, and a rich text editor with its toolbar](/assets/fluidui/components-data-grid-light.webp?theme=light)
+@image{light="/assets/fluidui/components-data-grid-light.webp" dark="/assets/fluidui/components-data-grid-dark.webp" alt="A data grid of 800 files with resizable columns and paging, a pixel grid drawing a heart, and a rich text editor with its toolbar" expand}
 
 **Data grid and rich text.** Sorting, resizing, reordering and paging, a pixel grid, and rich text you can edit.
 ---
-![A relationship graph, a workflow builder with connected nodes and a minimap, a virtual grid of cards and an editable grid](/assets/fluidui/components-graph-dark.webp?theme=dark)
-![A relationship graph, a workflow builder with connected nodes and a minimap, a virtual grid of cards and an editable grid](/assets/fluidui/components-graph-light.webp?theme=light)
+@image{light="/assets/fluidui/components-graph-light.webp" dark="/assets/fluidui/components-graph-dark.webp" alt="A relationship graph, a workflow builder with connected nodes and a minimap, a virtual grid of cards and an editable grid" expand}
 
 **Graphs and grids.** A relationship graph, a workflow builder, a virtual grid of 1,200 cards and a grid with cells you can edit.
 ---
-![An inspector with a search box, a path bar, an outline, a property list and a box model, above a dockable workspace](/assets/fluidui/components-inspectors-dark.webp?theme=dark)
-![An inspector with a search box, a path bar, an outline, a property list and a box model, above a dockable workspace](/assets/fluidui/components-inspectors-light.webp?theme=light)
+@image{light="/assets/fluidui/components-inspectors-light.webp" dark="/assets/fluidui/components-inspectors-dark.webp" alt="An inspector with a search box, a path bar, an outline, a property list and a box model, above a dockable workspace" expand}
 
 **Inspectors and docking.** Search, an outline, a property list and a box model, then panels you can drag apart and put back.
 ---
-![A terminal with ANSI colours, icon buttons and toggles, a dialog launcher, notifications in three tones, progress and a card stack](/assets/fluidui/components-terminal-dark.webp?theme=dark)
-![A terminal with ANSI colours, icon buttons and toggles, a dialog launcher, notifications in three tones, progress and a card stack](/assets/fluidui/components-terminal-light.webp?theme=light)
+@image{light="/assets/fluidui/components-terminal-light.webp" dark="/assets/fluidui/components-terminal-dark.webp" alt="A terminal with ANSI colours, icon buttons and toggles, a dialog launcher, notifications in three tones, progress and a card stack" expand}
 
 **Terminal and feedback.** A terminal, icon tools, dialogs, notifications, progress and a card stack.
 ---
-![Notifications, progress, a card stack, typography samples, and a conversation with messages, an activity row and a composer](/assets/fluidui/components-conversation-dark.webp?theme=dark)
-![Notifications, progress, a card stack, typography samples, and a conversation with messages, an activity row and a composer](/assets/fluidui/components-conversation-light.webp?theme=light)
+@image{light="/assets/fluidui/components-conversation-light.webp" dark="/assets/fluidui/components-conversation-dark.webp" alt="Notifications, progress, a card stack, typography samples, and a conversation with messages, an activity row and a composer" expand}
 
 **Conversation.** Messages with avatars and activity, and a composer to write the next one.
 ---
-![The map section: a search box for a city above OpenStreetMap tiles of Sydney, with a marker on the city and zoom buttons](/assets/fluidui/components-map-dark.webp?theme=dark)
-![The map section: a search box for a city above OpenStreetMap tiles of Sydney, with a marker on the city and zoom buttons](/assets/fluidui/components-map-light.webp?theme=light)
+@image{light="/assets/fluidui/components-map-light.webp" dark="/assets/fluidui/components-map-dark.webp" alt="The map section: a search box for a city above OpenStreetMap tiles of Sydney, with a marker on the city and zoom buttons" expand}
 
 **Map.** It loads OpenStreetMap tiles as you move it, and its search box finds a city.
 ---
-![The PDF viewer showing the brochure This is Wales: portrait page thumbnails on the left, numbered underneath, and the cover at 173% beside them, under page and zoom controls](/assets/fluidui/components-pdf-dark.webp?theme=dark)
-![The PDF viewer showing the brochure This is Wales: portrait page thumbnails on the left, numbered underneath, and the cover at 173% beside them, under page and zoom controls](/assets/fluidui/components-pdf-light.webp?theme=light)
+@image{light="/assets/fluidui/components-pdf-light.webp" dark="/assets/fluidui/components-pdf-dark.webp" alt="The PDF viewer showing the brochure This is Wales: portrait page thumbnails on the left, numbered underneath, and the cover at 173% beside them, under page and zoom controls" expand}
 
 **PDF viewer.** It reads and draws a document in Go, with page thumbnails, page and zoom controls.
 @end

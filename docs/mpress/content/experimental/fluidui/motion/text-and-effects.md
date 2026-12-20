@@ -27,7 +27,7 @@ func text() fluidui.Element {
 }
 ```
 
-![Text entering a letter at a time](/assets/guides/motion/text.gif)
+@image{src="/assets/guides/motion/text.gif" alt="Text entering a letter at a time" expand}
 
 `animations.SplitWords` and `animations.SplitLines` move larger pieces, `Reverse` starts from the end, and `UI.ReplayMotion` plays it again.
 
@@ -55,7 +55,7 @@ func wipe() fluidui.Element {
 }
 ```
 
-![A circular wipe and a filter animating](/assets/guides/motion/wipe.gif)
+@image{src="/assets/guides/motion/wipe.gif" alt="A circular wipe and a filter animating" expand}
 
 `WipeRect` moves a straight edge along `Angle`, `WipeCircle` grows from an origin, and `WipeClock` sweeps round.
 
@@ -76,7 +76,7 @@ func particles() fluidui.Element {
 }
 ```
 
-![A helix of particles turning, with trails](/assets/guides/motion/particles.gif)
+@image{src="/assets/guides/motion/particles.gif" alt="A helix of particles turning, with trails" expand}
 
 `Time` loops every 20 seconds. `Spread` and `Twist` shape the field, `Rotation` and `Tilt` move the camera, and `Count` is up to 4,096, or 16,384 for `wails`.
 
@@ -102,7 +102,7 @@ func glass() fluidui.Element {
 }
 ```
 
-![A pane of glass over a moving field](/assets/guides/motion/glass.webp)
+@image{src="/assets/guides/motion/glass.webp" alt="A pane of glass over a moving field" expand}
 
 `fluidui.GlassClear` is the clearer variant, and `Thickness`, `BevelRadius`, `Saturation` and `Tint` change the material. `ReducedTransparency` paints an opaque surface, and so does a renderer with no backdrop support.
 

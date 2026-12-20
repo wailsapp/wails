@@ -102,7 +102,7 @@ A custom shader is only available from Go, in `fluidui.TransitionShader`. It is 
 }
 ```
 
-![A view morphing between two states](/assets/guides/motion/view-morph.gif)
+@image{src="/assets/guides/motion/view-morph.gif" alt="A view morphing between two states" expand}
 
 Add `Look fluidui.Property[string]` to the Go type behind the view, and setting it to `large` runs the morph. An empty value is the starting state. Inside a component file a state can only restyle the component's own root, because the nodes inside it are renamed each time it is used.
 

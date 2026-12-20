@@ -35,7 +35,7 @@ func states() fluidui.Element {
 }
 ```
 
-![A tile morphing to a larger size, radius and color](/assets/guides/motion/morph.gif)
+@image{src="/assets/guides/motion/morph.gif" alt="A tile morphing to a larger size, radius and colour" expand}
 
 `Part` returns a widget's entry in the capture, for the root or for anything inside it. `Flex` is nil on a widget with no flex style, and `Surface` on one with no surface, so give a widget `WithSurface` if a state changes its colour. `UI.MorphToState` does the same from code, and `OnChange` hears each change.
 
@@ -89,7 +89,7 @@ func shared() fluidui.Element {
 }
 ```
 
-![A field flying from one panel to another](/assets/guides/motion/shared.gif)
+@image{src="/assets/guides/motion/shared.gif" alt="A field flying from one panel to another" expand}
 
 ## Structural morphs
 
@@ -120,7 +120,7 @@ func structural() fluidui.Element {
 }
 ```
 
-![Two sliders combining into one](/assets/guides/motion/structural.gif)
+@image{src="/assets/guides/motion/structural.gif" alt="Two sliders combining into one" expand}
 
 The whole change is checked before anything moves, and a failure leaves the original. `Retain` keeps a component alive through the change. Put a placeholder with its ID in the new tree. `UI.RegisterStructuralStates` and `UI.MorphStructuralState` name these as well, as `MorphStates` does for looks.
 

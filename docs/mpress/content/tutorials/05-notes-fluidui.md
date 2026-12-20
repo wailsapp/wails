@@ -31,9 +31,11 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 
 ## Install FluidUI
 
-You need [Go 1.26](https://go.dev/dl/) or later and Git. On macOS you also need the Xcode Command Line Tools, from `xcode-select --install`. On Linux you need a C compiler and the GTK 4 and WebKitGTK development packages.
+You need [Go 1.26](https://go.dev/dl/) or later and Git, and then what your system needs. Install `wails3`. Making the project from a FluidUI template in the next step is what turns FluidUI on for it, as [Turn it on](/experimental/fluidui/#turn-it-on) describes:
 
-Install `wails3`. Making the project from a FluidUI template in the next step is what turns FluidUI on for it, as [Turn it on](/experimental/fluidui/#turn-it-on) describes:
+@tabs{sync-key="platform"}
+[macOS]
+You also need the Xcode Command Line Tools, from `xcode-select --install`.
 
 ```bash
 export PATH="$(go env GOPATH)/bin:$PATH"
@@ -41,12 +43,30 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 wails3 version
 ```
 
-In PowerShell on Windows, the first line is `$env:Path = "$(go env GOPATH)\bin;$env:Path"`. The rest are the same.
+[Windows]
+In PowerShell:
+
+```powershell
+$env:Path = "$(go env GOPATH)\bin;$env:Path"
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+wails3 version
+```
+
+[Linux]
+You also need a C compiler and the GTK 4 and WebKitGTK development packages.
+
+```bash
+export PATH="$(go env GOPATH)/bin:$PATH"
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+wails3 version
+```
+
+@end
 
 If `wails3` prints anything unexpected, an older `wails3` may be ahead of the new one on your `PATH`, and `which -a wails3` (`where.exe wails3` in PowerShell) shows every copy in the order they are tried.
 
 @note{type="tip" title="In a virtual machine with no GPU"}
-Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells you why. In PowerShell on Windows that is `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
+Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells you why. In PowerShell, that is `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
 
 @end
 
@@ -599,15 +619,25 @@ go doc github.com/wailsapp/wails/v3/pkg/data Store
 
 The project's `AGENTS.md` teaches an agent the same things, so you can ask one for a change, such as "add a word count under the note". To let it drive the running application as well, start it with an address:
 
+@tabs{sync-key="platform"}
+[macOS]
 ```bash
 WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
-In PowerShell on Windows:
+[Windows]
+In PowerShell:
 
 ```powershell
 $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
 ```
+
+[Linux]
+```bash
+WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
+```
+
+@end
 
 This serves [MCP](https://modelcontextprotocol.io) at `http://127.0.0.1:8765/mcp`, with tools to list every widget, click, type, take a screenshot and read what happened. It is off unless you set the address, and a built application can't serve it at all.
 

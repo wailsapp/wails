@@ -43,7 +43,7 @@ func animate() fluidui.Element {
 }
 ```
 
-![A preset playing on a widget on screen](/assets/guides/motion/preset.gif)
+@image{src="/assets/guides/motion/preset.gif" alt="A preset playing on a widget on screen" expand}
 
 `fluidui.AnimationPresetNames()` lists them all, for a picker, and a name that is not a preset is an error from `AddTree`. A preset that fades something out leaves it faded out, as you would expect.
 
@@ -108,7 +108,7 @@ func remove() fluidui.Element {
 }
 ```
 
-![A chip leaving, and the others closing up](/assets/guides/motion/exit.gif)
+@image{src="/assets/guides/motion/exit.gif" alt="A chip leaving, and the others closing up" expand}
 
 `BindVisible` does the same from a property, and keeps the element so it can come back by its entrance. Changing your mind halfway turns it round from where it is. This is usually what you want, because an action can set a property from anywhere:
 
@@ -128,7 +128,7 @@ func visible() fluidui.Element {
 }
 ```
 
-![A tile leaving by a preset and returning by a spring](/assets/guides/motion/visible.gif)
+@image{src="/assets/guides/motion/visible.gif" alt="A tile leaving by a preset and returning by a spring" expand}
 
 `Exit` is a set of properties to animate to, and `ExitPreset` names a preset to leave by. The exit uses `Transition`, without its delay or repeat, unless you set `ExitTransition`. An element with no motion hides at once.
 

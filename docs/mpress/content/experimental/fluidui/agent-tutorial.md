@@ -10,8 +10,7 @@ looks at what it drew, adds a component and uses it three times, and then presse
 buttons in the running application. In the second half it adds a component to a project
 made of views, first as a file and then in Constructor while you watch.
 
-![The application the agent builds in this tutorial: a greeting form over three tiles, made from one component](/assets/fluidui/agent-tutorial-dark.webp?theme=dark)
-![The application the agent builds in this tutorial: a greeting form over three tiles, made from one component](/assets/fluidui/agent-tutorial-light.webp?theme=light)
+@image{light="/assets/fluidui/agent-tutorial-light.webp" dark="/assets/fluidui/agent-tutorial-dark.webp" alt="The application the agent builds in this tutorial: a greeting form over three tiles, made from one component" expand}
 
 It takes about 20 minutes. You need:
 
@@ -42,6 +41,8 @@ applications built with the `mcp` tag.
 
 Make a folder for the agent to work in, and add the server there:
 
+@tabs{sync-key="platform"}
+[macOS]
 ```sh
 mkdir agent-apps
 cd agent-apps
@@ -150,11 +151,123 @@ a loopback address to reach it on. In a terminal of your own, in `agent-apps/pul
 WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
-In PowerShell on Windows:
+[Windows]
+In PowerShell:
 
 ```powershell
 $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
 ```
+
+[Linux]
+```sh
+mkdir agent-apps
+cd agent-apps
+claude mcp add wails -- wails3 mcp
+```
+
+For Codex, `codex mcp add wails -- wails3 mcp`. Any other agent takes this configuration:
+
+```json
+{ "mcpServers": { "wails": { "command": "wails3", "args": ["mcp"] } } }
+```
+
+Check that it connects:
+
+```sh
+claude mcp list
+```
+
+```text
+wails: wails3 mcp - ✔ Connected
+```
+
+The agent starts the server in the folder it is working in, and the server works only
+inside that folder. The server's instructions, which an agent reads when it connects, carry
+a token. The agent sends it as `token` with each tool that changes something or starts a
+process; tools that only read or draw need none. You do not need to copy it.
+
+`claude mcp add` keeps the server for this folder only. With `--scope project` it writes
+`.mcp.json` instead, for everyone who opens the folder, and Claude Code then lists it as
+"Pending approval" until you start `claude` there and approve it.
+
+## 2. Have it create an application
+
+Start the agent in `agent-apps` and ask:
+
+```text
+Use the wails MCP server to make a native Wails application called pulse. It has a
+greeting form, and under it two tiles: Visits 1,204 and Sign-ups 87. Show me a picture.
+```
+
+Watch what it calls:
+
+1. `wails_project_templates` lists the templates. Those marked `native` are drawn on the
+   GPU with no web frontend. `fluid-starter` is a blank one, and the six layouts, such as
+   `fluid-sidebar` and `fluid-tray`, start with a shape of application already laid out.
+2. `wails_project_init` with `name: pulse` and `template: fluid-starter` makes
+   `agent-apps/pulse`, and returns what is in it.
+3. It reads `pulse/AGENTS.md` and `main.go`, and changes `main.go` with its own file tools.
+   The whole interface is in that one file.
+4. `wails_project_shot` builds the application and draws its first window, with no window
+   on screen, and returns the picture. If the build fails, the compiler's messages come back
+   instead, each with a file and line, and the agent fixes the code and tries again.
+
+The starter's window is 420 by 220, and a shot shows only what fits in it. Expect the agent
+to see the tiles cut off or squeezed in its first picture, and to raise `Width` and `Height`
+in `FluidWindowOptions`, as `AGENTS.md` tells it to. 560 by 300 fits the form and a row of
+tiles. A picture is at twice the window's size, so 1120 by 600.
+
+If it makes a web application instead, it chose the default template. Ask for
+`fluid-starter` by name.
+
+## 3. Add a component
+
+Ask for a change that needs the same piece of interface more than once:
+
+```text
+Make the tile a component, and add a third one: Revenue £3,420.
+```
+
+In Go, a component is a function that returns an `Element`. The agent writes one like this,
+because `AGENTS.md` shows how:
+
+```go
+// statTile is a caption over a large number.
+func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+	return fluidui.Card(id,
+		fluidui.Text(id+"-caption", caption).FontSize(12).Muted(),
+		fluidui.Text(id+"-value", "").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+}
+```
+
+```go
+visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
+fluidui.FlexRow("tiles",
+	statTile("visits", "Visits", visits),
+	statTile("signups", "Sign-ups", signups),
+	statTile("revenue", "Revenue", revenue),
+).Gap(12)
+```
+
+Two things make it reusable. Every ID inside starts with the one it was given, because IDs
+are unique in a window, so the second tile's number is `signups-value`. And it takes its
+value as a `fluidui.Ref`, so a property drives it: set `revenue` from an action, and the tile
+follows. `Grow(1).Basis(fluidui.Px(0))` gives the three tiles equal shares of the row.
+
+`wails_project_shot` shows the result, the picture at the top of this page, in a window
+560 wide. In a narrower one "£3,420" wraps, and the agent widens the window again.
+
+## 4. Let it use the running application
+
+A shot is the first frame. To press buttons, the agent needs the application running, with
+a loopback address to reach it on. In a terminal of your own, in `agent-apps/pulse`:
+
+```sh
+WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
+```
+
+@end
 
 Once the window is open, the log says `View automation: http://127.0.0.1:8765/mcp`. Add
 that server to the agent, from `agent-apps`:
@@ -253,8 +366,7 @@ agent work in Constructor:
 3. Give it a name, such as `trend-badge`, and say what it is for: "A change in a number, up
    or down, as a small badge". Choose **Next**.
 
-![New component's last step when an agent builds it: the command that adds Constructor to Claude Code, the MCP server for another agent, and what to ask](/assets/constructor/agent-wizard-dark.webp?theme=dark)
-![New component's last step when an agent builds it: the command that adds Constructor to Claude Code, the MCP server for another agent, and what to ask](/assets/constructor/agent-wizard-light.webp?theme=light)
+@image{light="/assets/constructor/agent-wizard-light.webp" dark="/assets/constructor/agent-wizard-dark.webp" alt="New component's last step when an agent builds it: the command that adds Constructor to Claude Code, the MCP server for another agent, and what to ask" expand}
 
 The last step has three things to copy:
 

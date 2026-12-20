@@ -11,13 +11,11 @@ with `app.Window.NewFluidWindow` fills the screen, and the widgets take touch as
 mouse and keyboard.
 
 @carousel{label="The component gallery on Android"}
-![The component gallery on two Android phones: one shows the dashboard of stat tiles and a profile card, the other the charts section, each under the Wails logo and a section picker](/assets/fluidui/mobile-phone-dark.webp?theme=dark)
-![The component gallery on two Android phones: one shows the dashboard of stat tiles and a profile card, the other the charts section, each under the Wails logo and a section picker](/assets/fluidui/mobile-phone-light.webp?theme=light)
+@image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="The component gallery on two Android phones: one shows the dashboard of stat tiles and a profile card, the other the charts section, each under the Wails logo and a section picker" expand}
 
 **Phone.** On a narrow screen the gallery's sidebar becomes a picker at the top, and each section fills the width.
 ---
-![The component gallery on an Android tablet in landscape: the sidebar of sections on the left and the dashboard beside it](/assets/fluidui/mobile-tablet-dark.webp?theme=dark)
-![The component gallery on an Android tablet in landscape: the sidebar of sections on the left and the dashboard beside it](/assets/fluidui/mobile-tablet-light.webp?theme=light)
+@image{light="/assets/fluidui/mobile-tablet-light.webp" dark="/assets/fluidui/mobile-tablet-dark.webp" alt="The component gallery on an Android tablet in landscape: the sidebar of sections on the left and the dashboard beside it" expand}
 
 **Tablet.** A tablet has room for the same layout as the desktop. Both follow the system's light or dark setting.
 @end

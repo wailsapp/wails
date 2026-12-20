@@ -11,8 +11,7 @@ A component is a file that combines other components. To create one in Construct
 open the Inspector's **Project** tab and choose **New component…**. It opens beside the
 design, and **Edit stat-tile** in the same tab brings it back later. Or in a terminal:
 
-![The first step of New component: start blank, clone an existing component, or ask an agent to build it](/assets/constructor/component-wizard-dark.webp?theme=dark)
-![The first step of New component: start blank, clone an existing component, or ask an agent to build it](/assets/constructor/component-wizard-light.webp?theme=light)
+@image{light="/assets/constructor/component-wizard-light.webp" dark="/assets/constructor/component-wizard-dark.webp" alt="The first step of New component: start blank, clone an existing component, or ask an agent to build it" expand}
 
 ```sh
 wails3 edit new component stat-tile
@@ -65,7 +64,7 @@ When you are ready, connect it to an action with
 `main.go`, after `LoadView`:
 
 ```go
-view.OnComponentEvent(func(event fluidui.ComponentEvent) {
+page.OnComponentEvent(func(event view.ComponentEvent) {
 	log.Printf("%s %q raised %s", event.Component, event.Node, event.Event)
 })
 ```
@@ -87,10 +86,9 @@ There are two built-in looks, `borealis` and `australis`. To compare them, choos
 under **Look** in the Inspector's **Project** tab. The canvas changes at once, and
 Constructor's own panels stay as they are. Press **Save all** to put it in the view file, and the
 running application follows. By hand, it is `theme.family` at the top of your view. Light
-and dark morph smoothly. Try the Dark mode switch.
+and dark morph smoothly: try **Appearance** in the running application.
 
-![The Inspector's Project tab: the look, the theme's primary colour and corner radius, and new views, components and themes](/assets/constructor/project-tab-dark.webp?theme=dark)
-![The Inspector's Project tab: the look, the theme's primary colour and corner radius, and new views, components and themes](/assets/constructor/project-tab-light.webp?theme=light)
+@image{light="/assets/constructor/project-tab-light.webp" dark="/assets/constructor/project-tab-dark.webp" alt="The Inspector's Project tab: the look, the theme's primary colour and corner radius, and new views, components and themes" expand}
 
 To make your own, choose **New theme…** in the Project tab, which opens the file beside
 the design, or create a theme file. It is the format `window.Theme` takes in Go:

@@ -7,8 +7,7 @@ sourcePath: "experimental/constructor/go.md"
 
 Views never contain logic. They name Go state and actions, and Wails connects them.
 
-![The Save button's Properties: its label, variant and bindings, and its Click event, which calls preferences.save](/assets/constructor/events-dark.webp?theme=dark)
-![The Save button's Properties: its label, variant and bindings, and its Click event, which calls preferences.save](/assets/constructor/events-light.webp?theme=light)
+@image{light="/assets/constructor/events-light.webp" dark="/assets/constructor/events-dark.webp" alt="The Save button's Properties: its label, variant and bindings, and its Click event, which calls preferences.save" expand}
 
 ## Bind properties and actions
 
@@ -17,12 +16,12 @@ new method below it:
 
 ```go
 type Preferences struct {
-	Name    fluidui.Property[string]
-	Updates fluidui.Property[bool]
-	Dark    fluidui.Property[bool]
-	Status  fluidui.Property[string]
-	Count   fluidui.Property[string]
-	taps    int
+	Name       fluidui.Property[string]
+	Updates    fluidui.Property[bool]
+	Appearance fluidui.Property[string]
+	Status     fluidui.Property[string]
+	Count      fluidui.Property[string]
+	taps       int
 }
 
 // Tap counts presses of the Tap button.

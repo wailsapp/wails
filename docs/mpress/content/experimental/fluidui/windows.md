@@ -59,8 +59,7 @@ func main() {
 }
 ```
 
-![The first window, with Press and One more window](/assets/fluidui/windows-dark.webp?theme=dark)
-![The first window, with Press and One more window](/assets/fluidui/windows-light.webp?theme=light)
+@image{light="/assets/fluidui/windows-light.webp" dark="/assets/fluidui/windows-dark.webp" alt="The first window, with Press and One more window" expand}
 
 `NewFluidWindow` works before `app.Run` and at any time after it, as the **One more window**
 button shows. What it returns is a Wails window, so `SetTitle`, `Close` and the rest of
@@ -100,23 +99,33 @@ shows, and your widgets and text are drawn on it as usual. This is the theme's `
 is cleared unless your theme gives it some transparency of its own, which then tints the
 backdrop. Paint what should stay solid, such as a content area, with `fluidui.ColorCard`.
 
-A `fluidui.NewSidebar` goes the same way. On macOS and Windows a translucent window is the
-system's frosted glass, and the sidebar is cleared so that the glass is the sidebar, as in
-Finder. On Linux a translucent window asks the compositor to blur what is behind it, and
-the sidebar is a tint of its colour over that blur. KDE Plasma blurs, with GTK 4.24 or
-newer, as we have seen on Plasma 6.8; GNOME and an X11 session do not, and there the sidebar is a stronger
-tint that lets the desktop show faintly. The `fluid-sidebar` template is a window laid out
-this way. Here it is on each desktop, in dark mode on macOS and Linux and light mode on Windows,
-over a busy picture so that the blur shows: sharp around the window, soft under the sidebar.
+A `fluidui.NewSidebar` goes the same way, and the `fluid-sidebar` template is a window laid
+out like this. Each system does it its own way. The pictures are over a busy background so
+that the blur shows: sharp around the window, soft under the sidebar.
 
-![The fluid-sidebar template on macOS over bright stripes, circles and a checkered band: they are sharp around the window and soft coloured shapes under the frosted sidebar, below the traffic lights, beside a solid content area](/assets/fluidui/sidebar-macos.webp)
+@tabs{sync-key="platform"}
+[macOS]
+A translucent window is the system's frosted glass, and the sidebar is cleared so that the
+glass is the sidebar, as in Finder.
 
-![The fluid-sidebar template on Windows 11: the sidebar and title bar are Mica, tinted faintly by the desktop picture, beside a white content area](/assets/fluidui/sidebar-windows.webp)
+@image{src="/assets/fluidui/sidebar-macos.webp" alt="The fluid-sidebar template on macOS over bright stripes, circles and a checkered band: they are sharp around the window and soft coloured shapes under the frosted sidebar, below the traffic lights, beside a solid content area" expand}
 
-![The fluid-sidebar template on KDE Plasma over bright stripes, circles and a checkered band: they are sharp around the window and blurred into a soft wash under the sidebar, beside a solid content area](/assets/fluidui/sidebar-kde.webp)
+[Windows]
+A translucent window is the system's frosted glass, Mica, and the sidebar is cleared so
+that the glass is the sidebar. Mica takes its colour from the desktop picture rather than
+from the windows behind, as the system's own Settings application does.
 
-On Windows, Mica takes its colour from the desktop picture rather than from the windows
-behind, as the system's own Settings application does.
+@image{src="/assets/fluidui/sidebar-windows.webp" alt="The fluid-sidebar template on Windows 11: the sidebar and title bar are Mica, tinted faintly by the desktop picture, beside a white content area" expand}
+
+[Linux]
+A translucent window asks the compositor to blur what is behind it, and the sidebar is a
+tint of its colour over that blur. KDE Plasma blurs, with GTK 4.24 or newer, as we have
+seen on Plasma 6.8. GNOME and an X11 session do not, and there the sidebar is a stronger
+tint that lets the desktop show faintly. This is KDE Plasma:
+
+@image{src="/assets/fluidui/sidebar-kde.webp" alt="The fluid-sidebar template on KDE Plasma over bright stripes, circles and a checkered band: they are sharp around the window and blurred into a soft wash under the sidebar, beside a solid content area" expand}
+
+@end
 
 With `EnableFileDrop: true` the window takes files dragged from the system's file manager.
 `OnFileDrop` on an element hears what lands on it, and `WindowFilesDropped` on the window hears
@@ -218,8 +227,7 @@ func main() {
 }
 ```
 
-![A confirmation dialog, Forget this file?, with Keep and Delete, over the window](/assets/fluidui/beyond-dark.webp?theme=dark)
-![A confirmation dialog, Forget this file?, with Keep and Delete, over the window](/assets/fluidui/beyond-light.webp?theme=light)
+@image{light="/assets/fluidui/beyond-light.webp" dark="/assets/fluidui/beyond-dark.webp" alt="A confirmation dialog, Forget this file?, with Keep and Delete, over the window" expand}
 
 A sole row in an `AlertDialog` is its footer, and `CancelID` is the button that takes focus,
 so that Enter does not confirm. A `Dialog` stacks its children and takes a last row of

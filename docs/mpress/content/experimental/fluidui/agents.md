@@ -12,19 +12,19 @@ bindings work. Try asking for a change, such as "add a word count under the note
 connecting one, from creating an application to adding components and pressing what it
 built.
 
-![An agent at work, with show_input on: its pointer in the name field, and the letters it typed shown below the window](/assets/fluidui/agent-dark.webp?theme=dark)
-![An agent at work, with show_input on: its pointer in the name field, and the letters it typed shown below the window](/assets/fluidui/agent-light.webp?theme=light)
+@image{light="/assets/fluidui/agent-light.webp" dark="/assets/fluidui/agent-dark.webp" alt="An agent at work, with show_input on: its pointer in the name field, and the letters it typed shown below the window" expand}
 
 The agent looks at its work the way you can:
 
+@tabs{sync-key="platform"}
+[macOS]
 ```sh
 wails3 shot                  # draw the first window to shot.png
 wails3 shot --dark           # the same in dark mode
 wails3 shot --width 800 --height 900 --out tall.png
 ```
 
-![What wails3 shot draws of the starter application, with no window on screen](/assets/fluidui/wails3-shot-dark.webp?theme=dark)
-![What wails3 shot draws of the starter application, with no window on screen](/assets/fluidui/wails3-shot-light.webp?theme=light)
+@image{light="/assets/fluidui/wails3-shot-light.webp" dark="/assets/fluidui/wails3-shot-dark.webp" alt="What wails3 shot draws of the starter application, with no window on screen" expand}
 
 `wails3 shot` builds and runs the project with no visible window and needs no GPU, draws the
 first window, and stops, so it works in a terminal and in a virtual machine. It uses the CPU
@@ -58,11 +58,55 @@ To use the running application as well, an agent needs a loopback address to rea
 WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
-In PowerShell on Windows:
+[Windows]
+In PowerShell:
 
 ```powershell
 $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
 ```
+
+[Linux]
+```sh
+wails3 shot                  # draw the first window to shot.png
+wails3 shot --dark           # the same in dark mode
+wails3 shot --width 800 --height 900 --out tall.png
+```
+
+@image{light="/assets/fluidui/wails3-shot-light.webp" dark="/assets/fluidui/wails3-shot-dark.webp" alt="What wails3 shot draws of the starter application, with no window on screen" expand}
+
+`wails3 shot` builds and runs the project with no visible window and needs no GPU, draws the
+first window, and stops, so it works in a terminal and in a virtual machine. It uses the CPU
+renderer when Cairo is installed. Without Cairo, a real window off screen takes the picture
+at display scale. A build error comes back as text. It shows the first frame: properties
+hold what `main` gave them, and no button has been pressed. Set a property before
+`app.Run` to see a state.
+
+## Connect an agent
+
+`wails3 mcp` is an MCP server the agent starts itself, for working on projects: it creates
+them from a template, draws them, and edits views and data files. Add it in the folder the
+agent will work in, because it works only inside that folder:
+
+```sh
+claude mcp add wails -- wails3 mcp      # Claude Code
+codex mcp add wails -- wails3 mcp       # Codex
+```
+
+Another agent takes `{ "mcpServers": { "wails": { "command": "wails3", "args": ["mcp"] } } }`.
+The server gives the agent its token itself. Its tools for a project in Go are
+`wails_project_templates`, which lists the templates, `wails_project_init`, which makes a
+project from one, and `wails_project_shot`, which is `wails3 shot` with the picture returned.
+The rest are in [Work with an AI agent](/experimental/constructor/agents/).
+
+## Use the running application
+
+To use the running application as well, an agent needs a loopback address to reach it on:
+
+```sh
+WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
+```
+
+@end
 
 That serves [MCP](https://modelcontextprotocol.io) at `http://127.0.0.1:8765/mcp`, once
 the window is open, and the log says so. Add it to the agent:

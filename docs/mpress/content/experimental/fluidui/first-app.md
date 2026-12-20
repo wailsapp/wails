@@ -74,8 +74,7 @@ func main() {
 
 Point to a numbered line, or focus it, to see its note beside it.
 
-![The starter application after typing Ada Lovelace and pressing Greet: the heading says Hello, Ada Lovelace](/assets/fluidui/greeted-dark.webp?theme=dark)
-![The starter application after typing Ada Lovelace and pressing Greet: the heading says Hello, Ada Lovelace](/assets/fluidui/greeted-light.webp?theme=light)
+@image{light="/assets/fluidui/greeted-light.webp" dark="/assets/fluidui/greeted-dark.webp" alt="The starter application after typing Ada Lovelace and pressing Greet: the heading says Hello, Ada Lovelace" expand}
 
 This is a normal Wails application. If you are new to Wails, the last ten lines are all
 there is to it. A web Wails application is the same, with `app.Window.NewWithOptions` for

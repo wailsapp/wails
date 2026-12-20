@@ -11,11 +11,12 @@ asking for a change, such as "add a notifications section using a new component"
 [Tutorial: build with an AI agent](/experimental/fluidui/agent-tutorial/) goes through it
 step by step, including a component built in Constructor while you watch.
 
-![New component's last step when an agent builds it: the command that adds Constructor to Claude Code, the MCP server for another agent, and what to ask](/assets/constructor/agent-wizard-dark.webp?theme=dark)
-![New component's last step when an agent builds it: the command that adds Constructor to Claude Code, the MCP server for another agent, and what to ask](/assets/constructor/agent-wizard-light.webp?theme=light)
+@image{light="/assets/constructor/agent-wizard-light.webp" dark="/assets/constructor/agent-wizard-dark.webp" alt="New component's last step when an agent builds it: the command that adds Constructor to Claude Code, the MCP server for another agent, and what to ask" expand}
 
 The agent uses the same tools you can:
 
+@tabs{sync-key="platform"}
+[macOS]
 ```sh
 wails3 edit list --json       # every component, property and theme token
 wails3 edit check --json      # problems, naming the node and property at fault
@@ -63,11 +64,62 @@ address:
 WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
-In PowerShell on Windows:
+[Windows]
+In PowerShell:
 
 ```powershell
 $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
 ```
+
+[Linux]
+```sh
+wails3 edit list --json       # every component, property and theme token
+wails3 edit check --json      # problems, naming the node and property at fault
+wails3 edit shot --out a.png  # a picture of the view; add --height 900 for a long one
+```
+
+Agents that speak MCP can do this directly with `wails3 mcp`. The agent starts it, and it
+works only inside the folder it was started in, so add it there:
+
+```sh
+claude mcp add wails -- wails3 mcp      # Claude Code
+codex mcp add wails -- wails3 mcp       # Codex
+```
+
+Another agent takes `{ "mcpServers": { "wails": { "command": "wails3", "args": ["mcp"] } } }`.
+Run by hand in a terminal, `wails3 mcp` serves Streamable HTTP on a free port instead, and
+prints the address and token. `--stdio` and `--http` choose, `--port` sets the port, and
+`--root` the folder it may work in.
+
+It has 34 tools. Fourteen are for
+views: `wails_view_catalog`, `wails_view_files`, `wails_view_read`, `wails_view_write`,
+`wails_view_check`, `wails_view_shot`, `wails_view_add_property`, `wails_view_add_action`,
+`wails_view_method_read`, `wails_view_method_write`, `wails_view_file_read`,
+`wails_view_file_write`, `wails_view_remove_property` and `wails_view_remove_action`. Eight
+are for data objects, and compile nothing: `wails_data_list`, `wails_data_read`,
+`wails_data_new`, `wails_data_add_field`, `wails_data_rename_field`,
+`wails_data_remove_field`, `wails_data_scaffold` and `wails_data_add_hook`. Twelve make and
+run projects: `wails_project_templates`, `wails_project_init`, `wails_project_inspect`,
+`wails_project_shot`, `wails_project_doctor`, `wails_project_task_list`,
+`wails_project_task_run`, `wails_project_build`, `wails_project_dev_start`,
+`wails_project_generate_bindings`, `wails_job_status` and `wails_job_stop`.
+`wails_project_shot` draws the whole application with its real values, where
+`wails_view_shot` draws one view and shows a bound property's name.
+
+Each write lands in `views/`, so the running application redraws and the work is already
+saved. `wails_view_write` writes a file that does not validate, as an agent often passes
+through one, and returns `ok` and `problems`, the same as `wails_view_check`. Writes need
+the session token, which `wails3 mcp` gives the agent in its instructions. Set
+`WAILS_MCP_TOKEN` to choose your own.
+
+To let an agent see and use the running application as well, start it with a loopback
+address:
+
+```sh
+WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
+```
+
+@end
 
 The agent can then connect to `http://127.0.0.1:8765/mcp` for `inspect`, `screenshot`
 and `input`, press what it just built, and watch the component event arrive. This works
@@ -82,10 +134,10 @@ Console prints the address. A built application never has it.
 ## A component built while you watch
 
 An agent can write a component file with `wails_view_write`, as it writes a view. To watch
-it build one instead, and undo what you do not like, choose **New component...** in the
+it build one instead, and undo what you do not like, choose **New component…** in the
 Library, then **Ask an agent to build it**. The last step gives the command that adds
 Constructor to Claude Code, the same server as JSON for another agent, and what to ask it.
-**Ask an agent...** in the Component Editor brings that step back for a component that is
+**Ask an agent…** in the Component Editor brings that step back for a component that is
 open.
 
 Constructor then listens on `http://127.0.0.1:8766/mcp`, or a free port if that is taken,

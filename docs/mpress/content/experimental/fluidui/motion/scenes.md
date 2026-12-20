@@ -7,7 +7,7 @@ sourcePath: "experimental/fluidui/motion/scenes.md"
 
 When someone picks another item in a sidebar, the screen changes. A scene transition makes that change one movement: the card on the home page grows into the header of the page it opens, the title turns into the new title in place, and whatever is only on one page fades or slides out of the way. Nothing in your application changes but which page shows.
 
-![A sidebar app: picking Projects grows the Recent project card into the Projects page's header while the title changes, and picking Home shrinks it back](/assets/guides/motion/scene.gif)
+@image{src="/assets/guides/motion/scene.gif" alt="A sidebar app: picking Projects grows the Recent project card into the Projects page's header while the title changes, and picking Home shrinks it back" expand}
 
 ## Add one
 

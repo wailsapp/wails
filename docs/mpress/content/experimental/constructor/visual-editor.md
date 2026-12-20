@@ -6,30 +6,26 @@ sourcePath: "experimental/constructor/visual-editor.md"
 ---
 
 Constructor has four stages, along the top of its window. Each shows the panels for one
-part of the work, and **Run** and **Debug** are there on every one.
+part of the work. **Run** is there on every one, and **Debug** on all but Deploy.
 
-![Design: the Library of components on the left, the canvas in the middle with the view and what it is wired to, and the Inspector on the right](/assets/constructor/design-dark.webp?theme=dark)
-![Design: the Library of components on the left, the canvas in the middle with the view and what it is wired to, and the Inspector on the right](/assets/constructor/design-light.webp?theme=light)
+@image{light="/assets/constructor/design-light.webp" dark="/assets/constructor/design-dark.webp" alt="Design: the Library of components on the left, the canvas in the middle with the view and what it is wired to, and the Inspector on the right" expand}
 
 **Design** is the canvas. Drag components from the Library on the left onto the window,
 select one to change it in the Inspector on the right, and turn on **Connections** to see
 what each control is wired to in your Go.
 
-![Code: the project's files on the left, and a Go file open in the editor](/assets/constructor/code-dark.webp?theme=dark)
-![Code: the project's files on the left, and a Go file open in the editor](/assets/constructor/code-light.webp?theme=light)
+@image{light="/assets/constructor/code-light.webp" dark="/assets/constructor/code-dark.webp" alt="Code: the project's files on the left, and a Go file open in the editor" expand}
 
 **Code** is the workspace for Go: the project's files, an editor with tabs, and the
 Problems panel, which lists what does not compile with a button to each line.
 
-![Test: the Timeline of a running application, with a Save click selected and the action, property change and control it led to](/assets/constructor/test-dark.webp?theme=dark)
-![Test: the Timeline of a running application, with a Save click selected and the action, property change and control it led to](/assets/constructor/test-light.webp?theme=light)
+@image{light="/assets/constructor/test-light.webp" dark="/assets/constructor/test-dark.webp" alt="Test: the Timeline of a running application, with a Save click selected and the action, property change and control it led to" expand}
 
 **Test** has the running application's Console and its Timeline: each click, action and
 property change on a time axis, and for the one you select, what it was, where its code is,
 and what led to what. [Debug with the Timeline](#debug-with-the-timeline) explains it.
 
-![Deploy: the application's identity and what Package makes on the left, with Build and Package at its foot, and on the right the Pipeline, from the views through the compile to each Linux package](/assets/constructor/deploy-dark.webp?theme=dark)
-![Deploy: the application's identity and what Package makes on the left, with Build and Package at its foot, and on the right the Pipeline, from the views through the compile to each Linux package](/assets/constructor/deploy-light.webp?theme=light)
+@image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy: the application's identity and what Package makes on the left, with Build and Package at its foot, and on the right the Pipeline, from the views through the compile to each Linux package" expand}
 
 **Deploy** has the application's name, identifier, version and icon, what Package makes,
 and **Build** and **Package** at the foot of that panel. The Pipeline follows each step as it
@@ -38,9 +34,6 @@ runs.
 ## Change the view
 
 Constructor is still open on your view. If you closed it, run this in the project folder:
-
-![The Save button selected on the canvas, and its Style tab in the Inspector: fill, size, padding, gap and border](/assets/constructor/inspector-style-dark.webp?theme=dark)
-![The Save button selected on the canvas, and its Style tab in the Inspector: fill, size, padding, gap and border](/assets/constructor/inspector-style-light.webp?theme=light)
 
 ```sh
 wails3 constructor
@@ -52,7 +45,9 @@ writes the file in its own tidy order, so it will look different from what you t
 and it picks up changes other tools make while it is open. Closing it with unsaved work
 asks first, and if the file changed underneath you, Save all lets you choose which to keep.
 
-What you change on the canvas stays there until Save all. A binding or a look changes the
+@image{light="/assets/constructor/inspector-style-light.webp" dark="/assets/constructor/inspector-style-dark.webp" alt="The Save button selected on the canvas, and its Style tab in the Inspector: fill, size, padding, gap and border" expand}
+
+What you change on the canvas stays there until Save all: a binding or a look changes the
 design, and the file and the running application follow when you press it. Run and
 Build save first. Adding a new property or action from a control's menu is the exception,
 because it writes Go, so that saves the view at once as well.

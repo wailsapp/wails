@@ -7,7 +7,7 @@ sourcePath: "experimental/fluidui/motion/index.md"
 
 FluidUI draws every widget on the GPU, so anything on screen can move: a card can enter with a named preset, a panel can morph into a larger one with its controls still working, and a component can leave through a ripple or a shader of your own. It is all Go, on the same widgets, in every skin. There is no second animation system to learn for views, and no CSS.
 
-![A frosted glass pane over a wave of particles that turns in 3D and shifts from gold to teal; the pane blurs the wave as it passes behind](/assets/guides/motion/glass.webp)
+@image{src="/assets/guides/motion/glass.webp" alt="A frosted glass pane over a wave of particles that turns in 3D and shifts from gold to teal; the pane blurs the wave as it passes behind" expand}
 
 @note{type="caution" title="Experimental"}
 FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) before you follow this page.
@@ -24,7 +24,7 @@ cd tour
 wails3 dev
 ```
 
-![The motion tour](/assets/guides/motion/tour.png)
+@image{src="/assets/guides/motion/tour.png" alt="The motion tour" expand}
 
 ## Choose what you need
 

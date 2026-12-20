@@ -148,8 +148,7 @@ func main() {
 }
 ```
 
-![The notes app with three notes: Groceries chosen in the list, and its title and note open to edit with Save and Delete](/assets/fluidui/notes-dark.webp?theme=dark)
-![The notes app with three notes: Groceries chosen in the list, and its title and note open to edit with Save and Delete](/assets/fluidui/notes-light.webp?theme=light)
+@image{light="/assets/fluidui/notes-light.webp" dark="/assets/fluidui/notes-dark.webp" alt="The notes app with three notes: Groceries chosen in the list, and its title and note open to edit with Save and Delete" expand}
 
 `Note` does four jobs: it is a row of the list, the value of the form, the argument of
 the save, and what goes on disk. Nothing copies fields from one shape to another.
@@ -241,8 +240,7 @@ func main() {
 }
 ```
 
-![Two records with the same title, the second chosen, and the field below showing its body and which note was opened](/assets/fluidui/rows-dark.webp?theme=dark)
-![Two records with the same title, the second chosen, and the field below showing its body and which note was opened](/assets/fluidui/rows-light.webp?theme=light)
+@image{light="/assets/fluidui/rows-light.webp" dark="/assets/fluidui/rows-dark.webp" alt="Two records with the same title, the second chosen, and the field below showing its body and which note was opened" expand}
 
 Press the second row and **Flour and butter** appears, because `Key` says that a row is
 its `ID`, whatever it shows. That is what makes it safe to save or delete the chosen row.

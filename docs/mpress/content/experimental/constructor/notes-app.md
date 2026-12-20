@@ -8,8 +8,7 @@ sourcePath: "experimental/constructor/notes-app.md"
 Everything so far began with Go. This one does not. Four commands make a notes app that
 stores what you write:
 
-![The Notes example in Constructor: the list, the editor and the status bar on the canvas, each wired to its property or action](/assets/constructor/notes-design-dark.webp?theme=dark)
-![The Notes example in Constructor: the list, the editor and the status bar on the canvas, each wired to its property or action](/assets/constructor/notes-design-light.webp?theme=light)
+@image{light="/assets/constructor/notes-design-light.webp" dark="/assets/constructor/notes-design-dark.webp" alt="The Notes example in Constructor: the list, the editor and the status bar on the canvas, each wired to its property or action" expand}
 
 ```sh
 wails3 init -n notes -t views-blank
