@@ -335,8 +335,8 @@ events, screen information, the clipboard, keyboard input, key bindings, message
 and file dialogs, the menu bar, context menus, the system tray, frameless
 windows and their dragging, file drops, and DevTools.
 
-Not wired up yet, so no-ops or errors: printing, single instance, global
-shortcuts, autostart, `SetIcon` and the system accent colour. macOS is missing
+Not wired up yet, so no-ops or errors: printing, global shortcuts, autostart,
+`SetIcon` and the system accent colour. macOS is missing
 the same set, so this is not somewhere Linux lags behind it.
 
 
@@ -409,7 +409,6 @@ These are not wired up yet and are no-ops or return an error:
 
 - Global shortcuts and autostart, both of which fall through to the unsupported
   implementations
-- Single instance locking
 - Application-level events - the window's own events are reported, but
   application activation, theme changes and the like are not
 - Printing
@@ -420,6 +419,20 @@ These are not wired up yet and are no-ops or return an error:
 - `CenterOnScreen` ignores the screen it is given and centres on the current
   one, and a window's relative position is reported as its absolute position.
   Neither is visible on a single display
+
+Two things behave differently from the system webview on every platform:
+
+- Chromium does not give the application the contents of a `Blob`, `File`,
+  `FormData` or stream request body. A script that Wails adds to every page it
+  serves sends such bodies as plain bytes instead, for `fetch` and for
+  `XMLHttpRequest`. It holds the whole body in memory. It does not cover a
+  worker, a synchronous `XMLHttpRequest` or a plain HTML form with a file. Those
+  get a `501` response, and your handler does not run. `navigator.sendBeacon`
+  throws a `TypeError`, because Chromium allows it only on `http` and `https`
+  pages.
+- When two copies of the application run at the same time, each has its own
+  cookies and local storage, because Chromium allows one process for each
+  profile directory. Use the `SingleInstance` option if only one copy must run.
 
 Some things that look missing are not: the window's programmatic edit calls -
 `Cut`, `Copy`, `Paste`, `Undo`, `Redo`, `SelectAll` - along with the menu bar

@@ -86,7 +86,7 @@ go build -tags purego ./pkg/application/
 Remove-Item Env:GOOS, Env:GOARCH, Env:CGO_ENABLED
 ```
 
-### 2. Backend tests (macOS)
+### 2. Backend tests
 
 These run the `pkg/application` tests with `-tags cef`, from `wails-cef/v3`.
 They need [Task](https://taskfile.dev) and a CEF distribution. Step 3 below downloads one into your project's `build/cef`; you
@@ -97,8 +97,11 @@ task test:cef CEF_ROOT=/path/to/cef
 task test:cef CEF_ROOT=/path/to/cef -- -run TestScreen -v   # go test flags work
 ```
 
-`test:cef` is a macOS task. On Windows and Linux, test the backend with the
-end-to-end check below.
+On Linux the tests need a display and a session bus. On a machine without them:
+
+```bash
+dbus-run-session -- xvfb-run -a task test:cef CEF_ROOT=/path/to/cef
+```
 
 ### 3. End-to-end check (all platforms)
 
@@ -243,7 +246,6 @@ wails3 task setup:cef CEF_VERSION=<version> CEF_SHA1=<sha1>           # refused 
 These do nothing or return an error in a CEF build, on all platforms:
 
 - printing
-- single instance locking
 - global shortcuts and autostart
 - `SetIcon` and the system accent colour
 
@@ -253,6 +255,20 @@ Also on macOS:
   events work)
 - `SetResizable`, `SetHTML`, a window's own menu, and the menu bar calls (these
   work on Linux)
+
+Request bodies and running copies behave differently from the system webview:
+
+- Chromium does not give the application the contents of a `Blob`, `File`,
+  `FormData` or stream request body. A script that Wails adds to every page it
+  serves sends such bodies as plain bytes instead, for `fetch` and for
+  `XMLHttpRequest`. It holds the whole body in memory. It does not cover a
+  worker, a synchronous `XMLHttpRequest` or a plain HTML form with a file.
+  Those get a `501` response, and your handler does not run. Send an
+  `ArrayBuffer` from a worker. `navigator.sendBeacon` throws a `TypeError`,
+  because Chromium allows it only on `http` and `https` pages.
+- When two copies of the application run at the same time, each has its own
+  cookies and local storage, because Chromium allows one process for each
+  profile directory. Use the `SingleInstance` option if only one copy must run.
 
 Other features work as on the system webview: bindings, events, window events,
 key bindings, dialogs, menus, context menus, file drops, frameless windows and
