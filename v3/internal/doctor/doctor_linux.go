@@ -104,6 +104,6 @@ func checkWebKitSandbox(result map[string]string, ok *bool) {
 		*ok = false
 		result[key] = "user namespaces blocked: " + res.Message() + "\n" + res.Advice()
 	case res.Status == usernssandbox.Unknown:
-		result[key] = "[Warning] " + res.Message()
+		result[key] = "[Warning] " + res.Message() + "\n" + res.Advice()
 	}
 }

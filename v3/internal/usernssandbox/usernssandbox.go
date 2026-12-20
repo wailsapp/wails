@@ -17,6 +17,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 	"time"
 )
@@ -132,21 +133,30 @@ func restrictions(e Env) []string {
 		r = append(r, "kernel.unprivileged_userns_clone = 0")
 	}
 	if v, ok := readInt(e, procMaxUserNS); ok && v == 0 {
-		r = append(r, "user.max_user_namespaces = 0")
+		r = append(r, noUserNamespaces)
 	}
 	return r
 }
 
-// deniesNamespace says whether bwrap's output blames the user namespace. bwrap
-// can fail for other reasons, and the advice does not help with those.
-func deniesNamespace(output string) bool {
+const noUserNamespaces = "user.max_user_namespaces = 0"
+
+// deniesNamespace says whether bwrap's output proves that user namespaces are
+// not allowed. bwrap also fails for other reasons, such as a process limit
+// ("Creating new namespace failed: Resource temporarily unavailable"), and the
+// advice does not help with those.
+func deniesNamespace(output string, reasons []string) bool {
 	output = strings.ToLower(output)
-	for _, sign := range []string{"uid map", "gid map", "namespace", "userns"} {
-		if strings.Contains(output, sign) {
-			return true
-		}
+	has := func(text string) bool { return strings.Contains(output, text) }
+	switch {
+	case has("uid map"), has("gid map"):
+		return true
+	case !has("namespace") && !has("userns"):
+		return false
+	case has("permission"), has("not permitted"):
+		return true
 	}
-	return false
+	// The kernel's answer when the limit on namespaces is reached.
+	return has("no space left on device") && slices.Contains(reasons, noUserNamespaces)
 }
 
 // Check reports whether WebKitGTK's sandbox is likely to fail. It is cheap when
@@ -176,7 +186,7 @@ func Check(e Env, probe bool) Result {
 		res.ProbeOutput = strings.TrimSpace(string(out))
 		var exitErr *exec.ExitError
 		// Only bwrap's own answer counts; a start error proves nothing.
-		if (errors.As(err, &exitErr) || e.Run != nil) && deniesNamespace(res.ProbeOutput) {
+		if (errors.As(err, &exitErr) || e.Run != nil) && deniesNamespace(res.ProbeOutput, res.Reasons) {
 			res.Status = Blocked
 		}
 		if res.ProbeOutput == "" {

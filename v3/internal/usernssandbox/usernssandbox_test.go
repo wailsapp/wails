@@ -191,3 +191,26 @@ func TestSilentProbeFailureIsReported(t *testing.T) {
 		})
 	}
 }
+
+// Only output that proves a limit on user namespaces counts as blocked.
+func TestBlockedNeedsProof(t *testing.T) {
+	const failed = "bwrap: Creating new namespace failed: "
+	none := map[string]string{procMaxUserNS: "0"}
+	for _, c := range []struct {
+		out   string
+		files map[string]string
+		want  Status
+	}{
+		{failed + "Resource temporarily unavailable", nil, Unknown},
+		{failed + "Cannot allocate memory", none, Unknown},
+		{failed + "No space left on device", nil, Unknown},
+		{failed + "No space left on device", none, Blocked},
+		{failed + "Operation not permitted", nil, Blocked},
+		{"bwrap: No permissions to creating new namespace, likely because the kernel does not allow non-privileged user namespaces.", nil, Blocked},
+		{"bwrap: setting up uid map: Permission denied", nil, Blocked},
+	} {
+		if res := Check(fakeEnv(c.files, nil, true, errors.New("exit 1"), c.out, nil), true); res.Status != c.want {
+			t.Errorf("%q, %v: status %v, want %v", c.out, c.files, res.Status, c.want)
+		}
+	}
+}
