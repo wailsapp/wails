@@ -161,6 +161,14 @@ const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
             self.assertIn(job, self.build['build_results']['needs'])
             self.assertEqual(self.build[job]['with']['ref'], '${{ inputs.ref || github.sha }}')
 
+    def test_required_checks_run_in_the_merge_queue(self):
+        # Each workflow posts a check that master requires. Without the
+        # merge_group trigger the queue waits for it until it times out.
+        for name in ['build-and-test-v3', 'pr-master', 'semgrep', 'verify-runtime-assets']:
+            with self.subTest(workflow=name):
+                triggers = workflow(name)[True]
+                self.assertIn('merge_group', triggers)
+
     def test_release_generates_notes_before_checking_or_publishing(self):
         job = self.release['nightly-release']
         steps = job['steps']
