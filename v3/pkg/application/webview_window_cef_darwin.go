@@ -377,15 +377,18 @@ func (w *cefWebviewWindow) setBackgroundColour(colour RGBA) {
 }
 
 func (w *cefWebviewWindow) destroy() {
+	if w.handle == nil {
+		return
+	}
+	C.wails_cef_window_destroy(w.handle)
+	w.handle = nil
+	w.browserReady = false
+
 	cefWindowRegistryLock.Lock()
 	delete(cefWindowRegistry, w.parent.id)
+	remaining := len(cefWindowRegistry)
 	cefWindowRegistryLock.Unlock()
-
-	if w.handle != nil {
-		C.wails_cef_window_destroy(w.handle)
-		w.handle = nil
-	}
-	w.browserReady = false
+	quitAfterLastWindow(remaining)
 }
 
 func (w *cefWebviewWindow) close() { w.destroy() }

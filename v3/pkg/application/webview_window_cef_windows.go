@@ -623,26 +623,12 @@ func (w *cefWebviewWindow) unregister() {
 	_, known := cefWindowRegistry[w.parent.id]
 	delete(cefWindowRegistry, w.parent.id)
 	delete(cefWindowByHandle, w.hwnd)
+	remaining := len(cefWindowRegistry)
 	cefWindowRegistryLock.Unlock()
 
-	if known && cefShouldQuitOnClose() {
-		globalApplication.Quit()
+	if known {
+		quitAfterLastWindow(remaining)
 	}
-}
-
-// cefShouldQuitOnClose reports whether the window that has just gone was the
-// last one, and the application has not asked to keep running without windows.
-// The system webview backend ends the application at the same point; without
-// this a CEF build stays running with no window, and its subprocesses with it -
-// which is worse than untidy, because one of them holds CEF's SingletonLock and
-// the next launch aborts.
-func cefShouldQuitOnClose() bool {
-	if globalApplication == nil || globalApplication.options.Windows.DisableQuitOnLastWindowClosed {
-		return false
-	}
-	cefWindowRegistryLock.RLock()
-	defer cefWindowRegistryLock.RUnlock()
-	return len(cefWindowRegistry) == 0
 }
 
 // --- webviewWindowImpl ----------------------------------------------------

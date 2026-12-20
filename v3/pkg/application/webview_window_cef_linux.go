@@ -335,7 +335,9 @@ func (w *cefWebviewWindow) close() {
 
 	cefWindowRegistryLock.Lock()
 	delete(cefWindowRegistry, w.parent.id)
+	remaining := len(cefWindowRegistry)
 	cefWindowRegistryLock.Unlock()
+	quitAfterLastWindow(remaining)
 }
 
 // --- geometry -------------------------------------------------------------

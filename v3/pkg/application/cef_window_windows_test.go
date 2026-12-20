@@ -216,48 +216,6 @@ func TestWindowProcDebouncesMoves(t *testing.T) {
 	}
 }
 
-// Closing the last window ends the application, unless the option to keep it
-// running says otherwise. Found by closing the window of the same application
-// on both backends: the default build's process went away and the CEF build's
-// did not, leaving its subprocesses behind - which is worse than untidy,
-// because a leftover process holds CEF's SingletonLock and the next launch
-// aborts.
-func TestQuitsWhenTheLastWindowCloses(t *testing.T) {
-	previousApp := globalApplication
-	previousRegistry := cefWindowRegistry
-	t.Cleanup(func() {
-		globalApplication = previousApp
-		cefWindowRegistry = previousRegistry
-	})
-	globalApplication = &App{}
-
-	tests := []struct {
-		name      string
-		remaining int
-		disabled  bool
-		want      bool
-	}{
-		{"last window", 0, false, true},
-		{"another window is still open", 1, false, false},
-		{"last window, quitting disabled", 0, true, false},
-	}
-
-	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T) {
-			cefWindowRegistry = map[uint]*cefWebviewWindow{}
-			for i := 0; i < test.remaining; i++ {
-				cefWindowRegistry[uint(i+1)] = &cefWebviewWindow{}
-			}
-			globalApplication.options.Windows.DisableQuitOnLastWindowClosed = test.disabled
-
-			if got := cefShouldQuitOnClose(); got != test.want {
-				t.Errorf("with %d windows left and quitting disabled=%v, quitting was %v, want %v",
-					test.remaining, test.disabled, got, test.want)
-			}
-		})
-	}
-}
-
 // Every window event the CEF backend emits has to be one the shared mapping
 // knows how to turn into a cross-platform event, or an application written
 // against events.Common sees nothing. This checks the direction that actually

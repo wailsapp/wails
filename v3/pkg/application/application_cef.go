@@ -3,6 +3,7 @@
 package application
 
 import (
+	"runtime"
 	"sync"
 	"time"
 	"unsafe"
@@ -75,6 +76,29 @@ func (c *cefApp) destroy() {
 
 // cefQuitTimeout is how long the application waits for its browsers to close.
 const cefQuitTimeout = 3 * time.Second
+
+// quitAfterLastWindow ends the application when its last window has gone.
+func quitAfterLastWindow(remaining int) {
+	if app := globalApplication; app != nil && cefShouldQuitOnClose(app.options, remaining, runtime.GOOS) {
+		app.Quit()
+	}
+}
+
+// cefShouldQuitOnClose reports whether the application ends with its last
+// window. It does on Windows and Linux, and does not on macOS, unless its
+// options say otherwise. The system webview backends do the same.
+func cefShouldQuitOnClose(options Options, remaining int, goos string) bool {
+	if remaining > 0 {
+		return false
+	}
+	switch goos {
+	case "windows":
+		return !options.Windows.DisableQuitOnLastWindowClosed
+	case "linux":
+		return !options.Linux.DisableQuitOnLastWindowClosed
+	}
+	return options.Mac.ApplicationShouldTerminateAfterLastWindowClosed
+}
 
 // invokeMainThreadFunction runs the queued function with the given ID.
 func invokeMainThreadFunction(id uint) {
