@@ -64,6 +64,18 @@ static void set_str(cef_string_t* dest, const char* src) {
 
 // --- reference counting ---
 
+// CEF hands a callback one reference to every object argument, and expects the
+// callback to give it back. An argument that is not released stays in memory
+// until the application exits; for a request, that includes its whole body.
+// CEF_RELEASE returns that reference. A callback that keeps an argument keeps
+// this reference instead of taking another.
+#define CEF_RELEASE(object)                         \
+  do {                                              \
+    if ((object) != NULL) {                         \
+      (object)->base.release(&(object)->base);      \
+    }                                               \
+  } while (0)
+
 // Every CEF struct begins with cef_base_ref_counted_t. REFCOUNT_IMPL emits the
 // four functions CEF requires for a heap allocated wrapper whose first member
 // is the CEF struct and which carries an int ref_count.
@@ -108,8 +120,8 @@ REFCOUNT_IMPL(life_span, wails_life_span_t)
 static void CEF_CALLBACK life_span_on_after_created(
     cef_life_span_handler_t* self, cef_browser_t* browser) {
   wails_life_span_t* h = (wails_life_span_t*)self;
-  // Retain the browser for the lifetime of the window.
-  browser->base.add_ref(&browser->base);
+  // The window keeps the reference this callback was given, and gives it back
+  // when it is destroyed.
   h->win->browser = browser;
   goCefBrowserCreated(h->win->window_id);
 }
@@ -143,6 +155,8 @@ static void CEF_CALLBACK load_handler_on_load_end(cef_load_handler_t* self,
   if (frame != NULL && frame->is_main(frame)) {
     goCefLoadEnd(h->win->window_id);
   }
+  CEF_RELEASE(frame);
+  CEF_RELEASE(browser);
 }
 
 static wails_load_handler_t* load_handler_create(wails_window_t* win) {
@@ -177,6 +191,7 @@ REFCOUNT_IMPL(keyboard_handler, wails_keyboard_handler_t)
 static int CEF_CALLBACK keyboard_handler_on_key_event(
     cef_keyboard_handler_t* self, cef_browser_t* browser,
     const cef_key_event_t* event, cef_event_handle_t os_event) {
+  CEF_RELEASE(browser);
   wails_keyboard_handler_t* h = (wails_keyboard_handler_t*)self;
   if (event == NULL) return 0;
   // A single press also arrives as a char event, which would fire the binding
@@ -223,9 +238,11 @@ REFCOUNT_IMPL(drag_handler, wails_drag_handler_t)
 static int CEF_CALLBACK drag_handler_on_drag_enter(
     cef_drag_handler_t* self, cef_browser_t* browser, cef_drag_data_t* dragData,
     cef_drag_operations_mask_t mask) {
+  CEF_RELEASE(browser);
   wails_drag_handler_t* h = (wails_drag_handler_t*)self;
 
   if (dragData == NULL || !dragData->is_file(dragData)) {
+    CEF_RELEASE(dragData);
     return 0;
   }
 
@@ -256,6 +273,7 @@ static int CEF_CALLBACK drag_handler_on_drag_enter(
 
   // Not handled: returning non-zero cancels the drag, and the page still has
   // to see the drop for its own listeners to run.
+  CEF_RELEASE(dragData);
   return 0;
 }
 
@@ -431,6 +449,8 @@ static int CEF_CALLBACK resource_open(cef_resource_handler_t* self,
   free(method);
   free(headers);
   free(body);
+  CEF_RELEASE(request);
+  CEF_RELEASE(callback);
 
   *handle_request = 1;
   return r->response_id >= 0 ? 1 : 0;
@@ -443,6 +463,7 @@ static void CEF_CALLBACK resource_get_response_headers(
   if (r->response_id < 0) {
     response->set_status(response, 500);
     *response_length = 0;
+    CEF_RELEASE(response);
     return;
   }
 
@@ -484,12 +505,15 @@ static void CEF_CALLBACK resource_get_response_headers(
   int length = 0;
   goCefResponseBody(r->response_id, &length);
   *response_length = length;
+  CEF_RELEASE(response);
 }
 
 static int CEF_CALLBACK resource_read(cef_resource_handler_t* self,
                                       void* data_out, int bytes_to_read,
                                       int* bytes_read,
                                       cef_resource_read_callback_t* callback) {
+  // The data is always ready, so the callback is never needed.
+  CEF_RELEASE(callback);
   wails_resource_t* r = (wails_resource_t*)self;
   *bytes_read = 0;
   if (r->response_id < 0) return 0;
@@ -536,6 +560,9 @@ static cef_resource_handler_t* CEF_CALLBACK scheme_factory_create(
     cef_scheme_handler_factory_t* self, cef_browser_t* browser,
     cef_frame_t* frame, const cef_string_t* scheme_name,
     cef_request_t* request) {
+  CEF_RELEASE(browser);
+  CEF_RELEASE(frame);
+  CEF_RELEASE(request);
   return resource_create();
 }
 
