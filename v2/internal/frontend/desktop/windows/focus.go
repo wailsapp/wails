@@ -42,10 +42,16 @@ type focusDeferral struct {
 }
 
 // maxFocusRechecks bounds how many times a deferred request may ask for a
-// WM_NULL re-check. The window's foreground state can lag behind the
+// re-check message. The window's foreground state can lag behind the
 // activation messages, but a window that never becomes foreground must not
 // keep the request alive forever.
 const maxFocusRechecks = 2
+
+// wmRetryDeferredFocus is a private message posted to the window to re-check a
+// deferred focus request after the current message has been dispatched. A
+// dedicated message is used instead of WM_NULL so unrelated WM_NULL messages
+// cannot consume the re-check budget.
+const wmRetryDeferredFocus = w32.WM_APP + 0x51
 
 // request records a WM_SETFOCUS and reports whether the WebView should be
 // focused immediately. While the window is disabled the request is kept.
@@ -89,7 +95,7 @@ func (d *focusDeferral) retry(enabled, focused, foreground bool) bool {
 // recheckAfterRetry reports whether the deferred request should be checked
 // again after the current message has been dispatched. A window that is
 // focused but not yet foreground may still have the closing dialog as the
-// foreground window, so each re-check may post another WM_NULL. After
+// foreground window, so each re-check may post another message. After
 // maxFocusRechecks re-checks the request is dropped so it cannot stay pending
 // forever.
 func (d *focusDeferral) recheckAfterRetry(enabled, focused, foreground bool) bool {
@@ -129,7 +135,7 @@ func (w *Window) handleSetFocus() {
 // restoreDeferredFocus hands focus to the WebView when a request that was
 // deferred while the window was disabled can be honoured. It runs after the
 // window has processed a message that may make it focusable again: WM_ENABLE,
-// an activation, or the follow-up WM_NULL posted when the foreground window
+// an activation, or the follow-up message posted when the foreground window
 // was still catching up.
 func (w *Window) restoreDeferredFocus() {
 	enabled := w32.IsWindowEnabled(w.Handle())
@@ -142,8 +148,8 @@ func (w *Window) restoreDeferredFocus() {
 	if w.deferredFocus.recheckAfterRetry(enabled, focused, foreground) {
 		// The foreground window can lag behind the activation messages. Check
 		// again after the current message has been dispatched.
-		if !w32.PostMessage(w.Handle(), w32.WM_NULL, 0, 0) {
-			log.Printf("Unable to post WM_NULL to retry deferred WebView focus")
+		if !w32.PostMessage(w.Handle(), wmRetryDeferredFocus, 0, 0) {
+			log.Printf("Unable to post deferred WebView focus re-check")
 			w.deferredFocus.cancel()
 		}
 	}

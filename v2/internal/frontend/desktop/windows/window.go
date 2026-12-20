@@ -321,7 +321,7 @@ func (w *Window) WndProc(msg uint32, wparam, lparam uintptr) uintptr {
 	}
 	// Run after Form.WndProc so the default window procedure has processed the
 	// message first: WM_ENABLE and WM_ACTIVATE come from the dialog teardown and
-	// WM_NULL is the posted re-check for a lagging foreground window.
+	// the private re-check message covers a lagging foreground window.
 	result := w.Form.WndProc(msg, wparam, lparam)
 
 	switch msg {
@@ -344,7 +344,7 @@ func (w *Window) WndProc(msg uint32, wparam, lparam uintptr) uintptr {
 	case w32.WM_KILLFOCUS:
 		// Focus went elsewhere; do not replay the old request later.
 		w.deferredFocus.cancel()
-	case w32.WM_NULL:
+	case wmRetryDeferredFocus:
 		w.restoreDeferredFocus()
 	}
 
