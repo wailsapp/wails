@@ -33,6 +33,8 @@ it needs by itself. The renderer, a patched Ebitengine, and the text shaper are 
 toolkit, so there is nothing else to install or prepare. If Go is missing, `wails3` says so
 and where to get it. Install it, open a new terminal and run the command again.
 
+### System requirements
+
 What else your system needs:
 
 @tabs{sync-key="platform"}
@@ -71,12 +73,18 @@ GPU windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects. A pl
 
 @end
 
+### Phones and tablets
+
 To run on a phone or tablet as well, which is optional, you need Xcode on a Mac, or the
 Android SDK, NDK and a JDK. See [Phones and tablets](/experimental/fluidui/mobile/).
+
+### Check your setup
 
 `wails3 doctor` shows what it finds. Run it inside a FluidUI project and it marks npm, which
 only web projects use, and the GTK and WebKitGTK development packages as not needed, and
 does not count them against being ready. Run elsewhere, it asks for them.
+
+### Machines with no GPU
 
 Views are drawn by the GPU. In a virtual machine with no GPU, run this in every terminal
 you use, or the application refuses to start and tells you why:
@@ -146,6 +154,8 @@ FluidUI projects build with [Wake](/experimental/yaml-builds/), the same opt-in 
 system, and `wails3` turns that on for them automatically. You do not set
 `WAILS_EXP_USE_WAKE` yourself.
 
+### Check your PATH
+
 If Wails is already installed, check which `wails3` runs. An older one earlier on your
 `PATH` does not know `constructor` or `edit`, and it does not say so: it prints its help
 and exits as if nothing were wrong. Put Go's bin folder first, and check:
@@ -187,11 +197,15 @@ cd hello
 wails3 dev
 ```
 
+### The first run
+
 The first time, `wails3 init` resolves the Go modules, and the first build compiles the
 toolkit, so this takes a minute or two. Then a window opens and asks who you are. Type a
 name and press **Greet**. Leave it running for the next page.
 
 @image{light="/assets/fluidui/starter-light.webp" dark="/assets/fluidui/starter-dark.webp" alt="The starter application: a heading that asks who you are, a name field and a Greet button" expand}
+
+### Project files
 
 These are the files you will work with:
 
@@ -200,6 +214,8 @@ These are the files you will work with:
 | `main.go` | The whole application |
 | `AGENTS.md` | Instructions for AI agents working on the project |
 | `wails.yaml`, `build/` | How it builds and packages, and the pictures it uses |
+
+### Project options
 
 The project has a Git repository and a first commit. Add `--no-git` to leave that out,
 and `--look australis` to start from the other look. `wails3 init -l` lists the rest. With

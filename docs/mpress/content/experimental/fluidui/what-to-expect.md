@@ -7,6 +7,8 @@ sourcePath: "experimental/fluidui/what-to-expect.md"
 
 This is an early preview, and the file formats may change.
 
+## Editing and toolkit limits
+
 - **Lists in Go:** the rows of `fluidui.List` and `fluidui.TableOf` are all one height, that of
   the tallest shown so far.
 - **Mixing:** Constructor draws a Go element as a placeholder, and does not edit Go-built UI.
@@ -15,6 +17,9 @@ This is an early preview, and the file formats may change.
   and `Renderer` are public, but they are not stable yet.
 - **New state needs Go:** a component can use properties your application already has,
   but a new one means editing Go and a rebuild.
+
+## Linux desktops
+
 - **Linux with no desktop session:** GTK waits about 25 seconds for the desktop portal when
   nothing can start it, as over SSH or on a bare X server, so Constructor and each run of an
   application take that long to open. A desktop starts the portal, and they open in seconds.
@@ -30,6 +35,9 @@ This is an early preview, and the file formats may change.
   after the application has started, through `ErrorHandler`. Under `wails3 dev` on KDE it is
   refused with "An app id is required". The `fluid-launcher` template notices, and Esc then
   quits it rather than hiding it, so it is never left hidden with no way back.
+
+## Views, phones and tablets
+
 - **`dropzone` and `database-form`:** these do not run in a view yet, so the Library
   does not offer them.
 - **Phones and tablets:** nothing has run on an Android device yet, and on an iPhone only
@@ -39,6 +47,9 @@ This is an early preview, and the file formats may change.
   iPad window floating over others keeps the status bar's text white. Only the first window
   shows, and a system web view inside a FluidUI window does not show yet: see
   [Phones and tablets](/experimental/fluidui/mobile/).
+
+## Signing on macOS
+
 - **Signing:** `wails3 package` signs a macOS app ad hoc. That runs on your own Mac, but
   someone you send it to sees a dialog titled "Not Opened", saying Apple could not verify
   the app, with only **Move to Trash** and **Done**. System Settings > Privacy & Security
@@ -92,6 +103,8 @@ app.Window.NewFluidWindow(application.FluidWindowOptions{Content: view.Content(p
 
 An `OnError` moves to `view.Content(page, view.OnError(handler))`, and a title or size
 goes in `FluidWindowOptions`.
+
+### Taskfile and build files
 
 A project made before native projects used Wake has a `Taskfile.yml` and `build/config.yml`,
 and goes on building with them: Build, Package, Run and the Deploy page all still work, and

@@ -34,6 +34,8 @@ known not to work.
 | iOS and iPadOS | A Mac with the whole of Xcode, not only its command line tools |
 | Android | The Android SDK with platform-tools, an SDK platform (API 36), build-tools and the NDK (r29); a JDK, such as OpenJDK 21, for Gradle; and `ANDROID_HOME` set to the SDK |
 
+### Android tools
+
 `wails3 doctor` lists the iOS SDKs and the Android tools it can see. To install the Android
 pieces with the command line tools, and make an emulator:
 
@@ -72,6 +74,8 @@ wails3 build --targets ios/arm64
 wails3 build --targets android/arm64
 ```
 
+### Signing and stores
+
 A device, the App Store and Google Play need signing: put a signing identity and
 provisioning profile under `signing` in the `ios` block of `wails.yaml`, and a keystore under
 `signing` in the `android` block. `wails3 package --targets android/arm64 --formats aab`
@@ -80,11 +84,16 @@ Play. Uploading to either store is up to you.
 
 ## On a phone
 
+### Screen and touch
+
 - **The screen:** the first FluidUI window is the whole screen. Its content stays inside the safe
   area, clear of the notch, the status bar and the navigation bar, and the space around it
   takes the page's colour.
 - **Touch:** tapping, dragging and scrolling work as on any touch screen. A finger focuses a
   field as it lifts, and a drag over one scrolls.
+
+### Text and keyboards
+
 - **Text:** a focused field is edited with the platform's own controls, over the text the
   toolkit draws: the caret, the selection and its handles, the magnifier, the edit menu and
   the keyboard with its suggestions are iOS's or Android's. The field stays above the
@@ -92,6 +101,9 @@ Play. Uploading to either store is up to you.
 - **Keyboards, mice and trackpads:** a hardware keyboard reaches the content, arrows,
   shortcuts and all. A trackpad or mouse moves a pointer, so things show their hover, and it
   scrolls as on a desktop.
+
+### Clipboard and system settings
+
 - **Copy and paste** use the system clipboard, with the rich formats the toolkit copies. iOS
   asks the person before an app pastes what another app copied, as it does for every app.
 - **The status bar** is dark or light to suit the page's colour, unless the application sets
@@ -99,10 +111,16 @@ Play. Uploading to either store is up to you.
 - **Settings:** the content follows light and dark, the text size, reduced motion, higher
   contrast, the language and region as they change, and on Android the 24-hour clock and the
   system's accent colour.
+
+### Accessibility and files
+
 - **VoiceOver and TalkBack** read the content: its text, fields, buttons, toggles, sliders and
   scroll areas, with their states, in reading order, and speak its announcements.
 - **Dropped files**, such as from Files on an iPad or the other side of a split screen on
   Android, are copied into the app's own folder and given to the content as dropped files.
+
+### Lifecycle and limits
+
 - **Coming and going:** nothing is drawn while the app is in the background, and it carries on
   where it was. On Android, Back sends the app to the background, as Home does. An iOS app
   does not quit.
@@ -114,6 +132,8 @@ Play. Uploading to either store is up to you.
 `runtime.GOOS` is `"ios"` or `"android"` on a phone. A file that should build only for a Mac
 needs `//go:build darwin && !ios`, because `ios` counts as `darwin`, and one only for a Linux
 desktop needs `//go:build linux && !android`, because `android` counts as `linux`.
+
+### Dialogs and folders
 
 A save-file dialog returns an error on both, and Android cannot choose a folder. Write inside
 the app's own storage instead, and offer to share what you made.

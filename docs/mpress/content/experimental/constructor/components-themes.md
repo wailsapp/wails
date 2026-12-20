@@ -17,6 +17,8 @@ design, and **Edit stat-tile** in the same tab brings it back later. Or in a ter
 wails3 edit new component stat-tile
 ```
 
+### Write the component file
+
 Replace everything in `views/components/stat-tile.component.json` with this, and Save:
 
 ```json
@@ -40,6 +42,8 @@ Replace everything in `views/components/stat-tile.component.json` with this, and
 }
 ```
 
+### Use it in a view
+
 Add it to the `children` list of your view like any other component. You can set `value`
 directly or bind it, and the binding reaches every inner property that is exactly
 `{value}`:
@@ -57,6 +61,8 @@ It appears as soon as you save, and it joins Constructor's Library under Project
 works in every theme, because it only uses standard controls. A `{ "type": "slot" }`
 node marks where children go. To reuse it in another project, copy the file.
 
+### Component events
+
 A component's events work before any Go exists. `events` declares `press`, and the
 button raises it with `{press}`. Press Open and `component event` appears in the Console.
 When you are ready, connect it to an action with
@@ -68,6 +74,8 @@ page.OnComponentEvent(func(event view.ComponentEvent) {
 	log.Printf("%s %q raised %s", event.Component, event.Node, event.Event)
 })
 ```
+
+### Add a component while it runs
 
 Components are data, so an application can also accept one while it runs, from anywhere,
 such as a file a user chose or a response from a server. In `main.go`, with the `bindings`
@@ -82,6 +90,8 @@ works in built applications too, which is how a plugin or an LLM can add to one.
 
 ## Make your own theme
 
+### Compare the built-in looks
+
 There are two built-in looks, `borealis` and `australis`. To compare them, choose one
 under **Look** in the Inspector's **Project** tab. The canvas changes at once, and
 Constructor's own panels stay as they are. Press **Save all** to put it in the view file, and the
@@ -89,6 +99,8 @@ running application follows. By hand, it is `theme.family` at the top of your vi
 and dark morph smoothly: try **Appearance** in the running application.
 
 @image{light="/assets/constructor/project-tab-light.webp" dark="/assets/constructor/project-tab-dark.webp" alt="The Inspector's Project tab: the look, the theme's primary colour and corner radius, and new views, components and themes" expand}
+
+### Write your own theme
 
 To make your own, choose **New theme…** in the Project tab, which opens the file beside
 the design, or create a theme file. It is the format `window.Theme` takes in Go:
@@ -108,6 +120,8 @@ Replace everything in `views/themes/brand.theme.json` with this:
   "metrics": { "buttonHeight": 40 }
 }
 ```
+
+### Apply the theme
 
 Choose **Brand** under Look, or set `"theme": { "family": "brand" }` in your view, and
 save. Every control follows, because a theme changes the same widgets rather than

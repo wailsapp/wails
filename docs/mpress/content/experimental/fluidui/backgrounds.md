@@ -65,6 +65,8 @@ func main() {
 
 @image{light="/assets/fluidui/bg-background-light.webp" dark="/assets/fluidui/bg-background-dark.webp" alt="The whole program running: a card in the muted theme colour, and a banner in a gradient from the primary to violet with a shadow" expand}
 
+### The fill functions
+
 `fluidui.Solid` is one colour, `fluidui.LinearFill` a gradient at a CSS angle, and `fluidui.RadialFill` one
 from the centre. `fluidui.BitmapFill` covers the box with an image and `fluidui.TileFill` repeats one,
 and either goes over a colour with `Over`. `Background`, `Radius`, `Border` and `Shadow` work
@@ -72,6 +74,8 @@ in any order, and none of them changes the layout. `fluidui.ColorPrimary` and th
 colours follow light and dark, as stops in a gradient as well. A `Background` on a `Card` or
 `Dialog` replaces its fill, and the skin keeps its border, shadow and corners unless you set
 those too. Children are not clipped to rounded corners unless you call `ClipContent`.
+
+### Run every example
 
 To see everything on this page in one window, run this from `v3`:
 
@@ -112,6 +116,8 @@ func gradients() fluidui.Element {
 ```
 
 @image{light="/assets/fluidui/bg-gradients-light.webp" dark="/assets/fluidui/bg-gradients-dark.webp" alt="A linear gradient from the primary to violet, and a radial one from amber" expand}
+
+### Gradient stops
 
 `fluidui.Stop` places a colour, from 0 to 1, and the colours around it are spaced as CSS spaces them. Two stops at one place make a hard edge:
 
@@ -178,6 +184,8 @@ func images() fluidui.Element {
 ```
 
 @image{light="/assets/fluidui/bg-images-light.webp" dark="/assets/fluidui/bg-images-dark.webp" alt="A photo covering a box with rounded corners, and a paper pattern tiled across another" expand}
+
+### Fit, repeat and position
 
 `Fit` takes the same `fluidui.ImageFit` as an image, `Repeat` takes `fluidui.Repeat`, `fluidui.RepeatX`, `fluidui.RepeatY` or `fluidui.NoRepeat`, and `Position` places the image like CSS percentages, from 0,0 at the top left to 1,1 at the bottom right. Each returns a new paint, so one bitmap can be used many ways:
 
@@ -263,6 +271,8 @@ func main() {
 Decode each picture once, as here, and share the bitmap. A `Background` that names it costs
 nothing more. A view's pictures are built in for you. See [In a view](#in-a-view).
 
+### How images are drawn
+
 An image is one logical pixel per image pixel with `fluidui.ImageNone`, which is what `TileFill` uses, and a large image in a small box uploads only the reduction the box needs, once, so it stays still and costs what the box costs. A bitmap is drawn at the size the box shows it. Reductions are made when first needed, and kept.
 
 ## Layers
@@ -329,10 +339,14 @@ The corners are the element's `Radius`, or those of the panel its skin paints. C
 } }
 ```
 
+### Pictures in a view
+
 `url(file)` names a file from the view's folder. Keep pictures in the project's
 `views/assets` folder and name them as `url(assets/photo.jpg)`. That folder is embedded with
 the views, so the pictures are in the built application too. A picture anywhere else may show while
 you work on the view, but is left out of the binary.
+
+### Size, repeat and position
 
 An image sits as it does in CSS, at its natural size from the top left and repeating, so a photo wants `background-size`:
 
@@ -356,6 +370,8 @@ An image sits as it does in CSS, at its natural size from the top left and repea
 | `background-position` | Keywords or percentages, such as `center`, `top left` or `50% 25%` |
 | `overflow` | `hidden` or `clip` keeps the children inside the rounded box, as `ClipContent` does. `visible` is the default |
 
+### Layers and gradients
+
 Layers read as they do in CSS, with a colour in the last one. An image goes above a gradient:
 
 <!-- view: layers -->
@@ -367,6 +383,8 @@ Layers read as they do in CSS, with a colour in the last one. An image goes abov
 ```
 
 Gradient angles use `deg`, `grad`, `rad` or `turn`, or `to right`, `to top left` and the like. Stop positions are percentages from 0% to 100%. Radial gradients take `circle` or `ellipse`, and `at` with a position. `conic-gradient`, `repeating-linear-gradient`, stops in pixels and sizes such as `closest-side` are not drawn, and a view that uses one says so.
+
+### Theme tokens
 
 The theme tokens work anywhere a colour does, and follow a theme change, in gradient stops as well, and from a list's row or a binding as from the file:
 
@@ -382,6 +400,8 @@ The theme tokens work anywhere a colour does, and follow a theme change, in grad
 | `--w-danger` | errors and what cannot be undone |
 
 `--w-muted` is a text colour, so a background of it does not stand apart from the text on it, so use `--w-surface-2`, as `wails3 edit check` suggests.
+
+### Cards and picture files
 
 A view follows the same rule on a `card`, `dialog` or `sheet`: `background` replaces the fill, and the border, shadow and corners are the skin's unless `border`, `box-shadow` or `border-radius` say otherwise. To scroll what overflows, use a `scroll` component: `overflow` only clips.
 

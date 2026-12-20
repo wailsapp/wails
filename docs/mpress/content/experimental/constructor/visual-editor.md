@@ -47,10 +47,14 @@ asks first, and if the file changed underneath you, Save all lets you choose whi
 
 @image{light="/assets/constructor/inspector-style-light.webp" dark="/assets/constructor/inspector-style-dark.webp" alt="The Save button selected on the canvas, and its Style tab in the Inspector: fill, size, padding, gap and border" expand}
 
+### When changes are saved
+
 What you change on the canvas stays there until Save all: a binding or a look changes the
 design, and the file and the running application follow when you press it. Run and
 Build save first. Adding a new property or action from a control's menu is the exception,
 because it writes Go, so that saves the view at once as well.
+
+### Edit the Go behind a control
 
 To work on the Go itself, right-click a control or the page and choose **Edit code** for
 an action, or **Edit file** for the whole file, and it opens in the **Code** workspace.
@@ -59,6 +63,8 @@ so a change that breaks something elsewhere says so. A file that does not parse 
 anyway, so you can finish a fix later. Unsaved text gets one warning: Save all, or press
 what you pressed again to throw it away. Saving keeps your import block as you
 typed it, unless an import has to be added or dropped.
+
+### Wire a control without JSON
 
 Select the Save button and open Properties in the Inspector. **Events** shows that
 `click` runs `preferences.save`, and **Bindings** connects properties to Go state, so
@@ -72,10 +78,14 @@ time axis, in rows for Events, Actions and Properties. The Run row marks where t
 application started, and a rebuild adds a second run after the first. Both tabs are in
 the **Test** workspace.
 
+### Read the Timeline
+
 Scroll to zoom, drag to pan, and press **Fit** to see it all. An action is a bar as long as
 it took, red if it failed, and an action still running is an outline. Click a record, drag
 along the ruler to scrub, or use the arrow keys, Home and End. **Pause** holds new records
 until you resume. Filter by kind, or by the name of a control, action or property.
+
+### Inspect a record
 
 The selected record shows what was sent, what came back, how long it took, the error if
 there was one, and the file and line of an action. **Show on canvas** selects the control
@@ -87,16 +97,22 @@ was running. Go cannot say which goroutine changed it, so it may be a coincidenc
 dotted lines marked **also** are whatever else was running. A **background** change has no
 line, because nothing was running.
 
+### Values at a record
+
 **State** lists the property values at the selected record, so scrubbing shows how they
 changed. They come from the recording. A property is listed once it has changed, and the
 value it had before that comes from its first change. Values longer than 1 KiB are cut,
 and only the latest 10,000 records are kept.
+
+### Save and open traces
 
 **Save trace…** writes what the panel holds to a file, and **Open trace…** shows such a
 file with nothing running, so someone testing your application can send you one. A saved
 trace is the application's real data. Password fields and anything bound to them are
 never recorded, and show as redacted. A production build cannot record, and the Timeline
 only follows what Run started.
+
+### What the Timeline does not do
 
 The Timeline does not re-run anything. Going back in time for real would need every action
 to be a pure function of recorded inputs, or the outside world it touches to be recorded
@@ -124,8 +140,12 @@ with its quotes for a string, `5` for a number, `true` for a bool. The applicati
 it as if a control had changed it, so what is bound to it follows. On the Timeline, the
 change's cause is a **set from outside** record on the Events lane.
 
+### Refused values and secrets
+
 A value of the wrong type is refused, with the reason under its row. A secret shows as
 secret, and cannot be changed.
+
+### Values at a breakpoint
 
 At a breakpoint the application cannot answer, so the panel shows the values from before
 it stopped, and an edit waits, marked pending, until you continue or step. Saving Go while

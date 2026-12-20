@@ -26,6 +26,8 @@ Constructor is a visual editor for views, the JSON files that [View files](/expe
 quick way to lay out a screen, on the same toolkit and the same widgets as your Go. It
 does not edit Go-built UI, so it has nothing to open in `hello`, and says so.
 
+### What it needs to compile
+
 Constructor is a Wails application, compiled on your machine the first time it runs. If
 what it needs is missing, it says so.
 
@@ -45,6 +47,8 @@ It needs no compiler, and only GTK 4, not WebKitGTK.
 
 @end
 
+### Start Constructor
+
 Move out of `hello`, then start Constructor:
 
 ```sh
@@ -58,6 +62,8 @@ from the wails-gpu checkout. Only that one has Constructor: a Wails release does
 [Install](/experimental/fluidui/#install) again, from `go install ./cmd/wails3` in the
 checkout's `v3` folder, and check which `wails3` comes first on your `PATH`.
 
+### The Start screen
+
 The first time, this compiles Constructor, which takes a minute. Then the Start screen opens.
 The first time it has the tutorials, and under them the templates, each a picture of its
 window. Once you have projects, they come first, with the templates beside them.
@@ -68,12 +74,16 @@ The templates come in three tabs: **Starters** to begin from, **Layouts**, and *
 
 @image{light="/assets/constructor/start-examples-light.webp" dark="/assets/constructor/start-examples-dark.webp" alt="The Start screen with the Examples tab open, a picture of each example's window" expand}
 
+### Create a project
+
 Choose **Settings**, name the project `prefs` and press **Create project**. You can see the
 path it will use before you commit to it, and pick a look: the dialog pictures the template
 in the look you choose. The project is
 created with a Git repository and a first commit, and opens in Constructor straight away.
 
 @image{light="/assets/constructor/new-project-light.webp" dark="/assets/constructor/new-project-dark.webp" alt="The New project dialog: a picture of the template in the look chosen, beside a name, the folder it goes in, the template and the look, and a Git repository" expand}
+
+### Run the application
 
 You do not need a terminal to run it. Press **Run** in Constructor's toolbar.
 
@@ -83,11 +93,15 @@ running for the rest of the tutorial. If your code does not compile, the error a
 the Console with a button that opens the file at that line in Constructor's Code workspace,
 the application stays open, and it rebuilds when you fix it. Closing the window ends the run.
 
+### Window position and size
+
 Each Run after the first, and `wails3 dev` in a terminal, puts the window back where you
 left it, at that size. A rebuild does the same, and the window takes focus only if it had
 it. A first `wails3 dev` in a terminal opens in front, as any application does. Change a
 window's **Width** or **Height** in the Project tab and that size wins once the application
 has it: saved state only keeps what you dragged.
+
+### What Constructor can do
 
 This is what Constructor can do for you:
 
@@ -113,6 +127,8 @@ Use Run or `wails3 dev`, not both, because a project runs once. If `wails3 dev` 
 it, Run says so and offers to stop it, and a second `wails3 dev` refuses to start. Closing
 Constructor stops what it started, and asks first.
 
+### The same from a terminal
+
 Constructor does nothing the command line cannot. Underneath, the Start screen ran:
 
 ```sh
@@ -124,6 +140,8 @@ Use that yourself if you prefer, or in a script. `wails3 init -l` lists the temp
 action, and `fluid-starter` is Blank Go. In a folder that holds a project, `wails3 constructor` opens it, as `wails3 edit`
 does. Add `--start` for the Start screen instead, and give it a path to begin New Project
 there.
+
+### Example projects
 
 The **Examples** tab on the Start screen has six small finished applications, each with
 sample data and a README saying what to look at. In a terminal they are templates like any
@@ -137,6 +155,8 @@ other:
 | `demo-chat` | A chat that answers from a bundled bird guide | A conversation that follows as it grows, streaming text, motion |
 | `demo-gallery` | An image gallery with favourites | Images, a virtual grid, a details panel, a full-size dialog |
 | `demo-settings` | Settings with live skins, light and dark, and accents | Validated forms, theme files, saving to disk |
+
+### Blank Go and layouts
 
 **Blank Go**, under **Starters**, is the project from
 [Create an application](/experimental/fluidui/#create-an-application). Constructor makes it, then

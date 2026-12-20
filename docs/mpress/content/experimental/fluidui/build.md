@@ -13,6 +13,8 @@ wails3 build
 
 The application is in `bin/`. It needs no other files, and it does not watch for changes.
 
+## Package it
+
 To hand it to someone, run this:
 
 ```sh
@@ -24,6 +26,8 @@ program with `.deb`, `.rpm`, Arch and AppImage packages on Linux, all in `bin/`.
 `.dmg` take the project's product name. A package this computer cannot make is skipped with
 the reason, and the rest are still made. The installer needs NSIS, and an AppImage can only be
 made on Linux.
+
+### Choose package formats
 
 Your code, views, images and themes are compiled into the application, so there are no files
 to choose. What you can choose is what it is wrapped in, in `wails.yaml`:
@@ -53,6 +57,8 @@ needs, and how to run and sign one, is in [Phones and tablets](/experimental/flu
 `build/darwin/dmg-background.png`, 540 × 380, which starts as the Wails one, so replace that
 too before you hand it to anyone.
 
+### Wake and build plans
+
 A native project builds with Wake, the Wails build engine, and `project.native: true` in
 `wails.yaml` is all it needs to. `wails3 build --plan` prints what a build would do without
 doing it, and what a build generates is kept in `.wails/`, which is not in Git.
@@ -62,6 +68,8 @@ doing it, and what a build generates is kept in `.wails/`, which is not in Git.
 A built application refuses to use a software renderer unless someone says it may. It writes
 the reason to stderr at once, wherever stderr goes, and exits with status 1.
 `WAILS_FLUIDUI_SOFTWARE=1` lets it run that once.
+
+### The software rendering dialog
 
 Started from a file manager, where nothing can read stderr, it also asks in a dialog: **Use
 software rendering** starts it again, and it remembers that for this application, in

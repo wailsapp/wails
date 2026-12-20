@@ -72,18 +72,26 @@ func main() {
 (12) `app.Run` starts the application and returns when it quits.
 @end
 
+## Read the numbered notes
+
 Point to a numbered line, or focus it, to see its note beside it.
 
 @image{light="/assets/fluidui/greeted-light.webp" dark="/assets/fluidui/greeted-dark.webp" alt="The starter application after typing Ada Lovelace and pressing Greet: the heading says Hello, Ada Lovelace" expand}
+
+## How it fits into Wails
 
 This is a normal Wails application. If you are new to Wails, the last ten lines are all
 there is to it. A web Wails application is the same, with `app.Window.NewWithOptions` for
 a window that shows a page instead.
 
+## Change it and rebuild
+
 Type your name, then change `"Greet"` to `"Say hello"` and save. `wails3 dev` rebuilds
 and restarts the application, and your name is still in the field: the build that was
 running hands its state to the one that replaces it. If it does not compile, the error
 appears in the terminal and the application stays open until you fix it.
+
+## What a rebuild keeps
 
 Your name came back because binding the field gave its property a name, `name.value`,
 and a property with a name is kept. Name a property that nothing binds with `Named`, as in `fluidui.NewProperty(0).Named("count")`, and it
@@ -91,6 +99,8 @@ comes back too. Change a property's starting value in the code, such as the `""`
 `fluidui.NewProperty("")`, and the new one shows instead. To start with nothing kept, type `n`
 and press Enter in the `wails3 dev` terminal. [Keep state across a rebuild](/experimental/fluidui/rebuild-state/)
 has the rest.
+
+## Find what else there is
 
 To find what else there is, ask Go:
 

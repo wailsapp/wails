@@ -9,7 +9,7 @@ Views never contain logic. They name Go state and actions, and Wails connects th
 
 @image{light="/assets/constructor/events-light.webp" dark="/assets/constructor/events-dark.webp" alt="The Save button's Properties: its label, variant and bindings, and its Click event, which calls preferences.save" expand}
 
-## Bind properties and actions
+## Add a property and an action
 
 Add a counter to `views/preferences.go`. There are two new fields in the struct, and one
 new method below it:
@@ -36,6 +36,8 @@ Exported fields are what a view can bind, and unexported ones are yours. A prope
 `Get()` reads it and `Set()` changes it, and the view follows. Save, and the run
 regenerates the bindings, rebuilds and restarts.
 
+### Use the new names in the view
+
 The new names are now available, and Constructor offers them too. Add these two nodes to
 the `children` list of the page in your view, after the Save button:
 
@@ -57,6 +59,8 @@ the `children` list of the page in your view, after the Save button:
 `preferences.tap` means the `Tap` method of type `Preferences`, and
 `preferences.count` means its `Count` field. Changing Go is what needed a compile. The
 view change after it did not.
+
+## Forms, lists and data
 
 ### Forms
 
@@ -127,10 +131,14 @@ view. Build one in Constructor, in the project from the **Blank** template or an
 5. **On click…** on the list makes an action that is given the row: `func (h *Home)
    Opened(row Note) error`. So does a button in the row, which is how a row gets a Delete.
 
+#### Choose a row key
+
 **Row key** in the Inspector is a choice among the struct's fields. Constructor picks
 `id`, then `uuid` or `guid`, then the struct's own such as `noteID`, then a field ending in
 `ID`, then `key` or `slug`. With none of those it picks nothing and says so, and it will not
 use a title: that is how two notes with one title become one row.
+
+#### The list in a view file
 
 The same list in a view file:
 
@@ -167,6 +175,8 @@ The same list in a view file:
 - An action that takes a struct is given the row, from the list's `click` or from a control
   in the row. Anywhere else, name where its value comes from, with
   `"with": { "click": "home.selected" }`.
+
+#### A list of plain text
 
 A list that is only text can still be a `fluidui.Property[[]string]`, with `items` for the rows,
 `value` for a `fluidui.Property[string]` that holds the chosen one, and **Selectable** on.
@@ -214,6 +224,8 @@ somewhere it cannot write. `views/preferences.go` in Settings does this.
 
 ## Mix Go and views
 
+### Put Go inside a view
+
 A view can hold Go. Add a method that returns a `fluidui.Element` to the view's type:
 
 ```go
@@ -237,6 +249,8 @@ is one node:
 
 `views.Register` connects the method for you. For a function that is not on the view's
 type, call `bindings.Slot("home.stamp", build)` before `LoadView`.
+
+### Put a view inside Go
 
 Go can hold a view too. `Element` puts a loaded view in a tree you built, where it takes the
 skin of what is around it, and its bindings and actions work as they do in a window:
@@ -283,6 +297,8 @@ app.Window.NewFluidWindow(application.FluidWindowOptions{
 	Content: window.Content(func() fluidui.Element { return views.HomeView(home) }),
 })
 ```
+
+### What does not carry over
 
 Eject prints what did not carry over, and each of those is a `TODO` in the code. A bound text
 is the usual one: a view shows its own text until the property has a value, and Go shows the

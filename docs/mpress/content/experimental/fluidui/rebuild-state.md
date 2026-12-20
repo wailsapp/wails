@@ -82,10 +82,14 @@ you did to a widget comes back to the widget with the same ID:
 | Tabs | The tab on show |
 | Collapsible, Accordion | Which are open |
 
+### How a control is restored
+
 A control that comes back is set the way a person would set it, so your code hears it:
 an `OnChange` or `OnOpenChange` handler runs, and a search box filters again. A control
 that a binding fills gets its value from its property instead, which comes back by
 name.
+
+### Late widgets and window names
 
 A widget that the window adds after it opens, such as a row a list adds as its data
 arrives, gets its state back when the new build adds it.
@@ -121,12 +125,16 @@ time. Then check:
    random value is new each build.
 4. **Is it a secret?** Secrets never come back.
 
+### When the old build is slow
+
 When the build that was running does not answer within 1.5 seconds, the new one starts
 with nothing kept, and the terminal says
 `the build that was running did not answer in time (paused in a debugger?), so this one started fresh`.
 That happens when the application is stopped at a breakpoint, or too busy to answer.
 Constructor lets an application stopped at a breakpoint run before it rebuilds, so its
 state is kept.
+
+### Windows and mobile
 
 On Windows the running build stops before the new one starts, so its state is taken
 just before it stops. It comes back the same way.

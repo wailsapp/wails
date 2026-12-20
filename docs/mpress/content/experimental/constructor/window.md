@@ -51,6 +51,8 @@ Double-click text to change it · Right-click for more" on Design.
 | **Deploy** | Deploy, Pipeline, Console, Targets | Naming, building, packaging and signing the application |
 | **Component** | Library, Canvas, Component, Inspector | One component on its own |
 
+### What each panel holds
+
 What each panel holds:
 
 - **Library**: the components to drag onto the canvas, with a search box and **New
@@ -94,6 +96,8 @@ Constructor keeps what is yours rather than a project's in a folder of its own. 
 - `recent-projects.json` holds the Start screen's list.
 - `tour.json` holds how far you are through the tutorials.
 
+### Folder locations
+
 @tabs{sync-key="platform"}
 [macOS]
 `~/Library/Application Support/Aurora/Constructor`
@@ -105,6 +109,8 @@ Constructor keeps what is yours rather than a project's in a folder of its own. 
 `~/.config/Aurora/Constructor`, or under `$XDG_CONFIG_HOME` if you set it.
 
 @end
+
+### Use a different folder
 
 Set `WAILS_CONSTRUCTOR_STATE` to a folder of your own to use that instead, for example to
 try something without touching your Start screen.

@@ -11,6 +11,8 @@ the project you made with Constructor.
 
 @image{light="/assets/constructor/view-json-light.webp" dark="/assets/constructor/view-json-dark.webp" alt="preferences.view.json open in Constructor's Code stage: the view's JSON, with the project's files beside it" expand}
 
+## The files in a project
+
 Have a look around the project. These are the files you will work with:
 
 | File | What it is |
@@ -35,6 +37,8 @@ Save. The window updates straight away, with no compile, and what you typed into
 form stays there, because state lives in Go and the view was only redrawn. A change to Go
 restarts the application, and most of what it held comes back, as
 [Keep state across a rebuild](/experimental/fluidui/rebuild-state/) describes.
+
+### Make a mistake
 
 Now make a mistake: change `"heading"` to `"headng"` and save. The window keeps the
 last good version and shows what went wrong. Fix it and save again.

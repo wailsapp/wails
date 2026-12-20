@@ -39,21 +39,25 @@ applications built with the `mcp` tag.
 
 ## 1. Connect `wails3 mcp`
 
+### Add the server
+
 Make a folder for the agent to work in, and add the server there:
 
-@tabs{sync-key="platform"}
-[macOS]
 ```sh
 mkdir agent-apps
 cd agent-apps
 claude mcp add wails -- wails3 mcp
 ```
 
+### Other agents
+
 For Codex, `codex mcp add wails -- wails3 mcp`. Any other agent takes this configuration:
 
 ```json
 { "mcpServers": { "wails": { "command": "wails3", "args": ["mcp"] } } }
 ```
+
+### Check the connection
 
 Check that it connects:
 
@@ -64,6 +68,8 @@ claude mcp list
 ```text
 wails: wails3 mcp - ✔ Connected
 ```
+
+### Where it works, and the token
 
 The agent starts the server in the folder it is working in, and the server works only
 inside that folder. The server's instructions, which an agent reads when it connects, carry
@@ -76,12 +82,16 @@ process; tools that only read or draw need none. You do not need to copy it.
 
 ## 2. Have it create an application
 
+### Ask for the application
+
 Start the agent in `agent-apps` and ask:
 
 ```text
 Use the wails MCP server to make a native Wails application called pulse. It has a
 greeting form, and under it two tiles: Visits 1,204 and Sign-ups 87. Show me a picture.
 ```
+
+### What the agent calls
 
 Watch what it calls:
 
@@ -96,6 +106,8 @@ Watch what it calls:
    on screen, and returns the picture. If the build fails, the compiler's messages come back
    instead, each with a file and line, and the agent fixes the code and tries again.
 
+### Window size and pictures
+
 The starter's window is 420 by 220, and a shot shows only what fits in it. Expect the agent
 to see the tiles cut off or squeezed in its first picture, and to raise `Width` and `Height`
 in `FluidWindowOptions`, as `AGENTS.md` tells it to. 560 by 300 fits the form and a row of
@@ -106,11 +118,15 @@ If it makes a web application instead, it chose the default template. Ask for
 
 ## 3. Add a component
 
+### Ask for the change
+
 Ask for a change that needs the same piece of interface more than once:
 
 ```text
 Make the tile a component, and add a third one: Revenue £3,420.
 ```
+
+### The component in Go
 
 In Go, a component is a function that returns an `Element`. The agent writes one like this,
 because `AGENTS.md` shows how:
@@ -133,6 +149,8 @@ fluidui.FlexRow("tiles",
 	statTile("revenue", "Revenue", revenue),
 ).Gap(12)
 ```
+
+### What makes it reusable
 
 Two things make it reusable. Every ID inside starts with the one it was given, because IDs
 are unique in a window, so the second tile's number is `signups-value`. And it takes its
@@ -147,6 +165,8 @@ follows. `Grow(1).Basis(fluidui.Px(0))` gives the three tiles equal shares of th
 A shot is the first frame. To press buttons, the agent needs the application running, with
 a loopback address to reach it on. In a terminal of your own, in `agent-apps/pulse`:
 
+@tabs{sync-key="platform"}
+[macOS]
 ```sh
 WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
@@ -160,114 +180,12 @@ $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
 
 [Linux]
 ```sh
-mkdir agent-apps
-cd agent-apps
-claude mcp add wails -- wails3 mcp
-```
-
-For Codex, `codex mcp add wails -- wails3 mcp`. Any other agent takes this configuration:
-
-```json
-{ "mcpServers": { "wails": { "command": "wails3", "args": ["mcp"] } } }
-```
-
-Check that it connects:
-
-```sh
-claude mcp list
-```
-
-```text
-wails: wails3 mcp - ✔ Connected
-```
-
-The agent starts the server in the folder it is working in, and the server works only
-inside that folder. The server's instructions, which an agent reads when it connects, carry
-a token. The agent sends it as `token` with each tool that changes something or starts a
-process; tools that only read or draw need none. You do not need to copy it.
-
-`claude mcp add` keeps the server for this folder only. With `--scope project` it writes
-`.mcp.json` instead, for everyone who opens the folder, and Claude Code then lists it as
-"Pending approval" until you start `claude` there and approve it.
-
-## 2. Have it create an application
-
-Start the agent in `agent-apps` and ask:
-
-```text
-Use the wails MCP server to make a native Wails application called pulse. It has a
-greeting form, and under it two tiles: Visits 1,204 and Sign-ups 87. Show me a picture.
-```
-
-Watch what it calls:
-
-1. `wails_project_templates` lists the templates. Those marked `native` are drawn on the
-   GPU with no web frontend. `fluid-starter` is a blank one, and the six layouts, such as
-   `fluid-sidebar` and `fluid-tray`, start with a shape of application already laid out.
-2. `wails_project_init` with `name: pulse` and `template: fluid-starter` makes
-   `agent-apps/pulse`, and returns what is in it.
-3. It reads `pulse/AGENTS.md` and `main.go`, and changes `main.go` with its own file tools.
-   The whole interface is in that one file.
-4. `wails_project_shot` builds the application and draws its first window, with no window
-   on screen, and returns the picture. If the build fails, the compiler's messages come back
-   instead, each with a file and line, and the agent fixes the code and tries again.
-
-The starter's window is 420 by 220, and a shot shows only what fits in it. Expect the agent
-to see the tiles cut off or squeezed in its first picture, and to raise `Width` and `Height`
-in `FluidWindowOptions`, as `AGENTS.md` tells it to. 560 by 300 fits the form and a row of
-tiles. A picture is at twice the window's size, so 1120 by 600.
-
-If it makes a web application instead, it chose the default template. Ask for
-`fluid-starter` by name.
-
-## 3. Add a component
-
-Ask for a change that needs the same piece of interface more than once:
-
-```text
-Make the tile a component, and add a third one: Revenue £3,420.
-```
-
-In Go, a component is a function that returns an `Element`. The agent writes one like this,
-because `AGENTS.md` shows how:
-
-```go
-// statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
-	return fluidui.Card(id,
-		fluidui.Text(id+"-caption", caption).FontSize(12).Muted(),
-		fluidui.Text(id+"-value", "").BindText(value).FontSize(28).Weight(700),
-	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
-}
-```
-
-```go
-visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
-fluidui.FlexRow("tiles",
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).Gap(12)
-```
-
-Two things make it reusable. Every ID inside starts with the one it was given, because IDs
-are unique in a window, so the second tile's number is `signups-value`. And it takes its
-value as a `fluidui.Ref`, so a property drives it: set `revenue` from an action, and the tile
-follows. `Grow(1).Basis(fluidui.Px(0))` gives the three tiles equal shares of the row.
-
-`wails_project_shot` shows the result, the picture at the top of this page, in a window
-560 wide. In a narrower one "£3,420" wraps, and the agent widens the window again.
-
-## 4. Let it use the running application
-
-A shot is the first frame. To press buttons, the agent needs the application running, with
-a loopback address to reach it on. In a terminal of your own, in `agent-apps/pulse`:
-
-```sh
 WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
 @end
+
+### Connect to the running application
 
 Once the window is open, the log says `View automation: http://127.0.0.1:8765/mcp`. Add
 that server to the agent, from `agent-apps`:
@@ -283,10 +201,14 @@ sees the new server, and ask:
 In the running app, type Ada in the name field, press Greet, and show me the window.
 ```
 
+### What the agent does
+
 It calls `inspect` for every widget's ID and position, then `input` to click the field,
 type and click **Greet**, as a person does. `view_trace` shows what that caused: the
 field's change, the action `greet`, and the greeting going from "Who are you?" to
 "Hello, Ada". `screenshot` returns the window as it is on screen.
+
+### Rebuilds on save
 
 Each save of `main.go` rebuilds and restarts the application on the same address, and
 brings back what was typed. If a tool fails during the restart, the agent tries again. To
@@ -305,6 +227,8 @@ a running application redraws as they change. There, a component is a file in
 Make a views project called stats with a component stat-tile, a caption over a number.
 Use it twice on the home view, for Visits 1,204 and Sign-ups 87, and show me.
 ```
+
+### Write the component file
 
 The agent calls `wails_project_init` with `template: views-blank`, reads the new
 `AGENTS.md`, which describes component files, and writes
@@ -330,6 +254,8 @@ The agent calls `wails_project_init` with `template: views-blank`, reads the new
 }
 ```
 
+### Use it in a view
+
 The file's name is the new type, so the view uses it as `"type": "stat-tile"`. The agent
 adds a row of two to the page's `children` in `views/home.view.json`, which are at
 `windows[0].root.children`, and `flex-grow` with
@@ -348,6 +274,8 @@ a zero `flex-basis` shares the row equally:
   ]
 }
 ```
+
+### Check the result
 
 `wails_view_catalog` lists every type a view can use, the new one among them. Each write returns `ok` and any
 `problems`, naming the file, node and property at fault, and the agent fixes what they say.
@@ -368,6 +296,8 @@ agent work in Constructor:
 
 @image{light="/assets/constructor/agent-wizard-light.webp" dark="/assets/constructor/agent-wizard-dark.webp" alt="New component's last step when an agent builds it: the command that adds Constructor to Claude Code, the MCP server for another agent, and what to ask" expand}
 
+### Connect your agent
+
 The last step has three things to copy:
 
 - **The command** that adds Constructor to Claude Code, in the shell your system opens. It
@@ -386,6 +316,8 @@ Run the command, start the agent in the project, and paste what to ask. The dot 
 turns green and says **Connected** when the agent arrives. You can choose **Open editor**
 now, or let the agent's first change open it.
 
+### Tools the agent uses
+
 The agent builds with these tools. Each change is one step of Undo for you, and nothing
 reaches the project until `component_save`:
 
@@ -403,6 +335,8 @@ reaches the project until `component_save`:
 For the badge, it puts a `badge` and a muted `text` in a row, and exposes the badge's text
 as `change`, its variant as `tone`, and the text as `period`. Each use can then say
 `{ "change": "-3%", "tone": "danger" }`.
+
+### Access limits
 
 Constructor listens only on this computer, and only while the wizard or the component is
 open. It offers the component tools and nothing else. The agent does not get your mouse, your

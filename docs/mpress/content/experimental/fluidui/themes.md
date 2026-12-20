@@ -10,6 +10,9 @@ and each skin has a light and a dark theme. A window follows your system's appea
 including when that changes while it is open, and on macOS its title bar matches. On Linux
 that takes a desktop portal that reports the appearance, which desktops have. A view
 can fix one with `"mode": "light"` or `"dark"` in its `theme`; new views say `"system"`.
+
+## Built-in skins
+
 There are two built-in looks, `borealis`, the default, and `australis`. Try the other one
 by adding an option to `window.Content` and importing
 `github.com/wailsapp/wails/v3/pkg/fluidui/skins`:
@@ -17,6 +20,8 @@ by adding an option to `window.Content` and importing
 ```go
 Content: window.Content(notes, window.Skin(skins.Australis)),
 ```
+
+## Make your own theme
 
 To make your own, describe what changes and use `window.Theme`. Replace `main` in the
 notes app with this:
@@ -49,6 +54,8 @@ func main() {
 
 @image{light="/assets/fluidui/themed-light.webp" dark="/assets/fluidui/themed-dark.webp" alt="The notes app in a theme of its own: violet buttons, rounder corners and taller controls" expand}
 
+### How a theme applies
+
 The look belongs to the content and not to the window, so it is an option of
 `window.Content`, and two windows can have two looks. Every control follows, because a
 theme changes the same widgets rather than replacing them. A misspelt token is reported with the names you can use. This is the same format as
@@ -79,6 +86,8 @@ see all of it is a tour you can read and copy from, which is one `main.go`:
 ```sh
 wails3 init -n tour -t fluid-motion
 ```
+
+### A whole example
 
 It covers the 97 presets, enter and exit, component transitions and shaders, morphing, text,
 particles and glass. This is a whole program. The tile enters with a preset, hovering lifts
@@ -145,6 +154,8 @@ func main() {
 ```
 
 @image{light="/assets/fluidui/motion-light.webp" dark="/assets/fluidui/motion-dark.webp" alt="The motion example: a tile, with Show or hide and Morph" expand}
+
+### What motion changes
 
 Motion changes what is painted, so layout and clicks stay put until an exit ends. A morph
 changes the component itself, and its controls keep working as it moves. A window follows the

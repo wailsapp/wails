@@ -13,6 +13,8 @@ cd components
 wails3 dev
 ```
 
+## Browse the gallery
+
 @carousel{label="The component gallery"}
 @image{light="/assets/fluidui/components-light.webp" dark="/assets/fluidui/components-dark.webp" alt="The component gallery: a sidebar of sections with a search box above it, and a dashboard of stat tiles, charts, a calendar and a task table" expand}
 
@@ -54,6 +56,8 @@ wails3 dev
 
 **PDF viewer.** It reads and draws a document in Go, with page thumbnails, page and zoom controls.
 @end
+
+### Switch light and dark
 
 The switch in the header changes between light and dark, and the window follows your
 desktop's choice until you use it.

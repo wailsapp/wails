@@ -11,6 +11,8 @@ on disk. Replace everything in `main.go` with it, and save.
 A slower, step-by-step version builds it one piece at a time and stores it in a database.
 To follow it in your browser, run `wails3 docs --page tutorials/05-notes-fluidui`.
 
+## The whole application
+
 <!-- compile: notes -->
 ```go
 // Command notes is a notes application in one file: a list of structs, a form on a
@@ -150,12 +152,20 @@ func main() {
 
 @image{light="/assets/fluidui/notes-light.webp" dark="/assets/fluidui/notes-dark.webp" alt="The notes app with three notes: Groceries chosen in the list, and its title and note open to edit with Save and Delete" expand}
 
+## How the notes app works
+
+### One type for everything
+
 `Note` does four jobs: it is a row of the list, the value of the form, the argument of
 the save, and what goes on disk. Nothing copies fields from one shape to another.
+
+### Window and state
 
 `notes` is the window, and `window.Content` takes it because a function that returns an
 `Element` is all a window needs. `rows` holds every note. `current` holds the one being
 edited, which is a draft. A change to it reaches `rows` when `save` runs.
+
+### The list
 
 `fluidui.List` shows `rows`, one `Element` per row, and only the rows in view exist, so ten
 thousand notes cost what a screenful does. `Key` says what identifies a row. `Select`
@@ -164,9 +174,13 @@ no row has chooses nothing, which is how **New note** starts a note that is not 
 list yet, and deleting a row empties `current`. The IDs in `row` need only be unique
 within a row.
 
+### Fields and derived values
+
 `fluidui.FieldOf` presents one field of `current` as something a control can bind, so typing
 in **Title** changes `Title` and leaves `Body` alone. `fluidui.Computed` derives a value, and
 it stays up to date: here the note count, and which of the form and the hint to show.
+
+### The form and its actions
 
 `fluidui.FormOf` is a form on `current`. `Required` is all it takes: press **Save** with an
 empty title and the field says why, and takes focus. Its last button of the default
@@ -175,11 +189,15 @@ it was at that moment. Actions run one at a time, in order and off the UI thread
 `save` and `remove` can read `rows` and set it with no lock. `DoWith` and `fluidui.With` give
 **Delete** the same treatment.
 
+### Saving to disk
+
 `fluidui.Keep` calls `store` after each change, off the UI thread, so the interface never
 waits for the disk. If changes arrive while it is saving, only the latest is written.
 `store` writes a new file and renames it, so a failed write loses nothing. Keep what you
 save in `os.UserConfigDir()`, not beside the application, which may be somewhere it
 cannot write.
+
+### Errors
 
 An action or a `Keep` that returns an error shows it in a toast, so `store` only has to
 say what went wrong. The default can be replaced. `UI.OnActionError` receives every failure.
@@ -242,14 +260,20 @@ func main() {
 
 @image{light="/assets/fluidui/rows-light.webp" dark="/assets/fluidui/rows-dark.webp" alt="Two records with the same title, the second chosen, and the field below showing its body and which note was opened" expand}
 
+### Why rows need keys
+
 Press the second row and **Flour and butter** appears, because `Key` says that a row is
 its `ID`, whatever it shows. That is what makes it safe to save or delete the chosen row.
 Keys must be unique, must not be empty, and must not change as a record is edited, so use
 an ID and never a title. `Select` needs `Key`, and refuses to start without it.
 
+### Selecting and opening rows
+
 `Select` keeps a copy of the whole row in `current`, which is what a form edits. `OnRow`
 runs on the action queue with the row that was chosen, so it can be slow, and it is given
 the row as it was at that moment.
+
+### List height
 
 A list fills its parent unless you give it a height. Inside something that scrolls there
 is no height to fill, so it is as tall as its rows, up to the height of the window, and
@@ -272,6 +296,8 @@ nav.Watch(func(string) {
 the content, and both return an error for an ID that is not a scroll area.
 
 ## Store it in a database
+
+### Define the table
 
 `pkg/data` keeps structs in SQLite, in pure Go, so a build still needs no C compiler. The
 struct is the schema and there is no SQL, so the form, the row and the record are one value:
@@ -297,6 +323,8 @@ if err != nil {
 }
 ```
 
+### Bind it to the interface
+
 `all` binds as any `Ref` does, and `notes.Put` and `notes.Delete` are the functions a form
 and an action take, with nothing in between:
 
@@ -310,6 +338,8 @@ fluidui.Button("new", "New note").OnClick(func() { current.Set(Note{ID: data.New
 A write runs off the UI thread, as any action does, and the list has followed it by the
 time the action ends. A failure is the action's error. Give a draft its ID when you make
 it, so that saving twice updates one record.
+
+### Dependencies and renames
 
 Run `go mod tidy` after the first import, which adds the driver to `go.mod`. A project that
 never imports `pkg/data` does not contain SQLite. To rename a field, keep its ID with a tag

@@ -18,10 +18,14 @@ wails3 edit data scaffold note --view home --replace
 wails3 dev
 ```
 
+## What you get
+
 You get a list of notes beside a form, with New, Save and Delete. Notes go in `data.db` in
 the application's folder under `os.UserConfigDir()`, and are there when it next starts.
 The first object runs `go mod tidy`, because it is what brings the database into the
 project. A project with no data file has no SQLite in it.
+
+## Make the data object
 
 `wails3 edit data new` wrote `views/data/note.data.json`, which is the source of truth for a note.
 It is plain JSON, one object in a file, always in the same order:
@@ -40,6 +44,8 @@ It is plain JSON, one object in a file, always in the same order:
 }
 ```
 
+## Generate the Go struct
+
 From that, `wails3 edit sync` writes `views/note_gen.go`, a struct like one you would
 write, and that struct is what ships:
 
@@ -52,12 +58,16 @@ type Note struct {
 }
 ```
 
+## Scaffold the view
+
 `wails3 edit data scaffold` wrote an ordinary view, so change it as you would any other. A
 `data-source` node, like Delphi's `TDataSource`, is what connects it. It draws nothing:
 
 ```json
 { "id": "data", "type": "data-source", "props": { "object": "note", "name": "notes" } }
 ```
+
+### Names the data source gives
 
 A list and a form bind what it gives, with the names a model of your own would have:
 
@@ -74,6 +84,8 @@ A list and a form bind what it gives, with the names a model of your own would h
 Add `"order": "-title"` to sort, with commas between fields, and `"limit": 50` for the
 first fifty. Two views with the same node share the rows.
 
+## Change the object while it runs
+
 Change the object while the application runs:
 
 ```sh
@@ -86,6 +98,8 @@ The field appears in the running window in under a second, with nothing compiled
 the file and the log says so. Each command prints whether a running application can show
 the change, and why, as `rebuild` and `why`. The first object says it needs a build,
 because there was no database in the application yet.
+
+### Rename a field
 
 To rename a field:
 
@@ -103,9 +117,13 @@ command says so.
 now. It can only be sure of a query it can tie to a store: one made somewhere else is
 reported only if no struct has that name.
 
+### Remove a field
+
 `wails3 edit data remove-field` refuses a field a view uses or that records hold a value
 in. With `--force`, the field leaves the struct, and its column and values stay in the
 database. `add-field` with the same name and type brings it back, values and all.
+
+## Add a hook
 
 For what no-code cannot do, add a hook. It is a method on the generated struct, in a file
 of your own beside it:
@@ -126,11 +144,15 @@ error to stop the save, and `BeforeDelete` is its counterpart for deleting. A ty
 methods, so while the file is ahead of the build a hook does not run, and the log and the
 command both say so.
 
+## Leave no-code
+
 To leave no-code altogether, write a model with the same names. A type `Notes` beside
 `note_gen.go` with `Rows` and `Current` properties and `New`, `Save`, `Delete` and `Remove`
 takes the data-source over, and the view does not change. One action in Go replaces just
 that action. `datasource.New` and `datasource.Bind` in `pkg/fluidui/view/datasource` give you a
 `data-source` in plain Go, and `fluidui.List` and `fluidui.FormOf` take its parts as they are.
+
+## When a build refuses to start
 
 A build that does not match its files refuses to start and says why: a `production` build
 with no `note_gen.go` for a data file, or one older than the file. `wails3 build`

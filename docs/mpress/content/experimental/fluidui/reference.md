@@ -5,6 +5,8 @@ slug: "experimental/fluidui/reference"
 sourcePath: "experimental/fluidui/reference.md"
 ---
 
+## Commands
+
 | Command | What it does |
 | --- | --- |
 | `wails3 init -n <name> -t fluid-starter` | Create a project in Go, as in [Create an application](/experimental/fluidui/#create-an-application). Add `--look australis` for the other look, or `--no-git` to leave out the repository |
@@ -21,6 +23,8 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 mcp` | Run the project MCP server: 34 tools, including the view tools and the `wails_data_*` tools, which do what `wails3 edit data` does |
 
 The commands for views and Constructor are in [Constructor commands](/experimental/constructor/commands/).
+
+## Update FluidUI
 
 To update, run `go install github.com/wailsapp/wails/v3/cmd/wails3@latest` again. The renderer
 comes with the release, like the rest of the toolkit.

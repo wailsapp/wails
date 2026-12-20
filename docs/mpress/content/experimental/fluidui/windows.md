@@ -61,12 +61,16 @@ func main() {
 
 @image{light="/assets/fluidui/windows-light.webp" dark="/assets/fluidui/windows-dark.webp" alt="The first window, with Press and One more window" expand}
 
+### Opening and finding windows
+
 `NewFluidWindow` works before `app.Run` and at any time after it, as the **One more window**
 button shows. What it returns is a Wails window, so `SetTitle`, `Close` and the rest of
 its API are there, as `wails3 docs` describes, and `app.Window.GetByName` and `GetAll` find
 it. Give it a `Name` to look it up by. `FluidWindowOptions` has the fields of
 `WebviewWindowOptions` that do not need a web page, with the same names and defaults:
 `MinWidth`, `X`, `Frameless`, `Mac` and so on. The default size is Wails's 800 by 600.
+
+### Sizing to content
 
 To size a window to what is in it, set `SizeToContent: true` and leave out the size. It opens
 at that size, with nothing to see at any other, and the title bar goes around it. A `Width`
@@ -85,6 +89,8 @@ program and everything else about them.
 
 The rest of `FluidWindowOptions` works as it does for a web window, with some things to know.
 
+### Moving a window
+
 A window that has no title bar to hold, or has a hidden one, moves by what you mark: call
 `.WindowDrag()` on an element, as `--wails-draggable` does on a web page. Controls inside it
 still work, and double-clicking it does what double-clicking a title bar does on the
@@ -92,12 +98,16 @@ platform. On macOS a hidden-inset title bar leaves the traffic lights over your 
 on the web, so leave room for them: about 28 pixels at the top, or 52 with a toolbar. A view's
 `titlebar` is the same thing.
 
+### See-through windows
+
 A see-through window is `BackgroundType: application.BackgroundTypeTranslucent` or
 `Transparent`, and on macOS `Mac.Backdrop`, which can be Liquid Glass, and on Windows
 `Windows.BackdropType`, for Mica and Acrylic. The page stops being painted, so the backdrop
 shows, and your widgets and text are drawn on it as usual. This is the theme's `Background`: it
 is cleared unless your theme gives it some transparency of its own, which then tints the
 backdrop. Paint what should stay solid, such as a content area, with `fluidui.ColorCard`.
+
+### Sidebars
 
 A `fluidui.NewSidebar` goes the same way, and the `fluid-sidebar` template is a window laid
 out like this. Each system does it its own way. The pictures are over a busy background so
@@ -127,9 +137,13 @@ tint that lets the desktop show faintly. This is KDE Plasma:
 
 @end
 
+### File drops
+
 With `EnableFileDrop: true` the window takes files dragged from the system's file manager.
 `OnFileDrop` on an element hears what lands on it, and `WindowFilesDropped` on the window hears
 every drop, with the ID of the element in `DropTargetDetails`.
+
+### Options that do nothing
 
 An option that means nothing here says so in the log rather than doing nothing quietly, and
 so do calls such as `ExecJS`.
@@ -229,6 +243,8 @@ func main() {
 
 @image{light="/assets/fluidui/beyond-light.webp" dark="/assets/fluidui/beyond-dark.webp" alt="A confirmation dialog, Forget this file?, with Keep and Delete, over the window" expand}
 
+### Dialogs, menus and keys
+
 A sole row in an `AlertDialog` is its footer, and `CancelID` is the button that takes focus,
 so that Enter does not confirm. A `Dialog` stacks its children and takes a last row of
 buttons as its footer. `UseApplicationMenu` puts the menu from `app.Menu.Set` on a window on
@@ -237,6 +253,8 @@ screen anyway. `KeyBinding` works anywhere in the window: `UI.OnKey` hears a key
 what a focused field types goes to the field. A dialog that waits for an answer belongs in
 an action, and `AttachToWindow` keeps it on top of the window on Linux. A tray icon can open
 a FluidUI window too, with `tray.AttachWindow`.
+
+### Binding dialog titles
 
 A title that depends on what the user chose follows a property with `BindTitle`, and
 `BindDescription` does the same for the line under it. They work on a `Dialog`,
@@ -252,10 +270,14 @@ fluidui.AlertDialog("remove", keep, remove).BindTitle(title).CancelID("keep").Bi
 
 Any other kind of element refuses them, as `BindText` refuses what has no text.
 
+### Services
+
 A service goes in `application.Options` as it does in any Wails application, with
 `Services: []application.Service{application.NewService(&Store{})}`, and it starts and
 stops with the application. Go in a window can call it directly, so it is there for a web
 window beside it, or to share a lifecycle.
+
+### Shutting down on macOS
 
 On macOS `app.Run` does not return when the application quits, so close what `main` opened
 with `OnShutdown`, not with `defer`. Saves from `fluidui.Keep` and queued actions have finished
