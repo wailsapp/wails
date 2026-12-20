@@ -86,7 +86,7 @@ func (w *windowsMenu) update() {
 		w.detachedSubmenus = oldDetachedSubmenus
 		return
 	}
-	menuBindingsFor(w.parentWindow).replaceMenuBindings(oldMapping, w.menuMapping, w.shortcuts.shown)
+	replaceMenuBindings(w.parentWindow, oldMapping, w.menuMapping, w.shortcuts.shown)
 
 	oldDetachedSubmenus.destroyAll()
 	if oldHMENU != 0 {
@@ -95,15 +95,14 @@ func (w *windowsMenu) update() {
 	}
 }
 
-// menuBindingsFor returns the holder of a native menu's shortcuts: its window,
-// or the application.
-func menuBindingsFor(window *windowsWebviewWindow) interface {
-	replaceMenuBindings(old, built map[int]*MenuItem, shown []*MenuItem)
-} {
+// replaceMenuBindings gives a native menu's shortcuts to their holder: the
+// menu's window, or the application.
+func replaceMenuBindings(window *windowsWebviewWindow, old, built map[int]*MenuItem, shown []*MenuItem) {
 	if window != nil {
-		return window.parent
+		window.parent.replaceMenuBindings(old, built, shown)
+	} else if globalApplication != nil && globalApplication.KeyBinding != nil {
+		globalApplication.KeyBinding.replaceMenuBindings(old, built, shown)
 	}
-	return globalApplication.KeyBinding
 }
 
 // menuShortcuts collects the items that get a shortcut while a menu is built.

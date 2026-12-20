@@ -285,7 +285,7 @@ func (p *Win32Menu) Update() {
 	}
 
 	if !p.holdShortcuts {
-		menuBindingsFor(p.parentWindow).replaceMenuBindings(oldMapping, p.menuMapping, p.shortcuts.shown)
+		replaceMenuBindings(p.parentWindow, oldMapping, p.menuMapping, p.shortcuts.shown)
 	}
 
 	// Success: release the previous menu's bitmaps and HMENU tree.
