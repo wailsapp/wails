@@ -363,8 +363,10 @@ func TestWindowsMenuUpdateFailureKeepsTheBar(t *testing.T) {
 				kept = menu.Add("Kept").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
 			}
 			w.setMenu(menu)
-			bar, impl := w.menu, kept.impl
+			bar, impl, shown := w.menu, kept.impl, kept.accelerator.String()
 
+			// The bar goes on showing Ctrl+K until a rebuild succeeds.
+			kept.SetAccelerator("Ctrl+L")
 			added := menu.Add("Added").SetAccelerator("Ctrl+J").OnClick(func(*Context) {})
 			thief := menu.Add("Same shortcut").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
 			broken := menu.Add("Broken icon")
@@ -380,7 +382,10 @@ func TestWindowsMenuUpdateFailureKeepsTheBar(t *testing.T) {
 			for scope, bindings := range map[string]map[string]*MenuItem{
 				"window": w.parent.menuBindings, "application": globalApplication.KeyBinding.menuBindings,
 			} {
-				if got := bindings[kept.accelerator.String()]; got != kept {
+				if bindings[kept.accelerator.String()] != nil {
+					t.Errorf("%s: a shortcut that the bar does not show works", scope)
+				}
+				if got := bindings[shown]; got != kept {
 					t.Errorf("%s: the shown item lost its shortcut (to the item that was never shown: %t)", scope, got == thief)
 				}
 				if bindings[added.accelerator.String()] != nil {
@@ -395,5 +400,27 @@ func TestWindowsMenuUpdateFailureKeepsTheBar(t *testing.T) {
 				t.Error("the next rebuild did not work")
 			}
 		})
+	}
+}
+
+// Of the items that share an accelerator, a rebuild gives it to the same one,
+// and never to a hidden one.
+func TestWindowsMenuKeepsShortcutOwners(t *testing.T) {
+	withTestApplication(t)
+	w := newTestMenuWindow(t)
+	w.parent.menuBindings = map[string]*MenuItem{}
+	menu := NewMenu()
+	submenu := menu.AddSubmenu("Parent")
+	submenu.Add("Child").SetAccelerator("Ctrl+P").OnClick(func(*Context) {})
+	parent := menu.ItemAt(0).SetAccelerator("Ctrl+P").OnClick(func(*Context) {})
+	visible := menu.Add("Visible").SetAccelerator("Ctrl+H").OnClick(func(*Context) {})
+	menu.Add("Hidden").SetAccelerator("Ctrl+H").OnClick(func(*Context) {}).SetHidden(true)
+	for i := range 2 {
+		w.setMenu(menu)
+		for _, want := range []*MenuItem{parent, visible} {
+			if got := w.parent.menuBindings[want.accelerator.String()]; got != want {
+				t.Errorf("build %d: %s does not belong to %q", i+1, want.accelerator, want.label)
+			}
+		}
 	}
 }

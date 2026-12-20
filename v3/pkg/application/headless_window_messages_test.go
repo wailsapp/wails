@@ -281,7 +281,7 @@ func TestHeadlessWindowKeyBindingPrecedence(t *testing.T) {
 		order = append(order, receive(t, heard, "a key binding"))
 	}
 	press()
-	w.removeMenuBinding(menuItem.accelerator)
+	w.removeMenuBinding(menuItem)
 	press()
 	delete(w.keyBindings, key)
 	press()

@@ -141,13 +141,7 @@ func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 
 		if item.Hidden() {
 			if item.accelerator != nil {
-				if p.parentWindow != nil {
-					// Remove the accelerator from the keybindings
-					p.parentWindow.parent.removeMenuBinding(item.accelerator)
-				} else {
-					// Remove the global keybindings
-					globalApplication.KeyBinding.removeMenuBinding(item)
-				}
+				menuBindingsFor(p.parentWindow).removeMenuBinding(item)
 			}
 		}
 
@@ -272,6 +266,9 @@ func (p *Win32Menu) Update() {
 		}
 	}
 
+	bindings := menuBindingsFor(p.parentWindow)
+	oldBindings := bindings.menuBindingsNow()
+
 	p.menu = newHMENU
 	p.menuMapping = make(map[int]*MenuItem)
 	p.checkboxItems = make(map[*MenuItem][]int)
@@ -287,14 +284,13 @@ func (p *Win32Menu) Update() {
 		p.freeBitmaps()
 		p.detachedSubmenus.destroyAll()
 		w32.DestroyMenu(newHMENU)
-		p.unbindAccelerators()
 		p.menu = oldHMENU
 		p.menuMapping = oldMapping
 		p.checkboxItems = oldCheckboxes
 		p.radioGroups = oldRadios
 		p.bitmaps = oldBitmaps
 		p.detachedSubmenus = oldDetachedSubmenus
-		p.bindAccelerators()
+		bindings.restoreMenuBindings(oldBindings)
 		return
 	}
 
@@ -305,30 +301,6 @@ func (p *Win32Menu) Update() {
 		w32.DestroyMenu(oldHMENU)
 	}
 	p.updateRadioGroups()
-}
-
-// unbindAccelerators drops every accelerator bound to one of the menu's items.
-func (p *Win32Menu) unbindAccelerators() {
-	if p.parentWindow != nil {
-		p.parentWindow.parent.removeMenuBindingsTo(p.menuMapping)
-	} else {
-		globalApplication.KeyBinding.removeMenuBindingsTo(p.menuMapping)
-	}
-}
-
-// bindAccelerators binds the accelerators of the menu's shown items with
-// handlers, as buildMenu does while it builds the menu.
-func (p *Win32Menu) bindAccelerators() {
-	for _, item := range inMenuOrder(p.menuMapping) {
-		if item.accelerator == nil || item.callback == nil || item.Hidden() {
-			continue
-		}
-		if p.parentWindow != nil {
-			p.parentWindow.parent.addMenuBinding(item.accelerator, item)
-		} else {
-			globalApplication.KeyBinding.addMenuBinding(item)
-		}
-	}
 }
 
 func NewPopupMenu(parent w32.HWND, inputMenu *Menu) *Win32Menu {

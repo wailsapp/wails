@@ -1,9 +1,6 @@
 package application
 
-import (
-	"maps"
-	"slices"
-)
+import "maps"
 
 // KeyBindingManager manages all key binding operations
 type KeyBindingManager struct {
@@ -49,14 +46,19 @@ func (kbm *KeyBindingManager) removeMenuBindingsTo(items map[int]*MenuItem) {
 	removeBindingsTo(kbm.menuBindings, items)
 }
 
-// inMenuOrder returns the items of a menu mapping in the order they were built,
-// so that binding them again gives a shared shortcut to the same item.
-func inMenuOrder(items map[int]*MenuItem) []*MenuItem {
-	result := make([]*MenuItem, 0, len(items))
-	for _, id := range slices.Sorted(maps.Keys(items)) {
-		result = append(result, items[id])
-	}
-	return result
+// menuBindingsNow and restoreMenuBindings put every menu shortcut back as it was
+// before a menu rebuild that failed. Binding the old menu's items again would
+// not: an item can have a new accelerator, and items can share one.
+func (kbm *KeyBindingManager) menuBindingsNow() map[string]*MenuItem {
+	kbm.app.keyBindingsLock.RLock()
+	defer kbm.app.keyBindingsLock.RUnlock()
+	return maps.Clone(kbm.menuBindings)
+}
+
+func (kbm *KeyBindingManager) restoreMenuBindings(bindings map[string]*MenuItem) {
+	kbm.app.keyBindingsLock.Lock()
+	defer kbm.app.keyBindingsLock.Unlock()
+	kbm.menuBindings = bindings
 }
 
 // removeBindingsTo deletes the bindings whose item is one of items.

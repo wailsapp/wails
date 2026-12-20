@@ -3,6 +3,7 @@ package application
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"runtime"
 	"slices"
 	"strings"
@@ -1866,10 +1867,21 @@ func (w *WebviewWindow) RegisterKeyBinding(binding string, callback func(window 
 	return w
 }
 
-func (w *WebviewWindow) removeMenuBinding(a *accelerator) {
+func (w *WebviewWindow) removeMenuBinding(item *MenuItem) {
+	w.removeMenuBindingsOf([]*MenuItem{item})
+}
+
+// menuBindingsNow and restoreMenuBindings: see KeyBindingManager.
+func (w *WebviewWindow) menuBindingsNow() map[string]*MenuItem {
+	w.menuBindingsLock.RLock()
+	defer w.menuBindingsLock.RUnlock()
+	return maps.Clone(w.menuBindings)
+}
+
+func (w *WebviewWindow) restoreMenuBindings(bindings map[string]*MenuItem) {
 	w.menuBindingsLock.Lock()
 	defer w.menuBindingsLock.Unlock()
-	w.menuBindings[a.String()] = nil
+	w.menuBindings = bindings
 }
 
 // removeMenuBindingsOf unregisters the accelerators that items hold in this

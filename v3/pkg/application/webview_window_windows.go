@@ -188,34 +188,33 @@ func (w *windowsWebviewWindow) replaceMenu(menu *Menu, update bool) {
 		}()
 	}
 
+	// The accelerators of the old bar go first - all of them, by item, as an item
+	// kept in the replacement may have a new one (SetAccelerator) - and building
+	// the replacement binds its own.
+	previousBindings := w.parent.menuBindingsNow()
+	if previous != nil {
+		w.parent.removeMenuBindingsTo(previous.menuMapping)
+	}
 	replacement := NewApplicationMenu(w, menu)
 	// Without a handle the build failed, and SetMenu would remove the bar.
 	if replacement.menu == 0 || !w32.SetMenu(w.hwnd, replacement.menu) {
-		replacement.unbindAccelerators()
 		replacement.Destroy()
 		// Restore retained bindings and clear items from the rejected menu.
 		for _, item := range replacement.menuMapping {
 			item.impl = previousImpls[item]
 		}
-		if previous != nil {
-			for item, impl := range previousImpls {
-				item.impl = impl
-			}
-			previous.bindAccelerators()
+		for item, impl := range previousImpls {
+			item.impl = impl
 		}
+		w.parent.restoreMenuBindings(previousBindings)
 		return
 	}
 	w.menu = replacement
 
 	// Only once the window has been given the new menu: destroying one that is
-	// still assigned to a window leaves it pointing at a freed handle. Its
-	// accelerators go too - all of them, by item, as an item kept in the
-	// replacement may have a new accelerator (SetAccelerator) - and the
-	// replacement's are bound again.
+	// still assigned to a window leaves it pointing at a freed handle.
 	if previous != nil {
-		w.parent.removeMenuBindingsTo(previous.menuMapping)
 		previous.Destroy()
-		replacement.bindAccelerators()
 	}
 
 	// Set menu background if theme is active

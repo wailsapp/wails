@@ -68,7 +68,9 @@ func (w *windowsMenu) update() {
 
 	// The rebuild binds each item's current accelerator; drop the old
 	// bindings first, or one changed with SetAccelerator keeps firing.
-	w.unbindAccelerators(oldMapping)
+	bindings := menuBindingsFor(w.parentWindow)
+	oldBindings := bindings.menuBindingsNow()
+	bindings.removeMenuBindingsTo(oldMapping)
 
 	w.hMenu = newHMENU
 	w.menuMapping = make(map[int]*MenuItem)
@@ -81,12 +83,11 @@ func (w *windowsMenu) update() {
 		w.freeBitmaps()
 		w.detachedSubmenus.destroyAll()
 		w32.DestroyMenu(newHMENU)
-		w.unbindAccelerators(w.menuMapping)
 		w.hMenu = oldHMENU
 		w.menuMapping = oldMapping
 		w.bitmaps = oldBitmaps
 		w.detachedSubmenus = oldDetachedSubmenus
-		w.bindAccelerators(oldMapping)
+		bindings.restoreMenuBindings(oldBindings)
 		return
 	}
 
@@ -97,28 +98,19 @@ func (w *windowsMenu) update() {
 	}
 }
 
-// unbindAccelerators drops every accelerator bound to one of items.
-func (w *windowsMenu) unbindAccelerators(items map[int]*MenuItem) {
-	if w.parentWindow != nil {
-		w.parentWindow.parent.removeMenuBindingsTo(items)
-	} else {
-		globalApplication.KeyBinding.removeMenuBindingsTo(items)
-	}
+// menuBindingStore holds menu shortcuts: a window's own, or the application's.
+type menuBindingStore interface {
+	removeMenuBinding(item *MenuItem)
+	removeMenuBindingsTo(items map[int]*MenuItem)
+	menuBindingsNow() map[string]*MenuItem
+	restoreMenuBindings(bindings map[string]*MenuItem)
 }
 
-// bindAccelerators binds the accelerators of the shown items with handlers,
-// as processMenu does while it builds the menu.
-func (w *windowsMenu) bindAccelerators(items map[int]*MenuItem) {
-	for _, item := range inMenuOrder(items) {
-		if item.accelerator == nil || item.callback == nil || item.Hidden() {
-			continue
-		}
-		if w.parentWindow != nil {
-			w.parentWindow.parent.addMenuBinding(item.accelerator, item)
-		} else {
-			globalApplication.KeyBinding.addMenuBinding(item)
-		}
+func menuBindingsFor(window *windowsWebviewWindow) menuBindingStore {
+	if window != nil {
+		return window.parent
 	}
+	return globalApplication.KeyBinding
 }
 
 // processMenu populates parentMenu from inputMenu. Any native AppendMenu or
@@ -138,11 +130,7 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 
 		if item.Hidden() {
 			if item.accelerator != nil && item.callback != nil {
-				if w.parentWindow != nil {
-					w.parentWindow.parent.removeMenuBinding(item.accelerator)
-				} else {
-					globalApplication.KeyBinding.removeMenuBinding(item)
-				}
+				menuBindingsFor(w.parentWindow).removeMenuBinding(item)
 			}
 		}
 
