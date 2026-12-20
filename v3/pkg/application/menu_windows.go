@@ -26,6 +26,8 @@ type windowsMenu struct {
 	// detachedSubmenus owns submenu handles whose parent rows are hidden and
 	// therefore are not part of the hMenu tree destroyed by DestroyMenu.
 	detachedSubmenus detachedSubmenuSet
+
+	shortcuts menuShortcuts
 }
 
 func (w *windowsMenu) freeBitmaps() {
@@ -66,17 +68,12 @@ func (w *windowsMenu) update() {
 		}
 	}
 
-	// The rebuild binds each item's current accelerator; drop the old
-	// bindings first, or one changed with SetAccelerator keeps firing.
-	bindings := menuBindingsFor(w.parentWindow)
-	oldBindings := bindings.menuBindingsNow()
-	bindings.removeMenuBindingsTo(oldMapping)
-
 	w.hMenu = newHMENU
 	w.menuMapping = make(map[int]*MenuItem)
 	w.currentMenuID = 0
 	w.bitmaps = nil
 	w.detachedSubmenus = make(detachedSubmenuSet)
+	w.shortcuts = menuShortcuts{}
 
 	if err := w.processMenu(newHMENU, w.menu); err != nil {
 		globalApplication.error("menu rebuild failed, keeping previous menu: %v", err)
@@ -87,9 +84,9 @@ func (w *windowsMenu) update() {
 		w.menuMapping = oldMapping
 		w.bitmaps = oldBitmaps
 		w.detachedSubmenus = oldDetachedSubmenus
-		bindings.restoreMenuBindings(oldBindings)
 		return
 	}
+	menuBindingsFor(w.parentWindow).replaceMenuBindings(oldMapping, w.menuMapping, w.shortcuts.shown)
 
 	oldDetachedSubmenus.destroyAll()
 	if oldHMENU != 0 {
@@ -98,19 +95,36 @@ func (w *windowsMenu) update() {
 	}
 }
 
-// menuBindingStore holds menu shortcuts: a window's own, or the application's.
-type menuBindingStore interface {
-	removeMenuBinding(item *MenuItem)
-	removeMenuBindingsTo(items map[int]*MenuItem)
-	menuBindingsNow() map[string]*MenuItem
-	restoreMenuBindings(bindings map[string]*MenuItem)
-}
-
-func menuBindingsFor(window *windowsWebviewWindow) menuBindingStore {
+// menuBindingsFor returns the holder of a native menu's shortcuts: its window,
+// or the application.
+func menuBindingsFor(window *windowsWebviewWindow) interface {
+	replaceMenuBindings(old, built map[int]*MenuItem, shown []*MenuItem)
+} {
 	if window != nil {
 		return window.parent
 	}
 	return globalApplication.KeyBinding
+}
+
+// menuShortcuts collects the items that get a shortcut while a menu is built.
+type menuShortcuts struct {
+	shown         []*MenuItem
+	hiddenParents int // how many of the submenus around the current one are hidden
+}
+
+func (s *menuShortcuts) add(item *MenuItem) {
+	if s.hiddenParents == 0 && item.accelerator != nil && item.callback != nil && !item.Hidden() {
+		s.shown = append(s.shown, item)
+	}
+}
+
+// inSubmenu builds the submenu of item.
+func (s *menuShortcuts) inSubmenu(item *MenuItem, build func() error) error {
+	if item.Hidden() {
+		s.hiddenParents++
+		defer func() { s.hiddenParents-- }()
+	}
+	return build()
 }
 
 // processMenu populates parentMenu from inputMenu. Any native AppendMenu or
@@ -127,12 +141,6 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		menuItemImpl.parent = inputMenu
 		menuItemImpl.detachedSubmenus = w.detachedSubmenus
 		item.impl = menuItemImpl
-
-		if item.Hidden() {
-			if item.accelerator != nil && item.callback != nil {
-				menuBindingsFor(w.parentWindow).removeMenuBinding(item)
-			}
-		}
 
 		flags := uint32(w32.MF_STRING)
 		if item.disabled {
@@ -151,7 +159,7 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		if item.submenu != nil {
 			flags = flags | w32.MF_POPUP
 			newSubmenu := w32.CreateMenu()
-			if err := w.processMenu(newSubmenu, item.submenu); err != nil {
+			if err := w.shortcuts.inSubmenu(item, func() error { return w.processMenu(newSubmenu, item.submenu) }); err != nil {
 				// Submenu was allocated but never attached, so the outer
 				// DestroyMenu on parentMenu won't reach it. Free it here.
 				w32.DestroyMenu(newSubmenu)
@@ -162,12 +170,8 @@ func (w *windowsMenu) processMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		}
 
 		thisText := item.Label()
+		w.shortcuts.add(item)
 		if item.accelerator != nil && item.callback != nil && !item.Hidden() {
-			if w.parentWindow != nil {
-				w.parentWindow.parent.addMenuBinding(item.accelerator, item)
-			} else {
-				globalApplication.KeyBinding.addMenuBinding(item)
-			}
 			thisText = thisText + "\t" + item.accelerator.String()
 		}
 		var menuText = w32.MustStringToUTF16Ptr(thisText)

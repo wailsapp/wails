@@ -1,7 +1,5 @@
 package application
 
-import "maps"
-
 // KeyBindingManager manages all key binding operations
 type KeyBindingManager struct {
 	app          *App
@@ -46,19 +44,23 @@ func (kbm *KeyBindingManager) removeMenuBindingsTo(items map[int]*MenuItem) {
 	removeBindingsTo(kbm.menuBindings, items)
 }
 
-// menuBindingsNow and restoreMenuBindings put every menu shortcut back as it was
-// before a menu rebuild that failed. Binding the old menu's items again would
-// not: an item can have a new accelerator, and items can share one.
-func (kbm *KeyBindingManager) menuBindingsNow() map[string]*MenuItem {
-	kbm.app.keyBindingsLock.RLock()
-	defer kbm.app.keyBindingsLock.RUnlock()
-	return maps.Clone(kbm.menuBindings)
-}
-
-func (kbm *KeyBindingManager) restoreMenuBindings(bindings map[string]*MenuItem) {
+// replaceMenuBindings gives the shortcuts of a menu that was just built to its
+// shown items, in the order they were built, and drops those of the menu it
+// replaces. A build that fails never gets here, so it changes no shortcut.
+func (kbm *KeyBindingManager) replaceMenuBindings(old, built map[int]*MenuItem, shown []*MenuItem) {
 	kbm.app.keyBindingsLock.Lock()
 	defer kbm.app.keyBindingsLock.Unlock()
-	kbm.menuBindings = bindings
+	replaceBindings(kbm.menuBindings, old, built, shown)
+}
+
+func replaceBindings(bindings map[string]*MenuItem, old, built map[int]*MenuItem, shown []*MenuItem) {
+	removeBindingsTo(bindings, old)
+	removeBindingsTo(bindings, built)
+	for _, item := range shown {
+		if item.accelerator != nil {
+			bindings[item.accelerator.String()] = item
+		}
+	}
 }
 
 // removeBindingsTo deletes the bindings whose item is one of items.

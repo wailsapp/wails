@@ -297,35 +297,34 @@ func (m *MenuItem) GetAccelerator() string {
 // the window key bindings drop it at once, so the shortcut stops working
 // without a menu rebuild.
 func (m *MenuItem) RemoveAccelerator() {
-	old := m.accelerator
+	hadAccelerator := m.accelerator != nil
 	m.accelerator = nil
 	if m.impl != nil {
 		m.impl.setAccelerator(nil)
 	}
-	if old != nil {
-		unbindWindowAccelerator(m, old)
+	if hadAccelerator {
+		unbindAccelerators(m)
 	}
 }
 
-// unbindWindowAccelerator drops item's entry for a from the menu bindings of
-// every window. An entry for a different item under the same chord is kept.
-func unbindWindowAccelerator(item *MenuItem, a *accelerator) {
-	if globalApplication == nil || globalApplication.Window == nil {
+// unbindAccelerators drops item's shortcuts from the application and from every
+// window, whatever the chord: after SetAccelerator the old one is bound until
+// the menu is rebuilt. An entry for a different item is kept.
+func unbindAccelerators(item *MenuItem) {
+	if globalApplication == nil {
+		return
+	}
+	items := map[int]*MenuItem{0: item}
+	if globalApplication.KeyBinding != nil {
+		globalApplication.KeyBinding.removeMenuBindingsTo(items)
+	}
+	if globalApplication.Window == nil {
 		return
 	}
 	for _, window := range globalApplication.Window.GetAll() {
 		if webviewWindow, ok := window.(*WebviewWindow); ok {
-			webviewWindow.unbindMenuItem(a.String(), item)
+			webviewWindow.removeMenuBindingsTo(items)
 		}
-	}
-}
-
-// unbindMenuItem deletes the menu binding for key if item owns it.
-func (w *WebviewWindow) unbindMenuItem(key string, item *MenuItem) {
-	w.menuBindingsLock.Lock()
-	defer w.menuBindingsLock.Unlock()
-	if w.menuBindings[key] == item {
-		delete(w.menuBindings, key)
 	}
 }
 

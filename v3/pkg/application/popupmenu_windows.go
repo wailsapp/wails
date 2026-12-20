@@ -71,6 +71,11 @@ type Win32Menu struct {
 	// detachedSubmenus owns submenu handles whose parent rows are hidden and
 	// therefore are not part of the menu tree destroyed by DestroyMenu.
 	detachedSubmenus detachedSubmenuSet
+
+	shortcuts menuShortcuts
+	// holdShortcuts leaves the shortcuts to the caller, until the window has
+	// taken the menu.
+	holdShortcuts bool
 }
 
 // releaseMenuBitmaps frees every HBITMAP in bitmaps and every runtime-
@@ -139,12 +144,6 @@ func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		menuItemImpl.detachedSubmenus = p.detachedSubmenus
 		item.impl = menuItemImpl
 
-		if item.Hidden() {
-			if item.accelerator != nil {
-				menuBindingsFor(p.parentWindow).removeMenuBinding(item)
-			}
-		}
-
 		flags := uint32(w32.MF_STRING)
 		if item.disabled {
 			flags = flags | w32.MF_GRAYED
@@ -178,7 +177,7 @@ func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		if item.submenu != nil {
 			flags = flags | w32.MF_POPUP
 			newSubmenu := p.newMenu()
-			if err := p.buildMenu(newSubmenu, item.submenu); err != nil {
+			if err := p.shortcuts.inSubmenu(item, func() error { return p.buildMenu(newSubmenu, item.submenu) }); err != nil {
 				// Submenu was allocated but never attached via AppendMenu, so
 				// the outer DestroyMenu on parentMenu won't reach it. Free it
 				// here to avoid leaking the HMENU.
@@ -190,15 +189,9 @@ func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 		}
 
 		var menuText = item.Label()
+		p.shortcuts.add(item)
 		if item.accelerator != nil {
 			menuText = menuText + "\t" + item.accelerator.String()
-			if !item.Hidden() && item.callback != nil {
-				if p.parentWindow != nil {
-					p.parentWindow.parent.addMenuBinding(item.accelerator, item)
-				} else {
-					globalApplication.KeyBinding.addMenuBinding(item)
-				}
-			}
 		}
 
 		// If the item is hidden, don't append
@@ -266,9 +259,6 @@ func (p *Win32Menu) Update() {
 		}
 	}
 
-	bindings := menuBindingsFor(p.parentWindow)
-	oldBindings := bindings.menuBindingsNow()
-
 	p.menu = newHMENU
 	p.menuMapping = make(map[int]*MenuItem)
 	p.checkboxItems = make(map[*MenuItem][]int)
@@ -276,6 +266,7 @@ func (p *Win32Menu) Update() {
 	p.currentMenuID = MenuItemMsgID
 	p.bitmaps = nil
 	p.detachedSubmenus = make(detachedSubmenuSet)
+	p.shortcuts = menuShortcuts{}
 
 	if err := p.buildMenu(newHMENU, p.menuData); err != nil {
 		globalApplication.error("menu rebuild failed, keeping previous menu: %v", err)
@@ -290,8 +281,11 @@ func (p *Win32Menu) Update() {
 		p.radioGroups = oldRadios
 		p.bitmaps = oldBitmaps
 		p.detachedSubmenus = oldDetachedSubmenus
-		bindings.restoreMenuBindings(oldBindings)
 		return
+	}
+
+	if !p.holdShortcuts {
+		menuBindingsFor(p.parentWindow).replaceMenuBindings(oldMapping, p.menuMapping, p.shortcuts.shown)
 	}
 
 	// Success: release the previous menu's bitmaps and HMENU tree.
@@ -315,7 +309,12 @@ func NewPopupMenu(parent w32.HWND, inputMenu *Menu) *Win32Menu {
 	return result
 }
 func NewApplicationMenu(parent *windowsWebviewWindow, inputMenu *Menu) *Win32Menu {
+	return newApplicationMenu(parent, inputMenu, false)
+}
+
+func newApplicationMenu(parent *windowsWebviewWindow, inputMenu *Menu, holdShortcuts bool) *Win32Menu {
 	result := &Win32Menu{
+		holdShortcuts: holdShortcuts,
 		parentWindow:  parent,
 		parent:        parent.hwnd,
 		menuData:      inputMenu,

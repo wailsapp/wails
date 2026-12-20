@@ -3,7 +3,6 @@ package application
 import (
 	"encoding/json"
 	"fmt"
-	"maps"
 	"runtime"
 	"slices"
 	"strings"
@@ -1867,36 +1866,32 @@ func (w *WebviewWindow) RegisterKeyBinding(binding string, callback func(window 
 	return w
 }
 
-func (w *WebviewWindow) removeMenuBinding(item *MenuItem) {
-	w.removeMenuBindingsOf([]*MenuItem{item})
-}
-
-// menuBindingsNow and restoreMenuBindings: see KeyBindingManager.
-func (w *WebviewWindow) menuBindingsNow() map[string]*MenuItem {
-	w.menuBindingsLock.RLock()
-	defer w.menuBindingsLock.RUnlock()
-	return maps.Clone(w.menuBindings)
-}
-
-func (w *WebviewWindow) restoreMenuBindings(bindings map[string]*MenuItem) {
+func (w *WebviewWindow) removeMenuBinding(a *accelerator) {
 	w.menuBindingsLock.Lock()
 	defer w.menuBindingsLock.Unlock()
-	w.menuBindings = bindings
+	w.menuBindings[a.String()] = nil
+}
+
+// replaceMenuBindings: see KeyBindingManager.replaceMenuBindings.
+func (w *WebviewWindow) replaceMenuBindings(old, built map[int]*MenuItem, shown []*MenuItem) {
+	w.menuBindingsLock.Lock()
+	defer w.menuBindingsLock.Unlock()
+	if w.menuBindings == nil {
+		w.menuBindings = make(map[string]*MenuItem)
+	}
+	replaceBindings(w.menuBindings, old, built, shown)
 }
 
 // removeMenuBindingsOf unregisters the accelerators that items hold in this
-// window, leaving any accelerator that now belongs to another item alone.
+// window, leaving any accelerator that now belongs to another item alone. It
+// goes by item: after SetAccelerator the window still has the old accelerator
+// until the menu is rebuilt.
 func (w *WebviewWindow) removeMenuBindingsOf(items []*MenuItem) {
-	w.menuBindingsLock.Lock()
-	defer w.menuBindingsLock.Unlock()
-	for _, item := range items {
-		if item.accelerator == nil {
-			continue
-		}
-		if key := item.accelerator.String(); w.menuBindings[key] == item {
-			delete(w.menuBindings, key)
-		}
+	byIndex := make(map[int]*MenuItem, len(items))
+	for i, item := range items {
+		byIndex[i] = item
 	}
+	w.removeMenuBindingsTo(byIndex)
 }
 
 // removeMenuBindingsTo unregisters every accelerator bound to one of items,

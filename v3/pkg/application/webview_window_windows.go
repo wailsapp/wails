@@ -188,14 +188,7 @@ func (w *windowsWebviewWindow) replaceMenu(menu *Menu, update bool) {
 		}()
 	}
 
-	// The accelerators of the old bar go first - all of them, by item, as an item
-	// kept in the replacement may have a new one (SetAccelerator) - and building
-	// the replacement binds its own.
-	previousBindings := w.parent.menuBindingsNow()
-	if previous != nil {
-		w.parent.removeMenuBindingsTo(previous.menuMapping)
-	}
-	replacement := NewApplicationMenu(w, menu)
+	replacement := newApplicationMenu(w, menu, true)
 	// Without a handle the build failed, and SetMenu would remove the bar.
 	if replacement.menu == 0 || !w32.SetMenu(w.hwnd, replacement.menu) {
 		replacement.Destroy()
@@ -206,10 +199,15 @@ func (w *windowsWebviewWindow) replaceMenu(menu *Menu, update bool) {
 		for item, impl := range previousImpls {
 			item.impl = impl
 		}
-		w.parent.restoreMenuBindings(previousBindings)
 		return
 	}
 	w.menu = replacement
+	replacement.holdShortcuts = false
+	var previousItems map[int]*MenuItem
+	if previous != nil {
+		previousItems = previous.menuMapping
+	}
+	w.parent.replaceMenuBindings(previousItems, replacement.menuMapping, replacement.shortcuts.shown)
 
 	// Only once the window has been given the new menu: destroying one that is
 	// still assigned to a window leaves it pointing at a freed handle.

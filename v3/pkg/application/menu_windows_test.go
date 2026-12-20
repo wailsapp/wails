@@ -424,3 +424,56 @@ func TestWindowsMenuKeepsShortcutOwners(t *testing.T) {
 		}
 	}
 }
+
+// The children of a hidden submenu are not shown, so they have no shortcut.
+func TestWindowsMenuHiddenSubmenuHasNoShortcuts(t *testing.T) {
+	withTestApplication(t)
+	w := newTestMenuWindow(t)
+	menu := NewMenu()
+	visible := menu.Add("Visible").SetAccelerator("Ctrl+H").OnClick(func(*Context) {})
+	outer := menu.AddSubmenu("Outer")
+	inner := outer.AddSubmenu("Inner")
+	inner.Add("Same").SetAccelerator("Ctrl+H").OnClick(func(*Context) {})
+	child := inner.Add("Child").SetAccelerator("Ctrl+J").OnClick(func(*Context) {})
+	menu.ItemAt(1).SetHidden(true)
+	for _, shown := range []bool{false, true, false} {
+		menu.ItemAt(1).SetHidden(!shown)
+		w.setMenu(menu)
+		for scope, bindings := range map[string]map[string]*MenuItem{
+			"window": w.parent.menuBindings, "application": globalApplication.KeyBinding.menuBindings,
+		} {
+			if got := bindings[child.accelerator.String()] == child; got != shown {
+				t.Errorf("%s, submenu shown %t: the child has its shortcut: %t", scope, shown, got)
+			}
+			if !shown && bindings[visible.accelerator.String()] != visible {
+				t.Errorf("%s: a child of a hidden submenu took the shortcut of a shown item", scope)
+			}
+		}
+	}
+}
+
+// After SetAccelerator the bar keeps the old shortcut until a rebuild. Removing
+// the accelerator, or the menu, must remove that one too.
+func TestWindowsRemoveDropsTheShownShortcut(t *testing.T) {
+	for name, remove := range map[string]func(*windowsWebviewWindow, *MenuItem){
+		"RemoveAccelerator": func(_ *windowsWebviewWindow, item *MenuItem) { item.RemoveAccelerator() },
+		"SetMenu(nil)":      func(w *windowsWebviewWindow, _ *MenuItem) { w.setMenu(nil) },
+	} {
+		t.Run(name, func(t *testing.T) {
+			withTestApplication(t)
+			w := newTestMenuWindow(t)
+			menu := NewMenu()
+			item := menu.Add("Item").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
+			w.setMenu(menu)
+			globalApplication.windows[1] = w.parent
+			item.SetAccelerator("Ctrl+L")
+			remove(w, item)
+			if len(w.parent.menuBindings) != 0 {
+				t.Errorf("the window still has the shortcuts %v", w.parent.menuBindings)
+			}
+			if name == "RemoveAccelerator" && len(globalApplication.KeyBinding.menuBindings) != 0 {
+				t.Error("the application still has the shortcut")
+			}
+		})
+	}
+}
