@@ -452,12 +452,100 @@ jobs:
 
       # GTK3 legacy template builds are covered by the Go example compilation tests above.
 
+  # The CEF backend is behind the cef build tag, so no other job compiles it.
+  # This job does what a user does: it makes a project with this checkout's CLI,
+  # fetches the pinned CEF distribution and packages the application. It also
+  # runs the pkg/application tests with the tag on.
+  test_cef:
+    name: CEF backend (${{ matrix.os }})
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true' && needs.changes.outputs.v3 == 'true'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      GOTOOLCHAIN: local
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+
+      # The second line is what libcef.so itself links against.
+      - name: Install linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          ./.github/scripts/prune-runner-apt-sources.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-4-dev libwebkitgtk-6.0-dev libwayland-dev build-essential pkg-config xvfb dbus \
+            libnss3 libnspr4 libgbm1 libasound2t64 libcups2t64 libatk-bridge2.0-0t64 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+          cache-dependency-path: v3/go.sum
+
+      - name: Install Task
+        uses: arduino/setup-task@v2
+        with:
+          version: 3.x
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Forward slashes on Windows too: cgo refuses a path with backslashes.
+      - name: Set paths
+        run: |
+          root="$GITHUB_WORKSPACE"
+          if [[ "$RUNNER_OS" == Windows ]]; then root="$(cygpath -m "$root")"; fi
+          echo "V3_DIR=$root/v3" >> "$GITHUB_ENV"
+          echo "CEF_ROOT=$root/cef-dist" >> "$GITHUB_ENV"
+
+      # About 300MB, and it only changes with the pin in these files.
+      - name: Cache the CEF distribution
+        uses: actions/cache@v4
+        with:
+          path: cef-dist
+          key: cef-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('v3/internal/commands/build_assets/*/Taskfile.yml') }}
+
+      - name: Build Wails3 CLI
+        working-directory: v3
+        run: task install
+
+      - name: Generate a project
+        run: |
+          wails3 init -n cefapp -t vanilla
+          cd cefapp
+          go mod edit -replace "github.com/wailsapp/wails/v3=$V3_DIR"
+          go mod tidy
+
+      - name: Fetch CEF
+        working-directory: cefapp
+        run: wails3 task setup:cef CEF_ROOT="$CEF_ROOT"
+
+      - name: Run the CEF tests
+        working-directory: v3
+        run: |
+          run=()
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            run=(dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24")
+          fi
+          ${run[@]+"${run[@]}"} task test:cef CEF_ROOT="$CEF_ROOT" -- -v -timeout 10m
+
+      - name: Package an application
+        working-directory: cefapp
+        run: wails3 task package:cef CEF_ROOT="$CEF_ROOT"
+
   build_results:
     if: always()
     runs-on: ubuntu-latest
     name: v3 Build Results
     permissions: {}
-    needs: [changes, test_go, test_js, test_templates, test_mac_private_apis, cross-compile, gtk3-menus, msix]
+    needs: [changes, test_go, test_js, test_templates, test_cef, test_mac_private_apis, cross-compile, gtk3-menus, msix]
     steps:
       - run: |
           # A failed change check would skip every test job, so it must pass.
@@ -472,7 +560,7 @@ jobs:
           for result in "${{ needs.test_go.result }}" "${{ needs.test_js.result }}"; do
             [[ "$result" == success ]] || exit 1
           done
-          for result in "${{ needs.test_templates.result }}" "${{ needs.test_mac_private_apis.result }}" "${{ needs.cross-compile.result }}" "${{ needs.gtk3-menus.result }}" "${{ needs.msix.result }}"; do
+          for result in "${{ needs.test_templates.result }}" "${{ needs.test_cef.result }}" "${{ needs.test_mac_private_apis.result }}" "${{ needs.cross-compile.result }}" "${{ needs.gtk3-menus.result }}" "${{ needs.msix.result }}"; do
             if [[ "${{ needs.changes.outputs.full }}" == true ]]; then
               [[ "$result" == success ]] || exit 1
             else

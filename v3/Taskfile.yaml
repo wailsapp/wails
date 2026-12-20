@@ -107,8 +107,10 @@ tasks:
     summary: Runs the tests for the CEF backend. Set CEF_ROOT to the CEF binary distribution.
     platforms:
       - darwin
+      - linux
+      - windows
     preconditions:
-      - sh: test -f "{{.CEF_ABS}}/Release/Chromium Embedded Framework.framework/Chromium Embedded Framework"
+      - sh: test -f "{{.CEF_ABS}}/Release/{{.CEF_LIB}}"
         msg: "CEF not found or incomplete in {{.CEF_ROOT}}. Set CEF_ROOT to a CEF binary distribution."
     cmds:
       # The framework's install name is @executable_path/../Frameworks, and
@@ -116,22 +118,33 @@ tasks:
       # through a wrapper that puts it in a bundle-shaped folder (MacOS/ beside
       # a Frameworks link) first. go test still handles the flags and the
       # working directory.
-      - |
-        set -e
-        dir=$(mktemp -d)
-        trap 'rm -rf "$dir"' EXIT
-        mkdir -p "$dir/MacOS"
-        ln -s "{{.CEF_ABS}}/Release" "$dir/Frameworks"
-        printf '#!/bin/sh\nbin="%s/MacOS/$(basename "$1")"\ncp "$1" "$bin"\nshift\nexec "$bin" "$@"\n' "$dir" > "$dir/run"
-        chmod +x "$dir/run"
-        go test -tags cef -exec "$dir/run" ./pkg/application/ {{.CLI_ARGS}}
+      - cmd: |
+          set -e
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          mkdir -p "$dir/MacOS"
+          ln -s "{{.CEF_ABS}}/Release" "$dir/Frameworks"
+          printf '#!/bin/sh\nbin="%s/MacOS/$(basename "$1")"\ncp "$1" "$bin"\nshift\nexec "$bin" "$@"\n' "$dir" > "$dir/run"
+          chmod +x "$dir/run"
+          go test -tags cef -exec "$dir/run" ./pkg/application/ {{.CLI_ARGS}}
+        platforms: [darwin]
+      # The tests need a display and a session bus, as the default ones do.
+      - cmd: LD_LIBRARY_PATH="{{.CEF_ABS}}/Release" go test -tags cef ./pkg/application/ {{.CLI_ARGS}}
+        platforms: [linux]
+      # Windows looks for libcef.dll on PATH.
+      - cmd: PATH="{{.CEF_ABS}}/Release;$PATH" go test -tags cef ./pkg/application/ {{.CLI_ARGS}}
+        platforms: [windows]
     env:
+      CGO_ENABLED: 1
       CGO_CFLAGS: '-I{{.CEF_ABS}}'
-      CGO_LDFLAGS: '-F{{.CEF_ABS}}/Release -framework "Chromium Embedded Framework"'
+      CGO_LDFLAGS: '{{if eq OS "darwin"}}-F{{.CEF_ABS}}/Release -framework "Chromium Embedded Framework"{{else if eq OS "windows"}}{{.CEF_ABS}}/Release/libcef.lib{{else}}-L{{.CEF_ABS}}/Release -lcef{{end}}'
     vars:
       CEF_ROOT: '{{.CEF_ROOT | default "build/cef"}}'
-      CEF_ABS:
+      CEF_LIB: '{{if eq OS "darwin"}}Chromium Embedded Framework.framework/Chromium Embedded Framework{{else if eq OS "windows"}}libcef.dll{{else}}libcef.so{{end}}'
+      CEF_ABS_NATIVE:
         sh: p="{{.CEF_ROOT | default "build/cef"}}"; case "$p" in /*|[A-Za-z]:*) echo "$p";; *) echo "$(pwd)/$p";; esac
+      # cgo refuses a path with backslashes, which is what pwd reports on Windows.
+      CEF_ABS: '{{.CEF_ABS_NATIVE | replace "\\" "/"}}'
 
   test:example:darwin:
     dir: 'examples/{{.DIR}}'
