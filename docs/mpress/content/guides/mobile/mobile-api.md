@@ -65,6 +65,23 @@ The `Mobile` manager exposes the capabilities whose signatures are identical on 
 | Keyboard insets | `Mobile.SetKeyboardWatch(bool)` | → `common:keyboard` |
 | Screen-capture | `Mobile.SetScreenProtect(bool)` | → `common:screenCapture` |
 | Camera | `Mobile.CapturePhoto()` / `Mobile.CaptureVideo()` | → `common:capture` |
+| Device timezone | `Mobile.Timezone()` | Returns the device's IANA timezone ID; does not change `time.Local`. |
+
+### Device timezone
+
+On Android, Go initializes `time.Local` to UTC instead of using the device's configured timezone.
+
+`Mobile.Timezone()` returns the device's IANA timezone ID, but does not automatically update `time.Local`. Applications that need to use the device's local timezone must explicitly load and apply it:
+
+```go
+if tz := application.Mobile.Timezone(); tz != "" {
+    if loc, err := time.LoadLocation(tz); err == nil {
+        time.Local = loc
+    }
+}
+```
+
+Import the standard `time` package. It is recommended to do this during application startup, before using `time.Local`.
 
 Asynchronous results arrive as `common:*` events, exactly as with the per-platform managers — see [Events](/guides/mobile/ios/#events) for the payloads.
 

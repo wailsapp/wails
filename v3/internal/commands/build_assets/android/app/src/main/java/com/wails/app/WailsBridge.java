@@ -62,8 +62,6 @@ import org.json.JSONObject;
 import java.util.Locale;
 import java.util.concurrent.Executor;
 
-import java.util.TimeZone;
-
 /**
  * WailsBridge manages the connection between the Java/Android side and the Go
  * native library. It handles:
