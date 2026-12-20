@@ -429,6 +429,7 @@ func TestWindowsMenuKeepsShortcutOwners(t *testing.T) {
 func TestWindowsMenuHiddenSubmenuHasNoShortcuts(t *testing.T) {
 	withTestApplication(t)
 	w := newTestMenuWindow(t)
+	w.parent.menuBindings = map[string]*MenuItem{}
 	menu := NewMenu()
 	visible := menu.Add("Visible").SetAccelerator("Ctrl+H").OnClick(func(*Context) {})
 	outer := menu.AddSubmenu("Outer")
@@ -462,6 +463,7 @@ func TestWindowsRemoveDropsTheShownShortcut(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			withTestApplication(t)
 			w := newTestMenuWindow(t)
+			w.parent.menuBindings = map[string]*MenuItem{}
 			menu := NewMenu()
 			item := menu.Add("Item").SetAccelerator("Ctrl+K").OnClick(func(*Context) {})
 			w.setMenu(menu)
