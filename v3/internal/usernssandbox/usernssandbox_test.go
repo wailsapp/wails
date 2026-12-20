@@ -36,14 +36,22 @@ func TestProbeIsBounded(t *testing.T) {
 	}
 }
 
-func TestAdviceClaimsACrashOnlyWhenConfirmed(t *testing.T) {
+// Every setting that the advice names weakens the host.
+func TestAdviceNamesSettingsOnlyWhenConfirmed(t *testing.T) {
 	const crash = "will crash"
 	if a := (Result{Status: Blocked}).Advice(); !strings.Contains(a, crash) || !strings.Contains(a, "apparmor_parser") {
 		t.Errorf("blocked: %q", a)
 	}
-	for _, r := range []Result{{Status: Unknown}, {Status: Unknown, ProbeTimedOut: true}} {
-		if a := r.Advice(); strings.Contains(a, crash) || !strings.Contains(a, "apparmor_parser") {
-			t.Errorf("%+v: %q", r, a)
+	for _, r := range []Result{{Status: Unknown}, {Status: Unknown, ProbeTimedOut: true},
+		{Status: Unknown, Reasons: []string{"user.max_user_namespaces=0"}}} {
+		a := r.Advice()
+		if a == "" {
+			t.Errorf("%+v has no advice", r)
+		}
+		for _, text := range []string{crash, "apparmor", "sysctl", "user.max_user_namespaces", DisableEnvVar} {
+			if strings.Contains(a, text) {
+				t.Errorf("%+v: the advice has %q: %q", r, text, a)
+			}
 		}
 		if r.Message() == "" {
 			t.Errorf("%+v has no message", r)

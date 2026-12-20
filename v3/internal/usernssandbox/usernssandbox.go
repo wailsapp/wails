@@ -198,14 +198,16 @@ const appArmorAdvice = `This is typically AppArmor restricting unprivileged user
   - or, system-wide (weakens a host protection): sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`
 
 // Advice is actionable text for a Blocked or Unknown result, or "" when there
-// is nothing to advise. Only a Blocked result says that the web view will crash.
+// is nothing to advise. Only a Blocked result names settings to change: they
+// weaken the host, so the cause must be certain.
 func (r Result) Advice() string {
+	const issue = "See https://github.com/wailsapp/wails/issues/6172"
 	lead := ""
 	switch r.Status {
 	case Blocked:
 		lead = `WebKitGTK's sandbox (bubblewrap) cannot create a user namespace, so the web view will crash on start (SIGTRAP, "bwrap: setting up uid map: Permission denied").`
 	case Unknown:
-		lead = `This was not confirmed. If the web view crashes on start (SIGTRAP, "bwrap: setting up uid map: Permission denied"), this is the reason.`
+		return "This was not confirmed, so do not change any security setting for it. If the web view crashes on start (SIGTRAP), this may be the reason.\n" + issue
 	default:
 		return ""
 	}
@@ -226,7 +228,7 @@ func (r Result) Advice() string {
 	}
 	return lead + "\n" + strings.Join(fixes, "\n") + `
 As a last resort for local development only, set ` + DisableEnvVar + `=1 to run WebKit WITHOUT its sandbox. Wails never sets this for you.
-See https://github.com/wailsapp/wails/issues/6172`
+` + issue
 }
 
 // Message is a one-paragraph summary for a result, or "" when there is nothing to say.
