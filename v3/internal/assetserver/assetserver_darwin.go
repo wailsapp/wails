@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !cef
+//go:build darwin && !ios && (!cef || server)
 
 package assetserver
 

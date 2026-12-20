@@ -1,4 +1,4 @@
-//go:build cef && (darwin || linux)
+//go:build cef && !server && (darwin || linux)
 
 package application
 

@@ -1,4 +1,4 @@
-//go:build linux && !android && !cef
+//go:build linux && !android && (!cef || server)
 
 package assetserver
 

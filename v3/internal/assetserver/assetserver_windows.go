@@ -1,4 +1,4 @@
-//go:build windows && !cef
+//go:build windows && (!cef || server)
 
 package assetserver
 

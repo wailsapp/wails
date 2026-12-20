@@ -1,4 +1,4 @@
-//go:build cef && darwin
+//go:build cef && !server && darwin
 
 #import <Cocoa/Cocoa.h>
 

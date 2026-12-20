@@ -1,4 +1,4 @@
-//go:build cef && linux
+//go:build cef && !server && linux
 
 package application
 

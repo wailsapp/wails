@@ -1,4 +1,4 @@
-//go:build cef
+//go:build cef && !server
 
 package assetserver
 

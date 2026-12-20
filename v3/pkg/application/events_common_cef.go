@@ -1,4 +1,4 @@
-//go:build cef && !windows && !linux
+//go:build cef && !server && !windows && !linux
 
 package application
 
