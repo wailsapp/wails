@@ -1,0 +1,104 @@
+> POST /api/signing/gpg/create {}
+200 application/json
+{
+  "error": "gpg is not installed",
+  "success": false
+}
+> POST /api/signing/gpg/export {}
+200 application/json
+{
+  "error": "gpg is not installed",
+  "success": false
+}
+> GET /api/signing/gpg/create 
+405 text/plain
+Method not allowed
+> GET /api/signing/gpg/export 
+405 text/plain
+Method not allowed
+> POST /api/signing/gpg/create {
+200 application/json
+{
+  "error": "Invalid request: unexpected EOF",
+  "success": false
+}
+> POST /api/signing/gpg/create {"name":"a","email":"nope"}
+200 application/json
+{
+  "error": "A valid name and email are required",
+  "success": false
+}
+> POST /api/signing/gpg/export {
+200 application/json
+{
+  "error": "Invalid request: unexpected EOF",
+  "success": false
+}
+> POST /api/signing/gpg/export {}
+200 application/json
+{
+  "error": "No GPG key id configured to export",
+  "success": false
+}
+> POST /api/signing/gpg/export {"keyID":"../evil"}
+200 application/json
+{
+  "error": "invalid GPG key id \"../evil\"",
+  "needsPassphrase": true,
+  "success": false
+}
+> POST /api/signing/gpg/create {"name":"N","email":"a@b.c","passphrase":"\nse\ncret\n"}
+200 application/json
+{
+  "keyID": "0123456789ABCDEF",
+  "keyPath": "$DIR0/.wails/signing/0123456789ABCDEF.asc",
+  "success": true
+}
+params:
+Key-Type: RSA
+Key-Length: 4096
+Subkey-Type: RSA
+Subkey-Length: 4096
+Name-Real: N
+Name-Email: a@b.c
+Expire-Date: 0
+Passphrase: secret
+%commit
+> POST /api/signing/gpg/create {"name":"N","email":"a@b.c"}
+200 application/json
+{
+  "keyID": "0123456789ABCDEF",
+  "keyPath": "$DIR0/.wails/signing/0123456789ABCDEF.asc",
+  "success": true
+}
+params:
+Key-Type: RSA
+Key-Length: 4096
+Subkey-Type: RSA
+Subkey-Length: 4096
+Name-Real: N
+Name-Email: a@b.c
+Expire-Date: 0
+%no-protection
+%commit
+> POST /api/signing/gpg/export {}
+200 application/json
+{
+  "keyID": "0123456789ABCDEF",
+  "keyPath": "$DIR0/.wails/signing/0123456789ABCDEF.asc",
+  "success": true
+}
+> POST /api/signing/gpg/export {"keyID":"ABCDEF0123456789","passphrase":"p"}
+200 application/json
+{
+  "keyID": "ABCDEF0123456789",
+  "keyPath": "$DIR0/.wails/signing/ABCDEF0123456789.asc",
+  "success": true
+}
+--batch --pinentry-mode loopback --gen-key PARAMFILE
+--batch --yes --pinentry-mode loopback --passphrase-fd 0 --armor --export-secret-keys 0123456789ABCDEF
+--batch --pinentry-mode loopback --gen-key PARAMFILE
+--batch --yes --pinentry-mode loopback --armor --export-secret-keys 0123456789ABCDEF
+--batch --yes --pinentry-mode loopback --armor --export-secret-keys 0123456789ABCDEF
+--batch --yes --pinentry-mode loopback --passphrase-fd 0 --armor --export-secret-keys ABCDEF0123456789
+

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Go Installation",
+    "message": "Go installation not found",
+    "severity": 2,
+    "help_url": "/getting-started/installation/",
+    "fix": {
+      "description": "Install Go from https://go.dev/dl/",
+      "manual_steps": [
+        "Download Go from https://go.dev/dl/",
+        "Extract and add to PATH"
+      ]
+    }
+  },
+  {
+    "name": "Missing Dependencies",
+    "message": "Required system packages are not installed",
+    "severity": 2,
+    "help_url": "/getting-started/installation/#linux",
+    "fix": {
+      "description": "Install missing packages",
+      "command": "get a \u0026\u0026 get c",
+      "requires_sudo": true
+    }
+  }
+]

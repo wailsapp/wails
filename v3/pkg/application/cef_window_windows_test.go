@@ -64,16 +64,6 @@ func collectEvents(t *testing.T, w *cefWebviewWindow, msg uint32, wParam, lParam
 	}
 }
 
-func drainWindowEvents() {
-	for {
-		select {
-		case <-windowEvents:
-		default:
-			return
-		}
-	}
-}
-
 func contains(haystack []events.WindowEventType, needle events.WindowEventType) bool {
 	for _, candidate := range haystack {
 		if candidate == needle {

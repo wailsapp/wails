@@ -1,0 +1,57 @@
+{
+  "durations": {
+    "grace": "10m0s",
+    "hold": "20s",
+    "sweep": "20s",
+    "ttl": "1m0s"
+  },
+  "encoded": "5753310001000000010000000200000000026869",
+  "encodedEmpty": "575331000000000000",
+  "errors": [
+    "wails: stream connection closed",
+    "wails: stream send buffer full",
+    "wails: stream frame too large",
+    "wails: duplicate stream connection id",
+    "unable to read frame body",
+    "invalid chunk headers",
+    "assembled frame too large",
+    "conflicting chunk total",
+    "duplicate chunk index"
+  ],
+  "headers": [
+    "x-wails-stream-session",
+    "x-wails-stream-generation",
+    "x-wails-stream-conn",
+    "x-wails-stream-kind",
+    "x-wails-stream-name",
+    "x-wails-stream-chunk",
+    "x-wails-stream-chunk-index",
+    "x-wails-stream-chunk-total",
+    "x-wails-stream-batch"
+  ],
+  "kinds": {
+    "close": 2,
+    "data": 0,
+    "error": 3,
+    "open": 1
+  },
+  "limits": {
+    "inQueueBytes": 8388608,
+    "inQueueDepth": 256,
+    "maxChunkIDLen": 64,
+    "maxChunkSets": 256,
+    "maxChunkTotal": 4096,
+    "maxConnections": 256,
+    "maxFrameBytes": 67108864,
+    "maxNameLen": 256,
+    "maxResponseBytes": 1048576,
+    "maxSessionsPerWindow": 16,
+    "outQueueBytes": 8388608,
+    "outQueueDepth": 256
+  },
+  "paths": [
+    "/wails/stream/",
+    "/wails/stream/poll",
+    "/wails/stream/send"
+  ]
+}

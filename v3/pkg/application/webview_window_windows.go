@@ -162,12 +162,6 @@ func (w *windowsWebviewWindow) setMenu(menu *Menu) {
 		previous.Destroy()
 	}
 
-	// Only once the window has been given the new menu: destroying one that is
-	// still assigned to a window leaves it pointing at a freed handle.
-	if previous != nil {
-		previous.Destroy()
-	}
-
 	// Set menu background if theme is active
 	if w.menubarTheme != nil {
 		globalApplication.debug("Applying menubar theme in setMenu", "window", w.parent.id)
@@ -2593,6 +2587,7 @@ func (w *windowsWebviewWindow) setupChromium(recovering bool) (ready bool) {
 
 	chromium.DataPath = globalApplication.options.Windows.WebviewUserDataPath
 	chromium.BrowserPath = globalApplication.options.Windows.WebviewBrowserPath
+	chromium.AllowSingleSignOnUsingOSPrimaryAccount = appOpts.AllowSingleSignOnUsingOSPrimaryAccount
 
 	// Apply the cross-platform Permissions map first; the WebView2-specific
 	// Windows.Permissions map below can override individual kinds.

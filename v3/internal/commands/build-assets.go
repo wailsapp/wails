@@ -2,7 +2,8 @@ package commands
 
 import (
 	"embed"
-
+	"encoding/xml"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -59,12 +60,19 @@ type BuildAssetsOptions struct {
 type TemplateEnrichment struct {
 	Cls string `description:"A helper for using close template tags safely }}" default:"}}"`
 	Opn string `description:"A helper for using open template tags safely {{" default:"{{"`
+	// LinuxHicolorIcons indicates that the project's preserved common Taskfile
+	// generates the complete Linux hicolor icon set used by the nfpm template.
+	LinuxHicolorIcons bool `yaml:"-"`
 	// BackgroundModes feeds the iOS Info.plist template's UIBackgroundModes block.
 	// It's populated by the iOS Xcode generator from ios.backgroundModes in
 	// build/config.yml; the generic build-assets path leaves it empty (like
 	// MinIOSVersion there, it doesn't read the ios: section), so no
 	// UIBackgroundModes key is emitted unless configured.
 	BackgroundModes []string `yaml:"-"`
+	// ManifestLevel and ManifestUIAccess are the execution level of the Windows
+	// manifest, escaped for XML. The template has a default for both.
+	ManifestLevel    string `yaml:"-"`
+	ManifestUIAccess string `yaml:"-"`
 }
 
 // BuildConfig defines the configuration for generating build assets.
@@ -114,6 +122,7 @@ func GenerateBuildAssets(options *BuildAssetsOptions) error {
 	var config BuildConfig
 	config.Cls = "}}"
 	config.Opn = "{{"
+	config.LinuxHicolorIcons = true
 
 	if options.ProductComments == "" {
 		options.ProductComments = fmt.Sprintf("(c) %d %s", time.Now().Year(), options.ProductCompany)
@@ -279,6 +288,7 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 
 	config.Cls = "}}"
 	config.Opn = "{{"
+	config.LinuxHicolorIcons = taskfileSupportsLinuxHicolorIcons(options.Dir)
 
 	// If directory doesn't exist, create it
 	if _, err := os.Stat(options.Dir); os.IsNotExist(err) {
@@ -301,6 +311,13 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 	config.UpdateBuildAssetsOptions = *options
 
 	tfs, err := fs.Sub(updatableBuildAssets, "updatable_build_assets")
+	if err != nil {
+		return err
+	}
+
+	// The new manifest keeps the user's execution level. Read it before
+	// anything changes.
+	config.ManifestLevel, config.ManifestUIAccess, err = readManifestExecutionLevel(filepath.Join(options.Dir, "windows", "wails.exe.manifest"))
 	if err != nil {
 		return err
 	}
@@ -331,6 +348,47 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 	}
 
 	return nil
+}
+
+func taskfileSupportsLinuxHicolorIcons(buildDir string) bool {
+	data, err := os.ReadFile(filepath.Join(buildDir, "Taskfile.yml"))
+	if err != nil {
+		return false
+	}
+	var taskfile struct {
+		Tasks map[string]struct {
+			Cmds      []string `yaml:"cmds"`
+			Generates []string `yaml:"generates"`
+		} `yaml:"tasks"`
+	}
+	if err := yaml.Unmarshal(data, &taskfile); err != nil {
+		return false
+	}
+	task, ok := taskfile.Tasks["generate:icons"]
+	if !ok {
+		return false
+	}
+	content := strings.Join(task.Cmds, "\n")
+	if !strings.Contains(content, "-linuxoutputdir linux/icons") {
+		return false
+	}
+	if strings.Contains(content, "-linuxsizes") && !strings.Contains(content, "-linuxsizes "+defaultLinuxIconSizes) {
+		return false
+	}
+	for _, size := range strings.Split(defaultLinuxIconSizes, ",") {
+		expected := "linux/icons/" + size + "x" + size + ".png"
+		found := false
+		for _, generated := range task.Generates {
+			if generated == expected {
+				found = true
+				break
+			}
+		}
+		if !found {
+			return false
+		}
+	}
+	return true
 }
 
 func normaliseName(name string) string {
@@ -446,6 +504,38 @@ func mergeBackupPlists(backups []plistBackup) error {
 		file.Close()
 	}
 	return nil
+}
+
+// readManifestExecutionLevel returns the level and uiAccess values of a
+// Windows manifest, escaped for XML. It reads the manifest as winres does when
+// it makes the resources of the executable: it finds the same values, and a
+// manifest that winres cannot read, also an empty one, is an error. A value that
+// the manifest does not have, or a missing manifest, gives "".
+func readManifestExecutionLevel(path string) (level, uiAccess string, err error) {
+	content, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return "", "", nil
+	}
+	var manifest struct {
+		RequestedExecutionLevel struct {
+			Level    string `xml:"level,attr"`
+			UIAccess string `xml:"uiAccess,attr"`
+		} `xml:"trustInfo>security>requestedPrivileges>requestedExecutionLevel"`
+	}
+	if err == nil {
+		err = xml.Unmarshal(content, &manifest)
+	}
+	if err != nil {
+		return "", "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
+	}
+
+	escape := func(value string) string {
+		var result strings.Builder
+		_ = xml.EscapeText(&result, []byte(value)) // a Builder does not fail
+		return result.String()
+	}
+	element := manifest.RequestedExecutionLevel
+	return escape(element.Level), escape(element.UIAccess), nil
 }
 
 // cleanupBackups removes the backup files after successful merge
