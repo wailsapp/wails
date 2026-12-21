@@ -699,7 +699,7 @@ func (b *startBuilder) gallery(y, x, width float64) float64 {
 	columns := max(2, int((width+startGap)/(200+startGap)))
 	cardWidth := (width - float64(columns-1)*startGap) / float64(columns)
 	picture := (cardWidth - 2) * 10 / 16
-	cardTall := picture + 2 + 54
+	cardTall := picture + 2 + 54 + 16 // the description has two lines
 	shown := 0
 	for i, template := range s.Templates {
 		if template.Tutorial || !startTabs[s.tab].belongs(template) {
@@ -718,7 +718,8 @@ func (b *startBuilder) gallery(y, x, width float64) float64 {
 			}})
 		b.pictures = append(b.pictures, startPictureSpec{id: "editor:start-picture:" + template.Name, template: template, at: fluidui.Rect{X: cx + 1, Y: cy + 1, W: cardWidth - 2, H: picture}})
 		b.text("editor:start-template-name:"+template.Name, template.Title, cx+12, cy+picture+10, cardWidth-24, 20, 14, 600, fluidui.ToneNone)
-		b.text("editor:start-template-about:"+template.Name, firstSentence(template.Description), cx+12, cy+picture+31, cardWidth-24, 18, 12, 400, fluidui.ToneMuted)
+		about := b.text("editor:start-template-about:"+template.Name, firstSentence(template.Description), cx+12, cy+picture+31, cardWidth-24, 34, 12, 400, fluidui.ToneMuted)
+		about.Truncate = false
 	}
 	rows := (shown + columns - 1) / columns
 	return y + float64(rows)*(cardTall+startGap) - startGap
