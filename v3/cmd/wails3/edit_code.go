@@ -10,21 +10,21 @@ import (
 // addEditCodeCommands registers the changes wails3 edit makes to handwritten Go.
 func addEditCodeCommands(edit *clir.Command) {
 	add := edit.NewSubCommand("add", "Add state or an action to a view's Go model, then sync")
-	property := add.NewSubCommand("property", "Add a property: wails3 edit add property <model>.<Name> <string|bool|float64|[]string>")
+	property := add.NewSubCommand("property", "Add a property: wails3 edit add property <model>.<Name> <string|bool|float64|[]string|Struct|[]Struct>")
 	property.Action(func() error {
 		args := property.OtherArgs()
 		if len(args) != 2 {
-			return fmt.Errorf("usage: wails3 edit add property <model>.<Name> <string|bool|float64|[]string>")
+			return fmt.Errorf("usage: wails3 edit add property <model>.<Name> <string|bool|float64|[]string|Struct|[]Struct>")
 		}
 		return commands.EditAddProperty(args[0], args[1])
 	})
-	action := add.NewSubCommand("action", "Add an action: wails3 edit add action [--trigger <text>] <model>.<Name>")
+	action := add.NewSubCommand("action", "Add an action: wails3 edit add action [--trigger <text>] [--takes <Struct>] <model>.<Name>")
 	var actionOptions commands.EditAddActionOptions
 	action.AddFlags(&actionOptions)
 	action.Action(func() error {
 		args := action.OtherArgs()
 		if len(args) != 1 {
-			return fmt.Errorf("usage: wails3 edit add action [--trigger <text>] <model>.<Name>")
+			return fmt.Errorf("usage: wails3 edit add action [--trigger <text>] [--takes <Struct>] <model>.<Name>")
 		}
 		return commands.EditAddAction(&actionOptions, args[0])
 	})

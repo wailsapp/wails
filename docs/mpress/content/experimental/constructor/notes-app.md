@@ -108,7 +108,8 @@ wails3 edit data rename-field note title heading
 ```
 
 The ID stays, so the column and its values stay, and the data file remembers the old name.
-The views that use it change to match. A view with lists of something else as well as
+The views that use it change to match, but only where they name the field: a control's
+label, such as **Title** above the input, is text you can change to suit. A view with lists of something else as well as
 notes is left for you, because `{row.title}` does not say which list it means, and the
 command says so.
 
@@ -152,11 +153,12 @@ takes the data-source over, and the view does not change. One action in Go repla
 that action. `datasource.New` and `datasource.Bind` in `pkg/fluidui/view/datasource` give you a
 `data-source` in plain Go, and `fluidui.List` and `fluidui.FormOf` take its parts as they are.
 
-## When a build refuses to start
+## When a build does not match its files
 
-A build that does not match its files refuses to start and says why: a `production` build
-with no `note_gen.go` for a data file, or one older than the file. `wails3 build`
-generates them first, so this is what you see from a bare `go build` that did not.
+A `production` build with no `note_gen.go` for a data file does not compile, because
+nothing defines what the views use. One whose `note_gen.go` is older than the data file
+refuses to start and says why. `wails3 build` generates them first, so you only see this
+from a bare `go build` that did not.
 Sync refuses two objects with one name, two fields with one ID, a struct you also wrote
 by hand, and a field that left a data file without `remove-field`.
 

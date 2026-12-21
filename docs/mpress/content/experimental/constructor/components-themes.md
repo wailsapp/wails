@@ -128,6 +128,6 @@ save. Every control follows, because a theme changes the same widgets rather tha
 replacing them. A misspelt token is reported with the names you can use.
 
 An application can also change theme while it runs, such as from a settings screen,
-with `view.SetFamily("brand")`. Controls keep their state.
+with `page.SetFamily("brand")` on the loaded view. Controls keep their state.
 
 Next: [Work with an AI agent](/experimental/constructor/agents/).

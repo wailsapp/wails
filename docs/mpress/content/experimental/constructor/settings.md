@@ -80,10 +80,10 @@ the menu. They are still in the menu while they are hidden.
 
 ### A project that moved
 
-A project builds against the wails-gpu checkout, through `replace` lines in its `go.mod`.
-If you move the project or the checkout, those lines point at nothing, and opening the
+A project builds against the wails-gpu checkout, through a `replace` line in its `go.mod`.
+If you move the project or the checkout, that line points at nothing, and opening the
 project shows the Start screen with a note saying so. **Point at this toolkit** rewrites
-the lines for the checkout Constructor came from and opens the project. `wails3 edit
+the line for the checkout Constructor came from and opens the project. `wails3 edit
 toolkit`, in the project's folder, does the same.
 
 ## What's new

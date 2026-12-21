@@ -164,8 +164,9 @@ The same list in a view file:
 
 - The one child is the row. To have more than one control in it, use a `row` or a `card`.
 - `{row.title}` in any of its text is the row's `Title`, and `ID` is `{row.id}`. A row is
-  built from its value, so it has these and no `bindings`. `wails3 edit check` names a field
-  the struct does not have.
+  built from its value, so it has these and no `bindings`. The application names a field
+  the struct does not have when it loads the view. `wails3 edit check` cannot see the
+  struct, so it only warns when no sample row has the field.
 - A row chooses its look the same way: `"variant": "{row.tone}"` on a badge, or
   `"background": "{row.colour}"` in its `style`. A value the component cannot take shows its
   default and is reported once. Outside a row, bind `variant` or `style.background` to a

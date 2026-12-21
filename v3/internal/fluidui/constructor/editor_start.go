@@ -421,7 +421,7 @@ func (b *startBuilder) banner(y, width float64) float64 {
 	x, row := 20., y+tall+26
 	if project := s.moved; project != "" && s.OnPointAtToolkit != nil {
 		w := b.button("editor:start-point", "Point at this toolkit", fluidui.Outline, 0, x, row, func() { s.fixing = project })
-		w.Tooltip = "Rewrite the replace lines in go.mod for " + s.Toolkit
+		w.Tooltip = "Rewrite the replace line in go.mod for " + s.Toolkit
 		x += w.Flex.Width.Value + 8
 	}
 	w := b.button("editor:start-note-open", "Open another folder…", fluidui.Outline, 0, x, row, e.openFolder)

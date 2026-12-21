@@ -111,7 +111,8 @@ Watch what it calls:
 The starter's window is 420 by 220, and a shot shows only what fits in it. Expect the agent
 to see the tiles cut off or squeezed in its first picture, and to raise `Width` and `Height`
 in `FluidUIWindowOptions`, as `AGENTS.md` tells it to. 560 by 300 fits the form and a row of
-tiles. A picture is at twice the window's size, so 1120 by 600.
+tiles. A picture is drawn at the display's scale: 1120 by 600 on a Retina Mac, and 560 by
+300 on a display at 100%.
 
 If it makes a web application instead, it chose the default template. Ask for
 `fluid-starter` by name.

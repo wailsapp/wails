@@ -1,4 +1,4 @@
-// Package ui builds native desktop windows in Go. Widgets are drawn on the GPU
+// Package fluidui builds native desktop windows in Go. Widgets are drawn on the GPU
 // by this toolkit, with no web view. You describe a tree of Elements, each widget
 // keeps its own state, and callbacks are plain Go functions.
 //

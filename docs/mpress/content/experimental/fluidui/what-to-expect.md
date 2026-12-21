@@ -1,11 +1,11 @@
 ---
 title: "Known limits"
-description: "What this early preview does not do yet, and moving an older project across."
+description: "What FluidUI does not do yet."
 slug: "experimental/fluidui/what-to-expect"
 sourcePath: "experimental/fluidui/what-to-expect.md"
 ---
 
-This is an early preview, and the file formats may change.
+FluidUI is an experiment, and its file formats may change.
 
 ## Editing and toolkit limits
 

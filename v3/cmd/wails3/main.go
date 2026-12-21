@@ -79,7 +79,7 @@ func main() {
 		edit.AddFlags(&editOptions)
 		edit.Action(func() error { return commands.Edit(&editOptions) })
 		edit.NewSubCommandFunction("sync", "Regenerate views_gen.go and the manifest from Go source", commands.EditSync)
-		edit.NewSubCommandFunction("toolkit", "Point go.mod's replace lines at the toolkit this wails3 came from, after moving a project", commands.EditToolkit)
+		edit.NewSubCommandFunction("toolkit", "Point go.mod's replace line at the toolkit this wails3 came from, after moving a project", commands.EditToolkit)
 		edit.NewSubCommandFunction("check", "Validate the views, components and themes", commands.EditCheck)
 		edit.NewSubCommandFunction("list", "List every component, property and theme token as JSON", commands.EditList)
 		edit.NewSubCommandFunction("shot", "Draw a view to a PNG file", commands.EditShot)
