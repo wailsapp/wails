@@ -35,7 +35,7 @@ func gpuGuideText(t *testing.T) string {
 		if err != nil {
 			t.Fatal(err)
 		}
-		text.Write(data)
+		text.WriteString(docText(data))
 		text.WriteString("\n")
 	}
 	return text.String()
@@ -93,7 +93,7 @@ func TestReadmeTaggedBlocksAreComplete(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if string(example) != blocks["notes"] {
+	if docText(example) != blocks["notes"] {
 		t.Fatal("the notes tutorial and internal/fluidui/examples/notes/main.go have drifted")
 	}
 }
@@ -193,7 +193,7 @@ func TestReadmeCodeBuildsAndRuns(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if string(generated) != blocks["hello"] {
+	if docText(generated) != blocks["hello"] {
 		t.Fatalf("the FluidUI guide and the fluid-starter template disagree. wails3 init makes:\n%s", generated)
 	}
 	shot()

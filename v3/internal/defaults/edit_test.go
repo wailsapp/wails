@@ -3,6 +3,7 @@ package defaults
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -125,6 +126,9 @@ func TestWritingLeavesNothingBehindAndFollowsALink(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := os.Symlink(real, path); err != nil {
+		if runtime.GOOS == "windows" {
+			t.Skipf("no right to make a symlink: %v", err) // Windows asks for a privilege
+		}
 		t.Fatal(err)
 	}
 	if err := SetValue("user", "targets", "nsis", "install_scope"); err != nil {
@@ -133,7 +137,7 @@ func TestWritingLeavesNothingBehindAndFollowsALink(t *testing.T) {
 	if info, err := os.Lstat(path); err != nil || info.Mode()&os.ModeSymlink == 0 {
 		t.Fatalf("the link went: %v %v", info, err)
 	}
-	if info, _ := os.Stat(real); info.Mode().Perm() != 0o600 {
+	if info, _ := os.Stat(real); runtime.GOOS != "windows" && info.Mode().Perm() != 0o600 { // Windows keeps no permission bits
 		t.Fatalf("mode is %v", info.Mode())
 	}
 	if text := read(t, real); !strings.Contains(text, "install_scope: user") {

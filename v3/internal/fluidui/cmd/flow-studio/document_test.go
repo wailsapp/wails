@@ -4,6 +4,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -169,7 +170,7 @@ func TestWorkflowFileRoundTripAndAtomicity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if info.Mode().Perm() != 0o644 {
+	if runtime.GOOS != "windows" && info.Mode().Perm() != 0o644 { // Windows keeps no permission bits
 		t.Fatalf("saved mode = %v", info.Mode())
 	}
 	entries, err := os.ReadDir(filepath.Dir(path))

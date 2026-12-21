@@ -22,13 +22,19 @@ var (
 	viewBlock   = regexp.MustCompile("(?s)<!-- view: ([a-z]+) -->\n```json\n(.*?)```\n")
 )
 
+// docText is a page of the docs with its lines ended by \n, as the blocks' patterns expect,
+// whatever line endings the checkout (git's autocrlf on Windows) gave the file.
+func docText(data []byte) string {
+	return strings.ReplaceAll(string(data), "\r\n", "\n")
+}
+
 func motionPage(t *testing.T, page string) string {
 	t.Helper()
 	data, err := os.ReadFile(filepath.Join("..", "..", "..", "docs", "mpress", "content", "experimental", "fluidui", "motion", page+".md"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	return string(data)
+	return docText(data)
 }
 
 // Every block in the motion guide is a function that returns an element, and setup is

@@ -25,7 +25,7 @@ func TestNotesTutorialBuildsAtEveryStep(t *testing.T) {
 		t.Fatal(err)
 	}
 	blocks := map[string]string{}
-	for _, match := range readmeBlock.FindAllStringSubmatch(string(page), -1) {
+	for _, match := range readmeBlock.FindAllStringSubmatch(docText(page), -1) {
 		blocks[match[1]] = match[2]
 	}
 	cleanGit(t)

@@ -3,6 +3,7 @@ package deploytargets
 import (
 	"errors"
 	"fmt"
+	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
@@ -142,7 +143,7 @@ func TestAndroidsPlatformIsLookedForInTheSDK(t *testing.T) {
 	if report := check(host); report.Lacks(toolSDK) || !report.Lacks(toolPlatform) {
 		t.Fatalf("report is %+v", report)
 	}
-	host.IsDir = func(path string) bool { return strings.HasPrefix(path, "/sdk") }
+	host.IsDir = func(path string) bool { return strings.HasPrefix(filepath.ToSlash(path), "/sdk") }
 	if report := check(host); report.Lacks(toolPlatform) || report[toolPlatform].Detail != androidPlatform {
 		t.Fatalf("report is %+v", report)
 	}

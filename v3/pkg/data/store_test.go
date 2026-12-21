@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -475,7 +476,11 @@ func TestOpenAppUsesTheConfigFolder(t *testing.T) {
 }
 
 func TestOpenFileTakesAnyPath(t *testing.T) {
-	for _, name := range []string{"plain.db", "with space.db", "what?.db", "hash#1.db", "100%.db", "ünï-code.db", "new/folders/data.db"} {
+	names := []string{"plain.db", "with space.db", "hash#1.db", "100%.db", "ünï-code.db", "new/folders/data.db"}
+	if runtime.GOOS != "windows" { // Windows has no files with a ? in their name
+		names = append(names, "what?.db")
+	}
+	for _, name := range names {
 		path := filepath.Join(t.TempDir(), name)
 		db := openAt(t, path)
 		must(t, storeOf[note](t, db).Put(note{ID: "a", Title: name}))

@@ -35,7 +35,8 @@ func TestResizeReceiptWaitsForNewSizeRepaintSubmission(t *testing.T) {
 		t.Fatal("new-sized repaint did not finish resize exactly once")
 	}
 	result := <-done
-	if result.elapsed <= 0 || result.draw != frame.CPUSubmissionTime || !result.repainted {
+	// elapsed can read 0 on Windows, whose clock ticks coarsely.
+	if result.elapsed < 0 || result.draw != frame.CPUSubmissionTime || !result.repainted {
 		t.Fatalf("invalid submission receipt: %+v", result)
 	}
 	p.frame(frame)

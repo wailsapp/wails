@@ -3,7 +3,6 @@ package media
 import (
 	"image"
 	"math"
-	"net/url"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -19,7 +18,7 @@ func TestVideoSourceValidation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := (&url.URL{Scheme: "file", Path: path}).String()
+	want := fileURL(filepath.ToSlash(path))
 	if uri != want {
 		t.Fatalf("escaped local URL = %q, want %q", uri, want)
 	}
@@ -31,6 +30,22 @@ func TestVideoSourceValidation(t *testing.T) {
 	for _, source := range []string{"", "\x00", "https:///video", "ftp://example.com/a", "file://remote/clip.mp4", filepath.Dir(path), path + "missing"} {
 		if _, err := sourceURL(source); err == nil {
 			t.Fatalf("accepted invalid source %q", source)
+		}
+	}
+}
+
+func TestFileURLCarriesWindowsDrives(t *testing.T) {
+	for path, want := range map[string]string{
+		"/tmp/a b.mp4":     "file:///tmp/a%20b.mp4",
+		"C:/Users/a b.mp4": "file:///C:/Users/a%20b.mp4",
+	} {
+		if got := fileURL(path); got != want {
+			t.Errorf("fileURL(%q) = %q, want %q", path, got, want)
+		}
+	}
+	for source, want := range map[string]bool{`C:\clip.mp4`: true, "d:/clip.mp4": true, "/clip.mp4": false, "https://x": false, "": false} {
+		if hasDriveLetter(source) != want {
+			t.Errorf("hasDriveLetter(%q) = %v", source, !want)
 		}
 	}
 }

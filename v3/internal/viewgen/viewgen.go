@@ -513,7 +513,8 @@ func Sync(dir string) ([]string, error) {
 	}
 	for name, data := range map[string][]byte{GeneratedFile: source, ManifestFile: manifest} {
 		path := filepath.Join(dir, name)
-		if current, err := os.ReadFile(path); err == nil && bytes.Equal(current, data) {
+		// A checkout that ends lines with CRLF (git's autocrlf on Windows) holds the same file.
+		if current, err := os.ReadFile(path); err == nil && bytes.Equal(bytes.ReplaceAll(current, []byte("\r\n"), []byte("\n")), data) {
 			continue
 		}
 		if err := writeAtomic(path, data); err != nil {

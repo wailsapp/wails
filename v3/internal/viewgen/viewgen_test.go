@@ -85,6 +85,31 @@ func TestSyncFollowsConvention(t *testing.T) {
 	}
 }
 
+// A checkout with CRLF line endings (git's autocrlf on Windows) holds the same files.
+func TestSyncLeavesAProjectWithCRLFLineEndings(t *testing.T) {
+	dir := project(t)
+	if _, err := Sync(dir); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"preferences.go", "preferences.view.json", GeneratedFile, ManifestFile} {
+		path := filepath.Join(dir, name)
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, bytes.ReplaceAll(data, []byte("\n"), []byte("\r\n")), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	written, err := Sync(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(written) != 0 {
+		t.Fatalf("rewrote %v, which differ only in their line endings", written)
+	}
+}
+
 func readManifest(t *testing.T, dir string) Manifest {
 	t.Helper()
 	data, err := os.ReadFile(filepath.Join(dir, ManifestFile))

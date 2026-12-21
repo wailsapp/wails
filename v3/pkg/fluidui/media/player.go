@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 )
@@ -129,8 +130,13 @@ func sourceURL(source string) (string, error) {
 		if u.Host != "" && u.Host != "localhost" {
 			return "", errors.New("video file URL must be local")
 		}
-		path = u.Path
-	} else if u.Scheme != "" {
+		path = filepath.FromSlash(u.Path)
+		if runtime.GOOS == "windows" && strings.HasPrefix(u.Path, "/") && hasDriveLetter(u.Path[1:]) {
+			// file:///C:/clip.mp4 carries its drive after the slash.
+			path = filepath.FromSlash(u.Path[1:])
+		}
+	} else if u.Scheme != "" && !(runtime.GOOS == "windows" && hasDriveLetter(source)) {
+		// On Windows "C:\clip.mp4" parses as a URL with scheme "c", but is a path.
 		return "", fmt.Errorf("unsupported video URL scheme %q", u.Scheme)
 	}
 	path, err = filepath.Abs(path)
@@ -144,7 +150,21 @@ func sourceURL(source string) (string, error) {
 	if !info.Mode().IsRegular() {
 		return "", errors.New("video source must be a regular file")
 	}
-	return (&url.URL{Scheme: "file", Path: path}).String(), nil
+	return fileURL(filepath.ToSlash(path)), nil
+}
+
+// fileURL turns a slash-separated absolute path into a file URL. A path with a
+// drive letter ("C:/clip.mp4") gets the slash that URLs put before it.
+func fileURL(slashPath string) string {
+	if !strings.HasPrefix(slashPath, "/") {
+		slashPath = "/" + slashPath
+	}
+	return (&url.URL{Scheme: "file", Path: slashPath}).String()
+}
+
+// hasDriveLetter reports whether s starts with a Windows drive such as "C:".
+func hasDriveLetter(s string) bool {
+	return len(s) >= 2 && s[1] == ':' && (s[0] >= 'a' && s[0] <= 'z' || s[0] >= 'A' && s[0] <= 'Z')
 }
 
 func validVolume(volume float64) bool {

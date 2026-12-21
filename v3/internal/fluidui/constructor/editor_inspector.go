@@ -536,7 +536,7 @@ func (e *Editor) inspectorFields(parent string, node *viewdoc.Node, width float6
 			defs = append(defs, e.componentField(parent, node, field, width, y)...)
 		}
 		defs = append(defs, e.bindingWidgets(parent, node, width, y)...)
-		for _, field := range []viewdoc.PropertySpec{{Key: "$name", Label: "Name", Type: "string"}, {Key: "$tooltip", Label: "Tooltip", Type: "string"}, {Key: "$hidden", Label: "Hidden in preview", Type: "bool"}, {Key: "$locked", Label: "Lock component", Type: "bool"}} {
+		for _, field := range []viewdoc.PropertySpec{{Key: "$name", Label: "Name", Type: "string", Help: "What Constructor calls this component in its panels. Left empty, it goes by its type"}, {Key: "$tooltip", Label: "Tooltip", Type: "string"}, {Key: "$hidden", Label: "Hidden in preview", Type: "bool"}, {Key: "$locked", Label: "Lock component", Type: "bool"}} {
 			var value any
 			switch field.Key {
 			case "$name":

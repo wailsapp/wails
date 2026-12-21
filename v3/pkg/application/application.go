@@ -1189,12 +1189,15 @@ func (a *App) shouldQuit() bool {
 	if a.options.ShouldQuit != nil && !a.options.ShouldQuit() {
 		return false
 	}
+	// Read the windows directly: the quit check also runs when no window manager exists.
 	var pending []*NativeContentOptions
-	for _, window := range a.Window.GetAll() {
+	a.windowsLock.RLock()
+	for _, window := range a.windows {
 		if w, ok := window.(*WebviewWindow); ok && !w.isDestroyed() && w.options.NativeContent != nil && w.options.NativeContent.Close != nil {
 			pending = append(pending, w.options.NativeContent)
 		}
 	}
+	a.windowsLock.RUnlock()
 	if len(pending) == 0 {
 		return true
 	}

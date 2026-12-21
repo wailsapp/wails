@@ -24,7 +24,7 @@ func backgroundsGuide(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return string(data)
+	return docText(data)
 }
 
 // Each view in the backgrounds guide and Constructor's guide has to pass the checks a
@@ -34,7 +34,7 @@ func TestBackgroundViewsAreValid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	blocks := append(viewBlock.FindAllStringSubmatch(backgroundsGuide(t), -1), viewBlock.FindAllStringSubmatch(string(readme), -1)...)
+	blocks := append(viewBlock.FindAllStringSubmatch(backgroundsGuide(t), -1), viewBlock.FindAllStringSubmatch(docText(readme), -1)...)
 	found := 0
 	for _, block := range blocks {
 		var node viewdoc.Node

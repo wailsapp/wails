@@ -158,7 +158,13 @@ func TestAProjectWithNoDefaultsIsLeftAlone(t *testing.T) {
 }
 
 func TestAPathInTheDefaultsIsTrustedAndFull(t *testing.T) {
-	global := defaults.GlobalDefaults{Targets: defaults.TargetDefaults{"nsis": {"license": "/legal/eula.txt"}, "dmg": {"background": "/brand/back.png"}}}
+	// A full path starts at a drive on Windows, so build these from the platform's own root.
+	root, err := filepath.Abs("/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	eula, back := filepath.Join(root, "legal", "eula.txt"), filepath.Join(root, "brand", "back.png")
+	global := defaults.GlobalDefaults{Targets: defaults.TargetDefaults{"nsis": {"license": eula}, "dmg": {"background": back}}}
 	applied, err := Apply(load(t, ""), global, "/config/defaults.yaml")
 	if err != nil {
 		t.Fatal(err)
@@ -167,14 +173,14 @@ func TestAPathInTheDefaultsIsTrustedAndFull(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if format.License != "/legal/eula.txt" || len(format.GlobalPaths) != 1 {
+	if format.License != eula || len(format.GlobalPaths) != 1 {
 		t.Fatalf("format is %+v", format)
 	}
 	format, err = manifest.ResolvePackageFormat(applied.Package, "darwin", "dmg")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if format.Background != "/brand/back.png" || len(format.GlobalPaths) != 1 {
+	if format.Background != back || len(format.GlobalPaths) != 1 {
 		t.Fatalf("format is %+v", format)
 	}
 	global.Targets["nsis"]["license"] = "eula.txt"
