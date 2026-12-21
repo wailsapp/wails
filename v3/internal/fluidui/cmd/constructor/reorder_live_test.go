@@ -416,15 +416,18 @@ func TestLiveReorderMoves(t *testing.T) {
 		turned = append(turned, findConstructorWidget(app.inspect(), "design:large").Bounds.X)
 	}
 	inspected := len(turned)
-	// The step from the last inspection to the first presented frame spans the second
-	// drag.to as well; where an inspection is slow, the card rightly moves a long way in it.
-	slowInspection := tooSlowToSee(t, time.Since(turning), inspected)
 	drag.to(again.X+again.W*.5+80, drag.y)
 	turned = append(turned, app.presented("design:large", 2*time.Second)...)
 	t.Logf("interrupted, it went through %v", turned)
 	if os.Getenv("FLUIDUI_EXPECT_REDUCED_MOTION") == "" && !softwareRendering() && !tooSlowToSee(t, time.Since(turning), len(turned)) {
+		// The step from the last inspection to the first presented frame spans the second
+		// drag.to and its round trip, not one frame, so the card rightly moves a long way in
+		// it. A snap there instead shows as a first presented frame already at rest.
+		if len(turned) > inspected && math.Abs(turned[inspected]-turned[len(turned)-1]) < .5 {
+			t.Fatalf("it was already at rest when first presented after turning: %v", turned)
+		}
 		for i := 1; i < len(turned); i++ {
-			if i == inspected && slowInspection {
+			if i == inspected {
 				continue
 			}
 			if step := math.Abs(turned[i] - turned[i-1]); step > (large.X-home)*.7 {
