@@ -244,6 +244,18 @@ func walkTour(t *testing.T, look, label string) {
 	}
 	w.screenshot(look + "-tour-00-offer.png")
 	w.press("editor:start-first-tutorial", "Start the first tutorial")
+	// The press is taken at the next frame: wait for the tour, and press again if the
+	// first was lost, rather than read a tour not yet begun as one that has ended.
+	for started, retried := time.Now(), false; !w.card().Active; time.Sleep(100 * time.Millisecond) {
+		switch {
+		case time.Since(started) > 15*time.Second:
+			t.Fatal("Start the first tutorial did not start the tour")
+		case !retried && time.Since(started) > 3*time.Second:
+			retried = true
+			t.Log("the first press did not start the tour: pressing again")
+			w.press("editor:start-first-tutorial", "Start the first tutorial")
+		}
+	}
 
 	for i, u := range tutorialWalks {
 		w.did, w.running = nil, nil
