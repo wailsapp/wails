@@ -642,6 +642,7 @@ func TestLiveRowsInGo(t *testing.T) {
 		t.Skip("set FLUIDUI_CONSTRUCTOR_WAILS3 to an absolute wails3 binary path")
 	}
 	readme := string(mustRead(t, filepath.Join("..", "..", "..", "..", "..", "docs", "mpress", "content", "experimental", "fluidui", "notes-app.md")))
+	readme = strings.ReplaceAll(readme, "\r\n", "\n") // as Git on Windows may check it out
 	_, block, found := strings.Cut(readme, "<!-- compile: rows -->\n```go\n")
 	if !found {
 		t.Fatal("the FluidUI guide has no rows block")
