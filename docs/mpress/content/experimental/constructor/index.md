@@ -49,37 +49,15 @@ It needs no compiler, and only GTK 4, not WebKitGTK.
 
 ### Start Constructor
 
-Move out of `hello`. Outside a FluidUI project, Constructor needs `WAILS_EXP_FLUIDUI`, as
-[Turn it on](/experimental/fluidui/#turn-it-on) says, so set it and start Constructor:
+Move out of `hello` and start Constructor:
 
-@tabs{sync-key="platform"}
-[macOS]
 ```sh
 cd ..
-export WAILS_EXP_FLUIDUI=1
 wails3 constructor
 ```
 
-[Windows]
-In PowerShell:
-
-```powershell
-cd ..
-$env:WAILS_EXP_FLUIDUI = "1"
-wails3 constructor
-```
-
-[Linux]
-```sh
-cd ..
-export WAILS_EXP_FLUIDUI=1
-wails3 constructor
-```
-
-@end
-
-If `wails3` prints its list of commands instead, `WAILS_EXP_FLUIDUI` is not set in this
-terminal, or an older `wails3` comes first on your `PATH`. `wails3 version` says which one
+If `wails3` prints its list of commands instead, an older `wails3` comes first on your
+`PATH`. `wails3 version` says which one
 runs, and `which -a wails3` (`where.exe wails3` in PowerShell) lists every copy.
 
 ### The Start screen

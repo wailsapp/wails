@@ -16,7 +16,7 @@ Wails ships experiments in the open. An experiment is an idea we think is promis
 
 That means a few things are true of everything in this section:
 
-- **It's opt-in.** Experiments never change the default behaviour of `wails3`. You turn them on deliberately (usually with an environment variable or a build flag), and with them off, nothing about your existing workflow changes. FluidUI and Constructor are opted into by making a project from a FluidUI template, or with `WAILS_EXP_FLUIDUI=1`. See [Turn it on](/experimental/fluidui/#turn-it-on).
+- **It's opt-in.** Experiments never change the default behaviour of `wails3`. You turn them on deliberately (usually with an environment variable or a build flag), and with them off, nothing about your existing workflow changes. FluidUI is opted into by making a project from a FluidUI template, or with `WAILS_EXP_FLUIDUI=1`. Constructor is the exception: `wails3 constructor` works without either, and running it is the opting in. See [Turn it on](/experimental/fluidui/#turn-it-on).
 - **It might not survive.** Some experiments graduate into stable features. Others get reworked beyond recognition, or dropped. We'd rather try things in public and learn fast than ship only what we're already certain about.
 - **The API isn't frozen.** Names, flags, defaults and behaviour can shift between releases while an experiment is finding its shape. Release notes will call out the changes, but don't expect the stability guarantees that stable features carry.
 

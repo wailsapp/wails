@@ -134,8 +134,8 @@ folder `wails3 build`, `wails3 dev`, `wails3 edit` and `wails3 constructor` work
 nothing else to set. An application you build with FluidUI runs on any computer, with no
 setting at all.
 
-To see the FluidUI templates in `wails3 init -l`, or to open Constructor's Start screen
-outside a project with `wails3 constructor`, set `WAILS_EXP_FLUIDUI`. For Bash or Zsh:
+`wails3 constructor` works anywhere, with nothing to set. To see the FluidUI templates in
+`wails3 init -l`, set `WAILS_EXP_FLUIDUI`. For Bash or Zsh:
 
 ```sh
 export WAILS_EXP_FLUIDUI=1

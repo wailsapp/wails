@@ -57,6 +57,11 @@ func main() {
 	if directory, err := os.Getwd(); err == nil {
 		enableWakeFor(directory)
 	}
+	// Constructor is experimental, not opt-in: asking for it is all the asking it needs,
+	// and the environment carries that to the wails3 init and builds it starts.
+	if len(os.Args) > 1 && os.Args[1] == "constructor" {
+		features.EnableFluidUI()
+	}
 	var applicationArgs []string
 	os.Args, applicationArgs = detachApplicationArguments(os.Args)
 	if os.Getenv("WAILS_MCP_CHILD") == "1" {
@@ -73,13 +78,13 @@ func main() {
 	app := clir.NewCli("wails", "The Wails3 CLI", "v3")
 	app.NewSubCommand("docs", "Open the docs").Action(openDocs)
 	app.NewSubCommandFunction("init", "Initialise a new project", commands.Init)
+	constructor := app.NewSubCommand("constructor", "Create, open and edit FluidUI projects (experimental): wails3 constructor [path] [--start]. With --start, the path is where New Project begins. Arguments after -- go to Constructor itself: wails3 constructor -- -help lists them")
+	var constructorOptions commands.ConstructorOptions
+	constructor.AddFlags(&constructorOptions)
+	constructor.Action(func() error {
+		return commands.Constructor(&constructorOptions, constructor.OtherArgs(), applicationArgs)
+	})
 	if features.FluidUIEnabled() {
-		constructor := app.NewSubCommand("constructor", "Create, open and edit FluidUI projects: wails3 constructor [path] [--start]. With --start, the path is where New Project begins. Arguments after -- go to Constructor itself: wails3 constructor -- -help lists them")
-		var constructorOptions commands.ConstructorOptions
-		constructor.AddFlags(&constructorOptions)
-		constructor.Action(func() error {
-			return commands.Constructor(&constructorOptions, constructor.OtherArgs(), applicationArgs)
-		})
 		edit := app.NewSubCommand("edit", "Edit the project's FluidUI views in Constructor")
 		var editOptions commands.EditOptions
 		edit.AddFlags(&editOptions)
