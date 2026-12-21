@@ -209,7 +209,8 @@ func SignWrapper(options *flags.SignWrapper, otherArgs []string) error {
 }
 
 func signWithOperations(options *flags.SignWrapper, otherArgs []string, operations manifestCommandOperations) error {
-	if features.WakeEnabled() {
+	// A native project signs what wails3 package made, as its signing in wails.yaml says.
+	if features.WakeEnabled() && !nativeProject(defaultProjectConfig) {
 		term.Warning("wails3 sign is deprecated; select signing in a profile and use wails3 build")
 	}
 	active, err := operations.active()

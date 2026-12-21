@@ -44,8 +44,14 @@ func enableWakeFor(directory string) {
 	if manifest.NativeProject(directory) && !features.FluidUIDisabled() {
 		features.EnableFluidUI()
 		features.EnableWake()
+		nativeHere = true
 	}
 }
+
+// nativeHere is a FluidUI project, whose packages are made by wails3 package and
+// signed by wails3 sign: for it they are not the deprecated aliases they are for
+// a web project under Wake.
+var nativeHere bool
 
 func main() {
 	if directory, err := os.Getwd(); err == nil {
@@ -179,7 +185,7 @@ func main() {
 	}
 
 	packageDescription := "Package the project"
-	if features.WakeEnabled() {
+	if features.WakeEnabled() && !nativeHere {
 		packageDescription = "Deprecated: use build with a profile or --formats"
 	}
 	pkg := app.NewSubCommand("package", packageDescription)
@@ -289,7 +295,7 @@ func main() {
 
 	// Sign command (wrapper that calls platform-specific tasks)
 	signDescription := "Sign the project"
-	if features.WakeEnabled() {
+	if features.WakeEnabled() && !nativeHere {
 		signDescription = "Deprecated: select signing in a profile and use build"
 	}
 	sign := app.NewSubCommand("sign", signDescription)

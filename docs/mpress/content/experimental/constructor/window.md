@@ -100,13 +100,13 @@ Constructor keeps what is yours rather than a project's in a folder of its own. 
 
 @tabs{sync-key="platform"}
 [macOS]
-`~/Library/Application Support/Aurora/Constructor`
+`~/Library/Application Support/FluidUI/Constructor`
 
 [Windows]
-`%AppData%\Aurora\Constructor`
+`%AppData%\FluidUI\Constructor`
 
 [Linux]
-`~/.config/Aurora/Constructor`, or under `$XDG_CONFIG_HOME` if you set it.
+`~/.config/FluidUI/Constructor`, or under `$XDG_CONFIG_HOME` if you set it.
 
 @end
 

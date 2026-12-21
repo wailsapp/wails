@@ -80,9 +80,11 @@ the menu. They are still in the menu while they are hidden.
 
 ### A project that moved
 
-A project builds against the wails-gpu checkout, through a `replace` line in its `go.mod`.
-If you move the project or the checkout, that line points at nothing, and opening the
-project shows the Start screen with a note saying so. **Point at this toolkit** rewrites
+A project made with a released `wails3` requires FluidUI's module like any other Go
+dependency, so you can move it anywhere. One made by a `wails3` built from a Wails checkout
+builds against that checkout instead, through a `replace` line in its `go.mod`. If you move
+that project or the checkout, the line points at nothing, and opening the project shows the
+Start screen with a note saying so. **Point at this toolkit** rewrites
 the line for the checkout Constructor came from and opens the project. `wails3 edit
 toolkit`, in the project's folder, does the same.
 

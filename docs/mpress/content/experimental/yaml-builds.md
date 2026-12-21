@@ -648,7 +648,9 @@ This creates `wails.ejected.yaml`. It never rewrites active configuration.
 ## Compatibility window
 
 `wails3 package` and `wails3 sign` are deprecated aliases for the same planner;
-new automation should use `wails3 build` with a profile or formats. Rollout is
+new automation should use `wails3 build` with a profile or formats. A
+[FluidUI](/experimental/fluidui/) project is the exception: there `wails3 package`
+makes the formats `wails.yaml` lists for this computer, and `wails3 sign` signs them. Rollout is
 release-gated: the first release makes YAML the new-project path, the following
 release warns on legacy Taskfile routing, and the next removes Taskfile
 execution together with the aliases. Each transition requires the native-host
