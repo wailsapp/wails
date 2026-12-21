@@ -18,7 +18,7 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 
 - A list of notes on the left and a form to edit one on the right
 - New, save and delete
-- Storage in SQLite, with no SQL and no C compiler
+- Storage in SQLite, with no SQL
 - A packaged application you can hand to someone
 
 ## What you'll learn
@@ -53,7 +53,7 @@ wails3 version
 ```
 
 [Linux]
-You also need GTK 4: on Ubuntu or Debian, `libgtk-4-1`, which a desktop already has. No C compiler.
+You also need a C compiler and the GTK 4 and WebKitGTK 6.0 development packages. On Ubuntu or Debian: `sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev`.
 
 ```bash
 export PATH="$(go env GOPATH)/bin:$PATH"
@@ -458,7 +458,7 @@ go mod tidy
 
 Compare this with the last step. `save` and `remove` are gone, and so is the sample data. The struct is the schema: `data.Open` makes the table, or adds what is new, and there is no SQL. `store.Rows` is a live list that binds as any property does, so the list follows every write. `store.Put` and `store.Delete` have the shape `FormOf` and `With` take, so they plug straight in.
 
-`data.OpenApp("notes")` keeps a `data.db` in your user config folder, not beside the application, which may be somewhere it can't write. It is SQLite in pure Go, so a build still needs no C compiler for it, and a project that never imports `pkg/data` does not contain it.
+`data.OpenApp("notes")` keeps a `data.db` in your user config folder, not beside the application, which may be somewhere it can't write. It is SQLite in pure Go, so it adds no C library to the build, and a project that never imports `pkg/data` does not contain it.
 
 ### Change how it looks
 

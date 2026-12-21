@@ -321,7 +321,7 @@ the content, and both return an error for an ID that is not a scroll area.
 
 ### Define the table
 
-`pkg/data` keeps structs in SQLite, in pure Go, so a build still needs no C compiler. The
+`pkg/data` keeps structs in SQLite, in pure Go, so it adds no C library to a build. The
 struct is the schema and there is no SQL, so the form, the row and the record are one value:
 
 ```go

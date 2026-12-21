@@ -695,8 +695,9 @@ func TestDeploySaysPackageLeavesOutAddedPhones(t *testing.T) {
 }
 
 // The Deploy page's list of other targets asks of Linux what Wake's planner does: a
-// native project is built for it with Go alone, so it needs no Docker or cross image.
-func TestTheDeployPageAsksNothingMoreOfLinuxForANativeProject(t *testing.T) {
+// native project is built for it with cgo, as a webview project is, so from a Mac it
+// needs Docker.
+func TestTheDeployPageAsksTheSameOfLinuxForANativeProject(t *testing.T) {
 	linux := strings.Replace(targetProject, "windows:\n  formats: [nsis]\n", "windows:\n  formats: [nsis]\nlinux:\n  formats: [deb]\n", 1)
 	for _, native := range []bool{false, true} {
 		manifest := linux
@@ -707,14 +708,8 @@ func TestTheDeployPageAsksNothingMoreOfLinuxForANativeProject(t *testing.T) {
 		host.OS = "darwin"
 		e, _ := targetFixture(t, manifest, "", host)
 		needs, asks := e.UI.Lookup("settings:target:linux:needs")
-		if asks == native {
-			t.Errorf("native %v: asks %v", native, asks)
-		}
-		if native && asks {
-			t.Errorf("a native project asks %q", needs.Text)
-		}
-		if !native && asks && needs.Text != "Needs Docker" {
-			t.Errorf("a webview project asks %q", needs.Text)
+		if !asks || needs.Text != "Needs Docker" {
+			t.Errorf("native %v: asks %v %q", native, asks, needs.Text)
 		}
 	}
 }

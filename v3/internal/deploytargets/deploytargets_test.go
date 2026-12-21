@@ -236,10 +236,10 @@ func TestWhatEachFormatNeeds(t *testing.T) {
 		{"darwin", "ipa", "xcode", Project{}},
 		{"linux", "ipa", "mac", Project{}},
 		{"linux", "ipa", "mac", Project{Native: true}},
-		{"linux", "dmg", "", Project{Native: true}},
-		{"windows", "dmg", "", Project{Native: true}},
+		{"linux", "dmg", "docker", Project{Native: true}},
+		{"windows", "dmg", "mac", Project{Native: true}},
 		{"windows", "dmg", "mac", Project{}},
-		{"darwin", "deb", "", Project{Native: true}},
+		{"darwin", "deb", "docker", Project{Native: true}},
 		{"windows", "aab", "java android-sdk android-ndk", Project{}},
 	} {
 		if got := tools(tc.host, tc.format, tc.project); got != tc.want {

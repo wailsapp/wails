@@ -100,14 +100,9 @@ func TestToolsBuildAsWakePlansTheProject(t *testing.T) {
 	t.Setenv("CGO_ENABLED", "") // the default is what a project that says nothing gets
 	mode, pureGo, ok := plannedBackend(nativeToolProject(t, ""))
 	require.True(t, ok)
-	// A native project that says nothing needs no C on Linux or macOS.
-	if runtime.GOOS == "linux" || runtime.GOOS == "darwin" {
-		assert.Equal(t, "0", mode)
-		assert.True(t, pureGo)
-	} else {
-		assert.Equal(t, "1", mode)
-		assert.False(t, pureGo)
-	}
+	// A native project that says nothing builds with cgo, as a webview project does.
+	assert.Equal(t, "1", mode)
+	assert.False(t, pureGo)
 	declared := nativeToolProject(t, "build:\n  environment:\n    CGO_ENABLED: \"0\"\n")
 	mode, pureGo, ok = plannedBackend(declared)
 	require.True(t, ok)

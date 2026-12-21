@@ -431,8 +431,7 @@ func (r Report) Lacks(id string) bool {
 type Project struct {
 	// RuntimeRoot says an AppImage has a Linux to take GTK from.
 	RuntimeRoot bool
-	// Native says the project draws its own windows, whose Linux and macOS builds
-	// need no C.
+	// Native says the project draws its own windows with FluidUI.
 	Native bool
 	// NSIS says the project's Windows installer asks for what only NSIS makes: a
 	// script of its own, NSIS defines or another language. Otherwise the installer
@@ -470,9 +469,6 @@ func Needs(report Report, host, format string, project Project) []Missing {
 	case "darwin", "linux":
 		switch {
 		case host == target:
-		case project.Native:
-			// Wake builds it with Go alone on every system, and makes its app bundle
-			// and disk image in Go too.
 		case host == "windows":
 			// Wake's containers do not run on a Windows host.
 			if target == "darwin" {

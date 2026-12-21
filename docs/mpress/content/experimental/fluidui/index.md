@@ -49,29 +49,29 @@ xcode-select --install
 Nothing else. No C compiler.
 
 [Linux]
-GTK 4: on Ubuntu or Debian, `libgtk-4-1`, which a desktop already has.
+A C compiler, `pkg-config`, and the GTK 4 and WebKitGTK 6.0 development packages. On
+Ubuntu or Debian:
 
-`wails3` installs with or without a C compiler. `wails3 build`, `wails3 dev` and
-Constructor build your projects with Go alone, with no C compiler or development
-packages.
+```sh
+sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev
+```
 
-A plain `go build` or `go vet` does the same only with the experimental `fluidui` tag.
-Without it, on a machine with a C compiler, it picks the cgo backend and stops with a
-pkg-config error such as `Package 'webkitgtk-6.0' not found`. Use `go build -tags fluidui .`,
-or the editor settings a new project comes with (`.vscode/` and `.zed/`).
+`wails3 doctor` lists them for your distribution.
 
-WebKitGTK 6.0 (`libwebkitgtk-6.0-4`) is needed only by an application that opens a
-webview, and one that does without it stops and says what to install.
-
-A project that imports a package written with cgo needs `CGO_ENABLED: "1"` under
-`build: environment:` in `wails.yaml`, and then a C compiler and the GTK 4 and WebKitGTK
-development packages. `wails3 doctor` lists those for your distribution, and in a FluidUI
-project marks them not needed.
-
-GPU windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects. A plain
-`go build -tags gtk3` can only show pkg-config's own message if GTK 3 is missing.
+GPU windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects.
 
 @end
+
+`wails3 build`, `wails3 dev` and Constructor build your projects with cgo on macOS and Linux,
+as they do a web project, and without it on Windows. Building for another system works as it
+does for a web project, with Docker or Podman: Constructor's **Tools** tab says what is missing.
+
+A plain `go build` works too.
+
+To build without cgo, with no C compiler or development packages, set `CGO_ENABLED: "0"`
+under `build: environment:` in `wails.yaml`. A macOS or Linux build then uses the Go-only
+backend, which also builds for those systems from any other without a container. A project
+that imports a package written with cgo can't do that.
 
 ### Phones and tablets
 

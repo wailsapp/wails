@@ -76,10 +76,6 @@ func checkPlatformDependencies(result map[string]string, ok *bool, native bool) 
 		case !dep.Installed:
 			if dep.Optional {
 				status = "[Optional] "
-			} else if native {
-				// A native project is built with Go alone and run on GTK 4, so the
-				// development packages are for builds that import cgo packages.
-				status = notNeededNative
 			} else {
 				*ok = false
 			}
@@ -95,7 +91,7 @@ func checkPlatformDependencies(result map[string]string, ok *bool, native bool) 
 	}
 
 	if !native {
-		// A native project draws without WebKit.
+		// A native project draws without WebKit, unless it opens a webview.
 		checkWebKitSandbox(result, ok)
 	}
 

@@ -34,19 +34,14 @@ In a virtual machine with no GPU, set `WAILS_FLUIDUI_SOFTWARE=1` for `wails3 dev
 
 ## Plain go commands and editors
 
-`wails3 build`, `wails3 dev` and `wails3 shot` build this project on Linux with no C compiler
-or GTK and WebKitGTK development packages. A plain `go build`, `go vet` or gopls does the same
-with the experimental `fluidui` tag. Without it, on a machine with a C compiler, they fail
-with a pkg-config error such as `Package 'webkitgtk-6.0' not found`. Use `wails3 build`, or
-add the tag:
+`wails3 build`, `wails3 dev` and `wails3 shot` build this project with cgo on macOS and
+Linux, as a plain `go build` does: on Linux that needs a C compiler and the GTK 4 and
+WebKitGTK 6.0 development packages, which `wails3 doctor` lists. To build without cgo, set
+`CGO_ENABLED: "0"` under `build: environment:` in `wails.yaml`.
 
-```sh
-go build -tags fluidui .
-go vet -tags fluidui ./...
-```
-
-`.vscode/settings.json` and `.zed/settings.json` set it for those editors. For another
-editor, set gopls's `buildFlags` to `-tags=fluidui`, or start it with `GOFLAGS=-tags=fluidui`.
+`.vscode/settings.json` and `.zed/settings.json` give gopls the experimental `fluidui` tag,
+so the editor works without those packages too. For another editor, set gopls's
+`buildFlags` to `-tags=fluidui`, or start it with `GOFLAGS=-tags=fluidui`.
 
 ## Use the running application
 
@@ -383,7 +378,7 @@ fluidui.Keep(notes, func(all []Note) error { return store(file, all) })
 
 ## Store data
 
-`pkg/data` keeps structs in SQLite, with no SQL and no C compiler. Run `go mod tidy` after
+`pkg/data` keeps structs in SQLite, in pure Go, with no SQL. Run `go mod tidy` after
 the first import. A store's `Rows` is a `Ref` that follows every write, and `Put` and
 `Delete` are the functions a form and an action take:
 

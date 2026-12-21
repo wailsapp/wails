@@ -126,9 +126,7 @@ The resolved mode is selected independently for each executable. A declared
 `build.environment.CGO_ENABLED`, target environment or binary environment
 overrides the invoking terminal's value. Otherwise, an explicitly selected
 `purego` tag, a CLI/server program or a Windows target defaults to `0`; macOS
-and Linux GUI programs default to `1`, except that a native (FluidUI) project's
-Linux build defaults to `0` with the `purego` tag on every host; set
-`CGO_ENABLED: "1"` if it imports a package written with cgo. `--plan --json` reports each executable's
+and Linux GUI programs default to `1`. `--plan --json` reports each executable's
 resolved compiler, CGo mode and tags. Cross-compilation creates target files;
 running an incompatible desktop target still requires the appropriate host.
 
