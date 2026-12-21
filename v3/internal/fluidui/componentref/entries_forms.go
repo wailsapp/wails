@@ -150,7 +150,7 @@ var formEntries = []Entry{
 		Example: timePickerExample,
 	},
 	{
-		ID: "color-picker", Name: "Color picker",
+		ID: "color-picker", Name: "Colour picker",
 		Summary: "A colour picker chooses a colour from a saturation and brightness square and a hue slider, with a hex field and optional alpha. NewColorPicker returns a controller you turn into an element.",
 		Alt:     "A colour picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED",
 		API:     []string{"NewColorPicker", "ColorPickerOptions", "ColorPicker"},
