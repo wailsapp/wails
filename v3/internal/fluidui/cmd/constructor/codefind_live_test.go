@@ -52,8 +52,7 @@ func TestLiveCodeFind(t *testing.T) {
 			if tc.mode == "dark" {
 				// The project's theme is the design's; Constructor's own is this button. Find
 				// then opens from there, with the focus outside the editor.
-				app.click(app.widget(app.inspect(), "editor:theme"))
-				app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:theme").Text == "Light" })
+				app.chooseAppearance("Dark")
 				app.settled()
 			}
 

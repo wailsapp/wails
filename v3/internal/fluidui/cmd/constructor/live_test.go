@@ -249,6 +249,49 @@ func (a *constructorLive) showLibrary(view string) {
 	a.input(automation.InputEvent{Type: "key", Key: "enter"})
 }
 
+// pickAppearance chooses System, Light or Dark in the Appearance menu, with the keyboard
+// as a person can, and does not wait for the look to change.
+func (a *constructorLive) pickAppearance(name string) {
+	a.t.Helper()
+	a.click(a.widget(a.inspect(), "editor:theme"))
+	a.input(automation.InputEvent{Type: "key", Key: "home"})
+	for range slices.Index([]string{"System", "Light", "Dark"}, name) {
+		a.input(automation.InputEvent{Type: "key", Key: "down"})
+	}
+	a.input(automation.InputEvent{Type: "key", Key: "enter"})
+}
+
+// chooseAppearance is pickAppearance, waiting until the window has the look: the menu
+// does not say which is chosen, so this reads the colour of the window's own corner.
+func (a *constructorLive) chooseAppearance(name string) {
+	a.t.Helper()
+	a.pickAppearance(name)
+	deadline := time.Now().Add(6 * time.Second)
+	for a.chromeDark() != (name == "Dark") {
+		if time.Now().After(deadline) {
+			a.t.Fatalf("the window did not take the %s look", name)
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+}
+
+// chromeDark is whether the window's corner, which is the toolbar's, is dark.
+func (a *constructorLive) chromeDark() bool {
+	a.t.Helper()
+	a.screenshot("appearance.png")
+	file, err := os.Open(filepath.Join(a.directory, "appearance.png"))
+	if err != nil {
+		a.t.Fatal(err)
+	}
+	defer file.Close()
+	shot, err := png.Decode(file)
+	if err != nil {
+		a.t.Fatal(err)
+	}
+	r, g, b, _ := shot.At(shot.Bounds().Min.X+8, shot.Bounds().Min.Y+8).RGBA()
+	return (r+g+b)/3 < 0x8000
+}
+
 func (a *constructorLive) typeInto(w fluidui.WidgetInfo, text string) {
 	a.t.Helper()
 	a.click(w)
@@ -392,11 +435,9 @@ func (a *constructorLive) waitForSavedProject() {
 
 func (a *constructorLive) checkDarkTheme() {
 	a.t.Helper()
-	a.click(a.widget(a.inspect(), "editor:theme"))
-	a.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:theme").Text == "Light" })
+	a.chooseAppearance("Dark")
 	a.screenshot("dark.png")
-	a.click(a.widget(a.inspect(), "editor:theme"))
-	a.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:theme").Text == "Dark" })
+	a.chooseAppearance("Light")
 }
 
 func (a *constructorLive) saveVideo() {

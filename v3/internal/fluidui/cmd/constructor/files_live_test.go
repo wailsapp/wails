@@ -191,7 +191,7 @@ func (a *constructorLive) checkThemeMorph(family string) {
 		return pixel(cardPixel(shot, card, float64(shot.Bounds().Dx())/a.widget(state, "editor:chrome").Bounds.W)), pixel(shot.Bounds().Min.X+8, shot.Bounds().Min.Y+8)
 	}
 	start, chromeStart := sample(family + "-morph-start.png")
-	a.click(a.widget(state, "editor:theme"))
+	a.pickAppearance("Dark")
 	var during []color.NRGBA
 	for i := range 6 {
 		_, chrome := sample(fmt.Sprintf("%s-morph-%d.png", family, i))

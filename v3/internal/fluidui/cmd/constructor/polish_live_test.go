@@ -59,7 +59,7 @@ func TestLiveShowAppAndLaterRuns(t *testing.T) {
 	useSmallScreen(t)
 	root := newLiveProject(t, wails3)
 	app := launchProject(t, filepath.Join(root, "views", "preferences.view.json"), liveWindow(wails3)...)
-	t.Cleanup(func() { _ = exec.Command("pkill", "-f", "liverun").Run() })
+	t.Cleanup(func() { stopProcess(builtDevApp) })
 
 	desktop := frontApplication(t) != "loginwindow"
 	toFinder := func() {

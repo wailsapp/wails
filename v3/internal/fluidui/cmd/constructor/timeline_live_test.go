@@ -273,13 +273,11 @@ func TestLiveTimeline(t *testing.T) {
 	app.click(app.widget(app.inspect(), "editor:timeline-tab-record"))
 
 	// Dark, while there is something to see.
-	app.click(app.widget(app.inspect(), "editor:theme"))
-	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:theme").Text == "Light" })
+	app.chooseAppearance("Dark")
 	app.settled()
 	time.Sleep(800 * time.Millisecond) // The look eases across, and settled watches positions.
 	app.screenshot("timeline-dark.png")
-	app.click(app.widget(app.inspect(), "editor:theme"))
-	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:theme").Text == "Dark" })
+	app.chooseAppearance("Light")
 
 	// An agent gets the same records. Saving reads them from the panel.
 	saved := filepath.Join(t.TempDir(), "sent-by-a-tester.jsonl")
@@ -468,8 +466,7 @@ func TestLiveTimelineFullBuffer(t *testing.T) {
 	state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return strings.Contains(timelineText(s), " of ") })
 	t.Logf("filter: %v, %s", time.Since(began).Round(time.Millisecond), timelineText(state))
 
-	app.click(app.widget(app.inspect(), "editor:theme"))
-	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:theme").Text == "Light" })
+	app.chooseAppearance("Dark")
 	time.Sleep(800 * time.Millisecond)
 	app.screenshot("timeline-full-dark.png")
 

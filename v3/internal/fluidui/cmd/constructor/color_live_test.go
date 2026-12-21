@@ -65,7 +65,7 @@ func TestLiveConstructorColorPicker(t *testing.T) {
 	app.waitFor(func(s []fluidui.WidgetInfo) bool {
 		return findConstructorWidget(s, "property:value:hex").Text == "#e879f980"
 	})
-	app.click(app.widget(app.inspect(), "editor:theme"))
+	app.chooseAppearance("Dark")
 	app.click(app.widget(app.inspect(), "property:value:swatch"))
 	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "property:value:sv").Focused })
 	app.screenshot("color-picker-dark.png")

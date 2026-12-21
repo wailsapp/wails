@@ -86,7 +86,7 @@ func TestLiveLinuxRunsAndPackage(t *testing.T) {
 	liveLimit = 12 * time.Minute
 	root := newLiveProject(t, wails3)
 	app := launchProject(t, filepath.Join(root, "views", "preferences.view.json"), liveWindow(wails3)...)
-	t.Cleanup(func() { _ = exec.Command("pkill", "-f", "liverun").Run() })
+	t.Cleanup(func() { stopProcess(builtDevApp) })
 
 	// The first Run opens behind Constructor, as its rebuilds do.
 	constructor := appWindow(t, "^Constructor")
