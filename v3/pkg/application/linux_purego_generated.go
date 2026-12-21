@@ -47,6 +47,7 @@ var (
 	_native_g_object_new_with_properties                                func(uint64, uint32, uintptr, uintptr) uintptr
 	_native_g_object_ref                                                func(uintptr) uintptr
 	_native_g_object_ref_sink                                           func(uintptr) uintptr
+	_native_g_object_run_dispose                                        func(uintptr)
 	_native_g_object_set_data                                           func(uintptr, string, uintptr)
 	_native_g_object_unref                                              func(uintptr)
 	_native_g_quark_from_static_string                                  func(uintptr) uint32
@@ -117,6 +118,7 @@ var (
 	_native_gtk_box_append                                              func(uintptr, uintptr)
 	_native_gtk_box_new                                                 func(int32, int32) uintptr
 	_native_gtk_box_prepend                                             func(uintptr, uintptr)
+	_native_gtk_box_remove                                              func(uintptr, uintptr)
 	_native_gtk_button_new_with_label                                   func(string) uintptr
 	_native_gtk_button_new_with_mnemonic                                func(string) uintptr
 	_native_gtk_css_provider_load_from_data                             func(uintptr, string, int64)
@@ -184,6 +186,7 @@ var (
 	_native_gtk_widget_get_display                                      func(uintptr) uintptr
 	_native_gtk_widget_get_height                                       func(uintptr) int32
 	_native_gtk_widget_get_native                                       func(uintptr) uintptr
+	_native_gtk_widget_get_parent                                       func(uintptr) uintptr
 	_native_gtk_widget_get_realized                                     func(uintptr) int32
 	_native_gtk_widget_get_width                                        func(uintptr) int32
 	_native_gtk_widget_grab_focus                                       func(uintptr) int32
@@ -219,6 +222,7 @@ var (
 	_native_gtk_window_set_decorated                                    func(uintptr, int32)
 	_native_gtk_window_set_default_size                                 func(uintptr, int32, int32)
 	_native_gtk_window_set_default_widget                               func(uintptr, uintptr)
+	_native_gtk_window_set_focus                                        func(uintptr, uintptr)
 	_native_gtk_window_set_modal                                        func(uintptr, int32)
 	_native_gtk_window_set_resizable                                    func(uintptr, int32)
 	_native_gtk_window_set_title                                        func(uintptr, string)
@@ -309,6 +313,7 @@ func registerGeneratedNativeFunctions() {
 	register(&_native_g_object_new_with_properties, libGObject, "g_object_new_with_properties")
 	register(&_native_g_object_ref, libGObject, "g_object_ref")
 	register(&_native_g_object_ref_sink, libGObject, "g_object_ref_sink")
+	register(&_native_g_object_run_dispose, libGObject, "g_object_run_dispose")
 	register(&_native_g_object_set_data, libGObject, "g_object_set_data")
 	register(&_native_g_object_unref, libGObject, "g_object_unref")
 	register(&_native_g_quark_from_static_string, libGLib, "g_quark_from_static_string")
@@ -379,6 +384,7 @@ func registerGeneratedNativeFunctions() {
 	register(&_native_gtk_box_append, libGtk, "gtk_box_append")
 	register(&_native_gtk_box_new, libGtk, "gtk_box_new")
 	register(&_native_gtk_box_prepend, libGtk, "gtk_box_prepend")
+	register(&_native_gtk_box_remove, libGtk, "gtk_box_remove")
 	register(&_native_gtk_button_new_with_label, libGtk, "gtk_button_new_with_label")
 	register(&_native_gtk_button_new_with_mnemonic, libGtk, "gtk_button_new_with_mnemonic")
 	register(&_native_gtk_css_provider_load_from_data, libGtk, "gtk_css_provider_load_from_data")
@@ -446,6 +452,7 @@ func registerGeneratedNativeFunctions() {
 	register(&_native_gtk_widget_get_display, libGtk, "gtk_widget_get_display")
 	register(&_native_gtk_widget_get_height, libGtk, "gtk_widget_get_height")
 	register(&_native_gtk_widget_get_native, libGtk, "gtk_widget_get_native")
+	register(&_native_gtk_widget_get_parent, libGtk, "gtk_widget_get_parent")
 	register(&_native_gtk_widget_get_realized, libGtk, "gtk_widget_get_realized")
 	register(&_native_gtk_widget_get_width, libGtk, "gtk_widget_get_width")
 	register(&_native_gtk_widget_grab_focus, libGtk, "gtk_widget_grab_focus")
@@ -481,6 +488,7 @@ func registerGeneratedNativeFunctions() {
 	register(&_native_gtk_window_set_decorated, libGtk, "gtk_window_set_decorated")
 	register(&_native_gtk_window_set_default_size, libGtk, "gtk_window_set_default_size")
 	register(&_native_gtk_window_set_default_widget, libGtk, "gtk_window_set_default_widget")
+	register(&_native_gtk_window_set_focus, libGtk, "gtk_window_set_focus")
 	register(&_native_gtk_window_set_modal, libGtk, "gtk_window_set_modal")
 	register(&_native_gtk_window_set_resizable, libGtk, "gtk_window_set_resizable")
 	register(&_native_gtk_window_set_title, libGtk, "gtk_window_set_title")
@@ -740,6 +748,11 @@ func g_object_ref(p0 uintptr) uintptr {
 //go:uintptrescapes
 func g_object_ref_sink(p0 uintptr) uintptr {
 	return _native_g_object_ref_sink(p0)
+}
+
+//go:uintptrescapes
+func g_object_run_dispose(p0 uintptr) {
+	_native_g_object_run_dispose(p0)
 }
 
 //go:uintptrescapes
@@ -1093,6 +1106,11 @@ func gtk_box_prepend(p0 uintptr, p1 uintptr) {
 }
 
 //go:uintptrescapes
+func gtk_box_remove(p0 uintptr, p1 uintptr) {
+	_native_gtk_box_remove(p0, p1)
+}
+
+//go:uintptrescapes
 func gtk_button_new_with_label(p0 string) uintptr {
 	return _native_gtk_button_new_with_label(p0)
 }
@@ -1428,6 +1446,11 @@ func gtk_widget_get_native(p0 uintptr) uintptr {
 }
 
 //go:uintptrescapes
+func gtk_widget_get_parent(p0 uintptr) uintptr {
+	return _native_gtk_widget_get_parent(p0)
+}
+
+//go:uintptrescapes
 func gtk_widget_get_realized(p0 uintptr) int32 {
 	return _native_gtk_widget_get_realized(p0)
 }
@@ -1600,6 +1623,11 @@ func gtk_window_set_default_size(p0 uintptr, p1 int32, p2 int32) {
 //go:uintptrescapes
 func gtk_window_set_default_widget(p0 uintptr, p1 uintptr) {
 	_native_gtk_window_set_default_widget(p0, p1)
+}
+
+//go:uintptrescapes
+func gtk_window_set_focus(p0 uintptr, p1 uintptr) {
+	_native_gtk_window_set_focus(p0, p1)
 }
 
 //go:uintptrescapes

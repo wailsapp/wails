@@ -584,8 +584,33 @@ func widgetSetVisible(widget pointer, hidden bool) {
 	gtk_widget_set_visible(uintptr(widget), gbool(!hidden))
 }
 
+// releaseWebview disposes the webview of a window that closes. GTK4's
+// gtk_window_destroy does not dispose the child widgets, and windowNew keeps a
+// reference to the window, so the WebKitWebView and its processes would stay
+// alive. See #6505.
+func (w *linuxWebviewWindow) releaseWebview() {
+	webview := uintptr(w.webview)
+	if webview == 0 {
+		return
+	}
+	w.webview = nilPointer
+	// Stop active loads before destroying the view so outstanding custom
+	// scheme requests release their native references and cancel their handlers.
+	webkit_web_view_stop_loading(webview)
+	// The window holds a strong reference to its focus widget, which is the
+	// webview once the page has had focus. Only disposing the window drops it.
+	gtk_window_set_focus(uintptr(w.window), 0)
+	gtk_window_set_default_widget(uintptr(w.window), 0)
+	g_object_ref(webview)
+	if parent := gtk_widget_get_parent(webview); parent != 0 {
+		gtk_box_remove(parent, webview)
+	}
+	g_object_run_dispose(webview)
+	g_object_unref(webview)
+}
+
 func (w *linuxWebviewWindow) close() {
-	webkit_web_view_stop_loading(uintptr(w.webview))
+	w.releaseWebview()
 	gtk_window_destroy(uintptr(w.window))
 	getNativeApplication().unregisterWindow(windowPointer(w.window))
 }
@@ -668,12 +693,12 @@ func getMousePosition() (int, int, *Screen) {
 }
 
 func (w *linuxWebviewWindow) destroy() {
-	webkit_web_view_stop_loading(uintptr(w.webview))
 	w.parent.markAsDestroyed()
 	if w.gtkmenu != nilPointer {
 		// GTK4: Different menu destruction
 		w.gtkmenu = nilPointer
 	}
+	w.releaseWebview()
 	gtk_window_destroy(uintptr(w.window))
 }
 
