@@ -102,7 +102,10 @@ func TestLiveCanvasFrames(t *testing.T) {
 					})
 					app.settled()
 					app.screenshot(fmt.Sprintf("%s-%s.png", name, level[:len(level)-1]))
-					app.click(app.widget(state, "design-hit:content"))
+					// On the page's own padding, at its left edge: its middle can be where the
+					// selected control's pins have their mark, which a press there takes.
+					content := app.widget(state, "design-hit:content").Bounds
+					app.input(automation.InputEvent{Type: "click", X: content.X + 8, Y: content.Y + content.H/2})
 					app.waitFor(func(s []fluidui.WidgetInfo) bool {
 						return findConstructorWidget(s, "inspector:type").Text == "page · content"
 					})

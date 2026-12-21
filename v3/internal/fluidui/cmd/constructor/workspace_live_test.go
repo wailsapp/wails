@@ -106,6 +106,9 @@ func (a *constructorLive) tab(state []fluidui.WidgetInfo, panel string) fluidui.
 func (a *constructorLive) stripGrip(state []fluidui.WidgetInfo, tab fluidui.WidgetInfo) fluidui.WidgetInfo {
 	a.t.Helper()
 	group, panel, _ := strings.Cut(tab.ID, "::tab:")
+	if !hasWidget(state, "panel-view:"+panel) {
+		return tab // named by its own header, which the tests do not need the place of
+	}
 	view := a.widget(state, "panel-view:"+panel)
 	menu := a.widget(state, group+"::menu")
 	if menu.Bounds.X-(view.Bounds.X+view.Bounds.W) < 8 {

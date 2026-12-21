@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/automation"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -136,12 +137,18 @@ func TestLiveCodeStage(t *testing.T) {
 	app := launchProject(t, filepath.Join(root, "views", "preferences.view.json"), liveWindow(wails3)...)
 	app.settled()
 	app.showStage("code")
-	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "code:source") && hasWidget(s, "files:row:0") })
+	state := app.waitFor(func(s []fluidui.WidgetInfo) bool {
+		return hasWidget(s, "code:source") && findConstructorWidget(s, "files:tree::rows").Bounds.H > 24
+	})
 	if source := app.widget(state, "code:source").Bounds; source.H < 300 {
 		t.Fatalf("the editor is %v high", source.H)
 	}
 	app.screenshot("code-stage.png")
-	app.click(app.widget(state, "files:row:0")) // main.go sorts first
+	// The tree paints its rows itself, folders first, so main.go is reached with the keys:
+	// from the last row, wails.yaml, README.md and then main.go are the three at the end.
+	rows := app.widget(state, "files:tree::rows").Bounds
+	app.input(automation.InputEvent{Type: "click", X: rows.X + rows.W/2, Y: rows.Y + 12})
+	app.input(automation.InputEvent{Type: "key", Key: "end"}, automation.InputEvent{Type: "key", Key: "up"}, automation.InputEvent{Type: "key", Key: "up"}, automation.InputEvent{Type: "key", Key: "enter"})
 	app.waitFor(func(s []fluidui.WidgetInfo) bool {
 		return strings.Contains(findConstructorWidget(s, "code:source").Text, "package main")
 	})
