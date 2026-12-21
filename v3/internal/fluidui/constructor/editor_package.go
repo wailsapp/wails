@@ -7,6 +7,7 @@ import (
 	_ "image/gif"
 	_ "image/jpeg"
 	"image/png"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -470,7 +471,41 @@ func manifestProject(document map[string]any) deploytargets.Project {
 	defines, _ := nsis("defines").(map[string]any)
 	template, _ := nsis("template").(string)
 	project.NSIS = template != "" || len(defines) > 0 || language != "" && !strings.EqualFold(language, "English")
+	project.GoOnly = goOnlySystems(document)
 	return project
+}
+
+// goOnlySystems are the desktop systems a project builds without cgo. A target's own
+// environment replaces the build's, as it does in Wake's planner; of a system's targets,
+// the first that sets an environment speaks for it.
+func goOnlySystems(document map[string]any) map[string]bool {
+	off := func(environment any) (bool, bool) {
+		values, ok := environment.(map[string]any)
+		if !ok {
+			return false, false
+		}
+		cgo, set := values["CGO_ENABLED"]
+		return set && fmt.Sprint(cgo) == "0", true
+	}
+	build, _ := placeValue(document, deploytargets.Place{Block: []string{"build"}, Key: "environment"})
+	buildOff, _ := off(build)
+	targets, _ := document["targets"].(map[string]any)
+	names := slices.Sorted(maps.Keys(targets))
+	systems := map[string]bool{}
+	for _, system := range []string{"darwin", "linux"} {
+		systems[system] = buildOff
+		for _, name := range names {
+			if !strings.HasPrefix(name, system+"/") {
+				continue
+			}
+			target, _ := targets[name].(map[string]any)
+			if isOff, set := off(target["environment"]); set {
+				systems[system] = isOff
+				break
+			}
+		}
+	}
+	return systems
 }
 
 // openRow is the end of a row, which opens a page of settings.

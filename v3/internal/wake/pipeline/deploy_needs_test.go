@@ -56,27 +56,33 @@ func TestDeployTargetsNeedWhatThePlannerRefuses(t *testing.T) {
 			for _, host := range []string{"darwin", "windows", "linux"} {
 				for _, config := range configs {
 					for _, native := range []bool{false, true} {
-						// For a native project the planner lets an installer or an AppImage it cannot
-						// make stand down when it comes to run, and Constructor still says what is
-						// missing: the two differ there on purpose.
-						if native && (format.Name == "nsis" || format.Name == "appimage") {
-							continue
-						}
-						project := testConfig(t)
-						project.Project.Native = native
-						if runtimeRoot {
-							project.Package.Linux.AppImage.RuntimeRoot = "target-linux-root"
-						}
-						selected := manifest.ProfileTarget{Target: format.Platform + "/" + targets[format.Platform], Formats: []string{format.Name}}
-						if format.Platform == "ios" {
-							selected.Destination = "device"
-						}
-						project.Selected = manifest.Profile{Name: "needs", Targets: []manifest.ProfileTarget{selected}}
-						capabilities := NewHostCapabilitiesWithFacts(host, "amd64", config.tools, nil, config.facts)
-						_, err := PlanBuildForHost(project, Request{Verb: "build"}, capabilities)
-						needs := deploytargets.Needs(hostReport(host, config.tools, config.facts), host, format.Name, deploytargets.Project{RuntimeRoot: runtimeRoot, Native: native})
-						if (err == nil) != (len(needs) == 0) {
-							t.Errorf("%s on %s with %v, native %v: the planner says %v, Constructor says %+v", format.Name, host, config.tools, native, err, needs)
+						for _, goOnly := range []bool{false, true} {
+							// For a native project the planner lets an installer or an AppImage it cannot
+							// make stand down when it comes to run, and Constructor still says what is
+							// missing: the two differ there on purpose.
+							if native && (format.Name == "nsis" || format.Name == "appimage") {
+								continue
+							}
+							project := testConfig(t)
+							project.Project.Native = native
+							if goOnly {
+								project.Targets.Darwin.ARM64.Environment = map[string]string{"CGO_ENABLED": "0"}
+								project.Targets.Linux.AMD64.Environment = map[string]string{"CGO_ENABLED": "0"}
+							}
+							if runtimeRoot {
+								project.Package.Linux.AppImage.RuntimeRoot = "target-linux-root"
+							}
+							selected := manifest.ProfileTarget{Target: format.Platform + "/" + targets[format.Platform], Formats: []string{format.Name}}
+							if format.Platform == "ios" {
+								selected.Destination = "device"
+							}
+							project.Selected = manifest.Profile{Name: "needs", Targets: []manifest.ProfileTarget{selected}}
+							capabilities := NewHostCapabilitiesWithFacts(host, "amd64", config.tools, nil, config.facts)
+							_, err := PlanBuildForHost(project, Request{Verb: "build"}, capabilities)
+							needs := deploytargets.Needs(hostReport(host, config.tools, config.facts), host, format.Name, deploytargets.Project{RuntimeRoot: runtimeRoot, Native: native, GoOnly: map[string]bool{"darwin": goOnly, "linux": goOnly}})
+							if (err == nil) != (len(needs) == 0) {
+								t.Errorf("%s on %s with %v, native %v, Go only %v: the planner says %v, Constructor says %+v", format.Name, host, config.tools, native, goOnly, err, needs)
+							}
 						}
 					}
 				}

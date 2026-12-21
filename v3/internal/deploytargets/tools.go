@@ -437,6 +437,9 @@ type Project struct {
 	// script of its own, NSIS defines or another language. Otherwise the installer
 	// is made in Go.
 	NSIS bool
+	// GoOnly holds the systems the project builds without cgo (CGO_ENABLED: "0"). Go
+	// alone builds macOS and Linux that way, from any computer.
+	GoOnly map[string]bool
 }
 
 // Missing is what stops something being made here.
@@ -468,7 +471,7 @@ func Needs(report Report, host, format string, project Project) []Missing {
 	switch target {
 	case "darwin", "linux":
 		switch {
-		case host == target:
+		case host == target, project.GoOnly[target]:
 		case host == "windows":
 			// Wake's containers do not run on a Windows host.
 			if target == "darwin" {
