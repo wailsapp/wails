@@ -127,7 +127,9 @@ func BuildWidgetsWithOptions(window *Window, parent string, options RenderOption
 	if window.Root.Style["background"] == "" && window.Root.Style["background-color"] == "" {
 		root.Surface.Fill.Color = b.theme().Background
 	}
-	if window.Root.Style["border"] == "" {
+	// On the canvas a hairline marks where the page ends. A running window has its own
+	// edge, and a phone none, so there the page carries only the border it asks for.
+	if options.Design && window.Root.Style["border"] == "" {
 		root.Surface.BorderWidth = 1
 		root.Surface.Border.Color = b.theme().Border
 	}

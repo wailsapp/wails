@@ -522,3 +522,26 @@ func TestColorTokensAreTheThemeColors(t *testing.T) {
 		}
 	}
 }
+
+// A running window ends at its own edge, so the page draws none; the canvas marks it.
+func TestOnlyTheCanvasOutlinesThePage(t *testing.T) {
+	theme := fluidui.NeutralLight()
+	for _, design := range []bool{false, true} {
+		root := &Node{ID: "root", Type: "page"}
+		widgets, _, err := BuildWidgetsWithOptions(&Window{ID: "w", Root: root, Width: 100, Height: 100}, "", RenderOptions{Theme: &theme, Design: design})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := widgets[0].Surface.BorderWidth; (got != 0) != design {
+			t.Errorf("design=%v: border %v", design, got)
+		}
+	}
+	root := &Node{ID: "root", Type: "page", Style: map[string]string{"border": "2px solid #123456"}}
+	widgets, _, err := BuildWidgetsWithOptions(&Window{ID: "w", Root: root, Width: 100, Height: 100}, "", RenderOptions{Theme: &theme})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := widgets[0].Surface.BorderWidth; got != 2 {
+		t.Errorf("an asked-for border is %v wide", got)
+	}
+}
