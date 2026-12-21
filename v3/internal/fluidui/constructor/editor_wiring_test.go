@@ -473,7 +473,7 @@ func TestAltClickingALineRemovesItAndUndoBringsItBack(t *testing.T) {
 
 func TestJoiningPinsIsTheInspectorsEdit(t *testing.T) {
 	e, _, _ := wiringEditor(t)
-	e.Document.Select("save", false)
+	e.Document.Select("wired", false)
 	e.inspectorDirty = true
 	settleWiring(t, e)
 	pins := e.componentPins("save")
@@ -531,7 +531,7 @@ func TestARefusedWireChangesNothing(t *testing.T) {
 
 func TestDraggingFromAPinOnTheCanvasMakesAWire(t *testing.T) {
 	e, _, _ := wiringEditor(t)
-	e.Document.Select("save", false)
+	e.Document.Select("wired", false)
 	e.revealed = "save"
 	settleWiring(t, e)
 	tray := openPins(t, e)
@@ -637,7 +637,7 @@ func openPins(t *testing.T, e *Editor) *pinTray {
 
 func TestPinsAreAMarkUntilThePointerIsOnThem(t *testing.T) {
 	e, _, _ := wiringEditor(t)
-	e.Document.Select("save", false)
+	e.Document.Select("wired", false)
 	settleWiring(t, e)
 	tray := openPins(t, e)
 	away := editorBounds(t, e, canvasScroll)
@@ -724,7 +724,7 @@ func TestPinsAreOnlyOutWhereTheyAreWanted(t *testing.T) {
 	if tray := e.shownTray(); tray != nil {
 		t.Fatalf("the page has pins out: %+v", tray.id)
 	}
-	e.Document.Select("save", false)
+	e.Document.Select("wired", false)
 	if tray := e.shownTray(); tray == nil || tray.id != "save" {
 		t.Fatal("the selection has none")
 	}
@@ -879,5 +879,29 @@ func TestAWireLeavesFromTheMiddleOfItsControl(t *testing.T) {
 		if right, want := page.X+(source.box.X+source.box.W)*zoom, outer.X+outer.W; math.Abs(right-want) > .5 {
 			t.Errorf("%s: the wire leaves from %.1f, the field ends at %.1f", id, right, want)
 		}
+	}
+}
+
+// A component's pins have a mark beside it, joined to it by a bridge that the pointer
+// can cross. The bridge starts where the component ends, which is the middle of its east
+// handle, so the handle was half under it, and a press on its middle went to the pins.
+func TestThePinsBridgeLeavesTheResizeHandlesToTheirDrag(t *testing.T) {
+	e, _, _ := wiringEditor(t)
+	// The test's fonts give a button no width of its own.
+	if err := e.Document.Update("wired", "Size", func(n *viewdoc.Node) { n.Style = map[string]string{"width": "90px", "height": "32px"} }); err != nil {
+		t.Fatal(err)
+	}
+	e.Document.Select("wired", false)
+	settleWiring(t, e)
+	if tray := e.shownTray(); tray == nil || tray.bridge.W <= 0 {
+		t.Fatalf("the test needs a mark with a bridge: %+v", tray)
+	}
+	handle := editorBounds(t, e, "design-resize:e")
+	x, y := handle.X+handle.W/2, handle.Y+handle.H/2
+	e.UI.PointerMove(x, y)
+	e.UI.PointerDown(x, y)
+	defer e.UI.PointerUp(x, y)
+	if !e.resizing() {
+		t.Fatal("a press on the middle of the east handle did not take hold of it")
 	}
 }

@@ -625,10 +625,21 @@ func (e *Editor) nodePinAt(x, y float64) int {
 func (e *Editor) wiringPinsHit(x, y float64) bool {
 	shows := e.canvasShows()
 	x, y = x+shows.X, y+shows.Y
-	if tray := e.shownTray(); tray != nil && (tray.card.Contains(x, y) || tray.bridge.Contains(x, y)) {
+	if tray := e.shownTray(); tray != nil && (tray.card.Contains(x, y) || tray.bridge.Contains(x, y) && !e.onResizeHandle(x, y)) {
 		return true
 	}
 	return e.nodePinAt(x, y) >= 0
+}
+
+// onResizeHandle is a point on one of the selection's handles, which the bridge from a
+// component to its mark crosses, and which a press there has to be left to.
+func (e *Editor) onResizeHandle(x, y float64) bool {
+	for _, handle := range resizeHandles {
+		if e.handleNow(handle.x, handle.y).Contains(x, y) {
+			return true
+		}
+	}
+	return false
 }
 
 // pinAt finds the pin a press takes hold of.
