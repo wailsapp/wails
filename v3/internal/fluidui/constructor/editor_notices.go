@@ -28,7 +28,8 @@ func (e *Editor) mountNotices() error {
 
 // hint is whether a Status is only a hint, which is not worth a toast.
 func (e *Editor) hint(status string) bool {
-	if e.wiring.hinted || status == designHint {
+	// "Updated" follows any change that went through: the change itself shows it.
+	if e.wiring.hinted || status == designHint || status == "Updated" {
 		return true
 	}
 	for _, s := range []stage{stageCode, stageTest, stageDeploy, stageComponent} {
