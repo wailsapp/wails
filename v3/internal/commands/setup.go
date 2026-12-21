@@ -139,6 +139,9 @@ func (e errWindowFailed) Unwrap() error { return e.error }
 // runSetupProgram runs the native wizard as Constructor runs: go run, with the
 // toolkit's build settings for this system.
 func runSetupProgram(directory string, environment []string, arguments ...string) error {
+	if err := compileWithProgress(directory, environment, arguments); err != nil {
+		return fmt.Errorf("the native setup wizard: %w", err)
+	}
 	cmd := exec.Command("go", slices.Concat([]string{"run"}, constructorTags(runtime.GOOS), arguments)...)
 	cmd.Dir = directory
 	cmd.Env = slices.Concat(os.Environ(), environment, constructorBuild(runtime.GOOS))

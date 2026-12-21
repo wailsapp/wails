@@ -13,6 +13,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/debug"
 	"github.com/wailsapp/wails/v3/internal/templates"
+	"github.com/wailsapp/wails/v3/internal/term"
 	"github.com/wailsapp/wails/v3/internal/viewgen"
 )
 
@@ -251,12 +252,41 @@ func runConstructor(directory string, environment []string, arguments ...string)
 	if err := checkConstructorCompiler(runtime.GOOS, exec.LookPath, xcodeTools); err != nil {
 		return err
 	}
+	if err := compileWithProgress(directory, environment, arguments); err != nil {
+		return fmt.Errorf("run Constructor: %w", err)
+	}
 	cmd := exec.Command("go", slices.Concat([]string{"run"}, constructorTags(runtime.GOOS), arguments)...)
 	cmd.Dir = directory
 	cmd.Env = slices.Concat(os.Environ(), environment, constructorBuild(runtime.GOOS))
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	if err := cmd.Run(); err != nil {
 		return fmt.Errorf("run Constructor: %w", err)
+	}
+	return nil
+}
+
+// compileWithProgress compiles what go run is about to run, under a spinner, so that
+// the minute a first run takes shows that something is happening. go run then finds
+// everything in the build cache. arguments are go run's: build flags, the package,
+// then the program's own. Nothing is drawn unless stdout is a terminal.
+func compileWithProgress(directory string, environment []string, arguments []string) error {
+	end := 0
+	for end < len(arguments) && strings.HasPrefix(arguments[end], "-") {
+		end++
+	}
+	if end >= len(arguments) {
+		return nil
+	}
+	build := slices.Concat([]string{"build", "-o", os.DevNull}, constructorTags(runtime.GOOS), arguments[:end+1])
+	cmd := exec.Command("go", build...)
+	cmd.Dir = directory
+	cmd.Env = slices.Concat(os.Environ(), environment, constructorBuild(runtime.GOOS))
+	spinner := term.StartSpinner("Compiling, which takes a minute the first time")
+	output, err := cmd.CombinedOutput()
+	term.StopSpinner(spinner)
+	if err != nil {
+		os.Stderr.Write(output)
+		return err
 	}
 	return nil
 }
