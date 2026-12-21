@@ -37,9 +37,9 @@ func transition() fluidui.Element {
 | `TransitionBlur` | Fades and blurs | `Blur`, up to 64 pixels |
 | `TransitionWipe` | A straight edge crosses it | `Angle`, `Softness` |
 | `TransitionIris` | A circle closes on the centre | `Softness` |
-| `TransitionDissolve` | Scatters into pixels | `Softness` |
-| `TransitionPixelate` | Blocks grow | `Softness` |
-| `TransitionRipple` | Ripples outward | `Softness` |
+| `TransitionDissolve` | Scatters into pixels | `Distance` (its strength, 20 if zero), `Softness` |
+| `TransitionPixelate` | Blocks grow | `Distance` (its strength, 20 if zero), `Softness` |
+| `TransitionRipple` | Ripples outward | `Distance` (its strength, 20 if zero), `Softness` |
 | `TransitionNone` | Immediate | |
 | `TransitionCustom` | Your shader | See below |
 
@@ -77,7 +77,7 @@ func shader() fluidui.Element {
 
 `uv` runs from 0 to 1 across the component, and `progress` from 0 when hidden to 1 when shown. `color` is the component's premultiplied colour at that point, and what you return must be premultiplied too. `params` holds the four `Parameters`, which can change without compiling anything.
 
-A shader is compiled when it is first used, which can take a moment, so the first play of a long shader can skip a few frames. `ConfigureComponentTransition` compiles it straight away and returns a compile error without changing the live effect, so call it from a button or at startup if you would rather find out early. Source is limited to 64 KiB, and a window keeps up to 32 shaders.
+A shader is compiled when it is first used, which can take a moment, so the first play of a long shader can skip a few frames. `ConfigureComponentTransition` compiles it straight away and returns a compile error without changing the live effect, so call it from a button or at startup if you would rather find out early. Source is limited to 64 KiB, and up to 32 compiled shaders are kept at a time.
 
 A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so `wails3 shot` shows the component at the end of its transition.
 

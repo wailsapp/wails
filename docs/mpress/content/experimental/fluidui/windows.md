@@ -65,7 +65,7 @@ func main() {
 
 `NewFluidUIWindow` works before `app.Run` and at any time after it, as the **One more window**
 button shows. What it returns is a Wails window, so `SetTitle`, `Close` and the rest of
-its API are there, as `wails3 docs` describes, and `app.Window.GetByName` and `GetAll` find
+its API are there, as for any Wails window, and `app.Window.GetByName` and `GetAll` find
 it. Give it a `Name` to look it up by. `FluidUIWindowOptions` has the fields of
 `WebviewWindowOptions` that do not need a web page, with the same names and defaults:
 `MinWidth`, `X`, `Frameless`, `Mac` and so on. The default size is Wails's 800 by 600.

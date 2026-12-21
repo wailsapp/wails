@@ -24,8 +24,8 @@ wails3 package
 This makes a `.app` and a `.dmg` on macOS, the `.exe` and an installer on Windows, and the
 program with `.deb`, `.rpm`, Arch and AppImage packages on Linux, all in `bin/`. The `.app` and
 `.dmg` take the project's product name. A package this computer cannot make is skipped with
-the reason, and the rest are still made. The installer needs NSIS, and an AppImage can only be
-made on Linux.
+the reason, and the rest are still made. The installer is made in Go; it needs NSIS only if the project asks for what only NSIS
+does, such as its own installer script. An AppImage can only be made on Linux.
 
 ### Choose package formats
 

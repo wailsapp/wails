@@ -15,7 +15,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 init -n <name> -t fluid-components` | Create the component gallery: [every component](/experimental/fluidui/components/), live, in Go you can copy from |
 | `wails3 init -n <name> -t demo-notes` | Create an example: `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery` or `demo-settings`. Each comes with sample data and a README saying what to look at |
 | `wails3 init -l --json` | List the templates as JSON |
-| `wails3 docs` | Serve the documentation on this computer and open it in a browser. Add `--page <path>` for one page |
+| `wails3 docs` | Open the Wails documentation in a browser, at its first-application guide |
 | `wails3 dev` | Run with live reload, as Run does. One run per project. A rebuild keeps the app's state; `--fresh` keeps nothing, and `n` then Enter restarts once with nothing kept: see [Keep state across a rebuild](/experimental/fluidui/rebuild-state/) |
 | `wails3 build` | Build the application |
 | `wails3 package` | Make a `.app`, installer or Linux packages |

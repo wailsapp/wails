@@ -412,6 +412,6 @@ A `url` finds its file as an image component's `src` does: beside the view or in
 - **Children are not clipped.** A child that reaches a rounded corner paints over it, unless the element has `ClipContent`.
 - **Controls take colours.** A button, input and the like fill themselves, so a view reports a gradient or image on one, and asks for a container around it. In Go, a `Background` on one sits under the fill it paints.
 - **One image per paint.** A morph between two images fades the first out, shows the colour and gradient under them at the halfway point, and fades the next in. A saved morph snapshot keeps an image's fit and position, not its pixels.
-- **FluidUI windows draw all of it.** Without a GPU backend, as in `wails3 shot`, a gradient paints in full but an image is drawn once with no tiling.
+- **FluidUI windows draw all of it.** On FluidUI's CPU renderer, a gradient paints in full but an image is drawn once with no tiling.
 
 Next: [Motion](/experimental/fluidui/motion/).
