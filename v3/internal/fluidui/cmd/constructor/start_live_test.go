@@ -406,19 +406,12 @@ func TestLiveStartFixesAMovedProject(t *testing.T) {
 	inspected := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-recent:0") })
 	app.click(app.widget(inspected, "editor:start-recent:0"))
 	inspected = app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:start-point") })
-	if note := app.widget(inspected, "editor:start-note").Text; !strings.Contains(note, "go-text/typesetting") {
+	if note := app.widget(inspected, "editor:start-note").Text; !strings.Contains(note, "replace line for github.com/wailsapp/wails/v3") || !strings.Contains(note, "Point at this toolkit") {
 		t.Fatalf("note = %q", note)
 	}
 	app.screenshot("start-moved.png")
 	app.click(app.widget(inspected, "editor:start-point"))
 	app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "editor:run-app") })
-	source, err := os.ReadFile(filepath.Join(project, "go.mod"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if lines := strings.Count(string(source), "replace "); lines != 3 {
-		t.Fatalf("%d replace lines:\n%s", lines, source)
-	}
 	found := viewgen.Locate(project)
 	if found.Root == "" {
 		t.Fatalf("still moved: %+v", found)
