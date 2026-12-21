@@ -115,7 +115,7 @@ func (l lamp) fill(r *fluidui.Renderer, b fluidui.Rect, radius float64, fill col
 	if fill.A == 0 {
 		return
 	}
-	up, down := .09, .04
+	up, down := .045, .04 // on a dark surface a little light reads as a lot
 	if !r.Theme.Dark {
 		up, down = .5, .025
 	}
@@ -175,7 +175,8 @@ func (l lamp) edge(r *fluidui.Renderer, b fluidui.Rect, radius float64, near, fa
 // away from it.
 func (l lamp) raisedEdges(t fluidui.Theme, edge color.NRGBA, amount float64) (near, far color.NRGBA) {
 	if t.Dark {
-		return faded(toward(edge, l.ink, .55), .9*amount), faded(toward(edge, shadeInk, .5), .5*amount)
+		// Against dark panels a near-white rim makes every control glow: a soft one.
+		return faded(toward(edge, l.ink, .3), .5*amount), faded(toward(edge, shadeInk, .5), .5*amount)
 	}
 	return faded(l.ink, .9*amount), faded(toward(edge, shadeInk, .25), .7*amount)
 }
@@ -205,7 +206,7 @@ func (l lamp) innerShadow(r *fluidui.Renderer, b fluidui.Rect, radius, strength 
 // card is broader than a control, and the same sheen over it reads as stronger.
 func (l lamp) over(r *fluidui.Renderer, b fluidui.Rect, radius float64, edge color.NRGBA, strength float64, key bool) {
 	t, amount := r.Theme, l.amount*strength
-	sheen, shade := .07, .06
+	sheen, shade := .035, .06
 	if !t.Dark {
 		sheen, shade = .35, .03
 	}
@@ -227,7 +228,7 @@ func (l lamp) over(r *fluidui.Renderer, b fluidui.Rect, radius float64, edge col
 // sheen is a fill light on a surface already painted: its colour on the side facing
 // it, gone by the far side. On a field, below the plane, it lights the far side.
 func (l lamp) sheen(r *fluidui.Renderer, b fluidui.Rect, radius, amount float64, sunken bool) {
-	strength, angle := .07, l.angle+180
+	strength, angle := .035, l.angle+180
 	if !r.Theme.Dark {
 		strength = .3
 	}
@@ -305,7 +306,7 @@ func (g *rig) field(r *fluidui.Renderer, b fluidui.Rect, radius float64, fill, e
 	for i, l := range g.all() {
 		amount := l.amount * scale
 		l.innerShadow(r, b, radius, inner*amount)
-		lip := faded(toward(edge, l.ink, .5), .6*amount)
+		lip := faded(toward(edge, l.ink, .3), .35*amount)
 		if !t.Dark {
 			lip = faded(l.ink, amount)
 		}
@@ -337,6 +338,10 @@ func (g *rig) knob(r *fluidui.Renderer, b fluidui.Rect, ink color.NRGBA) {
 		if i > 0 {
 			far = color.NRGBA{}
 		}
-		l.edge(r, b, radius, faded(l.ink, l.amount), far)
+		lit := faded(l.ink, l.amount)
+		if r.Theme.Dark {
+			lit = faded(l.ink, .5*l.amount)
+		}
+		l.edge(r, b, radius, lit, far)
 	}
 }
