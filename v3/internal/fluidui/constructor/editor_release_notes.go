@@ -13,8 +13,8 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
-// The What's new window: the notes for this release, shown once on start and again from
-// Help. What has been shown is one line in the state folder, the notes' own hash, so a
+// The What's new window: the notes for this release, shown once on the first start
+// after an upgrade and again from Help. What has been shown is one line in the state folder, the notes' own hash, so a
 // release with new notes shows them once more and nothing needs a version number.
 
 //go:embed release-notes.md
@@ -85,8 +85,17 @@ func (e *Editor) UseReleaseNotes(show bool) {
 	if !show || n.seen() || e.tour.offering {
 		return
 	}
+	first := n.firstRun()
 	n.remember()
-	n.pending = true
+	// What's new means something only to someone who had an earlier release: a
+	// first run has the Start screen to greet it, and the notes stay in Help.
+	n.pending = !first
+}
+
+// firstRun reports whether no notes have ever been shown here.
+func (n *releaseNotesState) firstRun() bool {
+	_, err := os.Stat(n.file)
+	return n.file != "" && os.IsNotExist(err)
 }
 
 func (n *releaseNotesState) seen() bool {

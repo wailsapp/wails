@@ -14,8 +14,24 @@ func notesEditor(t *testing.T) (*Editor, string) {
 	return menuEditor(t), filepath.Join(state, ReleaseNotesSeenFile)
 }
 
+func TestReleaseNotesStayAwayOnAFirstRun(t *testing.T) {
+	e, seen := notesEditor(t)
+	e.UseReleaseNotes(true)
+	e.Tick()
+	if e.ReleaseNotesOpen() {
+		t.Fatal("What's new shown to someone with no earlier release")
+	}
+	data, err := os.ReadFile(seen)
+	if err != nil || strings.TrimSpace(string(data)) != releaseNotesID() {
+		t.Fatalf("seen file %q, %v", data, err)
+	}
+}
+
 func TestReleaseNotesShowOnceWhenUnseen(t *testing.T) {
 	e, seen := notesEditor(t)
+	if err := os.WriteFile(seen, []byte("an earlier release\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	e.UseReleaseNotes(true)
 	if e.ReleaseNotesOpen() {
 		t.Fatal("opened before the editor could draw it")
@@ -67,13 +83,16 @@ func TestReleaseNotesStayAwayWhenAHostAsksForNone(t *testing.T) {
 
 func TestReleaseNotesWaitForTheTourOffer(t *testing.T) {
 	e, seen := notesEditor(t)
+	if err := os.WriteFile(seen, []byte("an earlier release\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	e.tour.offering = true
 	e.UseReleaseNotes(true)
 	e.Tick()
 	if e.ReleaseNotesOpen() {
 		t.Fatal("shown over the tour's offer")
 	}
-	if _, err := os.Stat(seen); err == nil {
+	if data, _ := os.ReadFile(seen); strings.TrimSpace(string(data)) == releaseNotesID() {
 		t.Fatal("marked as seen without being shown")
 	}
 	// The next start, with no offer, shows them.
