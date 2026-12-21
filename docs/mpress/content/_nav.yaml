@@ -131,7 +131,7 @@
                   link: "/experimental/fluidui/reference/components/calendar/"
                 - label: "Time picker"
                   link: "/experimental/fluidui/reference/components/time-picker/"
-                - label: "Color picker"
+                - label: "Colour picker"
                   link: "/experimental/fluidui/reference/components/color-picker/"
             - label: "Display"
               collapsed: true
