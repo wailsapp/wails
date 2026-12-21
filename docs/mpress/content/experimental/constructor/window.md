@@ -95,6 +95,7 @@ Constructor keeps what is yours rather than a project's in a folder of its own. 
 - `panels.json` holds the layout of each stage.
 - `recent-projects.json` holds the Start screen's list.
 - `tour.json` holds how far you are through the tutorials.
+- `agent-token` holds the key a coding agent uses to reach Constructor, readable only by you.
 
 ### Folder locations
 

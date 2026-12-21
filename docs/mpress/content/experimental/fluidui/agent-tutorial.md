@@ -290,7 +290,7 @@ When you want to see each change as it happens, and undo the ones you do not lik
 agent work in Constructor:
 
 1. Open the project: `wails3 constructor stats`.
-2. In the Library, choose **New component...**, then **Ask an agent to build it**, and
+2. In the Library, choose **New component…**, then **Ask an agent to build it**, and
    **Next**.
 3. Give it a name, such as `trend-badge`, and say what it is for: "A change in a number, up
    or down, as a small badge". Choose **Next**.

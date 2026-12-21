@@ -15,6 +15,7 @@ applies at once and is kept for next time. **Back to how it comes** puts everyth
 | **Look** | Digital Wales, in the colours of the Wails brand, or Classic |
 | **Light or dark** | As the desktop is, Light or Dark. The Appearance button in the top bar sets this too |
 | **Brand gradients on highlights** | On or off, with Digital Wales |
+| **Lights** | Up to four lights on Constructor's own controls, which start with none. Click one to place it on a round pad and set its strength and colour, or **+** to add one |
 | **Text size** | Smaller, As it comes, Larger or Largest, for all of Constructor's text |
 | **Interface font** | Inter, or another font found on your computer, from the next start |
 | **Reduce motion** | Stills the animation of panels, the stage switcher and progress |

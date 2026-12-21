@@ -19,7 +19,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 dev` | Run with live reload, as Run does. One run per project. A rebuild keeps the app's state; `--fresh` keeps nothing, and `n` then Enter restarts once with nothing kept: see [Keep state across a rebuild](/experimental/fluidui/rebuild-state/) |
 | `wails3 build` | Build the application |
 | `wails3 package` | Make a `.app`, installer or Linux packages |
-| `wails3 shot` | Draw the first window to `shot.png` with no visible window, and with no GPU needed. Without Cairo, a real window off screen takes the picture at display scale. `--out`, `--dark`, `--width` and `--height` are optional, and `--view <file>` draws a view without running the project |
+| `wails3 shot` | Draw the first window to `shot.png` with no visible window: a real window off screen takes the picture at display scale, on whatever graphics device there is. `--out`, `--dark`, `--width` and `--height` are optional, and `--view <file>` draws a view without running the project |
 | `wails3 mcp` | Run the project MCP server: 34 tools, including the view tools and the `wails_data_*` tools, which do what `wails3 edit data` does |
 
 The commands for views and Constructor are in [Constructor commands](/experimental/constructor/commands/).

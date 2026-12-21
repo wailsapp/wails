@@ -26,10 +26,9 @@ wails3 shot --width 800 --height 900 --out tall.png
 
 @image{light="/assets/fluidui/wails3-shot-light.webp" dark="/assets/fluidui/wails3-shot-dark.webp" alt="What wails3 shot draws of the starter application, with no window on screen" expand}
 
-`wails3 shot` builds and runs the project with no visible window and needs no GPU, draws the
-first window, and stops, so it works in a terminal and in a virtual machine. It uses the CPU
-renderer when Cairo is installed. Without Cairo, a real window off screen takes the picture
-at display scale. A build error comes back as text. It shows the first frame: properties
+`wails3 shot` builds and runs the project with no visible window, draws the first window,
+and stops, so it works in a terminal and in a virtual machine. A real window off screen takes
+the picture at display scale, on whatever graphics device there is, a software one included. A build error comes back as text. It shows the first frame: properties
 hold what `main` gave them, and no button has been pressed. Set a property before
 `app.Run` to see a state.
 
