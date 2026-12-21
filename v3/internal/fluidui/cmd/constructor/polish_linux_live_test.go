@@ -83,6 +83,9 @@ func TestLiveLinuxRunsAndPackage(t *testing.T) {
 		t.Skip("needs xdotool")
 	}
 	useSmallScreen(t)
+	// The test drives the window with xdotool, which sees only X11 windows, so the
+	// applications it starts take X11 (through Xwayland on a Wayland desktop).
+	t.Setenv("GDK_BACKEND", "x11")
 	liveLimit = 12 * time.Minute
 	root := newLiveProject(t, wails3)
 	app := launchProject(t, filepath.Join(root, "views", "preferences.view.json"), liveWindow(wails3)...)
@@ -109,8 +112,15 @@ func TestLiveLinuxRunsAndPackage(t *testing.T) {
 	waitForActive(t, constructor)
 
 	app.click(app.widget(app.settled(), "editor:show-app"))
-	waitForActive(t, window)
-	t.Log("Show app raised the window")
+	if os.Getenv("XDG_SESSION_TYPE") == "wayland" {
+		// KDE on Wayland refuses a window's request to come forward, and only marks it as
+		// wanting attention (the editor says so in its status bar), so it cannot be asked
+		// to take focus here. A window manager under X11 does.
+		t.Log("Show app asked for the window: this compositor decides whether it comes forward")
+	} else {
+		waitForActive(t, window)
+		t.Log("Show app raised the window")
+	}
 
 	xdotool(t, "windowactivate", "--sync", constructor)
 	waitForActive(t, constructor)
@@ -169,12 +179,18 @@ func TestLiveLinuxRunsAndPackage(t *testing.T) {
 	}
 	// The choice of software rendering, made before Constructor started, goes with it:
 	// a built application refuses a software device unless someone says it may.
-	if !slices.Contains(environment, "WAILS_FLUIDUI_SOFTWARE=1") {
-		t.Fatal("the packaged application was not given the session's software setting")
+	// Only a session that made the choice has one to hand on: on a machine with a GPU
+	// Constructor refuses the software device, so the test cannot start with it.
+	if os.Getenv("WAILS_FLUIDUI_SOFTWARE") == "1" {
+		if !slices.Contains(environment, "WAILS_FLUIDUI_SOFTWARE=1") {
+			t.Fatal("the packaged application was not given the session's software setting")
+		}
+	} else {
+		t.Log("this session did not choose software rendering (WAILS_FLUIDUI_SOFTWARE=1), so there is none to hand on")
 	}
 	time.Sleep(5 * time.Second)
 	app.screenshot("linux-opened.png")
-	t.Log(fmt.Sprintf("process %s runs %s with WAILS_FLUIDUI_SOFTWARE=1", pid, names[0]))
+	t.Log(fmt.Sprintf("process %s runs %s", pid, names[0]))
 
 	app.click(app.widget(app.inspect(), "editor:console-action"))
 	time.Sleep(3 * time.Second)
