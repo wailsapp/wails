@@ -17,7 +17,7 @@ what each control is wired to in your Go.
 @image{light="/assets/constructor/code-light.webp" dark="/assets/constructor/code-dark.webp" alt="Code: the project's files on the left, and a Go file open in the editor" expand}
 
 **Code** is the workspace for Go: the project's files, an editor with tabs, and the
-Problems panel, which lists what does not compile with a button to each line.
+Problems panel, a table of what does not compile, where pressing a row opens its line.
 
 @image{light="/assets/constructor/test-light.webp" dark="/assets/constructor/test-dark.webp" alt="Test: the Timeline of a running application, with a Save click selected and the action, property change and control it led to" expand}
 

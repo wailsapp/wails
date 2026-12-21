@@ -66,7 +66,7 @@ What each panel holds:
 - **Files**: the project's files. Double-click one to open it in the Editor. The
   drop-down switches to **Project**.
 - **Editor**: Go files in tabs, with completion and find.
-- **Problems**: what does not compile, each with a link to its line.
+- **Problems**: a table of what does not compile, with the file and line of each; pressing a row opens it.
 - **Console**: the output of Run, Build and Package, with **Clear** and **Copy**.
   Harmless warnings from GTK and GLib are folded away behind a button.
 - **Timeline** and **State**: see [Test and debug](/experimental/constructor/test/).
