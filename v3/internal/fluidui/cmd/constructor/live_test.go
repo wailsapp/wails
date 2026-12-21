@@ -149,6 +149,12 @@ func launchProject(t *testing.T, project string, flags ...string) *constructorLi
 			if data, err := os.ReadFile(logFile.Name()); err == nil && len(data) > 0 {
 				lines := strings.Split(strings.TrimRight(string(data), "\n"), "\n")
 				t.Logf("Constructor's output ends:\n%s", strings.Join(lines[max(0, len(lines)-60):], "\n"))
+				if artifacts := os.Getenv("FLUIDUI_CONSTRUCTOR_ARTIFACTS"); artifacts != "" {
+					name := strings.NewReplacer("/", "-", "\\", "-").Replace(t.Name()) + "-constructor.log"
+					if os.WriteFile(filepath.Join(artifacts, name), data, 0o644) == nil {
+						t.Logf("all of it is in %s", filepath.Join(artifacts, name))
+					}
+				}
 			}
 		}
 		// Killed, it could not stop what it ran, which then holds the test's folder.
