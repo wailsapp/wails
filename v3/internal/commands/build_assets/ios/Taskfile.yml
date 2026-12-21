@@ -84,7 +84,7 @@ tasks:
     cmds:
       - rm -rf "{{.BIN_DIR}}/Payload" "{{.BIN_DIR}}/{{.APP_NAME}}.ipa"
       - mkdir -p "{{.BIN_DIR}}/Payload"
-      - cp -R "{{.BIN_DIR}}/{{.APP_NAME}}.app" "{{.BIN_DIR}}/Payload/"
+      - cp -R "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app" "{{.BIN_DIR}}/Payload/{{.APP_NAME}}.app"
       - cd "{{.BIN_DIR}}" && zip -qry "{{.APP_NAME}}.ipa" Payload
       - rm -rf "{{.BIN_DIR}}/Payload"
       - echo "Created {{.BIN_DIR}}/{{.APP_NAME}}.ipa"
@@ -119,18 +119,18 @@ tasks:
   create:app:bundle:
     summary: Creates an iOS `.app` bundle
     cmds:
-      - rm -rf "{{.BIN_DIR}}/{{.APP_NAME}}.app"
-      - mkdir -p "{{.BIN_DIR}}/{{.APP_NAME}}.app"
-      - cp "{{.BIN_DIR}}/{{.APP_NAME | lower}}" "{{.BIN_DIR}}/{{.APP_NAME}}.app/"
-      - cp build/ios/Info.plist "{{.BIN_DIR}}/{{.APP_NAME}}.app/"
+      - rm -rf "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app"
+      - mkdir -p "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app"
+      - cp "{{.BIN_DIR}}/{{.APP_NAME | lower}}" "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app/"
+      - cp build/ios/Info.plist "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app/"
       - |
         # Embed the provisioning profile for device builds when provided
         if [ "{{.IOS_PLATFORM}}" = "device" ] && [ -n "{{.PROVISIONING_PROFILE}}" ]; then
-          cp "{{.PROVISIONING_PROFILE}}" "{{.BIN_DIR}}/{{.APP_NAME}}.app/embedded.mobileprovision"
+          cp "{{.PROVISIONING_PROFILE}}" "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app/embedded.mobileprovision"
         fi
       - |
         # Compile asset catalog and embed icons in the app bundle
-        APP_BUNDLE="{{.BIN_DIR}}/{{.APP_NAME}}.app"
+        APP_BUNDLE="{{.BIN_DIR}}/{{.APP_NAME}}-ios.app"
         AC_IN="build/ios/xcode/main/Assets.xcassets"
         if [ -d "$AC_IN" ]; then
           TMP_AC=$(mktemp -d)
@@ -158,9 +158,9 @@ tasks:
         # Entitlements are only applied to device builds - simulator bundles
         # must not carry them (SpringBoard refuses to launch the app).
         if [ "{{.IOS_PLATFORM}}" = "device" ] && [ -f "{{.ENTITLEMENTS_FILE}}" ]; then
-          codesign --force --sign "{{.CODESIGN_IDENTITY}}" --entitlements "{{.ENTITLEMENTS_FILE}}" "{{.BIN_DIR}}/{{.APP_NAME}}.app"
+          codesign --force --sign "{{.CODESIGN_IDENTITY}}" --entitlements "{{.ENTITLEMENTS_FILE}}" "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app"
         else
-          codesign --force --sign "{{.CODESIGN_IDENTITY}}" "{{.BIN_DIR}}/{{.APP_NAME}}.app"
+          codesign --force --sign "{{.CODESIGN_IDENTITY}}" "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app"
         fi
 
   deploy-simulator:
@@ -170,7 +170,7 @@ tasks:
       - |
         # Read the real bundle id from the built bundle (it comes from
         # build/config.yml, not the BUNDLE_ID var, so it varies per project).
-        APP="{{.BIN_DIR}}/{{.APP_NAME}}.app"
+        APP="{{.BIN_DIR}}/{{.APP_NAME}}-ios.app"
         BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
         xcrun simctl terminate booted "$BUNDLE_ID" 2>/dev/null || true
         xcrun simctl uninstall booted "$BUNDLE_ID" 2>/dev/null || true
@@ -189,8 +189,8 @@ tasks:
           echo "No connected device found. Pass DEVICE_ID=<identifier> (see: xcrun devicectl list devices)"
           exit 1
         fi
-        xcrun devicectl device install app --device "$DEVICE" "{{.BIN_DIR}}/{{.APP_NAME}}.app"
-        BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "{{.BIN_DIR}}/{{.APP_NAME}}.app/Info.plist")
+        xcrun devicectl device install app --device "$DEVICE" "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app"
+        BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "{{.BIN_DIR}}/{{.APP_NAME}}-ios.app/Info.plist")
         xcrun devicectl device process launch --device "$DEVICE" "$BUNDLE_ID"
 
   compile:ios:
@@ -344,7 +344,7 @@ tasks:
         xcrun simctl spawn booted log stream \
           --level debug \
           --style compact \
-          --predicate 'senderImagePath CONTAINS[c] "{{.APP_NAME | lower}}.app/" OR composedMessage CONTAINS[c] "{{.APP_NAME | lower}}" OR eventMessage CONTAINS[c] "{{.APP_NAME | lower}}" OR process == "{{.APP_NAME | lower}}" OR category CONTAINS[c] "{{.APP_NAME | lower}}"'
+          --predicate 'senderImagePath CONTAINS[c] "{{.APP_NAME | lower}}-ios.app/" OR composedMessage CONTAINS[c] "{{.APP_NAME | lower}}" OR eventMessage CONTAINS[c] "{{.APP_NAME | lower}}" OR process == "{{.APP_NAME | lower}}" OR category CONTAINS[c] "{{.APP_NAME | lower}}"'
 
   logs:dev:
     summary: Stream logs for the dev bundle (used by `task ios:run`)

@@ -46,7 +46,7 @@ In debug builds the webview is inspectable from Safari's Develop menu.
 ## Packaging
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 

@@ -440,7 +440,7 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 			if !request.Development {
 				destination := finalBinaryOut
 				if capability.Runnable == runnableApp {
-					destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS, config.Project.Native)
+					destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS)
 				}
 				published := publish(lastRunnable, destination)
 				if afterBuild != "" && capability.Runnable != runnableApp {
@@ -472,7 +472,7 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 		if !request.Development {
 			destination := finalBinaryOut
 			if capability.Runnable == runnableApp {
-				destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS, config.Project.Native)
+				destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS)
 			}
 			published := publish(signed, signedPublicationPath(destination, request.TargetOS))
 			if afterSign != "" {
@@ -621,7 +621,7 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 	if config.Project.Native && !request.Development && !request.sign && request.TargetOS != "android" {
 		destination := finalBinaryOut
 		if capability.Runnable == runnableApp {
-			destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS, config.Project.Native)
+			destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS)
 		}
 		packageRoots = appendUniqueKeys(packageRoots, publish(lastRunnable, destination))
 	}
@@ -1255,9 +1255,9 @@ func runnableOutput(c manifest.Config, os, arch string, capability targetCapabil
 
 // publishedRunnable keeps the iOS Simulator's application from taking the macOS one's
 // place in a shared output folder. The assembled bundle keeps its own name, which an IPA
-// carries. Web projects keep upstream's name.
-func publishedRunnable(path, targetOS string, native bool) string {
-	if native && targetOS == "ios" {
+// carries.
+func publishedRunnable(path, targetOS string) string {
+	if targetOS == "ios" {
 		return strings.TrimSuffix(path, ".app") + "-ios.app"
 	}
 	return path

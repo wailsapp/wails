@@ -66,3 +66,14 @@ func TestPrebuiltFindsTheBinaryInABundleNamedForTheProduct(t *testing.T) {
 	}
 	t.Fatal("nothing was imported")
 }
+
+// The iOS Simulator's application is published beside the macOS one, not over it, for
+// native and web projects alike.
+func TestTheIOSAppKeepsOutOfTheMacOSApps(t *testing.T) {
+	if got := publishedRunnable("bin/custapp.app", "ios"); got != "bin/custapp-ios.app" {
+		t.Errorf("ios: %s", got)
+	}
+	if got := publishedRunnable("bin/custapp.app", "darwin"); got != "bin/custapp.app" {
+		t.Errorf("darwin: %s", got)
+	}
+}
