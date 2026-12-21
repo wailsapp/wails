@@ -473,7 +473,7 @@ func TestAltClickingALineRemovesItAndUndoBringsItBack(t *testing.T) {
 
 func TestJoiningPinsIsTheInspectorsEdit(t *testing.T) {
 	e, _, _ := wiringEditor(t)
-	e.Document.Select("wired", false)
+	e.Document.Select("save", false)
 	e.inspectorDirty = true
 	settleWiring(t, e)
 	pins := e.componentPins("save")
@@ -531,7 +531,7 @@ func TestARefusedWireChangesNothing(t *testing.T) {
 
 func TestDraggingFromAPinOnTheCanvasMakesAWire(t *testing.T) {
 	e, _, _ := wiringEditor(t)
-	e.Document.Select("wired", false)
+	e.Document.Select("save", false)
 	e.revealed = "save"
 	settleWiring(t, e)
 	tray := openPins(t, e)
@@ -637,7 +637,7 @@ func openPins(t *testing.T, e *Editor) *pinTray {
 
 func TestPinsAreAMarkUntilThePointerIsOnThem(t *testing.T) {
 	e, _, _ := wiringEditor(t)
-	e.Document.Select("wired", false)
+	e.Document.Select("save", false)
 	settleWiring(t, e)
 	tray := openPins(t, e)
 	away := editorBounds(t, e, canvasScroll)
@@ -724,7 +724,7 @@ func TestPinsAreOnlyOutWhereTheyAreWanted(t *testing.T) {
 	if tray := e.shownTray(); tray != nil {
 		t.Fatalf("the page has pins out: %+v", tray.id)
 	}
-	e.Document.Select("wired", false)
+	e.Document.Select("save", false)
 	if tray := e.shownTray(); tray == nil || tray.id != "save" {
 		t.Fatal("the selection has none")
 	}
