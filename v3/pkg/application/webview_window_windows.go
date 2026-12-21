@@ -628,6 +628,9 @@ func (w *windowsWebviewWindow) run() {
 	if currentScreen.ScaleFactor != initialScreen.ScaleFactor {
 		w.setSize(options.Width, options.Height)
 	}
+	if options.NativeContent != nil && !options.Frameless {
+		w.fitContent(currentScreen, options.Width, options.Height)
+	}
 
 	if options.NativeContent == nil && !w.setupChromium(false) {
 		globalApplication.fatal("unable to initialise WebView2 for window %q", options.Title)
@@ -948,6 +951,29 @@ func (w *windowsWebviewWindow) width() int {
 
 func (w *windowsWebviewWindow) height() int {
 	return w.bounds().Height
+}
+
+// fitContent makes a FluidUI window's content width by height, as it is on macOS and
+// Linux and as Constructor draws it. A Windows window's size has always been its outer
+// size, frame and title bar included, so a view would open with its content short by
+// them, and scroll what reached the bottom. The frame is measured rather than worked
+// out, so the screen's scale and a menu are counted as they are.
+func (w *windowsWebviewWindow) fitContent(screen *Screen, width, height int) {
+	if screen == nil || width <= 0 || height <= 0 {
+		return
+	}
+	outer, client := w32.GetWindowRect(w.hwnd), w32.GetClientRect(w.hwnd)
+	if outer == nil || client == nil {
+		return
+	}
+	frameWidth := int(outer.Right-outer.Left) - int(client.Right-client.Left)
+	frameHeight := int(outer.Bottom-outer.Top) - int(client.Bottom-client.Top)
+	if frameWidth <= 0 && frameHeight <= 0 {
+		return
+	}
+	content := screen.dipToPhysicalRect(Rect{X: screen.Bounds.X, Y: screen.Bounds.Y, Width: width, Height: height})
+	w32.SetWindowPos(w.hwnd, 0, 0, 0, content.Width+frameWidth, content.Height+frameHeight,
+		w32.SWP_NOMOVE|w32.SWP_NOZORDER|w32.SWP_NOACTIVATE)
 }
 
 func (w *windowsWebviewWindow) setSize(width, height int) {

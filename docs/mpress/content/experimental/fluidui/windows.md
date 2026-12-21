@@ -69,6 +69,9 @@ its API are there, as `wails3 docs` describes, and `app.Window.GetByName` and `G
 it. Give it a `Name` to look it up by. `FluidUIWindowOptions` has the fields of
 `WebviewWindowOptions` that do not need a web page, with the same names and defaults:
 `MinWidth`, `X`, `Frameless`, `Mac` and so on. The default size is Wails's 800 by 600.
+`Width` and `Height` are the size of the content on every system, as Constructor draws it:
+on Windows, where a web view window's size includes its frame, a FluidUI window opens larger
+by its frame and title bar.
 
 ### Sizing to content
 
