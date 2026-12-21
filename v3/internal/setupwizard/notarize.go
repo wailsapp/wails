@@ -269,12 +269,13 @@ func (w *Wizard) completeNotarizeJob(job *notarizeJob) {
 		return
 	}
 	defs, err := LoadGlobalDefaults()
-	if err == nil {
-		defs.Signing.Darwin.KeychainProfile = job.profileName
-		defs.Signing.Darwin.TeamID = job.teamID
-		err = SaveGlobalDefaults(defs)
-	}
 	if err != nil {
+		job.state, job.err = notarizeStateFailed, "Profile created but failed to load defaults: "+err.Error()
+		return
+	}
+	defs.Signing.Darwin.KeychainProfile = job.profileName
+	defs.Signing.Darwin.TeamID = job.teamID
+	if err := SaveGlobalDefaults(defs); err != nil {
 		job.state, job.err = notarizeStateFailed, "Profile created but failed to save defaults: "+err.Error()
 		return
 	}

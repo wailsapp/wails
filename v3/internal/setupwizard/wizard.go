@@ -1,6 +1,7 @@
 package setupwizard
 
 import (
+	"bytes"
 	"context"
 	"embed"
 	"encoding/json"
@@ -1221,7 +1222,7 @@ func (w *Wizard) handleDefaults(rw http.ResponseWriter, r *http.Request) {
 		}
 		var badRequest error
 		err = updateDefaults(func(existing *GlobalDefaults) error {
-			if err := json.Unmarshal(body, existing); err != nil {
+			if err := json.NewDecoder(bytes.NewReader(body)).Decode(existing); err != nil {
 				badRequest = err
 				return err
 			}

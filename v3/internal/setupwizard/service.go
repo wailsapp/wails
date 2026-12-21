@@ -334,22 +334,14 @@ func (w *Wizard) CreateGPGKey(name, email, passphrase string) KeyResult {
 	if err := os.WriteFile(paramFile, []byte(params.String()), 0o600); err != nil {
 		return KeyResult{Error: "Failed to write key params: " + err.Error()}
 	}
-	// --status-fd reports the new key's fingerprint (KEY_CREATED), which names
-	// this key even when the keyring already has another with the same email.
-	cmd := exec.Command(gpg, "--batch", "--pinentry-mode", "loopback", "--status-fd", "1", "--gen-key", paramFile)
-	out, err := cmd.CombinedOutput()
-	if err != nil {
+	// The keys there already are, so the new one can be told from another with
+	// the same email.
+	before := listGPGSecretKeys()
+	cmd := exec.Command(gpg, "--batch", "--pinentry-mode", "loopback", "--gen-key", paramFile)
+	if out, err := cmd.CombinedOutput(); err != nil {
 		return KeyResult{Error: cleanToolError(string(out), err)}
 	}
-	keyID := createdKeyID(string(out))
-	if keyID == "" {
-		// No status line (an unusual gpg): fall back to the last key with this email.
-		for _, k := range listGPGSecretKeys() {
-			if strings.Contains(k.UID, email) {
-				keyID = k.KeyID
-			}
-		}
-	}
+	keyID := newKeyID(before, listGPGSecretKeys(), email)
 
 	// Export the key to an armoured file. The build pipeline signs DEB/RPM
 	// packages with a key *file path* (the Taskfile's PGP_KEY var → `wails3 tool
@@ -460,20 +452,10 @@ func (w *Wizard) CreateWindowsCert(commonName, password string) CertResult {
 
 	keyPEM := filepath.Join(tmpDir, "key.pem")
 	certPEM := filepath.Join(tmpDir, "cert.pem")
-	// A new file each time: the configured certificate stays usable, with its
-	// own password, until the new one has been written and recorded.
-	pfx, err := os.CreateTemp(outDir, "wails-codesign-selfsigned-*.pfx")
-	if err != nil {
-		return CertResult{Error: "Failed to create the certificate file: " + err.Error()}
-	}
-	pfxPath := pfx.Name()
-	pfx.Close()
-	recorded := false
-	defer func() {
-		if !recorded {
-			os.Remove(pfxPath)
-		}
-	}()
+	pfxPath := filepath.Join(outDir, "wails-codesign-selfsigned.pfx")
+	// The bundle is built beside the certificate and moved over it only once
+	// openssl has finished, so a failed run leaves the existing certificate alone.
+	built := filepath.Join(tmpDir, "bundle.pfx")
 
 	// 1) Self-signed cert + key with the codeSigning EKU.
 	reqCmd := exec.Command("openssl", "req", "-x509", "-newkey", "rsa:4096",
@@ -485,11 +467,15 @@ func (w *Wizard) CreateWindowsCert(commonName, password string) CertResult {
 
 	// 2) Bundle into a password-protected .pfx. Password is passed via env, not
 	// argv, so it does not appear in the process list.
-	pfxCmd := exec.Command("openssl", "pkcs12", "-export", "-out", pfxPath,
+	pfxCmd := exec.Command("openssl", "pkcs12", "-export", "-out", built,
 		"-inkey", keyPEM, "-in", certPEM, "-name", cn, "-passout", "env:WAILS_PFX_PASS")
 	pfxCmd.Env = append(os.Environ(), "WAILS_PFX_PASS="+password)
 	if out, err := pfxCmd.CombinedOutput(); err != nil {
 		return CertResult{Error: cleanToolError(string(out), err)}
+	}
+
+	if err := moveFile(built, pfxPath); err != nil {
+		return CertResult{Error: "Failed to write the certificate file: " + err.Error()}
 	}
 
 	err = updateDefaults(func(defs *GlobalDefaults) error {
@@ -500,7 +486,6 @@ func (w *Wizard) CreateWindowsCert(commonName, password string) CertResult {
 	if err != nil && !errors.As(err, &unreadable) {
 		return CertResult{Error: "Certificate created but failed to save config: " + err.Error()}
 	}
-	recorded = true // kept, as before, also when the defaults could not be read
 	return CertResult{Success: true, Path: pfxPath}
 }
 
@@ -606,26 +591,41 @@ func FrontendAsset(pattern string) ([]byte, error) {
 // never showed: after that, a failure is the window's own to report.
 const NativeShownEnv = "WAILS_SETUP_SHOWN"
 
-// createdKeyID is the long key ID of the key gpg --gen-key --status-fd reports
-// creating (the KEY_CREATED status line), or "" when there is none. A v4
-// fingerprint (40 hex digits) ends with its key ID; a v5 one (64) starts with it.
-func createdKeyID(status string) string {
-	id := ""
-	for _, line := range strings.Split(status, "\n") {
-		fields := strings.Fields(line)
-		if len(fields) < 4 || fields[0] != "[GNUPG:]" || fields[1] != "KEY_CREATED" {
+// newKeyID is the key in after that is not in before and has email in its user
+// ID: the key just generated, even when the keyring already holds another with
+// the same email. When no key is new (gpg may have reused a key), it is the last
+// key with that email, as the web wizard has always chosen.
+func newKeyID(before, after []GPGKeyInfo, email string) string {
+	known := make(map[string]bool, len(before))
+	for _, k := range before {
+		known[k.KeyID] = true
+	}
+	fallback, created := "", ""
+	for _, k := range after {
+		if !strings.Contains(k.UID, email) {
 			continue
 		}
-		fpr := strings.ToUpper(fields[3])
-		if strings.Trim(fpr, "0123456789ABCDEF") != "" {
-			continue
-		}
-		switch len(fpr) {
-		case 40:
-			id = fpr[24:]
-		case 64:
-			id = fpr[:16]
+		fallback = k.KeyID // last match wins, which is the newest
+		if !known[k.KeyID] {
+			created = k.KeyID
 		}
 	}
-	return id
+	if created != "" {
+		return created
+	}
+	return fallback
+}
+
+// moveFile puts src at dst, replacing what is there. A rename cannot cross
+// file systems (the temporary directory is often another), so it falls back to
+// a copy.
+func moveFile(src, dst string) error {
+	if err := os.Rename(src, dst); err == nil {
+		return nil
+	}
+	data, err := os.ReadFile(src)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(dst, data, 0o600)
 }

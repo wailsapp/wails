@@ -2,16 +2,24 @@ package setupwizard
 
 import "testing"
 
-func TestCreatedKeyIDComesFromTheStatusLine(t *testing.T) {
-	cases := map[string]string{
-		"[GNUPG:] KEY_CONSIDERED 1 0\n[GNUPG:] KEY_CREATED B 5F3A9C21D4E8B7A6C1F0E2D34AEE18F83AFDEB23\n": "4AEE18F83AFDEB23",
-		"[GNUPG:] KEY_CREATED P 4aee18f83afdeb23aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n":      "4AEE18F83AFDEB23",
-		"gpg: key created\n":                        "",
-		"[GNUPG:] KEY_CREATED B ../../etc/passwd\n": "",
+func TestNewKeyIDPrefersTheKeyThatIsNew(t *testing.T) {
+	old := GPGKeyInfo{KeyID: "AAAAAAAAAAAAAAAA", UID: "Old <a@b.c>"}
+	other := GPGKeyInfo{KeyID: "CCCCCCCCCCCCCCCC", UID: "Other <x@y.z>"}
+	fresh := GPGKeyInfo{KeyID: "BBBBBBBBBBBBBBBB", UID: "New <a@b.c>"}
+	cases := []struct {
+		name          string
+		before, after []GPGKeyInfo
+		want          string
+	}{
+		{"new key", []GPGKeyInfo{old}, []GPGKeyInfo{old, fresh}, "BBBBBBBBBBBBBBBB"},
+		{"new key listed first", []GPGKeyInfo{old}, []GPGKeyInfo{fresh, old}, "BBBBBBBBBBBBBBBB"},
+		{"another email is ignored", []GPGKeyInfo{old}, []GPGKeyInfo{old, other, fresh}, "BBBBBBBBBBBBBBBB"},
+		{"nothing new: last match", []GPGKeyInfo{old, fresh}, []GPGKeyInfo{old, fresh}, "BBBBBBBBBBBBBBBB"},
+		{"no match", nil, []GPGKeyInfo{other}, ""},
 	}
-	for status, want := range cases {
-		if got := createdKeyID(status); got != want {
-			t.Errorf("createdKeyID(%q) = %q, want %q", status, got, want)
+	for _, c := range cases {
+		if got := newKeyID(c.before, c.after, "a@b.c"); got != c.want {
+			t.Errorf("%s: newKeyID = %q, want %q", c.name, got, c.want)
 		}
 	}
 }

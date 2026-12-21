@@ -156,6 +156,12 @@ func writeAtomic(path string, data []byte) error {
 	}
 	temporary, err := os.CreateTemp(filepath.Dir(path), ".defaults-*")
 	if err != nil {
+		// A folder that cannot take a new file may still hold a file that can be
+		// written, as a folder of links or a locked-down config folder does; a
+		// plain write is what was always done there.
+		if _, statErr := os.Stat(path); statErr == nil {
+			return os.WriteFile(path, data, mode)
+		}
 		return err
 	}
 	defer os.Remove(temporary.Name())
