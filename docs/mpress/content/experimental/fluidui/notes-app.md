@@ -9,7 +9,7 @@ This is a whole application in one file: a list of notes, a form to edit one, an
 on disk. Replace everything in `main.go` with it, and save.
 
 A slower, step-by-step version builds it one piece at a time and stores it in a database.
-To follow it in your browser, run `wails3 docs --page tutorials/05-notes-fluidui`.
+To follow it, read [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/).
 
 ## The whole application
 

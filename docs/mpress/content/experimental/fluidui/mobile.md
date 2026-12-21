@@ -57,8 +57,10 @@ From your project:
 wails3 run --target ios/arm64
 # A connected iPhone or iPad, by its identifier
 wails3 run --target ios/arm64 --destination device --device <udid>
-# The Android Emulator, or a connected Android device
+# A connected Android device, or the Android Emulator on a Mac with Apple silicon
 wails3 run --target android/arm64
+# The Android Emulator on a Linux or Windows PC, or an Intel Mac
+wails3 run --target android/amd64
 ```
 
 Each builds the application, installs it and starts it, and on Android shows its log.
@@ -70,7 +72,7 @@ Android `--emulator` names the virtual device to start. `wails3 dev` takes the s
 ```sh
 # An .app for the iOS Simulator: bin/<name>-ios.app, beside the macOS .app
 wails3 build --targets ios/arm64
-# An AAB: bin/<name>.aab (add --formats apk for an APK)
+# An AAB for Google Play: bin/<name>.aab (wails3 run makes the APK it installs)
 wails3 build --targets android/arm64
 ```
 

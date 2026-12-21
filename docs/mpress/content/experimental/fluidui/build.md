@@ -47,7 +47,7 @@ made. Each computer reads its own list.
 ## Phones and tablets
 
 The same project builds for iOS and Android: `wails3 build --targets ios/arm64` makes an
-`.app` for the iOS Simulator, and `wails3 build --targets android/arm64` an APK. What each
+`.app` for the iOS Simulator, and `wails3 build --targets android/arm64` an AAB for Google Play. What each
 needs, and how to run and sign one, is in [Phones and tablets](/experimental/fluidui/mobile/).
 
 ## Icons and the build

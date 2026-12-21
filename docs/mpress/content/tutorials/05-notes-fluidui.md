@@ -53,7 +53,7 @@ wails3 version
 ```
 
 [Linux]
-You also need a C compiler and the GTK 4 and WebKitGTK development packages.
+You also need GTK 4: on Ubuntu or Debian, `libgtk-4-1`, which a desktop already has. No C compiler.
 
 ```bash
 export PATH="$(go env GOPATH)/bin:$PATH"
