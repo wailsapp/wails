@@ -516,11 +516,11 @@ func (e *Editor) SetProjectAnalysis(analysis *ProjectAnalysis) {
 // Tick applies queued tree changes outside input callbacks so focus and active
 // pointer dispatch never observe a half-replaced component tree.
 func (e *Editor) Tick() bool {
-	changed := e.logoPlaying()
-	// The progress line paints from the clock: it wants frames, not a new layout, which
-	// done every frame while the app runs makes scrolling stutter.
-	repaint := e.followProgress(time.Now())
-	changed = e.tickStart() || changed
+	// The logo and the progress line paint from the clock: they want frames, not a new
+	// layout, which done every frame makes the whole window late for the display.
+	repaint := e.logoPlaying()
+	repaint = e.followProgress(time.Now()) || repaint
+	changed := e.tickStart()
 	changed = e.tickReleaseNotes() || changed
 	changed = e.advanceMotionPlay(time.Now()) || changed
 	changed = e.tickScene() || changed
