@@ -60,6 +60,24 @@ func TestLibraryRowsHaveNoTooltip(t *testing.T) {
 	}
 }
 
+// A built-in component's tile is half the panel wide, which holds about twelve letters,
+// so a longer name has a shorter tile label; the hover card gives the name in full.
+func TestLibraryTileNamesFit(t *testing.T) {
+	e := cardFixture(t)
+	for _, spec := range e.paletteMatches("") {
+		if viewdoc.CurrentProjectComponents()[spec.Type] != nil {
+			continue
+		}
+		w, ok := e.UI.Lookup("palette:" + spec.Type)
+		if !ok {
+			t.Fatalf("%s has no row", spec.Type)
+		}
+		if n := len([]rune(w.Text)); n > 12 {
+			t.Errorf("%s: tile label %q is %d letters; give it a shorter one in paletteLabels", spec.Type, w.Text, n)
+		}
+	}
+}
+
 // Every component in the Library has to show something a person can see, and what
 // shows is the real thing: the widgets its own node compiles to, in the project's theme.
 func TestEveryLibraryComponentHasAPreview(t *testing.T) {

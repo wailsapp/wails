@@ -444,12 +444,27 @@ func (e *Editor) componentMenuAction(name, action string) {
 	}
 }
 
+// paletteLabels are the shorter names a Library tile shows for the components whose own
+// name is wider than half the panel (about 76 points at the tile's type size), so that no
+// built-in name is cut. The hover card still gives the full name.
+var paletteLabels = map[string]string{
+	"Context menu":     "Context",
+	"Database form":    "Data form",
+	"Dropdown menu":    "Dropdown",
+	"Navigation menu":  "Nav menu",
+	"One-time code":    "Code input",
+	"Resizable panels": "Resizable",
+	"Theme toggle":     "Theme",
+	"Toggle group":     "Toggles",
+	"Window controls":  "Controls",
+}
+
 func (e *Editor) paletteButton(row string, spec viewdoc.ComponentSpec) *fluidui.Widget {
 	glyph, ok := lucide.Lookup(spec.Icon)
 	if !ok {
 		glyph = lucide.Box
 	}
-	return &fluidui.Widget{ID: "palette:" + spec.Type, Parent: row, Kind: fluidui.ButtonKind, Text: spec.Label, Size: 12, Weight: 500, Icons: fluidui.IconSlots{Leading: glyph}, Variant: fluidui.Outline, LabelStart: true, Flex: &fluidui.FlexStyle{Height: fluidui.Px(paletteRowHeight), Grow: 1, Basis: fluidui.Px(0)}, Draggable: true, DragType: "constructor-component", DragData: spec.Type, OnEvent: func(ev fluidui.Event) {
+	return &fluidui.Widget{ID: "palette:" + spec.Type, Parent: row, Kind: fluidui.ButtonKind, Text: cmpOr(paletteLabels[spec.Label], spec.Label), Size: 12, Weight: 500, Icons: fluidui.IconSlots{Leading: glyph}, Variant: fluidui.Outline, LabelStart: true, Flex: &fluidui.FlexStyle{Height: fluidui.Px(paletteRowHeight), Grow: 1, Basis: fluidui.Px(0)}, Draggable: true, DragType: "constructor-component", DragData: spec.Type, OnEvent: func(ev fluidui.Event) {
 		if ev.Type == fluidui.Click {
 			e.insert(spec.Type)
 		}
