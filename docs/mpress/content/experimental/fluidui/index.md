@@ -64,7 +64,9 @@ GPU windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects.
 
 `wails3 build`, `wails3 dev` and Constructor build your projects with cgo on macOS and Linux,
 as they do a web project, and without it on Windows. Building for another system works as it
-does for a web project, with Docker or Podman: Constructor's **Tools** tab says what is missing.
+does for a web project: from macOS or Linux with Docker or Podman, and from Windows only for
+Windows, since the containers do not run there. Constructor's **Tools** tab says what is
+missing.
 
 A plain `go build` works too.
 
