@@ -457,7 +457,7 @@ func TestLiveMixesGoAndViews(t *testing.T) {
 	writeFile(t, source, append(text, []byte(`
 // Stamp is Go inside the view.
 func (h *Home) Stamp() fluidui.Element {
-	return fluidui.Button("stamp", "Drawn by Go").Do(func() error {
+	return fluidui.Button("Drawn by Go").ID("stamp").Do(func() error {
 		h.Message.Set("Pressed in Go")
 		return nil
 	})
@@ -593,7 +593,7 @@ func main() {
 		Title: "cnotes", Width: 760, Height: 640,
 		Content: window.Content(func() fluidui.Element {
 			return fluidui.FlexRow("around",
-				fluidui.Button("side", "Beside a view, from Go").Variant(fluidui.Outline).Do(func() error {
+				fluidui.Button("Beside a view, from Go").ID("side").Variant(fluidui.Outline).Do(func() error {
 					home.Message.Set("Set by the Go around it")
 					return nil
 				}),
@@ -679,11 +679,12 @@ func TestLiveRowsInGo(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = cmd.Process.Kill(); _ = cmd.Wait() }()
-	running := connectRunning(t, address, "notes")
+	// The guide names nothing, so the rows are found by what they say.
+	running := connectRunning(t, address, "Shopping list")
 	state := running.inspect()
 	var rows []fluidui.WidgetInfo
 	for _, w := range state {
-		if strings.HasSuffix(w.ID, ":title") {
+		if w.Kind == fluidui.TextKind && w.Text == "Shopping list" && !w.Hidden {
 			rows = append(rows, w)
 		}
 	}

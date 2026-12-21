@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -58,7 +59,12 @@ func newTimelineProject(t *testing.T, wails3 string) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	writeFile(t, source, []byte(strings.Replace(string(data), "	Status  fluidui.Property[string]\n", "	Status  fluidui.Property[string]\n	Pin     fluidui.Property[string]\n", 1)))
+	// Added after the last field, whatever the template's alignment is.
+	field := regexp.MustCompile(`(?m)^\tStatus +fluidui\.Property\[string\]\n`)
+	if !field.Match(data) {
+		t.Fatal("the template's Status property moved")
+	}
+	writeFile(t, source, field.ReplaceAll(data, []byte("${0}\tPin fluidui.Property[string]\n")))
 	view := filepath.Join(root, "views", "preferences.view.json")
 	data, err = os.ReadFile(view)
 	if err != nil {
