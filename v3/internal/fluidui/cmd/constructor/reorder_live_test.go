@@ -411,13 +411,14 @@ func TestLiveReorderMoves(t *testing.T) {
 	again := app.widget(state, "design:large").Bounds
 	drag.to(large.X-30, drag.y)
 	var turned []float64
+	turning := time.Now()
 	for range 3 {
 		turned = append(turned, findConstructorWidget(app.inspect(), "design:large").Bounds.X)
 	}
 	drag.to(again.X+again.W*.5+80, drag.y)
 	turned = append(turned, app.presented("design:large", 2*time.Second)...)
 	t.Logf("interrupted, it went through %v", turned)
-	if os.Getenv("FLUIDUI_EXPECT_REDUCED_MOTION") == "" && !softwareRendering() {
+	if os.Getenv("FLUIDUI_EXPECT_REDUCED_MOTION") == "" && !softwareRendering() && !tooSlowToSee(t, time.Since(turning), len(turned)) {
 		for i := 1; i < len(turned); i++ {
 			if step := math.Abs(turned[i] - turned[i-1]); step > (large.X-home)*.7 {
 				t.Fatalf("it teleported %v between samples: %v", step, turned)
