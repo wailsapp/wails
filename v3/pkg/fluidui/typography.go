@@ -3,6 +3,7 @@ package fluidui
 import (
 	"fmt"
 	"math"
+	"reflect"
 	"strings"
 	"unicode/utf8"
 )
@@ -86,18 +87,14 @@ func newTypography(id, text string, props TypographyProps, size, line float64, w
 	if props.Style == InlineCode || props.Style == CodeBlock {
 		w.FontFamily = MonospaceFont
 	}
-	w.component = &componentHooks{name: typographyName, state: cache, beforeLayout: func(*UI, *Widget) {
-		// A user-supplied measurer may change its metrics without changing its
-		// function identity. Reuse results within a layout, never across one.
-		cache.clear()
-	}, measure: func(ui *UI, current *Widget, width, _ float64) (float64, float64) {
+	w.component = &componentHooks{name: typographyName, state: cache, beforeLayout: func(ui *UI, _ *Widget) { cache.beforeLayout(ui) }, measure: func(ui *UI, current *Widget, width, _ float64) (float64, float64) {
 		// Prose wraps to what it is given and asks for no more than it needs: its
 		// max-content width, because answering with the whole allocation made anything
 		// shrink-to-fit around it, such as a form in a row, as wide as the row.
 		if width <= 0 && !math.IsInf(width, 1) || math.IsNaN(width) {
 			width = 480
 		}
-		widest := cache.widest(typographyWrapKey{text: current.Text, family: widgetFontFamily(current), direction: widgetDirection(current), ui: ui}, func() float64 {
+		widest := cache.widest(ui.textWrapKey(typographyWrapKey{text: current.Text, family: widgetFontFamily(current), direction: widgetDirection(current), ui: ui}), func() float64 {
 			measure := componentTextMeasurer(ui, current, size, weight)
 			text := segmentText(current.Text)
 			widest := 0.
@@ -107,7 +104,7 @@ func newTypography(id, text string, props TypographyProps, size, line float64, w
 			return math.Ceil(widest)
 		})
 		width = min(width, widest)
-		key := typographyWrapKey{text: current.Text, width: max(1, width-pad*2), family: widgetFontFamily(current), direction: widgetDirection(current), ui: ui}
+		key := ui.textWrapKey(typographyWrapKey{text: current.Text, width: max(1, width-pad*2), family: widgetFontFamily(current), direction: widgetDirection(current), ui: ui})
 		lines := cache.lines(key, func() []string {
 			return componentTextLinesForWidget(ui, current, current.Text, key.width, size, weight)
 		})
@@ -158,20 +155,23 @@ func newTypography(id, text string, props TypographyProps, size, line float64, w
 // line, so a field that is filled in later does not move what is below it.
 func (w *Widget) MeasureWrappedText(size float64, weight int, lineHeight float64, insets Edges) {
 	cache := &typographyWrapCache{}
-	w.component = &componentHooks{name: typographyName, state: cache, beforeLayout: func(*UI, *Widget) { cache.clear() },
+	w.component = &componentHooks{name: typographyName, state: cache, beforeLayout: func(ui *UI, _ *Widget) { cache.beforeLayout(ui) },
 		measure: func(ui *UI, current *Widget, width, _ float64) (float64, float64) {
 			across, down := insets.Left+insets.Right, insets.Top+insets.Bottom
-			measure := componentTextMeasurer(ui, current, size, weight)
-			text := segmentText(current.Text)
-			widest := 0.
-			for start, end := range text.paragraphs() {
-				widest = max(widest, measure(string(text.runes[start:end])))
-			}
+			widest := cache.widest(ui.textWrapKey(typographyWrapKey{text: current.Text, family: widgetFontFamily(current), direction: widgetDirection(current), ui: ui}), func() float64 {
+				measure := componentTextMeasurer(ui, current, size, weight)
+				text := segmentText(current.Text)
+				widest := 0.
+				for start, end := range text.paragraphs() {
+					widest = max(widest, measure(string(text.runes[start:end])))
+				}
+				return widest
+			})
 			natural := math.Ceil(widest) + across
 			if !finite(width) || width <= 0 || width > natural {
 				width = natural
 			}
-			key := typographyWrapKey{text: current.Text, width: max(1, width-across), family: widgetFontFamily(current), direction: widgetDirection(current), ui: ui}
+			key := ui.textWrapKey(typographyWrapKey{text: current.Text, width: max(1, width-across), family: widgetFontFamily(current), direction: widgetDirection(current), ui: ui})
 			lines := cache.lines(key, func() []string {
 				return componentTextLinesForWidget(ui, current, current.Text, key.width, size, weight)
 			})
@@ -237,6 +237,37 @@ func (c *typographyWrapCache) widest(key typographyWrapKey, measure func() float
 }
 
 func (c *typographyWrapCache) clear() { *c = typographyWrapCache{} }
+
+// beforeLayout lets go of what the next layout cannot trust. The renderer's own
+// measurer answers the same for the same text until its font or scale changes, and
+// textWrapKey puts those in the key, so its wraps are kept from one layout to the
+// next: a long text is not wrapped again each frame because something else moved.
+// Any other measurer may change what it answers without changing itself, so with
+// one a wrap lasts a single layout.
+func (c *typographyWrapCache) beforeLayout(ui *UI) {
+	if ui.rendererText() == nil {
+		c.clear()
+	}
+}
+
+// rendererText is the renderer measuring the interface's text, when the measurer is
+// the one SetRendererMeasurer installed, or nil.
+func (ui *UI) rendererText() *Renderer {
+	if binding := ui.rendererMeasurer.Value(); binding != nil && reflect.ValueOf(ui.MeasureWidget) == binding.callback {
+		return binding.renderer
+	}
+	return nil
+}
+
+// textWrapKey adds what the renderer's measurements depend on to a layout's key.
+func (ui *UI) textWrapKey(key typographyWrapKey) typographyWrapKey {
+	if r := ui.rendererText(); r != nil {
+		// The device scale goes in size, which a layout's key does not otherwise use:
+		// a product of the two scales could hide a change in either.
+		key.renderer, key.font, key.scale, key.size = r, r.Font+"\x00"+r.fontFile, r.TextScale(), r.scale
+	}
+	return key
+}
 
 func (c *typographyWrapCache) lines(key typographyWrapKey, measure func() []string) []string {
 	for i := 0; i < c.count; i++ {
