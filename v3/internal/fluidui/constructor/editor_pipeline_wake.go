@@ -166,7 +166,41 @@ func wakeSteps(planned []PlannedStep) (steps []pipelineStep, owners map[string]s
 		}
 		steps = append(steps, look)
 	}
+	dropImpliedEdges(steps)
 	return steps, owners
+}
+
+// dropImpliedEdges takes out an edge that a longer path already makes. A package step
+// waits for Compile and for Icons, but Icons waits for Compile, so Compile's own edge to
+// the package is what Icons' says again: drawn, it runs under Icons and crosses the others,
+// and what feeds what cannot be read. What a step waits for is the same without it.
+func dropImpliedEdges(steps []pipelineStep) {
+	after := make(map[string][]string, len(steps))
+	for _, step := range steps {
+		after[step.id] = step.after
+	}
+	var reaches func(from, target string, seen map[string]bool) bool
+	reaches = func(from, target string, seen map[string]bool) bool {
+		for _, next := range after[from] {
+			if next == target {
+				return true
+			}
+			if !seen[next] {
+				seen[next] = true
+				if reaches(next, target, seen) {
+					return true
+				}
+			}
+		}
+		return false
+	}
+	for i := range steps {
+		steps[i].after = slices.DeleteFunc(slices.Clone(steps[i].after), func(source string) bool {
+			return slices.ContainsFunc(steps[i].after, func(other string) bool {
+				return other != source && reaches(other, source, map[string]bool{})
+			})
+		})
+	}
 }
 
 // wakeFormatsFor is what this computer would package, from what the project chose.

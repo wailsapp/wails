@@ -340,3 +340,19 @@ func TestAReloadsErrorSurvivesArrivingWithItsPlan(t *testing.T) {
 		t.Fatalf("the banner says %q", e.console.banner.text)
 	}
 }
+
+// A package waits for Compile and for Icons, and Icons waits for Compile, so only Icons is
+// drawn feeding the package: Compile's edge would run under Icons and cross the others.
+func TestWakeStepsDropEdgesAnotherPathImplies(t *testing.T) {
+	steps, _ := wakeSteps([]PlannedStep{
+		{Step: events.Step{ID: "compile", Kind: wakeCompile}},
+		{Step: events.Step{ID: "assets", Kind: wakeAssets, DependsOn: []string{"compile"}}},
+		{Step: events.Step{ID: "deb", Kind: wakePackage, Format: "deb", DependsOn: []string{"compile", "assets"}}},
+		{Step: events.Step{ID: "rpm", Kind: wakePackage, Format: "rpm", DependsOn: []string{"assets", "compile"}}},
+	})
+	for _, step := range steps {
+		if (step.id == "deb" || step.id == "rpm") && !slices.Equal(step.after, []string{"assets"}) {
+			t.Errorf("%s waits for %v, want only assets", step.id, step.after)
+		}
+	}
+}
