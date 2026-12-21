@@ -103,7 +103,6 @@ targets `tour_state` gives.
 `TestLiveTour` in `cmd/constructor` takes the whole tour in the real app that way, in light
 and dark: the offer, a project from `wails3 init`, the drags, a real Run, the Go typed, saved
 and rebuilt, and a real Package. It reads the card with `tour_state` and never skips a step.
-`-offer-tour` makes the first run's offer under `-mcp`, which otherwise leaves it out.
 
 A button named as a method the project already has, such as Greet, is offered that method
 by the action list. The Connect and Code cards then say so, and do not promise new Go.

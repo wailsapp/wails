@@ -134,8 +134,6 @@ type tourState struct {
 
 // TourOptions is what a host says about this session.
 type TourOptions struct {
-	// Offer allows the first run's offer on the Start screen. Automation leaves it off.
-	Offer bool
 	// Folder is where a practice project goes when no Start screen says.
 	Folder string
 }

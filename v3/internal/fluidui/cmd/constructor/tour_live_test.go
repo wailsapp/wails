@@ -144,7 +144,7 @@ func walkTour(t *testing.T, look, label string) {
 	t.Cleanup(func() { liveLimit = 45 * time.Second })
 	// A walk that fails with the practice app up would leave it running.
 	t.Cleanup(func() { stopProcess("my-first-app") })
-	w := &tourWalk{liveStart: launchStart(t, wails3, "-offer-tour", "--appearance="+look), t: t, look: look}
+	w := &tourWalk{liveStart: launchStart(t, wails3, "--appearance="+look), t: t, look: look}
 
 	// The offer, made because nobody has been here: the state folder is new.
 	state := w.waitFor(func(s []fluidui.WidgetInfo) bool {

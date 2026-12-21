@@ -36,7 +36,7 @@ type options struct {
 	wails3, note, moved, folder, state, problem string
 	appearance, stage, preview, targets         string
 	autoHide, reveal, tour                      string
-	offerTour, macTopBar, releaseNotes          bool
+	macTopBar, releaseNotes                     bool
 	wizard, component, remove                   string
 	start, sizeAsked, examples                  bool
 	frames, width, height                       int
@@ -73,7 +73,6 @@ func main() {
 	flag.StringVar(&opt.wizard, "wizard", "", "open New component on a step: how, source, details or connect; for automation")
 	flag.BoolVar(&opt.macTopBar, "mac-top-bar", false, "lay the navbar out as on macOS, with room for the traffic lights, on any system; for documentation pictures")
 	flag.BoolVar(&opt.releaseNotes, "release-notes", false, "show the release notes at start under -mcp or -output too, which otherwise leave them out; for automation")
-	flag.BoolVar(&opt.offerTour, "offer-tour", false, "make the first run's offer of the tutorial under -mcp too, which otherwise leaves it out; for automation")
 	flag.StringVar(&opt.tour, "tour", "", "open the tutorial at this step, or step:state, as if those before it had been done; for automation")
 	flag.StringVar(&opt.component, "component", "", "open this component of the project in the Component Editor, or a new one; for automation")
 	flag.StringVar(&opt.remove, "delete", "", "open the confirmation for deleting this component; for automation")

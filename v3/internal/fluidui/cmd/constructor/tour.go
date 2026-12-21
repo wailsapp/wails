@@ -19,8 +19,8 @@ func attachTour(h *host) *tourProjects {
 	t := &tourProjects{editor: h.editor}
 	h.editor.OnTourProject = t.make
 	home, _ := os.UserHomeDir()
+	h.editor.UseTour(constructor.TourOptions{Folder: home})
 	interactive := h.opt.mcp == "" && h.opt.output == "" // nobody to read a dialog under automation or a shot
-	h.editor.UseTour(constructor.TourOptions{Offer: h.opt.offerTour || interactive, Folder: home})
 	h.editor.UseReleaseNotes(h.opt.releaseNotes || interactive && h.opt.frames == 0)
 	return t
 }

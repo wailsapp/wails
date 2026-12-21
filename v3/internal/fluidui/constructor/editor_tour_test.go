@@ -786,7 +786,7 @@ func TestSomeoneNewIsShownTheFirstTutorialAndNothingPopsUp(t *testing.T) {
 	asked := []ProjectRequest{}
 	f.e.OnTourProject = func(r ProjectRequest) { asked = append(asked, r) }
 	f.withTutorials(t)
-	f.e.UseTour(TourOptions{Offer: true})
+	f.e.UseTour(TourOptions{})
 	f.settle(t)
 	if f.e.tour.active || !f.e.widgets[tourLayer].Hidden {
 		t.Fatal("something popped up over the Start screen")
@@ -832,7 +832,7 @@ func TestAFinishedTutorialIsTickedAndCanBeDoneAgain(t *testing.T) {
 	asked := 0
 	f.e.OnTourProject = func(ProjectRequest) { asked++ }
 	f.withTutorials(t)
-	f.e.UseTour(TourOptions{Offer: true})
+	f.e.UseTour(TourOptions{})
 	f.settle(t)
 	if f.e.tour.active || !f.e.widgets[tourLayer].Hidden {
 		t.Fatal("it came back")
