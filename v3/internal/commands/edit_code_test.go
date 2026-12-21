@@ -27,7 +27,7 @@ func TestEditAddCreatesTheModelAndSyncs(t *testing.T) {
 	require.NoError(t, err)
 	source, err := os.ReadFile("views/notes.go")
 	require.NoError(t, err)
-	assert.Contains(t, string(source), "// Save runs when the Save button is clicked.\nfunc (m *Notes) Save() error {")
+	assert.Contains(t, string(source), "// Save runs when the Save button is clicked.\nfunc (n *Notes) Save() error {")
 	manifest, err := os.ReadFile("views/views.manifest.json")
 	require.NoError(t, err)
 	assert.Contains(t, string(manifest), `"notes.title"`)

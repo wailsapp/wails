@@ -140,7 +140,7 @@ func TestLiveQuickBind(t *testing.T) {
 			app.screenshot(name + "-popover.png")
 			app.input(automation.InputEvent{Type: "key", Key: "enter"})
 			app.waitQuickClosed()
-			waitForText(t, source, "// Button is an action notes.view.json can call.", "func (m *Notes) Button() error {")
+			waitForText(t, source, "// Button is an action notes.view.json can call.", "func (n *Notes) Button() error {")
 			waitForText(t, page, `"events": {`, `"click": "notes.button"`)
 
 			app.insert("input", "input_1")

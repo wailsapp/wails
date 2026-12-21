@@ -91,7 +91,7 @@ func TestLiveProjectTab(t *testing.T) {
 	app.screenshot("on-load.png")
 	app.input(automation.InputEvent{Type: "key", Key: "enter"})
 	app.waitQuickClosed()
-	waitForText(t, filepath.Join(views, "home.go"), "func (m *Home) Load() error {")
+	waitForText(t, filepath.Join(views, "home.go"), "func (h *Home) Load() error {")
 	waitForText(t, view, `"load": "home.load"`)
 
 	// The identity comes from build/config.yml and goes back there.

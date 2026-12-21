@@ -17,6 +17,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // MemberLocation says where a model's member lives.
@@ -652,7 +654,8 @@ func sentence(trigger, model string) string {
 	return text
 }
 
-// receiverName follows the methods the model already has.
+// receiverName follows the methods the model already has. A model with none takes the
+// first letter of its name, as Go code does and as the templates' models are written.
 func receiverName(files []*sourceFile, model string) string {
 	for _, f := range files {
 		for _, decl := range f.ast.Decls {
@@ -662,6 +665,9 @@ func receiverName(files []*sourceFile, model string) string {
 				}
 			}
 		}
+	}
+	if first, _ := utf8.DecodeRuneInString(model); unicode.IsLetter(first) {
+		return string(unicode.ToLower(first))
 	}
 	return "m"
 }

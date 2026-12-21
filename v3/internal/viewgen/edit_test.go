@@ -227,7 +227,7 @@ func TestMissingModelIsCreated(t *testing.T) {
 	}
 	got := read(t, dir, "notes.go")
 	gofmtClean(t, got)
-	contains(t, got, "package views\n", "// Notes holds the state and actions of notes.view.json.", "Body fluidui.Property[string]", "func (m *Notes) Save() error {")
+	contains(t, got, "package views\n", "// Notes holds the state and actions of notes.view.json.", "Body fluidui.Property[string]", "func (n *Notes) Save() error {")
 	contains(t, manifest(t, dir), `"notes.body"`, `"notes.save"`)
 }
 
