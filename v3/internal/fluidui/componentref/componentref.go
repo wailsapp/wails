@@ -5,6 +5,7 @@
 package componentref
 
 import (
+	"bytes"
 	"fmt"
 	"go/ast"
 	"go/parser"
@@ -126,6 +127,8 @@ func (e Entry) Source() (string, error) {
 		if err != nil {
 			return "", err
 		}
+		// Git on Windows may check the examples out with CRLF: the page is LF everywhere.
+		src = bytes.ReplaceAll(src, []byte("\r\n"), []byte("\n"))
 		file, err := parser.ParseFile(fset, path, src, parser.ParseComments)
 		if err != nil {
 			return "", err
