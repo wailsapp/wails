@@ -549,7 +549,8 @@ func (a *constructorLive) waitLonger(limit time.Duration, test func([]fluidui.Wi
 			return state
 		}
 		if time.Now().After(deadline) {
-			a.t.Fatalf("Console says %q, and shows:\n%s", findConstructorWidget(state, "editor:console-state").Text, a.console(state))
+			a.t.Fatalf("Console says %q, its banner %q, and shows:\n%s", findConstructorWidget(state, "editor:console-state").Text,
+				findConstructorWidget(state, "editor:console-banner").Text, a.console(state))
 		}
 		time.Sleep(100 * time.Millisecond)
 	}

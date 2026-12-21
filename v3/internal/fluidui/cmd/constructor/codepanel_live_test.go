@@ -96,6 +96,15 @@ func failingEditors(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	if runtime.GOOS == "windows" {
+		// Windows opens a file through cmd's start, which with nothing set for .go
+		// shows the system's "Select an app" dialog over everything after it. This cmd
+		// fails start and hands anything else to the real one.
+		stub := "@if /i \"%~1\"==\"/c\" if /i \"%~2\"==\"start\" exit /b 1\r\n@\"%ComSpec%\" %*\r\n@exit /b %errorlevel%\r\n"
+		if err := os.WriteFile(filepath.Join(bin, "cmd.bat"), []byte(stub), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
 	t.Setenv("VISUAL", "")
 	t.Setenv("EDITOR", "")
