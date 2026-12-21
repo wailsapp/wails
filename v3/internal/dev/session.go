@@ -293,7 +293,7 @@ func Run(ctx context.Context, options Options, ops Operations) (resultErr error)
 		return restartErr
 	}}
 	if controls != nil {
-		output.Status(0, "session", "controls", devControlsHelp)
+		output.Status(0, "session", "controls", controller.help())
 	}
 	for {
 		select {

@@ -111,6 +111,8 @@ func installOptions(template, dir string) *flags.Init {
 }
 
 func TestBuiltInTemplateCatalogue(t *testing.T) {
+	// The web templates, as a user with FluidUI off sees them.
+	t.Setenv(features.FluidUIEnv, "0")
 	var b strings.Builder
 	for _, template := range GetDefaultTemplates() {
 		assert.True(t, ValidTemplateName(template.Name))
@@ -126,6 +128,8 @@ func TestBuiltInTemplateCatalogue(t *testing.T) {
 }
 
 func TestInstallEveryBuiltInTemplate(t *testing.T) {
+	// The web templates, as a user with FluidUI off sees them.
+	t.Setenv(features.FluidUIEnv, "0")
 	unsetWake(t)
 	pinDevBuild(t)
 	for _, template := range GetDefaultTemplates() {

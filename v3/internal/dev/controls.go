@@ -12,7 +12,19 @@ import (
 	"strings"
 )
 
-const devControlsHelp = "Controls (press Enter): r rebuild/restart, n restart with nothing kept, b bindings, f frontend restart, c clear, q quit, h help"
+const devControlsHelp = "Controls (press Enter): r rebuild/restart, b bindings, f frontend restart, c clear, q quit, h help"
+
+// devControlsHelpFresh is the help of a session that keeps the app's state across a
+// restart, which n restarts without.
+const devControlsHelpFresh = "Controls (press Enter): r rebuild/restart, n restart with nothing kept, b bindings, f frontend restart, c clear, q quit, h help"
+
+// help is the controls line for this session.
+func (control sessionControls) help() string {
+	if control.Fresh != nil {
+		return devControlsHelpFresh
+	}
+	return devControlsHelp
+}
 
 type forceRebuildKey struct{}
 
@@ -50,7 +62,7 @@ func (control sessionControls) handle(command string) (bool, error) {
 	case "c", "clear":
 		control.Output.Clear()
 	case "h", "help", "?":
-		control.Output.Status(0, "session", "controls", devControlsHelp)
+		control.Output.Status(0, "session", "controls", control.help())
 	}
 	return false, nil
 }
