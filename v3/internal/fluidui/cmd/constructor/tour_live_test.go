@@ -25,7 +25,7 @@ type tourWalk struct {
 	running *liveApplication
 	node    string // the button the tour is about, as the canvas knows it
 	label   string // what the first tutorial's button says
-	apps    int    // the apps whose addresses the Console has shown
+	app     string // the address of the last app the walk pressed in
 	did     []string
 }
 
@@ -88,7 +88,7 @@ func (w *tourWalk) during(step string, limit time.Duration, act func(constructor
 	for {
 		status := w.card()
 		if !status.Active {
-			w.t.Fatalf("the tour ended in %s", step)
+			w.t.Fatalf("the tour ended in %s: the card said %q %q\nConsole: %s", step, status.Text, status.Note, w.console(w.inspect()))
 		}
 		if status.Step != step {
 			w.did = append(w.did, step)
@@ -132,12 +132,20 @@ func (w *tourWalk) pressInApp(id string) {
 	w.t.Helper()
 	if w.running == nil {
 		// The Console has the app's address a moment after the build has ended. An app
-		// an earlier tutorial ran has left its own there, so this waits for a new one.
+		// an earlier tutorial ran may have left its own there, so this waits for a new one.
+		newest := func(s []fluidui.WidgetInfo) string {
+			found := automationAddress.FindAllStringSubmatch(w.console(s), -1)
+			if len(found) == 0 {
+				return ""
+			}
+			return found[len(found)-1][1]
+		}
 		w.constructorLive.waitLonger(30*time.Second, func(s []fluidui.WidgetInfo) bool {
-			return len(automationAddress.FindAllString(w.console(s), -1)) > w.apps
+			address := newest(s)
+			return address != "" && address != w.app
 		})
-		w.apps = len(automationAddress.FindAllString(w.console(w.inspect()), -1))
 		w.running = w.automation()
+		w.app = w.running.address
 	}
 	w.running.click(w.t, id)
 }

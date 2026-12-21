@@ -162,15 +162,20 @@ func (a *constructorLive) selectRecord(text string) []fluidui.WidgetInfo {
 	a.t.Helper()
 	a.click(a.widget(a.inspect(), "editor:timeline-lanes"))
 	a.key("end")
+	var seen []string
 	for range 200 {
 		state := a.inspect()
-		if strings.HasPrefix(detailText(state), text) {
+		detail := detailText(state)
+		if strings.HasPrefix(detail, text) {
 			return state
+		}
+		if first, _, _ := strings.Cut(detail, "\n"); len(seen) == 0 || seen[len(seen)-1] != first {
+			seen = append(seen, first)
 		}
 		a.key("left")
 		time.Sleep(30 * time.Millisecond)
 	}
-	a.t.Fatalf("no record shows %q", text)
+	a.t.Fatalf("no record shows %q; from the end, Left went through %q", text, seen)
 	return nil
 }
 

@@ -18,6 +18,17 @@ import (
 // outlast the motion: what happens in between cannot be sampled from here.
 func softwareRendering() bool { return os.Getenv("WAILS_FLUIDUI_SOFTWARE") != "" }
 
+// tooSlowToSee is a machine where one inspection took longer than a third of the spring,
+// so three places on the way cannot be sampled from here even when they were drawn.
+func tooSlowToSee(t *testing.T, elapsed time.Duration, samples int) bool {
+	t.Helper()
+	if samples == 0 || elapsed/time.Duration(samples) <= 100*time.Millisecond {
+		return false
+	}
+	t.Logf("an inspection takes %v here, too long to see the places on the way", elapsed/time.Duration(samples))
+	return true
+}
+
 func reorderProject(t *testing.T) string {
 	t.Helper()
 	card := func(id string, width, height int) map[string]any {
@@ -391,7 +402,7 @@ func TestLiveReorderMoves(t *testing.T) {
 		if between != 0 {
 			t.Fatalf("with reduced motion it showed %d places on the way: %v", between, samples)
 		}
-	} else if between < 3 && !softwareRendering() {
+	} else if between < 3 && !softwareRendering() && !tooSlowToSee(t, time.Since(crossed), len(samples)) {
 		t.Fatalf("it jumped: %v", samples)
 	}
 
@@ -435,7 +446,7 @@ func TestLiveReorderColumnAndGridMotion(t *testing.T) {
 		drag.y = target.Y + target.H*.4
 		app.input(automation.InputEvent{Type: "move", X: drag.x, Y: drag.y})
 		var samples []float64
-		still := 0
+		still, sampling := 0, time.Now()
 		for start := time.Now(); time.Since(start) < 2*time.Second && still < 6; {
 			at := along(findConstructorWidget(app.inspect(), "design:"+moving).Bounds)
 			if len(samples) > 0 && at == samples[len(samples)-1] {
@@ -459,7 +470,7 @@ func TestLiveReorderColumnAndGridMotion(t *testing.T) {
 		if reduced && between != 0 {
 			t.Fatalf("%s with reduced motion showed %d places on the way: %v", name, between, samples)
 		}
-		if !reduced && between < 3 && !softwareRendering() {
+		if !reduced && between < 3 && !softwareRendering() && !tooSlowToSee(t, time.Since(sampling), len(samples)) {
 			t.Fatalf("%s jumped: %v", name, samples)
 		}
 		drag.release()
