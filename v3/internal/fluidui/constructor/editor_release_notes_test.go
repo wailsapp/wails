@@ -5,6 +5,9 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
 func notesEditor(t *testing.T) (*Editor, string) {
@@ -146,5 +149,47 @@ func TestReleaseNotesAreWritten(t *testing.T) {
 	}
 	if bullets == 0 {
 		t.Fatal("no bullets")
+	}
+}
+
+// A closed window is laid out every frame with everything else, so its few hundred
+// lines of text are put away once it has faded out, and are back before it opens.
+func TestClosedReleaseNotesPutTheirTextAway(t *testing.T) {
+	e, _ := notesEditor(t)
+	layoutEditor(t, e, fluidui.Rect{W: 1440, H: 900})
+	rows := e.widgets[releaseNotesRows]
+	var line string
+	for id := range e.widgets {
+		if strings.HasPrefix(id, releaseNotesRows+":") && (line == "" || id < line) {
+			line = id
+		}
+	}
+	if line == "" {
+		t.Fatal("the notes have no lines")
+	}
+	now := time.Now()
+	e.putNotesAway(now)
+	e.putNotesAway(now.Add(releaseNotesFade / 2))
+	if rows.Hidden {
+		t.Fatal("put away before the window could have faded out")
+	}
+	e.putNotesAway(now.Add(releaseNotesFade))
+	if !rows.Hidden {
+		t.Fatal("a closed window's text was still laid out")
+	}
+
+	e.ShowReleaseNotes()
+	if rows.Hidden || !e.ReleaseNotesOpen() {
+		t.Fatalf("opened with its text hidden: hidden %v, open %v", rows.Hidden, e.ReleaseNotesOpen())
+	}
+	if err := e.UI.Layout(e.bounds); err != nil {
+		t.Fatal(err)
+	}
+	if b, ok := e.UI.Bounds(line); !ok || b.H <= 0 {
+		t.Fatalf("%s has no size once open: %+v", line, b)
+	}
+	e.putNotesAway(now.Add(10 * releaseNotesFade))
+	if rows.Hidden {
+		t.Fatal("put away while open")
 	}
 }

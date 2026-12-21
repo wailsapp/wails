@@ -274,22 +274,24 @@ func (ui *UI) cancelCustomInteraction(w *Widget) {
 		ui.customEvent(w, CustomElementEvent{Kind: CustomPointerLeave, Pointer: ui.customPointer(w, "", ui.pointerX, ui.pointerY)})
 	}
 }
-func (ui *UI) updateCustomElement(w *Widget, elapsed time.Duration) bool {
+func (ui *UI) updateCustomElement(w *Widget, elapsed time.Duration, under *pointerHit) bool {
 	b := w.custom
 	if b.pressed && (ui.captured != w.ID || !ui.available(w)) {
 		if ui.captured == w.ID {
 			ui.captured = ""
 		}
 		b.pressed = false
+		under.forget()
 		ui.customEvent(w, CustomElementEvent{Kind: CustomPointer, Pointer: ui.customPointer(w, PointerCancel, ui.pointerX, ui.pointerY)})
 		b.dirty = true
 	}
 	if ui.byID[w.ID] != w {
 		return true
 	}
-	hovered := ui.available(w) && ui.hasPointer && ui.hit(ui.pointerX, ui.pointerY) == w
+	hovered := ui.available(w) && ui.hasPointer && under.widget(ui) == w
 	if hovered != b.hovered {
 		b.hovered = hovered
+		under.forget()
 		kind := CustomPointerLeave
 		if hovered {
 			kind = CustomPointerEnter
@@ -300,8 +302,11 @@ func (ui *UI) updateCustomElement(w *Widget, elapsed time.Duration) bool {
 	if ui.byID[w.ID] != w {
 		return true
 	}
-	if updater, ok := b.element.(CustomElementUpdater); ok && updater.Update(ui.customContext(w), elapsed) {
-		b.dirty = true
+	if updater, ok := b.element.(CustomElementUpdater); ok {
+		under.forget()
+		if updater.Update(ui.customContext(w), elapsed) {
+			b.dirty = true
+		}
 	}
 	changed := b.dirty
 	b.dirty = false
@@ -337,13 +342,31 @@ func (ui *UI) stepCustomElements(elapsed time.Duration) bool {
 		return false
 	}
 	changed := false
+	var under pointerHit
 	for _, w := range append([]*Widget(nil), ui.widgets...) {
 		if w.custom != nil && ui.byID[w.ID] == w {
-			changed = ui.updateCustomElement(w, elapsed) || changed
+			changed = ui.updateCustomElement(w, elapsed, &under) || changed
 		}
 	}
 	return changed
 }
+
+// pointerHit is what is under the pointer, found once for all the custom elements an
+// update steps rather than by each of them: a search of the whole tree apiece. Anything
+// that runs an element's own code forgets it, as that code may change the tree.
+type pointerHit struct {
+	found bool
+	under *Widget
+}
+
+func (p *pointerHit) widget(ui *UI) *Widget {
+	if !p.found {
+		p.under, p.found = ui.hit(ui.pointerX, ui.pointerY), true
+	}
+	return p.under
+}
+
+func (p *pointerHit) forget() { *p = pointerHit{} }
 func (ui *UI) layoutCustomRoot(w *Widget, available Rect) {
 	if w.custom == nil || w.parent != nil && isFlexKind(w.parent.Kind) {
 		return

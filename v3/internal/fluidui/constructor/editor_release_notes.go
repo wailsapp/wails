@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/workspaces"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -38,7 +39,13 @@ const (
 type releaseNotesState struct {
 	file    string // where what was shown is kept; empty when there is nowhere
 	pending bool   // to be opened on the next Tick
+	// closedAt is when the window was first seen closed, for its text to be put away
+	// once it has faded out.
+	closedAt time.Time
 }
+
+// releaseNotesFade is longer than the window takes to fade out when it closes.
+const releaseNotesFade = time.Second
 
 type noteBlock struct {
 	kind byte // '#' title, '2' heading, '-' bullet, 'p' paragraph
@@ -118,6 +125,8 @@ func (n *releaseNotesState) remember() {
 // ShowReleaseNotes opens the window, as the Help menu does.
 func (e *Editor) ShowReleaseNotes() {
 	e.notes.pending = false
+	e.notes.closedAt = time.Time{}
+	e.widgets[releaseNotesRows].Hidden = false
 	e.report(e.UI.OpenOverlay(releaseNotesDialog))
 }
 
@@ -128,11 +137,31 @@ func (e *Editor) ReleaseNotesOpen() bool {
 }
 
 func (e *Editor) tickReleaseNotes() bool {
-	if !e.notes.pending {
-		return false
+	if e.notes.pending {
+		e.ShowReleaseNotes()
+		return true
 	}
-	e.ShowReleaseNotes()
-	return true
+	e.putNotesAway(time.Now())
+	return false
+}
+
+// putNotesAway hides the notes' text while the window is closed. A closed window is
+// laid out with everything else, every frame, so its bounds stay current, and the
+// notes are a few hundred lines of wrapped text: hidden, layout passes over them.
+// They are put away only once the window has faded out, and are back before it opens.
+func (e *Editor) putNotesAway(now time.Time) {
+	rows := e.widgets[releaseNotesRows]
+	if rows == nil || rows.Hidden || e.ReleaseNotesOpen() {
+		e.notes.closedAt = time.Time{}
+		return
+	}
+	if e.notes.closedAt.IsZero() {
+		e.notes.closedAt = now
+		return
+	}
+	if now.Sub(e.notes.closedAt) >= releaseNotesFade {
+		rows.Hidden = true
+	}
 }
 
 func noteText(id, parent, text string, size float64, weight int, ink func(fluidui.Theme) color.NRGBA, indent float64, bullet bool) *fluidui.Widget {
