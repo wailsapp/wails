@@ -293,6 +293,8 @@ func walkTour(t *testing.T, look, label string) {
 		// has what the tutorial made.
 		if i+1 < len(tutorialWalks) {
 			w.press("tour:primary", "Next: "+tutorialWalks[i+1].title)
+			// Taken at the next frame: until then the card is still this one's finish.
+			w.waitFor(func([]fluidui.WidgetInfo) bool { return w.card().Step != "finish" })
 		} else {
 			w.press("tour:primary", "Done")
 			w.waitFor(func([]fluidui.WidgetInfo) bool { return !w.card().Active })
