@@ -535,7 +535,7 @@ func (e *Editor) otherTargetWidgets(parent, configPath string, chosen []string, 
 		} else {
 			text := chosenCount(count)
 			if count > 0 && e.targets.checking > 0 {
-				text = "Checking…" // what each tool lacks arrives one by one, and "on" would be a guess
+				text = "Checking the tools for " + target.Label + "…" // what each tool lacks arrives one by one, and "on" would be a guess
 			}
 			trailing = append(trailing, &fluidui.Widget{ID: id + ":count", Kind: fluidui.TextKind, Text: text, Size: 11, Tone: fluidui.ToneMuted, Flex: &fluidui.FlexStyle{NoShrink: true}})
 		}

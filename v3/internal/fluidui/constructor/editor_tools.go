@@ -71,7 +71,7 @@ func (e *Editor) toolsPageWidgets() []*fluidui.Widget {
 	system := e.toolSystem()
 	head := "Tools on " + systemName(system)
 	if t.checking > 0 {
-		head = "Checking…"
+		head = "Checking tools…"
 	}
 	again := &fluidui.Widget{ID: "target:tools:again", Kind: fluidui.ButtonKind, Text: "Check again", Icons: fluidui.IconSlots{Leading: lucide.RefreshCw}, Variant: fluidui.Outline, Disabled: t.checking > 0, Flex: &fluidui.FlexStyle{Height: fluidui.Px(26), NoShrink: true}, OnEvent: clicked(e.checkTools)}
 	defs := sectionHead("target:tools", targetsForm, head, again)

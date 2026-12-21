@@ -435,11 +435,21 @@ func TestLookingForToolsDoesNotHoldTheEditorUp(t *testing.T) {
 	if e.targets.report.Lacks("nsis") {
 		t.Fatal("held something unknown against the project")
 	}
-	if got := lookup(t, e, "target:tools:title").Text; got != "Checking…" {
+	if got := lookup(t, e, "target:tools:title").Text; got != "Checking tools…" {
 		t.Fatalf("says %q", got)
 	}
 	if !lookup(t, e, "target:tools:again").Disabled {
 		t.Fatal("can check twice at once")
+	}
+	// The rows of other systems say which tools are being looked for, not just that
+	// something is.
+	e.ShowTargets("")
+	layoutEditor(t, e, fluidui.Rect{W: 1280, H: 800})
+	e.Tick()
+	for _, id := range []string{"settings:target:darwin:count", "settings:target:windows:count"} {
+		if w, ok := e.UI.Lookup(id); !ok || !strings.HasPrefix(w.Text, "Checking the tools for ") {
+			t.Errorf("%s says %q while it looks", id, w.Text)
+		}
 	}
 }
 
