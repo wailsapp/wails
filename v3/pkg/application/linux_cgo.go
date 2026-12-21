@@ -761,6 +761,10 @@ func (w *linuxWebviewWindow) releaseWebview() {
 	// Stop active loads before destroying the view so outstanding custom
 	// scheme requests release their native references and cancel their handlers.
 	C.webkit_web_view_stop_loading(C.webkit_web_view(webview))
+	// The window holds a strong reference to its focus widget, which is the
+	// webview once the page has had focus. Only disposing the window drops it.
+	C.gtk_window_set_focus(w.gtkWindow(), nil)
+	C.gtk_window_set_default_widget(w.gtkWindow(), nil)
 	C.g_object_ref(C.gpointer(webview))
 	if parent := C.gtk_widget_get_parent(webview); parent != nil {
 		C.gtk_box_remove((*C.GtkBox)(unsafe.Pointer(parent)), webview)
