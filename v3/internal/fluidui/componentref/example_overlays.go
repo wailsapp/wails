@@ -87,7 +87,7 @@ func hoverCardExample() fluidui.Element {
 			Title:       "The Wails team",
 			Description: "Build desktop apps in Go with a native look. Joined March 2019.",
 			Options:     fluidui.HoverCardOptions{AnchorID: "author"},
-		}))
+		}).ID("author-card"))
 }
 
 func tooltipExample() fluidui.Element {
@@ -107,10 +107,10 @@ func toastExample() fluidui.Element {
 		fluidui.NewButton("Save", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 			_, _ = toaster.Add(fluidui.ToastOptions{Title: "Changes saved", Description: "Your profile was updated.",
 				ActionLabel: "Undo", OnAction: func() {}})
-		}}),
+		}}).ID("saved"),
 		fluidui.NewButton("Fail", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: func() {
 			_, _ = toaster.Add(fluidui.ToastOptions{Title: "Could not save", Description: "The server did not answer.", Variant: fluidui.Destructive})
-		}}),
+		}}).ID("failed"),
 		// Put the toaster last in the window's root, so toasts draw above everything else.
 		fluidui.NewToaster(fluidui.ToasterOptions{Position: fluidui.ToastBottomRight}).ID("toaster").Into(&toaster))
 }
@@ -129,7 +129,7 @@ func dropdownMenuExample() fluidui.Element {
 					{Value: "docs", Label: "Documentation"}, {Value: "support", Label: "Contact support"}}},
 			},
 			OnAction: func(value string) { status.Widget.Text = "Chose " + value },
-		}),
+		}).ID("account"),
 		status)
 }
 

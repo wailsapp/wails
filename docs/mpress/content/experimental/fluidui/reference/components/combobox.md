@@ -32,7 +32,7 @@ func comboboxExample() fluidui.Element {
 				},
 			},
 			OnChange: func(choice fluidui.ComboboxSelection) { status.Widget.Text = "Selected: " + choice.Text },
-		}),
+		}).ID("framework"),
 		status)
 }
 ```

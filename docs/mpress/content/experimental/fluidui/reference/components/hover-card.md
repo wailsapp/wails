@@ -25,7 +25,7 @@ func hoverCardExample() fluidui.Element {
 			Title:       "The Wails team",
 			Description: "Build desktop apps in Go with a native look. Joined March 2019.",
 			Options:     fluidui.HoverCardOptions{AnchorID: "author"},
-		}))
+		}).ID("author-card"))
 }
 ```
 

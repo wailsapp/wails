@@ -30,7 +30,7 @@ func dropdownMenuExample() fluidui.Element {
 					{Value: "docs", Label: "Documentation"}, {Value: "support", Label: "Contact support"}}},
 			},
 			OnAction: func(value string) { status.Widget.Text = "Chose " + value },
-		}),
+		}).ID("account"),
 		status)
 }
 ```

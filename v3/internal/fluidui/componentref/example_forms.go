@@ -195,7 +195,7 @@ func selectExample() fluidui.Element {
 				{Value: "grape", Label: "Grape"},
 			},
 			OnChange: func(fruit string) { status.Widget.Text = "You picked " + fruit },
-		}),
+		}).ID("fruit"),
 		status)
 }
 
@@ -230,7 +230,7 @@ func comboboxExample() fluidui.Element {
 				},
 			},
 			OnChange: func(choice fluidui.ComboboxSelection) { status.Widget.Text = "Selected: " + choice.Text },
-		}),
+		}).ID("framework"),
 		status)
 }
 
@@ -291,7 +291,7 @@ func datePickerExample() fluidui.Element {
 					status.Widget.Text = "Due " + chosen.Dates[0].Format("2 January 2006")
 				}
 			},
-		}),
+		}).ID("due"),
 		status)
 }
 

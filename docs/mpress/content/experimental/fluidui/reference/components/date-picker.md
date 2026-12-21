@@ -29,7 +29,7 @@ func datePickerExample() fluidui.Element {
 					status.Widget.Text = "Due " + chosen.Dates[0].Format("2 January 2006")
 				}
 			},
-		}),
+		}).ID("due"),
 		status)
 }
 ```

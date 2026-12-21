@@ -6,8 +6,8 @@ sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it" width="840" height="319">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it" width="840" height="372">
 </figure>
 
 ## Example

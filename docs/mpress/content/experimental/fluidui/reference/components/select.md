@@ -29,7 +29,7 @@ func selectExample() fluidui.Element {
 				{Value: "grape", Label: "Grape"},
 			},
 			OnChange: func(fruit string) { status.Widget.Text = "You picked " + fruit },
-		}),
+		}).ID("fruit"),
 		status)
 }
 ```

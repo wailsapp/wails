@@ -115,7 +115,7 @@ func videoExample(u *fluidui.UI, parent string) error {
 	}
 	// The player decodes away from the UI; Update brings in its newest frame, so
 	// call it once a frame.
-	host := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1}).
+	host := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1}).ID("player").
 		OnFrame(func(float64) bool { return video.Update() })
 	if err := u.AddChildTree(parent, host); err != nil {
 		return err
