@@ -455,7 +455,10 @@ func TestLookingForToolsDoesNotHoldTheEditorUp(t *testing.T) {
 		id := "settings:target:" + system + ":count"
 		w, ok := e.UI.Lookup(id)
 		if !ok {
-			t.Errorf("%s is missing", id)
+			// What it needs is known without looking, such as a Mac from Windows.
+			if _, needs := e.UI.Lookup("settings:target:" + system + ":needs"); !needs {
+				t.Errorf("%s says neither what it needs nor that it is looking", system)
+			}
 			continue
 		}
 		if !strings.HasPrefix(w.Text, "Checking the tools for ") {

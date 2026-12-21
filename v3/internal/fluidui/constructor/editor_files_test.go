@@ -2,7 +2,6 @@ package constructor
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -177,7 +176,9 @@ func TestPollingIsLimitedAndWaitsForFilesToSettle(t *testing.T) {
 func TestStillChangingFilesWait(t *testing.T) {
 	f := followProject(t)
 	for i := range 3 {
-		f.write("stats"+viewdoc.ViewFileSuffix, theirView(fmt.Sprint("Step ", i)))
+		// Each write a different size: Windows can give writes this close together the
+		// same modification time, and a file is known by its time and size.
+		f.write("stats"+viewdoc.ViewFileSuffix, theirView("Step"+strings.Repeat(".", i+1)))
 		f.now = f.now.Add(2 * followInterval)
 		f.e.followFiles(f.now)
 		if f.e.Document.Node("title").Props["text"] != "Before" {
@@ -185,7 +186,7 @@ func TestStillChangingFilesWait(t *testing.T) {
 		}
 	}
 	f.settle()
-	if f.e.Document.Node("title").Props["text"] != "Step 2" {
+	if f.e.Document.Node("title").Props["text"] != "Step..." {
 		t.Fatal("did not read the final state")
 	}
 }
