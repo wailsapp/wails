@@ -54,7 +54,17 @@ wails3 <command> --help
 
 ## Update
 
-`wails3 update <subcommand>`:
+`wails3 update` updates the running CLI in place. It keeps stable installs on stable releases and prerelease/dev installs on the nightly channel. A Go toolchain and write access to the installation directory are required.
+
+| Command | Description |
+| --- | --- |
+| `update` | Install the latest version on the current stable/nightly channel. |
+| `update -nightly` | Switch to the latest nightly version. |
+| `update -stable` | Switch to the latest stable version. |
+
+The channel switches are mutually exclusive. Switching channels may install a lower version. If the requested channel has no release, the command reports an error. The update follows symlinks, preserves executable permissions, and replaces the binary only after a successful build. On Windows, the running image is renamed aside during replacement; a backup may remain until a subsequent update can remove it.
+
+Additional update subcommands:
 
 | Subcommand | Description |
 | --- | --- |

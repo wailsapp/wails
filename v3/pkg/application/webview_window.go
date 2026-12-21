@@ -215,6 +215,7 @@ type WebviewWindow struct {
 	destroyed     bool
 	destroyedLock sync.RWMutex
 	closeStarted  atomic.Bool
+	nativeClosed  atomic.Bool
 
 	runtimeLoaded  bool
 	pendingJS      []string
@@ -223,6 +224,10 @@ type WebviewWindow struct {
 	// unconditionallyClose marks the window to be unconditionally closed (atomic)
 	unconditionallyClose uint32
 	nativeClosing        atomic.Bool
+
+	// resizableLock guards options.DisableResize. SetResizable is called from
+	// the runtime message goroutine while window event hooks read the option.
+	resizableLock sync.RWMutex
 
 	savedMinWidth    int
 	savedMinHeight   int
@@ -296,6 +301,41 @@ func (w *WebviewWindow) onApplicationEvent(
 ) {
 	cancelFn := globalApplication.Event.OnApplicationEvent(eventType, callback)
 	w.addCancellationFunction(cancelFn)
+}
+
+// closeNow destroys the window on the spot: marks it destroyed, shuts down its
+// native window (and webview) and removes it from the window manager. It is the
+// default WindowClosing listener's work. Safe to call more than once; only the
+// first call does anything.
+func (w *WebviewWindow) closeNow() {
+	if !w.closeStarted.CompareAndSwap(false, true) {
+		return
+	}
+	w.closeAfterNativeContent()
+}
+
+// finishCloseOnMainThread is closeNow for App.cleanup, which already holds the
+// main thread. A user close may be under way at the same moment: it has claimed
+// the window, but its InvokeSync steps are queued behind cleanup and are dropped
+// when the main-thread window is destroyed. So instead of skipping a window
+// whose close has started, run every step here. Each one is safe to repeat, and
+// closeNative sends the native close only once.
+func (w *WebviewWindow) finishCloseOnMainThread() {
+	w.closeStarted.Store(true)
+	atomic.StoreUint32(&w.unconditionallyClose, 1)
+	w.markAsDestroyed()
+	w.closeNative()
+	globalApplication.Window.Remove(w.id)
+}
+
+// closeNative shuts the native window (and its webview) down, once. Both close
+// paths go through it so that a close in progress and cleanup never send the
+// native window two closes.
+func (w *WebviewWindow) closeNative() {
+	if w.impl == nil || !w.nativeClosed.CompareAndSwap(false, true) {
+		return
+	}
+	w.impl.close()
 }
 
 func (w *WebviewWindow) markAsDestroyed() {
@@ -382,10 +422,7 @@ func NewWindow(options WebviewWindowOptions) *WebviewWindow {
 
 	// Listen for window closing events and de
 	result.OnWindowEvent(events.Common.WindowClosing, func(event *WindowEvent) {
-		if !result.closeStarted.CompareAndSwap(false, true) {
-			return
-		}
-		result.closeAfterNativeContent()
+		result.closeNow()
 	})
 
 	// Process keybindings
@@ -504,7 +541,7 @@ func (w *WebviewWindow) Run() {
 	if w.impl != nil || w.neverRun {
 		return
 	}
-	w.impl = newWindowImpl(w)
+	w.impl = makeWindowImpl(w)
 
 	// On Linux GTK4, we must wait for the application to be activated
 	// before creating windows with gtk_application_window_new()
@@ -599,7 +636,9 @@ func (w *WebviewWindow) GetZoom() float64 {
 
 // SetResizable sets whether the window is resizable.
 func (w *WebviewWindow) SetResizable(b bool) Window {
+	w.resizableLock.Lock()
 	w.options.DisableResize = !b
+	w.resizableLock.Unlock()
 	if w.impl != nil {
 		InvokeSync(func() {
 			w.impl.setResizable(b)
@@ -621,6 +660,8 @@ func (w *WebviewWindow) SetContentProtection(b bool) Window {
 
 // Resizable returns true if the window is resizable.
 func (w *WebviewWindow) Resizable() bool {
+	w.resizableLock.RLock()
+	defer w.resizableLock.RUnlock()
 	return !w.options.DisableResize
 }
 
@@ -903,7 +944,7 @@ func (w *WebviewWindow) HandleMessage(message string) {
 		pending := w.pendingJS
 		w.pendingJS = nil
 		w.pendingJSMutex.Unlock()
-		w.SetResizable(!w.options.DisableResize)
+		w.SetResizable(w.Resizable())
 		for _, js := range pending {
 			InvokeSync(func() {
 				w.impl.execJS(js)
@@ -2146,7 +2187,7 @@ func (w *WebviewWindow) closeAfterNativeContent() {
 	finish := func() {
 		atomic.StoreUint32(&w.unconditionallyClose, 1)
 		InvokeSync(w.markAsDestroyed)
-		InvokeSync(w.impl.close)
+		InvokeSync(w.closeNative)
 		globalApplication.Window.Remove(w.id)
 	}
 	if native := w.options.NativeContent; native != nil && native.Close != nil {

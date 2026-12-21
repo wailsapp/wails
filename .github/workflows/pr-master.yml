@@ -13,6 +13,9 @@ on:
     branches:
       - master
       - 'releases/**'
+  # "Run Go Tests" is a required check, so the merge queue must post it too.
+  merge_group:
+    types: [checks_requested]
   workflow_dispatch: {}
 
 name: PR Checks (master)
@@ -53,6 +56,7 @@ jobs:
       github.event.pull_request.head.ref != 'update-sponsors' &&
       (
         github.event_name == 'workflow_dispatch' ||
+        github.event_name == 'merge_group' ||
         (
           (
             github.event.pull_request.base.ref == 'master' ||
@@ -165,6 +169,7 @@ jobs:
           github.event.pull_request.head.ref != 'update-sponsors' &&
           (
             github.event_name == 'workflow_dispatch' ||
+            github.event_name == 'merge_group' ||
             (
               (
                 github.event.pull_request.base.ref == 'master' ||

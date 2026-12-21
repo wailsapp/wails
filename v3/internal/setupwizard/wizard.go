@@ -677,6 +677,9 @@ func (w *Wizard) startDockerPull() {
 	}()
 }
 
+// dockerSocketPath is a variable so tests never reach a real Docker daemon.
+var dockerSocketPath = "/var/run/docker.sock"
+
 // pullViaDockerAPI attempts to pull the image using Docker's HTTP API directly.
 // This provides detailed progress tracking with layer-by-layer download status.
 // Uses API v1.44 (Docker 25.0+). If this fails for any reason (older Docker version,
@@ -686,7 +689,7 @@ func (w *Wizard) pullViaDockerAPI() error {
 	if runtime.GOOS == "windows" {
 		return fmt.Errorf("windows named pipes not supported, falling back to CLI")
 	}
-	socketPath := "/var/run/docker.sock"
+	socketPath := dockerSocketPath
 
 	client := &http.Client{
 		Transport: &http.Transport{

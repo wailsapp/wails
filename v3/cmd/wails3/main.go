@@ -230,7 +230,15 @@ func main() {
 	generate.NewSubCommandFunction("webview2bootstrapper", "Generate WebView2 bootstrapper", commands.GenerateWebView2Bootstrapper)
 	generate.NewSubCommandFunction("template", "Generate a new template", commands.GenerateTemplate)
 
-	update := app.NewSubCommand("update", "Update tools")
+	update := app.NewSubCommand("update", "Update this CLI in place, retaining its stable/nightly channel")
+	var updateFlags commands.UpdateOptions
+	update.AddFlags(&updateFlags)
+	update.Action(func() error {
+		if len(update.OtherArgs()) != 0 {
+			return fmt.Errorf("unknown update command: %s", update.OtherArgs()[0])
+		}
+		return commands.Update(&updateFlags)
+	})
 	update.NewSubCommandFunction("build-assets", "Updates the build assets using the given config file", commands.UpdateBuildAssets)
 	update.NewSubCommandFunction("cli", "Updates the Wails CLI", commands.UpdateCLI)
 

@@ -15,6 +15,7 @@ import (
 // hears about a tool only web projects and cgo builds use.
 const notNeededNative = "[Not needed for this native project] "
 
+// checkCommonDependencies records shared dependencies without clearing earlier failures.
 func checkCommonDependencies(result map[string]string, ok *bool, native bool) {
 	// Check for npm
 	npmVersion := []byte("Not Installed. Requires npm >= 7.0.0")
@@ -35,8 +36,6 @@ func checkCommonDependencies(result map[string]string, ok *bool, native bool) {
 			if major < 7 {
 				*ok = false
 				npmVersion = append(npmVersion, []byte(". Installed, but requires npm >= 7.0.0")...)
-			} else {
-				*ok = true
 			}
 		}
 	}

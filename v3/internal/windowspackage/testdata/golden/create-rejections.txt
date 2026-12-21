@@ -1,0 +1,20 @@
+no manifest: MSIX requires AppxManifest.xml
+manifest case: MSIX manifest must be named AppxManifest.xml
+reserved block map: duplicate or reserved MSIX entry "AppxBlockMap.xml"
+reserved content types: duplicate or reserved MSIX entry "[Content_Types].xml"
+reserved signature: duplicate or reserved MSIX entry "AppxSignature.p7x"
+trailing dot: invalid MSIX entry name "a./b"
+trailing space: invalid MSIX entry name "a "
+wrong root: MSIX manifest requires one Package root
+two roots: MSIX manifest requires one Package root
+empty: MSIX manifest requires one Package root
+text outside: text outside MSIX manifest root
+malformed: read MSIX manifest: XML syntax error on line 1: unexpected EOF
+name "ok/a b.txt" accepted
+name "a:b" rejected
+name "a\\b" rejected
+name "a//b" rejected
+name ".." rejected
+name "a?b" rejected
+name "a\nb" rejected
+name "nnnnnnnnnnnnnnnnnnnn" rejected

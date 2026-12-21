@@ -22,7 +22,10 @@ func TestStartAndroidAVDCleansUpANewProcessWhenStartupIsCancelled(t *testing.T) 
 	t.Chdir(root)
 	tools := t.TempDir()
 	pidFile := filepath.Join(root, "emulator.pid")
-	emulator := "#!/bin/sh\nprintf '%s' \"$$\" > \"$EMULATOR_PID_FILE\"\nexec sleep 30\n"
+	// Write the PID to a temporary file and rename it into place: the shell
+	// creates the target before printf writes to it, so a direct redirect
+	// lets the test read an empty PID file.
+	emulator := "#!/bin/sh\nprintf '%s' \"$$\" > \"$EMULATOR_PID_FILE.tmp\"\nmv \"$EMULATOR_PID_FILE.tmp\" \"$EMULATOR_PID_FILE\"\nexec sleep 30\n"
 	require.NoError(t, os.WriteFile(filepath.Join(tools, "emulator"), []byte(emulator), 0o755))
 	t.Setenv("PATH", tools+string(os.PathListSeparator)+os.Getenv("PATH"))
 	t.Setenv("EMULATOR_PID_FILE", pidFile)
@@ -65,7 +68,10 @@ func TestStartAndroidAVDPreservesANewProcessAfterReadiness(t *testing.T) {
 	t.Chdir(root)
 	tools := t.TempDir()
 	pidFile := filepath.Join(root, "emulator.pid")
-	emulator := "#!/bin/sh\nprintf '%s' \"$$\" > \"$EMULATOR_PID_FILE\"\nexec sleep 30\n"
+	// Write the PID to a temporary file and rename it into place: the shell
+	// creates the target before printf writes to it, so a direct redirect
+	// lets the test read an empty PID file.
+	emulator := "#!/bin/sh\nprintf '%s' \"$$\" > \"$EMULATOR_PID_FILE.tmp\"\nmv \"$EMULATOR_PID_FILE.tmp\" \"$EMULATOR_PID_FILE\"\nexec sleep 30\n"
 	require.NoError(t, os.WriteFile(filepath.Join(tools, "emulator"), []byte(emulator), 0o755))
 	t.Setenv("PATH", tools+string(os.PathListSeparator)+os.Getenv("PATH"))
 	t.Setenv("EMULATOR_PID_FILE", pidFile)

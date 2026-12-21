@@ -274,7 +274,7 @@ func TestRunNodePropagatesEveryHandlerAndCacheFailure(t *testing.T) {
 	reporter := &failureReporter{}
 
 	run := func(handler *faultExecutorHandler, store *faultExecutorCache, node Node, actionKey func(string, any, []string, []string) (string, error), force bool) (Result, error) {
-		return (Executor{Handler: handler}).runNode(t.Context(), store, cacheMu, node, nil, force, reporter, nil, actionKey)
+		return (Executor{Handler: handler}).runNode(t.Context(), t.TempDir(), store, cacheMu, node, nil, force, reporter, nil, actionKey)
 	}
 	handler := &faultExecutorHandler{identity: "tool-v1"}
 	store := &faultExecutorCache{}

@@ -496,7 +496,8 @@ wails3 service init [flags]
 
 ### `tool checkport`
 
-포트가 열려 있는지 확인합니다. vite가 실행 중인지 테스트할 때 유용합니다.
+TCP 포트가 열려 있는지 확인합니다. Vite가 실행 중인지 테스트할 때 유용합니다.
+포트를 명시하지 않으면 HTTP 및 HTTPS URL은 각각 포트 80과 443을 사용합니다.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | 플래그 | 설명 | 기본값 |
 | --- | --- | --- |
-| `-port` | 확인할 포트 | `9245` |
-| `-host` | 확인할 호스트 | `localhost` |
+| `-u` | 확인할 URL |  |
+| `-h` | 확인할 호스트 | `localhost` |
+| `-p` | 확인할 포트(`-u`가 없으면 필수) |  |
 
 ### `tool watcher`
 
@@ -663,7 +665,23 @@ wails3 tool has-cc
 
 ## 업데이트 명령
 
-업데이트 명령은 프로젝트 자산을 관리하고 업데이트하는 데 사용됩니다. 모든 업데이트 명령은 기본 명령 `wails3 update <command>`을 사용합니다.
+업데이트 명령은 CLI 설치와 프로젝트 에셋을 관리합니다.
+
+### `update`
+
+실행 중인 CLI를 그 자리에서 업데이트합니다. 기본 Go 바이너리 디렉터리 밖에 설치된 CLI도 포함됩니다.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+안정 버전은 기본적으로 안정 버전으로 업데이트됩니다. 시험판 접미사가 있는 버전(beta, RC, dev 빌드 포함)은 기본적으로 nightly로 업데이트되며, 최신 `vX.Y.0-nightly.DATE` 태그를 사용합니다. 두 채널 플래그는 함께 사용할 수 없습니다. 채널을 명시적으로 전환하면 더 낮은 버전이 설치될 수 있지만, 자동 업데이트는 절대 다운그레이드하지 않습니다. 채널을 사용할 수 없으면 오류가 발생하며 설치된 CLI는 변경되지 않습니다.
+
+이 명령에는 Go와 CLI 설치 디렉터리에 대한 쓰기 권한이 필요합니다. 실행 파일 옆의 임시 디렉터리에서 교체할 파일을 빌드하고, 권한을 유지한 채 원본을 교체합니다. 심볼릭 링크로 실행하면 링크의 대상이 업데이트됩니다. 빌드에 실패하면 원본 실행 파일은 그대로 유지됩니다. Windows에서는 실행 중인 이미지의 이름을 바꾼 뒤 교체하며, 새 바이너리 설치에 실패하면 되돌립니다. 잠긴 백업은 이후 업데이트에서 정리됩니다.
+
+이 명령은 CLI 설치를 업데이트합니다. 필요하면 프로젝트의 Wails 종속성을 별도로 업데이트하세요. `update cli` 및 `update build-assets` 하위 명령은 계속 사용할 수 있습니다.
 
 ### `update cli`
 

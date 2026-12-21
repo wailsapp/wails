@@ -7,13 +7,15 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
 )
+
+// mobileRunPipeline is a variable so tests can skip the real native build.
+var mobileRunPipeline = runManifestPipelineResult
 
 func configureRunTarget(options *RunOptions, goos, arch string, settings manifest.Run, build *manifestRunOptions) error {
 	switch goos {
@@ -29,7 +31,7 @@ func configureRunTarget(options *RunOptions, goos, arch string, settings manifes
 		}
 		build.Formats = []string{"apk"}
 	case "ios":
-		if !options.Plan && runtime.GOOS != "darwin" {
+		if !options.Plan && manifestHostOS != "darwin" {
 			return fmt.Errorf("iOS run requires macOS and Xcode")
 		}
 		if options.Emulator != "" {
@@ -73,7 +75,7 @@ func runMobileApplication(ctx context.Context, options *RunOptions, settings man
 				return "", "", fmt.Errorf("device architecture is %s; use --target android/%s", deviceArch, deviceArch)
 			}
 			build.Context = ctx
-			if _, err := runManifestPipelineResult(build); err != nil {
+			if _, err := mobileRunPipeline(build); err != nil {
 				return "", "", err
 			}
 			for _, node := range plan.Nodes {
@@ -93,10 +95,10 @@ func runMobileApplication(ctx context.Context, options *RunOptions, settings man
 			return err
 		}
 	}
-	if _, err = runManifestPipelineResult(build); err != nil {
+	if _, err = mobileRunPipeline(build); err != nil {
 		return err
 	}
-	identifier, err := runManifestTool(ctx, root, "/usr/libexec/PlistBuddy", "-c", "Print :CFBundleIdentifier", filepath.Join(artifact, "Info.plist"))
+	identifier, err := runManifestTool(ctx, root, plistBuddyPath, "-c", "Print :CFBundleIdentifier", filepath.Join(artifact, "Info.plist"))
 	if err != nil {
 		return deployError("read iOS application identifier", err)
 	}

@@ -549,7 +549,7 @@ func copyFile(src, dst string, mode os.FileMode) (err error) {
 // InstallMSIXTools installs the required tools for MSIX packaging
 func InstallMSIXTools() error {
 	// Check if running on Windows
-	if runtime.GOOS != "windows" {
+	if manifestHostOS != "windows" {
 		return fmt.Errorf("MSIX packaging is only supported on Windows")
 	}
 

@@ -4,6 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
 	"runtime"
 	"slices"
 	"sort"
@@ -97,6 +100,14 @@ func (e Executor) Inspect(ctx context.Context, plan Plan, root string) (Inspecti
 		operation, result, inspectErr := e.inspectNode(ctx, store, node, inspection.Operations, results, operations.actionKey)
 		if inspectErr != nil {
 			return Inspection{}, fmt.Errorf("%s: %w", key, inspectErr)
+		}
+		present, err := requiredFilesPresent(root, node)
+		if err != nil {
+			return Inspection{}, fmt.Errorf("%s: %w", key, err)
+		}
+		if !present {
+			operation.Decision, operation.Status = "run", cache.LookupMiss
+			result = Result{Key: node.Key, Status: cache.LookupMiss, Output: node.Output}
 		}
 		inspection.Operations[key], results[key] = operation, result
 		for _, dependent := range dependents[key] {
@@ -308,7 +319,7 @@ func (e Executor) execute(ctx context.Context, plan Plan, options ExecuteOptions
 				}
 				node = withoutSkipped(node, skipped)
 				resultsMu.RUnlock()
-				result, err := e.runNode(ctx, cacheStore, &cacheMu, node, dependencyResults, options.Force, reporter, stream, operations.actionKey)
+				result, err := e.runNode(ctx, options.Root, cacheStore, &cacheMu, node, dependencyResults, options.Force, reporter, stream, operations.actionKey)
 				if exclusiveLock != nil {
 					exclusiveLock.Unlock()
 				}
@@ -402,7 +413,7 @@ func (e Executor) execute(ctx context.Context, plan Plan, options ExecuteOptions
 	return results, nil
 }
 
-func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *sync.Mutex, node Node, deps map[NodeKey]Result, force bool, reporter report.Reporter, stream *events.Stream, actionKey func(string, any, []string, []string) (string, error)) (Result, error) {
+func (e Executor) runNode(ctx context.Context, root string, store executorCache, cacheMu *sync.Mutex, node Node, deps map[NodeKey]Result, force bool, reporter report.Reporter, stream *events.Stream, actionKey func(string, any, []string, []string) (string, error)) (Result, error) {
 	id := reporter.StepStart(string(node.Key), node.Label)
 	step := string(node.Key)
 	started := time.Now()
@@ -441,8 +452,13 @@ func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *syn
 		stream.Emit(failure)
 		return Result{}, err
 	}
+	present, err := requiredFilesPresent(root, node)
+	if err != nil {
+		return fail(err, "")
+	}
+	force = force || !present
 	var identity, action string
-	var depArtifacts []string
+	var inputs, depArtifacts []string
 	if node.Cache != CacheNever {
 		var err error
 		identity, err = e.Handler.Identity(ctx, node)
@@ -451,10 +467,10 @@ func (e Executor) runNode(ctx context.Context, store executorCache, cacheMu *syn
 		}
 		cacheMu.Lock()
 		node = resolveCompileInputs(node)
-		inputs, snapshotErr := snapshotNodeInputs(store, node)
+		inputs, err = snapshotNodeInputs(store, node)
 		cacheMu.Unlock()
-		if snapshotErr != nil {
-			return fail(snapshotErr, "")
+		if err != nil {
+			return fail(err, "")
 		}
 		depArtifacts = nodeDependencyArtifacts(node, deps)
 		action, err = actionKey(string(node.Kind), nodeActionSpec(node, identity), inputs, depArtifacts)
@@ -526,6 +542,20 @@ execute:
 		cacheMu.Unlock()
 	case CacheArtifact:
 		cacheMu.Lock()
+		if len(node.RequiredFiles) > 0 {
+			// The required files can be inputs too. If this run changed them, the
+			// output does not belong to the old files: a later build that has them
+			// again must run the step. No lookup uses a key with both states.
+			store.InvalidateObservations()
+			postInputs, err := snapshotNodeInputs(store, node)
+			if err == nil && !slices.Equal(inputs, postInputs) {
+				action, err = actionKey(string(node.Kind), nodeActionSpec(node, identity), append(postInputs, inputs...), depArtifacts)
+			}
+			if err != nil {
+				cacheMu.Unlock()
+				return fail(err, "")
+			}
+		}
 		artifact, err := store.RecordAction(action, node.Output)
 		cacheMu.Unlock()
 		if err != nil {
@@ -646,4 +676,21 @@ func exitCode(err error) int {
 		return value.ExitCode()
 	}
 	return -1
+}
+
+// requiredFilesPresent reports whether every file a node writes outside its
+// cached Output still exists, so a cache hit cannot leave one missing. A link
+// to a missing file counts as missing. An error other than a missing file is
+// returned.
+func requiredFilesPresent(root string, node Node) (bool, error) {
+	for _, file := range node.RequiredFiles {
+		_, err := os.Stat(filepath.Join(root, filepath.FromSlash(file)))
+		if errors.Is(err, fs.ErrNotExist) {
+			return false, nil
+		}
+		if err != nil {
+			return false, fmt.Errorf("check generated file: %w", err)
+		}
+	}
+	return true, nil
 }
