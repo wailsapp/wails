@@ -84,6 +84,22 @@ provisioning profile under `signing` in the `ios` block of `wails.yaml`, and a k
 makes an `.aab`, and `wails3 sign --targets android/arm64 --formats aab` signs it for Google
 Play. Uploading to either store is up to you.
 
+An iPhone, an iPad or the App Store takes an `.ipa`, which is built for a device, not the
+Simulator. Add a profile for it to `wails.yaml`:
+
+```yaml
+profiles:
+  appstore:
+    targets:
+      ios/arm64:
+        destination: device
+        formats: [ipa]
+        sign: true
+```
+
+With the iOS signing above in place, `wails3 package --profile appstore` makes a signed
+`bin/<name>.ipa`. That needs a Mac.
+
 ## On a phone
 
 ### Screen and touch
