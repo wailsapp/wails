@@ -116,7 +116,7 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
 ![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
-[Color picker](/experimental/fluidui/reference/components/color-picker/)
+[Colour picker](/experimental/fluidui/reference/components/color-picker/)
 ![A colour picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)
 ![A colour picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED](/assets/fluidui/reference/color-picker-light.webp?theme=light)
 @end

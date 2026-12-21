@@ -1,5 +1,5 @@
 ---
-title: "Color picker"
+title: "Colour picker"
 description: "A colour picker chooses a colour from a saturation and brightness square and a hue slider, with a hex field and optional alpha. NewColorPicker returns a controller you turn into an element."
 slug: "experimental/fluidui/reference/components/color-picker"
 sourcePath: "experimental/fluidui/reference/components/color-picker.md"
