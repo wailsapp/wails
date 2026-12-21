@@ -68,9 +68,9 @@ Android `--emulator` names the virtual device to start. `wails3 dev` takes the s
 ## Build it
 
 ```sh
-# An .app for the iOS Simulator, in bin/
+# An .app for the iOS Simulator: bin/<name>-ios.app, beside the macOS .app
 wails3 build --targets ios/arm64
-# An APK or AAB, in bin/
+# An AAB: bin/<name>.aab (add --formats apk for an APK)
 wails3 build --targets android/arm64
 ```
 

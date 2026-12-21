@@ -440,7 +440,7 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 			if !request.Development {
 				destination := finalBinaryOut
 				if capability.Runnable == runnableApp {
-					destination = runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget)
+					destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS, config.Project.Native)
 				}
 				published := publish(lastRunnable, destination)
 				if afterBuild != "" && capability.Runnable != runnableApp {
@@ -472,7 +472,7 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 		if !request.Development {
 			destination := finalBinaryOut
 			if capability.Runnable == runnableApp {
-				destination = runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget)
+				destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS, config.Project.Native)
 			}
 			published := publish(signed, signedPublicationPath(destination, request.TargetOS))
 			if afterSign != "" {
@@ -615,11 +615,13 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 		packageRoots = published
 	}
 	// What the packages are made from is what a native project's people run and hand
-	// over too, so it stays in the output folder beside them.
-	if config.Project.Native && !request.Development && !request.sign {
+	// over too, so it stays in the output folder beside them. An Android build's is a
+	// shared library, which only the APK or AAB wants, and it would take a desktop
+	// binary's place.
+	if config.Project.Native && !request.Development && !request.sign && request.TargetOS != "android" {
 		destination := finalBinaryOut
 		if capability.Runnable == runnableApp {
-			destination = runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget)
+			destination = publishedRunnable(runnableOutput(config, request.TargetOS, request.TargetArch, capability, multiTarget), request.TargetOS, config.Project.Native)
 		}
 		packageRoots = appendUniqueKeys(packageRoots, publish(lastRunnable, destination))
 	}
@@ -1249,6 +1251,16 @@ func runnableOutput(c manifest.Config, os, arch string, capability targetCapabil
 		name = c.Project.BundleName()
 	}
 	return filepath.ToSlash(filepath.Join(directory, name) + capability.RunnableSuffix)
+}
+
+// publishedRunnable keeps the iOS Simulator's application from taking the macOS one's
+// place in a shared output folder. The assembled bundle keeps its own name, which an IPA
+// carries. Web projects keep upstream's name.
+func publishedRunnable(path, targetOS string, native bool) string {
+	if native && targetOS == "ios" {
+		return strings.TrimSuffix(path, ".app") + "-ios.app"
+	}
+	return path
 }
 func packageExclusive(platform, format string, signing bool) string {
 	if signing {
