@@ -479,7 +479,13 @@ func (e *ejector) list(n *Node, p Props) string {
 	events, _ := n.Events()
 	if action, ok := events["click"]; ok {
 		_, method, _ := strings.Cut(action, ".")
-		code += ".\nOnRow(" + e.receiver + "." + goName(method) + ")"
+		call := e.receiver + "." + goName(method)
+		if e.types.ActionArgs[action] == "" {
+			// An action that takes nothing runs when a row is chosen, as the view ran it:
+			// Select has already given it the row.
+			call = fmt.Sprintf("func(%s) error { return %s() }", rowType, call)
+		}
+		code += ".\nOnRow(" + call + ")"
 	}
 	return code + ".\nElement"
 }

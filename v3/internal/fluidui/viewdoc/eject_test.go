@@ -35,6 +35,26 @@ func ejectFixture() EjectTypes {
 	}
 }
 
+// A row action that takes nothing is called without the row, as the view calls it.
+func TestEjectCallsARowActionThatTakesNothing(t *testing.T) {
+	var root Node
+	if err := json.Unmarshal([]byte(ejectView), &root); err != nil {
+		t.Fatal(err)
+	}
+	types := ejectFixture()
+	delete(types.ActionArgs, "notes.open")
+	code, _, err := Eject(&Window{Root: &root}, "notes.view.json", "views", "Notes", types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if code, err = format.Source(code); err != nil {
+		t.Fatal(err)
+	}
+	if want := `OnRow(func(Note) error { return notes.Open() })`; !strings.Contains(string(code), want) {
+		t.Fatalf("no %s in:\n%s", want, code)
+	}
+}
+
 func TestEjectWritesTheGoAPerson(t *testing.T) {
 	var root Node
 	if err := json.Unmarshal([]byte(ejectView), &root); err != nil {
