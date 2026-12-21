@@ -153,7 +153,9 @@ func TestLiveCompletion(t *testing.T) {
 	app.typeText(string(source) + "\nfunc use(p *Preferences) {\n\tp.Na")
 
 	listed := func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "code:completions") }
-	app.waitLonger(30*time.Second, listed)
+	// The first answer waits for gopls to load the project, which takes longer with
+	// a cold build cache, as straight after the unit tests.
+	app.waitLonger(90*time.Second, listed)
 	app.settled()
 	app.screenshot("completion-own-type.png")
 	app.input(automation.InputEvent{Type: "key", Key: "enter"})
