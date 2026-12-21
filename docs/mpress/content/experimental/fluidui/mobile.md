@@ -70,11 +70,13 @@ Android `--emulator` names the virtual device to start. `wails3 dev` takes the s
 ## Build it
 
 ```sh
-# An .app for the iOS Simulator: bin/<name>-ios.app, beside the macOS .app
+# An .app for the iOS Simulator: bin/<product_name>-ios.app, beside the macOS .app
 wails3 build --targets ios/arm64
-# An AAB for Google Play: bin/<name>.aab (wails3 run makes the APK it installs)
+# An AAB for Google Play: bin/<binary_name>.aab (wails3 run makes the APK it installs)
 wails3 build --targets android/arm64
 ```
+
+`product_name` and `binary_name` are the names under `project` in `wails.yaml`.
 
 ### Signing and stores
 
@@ -98,7 +100,7 @@ profiles:
 ```
 
 With the iOS signing above in place, `wails3 package --profile appstore` makes a signed
-`bin/<name>.ipa`. That needs a Mac.
+`bin/<binary_name>.ipa`. That needs a Mac.
 
 ## On a phone
 
