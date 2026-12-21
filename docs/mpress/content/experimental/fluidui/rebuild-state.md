@@ -66,8 +66,9 @@ both builds.
 
 ## What you did to the window comes back by ID
 
-Every widget has an ID, the first argument of its constructor. Within each window, what
-you did to a widget comes back to the widget with the same ID:
+Every widget has an ID: the one you give it with `.ID(...)`, or else one from its place in
+the window, such as `@flex1/input2`. Within each window, what you did to a widget comes
+back to the widget with the same ID:
 
 - where a scroll area was scrolled
 - which widget had the focus

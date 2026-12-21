@@ -66,7 +66,7 @@ Choose one to set what it makes and to package for it from here, when this compu
 ## Sign it
 
 Turn on **Sign** to sign what Package makes, so that it opens on someone else's computer
-without a warning. Beside it, a note says how far that goes, such as "Signed and notarized"
+without a warning. Beside it, a note says how far that goes, such as "Signed and notarised"
 or "Not signed". Sign needs something set first:
 
 @tabs{sync-key="platform"}
@@ -94,7 +94,7 @@ write, rename it first.
 ## Settings for each system
 
 The **>** beside a package, or a system under **Other targets**, opens its settings in
-the **Targets** panel, which takes the Pipeline's place until you close it. Its tabs are
+the **Targets** panel, which takes the place of the Pipeline and the Console until you close it. Its tabs are
 **macOS**, **Windows**, **Linux**, **Defaults** and **Tools**.
 
 @tabs{sync-key="platform"}
@@ -127,7 +127,7 @@ A setting comes from the project's `wails.yaml`, or else from your own defaults,
 what is built in, and its label says which. Rest the pointer on one to set it in this
 project, go back to the default, or **Save as your default for all projects**. The
 **Defaults** tab lists yours, which are kept in `~/.config/wails/defaults.yaml` on every
-system.
+system, or under `$XDG_CONFIG_HOME` when that is set.
 
 ## Tools
 

@@ -158,9 +158,9 @@ Start at `main`, because it is the same in every Wails application. `application
 
 `window.Content` is what the window shows. It takes your function, which runs before the first frame and returns everything in the window.
 
-A `fluidui.Property` is state, and it is safe to use from any goroutine. Every widget is an `Element`: a constructor that takes an ID, then chained modifiers. Layout is flexbox, so `FlexRow` puts its children side by side and `Grow(1)` gives the list the spare height.
+A `fluidui.Property` is state, and it is safe to use from any goroutine. Every widget is an `Element`: a constructor, then chained modifiers. Layout is flexbox, so `FlexRow` puts its children side by side and `Grow(1)` gives the list the spare height.
 
-`fluidui.List` draws one `Element` per note, and only the rows in view exist, so ten thousand notes cost what a screenful does. `Key` says what identifies a row. That is why two notes can share the title "Shopping" and stay two notes. The IDs inside `noteRow` only need to be unique within a row.
+`fluidui.List` draws one `Element` per note, and only the rows in view exist, so ten thousand notes cost what a screenful does. `Key` says what identifies a row. That is why two notes can share the title "Shopping" and stay two notes.
 
 ### Edit a note in a form
 

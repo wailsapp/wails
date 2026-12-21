@@ -206,7 +206,7 @@ In the running app, type Ada in the name field, press Greet, and show me the win
 
 It calls `inspect` for every widget's ID and position, then `input` to click the field,
 type and click **Greet**, as a person does. `view_trace` shows what that caused: the
-field's change, the action `greet`, and the greeting going from "Who are you?" to
+field's change, the button's action, and the greeting going from "Who are you?" to
 "Hello, Ada". `screenshot` returns the window as it is on screen.
 
 ### Rebuilds on save

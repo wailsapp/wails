@@ -29,9 +29,9 @@ The top bar is the window's title bar, so drag any empty part of it to move the 
 - **The window picker**, beside the brand, when the project has more than one window.
 - **On the right**, from left to right:
   - **Run**, which becomes **Stop** while the application runs.
-  - **Debug**.
-  - **Restart fresh**, which stops the application and starts it again with its state
-    cleared.
+  - **Debug**, while nothing runs.
+  - **Restart fresh**, while the application runs, which stops it and starts it again
+    with its state cleared.
   - On Test, **Show app**, which brings the running application's window forward.
   - **Save all**, which is dimmed when there is nothing to save.
   - **Appearance**: System, Light or Dark.
@@ -48,7 +48,7 @@ Double-click text to change it · Right-click for more" on Design.
 | **Design** | Library, Canvas, Inspector | Laying out views. Drag from the Library, select on the canvas, change in the Inspector |
 | **Code** | Files, Editor, Problems | Go. The debugger's panels and the Console join Problems while you debug |
 | **Test** | Console, Timeline, State | The running application: its output, what it did, and its properties now |
-| **Deploy** | Deploy, Pipeline, Console, Targets | Naming, building, packaging and signing the application |
+| **Deploy** | Deploy, Pipeline, Console; Targets in place of the last two while it is open | Naming, building, packaging and signing the application |
 | **Component** | Library, Canvas, Component, Inspector | One component on its own |
 
 ### What each panel holds
