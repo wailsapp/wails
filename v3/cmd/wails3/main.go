@@ -74,7 +74,7 @@ func main() {
 	app.NewSubCommand("docs", "Open the docs").Action(openDocs)
 	app.NewSubCommandFunction("init", "Initialise a new project", commands.Init)
 	if features.FluidUIEnabled() {
-		constructor := app.NewSubCommand("constructor", "Create, open and edit FluidUI projects: wails3 constructor [path] [--start]. With --start, the path is where New Project begins")
+		constructor := app.NewSubCommand("constructor", "Create, open and edit FluidUI projects: wails3 constructor [path] [--start]. With --start, the path is where New Project begins. Arguments after -- go to Constructor itself: wails3 constructor -- -help lists them")
 		var constructorOptions commands.ConstructorOptions
 		constructor.AddFlags(&constructorOptions)
 		constructor.Action(func() error {
