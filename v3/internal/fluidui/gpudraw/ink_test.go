@@ -112,3 +112,20 @@ func TestGlassReadsTheTarget(t *testing.T) {
 		t.Fatal("Clear did not start a new frame")
 	}
 }
+
+// An opacity group draws back only where what it holds drew: its ink is that, however
+// deep the groups nest, and not the whole target the group was composed on.
+func TestOpacityGroupInkIsWhatItHolds(t *testing.T) {
+	b := inkBackend(t, 2)
+	small := fluidui.Rect{X: 40, Y: 30, W: 12, H: 8}
+	b.InkBegin()
+	b.Opacity(.5, func() {
+		b.Opacity(.5, func() {
+			b.Fill(small, 0, color.NRGBA{R: 255, A: 255})
+		})
+	})
+	got := b.InkEnd()
+	if !contains(small.Inset(-1), got, 0) || !contains(got, small, 0) {
+		t.Fatalf("nested opacity groups' ink %v, want about %v", got, small)
+	}
+}

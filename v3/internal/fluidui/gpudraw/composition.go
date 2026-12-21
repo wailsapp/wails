@@ -63,9 +63,23 @@ func (b *Backend) compose(bounds fluidui.Rect, options fluidui.Composition, draw
 		b.destination, b.origin, b.clips = previous, origin, clips
 		b.scale = scale
 		b.groupDepth--
+		// A group that only fades draws back nothing where what it holds drew nothing: the
+		// ink of those draws, measured as they were made, is its ink, and not the area.
+		muted := b.inkMuted
+		if onlyFades(options) {
+			b.inkMuted = true
+		}
 		b.compositeGroup(group, area, bounds, options, k)
+		b.inkMuted = muted
 	}()
 	draw()
+}
+
+// onlyFades reports whether a composition changes nothing but opacity: its pixels stay
+// where they were drawn, and none spread.
+func onlyFades(o fluidui.Composition) bool {
+	return o.Transform == (fluidui.Transform{}) && o.Matrix == ([6]float64{}) && o.Projection == (fluidui.ProjectiveMatrix{}) &&
+		o.Fade == (fluidui.FadeEdges{}) && o.Wipe == nil && o.Filter.Identity() && o.Shader == nil
 }
 
 // supersamplePixels bounds a supersampled group's surface, which stays allocated.
