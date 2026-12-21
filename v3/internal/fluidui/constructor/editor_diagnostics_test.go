@@ -98,11 +98,21 @@ func TestProblemsFollowTheCodeAsItIsTyped(t *testing.T) {
 		w, ok := e.UI.Lookup("problems:row:0")
 		return ok && w.Text == "notes.go:9  undefined: z"
 	})
+	// A table, not a centred label: named columns, and each row drawn in them.
+	if _, ok := e.UI.Lookup("problems:head"); !ok {
+		t.Error("the problems have no header naming the columns")
+	}
+	if row, _ := e.UI.Lookup("problems:row:0"); row.PaintControl == nil {
+		t.Error("a problem is drawn as a button's centred label, not as a row of columns")
+	}
 	d.report()
 	tickFor(t, e, "the problem going once fixed", func() bool {
 		_, ok := e.UI.Lookup("problems:row:0")
 		return !ok
 	})
+	if _, ok := e.UI.Lookup("problems:head"); ok {
+		t.Error("the header stays when there are no problems")
+	}
 }
 
 // Typing that keeps on is given to the server once it pauses, not for every key.

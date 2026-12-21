@@ -9,6 +9,8 @@ import (
 	"path"
 	"path/filepath"
 	"slices"
+	"strconv"
+	"strings"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
 	"github.com/wailsapp/wails/v3/internal/fluidui/workspaces"
@@ -951,6 +953,61 @@ func paintFileRow(current bool) func(*fluidui.Renderer, *fluidui.Widget, fluidui
 	}
 }
 
+// problemColumns are where the Problems table's columns begin, from a row's left edge:
+// what kind of problem, the file, the line, and what is wrong, which takes the rest.
+var problemColumns = [4]float64{10, 82, 262, 314}
+
+// paintProblemHead names the Problems table's columns.
+func paintProblemHead(r *fluidui.Renderer, b fluidui.Rect) {
+	for i, name := range []string{"Kind", "File", "Line", "Problem"} {
+		x := b.X + problemColumns[i]
+		width := b.X + b.W - 10 - x
+		if i+1 < len(problemColumns) {
+			width = problemColumns[i+1] - problemColumns[i] - 8
+		}
+		r.Text(fluidui.Rect{X: x, Y: b.Y + (b.H-16)/2, W: max(0, width), H: 16}, name, 11, 600, r.Theme.MutedForeground, false)
+	}
+	r.Fill(fluidui.Rect{X: b.X, Y: b.Y + b.H - 1, W: b.W, H: 1}, 0, r.Theme.Border)
+}
+
+// paintProblemRow draws one problem as a row of the table, each part in its column
+// and from the left, so that files, lines and messages line up down the list.
+func paintProblemRow(issue compileIssue) func(*fluidui.Renderer, *fluidui.Widget, fluidui.ControlState) bool {
+	kind, message := "Error", issue.message
+	if rest, ok := strings.CutPrefix(message, "warning: "); ok {
+		kind, message = "Warning", rest
+	}
+	file := filepath.ToSlash(issue.file)
+	return func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
+		b := w.Bounds
+		corner := r.Theme.Corner(fluidui.RadiusSM)
+		if state.Hovered || state.Pressed {
+			r.Fill(b, corner, r.Theme.Muted)
+		}
+		if state.Focused {
+			r.Border(b, corner, 1, r.Theme.Ring)
+		}
+		y := b.Y + (b.H-18)/2
+		cell := func(i int, text string, weight int, ink color.Color) {
+			x := b.X + problemColumns[i]
+			width := b.X + b.W - 10 - x
+			if i+1 < len(problemColumns) {
+				width = problemColumns[i+1] - problemColumns[i] - 8
+			}
+			r.Text(fluidui.Rect{X: x, Y: y, W: max(0, width), H: 18}, text, 12, weight, ink, false)
+		}
+		kindInk := color.Color(r.Theme.Destructive)
+		if kind == "Warning" {
+			kindInk = r.Theme.MutedForeground
+		}
+		cell(0, kind, 600, kindInk)
+		cell(1, file, 400, r.Theme.MutedForeground)
+		cell(2, strconv.Itoa(issue.line), 400, r.Theme.MutedForeground)
+		cell(3, message, 400, r.Theme.Foreground)
+		return true
+	}
+}
+
 // compileIssue is one line of the compiler's, for the Problems panel.
 type compileIssue struct {
 	file    string
@@ -967,9 +1024,12 @@ func (e *Editor) syncProblems() bool {
 	e.problemsShown = key
 	issues := e.problems()
 	rows := []*fluidui.Widget{{ID: "problems:rows", Parent: e.Workspace.ContentID(problemsPanel), Kind: fluidui.FlexKind, Flex: e.widgets["problems:rows"].Flex}}
+	if len(issues) > 0 {
+		rows = append(rows, &fluidui.Widget{ID: "problems:head", Parent: "problems:rows", Kind: fluidui.CustomKind, Inert: true, Flex: &fluidui.FlexStyle{Height: fluidui.Px(24), AlignSelf: fluidui.AlignStretch, NoShrink: true}, Paint: paintProblemHead})
+	}
 	for i, issue := range issues {
 		text := fmt.Sprintf("%s:%d  %s", filepath.Base(issue.file), issue.line, issue.message)
-		rows = append(rows, &fluidui.Widget{ID: fmt.Sprintf("problems:row:%d", i), Parent: "problems:rows", Kind: fluidui.ButtonKind, Text: text, Tooltip: text, Size: 12, Variant: fluidui.Ghost, Flex: &fluidui.FlexStyle{Height: fluidui.Px(26), AlignSelf: fluidui.AlignStretch, NoShrink: true}, OnEvent: func(ev fluidui.Event) {
+		rows = append(rows, &fluidui.Widget{ID: fmt.Sprintf("problems:row:%d", i), Parent: "problems:rows", Kind: fluidui.ButtonKind, Text: text, Tooltip: text, Size: 12, Variant: fluidui.Ghost, Flex: &fluidui.FlexStyle{Height: fluidui.Px(26), AlignSelf: fluidui.AlignStretch, NoShrink: true}, PaintControl: paintProblemRow(issue), OnEvent: func(ev fluidui.Event) {
 			if ev.Type == fluidui.Click {
 				e.openProblem(issue.file, issue.line, "this problem")
 			}
