@@ -26,6 +26,10 @@ import (
 
 var DisableFooter bool
 
+// FooterNotice is a warning for main to print as the last line of output, after the
+// footer, so that it is the thing a person reads last.
+var FooterNotice string
+
 // See https://github.com/git/git/blob/master/Documentation/urls.adoc
 var (
 	gitProtocolFormat = regexp.MustCompile(`^(?:ssh|git|https?|ftps?|file)://`)

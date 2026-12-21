@@ -9,7 +9,6 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/flags"
 	"github.com/wailsapp/wails/v3/internal/git"
-	"github.com/wailsapp/wails/v3/internal/term"
 )
 
 const (
@@ -138,7 +137,8 @@ func fillInitPlaceholders(options *flags.Init) []string {
 }
 
 // reportPlaceholders says which example values a new project still has and where to
-// change them. It writes nothing when there are none.
+// change them. The notice is kept for main to print as a warning after the footer,
+// where the sponsor and docs lines cannot bury it. It writes nothing when there are none.
 func reportPlaceholders(options *flags.Init, left []string) {
 	if len(left) == 0 || options.Quiet {
 		return
@@ -147,5 +147,5 @@ func reportPlaceholders(options *flags.Init, left []string) {
 	if _, err := os.Stat(filepath.Join(options.ProjectDir, file)); err != nil {
 		file = filepath.Join("build", "config.yml")
 	}
-	term.Infof("The %s are still examples: change them in %s before you publish.", strings.Join(left, ", "), filepath.ToSlash(file))
+	FooterNotice = fmt.Sprintf("The %s are still examples: change them in %s before you publish.", strings.Join(left, ", "), filepath.ToSlash(file))
 }

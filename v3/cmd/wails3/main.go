@@ -373,6 +373,11 @@ func main() {
 }
 
 func printFooter() {
+	defer func() {
+		if commands.FooterNotice != "" {
+			term.Warning(commands.FooterNotice)
+		}
+	}()
 	if !commands.DisableFooter {
 		docsLink := term.Hyperlink("https://v3.wails.io/getting-started/your-first-app/", "wails3 docs")
 
