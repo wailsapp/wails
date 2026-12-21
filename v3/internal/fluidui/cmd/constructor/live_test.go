@@ -144,6 +144,13 @@ func launchProject(t *testing.T, project string, flags ...string) *constructorLi
 		case <-time.After(time.Second):
 		}
 		logFile.Close()
+		if t.Failed() {
+			// A crash says why only here: the folder goes with the test.
+			if data, err := os.ReadFile(logFile.Name()); err == nil && len(data) > 0 {
+				lines := strings.Split(strings.TrimRight(string(data), "\n"), "\n")
+				t.Logf("Constructor's output ends:\n%s", strings.Join(lines[max(0, len(lines)-60):], "\n"))
+			}
+		}
 		// Killed, it could not stop what it ran, which then holds the test's folder.
 		stopProcess(builtDevApp)
 	})
