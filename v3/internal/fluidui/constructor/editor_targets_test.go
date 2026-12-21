@@ -421,7 +421,9 @@ func TestLookingForToolsDoesNotHoldTheEditorUp(t *testing.T) {
 		return "", errors.New("gave up")
 	}
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
-	e, _ := targetFixtureNoWait(t, targetProject, host)
+	// Every system has a package, so each row other than the host's counts them.
+	project := strings.Replace(targetProject, "windows:\n  formats: [nsis]\n", "windows:\n  formats: [nsis]\nlinux:\n  formats: [deb]\ndarwin:\n  formats: [dmg]\n", 1)
+	e, _ := targetFixtureNoWait(t, project, host)
 	done := make(chan struct{})
 	go func() {
 		openPage(t, e, pageTools)
@@ -446,8 +448,17 @@ func TestLookingForToolsDoesNotHoldTheEditorUp(t *testing.T) {
 	e.ShowTargets("")
 	layoutEditor(t, e, fluidui.Rect{W: 1280, H: 800})
 	e.Tick()
-	for _, id := range []string{"settings:target:darwin:count", "settings:target:windows:count"} {
-		if w, ok := e.UI.Lookup(id); !ok || !strings.HasPrefix(w.Text, "Checking the tools for ") {
+	for _, system := range []string{"darwin", "windows", "linux"} {
+		if system == host.OS {
+			continue
+		}
+		id := "settings:target:" + system + ":count"
+		w, ok := e.UI.Lookup(id)
+		if !ok {
+			t.Errorf("%s is missing", id)
+			continue
+		}
+		if !strings.HasPrefix(w.Text, "Checking the tools for ") {
 			t.Errorf("%s says %q while it looks", id, w.Text)
 		}
 	}
