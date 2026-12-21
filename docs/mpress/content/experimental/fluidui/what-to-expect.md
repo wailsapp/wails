@@ -35,6 +35,10 @@ FluidUI is an experiment, and its file formats may change.
   after the application has started, through `ErrorHandler`. Under `wails3 dev` on KDE it is
   refused with "An app id is required". The `fluid-launcher` template notices, and Esc then
   quits it rather than hiding it, so it is never left hidden with no way back.
+- **NVIDIA graphics:** with NVIDIA's driver, a FluidUI application asks GTK for its OpenGL
+  renderer, because GTK's Vulkan renderer halves the frame rate of a large window on
+  Wayland. If `GSK_RENDERER` is already set when the application starts, it is left alone,
+  so `GSK_RENDERER=vulkan` brings GTK's own choice back.
 
 ## Views, phones and tablets
 
