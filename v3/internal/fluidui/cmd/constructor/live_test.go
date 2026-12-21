@@ -237,6 +237,18 @@ func (a *constructorLive) click(w fluidui.WidgetInfo) {
 	a.input(automation.InputEvent{Type: "click", X: w.Bounds.X + w.Bounds.W/2, Y: w.Bounds.Y + w.Bounds.H/2})
 }
 
+// showLibrary chooses what the Library shows, in the drop-down in its header, with the
+// keyboard as a person can.
+func (a *constructorLive) showLibrary(view string) {
+	a.t.Helper()
+	a.click(a.widget(a.inspect(), "panel-view:library"))
+	a.input(automation.InputEvent{Type: "key", Key: "home"})
+	if view == "Layers" {
+		a.input(automation.InputEvent{Type: "key", Key: "down"})
+	}
+	a.input(automation.InputEvent{Type: "key", Key: "enter"})
+}
+
 func (a *constructorLive) typeInto(w fluidui.WidgetInfo, text string) {
 	a.t.Helper()
 	a.click(w)
@@ -307,7 +319,7 @@ func (a *constructorLive) settled() []fluidui.WidgetInfo {
 func (a *constructorLive) editHeading() {
 	a.t.Helper()
 	// A wheel zooms the canvas: what a page has scrolled past is reached from Layers.
-	a.click(a.widget(a.inspect(), "editor:tab:Layers"))
+	a.showLibrary("Layers")
 	a.clickLayer(a.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "layers:tree") }), 1)
 	a.waitFor(func(s []fluidui.WidgetInfo) bool {
 		w := findConstructorWidget(s, "design-hit:heading")

@@ -81,7 +81,7 @@ func TestLiveCanvasFriction(t *testing.T) {
 			})
 
 			// Layers says which one it is, and the Library search stays behind.
-			app.click(app.widget(app.inspect(), "editor:tab:Layers"))
+			app.showLibrary("Layers")
 			state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "layers:tree") })
 			app.clickLayer(state, 2)
 			state = app.waitFor(func(s []fluidui.WidgetInfo) bool {
@@ -92,7 +92,7 @@ func TestLiveCanvasFriction(t *testing.T) {
 			}
 			app.settled()
 			app.screenshot(name + "-layers.png")
-			app.click(app.widget(app.inspect(), "editor:tab:Components"))
+			app.showLibrary("Components")
 			state = app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "palette:button").ID != "" })
 
 			// Side by side: the indicator shows, then the drop makes a Row.

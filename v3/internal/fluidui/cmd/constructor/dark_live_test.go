@@ -29,7 +29,7 @@ func TestLiveDarkDesign(t *testing.T) {
 				t.Fatalf("no dots on the dark board: %d colours", inks)
 			}
 
-			app.click(app.widget(app.inspect(), "editor:tab:Layers"))
+			app.showLibrary("Layers")
 			state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "layers:tree") })
 			app.clickLayer(state, 5) // Last
 			app.waitFor(func(s []fluidui.WidgetInfo) bool {

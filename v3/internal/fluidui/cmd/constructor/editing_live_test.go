@@ -83,7 +83,8 @@ func TestLiveResizeOnTheCanvas(t *testing.T) {
 	}
 }
 
-// boardInks counts the colours in empty board, to the right of the page.
+// boardInks counts the colours in empty board, to the right of the page. The page's
+// shadow reaches about thirty pixels from it, so the count starts beyond that.
 func (a *constructorLive) boardInks(name string) int {
 	a.t.Helper()
 	a.screenshot(name)
@@ -100,7 +101,7 @@ func (a *constructorLive) boardInks(name string) int {
 	scale := float64(pixels.Bounds().Dx()) / a.widget(state, "editor:chrome").Bounds.W
 	inks := map[color.Color]bool{}
 	for y := int(page.Y * scale); y < int((page.Y+page.H)*scale); y++ {
-		for x := int((page.X + page.W + 12) * scale); x < int((board.X+board.W-24)*scale); x++ {
+		for x := int((page.X + page.W + 48) * scale); x < int((board.X+board.W-24)*scale); x++ {
 			inks[pixels.At(x, y)] = true
 		}
 	}
@@ -202,7 +203,7 @@ func TestLiveLayersTree(t *testing.T) {
 			}
 			app := launchProject(t, view, "--width=1440", "--height=900")
 			app.settled()
-			app.click(app.widget(app.inspect(), "editor:tab:Layers"))
+			app.showLibrary("Layers")
 			state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return hasWidget(s, "layers:tree") })
 			app.settled()
 			app.screenshot("layers-" + name + ".png")

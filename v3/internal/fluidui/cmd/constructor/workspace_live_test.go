@@ -89,11 +89,30 @@ func (a *constructorLive) tab(state []fluidui.WidgetInfo, panel string) fluidui.
 	a.t.Helper()
 	for _, w := range state {
 		if strings.HasSuffix(w.ID, "::tab:"+panel) {
+			if w.Bounds.W < 1 {
+				return a.stripGrip(state, w)
+			}
 			return w
 		}
 	}
 	a.t.Fatalf("no tab for %s", panel)
 	return fluidui.WidgetInfo{}
+}
+
+// stripGrip stands in for the tab of a panel alone in its group that is named by a
+// drop-down in its header, which has no tab to take hold of. A person takes hold of the
+// empty strip beside the drop-down, which is what moves the group, so this is that part
+// of the strip: from the end of the drop-down to the group's menu.
+func (a *constructorLive) stripGrip(state []fluidui.WidgetInfo, tab fluidui.WidgetInfo) fluidui.WidgetInfo {
+	a.t.Helper()
+	group, panel, _ := strings.Cut(tab.ID, "::tab:")
+	view := a.widget(state, "panel-view:"+panel)
+	menu := a.widget(state, group+"::menu")
+	if menu.Bounds.X-(view.Bounds.X+view.Bounds.W) < 8 {
+		a.t.Fatalf("no strip beside the %s header to take hold of", panel)
+	}
+	tab.Bounds = fluidui.Rect{X: view.Bounds.X + view.Bounds.W, Y: view.Bounds.Y, W: menu.Bounds.X - (view.Bounds.X + view.Bounds.W), H: view.Bounds.H}
+	return tab
 }
 
 // headerControl finds a control in the header of the group holding a panel.
