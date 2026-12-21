@@ -518,6 +518,14 @@ func TestIconsComeFromThePictureWithoutAnIconFile(t *testing.T) {
 	if err := os.WriteFile(input, source, 0o644); err != nil {
 		t.Fatal(err)
 	}
+	// A FluidUI project: a web project keeps upstream's need for the .icon file.
+	t.Chdir(dir)
+	if err := os.MkdirAll("build", 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(defaultProjectConfig, []byte("native: true\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	err = GenerateIcons(&IconsOptions{Input: input, MacFilename: icns, IconComposerInput: filepath.Join(dir, "appicon.icon"), MacAssetDir: dir, Sizes: "16"})
 	if err != nil {
 		t.Fatal(err)
