@@ -284,7 +284,8 @@ func TestLiveNotesFlow(t *testing.T) {
 	app.rightClick("design-hit:button_1")
 	clock.step("Right-click the button", 1, 0)
 	app.menuChoose("Edit code")
-	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "code:source").ID != "" })
+	// Typing waits for the editor to have the caret: what comes before goes elsewhere.
+	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "code:source").Focused })
 	app.settled()
 	clock.step("Edit code", 1, 0)
 	body := "p." + field + `.Set("Hello from Go")`
