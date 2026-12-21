@@ -131,7 +131,10 @@ tasks:
       - |
         # Compile asset catalog and embed icons in the app bundle
         APP_BUNDLE="{{.BIN_DIR}}/{{.APP_NAME}}-ios.app"
-        AC_IN="build/ios/xcode/main/Assets.xcassets"
+        # actool hands the work to an agent that resolves relative paths against its own
+        # folder, so it is given absolute ones.
+        case "$APP_BUNDLE" in /*) ;; *) APP_BUNDLE="$(pwd)/$APP_BUNDLE" ;; esac
+        AC_IN="$(pwd)/build/ios/xcode/main/Assets.xcassets"
         if [ -d "$AC_IN" ]; then
           TMP_AC=$(mktemp -d)
           xcrun actool \
@@ -298,7 +301,10 @@ tasks:
       - |
         # Compile asset catalog and embed icons for dev bundle
         APP_BUNDLE="{{.BIN_DIR}}/{{.APP_NAME}}.dev.app"
-        AC_IN="build/ios/xcode/main/Assets.xcassets"
+        # actool hands the work to an agent that resolves relative paths against its own
+        # folder, so it is given absolute ones.
+        case "$APP_BUNDLE" in /*) ;; *) APP_BUNDLE="$(pwd)/$APP_BUNDLE" ;; esac
+        AC_IN="$(pwd)/build/ios/xcode/main/Assets.xcassets"
         if [ -d "$AC_IN" ]; then
           TMP_AC=$(mktemp -d)
           xcrun actool \
