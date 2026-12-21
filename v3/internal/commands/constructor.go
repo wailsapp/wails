@@ -281,7 +281,7 @@ func compileWithProgress(directory string, environment []string, arguments []str
 	cmd := exec.Command("go", build...)
 	cmd.Dir = directory
 	cmd.Env = slices.Concat(os.Environ(), environment, constructorBuild(runtime.GOOS))
-	spinner := term.StartSpinner("Compiling, which takes a minute the first time")
+	spinner := term.StartSpinner("Compiling")
 	output, err := cmd.CombinedOutput()
 	term.StopSpinner(spinner)
 	if err != nil {
