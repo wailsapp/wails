@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ac3b68727eedf6e46fbd",
+  "sourceFile": "experimental/fluidui/reference/components/breadcrumb.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineText": "Beispiel",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "0bddb99d157712ffef9f6fa865a4b29b185aa005664d2679f203d81529ee3017",
+      "machineHash": "0bddb99d157712ffef9f6fa865a4b29b185aa005664d2679f203d81529ee3017",
+      "machineText": "Dies ist der Code, der die obige Abbildung erzeugt hat. Er gibt ein `Element` zurück, das Sie überall dort einfügen können, wo der Baum eines Fensters ein solches Element akzeptiert.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "targetHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineText": "NewBreadcrumb",
+      "status": "machine-translated",
+      "sourcePreview": "NewBreadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "targetHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineText": "BreadcrumbProps",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "targetHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineText": "BreadcrumbItem",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbItem",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "7bd8774e191ad4bb2f1a7404599f9ff1bb17f2a7b674355316943be8c72e2780",
+      "targetHash": "aee7529af86bbbb713ef788fb10ccc1146cb5148ff1b09ed664781d9474a9450",
+      "machineHash": "aee7529af86bbbb713ef788fb10ccc1146cb5148ff1b09ed664781d9474a9450",
+      "machineText": "Um diese API in einem Terminal anzuzeigen, führen Sie `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb` mit einem der oben genannten Namen aus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "fm-description": {
+      "sourceHash": "81a1965143cd23f3196e082cb772d6909e1b0ee909fd66659ad9ffb4f2fa9f01",
+      "targetHash": "4a14ade5026728f740e6ced1ad1b015b894d53bae1bb7f6bcde80ef9ec179175",
+      "machineHash": "4a14ade5026728f740e6ced1ad1b015b894d53bae1bb7f6bcde80ef9ec179175",
+      "machineText": "Eine Breadcrumb-Navigation zeigt anhand einer Folge von Links, wo sich der Benutzer in einer Hierarchie befindet, und führt ihn zu übergeordneten Ebenen zurück. Das letzte Element ist die aktuelle Seite.",
+      "status": "machine-translated",
+      "sourcePreview": "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "fm-title": {
+      "sourceHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",
+      "targetHash": "6b84c6b7c906df2321c8b30be8e16867f48222239258b02506cb70724d65bc7e",
+      "machineHash": "6b84c6b7c906df2321c8b30be8e16867f48222239258b02506cb70724d65bc7e",
+      "machineText": "Breadcrumb-Navigation",
+      "status": "machine-translated",
+      "sourcePreview": "Breadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "b67564bae777dcb6dd4106dc071753629733f4e0696849c451fba7fde74e056c",
+      "machineHash": "b67564bae777dcb6dd4106dc071753629733f4e0696849c451fba7fde74e056c",
+      "machineText": "Eine mit Pfeilspitzen getrennte Folge aus „Startseite“, „Komponenten“ und „Breadcrumb-Navigation“, bei der das letzte Element hervorgehoben ist; darunter eine Zeile mit der Aufforderung, auf ein Breadcrumb-Element zu klicken",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "b67564bae777dcb6dd4106dc071753629733f4e0696849c451fba7fde74e056c",
+      "machineHash": "b67564bae777dcb6dd4106dc071753629733f4e0696849c451fba7fde74e056c",
+      "machineText": "Eine mit Pfeilspitzen getrennte Folge aus „Startseite“, „Komponenten“ und „Breadcrumb-Navigation“, bei der das letzte Element hervorgehoben ist; darunter eine Zeile mit der Aufforderung, auf ein Breadcrumb-Element zu klicken",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:55Z"
+    }
+  }
+}

@@ -152,10 +152,10 @@
     },
     "b0011-text-01": {
       "sourceHash": "595ac4eb2e6edbdfa87b61a066fdf2023749ba7550c21a3c0c6d1780ed8b0a38",
-      "targetHash": "0c43f4e35b8b857d3e87295fd353f73cac27e8f59ec51618a6be1cb70fc438c3",
+      "targetHash": "ec63371280bdba9109e338cd447a031616eac813b09bb88df985d5ea0ae3d88e",
       "machineHash": "0c43f4e35b8b857d3e87295fd353f73cac27e8f59ec51618a6be1cb70fc438c3",
       "machineText": "Gunakan revisi CLI dan framework yang menyertakan pratinjau ini. Menginstal CLI `v3.0.0` stabil tidak menambahkan layar pembuatan proyek Wake yang dijelaskan di sini. Perintah berikut menetapkan pratinjau dari [PR #6531](https://github.com/wailsapp/wails/pull/6531):",
-      "status": "machine-translated",
+      "status": "conflict",
       "sourcePreview": "Use a CLI and framework revision that include this preview. Installing the stable `v3.0.0` CLI does …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -164,10 +164,10 @@
     },
     "b0012-text-01": {
       "sourceHash": "ac7de44b429e0b2fdf7190e21f36b2db7f1c9174597f6fb6af86bf515f5b16fe",
-      "targetHash": "fbf25c415a9a9bdd26432bf19c2d096b875662cc88ce6c3e5f30e9cac1fc40a0",
+      "targetHash": "1e5422436d4f6e270c33d2de3b9442848c8840c41ec82155d3bed18d66d45ae1",
       "machineHash": "fbf25c415a9a9bdd26432bf19c2d096b875662cc88ce6c3e5f30e9cac1fc40a0",
       "machineText": "Pastikan direktori executable Go berada di `PATH`; [panduan instalasi](/getting-started/installation/) menjelaskan hal ini. Nanti dalam tutorial, Anda akan menetapkan dependensi Go aplikasi ke revisi yang sama. Saat menguji pratinjau yang lebih baru, perbarui kedua argumen revisi secara bersamaan.",
-      "status": "machine-translated",
+      "status": "conflict",
       "sourcePreview": "Make sure the Go executable directory is on `PATH`; the [installation guide](/getting-started/instal…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -1687,16 +1687,16 @@
       "updatedAt": "2026-11-01T05:56:31Z"
     },
     "fm-title": {
-      "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineText": "Wake",
+      "sourceHash": "c3d721a180f192ecdc3c529d7766c76143dd5f469517d27ce77587b48f2ca340",
+      "targetHash": "c015e207857a6b7206f5bed15073bd4c0113ccc6ecdc48bfc310b0bcc8f49c66",
+      "machineHash": "c015e207857a6b7206f5bed15073bd4c0113ccc6ecdc48bfc310b0bcc8f49c66",
+      "machineText": "Memulai dengan Wake",
       "status": "machine-translated",
-      "sourcePreview": "Wake",
+      "sourcePreview": "Get started with Wake",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:31Z"
+      "updatedAt": "2026-12-21T23:35:07Z"
     }
   }
 }

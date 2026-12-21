@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "7b5b31e8e7ef988eb91a",
+  "sourceFile": "experimental/fluidui/reference/components/aspect-ratio.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "738cfa6f427f24aeb7ca056ca429a612263f6d587f8be4c91c1e107e16ddc464",
+      "machineHash": "738cfa6f427f24aeb7ca056ca429a612263f6d587f8be4c91c1e107e16ddc464",
+      "machineText": "Berikut adalah kode yang menggambar gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di mana pun pohon jendela menerima elemen tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "targetHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "machineHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "machineText": "NewAspectRatio",
+      "status": "machine-translated",
+      "sourcePreview": "NewAspectRatio",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "a39dab6b3a7ad78391c13a7d45be7ff274eb457f1f5a4d8119bae87285ea5974",
+      "targetHash": "bf6a3b2bfe6acd610d01b45dafcefecc43b229ba25533fbec9092fe3d7aa0c00",
+      "machineHash": "bf6a3b2bfe6acd610d01b45dafcefecc43b229ba25533fbec9092fe3d7aa0c00",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    },
+    "fm-description": {
+      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
+      "targetHash": "35ba39c79b656b9e994def7411fc969cae7bae61b897e8364e9a31fabc7ce93d",
+      "machineHash": "35ba39c79b656b9e994def7411fc969cae7bae61b897e8364e9a31fabc7ce93d",
+      "machineText": "Kotak rasio aspek mempertahankan tinggi yang sebanding dengan lebarnya, sehingga video atau gambar mempertahankan bentuknya pada ukuran apa pun. Elemen anaknya mengisi kotak tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    },
+    "fm-title": {
+      "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",
+      "targetHash": "2c9410371bdcf1cc970a50cc26a6bc11c007c58935aa1e44d82a4eb5a0d08be4",
+      "machineHash": "2c9410371bdcf1cc970a50cc26a6bc11c007c58935aa1e44d82a4eb5a0d08be4",
+      "machineText": "Rasio aspek",
+      "status": "machine-translated",
+      "sourcePreview": "Aspect ratio",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "6130e8647693aa189ccba7b5f75f4fadc0195a99e694302575cf67881eaa4bc8",
+      "targetHash": "f01fae59702cc237a48658e1509b188e6fbb5d8a692b86984e51929069d62db4",
+      "machineHash": "f01fae59702cc237a48658e1509b188e6fbb5d8a692b86984e51929069d62db4",
+      "machineText": "Kartu dengan teks 16 : 9, lebih lebar daripada tinggi, dengan rasio 16 terhadap 9",
+      "status": "machine-translated",
+      "sourcePreview": "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "6130e8647693aa189ccba7b5f75f4fadc0195a99e694302575cf67881eaa4bc8",
+      "targetHash": "f01fae59702cc237a48658e1509b188e6fbb5d8a692b86984e51929069d62db4",
+      "machineHash": "f01fae59702cc237a48658e1509b188e6fbb5d8a692b86984e51929069d62db4",
+      "machineText": "Kartu dengan teks 16 : 9, lebih lebar daripada tinggi, dengan rasio 16 terhadap 9",
+      "status": "machine-translated",
+      "sourcePreview": "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:35Z"
+    }
+  }
+}

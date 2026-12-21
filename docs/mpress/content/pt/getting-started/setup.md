@@ -19,7 +19,9 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
 wails3 setup
 ```
 
-O assistente é aberto no navegador e orienta você nas verificações de dependências, nas configurações globais padrão dos projetos, nas ferramentas multiplataforma opcionais e nas credenciais de assinatura. Essas preferências podem ser reutilizadas em vários projetos.
+O assistente orienta você nas verificações de dependências, nas configurações globais padrão dos projetos, nas ferramentas multiplataforma opcionais e nas credenciais de assinatura. Essas preferências podem ser reutilizadas em vários projetos.
+
+Ele é aberto em uma janela própria, renderizada com o kit de ferramentas [FluidUI](/experimental/fluidui/). A janela requer a ativação do [experimento FluidUI](/experimental/fluidui/#turn-it-on) (`WAILS_EXP_FLUIDUI=1`) e é compilada na primeira vez, o que leva cerca de um minuto. Sem essa ativação, `wails3` abre o mesmo assistente no navegador. Isso também ocorre quando a janela não pode ser aberta, por exemplo, por falta de uma GPU, de uma sessão de desktop ou, no macOS, das Ferramentas de Linha de Comando da Apple. Execute `wails3 setup --browser` para escolher o navegador você mesmo.
 
 Depois disso, você estará pronto para criar seu primeiro projeto:
 

@@ -36,9 +36,9 @@ MSIX には、`makeappx.exe`（Windows SDK）またはスタンドアロンの M
 
 @end
 
-## Installer Options
+## インストーラーのオプション
 
-A Wake project sets the installer's options in `wails.yaml`, or in Constructor's Deploy stage:
+Wake プロジェクトでは、`wails.yaml`または Constructor の Deploy ステージでインストーラーのオプションを設定します。
 
 ```yaml
 packages:
@@ -52,9 +52,9 @@ packages:
     webview2: skip             # install or skip
 ```
 
-## Defaults for Every Project
+## すべてのプロジェクトに適用するデフォルト値
 
-A value a project leaves out comes from `~/.config/wails/defaults.yaml`, and a value it sets wins, even an empty one. The file's `targets` section has one block for each format, and `linux` for what all Linux packages share:
+プロジェクトで省略した値には`~/.config/wails/defaults.yaml`の値が使用されます。プロジェクトで値を設定した場合は、空の値であっても、その設定が優先されます。このファイルの`targets`セクションには形式ごとのブロックがあり、すべての Linux パッケージに共通する設定には`linux`があります。
 
 ```yaml
 targets:
@@ -67,7 +67,7 @@ targets:
     maintainer: Ada <ada@example.com>
 ```
 
-`wails3 build --plan --json` shows where each value came from: an operation's `origins` name the defaults file for a value taken from it. A path in the defaults has to be a full path. Secrets are not kept here. Signing passwords stay in the keychain or the environment.
+`wails3 build --plan --json`には各値の取得元が表示されます。デフォルトファイルから取得した値については、操作の`origins`にそのデフォルトファイルが示されます。デフォルト内のパスはフルパスで指定する必要があります。シークレットはここには保存されません。署名用パスワードはキーチェーンまたは環境に保持されます。
 
 ## インストーラーのカスタマイズ
 
@@ -150,7 +150,7 @@ winget install NSIS.NSIS
 
 ### SmartScreen の警告
 
-実行可能ファイルが署名されていません。上記の[コード署名](#heading-1)を参照してください。
+実行可能ファイルが署名されていません。上記の[コード署名](#heading-3)を参照してください。
 
 ### WebView2 が見つからない
 

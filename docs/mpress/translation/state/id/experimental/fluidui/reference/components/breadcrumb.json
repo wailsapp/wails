@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ac3b68727eedf6e46fbd",
+  "sourceFile": "experimental/fluidui/reference/components/breadcrumb.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "029edab4d8f9632aafe7cf88c33ade374c9bddb380cbc9d3f333357088caf512",
+      "machineHash": "029edab4d8f9632aafe7cf88c33ade374c9bddb380cbc9d3f333357088caf512",
+      "machineText": "Berikut adalah kode yang menghasilkan gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di bagian mana pun dalam pohon jendela yang menerima nilai tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "targetHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineText": "NewBreadcrumb",
+      "status": "machine-translated",
+      "sourcePreview": "NewBreadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "targetHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineText": "BreadcrumbProps",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "targetHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineText": "BreadcrumbItem",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbItem",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "7bd8774e191ad4bb2f1a7404599f9ff1bb17f2a7b674355316943be8c72e2780",
+      "targetHash": "f5d3f2d2cf134f669c4b1470e56b592f1cc3911ac45ac3f45970f31a97c32eff",
+      "machineHash": "f5d3f2d2cf134f669c4b1470e56b592f1cc3911ac45ac3f45970f31a97c32eff",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "fm-description": {
+      "sourceHash": "81a1965143cd23f3196e082cb772d6909e1b0ee909fd66659ad9ffb4f2fa9f01",
+      "targetHash": "74e063a2cc6195111534835cee000a7a920fdeef7ee05131c771b1d0e103540f",
+      "machineHash": "74e063a2cc6195111534835cee000a7a920fdeef7ee05131c771b1d0e103540f",
+      "machineText": "Breadcrumb menunjukkan posisi pengguna dalam hierarki sebagai rangkaian tautan dan memungkinkan pengguna kembali ke tingkat sebelumnya. Item terakhir adalah halaman saat ini.",
+      "status": "machine-translated",
+      "sourcePreview": "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "fm-title": {
+      "sourceHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",
+      "targetHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",
+      "machineHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",
+      "machineText": "Breadcrumb",
+      "status": "machine-translated",
+      "sourcePreview": "Breadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "5f26d14f38f62f86b1c33107e9f2dd7afd6bf472180ae222ace02ca221b73b84",
+      "machineHash": "5f26d14f38f62f86b1c33107e9f2dd7afd6bf472180ae222ace02ca221b73b84",
+      "machineText": "Rangkaian yang menampilkan Beranda, Komponen, dan Breadcrumb yang dipisahkan oleh tanda chevron, dengan item terakhir dicetak tebal, di atas baris yang meminta pengguna mengeklik salah satu item breadcrumb",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "5f26d14f38f62f86b1c33107e9f2dd7afd6bf472180ae222ace02ca221b73b84",
+      "machineHash": "5f26d14f38f62f86b1c33107e9f2dd7afd6bf472180ae222ace02ca221b73b84",
+      "machineText": "Rangkaian yang menampilkan Beranda, Komponen, dan Breadcrumb yang dipisahkan oleh tanda chevron, dengan item terakhir dicetak tebal, di atas baris yang meminta pengguna mengeklik salah satu item breadcrumb",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:55Z"
+    }
+  }
+}

@@ -19,6 +19,7 @@ Arbeite nach deiner ersten App die Desktop-Lektionen in dieser Reihenfolge durch
 | [TODO-Liste](/tutorials/02-todo-vanilla/) | Anwendungsdaten erstellen, aktualisieren und löschen |
 | [Notizen-App](/tutorials/03-notes-vanilla/) | Native Dialoge verwenden und Daten in Dateien speichern |
 | [App mit automatischen Updates](/tutorials/04-self-update-a-wails-app/) | Updates aus GitHub Releases suchen und anwenden |
+| [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/) | Eine vollständige Anwendung in Go ohne Web-Frontend schreiben, die von der GPU gezeichnet wird und ihre Daten in SQLite speichert (experimentell) |
 
 Arbeite für eine optionale Mobilgeräte-Lektion [Deine erste mobile App](/guides/mobile/first-mobile-app/) durch. Die Unterstützung für Mobilgeräte ist experimentell.
 

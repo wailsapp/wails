@@ -19,6 +19,7 @@ Setelah membuat aplikasi pertama, ikuti tutorial desktop dengan urutan berikut:
 | [Daftar TODO](/tutorials/02-todo-vanilla/) | Membuat, memperbarui, dan menghapus data aplikasi |
 | [Aplikasi catatan](/tutorials/03-notes-vanilla/) | Menggunakan dialog native dan menyimpan data ke file |
 | [Aplikasi yang dapat memperbarui diri](/tutorials/04-self-update-a-wails-app/) | Memeriksa dan menerapkan pembaruan dari GitHub Releases |
+| [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/) | Menulis seluruh aplikasi dalam Go tanpa frontend web, dirender oleh GPU, dan disimpan di SQLite (eksperimental) |
 
 Untuk tutorial seluler opsional, ikuti [Aplikasi Seluler Pertama Anda](/guides/mobile/first-mobile-app/). Dukungan seluler masih bersifat eksperimental.
 

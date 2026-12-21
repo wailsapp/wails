@@ -46,7 +46,7 @@ wails3 task ios:xcode       # open the generated Xcode project
 ## 封裝
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -72,7 +72,7 @@ wails3 task ios:package:ipa IOS_PLATFORM=device ...  # distribution .ipa
 
 ## 組態
 
-`build/config.yml`：
+`build/config.yml`:
 
 ```yaml
 ios:
@@ -177,4 +177,4 @@ const info = await IOS.Device.Info();
 
 - 桌面版程式碼無須修改即可為 iOS 建置——視窗、選單和系統匣呼叫只是不會執行任何動作。
 - 將儲存檔案對話方塊改為先寫入應用程式的沙盒，再進行分享。
-- 以前端響應式設計為原則；安全區域會自動為你處理。
+- 請採用響應式設計建構前端。預設情況下，頁面會保持在安全區域內。若要填滿螢幕，請依照標準範本，在 viewport meta 標籤中加入`viewport-fit=cover`，並使用`env(safe-area-inset-*)`讓內容避開瀏海區域。

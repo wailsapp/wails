@@ -1,5 +1,5 @@
 ---
-title: "YAML 빌드"
+title: "wails.yaml로 빌드 구성"
 description: "하나의 wails.yaml 파일로 실험적인 Wails v3 네이티브 빌드 시스템을 구성하고 실행합니다."
 sidebar:
   order: 2
@@ -98,6 +98,9 @@ wails3 build --targets darwin/universal --formats dmg
 ```
 
 두 번째 명령은 두 macOS 아키텍처를 결합하고 Go를 사용하여 서명되지 않은 DMG를 생성합니다. 지원되는 모든 데스크톱 호스트에서 실행할 수 있습니다.
+
+iOS와 Android는 항상 cgo를 사용하여 빌드되므로, 휴대폰용으로도 빌드하는 프로젝트에서는 대신 `targets:` 아래 각 데스크톱 대상의 `environment`에 `CGO_ENABLED: "0"`을 설정합니다. 예: `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+대상에 설정된 환경은 빌드 환경을 대체합니다.
 
 확정 모드는 실행 파일마다 독립적으로 선택됩니다. 선언된 `build.environment.CGO_ENABLED`, 대상 환경 또는 바이너리 환경은 명령을 호출한 터미널의 값을 재정의합니다. 그렇지 않으면 명시적으로 선택한 `purego` 태그, CLI/서버 프로그램 또는 Windows 대상에는 기본적으로 `0`이 사용되고, macOS 및 Linux GUI 프로그램에는 기본적으로 `1`이 사용됩니다. `--plan --json`은 각 실행 파일에 대해 확정된 컴파일러, CGo 모드 및 태그를 보고합니다. 교차 컴파일은 대상 파일을 생성하지만, 호환되지 않는 데스크톱 대상을 실행하려면 여전히 적절한 호스트가 필요합니다.
 
@@ -410,7 +413,7 @@ wails3 eject
 
 ## 호환성 기간
 
-`wails3 package`과 `wails3 sign`은 동일한 플래너를 가리키는 사용 중단 예정 별칭입니다. 새 자동화에서는 프로필 또는 형식과 함께 `wails3 build`을 사용해야 합니다. 도입은 릴리스별로 단계적으로 제한됩니다. 첫 번째 릴리스에서는 YAML을 새 프로젝트 경로로 사용하고, 다음 릴리스에서는 레거시 Taskfile 라우팅에 대해 경고하며, 그다음 릴리스에서는 별칭과 함께 Taskfile 실행을 제거합니다. 각 전환을 진행하려면 해당 릴리스의 네이티브 호스트 인수 테스트 매트릭스를 모두 통과해야 합니다.
+`wails3 package`과 `wails3 sign`은 동일한 플래너를 가리키는 더 이상 사용되지 않는 별칭입니다. 새로운 자동화에서는 프로필 또는 형식과 함께 `wails3 build`을 사용해야 합니다. 단, [FluidUI](/experimental/fluidui/) 프로젝트는 예외입니다. 이 프로젝트에서는 `wails3 package`이 이 컴퓨터에 대해 `wails.yaml`에 나열된 형식을 만들고, `wails3 sign`이 해당 형식에 서명합니다. 적용은 릴리스 단계별로 제한됩니다. 첫 번째 릴리스에서는 YAML을 새 프로젝트의 기본 경로로 지정하고, 그다음 릴리스에서는 기존 Taskfile 라우팅에 대해 경고하며, 그다음 릴리스에서는 별칭과 함께 Taskfile 실행을 제거합니다. 각 전환 단계에서는 해당 릴리스의 네이티브 호스트 승인 매트릭스가 모두 통과해야 합니다.
 
 모든 필드, 형식, 기본값 및 적용 규칙은 생성된 [`wails.yaml` 필드 참조](/reference/wails-yaml-fields/)에서 확인하세요.
 

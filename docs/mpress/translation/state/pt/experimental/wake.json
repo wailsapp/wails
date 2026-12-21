@@ -152,10 +152,10 @@
     },
     "b0011-text-01": {
       "sourceHash": "595ac4eb2e6edbdfa87b61a066fdf2023749ba7550c21a3c0c6d1780ed8b0a38",
-      "targetHash": "277f64e354783b8fd5356216846a5b56bfe48a291ab24ba865498d213f168429",
+      "targetHash": "0b10529abbdd39d6217e99d77b2cd25da5bdbe662b9fc5e0a62bfd6ef3347a7f",
       "machineHash": "277f64e354783b8fd5356216846a5b56bfe48a291ab24ba865498d213f168429",
       "machineText": "Use revisões da CLI e do framework que incluam esta prévia. Instalar a CLI `v3.0.0` estável não adiciona as telas de criação de projetos do Wake descritas aqui. Os comandos a seguir fixam a prévia da [PR nº 6531](https://github.com/wailsapp/wails/pull/6531):",
-      "status": "machine-translated",
+      "status": "conflict",
       "sourcePreview": "Use a CLI and framework revision that include this preview. Installing the stable `v3.0.0` CLI does …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -164,10 +164,10 @@
     },
     "b0012-text-01": {
       "sourceHash": "ac7de44b429e0b2fdf7190e21f36b2db7f1c9174597f6fb6af86bf515f5b16fe",
-      "targetHash": "48b919c5294832ea9db4a15440832f3bb73fb54320e31098ebe1701e0366c26a",
+      "targetHash": "07630b1b9f2de4cc496a045e1c72e5c247b7d8a478abfc8af613c81972ae0149",
       "machineHash": "48b919c5294832ea9db4a15440832f3bb73fb54320e31098ebe1701e0366c26a",
       "machineText": "Verifique se o diretório do executável do Go está em `PATH`; o [guia de instalação](/getting-started/installation/) explica como fazer isso. Mais adiante no tutorial, você fixará a dependência Go do aplicativo na mesma revisão. Ao testar uma prévia mais recente, atualize os dois argumentos de revisão juntos.",
-      "status": "machine-translated",
+      "status": "conflict",
       "sourcePreview": "Make sure the Go executable directory is on `PATH`; the [installation guide](/getting-started/instal…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -1687,16 +1687,16 @@
       "updatedAt": "2026-11-01T05:56:29Z"
     },
     "fm-title": {
-      "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineText": "Wake",
+      "sourceHash": "c3d721a180f192ecdc3c529d7766c76143dd5f469517d27ce77587b48f2ca340",
+      "targetHash": "f85a25b92279d0230fe63999000e309cd4c344e49c97903b18c750e6f8082209",
+      "machineHash": "f85a25b92279d0230fe63999000e309cd4c344e49c97903b18c750e6f8082209",
+      "machineText": "Primeiros passos com o Wake",
       "status": "machine-translated",
-      "sourcePreview": "Wake",
+      "sourcePreview": "Get started with Wake",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:29Z"
+      "updatedAt": "2026-12-21T23:35:07Z"
     }
   }
 }

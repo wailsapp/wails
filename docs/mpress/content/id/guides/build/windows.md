@@ -36,9 +36,9 @@ MSIX memerlukan `makeappx.exe` (Windows SDK) atau alat MSIX mandiri. Taskfile Wi
 
 @end
 
-## Installer Options
+## Opsi Penginstal
 
-A Wake project sets the installer's options in `wails.yaml`, or in Constructor's Deploy stage:
+Proyek Wake mengatur opsi penginstal di `wails.yaml`, atau pada tahap Deploy di Constructor:
 
 ```yaml
 packages:
@@ -52,9 +52,9 @@ packages:
     webview2: skip             # install or skip
 ```
 
-## Defaults for Every Project
+## Nilai Default untuk Setiap Proyek
 
-A value a project leaves out comes from `~/.config/wails/defaults.yaml`, and a value it sets wins, even an empty one. The file's `targets` section has one block for each format, and `linux` for what all Linux packages share:
+Nilai yang tidak ditentukan oleh proyek berasal dari `~/.config/wails/defaults.yaml`, sedangkan nilai yang ditetapkan oleh proyek akan digunakan, termasuk nilai kosong. Bagian `targets` dalam file tersebut memiliki satu blok untuk setiap format, serta `linux` untuk pengaturan yang digunakan bersama oleh semua paket Linux:
 
 ```yaml
 targets:
@@ -67,7 +67,7 @@ targets:
     maintainer: Ada <ada@example.com>
 ```
 
-`wails3 build --plan --json` shows where each value came from: an operation's `origins` name the defaults file for a value taken from it. A path in the defaults has to be a full path. Secrets are not kept here. Signing passwords stay in the keychain or the environment.
+`wails3 build --plan --json` menunjukkan asal setiap nilai: `origins` milik suatu operasi mencantumkan file default untuk nilai yang diambil darinya. Jalur dalam file default harus berupa jalur lengkap. Rahasia tidak disimpan di sini. Kata sandi penandatanganan tetap disimpan di keychain atau variabel lingkungan.
 
 ## Menyesuaikan Penginstal
 

@@ -46,7 +46,7 @@ wails3 task ios:xcode       # open the generated Xcode project
 ## Упаковка
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -177,4 +177,4 @@ const info = await IOS.Device.Info();
 
 - Код для настольных систем собирается для iOS без изменений — вызовы для окон, меню и системного трея просто ничего не делают.
 - Замените диалоговые окна сохранения файлов записью в песочницу приложения с последующим предоставлением общего доступа.
-- Создавайте адаптивный фронтенд; безопасные области обрабатываются автоматически.
+- Создайте адаптивный интерфейс. По умолчанию страница остаётся в пределах безопасной области. Чтобы развернуть её на весь экран, добавьте `viewport-fit=cover` в метатег viewport, как это сделано в стандартных шаблонах, и не допускайте перекрытия содержимого вырезом экрана с помощью `env(safe-area-inset-*)`.

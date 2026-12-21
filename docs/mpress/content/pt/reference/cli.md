@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | Variante TUI mais recente de `doctor`. |
 | `wails3 version` | Exiba a versão da CLI. |
 | `wails3 releasenotes` | Exiba as notas de versão recentes. |
-| `wails3 docs` | Abra o site da documentação no navegador. |
+| `wails3 docs` | Disponibilize a documentação neste computador e abra-a no navegador. |
 | `wails3 sponsor` | Abra a página de patrocínio. |
 
 ## Geração
@@ -54,7 +54,17 @@ wails3 <command> --help
 
 ## Atualização
 
-`wails3 update <subcommand>`:
+`wails3 update` atualiza a CLI em execução no próprio local. Ele mantém as instalações estáveis nas versões estáveis e as instalações de pré-lançamento/desenvolvimento no canal nightly. São necessários um conjunto de ferramentas do Go e acesso de gravação ao diretório de instalação.
+
+| Comando | Descrição |
+| --- | --- |
+| `update` | Instale a versão mais recente do canal atual, estável ou nightly. |
+| `update -nightly` | Mude para a versão nightly mais recente. |
+| `update -stable` | Mude para a versão estável mais recente. |
+
+As opções de troca de canal são mutuamente exclusivas. A troca de canal pode instalar uma versão anterior. Se o canal solicitado não tiver nenhuma versão disponível, o comando informará um erro. A atualização segue links simbólicos, preserva as permissões de execução e substitui o binário somente após uma compilação bem-sucedida. No Windows, a imagem em execução é renomeada e movida para outro local durante a substituição; um backup pode permanecer até que uma atualização posterior possa removê-lo.
+
+Subcomandos de atualização adicionais:
 
 | Subcomando | Descrição |
 | --- | --- |

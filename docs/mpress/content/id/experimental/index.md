@@ -6,7 +6,7 @@ sourcePath: "experimental/index.md"
 ---
 
 @note{type="caution" title="Di sinilah eksperimen berada"}
-Semua yang ada di bagian ini, menurut definisinya, merupakan eksperimen. Fitur-fitur ini bersifat opsional, dinonaktifkan secara default, dan bentuk atau namanya dapat berubah, bahkan dapat dihapus sepenuhnya, dari satu rilis ke rilis berikutnya. Jangan mengandalkannya untuk komponen penting kecuali Anda siap menghadapi perubahan yang berulang.
+Semua yang ada di bagian ini, sesuai definisinya, merupakan eksperimen. Sebagian besar fitur di sini bersifat opsional dan dinonaktifkan secara default, dan semuanya dapat berubah bentuk, berganti nama, atau dihapus sepenuhnya di antara rilis. Jangan menjadikannya fondasi bagi komponen penting apa pun kecuali Anda siap menghadapi perubahan yang kerap terjadi.
 
 @end
 
@@ -16,7 +16,7 @@ Wails merilis eksperimen secara terbuka. Eksperimen adalah gagasan yang menurut 
 
 Artinya, beberapa hal berikut berlaku untuk semua yang ada di bagian ini:
 
-- **Fitur ini harus diaktifkan secara eksplisit.** Eksperimen tidak pernah mengubah perilaku default `wails3`. Anda mengaktifkannya dengan sengaja (biasanya menggunakan variabel lingkungan atau flag build), dan jika dinonaktifkan, alur kerja Anda yang sudah ada tidak berubah.
+- **Fitur ini bersifat opsional.** Eksperimen tidak pernah mengubah perilaku default `wails3`. Anda mengaktifkannya secara sengaja (biasanya dengan variabel lingkungan atau flag build), dan saat eksperimen dinonaktifkan, tidak ada yang berubah dalam alur kerja Anda saat ini. FluidUI diikutsertakan dengan membuat proyek dari templat FluidUI atau menggunakan `WAILS_EXP_FLUIDUI=1`. Constructor merupakan pengecualian: `wails3 constructor` berfungsi tanpa keduanya, dan menjalankannya berarti memilih untuk ikut serta. Lihat [Aktifkan](/experimental/fluidui/#turn-it-on).
 - **Fitur ini mungkin tidak dipertahankan.** Beberapa eksperimen berkembang menjadi fitur stabil. Eksperimen lainnya dirombak hingga sama sekali berbeda atau dihentikan. Kami lebih memilih mencoba berbagai hal secara terbuka dan belajar dengan cepat daripada hanya merilis hal yang sudah kami yakini sepenuhnya.
 - **API belum dibekukan.** Nama, flag, nilai default, dan perilaku dapat berubah antar-rilis selama bentuk eksperimen masih disempurnakan. Catatan rilis akan menyebutkan perubahan tersebut, tetapi jangan mengharapkan jaminan stabilitas seperti yang diberikan untuk fitur stabil.
 
@@ -28,7 +28,7 @@ Inilah bagian yang penting. Kelangsungan eksperimen bergantung pada tanggapan da
 - Apakah eksperimen tersebut lebih cepat, lebih jelas, atau lebih nyaman—atau tidak sepadan dengan peralihannya?
 - Apa yang harus terpenuhi agar Anda menggunakannya secara default?
 
-Umpan balik yang paling berguna bersifat konkret: apa yang Anda jalankan, apa yang Anda harapkan, dan apa yang sebenarnya terjadi. Setiap eksperimen memiliki utas tersendiri dalam kategori **Eksperimen** di GitHub Discussions:
+Umpan balik yang paling berguna bersifat konkret: apa yang Anda jalankan, apa yang Anda harapkan, dan apa yang sebenarnya terjadi. Setiap eksperimen memiliki utas tersendiri dalam kategori **Eksperimen** di GitHub Discussions.
 
 @container{display="grid" columns="2" gap="1rem"}
 @linkcard{title="Diskusi Eksperimen" href="https://github.com/wailsapp/wails/discussions/categories/experiments" description="Temukan utas untuk eksperimen yang Anda gunakan, lalu beri tahu kami hasilnya, apa yang rusak, atau apa yang masih kurang."}
@@ -37,6 +37,8 @@ Umpan balik yang paling berguna bersifat konkret: apa yang Anda jalankan, apa ya
 ## Eksperimen saat ini
 
 @container{display="grid" columns="2" gap="1rem"}
+@linkcard{title="FluidUI" href="/experimental/fluidui/" description="Bangun aplikasi desktop native dalam Go tanpa frontend web. Antarmukanya berupa satu file Go yang dirender oleh GPU serta dapat dilihat dan dikendalikan oleh agen AI."}
+@linkcard{title="Constructor" href="/experimental/constructor/" description="Atur tata letak tampilan secara visual, hubungkan ke Go, lalu build dan kemas aplikasi menggunakan toolkit FluidUI."}
 @linkcard{title="Wake" href="/experimental/wake/" description="Cobalah sistem build YAML native: buat dan konfigurasikan proyek dalam satu wizard, build dan paketkan proyek tersebut, atau tinjau migrasi satu arah dari Taskfile."}
 @linkcard{title="Build tanpa CGO" href="/experimental/#cgo-free-builds-purego" description="Build aplikasi macOS dan Linux dengan CGO_ENABLED=0: tanpa toolchain C dan dapat melakukan kompilasi silang tanpa Docker. Aktifkan dengan WAILS_PUREGO=1 atau tag build purego."}
 @linkcard{title="Kontrol LLM (MCP)" href="/guides/mcp-service/" description="Server Model Context Protocol bawaan yang memungkinkan agen LLM memeriksa, menguji, dan mengendalikan aplikasi Wails yang sedang berjalan—tanpa memerlukan kode pengguna dan diaktifkan dengan tag build."}

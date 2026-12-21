@@ -152,10 +152,10 @@
     },
     "b0011-text-01": {
       "sourceHash": "595ac4eb2e6edbdfa87b61a066fdf2023749ba7550c21a3c0c6d1780ed8b0a38",
-      "targetHash": "592e6d6d57120caf16ca2e4d45fe098aa6154ec59afeea1ccdcb18ef3e9bf3ab",
+      "targetHash": "22c9256c0ec88fa909b757161b0a46d82969ab5a2c37a3fb2c1ea331c99f8740",
       "machineHash": "592e6d6d57120caf16ca2e4d45fe098aa6154ec59afeea1ccdcb18ef3e9bf3ab",
       "machineText": "請使用包含此預覽功能的 CLI 與框架修訂版本。安裝穩定版`v3.0.0` CLI 並不會加入此處所述的 Wake 專案建立畫面。下列命令會將預覽版本固定為[PR #6531](https://github.com/wailsapp/wails/pull/6531)中的版本：",
-      "status": "reviewed",
+      "status": "conflict",
       "sourcePreview": "Use a CLI and framework revision that include this preview. Installing the stable `v3.0.0` CLI does …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -164,10 +164,10 @@
     },
     "b0012-text-01": {
       "sourceHash": "ac7de44b429e0b2fdf7190e21f36b2db7f1c9174597f6fb6af86bf515f5b16fe",
-      "targetHash": "e9fa00cad90708c62355eec96b6ba58b83bfd0e6eaf796362dd2b96aa235cbe6",
+      "targetHash": "92bb2683421e836d4af99e6256b2fe352de90dc187d8161a92a22bdc4901beae",
       "machineHash": "e9fa00cad90708c62355eec96b6ba58b83bfd0e6eaf796362dd2b96aa235cbe6",
       "machineText": "請確認 Go 可執行檔目錄位於`PATH`中；[安裝指南](/getting-started/installation/)對此有所說明。在本教學稍後的步驟中，您會將應用程式的 Go 相依項目固定為相同的修訂版本。測試較新的預覽版本時，請同時更新兩個修訂版本引數。",
-      "status": "reviewed",
+      "status": "conflict",
       "sourcePreview": "Make sure the Go executable directory is on `PATH`; the [installation guide](/getting-started/instal…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -1687,16 +1687,16 @@
       "updatedAt": "2026-11-01T05:56:14Z"
     },
     "fm-title": {
-      "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineText": "Wake",
-      "status": "reviewed",
-      "sourcePreview": "Wake",
+      "sourceHash": "c3d721a180f192ecdc3c529d7766c76143dd5f469517d27ce77587b48f2ca340",
+      "targetHash": "2199deb55b1c481a283767317cd820cd52a8784e9e5ac9ba95003764a7e678a6",
+      "machineHash": "2199deb55b1c481a283767317cd820cd52a8784e9e5ac9ba95003764a7e678a6",
+      "machineText": "開始使用 Wake",
+      "status": "machine-translated",
+      "sourcePreview": "Get started with Wake",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:14Z"
+      "updatedAt": "2026-12-21T23:35:07Z"
     }
   }
 }

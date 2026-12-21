@@ -19,7 +19,9 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
 wails3 setup
 ```
 
-该向导会在浏览器中打开，引导你完成依赖项检查、全局项目默认设置、可选的跨平台工具和签名凭据配置。这些首选项可在多个项目中复用。
+该向导将引导你完成依赖项检查、全局项目默认设置、可选的跨平台工具和签名凭据配置。这些偏好设置可在不同项目中复用。
+
+该向导会在一个使用[FluidUI 工具包](/experimental/fluidui/)绘制的独立窗口中打开。此窗口需要选择启用[FluidUI 实验性功能](/experimental/fluidui/#turn-it-on)（`WAILS_EXP_FLUIDUI=1`）；首次运行时还需要编译，这会花费约一分钟。如果未启用该功能，`wails3`会在浏览器中打开同一向导。当窗口无法打开时也会如此，例如没有 GPU、桌面会话，或者在 macOS 上未安装 Apple 命令行工具时。运行`wails3 setup --browser`可自行选择浏览器。
 
 之后即可开始创建你的第一个项目：
 

@@ -36,9 +36,9 @@ wails3 package GOOS=windows FORMAT=msix
 
 @end
 
-## Installer Options
+## Параметры установщика
 
-A Wake project sets the installer's options in `wails.yaml`, or in Constructor's Deploy stage:
+Проект Wake задаёт параметры установщика в `wails.yaml` или на этапе Deploy в Constructor:
 
 ```yaml
 packages:
@@ -52,9 +52,9 @@ packages:
     webview2: skip             # install or skip
 ```
 
-## Defaults for Every Project
+## Значения по умолчанию для всех проектов
 
-A value a project leaves out comes from `~/.config/wails/defaults.yaml`, and a value it sets wins, even an empty one. The file's `targets` section has one block for each format, and `linux` for what all Linux packages share:
+Если проект не задаёт значение, оно берётся из `~/.config/wails/defaults.yaml`; если же проект задаёт его, используется заданное значение, даже если оно пустое. Раздел `targets` этого файла содержит отдельный блок для каждого формата, а `linux` — общие параметры всех пакетов Linux:
 
 ```yaml
 targets:
@@ -67,7 +67,7 @@ targets:
     maintainer: Ada <ada@example.com>
 ```
 
-`wails3 build --plan --json` shows where each value came from: an operation's `origins` name the defaults file for a value taken from it. A path in the defaults has to be a full path. Secrets are not kept here. Signing passwords stay in the keychain or the environment.
+`wails3 build --plan --json` показывает источник каждого значения: поле `origins` операции содержит имя файла значений по умолчанию, если значение взято из него. Путь в файле значений по умолчанию должен быть полным. Секреты здесь не хранятся. Пароли для подписи остаются в связке ключей или переменных окружения.
 
 ## Настройка установщика
 
@@ -150,7 +150,7 @@ winget install NSIS.NSIS
 
 ### Предупреждение SmartScreen
 
-Ваш исполняемый файл не подписан. См. раздел [«Подписание кода»](#--1) выше.
+Ваш исполняемый файл не подписан. См. раздел [«Подписание кода»](#--2) выше.
 
 ### Компонент WebView2 отсутствует
 

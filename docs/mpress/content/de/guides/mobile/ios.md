@@ -46,7 +46,7 @@ Bei Debug-Builds kann die WebView über das Menü „Entwickler“ in Safari unt
 ## Paketierung
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -177,4 +177,4 @@ Die Auswahl nativer unterer Registerkarten wird auf `window` als `nativeTabSelec
 
 - Desktop-Code wird unverändert für iOS kompiliert – Aufrufe für Fenster, Menüs und den System-Tray bewirken lediglich nichts.
 - Ersetzen Sie Dialoge zum Speichern von Dateien durch das Schreiben in die Sandbox der App mit anschließendem Teilen.
-- Gestalten Sie das Frontend responsiv; sichere Bereiche werden automatisch berücksichtigt.
+- Gestalten Sie das Frontend responsiv. Standardmäßig bleibt die Seite innerhalb des sicheren Bereichs. Um den Bildschirm vollständig auszufüllen, fügen Sie wie in den Standardvorlagen `viewport-fit=cover` zum Viewport-Meta-Tag hinzu und halten Sie Inhalte mit `env(safe-area-inset-*)` von der Aussparung fern.

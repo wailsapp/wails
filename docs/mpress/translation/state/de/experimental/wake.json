@@ -152,10 +152,10 @@
     },
     "b0011-text-01": {
       "sourceHash": "595ac4eb2e6edbdfa87b61a066fdf2023749ba7550c21a3c0c6d1780ed8b0a38",
-      "targetHash": "766447caa96d5134b8b2e6363def4fbcb36167c8c8ddbaae700b3c6f786dc864",
+      "targetHash": "4b69b46fa5ea27c4f83016aede8ff65cbba53474e3ffb879b3d391745b5a1b73",
       "machineHash": "766447caa96d5134b8b2e6363def4fbcb36167c8c8ddbaae700b3c6f786dc864",
       "machineText": "Verwende eine CLI- und Framework-Revision, die diese Vorschau enthält. Durch die Installation der stabilen `v3.0.0`-CLI werden die hier beschriebenen Wake-Ansichten zur Projekterstellung nicht hinzugefügt. Mit den folgenden Befehlen legst du die Vorschau aus [PR Nr. 6531](https://github.com/wailsapp/wails/pull/6531) fest:",
-      "status": "machine-translated",
+      "status": "conflict",
       "sourcePreview": "Use a CLI and framework revision that include this preview. Installing the stable `v3.0.0` CLI does …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -164,10 +164,10 @@
     },
     "b0012-text-01": {
       "sourceHash": "ac7de44b429e0b2fdf7190e21f36b2db7f1c9174597f6fb6af86bf515f5b16fe",
-      "targetHash": "1f593c14159ed6bde55481858783c67e662834c4e7ee2faf8cc2081fee79183c",
+      "targetHash": "772e77cdbce451bc7ccc83c2309dd0b809943a8a3d6e795db72469aff7c4f17d",
       "machineHash": "1f593c14159ed6bde55481858783c67e662834c4e7ee2faf8cc2081fee79183c",
       "machineText": "Stelle sicher, dass sich das Verzeichnis der Go-Programmdateien in `PATH` befindet; der [Installationsleitfaden](/getting-started/installation/) erläutert dies. Später im Tutorial legst du für die Go-Abhängigkeit der Anwendung dieselbe Revision fest. Wenn du eine neuere Vorschau testest, aktualisiere beide Revisionsargumente gemeinsam.",
-      "status": "machine-translated",
+      "status": "conflict",
       "sourcePreview": "Make sure the Go executable directory is on `PATH`; the [installation guide](/getting-started/instal…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -1687,16 +1687,16 @@
       "updatedAt": "2026-11-01T05:56:27Z"
     },
     "fm-title": {
-      "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineText": "Wake",
+      "sourceHash": "c3d721a180f192ecdc3c529d7766c76143dd5f469517d27ce77587b48f2ca340",
+      "targetHash": "576b1ad4963eb9bc58387cb2412c7334a10c2c1c26e4efc7d9dc41e2906af921",
+      "machineHash": "576b1ad4963eb9bc58387cb2412c7334a10c2c1c26e4efc7d9dc41e2906af921",
+      "machineText": "Erste Schritte mit Wake",
       "status": "machine-translated",
-      "sourcePreview": "Wake",
+      "sourcePreview": "Get started with Wake",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:27Z"
+      "updatedAt": "2026-12-21T23:35:07Z"
     }
   }
 }

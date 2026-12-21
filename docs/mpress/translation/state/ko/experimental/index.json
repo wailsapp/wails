@@ -43,6 +43,54 @@
       "updatedAt": "2026-11-03T00:03:38Z"
     },
     "a0005-description-01": {
+      "sourceHash": "a22f1eb0e5b923317a1149cee7364095a2d26d8a1455954a87da558ab397e69a",
+      "targetHash": "1d8d411b0efb0e2e1efee98057dbba642706b6eb38bee82e595e92f6b4ed4e0a",
+      "machineHash": "1d8d411b0efb0e2e1efee98057dbba642706b6eb38bee82e595e92f6b4ed4e0a",
+      "machineText": "웹 프런트엔드 없이 Go로 네이티브 데스크톱 애플리케이션을 빌드합니다. 인터페이스는 하나의 Go 파일로 구성되고 GPU로 렌더링되며, AI 에이전트가 이를 인식하고 조작할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Build a native desktop application in Go with no web frontend. The interface is one Go file, drawn b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:45Z"
+    },
+    "a0005-title-01": {
+      "sourceHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "targetHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "machineHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "machineText": "FluidUI",
+      "status": "machine-translated",
+      "sourcePreview": "FluidUI",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:45Z"
+    },
+    "a0006-description-01": {
+      "sourceHash": "33830f42a23ad8dd897582ce847a524c118f4afb77c7a2e633a0b251fa1e4d65",
+      "targetHash": "e21886ee48db106739497b4cc0889e71a00938c0b19b890a5d39de3d53328af7",
+      "machineHash": "e21886ee48db106739497b4cc0889e71a00938c0b19b890a5d39de3d53328af7",
+      "machineText": "FluidUI 툴킷에서 뷰를 시각적으로 배치하고 Go에 연결한 다음, 애플리케이션을 빌드하고 패키징합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Lay out views visually, wire them to Go, and build and package the application, on the FluidUI toolk…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:45Z"
+    },
+    "a0006-title-01": {
+      "sourceHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "targetHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "machineHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "machineText": "Constructor",
+      "status": "machine-translated",
+      "sourcePreview": "Constructor",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:45Z"
+    },
+    "a0007-description-01": {
       "sourceHash": "2e83adfe3e4f59b2a53f27258a4ee2b19ee1f28ca7aeec8b5c74cea27bf4cc09",
       "targetHash": "038c4d83f40df8697c7d313e699669a1c59778588d36ff78c69df77863ef6f5f",
       "machineHash": "038c4d83f40df8697c7d313e699669a1c59778588d36ff78c69df77863ef6f5f",
@@ -54,7 +102,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:03:38Z"
     },
-    "a0005-title-01": {
+    "a0007-title-01": {
       "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
       "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
       "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
@@ -66,7 +114,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:03:38Z"
     },
-    "a0006-description-01": {
+    "a0008-description-01": {
       "sourceHash": "8dac96d711566d34807912b1653f335f16334c1169df6fc3f5ace265839276ce",
       "targetHash": "3cd8f43e77ce019ff0d9a57a4c707162c6685522d7223f2e60fca9890046f145",
       "machineHash": "3cd8f43e77ce019ff0d9a57a4c707162c6685522d7223f2e60fca9890046f145",
@@ -78,7 +126,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:03:38Z"
     },
-    "a0006-title-01": {
+    "a0008-title-01": {
       "sourceHash": "d761300a14a9527962dbbf24b7a1b63bf67a147934c592768ed7854e8ff6cf2a",
       "targetHash": "d6339aa96d19413dca99ed3548d51aa78a8a587be8840c08b32aa7e497e58556",
       "machineHash": "d6339aa96d19413dca99ed3548d51aa78a8a587be8840c08b32aa7e497e58556",
@@ -90,7 +138,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:03:38Z"
     },
-    "a0007-description-01": {
+    "a0009-description-01": {
       "sourceHash": "a25526bc37a6233757d3d7c73cf18c79b9221c8380eb49a173ba28283d87ce0c",
       "targetHash": "25435ddb882afe63fc38b629b61e0e9f050058e980c85aa4ddc3f9ea611f2a8f",
       "machineHash": "25435ddb882afe63fc38b629b61e0e9f050058e980c85aa4ddc3f9ea611f2a8f",
@@ -102,7 +150,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:03:38Z"
     },
-    "a0007-title-01": {
+    "a0009-title-01": {
       "sourceHash": "b2f079f515a5ba58e698ec213646afd77145d0dd8e6c062ef24166ccf959d0f0",
       "targetHash": "eaa1ea036cb62bc2b6580f1dfe320901caadaae44a831ec883b136bd8b1c39e1",
       "machineHash": "eaa1ea036cb62bc2b6580f1dfe320901caadaae44a831ec883b136bd8b1c39e1",
@@ -114,7 +162,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:03:38Z"
     },
-    "a0008-title-01": {
+    "a0010-title-01": {
       "sourceHash": "05cb8356ed20106729705523b2b2e84e310c8f400a2759593093589c15e9b0d3",
       "targetHash": "cbdfc85af972e51e985bb6fe211cad3e00dd7e49307573b41296a65a065fdef4",
       "machineHash": "cbdfc85af972e51e985bb6fe211cad3e00dd7e49307573b41296a65a065fdef4",
@@ -127,16 +175,16 @@
       "updatedAt": "2026-11-03T00:03:38Z"
     },
     "b0001-text-01": {
-      "sourceHash": "1d8efe36f1bf3dfc9620c681d2bdf7a405a6e11575e440994f8caa3441305c2f",
-      "targetHash": "a7c9d51a12ca1f3f21946abfea8196dca6ddb712d0e573b35a7267488f556c51",
-      "machineHash": "a7c9d51a12ca1f3f21946abfea8196dca6ddb712d0e573b35a7267488f556c51",
-      "machineText": "이 섹션의 모든 기능은 말 그대로 실험입니다. 여기 있는 기능은 직접 활성화해야 하며 기본적으로 비활성화되어 있습니다. 릴리스 사이에 형태나 이름이 바뀌거나 완전히 제거될 수도 있습니다. 잦은 변경에 대응할 준비가 되어 있지 않다면 중요한 기능을 이러한 실험에 의존하지 마세요.",
+      "sourceHash": "9917a85d1a36c9fa1a9956e07a218b03e1b9de542115baff3e51e96961ece649",
+      "targetHash": "08a021d1ea960b10c4564739716646f975a4509825ebf98625ea2ea6394eeb7a",
+      "machineHash": "08a021d1ea960b10c4564739716646f975a4509825ebf98625ea2ea6394eeb7a",
+      "machineText": "이 섹션의 모든 항목은 정의상 실험적 기능입니다. 여기에 있는 기능은 대부분 사용자가 명시적으로 활성화해야 하며 기본적으로 비활성화되어 있습니다. 또한 릴리스 사이에 형태가 바뀌거나 이름이 변경되거나 완전히 제거될 수 있습니다. 변경에 대응할 준비가 되어 있지 않다면 핵심 기능을 이러한 실험에 의존하지 마세요.",
       "status": "machine-translated",
-      "sourcePreview": "Everything in this section is, by definition, an experiment. Features here are opt-in, off by defaul…",
+      "sourcePreview": "Everything in this section is, by definition, an experiment. Most features here are opt-in and off b…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:03:38Z"
+      "updatedAt": "2026-12-21T23:34:45Z"
     },
     "b0002-heading-01": {
       "sourceHash": "338b0fd20d9611d9131d9cd9758fab344042b9234e17e39e139c3fec152504ff",
@@ -175,16 +223,16 @@
       "updatedAt": "2026-11-03T00:03:38Z"
     },
     "b0005-text-01": {
-      "sourceHash": "3465de9c2f16762e0fe906601a2d952bb8cb25e9a63069adc0122be1af001a56",
-      "targetHash": "267a9cf50c1f89cb0112e313ee87ae78c56d7677c7697564c5cba9997c2a6569",
-      "machineHash": "267a9cf50c1f89cb0112e313ee87ae78c56d7677c7697564c5cba9997c2a6569",
-      "machineText": "**직접 활성화해야 합니다.** 실험 기능은 `wails3`의 기본 동작을 변경하지 않습니다. 일반적으로 환경 변수나 빌드 플래그를 사용하여 의도적으로 활성화해야 하며, 비활성화한 상태에서는 기존 워크플로가 전혀 바뀌지 않습니다.",
+      "sourceHash": "9a8e1257087b46dbf676acdb153f17e7fb1f4691f1016c78f99849b8c531af57",
+      "targetHash": "b7dff9bd9b39408f42111c2ea8e77026cd8a8ba4ec45b70e06c66d38b72b627a",
+      "machineHash": "b7dff9bd9b39408f42111c2ea8e77026cd8a8ba4ec45b70e06c66d38b72b627a",
+      "machineText": "**명시적으로 활성화해야 합니다.** 실험적 기능은 `wails3`의 기본 동작을 절대 변경하지 않습니다. 일반적으로 환경 변수나 빌드 플래그를 사용해 의도적으로 활성화하며, 비활성화하면 기존 워크플로는 전혀 달라지지 않습니다. FluidUI 템플릿으로 프로젝트를 만들거나 `WAILS_EXP_FLUIDUI=1`을 사용하면 FluidUI가 활성화됩니다. Constructor는 예외입니다. `wails3 constructor`은 이 두 가지 없이도 작동하며, 이를 실행하는 것 자체가 활성화에 해당합니다. [활성화하기](/experimental/fluidui/#turn-it-on)를 참조하세요.",
       "status": "machine-translated",
       "sourcePreview": "**It's opt-in.** Experiments never change the default behaviour of `wails3`. You turn them on delibe…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:03:38Z"
+      "updatedAt": "2026-12-21T23:34:45Z"
     },
     "b0006-text-01": {
       "sourceHash": "10e5edfbf6251124598252f311b68c96d1cc7838bc2c04ff88658008afbc77b1",
@@ -271,16 +319,16 @@
       "updatedAt": "2026-11-03T00:03:38Z"
     },
     "b0013-text-01": {
-      "sourceHash": "785f626808102b3071509396fd1c4341abf9f3ac4ffa323ade72de3da764a37b",
-      "targetHash": "3a7a1a2a3654e6adfa40c3e491f43eaff977a2e166d6184ff8bc9d6694a8efba",
-      "machineHash": "3a7a1a2a3654e6adfa40c3e491f43eaff977a2e166d6184ff8bc9d6694a8efba",
-      "machineText": "어떤 작업을 실행했고, 무엇을 예상했으며, 실제로 어떤 일이 발생했는지 구체적으로 알려 주는 피드백이 가장 유용합니다. GitHub Discussions의 **실험** 카테고리에는 각 실험을 위한 별도 스레드가 있습니다.",
+      "sourceHash": "523d74b1dfd67ad7890cbeeb7324a6fb1dae081725f3bced7cc9803b1969929e",
+      "targetHash": "b8551d7f754e8e32886e6f5acfe57a9c32463e5acf9c6338cead54febac0657b",
+      "machineHash": "b8551d7f754e8e32886e6f5acfe57a9c32463e5acf9c6338cead54febac0657b",
+      "machineText": "가장 유용한 피드백은 구체적입니다. 실행한 작업, 예상한 결과, 실제로 발생한 일을 알려 주세요. 각 실험에는 GitHub Discussions의 **실험** 카테고리에 전용 스레드가 있습니다.",
       "status": "machine-translated",
       "sourcePreview": "The most useful feedback is concrete: what you ran, what you expected, what actually happened. Each …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:03:38Z"
+      "updatedAt": "2026-12-21T23:34:45Z"
     },
     "b0014-heading-01": {
       "sourceHash": "1706bcfcfd6f7621b48e32daba9abd29c8e83065f1947fab96fba5a6b561099c",

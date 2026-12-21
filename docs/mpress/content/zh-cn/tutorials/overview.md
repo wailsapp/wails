@@ -19,6 +19,7 @@ sourcePath: "tutorials/overview.md"
 | [TODO 列表](/tutorials/02-todo-vanilla/) | 创建、更新和删除应用程序数据 |
 | [笔记应用](/tutorials/03-notes-vanilla/) | 使用原生对话框并将数据保存到文件 |
 | [自更新应用](/tutorials/04-self-update-a-wails-app/) | 检查并应用 GitHub Releases 中的更新 |
+| [使用 Go 和 FluidUI 开发笔记应用](/tutorials/05-notes-fluidui/) | 完全使用 Go 编写应用程序，无需 Web 前端，由 GPU 绘制并将数据存储在 SQLite 中（实验性） |
 
 如需学习可选的移动端教程，请参阅[你的第一个移动应用](/guides/mobile/first-mobile-app/)。移动端支持仍处于实验阶段。
 

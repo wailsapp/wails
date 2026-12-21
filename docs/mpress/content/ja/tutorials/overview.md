@@ -19,6 +19,7 @@ sourcePath: "tutorials/overview.md"
 | [TODO リスト](/tutorials/02-todo-vanilla/) | アプリケーションデータを作成、更新、削除する |
 | [メモアプリ](/tutorials/03-notes-vanilla/) | ネイティブダイアログを使用し、データをファイルに保存する |
 | [自己更新アプリ](/tutorials/04-self-update-a-wails-app/) | GitHub Releases から更新を確認して適用する |
+| [FluidUI を使用した Go 製ノートアプリ](/tutorials/05-notes-fluidui/) | Web フロントエンドを使わず、GPU で描画し、SQLite にデータを保存するアプリケーション全体を Go で作成します（実験的） |
 
 任意のモバイル向けレッスンとして、[最初のモバイルアプリ](/guides/mobile/first-mobile-app/)を進めることもできます。モバイル対応は試験的な機能です。
 

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "d89e6be143b7552ad068",
+  "sourceFile": "experimental/fluidui/reference/components/progress.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineText": "例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "d8fa7502a03c00c477afe2fac0d0a98fb1670f6678f26c243b7e15717798ab68",
+      "machineHash": "d8fa7502a03c00c477afe2fac0d0a98fb1670f6678f26c243b7e15717798ab68",
+      "machineText": "上の画像を描画したコードを示します。このコードは `Element` を返すため、ウィンドウツリーでそれを受け取る任意の場所に配置できます。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "targetHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "machineHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "machineText": "NewProgress",
+      "status": "machine-translated",
+      "sourcePreview": "NewProgress",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "93fde6a9438651227c3e558c3ef192d0f1384958f08453c7027d6c8f43d0fab0",
+      "targetHash": "bdac4672ef02245585afe7ef2ec2c3fc67d13d51f873062ea5e0c464ae2ab17a",
+      "machineHash": "bdac4672ef02245585afe7ef2ec2c3fc67d13d51f873062ea5e0c464ae2ab17a",
+      "machineText": "NewProgress は、タスクがどこまで進んだかを、0（未着手）から 1（完了）までの値で示します。作業の進行に合わせて Widget.Value を変更するか、BindNumber でバインドします。",
+      "status": "machine-translated",
+      "sourcePreview": "NewProgress shows how far a task has got, as value from 0 (nothing) to 1 (done). Change Widget.Value…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "c7248fcb6570880b8979224da63936cb41cdd33598d746be4089b113daa5173e",
+      "targetHash": "67181f92cbe987ef18b8697e9e42c2b11706c036426fc0cf52e1b3ff0d809870",
+      "machineHash": "67181f92cbe987ef18b8697e9e42c2b11706c036426fc0cf52e1b3ff0d809870",
+      "machineText": "この API をターミナルで読むには、上記の任意の名前を指定して `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewProgress` を実行します。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewProgress`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "fm-description": {
+      "sourceHash": "0150124638e90507155a6a0725b5d7593c58b954381a7883134f7a38cf1c26f7",
+      "targetHash": "5360fd6016abeae1cdaa76a7a25803947cb6e1c2e285f3223663b78c25acf5c4",
+      "machineHash": "5360fd6016abeae1cdaa76a7a25803947cb6e1c2e285f3223663b78c25acf5c4",
+      "machineText": "プログレスバーは、タスクがどこまで進んでいるかを、0 から 1 までの割合で示します。作業の進行に合わせて Widget.Value を変更するか、数値にバインドします。",
+      "status": "machine-translated",
+      "sourcePreview": "A progress bar shows how far along a task is, as a fraction from 0 to 1. Change its Widget.Value as …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "fm-title": {
+      "sourceHash": "4664827f8e89019280ba99cd889f9ea31eaeecf6fc1bb7541c4a0e546685599f",
+      "targetHash": "d750d0c075e6859ea8126fe587527a28d2a3ebb62d0c50d9a0be4470d86fc1f0",
+      "machineHash": "d750d0c075e6859ea8126fe587527a28d2a3ebb62d0c50d9a0be4470d86fc1f0",
+      "machineText": "進捗",
+      "status": "machine-translated",
+      "sourcePreview": "Progress",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "3af7a6b086087df457fe4afcd676e3ba242679d72c01280bab346b35b5dadc2a",
+      "targetHash": "c0c07afadb1ddf2d29945ad494e8110213a9fb104220aacc75395f7e7a0a6eae",
+      "machineHash": "c0c07afadb1ddf2d29945ad494e8110213a9fb104220aacc75395f7e7a0a6eae",
+      "machineText": "キャプション付きの2本のプログレスバー：写真を 60 パーセントまでアップロード中で一部が塗りつぶされたものと、バックアップが完了して末尾まで塗りつぶされたもの",
+      "status": "machine-translated",
+      "sourcePreview": "Two progress bars with captions: Uploading photos at 60 percent, partly filled, and Backup complete,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "3af7a6b086087df457fe4afcd676e3ba242679d72c01280bab346b35b5dadc2a",
+      "targetHash": "c0c07afadb1ddf2d29945ad494e8110213a9fb104220aacc75395f7e7a0a6eae",
+      "machineHash": "c0c07afadb1ddf2d29945ad494e8110213a9fb104220aacc75395f7e7a0a6eae",
+      "machineText": "キャプション付きの2本のプログレスバー：写真を 60 パーセントまでアップロード中で一部が塗りつぶされたものと、バックアップが完了して末尾まで塗りつぶされたもの",
+      "status": "machine-translated",
+      "sourcePreview": "Two progress bars with captions: Uploading photos at 60 percent, partly filled, and Backup complete,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:02Z"
+    }
+  }
+}

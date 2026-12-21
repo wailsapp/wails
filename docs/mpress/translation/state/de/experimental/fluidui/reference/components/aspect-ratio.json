@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "7b5b31e8e7ef988eb91a",
+  "sourceFile": "experimental/fluidui/reference/components/aspect-ratio.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineText": "Beispiel",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "2ee7cf6b00232cdd63572bf2a135269155f43293d1e0e38a7ed4e0fda00d26c0",
+      "machineHash": "2ee7cf6b00232cdd63572bf2a135269155f43293d1e0e38a7ed4e0fda00d26c0",
+      "machineText": "Dies ist der Code, der das obige Bild erzeugt hat. Er gibt ein `Element` zurück, das Sie überall dort einsetzen können, wo der Baum eines Fensters ein solches Element akzeptiert.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "targetHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "machineHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "machineText": "NewAspectRatio",
+      "status": "machine-translated",
+      "sourcePreview": "NewAspectRatio",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "a39dab6b3a7ad78391c13a7d45be7ff274eb457f1f5a4d8119bae87285ea5974",
+      "targetHash": "a2896efa092643d7867f566486d0f647304f51ee292017505f09494fcde1ab7d",
+      "machineHash": "a2896efa092643d7867f566486d0f647304f51ee292017505f09494fcde1ab7d",
+      "machineText": "Um diese API in einem Terminal nachzulesen, führen Sie `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio` mit einem beliebigen der oben genannten Namen aus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    },
+    "fm-description": {
+      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
+      "targetHash": "ec76d5d51fc13e048e9a0462ce3b0f4d4e206d75e8ce1766b69c22d6f9851dbd",
+      "machineHash": "ec76d5d51fc13e048e9a0462ce3b0f4d4e206d75e8ce1766b69c22d6f9851dbd",
+      "machineText": "Ein Seitenverhältnis-Container hält seine Höhe proportional zu seiner Breite, sodass ein Video oder Bild bei jeder Größe seine Form beibehält. Sein untergeordnetes Element füllt ihn aus.",
+      "status": "machine-translated",
+      "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    },
+    "fm-title": {
+      "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",
+      "targetHash": "0e9f31ec4b63236a79f269c4eac57353b9e993ecfa60525822ddc253bab4ace2",
+      "machineHash": "0e9f31ec4b63236a79f269c4eac57353b9e993ecfa60525822ddc253bab4ace2",
+      "machineText": "Seitenverhältnis",
+      "status": "machine-translated",
+      "sourcePreview": "Aspect ratio",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "6130e8647693aa189ccba7b5f75f4fadc0195a99e694302575cf67881eaa4bc8",
+      "targetHash": "11bb5a5f225103c3f5a25ac3b26d239ba956b7f5f50f8f62a468902c35a9abd8",
+      "machineHash": "11bb5a5f225103c3f5a25ac3b26d239ba956b7f5f50f8f62a468902c35a9abd8",
+      "machineText": "Eine Karte mit dem Text 16 : 9, die breiter als hoch ist, im Verhältnis 16 zu 9",
+      "status": "machine-translated",
+      "sourcePreview": "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "6130e8647693aa189ccba7b5f75f4fadc0195a99e694302575cf67881eaa4bc8",
+      "targetHash": "11bb5a5f225103c3f5a25ac3b26d239ba956b7f5f50f8f62a468902c35a9abd8",
+      "machineHash": "11bb5a5f225103c3f5a25ac3b26d239ba956b7f5f50f8f62a468902c35a9abd8",
+      "machineText": "Eine Karte mit dem Text 16 : 9, die breiter als hoch ist, im Verhältnis 16 zu 9",
+      "status": "machine-translated",
+      "sourcePreview": "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:31Z"
+    }
+  }
+}

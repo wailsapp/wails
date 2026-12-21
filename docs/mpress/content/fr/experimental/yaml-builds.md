@@ -1,5 +1,5 @@
 ---
-title: "Builds YAML"
+title: "Configurer les builds avec wails.yaml"
 description: "Configurez et exécutez le système expérimental de build natif de Wails v3 avec un seul fichier wails.yaml."
 sidebar:
   order: 2
@@ -98,6 +98,11 @@ wails3 build --targets darwin/universal --formats dmg
 ```
 
 La deuxième commande combine les deux architectures macOS et crée avec Go une image DMG non signée. Elle peut s’exécuter sur tout hôte de bureau pris en charge.
+
+iOS et Android utilisent toujours cgo pour les builds. Par conséquent, un projet qui cible également les téléphones définit plutôt
+`CGO_ENABLED: "0"` dans le `environment` de chaque cible de bureau sous `targets:`,
+par exemple `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+L’environnement d’une cible remplace l’environnement de build.
 
 Le mode résolu est sélectionné indépendamment pour chaque exécutable. Une valeur `build.environment.CGO_ENABLED` déclarée, un environnement cible ou l’environnement du binaire remplace la valeur du terminal appelant. Sinon, un tag `purego` explicitement sélectionné, un programme CLI/serveur ou une cible Windows utilise par défaut `0` ; les programmes à interface graphique macOS et Linux utilisent par défaut `1`. `--plan --json` indique pour chaque exécutable le compilateur, le mode CGo et les tags résolus. La compilation croisée crée des fichiers pour la cible ; l’exécution d’une cible de bureau incompatible nécessite toujours l’hôte approprié.
 
@@ -409,7 +414,14 @@ Cette opération crée `wails.ejected.yaml`. Elle ne réécrit jamais la configu
 
 ## Fenêtre de compatibilité
 
-`wails3 package` et `wails3 sign` sont des alias obsolètes du même planificateur ; les nouvelles automatisations doivent utiliser `wails3 build` avec un profil ou des formats. Le déploiement est conditionné par les versions : la première version fait de YAML le mécanisme utilisé pour les nouveaux projets, la version suivante émet un avertissement lors du routage par l’ancien Taskfile, puis la version d’après supprime l’exécution du Taskfile ainsi que les alias. Pour chaque transition, la matrice de tests d’acceptation sur les hôtes natifs de cette version doit être entièrement validée.
+`wails3 package` et `wails3 sign` sont des alias obsolètes du même planificateur ;
+les nouvelles automatisations doivent utiliser `wails3 build` avec un profil ou des formats. Un projet
+[FluidUI](/experimental/fluidui/) constitue l’exception : dans ce cas, `wails3 package`
+produit, parmi les formats répertoriés par `wails.yaml`, ceux qui conviennent à cet ordinateur, et `wails3 sign` les signe. Le déploiement est
+conditionné par les versions : la première version fait de YAML la voie utilisée pour les nouveaux projets, la version suivante
+émet un avertissement en cas de routage par l’ancien Taskfile, et la version d’après supprime l’exécution du Taskfile
+ainsi que les alias. À chaque transition, la matrice de tests d’acceptation des hôtes natifs
+de la version concernée doit être entièrement au vert.
 
 Consultez la référence générée des champs [`wails.yaml`](/reference/wails-yaml-fields/) pour connaître chaque champ, son type, sa valeur par défaut et ses règles d’applicabilité.
 

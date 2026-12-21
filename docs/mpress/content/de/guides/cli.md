@@ -509,7 +509,7 @@ wails3 tool checkport [flags]
 | --- | --- | --- |
 | `-u` | Zu prüfende URL |  |
 | `-h` | Zu prüfender Host | `localhost` |
-| `-p` | Zu prüfender Port (erforderlich ohne `-u`) |  |
+| `-p` | Zu prüfender Port (ohne `-u` erforderlich) |  |
 
 ### `tool watcher`
 
@@ -663,11 +663,11 @@ wails3 tool has-cc
 
 ## Aktualisierungsbefehle
 
-Die Update-Befehle verwalten die CLI-Installation und die Projekt-Assets.
+Update-Befehle verwalten die CLI-Installation und die Projekt-Assets.
 
 ### `update`
 
-Aktualisiert die laufende CLI an Ort und Stelle, auch bei Installationen außerhalb des Standardverzeichnisses für Go-Binärdateien.
+Aktualisiert die laufende CLI direkt, auch bei Installationen außerhalb des standardmäßigen Go-Binärverzeichnisses.
 
 ```bash
 wails3 update          # Stay on the installed stable/nightly channel
@@ -675,11 +675,11 @@ wails3 update -nightly # Switch to nightly
 wails3 update -stable  # Switch to stable
 ```
 
-Stabile Versionen erhalten standardmäßig stabile Updates. Versionen mit einem Vorabversions-Suffix (einschließlich Beta-, RC- und Dev-Builds) erhalten standardmäßig Nightly-Updates, die den neuesten Tag `vX.Y.0-nightly.DATE` verwenden. Die beiden Kanal-Flags können nicht kombiniert werden. Ein ausdrücklicher Kanalwechsel kann eine niedrigere Version installieren; automatische Updates führen nie ein Downgrade durch. Ist ein Kanal nicht verfügbar, meldet der Befehl einen Fehler, ohne die installierte CLI zu ändern.
+Stabile Versionen verwenden standardmäßig stabile Updates. Versionen mit einem Vorabversionssuffix (einschließlich Beta-, RC- und Dev-Builds) verwenden standardmäßig Nightly-Updates mit dem neuesten `vX.Y.0-nightly.DATE`-Tag. Die beiden Kanal-Flags können nicht kombiniert werden. Ein expliziter Kanalwechsel kann eine niedrigere Version installieren; automatische Updates führen niemals ein Downgrade durch. Ist ein Kanal nicht verfügbar, wird ein Fehler ausgegeben, ohne die installierte CLI zu ändern.
 
-Der Befehl benötigt Go und Schreibzugriff auf das Installationsverzeichnis der CLI. Er erstellt den Ersatz in einem temporären Verzeichnis neben der ausführbaren Datei, behält die Berechtigungen bei und ersetzt dann das Original. Beim Start über einen symbolischen Link wird dessen Ziel aktualisiert. Schlägt der Build fehl, bleibt die ursprüngliche ausführbare Datei unverändert. Unter Windows wird beim Ersetzen das laufende Image umbenannt und zurückgesetzt, falls die Installation der neuen Binärdatei fehlschlägt; eine gesperrte Sicherung wird bei einem späteren Update entfernt.
+Der Befehl erfordert Go und Schreibzugriff auf das Installationsverzeichnis der CLI. Er erstellt in einem temporären Verzeichnis neben der ausführbaren Datei einen Ersatz, behält die Berechtigungen bei und ersetzt anschließend das Original. Beim Start über einen symbolischen Link wird dessen Ziel aktualisiert. Schlägt der Build fehl, bleibt die ursprüngliche ausführbare Datei unverändert. Unter Windows wird das laufende Abbild vor dem Ersetzen umbenannt; schlägt die Installation der neuen Binärdatei fehl, wird die Änderung rückgängig gemacht. Eine gesperrte Sicherung wird bei einem späteren Update bereinigt.
 
-Dieser Befehl aktualisiert die CLI-Installation. Aktualisieren Sie die Wails-Abhängigkeit Ihres Projekts bei Bedarf separat. Die Unterbefehle `update cli` und `update build-assets` bleiben verfügbar.
+Dadurch wird die CLI-Installation aktualisiert. Aktualisieren Sie die Wails-Abhängigkeit Ihres Projekts bei Bedarf separat. Die Unterbefehle `update cli` und `update build-assets` bleiben verfügbar.
 
 ### `update cli`
 
@@ -734,11 +734,22 @@ Hilfsbefehle bieten praktische Kurzbefehle für häufige Aufgaben. Verwenden Sie
 
 ### `docs`
 
-Öffnet die Wails-Dokumentation in Ihrem Standardbrowser.
+Stellt die Dokumentation auf diesem Computer bereit und öffnet sie im Standardbrowser.
 
 ```bash
-wails3 docs
+wails3 docs [flags]
 ```
+
+Bereitgestellt wird in dieser Reihenfolge die aktuelle Arbeitskopie, die Arbeitskopie, auf die `go.mod` Ihres Projekts verweist, oder die Arbeitskopie, aus der dieses `wails3` erstellt wurde. Die Live-Vorschau funktioniert: Wenn Sie eine Seite in einer Arbeitskopie bearbeiten, wird der Browser aktualisiert. Ist keine Arbeitskopie vorhanden, etwa nach `go install`, werden nur die Dokumentationsdateien in Ihren benutzerspezifischen Cache-Ordner heruntergeladen und bei jedem erreichbaren GitHub-Zugriff aktualisiert. Nach dem Herunterladen sind sie offline verfügbar.
+
+Beim ersten Ausführen wird die festgelegte M-Press-Version mit Go erstellt, sofern die richtige Version nicht über `PATH` verfügbar ist.
+
+| Flag | Flag |
+| --- | --- |
+| `--port` | Port für die Bereitstellung. Standardmäßig 3000 oder der nächste freie Port |
+| `--dir` | Bereitzustellende Wails-Arbeitskopie |
+| `--page` | Zu öffnende Seite, beispielsweise `tutorials/05-notes-fluidui` |
+| `--no-open` | Keinen Browser öffnen |
 
 ### `releasenotes`
 

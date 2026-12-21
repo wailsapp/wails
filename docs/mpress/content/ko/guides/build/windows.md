@@ -36,9 +36,9 @@ MSIX를 사용하려면 `makeappx.exe`(Windows SDK) 또는 독립 실행형 MSIX
 
 @end
 
-## Installer Options
+## 설치 프로그램 옵션
 
-A Wake project sets the installer's options in `wails.yaml`, or in Constructor's Deploy stage:
+Wake 프로젝트에서는 `wails.yaml` 또는 Constructor의 Deploy 단계에서 설치 프로그램 옵션을 설정합니다.
 
 ```yaml
 packages:
@@ -52,9 +52,9 @@ packages:
     webview2: skip             # install or skip
 ```
 
-## Defaults for Every Project
+## 모든 프로젝트의 기본값
 
-A value a project leaves out comes from `~/.config/wails/defaults.yaml`, and a value it sets wins, even an empty one. The file's `targets` section has one block for each format, and `linux` for what all Linux packages share:
+프로젝트에서 생략한 값은 `~/.config/wails/defaults.yaml`에서 가져오며, 프로젝트에서 설정한 값은 빈 값이라도 우선합니다. 이 파일의 `targets` 섹션에는 형식별 블록이 하나씩 있으며, 모든 Linux 패키지에서 공유하는 설정은 `linux`에 있습니다.
 
 ```yaml
 targets:
@@ -67,7 +67,7 @@ targets:
     maintainer: Ada <ada@example.com>
 ```
 
-`wails3 build --plan --json` shows where each value came from: an operation's `origins` name the defaults file for a value taken from it. A path in the defaults has to be a full path. Secrets are not kept here. Signing passwords stay in the keychain or the environment.
+`wails3 build --plan --json`는 각 값의 출처를 보여 줍니다. 기본값 파일에서 가져온 값의 경우 작업의 `origins`에 해당 기본값 파일의 이름이 표시됩니다. 기본값에 지정하는 경로는 전체 경로여야 합니다. 비밀 정보는 여기에 저장되지 않습니다. 서명 암호는 키 체인 또는 환경에 보관됩니다.
 
 ## 설치 프로그램 사용자 지정
 

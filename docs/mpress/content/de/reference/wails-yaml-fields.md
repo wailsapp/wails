@@ -14,33 +14,34 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `android.comments` | `string` | nein |  | `"value"` | `ios,android` | Zusätzliche Kommentare zu den Paketmetadaten. |
 | `android.company` | `string` | nein |  | `"value"` | `ios,android` | Name des Unternehmens oder der Organisation. |
 | `android.display_name` | `string` | nein |  | `"Example App"` | `ios,android` | Von der mobilen Plattform angezeigter Name. |
-| `android.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektrelative, benutzereigene Symboldatei. |
-| `android.manifest` | `string` | nein |  | `"assets/manifest.xml"` | `windows,android` | Projektrelatives, benutzereigenes Plattform- oder Paketmanifest. |
+| `android.formats` | `list(string)` | nein |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artefaktformate, die für dieses Profilziel oder von wails3 package für diese Plattform erzeugt werden. |
+| `android.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektbezogene Symboldatei im Besitz des Benutzers. |
+| `android.manifest` | `string` | nein |  | `"assets/manifest.xml"` | `windows,android` | Projektbezogenes, benutzereigenes Plattform- oder Paketmanifest. |
 | `android.minimum_sdk` | `integer` | nein |  | `24` | `android` | Niedrigste unterstützte Android-SDK-Version. |
-| `android.signing` | `object` | nein |  | `{}` |  | Einstellungen für die Plattformsignierung. |
+| `android.signing` | `object` | nein |  | `{}` |  | Signierungseinstellungen der Plattform. |
 | `android.signing.certificate` | `string` | nein |  | `"signing/upload.jks"` |  | Projektrelative Keystore-Datei für die Android-Signierung. |
 | `android.signing.credential` | `string` | nein |  | `"ANDROID_SIGNING_PASSWORD"` |  | Name der Umgebungsvariable, die das Keystore-Passwort enthält; niemals das Passwort selbst. |
-| `android.signing.entitlements` | `string` | nein |  | `""` |  | Wird vom Signiervorgang dieser Plattform nicht verwendet. |
+| `android.signing.entitlements` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `android.signing.identity` | `string` | nein |  | `"upload"` |  | Alias des Android-Signierschlüssels, wenn key_alias nicht angegeben ist. |
 | `android.signing.key_alias` | `string` | nein |  | `"upload"` |  | Alias des Android-Signierschlüssels. |
-| `android.signing.provisioning_profile` | `string` | nein |  | `""` |  | Wird vom Signiervorgang dieser Plattform nicht verwendet. |
+| `android.signing.provisioning_profile` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `android.signing.thumbprint` | `string` | nein |  | `""` |  | Wird vom Signiervorgang dieser Plattform nicht verwendet. |
-| `android.signing.timestamp_server` | `string` | nein |  | `""` |  | Wird vom Signiervorgang dieser Plattform nicht verwendet. |
+| `android.signing.timestamp_server` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `android.target_sdk` | `integer` | nein |  | `1` | `android` | Android-SDK-Version, auf die die Anwendung ausgerichtet ist. |
 | `android.version_code` | `integer` | nein |  | `1` | `android` | Monoton ansteigende Android-Releasenummer. |
 | `android.version_name` | `string` | nein |  | `"1.0.0"` | `android` | Für Menschen lesbare Android-Releaseversion. |
 | `binaries` | `map(object)` | nein |  | `{}` |  | Zusätzliche ausführbare Projektdateien, die mit der Anwendung gebündelt werden. |
-| `binaries["binary"].commit_symbol` | `string` | nein |  | `"value"` |  | Vollqualifizierte Go-Stringvariable, die über Linker-Flags die Git-Revision der Anwendung erhält. |
+| `binaries["binary"].commit_symbol` | `string` | nein |  | `"value"` |  | Vollqualifizierte Go-Zeichenfolgenvariable, die über Linker-Flags die Git-Revision der Anwendung erhält. |
 | `binaries["binary"].compiler_flags` | `list(string)` | nein |  | `["all=-l"]` |  | Zusätzliche Go-Compiler-Flags. |
-| `binaries["binary"].environment` | `map(string)` | nein |  | `{RELEASE: "true"}` |  | Diesem Vorgang hinzugefügte Umgebungsvariablen. |
-| `binaries["binary"].kind` | `string` | nein |  | `"value"` |  | Art der ausführbaren Datei: gui, cli oder server; für Begleitprogramme ist cli der Standardwert. |
+| `binaries["binary"].environment` | `map(string)` | nein |  | `{RELEASE: "true"}` |  | Umgebungsvariablen, die diesem Vorgang hinzugefügt werden. |
+| `binaries["binary"].kind` | `string` | nein |  | `"value"` |  | Art der ausführbaren Datei: gui, cli oder server; Begleitprogramme verwenden standardmäßig cli. |
 | `binaries["binary"].ldflags` | `list(string)` | nein |  | `["-X example/build.version=1.0.0"]` |  | Zusätzliche Go-Linker-Flags. |
-| `binaries["binary"].package` | `string` | nein |  | `"value"` |  | Projektrelatives Verzeichnis, das genau ein Go-main-Paket enthält. |
+| `binaries["binary"].package` | `string` | nein |  | `"value"` |  | Projektbezogenes Verzeichnis, das genau ein Go-Hauptpaket enthält. |
 | `binaries["binary"].tags` | `list(string)` | nein |  | `["value"]` |  | Zusätzliche Go-Build-Tags. |
-| `binaries["binary"].upx_level` | `integer` | nein |  | `1` |  | Optionale UPX-Kompressionsstufe: 0 deaktiviert oder 1 bis 9; wird unter macOS und während der Entwicklung übersprungen. |
+| `binaries["binary"].upx_level` | `integer` | nein |  | `1` |  | Optionale Kompressionsstufe für UPX: 0 deaktiviert die Komprimierung, zulässig sind außerdem 1 bis 9; unter macOS und während der Entwicklung wird die Komprimierung übersprungen. |
 | `build` | `object` | nein |  | `{}` |  | Einstellungen für native Produktions-Builds. |
 | `build.compiler_flags` | `list(string)` | nein | `[]` | `["all=-l"]` |  | Zusätzliche Go-Compiler-Flags. |
-| `build.environment` | `map(string)` | nein | `{}` | `{RELEASE: "true"}` |  | Diesem Vorgang hinzugefügte Umgebungsvariablen. |
+| `build.environment` | `map(string)` | nein | `{}` | `{RELEASE: "true"}` |  | Umgebungsvariablen, die diesem Vorgang hinzugefügt werden. |
 | `build.garble_args` | `list(string)` | nein | `[]` | `["-literals"]` |  | Zusätzliche an garble übergebene Argumente. |
 | `build.ldflags` | `list(string)` | nein | `[]` | `["-X example/build.version=1.0.0"]` |  | Zusätzliche Go-Linker-Flags. |
 | `build.obfuscated` | `boolean` | nein | `false` | `false` |  | Go-Code mit garble verschleiern. |
@@ -50,28 +51,29 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `build.trim_path` | `boolean` | nein | `true` | `true` |  | Lokale Dateisystempfade aus Produktionsbinärdateien entfernen. |
 | `build.vcs_info` | `boolean` | nein | `false` | `false` |  | Versionskontrollmetadaten in die Go-Binärdatei einbetten. |
 | `darwin` | `object` | nein |  | `{}` |  | Plattformeinstellungen für macOS. |
-| `darwin.assets_car` | `string` | nein |  | `"build/Assets.car"` | `darwin,ios` | Benutzereigener kompilierter Apple-Asset-Katalog. |
-| `darwin.build_number` | `integer` | nein |  | `1` | `windows,darwin,linux,ios` | Buildnummer der Plattform. |
+| `darwin.assets_car` | `string` | nein |  | `"build/Assets.car"` | `darwin,ios` | Kompilierter Apple-Asset-Katalog im Besitz des Benutzers. |
+| `darwin.build_number` | `integer` | nein |  | `1` | `windows,darwin,linux,ios` | Plattform-Buildnummer. |
 | `darwin.capabilities` | `list(string)` | nein |  | `["internetClient"]` | `windows,darwin,linux,ios` | Von der Anwendung angeforderte native Plattformfunktionen. |
-| `darwin.cf_bundle_icon_name` | `string` | nein |  | `"AppIcon"` | `darwin,ios` | Name des Icon-Sets im Apple-Asset-Katalog. |
-| `darwin.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektbezogene benutzereigene Icon-Datei. |
-| `darwin.identifier` | `string` | nein |  | `"com.example.app"` | `windows,darwin,linux` | Anwendungskennung in umgekehrter Domainnotation. |
+| `darwin.cf_bundle_icon_name` | `string` | nein |  | `"AppIcon"` | `darwin,ios` | Name des Symbolsatzes im Apple-Asset-Katalog. |
+| `darwin.formats` | `list(string)` | nein |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artefaktformate, die für dieses Profilziel oder von wails3 package für diese Plattform erzeugt werden. |
+| `darwin.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektbezogene benutzereigene Symboldatei. |
+| `darwin.identifier` | `string` | nein |  | `"com.example.app"` | `windows,darwin,linux` | Anwendungskennung in umgekehrter Domänenschreibweise. |
 | `darwin.info_plist` | `string` | nein |  | `"assets/Info.plist"` | `darwin,ios` | Benutzereigene Apple-Datei Info.plist. |
 | `darwin.microphone_usage_description` | `string` | nein |  | `"value"` | `darwin` | macOS-Berechtigungstext für das Mikrofon; erzeugt die Berechtigung für die Audioeingabe, sofern keine benutzereigene Berechtigungsdatei konfiguriert ist. |
-| `darwin.minimum_version` | `string` | nein |  | `"12.0"` | `windows,darwin,linux,ios` | Mindestens unterstützte Betriebssystemversion. |
+| `darwin.minimum_version` | `string` | nein |  | `"12.0"` | `windows,darwin,linux,ios` | Niedrigste unterstützte Betriebssystemversion. |
 | `darwin.notarization` | `object` | nein |  | `{}` | `darwin` | Einstellungen für die macOS-Notarisierung. |
 | `darwin.notarization.api_key` | `string` | nein |  | `"signing/AuthKey.p8"` |  | Projektbezogene private .p8-Datei mit dem Team-API-Schlüssel für App Store Connect. Verwendet statt notarytool die portable Notary API; erfordert key_id und issuer_id. |
 | `darwin.notarization.credential` | `string` | nein |  | `"release-notary"` |  | Name des Apple-notarytool-Schlüsselbundprofils für die Notarisierung. |
 | `darwin.notarization.issuer_id` | `string` | nein |  | `"00000000-0000-0000-0000-000000000000"` |  | Aussteller-ID des App-Store-Connect-Teams für die API-Notarisierung. |
 | `darwin.notarization.key_id` | `string` | nein |  | `"ABCDEFGHIJ"` |  | ID des zu api_key gehörenden Team-API-Schlüssels für App Store Connect. |
-| `darwin.product_name` | `string` | nein |  | `"value"` | `windows,darwin,linux` | Menschenlesbarer Produktname. |
+| `darwin.product_name` | `string` | nein |  | `"value"` | `windows,darwin,linux` | Lesbarer Produktname. |
 | `darwin.signing` | `object` | nein |  | `{}` |  | Einstellungen für die Plattformsignierung. |
 | `darwin.signing.certificate` | `string` | nein |  | `"signing/developer-id.p12"` |  | Projektbezogene exportierte PKCS#12-Identität für die portable Signierung mit Go; weglassen, um eine Identität aus dem macOS-Schlüsselbund oder eine Ad-hoc-Signierung zu verwenden. |
 | `darwin.signing.credential` | `string` | nein |  | `"APPLE_SIGNING_PASSWORD"` |  | Name der Umgebungsvariable, die das Passwort der exportierten PKCS#12-Identität enthält; niemals das Passwort selbst. |
 | `darwin.signing.entitlements` | `string` | nein |  | `"signing/entitlements.plist"` |  | Projektbezogene Apple-Entitlements-Datei. |
 | `darwin.signing.identity` | `string` | nein |  | `"Developer ID Application: Example"` |  | macOS-Identität zum Signieren von Code aus dem Schlüsselbund; für die portable Ad-hoc-Signierung - verwenden oder ein exportiertes Zertifikat konfigurieren. |
 | `darwin.signing.key_alias` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
-| `darwin.signing.provisioning_profile` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
+| `darwin.signing.provisioning_profile` | `string` | nein |  | `""` |  | Wird vom Signiervorgang dieser Plattform nicht verwendet. |
 | `darwin.signing.thumbprint` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `darwin.signing.timestamp_server` | `string` | nein |  | `"https://timestamp.example.com"` |  | Zeitstempel-URL gemäß RFC 3161 für die portable Zertifikatsignierung; für notarisierte Zertifikatsignaturen erforderlich. |
 | `dev` | `object` | nein |  | `{}` |  | Einstellungen für Entwicklungs-Build und Dateiüberwachung. |
@@ -84,9 +86,9 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `dev.use_git_ignore` | `boolean` | nein | `true` | `true` |  | .gitignore-Regeln auf die Dateiüberwachung während der Entwicklung anwenden. |
 | `dev.watch` | `list(string)` | nein | `["**/*.go","wails.yaml"]` | `["**/*.go", "wails.yaml"]` |  | Einschlussmuster für die Entwicklungsüberwachung. |
 | `file_associations` | `map(object)` | nein |  | `{}` |  | Benannte Registrierungen für Dateizuordnungen. |
-| `file_associations["association"].description` | `string` | nein |  | `"value"` |  | Lesbare Beschreibung. |
+| `file_associations["association"].description` | `string` | nein |  | `"value"` |  | Menschenlesbare Beschreibung. |
 | `file_associations["association"].extensions` | `list(string)` | ja |  | `["example"]` |  | Von der Anwendung unterstützte Dateierweiterungen. |
-| `file_associations["association"].icon` | `string` | nein |  | `"assets/appicon.png"` |  | Projektbezogene benutzereigene Symboldatei. |
+| `file_associations["association"].icon` | `string` | nein |  | `"assets/appicon.png"` |  | Projektbezogene benutzereigene Icon-Datei. |
 | `file_associations["association"].mime_type` | `string` | nein |  | `"application/x-example"` |  | Für eine Dateizuordnung registrierter MIME-Typ. |
 | `file_associations["association"].name` | `string` | nein |  | `"value"` |  | Stabiler Projekt- oder Registrierungsname. |
 | `file_associations["association"].platforms` | `list(string)` | nein |  | `["windows", "darwin", "linux"]` |  | Plattformen, für die diese Registrierung gilt. |
@@ -103,7 +105,7 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `frontend.dev` | `list(string)` | nein | `["npm","run","dev"]` | `["npm","run","dev"]` |  | Befehl und Argumente für den Frontend-Entwicklungsserver. |
 | `frontend.directory` | `string` | nein | `frontend` | `"frontend"` |  | Projektrelatives Frontend-Quellverzeichnis. |
 | `frontend.disabled` | `boolean` | nein | `false` | `false` |  | Installation von Frontend-Abhängigkeiten, Generierung von Bindings und Erstellung des Frontends für reine Go-Projekte deaktivieren. |
-| `frontend.environment` | `map(string)` | nein | `{}` | `{RELEASE: "true"}` |  | Umgebungsvariablen, die diesem Vorgang hinzugefügt werden. |
+| `frontend.environment` | `map(string)` | nein | `{}` | `{RELEASE: "true"}` |  | Diesem Vorgang hinzugefügte Umgebungsvariablen. |
 | `frontend.install` | `list(string)` | nein | `["npm","install"]` | `["npm","install"]` |  | Befehl und Argumente zur Installation der Frontend-Abhängigkeiten. |
 | `frontend.output` | `string` | nein | `dist` | `"dist"` |  | Projektrelatives Ausgabeverzeichnis. |
 | `hooks` | `map(object)` | nein |  | `{}` |  | Benannte Hooks für den Build-Lebenszyklus. |
@@ -113,19 +115,20 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `hooks["phase"].outputs` | `list(string)` | nein | `[]` | `["generated/version.go"]` |  | Projektrelative Dateien oder Verzeichnisse, die vollständig von einem zwischengespeicherten Hook erzeugt werden. |
 | `hooks["phase"].script` | `string` | ja |  | `"scripts/generate-version.sh"` |  | Projektrelatives ausführbares Skript, das direkt und ohne Shell-Befehlszeichenfolge aufgerufen wird. |
 | `ios` | `object` | nein |  | `{}` |  | iOS-Plattformeinstellungen. |
-| `ios.assets_car` | `string` | nein |  | `"build/Assets.car"` | `darwin,ios` | Kompilierter Apple-Asset-Katalog im Besitz des Benutzers. |
+| `ios.assets_car` | `string` | nein |  | `"build/Assets.car"` | `darwin,ios` | Benutzereigener kompilierter Apple-Asset-Katalog. |
 | `ios.background_modes` | `list(string)` | nein |  | `["fetch"]` | `ios` | iOS-Modi für die Ausführung im Hintergrund. |
-| `ios.build_number` | `integer` | nein |  | `1` | `windows,darwin,linux,ios` | Buildnummer der Plattform. |
+| `ios.build_number` | `integer` | nein |  | `1` | `windows,darwin,linux,ios` | Plattform-Buildnummer. |
 | `ios.bundle_id` | `string` | nein |  | `"com.example.app"` | `ios` | iOS-Bundle-ID. |
 | `ios.capabilities` | `list(string)` | nein |  | `["internetClient"]` | `windows,darwin,linux,ios` | Von der Anwendung angeforderte native Plattformfunktionen. |
-| `ios.cf_bundle_icon_name` | `string` | nein |  | `"AppIcon"` | `darwin,ios` | Name des Symbolsatzes im Apple-Asset-Katalog. |
+| `ios.cf_bundle_icon_name` | `string` | nein |  | `"AppIcon"` | `darwin,ios` | Name des Icon-Sets im Apple-Asset-Katalog. |
 | `ios.comments` | `string` | nein |  | `"value"` | `ios,android` | Zusätzliche Kommentare zu den Paketmetadaten. |
 | `ios.company` | `string` | nein |  | `"value"` | `ios,android` | Name des Unternehmens oder der Organisation. |
 | `ios.display_name` | `string` | nein |  | `"Example App"` | `ios,android` | Von der mobilen Plattform angezeigter Name. |
-| `ios.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektrelative Symboldatei im Besitz des Benutzers. |
+| `ios.formats` | `list(string)` | nein |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artefaktformate, die für dieses Profilziel oder von wails3 package für diese Plattform erzeugt werden. |
+| `ios.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektrelative, benutzereigene Symboldatei. |
 | `ios.info_plist` | `string` | nein |  | `"assets/Info.plist"` | `darwin,ios` | Benutzereigene Apple-Datei Info.plist. |
 | `ios.minimum_version` | `string` | nein |  | `"12.0"` | `windows,darwin,linux,ios` | Mindestens unterstützte Betriebssystemversion. |
-| `ios.signing` | `object` | nein |  | `{}` |  | Signierungseinstellungen der Plattform. |
+| `ios.signing` | `object` | nein |  | `{}` |  | Einstellungen für die Plattformsignierung. |
 | `ios.signing.certificate` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `ios.signing.credential` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `ios.signing.entitlements` | `string` | nein |  | `"signing/entitlements.plist"` |  | Projektrelative Apple-Entitlements-Datei. |
@@ -135,11 +138,12 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `ios.signing.thumbprint` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `ios.signing.timestamp_server` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `linux` | `object` | nein |  | `{}` |  | Linux-Plattformeinstellungen. |
-| `linux.build_number` | `integer` | nein |  | `1` | `windows,darwin,linux,ios` | Plattform-Buildnummer. |
+| `linux.build_number` | `integer` | nein |  | `1` | `windows,darwin,linux,ios` | Buildnummer der Plattform. |
 | `linux.capabilities` | `list(string)` | nein |  | `["internetClient"]` | `windows,darwin,linux,ios` | Von der Anwendung angeforderte native Plattformfunktionen. |
 | `linux.desktop_entry` | `string` | nein |  | `"assets/app.desktop"` | `linux` | Benutzereigene Linux-Desktop-Entry-Datei. |
+| `linux.formats` | `list(string)` | nein |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artefaktformate, die für dieses Profilziel oder von wails3 package für diese Plattform erzeugt werden. |
 | `linux.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektrelative, benutzereigene Symboldatei. |
-| `linux.identifier` | `string` | nein |  | `"com.example.app"` | `windows,darwin,linux` | Anwendungsbezeichner in umgekehrter Domänenschreibweise. |
+| `linux.identifier` | `string` | nein |  | `"com.example.app"` | `windows,darwin,linux` | Anwendungskennung in umgekehrter Domainnotation. |
 | `linux.minimum_version` | `string` | nein |  | `"12.0"` | `windows,darwin,linux,ios` | Unterstützte Mindestversion des Betriebssystems. |
 | `linux.product_name` | `string` | nein |  | `"value"` | `windows,darwin,linux` | Menschenlesbarer Produktname. |
 | `linux.signing` | `object` | nein |  | `{}` |  | Signierungseinstellungen der Plattform. |
@@ -155,14 +159,18 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `packages["format"].background` | `string` | nein |  | `"assets/dmg-background.png"` | `dmg` | Benutzereigenes DMG-Hintergrundbild. |
 | `packages["format"].categories` | `list(string)` | nein |  | `["Development"]` | `appimage` | Kategorien des Desktop-Menüs. |
 | `packages["format"].checksum` | `boolean` | nein |  | `true` | `appimage` | Neben dem AppImage eine SHA-256-Prüfsumme veröffentlichen. |
+| `packages["format"].compression` | `string` | nein |  | `"lzma"` | `nsis` | NSIS-Komprimierung: zlib, bzip2 oder lzma. Standardwert ist zlib, der NSIS-eigene Standardwert. |
 | `packages["format"].defines` | `map(string)` | nein |  | `{KEY: value}` | `nsis` | Wörtliche benutzerdefinierte NSIS-Präprozessordefinitionen; Wails-eigene Namen sind reserviert. |
 | `packages["format"].dependencies` | `list(string)` | nein |  | `["libgtk-4-1"]` | `deb,rpm,archlinux,void` | Abhängigkeiten nativer Pakete. |
 | `packages["format"].desktop_entry` | `string` | nein |  | `"assets/app.desktop"` | `appimage` | Benutzereigene Linux-Desktop-Entry-Datei. |
 | `packages["format"].file_icon` | `string` | nein |  | `"assets/file.icns"` | `dmg` | Benutzereigenes Symbol für die DMG-Datei. |
 | `packages["format"].files` | `map(string)` | nein |  | `{License.pdf: LICENSE.pdf}` | `dmg` | Benutzereigene Dateien, die nach Zielname geordnet in das DMG kopiert werden. |
 | `packages["format"].gtk_version` | `integer` | nein |  | `1` | `appimage` | GTK-Laufzeitprofil: 3 oder 4. Standardmäßig werden die Build-Tags der ausführbaren GUI-Datei einschließlich der Begleitprogramme verwendet; importierte CGo-Bibliotheken müssen damit übereinstimmen. |
-| `packages["format"].icon` | `string` | nein |  | `"assets/appicon.png"` | `appimage` | Projektbezogene Symboldatei im Besitz des Benutzers. |
+| `packages["format"].icon` | `string` | nein |  | `"assets/appicon.png"` | `appimage` | Projektbezogene benutzereigene Symboldatei. |
+| `packages["format"].install_directory` | `string` | nein |  | `"Acme\\Notes"` | `nsis` | NSIS-Standardinstallationsordner unter Program Files oder – abhängig von install_scope – im Programs-Ordner des Benutzers. |
 | `packages["format"].install_scope` | `string` | nein |  | `"user"` | `nsis` | NSIS-Installationsbereich. |
+| `packages["format"].language` | `string` | nein |  | `"Welsh"` | `nsis` | Sprache des NSIS-Installationsprogramms: der Name einer der NSIS-Sprachdateien. |
+| `packages["format"].license` | `string` | nein |  | `"build/windows/eula.txt"` | `nsis` | Projektbezogene .txt- oder .rtf-Lizenzdatei, deren Annahme das NSIS-Installationsprogramm verlangt. |
 | `packages["format"].maintainer` | `string` | nein |  | `"Example <release@example.com>"` | `deb,rpm,archlinux,void` | Betreuer des nativen Linux-Pakets. |
 | `packages["format"].manifest` | `string` | nein |  | `"assets/manifest.xml"` | `msix` | Projektbezogenes benutzereigenes Plattform- oder Paketmanifest. |
 | `packages["format"].post_install` | `string` | nein |  | `"packaging/postinstall.sh"` | `deb,rpm,archlinux,void` | Projektbezogenes Linux-Skript zur Nachinstallation. |
@@ -173,33 +181,36 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `packages["format"].runtime_path` | `string` | nein |  | `"value"` | `appimage` | Projektbezogene ELF-Laufzeitdatei vom AppImage-Typ 2; standardmäßig wird die festgelegte, per Prüfsumme verifizierte Laufzeit für das Zielsystem heruntergeladen. |
 | `packages["format"].runtime_root` | `string` | nein |  | `"value"` | `appimage` | Projektbezogenes Root-Dateisystem des Linux-Zielsystems mit GTK-/WebKit-Bibliotheken und kompilierten Ressourcen-Caches; standardmäßig wird das Root-Dateisystem des Linux-Hosts verwendet. |
 | `packages["format"].section` | `string` | nein |  | `"utils"` | `deb,rpm,archlinux,void` | Repository-Abschnitt des Linux-Pakets. |
+| `packages["format"].shortcuts` | `string` | nein |  | `"start_menu"` | `nsis` | NSIS-Verknüpfungen: both, start_menu, desktop oder none. Standardwert ist both. |
 | `packages["format"].template` | `string` | nein |  | `"packaging/package.tmpl"` | `nsis,dmg,deb,rpm,archlinux` | Vollständiger benutzereigener Ersatz für die Paketvorlage. |
 | `packages["format"].update_info` | `string` | nein |  | `"value"` | `appimage` | AppImage-Zeichenfolge mit Aktualisierungsinformationen; erzeugt in Go eine passende zsync-Begleitdatei. |
 | `packages["format"].volume_icon` | `string` | nein |  | `"assets/volume.icns"` | `dmg` | Benutzereigenes DMG-Volumesymbol. |
+| `packages["format"].webview2` | `string` | nein |  | `"skip"` | `nsis` | NSIS-Behandlung von WebView2: install richtet die Runtime per Bootstrap ein, wenn sie fehlt; skip lässt sie weg. Standardwert ist install. Ein natives Projekt hat keine Webview. |
 | `packages["format"].window_height` | `integer` | nein |  | `1` | `dmg` | Höhe des DMG-Finder-Fensters in Pixeln. |
 | `packages["format"].window_width` | `integer` | nein |  | `1` | `dmg` | Breite des DMG-Finder-Fensters in Pixeln. |
 | `profiles` | `map(object)` | nein |  | `{}` |  | Benannte Produktions-Buildprofile. |
-| `profiles["profile"].targets` | `map(object)` | ja |  | `{}` |  | Benannte zielbezogene Überschreibungen. |
+| `profiles["profile"].targets` | `map(object)` | ja |  | `{}` |  | Benannte Zielüberschreibungen. |
 | `profiles["profile"].targets["target"].destination` | `string` | nein |  | `"device"` |  | Ziel für den mobilen Build. |
-| `profiles["profile"].targets["target"].formats` | `list(string)` | nein |  | `["nsis"]` |  | Für dieses Profilziel erzeugte Artefaktformate. |
+| `profiles["profile"].targets["target"].formats` | `list(string)` | nein |  | `["nsis"]` |  | Artefaktformate, die für dieses Profilziel oder von wails3 package für diese Plattform erzeugt werden. |
 | `profiles["profile"].targets["target"].notarize` | `boolean` | nein |  | `true` |  | Das erzeugte Artefakt notarisieren. |
 | `profiles["profile"].targets["target"].sign` | `boolean` | nein |  | `true` |  | Das erzeugte Artefakt signieren. |
 | `project` | `object` | ja |  | `{}` |  | Projektidentität und Metadaten. |
 | `project.binary_name` | `string` | nein | `$project.name.slug` | `"my-app"` |  | Basisname der nativen ausführbaren Datei. |
-| `project.build_number` | `integer` | nein | `1` | `1` |  | Plattform-Buildnummer. |
+| `project.build_number` | `integer` | nein | `1` | `1` |  | Buildnummer der Plattform. |
 | `project.comments` | `string` | nein |  | `"value"` |  | Zusätzliche Kommentare zu den Paketmetadaten. |
-| `project.commit_symbol` | `string` | nein |  | `"value"` |  | Vollqualifizierte Go-Zeichenfolgenvariable, die über Linker-Flags die Git-Revision der Anwendung erhält. |
+| `project.commit_symbol` | `string` | nein |  | `"value"` |  | Vollqualifizierte Go-Stringvariable, die über Linker-Flags die Git-Revision der Anwendung erhält. |
 | `project.company` | `string` | nein |  | `"value"` |  | Name des Unternehmens oder der Organisation. |
 | `project.copyright` | `string` | nein |  | `"value"` |  | In Artefakte eingebetteter Urheberrechtsvermerk. |
-| `project.description` | `string` | nein |  | `"value"` |  | Menschenlesbare Beschreibung. |
+| `project.description` | `string` | nein |  | `"value"` |  | Lesbare Beschreibung. |
 | `project.icon` | `string` | nein |  | `"assets/appicon.png"` |  | Projektrelative, benutzereigene Symboldatei. |
-| `project.identifier` | `string` | ja |  | `"com.example.app"` |  | Anwendungskennung in umgekehrter Domänenschreibweise. |
-| `project.kind` | `string` | nein | `gui` | `"gui"` |  | Art der ausführbaren Datei: gui, cli oder server; Begleitprogramme verwenden standardmäßig cli. |
+| `project.identifier` | `string` | ja |  | `"com.example.app"` |  | Anwendungsbezeichner in umgekehrter Domänenschreibweise. |
+| `project.kind` | `string` | nein | `gui` | `"gui"` |  | Art der ausführbaren Datei: gui, cli oder server; für Begleitprogramme ist cli der Standardwert. |
 | `project.name` | `string` | ja |  | `"value"` |  | Stabiler Projekt- oder Registrierungsname. |
-| `project.package` | `string` | nein | `.` | `"."` |  | Projektbezogenes Verzeichnis, das genau ein Go-Hauptpaket enthält. |
+| `project.native` | `boolean` | nein | `false` | `false` |  | Die Anwendung wird vom Wails-Toolkit dargestellt und hat kein Web-Frontend. Wake erfordert daher keine explizite Aktivierung, erzeugt Views und signiert die macOS-App ad hoc. |
+| `project.package` | `string` | nein | `.` | `"."` |  | Projektrelatives Verzeichnis, das genau ein Go-main-Paket enthält. |
 | `project.product_name` | `string` | ja |  | `"value"` |  | Menschenlesbarer Produktname. |
 | `project.supported_platforms` | `list(string)` | nein |  | `["linux"]` |  | Von diesem Projekt unterstützte Plattformen; eine leere Liste erlaubt alle Plattformen. |
-| `project.upx_level` | `integer` | nein | `0` | `0` |  | Optionale Kompressionsstufe für UPX: 0 deaktiviert die Komprimierung, zulässig sind außerdem 1 bis 9; unter macOS und während der Entwicklung wird die Komprimierung übersprungen. |
+| `project.upx_level` | `integer` | nein | `0` | `0` |  | Optionale UPX-Kompressionsstufe: 0 deaktiviert oder 1 bis 9; wird unter macOS und während der Entwicklung übersprungen. |
 | `project.version` | `string` | nein |  | `"value"` |  | Manifest- oder Anwendungsversion. |
 | `project.version_file` | `string` | nein |  | `"value"` |  | Go-Quelldatei, in der die Anwendungsversion deklariert ist; wird zusammen mit version_symbol verwendet. |
 | `project.version_symbol` | `string` | nein |  | `"value"` |  | Statische Go-Stringdeklaration, die anstelle der literalen Projektversion verwendet wird. |
@@ -208,10 +219,10 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `protocols["scheme"].platforms` | `list(string)` | nein |  | `["windows", "darwin", "linux"]` |  | Plattformen, für die diese Registrierung gilt. |
 | `run` | `object` | nein |  | `{}` |  | Standardeinstellungen für den Anwendungsstart. |
 | `run.args` | `list(string)` | nein |  | `["value"]` |  | Anwendungsargumente, die ohne Shell-Erweiterung übergeben werden. |
-| `run.environment` | `map(string)` | nein |  | `{RELEASE: "true"}` |  | Dieser Operation hinzugefügte Umgebungsvariablen. |
+| `run.environment` | `map(string)` | nein |  | `{RELEASE: "true"}` |  | Diesem Vorgang hinzugefügte Umgebungsvariablen. |
 | `run.tags` | `list(string)` | nein |  | `["value"]` |  | Zusätzliche Go-Build-Tags. |
-| `targets` | `map(object)` | nein |  | `{}` |  | Benannte Zielüberschreibungen. |
-| `targets["target"].build_number` | `integer` | nein |  | `1` |  | Plattform-Buildnummer. |
+| `targets` | `map(object)` | nein |  | `{}` |  | Benannte zielbezogene Überschreibungen. |
+| `targets["target"].build_number` | `integer` | nein |  | `1` |  | Buildnummer der Plattform. |
 | `targets["target"].compiler_flags` | `list(string)` | nein |  | `["all=-l"]` |  | Zusätzliche Go-Compiler-Flags. |
 | `targets["target"].dev` | `object` | nein |  | `{}` |  | Einstellungen für Entwicklungs-Builds und den Datei-Watcher. |
 | `targets["target"].dev.args` | `list(string)` | nein |  | `["value"]` |  | Argumente für die Entwicklungsanwendung, die ohne Shell-Erweiterung übergeben werden; auf Desktopplattformen und iOS unterstützt. Android erfordert eine leere Liste. |
@@ -222,25 +233,26 @@ Die Felder werden anhand ihrer Schemapfade aufgeführt. Benannte Maps verwenden 
 | `targets["target"].obfuscated` | `boolean` | nein |  | `true` |  | Go-Code mit garble verschleiern. |
 | `targets["target"].run` | `object` | nein |  | `{}` |  | Standardeinstellungen für den Anwendungsstart. |
 | `targets["target"].run.args` | `list(string)` | nein |  | `["value"]` |  | Anwendungsargumente, die ohne Shell-Erweiterung übergeben werden. |
-| `targets["target"].run.environment` | `map(string)` | nein |  | `{RELEASE: "true"}` |  | Umgebungsvariablen, die diesem Vorgang hinzugefügt werden. |
+| `targets["target"].run.environment` | `map(string)` | nein |  | `{RELEASE: "true"}` |  | Dieser Operation hinzugefügte Umgebungsvariablen. |
 | `targets["target"].run.tags` | `list(string)` | nein |  | `["value"]` |  | Zusätzliche Go-Build-Tags. |
 | `targets["target"].tags` | `list(string)` | nein |  | `["value"]` |  | Zusätzliche Go-Build-Tags. |
 | `targets["target"].toolchain` | `string` | nein |  | `"auto"` |  | Richtlinie für die Compiler-Toolchain dieses Ziels. |
 | `version` | `integer` | ja |  | `3` |  | Schemaversion des Wails-Manifests; dies muss das erste Feld sein. |
 | `windows` | `object` | nein |  | `{}` |  | Plattformeinstellungen für Windows. |
-| `windows.build_number` | `integer` | nein |  | `1` | `windows,darwin,linux,ios` | Buildnummer der Plattform. |
+| `windows.build_number` | `integer` | nein |  | `1` | `windows,darwin,linux,ios` | Plattform-Buildnummer. |
 | `windows.capabilities` | `list(string)` | nein |  | `["internetClient"]` | `windows,darwin,linux,ios` | Von der Anwendung angeforderte native Plattformfunktionen. |
-| `windows.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektbezogene benutzereigene Symboldatei. |
+| `windows.formats` | `list(string)` | nein |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artefaktformate, die für dieses Profilziel oder von wails3 package für diese Plattform erzeugt werden. |
+| `windows.icon` | `string` | nein |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Projektrelative Symboldatei im Besitz des Benutzers. |
 | `windows.identifier` | `string` | nein |  | `"com.example.app"` | `windows,darwin,linux` | Anwendungskennung in umgekehrter Domainnotation. |
-| `windows.manifest` | `string` | nein |  | `"assets/manifest.xml"` | `windows,android` | Projektbezogenes, benutzereigenes Plattform- oder Paketmanifest. |
-| `windows.minimum_version` | `string` | nein |  | `"12.0"` | `windows,darwin,linux,ios` | Niedrigste unterstützte Betriebssystemversion. |
-| `windows.product_name` | `string` | nein |  | `"value"` | `windows,darwin,linux` | Lesbarer Produktname. |
+| `windows.manifest` | `string` | nein |  | `"assets/manifest.xml"` | `windows,android` | Projektrelatives, benutzereigenes Plattform- oder Paketmanifest. |
+| `windows.minimum_version` | `string` | nein |  | `"12.0"` | `windows,darwin,linux,ios` | Mindestens unterstützte Betriebssystemversion. |
+| `windows.product_name` | `string` | nein |  | `"value"` | `windows,darwin,linux` | Menschenlesbarer Produktname. |
 | `windows.publisher` | `string` | nein |  | `"CN=Example"` | `windows` | Herausgeberidentität des Windows-Pakets. |
 | `windows.signing` | `object` | nein |  | `{}` |  | Signierungseinstellungen der Plattform. |
 | `windows.signing.certificate` | `string` | nein |  | `"signing/windows.pfx"` |  | Projektbezogene exportierte RSA-PFX-Identität für die portable PE-/MSIX-Signierung auf jedem Desktop-Host. AES/PBKDF2 und 3DES werden unterstützt; das native Windows SignTool verarbeitet RC2-Exporte. Alternativ einen Fingerabdruck konfigurieren. |
 | `windows.signing.credential` | `string` | nein |  | `"WINDOWS_SIGNING_PASSWORD"` |  | Name der Umgebungsvariablen, die das Kennwort des PFX-Zertifikats enthält; niemals das Kennwort selbst. |
-| `windows.signing.entitlements` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
-| `windows.signing.identity` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
+| `windows.signing.entitlements` | `string` | nein |  | `""` |  | Wird vom Signiervorgang dieser Plattform nicht verwendet. |
+| `windows.signing.identity` | `string` | nein |  | `""` |  | Wird vom Signiervorgang dieser Plattform nicht verwendet. |
 | `windows.signing.key_alias` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `windows.signing.provisioning_profile` | `string` | nein |  | `""` |  | Wird vom Signierungsvorgang dieser Plattform nicht verwendet. |
 | `windows.signing.thumbprint` | `string` | nein |  | `"0123456789ABCDEF"` |  | Fingerabdruck eines Zertifikats im Windows-Zertifikatspeicher; erfordert Windows mit SignTool. |

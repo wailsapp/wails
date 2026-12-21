@@ -152,10 +152,10 @@
     },
     "b0011-text-01": {
       "sourceHash": "595ac4eb2e6edbdfa87b61a066fdf2023749ba7550c21a3c0c6d1780ed8b0a38",
-      "targetHash": "f3a5a7185632118cb8aa30ea482999527cba175eb4566a804c981b73f2488097",
+      "targetHash": "f59f9d8c74874ec8a509b3be4245e681679b099ce9a5ffa55ba82d1eeca1e2a7",
       "machineHash": "f3a5a7185632118cb8aa30ea482999527cba175eb4566a804c981b73f2488097",
       "machineText": "이 미리 보기가 포함된 CLI 및 프레임워크 리비전을 사용하십시오. 안정 버전 `v3.0.0` CLI를 설치해도 여기에서 설명하는 Wake 프로젝트 생성 화면은 추가되지 않습니다. 다음 명령은 [PR #6531](https://github.com/wailsapp/wails/pull/6531)의 미리 보기 리비전을 고정합니다.",
-      "status": "machine-translated",
+      "status": "conflict",
       "sourcePreview": "Use a CLI and framework revision that include this preview. Installing the stable `v3.0.0` CLI does …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -164,10 +164,10 @@
     },
     "b0012-text-01": {
       "sourceHash": "ac7de44b429e0b2fdf7190e21f36b2db7f1c9174597f6fb6af86bf515f5b16fe",
-      "targetHash": "eed28d735b8acc7f730a662c01cb80baf3e8a91eddb9c3fe1301578a51f24b8b",
+      "targetHash": "04895454127e0fa6dec65bd3c996766ffbaeebee781d6b3e3bcfad49c7b2ba46",
       "machineHash": "eed28d735b8acc7f730a662c01cb80baf3e8a91eddb9c3fe1301578a51f24b8b",
       "machineText": "Go 실행 파일 디렉터리가 `PATH`에 포함되어 있는지 확인하십시오. 자세한 내용은 [설치 가이드](/getting-started/installation/)에서 설명합니다. 이 튜토리얼의 뒷부분에서는 애플리케이션의 Go 종속성도 같은 리비전으로 고정합니다. 더 새로운 미리 보기를 테스트할 때는 두 리비전 인수를 함께 업데이트하십시오.",
-      "status": "machine-translated",
+      "status": "conflict",
       "sourcePreview": "Make sure the Go executable directory is on `PATH`; the [installation guide](/getting-started/instal…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -1687,16 +1687,16 @@
       "updatedAt": "2026-11-01T05:56:07Z"
     },
     "fm-title": {
-      "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineText": "Wake",
+      "sourceHash": "c3d721a180f192ecdc3c529d7766c76143dd5f469517d27ce77587b48f2ca340",
+      "targetHash": "c22a9668adefa9d105a55744b79e3a5602534407dc0910f13bc3572190b41b25",
+      "machineHash": "c22a9668adefa9d105a55744b79e3a5602534407dc0910f13bc3572190b41b25",
+      "machineText": "Wake 시작하기",
       "status": "machine-translated",
-      "sourcePreview": "Wake",
+      "sourcePreview": "Get started with Wake",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:07Z"
+      "updatedAt": "2026-12-21T23:35:07Z"
     }
   }
 }

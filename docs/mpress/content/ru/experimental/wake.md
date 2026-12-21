@@ -1,5 +1,5 @@
 ---
-title: "Wake"
+title: "Начало работы с Wake"
 description: "Создайте свой первый проект Wake, пройдите мастер создания проекта, соберите и запустите его, а также перенесите существующий проект с Taskfile."
 slug: "experimental/wake"
 sourcePath: "experimental/wake.md"

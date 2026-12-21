@@ -6,7 +6,7 @@ sourcePath: "experimental/index.md"
 ---
 
 @note{type="caution" title="这里有实验性功能"}
-本节中的所有内容从定义上来说都是实验性的。这些功能需要主动启用，默认处于关闭状态，并且可能在不同版本之间改变形式、重命名，甚至被完全移除。如果尚未做好应对频繁变更的准备，请勿将它们用于关键功能。
+顾名思义，本节中的所有内容都是实验性功能。这里的大多数功能都需要选择启用，且默认关闭；它们都可能在不同版本之间改变形态、重命名，甚至被彻底移除。除非已准备好应对频繁变动，否则不要用它们构建任何关键功能。
 
 @end
 
@@ -16,7 +16,7 @@ Wails 公开发布实验性功能。我们认为某个想法很有前景，值�
 
 这意味着本节中的所有内容都具有以下特点：
 
-- <strong>需要主动启用。</strong>实验性功能绝不会改变`wails3`的默认行为。你需要有意启用它们（通常通过环境变量或构建标志）；关闭它们后，现有工作流不会发生任何变化。
+- <strong>需要选择启用。</strong>实验性功能绝不会改变`wails3`的默认行为。你需要有意启用它们（通常使用环境变量或构建标志）；关闭时，现有工作流不会有任何变化。要选择启用 FluidUI，可以基于 FluidUI 模板创建项目，或使用`WAILS_EXP_FLUIDUI=1`。Constructor 是个例外：`wails3 constructor`无需上述任一方式即可使用，运行它就表示选择启用。请参阅[启用](/experimental/fluidui/#turn-it-on)。
 - <strong>它可能不会保留下来。</strong>有些实验性功能会成为稳定功能，另一些则可能被彻底重做或弃用。相比只发布我们已完全确定的功能，我们更愿意公开尝试并快速学习。
 - <strong>API 尚未冻结。</strong>在实验性功能逐步成形的过程中，其名称、标志、默认值和行为可能随版本变化。发布说明会明确指出这些变更，但不要期待稳定功能所具备的稳定性保证。
 
@@ -28,7 +28,7 @@ Wails 公开发布实验性功能。我们认为某个想法很有前景，值�
 - 它是否更快、更清晰或更好用，还是不值得切换？
 - 要满足哪些条件，你才会默认使用它？
 
-最有用的反馈应当具体说明：你运行了什么、预期结果是什么，以及实际发生了什么。每项实验性功能在 GitHub Discussions 的**实验性功能**类别中都有自己的讨论帖：
+最有用的反馈应当具体说明：你运行了什么、预期结果是什么、实际发生了什么。GitHub Discussions 的**实验**类别中为每项实验都设有单独的讨论帖。
 
 @container{display="grid" columns="2" gap="1rem"}
 @linkcard{title="实验性功能讨论" href="https://github.com/wailsapp/wails/discussions/categories/experiments" description="找到你所用实验性功能的讨论帖，告诉我们使用效果如何、哪里出了问题或还缺少什么。"}
@@ -37,6 +37,8 @@ Wails 公开发布实验性功能。我们认为某个想法很有前景，值�
 ## 当前实验性功能
 
 @container{display="grid" columns="2" gap="1rem"}
+@linkcard{title="FluidUI" href="/experimental/fluidui/" description="使用 Go 构建无需 Web 前端的原生桌面应用程序。界面由单个 Go 文件定义，通过 GPU 绘制，并且 AI 智能体可以查看和操控它。"}
+@linkcard{title="Constructor" href="/experimental/constructor/" description="基于 FluidUI 工具包以可视化方式布局视图、将其连接到 Go，并构建和打包应用程序。"}
 @linkcard{title="Wake" href="/experimental/wake/" description="试用原生 YAML 构建系统：在一个向导中创建并配置项目、构建并打包项目，或审查从 Taskfile 进行的单向迁移。"}
 @linkcard{title="无 CGO 构建" href="/experimental/#cgo-free-builds-purego" description="使用 CGO_ENABLED=0 构建 macOS 和 Linux 应用：无需 C 工具链，也无需 Docker 即可交叉编译。可通过 WAILS_PUREGO=1 或 purego 构建标签启用。"}
 @linkcard{title="LLM 控制（MCP）" href="/guides/mcp-service/" description="内置的 Model Context Protocol 服务器，让 LLM 智能体能够检查、测试和操控正在运行的 Wails 应用；无需用户代码，通过构建标签启用。"}

@@ -1,5 +1,5 @@
 ---
-title: "YAML 构建"
+title: "使用 wails.yaml 配置构建"
 description: "使用一个 wails.yaml 文件配置并运行实验性 Wails v3 原生构建系统。"
 sidebar:
   order: 2
@@ -99,6 +99,10 @@ wails3 build --targets darwin/universal --formats dmg
 ```
 
 第二条命令会合并两种 macOS 架构，并使用 Go 创建未签名的 DMG。它可以在任何受支持的桌面主机上运行。
+
+iOS 和 Android 始终使用 cgo 构建，因此还要为手机构建的项目应改为在 `targets:` 下每个桌面目标的 `environment` 中设置
+`CGO_ENABLED: "0"`，例如 `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`。
+目标的环境会替换构建环境。
 
 系统会分别为每个可执行文件选择解析后的模式。声明的`build.environment.CGO_ENABLED`、目标环境或二进制文件环境会覆盖调用命令的终端中的值。否则，显式选择的`purego`标签、CLI/服务器程序或 Windows 目标默认为`0`；macOS 和 Linux GUI 程序默认为`1`。`--plan --json`会报告每个可执行文件解析后的编译器、CGo 模式和标签。交叉编译会创建目标文件；运行不兼容的桌面目标仍需使用相应的宿主机。
 
@@ -412,7 +416,11 @@ wails3 eject
 
 ## 兼容期
 
-`wails3 package`和`wails3 sign`是同一规划器的已弃用别名；新的自动化流程应使用带配置文件或格式的`wails3 build`。推出过程受版本发布约束：首个版本将 YAML 设为新建项目的默认路径，下一个版本会针对旧版 Taskfile 路由发出警告，再下一个版本则会移除 Taskfile 执行功能及这些别名。每次过渡都要求相应版本的原生主机验收矩阵全部通过。
+`wails3 package` 和 `wails3 sign` 是同一规划器的已弃用别名；
+新的自动化应使用带配置方案或格式的 `wails3 build`。[FluidUI](/experimental/fluidui/) 项目是例外：在这种项目中，`wails3 package`
+会生成 `wails.yaml` 为此计算机列出的格式，而 `wails3 sign` 会对它们签名。推广受发布门控：首个版本将 YAML 设为新项目的默认路径，下一个版本会对旧版 Taskfile 路由发出警告，再下一个版本会移除 Taskfile
+执行及这些别名。每次过渡都要求该版本的原生主机
+验收矩阵全部通过。
 
 有关每个字段、类型、默认值和适用规则，请参阅生成的[`wails.yaml`字段参考](/reference/wails-yaml-fields/)。
 

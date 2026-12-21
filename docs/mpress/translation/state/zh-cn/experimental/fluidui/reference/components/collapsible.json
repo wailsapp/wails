@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "0a47e2a40f9bceff2341",
+  "sourceFile": "experimental/fluidui/reference/components/collapsible.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineText": "示例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "45befd840b1f80f987dc7db2afdecd1f93b0b77da069ded73e7eb24ce1af26aa",
+      "machineHash": "45befd840b1f80f987dc7db2afdecd1f93b0b77da069ded73e7eb24ce1af26aa",
+      "machineText": "以上图片由这段代码绘制。它返回一个`Element`，你可以将其放在窗口树中任何接受该类型的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "ff5f6343d2f054da841a6f894f07d0972d99db1444e092475d4b5dc3b73d716b",
+      "targetHash": "ff5f6343d2f054da841a6f894f07d0972d99db1444e092475d4b5dc3b73d716b",
+      "machineHash": "ff5f6343d2f054da841a6f894f07d0972d99db1444e092475d4b5dc3b73d716b",
+      "machineText": "NewCollapsible",
+      "status": "machine-translated",
+      "sourcePreview": "NewCollapsible",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "9a3f615b9c8a01d68ce365d72e7393d0c321c1cf73c3a70220cf7b68faf24cd0",
+      "targetHash": "9a3f615b9c8a01d68ce365d72e7393d0c321c1cf73c3a70220cf7b68faf24cd0",
+      "machineHash": "9a3f615b9c8a01d68ce365d72e7393d0c321c1cf73c3a70220cf7b68faf24cd0",
+      "machineText": "NewCollapsibleContent",
+      "status": "machine-translated",
+      "sourcePreview": "NewCollapsibleContent",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "4bbe2f73db48685acbf1e6b5ce72bb87af46541eec02ef2e10b3079fe7d69bd0",
+      "targetHash": "4bbe2f73db48685acbf1e6b5ce72bb87af46541eec02ef2e10b3079fe7d69bd0",
+      "machineHash": "4bbe2f73db48685acbf1e6b5ce72bb87af46541eec02ef2e10b3079fe7d69bd0",
+      "machineText": "CollapsibleProps",
+      "status": "machine-translated",
+      "sourcePreview": "CollapsibleProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "274ea41ce66f19fd45967a3cfefe18476cb4f0e02d2f333e88e474f13d288985",
+      "targetHash": "fc419415b485c6081c382db3c7498e7bb4d0c46c2bb5ed2052f908f312776a55",
+      "machineHash": "fc419415b485c6081c382db3c7498e7bb4d0c46c2bb5ed2052f908f312776a55",
+      "machineText": "要在终端中阅读此 API，请运行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCollapsible`，并使用上述任意名称。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCollapsible`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "fm-description": {
+      "sourceHash": "8184e4297db2f217e194e85072e74bf5916d132cfac8fb1e0ff3d1244cb3dfac",
+      "targetHash": "3e840011c0346fda20ca3a4df28a47cbe265efb493e0411b3f4ddf97ea313ca0",
+      "machineHash": "3e840011c0346fda20ca3a4df28a47cbe265efb493e0411b3f4ddf97ea313ca0",
+      "machineText": "按下触发控件时，折叠面板会显示或隐藏一块内容。隐藏期间，内容会保留其状态，例如已输入的文本。",
+      "status": "machine-translated",
+      "sourcePreview": "A collapsible shows or hides one region of content when its trigger is pressed. The content keeps it…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "fm-title": {
+      "sourceHash": "d4a5d5f8fd9b6852e953f43a773db9e4f4387c65cb7970cd6c06f0d9f340a388",
+      "targetHash": "24cc7160a77a7e1090dc22104974e3e2ee8d1530359eb9de05c9782d751ad09e",
+      "machineHash": "24cc7160a77a7e1090dc22104974e3e2ee8d1530359eb9de05c9782d751ad09e",
+      "machineText": "折叠面板",
+      "status": "machine-translated",
+      "sourcePreview": "Collapsible",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "df4d4d47cbac8b885b372d066a5a0a505c16baf95f356cd94d8be0c281b53cba",
+      "targetHash": "ca9bb8688945836697ca056d5c18506536f8d66b75a50b8b91776b8dd884aeef",
+      "machineHash": "ca9bb8688945836697ca056d5c18506536f8d66b75a50b8b91776b8dd884aeef",
+      "machineText": "一个标有“显示已更改文件”并带有展开图标的轮廓按钮，其下方是一个已展开的列表，其中包含三个文件名",
+      "status": "machine-translated",
+      "sourcePreview": "An outlined button labelled Show changed files with an expand icon, and below it an open list of thr…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "df4d4d47cbac8b885b372d066a5a0a505c16baf95f356cd94d8be0c281b53cba",
+      "targetHash": "ca9bb8688945836697ca056d5c18506536f8d66b75a50b8b91776b8dd884aeef",
+      "machineHash": "ca9bb8688945836697ca056d5c18506536f8d66b75a50b8b91776b8dd884aeef",
+      "machineText": "一个标有“显示已更改文件”并带有展开图标的轮廓按钮，其下方是一个已展开的列表，其中包含三个文件名",
+      "status": "machine-translated",
+      "sourcePreview": "An outlined button labelled Show changed files with an expand icon, and below it an open list of thr…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:49Z"
+    }
+  }
+}

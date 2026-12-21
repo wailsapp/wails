@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ac3b68727eedf6e46fbd",
+  "sourceFile": "experimental/fluidui/reference/components/breadcrumb.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineText": "範例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "c0719f81b5e77696d03841d175c48a614bfe64be4536727c38459b74756e46f6",
+      "machineHash": "c0719f81b5e77696d03841d175c48a614bfe64be4536727c38459b74756e46f6",
+      "machineText": "以下是繪製上圖的程式碼。它會傳回一個`Element`，可放在視窗樹中任何接受此類項目的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "targetHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineText": "NewBreadcrumb",
+      "status": "machine-translated",
+      "sourcePreview": "NewBreadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "targetHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineText": "BreadcrumbProps",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "targetHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineText": "BreadcrumbItem",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbItem",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "7bd8774e191ad4bb2f1a7404599f9ff1bb17f2a7b674355316943be8c72e2780",
+      "targetHash": "261c2fc6e55994610622de43725fae9e2536c2d8c57fbec7babdb30513b094b5",
+      "machineHash": "261c2fc6e55994610622de43725fae9e2536c2d8c57fbec7babdb30513b094b5",
+      "machineText": "若要在終端機中閱讀此 API，請使用上述任一名稱執行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "fm-description": {
+      "sourceHash": "81a1965143cd23f3196e082cb772d6909e1b0ee909fd66659ad9ffb4f2fa9f01",
+      "targetHash": "c109f2f14046d622f56f4c57faa7bef5d463bfeb5ee1294c56bd32987481f8cf",
+      "machineHash": "c109f2f14046d622f56f4c57faa7bef5d463bfeb5ee1294c56bd32987481f8cf",
+      "machineText": "麵包屑導覽以連結路徑顯示使用者在階層結構中的位置，並讓使用者返回上層。最後一個項目是目前頁面。",
+      "status": "machine-translated",
+      "sourcePreview": "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "fm-title": {
+      "sourceHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",
+      "targetHash": "44ed2ad59a6db1b2b443c94bc35d6e9e1e909451c097ec05656a86ed0a0fdd12",
+      "machineHash": "44ed2ad59a6db1b2b443c94bc35d6e9e1e909451c097ec05656a86ed0a0fdd12",
+      "machineText": "麵包屑導覽",
+      "status": "machine-translated",
+      "sourcePreview": "Breadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "30bb32b8fd4a318fd744426376de1cc023757a22163496aa8003fed88415a6b5",
+      "machineHash": "30bb32b8fd4a318fd744426376de1cc023757a22163496aa8003fed88415a6b5",
+      "machineText": "一條依序顯示「首頁」、「元件」和「麵包屑導覽」的路徑，各項之間以 V 形箭頭分隔，最後一項以粗體顯示；下方有一行文字提示點選麵包屑項目",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "30bb32b8fd4a318fd744426376de1cc023757a22163496aa8003fed88415a6b5",
+      "machineHash": "30bb32b8fd4a318fd744426376de1cc023757a22163496aa8003fed88415a6b5",
+      "machineText": "一條依序顯示「首頁」、「元件」和「麵包屑導覽」的路徑，各項之間以 V 形箭頭分隔，最後一項以粗體顯示；下方有一行文字提示點選麵包屑項目",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:30Z"
+    }
+  }
+}

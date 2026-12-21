@@ -19,7 +19,9 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
 wails3 setup
 ```
 
-Der Assistent wird in Ihrem Browser geöffnet und führt Sie durch die Prüfung der Abhängigkeiten, globale Projektstandards, optionale plattformübergreifende Werkzeuge und Anmeldedaten für die Signierung. Diese Einstellungen können projektübergreifend wiederverwendet werden.
+Der Assistent führt Sie durch die Prüfung der Abhängigkeiten, globale Projektstandards, optionale plattformübergreifende Tools und Anmeldedaten zum Signieren. Diese Einstellungen können projektübergreifend wiederverwendet werden.
+
+Er wird in einem eigenen Fenster geöffnet, das mit dem [FluidUI-Toolkit](/experimental/fluidui/) dargestellt wird. Für das Fenster muss das [FluidUI-Experiment](/experimental/fluidui/#turn-it-on) (`WAILS_EXP_FLUIDUI=1`) ausdrücklich aktiviert werden. Beim ersten Mal wird es kompiliert, was etwa eine Minute dauert. Ohne diese Aktivierung öffnet `wails3` denselben Assistenten im Browser. Das geschieht auch, wenn das Fenster nicht geöffnet werden kann, beispielsweise ohne GPU, Desktop-Sitzung oder – unter macOS – Apples Command Line Tools. Führen Sie `wails3 setup --browser` aus, um den Browser selbst auszuwählen.
 
 Danach können Sie Ihr erstes Projekt erstellen:
 

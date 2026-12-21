@@ -1,5 +1,5 @@
 ---
-title: "Wake"
+title: "開始使用 Wake"
 description: "建立您的第一個 Wake 專案、依照專案建立精靈操作、建置並執行專案，以及移轉現有的 Taskfile 專案。"
 slug: "experimental/wake"
 sourcePath: "experimental/wake.md"

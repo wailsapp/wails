@@ -36,9 +36,9 @@ MSIX 需要`makeappx.exe`（Windows SDK）或獨立的 MSIX 工具。Windows Tas
 
 @end
 
-## Installer Options
+## 安裝程式選項
 
-A Wake project sets the installer's options in `wails.yaml`, or in Constructor's Deploy stage:
+Wake 專案可在`wails.yaml`中設定安裝程式選項，也可在 Constructor 的部署階段設定：
 
 ```yaml
 packages:
@@ -52,9 +52,9 @@ packages:
     webview2: skip             # install or skip
 ```
 
-## Defaults for Every Project
+## 所有專案的預設值
 
-A value a project leaves out comes from `~/.config/wails/defaults.yaml`, and a value it sets wins, even an empty one. The file's `targets` section has one block for each format, and `linux` for what all Linux packages share:
+專案省略的值會取自`~/.config/wails/defaults.yaml`；專案設定的值則優先採用，即使是空值也一樣。此檔案的`targets`區段中，每種格式各有一個區塊，而`linux`則用於所有 Linux 套件共用的設定：
 
 ```yaml
 targets:
@@ -67,7 +67,7 @@ targets:
     maintainer: Ada <ada@example.com>
 ```
 
-`wails3 build --plan --json` shows where each value came from: an operation's `origins` name the defaults file for a value taken from it. A path in the defaults has to be a full path. Secrets are not kept here. Signing passwords stay in the keychain or the environment.
+`wails3 build --plan --json`會顯示每個值的來源：若某個值取自預設值檔案，作業的`origins`會標示該檔案。預設值中的路徑必須是完整路徑。密鑰不會儲存在這裡。簽署密碼會保留在鑰匙圈或環境中。
 
 ## 自訂安裝程式
 
@@ -150,7 +150,7 @@ winget install NSIS.NSIS
 
 ### SmartScreen 警告
 
-您的可執行檔尚未簽署。請參閱上方的[程式碼簽署](#heading-1)。
+您的可執行檔尚未簽署。請參閱上方的[程式碼簽署](#heading-3)。
 
 ### 缺少 WebView2
 

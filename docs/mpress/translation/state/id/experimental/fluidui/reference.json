@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "64598a05ae33568bf1c0",
+  "sourceFile": "experimental/fluidui/reference.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "b269dc4e81a528a4d42e9e74101923514a626f55f8dd76b1461e0690e72d041a",
+      "targetHash": "557a2bac0589671e00f4939704425798f807dab8c93dc3addbecae69bd98666b",
+      "machineHash": "557a2bac0589671e00f4939704425798f807dab8c93dc3addbecae69bd98666b",
+      "machineText": "Perintah",
+      "status": "machine-translated",
+      "sourcePreview": "Commands",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0002-cell-01": {
+      "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
+      "targetHash": "557a2bac0589671e00f4939704425798f807dab8c93dc3addbecae69bd98666b",
+      "machineHash": "557a2bac0589671e00f4939704425798f807dab8c93dc3addbecae69bd98666b",
+      "machineText": "Perintah",
+      "status": "machine-translated",
+      "sourcePreview": "Command",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0003-cell-01": {
+      "sourceHash": "c74ea9dc9cd25b589a92e54a735d3900245dc7b30676952d536612677550ce36",
+      "targetHash": "b0ec08b0cdd633a1687802e0419c59d77f9b968de7433b2db0f6b2433acbf073",
+      "machineHash": "b0ec08b0cdd633a1687802e0419c59d77f9b968de7433b2db0f6b2433acbf073",
+      "machineText": "Fungsinya",
+      "status": "machine-translated",
+      "sourcePreview": "What it does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0004-cell-01": {
+      "sourceHash": "62e6c587fcd88716d042ac6b4d044b947f7495b988eb9e65d59a31a2fe6feb06",
+      "targetHash": "62e6c587fcd88716d042ac6b4d044b947f7495b988eb9e65d59a31a2fe6feb06",
+      "status": "protected",
+      "sourcePreview": "`wails3 init -n \u003cname\u003e -t fluid-starter`"
+    },
+    "b0005-cell-01": {
+      "sourceHash": "b8eb21fe7b66151c8aa5d9258449c365a2a8393eabcb90f307119e1d7f08e789",
+      "targetHash": "a1633dde0ce0830651418266ed3f6d2466d403a3c680393b5f913745679b3f32",
+      "machineHash": "a1633dde0ce0830651418266ed3f6d2466d403a3c680393b5f913745679b3f32",
+      "machineText": "Buat proyek dalam Go, seperti dalam [Membuat aplikasi](/experimental/fluidui/#create-an-application). Tambahkan `--look australis` untuk tampilan lainnya, atau `--no-git` agar repositori tidak disertakan",
+      "status": "machine-translated",
+      "sourcePreview": "Create a project in Go, as in [Create an application](/experimental/fluidui/#create-an-application).…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0006-cell-01": {
+      "sourceHash": "ea23cffd6cf3a444f742eb3697db4e52e0035e0810f60737caf947975e97cefa",
+      "targetHash": "ea23cffd6cf3a444f742eb3697db4e52e0035e0810f60737caf947975e97cefa",
+      "status": "protected",
+      "sourcePreview": "`wails3 init -n \u003cname\u003e -t fluid-sidebar`"
+    },
+    "b0007-cell-01": {
+      "sourceHash": "596d584a658a0c9f490f19f676728cec94297c018a5af6cdacc04a13b88c77cc",
+      "targetHash": "83302292088e183d488302d40e3021a7abbe698678651820a0033d04ec9a8292",
+      "machineHash": "83302292088e183d488302d40e3021a7abbe698678651820a0033d04ec9a8292",
+      "machineText": "Buat proyek dari tata letak: `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, `fluid-wizard`, atau `fluid-launcher`, seperti dalam [Memulai dari tata letak](/experimental/fluidui/#start-from-a-layout)",
+      "status": "machine-translated",
+      "sourcePreview": "Create a project from a layout: `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0008-cell-01": {
+      "sourceHash": "c3f1e2ec2643860a722cb9acc8c9660e5889861e0e39d18e088505a8889e1e71",
+      "targetHash": "c3f1e2ec2643860a722cb9acc8c9660e5889861e0e39d18e088505a8889e1e71",
+      "status": "protected",
+      "sourcePreview": "`wails3 init -n \u003cname\u003e -t fluid-motion`"
+    },
+    "b0009-cell-01": {
+      "sourceHash": "8b743cea0e811b894a5e6336c6fde0d63a9567879736124f06debcad06552252",
+      "targetHash": "75532a2042b93222201d640f0096edf33093b7493ee26a3944e3e3a30f306d2b",
+      "machineHash": "75532a2042b93222201d640f0096edf33093b7493ee26a3944e3e3a30f306d2b",
+      "machineText": "Buat tur gerakan, yaitu satu `main.go` yang memuat setiap jenis animasi",
+      "status": "machine-translated",
+      "sourcePreview": "Create the motion tour, one `main.go` with every kind of animation in it",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "a60c830afafe9c8257cb65e9737403ac531c2447b188591e631e1380df26b3e0",
+      "targetHash": "a60c830afafe9c8257cb65e9737403ac531c2447b188591e631e1380df26b3e0",
+      "status": "protected",
+      "sourcePreview": "`wails3 init -n \u003cname\u003e -t fluid-components`"
+    },
+    "b0011-cell-01": {
+      "sourceHash": "d826f36206ee6e6b439883b669824db7eb0026a8db5dd9a3d4d04f3f0169afc9",
+      "targetHash": "ba0d5f6eb49e1366ed857366fc2a195a9d6c425a808e4609bbb0fdf2566456c5",
+      "machineHash": "ba0d5f6eb49e1366ed857366fc2a195a9d6c425a808e4609bbb0fdf2566456c5",
+      "machineText": "Buat galeri komponen: [setiap komponen](/experimental/fluidui/components/) aktif dalam Go dan dapat Anda salin",
+      "status": "machine-translated",
+      "sourcePreview": "Create the component gallery: [every component](/experimental/fluidui/components/), live, in Go you …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "3bd2e13ec20082dc4f25beaa5adaa678cf9a401d716ada169e769d5f5c8f5ced",
+      "targetHash": "3bd2e13ec20082dc4f25beaa5adaa678cf9a401d716ada169e769d5f5c8f5ced",
+      "status": "protected",
+      "sourcePreview": "`wails3 init -n \u003cname\u003e -t demo-notes`"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "df364333abf4997e04762b8686f6d50a43e618091e867ae7ac34a2df5892fb0f",
+      "targetHash": "566024b92887e34d84c4de6fff0cd3dbe9683de8718373863f81ff746e61ff5f",
+      "machineHash": "566024b92887e34d84c4de6fff0cd3dbe9683de8718373863f81ff746e61ff5f",
+      "machineText": "Buat contoh: `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery`, atau `demo-settings`. Masing-masing dilengkapi data contoh dan README yang menjelaskan hal-hal yang perlu diperhatikan",
+      "status": "machine-translated",
+      "sourcePreview": "Create an example: `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery` or `dem…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0014-cell-01": {
+      "sourceHash": "5a4da8c1b6495b3ff278878179ba5a4e1d7e0f8ae28f2b847d1f363854d0e0b1",
+      "targetHash": "5a4da8c1b6495b3ff278878179ba5a4e1d7e0f8ae28f2b847d1f363854d0e0b1",
+      "status": "protected",
+      "sourcePreview": "`wails3 init -l --json`"
+    },
+    "b0015-cell-01": {
+      "sourceHash": "f73b3b77ba62a5689dbded04bd3c4d2f4c805f74b91b93bd092719f56bfa5581",
+      "targetHash": "b8c490f535a3a4c718c6e2d778d7354a7de450d774fd959a13b2071686caa459",
+      "machineHash": "b8c490f535a3a4c718c6e2d778d7354a7de450d774fd959a13b2071686caa459",
+      "machineText": "Tampilkan daftar templat sebagai JSON",
+      "status": "machine-translated",
+      "sourcePreview": "List the templates as JSON",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0016-cell-01": {
+      "sourceHash": "8169ef4e2159d668be7d447d38cc00428611bb87539426810d8d3856ef16583f",
+      "targetHash": "8169ef4e2159d668be7d447d38cc00428611bb87539426810d8d3856ef16583f",
+      "status": "protected",
+      "sourcePreview": "`wails3 docs`"
+    },
+    "b0017-cell-01": {
+      "sourceHash": "2a6809c14ade4a31395ccc4033ab831079ea31add600f20d209b3fb5554a849f",
+      "targetHash": "29904c9288c63ee022dc3fe99dbba9f90f3d752f334a7b8c2c0ddee11d506b9e",
+      "machineHash": "29904c9288c63ee022dc3fe99dbba9f90f3d752f334a7b8c2c0ddee11d506b9e",
+      "machineText": "Buka dokumentasi Wails di browser pada panduan aplikasi pertamanya",
+      "status": "machine-translated",
+      "sourcePreview": "Open the Wails documentation in a browser, at its first-application guide",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0018-cell-01": {
+      "sourceHash": "3146e05f65a13829397c69065b113c6c04eb385623a13500de82e4c5ec37d2a7",
+      "targetHash": "3146e05f65a13829397c69065b113c6c04eb385623a13500de82e4c5ec37d2a7",
+      "status": "protected",
+      "sourcePreview": "`wails3 dev`"
+    },
+    "b0019-cell-01": {
+      "sourceHash": "2e9b31e8324b44173027f4c107b667e5da55b2aeb0b825026bc9957b6e075854",
+      "targetHash": "f2c8fbb879250931eecda30901ef4a95c03e1d3dad125ca8de4b7df47b7770d0",
+      "machineHash": "f2c8fbb879250931eecda30901ef4a95c03e1d3dad125ca8de4b7df47b7770d0",
+      "machineText": "Jalankan dengan pemuatan ulang langsung, seperti yang dilakukan Run. Satu proses per proyek. Build ulang mempertahankan status aplikasi; `--fresh` tidak mempertahankan apa pun, sedangkan `n` lalu Enter memulai ulang satu kali tanpa mempertahankan apa pun: lihat [Mempertahankan status saat build ulang](/experimental/fluidui/rebuild-state/)",
+      "status": "machine-translated",
+      "sourcePreview": "Run with live reload, as Run does. One run per project. A rebuild keeps the app's state; `--fresh` k…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0020-cell-01": {
+      "sourceHash": "53d6785b693f2210de420d387f7ebe614ca10d1501f620e5b61f112d5d60872c",
+      "targetHash": "53d6785b693f2210de420d387f7ebe614ca10d1501f620e5b61f112d5d60872c",
+      "status": "protected",
+      "sourcePreview": "`wails3 build`"
+    },
+    "b0021-cell-01": {
+      "sourceHash": "a1103b2f66cb724c6deeb90e4c9c10339babd7fbad61844fd668703acdc5df19",
+      "targetHash": "4aef08175e2b8be6af9afa33348185ee103f845c7b0aa4d9d6b99f864fce4e5d",
+      "machineHash": "4aef08175e2b8be6af9afa33348185ee103f845c7b0aa4d9d6b99f864fce4e5d",
+      "machineText": "Build aplikasi",
+      "status": "machine-translated",
+      "sourcePreview": "Build the application",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0022-cell-01": {
+      "sourceHash": "ffaa96154b2d0698dd4637dc55e8818a225bd428616755a595d3a8678ebb19ac",
+      "targetHash": "ffaa96154b2d0698dd4637dc55e8818a225bd428616755a595d3a8678ebb19ac",
+      "status": "protected",
+      "sourcePreview": "`wails3 package`"
+    },
+    "b0023-cell-01": {
+      "sourceHash": "f87abd5ee5f8a370b821a75d430e4111f113e1a96d96cbc8285cae9a921274e6",
+      "targetHash": "3f5753620c06eeede9b264c1788a57efa3cf66d38f36a0123c3e861c74d84d2a",
+      "machineHash": "3f5753620c06eeede9b264c1788a57efa3cf66d38f36a0123c3e861c74d84d2a",
+      "machineText": "Buat `.app`, penginstal, atau paket Linux",
+      "status": "machine-translated",
+      "sourcePreview": "Make a `.app`, installer or Linux packages",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0024-cell-01": {
+      "sourceHash": "c92835e76bd5ec704015c1fbf26d4d9554fe11740f7013cec0406bddfeb33668",
+      "targetHash": "c92835e76bd5ec704015c1fbf26d4d9554fe11740f7013cec0406bddfeb33668",
+      "status": "protected",
+      "sourcePreview": "`wails3 shot`"
+    },
+    "b0025-cell-01": {
+      "sourceHash": "195ecf483a1301ef576a8fa2bd4af73aeaef34819087bdd2e66fcebe13b3f88f",
+      "targetHash": "b79b03ca92569c98494f682e3160bc159c0e20ec9a44ec45fe657f6881713616",
+      "machineHash": "b79b03ca92569c98494f682e3160bc159c0e20ec9a44ec45fe657f6881713616",
+      "machineText": "Render jendela pertama ke `shot.png` tanpa menampilkan jendela: jendela nyata di luar layar mengambil gambar pada skala tampilan menggunakan perangkat grafis apa pun yang tersedia. `--out`, `--dark`, `--width`, dan `--height` bersifat opsional, sedangkan `--view \u003cfile\u003e` merender tampilan tanpa menjalankan proyek",
+      "status": "machine-translated",
+      "sourcePreview": "Draw the first window to `shot.png` with no visible window: a real window off screen takes the pictu…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0026-cell-01": {
+      "sourceHash": "c6ed2770dd7595e688a09a7bf6f34b43fdd312e63885ec7533b0a5759a8191f3",
+      "targetHash": "c6ed2770dd7595e688a09a7bf6f34b43fdd312e63885ec7533b0a5759a8191f3",
+      "status": "protected",
+      "sourcePreview": "`wails3 mcp`"
+    },
+    "b0027-cell-01": {
+      "sourceHash": "c2aed65815ab58c7324b9661dfb598d4a1f8cf5339f7092203e83f3bce49d6b7",
+      "targetHash": "d365003637fbfebe03168e7fe9066b8c4c528c4e7fd790b25eb215dfad32b4e2",
+      "machineHash": "d365003637fbfebe03168e7fe9066b8c4c528c4e7fd790b25eb215dfad32b4e2",
+      "machineText": "Jalankan server MCP proyek: alat 34, termasuk alat tampilan dan alat `wails_data_*`, yang melakukan hal yang sama seperti `wails3 edit data`",
+      "status": "machine-translated",
+      "sourcePreview": "Run the project MCP server: 34 tools, including the view tools and the `wails_data_*` tools, which d…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0028-text-01": {
+      "sourceHash": "8f4790bc1cebdd88fe985e8d8fbe61e6ca6e662e5e6a61932830417a9cb0e9e3",
+      "targetHash": "582e851350333abdbbb7ae74da14bc5ea0f9db1ade74a853115e568b6e86888f",
+      "machineHash": "582e851350333abdbbb7ae74da14bc5ea0f9db1ade74a853115e568b6e86888f",
+      "machineText": "Perintah untuk tampilan dan Constructor tersedia dalam [Perintah Constructor](/experimental/constructor/commands/).",
+      "status": "machine-translated",
+      "sourcePreview": "The commands for views and Constructor are in [Constructor commands](/experimental/constructor/comma…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0029-heading-01": {
+      "sourceHash": "329617b60e8c97842f0191c5e374a76453dbb7cdcaf4f3c34e586792be42bc98",
+      "targetHash": "50c361f6ad311ecc0af086cefdb75fd34675c2c8268d8f77fe1759b30a69c353",
+      "machineHash": "50c361f6ad311ecc0af086cefdb75fd34675c2c8268d8f77fe1759b30a69c353",
+      "machineText": "Memperbarui FluidUI",
+      "status": "machine-translated",
+      "sourcePreview": "Update FluidUI",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0030-text-01": {
+      "sourceHash": "cbaa2b569956dee1c33aa4ee29585f34ee5a45a2b04c59c1110e952af4742570",
+      "targetHash": "38809b55d7de030588276aede51b82b826fff698f7fd730c40c45f85734e7322",
+      "machineHash": "38809b55d7de030588276aede51b82b826fff698f7fd730c40c45f85734e7322",
+      "machineText": "Untuk memperbarui, jalankan kembali `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`. Renderer disertakan dalam rilis, seperti bagian toolkit lainnya.",
+      "status": "machine-translated",
+      "sourcePreview": "To update, run `go install github.com/wailsapp/wails/v3/cmd/wails3@latest` again. The renderer comes…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "b0031-text-01": {
+      "sourceHash": "c86718a4620d11631a926cf7621ba81684a166b2d1a5dab749a715f642c14c70",
+      "targetHash": "539e2ec073094e63cace1693ba9764b424ad57e717a8c9f326adb7c1cf3a91b0",
+      "machineHash": "539e2ec073094e63cace1693ba9764b424ad57e717a8c9f326adb7c1cf3a91b0",
+      "machineText": "Berikutnya: [Batasan yang diketahui](/experimental/fluidui/what-to-expect/).",
+      "status": "machine-translated",
+      "sourcePreview": "Next: [Known limits](/experimental/fluidui/what-to-expect/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "fm-description": {
+      "sourceHash": "e26cfe55a2a02be0bcc9048098cf241f75ddcd08d07f45a440e233f45ce87c4b",
+      "targetHash": "45a6bf00b83f67e51eef24f51e77d96d69f802788f28e43a71466de46ef23c74",
+      "machineHash": "45a6bf00b83f67e51eef24f51e77d96d69f802788f28e43a71466de46ef23c74",
+      "machineText": "Semua perintah wails3 untuk proyek FluidUI dan cara memperbaruinya.",
+      "status": "machine-translated",
+      "sourcePreview": "Every wails3 command for FluidUI projects, and how to update.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    },
+    "fm-title": {
+      "sourceHash": "64a0c611be357f2695132886c7bf6d9feac879753d02162e4368a27dd731d91b",
+      "targetHash": "7894757ff4b086cd0e1af80b5e0f205aeb76f68a60138316abff8e5bb7af0bf5",
+      "machineHash": "7894757ff4b086cd0e1af80b5e0f205aeb76f68a60138316abff8e5bb7af0bf5",
+      "machineText": "Referensi perintah",
+      "status": "machine-translated",
+      "sourcePreview": "Command reference",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:52:18Z"
+    }
+  }
+}

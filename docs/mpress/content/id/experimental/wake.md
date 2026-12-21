@@ -1,5 +1,5 @@
 ---
-title: "Wake"
+title: "Memulai dengan Wake"
 description: "Buat proyek Wake pertama Anda, ikuti wizard pembuatan proyek, build dan jalankan proyek tersebut, serta migrasikan proyek Taskfile yang sudah ada."
 slug: "experimental/wake"
 sourcePath: "experimental/wake.md"

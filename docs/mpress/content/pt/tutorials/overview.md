@@ -19,6 +19,7 @@ Depois de criar sua primeira aplicação, siga as aulas para desktop nesta ordem
 | [Lista de tarefas](/tutorials/02-todo-vanilla/) | Criação, atualização e exclusão de dados da aplicação |
 | [Aplicação de notas](/tutorials/03-notes-vanilla/) | Uso de caixas de diálogo nativas e salvamento de dados em arquivos |
 | [Aplicação com atualização automática](/tutorials/04-self-update-a-wails-app/) | Verificação e aplicação de atualizações do GitHub Releases |
+| [Notas em Go com FluidUI](/tutorials/05-notes-fluidui/) | Desenvolvimento de um aplicativo completo em Go, sem frontend web, renderizado pela GPU e armazenado no SQLite (experimental) |
 
 Para uma aula opcional sobre dispositivos móveis, siga [Sua primeira aplicação móvel](/guides/mobile/first-mobile-app/). O suporte a dispositivos móveis é experimental.
 

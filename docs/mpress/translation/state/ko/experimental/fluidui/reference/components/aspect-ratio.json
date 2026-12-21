@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "7b5b31e8e7ef988eb91a",
+  "sourceFile": "experimental/fluidui/reference/components/aspect-ratio.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "21ebf6cc6bd7c30b024d182e1cc8c25375574b54ca1a23d87ac5c1e06f9f1ed9",
+      "machineHash": "21ebf6cc6bd7c30b024d182e1cc8c25375574b54ca1a23d87ac5c1e06f9f1ed9",
+      "machineText": "위 그림을 그린 코드입니다. 이 코드는 `Element`을 반환하며, 창 트리에서 이를 받는 곳이라면 어디에나 넣을 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "targetHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "machineHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "machineText": "NewAspectRatio",
+      "status": "machine-translated",
+      "sourcePreview": "NewAspectRatio",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "a39dab6b3a7ad78391c13a7d45be7ff274eb457f1f5a4d8119bae87285ea5974",
+      "targetHash": "9581d1c06f715ee17bcb4ed72fb1cbdf65bef34c617ae37af28867fe182e2ccd",
+      "machineHash": "9581d1c06f715ee17bcb4ed72fb1cbdf65bef34c617ae37af28867fe182e2ccd",
+      "machineText": "터미널에서 이 API를 읽으려면 위의 이름 중 하나를 사용하여 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    },
+    "fm-description": {
+      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
+      "targetHash": "69b70bde84e20f19bcdd7f6cd4cafb0c64ce0685ca96132abf024a68181ec49f",
+      "machineHash": "69b70bde84e20f19bcdd7f6cd4cafb0c64ce0685ca96132abf024a68181ec49f",
+      "machineText": "종횡비 상자는 너비에 비례하도록 높이를 유지하므로 동영상이나 그림이 어떤 크기에서도 형태를 유지합니다. 자식 요소는 상자를 가득 채웁니다.",
+      "status": "machine-translated",
+      "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    },
+    "fm-title": {
+      "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",
+      "targetHash": "f3856332af8ba9a09fd872f5beab71e8e6d727f7a8742faf95f71d756d71504e",
+      "machineHash": "f3856332af8ba9a09fd872f5beab71e8e6d727f7a8742faf95f71d756d71504e",
+      "machineText": "종횡비",
+      "status": "machine-translated",
+      "sourcePreview": "Aspect ratio",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "6130e8647693aa189ccba7b5f75f4fadc0195a99e694302575cf67881eaa4bc8",
+      "targetHash": "08d75cd772239e1358a1685d625040eaa7431c6f011c88377283db2994789487",
+      "machineHash": "08d75cd772239e1358a1685d625040eaa7431c6f011c88377283db2994789487",
+      "machineText": "16 : 9 텍스트가 있고 높이보다 너비가 넓으며 16 대 9 비율인 카드",
+      "status": "machine-translated",
+      "sourcePreview": "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "6130e8647693aa189ccba7b5f75f4fadc0195a99e694302575cf67881eaa4bc8",
+      "targetHash": "08d75cd772239e1358a1685d625040eaa7431c6f011c88377283db2994789487",
+      "machineHash": "08d75cd772239e1358a1685d625040eaa7431c6f011c88377283db2994789487",
+      "machineText": "16 : 9 텍스트가 있고 높이보다 너비가 넓으며 16 대 9 비율인 카드",
+      "status": "machine-translated",
+      "sourcePreview": "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:19Z"
+    }
+  }
+}

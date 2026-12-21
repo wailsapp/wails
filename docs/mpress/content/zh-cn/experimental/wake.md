@@ -1,5 +1,5 @@
 ---
-title: "Wake"
+title: "Wake 入门"
 description: "创建第一个 Wake 项目，按照项目创建向导完成配置、构建和运行，并迁移现有的 Taskfile 项目。"
 slug: "experimental/wake"
 sourcePath: "experimental/wake.md"

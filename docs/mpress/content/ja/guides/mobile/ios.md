@@ -46,7 +46,7 @@ wails3 task ios:xcode       # open the generated Xcode project
 ## パッケージ化
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -72,7 +72,7 @@ wails3 task ios:package:ipa IOS_PLATFORM=device ...  # distribution .ipa
 
 ## 設定
 
-`build/config.yml`：
+`build/config.yml`:
 
 ```yaml
 ios:
@@ -177,4 +177,4 @@ const info = await IOS.Device.Info();
 
 - デスクトップ向けコードは変更せずにiOS用としてビルドできます。ウィンドウ、メニュー、システムトレイの呼び出しは何も行いません。
 - ファイル保存ダイアログを、アプリのサンドボックスへの書き込みと共有に置き換えてください。
-- フロントエンドはレスポンシブに設計してください。セーフエリアは自動的に処理されます。
+- フロントエンドはレスポンシブに設計してください。デフォルトでは、ページはセーフエリア内に収まります。画面全体に表示するには、標準テンプレートと同様に viewport の meta タグへ `viewport-fit=cover` を追加し、`env(safe-area-inset-*)` を使用してコンテンツがノッチに重ならないようにしてください。

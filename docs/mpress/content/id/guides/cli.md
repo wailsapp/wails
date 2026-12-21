@@ -509,7 +509,7 @@ wails3 tool checkport [flags]
 | --- | --- | --- |
 | `-u` | URL yang akan diperiksa |  |
 | `-h` | Host yang akan diperiksa | `localhost` |
-| `-p` | Port yang akan diperiksa (wajib tanpa `-u`) |  |
+| `-p` | Port yang akan diperiksa (wajib jika tanpa `-u`) |  |
 
 ### `tool watcher`
 
@@ -669,7 +669,7 @@ Perintah pembaruan mengelola instalasi CLI dan aset proyek.
 
 ### `update`
 
-Memperbarui CLI yang sedang berjalan langsung di tempatnya, termasuk instalasi di luar direktori biner Go default.
+Memperbarui CLI yang sedang berjalan secara langsung, termasuk instalasi di luar direktori biner Go default.
 
 ```bash
 wails3 update          # Stay on the installed stable/nightly channel
@@ -677,11 +677,11 @@ wails3 update -nightly # Switch to nightly
 wails3 update -stable  # Switch to stable
 ```
 
-Versi stabil secara default menerima pembaruan stabil. Versi dengan sufiks prarilis (termasuk build beta, RC, dan dev) secara default menerima pembaruan nightly, yang menggunakan tag `vX.Y.0-nightly.DATE` terbaru. Kedua flag kanal tidak dapat digabungkan. Beralih kanal secara eksplisit dapat memasang versi yang lebih rendah; pembaruan otomatis tidak pernah menurunkan versi. Jika kanal tidak tersedia, perintah menampilkan galat tanpa mengubah CLI yang terpasang.
+Versi stabil secara default menggunakan pembaruan stabil. Versi dengan sufiks prarilis (termasuk build beta, RC, dan dev) secara default menggunakan pembaruan nightly, yang memakai tag `vX.Y.0-nightly.DATE` terbaru. Kedua flag kanal tidak dapat digabungkan. Beralih kanal secara eksplisit dapat menginstal versi yang lebih rendah; pembaruan otomatis tidak pernah menurunkan versi. Kanal yang tidak tersedia menghasilkan galat tanpa mengubah CLI yang terinstal.
 
-Perintah ini memerlukan Go dan akses tulis ke direktori instalasi CLI. Perintah ini membangun berkas pengganti di direktori sementara di samping berkas yang dapat dieksekusi, mempertahankan izin, lalu mengganti berkas aslinya. Menjalankan melalui symlink akan memperbarui targetnya. Jika build gagal, berkas asli tetap utuh. Di Windows, penggantian mengganti nama image yang sedang berjalan dan mengembalikannya jika pemasangan biner baru gagal; cadangan yang terkunci dibersihkan oleh pembaruan berikutnya.
+Perintah ini memerlukan Go dan akses tulis ke direktori instalasi CLI. Perintah ini membuat pengganti dalam direktori sementara di samping berkas yang dapat dieksekusi, mempertahankan izin, lalu mengganti berkas asli. Jika dijalankan melalui symlink, perintah ini memperbarui target symlink tersebut. Build yang gagal tidak mengubah berkas asli yang dapat dieksekusi. Di Windows, proses penggantian mengubah nama image yang sedang berjalan, lalu melakukan rollback jika instalasi biner baru gagal; cadangan yang terkunci akan dibersihkan oleh pembaruan berikutnya.
 
-Perintah ini memperbarui instalasi CLI. Perbarui dependensi Wails proyek Anda secara terpisah jika diperlukan. Subperintah `update cli` dan `update build-assets` tetap tersedia.
+Tindakan ini memperbarui instalasi CLI. Perbarui dependensi Wails proyek Anda secara terpisah bila diperlukan. Subperintah `update cli` dan `update build-assets` tetap tersedia.
 
 ### `update cli`
 
@@ -736,11 +736,22 @@ Perintah utilitas menyediakan pintasan praktis untuk tugas umum. Gunakan perinta
 
 ### `docs`
 
-Membuka dokumentasi Wails di peramban bawaan Anda.
+Menyajikan dokumentasi di komputer ini dan membukanya di browser default Anda.
 
 ```bash
-wails3 docs
+wails3 docs [flags]
 ```
+
+Dokumentasi yang disajikan berasal, secara berurutan, dari working tree yang sedang Anda gunakan, working tree yang dirujuk oleh `go.mod` proyek Anda, atau working tree tempat `wails3` ini dibuat. Pratinjau langsung tersedia, sehingga pengeditan halaman dalam working tree akan memperbarui browser. Jika tidak ada working tree, seperti setelah `go install`, perintah ini hanya mengunduh dokumentasi ke folder cache pengguna Anda dan memperbaruinya setiap kali dapat mengakses GitHub. Setelah diunduh, dokumentasi tersebut dapat digunakan secara luring.
+
+Saat pertama kali dijalankan, perintah ini membuat versi M-Press yang telah ditetapkan menggunakan Go, kecuali jika versi yang tepat tersedia di `PATH` Anda.
+
+| Flag | Flag |
+| --- | --- |
+| `--port` | Port yang akan digunakan untuk menyajikan dokumentasi. Default-nya 3000 atau port kosong berikutnya |
+| `--dir` | Working tree Wails yang akan disajikan |
+| `--page` | Halaman yang akan dibuka, seperti `tutorials/05-notes-fluidui` |
+| `--no-open` | Jangan buka browser |
 
 ### `releasenotes`
 
@@ -752,7 +763,7 @@ wails3 releasenotes [flags]
 
 #### Flag
 
-| Flag | Deskripsi | Bawaan |
+| Flag | Deskripsi | Default |
 | --- | --- | --- |
 | `-v` | Versi yang catatan rilisnya akan ditampilkan |  |
 | `-n` | Nonaktifkan keluaran berwarna | `false` |

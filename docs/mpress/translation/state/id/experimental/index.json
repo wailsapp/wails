@@ -43,6 +43,54 @@
       "updatedAt": "2026-11-03T00:02:38Z"
     },
     "a0005-description-01": {
+      "sourceHash": "a22f1eb0e5b923317a1149cee7364095a2d26d8a1455954a87da558ab397e69a",
+      "targetHash": "6c932ac9e7f9a865a00ff13eca9d603c75c1ee0b65579683369b3dc0a83b47dc",
+      "machineHash": "6c932ac9e7f9a865a00ff13eca9d603c75c1ee0b65579683369b3dc0a83b47dc",
+      "machineText": "Bangun aplikasi desktop native dalam Go tanpa frontend web. Antarmukanya berupa satu file Go yang dirender oleh GPU serta dapat dilihat dan dikendalikan oleh agen AI.",
+      "status": "machine-translated",
+      "sourcePreview": "Build a native desktop application in Go with no web frontend. The interface is one Go file, drawn b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:44Z"
+    },
+    "a0005-title-01": {
+      "sourceHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "targetHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "machineHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "machineText": "FluidUI",
+      "status": "machine-translated",
+      "sourcePreview": "FluidUI",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:44Z"
+    },
+    "a0006-description-01": {
+      "sourceHash": "33830f42a23ad8dd897582ce847a524c118f4afb77c7a2e633a0b251fa1e4d65",
+      "targetHash": "aa8ef573275c860a38604b208d866a3bb2f3923ca96ecdf9ff5389258c1ca718",
+      "machineHash": "aa8ef573275c860a38604b208d866a3bb2f3923ca96ecdf9ff5389258c1ca718",
+      "machineText": "Atur tata letak tampilan secara visual, hubungkan ke Go, lalu build dan kemas aplikasi menggunakan toolkit FluidUI.",
+      "status": "machine-translated",
+      "sourcePreview": "Lay out views visually, wire them to Go, and build and package the application, on the FluidUI toolk…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:44Z"
+    },
+    "a0006-title-01": {
+      "sourceHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "targetHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "machineHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "machineText": "Constructor",
+      "status": "machine-translated",
+      "sourcePreview": "Constructor",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:44Z"
+    },
+    "a0007-description-01": {
       "sourceHash": "2e83adfe3e4f59b2a53f27258a4ee2b19ee1f28ca7aeec8b5c74cea27bf4cc09",
       "targetHash": "43dfb2bf922862ea0960ac8f0041c0a7ff6b39123c91dc4d550358cb9aac156c",
       "machineHash": "43dfb2bf922862ea0960ac8f0041c0a7ff6b39123c91dc4d550358cb9aac156c",
@@ -54,7 +102,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:38Z"
     },
-    "a0005-title-01": {
+    "a0007-title-01": {
       "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
       "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
       "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
@@ -66,7 +114,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:38Z"
     },
-    "a0006-description-01": {
+    "a0008-description-01": {
       "sourceHash": "8dac96d711566d34807912b1653f335f16334c1169df6fc3f5ace265839276ce",
       "targetHash": "f56ccfdce4876ca6edb06035cb72885b34fd1d7da120f04b7738f9fdbfffac03",
       "machineHash": "f56ccfdce4876ca6edb06035cb72885b34fd1d7da120f04b7738f9fdbfffac03",
@@ -78,7 +126,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:38Z"
     },
-    "a0006-title-01": {
+    "a0008-title-01": {
       "sourceHash": "d761300a14a9527962dbbf24b7a1b63bf67a147934c592768ed7854e8ff6cf2a",
       "targetHash": "edc3e8c66505c40f524b49dbbee18ad034b8244ef198e3563eac145280f309ff",
       "machineHash": "edc3e8c66505c40f524b49dbbee18ad034b8244ef198e3563eac145280f309ff",
@@ -90,7 +138,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:38Z"
     },
-    "a0007-description-01": {
+    "a0009-description-01": {
       "sourceHash": "a25526bc37a6233757d3d7c73cf18c79b9221c8380eb49a173ba28283d87ce0c",
       "targetHash": "ad11b9bd39fd96cacde8a5145d43c6d2ae2aac100ac227ec57b030c6afe618c4",
       "machineHash": "ad11b9bd39fd96cacde8a5145d43c6d2ae2aac100ac227ec57b030c6afe618c4",
@@ -102,7 +150,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:38Z"
     },
-    "a0007-title-01": {
+    "a0009-title-01": {
       "sourceHash": "b2f079f515a5ba58e698ec213646afd77145d0dd8e6c062ef24166ccf959d0f0",
       "targetHash": "4146f0318e28700bef585241b58452420b82d19e2c6707b7f7fdbe49e114618e",
       "machineHash": "4146f0318e28700bef585241b58452420b82d19e2c6707b7f7fdbe49e114618e",
@@ -114,7 +162,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:38Z"
     },
-    "a0008-title-01": {
+    "a0010-title-01": {
       "sourceHash": "05cb8356ed20106729705523b2b2e84e310c8f400a2759593093589c15e9b0d3",
       "targetHash": "7d54cff274b346c7df1ce268815c04cec68a5d811bfa450f246edb300279c4fe",
       "machineHash": "7d54cff274b346c7df1ce268815c04cec68a5d811bfa450f246edb300279c4fe",
@@ -127,16 +175,16 @@
       "updatedAt": "2026-11-03T00:02:38Z"
     },
     "b0001-text-01": {
-      "sourceHash": "1d8efe36f1bf3dfc9620c681d2bdf7a405a6e11575e440994f8caa3441305c2f",
-      "targetHash": "805d7a5454c5f670dd33dc329498669a470b3493f4dbb10d0ac6bc5aa0f932d7",
-      "machineHash": "805d7a5454c5f670dd33dc329498669a470b3493f4dbb10d0ac6bc5aa0f932d7",
-      "machineText": "Semua yang ada di bagian ini, menurut definisinya, merupakan eksperimen. Fitur-fitur ini bersifat opsional, dinonaktifkan secara default, dan bentuk atau namanya dapat berubah, bahkan dapat dihapus sepenuhnya, dari satu rilis ke rilis berikutnya. Jangan mengandalkannya untuk komponen penting kecuali Anda siap menghadapi perubahan yang berulang.",
+      "sourceHash": "9917a85d1a36c9fa1a9956e07a218b03e1b9de542115baff3e51e96961ece649",
+      "targetHash": "685bf1bb8b0ea2c43d6ea3d0acb4761b23fb2c0af2dadbde6b04d1214ff76817",
+      "machineHash": "685bf1bb8b0ea2c43d6ea3d0acb4761b23fb2c0af2dadbde6b04d1214ff76817",
+      "machineText": "Semua yang ada di bagian ini, sesuai definisinya, merupakan eksperimen. Sebagian besar fitur di sini bersifat opsional dan dinonaktifkan secara default, dan semuanya dapat berubah bentuk, berganti nama, atau dihapus sepenuhnya di antara rilis. Jangan menjadikannya fondasi bagi komponen penting apa pun kecuali Anda siap menghadapi perubahan yang kerap terjadi.",
       "status": "machine-translated",
-      "sourcePreview": "Everything in this section is, by definition, an experiment. Features here are opt-in, off by defaul…",
+      "sourcePreview": "Everything in this section is, by definition, an experiment. Most features here are opt-in and off b…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:02:38Z"
+      "updatedAt": "2026-12-21T23:34:44Z"
     },
     "b0002-heading-01": {
       "sourceHash": "338b0fd20d9611d9131d9cd9758fab344042b9234e17e39e139c3fec152504ff",
@@ -175,16 +223,16 @@
       "updatedAt": "2026-11-03T00:02:38Z"
     },
     "b0005-text-01": {
-      "sourceHash": "3465de9c2f16762e0fe906601a2d952bb8cb25e9a63069adc0122be1af001a56",
-      "targetHash": "b3fb2de315779b9c24fb26f466faf104f0be84cfe2e7be61214b419d7f1b2d24",
-      "machineHash": "b3fb2de315779b9c24fb26f466faf104f0be84cfe2e7be61214b419d7f1b2d24",
-      "machineText": "**Fitur ini harus diaktifkan secara eksplisit.** Eksperimen tidak pernah mengubah perilaku default `wails3`. Anda mengaktifkannya dengan sengaja (biasanya menggunakan variabel lingkungan atau flag build), dan jika dinonaktifkan, alur kerja Anda yang sudah ada tidak berubah.",
+      "sourceHash": "9a8e1257087b46dbf676acdb153f17e7fb1f4691f1016c78f99849b8c531af57",
+      "targetHash": "5bd28ac2479733a9ce0f6ab33eff365d8aadb0266d308c884eb8dbeaa5a5886c",
+      "machineHash": "5bd28ac2479733a9ce0f6ab33eff365d8aadb0266d308c884eb8dbeaa5a5886c",
+      "machineText": "**Fitur ini bersifat opsional.** Eksperimen tidak pernah mengubah perilaku default `wails3`. Anda mengaktifkannya secara sengaja (biasanya dengan variabel lingkungan atau flag build), dan saat eksperimen dinonaktifkan, tidak ada yang berubah dalam alur kerja Anda saat ini. FluidUI diikutsertakan dengan membuat proyek dari templat FluidUI atau menggunakan `WAILS_EXP_FLUIDUI=1`. Constructor merupakan pengecualian: `wails3 constructor` berfungsi tanpa keduanya, dan menjalankannya berarti memilih untuk ikut serta. Lihat [Aktifkan](/experimental/fluidui/#turn-it-on).",
       "status": "machine-translated",
       "sourcePreview": "**It's opt-in.** Experiments never change the default behaviour of `wails3`. You turn them on delibe…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:02:38Z"
+      "updatedAt": "2026-12-21T23:34:44Z"
     },
     "b0006-text-01": {
       "sourceHash": "10e5edfbf6251124598252f311b68c96d1cc7838bc2c04ff88658008afbc77b1",
@@ -271,16 +319,16 @@
       "updatedAt": "2026-11-03T00:02:38Z"
     },
     "b0013-text-01": {
-      "sourceHash": "785f626808102b3071509396fd1c4341abf9f3ac4ffa323ade72de3da764a37b",
-      "targetHash": "832d26577aa71a8018df6b4df9625163b49080ce23b07f878d7949b3a63d772e",
-      "machineHash": "832d26577aa71a8018df6b4df9625163b49080ce23b07f878d7949b3a63d772e",
-      "machineText": "Umpan balik yang paling berguna bersifat konkret: apa yang Anda jalankan, apa yang Anda harapkan, dan apa yang sebenarnya terjadi. Setiap eksperimen memiliki utas tersendiri dalam kategori **Eksperimen** di GitHub Discussions:",
+      "sourceHash": "523d74b1dfd67ad7890cbeeb7324a6fb1dae081725f3bced7cc9803b1969929e",
+      "targetHash": "3d45dfdd4e675b5bad4f02ef1b398299666c564a7c1b52537ca7340df29012ca",
+      "machineHash": "3d45dfdd4e675b5bad4f02ef1b398299666c564a7c1b52537ca7340df29012ca",
+      "machineText": "Umpan balik yang paling berguna bersifat konkret: apa yang Anda jalankan, apa yang Anda harapkan, dan apa yang sebenarnya terjadi. Setiap eksperimen memiliki utas tersendiri dalam kategori **Eksperimen** di GitHub Discussions.",
       "status": "machine-translated",
       "sourcePreview": "The most useful feedback is concrete: what you ran, what you expected, what actually happened. Each …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:02:38Z"
+      "updatedAt": "2026-12-21T23:34:44Z"
     },
     "b0014-heading-01": {
       "sourceHash": "1706bcfcfd6f7621b48e32daba9abd29c8e83065f1947fab96fba5a6b561099c",

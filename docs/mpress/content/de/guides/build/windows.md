@@ -36,9 +36,9 @@ MSIX erfordert entweder `makeappx.exe` (Windows SDK) oder die eigenständigen MS
 
 @end
 
-## Installer Options
+## Installationsoptionen
 
-A Wake project sets the installer's options in `wails.yaml`, or in Constructor's Deploy stage:
+Ein Wake-Projekt legt die Optionen des Installationsprogramms in `wails.yaml` oder in der Deploy-Phase von Constructor fest:
 
 ```yaml
 packages:
@@ -52,9 +52,9 @@ packages:
     webview2: skip             # install or skip
 ```
 
-## Defaults for Every Project
+## Standardwerte für jedes Projekt
 
-A value a project leaves out comes from `~/.config/wails/defaults.yaml`, and a value it sets wins, even an empty one. The file's `targets` section has one block for each format, and `linux` for what all Linux packages share:
+Ein Wert, den ein Projekt nicht angibt, stammt aus `~/.config/wails/defaults.yaml`. Ein vom Projekt festgelegter Wert hat Vorrang, selbst wenn er leer ist. Der Abschnitt `targets` der Datei enthält für jedes Format einen Block sowie `linux` für die gemeinsamen Einstellungen aller Linux-Pakete:
 
 ```yaml
 targets:
@@ -67,7 +67,7 @@ targets:
     maintainer: Ada <ada@example.com>
 ```
 
-`wails3 build --plan --json` shows where each value came from: an operation's `origins` name the defaults file for a value taken from it. A path in the defaults has to be a full path. Secrets are not kept here. Signing passwords stay in the keychain or the environment.
+`wails3 build --plan --json` zeigt die Herkunft jedes Werts: Bei einem aus der Standardwertdatei übernommenen Wert nennt `origins` eines Vorgangs diese Datei. Ein Pfad in den Standardwerten muss ein vollständiger Pfad sein. Geheimnisse werden hier nicht gespeichert. Signaturpasswörter verbleiben im Schlüsselbund oder in der Umgebung.
 
 ## Installationsprogramm anpassen
 

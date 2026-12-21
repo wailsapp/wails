@@ -667,7 +667,7 @@ Les commandes de mise à jour gèrent l’installation de la CLI et les ressourc
 
 ### `update`
 
-Met à jour sur place la CLI en cours d’exécution, y compris les installations situées hors du répertoire de binaires Go par défaut.
+Met à jour la CLI en cours d’exécution sur place, y compris lorsqu’elle est installée en dehors du répertoire par défaut des binaires Go.
 
 ```bash
 wails3 update          # Stay on the installed stable/nightly channel
@@ -675,11 +675,11 @@ wails3 update -nightly # Switch to nightly
 wails3 update -stable  # Switch to stable
 ```
 
-Les versions stables reçoivent par défaut les mises à jour stables. Les versions dotées d’un suffixe de préversion (y compris les builds beta, RC et dev) reçoivent par défaut les mises à jour nightly, qui utilisent le dernier tag `vX.Y.0-nightly.DATE`. Les deux options de canal ne peuvent pas être combinées. Un changement explicite de canal peut installer une version inférieure ; les mises à jour automatiques ne rétrogradent jamais. Si un canal est indisponible, la commande renvoie une erreur sans modifier la CLI installée.
+Les versions stables utilisent par défaut les mises à jour stables. Les versions comportant un suffixe de préversion (notamment les versions bêta, RC et de développement) utilisent par défaut les mises à jour nightly, qui emploient la dernière étiquette `vX.Y.0-nightly.DATE`. Les deux options de canal ne peuvent pas être combinées. Un changement explicite de canal peut installer une version antérieure ; les mises à jour automatiques ne rétrogradent jamais la version. Si un canal n’est pas disponible, une erreur est renvoyée sans modifier la CLI installée.
 
-La commande nécessite Go et un accès en écriture au répertoire d’installation de la CLI. Elle compile le fichier de remplacement dans un répertoire temporaire à côté de l’exécutable, conserve les permissions, puis remplace l’original. Un lancement par un lien symbolique met à jour la cible du lien. Si la compilation échoue, l’exécutable d’origine reste intact. Sous Windows, le remplacement renomme l’image en cours d’exécution et revient en arrière si l’installation du nouveau binaire échoue ; une sauvegarde verrouillée est supprimée lors d’une mise à jour ultérieure.
+Cette commande nécessite Go et un accès en écriture au répertoire d’installation de la CLI. Elle compile un exécutable de remplacement dans un répertoire temporaire situé à côté de l’exécutable, conserve les autorisations, puis remplace l’original. Si elle est lancée par l’intermédiaire d’un lien symbolique, elle met à jour la cible de celui-ci. En cas d’échec de la compilation, l’exécutable d’origine reste intact. Sous Windows, le remplacement commence par renommer l’image en cours d’exécution et restaure celle-ci si l’installation du nouveau binaire échoue ; une sauvegarde verrouillée est supprimée lors d’une mise à jour ultérieure.
 
-Cette commande met à jour l’installation de la CLI. Mettez à jour séparément la dépendance Wails de votre projet si nécessaire. Les sous-commandes `update cli` et `update build-assets` restent disponibles.
+Cette opération met à jour l’installation de la CLI. Mettez à jour séparément la dépendance Wails de votre projet lorsque cela est nécessaire. Les sous-commandes `update cli` et `update build-assets` restent disponibles.
 
 ### `update cli`
 
@@ -734,11 +734,22 @@ Les commandes utilitaires fournissent des raccourcis pratiques pour les tâches 
 
 ### `docs`
 
-Ouvre la documentation de Wails dans votre navigateur par défaut.
+Sert la documentation sur cet ordinateur et l’ouvre dans votre navigateur par défaut.
 
 ```bash
-wails3 docs
+wails3 docs [flags]
 ```
+
+La commande sert, dans cet ordre, la copie de travail dans laquelle vous vous trouvez, celle vers laquelle pointe le fichier `go.mod` de votre projet ou celle à partir de laquelle cet exécutable `wails3` a été compilé. L’aperçu en direct est pris en charge : la modification d’une page dans une copie de travail actualise le navigateur. Si aucune copie de travail n’est disponible, comme après `go install`, la commande télécharge uniquement la documentation dans le dossier de cache de votre compte utilisateur et l’actualise chaque fois qu’elle peut accéder à GitHub. Une fois téléchargée, la documentation reste disponible hors ligne.
+
+Lors de la première exécution, la commande compile avec Go la version épinglée de M-Press, sauf si la version appropriée se trouve dans votre `PATH`.
+
+| Option | Indicateur |
+| --- | --- |
+| `--port` | Port sur lequel servir la documentation. Utilise par défaut 3000 ou le prochain port libre |
+| `--dir` | Copie de travail de Wails à servir |
+| `--page` | Page à ouvrir, par exemple `tutorials/05-notes-fluidui` |
+| `--no-open` | Ne pas ouvrir de navigateur |
 
 ### `releasenotes`
 
@@ -750,7 +761,7 @@ wails3 releasenotes [flags]
 
 #### Options
 
-| Indicateur | Description | Valeur par défaut |
+| Option | Description | Valeur par défaut |
 | --- | --- | --- |
 | `-v` | Version dont les notes de publication doivent être affichées |  |
 | `-n` | Désactiver la sortie en couleur | `false` |

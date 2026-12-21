@@ -1,5 +1,5 @@
 ---
-title: "YAML-Builds"
+title: "Builds mit wails.yaml konfigurieren"
 description: "Konfigurieren und verwenden Sie das experimentelle native Build-System von Wails v3 mit einer einzigen wails.yaml-Datei."
 sidebar:
   order: 2
@@ -98,6 +98,11 @@ wails3 build --targets darwin/universal --formats dmg
 ```
 
 Der zweite Befehl kombiniert beide macOS-Architekturen und erstellt mit Go ein unsigniertes DMG. Er kann auf jedem unterstützten Desktop-Host ausgeführt werden.
+
+iOS und Android werden immer mit cgo gebaut. Daher legt ein Projekt, das auch Builds für Smartphones erstellt, stattdessen
+`CGO_ENABLED: "0"` in der `environment` jedes Desktop-Ziels unter `targets:`
+fest, zum Beispiel `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+Die Umgebung eines Ziels ersetzt die Build-Umgebung.
 
 Der aufgelöste Modus wird für jede Programmdatei unabhängig ausgewählt. Ein deklariertes `build.environment.CGO_ENABLED`, eine Zielumgebung oder eine Binärdateiumgebung überschreibt den Wert des aufrufenden Terminals. Andernfalls verwenden ein ausdrücklich ausgewähltes `purego`-Tag, ein CLI-/Serverprogramm oder ein Windows-Ziel standardmäßig `0`; macOS- und Linux-GUI-Programme verwenden standardmäßig `1`. `--plan --json` meldet für jede Programmdatei den aufgelösten Compiler, den CGo-Modus und die Tags. Die Kreuzkompilierung erstellt Zieldateien; zum Ausführen eines inkompatiblen Desktop-Ziels ist weiterhin der entsprechende Host erforderlich.
 
@@ -409,7 +414,14 @@ Dadurch wird `wails.ejected.yaml` erstellt. Die aktive Konfiguration wird niemal
 
 ## Kompatibilitätszeitraum
 
-`wails3 package` und `wails3 sign` sind veraltete Aliasse für denselben Planer; neue Automatisierungen sollten `wails3 build` mit einem Profil oder mit Formaten verwenden. Die Einführung ist an Releases gebunden: Im ersten Release wird YAML zum Pfad für neue Projekte, das darauffolgende Release warnt bei Legacy-Routing über Taskfiles und das nächste entfernt die Taskfile-Ausführung zusammen mit den Aliassen. Für jeden Übergang muss die Akzeptanzmatrix der nativen Hosts für das jeweilige Release vollständig erfolgreich sein.
+`wails3 package` und `wails3 sign` sind veraltete Aliasse für denselben Planer;
+neue Automatisierungen sollten `wails3 build` mit einem Profil oder Formaten verwenden. Ein
+[FluidUI](/experimental/fluidui/)-Projekt ist die Ausnahme: Dort erstellt `wails3 package`
+die Formate, die `wails.yaml` für diesen Computer auflistet, und `wails3 sign` signiert sie. Die Einführung
+ist an Releases gebunden: Das erste Release macht YAML zum Standardpfad für neue Projekte, das darauffolgende
+Release warnt vor dem veralteten Routing über das Taskfile, und das nächste entfernt die Taskfile-Ausführung
+zusammen mit den Aliasen. Bei jedem Übergang muss die Akzeptanzmatrix für native Hosts des jeweiligen Releases
+erfolgreich durchlaufen werden.
 
 Alle Felder, Typen, Standardwerte und Anwendbarkeitsregeln finden Sie in der generierten [`wails.yaml`Feldreferenz](/reference/wails-yaml-fields/).
 

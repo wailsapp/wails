@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "84574d42822ae8ce59fc",
+  "sourceFile": "experimental/fluidui/reference/components/slider.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "status": "adopted",
+      "sourcePreview": "Example",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "3b59c837d8942546eaa57e3754951e5449784c1dd11d2705470e49a038b59eaa",
+      "status": "adopted",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "status": "adopted",
+      "sourcePreview": "API",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "targetHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "status": "adopted",
+      "sourcePreview": "NewSlider",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "targetHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "status": "adopted",
+      "sourcePreview": "SliderProps",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0006-text-01": {
+      "sourceHash": "bb8d9a9cc8eabc5c72d16c9a6ac9408240021479ca2f3613dacc5c57be41a304",
+      "targetHash": "9324f61af322337a4936e8abc70c451e6e9284e74ba3bb9310c2febabdcab01c",
+      "status": "adopted",
+      "sourcePreview": "SliderProps uses a 0..100 range when both bounds are zero. Step defaults to 1.",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0007-text-01": {
+      "sourceHash": "b6c0fe605769984c1c2949a3dd9f350863b9d1b5590fe307da0b50d9217474d0",
+      "targetHash": "86664129170bc734f541496557c33ff7a1bab229e7b00f704758b7eb6d229da3",
+      "status": "adopted",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider`, wit…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-description": {
+      "sourceHash": "ab97dd5b45f3b44c63817c619f9520191abf79af4f9ee67b452348fdacc23521",
+      "targetHash": "8932b55f267a0339f834b953019d86d685061ececd7dcf29cf725816777de4cd",
+      "status": "adopted",
+      "sourcePreview": "A slider picks a number in a range by dragging a thumb or with the arrow keys. It can snap to a step…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-title": {
+      "sourceHash": "14f34284b05437cd1539814a91cab6305cfe6b78f93f5a3e59c74dcdd8e3c695",
+      "targetHash": "e06f25f1b0138a773ab75dfbe0e39eaeae39e32f3f1c74c15cc3e9282cdb325b",
+      "status": "adopted",
+      "sourcePreview": "Slider",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-001": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "ca58d8b0d5aab20e26a2e1dc454e4e7af48c6c2850ba5c49c96b05461295081b",
+      "status": "adopted",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-002": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "ca58d8b0d5aab20e26a2e1dc454e4e7af48c6c2850ba5c49c96b05461295081b",
+      "status": "adopted",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:33Z",
+      "adoptedFrom": "working-tree"
+    }
+  }
+}

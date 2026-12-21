@@ -43,6 +43,54 @@
       "updatedAt": "2026-11-03T00:02:10Z"
     },
     "a0005-description-01": {
+      "sourceHash": "a22f1eb0e5b923317a1149cee7364095a2d26d8a1455954a87da558ab397e69a",
+      "targetHash": "67f1de8454fa389486dc38b98411c55ca927fcf932768f717d0e8c9962d7ee8d",
+      "machineHash": "67f1de8454fa389486dc38b98411c55ca927fcf932768f717d0e8c9962d7ee8d",
+      "machineText": "Créez en Go une application de bureau native sans frontend web. L’interface tient dans un seul fichier Go, est dessinée par le GPU et peut être observée et pilotée par un agent d’IA.",
+      "status": "machine-translated",
+      "sourcePreview": "Build a native desktop application in Go with no web frontend. The interface is one Go file, drawn b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:44Z"
+    },
+    "a0005-title-01": {
+      "sourceHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "targetHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "machineHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "machineText": "FluidUI",
+      "status": "machine-translated",
+      "sourcePreview": "FluidUI",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:44Z"
+    },
+    "a0006-description-01": {
+      "sourceHash": "33830f42a23ad8dd897582ce847a524c118f4afb77c7a2e633a0b251fa1e4d65",
+      "targetHash": "ddfbf1349716a1f2e5aaad53c3937174614243218dab6abd8e9da06fd5c7b714",
+      "machineHash": "ddfbf1349716a1f2e5aaad53c3937174614243218dab6abd8e9da06fd5c7b714",
+      "machineText": "Organisez visuellement les vues, reliez-les à Go, puis compilez et empaquetez l’application avec la boîte à outils FluidUI.",
+      "status": "machine-translated",
+      "sourcePreview": "Lay out views visually, wire them to Go, and build and package the application, on the FluidUI toolk…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:44Z"
+    },
+    "a0006-title-01": {
+      "sourceHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "targetHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "machineHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "machineText": "Constructor",
+      "status": "machine-translated",
+      "sourcePreview": "Constructor",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:44Z"
+    },
+    "a0007-description-01": {
       "sourceHash": "2e83adfe3e4f59b2a53f27258a4ee2b19ee1f28ca7aeec8b5c74cea27bf4cc09",
       "targetHash": "f884ea84cfca08250f9ed2748392d1153a898371df8180a13484ef1084f5e2fd",
       "machineHash": "f884ea84cfca08250f9ed2748392d1153a898371df8180a13484ef1084f5e2fd",
@@ -54,7 +102,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:10Z"
     },
-    "a0005-title-01": {
+    "a0007-title-01": {
       "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
       "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
       "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
@@ -66,7 +114,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:10Z"
     },
-    "a0006-description-01": {
+    "a0008-description-01": {
       "sourceHash": "8dac96d711566d34807912b1653f335f16334c1169df6fc3f5ace265839276ce",
       "targetHash": "51b4899e54c9532878f2ef3d9dbba31732a768ba349b688a93a8d00f2d53ebe8",
       "machineHash": "51b4899e54c9532878f2ef3d9dbba31732a768ba349b688a93a8d00f2d53ebe8",
@@ -78,7 +126,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:10Z"
     },
-    "a0006-title-01": {
+    "a0008-title-01": {
       "sourceHash": "d761300a14a9527962dbbf24b7a1b63bf67a147934c592768ed7854e8ff6cf2a",
       "targetHash": "5b48a1bff9e8ccc292acfb11185710e8b698704e8972ffbec7db6aa255458ed1",
       "machineHash": "5b48a1bff9e8ccc292acfb11185710e8b698704e8972ffbec7db6aa255458ed1",
@@ -90,7 +138,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:10Z"
     },
-    "a0007-description-01": {
+    "a0009-description-01": {
       "sourceHash": "a25526bc37a6233757d3d7c73cf18c79b9221c8380eb49a173ba28283d87ce0c",
       "targetHash": "26e96763b8f88e00e0cb69fc697be13367c7d34f4f7f46d782fda5dca2343df0",
       "machineHash": "26e96763b8f88e00e0cb69fc697be13367c7d34f4f7f46d782fda5dca2343df0",
@@ -102,7 +150,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:10Z"
     },
-    "a0007-title-01": {
+    "a0009-title-01": {
       "sourceHash": "b2f079f515a5ba58e698ec213646afd77145d0dd8e6c062ef24166ccf959d0f0",
       "targetHash": "0c49f157899dfb57cdde70790e89ec32a939b69cde526b85b4418258c007c80d",
       "machineHash": "0c49f157899dfb57cdde70790e89ec32a939b69cde526b85b4418258c007c80d",
@@ -114,7 +162,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:02:10Z"
     },
-    "a0008-title-01": {
+    "a0010-title-01": {
       "sourceHash": "05cb8356ed20106729705523b2b2e84e310c8f400a2759593093589c15e9b0d3",
       "targetHash": "790f0175873940cb7ed0496a91b6e90d7ee0ae403e394eb447f5e356e20303d7",
       "machineHash": "790f0175873940cb7ed0496a91b6e90d7ee0ae403e394eb447f5e356e20303d7",
@@ -127,16 +175,16 @@
       "updatedAt": "2026-11-03T00:02:10Z"
     },
     "b0001-text-01": {
-      "sourceHash": "1d8efe36f1bf3dfc9620c681d2bdf7a405a6e11575e440994f8caa3441305c2f",
-      "targetHash": "b5966be02ba89dd1713f244416a0ee3d8a5d3485a4033c362bfb67fc20b617b2",
-      "machineHash": "b5966be02ba89dd1713f244416a0ee3d8a5d3485a4033c362bfb67fc20b617b2",
-      "machineText": "Tout ce qui figure dans cette section est, par définition, expérimental. Ces fonctionnalités sont facultatives, désactivées par défaut et peuvent changer de forme, être renommées ou être entièrement supprimées d’une version à l’autre. Ne fondez aucun élément essentiel sur elles sans vous préparer à des changements fréquents.",
+      "sourceHash": "9917a85d1a36c9fa1a9956e07a218b03e1b9de542115baff3e51e96961ece649",
+      "targetHash": "fe4f8e9dee1f06ba4b16d4aad84cbd8e48c83a0e3eb32c06c47e08c7b8588c61",
+      "machineHash": "fe4f8e9dee1f06ba4b16d4aad84cbd8e48c83a0e3eb32c06c47e08c7b8588c61",
+      "machineText": "Tout ce qui figure dans cette section est, par définition, expérimental. La plupart de ces fonctionnalités sont facultatives et désactivées par défaut. Elles peuvent toutes changer de forme, être renommées ou être entièrement supprimées d’une version à l’autre. Ne fondez aucun élément essentiel sur ces fonctionnalités sans être prêt à gérer des changements fréquents.",
       "status": "machine-translated",
-      "sourcePreview": "Everything in this section is, by definition, an experiment. Features here are opt-in, off by defaul…",
+      "sourcePreview": "Everything in this section is, by definition, an experiment. Most features here are opt-in and off b…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:02:10Z"
+      "updatedAt": "2026-12-21T23:34:44Z"
     },
     "b0002-heading-01": {
       "sourceHash": "338b0fd20d9611d9131d9cd9758fab344042b9234e17e39e139c3fec152504ff",
@@ -175,16 +223,16 @@
       "updatedAt": "2026-11-03T00:02:10Z"
     },
     "b0005-text-01": {
-      "sourceHash": "3465de9c2f16762e0fe906601a2d952bb8cb25e9a63069adc0122be1af001a56",
-      "targetHash": "b67ada1a297df42472a04f5c24c405d07c089ae2bdbfbbf49a2fac06c28440b2",
-      "machineHash": "b67ada1a297df42472a04f5c24c405d07c089ae2bdbfbbf49a2fac06c28440b2",
-      "machineText": "**Elle est facultative.** Les expérimentations ne modifient jamais le comportement par défaut de `wails3`. Vous les activez délibérément, généralement à l’aide d’une variable d’environnement ou d’une option de compilation. Lorsqu’elles sont désactivées, votre flux de travail existant ne change en rien.",
+      "sourceHash": "9a8e1257087b46dbf676acdb153f17e7fb1f4691f1016c78f99849b8c531af57",
+      "targetHash": "a5e2b6542852c4d7474d58a5f42c42b16d0a309d4f216c03e0efd6a2c49c8674",
+      "machineHash": "a5e2b6542852c4d7474d58a5f42c42b16d0a309d4f216c03e0efd6a2c49c8674",
+      "machineText": "**Son activation est facultative.** Les expérimentations ne modifient jamais le comportement par défaut de `wails3`. Vous les activez délibérément, généralement à l’aide d’une variable d’environnement ou d’une option de compilation. Lorsqu’elles sont désactivées, votre workflow existant reste inchangé. Pour activer FluidUI, créez un projet à partir d’un modèle FluidUI ou utilisez `WAILS_EXP_FLUIDUI=1`. Constructor constitue l’exception : `wails3 constructor` fonctionne sans l’un ni l’autre, et son exécution vaut activation. Consultez [Activer la fonctionnalité](/experimental/fluidui/#turn-it-on).",
       "status": "machine-translated",
       "sourcePreview": "**It's opt-in.** Experiments never change the default behaviour of `wails3`. You turn them on delibe…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:02:10Z"
+      "updatedAt": "2026-12-21T23:34:44Z"
     },
     "b0006-text-01": {
       "sourceHash": "10e5edfbf6251124598252f311b68c96d1cc7838bc2c04ff88658008afbc77b1",
@@ -271,16 +319,16 @@
       "updatedAt": "2026-11-03T00:02:10Z"
     },
     "b0013-text-01": {
-      "sourceHash": "785f626808102b3071509396fd1c4341abf9f3ac4ffa323ade72de3da764a37b",
-      "targetHash": "9c389f782f6ffcab6b0068ab0bc0e27a3b8082444f8e42af41d53e70df889074",
-      "machineHash": "9c389f782f6ffcab6b0068ab0bc0e27a3b8082444f8e42af41d53e70df889074",
-      "machineText": "Les retours les plus utiles sont concrets : ce que vous avez exécuté, le résultat attendu et ce qui s’est réellement produit. Chaque expérimentation possède son propre fil dans la catégorie **Expérimentations** des discussions GitHub :",
+      "sourceHash": "523d74b1dfd67ad7890cbeeb7324a6fb1dae081725f3bced7cc9803b1969929e",
+      "targetHash": "05d134fd1faefcb536f1f8c0d837849b08e01df06ccd556fbdebc604b4c96a0a",
+      "machineHash": "05d134fd1faefcb536f1f8c0d837849b08e01df06ccd556fbdebc604b4c96a0a",
+      "machineText": "Les retours les plus utiles sont concrets : indiquez ce que vous avez exécuté, le résultat attendu et ce qui s’est réellement produit. Chaque expérimentation possède son propre fil dans la catégorie **Expérimentations** de GitHub Discussions.",
       "status": "machine-translated",
       "sourcePreview": "The most useful feedback is concrete: what you ran, what you expected, what actually happened. Each …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:02:10Z"
+      "updatedAt": "2026-12-21T23:34:44Z"
     },
     "b0014-heading-01": {
       "sourceHash": "1706bcfcfd6f7621b48e32daba9abd29c8e83065f1947fab96fba5a6b561099c",

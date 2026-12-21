@@ -46,7 +46,7 @@ Dalam build debug, webview dapat diperiksa melalui menu Develop di Safari.
 ## Pemaketan
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -177,4 +177,4 @@ Pilihan tab bawah native diterima sebagai event `nativeTabSelected` di `window`.
 
 - Kode desktop dibuat untuk iOS tanpa perubahan — pemanggilan jendela, menu, dan baki sistem tidak melakukan apa pun.
 - Ganti dialog penyimpanan file dengan penulisan ke sandbox aplikasi, lalu bagikan file tersebut.
-- Rancang frontend secara responsif; area aman ditangani secara otomatis.
+- Rancang frontend agar responsif. Secara default, halaman tetap berada di dalam area aman. Untuk memenuhi layar, tambahkan `viewport-fit=cover` ke tag meta viewport, seperti yang dilakukan templat standar, dan gunakan `env(safe-area-inset-*)` agar konten tidak tertutup takik layar.

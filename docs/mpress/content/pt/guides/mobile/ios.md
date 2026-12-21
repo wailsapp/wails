@@ -46,7 +46,7 @@ Em builds de depuração, a WebView pode ser inspecionada pelo menu Desenvolvedo
 ## Empacotamento
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -177,4 +177,4 @@ As seleções de abas inferiores nativas chegam como um evento `nativeTabSelecte
 
 - O código para desktop é compilado para iOS sem alterações — as chamadas de janela, menu e bandeja do sistema simplesmente não fazem nada.
 - Substitua as caixas de diálogo para salvar arquivos pela gravação no sandbox do aplicativo seguida de um compartilhamento.
-- Crie o frontend com um design responsivo; as áreas seguras são tratadas automaticamente.
+- Crie o frontend com um design responsivo. Por padrão, a página permanece dentro da área segura. Para preencher a tela, adicione `viewport-fit=cover` à metatag viewport, como fazem os modelos padrão, e mantenha o conteúdo afastado do recorte da tela usando `env(safe-area-inset-*)`.

@@ -6,7 +6,7 @@ sourcePath: "experimental/index.md"
 ---
 
 @note{type="caution" title="此處皆為實驗功能"}
-本節的所有內容，顧名思義，都是實驗性功能。這些功能必須主動啟用，預設為停用，且在不同版本之間可能改變形式、重新命名，甚至完全移除。除非已準備好因應頻繁變動，否則請勿將任何關鍵功能建立在這些實驗上。
+本節中的所有內容，顧名思義，都是實驗性功能。這裡的大多數功能都需要選擇啟用，且預設為關閉；所有功能都可能在不同版本之間改變形式、重新命名，甚至完全移除。除非已準備好因應頻繁變動，否則請勿使用這些功能建置任何關鍵元件。
 
 @end
 
@@ -16,7 +16,7 @@ Wails 公開推出實驗性功能。實驗性功能是我們認為值得提早�
 
 這表示本節的所有功能都有以下幾項特性：
 
-- <strong>必須主動啟用。</strong>實驗性功能絕不會改變`wails3`的預設行為。你必須刻意啟用它們（通常使用環境變數或建置旗標）；停用時，你現有的工作流程完全不受影響。
+- <strong>需要選擇啟用。</strong>實驗性功能絕不會改變`wails3`的預設行為。您必須主動開啟它們（通常使用環境變數或建置旗標）；關閉時，您現有的工作流程不會有任何改變。若要選擇啟用 FluidUI，請使用 FluidUI 範本建立專案，或使用`WAILS_EXP_FLUIDUI=1`。Constructor 是例外：`wails3 constructor`不需要上述任一方式即可運作，而執行它本身就代表選擇啟用。請參閱[開啟功能](/experimental/fluidui/#turn-it-on)。
 - <strong>它可能不會保留下來。</strong>有些實驗性功能會發展成穩定功能，有些則會大幅重製到面目全非，或遭到捨棄。我們寧可公開嘗試並快速學習，也不願只推出已經完全確定的功能。
 - <strong>API 尚未定案。</strong>在實驗性功能逐漸成形的過程中，其名稱、旗標、預設值及行為都可能隨版本變更。版本資訊會特別說明這些變更，但請勿期待它具備穩定功能所提供的穩定性保證。
 
@@ -28,7 +28,7 @@ Wails 公開推出實驗性功能。實驗性功能是我們認為值得提早�
 - 它是否更快、更清楚或更好用，還是根本不值得切換？
 - 必須滿足哪些條件，你才會預設使用它？
 
-最有幫助的意見回饋應具體說明：你執行了什麼、預期會發生什麼，以及實際發生了什麼。每項實驗在 GitHub Discussions 的**實驗性功能**分類中都有專屬討論串：
+最有用的意見回饋應具體說明：您執行了什麼、預期會發生什麼，以及實際發生了什麼。每項實驗在 GitHub Discussions 的**實驗**類別中都有各自的討論串。
 
 @container{display="grid" columns="2" gap="1rem"}
 @linkcard{title="實驗性功能討論" href="https://github.com/wailsapp/wails/discussions/categories/experiments" description="尋找你所用實驗功能的討論串，告訴我們使用結果、哪些地方發生問題，或還缺少什麼。"}
@@ -37,6 +37,8 @@ Wails 公開推出實驗性功能。實驗性功能是我們認為值得提早�
 ## 目前的實驗性功能
 
 @container{display="grid" columns="2" gap="1rem"}
+@linkcard{title="FluidUI" href="/experimental/fluidui/" description="使用 Go 建置不含 Web 前端的原生桌面應用程式。介面由單一 Go 檔案定義、透過 GPU 繪製，且 AI 代理程式可查看並操作。"}
+@linkcard{title="Constructor" href="/experimental/constructor/" description="以視覺化方式配置檢視畫面、將其連接至 Go，並使用 FluidUI 工具組建置及封裝應用程式。"}
 @linkcard{title="Wake" href="/experimental/wake/" description="試用原生 YAML 建置系統：透過單一精靈建立並設定專案、建置及封裝專案，或檢視從 Taskfile 單向遷移的內容。"}
 @linkcard{title="無 CGO 建置" href="/experimental/#cgo-free-builds-purego" description="使用 CGO_ENABLED=0 建置 macOS 與 Linux 應用程式：不需要 C 工具鏈，也能在不使用 Docker 的情況下交叉編譯。透過 WAILS_PUREGO=1 或 purego 建置標籤啟用。"}
 @linkcard{title="LLM 控制（MCP）" href="/guides/mcp-service/" description="內建的 Model Context Protocol 伺服器，讓 LLM 代理程式能檢查、測試及操控執行中的 Wails 應用程式；不需要使用者程式碼，並可透過建置標籤啟用。"}

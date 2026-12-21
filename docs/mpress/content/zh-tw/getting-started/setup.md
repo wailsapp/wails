@@ -19,7 +19,9 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
 wails3 setup
 ```
 
-精靈會在瀏覽器中開啟，引導您檢查相依套件、設定全域專案預設值、選用的跨平台工具與簽署認證。這些偏好設定可供不同專案重複使用。
+此精靈會引導你完成相依性檢查、全域專案預設值、選用的跨平台工具和簽署憑證設定。這些偏好設定可在不同專案間重複使用。
+
+它會在使用[FluidUI 工具組](/experimental/fluidui/)繪製的獨立視窗中開啟。此視窗需要選擇啟用[FluidUI 實驗功能](/experimental/fluidui/#turn-it-on)（`WAILS_EXP_FLUIDUI=1`），而且第一次使用時會進行編譯，約需一分鐘。若未啟用，`wails3`會在瀏覽器中開啟相同的精靈。視窗無法開啟時也會如此，例如沒有 GPU、桌面工作階段，或在 macOS 上未安裝 Apple 的 Command Line Tools。執行`wails3 setup --browser`可自行選擇瀏覽器。
 
 接著就可以開始建立第一個專案：
 

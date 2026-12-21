@@ -43,6 +43,54 @@
       "updatedAt": "2026-11-03T00:04:57Z"
     },
     "a0005-description-01": {
+      "sourceHash": "a22f1eb0e5b923317a1149cee7364095a2d26d8a1455954a87da558ab397e69a",
+      "targetHash": "81fe2b0e1c30817222e12f1c7100cb9da88321ea4de9fe16c88b9bd44413f0f3",
+      "machineHash": "81fe2b0e1c30817222e12f1c7100cb9da88321ea4de9fe16c88b9bd44413f0f3",
+      "machineText": "使用 Go 构建无需 Web 前端的原生桌面应用程序。界面由单个 Go 文件定义，通过 GPU 绘制，并且 AI 智能体可以查看和操控它。",
+      "status": "machine-translated",
+      "sourcePreview": "Build a native desktop application in Go with no web frontend. The interface is one Go file, drawn b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:43Z"
+    },
+    "a0005-title-01": {
+      "sourceHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "targetHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "machineHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
+      "machineText": "FluidUI",
+      "status": "machine-translated",
+      "sourcePreview": "FluidUI",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:43Z"
+    },
+    "a0006-description-01": {
+      "sourceHash": "33830f42a23ad8dd897582ce847a524c118f4afb77c7a2e633a0b251fa1e4d65",
+      "targetHash": "96a98e91b8cadb00ea16cd3321d0804b4a51a5e8ad726c2f7d2830dddf6ed5a1",
+      "machineHash": "96a98e91b8cadb00ea16cd3321d0804b4a51a5e8ad726c2f7d2830dddf6ed5a1",
+      "machineText": "基于 FluidUI 工具包以可视化方式布局视图、将其连接到 Go，并构建和打包应用程序。",
+      "status": "machine-translated",
+      "sourcePreview": "Lay out views visually, wire them to Go, and build and package the application, on the FluidUI toolk…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:43Z"
+    },
+    "a0006-title-01": {
+      "sourceHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "targetHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "machineHash": "7a3933df8d02e0d652316e507a5a2d6423b17652a08bed71ed9b4b55fc0b6226",
+      "machineText": "Constructor",
+      "status": "machine-translated",
+      "sourcePreview": "Constructor",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:34:43Z"
+    },
+    "a0007-description-01": {
       "sourceHash": "2e83adfe3e4f59b2a53f27258a4ee2b19ee1f28ca7aeec8b5c74cea27bf4cc09",
       "targetHash": "81d219c61f7c7dce0db4a86d9042358228094804e95f71063c4c33237f313f9d",
       "machineHash": "81d219c61f7c7dce0db4a86d9042358228094804e95f71063c4c33237f313f9d",
@@ -54,7 +102,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:04:57Z"
     },
-    "a0005-title-01": {
+    "a0007-title-01": {
       "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
       "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
       "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
@@ -66,7 +114,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:04:57Z"
     },
-    "a0006-description-01": {
+    "a0008-description-01": {
       "sourceHash": "8dac96d711566d34807912b1653f335f16334c1169df6fc3f5ace265839276ce",
       "targetHash": "78dbe39be8a4b532e6ec5e2816f2191f48ec6f021ff16818dd4c90db083be542",
       "machineHash": "78dbe39be8a4b532e6ec5e2816f2191f48ec6f021ff16818dd4c90db083be542",
@@ -78,7 +126,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:04:57Z"
     },
-    "a0006-title-01": {
+    "a0008-title-01": {
       "sourceHash": "d761300a14a9527962dbbf24b7a1b63bf67a147934c592768ed7854e8ff6cf2a",
       "targetHash": "58f43c4b43eb7d2f3dce50b3cdf9e45495e01b72d482b0ade0752881cc960cb6",
       "machineHash": "58f43c4b43eb7d2f3dce50b3cdf9e45495e01b72d482b0ade0752881cc960cb6",
@@ -90,7 +138,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:04:57Z"
     },
-    "a0007-description-01": {
+    "a0009-description-01": {
       "sourceHash": "a25526bc37a6233757d3d7c73cf18c79b9221c8380eb49a173ba28283d87ce0c",
       "targetHash": "b95aa0d178c5754cac17aabca08cdbf503222868152b34ad2573fdee9de783a7",
       "machineHash": "b95aa0d178c5754cac17aabca08cdbf503222868152b34ad2573fdee9de783a7",
@@ -102,7 +150,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:04:57Z"
     },
-    "a0007-title-01": {
+    "a0009-title-01": {
       "sourceHash": "b2f079f515a5ba58e698ec213646afd77145d0dd8e6c062ef24166ccf959d0f0",
       "targetHash": "cce26566009d8d30e1ef68b6ceaeec4fc370b54e6e721187ed45819dc198ec51",
       "machineHash": "cce26566009d8d30e1ef68b6ceaeec4fc370b54e6e721187ed45819dc198ec51",
@@ -114,7 +162,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:04:57Z"
     },
-    "a0008-title-01": {
+    "a0010-title-01": {
       "sourceHash": "05cb8356ed20106729705523b2b2e84e310c8f400a2759593093589c15e9b0d3",
       "targetHash": "4c322f4b7d921c0fc50f269d3335f054c9730e9a81f0d5ba2ce22507de21a361",
       "machineHash": "4c322f4b7d921c0fc50f269d3335f054c9730e9a81f0d5ba2ce22507de21a361",
@@ -127,16 +175,16 @@
       "updatedAt": "2026-11-03T00:04:57Z"
     },
     "b0001-text-01": {
-      "sourceHash": "1d8efe36f1bf3dfc9620c681d2bdf7a405a6e11575e440994f8caa3441305c2f",
-      "targetHash": "b920d139caf3046002a47d8e243168c7713a6dfdb79e535071089f0ce8fc72ac",
-      "machineHash": "b920d139caf3046002a47d8e243168c7713a6dfdb79e535071089f0ce8fc72ac",
-      "machineText": "本节中的所有内容从定义上来说都是实验性的。这些功能需要主动启用，默认处于关闭状态，并且可能在不同版本之间改变形式、重命名，甚至被完全移除。如果尚未做好应对频繁变更的准备，请勿将它们用于关键功能。",
+      "sourceHash": "9917a85d1a36c9fa1a9956e07a218b03e1b9de542115baff3e51e96961ece649",
+      "targetHash": "385596b45efd260edb9dc8c88fff18b3442ce9f7086177031c936fae473f26b4",
+      "machineHash": "385596b45efd260edb9dc8c88fff18b3442ce9f7086177031c936fae473f26b4",
+      "machineText": "顾名思义，本节中的所有内容都是实验性功能。这里的大多数功能都需要选择启用，且默认关闭；它们都可能在不同版本之间改变形态、重命名，甚至被彻底移除。除非已准备好应对频繁变动，否则不要用它们构建任何关键功能。",
       "status": "machine-translated",
-      "sourcePreview": "Everything in this section is, by definition, an experiment. Features here are opt-in, off by defaul…",
+      "sourcePreview": "Everything in this section is, by definition, an experiment. Most features here are opt-in and off b…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:04:57Z"
+      "updatedAt": "2026-12-21T23:34:43Z"
     },
     "b0002-heading-01": {
       "sourceHash": "338b0fd20d9611d9131d9cd9758fab344042b9234e17e39e139c3fec152504ff",
@@ -175,16 +223,16 @@
       "updatedAt": "2026-11-03T00:04:57Z"
     },
     "b0005-text-01": {
-      "sourceHash": "3465de9c2f16762e0fe906601a2d952bb8cb25e9a63069adc0122be1af001a56",
-      "targetHash": "af4e1fbe9ce72aceb926deecad57bef9c926d37d70897a4d5dcb4a9e4af2eab2",
-      "machineHash": "af4e1fbe9ce72aceb926deecad57bef9c926d37d70897a4d5dcb4a9e4af2eab2",
-      "machineText": "\u003cstrong\u003e需要主动启用。\u003c/strong\u003e实验性功能绝不会改变`wails3`的默认行为。你需要有意启用它们（通常通过环境变量或构建标志）；关闭它们后，现有工作流不会发生任何变化。",
+      "sourceHash": "9a8e1257087b46dbf676acdb153f17e7fb1f4691f1016c78f99849b8c531af57",
+      "targetHash": "b375472d98bb8ef3b546921515701609ebc5b142e31e88129831556160e5a2c1",
+      "machineHash": "b375472d98bb8ef3b546921515701609ebc5b142e31e88129831556160e5a2c1",
+      "machineText": "\u003cstrong\u003e需要选择启用。\u003c/strong\u003e实验性功能绝不会改变`wails3`的默认行为。你需要有意启用它们（通常使用环境变量或构建标志）；关闭时，现有工作流不会有任何变化。要选择启用 FluidUI，可以基于 FluidUI 模板创建项目，或使用`WAILS_EXP_FLUIDUI=1`。Constructor 是个例外：`wails3 constructor`无需上述任一方式即可使用，运行它就表示选择启用。请参阅[启用](/experimental/fluidui/#turn-it-on)。",
       "status": "machine-translated",
       "sourcePreview": "**It's opt-in.** Experiments never change the default behaviour of `wails3`. You turn them on delibe…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:04:57Z"
+      "updatedAt": "2026-12-21T23:34:43Z"
     },
     "b0006-text-01": {
       "sourceHash": "10e5edfbf6251124598252f311b68c96d1cc7838bc2c04ff88658008afbc77b1",
@@ -271,16 +319,16 @@
       "updatedAt": "2026-11-03T00:04:57Z"
     },
     "b0013-text-01": {
-      "sourceHash": "785f626808102b3071509396fd1c4341abf9f3ac4ffa323ade72de3da764a37b",
-      "targetHash": "77fcacba9f030e675a1c1bfc273c0c435f91eedf2b5ec3f2c35da339222cda0a",
-      "machineHash": "77fcacba9f030e675a1c1bfc273c0c435f91eedf2b5ec3f2c35da339222cda0a",
-      "machineText": "最有用的反馈应当具体说明：你运行了什么、预期结果是什么，以及实际发生了什么。每项实验性功能在 GitHub Discussions 的**实验性功能**类别中都有自己的讨论帖：",
+      "sourceHash": "523d74b1dfd67ad7890cbeeb7324a6fb1dae081725f3bced7cc9803b1969929e",
+      "targetHash": "dcac0437412cd23445a67bdf097822c974e38cdc1ced394014cd8c0e299a60d9",
+      "machineHash": "dcac0437412cd23445a67bdf097822c974e38cdc1ced394014cd8c0e299a60d9",
+      "machineText": "最有用的反馈应当具体说明：你运行了什么、预期结果是什么、实际发生了什么。GitHub Discussions 的**实验**类别中为每项实验都设有单独的讨论帖。",
       "status": "machine-translated",
       "sourcePreview": "The most useful feedback is concrete: what you ran, what you expected, what actually happened. Each …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:04:57Z"
+      "updatedAt": "2026-12-21T23:34:43Z"
     },
     "b0014-heading-01": {
       "sourceHash": "1706bcfcfd6f7621b48e32daba9abd29c8e83065f1947fab96fba5a6b561099c",

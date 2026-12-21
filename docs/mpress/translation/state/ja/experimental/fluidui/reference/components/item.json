@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "9a4b610c5800b12592ff",
+  "sourceFile": "experimental/fluidui/reference/components/item.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineText": "例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "a466f6b41b08d0e3d995848fce606071a1b09ea72dc17329ca56e3d811ec8629",
+      "machineHash": "a466f6b41b08d0e3d995848fce606071a1b09ea72dc17329ca56e3d811ec8629",
+      "machineText": "上の画像は、次のコードで描画されています。このコードは `Element` を返します。ウィンドウツリーがこれを受け取る任意の場所に配置できます。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "bc52faefd3d5c064a8551ae5c55fb9395cd2933c9e8774c582d00f4a0644cdfd",
+      "targetHash": "bc52faefd3d5c064a8551ae5c55fb9395cd2933c9e8774c582d00f4a0644cdfd",
+      "machineHash": "bc52faefd3d5c064a8551ae5c55fb9395cd2933c9e8774c582d00f4a0644cdfd",
+      "machineText": "NewItem",
+      "status": "machine-translated",
+      "sourcePreview": "NewItem",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "1429ac6416b1ae7df25dda299d0ae0c5ca89a57330fec0d58c9851a3f316b87d",
+      "targetHash": "1429ac6416b1ae7df25dda299d0ae0c5ca89a57330fec0d58c9851a3f316b87d",
+      "machineHash": "1429ac6416b1ae7df25dda299d0ae0c5ca89a57330fec0d58c9851a3f316b87d",
+      "machineText": "ItemProps",
+      "status": "machine-translated",
+      "sourcePreview": "ItemProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "8be8cc15c161137edebae1d6eb29dc31a12ea19111a38049f8d94ff0591db86e",
+      "targetHash": "909f2f109baf1822c5139740b8b889db173c254301d1294610e1ac5d27acfb8b",
+      "machineHash": "909f2f109baf1822c5139740b8b889db173c254301d1294610e1ac5d27acfb8b",
+      "machineText": "この API をターミナルで読むには、上記のいずれかの名前を指定して `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewItem` を実行します。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewItem`, with …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "fm-description": {
+      "sourceHash": "eea7906f60b2e6efc1fb0051d787ce659e116a2e25c611628831cd022af6c5b1",
+      "targetHash": "cf14c9f9038f3c88f6c994c8de1b5e55f692dc3af87b8d913d2d7b5b3db22602",
+      "machineHash": "cf14c9f9038f3c88f6c994c8de1b5e55f692dc3af87b8d913d2d7b5b3db22602",
+      "machineText": "項目は、アイコン、タイトル、説明で構成されるリストの1行です。設定、検索結果、および各エントリが何らかの対象を示すリストで使用します。",
+      "status": "machine-translated",
+      "sourcePreview": "An item is one row of a list: an icon, a title and a description. Use it for settings, search result…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "fm-title": {
+      "sourceHash": "652bcc3a478428893cc505ae19f847b49be52f861bedc64bb192ceed409fa733",
+      "targetHash": "0943908e8c16e6ce0a6175b45cc256f2130c71ec20437094d3b99321c4073b1e",
+      "machineHash": "0943908e8c16e6ce0a6175b45cc256f2130c71ec20437094d3b99321c4073b1e",
+      "machineText": "項目",
+      "status": "machine-translated",
+      "sourcePreview": "Item",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "66605bf65de2298580b24dc4eb6d6e327447ab92b4a3b9b01f2fc7091e753810",
+      "targetHash": "0703442356ca676137d431f58689ea60ed1162947847e5d43750edf0a7cd09a0",
+      "machineHash": "0703442356ca676137d431f58689ea60ed1162947847e5d43750edf0a7cd09a0",
+      "machineText": "2つのリスト行：アイコンとアウトラインがある「ドキュメント」と、アイコンもアウトラインもない「リリースノート」",
+      "status": "machine-translated",
+      "sourcePreview": "Two list rows: Documentation with an icon and an outline, and Release notes with no icon and no outl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "66605bf65de2298580b24dc4eb6d6e327447ab92b4a3b9b01f2fc7091e753810",
+      "targetHash": "0703442356ca676137d431f58689ea60ed1162947847e5d43750edf0a7cd09a0",
+      "machineHash": "0703442356ca676137d431f58689ea60ed1162947847e5d43750edf0a7cd09a0",
+      "machineText": "2つのリスト行：アイコンとアウトラインがある「ドキュメント」と、アイコンもアウトラインもない「リリースノート」",
+      "status": "machine-translated",
+      "sourcePreview": "Two list rows: Documentation with an icon and an outline, and Release notes with no icon and no outl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:16:58Z"
+    }
+  }
+}

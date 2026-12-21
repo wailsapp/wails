@@ -1,5 +1,5 @@
 ---
-title: "Build YAML"
+title: "Konfigurasikan build dengan wails.yaml"
 description: "Konfigurasikan dan jalankan sistem build native Wails v3 eksperimental dengan satu file wails.yaml."
 sidebar:
   order: 2
@@ -99,6 +99,11 @@ wails3 build --targets darwin/universal --formats dmg
 ```
 
 Perintah kedua menggabungkan kedua arsitektur macOS dan membuat DMG tanpa tanda tangan menggunakan Go. Perintah ini dapat dijalankan pada host desktop apa pun yang didukung.
+
+iOS dan Android selalu di-build dengan cgo. Oleh karena itu, proyek yang juga di-build untuk ponsel menetapkan
+`CGO_ENABLED: "0"` dalam `environment` untuk setiap target desktop di bawah `targets:`,
+misalnya `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+Lingkungan target menggantikan lingkungan build.
 
 Mode hasil resolusi dipilih secara independen untuk setiap executable. `build.environment.CGO_ENABLED` yang dideklarasikan, lingkungan target, atau lingkungan biner menggantikan nilai terminal yang menjalankan perintah. Jika tidak, tag `purego` yang dipilih secara eksplisit, program CLI/server, atau target Windows menggunakan `0` secara default; program GUI macOS dan Linux menggunakan `1` secara default. `--plan --json` melaporkan compiler, mode CGo, dan tag hasil resolusi untuk setiap executable. Kompilasi silang membuat file target; menjalankan target desktop yang tidak kompatibel tetap memerlukan host yang sesuai.
 
@@ -418,11 +423,13 @@ Tindakan ini membuat `wails.ejected.yaml`. Tindakan ini tidak pernah menulis ula
 ## Periode kompatibilitas
 
 `wails3 package` dan `wails3 sign` adalah alias usang untuk perencana yang sama;
-otomatisasi baru sebaiknya menggunakan `wails3 build` dengan profil atau format. Peluncurannya
-dibatasi oleh rilis: rilis pertama menjadikan YAML sebagai jalur untuk proyek baru, rilis berikutnya
-memperingatkan tentang perutean Taskfile lama, dan rilis selanjutnya menghapus eksekusi Taskfile
+automatisasi baru harus menggunakan `wails3 build` dengan profil atau format. Proyek
+[FluidUI](/experimental/fluidui/) merupakan pengecualian: dalam proyek tersebut, `wails3 package`
+membuat format yang tercantum dalam `wails.yaml` untuk komputer ini, dan `wails3 sign` menandatanganinya. Peluncuran
+bertahap dibatasi oleh rilis: rilis pertama menjadikan YAML sebagai jalur untuk proyek baru, rilis berikutnya
+memberikan peringatan tentang perutean Taskfile lama, dan rilis setelahnya menghapus eksekusi Taskfile
 beserta alias tersebut. Setiap transisi mengharuskan matriks pengujian penerimaan host native
-untuk rilis tersebut lulus.
+untuk rilis tersebut berstatus lulus.
 
 Lihat referensi kolom [`wails.yaml` yang dihasilkan](/reference/wails-yaml-fields/)
 untuk setiap kolom, tipe, nilai default, dan aturan penerapan.

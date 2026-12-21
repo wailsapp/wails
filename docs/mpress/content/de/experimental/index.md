@@ -6,7 +6,7 @@ sourcePath: "experimental/index.md"
 ---
 
 @note{type="caution" title="Hier gibt es Experimente"}
-Alles in diesem Abschnitt ist per Definition ein Experiment. Diese Funktionen müssen ausdrücklich aktiviert werden, sind standardmäßig deaktiviert und können zwischen Releases ihre Form oder ihren Namen ändern oder vollständig entfernt werden. Verwenden Sie sie nur für tragende Komponenten, wenn Sie auf häufige Änderungen vorbereitet sind.
+Alles in diesem Abschnitt ist per Definition experimentell. Die meisten hier beschriebenen Funktionen müssen explizit aktiviert werden und sind standardmäßig deaktiviert. Sie alle können zwischen Releases umgestaltet, umbenannt oder vollständig entfernt werden. Setze sie nicht für kritische Komponenten ein, wenn du nicht auf häufige Änderungen vorbereitet bist.
 
 @end
 
@@ -16,7 +16,7 @@ Wails entwickelt Experimente öffentlich. Ein Experiment ist eine Idee, die wir 
 
 Daraus ergeben sich für alles in diesem Abschnitt einige Punkte:
 
-- **Die Aktivierung ist optional.** Experimente ändern niemals das Standardverhalten von `wails3`. Sie aktivieren sie bewusst – üblicherweise mit einer Umgebungsvariablen oder einem Build-Flag. Bleiben sie deaktiviert, ändert sich nichts an Ihrem bestehenden Arbeitsablauf.
+- **Die Aktivierung erfolgt explizit.** Experimente ändern niemals das Standardverhalten von `wails3`. Du aktivierst sie bewusst – normalerweise mit einer Umgebungsvariablen oder einem Build-Flag. Solange sie deaktiviert sind, ändert sich an deinem bestehenden Workflow nichts. FluidUI aktivierst du, indem du ein Projekt aus einer FluidUI-Vorlage erstellst oder `WAILS_EXP_FLUIDUI=1` verwendest. Constructor ist die Ausnahme: `wails3 constructor` funktioniert auch ohne beides; durch seine Ausführung aktivierst du das Experiment. Siehe [Aktivieren](/experimental/fluidui/#turn-it-on).
 - **Das Experiment bleibt möglicherweise nicht erhalten.** Einige Experimente werden zu stabilen Funktionen. Andere werden bis zur Unkenntlichkeit überarbeitet oder eingestellt. Wir probieren Dinge lieber öffentlich aus und lernen schnell daraus, statt nur das zu veröffentlichen, dessen wir uns bereits sicher sind.
 - **Die API ist nicht eingefroren.** Während ein Experiment seine endgültige Form findet, können sich Namen, Flags, Standardwerte und Verhalten zwischen Releases ändern. Die Release Notes weisen auf Änderungen hin, aber erwarten Sie nicht die Stabilitätsgarantien stabiler Funktionen.
 
@@ -28,7 +28,7 @@ Dies ist der entscheidende Punkt. Ob Experimente fortgeführt oder eingestellt w
 - War es schneller, verständlicher oder angenehmer – oder den Wechsel nicht wert?
 - Welche Voraussetzungen müssten erfüllt sein, damit Sie es standardmäßig verwenden?
 
-Am hilfreichsten ist konkretes Feedback: was Sie ausgeführt haben, was Sie erwartet haben und was tatsächlich passiert ist. Für jedes Experiment gibt es in den GitHub Discussions einen eigenen Thread in der Kategorie **Experimente**:
+Am hilfreichsten ist konkretes Feedback: was du ausgeführt hast, welches Ergebnis du erwartet hast und was tatsächlich passiert ist. Für jedes Experiment gibt es in der Kategorie **Experimente** in GitHub Discussions einen eigenen Thread.
 
 @container{display="grid" columns="2" gap="1rem"}
 @linkcard{title="Diskussionen zu Experimenten" href="https://github.com/wailsapp/wails/discussions/categories/experiments" description="Suchen Sie den Thread zu Ihrem Experiment und teilen Sie uns mit, wie es funktioniert hat, was nicht funktioniert oder was fehlt."}
@@ -37,6 +37,8 @@ Am hilfreichsten ist konkretes Feedback: was Sie ausgeführt haben, was Sie erwa
 ## Aktuelle Experimente
 
 @container{display="grid" columns="2" gap="1rem"}
+@linkcard{title="FluidUI" href="/experimental/fluidui/" description="Erstelle eine native Desktopanwendung in Go ohne Web-Frontend. Die Benutzeroberfläche besteht aus einer einzigen, von der GPU gerenderten Go-Datei, die ein KI-Agent erfassen und bedienen kann."}
+@linkcard{title="Constructor" href="/experimental/constructor/" description="Ordne Ansichten visuell an, verknüpfe sie mit Go und erstelle und paketierе die Anwendung auf Basis des FluidUI-Toolkits."}
 @linkcard{title="Wake" href="/experimental/wake/" description="Probieren Sie das native YAML-Build-System aus: Erstellen und konfigurieren Sie ein Projekt in einem einzigen Assistenten, bauen und paketieren Sie es oder prüfen Sie eine unidirektionale Migration von Taskfiles."}
 @linkcard{title="CGO-freie Builds" href="/experimental/#cgo-free-builds-purego" description="Bauen Sie macOS- und Linux-Apps mit CGO_ENABLED=0: keine C-Toolchain, Cross-Kompilierung ohne Docker. Aktivierung mit WAILS_PUREGO=1 oder dem Build-Tag purego."}
 @linkcard{title="LLM-Steuerung (MCP)" href="/guides/mcp-service/" description="Ein integrierter Model-Context-Protocol-Server, mit dem LLM-Agenten eine laufende Wails-App untersuchen, testen und steuern können – ohne erforderlichen Benutzercode und aktiviert über ein Build-Tag."}

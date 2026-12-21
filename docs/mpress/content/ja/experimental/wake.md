@@ -1,5 +1,5 @@
 ---
-title: "Wake"
+title: "Wake を使い始める"
 description: "最初の Wake プロジェクトを作成し、プロジェクト作成ウィザードに沿ってビルドおよび実行する方法と、既存の Taskfile プロジェクトを移行する方法を説明します。"
 slug: "experimental/wake"
 sourcePath: "experimental/wake.md"

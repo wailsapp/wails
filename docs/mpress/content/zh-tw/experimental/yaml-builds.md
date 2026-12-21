@@ -1,5 +1,5 @@
 ---
-title: "YAML 建置"
+title: "使用 wails.yaml 設定建置"
 description: "使用單一 wails.yaml 檔案設定並執行實驗性的 Wails v3 原生建置系統。"
 sidebar:
   order: 2
@@ -98,6 +98,10 @@ wails3 build --targets darwin/universal --formats dmg
 ```
 
 第二個命令會合併兩種 macOS 架構，並使用 Go 建立未簽署的 DMG。它可在任何受支援的桌面主機上執行。
+
+iOS 和 Android 一律使用 cgo 建置，因此同時為手機建置的專案，應改為在 `targets:` 下各桌面目標的 `environment` 中設定
+`CGO_ENABLED: "0"`，例如 `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`。
+目標的環境會取代建置環境。
 
 每個可執行檔會各自選擇解析後的模式。已宣告的`build.environment.CGO_ENABLED`、目標環境或二進位檔環境會覆寫呼叫命令之終端機的值。否則，明確選取的`purego`標籤、CLI／伺服器程式或 Windows 目標預設使用`0`；macOS 和 Linux GUI 程式預設使用`1`。`--plan --json`會報告每個可執行檔解析後的編譯器、CGo 模式和標籤。交叉編譯會建立目標檔案；若要執行不相容的桌面目標，仍需使用適當的主機。
 
@@ -412,7 +416,10 @@ wails3 eject
 
 ## 相容性期間
 
-`wails3 package`和`wails3 sign`是同一規劃器已棄用的別名；新的自動化應搭配設定檔或格式使用`wails3 build`。推出時程受版本控制：第一個版本會讓 YAML 成為新專案的使用路徑，下一個版本會針對舊版 Taskfile 路由發出警告，再下一個版本則會移除 Taskfile 執行功能及這些別名。每次轉換都要求該版本的原生主機驗收矩陣全部通過。
+`wails3 package` 和 `wails3 sign` 是同一個規劃器的已棄用別名；
+新的自動化應搭配設定檔或格式使用 `wails3 build`。[FluidUI](/experimental/fluidui/) 專案則是例外：在這類專案中，`wails3 package`
+會產生 `wails.yaml` 為這台電腦列出的格式，而 `wails3 sign` 會為這些格式簽章。推出時程受版本發布管控：第一個版本讓 YAML 成為新專案採用的途徑，後續版本會針對舊版 Taskfile 路由發出警告，再下一個版本則會移除 Taskfile
+執行功能及這些別名。每次轉換都要求該版本的原生主機驗收矩陣全部通過。
 
 如需瞭解每個欄位、型別、預設值及適用性規則，請參閱產生的[`wails.yaml`欄位參考](/reference/wails-yaml-fields/)。
 

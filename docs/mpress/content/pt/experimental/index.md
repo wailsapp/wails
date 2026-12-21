@@ -6,7 +6,7 @@ sourcePath: "experimental/index.md"
 ---
 
 @note{type="caution" title="Área de experimentos"}
-Tudo nesta seção é, por definição, um experimento. Os recursos apresentados aqui são opcionais, ficam desativados por padrão e podem mudar de formato, ser renomeados ou ser totalmente removidos entre versões. Não faça nada essencial depender deles sem estar preparado para mudanças frequentes.
+Tudo nesta seção é, por definição, experimental. A maioria dos recursos apresentados aqui é opcional e vem desativada por padrão, e todos eles podem mudar de forma, ser renomeados ou até mesmo removidos entre versões. Não crie nada essencial com base neles sem estar preparado para mudanças frequentes.
 
 @end
 
@@ -16,7 +16,7 @@ O Wails disponibiliza experimentos publicamente. Um experimento é uma ideia que
 
 Isso significa que algumas condições se aplicam a tudo nesta seção:
 
-- **É opcional.** Os experimentos nunca alteram o comportamento padrão de `wails3`. Você os ativa deliberadamente (geralmente com uma variável de ambiente ou flag de compilação) e, quando estão desativados, nada muda no seu fluxo de trabalho existente.
+- **É opcional.** Os experimentos nunca alteram o comportamento padrão do `wails3`. Você os ativa deliberadamente (geralmente com uma variável de ambiente ou uma flag de compilação) e, enquanto estiverem desativados, nada muda no seu fluxo de trabalho existente. Para habilitar o FluidUI, crie um projeto a partir de um modelo do FluidUI ou use `WAILS_EXP_FLUIDUI=1`. O Constructor é a exceção: `wails3 constructor` funciona sem nenhum dos dois, e executá-lo já significa habilitá-lo. Consulte [Ativação](/experimental/fluidui/#turn-it-on).
 - **Pode não sobreviver.** Alguns experimentos tornam-se recursos estáveis. Outros são reformulados a ponto de ficarem irreconhecíveis ou são descartados. Preferimos experimentar em público e aprender rapidamente a lançar apenas aquilo sobre o qual já temos certeza.
 - **A API não está consolidada.** Nomes, flags, valores padrão e comportamentos podem mudar entre versões enquanto o experimento toma forma. As notas de versão destacarão as mudanças, mas não espere as garantias de estabilidade oferecidas pelos recursos estáveis.
 
@@ -28,7 +28,7 @@ Esta é a parte importante. Os experimentos prosperam ou desaparecem de acordo c
 - Foi mais rápido, mais claro ou mais agradável — ou a mudança não valeu a pena?
 - Quais condições precisariam ser atendidas para você usá-lo por padrão?
 
-O feedback mais útil é concreto: o que você executou, o que esperava e o que realmente aconteceu. Cada experimento tem sua própria discussão na categoria **Experimentos** do GitHub Discussions:
+O feedback mais útil é concreto: o que você executou, o que esperava e o que realmente aconteceu. Cada experimento tem sua própria discussão na categoria **Experimentos** do GitHub Discussions.
 
 @container{display="grid" columns="2" gap="1rem"}
 @linkcard{title="Discussões sobre experimentos" href="https://github.com/wailsapp/wails/discussions/categories/experiments" description="Encontre a discussão do experimento que você está usando e conte como foi, o que não funcionou ou o que está faltando."}
@@ -37,6 +37,8 @@ O feedback mais útil é concreto: o que você executou, o que esperava e o que 
 ## Experimentos atuais
 
 @container{display="grid" columns="2" gap="1rem"}
+@linkcard{title="FluidUI" href="/experimental/fluidui/" description="Crie uma aplicação desktop nativa em Go, sem frontend web. A interface consiste em um único arquivo Go, é renderizada pela GPU e pode ser visualizada e controlada por um agente de IA."}
+@linkcard{title="Constructor" href="/experimental/constructor/" description="Organize as views visualmente, conecte-as ao Go e compile e empacote a aplicação usando o toolkit FluidUI."}
 @linkcard{title="Wake" href="/experimental/wake/" description="Experimente o sistema de compilação YAML nativo: crie e configure um projeto em um único assistente, compile e empacote o projeto ou analise uma migração unidirecional de Taskfiles."}
 @linkcard{title="Compilações sem CGO" href="/experimental/#cgo-free-builds-purego" description="Compile aplicativos para macOS e Linux com CGO_ENABLED=0: sem toolchain C e com compilação cruzada sem Docker. Ativado com WAILS_PUREGO=1 ou com a tag de compilação purego."}
 @linkcard{title="Controle por LLM (MCP)" href="/guides/mcp-service/" description="Um servidor integrado do Model Context Protocol que permite que agentes de LLM inspecionem, testem e controlem um aplicativo Wails em execução — sem exigir código do usuário e ativado com uma tag de compilação."}

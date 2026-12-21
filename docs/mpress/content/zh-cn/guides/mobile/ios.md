@@ -46,7 +46,7 @@ wails3 task ios:xcode       # open the generated Xcode project
 ## 打包
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -72,7 +72,7 @@ wails3 task ios:package:ipa IOS_PLATFORM=device ...  # distribution .ipa
 
 ## 配置
 
-`build/config.yml`：
+`build/config.yml`:
 
 ```yaml
 ios:
@@ -177,4 +177,4 @@ const info = await IOS.Device.Info();
 
 - 桌面端代码无需修改即可为 iOS 构建——窗口、菜单和系统托盘调用不会执行任何操作。
 - 将保存文件对话框替换为写入应用沙盒并共享。
-- 采用响应式设计构建前端；安全区域会自动处理。
+- 采用响应式设计构建前端。默认情况下，页面保持在安全区域内。若要铺满屏幕，请像标准模板一样，在 viewport meta 标签中添加`viewport-fit=cover`，并使用`env(safe-area-inset-*)`使内容避开刘海区域。
