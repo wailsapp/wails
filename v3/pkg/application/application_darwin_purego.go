@@ -472,7 +472,9 @@ func (m *macosApp) run() error {
 		runOnMain(func() {
 			app := class("NSApplication").send("sharedApplication")
 			app.send("setActivationPolicy:", int(m.parent.options.Mac.ActivationPolicy))
-			app.send("activateIgnoringOtherApps:", true)
+			if m.parent.activateAtLaunch() {
+				app.send("activateIgnoringOtherApps:", true)
+			}
 		})
 		if err := m.processAndCacheScreens(); err != nil {
 			m.parent.handleError(err)
