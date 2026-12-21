@@ -592,13 +592,13 @@ func main() {
 	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "cnotes", Width: 760, Height: 640,
 		Content: window.Content(func() fluidui.Element {
-			return fluidui.FlexRow("around",
+			return fluidui.FlexRow(
 				fluidui.Button("Beside a view, from Go").ID("side").Variant(fluidui.Outline).Do(func() error {
 					home.Message.Set("Set by the Go around it")
 					return nil
 				}),
 				page.Element("home"),
-			).Gap(12).Padding(12)
+			).Justify(fluidui.SpaceAround).Gap(12).Padding(12)
 		}),
 	})
 	if err := app.Run(); err != nil {
