@@ -694,6 +694,8 @@ func Java_com_wails_app_WailsBridge_nativeInit(env *C.JNIEnv, obj C.jobject, bri
 		return
 	}
 
+	androidHome()
+
 	// Start the registered main function in a goroutine
 	androidMainLock.Lock()
 	mainFunc := androidMainFunc
