@@ -237,7 +237,7 @@ func (e *Editor) openCode(name string) {
 		return
 	}
 	e.code.mountPanel(&codePanel{view: e.Path, name: name, target: name, method: method, shown: shownSource(method.Source)}, firstBodyPosition(shownSource(method.Source)))
-	e.Status = fmt.Sprintf("%s · %s:%d", name, filepath.Base(method.File), method.Line)
+	e.Status = "" // the tab and the caret say where this is
 }
 
 // openFile shows a whole file in the panel, with the caret at line or, without
@@ -270,7 +270,7 @@ func (e *Editor) showFile(target string, file FileCode, line int, verb string) {
 		e.setCodeMessage(file.Problem)
 		return
 	}
-	e.Status = fmt.Sprintf("%s:%d", filepath.Base(file.File), line)
+	e.Status = "" // the tab and the caret say where this is
 }
 
 // editWholeFile is the panel's Edit file: it shows the file around the method,
@@ -632,7 +632,7 @@ func (e *Editor) goToLine(file string, line int, verb string) {
 	e.ShowStage(stageCode)
 	e.report(e.UI.Focus(codeSource))
 	e.report(e.UI.SetSelection(codeSource, at, at))
-	e.Status = fmt.Sprintf("%s:%d", filepath.Base(file), line)
+	e.Status = "" // the tab and the caret say where this is
 }
 
 // projectPath names a file for GoCode: from the project when it can be.
