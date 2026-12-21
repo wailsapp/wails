@@ -18,6 +18,13 @@ func elementNode(self objc.ID) (fluidui.AccessibilityNode, bool) {
 	}
 	return state.node, true
 }
+
+// childrenVisiting are the elements nativeChildren is reading the children of. An
+// element whose children have been cleared leaves accessibilityChildren to AppKit, which
+// for a table or a list builds them from accessibilityRows: nativeChildren again, for
+// the same element, until the stack runs out. Only the main thread reads it.
+var childrenVisiting = map[objc.ID]bool{}
+
 func nativeChildren(self objc.ID, predicate func(fluidui.AccessibilityNode) bool, recursive bool) objc.ID {
 	array := objc.Send[objc.ID](objc.ID(objc.GetClass("NSMutableArray")), sel("array"))
 	if !mainThread() {
@@ -25,6 +32,11 @@ func nativeChildren(self objc.ID, predicate func(fluidui.AccessibilityNode) bool
 	}
 	var visit func(objc.ID)
 	visit = func(parent objc.ID) {
+		if childrenVisiting[parent] {
+			return
+		}
+		childrenVisiting[parent] = true
+		defer delete(childrenVisiting, parent)
 		children := objc.Send[objc.ID](parent, sel("accessibilityChildren"))
 		for i, count := uintptr(0), objc.Send[uintptr](children, sel("count")); i < count; i++ {
 			object := objc.Send[objc.ID](children, sel("objectAtIndex:"), i)
