@@ -7,6 +7,7 @@ import (
 	_ "embed"
 	"flag"
 	"fmt"
+	"github.com/wailsapp/wails/v3/internal/features"
 	"log"
 	"os"
 	"path/filepath"
@@ -49,6 +50,9 @@ const minWidth, minHeight, maxWidth, maxHeight = 1060, 660, 2560, 1600
 const smallestWidth, smallestHeight = 900, 600
 
 func main() {
+	// Constructor is FluidUI's editor: the wails3 it runs to list templates, make, build
+	// and package projects needs FluidUI on, however Constructor itself was started.
+	features.EnableFluidUI()
 	var opt options
 	flag.StringVar(&opt.project, "project", "constructor.json", "existing Constructor project or destination for a new project")
 	flag.StringVar(&opt.analyse, "analyse", "", "read-only Wails project directory to inspect in the native Inspector")
