@@ -44,6 +44,6 @@ wails3 package      # what you hand to someone, in bin/
 `wails3 build` and `wails3 dev` build this project with cgo on macOS and Linux, as a plain
 `go build` does: on Linux that needs a C compiler and the GTK 4 and WebKitGTK 6.0
 development packages, which `wails3 doctor` lists. To build without cgo, set
-`CGO_ENABLED: "0"` under `build: environment:` in `wails.yaml`. The settings in `.vscode/`
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo. The settings in `.vscode/`
 and `.zed/` give gopls the experimental `fluidui` tag, so the editor works without those
 packages too. For another editor, give gopls `buildFlags` of `-tags=fluidui`.

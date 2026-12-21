@@ -122,6 +122,11 @@ wails3 build --targets darwin/universal --formats dmg
 The second command combines both macOS architectures and creates an unsigned
 DMG using Go. It can run on any supported desktop host.
 
+iOS and Android always build with cgo, so a project that also builds for phones sets
+`CGO_ENABLED: "0"` in the `environment` of each desktop target under `targets:`
+instead, for example `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+A target's environment replaces the build environment.
+
 The resolved mode is selected independently for each executable. A declared
 `build.environment.CGO_ENABLED`, target environment or binary environment
 overrides the invoking terminal's value. Otherwise, an explicitly selected

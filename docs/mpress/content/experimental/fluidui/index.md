@@ -70,10 +70,23 @@ missing.
 
 A plain `go build` works too.
 
-To build without cgo, with no C compiler or development packages, set `CGO_ENABLED: "0"`
-under `build: environment:` in `wails.yaml`. A macOS or Linux build then uses the Go-only
-backend, which also builds for those systems from any other without a container. A project
-that imports a package written with cgo can't do that.
+To build without cgo, with no C compiler or development packages, set `CGO_ENABLED: "0"` on
+each macOS and Linux target in `wails.yaml`. Phones always build with cgo, so it goes on the
+desktop targets rather than the whole build:
+
+```yaml
+targets:
+  darwin/arm64:
+    environment:
+      CGO_ENABLED: "0"
+  linux/amd64:
+    environment:
+      CGO_ENABLED: "0"
+```
+
+Those targets then use the Go-only backend, which builds and packages them from any other
+system without a container, Windows included. A target left out keeps cgo. A project that
+imports a package written with cgo can't build this way.
 
 ### Phones and tablets
 
@@ -83,8 +96,8 @@ Android SDK, NDK and a JDK. See [Phones and tablets](/experimental/fluidui/mobil
 ### Check your setup
 
 `wails3 doctor` shows what it finds. Run it inside a FluidUI project and it marks npm, which
-only web projects use, and the GTK and WebKitGTK development packages as not needed, and
-does not count them against being ready. Run elsewhere, it asks for them.
+only web projects use, as not needed, and does not count it against being ready. Run
+elsewhere, it asks for npm too.
 
 ### Machines with no GPU
 

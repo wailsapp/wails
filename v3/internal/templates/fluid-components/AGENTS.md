@@ -28,7 +28,7 @@ In a virtual machine with no GPU, set `WAILS_FLUIDUI_SOFTWARE=1` for `wails3 dev
 `wails3 build`, `wails3 dev` and `wails3 shot` build this project with cgo on macOS and
 Linux, as a plain `go build` does: on Linux that needs a C compiler and the GTK 4 and
 WebKitGTK 6.0 development packages, which `wails3 doctor` lists. To build without cgo, set
-`CGO_ENABLED: "0"` under `build: environment:` in `wails.yaml`.
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo.
 
 `.vscode/settings.json` and `.zed/settings.json` give gopls the experimental `fluidui` tag,
 so the editor works without those packages too. For another editor, set gopls's
