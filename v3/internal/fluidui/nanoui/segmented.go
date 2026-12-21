@@ -123,7 +123,7 @@ func NewSegmentedControl(id string, props SegmentedControlProps) fluidui.Element
 		children = append(children, fluidui.Element{Widget: widget})
 	}
 
-	root := fluidui.NewFlex(id, fluidui.FlexStyle{
+	root := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction:  fluidui.Row,
 		Padding:    fluidui.AllEdges(SegmentedTrackPadding),
 		Gap:        SegmentedGap,
@@ -132,7 +132,7 @@ func NewSegmentedControl(id string, props SegmentedControlProps) fluidui.Element
 		MinWidth:   fluidui.Px(0),
 		NoShrink:   true,
 		AlignItems: fluidui.AlignStretch,
-	}, children...)
+	}, children...).ID(id)
 	root.Widget.Disabled = props.Disabled
 	root.Widget.Paint = paintSegmentedTrack
 	if props.Label != "" || props.Description != "" {

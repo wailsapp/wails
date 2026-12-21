@@ -12,7 +12,7 @@ func TestMixedCheckboxActivation(t *testing.T) {
 			for _, checked := range []bool{false, true} {
 				view := NewUI()
 				var changes []bool
-				control := NewCheckbox("all", CheckboxProps{Checked: checked, Indeterminate: true, OnChange: func(v bool) { changes = append(changes, v) }})
+				control := idNewCheckbox("all", CheckboxProps{Checked: checked, Indeterminate: true, OnChange: func(v bool) { changes = append(changes, v) }})
 				control.Widget.Bounds = Rect{10, 10, 16, 16}
 				addWidget(t, view, control.Widget)
 				before := accessibleNode(t, view, "all")
@@ -65,7 +65,7 @@ func activateMixedCheckbox(t *testing.T, view *UI, method string) {
 func TestMixedCheckboxAccessibilityRoleOverride(t *testing.T) {
 	for _, checked := range []bool{false, true} {
 		view := NewUI()
-		control := NewCheckbox("all", CheckboxProps{Checked: checked, Indeterminate: true}).Widget
+		control := idNewCheckbox("all", CheckboxProps{Checked: checked, Indeterminate: true}).Widget
 		control.Accessibility = &AccessibilityOptions{Role: AccessibilitySwitch}
 		addWidget(t, view, control)
 		n := accessibleNode(t, view, control.ID)
@@ -120,7 +120,7 @@ func TestMixedCheckboxPainterState(t *testing.T) {
 		r, _ := gpuRoutingRenderer(t, 100, 100, 1, NeutralDark())
 		view := NewUI()
 		probe := &controlStateSkin{}
-		control := NewCheckbox("all", CheckboxProps{Indeterminate: true, Invalid: true}).Widget
+		control := idNewCheckbox("all", CheckboxProps{Indeterminate: true, Invalid: true}).Widget
 		control.Bounds = Rect{10, 10, 16, 16}
 		if skin {
 			view.SetSkin(probe)
@@ -136,7 +136,7 @@ func TestMixedCheckboxPainterState(t *testing.T) {
 			}
 		}
 	}
-	if NewSwitch("switch", SwitchProps{Indeterminate: true}).Widget.Indeterminate {
+	if idNewSwitch("switch", SwitchProps{Indeterminate: true}).Widget.Indeterminate {
 		t.Fatal("switch constructor retained a checkbox-only state")
 	}
 }
@@ -191,7 +191,7 @@ func TestDefaultMixedCheckboxTransitionNeverFlashesCheckWhenClearing(t *testing.
 			r.gpu = gpu
 			ui := NewUI()
 			ui.Motion = &MotionTheme{Selection: Transition{Duration: .2, Easing: EaseLinear}}
-			w := NewCheckbox("all", CheckboxProps{Indeterminate: true}).Widget
+			w := idNewCheckbox("all", CheckboxProps{Indeterminate: true}).Widget
 			w.Bounds = Rect{10, 10, 16, 16}
 			addWidget(t, ui, w)
 			ui.StepEffects()
@@ -228,7 +228,7 @@ func TestMixedCheckboxTransitionAndReuse(t *testing.T) {
 	r, _ := gpuRoutingRenderer(t, 100, 100, 1, NeutralLight())
 	view := NewUI()
 	view.Motion = DefaultMotion()
-	control := NewCheckbox("all", CheckboxProps{Indeterminate: true}).Widget
+	control := idNewCheckbox("all", CheckboxProps{Indeterminate: true}).Widget
 	control.Bounds = Rect{10, 10, 16, 16}
 	addWidget(t, view, control)
 	view.StepEffects()

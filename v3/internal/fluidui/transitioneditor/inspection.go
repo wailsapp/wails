@@ -30,32 +30,32 @@ func (e *Editor) SetView(view string) bool {
 func (e *Editor) View() string { return e.inspectionView }
 
 func (e *Editor) inspectionPanels() []fluidui.Element {
-	refresh := fluidui.NewButton(e.id+"-inspection-refresh", "Refresh snapshot", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	refresh := fluidui.NewButton("Refresh snapshot", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		if err := e.Refresh(); err != nil {
 			e.fail(err)
 		}
-	}})
+	}}).ID(e.id + "-inspection-refresh")
 	e.controls["inspection-refresh"] = refresh.Widget
-	search := fluidui.Input(e.id + "-hierarchy-search").Placeholder("Find a widget…").OnChange(e.FilterHierarchy)
+	search := fluidui.Input().ID(e.id + "-hierarchy-search").Placeholder("Find a widget…").OnChange(e.FilterHierarchy)
 	e.controls["hierarchy-search"] = search.Widget
-	host := fluidui.NewFlex(e.id+"-hierarchy-host", fluidui.FlexStyle{Height: fluidui.Px(260), Direction: fluidui.Column})
-	panel := fluidui.NewFlex(e.id+"-hierarchy", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, NoShrink: true}, search, host)
+	host := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(260), Direction: fluidui.Column}).ID(e.id + "-hierarchy-host")
+	panel := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, NoShrink: true}, search, host).ID(e.id + "-hierarchy")
 	e.sections["inspection-hierarchy"] = panel.Widget
 	result := []fluidui.Element{refresh, panel}
 	for _, view := range []string{"computed", "source", "performance", "issues"} {
 		view := view
-		content := fluidui.NewCustom(e.id+"-inspection-"+view, func(r *fluidui.Renderer, b fluidui.Rect) {
+		content := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 			text := e.controls["inspection-"+view].Text
 			r.Clip(b, 0, func() {
 				for i, line := range strings.Split(text, "\n") {
 					r.Text(fluidui.Rect{X: b.X, Y: b.Y + float64(i)*19*r.TextScale(), W: b.W, H: 19 * r.TextScale()}, line, 12, 400, r.Theme.Foreground, false)
 				}
 			})
-		}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(220), NoShrink: true})
+		}).ID(e.id + "-inspection-" + view).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(220), NoShrink: true})
 		e.controls["inspection-"+view] = content.Widget
 		items := []fluidui.Element{content}
 		if view == "source" {
-			open := fluidui.NewButton(e.id+"-source-open", "Open source", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+			open := fluidui.NewButton("Open source", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 				snapshot, err := e.Inspection()
 				if err == nil && e.options.OnOpenSource != nil {
 					err = e.options.OnOpenSource(snapshot.Source)
@@ -63,8 +63,8 @@ func (e *Editor) inspectionPanels() []fluidui.Element {
 				if err != nil {
 					e.fail(err)
 				}
-			}})
-			copy := fluidui.NewButton(e.id+"-source-copy", "Copy location", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+			}}).ID(e.id + "-source-open")
+			copy := fluidui.NewButton("Copy location", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 				snapshot, err := e.Inspection()
 				if err == nil {
 					err = e.copyText(snapshot.Source.String())
@@ -72,11 +72,11 @@ func (e *Editor) inspectionPanels() []fluidui.Element {
 				if err != nil {
 					e.fail(err)
 				}
-			}})
+			}}).ID(e.id + "-source-copy")
 			e.controls["source-open"], e.controls["source-copy"] = open.Widget, copy.Widget
-			items = append(items, fluidui.NewFlex(e.id+"-source-actions", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 6}, open, copy))
+			items = append(items, fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 6}, open, copy).ID(e.id+"-source-actions"))
 		}
-		pane := fluidui.NewFlex(e.id+"-inspection-panel-"+view, fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, NoShrink: true}, items...)
+		pane := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, NoShrink: true}, items...).ID(e.id + "-inspection-panel-" + view)
 		e.sections["inspection-"+view] = pane.Widget
 		result = append(result, pane)
 	}

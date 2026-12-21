@@ -43,7 +43,7 @@ func TestShotReportsTheLastThingAFailureSaid(t *testing.T) {
 func TestShotExplainsAnApplicationWithoutAToolkitWindow(t *testing.T) {
 	out := filepath.Join(t.TempDir(), "shot.png")
 	err := runForShot(fakeApplication(t, `exit 0`), uihost.Shot{Path: out}, time.Minute)
-	assert.ErrorContains(t, err, "NewFluidWindow")
+	assert.ErrorContains(t, err, "NewFluidUIWindow")
 	err = runForShot(fakeApplication(t, `exec sleep 30`), uihost.Shot{Path: out}, 100*time.Millisecond)
 	assert.ErrorContains(t, err, "opened no window")
 }

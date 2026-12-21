@@ -10,51 +10,51 @@ import (
 
 func buttonExample() fluidui.Element {
 	presses := 0
-	status := fluidui.NewText("button-status", "Press any button", fluidui.TextProps{})
+	status := fluidui.NewText("Press any button", fluidui.TextProps{})
 	press := func() {
 		presses++
 		status.Widget.Text = fmt.Sprintf("Pressed %d times", presses)
 	}
-	return fluidui.NewFlex("buttons", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16},
-		fluidui.NewFlex("variants", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap},
-			fluidui.NewButton("default", "Default", fluidui.ButtonProps{OnClick: press}),
-			fluidui.NewButton("secondary", "Secondary", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: press}),
-			fluidui.NewButton("outline", "Outline", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: press}),
-			fluidui.NewButton("ghost", "Ghost", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: press}),
-			fluidui.NewButton("destructive", "Destructive", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: press}),
-			fluidui.NewButton("link", "Link", fluidui.ButtonProps{Variant: fluidui.Link, OnClick: press}),
-			fluidui.NewButton("disabled", "Disabled", fluidui.ButtonProps{Disabled: true})),
-		fluidui.NewFlex("with-icons", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap},
-			fluidui.NewButton("download", "Download", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Download}, OnClick: press}),
-			fluidui.NewButton("next", "Next", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Trailing: lucide.ChevronRight}, OnClick: press}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap},
+			fluidui.NewButton("Default", fluidui.ButtonProps{OnClick: press}),
+			fluidui.NewButton("Secondary", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: press}),
+			fluidui.NewButton("Outline", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: press}),
+			fluidui.NewButton("Ghost", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: press}),
+			fluidui.NewButton("Destructive", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: press}),
+			fluidui.NewButton("Link", fluidui.ButtonProps{Variant: fluidui.Link, OnClick: press}),
+			fluidui.NewButton("Disabled", fluidui.ButtonProps{Disabled: true})),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap},
+			fluidui.NewButton("Download", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Download}, OnClick: press}),
+			fluidui.NewButton("Next", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Trailing: lucide.ChevronRight}, OnClick: press}),
 			// An icon-only button keeps its text as its tooltip and accessible name.
-			fluidui.NewButton("add", "Add", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true, OnClick: press})),
+			fluidui.NewButton("Add", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true, OnClick: press})),
 		status)
 }
 
 func buttonGroupExample() fluidui.Element {
-	status := fluidui.NewText("group-status", "Choose a layout", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a layout", fluidui.TextProps{})
 	pick := func(name string) func() { return func() { status.Widget.Text = name + " layout" } }
-	return fluidui.NewFlex("button-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
-		fluidui.NewButtonGroup("layouts", fluidui.ButtonGroupOptions{},
-			fluidui.NewButton("list", "List", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("List")}),
-			fluidui.NewButtonGroupSeparator("layouts-rule", fluidui.ButtonGroupSeparatorOptions{}),
-			fluidui.NewButton("grid", "Grid", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("Grid")}),
-			fluidui.NewButtonGroupSeparator("layouts-rule-2", fluidui.ButtonGroupSeparatorOptions{}),
-			fluidui.NewButton("board", "Board", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("Board")})),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
+		fluidui.NewButtonGroup(fluidui.ButtonGroupOptions{},
+			fluidui.NewButton("List", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("List")}),
+			fluidui.NewButtonGroupSeparator(fluidui.ButtonGroupSeparatorOptions{}),
+			fluidui.NewButton("Grid", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("Grid")}).ID("grid"),
+			fluidui.NewButtonGroupSeparator(fluidui.ButtonGroupSeparatorOptions{}),
+			fluidui.NewButton("Board", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("Board")})),
 		// A group can also hold plain text, and stack its buttons.
-		fluidui.NewButtonGroup("zoom", fluidui.ButtonGroupOptions{},
-			fluidui.NewButtonGroupText("zoom-label", "Zoom"),
-			fluidui.NewButton("zoom-out", "Zoom out", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Minus}, IconOnly: true}),
-			fluidui.NewButton("zoom-in", "Zoom in", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true})),
+		fluidui.NewButtonGroup(fluidui.ButtonGroupOptions{},
+			fluidui.NewButtonGroupText("Zoom"),
+			fluidui.NewButton("Zoom out", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Minus}, IconOnly: true}),
+			fluidui.NewButton("Zoom in", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true})).ID("zoom"),
 		status)
 }
 
 func toggleExample() fluidui.Element {
-	status := fluidui.NewText("toggle-status", "Bold is off", fluidui.TextProps{})
-	return fluidui.NewFlex("toggle-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewFlex("toggles", fluidui.FlexStyle{Gap: 8},
-			fluidui.NewToggle("bold", "Bold", fluidui.ToggleProps{
+	status := fluidui.NewText("Bold is off", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8},
+			fluidui.NewToggle("Bold", fluidui.ToggleProps{
 				Variant: fluidui.Outline,
 				Icons:   fluidui.IconSlots{Leading: lucide.Bold},
 				OnChange: func(on bool) {
@@ -65,16 +65,16 @@ func toggleExample() fluidui.Element {
 					}
 				},
 			}),
-			fluidui.NewToggle("italic", "Italic", fluidui.ToggleProps{Variant: fluidui.Outline, Pressed: true, Icons: fluidui.IconSlots{Leading: lucide.Italic}}),
-			fluidui.NewToggle("underline", "Underline", fluidui.ToggleProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Underline}, IconOnly: true})),
+			fluidui.NewToggle("Italic", fluidui.ToggleProps{Variant: fluidui.Outline, Pressed: true, Icons: fluidui.IconSlots{Leading: lucide.Italic}}),
+			fluidui.NewToggle("Underline", fluidui.ToggleProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Underline}, IconOnly: true})),
 		status)
 }
 
 func toggleGroupExample() fluidui.Element {
-	status := fluidui.NewText("alignment-status", "Alignment: left", fluidui.TextProps{})
-	return fluidui.NewFlex("toggle-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
+	status := fluidui.NewText("Alignment: left", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
 		// A single-choice group behaves like a set of radio buttons.
-		fluidui.NewToggleGroup("alignment", fluidui.ToggleGroupProps{
+		fluidui.NewToggleGroup(fluidui.ToggleGroupProps{
 			Variant: fluidui.Outline,
 			Values:  []string{"left"},
 			Options: []fluidui.Choice{
@@ -90,7 +90,7 @@ func toggleGroupExample() fluidui.Element {
 		}),
 		status,
 		// Multiple lets several be on at once.
-		fluidui.NewToggleGroup("styles", fluidui.ToggleGroupProps{
+		fluidui.NewToggleGroup(fluidui.ToggleGroupProps{
 			Variant:  fluidui.Outline,
 			Multiple: true,
 			Values:   []string{"bold", "italic"},
@@ -103,9 +103,9 @@ func toggleGroupExample() fluidui.Element {
 }
 
 func holdToConfirmExample() fluidui.Element {
-	status := fluidui.NewText("delete-status", "Press and hold to delete", fluidui.TextProps{})
-	return fluidui.NewFlex("hold-to-confirm-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewHoldToConfirm("delete", "Delete project", fluidui.HoldToConfirmProps{
+	status := fluidui.NewText("Press and hold to delete", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewHoldToConfirm("Delete project", fluidui.HoldToConfirmProps{
 			Variant:   fluidui.Destructive,
 			Duration:  1500 * time.Millisecond,
 			OnConfirm: func() { status.Widget.Text = "Project deleted" },

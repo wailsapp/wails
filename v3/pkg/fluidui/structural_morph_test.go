@@ -10,9 +10,9 @@ import (
 func structureTestUI(t *testing.T) *UI {
 	t.Helper()
 	app := NewUI()
-	if err := app.AddTree(FlexColumn("outer", FlexColumn("scene",
-		NewInput("name", InputProps{Value: "initial"}).Height(Px(32)),
-		NewSlider("a", SliderProps{Value: 20}).Height(Px(32)), NewSlider("b", SliderProps{Value: 80}).Height(Px(32)),
+	if err := app.AddTree(idFlexColumn("outer", idFlexColumn("scene",
+		idNewInput("name", InputProps{Value: "initial"}).Height(Px(32)),
+		idNewSlider("a", SliderProps{Value: 20}).Height(Px(32)), idNewSlider("b", SliderProps{Value: 80}).Height(Px(32)),
 	))); err != nil {
 		t.Fatal(err)
 	}
@@ -23,7 +23,7 @@ func structureTestUI(t *testing.T) *UI {
 }
 func structureTarget(change func([]MorphValue, []MorphValue) error) StructuralMorph {
 	return StructuralMorph{
-		Tree:   FlexColumn("scene", FlexColumn("inspector", NewInput("name", InputProps{}).Height(Px(32))), NewSlider("combined", SliderProps{}).Height(Px(32))),
+		Tree:   idFlexColumn("scene", idFlexColumn("inspector", idNewInput("name", InputProps{}).Height(Px(32))), idNewSlider("combined", SliderProps{}).Height(Px(32))),
 		Retain: []string{"name"},
 		Links:  []MorphLink{{From: []string{"a", "b"}, To: []string{"combined"}, Transfer: change}},
 	}
@@ -39,7 +39,7 @@ func TestStructuralMorphRetainsEditingIdentityAndUndo(t *testing.T) {
 		dst[0].Value = (values[0].Value + values[1].Value) / 2
 		return nil
 	})
-	target.Tree.Children = append(target.Tree.Children, NewButton("action", "Click", ButtonProps{OnClick: func() { calls++ }}).Height(Px(32)))
+	target.Tree.Children = append(target.Tree.Children, idNewButton("action", "Click", ButtonProps{OnClick: func() { calls++ }}).Height(Px(32)))
 	if err := app.MorphStructure("scene", target, Transition{Duration: .5}); err != nil {
 		t.Fatal(err)
 	}
@@ -102,7 +102,7 @@ func TestStructuralMorphSplitFocusAndReducedMotion(t *testing.T) {
 	if app.Focused() != "combined" {
 		t.Fatal("focus did not follow combine", app.Focused())
 	}
-	target := StructuralMorph{Tree: FlexColumn("scene", NewSlider("left", SliderProps{}), NewSlider("right", SliderProps{})), Links: []MorphLink{{From: []string{"combined"}, To: []string{"left", "right"}, Transfer: func(v []MorphValue, d []MorphValue) error {
+	target := StructuralMorph{Tree: idFlexColumn("scene", idNewSlider("left", SliderProps{}), idNewSlider("right", SliderProps{})), Links: []MorphLink{{From: []string{"combined"}, To: []string{"left", "right"}, Transfer: func(v []MorphValue, d []MorphValue) error {
 		d[0].Value = v[0].Value
 		d[1].Value = v[0].Value
 		return nil
@@ -123,7 +123,7 @@ func TestStructuralMorphEquivalentReplacementPreservesState(t *testing.T) {
 	app.TextInput("one")
 	app.TextInput(" two")
 	app.Undo("name")
-	target := StructuralMorph{Tree: FlexColumn("scene", NewInput("renamed", InputProps{}).Height(Px(32))), Links: []MorphLink{{From: []string{"name"}, To: []string{"renamed"}, PreserveState: true}}}
+	target := StructuralMorph{Tree: idFlexColumn("scene", idNewInput("renamed", InputProps{}).Height(Px(32))), Links: []MorphLink{{From: []string{"name"}, To: []string{"renamed"}, PreserveState: true}}}
 	if err := app.MorphStructure("scene", target, Transition{}); err != nil {
 		t.Fatal(err)
 	}
@@ -140,7 +140,7 @@ func TestStructuralMorphEquivalentReplacementPreservesState(t *testing.T) {
 
 func TestStructuralMorphRetainsCompleteTabs(t *testing.T) {
 	app, tabs := tabsFixture(t, nil)
-	if err := app.AddTree(FlexColumn("scene")); err != nil {
+	if err := app.AddTree(idFlexColumn("scene")); err != nil {
 		t.Fatal(err)
 	}
 	tabs.Parent = "scene"
@@ -150,7 +150,7 @@ func TestStructuralMorphRetainsCompleteTabs(t *testing.T) {
 	}
 	original := app.byID["input-b"]
 	_ = app.Focus("input-b")
-	target := StructuralMorph{Tree: FlexColumn("scene", FlexColumn("new-parent", Element{Widget: &Widget{ID: "tabs", Kind: TabsKind, Flex: &FlexStyle{Width: Percent(100), Height: Px(200)}}})), Retain: []string{"tabs"}}
+	target := StructuralMorph{Tree: idFlexColumn("scene", idFlexColumn("new-parent", Element{Widget: &Widget{ID: "tabs", Kind: TabsKind, Flex: &FlexStyle{Width: Percent(100), Height: Px(200)}}})), Retain: []string{"tabs"}}
 	if err := app.MorphStructure("scene", target, Transition{Duration: .3}); err != nil {
 		t.Fatal(err)
 	}
@@ -177,12 +177,12 @@ func TestStructuralMorphProviderFailureAndRemovalOwnership(t *testing.T) {
 		original := app.byID["name"]
 		provider := &testStateProvider{value: 42}
 		original.StateProvider = provider
-		destination := NewInput("renamed", InputProps{}).Height(Px(32))
+		destination := idNewInput("renamed", InputProps{}).Height(Px(32))
 		destination.Widget.StateProvider = &testStateProvider{failure: errors.New("restore rejected")}
 		if shared {
 			destination.Widget.StateProvider = provider
 		}
-		target := StructuralMorph{Tree: FlexColumn("scene", destination), Links: []MorphLink{{From: []string{"name"}, To: []string{"renamed"}, PreserveState: true}}}
+		target := StructuralMorph{Tree: idFlexColumn("scene", destination), Links: []MorphLink{{From: []string{"name"}, To: []string{"renamed"}, PreserveState: true}}}
 		if err := app.MorphStructure("scene", target, Transition{}); err == nil {
 			t.Fatal("invalid provider restore accepted")
 		}
@@ -206,7 +206,7 @@ func TestStructuralMorphProviderFailureAndRemovalOwnership(t *testing.T) {
 func TestStructuralMorphUsesHostScaleForNewWidgets(t *testing.T) {
 	app := structureTestUI(t)
 	_ = app.SetTextScale(2)
-	target := StructuralMorph{Tree: FlexColumn("scene", NewInput("new", InputProps{}).Height(TextPx(32)))}
+	target := StructuralMorph{Tree: idFlexColumn("scene", idNewInput("new", InputProps{}).Height(TextPx(32)))}
 	if err := app.MorphStructure("scene", target, Transition{}); err != nil {
 		t.Fatal(err)
 	}

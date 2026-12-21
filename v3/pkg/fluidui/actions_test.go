@@ -77,7 +77,7 @@ func TestActionsRunInOrderOneAtATime(t *testing.T) {
 
 func TestAClickQueuesTheAction(t *testing.T) {
 	ran := make(chan struct{}, 2)
-	view := mountTree(t, Button("save", "Save").Do(func() error { ran <- struct{}{}; return nil }))
+	view := mountTree(t, idButton("save", "Save").Do(func() error { ran <- struct{}{}; return nil }))
 	view.Dispatch(Event{Type: Click, ID: "save"})
 	view.Dispatch(Event{Type: Change, ID: "save"})
 	view.Dispatch(Event{Type: Click, ID: "save"})
@@ -90,7 +90,7 @@ func TestWithSnapshotsWhereItIsQueued(t *testing.T) {
 	release := make(chan struct{})
 	saved := make(chan string, 2)
 	var uiGoroutine, actionGoroutine string
-	view := mountTree(t, Input("title").BindValue(title), Button("save", "Save").DoWith(With(title, func(value string) error {
+	view := mountTree(t, idInput("title").BindValue(title), idButton("save", "Save").DoWith(With(title, func(value string) error {
 		actionGoroutine = goroutineID()
 		<-release
 		saved <- value
@@ -166,7 +166,7 @@ func TestWithIsGivenWhatWasThereWhenQueued(t *testing.T) {
 func TestDoAndDoWithRunInTheOrderTheyWereAdded(t *testing.T) {
 	title := NewProperty("a")
 	order := make(chan string, 2)
-	view := mountTree(t, Button("save", "Save").
+	view := mountTree(t, idButton("save", "Save").
 		Do(func() error { order <- "do"; return nil }).
 		DoWith(With(title, func(value string) error { order <- value; return nil })))
 	view.Dispatch(Event{Type: Click, ID: "save"})
@@ -178,7 +178,7 @@ func TestDoAndDoWithRunInTheOrderTheyWereAdded(t *testing.T) {
 func TestACompoundElementActs(t *testing.T) {
 	tab := NewProperty("a")
 	saved := make(chan string, 1)
-	view := mountTree(t, Tabs("tabs").Tab("a", "A").Tab("b", "B").BindValue(tab).
+	view := mountTree(t, idTabs("tabs").Tab("a", "A").Tab("b", "B").BindValue(tab).
 		DoWith(With(tab, func(value string) error { saved <- value; return nil })))
 	if err := view.SetTabsValue("tabs", "b"); err != nil {
 		t.Fatal(err)
@@ -186,7 +186,7 @@ func TestACompoundElementActs(t *testing.T) {
 	if got := receive(t, saved); got != "b" {
 		t.Fatalf("got %q", got)
 	}
-	if err := NewUI().AddTree(Tabs("empty").Tab("a", "A").Do(nil)); err == nil {
+	if err := NewUI().AddTree(idTabs("empty").Tab("a", "A").Do(nil)); err == nil {
 		t.Fatal("a compound element lost the complaint about its action")
 	}
 }
@@ -195,7 +195,7 @@ func TestABoundValueIsWrittenBeforeTheAction(t *testing.T) {
 	choice := NewProperty("a")
 	saved := make(chan string, 1)
 	save := With(choice, func(value string) error { saved <- value; return nil })
-	view := mountTree(t, Select("pick").Options([]SelectOption{{Value: "a", Label: "A"}, {Value: "b", Label: "B"}}).DoWith(save).BindValue(choice))
+	view := mountTree(t, idSelect("pick").Options([]SelectOption{{Value: "a", Label: "A"}, {Value: "b", Label: "B"}}).DoWith(save).BindValue(choice))
 	view.Dispatch(Event{Type: Change, ID: "pick", Value: "b"})
 	if got := receive(t, saved); got != "b" {
 		t.Fatalf("the action saw %q", got)
@@ -204,22 +204,22 @@ func TestABoundValueIsWrittenBeforeTheAction(t *testing.T) {
 
 func TestAnElementThatCannotActSaysSo(t *testing.T) {
 	view := NewUI()
-	if err := view.AddTree(Text("text", "").Do(func() error { return nil })); err == nil {
+	if err := view.AddTree(idText("text", "").Do(func() error { return nil })); err == nil {
 		t.Fatal("text took an action")
 	}
-	if err := view.AddTree(Button("b", "").Do(nil)); err == nil {
+	if err := view.AddTree(idButton("b", "").Do(nil)); err == nil {
 		t.Fatal("a nil action was accepted")
 	}
-	if err := view.AddTree(Button("c", "").DoWith(Snapshot{})); err == nil {
+	if err := view.AddTree(idButton("c", "").DoWith(Snapshot{})); err == nil {
 		t.Fatal("an empty Snapshot was accepted")
 	}
-	if err := view.AddTree(Text("d", "").DoWith(With(NewProperty(""), func(string) error { return nil }))); err == nil {
+	if err := view.AddTree(idText("d", "").DoWith(With(NewProperty(""), func(string) error { return nil }))); err == nil {
 		t.Fatal("text took an action")
 	}
 }
 
 func TestErrorsAreShownByDefault(t *testing.T) {
-	view := mountTree(t, Button("save", "Save").Do(func() error { return errors.New("the disk is full") }))
+	view := mountTree(t, idButton("save", "Save").Do(func() error { return errors.New("the disk is full") }))
 	view.Dispatch(Event{Type: Click, ID: "save"})
 	settle(t, view)
 	toasts := view.errorToaster.State()
@@ -230,7 +230,7 @@ func TestErrorsAreShownByDefault(t *testing.T) {
 
 func TestAHandlerCanTakeOverAnError(t *testing.T) {
 	heard := make(chan *ActionError, 2)
-	view := mountTree(t, Button("save", "Save").Do(func() error { return errors.New("no") }))
+	view := mountTree(t, idButton("save", "Save").Do(func() error { return errors.New("no") }))
 	view.OnActionError = func(failure *ActionError) bool { heard <- failure; return true }
 	view.Dispatch(Event{Type: Click, ID: "save"})
 	settle(t, view)
@@ -241,7 +241,7 @@ func TestAHandlerCanTakeOverAnError(t *testing.T) {
 }
 
 func TestAHandlerThatDeclinesLeavesTheToast(t *testing.T) {
-	view := mountTree(t, Button("save", "Save").Do(func() error { return errors.New("no") }))
+	view := mountTree(t, idButton("save", "Save").Do(func() error { return errors.New("no") }))
 	view.OnActionError = func(*ActionError) bool { panic("a bad handler") }
 	view.Dispatch(Event{Type: Click, ID: "save"})
 	settle(t, view)
@@ -284,7 +284,7 @@ func TestGoexitDoesNotStopTheQueue(t *testing.T) {
 }
 
 func TestAStuckActionHoldsTheQueueNotTheUI(t *testing.T) {
-	view := mountTree(t, Text("status", ""))
+	view := mountTree(t, idText("status", ""))
 	view.actionStall = time.Millisecond
 	heard := make(chan *ActionError, 4)
 	view.OnActionError = func(failure *ActionError) bool { heard <- failure; return true }
@@ -359,7 +359,7 @@ func TestAFullQueueRefusesAndSaysSo(t *testing.T) {
 
 func TestDoneFollowsWhatTheActionPosted(t *testing.T) {
 	status := NewProperty("")
-	view := mountTree(t, Text("status", "").BindText(status))
+	view := mountTree(t, idText("status", "").BindText(status))
 	seen := make(chan string, 1)
 	view.Enqueue(Action{Run: func() error { status.Set("saved"); return nil }, Done: func(error) {
 		w, _ := view.Lookup("status")
@@ -436,7 +436,7 @@ func TestActionsOfManyWindowsDoNotMixTheirSnapshots(t *testing.T) {
 }
 
 func TestSettlingWaitsForQueuedActions(t *testing.T) {
-	view := mountTree(t, Text("label", ""))
+	view := mountTree(t, idText("label", ""))
 	release := make(chan struct{})
 	done := make(chan struct{})
 	view.Enqueue(Action{Name: "save", Run: func() error {

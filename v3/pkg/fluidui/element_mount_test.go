@@ -14,7 +14,7 @@ func tableOptions() fluidui.DataTableOptions {
 
 func TestIntoReachesTheController(t *testing.T) {
 	var view *fluidui.TextView
-	element := fluidui.NewTextView("doc", fluidui.TextViewOptions{Text: "one"}).Into(&view)
+	element := fluidui.NewTextView(fluidui.TextViewOptions{Text: "one"}).ID("doc").Into(&view)
 	if view == nil || view.Text() != "one" {
 		t.Fatal("Into should set the controller at construction", view)
 	}
@@ -38,13 +38,13 @@ func TestIntoRejectsTheWrongController(t *testing.T) {
 	for name, use := range map[string]func(){
 		"wrong type": func() {
 			var table *fluidui.Table
-			fluidui.NewTextView("doc", fluidui.TextViewOptions{}).Into(&table)
+			fluidui.NewTextView(fluidui.TextViewOptions{}).ID("doc").Into(&table)
 		},
 		"no controller": func() {
 			var view *fluidui.TextView
-			fluidui.Button("save", "Save").Into(&view)
+			fluidui.Button("Save").ID("save").Into(&view)
 		},
-		"not a pointer": func() { fluidui.NewTextView("doc", fluidui.TextViewOptions{}).Into(fluidui.TextView{}) },
+		"not a pointer": func() { fluidui.NewTextView(fluidui.TextViewOptions{}).ID("doc").Into(fluidui.TextView{}) },
 	} {
 		t.Run(name, func(t *testing.T) {
 			defer func() {
@@ -59,12 +59,12 @@ func TestIntoRejectsTheWrongController(t *testing.T) {
 
 func TestAConstructorFailureComesFromAddTree(t *testing.T) {
 	var grid *fluidui.VirtualGrid
-	element := fluidui.NewVirtualGrid("cards", fluidui.VirtualGridOptions{}).Into(&grid)
+	element := fluidui.NewVirtualGrid(fluidui.VirtualGridOptions{}).ID("cards").Into(&grid)
 	if grid != nil || element.Err() == nil {
 		t.Fatal("a failed constructor leaves the target nil", grid, element.Err())
 	}
 	app := fluidui.NewUI()
-	err := app.AddTree(fluidui.FlexColumn("root", fluidui.Text("label", "Cards"), element))
+	err := app.AddTree(fluidui.FlexColumn(fluidui.Text("Cards").ID("label"), element).ID("root"))
 	if err == nil || !strings.Contains(err.Error(), "card painter") {
 		t.Fatal(err)
 	}
@@ -75,11 +75,11 @@ func TestAConstructorFailureComesFromAddTree(t *testing.T) {
 
 func TestAWidgetFinishingLateTakesItsTreeWithIt(t *testing.T) {
 	app := fluidui.NewUI()
-	if err := app.AddTree(fluidui.Text("taken", "Already here")); err != nil {
+	if err := app.AddTree(fluidui.Text("Already here").ID("taken")); err != nil {
 		t.Fatal(err)
 	}
-	scroller := fluidui.NewMessageScroller("chat", fluidui.MessageScrollerOptions{Messages: []fluidui.Element{fluidui.Text("taken", "A repeated ID")}})
-	err := app.AddTree(fluidui.FlexColumn("root", fluidui.Text("label", "Chat"), scroller))
+	scroller := fluidui.NewMessageScroller(fluidui.MessageScrollerOptions{Messages: []fluidui.Element{fluidui.Text("A repeated ID").ID("taken")}}).ID("chat")
+	err := app.AddTree(fluidui.FlexColumn(fluidui.Text("Chat").ID("label"), scroller).ID("root"))
 	if err == nil {
 		t.Fatal("a repeated message ID should fail")
 	}
@@ -90,10 +90,10 @@ func TestAWidgetFinishingLateTakesItsTreeWithIt(t *testing.T) {
 
 func TestAFailedAddLeavesItsParent(t *testing.T) {
 	app := fluidui.NewUI()
-	if err := app.AddTree(fluidui.FlexColumn("page", fluidui.Text("taken", "Already here"))); err != nil {
+	if err := app.AddTree(fluidui.FlexColumn(fluidui.Text("Already here").ID("taken")).ID("page")); err != nil {
 		t.Fatal(err)
 	}
-	_, err := app.AddMessageScroller(fluidui.MessageScrollerOptions{ID: "chat", Parent: "page", Messages: []fluidui.Element{fluidui.Text("taken", "A repeated ID")}})
+	_, err := app.AddMessageScroller(fluidui.MessageScrollerOptions{ID: "chat", Parent: "page", Messages: []fluidui.Element{fluidui.Text("A repeated ID").ID("taken")}})
 	if err == nil {
 		t.Fatal("a repeated message ID should fail")
 	}
@@ -106,12 +106,12 @@ func TestStatefulElementsMountInsideOtherElements(t *testing.T) {
 	var table *fluidui.DataTable
 	var chat *fluidui.MessageScroller
 	var tags *fluidui.TagInput
-	tree := fluidui.Card("card",
-		fluidui.Tabs("tabs").
-			Tab("one", "One", fluidui.NewDataTable("orders", tableOptions()).Into(&table)).
-			Tab("two", "Two", fluidui.NewMessageScroller("chat", fluidui.MessageScrollerOptions{Messages: []fluidui.Element{fluidui.Text("hello", "Hello")}}).Into(&chat)),
-		fluidui.Dialog("dialog", fluidui.NewTagInput("tags", fluidui.TagInputOptions{Tags: []string{"go"}}).Into(&tags)).Title("Tags"),
-	)
+	tree := fluidui.Card(
+		fluidui.Tabs().ID("tabs").
+			Tab("one", "One", fluidui.NewDataTable(tableOptions()).ID("orders").Into(&table)).
+			Tab("two", "Two", fluidui.NewMessageScroller(fluidui.MessageScrollerOptions{Messages: []fluidui.Element{fluidui.Text("Hello").ID("hello")}}).ID("chat").Into(&chat)),
+		fluidui.Dialog(fluidui.NewTagInput(fluidui.TagInputOptions{Tags: []string{"go"}}).ID("tags").Into(&tags)).ID("dialog").Title("Tags"),
+	).ID("card")
 	app := fluidui.NewUI()
 	if err := app.AddTree(tree); err != nil {
 		t.Fatal(err)
@@ -128,7 +128,7 @@ func TestStatefulElementsMountInsideOtherElements(t *testing.T) {
 	if table.State().FilteredRows != 0 {
 		t.Fatal(table.State())
 	}
-	if err := chat.Append(fluidui.Text("again", "Again")); err != nil {
+	if err := chat.Append(fluidui.Text("Again").ID("again")); err != nil {
 		t.Fatal(err)
 	}
 	if len(tags.Tags()) != 1 {
@@ -138,9 +138,9 @@ func TestStatefulElementsMountInsideOtherElements(t *testing.T) {
 
 func TestModifiersApplyToTheRealWidget(t *testing.T) {
 	var sidebar *fluidui.Sidebar
-	element := fluidui.NewSidebar("nav", fluidui.SidebarOptions{Items: []fluidui.SidebarItem{{Value: "inbox"}}, CollapsedWidth: 40}).Width(fluidui.Px(300)).WithTooltip("Navigation").Into(&sidebar)
+	element := fluidui.NewSidebar(fluidui.SidebarOptions{Items: []fluidui.SidebarItem{{Value: "inbox"}}, CollapsedWidth: 40}).ID("nav").Width(fluidui.Px(300)).WithTooltip("Navigation").Into(&sidebar)
 	app := fluidui.NewUI()
-	if err := app.AddTree(fluidui.FlexRow("root", element).Size(1000, 600)); err != nil {
+	if err := app.AddTree(fluidui.FlexRow(element).ID("root").Size(1000, 600)); err != nil {
 		t.Fatal(err)
 	}
 	if err := app.Layout(fluidui.Rect{W: 1000, H: 600}); err != nil {
@@ -167,7 +167,7 @@ func TestModifiersApplyToTheRealWidget(t *testing.T) {
 func TestAToasterInATreeTakesNoSpace(t *testing.T) {
 	var toaster *fluidui.Toaster
 	app := fluidui.NewUI()
-	if err := app.AddTree(fluidui.FlexColumn("root", fluidui.Button("top", "Top").Height(fluidui.Px(40)), fluidui.NewToaster("toasts", fluidui.ToasterOptions{}).Into(&toaster)).Size(800, 600)); err != nil {
+	if err := app.AddTree(fluidui.FlexColumn(fluidui.Button("Top").ID("top").Height(fluidui.Px(40)), fluidui.NewToaster(fluidui.ToasterOptions{}).ID("toasts").Into(&toaster)).ID("root").Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := toaster.Add(fluidui.ToastOptions{Title: "Saved"}); err != nil {
@@ -201,7 +201,7 @@ func TestAddAndElementFormsMountTheSameWidgets(t *testing.T) {
 		t.Fatal(err)
 	}
 	built := fluidui.NewUI()
-	if err := built.AddTree(fluidui.NewDataTable("orders", tableOptions())); err != nil {
+	if err := built.AddTree(fluidui.NewDataTable(tableOptions()).ID("orders")); err != nil {
 		t.Fatal(err)
 	}
 	if !reflect.DeepEqual(ids(added), ids(built)) {

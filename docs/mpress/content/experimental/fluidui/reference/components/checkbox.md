@@ -17,19 +17,19 @@ anywhere a window's tree takes one.
 
 ```go
 func checkboxExample() fluidui.Element {
-	next := fluidui.NewButton("continue", "Continue", fluidui.ButtonProps{Disabled: true})
-	return fluidui.NewFlex("checkbox-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewFlex("terms-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-			fluidui.NewCheckbox("terms", fluidui.CheckboxProps{
+	next := fluidui.NewButton("Continue", fluidui.ButtonProps{Disabled: true})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+			fluidui.NewCheckbox(fluidui.CheckboxProps{
 				OnChange: func(accepted bool) { next.Widget.Disabled = !accepted },
-			}),
-			fluidui.NewLabel("terms-label", "Accept the terms and conditions").For("terms")),
-		fluidui.NewFlex("news-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-			fluidui.NewCheckbox("news", fluidui.CheckboxProps{Checked: true}),
-			fluidui.NewLabel("news-label", "Send me product news").For("news")),
-		fluidui.NewFlex("some-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-			fluidui.NewCheckbox("some", fluidui.CheckboxProps{Indeterminate: true}),
-			fluidui.NewLabel("some-label", "Select all (some chosen)").For("some")),
+			}).ID("terms"),
+			fluidui.NewLabel("Accept the terms and conditions").For("terms")),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+			fluidui.NewCheckbox(fluidui.CheckboxProps{Checked: true}).ID("news"),
+			fluidui.NewLabel("Send me product news").For("news")),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+			fluidui.NewCheckbox(fluidui.CheckboxProps{Indeterminate: true}).ID("some"),
+			fluidui.NewLabel("Select all (some chosen)").For("some")),
 		next)
 }
 ```
@@ -39,7 +39,7 @@ func checkboxExample() fluidui.Element {
 ### NewCheckbox
 
 ```go
-func NewCheckbox(id string, props CheckboxProps) Element
+func NewCheckbox(props CheckboxProps) Element
 ```
 
 ### CheckboxProps

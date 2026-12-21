@@ -64,7 +64,7 @@ type HeadingProps struct {
 // fixed line box for stable vertical rhythm.
 func NewHeading(id, text string, props HeadingProps) fluidui.Element {
 	metrics := HeadingStyle(props.Level)
-	e := fluidui.NewText(id, text, fluidui.TextProps{Size: metrics.Size, Weight: metrics.Weight})
+	e := fluidui.NewText(text, fluidui.TextProps{Size: metrics.Size, Weight: metrics.Weight}).ID(id)
 	e = e.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(metrics.LineHeight), NoShrink: true})
 	e.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
 		ink := r.Theme.Foreground

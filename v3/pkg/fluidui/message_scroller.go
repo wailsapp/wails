@@ -60,12 +60,17 @@ type MessageScroller struct {
 }
 
 func (ui *UI) AddMessageScroller(options MessageScrollerOptions) (*MessageScroller, error) {
-	return addMounted[*MessageScroller](ui, NewMessageScroller(options.ID, options))
+	return addMounted[*MessageScroller](ui, idNewMessageScroller(options.ID, options))
 }
 
 // NewMessageScroller is a conversation that keeps the reader's place as messages
 // arrive. Options.ID is replaced by id. Use Into to reach its *MessageScroller.
-func NewMessageScroller(id string, options MessageScrollerOptions) Element {
+func NewMessageScroller(options MessageScrollerOptions) Element {
+	return idNewMessageScroller(placeholderID(), options)
+}
+
+// idNewMessageScroller is NewMessageScroller with the ID it is given.
+func idNewMessageScroller(id string, options MessageScrollerOptions) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("message scroller requires an ID"))
 	}

@@ -112,9 +112,9 @@ func TestBadgeAutoMeasuresCompactSingleLinePill(t *testing.T) {
 	badge := NewBadge("badge", "Awaiting review", BadgeProps{})
 	view := fluidui.NewUI()
 	view.MeasureWidget = renderer.MeasureWidget
-	root := fluidui.NewFlex("root", fluidui.FlexStyle{
+	root := fluidui.NewFlex(fluidui.FlexStyle{
 		Width: fluidui.Percent(100), Height: fluidui.Percent(100), Padding: fluidui.AllEdges(20), AlignItems: fluidui.AlignStart,
-	}, badge)
+	}, badge).ID("root")
 	root.Widget.Paint = func(r *fluidui.Renderer, bounds fluidui.Rect) { r.Fill(bounds, 0, r.Theme.Background) }
 	if err := view.AddTree(root); err != nil {
 		t.Fatal(err)

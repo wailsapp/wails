@@ -8,14 +8,14 @@ import (
 
 func ExampleUI_AddTree() {
 	app := fluidui.NewUI()
-	form := fluidui.NewCard("profile", fluidui.CardProps{},
-		fluidui.NewLabel("name-label", "Display name"),
-		fluidui.NewInput("name", fluidui.InputProps{
+	form := fluidui.NewCard(fluidui.CardProps{},
+		fluidui.NewLabel("Display name").ID("name-label"),
+		fluidui.NewInput(fluidui.InputProps{
 			Placeholder: "Enter a name",
 			OnChange:    func(value string) { fmt.Println("Name:", value) },
-		}),
-		fluidui.NewButton("save", "Save", fluidui.ButtonProps{OnClick: func() { fmt.Println("Saved") }}),
-	).WithBounds(fluidui.Rect{W: 320, H: 220})
+		}).ID("name"),
+		fluidui.NewButton("Save", fluidui.ButtonProps{OnClick: func() { fmt.Println("Saved") }}).ID("save"),
+	).ID("profile").WithBounds(fluidui.Rect{W: 320, H: 220})
 	if err := app.AddTree(form); err != nil {
 		panic(err)
 	}
@@ -36,7 +36,7 @@ func ExampleElement_WithTooltipOptions() {
 		SkipDelay: 300 * time.Millisecond,
 	}
 	instant := time.Duration(0)
-	help := fluidui.NewButton("help", "Help", fluidui.ButtonProps{}).
+	help := fluidui.NewButton("Help", fluidui.ButtonProps{}).ID("help").
 		WithTooltip("Open the project guide").
 		WithTooltipOptions(fluidui.TooltipOptions{
 			Side:      fluidui.TooltipRight,
@@ -51,13 +51,13 @@ func ExampleElement_WithTooltipOptions() {
 
 func ExampleElement_WithTooltipContent() {
 	app := fluidui.NewUI()
-	save := fluidui.NewButton("save", "Save", fluidui.ButtonProps{}).
+	save := fluidui.NewButton("Save", fluidui.ButtonProps{}).ID("save").
 		WithTooltipOptions(fluidui.TooltipOptions{MaxWidth: 240, CollisionPadding: 8}).
 		WithTooltipContent(
-			fluidui.NewText("save-title", "Save your changes", fluidui.TextProps{Size: 12, Weight: 600}),
-			fluidui.NewFlex("save-shortcut", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter},
-				fluidui.NewText("save-label", "Shortcut", fluidui.TextProps{Size: 12}),
-				fluidui.NewKbd("save-key", "Ctrl+S")),
+			fluidui.NewText("Save your changes", fluidui.TextProps{Size: 12, Weight: 600}).ID("save-title"),
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter},
+				fluidui.NewText("Shortcut", fluidui.TextProps{Size: 12}).ID("save-label"),
+				fluidui.NewKbd("Ctrl+S").ID("save-key")).ID("save-shortcut"),
 		)
 	if err := app.AddTree(save); err != nil {
 		panic(err)

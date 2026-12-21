@@ -9,7 +9,7 @@ import (
 func pixelGridFixture(t *testing.T, o PixelGridOptions) (*UI, *PixelGrid) {
 	t.Helper()
 	app := NewUI()
-	if err := app.AddTree(FlexColumn("host").Fluid().Height(Px(320))); err != nil {
+	if err := app.AddTree(idFlexColumn("host").Fluid().Height(Px(320))); err != nil {
 		t.Fatal(err)
 	}
 	o.ID, o.Parent = "pixels", "host"

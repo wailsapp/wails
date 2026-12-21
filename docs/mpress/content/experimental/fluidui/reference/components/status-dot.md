@@ -18,10 +18,10 @@ anywhere a window's tree takes one.
 ```go
 func statusDotExample() fluidui.Element {
 	dot := func(id string, props fluidui.StatusDotProps, label string) fluidui.Element {
-		return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-			fluidui.NewStatusDot(id, props), fluidui.NewText(id+"-label", label, fluidui.TextProps{}))
+		return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+			fluidui.NewStatusDot(props).ID(id), fluidui.NewText(label, fluidui.TextProps{}).ID(id+"-label")).ID(id + "-row")
 	}
-	return fluidui.NewFlex("status-dot-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10},
 		dot("running", fluidui.StatusDotProps{Tone: fluidui.ToneWarning, Pulse: true, Label: "Running"}, "Build running"),
 		dot("passed", fluidui.StatusDotProps{Tone: fluidui.ToneSuccess, Label: "Passed"}, "Tests passed"),
 		dot("failed", fluidui.StatusDotProps{Tone: fluidui.ToneDestructive, Label: "Failed"}, "Deploy failed"),
@@ -34,15 +34,15 @@ func statusDotExample() fluidui.Element {
 ### NewStatusDot
 
 ```go
-func NewStatusDot(id string, props StatusDotProps) Element
+func NewStatusDot(props StatusDotProps) Element
 ```
 
 NewStatusDot is an 8px round indicator coloured by props.Tone. It centres itself across a row, beside the text it qualifies. Use Into to reach its \*StatusDot.
 
 	var agent *fluidui.StatusDot
-	fluidui.FlexRow("agent",
-		fluidui.NewStatusDot("agent-state", fluidui.StatusDotProps{Tone: fluidui.ToneWarning, Pulse: true, Label: "Running"}).Into(&agent),
-		fluidui.Text("agent-name", "Claude Code"),
+	fluidui.FlexRow(
+		fluidui.NewStatusDot(fluidui.StatusDotProps{Tone: fluidui.ToneWarning, Pulse: true, Label: "Running"}).Into(&agent),
+		fluidui.Text("Claude Code"),
 	).Gap(8)
 	// when it finishes
 	agent.SetPulse(false)

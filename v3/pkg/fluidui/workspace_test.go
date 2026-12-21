@@ -9,9 +9,9 @@ import (
 func fixture(t *testing.T) (*Workspace, *UI) {
 	t.Helper()
 	panels := []DockPanel{
-		{ID: "a", Title: "Alpha", Content: NewText("a-body", "Alpha", TextProps{})},
-		{ID: "b", Title: "Beta", Content: NewText("b-body", "Beta", TextProps{})},
-		{ID: "c", Title: "Gamma", Content: NewText("c-body", "Gamma", TextProps{})},
+		{ID: "a", Title: "Alpha", Content: idNewText("a-body", "Alpha", TextProps{})},
+		{ID: "b", Title: "Beta", Content: idNewText("b-body", "Beta", TextProps{})},
+		{ID: "c", Title: "Gamma", Content: idNewText("c-body", "Gamma", TextProps{})},
 	}
 	root := HorizontalSplit("cols", .5,
 		TabGroup("left", "a", "a", "b"),
@@ -215,9 +215,9 @@ func TestTabsSitInsetAboveStripBottom(t *testing.T) {
 
 func TestTabCloseButtonHidesItsPanel(t *testing.T) {
 	panels := []DockPanel{
-		{ID: "a", Title: "Alpha", Content: NewText("a-body", "Alpha", TextProps{})},
-		{ID: "b", Title: "Beta", Content: NewText("b-body", "Beta", TextProps{})},
-		{ID: "pin", Title: "Pinned", Unclosable: true, Content: NewText("p-body", "Pinned", TextProps{})},
+		{ID: "a", Title: "Alpha", Content: idNewText("a-body", "Alpha", TextProps{})},
+		{ID: "b", Title: "Beta", Content: idNewText("b-body", "Beta", TextProps{})},
+		{ID: "pin", Title: "Pinned", Unclosable: true, Content: idNewText("p-body", "Pinned", TextProps{})},
 	}
 	w, err := NewWorkspace(panels, TabGroup("g", "a", "a", "b", "pin"))
 	if err != nil {
@@ -251,7 +251,7 @@ func TestTabCloseButtonHidesItsPanel(t *testing.T) {
 
 func TestAddPanelAtRuntimeAndNewTabButton(t *testing.T) {
 	w, err := NewWorkspace([]DockPanel{
-		{ID: "a", Title: "Alpha", Content: NewText("a-body", "Alpha", TextProps{})},
+		{ID: "a", Title: "Alpha", Content: idNewText("a-body", "Alpha", TextProps{})},
 	}, TabGroup("g", "a", "a"))
 	if err != nil {
 		t.Fatal(err)
@@ -263,7 +263,7 @@ func TestAddPanelAtRuntimeAndNewTabButton(t *testing.T) {
 	err = w.Mount(app, WorkspaceProps{ID: "ws", OnNewTab: func(group string) {
 		n++
 		id := fmt.Sprintf("new-%d", n)
-		if err := w.AddPanel(DockPanel{ID: id, Title: id, Content: NewText(id+"-body", id, TextProps{})}, DockTarget{Node: group, Edge: DockCenter, Index: -1}); err != nil {
+		if err := w.AddPanel(DockPanel{ID: id, Title: id, Content: idNewText(id+"-body", id, TextProps{})}, DockTarget{Node: group, Edge: DockCenter, Index: -1}); err != nil {
 			t.Error(err)
 		}
 		added = append(added, id)

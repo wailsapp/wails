@@ -46,10 +46,10 @@ func (a *app) stepAnimationPreset(now float64) bool {
 
 func (a *app) presetSection() fluidui.Element {
 	names := fluidui.AnimationPresetNames()
-	grid := fluidui.NewFlex("css-grid", fluidui.FlexStyle{Direction: fluidui.Row, Wrap: fluidui.Wrap, Gap: 6, Padding: fluidui.AllEdges(6), AlignItems: fluidui.AlignStart})
+	grid := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Wrap: fluidui.Wrap, Gap: 6, Padding: fluidui.AllEdges(6), AlignItems: fluidui.AlignStart}).ID("css-grid")
 	for _, name := range names {
 		name := name
-		button := fluidui.Button("css-"+name, name).OnClick(func() {
+		button := fluidui.Button(name).ID("css-" + name).OnClick(func() {
 			a.cssPlaying = false
 			a.playCSS(name)
 		}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(112), Height: fluidui.Px(28), NoShrink: true})
@@ -68,19 +68,19 @@ func (a *app) presetSection() fluidui.Element {
 		preview.Motion = spec
 	}
 	controls := row("css-controls",
-		fluidui.Button("css-play-all", "Play all 97").OnClick(func() {
+		fluidui.Button("Play all 97").ID("css-play-all").OnClick(func() {
 			a.cssQueue = append([]string{}, names...)
 			a.cssNext = a.ui.AnimationTime
 			a.cssPlaying = true
 			a.setStatus("Animate.css: playing every preset in order.")
 		}),
-		fluidui.Button("css-reset", "Reset preview").OnClick(func() {
+		fluidui.Button("Reset preview").ID("css-reset").OnClick(func() {
 			a.cssPlaying = false
 			a.playCSS("fadeIn")
 		}),
-		fluidui.Text("css-count", fmt.Sprintf("%d presets · Animate.css 4.1.1", len(names))).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text(fmt.Sprintf("%d presets · Animate.css 4.1.1", len(names))).ID("css-count").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 	)
-	scroll := fluidui.NewScrollArea("css-scroll", fluidui.ScrollAreaProps{}, grid).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(286), NoShrink: true})
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, grid).ID("css-scroll").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(286), NoShrink: true})
 	// Let the preset grid wrap at the actual viewport width.
 	return a.sectionElement("presets-panel", "Animate.css 4.1.1", "All 97 upstream keyframe presets, including attention seekers, entrances, exits, flips, lightspeed, rotations, specials, zoom and slide.", controls, motionViewport("css-preview-viewport", 100, fluidui.Element{Widget: preview}), scroll)
 }

@@ -79,12 +79,12 @@ const (
 
 type WebviewWindowOptions struct {
 	// NativeContent, when set, gives the window content drawn by a native toolkit
-	// instead of a web page. NewFluidWindow fills it in.
+	// instead of a web page. NewFluidUIWindow fills it in.
 	//
 	// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 	NativeContent *NativeContentOptions
 
-	// sizeToContent is set by NewFluidWindow. Read it with SizesToContent.
+	// sizeToContent is set by NewFluidUIWindow. Read it with SizesToContent.
 	sizeToContent contentAxes
 
 	// Name is a unique identifier that can be given to a window.

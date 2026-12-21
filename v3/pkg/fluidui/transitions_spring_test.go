@@ -122,7 +122,7 @@ func TestSpringValidationChecksEachFieldNotValues(t *testing.T) {
 func TestVerticalTabsKeepTheirOwnIndicator(t *testing.T) {
 	ui := NewUI()
 	ui.Motion = DefaultMotion()
-	root := NewTabs("vt", TabsProps{Orientation: TabsVertical, Value: "a", Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
+	root := idNewTabs("vt", TabsProps{Orientation: TabsVertical, Value: "a", Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
 	if err := ui.AddTree(root); err != nil {
 		t.Fatal(err)
 	}
@@ -130,7 +130,7 @@ func TestVerticalTabsKeepTheirOwnIndicator(t *testing.T) {
 	if _, shared := ui.selectionGroup(a); shared {
 		t.Fatal("vertical tabs must not use the shared horizontal highlight")
 	}
-	horizontal := NewTabs("ht", TabsProps{Value: "a", Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
+	horizontal := idNewTabs("ht", TabsProps{Value: "a", Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
 	if err := ui.AddTree(horizontal); err != nil {
 		t.Fatal(err)
 	}

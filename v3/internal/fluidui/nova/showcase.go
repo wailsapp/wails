@@ -22,7 +22,7 @@ type ShowcaseImages struct {
 func NewShowcase() fluidui.Element { return NewShowcaseWithImages(ShowcaseImages{}) }
 
 func NewShowcaseWithImages(images ShowcaseImages) fluidui.Element {
-	board := fluidui.NewFlex("nova-board", fluidui.FlexStyle{Width: fluidui.Px(ShowcaseWidth), Height: fluidui.Px(ShowcaseHeight), NoShrink: true})
+	board := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Px(ShowcaseWidth), Height: fluidui.Px(ShowcaseHeight), NoShrink: true}).ID("nova-board")
 	board.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.FillVerticalGradient(b, 0, fluidui.RGB(0x0d1422), fluidui.RGB(0x070c13))
 	}
@@ -57,8 +57,8 @@ func NewShowcaseWithImages(images ShowcaseImages) fluidui.Element {
 		at(status, 200, 1180, 800, 18),
 	)
 	scroll := NewScrollArea("nova-showcase", board)
-	return fluidui.NewFlex("nova-root", fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)},
-		scroll.WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}))
+	return fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)},
+		scroll.WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)})).ID("nova-root")
 }
 
 func at(e fluidui.Element, x, y, w, h float64) fluidui.Element {
@@ -77,7 +77,7 @@ func specimen(id, title string, children ...fluidui.Element) fluidui.Element {
 }
 
 func labelled(id, label string, control fluidui.Element) fluidui.Element {
-	field := fluidui.NewField(id, fluidui.FieldProps{Label: label, Horizontal: true}, control)
+	field := fluidui.NewField(fluidui.FieldProps{Label: label, Horizontal: true}, control).ID(id)
 	caption, body := field.Children[0], field.Children[1]
 	caption.Widget.Size = 12
 	caption.Widget.PaintControl = paintText
@@ -203,12 +203,12 @@ func progressPanel(report func(string) func()) fluidui.Element {
 }
 
 func tooltipsPanel() fluidui.Element {
-	tooltip := fluidui.NewCustom("nova-tooltip-preview", func(r *fluidui.Renderer, b fluidui.Rect) {
+	tooltip := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 5, fluidui.RGB(0x0c111a))
 		r.Border(b, 5, 1, r.Theme.Input)
 		r.Polygon([][2]float64{{b.X + b.W/2 - 5, b.Y + b.H}, {b.X + b.W/2, b.Y + b.H + 5}, {b.X + b.W/2 + 5, b.Y + b.H}}, r.Theme.Input)
 		r.Text(b, "This is a tooltip", 12, 400, r.Theme.Foreground, true)
-	})
+	}).ID("nova-tooltip-preview")
 	anchor := NewIconButton("nova-tooltip-anchor", "This is a tooltip", lucide.Info, fluidui.ButtonProps{Variant: fluidui.Ghost})
 	anchor.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {
 		b := fluidui.Rect{X: w.Bounds.X + (w.Bounds.W-20)/2, Y: w.Bounds.Y + (w.Bounds.H-20)/2, W: 20, H: 20}
@@ -226,7 +226,7 @@ func tooltipsPanel() fluidui.Element {
 
 func searchPanel() fluidui.Element {
 	search := NewSearchBar("nova-command-search", fluidui.InputProps{Placeholder: "Search..."})
-	hint := fluidui.NewKbd("nova-command-key", "⌘K")
-	search.Children = append(search.Children, fluidui.NewInputGroupAddon("nova-command-addon", fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd}, hint))
+	hint := fluidui.NewKbd("⌘K").ID("nova-command-key")
+	search.Children = append(search.Children, fluidui.NewInputGroupAddon(fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd}, hint).ID("nova-command-addon"))
 	return specimen("nova-search-panel", "Search Bar", at(search, 16, 38, 275, 34))
 }

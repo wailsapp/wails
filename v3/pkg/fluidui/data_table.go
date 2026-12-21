@@ -80,12 +80,17 @@ type dataTableSlot struct {
 }
 
 func (ui *UI) AddDataTable(options DataTableOptions) (*DataTable, error) {
-	return addMounted[*DataTable](ui, NewDataTable(options.ID, options))
+	return addMounted[*DataTable](ui, idNewDataTable(options.ID, options))
 }
 
 // NewDataTable is a table with filtering, sorting, selection and paging. Options.ID
 // is replaced by id. Use Into to reach its *DataTable.
-func NewDataTable(id string, options DataTableOptions) Element {
+func NewDataTable(options DataTableOptions) Element {
+	return idNewDataTable(placeholderID(), options)
+}
+
+// idNewDataTable is NewDataTable with the ID it is given.
+func idNewDataTable(id string, options DataTableOptions) Element {
 	return newDataTable(id, options, false)
 }
 
@@ -768,12 +773,17 @@ type TableOptions struct {
 type Table struct{ table *DataTable }
 
 func (ui *UI) AddTable(options TableOptions) (*Table, error) {
-	return addMounted[*Table](ui, NewTable(options.ID, options))
+	return addMounted[*Table](ui, idNewTable(options.ID, options))
 }
 
 // NewTable is a plain table of text. Options.ID is replaced by id. Use Into to
 // reach its *Table.
-func NewTable(id string, options TableOptions) Element {
+func NewTable(options TableOptions) Element {
+	return idNewTable(placeholderID(), options)
+}
+
+// idNewTable is NewTable with the ID it is given.
+func idNewTable(id string, options TableOptions) Element {
 	columns := make([]DataTableColumn, len(options.Columns))
 	for i, c := range options.Columns {
 		columns[i] = DataTableColumn{ID: strconv.Itoa(i), Label: c.Label, Width: c.Width, Right: c.Right}

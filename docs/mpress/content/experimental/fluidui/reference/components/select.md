@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func selectExample() fluidui.Element {
-	status := fluidui.NewText("fruit-status", "Pick a fruit", fluidui.TextProps{})
-	return fluidui.NewFlex("select-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(260)},
-		fluidui.NewSelect("fruit", fluidui.SelectProps{
+	status := fluidui.NewText("Pick a fruit", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(260)},
+		fluidui.NewSelect(fluidui.SelectProps{
 			Placeholder: "Select a fruit",
 			Value:       "banana",
 			Options: []fluidui.SelectOption{
@@ -39,7 +39,7 @@ func selectExample() fluidui.Element {
 ### NewSelect
 
 ```go
-func NewSelect(id string, props SelectProps) Element
+func NewSelect(props SelectProps) Element
 ```
 
 ### SelectProps

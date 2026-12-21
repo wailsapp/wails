@@ -6,7 +6,7 @@ func TestFieldLabelFocusErrorsAndHorizontalLayout(t *testing.T) {
 	ui := NewUI()
 	r, gpu := gpuRoutingRenderer(t, 480, 400, 1, NeutralDark())
 	ui.MeasureWidget = r.MeasureWidget
-	field := Field("email", Input("email-input")).Label("Email").Required().Description("A real input").Error("Enter an address").Horizontal()
+	field := idField("email", idInput("email-input")).Label("Email").Required().Description("A real input").Error("Enter an address").Horizontal()
 	if err := ui.AddTree(field); err != nil {
 		t.Fatal(err)
 	}
@@ -45,8 +45,8 @@ func TestFieldCompositeValidationAndCheckableLabel(t *testing.T) {
 	ui := NewUI()
 	r, _ := gpuRoutingRenderer(t, 400, 400, 1, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
-	group := NewRadioGroup("choices", RadioGroupProps{Options: []Choice{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
-	if err := ui.AddTree(Field("field", group).Label("Choice").Error("Choose one")); err != nil {
+	group := idNewRadioGroup("choices", RadioGroupProps{Options: []Choice{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
+	if err := ui.AddTree(idField("field", group).Label("Choice").Error("Choose one")); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 400, 300)
@@ -69,7 +69,7 @@ func TestFieldCompositeValidationAndCheckableLabel(t *testing.T) {
 	if err := ui.SetFieldError("field", "Missing"); err == nil {
 		t.Fatal("accepted field with removed control")
 	}
-	if err := ui.AddTree(FlexRow("pretend", Text("pretend::error", ""))); err != nil {
+	if err := ui.AddTree(idFlexRow("pretend", idText("pretend::error", ""))); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.SetFieldError("pretend", "Error"); err == nil {
@@ -78,11 +78,11 @@ func TestFieldCompositeValidationAndCheckableLabel(t *testing.T) {
 }
 
 func TestFieldKeepsCheckableIntrinsicWidthAndExplicitAlignment(t *testing.T) {
-	for _, control := range []Element{Checkbox("control"), Switch("control")} {
+	for _, control := range []Element{idCheckbox("control"), idSwitch("control")} {
 		ui := NewUI()
 		r, _ := gpuRoutingRenderer(t, 1000, 240, 1, NeutralDark())
 		ui.MeasureWidget = r.MeasureWidget
-		if err := ui.AddTree(Field("field", control).Label("Enable")); err != nil {
+		if err := ui.AddTree(idField("field", control).Label("Enable")); err != nil {
 			t.Fatal(err)
 		}
 		layoutAt(t, ui, 1000, 240)
@@ -94,8 +94,8 @@ func TestFieldKeepsCheckableIntrinsicWidthAndExplicitAlignment(t *testing.T) {
 	ui := NewUI()
 	r, _ := gpuRoutingRenderer(t, 400, 200, 1, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
-	control := Checkbox("custom").AlignSelf(AlignEnd)
-	if err := ui.AddTree(Field("field", control).Label("Explicit alignment")); err != nil {
+	control := idCheckbox("custom").AlignSelf(AlignEnd)
+	if err := ui.AddTree(idField("field", control).Label("Explicit alignment")); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 400, 200)
@@ -109,7 +109,7 @@ func TestFieldKeepsCheckableIntrinsicWidthAndExplicitAlignment(t *testing.T) {
 func TestRequiredFieldKeepsRoomForItsMessage(t *testing.T) {
 	ui := NewUI()
 	ui.MeasureWidget = func(w *Widget) (float64, float64) { return 200, 18 }
-	tree := FlexColumn("form", Field("title", Input("title-input").WithBounds(Rect{H: 36})).Label("Title").Required(), Button("save", "Save").Height(Px(36)))
+	tree := idFlexColumn("form", idField("title", idInput("title-input").WithBounds(Rect{H: 36})).Label("Title").Required(), idButton("save", "Save").Height(Px(36)))
 	if err := ui.AddTree(tree); err != nil {
 		t.Fatal(err)
 	}

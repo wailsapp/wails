@@ -43,28 +43,28 @@ func (d *Demo) inspectors() fluidui.Element {
 	}
 	d.inspector = s
 	s.breadcrumbs.OnSelect = s.selectNode
-	searchElement := fluidui.NewSearchField("inspector-search", fluidui.SearchFieldProps{
+	searchElement := fluidui.NewSearchField(fluidui.SearchFieldProps{
 		Placeholder: "Find a node or type…", OnChange: s.find,
 		OnNext: func() { s.nextMatch(1) }, OnPrevious: func() { s.nextMatch(-1) },
-	}).Into(&s.search)
+	}).ID("inspector-search").Into(&s.search)
 	s.search.SetStatus(fmt.Sprintf("%d nodes", len(s.nodes)))
-	panes := fluidui.NewFlex("inspector-panes", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 1},
+	panes := fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 1},
 		inspectorPane("inspector-outline-pane", "Outline"),
 		inspectorPane("inspector-properties-pane", "Properties"),
 		inspectorPane("inspector-box-pane", "Box model",
-			fluidui.NewBoxModel("inspector-box", &s.box),
-			fluidui.Text("inspector-box-note", "Change padding or visibility in Properties.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})),
-	)
+			fluidui.NewBoxModel(&s.box).ID("inspector-box"),
+			fluidui.Text("Change padding or visibility in Properties.").ID("inspector-box-note").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})),
+	).ID("inspector-panes")
 	panes.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, r.Theme.Border) }
-	return fluidui.NewCard("inspectors", fluidui.CardProps{
+	return fluidui.NewCard(fluidui.CardProps{
 		Title: "Inspectors", Description: "Search the document, inspect its nodes and adjust their geometry",
-	}, searchElement, fluidui.NewPathBar("inspector-breadcrumbs", &s.breadcrumbs), panes).
+	}, searchElement, fluidui.NewPathBar(&s.breadcrumbs).ID("inspector-breadcrumbs"), panes).ID("inspectors").
 		WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(1080), MinWidth: fluidui.Px(260), Grow: 1})
 }
 
 func inspectorPane(id, title string, children ...fluidui.Element) fluidui.Element {
-	header := fluidui.NewText(id+"-title", title, fluidui.TextProps{Truncate: true}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(28), NoShrink: true})
-	pane := fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(260), MinWidth: fluidui.Px(240), Grow: 1, Height: fluidui.Px(270), Padding: fluidui.AllEdges(8)}, append([]fluidui.Element{header, dividerLine(id + "-divider")}, children...)...)
+	header := fluidui.NewText(title, fluidui.TextProps{Truncate: true}).ID(id + "-title").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(28), NoShrink: true})
+	pane := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(260), MinWidth: fluidui.Px(240), Grow: 1, Height: fluidui.Px(270), Padding: fluidui.AllEdges(8)}, append([]fluidui.Element{header, dividerLine(id + "-divider")}, children...)...).ID(id)
 	pane.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, r.Theme.Card) }
 	return pane
 }

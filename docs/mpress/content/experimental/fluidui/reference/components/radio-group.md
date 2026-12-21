@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func radioGroupExample() fluidui.Element {
-	status := fluidui.NewText("plan-status", "Plan: Starter", fluidui.TextProps{})
-	return fluidui.NewFlex("radio-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewRadioGroup("plan", fluidui.RadioGroupProps{
+	status := fluidui.NewText("Plan: Starter", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewRadioGroup(fluidui.RadioGroupProps{
 			Value: "starter",
 			Options: []fluidui.Choice{
 				{Value: "starter", Text: "Starter"},
@@ -28,7 +28,7 @@ func radioGroupExample() fluidui.Element {
 				{Value: "enterprise", Text: "Enterprise", Disabled: true},
 			},
 			OnChange: func(plan string) { status.Widget.Text = "Plan: " + plan },
-		}),
+		}).ID("plan"),
 		status)
 }
 ```
@@ -38,7 +38,7 @@ func radioGroupExample() fluidui.Element {
 ### NewRadioGroup
 
 ```go
-func NewRadioGroup(id string, props RadioGroupProps) Element
+func NewRadioGroup(props RadioGroupProps) Element
 ```
 
 NewRadioGroup gives every option a radio control and a readable label. Group state and keyboard navigation use the existing radio interaction model.

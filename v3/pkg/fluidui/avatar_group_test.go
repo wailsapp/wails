@@ -18,7 +18,7 @@ func TestAvatarGroupStackOverflowFocusAndAccessibility(t *testing.T) {
 		{Name: "Margaret Hamilton", Fallback: "MH"},
 		{Name: "Barbara Liskov", Fallback: "BL"},
 	}
-	group := NewAvatarGroup("team", AvatarGroupProps{Label: "Project contributors", Size: 40, Max: 4, Overlap: .25,
+	group := idNewAvatarGroup("team", AvatarGroupProps{Label: "Project contributors", Size: 40, Max: 4, Overlap: .25,
 		OnOverflow: func() { calls++ }}, members...)
 	view := testUI(t, group)
 
@@ -84,13 +84,13 @@ func TestAvatarGroupStackOverflowFocusAndAccessibility(t *testing.T) {
 }
 
 func TestAvatarGroupRowSpacingSizingAndAlignment(t *testing.T) {
-	row := NewAvatarGroup("row", AvatarGroupProps{Layout: AvatarGroupRow, Size: 20, Gap: 6, Max: 9},
+	row := idNewAvatarGroup("row", AvatarGroupProps{Layout: AvatarGroupRow, Size: 20, Gap: 6, Max: 9},
 		AvatarMember{Name: "One", Fallback: "1"}, AvatarMember{Name: "Two", Fallback: "2"}, AvatarMember{Name: "Three", Fallback: "3"})
-	stack := NewAvatarGroup("default", AvatarGroupProps{}, AvatarMember{Name: "Default", Fallback: "D"})
-	end := NewAvatarGroup("end", AvatarGroupProps{Align: AlignEnd, Size: 24},
+	stack := idNewAvatarGroup("default", AvatarGroupProps{}, AvatarMember{Name: "Default", Fallback: "D"})
+	end := idNewAvatarGroup("end", AvatarGroupProps{Align: AlignEnd, Size: 24},
 		AvatarMember{Name: "Top", Fallback: "T"}, AvatarMember{Name: "Upper", Fallback: "U"})
 	end.Widget.Flex.Height = Px(64)
-	clamped := NewAvatarGroup("clamped", AvatarGroupProps{Size: 200}, AvatarMember{Fallback: "C"})
+	clamped := idNewAvatarGroup("clamped", AvatarGroupProps{Size: 200}, AvatarMember{Fallback: "C"})
 	view := testUI(t, row, stack, end, clamped)
 
 	for i := 0; i < 3; i++ {
@@ -127,7 +127,7 @@ func TestAvatarGroupOverlapMeansHiddenDiameter(t *testing.T) {
 		{"infinite cap", math.Inf(1), math.Inf(1), 96, .9},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			app := testUI(t, NewAvatarGroup("group", AvatarGroupProps{Size: tc.size, Overlap: tc.overlap}, AvatarMember{Fallback: "A"}, AvatarMember{Fallback: "B"}))
+			app := testUI(t, idNewAvatarGroup("group", AvatarGroupProps{Size: tc.size, Overlap: tc.overlap}, AvatarMember{Fallback: "A"}, AvatarMember{Fallback: "B"}))
 			a, _ := app.Lookup("group::avatar:0")
 			b, _ := app.Lookup("group::avatar:1")
 			intersection := a.Bounds.X + a.Bounds.W - b.Bounds.X
@@ -139,8 +139,8 @@ func TestAvatarGroupOverlapMeansHiddenDiameter(t *testing.T) {
 }
 
 func TestAvatarGroupEmptyAndOverflowOnly(t *testing.T) {
-	empty := NewAvatarGroup("empty", AvatarGroupProps{})
-	one := NewAvatarGroup("only", AvatarGroupProps{Max: 1}, AvatarMember{Name: "Ada"}, AvatarMember{Name: "Grace"})
+	empty := idNewAvatarGroup("empty", AvatarGroupProps{})
+	one := idNewAvatarGroup("only", AvatarGroupProps{Max: 1}, AvatarMember{Name: "Ada"}, AvatarMember{Name: "Grace"})
 	app := testUI(t, empty, one)
 	if len(empty.Children) != 0 {
 		t.Fatal("empty group generated content")
@@ -221,7 +221,7 @@ func TestAvatarOverflowUsesSharedInteractionProgress(t *testing.T) {
 
 func TestAvatarGroupInvalidRowGapUsesDefault(t *testing.T) {
 	for _, gap := range []float64{-1, math.NaN(), math.Inf(1)} {
-		app := testUI(t, NewAvatarGroup("row", AvatarGroupProps{Layout: AvatarGroupRow, Gap: gap}, AvatarMember{Fallback: "A"}, AvatarMember{Fallback: "B"}))
+		app := testUI(t, idNewAvatarGroup("row", AvatarGroupProps{Layout: AvatarGroupRow, Gap: gap}, AvatarMember{Fallback: "A"}, AvatarMember{Fallback: "B"}))
 		first, _ := app.Lookup("row::avatar:0")
 		second, _ := app.Lookup("row::avatar:1")
 		if second.Bounds.X-first.Bounds.X-first.Bounds.W != 4 {

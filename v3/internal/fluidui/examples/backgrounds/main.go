@@ -51,7 +51,7 @@ func main() {
 		Name: "Backgrounds",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Content: view.Content(page, view.OnError(func(err error) { log.Print(err) })),
 	})
 	if err := app.Run(); err != nil {
@@ -61,21 +61,21 @@ func main() {
 
 // panels is the Go half of the window.
 func panels(photo *fluidui.Bitmap) fluidui.Element {
-	label := func(id, text string) fluidui.Element { return fluidui.Text(id, text).FontSize(13).Weight(600) }
+	label := func(id, text string) fluidui.Element { return fluidui.Text(text).ID(id).FontSize(13).Weight(600) }
 	box := func(id, text string) fluidui.Element {
-		return fluidui.FlexColumn(id, label(id+"-label", text)).Size(200, 72).Padding(8)
+		return fluidui.FlexColumn(label(id+"-label", text)).ID(id).Size(200, 72).Padding(8)
 	}
-	return fluidui.FlexColumn("go",
+	return fluidui.FlexColumn(
 		box("solid", "Solid theme colour").Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12),
 		box("linear", "LinearFill at 135").Background(fluidui.LinearFill(135, fluidui.ColorPrimary, fluidui.RGB(0x7c3aed), fluidui.ColorCard)).Radius(12),
 		box("radial", "RadialFill").Background(fluidui.RadialFill(fluidui.RGB(0xfde68a), fluidui.Stop(.6, fluidui.RGB(0xf97316)), fluidui.ColorBackground)).Border(1, fluidui.Solid(fluidui.ColorBorder)),
 		box("photo", "A 3000px bitmap").Radius(16).Background(fluidui.BitmapFill(photo)).Shadow(fluidui.Elevation(2)...).Border(2, fluidui.Solid(fluidui.ColorPrimary)),
-		fluidui.Card("card", label("card-label", "A card with a tile")).Size(200, 72).Radius(12).
+		fluidui.Card(label("card-label", "A card with a tile")).ID("card").Size(200, 72).Radius(12).
 			Background(fluidui.TileFill(dots()).Over(fluidui.Solid(fluidui.ColorCard))),
-		fluidui.FlexColumn("under-glass",
-			fluidui.FlexColumn("glass", label("glass-label", "Glass over an image")).Size(180, 52).Padding(8).WithGlass(fluidui.GlassOptions{Radius: 12}),
-		).Size(200, 72).Padding(10).Radius(12).Background(fluidui.BitmapFill(photo).Position(.8, .5)),
-	).Gap(8)
+		fluidui.FlexColumn(
+			fluidui.FlexColumn(label("glass-label", "Glass over an image")).ID("glass").Size(180, 52).Padding(8).WithGlass(fluidui.GlassOptions{Radius: 12}),
+		).ID("under-glass").Size(200, 72).Padding(10).Radius(12).Background(fluidui.BitmapFill(photo).Position(.8, .5)),
+	).ID("go").Gap(8)
 }
 
 // largePhoto makes a bitmap far larger than anything it is shown in, with fine lines

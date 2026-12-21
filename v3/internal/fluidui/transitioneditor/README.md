@@ -21,7 +21,7 @@ if err := inspector.Attach(app, myLayout.Widget.ID); err != nil {
     return err
 }
 // Use a scroll area: custom shader editing can be taller than a desktop panel.
-panel := fluidui.NewScrollArea("motion-panel", fluidui.ScrollAreaProps{}, inspector.Element()).WithFlex(
+panel := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, inspector.Element()).ID("motion-panel").WithFlex(
     fluidui.FlexStyle{Width: fluidui.Px(320), NoShrink: true},
 )
 // Add panel to the host's inspector area with app.AddChildTree(..., panel).

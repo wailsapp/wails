@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func alertExample() fluidui.Element {
-	return fluidui.NewFlex("alert-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewAlert("saved", "Changes saved", fluidui.AlertProps{Description: "Your profile is up to date.", Icon: "info"}),
-		fluidui.NewAlert("failed", "Could not connect", fluidui.AlertProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewAlert("Changes saved", fluidui.AlertProps{Description: "Your profile is up to date.", Icon: "info"}),
+		fluidui.NewAlert("Could not connect", fluidui.AlertProps{
 			Description: "Check your network and try again.", Icon: "info", Variant: fluidui.Destructive}))
 }
 ```
@@ -29,7 +29,7 @@ func alertExample() fluidui.Element {
 ### NewAlert
 
 ```go
-func NewAlert(id, title string, props AlertProps) Element
+func NewAlert(title string, props AlertProps) Element
 ```
 
 ### AlertProps

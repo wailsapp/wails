@@ -17,14 +17,14 @@ anywhere a window's tree takes one.
 
 ```go
 func tabsExample() fluidui.Element {
-	return fluidui.NewTabs("settings-tabs", fluidui.TabsProps{
+	return fluidui.NewTabs(fluidui.TabsProps{
 		Value: "account",
 		Items: []fluidui.TabItem{
 			{Value: "account", Text: "Account", Children: []fluidui.Element{
-				fluidui.NewCard("account-card", fluidui.CardProps{Title: "Account", Description: "Change how you appear to others."},
-					fluidui.NewInput("display-name", fluidui.InputProps{Placeholder: "Display name"}))}},
+				fluidui.NewCard(fluidui.CardProps{Title: "Account", Description: "Change how you appear to others."},
+					fluidui.NewInput(fluidui.InputProps{Placeholder: "Display name"}))}},
 			{Value: "password", Text: "Password", Children: []fluidui.Element{
-				fluidui.NewText("password-text", "Change your password here.", fluidui.TextProps{})}},
+				fluidui.NewText("Change your password here.", fluidui.TextProps{})}},
 			{Value: "billing", Text: "Billing", Disabled: true},
 		},
 	})
@@ -36,7 +36,7 @@ func tabsExample() fluidui.Element {
 ### NewTabs
 
 ```go
-func NewTabs(id string, props TabsProps) Element
+func NewTabs(props TabsProps) Element
 ```
 
 NewTabs retains every panel, so edits survive switching tabs. Empty Value selects the first enabled tab. Hidden panels leave layout and hit testing.

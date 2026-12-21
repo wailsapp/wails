@@ -17,16 +17,16 @@ anywhere a window's tree takes one.
 
 ```go
 func collapsibleExample() fluidui.Element {
-	return fluidui.NewCollapsible("repo-files", fluidui.CollapsibleProps{Open: true},
-		fluidui.NewButton("toggle-files", "Show changed files", fluidui.ButtonProps{
+	return fluidui.NewCollapsible(fluidui.CollapsibleProps{Open: true},
+		fluidui.NewButton("Show changed files", fluidui.ButtonProps{
 			Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.ChevronsUpDown}, Trigger: "repo-files",
 		}).WithFlex(fluidui.FlexStyle{AlignSelf: fluidui.AlignStart}),
 		// The content keeps its state while it is closed.
-		fluidui.NewCollapsibleContent("changed-files",
-			fluidui.NewFlex("file-list", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, Padding: fluidui.AllEdges(8)},
-				fluidui.NewText("file-1", "README.md", fluidui.TextProps{}),
-				fluidui.NewText("file-2", "docs/install.md", fluidui.TextProps{}),
-				fluidui.NewText("file-3", "cmd/server/main.go", fluidui.TextProps{}))))
+		fluidui.NewCollapsibleContent(
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, Padding: fluidui.AllEdges(8)},
+				fluidui.NewText("README.md", fluidui.TextProps{}),
+				fluidui.NewText("docs/install.md", fluidui.TextProps{}),
+				fluidui.NewText("cmd/server/main.go", fluidui.TextProps{})))).ID("repo-files")
 }
 ```
 
@@ -35,13 +35,13 @@ func collapsibleExample() fluidui.Element {
 ### NewCollapsible
 
 ```go
-func NewCollapsible(id string, props CollapsibleProps, children ...Element) Element
+func NewCollapsible(props CollapsibleProps, children ...Element) Element
 ```
 
 ### NewCollapsibleContent
 
 ```go
-func NewCollapsibleContent(id string, children ...Element) Element
+func NewCollapsibleContent(children ...Element) Element
 ```
 
 ### CollapsibleProps

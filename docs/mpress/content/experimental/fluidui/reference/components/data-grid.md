@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func dataGridExample() fluidui.Element {
-	status := fluidui.NewText("grid-status", "Choose a row", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a row", fluidui.TextProps{})
 	kinds := []string{"design", "script", "image", "audio", "video", "font"}
 	var rows []fluidui.DataGridRow
 	for i := range 240 {
@@ -30,8 +30,8 @@ func dataGridExample() fluidui.Element {
 			SortKeys: []string{name, kind, fmt.Sprintf("%08.1f", size), fmt.Sprintf("%02d", day)},
 		})
 	}
-	return fluidui.NewFlex("grid-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewDataGrid("files", fluidui.DataGridOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewDataGrid(fluidui.DataGridOptions{
 			Columns: []fluidui.DataGridColumn{
 				{ID: "name", Title: "Name", Width: 200, MinWidth: 120},
 				{ID: "kind", Title: "Kind", Width: 100},
@@ -42,7 +42,7 @@ func dataGridExample() fluidui.Element {
 			PageSize: 50,
 			Flex:     &fluidui.FlexStyle{Height: fluidui.Px(320)},
 			OnSelect: func(id string) { status.Widget.Text = "Selected " + id },
-		}),
+		}).ID("files"),
 		status)
 }
 ```
@@ -52,7 +52,7 @@ func dataGridExample() fluidui.Element {
 ### NewDataGrid
 
 ```go
-func NewDataGrid(id string, o DataGridOptions) Element
+func NewDataGrid(o DataGridOptions) Element
 ```
 
 NewDataGrid is a grid of rows and columns, sorted, filtered and paged, whose columns can be resized and reordered and whose cells can be edited. Options.ID is replaced by id. Use Into to reach its \*DataGrid.

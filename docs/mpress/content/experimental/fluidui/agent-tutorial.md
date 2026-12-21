@@ -110,7 +110,7 @@ Watch what it calls:
 
 The starter's window is 420 by 220, and a shot shows only what fits in it. Expect the agent
 to see the tiles cut off or squeezed in its first picture, and to raise `Width` and `Height`
-in `FluidWindowOptions`, as `AGENTS.md` tells it to. 560 by 300 fits the form and a row of
+in `FluidUIWindowOptions`, as `AGENTS.md` tells it to. 560 by 300 fits the form and a row of
 tiles. A picture is at twice the window's size, so 1120 by 600.
 
 If it makes a web application instead, it chose the default template. Ask for
@@ -134,20 +134,20 @@ because `AGENTS.md` shows how:
 ```go
 // statTile is a caption over a large number.
 func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
-	return fluidui.Card(id,
-		fluidui.Text(id+"-caption", caption).FontSize(12).Muted(),
-		fluidui.Text(id+"-value", "").BindText(value).FontSize(28).Weight(700),
-	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+	return fluidui.Card(
+		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
+		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
+	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
-fluidui.FlexRow("tiles",
+fluidui.FlexRow(
 	statTile("visits", "Visits", visits),
 	statTile("signups", "Sign-ups", signups),
 	statTile("revenue", "Revenue", revenue),
-).Gap(12)
+).ID("tiles").Gap(12)
 ```
 
 ### What makes it reusable

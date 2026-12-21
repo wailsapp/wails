@@ -17,17 +17,17 @@ anywhere a window's tree takes one.
 
 ```go
 func badgeExample() fluidui.Element {
-	return fluidui.NewFlex("badge-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewFlex("variants", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter},
-			fluidui.NewBadge("default", "Default", fluidui.Default),
-			fluidui.NewBadge("secondary", "Secondary", fluidui.Secondary),
-			fluidui.NewBadge("outline", "Outline", fluidui.Outline),
-			fluidui.NewBadge("destructive", "Destructive", fluidui.Destructive)),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter},
+			fluidui.NewBadge("Default", fluidui.Default),
+			fluidui.NewBadge("Secondary", fluidui.Secondary),
+			fluidui.NewBadge("Outline", fluidui.Outline),
+			fluidui.NewBadge("Destructive", fluidui.Destructive)),
 		// A tone colours a badge by what it means, in light and dark themes alike.
-		fluidui.NewFlex("tones", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter},
-			fluidui.NewBadge("shipped", "Shipped", fluidui.Secondary).Tone(fluidui.ToneSuccess),
-			fluidui.NewBadge("review", "In review", fluidui.Secondary).Tone(fluidui.ToneWarning),
-			fluidui.NewBadge("beta", "Beta", fluidui.Secondary).Tone(fluidui.TonePurple)))
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter},
+			fluidui.NewBadge("Shipped", fluidui.Secondary).Tone(fluidui.ToneSuccess),
+			fluidui.NewBadge("In review", fluidui.Secondary).Tone(fluidui.ToneWarning),
+			fluidui.NewBadge("Beta", fluidui.Secondary).Tone(fluidui.TonePurple)))
 }
 ```
 
@@ -36,7 +36,7 @@ func badgeExample() fluidui.Element {
 ### NewBadge
 
 ```go
-func NewBadge(id, text string, variant Variant) Element
+func NewBadge(text string, variant Variant) Element
 ```
 
 ### Variant

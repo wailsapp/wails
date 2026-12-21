@@ -60,15 +60,15 @@ func newStudio(dark bool) (*studio, error) {
 		exportName:  "nocturne-01.png",
 	}
 	s.ui.SetSkin(borealis.Skin())
-	status := fluidui.NewText("status", "Ready · native FluidUI", fluidui.TextProps{Truncate: true}).
+	status := fluidui.NewText("Ready · native FluidUI", fluidui.TextProps{Truncate: true}).ID("status").
 		WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)})
 	s.status = status.Widget
 
-	root := fluidui.NewFlex("app", fluidui.FlexStyle{
+	root := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Width:     fluidui.Percent(100),
 		Height:    fluidui.Percent(100),
-	}, s.header(), s.body(), s.footer())
+	}, s.header(), s.body(), s.footer()).ID("app")
 	root.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.FillVerticalGradient(b, 0, r.Theme.Background, blend(r.Theme.Background, r.Theme.Card, .35))
 	}
@@ -83,36 +83,36 @@ func newStudio(dark bool) (*studio, error) {
 }
 
 func (s *studio) header() fluidui.Element {
-	brand := fluidui.NewCustom("brand", paintBrand).
+	brand := fluidui.NewCustom(paintBrand).ID("brand").
 		WithFlex(fluidui.FlexStyle{Width: fluidui.Px(34), Height: fluidui.Px(34), NoShrink: true})
-	brandCopy := fluidui.NewFlex("brand-copy", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 1, Grow: 1, MinWidth: fluidui.Px(0)},
-		fluidui.NewText("title", "Nimbus", fluidui.TextProps{Size: 22, Weight: 700}),
-		fluidui.Text("tagline", "FluidUI starter · pure Go FluidUI").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-	)
-	themeLabel := fluidui.NewText("theme-label", themeName(s.dark), fluidui.TextProps{Truncate: true})
+	brandCopy := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 1, Grow: 1, MinWidth: fluidui.Px(0)},
+		fluidui.NewText("Nimbus", fluidui.TextProps{Size: 22, Weight: 700}).ID("title"),
+		fluidui.Text("FluidUI starter · pure Go FluidUI").ID("tagline").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+	).ID("brand-copy")
+	themeLabel := fluidui.NewText(themeName(s.dark), fluidui.TextProps{Truncate: true}).ID("theme-label")
 	s.themeLabel = themeLabel.Widget
-	divider := fluidui.NewCustom("header-divider", func(r *fluidui.Renderer, b fluidui.Rect) {
+	divider := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y + (b.H-22)/2, W: 1, H: 22}, 0, r.Theme.Border)
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(1), Height: fluidui.Px(24), NoShrink: true})
+	}).ID("header-divider").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(1), Height: fluidui.Px(24), NoShrink: true})
 
-	header := fluidui.NewFlex("header", fluidui.FlexStyle{
+	header := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true,
 		Height: fluidui.Px(68), Padding: fluidui.Edges{Top: 14, Right: 20, Bottom: 14, Left: 20},
 	},
 		brand,
 		brandCopy,
-		fluidui.Text("saved", "Saved just now").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		fluidui.NewButton("undo", "Undo", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
+		fluidui.Text("Saved just now").ID("saved").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.NewButton("Undo", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
 			s.setStatus("Nothing to undo")
-		}, Icons: fluidui.IconSlots{Leading: lucide.Undo2}, IconOnly: true}),
-		fluidui.NewButton("redo", "Redo", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
+		}, Icons: fluidui.IconSlots{Leading: lucide.Undo2}, IconOnly: true}).ID("undo"),
+		fluidui.NewButton("Redo", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
 			s.setStatus("Nothing to redo")
-		}, Icons: fluidui.IconSlots{Leading: lucide.Redo2}, IconOnly: true}),
+		}, Icons: fluidui.IconSlots{Leading: lucide.Redo2}, IconOnly: true}).ID("redo"),
 		divider,
 		themeLabel,
-		fluidui.Switch("theme").Checked(s.dark).OnChange(s.setDark),
-		fluidui.Button("export", "Export").Trigger("export-dialog"),
-	)
+		fluidui.Switch().ID("theme").Checked(s.dark).OnChange(s.setDark),
+		fluidui.Button("Export").ID("export").Trigger("export-dialog"),
+	).ID("header")
 	header.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.FillVerticalGradient(b, 0, r.Theme.Card, blend(r.Theme.Card, r.Theme.Background, .55))
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y + b.H - 1, W: b.W, H: 1}, 0, r.Theme.Border)
@@ -122,33 +122,33 @@ func (s *studio) header() fluidui.Element {
 
 // body is the root flex row described in tutorial section 5.
 func (s *studio) body() fluidui.Element {
-	return fluidui.NewFlex("body", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 12, Padding: fluidui.AllEdges(12),
 		Grow: 1, MinHeight: fluidui.Px(0),
-	}, s.sidebar(), s.center(), s.inspector())
+	}, s.sidebar(), s.center(), s.inspector()).ID("body")
 }
 
 func (s *studio) sidebar() fluidui.Element {
-	projectTile := fluidui.NewFlex("project-tile", fluidui.FlexStyle{
+	projectTile := fluidui.NewFlex(fluidui.FlexStyle{
 		Width: fluidui.Px(34), Height: fluidui.Px(34), NoShrink: true,
 		Justify: fluidui.JustifyCenter, AlignItems: fluidui.AlignCenter,
-	}, fluidui.NewIcon("project-icon", lucide.Folder, fluidui.IconOptions{}))
+	}, fluidui.NewIcon(lucide.Folder, fluidui.IconOptions{}).ID("project-icon")).ID("project-tile")
 	projectTile.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 9, alpha(r.Theme.Primary, 36))
 		r.Border(b, 9, 1, alpha(r.Theme.Primary, 72))
 	}
-	project := fluidui.NewFlex("project", fluidui.FlexStyle{
+	project := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 10, AlignItems: fluidui.AlignCenter, Padding: fluidui.AllEdges(9),
-	}, projectTile, fluidui.NewFlex("project-copy", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 1, Grow: 1, MinWidth: fluidui.Px(0)},
-		fluidui.NewText("project-name", "Nocturne", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}),
-		fluidui.Text("project-meta", "12 layers · 4096 × 2560").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-	))
+	}, projectTile, fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 1, Grow: 1, MinWidth: fluidui.Px(0)},
+		fluidui.NewText("Nocturne", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("project-name"),
+		fluidui.Text("12 layers · 4096 × 2560").ID("project-meta").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+	).ID("project-copy")).ID("project")
 	project.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 9, alpha(r.Theme.Primary, 14))
 		r.Border(b, 9, 1, alpha(r.Theme.Primary, 54))
 	}
 
-	nav := fluidui.NewFlex("nav", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2})
+	nav := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2}).ID("nav")
 	for _, item := range []struct{ id, label string }{
 		{"canvas", "Canvas"}, {"layers", "Layers"}, {"assets", "Assets"}, {"history", "History"},
 	} {
@@ -157,38 +157,38 @@ func (s *studio) sidebar() fluidui.Element {
 		if item.id == s.active {
 			variant = fluidui.Secondary
 		}
-		nav = nav.WithChildren(fluidui.Button("nav-"+item.id, item.label).Variant(variant).OnClick(func() { s.selectSection(item.id, item.label) }))
+		nav = nav.WithChildren(fluidui.Button(item.label).ID("nav-" + item.id).Variant(variant).OnClick(func() { s.selectSection(item.id, item.label) }))
 	}
 
-	layers := fluidui.NewCollapsible("layers", fluidui.CollapsibleProps{Open: true},
-		fluidui.Button("layers::trigger", "Layers").Variant(fluidui.Ghost).Trigger("layers"),
-		fluidui.NewCollapsibleContent("layers::content",
+	layers := fluidui.NewCollapsible(fluidui.CollapsibleProps{Open: true},
+		fluidui.Button("Layers").ID("layers::trigger").Variant(fluidui.Ghost).Trigger("layers"),
+		fluidui.NewCollapsibleContent(
 			s.layerRow("layer-backdrop", "Backdrop", true),
 			s.layerRow("layer-fluidui", "FluidUI glow", true),
 			s.layerRow("layer-type", "Type", false),
-		),
-	)
+		).ID("layers::content"),
+	).ID("layers")
 
-	notice := fluidui.NewNotification("draft-notice", fluidui.NotificationProps{
+	notice := fluidui.NewNotification(fluidui.NotificationProps{
 		Title:       "Draft saved",
 		Description: "Local GPU preview",
 		Severity:    fluidui.ToneSuccess,
 		OnDismiss:   func() { s.setStatus("Draft notice dismissed") },
-	})
+	}).ID("draft-notice")
 
-	sidebar := fluidui.NewFlex("sidebar", fluidui.FlexStyle{
+	sidebar := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 10, Width: fluidui.Px(212), NoShrink: true,
 		Padding: fluidui.AllEdges(12),
 	},
-		fluidui.Text("workspace-label", "WORKSPACE").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("WORKSPACE").ID("workspace-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		project,
-		fluidui.Text("navigate-label", "NAVIGATE").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("NAVIGATE").ID("navigate-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		nav,
-		fluidui.Text("layers-label", "LAYERS").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("LAYERS").ID("layers-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		layers,
 		spacer("sidebar-spacer", 8),
 		notice,
-	)
+	).ID("sidebar")
 	sidebar.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.FillVerticalGradient(b, 12, r.Theme.Card, blend(r.Theme.Card, r.Theme.Background, .45))
 		r.Border(b, 12, 1, r.Theme.Border)
@@ -197,136 +197,136 @@ func (s *studio) sidebar() fluidui.Element {
 }
 
 func (s *studio) layerRow(id, name string, checked bool) fluidui.Element {
-	row := fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(30), NoShrink: true},
-		fluidui.Checkbox(id+"::visible").Checked(checked).OnChange(func(on bool) {
+	row := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(30), NoShrink: true},
+		fluidui.Checkbox().ID(id+"::visible").Checked(checked).OnChange(func(on bool) {
 			s.setStatus(fmt.Sprintf("%s visible: %t", name, on))
 		}),
-		fluidui.NewText(id+"::name", name, fluidui.TextProps{Truncate: true}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)}),
-		fluidui.NewButton(id+"::eye", "Focus "+name, fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
+		fluidui.NewText(name, fluidui.TextProps{Truncate: true}).ID(id+"::name").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)}),
+		fluidui.NewButton("Focus "+name, fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
 			s.setStatus("Focused layer: " + name)
-		}, Icons: fluidui.IconSlots{Leading: lucide.Eye}, IconOnly: true}),
-	)
+		}, Icons: fluidui.IconSlots{Leading: lucide.Eye}, IconOnly: true}).ID(id+"::eye"),
+	).ID(id)
 	return row
 }
 
 // center composes the panel, tabs, progress and notification from tutorial
 // section 6.
 func (s *studio) center() fluidui.Element {
-	tabs := fluidui.NewTabs("center-tabs", fluidui.TabsProps{
+	tabs := fluidui.NewTabs(fluidui.TabsProps{
 		Items: []fluidui.TabItem{
 			{Value: "canvas", Text: "Canvas", Children: []fluidui.Element{
-				fluidui.NewCustom("canvas", s.paintCanvas).WithFlex(fluidui.FlexStyle{
+				fluidui.NewCustom(s.paintCanvas).ID("canvas").WithFlex(fluidui.FlexStyle{
 					Width: fluidui.Percent(100), Height: fluidui.Px(280), NoShrink: true,
 				}),
-				fluidui.Text("canvas-caption", "Grid, glow and palette follow the live FluidUI theme").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+				fluidui.Text("Grid, glow and palette follow the live FluidUI theme").ID("canvas-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 			}},
 			{Value: "notes", Text: "Notes", Children: []fluidui.Element{
-				fluidui.Textarea("notes").Value("Lighting pass 04\nFluidUI gradient banked behind the subject.\nNext: reduce the halo at the lower edge."),
-				fluidui.Text("notes-caption", "Retained document state survives tab and theme switches").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+				fluidui.Textarea().ID("notes").Value("Lighting pass 04\nFluidUI gradient banked behind the subject.\nNext: reduce the halo at the lower edge."),
+				fluidui.Text("Retained document state survives tab and theme switches").ID("notes-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 			}},
 		},
 		OnChange: func(value string) { s.setStatus("Tab: " + value) },
-	}).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8})
+	}).ID("center-tabs").WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8})
 
-	progress := fluidui.NewProgress("cache-progress", 1).WithFlex(fluidui.FlexStyle{
+	progress := fluidui.NewProgress(1).ID("cache-progress").WithFlex(fluidui.FlexStyle{
 		Height: fluidui.Px(6), Grow: 1, MinWidth: fluidui.Px(80),
 	})
-	cacheRow := fluidui.NewFlex("cache-row", fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter, NoShrink: true},
+	cacheRow := fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter, NoShrink: true},
 		progress,
-		fluidui.Text("cache-caption", "GPU frame cached").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-	)
+		fluidui.Text("GPU frame cached").ID("cache-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+	).ID("cache-row")
 
-	notice := fluidui.NewNotification("render-notice", fluidui.NotificationProps{
+	notice := fluidui.NewNotification(fluidui.NotificationProps{
 		Title:       "Preview is live",
 		Description: "Shaders rendered on the GPU · no browser involved",
 		Severity:    fluidui.ToneInfo,
 		OnDismiss:   func() { s.setStatus("Preview notice dismissed") },
-	})
+	}).ID("render-notice")
 
-	panel := fluidui.NewCard("composition", fluidui.CardProps{
+	panel := fluidui.NewCard(fluidui.CardProps{
 		Title:       "Composition",
 		Description: "Nocturne · native GPU preview",
 		Actions: []fluidui.Element{
-			fluidui.NewToggle("grid-toggle", "Show grid", fluidui.ToggleProps{Pressed: s.showGrid,
-				OnChange: s.setGrid, Icons: fluidui.IconSlots{Leading: lucide.LayoutGrid}, IconOnly: true}),
-			fluidui.NewButton("fit", "Fit to view", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
+			fluidui.NewToggle("Show grid", fluidui.ToggleProps{Pressed: s.showGrid,
+				OnChange: s.setGrid, Icons: fluidui.IconSlots{Leading: lucide.LayoutGrid}, IconOnly: true}).ID("grid-toggle"),
+			fluidui.NewButton("Fit to view", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
 				s.setStatus("Canvas fitted to the window")
-			}, Icons: fluidui.IconSlots{Leading: lucide.Expand}, IconOnly: true}),
+			}, Icons: fluidui.IconSlots{Leading: lucide.Expand}, IconOnly: true}).ID("fit"),
 		},
-	}, tabs, spacer("composition-spacer", 8), cacheRow, notice).
+	}, tabs, spacer("composition-spacer", 8), cacheRow, notice).ID("composition").
 		WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinHeight: fluidui.Px(0)})
 
-	return fluidui.NewFlex("center", fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0)}, panel)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0)}, panel).ID("center")
 }
 
 func (s *studio) inspector() fluidui.Element {
-	preset := fluidui.NewField("preset-row", fluidui.FieldProps{Label: "Preset", Horizontal: true}, fluidui.Input("preset-name").Value(s.preset).OnChange(func(value string) {
+	preset := fluidui.NewField(fluidui.FieldProps{Label: "Preset", Horizontal: true}, fluidui.Input().ID("preset-name").Value(s.preset).OnChange(func(value string) {
 		s.preset = value
 		s.setStatus("Preset: " + value)
-	}))
-	profile := fluidui.NewField("profile-row", fluidui.FieldProps{Label: "Profile", Horizontal: true}, fluidui.Select("profile").Value(s.profile).Options([]fluidui.SelectOption{
+	})).ID("preset-row")
+	profile := fluidui.NewField(fluidui.FieldProps{Label: "Profile", Horizontal: true}, fluidui.Select().ID("profile").Value(s.profile).Options([]fluidui.SelectOption{
 		{Value: "Display P3", Label: "Display P3"},
 		{Value: "sRGB", Label: "sRGB"},
 	}).OnChange(func(value string) {
 		s.profile = value
 		s.setStatus("Profile: " + value)
-	}))
-	exposure := fluidui.NewField("exposure-row", fluidui.FieldProps{Label: "Exposure", Horizontal: true}, fluidui.Slider("exposure").Position(s.exposure).OnChange(func(value float64) {
+	})).ID("profile-row")
+	exposure := fluidui.NewField(fluidui.FieldProps{Label: "Exposure", Horizontal: true}, fluidui.Slider().ID("exposure").Position(s.exposure).OnChange(func(value float64) {
 		s.exposure = value
 		s.setStatus(fmt.Sprintf("Exposure: %+.0f", value))
-	}).Range(-100, 100))
-	saturation := fluidui.NewField("saturation-row", fluidui.FieldProps{Label: "Saturation", Horizontal: true}, fluidui.Slider("saturation").Position(s.saturation).OnChange(func(value float64) {
+	}).Range(-100, 100)).ID("exposure-row")
+	saturation := fluidui.NewField(fluidui.FieldProps{Label: "Saturation", Horizontal: true}, fluidui.Slider().ID("saturation").Position(s.saturation).OnChange(func(value float64) {
 		s.saturation = value
 		s.setStatus(fmt.Sprintf("Saturation: %.0f", value))
-	}).Range(0, 100))
-	glow := fluidui.NewField("glow-row", fluidui.FieldProps{Label: "Glow", Horizontal: true}, fluidui.Slider("glow").Position(s.glow).OnChange(func(value float64) {
+	}).Range(0, 100)).ID("saturation-row")
+	glow := fluidui.NewField(fluidui.FieldProps{Label: "Glow", Horizontal: true}, fluidui.Slider().ID("glow").Position(s.glow).OnChange(func(value float64) {
 		s.glow = value
 		s.setStatus(fmt.Sprintf("Glow: %.0f", value))
-	}).Range(0, 100))
+	}).Range(0, 100)).ID("glow-row")
 
-	grid := inspectorSwitchRow("grid-row", "Show grid", fluidui.Switch("show-grid").Checked(s.showGrid).OnChange(s.setGrid))
-	quality := inspectorSwitchRow("quality-row", "High quality", fluidui.Switch("quality").Checked(s.highQuality).OnChange(func(on bool) {
+	grid := inspectorSwitchRow("grid-row", "Show grid", fluidui.Switch().ID("show-grid").Checked(s.showGrid).OnChange(s.setGrid))
+	quality := inspectorSwitchRow("quality-row", "High quality", fluidui.Switch().ID("quality").Checked(s.highQuality).OnChange(func(on bool) {
 		s.highQuality = on
 		s.setStatus(fmt.Sprintf("High quality: %t", on))
 	}))
 
-	actions := fluidui.NewFlex("inspector-actions", fluidui.FlexStyle{Gap: 8, NoShrink: true},
-		fluidui.Button("apply", "Apply").Variant(fluidui.Default).OnClick(func() {
+	actions := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, NoShrink: true},
+		fluidui.Button("Apply").ID("apply").Variant(fluidui.Default).OnClick(func() {
 			s.setStatus(fmt.Sprintf("Applied %s · exposure %+.0f", s.preset, s.exposure))
 		}).WithFlex(fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(32), NoShrink: true}),
-		fluidui.Button("reset", "Reset").Variant(fluidui.Ghost).OnClick(s.reset),
-	)
+		fluidui.Button("Reset").ID("reset").Variant(fluidui.Ghost).OnClick(s.reset),
+	).ID("inspector-actions")
 
-	panel := fluidui.NewCard("inspector", fluidui.CardProps{
+	panel := fluidui.NewCard(fluidui.CardProps{
 		Title:       "Inspector",
 		Description: "Non-destructive adjustments",
 	},
-		fluidui.Text("adjust-label", "ADJUSTMENTS").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("ADJUSTMENTS").ID("adjust-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		preset,
 		exposure,
 		saturation,
 		glow,
 		divider("inspector-divider-a"),
-		fluidui.Text("output-label", "OUTPUT").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("OUTPUT").ID("output-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		profile,
 		grid,
 		quality,
 		divider("inspector-divider-b"),
 		spacer("inspector-spacer", 8),
 		actions,
-		fluidui.Text("inspector-hint", "All callbacks run on the UI goroutine").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-	).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(300), NoShrink: true, MinHeight: fluidui.Px(0)})
+		fluidui.Text("All callbacks run on the UI goroutine").ID("inspector-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+	).ID("inspector").WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(300), NoShrink: true, MinHeight: fluidui.Px(0)})
 	return panel
 }
 
 func (s *studio) footer() fluidui.Element {
-	dot := fluidui.NewCustom("status-dot", func(r *fluidui.Renderer, b fluidui.Rect) {
+	dot := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, b.W/2, r.Theme.Primary)
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(7), Height: fluidui.Px(7), NoShrink: true})
-	footer := fluidui.NewFlex("footer", fluidui.FlexStyle{
+	}).ID("status-dot").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(7), Height: fluidui.Px(7), NoShrink: true})
+	footer := fluidui.NewFlex(fluidui.FlexStyle{
 		Height: fluidui.Px(32), NoShrink: true, Padding: fluidui.Edges{Left: 16, Right: 16},
 		Gap: 10, AlignItems: fluidui.AlignCenter,
-	}, dot, fluidui.Element{Widget: s.status}, spacer("footer-spacer", 0), fluidui.Text("hint", "Tab to focus · Enter to activate").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+	}, dot, fluidui.Element{Widget: s.status}, spacer("footer-spacer", 0), fluidui.Text("Tab to focus · Enter to activate").ID("hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})).ID("footer")
 	footer.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, r.Theme.Card)
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y, W: b.W, H: 1}, 0, r.Theme.Border)
@@ -339,20 +339,20 @@ func (s *studio) footer() fluidui.Element {
 // action queues a demonstration message; -capture in main.go writes the real
 // GPU-rendered PNG.
 func (s *studio) exportDialog() fluidui.Element {
-	return fluidui.NewDialog("export-dialog", fluidui.DialogProps{
+	return fluidui.NewDialog(fluidui.DialogProps{
 		Title:       "Export composition",
 		Description: "Queue a PNG preview of the current native composition.",
 	},
-		fluidui.NewField("export-name-row", fluidui.FieldProps{Label: "File name", Horizontal: true}, fluidui.Input("export-name").Value(s.exportName).OnChange(func(value string) { s.exportName = value })),
-		fluidui.NewField("export-quality-row", fluidui.FieldProps{Label: "Quality", Horizontal: true}, fluidui.Slider("export-quality").Position(92).OnChange(func(value float64) { s.setStatus(fmt.Sprintf("Export quality: %.0f", value)) }).Range(10, 100)),
-		fluidui.NewFlex("export-actions", fluidui.FlexStyle{Gap: 8, Justify: fluidui.JustifyEnd},
-			fluidui.Button("export-cancel", "Cancel").Variant(fluidui.Ghost).CloseTarget("export-dialog"),
-			fluidui.Button("export-run", "Queue export").OnClick(func() {
+		fluidui.NewField(fluidui.FieldProps{Label: "File name", Horizontal: true}, fluidui.Input().ID("export-name").Value(s.exportName).OnChange(func(value string) { s.exportName = value })).ID("export-name-row"),
+		fluidui.NewField(fluidui.FieldProps{Label: "Quality", Horizontal: true}, fluidui.Slider().ID("export-quality").Position(92).OnChange(func(value float64) { s.setStatus(fmt.Sprintf("Export quality: %.0f", value)) }).Range(10, 100)).ID("export-quality-row"),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Justify: fluidui.JustifyEnd},
+			fluidui.Button("Cancel").ID("export-cancel").Variant(fluidui.Ghost).CloseTarget("export-dialog"),
+			fluidui.Button("Queue export").ID("export-run").OnClick(func() {
 				s.setStatus("Queued export: " + s.exportName)
 				_ = s.ui.CloseOverlay("export-dialog")
 			}),
-		),
-	)
+		).ID("export-actions"),
+	).ID("export-dialog")
 }
 
 func (s *studio) selectSection(id, label string) {
@@ -445,21 +445,21 @@ func themeName(dark bool) string {
 }
 
 func inspectorSwitchRow(id, label string, control fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(28), NoShrink: true},
-		fluidui.NewText(id+"::label", label, fluidui.TextProps{Truncate: true}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(84), NoShrink: true}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(28), NoShrink: true},
+		fluidui.NewText(label, fluidui.TextProps{Truncate: true}).ID(id+"::label").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(84), NoShrink: true}),
 		spacer(id+"::gap", 0),
 		control,
-	)
+	).ID(id)
 }
 
 func divider(id string) fluidui.Element {
-	return fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	return fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, r.Theme.Border)
-	}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(1), NoShrink: true})
+	}).ID(id).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(1), NoShrink: true})
 }
 
 func spacer(id string, minimum float64) fluidui.Element {
-	return fluidui.NewCustom(id, func(*fluidui.Renderer, fluidui.Rect) {}).
+	return fluidui.NewCustom(func(*fluidui.Renderer, fluidui.Rect) {}).ID(id).
 		WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(minimum)})
 }
 

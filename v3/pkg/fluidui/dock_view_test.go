@@ -112,9 +112,9 @@ func TestDockMountFailureIsAtomicAndUnmountAllowsReuse(t *testing.T) {
 }
 
 func TestADropDoesNotReachThroughAPanelOverIt(t *testing.T) {
-	below := NewFlex("below", FlexStyle{Grow: 1, Width: Percent(100), Height: Percent(100)})
+	below := idNewFlex("below", FlexStyle{Grow: 1, Width: Percent(100), Height: Percent(100)})
 	below.Widget.DropTypes = []string{"thing"}
-	w, err := NewDockWorkspace([]DockPanel{{ID: "main", Fill: true, Content: below}, {ID: "panel", Content: NewFlex("panel-body", FlexStyle{})}},
+	w, err := NewDockWorkspace([]DockPanel{{ID: "main", Fill: true, Content: below}, {ID: "panel", Content: idNewFlex("panel-body", FlexStyle{})}},
 		DockLayout{Version: 1, Root: &DockNode{ID: "root", Axis: DockHorizontal, Ratio: .8,
 			First:  &DockNode{ID: "left", Tabs: []string{"main"}, Active: "main"},
 			Second: &DockNode{ID: "right", Tabs: []string{"panel"}, Active: "panel"}}})

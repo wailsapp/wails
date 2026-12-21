@@ -13,7 +13,7 @@ func ExampleUI_AddSidebar() {
 			{Value: "home", Text: "Home"},
 			{Value: "projects", Text: "Projects"},
 		},
-		Header: []fluidui.Element{fluidui.NewLabel("brand", "Workspace")},
+		Header: []fluidui.Element{fluidui.NewLabel("Workspace").ID("brand")},
 	})
 	if err != nil {
 		panic(err)
@@ -33,11 +33,11 @@ func ExampleUI_AddSidebar() {
 
 func ExampleNewDirection() {
 	app := fluidui.NewUI()
-	actions := fluidui.NewFlex("actions", fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Px(200), Height: fluidui.Px(40)},
-		fluidui.NewButton("first", "First", fluidui.ButtonProps{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(80)}),
-		fluidui.NewButton("second", "Second", fluidui.ButtonProps{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(80)}),
-	)
-	page := fluidui.NewDirection("page", fluidui.RightToLeft, actions)
+	actions := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Px(200), Height: fluidui.Px(40)},
+		fluidui.NewButton("First", fluidui.ButtonProps{}).ID("first").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(80)}),
+		fluidui.NewButton("Second", fluidui.ButtonProps{}).ID("second").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(80)}),
+	).ID("actions")
+	page := fluidui.NewDirection(fluidui.RightToLeft, actions).ID("page")
 	if err := app.AddTree(page); err != nil {
 		panic(err)
 	}

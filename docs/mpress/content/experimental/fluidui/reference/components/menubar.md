@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func menubarExample() fluidui.Element {
-	status := fluidui.NewText("menubar-status", "Last action: none", fluidui.TextProps{})
-	return fluidui.NewFlex("menubar-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(420)},
+	status := fluidui.NewText("Last action: none", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(420)},
 		status,
-		fluidui.NewMenubar("bar", fluidui.MenubarOptions{
+		fluidui.NewMenubar(fluidui.MenubarOptions{
 			Menus: []fluidui.MenubarMenu{
 				{ID: "file", Label: "File", Items: []fluidui.SelectOption{
 					{Value: "new", Label: "New window", Shortcut: "Ctrl+N"},
@@ -33,7 +33,7 @@ func menubarExample() fluidui.Element {
 					{Value: "sidebar", Label: "Sidebar", Kind: fluidui.MenuCheckbox, Checked: true}, {Value: "zoom", Label: "Zoom in"}}},
 			},
 			OnAction: func(value string) { status.Widget.Text = "Last action: " + value },
-		}))
+		}).ID("bar"))
 }
 ```
 
@@ -42,7 +42,7 @@ func menubarExample() fluidui.Element {
 ### NewMenubar
 
 ```go
-func NewMenubar(id string, options MenubarOptions) Element
+func NewMenubar(options MenubarOptions) Element
 ```
 
 NewMenubar is an application menu bar. Options.ID is replaced by id. Use Into to reach its \*Menubar.

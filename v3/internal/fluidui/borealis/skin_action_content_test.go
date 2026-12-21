@@ -91,7 +91,7 @@ func TestActionContentPreservesIconSlotsAndState(t *testing.T) {
 	for _, theme := range []fluidui.Theme{Light(), Dark()} {
 		for _, variant := range []fluidui.Variant{fluidui.Default, fluidui.Secondary, fluidui.Outline, fluidui.Destructive, fluidui.Ghost} {
 			for _, kind := range []fluidui.Kind{fluidui.ButtonKind, fluidui.ToggleKind, fluidui.DropdownKind, fluidui.TabKind} {
-				button := fluidui.NewButton("action", "Save", fluidui.ButtonProps{Variant: variant, Icons: fluidui.IconSlots{Leading: lucide.Save, Trailing: lucide.ChevronDown}})
+				button := fluidui.NewButton("Save", fluidui.ButtonProps{Variant: variant, Icons: fluidui.IconSlots{Leading: lucide.Save, Trailing: lucide.ChevronDown}}).ID("action")
 				button.Widget.Kind = kind
 				button.Widget.Bounds = fluidui.Rect{X: 10, Y: 20, W: 160, H: 32}
 				gpu := paintActionContent(t, theme, button, fluidui.ControlState{State: fluidui.State{Disabled: true, Checked: kind == fluidui.TabKind}})
@@ -120,7 +120,7 @@ func TestActionContentClipsAndEllipsizesNarrowLabels(t *testing.T) {
 	for _, size := range []struct{ width, padding float64 }{{10, 0}, {32, 8}, {100, 8}} {
 		width := size.width
 		for _, icons := range []fluidui.IconSlots{{}, {Leading: lucide.Save, Trailing: lucide.ArrowRight}} {
-			button := fluidui.NewButton("action", "Save 日本語 changes", fluidui.ButtonProps{Icons: icons})
+			button := fluidui.NewButton("Save 日本語 changes", fluidui.ButtonProps{Icons: icons}).ID("action")
 			button.Widget.Bounds = fluidui.Rect{X: 10, Y: 20, W: width, H: 32}
 			gpu := paintActionContent(t, Light(), button, fluidui.ControlState{})
 			content := fluidui.Rect{X: 10 + size.padding, Y: 20, W: width - 2*size.padding, H: 32}
@@ -140,7 +140,7 @@ func TestActionContentClipsAndEllipsizesNarrowLabels(t *testing.T) {
 
 func TestCompactActionKeepsSymbolAndIconRoom(t *testing.T) {
 	for _, label := range []string{"+", "−", ""} {
-		e := fluidui.NewButton("step", label, fluidui.ButtonProps{Variant: fluidui.Ghost})
+		e := fluidui.NewButton(label, fluidui.ButtonProps{Variant: fluidui.Ghost}).ID("step")
 		e.Widget.Bounds = fluidui.Rect{W: 24, H: 24}
 		if label == "" {
 			e.Widget.Icons.Leading = lucide.Plus
@@ -158,7 +158,7 @@ func TestCompactActionKeepsSymbolAndIconRoom(t *testing.T) {
 
 func TestActionContentIconOnlyAndExplicitColor(t *testing.T) {
 	ink := fluidui.RGB(0x72a9d3)
-	button := fluidui.NewButton("action", "", fluidui.ButtonProps{Icons: fluidui.IconSlots{Trailing: lucide.Play, Options: fluidui.IconOptions{Color: ink}}})
+	button := fluidui.NewButton("", fluidui.ButtonProps{Icons: fluidui.IconSlots{Trailing: lucide.Play, Options: fluidui.IconOptions{Color: ink}}}).ID("action")
 	button.Widget.Bounds = fluidui.Rect{X: 10, Y: 20, W: 32, H: 32}
 	gpu := paintActionContent(t, Dark(), button, fluidui.ControlState{})
 	if len(gpu.icons) != 1 || len(gpu.labels) != 0 || gpu.icons[0].bounds != (fluidui.Rect{X: 18, Y: 28, W: 16, H: 16}) || gpu.icons[0].ink != ink {
@@ -168,8 +168,8 @@ func TestActionContentIconOnlyAndExplicitColor(t *testing.T) {
 
 func TestBuiltInIconActionsDoNotAlsoDrawTypedSlots(t *testing.T) {
 	for _, element := range []fluidui.Element{
-		fluidui.NewButton("button", "Add", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true}),
-		fluidui.NewToggle("toggle", "Search", fluidui.ToggleProps{Icons: fluidui.IconSlots{Leading: lucide.Search}, IconOnly: true}),
+		fluidui.NewButton("Add", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true}).ID("button"),
+		fluidui.NewToggle("Search", fluidui.ToggleProps{Icons: fluidui.IconSlots{Leading: lucide.Search}, IconOnly: true}).ID("toggle"),
 	} {
 		element.Widget.Bounds = fluidui.Rect{W: 32, H: 32}
 		gpu := paintActionContent(t, Light(), element, fluidui.ControlState{})
@@ -180,7 +180,7 @@ func TestBuiltInIconActionsDoNotAlsoDrawTypedSlots(t *testing.T) {
 }
 
 func TestActionPaddingChangesContentGeometry(t *testing.T) {
-	button := fluidui.NewButton("padded", "Apply", fluidui.ButtonProps{}).WithFlex(fluidui.FlexStyle{Padding: fluidui.Edges{Left: 40, Right: 10, Top: 12, Bottom: 4}})
+	button := fluidui.NewButton("Apply", fluidui.ButtonProps{}).ID("padded").WithFlex(fluidui.FlexStyle{Padding: fluidui.Edges{Left: 40, Right: 10, Top: 12, Bottom: 4}})
 	button.Widget.Bounds = fluidui.Rect{W: 200, H: 60}
 	gpu := paintActionContent(t, Light(), button, fluidui.ControlState{})
 	if len(gpu.labels) != 1 {

@@ -4324,6 +4324,7 @@ pkg/fluidui func (Element) HideClose(v ...bool) Element
 pkg/fluidui func (Element) Horizontal(v ...bool) Element
 pkg/fluidui func (Element) HoverAlign(align HoverCardAlign) Element
 pkg/fluidui func (Element) HoverSide(side HoverCardSide) Element
+pkg/fluidui func (Element) ID(id string) Element
 pkg/fluidui func (Element) Icon(name string) Element
 pkg/fluidui func (Element) Image(b *Bitmap) Element
 pkg/fluidui func (Element) InGrid(cell GridCell) Element
@@ -4424,6 +4425,7 @@ pkg/fluidui func (Filter) WithSaturation(v float64) Filter
 pkg/fluidui func (Filter) WithSepia(v float64) Filter
 pkg/fluidui func (FontSmoothing) Valid() bool
 pkg/fluidui func (ImagePaint) Tile(box Rect) Rect
+pkg/fluidui func (ListElement[T]) ID(id string) ListElement[T]
 pkg/fluidui func (ListElement[T]) Key(key func(T) string) ListElement[T]
 pkg/fluidui func (ListElement[T]) OnRow(action func(T) error) ListElement[T]
 pkg/fluidui func (ListElement[T]) Select(r Ref[T]) ListElement[T]
@@ -4490,23 +4492,23 @@ pkg/fluidui func (VectorPath) Transform(m VectorMatrix) VectorPath
 pkg/fluidui func (WindowFrame) Around(page Rect, scale float64) Rect
 pkg/fluidui func (WindowFrame) Outline(scale float64) SurfaceStyle
 pkg/fluidui func (WindowFrame) ScreenInsets() (top, bottom float64)
-pkg/fluidui func Accordion(id string) Element
+pkg/fluidui func Accordion() Element
 pkg/fluidui func ActionToast(failure *ActionError) ToastOptions
 pkg/fluidui func AdoptMenubar(_ uihost.Key, root *Widget, options MenubarOptions) (*Menubar, []*Widget, error)
 pkg/fluidui func AdoptNavigationMenu(_ uihost.Key, root *Widget, options NavigationMenuOptions) (*NavigationMenu, []*Widget, error)
-pkg/fluidui func Alert(id, title string) Element
-pkg/fluidui func AlertDialog(id string, children ...Element) Element
+pkg/fluidui func Alert(title string) Element
+pkg/fluidui func AlertDialog(children ...Element) Element
 pkg/fluidui func AllEdges(value float64) Edges
 pkg/fluidui func AnimationPreset(name string) (*MotionSpec, bool)
 pkg/fluidui func AnimationPresetCategories() []string
 pkg/fluidui func AnimationPresetNames() []string
 pkg/fluidui func AnimationPresetWith(name string, options AnimationPresetOptions) (*MotionSpec, bool)
-pkg/fluidui func Avatar(id string) Element
+pkg/fluidui func Avatar() Element
 pkg/fluidui func Bind[T any](view *UI, id string, r Ref[T], target Target[T]) (unbind func(), err error)
 pkg/fluidui func BitmapFill(b *Bitmap) Paint
-pkg/fluidui func Button(id, text string) Element
-pkg/fluidui func Card(id string, children ...Element) Element
-pkg/fluidui func Checkbox(id string) Element
+pkg/fluidui func Button(text string) Element
+pkg/fluidui func Card(children ...Element) Element
+pkg/fluidui func Checkbox() Element
 pkg/fluidui func CompareText(ctx context.Context, before, after string) (TextDiff, error)
 pkg/fluidui func Computed2[A, B, R any](a Ref[A], b Ref[B], f func(A, B) R) Ref[R]
 pkg/fluidui func Computed[A, R any](a Ref[A], f func(A) R) Ref[R]
@@ -4521,30 +4523,30 @@ pkg/fluidui func DefaultFlowNodeStyle(theme Theme) FlowNodeStyle
 pkg/fluidui func DefaultMapInteraction() MapInteraction
 pkg/fluidui func DefaultMapStyle(theme Theme) MapStyle
 pkg/fluidui func DefaultMotion() *MotionTheme
-pkg/fluidui func Dialog(id string, children ...Element) Element
+pkg/fluidui func Dialog(children ...Element) Element
 pkg/fluidui func DispatchAccessibilityRequest(p AccessibilityProvider, r AccessibilityRequest) bool
 pkg/fluidui func Elevation(level int) []BoxShadow
-pkg/fluidui func Empty(id, title string) Element
-pkg/fluidui func Field(id string, control Element) Element
+pkg/fluidui func Empty(title string) Element
+pkg/fluidui func Field(control Element) Element
 pkg/fluidui func FieldOf[S, F any](s Ref[S], f func(*S) *F) Ref[F]
 pkg/fluidui func FixedTrack(pixels float64) GridTrack
-pkg/fluidui func FlexColumn(id string, children ...Element) Element
-pkg/fluidui func FlexRow(id string, children ...Element) Element
-pkg/fluidui func FormOf[T any](id string, r Ref[T], submit func(T) error, children ...Element) Element
+pkg/fluidui func FlexColumn(children ...Element) Element
+pkg/fluidui func FlexRow(children ...Element) Element
+pkg/fluidui func FormOf[T any](r Ref[T], submit func(T) error, children ...Element) Element
 pkg/fluidui func FormatHexColor(value color.NRGBA, alpha bool) string
 pkg/fluidui func FormatUnifiedPatch(path string, diff TextDiff) (string, error)
 pkg/fluidui func FractionTrack(weight float64) GridTrack
 pkg/fluidui func HorizontalSplit(id string, ratio float64, first, second *DockNode) *DockNode
-pkg/fluidui func HoverCard(id string, children ...Element) Element
-pkg/fluidui func Image(id string, bitmap *Bitmap) Element
-pkg/fluidui func Input(id string) Element
-pkg/fluidui func Item(id, title string) Element
+pkg/fluidui func HoverCard(children ...Element) Element
+pkg/fluidui func Image(bitmap *Bitmap) Element
+pkg/fluidui func Input() Element
+pkg/fluidui func Item(title string) Element
 pkg/fluidui func Keep[T any](r Ref[T], f func(T) error)
 pkg/fluidui func Lens[S, F any](s Ref[S], get func(S) F, set func(S, F) S) Ref[F]
 pkg/fluidui func LinearFill(angle float64, colors ...color.Color) Paint
 pkg/fluidui func ListEditorHeight(rows int) float64
 pkg/fluidui func ListEditorWidgets(id, parent string, options ListEditorOptions) []*Widget
-pkg/fluidui func List[T any](id string, rows Ref[[]T], row func(T) Element) ListElement[T]
+pkg/fluidui func List[T any](rows Ref[[]T], row func(T) Element) ListElement[T]
 pkg/fluidui func LoadBitmap(path string) (*Bitmap, error)
 pkg/fluidui func Mapped[A, B any](r Ref[A], get func(A) B, set func(B) A) Ref[B]
 pkg/fluidui func MarkupColors(t Theme) MarkupPalette
@@ -4553,146 +4555,146 @@ pkg/fluidui func MixTheme(first, second Theme, t float64) Theme
 pkg/fluidui func NeutralDark() Theme
 pkg/fluidui func NeutralLight() Theme
 pkg/fluidui func NewAccessibilityTextContent(value string, runs []AccessibilityTextRun) (*AccessibilityTextContent, error)
-pkg/fluidui func NewAccordion(id string, props AccordionProps) Element
-pkg/fluidui func NewAlert(id, title string, props AlertProps) Element
-pkg/fluidui func NewAlertDialog(id string, props AlertDialogProps, children ...Element) Element
-pkg/fluidui func NewApprovalRequest(id string, props ApprovalRequestProps) Element
-pkg/fluidui func NewAspectRatio(id string, ratio float64, children ...Element) Element
-pkg/fluidui func NewAttachment(id, name string, props AttachmentProps) Element
-pkg/fluidui func NewAvatar(id string, props AvatarProps) Element
-pkg/fluidui func NewAvatarGroup(id string, props AvatarGroupProps, members ...AvatarMember) Element
-pkg/fluidui func NewBadge(id, text string, variant Variant) Element
+pkg/fluidui func NewAccordion(props AccordionProps) Element
+pkg/fluidui func NewAlert(title string, props AlertProps) Element
+pkg/fluidui func NewAlertDialog(props AlertDialogProps, children ...Element) Element
+pkg/fluidui func NewApprovalRequest(props ApprovalRequestProps) Element
+pkg/fluidui func NewAspectRatio(ratio float64, children ...Element) Element
+pkg/fluidui func NewAttachment(name string, props AttachmentProps) Element
+pkg/fluidui func NewAvatar(props AvatarProps) Element
+pkg/fluidui func NewAvatarGroup(props AvatarGroupProps, members ...AvatarMember) Element
+pkg/fluidui func NewBadge(text string, variant Variant) Element
 pkg/fluidui func NewBitmap(source image.Image) (*Bitmap, error)
-pkg/fluidui func NewBoxModel(id string, values *BoxModelValues) Element
-pkg/fluidui func NewBreadcrumb(id string, props BreadcrumbProps) Element
-pkg/fluidui func NewBubble(id, text string, props BubbleProps, children ...Element) Element
-pkg/fluidui func NewButton(id, text string, props ButtonProps) Element
-pkg/fluidui func NewButtonGroup(id string, options ButtonGroupOptions, children ...Element) Element
-pkg/fluidui func NewButtonGroupSeparator(id string, options ButtonGroupSeparatorOptions) Element
-pkg/fluidui func NewButtonGroupText(id, text string) Element
-pkg/fluidui func NewCalendar(id string, props CalendarProps) Element
-pkg/fluidui func NewCalendarControls(id string, props CalendarControlsProps) Element
-pkg/fluidui func NewCard(id string, props CardProps, children ...Element) Element
-pkg/fluidui func NewCardStack(id string, props CardStackProps, cards ...CardStackCard) Element
-pkg/fluidui func NewCarousel(id string, props CarouselProps, slides ...Element) Element
-pkg/fluidui func NewChart(id string, props ChartProps) Element
-pkg/fluidui func NewCheckbox(id string, props CheckboxProps) Element
-pkg/fluidui func NewCollapsible(id string, props CollapsibleProps, children ...Element) Element
-pkg/fluidui func NewCollapsibleContent(id string, children ...Element) Element
+pkg/fluidui func NewBoxModel(values *BoxModelValues) Element
+pkg/fluidui func NewBreadcrumb(props BreadcrumbProps) Element
+pkg/fluidui func NewBubble(text string, props BubbleProps, children ...Element) Element
+pkg/fluidui func NewButton(text string, props ButtonProps) Element
+pkg/fluidui func NewButtonGroup(options ButtonGroupOptions, children ...Element) Element
+pkg/fluidui func NewButtonGroupSeparator(options ButtonGroupSeparatorOptions) Element
+pkg/fluidui func NewButtonGroupText(text string) Element
+pkg/fluidui func NewCalendar(props CalendarProps) Element
+pkg/fluidui func NewCalendarControls(props CalendarControlsProps) Element
+pkg/fluidui func NewCard(props CardProps, children ...Element) Element
+pkg/fluidui func NewCardStack(props CardStackProps, cards ...CardStackCard) Element
+pkg/fluidui func NewCarousel(props CarouselProps, slides ...Element) Element
+pkg/fluidui func NewChart(props ChartProps) Element
+pkg/fluidui func NewCheckbox(props CheckboxProps) Element
+pkg/fluidui func NewCollapsible(props CollapsibleProps, children ...Element) Element
+pkg/fluidui func NewCollapsibleContent(children ...Element) Element
 pkg/fluidui func NewColorPicker(options ColorPickerOptions) *ColorPicker
-pkg/fluidui func NewCombobox(id string, props ComboboxProps) Element
-pkg/fluidui func NewCommand(id string, props CommandProps) Element
-pkg/fluidui func NewComposer(id string, props ComposerProps) Element
-pkg/fluidui func NewContextMenu(id string, props ContextMenuProps, children ...Element) Element
-pkg/fluidui func NewConversation(id string, options ConversationOptions) Element
-pkg/fluidui func NewCustom(id string, paint func(*Renderer, Rect)) Element
-pkg/fluidui func NewCustomElement(id string, element CustomElement, options CustomElementOptions) Element
-pkg/fluidui func NewDataGrid(id string, o DataGridOptions) Element
-pkg/fluidui func NewDataTable(id string, options DataTableOptions) Element
-pkg/fluidui func NewDatePicker(id string, props DatePickerProps) Element
-pkg/fluidui func NewDial(id string, p SliderProps) Element
-pkg/fluidui func NewDialog(id string, props DialogProps, children ...Element) Element
-pkg/fluidui func NewDiffView(id string, options DiffViewOptions) Element
-pkg/fluidui func NewDirection(id string, direction Direction, children ...Element) Element
+pkg/fluidui func NewCombobox(props ComboboxProps) Element
+pkg/fluidui func NewCommand(props CommandProps) Element
+pkg/fluidui func NewComposer(props ComposerProps) Element
+pkg/fluidui func NewContextMenu(props ContextMenuProps, children ...Element) Element
+pkg/fluidui func NewConversation(options ConversationOptions) Element
+pkg/fluidui func NewCustom(paint func(*Renderer, Rect)) Element
+pkg/fluidui func NewCustomElement(element CustomElement, options CustomElementOptions) Element
+pkg/fluidui func NewDataGrid(o DataGridOptions) Element
+pkg/fluidui func NewDataTable(options DataTableOptions) Element
+pkg/fluidui func NewDatePicker(props DatePickerProps) Element
+pkg/fluidui func NewDial(p SliderProps) Element
+pkg/fluidui func NewDialog(props DialogProps, children ...Element) Element
+pkg/fluidui func NewDiffView(options DiffViewOptions) Element
+pkg/fluidui func NewDirection(direction Direction, children ...Element) Element
 pkg/fluidui func NewDockWorkspace(panels []DockPanel, layout DockLayout) (*DockWorkspace, error)
-pkg/fluidui func NewDrawer(id string, options DrawerOptions) Element
-pkg/fluidui func NewDropdownMenu(id, text string, props DropdownMenuProps) Element
-pkg/fluidui func NewEmbeddedSurface(id string, p EmbeddedSurfaceProps) Element
-pkg/fluidui func NewEmpty(id, title string, props EmptyProps) Element
-pkg/fluidui func NewField(id string, props FieldProps, control Element) Element
-pkg/fluidui func NewFieldError(id, message string) Element
-pkg/fluidui func NewFlex(id string, style FlexStyle, children ...Element) Element
+pkg/fluidui func NewDrawer(options DrawerOptions) Element
+pkg/fluidui func NewDropdownMenu(text string, props DropdownMenuProps) Element
+pkg/fluidui func NewEmbeddedSurface(p EmbeddedSurfaceProps) Element
+pkg/fluidui func NewEmpty(title string, props EmptyProps) Element
+pkg/fluidui func NewField(props FieldProps, control Element) Element
+pkg/fluidui func NewFieldError(message string) Element
+pkg/fluidui func NewFlex(style FlexStyle, children ...Element) Element
 pkg/fluidui func NewFlow(id string, props FlowProps) *Flow
 pkg/fluidui func NewForceGraph(id string, props ForceGraphProps) *ForceGraph
 pkg/fluidui func NewForms(view *UI) *Forms
 pkg/fluidui func NewGPURenderer(_ uihost.Key, width, height int, scale float64, theme Theme, backend uihost.Backend[Rect]) (*Renderer, error)
-pkg/fluidui func NewGrid(id string, style GridStyle, children ...Element) Element
-pkg/fluidui func NewHoldToConfirm(id, text string, props HoldToConfirmProps) Element
+pkg/fluidui func NewGrid(style GridStyle, children ...Element) Element
+pkg/fluidui func NewHoldToConfirm(text string, props HoldToConfirmProps) Element
 pkg/fluidui func NewHoneycomb(_ uihost.Key, id string, props uihost.HoneycombProps) Element
-pkg/fluidui func NewHoverCard(id string, props HoverCardProps, children ...Element) Element
-pkg/fluidui func NewIcon(id string, glyph lucide.Icon, options IconOptions) Element
-pkg/fluidui func NewImage(id string, props ImageProps) Element
-pkg/fluidui func NewImageComparison(id string, props ImageComparisonProps) Element
-pkg/fluidui func NewInput(id string, props InputProps) Element
-pkg/fluidui func NewInputGroup(id string, children ...Element) Element
-pkg/fluidui func NewInputGroupAddon(id string, options InputGroupAddonOptions, children ...Element) Element
-pkg/fluidui func NewInputGroupButton(id, text string, props InputGroupButtonProps) Element
-pkg/fluidui func NewInputGroupText(id, text string) Element
-pkg/fluidui func NewInputOTP(id string, props InputOTPProps) Element
-pkg/fluidui func NewInspectorList(id string, o InspectorListOptions) Element
-pkg/fluidui func NewItem(id, title string, props ItemProps) Element
-pkg/fluidui func NewKbd(id, text string) Element
-pkg/fluidui func NewLabel(id, text string) Element
+pkg/fluidui func NewHoverCard(props HoverCardProps, children ...Element) Element
+pkg/fluidui func NewIcon(glyph lucide.Icon, options IconOptions) Element
+pkg/fluidui func NewImage(props ImageProps) Element
+pkg/fluidui func NewImageComparison(props ImageComparisonProps) Element
+pkg/fluidui func NewInput(props InputProps) Element
+pkg/fluidui func NewInputGroup(children ...Element) Element
+pkg/fluidui func NewInputGroupAddon(options InputGroupAddonOptions, children ...Element) Element
+pkg/fluidui func NewInputGroupButton(text string, props InputGroupButtonProps) Element
+pkg/fluidui func NewInputGroupText(text string) Element
+pkg/fluidui func NewInputOTP(props InputOTPProps) Element
+pkg/fluidui func NewInspectorList(o InspectorListOptions) Element
+pkg/fluidui func NewItem(title string, props ItemProps) Element
+pkg/fluidui func NewKbd(text string) Element
+pkg/fluidui func NewLabel(text string) Element
 pkg/fluidui func NewLocale(name string) (Locale, error)
 pkg/fluidui func NewMap(id string, props MapProps) *Map
-pkg/fluidui func NewMarkdownView(id string, options MarkdownViewOptions) Element
-pkg/fluidui func NewMarker(id, text string, props MarkerProps) Element
-pkg/fluidui func NewMenubar(id string, options MenubarOptions) Element
-pkg/fluidui func NewMessage(id, text string, props MessageProps, children ...Element) Element
-pkg/fluidui func NewMessageScroller(id string, options MessageScrollerOptions) Element
-pkg/fluidui func NewNativeSelect(id string, props NativeSelectProps) Element
+pkg/fluidui func NewMarkdownView(options MarkdownViewOptions) Element
+pkg/fluidui func NewMarker(text string, props MarkerProps) Element
+pkg/fluidui func NewMenubar(options MenubarOptions) Element
+pkg/fluidui func NewMessage(text string, props MessageProps, children ...Element) Element
+pkg/fluidui func NewMessageScroller(options MessageScrollerOptions) Element
+pkg/fluidui func NewNativeSelect(props NativeSelectProps) Element
 pkg/fluidui func NewNav(start string) *Nav
-pkg/fluidui func NewNavigationMenu(id string, options NavigationMenuOptions) Element
-pkg/fluidui func NewNotification(id string, props NotificationProps) Element
-pkg/fluidui func NewNumberInput(id string, options NumberInputOptions) Element
-pkg/fluidui func NewOutlineView(id string, o OutlineViewOptions) Element
+pkg/fluidui func NewNavigationMenu(options NavigationMenuOptions) Element
+pkg/fluidui func NewNotification(props NotificationProps) Element
+pkg/fluidui func NewNumberInput(options NumberInputOptions) Element
+pkg/fluidui func NewOutlineView(o OutlineViewOptions) Element
 pkg/fluidui func NewPDFViewer(id string, props PDFViewerProps) *PDFViewer
 pkg/fluidui func NewPDFViewerFromBytes(id string, data []byte, props PDFViewerProps) (*PDFViewer, error)
 pkg/fluidui func NewPDFViewerFromBytesWithPassword(id string, data []byte, password string, props PDFViewerProps) (*PDFViewer, error)
 pkg/fluidui func NewPDFViewerFromFile(id, path string, props PDFViewerProps) (*PDFViewer, error)
 pkg/fluidui func NewPDFViewerFromFileWithPassword(id, path, password string, props PDFViewerProps) (*PDFViewer, error)
-pkg/fluidui func NewPagination(id string, props PaginationProps) Element
-pkg/fluidui func NewPanZoom(id string, options PanZoomOptions) Element
-pkg/fluidui func NewPathBar(id string, b *PathBar) Element
-pkg/fluidui func NewPixelGrid(id string, o PixelGridOptions) Element
-pkg/fluidui func NewPlanCard(id string, props PlanCardProps) Element
-pkg/fluidui func NewPopover(id string, props PopoverProps, children ...Element) Element
-pkg/fluidui func NewProgress(id string, value float64) Element
-pkg/fluidui func NewPromptInput(id string, props PromptInputProps) Element
+pkg/fluidui func NewPagination(props PaginationProps) Element
+pkg/fluidui func NewPanZoom(options PanZoomOptions) Element
+pkg/fluidui func NewPathBar(b *PathBar) Element
+pkg/fluidui func NewPixelGrid(o PixelGridOptions) Element
+pkg/fluidui func NewPlanCard(props PlanCardProps) Element
+pkg/fluidui func NewPopover(props PopoverProps, children ...Element) Element
+pkg/fluidui func NewProgress(value float64) Element
+pkg/fluidui func NewPromptInput(props PromptInputProps) Element
 pkg/fluidui func NewProperty[T any](value T) *Property[T]
-pkg/fluidui func NewQuestionnaire(id string, options QuestionnaireOptions) Element
-pkg/fluidui func NewRadioGroup(id string, props RadioGroupProps) Element
-pkg/fluidui func NewReasoning(id string, props ReasoningProps) Element
+pkg/fluidui func NewQuestionnaire(options QuestionnaireOptions) Element
+pkg/fluidui func NewRadioGroup(props RadioGroupProps) Element
+pkg/fluidui func NewReasoning(props ReasoningProps) Element
 pkg/fluidui func NewRenderer(width, height int, scale float64, theme Theme) (*Renderer, error)
-pkg/fluidui func NewResizable(id string, props ResizableProps, panels ...Element) Element
-pkg/fluidui func NewRichTextEditor(id string, options RichTextEditorOptions) Element
-pkg/fluidui func NewScrollArea(id string, props ScrollAreaProps, children ...Element) Element
-pkg/fluidui func NewSearchField(id string, p SearchFieldProps) Element
-pkg/fluidui func NewSelect(id string, props SelectProps) Element
-pkg/fluidui func NewSeparator(id string) Element
-pkg/fluidui func NewSheet(id string, props SheetProps, children ...Element) Element
-pkg/fluidui func NewSidebar(id string, options SidebarOptions) Element
-pkg/fluidui func NewSkeleton(id string) Element
-pkg/fluidui func NewSlider(id string, props SliderProps) Element
+pkg/fluidui func NewResizable(props ResizableProps, panels ...Element) Element
+pkg/fluidui func NewRichTextEditor(options RichTextEditorOptions) Element
+pkg/fluidui func NewScrollArea(props ScrollAreaProps, children ...Element) Element
+pkg/fluidui func NewSearchField(p SearchFieldProps) Element
+pkg/fluidui func NewSelect(props SelectProps) Element
+pkg/fluidui func NewSeparator() Element
+pkg/fluidui func NewSheet(props SheetProps, children ...Element) Element
+pkg/fluidui func NewSidebar(options SidebarOptions) Element
+pkg/fluidui func NewSkeleton() Element
+pkg/fluidui func NewSlider(props SliderProps) Element
 pkg/fluidui func NewSourceList(id string, p SourceListProps) (*SourceList, error)
-pkg/fluidui func NewSpinner(id string) Element
-pkg/fluidui func NewStatusDot(id string, props StatusDotProps) Element
-pkg/fluidui func NewSwitch(id string, props SwitchProps) Element
-pkg/fluidui func NewSystemWebView(id string, props SystemWebViewProps) Element
-pkg/fluidui func NewTable(id string, options TableOptions) Element
-pkg/fluidui func NewTabs(id string, props TabsProps) Element
-pkg/fluidui func NewTagInput(id string, options TagInputOptions) Element
-pkg/fluidui func NewTaskList(id string, props TaskListProps) Element
-pkg/fluidui func NewTerminal(id string, options TerminalOptions) Element
-pkg/fluidui func NewText(id, text string, props TextProps) Element
-pkg/fluidui func NewTextView(id string, options TextViewOptions) Element
-pkg/fluidui func NewTextarea(id string, props TextareaProps) Element
+pkg/fluidui func NewSpinner() Element
+pkg/fluidui func NewStatusDot(props StatusDotProps) Element
+pkg/fluidui func NewSwitch(props SwitchProps) Element
+pkg/fluidui func NewSystemWebView(props SystemWebViewProps) Element
+pkg/fluidui func NewTable(options TableOptions) Element
+pkg/fluidui func NewTabs(props TabsProps) Element
+pkg/fluidui func NewTagInput(options TagInputOptions) Element
+pkg/fluidui func NewTaskList(props TaskListProps) Element
+pkg/fluidui func NewTerminal(options TerminalOptions) Element
+pkg/fluidui func NewText(text string, props TextProps) Element
+pkg/fluidui func NewTextView(options TextViewOptions) Element
+pkg/fluidui func NewTextarea(props TextareaProps) Element
 pkg/fluidui func NewTheme(preset ThemePreset, mode ThemeMode) (Theme, error)
-pkg/fluidui func NewTimePicker(id string, props TimePickerProps) Element
-pkg/fluidui func NewToaster(id string, options ToasterOptions) Element
-pkg/fluidui func NewToggle(id, text string, props ToggleProps) Element
-pkg/fluidui func NewToggleGroup(id string, props ToggleGroupProps) Element
-pkg/fluidui func NewToolCall(id string, props ToolCallProps) Element
-pkg/fluidui func NewTreeView(id string, options TreeViewOptions) Element
-pkg/fluidui func NewTypography(id, text string, props TypographyProps) Element
+pkg/fluidui func NewTimePicker(props TimePickerProps) Element
+pkg/fluidui func NewToaster(options ToasterOptions) Element
+pkg/fluidui func NewToggle(text string, props ToggleProps) Element
+pkg/fluidui func NewToggleGroup(props ToggleGroupProps) Element
+pkg/fluidui func NewToolCall(props ToolCallProps) Element
+pkg/fluidui func NewTreeView(options TreeViewOptions) Element
+pkg/fluidui func NewTypography(text string, props TypographyProps) Element
 pkg/fluidui func NewUI() *UI
 pkg/fluidui func NewVideo(player media.Player, options VideoOptions) (*Video, error)
-pkg/fluidui func NewVirtualGrid(id string, o VirtualGridOptions) Element
-pkg/fluidui func NewVirtualList(id string, o VirtualListOptions) Element
-pkg/fluidui func NewWorkGroup(id string, props WorkGroupProps, entries ...Element) Element
+pkg/fluidui func NewVirtualGrid(o VirtualGridOptions) Element
+pkg/fluidui func NewVirtualList(o VirtualListOptions) Element
+pkg/fluidui func NewWorkGroup(props WorkGroupProps, entries ...Element) Element
 pkg/fluidui func NewWorkspace(panels []DockPanel, root *DockNode) (*Workspace, error)
 pkg/fluidui func NumberLimit(value float64) *float64
-pkg/fluidui func Pages(id string, r Ref[string]) Element
+pkg/fluidui func Pages(r Ref[string]) Element
 pkg/fluidui func ParseFieldNumber(text string) (float64, bool)
 pkg/fluidui func ParseHexColor(value string) (color.NRGBA, bool)
 pkg/fluidui func ParseNumberValue(text string, units []NumberUnit, keywords []string) (NumberValue, bool)
@@ -4701,7 +4703,7 @@ pkg/fluidui func ParseRichTextMarkdown(source string) RichTextDocument
 pkg/fluidui func ParseUnifiedPatch(text string) (UnifiedPatch, error)
 pkg/fluidui func ParseVectorPath(data string) (VectorPath, error)
 pkg/fluidui func Percent(value float64) Length
-pkg/fluidui func Popover(id string, children ...Element) Element
+pkg/fluidui func Popover(children ...Element) Element
 pkg/fluidui func PopupAnimations() []PopupAnimation
 pkg/fluidui func PreferenceTheme(light, dark Theme, p SystemPreferences, fields PreferenceFields) Theme
 pkg/fluidui func PublishAccessibilityAnnouncements(provider AccessibilityProvider, adapter any) error
@@ -4714,31 +4716,31 @@ pkg/fluidui func RasterizeVector(width, height int, view Rect, blur float64, lay
 pkg/fluidui func RegisterFont(path string) error
 pkg/fluidui func RegisterPurePaint(_ uihost.Key, paint func(*Renderer, Rect))
 pkg/fluidui func RegisterPurePainter(_ uihost.Key, paint func(*Renderer, *Widget, ControlState) bool)
-pkg/fluidui func ScrollArea(id string, children ...Element) Element
-pkg/fluidui func Select(id string) Element
+pkg/fluidui func ScrollArea(children ...Element) Element
+pkg/fluidui func Select() Element
 pkg/fluidui func SettleKeeps(_ uihost.Key, limit time.Duration) bool
-pkg/fluidui func Sheet(id string, children ...Element) Element
+pkg/fluidui func Sheet(children ...Element) Element
 pkg/fluidui func Showcase(app *UI, id string, p ShowcaseProps) Element
-pkg/fluidui func Slider(id string) Element
+pkg/fluidui func Slider() Element
 pkg/fluidui func Solid(c color.Color) Paint
-pkg/fluidui func SourceListLayout(id string, sidebar *SourceList, content Element) Element
-pkg/fluidui func SourceListToggle(id string, sidebar *SourceList) Element
+pkg/fluidui func SourceListLayout(sidebar *SourceList, content Element) Element
+pkg/fluidui func SourceListToggle(sidebar *SourceList) Element
 pkg/fluidui func Stop(offset float64, c color.Color) ColorStop
-pkg/fluidui func Switch(id string) Element
+pkg/fluidui func Switch() Element
 pkg/fluidui func TabGroup(id, active string, panels ...string) *DockNode
-pkg/fluidui func TableOf[T any](id string, rows Ref[[]T]) ListElement[T]
-pkg/fluidui func Tabs(id string) Element
+pkg/fluidui func TableOf[T any](rows Ref[[]T]) ListElement[T]
+pkg/fluidui func Tabs() Element
 pkg/fluidui func TerminalCellWidth(fontSize float64) float64
 pkg/fluidui func TerminalDarkTheme() TerminalTheme
 pkg/fluidui func TerminalLightTheme() TerminalTheme
-pkg/fluidui func Text(id, text string) Element
+pkg/fluidui func Text(text string) Element
 pkg/fluidui func TextLineHeight(size float64) float64
 pkg/fluidui func TextPx(value float64) Length
-pkg/fluidui func Textarea(id string) Element
+pkg/fluidui func Textarea() Element
 pkg/fluidui func ThemePresets() []ThemePreset
 pkg/fluidui func TileFill(b *Bitmap) Paint
 pkg/fluidui func TimeOfDayFromTime(value time.Time) TimeOfDay
-pkg/fluidui func Toggle(id, text string) Element
+pkg/fluidui func Toggle(text string) Element
 pkg/fluidui func Tones() []Tone
 pkg/fluidui func UnifiedPatchFromDiff(oldPath, newPath string, diff TextDiff) (UnifiedPatch, error)
 pkg/fluidui func ValidInputOTP(value string, options *InputOTPOptions) bool

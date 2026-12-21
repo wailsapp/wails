@@ -276,11 +276,11 @@ func TestASourceWorksInPlainGo(t *testing.T) {
 	defer host.Close()
 	host.MeasureWidget = renderer.MeasureWidget
 	host.Viewport = fluidui.Rect{W: 400, H: 300}
-	must(t, host.AddTree(fluidui.FlexColumn("page",
-		fluidui.List[noteByHand]("notes", source.Rows, func(n noteByHand) fluidui.Element { return fluidui.Text("title", n.Title) }).Key(notes.Key).Select(source.Current).Element,
-		fluidui.FormOf[noteByHand]("note", source.Current, source.Save, fluidui.Input("title").BindValue(title), fluidui.Button("save", "Save")),
-		fluidui.Button("delete", "Delete").DoWith(fluidui.With[noteByHand](source.Current, source.Delete)),
-	)))
+	must(t, host.AddTree(fluidui.FlexColumn(
+		fluidui.List[noteByHand](source.Rows, func(n noteByHand) fluidui.Element { return fluidui.Text(n.Title).ID("title") }).ID("notes").Key(notes.Key).Select(source.Current).Element,
+		fluidui.FormOf[noteByHand](source.Current, source.Save, fluidui.Input().ID("title").BindValue(title), fluidui.Button("Save").ID("save")).ID("note"),
+		fluidui.Button("Delete").ID("delete").DoWith(fluidui.With[noteByHand](source.Current, source.Delete)),
+	).ID("page")))
 	title.Set("By hand")
 	must(t, source.Save(source.Current.Get()))
 	if rows := source.Rows.Get(); len(rows) != 1 || rows[0].Title != "By hand" {

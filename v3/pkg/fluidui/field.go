@@ -20,8 +20,13 @@ type fieldState struct {
 // Required adds an asterisk to the label and keeps room for the message, so the
 // layout does not move when one appears. Horizontal puts the label beside the
 // control.
-func NewField(id string, props FieldProps, control Element) Element {
-	root := FlexColumn(id).Gap(8).NoShrink()
+func NewField(props FieldProps, control Element) Element {
+	return idNewField(placeholderID(), props, control)
+}
+
+// idNewField is NewField with the ID it is given.
+func idNewField(id string, props FieldProps, control Element) Element {
+	root := idFlexColumn(id).Gap(8).NoShrink()
 	if control.Widget == nil {
 		root.err = fmt.Errorf("field requires a control")
 		return root
@@ -35,7 +40,7 @@ func NewField(id string, props FieldProps, control Element) Element {
 		label += " *"
 	}
 	if label != "" {
-		caption := NewLabel(id+"::label", label).NoShrink()
+		caption := idNewLabel(id+"::label", label).NoShrink()
 		if props.Horizontal {
 			caption.Widget.Flex.Width, caption.Widget.Flex.MaxWidth = Px(140), Percent(35)
 		}
@@ -66,15 +71,15 @@ func NewField(id string, props FieldProps, control Element) Element {
 	if props.Horizontal {
 		bodyStyle.Grow, bodyStyle.Basis = 1, Px(0)
 	}
-	body := NewFlex(id+"::body", bodyStyle, control)
+	body := idNewFlex(id+"::body", bodyStyle, control)
 	if props.Description != "" {
-		body.Children = append(body.Children, NewTypography(id+"::description", props.Description, TypographyProps{Style: MutedText}))
+		body.Children = append(body.Children, idNewTypography(id+"::description", props.Description, TypographyProps{Style: MutedText}))
 	}
-	message := NewFieldError(id+"::error", props.Error)
+	message := idNewFieldError(id+"::error", props.Error)
 	if props.Required {
 		// It will be needed, and when it is, what is below must not move: the person has
 		// just pressed the button that is there.
-		message = NewFlex(id+"::error-row", FlexStyle{Direction: Column, MinHeight: Px(FieldErrorHeight), NoShrink: true}, message)
+		message = idNewFlex(id+"::error-row", FlexStyle{Direction: Column, MinHeight: Px(FieldErrorHeight), NoShrink: true}, message)
 	}
 	body.Children = append(body.Children, message)
 	root.Children = append(root.Children, body)
@@ -109,8 +114,13 @@ func (ui *UI) focusFieldControl(label *Widget) {
 
 // NewFieldError creates a validation message in the theme's destructive colour,
 // hidden while it is empty.
-func NewFieldError(id, message string) Element {
-	errorText := NewTypography(id, message, TypographyProps{Style: SmallText})
+func NewFieldError(message string) Element {
+	return idNewFieldError(placeholderID(), message)
+}
+
+// idNewFieldError is NewFieldError with the ID it is given.
+func idNewFieldError(id, message string) Element {
+	errorText := idNewTypography(id, message, TypographyProps{Style: SmallText})
 	errorText.Widget.Hidden = message == ""
 	paint := errorText.Widget.component.paint
 	errorText.Widget.component.paint = func(r *Renderer, w *Widget, b Rect) {
@@ -140,7 +150,12 @@ type NativeSelectProps struct {
 	OnChange           func(string)
 }
 
-func NewNativeSelect(id string, props NativeSelectProps) Element {
+func NewNativeSelect(props NativeSelectProps) Element {
+	return idNewNativeSelect(placeholderID(), props)
+}
+
+// idNewNativeSelect is NewNativeSelect with the ID it is given.
+func idNewNativeSelect(id string, props NativeSelectProps) Element {
 	w := &Widget{ID: id, Kind: SelectKind, Choice: props.Value, Placeholder: props.Placeholder, Options: cloneSelectOptions(props.Options), Disabled: props.Disabled, Invalid: props.Invalid, Bounds: Rect{W: 240, H: 36}}
 	w.OnEvent = func(e Event) {
 		if e.Type == Change && props.OnChange != nil {

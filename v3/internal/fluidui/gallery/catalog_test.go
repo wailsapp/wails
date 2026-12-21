@@ -84,7 +84,7 @@ func TestCatalogUnknownFamilyPreservesSelection(t *testing.T) {
 func TestCatalogueOwnedExampleLifecycleAndSearch(t *testing.T) {
 	closed := 0
 	example := ComponentExample{ComponentInfo: ComponentInfo{ID: "custom", Name: "User report"}, Build: func() (Element, func(), error) {
-		return NewText("report", "Report", TextProps{}), func() { closed++ }, nil
+		return NewText("Report", TextProps{}).ID("report"), func() { closed++ }, nil
 	}}
 	c, err := NewComponentCatalogWithExamples(NeutralLight(), example)
 	if err != nil {

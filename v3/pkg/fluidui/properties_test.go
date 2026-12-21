@@ -53,7 +53,7 @@ func TestPathBarsClick(t *testing.T) {
 	app := NewUI()
 	var picked string
 	trail := &PathBar{Items: []PathStep{{"html", "html"}, {"body", "body"}, {"div", "div#hero"}}, Active: "div", OnSelect: func(id string) { picked = id }}
-	if err := app.AddTree(NewPathBar("crumbs", trail).WithBounds(Rect{W: 300, H: 24})); err != nil {
+	if err := app.AddTree(idNewPathBar("crumbs", trail).WithBounds(Rect{W: 300, H: 24})); err != nil {
 		t.Fatal(err)
 	}
 	if err := app.Layout(Rect{W: 400, H: 100}); err != nil {
@@ -78,7 +78,7 @@ func TestPathBarsClick(t *testing.T) {
 func TestSearchFieldKeys(t *testing.T) {
 	next, previous := 0, 0
 	var field *SearchField
-	fieldElement := NewSearchField("find", SearchFieldProps{OnNext: func() { next++ }, OnPrevious: func() { previous++ }}).Into(&field)
+	fieldElement := idNewSearchField("find", SearchFieldProps{OnNext: func() { next++ }, OnPrevious: func() { previous++ }}).Into(&field)
 	app := NewUI()
 	if err := app.AddTree(fieldElement.WithBounds(Rect{W: 300, H: 36})); err != nil {
 		t.Fatal(err)

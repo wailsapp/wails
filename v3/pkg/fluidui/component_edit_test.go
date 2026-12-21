@@ -362,7 +362,7 @@ func TestTreeEditInitialPopupKeepsFocusLifecycle(t *testing.T) {
 func TestTreeEditDoesNotRunLiveControllerHooksDuringValidation(t *testing.T) {
 	app := NewUI()
 	var layouts int
-	root := FlexRow("live").Fluid().Height(Percent(100))
+	root := idFlexRow("live").Fluid().Height(Percent(100))
 	root.Widget.component = &componentHooks{beforeLayout: func(*UI, *Widget) { layouts++ }}
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
@@ -384,7 +384,7 @@ func TestTreeEditReleasesEmbeddedResourcesAfterDetach(t *testing.T) {
 		app := NewUI()
 		removed := 0
 		var original *Widget
-		element := NewEmbeddedSurface("html", EmbeddedSurfaceProps{Removed: func() {
+		element := idNewEmbeddedSurface("html", EmbeddedSurfaceProps{Removed: func() {
 			removed++
 			if w, ok := app.Lookup("html"); ok && w == original {
 				t.Error("old surface still mounted at cleanup")

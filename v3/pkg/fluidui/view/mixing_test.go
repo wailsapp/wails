@@ -40,7 +40,7 @@ func TestAViewSitsInsideGo(t *testing.T) {
 	heard := 0
 	host.OnEvent = func(fluidui.Event) { heard++ }
 	label := fluidui.NewProperty("around")
-	if err := host.AddTree(fluidui.FlexColumn("root", fluidui.Text("go", "").BindText(label), page.Element("embedded"))); err != nil {
+	if err := host.AddTree(fluidui.FlexColumn(fluidui.Text("").ID("go").BindText(label), page.Element("embedded")).ID("root")); err != nil {
 		t.Fatal(err)
 	}
 	input, ok := host.Lookup(viewdoc.WidgetID("name"))
@@ -89,7 +89,9 @@ func TestAViewSitsInsideGo(t *testing.T) {
 // bindings of its own.
 func TestGoSitsInsideAView(t *testing.T) {
 	b, name, _ := mixedBindings()
-	b.Slot("mix.chart", func() fluidui.Element { return fluidui.FlexColumn("chart", fluidui.Text("line", "").BindText(name)) })
+	b.Slot("mix.chart", func() fluidui.Element {
+		return fluidui.FlexColumn(fluidui.Text("").ID("line").BindText(name)).ID("chart")
+	})
 	files := fstest.MapFS{"a.view.json": {Data: []byte(wrap(mixedView, `{"id": "chart", "type": "go-element", "props": {"slot": "mix.chart"}}`))}}
 	view, err := LoadView(files, "a.view.json", b)
 	if err != nil {
@@ -133,7 +135,7 @@ func TestPostReachesTheUIThread(t *testing.T) {
 
 func TestAnUnknownSlotIsReported(t *testing.T) {
 	b, _, _ := mixedBindings()
-	b.Slot("mix.chart", func() fluidui.Element { return fluidui.Text("x", "") })
+	b.Slot("mix.chart", func() fluidui.Element { return fluidui.Text("").ID("x") })
 	_, err := LoadView(fstest.MapFS{"a.view.json": {Data: []byte(wrap(`{"id": "c", "type": "go-element", "props": {"slot": "mix.chrat"}}`))}}, "a.view.json", b)
 	if err == nil || !strings.Contains(err.Error(), "mix.chart") {
 		t.Fatalf("err = %v", err)

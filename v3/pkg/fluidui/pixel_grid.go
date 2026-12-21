@@ -169,12 +169,17 @@ func (ui *UI) AddPixelGrid(o PixelGridOptions) (*PixelGrid, error) {
 	if ui == nil {
 		return nil, fmt.Errorf("cannot add a pixel grid to a nil UI")
 	}
-	return addMounted[*PixelGrid](ui, NewPixelGrid(o.ID, o))
+	return addMounted[*PixelGrid](ui, idNewPixelGrid(o.ID, o))
 }
 
 // NewPixelGrid is a grid of paintable cells. Rows and Cols must be positive.
 // Options.ID is replaced by id. Use Into to reach its *PixelGrid.
-func NewPixelGrid(id string, o PixelGridOptions) Element {
+func NewPixelGrid(o PixelGridOptions) Element {
+	return idNewPixelGrid(placeholderID(), o)
+}
+
+// idNewPixelGrid is NewPixelGrid with the ID it is given.
+func idNewPixelGrid(id string, o PixelGridOptions) Element {
 	o.ID = id
 	o = normalizePixelGridOptions(o)
 	if err := validatePixelGridOptions(o); err != nil {

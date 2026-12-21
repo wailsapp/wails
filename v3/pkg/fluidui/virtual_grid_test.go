@@ -8,7 +8,7 @@ import (
 func gridFixture(t *testing.T, count int, o VirtualGridOptions) (*UI, *VirtualGrid, *[]string) {
 	t.Helper()
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("host").Fluid().Height(Px(240))); err != nil {
+	if err := ui.AddTree(idFlexColumn("host").Fluid().Height(Px(240))); err != nil {
 		t.Fatal(err)
 	}
 	o.ID = "grid"

@@ -40,7 +40,7 @@ func TestImageComparisonPointerKeyboardAndAccessibility(t *testing.T) {
 	before, after := comparisonTestImages(t)
 	var changes []float64
 	var comparison *ImageComparison
-	comparisonElement := NewImageComparison("comparison", ImageComparisonProps{
+	comparisonElement := idNewImageComparison("comparison", ImageComparisonProps{
 		Label: "Landscape comparison",
 		Before: ImageComparisonImage{
 			Bitmap: before, Label: "Original",
@@ -114,7 +114,7 @@ func TestImageComparisonPointerKeyboardAndAccessibility(t *testing.T) {
 func TestImageComparisonResizeStepAndUnavailableStates(t *testing.T) {
 	before, after := comparisonTestImages(t)
 	var comparison *ImageComparison
-	comparisonElement := NewImageComparison("resize", ImageComparisonProps{
+	comparisonElement := idNewImageComparison("resize", ImageComparisonProps{
 		Before: ImageComparisonImage{Bitmap: before},
 		After:  ImageComparisonImage{Bitmap: after},
 		Step:   5,
@@ -130,7 +130,7 @@ func TestImageComparisonResizeStepAndUnavailableStates(t *testing.T) {
 		t.Fatalf("upper clamp = %v", comparison.Position())
 	}
 	var stepped *ImageComparison
-	steppedElement := NewImageComparison("endpoints", ImageComparisonProps{
+	steppedElement := idNewImageComparison("endpoints", ImageComparisonProps{
 		Before: ImageComparisonImage{Bitmap: before},
 		After:  ImageComparisonImage{Bitmap: after},
 		Step:   30,
@@ -196,7 +196,7 @@ func TestImageComparisonResizeStepAndUnavailableStates(t *testing.T) {
 func TestImageComparisonDefaultsAndInvalidInput(t *testing.T) {
 	before, after := comparisonTestImages(t)
 	var comparison *ImageComparison
-	NewImageComparison("defaults", ImageComparisonProps{
+	idNewImageComparison("defaults", ImageComparisonProps{
 		Before:   ImageComparisonImage{Bitmap: before},
 		After:    ImageComparisonImage{Bitmap: after},
 		Position: math.NaN(),

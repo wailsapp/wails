@@ -50,7 +50,7 @@ type studioApp struct {
 func NewApplication(dark bool) (*Demo, error) {
 	d := &Demo{UI: fluidui.NewUI(), Dark: dark}
 	d.UI.SetSkin(borealis.Skin())
-	d.message = fluidui.Text("studio-status", "Session workspace · changes are kept until this window closes").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).Widget
+	d.message = fluidui.Text("Session workspace · changes are kept until this window closes").ID("studio-status").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).Widget
 	s := &studioApp{demo: d, filter: "all", drafts: map[string]studioProjectDraft{}}
 	d.application = s
 	s.projects = []*studioProject{
@@ -76,7 +76,7 @@ func NewApplication(dark bool) (*Demo, error) {
 		{Value: "dynamic", Text: "Dynamic controls", Children: []fluidui.Element{s.page("dynamic", "Dynamic controls", "Form follows state, selection and relationships.", dynamicControls(d))}},
 		{Value: "settings", Text: "Settings", Children: []fluidui.Element{s.page("settings", "Settings", "Make this workspace feel like yours.", s.settingsView())}},
 	}
-	tabs := fluidui.NewTabs("studio-navigation", fluidui.TabsProps{Items: pages, Value: "projects", Orientation: fluidui.TabsVertical})
+	tabs := fluidui.NewTabs(fluidui.TabsProps{Items: pages, Value: "projects", Orientation: fluidui.TabsVertical}).ID("studio-navigation")
 	tabs.Widget.Flex = &fluidui.FlexStyle{Direction: fluidui.Row, Grow: 1, MinHeight: fluidui.Px(0), Gap: 0}
 	sidebar := &tabs.Children[0]
 	sidebar.Widget.Flex = &fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(184), NoShrink: true, Padding: fluidui.Edges{Top: 10, Left: 8, Right: 8, Bottom: 8}, Gap: 3, AlignSelf: fluidui.AlignStretch}
@@ -86,7 +86,7 @@ func NewApplication(dark bool) (*Demo, error) {
 	}
 	icons := []lucide.Icon{lucide.Folder, lucide.Check, lucide.Layers, lucide.Layers2, lucide.SquareMousePointer}
 	for i, child := range sidebar.Children {
-		icon := fluidui.NewIcon("studio-nav-icon", icons[i], fluidui.IconOptions{}).Widget.Paint
+		icon := fluidui.NewIcon(icons[i], fluidui.IconOptions{}).ID("studio-nav-icon").Widget.Paint
 		child.Widget.Flex = &fluidui.FlexStyle{Height: fluidui.TextPx(32), NoShrink: true}
 		child.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, cs fluidui.ControlState) bool {
 			b, t := w.Bounds, r.Theme
@@ -107,30 +107,30 @@ func NewApplication(dark bool) (*Demo, error) {
 			return true
 		}
 	}
-	brand := fluidui.NewFlex("studio-brand", fluidui.FlexStyle{Height: fluidui.TextPx(44), NoShrink: true, Gap: 10, Padding: fluidui.Edges{Left: 10}, AlignItems: fluidui.AlignCenter},
-		fluidui.NewIcon("studio-brand-icon", lucide.Layers2, fluidui.IconOptions{}),
-		fluidui.NewFlex("studio-brand-type", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 1}, studioText("studio-name", "FluidUI", 14, 600, false), studioText("studio-workspace", "Studio workspace", 11, 400, true)))
+	brand := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.TextPx(44), NoShrink: true, Gap: 10, Padding: fluidui.Edges{Left: 10}, AlignItems: fluidui.AlignCenter},
+		fluidui.NewIcon(lucide.Layers2, fluidui.IconOptions{}).ID("studio-brand-icon"),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 1}, studioText("studio-name", "FluidUI", 14, 600, false), studioText("studio-workspace", "Studio workspace", 11, 400, true)).ID("studio-brand-type")).ID("studio-brand")
 	label := studioText("studio-nav-label", "Workspace", 11, 500, true).WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(26), NoShrink: true, Margin: fluidui.Edges{Top: 16, Left: 12}})
 	sidebar.Children = append([]fluidui.Element{brand, label}, sidebar.Children...)
 	sidebar.Children = append(sidebar.Children,
-		fluidui.NewFlex("studio-sidebar-spacer", fluidui.FlexStyle{Grow: 1}),
+		fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("studio-sidebar-spacer"),
 		studioText("studio-sidebar-note", "Local workspace", 11, 400, true).WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(28), NoShrink: true, Margin: fluidui.Edges{Left: 12}}),
 		dividerLine("studio-account-divider"),
-		fluidui.NewFlex("studio-account", fluidui.FlexStyle{Height: fluidui.TextPx(44), NoShrink: true, Gap: 10, Padding: fluidui.Edges{Left: 10}, AlignItems: fluidui.AlignCenter},
-			fluidui.NewAvatar("studio-avatar", fluidui.AvatarProps{Fallback: "JL"}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(30), Height: fluidui.Px(30), NoShrink: true}),
-			fluidui.NewFlex("studio-account-type", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2}, studioText("studio-account-name", "Jamie Lee", 12, 500, false), studioText("studio-account-plan", "Personal account", 11, 400, true))))
+		fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.TextPx(44), NoShrink: true, Gap: 10, Padding: fluidui.Edges{Left: 10}, AlignItems: fluidui.AlignCenter},
+			fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "JL"}).ID("studio-avatar").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(30), Height: fluidui.Px(30), NoShrink: true}),
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2}, studioText("studio-account-name", "Jamie Lee", 12, 500, false), studioText("studio-account-plan", "Personal account", 11, 400, true)).ID("studio-account-type")).ID("studio-account"))
 	for i := 1; i < len(tabs.Children); i++ {
 		tabs.Children[i].Widget.Flex = &fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0), Gap: 0}
 	}
-	footer := fluidui.NewFlex("studio-footer", fluidui.FlexStyle{Height: fluidui.TextPx(28), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 12}, Gap: 8, AlignItems: fluidui.AlignCenter},
-		fluidui.NewIcon("studio-footer-icon", lucide.Check, fluidui.IconOptions{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(12), Height: fluidui.Px(12)}),
-		fluidui.Element{Widget: d.message}, fluidui.NewFlex("studio-footer-spacer", fluidui.FlexStyle{Grow: 1}), studioText("studio-footer-mode", "FluidUI", 11, 500, true))
+	footer := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.TextPx(28), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 12}, Gap: 8, AlignItems: fluidui.AlignCenter},
+		fluidui.NewIcon(lucide.Check, fluidui.IconOptions{}).ID("studio-footer-icon").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(12), Height: fluidui.Px(12)}),
+		fluidui.Element{Widget: d.message}, fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("studio-footer-spacer"), studioText("studio-footer-mode", "FluidUI", 11, 500, true)).ID("studio-footer")
 	footer.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, r.Theme.Sidebar)
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y, W: b.W, H: 1}, 0, r.Theme.Border)
 	}
-	main := fluidui.NewFlex("studio-main", fluidui.FlexStyle{Direction: fluidui.Row, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, tabs)
-	root := fluidui.NewFlex("studio-app", fluidui.FlexStyle{Direction: fluidui.Column}, main, footer)
+	main := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, tabs).ID("studio-main")
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, main, footer).ID("studio-app")
 	root.Widget.Paint = paintRoot
 	if err := d.UI.AddTree(root, s.newProjectDialog(), s.projectDialog(), s.fileDialog()); err != nil {
 		return nil, err
@@ -140,7 +140,7 @@ func NewApplication(dark bool) (*Demo, error) {
 }
 
 func studioText(id, text string, size float64, weight int, muted bool) fluidui.Element {
-	e := fluidui.NewText(id, text, fluidui.TextProps{Size: size, Weight: weight}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(size + 7), NoShrink: true})
+	e := fluidui.NewText(text, fluidui.TextProps{Size: size, Weight: weight}).ID(id).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(size + 7), NoShrink: true})
 	e.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
 		ink := r.Theme.Foreground
 		if muted {
@@ -159,35 +159,35 @@ func studioSurface(r *fluidui.Renderer, b fluidui.Rect) {
 }
 
 func (s *studioApp) page(id, title, description string, body fluidui.Element) fluidui.Element {
-	header := fluidui.NewFlex(id+"-topbar", fluidui.FlexStyle{Height: fluidui.TextPx(44), NoShrink: true, Padding: fluidui.Edges{Left: 20, Right: 16}, Gap: 10, AlignItems: fluidui.AlignCenter},
-		studioText(id+"-crumb-workspace", "Workspace", 12, 400, true), fluidui.NewIcon(id+"-crumb-chevron", lucide.ChevronRight, fluidui.IconOptions{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(12), Height: fluidui.Px(12)}), studioText(id+"-crumb-title", title, 13, 600, false), fluidui.NewFlex(id+"-top-spacer", fluidui.FlexStyle{Grow: 1}),
-		studioText(id+"-local", "Studio workspace", 11, 400, true))
+	header := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.TextPx(44), NoShrink: true, Padding: fluidui.Edges{Left: 20, Right: 16}, Gap: 10, AlignItems: fluidui.AlignCenter},
+		studioText(id+"-crumb-workspace", "Workspace", 12, 400, true), fluidui.NewIcon(lucide.ChevronRight, fluidui.IconOptions{}).ID(id+"-crumb-chevron").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(12), Height: fluidui.Px(12)}), studioText(id+"-crumb-title", title, 13, 600, false), fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID(id+"-top-spacer"),
+		studioText(id+"-local", "Studio workspace", 11, 400, true)).ID(id + "-topbar")
 	header.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, r.Theme.Card)
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y + b.H - 1, W: b.W, H: 1}, 0, r.Theme.Border)
 	}
-	content := fluidui.NewFlex(id+"-content", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 20, Width: fluidui.Percent(100)}, body)
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 20, Width: fluidui.Percent(100)}, body).ID(id + "-content")
 	if id == "projects" {
 		content.Widget.Flex.Padding = fluidui.Edges{}
 	}
 	if id != "projects" {
 		content.Children = append([]fluidui.Element{studioText(id+"-description", description, 13, 400, true)}, content.Children...)
 	}
-	scroll := fluidui.NewScrollArea(id+"-scroll", fluidui.ScrollAreaProps{}, content).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
-	return fluidui.NewFlex(id+"-page", fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, header, scroll)
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, content).ID(id + "-scroll").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, header, scroll).ID(id + "-page")
 }
 
 func (s *studioApp) projectsView() fluidui.Element {
-	filters := fluidui.NewTabs("studio-project-filter", fluidui.TabsProps{Value: "all", Items: []fluidui.TabItem{{Value: "all", Text: "All projects"}, {Value: "active", Text: "Active"}, {Value: "archived", Text: "Archived"}}, OnChange: func(v string) { s.filter = v; s.refreshProjects() }})
+	filters := fluidui.NewTabs(fluidui.TabsProps{Value: "all", Items: []fluidui.TabItem{{Value: "all", Text: "All projects"}, {Value: "active", Text: "Active"}, {Value: "archived", Text: "Archived"}}, OnChange: func(v string) { s.filter = v; s.refreshProjects() }}).ID("studio-project-filter")
 	filters.Widget.Flex = &fluidui.FlexStyle{Width: fluidui.Px(270), Height: fluidui.Px(32), Gap: 0, NoShrink: true}
-	search := fluidui.Input("studio-project-search").Placeholder("Filter projects…").OnChange(func(q string) { s.query = q; s.refreshProjects() }).WithFlex(fluidui.FlexStyle{Basis: fluidui.Px(160), Grow: 1, MinWidth: fluidui.Px(140), Height: fluidui.Px(32)})
+	search := fluidui.Input().ID("studio-project-search").Placeholder("Filter projects…").OnChange(func(q string) { s.query = q; s.refreshProjects() }).WithFlex(fluidui.FlexStyle{Basis: fluidui.Px(160), Grow: 1, MinWidth: fluidui.Px(140), Height: fluidui.Px(32)})
 	searchLabel := "Filter projects"
 	search.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &searchLabel}
-	controls := fluidui.NewFlex("studio-project-toolbar", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true, Padding: fluidui.Edges{Top: 12, Left: 20, Right: 20, Bottom: 12}}, filters,
-		fluidui.NewFlex("studio-toolbar-space", fluidui.FlexStyle{Grow: 1}),
-		fluidui.Button("studio-show-properties", "Properties").Variant(fluidui.Outline).OnClick(func() { _ = s.demo.UI.Focus("studio-inspector-name") }).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(88), Height: fluidui.TextPx(32), NoShrink: true}),
-		fluidui.Button("studio-new-project", "New project").Trigger("studio-create").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(108), Height: fluidui.TextPx(32), NoShrink: true}))
-	rows := fluidui.NewFlex("studio-project-cards", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Gap: 0})
+	controls := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true, Padding: fluidui.Edges{Top: 12, Left: 20, Right: 20, Bottom: 12}}, filters,
+		fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("studio-toolbar-space"),
+		fluidui.Button("Properties").ID("studio-show-properties").Variant(fluidui.Outline).OnClick(func() { _ = s.demo.UI.Focus("studio-inspector-name") }).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(88), Height: fluidui.TextPx(32), NoShrink: true}),
+		fluidui.Button("New project").ID("studio-new-project").Trigger("studio-create").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(108), Height: fluidui.TextPx(32), NoShrink: true})).ID("studio-project-toolbar")
+	rows := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Gap: 0}).ID("studio-project-cards")
 	for _, p := range s.projects {
 		rows = rows.WithChildren(s.projectCard(p))
 	}
@@ -201,29 +201,29 @@ func (s *studioApp) projectsView() fluidui.Element {
 	}
 	count := studioText("studio-project-count", "6 projects", 11, 400, true)
 	s.count = count.Widget
-	empty := fluidui.NewEmpty("studio-project-empty", "No matching projects", fluidui.EmptyProps{Description: "Try another filter."}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(142), Width: fluidui.Percent(100)})
+	empty := fluidui.NewEmpty("No matching projects", fluidui.EmptyProps{Description: "Try another filter."}).ID("studio-project-empty").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(142), Width: fluidui.Percent(100)})
 	empty.Widget.Hidden = true
 	s.empty = empty.Widget
-	list := fluidui.NewFlex("studio-project-table", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0}, header, rows, empty)
+	list := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0}, header, rows, empty).ID("studio-project-table")
 	list.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, r.Theme.Card)
 		r.Border(b, 0, 1, r.Theme.Border)
 	}
-	projects := fluidui.NewFlex("studio-project-list-pane", fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(420), Grow: 1, MinWidth: fluidui.Px(300), Gap: 12, Padding: fluidui.Edges{Left: 20, Right: 20, Bottom: 20}},
-		fluidui.NewFlex("studio-search-wrap", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter}, fluidui.NewIcon("studio-search-icon", lucide.Search, fluidui.IconOptions{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(16), Height: fluidui.Px(16), NoShrink: true}), search), list, count,
-		fluidui.NewFlex("studio-up-next-title", fluidui.FlexStyle{Margin: fluidui.Edges{Top: 10}, AlignItems: fluidui.AlignCenter, NoShrink: true}, studioText("studio-up-next", "Next actions", 13, 600, false), fluidui.NewFlex("studio-up-next-spacer", fluidui.FlexStyle{Grow: 1}), fluidui.Button("studio-view-tasks", "All tasks").Variant(fluidui.Ghost).OnClick(func() { _ = s.demo.UI.SetTabsValue("studio-navigation", "tasks") })), s.taskView("up-next", 3))
-	return fluidui.NewFlex("studio-projects-body", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0}, controls,
-		fluidui.NewFlex("studio-project-workspace", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 0, AlignItems: fluidui.AlignStretch}, projects, s.projectInspector()))
+	projects := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(420), Grow: 1, MinWidth: fluidui.Px(300), Gap: 12, Padding: fluidui.Edges{Left: 20, Right: 20, Bottom: 20}},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter}, fluidui.NewIcon(lucide.Search, fluidui.IconOptions{}).ID("studio-search-icon").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(16), Height: fluidui.Px(16), NoShrink: true}), search).ID("studio-search-wrap"), list, count,
+		fluidui.NewFlex(fluidui.FlexStyle{Margin: fluidui.Edges{Top: 10}, AlignItems: fluidui.AlignCenter, NoShrink: true}, studioText("studio-up-next", "Next actions", 13, 600, false), fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("studio-up-next-spacer"), fluidui.Button("All tasks").ID("studio-view-tasks").Variant(fluidui.Ghost).OnClick(func() { _ = s.demo.UI.SetTabsValue("studio-navigation", "tasks") })).ID("studio-up-next-title"), s.taskView("up-next", 3)).ID("studio-project-list-pane")
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0}, controls,
+		fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 0, AlignItems: fluidui.AlignStretch}, projects, s.projectInspector()).ID("studio-project-workspace")).ID("studio-projects-body")
 }
 
 func (s *studioApp) projectCard(p *studioProject) fluidui.Element {
-	e := fluidui.Button("studio-project-"+p.id, p.name).OnClick(func() {
+	e := fluidui.Button(p.name).ID("studio-project-" + p.id).OnClick(func() {
 		if s.selected != p {
 			s.selectProject(p)
 		}
 	}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(54), NoShrink: true})
 	p.card = e.Widget
-	glyph := fluidui.NewIcon("project-glyph", lucide.Folder, fluidui.IconOptions{}).Widget.Paint
+	glyph := fluidui.NewIcon(lucide.Folder, fluidui.IconOptions{}).ID("project-glyph").Widget.Paint
 	e.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, cs fluidui.ControlState) bool {
 		b, t := w.Bounds, r.Theme
 		if s.selected == p {
@@ -270,10 +270,10 @@ func (s *studioApp) refreshProjects() {
 	}
 }
 func (s *studioApp) taskView(id string, limit int) fluidui.Element {
-	list := fluidui.NewFlex(id+"-list", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.Edges{Left: 16, Right: 16}})
+	list := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.Edges{Left: 16, Right: 16}}).ID(id + "-list")
 	list.Widget.Paint = studioSurface
 	for i, t := range s.tasks[:limit] {
-		check := fluidui.Checkbox(fmt.Sprintf("%s-check-%d", id, i)).Checked(t.done).OnChange(func(done bool) {
+		check := fluidui.Checkbox().ID(fmt.Sprintf("%s-check-%d", id, i)).Checked(t.done).OnChange(func(done bool) {
 			t.done = done
 			for _, w := range t.checks {
 				w.Checked = done
@@ -283,9 +283,9 @@ func (s *studioApp) taskView(id string, limit int) fluidui.Element {
 		label := t.title
 		check.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
 		t.checks = append(t.checks, check.Widget)
-		line := fluidui.NewFlex(fmt.Sprintf("%s-row-%d", id, i), fluidui.FlexStyle{Height: fluidui.Px(48), NoShrink: true, Gap: 12, AlignItems: fluidui.AlignCenter}, check,
-			fluidui.NewFlex(fmt.Sprintf("%s-task-%d", id, i), fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Grow: 1, MinWidth: fluidui.Px(0)}, studioText(fmt.Sprintf("%s-title-%d", id, i), t.title, 12, 500, false), studioText(fmt.Sprintf("%s-project-%d", id, i), t.project, 10, 400, true)),
-			studioText(fmt.Sprintf("%s-due-%d", id, i), t.due, 11, 400, true).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(65), Height: fluidui.Px(18), NoShrink: true}))
+		line := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(48), NoShrink: true, Gap: 12, AlignItems: fluidui.AlignCenter}, check,
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Grow: 1, MinWidth: fluidui.Px(0)}, studioText(fmt.Sprintf("%s-title-%d", id, i), t.title, 12, 500, false), studioText(fmt.Sprintf("%s-project-%d", id, i), t.project, 10, 400, true)).ID(fmt.Sprintf("%s-task-%d", id, i)),
+			studioText(fmt.Sprintf("%s-due-%d", id, i), t.due, 11, 400, true).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(65), Height: fluidui.Px(18), NoShrink: true})).ID(fmt.Sprintf("%s-row-%d", id, i))
 		if i > 0 {
 			line.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 				r.Fill(fluidui.Rect{X: b.X, Y: b.Y, W: b.W, H: 1}, 0, r.Theme.Border)
@@ -297,10 +297,10 @@ func (s *studioApp) taskView(id string, limit int) fluidui.Element {
 }
 func (s *studioApp) filesView() fluidui.Element {
 	files := []struct{ name, kind, project string }{{"Homepage explorations", "Design file · 4.2 MB", "Website refresh"}, {"Navigation specification", "Document · 128 KB", "Desktop application"}, {"Component inventory", "Document · 86 KB", "Design system"}, {"Brand guidelines", "PDF · 2.8 MB", "Brand guidelines"}}
-	list := fluidui.NewFlex("studio-files", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8})
+	list := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8}).ID("studio-files")
 	for i, f := range files {
 		file := f
-		button := fluidui.Button(fmt.Sprintf("studio-file-%d", i), file.name).Variant(fluidui.Ghost).OnClick(func() {
+		button := fluidui.Button(file.name).ID(fmt.Sprintf("studio-file-%d", i)).Variant(fluidui.Ghost).OnClick(func() {
 			if w, ok := s.demo.UI.Lookup("studio-file-detail"); ok {
 				w.Text = file.name
 				w.Content = file.kind + " · " + file.project
@@ -308,7 +308,7 @@ func (s *studioApp) filesView() fluidui.Element {
 			_ = s.demo.UI.OpenOverlay("studio-file-detail")
 		}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(64), NoShrink: true})
 		button.Widget.Content = file.kind + "  ·  " + file.project
-		glyph := fluidui.NewIcon("file-glyph", lucide.Layers, fluidui.IconOptions{}).Widget.Paint
+		glyph := fluidui.NewIcon(lucide.Layers, fluidui.IconOptions{}).ID("file-glyph").Widget.Paint
 		button.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, cs fluidui.ControlState) bool {
 			b, t := w.Bounds, r.Theme
 			studioSurface(r, b)
@@ -328,10 +328,10 @@ func (s *studioApp) filesView() fluidui.Element {
 	return list
 }
 func (s *studioApp) settingsView() fluidui.Element {
-	theme := fluidui.Switch("studio-dark-mode").Checked(s.demo.Dark).OnChange(s.demo.setDark)
+	theme := fluidui.Switch().ID("studio-dark-mode").Checked(s.demo.Dark).OnChange(s.demo.setDark)
 	s.demo.profileTheme = theme.Widget
-	notifications := fluidui.Switch("studio-notifications").Checked()
-	name := fluidui.Input("studio-workspace-name").Value("Personal workspace").OnChange(func(v string) {
+	notifications := fluidui.Switch().ID("studio-notifications").Checked()
+	name := fluidui.Input().ID("studio-workspace-name").Value("Personal workspace").OnChange(func(v string) {
 		if w, ok := s.demo.UI.Lookup("studio-workspace"); ok {
 			w.Text = v
 		}
@@ -341,26 +341,26 @@ func (s *studioApp) settingsView() fluidui.Element {
 			}
 		}
 	})
-	panel := fluidui.NewFlex("studio-preferences", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 20}, studioText("studio-preferences-title", "Workspace preferences", 15, 600, false), fluidui.Text("studio-name-label", "Workspace name").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), name,
+	panel := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 20}, studioText("studio-preferences-title", "Workspace preferences", 15, 600, false), fluidui.Text("Workspace name").ID("studio-name-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), name,
 		dividerLine("studio-settings-divider"), settingRow("studio-theme-setting", "Dark appearance", theme), settingRow("studio-notification-setting", "Desktop notifications", notifications),
-		studioText("studio-preferences-note", "Demo preferences are kept for this session.", 11, 400, true))
+		studioText("studio-preferences-note", "Demo preferences are kept for this session.", 11, 400, true)).ID("studio-preferences")
 	panel.Widget.Paint = studioSurface
 	return panel
 }
 func (s *studioApp) newProjectDialog() fluidui.Element {
-	name := fluidui.Input("studio-create-name").Placeholder("Project name")
+	name := fluidui.Input().ID("studio-create-name").Placeholder("Project name")
 	nameLabel := "Project name"
 	name.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &nameLabel}
 	s.nameInput = name.Widget
-	description := fluidui.Input("studio-create-description").Placeholder("A short description")
+	description := fluidui.Input().ID("studio-create-description").Placeholder("A short description")
 	descriptionLabel := "Project description"
 	description.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &descriptionLabel}
 	s.descriptionInput = description.Widget
 	validation := studioText("studio-create-validation", "", 12, 400, true)
 	s.validation = validation.Widget
-	create := fluidui.Button("studio-create-submit", "Create project").OnClick(s.createProject)
-	return fluidui.NewDialog("studio-create", fluidui.DialogProps{Title: "New project", Description: "Give your next idea a place to grow."}, name, description, validation,
-		row("studio-create-actions", fluidui.Button("studio-create-cancel", "Cancel").Variant(fluidui.Outline).OnClick(func() { _ = s.demo.UI.CloseOverlay("studio-create") }), create))
+	create := fluidui.Button("Create project").ID("studio-create-submit").OnClick(s.createProject)
+	return fluidui.NewDialog(fluidui.DialogProps{Title: "New project", Description: "Give your next idea a place to grow."}, name, description, validation,
+		row("studio-create-actions", fluidui.Button("Cancel").ID("studio-create-cancel").Variant(fluidui.Outline).OnClick(func() { _ = s.demo.UI.CloseOverlay("studio-create") }), create)).ID("studio-create")
 }
 func (s *studioApp) createProject() {
 	name := strings.TrimSpace(s.nameInput.Text)
@@ -395,7 +395,7 @@ func (s *studioApp) createProject() {
 func (s *studioApp) projectDialog() fluidui.Element {
 	progress := studioText("studio-detail-progress", "", 13, 400, true)
 	s.detailProgress = progress.Widget
-	archive := fluidui.Button("studio-detail-archive", "Archive project").Variant(fluidui.Outline).OnClick(func() {
+	archive := fluidui.Button("Archive project").ID("studio-detail-archive").Variant(fluidui.Outline).OnClick(func() {
 		if s.selected != nil {
 			s.selected.archived = !s.selected.archived
 			s.refreshProjectDetails()
@@ -404,13 +404,13 @@ func (s *studioApp) projectDialog() fluidui.Element {
 		_ = s.demo.UI.CloseOverlay("studio-project-detail")
 	})
 	s.archive = archive.Widget
-	e := fluidui.NewDialog("studio-project-detail", fluidui.DialogProps{Title: "Project"}, progress,
-		row("studio-detail-actions", archive, fluidui.Button("studio-detail-close", "Done").OnClick(func() { _ = s.demo.UI.CloseOverlay("studio-project-detail") })))
+	e := fluidui.NewDialog(fluidui.DialogProps{Title: "Project"}, progress,
+		row("studio-detail-actions", archive, fluidui.Button("Done").ID("studio-detail-close").OnClick(func() { _ = s.demo.UI.CloseOverlay("studio-project-detail") }))).ID("studio-project-detail")
 	s.detail = e.Widget
 	return e
 }
 func (s *studioApp) fileDialog() fluidui.Element {
-	return fluidui.NewDialog("studio-file-detail", fluidui.DialogProps{Title: "File details"}, fluidui.Text("studio-file-explanation", "Sample workspace asset. File contents are not included in this demo.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), fluidui.Button("studio-file-close", "Done").OnClick(func() { _ = s.demo.UI.CloseOverlay("studio-file-detail") }))
+	return fluidui.NewDialog(fluidui.DialogProps{Title: "File details"}, fluidui.Text("Sample workspace asset. File contents are not included in this demo.").ID("studio-file-explanation").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), fluidui.Button("Done").ID("studio-file-close").OnClick(func() { _ = s.demo.UI.CloseOverlay("studio-file-detail") })).ID("studio-file-detail")
 }
 
 // ApplicationProject is presentation-neutral content for alternative native skins.

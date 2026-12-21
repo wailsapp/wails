@@ -10,7 +10,7 @@ func paintedColors(t *testing.T, theme Theme, tree Element) map[string]color.Col
 	t.Helper()
 	view := NewUI()
 	view.MeasureWidget = func(*Widget) (float64, float64) { return 200, 20 }
-	if err := view.AddTree(FlexColumn("root", tree).Width(Px(400))); err != nil {
+	if err := view.AddTree(idFlexColumn("root", tree).Width(Px(400))); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(Rect{W: 400, H: 300}); err != nil {
@@ -25,10 +25,10 @@ func paintedColors(t *testing.T, theme Theme, tree Element) map[string]color.Col
 func TestMutedTextFollowsTheTheme(t *testing.T) {
 	for name, theme := range map[string]Theme{"light": NeutralLight(), "dark": NeutralDark()} {
 		t.Run(name, func(t *testing.T) {
-			painted := paintedColors(t, theme, FlexColumn("column",
-				Text("plain", "plain"),
-				Text("quiet", "quiet").FontSize(12).Muted(),
-				NewTypography("prose", "prose", TypographyProps{}).Muted(),
+			painted := paintedColors(t, theme, idFlexColumn("column",
+				idText("plain", "plain"),
+				idText("quiet", "quiet").FontSize(12).Muted(),
+				idNewTypography("prose", "prose", TypographyProps{}).Muted(),
 			))
 			if painted["plain"] != color.Color(theme.Foreground) {
 				t.Fatalf("plain text painted %v", painted["plain"])
@@ -44,7 +44,7 @@ func TestMutedTextFollowsTheTheme(t *testing.T) {
 
 func TestAToneColoursText(t *testing.T) {
 	theme := NeutralDark()
-	painted := paintedColors(t, theme, Text("done", "done").Tone(ToneSuccess))
+	painted := paintedColors(t, theme, idText("done", "done").Tone(ToneSuccess))
 	if painted["done"] != color.Color(toneColors[ToneSuccess][1]) {
 		t.Fatalf("painted %v", painted["done"])
 	}
@@ -52,7 +52,7 @@ func TestAToneColoursText(t *testing.T) {
 
 func TestTypographyBindsText(t *testing.T) {
 	count := NewProperty("1 note")
-	view := mountTree(t, NewTypography("count", "", TypographyProps{Style: MutedText}).BindText(count))
+	view := mountTree(t, idNewTypography("count", "", TypographyProps{Style: MutedText}).BindText(count))
 	if got := widget(t, view, "count").Text; got != "1 note" {
 		t.Fatalf("got %q", got)
 	}
@@ -64,7 +64,7 @@ func TestTypographyBindsText(t *testing.T) {
 }
 
 func TestABindingErrorNamesTheWidget(t *testing.T) {
-	err := NewUI().AddTree(NewTypography("count", "", TypographyProps{}).BindChecked(NewProperty(false)))
+	err := NewUI().AddTree(idNewTypography("count", "", TypographyProps{}).BindChecked(NewProperty(false)))
 	if err == nil || !strings.Contains(err.Error(), "a typography cannot bind checked") {
 		t.Fatalf("got %v", err)
 	}

@@ -77,10 +77,10 @@ func collect(options []Option) *settings {
 //
 //	func main() {
 //		app := application.New(application.Options{Name: "Notes"})
-//		app.Window.NewFluidWindow(application.FluidWindowOptions{
+//		app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 //			Title: "Notes", Width: 900, Height: 600,
 //			Content: window.Content(func() fluidui.Element {
-//				return fluidui.FlexColumn("root", fluidui.Text("hello", "Hello")).Padding(24)
+//				return fluidui.FlexColumn(fluidui.Text("Hello")).Padding(24)
 //			}),
 //		})
 //		if err := app.Run(); err != nil {
@@ -90,7 +90,7 @@ func collect(options []Option) *settings {
 //
 // content runs once for each window, before its first frame. The element it returns
 // fills the window unless it sets its own size. Callbacks on its widgets run on the UI
-// thread. Everything about the window is in application.FluidWindowOptions, and only the
+// thread. Everything about the window is in application.FluidUIWindowOptions, and only the
 // look is here, because the application package does not know the toolkit.
 //
 // A look that cannot be used, or a toolkit that is switched off, comes back from

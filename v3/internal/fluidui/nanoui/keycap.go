@@ -55,10 +55,10 @@ type KeycapProps struct {
 // visible shortcut is made of glyphs.
 func NewKeycap(id, text string, props KeycapProps) fluidui.Element {
 	ink := keycapInk(props)
-	label := fluidui.NewText(id+"::text", text, fluidui.TextProps{
+	label := fluidui.NewText(text, fluidui.TextProps{
 		Size:   KeycapFontSize,
 		Weight: KeycapFontWeight,
-	})
+	}).ID(id + "::text")
 	label.Widget.FontFamily = fluidui.SansFont
 	label.Widget.Flex = &fluidui.FlexStyle{Height: fluidui.Px(KeycapFontSize * 1.4), NoShrink: true}
 	label.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, _ fluidui.ControlState) bool {
@@ -72,7 +72,7 @@ func NewKeycap(id, text string, props KeycapProps) fluidui.Element {
 	// appear as a second node with the same text.
 	label.Widget.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityPresentation}
 
-	keycap := fluidui.NewFlex(id, fluidui.FlexStyle{
+	keycap := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction:  fluidui.Row,
 		Justify:    fluidui.JustifyCenter,
 		AlignItems: fluidui.AlignCenter,
@@ -84,7 +84,7 @@ func NewKeycap(id, text string, props KeycapProps) fluidui.Element {
 		},
 		MinWidth: fluidui.Px(KeycapMinWidth),
 		NoShrink: true,
-	}, label)
+	}, label).ID(id)
 	keycap.Widget.Paint = func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		if r == nil || bounds.W <= 0 || bounds.H <= 0 {
 			return

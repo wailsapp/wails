@@ -17,14 +17,14 @@ anywhere a window's tree takes one.
 
 ```go
 func colorPickerExample() fluidui.Element {
-	status := fluidui.NewText("accent-status", "Accent #7C3AED", fluidui.TextProps{})
+	status := fluidui.NewText("Accent #7C3AED", fluidui.TextProps{})
 	picker := fluidui.NewColorPicker(fluidui.ColorPickerOptions{
 		Color: color.NRGBA{R: 0x7c, G: 0x3a, B: 0xed, A: 0xff},
 		OnCommit: func(c color.NRGBA) {
 			status.Widget.Text = fmt.Sprintf("Accent #%02X%02X%02X", c.R, c.G, c.B)
 		},
 	})
-	return fluidui.NewFlex("color-picker-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
 		picker.Element("accent"),
 		status)
 }

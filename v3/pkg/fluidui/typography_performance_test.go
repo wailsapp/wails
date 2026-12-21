@@ -41,8 +41,8 @@ func TestWrappedTextPreservesRunsWhitespaceAndUnicode(t *testing.T) {
 
 func TestTypographyWrapCacheTracksTextWidthAndInheritedContext(t *testing.T) {
 	ui := NewUI()
-	prose := NewTypography("prose", "AV AV AV", TypographyProps{})
-	direction := NewDirection("direction", LeftToRight, prose)
+	prose := idNewTypography("prose", "AV AV AV", TypographyProps{})
+	direction := idNewDirection("direction", LeftToRight, prose)
 	if err := ui.AddTree(direction); err != nil {
 		t.Fatal(err)
 	}
@@ -95,7 +95,7 @@ func TestTypographyWrapCacheTracksTextWidthAndInheritedContext(t *testing.T) {
 
 func TestTypographyPaintingReusesWrapAndObservesTextChanges(t *testing.T) {
 	ui := NewUI()
-	e := NewTypography("prose", "AV AV AV", TypographyProps{})
+	e := idNewTypography("prose", "AV AV AV", TypographyProps{})
 	if err := ui.AddTree(e); err != nil {
 		t.Fatal(err)
 	}

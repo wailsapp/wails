@@ -17,8 +17,8 @@ anywhere a window's tree takes one.
 
 ```go
 func contextMenuExample() fluidui.Element {
-	status := fluidui.NewText("context-status", "Right-click the file", fluidui.TextProps{})
-	file := fluidui.NewContextMenu("file", fluidui.ContextMenuProps{
+	status := fluidui.NewText("Right-click the file", fluidui.TextProps{})
+	file := fluidui.NewContextMenu(fluidui.ContextMenuProps{
 		Options: []fluidui.SelectOption{
 			{Value: "open", Label: "Open", Shortcut: "Enter"},
 			{Value: "rename", Label: "Rename", Shortcut: "F2"},
@@ -26,9 +26,9 @@ func contextMenuExample() fluidui.Element {
 			{Value: "delete", Label: "Move to trash", Variant: fluidui.Destructive},
 		},
 		OnAction: func(value string) { status.Widget.Text = "Chose " + value },
-	}, fluidui.NewItem("report", "Quarterly report.pdf", fluidui.ItemProps{Description: "2.4 MB, edited yesterday", Variant: fluidui.Outline})).
+	}, fluidui.NewItem("Quarterly report.pdf", fluidui.ItemProps{Description: "2.4 MB, edited yesterday", Variant: fluidui.Outline})).ID("file").
 		WithWidth(fluidui.Px(320))
-	return fluidui.NewFlex("context-menu-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart}, file, status)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart}, file, status)
 }
 ```
 
@@ -37,7 +37,7 @@ func contextMenuExample() fluidui.Element {
 ### NewContextMenu
 
 ```go
-func NewContextMenu(id string, props ContextMenuProps, children ...Element) Element
+func NewContextMenu(props ContextMenuProps, children ...Element) Element
 ```
 
 ### ContextMenuProps

@@ -74,7 +74,7 @@ func TestCommandAccessibilitySearchLabelInstalledWithInitialLocale(t *testing.T)
 		t.Fatal(err)
 	}
 	app.SetLocale(l.WithTranslations(map[string]string{"command-search-label": "Custom catalogue search"}))
-	if err := app.AddTree(NewCommand("command", CommandProps{Options: CommandOptions{Placeholder: "Project hint"}}).WithBounds(Rect{W: 200, H: 100})); err != nil {
+	if err := app.AddTree(idNewCommand("command", CommandProps{Options: CommandOptions{Placeholder: "Project hint"}}).WithBounds(Rect{W: 200, H: 100})); err != nil {
 		t.Fatal(err)
 	}
 	if n := accessibleNode(t, app, "command::input"); n.Name != "Custom catalogue search" {

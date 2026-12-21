@@ -98,11 +98,11 @@ func checkCalendarFormatting(t *testing.T, f calendarFormatFixture, themeName st
 	}
 	selected := month.AddDate(0, 0, 14)
 	ui := NewUI()
-	calendar := NewCalendar("calendar", CalendarProps{Options: CalendarOptions{
+	calendar := idNewCalendar("calendar", CalendarProps{Options: CalendarOptions{
 		Month: month, Today: testDate(2026, 10, 4), Selected: []time.Time{selected},
 		WeekStartsOn: f.WeekStartsOn, Formatters: f.formatters(),
 	}}).WithBounds(Rect{20, 30, 248, 331.1875})
-	if err := ui.AddTree(NewDirection("dir", f.Direction, calendar)); err != nil {
+	if err := ui.AddTree(idNewDirection("dir", f.Direction, calendar)); err != nil {
 		t.Fatal(err)
 	}
 	w := calendar.Widget
@@ -215,8 +215,8 @@ func TestDatePickerCalendarFormattersAndTriggerFormat(t *testing.T) {
 		Caption: func(date time.Time) string { return date.Format("2006/01") },
 		Day:     func(date time.Time) string { return fmt.Sprintf("[%d]", date.Day()) },
 	}}
-	picker := NewDatePicker("date", DatePickerProps{Options: DatePickerOptions{Calendar: options}}).WithBounds(Rect{32, 70, 172, 36})
-	standalone := NewCalendar("calendar", CalendarProps{Options: options}).WithBounds(Rect{300, 20, 248, 331.1875})
+	picker := idNewDatePicker("date", DatePickerProps{Options: DatePickerOptions{Calendar: options}}).WithBounds(Rect{32, 70, 172, 36})
+	standalone := idNewCalendar("calendar", CalendarProps{Options: options}).WithBounds(Rect{300, 20, 248, 331.1875})
 	options.Formatters.Caption = func(time.Time) string { return "mutated" }
 	options.Selected[0] = testDate(2000, 1, 1)
 	ui := NewUI()

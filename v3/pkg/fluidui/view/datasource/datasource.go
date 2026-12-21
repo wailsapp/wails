@@ -8,9 +8,9 @@
 //	...
 //	source, err := datasource.New(notes, data.OrderBy("Title"))
 //	...
-//	fluidui.List("notes", source.Rows, row).Key(notes.Key).Select(source.Current)
-//	fluidui.FormOf("note", source.Current, source.Save, fields...)
-//	fluidui.Button("delete", "Delete").DoWith(fluidui.With(source.Current, source.Delete))
+//	fluidui.List(source.Rows, row).Key(notes.Key).Select(source.Current)
+//	fluidui.FormOf(source.Current, source.Save, fields...)
+//	fluidui.Button("Delete").DoWith(fluidui.With(source.Current, source.Delete))
 //
 // and Bind gives its parts the names a view file can use, which are the names a
 // hand-written model with the same fields and methods would have.
@@ -41,7 +41,8 @@ type Source[T any] struct {
 	// Rows follows the store, and is ready to bind.
 	Rows *data.Rows[T]
 	// Current is the record a form edits, a copy until it is saved. It starts as a new
-	// record, which is what a form on an empty table needs.
+	// record, which is what a form on an empty table needs: with no ID until Bind gives
+	// it one, and Save numbers one that has none.
 	Current *fluidui.Property[T]
 }
 
@@ -52,7 +53,20 @@ func New[T any](store *data.Store[T], queries ...data.Query) (*Source[T], error)
 	if err != nil {
 		return nil, err
 	}
-	return &Source[T]{Store: store, Rows: rows, Current: fluidui.NewProperty(store.Draft())}, nil
+	return &Source[T]{Store: store, Rows: rows, Current: fluidui.NewProperty(blank(store))}, nil
+}
+
+// blank is the record Current starts as: a draft that has no ID yet. Bind names Current,
+// and under wails3 dev naming it brings back the record that was being edited before a
+// rebuild, but only if the code started it the same way in both builds. A new ID each
+// time would stop that, so the ID comes after the name. A type made from a file, held
+// as any, still needs a draft to give it its shape.
+func blank[T any](store *data.Store[T]) T {
+	if boxed[T]() {
+		return store.Draft()
+	}
+	var value T
+	return value
 }
 
 // empty reports the value a list gives a Ref when its row goes, where T is any.
@@ -108,4 +122,9 @@ func Bind[T any](b *view.Bindings, name string, s *Source[T]) {
 func bind[T any](b *view.Bindings, name, kind string, s *Source[T]) {
 	view.BindSource(b, view.Source[T]{Name: name, Kind: kind, Shape: s.Store.RowType(), Rows: s.Rows, Current: s.Current,
 		New: s.NewRecord, Save: s.Save, Delete: s.Delete})
+	// Named now, Current has whatever a rebuild handed it. A blank record, which nothing
+	// was, becomes a draft with its ID.
+	if current := s.Current.Get(); reflect.ValueOf(&current).Elem().IsZero() {
+		s.Current.Set(s.Store.Draft())
+	}
 }

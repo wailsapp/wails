@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func attachmentExample() fluidui.Element {
-	return fluidui.NewFlex("attachments", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
-		fluidui.NewAttachment("report", "report.pdf", fluidui.AttachmentProps{Description: "PDF, 2.4 MB", Status: fluidui.AttachmentDone, OnRemove: func() {}}),
-		fluidui.NewAttachment("assets", "design-assets.zip", fluidui.AttachmentProps{Description: "ZIP, 18 MB", Status: fluidui.AttachmentUploading, Progress: .6}),
-		fluidui.NewAttachment("scan", "contract.docx", fluidui.AttachmentProps{Description: "DOCX, 96 kB", Status: fluidui.AttachmentError}))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+		fluidui.NewAttachment("report.pdf", fluidui.AttachmentProps{Description: "PDF, 2.4 MB", Status: fluidui.AttachmentDone, OnRemove: func() {}}),
+		fluidui.NewAttachment("design-assets.zip", fluidui.AttachmentProps{Description: "ZIP, 18 MB", Status: fluidui.AttachmentUploading, Progress: .6}).ID("assets"),
+		fluidui.NewAttachment("contract.docx", fluidui.AttachmentProps{Description: "DOCX, 96 kB", Status: fluidui.AttachmentError}))
 }
 ```
 
@@ -29,7 +29,7 @@ func attachmentExample() fluidui.Element {
 ### NewAttachment
 
 ```go
-func NewAttachment(id, name string, props AttachmentProps) Element
+func NewAttachment(name string, props AttachmentProps) Element
 ```
 
 ### AttachmentProps

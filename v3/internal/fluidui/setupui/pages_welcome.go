@@ -24,7 +24,7 @@ func (a *App) splashPage() fluidui.Element {
 		gap("splash-logo-gap", 40),
 		title("splash-title", "Welcome to Wails"),
 		gap("splash-title-gap", 12),
-		fluidui.Text("splash-body", "Build beautiful cross-platform apps using Go and web technologies").
+		fluidui.Text("Build beautiful cross-platform apps using Go and web technologies").ID("splash-body").
 			FontSize(16).Muted().TextAlign(fluidui.TextAlignCenter).MaxWidth(fluidui.Px(448)),
 		gap("splash-body-gap", 32),
 		sized("start", "Let's Start", stylePrimary, 24, 40).Do(a.do(a.start)),
@@ -50,14 +50,14 @@ func (a *App) checkDependencies() {
 
 // checkingPage is CheckingPage.
 func (a *App) checkingPage() fluidui.Element {
-	return fluidui.FlexColumn("checking",
+	return fluidui.FlexColumn(
 		gap("checking-top", 133),
 		spinner("checking-spinner", 48, 3),
 		gap("checking-spinner-gap", 24),
 		heading("checking-title", "Checking your system...", 20),
 		gap("checking-title-gap", 8),
 		subtitle("checking-body", "This will only take a moment"),
-	).Align(fluidui.AlignCenter).Fill()
+	).ID("checking").Align(fluidui.AlignCenter).Fill()
 }
 
 // depsReadyPage is DepsReadyPage.
@@ -82,10 +82,10 @@ func (a *App) depsReadyPage() fluidui.Element {
 func (a *App) systemDetails(id string) fluidui.Element {
 	system := a.system.Get()
 	if system.OS == "" {
-		return fluidui.FlexColumn(id)
+		return fluidui.FlexColumn().ID(id)
 	}
 	open := fluidui.NewProperty(false)
-	summary := fluidui.Button(id+"-summary", "System and environment details").Fluid().Height(fluidui.Px(20)).OnClick(func() { open.Set(!open.Get()) })
+	summary := fluidui.Button("System and environment details").ID(id + "-summary").Fluid().Height(fluidui.Px(20)).OnClick(func() { open.Set(!open.Get()) })
 	summary.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {
 		ink := pick(r, gray800, gray200)
 		marker := fluidui.Rect{X: w.Bounds.X, Y: w.Bounds.Y + 5, W: 10, H: 10}
@@ -104,13 +104,13 @@ func (a *App) systemDetails(id string) fluidui.Element {
 	rows := []fluidui.Element{}
 	for _, row := range systemRows(system) {
 		key := id + "-" + strings.ToLower(strings.ReplaceAll(row[0], " ", "-"))
-		rows = append(rows, fluidui.FlexRow(key,
-			fluidui.Text(key+"-label", row[0]).FontSize(12).Muted().Width(fluidui.Px(labelWidth(systemRows(system)))).NoShrink(),
-			fluidui.Text(key+"-value", row[1]).FontSize(12).Grow(1),
-		).Gap(16))
+		rows = append(rows, fluidui.FlexRow(
+			fluidui.Text(row[0]).ID(key+"-label").FontSize(12).Muted().Width(fluidui.Px(labelWidth(systemRows(system)))).NoShrink(),
+			fluidui.Text(row[1]).ID(key+"-value").FontSize(12).Grow(1),
+		).ID(key).Gap(16))
 	}
-	list := fluidui.FlexColumn(id+"-rows", rows...).Gap(4).Margin(12, 0, 0, 0).BindVisible(open)
-	return fluidui.FlexColumn(id, summary, list).Padding(12).Radius(8).Border(1, fluidui.Solid(fluidui.ColorBorder)).
+	list := fluidui.FlexColumn(rows...).ID(id+"-rows").Gap(4).Margin(12, 0, 0, 0).BindVisible(open)
+	return fluidui.FlexColumn(summary, list).ID(id).Padding(12).Radius(8).Border(1, fluidui.Solid(fluidui.ColorBorder)).
 		Width(fluidui.Px(512)).MaxWidth(fluidui.Percent(100))
 }
 
@@ -166,37 +166,37 @@ func (a *App) depsMissingPage() fluidui.Element {
 		return slices.DeleteFunc(slices.Clone(deps), func(d setupwizard.DependencyStatus) bool { return d.Installed || !d.Required })
 	})
 	rows := slots("missing", missing, 12, func(id string, dep fluidui.Ref[setupwizard.DependencyStatus], _ fluidui.Ref[bool]) fluidui.Element {
-		return fluidui.FlexRow(id,
+		return fluidui.FlexRow(
 			badge(id+"-icon", 20, 12, 0, fixed(alpha(red500, 0.2)), lucide.X, fixed(red500), 3).Margin(2, 0, 0, 0),
-			fluidui.FlexColumn(id+"-text",
+			fluidui.FlexColumn(
 				text(id+"-name", dep, func(d setupwizard.DependencyStatus) string { return d.Name }).FontSize(14).Weight(500),
 				text(id+"-message", dep, func(d setupwizard.DependencyStatus) string { return d.Message }).FontSize(12).Muted().
 					BindVisible(fluidui.Computed(dep, func(d setupwizard.DependencyStatus) bool { return d.Message != "" })),
 				iconButton(id+"-help", "Install instructions", styleTextBlue, nil, icon(lucide.ExternalLink)).
 					BindVisible(fluidui.Computed(dep, func(d setupwizard.DependencyStatus) bool { return d.HelpURL != "" })).
 					Do(a.do(func() { a.open(dep.Get().HelpURL) })),
-			).Gap(2).Grow(1),
-		).Gap(12).Padding(8, 0)
+			).ID(id+"-text").Gap(2).Grow(1),
+		).ID(id).Gap(12).Padding(8, 0)
 	})
 	command := fluidui.Computed(missing, combinedInstallCommand)
 	copied := fluidui.NewProperty(false)
-	commandBox := fluidui.FlexColumn("install-command",
-		fluidui.Text("install-command-label", "Run this command to install everything:").FontSize(14).Muted(),
-		fluidui.FlexRow("install-command-row",
-			fluidui.Text("install-command-text", "").BindText(command).FontSize(12).WithFontFamily(fluidui.MonospaceFont).
+	commandBox := fluidui.FlexColumn(
+		fluidui.Text("Run this command to install everything:").ID("install-command-label").FontSize(14).Muted(),
+		fluidui.FlexRow(
+			fluidui.Text("").ID("install-command-text").BindText(command).FontSize(12).WithFontFamily(fluidui.MonospaceFont).
 				Padding(8, 12).Radius(4).Background(fluidui.Solid(fluidui.ColorMuted)).Grow(1),
 			a.copyButton("install-command-copy", command, copied),
-		).Gap(8).Align(fluidui.AlignCenter),
-	).Gap(8).Padding(16).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted)).
+		).ID("install-command-row").Gap(8).Align(fluidui.AlignCenter),
+	).ID("install-command").Gap(8).Padding(16).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted)).
 		BindVisible(fluidui.Computed(command, func(c string) bool { return c != "" }))
 
-	body := fluidui.FlexColumn("deps-missing-content",
+	body := fluidui.FlexColumn(
 		a.systemDetails("deps-missing-details").Fluid(),
 		gap("deps-missing-details-gap", 24),
-		fluidui.FlexColumn("missing-list", rows...).Padding(16).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted)),
+		fluidui.FlexColumn(rows...).ID("missing-list").Padding(16).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted)),
 		gap("missing-list-gap", 16),
 		commandBox,
-	)
+	).ID("deps-missing-content")
 	return a.pageTemplate("deps-missing", "Almost there!",
 		subtitle("deps-missing-sub", "A few things need to be installed first"),
 		body,
@@ -213,7 +213,7 @@ func (a *App) depsMissingPage() fluidui.Element {
 // copyButton copies a command, and shows a tick for two seconds after.
 func (a *App) copyButton(id string, command fluidui.Ref[string], copied *fluidui.Property[bool]) fluidui.Element {
 	var copies atomic.Uint64
-	b := fluidui.Button(id, "Copy command").Size(36, 36).Padding(0).WithTooltip("Copy command").Do(a.do(func() {
+	b := fluidui.Button("Copy command").ID(id).Size(36, 36).Padding(0).WithTooltip("Copy command").Do(a.do(func() {
 		_ = a.copy(command.Get()) // the web's Copy shows Copied either way
 		copied.Set(true)
 		// Only the latest copy clears the tick, two seconds after it.

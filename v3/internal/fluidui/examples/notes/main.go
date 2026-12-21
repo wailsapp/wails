@@ -28,6 +28,21 @@ type Note struct {
 
 func noteID(n Note) string { return n.ID }
 
+// The IDs of what a test presses, types into and reads. Nothing else needs one: a
+// window names the rest by their place.
+const (
+	newButton    = "new"
+	noteList     = "notes"
+	noteCount    = "count"
+	hint         = "nothing"
+	noteForm     = "note"
+	titleField   = "title"
+	titleInput   = "title-input"
+	bodyInput    = "body-input"
+	saveButton   = "save"
+	deleteButton = "delete"
+)
+
 func load(file string) ([]Note, error) {
 	data, err := os.ReadFile(file)
 	if errors.Is(err, fs.ErrNotExist) {
@@ -85,7 +100,7 @@ func notes() fluidui.Element {
 		return nil
 	}
 	row := func(n Note) fluidui.Element {
-		return fluidui.FlexColumn("row", fluidui.Text("title", n.Title).Weight(600), fluidui.Text("body", n.Body).FontSize(12)).Gap(2)
+		return fluidui.FlexColumn(fluidui.Text(n.Title).Weight(600), fluidui.Text(n.Body).FontSize(12)).Gap(2)
 	}
 	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
 	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
@@ -98,23 +113,23 @@ func notes() fluidui.Element {
 	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
 	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
 
-	return fluidui.FlexRow("root",
-		fluidui.FlexColumn("side",
-			fluidui.Button("new", "New note").OnClick(func() {
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").ID(newButton).OnClick(func() {
 				current.Set(Note{ID: strconv.FormatInt(time.Now().UnixNano(), 36)})
 			}),
-			fluidui.List("notes", rows, row).Key(noteID).Select(current).Grow(1),
-			fluidui.Text("count", "").BindText(count).FontSize(12),
+			fluidui.List(rows, row).ID(noteList).Key(noteID).Select(current).Grow(1),
+			fluidui.Text("").ID(noteCount).BindText(count).FontSize(12),
 		).Width(fluidui.Px(280)).NoShrink().Gap(8).Padding(12),
-		fluidui.Text("nothing", "Choose a note, or start a new one.").BindVisible(idle).Grow(1).Padding(24),
-		fluidui.FormOf("note", current, save,
-			fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-			fluidui.Field("body", fluidui.Textarea("body-input").BindValue(body).Height(fluidui.Px(320))).Label("Note"),
-			fluidui.FlexRow("actions",
-				fluidui.Button("save", "Save"),
-				fluidui.Button("delete", "Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, remove)),
+		fluidui.Text("Choose a note, or start a new one.").ID(hint).BindVisible(idle).Grow(1).Padding(24),
+		fluidui.FormOf(current, save,
+			fluidui.Field(fluidui.Input().ID(titleInput).BindValue(title)).ID(titleField).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().ID(bodyInput).BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save").ID(saveButton),
+				fluidui.Button("Delete").ID(deleteButton).Variant(fluidui.Destructive).DoWith(fluidui.With(current, remove)),
 			).Gap(8),
-		).BindVisible(editing).Grow(1).Padding(24),
+		).ID(noteForm).BindVisible(editing).Grow(1).Padding(24),
 	)
 }
 
@@ -123,7 +138,7 @@ func main() {
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(notes),
 	})

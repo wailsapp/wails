@@ -49,7 +49,12 @@ func bubbleColors(theme Theme, variant BubbleVariant) (color.Color, color.NRGBA)
 	}
 }
 
-func NewBubble(id, text string, props BubbleProps, children ...Element) Element {
+func NewBubble(text string, props BubbleProps, children ...Element) Element {
+	return idNewBubble(placeholderID(), text, props, children...)
+}
+
+// idNewBubble is NewBubble with the ID it is given.
+func idNewBubble(id, text string, props BubbleProps, children ...Element) Element {
 	var validation error
 	switch props.Variant {
 	case BubblePrimary, BubbleSecondary, BubbleMuted, BubbleTinted, BubbleOutline, BubbleGhost, BubbleDestructive:
@@ -113,7 +118,7 @@ func NewBubble(id, text string, props BubbleProps, children ...Element) Element 
 			}
 			// A reaction has its own neutral surface, because the primary bubble
 			// can invert the surrounding foreground/background relationship.
-			surface := FlexRow(w.ID+"::surface", Element{Widget: w}).Height(Px(28)).NoShrink()
+			surface := idFlexRow(w.ID+"::surface", Element{Widget: w}).Height(Px(28)).NoShrink()
 			surface.Widget.Paint = func(r *Renderer, b Rect) { r.Fill(b, r.Theme.Corner(RadiusMD), r.Theme.Background) }
 			reactions.Children = append(reactions.Children, surface)
 		}
@@ -149,7 +154,12 @@ type MessageAction struct {
 	OnClick func()
 }
 
-func NewMessage(id, text string, props MessageProps, children ...Element) Element {
+func NewMessage(text string, props MessageProps, children ...Element) Element {
+	return idNewMessage(placeholderID(), text, props, children...)
+}
+
+// idNewMessage is NewMessage with the ID it is given.
+func idNewMessage(id, text string, props MessageProps, children ...Element) Element {
 	var validation error
 	switch props.Role {
 	case "", MessageAssistant, MessageUser, MessageSystem:
@@ -172,16 +182,16 @@ func NewMessage(id, text string, props MessageProps, children ...Element) Elemen
 	}
 	content := Element{Widget: &Widget{ID: id + "::content", Kind: FlexKind, Flex: &FlexStyle{Direction: Column, Gap: 6, Grow: 1, MinWidth: Px(0)}}}
 	if props.Author != "" {
-		content.Children = append(content.Children, NewTypography(id+"::author", props.Author, TypographyProps{Style: SmallText}))
+		content.Children = append(content.Children, idNewTypography(id+"::author", props.Author, TypographyProps{Style: SmallText}))
 	}
 	bubble := props.Bubble
 	bubble.End = end
 	if bubble.Variant == BubblePrimary && !end {
 		bubble.Variant = BubbleSecondary
 	}
-	content.Children = append(content.Children, NewBubble(id+"::bubble", text, bubble, children...))
+	content.Children = append(content.Children, idNewBubble(id+"::bubble", text, bubble, children...))
 	if props.Status != "" {
-		content.Children = append(content.Children, NewTypography(id+"::status", props.Status, TypographyProps{Style: MutedText}))
+		content.Children = append(content.Children, idNewTypography(id+"::status", props.Status, TypographyProps{Style: MutedText}))
 	}
 	if len(props.Actions) > 0 {
 		actions := Element{Widget: &Widget{ID: id + "::actions", Kind: FlexKind, Flex: &FlexStyle{Direction: Row, Wrap: Wrap, Gap: 4, NoShrink: true}}}
@@ -205,7 +215,12 @@ type MarkerProps struct {
 	Unread      bool
 }
 
-func NewMarker(id, text string, props MarkerProps) Element {
+func NewMarker(text string, props MarkerProps) Element {
+	return idNewMarker(placeholderID(), text, props)
+}
+
+// idNewMarker is NewMarker with the ID it is given.
+func idNewMarker(id, text string, props MarkerProps) Element {
 	root := &Widget{ID: id, Kind: FlexKind, Flex: &FlexStyle{Direction: Column, Gap: 4, Padding: Edges{Top: 12, Bottom: 12}, NoShrink: true, AlignItems: AlignCenter}}
 	root.component = &componentHooks{paint: func(r *Renderer, _ *Widget, b Rect) {
 		c := r.Theme.Border
@@ -224,7 +239,7 @@ func NewMarker(id, text string, props MarkerProps) Element {
 	}
 	parts := []Element{{Widget: &Widget{ID: id + "::label", Kind: TextKind, Text: text, Size: 12, Weight: 500, Tone: tone, Flex: &FlexStyle{NoShrink: true}}}}
 	if props.Description != "" {
-		parts = append(parts, NewTypography(id+"::description", props.Description, TypographyProps{Style: MutedText}))
+		parts = append(parts, idNewTypography(id+"::description", props.Description, TypographyProps{Style: MutedText}))
 	}
 	return Element{Widget: root, Children: parts}
 }
@@ -252,7 +267,12 @@ type attachmentState struct {
 	progress float64
 }
 
-func NewAttachment(id, name string, props AttachmentProps) Element {
+func NewAttachment(name string, props AttachmentProps) Element {
+	return idNewAttachment(placeholderID(), name, props)
+}
+
+// idNewAttachment is NewAttachment with the ID it is given.
+func idNewAttachment(id, name string, props AttachmentProps) Element {
 	status, validation := validateAttachmentState(props.Status, props.Progress)
 	if strings.TrimSpace(name) == "" {
 		validation = fmt.Errorf("attachment requires a name")
@@ -282,8 +302,8 @@ func NewAttachment(id, name string, props AttachmentProps) Element {
 		media.Flex.Height = Px(140)
 	}
 	content := Element{Widget: &Widget{ID: id + "::content", Kind: FlexKind, Flex: &FlexStyle{Direction: Column, Gap: 4, Grow: 1, MinWidth: Px(0)}}, Children: []Element{
-		NewTypography(id+"::name", name, TypographyProps{Style: SmallText}), NewTypography(id+"::description", props.Description, TypographyProps{Style: MutedText}),
-		NewTypography(id+"::status", attachmentStatusText(status, props.Progress), TypographyProps{Style: MutedText}),
+		idNewTypography(id+"::name", name, TypographyProps{Style: SmallText}), idNewTypography(id+"::description", props.Description, TypographyProps{Style: MutedText}),
+		idNewTypography(id+"::status", attachmentStatusText(status, props.Progress), TypographyProps{Style: MutedText}),
 	}}
 	parts := []Element{{Widget: media}, content}
 	for i, action := range []struct {

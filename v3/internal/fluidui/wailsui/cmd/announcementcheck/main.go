@@ -70,12 +70,12 @@ func newSession(m wailsui.Metrics) (wailsui.Session, error) {
 		s.notices = append(s.notices, fluidui.AccessibilityAnnouncement{Sequence: sequence, Text: text, Assertive: true})
 		log.Printf("producer=%d sequence=%d message=%q", s.id, sequence, text)
 	}
-	if err := model.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16},
-		fluidui.NewText("title", "Independent announcement sources", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}),
-		fluidui.NewButton("first", "First source", fluidui.ButtonProps{OnClick: func() { choose(first, 9, "First source ready") }}),
-		fluidui.NewButton("second", "Second source", fluidui.ButtonProps{OnClick: func() { choose(next, 1, "Second source ready") }}),
-		fluidui.NewButton("return", "Return to first", fluidui.ButtonProps{OnClick: func() { choose(first, 10, "First source returned") }}),
-	)); err != nil {
+	if err := model.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16},
+		fluidui.NewText("Independent announcement sources", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title"),
+		fluidui.NewButton("First source", fluidui.ButtonProps{OnClick: func() { choose(first, 9, "First source ready") }}).ID("first"),
+		fluidui.NewButton("Second source", fluidui.ButtonProps{OnClick: func() { choose(next, 1, "Second source ready") }}).ID("second"),
+		fluidui.NewButton("Return to first", fluidui.ButtonProps{OnClick: func() { choose(first, 10, "First source returned") }}).ID("return"),
+	).ID("root")); err != nil {
 		return wailsui.Session{}, err
 	}
 	var backend *gpudraw.Backend

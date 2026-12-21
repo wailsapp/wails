@@ -8,15 +8,15 @@ import (
 func anchoredResizeFixture(t *testing.T, enabled bool) *UI {
 	t.Helper()
 	app := NewUI()
-	lead := NewFlex("lead", FlexStyle{Wrap: Wrap, Width: Percent(100)},
-		NewInput("a", InputProps{Value: "Retained edit"}).WithFlex(FlexStyle{Width: Px(150), Height: Px(100), NoShrink: true}),
-		NewText("b", "B", TextProps{}).WithFlex(FlexStyle{Width: Px(150), Height: Px(100), NoShrink: true}))
-	content := NewFlex("content", FlexStyle{Direction: Column, Width: Percent(100)}, lead,
-		NewText("anchor", "Reading here", TextProps{}).WithFlex(FlexStyle{Height: Px(100), NoShrink: true}),
-		NewText("tail", "More content", TextProps{}).WithFlex(FlexStyle{Height: Px(1000), NoShrink: true}))
-	root := NewScrollArea("page", ScrollAreaProps{}, content).WithFlex(FlexStyle{Width: Percent(100), Height: Percent(100)})
+	lead := idNewFlex("lead", FlexStyle{Wrap: Wrap, Width: Percent(100)},
+		idNewInput("a", InputProps{Value: "Retained edit"}).WithFlex(FlexStyle{Width: Px(150), Height: Px(100), NoShrink: true}),
+		idNewText("b", "B", TextProps{}).WithFlex(FlexStyle{Width: Px(150), Height: Px(100), NoShrink: true}))
+	content := idNewFlex("content", FlexStyle{Direction: Column, Width: Percent(100)}, lead,
+		idNewText("anchor", "Reading here", TextProps{}).WithFlex(FlexStyle{Height: Px(100), NoShrink: true}),
+		idNewText("tail", "More content", TextProps{}).WithFlex(FlexStyle{Height: Px(1000), NoShrink: true}))
+	root := idNewScrollArea("page", ScrollAreaProps{}, content).WithFlex(FlexStyle{Width: Percent(100), Height: Percent(100)})
 	root.Widget.ScrollArea = &ScrollAreaOptions{AnchorOnResize: enabled}
-	if err := app.AddTree(NewFlex("shell", FlexStyle{Direction: Column}, root)); err != nil {
+	if err := app.AddTree(idNewFlex("shell", FlexStyle{Direction: Column}, root)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, app, 400, 120)

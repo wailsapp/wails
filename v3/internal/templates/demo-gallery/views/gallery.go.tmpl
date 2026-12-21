@@ -118,7 +118,7 @@ func (g *Gallery) Load() error {
 // Grid is the go-element that shows the pictures. A fluidui.VirtualGrid paints each card
 // itself, and only those in view, so thousands of pictures cost what a screenful does.
 func (g *Gallery) Grid() fluidui.Element {
-	return fluidui.NewVirtualGrid("pictures", fluidui.VirtualGridOptions{
+	return fluidui.NewVirtualGrid(fluidui.VirtualGridOptions{
 		MinItemWidth: 210, ItemHeight: 164, Gap: 12, Empty: "No pictures match", Label: "Pictures",
 		Paint:           g.paintCard,
 		AccessibleLabel: func(item fluidui.GridItem, _ int) string { return item.Data.(Picture).Title },

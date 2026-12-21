@@ -15,9 +15,9 @@ func TestInteractionSettlesBindingsAndRejectsDisabled(t *testing.T) {
 	scope := reactive.New()
 	defer scope.Dispose()
 	count := reactive.NewSignal(scope, 0)
-	button := fluidui.NewButton("increment", "Increment", fluidui.ButtonProps{OnClick: func() { count.Update(func(n int) int { return n + 1 }) }})
+	button := fluidui.NewButton("Increment", fluidui.ButtonProps{OnClick: func() { count.Update(func(n int) int { return n + 1 }) }}).ID("increment")
 	button.Widget.Bounds = fluidui.Rect{W: 100, H: 30}
-	label := fluidui.NewText("count", "0", fluidui.TextProps{})
+	label := fluidui.NewText("0", fluidui.TextProps{}).ID("count")
 	label.Widget.Bounds = fluidui.Rect{Y: 50, W: 100, H: 30}
 	if err := view.AddTree(button, label); err != nil {
 		t.Fatal(err)

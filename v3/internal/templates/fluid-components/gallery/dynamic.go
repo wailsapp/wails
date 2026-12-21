@@ -20,10 +20,10 @@ func dynamicControls(d *Demo) fluidui.Element {
 	}
 	d.dynamicLights = true
 	examples := []dynamicExample{dynamicSelectionExample(d), dynamicLinkedExample(d), dynamicEditorExample(d), dynamicOperationExample(d)}
-	motion := fluidui.NewSwitch("dynamic-motion", fluidui.SwitchProps{Checked: !d.UI.ReducedMotion, OnChange: func(value bool) {
+	motion := fluidui.NewSwitch(fluidui.SwitchProps{Checked: !d.UI.ReducedMotion, OnChange: func(value bool) {
 		d.UI.ReducedMotion = !value
-	}})
-	light := fluidui.NewSwitch("dynamic-light", fluidui.SwitchProps{Checked: true, OnChange: func(value bool) { d.dynamicLights = value }})
+	}}).ID("dynamic-motion")
+	light := fluidui.NewSwitch(fluidui.SwitchProps{Checked: true, OnChange: func(value bool) { d.dynamicLights = value }}).ID("dynamic-light")
 	for _, example := range examples {
 		if example.tick != nil {
 			example.element.Widget.OnStep = func(app *fluidui.UI, _ *fluidui.Widget) bool {
@@ -33,10 +33,10 @@ func dynamicControls(d *Demo) fluidui.Element {
 			example.element.Widget.OnStepPending = example.pending
 		}
 	}
-	options := fluidui.NewFlex("dynamic-options", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 24, AlignItems: fluidui.AlignCenter},
+	options := fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 24, AlignItems: fluidui.AlignCenter},
 		dynamicOption("dynamic-motion-option", "Animations", motion),
-		dynamicOption("dynamic-light-option", "Relationship light", light))
-	columns := fluidui.NewFlex("dynamic-detail-examples", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 16, AlignItems: fluidui.AlignStart})
+		dynamicOption("dynamic-light-option", "Relationship light", light)).ID("dynamic-options")
+	columns := fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 16, AlignItems: fluidui.AlignStart}).ID("dynamic-detail-examples")
 	for _, example := range examples[1:] {
 		e := example.element
 		style := *e.Widget.Flex
@@ -44,15 +44,15 @@ func dynamicControls(d *Demo) fluidui.Element {
 		e.Widget.Flex = &style
 		columns.Children = append(columns.Children, e)
 	}
-	return fluidui.NewFlex("dynamic-controls", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), MinWidth: fluidui.Px(0), Gap: 16},
-		options, controlMorphExample(d, "dynamic-control-morph"), dynamicMicroControls(d), examples[0].element, columns)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), MinWidth: fluidui.Px(0), Gap: 16},
+		options, controlMorphExample(d, "dynamic-control-morph"), dynamicMicroControls(d), examples[0].element, columns).ID("dynamic-controls")
 }
 
 func dynamicOption(id, title string, control fluidui.Element) fluidui.Element {
 	label := title
 	control.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter}, control,
-		studioText(id+"-label", title, 12, 400, false).For(control.Widget.ID))
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter}, control,
+		studioText(id+"-label", title, 12, 400, false).For(control.Widget.ID)).ID(id)
 }
 
 func dynamicSection(id, title, description string, children ...fluidui.Element) fluidui.Element {

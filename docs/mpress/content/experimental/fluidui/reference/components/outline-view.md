@@ -37,7 +37,7 @@ func (s outlineSource) Row(id string) fluidui.OutlineRow {
 }
 
 func outlineViewExample() fluidui.Element {
-	status := fluidui.NewText("outline-status", "Choose an element", fluidui.TextProps{})
+	status := fluidui.NewText("Choose an element", fluidui.TextProps{})
 	// An outline asks its source for children only when a node is opened.
 	source := outlineSource{children: map[string][]string{
 		"":     {"html"},
@@ -46,8 +46,8 @@ func outlineViewExample() fluidui.Element {
 		"body": {"header", "main", "footer"},
 		"main": {"h1", "p"},
 	}}
-	return fluidui.NewFlex("outline-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewOutlineView("document", fluidui.OutlineViewOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewOutlineView(fluidui.OutlineViewOptions{
 			Source:   source,
 			Expanded: []string{"html", "body"},
 			Flex:     &fluidui.FlexStyle{Width: fluidui.Px(260), Height: fluidui.Px(104)},
@@ -62,7 +62,7 @@ func outlineViewExample() fluidui.Element {
 ### NewOutlineView
 
 ```go
-func NewOutlineView(id string, o OutlineViewOptions) Element
+func NewOutlineView(o OutlineViewOptions) Element
 ```
 
 NewOutlineView is a tree of a document's nodes, read from its Source as rows come into view, so it stays quick with any number of them. Options.ID is replaced by id. Use Into to reach its \*OutlineView.

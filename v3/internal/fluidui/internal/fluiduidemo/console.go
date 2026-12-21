@@ -52,11 +52,11 @@ const maxConsolePNGBytes = 64 << 20
 
 func (d *Demo) addConsole() error {
 	c := &quakeConsole{ui: d.UI, output: make(chan []byte, 128), columns: 110, rows: 20}
-	root := fluidui.NewFlex("quake-console", fluidui.FlexStyle{
+	root := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(0),
 		Width: fluidui.Percent(100), Height: fluidui.Percent(48), MinHeight: fluidui.Px(230), MaxHeight: fluidui.Px(500),
 		NoShrink: true,
-	}, fluidui.NewFlex("quake-console-body", fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)}))
+	}, fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)}).ID("quake-console-body")).ID("quake-console")
 	c.root = root.Widget
 	c.root.Transform = &fluidui.Transform{}
 	c.root.Paint = func(r *fluidui.Renderer, bounds fluidui.Rect) {

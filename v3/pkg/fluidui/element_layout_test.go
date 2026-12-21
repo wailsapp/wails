@@ -5,7 +5,7 @@ import "testing"
 func TestElementBeforeLayoutPreparesNewViewportAndPreservesHooks(t *testing.T) {
 	app := NewUI()
 	var calls []string
-	root := FlexRow("responsive", Button("action", "Action"))
+	root := idFlexRow("responsive", idButton("action", "Action"))
 	root.Widget.component = &componentHooks{
 		beforeLayout: func(*UI, *Widget) { calls = append(calls, "component") },
 		afterLayout:  func(*UI, *Widget) { calls = append(calls, "after") },
@@ -52,7 +52,7 @@ func TestElementBeforeLayoutPreparesNewViewportAndPreservesHooks(t *testing.T) {
 func TestElementBeforeLayoutSurvivesDeferredCompoundBuilder(t *testing.T) {
 	app := NewUI()
 	calls := 0
-	e := Field("field", Input("value")).WithBeforeLayout(func(*UI, *Widget) { calls++ }).Label("Name")
+	e := idField("field", idInput("value")).WithBeforeLayout(func(*UI, *Widget) { calls++ }).Label("Name")
 	if err := app.AddTree(e); err != nil {
 		t.Fatal(err)
 	}

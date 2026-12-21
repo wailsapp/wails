@@ -88,12 +88,17 @@ type richTextHistory struct {
 
 // AddRichTextEditor mounts an editable document inside a native scroll area.
 func (ui *UI) AddRichTextEditor(options RichTextEditorOptions) (*RichTextEditor, error) {
-	return addMounted[*RichTextEditor](ui, NewRichTextEditor(options.ID, options))
+	return addMounted[*RichTextEditor](ui, idNewRichTextEditor(options.ID, options))
 }
 
 // NewRichTextEditor is an editable document inside a native scroll area.
 // Options.ID is replaced by id. Use Into to reach its *RichTextEditor.
-func NewRichTextEditor(id string, options RichTextEditorOptions) Element {
+func NewRichTextEditor(options RichTextEditorOptions) Element {
+	return idNewRichTextEditor(placeholderID(), options)
+}
+
+// idNewRichTextEditor is NewRichTextEditor with the ID it is given.
+func idNewRichTextEditor(id string, options RichTextEditorOptions) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("rich text editor requires an ID"))
 	}
@@ -131,7 +136,7 @@ func NewRichTextEditor(id string, options RichTextEditorOptions) Element {
 	content.EditCommands = e.editCommands
 	e.content = content
 
-	root := ScrollArea(id, Element{Widget: content}).Variant(Outline)
+	root := idScrollArea(id, Element{Widget: content}).Variant(Outline)
 	e.root = root.Widget
 	e.root.StateProvider = e
 	if options.Bounds != (Rect{}) {

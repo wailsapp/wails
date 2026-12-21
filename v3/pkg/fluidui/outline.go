@@ -63,13 +63,18 @@ type OutlineView struct {
 
 // AddOutlineView adds an outline view to the UI, as NewOutlineView and AddTree do.
 func (ui *UI) AddOutlineView(o OutlineViewOptions) (*OutlineView, error) {
-	return addMounted[*OutlineView](ui, NewOutlineView(o.ID, o))
+	return addMounted[*OutlineView](ui, idNewOutlineView(o.ID, o))
 }
 
 // NewOutlineView is a tree of a document's nodes, read from its Source as rows come into
 // view, so it stays quick with any number of them. Options.ID is replaced by id. Use
 // Into to reach its *OutlineView.
-func NewOutlineView(id string, o OutlineViewOptions) Element {
+func NewOutlineView(o OutlineViewOptions) Element {
+	return idNewOutlineView(placeholderID(), o)
+}
+
+// idNewOutlineView is NewOutlineView with the ID it is given.
+func idNewOutlineView(id string, o OutlineViewOptions) Element {
 	o.ID = id
 	if o.Source == nil {
 		return failedElement(id, fmt.Errorf("outline needs a source"))
@@ -90,7 +95,7 @@ func NewOutlineView(id string, o OutlineViewOptions) Element {
 	if height == 0 {
 		height = 20
 	}
-	list := NewVirtualList(o.ID, VirtualListOptions{Parent: o.Parent, Bounds: o.Bounds, Flex: o.Flex, RowHeight: height, Count: len(t.rows),
+	list := idNewVirtualList(o.ID, VirtualListOptions{Parent: o.Parent, Bounds: o.Bounds, Flex: o.Flex, RowHeight: height, Count: len(t.rows),
 		Paint: t.paintRow, FontFamily: MonospaceFont,
 		OnSelect: func(i int) {
 			if t.onSelect != nil {

@@ -18,10 +18,10 @@ func autoHeightReplies(t *testing.T, texts ...string) (*UI, *MessageScroller, []
 	views := make([]*MarkdownView, len(texts))
 	messages := make([]Element, len(texts))
 	for i, text := range texts {
-		messages[i] = NewMarkdownView("reply-"+string(rune('a'+i)), MarkdownViewOptions{Text: text, AutoHeight: true, OnLink: func(string) {}}).Into(&views[i])
+		messages[i] = idNewMarkdownView("reply-"+string(rune('a'+i)), MarkdownViewOptions{Text: text, AutoHeight: true, OnLink: func(string) {}}).Into(&views[i])
 	}
 	var scroller *MessageScroller
-	if err := ui.AddTree(NewMessageScroller("chat", MessageScrollerOptions{Messages: messages}).Size(480, 300).Into(&scroller)); err != nil {
+	if err := ui.AddTree(idNewMessageScroller("chat", MessageScrollerOptions{Messages: messages}).Size(480, 300).Into(&scroller)); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 480, H: 300}); err != nil {
@@ -57,7 +57,7 @@ func TestMarkdownAutoHeightMeasuresAgainOnWidthAndText(t *testing.T) {
 	text := strings.Repeat("Wrapping words in a reply that is long enough to wrap. ", 6)
 	ui := NewUI()
 	var view *MarkdownView
-	if err := ui.AddTree(FlexColumn("host", NewMarkdownView("md", MarkdownViewOptions{Text: text, AutoHeight: true}).Into(&view)).Fluid()); err != nil {
+	if err := ui.AddTree(idFlexColumn("host", idNewMarkdownView("md", MarkdownViewOptions{Text: text, AutoHeight: true}).Into(&view)).Fluid()); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 640, H: 400}); err != nil {
@@ -94,7 +94,7 @@ func TestMarkdownAutoHeightKeepsLinksTablesSelectionAndAccessibility(t *testing.
 	ui.MeasureWidget = r.MeasureWidget
 	opened := ""
 	var view *MarkdownView
-	if err := ui.AddTree(FlexColumn("host", NewMarkdownView("md", MarkdownViewOptions{Text: markdownReply, AutoHeight: true, OnLink: func(url string) { opened = url }}).Into(&view)).Size(480, 600)); err != nil {
+	if err := ui.AddTree(idFlexColumn("host", idNewMarkdownView("md", MarkdownViewOptions{Text: markdownReply, AutoHeight: true, OnLink: func(url string) { opened = url }}).Into(&view)).Size(480, 600)); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 480, H: 600}); err != nil {
@@ -154,7 +154,7 @@ func TestMarkdownAutoHeightScrollsWithItsMessageScroller(t *testing.T) {
 
 func TestMarkdownAutoHeightIgnoresAFixedHeight(t *testing.T) {
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("host", NewMarkdownView("md", MarkdownViewOptions{Text: markdownReply, AutoHeight: true,
+	if err := ui.AddTree(idFlexColumn("host", idNewMarkdownView("md", MarkdownViewOptions{Text: markdownReply, AutoHeight: true,
 		Flex: &FlexStyle{Direction: Row, Width: Percent(100), Height: Px(20), MaxHeight: Px(20)}})).Fluid()); err != nil {
 		t.Fatal(err)
 	}
@@ -172,7 +172,7 @@ func TestMarkdownPaddingInsetsTheDocument(t *testing.T) {
 	layout := func(padding *Edges) *markdownLayout {
 		ui := NewUI()
 		var view *MarkdownView
-		if err := ui.AddTree(NewMarkdownView("reply", MarkdownViewOptions{Text: "One short line.", AutoHeight: true, Padding: padding}).Into(&view).Size(400, 200)); err != nil {
+		if err := ui.AddTree(idNewMarkdownView("reply", MarkdownViewOptions{Text: "One short line.", AutoHeight: true, Padding: padding}).Into(&view).Size(400, 200)); err != nil {
 			t.Fatal(err)
 		}
 		if err := ui.Layout(Rect{W: 400, H: 200}); err != nil {

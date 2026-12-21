@@ -71,11 +71,11 @@ func (e *Editor) LoadMorphJSON(id string, data []byte) error {
 
 func (e *Editor) morphControls() fluidui.Element {
 	action := func(key, label string, fn func()) fluidui.Element {
-		button := fluidui.NewButton(e.id+"-"+key, label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: fn}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(32)})
+		button := fluidui.NewButton(label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: fn}).ID(e.id + "-" + key).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(32)})
 		e.controls[key] = button.Widget
 		return button
 	}
-	copyStates := fluidui.NewButton(e.id+"-copy-states", "Copy states", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
+	copyStates := fluidui.NewButton("Copy states", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
 		data, err := e.MorphJSON(e.selected)
 		if err == nil {
 			err = e.copyText(string(data))
@@ -85,7 +85,7 @@ func (e *Editor) morphControls() fluidui.Element {
 			return
 		}
 		e.controls["status"].Text = "Copied morph states and timing as JSON."
-	}}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(28), NoShrink: true})
+	}}).ID(e.id + "-copy-states").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(28), NoShrink: true})
 	e.controls["copy-states"] = copyStates.Widget
 	play := action("morph-play", "Preview", func() {
 		if pair := e.morphs[e.selected]; pair != nil {
@@ -93,11 +93,11 @@ func (e *Editor) morphControls() fluidui.Element {
 		}
 	})
 	play.Widget.Tooltip = "Animate between the saved states; each click reverses direction."
-	root := fluidui.NewFlex(e.id+"-morph", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, NoShrink: true},
-		fluidui.NewFlex(e.id+"-morph-header", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 6},
-			fluidui.Text(e.id+"-morph-label", "A / B states").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)}), copyStates),
-		fluidui.NewFlex(e.id+"-morph-capture", fluidui.FlexStyle{Gap: 6}, action("capture-a", "Save A", func() { e.captureMorph(false) }), action("capture-b", "Save B", func() { e.captureMorph(true) })),
-		fluidui.NewFlex(e.id+"-morph-preview", fluidui.FlexStyle{Gap: 6}, action("morph-a", "To A", func() { e.previewMorph(false) }), play, action("morph-b", "To B", func() { e.previewMorph(true) })),
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 6},
+			fluidui.Text("A / B states").ID(e.id+"-morph-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)}), copyStates).ID(e.id+"-morph-header"),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 6}, action("capture-a", "Save A", func() { e.captureMorph(false) }), action("capture-b", "Save B", func() { e.captureMorph(true) })).ID(e.id+"-morph-capture"),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 6}, action("morph-a", "To A", func() { e.previewMorph(false) }), play, action("morph-b", "To B", func() { e.previewMorph(true) })).ID(e.id+"-morph-preview"),
 		e.valueNumber("morph-duration", "Morph · ms", 50, 3000, 50, func() float64 { timing, _ := e.morphTiming(e.selected); return timing.Duration * 1000 }, func(ms float64) {
 			timing, _ := e.morphTiming(e.selected)
 			timing.Duration = ms / 1000
@@ -110,7 +110,7 @@ func (e *Editor) morphControls() fluidui.Element {
 			if e.options.OnChange != nil {
 				e.options.OnChange(e.selected, clone(timing))
 			}
-		}))
+		})).ID(e.id + "-morph")
 	e.sections["morph"] = root.Widget
 	return root
 }

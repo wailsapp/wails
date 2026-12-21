@@ -18,15 +18,15 @@ anywhere a window's tree takes one.
 ```go
 func panZoomExample() fluidui.Element {
 	var surface *fluidui.PanZoom
-	canvas := fluidui.NewPanZoom("canvas", fluidui.PanZoomOptions{
+	canvas := fluidui.NewPanZoom(fluidui.PanZoomOptions{
 		Viewport: flow.Viewport{X: 40, Y: 30, Zoom: 1},
 		MinZoom:  0.25,
 		MaxZoom:  4,
 	}).Into(&surface).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(260)})
 	// The content is an ordinary widget tree; the viewport moves and scales it.
-	poster := fluidui.NewCard("poster", fluidui.CardProps{Layout: &fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(16), Width: fluidui.Px(280)}},
-		fluidui.NewTypography("poster-title", "Launch poster", fluidui.TypographyProps{Style: fluidui.Heading4}),
-		fluidui.NewText("poster-text", "Scroll to zoom, drag the background to pan.", fluidui.TextProps{}))
+	poster := fluidui.NewCard(fluidui.CardProps{Layout: &fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(16), Width: fluidui.Px(280)}},
+		fluidui.NewTypography("Launch poster", fluidui.TypographyProps{Style: fluidui.Heading4}),
+		fluidui.NewText("Scroll to zoom, drag the background to pan.", fluidui.TextProps{})).ID("poster")
 	poster.Widget.Transform = surface.ContentTransform()
 	surface.SetContent("poster")
 	return canvas.WithChildren(poster)
@@ -38,7 +38,7 @@ func panZoomExample() fluidui.Element {
 ### NewPanZoom
 
 ```go
-func NewPanZoom(id string, options PanZoomOptions) Element
+func NewPanZoom(options PanZoomOptions) Element
 ```
 
 ### PanZoomOptions

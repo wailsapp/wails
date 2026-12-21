@@ -39,7 +39,7 @@ const (
 // button is a control in one of the web wizard's styles. Its size comes from the
 // toolkit's button for the label, set to the web's height and padding.
 func button(id, label string, s style) fluidui.Element {
-	b := fluidui.Button(id, label)
+	b := fluidui.Button(label).ID(id)
 	// The web's px and py around a 14px label, whose line is 20px.
 	padX, height, size := 16.0, 36.0, 14.0
 	switch s {
@@ -190,22 +190,22 @@ func icon(i lucide.Icon) *lucide.Icon { return &i }
 
 // title is a page heading: text-2xl font-semibold tracking-tight.
 func title(id, s string) fluidui.Element {
-	return fluidui.Text(id, s).FontSize(24).Weight(600).TextAlign(fluidui.TextAlignCenter)
+	return fluidui.Text(s).ID(id).FontSize(24).Weight(600).TextAlign(fluidui.TextAlignCenter)
 }
 
 // heading is a smaller heading: text-xl or text-lg font-semibold.
 func heading(id, s string, size float64) fluidui.Element {
-	return fluidui.Text(id, s).FontSize(size).Weight(600).TextAlign(fluidui.TextAlignCenter)
+	return fluidui.Text(s).ID(id).FontSize(size).Weight(600).TextAlign(fluidui.TextAlignCenter)
 }
 
 // subtitle is a page's line under its heading: text-base grey-500, dark grey-400.
 func subtitle(id, s string) fluidui.Element {
-	return fluidui.Text(id, s).FontSize(16).Muted().TextAlign(fluidui.TextAlignCenter)
+	return fluidui.Text(s).ID(id).FontSize(16).Muted().TextAlign(fluidui.TextAlignCenter)
 }
 
 // small is text-xs grey-500.
 func small(id, s string) fluidui.Element {
-	return fluidui.Text(id, s).FontSize(12).Muted()
+	return fluidui.Text(s).ID(id).FontSize(12).Muted()
 }
 
 // smallCentred is text-xs grey-500, centred.
@@ -215,17 +215,17 @@ func smallCentred(id, s string) fluidui.Element {
 
 // spacer takes the space left in a flex row or column.
 func spacer(id string) fluidui.Element {
-	return fluidui.FlexColumn(id).Grow(1)
+	return fluidui.FlexColumn().ID(id).Grow(1)
 }
 
 // gap is a fixed space in a column: Tailwind's mb-N between two blocks.
 func gap(id string, px float64) fluidui.Element {
-	return fluidui.FlexColumn(id).Height(fluidui.Px(px)).NoShrink()
+	return fluidui.FlexColumn().ID(id).Height(fluidui.Px(px)).NoShrink()
 }
 
 // custom is a painted element of a fixed size.
 func custom(id string, w, h float64, paint func(*fluidui.Renderer, fluidui.Rect)) fluidui.Element {
-	return fluidui.NewCustom(id, paint).Width(fluidui.Px(w)).Height(fluidui.Px(h)).NoShrink()
+	return fluidui.NewCustom(paint).ID(id).Width(fluidui.Px(w)).Height(fluidui.Px(h)).NoShrink()
 }
 
 // badge is a filled circle with an icon in it: the web's "w-20 h-20 rounded-full
@@ -261,11 +261,11 @@ func greenCheck(id string, size float64) fluidui.Element {
 // actions is a row of buttons centred under a page, with an optional link under it:
 // the web's "flex flex-col items-center gap-2" footer.
 func actions(id string, row []fluidui.Element, link fluidui.Element, linkGap float64) fluidui.Element {
-	children := []fluidui.Element{fluidui.FlexRow(id+"-row", row...).Gap(12).Align(fluidui.AlignCenter)}
+	children := []fluidui.Element{fluidui.FlexRow(row...).ID(id + "-row").Gap(12).Align(fluidui.AlignCenter)}
 	if link.Widget != nil {
 		children = append(children, link)
 	}
-	return fluidui.FlexColumn(id, children...).Gap(linkGap).Align(fluidui.AlignCenter).NoShrink()
+	return fluidui.FlexColumn(children...).ID(id).Gap(linkGap).Align(fluidui.AlignCenter).NoShrink()
 }
 
 // none is no element, for actions without a link.

@@ -27,7 +27,7 @@ func shown(t *testing.T, elements ...fluidui.Element) *fluidui.UI {
 	t.Cleanup(view.Close)
 	view.MeasureWidget = renderer.MeasureWidget
 	view.Viewport = fluidui.Rect{W: 800, H: 600}
-	must(t, view.AddTree(fluidui.FlexColumn("page", elements...).Size(800, 600)))
+	must(t, view.AddTree(fluidui.FlexColumn(elements...).ID("page").Size(800, 600)))
 	settle(t, view, func() bool { return true })
 	return view
 }
@@ -61,7 +61,7 @@ func (r *rowsBuilt) row(n note) fluidui.Element {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.shown = append(r.shown, n.Title)
-	return fluidui.Text("title", n.Title)
+	return fluidui.Text(n.Title).ID("title")
 }
 
 func (r *rowsBuilt) showed(title string) bool {
@@ -80,9 +80,9 @@ func TestAListBindsAndAPutReachesIt(t *testing.T) {
 	count := fluidui.Computed(all, func(rows []note) string { return fmt.Sprint(len(rows), " notes") })
 	built := &rowsBuilt{}
 	view := shown(t,
-		fluidui.List("notes", all, built.row).Key(noteKey).Select(current).Height(fluidui.Px(200)),
-		fluidui.TableOf("table", all).Height(fluidui.Px(200)),
-		fluidui.Text("count", "").BindText(count),
+		fluidui.List(all, built.row).ID("notes").Key(noteKey).Select(current).Height(fluidui.Px(200)),
+		fluidui.TableOf(all).ID("table").Height(fluidui.Px(200)),
+		fluidui.Text("").ID("count").BindText(count),
 	)
 	settle(t, view, func() bool { return built.showed("Before the window") })
 
@@ -125,7 +125,7 @@ func finished(t *testing.T, view *fluidui.UI, done <-chan error) error {
 func TestAFailedWriteGoesThroughTheActionPath(t *testing.T) {
 	db, _ := testDB(t)
 	store := storeOf[note](t, db)
-	view := shown(t, fluidui.Text("label", "Hello"))
+	view := shown(t, fluidui.Text("Hello").ID("label"))
 	heard := make(chan *fluidui.ActionError, 1)
 	view.OnActionError = func(failure *fluidui.ActionError) bool {
 		heard <- failure
@@ -152,10 +152,10 @@ func TestFormAndActionTakeAStoreAsItIs(t *testing.T) {
 	store := storeOf[note](t, db)
 	current := fluidui.NewProperty(note{ID: data.NewID(), Title: "Draft"})
 	title := fluidui.FieldOf(current, func(n *note) *string { return &n.Title })
-	var form fluidui.Element = fluidui.FormOf("form", current, store.Put,
-		fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-		fluidui.Button("save", "Save"),
-		fluidui.Button("delete", "Delete").DoWith(fluidui.With(current, store.Delete)),
-	)
+	var form fluidui.Element = fluidui.FormOf(current, store.Put,
+		fluidui.Field(fluidui.Input().ID("title-input").BindValue(title)).ID("title").Label("Title").Required(),
+		fluidui.Button("Save").ID("save"),
+		fluidui.Button("Delete").ID("delete").DoWith(fluidui.With(current, store.Delete)),
+	).ID("form")
 	shown(t, form)
 }

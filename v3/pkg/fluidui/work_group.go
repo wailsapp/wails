@@ -34,7 +34,7 @@ const workGroupIndent = 20
 
 // AddWorkGroup is NewWorkGroup followed by AddTree.
 func (ui *UI) AddWorkGroup(id string, props WorkGroupProps, entries ...Element) (*WorkGroup, error) {
-	return addMounted[*WorkGroup](ui, NewWorkGroup(id, props, entries...))
+	return addMounted[*WorkGroup](ui, idNewWorkGroup(id, props, entries...))
 }
 
 // NewWorkGroup folds entries, an agent's steps such as ToolCall rows, under a
@@ -44,11 +44,16 @@ func (ui *UI) AddWorkGroup(id string, props WorkGroupProps, entries ...Element) 
 // the agent works. Use Into to reach its *WorkGroup:
 //
 //	var work *fluidui.WorkGroup
-//	fluidui.NewWorkGroup("work-1", fluidui.WorkGroupProps{Summary: "Running go test", Active: true}, read, test).Into(&work)
+//	fluidui.NewWorkGroup(fluidui.WorkGroupProps{Summary: "Running go test", Active: true}, read, test).Into(&work)
 //	// when the run ends
 //	work.SetActive(false)
 //	work.SetSummary("Ran 1 command and read 1 file")
-func NewWorkGroup(id string, props WorkGroupProps, entries ...Element) Element {
+func NewWorkGroup(props WorkGroupProps, entries ...Element) Element {
+	return idNewWorkGroup(placeholderID(), props, entries...)
+}
+
+// idNewWorkGroup is NewWorkGroup with the ID it is given.
+func idNewWorkGroup(id string, props WorkGroupProps, entries ...Element) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("work group requires an ID"))
 	}

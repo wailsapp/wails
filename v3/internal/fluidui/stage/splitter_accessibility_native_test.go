@@ -46,9 +46,9 @@ func checkSplitterAccessibilityNative(t *testing.T, dark bool, scale float64, ve
 	app.ReducedMotion = true
 	app.MeasureWidget = r.MeasureWidget
 	changes, commits := 0, 0
-	left := fluidui.NewFlex("editor", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(12)}, fluidui.NewText("editor-label", "Editor", fluidui.TextProps{}), fluidui.NewInput("retained-input", fluidui.InputProps{Value: "unchanged"}))
-	right := fluidui.NewFlex("properties", fluidui.FlexStyle{Padding: fluidui.AllEdges(12)}, fluidui.NewText("properties-label", "Properties", fluidui.TextProps{}))
-	split := fluidui.NewResizable("split", fluidui.ResizableProps{Options: fluidui.ResizableOptions{Vertical: vertical, WithHandle: true, Panels: map[string]fluidui.ResizablePanelOptions{"editor": {Size: 50, MinSize: 20, MaxSize: 80, Collapsible: true}, "properties": {Size: 50, MinSize: 20}}}, OnChange: func([]fluidui.ResizablePanelSize) { changes++ }, OnCommit: func([]fluidui.ResizablePanelSize) { commits++ }}, left, right).WithBounds(fluidui.Rect{X: 20, Y: 20, W: 480, H: 280})
+	left := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(12)}, fluidui.NewText("Editor", fluidui.TextProps{}).ID("editor-label"), fluidui.NewInput(fluidui.InputProps{Value: "unchanged"}).ID("retained-input")).ID("editor")
+	right := fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.AllEdges(12)}, fluidui.NewText("Properties", fluidui.TextProps{}).ID("properties-label")).ID("properties")
+	split := fluidui.NewResizable(fluidui.ResizableProps{Options: fluidui.ResizableOptions{Vertical: vertical, WithHandle: true, Panels: map[string]fluidui.ResizablePanelOptions{"editor": {Size: 50, MinSize: 20, MaxSize: 80, Collapsible: true}, "properties": {Size: 50, MinSize: 20}}}, OnChange: func([]fluidui.ResizablePanelSize) { changes++ }, OnCommit: func([]fluidui.ResizablePanelSize) { commits++ }}, left, right).ID("split").WithBounds(fluidui.Rect{X: 20, Y: 20, W: 480, H: 280})
 	if err := app.AddTree(split); err != nil {
 		t.Fatal(err)
 	}

@@ -20,7 +20,7 @@ the widget whose ID is `parent`.
 func dockWorkspaceExample(u *fluidui.UI, parent string) error {
 	// Each panel's content is an ordinary element.
 	pad := func(id, text string) fluidui.Element {
-		return fluidui.NewFlex(id, fluidui.FlexStyle{Padding: fluidui.AllEdges(12)}, fluidui.NewText(id+"-text", text, fluidui.TextProps{}))
+		return fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.AllEdges(12)}, fluidui.NewText(text, fluidui.TextProps{}).ID(id+"-text")).ID(id)
 	}
 	ws, err := fluidui.NewWorkspace([]fluidui.DockPanel{
 		{ID: "files", Title: "Files", Icon: lucide.Folder, Content: pad("files-body", "main.go, notes.md")},

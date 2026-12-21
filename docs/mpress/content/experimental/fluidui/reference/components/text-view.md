@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func textViewExample() fluidui.Element {
-	return fluidui.NewTextView("server", fluidui.TextViewOptions{
+	return fluidui.NewTextView(fluidui.TextViewOptions{
 		Text: `package main
 
 import (
@@ -33,7 +33,7 @@ func main() {
 		Language:    syntax.Go,
 		LineNumbers: true,
 		Flex:        &fluidui.FlexStyle{Height: fluidui.Px(270)},
-	})
+	}).ID("server")
 }
 ```
 
@@ -42,7 +42,7 @@ func main() {
 ### NewTextView
 
 ```go
-func NewTextView(id string, options TextViewOptions) Element
+func NewTextView(options TextViewOptions) Element
 ```
 
 NewTextView is a read-only, scrolling text document. Options.ID is replaced by id. Use Into to reach its \*TextView.

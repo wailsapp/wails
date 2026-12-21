@@ -13,16 +13,16 @@ import (
 
 func ExampleContent() {
 	notes := func() fluidui.Element {
-		return fluidui.FlexColumn("root",
-			fluidui.Text("title", "Notes").FontSize(24).Weight(600),
-			fluidui.Textarea("note").Placeholder("Write something").Fluid().Grow(1),
-		).Padding(24).Gap(12)
+		return fluidui.FlexColumn(
+			fluidui.Text("Notes").ID("title").FontSize(24).Weight(600),
+			fluidui.Textarea().ID("note").Placeholder("Write something").Fluid().Grow(1),
+		).ID("root").Padding(24).Gap(12)
 	}
 	app := application.New(application.Options{
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 800, Height: 600,
 		Content: window.Content(notes, window.Skin(skins.Australis)),
 	})
@@ -33,10 +33,10 @@ func ExampleContent() {
 
 // A second window is a second call.
 func ExampleContent_secondWindow() {
-	content := func() fluidui.Element { return fluidui.Text("hello", "Hello") }
+	content := func() fluidui.Element { return fluidui.Text("Hello").ID("hello") }
 	app := application.New(application.Options{Name: "Main"})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Main", Content: window.Content(content)})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Inspector", Width: 320, Height: 480, Content: window.Content(content)})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Main", Content: window.Content(content)})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Inspector", Width: 320, Height: 480, Content: window.Content(content)})
 	if err := app.Run(); err != nil {
 		log.Fatal(err)
 	}

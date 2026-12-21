@@ -108,7 +108,7 @@ func (e *Editor) mountTimeline() error {
 	t.element = &timelineElement{e: e}
 	label := "Timeline of recorded events, actions and property changes"
 	// Sideways pans and up and down zooms, so one gesture has to stay one of them.
-	element := fluidui.NewCustomElement(timelineLanes, t.element, fluidui.CustomElementOptions{Focusable: true, KeepWheelAxis: true, Accessibility: &fluidui.AccessibilityOptions{Label: &label}})
+	element := fluidui.NewCustomElement(t.element, fluidui.CustomElementOptions{Focusable: true, KeepWheelAxis: true, Accessibility: &fluidui.AccessibilityOptions{Label: &label}}).ID(timelineLanes)
 	// A custom element takes an absolute place only from a flex parent, and a panel is not one.
 	if err := e.add(&fluidui.Widget{ID: timelineBox, Parent: host, Kind: fluidui.FlexKind, Flex: absolute(0, 0, 4, 4)}); err != nil {
 		return err

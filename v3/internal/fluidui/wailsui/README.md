@@ -187,7 +187,7 @@ texture from the surviving session and verifies both cleanup callbacks.
 
 ### System browser controls
 
-`fluidui.NewSystemWebView("preview", fluidui.SystemWebViewProps{HTML: "<p>Preview</p>"})`
+`fluidui.NewSystemWebView(fluidui.SystemWebViewProps{HTML: "<p>Preview</p>"}).ID("preview")`
 adds a real WebView2, WKWebView or WebKitGTK6 child to retained layout. FluidUI
 windows provide `Session.WebViews` automatically; custom sessions set it to their
 UI. `UI.SetSystemWebViewContent` changes the document while preserving the native

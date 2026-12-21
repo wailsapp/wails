@@ -24,8 +24,13 @@ type RadioGroupProps struct {
 
 // NewRadioGroup gives every option a radio control and a readable label. Group
 // state and keyboard navigation use the existing radio interaction model.
-func NewRadioGroup(id string, props RadioGroupProps) Element {
-	group := FlexColumn(id).Gap(12)
+func NewRadioGroup(props RadioGroupProps) Element {
+	return idNewRadioGroup(placeholderID(), props)
+}
+
+// idNewRadioGroup is NewRadioGroup with the ID it is given.
+func idNewRadioGroup(id string, props RadioGroupProps) Element {
+	group := idFlexColumn(id).Gap(12)
 	group.err = validateChoices(props.Options, nonemptyChoice(props.Value), false)
 	group.Widget.Disabled = props.Disabled
 	group.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityRadioGroup}
@@ -33,7 +38,7 @@ func NewRadioGroup(id string, props RadioGroupProps) Element {
 		choiceID := id + "::" + option.Value
 		radio := &Widget{ID: choiceID, Kind: RadioKind, Group: id, Choice: option.Value, Checked: option.Value == props.Value,
 			Accessibility: &AccessibilityOptions{LabelledBy: []string{choiceID + "::label"}}, Disabled: option.Disabled, Bounds: Rect{W: 16, H: 16}, OnEvent: elementValue(Change, props.OnChange)}
-		label := NewLabel(choiceID+"::label", option.Text).Grow(1).Height(Px(22))
+		label := idNewLabel(choiceID+"::label", option.Text).Grow(1).Height(Px(22))
 		label.Widget.component = &componentHooks{pointer: func(ui *UI, label *Widget, phase pointerPhase, x, y float64) bool {
 			if !ui.worldBounds(label).Contains(x, y) || !ui.pointVisible(label, x, y) {
 				return false
@@ -44,7 +49,7 @@ func NewRadioGroup(id string, props RadioGroupProps) Element {
 			}
 			return true
 		}}
-		row := FlexRow(choiceID+"::row", Element{Widget: radio}, label).Align(AlignCenter).Gap(8)
+		row := idFlexRow(choiceID+"::row", Element{Widget: radio}, label).Align(AlignCenter).Gap(8)
 		row.Widget.Disabled = option.Disabled
 		group = group.WithChildren(row)
 	}
@@ -73,7 +78,12 @@ type TabsProps struct {
 
 // NewTabs retains every panel, so edits survive switching tabs. Empty Value
 // selects the first enabled tab. Hidden panels leave layout and hit testing.
-func NewTabs(id string, props TabsProps) Element {
+func NewTabs(props TabsProps) Element {
+	return idNewTabs(placeholderID(), props)
+}
+
+// idNewTabs is NewTabs with the ID it is given.
+func idNewTabs(id string, props TabsProps) Element {
 	selected := props.Value
 	if selected == "" {
 		for _, item := range props.Items {
@@ -83,7 +93,7 @@ func NewTabs(id string, props TabsProps) Element {
 			}
 		}
 	}
-	root := FlexColumn(id).Gap(8)
+	root := idFlexColumn(id).Gap(8)
 	root.Widget.Kind = TabsKind
 	root.Widget.Tabs = &TabsOptions{Value: selected, Orientation: props.Orientation, ActivationMode: props.ActivationMode}
 	root.Widget.OnEvent = elementValue(Change, props.OnChange)
@@ -92,7 +102,7 @@ func NewTabs(id string, props TabsProps) Element {
 		choices[i] = Choice{Value: item.Value, Text: item.Text, Disabled: item.Disabled}
 	}
 	root.err = validateChoices(choices, nonemptyChoice(props.Value), false)
-	list := FlexRow(id + "::list").Padding(3).Align(AlignCenter).AlignSelf(AlignStretch)
+	list := idFlexRow(id + "::list").Padding(3).Align(AlignCenter).AlignSelf(AlignStretch)
 	list.Widget.Kind, list.Widget.Variant = TabsListKind, props.Variant
 	if props.Orientation == TabsVertical {
 		list.Widget.Flex.AlignItems = AlignStretch
@@ -101,13 +111,13 @@ func NewTabs(id string, props TabsProps) Element {
 	for _, item := range props.Items {
 		trigger := &Widget{ID: id + "::tab:" + item.Value, Kind: TabKind, Group: id, Choice: item.Value, Text: item.Text,
 			Checked: item.Value == selected, Disabled: item.Disabled, Variant: props.Variant, Icons: item.Icons, Flex: &FlexStyle{Grow: 1}}
-		panel := FlexColumn(id+"::panel:"+item.Value, item.Children...).Gap(8)
+		panel := idFlexColumn(id+"::panel:"+item.Value, item.Children...).Gap(8)
 		panel.Widget.Kind, panel.Widget.Choice = TabsContentKind, item.Value
 		list = list.WithChildren(Element{Widget: trigger})
 		root = root.WithChildren(panel)
 	}
 	if len(props.Toolbar) > 0 {
-		toolbar := FlexRow(id+"::toolbar", props.Toolbar...).Gap(2).Align(AlignCenter)
+		toolbar := idFlexRow(id+"::toolbar", props.Toolbar...).Gap(2).Align(AlignCenter)
 		toolbar.Widget.Flex.NoShrink = true
 		toolbar.Widget.Flex.Margin.Left = 8
 		list = list.WithChildren(toolbar)
@@ -133,8 +143,13 @@ type AccordionProps struct {
 
 // NewAccordion composes real content children below each trigger. Closed
 // content stays retained but consumes no layout space.
-func NewAccordion(id string, props AccordionProps) Element {
-	root := FlexColumn(id)
+func NewAccordion(props AccordionProps) Element {
+	return idNewAccordion(placeholderID(), props)
+}
+
+// idNewAccordion is NewAccordion with the ID it is given.
+func idNewAccordion(id string, props AccordionProps) Element {
+	root := idFlexColumn(id)
 	choices := make([]Choice, len(props.Items))
 	for i, item := range props.Items {
 		choices[i] = Choice{Value: item.Value, Text: item.Title, Disabled: item.Disabled}
@@ -164,15 +179,15 @@ func NewAccordion(id string, props AccordionProps) Element {
 				}
 			}
 		}
-		content := NewFlex(itemID+"::content", FlexStyle{Direction: Column, Gap: 8, Padding: Edges{Bottom: 16}})
+		content := idNewFlex(itemID+"::content", FlexStyle{Direction: Column, Gap: 8, Padding: Edges{Bottom: 16}})
 		if item.Description != "" {
-			content = content.WithChildren(Text(itemID+"::description", item.Description))
+			content = content.WithChildren(idText(itemID+"::description", item.Description))
 		}
 		content = content.WithChildren(item.Children...)
 		content.Widget.Hidden = !trigger.Checked
 		triggers, contents = append(triggers, trigger), append(contents, content.Widget)
-		root = root.WithChildren(FlexColumn(itemID, Element{Widget: trigger}, content,
-			NewSeparator(itemID+"::separator").Height(Px(1))))
+		root = root.WithChildren(idFlexColumn(itemID, Element{Widget: trigger}, content,
+			idNewSeparator(itemID+"::separator").Height(Px(1))))
 	}
 	root.Widget.component = &componentHooks{beforeLayout: func(_ *UI, w *Widget) {
 		// Items stack top to bottom. A caller's WithFlex replaces the style
@@ -196,8 +211,13 @@ type ToggleGroupProps struct {
 	OnChange func([]string)
 }
 
-func NewToggleGroup(id string, props ToggleGroupProps) Element {
-	group := FlexRow(id)
+func NewToggleGroup(props ToggleGroupProps) Element {
+	return idNewToggleGroup(placeholderID(), props)
+}
+
+// idNewToggleGroup is NewToggleGroup with the ID it is given.
+func idNewToggleGroup(id string, props ToggleGroupProps) Element {
+	group := idFlexRow(id)
 	if props.Spaced {
 		group = group.Gap(4)
 	}
@@ -230,8 +250,13 @@ type PaginationProps struct {
 	OnChange    func(int)
 }
 
-func NewPagination(id string, props PaginationProps) Element {
-	root := FlexRow(id).Gap(4)
+func NewPagination(props PaginationProps) Element {
+	return idNewPagination(placeholderID(), props)
+}
+
+// idNewPagination is NewPagination with the ID it is given.
+func idNewPagination(id string, props PaginationProps) Element {
+	root := idFlexRow(id).Gap(4)
 	page := props.Page
 	if page == 0 {
 		page = 1
@@ -265,8 +290,13 @@ type BreadcrumbProps struct {
 	OnNavigate func(string)
 }
 
-func NewBreadcrumb(id string, props BreadcrumbProps) Element {
-	root := FlexRow(id).Gap(10).Align(AlignCenter)
+func NewBreadcrumb(props BreadcrumbProps) Element {
+	return idNewBreadcrumb(placeholderID(), props)
+}
+
+// idNewBreadcrumb is NewBreadcrumb with the ID it is given.
+func idNewBreadcrumb(id string, props BreadcrumbProps) Element {
+	root := idFlexRow(id).Gap(10).Align(AlignCenter)
 	choices := make([]Choice, len(props.Items))
 	var selected []string
 	for i, item := range props.Items {
@@ -278,7 +308,7 @@ func NewBreadcrumb(id string, props BreadcrumbProps) Element {
 	root.err = validateChoices(choices, selected, false)
 	for i, item := range props.Items {
 		if i > 0 {
-			root = root.WithChildren(Text(id+"::separator:"+strconv.Itoa(i), "›"))
+			root = root.WithChildren(idText(id+"::separator:"+strconv.Itoa(i), "›"))
 		}
 		w := &Widget{ID: id + "::" + item.Value, Kind: BreadcrumbKind, Text: item.Text, Choice: item.Value, Checked: item.Current}
 		w.OnEvent = elementAction(Click, func() {

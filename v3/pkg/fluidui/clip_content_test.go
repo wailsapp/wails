@@ -19,13 +19,13 @@ func clips(ops []paintOp) []paintOp {
 }
 
 func childFill(id string) fluidui.Element {
-	return fluidui.FlexColumn(id).Fluid().Height(fluidui.Px(60)).Background(fluidui.Solid(scarlet))
+	return fluidui.FlexColumn().ID(id).Fluid().Height(fluidui.Px(60)).Background(fluidui.Solid(scarlet))
 }
 
 // Nothing is clipped unless it is asked for, whatever the corners are.
 func TestABackgroundDoesNotClip(t *testing.T) {
 	for _, l := range looks() {
-		_, ops := painted(t, l, page(fluidui.Card("panel", childFill("child")).Size(300, 200).Background(fluidui.Solid(scarlet)).Radius(20)))
+		_, ops := painted(t, l, page(fluidui.Card(childFill("child")).ID("panel").Size(300, 200).Background(fluidui.Solid(scarlet)).Radius(20)))
 		if got := clips(ops); len(got) != 0 {
 			t.Fatalf("%s: %+v", l.name, got)
 		}
@@ -84,17 +84,17 @@ func TestClipContentClipsChildrenToThePanel(t *testing.T) {
 
 func TestClipContentFollowsTheApplicationsCorners(t *testing.T) {
 	for _, l := range looks() {
-		view, ops := painted(t, l, page(fluidui.Card("panel", childFill("child")).Size(300, 200).Radius(20).Border(3, fluidui.Solid(scarlet)).ClipContent()))
+		view, ops := painted(t, l, page(fluidui.Card(childFill("child")).ID("panel").Size(300, 200).Radius(20).Border(3, fluidui.Solid(scarlet)).ClipContent()))
 		b := panelBounds(t, view, "panel")
 		if got := clips(ops); len(got) != 1 || got[0].bounds != b.Inset(3) || got[0].radius != 17 {
 			t.Fatalf("%s: %+v", l.name, got)
 		}
-		view, ops = painted(t, l, page(fluidui.FlexColumn("box", childFill("child")).Size(300, 200).Radius(20).ClipContent()))
+		view, ops = painted(t, l, page(fluidui.FlexColumn(childFill("child")).ID("box").Size(300, 200).Radius(20).ClipContent()))
 		b = panelBounds(t, view, "box")
 		if got := clips(ops); len(got) != 1 || got[0].bounds != b || got[0].radius != 20 {
 			t.Fatalf("%s: %+v", l.name, got)
 		}
-		view, ops = painted(t, l, page(fluidui.FlexColumn("box", childFill("child")).Size(300, 200).ClipContent()))
+		view, ops = painted(t, l, page(fluidui.FlexColumn(childFill("child")).ID("box").Size(300, 200).ClipContent()))
 		b = panelBounds(t, view, "box")
 		if got := clips(ops); len(got) != 1 || got[0].bounds != b || got[0].radius != 0 {
 			t.Fatalf("%s: %+v", l.name, got)
@@ -104,8 +104,8 @@ func TestClipContentFollowsTheApplicationsCorners(t *testing.T) {
 
 func TestClipsNest(t *testing.T) {
 	l := looks()[0]
-	inner := fluidui.Card("inner", fluidui.Text("deep", "Hello")).Fluid().Height(fluidui.Px(100)).ClipContent()
-	_, ops := painted(t, l, page(fluidui.Card("outer", inner).Size(300, 200).ClipContent()))
+	inner := fluidui.Card(fluidui.Text("Hello").ID("deep")).ID("inner").Fluid().Height(fluidui.Px(100)).ClipContent()
+	_, ops := painted(t, l, page(fluidui.Card(inner).ID("outer").Size(300, 200).ClipContent()))
 	got := clips(ops)
 	if len(got) != 2 || got[1].depth != 1 {
 		t.Fatalf("%+v", got)
@@ -119,8 +119,8 @@ func TestClipsNest(t *testing.T) {
 func clipScene(t *testing.T, card func(fluidui.Element) fluidui.Element, wrap func(fluidui.Element) fluidui.Element) (*fluidui.UI, *int, fluidui.Rect) {
 	t.Helper()
 	clicks := 0
-	child := fluidui.NewButton("child", "Child", fluidui.ButtonProps{}).OnClick(func() { clicks++ }).Fluid().Height(fluidui.Px(200))
-	e := card(fluidui.FlexColumn("panel", child).Size(300, 200).Radius(40).Background(fluidui.Solid(scarlet)))
+	child := fluidui.NewButton("Child", fluidui.ButtonProps{}).ID("child").OnClick(func() { clicks++ }).Fluid().Height(fluidui.Px(200))
+	e := card(fluidui.FlexColumn(child).ID("panel").Size(300, 200).Radius(40).Background(fluidui.Solid(scarlet)))
 	root := page(e)
 	if wrap != nil {
 		root = wrap(e)
@@ -162,7 +162,7 @@ func TestAClickOnAClippedCornerMissesTheChild(t *testing.T) {
 func overlayScene(t *testing.T, panel func(...fluidui.Element) fluidui.Element) (*fluidui.UI, *int, fluidui.Rect) {
 	t.Helper()
 	clicks := 0
-	child := fluidui.NewButton("child", "Child", fluidui.ButtonProps{}).OnClick(func() { clicks++ }).
+	child := fluidui.NewButton("Child", fluidui.ButtonProps{}).ID("child").OnClick(func() { clicks++ }).
 		WithBounds(fluidui.Rect{X: -500, Y: -500, W: 2000, H: 2000}).WithFlex(fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(-500), Top: fluidui.Px(-500), Width: fluidui.Px(2000), Height: fluidui.Px(2000)})
 	view, _ := painted(t, looks()[2], page(panel(child).Radius(40).ClipContent()))
 	b, c := panelBounds(t, view, "panel"), panelBounds(t, view, "child")
@@ -173,11 +173,15 @@ func overlayScene(t *testing.T, panel func(...fluidui.Element) fluidui.Element) 
 }
 
 var overlays = map[string]func(...fluidui.Element) fluidui.Element{
-	"dialog": func(children ...fluidui.Element) fluidui.Element { return fluidui.Dialog("panel", children...).Open() },
-	"popover": func(children ...fluidui.Element) fluidui.Element {
-		return fluidui.Popover("panel", children...).Open().Size(300, 200)
+	"dialog": func(children ...fluidui.Element) fluidui.Element {
+		return fluidui.Dialog(children...).ID("panel").Open()
 	},
-	"sheet": func(children ...fluidui.Element) fluidui.Element { return fluidui.Sheet("panel", children...).Open() },
+	"popover": func(children ...fluidui.Element) fluidui.Element {
+		return fluidui.Popover(children...).ID("panel").Open().Size(300, 200)
+	},
+	"sheet": func(children ...fluidui.Element) fluidui.Element {
+		return fluidui.Sheet(children...).ID("panel").Open()
+	},
 }
 
 // An overlay escapes the clips around it, but its own clip still holds.
@@ -265,8 +269,8 @@ func TestAClippedCornerMovesWithATransform(t *testing.T) {
 
 func TestAClippedCornerScrollsWithItsContent(t *testing.T) {
 	wrap := func(e fluidui.Element) fluidui.Element {
-		spacer := fluidui.FlexColumn("spacer").Fluid().Height(fluidui.Px(100)).NoShrink()
-		return fluidui.FlexColumn("root", fluidui.ScrollArea("area", fluidui.FlexColumn("content", spacer, e, fluidui.FlexColumn("tail").Fluid().Height(fluidui.Px(900)).NoShrink()).Fluid()).Size(320, 400).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(320), Height: fluidui.Px(400)})).Size(900, 700)
+		spacer := fluidui.FlexColumn().ID("spacer").Fluid().Height(fluidui.Px(100)).NoShrink()
+		return fluidui.FlexColumn(fluidui.ScrollArea(fluidui.FlexColumn(spacer, e, fluidui.FlexColumn().ID("tail").Fluid().Height(fluidui.Px(900)).NoShrink()).ID("content").Fluid()).ID("area").Size(320, 400).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(320), Height: fluidui.Px(400)})).ID("root").Size(900, 700)
 	}
 	view, clicks, b := clipScene(t, func(e fluidui.Element) fluidui.Element { return e.ClipContent() }, wrap)
 	if err := view.ScrollTo("area", 0, 60); err != nil {
@@ -291,7 +295,7 @@ func TestAClippedCornerScrollsWithItsContent(t *testing.T) {
 
 // The clip is paint and input. What a screen reader is told does not change.
 func TestClipContentLeavesTheAccessibilityTreeAlone(t *testing.T) {
-	view, _ := painted(t, looks()[0], page(fluidui.Card("panel", fluidui.Button("child", "Child").Fluid().Height(fluidui.Px(300))).Size(300, 200).Radius(40)))
+	view, _ := painted(t, looks()[0], page(fluidui.Card(fluidui.Button("Child").ID("child").Fluid().Height(fluidui.Px(300))).ID("panel").Size(300, 200).Radius(40)))
 	before := view.AccessibilityTree()
 	w, _ := view.Lookup("panel")
 	w.ClipContent = true
@@ -304,7 +308,7 @@ func TestClipContentLeavesTheAccessibilityTreeAlone(t *testing.T) {
 // A view's clip goes through the compound shell as its surface does.
 func TestADialogKeepsClipContent(t *testing.T) {
 	l := looks()[0]
-	view, ops := painted(t, l, page(fluidui.Dialog("panel", fluidui.Text("t", "Hello")).Title("Title").Open().ClipContent()))
+	view, ops := painted(t, l, page(fluidui.Dialog(fluidui.Text("Hello").ID("t")).ID("panel").Title("Title").Open().ClipContent()))
 	w, ok := view.Lookup("panel")
 	if !ok || !w.ClipContent {
 		t.Fatal("the shell lost it")

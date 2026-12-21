@@ -16,13 +16,13 @@ type presenceLab struct {
 func newPresenceLab(a *app) *presenceLab { return &presenceLab{app: a} }
 
 func (p *presenceLab) section() fluidui.Element {
-	list := fluidui.NewFlex("presence-list", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 7})
+	list := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 7}).ID("presence-list")
 	buttons := row("presence-buttons",
-		fluidui.Button("presence-add", "Add item").OnClick(func() { p.add() }),
-		fluidui.Button("presence-remove", "Remove last").OnClick(func() { p.removeLast() }),
-		fluidui.Button("presence-reset", "Reset list").OnClick(func() { p.reset() }),
+		fluidui.Button("Add item").ID("presence-add").OnClick(func() { p.add() }),
+		fluidui.Button("Remove last").ID("presence-remove").OnClick(func() { p.removeLast() }),
+		fluidui.Button("Reset list").ID("presence-reset").OnClick(func() { p.reset() }),
 	)
-	count := fluidui.Text("presence-count", "0 toast rows").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	count := fluidui.Text("0 toast rows").ID("presence-count").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	return p.app.sectionElement("presence-panel", "Presence and exits", "RemoveAnimated keeps an exiting subtree painted but inert, then detaches it. AddChildTree mounts new rows under the live list.", buttons, list, count)
 }
 
@@ -39,10 +39,10 @@ func (p *presenceLab) reset() {
 func (p *presenceLab) add() {
 	id := fmt.Sprintf("presence-row-%d", p.next)
 	p.next++
-	row := fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, Height: fluidui.Px(42), Padding: fluidui.AllEdges(8), NoShrink: true},
-		fluidui.NewText(id+"::copy", fmt.Sprintf("Toast %02d · mounted with a spring, exits with a wipe of opacity.", p.next), fluidui.TextProps{Truncate: true}),
-		fluidui.Button(id+"::remove", "Remove").OnClick(func() { p.dismiss(id) }),
-	)
+	row := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, Height: fluidui.Px(42), Padding: fluidui.AllEdges(8), NoShrink: true},
+		fluidui.NewText(fmt.Sprintf("Toast %02d · mounted with a spring, exits with a wipe of opacity.", p.next), fluidui.TextProps{Truncate: true}).ID(id+"::copy"),
+		fluidui.Button("Remove").ID(id+"::remove").OnClick(func() { p.dismiss(id) }),
+	).ID(id)
 	row.Widget.Motion = &fluidui.MotionSpec{
 		Initial:    animations.NewProps().WithOpacity(0).WithY(-10),
 		Animate:    animations.NewProps().WithOpacity(1),

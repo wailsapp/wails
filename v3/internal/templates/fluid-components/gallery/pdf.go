@@ -19,7 +19,7 @@ func SamplePDF() []byte { return samplePDF }
 func (d *Demo) pdfSection() fluidui.Element {
 	var viewer fluidui.Element
 	if pdf, err := fluidui.NewPDFViewerFromBytes("catalogue-pdf", samplePDF, fluidui.PDFViewerProps{Label: "Sample document", FitWidth: true}); err != nil {
-		viewer = fluidui.NewText("catalogue-pdf-error", err.Error(), fluidui.TextProps{Truncate: true})
+		viewer = fluidui.NewText(err.Error(), fluidui.TextProps{Truncate: true}).ID("catalogue-pdf-error")
 	} else {
 		viewer = pdf.Element.WithWidth(fluidui.Percent(100)).WithHeight(fluidui.Px(540))
 	}

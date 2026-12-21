@@ -93,12 +93,17 @@ type VirtualGrid struct {
 
 // AddVirtualGrid adds a responsive, virtualised card grid.
 func (ui *UI) AddVirtualGrid(o VirtualGridOptions) (*VirtualGrid, error) {
-	return addMounted[*VirtualGrid](ui, NewVirtualGrid(o.ID, o))
+	return addMounted[*VirtualGrid](ui, idNewVirtualGrid(o.ID, o))
 }
 
 // NewVirtualGrid is a responsive grid that paints only the visible cards.
 // Options.ID is replaced by id. Use Into to reach its *VirtualGrid.
-func NewVirtualGrid(id string, o VirtualGridOptions) Element {
+func NewVirtualGrid(o VirtualGridOptions) Element {
+	return idNewVirtualGrid(placeholderID(), o)
+}
+
+// idNewVirtualGrid is NewVirtualGrid with the ID it is given.
+func idNewVirtualGrid(id string, o VirtualGridOptions) Element {
 	minWidth, itemHeight, gap := o.MinItemWidth, o.ItemHeight, o.Gap
 	if minWidth == 0 {
 		minWidth = 180
@@ -129,9 +134,9 @@ func NewVirtualGrid(id string, o VirtualGridOptions) Element {
 	g := &VirtualGrid{accessibleLabel: o.AccessibleLabel, ui: unmounted, items: items, ids: ids, columns: 1, baseMinWidth: minWidth, baseItemHeight: itemHeight, fixedItemSize: o.FixedItemSize, gap: gap,
 		paint: o.Paint, background: o.Background, onSelect: o.OnSelect, onActivate: o.OnActivate, onHover: o.OnHover,
 		onKey: o.OnKey, onPress: o.OnPress, empty: empty, family: o.FontFamily}
-	content := NewCustom(id+"::items", g.paintItems)
+	content := idNewCustom(id+"::items", g.paintItems)
 	g.content = content.Widget
-	root := ScrollArea(id, content)
+	root := idScrollArea(id, content)
 	g.root = root.Widget
 	g.root.StateProvider = g
 	g.root.Parent = o.Parent

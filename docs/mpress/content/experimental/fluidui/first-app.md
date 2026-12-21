@@ -1,14 +1,125 @@
 ---
-title: "Your first app"
-description: "What the fluid-starter template is, line by line: an application, a window, and an interface that is a Go function."
+title: "Quick start"
+description: "Build the fluid-starter application a piece at a time: a Wails application, a FluidUI window, a layout, state, and an action."
 slug: "experimental/fluidui/first-app"
 sourcePath: "experimental/fluidui/first-app.md"
 ---
 
-This is all of `main.go`:
+If you have written a Wails application, you know most of this already. FluidUI changes
+what goes in the window, not the application around it. This page builds the
+`fluid-starter` application one piece at a time, and says what each line does.
+
+`wails3 init -n hello -t fluid-starter` gives you the finished `main.go`. To follow
+along, empty `main` and add each piece as you read.
+
+## The application
+
+```go
+app := application.New(application.Options{
+	Name: "hello",
+	Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+})
+if err := app.Run(); err != nil {
+	log.Fatal(err)
+}
+```
+
+- `application.New` and `app.Run` are the same as in any Wails application. Menus,
+  dialogs, services and events all work as they always have.
+- `Assets` is not set. A FluidUI window draws its widgets itself, so there is no web
+  frontend to serve.
+- The `Mac` line asks macOS to quit when the last window closes. Windows and Linux do
+  that anyway.
+
+## A window
+
+Before `app.Run`, ask for a window:
+
+```go
+app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+	Title: "hello", Width: 420, Height: 220,
+	Content: window.Content(func() fluidui.Element {
+		return fluidui.Text("Who are you?")
+	}),
+})
+```
+
+- `NewFluidUIWindow` takes the place of `NewWithOptions`. Its options are the ones you
+  know from `WebviewWindowOptions`, less those that only make sense for a web page.
+- `Content` replaces `URL`. It is a function that returns what the window shows.
+  `window.Content` runs it once, for each window, before the first frame.
+- `fluidui.Text` is an element: one widget, here a line of text.
+
+Run `wails3 dev`, and the window opens with the question in it.
+
+## A layout
+
+Replace the `Text` with a column of three widgets:
+
+```go
+return fluidui.FlexColumn(
+	fluidui.Text("Who are you?").FontSize(24).Weight(600),
+	fluidui.Input().Placeholder("Your name").Fluid(),
+	fluidui.Button("Greet"),
+).Padding(24).Gap(12)
+```
+
+- Each constructor takes what the widget shows, and returns an `Element`.
+- Methods on an element set how it looks and behaves, and return it, so they chain.
+  `FontSize` and `Weight` style the text, `Placeholder` is the empty field's hint, and
+  `Fluid` makes the field as wide as the column.
+- Layout is flexbox. `FlexColumn` stacks its children, `Padding` keeps them in from the
+  edges and `Gap` spaces them.
+
+Save, and `wails3 dev` rebuilds the application with the field and the button.
+
+## State
+
+The field does not do anything yet. At the top of `main`, make two properties:
+
+```go
+name, greeting := fluidui.NewProperty(""), fluidui.NewProperty("Who are you?")
+```
+
+Then bind the heading and the field to them:
+
+```go
+fluidui.Text("").BindText(greeting).FontSize(24).Weight(600),
+fluidui.Input().Placeholder("Your name").BindValue(name).Fluid(),
+```
+
+- A `fluidui.Property` holds a value, and whatever is bound to it follows it. It is safe
+  to use from any goroutine. Your state stays in Go: there are no generated bindings and
+  no JavaScript to keep in step.
+- `BindText` is one way: when `greeting` changes, the heading does. The heading's own
+  text is now empty, because the property gives it one.
+- `BindValue` is both ways: typing changes `name`, and setting `name` changes the field.
+
+## An action
+
+Give the button something to do:
+
+```go
+fluidui.Button("Greet").Do(func() error {
+	greeting.Set("Hello, " + name.Get())
+	return nil
+}),
+```
+
+- `Do` runs its function when the button is pressed. It runs off the UI thread, one
+  action at a time in the order they happened, so it can be slow without freezing the
+  window.
+- Setting a property updates what is bound to it, from an action or from anywhere else.
+- An error you return is shown to the user.
+
+Type a name and press **Greet**.
+
+## The whole file
+
+This is `main.go` as `wails3 init` makes it. The function that builds the content has
+a name, `hello`, and is passed to `window.Content`:
 
 <!-- compile: hello -->
-@explained
 ```go
 package main
 
@@ -21,68 +132,33 @@ import (
 )
 
 func main() {
-	name, greeting := fluidui.NewProperty(""), fluidui.NewProperty("Who are you?") // (1)
-	hello := func() fluidui.Element { // (2)
-		return fluidui.FlexColumn("root", // (3)
-			fluidui.Text("greeting", "").BindText(greeting).FontSize(24).Weight(600), // (4)
-			fluidui.Input("name").Placeholder("Your name").BindValue(name).Fluid(), // (5)
-			fluidui.Button("greet", "Greet").Do(func() error { // (6)
-				greeting.Set("Hello, " + name.Get()) // (7)
+	name, greeting := fluidui.NewProperty(""), fluidui.NewProperty("Who are you?")
+	hello := func() fluidui.Element {
+		return fluidui.FlexColumn(
+			fluidui.Text("").BindText(greeting).FontSize(24).Weight(600),
+			fluidui.Input().Placeholder("Your name").BindValue(name).Fluid(),
+			fluidui.Button("Greet").Do(func() error {
+				greeting.Set("Hello, " + name.Get())
 				return nil
 			}),
 		).Padding(24).Gap(12)
 	}
 
-	app := application.New(application.Options{ // (8)
+	app := application.New(application.Options{
 		Name: "hello",
-		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true}, // (9)
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{ // (10)
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "hello", Width: 420, Height: 220,
-		Content: window.Content(hello), // (11)
+		Content: window.Content(hello),
 	})
-	if err := app.Run(); err != nil { // (12)
+	if err := app.Run(); err != nil {
 		log.Fatal(err)
 	}
 }
 ```
 
-(1) A `fluidui.Property` is state. It is safe to use from any goroutine, and whatever is bound to it follows it.
-
-(2) The interface is a Go function that returns an `Element`.
-
-(3) Every widget is an `Element`: a constructor that takes an ID, then chained modifiers. Layout is flexbox.
-
-(4) `BindText` shows `greeting`, one way: when it changes, the heading does.
-
-(5) `BindValue` connects the input to `name` both ways.
-
-(6) `Do` runs its function when the button is pressed, in a queue and off the UI thread, so it can take as long as it likes.
-
-(7) Setting a property, from there or anywhere, updates the window.
-
-(8) `application.New` makes the application, which owns everything that is not a window's content: its name, menus, dialogs, services and events.
-
-(9) On macOS an application stays running when its last window closes, unless it asks not to, and this line asks. Windows and Linux quit by themselves.
-
-(10) `app.Window` is where windows come from, so `NewFluidWindow` asks for one, with its title and size.
-
-(11) `window.Content` is what the window shows: the element your function returns. It runs once, for each window, before the first frame.
-
-(12) `app.Run` starts the application and returns when it quits.
-@end
-
-## Read the numbered notes
-
-Point to a numbered line, or focus it, to see its note beside it.
-
 @image{light="/assets/fluidui/greeted-light.webp" dark="/assets/fluidui/greeted-dark.webp" alt="The starter application after typing Ada Lovelace and pressing Greet: the heading says Hello, Ada Lovelace" expand}
-
-## How it fits into Wails
-
-This is a normal Wails application. If you are new to Wails, the last ten lines are all
-there is to it. A web Wails application is the same, with `app.Window.NewWithOptions` for
-a window that shows a page instead.
 
 ## Change it and rebuild
 
@@ -91,18 +167,38 @@ and restarts the application, and your name is still in the field: the build tha
 running hands its state to the one that replaces it. If it does not compile, the error
 appears in the terminal and the application stays open until you fix it.
 
-## What a rebuild keeps
+Your name came back because binding the field gave its property a name, and a property
+with a name is kept. Name a property that nothing binds with `Named`, as in
+`fluidui.NewProperty(0).Named("count")`, and it comes back too. Change a property's
+starting value in the code, such as the `""` in `fluidui.NewProperty("")`, and the new one
+shows instead. To start with nothing kept, type `n` and press Enter in the `wails3 dev`
+terminal. [Keep state across a rebuild](/experimental/fluidui/rebuild-state/) has the rest.
 
-Your name came back because binding the field gave its property a name, `name.value`,
-and a property with a name is kept. Name a property that nothing binds with `Named`, as in `fluidui.NewProperty(0).Named("count")`, and it
-comes back too. Change a property's starting value in the code, such as the `""` in
-`fluidui.NewProperty("")`, and the new one shows instead. To start with nothing kept, type `n`
-and press Enter in the `wails3 dev` terminal. [Keep state across a rebuild](/experimental/fluidui/rebuild-state/)
-has the rest.
+## Give an element an ID
+
+Nothing in this application has an ID, and it needs none. A window names each widget by
+its place, such as `@flex1/input1` for the first field in the first column. Give an
+element an ID with `ID` when something has to find it again:
+
+- your code, through `Focus`, `Lookup`, `ScrollTo` and the other `UI` methods;
+- another element: `Trigger`, `CloseTarget` and `For` name what they open, close or label;
+- an AI agent or a test, which acts on widgets by ID;
+- a rebuild, when you move the element around. A field's place changes if you add
+  another field above it, and its text only comes back if it has an ID.
+
+Declare IDs as constants, so that a typo fails to compile rather than finding nothing:
+
+```go
+const nameField = "name"
+
+fluidui.Input().ID(nameField).Placeholder("Your name").BindValue(name).Fluid()
+```
+
+An ID is unique in its window, and may not be empty or begin with `@`.
 
 ## Find what else there is
 
-To find what else there is, ask Go:
+Ask Go:
 
 ```sh
 go doc github.com/wailsapp/wails/v3/pkg/fluidui

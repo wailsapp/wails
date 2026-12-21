@@ -71,14 +71,19 @@ type Conversation struct {
 
 // AddConversation adds a conversation to the UI, as NewConversation and AddTree do.
 func (ui *UI) AddConversation(options ConversationOptions) (*Conversation, error) {
-	return addMounted[*Conversation](ui, NewConversation(options.ID, options))
+	return addMounted[*Conversation](ui, idNewConversation(options.ID, options))
 }
 
 // NewConversation is a message history: turns with their author, avatar, status and
 // activity, which follows new messages unless the reader has scrolled away. All message
 // data is checked before anything is built. Options.ID is replaced by id. Use Into to
 // reach its *Conversation.
-func NewConversation(id string, options ConversationOptions) Element {
+func NewConversation(options ConversationOptions) Element {
+	return idNewConversation(placeholderID(), options)
+}
+
+// idNewConversation is NewConversation with the ID it is given.
+func idNewConversation(id string, options ConversationOptions) Element {
 	options.ID = id
 	if strings.TrimSpace(id) == "" {
 		return failedElement(id, fmt.Errorf("conversation requires an ID"))
@@ -99,7 +104,7 @@ func NewConversation(id string, options ConversationOptions) Element {
 		label = "Conversation"
 	}
 	c := &Conversation{}
-	scroller := NewMessageScroller(id, MessageScrollerOptions{
+	scroller := idNewMessageScroller(id, MessageScrollerOptions{
 		Parent: options.Parent, Bounds: options.Bounds, Flex: options.Flex,
 		Gap: options.Gap, Padding: options.Padding, Follow: options.Follow,
 		TailThreshold: options.TailThreshold, Messages: messages, OnChange: options.OnChange,
@@ -182,7 +187,7 @@ func conversationElement(message ConversationMessage) (Element, error) {
 			return Element{}, fmt.Errorf("message actions require a label")
 		}
 	}
-	children := []Element{NewMessage(message.ID+"::message", message.Text, MessageProps{
+	children := []Element{idNewMessage(message.ID+"::message", message.Text, MessageProps{
 		Role: message.Role, Author: message.Author, Status: message.Status, Initials: message.Initials,
 		Avatar: message.Avatar, Bubble: message.Bubble, Actions: message.Actions,
 	})}
@@ -193,7 +198,7 @@ func conversationElement(message ConversationMessage) (Element, error) {
 		}
 		children = append(children, row)
 	}
-	return NewFlex(message.ID, FlexStyle{Direction: Column, Gap: 4, Width: Percent(100), NoShrink: true}, children...), nil
+	return idNewFlex(message.ID, FlexStyle{Direction: Column, Gap: 4, Width: Percent(100), NoShrink: true}, children...), nil
 }
 
 func conversationActivityElement(messageID string, index int, activity ConversationActivity) (Element, error) {
@@ -217,7 +222,7 @@ func conversationActivityElement(messageID string, index int, activity Conversat
 	if id == "" {
 		id = fmt.Sprintf("%s::activity:%d", messageID, index)
 	}
-	indicator := NewCustom(id+"::status", func(r *Renderer, b Rect) {
+	indicator := idNewCustom(id+"::status", func(r *Renderer, b Rect) {
 		switch status {
 		case ConversationActivityRunning:
 			r.Fill(b.Inset(3), b.W/2, r.Theme.Primary)
@@ -227,12 +232,12 @@ func conversationActivityElement(messageID string, index int, activity Conversat
 			_ = r.DrawIcon(b.Inset(1), lucide.Check, IconOptions{Color: r.Theme.Primary})
 		}
 	}).WithFlex(FlexStyle{Width: Px(16), Height: Px(16), NoShrink: true})
-	lines := []Element{NewTypography(id+"::label", label, TypographyProps{Style: SmallText})}
+	lines := []Element{idNewTypography(id+"::label", label, TypographyProps{Style: SmallText})}
 	if detail != "" {
-		lines = append(lines, NewTypography(id+"::detail", detail, TypographyProps{Style: MutedText}))
+		lines = append(lines, idNewTypography(id+"::detail", detail, TypographyProps{Style: MutedText}))
 	}
-	row := NewFlex(id, FlexStyle{Direction: Row, Gap: 8, AlignItems: AlignCenter, Width: Percent(100), NoShrink: true},
-		indicator, NewFlex(id+"::text", FlexStyle{Direction: Column, Gap: 1, Grow: 1, MinWidth: Px(0)}, lines...))
+	row := idNewFlex(id, FlexStyle{Direction: Row, Gap: 8, AlignItems: AlignCenter, Width: Percent(100), NoShrink: true},
+		indicator, idNewFlex(id+"::text", FlexStyle{Direction: Column, Gap: 1, Grow: 1, MinWidth: Px(0)}, lines...))
 	name := fmt.Sprintf("Activity: %s, %s", label, status)
 	row.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityGroup, Label: &name}
 	row.Widget.Paint = func(r *Renderer, b Rect) {
@@ -271,7 +276,12 @@ type Composer struct {
 // NewComposer builds a composer. Generated IDs are "<id>::input", "<id>::submit"
 // and "<id>::hint".
 // Use Into to reach its *Composer.
-func NewComposer(id string, props ComposerProps) Element {
+func NewComposer(props ComposerProps) Element {
+	return idNewComposer(placeholderID(), props)
+}
+
+// idNewComposer is NewComposer with the ID it is given.
+func idNewComposer(id string, props ComposerProps) Element {
 	placeholder := props.Placeholder
 	if placeholder == "" {
 		placeholder = "Write a message…"
@@ -293,7 +303,7 @@ func NewComposer(id string, props ComposerProps) Element {
 		label = "Message composer"
 	}
 	c := &Composer{props: props, submitLabel: submitLabel, busyLabel: busyLabel}
-	c.input = Textarea(id + "::input").Value(props.Value).Placeholder(placeholder).Disabled(props.Disabled).OnChange(func(value string) {
+	c.input = idTextarea(id + "::input").Value(props.Value).Placeholder(placeholder).Disabled(props.Disabled).OnChange(func(value string) {
 		c.refresh()
 		if c.props.OnChange != nil {
 			c.props.OnChange(value)
@@ -310,13 +320,13 @@ func NewComposer(id string, props ComposerProps) Element {
 		return false
 	}
 	submitAccessibilityLabel := submitLabel + " message"
-	c.submit = Button(id+"::submit", submitLabel).Variant(Default).OnClick(func() {
+	c.submit = idButton(id+"::submit", submitLabel).Variant(Default).OnClick(func() {
 		c.Submit()
 	}).WithFlex(FlexStyle{Width: TextPx(88), Height: TextPx(32), NoShrink: true}).Widget
 	c.submit.Accessibility = &AccessibilityOptions{Label: &submitAccessibilityLabel, Description: hint}
 	c.hint = caption(id+"::hint", hint).Widget
-	row := NewFlex(id+"::row", FlexStyle{Direction: Row, Gap: 8, AlignItems: AlignEnd, NoShrink: true}, Element{Widget: c.input}, Element{Widget: c.submit})
-	element := NewFlex(id, FlexStyle{Direction: Column, Gap: 6, Padding: AllEdges(6), NoShrink: true},
+	row := idNewFlex(id+"::row", FlexStyle{Direction: Row, Gap: 8, AlignItems: AlignEnd, NoShrink: true}, Element{Widget: c.input}, Element{Widget: c.submit})
+	element := idNewFlex(id, FlexStyle{Direction: Column, Gap: 6, Padding: AllEdges(6), NoShrink: true},
 		row, Element{Widget: c.hint})
 	c.root = element.Widget
 	c.root.Accessibility = &AccessibilityOptions{Role: AccessibilityGroup, Label: &label}

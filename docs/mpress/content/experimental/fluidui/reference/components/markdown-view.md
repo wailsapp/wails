@@ -17,15 +17,15 @@ anywhere a window's tree takes one.
 
 ```go
 func markdownViewExample() fluidui.Element {
-	status := fluidui.NewText("markdown-status", "Links report where they point", fluidui.TextProps{})
-	return fluidui.NewFlex("markdown-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewMarkdownView("readme", fluidui.MarkdownViewOptions{
+	status := fluidui.NewText("Links report where they point", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewMarkdownView(fluidui.MarkdownViewOptions{
 			Text: "# Getting started\n\nInstall the CLI, then read the [guide](https://wails.io/docs).\n\n" +
 				"| Command | What it does |\n| --- | --- |\n| `wails3 init` | Create a project |\n| `wails3 dev` | Run with live reload |\n\n" +
 				"```go\napp := application.New(application.Options{Name: \"notes\"})\n```\n",
 			Flex:   &fluidui.FlexStyle{Height: fluidui.Px(290)},
 			OnLink: func(url string) { status.Widget.Text = "Link: " + url },
-		}),
+		}).ID("readme"),
 		status)
 }
 ```
@@ -35,7 +35,7 @@ func markdownViewExample() fluidui.Element {
 ### NewMarkdownView
 
 ```go
-func NewMarkdownView(id string, options MarkdownViewOptions) Element
+func NewMarkdownView(options MarkdownViewOptions) Element
 ```
 
 NewMarkdownView is a Markdown document inside a normal scroll area, or, with Options.AutoHeight, a column as tall as the document. Options.ID is replaced by id. Use Into to reach its \*MarkdownView.

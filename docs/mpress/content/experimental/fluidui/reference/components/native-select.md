@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func nativeSelectExample() fluidui.Element {
-	status := fluidui.NewText("language-status", "Pick a language", fluidui.TextProps{})
-	return fluidui.NewFlex("native-select-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(260)},
-		fluidui.NewNativeSelect("language", fluidui.NativeSelectProps{
+	status := fluidui.NewText("Pick a language", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(260)},
+		fluidui.NewNativeSelect(fluidui.NativeSelectProps{
 			Placeholder: "Choose a language",
 			Options: []fluidui.SelectOption{
 				{Value: "go", Label: "Go"},
@@ -37,7 +37,7 @@ func nativeSelectExample() fluidui.Element {
 ### NewNativeSelect
 
 ```go
-func NewNativeSelect(id string, props NativeSelectProps) Element
+func NewNativeSelect(props NativeSelectProps) Element
 ```
 
 ### NativeSelectProps

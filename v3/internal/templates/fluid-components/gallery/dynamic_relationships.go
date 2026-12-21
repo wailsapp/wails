@@ -45,8 +45,8 @@ func dynamicLinkedExample(d *Demo) dynamicExample {
 	width, height, ratio := 1280.0, 720.0, 1280.0/720.0
 	locked := false
 	motion := newDynamicRelationshipMotion()
-	w := fluidui.NewInput("dynamic-linked-width", fluidui.InputProps{Value: "1280"})
-	h := fluidui.NewInput("dynamic-linked-height", fluidui.InputProps{Value: "720"})
+	w := fluidui.NewInput(fluidui.InputProps{Value: "1280"}).ID("dynamic-linked-width")
+	h := fluidui.NewInput(fluidui.InputProps{Value: "720"}).ID("dynamic-linked-height")
 	help := studioText("dynamic-linked-status", "Dimensions are independent", 11, 400, true)
 	format := func(value float64) string { return strconv.FormatFloat(value, 'f', -1, 64) }
 	refresh := func() {
@@ -116,7 +116,7 @@ func dynamicLinkedExample(d *Demo) dynamicExample {
 	bind(w.Widget, h.Widget, true)
 	bind(h.Widget, w.Widget, false)
 	var lock fluidui.Element
-	lock = fluidui.NewSwitch("dynamic-linked-lock", fluidui.SwitchProps{OnChange: func(next bool) {
+	lock = fluidui.NewSwitch(fluidui.SwitchProps{OnChange: func(next bool) {
 		if next && (w.Widget.Invalid || h.Widget.Invalid) {
 			lock.Widget.Checked = false
 			help.Widget.Text = "Correct the dimensions before linking"
@@ -140,10 +140,10 @@ func dynamicLinkedExample(d *Demo) dynamicExample {
 		}
 		motion.set(target, d.UI.AnimationTime, d.UI.ReducedMotion)
 		refresh()
-	}})
-	fields := fluidui.NewFlex("dynamic-linked-fields", fluidui.FlexStyle{Gap: 16},
+	}}).ID("dynamic-linked-lock")
+	fields := fluidui.NewFlex(fluidui.FlexStyle{Gap: 16},
 		studyField("dynamic-linked-width-field", "Width · px", w).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)}),
-		studyField("dynamic-linked-height-field", "Height · px", h).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)}))
+		studyField("dynamic-linked-height-field", "Height · px", h).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)})).ID("dynamic-linked-fields")
 	fields.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		amount := motion.amount()
 		joined := fluidui.Rect{X: b.X - 4, Y: b.Y + b.H - 36, W: b.W + 8, H: 40}
@@ -155,7 +155,7 @@ func dynamicLinkedExample(d *Demo) dynamicExample {
 			r.Fill(fluidui.Rect{X: b.X + b.W/2 - 8, Y: joined.Y + 19, W: 16, H: 2}, 1, r.Theme.Primary)
 		})
 	}
-	preview := fluidui.NewFlex("dynamic-linked-preview", fluidui.FlexStyle{Height: fluidui.Px(54), NoShrink: true})
+	preview := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(54), NoShrink: true}).ID("dynamic-linked-preview")
 	preview.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 6, r.Theme.Background)
 		fit := min((b.W*.38)/width, (b.H-16)/height)
@@ -171,9 +171,9 @@ func dynamicLinkedExample(d *Demo) dynamicExample {
 
 func dynamicEditorExample(d *Demo) dynamicExample {
 	motion := newDynamicRelationshipMotion()
-	name := fluidui.NewInput("dynamic-editor-name", fluidui.InputProps{Value: "Brand guidelines"})
-	collection := fluidui.NewInput("dynamic-editor-collection", fluidui.InputProps{Value: "Design system"})
-	notes := fluidui.NewInput("dynamic-editor-notes", fluidui.InputProps{Value: "Revision 03 · Ready for review"})
+	name := fluidui.NewInput(fluidui.InputProps{Value: "Brand guidelines"}).ID("dynamic-editor-name")
+	collection := fluidui.NewInput(fluidui.InputProps{Value: "Design system"}).ID("dynamic-editor-collection")
+	notes := fluidui.NewInput(fluidui.InputProps{Value: "Revision 03 · Ready for review"}).ID("dynamic-editor-notes")
 	fields := []*fluidui.Widget{name.Widget, collection.Widget, notes.Widget}
 	saved := []string{name.Widget.Text, collection.Widget.Text, notes.Widget.Text}
 	var row fluidui.Element
@@ -198,12 +198,12 @@ func dynamicEditorExample(d *Demo) dynamicExample {
 			}
 		}
 	}
-	edit := fluidui.Button("dynamic-editor-edit", "Edit").Variant(fluidui.Outline)
-	cancel := fluidui.Button("dynamic-editor-cancel", "Cancel").Variant(fluidui.Outline)
-	save := fluidui.Button("dynamic-editor-save", "Save")
+	edit := fluidui.Button("Edit").ID("dynamic-editor-edit").Variant(fluidui.Outline)
+	cancel := fluidui.Button("Cancel").ID("dynamic-editor-cancel").Variant(fluidui.Outline)
+	save := fluidui.Button("Save").ID("dynamic-editor-save")
 	cancel.Widget.Hidden, save.Widget.Hidden = true, true
-	details := fluidui.NewCollapsible("dynamic-editor-details", fluidui.CollapsibleProps{},
-		fluidui.NewCollapsibleContent("dynamic-editor-detail-content", studyField("dynamic-editor-notes-field", "Notes", notes)))
+	details := fluidui.NewCollapsible(fluidui.CollapsibleProps{},
+		fluidui.NewCollapsibleContent(studyField("dynamic-editor-notes-field", "Notes", notes)).ID("dynamic-editor-detail-content")).ID("dynamic-editor-details")
 	unfold := &fluidui.Transition{Duration: .2, Easing: fluidui.EaseInOut}
 	details.Children[0].Widget.LayoutTransition = unfold
 	finish := func(commit bool) {
@@ -257,9 +257,9 @@ func dynamicEditorExample(d *Demo) dynamicExample {
 	}
 	cancel = cancel.OnClick(func() { finish(false) })
 	save = save.OnClick(func() { finish(true) })
-	row = fluidui.NewFlex("dynamic-editor-fields", fluidui.FlexStyle{Gap: 12},
+	row = fluidui.NewFlex(fluidui.FlexStyle{Gap: 12},
 		studyField("dynamic-editor-name-field", "Record title", name).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)}),
-		studyField("dynamic-editor-collection-field", "Collection", collection).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)}))
+		studyField("dynamic-editor-collection-field", "Collection", collection).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)})).ID("dynamic-editor-fields")
 	// Inert inputs deliberately leave the accessibility tree while viewing.
 	// Their visible saved values remain readable through this static group.
 	recordLabel := "Saved record"
@@ -269,7 +269,7 @@ func dynamicEditorExample(d *Demo) dynamicExample {
 			dynamicGlow(r, fluidui.Rect{X: b.X, Y: b.Y + b.H - 32, W: b.W, H: 32}, r.Theme.Primary, 8, motion.amount()*.5)
 		}
 	}
-	actions := fluidui.NewFlex("dynamic-editor-actions", fluidui.FlexStyle{Gap: 8, Justify: fluidui.JustifyEnd, Height: fluidui.Px(32), NoShrink: true}, edit, cancel, save)
+	actions := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Justify: fluidui.JustifyEnd, Height: fluidui.Px(32), NoShrink: true}, edit, cancel, save).ID("dynamic-editor-actions")
 	actions.Widget.LayoutTransition = unfold
 	section := dynamicSection("dynamic-editor", "Inline record", "Edit without losing your place", row, details, actions, hint)
 	section.Widget.LayoutTransition = unfold

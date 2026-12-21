@@ -35,8 +35,8 @@ func TestUIClockControlsTimersBeforeScriptedInput(t *testing.T) {
 
 func TestCarouselMotionInvalidatesRetainedFrames(t *testing.T) {
 	app := fluidui.NewUI()
-	if err := app.AddTree(fluidui.NewCarousel("carousel", fluidui.CarouselProps{},
-		fluidui.NewFlex("one", fluidui.FlexStyle{}), fluidui.NewFlex("two", fluidui.FlexStyle{})).WithBounds(fluidui.Rect{X: 60, Y: 60, W: 320, H: 180})); err != nil {
+	if err := app.AddTree(fluidui.NewCarousel(fluidui.CarouselProps{},
+		fluidui.NewFlex(fluidui.FlexStyle{}).ID("one"), fluidui.NewFlex(fluidui.FlexStyle{}).ID("two")).ID("carousel").WithBounds(fluidui.Rect{X: 60, Y: 60, W: 320, H: 180})); err != nil {
 		t.Fatal(err)
 	}
 	if err := app.Layout(fluidui.Rect{W: 500, H: 400}); err != nil {

@@ -28,7 +28,7 @@ func controlMorphExample(d *Demo, id string) fluidui.Element {
 	for i, name := range []string{"Sky", "Portrait", "Type"} {
 		children = append(children, s.buildRow(i, name, []float64{42, 68, 84}[i]))
 	}
-	stage := fluidui.NewFlex(id+"-stage", fluidui.FlexStyle{Height: fluidui.Px(300), NoShrink: true, MinWidth: fluidui.Px(0)}, children...)
+	stage := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(300), NoShrink: true, MinWidth: fluidui.Px(0)}, children...).ID(id + "-stage")
 	s.stage = stage.Widget
 	stage.Widget.OnStep = func(app *fluidui.UI, _ *fluidui.Widget) bool {
 		width := s.stage.Bounds.W
@@ -51,39 +51,39 @@ func controlMorphExample(d *Demo, id string) fluidui.Element {
 	}
 	stage.Widget.OnStepPending = func() bool { return false }
 	action := func(key, label string, fn func()) fluidui.Element {
-		return fluidui.NewButton(id+"-"+key, label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: fn}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
+		return fluidui.NewButton(label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: fn}).ID(id + "-" + key).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
 	}
-	actions := fluidui.NewFlex(id+"-presets", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, NoShrink: true},
+	actions := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, NoShrink: true},
 		action("pair", "Select Sky + Portrait", func() { s.selectMembers(true, true, false) }),
 		action("all", "Select all", func() { s.selectMembers(true, true, true) }),
-		action("clear", "Clear selection", func() { s.selectMembers(false, false, false) }))
+		action("clear", "Clear selection", func() { s.selectMembers(false, false, false) })).ID(id + "-presets")
 	result := studioText(id+"-result", "Select two layers. Their controls combine into one group.", 12, 400, true)
 	s.result = result.Widget
 	s.syncValues()
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), MinWidth: fluidui.Px(0), NoShrink: true, Gap: 14},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), MinWidth: fluidui.Px(0), NoShrink: true, Gap: 14},
 		studioText(id+"-eyebrow", "CONTROL MORPHING", 10, 600, true),
 		studioText(id+"-title", "Layers → Selection group", 20, 600, false),
-		studioText(id+"-hint", "Select two or more layers. Uncheck a member chip to release it.", 12, 400, true), actions, stage, result)
+		studioText(id+"-hint", "Select two or more layers. Uncheck a member chip to release it.", 12, 400, true), actions, stage, result).ID(id)
 }
 
 func (s *controlMorph) buildRow(i int, name string, value float64) fluidui.Element {
 	id := fmt.Sprintf("%s-layer-%d", s.id, i)
-	check := fluidui.NewCheckbox(id+"-select", fluidui.CheckboxProps{OnChange: func(bool) { s.retarget(true) }})
+	check := fluidui.NewCheckbox(fluidui.CheckboxProps{OnChange: func(bool) { s.retarget(true) }}).ID(id + "-select")
 	label := "Select " + name
 	check.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
 	title := studioText(id+"-name", name, 13, 500, false).For(check.Widget.ID).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(24)})
-	header := fluidui.NewFlex(id+"-header", fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true, Gap: 8, AlignItems: fluidui.AlignCenter}, check, title)
-	slider := fluidui.NewSlider(id+"-opacity", fluidui.SliderProps{Value: value, OnChange: func(float64) { s.syncValues() }})
+	header := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true, Gap: 8, AlignItems: fluidui.AlignCenter}, check, title).ID(id + "-header")
+	slider := fluidui.NewSlider(fluidui.SliderProps{Value: value, OnChange: func(float64) { s.syncValues() }}).ID(id + "-opacity")
 	opacityLabel := name + " opacity"
 	slider.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &opacityLabel}
-	lock := fluidui.NewSwitch(id+"-lock", fluidui.SwitchProps{OnChange: func(bool) { s.syncValues() }})
+	lock := fluidui.NewSwitch(fluidui.SwitchProps{OnChange: func(bool) { s.syncValues() }}).ID(id + "-lock")
 	lockLabel := "Lock " + name
 	lock.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &lockLabel}
 	lock.Widget.Tooltip = lockLabel
 	number := studioText(id+"-value", fmt.Sprintf("%.0f%%", value), 12, 500, true).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(42), NoShrink: true})
-	editors := fluidui.NewFlex(id+"-editors", fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true, Gap: 12, AlignItems: fluidui.AlignCenter}, slider, number, lock)
+	editors := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true, Gap: 12, AlignItems: fluidui.AlignCenter}, slider, number, lock).ID(id + "-editors")
 	editors.Widget.Motion = morphContentMotion(true)
-	row := fluidui.NewFlex(id, fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(float64(i) * 100), Width: fluidui.Percent(100), Height: fluidui.Px(88), Direction: fluidui.Column, Padding: fluidui.AllEdges(14), Gap: 8}, header, editors)
+	row := fluidui.NewFlex(fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(float64(i) * 100), Width: fluidui.Percent(100), Height: fluidui.Px(88), Direction: fluidui.Column, Padding: fluidui.AllEdges(14), Gap: 8}, header, editors).ID(id)
 	theme := Theme(s.demo.Dark)
 	row.Widget.Surface = &fluidui.SurfaceStyle{Radius: 10, Fill: fluidui.Paint{Color: theme.Card}, Border: fluidui.Paint{Color: theme.Border}, BorderWidth: 1}
 	s.rows = append(s.rows, row.Widget)
@@ -99,31 +99,31 @@ func (s *controlMorph) buildGroup() fluidui.Element {
 	title := studioText(s.id+"-group-title", "Selection group", 15, 600, false)
 	summary := studioText(s.id+"-summary", "", 12, 400, true)
 	s.summary = summary.Widget
-	header := fluidui.NewFlex(s.id+"-group-heading", fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(16), Right: fluidui.Px(16), Top: fluidui.Px(16), Height: fluidui.Px(36), Direction: fluidui.Column, Gap: 3}, title, summary)
-	slider := fluidui.NewSlider(s.id+"-shared-opacity", fluidui.SliderProps{OnChange: s.setSharedOpacity})
+	header := fluidui.NewFlex(fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(16), Right: fluidui.Px(16), Top: fluidui.Px(16), Height: fluidui.Px(36), Direction: fluidui.Column, Gap: 3}, title, summary).ID(s.id + "-group-heading")
+	slider := fluidui.NewSlider(fluidui.SliderProps{OnChange: s.setSharedOpacity}).ID(s.id + "-shared-opacity")
 	label := "Group opacity"
 	slider.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
 	s.shared = slider.Widget
-	lock := fluidui.NewSwitch(s.id+"-shared-lock", fluidui.SwitchProps{OnChange: func(on bool) {
+	lock := fluidui.NewSwitch(fluidui.SwitchProps{OnChange: func(on bool) {
 		for i, check := range s.checks {
 			if check.Checked {
 				s.locks[i].Checked = on
 			}
 		}
 		s.syncValues()
-	}})
+	}}).ID(s.id + "-shared-lock")
 	s.lock = lock.Widget
 	lockLabel := "Lock selected layers"
 	lock.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &lockLabel}
-	release := fluidui.NewButton(s.id+"-release", "Split into controls", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { s.selectMembers(false, false, false) }}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
-	lockRow := fluidui.NewFlex(s.id+"-group-actions", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap}, lock, studioText(s.id+"-lock-label", "Lock group", 12, 400, false).For(lock.Widget.ID), fluidui.NewFlex(s.id+"-action-spacer", fluidui.FlexStyle{Grow: 1}), release)
-	controls := fluidui.NewFlex(s.id+"-group-controls", fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(16), Right: fluidui.Px(16), Top: fluidui.Px(112), Height: fluidui.Px(96), Direction: fluidui.Column, Gap: 10},
-		studioText(s.id+"-shared-label", "SHARED OPACITY", 10, 600, true).For(slider.Widget.ID), slider.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), MinWidth: fluidui.Px(0)}), lockRow)
+	release := fluidui.NewButton("Split into controls", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { s.selectMembers(false, false, false) }}).ID(s.id + "-release").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
+	lockRow := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap}, lock, studioText(s.id+"-lock-label", "Lock group", 12, 400, false).For(lock.Widget.ID), fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID(s.id+"-action-spacer"), release).ID(s.id + "-group-actions")
+	controls := fluidui.NewFlex(fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(16), Right: fluidui.Px(16), Top: fluidui.Px(112), Height: fluidui.Px(96), Direction: fluidui.Column, Gap: 10},
+		studioText(s.id+"-shared-label", "SHARED OPACITY", 10, 600, true).For(slider.Widget.ID), slider.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), MinWidth: fluidui.Px(0)}), lockRow).ID(s.id + "-group-controls")
 	s.groupControls = controls.Widget
 	s.groupHeading = header.Widget
 	controls.Widget.Motion = morphContentMotion(false)
 	header.Widget.Motion = morphContentMotion(false)
-	group := fluidui.NewFlex(s.id+"-group", fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(0), Width: fluidui.Percent(100), Height: fluidui.Px(224)}, header, controls)
+	group := fluidui.NewFlex(fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(0), Width: fluidui.Percent(100), Height: fluidui.Px(224)}, header, controls).ID(s.id + "-group")
 	zero := 0.
 	group.Widget.Opacity = &zero
 	group.Widget.Inert = true

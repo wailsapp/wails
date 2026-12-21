@@ -8,11 +8,11 @@ import (
 
 func sharedMorphApp(t *testing.T) (*UI, ComponentMorph, ComponentMorph) {
 	t.Helper()
-	left := FlexColumn("left", NewInput("draft", InputProps{Value: "keep editing"}).Size(130, 32)).Size(180, 160).Padding(12)
-	right := FlexColumn("right", NewButton("save", "Save", ButtonProps{}).Size(80, 32)).Size(180, 160).Padding(20)
+	left := idFlexColumn("left", idNewInput("draft", InputProps{Value: "keep editing"}).Size(130, 32)).Size(180, 160).Padding(12)
+	right := idFlexColumn("right", idNewButton("save", "Save", ButtonProps{}).Size(80, 32)).Size(180, 160).Padding(20)
 	left.Widget.Transform = &Transform{Rotation: -.08, ScaleX: .95, ScaleY: 1.1}
 	right.Widget.Transform = &Transform{Rotation: .12, ScaleX: 1.1, ScaleY: .9}
-	app := gridTestApp(t, FlexRow("scene", left, right).Gap(50).Padding(30), 600, 300)
+	app := gridTestApp(t, idFlexRow("scene", left, right).Gap(50).Padding(30), 600, 300)
 	a, err := app.CaptureComponentMorph("scene")
 	if err != nil {
 		t.Fatal(err)
@@ -108,10 +108,10 @@ func TestSharedMorphRejectsGraphErrorsBeforeMutationAndLoadsJSON(t *testing.T) {
 }
 
 func TestSharedMorphEscapesAncestorClipsAndPreservesItsOwn(t *testing.T) {
-	group := FlexColumn("group", NewInput("field", InputProps{Value: "draft"}).Size(100, 30)).Size(110, 40)
-	left := NewScrollArea("left", ScrollAreaProps{}, FlexColumn("left-body", group).Height(Px(180))).Size(140, 120)
-	right := NewScrollArea("right", ScrollAreaProps{}, FlexColumn("right-body").Height(Px(180))).Size(140, 120)
-	app := gridTestApp(t, FlexRow("scene", left, right).Gap(100), 400, 200)
+	group := idFlexColumn("group", idNewInput("field", InputProps{Value: "draft"}).Size(100, 30)).Size(110, 40)
+	left := idNewScrollArea("left", ScrollAreaProps{}, idFlexColumn("left-body", group).Height(Px(180))).Size(140, 120)
+	right := idNewScrollArea("right", ScrollAreaProps{}, idFlexColumn("right-body").Height(Px(180))).Size(140, 120)
+	app := gridTestApp(t, idFlexRow("scene", left, right).Gap(100), 400, 200)
 	w := app.byID["field"]
 	before := app.screenBounds(w)
 	target, err := app.CaptureComponentMorph("scene")
@@ -145,7 +145,7 @@ func TestSharedMorphEscapesAncestorClipsAndPreservesItsOwn(t *testing.T) {
 
 func TestSharedMorphMovesCompleteTabsWithoutReinitializingThem(t *testing.T) {
 	app, tabs := tabsFixture(t, &TabsOptions{Value: "b"})
-	if err := app.AddTree(FlexRow("scene", FlexColumn("left").Grow(1), FlexColumn("right").Grow(1))); err != nil {
+	if err := app.AddTree(idFlexRow("scene", idFlexColumn("left").Grow(1), idFlexColumn("right").Grow(1))); err != nil {
 		t.Fatal(err)
 	}
 	tabs.Parent, tabs.parent = "left", app.byID["left"]

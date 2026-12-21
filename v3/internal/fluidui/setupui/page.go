@@ -10,26 +10,26 @@ import (
 // centred is a page whose content sits in the middle: the web's
 // "flex-1 flex flex-col items-center justify-center".
 func centred(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.FlexColumn(id, children...).Align(fluidui.AlignCenter).Justify(fluidui.JustifyCenter).Fill().Padding(0, 32)
+	return fluidui.FlexColumn(children...).ID(id).Align(fluidui.AlignCenter).Justify(fluidui.JustifyCenter).Fill().Padding(0, 32)
 }
 
 // pageTemplate is App.tsx's PageTemplate: a heading and its line at the top, a
 // scrolling body, and the page's buttons at the bottom.
 func (a *App) pageTemplate(id, heading string, sub fluidui.Element, body fluidui.Element, footer fluidui.Element) fluidui.Element {
-	header := fluidui.FlexColumn(id+"-header",
+	header := fluidui.FlexColumn(
 		title(id+"-title", heading).Fluid(),
 		gap(id+"-title-gap", 6),
 		sub.Fluid(),
-	).Align(fluidui.AlignCenter).Padding(40, 40, 0, 40).NoShrink()
+	).ID(id+"-header").Align(fluidui.AlignCenter).Padding(40, 40, 0, 40).NoShrink()
 	children := []fluidui.Element{
 		header,
 		gap(id+"-header-gap", 24),
-		fluidui.ScrollArea(id+"-scroll", fluidui.FlexColumn(id+"-body", body).Padding(0, 40).Fluid()).Grow(1).Fluid(),
+		fluidui.ScrollArea(fluidui.FlexColumn(body).ID(id+"-body").Padding(0, 40).Fluid()).ID(id + "-scroll").Grow(1).Fluid(),
 	}
 	if footer.Widget != nil {
-		children = append(children, fluidui.FlexColumn(id+"-footer", footer).Padding(16, 0, 24, 0).Align(fluidui.AlignCenter).NoShrink())
+		children = append(children, fluidui.FlexColumn(footer).ID(id+"-footer").Padding(16, 0, 24, 0).Align(fluidui.AlignCenter).NoShrink())
 	}
-	return fluidui.FlexColumn(id, children...).Fill()
+	return fluidui.FlexColumn(children...).ID(id).Fill()
 }
 
 // backButton is a page's Back, shown when there is somewhere to go back to.
@@ -84,5 +84,5 @@ func slots[T any](id string, list fluidui.Ref[[]T], count int, row func(id strin
 
 // text binds an element's text to a value derived from a property.
 func text[T any](id string, source fluidui.Ref[T], f func(T) string) fluidui.Element {
-	return fluidui.Text(id, "").BindText(fluidui.Computed(source, f))
+	return fluidui.Text("").ID(id).BindText(fluidui.Computed(source, f))
 }

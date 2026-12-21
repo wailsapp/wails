@@ -105,7 +105,7 @@ func intStrings(numbers []int) []string {
 func TestComputedReachesAControl(t *testing.T) {
 	notes := NewProperty([]string{"a"})
 	label := Computed[[]string, string](notes, func(n []string) string { return strings.Join(n, "+") })
-	view := mountTree(t, Text("t", "").BindText(label))
+	view := mountTree(t, idText("t", "").BindText(label))
 	if widget(t, view, "t").Text != "a" {
 		t.Fatal(widget(t, view, "t").Text)
 	}
@@ -146,7 +146,7 @@ func TestFieldOfEditsAStruct(t *testing.T) {
 	if title.Get() != "One" {
 		t.Fatal(title.Get())
 	}
-	view := mountTree(t, Input("title").BindValue(title), Text("shown", "").BindText(FieldOf[testNote, string](note, noteBody)))
+	view := mountTree(t, idInput("title").BindValue(title), idText("shown", "").BindText(FieldOf[testNote, string](note, noteBody)))
 	laidOut(t, view)
 	if err := view.Focus("title"); err != nil {
 		t.Fatal(err)
@@ -323,17 +323,17 @@ func TestKeepReportsThroughTheActionPath(t *testing.T) {
 
 func TestKeepReportsInAWindowShowingTheValue(t *testing.T) {
 	for name, showing := range map[string]func(*Property[string]) Element{
-		"the value itself": func(value *Property[string]) Element { return Input("field").BindValue(value) },
+		"the value itself": func(value *Property[string]) Element { return idInput("field").BindValue(value) },
 		"a mapping of it": func(value *Property[string]) Element {
-			return Input("field").BindValue(Mapped[string, string](value, strings.ToUpper, strings.ToLower))
+			return idInput("field").BindValue(Mapped[string, string](value, strings.ToUpper, strings.ToLower))
 		},
 		"a computation from it": func(value *Property[string]) Element {
-			return Text("field", "").BindText(Computed[string, string](value, strings.ToUpper))
+			return idText("field", "").BindText(Computed[string, string](value, strings.ToUpper))
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			value := NewProperty("")
-			owner, other := mountTree(t, showing(value)), mountTree(t, Text("other", "x"))
+			owner, other := mountTree(t, showing(value)), mountTree(t, idText("other", "x"))
 			defer owner.Close()
 			defer other.Close()
 			failures := make(chan string, 2)
@@ -368,7 +368,7 @@ func TestKeepReportsInAWindowShowingTheValue(t *testing.T) {
 
 func TestKeepPrefersTheWindowLastUsedOfThoseShowingTheValue(t *testing.T) {
 	value := NewProperty("")
-	first, second := mountTree(t, Input("field").BindValue(value)), mountTree(t, Input("field").BindValue(value))
+	first, second := mountTree(t, idInput("field").BindValue(value)), mountTree(t, idInput("field").BindValue(value))
 	defer first.Close()
 	defer second.Close()
 	second.noteUsed()
@@ -387,7 +387,7 @@ func TestKeepPrefersTheWindowLastUsedOfThoseShowingTheValue(t *testing.T) {
 
 func TestKeepToastsWhenNoHandlerTakesIt(t *testing.T) {
 	value := NewProperty(0)
-	view := mountTree(t, Text("t", "x"))
+	view := mountTree(t, idText("t", "x"))
 	view.noteUsed()
 	defer view.Close()
 	Keep[int](value, func(int) error { return errors.New("no") })

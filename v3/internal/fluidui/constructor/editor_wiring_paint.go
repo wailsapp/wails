@@ -100,7 +100,7 @@ func (e *Editor) mountWiringPins() error {
 	if !e.wiringOn() {
 		return nil
 	}
-	element := fluidui.NewCustomElement(wiringPins, &wiringPinsElement{e}, fluidui.CustomElementOptions{})
+	element := fluidui.NewCustomElement(&wiringPinsElement{e}, fluidui.CustomElementOptions{}).ID(wiringPins)
 	element.Widget.Parent = canvasMarks
 	// Over everything else on the design, the selection's handles too, so the open pins
 	// are never under anything. Its HitTest takes only the pins themselves.

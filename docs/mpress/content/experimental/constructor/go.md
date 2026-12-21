@@ -231,7 +231,7 @@ A view can hold Go. Add a method that returns a `fluidui.Element` to the view's 
 ```go
 // Stamp is Go inside the view.
 func (h *Home) Stamp() fluidui.Element {
-	return fluidui.Button("stamp", "Drawn by Go").Do(func() error {
+	return fluidui.Button("Drawn by Go").Do(func() error {
 		h.Message.Set("Pressed in Go")
 		return nil
 	})
@@ -263,11 +263,11 @@ page, err := view.LoadView(views.Files, "home.view.json", bindings)
 if err != nil {
 	log.Fatal(err)
 }
-app.Window.NewFluidWindow(application.FluidWindowOptions{
+app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 	Title: "Notes", Width: 760, Height: 640,
 	Content: window.Content(func() fluidui.Element {
-		return fluidui.FlexRow("around",
-			fluidui.Button("side", "From Go").Do(func() error {
+		return fluidui.FlexRow(
+			fluidui.Button("From Go").Do(func() error {
 				home.Message.Set("Set by the Go around it")
 				return nil
 			}),
@@ -292,7 +292,7 @@ back, so it only goes one way, and eject refuses to overwrite it. Show it from `
 
 ```go
 home := &views.Home{}
-app.Window.NewFluidWindow(application.FluidWindowOptions{
+app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 	Title: "Notes", Width: 560, Height: 620,
 	Content: window.Content(func() fluidui.Element { return views.HomeView(home) }),
 })

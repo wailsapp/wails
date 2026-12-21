@@ -63,12 +63,12 @@ func (d *Demo) setDark(dark bool) {
 }
 func section(id, title, description string, width, height float64, children ...fluidui.Element) fluidui.Element {
 	_, file, line, _ := runtime.Caller(1)
-	panel := fluidui.NewCard(id, fluidui.CardProps{Title: title, Description: description}, children...).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(width), MinWidth: fluidui.Px(260), Height: fluidui.Px(height), Grow: 1}).WithSource(fluidui.SourceLocation{File: file, Line: line})
+	panel := fluidui.NewCard(fluidui.CardProps{Title: title, Description: description}, children...).ID(id).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(width), MinWidth: fluidui.Px(260), Height: fluidui.Px(height), Grow: 1}).WithSource(fluidui.SourceLocation{File: file, Line: line})
 	panel.Widget.Paint = paintRoot
 	return panel
 }
 func row(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap}, children...)
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap}, children...).ID(id)
 }
 func grow(e fluidui.Element) fluidui.Element {
 	style := fluidui.FlexStyle{Grow: 1}

@@ -17,12 +17,12 @@ anywhere a window's tree takes one.
 
 ```go
 func iconExample() fluidui.Element {
-	return fluidui.NewFlex("icon-example", fluidui.FlexStyle{Gap: 20, AlignItems: fluidui.AlignCenter},
-		fluidui.NewIcon("search", lucide.Search, fluidui.IconOptions{}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 20, AlignItems: fluidui.AlignCenter},
+		fluidui.NewIcon(lucide.Search, fluidui.IconOptions{}),
 		// With no colour an icon follows the theme's foreground.
-		fluidui.NewIcon("heart", lucide.Heart, fluidui.IconOptions{Color: color.NRGBA{R: 225, G: 29, B: 72, A: 255}}),
-		fluidui.NewIcon("settings", lucide.Settings, fluidui.IconOptions{StrokeWidth: 1}),
-		fluidui.NewIcon("big", lucide.Star, fluidui.IconOptions{}).WithWidth(fluidui.Px(48)).WithHeight(fluidui.Px(48)))
+		fluidui.NewIcon(lucide.Heart, fluidui.IconOptions{Color: color.NRGBA{R: 225, G: 29, B: 72, A: 255}}),
+		fluidui.NewIcon(lucide.Settings, fluidui.IconOptions{StrokeWidth: 1}).ID("settings"),
+		fluidui.NewIcon(lucide.Star, fluidui.IconOptions{}).WithWidth(fluidui.Px(48)).WithHeight(fluidui.Px(48)))
 }
 ```
 
@@ -31,7 +31,7 @@ func iconExample() fluidui.Element {
 ### NewIcon
 
 ```go
-func NewIcon(id string, glyph lucide.Icon, options IconOptions) Element
+func NewIcon(glyph lucide.Icon, options IconOptions) Element
 ```
 
 NewIcon shows one Lucide icon on its own. Its natural size is 24×24. To put an icon inside a button, toggle or similar, give the component IconSlots instead. Element.Icon(name) takes a string name and suits names known only at run time.

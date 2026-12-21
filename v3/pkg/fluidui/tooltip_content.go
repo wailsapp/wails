@@ -20,7 +20,7 @@ func (e Element) WithTooltipContent(children ...Element) Element {
 		e.err = fmt.Errorf("element %q requires tooltip content", e.Widget.ID)
 		return e
 	}
-	content := NewFlex(e.Widget.ID+"::tooltip", FlexStyle{Direction: Column, Gap: 4,
+	content := idNewFlex(e.Widget.ID+"::tooltip", FlexStyle{Direction: Column, Gap: 4,
 		Padding: Edges{Top: 6, Right: 12, Bottom: 6, Left: 12}}, children...)
 	content.Widget.Kind = tooltipContentKind
 	return e.WithChildren(content)

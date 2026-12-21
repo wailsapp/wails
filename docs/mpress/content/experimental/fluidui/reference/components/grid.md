@@ -18,9 +18,9 @@ anywhere a window's tree takes one.
 ```go
 func gridExample() fluidui.Element {
 	card := func(id, title, value string) fluidui.Element {
-		return fluidui.NewCard(id, fluidui.CardProps{Title: title}, fluidui.NewText(id+"-value", value, fluidui.TextProps{Size: 22, Weight: 600}))
+		return fluidui.NewCard(fluidui.CardProps{Title: title}, fluidui.NewText(value, fluidui.TextProps{Size: 22, Weight: 600}).ID(id+"-value")).ID(id)
 	}
-	return fluidui.NewGrid("stats", fluidui.GridStyle{
+	return fluidui.NewGrid(fluidui.GridStyle{
 		// Three equal columns.
 		Columns: []fluidui.GridTrack{fluidui.FractionTrack(1), fluidui.FractionTrack(1), fluidui.FractionTrack(1)},
 	},
@@ -28,8 +28,8 @@ func gridExample() fluidui.Element {
 		card("orders", "Orders", "342"),
 		card("revenue", "Revenue", "$9,120"),
 		// This card starts in column one and runs to the end of the row.
-		fluidui.NewCard("summary", fluidui.CardProps{Title: "Summary"},
-			fluidui.NewText("summary-text", "Traffic is up 8% on last week.", fluidui.TextProps{})).
+		fluidui.NewCard(fluidui.CardProps{Title: "Summary"},
+			fluidui.NewText("Traffic is up 8% on last week.", fluidui.TextProps{})).
 			InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1})).
 		WithFlex(fluidui.FlexStyle{Gap: 12})
 }
@@ -40,7 +40,7 @@ func gridExample() fluidui.Element {
 ### NewGrid
 
 ```go
-func NewGrid(id string, style GridStyle, children ...Element) Element
+func NewGrid(style GridStyle, children ...Element) Element
 ```
 
 ### GridStyle

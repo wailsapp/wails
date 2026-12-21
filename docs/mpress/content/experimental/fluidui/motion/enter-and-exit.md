@@ -32,9 +32,9 @@ To play one on something already on screen, use `UI.Animate`:
 <!-- compile: animate -->
 ```go
 func animate() fluidui.Element {
-	return fluidui.FlexColumn("animate",
+	return fluidui.FlexColumn(
 		tile("target", "Press the button"),
-		fluidui.Button("shake", "Shake").OnClick(func() {
+		fluidui.Button("Shake").OnClick(func() {
 			if spec, ok := fluidui.AnimationPreset("rubberBand"); ok {
 				screen.Animate("target", spec)
 			}
@@ -69,9 +69,9 @@ A list enters one row at a time by giving each row a little more delay:
 <!-- compile: stagger -->
 ```go
 func stagger() fluidui.Element {
-	rows := fluidui.FlexColumn("rows").Gap(8)
+	rows := fluidui.FlexColumn().Gap(8)
 	for i, name := range []string{"One", "Two", "Three"} {
-		rows = rows.WithChildren(fluidui.Text("row-"+name, name).WithMotion(&fluidui.MotionSpec{
+		rows = rows.WithChildren(fluidui.Text(name).ID("row-"+name).WithMotion(&fluidui.MotionSpec{
 			Initial:    animations.NewProps().WithOpacity(0).WithX(-16),
 			Animate:    animations.NewProps().WithOpacity(1),
 			Transition: animations.TweenTransition(.3, animations.EaseOut),
@@ -99,11 +99,11 @@ func remove() fluidui.Element {
 			Transition: animations.TweenTransition(.35, animations.EaseOut),
 		})
 	}
-	return fluidui.FlexColumn("chips-page",
-		fluidui.FlexRow("chips", chip("a"), chip("b")).Gap(8).
+	return fluidui.FlexColumn(
+		fluidui.FlexRow(chip("a"), chip("b")).ID("chips").Gap(8).
 			WithLayoutGroup(fluidui.Transition{Duration: .25, Easing: fluidui.EaseInOut}),
-		fluidui.Button("drop", "Remove").OnClick(func() { screen.RemoveAnimated("b") }),
-		fluidui.Button("add", "Add").OnClick(func() { screen.AddChildTree("chips", chip("c")) }),
+		fluidui.Button("Remove").OnClick(func() { screen.RemoveAnimated("b") }),
+		fluidui.Button("Add").OnClick(func() { screen.AddChildTree("chips", chip("c")) }),
 	).Gap(12)
 }
 ```
@@ -121,9 +121,9 @@ func visible() fluidui.Element {
 		Animate:    animations.NewProps().WithOpacity(1),
 		Transition: animations.SpringTransition(animations.SpringGentle()),
 	}).ExitPreset("fadeOutDown", fluidui.AnimationPresetOptions{Duration: .4})
-	return fluidui.FlexColumn("visible-page",
+	return fluidui.FlexColumn(
 		tile("panel", "Now you see me").WithMotion(spec).BindVisible(shown),
-		fluidui.Button("toggle", "Toggle").OnClick(func() { shown.Set(!shown.Get()) }),
+		fluidui.Button("Toggle").OnClick(func() { shown.Set(!shown.Get()) }),
 	).Gap(12)
 }
 ```
@@ -160,7 +160,7 @@ Variants are named sets of properties. Bind one to a property, and the element a
 ```go
 func variants() fluidui.Element {
 	mood := fluidui.NewProperty("")
-	return fluidui.FlexColumn("variants-page",
+	return fluidui.FlexColumn(
 		tile("mood", "Mood").WithMotion(&fluidui.MotionSpec{
 			Animate: animations.NewProps(),
 			Variants: animations.Variants{
@@ -169,9 +169,9 @@ func variants() fluidui.Element {
 			},
 			Transition: animations.TweenTransition(.25, animations.EaseOut),
 		}).BindMotionVariant(mood),
-		fluidui.Button("lift", "Lift").OnClick(func() { mood.Set("lifted") }),
-		fluidui.Button("fade", "Fade").OnClick(func() { mood.Set("faded") }),
-		fluidui.Button("reset", "Reset").OnClick(func() { mood.Set("") }),
+		fluidui.Button("Lift").OnClick(func() { mood.Set("lifted") }),
+		fluidui.Button("Fade").OnClick(func() { mood.Set("faded") }),
+		fluidui.Button("Reset").OnClick(func() { mood.Set("") }),
 	).Gap(8)
 }
 ```
@@ -211,7 +211,7 @@ func timeline() fluidui.Element {
 		animations.TweenVars{Duration: 1.5, Ease: animations.CubicOut})
 	line.Play()
 	last := 0.0
-	return fluidui.NewCustom("runner", func(r *fluidui.Renderer, b fluidui.Rect) {
+	return fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(fluidui.Rect{X: b.X + x, Y: b.Y, W: 40, H: 40}, 8, r.Theme.Primary)
 	}).WithHeight(fluidui.Px(40)).OnFrame(func(seconds float64) bool {
 		step := min(seconds-last, .05) // (it does not run while hidden, so this can be a long time)

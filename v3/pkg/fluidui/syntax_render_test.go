@@ -26,7 +26,7 @@ func (g *syntaxRecordingGPU) TextSpans(_ Rect, text string, _ float64, _ int, _ 
 
 func TestSyntaxEditorPreservesCaretAndSource(t *testing.T) {
 	ui := NewUI()
-	e := Textarea("code").Value("var café = `hello\nworld`").WithSyntax(syntax.Go).WithFontFamily(MonospaceFont).WithBounds(Rect{X: 10, Y: 10, W: 400, H: 120})
+	e := idTextarea("code").Value("var café = `hello\nworld`").WithSyntax(syntax.Go).WithFontFamily(MonospaceFont).WithBounds(Rect{X: 10, Y: 10, W: 400, H: 120})
 	if err := ui.AddTree(e); err != nil {
 		t.Fatal(err)
 	}
@@ -107,7 +107,7 @@ func TestTextViewSyntaxAndDiffState(t *testing.T) {
 
 func TestTypographySyntaxSurvivesWrapping(t *testing.T) {
 	ui := NewUI()
-	code := NewTypography("comment", "// this is a long comment that wraps across several rows", TypographyProps{Style: CodeBlock}).WithSyntax(syntax.Go).Width(Px(160))
+	code := idNewTypography("comment", "// this is a long comment that wraps across several rows", TypographyProps{Style: CodeBlock}).WithSyntax(syntax.Go).Width(Px(160))
 	if err := ui.AddTree(code); err != nil {
 		t.Fatal(err)
 	}
@@ -126,7 +126,7 @@ func TestTypographySyntaxSurvivesWrapping(t *testing.T) {
 			t.Fatal("wrapped comment lost its source token", run)
 		}
 	}
-	if err = ui.AddTree(Text("invalid", "text").WithSyntax("missing")); err == nil {
+	if err = ui.AddTree(idText("invalid", "text").WithSyntax("missing")); err == nil {
 		t.Fatal("accepted unknown language")
 	}
 }
@@ -134,7 +134,7 @@ func TestTypographySyntaxSurvivesWrapping(t *testing.T) {
 func TestTypographyInvalidUTF8KeepsRendering(t *testing.T) {
 	for _, language := range []syntax.Language{syntax.Plain, syntax.Go} {
 		ui := NewUI()
-		code := NewTypography("invalid", "\xff\xff\nok", TypographyProps{Style: CodeBlock}).WithSyntax(language).Width(Px(300))
+		code := idNewTypography("invalid", "\xff\xff\nok", TypographyProps{Style: CodeBlock}).WithSyntax(language).Width(Px(300))
 		if err := ui.AddTree(code); err != nil {
 			t.Fatal(err)
 		}

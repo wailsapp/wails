@@ -18,9 +18,9 @@ anywhere a window's tree takes one.
 ```go
 func aspectRatioExample() fluidui.Element {
 	// The box is 16:9 whatever its width, so a picture placed in it never jumps.
-	return fluidui.NewAspectRatio("video", 16.0/9,
-		fluidui.NewCard("poster", fluidui.CardProps{},
-			fluidui.NewTypography("caption", "16 : 9", fluidui.TypographyProps{Style: fluidui.Heading2})).Fill()).
+	return fluidui.NewAspectRatio(16.0/9,
+		fluidui.NewCard(fluidui.CardProps{},
+			fluidui.NewTypography("16 : 9", fluidui.TypographyProps{Style: fluidui.Heading2})).ID("poster").Fill()).ID("video").
 		WithWidth(fluidui.Px(320))
 }
 ```
@@ -30,7 +30,7 @@ func aspectRatioExample() fluidui.Element {
 ### NewAspectRatio
 
 ```go
-func NewAspectRatio(id string, ratio float64, children ...Element) Element
+func NewAspectRatio(ratio float64, children ...Element) Element
 ```
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio`, with any name above.

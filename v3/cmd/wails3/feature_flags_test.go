@@ -103,8 +103,8 @@ func TestExperimentalCLICompatibility(t *testing.T) {
 					}
 					require.NoDirExists(t, filepath.Join(dir, ".wake"))
 					output, err = run(dir, value, "migrate")
-					require.NoError(t, err, output)
-					require.Contains(t, output, "Available commands:")
+					require.Error(t, err, output)
+					require.Contains(t, output, `no command "migrate"`)
 					require.NoFileExists(t, filepath.Join(dir, "wails.migrated.yaml"))
 				}
 			})

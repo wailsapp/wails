@@ -71,7 +71,7 @@ func newCatalogue(family gallery.CatalogueFamily, dark bool, component, query st
 }
 func mountInspector(app *fluidui.UI, parent string, options transitioneditor.Options) (*transitioneditor.Editor, error) {
 	editor := transitioneditor.New("catalogue-inspector", options)
-	panel := fluidui.ScrollArea("catalogue-inspector-scroll", editor.Element()).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(380), Height: fluidui.Percent(100), NoShrink: true})
+	panel := fluidui.ScrollArea(editor.Element()).ID("catalogue-inspector-scroll").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(380), Height: fluidui.Percent(100), NoShrink: true})
 	if err := app.AddChildTree(parent, panel); err != nil {
 		return nil, err
 	}

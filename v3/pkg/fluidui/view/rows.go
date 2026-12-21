@@ -24,7 +24,7 @@ type typedRows[T any] struct {
 }
 
 func (r typedRows[T]) list(id, key string, selected any, row func(any) fluidui.Element, onRow func(any) error) (fluidui.Element, error) {
-	list := fluidui.List[T](id, r.rows, func(value T) fluidui.Element { return row(value) })
+	list := fluidui.List[T](r.rows, func(value T) fluidui.Element { return row(value) }).ID(id)
 	if key != "" {
 		list = list.Key(func(value T) string {
 			text, _ := viewdoc.RowField(value, key)
@@ -251,7 +251,7 @@ func (v *View) listElement(binding wiredBinding) (fluidui.Element, error) {
 		compiled, issues, err := viewdoc.CompileRow(template, func(name string) (string, bool) { return viewdoc.RowField(value, name) }, options)
 		if err != nil {
 			v.report(err)
-			return fluidui.Text("row", "")
+			return fluidui.Text("").ID("row")
 		}
 		for _, issue := range issues {
 			v.reportOnce(issue)

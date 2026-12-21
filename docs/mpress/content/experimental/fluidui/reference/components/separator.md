@@ -17,16 +17,16 @@ anywhere a window's tree takes one.
 
 ```go
 func separatorExample() fluidui.Element {
-	return fluidui.NewFlex("separator-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(320)},
-		fluidui.NewTypography("name", "Wails", fluidui.TypographyProps{Style: fluidui.Heading4}),
-		fluidui.NewText("tagline", "Desktop apps in Go.", fluidui.TextProps{}),
-		fluidui.NewSeparator("rule").WithHeight(fluidui.Px(1)),
-		fluidui.NewFlex("links", fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(20)},
-			fluidui.NewText("docs", "Docs", fluidui.TextProps{}),
-			fluidui.NewSeparator("divider").WithWidth(fluidui.Px(1)).WithHeight(fluidui.Px(16)),
-			fluidui.NewText("source", "Source", fluidui.TextProps{}),
-			fluidui.NewSeparator("divider-2").WithWidth(fluidui.Px(1)).WithHeight(fluidui.Px(16)),
-			fluidui.NewText("blog", "Blog", fluidui.TextProps{})))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(320)},
+		fluidui.NewTypography("Wails", fluidui.TypographyProps{Style: fluidui.Heading4}).ID("name"),
+		fluidui.NewText("Desktop apps in Go.", fluidui.TextProps{}),
+		fluidui.NewSeparator().WithHeight(fluidui.Px(1)),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(20)},
+			fluidui.NewText("Docs", fluidui.TextProps{}),
+			fluidui.NewSeparator().WithWidth(fluidui.Px(1)).WithHeight(fluidui.Px(16)),
+			fluidui.NewText("Source", fluidui.TextProps{}),
+			fluidui.NewSeparator().WithWidth(fluidui.Px(1)).WithHeight(fluidui.Px(16)),
+			fluidui.NewText("Blog", fluidui.TextProps{})))
 }
 ```
 
@@ -35,7 +35,7 @@ func separatorExample() fluidui.Element {
 ### NewSeparator
 
 ```go
-func NewSeparator(id string) Element
+func NewSeparator() Element
 ```
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator`, with any name above.

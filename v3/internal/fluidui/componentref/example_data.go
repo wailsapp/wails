@@ -10,7 +10,7 @@ import (
 )
 
 func dataGridExample() fluidui.Element {
-	status := fluidui.NewText("grid-status", "Choose a row", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a row", fluidui.TextProps{})
 	kinds := []string{"design", "script", "image", "audio", "video", "font"}
 	var rows []fluidui.DataGridRow
 	for i := range 240 {
@@ -23,8 +23,8 @@ func dataGridExample() fluidui.Element {
 			SortKeys: []string{name, kind, fmt.Sprintf("%08.1f", size), fmt.Sprintf("%02d", day)},
 		})
 	}
-	return fluidui.NewFlex("grid-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewDataGrid("files", fluidui.DataGridOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewDataGrid(fluidui.DataGridOptions{
 			Columns: []fluidui.DataGridColumn{
 				{ID: "name", Title: "Name", Width: 200, MinWidth: 120},
 				{ID: "kind", Title: "Kind", Width: 100},
@@ -35,12 +35,12 @@ func dataGridExample() fluidui.Element {
 			PageSize: 50,
 			Flex:     &fluidui.FlexStyle{Height: fluidui.Px(320)},
 			OnSelect: func(id string) { status.Widget.Text = "Selected " + id },
-		}),
+		}).ID("files"),
 		status)
 }
 
 func tableExample() fluidui.Element {
-	return fluidui.NewTable("invoices", fluidui.TableOptions{
+	return fluidui.NewTable(fluidui.TableOptions{
 		Columns: []fluidui.TableColumn{
 			{Label: "Invoice", Width: 110},
 			{Label: "Customer", Width: 190},
@@ -57,7 +57,7 @@ func tableExample() fluidui.Element {
 }
 
 func dataTableExample() fluidui.Element {
-	status := fluidui.NewText("table-status", "Search, sort or select rows", fluidui.TextProps{})
+	status := fluidui.NewText("Search, sort or select rows", fluidui.TextProps{})
 	customers := []string{"Northwind Traders", "Contoso Ltd", "Fabrikam", "Adventure Works", "Tailspin Toys"}
 	states := []string{"Paid", "Pending", "Overdue"}
 	var rows []fluidui.DataTableRow
@@ -72,8 +72,8 @@ func dataTableExample() fluidui.Element {
 			},
 		})
 	}
-	return fluidui.NewFlex("table-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewDataTable("invoices", fluidui.DataTableOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewDataTable(fluidui.DataTableOptions{
 			Columns: []fluidui.DataTableColumn{
 				{ID: "invoice", Label: "Invoice", Width: 120, Sortable: true},
 				{ID: "customer", Label: "Customer", Width: 180, Sortable: true, Filterable: true},
@@ -98,10 +98,10 @@ func dataTableExample() fluidui.Element {
 }
 
 func virtualListExample() fluidui.Element {
-	status := fluidui.NewText("list-status", "Choose a line", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a line", fluidui.TextProps{})
 	const count = 100000
-	return fluidui.NewFlex("list-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewVirtualList("log", fluidui.VirtualListOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewVirtualList(fluidui.VirtualListOptions{
 			Count:      count,
 			RowHeight:  24,
 			FontFamily: fluidui.MonospaceFont,
@@ -117,18 +117,18 @@ func virtualListExample() fluidui.Element {
 				r.Text(line, fmt.Sprintf("%06d  request handled in %d ms", index+1, 3+index%40), 13, 400, r.Theme.Foreground, false)
 			},
 			OnSelect: func(index int) { status.Widget.Text = fmt.Sprintf("Line %d of %d", index+1, count) },
-		}),
+		}).ID("log"),
 		status)
 }
 
 func virtualGridExample() fluidui.Element {
-	status := fluidui.NewText("grid-status", "Choose a photo", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a photo", fluidui.TextProps{})
 	var photos []fluidui.GridItem
 	for i := range 5000 {
 		photos = append(photos, fluidui.GridItem{ID: fmt.Sprintf("IMG_%04d", i+1)})
 	}
-	return fluidui.NewFlex("cards-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewVirtualGrid("photos", fluidui.VirtualGridOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewVirtualGrid(fluidui.VirtualGridOptions{
 			Items:        photos,
 			MinItemWidth: 120,
 			ItemHeight:   90,
@@ -153,9 +153,9 @@ func virtualGridExample() fluidui.Element {
 }
 
 func treeViewExample() fluidui.Element {
-	status := fluidui.NewText("tree-status", "Choose a file", fluidui.TextProps{})
-	return fluidui.NewFlex("tree-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewTreeView("project", fluidui.TreeViewOptions{
+	status := fluidui.NewText("Choose a file", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewTreeView(fluidui.TreeViewOptions{
 			Nodes: []fluidui.TreeNode{
 				{ID: "cmd", Text: "cmd", Branch: true, Icon: lucide.Folder},
 				{ID: "main", Parent: "cmd", Text: "main.go", Icon: lucide.File, Detail: "1.2 kB"},
@@ -176,7 +176,7 @@ func treeViewExample() fluidui.Element {
 
 func inspectorListExample() fluidui.Element {
 	ink := fluidui.RGB(0x2563eb)
-	return fluidui.NewInspectorList("styles", fluidui.InspectorListOptions{
+	return fluidui.NewInspectorList(fluidui.InspectorListOptions{
 		NameWidth: 120,
 		Flex:      &fluidui.FlexStyle{Height: fluidui.Px(140)},
 		Rows: []fluidui.InspectorRow{
@@ -211,7 +211,7 @@ func (s outlineSource) Row(id string) fluidui.OutlineRow {
 }
 
 func outlineViewExample() fluidui.Element {
-	status := fluidui.NewText("outline-status", "Choose an element", fluidui.TextProps{})
+	status := fluidui.NewText("Choose an element", fluidui.TextProps{})
 	// An outline asks its source for children only when a node is opened.
 	source := outlineSource{children: map[string][]string{
 		"":     {"html"},
@@ -220,8 +220,8 @@ func outlineViewExample() fluidui.Element {
 		"body": {"header", "main", "footer"},
 		"main": {"h1", "p"},
 	}}
-	return fluidui.NewFlex("outline-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewOutlineView("document", fluidui.OutlineViewOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewOutlineView(fluidui.OutlineViewOptions{
 			Source:   source,
 			Expanded: []string{"html", "body"},
 			Flex:     &fluidui.FlexStyle{Width: fluidui.Px(260), Height: fluidui.Px(104)},
@@ -231,7 +231,7 @@ func outlineViewExample() fluidui.Element {
 }
 
 func boxModelExample() fluidui.Element {
-	return fluidui.NewBoxModel("box", &fluidui.BoxModelValues{
+	return fluidui.NewBoxModel(&fluidui.BoxModelValues{
 		Present: true,
 		Margin:  [4]float64{16, 24, 16, 24},
 		Border:  [4]float64{1, 1, 1, 1},
@@ -242,7 +242,7 @@ func boxModelExample() fluidui.Element {
 }
 
 func pixelGridExample() fluidui.Element {
-	status := fluidui.NewText("pixel-status", "Hover or choose a cell", fluidui.TextProps{})
+	status := fluidui.NewText("Hover or choose a cell", fluidui.TextProps{})
 	// A heart, one character a cell.
 	art := []string{
 		"..##..##..",
@@ -263,8 +263,8 @@ func pixelGridExample() fluidui.Element {
 			cells = append(cells, cell)
 		}
 	}
-	return fluidui.NewFlex("pixels-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewPixelGrid("sprite", fluidui.PixelGridOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewPixelGrid(fluidui.PixelGridOptions{
 			Rows: len(art), Cols: len(art[0]),
 			CellSize: 28,
 			Cells:    cells,
@@ -280,9 +280,9 @@ func pixelGridExample() fluidui.Element {
 }
 
 func chartExample() fluidui.Element {
-	status := fluidui.NewText("chart-status", "Choose a point or bar", fluidui.TextProps{})
-	return fluidui.NewFlex("chart-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewChart("visits", fluidui.ChartProps{
+	status := fluidui.NewText("Choose a point or bar", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewChart(fluidui.ChartProps{
 			Options: fluidui.ChartOptions{
 				Type:   fluidui.ChartBar,
 				Title:  "Visits per month",
@@ -300,7 +300,7 @@ func chartExample() fluidui.Element {
 }
 
 func forceGraphExample() fluidui.Element {
-	status := fluidui.NewText("graph-status", "Choose a package", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a package", fluidui.TextProps{})
 	graph := fluidui.NewForceGraph("packages", fluidui.ForceGraphProps{
 		Label: "Package dependencies",
 		Nodes: []fluidui.ForceGraphNode{
@@ -320,13 +320,13 @@ func forceGraphExample() fluidui.Element {
 		Selected: "server",
 		OnSelect: func(id string) { status.Widget.Text = "Selected " + id },
 	})
-	return fluidui.NewFlex("graph-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
 		graph.Element.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(300), NoShrink: true}),
 		status)
 }
 
 func flowExample() fluidui.Element {
-	status := fluidui.NewText("flow-status", "Drag a node, or pull a line between handles", fluidui.TextProps{})
+	status := fluidui.NewText("Drag a node, or pull a line between handles", fluidui.TextProps{})
 	nodes := []flow.Node{
 		{ID: "webhook", Position: flow.XYPosition{X: 0, Y: 60},
 			Data: flow.NodeData{Label: "Webhook", Description: "POST /orders", Icon: "globe"}},
@@ -359,7 +359,7 @@ func flowExample() fluidui.Element {
 			}
 		},
 	})
-	return fluidui.NewFlex("flow-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
 		canvas.Element.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(230), NoShrink: true}),
 		status)
 }

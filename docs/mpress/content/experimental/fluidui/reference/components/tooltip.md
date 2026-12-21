@@ -17,12 +17,12 @@ anywhere a window's tree takes one.
 
 ```go
 func tooltipExample() fluidui.Element {
-	return fluidui.NewFlex("tooltip-example", fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
 		// Any element can have a tooltip. It shows on hover, and at once on keyboard focus.
-		fluidui.NewButton("save", "Save", fluidui.ButtonProps{Variant: fluidui.Outline}).
+		fluidui.NewButton("Save", fluidui.ButtonProps{Variant: fluidui.Outline}).ID("save").
 			WithTooltip("Save the document (Ctrl+S)").
 			WithTooltipOptions(fluidui.TooltipOptions{Side: fluidui.HoverBottom, Align: fluidui.HoverStart}),
-		fluidui.NewButton("share", "Share", fluidui.ButtonProps{Variant: fluidui.Outline}).
+		fluidui.NewButton("Share", fluidui.ButtonProps{Variant: fluidui.Outline}).
 			WithTooltip("Anyone with the link can view").
 			WithTooltipOptions(fluidui.TooltipOptions{MaxWidth: 160}))
 }

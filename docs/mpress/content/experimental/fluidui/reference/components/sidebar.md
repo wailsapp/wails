@@ -17,20 +17,20 @@ anywhere a window's tree takes one.
 
 ```go
 func sidebarExample() fluidui.Element {
-	status := fluidui.NewText("sidebar-status", "Pick a destination", fluidui.TextProps{})
-	return fluidui.NewFlex("sidebar-example", fluidui.FlexStyle{Gap: 16},
-		fluidui.NewSidebar("app-sidebar", fluidui.SidebarOptions{
+	status := fluidui.NewText("Pick a destination", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 16},
+		fluidui.NewSidebar(fluidui.SidebarOptions{
 			Flex: &fluidui.FlexStyle{Height: fluidui.Px(300)},
-			Header: []fluidui.Element{fluidui.NewFlex("sidebar-head", fluidui.FlexStyle{Padding: fluidui.AllEdges(12)},
-				fluidui.NewTypography("sidebar-title", "Acme", fluidui.TypographyProps{Style: fluidui.Heading4}))},
+			Header: []fluidui.Element{fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.AllEdges(12)},
+				fluidui.NewTypography("Acme", fluidui.TypographyProps{Style: fluidui.Heading4}))},
 			Items: []fluidui.SidebarItem{
 				{Value: "inbox", Text: "Inbox"},
 				{Value: "projects", Text: "Projects"},
 				{Value: "calendar", Text: "Calendar"},
 				{Value: "settings", Text: "Settings"},
 			},
-			Footer: []fluidui.Element{fluidui.NewFlex("sidebar-foot", fluidui.FlexStyle{Padding: fluidui.AllEdges(12)},
-				fluidui.NewText("sidebar-user", "Signed in as Alex", fluidui.TextProps{Size: 12}))},
+			Footer: []fluidui.Element{fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.AllEdges(12)},
+				fluidui.NewText("Signed in as Alex", fluidui.TextProps{Size: 12}))},
 			Active: "inbox",
 			// Below this window width the sidebar collapses; the default is 768.
 			Breakpoint: 320,
@@ -45,7 +45,7 @@ func sidebarExample() fluidui.Element {
 ### NewSidebar
 
 ```go
-func NewSidebar(id string, options SidebarOptions) Element
+func NewSidebar(options SidebarOptions) Element
 ```
 
 NewSidebar is collapsible navigation that becomes a sheet on narrow windows. Options.ID is replaced by id. Use Into to reach its \*Sidebar.

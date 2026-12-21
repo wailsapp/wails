@@ -27,13 +27,13 @@ func TestInspectorNativeViewsAndRetainedFrames(t *testing.T) {
 					theme = borealis.Dark()
 				}
 				calls := 0
-				input := fluidui.NewInput("project-name", fluidui.InputProps{Value: "FluidUI"})
-				panel := fluidui.NewCard("project", fluidui.CardProps{Title: "Project settings", Description: "Live controls · shared native engine"}, input, fluidui.NewButton("save", "Save project", fluidui.ButtonProps{OnClick: func() { calls++ }})).WithFlex(fluidui.FlexStyle{Grow: 1, Padding: fluidui.AllEdges(24), Gap: 12, Direction: fluidui.Column}).WithSource(fluidui.SourceLocation{File: "app/project.go", Line: 42})
+				input := fluidui.NewInput(fluidui.InputProps{Value: "FluidUI"}).ID("project-name")
+				panel := fluidui.NewCard(fluidui.CardProps{Title: "Project settings", Description: "Live controls · shared native engine"}, input, fluidui.NewButton("Save project", fluidui.ButtonProps{OnClick: func() { calls++ }}).ID("save")).ID("project").WithFlex(fluidui.FlexStyle{Grow: 1, Padding: fluidui.AllEdges(24), Gap: 12, Direction: fluidui.Column}).WithSource(fluidui.SourceLocation{File: "app/project.go", Line: 42})
 				editor := transitioneditor.New("inspector", transitioneditor.Options{Animations: true, Theme: func() fluidui.Theme { return theme }, Performance: func() transitioneditor.PerformanceSnapshot {
 					return transitioneditor.PerformanceSnapshot{Device: "Native renderer test", Draws: 42, Full: 4, Partial: 16, Retained: 22, DrawP50: 100 * time.Microsecond}
 				}})
-				sidebar := fluidui.ScrollArea("inspector-scroll", editor.Element()).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(380), Height: fluidui.Percent(100), NoShrink: true})
-				root := fluidui.NewFlex("root", fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, panel, sidebar)
+				sidebar := fluidui.ScrollArea(editor.Element()).ID("inspector-scroll").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(380), Height: fluidui.Percent(100), NoShrink: true})
+				root := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, panel, sidebar).ID("root")
 				if err := app.AddTree(root); err != nil {
 					t.Fatal(err)
 				}

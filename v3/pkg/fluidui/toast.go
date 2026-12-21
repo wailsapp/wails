@@ -59,13 +59,18 @@ func (t *Toaster) KeepFootClear(height float64) {
 }
 
 func (ui *UI) AddToaster(options ToasterOptions) (*Toaster, error) {
-	return addMounted[*Toaster](ui, NewToaster(options.ID, options))
+	return addMounted[*Toaster](ui, idNewToaster(options.ID, options))
 }
 
 // NewToaster shows notifications in a corner of the window. Put it directly in
 // the root, last, so toasts draw above their siblings: it takes no space there.
 // Options.ID is replaced by id. Use Into to reach its *Toaster, then call Add.
-func NewToaster(id string, options ToasterOptions) Element {
+func NewToaster(options ToasterOptions) Element {
+	return idNewToaster(placeholderID(), options)
+}
+
+// idNewToaster is NewToaster with the ID it is given.
+func idNewToaster(id string, options ToasterOptions) Element {
 	options.ID = id
 	if options.MaxVisible == 0 {
 		options.MaxVisible = 3
@@ -136,9 +141,9 @@ func (t *Toaster) Add(options ToastOptions) (string, error) {
 		r.Border(b, r.Theme.Corner(RadiusLG), 1, border)
 	}}
 	root.component.removed = func(*UI, *Widget) { t.forget(e) }
-	title := NewTypography(options.ID+"::title", options.Title, TypographyProps{Style: SmallText})
+	title := idNewTypography(options.ID+"::title", options.Title, TypographyProps{Style: SmallText})
 	title.Widget.Hidden = options.Title == ""
-	description := NewTypography(options.ID+"::description", options.Description, TypographyProps{Style: MutedText})
+	description := idNewTypography(options.ID+"::description", options.Description, TypographyProps{Style: MutedText})
 	description.Widget.Hidden = options.Description == ""
 	actions := Element{Widget: &Widget{ID: options.ID + "::actions", Kind: FlexKind, Flex: &FlexStyle{Direction: Row, Gap: 8, NoShrink: true}}}
 	action := &Widget{ID: options.ID + "::action", Kind: ButtonKind, Text: options.ActionLabel, Variant: Outline, Hidden: options.OnAction == nil, Flex: &FlexStyle{Height: Px(28), NoShrink: true}}

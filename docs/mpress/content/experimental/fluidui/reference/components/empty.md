@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func emptyExample() fluidui.Element {
-	status := fluidui.NewText("empty-status", "", fluidui.TextProps{})
-	return fluidui.NewFlex("empty-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignCenter},
-		fluidui.NewEmpty("none", "No projects yet", fluidui.EmptyProps{Description: "Create a project to get started.", Icon: "folder"}),
-		fluidui.NewButton("create", "Create project", fluidui.ButtonProps{OnClick: func() { status.Widget.Text = "Creating a project…" }}),
+	status := fluidui.NewText("", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignCenter},
+		fluidui.NewEmpty("No projects yet", fluidui.EmptyProps{Description: "Create a project to get started.", Icon: "folder"}),
+		fluidui.NewButton("Create project", fluidui.ButtonProps{OnClick: func() { status.Widget.Text = "Creating a project…" }}),
 		status)
 }
 ```
@@ -30,7 +30,7 @@ func emptyExample() fluidui.Element {
 ### NewEmpty
 
 ```go
-func NewEmpty(id, title string, props EmptyProps) Element
+func NewEmpty(title string, props EmptyProps) Element
 ```
 
 ### EmptyProps

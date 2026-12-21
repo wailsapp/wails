@@ -10,7 +10,7 @@ import (
 // for Pages or anything else that follows a name.
 //
 //	nav := fluidui.NewNav("notes")
-//	fluidui.Button("back", "Back").OnClick(nav.Back)
+//	fluidui.Button("Back").OnClick(nav.Back)
 //
 // Set goes to a new place and clears what was ahead, as a link in a browser does.
 // Setting the current place does nothing. Back and Forward move through what is

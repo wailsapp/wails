@@ -77,7 +77,7 @@ func TestMenubarKeyboardHoverAndDisabledRovingFocus(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := ui.AddTree(Button("outside", "Outside").WithBounds(Rect{20, 400, 100, 36}), NewDropdownMenu("other", "Other", DropdownMenuProps{Options: []SelectOption{{Value: "unrelated", Label: "Unrelated"}}}).WithBounds(Rect{20, 450, 100, 36})); err != nil {
+	if err := ui.AddTree(idButton("outside", "Outside").WithBounds(Rect{20, 400, 100, 36}), idNewDropdownMenu("other", "Other", DropdownMenuProps{Options: []SelectOption{{Value: "unrelated", Label: "Unrelated"}}}).WithBounds(Rect{20, 450, 100, 36})); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(ui.Viewport); err != nil {
@@ -159,8 +159,8 @@ func TestNavigationMenuHoverEscapeNestedMenusAndViewport(t *testing.T) {
 	linkCalls := 0
 	n, err := ui.AddNavigationMenu(NavigationMenuOptions{ID: "nav", Items: []NavigationItem{
 		{ID: "disabled", Label: "Disabled", Disabled: true},
-		{ID: "one", Label: "One", Content: []Element{Button("one-link", "One link"), NewDropdownMenu("inner", "Inner menu", DropdownMenuProps{Options: []SelectOption{{Value: "action", Label: "Action"}}})}},
-		{ID: "two", Label: "Two", Content: []Element{Button("two-link", "Two link")}},
+		{ID: "one", Label: "One", Content: []Element{idButton("one-link", "One link"), idNewDropdownMenu("inner", "Inner menu", DropdownMenuProps{Options: []SelectOption{{Value: "action", Label: "Action"}}})}},
+		{ID: "two", Label: "Two", Content: []Element{idButton("two-link", "Two link")}},
 		{ID: "direct", Label: "Direct", OnClick: func() { linkCalls++ }},
 	}})
 	if err != nil {

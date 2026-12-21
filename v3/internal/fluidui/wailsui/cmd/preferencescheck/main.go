@@ -20,7 +20,7 @@ func main() {
 	ready := make(chan fluidui.SystemPreferences, 1)
 	_, err := window.NewWindow(app, window.WindowOptions{Window: application.WebviewWindowOptions{Title: "FluidUI preference delivery check", Width: 500, Height: 240}, NewView: func() (*window.View, error) {
 		model := fluidui.NewUI()
-		if err := model.AddTree(fluidui.NewTypography("title", "Native preference delivery", fluidui.TypographyProps{})); err != nil {
+		if err := model.AddTree(fluidui.NewTypography("Native preference delivery", fluidui.TypographyProps{}).ID("title")); err != nil {
 			return nil, err
 		}
 		binding := stage.FollowSystemPreferences(borealis.Light(), borealis.Dark(), fluidui.PreferenceAll)

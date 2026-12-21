@@ -12,7 +12,7 @@ import (
 func TestSelectionMicroanimationPaintsIntermediateStates(t *testing.T) {
 	for _, theme := range []fluidui.Theme{Light(), Dark()} {
 		for _, checked := range []bool{false, true} {
-			checkbox := fluidui.NewCheckbox("check", fluidui.CheckboxProps{})
+			checkbox := fluidui.NewCheckbox(fluidui.CheckboxProps{}).ID("check")
 			checkbox.Widget.Bounds = fluidui.Rect{W: 16, H: 16}
 			state := fluidui.ControlState{State: fluidui.State{Checked: checked, Progress: &fluidui.InteractionProgress{Checked: .5}}}
 			g := paintActionContent(t, theme, checkbox, state)
@@ -26,13 +26,13 @@ func TestSelectionMicroanimationPaintsIntermediateStates(t *testing.T) {
 				}
 			}
 		}
-		switcher := fluidui.NewSwitch("switch", fluidui.SwitchProps{})
+		switcher := fluidui.NewSwitch(fluidui.SwitchProps{}).ID("switch")
 		switcher.Widget.Bounds = fluidui.Rect{W: 34, H: 20}
 		g := paintActionContent(t, theme, switcher, fluidui.ControlState{State: fluidui.State{Checked: true, Progress: &fluidui.InteractionProgress{Checked: .5}}})
 		if len(g.fills) != 2 || g.fills[1].bounds.X != 9 || g.fills[1].bounds.W != 16 {
 			t.Fatal("switch thumb did not travel between endpoints", g.fills)
 		}
-		radio := fluidui.NewCheckbox("radio", fluidui.CheckboxProps{})
+		radio := fluidui.NewCheckbox(fluidui.CheckboxProps{}).ID("radio")
 		radio.Widget.Kind, radio.Widget.Bounds = fluidui.RadioKind, fluidui.Rect{W: 16, H: 16}
 		g = paintActionContent(t, theme, radio, fluidui.ControlState{State: fluidui.State{Progress: &fluidui.InteractionProgress{Checked: .5}}})
 		if len(g.fills) != 2 || g.fills[1].opacity != .5 || g.fills[1].bounds.W != 5 {
@@ -42,7 +42,7 @@ func TestSelectionMicroanimationPaintsIntermediateStates(t *testing.T) {
 }
 
 func TestMixedCheckboxDoesNotFlashCheckmarkWhenClearing(t *testing.T) {
-	e := fluidui.NewCheckbox("mixed", fluidui.CheckboxProps{})
+	e := fluidui.NewCheckbox(fluidui.CheckboxProps{}).ID("mixed")
 	e.Widget.Bounds = fluidui.Rect{W: 16, H: 16}
 	for _, amount := range []float64{0, .25, .75, 1} {
 		g := paintActionContent(t, Light(), e, fluidui.ControlState{State: fluidui.State{Progress: &fluidui.InteractionProgress{Checked: amount}, IndeterminateProgress: &amount}})
@@ -66,9 +66,9 @@ func TestDisabledMicroanimationKeepsContentAndFrameTogether(t *testing.T) {
 	amount := .5
 	state := fluidui.ControlState{State: fluidui.State{Disabled: true, DisabledProgress: &amount}}
 	for _, e := range []fluidui.Element{
-		fluidui.NewButton("button", "Save", fluidui.ButtonProps{}),
-		fluidui.NewButton("icon", "Save", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Check}, IconOnly: true}),
-		fluidui.NewSelect("select", fluidui.SelectProps{Value: "a", Options: []fluidui.SelectOption{{Value: "a", Label: "Alpha"}}}),
+		fluidui.NewButton("Save", fluidui.ButtonProps{}).ID("button"),
+		fluidui.NewButton("Save", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Check}, IconOnly: true}).ID("icon"),
+		fluidui.NewSelect(fluidui.SelectProps{Value: "a", Options: []fluidui.SelectOption{{Value: "a", Label: "Alpha"}}}).ID("select"),
 	} {
 		e.Widget.Bounds = fluidui.Rect{W: 140, H: 32}
 		g := paintActionContent(t, Light(), e, state)
@@ -88,7 +88,7 @@ func TestDisabledMicroanimationKeepsContentAndFrameTogether(t *testing.T) {
 func TestActionHoverAndSelectionUseSharedProgress(t *testing.T) {
 	for _, theme := range []fluidui.Theme{Light(), Dark()} {
 		for _, kind := range []fluidui.Kind{fluidui.ButtonKind, fluidui.ToggleKind, fluidui.TabKind} {
-			e := fluidui.NewButton("action", "Action", fluidui.ButtonProps{Variant: fluidui.Outline})
+			e := fluidui.NewButton("Action", fluidui.ButtonProps{Variant: fluidui.Outline}).ID("action")
 			e.Widget.Kind, e.Widget.Bounds = kind, fluidui.Rect{W: 140, H: 32}
 			paint := func(amount float64) *actionContentGPU {
 				return paintActionContent(t, theme, e, fluidui.ControlState{State: fluidui.State{Hovered: true, Checked: true, Progress: &fluidui.InteractionProgress{Hover: amount, Checked: amount}}})

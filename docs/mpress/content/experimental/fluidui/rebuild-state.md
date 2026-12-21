@@ -33,9 +33,12 @@ caret in the field and the focus, still on the button.
 A property comes back when it has a name. A property gets one in either of two ways.
 
 - **Binding it to a control names it** after the control's ID and what the binding sets.
-  In the starter, `fluidui.Input("name").BindValue(name)` names the property `name.value`, and
-  `fluidui.Text("greeting", "").BindText(greeting)` names its property `greeting.text`. A
-  property bound to several controls keeps the first name.
+  `fluidui.Input().ID("name").BindValue(name)` names the property `name.value`. The
+  starter's controls have no IDs, so they are named by their place: its field's property
+  is `@flex1/input1.value`, and its heading's is `@flex1/text1.text`. A name by place
+  changes when the control moves, such as when another field goes above it, so give a
+  control an ID if its value must survive that. A property bound to several controls
+  keeps the first name.
 - **`Named` names a property that nothing binds**, such as a count your code keeps:
 
 ```go
@@ -158,4 +161,4 @@ rebuild. Constructor's **State** panel lists them: see
 does the same through the application's tools: see
 [Screenshots and AI agents](/experimental/fluidui/agents/).
 
-Back to [Your first app](/experimental/fluidui/first-app/).
+Back to [Quick start](/experimental/fluidui/first-app/).

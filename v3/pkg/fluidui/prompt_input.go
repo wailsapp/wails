@@ -58,7 +58,7 @@ var promptInputInsets = Edges{Top: 4, Right: 6, Bottom: 4, Left: 6}
 
 // AddPromptInput is NewPromptInput followed by AddTree.
 func (ui *UI) AddPromptInput(id string, props PromptInputProps) (*PromptInput, error) {
-	return addMounted[*PromptInput](ui, NewPromptInput(id, props))
+	return addMounted[*PromptInput](ui, idNewPromptInput(id, props))
 }
 
 // NewPromptInput is a chat composer: a framed field that grows with its text,
@@ -67,12 +67,17 @@ func (ui *UI) AddPromptInput(id string, props PromptInputProps) (*PromptInput, e
 // enables the whole composer. Use Into to reach its *PromptInput:
 //
 //	var prompt *fluidui.PromptInput
-//	fluidui.NewPromptInput("prompt", fluidui.PromptInputProps{
+//	fluidui.NewPromptInput(fluidui.PromptInputProps{
 //		Placeholder: "Ask Claude to change something…",
 //		OnSubmit:    func(text string) { prompt.SetBusy(true); go run(text) },
 //		OnStop:      cancel,
 //	}).Into(&prompt)
-func NewPromptInput(id string, props PromptInputProps) Element {
+func NewPromptInput(props PromptInputProps) Element {
+	return idNewPromptInput(placeholderID(), props)
+}
+
+// idNewPromptInput is NewPromptInput with the ID it is given.
+func idNewPromptInput(id string, props PromptInputProps) Element {
 	minRows, maxRows := props.MinRows, props.MaxRows
 	if minRows == 0 {
 		minRows = 2

@@ -107,15 +107,15 @@ func newRepaintFixture(t *testing.T) *repaintFixture {
 			r.Fill(b, 0, c)
 		}
 	}
-	page := NewEmbeddedSurface("page", EmbeddedSurfaceProps{
+	page := idNewEmbeddedSurface("page", EmbeddedSurfaceProps{
 		Paint: func(r *Renderer, b Rect) { fill("page", color.NRGBA{R: 255, A: 255})(r, b) },
 		Wheel: func(x, y, dx, dy float64) bool { return true },
 	}).WithBounds(Rect{X: 0, Y: 30, W: 200, H: 170})
 	if err := f.u.AddTree(
-		NewCustom("header", fill("header", color.NRGBA{G: 255, A: 255})).WithBounds(Rect{X: 0, Y: 0, W: 300, H: 30}),
+		idNewCustom("header", fill("header", color.NRGBA{G: 255, A: 255})).WithBounds(Rect{X: 0, Y: 0, W: 300, H: 30}),
 		page,
-		NewCustom("side", fill("side", color.NRGBA{B: 255, A: 255})).WithBounds(Rect{X: 200, Y: 30, W: 100, H: 170}),
-		NewCustom("badge", fill("badge", color.NRGBA{R: 9, G: 9, B: 9, A: 255})).WithBounds(Rect{X: 190, Y: 40, W: 20, H: 20}),
+		idNewCustom("side", fill("side", color.NRGBA{B: 255, A: 255})).WithBounds(Rect{X: 200, Y: 30, W: 100, H: 170}),
+		idNewCustom("badge", fill("badge", color.NRGBA{R: 9, G: 9, B: 9, A: 255})).WithBounds(Rect{X: 190, Y: 40, W: 20, H: 20}),
 	); err != nil {
 		t.Fatal(err)
 	}
@@ -169,7 +169,7 @@ func TestDrawSurfaceRegionGrowsToWholePixels(t *testing.T) {
 	defer r.Close()
 	u := NewUI()
 	u.TrackInk(true)
-	page := NewEmbeddedSurface("page", EmbeddedSurfaceProps{Paint: func(r *Renderer, b Rect) { r.Fill(b, 0, color.NRGBA{A: 255}) }}).
+	page := idNewEmbeddedSurface("page", EmbeddedSurfaceProps{Paint: func(r *Renderer, b Rect) { r.Fill(b, 0, color.NRGBA{A: 255}) }}).
 		WithBounds(Rect{X: 10.2, Y: 20.3, W: 40.4, H: 30.1})
 	if err := u.AddTree(page); err != nil {
 		t.Fatal(err)
@@ -267,7 +267,7 @@ func TestWheelOverASurfaceIsSurfaceInput(t *testing.T) {
 func TestUpdateReportsASurfaceChangeApart(t *testing.T) {
 	u := NewUI()
 	changed := false
-	page := NewEmbeddedSurface("page", EmbeddedSurfaceProps{Update: func() bool { return changed }}).WithBounds(Rect{W: 100, H: 100})
+	page := idNewEmbeddedSurface("page", EmbeddedSurfaceProps{Update: func() bool { return changed }}).WithBounds(Rect{W: 100, H: 100})
 	if err := u.AddTree(page); err != nil {
 		t.Fatal(err)
 	}
@@ -278,7 +278,7 @@ func TestUpdateReportsASurfaceChangeApart(t *testing.T) {
 	if !u.Update(2*time.Millisecond) || !u.UpdateSurfaceOnly() {
 		t.Fatal("the page's change should be an update that is the surface's alone")
 	}
-	if err := u.AddTree(Button("b", "b").WithBounds(Rect{X: 100, W: 50, H: 30})); err != nil {
+	if err := u.AddTree(idButton("b", "b").WithBounds(Rect{X: 100, W: 50, H: 30})); err != nil {
 		t.Fatal(err)
 	}
 	u.Update(3 * time.Millisecond)
@@ -292,7 +292,7 @@ func TestUpdateReportsASurfaceChangeApart(t *testing.T) {
 func TestSurfaceHitsCountWhatTheSurfaceTook(t *testing.T) {
 	u := NewUI()
 	var keys, texts, moves int
-	page := NewEmbeddedSurface("page", EmbeddedSurfaceProps{
+	page := idNewEmbeddedSurface("page", EmbeddedSurfaceProps{
 		Pointer: func(e SurfacePointer) {
 			if e.Phase == "move" {
 				moves++
@@ -301,7 +301,7 @@ func TestSurfaceHitsCountWhatTheSurfaceTook(t *testing.T) {
 		Key:  func(k Key, _ Modifiers) bool { keys++; return k != KeyTab },
 		Text: func(string, Modifiers) { texts++ },
 	}).WithBounds(Rect{X: 0, Y: 30, W: 200, H: 100})
-	button := Button("b", "Button").WithBounds(Rect{X: 220, Y: 30, W: 60, H: 30})
+	button := idButton("b", "Button").WithBounds(Rect{X: 220, Y: 30, W: 60, H: 30})
 	if err := u.AddTree(page, button); err != nil {
 		t.Fatal(err)
 	}

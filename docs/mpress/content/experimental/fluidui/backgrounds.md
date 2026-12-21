@@ -10,7 +10,7 @@ Any element can have a colour, a gradient or an image behind it, in one line:
 <!-- compile: note -->
 ```go
 func note() fluidui.Element {
-	return fluidui.Card("note", fluidui.Text("title", "Notes")).Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12)
+	return fluidui.Card(fluidui.Text("Notes")).Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12)
 }
 ```
 
@@ -42,9 +42,9 @@ import (
 
 func main() {
 	content := func() fluidui.Element {
-		return fluidui.FlexColumn("page",
-			fluidui.Card("note", fluidui.Text("title", "A note").Weight(600)).Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12),
-			fluidui.FlexColumn("banner").Height(fluidui.Px(120)).Fluid().Radius(16).
+		return fluidui.FlexColumn(
+			fluidui.Card(fluidui.Text("A note").Weight(600)).Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12),
+			fluidui.FlexColumn().Height(fluidui.Px(120)).Fluid().Radius(16).
 				Background(fluidui.LinearFill(135, fluidui.ColorPrimary, fluidui.RGB(0x7c3aed))).Shadow(fluidui.Elevation(2)...),
 		).Padding(24).Gap(16)
 	}
@@ -53,7 +53,7 @@ func main() {
 		Name: "background",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "background", Width: 420, Height: 320,
 		Content: window.Content(content),
 	})
@@ -90,9 +90,9 @@ go run ./internal/fluidui/examples/backgrounds
 <!-- compile: solid -->
 ```go
 func solid() fluidui.Element {
-	return fluidui.FlexRow("colors",
-		fluidui.FlexColumn("fixed").Size(80, 80).Background(fluidui.Solid(fluidui.RGB(0x1e3a8a))),
-		fluidui.FlexColumn("themed").Size(80, 80).Background(fluidui.Solid(fluidui.ColorPrimary)),
+	return fluidui.FlexRow(
+		fluidui.FlexColumn().Size(80, 80).Background(fluidui.Solid(fluidui.RGB(0x1e3a8a))),
+		fluidui.FlexColumn().Size(80, 80).Background(fluidui.Solid(fluidui.ColorPrimary)),
 	).Gap(8)
 }
 ```
@@ -108,9 +108,9 @@ A theme colour is looked up each time it draws, so light and dark need no code o
 <!-- compile: gradients -->
 ```go
 func gradients() fluidui.Element {
-	return fluidui.FlexRow("gradients",
-		fluidui.FlexColumn("linear").Size(160, 80).Background(fluidui.LinearFill(135, fluidui.ColorPrimary, fluidui.RGB(0x7c3aed))),
-		fluidui.FlexColumn("radial").Size(160, 80).Background(fluidui.RadialFill(fluidui.RGB(0xfde68a), fluidui.RGB(0xf97316))),
+	return fluidui.FlexRow(
+		fluidui.FlexColumn().Size(160, 80).Background(fluidui.LinearFill(135, fluidui.ColorPrimary, fluidui.RGB(0x7c3aed))),
+		fluidui.FlexColumn().Size(160, 80).Background(fluidui.RadialFill(fluidui.RGB(0xfde68a), fluidui.RGB(0xf97316))),
 	).Gap(8)
 }
 ```
@@ -124,7 +124,7 @@ func gradients() fluidui.Element {
 <!-- compile: stops -->
 ```go
 func stops() fluidui.Element {
-	return fluidui.FlexColumn("stripe").Size(240, 40).Background(fluidui.LinearFill(90,
+	return fluidui.FlexColumn().Size(240, 40).Background(fluidui.LinearFill(90,
 		fluidui.RGB(0x0ea5e9), fluidui.Stop(.4, fluidui.RGB(0x0ea5e9)), fluidui.Stop(.4, fluidui.ColorAccent), fluidui.ColorAccent))
 }
 ```
@@ -163,7 +163,7 @@ func main() {
 		Name: "Backgrounds",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Backgrounds", Width: 720, Height: 480,
 		Content: window.Content(images),
 	})
@@ -176,9 +176,9 @@ func main() {
 <!-- compile: images -->
 ```go
 func images() fluidui.Element {
-	return fluidui.FlexRow("images",
-		fluidui.FlexColumn("cover").Size(240, 160).Background(fluidui.BitmapFill(photo)).Radius(16),
-		fluidui.FlexColumn("pattern").Size(240, 160).Background(fluidui.TileFill(paper)),
+	return fluidui.FlexRow(
+		fluidui.FlexColumn().Size(240, 160).Background(fluidui.BitmapFill(photo)).Radius(16),
+		fluidui.FlexColumn().Size(240, 160).Background(fluidui.TileFill(paper)),
 	).Gap(8)
 }
 ```
@@ -192,7 +192,7 @@ func images() fluidui.Element {
 <!-- compile: placed -->
 ```go
 func placed() fluidui.Element {
-	return fluidui.FlexColumn("banner").Size(320, 80).Background(fluidui.BitmapFill(photo).Position(.5, 0))
+	return fluidui.FlexColumn().Size(320, 80).Background(fluidui.BitmapFill(photo).Position(.5, 0))
 }
 ```
 
@@ -201,7 +201,7 @@ func placed() fluidui.Element {
 <!-- compile: band -->
 ```go
 func band() fluidui.Element {
-	return fluidui.FlexColumn("band").Size(320, 80).Background(fluidui.TileFill(paper).Repeat(fluidui.RepeatX))
+	return fluidui.FlexColumn().Size(320, 80).Background(fluidui.TileFill(paper).Repeat(fluidui.RepeatX))
 }
 ```
 
@@ -249,16 +249,16 @@ func picture(name string) *fluidui.Bitmap {
 func main() {
 	photo, paper := picture("photo.jpg"), picture("paper.png")
 	content := func() fluidui.Element {
-		return fluidui.FlexRow("embedded",
-			fluidui.FlexColumn("cover").Size(240, 160).Background(fluidui.BitmapFill(photo)).Radius(16),
-			fluidui.FlexColumn("pattern").Size(240, 160).Background(fluidui.TileFill(paper)),
+		return fluidui.FlexRow(
+			fluidui.FlexColumn().Size(240, 160).Background(fluidui.BitmapFill(photo)).Radius(16),
+			fluidui.FlexColumn().Size(240, 160).Background(fluidui.TileFill(paper)),
 		).Gap(8).Padding(24)
 	}
 	app := application.New(application.Options{
 		Name: "Embedded",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Embedded", Width: 560, Height: 240,
 		Content: window.Content(content),
 	})
@@ -283,7 +283,7 @@ A paint holds a colour, a gradient over it and an image over both, as CSS does. 
 ```go
 func layers() fluidui.Element {
 	scrim := fluidui.LinearFill(180, color.NRGBA{}, color.NRGBA{A: 180})
-	return fluidui.FlexColumn("hero", fluidui.Text("hero-title", "Welcome")).Size(320, 120).Padding(16).
+	return fluidui.FlexColumn(fluidui.Text("Welcome")).Size(320, 120).Padding(16).
 		Background(fluidui.BitmapFill(paper).Over(scrim.Over(fluidui.Solid(fluidui.ColorCard)))).Radius(16)
 }
 ```
@@ -297,7 +297,7 @@ func layers() fluidui.Element {
 <!-- compile: framed -->
 ```go
 func framed() fluidui.Element {
-	return fluidui.FlexColumn("framed").Size(200, 120).
+	return fluidui.FlexColumn().Size(200, 120).
 		Radius(14).
 		Background(fluidui.Solid(fluidui.ColorCard)).
 		Border(1, fluidui.Solid(fluidui.ColorBorder)).
@@ -316,9 +316,9 @@ Nothing is clipped unless you ask. `ClipContent` keeps an element's children ins
 <!-- compile: clipped -->
 ```go
 func clipped() fluidui.Element {
-	return fluidui.Card("photo-card",
-		fluidui.Image("photo", photo).Fit(fluidui.ImageCover).Fluid().Height(fluidui.Px(120)),
-		fluidui.Text("caption", "A long way down"),
+	return fluidui.Card(
+		fluidui.Image(photo).Fit(fluidui.ImageCover).Fluid().Height(fluidui.Px(120)),
+		fluidui.Text("A long way down"),
 	).Padding(0).ClipContent()
 }
 ```

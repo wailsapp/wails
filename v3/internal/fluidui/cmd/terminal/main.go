@@ -43,8 +43,8 @@ func run() error {
 	const width, height = 1280, 800
 	const columns, rows = 120, 32
 	app := &terminalApp{ui: fluidui.NewUI(), output: make(chan []byte, 128)}
-	root := fluidui.NewFlex("terminal-root", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100)},
-		fluidui.NewFlex("terminal-body", fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}))
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100)},
+		fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}).ID("terminal-body")).ID("terminal-root")
 	root.Widget.Paint = func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		r.Fill(bounds, 0, color.NRGBA{R: 10, G: 14, B: 22, A: 255})
 	}

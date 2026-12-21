@@ -14,7 +14,7 @@ func TestShowcaseShowsLiveDemoAndItsSource(t *testing.T) {
 	clip := &memClipboard{}
 	app.Clipboard = clip
 	src := "func demo() {\n\tx := 1\n}"
-	demo := NewText("demo-text", "live", TextProps{})
+	demo := idNewText("demo-text", "live", TextProps{})
 	if err := app.AddTree(Showcase(app, "sc", ShowcaseProps{Title: "Demo", Description: "d", Demo: demo, Source: src})); err != nil {
 		t.Fatal(err)
 	}

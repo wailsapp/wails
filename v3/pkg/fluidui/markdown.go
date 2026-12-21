@@ -89,13 +89,18 @@ type markdownTableState struct {
 // area. Text is laid out with the UI's measurer, or a deterministic fallback
 // when a headless caller has not supplied one.
 func (ui *UI) AddMarkdownView(options MarkdownViewOptions) (*MarkdownView, error) {
-	return addMounted[*MarkdownView](ui, NewMarkdownView(options.ID, options))
+	return addMounted[*MarkdownView](ui, idNewMarkdownView(options.ID, options))
 }
 
 // NewMarkdownView is a Markdown document inside a normal scroll area, or, with
 // Options.AutoHeight, a column as tall as the document. Options.ID is replaced
 // by id. Use Into to reach its *MarkdownView.
-func NewMarkdownView(id string, options MarkdownViewOptions) Element {
+func NewMarkdownView(options MarkdownViewOptions) Element {
+	return idNewMarkdownView(placeholderID(), options)
+}
+
+// idNewMarkdownView is NewMarkdownView with the ID it is given.
+func idNewMarkdownView(id string, options MarkdownViewOptions) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("markdown view requires an ID"))
 	}
@@ -125,10 +130,10 @@ func NewMarkdownView(id string, options MarkdownViewOptions) Element {
 	}
 	var root Element
 	if options.AutoHeight {
-		root = NewFlex(id, FlexStyle{Direction: Column, Width: Percent(100), NoShrink: true}, content)
+		root = idNewFlex(id, FlexStyle{Direction: Column, Width: Percent(100), NoShrink: true}, content)
 		v.autoHeight = true
 	} else {
-		root = ScrollArea(id, content)
+		root = idScrollArea(id, content)
 	}
 	v.root, v.content = root.Widget, content.Widget
 	v.root.Parent = options.Parent

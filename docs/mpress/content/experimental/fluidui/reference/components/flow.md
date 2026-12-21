@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func flowExample() fluidui.Element {
-	status := fluidui.NewText("flow-status", "Drag a node, or pull a line between handles", fluidui.TextProps{})
+	status := fluidui.NewText("Drag a node, or pull a line between handles", fluidui.TextProps{})
 	nodes := []flow.Node{
 		{ID: "webhook", Position: flow.XYPosition{X: 0, Y: 60},
 			Data: flow.NodeData{Label: "Webhook", Description: "POST /orders", Icon: "globe"}},
@@ -50,7 +50,7 @@ func flowExample() fluidui.Element {
 			}
 		},
 	})
-	return fluidui.NewFlex("flow-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
 		canvas.Element.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(230), NoShrink: true}),
 		status)
 }

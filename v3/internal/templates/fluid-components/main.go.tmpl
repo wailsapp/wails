@@ -14,7 +14,7 @@ func main() {
 		Name: "{{.ProjectName}}",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "{{.ProjectName}}", Width: 1440, Height: 900,
 		Content: window.Retained(newView),
 	})

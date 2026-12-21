@@ -6,7 +6,7 @@ import (
 )
 
 func workEntry(id string) Element {
-	return NewToolCall(id, ToolCallProps{Name: "Bash", Summary: "go test ./...", Status: ToolCallSucceeded, Quiet: true})
+	return idNewToolCall(id, ToolCallProps{Name: "Bash", Summary: "go test ./...", Status: ToolCallSucceeded, Quiet: true})
 }
 
 func mountWorkGroup(t *testing.T, props WorkGroupProps, entries ...Element) (*UI, *WorkGroup) {
@@ -15,7 +15,7 @@ func mountWorkGroup(t *testing.T, props WorkGroupProps, entries ...Element) (*UI
 	r, _ := gpuRoutingRenderer(t, 480, 400, 1, NeutralDark())
 	ui.MeasureWidget = r.MeasureWidget
 	var g *WorkGroup
-	if err := ui.AddTree(FlexColumn("root", NewWorkGroup("work", props, entries...).Into(&g)).Fill()); err != nil {
+	if err := ui.AddTree(idFlexColumn("root", idNewWorkGroup("work", props, entries...).Into(&g)).Fill()); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 480, 400)
@@ -95,7 +95,7 @@ func TestWorkGroupSetOpenBeforeItFolds(t *testing.T) {
 }
 
 func TestWorkGroupRejectsAnEmptyID(t *testing.T) {
-	if err := NewUI().AddTree(NewWorkGroup("", WorkGroupProps{})); err == nil {
+	if err := NewUI().AddTree(idNewWorkGroup("", WorkGroupProps{})); err == nil {
 		t.Fatal("accepted a work group with no ID")
 	}
 }

@@ -82,42 +82,42 @@ pkg/application EnvironmentInfo.OSInfo *operatingsystem.OS
 pkg/application EnvironmentInfo.PlatformInfo map[string]any
 pkg/application FileFilter.DisplayName string
 pkg/application FileFilter.Pattern string
-pkg/application FluidWindowOptions.AlwaysOnTop bool
-pkg/application FluidWindowOptions.BackgroundColour RGBA
-pkg/application FluidWindowOptions.BackgroundType BackgroundType
-pkg/application FluidWindowOptions.CloseButtonState ButtonState
-pkg/application FluidWindowOptions.Content Content
-pkg/application FluidWindowOptions.ContentProtectionEnabled bool
-pkg/application FluidWindowOptions.DisableResize bool
-pkg/application FluidWindowOptions.EnableFileDrop bool
-pkg/application FluidWindowOptions.Frameless bool
-pkg/application FluidWindowOptions.FullscreenButtonState ButtonState
-pkg/application FluidWindowOptions.Height int
-pkg/application FluidWindowOptions.Hidden bool
-pkg/application FluidWindowOptions.HideOnEscape bool
-pkg/application FluidWindowOptions.HideOnFocusLost bool
-pkg/application FluidWindowOptions.IgnoreMouseEvents bool
-pkg/application FluidWindowOptions.InitialPosition WindowStartPosition
-pkg/application FluidWindowOptions.KeyBindings map[string]func(window Window)
-pkg/application FluidWindowOptions.Linux LinuxWindow
-pkg/application FluidWindowOptions.Mac MacWindow
-pkg/application FluidWindowOptions.MaxHeight int
-pkg/application FluidWindowOptions.MaxWidth int
-pkg/application FluidWindowOptions.MaximiseButtonState ButtonState
-pkg/application FluidWindowOptions.MinHeight int
-pkg/application FluidWindowOptions.MinWidth int
-pkg/application FluidWindowOptions.MinimiseButtonState ButtonState
-pkg/application FluidWindowOptions.Name string
-pkg/application FluidWindowOptions.Screen *Screen
-pkg/application FluidWindowOptions.ShowInactive bool
-pkg/application FluidWindowOptions.SizeToContent bool
-pkg/application FluidWindowOptions.StartState WindowState
-pkg/application FluidWindowOptions.Title string
-pkg/application FluidWindowOptions.UseApplicationMenu bool
-pkg/application FluidWindowOptions.Width int
-pkg/application FluidWindowOptions.Windows WindowsWindow
-pkg/application FluidWindowOptions.X int
-pkg/application FluidWindowOptions.Y int
+pkg/application FluidUIWindowOptions.AlwaysOnTop bool
+pkg/application FluidUIWindowOptions.BackgroundColour RGBA
+pkg/application FluidUIWindowOptions.BackgroundType BackgroundType
+pkg/application FluidUIWindowOptions.CloseButtonState ButtonState
+pkg/application FluidUIWindowOptions.Content Content
+pkg/application FluidUIWindowOptions.ContentProtectionEnabled bool
+pkg/application FluidUIWindowOptions.DisableResize bool
+pkg/application FluidUIWindowOptions.EnableFileDrop bool
+pkg/application FluidUIWindowOptions.Frameless bool
+pkg/application FluidUIWindowOptions.FullscreenButtonState ButtonState
+pkg/application FluidUIWindowOptions.Height int
+pkg/application FluidUIWindowOptions.Hidden bool
+pkg/application FluidUIWindowOptions.HideOnEscape bool
+pkg/application FluidUIWindowOptions.HideOnFocusLost bool
+pkg/application FluidUIWindowOptions.IgnoreMouseEvents bool
+pkg/application FluidUIWindowOptions.InitialPosition WindowStartPosition
+pkg/application FluidUIWindowOptions.KeyBindings map[string]func(window Window)
+pkg/application FluidUIWindowOptions.Linux LinuxWindow
+pkg/application FluidUIWindowOptions.Mac MacWindow
+pkg/application FluidUIWindowOptions.MaxHeight int
+pkg/application FluidUIWindowOptions.MaxWidth int
+pkg/application FluidUIWindowOptions.MaximiseButtonState ButtonState
+pkg/application FluidUIWindowOptions.MinHeight int
+pkg/application FluidUIWindowOptions.MinWidth int
+pkg/application FluidUIWindowOptions.MinimiseButtonState ButtonState
+pkg/application FluidUIWindowOptions.Name string
+pkg/application FluidUIWindowOptions.Screen *Screen
+pkg/application FluidUIWindowOptions.ShowInactive bool
+pkg/application FluidUIWindowOptions.SizeToContent bool
+pkg/application FluidUIWindowOptions.StartState WindowState
+pkg/application FluidUIWindowOptions.Title string
+pkg/application FluidUIWindowOptions.UseApplicationMenu bool
+pkg/application FluidUIWindowOptions.Width int
+pkg/application FluidUIWindowOptions.Windows WindowsWindow
+pkg/application FluidUIWindowOptions.X int
+pkg/application FluidUIWindowOptions.Y int
 pkg/application IOSOptions.ApplicationNameForUserAgent string
 pkg/application IOSOptions.BackgroundColour RGBA
 pkg/application IOSOptions.DisableBounce bool
@@ -1378,7 +1378,7 @@ pkg/application func (*WindowManager) GetAll() []Window
 pkg/application func (*WindowManager) GetByID(id uint) (Window, bool)
 pkg/application func (*WindowManager) GetByName(name string) (Window, bool)
 pkg/application func (*WindowManager) New() *WebviewWindow
-pkg/application func (*WindowManager) NewFluidWindow(options FluidWindowOptions) *WebviewWindow
+pkg/application func (*WindowManager) NewFluidUIWindow(options FluidUIWindowOptions) *WebviewWindow
 pkg/application func (*WindowManager) NewNotchWindow(options NotchWindowOptions) *NotchWindow
 pkg/application func (*WindowManager) NewWithOptions(windowOptions WebviewWindowOptions) *WebviewWindow
 pkg/application func (*WindowManager) OnCreate(callback func(Window))
@@ -1597,7 +1597,7 @@ pkg/application type EventManager struct
 pkg/application type EventProcessor struct
 pkg/application type FatalError struct
 pkg/application type FileFilter struct
-pkg/application type FluidWindowOptions struct
+pkg/application type FluidUIWindowOptions struct
 pkg/application type GSList C.GSList
 pkg/application type GSList _Ctype_GSList
 pkg/application type GSList struct

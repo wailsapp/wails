@@ -31,7 +31,7 @@ func TabsGallery(theme Theme) (*UI, func(*Renderer)) {
 		add(&Widget{ID: "profile-" + tab.choice, Kind: TabKind, Parent: "profile-list", Choice: tab.choice, Text: tab.text, Disabled: tab.choice == "locked"})
 	}
 	add(&Widget{ID: "account-panel", Kind: TabsContentKind, Parent: "profile-tabs", Choice: "account", Flex: &FlexStyle{Direction: Column, Gap: 8}})
-	account := Field("account", Input("account-name").Value("Alex Lee")).Label("Display name")
+	account := Field(Input().ID("account-name").Value("Alex Lee")).ID("account").Label("Display name")
 	account.Widget.Parent = "account-panel"
 	if err := app.AddTree(account); err != nil {
 		panic(err)
@@ -52,7 +52,7 @@ func TabsGallery(theme Theme) (*UI, func(*Renderer)) {
 	add(&Widget{ID: "overview-title", Kind: LabelKind, Parent: "overview-panel", Text: "Manual activation", Flex: &FlexStyle{Height: Px(22), NoShrink: true}})
 	add(&Widget{ID: "overview-help", Kind: TextareaKind, Parent: "overview-panel", Text: "Use Up / Down to focus a tab. Press Enter or Space to show its panel.", Flex: &FlexStyle{Height: Px(100), NoShrink: true}})
 	add(&Widget{ID: "settings-panel", Kind: TabsContentKind, Parent: "manual-tabs", Choice: "settings", Flex: &FlexStyle{Direction: Column, Gap: 12}})
-	settings := Field("settings", Switch("settings-switch").Checked()).Label("Notifications")
+	settings := Field(Switch().ID("settings-switch").Checked()).ID("settings").Label("Notifications")
 	settings.Widget.Parent = "settings-panel"
 	if err := app.AddTree(settings); err != nil {
 		panic(err)

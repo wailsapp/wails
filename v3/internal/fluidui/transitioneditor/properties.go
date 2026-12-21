@@ -48,7 +48,7 @@ func (e *Editor) SetPropertiesVisible(visible bool) {
 }
 
 func (e *Editor) propertyPanel() fluidui.Element {
-	fields := []fluidui.Element{fluidui.Text(e.id+"-property-hint", "Enter or leave a field to apply.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), fluidui.Text(e.id+"-property-units", "Sizes: px / % / auto · Colours: hex").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})}
+	fields := []fluidui.Element{fluidui.Text("Enter or leave a field to apply.").ID(e.id + "-property-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), fluidui.Text("Sizes: px / % / auto · Colours: hex").ID(e.id + "-property-units").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})}
 	for _, item := range []struct{ key, label string }{
 		{"width", "Width"}, {"height", "Height"}, {"grow", "Grow"}, {"gap", "Gap"},
 		{"padding-top", "Padding top"}, {"padding-right", "Padding right"}, {"padding-bottom", "Padding bottom"}, {"padding-left", "Padding left"},
@@ -56,7 +56,7 @@ func (e *Editor) propertyPanel() fluidui.Element {
 		{"background", "Background"}, {"foreground", "Text colour"}, {"border", "Border colour"}, {"radius", "Radius"},
 	} {
 		key := item.key
-		input := fluidui.NewInput(e.id+"-property-"+key, fluidui.InputProps{}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(30)})
+		input := fluidui.NewInput(fluidui.InputProps{}).ID(e.id + "-property-" + key).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(30)})
 		input.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: stringPtr(item.label)}
 		input.Widget.OnEvent = func(event fluidui.Event) {
 			if event.Type != fluidui.Commit && event.Type != fluidui.Blur {
@@ -70,11 +70,11 @@ func (e *Editor) propertyPanel() fluidui.Element {
 			}
 		}
 		e.fields["property-"+key] = input.Widget
-		label := fluidui.Text(e.id+"-property-"+key+"-label", item.label).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).For(input.Widget.ID).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(104), NoShrink: true})
-		fields = append(fields, fluidui.NewFlex(e.id+"-property-"+key+"-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, NoShrink: true}, label, input))
+		label := fluidui.Text(item.label).ID(e.id + "-property-" + key + "-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).For(input.Widget.ID).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(104), NoShrink: true})
+		fields = append(fields, fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, NoShrink: true}, label, input).ID(e.id+"-property-"+key+"-row"))
 	}
-	reset := fluidui.NewButton(e.id+"-properties-reset", "Reset properties", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: e.resetProperties})
-	copy := fluidui.NewButton(e.id+"-properties-copy", "Copy JSON", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	reset := fluidui.NewButton("Reset properties", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: e.resetProperties}).ID(e.id + "-properties-reset")
+	copy := fluidui.NewButton("Copy JSON", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		p, err := e.Properties(e.selected)
 		if err == nil {
 			var data []byte
@@ -88,10 +88,10 @@ func (e *Editor) propertyPanel() fluidui.Element {
 		} else {
 			e.controls["status"].Text = "Properties copied."
 		}
-	}})
+	}}).ID(e.id + "-properties-copy")
 	e.controls["properties-reset"], e.controls["properties-copy"] = reset.Widget, copy.Widget
-	fields = append(fields, fluidui.NewFlex(e.id+"-property-actions", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, NoShrink: true}, reset, copy))
-	panel := fluidui.NewFlex(e.id+"-properties", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, NoShrink: true}, fields...)
+	fields = append(fields, fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, NoShrink: true}, reset, copy).ID(e.id+"-property-actions"))
+	panel := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, NoShrink: true}, fields...).ID(e.id + "-properties")
 	e.sections["properties"] = panel.Widget
 	return panel
 }

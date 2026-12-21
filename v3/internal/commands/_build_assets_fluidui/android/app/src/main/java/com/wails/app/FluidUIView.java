@@ -83,7 +83,7 @@ import javax.microedition.khronos.egl.EGLDisplay;
 import javax.microedition.khronos.opengles.GL10;
 
 /**
- * FluidUIView shows a window drawn by a GPU toolkit (application.NewFluidWindow)
+ * FluidUIView shows a window drawn by a GPU toolkit (application.NewFluidUIWindow)
  * instead of the WebView. The Go side draws with OpenGL ES on GLSurfaceView's
  * rendering thread, and asks for each frame: nothing is drawn while nothing
  * changes. A hidden EditText serves the input method while a text field of the

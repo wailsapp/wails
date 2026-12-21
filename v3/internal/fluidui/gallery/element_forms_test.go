@@ -79,8 +79,8 @@ func statefulForms() map[string]elementForm {
 			for i := range rows {
 				rows[i] = DataTableRow{ID: fmt.Sprint("row-", i), Cells: map[string]string{"name": fmt.Sprint("Invoice ", i), "state": "Paid"}}
 			}
-			return NewDataTable("t", DataTableOptions{PageSize: 5, Selectable: true, Rows: rows,
-				Columns: []DataTableColumn{{ID: "name", Label: "Name", Sortable: true, Filterable: true}, {ID: "state", Label: "State"}}}).Into(&dataTable)
+			return NewDataTable(DataTableOptions{PageSize: 5, Selectable: true, Rows: rows,
+				Columns: []DataTableColumn{{ID: "name", Label: "Name", Sortable: true, Filterable: true}, {ID: "state", Label: "State"}}}).ID("t").Into(&dataTable)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Focus("t::filter"); err != nil {
@@ -99,7 +99,7 @@ func statefulForms() map[string]elementForm {
 	var table *Table
 	forms["table"] = elementForm{
 		build: func() Element {
-			return NewTable("t", TableOptions{Columns: []TableColumn{{Label: "Invoice", Width: 150}, {Label: "Total", Right: true}}, Rows: [][]string{{"INV-1", "$10"}, {"INV-2", "$20"}}}).Into(&table)
+			return NewTable(TableOptions{Columns: []TableColumn{{Label: "Invoice", Width: 150}, {Label: "Total", Right: true}}, Rows: [][]string{{"INV-1", "$10"}, {"INV-2", "$20"}}}).ID("t").Into(&table)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := table.SetRows([][]string{{"INV-3", "$30"}}); err != nil {
@@ -115,7 +115,7 @@ func statefulForms() map[string]elementForm {
 			if err != nil {
 				panic(err)
 			}
-			return NewDiffView("t", DiffViewOptions{Diff: changes, Language: syntax.Go}).Size(500, 200).Into(&diff)
+			return NewDiffView(DiffViewOptions{Diff: changes, Language: syntax.Go}).ID("t").Size(500, 200).Into(&diff)
 		},
 		use: func(t *testing.T, app *UI) {
 			if diff.ChangeCount() != 1 {
@@ -131,10 +131,10 @@ func statefulForms() map[string]elementForm {
 	opened := 0
 	forms["drawer"] = elementForm{
 		build: func() Element {
-			return NewDrawer("t", DrawerOptions{Open: true, Title: "Move goal", Description: "Drag the handle.",
-				Content:      []Element{Text("drawer-body", "Inside")},
-				Footer:       []Element{Button("drawer-done", "Done")},
-				OnOpenChange: func(open bool) { opened++ }}).Into(&drawer)
+			return NewDrawer(DrawerOptions{Open: true, Title: "Move goal", Description: "Drag the handle.",
+				Content:      []Element{Text("Inside").ID("drawer-body")},
+				Footer:       []Element{Button("Done").ID("drawer-done")},
+				OnOpenChange: func(open bool) { opened++ }}).ID("t").Into(&drawer)
 		},
 		use: func(t *testing.T, app *UI) {
 			opened = 0
@@ -150,7 +150,7 @@ func statefulForms() map[string]elementForm {
 	var markdown *MarkdownView
 	forms["markdown"] = elementForm{
 		build: func() Element {
-			return NewMarkdownView("t", MarkdownViewOptions{Text: "# Title\n\nA [link](https://wails.io) and a table.\n\n| a | b |\n| - | - |\n| 1 | 2 |\n"}).Size(500, 300).Into(&markdown)
+			return NewMarkdownView(MarkdownViewOptions{Text: "# Title\n\nA [link](https://wails.io) and a table.\n\n| a | b |\n| - | - |\n| 1 | 2 |\n"}).ID("t").Size(500, 300).Into(&markdown)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := markdown.SetText("# Changed"); err != nil {
@@ -165,7 +165,7 @@ func statefulForms() map[string]elementForm {
 	var picked string
 	forms["menubar"] = elementForm{
 		build: func() Element {
-			return NewMenubar("t", MenubarOptions{Menus: []MenubarMenu{{ID: "file", Label: "File", Items: formOptions}, {ID: "edit", Label: "Edit", Items: formOptions}}, OnAction: func(v string) { picked = v }})
+			return NewMenubar(MenubarOptions{Menus: []MenubarMenu{{ID: "file", Label: "File", Items: formOptions}, {ID: "edit", Label: "Edit", Items: formOptions}}, OnAction: func(v string) { picked = v }}).ID("t")
 		},
 		use: func(t *testing.T, app *UI) {
 			if _, ok := app.Lookup("t::file"); !ok {
@@ -184,7 +184,7 @@ func statefulForms() map[string]elementForm {
 	var promptSent []string
 	forms["prompt-input"] = elementForm{
 		build: func() Element {
-			return NewPromptInput("t", PromptInputProps{Placeholder: "Ask Claude…", OnSubmit: func(text string) { promptSent = append(promptSent, text) }}).Into(&prompt)
+			return NewPromptInput(PromptInputProps{Placeholder: "Ask Claude…", OnSubmit: func(text string) { promptSent = append(promptSent, text) }}).ID("t").Into(&prompt)
 		},
 		use: func(t *testing.T, app *UI) {
 			promptSent = nil
@@ -205,7 +205,7 @@ func statefulForms() map[string]elementForm {
 	var thought *Reasoning
 	forms["reasoning"] = elementForm{
 		build: func() Element {
-			return NewReasoning("rs", ReasoningProps{Text: "Let me read the config loader first.", Active: true}).Into(&thought)
+			return NewReasoning(ReasoningProps{Text: "Let me read the config loader first.", Active: true}).ID("rs").Into(&thought)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Focus("rs::header"); err != nil {
@@ -223,7 +223,7 @@ func statefulForms() map[string]elementForm {
 	var tasks *TaskList
 	forms["task-list"] = elementForm{
 		build: func() Element {
-			return NewTaskList("tl", TaskListProps{Tasks: []Task{{Title: "Read", Status: TaskCompleted}, {Title: "Fix", Status: TaskRunning}, {Title: "Test"}}}).Into(&tasks)
+			return NewTaskList(TaskListProps{Tasks: []Task{{Title: "Read", Status: TaskCompleted}, {Title: "Fix", Status: TaskRunning}, {Title: "Test"}}}).ID("tl").Into(&tasks)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Focus("tl::header"); err != nil {
@@ -243,8 +243,8 @@ func statefulForms() map[string]elementForm {
 	var decided []string
 	forms["approval-request"] = elementForm{
 		build: func() Element {
-			return NewApprovalRequest("ar", ApprovalRequestProps{Kind: ApprovalCommand, Detail: "go test ./...",
-				OnDecide: func(value string) { decided = append(decided, value) }}).Into(&request)
+			return NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalCommand, Detail: "go test ./...",
+				OnDecide: func(value string) { decided = append(decided, value) }}).ID("ar").Into(&request)
 		},
 		use: func(t *testing.T, app *UI) {
 			decided = nil
@@ -258,7 +258,7 @@ func statefulForms() map[string]elementForm {
 	var plan *PlanCard
 	forms["plan-card"] = elementForm{
 		build: func() Element {
-			return NewPlanCard("pc", PlanCardProps{Text: "# Fix the loader\n\n1. Move the defaults.\n2. Test."}).Into(&plan)
+			return NewPlanCard(PlanCardProps{Text: "# Fix the loader\n\n1. Move the defaults.\n2. Test."}).ID("pc").Into(&plan)
 		},
 		use: func(t *testing.T, app *UI) {
 			if plan.Title() != "Fix the loader" {
@@ -276,10 +276,10 @@ func statefulForms() map[string]elementForm {
 	forms["work-group"] = elementForm{
 		build: func() Element {
 			step := func(id string) Element {
-				return NewToolCall(id, ToolCallProps{Name: "Bash", Summary: id, Status: ToolCallSucceeded, Quiet: true})
+				return NewToolCall(ToolCallProps{Name: "Bash", Summary: id, Status: ToolCallSucceeded, Quiet: true}).ID(id)
 			}
-			return NewWorkGroup("g", WorkGroupProps{Summary: "Ran 2 commands", OnOpenChange: func(open bool) { groupOpened = append(groupOpened, open) }},
-				step("g1"), step("g2")).Into(&group)
+			return NewWorkGroup(WorkGroupProps{Summary: "Ran 2 commands", OnOpenChange: func(open bool) { groupOpened = append(groupOpened, open) }},
+				step("g1"), step("g2")).ID("g").Into(&group)
 		},
 		use: func(t *testing.T, app *UI) {
 			groupOpened = nil
@@ -296,8 +296,8 @@ func statefulForms() map[string]elementForm {
 
 	forms["tool-call"] = elementForm{
 		build: func() Element {
-			return NewToolCall("t", ToolCallProps{Name: "Bash", Summary: "go test ./...", Input: `{"command": "go test ./..."}`, InputLanguage: syntax.JSON,
-				OnOpenChange: func(open bool) { toolOpened = append(toolOpened, open) }}).Into(&call)
+			return NewToolCall(ToolCallProps{Name: "Bash", Summary: "go test ./...", Input: `{"command": "go test ./..."}`, InputLanguage: syntax.JSON,
+				OnOpenChange: func(open bool) { toolOpened = append(toolOpened, open) }}).ID("t").Into(&call)
 		},
 		use: func(t *testing.T, app *UI) {
 			toolOpened = nil
@@ -316,7 +316,7 @@ func statefulForms() map[string]elementForm {
 	var dot *StatusDot
 	forms["status-dot"] = elementForm{
 		build: func() Element {
-			return FlexRow("t-row", NewStatusDot("t", StatusDotProps{Tone: ToneWarning, Pulse: true, Label: "Running"}).Into(&dot), Text("t-name", "Claude Code")).Gap(8)
+			return FlexRow(NewStatusDot(StatusDotProps{Tone: ToneWarning, Pulse: true, Label: "Running"}).ID("t").Into(&dot), Text("Claude Code").ID("t-name")).ID("t-row").Gap(8)
 		},
 		use: func(t *testing.T, app *UI) {
 			dot.SetPulse(false)
@@ -330,14 +330,14 @@ func statefulForms() map[string]elementForm {
 	var scroller *MessageScroller
 	forms["message-scroller"] = elementForm{
 		build: func() Element {
-			return NewMessageScroller("t", MessageScrollerOptions{Follow: true, Messages: []Element{NewMessage("m1", "First", MessageProps{Role: MessageUser}), NewMessage("m2", "Second", MessageProps{}),
-				NewMarkdownView("m-reply", MarkdownViewOptions{Text: demoMarkdownReply, AutoHeight: true})}}).Size(400, 240).Into(&scroller)
+			return NewMessageScroller(MessageScrollerOptions{Follow: true, Messages: []Element{NewMessage("First", MessageProps{Role: MessageUser}).ID("m1"), NewMessage("Second", MessageProps{}).ID("m2"),
+				NewMarkdownView(MarkdownViewOptions{Text: demoMarkdownReply, AutoHeight: true}).ID("m-reply")}}).ID("t").Size(400, 240).Into(&scroller)
 		},
 		use: func(t *testing.T, app *UI) {
 			if reply, ok := app.Bounds("m-reply"); !ok || reply.H <= 240 {
 				t.Fatal("a Markdown reply did not take its own height in the scroller", reply)
 			}
-			if err := scroller.Append(NewMessage("m3", "Third", MessageProps{})); err != nil {
+			if err := scroller.Append(NewMessage("Third", MessageProps{}).ID("m3")); err != nil {
 				t.Fatal(err)
 			}
 			if _, ok := app.Lookup("m3"); !ok {
@@ -349,7 +349,7 @@ func statefulForms() map[string]elementForm {
 	navigated := false
 	forms["navigation-menu"] = elementForm{
 		build: func() Element {
-			return NewNavigationMenu("t", NavigationMenuOptions{Items: []NavigationItem{{ID: "start", Label: "Getting started", Content: []Element{Text("nav-copy", "Start here")}}, {ID: "docs", Label: "Docs", OnClick: func() { navigated = true }}}})
+			return NewNavigationMenu(NavigationMenuOptions{Items: []NavigationItem{{ID: "start", Label: "Getting started", Content: []Element{Text("Start here").ID("nav-copy")}}, {ID: "docs", Label: "Docs", OnClick: func() { navigated = true }}}}).ID("t")
 		},
 		use: func(t *testing.T, app *UI) {
 			click(t, app, "t::docs")
@@ -362,7 +362,7 @@ func statefulForms() map[string]elementForm {
 	var grid *PixelGrid
 	forms["pixel-grid"] = elementForm{
 		build: func() Element {
-			return NewPixelGrid("t", PixelGridOptions{Rows: 8, Cols: 8, CellSize: 16, Cells: make([]PixelGridCell, 64)}).Size(300, 200).Into(&grid)
+			return NewPixelGrid(PixelGridOptions{Rows: 8, Cols: 8, CellSize: 16, Cells: make([]PixelGridCell, 64)}).ID("t").Size(300, 200).Into(&grid)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := grid.SetCursor(PixelGridPoint{Row: 2, Col: 3}); err != nil {
@@ -374,9 +374,9 @@ func statefulForms() map[string]elementForm {
 	var questions *Questionnaire
 	forms["questionnaire"] = elementForm{
 		build: func() Element {
-			return NewQuestionnaire("t", QuestionnaireOptions{Questions: []Question{
+			return NewQuestionnaire(QuestionnaireOptions{Questions: []Question{
 				{ID: "plan", Title: "Choose", Required: true, Options: formChoices},
-				{ID: "name", Title: "Name", Type: QuestionText}}}).Into(&questions)
+				{ID: "name", Title: "Name", Type: QuestionText}}}).ID("t").Into(&questions)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := questions.SetAnswer("plan", Answer{Values: []string{"team"}}); err != nil {
@@ -394,7 +394,7 @@ func statefulForms() map[string]elementForm {
 	var editor *RichTextEditor
 	forms["rich-text"] = elementForm{
 		build: func() Element {
-			return NewRichTextEditor("t", RichTextEditorOptions{Document: RichTextDocument{Blocks: []RichTextBlock{{Spans: []RichTextSpan{{Text: "Hello"}}}}}}).Size(500, 200).Into(&editor)
+			return NewRichTextEditor(RichTextEditorOptions{Document: RichTextDocument{Blocks: []RichTextBlock{{Spans: []RichTextSpan{{Text: "Hello"}}}}}}).ID("t").Size(500, 200).Into(&editor)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := editor.Focus(); err != nil {
@@ -411,8 +411,8 @@ func statefulForms() map[string]elementForm {
 	destination := ""
 	forms["sidebar"] = elementForm{
 		build: func() Element {
-			return NewSidebar("t", SidebarOptions{Items: []SidebarItem{{Value: "inbox", Text: "Inbox"}, {Value: "files", Text: "Files"}}, Active: "inbox", Width: 220,
-				Header: []Element{Text("sidebar-title", "Workspace")}, OnNavigate: func(v string) { destination = v }}).Into(&sidebar)
+			return NewSidebar(SidebarOptions{Items: []SidebarItem{{Value: "inbox", Text: "Inbox"}, {Value: "files", Text: "Files"}}, Active: "inbox", Width: 220,
+				Header: []Element{Text("Workspace").ID("sidebar-title")}, OnNavigate: func(v string) { destination = v }}).ID("t").Into(&sidebar)
 		},
 		use: func(t *testing.T, app *UI) {
 			click(t, app, "t::item:files")
@@ -425,8 +425,8 @@ func statefulForms() map[string]elementForm {
 	var number *NumberInput
 	forms["number-input"] = elementForm{
 		build: func() Element {
-			return NewNumberInput("t", NumberInputOptions{Value: NumberValue{Number: 12, Unit: "px"}, Units: []NumberUnit{{Value: "px", Factor: 1}, {Value: "rem", Step: .1, Precision: 3, Factor: 16}},
-				Keywords: []string{"auto"}, Label: "Width"}).Width(Px(220)).Height(Px(36)).Into(&number)
+			return NewNumberInput(NumberInputOptions{Value: NumberValue{Number: 12, Unit: "px"}, Units: []NumberUnit{{Value: "px", Factor: 1}, {Value: "rem", Step: .1, Precision: 3, Factor: 16}},
+				Keywords: []string{"auto"}, Label: "Width"}).ID("t").Width(Px(220)).Height(Px(36)).Into(&number)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Layout(Rect{W: 900, H: 600}); err != nil {
@@ -456,7 +456,7 @@ func statefulForms() map[string]elementForm {
 	var tags *TagInput
 	forms["tags"] = elementForm{
 		build: func() Element {
-			return NewTagInput("t", TagInputOptions{Tags: []string{"go", "ui"}, Placeholder: "Add a tag"}).Width(Px(300)).Into(&tags)
+			return NewTagInput(TagInputOptions{Tags: []string{"go", "ui"}, Placeholder: "Add a tag"}).ID("t").Width(Px(300)).Into(&tags)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Focus("t::input"); err != nil {
@@ -474,7 +474,7 @@ func statefulForms() map[string]elementForm {
 	input := ""
 	forms["terminal"] = elementForm{
 		build: func() Element {
-			return NewTerminal("t", TerminalOptions{Columns: 40, Rows: 8, OnInput: func(s string) { input += s }}).Size(420, 200).Into(&terminal)
+			return NewTerminal(TerminalOptions{Columns: 40, Rows: 8, OnInput: func(s string) { input += s }}).ID("t").Size(420, 200).Into(&terminal)
 		},
 		use: func(t *testing.T, app *UI) {
 			if _, err := terminal.Write([]byte("\x1b[32mgreen\x1b[0m\r\n")); err != nil {
@@ -491,7 +491,7 @@ func statefulForms() map[string]elementForm {
 	var text *TextView
 	forms["text-view"] = elementForm{
 		build: func() Element {
-			return NewTextView("t", TextViewOptions{Text: "package main\n\nfunc main() {}\n", Language: syntax.Go, LineNumbers: true}).Size(400, 160).Into(&text)
+			return NewTextView(TextViewOptions{Text: "package main\n\nfunc main() {}\n", Language: syntax.Go, LineNumbers: true}).ID("t").Size(400, 160).Into(&text)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := text.SetText("changed"); err != nil {
@@ -506,7 +506,7 @@ func statefulForms() map[string]elementForm {
 	var toaster *Toaster
 	forms["toast"] = elementForm{
 		build: func() Element {
-			return NewToaster("t", ToasterOptions{Position: ToastBottomRight}).Into(&toaster)
+			return NewToaster(ToasterOptions{Position: ToastBottomRight}).ID("t").Into(&toaster)
 		},
 		prepare: func(t *testing.T) {
 			if _, err := toaster.Add(ToastOptions{Title: "Saved", Description: "A notification."}); err != nil {
@@ -523,7 +523,7 @@ func statefulForms() map[string]elementForm {
 	var tree *TreeView
 	forms["tree"] = elementForm{
 		build: func() Element {
-			return NewTreeView("t", TreeViewOptions{Nodes: []TreeNode{{ID: "src", Text: "src", Branch: true}, {ID: "main", Parent: "src", Text: "main.go"}}, Expanded: []string{"src"}}).Size(240, 160).Into(&tree)
+			return NewTreeView(TreeViewOptions{Nodes: []TreeNode{{ID: "src", Text: "src", Branch: true}, {ID: "main", Parent: "src", Text: "main.go"}}, Expanded: []string{"src"}}).ID("t").Size(240, 160).Into(&tree)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := tree.SetExpanded("src", false); err != nil {
@@ -535,9 +535,9 @@ func statefulForms() map[string]elementForm {
 	var cards *VirtualGrid
 	forms["virtual-grid"] = elementForm{
 		build: func() Element {
-			return NewVirtualGrid("t", VirtualGridOptions{Items: []GridItem{{ID: "a"}, {ID: "b"}, {ID: "c"}}, ItemHeight: 60, MinItemWidth: 100, Paint: func(r *Renderer, item GridItem, _ int, b Rect, _ GridItemState) {
+			return NewVirtualGrid(VirtualGridOptions{Items: []GridItem{{ID: "a"}, {ID: "b"}, {ID: "c"}}, ItemHeight: 60, MinItemWidth: 100, Paint: func(r *Renderer, item GridItem, _ int, b Rect, _ GridItemState) {
 				r.Fill(b, 6, r.Theme.Primary)
-			}}).Size(400, 200).Into(&cards)
+			}}).ID("t").Size(400, 200).Into(&cards)
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Focus("t"); err != nil {
@@ -551,9 +551,9 @@ func statefulForms() map[string]elementForm {
 		build: func() Element {
 			rows := NewProperty(formRows(10000))
 			formChosen = NewProperty(formRow{})
-			return List("t", rows, func(row formRow) Element {
-				return FlexRow("row", Text("name", row.Name).Grow(1), Button("act", "Open").Variant(Outline)).Align(AlignCenter)
-			}).Key(formRowKey).Select(formChosen).Height(Px(300)).NoShrink()
+			return List(rows, func(row formRow) Element {
+				return FlexRow(Text(row.Name).ID("name").Grow(1), Button("Open").ID("act").Variant(Outline)).ID("row").Align(AlignCenter)
+			}).ID("t").Key(formRowKey).Select(formChosen).Height(Px(300)).NoShrink()
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Layout(app.Viewport); err != nil {
@@ -575,7 +575,7 @@ func statefulForms() map[string]elementForm {
 		build: func() Element {
 			rows := NewProperty(formRows(10000))
 			formChosen = NewProperty(formRow{})
-			return TableOf("t", rows).Key(formRowKey).Select(formChosen).Height(Px(300)).NoShrink()
+			return TableOf(rows).ID("t").Key(formRowKey).Select(formChosen).Height(Px(300)).NoShrink()
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Layout(app.Viewport); err != nil {
@@ -597,12 +597,12 @@ func statefulForms() map[string]elementForm {
 	forms["form-of"] = elementForm{
 		build: func() Element {
 			row := NewProperty(formRow{ID: "1"})
-			return FormOf("t", row, func(saved formRow) error {
+			return FormOf(row, func(saved formRow) error {
 				formSaved <- saved
 				return nil
 			},
-				Field("t-name", Input("t-input").BindValue(FieldOf(Ref[formRow](row), func(r *formRow) *string { return &r.Name }))).Label("Name").Required(),
-				Button("t-save", "Save"))
+				Field(Input().ID("t-input").BindValue(FieldOf(Ref[formRow](row), func(r *formRow) *string { return &r.Name }))).ID("t-name").Label("Name").Required(),
+				Button("Save").ID("t-save")).ID("t")
 		},
 		use: func(t *testing.T, app *UI) {
 			if err := app.Layout(app.Viewport); err != nil {
@@ -624,7 +624,7 @@ func statefulForms() map[string]elementForm {
 	forms["pages"] = elementForm{
 		build: func() Element {
 			nav = NewNav("one")
-			return Pages("t", nav).Page("one", Text("t-one", "First page")).Page("two", Text("t-two", "Second page"))
+			return Pages(nav).ID("t").Page("one", Text("First page").ID("t-one")).Page("two", Text("Second page").ID("t-two"))
 		},
 		use: func(t *testing.T, app *UI) {
 			nav.Set("two")
@@ -644,9 +644,9 @@ func statefulForms() map[string]elementForm {
 	chosen := -1
 	forms["virtual-list"] = elementForm{
 		build: func() Element {
-			return NewVirtualList("t", VirtualListOptions{Count: 100, RowHeight: 24, OnSelect: func(row int) { chosen = row }, Paint: func(r *Renderer, row int, b Rect, _ VirtualRowState) {
+			return NewVirtualList(VirtualListOptions{Count: 100, RowHeight: 24, OnSelect: func(row int) { chosen = row }, Paint: func(r *Renderer, row int, b Rect, _ VirtualRowState) {
 				r.Fill(Rect{X: b.X + 4, Y: b.Y + 2, W: b.W - 8, H: b.H - 4}, 3, r.Theme.Primary)
-			}}).Size(300, 200).Into(&list)
+			}}).ID("t").Size(300, 200).Into(&list)
 		},
 		use: func(t *testing.T, app *UI) {
 			click(t, app, "t")
@@ -664,120 +664,124 @@ func elementForms() map[string]elementForm {
 	forms := statefulForms()
 	simple := map[string]func() Element{
 		"accordion": func() Element {
-			return Accordion("t").Collapsible().Section("one", "Question").SectionDescription("Answer")
+			return Accordion().ID("t").Collapsible().Section("one", "Question").SectionDescription("Answer")
 		},
-		"alert": func() Element { return NewAlert("t", "Saved", AlertProps{Description: "All good.", Icon: "check"}) },
+		"alert": func() Element { return NewAlert("Saved", AlertProps{Description: "All good.", Icon: "check"}).ID("t") },
 		"alert-dialog": func() Element {
-			return AlertDialog("t", Button("t-close", "Close").CloseTarget("t")).Title("Continue?").Description("A choice.").Open().WithBounds(Rect{W: 440, H: 300})
+			return AlertDialog(Button("Close").ID("t-close").CloseTarget("t")).ID("t").Title("Continue?").Description("A choice.").Open().WithBounds(Rect{W: 440, H: 300})
 		},
 		"aspect-ratio": func() Element {
-			return NewAspectRatio("t", 16.0/9, Card("t-card", Text("t-text", "16:9"))).Width(Px(320))
+			return NewAspectRatio(16.0/9, Card(Text("16:9").ID("t-text")).ID("t-card")).ID("t").Width(Px(320))
 		},
 		"attachment": func() Element {
-			return NewAttachment("t", "report.pdf", AttachmentProps{Description: "PDF", Status: AttachmentDone})
+			return NewAttachment("report.pdf", AttachmentProps{Description: "PDF", Status: AttachmentDone}).ID("t")
 		},
-		"avatar": func() Element { return NewAvatar("t", AvatarProps{Fallback: "CN"}).Size(64, 64) },
-		"badge":  func() Element { return NewBadge("t", "Badge", Default) },
+		"avatar": func() Element { return NewAvatar(AvatarProps{Fallback: "CN"}).ID("t").Size(64, 64) },
+		"badge":  func() Element { return NewBadge("Badge", Default).ID("t") },
 		"breadcrumb": func() Element {
-			return NewBreadcrumb("t", BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}, {Value: "here", Text: "Here", Current: true}}})
+			return NewBreadcrumb(BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}, {Value: "here", Text: "Here", Current: true}}}).ID("t")
 		},
-		"bubble": func() Element { return NewBubble("t", "Hello", BubbleProps{Variant: BubbleSecondary}) },
-		"button": func() Element { return Button("t", "Press") },
+		"bubble": func() Element { return NewBubble("Hello", BubbleProps{Variant: BubbleSecondary}).ID("t") },
+		"button": func() Element { return Button("Press").ID("t") },
 		"button-group": func() Element {
-			return NewButtonGroup("t", ButtonGroupOptions{}, Button("t-a", "A").Variant(Outline), Button("t-b", "B").Variant(Outline))
+			return NewButtonGroup(ButtonGroupOptions{}, Button("A").ID("t-a").Variant(Outline), Button("B").ID("t-b").Variant(Outline)).ID("t")
 		},
 		"calendar": func() Element {
-			return NewCalendar("t", CalendarProps{Options: CalendarOptions{Today: time.Date(2026, 10, 4, 0, 0, 0, 0, time.UTC)}})
+			return NewCalendar(CalendarProps{Options: CalendarOptions{Today: time.Date(2026, 10, 4, 0, 0, 0, 0, time.UTC)}}).ID("t")
 		},
-		"card": func() Element { return Card("t", Text("t-text", "Inside")).Width(Px(300)) },
+		"card": func() Element { return Card(Text("Inside").ID("t-text")).ID("t").Width(Px(300)) },
 		"carousel": func() Element {
-			return NewCarousel("t", CarouselProps{}, Card("t-a", Text("t-a-text", "One")), Card("t-b", Text("t-b-text", "Two"))).Height(Px(200)).Fluid().NoShrink()
+			return NewCarousel(CarouselProps{}, Card(Text("One").ID("t-a-text")).ID("t-a"), Card(Text("Two").ID("t-b-text")).ID("t-b")).ID("t").Height(Px(200)).Fluid().NoShrink()
 		},
 		"chart": func() Element {
-			return NewChart("t", ChartProps{Options: ChartOptions{Type: ChartBar, Labels: []string{"Jan", "Feb"}, Series: []ChartSeries{{Key: "a", Label: "A", Values: []float64{3, 5}}}, Title: "Monthly"}}).Height(Px(240)).NoShrink()
+			return NewChart(ChartProps{Options: ChartOptions{Type: ChartBar, Labels: []string{"Jan", "Feb"}, Series: []ChartSeries{{Key: "a", Label: "A", Values: []float64{3, 5}}}, Title: "Monthly"}}).ID("t").Height(Px(240)).NoShrink()
 		},
-		"checkbox": func() Element { return Checkbox("t").Checked() },
+		"checkbox": func() Element { return Checkbox().ID("t").Checked() },
 		"collapsible": func() Element {
-			return NewCollapsible("t", CollapsibleProps{}, Button("t-open", "Toggle").Trigger("t"), NewCollapsibleContent("t-body", Text("t-text", "Details")))
+			return NewCollapsible(CollapsibleProps{}, Button("Toggle").ID("t-open").Trigger("t"), NewCollapsibleContent(Text("Details").ID("t-text")).ID("t-body")).ID("t")
 		},
 		"combobox": func() Element {
-			return NewCombobox("t", ComboboxProps{Placeholder: "Search", Options: ComboboxOptions{Options: []ComboboxOption{{Value: "go", Text: "Go"}}}})
+			return NewCombobox(ComboboxProps{Placeholder: "Search", Options: ComboboxOptions{Options: []ComboboxOption{{Value: "go", Text: "Go"}}}}).ID("t")
 		},
 		"command": func() Element {
-			return NewCommand("t", CommandProps{Options: CommandOptions{Placeholder: "Search", Items: []CommandItem{{ID: "a", Text: "Calendar"}}}}).Fluid().Height(Px(200)).NoShrink()
+			return NewCommand(CommandProps{Options: CommandOptions{Placeholder: "Search", Items: []CommandItem{{ID: "a", Text: "Calendar"}}}}).ID("t").Fluid().Height(Px(200)).NoShrink()
 		},
 		"context-menu": func() Element {
-			return NewContextMenu("t", ContextMenuProps{Options: formOptions}, Text("t-hint", "Right click")).Size(200, 80)
+			return NewContextMenu(ContextMenuProps{Options: formOptions}, Text("Right click").ID("t-hint")).ID("t").Size(200, 80)
 		},
 		"date-picker": func() Element {
-			return NewDatePicker("t", DatePickerProps{Options: DatePickerOptions{Calendar: CalendarOptions{Today: time.Date(2026, 10, 4, 0, 0, 0, 0, time.UTC)}}})
+			return NewDatePicker(DatePickerProps{Options: DatePickerOptions{Calendar: CalendarOptions{Today: time.Date(2026, 10, 4, 0, 0, 0, 0, time.UTC)}}}).ID("t")
 		},
 		"dialog": func() Element {
-			return Dialog("t", Text("t-body", "Inside")).Title("Edit").Description("Details.").Open()
+			return Dialog(Text("Inside").ID("t-body")).ID("t").Title("Edit").Description("Details.").Open()
 		},
 		"direction": func() Element {
-			return NewDirection("t", RightToLeft, FlexRow("t-row", Button("t-a", "First"), Button("t-b", "Second")).Gap(8))
+			return NewDirection(RightToLeft, FlexRow(Button("First").ID("t-a"), Button("Second").ID("t-b")).ID("t-row").Gap(8)).ID("t")
 		},
 		"dropdown-menu": func() Element {
-			return NewDropdownMenu("t", "Open", DropdownMenuProps{Options: formOptions, Variant: Outline})
+			return NewDropdownMenu("Open", DropdownMenuProps{Options: formOptions, Variant: Outline}).ID("t")
 		},
 		"empty": func() Element {
-			return NewEmpty("t", "Nothing yet", EmptyProps{Description: "Create one.", Icon: "info"})
+			return NewEmpty("Nothing yet", EmptyProps{Description: "Create one.", Icon: "info"}).ID("t")
 		},
-		"field": func() Element { return Field("t", Input("t-input")).Label("Name").Description("Required.").Required() },
+		"field": func() Element {
+			return Field(Input().ID("t-input")).ID("t").Label("Name").Description("Required.").Required()
+		},
 		"hover-card": func() Element {
-			return FlexColumn("t-root", Button("t-anchor", "Hover"), HoverCard("t").Title("Card").Description("Details.").Anchor("t-anchor"))
+			return FlexColumn(Button("Hover").ID("t-anchor"), HoverCard().ID("t").Title("Card").Description("Details.").Anchor("t-anchor")).ID("t-root")
 		},
-		"input": func() Element { return Input("t").Placeholder("Type") },
+		"input": func() Element { return Input().ID("t").Placeholder("Type") },
 		"input-group": func() Element {
-			return NewInputGroup("t", NewInputGroupAddon("t-a", InputGroupAddonOptions{}, NewInputGroupText("t-p", "https://")), Input("t-i").Placeholder("example.com"))
+			return NewInputGroup(NewInputGroupAddon(InputGroupAddonOptions{}, NewInputGroupText("https://").ID("t-p")).ID("t-a"), Input().ID("t-i").Placeholder("example.com")).ID("t")
 		},
 		"input-otp": func() Element {
-			return NewInputOTP("t", InputOTPProps{Options: InputOTPOptions{Groups: []int{3, 3}, Pattern: OTPDigits}})
+			return NewInputOTP(InputOTPProps{Options: InputOTPOptions{Groups: []int{3, 3}, Pattern: OTPDigits}}).ID("t")
 		},
 		"item": func() Element {
-			return NewItem("t", "Documentation", ItemProps{Description: "Typed.", Icon: "info", Variant: Outline})
+			return NewItem("Documentation", ItemProps{Description: "Typed.", Icon: "info", Variant: Outline}).ID("t")
 		},
-		"kbd":    func() Element { return NewKbd("t", "Ctrl") },
-		"label":  func() Element { return NewLabel("t", "A label") },
+		"kbd":    func() Element { return NewKbd("Ctrl").ID("t") },
+		"label":  func() Element { return NewLabel("A label").ID("t") },
 		"map":    func() Element { return NewMap("t", MapProps{}).Element.Size(400, 240) },
-		"marker": func() Element { return NewMarker("t", "Today", MarkerProps{}) },
+		"marker": func() Element { return NewMarker("Today", MarkerProps{}).ID("t") },
 		"message": func() Element {
-			return NewMessage("t", "Hello", MessageProps{Role: MessageUser, Initials: "ME", Author: "You"})
+			return NewMessage("Hello", MessageProps{Role: MessageUser, Initials: "ME", Author: "You"}).ID("t")
 		},
 		"native-select": func() Element {
-			return NewNativeSelect("t", NativeSelectProps{Placeholder: "Choose", Options: formOptions})
+			return NewNativeSelect(NativeSelectProps{Placeholder: "Choose", Options: formOptions}).ID("t")
 		},
-		"pagination": func() Element { return NewPagination("t", PaginationProps{Pages: 8}) },
+		"pagination": func() Element { return NewPagination(PaginationProps{Pages: 8}).ID("t") },
 		"pdf":        func() Element { return NewPDFViewer("t", PDFViewerProps{}).Element.Size(500, 300) },
 		"popover": func() Element {
-			return FlexColumn("t-root", Button("t-anchor", "Open"), NewPopover("t", PopoverProps{Title: "Size", Description: "Edit.", Open: true, Options: PopoverOptions{AnchorID: "t-anchor"}}, Text("t-text", "Inside")).WithBounds(Rect{W: 300, H: 160}))
+			return FlexColumn(Button("Open").ID("t-anchor"), NewPopover(PopoverProps{Title: "Size", Description: "Edit.", Open: true, Options: PopoverOptions{AnchorID: "t-anchor"}}, Text("Inside").ID("t-text")).ID("t").WithBounds(Rect{W: 300, H: 160})).ID("t-root")
 		},
-		"progress":    func() Element { return NewProgress("t", .45).Height(Px(8)).Fluid().NoShrink() },
-		"radio-group": func() Element { return NewRadioGroup("t", RadioGroupProps{Options: formChoices, Value: "team"}) },
+		"progress":    func() Element { return NewProgress(.45).ID("t").Height(Px(8)).Fluid().NoShrink() },
+		"radio-group": func() Element { return NewRadioGroup(RadioGroupProps{Options: formChoices, Value: "team"}).ID("t") },
 		"resizable": func() Element {
-			return NewResizable("t", ResizableProps{Options: ResizableOptions{WithHandle: true}}, Card("t-a", Text("t-a-text", "Left")), Card("t-b", Text("t-b-text", "Right"))).Height(Px(160)).Fluid()
+			return NewResizable(ResizableProps{Options: ResizableOptions{WithHandle: true}}, Card(Text("Left").ID("t-a-text")).ID("t-a"), Card(Text("Right").ID("t-b-text")).ID("t-b")).ID("t").Height(Px(160)).Fluid()
 		},
 		"scroll-area": func() Element {
-			return ScrollArea("t", FlexColumn("t-body", Text("t-text", "Inside"))).Variant(Outline).Size(300, 160)
+			return ScrollArea(FlexColumn(Text("Inside").ID("t-text")).ID("t-body")).ID("t").Variant(Outline).Size(300, 160)
 		},
-		"select":    func() Element { return Select("t").Placeholder("Choose").Options(formOptions) },
-		"separator": func() Element { return NewSeparator("t").Height(Px(1)).Fluid().NoShrink() },
+		"select":    func() Element { return Select().ID("t").Placeholder("Choose").Options(formOptions) },
+		"separator": func() Element { return NewSeparator().ID("t").Height(Px(1)).Fluid().NoShrink() },
 		"sheet": func() Element {
-			return Sheet("t", Text("t-body", "Inside")).Title("Settings").Description("Panel.").Edge(SheetRight).Extent(320).Open()
+			return Sheet(Text("Inside").ID("t-body")).ID("t").Title("Settings").Description("Panel.").Edge(SheetRight).Extent(320).Open()
 		},
-		"skeleton": func() Element { return NewSkeleton("t").Size(200, 20) },
-		"slider":   func() Element { return Slider("t").Position(40).Height(Px(24)).Width(Percent(80)).NoShrink() },
-		"spinner":  func() Element { return NewSpinner("t").Size(32, 32) },
-		"switch":   func() Element { return Switch("t").Checked() },
+		"skeleton": func() Element { return NewSkeleton().ID("t").Size(200, 20) },
+		"slider":   func() Element { return Slider().ID("t").Position(40).Height(Px(24)).Width(Percent(80)).NoShrink() },
+		"spinner":  func() Element { return NewSpinner().ID("t").Size(32, 32) },
+		"switch":   func() Element { return Switch().ID("t").Checked() },
 		"tabs": func() Element {
-			return Tabs("t").Tab("a", "Account", Text("t-a", "One")).Tab("b", "Security", Text("t-b", "Two")).Value("a")
+			return Tabs().ID("t").Tab("a", "Account", Text("One").ID("t-a")).Tab("b", "Security", Text("Two").ID("t-b")).Value("a")
 		},
-		"textarea":     func() Element { return Textarea("t").Placeholder("Type").Height(Px(120)) },
-		"time-picker":  func() Element { return NewTimePicker("t", TimePickerProps{}) },
-		"toggle":       func() Element { return Toggle("t", "Bold").Variant(Outline) },
-		"toggle-group": func() Element { return NewToggleGroup("t", ToggleGroupProps{Options: formChoices, Variant: Outline}) },
-		"typography":   func() Element { return NewTypography("t", "The quick brown fox.", TypographyProps{Style: Heading2}) },
+		"textarea":    func() Element { return Textarea().ID("t").Placeholder("Type").Height(Px(120)) },
+		"time-picker": func() Element { return NewTimePicker(TimePickerProps{}).ID("t") },
+		"toggle":      func() Element { return Toggle("Bold").ID("t").Variant(Outline) },
+		"toggle-group": func() Element {
+			return NewToggleGroup(ToggleGroupProps{Options: formChoices, Variant: Outline}).ID("t")
+		},
+		"typography": func() Element { return NewTypography("The quick brown fox.", TypographyProps{Style: Heading2}).ID("t") },
 
 		// Sections of the full gallery that are one component.
 		"graph": func() Element {
@@ -790,7 +794,7 @@ func elementForms() map[string]elementForm {
 	for id, build := range simple {
 		forms[id] = elementFormFor(build)
 	}
-	forms["tooltip"] = elementForm{modifier: true, build: func() Element { return Button("t", "Hover").WithTooltip("A tip") }}
+	forms["tooltip"] = elementForm{modifier: true, build: func() Element { return Button("Hover").ID("t").WithTooltip("A tip") }}
 	forms["charts"] = forms["chart"]
 	forms["maps"] = forms["map"]
 	forms["data-grid"] = forms["data-table"]
@@ -877,7 +881,7 @@ func drawForm(t *testing.T, form elementForm, family skins.Family, out string) (
 	const width, height = 900, 600
 	app := NewUI()
 	app.SetSkin(family.Skin)
-	if err := app.AddTree(FlexColumn("root", form.build()).Size(width, height).Padding(16)); err != nil {
+	if err := app.AddTree(FlexColumn(form.build()).ID("root").Size(width, height).Padding(16)); err != nil {
 		t.Fatal(err)
 	}
 	if form.prepare != nil {

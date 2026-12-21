@@ -8,7 +8,7 @@ import (
 func TestShowChangesTheControlAndNotTheRef(t *testing.T) {
 	view := NewUI()
 	label := NewProperty("")
-	if err := view.AddTree(Text("label", "")); err != nil {
+	if err := view.AddTree(idText("label", "")); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := Bind[string](view, "label", label, Target[string]{Name: "text", Show: func(value string) string {
@@ -32,7 +32,7 @@ func TestShowChangesTheControlAndNotTheRef(t *testing.T) {
 func TestBindErrorShowsOnItsField(t *testing.T) {
 	view := NewUI()
 	problem := NewProperty("Taken")
-	if err := view.AddTree(Input("name").BindError(problem), NewFieldError("name-error", "")); err != nil {
+	if err := view.AddTree(idInput("name").BindError(problem), idNewFieldError("name-error", "")); err != nil {
 		t.Fatal(err)
 	}
 	// A field joins Forms after the tree exists, as a view's compiler does; the
@@ -50,7 +50,7 @@ func TestBindErrorShowsOnItsField(t *testing.T) {
 func TestDisablingACollapsibleLeavesItsContentAlone(t *testing.T) {
 	view := NewUI()
 	enabled := NewProperty(false)
-	collapsible := NewCollapsible("more", CollapsibleProps{}, Button("trigger", "More").Trigger("more"), Input("inside")).BindEnabled(enabled)
+	collapsible := idNewCollapsible("more", CollapsibleProps{}, idButton("trigger", "More").Trigger("more"), idInput("inside")).BindEnabled(enabled)
 	if err := view.AddTree(collapsible); err != nil {
 		t.Fatal(err)
 	}
@@ -65,10 +65,10 @@ func TestDisablingACollapsibleLeavesItsContentAlone(t *testing.T) {
 func TestBindTitleAndDescriptionFollowTheirRefs(t *testing.T) {
 	title, note := NewProperty("Remove studio-mac?"), NewProperty("It cannot be undone.")
 	view := mountTree(t,
-		AlertDialog("remove").BindTitle(title).BindDescription(note),
-		Dialog("dialog").BindTitle(title),
-		Sheet("sheet").BindDescription(note),
-		Popover("popover").BindTitle(title).BindDescription(note),
+		idAlertDialog("remove").BindTitle(title).BindDescription(note),
+		idDialog("dialog").BindTitle(title),
+		idSheet("sheet").BindDescription(note),
+		idPopover("popover").BindTitle(title).BindDescription(note),
 	)
 	if w := widget(t, view, "remove"); w.Text != "Remove studio-mac?" || w.Content != "It cannot be undone." {
 		t.Fatalf("alert dialog shows %q and %q", w.Text, w.Content)
@@ -89,11 +89,11 @@ func TestBindTitleAndDescriptionFollowTheirRefs(t *testing.T) {
 }
 
 func TestBindTitleNeedsAnOverlay(t *testing.T) {
-	err := NewUI().AddTree(Text("text", "").BindTitle(NewProperty("x")))
+	err := NewUI().AddTree(idText("text", "").BindTitle(NewProperty("x")))
 	if err == nil || !strings.Contains(err.Error(), "cannot bind title") {
 		t.Fatalf("got %v", err)
 	}
-	err = NewUI().AddTree(Button("b", "").BindDescription(NewProperty("x")))
+	err = NewUI().AddTree(idButton("b", "").BindDescription(NewProperty("x")))
 	if err == nil || !strings.Contains(err.Error(), "cannot bind description") {
 		t.Fatalf("got %v", err)
 	}

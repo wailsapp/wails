@@ -17,8 +17,8 @@ anywhere a window's tree takes one.
 
 ```go
 func tagInputExample() fluidui.Element {
-	return fluidui.NewFlex("tag-input-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(380)},
-		fluidui.NewTagInput("topics", fluidui.TagInputOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(380)},
+		fluidui.NewTagInput(fluidui.TagInputOptions{
 			Label:       "Topics",
 			Description: "Press Enter or comma to add a tag.",
 			Placeholder: "Add a topic",
@@ -39,7 +39,7 @@ func tagInputExample() fluidui.Element {
 ### NewTagInput
 
 ```go
-func NewTagInput(id string, options TagInputOptions) Element
+func NewTagInput(options TagInputOptions) Element
 ```
 
 NewTagInput edits a list of short values shown as chips. Options.ID is replaced by id. Use Into to reach its \*TagInput.

@@ -17,13 +17,13 @@ anywhere a window's tree takes one.
 
 ```go
 func virtualGridExample() fluidui.Element {
-	status := fluidui.NewText("grid-status", "Choose a photo", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a photo", fluidui.TextProps{})
 	var photos []fluidui.GridItem
 	for i := range 5000 {
 		photos = append(photos, fluidui.GridItem{ID: fmt.Sprintf("IMG_%04d", i+1)})
 	}
-	return fluidui.NewFlex("cards-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewVirtualGrid("photos", fluidui.VirtualGridOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewVirtualGrid(fluidui.VirtualGridOptions{
 			Items:        photos,
 			MinItemWidth: 120,
 			ItemHeight:   90,
@@ -53,7 +53,7 @@ func virtualGridExample() fluidui.Element {
 ### NewVirtualGrid
 
 ```go
-func NewVirtualGrid(id string, o VirtualGridOptions) Element
+func NewVirtualGrid(o VirtualGridOptions) Element
 ```
 
 NewVirtualGrid is a responsive grid that paints only the visible cards. Options.ID is replaced by id. Use Into to reach its \*VirtualGrid.

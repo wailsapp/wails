@@ -11,7 +11,7 @@ import (
 func TestTooltipDelayInvalidatesRetainedFrame(t *testing.T) {
 	g, _ := newResizeTestGame(t, 1)
 	g.UI.TooltipTiming.OpenDelay = 100 * time.Millisecond
-	if err := g.UI.AddTree(fluidui.NewButton("help", "Help", fluidui.ButtonProps{}).WithBounds(fluidui.Rect{W: 100, H: 36}).WithTooltip("Tooltip")); err != nil {
+	if err := g.UI.AddTree(fluidui.NewButton("Help", fluidui.ButtonProps{}).ID("help").WithBounds(fluidui.Rect{W: 100, H: 36}).WithTooltip("Tooltip")); err != nil {
 		t.Fatal(err)
 	}
 	g.UI.PointerMove(10, 10)

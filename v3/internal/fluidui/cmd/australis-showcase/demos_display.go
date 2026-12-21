@@ -8,57 +8,57 @@ import (
 
 func demoAvatar() fluidui.Element {
 	return row("avatar-demo",
-		fluidui.NewAvatar("avatar-cn", fluidui.AvatarProps{Fallback: "CN"}).WithWidth(fluidui.Px(48)).WithHeight(fluidui.Px(48)),
-		fluidui.NewAvatar("avatar-la", fluidui.AvatarProps{Fallback: "LA"}).WithWidth(fluidui.Px(40)).WithHeight(fluidui.Px(40)),
-		fluidui.NewAvatar("avatar-sm", fluidui.AvatarProps{Fallback: "GO"}).WithWidth(fluidui.Px(28)).WithHeight(fluidui.Px(28)))
+		fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "CN"}).ID("avatar-cn").WithWidth(fluidui.Px(48)).WithHeight(fluidui.Px(48)),
+		fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "LA"}).ID("avatar-la").WithWidth(fluidui.Px(40)).WithHeight(fluidui.Px(40)),
+		fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "GO"}).ID("avatar-sm").WithWidth(fluidui.Px(28)).WithHeight(fluidui.Px(28)))
 }
 
 func demoAspectRatio() fluidui.Element {
-	return fluidui.NewAspectRatio("ratio-box", 16.0/9, fluidui.NewCard("ratio-card", fluidui.CardProps{},
-		fluidui.NewTypography("ratio-label", "16 : 9", fluidui.TypographyProps{Style: fluidui.Heading2}))).
+	return fluidui.NewAspectRatio(16.0/9, fluidui.NewCard(fluidui.CardProps{},
+		fluidui.NewTypography("16 : 9", fluidui.TypographyProps{Style: fluidui.Heading2}).ID("ratio-label")).ID("ratio-card")).ID("ratio-box").
 		WithFlex(fluidui.FlexStyle{Width: fluidui.Px(360), AspectRatio: 16.0 / 9, NoShrink: true})
 }
 
 func demoEmpty() fluidui.Element {
-	status := fluidui.NewText("empty-status", "", fluidui.TextProps{})
+	status := fluidui.NewText("", fluidui.TextProps{}).ID("empty-status")
 	return column("empty-demo",
-		fluidui.NewEmpty("empty-box", "No projects yet", fluidui.EmptyProps{Description: "Create a project to get started.", Icon: "info"}),
-		fluidui.NewButton("empty-create", "Create project", fluidui.ButtonProps{OnClick: func() { status.Widget.Text = "Creating a project…" }}),
+		fluidui.NewEmpty("No projects yet", fluidui.EmptyProps{Description: "Create a project to get started.", Icon: "info"}).ID("empty-box"),
+		fluidui.NewButton("Create project", fluidui.ButtonProps{OnClick: func() { status.Widget.Text = "Creating a project…" }}).ID("empty-create"),
 		status)
 }
 
 func demoItem() fluidui.Element {
 	return column("item-demo",
-		fluidui.NewItem("item-docs", "Documentation", fluidui.ItemProps{Description: "Native components with typed Go APIs.", Icon: "info", Variant: fluidui.Outline}).WithWidth(fluidui.Px(380)),
-		fluidui.NewItem("item-plain", "Release notes", fluidui.ItemProps{Description: "What changed in this version."}).WithWidth(fluidui.Px(380)))
+		fluidui.NewItem("Documentation", fluidui.ItemProps{Description: "Native components with typed Go APIs.", Icon: "info", Variant: fluidui.Outline}).ID("item-docs").WithWidth(fluidui.Px(380)),
+		fluidui.NewItem("Release notes", fluidui.ItemProps{Description: "What changed in this version."}).ID("item-plain").WithWidth(fluidui.Px(380)))
 }
 
 func demoKbd() fluidui.Element {
 	return row("kbd-demo",
-		fluidui.NewKbd("kbd-meta", "⌘"), fluidui.NewKbd("kbd-shift", "⇧"), fluidui.NewKbd("kbd-k", "K"),
-		fluidui.NewText("kbd-or", "or", fluidui.TextProps{}),
-		fluidui.NewKbd("kbd-ctrl", "Ctrl"), fluidui.NewKbd("kbd-p", "P"))
+		fluidui.NewKbd("⌘").ID("kbd-meta"), fluidui.NewKbd("⇧").ID("kbd-shift"), fluidui.NewKbd("K").ID("kbd-k"),
+		fluidui.NewText("or", fluidui.TextProps{}).ID("kbd-or"),
+		fluidui.NewKbd("Ctrl").ID("kbd-ctrl"), fluidui.NewKbd("P").ID("kbd-p"))
 }
 
 func demoSeparator() fluidui.Element {
 	return column("separator-demo",
-		fluidui.NewText("separator-before", "Section one", fluidui.TextProps{}),
-		fluidui.NewSeparator("separator-line").WithWidth(fluidui.Px(320)).WithHeight(fluidui.Px(1)),
-		fluidui.NewText("separator-after", "Section two", fluidui.TextProps{}))
+		fluidui.NewText("Section one", fluidui.TextProps{}).ID("separator-before"),
+		fluidui.NewSeparator().ID("separator-line").WithWidth(fluidui.Px(320)).WithHeight(fluidui.Px(1)),
+		fluidui.NewText("Section two", fluidui.TextProps{}).ID("separator-after"))
 }
 
 func demoSkeleton() fluidui.Element {
 	return row("skeleton-demo",
-		fluidui.NewSkeleton("skeleton-avatar").WithWidth(fluidui.Px(48)).WithHeight(fluidui.Px(48)),
+		fluidui.NewSkeleton().ID("skeleton-avatar").WithWidth(fluidui.Px(48)).WithHeight(fluidui.Px(48)),
 		column("skeleton-lines",
-			fluidui.NewSkeleton("skeleton-line-one").WithWidth(fluidui.Px(260)).WithHeight(fluidui.Px(16)),
-			fluidui.NewSkeleton("skeleton-line-two").WithWidth(fluidui.Px(200)).WithHeight(fluidui.Px(16))))
+			fluidui.NewSkeleton().ID("skeleton-line-one").WithWidth(fluidui.Px(260)).WithHeight(fluidui.Px(16)),
+			fluidui.NewSkeleton().ID("skeleton-line-two").WithWidth(fluidui.Px(200)).WithHeight(fluidui.Px(16))))
 }
 
 func demoSpinner() fluidui.Element {
 	return row("spinner-demo",
-		fluidui.NewSpinner("spinner-icon").WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)),
-		fluidui.NewText("spinner-text", "Loading…", fluidui.TextProps{}))
+		fluidui.NewSpinner().ID("spinner-icon").WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)),
+		fluidui.NewText("Loading…", fluidui.TextProps{}).ID("spinner-text"))
 }
 
 func demoTypography() fluidui.Element {
@@ -70,19 +70,19 @@ func demoTypography() fluidui.Element {
 		{"paragraph", fluidui.Paragraph}, {"muted", fluidui.MutedText}, {"small", fluidui.SmallText}, {"quote", fluidui.Blockquote},
 		{"code", fluidui.InlineCode},
 	}
-	demo := fluidui.NewFlex("type-demo", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Px(560)})
+	demo := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Px(560)}).ID("type-demo")
 	for _, s := range styles {
-		demo = demo.WithChildren(fluidui.NewTypography("type-"+s.name, "The quick brown fox jumps over the lazy dog.", fluidui.TypographyProps{Style: s.style}))
+		demo = demo.WithChildren(fluidui.NewTypography("The quick brown fox jumps over the lazy dog.", fluidui.TypographyProps{Style: s.style}).ID("type-" + s.name))
 	}
 	return demo
 }
 
 func demoHoverCard() fluidui.Element {
 	return row("hovercard-demo",
-		fluidui.NewButton("hovercard-anchor", "@shadcn", fluidui.ButtonProps{Variant: fluidui.Link}),
-		fluidui.NewHoverCard("hovercard-card", fluidui.HoverCardProps{
+		fluidui.NewButton("@shadcn", fluidui.ButtonProps{Variant: fluidui.Link}).ID("hovercard-anchor"),
+		fluidui.NewHoverCard(fluidui.HoverCardProps{
 			Title: "Native components", Description: "Hover cards keep the same native text and input paths.",
-			Options: fluidui.HoverCardOptions{AnchorID: "hovercard-anchor"}}))
+			Options: fluidui.HoverCardOptions{AnchorID: "hovercard-anchor"}}).ID("hovercard-card"))
 }
 
 func demoChart() fluidui.Element {
@@ -92,7 +92,7 @@ func demoChart() fluidui.Element {
 		{Key: "mobile", Label: "Mobile", Values: []float64{80, 200, 120, 190, 130, 140}},
 	}
 	card := func(id, title string, kind fluidui.ChartType, s []fluidui.ChartSeries) fluidui.Element {
-		chart := fluidui.NewChart(id, fluidui.ChartProps{Options: fluidui.ChartOptions{Type: kind, Labels: labels, Series: s, Title: title}}).
+		chart := fluidui.NewChart(fluidui.ChartProps{Options: fluidui.ChartOptions{Type: kind, Labels: labels, Series: s, Title: title}}).ID(id).
 			WithWidth(fluidui.Px(440)).WithHeight(fluidui.Px(240))
 		return chart
 	}
@@ -103,7 +103,7 @@ func demoChart() fluidui.Element {
 }
 
 func demoTable() fluidui.Element {
-	return fluidui.NewFlex("table-host", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(480)})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(480)}).ID("table-host")
 }
 
 func mountTable(u *fluidui.UI, host string) error {
@@ -116,8 +116,8 @@ func mountTable(u *fluidui.UI, host string) error {
 
 func demoDataTable() fluidui.Element {
 	return column("datatable-demo",
-		fluidui.NewFlex("data-table-host", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(520)}),
-		fluidui.NewText("datatable-status", "Sort, filter, page and select rows", fluidui.TextProps{}))
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(520)}).ID("data-table-host"),
+		fluidui.NewText("Sort, filter, page and select rows", fluidui.TextProps{}).ID("datatable-status"))
 }
 
 func mountDataTable(u *fluidui.UI, host string) error {

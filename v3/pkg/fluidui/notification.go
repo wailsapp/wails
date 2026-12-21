@@ -42,10 +42,15 @@ type NotificationProps struct {
 // severity and a button that dismisses it. Unlike an Alert, which stays, it can be
 // dismissed. Dismiss hides it from layout and
 // hit testing, and invokes OnDismiss once through normal button activation.
-func NewNotification(id string, props NotificationProps) Element {
+func NewNotification(props NotificationProps) Element {
+	return idNewNotification(placeholderID(), props)
+}
+
+// idNewNotification is NewNotification with the ID it is given.
+func idNewNotification(id string, props NotificationProps) Element {
 	var root *Widget
 	label, _ := severityInk(Theme{}, props.Severity)
-	badge := NewCustom(id+"::status", func(r *Renderer, b Rect) {
+	badge := idNewCustom(id+"::status", func(r *Renderer, b Rect) {
 		_, ink := severityInk(r.Theme, props.Severity)
 		r.Fill(b, b.W/2, ink)
 		r.Border(b, b.W/2, 1, mixInk(ink, RGB(0xffffff), .25))
@@ -61,14 +66,14 @@ func NewNotification(id string, props NotificationProps) Element {
 			r.Text(b, mark, 14, 700, r.Theme.Background, true)
 		}
 	}).WithFlex(FlexStyle{Width: Px(22), Height: Px(22), NoShrink: true}).WithTooltip(label)
-	close := Button(id+"::dismiss", "×").Variant(Ghost).OnClick(func() {
+	close := idButton(id+"::dismiss", "×").Variant(Ghost).OnClick(func() {
 		root.Hidden = true
 		if props.OnDismiss != nil {
 			props.OnDismiss()
 		}
 	}).WithFlex(FlexStyle{Width: Px(28), Height: Px(28), NoShrink: true}).WithTooltip("Dismiss notification")
-	e := NewFlex(id, FlexStyle{Padding: AllEdges(12), Gap: 10, AlignItems: AlignCenter}, badge,
-		NewFlex(id+"::message", FlexStyle{Direction: Column, Gap: 2, Grow: 1, MinWidth: Px(0)}, NewText(id+"::title", props.Title, TextProps{Weight: 500, Truncate: true}), caption(id+"::description", props.Description)), close)
+	e := idNewFlex(id, FlexStyle{Padding: AllEdges(12), Gap: 10, AlignItems: AlignCenter}, badge,
+		idNewFlex(id+"::message", FlexStyle{Direction: Column, Gap: 2, Grow: 1, MinWidth: Px(0)}, idNewText(id+"::title", props.Title, TextProps{Weight: 500, Truncate: true}), caption(id+"::description", props.Description)), close)
 	root = e.Widget
 	root.PaintsPanel = true
 	root.Paint = func(r *Renderer, b Rect) {

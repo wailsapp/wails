@@ -10,7 +10,7 @@ func column() fluidui.FlexStyle {
 }
 func ptr[T any](value T) *T { return &value }
 func utilityPage(title string, children ...fluidui.Element) fluidui.Element {
-	heading := fluidui.NewText("title", title, fluidui.TextProps{Size: 24, Weight: 600}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(36), NoShrink: true})
-	return fluidui.NewFlex("app", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(20)}, append([]fluidui.Element{heading}, children...)...)
+	heading := fluidui.NewText(title, fluidui.TextProps{Size: 24, Weight: 600}).ID("title").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(36), NoShrink: true})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(20)}, append([]fluidui.Element{heading}, children...)...).ID("app")
 }
 func (e *Explorer) View() *fluidui.UI { return e.UI }

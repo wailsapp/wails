@@ -8,7 +8,7 @@ import (
 
 func ExampleNewCalendarControls() {
 	app := fluidui.NewUI()
-	calendar := fluidui.NewCalendarControls("booking", fluidui.CalendarControlsProps{
+	calendar := fluidui.NewCalendarControls(fluidui.CalendarControlsProps{
 		StartYear: 2025, EndYear: 2027,
 		CalendarProps: fluidui.CalendarProps{
 			Options: fluidui.CalendarOptions{
@@ -17,7 +17,7 @@ func ExampleNewCalendarControls() {
 			},
 			OnMonthChange: func(month time.Time) { fmt.Println(month.Format("2006-01")) },
 		},
-	})
+	}).ID("booking")
 	if err := app.AddTree(calendar); err != nil {
 		panic(err)
 	}

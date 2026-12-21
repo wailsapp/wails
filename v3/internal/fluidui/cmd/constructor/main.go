@@ -375,7 +375,7 @@ func (h *host) open() {
 	// is behind the navbar's button, as a GNOME application's is. macOS keeps its menu
 	// bar, and the traffic lights in the navbar.
 	framed := runtime.GOOS == "darwin"
-	h.window = h.app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "constructor", Title: h.title(),
+	h.window = h.app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "constructor", Title: h.title(),
 		Width: h.opt.width, Height: h.opt.height, MinWidth: limitWidth, MinHeight: limitHeight, UseApplicationMenu: framed, Frameless: !framed,
 		Mac:     application.MacWindow{TitleBar: application.MacTitleBarHiddenInsetUnified},
 		Content: window.Retained(func() (*window.View, error) { return h.view, nil }, capture...)})

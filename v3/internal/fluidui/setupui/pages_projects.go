@@ -16,7 +16,7 @@ const startBuildingURL = "https://v3alpha.wails.io/quick-start/first-app/"
 // projectsPage is ProjectsPage: the author, company and bundle identifier new
 // projects start with, each a row that becomes a field when clicked.
 func (a *App) projectsPage() fluidui.Element {
-	group := fluidui.FlexColumn("project-settings",
+	group := fluidui.FlexColumn(
 		a.settingsRow("author", "Author", "Your Name", false,
 			func(d setupwizard.GlobalDefaults) string { return d.Author.Name },
 			func(d *setupwizard.GlobalDefaults, v string) { d.Author.Name = v }),
@@ -26,18 +26,18 @@ func (a *App) projectsPage() fluidui.Element {
 		a.settingsRow("bundle", "Bundle identifier", "com.example", true,
 			func(d setupwizard.GlobalDefaults) string { return d.Project.ProductIdentifierPrefix },
 			func(d *setupwizard.GlobalDefaults, v string) { d.Project.ProductIdentifierPrefix = v }),
-	).Fluid()
-	frame := fluidui.NewCustom("project-settings-fill", func(r *fluidui.Renderer, b fluidui.Rect) {
+	).ID("project-settings").Fluid()
+	frame := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		// .settings-group: black/4 with a black/8 edge, and white/10 with a glass edge in dark.
 		r.Shadow(b, 12, pick2(r, 12, 30), pick(r, alpha(black, 0.08), alpha(black, 0.35)))
 		r.Fill(b, 12, pick(r, alpha(black, 0.04), alpha(white, 0.10)))
 		r.Border(b, 12, 1, pick(r, alpha(black, 0.08), alpha(white, 0.08)))
-	}).Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0))
-	body := fluidui.FlexColumn("projects-content",
-		fluidui.FlexColumn("project-settings-frame", frame, group).Radius(12).ClipContent().Fluid(),
+	}).ID("project-settings-fill").Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0))
+	body := fluidui.FlexColumn(
+		fluidui.FlexColumn(frame, group).ID("project-settings-frame").Radius(12).ClipContent().Fluid(),
 		gap("projects-note-gap", 12),
 		smallCentred("projects-note", "These defaults are used when creating new projects").Fluid(),
-	).Width(fluidui.Px(576)).MaxWidth(fluidui.Percent(100)).AlignSelf(fluidui.AlignCenter)
+	).ID("projects-content").Width(fluidui.Px(576)).MaxWidth(fluidui.Percent(100)).AlignSelf(fluidui.AlignCenter)
 	next := a.do(func() { a.navigate(stepSigning) })
 	return a.pageTemplate("projects", "Project Defaults",
 		subtitle("projects-sub", "Set defaults for new Wails projects"),
@@ -70,20 +70,20 @@ func (a *App) settingsRow(id, label, placeholder string, mono bool, get func(set
 		}
 		return "Not set"
 	})
-	valueText := fluidui.Text("value-"+id, "").BindText(value).FontSize(14).Muted()
+	valueText := fluidui.Text("").ID("value-" + id).BindText(value).FontSize(14).Muted()
 	if mono {
 		valueText = valueText.WithFontFamily(fluidui.MonospaceFont)
 	}
-	shown := fluidui.FlexRow("shown-"+id,
-		fluidui.Text("label-"+id, label).FontSize(14).Weight(500),
+	shown := fluidui.FlexRow(
+		fluidui.Text(label).ID("label-"+id).FontSize(14).Weight(500),
 		spacer("space-"+id),
 		valueText,
 		custom("chevron-"+id, 8, 8, func(r *fluidui.Renderer, b fluidui.Rect) {
 			drawBitmap(r, b, a.assets.glyph("M7 4l13 8-13 8z", box24, pick(r, gray400, alpha(white, 0.4))))
 		}),
-	).Gap(8).Align(fluidui.AlignCenter).Padding(0, 20).Height(fluidui.Px(52)).Fluid()
+	).ID("shown-"+id).Gap(8).Align(fluidui.AlignCenter).Padding(0, 20).Height(fluidui.Px(52)).Fluid()
 	// The row's accessible name follows its value, so a screen reader hears the current one.
-	hit := fluidui.Button("row-"+id, "").BindText(fluidui.Computed(value, func(v string) string { return label + ": " + v + ". Click to edit." })).
+	hit := fluidui.Button("").ID("row-"+id).BindText(fluidui.Computed(value, func(v string) string { return label + ": " + v + ". Click to edit." })).
 		Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0)).OnClick(func() {
 		a.draft.Set(get(a.defaults.Get()))
 		a.editing.Set(id)
@@ -98,7 +98,7 @@ func (a *App) settingsRow(id, label, placeholder string, mono bool, get func(set
 		}
 		return true
 	}
-	row := fluidui.FlexColumn("display-"+id, shown, hit).Fluid().BindVisible(notEditing)
+	row := fluidui.FlexColumn(shown, hit).ID("display-" + id).Fluid().BindVisible(notEditing)
 	commit := func() {
 		if a.editing.Get() != id {
 			return
@@ -108,7 +108,7 @@ func (a *App) settingsRow(id, label, placeholder string, mono bool, get func(set
 		a.defaults.Set(d)
 		a.editing.Set("")
 	}
-	input := fluidui.NewInput("input-"+id, fluidui.InputProps{Placeholder: placeholder, OnCommit: func(string) { commit() }}).
+	input := fluidui.NewInput(fluidui.InputProps{Placeholder: placeholder, OnCommit: func(string) { commit() }}).ID("input-" + id).
 		BindValue(a.draft).Fluid()
 	if mono {
 		input = input.WithFontFamily(fluidui.MonospaceFont)
@@ -128,18 +128,18 @@ func (a *App) settingsRow(id, label, placeholder string, mono bool, get func(set
 		}
 		return false
 	}
-	field := fluidui.FlexRow("field-"+id, input).Height(fluidui.Px(52)).Padding(0, 20).Align(fluidui.AlignCenter).BindVisible(editing)
-	divider := fluidui.FlexColumn("divider-" + id).Height(fluidui.Px(1)).Fluid().Background(fluidui.Solid(fluidui.ColorBorder))
+	field := fluidui.FlexRow(input).ID("field-"+id).Height(fluidui.Px(52)).Padding(0, 20).Align(fluidui.AlignCenter).BindVisible(editing)
+	divider := fluidui.FlexColumn().ID("divider-" + id).Height(fluidui.Px(1)).Fluid().Background(fluidui.Solid(fluidui.ColorBorder))
 	if id == "author" {
-		divider = fluidui.FlexColumn("divider-" + id)
+		divider = fluidui.FlexColumn().ID("divider-" + id)
 	}
-	return fluidui.FlexColumn("setting-"+id, divider, row, field).Fluid()
+	return fluidui.FlexColumn(divider, row, field).ID("setting-" + id).Fluid()
 }
 
 // languagePage is LanguageSelectPage: JavaScript or TypeScript.
 func (a *App) languagePage() fluidui.Element {
 	card := func(id, name, note, logo string, ts bool, ring color.NRGBA) fluidui.Element {
-		b := fluidui.Button(id, name).Size(160, 192).OnClick(func() { a.preferTS.Set(ts) })
+		b := fluidui.Button(name).ID(id).Size(160, 192).OnClick(func() { a.preferTS.Set(ts) })
 		b.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {
 			selected := a.preferTS.Get() == ts
 			bounds := w.Bounds
@@ -172,10 +172,10 @@ func (a *App) languagePage() fluidui.Element {
 		gap("language-title-gap", 8),
 		subtitle("language-body", "Choose your preferred language for new projects").MaxWidth(fluidui.Px(448)),
 		gap("language-body-gap", 32),
-		fluidui.FlexRow("language-choices",
+		fluidui.FlexRow(
 			card("language-js", "JavaScript", "Dynamic typing", "javascript", false, yellow400),
 			card("language-ts", "TypeScript", "Type safety", "typescript", true, blue400),
-		).Gap(16),
+		).ID("language-choices").Gap(16),
 		gap("language-choices-gap", 32),
 		actions("language-actions", []fluidui.Element{
 			a.backButton("language-back"),
@@ -194,7 +194,7 @@ func (a *App) languagePage() fluidui.Element {
 func (a *App) bindingPage() fluidui.Element {
 	card := func(id, name string, interfaces bool, code []string, features []string, ring color.NRGBA) fluidui.Element {
 		selected := fluidui.Computed(a.useInterfaces, func(v bool) bool { return v == interfaces })
-		frame := fluidui.NewCustom(id+"-frame", func(r *fluidui.Renderer, b fluidui.Rect) {
+		frame := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 			if selected.Get() {
 				r.Shadow(b, 12, 15, alpha(ring, 0.2))
 				r.Fill(b, 12, pick(r, white, rgb(0x0b0f17)))
@@ -204,18 +204,18 @@ func (a *App) bindingPage() fluidui.Element {
 			}
 			r.Fill(b, 12, alpha(white, 0.05))
 			r.Border(b, 12, 2, alpha(white, 0.1))
-		}).Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0))
+		}).ID(id+"-frame").Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0))
 		lines := []fluidui.Element{}
 		for i, f := range features {
-			lines = append(lines, fluidui.Text(id+"-feature-"+strconv.Itoa(i), f).FontSize(10).Muted())
+			lines = append(lines, fluidui.Text(f).ID(id+"-feature-"+strconv.Itoa(i)).FontSize(10).Muted())
 		}
-		content := fluidui.FlexColumn(id+"-content",
-			fluidui.Text(id+"-name", name).FontSize(16).Weight(600),
-			fluidui.Text(id+"-code", strings.Join(code, "\n")).FontSize(10).WithFontFamily(fluidui.MonospaceFont).
+		content := fluidui.FlexColumn(
+			fluidui.Text(name).ID(id+"-name").FontSize(16).Weight(600),
+			fluidui.Text(strings.Join(code, "\n")).ID(id+"-code").FontSize(10).WithFontFamily(fluidui.MonospaceFont).
 				Padding(8).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted)).Fluid(),
-			fluidui.FlexColumn(id+"-features", lines...).Gap(2),
-		).Gap(8).Padding(16).Fluid()
-		hit := fluidui.Button(id, name).Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0)).OnClick(func() { a.useInterfaces.Set(interfaces) })
+			fluidui.FlexColumn(lines...).ID(id+"-features").Gap(2),
+		).ID(id + "-content").Gap(8).Padding(16).Fluid()
+		hit := fluidui.Button(name).ID(id).Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0)).OnClick(func() { a.useInterfaces.Set(interfaces) })
 		hit.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {
 			if s.Hovered && !selected.Get() {
 				r.Fill(w.Bounds, 12, alpha(white, 0.05))
@@ -225,21 +225,21 @@ func (a *App) bindingPage() fluidui.Element {
 			}
 			return true
 		}
-		return fluidui.FlexColumn(id+"-card", frame, content, hit).Width(fluidui.Px(224)).NoShrink()
+		return fluidui.FlexColumn(frame, content, hit).ID(id + "-card").Width(fluidui.Px(224)).NoShrink()
 	}
 	return centred("binding",
 		title("binding-title", "TypeScript Binding Style"),
 		gap("binding-title-gap", 8),
 		subtitle("binding-body", "Choose how Go structs are represented in TypeScript").MaxWidth(fluidui.Px(512)),
 		gap("binding-body-gap", 24),
-		fluidui.FlexRow("binding-choices",
+		fluidui.FlexRow(
 			card("binding-interfaces", "Interfaces", true,
 				[]string{"interface Person {", "  name: string;", "  age: number;", "}"},
 				[]string{"Lightweight types", "No runtime code", "Simpler output"}, blue400),
 			card("binding-classes", "Classes", false,
 				[]string{"class Person {", "  name: string;", "  age: number;", "  constructor(src) {", "    Object.assign(this, src);", "  }", "  static createFrom(src) {", "    return new Person(src);", "  }", "}"},
 				[]string{"Factory methods", "Default initialisation", "More verbose"}, purple400),
-		).Gap(16).Align(fluidui.AlignStretch),
+		).ID("binding-choices").Gap(16).Align(fluidui.AlignStretch),
 		gap("binding-choices-gap", 32),
 		actions("binding-actions", []fluidui.Element{
 			a.backButton("binding-back"),
@@ -261,7 +261,7 @@ func (a *App) templatePage() fluidui.Element {
 	rows := []fluidui.Element{}
 	for _, f := range frameworks {
 		f := f
-		b := fluidui.Button("framework-"+f.id, f.name).Fluid().Height(fluidui.Px(76)).OnClick(func() { a.framework.Set(f.id) })
+		b := fluidui.Button(f.name).ID("framework-" + f.id).Fluid().Height(fluidui.Px(76)).OnClick(func() { a.framework.Set(f.id) })
 		b.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {
 			selected := a.framework.Get() == f.id
 			bounds := w.Bounds
@@ -295,11 +295,11 @@ func (a *App) templatePage() fluidui.Element {
 	}
 	return a.pageTemplate("template", "Default Template",
 		subtitle("template-sub", "Choose a framework for new projects"),
-		fluidui.FlexColumn("template-choices",
-			fluidui.FlexColumn("frameworks", rows...).Gap(12).Width(fluidui.Px(448)).MaxWidth(fluidui.Percent(100)).AlignSelf(fluidui.AlignCenter).Padding(2),
-			fluidui.Text("template-error", "").BindText(a.defaultsError).FontSize(14).Tone(fluidui.ToneDestructive).
+		fluidui.FlexColumn(
+			fluidui.FlexColumn(rows...).ID("frameworks").Gap(12).Width(fluidui.Px(448)).MaxWidth(fluidui.Percent(100)).AlignSelf(fluidui.AlignCenter).Padding(2),
+			fluidui.Text("").ID("template-error").BindText(a.defaultsError).FontSize(14).Tone(fluidui.ToneDestructive).
 				BindVisible(fluidui.Computed(a.defaultsError, func(e string) bool { return e != "" })).AlignSelf(fluidui.AlignCenter),
-		).Gap(12).Fluid(),
+		).ID("template-choices").Gap(12).Fluid(),
 		actions("template-actions", []fluidui.Element{
 			a.backButton("template-back"),
 			button("template-continue", "Continue", stylePrimary).Do(a.do(func() { a.saveTemplate(true) })),
@@ -404,16 +404,16 @@ func (a *App) completePage() fluidui.Element {
 		gap("complete-check-gap", 16),
 		heading("complete-title", "You're ready to build!", 20),
 		gap("complete-title-gap", 24),
-		fluidui.FlexRow("complete-actions",
+		fluidui.FlexRow(
 			button("complete-finish", "Finish setup", styleFinish).BindText(finishLabel).BindEnabled(notBusy).Do(a.do(a.finish)),
 			button("complete-start", "Start Building", stylePrimary).BindEnabled(fluidui.Computed(c.finishing, func(f bool) bool { return !f })).
 				Do(a.do(func() {
 					a.open(startBuildingURL)
 					a.finish()
 				})),
-		).Gap(12),
-		fluidui.Text("complete-status", "").BindText(message).FontSize(14).Muted().Margin(16, 0, 0, 0).BindVisible(c.finished),
-		fluidui.Text("complete-error", "").BindText(fluidui.Computed(c.err, func(e string) string {
+		).ID("complete-actions").Gap(12),
+		fluidui.Text("").ID("complete-status").BindText(message).FontSize(14).Muted().Margin(16, 0, 0, 0).BindVisible(c.finished),
+		fluidui.Text("").ID("complete-error").BindText(fluidui.Computed(c.err, func(e string) string {
 			return e + ". Try Finish setup again, or press Ctrl+C in the terminal to stop the wizard."
 		})).FontSize(14).Tone(fluidui.ToneDestructive).Margin(16, 0, 0, 0).BindVisible(fluidui.Computed(c.err, func(e string) bool { return e != "" })),
 	)

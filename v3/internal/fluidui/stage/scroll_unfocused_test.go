@@ -14,9 +14,9 @@ func TestNativeScrollReachesAnUnfocusedWindow(t *testing.T) {
 	view := fluidui.NewUI()
 	var rows []fluidui.Element
 	for i := range 40 {
-		rows = append(rows, fluidui.Text(fmt.Sprintf("row-%d", i), "row").Height(fluidui.Px(30)).NoShrink())
+		rows = append(rows, fluidui.Text("row").ID(fmt.Sprintf("row-%d", i)).Height(fluidui.Px(30)).NoShrink())
 	}
-	if err := view.AddTree(fluidui.ScrollArea("list", fluidui.FlexColumn("rows", rows...)).Size(300, 200)); err != nil {
+	if err := view.AddTree(fluidui.ScrollArea(fluidui.FlexColumn(rows...).ID("rows")).ID("list").Size(300, 200)); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(fluidui.Rect{W: 300, H: 200}); err != nil {

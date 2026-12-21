@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func toggleGroupExample() fluidui.Element {
-	status := fluidui.NewText("alignment-status", "Alignment: left", fluidui.TextProps{})
-	return fluidui.NewFlex("toggle-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
+	status := fluidui.NewText("Alignment: left", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
 		// A single-choice group behaves like a set of radio buttons.
-		fluidui.NewToggleGroup("alignment", fluidui.ToggleGroupProps{
+		fluidui.NewToggleGroup(fluidui.ToggleGroupProps{
 			Variant: fluidui.Outline,
 			Values:  []string{"left"},
 			Options: []fluidui.Choice{
@@ -36,7 +36,7 @@ func toggleGroupExample() fluidui.Element {
 		}),
 		status,
 		// Multiple lets several be on at once.
-		fluidui.NewToggleGroup("styles", fluidui.ToggleGroupProps{
+		fluidui.NewToggleGroup(fluidui.ToggleGroupProps{
 			Variant:  fluidui.Outline,
 			Multiple: true,
 			Values:   []string{"bold", "italic"},
@@ -54,7 +54,7 @@ func toggleGroupExample() fluidui.Element {
 ### NewToggleGroup
 
 ```go
-func NewToggleGroup(id string, props ToggleGroupProps) Element
+func NewToggleGroup(props ToggleGroupProps) Element
 ```
 
 ### ToggleGroupProps

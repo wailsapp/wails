@@ -100,7 +100,7 @@ func TestClockTimersFollowVisibleMotionPolicy(t *testing.T) {
 
 func TestForeignSurfaceUpdatesRemainScheduled(t *testing.T) {
 	app := NewUI()
-	surface := NewEmbeddedSurface("foreign", EmbeddedSurfaceProps{Update: func() bool { return false }})
+	surface := idNewEmbeddedSurface("foreign", EmbeddedSurfaceProps{Update: func() bool { return false }})
 	if err := app.AddTree(surface); err != nil {
 		t.Fatal(err)
 	}
@@ -112,7 +112,7 @@ func TestForeignSurfaceUpdatesRemainScheduled(t *testing.T) {
 		t.Fatal("hidden foreign renderer kept host active")
 	}
 	passive := NewUI()
-	if err := passive.AddTree(NewEmbeddedSurface("passive", EmbeddedSurfaceProps{})); err != nil {
+	if err := passive.AddTree(idNewEmbeddedSurface("passive", EmbeddedSurfaceProps{})); err != nil {
 		t.Fatal(err)
 	}
 	if passive.HasPendingSurfaceUpdates() {

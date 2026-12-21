@@ -49,7 +49,7 @@ func New(dark bool) (_ *Demo, err error) {
 		}
 	}()
 	d.UI.SetSkin(look.Skin)
-	message := fluidui.NewText("status", "Ready · All controls are live", fluidui.TextProps{Truncate: true})
+	message := fluidui.NewText("Ready · All controls are live", fluidui.TextProps{Truncate: true}).ID("status")
 	d.message = message.Widget
 	header := d.header()
 	footer := d.footer()
@@ -63,12 +63,12 @@ func New(dark bool) (_ *Demo, err error) {
 		d.richTextSection(), d.pdfSection(), d.markdownSection(), d.unifiedPatch(), d.terminal(), d.icons(), d.dialogs(), d.notices(),
 		d.progress(), d.cardStack(), d.typography(), d.conversation(),
 	}
-	board := fluidui.NewFlex("board", fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, Padding: fluidui.AllEdges(galleryBoardPadding), AlignItems: fluidui.AlignStart}, panels...)
+	board := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, Padding: fluidui.AllEdges(galleryBoardPadding), AlignItems: fluidui.AlignStart}, panels...).ID("board")
 	board.Widget.Paint = paintRoot
-	scroll := fluidui.NewScrollArea("gallery", fluidui.ScrollAreaProps{}, board).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)})
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, board).ID("gallery").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)})
 	scroll.Widget.ScrollArea = &fluidui.ScrollAreaOptions{RequireChildScrollFocus: true, AnchorOnResize: true}
 	sidebar := d.navigation()
-	root := fluidui.NewFlex("app", fluidui.FlexStyle{Direction: fluidui.Column}, header, d.compactNavigation(), fluidui.NewFlex("workspace", fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)}, sidebar, scroll), footer)
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, header, d.compactNavigation(), fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)}, sidebar, scroll).ID("workspace"), footer).ID("app")
 	root = root.WithBeforeLayout(d.prepareGalleryLayout)
 	root.Widget.Paint = paintRoot
 	if err := d.UI.AddTree(root, d.settings()); err != nil {
@@ -150,12 +150,12 @@ func (d *Demo) setDark(dark bool) {
 }
 func section(id, title, description string, width, height float64, children ...fluidui.Element) fluidui.Element {
 	_, file, line, _ := runtime.Caller(1)
-	panel := fluidui.NewCard(id, fluidui.CardProps{Title: title, Description: description}, children...).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(width), MinWidth: fluidui.Px(260), Height: fluidui.Px(height), Grow: 1}).WithSource(fluidui.SourceLocation{File: file, Line: line})
+	panel := fluidui.NewCard(fluidui.CardProps{Title: title, Description: description}, children...).ID(id).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(width), MinWidth: fluidui.Px(260), Height: fluidui.Px(height), Grow: 1}).WithSource(fluidui.SourceLocation{File: file, Line: line})
 	panel.Widget.Paint = paintRoot
 	return panel
 }
 func row(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap}, children...)
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap}, children...).ID(id)
 }
 func grow(e fluidui.Element) fluidui.Element {
 	style := fluidui.FlexStyle{Grow: 1}

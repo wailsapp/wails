@@ -17,18 +17,18 @@ type Content interface {
 	// NewWindow opens the window. It fills in options.NativeContent, the hook that
 	// replaces a window's webview, may fill in what the caller left empty, and
 	// creates the window with app.Window.NewWithOptions. An error means there is no
-	// window, and NewFluidWindow takes it from there.
+	// window, and NewFluidUIWindow takes it from there.
 	NewWindow(app *App, options WebviewWindowOptions) (*WebviewWindow, error)
 }
 
-// FluidWindowOptions configures a window drawn by a GPU toolkit instead of a web page.
+// FluidUIWindowOptions configures a window drawn by a GPU toolkit instead of a web page.
 // A field here means what the field of the same name means in WebviewWindowOptions,
 // with the same default, so moving a window from the web to the GPU changes the
 // constructor and the content and nothing else. What only a web page can use, such as
 // URL, HTML or Zoom, is not here.
 //
 // Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
-type FluidWindowOptions struct {
+type FluidUIWindowOptions struct {
 	// Content is what the window shows, and it is required.
 	Content Content
 
@@ -151,7 +151,7 @@ type FluidWindowOptions struct {
 }
 
 // webviewOptions is the window these options describe.
-func (o FluidWindowOptions) webviewOptions() WebviewWindowOptions {
+func (o FluidUIWindowOptions) webviewOptions() WebviewWindowOptions {
 	return WebviewWindowOptions{
 		sizeToContent:            contentAxes{width: o.SizeToContent && o.Width == 0, height: o.SizeToContent && o.Height == 0},
 		Name:                     o.Name,
@@ -191,7 +191,7 @@ func (o FluidWindowOptions) webviewOptions() WebviewWindowOptions {
 	}
 }
 
-// NewFluidWindow creates a window whose content is drawn by a GPU toolkit, and it is
+// NewFluidUIWindow creates a window whose content is drawn by a GPU toolkit, and it is
 // a Wails window like any other: GetByName, GetAll and Current find it, and events,
 // menus, dialogs and tray attachment work as they do on a web window. Web-only calls
 // such as ExecJS and SetURL do nothing and log a warning, as it has no web page.
@@ -205,11 +205,11 @@ func (o FluidWindowOptions) webviewOptions() WebviewWindowOptions {
 // calls on it do nothing.
 //
 // Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
-func (wm *WindowManager) NewFluidWindow(options FluidWindowOptions) *WebviewWindow {
+func (wm *WindowManager) NewFluidUIWindow(options FluidUIWindowOptions) *WebviewWindow {
 	web := options.webviewOptions()
 	wm.app.warnGPUPlatformOptions(options)
 	if options.Content == nil {
-		return wm.gpuWindowFailed(web, errors.New("FluidWindowOptions needs Content, such as window.Content from pkg/fluidui/window"))
+		return wm.gpuWindowFailed(web, errors.New("FluidUIWindowOptions needs Content, such as window.Content from pkg/fluidui/window"))
 	}
 	window, err := options.Content.NewWindow(wm.app, web)
 	if err == nil && window == nil {

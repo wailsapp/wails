@@ -9,9 +9,9 @@ import (
 
 func ExampleEditor_Attach() {
 	app := fluidui.NewUI()
-	layout := fluidui.NewFlex("invoice-layout", fluidui.FlexStyle{Direction: fluidui.Column},
-		fluidui.NewInput("invoice-search", fluidui.InputProps{Placeholder: "Find an invoice"}),
-		fluidui.NewButton("refresh-invoices", "Refresh", fluidui.ButtonProps{}))
+	layout := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column},
+		fluidui.NewInput(fluidui.InputProps{Placeholder: "Find an invoice"}).ID("invoice-search"),
+		fluidui.NewButton("Refresh", fluidui.ButtonProps{}).ID("refresh-invoices")).ID("invoice-layout")
 	if err := app.AddTree(layout); err != nil {
 		panic(err)
 	}

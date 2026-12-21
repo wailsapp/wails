@@ -80,7 +80,12 @@ type CardStack struct {
 // actions. Generated IDs are "<id>::card:<index>", "<id>::previous",
 // "<id>::next", "<id>::position", "<id>::controls" and "<id>::focus-ring".
 // Use Into to reach its *CardStack.
-func NewCardStack(id string, props CardStackProps, cards ...CardStackCard) Element {
+func NewCardStack(props CardStackProps, cards ...CardStackCard) Element {
+	return idNewCardStack(placeholderID(), props, cards...)
+}
+
+// idNewCardStack is NewCardStack with the ID it is given.
+func idNewCardStack(id string, props CardStackProps, cards ...CardStackCard) Element {
 	s := &CardStack{props: props, transition: Transition{Duration: .22, Easing: EaseOut}}
 	if props.Motion != nil {
 		s.transition = *props.Motion
@@ -105,14 +110,14 @@ func NewCardStack(id string, props CardStackProps, cards ...CardStackCard) Eleme
 		s.ids[i] = cardID
 		title := s.titles[i]
 		description := card.Description
-		element := NewFlex(cardID, FlexStyle{
+		element := idNewFlex(cardID, FlexStyle{
 			Direction: Column, Gap: 8,
 			Padding:  Edges{Left: 18, Right: 18, Top: 18, Bottom: 58},
 			Position: Absolute,
 			Left:     Px(0), Right: Px(0), Top: Px(inset), Bottom: Px(inset),
 		})
 		if card.Title != "" {
-			heading := NewText(cardID+"::title", card.Title, TextProps{Size: 16, Weight: 600, Truncate: true})
+			heading := idNewText(cardID+"::title", card.Title, TextProps{Size: 16, Weight: 600, Truncate: true})
 			heading.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityPresentation}
 			element = element.WithChildren(heading)
 		}
@@ -149,18 +154,18 @@ func NewCardStack(id string, props CardStackProps, cards ...CardStackCard) Eleme
 		children = append(children, element)
 	}
 
-	ring := NewCustom(id+"::focus-ring", func(r *Renderer, bounds Rect) {
+	ring := idNewCustom(id+"::focus-ring", func(r *Renderer, bounds Rect) {
 		if s.focused {
 			r.Border(bounds.Inset(1), 13, 2, r.Theme.Ring)
 		}
 	})
 	ring.Widget.Flex = &FlexStyle{Position: Absolute, Left: Px(0), Right: Px(0), Top: Px(0), Bottom: Px(0), Order: 1500}
 
-	s.previous = NewButton(id+"::previous", "Previous card", ButtonProps{Variant: Ghost, OnClick: func() { s.Previous() }, Icons: IconSlots{Leading: lucide.ArrowLeft}, IconOnly: true}).Widget
-	s.next = NewButton(id+"::next", "Next card", ButtonProps{Variant: Ghost, OnClick: func() { s.Next() }, Icons: IconSlots{Leading: lucide.ArrowRight}, IconOnly: true}).Widget
+	s.previous = idNewButton(id+"::previous", "Previous card", ButtonProps{Variant: Ghost, OnClick: func() { s.Previous() }, Icons: IconSlots{Leading: lucide.ArrowLeft}, IconOnly: true}).Widget
+	s.next = idNewButton(id+"::next", "Next card", ButtonProps{Variant: Ghost, OnClick: func() { s.Next() }, Icons: IconSlots{Leading: lucide.ArrowRight}, IconOnly: true}).Widget
 	s.position = caption(id+"::position", "").Widget
 	s.position.Flex = &FlexStyle{MinWidth: TextPx(28), Height: TextPx(28), Margin: Edges{Right: 6}, NoShrink: true}
-	controls := NewFlex(id+"::controls", FlexStyle{
+	controls := idNewFlex(id+"::controls", FlexStyle{
 		Position: Absolute, Right: Px(12), Bottom: Px(12),
 		// The count has the room on its left that the arrows have inside their buttons.
 		AlignItems: AlignCenter, Gap: 2, Padding: Edges{Top: 2, Right: 2, Bottom: 2, Left: 12}, Height: TextPx(36), NoShrink: true,
@@ -175,7 +180,7 @@ func NewCardStack(id string, props CardStackProps, cards ...CardStackCard) Eleme
 	}
 
 	children = append(children, ring, controls)
-	root := NewFlex(id, FlexStyle{Direction: Column, Width: Percent(100), Height: Px(height), MinWidth: Px(0), NoShrink: true}, children...)
+	root := idNewFlex(id, FlexStyle{Direction: Column, Width: Percent(100), Height: Px(height), MinWidth: Px(0), NoShrink: true}, children...)
 	root.Widget.Accessibility = &AccessibilityOptions{
 		Role:        AccessibilityGroup,
 		Description: "Use the Left and Right arrow keys, drag the active card, or use the previous and next buttons to browse cards.",

@@ -12,34 +12,34 @@ func newCollections() (*fluidui.UI, error) {
 	model := fluidui.NewUI()
 	model.SetSkin(borealis.Skin())
 	var list *fluidui.VirtualList
-	menu := fluidui.NewDropdownMenu("actions", "Collection actions", fluidui.DropdownMenuProps{Options: []fluidui.SelectOption{
+	menu := fluidui.NewDropdownMenu("Collection actions", fluidui.DropdownMenuProps{Options: []fluidui.SelectOption{
 		{Value: "refresh", Label: "Refresh collection"},
 		{Value: "details", Label: "Show details", Kind: fluidui.MenuCheckbox},
 		{Value: "unavailable", Label: "Unavailable action", Disabled: true},
 		{Value: "export", Label: "Export", Children: []fluidui.SelectOption{{Value: "text", Label: "Text report"}, {Value: "table", Label: "Table report"}}},
 		{Value: "compact", Label: "Compact view", Kind: fluidui.MenuRadio, Group: "density", Checked: true},
 		{Value: "comfortable", Label: "Comfortable view", Kind: fluidui.MenuRadio, Group: "density"},
-	}, OnAction: func(value string) { log.Printf("MENU action=%s", value) }, OnChange: func(value fluidui.MenuChange) { log.Printf("MENU checked=%s state=%t", value.Value, value.Checked) }})
-	disable := fluidui.NewButton("disable-list", "Toggle list availability", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	}, OnAction: func(value string) { log.Printf("MENU action=%s", value) }, OnChange: func(value fluidui.MenuChange) { log.Printf("MENU checked=%s state=%t", value.Value, value.Checked) }}).ID("actions")
+	disable := fluidui.NewButton("Toggle list availability", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		list.Root().Disabled = !list.Root().Disabled
 		log.Printf("LIST disabled=%t", list.Root().Disabled)
-	}})
-	reduce := fluidui.NewButton("reduce-list", "Toggle short list", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	}}).ID("disable-list")
+	reduce := fluidui.NewButton("Toggle short list", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		count := 10000
 		if list.Count() > 5 {
 			count = 5
 		}
 		list.SetCount(count)
 		log.Printf("LIST count=%d", count)
-	}})
+	}}).ID("reduce-list")
 	slot := func(id, title string) fluidui.Element {
-		return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0), Gap: 8}, fluidui.NewText(id+"-heading", title, fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}))
+		return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0), Gap: 8}, fluidui.NewText(title, fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID(id+"-heading")).ID(id)
 	}
-	root := fluidui.NewFlex("root", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16},
-		fluidui.NewText("title", "Native collection reader acceptance", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}),
-		fluidui.NewFlex("toolbar", fluidui.FlexStyle{Gap: 12, NoShrink: true}, menu, disable, reduce),
-		fluidui.NewFlex("upper", fluidui.FlexStyle{Height: fluidui.Px(280), NoShrink: true, Gap: 24}, slot("list-slot", "Virtual list · 10,000 items"), slot("tree-slot", "Tree · nested projects")),
-		slot("table-slot", "Table · 300 records"))
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16},
+		fluidui.NewText("Native collection reader acceptance", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title"),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, NoShrink: true}, menu, disable, reduce).ID("toolbar"),
+		fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(280), NoShrink: true, Gap: 24}, slot("list-slot", "Virtual list · 10,000 items"), slot("tree-slot", "Tree · nested projects")).ID("upper"),
+		slot("table-slot", "Table · 300 records")).ID("root")
 	if err := model.AddTree(root); err != nil {
 		return nil, err
 	}

@@ -9,12 +9,12 @@ import (
 func TestIconPropsReachTheWidgets(t *testing.T) {
 	ui := NewUI()
 	icons := func(i lucide.Icon) IconSlots { return IconSlots{Leading: i} }
-	tree := NewFlex("root", FlexStyle{Direction: Column},
-		NewButton("btn", "Save", ButtonProps{Icons: icons(lucide.Download)}),
-		NewToggle("tgl", "Bold", ToggleProps{Icons: icons(lucide.Bold)}),
-		NewToggleGroup("grp", ToggleGroupProps{Options: []Choice{{Value: "a", Text: "A", Icons: icons(lucide.TextAlignStart)}}}),
-		NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "t", Text: "T", Icons: icons(lucide.User)}}}),
-		NewAccordion("acc", AccordionProps{Items: []AccordionItem{{Value: "i", Title: "I", Icons: icons(lucide.Palette)}}}),
+	tree := idNewFlex("root", FlexStyle{Direction: Column},
+		idNewButton("btn", "Save", ButtonProps{Icons: icons(lucide.Download)}),
+		idNewToggle("tgl", "Bold", ToggleProps{Icons: icons(lucide.Bold)}),
+		idNewToggleGroup("grp", ToggleGroupProps{Options: []Choice{{Value: "a", Text: "A", Icons: icons(lucide.TextAlignStart)}}}),
+		idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "t", Text: "T", Icons: icons(lucide.User)}}}),
+		idNewAccordion("acc", AccordionProps{Items: []AccordionItem{{Value: "i", Title: "I", Icons: icons(lucide.Palette)}}}),
 	)
 	if err := ui.AddTree(tree); err != nil {
 		t.Fatal(err)

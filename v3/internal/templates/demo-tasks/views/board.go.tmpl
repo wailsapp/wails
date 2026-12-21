@@ -103,7 +103,7 @@ func (b *Board) DoneCards() fluidui.Element  { return b.column("done-cards", don
 
 // column is one list of cards, which is also where a card can land at the end.
 func (b *Board) column(id, status string, tasks *fluidui.Property[[]Task]) fluidui.Element {
-	list := fluidui.List(id, tasks, func(t Task) fluidui.Element { return b.card(t) }).
+	list := fluidui.List(tasks, func(t Task) fluidui.Element { return b.card(t) }).ID(id).
 		Key(func(t Task) string { return t.ID }).Element
 	list.Widget.DropTypes = []string{dragType}
 	list.Widget.OnEvent = func(event fluidui.Event) {
@@ -118,11 +118,11 @@ func (b *Board) column(id, status string, tasks *fluidui.Property[[]Task]) fluid
 // with space on the keyboard, and DropTypes makes it a place to land: a card dropped
 // on a card goes in front of it.
 func (b *Board) card(t Task) fluidui.Element {
-	card := fluidui.NewCard("card", fluidui.CardProps{},
-		fluidui.Text("title", t.Title).Weight(500),
-		fluidui.FlexRow("meta",
-			fluidui.NewBadge("label", t.Label, labelVariant(t.Label)),
-			fluidui.Text("due", t.Due).FontSize(12).Muted(),
+	card := fluidui.NewCard(fluidui.CardProps{},
+		fluidui.Text(t.Title).Weight(500),
+		fluidui.FlexRow(
+			fluidui.NewBadge(t.Label, labelVariant(t.Label)),
+			fluidui.Text(t.Due).FontSize(12).Muted(),
 		).Gap(8),
 	).Gap(8).Padding(12).WithMotion(&fluidui.MotionSpec{
 		WhileHover: animations.NewProps().WithScale(1.015),

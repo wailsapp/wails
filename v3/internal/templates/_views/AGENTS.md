@@ -112,7 +112,7 @@ That opens `views/settings.view.json` in its own window, or brings it forward if
 showing. `wails3 edit check` reports a view that does not exist. From Go, call
 `OpenView("settings")` on a view that is in a window. To pass state in, create the type in `main.go` and give it
 to `views.Register`, as with the first view. `main.go` is a normal Wails application: it shows the first view with
-`Content: view.Content(page)` in `app.Window.NewFluidWindow`, and a title or size left out there comes from the view file.
+`Content: view.Content(page)` in `app.Window.NewFluidUIWindow`, and a title or size left out there comes from the view file.
 Menus, services and web windows go there too, as in any Wails application.
 
 A new component or theme needs no compile even as the first of its kind: `views_gen.go`
@@ -387,7 +387,7 @@ An `image` or `avatar` shows the picture its `src` names, and a `stat` shows a `
 - A bound `delta` keeps its line while it is empty, so the stat does not grow when it fills.
 - `wails3 edit shot` draws the file's own picture for a bound `src`, and a placeholder for
   a row's stand-in. `wails3 shot` waits for pictures to load before it draws.
-- In Go, the same is `fluidui.NewImage(id, fluidui.ImageProps{Source: path})`, and `.BindImage(ref)`
+- In Go, the same is `fluidui.NewImage(fluidui.ImageProps{Source: path})`, and `.BindImage(ref)`
   binds it. A Go UI loads from the working directory unless given a loader with
   `UI.SetImageLoader`, which is what `wails3 edit eject` notes.
 
@@ -406,7 +406,7 @@ A `go-element` node shows what a method of the view's type builds. The method's 
 slot, and sync connects it:
 
 ```go
-func (h *Home) Stamp() fluidui.Element { return fluidui.Button("stamp", "Drawn by Go") }
+func (h *Home) Stamp() fluidui.Element { return fluidui.Button("Drawn by Go") }
 ```
 
 ```json
@@ -423,14 +423,14 @@ from an action, keep `page.Post` on your type in `main.go` and call it there, as
 from any goroutine.
 
 `page.Element("home")` puts a loaded view in a tree built in Go, as in
-`fluidui.FlexRow("around", side, page.Element("home"))`. Its bindings and actions work as in a
+`fluidui.FlexRow(side, page.Element("home"))`. Its bindings and actions work as in a
 window, its node IDs share that window with the Go around it, and it can be used once.
 
 `wails3 edit eject --view home.view.json` writes `views/home_view.go`, with `func
 HomeView(home *Home) fluidui.Element`. It goes one way. The file is the person's, with no
 generated header, and nothing reads it back. It prints what did not carry over, each also a
 `TODO` in the code. Show the result with `Content: window.Content(...)` in
-`app.Window.NewFluidWindow`, and delete the view.
+`app.Window.NewFluidUIWindow`, and delete the view.
 
 ## Motion
 

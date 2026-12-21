@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func conversationExample() fluidui.Element {
-	return fluidui.NewConversation("support", fluidui.ConversationOptions{
+	return fluidui.NewConversation(fluidui.ConversationOptions{
 		Label:   "Support chat",
 		Follow:  true,
 		Padding: fluidui.AllEdges(12),
@@ -41,7 +41,7 @@ func conversationExample() fluidui.Element {
 ### NewConversation
 
 ```go
-func NewConversation(id string, options ConversationOptions) Element
+func NewConversation(options ConversationOptions) Element
 ```
 
 NewConversation is a message history: turns with their author, avatar, status and activity, which follows new messages unless the reader has scrolled away. All message data is checked before anything is built. Options.ID is replaced by id. Use Into to reach its \*Conversation.

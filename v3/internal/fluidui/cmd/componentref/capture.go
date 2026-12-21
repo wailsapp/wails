@@ -54,12 +54,12 @@ func captureEntry(id string, dark bool, path string) error {
 		if entry.Height == 0 {
 			return fmt.Errorf("%s: an entry with Mount needs a Height", id)
 		}
-		example = fluidui.NewFlex("example-host", fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1})
+		example = fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1}).ID("example-host")
 	} else {
 		example = entry.Example()
 	}
-	root := fluidui.NewFlex("reference-page", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(pagePadding), Width: fluidui.Px(width)},
-		example)
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(pagePadding), Width: fluidui.Px(width)},
+		example).ID("reference-page")
 	root.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, r.Theme.Background) }
 	if err := u.AddTree(root); err != nil {
 		return err

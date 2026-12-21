@@ -41,12 +41,12 @@ func natural(view *fluidui.UI, width, height float64) (float64, float64) {
 }
 
 func paragraph(id string) fluidui.Element {
-	return fluidui.NewTypography(id, strings.Repeat(prose+" ", 3), fluidui.TypographyProps{Style: fluidui.Paragraph})
+	return fluidui.NewTypography(strings.Repeat(prose+" ", 3), fluidui.TypographyProps{Style: fluidui.Paragraph}).ID(id)
 }
 
 func TestTextWrapsAtAFixedWidthAndTheHeightFollows(t *testing.T) {
 	view := sized(t, skins.Borealis, func() fluidui.Element {
-		return fluidui.FlexColumn("root", paragraph("text"), fluidui.Button("ok", "OK")).Padding(16).Gap(8)
+		return fluidui.FlexColumn(paragraph("text"), fluidui.Button("OK").ID("ok")).ID("root").Padding(16).Gap(8)
 	})
 	freeWidth, oneLine := natural(view, 0, 0)
 	_, wide := natural(view, 900, 0)
@@ -73,11 +73,11 @@ func TestContentFitsInEverySkin(t *testing.T) {
 	for _, skin := range []string{skins.Borealis, skins.Australis} {
 		t.Run(skin, func(t *testing.T) {
 			view := sized(t, skin, func() fluidui.Element {
-				return fluidui.FlexColumn("root",
-					fluidui.Text("title", "A title for the window"),
-					fluidui.Input("name").Placeholder("Your name").Fluid(),
-					fluidui.FlexRow("buttons", fluidui.Button("save", "Save"), fluidui.Button("cancel", "Cancel").Variant(fluidui.Outline)).Gap(8),
-				).Padding(24).Gap(12).Width(fluidui.Percent(100)).Height(fluidui.Percent(100))
+				return fluidui.FlexColumn(
+					fluidui.Text("A title for the window").ID("title"),
+					fluidui.Input().ID("name").Placeholder("Your name").Fluid(),
+					fluidui.FlexRow(fluidui.Button("Save").ID("save"), fluidui.Button("Cancel").ID("cancel").Variant(fluidui.Outline)).ID("buttons").Gap(8),
+				).ID("root").Padding(24).Gap(12).Width(fluidui.Percent(100)).Height(fluidui.Percent(100))
 			})
 			width, height := natural(view, 0, 0)
 			sizes[skin] = [2]float64{width, height}
@@ -101,11 +101,11 @@ func TestContentFitsInEverySkin(t *testing.T) {
 
 func TestAGrowFilledPageAsksForItsContent(t *testing.T) {
 	view := sized(t, skins.Borealis, func() fluidui.Element {
-		return fluidui.FlexColumn("root",
-			fluidui.Text("title", "Note"),
-			fluidui.Textarea("body").Fluid().Grow(1),
-			fluidui.FlexRow("spare").Grow(1),
-		).Padding(24).Gap(12).Width(fluidui.Percent(100)).Height(fluidui.Percent(100))
+		return fluidui.FlexColumn(
+			fluidui.Text("Note").ID("title"),
+			fluidui.Textarea().ID("body").Fluid().Grow(1),
+			fluidui.FlexRow().ID("spare").Grow(1),
+		).ID("root").Padding(24).Gap(12).Width(fluidui.Percent(100)).Height(fluidui.Percent(100))
 	})
 	width, height := natural(view, 0, 0)
 	if width < 240+48 || height < 64+48 || height >= 400 {
@@ -115,7 +115,7 @@ func TestAGrowFilledPageAsksForItsContent(t *testing.T) {
 
 func TestATreeWithNoNaturalSizeSaysSo(t *testing.T) {
 	view := sized(t, skins.Borealis, func() fluidui.Element {
-		return fluidui.FlexColumn("root", fluidui.FlexRow("spare").Grow(1)).Width(fluidui.Percent(100)).Height(fluidui.Percent(100))
+		return fluidui.FlexColumn(fluidui.FlexRow().ID("spare").Grow(1)).ID("root").Width(fluidui.Percent(100)).Height(fluidui.Percent(100))
 	})
 	if width, height := natural(view, 0, 0); width != 0 || height != 0 {
 		t.Fatalf("%v by %v", width, height)
@@ -129,7 +129,7 @@ func TestAScrollingListAsksForItsRowsWithinLimits(t *testing.T) {
 			rows[i] = fmt.Sprint("Row ", i)
 		}
 		return sized(t, skins.Borealis, func() fluidui.Element {
-			return fluidui.FlexColumn("root", fluidui.List("rows", fluidui.NewProperty(rows), func(s string) fluidui.Element { return fluidui.Text("text", s) }).Element).Padding(12)
+			return fluidui.FlexColumn(fluidui.List(fluidui.NewProperty(rows), func(s string) fluidui.Element { return fluidui.Text(s).ID("text") }).ID("rows").Element).ID("root").Padding(12)
 		})
 	}
 	_, empty := natural(list(0), 0, 0)
@@ -148,7 +148,7 @@ func TestAScrollingListAsksForItsRowsWithinLimits(t *testing.T) {
 
 func TestAScrollAreaAsksForWhatItHolds(t *testing.T) {
 	view := sized(t, skins.Borealis, func() fluidui.Element {
-		return fluidui.ScrollArea("scroll", fluidui.FlexColumn("lines", fluidui.Button("a", "A button"), fluidui.Text("b", "Some text")))
+		return fluidui.ScrollArea(fluidui.FlexColumn(fluidui.Button("A button").ID("a"), fluidui.Text("Some text").ID("b")).ID("lines")).ID("scroll")
 	})
 	width, height := natural(view, 0, 0)
 	if width <= 0 || width > 300 || height <= 0 || height >= 120 {
@@ -157,7 +157,7 @@ func TestAScrollAreaAsksForWhatItHolds(t *testing.T) {
 }
 
 func TestAFixedSizeInTheTreeStands(t *testing.T) {
-	view := sized(t, skins.Borealis, func() fluidui.Element { return fluidui.Card("root").Size(200, 100) })
+	view := sized(t, skins.Borealis, func() fluidui.Element { return fluidui.Card().ID("root").Size(200, 100) })
 	if width, height := natural(view, 0, 0); width != 200 || height != 100 {
 		t.Fatalf("%v by %v", width, height)
 	}
@@ -165,7 +165,7 @@ func TestAFixedSizeInTheTreeStands(t *testing.T) {
 
 func TestMeasuringLeavesTheLayoutAlone(t *testing.T) {
 	view := sized(t, skins.Borealis, func() fluidui.Element {
-		return fluidui.FlexColumn("root", fluidui.Text("title", "Title"), fluidui.Textarea("body").Fluid().Grow(1)).Width(fluidui.Percent(100)).Height(fluidui.Percent(100))
+		return fluidui.FlexColumn(fluidui.Text("Title").ID("title"), fluidui.Textarea().ID("body").Fluid().Grow(1)).ID("root").Width(fluidui.Percent(100)).Height(fluidui.Percent(100))
 	})
 	before, _ := view.Lookup("body")
 	bounds := before.Bounds

@@ -17,15 +17,15 @@ anywhere a window's tree takes one.
 
 ```go
 func notificationExample() fluidui.Element {
-	status := fluidui.NewText("notification-status", "Nothing dismissed yet", fluidui.TextProps{})
-	return fluidui.NewFlex("notification-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(420)},
-		fluidui.NewNotification("update", fluidui.NotificationProps{
+	status := fluidui.NewText("Nothing dismissed yet", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(420)},
+		fluidui.NewNotification(fluidui.NotificationProps{
 			Title: "Update ready", Description: "Restart to finish installing version 3.2.",
 			Severity:  fluidui.ToneInfo,
 			OnDismiss: func() { status.Widget.Text = "Dismissed" }}),
-		fluidui.NewNotification("uploaded", fluidui.NotificationProps{
+		fluidui.NewNotification(fluidui.NotificationProps{
 			Title: "Upload finished", Description: "12 photos were added to Holiday.", Severity: fluidui.ToneSuccess}),
-		fluidui.NewNotification("quota", fluidui.NotificationProps{
+		fluidui.NewNotification(fluidui.NotificationProps{
 			Title: "Storage almost full", Description: "You have used 95% of your space.", Severity: fluidui.ToneWarning}),
 		status)
 }
@@ -36,7 +36,7 @@ func notificationExample() fluidui.Element {
 ### NewNotification
 
 ```go
-func NewNotification(id string, props NotificationProps) Element
+func NewNotification(props NotificationProps) Element
 ```
 
 NewNotification is an inline notice of how something went, with a symbol for its severity and a button that dismisses it. Unlike an Alert, which stays, it can be dismissed. Dismiss hides it from layout and hit testing, and invokes OnDismiss once through normal button activation.

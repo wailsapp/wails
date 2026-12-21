@@ -77,9 +77,9 @@ func openDropdown(t *testing.T, style PopupAnimation) (*UI, *Widget) {
 	t.Helper()
 	ui := NewUI()
 	ui.Motion = DefaultMotion()
-	menu := NewDropdownMenu("dd", "Open", DropdownMenuProps{PopupAnimation: style, Options: []SelectOption{{Value: "a", Label: "Alpha"}, {Value: "b", Label: "Beta"}}}).
+	menu := idNewDropdownMenu("dd", "Open", DropdownMenuProps{PopupAnimation: style, Options: []SelectOption{{Value: "a", Label: "Alpha"}, {Value: "b", Label: "Beta"}}}).
 		WithFlex(FlexStyle{Width: Px(120), Height: Px(36)})
-	if err := ui.AddTree(NewFlex("root", FlexStyle{Direction: Column, Padding: AllEdges(40)}, menu)); err != nil {
+	if err := ui.AddTree(idNewFlex("root", FlexStyle{Direction: Column, Padding: AllEdges(40)}, menu)); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 600, H: 500}); err != nil {

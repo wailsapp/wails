@@ -20,10 +20,10 @@ func gridTestApp(t *testing.T, e Element, width, height float64) *UI {
 }
 
 func TestGridTracksSpansPercentagesAndResize(t *testing.T) {
-	grid := NewGrid("grid", GridStyle{Columns: []GridTrack{FixedTrack(80), FractionTrack(1), FractionTrack(2)}, Rows: []GridTrack{FixedTrack(30), FixedTrack(50)}},
-		NewLabel("label", "Name"),
-		NewInput("input", InputProps{Value: "unchanged"}).InGrid(GridCell{ColumnSpan: 2}).Width(Percent(50)),
-		NewLabel("footer", "Footer").InGrid(GridCell{ColumnSpan: -1}),
+	grid := idNewGrid("grid", GridStyle{Columns: []GridTrack{FixedTrack(80), FractionTrack(1), FractionTrack(2)}, Rows: []GridTrack{FixedTrack(30), FixedTrack(50)}},
+		idNewLabel("label", "Name"),
+		idNewInput("input", InputProps{Value: "unchanged"}).InGrid(GridCell{ColumnSpan: 2}).Width(Percent(50)),
+		idNewLabel("footer", "Footer").InGrid(GridCell{ColumnSpan: -1}),
 	).Gap(10)
 	app := gridTestApp(t, grid, 400, 150)
 	checkRect(t, app, "label", Rect{0, 0, 80, 30})
@@ -40,11 +40,11 @@ func TestGridTracksSpansPercentagesAndResize(t *testing.T) {
 
 func TestGridExplicitReservationAndSparseDensePlacement(t *testing.T) {
 	build := func(dense bool) Element {
-		return NewGrid("grid", GridStyle{Columns: []GridTrack{FractionTrack(1), FractionTrack(1), FractionTrack(1)}, AutoRow: FixedTrack(20), Dense: dense},
-			NewLabel("first", "A").InGrid(GridCell{ColumnSpan: 2}),
-			NewLabel("wide", "B").InGrid(GridCell{ColumnSpan: 2}),
-			NewLabel("small", "C"),
-			NewLabel("explicit", "D").InGrid(GridCell{Column: 3, Row: 2}),
+		return idNewGrid("grid", GridStyle{Columns: []GridTrack{FractionTrack(1), FractionTrack(1), FractionTrack(1)}, AutoRow: FixedTrack(20), Dense: dense},
+			idNewLabel("first", "A").InGrid(GridCell{ColumnSpan: 2}),
+			idNewLabel("wide", "B").InGrid(GridCell{ColumnSpan: 2}),
+			idNewLabel("small", "C"),
+			idNewLabel("explicit", "D").InGrid(GridCell{Column: 3, Row: 2}),
 		)
 	}
 	sparse := gridTestApp(t, build(false), 300, 100)
@@ -55,10 +55,10 @@ func TestGridExplicitReservationAndSparseDensePlacement(t *testing.T) {
 }
 
 func TestGridIntrinsicRowsNestedWrappingAndRTL(t *testing.T) {
-	text := NewTypography("prose", "one two three four five six seven eight", TypographyProps{})
-	grid := NewGrid("grid", GridStyle{Columns: []GridTrack{ContentTrack(), FractionTrack(1)}}, NewLabel("label", "Label"), text).Gap(8).Align(AlignStart)
+	text := idNewTypography("prose", "one two three four five six seven eight", TypographyProps{})
+	grid := idNewGrid("grid", GridStyle{Columns: []GridTrack{ContentTrack(), FractionTrack(1)}}, idNewLabel("label", "Label"), text).Gap(8).Align(AlignStart)
 	grid.Widget.Direction = RightToLeft
-	app := gridTestApp(t, FlexColumn("root", grid).Align(AlignStretch), 240, 500)
+	app := gridTestApp(t, idFlexColumn("root", grid).Align(AlignStretch), 240, 500)
 	g := app.byID["grid"]
 	prose := app.byID["prose"]
 	label := app.byID["label"]
@@ -77,8 +77,8 @@ func TestGridIntrinsicRowsNestedWrappingAndRTL(t *testing.T) {
 }
 
 func TestGridAlignmentMarginsAndFractionMinimums(t *testing.T) {
-	child := NewLabel("child", "X").Size(20, 10).Margin(3, 4).InGrid(GridCell{Column: 2, JustifySelf: AlignEnd}).AlignSelf(AlignCenter)
-	app := gridTestApp(t, NewGrid("grid", GridStyle{Columns: []GridTrack{MinTrack(120, FractionTrack(1)), FractionTrack(3)}, Rows: []GridTrack{FractionTrack(1)}}, child), 200, 80)
+	child := idNewLabel("child", "X").Size(20, 10).Margin(3, 4).InGrid(GridCell{Column: 2, JustifySelf: AlignEnd}).AlignSelf(AlignCenter)
+	app := gridTestApp(t, idNewGrid("grid", GridStyle{Columns: []GridTrack{MinTrack(120, FractionTrack(1)), FractionTrack(3)}, Rows: []GridTrack{FractionTrack(1)}}, child), 200, 80)
 	checkRect(t, app, "child", Rect{176, 35, 20, 10})
 	app.byID["child"].Flex.AutoMargin = AutoLeft | AutoRight
 	if err := app.Layout(app.Viewport); err != nil {
@@ -88,7 +88,7 @@ func TestGridAlignmentMarginsAndFractionMinimums(t *testing.T) {
 }
 
 func TestGridMorphCaptureAndValidation(t *testing.T) {
-	app := gridTestApp(t, NewGrid("grid", GridStyle{Columns: []GridTrack{FractionTrack(1), FractionTrack(1)}}, NewLabel("a", "A"), NewLabel("b", "B")), 240, 80)
+	app := gridTestApp(t, idNewGrid("grid", GridStyle{Columns: []GridTrack{FractionTrack(1), FractionTrack(1)}}, idNewLabel("a", "A"), idNewLabel("b", "B")), 240, 80)
 	a, err := app.CaptureComponentMorph("grid")
 	if err != nil {
 		t.Fatal(err)
@@ -117,7 +117,7 @@ func TestGridMorphCaptureAndValidation(t *testing.T) {
 	}
 	for _, cell := range []GridCell{{Column: -1}, {Column: 4096, ColumnSpan: 2}, {RowSpan: -2}} {
 		badApp := NewUI()
-		if err = badApp.AddTree(NewLabel("bad", "bad").InGrid(cell)); err == nil {
+		if err = badApp.AddTree(idNewLabel("bad", "bad").InGrid(cell)); err == nil {
 			t.Fatalf("invalid cell accepted: %+v", cell)
 		}
 	}

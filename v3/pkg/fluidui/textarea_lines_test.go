@@ -7,7 +7,7 @@ import (
 
 func TestTextareaLineNumbersPreserveEditingGeometry(t *testing.T) {
 	app := NewUI()
-	editor := NewTextarea("sql", TextareaProps{Value: "SELECT name, client, budget FROM projects;\nWHERE budget > 100;", LineNumbers: true}).WithBounds(Rect{X: 20, Y: 20, W: 180, H: 100})
+	editor := idNewTextarea("sql", TextareaProps{Value: "SELECT name, client, budget FROM projects;\nWHERE budget > 100;", LineNumbers: true}).WithBounds(Rect{X: 20, Y: 20, W: 180, H: 100})
 	if err := app.AddTree(editor); err != nil {
 		t.Fatal(err)
 	}

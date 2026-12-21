@@ -36,20 +36,25 @@ type TextView struct {
 }
 
 func (ui *UI) AddTextView(options TextViewOptions) (*TextView, error) {
-	return addMounted[*TextView](ui, NewTextView(options.ID, options))
+	return addMounted[*TextView](ui, idNewTextView(options.ID, options))
 }
 
 // NewTextView is a read-only, scrolling text document. Options.ID is replaced by
 // id. Use Into to reach its *TextView.
-func NewTextView(id string, options TextViewOptions) Element {
+func NewTextView(options TextViewOptions) Element {
+	return idNewTextView(placeholderID(), options)
+}
+
+// idNewTextView is NewTextView with the ID it is given.
+func idNewTextView(id string, options TextViewOptions) Element {
 	if !options.Language.Valid() {
 		return failedElement(id, fmt.Errorf("unknown syntax language %q", options.Language))
 	}
 	v := &TextView{ui: unmounted, numbers: options.LineNumbers, language: options.Language}
-	content := NewCustom(id+"::lines", v.paint)
+	content := idNewCustom(id+"::lines", v.paint)
 	content.Widget.FontFamily = MonospaceFont
 	v.content = content.Widget
-	root := ScrollArea(id, content)
+	root := idScrollArea(id, content)
 	v.root = root.Widget
 	v.root.Parent = options.Parent
 	if options.Bounds != (Rect{}) {

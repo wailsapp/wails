@@ -238,7 +238,7 @@ func TestDockEmptyWorkspaceHasTabListRecovery(t *testing.T) {
 
 func TestDockTabListExternalAnchorAndStaleLayout(t *testing.T) {
 	w, ui := mountedDockFixture(t)
-	if err := ui.AddTree(Button("global-tabs", "Tabs").WithBounds(Rect{X: 5, Y: 5, W: 60, H: 30})); err != nil {
+	if err := ui.AddTree(idButton("global-tabs", "Tabs").WithBounds(Rect{X: 5, Y: 5, W: 60, H: 30})); err != nil {
 		t.Fatal(err)
 	}
 	if err := w.OpenTabList("global-tabs"); err != nil {

@@ -12,10 +12,10 @@ func TestAddTreePreservesParentIdentityAndTypedCallbacks(t *testing.T) {
 	var text string
 	var checked bool
 	clicks := 0
-	input := Input("name").OnChange(func(value string) { text = value }).Height(Px(36))
-	checkbox := Checkbox("enabled").OnChange(func(value bool) { checked = value }).Width(Px(16)).Height(Px(16))
-	button := Button("save", "Save").OnClick(func() { clicks++ }).Height(Px(36))
-	card := Card("form", input, checkbox, button).WithBounds(Rect{W: 300, H: 220})
+	input := idInput("name").OnChange(func(value string) { text = value }).Height(Px(36))
+	checkbox := idCheckbox("enabled").OnChange(func(value bool) { checked = value }).Width(Px(16)).Height(Px(16))
+	button := idButton("save", "Save").OnClick(func() { clicks++ }).Height(Px(36))
+	card := idCard("form", input, checkbox, button).WithBounds(Rect{W: 300, H: 220})
 	if err := ui.AddTree(card); err != nil {
 		t.Fatal(err)
 	}
@@ -36,17 +36,17 @@ func TestAddTreePreservesParentIdentityAndTypedCallbacks(t *testing.T) {
 
 func TestAddTreeValidationIsAtomic(t *testing.T) {
 	ui := NewUI()
-	group := NewResizable("panels", ResizableProps{Options: ResizableOptions{Panels: map[string]ResizablePanelOptions{
+	group := idNewResizable("panels", ResizableProps{Options: ResizableOptions{Panels: map[string]ResizablePanelOptions{
 		"first": {Size: 100}, "second": {MinSize: 20},
-	}}}, FlexRow("first"))
+	}}}, idFlexRow("first"))
 	if err := ui.AddTree(group); err != nil {
 		t.Fatal(err)
 	}
 	before := cloneElementWidget(group.Widget)
 	count := len(ui.widgets)
-	second := FlexRow("second")
+	second := idFlexRow("second")
 	second.Widget.Parent = "panels"
-	invalid := Slider("invalid").Range(10, 1)
+	invalid := idSlider("invalid").Range(10, 1)
 	if err := ui.AddTree(second, invalid); err == nil {
 		t.Fatal("invalid slider should reject the entire collection")
 	}
@@ -64,8 +64,8 @@ func TestAddTreeValidationIsAtomic(t *testing.T) {
 func TestAddTreeRejectsGeneratedIDCollisionsAndCycles(t *testing.T) {
 	for _, generatedFirst := range []bool{false, true} {
 		ui := NewUI()
-		picker := NewDatePicker("date", DatePickerProps{})
-		conflict := NewLabel("date::calendar", "collision")
+		picker := idNewDatePicker("date", DatePickerProps{})
+		conflict := idNewLabel("date::calendar", "collision")
 		elements := []Element{picker, conflict}
 		if generatedFirst {
 			elements = []Element{conflict, picker}
@@ -78,14 +78,14 @@ func TestAddTreeRejectsGeneratedIDCollisionsAndCycles(t *testing.T) {
 		}
 	}
 	ui := NewUI()
-	cycle := FlexRow("cycle")
+	cycle := idFlexRow("cycle")
 	cycle.Children = []Element{cycle}
 	if err := ui.AddTree(cycle); err == nil {
 		t.Fatal("repeated widget must be rejected")
 	}
-	child := NewLabel("child", "x")
+	child := idNewLabel("child", "x")
 	child.Widget.Parent = "elsewhere"
-	if err := ui.AddTree(FlexRow("parent", child)); err == nil {
+	if err := ui.AddTree(idFlexRow("parent", child)); err == nil {
 		t.Fatal("conflicting parent must be rejected")
 	}
 }
@@ -94,9 +94,9 @@ func TestAddTreeGeneratedCallbacksBindToLiveUI(t *testing.T) {
 	ui := NewUI()
 	var query string
 	var selection CalendarSelection
-	command := NewCommand("command", CommandProps{Options: CommandOptions{Items: []CommandItem{{ID: "one", Text: "One"}, {ID: "two", Text: "Two"}}},
+	command := idNewCommand("command", CommandProps{Options: CommandOptions{Items: []CommandItem{{ID: "one", Text: "One"}, {ID: "two", Text: "Two"}}},
 		OnChange: func(state CommandState) { query = state.Query }}).WithBounds(Rect{W: 300, H: 240})
-	picker := NewDatePicker("date", DatePickerProps{OnChange: func(value CalendarSelection) { selection = value }}).WithBounds(Rect{Y: 250, W: 240, H: 36})
+	picker := idNewDatePicker("date", DatePickerProps{OnChange: func(value CalendarSelection) { selection = value }}).WithBounds(Rect{Y: 250, W: 240, H: 36})
 	if err := ui.AddTree(command, picker); err != nil {
 		t.Fatal(err)
 	}
@@ -127,7 +127,7 @@ func TestAddTreeGeneratedCallbacksBindToLiveUI(t *testing.T) {
 func TestAddTreeDefersCallbacksUntilWholeTreeExists(t *testing.T) {
 	ui := NewUI()
 	events := 0
-	picker := NewDatePicker("date", DatePickerProps{OnOpenChange: func(open bool) {
+	picker := idNewDatePicker("date", DatePickerProps{OnOpenChange: func(open bool) {
 		if ui.byID["last"] == nil {
 			t.Error("callback ran before registration completed")
 		}
@@ -136,7 +136,7 @@ func TestAddTreeDefersCallbacksUntilWholeTreeExists(t *testing.T) {
 		}
 	}}).WithBounds(Rect{W: 200, H: 36})
 	picker.Widget.Open = true
-	if err := ui.AddTree(picker, NewLabel("last", "last")); err != nil {
+	if err := ui.AddTree(picker, idNewLabel("last", "last")); err != nil {
 		t.Fatal(err)
 	}
 	if events != 1 {

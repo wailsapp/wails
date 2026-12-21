@@ -16,13 +16,13 @@
 //
 //	func notes() fluidui.Element {
 //		var toasts *fluidui.Toaster
-//		return fluidui.FlexColumn("root",
-//			fluidui.Text("title", "Notes").FontSize(24).Weight(600),
-//			fluidui.Textarea("note").Placeholder("Write something").Fluid().Grow(1),
-//			fluidui.Button("save", "Save").OnClick(func() {
+//		return fluidui.FlexColumn(
+//			fluidui.Text("Notes").FontSize(24).Weight(600),
+//			fluidui.Textarea().Placeholder("Write something").Fluid().Grow(1),
+//			fluidui.Button("Save").OnClick(func() {
 //				toasts.Add(fluidui.ToastOptions{Title: "Saved"})
 //			}),
-//			fluidui.NewToaster("toasts", fluidui.ToasterOptions{}).Into(&toasts),
+//			fluidui.NewToaster(fluidui.ToasterOptions{}).Into(&toasts),
 //		).Padding(24).Gap(12)
 //	}
 //
@@ -31,7 +31,7 @@
 //			Name: "Notes",
 //			Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 //		})
-//		app.Window.NewFluidWindow(application.FluidWindowOptions{
+//		app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 //			Title: "Notes", Width: 900, Height: 600,
 //			Content: window.Content(notes),
 //		})
@@ -41,7 +41,7 @@
 //	}
 //
 // It is a normal Wails application, so a second window is a second call to
-// NewFluidWindow, and menus, dialogs, services and events are app's, as in any other.
+// NewFluidUIWindow, and menus, dialogs, services and events are app's, as in any other.
 //
 // wails3 init makes a project like this one, with the same setup as any other:
 // wails3 dev, wails3 build and wails3 package. To see what you wrote without opening
@@ -57,8 +57,8 @@
 // modifiers. NewButton, NewDataTable and the other New names take a props struct.
 // Both return the same Element, and both accept the same modifiers:
 //
-//	fluidui.Button("save", "Save").Variant(fluidui.Outline).OnClick(save)
-//	fluidui.Input("name").Placeholder("Your name").OnChange(setName).Fluid()
+//	fluidui.Button("Save").Variant(fluidui.Outline).OnClick(save)
+//	fluidui.Input().Placeholder("Your name").OnChange(setName).Fluid()
 //
 // IDs are unique within a window. Layout is flexbox: FlexRow and FlexColumn hold
 // children, and Gap, Padding, Grow, Fill, Fluid, Width, Height and Size place them.
@@ -67,7 +67,7 @@
 // Element.Into to keep it. The constructor's options are its starting state:
 //
 //	var table *fluidui.DataTable
-//	fluidui.NewDataTable("orders", fluidui.DataTableOptions{Columns: columns}).Into(&table)
+//	fluidui.NewDataTable(fluidui.DataTableOptions{Columns: columns}).Into(&table)
 //	// later, on the UI goroutine
 //	table.SetRows(rows)
 //
@@ -97,15 +97,15 @@
 // in slots that are reused as it scrolls, so a long slice costs what a screenful
 // does. Key says what identifies a row, and Select copies the chosen row into a Ref:
 //
-//	fluidui.List("notes", notes, func(n Note) fluidui.Element {
-//		return fluidui.Text("title", n.Title)
+//	fluidui.List(notes, func(n Note) fluidui.Element {
+//		return fluidui.Text(n.Title)
 //	}).Key(noteID).Select(current).Grow(1)
 //
 // TableOf is the same list as a table of a struct, with a column for each exported
 // field of simple type and headings that sort. A `ui:"Name"` tag renames a column and
 // `ui:"-"` leaves a field out:
 //
-//	fluidui.TableOf("orders", orders).Key(orderID).Select(current)
+//	fluidui.TableOf(orders).Key(orderID).Select(current)
 //
 // # Forms
 //
@@ -115,9 +115,10 @@
 // of the default variant submits, as Enter does in a single-line field:
 //
 //	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
-//	fluidui.FormOf("note", current, save,
-//		fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-//		fluidui.Button("save", "Save"))
+//	fluidui.FormOf(
+//		current, save,
+//		fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+//		fluidui.Button("Save"))
 //
 // Keep saves a value somewhere lasting after each change, also off the UI thread:
 //
@@ -130,8 +131,8 @@
 // adds history:
 //
 //	nav := fluidui.NewNav("home")
-//	fluidui.Pages("main", nav).Page("home", home()).Page("settings", settings())
-//	fluidui.Button("back", "Back").OnClick(nav.Back)
+//	fluidui.Pages(nav).Page("home", home()).Page("settings", settings())
+//	fluidui.Button("Back").OnClick(nav.Back)
 //
 // # Where each part lives
 //

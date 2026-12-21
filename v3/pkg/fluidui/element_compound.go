@@ -10,9 +10,9 @@ import (
 // shell that modifiers fill in and that becomes the real element when it is
 // registered (AddTree / AddChildTree). For example
 //
-//	Dialog("confirm", body, footer).Title("Delete?").FooterID("footer").OnOpenChange(f)
-//	Tabs("t").Tab("a", "Account", form).Tab("b", "Password", pw).Value("a")
-//	Field("f", Input("name")).Label("Name").Required()
+//	Dialog(body, footer).Title("Delete?").FooterID("footer").OnOpenChange(f)
+//	Tabs().Tab("a", "Account", form).Tab("b", "Password", pw).Value("a")
+//	Field(Input()).Label("Name").Required()
 
 // built resolves a shell into its real element; other elements pass through.
 func (e Element) built() Element {
@@ -72,33 +72,43 @@ func shell(id string, kind Kind, children []Element, build func(Element) Element
 // arranged for the window's width; FooterID names another:
 //
 //	open := fluidui.NewProperty(false)
-//	fluidui.Dialog("rename",
-//		fluidui.Input("name").BindValue(name).Fluid(),
-//		fluidui.FlexRow("actions",
-//			fluidui.Button("cancel", "Cancel").Variant(fluidui.Outline).CloseTarget("rename"),
-//			fluidui.Button("save", "Save").CloseTarget("rename").Do(save),
+//	fluidui.Dialog(
+//		fluidui.Input().BindValue(name).Fluid(),
+//		fluidui.FlexRow(
+//			fluidui.Button("Cancel").Variant(fluidui.Outline).CloseTarget("rename"),
+//			fluidui.Button("Save").CloseTarget("rename").Do(save),
 //		),
-//	).Title("Rename").Description("Choose a new name.").BindOpen(open)
+//	).ID("rename").Title("Rename").Description("Choose a new name.").BindOpen(open)
 //
 // Pressing outside it or Escape closes it, unless StayOpen is set on NewDialog's
 // options. A footer that is missing, or is not a flex row, stops AddTree. Open it with
 // Open, BindOpen or a Button's Trigger, and close it from a Button with CloseTarget.
-func Dialog(id string, children ...Element) Element {
+func Dialog(children ...Element) Element {
+	return idDialog(placeholderID(), children...)
+}
+
+// idDialog is Dialog with the ID it is given.
+func idDialog(id string, children ...Element) Element {
 	e := shell(id, DialogKind, children, nil)
 	e.Widget.Dialog = &DialogOptions{}
 	e.build = func(s Element) Element {
 		w := s.Widget
-		return NewDialog(id, DialogProps{Title: w.Text, Description: w.Content, Options: *w.Dialog, Open: w.Open, HideClose: w.HideClose}, s.Children...)
+		return idNewDialog(s.Widget.ID, DialogProps{Title: w.Text, Description: w.Content, Options: *w.Dialog, Open: w.Open, HideClose: w.HideClose}, s.Children...)
 	}
 	return e
 }
 
-func Sheet(id string, children ...Element) Element {
+func Sheet(children ...Element) Element {
+	return idSheet(placeholderID(), children...)
+}
+
+// idSheet is Sheet with the ID it is given.
+func idSheet(id string, children ...Element) Element {
 	e := shell(id, SheetKind, children, nil)
 	e.Widget.Sheet = &SheetOptions{}
 	e.build = func(s Element) Element {
 		w := s.Widget
-		return NewSheet(id, SheetProps{Title: w.Text, Description: w.Content, Options: *w.Sheet, Open: w.Open, HideClose: w.HideClose}, s.Children...)
+		return idNewSheet(s.Widget.ID, SheetProps{Title: w.Text, Description: w.Content, Options: *w.Sheet, Open: w.Open, HideClose: w.HideClose}, s.Children...)
 	}
 	return e
 }
@@ -107,43 +117,56 @@ func Sheet(id string, children ...Element) Element {
 // of the window. Pressing outside it does not close it. It has no body, so its child
 // is the row of buttons, which becomes its footer:
 //
-//	fluidui.AlertDialog("confirm",
-//		fluidui.FlexRow("actions",
-//			fluidui.Button("no", "Keep").Variant(fluidui.Outline).CloseTarget("confirm"),
-//			fluidui.Button("yes", "Delete").Variant(fluidui.Destructive).CloseTarget("confirm").Do(remove),
-//		),
-//	).Title("Delete this note?").Description("This cannot be undone.").CancelID("no").BindOpen(open)
+//	fluidui.AlertDialog(
+//		fluidui.FlexRow(fluidui.Button("Keep").ID("no").Variant(fluidui.Outline).CloseTarget("confirm"),
+//			fluidui.Button("Delete").Variant(fluidui.Destructive).CloseTarget("confirm").Do(remove),
+//		)).ID("confirm").Title("Delete this note?").Description("This cannot be undone.").CancelID("no").BindOpen(open)
 //
 // Buttons with no row get one. Anything else under the title stops AddTree, as it
 // would draw over the title: use a Dialog, or give it Bounds below the header. CancelID
 // names the button that takes focus when it opens, so that Enter does not confirm.
-func AlertDialog(id string, children ...Element) Element {
+func AlertDialog(children ...Element) Element {
+	return idAlertDialog(placeholderID(), children...)
+}
+
+// idAlertDialog is AlertDialog with the ID it is given.
+func idAlertDialog(id string, children ...Element) Element {
 	e := shell(id, AlertDialogKind, children, nil)
 	e.Widget.AlertDialog = &AlertDialogOptions{}
 	e.build = func(s Element) Element {
 		w := s.Widget
-		return NewAlertDialog(id, AlertDialogProps{Title: w.Text, Description: w.Content, Options: *w.AlertDialog, Open: w.Open}, s.Children...)
+		return idNewAlertDialog(s.Widget.ID, AlertDialogProps{Title: w.Text, Description: w.Content, Options: *w.AlertDialog, Open: w.Open}, s.Children...)
 	}
 	return e
 }
 
-func HoverCard(id string, children ...Element) Element {
+func HoverCard(children ...Element) Element {
+	return idHoverCard(placeholderID(), children...)
+}
+
+// idHoverCard is HoverCard with the ID it is given.
+func idHoverCard(id string, children ...Element) Element {
 	e := shell(id, HoverCardKind, children, nil)
 	e.Widget.HoverCard = &HoverCardOptions{}
 	e.build = func(s Element) Element {
 		w := s.Widget
-		return NewHoverCard(id, HoverCardProps{Title: w.Text, Description: w.Content, Options: HoverCardOptions{
+		return idNewHoverCard(s.Widget.ID, HoverCardProps{Title: w.Text, Description: w.Content, Options: HoverCardOptions{
 			AnchorID: w.HoverCard.AnchorID, Side: w.HoverCard.Side, Align: w.HoverCard.Align}}, s.Children...)
 	}
 	return e
 }
 
-func Popover(id string, children ...Element) Element {
+func Popover(children ...Element) Element {
+	return idPopover(placeholderID(), children...)
+}
+
+// idPopover is Popover with the ID it is given.
+func idPopover(id string, children ...Element) Element {
 	e := shell(id, PopoverKind, children, nil)
 	e.Widget.Popover = &PopoverOptions{}
 	e.build = func(s Element) Element {
 		w := s.Widget
-		return NewPopover(id, PopoverProps{Title: w.Text, Description: w.Content, Options: *w.Popover, Open: w.Open}, s.Children...)
+		return idNewPopover(s.Widget.ID, PopoverProps{Title: w.Text, Description: w.Content, Options: *w.Popover, Open: w.Open}, s.Children...)
 	}
 	return e
 }
@@ -263,14 +286,19 @@ type tabsSpec struct {
 
 // Tabs keeps every panel mounted. Add panels with Tab; Value selects the
 // initial one (default: the first enabled tab).
-func Tabs(id string) Element {
+func Tabs() Element {
+	return idTabs(placeholderID())
+}
+
+// idTabs is Tabs with the ID it is given.
+func idTabs(id string) Element {
 	spec := &tabsSpec{}
 	e := shell(id, TabsKind, nil, nil)
 	e.spec = spec
 	e.Widget.Tabs = &TabsOptions{}
 	e.build = func(s Element) Element {
 		w := s.Widget
-		return NewTabs(id, TabsProps{Items: spec.items, Toolbar: spec.toolbar, Value: w.Text, Variant: w.Variant, OnChange: spec.onChange,
+		return idNewTabs(s.Widget.ID, TabsProps{Items: spec.items, Toolbar: spec.toolbar, Value: w.Text, Variant: w.Variant, OnChange: spec.onChange,
 			Orientation: w.Tabs.Orientation, ActivationMode: w.Tabs.ActivationMode})
 	}
 	return e
@@ -323,12 +351,17 @@ type accordionSpec struct {
 
 // Accordion shows one section at a time unless Multiple is set. Add sections
 // with Section and start some open with Expanded.
-func Accordion(id string) Element {
+func Accordion() Element {
+	return idAccordion(placeholderID())
+}
+
+// idAccordion is Accordion with the ID it is given.
+func idAccordion(id string) Element {
 	spec := &accordionSpec{}
 	e := shell(id, FlexKind, nil, nil)
 	e.spec = spec
 	e.build = func(s Element) Element {
-		return NewAccordion(id, AccordionProps{Items: spec.items, Values: spec.values,
+		return idNewAccordion(s.Widget.ID, AccordionProps{Items: spec.items, Values: spec.values,
 			Multiple: s.Widget.Multiple, Collapsible: s.Widget.Collapsible, OnChange: spec.onChange})
 	}
 	return e
@@ -357,11 +390,16 @@ func (e Element) Collapsible(v ...bool) Element {
 }
 
 // Field wraps a control with a label, description and error text.
-func Field(id string, control Element) Element {
+func Field(control Element) Element {
+	return idField(placeholderID(), control)
+}
+
+// idField is Field with the ID it is given.
+func idField(id string, control Element) Element {
 	props := &FieldProps{}
 	e := shell(id, FlexKind, nil, nil)
 	e.spec = props
-	e.build = func(Element) Element { return NewField(id, *props, control) }
+	e.build = func(s Element) Element { return idNewField(s.Widget.ID, *props, control) }
 	return e
 }
 

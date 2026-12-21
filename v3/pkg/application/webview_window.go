@@ -177,7 +177,7 @@ type WebviewWindow struct {
 	// a partially configured notch window.
 	notchWindow *notchWindowConfig
 
-	// neverRun is set on what NewFluidWindow returns for a window that could not open,
+	// neverRun is set on what NewFluidUIWindow returns for a window that could not open,
 	// so that nothing can bring it up as an empty webview.
 	neverRun bool
 

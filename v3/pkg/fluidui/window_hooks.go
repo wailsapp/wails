@@ -20,7 +20,7 @@ func (e Element) WindowDrag() Element {
 
 // OnFileDrop runs drop when files are dropped on the element from the system's file
 // manager, in the window's action queue, so it can take as long as it needs. The window
-// needs EnableFileDrop in application.FluidWindowOptions. A drop goes to the nearest
+// needs EnableFileDrop in application.FluidUIWindowOptions. A drop goes to the nearest
 // element under it with OnFileDrop, and it also reaches the window's WindowFilesDropped
 // event, with the ID of that element, or of what is under the pointer if none has it.
 func (e Element) OnFileDrop(drop func(paths []string) error) Element {

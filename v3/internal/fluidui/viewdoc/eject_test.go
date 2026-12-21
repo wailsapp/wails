@@ -53,19 +53,20 @@ func TestEjectWritesTheGoAPerson(t *testing.T) {
 	}
 	for _, want := range []string{
 		`func NotesView(notes *Notes) fluidui.Element {`,
-		`fluidui.Field("title-field", fluidui.Input("title").Placeholder("Untitled").BindValue(fluidui.FieldOf[Note, string](&notes.Current, func(value *Note) *string { return &value.Title }))).Label("Title")`,
-		`fluidui.Button("save", "Save").DoWith(notes.Save())`,
-		`fluidui.Button("store", "Store").Variant(fluidui.Outline).DoWith(fluidui.With[Note](&notes.Current, notes.Store))`,
+		`fluidui.Field(fluidui.Input().ID("title").Placeholder("Untitled").BindValue(fluidui.FieldOf[Note, string](&notes.Current, func(value *Note) *string { return &value.Title }))).ID("title-field").Label("Title")`,
+		`fluidui.Button("Save").ID("save").DoWith(notes.Save())`,
+		`fluidui.Button("Store").ID("store").Variant(fluidui.Outline).DoWith(fluidui.With[Note](&notes.Current, notes.Store))`,
 		`notes.Chart()`,
-		`fluidui.List("list", &notes.Items, func(row Note) fluidui.Element {`,
-		`fluidui.Text("t", fmt.Sprintf("%v (%v)", row.Title, row.Words))`,
-		`fluidui.Button("del", "Delete").Do(func() error { return notes.Remove(row) })`,
+		`fluidui.List(&notes.Items, func(row Note) fluidui.Element {`,
+		`}).ID("list")`,
+		`fluidui.Text(fmt.Sprintf("%v (%v)", row.Title, row.Words)).ID("t")`,
+		`fluidui.Button("Delete").ID("del").Do(func() error { return notes.Remove(row) })`,
 		`Key(func(row Note) string { return row.ID })`,
 		`Select(&notes.Current)`,
 		`OnRow(notes.Open)`,
 		`/* TODO: weird has no one Go form`,
-		`fluidui.Text("note", "Centred and quiet").TextAlign(fluidui.TextAlignCenter).Tone(fluidui.ToneMuted)`,
-		`fluidui.Text("end", "At the end").TextAlign(fluidui.TextAlignEnd)`,
+		`fluidui.Text("Centred and quiet").ID("note").TextAlign(fluidui.TextAlignCenter).Tone(fluidui.ToneMuted)`,
+		`fluidui.Text("At the end").ID("end").TextAlign(fluidui.TextAlignEnd)`,
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("missing %s in\n%s", want, text)
@@ -143,12 +144,13 @@ func TestEjectBindsPicturesAndStats(t *testing.T) {
 	}
 	text := string(code)
 	for _, want := range []string{
-		`fluidui.NewImage("photo", fluidui.ImageProps{Source: "pics/first.jpg", Fit: fluidui.ImageContain, Radius: 8}).Width(fluidui.Px(320)).Height(fluidui.Px(160)).BindImage(fluidui.FieldOf[Note, string](&notes.Current, func(value *Note) *string { return &value.Picture }))`,
-		`fluidui.Card("sales",`,
-		`fluidui.Text("sales-value", "0").FontSize(32).Weight(600).BindText(&notes.Total)`,
-		`fluidui.Text("sales-delta", "").BindText(&notes.Change)`,
-		`fluidui.NewImage("thumb", fluidui.ImageProps{Source: fmt.Sprint(row.Picture), Fit: fluidui.ImageCover}).Width(fluidui.Px(48)).Height(fluidui.Px(48))`,
-		`fluidui.NewAvatar("face", fluidui.AvatarProps{Fallback: "AL", Source: fmt.Sprint(row.Picture), Fit: fluidui.ImageCover})`,
+		`fluidui.NewImage(fluidui.ImageProps{Source: "pics/first.jpg", Fit: fluidui.ImageContain, Radius: 8}).ID("photo").Width(fluidui.Px(320)).Height(fluidui.Px(160)).BindImage(fluidui.FieldOf[Note, string](&notes.Current, func(value *Note) *string { return &value.Picture }))`,
+		`fluidui.Card(`,
+		`).ID("sales")`,
+		`fluidui.Text("0").ID("sales-value").FontSize(32).Weight(600).BindText(&notes.Total)`,
+		`fluidui.Text("").ID("sales-delta").BindText(&notes.Change)`,
+		`fluidui.NewImage(fluidui.ImageProps{Source: fmt.Sprint(row.Picture), Fit: fluidui.ImageCover}).ID("thumb").Width(fluidui.Px(48)).Height(fluidui.Px(48))`,
+		`fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "AL", Source: fmt.Sprint(row.Picture), Fit: fluidui.ImageCover}).ID("face")`,
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("missing %s in\n%s", want, text)
@@ -194,10 +196,10 @@ func TestEjectWritesARowsLook(t *testing.T) {
 	}
 	text := string(code)
 	for _, want := range []string{
-		`fluidui.NewBadge("done", "Done", fluidui.Default).Tone(fluidui.ToneSuccess)`,
-		`fluidui.NewBadge("plain", "Plain", fluidui.Secondary)`,
+		`fluidui.NewBadge("Done", fluidui.Default).ID("done").Tone(fluidui.ToneSuccess)`,
+		`fluidui.NewBadge("Plain", fluidui.Secondary).ID("plain")`,
 		`viewBadge("state", fmt.Sprint(row.Title), fmt.Sprint(row.Tone))`,
-		`fluidui.Button("act", "Go").Variant(viewVariant(fmt.Sprint(row.Tone)))`,
+		`fluidui.Button("Go").ID("act").Variant(viewVariant(fmt.Sprint(row.Tone)))`,
 		"func viewBadge(id, text, look string) fluidui.Element {",
 		"func viewVariant(name string) fluidui.Variant {",
 		"/* TODO: state took its background from the row, fmt.Sprint(row.Ink)",

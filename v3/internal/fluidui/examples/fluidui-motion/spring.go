@@ -135,23 +135,23 @@ func (l *springLab) section() fluidui.Element {
 	canvas.Paint = l.paint
 	canvas.OnStep = func(u *fluidui.UI, _ *fluidui.Widget) bool { return l.step(u.AnimationTime) }
 	slider := func(id, label string, value, low, high, step float64, apply func(float64)) fluidui.Element {
-		return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3},
-			fluidui.Text(id+"-label", label).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-			fluidui.Slider(id).Position(value).Step(step).OnChange(func(v float64) {
+		return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3},
+			fluidui.Text(label).ID(id+"-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+			fluidui.Slider().ID(id).Position(value).Step(step).OnChange(func(v float64) {
 				apply(v)
 				l.trigger(l.app.ui.AnimationTime)
 			}).Range(low, high),
-		)
+		).ID(id + "-row")
 	}
-	controls := fluidui.NewFlex("spring-controls", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+	controls := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
 		slider("spring-stiffness", "Stiffness", l.stiffness, 40, 400, 10, func(v float64) { l.stiffness = v }),
 		slider("spring-damping", "Damping", l.damping, 5, 60, 1, func(v float64) { l.damping = v }),
 		slider("spring-mass", "Mass", l.mass, .5, 3, .1, func(v float64) { l.mass = v }),
-	)
+	).ID("spring-controls")
 	buttons := row("spring-buttons",
-		fluidui.Button("spring-release", "Release").OnClick(func() { l.trigger(l.app.ui.AnimationTime) }),
-		fluidui.Button("spring-reset", "Reset").OnClick(l.reset),
+		fluidui.Button("Release").ID("spring-release").OnClick(func() { l.trigger(l.app.ui.AnimationTime) }),
+		fluidui.Button("Reset").ID("spring-reset").OnClick(l.reset),
 	)
-	status := fluidui.NewText(l.statusID, "Idle · press Release", fluidui.TextProps{Truncate: true})
+	status := fluidui.NewText("Idle · press Release", fluidui.TextProps{Truncate: true}).ID(l.statusID)
 	return l.app.sectionElement("spring-panel", "Springs", "Stiffness, damping and mass feed a real damped oscillator with velocity carry and a budgeted settle deadline.", fluidui.Element{Widget: canvas}, controls, buttons, status)
 }

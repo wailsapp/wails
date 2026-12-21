@@ -30,14 +30,14 @@ func TestAccordionStaysAColumnAfterWithFlex(t *testing.T) {
 }
 
 func accordionFixture() Element {
-	return NewAccordion("acc", AccordionProps{Collapsible: true, Values: []string{"one"}, Items: []AccordionItem{
-		{Value: "one", Title: "One", Children: []Element{NewText("acc-one", "first body", TextProps{})}},
-		{Value: "two", Title: "Two", Children: []Element{NewText("acc-two", "second body", TextProps{})}},
+	return idNewAccordion("acc", AccordionProps{Collapsible: true, Values: []string{"one"}, Items: []AccordionItem{
+		{Value: "one", Title: "One", Children: []Element{idNewText("acc-one", "first body", TextProps{})}},
+		{Value: "two", Title: "Two", Children: []Element{idNewText("acc-two", "second body", TextProps{})}},
 	}})
 }
 
 func TestWithWidthAndHeightKeepTheRestOfTheStyle(t *testing.T) {
-	e := NewFlex("f", FlexStyle{Direction: Column, Gap: 7}).WithWidth(Px(100)).WithHeight(Px(50))
+	e := idNewFlex("f", FlexStyle{Direction: Column, Gap: 7}).WithWidth(Px(100)).WithHeight(Px(50))
 	if s := e.Widget.Flex; s.Direction != Column || s.Gap != 7 || s.Width != Px(100) || s.Height != Px(50) {
 		t.Fatalf("style = %+v", *s)
 	}

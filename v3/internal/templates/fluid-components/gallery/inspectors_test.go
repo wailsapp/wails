@@ -11,7 +11,7 @@ func inspectorFixture(t *testing.T) *Demo {
 	t.Helper()
 	d := &Demo{UI: fluidui.NewUI(), message: &fluidui.Widget{}}
 	d.UI.SetSkin(look.Skin)
-	if err := d.UI.AddTree(fluidui.NewFlex("fixture", fluidui.FlexStyle{Direction: fluidui.Column}, d.inspectors())); err != nil {
+	if err := d.UI.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, d.inspectors()).ID("fixture")); err != nil {
 		t.Fatal(err)
 	}
 	if err := d.addInspectors(); err != nil {

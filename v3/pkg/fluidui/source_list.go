@@ -74,7 +74,7 @@ func NewSourceList(id string, p SourceListProps) (*SourceList, error) {
 				return nil, fmt.Errorf("sidebar item ID %q is empty or repeated", item.ID)
 			}
 			item := item
-			row := NewButton(id+"::item:"+item.ID, item.Title, ButtonProps{Variant: Ghost, OnClick: func() { s.Select(item.ID) }}).
+			row := idNewButton(id+"::item:"+item.ID, item.Title, ButtonProps{Variant: Ghost, OnClick: func() { s.Select(item.ID) }}).
 				WithFlex(FlexStyle{Height: Px(sidebarRowHeight), NoShrink: true, Width: Percent(100)})
 			row.Widget.PaintControl = func(r *Renderer, w *Widget, st ControlState) bool {
 				return paintSourceListRow(r, w, st, item.Icon, item.ID == s.selected)
@@ -91,12 +91,12 @@ func NewSourceList(id string, p SourceListProps) (*SourceList, error) {
 	if s.rows[s.selected] == nil {
 		s.selected = s.order[0]
 	}
-	list := NewFlex(id+"::list", FlexStyle{Direction: Column, Gap: 2, Padding: Edges{Top: 14, Right: 10, Bottom: 12, Left: 10}}, children...)
-	scroll := NewScrollArea(id+"::scroll", ScrollAreaProps{}, list).WithFlex(FlexStyle{Grow: 1, Width: Percent(100), MinHeight: Px(0)})
+	list := idNewFlex(id+"::list", FlexStyle{Direction: Column, Gap: 2, Padding: Edges{Top: 14, Right: 10, Bottom: 12, Left: 10}}, children...)
+	scroll := idNewScrollArea(id+"::scroll", ScrollAreaProps{}, list).WithFlex(FlexStyle{Grow: 1, Width: Percent(100), MinHeight: Px(0)})
 	// The panel keeps its full width while the outer root grows and shrinks, so
 	// opening slides the sidebar in from the edge instead of squeezing its rows.
-	panel := NewFlex(id+"::panel", FlexStyle{Direction: Column, Width: Px(p.Width), Height: Percent(100), NoShrink: true}, scroll)
-	root := NewFlex(id, FlexStyle{Direction: Row, Width: Px(p.Width), Height: Percent(100), NoShrink: true}, panel)
+	panel := idNewFlex(id+"::panel", FlexStyle{Direction: Column, Width: Px(p.Width), Height: Percent(100), NoShrink: true}, scroll)
+	root := idNewFlex(id, FlexStyle{Direction: Row, Width: Px(p.Width), Height: Percent(100), NoShrink: true}, panel)
 	root.Widget.OnStep = s.step
 	root.Widget.OnStepPending = func() bool { return s.sliding || s.pending }
 	s.panel = panel.Widget
@@ -183,17 +183,27 @@ func (s *SourceList) Toggle() { s.SetCollapsed(!s.collapsed) }
 // sidebar's width changes every frame while it slides, so the content's own
 // layout tween is turned off: left on, the content would trail the moving edge
 // and the sidebar would pass over it.
-func SourceListLayout(id string, sidebar *SourceList, content Element) Element {
+func SourceListLayout(sidebar *SourceList, content Element) Element {
+	return idSourceListLayout(placeholderID(), sidebar, content)
+}
+
+// idSourceListLayout is SourceListLayout with the ID it is given.
+func idSourceListLayout(id string, sidebar *SourceList, content Element) Element {
 	content.Widget.LayoutTransition = &Transition{}
 	sidebar.root.LayoutTransition = &Transition{}
 	sidebar.panel.LayoutTransition = &Transition{}
-	return NewFlex(id, FlexStyle{Direction: Row, Width: Percent(100), Height: Percent(100)}, sidebar.Element, content)
+	return idNewFlex(id, FlexStyle{Direction: Row, Width: Percent(100), Height: Percent(100)}, sidebar.Element, content)
 }
 
 // SourceListToggle is the macOS sidebar button (the "sidebar.left" glyph) for a
 // toolbar. It toggles sidebar and is available to keyboard users as a button.
-func SourceListToggle(id string, sidebar *SourceList) Element {
-	b := NewButton(id, "", ButtonProps{Variant: Ghost, OnClick: sidebar.Toggle}).
+func SourceListToggle(sidebar *SourceList) Element {
+	return idSourceListToggle(placeholderID(), sidebar)
+}
+
+// idSourceListToggle is SourceListToggle with the ID it is given.
+func idSourceListToggle(id string, sidebar *SourceList) Element {
+	b := idNewButton(id, "", ButtonProps{Variant: Ghost, OnClick: sidebar.Toggle}).
 		WithFlex(FlexStyle{Width: Px(34), Height: Px(30), NoShrink: true})
 	b.Widget.Tooltip = "Show or hide the sidebar"
 	b.Widget.PaintControl = func(r *Renderer, w *Widget, s ControlState) bool {
@@ -214,7 +224,7 @@ func SourceListToggle(id string, sidebar *SourceList) Element {
 }
 
 func sourceListHeader(id, title string) Element {
-	e := NewCustom(id, func(r *Renderer, b Rect) {
+	e := idNewCustom(id, func(r *Renderer, b Rect) {
 		r.Text(Rect{X: b.X + 8, Y: b.Y + 6, W: b.W - 16, H: b.H - 6}, title, 11, 600, r.Theme.MutedForeground, false)
 	})
 	e.Widget.Flex = &FlexStyle{Height: Px(sourceListHeaderHeight), Width: Percent(100), NoShrink: true}

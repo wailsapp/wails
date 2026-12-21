@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func dropdownMenuExample() fluidui.Element {
-	status := fluidui.NewText("menu-status", "Choose an action", fluidui.TextProps{})
-	return fluidui.NewFlex("dropdown-menu-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewDropdownMenu("account", "My account", fluidui.DropdownMenuProps{
+	status := fluidui.NewText("Choose an action", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewDropdownMenu("My account", fluidui.DropdownMenuProps{
 			Variant: fluidui.Outline,
 			Options: []fluidui.SelectOption{
 				{Value: "profile", Label: "Profile", Shortcut: "Ctrl+P"},
@@ -40,7 +40,7 @@ func dropdownMenuExample() fluidui.Element {
 ### NewDropdownMenu
 
 ```go
-func NewDropdownMenu(id, text string, props DropdownMenuProps) Element
+func NewDropdownMenu(text string, props DropdownMenuProps) Element
 ```
 
 ### DropdownMenuProps

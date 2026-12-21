@@ -17,16 +17,16 @@ anywhere a window's tree takes one.
 
 ```go
 func dialogExample() fluidui.Element {
-	return fluidui.NewFlex("dialog-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewButton("open", "Open dialog", fluidui.ButtonProps{Variant: fluidui.Outline, Trigger: "dialog"}),
-		fluidui.NewDialog("dialog", fluidui.DialogProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewButton("Open dialog", fluidui.ButtonProps{Variant: fluidui.Outline, Trigger: "dialog"}).ID("open"),
+		fluidui.NewDialog(fluidui.DialogProps{
 			Title:       "Edit profile",
 			Description: "Make changes to your profile, then choose Done.",
 			Options:     fluidui.DialogOptions{ContentID: "dialog-body"},
 		},
-			fluidui.NewFlex("dialog-body", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(280)},
-				fluidui.NewInput("name", fluidui.InputProps{Placeholder: "Your name"}),
-				fluidui.NewButton("done", "Done", fluidui.ButtonProps{CloseTarget: "dialog"}))))
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(280)},
+				fluidui.NewInput(fluidui.InputProps{Placeholder: "Your name"}).ID("name"),
+				fluidui.NewButton("Done", fluidui.ButtonProps{CloseTarget: "dialog"})).ID("dialog-body")).ID("dialog"))
 }
 ```
 
@@ -35,7 +35,7 @@ func dialogExample() fluidui.Element {
 ### NewDialog
 
 ```go
-func NewDialog(id string, props DialogProps, children ...Element) Element
+func NewDialog(props DialogProps, children ...Element) Element
 ```
 
 NewDialog centres on the viewport. Its ordinary children form a vertical content stack with a 16px gap. ContentID selects a custom content container; FooterID keeps a named footer outside that stack, and without one a last child that is a row of buttons is the footer. ManualPosition uses children and Bounds as supplied.

@@ -6,34 +6,79 @@ import "image/color"
 // as its New* counterpart with defaults applied; refine it with the chainable
 // modifiers, for example
 //
-//	Button("save", "Save").Variant(Outline).OnClick(save)
-//	Input("name").Placeholder("Your name").OnChange(setName).Fluid()
+//	Button("Save").Variant(Outline).OnClick(save)
+//	Input().Placeholder("Your name").OnChange(setName).Fluid()
 //
 // Modifiers that do not apply to an element's kind are harmless but pointless;
 // like the flex modifiers they must run before the element is registered.
 
-func Button(id, text string) Element { return NewButton(id, text, ButtonProps{}) }
-func Text(id, text string) Element   { return NewText(id, text, TextProps{}) }
-func Input(id string) Element        { return NewInput(id, InputProps{}) }
-func Textarea(id string) Element     { return NewTextarea(id, TextareaProps{}) }
-func Checkbox(id string) Element     { return NewCheckbox(id, CheckboxProps{}) }
+func Button(text string) Element {
+	return idButton(placeholderID(), text)
+}
+
+// idButton is Button with the ID it is given.
+func idButton(id, text string) Element { return idNewButton(id, text, ButtonProps{}) }
+func Text(text string) Element {
+	return idText(placeholderID(), text)
+}
+
+// idText is Text with the ID it is given.
+func idText(id, text string) Element { return idNewText(id, text, TextProps{}) }
+func Input() Element {
+	return idInput(placeholderID())
+}
+
+// idInput is Input with the ID it is given.
+func idInput(id string) Element { return idNewInput(id, InputProps{}) }
+func Textarea() Element {
+	return idTextarea(placeholderID())
+}
+
+// idTextarea is Textarea with the ID it is given.
+func idTextarea(id string) Element { return idNewTextarea(id, TextareaProps{}) }
+func Checkbox() Element {
+	return idCheckbox(placeholderID())
+}
+
+// idCheckbox is Checkbox with the ID it is given.
+func idCheckbox(id string) Element { return idNewCheckbox(id, CheckboxProps{}) }
 
 // Switch is the on/off switch for a setting, such as "Prevent sleep". It holds
 // checked or not, and BindChecked connects it to a Ref[bool]. For a button that
 // stays pressed, use Toggle.
-func Switch(id string) Element { return NewSwitch(id, SwitchProps{}) }
+func Switch() Element {
+	return idSwitch(placeholderID())
+}
+
+// idSwitch is Switch with the ID it is given.
+func idSwitch(id string) Element { return idNewSwitch(id, SwitchProps{}) }
 
 // Toggle is a pressable toggle button with text: it looks like a button and stays
 // pressed until pressed again, as a bold or italic button in a toolbar does. For an
 // on/off setting, use Switch. BindChecked connects it to a Ref[bool].
-func Toggle(id, text string) Element { return NewToggle(id, text, ToggleProps{}) }
+func Toggle(text string) Element {
+	return idToggle(placeholderID(), text)
+}
+
+// idToggle is Toggle with the ID it is given.
+func idToggle(id, text string) Element { return idNewToggle(id, text, ToggleProps{}) }
 
 // Select is a drop-down for choosing one entry from a list. Give it the entries
 // with Options or SelectProps, and BindValue connects the choice to a Ref[string].
-func Select(id string) Element { return NewSelect(id, SelectProps{}) }
+func Select() Element {
+	return idSelect(placeholderID())
+}
+
+// idSelect is Select with the ID it is given.
+func idSelect(id string) Element { return idNewSelect(id, SelectProps{}) }
 
 // Slider uses the 0..100 range with step 1 until Range or Step change it.
-func Slider(id string) Element { return NewSlider(id, SliderProps{}) }
+func Slider() Element {
+	return idSlider(placeholderID())
+}
+
+// idSlider is Slider with the ID it is given.
+func idSlider(id string) Element { return idNewSlider(id, SliderProps{}) }
 
 func flag(v []bool) bool { return len(v) == 0 || v[0] }
 
@@ -147,19 +192,54 @@ func valueHandler(t EventType, fn any) func(Event) {
 }
 
 // Card is an outlined vertical stack with 24px padding and a 16px gap; adjust
-// it with the flex modifiers, for example Card("c", a, b).Gap(8).Padding(12).
-func Card(id string, children ...Element) Element { return NewCard(id, CardProps{}, children...) }
-
-// ScrollArea starts with a 300x200 viewport; size it with Size or Fill.
-func ScrollArea(id string, children ...Element) Element {
-	return NewScrollArea(id, ScrollAreaProps{}, children...)
+// it with the flex modifiers, for example Card(a, b).Gap(8).Padding(12).
+func Card(children ...Element) Element {
+	return idCard(placeholderID(), children...)
 }
 
-func Image(id string, bitmap *Bitmap) Element { return NewImage(id, ImageProps{Image: bitmap}) }
-func Avatar(id string) Element                { return NewAvatar(id, AvatarProps{}) }
-func Alert(id, title string) Element          { return NewAlert(id, title, AlertProps{}) }
-func Empty(id, title string) Element          { return NewEmpty(id, title, EmptyProps{}) }
-func Item(id, title string) Element           { return NewItem(id, title, ItemProps{}) }
+// idCard is Card with the ID it is given.
+func idCard(id string, children ...Element) Element { return idNewCard(id, CardProps{}, children...) }
+
+// ScrollArea starts with a 300x200 viewport; size it with Size or Fill.
+func ScrollArea(children ...Element) Element {
+	return idScrollArea(placeholderID(), children...)
+}
+
+// idScrollArea is ScrollArea with the ID it is given.
+func idScrollArea(id string, children ...Element) Element {
+	return idNewScrollArea(id, ScrollAreaProps{}, children...)
+}
+
+func Image(bitmap *Bitmap) Element {
+	return idImage(placeholderID(), bitmap)
+}
+
+// idImage is Image with the ID it is given.
+func idImage(id string, bitmap *Bitmap) Element { return idNewImage(id, ImageProps{Image: bitmap}) }
+func Avatar() Element {
+	return idAvatar(placeholderID())
+}
+
+// idAvatar is Avatar with the ID it is given.
+func idAvatar(id string) Element { return idNewAvatar(id, AvatarProps{}) }
+func Alert(title string) Element {
+	return idAlert(placeholderID(), title)
+}
+
+// idAlert is Alert with the ID it is given.
+func idAlert(id, title string) Element { return idNewAlert(id, title, AlertProps{}) }
+func Empty(title string) Element {
+	return idEmpty(placeholderID(), title)
+}
+
+// idEmpty is Empty with the ID it is given.
+func idEmpty(id, title string) Element { return idNewEmpty(id, title, EmptyProps{}) }
+func Item(title string) Element {
+	return idItem(placeholderID(), title)
+}
+
+// idItem is Item with the ID it is given.
+func idItem(id, title string) Element { return idNewItem(id, title, ItemProps{}) }
 
 // Description, Icon: Alert, Empty, Item (and the description of overlays).
 func (e Element) Description(s string) Element {

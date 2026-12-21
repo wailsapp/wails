@@ -35,7 +35,7 @@ func main() {
 	ready := make(chan struct{})
 	tree := fluidui.NewUI()
 	tree.Viewport = fluidui.Rect{W: 700, H: 500}
-	if err := tree.AddTree(fluidui.NewSystemWebView("retained", fluidui.SystemWebViewProps{HTML: `<!doctype html><style>body{background:#bce6d0;font:18px system-ui}input{width:180px}</style><h3>Retained native browser</h3><input value="Browser control">`, Radius: 12}).WithBounds(fluidui.Rect{X: 380, Y: 40, W: 280, H: 300})); err != nil {
+	if err := tree.AddTree(fluidui.NewSystemWebView(fluidui.SystemWebViewProps{HTML: `<!doctype html><style>body{background:#bce6d0;font:18px system-ui}input{width:180px}</style><h3>Retained native browser</h3><input value="Browser control">`, Radius: 12}).ID("retained").WithBounds(fluidui.Rect{X: 380, Y: 40, W: 280, H: 300})); err != nil {
 		log.Fatal(err)
 	}
 	g := &game{ready: ready, tree: tree}

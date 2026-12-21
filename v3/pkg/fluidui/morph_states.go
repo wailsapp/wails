@@ -8,7 +8,7 @@ import (
 // MorphStates names the looks of a component, so that an application says which it
 // wants and the toolkit works out the morph:
 //
-//	fluidui.Card("card", title, body).WithMorphStates(fluidui.MorphStates{
+//	fluidui.Card(title, body).ID("card").WithMorphStates(fluidui.MorphStates{
 //		Initial: "small",
 //		States: map[string]func(*fluidui.ComponentMorph){
 //			"small": nil,

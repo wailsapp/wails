@@ -59,12 +59,17 @@ func cloneAnswer(a Answer) Answer      { a.Values = slices.Clone(a.Values); retu
 func (q *Questionnaire) Root() *Widget { return q.root }
 
 func (ui *UI) AddQuestionnaire(options QuestionnaireOptions) (*Questionnaire, error) {
-	return addMounted[*Questionnaire](ui, NewQuestionnaire(options.ID, options))
+	return addMounted[*Questionnaire](ui, idNewQuestionnaire(options.ID, options))
 }
 
 // NewQuestionnaire asks questions one at a time and collects typed answers.
 // Options.ID is replaced by id. Use Into to reach its *Questionnaire.
-func NewQuestionnaire(id string, options QuestionnaireOptions) Element {
+func NewQuestionnaire(options QuestionnaireOptions) Element {
+	return idNewQuestionnaire(placeholderID(), options)
+}
+
+// idNewQuestionnaire is NewQuestionnaire with the ID it is given.
+func idNewQuestionnaire(id string, options QuestionnaireOptions) Element {
 	options.ID = id
 	if len(options.Questions) == 0 {
 		return failedElement(id, fmt.Errorf("questionnaire requires questions"))
@@ -117,17 +122,17 @@ func NewQuestionnaire(id string, options QuestionnaireOptions) Element {
 	}
 	tree := Element{Widget: &Widget{ID: options.ID, Parent: options.Parent, Kind: FlexKind, Bounds: options.Bounds, Flex: &style}}
 	tree.Widget.component = &componentHooks{afterLayout: func(*UI, *Widget) { q.applyPendingFocus() }}
-	tree.Children = append(tree.Children, Text(options.ID+"::status", ""), NewProgress(options.ID+"::progress", 0))
+	tree.Children = append(tree.Children, idText(options.ID+"::status", ""), idNewProgress(options.ID+"::progress", 0))
 	for _, question := range options.Questions {
 		fieldID := options.ID + "::question:" + question.ID
 		control := q.control(question, fieldID+"::control")
-		field := Field(fieldID, control).Label(question.Title).Description(question.Description).Required(question.Required).built()
+		field := idField(fieldID, control).Label(question.Title).Description(question.Description).Required(question.Required).built()
 		tree.Children = append(tree.Children, field)
 	}
-	footer := FlexRow(options.ID+"::footer",
-		Button(options.ID+"::back", "Back").Variant(Outline).OnClick(func() { q.Back() }),
-		Button(options.ID+"::skip", "Skip").Variant(Ghost).OnClick(func() { _ = q.Skip() }),
-		Button(options.ID+"::next", "Continue").OnClick(func() { _ = q.Next() })).Gap(8).Wrap().NoShrink()
+	footer := idFlexRow(options.ID+"::footer",
+		idButton(options.ID+"::back", "Back").Variant(Outline).OnClick(func() { q.Back() }),
+		idButton(options.ID+"::skip", "Skip").Variant(Ghost).OnClick(func() { _ = q.Skip() }),
+		idButton(options.ID+"::next", "Continue").OnClick(func() { _ = q.Next() })).Gap(8).Wrap().NoShrink()
 	tree.Children = append(tree.Children, footer)
 	q.root = tree.Widget
 	return mounted(tree, q, func(ui *UI) { q.ui = ui }, func(ui *UI) error {
@@ -148,14 +153,14 @@ func (q *Questionnaire) control(question Question, id string) Element {
 	case QuestionText, QuestionLongText:
 		props := InputProps{Value: answer.Text, Placeholder: question.Placeholder, OnChange: func(value string) { _ = q.SetAnswer(question.ID, Answer{Text: value}) }}
 		if question.Type == QuestionLongText {
-			return NewTextarea(id, props)
+			return idNewTextarea(id, props)
 		}
 		props.OnCommit = func(string) { _ = q.Next() }
-		return NewInput(id, props)
+		return idNewInput(id, props)
 	case QuestionMultiple:
-		group := FlexColumn(id).Gap(12)
+		group := idFlexColumn(id).Gap(12)
 		for _, option := range question.Options {
-			checkbox := Checkbox(id + "::" + option.Value).Checked(slices.Contains(answer.Values, option.Value)).Disabled(option.Disabled).OnChange(func(checked bool) {
+			checkbox := idCheckbox(id + "::" + option.Value).Checked(slices.Contains(answer.Values, option.Value)).Disabled(option.Disabled).OnChange(func(checked bool) {
 				value := cloneAnswer(q.answers[question.ID])
 				value.Skipped = false
 				value.Values = slices.DeleteFunc(value.Values, func(s string) bool { return s == option.Value })
@@ -164,7 +169,7 @@ func (q *Questionnaire) control(question Question, id string) Element {
 				}
 				_ = q.SetAnswer(question.ID, value)
 			})
-			label := NewLabel(id+"::label:"+option.Value, option.Text)
+			label := idNewLabel(id+"::label:"+option.Value, option.Text)
 			label.Widget.component = &componentHooks{pointer: func(ui *UI, _ *Widget, phase pointerPhase, x, y float64) bool {
 				w := ui.byID[checkbox.Widget.ID]
 				if phase != pointerDown || w == nil || !ui.available(w) || !ui.worldBounds(label.Widget).Contains(x, y) || !ui.pointVisible(label.Widget, x, y) {
@@ -174,7 +179,7 @@ func (q *Questionnaire) control(question Question, id string) Element {
 				ui.activate(w)
 				return true
 			}}
-			group = group.WithChildren(FlexRow(id+"::row:"+option.Value, checkbox, label).Gap(8).Align(AlignCenter))
+			group = group.WithChildren(idFlexRow(id+"::row:"+option.Value, checkbox, label).Gap(8).Align(AlignCenter))
 		}
 		return group
 	default:
@@ -182,7 +187,7 @@ func (q *Questionnaire) control(question Question, id string) Element {
 		if len(answer.Values) > 0 {
 			value = answer.Values[0]
 		}
-		return NewRadioGroup(id, RadioGroupProps{Options: question.Options, Value: value, OnChange: func(value string) { _ = q.SetAnswer(question.ID, Answer{Values: []string{value}}) }})
+		return idNewRadioGroup(id, RadioGroupProps{Options: question.Options, Value: value, OnChange: func(value string) { _ = q.SetAnswer(question.ID, Answer{Values: []string{value}}) }})
 	}
 }
 

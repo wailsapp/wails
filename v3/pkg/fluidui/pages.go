@@ -46,22 +46,28 @@ type pagesView struct {
 // and focus returns to where it was. r is usually a Nav, for history:
 //
 //	nav := fluidui.NewNav("notes")
-//	fluidui.Pages("main", nav).Page("notes", notes).Page("settings", settings)
+//	fluidui.Pages(nav).Page("notes", notes).Page("settings", settings)
 //
 // An empty value shows the first page. A value that names no page is reported as a
 // failed action, and the page stays as it was.
-func Pages(id string, r Ref[string]) Element {
+func Pages(r Ref[string]) Element {
+	return idPages(placeholderID(), r)
+}
+
+// idPages is Pages with the ID it is given.
+func idPages(id string, r Ref[string]) Element {
 	spec := &pagesSpec{}
 	e := shell(id, FlexKind, nil, nil)
 	e.spec = spec
-	e.build = func(Element) Element {
+	e.build = func(s Element) Element {
+		id := s.Widget.ID
 		if r == nil || len(spec.values) == 0 {
 			return failedElement(id, errors.New("pages need a Ref and at least one page"))
 		}
 		view := &pagesView{values: spec.values, current: -1, focus: map[string]string{}, id: id, scenes: spec.scenes}
-		root := FlexColumn(id).Width(Percent(100)).Grow(1).MinHeight(Px(0))
+		root := idFlexColumn(id).Width(Percent(100)).Grow(1).MinHeight(Px(0))
 		for i, value := range spec.values {
-			page := FlexColumn(id+"::"+value, spec.bodies[i]...).Width(Percent(100)).Grow(1).MinHeight(Px(0))
+			page := idFlexColumn(id+"::"+value, spec.bodies[i]...).Width(Percent(100)).Grow(1).MinHeight(Px(0))
 			page.Widget.Hidden = true
 			view.pages = append(view.pages, page.Widget)
 			root.Children = append(root.Children, page)
@@ -80,7 +86,7 @@ func Pages(id string, r Ref[string]) Element {
 // component on one page flies to its counterpart on the other. Without it a page
 // changes at once.
 //
-//	fluidui.Pages("main", nav).Scene(fluidui.SceneTransition{Effect: fluidui.TransitionSlide}).
+//	fluidui.Pages(nav).Scene(fluidui.SceneTransition{Effect: fluidui.TransitionSlide}).
 //		Page("home", home).Page("projects", projects)
 func (e Element) Scene(scene SceneTransition) Element {
 	if spec, ok := e.spec.(*pagesSpec); ok {

@@ -13,7 +13,7 @@ func TestDefaultButtonHoverWithOmittedVariant(t *testing.T) {
 				r, gpu := themeProbeRenderer(t, theme)
 				ui := NewUI()
 				bounds := Rect{20, 20, 100, 32}
-				button := Button("button", "Help").Variant(variant).WithBounds(bounds)
+				button := idButton("button", "Help").Variant(variant).WithBounds(bounds)
 				button.Widget.Disabled = disabled
 				if err := ui.AddTree(button); err != nil {
 					t.Fatal(err)

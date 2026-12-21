@@ -6,7 +6,12 @@ import (
 )
 
 // NewFlex arranges its children with the existing flex layout engine.
-func NewFlex(id string, style FlexStyle, children ...Element) Element {
+func NewFlex(style FlexStyle, children ...Element) Element {
+	return idNewFlex(placeholderID(), style, children...)
+}
+
+// idNewFlex is NewFlex with the ID it is given.
+func idNewFlex(id string, style FlexStyle, children ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: FlexKind, Flex: &style}, Children: children}
 }
 
@@ -24,7 +29,12 @@ type CardProps struct {
 }
 
 // NewCard is a container: its children participate in layout and interaction.
-func NewCard(id string, props CardProps, children ...Element) Element {
+func NewCard(props CardProps, children ...Element) Element {
+	return idNewCard(placeholderID(), props, children...)
+}
+
+// idNewCard is NewCard with the ID it is given.
+func idNewCard(id string, props CardProps, children ...Element) Element {
 	if props.Title != "" || props.Description != "" || len(props.Actions) > 0 {
 		return newTitledCard(id, props, children...)
 	}
@@ -32,7 +42,7 @@ func NewCard(id string, props CardProps, children ...Element) Element {
 	if props.Layout != nil {
 		style = *props.Layout
 	}
-	e := NewFlex(id, style, children...)
+	e := idNewFlex(id, style, children...)
 	e.Widget.Variant = Outline
 	return e
 }
@@ -40,11 +50,11 @@ func NewCard(id string, props CardProps, children ...Element) Element {
 // newTitledCard is a card with a header: its title, the description below it and the
 // actions at its end, over a hairline, then the content. Layout is the content's.
 func newTitledCard(id string, props CardProps, children ...Element) Element {
-	titles := NewFlex(id+"::titles", FlexStyle{Direction: Column, Gap: 2, Grow: 1, MinWidth: Px(0)}, NewText(id+"::title", props.Title, TextProps{Size: 16, Weight: 600, Truncate: true}))
+	titles := idNewFlex(id+"::titles", FlexStyle{Direction: Column, Gap: 2, Grow: 1, MinWidth: Px(0)}, idNewText(id+"::title", props.Title, TextProps{Size: 16, Weight: 600, Truncate: true}))
 	if props.Description != "" {
 		titles = titles.WithChildren(caption(id+"::description", props.Description))
 	}
-	header := NewFlex(id+"::header", FlexStyle{Padding: AllEdges(16), Gap: 8, AlignItems: AlignCenter, NoShrink: true}, append([]Element{titles}, props.Actions...)...)
+	header := idNewFlex(id+"::header", FlexStyle{Padding: AllEdges(16), Gap: 8, AlignItems: AlignCenter, NoShrink: true}, append([]Element{titles}, props.Actions...)...)
 	header.Widget.Paint = func(r *Renderer, b Rect) {
 		r.Fill(Rect{X: b.X + 16, Y: b.Y + b.H - 1, W: max(0, b.W-32), H: 1}, 0, mixInk(r.Theme.Border, r.Theme.Background, .55))
 	}
@@ -53,13 +63,18 @@ func newTitledCard(id string, props CardProps, children ...Element) Element {
 	if props.Layout != nil {
 		style = *props.Layout
 	}
-	e := NewFlex(id, FlexStyle{Direction: Column}, header, NewFlex(id+"::body", style, children...))
+	e := idNewFlex(id, FlexStyle{Direction: Column}, header, idNewFlex(id+"::body", style, children...))
 	e.Widget.Variant = Outline
 	return e
 }
 
-func NewAspectRatio(id string, ratio float64, children ...Element) Element {
-	return NewFlex(id, FlexStyle{AspectRatio: ratio}, children...)
+func NewAspectRatio(ratio float64, children ...Element) Element {
+	return idNewAspectRatio(placeholderID(), ratio, children...)
+}
+
+// idNewAspectRatio is NewAspectRatio with the ID it is given.
+func idNewAspectRatio(id string, ratio float64, children ...Element) Element {
+	return idNewFlex(id, FlexStyle{AspectRatio: ratio}, children...)
 }
 
 type ScrollAreaProps struct {
@@ -71,7 +86,12 @@ type ScrollAreaProps struct {
 
 // NewScrollArea starts with a 300x200 viewport; use WithBounds/WithFlex to size
 // it. Content dimensions can be omitted when retained children define them.
-func NewScrollArea(id string, props ScrollAreaProps, children ...Element) Element {
+func NewScrollArea(props ScrollAreaProps, children ...Element) Element {
+	return idNewScrollArea(placeholderID(), props, children...)
+}
+
+// idNewScrollArea is NewScrollArea with the ID it is given.
+func idNewScrollArea(id string, props ScrollAreaProps, children ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: ScrollAreaKind, Bounds: Rect{W: 300, H: 200}, Variant: props.Variant,
 		ContentWidth: props.ContentWidth, ContentHeight: props.ContentHeight, ScrollX: props.Offset.X, ScrollY: props.Offset.Y,
 		OnEvent: elementValue(Scroll, props.OnScroll)}, Children: children}
@@ -94,7 +114,12 @@ type DialogProps struct {
 // 16px margin. Past that the content scrolls, inside a scroll area ID::scroll that
 // becomes Options.ContentID, and the title and footer stay put. A Height on the
 // dialog sets its height instead.
-func NewDialog(id string, props DialogProps, children ...Element) Element {
+func NewDialog(props DialogProps, children ...Element) Element {
+	return idNewDialog(placeholderID(), props, children...)
+}
+
+// idNewDialog is NewDialog with the ID it is given.
+func idNewDialog(id string, props DialogProps, children ...Element) Element {
 	if props.Options.ManualPosition {
 		return Element{Widget: &Widget{ID: id, Kind: DialogKind, Text: props.Title, Content: props.Description, Open: props.Open,
 			Dialog: &props.Options, HideClose: props.HideClose, OnEvent: elementValue(OpenChange, props.OnOpenChange)}, Children: children}
@@ -115,7 +140,7 @@ func NewDialog(id string, props DialogProps, children ...Element) Element {
 		children = footer
 		if len(content) > 0 {
 			props.Options.ContentID = id + "::content"
-			children = append([]Element{FlexColumn(props.Options.ContentID, content...).Gap(16)}, footer...)
+			children = append([]Element{idFlexColumn(props.Options.ContentID, content...).Gap(16)}, footer...)
 		}
 	}
 	children, props.Options.ContentID = scrollDialogContent(id, props.Options.ContentID, children)
@@ -133,7 +158,7 @@ func scrollDialogContent(id, contentID string, children []Element) ([]Element, s
 		}
 		scrollID := id + "::scroll"
 		children = slices.Clone(children)
-		children[i] = NewScrollArea(scrollID, ScrollAreaProps{}, child)
+		children[i] = idNewScrollArea(scrollID, ScrollAreaProps{}, child)
 		return children, scrollID
 	}
 	return children, contentID
@@ -228,13 +253,18 @@ type PopoverProps struct {
 // Trigger names it. With a Title or Description, its ordinary children are
 // stacked under them with a 12px gap; children placed with Bounds keep their
 // place, measured from the panel's corner.
-func NewPopover(id string, props PopoverProps, children ...Element) Element {
+func NewPopover(props PopoverProps, children ...Element) Element {
+	return idNewPopover(placeholderID(), props, children...)
+}
+
+// idNewPopover is NewPopover with the ID it is given.
+func idNewPopover(id string, props PopoverProps, children ...Element) Element {
 	if (props.Title != "" || props.Description != "") && len(children) > 0 && !placedByHand(children) {
 		top := 49. // below the title
 		if props.Description != "" {
 			top = 73
 		}
-		children = []Element{FlexColumn(id+"::content", children...).Gap(12).WithBounds(Rect{X: 17, Y: top})}
+		children = []Element{idFlexColumn(id+"::content", children...).Gap(12).WithBounds(Rect{X: 17, Y: top})}
 	}
 	return Element{Widget: &Widget{ID: id, Kind: PopoverKind, Text: props.Title, Content: props.Description, Open: props.Open,
 		Popover: &props.Options, OnEvent: elementValue(OpenChange, props.OnOpenChange)}, Children: children}
@@ -253,7 +283,12 @@ type SheetProps struct {
 // buttons, or the child named by FooterID, is the footer at its foot. Name a
 // scroll area as Options.ContentID to arrange the content yourself, or place
 // children with Bounds to put them exactly.
-func NewSheet(id string, props SheetProps, children ...Element) Element {
+func NewSheet(props SheetProps, children ...Element) Element {
+	return idNewSheet(placeholderID(), props, children...)
+}
+
+// idNewSheet is NewSheet with the ID it is given.
+func idNewSheet(id string, props SheetProps, children ...Element) Element {
 	if props.Options.ContentID == "" && len(children) > 0 && !placedByHand(children) {
 		if props.Options.FooterID == "" && isButtonRow(children[len(children)-1]) {
 			props.Options.FooterID = children[len(children)-1].Widget.ID
@@ -269,8 +304,8 @@ func NewSheet(id string, props SheetProps, children ...Element) Element {
 		if len(content) > 0 {
 			props.Options.ContentID = id + "::content"
 			// The panel's side padding, and room for a focus ring at the top.
-			body := FlexColumn(id+"::body", content...).Gap(16).Padding(4, 16)
-			children = append([]Element{NewScrollArea(props.Options.ContentID, ScrollAreaProps{}, body)}, footer...)
+			body := idFlexColumn(id+"::body", content...).Gap(16).Padding(4, 16)
+			children = append([]Element{idNewScrollArea(props.Options.ContentID, ScrollAreaProps{}, body)}, footer...)
 		}
 	}
 	return Element{Widget: &Widget{ID: id, Kind: SheetKind, Text: props.Title, Content: props.Description, Sheet: &props.Options,
@@ -288,12 +323,17 @@ type AlertDialogProps struct {
 // NewAlertDialog is a confirmation: a title, a description and buttons. Without a
 // FooterID, a sole row is the footer, as is a last row of buttons, and buttons with no
 // row get one. See AlertDialog.
-func NewAlertDialog(id string, props AlertDialogProps, children ...Element) Element {
+func NewAlertDialog(props AlertDialogProps, children ...Element) Element {
+	return idNewAlertDialog(placeholderID(), props, children...)
+}
+
+// idNewAlertDialog is NewAlertDialog with the ID it is given.
+func idNewAlertDialog(id string, props AlertDialogProps, children ...Element) Element {
 	if props.Options.FooterID == "" && len(children) > 0 {
 		last := children[len(children)-1]
 		switch {
 		case allButtons(children):
-			footer := FlexRow(id+"::footer", children...).Gap(8)
+			footer := idFlexRow(id+"::footer", children...).Gap(8)
 			props.Options.FooterID, children = footer.Widget.ID, []Element{footer}
 		case isButtonRow(last) || len(children) == 1 && last.Widget != nil && last.Widget.Kind == FlexKind && last.Widget.Flex != nil && last.Widget.Flex.Direction == Row:
 			props.Options.FooterID = last.Widget.ID
@@ -310,7 +350,12 @@ type HoverCardProps struct {
 	OnOpenChange       func(bool)
 }
 
-func NewHoverCard(id string, props HoverCardProps, children ...Element) Element {
+func NewHoverCard(props HoverCardProps, children ...Element) Element {
+	return idNewHoverCard(placeholderID(), props, children...)
+}
+
+// idNewHoverCard is NewHoverCard with the ID it is given.
+func idNewHoverCard(id string, props HoverCardProps, children ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: HoverCardKind, Text: props.Title, Content: props.Description, HoverCard: &props.Options,
 		OnEvent: elementValue(OpenChange, props.OnOpenChange)}, Children: children}
 }
@@ -320,7 +365,12 @@ type CarouselProps struct {
 	OnChange func(CarouselState)
 }
 
-func NewCarousel(id string, props CarouselProps, slides ...Element) Element {
+func NewCarousel(props CarouselProps, slides ...Element) Element {
+	return idNewCarousel(placeholderID(), props, slides...)
+}
+
+// idNewCarousel is NewCarousel with the ID it is given.
+func idNewCarousel(id string, props CarouselProps, slides ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: CarouselKind, Carousel: &props.Options,
 		OnEvent: elementValue(Change, props.OnChange)}, Children: slides}
 }
@@ -330,7 +380,12 @@ type ResizableProps struct {
 	OnChange, OnCommit func([]ResizablePanelSize)
 }
 
-func NewResizable(id string, props ResizableProps, panels ...Element) Element {
+func NewResizable(props ResizableProps, panels ...Element) Element {
+	return idNewResizable(placeholderID(), props, panels...)
+}
+
+// idNewResizable is NewResizable with the ID it is given.
+func idNewResizable(id string, props ResizableProps, panels ...Element) Element {
 	options := *cloneElementWidget(&Widget{Resizable: &props.Options}).Resizable
 	return Element{Widget: &Widget{ID: id, Kind: ResizableKind, Resizable: &options,
 		OnEvent: elementEvents(elementValue(Change, props.OnChange), elementValue(Commit, props.OnCommit))}, Children: panels}
@@ -341,12 +396,22 @@ type CollapsibleProps struct {
 	OnOpenChange func(bool)
 }
 
-func NewCollapsible(id string, props CollapsibleProps, children ...Element) Element {
+func NewCollapsible(props CollapsibleProps, children ...Element) Element {
+	return idNewCollapsible(placeholderID(), props, children...)
+}
+
+// idNewCollapsible is NewCollapsible with the ID it is given.
+func idNewCollapsible(id string, props CollapsibleProps, children ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: CollapsibleKind, Open: props.Open, Flex: &FlexStyle{Direction: Column, Gap: 8},
 		OnEvent: elementValue(OpenChange, props.OnOpenChange)}, Children: children}
 }
 
-func NewCollapsibleContent(id string, children ...Element) Element {
+func NewCollapsibleContent(children ...Element) Element {
+	return idNewCollapsibleContent(placeholderID(), children...)
+}
+
+// idNewCollapsibleContent is NewCollapsibleContent with the ID it is given.
+func idNewCollapsibleContent(id string, children ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: CollapsibleContentKind, Flex: &FlexStyle{Direction: Column, Gap: 8}}, Children: children}
 }
 
@@ -355,31 +420,61 @@ func NewCollapsibleContent(id string, children ...Element) Element {
 // own Tab stop with its own events. Children are buttons, toggles,
 // NewButtonGroupText labels and NewButtonGroupSeparator rules; a nested group
 // keeps its own joins. Vertical stacks them.
-func NewButtonGroup(id string, options ButtonGroupOptions, children ...Element) Element {
+func NewButtonGroup(options ButtonGroupOptions, children ...Element) Element {
+	return idNewButtonGroup(placeholderID(), options, children...)
+}
+
+// idNewButtonGroup is NewButtonGroup with the ID it is given.
+func idNewButtonGroup(id string, options ButtonGroupOptions, children ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: ButtonGroupKind, ButtonGroup: &options}, Children: children}
 }
 
 // NewButtonGroupText is a label inside a button group, such as a unit or a
 // caption for the buttons beside it.
-func NewButtonGroupText(id, text string) Element {
+func NewButtonGroupText(text string) Element {
+	return idNewButtonGroupText(placeholderID(), text)
+}
+
+// idNewButtonGroupText is NewButtonGroupText with the ID it is given.
+func idNewButtonGroupText(id, text string) Element {
 	return Element{Widget: &Widget{ID: id, Kind: ButtonGroupTextKind, Text: text}}
 }
 
 // NewButtonGroupSeparator is a thin rule between buttons of a group, for buttons
 // whose variant has no border of its own to divide them.
-func NewButtonGroupSeparator(id string, options ButtonGroupSeparatorOptions) Element {
+func NewButtonGroupSeparator(options ButtonGroupSeparatorOptions) Element {
+	return idNewButtonGroupSeparator(placeholderID(), options)
+}
+
+// idNewButtonGroupSeparator is NewButtonGroupSeparator with the ID it is given.
+func idNewButtonGroupSeparator(id string, options ButtonGroupSeparatorOptions) Element {
 	return Element{Widget: &Widget{ID: id, Kind: ButtonGroupSeparatorKind, ButtonGroupSeparator: &options}}
 }
 
-func NewInputGroup(id string, children ...Element) Element {
+func NewInputGroup(children ...Element) Element {
+	return idNewInputGroup(placeholderID(), children...)
+}
+
+// idNewInputGroup is NewInputGroup with the ID it is given.
+func idNewInputGroup(id string, children ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: InputGroupKind}, Children: children}
 }
 
-func NewInputGroupAddon(id string, options InputGroupAddonOptions, children ...Element) Element {
+func NewInputGroupAddon(options InputGroupAddonOptions, children ...Element) Element {
+	return idNewInputGroupAddon(placeholderID(), options, children...)
+}
+
+// idNewInputGroupAddon is NewInputGroupAddon with the ID it is given.
+func idNewInputGroupAddon(id string, options InputGroupAddonOptions, children ...Element) Element {
 	return Element{Widget: &Widget{ID: id, Kind: InputGroupAddonKind, InputGroupAddon: &options}, Children: children}
 }
 
-func NewInputGroupText(id, text string) Element {
+func NewInputGroupText(text string) Element {
+	return idNewInputGroupText(placeholderID(), text)
+}
+
+// idNewInputGroupText is NewInputGroupText with the ID it is given.
+func idNewInputGroupText(id, text string) Element {
 	return Element{Widget: &Widget{ID: id, Kind: InputGroupTextKind, Text: text}}
 }
 
@@ -388,8 +483,13 @@ type InputGroupButtonProps struct {
 	Size InputGroupButtonSize
 }
 
-func NewInputGroupButton(id, text string, props InputGroupButtonProps) Element {
-	e := NewButton(id, text, props.ButtonProps)
+func NewInputGroupButton(text string, props InputGroupButtonProps) Element {
+	return idNewInputGroupButton(placeholderID(), text, props)
+}
+
+// idNewInputGroupButton is NewInputGroupButton with the ID it is given.
+func idNewInputGroupButton(id, text string, props InputGroupButtonProps) Element {
+	e := idNewButton(id, text, props.ButtonProps)
 	e.Widget.Kind, e.Widget.InputGroupButton = InputGroupButtonKind, &InputGroupButtonOptions{Size: props.Size}
 	return e
 }

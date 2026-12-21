@@ -232,7 +232,7 @@ func (d *Dashboard) show() {
 // Pulse is the Go in this view: a go-element holding a custom element, which paints
 // bars in theme colours because no widget draws quite this.
 func (d *Dashboard) Pulse() fluidui.Element {
-	return fluidui.NewCustomElement("pulse-bars", &pulseBars{dashboard: d}, fluidui.CustomElementOptions{}).
+	return fluidui.NewCustomElement(&pulseBars{dashboard: d}, fluidui.CustomElementOptions{}).
 		WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(44), NoShrink: true})
 }
 

@@ -6,9 +6,9 @@ import (
 )
 
 func actions() Element {
-	return FlexRow("actions",
-		Button("no", "Keep").Variant(Outline).CloseTarget("confirm"),
-		Button("yes", "Delete").CloseTarget("confirm"),
+	return idFlexRow("actions",
+		idButton("no", "Keep").Variant(Outline).CloseTarget("confirm"),
+		idButton("yes", "Delete").CloseTarget("confirm"),
 	).Gap(8)
 }
 
@@ -17,7 +17,7 @@ func layOutOpen(t *testing.T, tree Element, id string) *UI {
 	t.Helper()
 	view := NewUI()
 	view.Viewport = Rect{W: 800, H: 600}
-	if err := view.AddTree(FlexColumn("root", tree)); err != nil {
+	if err := view.AddTree(idFlexColumn("root", tree)); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(view.Viewport); err != nil {
@@ -30,10 +30,10 @@ func layOutOpen(t *testing.T, tree Element, id string) *UI {
 // first has to work, with no FooterID.
 func TestARowInAnAlertDialogIsItsFooter(t *testing.T) {
 	for name, tree := range map[string]Element{
-		"row":      AlertDialog("confirm", actions()).Title("Delete?").Description("For good.").Open(),
-		"buttons":  AlertDialog("confirm", Button("no", "Keep"), Button("yes", "Delete")).Title("Delete?").Description("For good.").Open(),
-		"props":    NewAlertDialog("confirm", AlertDialogProps{Title: "Delete?", Description: "For good.", Open: true}, actions()),
-		"footerid": AlertDialog("confirm", actions()).Title("Delete?").Description("For good.").FooterID("actions").Open(),
+		"row":      idAlertDialog("confirm", actions()).Title("Delete?").Description("For good.").Open(),
+		"buttons":  idAlertDialog("confirm", idButton("no", "Keep"), idButton("yes", "Delete")).Title("Delete?").Description("For good.").Open(),
+		"props":    idNewAlertDialog("confirm", AlertDialogProps{Title: "Delete?", Description: "For good.", Open: true}, actions()),
+		"footerid": idAlertDialog("confirm", actions()).Title("Delete?").Description("For good.").FooterID("actions").Open(),
 	} {
 		t.Run(name, func(t *testing.T) {
 			view := layOutOpen(t, tree, "confirm")
@@ -51,19 +51,19 @@ func TestARowInAnAlertDialogIsItsFooter(t *testing.T) {
 }
 
 func TestARowOfButtonsEndsADialog(t *testing.T) {
-	view := layOutOpen(t, Dialog("confirm", Input("name"), actions()).Title("Rename").Open(), "confirm")
+	view := layOutOpen(t, idDialog("confirm", idInput("name"), actions()).Title("Rename").Open(), "confirm")
 	dialog := widget(t, view, "confirm")
 	if footer := view.modalFooter(dialog); footer == nil || footer.ID != "actions" {
 		t.Fatalf("footer %+v", footer)
 	}
-	view = layOutOpen(t, Dialog("confirm", actions()).Title("Rename").Open(), "confirm")
+	view = layOutOpen(t, idDialog("confirm", actions()).Title("Rename").Open(), "confirm")
 	if footer := view.modalFooter(widget(t, view, "confirm")); footer == nil {
 		t.Fatal("a sole row of buttons should be the footer")
 	}
 }
 
 func TestARowOfFieldsStaysInADialogsBody(t *testing.T) {
-	view := layOutOpen(t, Dialog("confirm", FlexRow("fields", Input("first"), Input("last"))).Title("Name").Open(), "confirm")
+	view := layOutOpen(t, idDialog("confirm", idFlexRow("fields", idInput("first"), idInput("last"))).Title("Name").Open(), "confirm")
 	if footer := view.modalFooter(widget(t, view, "confirm")); footer != nil {
 		t.Fatalf("fields are not a footer: %+v", footer)
 	}
@@ -75,16 +75,16 @@ func TestAWrongDialogShapeStopsAddTree(t *testing.T) {
 		tree Element
 		says string
 	}{
-		{"unknown footer", Dialog("d", Text("body", "b")).FooterID("nope").Open(), `FooterID "nope"`},
-		{"footer is no row", Dialog("d", Text("body", "b")).FooterID("body").Open(), "must be a fluidui.FlexRow, not a text"},
-		{"sheet", Sheet("d", Text("body", "b")).FooterID("nope"), `sheet "d": FooterID "nope"`},
-		{"alert footer", AlertDialog("d", actions()).FooterID("nope"), `alert dialog "d": FooterID "nope"`},
-		{"cancel", AlertDialog("d", actions()).CancelID("nope"), `CancelID "nope"`},
-		{"over the title", AlertDialog("d", Text("body", "b")).Title("Sure?"), "would draw over the title"},
-		{"beside a footer", AlertDialog("d", Text("body", "b"), actions()).Title("Sure?"), "would draw over the title"},
+		{"unknown footer", idDialog("d", idText("body", "b")).FooterID("nope").Open(), `FooterID "nope"`},
+		{"footer is no row", idDialog("d", idText("body", "b")).FooterID("body").Open(), "must be a fluidui.FlexRow, not a text"},
+		{"sheet", idSheet("d", idText("body", "b")).FooterID("nope"), `sheet "d": FooterID "nope"`},
+		{"alert footer", idAlertDialog("d", actions()).FooterID("nope"), `alert dialog "d": FooterID "nope"`},
+		{"cancel", idAlertDialog("d", actions()).CancelID("nope"), `CancelID "nope"`},
+		{"over the title", idAlertDialog("d", idText("body", "b")).Title("Sure?"), "would draw over the title"},
+		{"beside a footer", idAlertDialog("d", idText("body", "b"), actions()).Title("Sure?"), "would draw over the title"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			err := NewUI().AddTree(FlexColumn("root", test.tree))
+			err := NewUI().AddTree(idFlexColumn("root", test.tree))
 			if err == nil || !strings.Contains(err.Error(), test.says) {
 				t.Fatalf("got %v, want %q", err, test.says)
 			}
@@ -93,8 +93,8 @@ func TestAWrongDialogShapeStopsAddTree(t *testing.T) {
 }
 
 func TestAChildPlacedBelowTheHeaderIsItsOwnBusiness(t *testing.T) {
-	tree := AlertDialog("d", Text("body", "b").WithBounds(Rect{X: 24, Y: 100})).Title("Sure?")
-	if err := NewUI().AddTree(FlexColumn("root", tree)); err != nil {
+	tree := idAlertDialog("d", idText("body", "b").WithBounds(Rect{X: 24, Y: 100})).Title("Sure?")
+	if err := NewUI().AddTree(idFlexColumn("root", tree)); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -66,7 +66,7 @@ func (p *interactionProbe) submit(operation func() error) frameResult {
 
 func (p *interactionProbe) prepare() error {
 	ws, app := p.workspace, p.ui
-	listHost := fluidui.FlexColumn("perf-list-host").Grow(1).MinHeight(fluidui.Px(0))
+	listHost := fluidui.FlexColumn().ID("perf-list-host").Grow(1).MinHeight(fluidui.Px(0))
 	if err := ws.AddPanel(fluidui.DockPanel{ID: "load-list", Title: "Rows", Content: listHost}, fluidui.DockTarget{Node: "documents", Index: -1}); err != nil {
 		return err
 	}

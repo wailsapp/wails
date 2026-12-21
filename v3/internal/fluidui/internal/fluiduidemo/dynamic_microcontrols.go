@@ -10,31 +10,31 @@ import (
 // preview supplies no private painters, clocks or animation switches.
 func dynamicMicroControls(d *Demo) fluidui.Element {
 	status := studioText("dynamic-micro-status", "Try a control, then turn Animations off to compare.", 11, 400, true)
-	check := fluidui.NewCheckbox("dynamic-micro-checkbox", fluidui.CheckboxProps{Checked: true, OnChange: func(value bool) {
+	check := fluidui.NewCheckbox(fluidui.CheckboxProps{Checked: true, OnChange: func(value bool) {
 		status.Widget.Text = "Notes excluded"
 		if value {
 			status.Widget.Text = "Notes included"
 		}
-	}})
-	switcher := fluidui.NewSwitch("dynamic-micro-switch", fluidui.SwitchProps{Checked: true, OnChange: func(value bool) {
+	}}).ID("dynamic-micro-checkbox")
+	switcher := fluidui.NewSwitch(fluidui.SwitchProps{Checked: true, OnChange: func(value bool) {
 		status.Widget.Text = "Preview off"
 		if value {
 			status.Widget.Text = "Preview on"
 		}
-	}})
+	}}).ID("dynamic-micro-switch")
 	mode := "draft"
-	radio := fluidui.NewRadioGroup("dynamic-micro-radio", fluidui.RadioGroupProps{Value: mode, Options: []fluidui.Choice{{Value: "draft", Text: "Draft"}, {Value: "final", Text: "Final"}}, OnChange: func(value string) {
+	radio := fluidui.NewRadioGroup(fluidui.RadioGroupProps{Value: mode, Options: []fluidui.Choice{{Value: "draft", Text: "Draft"}, {Value: "final", Text: "Final"}}, OnChange: func(value string) {
 		mode = value
 		status.Widget.Text = "Output mode: " + value
-	}})
+	}}).ID("dynamic-micro-radio")
 	radio.Widget.Flex.Direction, radio.Widget.Flex.Gap = fluidui.Row, 12
 	for _, row := range radio.Children {
 		row.Widget.Flex.NoShrink = true
 	}
-	name := fluidui.NewInput("dynamic-micro-input", fluidui.InputProps{Value: "Release notes"}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(144), Height: fluidui.Px(32), NoShrink: true})
+	name := fluidui.NewInput(fluidui.InputProps{Value: "Release notes"}).ID("dynamic-micro-input").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(144), Height: fluidui.Px(32), NoShrink: true})
 	nameLabel := "Document name"
 	name.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &nameLabel}
-	apply := fluidui.NewButton("dynamic-micro-apply", "Apply", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: func() {
+	apply := fluidui.NewButton("Apply", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: func() {
 		name.Widget.Invalid = strings.TrimSpace(name.Widget.Text) == ""
 		if name.Widget.Invalid {
 			status.Widget.Text = "Enter a document name."
@@ -46,12 +46,12 @@ func dynamicMicroControls(d *Demo) fluidui.Element {
 			notes = "with notes"
 		}
 		status.Widget.Text = fmt.Sprintf("Applied: %s · %s · %s", strings.TrimSpace(name.Widget.Text), mode, notes)
-	}})
-	samples := fluidui.NewFlex("dynamic-micro-samples", fluidui.FlexStyle{Grow: 1, Basis: fluidui.Px(620), MinWidth: fluidui.Px(220), Wrap: fluidui.Wrap, Gap: 20, AlignItems: fluidui.AlignCenter},
+	}}).ID("dynamic-micro-apply")
+	samples := fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, Basis: fluidui.Px(620), MinWidth: fluidui.Px(220), Wrap: fluidui.Wrap, Gap: 20, AlignItems: fluidui.AlignCenter},
 		dynamicOption("dynamic-micro-checkbox-option", "Include notes", check),
-		dynamicOption("dynamic-micro-switch-option", "Live preview", switcher), radio, name, apply)
+		dynamicOption("dynamic-micro-switch-option", "Live preview", switcher), radio, name, apply).ID("dynamic-micro-samples")
 	var disabled fluidui.Element
-	disabled = fluidui.NewButton("dynamic-micro-disable", "Disable samples", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	disabled = fluidui.NewButton("Disable samples", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		samples.Widget.Disabled = !samples.Widget.Disabled
 		disabled.Widget.Text = "Disable samples"
 		status.Widget.Text = "Samples enabled · values preserved"
@@ -67,7 +67,7 @@ func dynamicMicroControls(d *Demo) fluidui.Element {
 				}
 			}
 		}
-	}})
+	}}).ID("dynamic-micro-disable")
 	return dynamicSection("dynamic-micro", "Control feedback", "Shared motion for everyday controls. Focus and values change immediately.",
-		fluidui.NewFlex("dynamic-micro-row", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 16, AlignItems: fluidui.AlignCenter}, samples, disabled), status)
+		fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 16, AlignItems: fluidui.AlignCenter}, samples, disabled).ID("dynamic-micro-row"), status)
 }

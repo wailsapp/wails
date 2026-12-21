@@ -6,10 +6,10 @@ import (
 )
 
 func ExampleNewDockWorkspace() {
-	editor := fluidui.NewTextarea("editor", fluidui.InputProps{Value: "Retained draft"})
+	editor := fluidui.NewTextarea(fluidui.InputProps{Value: "Retained draft"}).ID("editor")
 	workspace, err := fluidui.NewDockWorkspace([]fluidui.DockPanel{
 		{ID: "editor", Title: "Editor", Content: editor, MinWidth: 240},
-		{ID: "files", Title: "Files", Content: fluidui.NewText("files", "main.go", fluidui.TextProps{})},
+		{ID: "files", Title: "Files", Content: fluidui.NewText("main.go", fluidui.TextProps{}).ID("files")},
 	}, fluidui.DockLayout{Version: 1, Root: &fluidui.DockNode{
 		ID: "documents", Tabs: []string{"editor", "files"}, Active: "editor",
 	}})

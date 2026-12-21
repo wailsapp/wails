@@ -12,7 +12,12 @@ type CalendarProps struct {
 	OnMonthChange func(time.Time)
 }
 
-func NewCalendar(id string, props CalendarProps) Element {
+func NewCalendar(props CalendarProps) Element {
+	return idNewCalendar(placeholderID(), props)
+}
+
+// idNewCalendar is NewCalendar with the ID it is given.
+func idNewCalendar(id string, props CalendarProps) Element {
 	return Element{Widget: &Widget{ID: id, Kind: CalendarKind, Calendar: cloneElementCalendar(&props.Options),
 		Disabled: props.Disabled, OnEvent: elementEvents(elementValue(Change, props.OnChange), elementValue(CalendarMonthChange, props.OnMonthChange))}}
 }
@@ -25,7 +30,12 @@ type DatePickerProps struct {
 	OnOpenChange      func(bool)
 }
 
-func NewDatePicker(id string, props DatePickerProps) Element {
+func NewDatePicker(props DatePickerProps) Element {
+	return idNewDatePicker(placeholderID(), props)
+}
+
+// idNewDatePicker is NewDatePicker with the ID it is given.
+func idNewDatePicker(id string, props DatePickerProps) Element {
 	props.Options.Calendar = *cloneElementCalendar(&props.Options.Calendar)
 	return Element{Widget: &Widget{ID: id, Kind: DatePickerKind, DatePicker: &props.Options, Placeholder: props.Placeholder,
 		Disabled: props.Disabled, Invalid: props.Invalid, OnEvent: elementEvents(elementValue(Change, props.OnChange), elementValue(OpenChange, props.OnOpenChange))}}
@@ -43,7 +53,12 @@ type TimePickerProps struct {
 	OnCommit          func(TimeOfDay)
 }
 
-func NewTimePicker(id string, props TimePickerProps) Element {
+func NewTimePicker(props TimePickerProps) Element {
+	return idNewTimePicker(placeholderID(), props)
+}
+
+// idNewTimePicker is NewTimePicker with the ID it is given.
+func idNewTimePicker(id string, props TimePickerProps) Element {
 	return Element{Widget: &Widget{ID: id, Kind: TimePickerKind, TimePicker: &props.Options,
 		Disabled: props.Disabled, Invalid: props.Invalid, OnEvent: elementEvents(elementValue(Change, props.OnChange), elementValue(Commit, props.OnCommit))}}
 }
@@ -55,7 +70,12 @@ type CommandProps struct {
 	OnSelect func(CommandSelection)
 }
 
-func NewCommand(id string, props CommandProps) Element {
+func NewCommand(props CommandProps) Element {
+	return idNewCommand(placeholderID(), props)
+}
+
+// idNewCommand is NewCommand with the ID it is given.
+func idNewCommand(id string, props CommandProps) Element {
 	return Element{Widget: &Widget{ID: id, Kind: CommandKind, Command: cloneElementCommand(&props.Options), Disabled: props.Disabled,
 		OnEvent: elementEvents(elementValue(Change, props.OnChange), elementValue(Commit, props.OnSelect))}}
 }
@@ -69,7 +89,12 @@ type ComboboxProps struct {
 	OnOpenChange       func(bool)
 }
 
-func NewCombobox(id string, props ComboboxProps) Element {
+func NewCombobox(props ComboboxProps) Element {
+	return idNewCombobox(placeholderID(), props)
+}
+
+// idNewCombobox is NewCombobox with the ID it is given.
+func idNewCombobox(id string, props ComboboxProps) Element {
 	options := cloneElementWidget(&Widget{Combobox: &props.Options}).Combobox
 	return Element{Widget: &Widget{ID: id, Kind: ComboboxKind, Combobox: options, Placeholder: props.Placeholder,
 		Disabled: props.Disabled, Invalid: props.Invalid, OnEvent: elementEvents(elementValue(Change, props.OnChange),
@@ -83,7 +108,12 @@ type InputOTPProps struct {
 	OnChange, OnCommit func(string)
 }
 
-func NewInputOTP(id string, props InputOTPProps) Element {
+func NewInputOTP(props InputOTPProps) Element {
+	return idNewInputOTP(placeholderID(), props)
+}
+
+// idNewInputOTP is NewInputOTP with the ID it is given.
+func idNewInputOTP(id string, props InputOTPProps) Element {
 	props.Options.Groups = slices.Clone(props.Options.Groups)
 	return Element{Widget: &Widget{ID: id, Kind: InputOTPKind, Text: props.Value, InputOTP: &props.Options, Disabled: props.Disabled,
 		Invalid: props.Invalid, OnEvent: elementEvents(elementValue(Change, props.OnChange), elementValue(Commit, props.OnCommit))}}

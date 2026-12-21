@@ -26,11 +26,11 @@ func TestSystemPreferencesNativeScaledControls(t *testing.T) {
 	defer renderer.Close()
 	model := fluidui.NewUI()
 	model.SetSkin(borealis.Skin())
-	input := fluidui.NewInput("name", fluidui.InputProps{Value: "Retained native text"})
-	choose := fluidui.NewSelect("select", fluidui.SelectProps{Options: []fluidui.SelectOption{{Value: "a", Label: "First option"}, {Value: "b", Label: "Second option"}}})
-	root := fluidui.NewFlex("controls", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16},
-		fluidui.NewTypography("title", "System preferences", fluidui.TypographyProps{Style: fluidui.Heading2}), input, choose,
-		fluidui.NewButton("save", "Save changes", fluidui.ButtonProps{}))
+	input := fluidui.NewInput(fluidui.InputProps{Value: "Retained native text"}).ID("name")
+	choose := fluidui.NewSelect(fluidui.SelectProps{Options: []fluidui.SelectOption{{Value: "a", Label: "First option"}, {Value: "b", Label: "Second option"}}}).ID("select")
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16},
+		fluidui.NewTypography("System preferences", fluidui.TypographyProps{Style: fluidui.Heading2}).ID("title"), input, choose,
+		fluidui.NewButton("Save changes", fluidui.ButtonProps{}).ID("save")).ID("controls")
 	if err := model.AddTree(root); err != nil {
 		t.Fatal(err)
 	}
@@ -95,9 +95,9 @@ func TestSystemPreferencesNativeCollections(t *testing.T) {
 	model := fluidui.NewUI()
 	model.SetSkin(borealis.Skin())
 	slot := func(id string) fluidui.Element {
-		return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), Basis: fluidui.Px(0)})
+		return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), Basis: fluidui.Px(0)}).ID(id)
 	}
-	if err := model.AddTree(fluidui.NewFlex("page", fluidui.FlexStyle{Padding: fluidui.AllEdges(16), Gap: 16}, slot("list-slot"), slot("tree-slot"), slot("grid-slot"))); err != nil {
+	if err := model.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.AllEdges(16), Gap: 16}, slot("list-slot"), slot("tree-slot"), slot("grid-slot")).ID("page")); err != nil {
 		t.Fatal(err)
 	}
 	grow := fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0), Width: fluidui.Percent(100)}

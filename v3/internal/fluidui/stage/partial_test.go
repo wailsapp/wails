@@ -85,11 +85,11 @@ func newPartialGame(t *testing.T) (*Stage, *partialGPU, *int) {
 	}
 	pageChanged := 0
 	app := fluidui.NewUI()
-	page := fluidui.NewEmbeddedSurface("page", fluidui.EmbeddedSurfaceProps{
+	page := fluidui.NewEmbeddedSurface(fluidui.EmbeddedSurfaceProps{
 		Paint:  func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, color.NRGBA{R: 255, A: 255}) },
 		Update: func() bool { pageChanged++; return pageChanged%2 == 0 },
-	}).WithBounds(fluidui.Rect{X: 0, Y: 30, W: 200, H: 170})
-	head := fluidui.NewCustom("head", func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, color.NRGBA{G: 255, A: 255}) }).WithBounds(fluidui.Rect{W: 300, H: 30})
+	}).ID("page").WithBounds(fluidui.Rect{X: 0, Y: 30, W: 200, H: 170})
+	head := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, color.NRGBA{G: 255, A: 255}) }).ID("head").WithBounds(fluidui.Rect{W: 300, H: 30})
 	if err := app.AddTree(head, page); err != nil {
 		t.Fatal(err)
 	}

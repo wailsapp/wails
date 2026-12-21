@@ -44,7 +44,7 @@ func newGalleryMap(app *fluidui.UI, provider geomap.TileProvider, changed func(s
 		return provider.Tile(request, id)
 	})
 	initial, _ := m.index.Lookup("city:sydney:au")
-	m.status = fluidui.Text("map-place", initial.DisplayLabel()).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).Widget
+	m.status = fluidui.Text(initial.DisplayLabel()).ID("map-place").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).Widget
 	m.view = fluidui.NewMap("map-canvas", fluidui.MapProps{
 		Camera:       geomap.Camera{Center: initial.LatLng, Zoom: 11, MinZoom: 1, MaxZoom: 18},
 		TileSource:   source,
@@ -61,7 +61,7 @@ func newGalleryMap(app *fluidui.UI, provider geomap.TileProvider, changed func(s
 	})
 	m.view.Element.Widget.Flex = &fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(160)}
 	m.deferOffscreenTiles()
-	search := grow(fluidui.NewCombobox("map-city-search", fluidui.ComboboxProps{
+	search := grow(fluidui.NewCombobox(fluidui.ComboboxProps{
 		Placeholder: "Find a city…",
 		Options: fluidui.ComboboxOptions{
 			Options: m.suggestions(""), AutoHighlight: true, ShowClear: true, MaxHeight: 240,
@@ -77,17 +77,17 @@ func newGalleryMap(app *fluidui.UI, provider geomap.TileProvider, changed func(s
 				m.selectPlace(place)
 			}
 		},
-	}))
+	}).ID("map-city-search"))
 	search.Widget.Flex.MinWidth = fluidui.Px(0)
-	reset := fluidui.Button("map-reset", "Sydney").OnClick(func() {
+	reset := fluidui.Button("Sydney").ID("map-reset").OnClick(func() {
 		_ = app.SetComboboxOptions("map-city-search", m.suggestions(initial.Name))
 		_ = app.SetComboboxSelection("map-city-search", initial.ID)
 		m.selectPlace(initial)
 	})
-	toolbar := fluidui.NewFlex("map-toolbar", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 8, NoShrink: true}, search, reset)
+	toolbar := fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 8, NoShrink: true}, search, reset).ID("map-toolbar")
 	m.element = section("maps", "Map", "Live OpenStreetMap tiles · city search · pan and zoom", 680, 520,
 		toolbar, m.view.Element, fluidui.Element{Widget: m.status},
-		fluidui.Text("map-hint", "Click map for wheel zoom · drag to pan · Home fits the marker").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+		fluidui.Text("Click map for wheel zoom · drag to pan · Home fits the marker").ID("map-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 	return m
 }
 

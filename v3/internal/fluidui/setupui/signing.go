@@ -278,29 +278,29 @@ func (a *App) signingPage() fluidui.Element {
 			s.load()
 			s.rechecking.Set(false)
 		}))
-	tabs := fluidui.FlexRow("signing-tabs",
+	tabs := fluidui.FlexRow(
 		a.platformTab("darwin", applePath), a.platformTab("windows", windowsPath), a.platformTab("linux", tabLinuxPath),
-	).Gap(8)
+	).ID("signing-tabs").Gap(8)
 	inView := func(view string) fluidui.Ref[bool] {
 		return fluidui.Computed(s.view, func(v string) bool { return v == view })
 	}
-	body := fluidui.FlexColumn("signing-main",
-		fluidui.FlexRow("signing-recheck-row", spacer("signing-recheck-space"), recheck),
+	body := fluidui.FlexColumn(
+		fluidui.FlexRow(spacer("signing-recheck-space"), recheck).ID("signing-recheck-row"),
 		gap("signing-recheck-gap", 8),
 		tabs,
 		gap("signing-tabs-gap", 24),
 		a.signingStatusView().BindVisible(inView("status")),
 		a.signingForm().BindVisible(inView("identity")),
 		a.notarizationView().BindVisible(inView("notarize")),
-	).Width(fluidui.Px(512)).MaxWidth(fluidui.Percent(100)).AlignSelf(fluidui.AlignCenter).BindVisible(loaded)
-	loadingView := fluidui.FlexColumn("signing-loading", spinner("signing-spinner", 32, 2)).Height(fluidui.Px(192)).Align(fluidui.AlignCenter).Justify(fluidui.JustifyCenter).Fluid().BindVisible(s.loading)
-	errorView := fluidui.FlexColumn("signing-error",
-		fluidui.Text("signing-error-text", "").BindText(s.loadError).FontSize(14).Tone(fluidui.ToneDestructive),
+	).ID("signing-main").Width(fluidui.Px(512)).MaxWidth(fluidui.Percent(100)).AlignSelf(fluidui.AlignCenter).BindVisible(loaded)
+	loadingView := fluidui.FlexColumn(spinner("signing-spinner", 32, 2)).ID("signing-loading").Height(fluidui.Px(192)).Align(fluidui.AlignCenter).Justify(fluidui.JustifyCenter).Fluid().BindVisible(s.loading)
+	errorView := fluidui.FlexColumn(
+		fluidui.Text("").ID("signing-error-text").BindText(s.loadError).FontSize(14).Tone(fluidui.ToneDestructive),
 		button("signing-retry", "Retry", styleSolidRed).Do(a.do(func() {
 			s.loading.Set(true)
 			s.load()
 		})),
-	).Gap(16).Height(fluidui.Px(192)).Align(fluidui.AlignCenter).Justify(fluidui.JustifyCenter).Fluid().BindVisible(failed)
+	).ID("signing-error").Gap(16).Height(fluidui.Px(192)).Align(fluidui.AlignCenter).Justify(fluidui.JustifyCenter).Fluid().BindVisible(failed)
 
 	next := a.do(func() { a.navigate(stepLanguageSelect) })
 	footer := actions("signing-actions", []fluidui.Element{
@@ -308,8 +308,8 @@ func (a *App) signingPage() fluidui.Element {
 		button("signing-continue", "Continue", stylePrimary).Do(next),
 	}, button("signing-later", "Set up later", styleLink).Do(next), 6)
 	return a.pageTemplate("signing", "Code Signing", sub,
-		fluidui.FlexColumn("signing-content", loadingView, errorView, body),
-		fluidui.FlexColumn("signing-footer-box", footer).BindVisible(inView("status")),
+		fluidui.FlexColumn(loadingView, errorView, body).ID("signing-content"),
+		fluidui.FlexColumn(footer).ID("signing-footer-box").BindVisible(inView("status")),
 	)
 }
 
@@ -318,7 +318,7 @@ func (a *App) signingPage() fluidui.Element {
 func (a *App) platformTab(platform, glyph string) fluidui.Element {
 	s := a.signing
 	label := platformNames[platform]
-	b := fluidui.Button("signing-tab-"+platform, label).Height(fluidui.Px(44)).Grow(1).OnClick(func() {
+	b := fluidui.Button(label).ID("signing-tab-" + platform).Height(fluidui.Px(44)).Grow(1).OnClick(func() {
 		// The view first: with the platform first, a watcher could see the Linux
 		// form for a moment (from another platform's form) and export a key.
 		s.view.Set("status")
@@ -363,12 +363,12 @@ func (a *App) statusRow(id, label string, configured fluidui.Ref[bool], value fl
 		r.Fill(b, 16, pick(r, gray200, gray800))
 		_ = r.DrawIcon(b.Inset(8), lucide.X, fluidui.IconOptions{Color: gray400, StrokeWidth: 2})
 	})
-	return fluidui.FlexRow(id, mark,
-		fluidui.FlexColumn(id+"-text",
-			fluidui.Text(id+"-label", label).FontSize(14).Weight(500),
-			fluidui.Text(id+"-value", "").BindText(value).FontSize(12).Muted(),
-		).Grow(1),
-	).Gap(12).Align(fluidui.AlignCenter).Padding(16).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted))
+	return fluidui.FlexRow(mark,
+		fluidui.FlexColumn(
+			fluidui.Text(label).ID(id+"-label").FontSize(14).Weight(500),
+			fluidui.Text("").ID(id+"-value").BindText(value).FontSize(12).Muted(),
+		).ID(id+"-text").Grow(1),
+	).ID(id).Gap(12).Align(fluidui.AlignCenter).Padding(16).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted))
 }
 
 // signingStatusView is the status of the platform chosen, with Configure.
@@ -381,7 +381,7 @@ func (a *App) signingStatusView() fluidui.Element {
 	b := func(f func(setupwizard.SigningStatus) bool) fluidui.Ref[bool] { return fluidui.Computed(st, f) }
 	t := func(f func(setupwizard.SigningStatus) string) fluidui.Ref[string] { return fluidui.Computed(st, f) }
 
-	darwin := fluidui.FlexColumn("status-darwin",
+	darwin := fluidui.FlexColumn(
 		a.statusRow("status-darwin-identity", "Code Signing Identity",
 			b(func(x setupwizard.SigningStatus) bool { return x.Darwin.HasIdentity }),
 			t(func(x setupwizard.SigningStatus) string {
@@ -404,16 +404,16 @@ func (a *App) signingStatusView() fluidui.Element {
 				}
 				return "Team ID: Configured"
 			})),
-		fluidui.Text("status-darwin-identities", "").BindText(t(func(x setupwizard.SigningStatus) string {
+		fluidui.Text("").ID("status-darwin-identities").BindText(t(func(x setupwizard.SigningStatus) string {
 			return fmt.Sprintf("%d signing identities found in keychain", len(x.Darwin.Identities))
 		})).FontSize(12).Muted().Padding(12).Radius(8).Background(fluidui.Solid(alpha(blue500, 0.12))).Border(1, fluidui.Solid(alpha(blue500, 0.3))).Fluid().
 			BindVisible(b(func(x setupwizard.SigningStatus) bool { return len(x.Darwin.Identities) > 1 })),
-	).Gap(16).BindVisible(on("darwin"))
+	).ID("status-darwin").Gap(16).BindVisible(on("darwin"))
 
 	native := b(func(x setupwizard.SigningStatus) bool {
 		return x.Windows.CertificateType == "store" || strings.HasPrefix(x.Windows.CertificateType, "cloud:")
 	})
-	windows := fluidui.FlexColumn("status-windows",
+	windows := fluidui.FlexColumn(
 		a.statusRow("status-windows-cert", "Code Signing Certificate",
 			b(func(x setupwizard.SigningStatus) bool { return x.Windows.HasCertificate }),
 			t(func(x setupwizard.SigningStatus) string {
@@ -436,9 +436,9 @@ func (a *App) signingStatusView() fluidui.Element {
 		a.statusRow("status-windows-pfx", "Exported PFX signing", fluidui.NewProperty(true),
 			fluidui.NewProperty("Built in for RSA AES/3DES PFX; no external signing tool required")).
 			BindVisible(fluidui.Computed(native, func(n bool) bool { return !n })),
-	).Gap(16).BindVisible(on("windows"))
+	).ID("status-windows").Gap(16).BindVisible(on("windows"))
 
-	linux := fluidui.FlexColumn("status-linux",
+	linux := fluidui.FlexColumn(
 		a.statusRow("status-linux-key", "GPG Signing Key",
 			b(func(x setupwizard.SigningStatus) bool { return x.Linux.HasGPGKey }),
 			t(func(x setupwizard.SigningStatus) string {
@@ -447,41 +447,41 @@ func (a *App) signingStatusView() fluidui.Element {
 				}
 				return "Not configured"
 			})),
-	).Gap(16).BindVisible(on("linux"))
+	).ID("status-linux").Gap(16).BindVisible(on("linux"))
 
 	configure := button("signing-configure", "Configure macOS Signing", styleOutline).Fluid().Height(fluidui.Px(36)).
 		BindText(fluidui.Computed(s.platform, func(p string) string { return "Configure " + platformNames[p] + " Signing" })).
 		Do(a.do(s.configure))
-	return fluidui.FlexColumn("signing-status",
+	return fluidui.FlexColumn(
 		darwin, windows, linux,
 		gap("signing-configure-gap", 16),
 		configure,
 		gap("signing-note-gap", 12),
 		smallCentred("signing-note", "This configures signing globally for all projects. Want to configure a single project?").Fluid(),
-		fluidui.FlexRow("signing-note-link-row",
+		fluidui.FlexRow(
 			button("signing-note-link", "Use wails3 setup signing ↗", styleTextBlue).
 				Do(a.do(func() { a.open(signingDocs + "/#per-project-configuration") })),
-		).Justify(fluidui.JustifyCenter),
-	)
+		).ID("signing-note-link-row").Justify(fluidui.JustifyCenter),
+	).ID("signing-status")
 }
 
 // field is a labelled text field: the web's label, input and hint.
 func field(id, label, placeholder string, value *fluidui.Property[string], hint string) fluidui.Element {
 	children := []fluidui.Element{
-		fluidui.Text(id+"-label", label).FontSize(14).Weight(500),
-		fluidui.NewInput(id, fluidui.InputProps{Placeholder: placeholder}).BindValue(value).Fluid(),
+		fluidui.Text(label).ID(id + "-label").FontSize(14).Weight(500),
+		fluidui.NewInput(fluidui.InputProps{Placeholder: placeholder}).ID(id).BindValue(value).Fluid(),
 	}
 	if hint != "" {
-		children = append(children, fluidui.Text(id+"-hint", hint).FontSize(12).Muted().Fluid())
+		children = append(children, fluidui.Text(hint).ID(id+"-hint").FontSize(12).Muted().Fluid())
 	}
-	return fluidui.FlexColumn(id+"-field", children...).Gap(4).Fluid()
+	return fluidui.FlexColumn(children...).ID(id + "-field").Gap(4).Fluid()
 }
 
 // password is a field whose text is hidden.
 func password(id, label, placeholder string, value *fluidui.Property[string]) fluidui.Element {
-	input := fluidui.NewInput(id, fluidui.InputProps{Placeholder: placeholder}).BindValue(value).Fluid()
+	input := fluidui.NewInput(fluidui.InputProps{Placeholder: placeholder}).ID(id).BindValue(value).Fluid()
 	input.Widget.Password = true
-	return fluidui.FlexColumn(id+"-field", fluidui.Text(id+"-label", label).FontSize(12).Weight(500), input).Gap(4).Fluid()
+	return fluidui.FlexColumn(fluidui.Text(label).ID(id+"-label").FontSize(12).Weight(500), input).ID(id + "-field").Gap(4).Fluid()
 }
 
 // note is a coloured box of text: the web's blue, amber, green and red notes.
@@ -489,13 +489,13 @@ func note(id string, tone fluidui.Tone, children ...fluidui.Element) fluidui.Ele
 	tint := map[fluidui.Tone]struct{ fill, edge float64 }{fluidui.ToneInfo: {0.1, 0.3}, fluidui.ToneWarning: {0.1, 0.35}, fluidui.ToneSuccess: {0.1, 0.3}, fluidui.ToneDestructive: {0.1, 0.3}}[tone]
 	base := map[fluidui.Tone]struct{ c [3]uint8 }{fluidui.ToneInfo: {[3]uint8{0x3b, 0x82, 0xf6}}, fluidui.ToneWarning: {[3]uint8{0xf5, 0x9e, 0x0b}}, fluidui.ToneSuccess: {[3]uint8{0x22, 0xc5, 0x5e}}, fluidui.ToneDestructive: {[3]uint8{0xef, 0x44, 0x44}}}[tone].c
 	c := rgb(uint32(base[0])<<16 | uint32(base[1])<<8 | uint32(base[2]))
-	return fluidui.FlexColumn(id, children...).Gap(4).Padding(12).Radius(8).Fluid().
+	return fluidui.FlexColumn(children...).ID(id).Gap(4).Padding(12).Radius(8).Fluid().
 		Background(fluidui.Solid(alpha(c, tint.fill))).Border(1, fluidui.Solid(alpha(c, tint.edge)))
 }
 
 // noteText is text in a note, in the note's colour.
 func noteText(id, s string, tone fluidui.Tone, size float64, weight int) fluidui.Element {
-	return fluidui.Text(id, s).FontSize(size).Weight(weight).Tone(tone).Fluid()
+	return fluidui.Text(s).ID(id).FontSize(size).Weight(weight).Tone(tone).Fluid()
 }
 
 // toolStatus is ToolStatus: whether a signing tool is here, and how to get it.
@@ -513,7 +513,7 @@ func (a *App) toolStatus(id, tool string, available fluidui.Ref[bool]) fluidui.E
 		r.Fill(b, 10, alpha(amber500, 0.2))
 		_ = r.DrawIcon(b.Inset(4), lucide.TriangleAlert, fluidui.IconOptions{Color: amber500, StrokeWidth: 2.5})
 	})
-	state := fluidui.Text(id+"-state", "").BindText(fluidui.Computed(available, func(v bool) string {
+	state := fluidui.Text("").ID(id + "-state").BindText(fluidui.Computed(available, func(v bool) string {
 		if v {
 			return "Installed"
 		}
@@ -526,33 +526,33 @@ func (a *App) toolStatus(id, tool string, available fluidui.Ref[bool]) fluidui.E
 			w.Tone = fluidui.ToneWarning
 		}
 	})
-	head := fluidui.FlexRow(id+"-head", mark,
-		fluidui.Text(id+"-label", info.label).FontSize(14).Weight(500), state, spacer(id+"-space"),
+	head := fluidui.FlexRow(mark,
+		fluidui.Text(info.label).ID(id+"-label").FontSize(14).Weight(500), state, spacer(id+"-space"),
 		button(id+"-docs", "Docs ↗", styleTextBlue).Do(a.do(func() { a.open(info.link) })),
-	).Gap(8).Align(fluidui.AlignCenter)
-	detail := []fluidui.Element{fluidui.Text(id+"-desc", info.desc).FontSize(12).Muted().Fluid()}
+	).ID(id + "-head").Gap(8).Align(fluidui.AlignCenter)
+	detail := []fluidui.Element{fluidui.Text(info.desc).ID(id + "-desc").FontSize(12).Muted().Fluid()}
 	if cmd != "" {
 		detail = append(detail, a.copyable(id+"-cmd", cmd))
 	} else {
-		detail = append(detail, fluidui.Text(id+"-nocmd", "See the docs link for installation on this platform.").FontSize(12).Muted())
+		detail = append(detail, fluidui.Text("See the docs link for installation on this platform.").ID(id+"-nocmd").FontSize(12).Muted())
 	}
-	return fluidui.FlexColumn(id, head, fluidui.FlexColumn(id+"-detail", detail...).Gap(6).Margin(6, 0, 0, 0).BindVisible(missing)).
+	return fluidui.FlexColumn(head, fluidui.FlexColumn(detail...).ID(id+"-detail").Gap(6).Margin(6, 0, 0, 0).BindVisible(missing)).ID(id).
 		Padding(12).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted)).Border(1, fluidui.Solid(fluidui.ColorBorder)).Fluid()
 }
 
 // copyable is CopyableCommand: a command and a button that copies it.
 func (a *App) copyable(id, command string) fluidui.Element {
 	copied := fluidui.NewProperty(false)
-	return fluidui.FlexRow(id,
-		fluidui.Text(id+"-text", command).FontSize(12).WithFontFamily(fluidui.MonospaceFont).Padding(6, 8).Radius(4).
+	return fluidui.FlexRow(
+		fluidui.Text(command).ID(id+"-text").FontSize(12).WithFontFamily(fluidui.MonospaceFont).Padding(6, 8).Radius(4).
 			Background(fluidui.Solid(fluidui.ColorMuted)).Grow(1),
 		a.copyButton(id+"-copy", fluidui.NewProperty(command), copied).Size(28, 28),
-	).Gap(8).Align(fluidui.AlignCenter).Fluid()
+	).ID(id).Gap(8).Align(fluidui.AlignCenter).Fluid()
 }
 
 // orLine is the web's "— or —" between two ways of doing something.
 func orLine(id, s string) fluidui.Element {
-	return fluidui.Text(id, s).FontSize(12).Muted().TextAlign(fluidui.TextAlignCenter).Fluid()
+	return fluidui.Text(s).ID(id).FontSize(12).Muted().TextAlign(fluidui.TextAlignCenter).Fluid()
 }
 
 // signingForm is the identity step: the form of the platform chosen, and Cancel
@@ -564,7 +564,7 @@ func (a *App) signingForm() fluidui.Element {
 	}
 	nextOnMac := fluidui.Computed(s.platform, func(p string) bool { return p == "darwin" && s.host == "darwin" })
 	saveShown := fluidui.Computed(nextOnMac, func(n bool) bool { return !n })
-	buttons := fluidui.FlexRow("signing-form-buttons",
+	buttons := fluidui.FlexRow(
 		button("signing-cancel", "Cancel", styleOutline).Grow(1).Basis(fluidui.Px(0)).OnClick(func() {
 			s.saveError.Set("")
 			s.view.Set("status")
@@ -576,15 +576,15 @@ func (a *App) signingForm() fluidui.Element {
 				s.load()
 			}
 		})),
-	).Gap(12).Margin(24, 0, 0, 0).Fluid()
-	return fluidui.FlexColumn("signing-form",
+	).ID("signing-form-buttons").Gap(12).Margin(24, 0, 0, 0).Fluid()
+	return fluidui.FlexColumn(
 		a.darwinForm().BindVisible(on("darwin")),
 		a.windowsForm().BindVisible(on("windows")),
 		a.linuxForm().BindVisible(on("linux")),
-		fluidui.Text("signing-save-error", "").BindText(s.saveError).FontSize(14).Tone(fluidui.ToneDestructive).Margin(12, 0, 0, 0).
+		fluidui.Text("").ID("signing-save-error").BindText(s.saveError).FontSize(14).Tone(fluidui.ToneDestructive).Margin(12, 0, 0, 0).
 			BindVisible(fluidui.Computed(s.saveError, func(e string) bool { return e != "" })),
 		buttons,
-	).Fluid()
+	).ID("signing-form").Fluid()
 }
 
 // darwinForm is the macOS signing form.
@@ -621,10 +621,10 @@ func (a *App) darwinForm() fluidui.Element {
 		many := fluidui.Computed2(identities, onlyChoice, func(ids []string, only bool) bool { return len(ids) > 0 && !only })
 		one := onlyChoice
 		noneFound := fluidui.Computed(identities, func(ids []string) bool { return len(ids) == 0 })
-		selectIdentity := fluidui.Select("darwin-identity-select").Placeholder("Select a signing identity...").BindItems(identities).BindValue(s.identity).Fluid().
+		selectIdentity := fluidui.Select().ID("darwin-identity-select").Placeholder("Select a signing identity...").BindItems(identities).BindValue(s.identity).Fluid().
 			OnChange(func(v string) { s.selectIdentity(v) })
-		children = append(children, fluidui.FlexColumn("darwin-identity-field",
-			fluidui.Text("darwin-identity-label", "Signing Identity").FontSize(14).Weight(500),
+		children = append(children, fluidui.FlexColumn(
+			fluidui.Text("Signing Identity").ID("darwin-identity-label").FontSize(14).Weight(500),
 			text("darwin-identity-one", identities, func(ids []string) string {
 				if len(ids) > 0 {
 					return ids[0]
@@ -638,24 +638,24 @@ func (a *App) darwinForm() fluidui.Element {
 				}
 				return fmt.Sprintf("%d identities detected in keychain", len(ids))
 			}).FontSize(12).Muted().BindVisible(fluidui.Computed(noneFound, func(n bool) bool { return !n })),
-			fluidui.NewInput("darwin-identity", fluidui.InputProps{Placeholder: "Developer ID Application: Your Name (TEAMID)", OnChange: s.selectIdentity}).
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "Developer ID Application: Your Name (TEAMID)", OnChange: s.selectIdentity}).ID("darwin-identity").
 				BindValue(s.identity).Fluid().BindVisible(noneFound),
-			fluidui.Text("darwin-identity-find", "Find with: security find-identity -v -p codesigning").FontSize(12).Muted().BindVisible(noneFound),
-		).Gap(4).Fluid())
+			fluidui.Text("Find with: security find-identity -v -p codesigning").ID("darwin-identity-find").FontSize(12).Muted().BindVisible(noneFound),
+		).ID("darwin-identity-field").Gap(4).Fluid())
 	} else {
-		children = append(children, fluidui.FlexColumn("darwin-identity-field",
-			fluidui.Text("darwin-identity-label", "Signing Identity").FontSize(14).Weight(500),
-			fluidui.NewInput("darwin-identity", fluidui.InputProps{Placeholder: "Developer ID Application: Your Name (TEAMID)", OnChange: s.selectIdentity}).
+		children = append(children, fluidui.FlexColumn(
+			fluidui.Text("Signing Identity").ID("darwin-identity-label").FontSize(14).Weight(500),
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "Developer ID Application: Your Name (TEAMID)", OnChange: s.selectIdentity}).ID("darwin-identity").
 				BindValue(s.identity).Fluid(),
-		).Gap(4).Fluid())
+		).ID("darwin-identity-field").Gap(4).Fluid())
 	}
 	children = append(children, field("darwin-team", "Team ID", "ABCD1234EF", s.teamID,
 		"Certificate names supply the Team ID. For a SHA-1 identity, enter the Team ID manually."))
 	if !onMac {
 		children = append(children,
 			field("darwin-p12", "P12 Certificate Path", "/path/to/certificate.p12", s.p12, "Export from Keychain Access on a Mac, or generate via Apple Developer Portal"),
-			fluidui.FlexColumn("darwin-api-divider").Height(fluidui.Px(1)).Fluid().Background(fluidui.Solid(fluidui.ColorBorder)).Margin(16, 0, 4, 0),
-			fluidui.Text("darwin-api-heading", "App Store Connect API (for notarisation from "+hostName+")").FontSize(12).Weight(500).Muted(),
+			fluidui.FlexColumn().ID("darwin-api-divider").Height(fluidui.Px(1)).Fluid().Background(fluidui.Solid(fluidui.ColorBorder)).Margin(16, 0, 4, 0),
+			fluidui.Text("App Store Connect API (for notarisation from "+hostName+")").ID("darwin-api-heading").FontSize(12).Weight(500).Muted(),
 			field("darwin-api-key-id", "API Key ID", "ABC123DEF4", s.apiKeyID, ""),
 			field("darwin-api-issuer", "Issuer ID", "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", s.apiIssuer, ""),
 			field("darwin-api-key-path", "API Key Path (.p8 file)", "/path/to/AuthKey_ABC123DEF4.p8", s.apiKeyPath, ""),
@@ -664,7 +664,7 @@ func (a *App) darwinForm() fluidui.Element {
 			})),
 		)
 	}
-	return fluidui.FlexColumn("darwin-form", children...).Gap(16).Fluid()
+	return fluidui.FlexColumn(children...).ID("darwin-form").Gap(16).Fluid()
 }
 
 // windowsForm is the Windows signing form.
@@ -675,13 +675,13 @@ func (a *App) windowsForm() fluidui.Element {
 	signtool := fluidui.Computed2(s.certPath, s.thumbprint, func(path, thumb string) bool {
 		return s.host == "windows" && path == "" && thumb != ""
 	})
-	timestamp := fluidui.NewInput("windows-timestamp", fluidui.InputProps{}).BindValue(s.timestamp).Fluid()
+	timestamp := fluidui.NewInput(fluidui.InputProps{}).ID("windows-timestamp").BindValue(s.timestamp).Fluid()
 	timestamp = timestamp.WithBeforeLayout(func(_ *fluidui.UI, _ *fluidui.Widget) {
 		if s.timestamp.Get() == "" {
 			s.timestamp.Set("http://timestamp.digicert.com")
 		}
 	})
-	return fluidui.FlexColumn("windows-form",
+	return fluidui.FlexColumn(
 		note("windows-info", fluidui.ToneInfo, noteText("windows-info-text",
 			"Wails signs EXE/DLL files and individual MSIX/APPX packages directly on every desktop platform using an exported RSA PFX with AES or 3DES encryption. Certificate-store/provider identities, MSI packages and legacy RC2 exports require Windows SignTool.", fluidui.ToneInfo, 12, 400)),
 		a.toolStatus("windows-signtool", "signtool", fluidui.Computed(s.status, func(st setupwizard.SigningStatus) bool { return st.Windows.HasSignTool })).BindVisible(signtool),
@@ -691,8 +691,8 @@ func (a *App) windowsForm() fluidui.Element {
 		field("windows-cert", "Certificate Path (PFX/P12)", "/path/to/certificate.pfx", s.certPath, ""),
 		orLine("windows-or", "— or —"),
 		field("windows-thumbprint", "Certificate Thumbprint (Windows Store)", "ABC123DEF456...", s.thumbprint, ""),
-		fluidui.FlexColumn("windows-timestamp-field", fluidui.Text("windows-timestamp-label", "Timestamp Server").FontSize(14).Weight(500), timestamp).Gap(4).Fluid(),
-	).Gap(16).Fluid()
+		fluidui.FlexColumn(fluidui.Text("Timestamp Server").ID("windows-timestamp-label").FontSize(14).Weight(500), timestamp).ID("windows-timestamp-field").Gap(4).Fluid(),
+	).ID("windows-form").Gap(16).Fluid()
 }
 
 // linuxForm is the Linux signing form.
@@ -710,7 +710,7 @@ func (a *App) linuxForm() fluidui.Element {
 	hasKeys := fluidui.Computed(keys, func(ks []setupwizard.GPGKeyInfo) bool { return len(ks) > 0 })
 	noKeys := fluidui.Computed(keys, func(ks []setupwizard.GPGKeyInfo) bool { return len(ks) == 0 })
 	chosen := fluidui.NewProperty("")
-	selectKey := fluidui.Select("linux-key-select").Placeholder("Select a GPG key...").BindItems(labels).BindValue(chosen).Fluid().OnChange(func(label string) {
+	selectKey := fluidui.Select().ID("linux-key-select").Placeholder("Select a GPG key...").BindItems(labels).BindValue(chosen).Fluid().OnChange(func(label string) {
 		for _, k := range keys.Get() {
 			if k.UID+" — "+k.KeyID == label {
 				// Clear the exported path when the key changes so it cannot mismatch.
@@ -734,8 +734,8 @@ func (a *App) linuxForm() fluidui.Element {
 		}
 	})
 	exportShown := fluidui.Computed2(s.gpgKeyID, s.gpgKeyPath, func(id, path string) bool { return id != "" && path == "" && hasKey(s.status.Get(), id) })
-	keySection := fluidui.FlexColumn("linux-key",
-		fluidui.Text("linux-key-label", "GPG Signing Key").FontSize(14).Weight(500),
+	keySection := fluidui.FlexColumn(
+		fluidui.Text("GPG Signing Key").ID("linux-key-label").FontSize(14).Weight(500),
 		selectKey.BindVisible(hasKeys),
 		text("linux-key-count", keys, func(ks []setupwizard.GPGKeyInfo) string {
 			if len(ks) == 1 {
@@ -743,15 +743,15 @@ func (a *App) linuxForm() fluidui.Element {
 			}
 			return fmt.Sprintf("%d secret keys detected. Need another?", len(ks))
 		}).FontSize(12).Muted().BindVisible(hasKeys),
-		fluidui.Text("linux-no-keys", "No GPG secret keys found on this machine. Create one below.").FontSize(12).Muted().BindVisible(noKeys),
+		fluidui.Text("No GPG secret keys found on this machine. Create one below.").ID("linux-no-keys").FontSize(12).Muted().BindVisible(noKeys),
 		a.exportNotice().BindVisible(exportShown),
 		a.gpgSetup(noKeys),
-	).Gap(4).Fluid().BindVisible(gpg)
-	return fluidui.FlexColumn("linux-form",
+	).ID("linux-key").Gap(4).Fluid().BindVisible(gpg)
+	return fluidui.FlexColumn(
 		a.toolStatus("linux-gpg", "gpg", gpg),
 		keySection,
 		field("linux-key-path", "GPG Key Path (optional)", "~/.gnupg/private-key.asc", s.gpgKeyPath, "Only needed to import a key from a file (e.g. in CI)."),
-	).Gap(16).Fluid()
+	).ID("linux-form").Gap(16).Fluid()
 }
 
 // export exports the configured key, asking for its passphrase when it has one
@@ -832,18 +832,18 @@ func (a *App) exportNotice() fluidui.Element {
 		}
 		return r
 	})
-	pass := fluidui.NewInput("export-passphrase", fluidui.InputProps{Placeholder: "Key passphrase"}).BindValue(s.exportPass).Grow(1)
+	pass := fluidui.NewInput(fluidui.InputProps{Placeholder: "Key passphrase"}).ID("export-passphrase").BindValue(s.exportPass).Grow(1)
 	pass.Widget.Password = true
 	return note("export-notice", fluidui.ToneWarning,
 		noteText("export-progress", "Exporting your GPG key to a file so builds can use it…", fluidui.ToneWarning, 12, 400).BindVisible(exporting),
-		fluidui.FlexColumn("export-trouble",
-			fluidui.Text("export-message", "").BindText(message).FontSize(12).Tone(fluidui.ToneWarning).Fluid(),
-			fluidui.FlexRow("export-row", pass,
+		fluidui.FlexColumn(
+			fluidui.Text("").ID("export-message").BindText(message).FontSize(12).Tone(fluidui.ToneWarning).Fluid(),
+			fluidui.FlexRow(pass,
 				sized("export-button", "Export", styleSolidRed, 12, 36).
 					BindEnabled(fluidui.Computed2(s.exportState, s.exportPass, func(v, p string) bool { return v != "needs-passphrase" || p != "" })).
 					Do(a.do(func() { s.export(s.gpgKeyID.Get(), s.exportPass.Get()) })),
-			).Gap(8).BindVisible(asking),
-		).Gap(8).BindVisible(trouble),
+			).ID("export-row").Gap(8).BindVisible(asking),
+		).ID("export-trouble").Gap(8).BindVisible(trouble),
 	).Margin(8, 0, 0, 0)
 }
 
@@ -867,21 +867,21 @@ func (a *App) gpgSetup(startOpen fluidui.Ref[bool]) fluidui.Element {
 		return "Exported to " + p + ". This file is now used by your global signing defaults. To configure a project-specific override, run wails3 setup signing from that project."
 	})
 	success := note("gpg-done", fluidui.ToneSuccess,
-		fluidui.Text("gpg-done-text", "").BindText(doneText).FontSize(14).Tone(fluidui.ToneSuccess).Fluid(),
-		fluidui.Text("gpg-done-path", "").BindText(donePath).FontSize(12).Tone(fluidui.ToneSuccess).Fluid().
+		fluidui.Text("").ID("gpg-done-text").BindText(doneText).FontSize(14).Tone(fluidui.ToneSuccess).Fluid(),
+		fluidui.Text("").ID("gpg-done-path").BindText(donePath).FontSize(12).Tone(fluidui.ToneSuccess).Fluid().
 			BindVisible(fluidui.Computed(s.gpgDonePath, func(p string) bool { return p != "" })),
 	).Margin(12, 0, 0, 0).BindVisible(done)
-	link := fluidui.FlexRow("gpg-open-row", button("gpg-open", "+ Create a new GPG key", styleTextRed).OnClick(func() { s.gpgOpen.Set(true) })).
+	link := fluidui.FlexRow(button("gpg-open", "+ Create a new GPG key", styleTextRed).OnClick(func() { s.gpgOpen.Set(true) })).ID("gpg-open-row").
 		Margin(8, 0, 0, 0).BindVisible(closed)
-	form := fluidui.FlexColumn("gpg-form",
-		fluidui.Text("gpg-form-text", "Generates an RSA 4096 key in your GPG keyring. Leave the passphrase blank for an unattended (CI-friendly) key.").FontSize(12).Muted().Fluid(),
-		fluidui.FlexColumn("gpg-name-field", fluidui.Text("gpg-name-label", "Name").FontSize(12).Weight(500),
-			fluidui.NewInput("gpg-name", fluidui.InputProps{Placeholder: "Your Name"}).BindValue(s.gpgName).Fluid()).Gap(4).Fluid(),
-		fluidui.FlexColumn("gpg-email-field", fluidui.Text("gpg-email-label", "Email").FontSize(12).Weight(500),
-			fluidui.NewInput("gpg-email", fluidui.InputProps{Placeholder: "you@example.com"}).BindValue(s.gpgEmail).Fluid()).Gap(4).Fluid(),
+	form := fluidui.FlexColumn(
+		fluidui.Text("Generates an RSA 4096 key in your GPG keyring. Leave the passphrase blank for an unattended (CI-friendly) key.").ID("gpg-form-text").FontSize(12).Muted().Fluid(),
+		fluidui.FlexColumn(fluidui.Text("Name").ID("gpg-name-label").FontSize(12).Weight(500),
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "Your Name"}).ID("gpg-name").BindValue(s.gpgName).Fluid()).ID("gpg-name-field").Gap(4).Fluid(),
+		fluidui.FlexColumn(fluidui.Text("Email").ID("gpg-email-label").FontSize(12).Weight(500),
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "you@example.com"}).ID("gpg-email").BindValue(s.gpgEmail).Fluid()).ID("gpg-email-field").Gap(4).Fluid(),
 		password("gpg-passphrase", "Passphrase (optional)", "Leave blank for no passphrase", s.gpgPass),
-		fluidui.Text("gpg-error", "").BindText(s.gpgError).FontSize(14).Tone(fluidui.ToneDestructive).BindVisible(fluidui.Computed(s.gpgError, func(e string) bool { return e != "" })),
-		fluidui.FlexRow("gpg-buttons",
+		fluidui.Text("").ID("gpg-error").BindText(s.gpgError).FontSize(14).Tone(fluidui.ToneDestructive).BindVisible(fluidui.Computed(s.gpgError, func(e string) bool { return e != "" })),
+		fluidui.FlexRow(
 			sized("gpg-cancel", "Cancel", styleOutline, 12, 32).OnClick(func() { s.gpgOpen.Set(false); s.gpgCancelled.Set(true) }),
 			button("gpg-create", "Generate GPG key", styleSolidRed).Height(fluidui.Px(32)).Grow(1).
 				BindText(fluidui.Computed(s.gpgCreating, func(c bool) string {
@@ -905,9 +905,9 @@ func (a *App) gpgSetup(startOpen fluidui.Ref[bool]) fluidui.Element {
 					s.gpgDoneID.Set(cmpOr(result.KeyID, "created"))
 					s.load()
 				})),
-		).Gap(8).Fluid(),
-	).Gap(12).Padding(12).Radius(8).Border(1, fluidui.Solid(fluidui.ColorBorder)).Margin(12, 0, 0, 0).Fluid().BindVisible(formShown)
-	return fluidui.FlexColumn("gpg-setup", success, link, form).Fluid()
+		).ID("gpg-buttons").Gap(8).Fluid(),
+	).ID("gpg-form").Gap(12).Padding(12).Radius(8).Border(1, fluidui.Solid(fluidui.ColorBorder)).Margin(12, 0, 0, 0).Fluid().BindVisible(formShown)
+	return fluidui.FlexColumn(success, link, form).ID("gpg-setup").Fluid()
 }
 
 // certSetup is WindowsCertSetup: a self-signed certificate for testing.
@@ -917,19 +917,19 @@ func (a *App) certSetup() fluidui.Element {
 	closed := fluidui.Computed2(s.certOpen, done, func(o, d bool) bool { return !o && !d })
 	formShown := fluidui.Computed2(s.certOpen, done, func(o, d bool) bool { return o && !d })
 	success := note("cert-done", fluidui.ToneSuccess,
-		fluidui.Text("cert-done-text", "").BindText(fluidui.Computed(s.certDone, func(p string) string {
+		fluidui.Text("").ID("cert-done-text").BindText(fluidui.Computed(s.certDone, func(p string) string {
 			return "Self-signed certificate created at " + p + " and selected below."
 		})).FontSize(14).Tone(fluidui.ToneSuccess).Fluid(),
 	).BindVisible(done)
-	link := fluidui.FlexRow("cert-open-row", button("cert-open", "+ Generate a self-signed certificate (testing)", styleTextRed).OnClick(func() { s.certOpen.Set(true) })).BindVisible(closed)
-	form := fluidui.FlexColumn("cert-form",
+	link := fluidui.FlexRow(button("cert-open", "+ Generate a self-signed certificate (testing)", styleTextRed).OnClick(func() { s.certOpen.Set(true) })).ID("cert-open-row").BindVisible(closed)
+	form := fluidui.FlexColumn(
 		note("cert-warning", fluidui.ToneWarning, noteText("cert-warning-text",
 			"Self-signed certificates work for testing and internal distribution, but trigger SmartScreen warnings for end users. Production releases need a certificate from a trusted CA.", fluidui.ToneWarning, 12, 400)),
-		fluidui.FlexColumn("cert-name-field", fluidui.Text("cert-name-label", "Certificate Name (CN)").FontSize(12).Weight(500),
-			fluidui.NewInput("cert-name", fluidui.InputProps{Placeholder: "My Company"}).BindValue(s.certName).Fluid()).Gap(4).Fluid(),
+		fluidui.FlexColumn(fluidui.Text("Certificate Name (CN)").ID("cert-name-label").FontSize(12).Weight(500),
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "My Company"}).ID("cert-name").BindValue(s.certName).Fluid()).ID("cert-name-field").Gap(4).Fluid(),
 		password("cert-password", ".pfx Password", "Protects the generated .pfx", s.certPass),
-		fluidui.Text("cert-error", "").BindText(s.certError).FontSize(14).Tone(fluidui.ToneDestructive).BindVisible(fluidui.Computed(s.certError, func(e string) bool { return e != "" })),
-		fluidui.FlexRow("cert-buttons",
+		fluidui.Text("").ID("cert-error").BindText(s.certError).FontSize(14).Tone(fluidui.ToneDestructive).BindVisible(fluidui.Computed(s.certError, func(e string) bool { return e != "" })),
+		fluidui.FlexRow(
 			sized("cert-cancel", "Cancel", styleOutline, 12, 32).OnClick(func() { s.certOpen.Set(false) }),
 			button("cert-create", "Generate certificate", styleSolidRed).Height(fluidui.Px(32)).Grow(1).
 				BindText(fluidui.Computed(s.certCreating, func(c bool) string {
@@ -953,9 +953,9 @@ func (a *App) certSetup() fluidui.Element {
 					s.certPath.Set(result.Path)
 					s.load()
 				})),
-		).Gap(8).Fluid(),
-	).Gap(12).Padding(12).Radius(8).Border(1, fluidui.Solid(fluidui.ColorBorder)).Fluid().BindVisible(formShown)
-	return fluidui.FlexColumn("cert-setup", success, link, form).Fluid()
+		).ID("cert-buttons").Gap(8).Fluid(),
+	).ID("cert-form").Gap(12).Padding(12).Radius(8).Border(1, fluidui.Solid(fluidui.ColorBorder)).Fluid().BindVisible(formShown)
+	return fluidui.FlexColumn(success, link, form).ID("cert-setup").Fluid()
 }
 
 // notarizationView is NotarizationSetup: credentials stored by notarytool in a
@@ -966,20 +966,20 @@ func (a *App) notarizationView() fluidui.Element {
 	form := fluidui.Computed(waiting, func(w bool) bool { return !w })
 	errorBox := func(id string) fluidui.Element {
 		return note(id, fluidui.ToneDestructive,
-			fluidui.Text(id+"-text", "").BindText(s.notarizeError).FontSize(14).Tone(fluidui.ToneDestructive).Fluid(),
+			fluidui.Text("").ID(id+"-text").BindText(s.notarizeError).FontSize(14).Tone(fluidui.ToneDestructive).Fluid(),
 		).BindVisible(fluidui.Computed(s.notarizeError, func(e string) bool { return e != "" }))
 	}
 	teamMissing := fluidui.Computed(s.teamID, func(t string) bool { return t == "" })
 	canSave := fluidui.Computed2(fluidui.Computed2(s.starting, teamMissing, func(starting, missing bool) bool { return !starting && !missing }),
 		fluidui.Computed2(s.profile, s.appleID, func(p, id string) bool { return p != "" && id != "" }),
 		func(a, b bool) bool { return a && b })
-	waitingView := fluidui.FlexColumn("notarize-waiting",
+	waitingView := fluidui.FlexColumn(
 		note("notarize-wait", fluidui.ToneInfo,
-			fluidui.FlexRow("notarize-wait-head", spinner("notarize-spinner", 16, 2),
-				noteText("notarize-wait-title", "Enter your password in the Terminal window", fluidui.ToneInfo, 14, 500)).Gap(8).Align(fluidui.AlignCenter),
+			fluidui.FlexRow(spinner("notarize-spinner", 16, 2),
+				noteText("notarize-wait-title", "Enter your password in the Terminal window", fluidui.ToneInfo, 14, 500)).ID("notarize-wait-head").Gap(8).Align(fluidui.AlignCenter),
 			noteText("notarize-wait-body", "A new Terminal window has opened in front of this window. notarytool is asking for your app-specific password there — it isn't shown as you type, and it never passes through the wizard or the command line. This page updates itself when the window is done.", fluidui.ToneInfo, 12, 400),
 			noteText("notarize-wait-running", "Running in that window:", fluidui.ToneInfo, 12, 500),
-			fluidui.Text("notarize-command", "").BindText(s.command).FontSize(12).WithFontFamily(fluidui.MonospaceFont).Padding(6, 8).Radius(4).Background(fluidui.Solid(fluidui.ColorMuted)).Fluid(),
+			fluidui.Text("").ID("notarize-command").BindText(s.command).FontSize(12).WithFontFamily(fluidui.MonospaceFont).Padding(6, 8).Radius(4).Background(fluidui.Solid(fluidui.ColorMuted)).Fluid(),
 		),
 		errorBox("notarize-wait-error"),
 		button("notarize-cancel", "Cancel", styleOutline).Fluid().
@@ -999,9 +999,9 @@ func (a *App) notarizationView() fluidui.Element {
 				s.command.Set("")
 				s.cancelling.Set(false)
 			})),
-	).Gap(16).BindVisible(waiting)
-	formView := fluidui.FlexColumn("notarize-form",
-		fluidui.Text("notarize-intro", "Stores your Apple notarisation credentials securely in the macOS Keychain. Requires an app-specific password.").FontSize(14).Muted().Fluid(),
+	).ID("notarize-waiting").Gap(16).BindVisible(waiting)
+	formView := fluidui.FlexColumn(
+		fluidui.Text("Stores your Apple notarisation credentials securely in the macOS Keychain. Requires an app-specific password.").ID("notarize-intro").FontSize(14).Muted().Fluid(),
 		button("notarize-intro-link", "About app-specific passwords ↗", styleTextBlue).Do(a.do(func() { a.open("https://support.apple.com/en-us/102654") })),
 		field("notarize-profile", "Profile Name", "wails-notary", s.profile, ""),
 		field("notarize-apple-id", "Apple ID", "you@example.com", s.appleID, ""),
@@ -1010,8 +1010,8 @@ func (a *App) notarizationView() fluidui.Element {
 			button("notarize-hint-link", "appleid.apple.com ↗", styleTextBlue).Do(a.do(func() { a.open("https://appleid.apple.com/account/manage") })),
 		),
 		errorBox("notarize-form-error"),
-		fluidui.Text("notarize-team", "Go Back and set your Team ID before storing notarisation credentials — notarytool needs it.").FontSize(12).Tone(fluidui.ToneWarning).Fluid().BindVisible(teamMissing),
-		fluidui.FlexRow("notarize-buttons",
+		fluidui.Text("Go Back and set your Team ID before storing notarisation credentials — notarytool needs it.").ID("notarize-team").FontSize(12).Tone(fluidui.ToneWarning).Fluid().BindVisible(teamMissing),
+		fluidui.FlexRow(
 			button("notarize-back", "Back", styleOutline).OnClick(func() { s.view.Set("identity") }),
 			button("notarize-skip", "Skip", styleOutline).Grow(1).Do(a.do(func() {
 				s.notarizeError.Set("")
@@ -1031,9 +1031,9 @@ func (a *App) notarizationView() fluidui.Element {
 					return "Save"
 				})).
 				Do(a.do(a.createNotarization)),
-		).Gap(12).Margin(8, 0, 0, 0).Fluid(),
-	).Gap(16).BindVisible(form)
-	return fluidui.FlexColumn("notarize", waitingView, formView).Fluid()
+		).ID("notarize-buttons").Gap(12).Margin(8, 0, 0, 0).Fluid(),
+	).ID("notarize-form").Gap(16).BindVisible(form)
+	return fluidui.FlexColumn(waitingView, formView).ID("notarize").Fluid()
 }
 
 // createNotarization opens the Terminal window and follows it until it is done.

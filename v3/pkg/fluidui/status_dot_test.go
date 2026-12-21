@@ -32,20 +32,20 @@ func newFillRecorder(t *testing.T, theme Theme) (*Renderer, *fillRecorder) {
 }
 
 func TestStatusDotRejectsAnEmptyIDAndAnUnknownTone(t *testing.T) {
-	if NewStatusDot("", StatusDotProps{}).Err() == nil {
+	if idNewStatusDot("", StatusDotProps{}).Err() == nil {
 		t.Fatal("an empty ID was accepted")
 	}
-	if NewStatusDot("dot", StatusDotProps{Tone: "chartreuse"}).Err() == nil {
+	if idNewStatusDot("dot", StatusDotProps{Tone: "chartreuse"}).Err() == nil {
 		t.Fatal("an unknown tone was accepted")
 	}
-	if err := NewUI().AddTree(NewStatusDot("dot", StatusDotProps{Tone: "chartreuse"})); err == nil {
+	if err := NewUI().AddTree(idNewStatusDot("dot", StatusDotProps{Tone: "chartreuse"})); err == nil {
 		t.Fatal("AddTree took an element whose constructor failed")
 	}
 }
 
 func TestStatusDotIsAnEightPixelDotCentredInARow(t *testing.T) {
 	ui := NewUI()
-	if err := ui.AddTree(FlexRow("row", NewStatusDot("dot", StatusDotProps{Tone: ToneSuccess}), Text("name", "Claude Code")).Gap(8).Size(300, 32)); err != nil {
+	if err := ui.AddTree(idFlexRow("row", idNewStatusDot("dot", StatusDotProps{Tone: ToneSuccess}), idText("name", "Claude Code")).Gap(8).Size(300, 32)); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 300, H: 32}); err != nil {
@@ -69,7 +69,7 @@ func TestStatusDotColourComesFromItsTone(t *testing.T) {
 		} {
 			ui := NewUI()
 			var dot *StatusDot
-			if err := ui.AddTree(NewStatusDot("dot", StatusDotProps{Tone: tone}).Into(&dot).WithBounds(Rect{W: 8, H: 8})); err != nil {
+			if err := ui.AddTree(idNewStatusDot("dot", StatusDotProps{Tone: tone}).Into(&dot).WithBounds(Rect{W: 8, H: 8})); err != nil {
 				t.Fatal(err)
 			}
 			r, g := newFillRecorder(t, theme)
@@ -81,7 +81,7 @@ func TestStatusDotColourComesFromItsTone(t *testing.T) {
 	}
 	var dot *StatusDot
 	ui := NewUI()
-	if err := ui.AddTree(NewStatusDot("dot", StatusDotProps{Tone: ToneWarning}).Into(&dot).WithBounds(Rect{W: 8, H: 8})); err != nil {
+	if err := ui.AddTree(idNewStatusDot("dot", StatusDotProps{Tone: ToneWarning}).Into(&dot).WithBounds(Rect{W: 8, H: 8})); err != nil {
 		t.Fatal(err)
 	}
 	dot.SetTone(ToneDestructive)
@@ -95,7 +95,7 @@ func TestStatusDotColourComesFromItsTone(t *testing.T) {
 func TestStatusDotPulsesOnlyWhileAskedAndMotionIsAllowed(t *testing.T) {
 	ui := NewUI()
 	var dot *StatusDot
-	if err := ui.AddTree(NewStatusDot("dot", StatusDotProps{Tone: ToneWarning, Pulse: true}).Into(&dot).WithBounds(Rect{W: 8, H: 8})); err != nil {
+	if err := ui.AddTree(idNewStatusDot("dot", StatusDotProps{Tone: ToneWarning, Pulse: true}).Into(&dot).WithBounds(Rect{W: 8, H: 8})); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 100, H: 100}); err != nil {
@@ -132,9 +132,9 @@ func TestStatusDotPulsesOnlyWhileAskedAndMotionIsAllowed(t *testing.T) {
 func TestStatusDotLabelIsItsNameAndTooltip(t *testing.T) {
 	ui := NewUI()
 	var dot *StatusDot
-	if err := ui.AddTree(FlexRow("row",
-		NewStatusDot("dot", StatusDotProps{Tone: ToneWarning, Pulse: true, Label: "Agent running"}).Into(&dot),
-		NewStatusDot("plain", StatusDotProps{Tone: ToneSuccess})).Size(200, 40)); err != nil {
+	if err := ui.AddTree(idFlexRow("row",
+		idNewStatusDot("dot", StatusDotProps{Tone: ToneWarning, Pulse: true, Label: "Agent running"}).Into(&dot),
+		idNewStatusDot("plain", StatusDotProps{Tone: ToneSuccess})).Size(200, 40)); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 200, H: 40}); err != nil {
@@ -185,13 +185,13 @@ func TestStatusDotLetsPressesThroughToItsRow(t *testing.T) {
 	ui.MeasureWidget = r.MeasureWidget
 	rows := NewProperty([]string{"claude", "codex"})
 	chosen := NewProperty("")
-	list := List("agents", rows, func(name string) Element {
-		return FlexRow("row", NewStatusDot("dot", StatusDotProps{Tone: ToneSuccess, Label: "Idle"}), Text("name", name)).Gap(8).Height(Px(32))
+	list := idList("agents", rows, func(name string) Element {
+		return idFlexRow("row", idNewStatusDot("dot", StatusDotProps{Tone: ToneSuccess, Label: "Idle"}), idText("name", name)).Gap(8).Height(Px(32))
 	}).Key(func(name string) string { return name }).Select(chosen).Size(300, 100)
-	header := FlexRow("more-header", NewStatusDot("more-dot", StatusDotProps{Tone: ToneWarning, Label: "Running"}), Text("more-name", "Claude Code")).Gap(8).Trigger("more")
+	header := idFlexRow("more-header", idNewStatusDot("more-dot", StatusDotProps{Tone: ToneWarning, Label: "Running"}), idText("more-name", "Claude Code")).Gap(8).Trigger("more")
 	header.Widget.OnKey = func(Key, Modifiers) bool { return false } // a keyboard stop, as a ToolCall's header is
-	disclosure := NewCollapsible("more", CollapsibleProps{}, header, NewCollapsibleContent("more-body", Text("more-text", "Details")))
-	if err := ui.AddTree(FlexColumn("root", list, disclosure).Size(300, 300)); err != nil {
+	disclosure := idNewCollapsible("more", CollapsibleProps{}, header, idNewCollapsibleContent("more-body", idText("more-text", "Details")))
+	if err := ui.AddTree(idFlexColumn("root", list, disclosure).Size(300, 300)); err != nil {
 		t.Fatal(err)
 	}
 	ui.Flush()

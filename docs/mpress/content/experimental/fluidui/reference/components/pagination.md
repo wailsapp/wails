@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func paginationExample() fluidui.Element {
-	status := fluidui.NewText("pagination-status", "Page 4 of 12", fluidui.TextProps{})
-	return fluidui.NewFlex("pagination-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewPagination("pages", fluidui.PaginationProps{
+	status := fluidui.NewText("Page 4 of 12", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewPagination(fluidui.PaginationProps{
 			Pages: 12,
 			Page:  4,
 			OnChange: func(page int) {
@@ -35,7 +35,7 @@ func paginationExample() fluidui.Element {
 ### NewPagination
 
 ```go
-func NewPagination(id string, props PaginationProps) Element
+func NewPagination(props PaginationProps) Element
 ```
 
 ### PaginationProps

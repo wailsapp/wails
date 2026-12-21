@@ -12,11 +12,11 @@ func richTooltipFixture(t *testing.T) (*UI, *Widget) {
 	t.Helper()
 	ui := NewUI()
 	ui.Viewport = Rect{W: 400, H: 400}
-	trigger := Button("help", "Help").WithBounds(Rect{150, 180, 100, 32}).
+	trigger := idButton("help", "Help").WithBounds(Rect{150, 180, 100, 32}).
 		WithTooltipOptions(TooltipOptions{MaxWidth: 240}).WithTooltipContent(
-		Text("title", "Save changes").FontSize(12).Weight(600).Height(Px(16)),
-		FlexRow("shortcut",
-			Text("label", "Shortcut").FontSize(12), NewKbd("key", "Ctrl+S")).Gap(8).Align(AlignCenter),
+		idText("title", "Save changes").FontSize(12).Weight(600).Height(Px(16)),
+		idFlexRow("shortcut",
+			idText("label", "Shortcut").FontSize(12), idNewKbd("key", "Ctrl+S")).Gap(8).Align(AlignCenter),
 	)
 	if err := ui.AddTree(trigger); err != nil {
 		t.Fatal(err)
@@ -110,29 +110,29 @@ func TestRichTooltipHoverDoesNotClickCoveredWidgets(t *testing.T) {
 
 func TestRichTooltipValidationIsAtomic(t *testing.T) {
 	for _, child := range []Element{
-		Button("child", "Action"), Input("child"),
+		idButton("child", "Action"), idInput("child"),
 		{Widget: &Widget{ID: "child", Kind: TextKind, Draggable: true}},
 		{Widget: &Widget{ID: "child", Kind: FlexKind, DropTypes: []string{"card"}}},
 		{Widget: &Widget{ID: "child", Kind: CustomKind, component: &componentHooks{key: func(*UI, *Widget, Key, Modifiers) bool { return true }}}},
 	} {
 		ui := NewUI()
-		if err := ui.AddTree(Button("help", "Help").WithTooltipContent(child)); err == nil || len(ui.widgets) != 0 {
+		if err := ui.AddTree(idButton("help", "Help").WithTooltipContent(child)); err == nil || len(ui.widgets) != 0 {
 			t.Fatalf("interactive child %s registered or partially mutated UI", child.Widget.Kind)
 		}
 	}
 	ui := NewUI()
-	label := Text("label", "Duplicate")
-	if err := ui.AddTree(Button("help", "Help").WithTooltipContent(label, label)); err == nil || len(ui.widgets) != 0 {
+	label := idText("label", "Duplicate")
+	if err := ui.AddTree(idButton("help", "Help").WithTooltipContent(label, label)); err == nil || len(ui.widgets) != 0 {
 		t.Fatal("repeated tooltip content registered or partially mutated UI")
 	}
-	cycle := FlexRow("cycle")
+	cycle := idFlexRow("cycle")
 	cycle.Children = []Element{cycle}
 	cycle.Children[0].Children = cycle.Children
-	if err := ui.AddTree(Button("help", "Help").WithTooltipContent(cycle)); err == nil || len(ui.widgets) != 0 {
+	if err := ui.AddTree(idButton("help", "Help").WithTooltipContent(cycle)); err == nil || len(ui.widgets) != 0 {
 		t.Fatal("cyclic tooltip content registered or partially mutated UI")
 	}
 	for _, width := range []float64{-1, math.Inf(1), math.NaN()} {
-		if err := ui.AddTree(Button("help", "Help").WithTooltip("Help").WithTooltipOptions(TooltipOptions{MaxWidth: width})); err == nil || len(ui.widgets) != 0 {
+		if err := ui.AddTree(idButton("help", "Help").WithTooltip("Help").WithTooltipOptions(TooltipOptions{MaxWidth: width})); err == nil || len(ui.widgets) != 0 {
 			t.Fatal("invalid maximum width registered")
 		}
 	}
@@ -166,10 +166,10 @@ func TestRichTooltipAncestryAndTextContext(t *testing.T) {
 		t.Run(string(kind), func(t *testing.T) {
 			ui := NewUI()
 			ui.Viewport = Rect{W: 400, H: 400}
-			trigger := Button("help", "Help").WithBounds(Rect{20, 40, 100, 32}).
-				WithTooltipOptions(TooltipOptions{MaxWidth: 240}).WithTooltipContent(Text("text", "Save changes").FontSize(12))
+			trigger := idButton("help", "Help").WithBounds(Rect{20, 40, 100, 32}).
+				WithTooltipOptions(TooltipOptions{MaxWidth: 240}).WithTooltipContent(idText("text", "Save changes").FontSize(12))
 			parent := Element{Widget: &Widget{ID: "parent", Kind: kind, Bounds: Rect{20, 20, 280, 200}, ContentHeight: 600, HideClose: true}, Children: []Element{trigger}}
-			if err := ui.AddTree(NewDirection("rtl", RightToLeft, parent).WithFontFamily(MonospaceFont)); err != nil {
+			if err := ui.AddTree(idNewDirection("rtl", RightToLeft, parent).WithFontFamily(MonospaceFont)); err != nil {
 				t.Fatal(err)
 			}
 			if kind == DialogKind {
@@ -249,9 +249,9 @@ func TestRichTooltipFitsShortProseAndGrowingChildren(t *testing.T) {
 	for _, tc := range []struct{ grow, width float64 }{{0, 220}, {1, 220}, {0, 0}, {1, 0}} {
 		ui := NewUI()
 		ui.Viewport = Rect{W: 400, H: 400}
-		trigger := Button("help", "Help").WithBounds(Rect{100, 180, 100, 32}).
+		trigger := idButton("help", "Help").WithBounds(Rect{100, 180, 100, 32}).
 			WithTooltipOptions(TooltipOptions{MaxWidth: tc.width}).WithTooltipContent(
-			NewTypography("prose", "Saved", TypographyProps{Style: SmallText}).Grow(tc.grow),
+			idNewTypography("prose", "Saved", TypographyProps{Style: SmallText}).Grow(tc.grow),
 		)
 		if err := ui.AddTree(trigger); err != nil {
 			t.Fatal(err)
@@ -281,7 +281,7 @@ func TestWrappedTooltipReflowsAndPreservesShortGeometry(t *testing.T) {
 	r, gpu := themeProbeRenderer(t, NeutralLight())
 	ui := NewUI()
 	ui.Viewport = Rect{W: 400, H: 400}
-	w := Button("help", "Help").WithBounds(Rect{150, 180, 100, 32}).WithTooltip("Help").WithTooltipOptions(TooltipOptions{MaxWidth: 200})
+	w := idButton("help", "Help").WithBounds(Rect{150, 180, 100, 32}).WithTooltip("Help").WithTooltipOptions(TooltipOptions{MaxWidth: 200})
 	if err := ui.AddTree(w); err != nil {
 		t.Fatal(err)
 	}

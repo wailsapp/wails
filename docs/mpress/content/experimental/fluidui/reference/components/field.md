@@ -17,17 +17,17 @@ anywhere a window's tree takes one.
 
 ```go
 func fieldExample() fluidui.Element {
-	return fluidui.NewFlex("field-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(340)},
-		fluidui.NewField("email-field", fluidui.FieldProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(340)},
+		fluidui.NewField(fluidui.FieldProps{
 			Label:       "Email",
 			Description: "We never share it.",
 			Required:    true,
-		}, fluidui.NewInput("email", fluidui.InputProps{Placeholder: "name@example.com"})),
+		}, fluidui.NewInput(fluidui.InputProps{Placeholder: "name@example.com"}).ID("email")),
 		// Error shows the message and marks the control invalid.
-		fluidui.NewField("username-field", fluidui.FieldProps{Label: "Username", Error: "Use at least three characters."},
-			fluidui.NewInput("username", fluidui.InputProps{Value: "ab"})),
-		fluidui.NewField("notify-field", fluidui.FieldProps{Label: "Notifications", Horizontal: true},
-			fluidui.NewSwitch("notify", fluidui.SwitchProps{Checked: true})))
+		fluidui.NewField(fluidui.FieldProps{Label: "Username", Error: "Use at least three characters."},
+			fluidui.NewInput(fluidui.InputProps{Value: "ab"})),
+		fluidui.NewField(fluidui.FieldProps{Label: "Notifications", Horizontal: true},
+			fluidui.NewSwitch(fluidui.SwitchProps{Checked: true}).ID("notify")))
 }
 ```
 
@@ -36,7 +36,7 @@ func fieldExample() fluidui.Element {
 ### NewField
 
 ```go
-func NewField(id string, props FieldProps, control Element) Element
+func NewField(props FieldProps, control Element) Element
 ```
 
 NewField labels a control and puts its description and validation message beneath it, connected for assistive technology. Pressing the label focuses the control. A non-empty Error marks the control invalid and shows the message; Required adds an asterisk to the label and keeps room for the message, so the layout does not move when one appears. Horizontal puts the label beside the control.
@@ -55,7 +55,7 @@ FieldProps connects a visible label, description and validation message to a con
 ### NewFieldError
 
 ```go
-func NewFieldError(id, message string) Element
+func NewFieldError(message string) Element
 ```
 
 NewFieldError creates a validation message in the theme's destructive colour, hidden while it is empty.

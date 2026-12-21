@@ -4,7 +4,7 @@ import "testing"
 
 func TestAPressOnMarkedLineNumbersIsAGutterClick(t *testing.T) {
 	app := NewUI()
-	editor := NewTextarea("code", TextareaProps{Value: "one\ntwo\nthree\nfour", LineNumbers: true}).WithBounds(Rect{X: 20, Y: 20, W: 300, H: 160})
+	editor := idNewTextarea("code", TextareaProps{Value: "one\ntwo\nthree\nfour", LineNumbers: true}).WithBounds(Rect{X: 20, Y: 20, W: 300, H: 160})
 	if err := app.AddTree(editor); err != nil {
 		t.Fatal(err)
 	}
@@ -70,7 +70,7 @@ func TestAPressOnMarkedLineNumbersIsAGutterClick(t *testing.T) {
 
 func TestLineMarksPaint(t *testing.T) {
 	app := NewUI()
-	editor := NewTextarea("code", TextareaProps{Value: "one\ntwo\nthree", LineNumbers: true}).WithBounds(Rect{W: 300, H: 120})
+	editor := idNewTextarea("code", TextareaProps{Value: "one\ntwo\nthree", LineNumbers: true}).WithBounds(Rect{W: 300, H: 120})
 	if err := app.AddTree(editor); err != nil {
 		t.Fatal(err)
 	}

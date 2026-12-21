@@ -26,8 +26,8 @@ func TestTooltipPlacementMatchesBrowserFixtures(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.Name, func(t *testing.T) {
 			ui := NewUI()
-			anchor := Button("anchor", "Help").WithBounds(tc.Anchor).WithTooltip("Help").WithTooltipOptions(tc.Options)
-			if err := ui.AddTree(NewDirection("dir", tc.Direction, anchor)); err != nil {
+			anchor := idButton("anchor", "Help").WithBounds(tc.Anchor).WithTooltip("Help").WithTooltipOptions(tc.Options)
+			if err := ui.AddTree(idNewDirection("dir", tc.Direction, anchor)); err != nil {
 				t.Fatal(err)
 			}
 			ui.Viewport = Rect{W: 320, H: 300}
@@ -67,7 +67,7 @@ func TestTooltipResizeManualBoundsAndValidation(t *testing.T) {
 		t.Fatal("manual bounds were repositioned")
 	}
 	for _, options := range []TooltipOptions{{Side: "invalid"}, {Align: "invalid"}, {SideOffset: math.Inf(1)}, {AlignOffset: math.NaN()}, {CollisionPadding: -1}} {
-		err := ui.AddTree(Button("bad", "Bad").WithTooltip("Help").WithTooltipOptions(options))
+		err := ui.AddTree(idButton("bad", "Bad").WithTooltip("Help").WithTooltipOptions(options))
 		if err == nil || ui.byID["bad"] != nil {
 			t.Fatal("invalid tooltip was registered")
 		}
@@ -117,7 +117,7 @@ func TestTooltipGPUDispatchAndDismissal(t *testing.T) {
 		r, g := gpuRoutingRenderer(t, 320, 300, 1, theme)
 		ui := NewUI()
 		ui.Viewport = Rect{W: 320, H: 300}
-		if err := ui.AddTree(Button("help", "Help").WithBounds(Rect{120, 5, 80, 30}).WithTooltip("Help")); err != nil {
+		if err := ui.AddTree(idButton("help", "Help").WithBounds(Rect{120, 5, 80, 30}).WithTooltip("Help")); err != nil {
 			t.Fatal(err)
 		}
 		_ = ui.Focus("help")
@@ -138,7 +138,7 @@ func TestTooltipActivationDismissesWithoutEatingClicks(t *testing.T) {
 	for _, pointer := range []bool{false, true} {
 		ui := NewUI()
 		clicks := 0
-		button := Button("help", "Help").OnClick(func() { clicks++ }).WithBounds(Rect{20, 20, 100, 30}).WithTooltip("Help")
+		button := idButton("help", "Help").OnClick(func() { clicks++ }).WithBounds(Rect{20, 20, 100, 30}).WithTooltip("Help")
 		if err := ui.AddTree(button); err != nil {
 			t.Fatal(err)
 		}

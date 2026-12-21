@@ -24,15 +24,15 @@ func paintRoot(r *fluidui.Renderer, b fluidui.Rect) {
 }
 
 func dividerLine(id string) fluidui.Element {
-	e := fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	e := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y + b.H/2, W: b.W, H: 1}, 0, mixTone(r.Theme.Border, r.Theme.Background, .25))
-	})
+	}).ID(id)
 	return e.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(1), NoShrink: true})
 }
 
 func settingRow(id, label string, control fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true, Gap: 10, AlignItems: fluidui.AlignCenter},
-		fluidui.NewText(id+"::label", label, fluidui.TextProps{Size: 12.5, Weight: 500}).
+	return fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true, Gap: 10, AlignItems: fluidui.AlignCenter},
+		fluidui.NewText(label, fluidui.TextProps{Size: 12.5, Weight: 500}).ID(id+"::label").
 			WithFlex(fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(18), NoShrink: true}),
-		control)
+		control).ID(id)
 }

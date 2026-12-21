@@ -6,23 +6,23 @@ import (
 )
 
 func (e *Editor) pickControls() fluidui.Element {
-	pick := fluidui.NewButton(e.id+"-pick", "Pick element", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	pick := fluidui.NewButton("Pick element", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		if e.picking {
 			e.CancelPicking()
 		} else if err := e.BeginPicking(); err != nil {
 			e.fail(err)
 		}
-	}}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(32)})
-	parent := fluidui.NewButton(e.id+"-parent", "Parent", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	}}).ID(e.id + "-pick").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(32)})
+	parent := fluidui.NewButton("Parent", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		if e.attached != nil {
 			if w, ok := e.attached.app.Lookup(e.selected); ok {
 				e.SetTarget(w.Parent)
 			}
 		}
-	}}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
+	}}).ID(e.id + "-parent").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
 	parent.Widget.Tooltip = "Select the containing element"
 	e.controls["pick"], e.controls["parent"] = pick.Widget, parent.Widget
-	return fluidui.NewFlex(e.id+"-picking", fluidui.FlexStyle{Gap: 8, NoShrink: true}, pick, parent)
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, NoShrink: true}, pick, parent).ID(e.id + "-picking")
 }
 
 // BeginPicking selects the next clicked element without activating it.

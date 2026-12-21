@@ -32,26 +32,26 @@ func main() {
 	})
 
 	content := func() fluidui.Element {
-		return fluidui.FlexColumn("panel",
-			fluidui.FlexRow("head",
-				fluidui.FlexColumn("titles",
-					fluidui.Text("title", "{{.ProjectName}}").Weight(600),
-					fluidui.Text("status", "").BindText(status).Muted().FontSize(13),
+		return fluidui.FlexColumn(
+			fluidui.FlexRow(
+				fluidui.FlexColumn(
+					fluidui.Text("{{.ProjectName}}").Weight(600),
+					fluidui.Text("").BindText(status).Muted().FontSize(13),
 				).Gap(2).Grow(1),
-				fluidui.NewStatusDot("on", fluidui.StatusDotProps{Tone: fluidui.ToneSuccess, Label: "Running"}).BindVisible(running),
-				fluidui.NewStatusDot("off", fluidui.StatusDotProps{Tone: fluidui.ToneMuted, Label: "Paused"}).BindVisible(paused),
+				fluidui.NewStatusDot(fluidui.StatusDotProps{Tone: fluidui.ToneSuccess, Label: "Running"}).BindVisible(running),
+				fluidui.NewStatusDot(fluidui.StatusDotProps{Tone: fluidui.ToneMuted, Label: "Paused"}).BindVisible(paused),
 			).Align(fluidui.AlignCenter),
-			fluidui.NewSeparator("rule"),
-			fluidui.FlexRow("run-row", fluidui.Text("run-label", "Running").Grow(1), fluidui.Switch("run").BindChecked(running)).Align(fluidui.AlignCenter),
-			fluidui.FlexRow("notify-row", fluidui.Text("notify-label", "Notifications").Grow(1), fluidui.Switch("notify").BindChecked(notify)).Align(fluidui.AlignCenter),
-			fluidui.NewSeparator("rule2"),
-			fluidui.FlexRow("actions",
-				fluidui.Button("quit", "Quit").Variant(fluidui.Ghost).OnClick(app.Quit),
+			fluidui.NewSeparator(),
+			fluidui.FlexRow(fluidui.Text("Running").Grow(1), fluidui.Switch().BindChecked(running)).Align(fluidui.AlignCenter),
+			fluidui.FlexRow(fluidui.Text("Notifications").Grow(1), fluidui.Switch().BindChecked(notify)).Align(fluidui.AlignCenter),
+			fluidui.NewSeparator(),
+			fluidui.FlexRow(
+				fluidui.Button("Quit").Variant(fluidui.Ghost).OnClick(app.Quit),
 			).Justify(fluidui.JustifyEnd),
 		).Padding(16).Gap(12)
 	}
 
-	panel := app.Window.NewFluidWindow(application.FluidWindowOptions{
+	panel := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Name: "panel", Title: "{{.ProjectName}}", Width: 300, SizeToContent: true,
 		Frameless: true, AlwaysOnTop: true, Hidden: true, DisableResize: true,
 		HideOnFocusLost: true, HideOnEscape: true,

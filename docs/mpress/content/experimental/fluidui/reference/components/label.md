@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func labelExample() fluidui.Element {
-	return fluidui.NewFlex("label-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(300)},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(300)},
 		// For links the label to its control: clicking the label focuses it.
-		fluidui.NewLabel("email-label", "Email address").For("email"),
-		fluidui.NewInput("email", fluidui.InputProps{Placeholder: "name@example.com"}))
+		fluidui.NewLabel("Email address").For("email"),
+		fluidui.NewInput(fluidui.InputProps{Placeholder: "name@example.com"}).ID("email"))
 }
 ```
 
@@ -29,7 +29,7 @@ func labelExample() fluidui.Element {
 ### NewLabel
 
 ```go
-func NewLabel(id, text string) Element
+func NewLabel(text string) Element
 ```
 
 ### Element.For

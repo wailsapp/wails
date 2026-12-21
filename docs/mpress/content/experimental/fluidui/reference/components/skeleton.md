@@ -18,11 +18,11 @@ anywhere a window's tree takes one.
 ```go
 func skeletonExample() fluidui.Element {
 	// A skeleton holds the place of content that is still loading.
-	return fluidui.NewFlex("skeleton-example", fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
-		fluidui.NewSkeleton("avatar").WithWidth(fluidui.Px(48)).WithHeight(fluidui.Px(48)),
-		fluidui.NewFlex("lines", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
-			fluidui.NewSkeleton("title").WithWidth(fluidui.Px(260)).WithHeight(fluidui.Px(16)),
-			fluidui.NewSkeleton("subtitle").WithWidth(fluidui.Px(190)).WithHeight(fluidui.Px(16))))
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
+		fluidui.NewSkeleton().ID("avatar").WithWidth(fluidui.Px(48)).WithHeight(fluidui.Px(48)),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+			fluidui.NewSkeleton().WithWidth(fluidui.Px(260)).WithHeight(fluidui.Px(16)),
+			fluidui.NewSkeleton().WithWidth(fluidui.Px(190)).WithHeight(fluidui.Px(16))))
 }
 ```
 
@@ -31,7 +31,7 @@ func skeletonExample() fluidui.Element {
 ### NewSkeleton
 
 ```go
-func NewSkeleton(id string) Element
+func NewSkeleton() Element
 ```
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton`, with any name above.

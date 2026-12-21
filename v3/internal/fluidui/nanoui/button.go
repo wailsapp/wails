@@ -78,12 +78,12 @@ func NewButton(id, text string, props ButtonProps) fluidui.Element {
 	if !finitePositive(size) {
 		size = ButtonSize
 	}
-	element := fluidui.NewButton(id, text, fluidui.ButtonProps{
+	element := fluidui.NewButton(text, fluidui.ButtonProps{
 		Disabled:    props.Disabled,
 		Trigger:     props.Trigger,
 		CloseTarget: props.CloseTarget,
 		OnClick:     props.OnClick,
-	})
+	}).ID(id)
 	element.Widget.Size = size
 	element.Widget.Weight = ButtonFontWeight
 	element.Widget.Icons.Leading = props.Icon

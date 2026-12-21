@@ -68,7 +68,12 @@ const typographyName = "typography"
 
 // NewTypography creates wrapped prose as a retained layout leaf. BindText shows a Ref,
 // and Tone recolours it. Use an Input or Textarea when users need editing and selection.
-func NewTypography(id, text string, props TypographyProps) Element {
+func NewTypography(text string, props TypographyProps) Element {
+	return idNewTypography(placeholderID(), text, props)
+}
+
+// idNewTypography is NewTypography with the ID it is given.
+func idNewTypography(id, text string, props TypographyProps) Element {
 	size, line, weight := typographyMetrics(props.Style)
 	return newTypography(id, text, props, size, line, weight)
 }
@@ -254,7 +259,12 @@ type directionContext struct{ direction Direction }
 // NewDirection sets inherited visual flow and logical alignment. It preserves
 // caller-owned widgets/styles; effective styles are derived during layout.
 // Nested direction containers override their parent's direction.
-func NewDirection(id string, direction Direction, children ...Element) Element {
+func NewDirection(direction Direction, children ...Element) Element {
+	return idNewDirection(placeholderID(), direction, children...)
+}
+
+// idNewDirection is NewDirection with the ID it is given.
+func idNewDirection(id string, direction Direction, children ...Element) Element {
 	root := Element{Widget: &Widget{ID: id, Kind: FlexKind, Flex: &FlexStyle{Direction: Column, Gap: 12}}, Children: children}
 	if direction == "" {
 		direction = LeftToRight

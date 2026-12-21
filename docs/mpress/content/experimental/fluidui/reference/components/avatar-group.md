@@ -22,10 +22,10 @@ func avatarGroupExample() fluidui.Element {
 		{Name: "Jon Reyes", Fallback: "JR"}, {Name: "Sam Ortiz", Fallback: "SO"},
 		{Name: "Priya Nair", Fallback: "PN"}, {Name: "Tom Berg", Fallback: "TB"},
 	}
-	return fluidui.NewFlex("avatar-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
 		// Max counts the overflow circle, so six people with Max 4 show three and "+3".
-		fluidui.NewAvatarGroup("team", fluidui.AvatarGroupProps{Label: "Design team", Max: 4, Size: 40}, people...),
-		fluidui.NewAvatarGroup("row", fluidui.AvatarGroupProps{Label: "Reviewers", Layout: fluidui.AvatarGroupRow, Size: 40}, people[:3]...))
+		fluidui.NewAvatarGroup(fluidui.AvatarGroupProps{Label: "Design team", Max: 4, Size: 40}, people...),
+		fluidui.NewAvatarGroup(fluidui.AvatarGroupProps{Label: "Reviewers", Layout: fluidui.AvatarGroupRow, Size: 40}, people[:3]...))
 }
 ```
 
@@ -34,7 +34,7 @@ func avatarGroupExample() fluidui.Element {
 ### NewAvatarGroup
 
 ```go
-func NewAvatarGroup(id string, props AvatarGroupProps, members ...AvatarMember) Element
+func NewAvatarGroup(props AvatarGroupProps, members ...AvatarMember) Element
 ```
 
 NewAvatarGroup composes retained NewAvatar widgets in a flex row and adds a focusable overflow button when members exceed Max. The group exposes a labelled group node, each rendered avatar exposes its member name, and the overflow button is a keyboard-operable button whose accessible label and tooltip list the hidden members and their count.

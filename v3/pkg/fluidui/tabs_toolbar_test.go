@@ -5,7 +5,7 @@ import "testing"
 func TestTabsCarryAToolbarAfterTheirTabs(t *testing.T) {
 	app := NewUI()
 	ran := false
-	tabs := Tabs("t").Tab("a", "Threads").Tab("b", "Console").TabsToolbar(Button("resume", "Resume").OnClick(func() { ran = true }).Size(80, 28)).WithBounds(Rect{W: 600, H: 200})
+	tabs := idTabs("t").Tab("a", "Threads").Tab("b", "Console").TabsToolbar(idButton("resume", "Resume").OnClick(func() { ran = true }).Size(80, 28)).WithBounds(Rect{W: 600, H: 200})
 	if err := app.AddTree(tabs); err != nil {
 		t.Fatal(err)
 	}

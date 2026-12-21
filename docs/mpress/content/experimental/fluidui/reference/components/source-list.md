@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func sourceListExample() fluidui.Element {
-	status := fluidui.NewText("source-status", "Recents", fluidui.TextProps{})
+	status := fluidui.NewText("Recents", fluidui.TextProps{})
 	list, err := fluidui.NewSourceList("places", fluidui.SourceListProps{
 		Sections: []fluidui.SourceListSection{
 			{Title: "Favourites", Items: []fluidui.SourceListItem{
@@ -34,11 +34,11 @@ func sourceListExample() fluidui.Element {
 		OnSelect: func(id string) { status.Widget.Text = id },
 	})
 	if err != nil {
-		return fluidui.NewText("source-error", err.Error(), fluidui.TextProps{})
+		return fluidui.NewText(err.Error(), fluidui.TextProps{})
 	}
-	return fluidui.NewFlex("source-example", fluidui.FlexStyle{Height: fluidui.Px(260)},
+	return fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(260)},
 		list.Element,
-		fluidui.NewFlex("source-detail", fluidui.FlexStyle{Grow: 1, Padding: fluidui.AllEdges(16)}, status))
+		fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, Padding: fluidui.AllEdges(16)}, status))
 }
 ```
 

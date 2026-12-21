@@ -91,7 +91,7 @@ func imageView(t *testing.T, loader func(string) (*Bitmap, error), tree Element)
 	view := NewUI()
 	view.Viewport = Rect{W: 800, H: 600}
 	view.SetImageLoader(loader)
-	if err := view.AddTree(FlexColumn("page", tree).Size(800, 600)); err != nil {
+	if err := view.AddTree(idFlexColumn("page", tree).Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	return view
@@ -100,7 +100,7 @@ func imageView(t *testing.T, loader func(string) (*Bitmap, error), tree Element)
 func TestBoundImageKeepsItsPictureUntilTheNextHasLoaded(t *testing.T) {
 	loader := newGatedLoader()
 	source := NewProperty("a.png")
-	view := imageView(t, loader.load, NewImage("photo", ImageProps{Fit: ImageCover}).Size(120, 80).BindImage(source))
+	view := imageView(t, loader.load, idNewImage("photo", ImageProps{Fit: ImageCover}).Size(120, 80).BindImage(source))
 	photo := view.byID["photo"]
 	if photo.Image != nil || photo.ImageSource != "a.png" {
 		t.Fatalf("before loading: image %v, source %q", photo.Image, photo.ImageSource)
@@ -155,10 +155,10 @@ func TestImageSourcesLoadOnceAndOffTheUIThread(t *testing.T) {
 	for _, source := range []string{"one.png", "two.png"} {
 		loader.release(source)
 	}
-	view := imageView(t, loader.load, FlexColumn("pictures",
-		NewImage("a", ImageProps{Source: "one.png"}),
-		NewImage("b", ImageProps{Source: "one.png"}),
-		NewAvatar("c", AvatarProps{Fallback: "AL", Source: "two.png"}),
+	view := imageView(t, loader.load, idFlexColumn("pictures",
+		idNewImage("a", ImageProps{Source: "one.png"}),
+		idNewImage("b", ImageProps{Source: "one.png"}),
+		idNewAvatar("c", AvatarProps{Fallback: "AL", Source: "two.png"}),
 	))
 	settleImages(t, view, func() bool {
 		return view.byID["a"].Image != nil && view.byID["b"].Image != nil && view.byID["c"].Image != nil
@@ -215,7 +215,7 @@ func TestTheDefaultImageLoaderStaysInTheWorkingDirectory(t *testing.T) {
 
 func TestBindImageNeedsAnImageOrAvatar(t *testing.T) {
 	view := NewUI()
-	err := view.AddTree(Text("words", "hello").BindImage(NewProperty("a.png")))
+	err := view.AddTree(idText("words", "hello").BindImage(NewProperty("a.png")))
 	if err == nil || !strings.Contains(err.Error(), "cannot bind src") {
 		t.Fatalf("binding a text's picture: %v", err)
 	}

@@ -62,8 +62,8 @@ func checkBorealisCalendarNative(t *testing.T, dark bool, scale float64, directi
 	app.MeasureWidget = r.MeasureWidget
 	app.Motion = borealis.Skin().Motion()
 	month := time.Date(2026, time.October, 1, 0, 0, 0, 0, time.UTC)
-	calendar := fluidui.NewCalendar("calendar", fluidui.CalendarProps{Options: fluidui.CalendarOptions{Month: month, Today: month.AddDate(0, 0, 14), MinDate: month, Mode: fluidui.CalendarRange, ResetOnSelect: true, FixedWeeks: true}}).Width(fluidui.Px(280))
-	if err := app.AddTree(fluidui.NewDirection("scope", direction, calendar)); err != nil {
+	calendar := fluidui.NewCalendar(fluidui.CalendarProps{Options: fluidui.CalendarOptions{Month: month, Today: month.AddDate(0, 0, 14), MinDate: month, Mode: fluidui.CalendarRange, ResetOnSelect: true, FixedWeeks: true}}).ID("calendar").Width(fluidui.Px(280))
+	if err := app.AddTree(fluidui.NewDirection(direction, calendar).ID("scope")); err != nil {
 		t.Fatal(err)
 	}
 	frame := 0

@@ -38,7 +38,7 @@ type tableColumn struct {
 //		Total float64   `ui:"Total (GBP)"`
 //		Made  time.Time
 //	}
-//	fluidui.TableOf("orders", orders).Key(orderID).Select(current)
+//	fluidui.TableOf(orders).Key(orderID).Select(current)
 //
 // Pressing a heading sorts by that column, and again reverses it. Sorting changes
 // what is shown, never the slice. Rows are the rows of a List, in the same pool, so
@@ -47,7 +47,12 @@ type tableColumn struct {
 //
 // Where T is any, as for a store from data.OpenType, rows has to say what it holds
 // with a method RowType() reflect.Type, as a data.Rows does.
-func TableOf[T any](id string, rows Ref[[]T]) ListElement[T] {
+func TableOf[T any](rows Ref[[]T]) ListElement[T] {
+	return idTableOf[T](placeholderID(), rows)
+}
+
+// idTableOf is TableOf with the ID it is given.
+func idTableOf[T any](id string, rows Ref[[]T]) ListElement[T] {
 	list := &typedList[T]{rows: rows}
 	columns, err := tableColumns(rows)
 	if rows == nil || id == "" {
@@ -59,7 +64,7 @@ func TableOf[T any](id string, rows Ref[[]T]) ListElement[T] {
 	table := &sortedTable[T]{list: list, columns: columns, column: -1}
 	list.row, list.arrange, list.label = table.row, table.arrange, table.label
 	list.pool = newRowPool(id+"::body", list, rowPoolOptions{part: PartTableRow, role: AccessibilityTable, rowRole: AccessibilityRow, separator: true})
-	root := FlexColumn(id).Width(Percent(100)).Grow(1).Basis(Px(0)).MinHeight(Px(0))
+	root := idFlexColumn(id).Width(Percent(100)).Grow(1).Basis(Px(0)).MinHeight(Px(0))
 	list.pool.outer = root.Widget
 	root.Children = []Element{table.header(id), list.pool.element(list.connect)}
 	return ListElement[T]{root, list}
@@ -138,16 +143,16 @@ func (t *sortedTable[T]) header(id string) Element {
 	style := FlexStyle{Direction: Row, NoShrink: true, Width: Percent(100)}
 	cells := make([]Element, len(t.columns))
 	for i, column := range t.columns {
-		heading := Button(id+"::heading-"+strconv.Itoa(i), column.label).Variant(Ghost).OnClick(func() { t.sortBy(i) })
+		heading := idButton(id+"::heading-"+strconv.Itoa(i), column.label).Variant(Ghost).OnClick(func() { t.sortBy(i) })
 		heading.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityColumnHeader}
 		heading.Widget.Tooltip = "Sort by " + column.label
 		t.headings = append(t.headings, heading.Widget)
-		cells[i] = FlexRow(id+"::heading-cell-"+strconv.Itoa(i), heading).Grow(1).Basis(Px(0)).MinWidth(Px(0))
+		cells[i] = idFlexRow(id+"::heading-cell-"+strconv.Itoa(i), heading).Grow(1).Basis(Px(0)).MinWidth(Px(0))
 		if column.right {
 			cells[i].Widget.Flex.Justify = JustifyEnd
 		}
 	}
-	return NewFlex(id+"::header", style, cells...)
+	return idNewFlex(id+"::header", style, cells...)
 }
 
 func (t *sortedTable[T]) sortBy(column int) {
@@ -187,15 +192,15 @@ func (t *sortedTable[T]) row(value T) Element {
 			text = cellText(field)
 		}
 		id := strconv.Itoa(i)
-		cell := NewFlex("cell-"+id, FlexStyle{Direction: Row, Grow: 1, Basis: Px(0), MinWidth: Px(0), Padding: Edges{tableCellPaddingY, tableCellPaddingX, tableCellPaddingY, tableCellPaddingX}},
-			NewText("text-"+id, text, TextProps{Truncate: true}))
+		cell := idNewFlex("cell-"+id, FlexStyle{Direction: Row, Grow: 1, Basis: Px(0), MinWidth: Px(0), Padding: Edges{tableCellPaddingY, tableCellPaddingX, tableCellPaddingY, tableCellPaddingX}},
+			idNewText("text-"+id, text, TextProps{Truncate: true}))
 		cell.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityCell}
 		if column.right {
 			cell.Widget.Flex.Justify = JustifyEnd
 		}
 		cells[i] = cell
 	}
-	return FlexRow("row", cells...).Width(Percent(100))
+	return idFlexRow("row", cells...).Width(Percent(100))
 }
 
 func (t *sortedTable[T]) label(value T) string {

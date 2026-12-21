@@ -14,7 +14,7 @@ func TestMenuPointerTakesPriorityOverUnderlyingLabel(t *testing.T) {
 				addWidget(t, app, menu)
 				checkbox := &Widget{ID: "under", Kind: CheckboxKind, Bounds: Rect{300, 20, 16, 16}}
 				addWidget(t, app, checkbox)
-				label := NewLabel("under-label", "Underlying control").For(checkbox.ID)
+				label := idNewLabel("under-label", "Underlying control").For(checkbox.ID)
 				if err := app.AddTree(label); err != nil {
 					t.Fatal(err)
 				}
@@ -97,7 +97,7 @@ func TestPopoverOverALinkedLabelTakesThePress(t *testing.T) {
 	app := NewUI()
 	addWidget(t, app, &Widget{ID: "dialog", Kind: DialogKind, Bounds: Rect{0, 0, 400, 300}})
 	addWidget(t, app, &Widget{ID: "switch", Parent: "dialog", Kind: SwitchKind, Bounds: Rect{340, 100, 40, 24}})
-	label := NewLabel("label", "Values beside the code").For("switch")
+	label := idNewLabel("label", "Values beside the code").For("switch")
 	label.Widget.Parent, label.Widget.Bounds = "dialog", Rect{20, 100, 300, 24}
 	if err := app.AddTree(label); err != nil {
 		t.Fatal(err)

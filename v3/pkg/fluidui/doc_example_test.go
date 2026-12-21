@@ -11,16 +11,16 @@ import (
 // of window.Content returns.
 func Example() {
 	var toasts *fluidui.Toaster
-	screen := fluidui.FlexColumn("root",
-		fluidui.Text("title", "Notes").FontSize(24).Weight(600),
-		fluidui.Textarea("note").Placeholder("Write something").Fluid().Grow(1),
-		fluidui.Button("save", "Save").OnClick(func() {
+	screen := fluidui.FlexColumn(
+		fluidui.Text("Notes").ID("title").FontSize(24).Weight(600),
+		fluidui.Textarea().ID("note").Placeholder("Write something").Fluid().Grow(1),
+		fluidui.Button("Save").ID("save").OnClick(func() {
 			if _, err := toasts.Add(fluidui.ToastOptions{Title: "Saved"}); err != nil {
 				fmt.Println(err)
 			}
 		}),
-		fluidui.NewToaster("toasts", fluidui.ToasterOptions{}).Into(&toasts),
-	).Padding(24).Gap(12).Size(640, 480)
+		fluidui.NewToaster(fluidui.ToasterOptions{}).ID("toasts").Into(&toasts),
+	).ID("root").Padding(24).Gap(12).Size(640, 480)
 
 	app := fluidui.NewUI()
 	if err := app.AddTree(screen); err != nil {
@@ -41,7 +41,7 @@ func Example() {
 func ExampleElement_Into() {
 	var table *fluidui.DataTable
 	columns := []fluidui.DataTableColumn{{ID: "name"}}
-	orders := fluidui.NewDataTable("orders", fluidui.DataTableOptions{Columns: columns}).Into(&table)
+	orders := fluidui.NewDataTable(fluidui.DataTableOptions{Columns: columns}).ID("orders").Into(&table)
 
 	app := fluidui.NewUI()
 	if err := app.AddTree(orders); err != nil {
@@ -56,7 +56,7 @@ func ExampleElement_Into() {
 
 // Highlighting takes a language from pkg/fluidui/syntax.
 func ExampleNewTextView() {
-	source := fluidui.NewTextView("source", fluidui.TextViewOptions{Text: "package main\n", Language: syntax.Go, LineNumbers: true}).Size(400, 200)
+	source := fluidui.NewTextView(fluidui.TextViewOptions{Text: "package main\n", Language: syntax.Go, LineNumbers: true}).ID("source").Size(400, 200)
 	fmt.Println(source.Err())
 	// Output: <nil>
 }

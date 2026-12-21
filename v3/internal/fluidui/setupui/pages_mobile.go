@@ -17,7 +17,7 @@ func (a *App) mobileOptionsPage() fluidui.Element {
 		})
 	}
 	return centred("mobile-options",
-		fluidui.FlexRow("mobile-icons", glyph("mobile-apple", applePath), glyph("mobile-android", androidPath)).Gap(32),
+		fluidui.FlexRow(glyph("mobile-apple", applePath), glyph("mobile-android", androidPath)).ID("mobile-icons").Gap(32),
 		gap("mobile-icons-gap", 32),
 		title("mobile-title", "Compile to mobile?"),
 		gap("mobile-title-gap", 8),
@@ -81,16 +81,16 @@ func (a *App) mobileDepsPage() fluidui.Element {
 	checking := fluidui.Computed2(iosOffMac, deps, func(off bool, list []setupwizard.DependencyStatus) bool { return !off && len(list) == 0 })
 	listVisible := fluidui.Computed2(iosOffMac, deps, func(off bool, list []setupwizard.DependencyStatus) bool { return !off && len(list) > 0 })
 
-	tabs := fluidui.FlexRow("mobile-tabs",
+	tabs := fluidui.FlexRow(
 		a.mobileTabButton("mobile-tab-ios", "iOS", "ios", applePath),
 		a.mobileTabButton("mobile-tab-android", "Android", "android", androidPath),
-	).Gap(8)
+	).ID("mobile-tabs").Gap(8)
 	rows := slots("mobile-dep", deps, 10, a.mobileDepRow)
-	panel := fluidui.FlexColumn("mobile-panel",
-		fluidui.Text("mobile-ios-off-mac", "iOS apps can only be built on macOS with Xcode. You can still target Android from this machine.").FontSize(14).Muted().BindVisible(iosOffMac),
-		fluidui.Text("mobile-checking", "Checking your toolchain…").FontSize(14).Muted().BindVisible(checking),
-		fluidui.FlexColumn("mobile-dep-list", rows...).BindVisible(listVisible),
-	).Padding(16).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted))
+	panel := fluidui.FlexColumn(
+		fluidui.Text("iOS apps can only be built on macOS with Xcode. You can still target Android from this machine.").ID("mobile-ios-off-mac").FontSize(14).Muted().BindVisible(iosOffMac),
+		fluidui.Text("Checking your toolchain…").ID("mobile-checking").FontSize(14).Muted().BindVisible(checking),
+		fluidui.FlexColumn(rows...).ID("mobile-dep-list").BindVisible(listVisible),
+	).ID("mobile-panel").Padding(16).Radius(8).Background(fluidui.Solid(fluidui.ColorMuted))
 
 	recheck := a.do(a.refreshMobile)
 	proceed := a.do(func() { a.navigate(stepProjects) })
@@ -118,14 +118,14 @@ func (a *App) mobileDepsPage() fluidui.Element {
 	})
 	return a.pageTemplate("mobile-deps", "Mobile toolchain",
 		subtitle("mobile-deps-sub", "Configure each platform. Targets the iOS Simulator and Android Emulator — no signing certificates required."),
-		fluidui.FlexColumn("mobile-deps-content", tabs, gap("mobile-tabs-gap", 16), panel),
+		fluidui.FlexColumn(tabs, gap("mobile-tabs-gap", 16), panel).ID("mobile-deps-content"),
 		actions("mobile-deps-actions", []fluidui.Element{a.backButton("mobile-deps-back"), primary}, secondary, 6),
 	)
 }
 
 // mobileTabButton is one of the platform tabs.
 func (a *App) mobileTabButton(id, label, value, glyph string) fluidui.Element {
-	b := fluidui.Button(id, label).Height(fluidui.Px(40)).Grow(1).OnClick(func() { a.mobileTab.Set(value) })
+	b := fluidui.Button(label).ID(id).Height(fluidui.Px(40)).Grow(1).OnClick(func() { a.mobileTab.Set(value) })
 	b.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {
 		selected := a.mobileTab.Get() == value
 		bounds := w.Bounds
@@ -171,13 +171,13 @@ func (a *App) mobileDepRow(id string, dep fluidui.Ref[setupwizard.DependencyStat
 			_ = r.DrawIcon(b.Inset(4), lucide.X, fluidui.IconOptions{Color: ink, StrokeWidth: 3})
 		}
 	}).Margin(2, 0, 0, 0)
-	name := fluidui.FlexRow(id+"-name",
+	name := fluidui.FlexRow(
 		text(id+"-name-text", dep, func(d setupwizard.DependencyStatus) string { return d.Name }).FontSize(14).Weight(500),
 		text(id+"-version", dep, func(d setupwizard.DependencyStatus) string { return " · " + d.Version }).FontSize(14).Color(gray400).
 			BindVisible(fluidui.Computed(dep, func(d setupwizard.DependencyStatus) bool { return d.Status == "installed" && d.Version != "" })),
-		fluidui.Text(id+"-optional", " · optional").FontSize(14).Color(gray400).
+		fluidui.Text(" · optional").ID(id+"-optional").FontSize(14).Color(gray400).
 			BindVisible(fluidui.Computed(dep, func(d setupwizard.DependencyStatus) bool { return !d.Required })),
-	)
+	).ID(id + "-name")
 	copied := fluidui.NewProperty(false)
 	config := fluidui.Computed(dep, func(d setupwizard.DependencyStatus) string { return d.ConfigCommand })
 	var copies atomic.Uint64
@@ -197,11 +197,11 @@ func (a *App) mobileDepRow(id string, dep fluidui.Ref[setupwizard.DependencyStat
 			}
 		})
 	}))
-	configRow := fluidui.FlexRow(id+"-config",
-		fluidui.Text(id+"-config-text", "").BindText(config).FontSize(11).WithFontFamily(fluidui.MonospaceFont).
+	configRow := fluidui.FlexRow(
+		fluidui.Text("").ID(id+"-config-text").BindText(config).FontSize(11).WithFontFamily(fluidui.MonospaceFont).
 			Padding(6, 10).Radius(4).Background(fluidui.Solid(fluidui.ColorMuted)).Grow(1),
 		copyConfig,
-	).Gap(8).Align(fluidui.AlignCenter).Margin(6, 0, 0, 0).BindVisible(fluidui.Computed(config, func(c string) bool { return c != "" }))
+	).ID(id+"-config").Gap(8).Align(fluidui.AlignCenter).Margin(6, 0, 0, 0).BindVisible(fluidui.Computed(config, func(c string) bool { return c != "" }))
 	help := iconButton(id+"-help", "Install instructions", styleTextBlue, nil, icon(lucide.ExternalLink)).
 		BindText(fluidui.Computed(dep, func(d setupwizard.DependencyStatus) string {
 			if d.HelpLabel != "" {
@@ -229,15 +229,15 @@ func (a *App) mobileDepRow(id string, dep fluidui.Ref[setupwizard.DependencyStat
 			a.refreshMobile()
 			a.mobileBusy.Set("")
 		}))
-	return fluidui.FlexRow(id,
+	return fluidui.FlexRow(
 		status,
-		fluidui.FlexColumn(id+"-text",
+		fluidui.FlexColumn(
 			name,
 			text(id+"-message", dep, func(d setupwizard.DependencyStatus) string { return d.Message }).FontSize(12).Muted().
 				BindVisible(fluidui.Computed(dep, func(d setupwizard.DependencyStatus) bool { return d.Message != "" })),
 			configRow,
 			help,
-		).Gap(2).Grow(1).MinWidth(fluidui.Px(0)),
+		).ID(id+"-text").Gap(2).Grow(1).MinWidth(fluidui.Px(0)),
 		install,
-	).Gap(12).Padding(10, 0)
+	).ID(id).Gap(12).Padding(10, 0)
 }

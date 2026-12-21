@@ -9,7 +9,7 @@ func TestNumberInputCommitAppliesTheDraft(t *testing.T) {
 	low, high := -100., 100.
 	got := 0.
 	var field *NumberInput
-	view := testUI(t, NewNumberInput("amount", NumberInputOptions{Min: &low, Max: &high, OnChange: func(v NumberValue) { got = v.Number }}).Into(&field))
+	view := testUI(t, idNewNumberInput("amount", NumberInputOptions{Min: &low, Max: &high, OnChange: func(v NumberValue) { got = v.Number }}).Into(&field))
 	if !field.Commit() {
 		t.Fatal("a field that is not being edited refused to commit")
 	}

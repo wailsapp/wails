@@ -11,15 +11,15 @@ func scenePages(t *testing.T, scene SceneTransition) (*UI, *Nav) {
 	t.Helper()
 	nav := NewNav("home")
 	page := func(id, title string, card Element) Element {
-		return FlexColumn(id+"-body",
-			Text(id+"-title", title).FontSize(24),
+		return idFlexColumn(id+"-body",
+			idText(id+"-title", title).FontSize(24),
 			card,
-			Text(id+"-only-"+id, "only here"),
+			idText(id+"-only-"+id, "only here"),
 		).Gap(12).Padding(16)
 	}
-	view := mountTree(t, Pages("pages", nav).Scene(scene).
-		Page("home", page("home", "Home", Card("summary", Text("summary-text", "3 projects")).Width(Px(200)).Height(Px(80)).SceneKey("projects"))).
-		Page("projects", page("projects", "Projects", Card("header", Text("header-text", "All projects")).Width(Px(600)).Height(Px(160)).SceneKey("projects"))))
+	view := mountTree(t, idPages("pages", nav).Scene(scene).
+		Page("home", page("home", "Home", idCard("summary", idText("summary-text", "3 projects")).Width(Px(200)).Height(Px(80)).SceneKey("projects"))).
+		Page("projects", page("projects", "Projects", idCard("header", idText("header-text", "All projects")).Width(Px(600)).Height(Px(160)).SceneKey("projects"))))
 	laidOut(t, view)
 	return view, nav
 }
@@ -58,9 +58,9 @@ func TestSceneSuggestsPairsByKeyAndName(t *testing.T) {
 func TestAPairCarriesWhatIsInsideIt(t *testing.T) {
 	nav := NewNav("a")
 	page := func(p string) Element {
-		return FlexColumn(p+"-body", Text(p+"-title", "T"), Card(p+"-card", Text(p+"-card-text", "x")))
+		return idFlexColumn(p+"-body", idText(p+"-title", "T"), idCard(p+"-card", idText(p+"-card-text", "x")))
 	}
-	view := mountTree(t, Pages("p", nav).Page("a", page("a")).Page("b", page("b")))
+	view := mountTree(t, idPages("p", nav).Page("a", page("a")).Page("b", page("b")))
 	laidOut(t, view)
 	got := map[string]string{}
 	for _, l := range view.SuggestSceneLinks("p::a", "p::b") {
@@ -73,9 +73,9 @@ func TestAPairCarriesWhatIsInsideIt(t *testing.T) {
 
 func TestSceneNeverPairsDifferentKinds(t *testing.T) {
 	nav := NewNav("a")
-	view := mountTree(t, Pages("p", nav).
-		Page("a", Text("a-title", "Title")).
-		Page("b", Button("b-title", "Title")))
+	view := mountTree(t, idPages("p", nav).
+		Page("a", idText("a-title", "Title")).
+		Page("b", idButton("b-title", "Title")))
 	laidOut(t, view)
 	if links := view.SuggestSceneLinks("p::a", "p::b"); len(links) != 0 {
 		t.Fatalf("a text and a button are not the same component: %+v", links)
@@ -191,7 +191,7 @@ func TestReducedMotionChangesPageAtOnce(t *testing.T) {
 
 func TestPagesWithNoSceneChangeAtOnce(t *testing.T) {
 	nav := NewNav("a")
-	view := mountTree(t, Pages("p", nav).Page("a", Text("a-t", "A")).Page("b", Text("b-t", "B")))
+	view := mountTree(t, idPages("p", nav).Page("a", idText("a-t", "A")).Page("b", idText("b-t", "B")))
 	laidOut(t, view)
 	nav.Set("b")
 	settleLayout(t, view)
@@ -310,7 +310,7 @@ func TestAReplacedContainerEndsItsScene(t *testing.T) {
 		t.Fatal(err)
 	}
 	fresh := NewNav("home")
-	if err := view.AddTree(Pages("pages", fresh).Page("home", Text("again", "x")).Page("projects", Text("other", "y"))); err != nil {
+	if err := view.AddTree(idPages("pages", fresh).Page("home", idText("again", "x")).Page("projects", idText("other", "y"))); err != nil {
 		t.Fatal(err)
 	}
 	settleLayout(t, view)
@@ -343,9 +343,9 @@ func TestASceneStartsOnTheFrameThatFirstDrawsIt(t *testing.T) {
 func TestTheIncomingPageTakesClicksMidScene(t *testing.T) {
 	nav := NewNav("a")
 	pressed := ""
-	view := mountTree(t, Pages("p", nav).Scene(SceneTransition{Effect: TransitionFade, Timing: Transition{Duration: 1, Easing: EaseLinear}}).
-		Page("a", FlexColumn("a-body", Button("a-go", "Go").OnClick(func() { pressed = "a" }), Button("a-only", "Only A").OnClick(func() { pressed = "a-only" })).Gap(8)).
-		Page("b", FlexColumn("b-body", Button("b-go", "Go").Width(Px(300)).OnClick(func() { pressed = "b" }), Button("b-only", "Only B").OnClick(func() { pressed = "b-only" })).Gap(8)))
+	view := mountTree(t, idPages("p", nav).Scene(SceneTransition{Effect: TransitionFade, Timing: Transition{Duration: 1, Easing: EaseLinear}}).
+		Page("a", idFlexColumn("a-body", idButton("a-go", "Go").OnClick(func() { pressed = "a" }), idButton("a-only", "Only A").OnClick(func() { pressed = "a-only" })).Gap(8)).
+		Page("b", idFlexColumn("b-body", idButton("b-go", "Go").Width(Px(300)).OnClick(func() { pressed = "b" }), idButton("b-only", "Only B").OnClick(func() { pressed = "b-only" })).Gap(8)))
 	laidOut(t, view)
 	nav.Set("b")
 	settleLayout(t, view)
@@ -415,7 +415,7 @@ func TestAHeldSceneLetsTheWindowSleep(t *testing.T) {
 
 func TestKeysDoNotFollowAPageThatIsLeaving(t *testing.T) {
 	nav := NewNav("a")
-	view := mountTree(t, Pages("p", nav).Scene(SceneTransition{}).Page("a", Input("a-field")).Page("b", Input("b-field")))
+	view := mountTree(t, idPages("p", nav).Scene(SceneTransition{}).Page("a", idInput("a-field")).Page("b", idInput("b-field")))
 	laidOut(t, view)
 	if err := view.Focus("a-field"); err != nil {
 		t.Fatal(err)

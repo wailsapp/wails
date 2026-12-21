@@ -189,8 +189,8 @@ func TestResizableSemanticLabelsAndActiveDrag(t *testing.T) {
 
 func TestResizableSemanticScrollRevealUsesGenericRequest(t *testing.T) {
 	app := NewUI()
-	split := NewResizable("split", ResizableProps{}, FlexColumn("a"), FlexColumn("b")).WithBounds(Rect{Y: 400, W: 280, H: 120})
-	scroll := NewScrollArea("scroll", ScrollAreaProps{ContentHeight: 600}, split).WithBounds(Rect{W: 300, H: 160})
+	split := idNewResizable("split", ResizableProps{}, idFlexColumn("a"), idFlexColumn("b")).WithBounds(Rect{Y: 400, W: 280, H: 120})
+	scroll := idNewScrollArea("scroll", ScrollAreaProps{ContentHeight: 600}, split).WithBounds(Rect{W: 300, H: 160})
 	if err := app.AddTree(scroll); err != nil {
 		t.Fatal(err)
 	}

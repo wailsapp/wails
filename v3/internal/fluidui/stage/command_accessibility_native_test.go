@@ -42,16 +42,16 @@ func checkCommandAccessibilityNative(t *testing.T, dark bool, scale float64, wid
 	app := fluidui.NewUI()
 	app.ReducedMotion = true
 	app.MeasureWidget = r.MeasureWidget
-	status := fluidui.Text("status", "Ready").Height(fluidui.Px(24))
+	status := fluidui.Text("Ready").ID("status").Height(fluidui.Px(24))
 	var commits []fluidui.CommandSelection
-	command := fluidui.NewCommand("commands", fluidui.CommandProps{Options: fluidui.CommandOptions{
+	command := fluidui.NewCommand(fluidui.CommandProps{Options: fluidui.CommandOptions{
 		Groups: []fluidui.CommandGroup{{ID: "files", Heading: "Files"}, {ID: "settings", Heading: "Settings"}},
 		Items:  []fluidui.CommandItem{{ID: "open", Text: "Open", Group: "files"}, {ID: "save", Text: "Save", Group: "files"}, {ID: "disabled", Text: "Unavailable", Group: "files", Disabled: true}, {ID: "preferences", Text: "Preferences", Group: "settings"}, {ID: "profile", Text: "Profile", Group: "settings"}},
 	}, OnSelect: func(selection fluidui.CommandSelection) {
 		commits = append(commits, selection)
 		status.Widget.Text = "Ran " + selection.ID
-	}}).Width(fluidui.Percent(100)).Height(fluidui.Px(144))
-	if err := app.AddTree(fluidui.FlexColumn("stage", command, fluidui.Button("after", "After").Height(fluidui.Px(24)), status).Gap(8).Padding(12).Width(fluidui.Px(float64(width)))); err != nil {
+	}}).ID("commands").Width(fluidui.Percent(100)).Height(fluidui.Px(144))
+	if err := app.AddTree(fluidui.FlexColumn(command, fluidui.Button("After").ID("after").Height(fluidui.Px(24)), status).ID("stage").Gap(8).Padding(12).Width(fluidui.Px(float64(width)))); err != nil {
 		t.Fatal(err)
 	}
 	find := func(id string) fluidui.AccessibilityNode {

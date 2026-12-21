@@ -10,10 +10,10 @@ import (
 )
 
 func inputExample() fluidui.Element {
-	greeting := fluidui.NewText("greeting", "Hello, stranger!", fluidui.TextProps{})
-	return fluidui.NewFlex("input-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(320)},
-		fluidui.NewLabel("name-label", "Your name").For("name"),
-		fluidui.NewInput("name", fluidui.InputProps{
+	greeting := fluidui.NewText("Hello, stranger!", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(320)},
+		fluidui.NewLabel("Your name").For("name"),
+		fluidui.NewInput(fluidui.InputProps{
 			Placeholder: "Ada Lovelace",
 			OnChange: func(name string) {
 				if name == "" {
@@ -21,22 +21,22 @@ func inputExample() fluidui.Element {
 				}
 				greeting.Widget.Text = "Hello, " + name + "!"
 			},
-		}),
+		}).ID("name"),
 		greeting,
-		fluidui.NewLabel("email-label", "Email").For("email"),
+		fluidui.NewLabel("Email").For("email"),
 		// Invalid marks the value as wrong with a red outline.
-		fluidui.NewInput("email", fluidui.InputProps{Value: "ada@example", Invalid: true}))
+		fluidui.NewInput(fluidui.InputProps{Value: "ada@example", Invalid: true}).ID("email"))
 }
 
 func inputGroupExample() fluidui.Element {
-	status := fluidui.NewText("address-status", "Type an address", fluidui.TextProps{})
-	return fluidui.NewFlex("input-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(380)},
-		fluidui.NewInputGroup("address",
-			fluidui.NewInputGroupAddon("address-start", fluidui.InputGroupAddonOptions{},
-				fluidui.NewInputGroupText("scheme", "https://")),
-			fluidui.NewInput("address-input", fluidui.InputProps{Placeholder: "example.com"}),
-			fluidui.NewInputGroupAddon("address-end", fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd},
-				fluidui.NewInputGroupButton("go", "Go", fluidui.InputGroupButtonProps{ButtonProps: fluidui.ButtonProps{
+	status := fluidui.NewText("Type an address", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(380)},
+		fluidui.NewInputGroup(
+			fluidui.NewInputGroupAddon(fluidui.InputGroupAddonOptions{},
+				fluidui.NewInputGroupText("https://")),
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "example.com"}),
+			fluidui.NewInputGroupAddon(fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd},
+				fluidui.NewInputGroupButton("Go", fluidui.InputGroupButtonProps{ButtonProps: fluidui.ButtonProps{
 					Variant: fluidui.Secondary,
 					OnClick: func() { status.Widget.Text = "Address submitted" },
 				}}))),
@@ -44,23 +44,23 @@ func inputGroupExample() fluidui.Element {
 }
 
 func textareaExample() fluidui.Element {
-	count := fluidui.NewText("message-count", "0 characters", fluidui.TextProps{})
-	return fluidui.NewFlex("textarea-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(380)},
-		fluidui.NewLabel("message-label", "Message").For("message"),
-		fluidui.NewTextarea("message", fluidui.TextareaProps{
+	count := fluidui.NewText("0 characters", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(380)},
+		fluidui.NewLabel("Message").For("message"),
+		fluidui.NewTextarea(fluidui.TextareaProps{
 			Placeholder: "Tell us what you think",
 			Resizable:   true,
 			OnChange: func(text string) {
 				count.Widget.Text = fmt.Sprintf("%d characters", len([]rune(text)))
 			},
-		}).WithHeight(fluidui.Px(110)),
+		}).ID("message").WithHeight(fluidui.Px(110)),
 		count)
 }
 
 func numberInputExample() fluidui.Element {
-	status := fluidui.NewText("width-status", "Width: 240px", fluidui.TextProps{})
-	return fluidui.NewFlex("number-input-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(240)},
-		fluidui.NewNumberInput("width", fluidui.NumberInputOptions{
+	status := fluidui.NewText("Width: 240px", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(240)},
+		fluidui.NewNumberInput(fluidui.NumberInputOptions{
 			Label: "Width",
 			Value: fluidui.NumberValue{Number: 240, Unit: "px"},
 			Units: []fluidui.NumberUnit{
@@ -72,7 +72,7 @@ func numberInputExample() fluidui.Element {
 			Min:      fluidui.NumberLimit(0),
 			OnCommit: func(v fluidui.NumberValue) { status.Widget.Text = "Width: " + v.String() },
 		}),
-		fluidui.NewNumberInput("duration", fluidui.NumberInputOptions{
+		fluidui.NewNumberInput(fluidui.NumberInputOptions{
 			Label:  "Duration",
 			Value:  fluidui.NumberValue{Number: 0.3},
 			Suffix: "s",
@@ -84,11 +84,11 @@ func numberInputExample() fluidui.Element {
 
 func searchFieldExample() fluidui.Element {
 	files := []string{"README.md", "main.go", "main_test.go", "go.mod", "ui.go"}
-	status := fluidui.NewText("search-status", "5 files", fluidui.TextProps{})
+	status := fluidui.NewText("5 files", fluidui.TextProps{})
 	var matches []string
 	step := 0
-	return fluidui.NewFlex("search-field-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(340)},
-		fluidui.NewSearchField("search", fluidui.SearchFieldProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(340)},
+		fluidui.NewSearchField(fluidui.SearchFieldProps{
 			Placeholder: "Find a file",
 			OnChange: func(query string) {
 				matches, step = nil, 0
@@ -116,9 +116,9 @@ func searchFieldExample() fluidui.Element {
 }
 
 func inputOTPExample() fluidui.Element {
-	status := fluidui.NewText("code-status", "Enter the six-digit code", fluidui.TextProps{})
-	return fluidui.NewFlex("input-otp-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewInputOTP("code", fluidui.InputOTPProps{
+	status := fluidui.NewText("Enter the six-digit code", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewInputOTP(fluidui.InputOTPProps{
 			Value: "428",
 			Options: fluidui.InputOTPOptions{
 				Groups:     []int{3, 3},
@@ -130,27 +130,27 @@ func inputOTPExample() fluidui.Element {
 }
 
 func checkboxExample() fluidui.Element {
-	next := fluidui.NewButton("continue", "Continue", fluidui.ButtonProps{Disabled: true})
-	return fluidui.NewFlex("checkbox-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewFlex("terms-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-			fluidui.NewCheckbox("terms", fluidui.CheckboxProps{
+	next := fluidui.NewButton("Continue", fluidui.ButtonProps{Disabled: true})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+			fluidui.NewCheckbox(fluidui.CheckboxProps{
 				OnChange: func(accepted bool) { next.Widget.Disabled = !accepted },
-			}),
-			fluidui.NewLabel("terms-label", "Accept the terms and conditions").For("terms")),
-		fluidui.NewFlex("news-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-			fluidui.NewCheckbox("news", fluidui.CheckboxProps{Checked: true}),
-			fluidui.NewLabel("news-label", "Send me product news").For("news")),
-		fluidui.NewFlex("some-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-			fluidui.NewCheckbox("some", fluidui.CheckboxProps{Indeterminate: true}),
-			fluidui.NewLabel("some-label", "Select all (some chosen)").For("some")),
+			}).ID("terms"),
+			fluidui.NewLabel("Accept the terms and conditions").For("terms")),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+			fluidui.NewCheckbox(fluidui.CheckboxProps{Checked: true}).ID("news"),
+			fluidui.NewLabel("Send me product news").For("news")),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+			fluidui.NewCheckbox(fluidui.CheckboxProps{Indeterminate: true}).ID("some"),
+			fluidui.NewLabel("Select all (some chosen)").For("some")),
 		next)
 }
 
 func switchExample() fluidui.Element {
-	status := fluidui.NewText("airplane-status", "Airplane mode is off", fluidui.TextProps{})
-	return fluidui.NewFlex("switch-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewFlex("airplane-row", fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
-			fluidui.NewSwitch("airplane", fluidui.SwitchProps{
+	status := fluidui.NewText("Airplane mode is off", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
+			fluidui.NewSwitch(fluidui.SwitchProps{
 				OnChange: func(on bool) {
 					if on {
 						status.Widget.Text = "Airplane mode is on"
@@ -158,18 +158,18 @@ func switchExample() fluidui.Element {
 						status.Widget.Text = "Airplane mode is off"
 					}
 				},
-			}),
-			fluidui.NewLabel("airplane-label", "Airplane mode").For("airplane")),
+			}).ID("airplane"),
+			fluidui.NewLabel("Airplane mode").For("airplane")),
 		status,
-		fluidui.NewFlex("wifi-row", fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
-			fluidui.NewSwitch("wifi", fluidui.SwitchProps{Checked: true}),
-			fluidui.NewLabel("wifi-label", "Wi-Fi").For("wifi")))
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
+			fluidui.NewSwitch(fluidui.SwitchProps{Checked: true}).ID("wifi"),
+			fluidui.NewLabel("Wi-Fi").For("wifi")))
 }
 
 func radioGroupExample() fluidui.Element {
-	status := fluidui.NewText("plan-status", "Plan: Starter", fluidui.TextProps{})
-	return fluidui.NewFlex("radio-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewRadioGroup("plan", fluidui.RadioGroupProps{
+	status := fluidui.NewText("Plan: Starter", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewRadioGroup(fluidui.RadioGroupProps{
 			Value: "starter",
 			Options: []fluidui.Choice{
 				{Value: "starter", Text: "Starter"},
@@ -178,14 +178,14 @@ func radioGroupExample() fluidui.Element {
 				{Value: "enterprise", Text: "Enterprise", Disabled: true},
 			},
 			OnChange: func(plan string) { status.Widget.Text = "Plan: " + plan },
-		}),
+		}).ID("plan"),
 		status)
 }
 
 func selectExample() fluidui.Element {
-	status := fluidui.NewText("fruit-status", "Pick a fruit", fluidui.TextProps{})
-	return fluidui.NewFlex("select-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(260)},
-		fluidui.NewSelect("fruit", fluidui.SelectProps{
+	status := fluidui.NewText("Pick a fruit", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(260)},
+		fluidui.NewSelect(fluidui.SelectProps{
 			Placeholder: "Select a fruit",
 			Value:       "banana",
 			Options: []fluidui.SelectOption{
@@ -200,9 +200,9 @@ func selectExample() fluidui.Element {
 }
 
 func nativeSelectExample() fluidui.Element {
-	status := fluidui.NewText("language-status", "Pick a language", fluidui.TextProps{})
-	return fluidui.NewFlex("native-select-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(260)},
-		fluidui.NewNativeSelect("language", fluidui.NativeSelectProps{
+	status := fluidui.NewText("Pick a language", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(260)},
+		fluidui.NewNativeSelect(fluidui.NativeSelectProps{
 			Placeholder: "Choose a language",
 			Options: []fluidui.SelectOption{
 				{Value: "go", Label: "Go"},
@@ -215,9 +215,9 @@ func nativeSelectExample() fluidui.Element {
 }
 
 func comboboxExample() fluidui.Element {
-	status := fluidui.NewText("framework-status", "Search a framework", fluidui.TextProps{})
-	return fluidui.NewFlex("combobox-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(300)},
-		fluidui.NewCombobox("framework", fluidui.ComboboxProps{
+	status := fluidui.NewText("Search a framework", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(300)},
+		fluidui.NewCombobox(fluidui.ComboboxProps{
 			Placeholder: "Search a framework",
 			Options: fluidui.ComboboxOptions{
 				ShowClear:     true,
@@ -235,9 +235,9 @@ func comboboxExample() fluidui.Element {
 }
 
 func sliderExample() fluidui.Element {
-	volume := fluidui.NewText("volume-value", "Volume: 40", fluidui.TextProps{})
-	return fluidui.NewFlex("slider-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(360)},
-		fluidui.NewSlider("volume", fluidui.SliderProps{
+	volume := fluidui.NewText("Volume: 40", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(360)},
+		fluidui.NewSlider(fluidui.SliderProps{
 			Value: 40,
 			Max:   100,
 			OnChange: func(v float64) {
@@ -245,13 +245,13 @@ func sliderExample() fluidui.Element {
 			},
 		}),
 		volume,
-		fluidui.NewSlider("speed", fluidui.SliderProps{Min: 0.5, Max: 2, Step: 0.25, Value: 1}))
+		fluidui.NewSlider(fluidui.SliderProps{Min: 0.5, Max: 2, Step: 0.25, Value: 1}))
 }
 
 func dialExample() fluidui.Element {
-	size := fluidui.NewText("brush-size", "Brush size: 50", fluidui.TextProps{})
-	return fluidui.NewFlex("dial-example", fluidui.FlexStyle{Gap: 16, AlignItems: fluidui.AlignCenter},
-		fluidui.NewDial("brush", fluidui.SliderProps{
+	size := fluidui.NewText("Brush size: 50", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 16, AlignItems: fluidui.AlignCenter},
+		fluidui.NewDial(fluidui.SliderProps{
 			Value: 50,
 			Max:   100,
 			OnChange: func(v float64) {
@@ -262,8 +262,8 @@ func dialExample() fluidui.Element {
 }
 
 func tagInputExample() fluidui.Element {
-	return fluidui.NewFlex("tag-input-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(380)},
-		fluidui.NewTagInput("topics", fluidui.TagInputOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(380)},
+		fluidui.NewTagInput(fluidui.TagInputOptions{
 			Label:       "Topics",
 			Description: "Press Enter or comma to add a tag.",
 			Placeholder: "Add a topic",
@@ -279,9 +279,9 @@ func tagInputExample() fluidui.Element {
 }
 
 func datePickerExample() fluidui.Element {
-	status := fluidui.NewText("date-status", "No date chosen", fluidui.TextProps{})
-	return fluidui.NewFlex("date-picker-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewDatePicker("due", fluidui.DatePickerProps{
+	status := fluidui.NewText("No date chosen", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewDatePicker(fluidui.DatePickerProps{
 			Placeholder: "Pick a due date",
 			Options: fluidui.DatePickerOptions{Calendar: fluidui.CalendarOptions{
 				Month: time.Date(2026, time.October, 1, 0, 0, 0, 0, time.UTC),
@@ -296,9 +296,9 @@ func datePickerExample() fluidui.Element {
 }
 
 func calendarExample() fluidui.Element {
-	status := fluidui.NewText("range-status", "Pick a range", fluidui.TextProps{})
-	return fluidui.NewFlex("calendar-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewCalendarControls("trip", fluidui.CalendarControlsProps{
+	status := fluidui.NewText("Pick a range", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewCalendarControls(fluidui.CalendarControlsProps{
 			StartYear: 2025,
 			EndYear:   2030,
 			CalendarProps: fluidui.CalendarProps{
@@ -320,9 +320,9 @@ func calendarExample() fluidui.Element {
 }
 
 func timePickerExample() fluidui.Element {
-	status := fluidui.NewText("alarm-status", "Alarm at 07:30", fluidui.TextProps{})
-	return fluidui.NewFlex("time-picker-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewTimePicker("alarm", fluidui.TimePickerProps{
+	status := fluidui.NewText("Alarm at 07:30", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewTimePicker(fluidui.TimePickerProps{
 			Options: fluidui.TimePickerOptions{Value: fluidui.TimeOfDay{Hour: 7, Minute: 30}},
 			OnChange: func(t fluidui.TimeOfDay) {
 				status.Widget.Text = fmt.Sprintf("Alarm at %02d:%02d", t.Hour, t.Minute)
@@ -332,35 +332,35 @@ func timePickerExample() fluidui.Element {
 }
 
 func colorPickerExample() fluidui.Element {
-	status := fluidui.NewText("accent-status", "Accent #7C3AED", fluidui.TextProps{})
+	status := fluidui.NewText("Accent #7C3AED", fluidui.TextProps{})
 	picker := fluidui.NewColorPicker(fluidui.ColorPickerOptions{
 		Color: color.NRGBA{R: 0x7c, G: 0x3a, B: 0xed, A: 0xff},
 		OnCommit: func(c color.NRGBA) {
 			status.Widget.Text = fmt.Sprintf("Accent #%02X%02X%02X", c.R, c.G, c.B)
 		},
 	})
-	return fluidui.NewFlex("color-picker-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
 		picker.Element("accent"),
 		status)
 }
 
 func fieldExample() fluidui.Element {
-	return fluidui.NewFlex("field-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(340)},
-		fluidui.NewField("email-field", fluidui.FieldProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(340)},
+		fluidui.NewField(fluidui.FieldProps{
 			Label:       "Email",
 			Description: "We never share it.",
 			Required:    true,
-		}, fluidui.NewInput("email", fluidui.InputProps{Placeholder: "name@example.com"})),
+		}, fluidui.NewInput(fluidui.InputProps{Placeholder: "name@example.com"}).ID("email")),
 		// Error shows the message and marks the control invalid.
-		fluidui.NewField("username-field", fluidui.FieldProps{Label: "Username", Error: "Use at least three characters."},
-			fluidui.NewInput("username", fluidui.InputProps{Value: "ab"})),
-		fluidui.NewField("notify-field", fluidui.FieldProps{Label: "Notifications", Horizontal: true},
-			fluidui.NewSwitch("notify", fluidui.SwitchProps{Checked: true})))
+		fluidui.NewField(fluidui.FieldProps{Label: "Username", Error: "Use at least three characters."},
+			fluidui.NewInput(fluidui.InputProps{Value: "ab"})),
+		fluidui.NewField(fluidui.FieldProps{Label: "Notifications", Horizontal: true},
+			fluidui.NewSwitch(fluidui.SwitchProps{Checked: true}).ID("notify")))
 }
 
 func labelExample() fluidui.Element {
-	return fluidui.NewFlex("label-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(300)},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(300)},
 		// For links the label to its control: clicking the label focuses it.
-		fluidui.NewLabel("email-label", "Email address").For("email"),
-		fluidui.NewInput("email", fluidui.InputProps{Placeholder: "name@example.com"}))
+		fluidui.NewLabel("Email address").For("email"),
+		fluidui.NewInput(fluidui.InputProps{Placeholder: "name@example.com"}).ID("email"))
 }

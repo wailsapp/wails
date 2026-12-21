@@ -22,7 +22,7 @@ func addPlanCard(t *testing.T, props PlanCardProps) (*UI, *PlanCard) {
 	r, _ := newFillRecorder(t, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
 	var plan *PlanCard
-	if err := ui.AddTree(FlexColumn("timeline", NewPlanCard("plan", props).Into(&plan)).Size(560, 2000)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", idNewPlanCard("plan", props).Into(&plan)).Size(560, 2000)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 560, 2000)
@@ -32,16 +32,16 @@ func addPlanCard(t *testing.T, props PlanCardProps) (*UI, *PlanCard) {
 
 func TestPlanCardValidation(t *testing.T) {
 	for name, element := range map[string]Element{
-		"empty ID":      NewPlanCard("", PlanCardProps{}),
-		"button value":  NewPlanCard("p", PlanCardProps{Buttons: []PlanAction{{Label: "Go"}}}),
-		"button label":  NewPlanCard("p", PlanCardProps{Buttons: []PlanAction{{Value: "go"}}}),
-		"action values": NewPlanCard("p", PlanCardProps{Actions: []SelectOption{{Label: "Copy"}}}),
+		"empty ID":      idNewPlanCard("", PlanCardProps{}),
+		"button value":  idNewPlanCard("p", PlanCardProps{Buttons: []PlanAction{{Label: "Go"}}}),
+		"button label":  idNewPlanCard("p", PlanCardProps{Buttons: []PlanAction{{Value: "go"}}}),
+		"action values": idNewPlanCard("p", PlanCardProps{Actions: []SelectOption{{Label: "Copy"}}}),
 	} {
 		if element.Err() == nil {
 			t.Errorf("%s was accepted", name)
 		}
 	}
-	if NewPlanCard("p", PlanCardProps{Actions: []SelectOption{{Kind: MenuSeparator}, {Value: "copy", Label: "Copy"}}}).Err() != nil {
+	if idNewPlanCard("p", PlanCardProps{Actions: []SelectOption{{Kind: MenuSeparator}, {Value: "copy", Label: "Copy"}}}).Err() != nil {
 		t.Fatal("a separator needs no value")
 	}
 }
@@ -233,14 +233,14 @@ func TestPlanCardSetText(t *testing.T) {
 
 func TestPlanCardControllerBeforeMount(t *testing.T) {
 	var plan *PlanCard
-	element := NewPlanCard("plan", PlanCardProps{Text: shortPlan}).Into(&plan)
+	element := idNewPlanCard("plan", PlanCardProps{Text: shortPlan}).Into(&plan)
 	plan.SetText(longPlan())
 	plan.SetExpanded(true)
 	if plan.Title() != "Fix config defaults" || !plan.Expanded() {
 		t.Fatal("the controller works before mounting")
 	}
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("timeline", element).Size(560, 2000)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", element).Size(560, 2000)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 560, 2000)

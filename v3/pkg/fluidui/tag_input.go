@@ -71,12 +71,17 @@ type TagInput struct {
 // AddTagInput mounts a tag input and returns its controller. Parent and Flex
 // place the root; the field itself grows as chips wrap onto additional rows.
 func (ui *UI) AddTagInput(options TagInputOptions) (*TagInput, error) {
-	return addMounted[*TagInput](ui, NewTagInput(options.ID, options))
+	return addMounted[*TagInput](ui, idNewTagInput(options.ID, options))
 }
 
 // NewTagInput edits a list of short values shown as chips. Options.ID is replaced
 // by id. Use Into to reach its *TagInput.
-func NewTagInput(id string, options TagInputOptions) Element {
+func NewTagInput(options TagInputOptions) Element {
+	return idNewTagInput(placeholderID(), options)
+}
+
+// idNewTagInput is NewTagInput with the ID it is given.
+func idNewTagInput(id string, options TagInputOptions) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("tag input requires an ID"))
 	}

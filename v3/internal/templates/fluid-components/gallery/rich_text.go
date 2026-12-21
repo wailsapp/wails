@@ -45,7 +45,7 @@ func RichTextSample() fluidui.RichTextDocument {
 }
 
 func (d *Demo) richTextSection() fluidui.Element {
-	toolbar := fluidui.NewFlex("rich-text-toolbar", fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, NoShrink: true},
+	toolbar := fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, NoShrink: true},
 		richTextAction(d, "rich-text-bold", "Bold", func() { d.richText.ToggleBold() }),
 		richTextAction(d, "rich-text-italic", "Italic", func() { d.richText.ToggleItalic() }),
 		richTextAction(d, "rich-text-underline", "Underline", func() { d.richText.ToggleMark(fluidui.RichTextUnderline) }),
@@ -74,9 +74,9 @@ func (d *Demo) richTextSection() fluidui.Element {
 				return
 			}
 			d.status(fmt.Sprintf("Rich text serialised: %d bytes, %d blocks", len(data), len(d.richText.Document().Blocks)))
-		}))
-	styles := fluidui.NewFlex("rich-text-styles", fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, NoShrink: true},
-		fluidui.Select("rich-text-block").WithWidth(fluidui.TextPx(128)).Value("paragraph").Options([]fluidui.SelectOption{{Value: "paragraph", Label: "Paragraph"}, {Value: "h1", Label: "Heading 1"}, {Value: "h2", Label: "Heading 2"}, {Value: "quote", Label: "Quotation"}, {Value: "code-block", Label: "Code block"}, {Value: "task", Label: "Task list"}}).OnChange(func(v string) {
+		})).ID("rich-text-toolbar")
+	styles := fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, NoShrink: true},
+		fluidui.Select().ID("rich-text-block").WithWidth(fluidui.TextPx(128)).Value("paragraph").Options([]fluidui.SelectOption{{Value: "paragraph", Label: "Paragraph"}, {Value: "h1", Label: "Heading 1"}, {Value: "h2", Label: "Heading 2"}, {Value: "quote", Label: "Quotation"}, {Value: "code-block", Label: "Code block"}, {Value: "task", Label: "Task list"}}).OnChange(func(v string) {
 			switch v {
 			case "h1":
 				d.richText.SetHeading(1)
@@ -92,7 +92,7 @@ func (d *Demo) richTextSection() fluidui.Element {
 				d.richText.SetParagraph()
 			}
 		}),
-		fluidui.Select("rich-text-font").WithWidth(fluidui.TextPx(120)).Value("sans").Options([]fluidui.SelectOption{{Value: "sans", Label: "Sans"}, {Value: "mono", Label: "Monospace"}}).OnChange(func(v string) {
+		fluidui.Select().ID("rich-text-font").WithWidth(fluidui.TextPx(120)).Value("sans").Options([]fluidui.SelectOption{{Value: "sans", Label: "Sans"}, {Value: "mono", Label: "Monospace"}}).OnChange(func(v string) {
 			d.richText.Format(func(a *fluidui.RichTextAttributes) {
 				a.Family = fluidui.SansFont
 				if v == "mono" {
@@ -100,11 +100,11 @@ func (d *Demo) richTextSection() fluidui.Element {
 				}
 			})
 		}),
-		fluidui.Select("rich-text-size").WithWidth(fluidui.TextPx(80)).Value("14").Options([]fluidui.SelectOption{{Value: "12", Label: "12 px"}, {Value: "14", Label: "14 px"}, {Value: "18", Label: "18 px"}, {Value: "24", Label: "24 px"}}).OnChange(func(v string) {
+		fluidui.Select().ID("rich-text-size").WithWidth(fluidui.TextPx(80)).Value("14").Options([]fluidui.SelectOption{{Value: "12", Label: "12 px"}, {Value: "14", Label: "14 px"}, {Value: "18", Label: "18 px"}, {Value: "24", Label: "24 px"}}).OnChange(func(v string) {
 			size, _ := strconv.ParseFloat(v, 64)
 			d.richText.Format(func(a *fluidui.RichTextAttributes) { a.Size = size })
 		}),
-		fluidui.Select("rich-text-color").WithWidth(fluidui.TextPx(128)).Value("inherit").Options([]fluidui.SelectOption{{Value: "inherit", Label: "Text colour"}, {Value: "blue", Label: "Blue"}, {Value: "purple", Label: "Purple"}}).OnChange(func(v string) {
+		fluidui.Select().ID("rich-text-color").WithWidth(fluidui.TextPx(128)).Value("inherit").Options([]fluidui.SelectOption{{Value: "inherit", Label: "Text colour"}, {Value: "blue", Label: "Blue"}, {Value: "purple", Label: "Purple"}}).OnChange(func(v string) {
 			d.richText.Format(func(a *fluidui.RichTextAttributes) {
 				a.Color = color.NRGBA{}
 				if v == "blue" {
@@ -115,7 +115,7 @@ func (d *Demo) richTextSection() fluidui.Element {
 				}
 			})
 		}),
-		fluidui.Select("rich-text-align").WithWidth(fluidui.TextPx(128)).Value("start").Options([]fluidui.SelectOption{{Value: "start", Label: "Align start"}, {Value: "center", Label: "Centre"}, {Value: "end", Label: "Align end"}}).OnChange(func(v string) {
+		fluidui.Select().ID("rich-text-align").WithWidth(fluidui.TextPx(128)).Value("start").Options([]fluidui.SelectOption{{Value: "start", Label: "Align start"}, {Value: "center", Label: "Centre"}, {Value: "end", Label: "Align end"}}).OnChange(func(v string) {
 			alignment := fluidui.RichTextAlignStart
 			if v == "center" {
 				alignment = fluidui.RichTextAlignCenter
@@ -130,9 +130,9 @@ func (d *Demo) richTextSection() fluidui.Element {
 		}),
 		richTextAction(d, "rich-text-indent", "Indent", func() { d.richText.Indent(1) }),
 		richTextAction(d, "rich-text-outdent", "Outdent", func() { d.richText.Indent(-1) }),
-	)
-	links := fluidui.NewFlex("rich-text-links", fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, NoShrink: true},
-		fluidui.Input("rich-text-link").Placeholder("https://example.com").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(240)}),
+	).ID("rich-text-styles")
+	links := fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, NoShrink: true},
+		fluidui.Input().ID("rich-text-link").Placeholder("https://example.com").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(240)}),
 		richTextAction(d, "rich-text-link-apply", "Apply link", func() {
 			w, _ := d.UI.Lookup("rich-text-link")
 			if !d.richText.SetLink(w.Text) {
@@ -143,14 +143,14 @@ func (d *Demo) richTextSection() fluidui.Element {
 		richTextAction(d, "rich-text-attachment", "Attach example", func() {
 			d.richText.InsertAttachment(fluidui.RichTextAttachment{Source: "review-notes.txt", Name: "Review notes · TXT", Width: 190, Height: 36})
 		}),
-	)
+	).ID("rich-text-links")
 	return section("rich-text", "Rich Text", "Type in the document, select text, then format from the toolbar or keyboard", 720, 680,
 		styles, toolbar, links,
-		fluidui.Text("rich-text-hint", "Ctrl+B / I / U · Ctrl+Z undo · Ctrl+click opens links · Click task markers to complete").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+		fluidui.Text("Ctrl+B / I / U · Ctrl+Z undo · Ctrl+click opens links · Click task markers to complete").ID("rich-text-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 }
 
 func richTextAction(d *Demo, id, label string, action func()) fluidui.Element {
-	return fluidui.Button(id, label).Variant(fluidui.Secondary).OnClick(action)
+	return fluidui.Button(label).ID(id).Variant(fluidui.Secondary).OnClick(action)
 }
 
 func (d *Demo) addRichText() error {

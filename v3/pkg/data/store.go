@@ -20,8 +20,8 @@ import (
 // Element.DoWith and FormOf do, and not in a callback on the UI thread. Put and
 // Delete have the shape those take:
 //
-//	fluidui.FormOf("note", current, notes.Put, fields...)
-//	fluidui.Button("delete", "Delete").DoWith(fluidui.With(current, notes.Delete))
+//	fluidui.FormOf(current, notes.Put, fields...).ID("note")
+//	fluidui.Button("Delete").ID("delete").DoWith(fluidui.With(current, notes.Delete))
 type Store[T any] struct {
 	db    *DB
 	table *table
@@ -170,7 +170,7 @@ func (s *Store[T]) Draft() T {
 
 // Key returns value's ID as text, which is what a list's Key takes:
 //
-//	fluidui.List("notes", all, row).Key(notes.Key)
+//	fluidui.List(all, row).ID("notes").Key(notes.Key)
 func (s *Store[T]) Key(value T) string {
 	row, err := s.row(&value)
 	if err != nil {

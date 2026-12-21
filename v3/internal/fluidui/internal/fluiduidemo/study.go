@@ -27,7 +27,7 @@ func NewStudy(dark bool, view string) (*Demo, error) {
 	stock := newStockStudy(d)
 	workspace := stock.workspace()
 	controls := studyControls(d)
-	dynamic := fluidui.NewScrollArea("study-dynamic-scroll", fluidui.ScrollAreaProps{}, fluidui.NewFlex("study-dynamic-board", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(24)}, dynamicControls(d))).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
+	dynamic := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(24)}, dynamicControls(d)).ID("study-dynamic-board")).ID("study-dynamic-scroll").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
 	title := studioText("study-title", "Stocks", 20, 600, false)
 	subtitle := studioText("study-description", "Watchlist and market detail", 13, 400, true)
 	setView := func(next string) {
@@ -44,16 +44,16 @@ func NewStudy(dark bool, view string) (*Demo, error) {
 	}
 	setView(view)
 	sidebar := studySidebar(d, &view, setView)
-	header := fluidui.NewFlex("study-header", fluidui.FlexStyle{Height: fluidui.Px(64), NoShrink: true, Padding: fluidui.Edges{Left: 24, Right: 24}, Gap: 12, AlignItems: fluidui.AlignCenter},
-		fluidui.NewFlex("study-heading", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3, Grow: 1, MinWidth: fluidui.Px(0)}, title, subtitle),
-		fluidui.Button("study-about", "About this study").Variant(fluidui.Outline).Trigger("study-about-dialog"))
+	header := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(64), NoShrink: true, Padding: fluidui.Edges{Left: 24, Right: 24}, Gap: 12, AlignItems: fluidui.AlignCenter},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3, Grow: 1, MinWidth: fluidui.Px(0)}, title, subtitle).ID("study-heading"),
+		fluidui.Button("About this study").ID("study-about").Variant(fluidui.Outline).Trigger("study-about-dialog")).ID("study-header")
 	header.Widget.Paint = studyFlatSurface
-	main := fluidui.NewFlex("study-main", fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, header, workspace, controls, dynamic)
-	footer := fluidui.NewFlex("study-footer", fluidui.FlexStyle{Height: fluidui.Px(28), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 16}, AlignItems: fluidui.AlignCenter}, fluidui.Element{Widget: d.message})
+	main := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, header, workspace, controls, dynamic).ID("study-main")
+	footer := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(28), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 16}, AlignItems: fluidui.AlignCenter}, fluidui.Element{Widget: d.message}).ID("study-footer")
 	footer.Widget.Paint = studyFlatSurface
-	root := fluidui.NewFlex("study-root", fluidui.FlexStyle{Direction: fluidui.Column}, fluidui.NewFlex("study-body", fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)}, sidebar, main), footer)
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)}, sidebar, main).ID("study-body"), footer).ID("study-root")
 	root.Widget.Paint = paintRoot
-	about := fluidui.NewDialog("study-about-dialog", fluidui.DialogProps{Title: "Borealis widget study", Description: "An original native interface using shared controls. Stock figures are a fixed sample and orders are previews only."}, fluidui.Button("study-about-close", "Close").OnClick(func() { _ = d.UI.CloseOverlay("study-about-dialog") }))
+	about := fluidui.NewDialog(fluidui.DialogProps{Title: "Borealis widget study", Description: "An original native interface using shared controls. Stock figures are a fixed sample and orders are previews only."}, fluidui.Button("Close").ID("study-about-close").OnClick(func() { _ = d.UI.CloseOverlay("study-about-dialog") })).ID("study-about-dialog")
 	if err := d.UI.AddTree(root, about, studyControlDialog(d), stock.orderDialog()); err != nil {
 		return nil, err
 	}
@@ -62,12 +62,12 @@ func NewStudy(dark bool, view string) (*Demo, error) {
 }
 
 func studySidebar(d *Demo, view *string, setView func(string)) fluidui.Element {
-	brand := fluidui.NewFlex("study-brand", fluidui.FlexStyle{Gap: 10, Height: fluidui.Px(72), NoShrink: true, AlignItems: fluidui.AlignCenter},
-		fluidui.NewIcon("study-mark", lucide.Layers2, fluidui.IconOptions{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(24), Height: fluidui.Px(24)}),
-		fluidui.NewFlex("study-brand-text", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3}, studioText("study-name", "Borealis", 16, 600, false), studioText("study-family", "Widget collection", 11, 400, true)))
-	sidebar := fluidui.NewFlex("study-sidebar", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(264), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 12, Bottom: 16}, Gap: 6}, brand)
+	brand := fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, Height: fluidui.Px(72), NoShrink: true, AlignItems: fluidui.AlignCenter},
+		fluidui.NewIcon(lucide.Layers2, fluidui.IconOptions{}).ID("study-mark").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(24), Height: fluidui.Px(24)}),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3}, studioText("study-name", "Borealis", 16, 600, false), studioText("study-family", "Widget collection", 11, 400, true)).ID("study-brand-text")).ID("study-brand")
+	sidebar := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(264), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 12, Bottom: 16}, Gap: 6}, brand).ID("study-sidebar")
 	nav := func(id, text, target string, icon lucide.Icon) fluidui.Element {
-		e := fluidui.Button(id, text).Variant(fluidui.Ghost).OnClick(func() { setView(target) }).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(36), NoShrink: true})
+		e := fluidui.Button(text).ID(id).Variant(fluidui.Ghost).OnClick(func() { setView(target) }).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(36), NoShrink: true})
 		e.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
 			b, t := w.Bounds, r.Theme
 			ink := t.MutedForeground
@@ -91,7 +91,7 @@ func studySidebar(d *Demo, view *string, setView func(string)) fluidui.Element {
 		studioText("study-controls-label", "Widget collection", 11, 500, true).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(30), Margin: fluidui.Edges{Top: 16, Left: 10}}), nav("study-nav-controls", "Controls", "controls", lucide.SquareMousePointer))
 	for _, item := range []struct{ id, title, target string }{{"actions", "Actions", "study-specialized"}, {"editors", "Text and selection", "study-editors"}, {"values", "Values and feedback", "study-specialized"}} {
 		item := item
-		link := fluidui.Button("study-nav-"+item.id, item.title).Variant(fluidui.Ghost).OnClick(func() {
+		link := fluidui.Button(item.title).ID("study-nav-" + item.id).Variant(fluidui.Ghost).OnClick(func() {
 			setView("controls")
 			if w, ok := d.UI.Lookup(item.target); ok {
 				_ = d.UI.ScrollTo("study-controls-scroll", 0, w.Bounds.Y)
@@ -112,8 +112,8 @@ func studySidebar(d *Demo, view *string, setView func(string)) fluidui.Element {
 	}
 	sidebar.Children = append(sidebar.Children, nav("study-nav-dynamic", "Dynamic controls", "dynamic", lucide.Layers2))
 
-	sidebar.Children = append(sidebar.Children, fluidui.NewFlex("study-sidebar-spacer", fluidui.FlexStyle{Grow: 1}), dividerLine("study-sidebar-rule"),
-		fluidui.NewFlex("study-theme-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(36)}, fluidui.NewSwitch("study-theme", fluidui.SwitchProps{Checked: d.Dark, OnChange: d.setDark}), studioText("study-theme-label", "Dark appearance", 12, 400, false)), studioText("study-native", "Borealis widget collection", 11, 400, true))
+	sidebar.Children = append(sidebar.Children, fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("study-sidebar-spacer"), dividerLine("study-sidebar-rule"),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(36)}, fluidui.NewSwitch(fluidui.SwitchProps{Checked: d.Dark, OnChange: d.setDark}).ID("study-theme"), studioText("study-theme-label", "Dark appearance", 12, 400, false)).ID("study-theme-row"), studioText("study-native", "Borealis widget collection", 11, 400, true))
 	sidebar.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, r.Theme.Sidebar)
 		r.Fill(fluidui.Rect{X: b.X + b.W - 1, Y: b.Y, W: 1, H: b.H}, 0, r.Theme.Border)

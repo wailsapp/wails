@@ -7,7 +7,7 @@ func TestSelectionIndicatorSnapsOnViewportResize(t *testing.T) {
 		t.Run(mode, func(t *testing.T) {
 			ui := NewUI()
 			ui.Motion = &MotionTheme{Control: Transition{Duration: .12}, Selection: Transition{Duration: .16}}
-			tabs := NewTabs("tabs", TabsProps{Value: "a", Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
+			tabs := idNewTabs("tabs", TabsProps{Value: "a", Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
 			tabs.Children[0].Widget.Flex.Width = Percent(100)
 			for _, tab := range tabs.Children[0].Children {
 				tab.Widget.Flex.Grow = 1

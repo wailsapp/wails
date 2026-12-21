@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func spinnerExample() fluidui.Element {
-	return fluidui.NewFlex("spinner-example", fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
-		fluidui.NewSpinner("busy").WithWidth(fluidui.Px(24)).WithHeight(fluidui.Px(24)),
-		fluidui.NewText("busy-label", "Syncing your library…", fluidui.TextProps{}))
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
+		fluidui.NewSpinner().WithWidth(fluidui.Px(24)).WithHeight(fluidui.Px(24)),
+		fluidui.NewText("Syncing your library…", fluidui.TextProps{}))
 }
 ```
 
@@ -28,7 +28,7 @@ func spinnerExample() fluidui.Element {
 ### NewSpinner
 
 ```go
-func NewSpinner(id string) Element
+func NewSpinner() Element
 ```
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSpinner`, with any name above.

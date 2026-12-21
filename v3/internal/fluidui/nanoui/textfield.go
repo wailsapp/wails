@@ -51,14 +51,14 @@ type TextFieldProps struct {
 // The returned element keeps a 34 px control height. Use WithFlex to set a form
 // width, or hover/focus it to see the native I-beam and caret.
 func NewTextField(id string, props TextFieldProps) fluidui.Element {
-	element := fluidui.NewInput(id, fluidui.InputProps{
+	element := fluidui.NewInput(fluidui.InputProps{
 		Value:       props.Value,
 		Placeholder: props.Placeholder,
 		Disabled:    props.Disabled,
 		Invalid:     props.Invalid,
 		OnChange:    props.OnChange,
 		OnCommit:    props.OnCommit,
-	})
+	}).ID(id)
 	w := element.Widget
 	w.Size = TextFieldFontSize
 	w.Password = props.Password

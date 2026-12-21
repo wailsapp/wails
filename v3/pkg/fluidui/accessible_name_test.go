@@ -20,9 +20,9 @@ func accessibilityNode(t *testing.T, view *UI, id string) AccessibilityNode {
 // A split button: a button and a dropdown menu in a group. The menu's half shows only
 // an icon, so AccessibleName names it; it opens a menu, which its node says.
 func TestSplitButtonAccessibility(t *testing.T) {
-	view := mountTree(t, NewButtonGroup("split", ButtonGroupOptions{},
-		Button("save", "Save").OnClick(func() {}),
-		NewDropdownMenu("save-more", "", DropdownMenuProps{Options: []SelectOption{{Value: "as", Label: "Save As…"}}}).
+	view := mountTree(t, idNewButtonGroup("split", ButtonGroupOptions{},
+		idButton("save", "Save").OnClick(func() {}),
+		idNewDropdownMenu("save-more", "", DropdownMenuProps{Options: []SelectOption{{Value: "as", Label: "Save As…"}}}).
 			Icon("chevron-down").AccessibleName("More ways to save"),
 	))
 	view.Flush()
@@ -39,9 +39,9 @@ func TestSplitButtonAccessibility(t *testing.T) {
 // options, and copies them, so a shared options value is not changed.
 func TestAccessibleNameKeepsAndCopiesOptions(t *testing.T) {
 	shared := &AccessibilityOptions{Description: "Closes the panel"}
-	b := Button("close", "")
+	b := idButton("close", "")
 	b.Widget.Accessibility = shared
-	view := mountTree(t, b.AccessibleName("Close"), Field("name", Input("name-input")).Label("Name").AccessibleName("Your name"))
+	view := mountTree(t, b.AccessibleName("Close"), idField("name", idInput("name-input")).Label("Name").AccessibleName("Your name"))
 	view.Flush()
 	if n := accessibilityNode(t, view, "close"); n.Name != "Close" || n.Description != "Closes the panel" {
 		t.Fatalf("close: %+v", n)
@@ -63,8 +63,8 @@ func TestBindOptionsKeepsRichEntries(t *testing.T) {
 	})
 	choices := NewProperty([]SelectOption{{Value: "x", Label: "X"}, {Value: "y", Label: "Y"}})
 	view := mountTree(t,
-		NewDropdownMenu("agents", "", DropdownMenuProps{}).BindOptions(menu),
-		Select("pick").BindOptions(choices),
+		idNewDropdownMenu("agents", "", DropdownMenuProps{}).BindOptions(menu),
+		idSelect("pick").BindOptions(choices),
 	)
 	view.Flush()
 	got := widget(t, view, "agents").Options
@@ -93,7 +93,7 @@ func TestBindOptionsClosesAnOpenMenuOnlyForEntriesItTakes(t *testing.T) {
 		{Value: "open", Label: "Open"},
 		{Value: "recent", Label: "Recent", Children: []SelectOption{{Value: "a", Label: "a.txt"}, {Value: "b", Label: "b.txt"}}},
 	})
-	view := mountTree(t, NewDropdownMenu("file", "File", DropdownMenuProps{}).BindOptions(menu))
+	view := mountTree(t, idNewDropdownMenu("file", "File", DropdownMenuProps{}).BindOptions(menu))
 	view.Flush()
 	if err := view.OpenMenu("file"); err != nil {
 		t.Fatal(err)

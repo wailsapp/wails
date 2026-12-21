@@ -570,13 +570,13 @@ func (s *dmgState) controls(parent string, numbers *[]fluidui.Element) []*fluidu
 	number := func(row *fluidui.Widget, name, label string, value, least, most int, set func(*dmgdesign.Design, int)) {
 		box := labelled(row, name, label)
 		id := "target:dmg:" + name
-		*numbers = append(*numbers, fluidui.NewNumberInput(id, fluidui.NumberInputOptions{ID: id, Parent: box.ID, Label: label, Value: fluidui.NumberValue{Number: float64(value)}, Default: float64(value),
+		*numbers = append(*numbers, fluidui.NewNumberInput(fluidui.NumberInputOptions{ID: id, Parent: box.ID, Label: label, Value: fluidui.NumberValue{Number: float64(value)}, Default: float64(value),
 			Min: fluidui.NumberLimit(float64(least)), Max: fluidui.NumberLimit(float64(most)), Flex: &fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(deployFieldTall), NoShrink: true},
 			OnCommit: func(next fluidui.NumberValue) {
 				if !next.Empty {
 					s.change(func(d *dmgdesign.Design) { set(d, int(next.Number)) })
 				}
-			}}))
+			}}).ID(id))
 	}
 	window := group("window", "Window")
 	row := pair(window, "size")
@@ -624,10 +624,10 @@ func (s *dmgState) controls(parent string, numbers *[]fluidui.Element) []*fluidu
 		colour(row, "to", "To", design.Look.To, func(d *dmgdesign.Design, v string) { d.Look.To = v })
 		row = pair(back, "way")
 		box := labelled(row, "direction", "Direction")
-		element := fluidui.NewSelect("target:dmg:direction", fluidui.SelectProps{Value: design.Look.Direction, Options: []fluidui.SelectOption{
+		element := fluidui.NewSelect(fluidui.SelectProps{Value: design.Look.Direction, Options: []fluidui.SelectOption{
 			{Value: dmgdesign.Down, Label: "Top to bottom"}, {Value: dmgdesign.Across, Label: "Left to right"},
 			{Value: dmgdesign.DownRight, Label: "Top left to bottom right"}, {Value: dmgdesign.DownLeft, Label: "Top right to bottom left"},
-		}, OnChange: func(value string) { s.change(func(d *dmgdesign.Design) { d.Look.Direction = value }) }})
+		}, OnChange: func(value string) { s.change(func(d *dmgdesign.Design) { d.Look.Direction = value }) }}).ID("target:dmg:direction")
 		element.Widget.Parent, element.Widget.Flex = box.ID, &fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(deployFieldTall), NoShrink: true}
 		defs = append(defs, element.Widget)
 	case dmgdesign.Image:

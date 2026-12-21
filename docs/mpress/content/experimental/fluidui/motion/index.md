@@ -65,13 +65,13 @@ var screen *fluidui.UI
 
 // tile is a coloured box, which the examples in this guide animate.
 func tile(id, label string) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(180), Height: fluidui.Px(96), Padding: fluidui.AllEdges(14), NoShrink: true},
-		fluidui.Text(id+"-label", label).Weight(600),
-	).WithSurface(fluidui.SurfaceStyle{Radius: 14, Fill: fluidui.Paint{Color: color.NRGBA{R: 82, G: 104, B: 232, A: 255}}})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(180), Height: fluidui.Px(96), Padding: fluidui.AllEdges(14), NoShrink: true},
+		fluidui.Text(label).ID(id+"-label").Weight(600),
+	).ID(id).WithSurface(fluidui.SurfaceStyle{Radius: 14, Fill: fluidui.Paint{Color: color.NRGBA{R: 82, G: 104, B: 232, A: 255}}})
 }
 
 func content() fluidui.Element {
-	return fluidui.FlexColumn("root", tile("first", "Hello").WithAnimationPreset("fadeInUp")).Padding(24)
+	return fluidui.FlexColumn(tile("first", "Hello").WithAnimationPreset("fadeInUp")).Padding(24)
 }
 
 func main() {
@@ -79,7 +79,7 @@ func main() {
 		Name: "Motion",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Motion", Width: 640, Height: 400,
 		Content: window.Content(content, window.WithView(func(v *window.View) { screen = v.UI })),
 	})

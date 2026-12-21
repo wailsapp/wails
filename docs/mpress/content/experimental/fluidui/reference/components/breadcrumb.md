@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func breadcrumbExample() fluidui.Element {
-	status := fluidui.NewText("breadcrumb-status", "Click a crumb", fluidui.TextProps{})
-	return fluidui.NewFlex("breadcrumb-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewBreadcrumb("trail", fluidui.BreadcrumbProps{
+	status := fluidui.NewText("Click a crumb", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewBreadcrumb(fluidui.BreadcrumbProps{
 			Items: []fluidui.BreadcrumbItem{
 				{Value: "home", Text: "Home"},
 				{Value: "components", Text: "Components"},
@@ -36,7 +36,7 @@ func breadcrumbExample() fluidui.Element {
 ### NewBreadcrumb
 
 ```go
-func NewBreadcrumb(id string, props BreadcrumbProps) Element
+func NewBreadcrumb(props BreadcrumbProps) Element
 ```
 
 ### BreadcrumbProps

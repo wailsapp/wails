@@ -26,9 +26,9 @@ func TestPopoverPlacementMatchesBrowserFixtures(t *testing.T) {
 		t.Run(tc.Name, func(t *testing.T) {
 			ui := NewUI()
 			tc.Options.AnchorID = "anchor"
-			anchor := Button("anchor", "Open").WithBounds(tc.Anchor)
-			popup := NewPopover("popup", PopoverProps{Options: tc.Options}).WithBounds(Rect{W: 200, H: 100})
-			if err := ui.AddTree(NewDirection("direction", tc.Direction, anchor, popup)); err != nil {
+			anchor := idButton("anchor", "Open").WithBounds(tc.Anchor)
+			popup := idNewPopover("popup", PopoverProps{Options: tc.Options}).WithBounds(Rect{W: 200, H: 100})
+			if err := ui.AddTree(idNewDirection("direction", tc.Direction, anchor, popup)); err != nil {
 				t.Fatal(err)
 			}
 			// The reference fixture uses an absolutely positioned anchor.
@@ -99,9 +99,9 @@ func TestPopoverFollowsScrollAndViewportResize(t *testing.T) {
 func TestPopoverNestedAnchorAndAutoContentSize(t *testing.T) {
 	ui := NewUI()
 	ui.Viewport = Rect{W: 800, H: 600}
-	outer := Popover("outer").WithBounds(Rect{80, 90, 400, 300})
-	outer = outer.WithChildren(Button("anchor", "Open").WithBounds(Rect{20, 40, 80, 30}),
-		Popover("inner", Input("field").WithBounds(Rect{17, 17, 100, 36})).Anchor("anchor").PopoverAlign(PopoverStart))
+	outer := idPopover("outer").WithBounds(Rect{80, 90, 400, 300})
+	outer = outer.WithChildren(idButton("anchor", "Open").WithBounds(Rect{20, 40, 80, 30}),
+		idPopover("inner", idInput("field").WithBounds(Rect{17, 17, 100, 36})).Anchor("anchor").PopoverAlign(PopoverStart))
 	if err := ui.AddTree(outer); err != nil {
 		t.Fatal(err)
 	}
@@ -160,8 +160,8 @@ func TestPopoverValidationAndManualCompatibility(t *testing.T) {
 		{AnchorID: "anchor", AlignOffset: nan}, {AnchorID: "anchor", CollisionPadding: -1},
 	} {
 		ui := NewUI()
-		anchor := Button("anchor", "Open")
-		popup := NewPopover("popup", PopoverProps{Options: options})
+		anchor := idButton("anchor", "Open")
+		popup := idNewPopover("popup", PopoverProps{Options: options})
 		if err := ui.AddTree(anchor, popup); err == nil {
 			t.Fatalf("accepted invalid options: %+v", options)
 		}
@@ -170,8 +170,8 @@ func TestPopoverValidationAndManualCompatibility(t *testing.T) {
 		}
 	}
 	ui := NewUI()
-	if err := ui.AddTree(FlexRow("parent").WithBounds(Rect{40, 50, 400, 300}).WithChildren(
-		Popover("manual").WithBounds(Rect{10, 20, 100, 80}))); err != nil {
+	if err := ui.AddTree(idFlexRow("parent").WithBounds(Rect{40, 50, 400, 300}).WithChildren(
+		idPopover("manual").WithBounds(Rect{10, 20, 100, 80}))); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.OpenOverlay("manual"); err != nil {
@@ -186,9 +186,9 @@ func TestPopoverFlexSizingAndMeasuredContent(t *testing.T) {
 	ui := NewUI()
 	ui.Viewport = Rect{X: 20, Y: 30, W: 400, H: 300}
 	ui.MeasureWidget = func(w *Widget) (float64, float64) { return 100, 36 }
-	popup := Popover("popup", FlexColumn("content",
-		Input("first"), Input("second")).Gap(8).Fluid()).Anchor("anchor").PopoverAlign(PopoverStart).WithFlex(FlexStyle{Width: Percent(50), MaxWidth: Px(250)})
-	if err := ui.AddTree(Button("anchor", "Open").WithBounds(Rect{50, 60, 80, 30}), popup); err != nil {
+	popup := idPopover("popup", idFlexColumn("content",
+		idInput("first"), idInput("second")).Gap(8).Fluid()).Anchor("anchor").PopoverAlign(PopoverStart).WithFlex(FlexStyle{Width: Percent(50), MaxWidth: Px(250)})
+	if err := ui.AddTree(idButton("anchor", "Open").WithBounds(Rect{50, 60, 80, 30}), popup); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.OpenOverlay("popup"); err != nil {
@@ -210,8 +210,8 @@ func TestPopoverFlexSizingAndMeasuredContent(t *testing.T) {
 
 func TestPopoverOpeningCallbackCanDisableAnchor(t *testing.T) {
 	ui := NewUI()
-	anchor := Button("anchor", "Open").WithBounds(Rect{50, 60, 80, 30})
-	popup := Popover("popup").Anchor("anchor").OnOpenChange(func(open bool) {
+	anchor := idButton("anchor", "Open").WithBounds(Rect{50, 60, 80, 30})
+	popup := idPopover("popup").Anchor("anchor").OnOpenChange(func(open bool) {
 		if open {
 			anchor.Widget.Disabled = true
 		}
@@ -229,8 +229,8 @@ func TestPopoverOpeningCallbackCanDisableAnchor(t *testing.T) {
 
 func TestPopoverContentScrollSurvivesRepositioning(t *testing.T) {
 	ui := NewUI()
-	if err := ui.AddTree(Button("anchor", "Open").WithBounds(Rect{100, 60, 80, 30}),
-		Popover("popup", ScrollArea("content", Button("item", "Visible after scrolling").WithBounds(Rect{10, 130, 150, 30})).ContentSize(0, 400).WithBounds(Rect{10, 10, 180, 80})).Anchor("anchor").WithBounds(Rect{W: 200, H: 100})); err != nil {
+	if err := ui.AddTree(idButton("anchor", "Open").WithBounds(Rect{100, 60, 80, 30}),
+		idPopover("popup", idScrollArea("content", idButton("item", "Visible after scrolling").WithBounds(Rect{10, 130, 150, 30})).ContentSize(0, 400).WithBounds(Rect{10, 10, 180, 80})).Anchor("anchor").WithBounds(Rect{W: 200, H: 100})); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 400, H: 300}); err != nil {

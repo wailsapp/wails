@@ -34,9 +34,9 @@ func TestAPaddedTextAsksForItsPadding(t *testing.T) {
 	t.Cleanup(r.Close)
 	view := NewUI()
 	view.MeasureWidget = r.MeasureWidget
-	if err := view.AddTree(FlexColumn("column",
-		FlexRow("row", Text("plain", "hello"), Text("padded", "hello").Padding(10, 20)),
-		Text("plain-line", "hello"), Text("padded-line", "hello").Padding(10, 20),
+	if err := view.AddTree(idFlexColumn("column",
+		idFlexRow("row", idText("plain", "hello"), idText("padded", "hello").Padding(10, 20)),
+		idText("plain-line", "hello"), idText("padded-line", "hello").Padding(10, 20),
 	)); err != nil {
 		t.Fatal(err)
 	}
@@ -75,7 +75,7 @@ func TestPaddingInsetsTheWordsOfAText(t *testing.T) {
 	t.Cleanup(r.Close)
 	view := NewUI()
 	view.MeasureWidget = r.MeasureWidget
-	if err := view.AddTree(FlexColumn("root", Text("count", "2 notes").Padding(24).Fill()).Fill()); err != nil {
+	if err := view.AddTree(idFlexColumn("root", idText("count", "2 notes").Padding(24).Fill()).Fill()); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(Rect{W: 260, H: 120}); err != nil {

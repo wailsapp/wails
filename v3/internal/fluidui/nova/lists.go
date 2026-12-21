@@ -22,9 +22,9 @@ func NewMenuPanel(id string, actions []MenuAction) fluidui.Element {
 	for i, item := range actions {
 		key := fmt.Sprintf("%s::%d", id, i)
 		if item.Label == "" {
-			children = append(children, fluidui.NewCustom(key, func(r *fluidui.Renderer, b fluidui.Rect) {
+			children = append(children, fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 				r.Fill(fluidui.Rect{X: b.X + 4, Y: b.Y + b.H/2, W: max(0, b.W-8), H: 1}, 0, r.Theme.Border)
-			}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(9), NoShrink: true}))
+			}).ID(key).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(9), NoShrink: true}))
 			continue
 		}
 		row := Button(key, item.Label).Variant(fluidui.Ghost).Disabled(item.Disabled).OnClick(func() {
@@ -65,7 +65,7 @@ func NewMenuPanel(id string, actions []MenuAction) fluidui.Element {
 
 // NewOptionList is the retained, keyboard-operable option-list specimen.
 func NewOptionList(id string, props fluidui.RadioGroupProps) fluidui.Element {
-	e := fluidui.NewRadioGroup(id, props)
+	e := fluidui.NewRadioGroup(props).ID(id)
 	e.Widget.Flex.Gap = 0
 	e.Widget.Flex.Padding = fluidui.AllEdges(1)
 	e.Widget.Paint = paintPanel

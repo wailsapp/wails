@@ -114,7 +114,7 @@ func TestAShotOfATranslucentWindowIsSolid(t *testing.T) {
 func TestAShotOfAWindowThatSizesToItsContentLeavesThatSideFree(t *testing.T) {
 	app := application.New(application.Options{Name: "Shot"})
 	var sized application.WebviewWindowOptions
-	app.Window.NewFluidWindow(application.FluidWindowOptions{Width: 300, SizeToContent: true, Content: capturedOptions{&sized}})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Width: 300, SizeToContent: true, Content: capturedOptions{&sized}})
 	if free, fixed := sized.SizesToContent(); free || !fixed {
 		t.Fatalf("the fixture's sides: width free %v, height free %v", free, fixed)
 	}

@@ -80,9 +80,9 @@ func newCalendarNavigationFixture(t *testing.T, f calendarNavigationFixture) (*U
 		options.DisabledDate = func(time.Time) bool { return true }
 	}
 	ui := NewUI()
-	calendar := NewCalendar("calendar", CalendarProps{Options: options}).WithBounds(Rect{20, 40, 248, 331.1875})
-	if err := ui.AddTree(Button("before", "Before").WithBounds(Rect{20, 5, 100, 24}),
-		NewDirection("dir", f.Direction, calendar), Button("after", "After").WithBounds(Rect{20, 380, 100, 24})); err != nil {
+	calendar := idNewCalendar("calendar", CalendarProps{Options: options}).WithBounds(Rect{20, 40, 248, 331.1875})
+	if err := ui.AddTree(idButton("before", "Before").WithBounds(Rect{20, 5, 100, 24}),
+		idNewDirection("dir", f.Direction, calendar), idButton("after", "After").WithBounds(Rect{20, 380, 100, 24})); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Focus("before"); err != nil {
@@ -187,8 +187,8 @@ func TestCalendarNavigationHonorsAncestorsAndTreeRollback(t *testing.T) {
 			t.Fatal("unavailable child accepted programmatic focus")
 		}
 	}
-	bad := NewCalendar("bad", CalendarProps{})
-	bad.Children = []Element{Button("unsupported", "Child")}
+	bad := idNewCalendar("bad", CalendarProps{})
+	bad.Children = []Element{idButton("unsupported", "Child")}
 	count := len(ui.widgets)
 	if err := ui.AddTree(bad); err == nil || len(ui.widgets) != count || ui.byID["bad::previous"] != nil {
 		t.Fatal("invalid calendar tree retained generated controls")
@@ -318,10 +318,10 @@ func TestDatePickerNavigationFocusAndScroll(t *testing.T) {
 	for _, direction := range []Direction{LeftToRight, RightToLeft} {
 		t.Run(string(direction), func(t *testing.T) {
 			ui := NewUI()
-			element := NewDatePicker("date", DatePickerProps{Options: DatePickerOptions{Calendar: CalendarOptions{
+			element := idNewDatePicker("date", DatePickerProps{Options: DatePickerOptions{Calendar: CalendarOptions{
 				Today: testDate(2026, 10, 4), Selected: []time.Time{testDate(2026, 10, 29)},
 			}}}).WithBounds(Rect{32, 70, 172, 36})
-			if err := ui.AddTree(NewDirection("dir", direction, element)); err != nil {
+			if err := ui.AddTree(idNewDirection("dir", direction, element)); err != nil {
 				t.Fatal(err)
 			}
 			picker := element.Widget

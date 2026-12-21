@@ -17,20 +17,20 @@ anywhere a window's tree takes one.
 
 ```go
 func alertDialogExample() fluidui.Element {
-	status := fluidui.NewText("delete-status", "Project kept", fluidui.TextProps{})
-	return fluidui.NewFlex("alert-dialog-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewButton("delete", "Delete project", fluidui.ButtonProps{Variant: fluidui.Destructive, Trigger: "confirm"}),
+	status := fluidui.NewText("Project kept", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewButton("Delete project", fluidui.ButtonProps{Variant: fluidui.Destructive, Trigger: "confirm"}),
 		status,
 		// Cancel gets the focus first, so Enter never confirms by accident.
-		fluidui.NewAlertDialog("confirm", fluidui.AlertDialogProps{
+		fluidui.NewAlertDialog(fluidui.AlertDialogProps{
 			Title:       "Delete this project?",
 			Description: "This removes all 14 files and cannot be undone.",
 			Options:     fluidui.AlertDialogOptions{CancelID: "cancel", FooterID: "confirm-footer"},
 		},
-			fluidui.NewFlex("confirm-footer", fluidui.FlexStyle{Gap: 8},
-				fluidui.NewButton("cancel", "Cancel", fluidui.ButtonProps{Variant: fluidui.Outline, CloseTarget: "confirm"}),
-				fluidui.NewButton("confirm-delete", "Delete", fluidui.ButtonProps{Variant: fluidui.Destructive, CloseTarget: "confirm",
-					OnClick: func() { status.Widget.Text = "Project deleted" }}))))
+			fluidui.NewFlex(fluidui.FlexStyle{Gap: 8},
+				fluidui.NewButton("Cancel", fluidui.ButtonProps{Variant: fluidui.Outline, CloseTarget: "confirm"}).ID("cancel"),
+				fluidui.NewButton("Delete", fluidui.ButtonProps{Variant: fluidui.Destructive, CloseTarget: "confirm",
+					OnClick: func() { status.Widget.Text = "Project deleted" }})).ID("confirm-footer")).ID("confirm"))
 }
 ```
 
@@ -39,7 +39,7 @@ func alertDialogExample() fluidui.Element {
 ### NewAlertDialog
 
 ```go
-func NewAlertDialog(id string, props AlertDialogProps, children ...Element) Element
+func NewAlertDialog(props AlertDialogProps, children ...Element) Element
 ```
 
 NewAlertDialog is a confirmation: a title, a description and buttons. Without a FooterID, a sole row is the footer, as is a last row of buttons, and buttons with no row get one. See AlertDialog.

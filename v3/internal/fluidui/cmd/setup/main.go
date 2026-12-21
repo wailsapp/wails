@@ -110,7 +110,7 @@ func run() error {
 		})
 	})
 
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Wails Setup Wizard", Width: 1080, Height: 720, MinWidth: 864, MinHeight: 576,
 		Content: window.Content(wiz.Content, window.Theme(family), window.WithView(func(v *window.View) { view = v })),
 	})

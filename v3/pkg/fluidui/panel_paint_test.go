@@ -181,42 +181,42 @@ func boxFill(ops []paintOp, b fluidui.Rect) (paintOp, bool) {
 }
 
 var panels = map[string]func() fluidui.Element{
-	"card": func() fluidui.Element { return fluidui.Card("panel", fluidui.Text("t", "Hello")).Size(300, 200) },
+	"card": func() fluidui.Element { return fluidui.Card(fluidui.Text("Hello").ID("t")).ID("panel").Size(300, 200) },
 	"dialog": func() fluidui.Element {
-		return fluidui.Dialog("panel", fluidui.Text("t", "Hello")).Title("Title").Description("Words").Open()
+		return fluidui.Dialog(fluidui.Text("Hello").ID("t")).ID("panel").Title("Title").Description("Words").Open()
 	},
 	"sheet": func() fluidui.Element {
-		return fluidui.Sheet("panel", fluidui.Text("t", "Hello")).Title("Title").Open()
+		return fluidui.Sheet(fluidui.Text("Hello").ID("t")).ID("panel").Title("Title").Open()
 	},
 	"alert": func() fluidui.Element {
-		return fluidui.AlertDialog("panel", fluidui.FlexRow("t", fluidui.Button("ok", "Hello").Variant(fluidui.Ghost))).Title("Title").Open()
+		return fluidui.AlertDialog(fluidui.FlexRow(fluidui.Button("Hello").ID("ok").Variant(fluidui.Ghost)).ID("t")).ID("panel").Title("Title").Open()
 	},
 	"popover": func() fluidui.Element {
-		return fluidui.Popover("panel", fluidui.Text("t", "Hello")).Title("Title").Open()
+		return fluidui.Popover(fluidui.Text("Hello").ID("t")).ID("panel").Title("Title").Open()
 	},
 	"outlined": func() fluidui.Element {
-		return fluidui.FlexColumn("panel", fluidui.Text("t", "Hello")).Variant(fluidui.Outline).Size(300, 200)
+		return fluidui.FlexColumn(fluidui.Text("Hello").ID("t")).ID("panel").Variant(fluidui.Outline).Size(300, 200)
 	},
 	"nanoui card": func() fluidui.Element {
-		return nanoui.NewCard("panel", nanoui.CardProps{}, fluidui.Text("t", "Hello")).Size(300, 200)
+		return nanoui.NewCard("panel", nanoui.CardProps{}, fluidui.Text("Hello").ID("t")).Size(300, 200)
 	},
 	"titled card": func() fluidui.Element {
-		return fluidui.NewCard("panel", fluidui.CardProps{Title: "Title"}, fluidui.Text("t", "Hello")).Size(300, 200)
+		return fluidui.NewCard(fluidui.CardProps{Title: "Title"}, fluidui.Text("Hello").ID("t")).ID("panel").Size(300, 200)
 	},
 	"toolbar": func() fluidui.Element {
-		return fluidui.NewCard("panel", fluidui.CardProps{Layout: &fluidui.FlexStyle{Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, Gap: 6, Padding: fluidui.AllEdges(8)}}, fluidui.Text("t", "Hello")).Size(300, 200)
+		return fluidui.NewCard(fluidui.CardProps{Layout: &fluidui.FlexStyle{Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, Gap: 6, Padding: fluidui.AllEdges(8)}}, fluidui.Text("Hello").ID("t")).ID("panel").Size(300, 200)
 	},
 	"notification": func() fluidui.Element {
-		return fluidui.NewNotification("panel", fluidui.NotificationProps{Title: "Title", Description: "Words"}).Size(300, 90)
+		return fluidui.NewNotification(fluidui.NotificationProps{Title: "Title", Description: "Words"}).ID("panel").Size(300, 90)
 	},
 	"sidebar": func() fluidui.Element {
-		return fluidui.NewSidebar("panel", fluidui.SidebarOptions{Items: []fluidui.SidebarItem{{Value: "a", Text: "Hello"}}})
+		return fluidui.NewSidebar(fluidui.SidebarOptions{Items: []fluidui.SidebarItem{{Value: "a", Text: "Hello"}}}).ID("panel")
 	},
 	"drawer": func() fluidui.Element {
-		return fluidui.NewDrawer("panel", fluidui.DrawerOptions{Title: "Title", Open: true, Content: []fluidui.Element{fluidui.Text("t", "Hello")}})
+		return fluidui.NewDrawer(fluidui.DrawerOptions{Title: "Title", Open: true, Content: []fluidui.Element{fluidui.Text("Hello").ID("t")}}).ID("panel")
 	},
 	"hover card": func() fluidui.Element {
-		card := fluidui.HoverCard("panel", fluidui.Text("t", "Hello")).Title("Title").Open()
+		card := fluidui.HoverCard(fluidui.Text("Hello").ID("t")).ID("panel").Title("Title").Open()
 		card.Widget.HoverCard.AnchorID = "root"
 		return card
 	},
@@ -225,7 +225,7 @@ var panels = map[string]func() fluidui.Element{
 var scarlet = color.NRGBA{R: 200, G: 10, B: 10, A: 255}
 
 func page(child fluidui.Element) fluidui.Element {
-	return fluidui.FlexColumn("root", child).Size(900, 700)
+	return fluidui.FlexColumn(child).ID("root").Size(900, 700)
 }
 
 // A background changes the fill and nothing else of any panel, in any skin, and the
@@ -375,8 +375,8 @@ func TestAPanelFollowsALiveThemeChange(t *testing.T) {
 func TestATabListOnFractionalBoundsTakesItsBackground(t *testing.T) {
 	for _, l := range looks()[:4] {
 		t.Run(l.name, func(t *testing.T) {
-			tabs := fluidui.NewTabs("tabs", fluidui.TabsProps{Items: []fluidui.TabItem{{Value: "a", Text: "One"}}}).Fluid()
-			root := fluidui.FlexColumn("root", tabs).Size(900, 700).Padding(10.3)
+			tabs := fluidui.NewTabs(fluidui.TabsProps{Items: []fluidui.TabItem{{Value: "a", Text: "One"}}}).ID("tabs").Fluid()
+			root := fluidui.FlexColumn(tabs).ID("root").Size(900, 700).Padding(10.3)
 			view := fluidui.NewUI()
 			t.Cleanup(view.Close)
 			view.SetSkin(l.skin)
@@ -414,9 +414,9 @@ func TestATabListOnFractionalBoundsTakesItsBackground(t *testing.T) {
 func TestGlassLeavesThePanelAlone(t *testing.T) {
 	l := looks()[2]
 	glass := fluidui.GlassOptions{}
-	view, plain := painted(t, l, page(fluidui.Card("panel").Size(300, 200).WithGlass(glass)))
+	view, plain := painted(t, l, page(fluidui.Card().ID("panel").Size(300, 200).WithGlass(glass)))
 	b := panelBounds(t, view, "panel")
-	_, ops := painted(t, l, page(fluidui.Card("panel").Size(300, 200).WithGlass(glass).Background(fluidui.Solid(scarlet))))
+	_, ops := painted(t, l, page(fluidui.Card().ID("panel").Size(300, 200).WithGlass(glass).Background(fluidui.Solid(scarlet))))
 	for _, op := range ops {
 		if op.kind == "surface" && op.bounds == b && op.style.Fill.Color == scarlet {
 			t.Fatalf("a surface under glass: %+v", op)
@@ -430,7 +430,7 @@ func TestGlassLeavesThePanelAlone(t *testing.T) {
 // A Sheet's one lit edge is not its box, so a background leaves it there.
 func TestASheetKeepsItsEdge(t *testing.T) {
 	l := looks()[2]
-	_, ops := painted(t, l, page(fluidui.Sheet("panel", fluidui.Text("t", "Hello")).Title("Title").Open().Background(fluidui.Solid(scarlet))))
+	_, ops := painted(t, l, page(fluidui.Sheet(fluidui.Text("Hello").ID("t")).ID("panel").Title("Title").Open().Background(fluidui.Solid(scarlet))))
 	if !slices.ContainsFunc(ops, func(op paintOp) bool {
 		return op.kind == "fill" && op.ink == l.theme.Border && min(op.bounds.W, op.bounds.H) == 1
 	}) {
@@ -460,7 +460,7 @@ func TestAWholeSurfaceStaysWhole(t *testing.T) {
 // A container with no panel paints what it was given and nothing else.
 func TestAPlainContainerIsAsItWas(t *testing.T) {
 	for _, l := range looks() {
-		view, ops := painted(t, l, page(fluidui.FlexColumn("box").Size(100, 100).Background(fluidui.Solid(scarlet))))
+		view, ops := painted(t, l, page(fluidui.FlexColumn().ID("box").Size(100, 100).Background(fluidui.Solid(scarlet))))
 		b := panelBounds(t, view, "box")
 		fill, _ := boxFill(ops, b)
 		if fill.kind != "surface" || fill.radius != 0 || fill.style.BorderWidth != 0 || len(fill.style.Shadows) != 0 {
@@ -475,7 +475,7 @@ func TestAPlainContainerIsAsItWas(t *testing.T) {
 // Paint on a container is its own decoration unless it says it is the panel.
 func TestAPaintThatIsNotAPanelStaysOverTheBackground(t *testing.T) {
 	l := looks()[0]
-	e := fluidui.FlexColumn("box").Size(100, 100).Background(fluidui.Solid(scarlet))
+	e := fluidui.FlexColumn().ID("box").Size(100, 100).Background(fluidui.Solid(scarlet))
 	e.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 3, color.NRGBA{G: 100, A: 40}) }
 	view, ops := painted(t, l, page(e))
 	b := panelBounds(t, view, "box")

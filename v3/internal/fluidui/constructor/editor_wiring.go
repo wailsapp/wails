@@ -81,7 +81,7 @@ func (e *Editor) setWiring(on bool) {
 // frame's controls. It is hidden when off, when it is neither laid out nor painted.
 func (e *Editor) mountWiring(host string) error {
 	e.wiring.hover = noWiringHit
-	element := fluidui.NewCustomElement(wiringLines, &wiringLinesElement{e}, fluidui.CustomElementOptions{})
+	element := fluidui.NewCustomElement(&wiringLinesElement{e}, fluidui.CustomElementOptions{}).ID(wiringLines)
 	element.Widget.Parent = host
 	element.Widget.Hidden = true
 	element.Widget.PresentationBounds = func() fluidui.Rect { return e.wiring.size }

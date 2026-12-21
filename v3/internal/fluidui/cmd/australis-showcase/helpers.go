@@ -12,10 +12,10 @@ func say(u *fluidui.UI, id, text string) {
 
 // column is a vertical stack with the showcase's usual gap.
 func column(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Gap: 14}, children...)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 14}, children...).ID(id)
 }
 
 // row is a horizontal, vertically centred stack.
 func row(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter}, children...)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter}, children...).ID(id)
 }

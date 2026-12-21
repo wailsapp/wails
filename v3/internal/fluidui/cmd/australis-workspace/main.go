@@ -90,10 +90,10 @@ func run() error {
 		return family.Light
 	}
 	var setDark func(bool)
-	toolbar := fluidui.NewFlex("toolbar", fluidui.FlexStyle{Direction: fluidui.Row, AlignItems: fluidui.AlignCenter, Gap: 10, Padding: fluidui.Edges{Top: 10, Right: 16, Bottom: 2, Left: 16}},
-		fluidui.NewSwitch("dark-switch", fluidui.SwitchProps{Checked: *dark, OnChange: func(on bool) { setDark(on) }}),
-		fluidui.NewText("dark-label", "Dark mode  (T)", fluidui.TextProps{}))
-	app := fluidui.NewFlex("app", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, toolbar)
+	toolbar := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, AlignItems: fluidui.AlignCenter, Gap: 10, Padding: fluidui.Edges{Top: 10, Right: 16, Bottom: 2, Left: 16}},
+		fluidui.NewSwitch(fluidui.SwitchProps{Checked: *dark, OnChange: func(on bool) { setDark(on) }}).ID("dark-switch"),
+		fluidui.NewText("Dark mode  (T)", fluidui.TextProps{}).ID("dark-label")).ID("toolbar")
+	app := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, toolbar).ID("app")
 	if err := view.AddTree(app); err != nil {
 		return err
 	}
@@ -244,6 +244,6 @@ func savePNG(source *gpu.Image, path string) error {
 
 // paneLabel is a pane body holding one line of text, with standard padding.
 func paneLabel(id, text string) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100), Padding: fluidui.AllEdges(14)},
-		fluidui.NewText(id+"-text", text, fluidui.TextProps{}))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100), Padding: fluidui.AllEdges(14)},
+		fluidui.NewText(text, fluidui.TextProps{}).ID(id+"-text")).ID(id)
 }

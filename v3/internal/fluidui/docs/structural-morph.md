@@ -10,9 +10,9 @@ A `StructuralMorph` supplies an authored `Element` tree with the same root ID an
 
 ```go
 next := fluidui.StructuralMorph{
-    Tree: fluidui.FlexColumn("channels",
-        fluidui.NewDial("master", fluidui.SliderProps{OnChange: changeMaster}),
-    ),
+    Tree: fluidui.FlexColumn(
+        fluidui.NewDial(fluidui.SliderProps{OnChange: changeMaster}).ID("master"),
+    ).ID("channels"),
     Links: []fluidui.MorphLink{{
         From: []string{"left", "right"},
         To:   []string{"master"},

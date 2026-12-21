@@ -75,13 +75,13 @@ func tabsBehaviorFixture(t *testing.T, orientation TabsOrientation, mode TabsAct
 	}
 	tabs := Element{Widget: &Widget{ID: "tabs", Kind: TabsKind, Tabs: &TabsOptions{Value: "a", Orientation: orientation, ActivationMode: mode}, Flex: &FlexStyle{Height: Px(220), NoShrink: true}}, Children: []Element{list}}
 	for _, choice := range []string{"a", "b", "c"} {
-		tabs = tabs.WithChildren(Element{Widget: &Widget{ID: "panel-" + choice, Kind: TabsContentKind, Choice: choice}, Children: []Element{Input("input-" + choice).Value("Draft " + choice)}})
+		tabs = tabs.WithChildren(Element{Widget: &Widget{ID: "panel-" + choice, Kind: TabsContentKind, Choice: choice}, Children: []Element{idInput("input-" + choice).Value("Draft " + choice)}})
 	}
 	dir := LeftToRight
 	if direction == "rtl" {
 		dir = RightToLeft
 	}
-	root := NewDirection("direction", dir, Button("before", "Before"), tabs, Button("after", "After")).WithFlex(FlexStyle{Direction: Column, Gap: 10, Padding: AllEdges(20)})
+	root := idNewDirection("direction", dir, idButton("before", "Before"), tabs, idButton("after", "After")).WithFlex(FlexStyle{Direction: Column, Gap: 10, Padding: AllEdges(20)})
 	if err := ui.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

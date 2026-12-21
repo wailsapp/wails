@@ -15,7 +15,7 @@ func TestDraggingACardMovesIt(t *testing.T) {
 		t.Fatal(err)
 	}
 	screen := fluidui.NewUI()
-	err := screen.AddTree(fluidui.FlexRow("root", board.TodoCards().Width(fluidui.Px(300)).Height(fluidui.Px(600)), board.DoingCards().Width(fluidui.Px(300)).Height(fluidui.Px(600))))
+	err := screen.AddTree(fluidui.FlexRow(board.TodoCards().Width(fluidui.Px(300)).Height(fluidui.Px(600)), board.DoingCards().Width(fluidui.Px(300)).Height(fluidui.Px(600))).ID("root"))
 	if err != nil {
 		t.Fatal(err)
 	}

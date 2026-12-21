@@ -168,7 +168,7 @@ func TestABoundPasswordIsNeverHandedOver(t *testing.T) {
 	b.next()
 	view := NewUI()
 	secret := NewProperty("")
-	field := Input("pw").BindValue(secret)
+	field := idInput("pw").BindValue(secret)
 	field.Widget.Password = true
 	if err := view.AddTree(field); err != nil {
 		t.Fatal(err)
@@ -196,18 +196,18 @@ func widgetWindow(t *testing.T, changedDefault string, bound *Property[string], 
 	t.Helper()
 	rows := make([]Element, 60)
 	for i := range rows {
-		rows[i] = Text("row-"+strconv.Itoa(i), "row").WithHeight(Px(20))
+		rows[i] = idText("row-"+strconv.Itoa(i), "row").WithHeight(Px(20))
 	}
-	password := NewInput("password", InputProps{})
+	password := idNewInput("password", InputProps{})
 	password.Widget.Password = true
 	view := NewUI()
-	if err := view.AddTree(FlexColumn("root",
-		NewInput("name", InputProps{OnChange: heardName}),
-		NewInput("changed", InputProps{Value: changedDefault}),
-		Input("bound").BindValue(bound),
+	if err := view.AddTree(idFlexColumn("root",
+		idNewInput("name", InputProps{OnChange: heardName}),
+		idNewInput("changed", InputProps{Value: changedDefault}),
+		idInput("bound").BindValue(bound),
 		password,
-		Checkbox("agree"),
-		NewScrollArea("list", ScrollAreaProps{}, FlexColumn("rows", rows...)).WithHeight(Px(100)),
+		idCheckbox("agree"),
+		idNewScrollArea("list", ScrollAreaProps{}, idFlexColumn("rows", rows...)).WithHeight(Px(100)),
 	)); err != nil {
 		t.Fatal(err)
 	}
@@ -411,11 +411,11 @@ func TestADefaultChangedInCodeShows(t *testing.T) {
 func groupsWindow(t *testing.T, heard func(string)) *UI {
 	t.Helper()
 	view := NewUI()
-	if err := view.AddTree(FlexColumn("root",
-		NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}, OnChange: func(v string) { heard("tabs " + v) }}),
-		NewRadioGroup("size", RadioGroupProps{Options: []Choice{{Value: "s", Text: "S"}, {Value: "m", Text: "M"}}, Value: "s", OnChange: func(v string) { heard("size " + v) }}),
-		NewAccordion("faq", AccordionProps{Items: []AccordionItem{{Value: "one", Title: "One"}, {Value: "two", Title: "Two"}}, Values: []string{"one"}}),
-		NewCollapsible("more", CollapsibleProps{OnOpenChange: func(open bool) { heard("more " + strconv.FormatBool(open)) }}),
+	if err := view.AddTree(idFlexColumn("root",
+		idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}, OnChange: func(v string) { heard("tabs " + v) }}),
+		idNewRadioGroup("size", RadioGroupProps{Options: []Choice{{Value: "s", Text: "S"}, {Value: "m", Text: "M"}}, Value: "s", OnChange: func(v string) { heard("size " + v) }}),
+		idNewAccordion("faq", AccordionProps{Items: []AccordionItem{{Value: "one", Title: "One"}, {Value: "two", Title: "Two"}}, Values: []string{"one"}}),
+		idNewCollapsible("more", CollapsibleProps{OnOpenChange: func(open bool) { heard("more " + strconv.FormatBool(open)) }}),
 	)); err != nil {
 		t.Fatal(err)
 	}
@@ -427,7 +427,7 @@ func groupsWindow(t *testing.T, heard func(string)) *UI {
 
 func addLateField(t *testing.T, view *UI) {
 	t.Helper()
-	if err := view.AddTree(FlexColumn("later", NewInput("late", InputProps{}))); err != nil {
+	if err := view.AddTree(idFlexColumn("later", idNewInput("late", InputProps{}))); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(Rect{W: 400, H: 600}); err != nil {
@@ -559,16 +559,16 @@ func tabbedWindow(t *testing.T, size *Property[string]) *UI {
 	t.Helper()
 	rows := make([]Element, 40)
 	for i := range rows {
-		rows[i] = Text("brow-"+strconv.Itoa(i), "row").WithHeight(Px(20))
+		rows[i] = idText("brow-"+strconv.Itoa(i), "row").WithHeight(Px(20))
 	}
 	view := NewUI()
-	if err := view.AddTree(FlexColumn("root",
-		NewTabs("pages", TabsProps{Items: []TabItem{
+	if err := view.AddTree(idFlexColumn("root",
+		idNewTabs("pages", TabsProps{Items: []TabItem{
 			{Value: "a", Text: "A"},
-			{Value: "b", Text: "B", Children: []Element{NewScrollArea("blist", ScrollAreaProps{}, FlexColumn("brows", rows...)).WithHeight(Px(100))}},
+			{Value: "b", Text: "B", Children: []Element{idNewScrollArea("blist", ScrollAreaProps{}, idFlexColumn("brows", rows...)).WithHeight(Px(100))}},
 		}}),
-		NewPagination("pager", PaginationProps{Pages: 3}),
-		NewRadioGroup("size", RadioGroupProps{Options: []Choice{{Value: "s", Text: "S"}, {Value: "m", Text: "M"}, {Value: "l", Text: "L"}}}).BindValue(size),
+		idNewPagination("pager", PaginationProps{Pages: 3}),
+		idNewRadioGroup("size", RadioGroupProps{Options: []Choice{{Value: "s", Text: "S"}, {Value: "m", Text: "M"}, {Value: "l", Text: "L"}}}).BindValue(size),
 	)); err != nil {
 		t.Fatal(err)
 	}

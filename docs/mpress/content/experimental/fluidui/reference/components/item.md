@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func itemExample() fluidui.Element {
-	return fluidui.NewFlex("item-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(420)},
-		fluidui.NewItem("docs", "Documentation", fluidui.ItemProps{Description: "Guides and the API reference.", Icon: "info", Variant: fluidui.Outline}),
-		fluidui.NewItem("notes", "Release notes", fluidui.ItemProps{Description: "What changed in version 3.2."}))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(420)},
+		fluidui.NewItem("Documentation", fluidui.ItemProps{Description: "Guides and the API reference.", Icon: "info", Variant: fluidui.Outline}),
+		fluidui.NewItem("Release notes", fluidui.ItemProps{Description: "What changed in version 3.2."}))
 }
 ```
 
@@ -28,7 +28,7 @@ func itemExample() fluidui.Element {
 ### NewItem
 
 ```go
-func NewItem(id, title string, props ItemProps) Element
+func NewItem(title string, props ItemProps) Element
 ```
 
 ### ItemProps

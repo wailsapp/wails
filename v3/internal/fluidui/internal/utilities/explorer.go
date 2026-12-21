@@ -46,27 +46,27 @@ func NewExplorer(path string) (*Explorer, error) {
 }
 
 func (e *Explorer) build() error {
-	input := fluidui.NewInput("path", fluidui.InputProps{Placeholder: "Directory path", OnCommit: func(path string) { e.Navigate(path) }}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(100), Height: fluidui.Px(36)})
+	input := fluidui.NewInput(fluidui.InputProps{Placeholder: "Directory path", OnCommit: func(path string) { e.Navigate(path) }}).ID("path").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(100), Height: fluidui.Px(36)})
 	e.path = input.Widget
-	status := fluidui.NewText("status", "", fluidui.TextProps{Size: 12}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
+	status := fluidui.NewText("", fluidui.TextProps{Size: 12}).ID("status").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
 	e.status = status.Widget
-	filename := fluidui.NewText("filename", "Select a file", fluidui.TextProps{Size: 16, Weight: 600}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(28), NoShrink: true})
+	filename := fluidui.NewText("Select a file", fluidui.TextProps{Size: 16, Weight: 600}).ID("filename").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(28), NoShrink: true})
 	e.filename = filename.Widget
-	detail := fluidui.NewText("detail", "Use arrows to navigate; Enter opens a folder.", fluidui.TextProps{Size: 12}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
+	detail := fluidui.NewText("Use arrows to navigate; Enter opens a folder.", fluidui.TextProps{Size: 12}).ID("detail").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
 	e.detail = detail.Widget
-	pane := fluidui.NewFlex("preview-pane", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(16)}, filename, detail)
-	sidebar := fluidui.NewFlex("files-pane", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(8)})
-	split := fluidui.NewResizable("split", fluidui.ResizableProps{Options: fluidui.ResizableOptions{WithHandle: true, Panels: map[string]fluidui.ResizablePanelOptions{
+	pane := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(16)}, filename, detail).ID("preview-pane")
+	sidebar := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(8)}).ID("files-pane")
+	split := fluidui.NewResizable(fluidui.ResizableProps{Options: fluidui.ResizableOptions{WithHandle: true, Panels: map[string]fluidui.ResizablePanelOptions{
 		"files-pane": {Size: 32, MinSize: 18}, "preview-pane": {Size: 68, MinSize: 30},
-	}}}, sidebar, pane).WithFlex(fluidui.FlexStyle{Grow: 1, Basis: fluidui.Px(0), MinHeight: fluidui.Px(100)})
-	toolbar := fluidui.NewFlex("toolbar", fluidui.FlexStyle{Gap: 8, Height: fluidui.Px(36), NoShrink: true},
-		fluidui.NewButton("up", "Up", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { e.Navigate(filepath.Dir(e.root)) }}), input,
-		fluidui.NewButton("go", "Open", fluidui.ButtonProps{OnClick: func() { e.Navigate(e.path.Text) }}),
-		fluidui.NewButton("refresh", "Refresh", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { e.Navigate(e.root) }}),
-		fluidui.NewButton("copy", "Copy text", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: e.copyText}),
-	)
-	root := fluidui.NewFlex("app", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(20)},
-		fluidui.NewText("title", "File Explorer", fluidui.TextProps{Size: 24, Weight: 600}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(36), NoShrink: true}), toolbar, split, status)
+	}}}, sidebar, pane).ID("split").WithFlex(fluidui.FlexStyle{Grow: 1, Basis: fluidui.Px(0), MinHeight: fluidui.Px(100)})
+	toolbar := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Height: fluidui.Px(36), NoShrink: true},
+		fluidui.NewButton("Up", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { e.Navigate(filepath.Dir(e.root)) }}).ID("up"), input,
+		fluidui.NewButton("Open", fluidui.ButtonProps{OnClick: func() { e.Navigate(e.path.Text) }}).ID("go"),
+		fluidui.NewButton("Refresh", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { e.Navigate(e.root) }}).ID("refresh"),
+		fluidui.NewButton("Copy text", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: e.copyText}).ID("copy"),
+	).ID("toolbar")
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(20)},
+		fluidui.NewText("File Explorer", fluidui.TextProps{Size: 24, Weight: 600}).ID("title").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(36), NoShrink: true}), toolbar, split, status).ID("app")
 	if err := e.UI.AddTree(root); err != nil {
 		return err
 	}

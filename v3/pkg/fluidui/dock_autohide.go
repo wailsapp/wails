@@ -426,13 +426,13 @@ func (v *dockView) autoHideChanged(id string, on bool) {
 // ones in the group's header: the panel is in the tree at rest, so those are what the
 // keyboard and screen readers reach, and these are for the pointer.
 func (v *dockView) stripElement(id string) Element {
-	e := NewFlex(v.controlID(id, "strip"), FlexStyle{Position: Absolute})
+	e := idNewFlex(v.controlID(id, "strip"), FlexStyle{Position: Absolute})
 	e.Widget.Parent = v.root.ID
 	e.Widget.Paint = func(r *Renderer, b Rect) {
 		v.chrome.Frame(r, b)
 		v.paintStripTitle(r, id, b)
 	}
-	dots := Button(v.controlID(id, "dots"), "").Variant(Ghost).OnClick(func() { v.stripMenu(id) }).WithFlex(FlexStyle{Position: Absolute})
+	dots := idButton(v.controlID(id, "dots"), "").Variant(Ghost).OnClick(func() { v.stripMenu(id) }).WithFlex(FlexStyle{Position: Absolute})
 	dots.Widget.PaintControl = v.chrome.Control
 	dots.Widget.Icons = IconSlots{Leading: lucide.Ellipsis}
 	dots.Widget.component = &componentHooks{headerControl: true, tabStop: func(*UI, *Widget) bool { return false }}

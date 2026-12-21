@@ -31,16 +31,21 @@ type DiffView struct {
 }
 
 func (ui *UI) AddDiffView(options DiffViewOptions) (*DiffView, error) {
-	return addMounted[*DiffView](ui, NewDiffView(options.ID, options))
+	return addMounted[*DiffView](ui, idNewDiffView(options.ID, options))
 }
 
 // NewDiffView is a unified diff with line numbers and +/- markers. Options.ID is
 // replaced by id. Use Into to reach its *DiffView.
-func NewDiffView(id string, options DiffViewOptions) Element {
+func NewDiffView(options DiffViewOptions) Element {
+	return idNewDiffView(placeholderID(), options)
+}
+
+// idNewDiffView is NewDiffView with the ID it is given.
+func idNewDiffView(id string, options DiffViewOptions) Element {
 	if !options.Language.Valid() {
 		return failedElement(id, fmt.Errorf("unknown syntax language %q", options.Language))
 	}
-	e := NewTextView(id, TextViewOptions{Parent: options.Parent, Bounds: options.Bounds, Flex: options.Flex})
+	e := idNewTextView(id, TextViewOptions{Parent: options.Parent, Bounds: options.Bounds, Flex: options.Flex})
 	if e.err != nil {
 		return e
 	}

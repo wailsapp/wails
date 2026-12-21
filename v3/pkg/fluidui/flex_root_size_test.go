@@ -4,8 +4,8 @@ import "testing"
 
 func TestRootScrollAreaFlexSizeTracksViewport(t *testing.T) {
 	ui := NewUI()
-	scroll := NewScrollArea("scroll", ScrollAreaProps{},
-		NewFlex("content", FlexStyle{Width: Percent(100), Height: Px(1200)}),
+	scroll := idNewScrollArea("scroll", ScrollAreaProps{},
+		idNewFlex("content", FlexStyle{Width: Percent(100), Height: Px(1200)}),
 	).WithFlex(FlexStyle{Width: Percent(100), Height: Percent(100)})
 	if err := ui.AddTree(scroll); err != nil {
 		t.Fatal(err)
@@ -78,9 +78,9 @@ func TestRootFlexDimensionsPreserveManualAndParentAllocations(t *testing.T) {
 	addWidget(t, ui, manual)
 	growOnly := &Widget{ID: "grow-only", Kind: InputKind, Bounds: Rect{W: 90, H: 36}, Flex: &FlexStyle{Grow: 1}}
 	addWidget(t, ui, growOnly)
-	if err := ui.AddTree(NewFlex("row", FlexStyle{Width: Px(200), Height: Px(60)},
-		Input("a").WithFlex(FlexStyle{Width: Px(200), Height: Percent(100)}),
-		Input("b").WithFlex(FlexStyle{Width: Px(200), Height: Percent(100)}),
+	if err := ui.AddTree(idNewFlex("row", FlexStyle{Width: Px(200), Height: Px(60)},
+		idInput("a").WithFlex(FlexStyle{Width: Px(200), Height: Percent(100)}),
+		idInput("b").WithFlex(FlexStyle{Width: Px(200), Height: Percent(100)}),
 	)); err != nil {
 		t.Fatal(err)
 	}

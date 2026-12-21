@@ -56,9 +56,9 @@ func checkBoxModelContrastNative(t *testing.T, dark bool, scale float64) {
 	app := fluidui.NewUI()
 	app.MeasureWidget = r.MeasureWidget
 	values := &fluidui.BoxModelValues{Present: true, Margin: [4]float64{24, 16, 24, 16}, Border: [4]float64{1, 1, 1, 1}, Padding: [4]float64{12, 8, 12, 8}, Width: 128, Height: 64, Position: "absolute"}
-	diagram := fluidui.NewBoxModel("box", values).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(360), Height: fluidui.Px(190), NoShrink: true})
+	diagram := fluidui.NewBoxModel(values).ID("box").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(360), Height: fluidui.Px(190), NoShrink: true})
 	backdrop := theme.Card
-	host := fluidui.NewFlex("inspector", fluidui.FlexStyle{Width: fluidui.Px(400), Height: fluidui.Px(230), Padding: fluidui.AllEdges(20)}, diagram)
+	host := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Px(400), Height: fluidui.Px(230), Padding: fluidui.AllEdges(20)}, diagram).ID("inspector")
 	host.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, backdrop) }
 	if err := app.AddTree(host); err != nil {
 		t.Fatal(err)

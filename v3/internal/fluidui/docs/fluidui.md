@@ -104,19 +104,19 @@ import (
 )
 
 view := fluidui.NewUI()
-panel := fluidui.NewCard("settings", fluidui.CardProps{
+panel := fluidui.NewCard(fluidui.CardProps{
     Title: "Document",
     Description: "Image output settings",
 },
-    fluidui.NewInput("name", fluidui.InputProps{Value: "Landscape"}),
-    fluidui.NewField("quality-row", fluidui.FieldProps{Label: "Quality", Horizontal: true}, fluidui.NewSlider("quality", fluidui.SliderProps{
+    fluidui.NewInput(fluidui.InputProps{Value: "Landscape"}).ID("name"),
+    fluidui.NewField(fluidui.FieldProps{Label: "Quality", Horizontal: true}, fluidui.NewSlider(fluidui.SliderProps{
             Value: 90,
             OnChange: func(value float64) { /* update application state */ },
-        })),
-    fluidui.NewButton("apply", "Apply", fluidui.ButtonProps{
+        }).ID("quality")).ID("quality-row"),
+    fluidui.NewButton("Apply", fluidui.ButtonProps{
         OnClick: func() { /* perform the action */ },
-    }),
-)
+    }).ID("apply"),
+).ID("settings")
 if err := view.AddTree(panel); err != nil { return err }
 ```
 

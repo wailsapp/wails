@@ -3,7 +3,7 @@ package fluidui
 import "testing"
 
 func TestCompactWindowChromeRetainsContentAndRestoresTabs(t *testing.T) {
-	w, err := NewDockWorkspace([]DockPanel{{ID: "one", Title: "Map", Content: Input("value").Value("preserved")}}, DockLayout{Version: 1, Root: &DockNode{ID: "group", Tabs: []string{"one"}, Active: "one"}})
+	w, err := NewDockWorkspace([]DockPanel{{ID: "one", Title: "Map", Content: idInput("value").Value("preserved")}}, DockLayout{Version: 1, Root: &DockNode{ID: "group", Tabs: []string{"one"}, Active: "one"}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -59,7 +59,7 @@ func TestCompactWindowChromeRetainsContentAndRestoresTabs(t *testing.T) {
 			app.CloseSelect()
 		}
 	}
-	if err = w.AddPanel(DockPanel{ID: "two", Content: Text("other", "other")}, DockTarget{Node: "group", Index: -1}); err != nil {
+	if err = w.AddPanel(DockPanel{ID: "two", Content: idText("other", "other")}, DockTarget{Node: "group", Index: -1}); err != nil {
 		t.Fatal(err)
 	}
 	layout()

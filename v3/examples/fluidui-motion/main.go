@@ -34,21 +34,21 @@ func (t *tour) show(err error) {
 
 // tile is a coloured box to animate.
 func tile(id, label string, fill color.NRGBA) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(180), Height: fluidui.Px(96), Padding: fluidui.AllEdges(14), NoShrink: true},
-		fluidui.Text(id+"-label", label).Color(white).Weight(600),
-	).WithSurface(fluidui.SurfaceStyle{Radius: 14, Fill: fluidui.Paint{Color: fill}})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(180), Height: fluidui.Px(96), Padding: fluidui.AllEdges(14), NoShrink: true},
+		fluidui.Text(label).ID(id+"-label").Color(white).Weight(600),
+	).ID(id).WithSurface(fluidui.SurfaceStyle{Radius: 14, Fill: fluidui.Paint{Color: fill}})
 }
 
 func page(id, heading, intro string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.FlexColumn(id+"-page",
-		fluidui.Text(id+"-heading", heading).FontSize(22).Weight(700),
-		fluidui.Text(id+"-intro", intro).Muted(),
-		fluidui.FlexColumn(id+"-body", children...).Gap(16).Grow(1),
-	).Gap(8).Grow(1)
+	return fluidui.FlexColumn(
+		fluidui.Text(heading).ID(id+"-heading").FontSize(22).Weight(700),
+		fluidui.Text(intro).ID(id+"-intro").Muted(),
+		fluidui.FlexColumn(children...).ID(id+"-body").Gap(16).Grow(1),
+	).ID(id+"-page").Gap(8).Grow(1)
 }
 
 func row(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.FlexRow(id, children...).Gap(8).Wrap()
+	return fluidui.FlexRow(children...).ID(id).Gap(8).Wrap()
 }
 
 // presets plays any of the 97 named animations on a widget that is already there.
@@ -60,16 +60,16 @@ func (t *tour) presets() fluidui.Element {
 	}
 	buttons := row("preset-buttons")
 	for _, name := range []string{"bounce", "rubberBand", "tada", "wobble", "heartBeat", "backInLeft"} {
-		buttons = buttons.WithChildren(fluidui.Button("preset-"+name, name).Variant(fluidui.Outline).OnClick(func() { play(name) }))
+		buttons = buttons.WithChildren(fluidui.Button(name).ID("preset-"+name).Variant(fluidui.Outline).OnClick(func() { play(name) }))
 	}
 	var everything []fluidui.SelectOption
 	for _, name := range fluidui.AnimationPresetNames() {
 		everything = append(everything, fluidui.SelectOption{Value: name, Label: name})
 	}
 	return page("presets", "Presets", "Name one, on the way in or on a widget that is on screen.",
-		fluidui.FlexRow("preset-stage", tile("preset-tile", "Preset", indigo).WithAnimationPreset("fadeInUp")).Height(fluidui.Px(150)).Align(fluidui.AlignCenter),
+		fluidui.FlexRow(tile("preset-tile", "Preset", indigo).WithAnimationPreset("fadeInUp")).ID("preset-stage").Height(fluidui.Px(150)).Align(fluidui.AlignCenter),
 		buttons,
-		fluidui.Select("preset-all").Options(everything).Placeholder("All 97").OnChange(play).Width(fluidui.Px(220)),
+		fluidui.Select().ID("preset-all").Options(everything).Placeholder("All 97").OnChange(play).Width(fluidui.Px(220)),
 	)
 }
 
@@ -98,25 +98,25 @@ func (t *tour) presence() fluidui.Element {
 		Transition: animations.TweenTransition(.14, animations.EaseOut),
 	}
 	return page("presence", "Enter and exit", "Motion changes what is painted. Layout and input stay where they are until it ends.",
-		fluidui.FlexRow("chips", chip(1), chip(2), chip(3)).Gap(8).Height(fluidui.Px(104)).
+		fluidui.FlexRow(chip(1), chip(2), chip(3)).ID("chips").Gap(8).Height(fluidui.Px(104)).
 			WithLayoutGroup(fluidui.Transition{Duration: .25, Easing: fluidui.EaseInOut}),
 		row("chip-buttons",
-			fluidui.Button("chip-add", "Add").OnClick(func() {
+			fluidui.Button("Add").ID("chip-add").OnClick(func() {
 				chips++
 				t.show(t.screen.AddChildTree("chips", chip(chips)))
 			}),
-			fluidui.Button("chip-remove", "Remove").Variant(fluidui.Outline).OnClick(func() {
+			fluidui.Button("Remove").ID("chip-remove").Variant(fluidui.Outline).OnClick(func() {
 				if chips > 0 {
 					t.show(t.screen.RemoveAnimated(fmt.Sprintf("chip-%d", chips)))
 					chips--
 				}
 			}),
 		),
-		fluidui.FlexRow("presence-tiles",
+		fluidui.FlexRow(
 			tile("bound-tile", "BindVisible", indigo).WithMotion(leaving).BindVisible(shown),
 			tile("hover-tile", "Hover or press", rose).WithMotion(hovering),
-		).Gap(12).Height(fluidui.Px(104)),
-		fluidui.Button("bound-toggle", "Toggle").Variant(fluidui.Outline).OnClick(func() { shown.Set(!shown.Get()) }),
+		).ID("presence-tiles").Gap(12).Height(fluidui.Px(104)),
+		fluidui.Button("Toggle").ID("bound-toggle").Variant(fluidui.Outline).OnClick(func() { shown.Set(!shown.Get()) }),
 	)
 }
 
@@ -135,7 +135,7 @@ func (t *tour) transitions() fluidui.Element {
 	buttons := row("effect-buttons")
 	effect := func(id, label string, spec fluidui.ComponentTransitionSpec) {
 		spec.Timing = timing
-		buttons = buttons.WithChildren(fluidui.Button(id, label).Variant(fluidui.Outline).OnClick(func() {
+		buttons = buttons.WithChildren(fluidui.Button(label).ID(id).Variant(fluidui.Outline).OnClick(func() {
 			t.show(t.screen.ConfigureComponentTransition("effect-tile", spec))
 			shown.Set(!shown.Get())
 		}))
@@ -159,11 +159,11 @@ func (t *tour) morphs() fluidui.Element {
 	look := fluidui.NewProperty("small")
 	moved := false
 	panel := func(id string, children ...fluidui.Element) fluidui.Element {
-		return fluidui.FlexColumn(id, children...).Width(fluidui.Px(240)).Height(fluidui.Px(120)).Padding(12).Gap(8).
+		return fluidui.FlexColumn(children...).ID(id).Width(fluidui.Px(240)).Height(fluidui.Px(120)).Padding(12).Gap(8).
 			WithSurface(fluidui.SurfaceStyle{Radius: 10, BorderWidth: 1, Border: fluidui.Paint{Color: color.NRGBA{R: 128, G: 128, B: 140, A: 90}}})
 	}
 	return page("morphs", "Morphing", "Size, radius, colour, shadow and opacity all move together.",
-		fluidui.FlexRow("morph-stage",
+		fluidui.FlexRow(
 			tile("morph-tile", "Morph me", indigo).WithMorphStates(fluidui.MorphStates{
 				Initial: "small",
 				Timing:  fluidui.Transition{Duration: .5, Easing: fluidui.EaseInOut},
@@ -178,19 +178,19 @@ func (t *tour) morphs() fluidui.Element {
 					},
 				},
 			}).BindMorphState(look),
-		).Height(fluidui.Px(160)),
-		fluidui.Button("morph-toggle", "Change state").Variant(fluidui.Outline).OnClick(func() {
+		).ID("morph-stage").Height(fluidui.Px(160)),
+		fluidui.Button("Change state").ID("morph-toggle").Variant(fluidui.Outline).OnClick(func() {
 			if look.Get() == "small" {
 				look.Set("large")
 			} else {
 				look.Set("small")
 			}
 		}),
-		fluidui.FlexRow("shared-root",
-			panel("shared-left", fluidui.Input("shared-field").Placeholder("Type, then move me")),
-			panel("shared-right", fluidui.Text("shared-title", "Inspector").Muted()),
-		).Gap(12),
-		fluidui.Button("shared-move", "Move across").Variant(fluidui.Outline).OnClick(func() {
+		fluidui.FlexRow(
+			panel("shared-left", fluidui.Input().ID("shared-field").Placeholder("Type, then move me")),
+			panel("shared-right", fluidui.Text("Inspector").ID("shared-title").Muted()),
+		).ID("shared-root").Gap(12),
+		fluidui.Button("Move across").ID("shared-move").Variant(fluidui.Outline).OnClick(func() {
 			target, err := t.screen.CaptureComponentMorph("shared-root")
 			if err != nil {
 				t.show(err)
@@ -208,10 +208,10 @@ func (t *tour) morphs() fluidui.Element {
 func (t *tour) structure() fluidui.Element {
 	timing := fluidui.Transition{Duration: .5, Easing: fluidui.EaseInOut}
 	split := func(left, right float64) fluidui.Element {
-		return fluidui.FlexColumn("channels",
-			fluidui.Slider("left").Position(left).Fluid(),
-			fluidui.Slider("right").Position(right).Fluid(),
-		).Gap(12).Width(fluidui.Px(360))
+		return fluidui.FlexColumn(
+			fluidui.Slider().ID("left").Position(left).Fluid(),
+			fluidui.Slider().ID("right").Position(right).Fluid(),
+		).ID("channels").Gap(12).Width(fluidui.Px(360))
 	}
 	join := fluidui.MorphLink{
 		From: []string{"left", "right"}, To: []string{"master"},
@@ -230,13 +230,13 @@ func (t *tour) structure() fluidui.Element {
 	return page("structure", "Structural morph", "Two sliders combine into one, and split again.",
 		split(20, 80),
 		row("structure-buttons",
-			fluidui.Button("structure-join", "Combine").OnClick(func() {
+			fluidui.Button("Combine").ID("structure-join").OnClick(func() {
 				t.show(t.screen.MorphStructure("channels", fluidui.StructuralMorph{
-					Tree:  fluidui.FlexColumn("channels", fluidui.Slider("master").Fluid()).Width(fluidui.Px(360)),
+					Tree:  fluidui.FlexColumn(fluidui.Slider().ID("master").Fluid()).ID("channels").Width(fluidui.Px(360)),
 					Links: []fluidui.MorphLink{join},
 				}, timing))
 			}),
-			fluidui.Button("structure-split", "Split").Variant(fluidui.Outline).OnClick(func() {
+			fluidui.Button("Split").ID("structure-split").Variant(fluidui.Outline).OnClick(func() {
 				t.show(t.screen.MorphStructure("channels", fluidui.StructuralMorph{Tree: split(0, 0), Links: []fluidui.MorphLink{part}}, timing))
 			}),
 		),
@@ -249,7 +249,7 @@ func (t *tour) words() fluidui.Element {
 		return animations.NewProps().WithWipe(animations.Wipe{Shape: animations.WipeCircle, OriginX: .5, OriginY: .5, Progress: progress})
 	}
 	return page("words", "Text, wipes and filters", "Each is a MotionSpec, so ReplayMotion plays it again.",
-		fluidui.Text("flying-text", "Motion, natively.").FontSize(40).Weight(700).WithMotion(&fluidui.MotionSpec{
+		fluidui.Text("Motion, natively.").ID("flying-text").FontSize(40).Weight(700).WithMotion(&fluidui.MotionSpec{
 			Animate: animations.NewProps(),
 			Text: &fluidui.TextMotion{
 				Split:      animations.SplitGraphemes,
@@ -259,7 +259,7 @@ func (t *tour) words() fluidui.Element {
 				Stagger:    .04,
 			},
 		}),
-		fluidui.FlexRow("effect-row",
+		fluidui.FlexRow(
 			tile("wipe-tile", "Wipe", indigo).WithMotion(&fluidui.MotionSpec{
 				Initial: wipe(0), Animate: wipe(1), Transition: animations.TweenTransition(.7, animations.EaseInOut),
 			}),
@@ -268,8 +268,8 @@ func (t *tour) words() fluidui.Element {
 				Animate:    animations.NewProps().WithBlur(0).WithSaturation(1),
 				Transition: animations.TweenTransition(.9, animations.EaseOut),
 			}),
-		).Gap(12),
-		fluidui.Button("words-replay", "Replay").OnClick(func() {
+		).ID("effect-row").Gap(12),
+		fluidui.Button("Replay").ID("words-replay").OnClick(func() {
 			for _, id := range []string{"flying-text", "wipe-tile", "filter-tile"} {
 				t.show(t.screen.ReplayMotion(id))
 			}
@@ -281,33 +281,33 @@ func (t *tour) words() fluidui.Element {
 func (t *tour) particles() fluidui.Element {
 	var now float64
 	shape := fluidui.NewProperty("helix")
-	field := fluidui.NewCustom("field", func(r *fluidui.Renderer, b fluidui.Rect) {
+	field := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.MotionField(b, fluidui.MotionField{Shape: shape.Get(), Count: 1800, Time: now, Trails: true, Grid: true})
-	}).WithFlex(fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(0), Right: fluidui.Px(0), Bottom: fluidui.Px(0)}).
+	}).ID("field").WithFlex(fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(0), Right: fluidui.Px(0), Bottom: fluidui.Px(0)}).
 		OnFrame(func(seconds float64) bool {
 			now = seconds
 			return true
 		})
 	buttons := row("shape-buttons")
 	for _, name := range []string{"helix", "orbit", "wave", "wails"} {
-		buttons = buttons.WithChildren(fluidui.Button("shape-"+name, name).Variant(fluidui.Outline).OnClick(func() { shape.Set(name) }))
+		buttons = buttons.WithChildren(fluidui.Button(name).ID("shape-"+name).Variant(fluidui.Outline).OnClick(func() { shape.Set(name) }))
 	}
 	return page("particles", "Particles and glass", "The field paints from a clock, so reduced motion holds it still.",
-		fluidui.FlexRow("field-stage",
+		fluidui.FlexRow(
 			field,
-			fluidui.FlexColumn("glass-pane",
-				fluidui.Text("glass-title", "Liquid glass").FontSize(20).Weight(700).Color(white),
-				fluidui.Text("glass-text", "It refracts what is behind it.").Color(white),
-			).Width(fluidui.Px(260)).Height(fluidui.Px(120)).Padding(18).Gap(6).WithGlass(fluidui.GlassOptions{Radius: 22}),
-		).Height(fluidui.Px(330)).Padding(32).Grow(1),
+			fluidui.FlexColumn(
+				fluidui.Text("Liquid glass").ID("glass-title").FontSize(20).Weight(700).Color(white),
+				fluidui.Text("It refracts what is behind it.").ID("glass-text").Color(white),
+			).ID("glass-pane").Width(fluidui.Px(260)).Height(fluidui.Px(120)).Padding(18).Gap(6).WithGlass(fluidui.GlassOptions{Radius: 22}),
+		).ID("field-stage").Height(fluidui.Px(330)).Padding(32).Grow(1),
 		buttons,
 	)
 }
 
 func (t *tour) content() fluidui.Element {
 	nav := fluidui.NewNav("presets")
-	return fluidui.FlexRow("root",
-		fluidui.NewSidebar("rail", fluidui.SidebarOptions{
+	return fluidui.FlexRow(
+		fluidui.NewSidebar(fluidui.SidebarOptions{
 			Width:  190,
 			Active: "presets",
 			Items: []fluidui.SidebarItem{
@@ -321,14 +321,14 @@ func (t *tour) content() fluidui.Element {
 			},
 			OnNavigate: func(page string) { nav.Set(page) },
 			Footer: []fluidui.Element{
-				fluidui.FlexRow("reduced-row",
-					fluidui.Switch("reduced").OnChange(func(on bool) { t.screen.ReducedMotion = on }),
-					fluidui.Text("reduced-label", "Reduce motion").Muted(),
-				).Gap(8),
+				fluidui.FlexRow(
+					fluidui.Switch().ID("reduced").OnChange(func(on bool) { t.screen.ReducedMotion = on }),
+					fluidui.Text("Reduce motion").ID("reduced-label").Muted(),
+				).ID("reduced-row").Gap(8),
 			},
-		}).NoShrink(),
-		fluidui.FlexColumn("main",
-			fluidui.Pages("pages", nav).
+		}).ID("rail").NoShrink(),
+		fluidui.FlexColumn(
+			fluidui.Pages(nav).ID("pages").
 				Page("presets", t.presets()).
 				Page("presence", t.presence()).
 				Page("transitions", t.transitions()).
@@ -336,9 +336,9 @@ func (t *tour) content() fluidui.Element {
 				Page("structure", t.structure()).
 				Page("words", t.words()).
 				Page("particles", t.particles()).Grow(1),
-			fluidui.Text("status", "").BindText(&t.status).Muted(),
-		).Grow(1).Gap(8).Padding(20),
-	)
+			fluidui.Text("").ID("status").BindText(&t.status).Muted(),
+		).ID("main").Grow(1).Gap(8).Padding(20),
+	).ID("root")
 }
 
 func main() {
@@ -347,7 +347,7 @@ func main() {
 		Name: "fluidui-motion",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "fluidui-motion", Width: 980, Height: 640,
 		Content: window.Content(t.content,
 			window.WithView(func(v *window.View) { t.screen = v.UI })),

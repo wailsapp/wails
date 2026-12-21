@@ -292,7 +292,7 @@ func ManifestBindings(data []byte) (*Bindings, error) {
 		}
 	}
 	for _, slot := range listed.Slots {
-		bindings.Slot(slot, func() fluidui.Element { return fluidui.Text("stand-in:"+slot, slot) })
+		bindings.Slot(slot, func() fluidui.Element { return fluidui.Text(slot).ID("stand-in:" + slot) })
 	}
 	for _, action := range listed.Actions {
 		if argument, typed := listed.ActionArgs[action]; typed {

@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func pathBarExample() fluidui.Element {
-	status := fluidui.NewText("path-status", "Click a folder", fluidui.TextProps{})
-	return fluidui.NewFlex("path-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewPathBar("path", &fluidui.PathBar{
+	status := fluidui.NewText("Click a folder", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewPathBar(&fluidui.PathBar{
 			Items: []fluidui.PathStep{
 				{ID: "home", Text: "Home"},
 				{ID: "projects", Text: "Projects"},
@@ -39,7 +39,7 @@ func pathBarExample() fluidui.Element {
 ### NewPathBar
 
 ```go
-func NewPathBar(id string, b *PathBar) Element
+func NewPathBar(b *PathBar) Element
 ```
 
 NewPathBar supplies one Tab stop. Left/Right and Home/End move the keyboard cursor; Enter/Space activate it through OnSelect. Each step also exposes native accessibility focus and activation actions.

@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func timePickerExample() fluidui.Element {
-	status := fluidui.NewText("alarm-status", "Alarm at 07:30", fluidui.TextProps{})
-	return fluidui.NewFlex("time-picker-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewTimePicker("alarm", fluidui.TimePickerProps{
+	status := fluidui.NewText("Alarm at 07:30", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewTimePicker(fluidui.TimePickerProps{
 			Options: fluidui.TimePickerOptions{Value: fluidui.TimeOfDay{Hour: 7, Minute: 30}},
 			OnChange: func(t fluidui.TimeOfDay) {
 				status.Widget.Text = fmt.Sprintf("Alarm at %02d:%02d", t.Hour, t.Minute)
@@ -34,7 +34,7 @@ func timePickerExample() fluidui.Element {
 ### NewTimePicker
 
 ```go
-func NewTimePicker(id string, props TimePickerProps) Element
+func NewTimePicker(props TimePickerProps) Element
 ```
 
 ### TimePickerProps

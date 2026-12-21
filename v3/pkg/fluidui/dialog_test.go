@@ -8,13 +8,13 @@ import (
 )
 
 func dialogFixture() Element {
-	body := FlexColumn("body",
-		Input("name").WithBounds(Rect{H: 36}),
-		Input("email").WithBounds(Rect{H: 36})).Gap(12)
-	foot := FlexRow("footer",
-		Button("cancel", "Cancel").CloseTarget("dialog").Width(Px(80)).Height(Px(36)),
-		Button("save", "Save").CloseTarget("dialog").Width(Px(96)).Height(Px(36)))
-	return Dialog("dialog", body, foot).Title("Edit profile").Description("Update your details.").ContentID("body").FooterID("footer")
+	body := idFlexColumn("body",
+		idInput("name").WithBounds(Rect{H: 36}),
+		idInput("email").WithBounds(Rect{H: 36})).Gap(12)
+	foot := idFlexRow("footer",
+		idButton("cancel", "Cancel").CloseTarget("dialog").Width(Px(80)).Height(Px(36)),
+		idButton("save", "Save").CloseTarget("dialog").Width(Px(96)).Height(Px(36)))
+	return idDialog("dialog", body, foot).Title("Edit profile").Description("Update your details.").ContentID("body").FooterID("footer")
 }
 
 func TestDialogPlacementMatchesBrowserFixtures(t *testing.T) {
@@ -79,7 +79,7 @@ func TestDialogResizeEscapesAncestorScrollAndKeepsFocus(t *testing.T) {
 	addWidget(t, ui, &Widget{ID: "page", Kind: ScrollAreaKind, Bounds: Rect{60, 70, 300, 200}, ContentHeight: 1200})
 	dialog := dialogFixture()
 	dialog.Widget.Parent = "page"
-	if err := ui.AddTree(Button("trigger", "Open").Trigger("dialog").WithBounds(Rect{W: 80, H: 36}), dialog); err != nil {
+	if err := ui.AddTree(idButton("trigger", "Open").Trigger("dialog").WithBounds(Rect{W: 80, H: 36}), dialog); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{20, 30, 800, 600}); err != nil {
@@ -118,8 +118,8 @@ func TestDialogResizeEscapesAncestorScrollAndKeepsFocus(t *testing.T) {
 
 func TestDialogConstrainedHeightPreservesBodyScrolling(t *testing.T) {
 	ui := NewUI()
-	body := ScrollArea("body").ContentSize(0, 1000)
-	dialog := Dialog("dialog", body).Title("History").ContentID("body").Height(Percent(80))
+	body := idScrollArea("body").ContentSize(0, 1000)
+	dialog := idDialog("dialog", body).Title("History").ContentID("body").Height(Percent(80))
 	if err := ui.AddTree(dialog); err != nil {
 		t.Fatal(err)
 	}
@@ -146,7 +146,7 @@ func TestDialogConstrainedHeightPreservesBodyScrolling(t *testing.T) {
 func TestDialogManualPlacementAndValidation(t *testing.T) {
 	ui := NewUI()
 	want := Rect{30, 40, 220, 140}
-	manual := Dialog("manual").Manual().WithBounds(want)
+	manual := idDialog("manual").Manual().WithBounds(want)
 	if err := ui.AddTree(manual); err != nil {
 		t.Fatal(err)
 	}
@@ -157,10 +157,10 @@ func TestDialogManualPlacementAndValidation(t *testing.T) {
 		t.Fatalf("manual bounds changed: %+v", got)
 	}
 	for _, entry := range []Element{
-		Dialog("bad").WithBounds(Rect{W: math.NaN()}),
-		Dialog("bad").WithBounds(Rect{H: -1}),
-		Dialog("bad").FooterID("bad"),
-		Dialog("bad").ContentID("same").FooterID("same"),
+		idDialog("bad").WithBounds(Rect{W: math.NaN()}),
+		idDialog("bad").WithBounds(Rect{H: -1}),
+		idDialog("bad").FooterID("bad"),
+		idDialog("bad").ContentID("same").FooterID("same"),
 	} {
 		if err := ui.AddTree(entry); err == nil || ui.byID["bad"] != nil {
 			t.Fatal("invalid dialog was registered")
@@ -176,7 +176,7 @@ func TestDialogDefaultCompositionAndWrappedHeader(t *testing.T) {
 		}
 		return 100, 36
 	}
-	dialog := Dialog("dialog", Input("first"), Input("second"), FlexRow("footer", Button("done", "Done").CloseTarget("dialog"))).Title("Project settings").Description("One two three four five six seven eight nine ten.").FooterID("footer")
+	dialog := idDialog("dialog", idInput("first"), idInput("second"), idFlexRow("footer", idButton("done", "Done").CloseTarget("dialog"))).Title("Project settings").Description("One two three four five six seven eight nine ten.").FooterID("footer")
 	if err := ui.AddTree(dialog); err != nil {
 		t.Fatal(err)
 	}
@@ -210,11 +210,11 @@ func TestDialogDefaultCompositionAndWrappedHeader(t *testing.T) {
 func TestEnterPressesADialogsDefaultButton(t *testing.T) {
 	ui := NewUI()
 	cancels, saves, commits := 0, 0, 0
-	body := FlexColumn("body", Input("name").OnCommit(func(string) { commits++ }).WithBounds(Rect{H: 36}), Textarea("notes").WithBounds(Rect{H: 60}), Input("other").WithBounds(Rect{H: 36})).Gap(12)
-	foot := FlexRow("footer",
-		Button("save", "Save").OnClick(func() { saves++ }).Width(Px(96)).Height(Px(36)),
-		Button("cancel", "Cancel").Variant(Outline).OnClick(func() { cancels++ }).Width(Px(80)).Height(Px(36)))
-	if err := ui.AddTree(Dialog("dialog", body, foot).Title("Edit").ContentID("body").FooterID("footer")); err != nil {
+	body := idFlexColumn("body", idInput("name").OnCommit(func(string) { commits++ }).WithBounds(Rect{H: 36}), idTextarea("notes").WithBounds(Rect{H: 60}), idInput("other").WithBounds(Rect{H: 36})).Gap(12)
+	foot := idFlexRow("footer",
+		idButton("save", "Save").OnClick(func() { saves++ }).Width(Px(96)).Height(Px(36)),
+		idButton("cancel", "Cancel").Variant(Outline).OnClick(func() { cancels++ }).Width(Px(80)).Height(Px(36)))
+	if err := ui.AddTree(idDialog("dialog", body, foot).Title("Edit").ContentID("body").FooterID("footer")); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.OpenOverlay("dialog"); err != nil {
@@ -255,7 +255,7 @@ func TestEnterPressesADialogsDefaultButton(t *testing.T) {
 func TestEnterOutsideADialogPressesNothing(t *testing.T) {
 	ui := NewUI()
 	clicks := 0
-	tree := FlexColumn("root", Input("field").WithBounds(Rect{H: 36}), Button("go", "Go").OnClick(func() { clicks++ }))
+	tree := idFlexColumn("root", idInput("field").WithBounds(Rect{H: 36}), idButton("go", "Go").OnClick(func() { clicks++ }))
 	if err := ui.AddTree(tree); err != nil {
 		t.Fatal(err)
 	}

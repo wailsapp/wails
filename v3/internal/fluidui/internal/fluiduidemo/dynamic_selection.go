@@ -38,7 +38,7 @@ func (s *dynamicSelection) build() fluidui.Element {
 		id, label string
 		indices   []int
 	}{{"single", "Single", []int{2}}, {"adjacent", "Adjacent", []int{1, 2, 3}}, {"separate", "Separate", []int{0, 2, 4}}} {
-		presets = append(presets, fluidui.NewButton("dynamic-selection-"+preset.id, preset.label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+		presets = append(presets, fluidui.NewButton(preset.label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 			for i, check := range s.checks {
 				check.Checked = false
 				for _, selected := range preset.indices {
@@ -46,17 +46,17 @@ func (s *dynamicSelection) build() fluidui.Element {
 				}
 			}
 			s.refresh()
-		}}))
+		}}).ID("dynamic-selection-"+preset.id))
 	}
 	rows := []fluidui.Element{}
 	for i, name := range []string{"Canvas", "Landscape", "Highlights", "Type", "Guides"} {
 		id := fmt.Sprintf("dynamic-selection-%d", i)
-		check := fluidui.NewCheckbox(id+"-check", fluidui.CheckboxProps{Checked: i >= 1 && i <= 3, OnChange: func(bool) { s.refresh() }})
+		check := fluidui.NewCheckbox(fluidui.CheckboxProps{Checked: i >= 1 && i <= 3, OnChange: func(bool) { s.refresh() }}).ID(id + "-check")
 		label := "Select " + name
 		check.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
 		value := studioText(id+"-value", "", 12, 500, true).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(42), Height: fluidui.Px(20), NoShrink: true})
-		row := fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Height: fluidui.Px(40), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 12}, Gap: 10, AlignItems: fluidui.AlignCenter},
-			check, studioText(id+"-name", name, 13, 400, false).For(check.Widget.ID).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(20)}), value)
+		row := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(40), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 12}, Gap: 10, AlignItems: fluidui.AlignCenter},
+			check, studioText(id+"-name", name, 13, 400, false).For(check.Widget.ID).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(20)}), value).ID(id + "-row")
 		row.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { s.paintRow(r, b, i) }
 		s.checks, s.labels = append(s.checks, check.Widget), append(s.labels, value.Widget)
 		rows = append(rows, row)
@@ -66,20 +66,20 @@ func (s *dynamicSelection) build() fluidui.Element {
 		s.targets = append(s.targets, target)
 		s.motions = append(s.motions, animations.NewSpringValue(target, animations.SpringSnappy()))
 	}
-	list := fluidui.NewFlex("dynamic-selection-list", fluidui.FlexStyle{Direction: fluidui.Column, Height: fluidui.Px(200), NoShrink: true}, rows...)
-	left := fluidui.NewFlex("dynamic-selection-layers", fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(320), MinWidth: fluidui.Px(260), Grow: 1, Gap: 8},
-		count, fluidui.NewFlex("dynamic-selection-presets", fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap}, presets...), list,
-		studioText("dynamic-selection-persistence", "Joined selection · individual layers stay in place", 11, 400, true))
+	list := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Height: fluidui.Px(200), NoShrink: true}, rows...).ID("dynamic-selection-list")
+	left := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(320), MinWidth: fluidui.Px(260), Grow: 1, Gap: 8},
+		count, fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap}, presets...).ID("dynamic-selection-presets"), list,
+		studioText("dynamic-selection-persistence", "Joined selection · individual layers stay in place", 11, 400, true)).ID("dynamic-selection-layers")
 	inspector := s.inspector()
 	s.refresh()
 	return dynamicSection("dynamic-selection", "Selection → shared values", "Select layers to connect their surfaces and edit them together.",
-		fluidui.NewFlex("dynamic-selection-columns", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 28, AlignItems: fluidui.AlignStart}, left, inspector))
+		fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 28, AlignItems: fluidui.AlignStart}, left, inspector).ID("dynamic-selection-columns"))
 }
 
 func (s *dynamicSelection) inspector() fluidui.Element {
 	summary := studioText("dynamic-selection-summary", "", 20, 500, false)
 	s.summary = summary.Widget
-	distribution := fluidui.NewFlex("dynamic-selection-distribution", fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
+	distribution := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true}).ID("dynamic-selection-distribution")
 	distribution.Widget.Paint = s.paintDistribution
 	set := numberField("dynamic-selection-set-value", s.replacement, 0, 100, 5, func(value float64) { s.replacement = value }).Into(&s.setNumber)
 	adjust := numberField("dynamic-selection-adjust-value", s.adjustment, -100, 100, 5, func(value float64) { s.adjustment = value }).Into(&s.adjustNumber)
@@ -92,23 +92,23 @@ func (s *dynamicSelection) inspector() fluidui.Element {
 	}
 	set.Widget.Accessibility = &fluidui.AccessibilityOptions{Description: "Replacement opacity percentage for all selected layers"}
 	adjust.Widget.Accessibility = &fluidui.AccessibilityOptions{Description: "Change in percentage points; every selected layer moves by the same amount"}
-	setButton := fluidui.NewButton("dynamic-selection-set-all", "Set all", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: s.setAll})
-	adjustButton := fluidui.NewButton("dynamic-selection-adjust-together", "Adjust together", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: s.adjustTogether})
+	setButton := fluidui.NewButton("Set all", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: s.setAll}).ID("dynamic-selection-set-all")
+	adjustButton := fluidui.NewButton("Adjust together", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: s.adjustTogether}).ID("dynamic-selection-adjust-together")
 	s.setInput, s.adjustInput, s.setButton, s.adjustButton = set.Widget, adjust.Widget, setButton.Widget, adjustButton.Widget
 	result := studioText("dynamic-selection-result", "Values remain independent until you apply an action.", 11, 400, true)
 	s.result = result.Widget
 	actionRow := func(id string, field, button fluidui.Element) fluidui.Element {
-		return fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-			field.WithFlex(fluidui.FlexStyle{Width: fluidui.Px(112), Height: fluidui.Px(32), NoShrink: true}), button.WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(140), Height: fluidui.Px(32)}))
+		return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+			field.WithFlex(fluidui.FlexStyle{Width: fluidui.Px(112), Height: fluidui.Px(32), NoShrink: true}), button.WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(140), Height: fluidui.Px(32)})).ID(id)
 	}
-	return fluidui.NewFlex("dynamic-selection-inspector", fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(300), MinWidth: fluidui.Px(260), Grow: 1, Gap: 8},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(300), MinWidth: fluidui.Px(260), Grow: 1, Gap: 8},
 		studioText("dynamic-selection-property", "OPACITY · 0–100%", 11, 600, true), summary, distribution,
 		studioText("dynamic-selection-replace-label", "Replace values", 12, 500, false).For("dynamic-selection-set-value::input"),
 		actionRow("dynamic-selection-set-row", set, setButton),
 		studioText("dynamic-selection-set-hint", "Give every selected layer the same opacity.", 11, 400, true),
 		studioText("dynamic-selection-adjust-label", "Adjust by percentage points", 12, 500, false).For("dynamic-selection-adjust-value::input"),
 		actionRow("dynamic-selection-adjust-row", adjust, adjustButton),
-		studioText("dynamic-selection-adjust-hint", "Keep offsets; stop together at either limit.", 11, 400, true), result)
+		studioText("dynamic-selection-adjust-hint", "Keep offsets; stop together at either limit.", 11, 400, true), result).ID("dynamic-selection-inspector")
 }
 
 func (s *dynamicSelection) selectedRange() (count int, low, high float64) {

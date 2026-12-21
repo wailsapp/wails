@@ -13,7 +13,7 @@ func breadcrumbFixture(t *testing.T) (*UI, *PathBar, Element, *[]string) {
 	app := NewUI()
 	picked := new([]string)
 	trail := &PathBar{Items: []PathStep{{"html", "html"}, {"body", "body"}, {"div", "div#hero"}}, Active: "div", OnSelect: func(id string) { *picked = append(*picked, id) }}
-	e := NewPathBar("crumbs", trail).WithBounds(Rect{X: 10, Y: 12, W: 300, H: 24})
+	e := idNewPathBar("crumbs", trail).WithBounds(Rect{X: 10, Y: 12, W: 300, H: 24})
 	if err := app.AddTree(e); err != nil {
 		t.Fatal(err)
 	}

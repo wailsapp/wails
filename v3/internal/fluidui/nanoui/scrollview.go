@@ -22,12 +22,12 @@ type ScrollViewProps struct {
 // native ScrollAreaKind: wheel, touch, keyboard, focus reveal, scrollbar
 // dragging, accessibility and layout all remain owned by FluidUI.
 func NewScrollView(id string, props ScrollViewProps, children ...fluidui.Element) fluidui.Element {
-	e := fluidui.NewScrollArea(id, fluidui.ScrollAreaProps{
+	e := fluidui.NewScrollArea(fluidui.ScrollAreaProps{
 		ContentWidth:  props.ContentWidth,
 		ContentHeight: props.ContentHeight,
 		Offset:        props.Offset,
 		OnScroll:      props.OnScroll,
-	}, children...)
+	}, children...).ID(id)
 	e.Widget.ScrollArea = &fluidui.ScrollAreaOptions{
 		FadeWidth:            props.FadeWidth,
 		HorizontalElasticity: fluidui.ScrollElasticAutomatic,

@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func holdToConfirmExample() fluidui.Element {
-	status := fluidui.NewText("delete-status", "Press and hold to delete", fluidui.TextProps{})
-	return fluidui.NewFlex("hold-to-confirm-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewHoldToConfirm("delete", "Delete project", fluidui.HoldToConfirmProps{
+	status := fluidui.NewText("Press and hold to delete", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewHoldToConfirm("Delete project", fluidui.HoldToConfirmProps{
 			Variant:   fluidui.Destructive,
 			Duration:  1500 * time.Millisecond,
 			OnConfirm: func() { status.Widget.Text = "Project deleted" },
@@ -34,7 +34,7 @@ func holdToConfirmExample() fluidui.Element {
 ### NewHoldToConfirm
 
 ```go
-func NewHoldToConfirm(id, text string, props HoldToConfirmProps) Element
+func NewHoldToConfirm(text string, props HoldToConfirmProps) Element
 ```
 
 NewHoldToConfirm creates a compact button with hold-to-confirm behaviour. The button keeps its visible text as its accessible name and adds instructions for pointer, keyboard and assistive activation.

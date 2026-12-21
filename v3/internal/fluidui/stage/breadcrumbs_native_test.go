@@ -47,11 +47,11 @@ func checkBreadcrumbsNative(t *testing.T, dark bool, scale float64) {
 	var picked []string
 	trail := &fluidui.PathBar{Items: []fluidui.PathStep{{ID: "root", Text: "Application"}, {ID: "workspace", Text: "Workspace"}, {ID: "panel", Text: "Selected panel"}, {ID: "leaf", Text: "Properties"}}, Active: "leaf"}
 	trail.OnSelect = func(id string) { picked = append(picked, id); trail.Active = id }
-	crumbs := fluidui.NewPathBar("crumbs", trail).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(220), Height: fluidui.Px(28), NoShrink: true})
+	crumbs := fluidui.NewPathBar(trail).ID("crumbs").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(220), Height: fluidui.Px(28), NoShrink: true})
 	wrapped := 0
 	paint := crumbs.Widget.Paint
 	crumbs.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { wrapped++; paint(r, b) }
-	host := fluidui.NewFlex("host", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(600), Height: fluidui.Px(160), Padding: fluidui.AllEdges(24)}, crumbs)
+	host := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(600), Height: fluidui.Px(160), Padding: fluidui.AllEdges(24)}, crumbs).ID("host")
 	if err := app.AddTree(host); err != nil {
 		t.Fatal(err)
 	}

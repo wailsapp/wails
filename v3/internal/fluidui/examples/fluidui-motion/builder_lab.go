@@ -160,9 +160,9 @@ func (l *builderLab) timelineSection() fluidui.Element {
 		bar := &fluidui.Widget{ID: id, Kind: fluidui.CustomKind, Flex: &fluidui.FlexStyle{Width: fluidui.Px(110), Height: fluidui.Px(14), NoShrink: true}}
 		barColor := [4]uint32{0x38bdf8, 0x22c55e, 0xeab308, 0xec4899}[i%4]
 		bar.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 7, fluidui.RGB(barColor)) }
-		bars = append(bars, fluidui.NewFlex("lab-track-"+fmt.Sprint(i), fluidui.FlexStyle{Height: fluidui.Px(32), Padding: fluidui.AllEdges(7), NoShrink: true}, motionViewport("lab-lane-"+fmt.Sprint(i), 18, fluidui.Element{Widget: bar})))
+		bars = append(bars, fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(32), Padding: fluidui.AllEdges(7), NoShrink: true}, motionViewport("lab-lane-"+fmt.Sprint(i), 18, fluidui.Element{Widget: bar})).ID("lab-track-"+fmt.Sprint(i)))
 	}
-	stagger := fluidui.NewFlex("lab-stagger", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 6, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignStart})
+	stagger := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 6, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignStart}).ID("lab-stagger")
 	for i, id := range l.staggerIDs {
 		card := &fluidui.Widget{ID: id, Kind: fluidui.CustomKind, Flex: &fluidui.FlexStyle{Width: fluidui.Px(70), Height: fluidui.Px(56), NoShrink: true}}
 		cardColor := [6]uint32{0xf97316, 0x38bdf8, 0x22c55e, 0xeab308, 0xec4899, 0x6366f1}[(i+2)%6]
@@ -172,11 +172,11 @@ func (l *builderLab) timelineSection() fluidui.Element {
 		}
 		stagger = stagger.WithChildren(fluidui.Element{Widget: card})
 	}
-	status := fluidui.Text("lab-status", "position params · labels · stagger · callbacks").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	status := fluidui.Text("position params · labels · stagger · callbacks").ID("lab-status").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	controls := row("lab-controls",
-		fluidui.Button("lab-play", "Play").OnClick(l.play),
-		fluidui.Button("lab-pause", "Pause").OnClick(l.pause),
-		fluidui.Button("lab-restart", "Restart").OnClick(l.restart),
+		fluidui.Button("Play").ID("lab-play").OnClick(l.play),
+		fluidui.Button("Pause").ID("lab-pause").OnClick(l.pause),
+		fluidui.Button("Restart").ID("lab-restart").OnClick(l.restart),
 	)
 	e := l.app.sectionElement("lab-timeline-panel", "Timeline and stagger", "Position parameters (<, >-0.1, +=0.1), labels, stagger from center and lifecycle callbacks.", bars[0], bars[1], bars[2], bars[3], stagger, controls, status)
 	e.Widget.OnStep = func(u *fluidui.UI, _ *fluidui.Widget) bool { return l.step(u.AnimationTime) }
@@ -254,23 +254,23 @@ func (l *builderLab) scrollCanvas() fluidui.Element {
 
 func (l *builderLab) pluginsSection() fluidui.Element {
 	pathControls := row("lab-path-controls",
-		fluidui.Button("lab-path-run", "Run path").OnClick(func() { l.runPath(l.app.ui.AnimationTime) }),
-		fluidui.Text("lab-path-caption", "MotionPath + auto-rotate").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Button("Run path").ID("lab-path-run").OnClick(func() { l.runPath(l.app.ui.AnimationTime) }),
+		fluidui.Text("MotionPath + auto-rotate").ID("lab-path-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 	)
-	drawControls := fluidui.NewFlex("lab-draw-controls", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2},
-		fluidui.Text("lab-draw-caption", "DrawSVG progress").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		fluidui.Slider("lab-draw").Position(0).Step(.01).OnChange(l.setDraw).Range(0, 1),
-	)
-	textControls := fluidui.NewFlex("lab-text-controls", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2},
-		fluidui.Text("lab-text-caption", "TextPlugin (typewriter)").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		fluidui.Slider("lab-type-progress").Position(0).Step(.01).OnChange(l.setText).Range(0, 1),
-	)
-	typewriter := fluidui.NewText("lab-typewriter", "", fluidui.TextProps{Truncate: true})
-	scrollControls := fluidui.NewFlex("lab-scroll-controls", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2},
-		fluidui.Text("lab-scroll-caption", "ScrollTrigger scrub (0–400)").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		fluidui.Slider("lab-scroll").Position(0).Step(1).OnChange(l.setScroll).Range(0, 400),
-	)
-	scrollProgress := fluidui.NewProgress("lab-scroll-progress", 0)
+	drawControls := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2},
+		fluidui.Text("DrawSVG progress").ID("lab-draw-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Slider().ID("lab-draw").Position(0).Step(.01).OnChange(l.setDraw).Range(0, 1),
+	).ID("lab-draw-controls")
+	textControls := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2},
+		fluidui.Text("TextPlugin (typewriter)").ID("lab-text-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Slider().ID("lab-type-progress").Position(0).Step(.01).OnChange(l.setText).Range(0, 1),
+	).ID("lab-text-controls")
+	typewriter := fluidui.NewText("", fluidui.TextProps{Truncate: true}).ID("lab-typewriter")
+	scrollControls := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2},
+		fluidui.Text("ScrollTrigger scrub (0–400)").ID("lab-scroll-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Slider().ID("lab-scroll").Position(0).Step(1).OnChange(l.setScroll).Range(0, 400),
+	).ID("lab-scroll-controls")
+	scrollProgress := fluidui.NewProgress(0).ID("lab-scroll-progress")
 	return l.app.sectionElement("lab-plugins-panel", "Timeline plugins", "MotionPath, DrawSVG, TextPlugin, SplitText (see text section), ScrollTrigger scrubbing and Flip/Draggable via the native APIs.",
 		pathControls, l.pathCanvas(),
 		drawControls, l.drawCanvas(),

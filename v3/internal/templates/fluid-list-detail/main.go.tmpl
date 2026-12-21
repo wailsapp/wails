@@ -45,27 +45,27 @@ func main() {
 		for _, c := range contacts {
 			nodes = append(nodes, fluidui.TreeNode{ID: c.ID, Text: c.Name, Icon: lucide.User, Detail: c.Role})
 		}
-		list := fluidui.FlexColumn("list-pane",
-			fluidui.Text("list-title", "Contacts").Weight(600).Padding(4, 8),
-			fluidui.NewTreeView("list", fluidui.TreeViewOptions{Nodes: nodes, Selected: contacts[0].ID, RowHeight: 36}).
+		list := fluidui.FlexColumn(
+			fluidui.Text("Contacts").Weight(600).Padding(4, 8),
+			fluidui.NewTreeView(fluidui.TreeViewOptions{Nodes: nodes, Selected: contacts[0].ID, RowHeight: 36}).
 				BindValue(selected).Grow(1),
 		).Gap(8).Padding(12)
 
-		row := func(id, label string, value fluidui.Ref[string]) fluidui.Element {
-			return fluidui.FlexRow(id,
-				fluidui.Text(id+"-label", label).Muted().Width(fluidui.Px(80)),
-				fluidui.Text(id+"-value", "").BindText(value),
+		row := func(label string, value fluidui.Ref[string]) fluidui.Element {
+			return fluidui.FlexRow(
+				fluidui.Text(label).Muted().Width(fluidui.Px(80)),
+				fluidui.Text("").BindText(value),
 			).Gap(12)
 		}
-		detail := fluidui.FlexColumn("detail-pane",
-			fluidui.Text("name", "").BindText(name).FontSize(24).Weight(600),
-			fluidui.Text("role", "").BindText(role).Muted(),
-			fluidui.NewSeparator("rule").Margin(8, 0),
-			row("email", "Email", email),
-			row("phone", "Phone", phone),
+		detail := fluidui.FlexColumn(
+			fluidui.Text("").BindText(name).FontSize(24).Weight(600),
+			fluidui.Text("").BindText(role).Muted(),
+			fluidui.NewSeparator().Margin(8, 0),
+			row("Email", email),
+			row("Phone", phone),
 		).Gap(8).Padding(24)
 
-		return fluidui.NewResizable("split", fluidui.ResizableProps{
+		return fluidui.NewResizable(fluidui.ResizableProps{
 			Options: fluidui.ResizableOptions{
 				WithHandle: true,
 				Panels:     map[string]fluidui.ResizablePanelOptions{"list-pane": {Size: 34, MinSize: 20, MaxSize: 60}},
@@ -77,7 +77,7 @@ func main() {
 		Name: "{{.ProjectName}}",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "{{.ProjectName}}", Width: 860, Height: 560, MinWidth: 560, MinHeight: 360,
 		Content: window.Content(content{{if eq .Look "australis"}}, window.Skin(skins.Australis){{end}}),
 	})

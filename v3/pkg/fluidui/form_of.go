@@ -16,10 +16,11 @@ func (e *FieldError) Error() string { return fmt.Sprintf("%s: %s", e.Field, e.Me
 // FormOf is a form on a struct. Its fields bind to parts of r, usually with FieldOf,
 // and a valid submit passes the whole value to submit:
 //
-//	fluidui.FormOf("note", current, save,
-//		fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-//		fluidui.Textarea("body").BindValue(body),
-//		fluidui.Button("save", "Save"))
+//	fluidui.FormOf(
+//		current, save,
+//		fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+//		fluidui.Textarea().BindValue(body),
+//		fluidui.Button("Save"))
 //
 // It is a column of its children, and any modifier applies to that column. Forms
 // checks it: a Required field cannot be empty, and shows why in its error text as it
@@ -31,16 +32,25 @@ func (e *FieldError) Error() string { return fmt.Sprintf("%s: %s", e.Field, e.Me
 // submit twice. An error shows as any failed action's does, and a *FieldError shows
 // on its field instead. Use Into with a *Forms to reach the form, for
 // Forms.SetFieldMessage.
-func FormOf[T any](id string, r Ref[T], submit func(T) error, children ...Element) Element {
+func FormOf[T any](r Ref[T], submit func(T) error, children ...Element) Element {
+	return idFormOf[T](placeholderID(), r, submit, children...)
+}
+
+// idFormOf is FormOf with the ID it is given.
+func idFormOf[T any](id string, r Ref[T], submit func(T) error, children ...Element) Element {
 	if r == nil || submit == nil {
 		return failedElement(id, errors.New("a form needs a Ref and a submit function"))
 	}
 	forms := NewForms(unmounted)
 	form := forms.Form(id, false)
 	built := resolveForm(forms, form, children)
+	root := idFlexColumn(id, built.children...).Gap(12)
+	// The form's ID is final only when it is added: until then it may be a placeholder.
+	id = ""
+	formID := func() string { return root.Widget.ID }
 	forms.Submit = func(_ string, done func(ok bool) (reset bool)) {
 		var problem *FieldError
-		forms.view.Enqueue(Action{Name: id, With: With(r, func(value T) error {
+		forms.view.Enqueue(Action{Name: formID(), With: With(r, func(value T) error {
 			err := submit(value)
 			if errors.As(err, &problem) {
 				return nil
@@ -51,18 +61,18 @@ func FormOf[T any](id string, r Ref[T], submit func(T) error, children ...Elemen
 				if control, ok := built.controls[problem.Field]; ok {
 					forms.SetFieldMessage(control, problem.Message)
 				} else {
-					forms.view.failed(id, problem)
+					forms.view.failed(formID(), problem)
 				}
 			}
 			forms.view.Quietly(func() { done(err == nil && problem == nil) })
 		}})
 	}
-	root := FlexColumn(id, built.children...).Gap(12)
 	return mounted(root, forms, func(view *UI) {
+		form.id = formID()
 		forms.view = view
 		view.forms = append(view.forms, forms)
 	}, func(view *UI) error {
-		_, err := Bind(view, id, r, Target[T]{Name: "form", OneWay: true, Apply: func(view *UI, _ *Widget, _ T) error {
+		_, err := Bind(view, formID(), r, Target[T]{Name: "form", OneWay: true, Apply: func(view *UI, _ *Widget, _ T) error {
 			// What the value's own bindings show may not have landed yet.
 			view.Post(forms.revalidateAll)
 			return nil

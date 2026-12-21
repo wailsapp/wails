@@ -47,7 +47,7 @@
       items:
         - label: "Overview and Install"
           link: "/experimental/fluidui/"
-        - label: "Your First App"
+        - label: "Quick Start"
           link: "/experimental/fluidui/first-app/"
         - label: "Write a Notes App"
           link: "/experimental/fluidui/notes-app/"

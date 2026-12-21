@@ -22,7 +22,7 @@ func (a *App) platformIcons(id string, size, spacing float64) fluidui.Element {
 			drawBitmap(r, b, a.assets.glyph(path, box24, pick(r, gray600, gray400)))
 		})
 	}
-	return fluidui.FlexRow(id, glyph("windows", windowsPath), glyph("apple", applePath), glyph("linux", linuxPath)).Gap(spacing)
+	return fluidui.FlexRow(glyph("windows", windowsPath), glyph("apple", applePath), glyph("linux", linuxPath)).ID(id).Gap(spacing)
 }
 
 // dockerIcon is the Docker whale in its rounded square, as the cross-compiler
@@ -83,7 +83,7 @@ func (a *App) crossPlatformPage() fluidui.Element {
 			button("cross-yes", "Yes, set this up", stylePrimary).Do(a.do(func() { a.navigate(stepDockerOptions) })),
 		}, button("cross-skip", "Not right now", styleLink).Do(a.do(a.toMobile)), 8),
 	).BindVisible(notReady)
-	return fluidui.FlexColumn("cross-platform", readyView, question).Fill()
+	return fluidui.FlexColumn(readyView, question).ID("cross-platform").Fill()
 }
 
 // toMobile loads the defaults and goes on to the Mobile step, as every way off
@@ -112,17 +112,17 @@ func (a *App) dockerOptionsPage() fluidui.Element {
 		gap("docker-options-title-gap", 8),
 		subtitle("docker-options-body", "Choose how to get the Docker cross-compilation image").MaxWidth(fluidui.Px(384)),
 		gap("docker-options-body-gap", 32),
-		fluidui.FlexColumn("docker-options-choices",
+		fluidui.FlexColumn(
 			iconButton("docker-download", "Download official image", stylePrimary, icon(lucide.Download), nil).Height(fluidui.Px(44)).Fluid().
 				Do(a.do(func() { a.navigate(stepSDKLicense) })),
 			iconButton("docker-build-own", "Build your own image", styleBack, icon(lucide.CodeXml), icon(lucide.ExternalLink)).Height(fluidui.Px(44)).Fluid().
 				Do(a.do(func() { a.open(buildYourOwnURL) })),
-		).Gap(12).Width(fluidui.Px(320)),
+		).ID("docker-options-choices").Gap(12).Width(fluidui.Px(320)),
 		gap("docker-options-choices-gap", 24),
-		fluidui.FlexColumn("docker-options-nav",
+		fluidui.FlexColumn(
 			a.backButton("docker-options-back"),
 			button("docker-options-skip", "Skip for now", styleLink).Do(a.do(a.toMobile)),
-		).Gap(8).Align(fluidui.AlignCenter),
+		).ID("docker-options-nav").Gap(8).Align(fluidui.AlignCenter),
 	)
 }
 
@@ -134,7 +134,7 @@ type licenseState struct {
 // sdkLicensePage is SDKLicensePage: Apple's licence, which the cross-compilation
 // image needs accepted.
 func (a *App) sdkLicensePage() fluidui.Element {
-	document := fluidui.Element(fluidui.Text("sdk-license-error", "The licence could not be shown.").Muted())
+	document := fluidui.Element(fluidui.Text("The licence could not be shown.").ID("sdk-license-error").Muted())
 	if viewer, err := fluidui.NewPDFViewerFromBytes("sdk-license-pdf", setupwizard.AppleLicensePDF(), fluidui.PDFViewerProps{
 		Label: "Apple Xcode and SDK License Agreement", FitWidth: true,
 	}); err == nil {
@@ -156,17 +156,17 @@ func (a *App) sdkLicensePage() fluidui.Element {
 		document = root.Fill()
 	}
 	agreed := a.license.agreed
-	check := fluidui.FlexRow("sdk-license-agree",
-		fluidui.Checkbox("sdk-license-checkbox").BindChecked(agreed),
-		fluidui.Text("sdk-license-label", "I agree to Apple's Xcode and SDK License Agreement").FontSize(14).Muted(),
-	).Gap(8).Align(fluidui.AlignCenter)
+	check := fluidui.FlexRow(
+		fluidui.Checkbox().ID("sdk-license-checkbox").BindChecked(agreed),
+		fluidui.Text("I agree to Apple's Xcode and SDK License Agreement").ID("sdk-license-label").FontSize(14).Muted(),
+	).ID("sdk-license-agree").Gap(8).Align(fluidui.AlignCenter)
 	return centred("sdk-license",
 		heading("sdk-license-title", "Apple SDK License Agreement", 18),
 		gap("sdk-license-title-gap", 4),
-		fluidui.Text("sdk-license-body", "Cross-platform builds for macOS require the Apple SDK. Please review and accept the licence terms.").
+		fluidui.Text("Cross-platform builds for macOS require the Apple SDK. Please review and accept the licence terms.").ID("sdk-license-body").
 			FontSize(14).Muted().TextAlign(fluidui.TextAlignCenter).MaxWidth(fluidui.Px(448)),
 		gap("sdk-license-body-gap", 16),
-		fluidui.FlexColumn("sdk-license-document", document).Width(fluidui.Px(672)).MaxWidth(fluidui.Percent(100)).Height(fluidui.Px(288)).
+		fluidui.FlexColumn(document).ID("sdk-license-document").Width(fluidui.Px(672)).MaxWidth(fluidui.Percent(100)).Height(fluidui.Px(288)).
 			Radius(8).Border(1, fluidui.Solid(fluidui.ColorBorder)).Background(fluidui.Solid(white)).ClipContent(),
 		gap("sdk-license-document-gap", 16),
 		check,
@@ -180,7 +180,7 @@ func (a *App) sdkLicensePage() fluidui.Element {
 
 // agreeButton is the licence page's Continue: red once agreed, grey before.
 func (a *App) agreeButton(agreed *fluidui.Property[bool]) fluidui.Element {
-	b := fluidui.Button("sdk-license-continue", "Continue").Width(fluidui.Px(textWidth("Continue", 14, 500) + 42)).Height(fluidui.Px(40)).BindEnabled(agreed).Do(a.do(func() {
+	b := fluidui.Button("Continue").ID("sdk-license-continue").Width(fluidui.Px(textWidth("Continue", 14, 500) + 42)).Height(fluidui.Px(40)).BindEnabled(agreed).Do(a.do(func() {
 		a.docker.Set(a.backend.Docker())
 		a.navigate(stepDockerSetup)
 	}))
@@ -279,17 +279,17 @@ func (a *App) dockerSetupPage() fluidui.Element {
 		gap("docker-pulling-icon-gap", 24),
 		heading("docker-pulling-title", "Downloading cross-compiler image", 20),
 		gap("docker-pulling-title-gap", 8),
-		fluidui.FlexColumn("docker-pulling-progress",
-			fluidui.FlexRow("docker-pulling-labels",
-				fluidui.Text("docker-pulling-stage", "").BindText(stageText).FontSize(14).Muted().Grow(1),
+		fluidui.FlexColumn(
+			fluidui.FlexRow(
+				fluidui.Text("").ID("docker-pulling-stage").BindText(stageText).FontSize(14).Muted().Grow(1),
 				text("docker-pulling-percent", a.docker, func(d setupwizard.DockerStatus) string { return strconv.Itoa(d.PullProgress) + "%" }).FontSize(14).Muted(),
-			),
+			).ID("docker-pulling-labels"),
 			custom("docker-pulling-bar", 256, 8, func(r *fluidui.Renderer, b fluidui.Rect) {
 				r.Fill(b, 4, pick(r, gray200, gray700))
 				b.W *= progress.Get()
 				r.Fill(b, 4, blue500)
 			}),
-		).Gap(4).Width(fluidui.Px(256)),
+		).ID("docker-pulling-progress").Gap(4).Width(fluidui.Px(256)),
 		gap("docker-pulling-progress-gap", 16),
 		smallCentred("docker-pulling-note", "This may take several minutes"),
 		gap("docker-pulling-note-gap", 32),
@@ -326,7 +326,7 @@ func (a *App) dockerSetupPage() fluidui.Element {
 		}, skip("docker-ready-skip", "Skip, I'll do it later"), 8),
 	).BindVisible(is(dockerReady))
 
-	return fluidui.FlexColumn("docker-setup", missing, stopped, pulling, failed, built, ready).Fill()
+	return fluidui.FlexColumn(missing, stopped, pulling, failed, built, ready).ID("docker-setup").Fill()
 }
 
 // dockerFailedView is DockerBuildError, with its logs.
@@ -337,7 +337,7 @@ func (a *App) dockerFailedView(visible fluidui.Ref[bool]) fluidui.Element {
 		gap("docker-failed-icon-gap", 24),
 		heading("docker-failed-title", "Build failed", 20),
 		gap("docker-failed-title-gap", 8),
-		fluidui.Text("docker-failed-body", "Check your internet connection and try again, or download the SDK manually.").
+		fluidui.Text("Check your internet connection and try again, or download the SDK manually.").ID("docker-failed-body").
 			FontSize(14).Muted().TextAlign(fluidui.TextAlignCenter).MaxWidth(fluidui.Px(384)),
 		gap("docker-failed-body-gap", 8),
 		button("docker-failed-logs", "View logs", styleTextBlue).Do(a.do(func() {
@@ -352,21 +352,21 @@ func (a *App) dockerFailedView(visible fluidui.Ref[bool]) fluidui.Element {
 			button("docker-failed-own", "Build your own", stylePrimary).Height(fluidui.Px(40)).Do(a.do(func() { a.open(buildYourOwnURL) })),
 		}, button("docker-failed-skip", "Skip for now", styleLink).Do(a.do(a.toMobile)), 12),
 	).BindVisible(notLogs)
-	logs := fluidui.FlexColumn("docker-logs",
-		fluidui.FlexRow("docker-logs-head",
-			fluidui.Text("docker-logs-title", "Build Logs").FontSize(18).Weight(600).Grow(1),
+	logs := fluidui.FlexColumn(
+		fluidui.FlexRow(
+			fluidui.Text("Build Logs").ID("docker-logs-title").FontSize(18).Weight(600).Grow(1),
 			button("docker-logs-back", "Back", styleLink).OnClick(func() { a.showLogs.Set(false) }),
-		).Align(fluidui.AlignCenter),
-		fluidui.ScrollArea("docker-logs-scroll",
+		).ID("docker-logs-head").Align(fluidui.AlignCenter),
+		fluidui.ScrollArea(
 			text("docker-logs-text", a.logs, func(s string) string {
 				if s == "" {
 					return "No logs available"
 				}
 				return s
 			}).FontSize(12).WithFontFamily(fluidui.MonospaceFont).Color(gray100).Fluid(),
-		).Height(fluidui.Px(384)).Fluid().Padding(16).Radius(8).Background(fluidui.Solid(gray900)),
-	).Gap(16).Justify(fluidui.JustifyCenter).Fill().Padding(0, 40).BindVisible(a.showLogs)
-	return fluidui.FlexColumn("docker-failed", summary, logs).Fill().BindVisible(visible)
+		).ID("docker-logs-scroll").Height(fluidui.Px(384)).Fluid().Padding(16).Radius(8).Background(fluidui.Solid(gray900)),
+	).ID("docker-logs").Gap(16).Justify(fluidui.JustifyCenter).Fill().Padding(0, 40).BindVisible(a.showLogs)
+	return fluidui.FlexColumn(summary, logs).ID("docker-failed").Fill().BindVisible(visible)
 }
 
 // buildImage starts the image's download and follows it, as

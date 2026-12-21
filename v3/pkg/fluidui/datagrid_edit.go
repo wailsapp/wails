@@ -10,14 +10,14 @@ import (
 // DataGridTextEditor is the standard single-line cell editor. The field uses
 // the grid's normal text editing, including selection, undo and clipboard.
 func DataGridTextEditor(id, value string) Element {
-	return Input(id).Value(value)
+	return idInput(id).Value(value)
 }
 
 // DataGridNumberEditor is a cell editor for decimal numbers. Up and Down step
 // the value by one (Shift by ten). Pair it with Validate for a range or to
 // accept integers only.
 func DataGridNumberEditor(id, value string) Element {
-	e := Input(id).Value(value)
+	e := idInput(id).Value(value)
 	w := e.Widget
 	w.OnKey = func(key Key, mods Modifiers) bool {
 		if key != KeyUp && key != KeyDown {

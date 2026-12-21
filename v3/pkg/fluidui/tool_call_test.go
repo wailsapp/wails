@@ -14,7 +14,7 @@ func addToolCall(t *testing.T, props ToolCallProps) (*UI, *ToolCall) {
 	r, _ := newFillRecorder(t, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
 	var call *ToolCall
-	if err := ui.AddTree(FlexColumn("timeline", NewToolCall("call", props).Into(&call)).Size(480, 600)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", idNewToolCall("call", props).Into(&call)).Size(480, 600)); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 480, H: 600}); err != nil {
@@ -25,17 +25,17 @@ func addToolCall(t *testing.T, props ToolCallProps) (*UI, *ToolCall) {
 
 func TestToolCallValidation(t *testing.T) {
 	for name, element := range map[string]Element{
-		"empty ID":       NewToolCall("", ToolCallProps{Name: "Bash"}),
-		"no name":        NewToolCall("call", ToolCallProps{Name: " "}),
-		"unknown status": NewToolCall("call", ToolCallProps{Name: "Bash", Status: "paused"}),
-		"input language": NewToolCall("call", ToolCallProps{Name: "Bash", InputLanguage: "cobol"}),
-		"output":         NewToolCall("call", ToolCallProps{Name: "Bash", OutputLanguage: "cobol"}),
+		"empty ID":       idNewToolCall("", ToolCallProps{Name: "Bash"}),
+		"no name":        idNewToolCall("call", ToolCallProps{Name: " "}),
+		"unknown status": idNewToolCall("call", ToolCallProps{Name: "Bash", Status: "paused"}),
+		"input language": idNewToolCall("call", ToolCallProps{Name: "Bash", InputLanguage: "cobol"}),
+		"output":         idNewToolCall("call", ToolCallProps{Name: "Bash", OutputLanguage: "cobol"}),
 	} {
 		if element.Err() == nil {
 			t.Errorf("%s was accepted", name)
 		}
 	}
-	if call := NewToolCall("call", ToolCallProps{Name: "Bash"}); call.Err() != nil {
+	if call := idNewToolCall("call", ToolCallProps{Name: "Bash"}); call.Err() != nil {
 		t.Fatal(call.Err())
 	}
 }
@@ -173,11 +173,11 @@ func TestToolCallFailedOutputIsDestructive(t *testing.T) {
 func TestToolCallSetOutputBeforeMountAndBindOpen(t *testing.T) {
 	var call *ToolCall
 	open := NewProperty(false)
-	element := NewToolCall("call", ToolCallProps{Name: "Read"}).Into(&call).BindOpen(open)
+	element := idNewToolCall("call", ToolCallProps{Name: "Read"}).Into(&call).BindOpen(open)
 	call.SetOutput("package main")
 	call.SetOpen(true)
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("timeline", element).Size(400, 400)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", element).Size(400, 400)); err != nil {
 		t.Fatal(err)
 	}
 	ui.Flush()
@@ -205,7 +205,7 @@ func TestQuietToolCallIsFramedOnlyWhenOpen(t *testing.T) {
 	r, g := newFillRecorder(t, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
 	var call *ToolCall
-	if err := ui.AddTree(FlexColumn("timeline", NewToolCall("call", ToolCallProps{Name: "Bash", Summary: "go test", Quiet: true, Output: "ok"}).Into(&call)).Size(400, 200)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", idNewToolCall("call", ToolCallProps{Name: "Bash", Summary: "go test", Quiet: true, Output: "ok"}).Into(&call)).Size(400, 200)); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 400, H: 200}); err != nil {

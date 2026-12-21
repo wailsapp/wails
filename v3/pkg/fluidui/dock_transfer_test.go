@@ -12,7 +12,7 @@ func transferDestination(t *testing.T, id string, populated bool) (*DockWorkspac
 	var panels []DockPanel
 	var root *DockNode
 	if populated {
-		panels = []DockPanel{{ID: "existing", Content: Input("existing-input").Value("untouched")}}
+		panels = []DockPanel{{ID: "existing", Content: idInput("existing-input").Value("untouched")}}
 		root = &DockNode{ID: "target", Tabs: []string{"existing"}, Active: "existing"}
 	}
 	w, err := NewDockWorkspace(panels, DockLayout{Version: 1, Root: root})
@@ -49,7 +49,7 @@ func TestDockNativeTransferUsesFactoriesAndPreservesApplicationState(t *testing.
 		if sourceUI.byID[initial.ID] != initial || removed != 0 {
 			t.Fatal("source retired before factory")
 		}
-		element := Input(initial.ID)
+		element := idInput(initial.ID)
 		return DockContent{Element: element, Mounted: func() error {
 			mounted++
 			if sourceUI.byID[initial.ID] != initial || removed != 0 {
@@ -118,11 +118,11 @@ func TestDockNativeTransferFailureLeavesSourceAndDestinationIntact(t *testing.T)
 				if failure == "duplicate-widget" {
 					id = "existing-input"
 				}
-				element := NewFlex(id, FlexStyle{})
+				element := idNewFlex(id, FlexStyle{})
 				element.Widget.component = &componentHooks{removed: func(*UI, *Widget) { disposed++ }}
 				return DockContent{Element: element, Mounted: func() error {
 					if failure == "mounted" {
-						if err := target.AddChildTree(id, Input("added-in-initializer")); err != nil {
+						if err := target.AddChildTree(id, idInput("added-in-initializer")); err != nil {
 							return err
 						}
 						return errors.New("initialiser failure")
@@ -191,7 +191,7 @@ func TestDockNativeMountedClosedTabsTransferAndReopen(t *testing.T) {
 	destination, destinationUI := transferDestination(t, "other", false)
 	panel := source.panels["editor"]
 	panel.Recreate = func(*UI) (DockContent, error) {
-		return DockContent{Element: Input("editor-text")}, nil
+		return DockContent{Element: idInput("editor-text")}, nil
 	}
 	source.panels["editor"] = panel
 	if err := source.CloseGroup("documents"); err != nil {
@@ -216,7 +216,7 @@ func TestDockNativeTransferRejectsStaleFactoryCommit(t *testing.T) {
 	destination, app := transferDestination(t, "other", false)
 	panel := source.panels["editor"]
 	panel.Recreate = func(*UI) (DockContent, error) {
-		return DockContent{Element: Input("copy"), Mounted: func() error { return source.Select("preview") }}, nil
+		return DockContent{Element: idInput("copy"), Mounted: func() error { return source.Select("preview") }}, nil
 	}
 	source.panels["editor"] = panel
 	before := len(app.widgets)
@@ -265,7 +265,7 @@ func TestDockNativeDragLifecycleAndPreview(t *testing.T) {
 	source, sourceUI := mountedDockFixture(t)
 	destination, targetUI := transferDestination(t, "other", false)
 	panel := source.panels["editor"]
-	panel.Recreate = func(*UI) (DockContent, error) { return DockContent{Element: Input("recreated-editor")}, nil }
+	panel.Recreate = func(*UI) (DockContent, error) { return DockContent{Element: idInput("recreated-editor")}, nil }
 	source.panels["editor"] = panel
 	b := sourceUI.worldBounds(sourceUI.byID[source.PanelTabID("editor")])
 	x, y := b.X+b.W/2, b.Y+b.H/2

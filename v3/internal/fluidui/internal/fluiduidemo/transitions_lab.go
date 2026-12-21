@@ -13,18 +13,18 @@ const transitionShaderExample = `func Transition(uv vec2, progress float, params
 
 func (s *transitionStudy) buildEffectLab() fluidui.Element {
 	theme := ApplicationTheme(s.demo.Dark)
-	card := fluidui.NewFlex("transition-effect-card", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(280), Height: fluidui.Px(176), NoShrink: true, Padding: fluidui.AllEdges(20), Gap: 12},
+	card := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(280), Height: fluidui.Px(176), NoShrink: true, Padding: fluidui.AllEdges(20), Gap: 12},
 		studioText("transition-effect-title", "Project details", 16, 600, false),
-		fluidui.NewInput("transition-effect-input", fluidui.InputProps{Value: "Field research", Placeholder: "Project name"}),
-		fluidui.NewFlex("transition-effect-check-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter}, fluidui.NewCheckbox("transition-effect-check", fluidui.CheckboxProps{Checked: true}), studioText("transition-effect-check-label", "Keep a local draft", 12, 400, false).For("transition-effect-check")))
+		fluidui.NewInput(fluidui.InputProps{Value: "Field research", Placeholder: "Project name"}).ID("transition-effect-input"),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter}, fluidui.NewCheckbox(fluidui.CheckboxProps{Checked: true}).ID("transition-effect-check"), studioText("transition-effect-check-label", "Keep a local draft", 12, 400, false).For("transition-effect-check")).ID("transition-effect-check-row")).ID("transition-effect-card")
 	card.Widget.Surface = &fluidui.SurfaceStyle{Radius: 24, Fill: fluidui.Paint{Color: theme.Card}, Border: fluidui.Paint{Color: theme.Border}, BorderWidth: 1}
 	s.effectCard = card.Widget
 	label := "Project details card"
 	card.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
 	action := func(id, label string, fn func()) fluidui.Element {
-		return fluidui.NewButton(id, label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: fn}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
+		return fluidui.NewButton(label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: fn}).ID(id).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
 	}
-	controls := fluidui.NewFlex("transition-lab-actions", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, NoShrink: true},
+	controls := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, NoShrink: true},
 		action("transition-lab-replay", "Replay effect", func() { s.reportTransition(s.demo.UI.ReplayComponentTransition(card.Widget.ID)) }),
 		action("transition-lab-morph", "Morph shape", s.morphCard),
 		action("transition-lab-shader", "Shader demo", func() {
@@ -37,10 +37,10 @@ func (s *transitionStudy) buildEffectLab() fluidui.Element {
 			_ = s.editor.Refresh()
 			s.editor.SetTarget(card.Widget.ID)
 			s.editor.SetChannel(transitioneditor.AppearanceChannel)
-		}))
-	lab := fluidui.NewFlex("transition-lab", fluidui.FlexStyle{Direction: fluidui.Column, NoShrink: true, MinHeight: fluidui.Px(0), Gap: 14},
+		})).ID("transition-lab-actions")
+	lab := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, NoShrink: true, MinHeight: fluidui.Px(0), Gap: 14},
 		studioText("transition-lab-label", "COMPONENT LAB", 10, 600, true), controls,
-		studioText("transition-lab-hint", "Edit this card while changing its shape or appearance.", 12, 400, true), card)
+		studioText("transition-lab-hint", "Edit this card while changing its shape or appearance.", 12, 400, true), card).ID("transition-lab")
 	return lab
 }
 

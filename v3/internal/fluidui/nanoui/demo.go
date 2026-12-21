@@ -216,34 +216,34 @@ func NewDemo() fluidui.Element {
 			section.Content,
 		)
 	}
-	content := fluidui.NewFlex("nanoui-demo-content", fluidui.FlexStyle{
+	content := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Padding:   fluidui.AllEdges(28),
 		Gap:       14,
 		Width:     fluidui.Percent(100),
-	}, children...)
+	}, children...).ID("nanoui-demo-content")
 	page := NewScrollView("nanoui-demo-page", ScrollViewProps{
 		FadeWidth:   18,
 		Label:       "NanoUI widget demo",
 		Description: "Scrollable showcase of the NanoUI port",
 	}, content).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)})
-	return fluidui.NewFlex("nanoui-demo", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Width:     fluidui.Percent(100),
 		Height:    fluidui.Percent(100),
-	}, page)
+	}, page).ID("nanoui-demo")
 }
 
 func buttonDemoStates(prefix string) fluidui.Element {
-	variants := fluidui.NewFlex(prefix+"-variants", fluidui.FlexStyle{
+	variants := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter,
 	},
 		NewButton(prefix+"-primary", "Continue", ButtonProps{Variant: ButtonPrimary}),
 		NewButton(prefix+"-secondary", "Details", ButtonProps{Variant: ButtonSecondary}),
 		NewButton(prefix+"-ghost", "Cancel", ButtonProps{Variant: ButtonGhost}),
 		NewButton(prefix+"-danger", "Delete", ButtonProps{Variant: ButtonDanger}),
-	)
-	icons := fluidui.NewFlex(prefix+"-icons", fluidui.FlexStyle{
+	).ID(prefix + "-variants")
+	icons := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter,
 	},
 		NewButton(prefix+"-icon", "Save", ButtonProps{Variant: ButtonPrimary, Icon: lucide.Save}),
@@ -251,8 +251,8 @@ func buttonDemoStates(prefix string) fluidui.Element {
 		NewButton(prefix+"-icon-only", "", ButtonProps{
 			Variant: ButtonGhost, Icon: lucide.Plus, Label: "Add item", Description: "Adds an item to the list",
 		}).WithTooltip("Add item"),
-	)
-	disabled := fluidui.NewFlex(prefix+"-disabled", fluidui.FlexStyle{
+	).ID(prefix + "-icons")
+	disabled := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter,
 	},
 		NewButton(prefix+"-disabled-secondary", "Unavailable", ButtonProps{Variant: ButtonSecondary, Disabled: true}),
@@ -260,24 +260,24 @@ func buttonDemoStates(prefix string) fluidui.Element {
 		NewButton(prefix+"-disabled-icon", "", ButtonProps{
 			Variant: ButtonGhost, Icon: lucide.LockKeyhole, Disabled: true, Label: "Locked",
 		}).WithTooltip("Locked"),
-	)
+	).ID(prefix + "-disabled")
 	states := textStatePanel(prefix+"-icon-panel", "Icons and edge cases",
 		"Symbols sit on the 0.4 em label gap; an icon-only button keeps a named action and a focus target.",
-		fluidui.NewFlex(prefix+"-icon-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100)}, icons, NewDivider(prefix+"-icon-rule"), disabled))
-	return fluidui.NewFlex(prefix+"-states", fluidui.FlexStyle{
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100)}, icons, NewDivider(prefix+"-icon-rule"), disabled).ID(prefix+"-icon-stack"))
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
 		textStatePanel(prefix+"-variant-panel", "Variants",
 			"Secondary is the resting default; primary carries the system accent and danger is reserved for destructive actions.",
 			variants),
-		states)
+		states).ID(prefix + "-states")
 }
 
 // badgeDemoStates presents the reference's tinted pill treatments and the
 // content edges a badge commonly meets. Badges are static labels, so there is
 // no keyboard, hover or pressed state to demonstrate.
 func badgeDemoStates() fluidui.Element {
-	variants := fluidui.NewFlex("badge-demo-variants", fluidui.FlexStyle{
+	variants := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true,
 	},
 		NewBadge("badge-demo-accent", "New", BadgeProps{}),
@@ -285,36 +285,36 @@ func badgeDemoStates() fluidui.Element {
 		NewBadge("badge-demo-warning", "Pending", BadgeProps{Variant: BadgeWarning}),
 		NewBadge("badge-demo-danger", "Failed", BadgeProps{Variant: BadgeDanger}),
 		NewBadge("badge-demo-neutral", "Draft", BadgeProps{Variant: BadgeNeutral}),
-	)
-	counts := fluidui.NewFlex("badge-demo-counts", fluidui.FlexStyle{
+	).ID("badge-demo-variants")
+	counts := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true,
 	},
 		NewBadge("badge-demo-count-one", "1", BadgeProps{Label: "1 unread item"}),
 		NewBadge("badge-demo-count-many", "99+", BadgeProps{Label: "More than 99 items", Description: "Unread notification count"}),
 		NewBadge("badge-demo-count-total", "1,204", BadgeProps{Variant: BadgeNeutral, Label: "1,204 archived items"}),
-	)
+	).ID("badge-demo-counts")
 	left := textStatePanel("badge-demo-variants-panel", "Variants",
 		"Each semantic colour tints the pill to 15% and keeps the label at full strength.",
-		fluidui.NewFlex("badge-demo-variants-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true},
 			variants,
 			NewDivider("badge-demo-variants-rule"),
 			counts,
-		))
+		).ID("badge-demo-variants-stack"))
 	edges := textStatePanel("badge-demo-edges-panel", "Content edges",
 		"A badge grows with its label, keeps a single line, and can carry a longer accessible name.",
-		fluidui.NewFlex("badge-demo-edges-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true},
 			NewBadge("badge-demo-long", "Awaiting platform review", BadgeProps{Variant: BadgeNeutral}),
 			NewBadge("badge-demo-empty", "", BadgeProps{Label: "Empty badge"}),
 			NewBadge("badge-demo-described", "Beta", BadgeProps{Description: "This workspace uses an early preview build"}),
 			demoText("badge-demo-note", "Badges do not take focus or change on hover; use a button when the label must be actionable.", 11, 400, true),
-		))
-	return fluidui.NewFlex("badge-demo-states", fluidui.FlexStyle{
+		).ID("badge-demo-edges-stack"))
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
-	}, left, edges)
+	}, left, edges).ID("badge-demo-states")
 }
 
 func keycapStates(prefix string) fluidui.Element {
-	shortcuts := fluidui.NewFlex(prefix+"-shortcuts", fluidui.FlexStyle{
+	shortcuts := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true,
 	},
 		NewKeycap(prefix+"-command", "⌘", KeycapProps{Label: "Command"}),
@@ -323,8 +323,8 @@ func keycapStates(prefix string) fluidui.Element {
 		NewShortcutKeycap(prefix+"-mute", "⌘⇧M", KeycapProps{Label: "Mute conversation"}),
 		NewShortcutKeycap(prefix+"-force-quit", "⌥⌘Esc", KeycapProps{Label: "Force quit the frontmost app"}),
 		NewKeycap(prefix+"-copy", "⌘C", KeycapProps{Label: "Copy"}),
-	)
-	disabled := fluidui.NewFlex(prefix+"-disabled", fluidui.FlexStyle{
+	).ID(prefix + "-shortcuts")
+	disabled := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true,
 	},
 		NewKeycap(prefix+"-normal", "⌘P", KeycapProps{Label: "Print", Description: "Available"}),
@@ -334,54 +334,54 @@ func keycapStates(prefix string) fluidui.Element {
 		NewKeycap(prefix+"-disabled-undo", "⌘Z", KeycapProps{
 			Label: "Undo", Description: "Disabled at the start of history", Disabled: true,
 		}),
-	)
-	edges := fluidui.NewFlex(prefix+"-edges", fluidui.FlexStyle{
+	).ID(prefix + "-disabled")
+	edges := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true,
 	},
 		NewKeycap(prefix+"-single", "P", KeycapProps{Label: "P"}),
 		NewKeycap(prefix+"-empty", "", KeycapProps{Label: "Empty keycap"}),
 		NewKeycap(prefix+"-long", "⌘⇧⌥K", KeycapProps{Label: "Long shortcut combination"}),
 		NewKeycap(prefix+"-word", "Space", KeycapProps{Label: "Space bar"}),
-	)
+	).ID(prefix + "-edges")
 
 	left := textStatePanel(prefix+"-shortcuts-panel", "Shortcuts",
 		"Glyphs follow the host platform: ⌘⇧M stays symbolic on macOS and reads Ctrl+Shift+M elsewhere.",
-		fluidui.NewFlex(prefix+"-shortcuts-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true},
 			shortcuts,
 			NewDivider(prefix+"-shortcuts-rule"),
 			NewText(prefix+"-shortcuts-note", "Shortcut keycaps are static labels; they never enter the keyboard focus order.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
-		))
+		).ID(prefix+"-shortcuts-stack"))
 	right := textStatePanel(prefix+"-states-panel", "States and edges",
 		"The disabled treatment quiets the fill, border and ink. Width grows with the label while single keys keep a square minimum.",
-		fluidui.NewFlex(prefix+"-states-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100), NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100), NoShrink: true},
 			disabled,
 			NewDivider(prefix+"-states-rule"),
 			edges,
-		))
-	return fluidui.NewFlex(prefix+"-states", fluidui.FlexStyle{
+		).ID(prefix+"-states-stack"))
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
-	}, left, right)
+	}, left, right).ID(prefix + "-states")
 }
 
 func textDemoStates() fluidui.Element {
-	left := fluidui.NewFlex("text-demo-left", fluidui.FlexStyle{
+	left := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		textStatePanel("text-panel-scale", "Type scale",
 			"Large title through caption use one system ramp.",
-			fluidui.NewFlex("text-scale-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
 				NewText("text-scale-large", "Quiet by default", TextProps{Variant: TextLargeTitle}),
 				NewText("text-scale-title", "Section heading", TextProps{Variant: TextTitle}),
 				NewText("text-scale-headline", "Group heading", TextProps{Variant: TextHeadline}),
 				NewText("text-scale-body", "Running text stays comfortable to read at the system body size.", TextProps{Variant: TextBody}),
 				NewText("text-scale-caption", "Supporting detail", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
-			)))
-	right := fluidui.NewFlex("text-demo-right", fluidui.FlexStyle{
+			).ID("text-scale-stack"))).ID("text-demo-left")
+	right := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		textStatePanel("text-panel-tones", "Tones and weights",
 			"Semantic theme colours stay above the 4.5:1 reading threshold.",
-			fluidui.NewFlex("text-tone-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
 				NewText("text-tone-default", "Default reading text", TextProps{Variant: TextBody, Tone: TextToneDefault}),
 				NewText("text-tone-muted", "Muted supporting text", TextProps{Variant: TextBody, Tone: TextToneMuted}),
 				NewText("text-tone-primary", "System accent value", TextProps{Variant: TextBody, Tone: TextTonePrimary}),
@@ -389,14 +389,14 @@ func textDemoStates() fluidui.Element {
 				NewDivider("text-tone-rule"),
 				NewText("text-weight-medium", "Medium emphasis", TextProps{Variant: TextBody, Weight: 500}),
 				NewText("text-weight-semibold", "Semibold emphasis", TextProps{Variant: TextBody, Weight: 600}),
-			)))
-	return fluidui.NewFlex("text-demo-states", fluidui.FlexStyle{
+			).ID("text-tone-stack"))).ID("text-demo-right")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
-	}, left, right)
+	}, left, right).ID("text-demo-states")
 }
 
 func textFieldDemoStates() fluidui.Element {
-	editing := fluidui.NewFlex("textfield-demo-editing", fluidui.FlexStyle{
+	editing := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		textFieldDemoRow("textfield-demo-normal", "Normal · filled",
@@ -407,8 +407,8 @@ func textFieldDemoStates() fluidui.Element {
 			TextFieldProps{Placeholder: "Click or press Tab", Label: "Search"}),
 		textFieldDemoRow("textfield-demo-password", "Password",
 			TextFieldProps{Value: "correct horse", Password: true, Label: "Password"}),
-	)
-	edges := fluidui.NewFlex("textfield-demo-edges", fluidui.FlexStyle{
+	).ID("textfield-demo-editing")
+	edges := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		textFieldDemoRow("textfield-demo-disabled", "Disabled",
@@ -424,8 +424,8 @@ func textFieldDemoStates() fluidui.Element {
 				Label: "Notes",
 			}),
 		textFieldDemoNarrow("textfield-demo-narrow"),
-	)
-	return fluidui.NewFlex("textfield-demo-states", fluidui.FlexStyle{
+	).ID("textfield-demo-edges")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
 		textStatePanel("textfield-demo-editing-panel", "Editable states",
@@ -434,79 +434,79 @@ func textFieldDemoStates() fluidui.Element {
 		textStatePanel("textfield-demo-edges-panel", "Disabled and edge states",
 			"Disabled fields fade without changing geometry, invalid fields use the destructive token, and narrow or long values stay single-line.",
 			edges),
-	)
+	).ID("textfield-demo-states")
 }
 
 func textFieldDemoRow(id, label string, props TextFieldProps) fluidui.Element {
 	field := NewTextField(id, props)
 	field.Widget.Flex.Width = fluidui.Percent(100)
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		demoText(id+"-label", label, 12, 400, true),
 		field,
-	)
+	).ID(id + "-row")
 }
 
 func textFieldDemoNarrow(id string) fluidui.Element {
 	field := NewTextField(id, TextFieldProps{Value: "Narrow", Label: "Narrow field"})
 	field.Widget.Flex.Width = fluidui.Px(150)
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		demoText(id+"-label", "Narrow · 150 px", 12, 400, true),
 		field,
-	)
+	).ID(id + "-row")
 }
 
 func labelDemoStates() fluidui.Element {
-	left := fluidui.NewFlex("label-demo-left", fluidui.FlexStyle{
+	left := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		textStatePanel("label-panel-secondary", "Secondary labels",
 			"Muted labels describe nearby content without competing with it.",
-			fluidui.NewFlex("label-secondary-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
 				NewLabel("label-default", "Supporting description"),
 				NewLabel("label-metadata", "Updated 2 minutes ago"),
 				NewLabel("label-hint", "Optional; visible to workspace members."),
 				NewDivider("label-secondary-rule"),
 				NewLabel("label-note", "Labels are static text; controls keep their own focus and interaction."),
-			)))
-	right := fluidui.NewFlex("label-demo-right", fluidui.FlexStyle{
+			).ID("label-secondary-stack"))).ID("label-demo-left")
+	right := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		textStatePanel("label-panel-context", "Labels in context",
 			"Field names and values share a row while the label stays quiet.",
-			fluidui.NewFlex("label-context-stack", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Percent(100)},
 				labelValueRow("label-row-name", "Account", "Ada Lovelace"),
 				labelValueRow("label-row-plan", "Plan", "Team"),
 				labelValueRow("label-row-role", "Role", "Editor"),
 				NewDivider("label-context-rule"),
 				NewLabel("label-context-help", "Secondary descriptions explain state without changing semantics."),
-			)))
-	return fluidui.NewFlex("label-demo-states", fluidui.FlexStyle{
+			).ID("label-context-stack"))).ID("label-demo-right")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
-	}, left, right)
+	}, left, right).ID("label-demo-states")
 }
 
 func iconDemoStates() fluidui.Element {
-	return fluidui.NewFlex("icon-demo-states", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 18, AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100),
 	},
 		textStatePanel("icon-demo-default-panel", "Default symbols", "Icons inherit theme ink and use a compact 16 px size.",
-			fluidui.NewFlex("icon-demo-defaults", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 18, AlignItems: fluidui.AlignCenter},
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 18, AlignItems: fluidui.AlignCenter},
 				NewIcon("icon-demo-search", lucide.Search, IconProps{}),
 				NewIcon("icon-demo-bell", lucide.Bell, IconProps{Size: 20, Weight: IconWeightMedium}),
 				NewIcon("icon-demo-star", lucide.Star, IconProps{Size: 24, Weight: IconWeightSemibold}),
-			)),
+			).ID("icon-demo-defaults")),
 		textStatePanel("icon-demo-framed-panel", "Aligned frame", "The symbol stays centred inside a larger toolbar square.",
 			NewIcon("icon-demo-framed", lucide.Settings, IconProps{Size: 16, Frame: 32, Label: "Settings"}),
 		),
-	)
+	).ID("icon-demo-states")
 }
 
 func textStatePanel(id, title, description string, content fluidui.Element) fluidui.Element {
-	panel := fluidui.NewFlex(id, fluidui.FlexStyle{
+	panel := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Padding:   fluidui.AllEdges(14),
 		Gap:       8,
@@ -516,7 +516,7 @@ func textStatePanel(id, title, description string, content fluidui.Element) flui
 		demoText(id+"-title", title, 13, 600, false),
 		demoText(id+"-description", description, 11, 400, true),
 		content,
-	)
+	).ID(id)
 	panel.Widget.Paint = paintDemoPanel
 	return panel
 }
@@ -550,14 +550,14 @@ func richTextStates() fluidui.Element {
 		Description: "A Go declaration",
 		Syntax:      syntax.Go,
 	})
-	return fluidui.NewFlex("rich-text-states", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
 		richTextStateCard("rich-text-card-basic", "Styled runs", "Bold and inline code share the paragraph's line box.", basic),
 		richTextStateCard("rich-text-card-wrap", "Wrapped runs", "Styles survive line breaks and a narrow column.", wrapped),
 		richTextStateCard("rich-text-card-selection", "Selection", "Pointer drags and Shift+arrows select; Ctrl/Cmd+C copies.", selection),
 		richTextStateCard("rich-text-card-syntax", "Syntax colour", "FluidUI's shared lexical palette with NanoUI typography.", syntax),
-	)
+	).ID("rich-text-states")
 }
 
 func richTextStateCard(id, title, description string, body fluidui.Element) fluidui.Element {
@@ -573,7 +573,7 @@ func richTextStateCard(id, title, description string, body fluidui.Element) flui
 }
 
 func scrollViewStates() fluidui.Element {
-	left := fluidui.NewFlex("scroll-states-left", fluidui.FlexStyle{
+	left := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 16, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		statePanel("scroll-panel-normal", "Normal · top edge",
@@ -599,8 +599,8 @@ func scrollViewStates() fluidui.Element {
 				Label:         "Disabled scroll view",
 				Description:   "Input is disabled",
 			}, demoScrollContent("scroll-disabled-content", true))),
-	)
-	right := fluidui.NewFlex("scroll-states-right", fluidui.FlexStyle{
+	).ID("scroll-states-left")
+	right := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 16, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		statePanel("scroll-panel-active", "Active · scrolling",
@@ -618,14 +618,14 @@ func scrollViewStates() fluidui.Element {
 				Label:         "Bottom-edge scroll view",
 				Description:   "Scrolled to the end of the content",
 			}, demoScrollContent("scroll-bottom-content", false))),
-	)
-	return fluidui.NewFlex("scroll-view-states", fluidui.FlexStyle{
+	).ID("scroll-states-right")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
-	}, left, right)
+	}, left, right).ID("scroll-view-states")
 }
 
 func statePanel(id, title, description string, content fluidui.Element) fluidui.Element {
-	panel := fluidui.NewFlex(id, fluidui.FlexStyle{
+	panel := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Padding:   fluidui.AllEdges(14),
 		Gap:       8,
@@ -635,7 +635,7 @@ func statePanel(id, title, description string, content fluidui.Element) fluidui.
 		demoText(id+"-title", title, 13, 600, false),
 		demoText(id+"-description", description, 11, 400, true),
 		content.WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(150), NoShrink: true}),
-	)
+	).ID(id)
 	panel.Widget.Paint = paintDemoPanel
 	return panel
 }
@@ -644,22 +644,22 @@ func demoScrollContent(id string, muted bool) fluidui.Element {
 	rows := make([]fluidui.Element, 0, 16)
 	for i := range 16 {
 		rowID := fmt.Sprintf("%s-row-%02d", id, i)
-		row := fluidui.NewFlex(rowID, fluidui.FlexStyle{
+		row := fluidui.NewFlex(fluidui.FlexStyle{
 			Direction:  fluidui.Row,
 			Height:     fluidui.Px(38),
 			Padding:    fluidui.Edges{Left: 12, Right: 12},
 			AlignItems: fluidui.AlignCenter,
 			Width:      fluidui.Percent(100),
 			NoShrink:   true,
-		}, demoText(rowID+"-label", fmt.Sprintf("Content row %02d", i+1), 12, 400, muted))
+		}, demoText(rowID+"-label", fmt.Sprintf("Content row %02d", i+1), 12, 400, muted)).ID(rowID)
 		row.Widget.Paint = paintDemoRow
 		rows = append(rows, row)
 	}
-	return fluidui.NewFlex(id, fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Gap:       6,
 		Width:     fluidui.Percent(100),
-	}, rows...)
+	}, rows...).ID(id)
 }
 
 func demoText(id, text string, size float64, weight int, muted bool) fluidui.Element {
@@ -689,26 +689,26 @@ func paintDemoRow(r *fluidui.Renderer, b fluidui.Rect) {
 // controls are live, so hovering, focusing, clicking or pressing Space updates
 // the same native state that the labels describe.
 func checkboxDemoStates(prefix string) fluidui.Element {
-	return fluidui.NewFlex(prefix+"-demo-states", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
 		textStatePanel(prefix+"-demo-states-panel", "Selection states",
 			"Unchecked, checked, disabled and invalid rows share the same 18 px box and 13 px label.",
-			fluidui.NewFlex(prefix+"-demo-selection", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100)},
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100)},
 				NewCheckbox(prefix+"-normal", CheckboxProps{Label: "System notifications"}),
 				NewCheckbox(prefix+"-checked", CheckboxProps{Label: "Include diagnostics", Checked: true}),
 				NewCheckbox(prefix+"-disabled", CheckboxProps{Label: "Background sync", Checked: true, Disabled: true}),
 				NewCheckbox(prefix+"-invalid", CheckboxProps{Label: "Accept terms", Invalid: true, Description: "Required to continue"}),
-			)),
+			).ID(prefix+"-demo-selection")),
 		textStatePanel(prefix+"-demo-edge-panel", "Labels and edges",
 			"Hover or focus a live row, or use a long label to see it truncate inside the pressable area.",
-			fluidui.NewFlex(prefix+"-demo-edges", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100)},
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100)},
 				NewCheckbox(prefix+"-hover", CheckboxProps{Label: "Hover or focus this row"}),
 				NewCheckbox(prefix+"-long", CheckboxProps{Label: "Send a weekly summary of every workspace activity and unread mention"}),
 				NewCheckbox(prefix+"-described", CheckboxProps{Label: "Share anonymous usage data", Description: "No document contents are collected"}),
 				checkboxUnlabelled(prefix+"-unlabelled"),
-			)),
-	)
+			).ID(prefix+"-demo-edges")),
+	).ID(prefix + "-demo-states")
 }
 
 // checkboxUnlabelled shows the compact square used when no visible label is
@@ -721,10 +721,10 @@ func checkboxUnlabelled(id string) fluidui.Element {
 		Label:       &name,
 		Description: "An 18 by 18 pixel checkbox without a visible label",
 	}
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100)},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100)},
 		checkbox,
 		demoText(id+"-caption", "Unlabelled · 18 px", 12, 400, true),
-	)
+	).ID(id + "-row")
 }
 
 // imageDemoStates presents one bitmap in four treatments. Every frame shares a
@@ -733,7 +733,7 @@ func checkboxUnlabelled(id string) fluidui.Element {
 func imageDemoStates(prefix string) fluidui.Element {
 	bitmap := demoImageBitmap()
 	opacity := 0.45
-	return fluidui.NewFlex(prefix+"-states", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
 		imageStatePanel(prefix+"-contain-panel", "Fit · contain",
@@ -768,11 +768,11 @@ func imageDemoStates(prefix string) fluidui.Element {
 				Description: "A landscape image at 45 percent opacity",
 				Radius:      8,
 			})),
-	)
+	).ID(prefix + "-states")
 }
 
 func imageStatePanel(id, title, description string, content fluidui.Element) fluidui.Element {
-	panel := fluidui.NewFlex(id, fluidui.FlexStyle{
+	panel := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Padding:   fluidui.AllEdges(14),
 		Gap:       8,
@@ -783,7 +783,7 @@ func imageStatePanel(id, title, description string, content fluidui.Element) flu
 		demoText(id+"-title", title, 13, 600, false),
 		demoText(id+"-description", description, 11, 400, true),
 		content,
-	)
+	).ID(id)
 	panel.Widget.Paint = paintDemoPanel
 	return panel
 }
@@ -795,10 +795,10 @@ func imageFrame(id string, bitmap *fluidui.Bitmap, props ImageProps) fluidui.Ele
 	image := NewImage(id, props).WithFlex(fluidui.FlexStyle{
 		Width: fluidui.Percent(100), Height: fluidui.Percent(100),
 	})
-	frame := fluidui.NewFlex(id+"-frame", fluidui.FlexStyle{
+	frame := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Px(150),
 		MinWidth: fluidui.Px(0), NoShrink: true,
-	}, image)
+	}, image).ID(id + "-frame")
 	frame.Widget.Paint = func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		r.Fill(bounds, 12, r.Theme.Secondary)
 		r.Border(bounds, 12, 1, r.Theme.Border)
@@ -834,7 +834,7 @@ func demoImageBitmap() *fluidui.Bitmap {
 // side by side. The off/on/disabled rows stay interactive; Tab reaches the
 // native switch controls and the theme's blue ring marks keyboard focus.
 func switchDemoStates() fluidui.Element {
-	switches := fluidui.NewFlex("switch-demo-switches", fluidui.FlexStyle{
+	switches := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 10, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		switchDemoRow("switch-demo-off", "Off", NewSwitch("switch-off", SwitchProps{})),
@@ -843,8 +843,8 @@ func switchDemoStates() fluidui.Element {
 		switchDemoRow("switch-demo-disabled", "Disabled", NewSwitch("switch-disabled", SwitchProps{Checked: true, Disabled: true})),
 		NewDivider("switch-demo-rule"),
 		demoText("switch-demo-note", "The standalone switch is a 40 × 24 pill; the knob travels 16 px with the native eased transition.", 11, 400, true),
-	)
-	toggles := fluidui.NewFlex("switch-demo-toggles", fluidui.FlexStyle{
+	).ID("switch-demo-switches")
+	toggles := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		NewToggle("toggle-wifi", "Wi-Fi", ToggleProps{Checked: true}),
@@ -853,66 +853,66 @@ func switchDemoStates() fluidui.Element {
 		NewToggle("toggle-low-power", "Low Power Mode", ToggleProps{Disabled: true}),
 		NewDivider("switch-demo-toggle-rule"),
 		demoText("switch-demo-toggle-note", "Toggles keep switch semantics and a 10 px label gap; they are not pressed buttons.", 11, 400, true),
-	)
-	return fluidui.NewFlex("switch-demo-states", fluidui.FlexStyle{
+	).ID("switch-demo-toggles")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
 		textStatePanel("switch-demo-switch-panel", "Switch states",
 			"Off, on, keyboard focus and disabled feedback use theme tokens only.", switches),
 		textStatePanel("switch-demo-toggle-panel", "Labelled toggles",
 			"The reference row pairs the pill with a quiet 13 px label and switch semantics.", toggles),
-	)
+	).ID("switch-demo-states")
 }
 
 func switchDemoRow(id, label string, control fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 12, Height: fluidui.Px(32),
 		AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		control,
 		demoText(id+"::label", label, 13, 400, false),
-	)
+	).ID(id)
 }
 
 // progressDemoStates presents the determinate fraction range and display-only
 // states. Values outside [0,1] are shown clamped.
 func progressDemoStates(prefix string) fluidui.Element {
-	values := fluidui.NewFlex(prefix+"-values", fluidui.FlexStyle{
+	values := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		progressDemoRow(prefix+"-empty", "Empty · 0%", 0, false),
 		progressDemoRow(prefix+"-partial", "Partial · 35%", .35, false),
 		progressDemoRow(prefix+"-active", "Active · 68%", .68, false),
 		progressDemoRow(prefix+"-complete", "Complete · 100%", 1, false),
-	)
-	edges := fluidui.NewFlex(prefix+"-edges", fluidui.FlexStyle{
+	).ID(prefix + "-values")
+	edges := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 12, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		progressDemoRow(prefix+"-disabled", "Disabled · 68%", .68, true),
 		progressDemoRow(prefix+"-clamped-low", "Clamped low · −60%", -.6, false),
 		progressDemoRow(prefix+"-clamped-high", "Clamped high · 160%", 1.6, false),
 		progressDemoNarrowRow(prefix+"-narrow"),
-	)
-	return fluidui.NewFlex(prefix+"-demo-states", fluidui.FlexStyle{
+	).ID(prefix + "-edges")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
 		textStatePanel(prefix+"-demo-values-panel", "Determinate values", "The reference's 6 px capsule track eases between fractions from empty to complete.", values),
 		textStatePanel(prefix+"-demo-edges-panel", "States and edges", "Progress is display-only, so hover and focus do not apply; disabled and clamped values stay legible.", edges),
-	)
+	).ID(prefix + "-demo-states")
 }
 
 func progressDemoRow(id, label string, value float64, disabled bool) fluidui.Element {
 	bar := NewProgress(id, ProgressProps{Value: value, Label: label, Disabled: disabled})
 	bar.Widget.Flex = &fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(ProgressHeight), NoShrink: true}
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true},
-		demoText(id+"-label", label, 11, 400, true), bar)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true},
+		demoText(id+"-label", label, 11, 400, true), bar).ID(id + "-row")
 }
 
 func progressDemoNarrowRow(id string) fluidui.Element {
 	bar := NewProgress(id, ProgressProps{Value: .4, Label: "Narrow track"})
 	bar.Widget.Flex = &fluidui.FlexStyle{Width: fluidui.Px(96), Height: fluidui.Px(ProgressHeight), NoShrink: true}
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true},
-		demoText(id+"-label", "Narrow · 96 px", 11, 400, true), bar)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true},
+		demoText(id+"-label", "Narrow · 96 px", 11, 400, true), bar).ID(id + "-row")
 }
 
 // segmentedControlDemoStates presents the live reference states. Each control
@@ -920,7 +920,7 @@ func progressDemoNarrowRow(id string) fluidui.Element {
 // tabbing, clicking or pressing the arrow keys updates the state the captions
 // describe.
 func segmentedControlDemoStates(prefix string) fluidui.Element {
-	states := fluidui.NewFlex(prefix+"-states-stack", fluidui.FlexStyle{
+	states := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 14, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		segmentedDemoRow(prefix+"-normal", "Selected · Week",
@@ -950,8 +950,8 @@ func segmentedControlDemoStates(prefix string) fluidui.Element {
 				Value:    "center",
 				Disabled: true,
 			})),
-	)
-	edges := fluidui.NewFlex(prefix+"-edges-stack", fluidui.FlexStyle{
+	).ID(prefix + "-states-stack")
+	edges := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 14, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		segmentedDemoRow(prefix+"-two", "Two options · compact edge",
@@ -974,28 +974,28 @@ func segmentedControlDemoStates(prefix string) fluidui.Element {
 		NewDivider(prefix+"-edge-rule"),
 		demoText(prefix+"-edge-note",
 			"Equal segments fill the available width; hover adds a quiet 35% surface wash and selection eases over 200 ms.", 11, 400, true),
-	)
-	return fluidui.NewFlex(prefix+"-states", fluidui.FlexStyle{
+	).ID(prefix + "-edges-stack")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
 		textStatePanel(prefix+"-states-panel", "States",
 			"The selected segment uses the card surface, semibold text and a soft lowered shadow.", states),
 		textStatePanel(prefix+"-edges-panel", "Edges and interaction",
 			"Hover or Tab into a control to see the shared focus ring and quiet hover feedback.", edges),
-	)
+	).ID(prefix + "-states")
 }
 
 func segmentedDemoRow(id, caption string, control fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 6, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		demoText(id+"-caption", caption, 11, 400, true),
 		control,
-	)
+	).ID(id)
 }
 
 func segmentedFrame(id string, width float64, props SegmentedControlProps) fluidui.Element {
-	return fluidui.NewFlex(id+"-frame", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Width: fluidui.Px(width), NoShrink: true,
-	}, NewSegmentedControl(id, props))
+	}, NewSegmentedControl(id, props)).ID(id + "-frame")
 }

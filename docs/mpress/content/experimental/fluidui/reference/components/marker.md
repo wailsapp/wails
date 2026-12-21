@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func markerExample() fluidui.Element {
-	return fluidui.NewFlex("markers", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16},
-		fluidui.NewMarker("day", "Today", fluidui.MarkerProps{}),
-		fluidui.NewMessage("message", "Let's pick this up tomorrow.", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
-		fluidui.NewMarker("unread", "Unread messages", fluidui.MarkerProps{Unread: true, Description: "New activity starts here."}))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16},
+		fluidui.NewMarker("Today", fluidui.MarkerProps{}),
+		fluidui.NewMessage("Let's pick this up tomorrow.", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}).ID("message"),
+		fluidui.NewMarker("Unread messages", fluidui.MarkerProps{Unread: true, Description: "New activity starts here."}))
 }
 ```
 
@@ -29,7 +29,7 @@ func markerExample() fluidui.Element {
 ### NewMarker
 
 ```go
-func NewMarker(id, text string, props MarkerProps) Element
+func NewMarker(text string, props MarkerProps) Element
 ```
 
 ### MarkerProps

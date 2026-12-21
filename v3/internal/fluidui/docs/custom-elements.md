@@ -25,12 +25,12 @@ type CustomElement interface {
 func NewMeter(id string, props MeterProps) fluidui.Element {
     meter := &Meter{value: props.Value}
     label := props.Label
-    return fluidui.NewCustomElement(id, meter, fluidui.CustomElementOptions{
+    return fluidui.NewCustomElement(meter, fluidui.CustomElementOptions{
         Focusable: true,
         Accessibility: &fluidui.AccessibilityOptions{
             Role: fluidui.AccessibilitySlider, Label: &label,
         },
-    })
+    }).ID(id)
 }
 ```
 

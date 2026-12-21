@@ -24,7 +24,7 @@ func TestSelectContentPreservesChoiceIconsAndClipping(t *testing.T) {
 
 func checkSelectContent(t *testing.T, theme fluidui.Theme, width float64, override bool) {
 	t.Helper()
-	e := fluidui.NewSelect("choice", fluidui.SelectProps{Value: "a", Options: []fluidui.SelectOption{{Value: "a", Label: "Café 日本語 workspace", Icons: fluidui.IconSlots{Leading: lucide.Folder}}}})
+	e := fluidui.NewSelect(fluidui.SelectProps{Value: "a", Options: []fluidui.SelectOption{{Value: "a", Label: "Café 日本語 workspace", Icons: fluidui.IconSlots{Leading: lucide.Folder}}}}).ID("choice")
 	e.Widget.Bounds = fluidui.Rect{X: 10, Y: 20, W: width, H: 32}
 	glyph := lucide.Folder
 	if override {
@@ -61,7 +61,7 @@ func TestSkinTabsFitTrack(t *testing.T) {
 func TestMixedCheckboxUsesDashAndSelectedColor(t *testing.T) {
 	for _, theme := range []fluidui.Theme{Light(), Dark()} {
 		for _, checked := range []bool{false, true} {
-			e := fluidui.NewCheckbox("mixed", fluidui.CheckboxProps{Checked: checked, Indeterminate: true})
+			e := fluidui.NewCheckbox(fluidui.CheckboxProps{Checked: checked, Indeterminate: true}).ID("mixed")
 			e.Widget.Bounds = fluidui.Rect{X: 10, Y: 20, W: 16, H: 16}
 			g := paintActionContent(t, theme, e, fluidui.ControlState{State: fluidui.State{Checked: checked, Indeterminate: true, Disabled: true}})
 			if len(g.fills) != 2 || g.fills[0].ink != theme.Primary || g.fills[0].opacity != .45 {
@@ -78,7 +78,7 @@ func TestRadioKeyboardAndDisabledLabel(t *testing.T) {
 	view := fluidui.NewUI()
 	view.SetSkin(Skin())
 	var selected string
-	e := fluidui.NewRadioGroup("mode", fluidui.RadioGroupProps{Value: "one", Options: []fluidui.Choice{{Value: "one", Text: "First"}, {Value: "skip", Text: "Unavailable", Disabled: true}, {Value: "two", Text: "Second"}}, OnChange: func(value string) { selected = value }})
+	e := fluidui.NewRadioGroup(fluidui.RadioGroupProps{Value: "one", Options: []fluidui.Choice{{Value: "one", Text: "First"}, {Value: "skip", Text: "Unavailable", Disabled: true}, {Value: "two", Text: "Second"}}, OnChange: func(value string) { selected = value }}).ID("mode")
 	if err := view.AddTree(e); err != nil {
 		t.Fatal(err)
 	}

@@ -64,21 +64,21 @@ func newApp() (*showcaseApp, error) {
 	}
 	a.sidebar = sidebar
 
-	a.title = fluidui.NewText("toolbar-title", "", fluidui.TextProps{Size: 15, Weight: 600}).WithFlex(fluidui.FlexStyle{Grow: 1}).Widget
-	toolbar := fluidui.NewFlex("toolbar", fluidui.FlexStyle{Direction: fluidui.Row, AlignItems: fluidui.AlignCenter, Gap: 8, Height: fluidui.Px(52), Width: fluidui.Percent(100), NoShrink: true,
+	a.title = fluidui.NewText("", fluidui.TextProps{Size: 15, Weight: 600}).ID("toolbar-title").WithFlex(fluidui.FlexStyle{Grow: 1}).Widget
+	toolbar := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, AlignItems: fluidui.AlignCenter, Gap: 8, Height: fluidui.Px(52), Width: fluidui.Percent(100), NoShrink: true,
 		Padding: fluidui.Edges{Left: 12, Right: 16}},
-		fluidui.SourceListToggle("sidebar-toggle", sidebar),
+		fluidui.SourceListToggle(sidebar).ID("sidebar-toggle"),
 		fluidui.Element{Widget: a.title},
-		a.themeButton())
+		a.themeButton()).ID("toolbar")
 	toolbar.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, r.Theme.Background)
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y + b.H - 1, W: b.W, H: 1}, 0, r.Theme.Border)
 	}
 
-	stack := fluidui.NewFlex("pages", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(32), Gap: 0}, pages...)
-	scroll := fluidui.NewScrollArea(scrollID, fluidui.ScrollAreaProps{}, stack).WithFlex(fluidui.FlexStyle{Grow: 1, Width: fluidui.Percent(100), MinHeight: fluidui.Px(0)})
-	content := fluidui.NewFlex("content", fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Height: fluidui.Percent(100), MinWidth: fluidui.Px(0)}, toolbar, scroll)
-	root := fluidui.SourceListLayout("app", sidebar, content)
+	stack := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(32), Gap: 0}, pages...).ID("pages")
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, stack).ID(scrollID).WithFlex(fluidui.FlexStyle{Grow: 1, Width: fluidui.Percent(100), MinHeight: fluidui.Px(0)})
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Height: fluidui.Percent(100), MinWidth: fluidui.Px(0)}, toolbar, scroll).ID("content")
+	root := fluidui.SourceListLayout(sidebar, content).ID("app")
 	if err := a.ui.AddTree(root); err != nil {
 		return nil, err
 	}
@@ -124,7 +124,7 @@ func (a *showcaseApp) String() string { return fmt.Sprintf("showcase(%s)", a.cur
 // themeButton switches between light and dark: a ghost icon button, as in a
 // macOS toolbar.
 func (a *showcaseApp) themeButton() fluidui.Element {
-	b := fluidui.NewButton("theme-toggle", "", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { a.setDark(!a.dark) }}).
+	b := fluidui.NewButton("", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { a.setDark(!a.dark) }}).ID("theme-toggle").
 		WithFlex(fluidui.FlexStyle{Width: fluidui.Px(34), Height: fluidui.Px(30), NoShrink: true})
 	b.Widget.Tooltip = "Toggle dark mode"
 	b.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {

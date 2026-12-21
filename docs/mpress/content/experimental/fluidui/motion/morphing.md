@@ -15,7 +15,7 @@ Name the looks a component has, and bind which one it shows. A state says what d
 ```go
 func states() fluidui.Element {
 	look := fluidui.NewProperty("small")
-	return fluidui.FlexColumn("states-page",
+	return fluidui.FlexColumn(
 		tile("morphing", "Morph me").WithMorphStates(fluidui.MorphStates{
 			Initial: "small",
 			Timing:  fluidui.Transition{Duration: .5, Easing: fluidui.EaseInOut},
@@ -29,9 +29,9 @@ func states() fluidui.Element {
 				},
 			},
 		}).BindMorphState(look),
-		fluidui.Button("grow", "Large").OnClick(func() { look.Set("large") }),
-		fluidui.Button("shrink", "Small").OnClick(func() { look.Set("small") }),
-	).Gap(12)
+		fluidui.Button("Large").ID("grow").OnClick(func() { look.Set("large") }),
+		fluidui.Button("Small").ID("shrink").OnClick(func() { look.Set("small") }),
+	).ID("states-page").Gap(12)
 }
 ```
 
@@ -46,9 +46,9 @@ For a change you work out at the time, capture the component, edit the copy and 
 <!-- compile: once -->
 ```go
 func once() fluidui.Element {
-	return fluidui.FlexColumn("once-page",
+	return fluidui.FlexColumn(
 		tile("resize", "Wider"),
-		fluidui.Button("wider", "Widen").OnClick(func() {
+		fluidui.Button("Widen").ID("wider").OnClick(func() {
 			target, err := screen.CaptureComponentMorph("resize")
 			if err != nil {
 				return
@@ -56,7 +56,7 @@ func once() fluidui.Element {
 			target.Part("resize").Flex.Width = fluidui.Px(360)
 			screen.MorphComponent("resize", target, fluidui.Transition{Duration: .4, Easing: fluidui.EaseInOut})
 		}),
-	).Gap(12)
+	).ID("once-page").Gap(12)
 }
 ```
 
@@ -70,14 +70,14 @@ Set a part's `Parent` to move a control to another container. It is the same con
 ```go
 func shared() fluidui.Element {
 	panel := func(id string, children ...fluidui.Element) fluidui.Element {
-		return fluidui.FlexColumn(id, children...).Width(fluidui.Px(240)).Height(fluidui.Px(120)).Padding(12).Gap(8)
+		return fluidui.FlexColumn(children...).ID(id).Width(fluidui.Px(240)).Height(fluidui.Px(120)).Padding(12).Gap(8)
 	}
-	return fluidui.FlexColumn("shared-page",
-		fluidui.FlexRow("shared-root",
-			panel("left", fluidui.Input("traveller").Placeholder("Type, then move me")),
-			panel("right", fluidui.Text("right-title", "Inspector").Muted()),
-		).Gap(12),
-		fluidui.Button("move", "Move across").OnClick(func() {
+	return fluidui.FlexColumn(
+		fluidui.FlexRow(
+			panel("left", fluidui.Input().ID("traveller").Placeholder("Type, then move me")),
+			panel("right", fluidui.Text("Inspector").ID("right-title").Muted()),
+		).ID("shared-root").Gap(12),
+		fluidui.Button("Move across").ID("move").OnClick(func() {
 			target, err := screen.CaptureComponentMorph("shared-root")
 			if err != nil {
 				return
@@ -85,7 +85,7 @@ func shared() fluidui.Element {
 			target.Part("traveller").Parent = "right"
 			screen.MorphComponent("shared-root", target, fluidui.Transition{Duration: .6, Easing: fluidui.EaseInOut})
 		}),
-	).Gap(12)
+	).ID("shared-page").Gap(12)
 }
 ```
 
@@ -98,12 +98,12 @@ func shared() fluidui.Element {
 <!-- compile: structural -->
 ```go
 func structural() fluidui.Element {
-	return fluidui.FlexColumn("structural-page",
-		fluidui.FlexColumn("channels",
-			fluidui.Slider("channel-left").Position(20).Fluid(),
-			fluidui.Slider("channel-right").Position(80).Fluid(),
-		).Gap(12).Width(fluidui.Px(360)),
-		fluidui.Button("combine", "Combine").OnClick(func() {
+	return fluidui.FlexColumn(
+		fluidui.FlexColumn(
+			fluidui.Slider().ID("channel-left").Position(20).Fluid(),
+			fluidui.Slider().ID("channel-right").Position(80).Fluid(),
+		).ID("channels").Gap(12).Width(fluidui.Px(360)),
+		fluidui.Button("Combine").ID("combine").OnClick(func() {
 			link := fluidui.MorphLink{
 				From: []string{"channel-left", "channel-right"}, To: []string{"master"},
 				Transfer: func(from, to []fluidui.MorphValue) error {
@@ -112,11 +112,11 @@ func structural() fluidui.Element {
 				},
 			}
 			screen.MorphStructure("channels", fluidui.StructuralMorph{
-				Tree:  fluidui.FlexColumn("channels", fluidui.Slider("master").Fluid()).Width(fluidui.Px(360)),
+				Tree:  fluidui.FlexColumn(fluidui.Slider().ID("master").Fluid()).ID("channels").Width(fluidui.Px(360)),
 				Links: []fluidui.MorphLink{link},
 			}, fluidui.Transition{Duration: .5, Easing: fluidui.EaseInOut})
 		}),
-	).Gap(12)
+	).ID("structural-page").Gap(12)
 }
 ```
 

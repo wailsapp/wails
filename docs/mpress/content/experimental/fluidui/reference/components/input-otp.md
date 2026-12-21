@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func inputOTPExample() fluidui.Element {
-	status := fluidui.NewText("code-status", "Enter the six-digit code", fluidui.TextProps{})
-	return fluidui.NewFlex("input-otp-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewInputOTP("code", fluidui.InputOTPProps{
+	status := fluidui.NewText("Enter the six-digit code", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewInputOTP(fluidui.InputOTPProps{
 			Value: "428",
 			Options: fluidui.InputOTPOptions{
 				Groups:     []int{3, 3},
@@ -36,7 +36,7 @@ func inputOTPExample() fluidui.Element {
 ### NewInputOTP
 
 ```go
-func NewInputOTP(id string, props InputOTPProps) Element
+func NewInputOTP(props InputOTPProps) Element
 ```
 
 ### InputOTPProps

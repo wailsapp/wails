@@ -19,7 +19,7 @@ func TestSkinSizesSelectAndMenuLikeConstructors(t *testing.T) {
 			view.SetSkin(skin)
 		}
 		view.MeasureWidget = r.MeasureWidget
-		if err := view.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Direction: fluidui.Column, AlignItems: fluidui.AlignStart}, a, b)); err != nil {
+		if err := view.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, AlignItems: fluidui.AlignStart}, a, b).ID("root")); err != nil {
 			t.Fatal(err)
 		}
 		if err := view.Layout(fluidui.Rect{W: 400, H: 300}); err != nil {
@@ -29,7 +29,7 @@ func TestSkinSizesSelectAndMenuLikeConstructors(t *testing.T) {
 	}
 	opts := []fluidui.SelectOption{{Value: "a", Label: "Alpha"}}
 	built := layout(nil, Select("select").Options(opts), NewDropdownMenu("menu", "Menu", fluidui.DropdownMenuProps{Options: opts}))
-	plain := layout(Skin(), fluidui.Select("select").Options(opts), fluidui.NewDropdownMenu("menu", "Menu", fluidui.DropdownMenuProps{Options: opts}))
+	plain := layout(Skin(), fluidui.Select().ID("select").Options(opts), fluidui.NewDropdownMenu("Menu", fluidui.DropdownMenuProps{Options: opts}).ID("menu"))
 	for _, id := range []string{"select", "menu"} {
 		a, _ := built.Bounds(id)
 		b, _ := plain.Bounds(id)

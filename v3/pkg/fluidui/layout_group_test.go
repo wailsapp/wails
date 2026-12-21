@@ -7,9 +7,9 @@ import (
 
 func TestLayoutGroupCoordinatesCollapseAndInterruption(t *testing.T) {
 	app := NewUI()
-	left := NewFlex("left", FlexStyle{Width: Px(200), NoShrink: true})
-	input := NewInput("edit", InputProps{Value: "retained draft"}).WithFlex(FlexStyle{Grow: 1, MinWidth: Px(0)})
-	root := NewFlex("root", FlexStyle{}, left, input).WithLayoutGroup(Transition{Duration: .2, Easing: EaseLinear})
+	left := idNewFlex("left", FlexStyle{Width: Px(200), NoShrink: true})
+	input := idNewInput("edit", InputProps{Value: "retained draft"}).WithFlex(FlexStyle{Grow: 1, MinWidth: Px(0)})
+	root := idNewFlex("root", FlexStyle{}, left, input).WithLayoutGroup(Transition{Duration: .2, Easing: EaseLinear})
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
 	}
@@ -63,9 +63,9 @@ func TestLayoutGroupCoordinatesCollapseAndInterruption(t *testing.T) {
 
 func TestLayoutGroupOverridesReorderAndResize(t *testing.T) {
 	app := NewUI()
-	a := NewButton("a", "A", ButtonProps{}).WithFlex(FlexStyle{Height: Px(30), NoShrink: true})
-	b := NewButton("b", "B", ButtonProps{}).WithFlex(FlexStyle{Height: Px(30), NoShrink: true})
-	group := NewFlex("group", FlexStyle{Direction: Column}, a, b).WithLayoutGroup(Transition{Duration: .2, Easing: EaseLinear})
+	a := idNewButton("a", "A", ButtonProps{}).WithFlex(FlexStyle{Height: Px(30), NoShrink: true})
+	b := idNewButton("b", "B", ButtonProps{}).WithFlex(FlexStyle{Height: Px(30), NoShrink: true})
+	group := idNewFlex("group", FlexStyle{Direction: Column}, a, b).WithLayoutGroup(Transition{Duration: .2, Easing: EaseLinear})
 	if err := app.AddTree(group); err != nil {
 		t.Fatal(err)
 	}
@@ -101,7 +101,7 @@ func TestLayoutGroupOverridesReorderAndResize(t *testing.T) {
 		t.Fatal("explicit zero override did not snap")
 	}
 	// Newly mounted children participate without rewriting their options.
-	child := NewButton("new", "New", ButtonProps{}).WithFlex(FlexStyle{Height: Px(20)})
+	child := idNewButton("new", "New", ButtonProps{}).WithFlex(FlexStyle{Height: Px(20)})
 	if err := app.AddChildTree("group", child); err != nil {
 		t.Fatal(err)
 	}
@@ -116,7 +116,7 @@ func TestLayoutGroupOverridesReorderAndResize(t *testing.T) {
 
 func TestLayoutGroupValidationAndPortalBoundary(t *testing.T) {
 	app := NewUI()
-	if err := app.AddTree(NewFlex("bad", FlexStyle{}).WithLayoutGroup(Transition{Duration: math.NaN()})); err == nil {
+	if err := app.AddTree(idNewFlex("bad", FlexStyle{}).WithLayoutGroup(Transition{Duration: math.NaN()})); err == nil {
 		t.Fatal("invalid group accepted")
 	}
 	parent := &Widget{ID: "parent", Kind: FlexKind, LayoutGroup: &Transition{Duration: .2}}

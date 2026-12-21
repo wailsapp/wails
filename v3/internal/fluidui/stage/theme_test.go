@@ -21,7 +21,7 @@ func TestGameThemeChangeRepaintsWithoutReplacingGPUOrWidgetState(t *testing.T) {
 		backend.Close()
 		t.Fatal(err)
 	}
-	input := fluidui.NewInput("draft", fluidui.InputProps{Value: "Retained draft"}).WithBounds(fluidui.Rect{W: 200, H: 36})
+	input := fluidui.NewInput(fluidui.InputProps{Value: "Retained draft"}).ID("draft").WithBounds(fluidui.Rect{W: 200, H: 36})
 	app := fluidui.NewUI()
 	if err := app.AddTree(input); err != nil {
 		t.Fatal(err)

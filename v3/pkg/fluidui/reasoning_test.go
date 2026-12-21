@@ -12,7 +12,7 @@ func mountReasoning(t *testing.T, props ReasoningProps) (*UI, *Reasoning) {
 	r, _ := newFillRecorder(t, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
 	var c *Reasoning
-	if err := ui.AddTree(FlexColumn("timeline", NewReasoning("think", props).Into(&c)).Size(480, 800)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", idNewReasoning("think", props).Into(&c)).Size(480, 800)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 480, 800)
@@ -25,13 +25,13 @@ func longReasoning(paragraphs int) string {
 }
 
 func TestReasoningValidation(t *testing.T) {
-	if NewReasoning("", ReasoningProps{}).Err() == nil {
+	if idNewReasoning("", ReasoningProps{}).Err() == nil {
 		t.Fatal("an empty ID was accepted")
 	}
-	if err := NewUI().AddTree(NewReasoning("", ReasoningProps{Text: "x"})); err == nil {
+	if err := NewUI().AddTree(idNewReasoning("", ReasoningProps{Text: "x"})); err == nil {
 		t.Fatal("AddTree took a reasoning row with no ID")
 	}
-	if NewReasoning("think", ReasoningProps{}).Err() != nil {
+	if idNewReasoning("think", ReasoningProps{}).Err() != nil {
 		t.Fatal("an empty reasoning row is valid")
 	}
 }
@@ -243,13 +243,13 @@ func TestReasoningIsAKeyboardStopNamedByItsState(t *testing.T) {
 func TestReasoningControllerBeforeAndAfterMount(t *testing.T) {
 	var c *Reasoning
 	open := NewProperty(false)
-	element := NewReasoning("think", ReasoningProps{Active: true}).Into(&c).BindOpen(open)
+	element := idNewReasoning("think", ReasoningProps{Active: true}).Into(&c).BindOpen(open)
 	c.SetText("First, ")
 	c.AppendText("read the file.")
 	c.AppendText("")
 	c.SetOpen(true)
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("timeline", element).Size(400, 400)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", element).Size(400, 400)); err != nil {
 		t.Fatal(err)
 	}
 	ui.Flush()

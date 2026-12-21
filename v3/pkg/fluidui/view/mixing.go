@@ -43,7 +43,7 @@ func (v *View) mountSlots() error {
 //
 //	notes, err := view.LoadView(views.Files, "notes.view.json", bindings)
 //	...
-//	fluidui.FlexRow("page", sidebar, notes.Element("notes"))
+//	fluidui.FlexRow(sidebar, notes.Element("notes"))
 //
 // It takes the skin and theme of the UI around it, and fills what it is given. Its
 // bindings and actions work as in a window of its own, on the same queue as the Go
@@ -52,7 +52,7 @@ func (v *View) mountSlots() error {
 // titlebar and following files during development belong to a window, and do nothing
 // here.
 func (v *View) Element(id string) fluidui.Element {
-	holder := fluidui.FlexColumn(id).Width(fluidui.Percent(100)).Grow(1)
+	holder := fluidui.FlexColumn().ID(id).Width(fluidui.Percent(100)).Grow(1)
 	return fluidui.WhenReady(uihost.Key{}, holder, func(host *fluidui.UI) error { return v.embed(host, id) })
 }
 

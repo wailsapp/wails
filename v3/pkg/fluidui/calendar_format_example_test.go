@@ -21,17 +21,17 @@ func ExampleCalendarFormatters() {
 		Today: selected, Month: selected, Selected: []time.Time{selected},
 		WeekStartsOn: time.Monday, Formatters: formatters,
 	}
-	calendar := fluidui.NewCalendar("calendar", fluidui.CalendarProps{Options: options})
-	picker := fluidui.NewDatePicker("date", fluidui.DatePickerProps{
+	calendar := fluidui.NewCalendar(fluidui.CalendarProps{Options: options}).ID("calendar")
+	picker := fluidui.NewDatePicker(fluidui.DatePickerProps{
 		Options: fluidui.DatePickerOptions{
 			Calendar: options,
 			Format: func(selection fluidui.CalendarSelection) string {
 				return selection.Dates[0].Format("02/01/2006")
 			},
 		},
-	})
+	}).ID("date")
 	app := fluidui.NewUI()
-	if err := app.AddTree(fluidui.NewFlex("dates", fluidui.FlexStyle{Gap: 16}, calendar, picker)); err != nil {
+	if err := app.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Gap: 16}, calendar, picker).ID("dates")); err != nil {
 		panic(err)
 	}
 	selection, err := app.DatePickerSelection("date")

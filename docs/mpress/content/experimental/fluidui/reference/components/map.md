@@ -17,8 +17,8 @@ anywhere a window's tree takes one.
 
 ```go
 func mapExample() fluidui.Element {
-	status := fluidui.NewText("map-status", "Drag to pan, scroll to zoom, click a marker", fluidui.TextProps{})
-	return fluidui.NewFlex("map-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+	status := fluidui.NewText("Drag to pan, scroll to zoom, click a marker", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
 		// With no tile source set, tiles come from OpenStreetMap.
 		fluidui.NewMap("europe", fluidui.MapProps{
 			Camera: geomap.Camera{Center: geomap.LatLng{Lat: 48.5, Lng: 8}, Zoom: 4},

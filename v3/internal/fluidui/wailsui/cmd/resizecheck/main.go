@@ -54,15 +54,15 @@ var (
 func show(draw time.Duration, frames string) error {
 	app := application.New(application.Options{Name: title})
 	model := fluidui.NewUI()
-	paint := fluidui.NewCustom("marks", func(r *fluidui.Renderer, b fluidui.Rect) {
+	paint := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, color.RGBA{R: 255, G: 255, B: 255, A: 255})
 		r.Fill(fluidui.Rect{X: b.X + nearMark - markWidth/2, Y: b.Y, W: markWidth, H: b.H}, 0, red)
 		r.Fill(fluidui.Rect{X: b.X + farMark - markWidth/2, Y: b.Y, W: markWidth, H: b.H}, 0, green)
 		r.Fill(fluidui.Rect{X: b.X + b.W - rightMark - markWidth/2, Y: b.Y, W: markWidth, H: b.H}, 0, blue)
 		r.Fill(fluidui.Rect{X: b.X + b.W - edgeMark, Y: b.Y, W: edgeMark, H: b.H}, 0, magenta)
 		time.Sleep(draw) // a window with more in it
-	}).WithFlex(fluidui.FlexStyle{Grow: 1, Width: fluidui.Percent(100), Height: fluidui.Percent(100)})
-	if err := model.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, paint)); err != nil {
+	}).ID("marks").WithFlex(fluidui.FlexStyle{Grow: 1, Width: fluidui.Percent(100), Height: fluidui.Percent(100)})
+	if err := model.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, paint).ID("root")); err != nil {
 		return err
 	}
 	var count atomic.Int64

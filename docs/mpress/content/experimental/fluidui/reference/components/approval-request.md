@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func approvalRequestExample() fluidui.Element {
-	status := fluidui.NewText("approval-status", "Waiting for a decision", fluidui.TextProps{})
-	return fluidui.NewFlex("approval-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewApprovalRequest("approval", fluidui.ApprovalRequestProps{
+	status := fluidui.NewText("Waiting for a decision", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewApprovalRequest(fluidui.ApprovalRequestProps{
 			Kind:           fluidui.ApprovalCommand,
 			Detail:         "go test ./pkg/config/... -run TestParseConfig -count=1",
 			DetailLanguage: syntax.Shell,
@@ -35,7 +35,7 @@ func approvalRequestExample() fluidui.Element {
 ### NewApprovalRequest
 
 ```go
-func NewApprovalRequest(id string, props ApprovalRequestProps) Element
+func NewApprovalRequest(props ApprovalRequestProps) Element
 ```
 
 NewApprovalRequest is a card in an agent's timeline asking the user to allow something: the kind's icon beside the Detail, which wraps and scrolls beyond a bounded height and can be selected and copied, then the App and the Reason, and a status line reading "Waiting for approval" with the answers as compact buttons. A faint warning tint sets it apart from the tool calls around it.
@@ -43,7 +43,7 @@ NewApprovalRequest is a card in an agent's timeline asking the user to allow som
 Choosing an answer, with the pointer, Enter or Space, makes the request busy, so it cannot be answered twice, and calls OnDecide. Once the agent has the answer, SetDecision settles the card: the buttons go and the status line reads the outcome, such as "Approved". If sending the answer fails, SetBusy(false) lets the user choose again. Use Into to reach its \*ApprovalRequest:
 
 	var request *fluidui.ApprovalRequest
-	fluidui.NewApprovalRequest("approval-1", fluidui.ApprovalRequestProps{
+	fluidui.NewApprovalRequest(fluidui.ApprovalRequestProps{
 		Kind: fluidui.ApprovalCommand, Detail: "rm -rf ./build", DetailLanguage: syntax.Shell,
 		Reason: "Clean the build folder before rebuilding",
 		OnDecide: func(value string) {

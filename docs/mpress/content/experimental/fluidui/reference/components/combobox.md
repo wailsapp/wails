@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func comboboxExample() fluidui.Element {
-	status := fluidui.NewText("framework-status", "Search a framework", fluidui.TextProps{})
-	return fluidui.NewFlex("combobox-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(300)},
-		fluidui.NewCombobox("framework", fluidui.ComboboxProps{
+	status := fluidui.NewText("Search a framework", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(300)},
+		fluidui.NewCombobox(fluidui.ComboboxProps{
 			Placeholder: "Search a framework",
 			Options: fluidui.ComboboxOptions{
 				ShowClear:     true,
@@ -42,7 +42,7 @@ func comboboxExample() fluidui.Element {
 ### NewCombobox
 
 ```go
-func NewCombobox(id string, props ComboboxProps) Element
+func NewCombobox(props ComboboxProps) Element
 ```
 
 ### ComboboxProps

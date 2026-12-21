@@ -41,10 +41,10 @@ func checkNavigationAccessibilityNative(t *testing.T, dark bool, scale float64) 
 	app.ReducedMotion = true
 	app.MeasureWidget = r.MeasureWidget
 	navigated, page, changed := "", 0, 0
-	crumbs := fluidui.NewBreadcrumb("trail", fluidui.BreadcrumbProps{Items: []fluidui.BreadcrumbItem{{Value: "a", Text: "Home"}, {Value: "b", Text: "Workspace"}, {Value: "c", Text: "Current", Current: true}}, OnNavigate: func(value string) { navigated = value }})
-	pages := fluidui.NewPagination("pages", fluidui.PaginationProps{Pages: 3, OnChange: func(value int) { page = value }})
-	toggles := fluidui.NewToggleGroup("style", fluidui.ToggleGroupProps{Options: []fluidui.Choice{{Value: "a", Text: "Bold"}, {Value: "b", Text: "Italic"}, {Value: "c", Text: "Underline", Disabled: true}}, Values: []string{"a"}, OnChange: func([]string) { changed++ }})
-	root := fluidui.NewFlex("host", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 20, Padding: fluidui.AllEdges(24), Width: fluidui.Px(440)}, crumbs, pages, toggles)
+	crumbs := fluidui.NewBreadcrumb(fluidui.BreadcrumbProps{Items: []fluidui.BreadcrumbItem{{Value: "a", Text: "Home"}, {Value: "b", Text: "Workspace"}, {Value: "c", Text: "Current", Current: true}}, OnNavigate: func(value string) { navigated = value }}).ID("trail")
+	pages := fluidui.NewPagination(fluidui.PaginationProps{Pages: 3, OnChange: func(value int) { page = value }}).ID("pages")
+	toggles := fluidui.NewToggleGroup(fluidui.ToggleGroupProps{Options: []fluidui.Choice{{Value: "a", Text: "Bold"}, {Value: "b", Text: "Italic"}, {Value: "c", Text: "Underline", Disabled: true}}, Values: []string{"a"}, OnChange: func([]string) { changed++ }}).ID("style")
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 20, Padding: fluidui.AllEdges(24), Width: fluidui.Px(440)}, crumbs, pages, toggles).ID("host")
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

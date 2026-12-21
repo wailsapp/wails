@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func dialExample() fluidui.Element {
-	size := fluidui.NewText("brush-size", "Brush size: 50", fluidui.TextProps{})
-	return fluidui.NewFlex("dial-example", fluidui.FlexStyle{Gap: 16, AlignItems: fluidui.AlignCenter},
-		fluidui.NewDial("brush", fluidui.SliderProps{
+	size := fluidui.NewText("Brush size: 50", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 16, AlignItems: fluidui.AlignCenter},
+		fluidui.NewDial(fluidui.SliderProps{
 			Value: 50,
 			Max:   100,
 			OnChange: func(v float64) {
@@ -35,7 +35,7 @@ func dialExample() fluidui.Element {
 ### NewDial
 
 ```go
-func NewDial(id string, p SliderProps) Element
+func NewDial(p SliderProps) Element
 ```
 
 NewDial is a slider drawn as a round dial: drag across it, or use the slider's arrow, Home and End keys. Its value, range, step and callbacks are a Slider's.

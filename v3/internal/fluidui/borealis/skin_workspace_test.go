@@ -14,8 +14,8 @@ import (
 
 func TestWorkspaceDocumentActionsRetainContentAndIcons(t *testing.T) {
 	workspace, err := fluidui.NewDockWorkspace([]fluidui.DockPanel{
-		{ID: "schema", Title: "Schema", Icon: lucide.Database, Unclosable: true, Content: fluidui.NewText("schema-body", "Tables", fluidui.TextProps{Truncate: true})},
-		{ID: "query", Title: "Query.sql", Icon: lucide.FileCode, Content: fluidui.NewTextarea("query-editor", fluidui.TextareaProps{Value: "select 1"})},
+		{ID: "schema", Title: "Schema", Icon: lucide.Database, Unclosable: true, Content: fluidui.NewText("Tables", fluidui.TextProps{Truncate: true}).ID("schema-body")},
+		{ID: "query", Title: "Query.sql", Icon: lucide.FileCode, Content: fluidui.NewTextarea(fluidui.TextareaProps{Value: "select 1"}).ID("query-editor")},
 	}, fluidui.DockLayout{Version: 1, Root: fluidui.TabGroup("documents", "query", "schema", "query")})
 	if err != nil {
 		t.Fatal(err)
@@ -29,7 +29,7 @@ func TestWorkspaceDocumentActionsRetainContentAndIcons(t *testing.T) {
 	chrome.NewTab = func(group string) {
 		added++
 		id := fmt.Sprintf("query-%d", added)
-		if err := workspace.AddPanel(fluidui.DockPanel{ID: id, Title: id, Icon: lucide.FileCode, Content: fluidui.NewTextarea(id+"-editor", fluidui.TextareaProps{})}, fluidui.DockTarget{Node: group, Edge: fluidui.DockCenter, Index: -1}); err != nil {
+		if err := workspace.AddPanel(fluidui.DockPanel{ID: id, Title: id, Icon: lucide.FileCode, Content: fluidui.NewTextarea(fluidui.TextareaProps{}).ID(id + "-editor")}, fluidui.DockTarget{Node: group, Edge: fluidui.DockCenter, Index: -1}); err != nil {
 			t.Fatal(err)
 		}
 	}

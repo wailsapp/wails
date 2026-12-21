@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func inputExample() fluidui.Element {
-	greeting := fluidui.NewText("greeting", "Hello, stranger!", fluidui.TextProps{})
-	return fluidui.NewFlex("input-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(320)},
-		fluidui.NewLabel("name-label", "Your name").For("name"),
-		fluidui.NewInput("name", fluidui.InputProps{
+	greeting := fluidui.NewText("Hello, stranger!", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(320)},
+		fluidui.NewLabel("Your name").For("name"),
+		fluidui.NewInput(fluidui.InputProps{
 			Placeholder: "Ada Lovelace",
 			OnChange: func(name string) {
 				if name == "" {
@@ -28,11 +28,11 @@ func inputExample() fluidui.Element {
 				}
 				greeting.Widget.Text = "Hello, " + name + "!"
 			},
-		}),
+		}).ID("name"),
 		greeting,
-		fluidui.NewLabel("email-label", "Email").For("email"),
+		fluidui.NewLabel("Email").For("email"),
 		// Invalid marks the value as wrong with a red outline.
-		fluidui.NewInput("email", fluidui.InputProps{Value: "ada@example", Invalid: true}))
+		fluidui.NewInput(fluidui.InputProps{Value: "ada@example", Invalid: true}).ID("email"))
 }
 ```
 
@@ -41,7 +41,7 @@ func inputExample() fluidui.Element {
 ### NewInput
 
 ```go
-func NewInput(id string, props InputProps) Element
+func NewInput(props InputProps) Element
 ```
 
 ### InputProps

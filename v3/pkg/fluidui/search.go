@@ -21,8 +21,13 @@ type SearchField struct {
 }
 
 // NewSearchField returns the SearchField as an element. Use Into to reach its *SearchField.
-func NewSearchField(id string, p SearchFieldProps) Element {
-	input := Input(id + "::query").Placeholder(p.Placeholder).OnChange(p.OnChange).WithFlex(FlexStyle{Grow: 1, MinWidth: Px(60), Height: TextPx(28), NoShrink: false})
+func NewSearchField(p SearchFieldProps) Element {
+	return idNewSearchField(placeholderID(), p)
+}
+
+// idNewSearchField is NewSearchField with the ID it is given.
+func idNewSearchField(id string, p SearchFieldProps) Element {
+	input := idInput(id + "::query").Placeholder(p.Placeholder).OnChange(p.OnChange).WithFlex(FlexStyle{Grow: 1, MinWidth: Px(60), Height: TextPx(28), NoShrink: false})
 	input.Widget.OnKey = func(key Key, mods Modifiers) bool {
 		switch key {
 		case KeyEnter:
@@ -38,10 +43,10 @@ func NewSearchField(id string, p SearchFieldProps) Element {
 		return false
 	}
 	status := caption(id+"::status", "").WithFlex(FlexStyle{Width: TextPx(64), Height: TextPx(18), NoShrink: true})
-	previous := NewButton(id+"::previous", "Previous match", ButtonProps{Variant: Ghost, OnClick: p.OnPrevious, Icons: IconSlots{Leading: lucide.ChevronUp}, IconOnly: true}).WithFlex(FlexStyle{Width: Px(26), Height: Px(26), NoShrink: true})
-	next := NewButton(id+"::next", "Next match", ButtonProps{Variant: Ghost, OnClick: p.OnNext, Icons: IconSlots{Leading: lucide.ChevronDown}, IconOnly: true}).WithFlex(FlexStyle{Width: Px(26), Height: Px(26), NoShrink: true})
-	icon := NewIcon(id+"::icon", lucide.Search, IconOptions{Color: ColorMutedForeground}).WithFlex(FlexStyle{Width: Px(18), Height: Px(18), NoShrink: true})
-	e := NewFlex(id, FlexStyle{AlignItems: AlignCenter, Gap: 6, Padding: Edges{Left: 8, Right: 4, Top: 4, Bottom: 4}, NoShrink: true}, icon, input, status, previous, next)
+	previous := idNewButton(id+"::previous", "Previous match", ButtonProps{Variant: Ghost, OnClick: p.OnPrevious, Icons: IconSlots{Leading: lucide.ChevronUp}, IconOnly: true}).WithFlex(FlexStyle{Width: Px(26), Height: Px(26), NoShrink: true})
+	next := idNewButton(id+"::next", "Next match", ButtonProps{Variant: Ghost, OnClick: p.OnNext, Icons: IconSlots{Leading: lucide.ChevronDown}, IconOnly: true}).WithFlex(FlexStyle{Width: Px(26), Height: Px(26), NoShrink: true})
+	icon := idNewIcon(id+"::icon", lucide.Search, IconOptions{Color: ColorMutedForeground}).WithFlex(FlexStyle{Width: Px(18), Height: Px(18), NoShrink: true})
+	e := idNewFlex(id, FlexStyle{AlignItems: AlignCenter, Gap: 6, Padding: Edges{Left: 8, Right: 4, Top: 4, Bottom: 4}, NoShrink: true}, icon, input, status, previous, next)
 	f := &SearchField{element: e, input: input.Widget, status: status.Widget}
 	return mounted(e, f, nil, nil)
 }

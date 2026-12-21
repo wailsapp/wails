@@ -25,9 +25,9 @@ func main() {
 	updates := 0
 	win, err := window.NewWindow(app, window.WindowOptions{Window: application.WebviewWindowOptions{Title: "FluidUI dormant input check", Width: 560, Height: 240}, NewView: func() (*window.View, error) {
 		model = fluidui.NewUI()
-		field := fluidui.Input("input").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(400), Height: fluidui.Px(36)})
+		field := fluidui.Input().ID("input").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(400), Height: fluidui.Px(36)})
 		input = field.Widget
-		if err := model.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Padding: fluidui.AllEdges(24)}, field)); err != nil {
+		if err := model.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.AllEdges(24)}, field).ID("root")); err != nil {
 			return nil, err
 		}
 		view = &window.View{UI: model, NextUpdate: func() time.Duration { return -1 }, Update: func() bool {

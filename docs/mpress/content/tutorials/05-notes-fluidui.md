@@ -117,9 +117,9 @@ type Note struct {
 func noteID(n Note) string { return n.ID }
 
 func noteRow(n Note) fluidui.Element {
-	return fluidui.FlexColumn("row",
-		fluidui.Text("title", n.Title).Weight(600),
-		fluidui.Text("body", n.Body).FontSize(12),
+	return fluidui.FlexColumn(
+		fluidui.Text(n.Title).Weight(600),
+		fluidui.Text(n.Body).FontSize(12),
 	).Gap(2)
 }
 
@@ -130,9 +130,9 @@ func notes() fluidui.Element {
 		{ID: "3", Title: "Ideas", Body: "Write a notes app"},
 	})
 
-	return fluidui.FlexRow("root",
-		fluidui.FlexColumn("side",
-			fluidui.List("notes", rows, noteRow).Key(noteID).Grow(1),
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.List(rows, noteRow).Key(noteID).Grow(1),
 		).Width(fluidui.Px(280)).NoShrink().Gap(8).Padding(12),
 	)
 }
@@ -142,7 +142,7 @@ func main() {
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(notes),
 	})
@@ -154,7 +154,7 @@ func main() {
 
 ![Three notes in a list](/assets/tutorials/notes-fluidui/list.png)
 
-Start at `main`, because it is the same in every Wails application. `application.New` makes the application, which owns everything that is not a window's content: its name, menus, dialogs, services and events. `app.Window` is where windows come from, and `NewFluidWindow` asks for one, with a title and a size. `app.Run` starts the application and returns when it quits. On macOS an application keeps running when its last window closes unless it asks not to, and the `Mac` line asks. Windows and Linux quit by themselves.
+Start at `main`, because it is the same in every Wails application. `application.New` makes the application, which owns everything that is not a window's content: its name, menus, dialogs, services and events. `app.Window` is where windows come from, and `NewFluidUIWindow` asks for one, with a title and a size. `app.Run` starts the application and returns when it quits. On macOS an application keeps running when its last window closes unless it asks not to, and the `Mac` line asks. Windows and Linux quit by themselves.
 
 `window.Content` is what the window shows. It takes your function, which runs before the first frame and returns everything in the window.
 
@@ -189,9 +189,9 @@ type Note struct {
 func noteID(n Note) string { return n.ID }
 
 func noteRow(n Note) fluidui.Element {
-	return fluidui.FlexColumn("row",
-		fluidui.Text("title", n.Title).Weight(600),
-		fluidui.Text("body", n.Body).FontSize(12),
+	return fluidui.FlexColumn(
+		fluidui.Text(n.Title).Weight(600),
+		fluidui.Text(n.Body).FontSize(12),
 	).Gap(2)
 }
 
@@ -217,14 +217,14 @@ func notes() fluidui.Element {
 		return nil
 	}
 
-	return fluidui.FlexRow("root",
-		fluidui.FlexColumn("side",
-			fluidui.List("notes", rows, noteRow).Key(noteID).Select(current).Grow(1),
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
 		).Width(fluidui.Px(280)).NoShrink().Gap(8).Padding(12),
-		fluidui.FormOf("note", current, save,
-			fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-			fluidui.Field("body", fluidui.Textarea("body-input").BindValue(body).Height(fluidui.Px(320))).Label("Note"),
-			fluidui.FlexRow("actions", fluidui.Button("save", "Save")),
+		fluidui.FormOf(current, save,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(fluidui.Button("Save")),
 		).Grow(1).Padding(24),
 	)
 }
@@ -234,7 +234,7 @@ func main() {
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(notes),
 	})
@@ -283,9 +283,9 @@ type Note struct {
 func noteID(n Note) string { return n.ID }
 
 func noteRow(n Note) fluidui.Element {
-	return fluidui.FlexColumn("row",
-		fluidui.Text("title", n.Title).Weight(600),
-		fluidui.Text("body", n.Body).FontSize(12),
+	return fluidui.FlexColumn(
+		fluidui.Text(n.Title).Weight(600),
+		fluidui.Text(n.Body).FontSize(12),
 	).Gap(2)
 }
 
@@ -317,20 +317,20 @@ func notes() fluidui.Element {
 		return nil
 	}
 
-	return fluidui.FlexRow("root",
-		fluidui.FlexColumn("side",
-			fluidui.Button("new", "New note").OnClick(func() {
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
 				current.Set(Note{ID: strconv.FormatInt(time.Now().UnixNano(), 36)})
 			}),
-			fluidui.List("notes", rows, noteRow).Key(noteID).Select(current).Grow(1),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
 		).Width(fluidui.Px(280)).NoShrink().Gap(8).Padding(12),
-		fluidui.Text("nothing", "Choose a note, or start a new one.").BindVisible(idle).Grow(1).Padding(24),
-		fluidui.FormOf("note", current, save,
-			fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-			fluidui.Field("body", fluidui.Textarea("body-input").BindValue(body).Height(fluidui.Px(320))).Label("Note"),
-			fluidui.FlexRow("actions",
-				fluidui.Button("save", "Save"),
-				fluidui.Button("delete", "Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, remove)),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Grow(1).Padding(24),
+		fluidui.FormOf(current, save,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, remove)),
 			).Gap(8),
 		).BindVisible(editing).Grow(1).Padding(24),
 	)
@@ -341,7 +341,7 @@ func main() {
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(notes),
 	})
@@ -388,9 +388,9 @@ type Note struct {
 func noteID(n Note) string { return n.ID }
 
 func noteRow(n Note) fluidui.Element {
-	return fluidui.FlexColumn("row",
-		fluidui.Text("title", n.Title).Weight(600),
-		fluidui.Text("body", n.Body).FontSize(12),
+	return fluidui.FlexColumn(
+		fluidui.Text(n.Title).Weight(600),
+		fluidui.Text(n.Body).FontSize(12),
 	).Gap(2)
 }
 
@@ -414,20 +414,20 @@ func notes() fluidui.Element {
 	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
 	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
 
-	return fluidui.FlexRow("root",
-		fluidui.FlexColumn("side",
-			fluidui.Button("new", "New note").OnClick(func() {
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
 				current.Set(Note{ID: data.NewID()})
 			}),
-			fluidui.List("notes", rows, noteRow).Key(noteID).Select(current).Grow(1),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
 		).Width(fluidui.Px(280)).NoShrink().Gap(8).Padding(12),
-		fluidui.Text("nothing", "Choose a note, or start a new one.").BindVisible(idle).Grow(1).Padding(24),
-		fluidui.FormOf("note", current, store.Put,
-			fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-			fluidui.Field("body", fluidui.Textarea("body-input").BindValue(body).Height(fluidui.Px(320))).Label("Note"),
-			fluidui.FlexRow("actions",
-				fluidui.Button("save", "Save"),
-				fluidui.Button("delete", "Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Grow(1).Padding(24),
+		fluidui.FormOf(current, store.Put,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
 			).Gap(8),
 		).BindVisible(editing).Grow(1).Padding(24),
 	)
@@ -438,7 +438,7 @@ func main() {
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(notes),
 	})
@@ -479,7 +479,7 @@ func main() {
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(notes, window.Theme(brand)),
 	})
@@ -519,9 +519,9 @@ type Note struct {
 func noteID(n Note) string { return n.ID }
 
 func noteRow(n Note) fluidui.Element {
-	return fluidui.FlexColumn("row",
-		fluidui.Text("title", n.Title).Weight(600),
-		fluidui.Text("body", n.Body).FontSize(12),
+	return fluidui.FlexColumn(
+		fluidui.Text(n.Title).Weight(600),
+		fluidui.Text(n.Body).FontSize(12),
 	).Gap(2)
 }
 
@@ -532,20 +532,20 @@ func notes(store *data.Store[Note], rows fluidui.Ref[[]Note]) fluidui.Element {
 	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
 	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
 
-	return fluidui.FlexRow("root",
-		fluidui.FlexColumn("side",
-			fluidui.Button("new", "New note").OnClick(func() {
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
 				current.Set(Note{ID: data.NewID()})
 			}),
-			fluidui.List("notes", rows, noteRow).Key(noteID).Select(current).Grow(1),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
 		).Width(fluidui.Px(280)).NoShrink().Gap(8).Padding(12),
-		fluidui.Text("nothing", "Choose a note, or start a new one.").BindVisible(idle).Grow(1).Padding(24),
-		fluidui.FormOf("note", current, store.Put,
-			fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-			fluidui.Field("body", fluidui.Textarea("body-input").BindValue(body).Height(fluidui.Px(320))).Label("Note"),
-			fluidui.FlexRow("actions",
-				fluidui.Button("save", "Save"),
-				fluidui.Button("delete", "Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Grow(1).Padding(24),
+		fluidui.FormOf(current, store.Put,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
 			).Gap(8),
 		).BindVisible(editing).Grow(1).Padding(24),
 	)
@@ -558,7 +558,7 @@ func stats(rows fluidui.Ref[[]Note]) fluidui.Element {
 		}
 		return fmt.Sprint(len(all), " notes")
 	})
-	return fluidui.Text("count", "").BindText(count).FontSize(24).Weight(600).Padding(24)
+	return fluidui.Text("").BindText(count).FontSize(24).Weight(600).Padding(24)
 }
 
 func main() {
@@ -580,11 +580,11 @@ func main() {
 		Mac:        application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 		OnShutdown: func() { db.Close() },
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(func() fluidui.Element { return notes(store, rows) }),
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Name: "stats", Title: "Stats", Width: 260, Height: 120,
 		Content: window.Content(func() fluidui.Element { return stats(rows) }),
 	})
@@ -596,7 +596,7 @@ func main() {
 
 Both windows open in the middle of the screen, the last one made on top, so move Stats aside. Save a note in one window and the count changes in the other. Each window has its own widgets, and a value bound in both is one value.
 
-`NewFluidWindow` works at any time, so a button's `Do` can open a window too. Instead of a `Width` and `Height`, a small window like this one can set `SizeToContent: true`, and it opens at the size of what it shows. A `Width` you give stays fixed and the height is calculated, so text from `fluidui.Text` or `fluidui.NewTypography` wraps there, unless `.Truncate()` keeps it to one line. What it returns is a Wails window, so `SetTitle`, `Close` and the rest of the window API are there, and `app.Window.GetByName("stats")` finds it. The options have the same names as for a web window, such as `MinWidth`, `X`, `Frameless` and `Mac`, and a web window can sit in the same application beside these with `app.Window.NewWithOptions`.
+`NewFluidUIWindow` works at any time, so a button's `Do` can open a window too. Instead of a `Width` and `Height`, a small window like this one can set `SizeToContent: true`, and it opens at the size of what it shows. A `Width` you give stays fixed and the height is calculated, so text from `fluidui.Text` or `fluidui.NewTypography` wraps there, unless `.Truncate()` keeps it to one line. What it returns is a Wails window, so `SetTitle`, `Close` and the rest of the window API are there, and `app.Window.GetByName("stats")` finds it. The options have the same names as for a web window, such as `MinWidth`, `X`, `Frameless` and `Mac`, and a web window can sit in the same application beside these with `app.Window.NewWithOptions`.
 
 This is a normal Wails application, so the rest of Wails is there too. A menu goes in `app.Menu.Set`, with `UseApplicationMenu: true` on a window that shows it on Windows and Linux. A service goes in `application.Options`, and events go through `app.Event`, in the same way as in the rest of these tutorials.
 

@@ -121,7 +121,7 @@ var defaultApprovalOptions = []ApprovalOption{
 
 // AddApprovalRequest is NewApprovalRequest followed by AddTree.
 func (ui *UI) AddApprovalRequest(id string, props ApprovalRequestProps) (*ApprovalRequest, error) {
-	return addMounted[*ApprovalRequest](ui, NewApprovalRequest(id, props))
+	return addMounted[*ApprovalRequest](ui, idNewApprovalRequest(id, props))
 }
 
 // NewApprovalRequest is a card in an agent's timeline asking the user to allow
@@ -139,7 +139,7 @@ func (ui *UI) AddApprovalRequest(id string, props ApprovalRequestProps) (*Approv
 // *ApprovalRequest:
 //
 //	var request *fluidui.ApprovalRequest
-//	fluidui.NewApprovalRequest("approval-1", fluidui.ApprovalRequestProps{
+//	fluidui.NewApprovalRequest(fluidui.ApprovalRequestProps{
 //		Kind: fluidui.ApprovalCommand, Detail: "rm -rf ./build", DetailLanguage: syntax.Shell,
 //		Reason: "Clean the build folder before rebuilding",
 //		OnDecide: func(value string) {
@@ -155,7 +155,12 @@ func (ui *UI) AddApprovalRequest(id string, props ApprovalRequestProps) (*Approv
 //			}()
 //		},
 //	}).Into(&request)
-func NewApprovalRequest(id string, props ApprovalRequestProps) Element {
+func NewApprovalRequest(props ApprovalRequestProps) Element {
+	return idNewApprovalRequest(placeholderID(), props)
+}
+
+// idNewApprovalRequest is NewApprovalRequest with the ID it is given.
+func idNewApprovalRequest(id string, props ApprovalRequestProps) Element {
 	kind := props.Kind
 	if kind == "" {
 		kind = ApprovalPermission

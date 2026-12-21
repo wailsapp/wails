@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func boxModelExample() fluidui.Element {
-	return fluidui.NewBoxModel("box", &fluidui.BoxModelValues{
+	return fluidui.NewBoxModel(&fluidui.BoxModelValues{
 		Present: true,
 		Margin:  [4]float64{16, 24, 16, 24},
 		Border:  [4]float64{1, 1, 1, 1},
@@ -33,7 +33,7 @@ func boxModelExample() fluidui.Element {
 ### NewBoxModel
 
 ```go
-func NewBoxModel(id string, values *BoxModelValues) Element
+func NewBoxModel(values *BoxModelValues) Element
 ```
 
 NewBoxModel paints the nested margin, border, padding and content boxes of \*values, which the application updates in place (then invalidates the host). Hovering a ring reports it through OnHover ("margin", "border", "padding", "content" or "") when Hover is set.

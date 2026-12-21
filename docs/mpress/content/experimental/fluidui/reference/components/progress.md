@@ -17,11 +17,11 @@ anywhere a window's tree takes one.
 
 ```go
 func progressExample() fluidui.Element {
-	return fluidui.NewFlex("progress-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(360)},
-		fluidui.NewText("upload-label", "Uploading photos, 60%", fluidui.TextProps{}),
-		fluidui.NewProgress("upload", 0.6),
-		fluidui.NewText("done-label", "Backup complete", fluidui.TextProps{}),
-		fluidui.NewProgress("done", 1))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(360)},
+		fluidui.NewText("Uploading photos, 60%", fluidui.TextProps{}),
+		fluidui.NewProgress(0.6),
+		fluidui.NewText("Backup complete", fluidui.TextProps{}),
+		fluidui.NewProgress(1))
 }
 ```
 
@@ -30,7 +30,7 @@ func progressExample() fluidui.Element {
 ### NewProgress
 
 ```go
-func NewProgress(id string, value float64) Element
+func NewProgress(value float64) Element
 ```
 
 NewProgress shows how far a task has got, as value from 0 (nothing) to 1 (done). Change Widget.Value as the work advances, or bind it with BindNumber.

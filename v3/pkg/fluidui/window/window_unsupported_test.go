@@ -19,7 +19,7 @@ func TestUnsupportedWindow(t *testing.T) {
 
 func TestAPlatformWithoutTheToolkitSaysSoFromRun(t *testing.T) {
 	app := application.New(application.Options{Name: "Unsupported"})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Notes", Content: Content(func() fluidui.Element { return fluidui.Text("hello", "Hello") })})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Notes", Content: Content(func() fluidui.Element { return fluidui.Text("Hello").ID("hello") })})
 	if err := app.Run(); !errors.Is(err, ErrUnsupportedPlatform) {
 		t.Fatalf("got %v", err)
 	}

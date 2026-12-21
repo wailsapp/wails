@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func richTextEditorExample() fluidui.Element {
-	status := fluidui.NewText("editor-status", "Edit the note, or select text to format it", fluidui.TextProps{})
-	return fluidui.NewFlex("editor-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewRichTextEditor("note", fluidui.RichTextEditorOptions{
+	status := fluidui.NewText("Edit the note, or select text to format it", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewRichTextEditor(fluidui.RichTextEditorOptions{
 			Document: fluidui.ParseRichTextMarkdown("# Release notes\n\nVersion **2.4** is out. It adds *offline mode* and fixes the sync bug.\n\n- Faster start-up\n- Dark theme for the editor\n- Fewer crashes on resume\n"),
 			Label:    "Release notes",
 			Flex:     &fluidui.FlexStyle{Height: fluidui.Px(190)},
@@ -36,7 +36,7 @@ func richTextEditorExample() fluidui.Element {
 ### NewRichTextEditor
 
 ```go
-func NewRichTextEditor(id string, options RichTextEditorOptions) Element
+func NewRichTextEditor(options RichTextEditorOptions) Element
 ```
 
 NewRichTextEditor is an editable document inside a native scroll area. Options.ID is replaced by id. Use Into to reach its \*RichTextEditor.

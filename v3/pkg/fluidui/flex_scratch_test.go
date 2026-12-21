@@ -4,10 +4,10 @@ import "testing"
 
 func TestFlexReentrantLayoutPreservesOuterItems(t *testing.T) {
 	app := NewUI()
-	first := Button("first", "first").WithFlex(FlexStyle{Width: Px(100), Height: Px(20)})
-	trigger := Button("trigger", "trigger")
-	last := Button("last", "last").WithFlex(FlexStyle{Width: Px(80), Height: Px(20)})
-	if err := app.AddTree(FlexRow("root", first, trigger, last)); err != nil {
+	first := idButton("first", "first").WithFlex(FlexStyle{Width: Px(100), Height: Px(20)})
+	trigger := idButton("trigger", "trigger")
+	last := idButton("last", "last").WithFlex(FlexStyle{Width: Px(80), Height: Px(20)})
+	if err := app.AddTree(idFlexRow("root", first, trigger, last)); err != nil {
 		t.Fatal(err)
 	}
 	nested := false
@@ -44,7 +44,7 @@ func TestFlexReentrantLayoutPreservesOuterItems(t *testing.T) {
 
 func TestFlexLayoutRecoversAfterMeasurementPanic(t *testing.T) {
 	app := NewUI()
-	if err := app.AddTree(FlexRow("root", Button("first", "first"), Button("second", "second"))); err != nil {
+	if err := app.AddTree(idFlexRow("root", idButton("first", "first"), idButton("second", "second"))); err != nil {
 		t.Fatal(err)
 	}
 	app.MeasureWidget = func(w *Widget) (float64, float64) {
@@ -72,7 +72,7 @@ func TestFlexLayoutRecoversAfterMeasurementPanic(t *testing.T) {
 
 func BenchmarkFlexLayoutSmall(b *testing.B) {
 	app := NewUI()
-	if err := app.AddTree(FlexRow("root", Button("first", "first"), Button("second", "second"))); err != nil {
+	if err := app.AddTree(idFlexRow("root", idButton("first", "first"), idButton("second", "second"))); err != nil {
 		b.Fatal(err)
 	}
 	app.MeasureWidget = func(*Widget) (float64, float64) { return 60, 30 }

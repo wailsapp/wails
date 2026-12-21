@@ -16,7 +16,7 @@ func selectionFixture(t *testing.T) (*Demo, dynamicExample) {
 	d := &Demo{UI: fluidui.NewUI(), dynamicLights: true}
 	d.UI.SetSkin(look.Skin)
 	example := dynamicSelectionExample(d)
-	if err := d.UI.AddTree(fluidui.NewFlex("selection-fixture", fluidui.FlexStyle{Direction: fluidui.Column}, example.element)); err != nil {
+	if err := d.UI.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, example.element).ID("selection-fixture")); err != nil {
 		t.Fatal(err)
 	}
 	if err := d.UI.Layout(fluidui.Rect{W: 1000, H: 800}); err != nil {

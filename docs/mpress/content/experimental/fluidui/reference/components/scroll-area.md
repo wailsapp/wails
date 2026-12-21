@@ -17,16 +17,16 @@ anywhere a window's tree takes one.
 
 ```go
 func scrollAreaExample() fluidui.Element {
-	status := fluidui.NewText("scroll-status", "Scroll the list", fluidui.TextProps{})
-	list := fluidui.NewFlex("versions", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Padding: fluidui.AllEdges(8)})
+	status := fluidui.NewText("Scroll the list", fluidui.TextProps{})
+	list := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Padding: fluidui.AllEdges(8)})
 	for i := range 30 {
-		list = list.WithChildren(fluidui.NewText(fmt.Sprintf("version-%d", i), fmt.Sprintf("Version 2.%d.0", 30-i), fluidui.TextProps{}))
+		list = list.WithChildren(fluidui.NewText(fmt.Sprintf("Version 2.%d.0", 30-i), fluidui.TextProps{}).ID(fmt.Sprintf("version-%d", i)))
 	}
-	return fluidui.NewFlex("scroll-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewScrollArea("changelog", fluidui.ScrollAreaProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewScrollArea(fluidui.ScrollAreaProps{
 			Variant:  fluidui.Outline,
 			OnScroll: func(offset fluidui.ScrollOffset) { status.Widget.Text = fmt.Sprintf("Scrolled %.0f px", offset.Y) },
-		}, list).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(180)}),
+		}, list).ID("changelog").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(180)}),
 		status)
 }
 ```
@@ -36,7 +36,7 @@ func scrollAreaExample() fluidui.Element {
 ### NewScrollArea
 
 ```go
-func NewScrollArea(id string, props ScrollAreaProps, children ...Element) Element
+func NewScrollArea(props ScrollAreaProps, children ...Element) Element
 ```
 
 NewScrollArea starts with a 300x200 viewport; use WithBounds/WithFlex to size it. Content dimensions can be omitted when retained children define them.

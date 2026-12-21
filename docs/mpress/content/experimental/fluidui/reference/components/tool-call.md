@@ -17,15 +17,15 @@ anywhere a window's tree takes one.
 
 ```go
 func toolCallExample() fluidui.Element {
-	return fluidui.NewFlex("tools", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
-		fluidui.NewToolCall("read", fluidui.ToolCallProps{Name: "Read", Summary: "pkg/config/config.go", Status: fluidui.ToolCallSucceeded}),
-		fluidui.NewToolCall("edit", fluidui.ToolCallProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+		fluidui.NewToolCall(fluidui.ToolCallProps{Name: "Read", Summary: "pkg/config/config.go", Status: fluidui.ToolCallSucceeded}),
+		fluidui.NewToolCall(fluidui.ToolCallProps{
 			Name: "Edit", Summary: "config.go, +2 -1", Status: fluidui.ToolCallSucceeded, Open: true,
 			Output:         "@@ -10,3 +10,4 @@\n-\tcfg, err := load(path)\n+\tcfg := defaults()\n+\terr := load(path, &cfg)\n \treturn cfg, err",
 			OutputLanguage: syntax.Diff,
-		}),
-		fluidui.NewToolCall("test", fluidui.ToolCallProps{Name: "Bash", Summary: "go test ./...", Status: fluidui.ToolCallRunning}),
-		fluidui.NewToolCall("vet", fluidui.ToolCallProps{Name: "Bash", Summary: "go vet ./...", Status: fluidui.ToolCallFailed}))
+		}).ID("edit"),
+		fluidui.NewToolCall(fluidui.ToolCallProps{Name: "Bash", Summary: "go test ./...", Status: fluidui.ToolCallRunning}),
+		fluidui.NewToolCall(fluidui.ToolCallProps{Name: "Bash", Summary: "go vet ./...", Status: fluidui.ToolCallFailed}))
 }
 ```
 
@@ -34,13 +34,13 @@ func toolCallExample() fluidui.Element {
 ### NewToolCall
 
 ```go
-func NewToolCall(id string, props ToolCallProps) Element
+func NewToolCall(props ToolCallProps) Element
 ```
 
 NewToolCall is a row for one tool call of an agent. Closed, it is one line: a spinner while the call runs and a check or a cross once it has succeeded or failed, the tool's name in monospace, the summary, muted, and a chevron. Pointer, Enter and Space open it, to show Input and Output in read-only monospace blocks that scroll beyond a bounded height. A failed call's output is framed in the destructive colour. BindOpen opens and closes it, and BindEnabled disables its row. Use Into to reach its \*ToolCall:
 
 	var call *fluidui.ToolCall
-	fluidui.NewToolCall("call-1", fluidui.ToolCallProps{Name: "Bash", Summary: "go test ./...",
+	fluidui.NewToolCall(fluidui.ToolCallProps{Name: "Bash", Summary: "go test ./...",
 		Input: `{"command": "go test ./..."}`, InputLanguage: syntax.JSON}).Into(&call)
 	// when the result arrives
 	call.SetOutput(result)

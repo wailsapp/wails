@@ -11,7 +11,7 @@ import (
 func accessibleCommandFixture(t *testing.T, height float64) (*UI, *Widget, *[]CommandSelection) {
 	t.Helper()
 	var commits []CommandSelection
-	command := NewCommand("commands", CommandProps{Options: CommandOptions{
+	command := idNewCommand("commands", CommandProps{Options: CommandOptions{
 		Groups: []CommandGroup{{ID: "files", Heading: "Files"}, {ID: "settings", Heading: "Settings", SeparatorBefore: true}},
 		Items:  []CommandItem{{ID: "open", Text: "Open", Group: "files", Shortcut: "Ctrl+O"}, {ID: "save", Text: "Save", Group: "files"}, {ID: "disabled", Text: "Unavailable", Group: "files", Disabled: true}, {ID: "preferences", Text: "Preferences", Group: "settings"}, {ID: "profile", Text: "Profile", Group: "settings"}},
 	}, OnSelect: func(selection CommandSelection) { commits = append(commits, selection) }}).Width(Px(220)).Height(Px(height))
@@ -22,7 +22,7 @@ func accessibleCommandFixture(t *testing.T, height float64) (*UI, *Widget, *[]Co
 	}
 	t.Cleanup(r.Close)
 	app.MeasureWidget = r.MeasureWidget
-	if err := app.AddTree(FlexColumn("host", command, Button("after", "After"))); err != nil {
+	if err := app.AddTree(idFlexColumn("host", command, idButton("after", "After"))); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, app, 300, 360)
@@ -169,7 +169,7 @@ func TestCommandAccessibilityRejectsQueuedModelAndOwnerChanges(t *testing.T) {
 			case "presentation":
 				w.Accessibility = &AccessibilityOptions{Role: AccessibilityPresentation}
 			case "owner-replaced":
-				replacement := NewCommand(w.ID, CommandProps{Options: *w.Command}).Widget
+				replacement := idNewCommand(w.ID, CommandProps{Options: *w.Command}).Widget
 				replacement.Parent = w.Parent
 				if err := app.Replace(w.ID, replacement); err != nil {
 					t.Fatal(err)
@@ -328,7 +328,7 @@ func (commandClippedChildren) PerformAccessibilityChildRequest(string, Accessibi
 
 func TestAccessibilityChildrenProviderOrderAndNarrowClip(t *testing.T) {
 	app := NewUI()
-	owner := FlexColumn("custom", Text("retained", "Retained child")).Width(Px(200)).Height(Px(100))
+	owner := idFlexColumn("custom", idText("retained", "Retained child")).Width(Px(200)).Height(Px(100))
 	owner.Widget.Accessibility = &AccessibilityOptions{Children: commandClippedChildren{}}
 	if err := app.AddTree(owner); err != nil {
 		t.Fatal(err)

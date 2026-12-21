@@ -347,7 +347,7 @@ func show(t *testing.T, v *view.View) *window {
 	t.Cleanup(host.Close)
 	host.MeasureWidget = renderer.MeasureWidget
 	host.Viewport = fluidui.Rect{W: 600, H: 560}
-	must(t, host.AddTree(fluidui.FlexColumn("page", v.Element("shown")).Size(600, 560)))
+	must(t, host.AddTree(fluidui.FlexColumn(v.Element("shown")).ID("page").Size(600, 560)))
 	settle := func() error {
 		for range 3 {
 			host.Flush()

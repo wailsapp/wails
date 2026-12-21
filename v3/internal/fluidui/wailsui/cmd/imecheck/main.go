@@ -30,15 +30,15 @@ func main() {
 		NewView: func() (*window.View, error) {
 			model := fluidui.NewUI()
 			model.SetSkin(borealis.Skin())
-			input := fluidui.NewInput("ime-input", fluidui.InputProps{Value: "FluidUI"}).Width(fluidui.Percent(100))
+			input := fluidui.NewInput(fluidui.InputProps{Value: "FluidUI"}).ID("ime-input").Width(fluidui.Percent(100))
 			input.Widget.OnEvent = func(event fluidui.Event) {
 				if event.Type == fluidui.CompositionChange {
 					composition, _ = event.Value.(fluidui.TextComposition)
 				}
 			}
-			root := fluidui.NewFlex("content", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(32), Gap: 20, Width: fluidui.Percent(100)},
-				fluidui.NewText("title", "Native IME acceptance", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}),
-				fluidui.NewText("hint", "Compose, cancel, commit and undo using the operating system input method.", fluidui.TextProps{Truncate: true}), input)
+			root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(32), Gap: 20, Width: fluidui.Percent(100)},
+				fluidui.NewText("Native IME acceptance", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title"),
+				fluidui.NewText("Compose, cancel, commit and undo using the operating system input method.", fluidui.TextProps{Truncate: true}).ID("hint"), input).ID("content")
 			if err := model.AddTree(root); err != nil {
 				return nil, err
 			}

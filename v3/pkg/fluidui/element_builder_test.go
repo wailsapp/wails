@@ -11,12 +11,12 @@ func TestFluentControlsMatchPropsConstructors(t *testing.T) {
 		name      string
 		got, want Element
 	}{
-		{"button", Button("b", "Go").Variant(Outline).Disabled().Trigger("d"),
-			Button("b", "Go").Variant(Outline).Disabled().Trigger("d")},
-		{"input", Input("i").Value("x").Placeholder("p").Invalid(true), Input("i").Value("x").Placeholder("p").Invalid()},
-		{"slider", Slider("s").Position(3).Range(1, 9).Step(2), Slider("s").Position(3).Step(2).Range(1, 9)},
-		{"text", Text("t", "hi").FontSize(12).Weight(600), Text("t", "hi").FontSize(12).Weight(600)},
-		{"checkbox", Checkbox("c").Checked(), Checkbox("c").Checked()},
+		{"button", idButton("b", "Go").Variant(Outline).Disabled().Trigger("d"),
+			idButton("b", "Go").Variant(Outline).Disabled().Trigger("d")},
+		{"input", idInput("i").Value("x").Placeholder("p").Invalid(true), idInput("i").Value("x").Placeholder("p").Invalid()},
+		{"slider", idSlider("s").Position(3).Range(1, 9).Step(2), idSlider("s").Position(3).Step(2).Range(1, 9)},
+		{"text", idText("t", "hi").FontSize(12).Weight(600), idText("t", "hi").FontSize(12).Weight(600)},
+		{"checkbox", idCheckbox("c").Checked(), idCheckbox("c").Checked()},
 	}
 	for _, c := range cases {
 		got, want := *c.got.Widget, *c.want.Widget
@@ -26,7 +26,7 @@ func TestFluentControlsMatchPropsConstructors(t *testing.T) {
 		}
 	}
 	ui := NewUI()
-	if err := ui.AddTree(FlexRow("r", Button("go", "Go").OnClick(func() { clicked = true }))); err != nil {
+	if err := ui.AddTree(idFlexRow("r", idButton("go", "Go").OnClick(func() { clicked = true }))); err != nil {
 		t.Fatal(err)
 	}
 	ui.byID["go"].OnEvent(Event{Type: Click})
@@ -37,7 +37,7 @@ func TestFluentControlsMatchPropsConstructors(t *testing.T) {
 
 func TestOnChangeAndCommitCompose(t *testing.T) {
 	var changed, committed string
-	e := Input("i").OnChange(func(s string) { changed = s }).OnCommit(func(s string) { committed = s })
+	e := idInput("i").OnChange(func(s string) { changed = s }).OnCommit(func(s string) { committed = s })
 	e.Widget.OnEvent(Event{Type: Change, Value: "a"})
 	e.Widget.OnEvent(Event{Type: Commit, Value: "b"})
 	if changed != "a" || committed != "b" {

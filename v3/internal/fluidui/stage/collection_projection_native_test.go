@@ -37,9 +37,9 @@ func TestProjectedCollectionsNativeSelection(t *testing.T) {
 				app.SetSkin(borealis.Skin())
 				app.MeasureWidget = r.MeasureWidget
 				slot := func(id string) fluidui.Element {
-					return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)})
+					return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)}).ID(id)
 				}
-				stage := fluidui.NewFlex("stage", fluidui.FlexStyle{Width: fluidui.Px(900), Height: fluidui.Px(450), Padding: fluidui.AllEdges(20), Gap: 16}, slot("list-slot"), slot("tree-slot"), slot("grid-slot"))
+				stage := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Px(900), Height: fluidui.Px(450), Padding: fluidui.AllEdges(20), Gap: 16}, slot("list-slot"), slot("tree-slot"), slot("grid-slot")).ID("stage")
 				if err := app.AddTree(stage); err != nil {
 					t.Fatal(err)
 				}

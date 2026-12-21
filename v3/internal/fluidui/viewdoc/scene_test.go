@@ -147,13 +147,15 @@ func TestEjectWritesPagesWithTheirPairs(t *testing.T) {
 	}
 	text := string(code)
 	for _, want := range []string{
-		`fluidui.Pages("pages_1", &app.Page)`,
+		`fluidui.Pages(&app.Page).ID("pages_1")`,
 		`Scene(fluidui.SceneTransition{Effect: fluidui.TransitionEffect("slide"), Timing: fluidui.Transition{Spring: &[]animations.Spring{animations.SpringGentle()}[0]}, Angle: 90, NoMorph: true`,
 		`{From: "heading_1", To: "heading_2"}`,
 		`{From: "text_2", To: "text_4", Fade: fluidui.SceneFade("through"), Delay: 0.1}`,
 		`{ID: "row_1", Effect: fluidui.TransitionEffect("fade"), Delay: 0.2, Timing: &fluidui.Transition{Duration: 0.3, Easing: fluidui.EaseInOut}}`,
-		`Page("Home", fluidui.FlexColumn("column_1"`,
-		`Page("Projects", fluidui.FlexColumn("column_2"`,
+		`Page("Home", fluidui.FlexColumn(`,
+		`.ID("column_1")`,
+		`Page("Projects", fluidui.FlexColumn(`,
+		`.ID("column_2")`,
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("missing %s in\n%s", want, text)

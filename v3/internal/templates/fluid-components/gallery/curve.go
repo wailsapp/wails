@@ -18,18 +18,18 @@ func (c *toneCurve) sample(x float64) float64 {
 
 func (d *Demo) curve() fluidui.Element {
 	c := &toneCurve{gamma: .65, gain: 1, blend: 1}
-	display := fluidui.NewCustom("curve-display", c.paint).WithFlex(fluidui.FlexStyle{Basis: fluidui.Px(440), Grow: 1, MinWidth: fluidui.Px(220), Height: fluidui.Px(174)})
-	controls := fluidui.NewFlex("curve-controls", fluidui.FlexStyle{Gap: 18, AlignItems: fluidui.AlignCenter},
+	display := fluidui.NewCustom(c.paint).ID("curve-display").WithFlex(fluidui.FlexStyle{Basis: fluidui.Px(440), Grow: 1, MinWidth: fluidui.Px(220), Height: fluidui.Px(174)})
+	controls := fluidui.NewFlex(fluidui.FlexStyle{Gap: 18, AlignItems: fluidui.AlignCenter},
 		d.curveDial("gamma", "Gamma", .25, 3, c.gamma, func(v float64) { c.gamma = v }),
 		d.curveDial("gain", "Gain", .25, 1.5, c.gain, func(v float64) { c.gain = v }),
-		d.curveDial("blend", "Blend", 0, 1, c.blend, func(v float64) { c.blend = v }))
+		d.curveDial("blend", "Blend", 0, 1, c.blend, func(v float64) { c.blend = v })).ID("curve-controls")
 	layout := fluidui.FlexStyle{Wrap: fluidui.Wrap, Padding: fluidui.AllEdges(20), Gap: 24, AlignItems: fluidui.AlignCenter}
-	return fluidui.NewCard("curve", fluidui.CardProps{Title: "Tone laboratory", Description: "Shape a real transfer curve · drag the dials or use arrow keys", Layout: &layout}, display, controls).
+	return fluidui.NewCard(fluidui.CardProps{Title: "Tone laboratory", Description: "Shape a real transfer curve · drag the dials or use arrow keys", Layout: &layout}, display, controls).ID("curve").
 		WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), NoShrink: true})
 }
 
 func (d *Demo) curveDial(id, label string, minValue, maxValue, initial float64, change func(float64)) fluidui.Element {
-	readout := fluidui.NewText("curve-"+id+"-value", fmt.Sprintf("%.2f", initial), fluidui.TextProps{Truncate: true})
+	readout := fluidui.NewText(fmt.Sprintf("%.2f", initial), fluidui.TextProps{Truncate: true}).ID("curve-" + id + "-value")
 	readout.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
 		r.WithOpacity(state.DisabledOpacity(.45), func() {
 			r.Fill(w.Bounds, 6, r.Theme.Background)
@@ -38,14 +38,14 @@ func (d *Demo) curveDial(id, label string, minValue, maxValue, initial float64, 
 		})
 		return true
 	}
-	dial := fluidui.NewDial("curve-"+id, fluidui.SliderProps{Min: minValue, Max: maxValue, Step: .01, Value: initial, OnChange: func(v float64) {
+	dial := fluidui.NewDial(fluidui.SliderProps{Min: minValue, Max: maxValue, Step: .01, Value: initial, OnChange: func(v float64) {
 		change(v)
 		readout.Widget.Text = fmt.Sprintf("%.2f", v)
 		d.status(fmt.Sprintf("%s: %.2f", label, v))
-	}}).WithTooltip(label + " · drag or use arrow keys").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(88), Height: fluidui.Px(88), NoShrink: true})
-	return fluidui.NewFlex("curve-"+id+"-group", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(88), Gap: 10, AlignItems: fluidui.AlignCenter, NoShrink: true},
-		fluidui.NewText("curve-"+id+"-label", label, fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}), dial,
-		readout.WithFlex(fluidui.FlexStyle{Width: fluidui.Px(70), Height: fluidui.Px(26), NoShrink: true}))
+	}}).ID("curve-" + id).WithTooltip(label + " · drag or use arrow keys").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(88), Height: fluidui.Px(88), NoShrink: true})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(88), Gap: 10, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewText(label, fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("curve-"+id+"-label"), dial,
+		readout.WithFlex(fluidui.FlexStyle{Width: fluidui.Px(70), Height: fluidui.Px(26), NoShrink: true})).ID("curve-" + id + "-group")
 }
 
 func (c *toneCurve) paint(r *fluidui.Renderer, b fluidui.Rect) {

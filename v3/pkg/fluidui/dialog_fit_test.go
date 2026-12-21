@@ -17,14 +17,14 @@ func fitDialog(t *testing.T, fields int, view Rect, more ...func(Element) Elemen
 	ui.MeasureWidget = r.MeasureWidget
 	var children []Element
 	for i := range fields {
-		children = append(children, Field(fmt.Sprint("field", i), Input(fmt.Sprint("input", i))).Label("Name"))
+		children = append(children, idField(fmt.Sprint("field", i), idInput(fmt.Sprint("input", i))).Label("Name"))
 	}
-	children = append(children, FlexRow("footer", Button("cancel", "Cancel").Variant(Outline).CloseTarget("dialog"), Button("save", "Save")))
-	dialog := Dialog("dialog", children...).Title("Edit").Description("Change the details.")
+	children = append(children, idFlexRow("footer", idButton("cancel", "Cancel").Variant(Outline).CloseTarget("dialog"), idButton("save", "Save")))
+	dialog := idDialog("dialog", children...).Title("Edit").Description("Change the details.")
 	for _, f := range more {
 		dialog = f(dialog)
 	}
-	if err := ui.AddTree(Button("trigger", "Open").Trigger("dialog"), dialog); err != nil {
+	if err := ui.AddTree(idButton("trigger", "Open").Trigger("dialog"), dialog); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(view); err != nil {
@@ -187,7 +187,7 @@ func TestADialogEasesToItsNewHeightAboutItsCentre(t *testing.T) {
 	ui := fitDialog(t, 2, view)
 	ui.Motion = DefaultMotion()
 	// A message under the first field, as validation shows.
-	message := Text("message", "A task needs a title")
+	message := idText("message", "A task needs a title")
 	message.Widget.Parent = "dialog::content"
 	if err := ui.AddTree(message); err != nil {
 		t.Fatal(err)
@@ -274,11 +274,11 @@ func TestADialogEasesToItsNewHeightAboutItsCentre(t *testing.T) {
 func TestADialogsContentAreaClipsOnlyWhenItScrolls(t *testing.T) {
 	for _, tall := range []bool{false, true} {
 		ui := NewUI()
-		children := []Element{Button("bleed", "Go").Size(300, 40).NoShrink().Margin(0, 0, 0, -20)}
+		children := []Element{idButton("bleed", "Go").Size(300, 40).NoShrink().Margin(0, 0, 0, -20)}
 		if tall {
-			children = append(children, FlexColumn("filler").Size(10, 900).NoShrink())
+			children = append(children, idFlexColumn("filler").Size(10, 900).NoShrink())
 		}
-		if err := ui.AddTree(Dialog("dialog", children...).Title("T")); err != nil {
+		if err := ui.AddTree(idDialog("dialog", children...).Title("T")); err != nil {
 			t.Fatal(err)
 		}
 		if err := ui.OpenOverlay("dialog"); err != nil {

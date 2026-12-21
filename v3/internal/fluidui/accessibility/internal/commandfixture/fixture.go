@@ -14,14 +14,14 @@ type Fixture struct {
 
 func New() (*Fixture, error) {
 	f := &Fixture{UI: fluidui.NewUI()}
-	command := fluidui.NewCommand("commands", fluidui.CommandProps{Options: fluidui.CommandOptions{
+	command := fluidui.NewCommand(fluidui.CommandProps{Options: fluidui.CommandOptions{
 		Groups: []fluidui.CommandGroup{{ID: "file", Heading: "File"}},
 		Items: []fluidui.CommandItem{
 			{ID: "open", Text: "Open file", Group: "file"},
 			{ID: "save", Text: "Save file", Group: "file"},
 			{ID: "locked", Text: "Locked action", Group: "file", Disabled: true},
 		},
-	}, OnSelect: func(selection fluidui.CommandSelection) { f.Invoked = append(f.Invoked, selection.ID) }}).WithBounds(fluidui.Rect{X: 10, Y: 10, W: 320, H: 160})
+	}, OnSelect: func(selection fluidui.CommandSelection) { f.Invoked = append(f.Invoked, selection.ID) }}).ID("commands").WithBounds(fluidui.Rect{X: 10, Y: 10, W: 320, H: 160})
 	f.Owner = command.Widget
 	if err := f.UI.AddTree(command); err != nil {
 		return nil, err

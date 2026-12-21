@@ -11,20 +11,20 @@ import (
 
 // disclosure is a titled section that opens and closes, its content kept while closed.
 func disclosure(id, title string, open bool, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewCollapsible(id, fluidui.CollapsibleProps{Open: open},
-		fluidui.Button(id+"::trigger", title).Variant(fluidui.Ghost).Trigger(id),
-		fluidui.NewCollapsibleContent(id+"::content", children...))
+	return fluidui.NewCollapsible(fluidui.CollapsibleProps{Open: open},
+		fluidui.Button(title).ID(id+"::trigger").Variant(fluidui.Ghost).Trigger(id),
+		fluidui.NewCollapsibleContent(children...).ID(id+"::content")).ID(id)
 }
 
 // numberField edits a number between low and high, stepping by step and keeping up to
 // two decimals of what is typed.
 func numberField(id string, value, low, high, step float64, onChange func(float64)) fluidui.Element {
-	return fluidui.NewNumberInput(id, fluidui.NumberInputOptions{Value: fluidui.NumberValue{Number: value}, Min: &low, Max: &high, Step: step, Precision: 2,
+	return fluidui.NewNumberInput(fluidui.NumberInputOptions{Value: fluidui.NumberValue{Number: value}, Min: &low, Max: &high, Step: step, Precision: 2,
 		OnChange: func(v fluidui.NumberValue) {
 			if onChange != nil {
 				onChange(v.Number)
 			}
-		}})
+		}}).ID(id)
 }
 
 // colorEditor edits a colour in place.

@@ -184,15 +184,15 @@ func runFromGo(t *testing.T) parityRun {
 	t.Cleanup(view.Close)
 	view.NameEvents("a.view.json", nil)
 	view.OnActionError = func(*fluidui.ActionError) bool { return true }
-	err := view.AddTree(fluidui.FlexColumn("root",
-		fluidui.Input("title").BindValue(state.title),
-		fluidui.Checkbox("done").BindChecked(state.done),
-		fluidui.Slider("volume").BindNumber(state.volume),
-		fluidui.Select("mode").Options([]fluidui.SelectOption{{Value: "a", Label: "a"}, {Value: "b", Label: "b"}}).BindValue(state.mode),
-		fluidui.Text("status", "").BindText(state.status).BindVisible(state.shown),
-		fluidui.Button("save", "Save").DoWith(state.save),
-		fluidui.Button("fail", "Fail").DoWith(state.fail),
-	))
+	err := view.AddTree(fluidui.FlexColumn(
+		fluidui.Input().ID("title").BindValue(state.title),
+		fluidui.Checkbox().ID("done").BindChecked(state.done),
+		fluidui.Slider().ID("volume").BindNumber(state.volume),
+		fluidui.Select().ID("mode").Options([]fluidui.SelectOption{{Value: "a", Label: "a"}, {Value: "b", Label: "b"}}).BindValue(state.mode),
+		fluidui.Text("").ID("status").BindText(state.status).BindVisible(state.shown),
+		fluidui.Button("Save").ID("save").DoWith(state.save),
+		fluidui.Button("Fail").ID("fail").DoWith(state.fail),
+	).ID("root"))
 	if err != nil {
 		t.Fatal(err)
 	}

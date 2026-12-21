@@ -182,10 +182,10 @@ func TestABatchSettlesBetweenEvents(t *testing.T) {
 	type note struct{ ID, Title string }
 	current := fluidui.NewProperty(note{ID: "1", Title: "Buy milk"})
 	title := fluidui.FieldOf(current, func(n *note) *string { return &n.Title })
-	if err := app.AddTree(fluidui.FlexColumn("root",
-		fluidui.Button("new", "New").Height(fluidui.Px(30)).OnClick(func() { current.Set(note{}) }),
-		fluidui.Input("title").BindValue(title).Height(fluidui.Px(30)).Fluid(),
-	).Width(fluidui.Percent(100))); err != nil {
+	if err := app.AddTree(fluidui.FlexColumn(
+		fluidui.Button("New").ID("new").Height(fluidui.Px(30)).OnClick(func() { current.Set(note{}) }),
+		fluidui.Input().ID("title").BindValue(title).Height(fluidui.Px(30)).Fluid(),
+	).ID("root").Width(fluidui.Percent(100))); err != nil {
 		t.Fatal(err)
 	}
 	if err := app.Layout(app.Viewport); err != nil {
@@ -213,10 +213,10 @@ func TestABatchPressesWhatTheEventBeforeItShowed(t *testing.T) {
 	s, app := testSession(t)
 	app.Viewport = fluidui.Rect{W: 400, H: 300}
 	shown, pressed := fluidui.NewProperty(false), false
-	if err := app.AddTree(fluidui.FlexColumn("root",
-		fluidui.Button("more", "More").Height(fluidui.Px(30)).OnClick(func() { shown.Set(true) }),
-		fluidui.Button("revealed", "Revealed").Height(fluidui.Px(30)).BindVisible(shown).OnClick(func() { pressed = true }),
-	).Width(fluidui.Percent(100))); err != nil {
+	if err := app.AddTree(fluidui.FlexColumn(
+		fluidui.Button("More").ID("more").Height(fluidui.Px(30)).OnClick(func() { shown.Set(true) }),
+		fluidui.Button("Revealed").ID("revealed").Height(fluidui.Px(30)).BindVisible(shown).OnClick(func() { pressed = true }),
+	).ID("root").Width(fluidui.Percent(100))); err != nil {
 		t.Fatal(err)
 	}
 	if err := app.Layout(app.Viewport); err != nil {

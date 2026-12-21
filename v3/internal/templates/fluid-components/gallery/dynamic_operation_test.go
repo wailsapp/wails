@@ -170,8 +170,8 @@ func TestDynamicOperationStartsFromCurrentHostClockAfterIdle(t *testing.T) {
 func TestDynamicOperationRevealsGrowingFocusedBody(t *testing.T) {
 	d := &Demo{UI: fluidui.NewUI()}
 	example := dynamicOperationExample(d)
-	content := fluidui.NewFlex("operation-test-content", fluidui.FlexStyle{Direction: fluidui.Column}, fluidui.NewText("operation-test-spacer", "", fluidui.TextProps{}).WithHeight(fluidui.Px(200)), example.element)
-	scroll := fluidui.NewScrollArea("operation-test-scroll", fluidui.ScrollAreaProps{}, content).WithBounds(fluidui.Rect{W: 350, H: 220})
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, fluidui.NewText("", fluidui.TextProps{}).ID("operation-test-spacer").WithHeight(fluidui.Px(200)), example.element).ID("operation-test-content")
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, content).ID("operation-test-scroll").WithBounds(fluidui.Rect{W: 350, H: 220})
 	if err := d.UI.AddTree(scroll); err != nil {
 		t.Fatal(err)
 	}

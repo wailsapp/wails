@@ -17,13 +17,13 @@ anywhere a window's tree takes one.
 
 ```go
 func cardStackExample() fluidui.Element {
-	return fluidui.NewCardStack("steps", fluidui.CardStackProps{Label: "Setup steps", Height: 200},
+	return fluidui.NewCardStack(fluidui.CardStackProps{Label: "Setup steps", Height: 200},
 		fluidui.CardStackCard{Title: "Create an account", Description: "Step 1 of 3",
-			Content: []fluidui.Element{fluidui.NewText("step-1", "Choose a name and a password.", fluidui.TextProps{})}},
+			Content: []fluidui.Element{fluidui.NewText("Choose a name and a password.", fluidui.TextProps{})}},
 		fluidui.CardStackCard{Title: "Verify your email", Description: "Step 2 of 3",
-			Content: []fluidui.Element{fluidui.NewText("step-2", "Follow the link we sent you.", fluidui.TextProps{})}},
+			Content: []fluidui.Element{fluidui.NewText("Follow the link we sent you.", fluidui.TextProps{})}},
 		fluidui.CardStackCard{Title: "Invite your team", Description: "Step 3 of 3",
-			Content: []fluidui.Element{fluidui.NewText("step-3", "Add colleagues by email address.", fluidui.TextProps{})}})
+			Content: []fluidui.Element{fluidui.NewText("Add colleagues by email address.", fluidui.TextProps{})}})
 }
 ```
 
@@ -32,7 +32,7 @@ func cardStackExample() fluidui.Element {
 ### NewCardStack
 
 ```go
-func NewCardStack(id string, props CardStackProps, cards ...CardStackCard) Element
+func NewCardStack(props CardStackProps, cards ...CardStackCard) Element
 ```
 
 NewCardStack composes retained flex cards with a focusable stack root. The root exposes the active position and label as a group. Each visible card is a labelled group; its title and description text are omitted from the accessibility tree so labels are not repeated.

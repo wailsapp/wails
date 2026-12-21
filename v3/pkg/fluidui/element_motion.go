@@ -79,7 +79,7 @@ func (e Element) WithTransform(transform Transform, timing ...Transition) Elemen
 // not run and the window sleeps, so a paint function has to be right without it:
 //
 //	var now float64
-//	fluidui.NewCustom("field", func(r *fluidui.Renderer, b fluidui.Rect) {
+//	fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 //		r.MotionField(b, fluidui.MotionField{Shape: "helix", Time: now})
 //	}).OnFrame(func(seconds float64) bool {
 //		now = seconds

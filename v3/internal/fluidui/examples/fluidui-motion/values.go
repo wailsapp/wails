@@ -80,8 +80,8 @@ func (l *valueLab) section() fluidui.Element {
 	canvas := &fluidui.Widget{ID: l.canvasID, Kind: fluidui.CustomKind, Flex: &fluidui.FlexStyle{Height: fluidui.Px(150), NoShrink: true}}
 	canvas.Paint = l.paint
 	canvas.OnStep = func(u *fluidui.UI, _ *fluidui.Widget) bool { return l.step(u.AnimationTime) }
-	slider := fluidui.Slider("value-source").Position(25).Step(1).OnChange(l.set).Range(0, 100)
-	status := fluidui.NewText(l.statusID, "source 25.0 · derived 75.0 · spring 25.0", fluidui.TextProps{Truncate: true})
-	controls := row("value-controls", fluidui.Text("value-label", "source").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), slider)
+	slider := fluidui.Slider().ID("value-source").Position(25).Step(1).OnChange(l.set).Range(0, 100)
+	status := fluidui.NewText("source 25.0 · derived 75.0 · spring 25.0", fluidui.TextProps{Truncate: true}).ID(l.statusID)
+	controls := row("value-controls", fluidui.Text("source").ID("value-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), slider)
 	return l.app.sectionElement("values-panel", "Motion values", "animations.Value, OnChange, Derive and SpringValue keep custom painting live without a per-frame tree mutation.", fluidui.Element{Widget: canvas}, controls, status)
 }

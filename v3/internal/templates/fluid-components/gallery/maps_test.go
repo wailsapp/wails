@@ -22,9 +22,9 @@ func mapGalleryFixture(t *testing.T, provider geomap.TileProvider, spacer float6
 	m := newGalleryMap(app, provider, nil)
 	t.Cleanup(m.close)
 	m.element.Widget.Flex = &fluidui.FlexStyle{Direction: fluidui.Column, Height: fluidui.Px(520), NoShrink: true}
-	content := fluidui.NewFlex("map-test-content", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100)},
-		fluidui.NewFlex("map-test-spacer", fluidui.FlexStyle{Height: fluidui.Px(spacer), NoShrink: true}), m.element)
-	if err := app.AddTree(fluidui.NewScrollArea("gallery", fluidui.ScrollAreaProps{}, content)); err != nil {
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100)},
+		fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(spacer), NoShrink: true}).ID("map-test-spacer"), m.element).ID("map-test-content")
+	if err := app.AddTree(fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, content).ID("gallery")); err != nil {
 		t.Fatal(err)
 	}
 	if err := app.Layout(fluidui.Rect{W: 720, H: 560}); err != nil {

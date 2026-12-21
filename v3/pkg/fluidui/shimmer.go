@@ -24,7 +24,7 @@ func shimmerPhase(t float64) float64 {
 // It asks for frames only while it is on, on screen and motion is allowed.
 // With reduced motion the text is drawn plainly. Shimmer(false) turns it off.
 //
-//	fluidui.NewText("status", "Thinking…", fluidui.TextProps{}).Muted().Shimmer(true)
+//	fluidui.NewText("Thinking…", fluidui.TextProps{}).Muted().Shimmer(true)
 func (e Element) Shimmer(on bool) Element {
 	if e.Widget != nil {
 		e.Widget.shimmer = on

@@ -11,7 +11,7 @@ func calendarControlsFixture(t *testing.T, props CalendarControlsProps) (*UI, *W
 	ui := NewUI()
 	r, _ := gpuRoutingRenderer(t, 520, 560, 1, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
-	root := NewCalendarControls("date", props).WithFlex(FlexStyle{Direction: Column, Gap: 8, Width: Px(320), Height: Px(530)})
+	root := idNewCalendarControls("date", props).WithFlex(FlexStyle{Direction: Column, Gap: 8, Width: Px(320), Height: Px(530)})
 	if err := ui.AddTree(root); err != nil {
 		t.Fatal(err)
 	}
@@ -115,7 +115,7 @@ func TestCalendarControlsCallbackReentrancy(t *testing.T) {
 		if err := ui.Remove("date"); err != nil {
 			t.Fatal(err)
 		}
-		if err := ui.AddTree(NewCalendarControls("date", CalendarControlsProps{CalendarProps: CalendarProps{Options: CalendarOptions{Today: testDate(2027, 6, 1)}}})); err != nil {
+		if err := ui.AddTree(idNewCalendarControls("date", CalendarControlsProps{CalendarProps: CalendarProps{Options: CalendarOptions{Today: testDate(2027, 6, 1)}}})); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -134,7 +134,7 @@ func TestCalendarControlsRejectInvalidRangesWithoutPartialTree(t *testing.T) {
 		{StartYear: 2025, EndYear: 2026, CalendarProps: CalendarProps{Options: CalendarOptions{MinDate: testDate(2027, 1, 1)}}},
 	} {
 		ui := NewUI()
-		if err := ui.AddTree(NewCalendarControls("date", props)); err == nil || len(ui.widgets) != 0 {
+		if err := ui.AddTree(idNewCalendarControls("date", props)); err == nil || len(ui.widgets) != 0 {
 			t.Fatalf("invalid controls registered: error=%v widgets=%d", err, len(ui.widgets))
 		}
 	}
@@ -147,9 +147,9 @@ func TestCalendarControlsCaptionPositionAndPointer(t *testing.T) {
 				ui := NewUI()
 				r, _ := gpuRoutingRenderer(t, 520, 560, 1, NeutralLight())
 				ui.MeasureWidget = r.MeasureWidget
-				controls := NewCalendarControls("date", CalendarControlsProps{StartYear: 2025, EndYear: 2027,
+				controls := idNewCalendarControls("date", CalendarControlsProps{StartYear: 2025, EndYear: 2027,
 					CalendarProps: CalendarProps{Options: CalendarOptions{Today: testDate(2026, 10, 15), CellSize: size}}}).Width(Px(300)).NoShrink()
-				if err := ui.AddTree(NewDirection("dir", direction, controls)); err != nil {
+				if err := ui.AddTree(idNewDirection("dir", direction, controls)); err != nil {
 					t.Fatal(err)
 				}
 				if err := ui.Layout(Rect{W: 320, H: 530}); err != nil {
@@ -219,7 +219,7 @@ func TestDatePickerRevealUsesCalendarVariantGeometry(t *testing.T) {
 						DatePicker: &DatePickerOptions{Calendar: CalendarOptions{
 							Today: testDate(2026, time.October, 15), ShowWeekNumbers: weeks, CellSize: size,
 						}}}
-					if err := ui.AddTree(NewDirection("direction", direction, Element{Widget: picker})); err != nil {
+					if err := ui.AddTree(idNewDirection("direction", direction, Element{Widget: picker})); err != nil {
 						t.Fatal(err)
 					}
 					if err := ui.Layout(Rect{W: 160, H: 220}); err != nil {

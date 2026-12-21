@@ -38,12 +38,12 @@ func New(mode string) (*Workload, error) {
 		cells := make([]fluidui.Element, 0, 16)
 		for column := range 16 {
 			i := row*16 + column
-			e := fluidui.NewText(fmt.Sprintf("cell-%03d", i), "0000", fluidui.TextProps{Truncate: true}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(60), Height: fluidui.Px(30), NoShrink: true})
+			e := fluidui.NewText("0000", fluidui.TextProps{Truncate: true}).ID(fmt.Sprintf("cell-%03d", i)).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(60), Height: fluidui.Px(30), NoShrink: true})
 			cells = append(cells, e)
 		}
-		rows = append(rows, fluidui.NewFlex(fmt.Sprintf("row-%02d", row), fluidui.FlexStyle{Gap: 2, Height: fluidui.Px(36), NoShrink: true}, cells...))
+		rows = append(rows, fluidui.NewFlex(fluidui.FlexStyle{Gap: 2, Height: fluidui.Px(36), NoShrink: true}, cells...).ID(fmt.Sprintf("row-%02d", row)))
 	}
-	if err := w.UI.AddTree(fluidui.NewFlex("grid", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24)}, rows...)); err != nil {
+	if err := w.UI.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24)}, rows...).ID("grid")); err != nil {
 		w.Close()
 		return nil, err
 	}

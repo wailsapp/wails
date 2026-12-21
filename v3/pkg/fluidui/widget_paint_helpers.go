@@ -120,5 +120,5 @@ func actionInk(t Theme, v Variant) (background, foreground color.NRGBA) {
 // caption is a line of small muted text that shortens with an ellipsis: a note under a
 // heading, a page count.
 func caption(id, text string) Element {
-	return NewText(id, text, TextProps{Size: 12, Weight: 400, Truncate: true}).Muted().WithFlex(FlexStyle{Height: TextPx(18), NoShrink: true})
+	return idNewText(id, text, TextProps{Size: 12, Weight: 400, Truncate: true}).Muted().WithFlex(FlexStyle{Height: TextPx(18), NoShrink: true})
 }

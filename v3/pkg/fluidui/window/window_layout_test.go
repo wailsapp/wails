@@ -34,7 +34,7 @@ func (*layoutCounter) Paint(*fluidui.Renderer, fluidui.CustomPaintContext) {}
 func newLayoutCounterUI(t *testing.T) (*fluidui.UI, *layoutCounter, *fluidui.Widget) {
 	t.Helper()
 	app, counter := fluidui.NewUI(), &layoutCounter{}
-	element := fluidui.NewCustomElement("layout-counter", counter, fluidui.CustomElementOptions{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(100), Height: fluidui.Px(30)})
+	element := fluidui.NewCustomElement(counter, fluidui.CustomElementOptions{}).ID("layout-counter").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(100), Height: fluidui.Px(30)})
 	if err := app.AddTree(element); err != nil {
 		t.Fatal(err)
 	}

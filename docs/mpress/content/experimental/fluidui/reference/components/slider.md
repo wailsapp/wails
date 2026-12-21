@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func sliderExample() fluidui.Element {
-	volume := fluidui.NewText("volume-value", "Volume: 40", fluidui.TextProps{})
-	return fluidui.NewFlex("slider-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(360)},
-		fluidui.NewSlider("volume", fluidui.SliderProps{
+	volume := fluidui.NewText("Volume: 40", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(360)},
+		fluidui.NewSlider(fluidui.SliderProps{
 			Value: 40,
 			Max:   100,
 			OnChange: func(v float64) {
@@ -27,7 +27,7 @@ func sliderExample() fluidui.Element {
 			},
 		}),
 		volume,
-		fluidui.NewSlider("speed", fluidui.SliderProps{Min: 0.5, Max: 2, Step: 0.25, Value: 1}))
+		fluidui.NewSlider(fluidui.SliderProps{Min: 0.5, Max: 2, Step: 0.25, Value: 1}))
 }
 ```
 
@@ -36,7 +36,7 @@ func sliderExample() fluidui.Element {
 ### NewSlider
 
 ```go
-func NewSlider(id string, props SliderProps) Element
+func NewSlider(props SliderProps) Element
 ```
 
 ### SliderProps

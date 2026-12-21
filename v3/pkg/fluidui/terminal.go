@@ -285,13 +285,18 @@ func (ui *UI) AddTerminal(options TerminalOptions) (*Terminal, error) {
 	if ui == nil {
 		return nil, fmt.Errorf("cannot add a terminal to a nil UI")
 	}
-	return addMounted[*Terminal](ui, NewTerminal(options.ID, options))
+	return addMounted[*Terminal](ui, idNewTerminal(options.ID, options))
 }
 
 // NewTerminal is a scrolling terminal. Its *Terminal, reached with Into,
 // implements io.Writer and accepts ANSI escape sequences split across writes.
 // Options.ID is replaced by id.
-func NewTerminal(id string, options TerminalOptions) Element {
+func NewTerminal(options TerminalOptions) Element {
+	return idNewTerminal(placeholderID(), options)
+}
+
+// idNewTerminal is NewTerminal with the ID it is given.
+func idNewTerminal(id string, options TerminalOptions) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("terminal ID is required"))
 	}
@@ -351,10 +356,10 @@ func NewTerminal(id string, options TerminalOptions) Element {
 			t.handleDcs(cmd, params, data)
 		},
 	})
-	content := NewCustom(id+"::screen", t.paint)
+	content := idNewCustom(id+"::screen", t.paint)
 	content.Widget.FontFamily = MonospaceFont
 	t.content = content.Widget
-	root := ScrollArea(id, content).OnScroll(t.scrolled)
+	root := idScrollArea(id, content).OnScroll(t.scrolled)
 	t.root = root.Widget
 	// Terminal scrollback keeps wheel easing but does not elastically move past
 	// either end, which can make a console feel like the entire panel is bouncing.

@@ -14,7 +14,7 @@ import (
 )
 
 func content() fluidui.Element {
-	return fluidui.FlexColumn("root", fluidui.Button("save", "Save")).Padding(16)
+	return fluidui.FlexColumn(fluidui.Button("Save").ID("save")).ID("root").Padding(16)
 }
 
 func TestContentFillsTheWindowUnlessItChoseASize(t *testing.T) {
@@ -29,7 +29,7 @@ func TestContentFillsTheWindowUnlessItChoseASize(t *testing.T) {
 	if root.Bounds.W != 800 || root.Bounds.H != 500 {
 		t.Fatal("the root should fill the window", root.Bounds)
 	}
-	sized, err := newContentView(func() fluidui.Element { return fluidui.Card("root").Size(200, 100) }, collect(nil))
+	sized, err := newContentView(func() fluidui.Element { return fluidui.Card().ID("root").Size(200, 100) }, collect(nil))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -62,8 +62,8 @@ func TestThemeChoosesALookOfYourOwn(t *testing.T) {
 func TestContentReportsItsFailures(t *testing.T) {
 	for name, build := range map[string]func() fluidui.Element{
 		"nothing":   func() fluidui.Element { return fluidui.Element{} },
-		"duplicate": func() fluidui.Element { return fluidui.FlexColumn("root", fluidui.Text("root", "Twice")) },
-		"failed":    func() fluidui.Element { return fluidui.NewVirtualGrid("cards", fluidui.VirtualGridOptions{}) },
+		"duplicate": func() fluidui.Element { return fluidui.FlexColumn(fluidui.Text("Twice").ID("root")).ID("root") },
+		"failed":    func() fluidui.Element { return fluidui.NewVirtualGrid(fluidui.VirtualGridOptions{}).ID("cards") },
 	} {
 		if _, err := newContentView(build, collect(nil)); err == nil {
 			t.Error(name, "should fail")
@@ -176,9 +176,9 @@ func TestWhatCannotOpenComesBackFromRun(t *testing.T) {
 		t.Skip("a process has one application, and TestAPlatformWithoutTheToolkitSaysSoFromRun has it")
 	}
 	app := application.New(application.Options{Name: "Run"})
-	badSkin := app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "skin", Title: "Skin", Content: Content(content, Skin("chintz"))})
+	badSkin := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "skin", Title: "Skin", Content: Content(content, Skin("chintz"))})
 	t.Setenv(features.FluidUIEnv, "0")
-	app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "off", Title: "Off", Content: Content(content)})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "off", Title: "Off", Content: Content(content)})
 	if badSkin == nil {
 		t.Fatal("the window should be safe to use")
 	}
@@ -191,7 +191,7 @@ func TestWhatCannotOpenComesBackFromRun(t *testing.T) {
 	}
 }
 
-// capturedOptions is a Content that keeps what NewFluidWindow gave it.
+// capturedOptions is a Content that keeps what NewFluidUIWindow gave it.
 type capturedOptions struct {
 	options *application.WebviewWindowOptions
 }

@@ -43,9 +43,9 @@ func clickWidget(t *testing.T, view *UI, id string) {
 }
 
 func accordion(id string) Element {
-	return NewAccordion(id, AccordionProps{Collapsible: true, Items: []AccordionItem{
-		{Value: "one", Title: "One", Children: []Element{Text(id+"-one", "first")}},
-		{Value: "two", Title: "Two", Children: []Element{Text(id+"-two", "second")}},
+	return idNewAccordion(id, AccordionProps{Collapsible: true, Items: []AccordionItem{
+		{Value: "one", Title: "One", Children: []Element{idText(id+"-one", "first")}},
+		{Value: "two", Title: "Two", Children: []Element{idText(id+"-two", "second")}},
 	}})
 }
 
@@ -103,7 +103,7 @@ func TestAnAccordionDisablesItsHeadersOnly(t *testing.T) {
 
 func TestAPaginationHoldsItsPage(t *testing.T) {
 	page := NewProperty("1")
-	view := mountTree(t, NewPagination("p", PaginationProps{Pages: 5}).BindValue(page))
+	view := mountTree(t, idNewPagination("p", PaginationProps{Pages: 5}).BindValue(page))
 	laidOut(t, view)
 	clickWidget(t, view, "p::3")
 	if page.Get() != "3" {
@@ -118,7 +118,7 @@ func TestAPaginationHoldsItsPage(t *testing.T) {
 
 func TestABreadcrumbHoldsWhereYouAre(t *testing.T) {
 	place := NewProperty("docs")
-	view := mountTree(t, NewBreadcrumb("b", BreadcrumbProps{Items: []BreadcrumbItem{
+	view := mountTree(t, idNewBreadcrumb("b", BreadcrumbProps{Items: []BreadcrumbItem{
 		{Value: "home", Text: "Home"}, {Value: "docs", Text: "Docs", Current: true}}}).BindValue(place))
 	laidOut(t, view)
 	clickWidget(t, view, "b::home")
@@ -133,7 +133,7 @@ func TestABreadcrumbHoldsWhereYouAre(t *testing.T) {
 
 func TestATimePickerHoldsATime(t *testing.T) {
 	at := NewProperty("09:30:00")
-	view := mountTree(t, NewTimePicker("t", TimePickerProps{}).BindValue(at))
+	view := mountTree(t, idNewTimePicker("t", TimePickerProps{}).BindValue(at))
 	if got, err := view.TimePickerValue("t"); err != nil || got != (TimeOfDay{Hour: 9, Minute: 30}) {
 		t.Fatalf("%v %v", got, err)
 	}
@@ -156,8 +156,8 @@ func TestAMenuWritesWhatIsPicked(t *testing.T) {
 	picked := NewProperty("")
 	options := []SelectOption{{Value: "new", Label: "New"}}
 	view := mountTree(t,
-		NewDropdownMenu("menu", "File", DropdownMenuProps{Options: options}).BindValue(picked),
-		NewContextMenu("context", ContextMenuProps{Options: options}).BindValue(picked))
+		idNewDropdownMenu("menu", "File", DropdownMenuProps{Options: options}).BindValue(picked),
+		idNewContextMenu("context", ContextMenuProps{Options: options}).BindValue(picked))
 	view.Dispatch(Event{Type: Click, ID: "menu"}) // opening it picks nothing
 	if picked.Get() != "" {
 		t.Fatalf("opening wrote %q", picked.Get())
@@ -214,7 +214,7 @@ func TestAColorPickerBinds(t *testing.T) {
 func TestATreeViewHoldsItsSelection(t *testing.T) {
 	var tree *TreeView
 	selected := NewProperty("a")
-	view := mountTree(t, NewTreeView("tree", TreeViewOptions{Nodes: []TreeNode{{ID: "a", Text: "A"}, {ID: "b", Text: "B"}}}).Into(&tree).BindValue(selected))
+	view := mountTree(t, idNewTreeView("tree", TreeViewOptions{Nodes: []TreeNode{{ID: "a", Text: "A"}, {ID: "b", Text: "B"}}}).Into(&tree).BindValue(selected))
 	if tree.State().Selected != "a" {
 		t.Fatalf("the first value did not show: %q", tree.State().Selected)
 	}
@@ -232,7 +232,7 @@ func TestATreeViewHoldsItsSelection(t *testing.T) {
 func TestASidebarHoldsWhereYouAre(t *testing.T) {
 	var sidebar *Sidebar
 	active := NewProperty("one")
-	view := mountTree(t, NewSidebar("nav", SidebarOptions{Items: []SidebarItem{{Value: "one", Text: "One"}, {Value: "two", Text: "Two"}}}).Into(&sidebar).BindValue(active))
+	view := mountTree(t, idNewSidebar("nav", SidebarOptions{Items: []SidebarItem{{Value: "one", Text: "One"}, {Value: "two", Text: "Two"}}}).Into(&sidebar).BindValue(active))
 	if sidebar.State().Active != "one" {
 		t.Fatalf("the first value did not show: %q", sidebar.State().Active)
 	}
@@ -250,7 +250,7 @@ func TestASidebarHoldsWhereYouAre(t *testing.T) {
 func TestATagInputEditsItsItems(t *testing.T) {
 	var tags *TagInput
 	held := NewProperty([]string{"a"})
-	view := mountTree(t, NewTagInput("tags", TagInputOptions{}).Into(&tags).BindItems(held))
+	view := mountTree(t, idNewTagInput("tags", TagInputOptions{}).Into(&tags).BindItems(held))
 	if !slices.Equal(tags.Tags(), []string{"a"}) {
 		t.Fatalf("the first value did not show: %v", tags.Tags())
 	}
@@ -271,7 +271,7 @@ func TestViewsOfTextShowIt(t *testing.T) {
 	var plain *TextView
 	var rich *MarkdownView
 	text := NewProperty("first")
-	view := mountTree(t, NewTextView("plain", TextViewOptions{}).Into(&plain).BindText(text), NewMarkdownView("rich", MarkdownViewOptions{}).Into(&rich).BindText(text))
+	view := mountTree(t, idNewTextView("plain", TextViewOptions{}).Into(&plain).BindText(text), idNewMarkdownView("rich", MarkdownViewOptions{}).Into(&rich).BindText(text))
 	text.Set("second")
 	view.Flush()
 	if plain.Text() != "second" || rich.Text() != "second" {
@@ -282,7 +282,7 @@ func TestViewsOfTextShowIt(t *testing.T) {
 func TestADrawerOpens(t *testing.T) {
 	open := NewProperty(false)
 	var drawer *Drawer
-	view := mountTree(t, NewDrawer("drawer", DrawerOptions{Title: "Hello"}).Into(&drawer).BindOpen(open))
+	view := mountTree(t, idNewDrawer("drawer", DrawerOptions{Title: "Hello"}).Into(&drawer).BindOpen(open))
 	laidOut(t, view)
 	open.Set(true)
 	view.Flush()
@@ -303,8 +303,8 @@ func TestActionsReachTheNewForms(t *testing.T) {
 		return func() error { ran <- name; return nil }
 	}
 	view := mountTree(t,
-		NewTimePicker("time", TimePickerProps{}).Do(note("time")),
-		NewBreadcrumb("crumbs", BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}}}).Do(note("crumbs")))
+		idNewTimePicker("time", TimePickerProps{}).Do(note("time")),
+		idNewBreadcrumb("crumbs", BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}}}).Do(note("crumbs")))
 	view.Dispatch(Event{Type: Change, ID: "time", Value: TimeOfDay{Hour: 1}})
 	view.Dispatch(Event{Type: Click, ID: "crumbs::home"})
 	if first, second := receive(t, ran), receive(t, ran); first != "time" || second != "crumbs" {
@@ -316,26 +316,26 @@ func TestActionsReachTheNewForms(t *testing.T) {
 func TestWhatCannotBindSaysSo(t *testing.T) {
 	text, on, number, list := NewProperty(""), NewProperty(false), NewProperty(0.0), NewProperty([]string{})
 	crumbs := func(id string) Element {
-		return NewBreadcrumb(id, BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}}})
+		return idNewBreadcrumb(id, BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}}})
 	}
 	for name, test := range map[string]struct {
 		element Element
 		want    string
 	}{
-		"text has no value":             {Text("x", "").BindValue(text), "text cannot bind value"},
-		"a slider holds no text":        {Slider("x").BindValue(text), "slider cannot bind value"},
-		"an input holds no number":      {Input("x").BindNumber(number), "input cannot bind number"},
-		"a button is not checked":       {Button("x", "").BindChecked(on), "button cannot bind checked"},
-		"plain flex holds nothing":      {FlexColumn("x").BindValue(text), "flex cannot bind value"},
-		"a group nested is not its own": {FlexColumn("x", crumbs("inner")).BindValue(text), "flex cannot bind value"},
-		"pagination does not open":      {NewPagination("x", PaginationProps{Pages: 2}).BindOpen(on), "flex cannot bind open"},
-		"a radio group does not open":   {NewRadioGroup("x", RadioGroupProps{Options: []Choice{{Value: "a", Text: "A"}}}).BindOpen(on), "flex cannot bind open"},
+		"text has no value":             {idText("x", "").BindValue(text), "text cannot bind value"},
+		"a slider holds no text":        {idSlider("x").BindValue(text), "slider cannot bind value"},
+		"an input holds no number":      {idInput("x").BindNumber(number), "input cannot bind number"},
+		"a button is not checked":       {idButton("x", "").BindChecked(on), "button cannot bind checked"},
+		"plain flex holds nothing":      {idFlexColumn("x").BindValue(text), "flex cannot bind value"},
+		"a group nested is not its own": {idFlexColumn("x", crumbs("inner")).BindValue(text), "flex cannot bind value"},
+		"pagination does not open":      {idNewPagination("x", PaginationProps{Pages: 2}).BindOpen(on), "flex cannot bind open"},
+		"a radio group does not open":   {idNewRadioGroup("x", RadioGroupProps{Options: []Choice{{Value: "a", Text: "A"}}}).BindOpen(on), "flex cannot bind open"},
 		"a breadcrumb is not a number":  {crumbs("x").BindNumber(number), "flex cannot bind number"},
-		"text has no items":             {Text("x", "").BindItems(list), "text cannot bind items"},
-		"a text view has no value":      {NewTextView("x", TextViewOptions{}).BindValue(text), "cannot bind value"},
-		"a tag input has no value":      {NewTagInput("x", TagInputOptions{}).BindValue(text), "cannot bind value"},
-		"a tree has no text":            {NewTreeView("x", TreeViewOptions{}).BindText(text), "cannot bind text"},
-		"an accordion of nothing":       {NewAccordion("x", AccordionProps{}).BindOpen(on), "flex cannot bind open"},
+		"text has no items":             {idText("x", "").BindItems(list), "text cannot bind items"},
+		"a text view has no value":      {idNewTextView("x", TextViewOptions{}).BindValue(text), "cannot bind value"},
+		"a tag input has no value":      {idNewTagInput("x", TagInputOptions{}).BindValue(text), "cannot bind value"},
+		"a tree has no text":            {idNewTreeView("x", TreeViewOptions{}).BindText(text), "cannot bind text"},
+		"an accordion of nothing":       {idNewAccordion("x", AccordionProps{}).BindOpen(on), "flex cannot bind open"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			view := NewUI()
@@ -351,7 +351,7 @@ func TestWhatCannotBindSaysSo(t *testing.T) {
 }
 
 func TestABindFailureFromTheLiveFormSaysSo(t *testing.T) {
-	view := mountTree(t, Text("label", ""))
+	view := mountTree(t, idText("label", ""))
 	if _, err := Bind(view, "label", Ref[bool](NewProperty(false)), Target[bool]{Name: "open"}); err == nil || !strings.Contains(err.Error(), "cannot bind open") {
 		t.Fatalf("got %v", err)
 	}
@@ -371,7 +371,7 @@ func TestBoundCommandIgnoresWhatIsTypedInItsSearch(t *testing.T) {
 		failures = append(failures, failure)
 		return true
 	}
-	if err := view.AddTree(NewCommand("list", CommandProps{Options: CommandOptions{Items: []CommandItem{{ID: "one", Text: "One"}}}}).BindValue(picked)); err != nil {
+	if err := view.AddTree(idNewCommand("list", CommandProps{Options: CommandOptions{Items: []CommandItem{{ID: "one", Text: "One"}}}}).BindValue(picked)); err != nil {
 		t.Fatal(err)
 	}
 	view.Dispatch(Event{ID: "list::input", Type: Change, Value: "on"})

@@ -17,11 +17,11 @@ anywhere a window's tree takes one.
 
 ```go
 func textExample() fluidui.Element {
-	return fluidui.NewFlex("text-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
-		fluidui.NewText("plain", "Text wraps at the width it is given, and a single line is only as wide as itself.", fluidui.TextProps{}),
-		fluidui.NewText("heavy", "Heavier and larger", fluidui.TextProps{Size: 20, Weight: 700}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+		fluidui.NewText("Text wraps at the width it is given, and a single line is only as wide as itself.", fluidui.TextProps{}),
+		fluidui.NewText("Heavier and larger", fluidui.TextProps{Size: 20, Weight: 700}),
 		// Truncate keeps one line and ends it with an ellipsis where the width runs out.
-		fluidui.NewText("long", "Quarterly planning notes, revised after the review with the whole design and platform teams", fluidui.TextProps{Truncate: true}).
+		fluidui.NewText("Quarterly planning notes, revised after the review with the whole design and platform teams", fluidui.TextProps{Truncate: true}).
 			WithWidth(fluidui.Px(320)))
 }
 ```
@@ -31,7 +31,7 @@ func textExample() fluidui.Element {
 ### NewText
 
 ```go
-func NewText(id, text string, props TextProps) Element
+func NewText(text string, props TextProps) Element
 ```
 
 ### TextProps

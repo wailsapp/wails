@@ -49,14 +49,14 @@ func (g *styledRecordingGPU) Text(bounds Rect, label string, size float64, weigh
 func TestDirectionInheritsWithoutMutatingCallerStyles(t *testing.T) {
 	ui := NewUI()
 	style := FlexStyle{Direction: Row, Width: Px(200), Height: Px(40), Padding: Edges{Left: 8, Right: 24}, Gap: 6}
-	row := NewFlex("row", style,
-		Button("first", "First").Width(Px(50)),
-		Button("second", "Second").Width(Px(50)))
+	row := idNewFlex("row", style,
+		idButton("first", "First").Width(Px(50)),
+		idButton("second", "Second").Width(Px(50)))
 	before := row.Widget.Flex
-	nested := NewDirection("ltr", LeftToRight, NewFlex("ltr-row", style,
-		Button("ltr-first", "First").Width(Px(50)),
-		Button("ltr-second", "Second").Width(Px(50))))
-	root := NewDirection("rtl", RightToLeft, row, nested).WithBounds(Rect{W: 240, H: 200})
+	nested := idNewDirection("ltr", LeftToRight, idNewFlex("ltr-row", style,
+		idButton("ltr-first", "First").Width(Px(50)),
+		idButton("ltr-second", "Second").Width(Px(50))))
+	root := idNewDirection("rtl", RightToLeft, row, nested).WithBounds(Rect{W: 240, H: 200})
 	if row.Widget.Flex != before || !reflect.DeepEqual(*before, style) {
 		t.Fatal("direction constructor modified caller-owned layout")
 	}
@@ -82,9 +82,9 @@ func TestDirectionInheritsWithoutMutatingCallerStyles(t *testing.T) {
 
 func TestTypographyUsesSameFontForWrappingAndGPUText(t *testing.T) {
 	ui := NewUI()
-	code := NewTypography("code", "iiii WWWW", TypographyProps{Style: CodeBlock}).Width(Px(90))
-	root := NewDirection("rtl", RightToLeft, code).WithBounds(Rect{W: 240, H: 200})
-	plain := Text("plain", "outside").WithBounds(Rect{Y: 210, W: 200, H: 24})
+	code := idNewTypography("code", "iiii WWWW", TypographyProps{Style: CodeBlock}).Width(Px(90))
+	root := idNewDirection("rtl", RightToLeft, code).WithBounds(Rect{W: 240, H: 200})
+	plain := idText("plain", "outside").WithBounds(Rect{Y: 210, W: 200, H: 24})
 	if err := ui.AddTree(root, plain); err != nil {
 		t.Fatal(err)
 	}
@@ -113,9 +113,9 @@ func TestTypographyUsesSameFontForWrappingAndGPUText(t *testing.T) {
 
 func TestTypographyAndDirectionRejectUnknownStyles(t *testing.T) {
 	for _, element := range []Element{
-		NewTypography("text", "hello", TypographyProps{Style: "unknown"}),
-		NewDirection("direction", "sideways"),
-		Text("font", "hello").WithFontFamily("unavailable"),
+		idNewTypography("text", "hello", TypographyProps{Style: "unknown"}),
+		idNewDirection("direction", "sideways"),
+		idText("font", "hello").WithFontFamily("unavailable"),
 	} {
 		ui := NewUI()
 		if err := ui.AddTree(element); err == nil || len(ui.widgets) != 0 {

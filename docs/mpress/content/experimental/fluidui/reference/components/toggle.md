@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func toggleExample() fluidui.Element {
-	status := fluidui.NewText("toggle-status", "Bold is off", fluidui.TextProps{})
-	return fluidui.NewFlex("toggle-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewFlex("toggles", fluidui.FlexStyle{Gap: 8},
-			fluidui.NewToggle("bold", "Bold", fluidui.ToggleProps{
+	status := fluidui.NewText("Bold is off", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8},
+			fluidui.NewToggle("Bold", fluidui.ToggleProps{
 				Variant: fluidui.Outline,
 				Icons:   fluidui.IconSlots{Leading: lucide.Bold},
 				OnChange: func(on bool) {
@@ -31,8 +31,8 @@ func toggleExample() fluidui.Element {
 					}
 				},
 			}),
-			fluidui.NewToggle("italic", "Italic", fluidui.ToggleProps{Variant: fluidui.Outline, Pressed: true, Icons: fluidui.IconSlots{Leading: lucide.Italic}}),
-			fluidui.NewToggle("underline", "Underline", fluidui.ToggleProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Underline}, IconOnly: true})),
+			fluidui.NewToggle("Italic", fluidui.ToggleProps{Variant: fluidui.Outline, Pressed: true, Icons: fluidui.IconSlots{Leading: lucide.Italic}}),
+			fluidui.NewToggle("Underline", fluidui.ToggleProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Underline}, IconOnly: true})),
 		status)
 }
 ```
@@ -42,7 +42,7 @@ func toggleExample() fluidui.Element {
 ### NewToggle
 
 ```go
-func NewToggle(id, text string, props ToggleProps) Element
+func NewToggle(text string, props ToggleProps) Element
 ```
 
 ### ToggleProps

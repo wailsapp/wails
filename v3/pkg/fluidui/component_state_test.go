@@ -227,10 +227,10 @@ func TestComponentStateCustomElementUsesCommonProvider(t *testing.T) {
 	source, dest := NewUI(), NewUI()
 	original, copy := &testStateElement{}, &testStateElement{}
 	original.value = 73
-	if err := source.AddTree(NewCustomElement("dial", original, CustomElementOptions{})); err != nil {
+	if err := source.AddTree(idNewCustomElement("dial", original, CustomElementOptions{})); err != nil {
 		t.Fatal(err)
 	}
-	if err := dest.AddTree(NewCustomElement("dial", copy, CustomElementOptions{})); err != nil {
+	if err := dest.AddTree(idNewCustomElement("dial", copy, CustomElementOptions{})); err != nil {
 		t.Fatal(err)
 	}
 	state, err := source.CaptureComponentState("dial")
@@ -300,7 +300,7 @@ func TestDockComponentStateFailureRollsBack(t *testing.T) {
 	old.StateProvider = &testStateProvider{value: 42}
 	panel := source.panels["editor"]
 	panel.Recreate = func(*UI) (DockContent, error) {
-		e := Input("editor-text")
+		e := idInput("editor-text")
 		e.Widget.StateProvider = &testStateProvider{failure: errors.New("cannot restore")}
 		return DockContent{Element: e}, nil
 	}

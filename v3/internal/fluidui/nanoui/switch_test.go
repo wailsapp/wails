@@ -142,7 +142,7 @@ func TestToggleExposesSwitchSemanticsAndKeyboardAccess(t *testing.T) {
 func TestSwitchActivatesFromPointer(t *testing.T) {
 	view := fluidui.NewUI()
 	switchElement := NewSwitch("switch", SwitchProps{})
-	root := fluidui.NewFlex("root", fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, switchElement)
+	root := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, switchElement).ID("root")
 	if err := view.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

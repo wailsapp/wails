@@ -59,9 +59,9 @@ type probe struct {
 func (p *probe) newView() (*window.View, error) {
 	model := fluidui.NewUI()
 	var phase float64
-	field := fluidui.NewCustom("field", func(r *fluidui.Renderer, b fluidui.Rect) {
+	field := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(fluidui.Rect{X: b.X + (b.W-40)*phase, Y: b.Y, W: 40, H: b.H}, 0, color.RGBA{R: 200, G: 40, B: 40, A: 255})
-	}).OnFrame(func(seconds float64) bool {
+	}).ID("field").OnFrame(func(seconds float64) bool {
 		if !p.animating.Load() {
 			return false
 		}
@@ -72,7 +72,7 @@ func (p *probe) newView() (*window.View, error) {
 		return true
 	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(440), Height: fluidui.Px(280)})
 	field.Widget.OnStepPending = p.animating.Load
-	if err := model.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Padding: fluidui.AllEdges(20)}, field)); err != nil {
+	if err := model.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.AllEdges(20)}, field).ID("root")); err != nil {
 		return nil, err
 	}
 	p.view = &window.View{UI: model}

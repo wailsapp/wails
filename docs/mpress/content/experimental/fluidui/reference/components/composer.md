@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func composerExample() fluidui.Element {
-	status := fluidui.NewText("composer-status", "Nothing sent yet", fluidui.TextProps{})
-	return fluidui.NewFlex("composer-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewComposer("reply", fluidui.ComposerProps{
+	status := fluidui.NewText("Nothing sent yet", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewComposer(fluidui.ComposerProps{
 			Placeholder: "Write a reply",
 			Hint:        "Enter to send, Shift+Enter for a new line",
 			SubmitLabel: "Send",
@@ -34,7 +34,7 @@ func composerExample() fluidui.Element {
 ### NewComposer
 
 ```go
-func NewComposer(id string, props ComposerProps) Element
+func NewComposer(props ComposerProps) Element
 ```
 
 NewComposer builds a composer. Generated IDs are "\<id>::input", "\<id>::submit" and "\<id>::hint". Use Into to reach its \*Composer.

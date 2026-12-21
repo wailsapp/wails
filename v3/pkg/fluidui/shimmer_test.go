@@ -29,7 +29,7 @@ func TestShimmerSweepsAcrossTheLine(t *testing.T) {
 
 func TestShimmerAsksForFramesOnlyWhileOnAndMotionIsAllowed(t *testing.T) {
 	ui := NewUI()
-	text := NewText("status", "Thinking…", TextProps{}).Shimmer(true)
+	text := idNewText("status", "Thinking…", TextProps{}).Shimmer(true)
 	if err := ui.AddTree(text.WithBounds(Rect{W: 120, H: 20})); err != nil {
 		t.Fatal(err)
 	}

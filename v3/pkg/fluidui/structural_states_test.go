@@ -13,7 +13,7 @@ func registerTestStructures(t *testing.T, app *UI, changed func(string)) {
 		Initial: "individual",
 		Build: map[string]func(string) (StructuralMorph, error){
 			"individual": func(string) (StructuralMorph, error) {
-				return StructuralMorph{Tree: FlexColumn("scene", NewInput("name", InputProps{}), NewSlider("a", SliderProps{Value: 20}), NewSlider("b", SliderProps{Value: 80})), Retain: []string{"name"}, Links: []MorphLink{{From: []string{"combined"}, To: []string{"a", "b"}}}}, nil
+				return StructuralMorph{Tree: idFlexColumn("scene", idNewInput("name", InputProps{}), idNewSlider("a", SliderProps{Value: 20}), idNewSlider("b", SliderProps{Value: 80})), Retain: []string{"name"}, Links: []MorphLink{{From: []string{"combined"}, To: []string{"a", "b"}}}}, nil
 			},
 			"combined": func(string) (StructuralMorph, error) {
 				return structureTarget(func(from, to []MorphValue) error { to[0].Value = (from[0].Value + from[1].Value) / 2; return nil }), nil

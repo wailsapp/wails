@@ -17,16 +17,16 @@ anywhere a window's tree takes one.
 
 ```go
 func accordionExample() fluidui.Element {
-	return fluidui.NewAccordion("faq", fluidui.AccordionProps{
+	return fluidui.NewAccordion(fluidui.AccordionProps{
 		Collapsible: true,
 		Values:      []string{"shipping"},
 		Items: []fluidui.AccordionItem{
 			{Value: "shipping", Title: "How long does shipping take?", Children: []fluidui.Element{
-				fluidui.NewText("shipping-text", "Orders leave the warehouse within two working days and arrive in three to five.", fluidui.TextProps{})}},
+				fluidui.NewText("Orders leave the warehouse within two working days and arrive in three to five.", fluidui.TextProps{})}},
 			{Value: "returns", Title: "Can I return an order?", Children: []fluidui.Element{
-				fluidui.NewText("returns-text", "Yes, within 30 days, as long as it is unused.", fluidui.TextProps{})}},
+				fluidui.NewText("Yes, within 30 days, as long as it is unused.", fluidui.TextProps{})}},
 			{Value: "gift", Title: "Do you wrap gifts?", Children: []fluidui.Element{
-				fluidui.NewText("gift-text", "We do, for a small fee at checkout.", fluidui.TextProps{})}},
+				fluidui.NewText("We do, for a small fee at checkout.", fluidui.TextProps{})}},
 		},
 	})
 }
@@ -37,7 +37,7 @@ func accordionExample() fluidui.Element {
 ### NewAccordion
 
 ```go
-func NewAccordion(id string, props AccordionProps) Element
+func NewAccordion(props AccordionProps) Element
 ```
 
 NewAccordion composes real content children below each trigger. Closed content stays retained but consumes no layout space.

@@ -16,7 +16,7 @@ type listNote struct {
 func noteKey(n listNote) string { return n.ID }
 
 func noteRow(n listNote) Element {
-	return FlexRow("row", Text("title", n.Title).Grow(1), Button("act", "Open").Variant(Ghost)).Height(Px(40))
+	return idFlexRow("row", idText("title", n.Title).Grow(1), idButton("act", "Open").Variant(Ghost)).Height(Px(40))
 }
 
 func someNotes(count int) []listNote {
@@ -38,7 +38,7 @@ func listView(t testing.TB, list Element) *UI {
 	t.Cleanup(func() { renderer.Close() })
 	view.MeasureWidget = renderer.MeasureWidget
 	view.Viewport = Rect{W: 800, H: 600}
-	if err := view.AddTree(FlexColumn("page", list).Size(800, 600)); err != nil {
+	if err := view.AddTree(idFlexColumn("page", list).Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutTwice(t, view)
@@ -89,7 +89,7 @@ func slotOf(t *testing.T, view *UI, list, title string) *Widget {
 
 func TestAListOnlyMountsWhatIsInView(t *testing.T) {
 	notes := NewProperty(someNotes(10000))
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Element)
 	mounted := len(view.widgets)
 	if mounted > 200 {
 		t.Fatalf("%d widgets for ten thousand rows", mounted)
@@ -106,7 +106,7 @@ func TestAListOnlyMountsWhatIsInView(t *testing.T) {
 
 func TestAListScrollsThroughItsRows(t *testing.T) {
 	notes := NewProperty(someNotes(1000))
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Element)
 	if err := view.ScrollTo("l", 0, view.mustPool("l").rowHeight*500); err != nil {
 		t.Fatal(err)
 	}
@@ -135,7 +135,7 @@ func TestAListScrollsThroughItsRows(t *testing.T) {
 // An animated scroll reaches the renderer with no layout on the way.
 func TestAScrollShowsItsRowsBeforeAnyLayout(t *testing.T) {
 	notes := NewProperty(someNotes(1000))
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Element)
 	if err := view.ScrollTo("l", 0, view.mustPool("l").rowHeight*500); err != nil {
 		t.Fatal(err)
 	}
@@ -153,8 +153,8 @@ func TestAScrollShowsItsRowsBeforeAnyLayout(t *testing.T) {
 func TestARowIsRealAndInteractive(t *testing.T) {
 	notes := NewProperty(someNotes(100))
 	var opened []string
-	view := listView(t, List("l", notes, func(n listNote) Element {
-		return FlexRow("row", Text("title", n.Title).Grow(1), Button("act", "Open").OnClick(func() { opened = append(opened, n.ID) }))
+	view := listView(t, idList("l", notes, func(n listNote) Element {
+		return idFlexRow("row", idText("title", n.Title).Grow(1), idButton("act", "Open").OnClick(func() { opened = append(opened, n.ID) }))
 	}).Key(noteKey).Element)
 	clickWidget(t, view, slotOf(t, view, "l", "Note 3").ID+":act")
 	if len(opened) != 1 || opened[0] != "n3" {
@@ -172,8 +172,8 @@ func TestARowIsRealAndInteractive(t *testing.T) {
 
 func TestAKeyedUpdateKeepsFocusStateAndScroll(t *testing.T) {
 	notes := NewProperty(someNotes(1000))
-	view := listView(t, List("l", notes, func(n listNote) Element {
-		return FlexRow("row", Text("title", n.Title).Grow(1), Input("edit").Value("start"), Checkbox("done"))
+	view := listView(t, idList("l", notes, func(n listNote) Element {
+		return idFlexRow("row", idText("title", n.Title).Grow(1), idInput("edit").Value("start"), idCheckbox("done"))
 	}).Key(noteKey).Element)
 	if err := view.ScrollTo("l", 0, 4000); err != nil {
 		t.Fatal(err)
@@ -221,7 +221,7 @@ func (ui *UI) mustPool(id string) *rowPool { return controllerOf(ui.byID[id]).(*
 
 func TestAFocusedRowSurvivesScrollingAway(t *testing.T) {
 	notes := NewProperty(someNotes(1000))
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Element)
 	slot := slotOf(t, view, "l", "Note 2")
 	button := slot.ID + ":act"
 	if err := view.Focus(button); err != nil {
@@ -242,7 +242,7 @@ func TestAFocusedRowSurvivesScrollingAway(t *testing.T) {
 func TestDeletingTheFocusedRowMovesFocusToTheNext(t *testing.T) {
 	notes := NewProperty(someNotes(5))
 	selected := NewProperty(listNote{})
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Select(selected).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Select(selected).Element)
 	clickWidget(t, view, slotOf(t, view, "l", "Note 2").ID)
 	if selected.Get().ID != "n2" {
 		t.Fatalf("%+v", selected.Get())
@@ -266,7 +266,7 @@ func TestDeletingTheFocusedRowMovesFocusToTheNext(t *testing.T) {
 func TestSelectHoldsTheValueAsADraft(t *testing.T) {
 	notes := NewProperty(someNotes(100))
 	draft := NewProperty(listNote{})
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Select(draft).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Select(draft).Element)
 	clickWidget(t, view, slotOf(t, view, "l", "Note 3").ID)
 	if draft.Get().Title != "Note 3" {
 		t.Fatalf("%+v", draft.Get())
@@ -314,7 +314,7 @@ func TestSelectCanHoldOnlyAKey(t *testing.T) {
 		}
 		return listNote{}
 	}, noteKey)
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Select(byKey).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Select(byKey).Element)
 	if !view.mustPool("l").slotAt(2).selected {
 		t.Fatal("the key did not choose its row")
 	}
@@ -326,7 +326,7 @@ func TestSelectCanHoldOnlyAKey(t *testing.T) {
 
 func TestSelectNeedsAKey(t *testing.T) {
 	view := NewUI()
-	err := view.AddTree(FlexColumn("page", List("l", NewProperty(someNotes(1)), noteRow).Select(NewProperty(listNote{})).Element))
+	err := view.AddTree(idFlexColumn("page", idList("l", NewProperty(someNotes(1)), noteRow).Select(NewProperty(listNote{})).Element))
 	if err == nil || !strings.Contains(err.Error(), "Select needs Key") {
 		t.Fatal(err)
 	}
@@ -336,7 +336,7 @@ func TestListKeyboard(t *testing.T) {
 	notes := NewProperty(someNotes(1000))
 	notes.Set(append(notes.Get(), listNote{ID: "z", Title: "Zebra"}))
 	chosen := NewProperty(listNote{})
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Select(chosen).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Select(chosen).Element)
 	press := func(key Key) {
 		t.Helper()
 		if err := view.KeyDownWithModifiers(key, Modifiers{}); err != nil {
@@ -392,7 +392,7 @@ func TestListKeyboard(t *testing.T) {
 func TestArrowsInAFieldInARowStayInTheField(t *testing.T) {
 	notes := NewProperty(someNotes(10))
 	chosen := NewProperty(listNote{})
-	view := listView(t, List("l", notes, func(n listNote) Element { return Input("edit").Value(n.Title) }).Key(noteKey).Select(chosen).Element)
+	view := listView(t, idList("l", notes, func(n listNote) Element { return idInput("edit").Value(n.Title) }).Key(noteKey).Select(chosen).Element)
 	slot := view.mustPool("l").slotAt(1)
 	if err := view.Focus(slot.root.ID + ":edit"); err != nil {
 		t.Fatal(err)
@@ -407,11 +407,11 @@ func TestArrowsInAFieldInARowStayInTheField(t *testing.T) {
 
 func TestARowOfAnotherShapeIsReplaced(t *testing.T) {
 	notes := NewProperty([]listNote{{ID: "a", Title: "A"}, {ID: "b", Title: "B", Done: true}})
-	view := listView(t, List("l", notes, func(n listNote) Element {
+	view := listView(t, idList("l", notes, func(n listNote) Element {
 		if n.Done {
-			return FlexRow("row", Text("title", n.Title), NewBadge("done", "Done", Default))
+			return idFlexRow("row", idText("title", n.Title), idNewBadge("done", "Done", Default))
 		}
-		return FlexRow("row", Text("title", n.Title))
+		return idFlexRow("row", idText("title", n.Title))
 	}).Key(noteKey).Element)
 	notes.Set([]listNote{{ID: "a", Title: "A", Done: true}, {ID: "b", Title: "B"}})
 	layoutTwice(t, view)
@@ -426,8 +426,8 @@ func TestARowOfAnotherShapeIsReplaced(t *testing.T) {
 
 func TestAStatefulWidgetInARow(t *testing.T) {
 	notes := NewProperty(someNotes(30))
-	view := listView(t, List("l", notes, func(n listNote) Element {
-		return FlexRow("row", Text("title", n.Title), NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: n.Title}}}))
+	view := listView(t, idList("l", notes, func(n listNote) Element {
+		return idFlexRow("row", idText("title", n.Title), idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: n.Title}}}))
 	}).Key(noteKey).Element)
 	if err := view.ScrollTo("l", 0, 2000); err != nil {
 		t.Fatal(err)
@@ -448,8 +448,8 @@ func TestBindingsInARowFollowTheRow(t *testing.T) {
 		rows[i] = counted{ID: fmt.Sprint(i), Count: NewProperty(fmt.Sprint("count ", i))}
 	}
 	list := NewProperty(rows)
-	view := listView(t, List("l", list, func(c counted) Element {
-		return Text("title", "").BindText(c.Count)
+	view := listView(t, idList("l", list, func(c counted) Element {
+		return idText("title", "").BindText(c.Count)
 	}).Key(func(c counted) string { return c.ID }).Element)
 	if err := view.ScrollTo("l", 0, 2000); err != nil {
 		t.Fatal(err)
@@ -472,11 +472,11 @@ func TestBindingsInARowFollowTheRow(t *testing.T) {
 func TestDuplicateKeysAreReported(t *testing.T) {
 	notes := NewProperty([]listNote{{ID: "a", Title: "1"}, {ID: "a", Title: "2"}})
 	var failed *ActionError
-	list := List("l", notes, noteRow).Key(noteKey).Element
+	list := idList("l", notes, noteRow).Key(noteKey).Element
 	view := NewUI()
 	view.OnActionError = func(failure *ActionError) bool { failed = failure; return true }
 	view.Viewport = Rect{W: 800, H: 600}
-	if err := view.AddTree(FlexColumn("page", list).Size(800, 600)); err != nil {
+	if err := view.AddTree(idFlexColumn("page", list).Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutTwice(t, view)
@@ -490,7 +490,7 @@ func TestDuplicateKeysAreReported(t *testing.T) {
 
 func TestAListWithoutAKeyGoesByPosition(t *testing.T) {
 	notes := NewProperty(someNotes(3))
-	view := listView(t, List("l", notes, noteRow).Element)
+	view := listView(t, idList("l", notes, noteRow).Element)
 	notes.Set(someNotes(2))
 	layoutTwice(t, view)
 	if titles := shownTitles(view, "l"); len(titles) != 2 {
@@ -511,7 +511,7 @@ func TestAListWithoutAKeyGoesByPosition(t *testing.T) {
 func TestAListIsAccessible(t *testing.T) {
 	notes := NewProperty(someNotes(100))
 	chosen := NewProperty(listNote{ID: "n40"})
-	view := listView(t, List("l", notes, noteRow).Key(noteKey).Select(chosen).Element)
+	view := listView(t, idList("l", notes, noteRow).Key(noteKey).Select(chosen).Element)
 	var rows []AccessibilityNode
 	var list AccessibilityNode
 	for _, node := range view.AccessibilityTree() {
@@ -544,7 +544,7 @@ func TestAListIsAccessible(t *testing.T) {
 
 func TestAChangeInTextScaleMeasuresRowsAgain(t *testing.T) {
 	notes := NewProperty(someNotes(100))
-	view := listView(t, List("l", notes, func(n listNote) Element { return Text("title", n.Title) }).Element)
+	view := listView(t, idList("l", notes, func(n listNote) Element { return idText("title", n.Title) }).Element)
 	before := view.mustPool("l").rowHeight
 	view.SetTextScale(2)
 	layoutTwice(t, view)
@@ -555,11 +555,11 @@ func TestAChangeInTextScaleMeasuresRowsAgain(t *testing.T) {
 
 func TestATallerRowMakesRoom(t *testing.T) {
 	notes := NewProperty([]listNote{{ID: "a", Title: "short"}, {ID: "b", Title: "tall", Done: true}})
-	view := listView(t, List("l", notes, func(n listNote) Element {
+	view := listView(t, idList("l", notes, func(n listNote) Element {
 		if n.Done {
-			return FlexColumn("row", Text("title", n.Title), Text("more", "second line"))
+			return idFlexColumn("row", idText("title", n.Title), idText("more", "second line"))
 		}
-		return FlexColumn("row", Text("title", n.Title))
+		return idFlexColumn("row", idText("title", n.Title))
 	}).Key(noteKey).Element)
 	pool := view.mustPool("l")
 	single := widget(t, view, pool.slotAt(0).root.ID+":title").Bounds.H
@@ -575,7 +575,7 @@ func TestATallerRowMakesRoom(t *testing.T) {
 // find one that has gone.
 func TestInspectLeavesOutSlotsWithNoRow(t *testing.T) {
 	notes := NewProperty([]listNote{{ID: "1", Title: "stays"}, {ID: "2", Title: "goes"}})
-	view := listView(t, List("l", notes, func(n listNote) Element { return Text("title", n.Title) }).Key(noteKey).Element)
+	view := listView(t, idList("l", notes, func(n listNote) Element { return idText("title", n.Title) }).Key(noteKey).Element)
 	shown := func() (texts []string) {
 		for _, info := range view.Inspect() {
 			if strings.HasSuffix(info.ID, ":title") {
@@ -615,7 +615,7 @@ func TestRowPatchKeepsWhatIsLive(t *testing.T) {
 
 func BenchmarkSetTenThousandRows(b *testing.B) {
 	notes := NewProperty(someNotes(10000))
-	view := listView(b, List("l", notes, noteRow).Key(noteKey).Element)
+	view := listView(b, idList("l", notes, noteRow).Key(noteKey).Element)
 	next := someNotes(10000)
 	for i := range next {
 		next[i].Title += " edited"
@@ -638,7 +638,7 @@ func BenchmarkSetTenThousandRows(b *testing.B) {
 // A change at the end of the slice is the worst case for Property's comparison.
 func BenchmarkSetTenThousandRowsChangingTheLast(b *testing.B) {
 	notes := NewProperty(someNotes(10000))
-	view := listView(b, List("l", notes, noteRow).Key(noteKey).Element)
+	view := listView(b, idList("l", notes, noteRow).Key(noteKey).Element)
 	first, next := notes.Get(), notes.Get()
 	next[len(next)-1].Title = "changed"
 	b.ResetTimer()
@@ -657,7 +657,7 @@ func BenchmarkSetTenThousandRowsChangingTheLast(b *testing.B) {
 
 func BenchmarkScrollARow(b *testing.B) {
 	notes := NewProperty(someNotes(10000))
-	view := listView(b, List("l", notes, noteRow).Key(noteKey).Element)
+	view := listView(b, idList("l", notes, noteRow).Key(noteKey).Element)
 	height := view.mustPool("l").rowHeight
 	b.ResetTimer()
 	for i := 0; b.Loop(); i++ {
@@ -681,9 +681,9 @@ func TestAListInsideAScrollAreaIsAsTallAsItsRows(t *testing.T) {
 	t.Cleanup(func() { renderer.Close() })
 	view.MeasureWidget = renderer.MeasureWidget
 	view.Viewport = Rect{W: 800, H: 600}
-	list := List("notes", notes, noteRow).Key(noteKey)
-	after := Text("after", "below the list")
-	if err := view.AddTree(ScrollArea("page", FlexColumn("content", list.Element, after)).Size(800, 600)); err != nil {
+	list := idList("notes", notes, noteRow).Key(noteKey)
+	after := idText("after", "below the list")
+	if err := view.AddTree(idScrollArea("page", idFlexColumn("content", list.Element, after)).Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutTwice(t, view)
@@ -712,8 +712,8 @@ func TestAListGivenAHeightKeepsIt(t *testing.T) {
 	t.Cleanup(func() { renderer.Close() })
 	view.MeasureWidget = renderer.MeasureWidget
 	view.Viewport = Rect{W: 800, H: 600}
-	list := List("notes", notes, noteRow).Key(noteKey).Height(Px(77))
-	if err := view.AddTree(ScrollArea("page", FlexColumn("content", list)).Size(800, 600)); err != nil {
+	list := idList("notes", notes, noteRow).Key(noteKey).Height(Px(77))
+	if err := view.AddTree(idScrollArea("page", idFlexColumn("content", list)).Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutTwice(t, view)

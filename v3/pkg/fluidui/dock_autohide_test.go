@@ -412,7 +412,7 @@ func TestAutoHidePanelOutCastsAShadowOnItsNeighbours(t *testing.T) {
 
 func TestAutoHideStripIsDeadBehindAModal(t *testing.T) {
 	w, ui, clock := hiddenDock(t, "files")
-	dialog := NewDialog("autohide-dialog", DialogProps{Title: "Hold on"})
+	dialog := idNewDialog("autohide-dialog", DialogProps{Title: "Hold on"})
 	dialog.Widget.Dialog.StayOpen = true
 	if err := ui.AddTree(dialog); err != nil {
 		t.Fatal(err)

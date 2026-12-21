@@ -22,23 +22,23 @@ type dynamicOperation struct {
 
 func dynamicOperationExample(d *Demo) dynamicExample {
 	operation := &dynamicOperation{phase: "idle", shape: animations.NewSpringValue(0, animations.SpringStiff())}
-	action := fluidui.NewButton("dynamic-operation-action", "Prepare preview", fluidui.ButtonProps{OnClick: func() { operation.advanceClock(d.UI.AnimationTime); operation.activate(d.UI.ReducedMotion) }})
+	action := fluidui.NewButton("Prepare preview", fluidui.ButtonProps{OnClick: func() { operation.advanceClock(d.UI.AnimationTime); operation.activate(d.UI.ReducedMotion) }}).ID("dynamic-operation-action")
 	operation.action = action.Widget
 	action.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
 		operation.paint(r, w, state, d.dynamicLights)
 		return true
 	}
 	action = action.WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(64), MinWidth: fluidui.Px(180), Height: fluidui.Px(48), NoShrink: true})
-	cancel := fluidui.NewButton("dynamic-operation-cancel", "Cancel", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	cancel := fluidui.NewButton("Cancel", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		operation.advanceClock(d.UI.AnimationTime)
 		operation.cancelJob(d.UI.ReducedMotion)
 		_ = d.UI.Focus(operation.action.ID)
-	}})
-	reset := fluidui.NewButton("dynamic-operation-reset", "Reset", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { operation.advanceClock(d.UI.AnimationTime); operation.resetJob(d.UI.ReducedMotion) }})
-	caption := fluidui.Text("dynamic-operation-caption", "Local sample job · no files written").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	}}).ID("dynamic-operation-cancel")
+	reset := fluidui.NewButton("Reset", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { operation.advanceClock(d.UI.AnimationTime); operation.resetJob(d.UI.ReducedMotion) }}).ID("dynamic-operation-reset")
+	caption := fluidui.Text("Local sample job · no files written").ID("dynamic-operation-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	operation.cancel, operation.reset, operation.caption = cancel.Widget, reset.Widget, caption.Widget
 	operation.sync()
-	controls := fluidui.NewFlex("dynamic-operation-controls", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter}, cancel, reset)
+	controls := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter}, cancel, reset).ID("dynamic-operation-controls")
 	presentedHeight := 0.0
 	return dynamicExample{
 		element: dynamicSection("dynamic-operation", "Action → operation → result", "One control, three states", action, controls, caption).WithHeight(fluidui.Px(280)),

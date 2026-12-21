@@ -29,10 +29,10 @@ func (c *ComponentCatalog) themeControls() []Element {
 	for _, preset := range ThemePresets() {
 		options = append(options, SelectOption{Value: string(preset), Label: preset.Label()})
 	}
-	palette := Select("catalog-palette").Options(options).Value(string(catalogThemePreset(c.Theme))).OnChange(func(value string) {
+	palette := Select().ID("catalog-palette").Options(options).Value(string(catalogThemePreset(c.Theme))).OnChange(func(value string) {
 		c.chooseTheme(ThemePreset(value), themeMode(c.Theme))
 	}).Width(Px(208)).Height(Px(36)).NoShrink()
-	radius := Select("catalog-radius").Options(catalogRadiusOptions(c.Theme.Radius)).Value(strconv.FormatFloat(c.Theme.Radius, 'f', -1, 64)).OnChange(func(value string) {
+	radius := Select().ID("catalog-radius").Options(catalogRadiusOptions(c.Theme.Radius)).Value(strconv.FormatFloat(c.Theme.Radius, 'f', -1, 64)).OnChange(func(value string) {
 		radius, err := strconv.ParseFloat(value, 64)
 		if err != nil {
 			c.themeError(err)
@@ -44,7 +44,7 @@ func (c *ComponentCatalog) themeControls() []Element {
 			c.themeError(err)
 		}
 	}).Width(Px(142)).Height(Px(36)).NoShrink()
-	mode := Button("catalog-theme", themeModeLabel(c.Theme)).Variant(Outline).OnClick(func() {
+	mode := Button(themeModeLabel(c.Theme)).ID("catalog-theme").Variant(Outline).OnClick(func() {
 		next := LightMode
 		if !c.Theme.Dark {
 			next = DarkMode

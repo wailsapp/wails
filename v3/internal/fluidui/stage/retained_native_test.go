@@ -478,21 +478,21 @@ func scenarioCardGrid() *fluidui.UI {
 	}
 	var grid *fluidui.VirtualGrid
 	app := fluidui.NewUI()
-	if err := app.AddTree(fluidui.FlexRow("root",
-		fluidui.FlexColumn("side", fluidui.Text("brand", "Library")).Width(fluidui.Px(160)).NoShrink(),
-		fluidui.FlexColumn("main",
-			fluidui.FlexRow("head", fluidui.Text("title", "Games").FontSize(26)).Padding(30, 28, 14, 28),
-			fluidui.FlexRow("body",
-				fluidui.FlexColumn("grid-box",
-					fluidui.NewVirtualGrid("grid", fluidui.VirtualGridOptions{
+	if err := app.AddTree(fluidui.FlexRow(
+		fluidui.FlexColumn(fluidui.Text("Library").ID("brand")).ID("side").Width(fluidui.Px(160)).NoShrink(),
+		fluidui.FlexColumn(
+			fluidui.FlexRow(fluidui.Text("Games").ID("title").FontSize(26)).ID("head").Padding(30, 28, 14, 28),
+			fluidui.FlexRow(
+				fluidui.FlexColumn(
+					fluidui.NewVirtualGrid(fluidui.VirtualGridOptions{
 						Items: items, MinItemWidth: 188, ItemHeight: 310, Gap: 10, Label: "Games", Paint: paint,
 						Flex: &fluidui.FlexStyle{Width: fluidui.Percent(100), Grow: 1, Basis: fluidui.Px(0), Direction: fluidui.Column},
-					}).Into(&grid),
-				).Grow(1).Basis(fluidui.Px(0)).Padding(4, 12, 12, 28),
-				fluidui.FlexColumn("details", fluidui.Text("picked", "Picked")).Width(fluidui.Px(200)).NoShrink(),
-			).Grow(1).Basis(fluidui.Px(0)),
-		).Grow(1).Basis(fluidui.Px(0)),
-	).Fill()); err != nil {
+					}).ID("grid").Into(&grid),
+				).ID("grid-box").Grow(1).Basis(fluidui.Px(0)).Padding(4, 12, 12, 28),
+				fluidui.FlexColumn(fluidui.Text("Picked").ID("picked")).ID("details").Width(fluidui.Px(200)).NoShrink(),
+			).ID("body").Grow(1).Basis(fluidui.Px(0)),
+		).ID("main").Grow(1).Basis(fluidui.Px(0)),
+	).ID("root").Fill()); err != nil {
 		panic(err)
 	}
 	grid.Select("card-0")

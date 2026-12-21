@@ -201,7 +201,7 @@ func TestMarkdownViewerLayoutAndLinkActivation(t *testing.T) {
 
 func TestMarkdownViewerReflowsAndReplacesText(t *testing.T) {
 	ui := NewUI()
-	host := FlexColumn("markdown-host").Fluid().Height(Percent(100)).Gap(8)
+	host := idFlexColumn("markdown-host").Fluid().Height(Percent(100)).Gap(8)
 	if err := ui.AddTree(host); err != nil {
 		t.Fatal(err)
 	}
@@ -442,7 +442,7 @@ func findMarkdownRun(layout *markdownLayout, text string) (markdownRun, markdown
 
 func TestMarkdownTableLayoutAlignmentAndNarrowViewport(t *testing.T) {
 	ui := NewUI()
-	host := FlexColumn("markdown-table-host").Fluid().Height(Percent(100))
+	host := idFlexColumn("markdown-table-host").Fluid().Height(Percent(100))
 	if err := ui.AddTree(host); err != nil {
 		t.Fatal(err)
 	}

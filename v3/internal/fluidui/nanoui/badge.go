@@ -63,10 +63,10 @@ type BadgeProps struct {
 // dark theme on every frame. The visible label is exposed as static text; an
 // explicitly supplied Label or Description refines that accessible name.
 func NewBadge(id, text string, props BadgeProps) fluidui.Element {
-	label := fluidui.NewText(id+"::text", text, fluidui.TextProps{
+	label := fluidui.NewText(text, fluidui.TextProps{
 		Size:   BadgeFontSize,
 		Weight: BadgeFontWeight,
-	})
+	}).ID(id + "::text")
 	label.Widget.FontFamily = fluidui.SansFont
 	label.Widget.Flex = &fluidui.FlexStyle{Height: fluidui.Px(BadgeFontSize * 1.4), NoShrink: true}
 	label.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, _ fluidui.ControlState) bool {
@@ -80,7 +80,7 @@ func NewBadge(id, text string, props BadgeProps) fluidui.Element {
 	// appear as a second node with the same text.
 	label.Widget.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityPresentation}
 
-	badge := fluidui.NewFlex(id, fluidui.FlexStyle{
+	badge := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row,
 		Padding: fluidui.Edges{
 			Top:    BadgePaddingY,
@@ -90,7 +90,7 @@ func NewBadge(id, text string, props BadgeProps) fluidui.Element {
 		},
 		AlignItems: fluidui.AlignCenter,
 		NoShrink:   true,
-	}, label)
+	}, label).ID(id)
 	badge.Widget.Paint = func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		if r == nil || bounds.W <= 0 || bounds.H <= 0 {
 			return

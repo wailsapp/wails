@@ -107,21 +107,21 @@ type JSONTool struct {
 
 func NewJSONTool() (*JSONTool, error) {
 	j := &JSONTool{UI: fluidui.NewUI(), task: newLatestTask[jsonDocument]()}
-	input := fluidui.NewTextarea("source", fluidui.TextareaProps{Placeholder: "Paste JSON here", OnChange: func(string) { j.Parse() }}).WithFontFamily(fluidui.MonospaceFont).WithFlex(fill())
+	input := fluidui.NewTextarea(fluidui.TextareaProps{Placeholder: "Paste JSON here", OnChange: func(string) { j.Parse() }}).ID("source").WithFontFamily(fluidui.MonospaceFont).WithFlex(fill())
 	j.input = input.Widget
 	j.input.Syntax = syntax.JSON
-	source := fluidui.NewFlex("source-pane", column(), fluidui.NewLabel("source-label", "Input"), input)
-	tree := fluidui.NewFlex("tree-pane", column(), fluidui.NewLabel("tree-label", "Structure"))
-	value := fluidui.NewFlex("value-pane", column(), fluidui.NewLabel("value-label", "Selected value"))
-	split := fluidui.NewResizable("split", fluidui.ResizableProps{Options: fluidui.ResizableOptions{WithHandle: true}}, source, tree, value).WithFlex(fill())
-	status := fluidui.NewText("status", "Paste a JSON document to inspect it.", fluidui.TextProps{Size: 12}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
+	source := fluidui.NewFlex(column(), fluidui.NewLabel("Input").ID("source-label"), input).ID("source-pane")
+	tree := fluidui.NewFlex(column(), fluidui.NewLabel("Structure").ID("tree-label")).ID("tree-pane")
+	value := fluidui.NewFlex(column(), fluidui.NewLabel("Selected value").ID("value-label")).ID("value-pane")
+	split := fluidui.NewResizable(fluidui.ResizableProps{Options: fluidui.ResizableOptions{WithHandle: true}}, source, tree, value).ID("split").WithFlex(fill())
+	status := fluidui.NewText("Paste a JSON document to inspect it.", fluidui.TextProps{Size: 12}).ID("status").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
 	j.status = status.Widget
-	toolbar := fluidui.NewFlex("toolbar", fluidui.FlexStyle{Gap: 8, Height: fluidui.Px(36), NoShrink: true},
-		fluidui.NewButton("parse", "Validate", fluidui.ButtonProps{OnClick: j.Parse}),
-		fluidui.NewButton("format", "Format", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { j.reformat(false) }}),
-		fluidui.NewButton("compact", "Compact", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { j.reformat(true) }}),
-		fluidui.NewButton("copy", "Copy value", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: j.copyValue}),
-	)
+	toolbar := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Height: fluidui.Px(36), NoShrink: true},
+		fluidui.NewButton("Validate", fluidui.ButtonProps{OnClick: j.Parse}).ID("parse"),
+		fluidui.NewButton("Format", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { j.reformat(false) }}).ID("format"),
+		fluidui.NewButton("Compact", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { j.reformat(true) }}).ID("compact"),
+		fluidui.NewButton("Copy value", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: j.copyValue}).ID("copy"),
+	).ID("toolbar")
 	if err := j.UI.AddTree(utilityPage("JSON Inspector", toolbar, split, status)); err != nil {
 		j.Close()
 		return nil, err

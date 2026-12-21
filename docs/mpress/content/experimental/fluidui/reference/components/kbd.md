@@ -17,13 +17,13 @@ anywhere a window's tree takes one.
 
 ```go
 func kbdExample() fluidui.Element {
-	return fluidui.NewFlex("kbd-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewFlex("save", fluidui.FlexStyle{Gap: 6, AlignItems: fluidui.AlignCenter},
-			fluidui.NewText("save-label", "Save", fluidui.TextProps{}),
-			fluidui.NewKbd("ctrl", "Ctrl"), fluidui.NewKbd("s", "S")),
-		fluidui.NewFlex("palette", fluidui.FlexStyle{Gap: 6, AlignItems: fluidui.AlignCenter},
-			fluidui.NewText("palette-label", "Command palette", fluidui.TextProps{}),
-			fluidui.NewKbd("cmd", "⌘"), fluidui.NewKbd("shift", "⇧"), fluidui.NewKbd("p", "P")))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, AlignItems: fluidui.AlignCenter},
+			fluidui.NewText("Save", fluidui.TextProps{}),
+			fluidui.NewKbd("Ctrl"), fluidui.NewKbd("S")).ID("save"),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, AlignItems: fluidui.AlignCenter},
+			fluidui.NewText("Command palette", fluidui.TextProps{}),
+			fluidui.NewKbd("⌘").ID("cmd"), fluidui.NewKbd("⇧"), fluidui.NewKbd("P")))
 }
 ```
 
@@ -32,7 +32,7 @@ func kbdExample() fluidui.Element {
 ### NewKbd
 
 ```go
-func NewKbd(id, text string) Element
+func NewKbd(text string) Element
 ```
 
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewKbd`, with any name above.

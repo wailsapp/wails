@@ -9,7 +9,7 @@ import (
 func TestRemovePreservesUnrelatedPointerCapture(t *testing.T) {
 	ui, _, _ := drawerTestUI(t)
 	clicks := 0
-	if err := ui.AddTree(Button("press", "Press").OnClick(func() { clicks++ }).WithBounds(Rect{20, 20, 100, 36}), Text("remove", "Remove me")); err != nil {
+	if err := ui.AddTree(idButton("press", "Press").OnClick(func() { clicks++ }).WithBounds(Rect{20, 20, 100, 36}), idText("remove", "Remove me")); err != nil {
 		t.Fatal(err)
 	}
 	ui.PointerDown(30, 30)
@@ -25,21 +25,21 @@ func TestRemovePreservesUnrelatedPointerCapture(t *testing.T) {
 func TestRemoveOverlayRestoresFocusAndPermitsIDReuse(t *testing.T) {
 	ui, _, _ := drawerTestUI(t)
 	closed, blurred := 0, 0
-	input := Input("dialog-input").WithBounds(Rect{20, 50, 180, 36})
+	input := idInput("dialog-input").WithBounds(Rect{20, 50, 180, 36})
 	input.Widget.OnEvent = func(e Event) {
 		if e.Type == Blur {
 			blurred++
 		}
 	}
-	dialog := Dialog("dialog", input).Title("Dialog").OnOpenChange(func(open bool) {
+	dialog := idDialog("dialog", input).Title("Dialog").OnOpenChange(func(open bool) {
 		if !open {
 			closed++
-			if err := ui.AddTree(Button("dialog", "Replacement")); err != nil {
+			if err := ui.AddTree(idButton("dialog", "Replacement")); err != nil {
 				t.Error(err)
 			}
 		}
 	}).WithBounds(Rect{100, 100, 300, 200})
-	if err := ui.AddTree(Button("open", "Open").Trigger("dialog"), dialog); err != nil {
+	if err := ui.AddTree(idButton("open", "Open").Trigger("dialog"), dialog); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Focus("open"); err != nil {
@@ -62,7 +62,7 @@ func TestRemoveOverlayRestoresFocusAndPermitsIDReuse(t *testing.T) {
 
 func TestRemoveGeneratedDatePickerAndLiveMenu(t *testing.T) {
 	ui, _, _ := drawerTestUI(t)
-	if err := ui.AddTree(NewDatePicker("date", DatePickerProps{})); err != nil {
+	if err := ui.AddTree(idNewDatePicker("date", DatePickerProps{})); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Remove("date"); err != nil {

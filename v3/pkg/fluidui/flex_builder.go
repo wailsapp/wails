@@ -3,14 +3,24 @@ package fluidui
 // FlexRow lays children out left to right. Defaults match NewFlex with a zero
 // FlexStyle; refine with the chainable modifiers below, for example
 //
-//	FlexRow("toolbar", save, cancel).Gap(8).Align(AlignCenter).Fluid()
-func FlexRow(id string, children ...Element) Element {
-	return NewFlex(id, FlexStyle{Direction: Row}, children...)
+//	FlexRow(save, cancel).Gap(8).Align(AlignCenter).Fluid()
+func FlexRow(children ...Element) Element {
+	return idFlexRow(placeholderID(), children...)
+}
+
+// idFlexRow is FlexRow with the ID it is given.
+func idFlexRow(id string, children ...Element) Element {
+	return idNewFlex(id, FlexStyle{Direction: Row}, children...)
 }
 
 // FlexColumn lays children out top to bottom. See FlexRow.
-func FlexColumn(id string, children ...Element) Element {
-	return NewFlex(id, FlexStyle{Direction: Column}, children...)
+func FlexColumn(children ...Element) Element {
+	return idFlexColumn(placeholderID(), children...)
+}
+
+// idFlexColumn is FlexColumn with the ID it is given.
+func idFlexColumn(id string, children ...Element) Element {
+	return idNewFlex(id, FlexStyle{Direction: Column}, children...)
 }
 
 // The modifiers below edit the element's FlexStyle in place and return the

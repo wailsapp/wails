@@ -17,13 +17,13 @@ anywhere a window's tree takes one.
 
 ```go
 func typographyExample() fluidui.Element {
-	return fluidui.NewFlex("typography-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
-		fluidui.NewTypography("title", "Project FluidUI", fluidui.TypographyProps{Style: fluidui.Heading1}),
-		fluidui.NewTypography("section", "Getting started", fluidui.TypographyProps{Style: fluidui.Heading3}),
-		fluidui.NewTypography("lead", "Build a desktop app with one codebase and a native look.", fluidui.TypographyProps{Style: fluidui.Lead}),
-		fluidui.NewTypography("body", "Typography picks the size, weight and colour for a role, so a page keeps one rhythm.", fluidui.TypographyProps{}),
-		fluidui.NewTypography("quote", "Simplicity is the ultimate sophistication.", fluidui.TypographyProps{Style: fluidui.Blockquote}),
-		fluidui.NewTypography("note", "Last edited two days ago", fluidui.TypographyProps{Style: fluidui.MutedText}))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+		fluidui.NewTypography("Project FluidUI", fluidui.TypographyProps{Style: fluidui.Heading1}),
+		fluidui.NewTypography("Getting started", fluidui.TypographyProps{Style: fluidui.Heading3}),
+		fluidui.NewTypography("Build a desktop app with one codebase and a native look.", fluidui.TypographyProps{Style: fluidui.Lead}),
+		fluidui.NewTypography("Typography picks the size, weight and colour for a role, so a page keeps one rhythm.", fluidui.TypographyProps{}),
+		fluidui.NewTypography("Simplicity is the ultimate sophistication.", fluidui.TypographyProps{Style: fluidui.Blockquote}),
+		fluidui.NewTypography("Last edited two days ago", fluidui.TypographyProps{Style: fluidui.MutedText}))
 }
 ```
 
@@ -32,7 +32,7 @@ func typographyExample() fluidui.Element {
 ### NewTypography
 
 ```go
-func NewTypography(id, text string, props TypographyProps) Element
+func NewTypography(text string, props TypographyProps) Element
 ```
 
 NewTypography creates wrapped prose as a retained layout leaf. BindText shows a Ref, and Tone recolours it. Use an Input or Textarea when users need editing and selection.

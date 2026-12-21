@@ -40,7 +40,7 @@ type ProgressProps struct {
 // call UI.Update to animate to the new fraction.
 func NewProgress(id string, props ProgressProps) fluidui.Element {
 	value := clampProgress(props.Value)
-	element := fluidui.NewProgress(id, value)
+	element := fluidui.NewProgress(value).ID(id)
 	w := element.Widget
 	w.Min, w.Max = 0, 1
 	w.Flex = &fluidui.FlexStyle{

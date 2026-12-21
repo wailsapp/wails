@@ -118,7 +118,7 @@ func TestDockWorkspaceKeyboardZoomAndStepOut(t *testing.T) {
 
 func TestDockNestedWorkspaceRetainsIndependentFrameAndContent(t *testing.T) {
 	ui := NewUI()
-	outer, err := NewDockWorkspace([]DockPanel{{ID: "nested", Content: FlexRow("nested-host").Grow(1).Fluid().Height(Percent(100))}, {ID: "other"}}, DockLayout{Version: 1, Root: &DockNode{ID: "outer-group", Tabs: []string{"nested", "other"}, Active: "nested"}})
+	outer, err := NewDockWorkspace([]DockPanel{{ID: "nested", Content: idFlexRow("nested-host").Grow(1).Fluid().Height(Percent(100))}, {ID: "other"}}, DockLayout{Version: 1, Root: &DockNode{ID: "outer-group", Tabs: []string{"nested", "other"}, Active: "nested"}})
 	if err != nil {
 		t.Fatal(err)
 	}

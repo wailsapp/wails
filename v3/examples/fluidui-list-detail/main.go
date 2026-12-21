@@ -44,39 +44,39 @@ func main() {
 		for _, c := range contacts {
 			nodes = append(nodes, fluidui.TreeNode{ID: c.ID, Text: c.Name, Icon: lucide.User, Detail: c.Role})
 		}
-		list := fluidui.FlexColumn("list-pane",
-			fluidui.Text("list-title", "Contacts").Weight(600).Padding(4, 8),
-			fluidui.NewTreeView("list", fluidui.TreeViewOptions{Nodes: nodes, Selected: contacts[0].ID, RowHeight: 36}).
+		list := fluidui.FlexColumn(
+			fluidui.Text("Contacts").ID("list-title").Weight(600).Padding(4, 8),
+			fluidui.NewTreeView(fluidui.TreeViewOptions{Nodes: nodes, Selected: contacts[0].ID, RowHeight: 36}).ID("list").
 				BindValue(selected).Grow(1),
-		).Gap(8).Padding(12)
+		).ID("list-pane").Gap(8).Padding(12)
 
 		row := func(id, label string, value fluidui.Ref[string]) fluidui.Element {
-			return fluidui.FlexRow(id,
-				fluidui.Text(id+"-label", label).Muted().Width(fluidui.Px(80)),
-				fluidui.Text(id+"-value", "").BindText(value),
-			).Gap(12)
+			return fluidui.FlexRow(
+				fluidui.Text(label).ID(id+"-label").Muted().Width(fluidui.Px(80)),
+				fluidui.Text("").ID(id+"-value").BindText(value),
+			).ID(id).Gap(12)
 		}
-		detail := fluidui.FlexColumn("detail-pane",
-			fluidui.Text("name", "").BindText(name).FontSize(24).Weight(600),
-			fluidui.Text("role", "").BindText(role).Muted(),
-			fluidui.NewSeparator("rule").Margin(8, 0),
+		detail := fluidui.FlexColumn(
+			fluidui.Text("").ID("name").BindText(name).FontSize(24).Weight(600),
+			fluidui.Text("").ID("role").BindText(role).Muted(),
+			fluidui.NewSeparator().ID("rule").Margin(8, 0),
 			row("email", "Email", email),
 			row("phone", "Phone", phone),
-		).Gap(8).Padding(24)
+		).ID("detail-pane").Gap(8).Padding(24)
 
-		return fluidui.NewResizable("split", fluidui.ResizableProps{
+		return fluidui.NewResizable(fluidui.ResizableProps{
 			Options: fluidui.ResizableOptions{
 				WithHandle: true,
 				Panels:     map[string]fluidui.ResizablePanelOptions{"list-pane": {Size: 34, MinSize: 20, MaxSize: 60}},
 			},
-		}, list, detail).Fill()
+		}, list, detail).ID("split").Fill()
 	}
 
 	app := application.New(application.Options{
 		Name: "fluidui-list-detail",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "fluidui-list-detail", Width: 860, Height: 560, MinWidth: 560, MinHeight: 360,
 		Content: window.Content(content),
 	})

@@ -15,12 +15,12 @@ Give the element a transition, and bind what shows it:
 ```go
 func transition() fluidui.Element {
 	shown := fluidui.NewProperty(true)
-	return fluidui.FlexColumn("transition-page",
+	return fluidui.FlexColumn(
 		tile("details", "Details").WithComponentTransition(fluidui.ComponentTransitionSpec{
 			Effect: fluidui.TransitionIris,
 			Timing: fluidui.Transition{Duration: .6, Easing: fluidui.EaseInOut},
 		}).BindVisible(shown),
-		fluidui.Button("details-toggle", "Toggle").OnClick(func() { shown.Set(!shown.Get()) }),
+		fluidui.Button("Toggle").OnClick(func() { shown.Set(!shown.Get()) }),
 	).Gap(12)
 }
 ```
@@ -62,13 +62,13 @@ const wave = `func Transition(uv vec2, progress float, params vec4, color vec4) 
 
 func shader() fluidui.Element {
 	shown := fluidui.NewProperty(true)
-	return fluidui.FlexColumn("shader-page",
+	return fluidui.FlexColumn(
 		tile("waved", "Wave").WithComponentTransition(fluidui.ComponentTransitionSpec{
 			Effect: fluidui.TransitionCustom,
 			Timing: fluidui.Transition{Duration: .7, Easing: fluidui.EaseInOut},
 			Shader: &fluidui.TransitionShader{Name: "Wave", Source: wave, Parameters: [4]float32{.06}},
 		}).BindVisible(shown),
-		fluidui.Button("wave", "Toggle").OnClick(func() { shown.Set(!shown.Get()) }),
+		fluidui.Button("Toggle").OnClick(func() { shown.Set(!shown.Get()) }),
 	).Gap(12)
 }
 ```

@@ -52,7 +52,7 @@ func TestTextViewHighlightsADiffInThemeColours(t *testing.T) {
 }
 
 func TestElementWithSyntaxAcceptsDiff(t *testing.T) {
-	element := Text("patch", "+added").WithSyntax(syntax.Diff)
+	element := idText("patch", "+added").WithSyntax(syntax.Diff)
 	if element.Err() != nil || element.Widget.Syntax != syntax.Diff {
 		t.Fatal(element.Err())
 	}

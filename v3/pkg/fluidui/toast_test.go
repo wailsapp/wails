@@ -45,7 +45,7 @@ func TestToastHoverFocusUpdateActionAndExternalRemoval(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := ui.AddTree(Button("outside", "Outside").WithBounds(Rect{20, 20, 100, 36})); err != nil {
+	if err := ui.AddTree(idButton("outside", "Outside").WithBounds(Rect{20, 20, 100, 36})); err != nil {
 		t.Fatal(err)
 	}
 	oldAction, newAction, dismissed := 0, 0, 0

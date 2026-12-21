@@ -47,7 +47,7 @@ func mapFixture(t *testing.T) (*UI, *Map) {
 
 func mapTestRoot(m *Map) Element {
 	m.Element.Widget.Flex = &FlexStyle{Grow: 1, MinWidth: Px(0), MinHeight: Px(0)}
-	return FlexColumn("app", m.Element)
+	return idFlexColumn("app", m.Element)
 }
 
 func waitMapTiles(t *testing.T, ui *UI, m *Map) {

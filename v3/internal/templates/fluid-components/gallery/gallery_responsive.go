@@ -13,7 +13,7 @@ func (d *Demo) compactNavigation() fluidui.Element {
 			choices = append(choices, fluidui.ComboboxOption{Value: item.id, Text: item.label, Keywords: []string{group.label}})
 		}
 	}
-	picker := fluidui.NewCombobox("gallery-section-picker", fluidui.ComboboxProps{
+	picker := fluidui.NewCombobox(fluidui.ComboboxProps{
 		Placeholder: "Find a section…",
 		Options:     fluidui.ComboboxOptions{Options: choices, Selected: "dash-top", AutoHighlight: true, MaxHeight: 300},
 		OnChange: func(choice fluidui.ComboboxSelection) {
@@ -23,10 +23,10 @@ func (d *Demo) compactNavigation() fluidui.Element {
 				}
 			}
 		},
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(40)})
+	}).ID("gallery-section-picker").WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(40)})
 	label := "Gallery section"
 	picker.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
-	bar := fluidui.NewFlex("compact-navigation", fluidui.FlexStyle{Height: fluidui.Px(66), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 12, Top: 16, Bottom: 10}}, picker)
+	bar := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(66), NoShrink: true, Padding: fluidui.Edges{Left: 12, Right: 12, Top: 16, Bottom: 10}}, picker).ID("compact-navigation")
 	bar.Widget.Hidden = true
 	return bar
 }

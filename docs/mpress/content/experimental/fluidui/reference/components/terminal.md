@@ -27,9 +27,9 @@ func terminalExample() fluidui.Element {
 			"\x1b[31mFAIL\x1b[0m  app/server  0.140s\r\n" +
 			"\x1b[32m$\x1b[0m "))
 	}
-	return fluidui.NewFlex("terminal-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewButton("run", "Run tests", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: run}),
-		fluidui.NewTerminal("shell", fluidui.TerminalOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewButton("Run tests", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: run}).ID("run"),
+		fluidui.NewTerminal(fluidui.TerminalOptions{
 			Columns: 44,
 			Rows:    5,
 			// Connect OnInput to your own process or PTY.
@@ -43,7 +43,7 @@ func terminalExample() fluidui.Element {
 ### NewTerminal
 
 ```go
-func NewTerminal(id string, options TerminalOptions) Element
+func NewTerminal(options TerminalOptions) Element
 ```
 
 NewTerminal is a scrolling terminal. Its \*Terminal, reached with Into, implements io.Writer and accepts ANSI escape sequences split across writes. Options.ID is replaced by id.

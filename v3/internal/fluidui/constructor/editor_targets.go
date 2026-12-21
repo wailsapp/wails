@@ -608,7 +608,7 @@ func (e *Editor) fieldWidgets(parent string, layered deploytargets.Layered, mode
 		for i, option := range field.Options {
 			options[i] = fluidui.SelectOption{Value: option.Value, Label: option.Label}
 		}
-		element := fluidui.NewSelect(id, fluidui.SelectProps{Value: shown, Placeholder: placeholder, Options: options, Disabled: disabled, OnChange: commit})
+		element := fluidui.NewSelect(fluidui.SelectProps{Value: shown, Placeholder: placeholder, Options: options, Disabled: disabled, OnChange: commit}).ID(id)
 		element.Widget.Parent, element.Widget.Flex, element.Widget.Tooltip = box.ID, &control, cmpOr(lock, field.Tip)
 		defs = append(defs, element.Widget)
 	case deploytargets.Switch:
@@ -640,7 +640,7 @@ func (e *Editor) fieldWidgets(parent string, layered deploytargets.Layered, mode
 			}
 			commit(strconv.Itoa(int(next.Number)))
 		}
-		*numbers = append(*numbers, fluidui.NewNumberInput(id, options))
+		*numbers = append(*numbers, fluidui.NewNumberInput(options).ID(id))
 	default:
 		kind, height := fluidui.InputKind, deployFieldTall
 		if field.Kind == deploytargets.Pairs {

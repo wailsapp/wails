@@ -229,7 +229,7 @@ func TestCSSAnimationsTimeAsBrowsersDo(t *testing.T) {
 
 func TestAnImagePlaysItsSVGOnceAndSettles(t *testing.T) {
 	logo := wailsLogoSVG(t)
-	view := testUI(t, NewImage("logo", ImageProps{Image: logo}).WithFlex(FlexStyle{Width: Px(200), Height: Px(50)}))
+	view := testUI(t, idNewImage("logo", ImageProps{Image: logo}).WithFlex(FlexStyle{Width: Px(200), Height: Px(50)}))
 	w, _ := view.Lookup("logo")
 	if view.HasPendingTimers() {
 		t.Fatal("with no clock running, as when drawing a single picture, it plays nothing")

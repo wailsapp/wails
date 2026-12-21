@@ -12,28 +12,28 @@ import (
 )
 
 func (s *workspaceStudy) layers() fluidui.Element {
-	children := []fluidui.Element{fluidui.Text("layers-section", "COMPOSITION / 3 LAYERS").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})}
+	children := []fluidui.Element{fluidui.Text("COMPOSITION / 3 LAYERS").ID("layers-section").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})}
 	for i, name := range []string{"Orbital forms", "Color bands", "Paper surface"} {
-		children = append(children, fluidui.NewFlex(fmt.Sprintf("layer-row-%d", i), fluidui.FlexStyle{Gap: 10, Height: fluidui.Px(42), NoShrink: true, AlignItems: fluidui.AlignCenter},
-			fluidui.Checkbox(fmt.Sprintf("layer-check-%d", i)).Checked().OnChange(func(on bool) { s.visible[i] = on; s.log(name + " visibility changed") }),
-			fluidui.NewIcon(fmt.Sprintf("layer-icon-%d", i), lucide.Layers, fluidui.IconOptions{}), fluidui.NewText(fmt.Sprintf("layer-label-%d", i), name, fluidui.TextProps{Truncate: true})))
+		children = append(children, fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, Height: fluidui.Px(42), NoShrink: true, AlignItems: fluidui.AlignCenter},
+			fluidui.Checkbox().ID(fmt.Sprintf("layer-check-%d", i)).Checked().OnChange(func(on bool) { s.visible[i] = on; s.log(name + " visibility changed") }),
+			fluidui.NewIcon(lucide.Layers, fluidui.IconOptions{}).ID(fmt.Sprintf("layer-icon-%d", i)), fluidui.NewText(name, fluidui.TextProps{Truncate: true}).ID(fmt.Sprintf("layer-label-%d", i))).ID(fmt.Sprintf("layer-row-%d", i)))
 	}
-	children = append(children, fluidui.NewFlex("layer-spacer", fluidui.FlexStyle{Grow: 1}), fluidui.Text("layers-retained", "Visibility follows the panel.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+	children = append(children, fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("layer-spacer"), fluidui.Text("Visibility follows the panel.").ID("layers-retained").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 	return workspaceBody("layers-body", children...)
 }
 func (s *workspaceStudy) properties() fluidui.Element {
-	rows := []fluidui.Element{fluidui.NewText("properties-title", "Composition", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}), fluidui.Text("properties-description", "Adjust the live vector canvas").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})}
+	rows := []fluidui.Element{fluidui.NewText("Composition", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("properties-title"), fluidui.Text("Adjust the live vector canvas").ID("properties-description").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})}
 	for _, p := range []struct {
 		name     string
 		value    *float64
 		min, max float64
 	}{{"Scale", &s.scale, 20, 100}, {"Offset", &s.offset, -60, 60}, {"Intensity", &s.intensity, 0, 100}} {
-		label := fluidui.Text("property-value-"+p.name, fmt.Sprintf("%.0f", *p.value)).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
-		rows = append(rows, fluidui.NewFlex("property-label-"+p.name, fluidui.FlexStyle{AlignItems: fluidui.AlignCenter}, fluidui.NewText("property-name-"+p.name, p.name, fluidui.TextProps{Truncate: true}).WithFlex(fluidui.FlexStyle{Grow: 1}), label),
-			fluidui.Slider("property-slider-"+p.name).Position(*p.value).OnChange(func(v float64) { *p.value = v; label.Widget.Text = fmt.Sprintf("%.0f", v) }).Range(p.min, p.max).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(26), NoShrink: true}))
+		label := fluidui.Text(fmt.Sprintf("%.0f", *p.value)).ID("property-value-" + p.name).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+		rows = append(rows, fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter}, fluidui.NewText(p.name, fluidui.TextProps{Truncate: true}).ID("property-name-"+p.name).WithFlex(fluidui.FlexStyle{Grow: 1}), label).ID("property-label-"+p.name),
+			fluidui.Slider().ID("property-slider-"+p.name).Position(*p.value).OnChange(func(v float64) { *p.value = v; label.Widget.Text = fmt.Sprintf("%.0f", v) }).Range(p.min, p.max).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(26), NoShrink: true}))
 	}
-	rows = append(rows, disclosure("workspace-guides", "View options", true, fluidui.NewFlex("grid-row", fluidui.FlexStyle{Gap: 10, Padding: fluidui.AllEdges(8), AlignItems: fluidui.AlignCenter}, fluidui.Checkbox("canvas-grid").Checked().OnChange(func(v bool) { s.grid = v }), fluidui.NewText("grid-label", "Show grid", fluidui.TextProps{Truncate: true}))),
-		fluidui.Text("property-move-help", "Move this panel; values stay intact.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+	rows = append(rows, disclosure("workspace-guides", "View options", true, fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, Padding: fluidui.AllEdges(8), AlignItems: fluidui.AlignCenter}, fluidui.Checkbox().ID("canvas-grid").Checked().OnChange(func(v bool) { s.grid = v }), fluidui.NewText("Show grid", fluidui.TextProps{Truncate: true}).ID("grid-label")).ID("grid-row")),
+		fluidui.Text("Move this panel; values stay intact.").ID("property-move-help").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 	return workspaceBody("properties-body", rows...)
 }
 func (s *workspaceStudy) assets() fluidui.Element {
@@ -41,7 +41,7 @@ func (s *workspaceStudy) assets() fluidui.Element {
 	names := []string{"Cobalt", "Amber", "Sage", "Iris", "Rose", "Slate"}
 	cards := []fluidui.Element{}
 	for i, c := range swatches {
-		e := fluidui.Button(fmt.Sprintf("swatch-%d", i), names[i]).Variant(fluidui.Ghost).OnClick(func() {
+		e := fluidui.Button(names[i]).ID(fmt.Sprintf("swatch-%d", i)).Variant(fluidui.Ghost).OnClick(func() {
 			s.tint = c
 			for k, card := range cards {
 				card.Widget.Checked = swatches[k] == c // (the card shows what is applied: it paints from itself)
@@ -64,12 +64,12 @@ func (s *workspaceStudy) assets() fluidui.Element {
 		fluidui.RegisterPurePainter(uihost.Key{}, e.Widget.PaintControl)
 		cards = append(cards, e)
 	}
-	return workspaceBody("assets-body", fluidui.Text("assets-caption", "COLOR LIBRARY · Click a swatch to apply it").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), fluidui.NewFlex("swatch-grid", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 10}, cards...))
+	return workspaceBody("assets-body", fluidui.Text("COLOR LIBRARY · Click a swatch to apply it").ID("assets-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 10}, cards...).ID("swatch-grid"))
 }
 func (s *workspaceStudy) canvas() fluidui.Element {
-	return fluidui.NewFlex("composition-body", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100)},
-		s.keyed(fluidui.NewCustom("composition-canvas", s.paintComposition).WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(140)})),
-		fluidui.NewFlex("canvas-caption-row", fluidui.FlexStyle{Padding: fluidui.Edges{Left: 16, Right: 16}, Height: fluidui.Px(28), NoShrink: true, AlignItems: fluidui.AlignCenter}, fluidui.Text("canvas-caption", "Vector composition · Native GPU geometry · Fit to panel").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})))
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100)},
+		s.keyed(fluidui.NewCustom(s.paintComposition).ID("composition-canvas").WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(140)})),
+		fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.Edges{Left: 16, Right: 16}, Height: fluidui.Px(28), NoShrink: true, AlignItems: fluidui.AlignCenter}, fluidui.Text("Vector composition · Native GPU geometry · Fit to panel").ID("canvas-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})).ID("canvas-caption-row")).ID("composition-body")
 }
 func (s *workspaceStudy) paintComposition(r *fluidui.Renderer, b fluidui.Rect) {
 	r.Fill(b, 0, r.Theme.Background)

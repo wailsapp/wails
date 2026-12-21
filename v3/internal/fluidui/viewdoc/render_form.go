@@ -96,7 +96,7 @@ func (b *widgetCompiler) field(n *Node, w, control *fluidui.Widget, p Props) {
 	if checked {
 		rules = b.fieldRules(n, p)
 		errorID = w.ID + "::error"
-		message := fluidui.NewFieldError(errorID, "").Widget
+		message := fluidui.NewFieldError("").ID(errorID).Widget
 		message.Parent = w.ID
 		if b.short {
 			// Taking a line would push the form's buttons out of the window, just as

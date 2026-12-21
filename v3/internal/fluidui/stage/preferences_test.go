@@ -9,7 +9,7 @@ import (
 
 func TestPreferencesLiveDeliveryPreservesStateAndRestoresPalette(t *testing.T) {
 	model := fluidui.NewUI()
-	input := fluidui.NewInput("input", fluidui.InputProps{Value: "retained draft"})
+	input := fluidui.NewInput(fluidui.InputProps{Value: "retained draft"}).ID("input")
 	if err := model.AddTree(input); err != nil {
 		t.Fatal(err)
 	}

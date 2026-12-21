@@ -17,25 +17,25 @@ anywhere a window's tree takes one.
 
 ```go
 func flexExample() fluidui.Element {
-	return fluidui.NewFlex("release", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16},
 		// A row: the title takes the free space and the buttons keep their size.
-		fluidui.NewFlex("release-header", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 8},
-			fluidui.NewText("release-title", "Release 2.4", fluidui.TextProps{Size: 18, Weight: 600}).WithFlex(fluidui.FlexStyle{Grow: 1}),
-			fluidui.NewButton("share", "Share", fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: lucide.Share2}}),
-			fluidui.NewButton("publish", "Publish", fluidui.ButtonProps{})),
+		fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 8},
+			fluidui.NewText("Release 2.4", fluidui.TextProps{Size: 18, Weight: 600}).WithFlex(fluidui.FlexStyle{Grow: 1}),
+			fluidui.NewButton("Share", fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: lucide.Share2}}),
+			fluidui.NewButton("Publish", fluidui.ButtonProps{})),
 		// Wrap lets the tags continue on the next line when they run out of room.
-		fluidui.NewFlex("release-tags", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 6},
-			fluidui.NewBadge("tag-1", "performance", fluidui.Secondary),
-			fluidui.NewBadge("tag-2", "accessibility", fluidui.Secondary),
-			fluidui.NewBadge("tag-3", "windows", fluidui.Outline),
-			fluidui.NewBadge("tag-4", "macos", fluidui.Outline),
-			fluidui.NewBadge("tag-5", "linux", fluidui.Outline),
-			fluidui.NewBadge("tag-6", "breaking change", fluidui.Destructive)),
-		fluidui.NewSeparator("release-rule"),
+		fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 6},
+			fluidui.NewBadge("performance", fluidui.Secondary),
+			fluidui.NewBadge("accessibility", fluidui.Secondary),
+			fluidui.NewBadge("windows", fluidui.Outline),
+			fluidui.NewBadge("macos", fluidui.Outline),
+			fluidui.NewBadge("linux", fluidui.Outline),
+			fluidui.NewBadge("breaking change", fluidui.Destructive)),
+		fluidui.NewSeparator(),
 		// Justify spreads the free space between the items.
-		fluidui.NewFlex("release-footer", fluidui.FlexStyle{Justify: fluidui.SpaceBetween, AlignItems: fluidui.AlignCenter},
-			fluidui.NewText("release-date", "Released 12 November", fluidui.TextProps{Size: 12}),
-			fluidui.NewText("release-size", "18.4 MB", fluidui.TextProps{Size: 12})))
+		fluidui.NewFlex(fluidui.FlexStyle{Justify: fluidui.SpaceBetween, AlignItems: fluidui.AlignCenter},
+			fluidui.NewText("Released 12 November", fluidui.TextProps{Size: 12}),
+			fluidui.NewText("18.4 MB", fluidui.TextProps{Size: 12})))
 }
 ```
 
@@ -44,7 +44,7 @@ func flexExample() fluidui.Element {
 ### NewFlex
 
 ```go
-func NewFlex(id string, style FlexStyle, children ...Element) Element
+func NewFlex(style FlexStyle, children ...Element) Element
 ```
 
 NewFlex arranges its children with the existing flex layout engine.

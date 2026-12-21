@@ -67,40 +67,40 @@ func selectOptions(items []string) []fluidui.SelectOption {
 
 // goForms covers every component that compiles to a public constructor.
 var goForms = map[string]goForm{
-	"column": func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn(id) },
-	"row":    func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexRow(id) },
-	"card":   func(id string, _ map[string]any) fluidui.Element { return fluidui.Card(id) },
+	"column": func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn().ID(id) },
+	"row":    func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexRow().ID(id) },
+	"card":   func(id string, _ map[string]any) fluidui.Element { return fluidui.Card().ID(id) },
 	"sidebar": func(id string, _ map[string]any) fluidui.Element {
-		return fluidui.Card(id)
+		return fluidui.Card().ID(id)
 	},
 	"link": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.Button(id, text(p, "text")).Variant(fluidui.Link)
+		return fluidui.Button(text(p, "text")).ID(id).Variant(fluidui.Link)
 	},
 	"badge": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewBadge(id, text(p, "text"), fluidui.Secondary)
+		return fluidui.NewBadge(text(p, "text"), fluidui.Secondary).ID(id)
 	},
 	"button": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.Button(id, text(p, "label"))
+		return fluidui.Button(text(p, "label")).ID(id)
 	},
 	"iconbutton": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewButton(id, "", fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: lookup(text(p, "icon"))}})
+		return fluidui.NewButton("", fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: lookup(text(p, "icon"))}}).ID(id)
 	},
 	"input": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.Input(id).Placeholder(text(p, "placeholder"))
+		return fluidui.Input().ID(id).Placeholder(text(p, "placeholder"))
 	},
 	"search": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.Input(id).Placeholder(text(p, "placeholder"))
+		return fluidui.Input().ID(id).Placeholder(text(p, "placeholder"))
 	},
 	"textarea": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.Textarea(id).Placeholder(text(p, "placeholder"))
+		return fluidui.Textarea().ID(id).Placeholder(text(p, "placeholder"))
 	},
-	"checkbox": func(id string, _ map[string]any) fluidui.Element { return fluidui.Checkbox(id) },
-	"switch":   func(id string, _ map[string]any) fluidui.Element { return fluidui.Switch(id) },
+	"checkbox": func(id string, _ map[string]any) fluidui.Element { return fluidui.Checkbox().ID(id) },
+	"switch":   func(id string, _ map[string]any) fluidui.Element { return fluidui.Switch().ID(id) },
 	"slider": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewSlider(id, fluidui.SliderProps{Value: number(p, "value", 50), Min: number(p, "min", 0), Max: number(p, "max", 100), Step: number(p, "step", 1)})
+		return fluidui.NewSlider(fluidui.SliderProps{Value: number(p, "value", 50), Min: number(p, "min", 0), Max: number(p, "max", 100), Step: number(p, "step", 1)}).ID(id)
 	},
 	"select": func(id string, p map[string]any) fluidui.Element {
-		e := fluidui.Select(id).Options(selectOptions(lines(p, "options"))).Placeholder(text(p, "placeholder"))
+		e := fluidui.Select().ID(id).Options(selectOptions(lines(p, "options"))).Placeholder(text(p, "placeholder"))
 		e.Widget.Choice = text(p, "value")
 		if e.Widget.Choice == "" && e.Widget.Placeholder == "" && len(e.Widget.Options) > 0 {
 			e.Widget.Choice = e.Widget.Options[0].Value
@@ -108,58 +108,58 @@ var goForms = map[string]goForm{
 		return e
 	},
 	"avatar": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewAvatar(id, fluidui.AvatarProps{Fallback: initials(text(p, "name")), Fit: fluidui.ImageCover})
+		return fluidui.NewAvatar(fluidui.AvatarProps{Fallback: initials(text(p, "name")), Fit: fluidui.ImageCover}).ID(id)
 	},
 	"progress": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewProgress(id, number(p, "value", 40)/number(p, "max", 100))
+		return fluidui.NewProgress(number(p, "value", 40) / number(p, "max", 100)).ID(id)
 	},
-	"spinner":      func(id string, _ map[string]any) fluidui.Element { return fluidui.NewSpinner(id) },
-	"divider":      func(id string, _ map[string]any) fluidui.Element { return fluidui.NewSeparator(id) },
-	"toolbar":      func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexRow(id) },
-	"titlebar":     func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexRow(id) },
-	"statusbar":    func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexRow(id) },
-	"form":         func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn(id) },
-	"grid":         func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn(id) },
-	"spacer":       func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn(id) },
-	"aspect-ratio": func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn(id) },
+	"spinner":      func(id string, _ map[string]any) fluidui.Element { return fluidui.NewSpinner().ID(id) },
+	"divider":      func(id string, _ map[string]any) fluidui.Element { return fluidui.NewSeparator().ID(id) },
+	"toolbar":      func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexRow().ID(id) },
+	"titlebar":     func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexRow().ID(id) },
+	"statusbar":    func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexRow().ID(id) },
+	"form":         func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn().ID(id) },
+	"grid":         func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn().ID(id) },
+	"spacer":       func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn().ID(id) },
+	"aspect-ratio": func(id string, _ map[string]any) fluidui.Element { return fluidui.FlexColumn().ID(id) },
 	"output": func(id string, p map[string]any) fluidui.Element {
-		e := fluidui.Textarea(id).Placeholder(text(p, "placeholder"))
+		e := fluidui.Textarea().ID(id).Placeholder(text(p, "placeholder"))
 		e.Widget.ReadOnly = true
 		return e
 	},
 	"event-log": func(id string, p map[string]any) fluidui.Element {
-		e := fluidui.Textarea(id).Placeholder(text(p, "emptyText"))
+		e := fluidui.Textarea().ID(id).Placeholder(text(p, "emptyText"))
 		e.Widget.ReadOnly = true
 		return e
 	},
 	"calendar": func(id string, _ map[string]any) fluidui.Element {
-		return fluidui.NewCalendar(id, fluidui.CalendarProps{})
+		return fluidui.NewCalendar(fluidui.CalendarProps{}).ID(id)
 	},
 	"combobox": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewCombobox(id, fluidui.ComboboxProps{Placeholder: text(p, "placeholder")})
+		return fluidui.NewCombobox(fluidui.ComboboxProps{Placeholder: text(p, "placeholder")}).ID(id)
 	},
 	"command": func(id string, _ map[string]any) fluidui.Element {
-		return fluidui.NewCommand(id, fluidui.CommandProps{})
+		return fluidui.NewCommand(fluidui.CommandProps{}).ID(id)
 	},
 	"input-otp": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewInputOTP(id, fluidui.InputOTPProps{Value: text(p, "value")})
+		return fluidui.NewInputOTP(fluidui.InputOTPProps{Value: text(p, "value")}).ID(id)
 	},
 	"alert": func(id string, p map[string]any) fluidui.Element {
-		e := fluidui.NewAlert(id, text(p, "title"), fluidui.AlertProps{Description: text(p, "message")}).Tone(fluidui.ToneInfo)
+		e := fluidui.NewAlert(text(p, "title"), fluidui.AlertProps{Description: text(p, "message")}).ID(id).Tone(fluidui.ToneInfo)
 		e.Widget.Icons.Leading = lucide.Info
 		return e
 	},
 	"dropdown": func(id string, p map[string]any) fluidui.Element {
-		e := fluidui.NewDropdownMenu(id, text(p, "label"), fluidui.DropdownMenuProps{Options: selectOptions(lines(p, "items")), Variant: fluidui.Outline})
+		e := fluidui.NewDropdownMenu(text(p, "label"), fluidui.DropdownMenuProps{Options: selectOptions(lines(p, "items")), Variant: fluidui.Outline}).ID(id)
 		e.Widget.Icons.Leading = lookup(text(p, "icon"))
 		e.Widget.Choice = e.Widget.Options[0].Value
 		return e
 	},
 	"icon": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewIcon(id, lookup(text(p, "name")), fluidui.IconOptions{})
+		return fluidui.NewIcon(lookup(text(p, "name")), fluidui.IconOptions{}).ID(id)
 	},
 	"toggle": func(id string, p map[string]any) fluidui.Element {
-		return fluidui.NewToggle(id, text(p, "label"), fluidui.ToggleProps{Pressed: p["checked"] == true})
+		return fluidui.NewToggle(text(p, "label"), fluidui.ToggleProps{Pressed: p["checked"] == true}).ID(id)
 	},
 }
 

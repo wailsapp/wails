@@ -80,7 +80,12 @@ type ImageComparison struct {
 // ratios. A missing, loading or failed side shows the available image whole and
 // disables the divider.
 // Use Into to reach its *ImageComparison.
-func NewImageComparison(id string, props ImageComparisonProps) Element {
+func NewImageComparison(props ImageComparisonProps) Element {
+	return idNewImageComparison(placeholderID(), props)
+}
+
+// idNewImageComparison is NewImageComparison with the ID it is given.
+func idNewImageComparison(id string, props ImageComparisonProps) Element {
 	c := &ImageComparison{
 		before:   normalizeComparisonImage(props.Before, "Before"),
 		after:    normalizeComparisonImage(props.After, "After"),
@@ -91,7 +96,7 @@ func NewImageComparison(id string, props ImageComparisonProps) Element {
 	c.step = normalizeComparisonStep(props.Step)
 	c.position = normalizeComparisonPosition(props.Position, c.step)
 
-	divider := Slider(id+"::divider").Position(c.position).Step(c.step).OnChange(c.setFromSlider).Range(0, 100)
+	divider := idSlider(id+"::divider").Position(c.position).Step(c.step).OnChange(c.setFromSlider).Range(0, 100)
 	cursor := CursorEWResize
 	divider.Widget.Flex = &FlexStyle{
 		Position: Absolute, Left: Px(0), Right: Px(0), Top: Px(0), Bottom: Px(0),
@@ -109,7 +114,7 @@ func NewImageComparison(id string, props ImageComparisonProps) Element {
 	if height <= 0 || !finiteComparison(height) {
 		height = 220
 	}
-	root := NewFlex(id, FlexStyle{
+	root := idNewFlex(id, FlexStyle{
 		Direction: Column,
 		Width:     Percent(100),
 		Height:    Px(height),

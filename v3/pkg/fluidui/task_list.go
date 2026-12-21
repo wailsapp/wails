@@ -59,7 +59,7 @@ const (
 
 // AddTaskList is NewTaskList followed by AddTree.
 func (ui *UI) AddTaskList(id string, props TaskListProps) (*TaskList, error) {
-	return addMounted[*TaskList](ui, NewTaskList(id, props))
+	return addMounted[*TaskList](ui, idNewTaskList(id, props))
 }
 
 // NewTaskList is a row for an agent's plan. Closed, it is one line: a list
@@ -72,14 +72,19 @@ func (ui *UI) AddTaskList(id string, props TaskListProps) (*TaskList, error) {
 // *TaskList:
 //
 //	var plan *fluidui.TaskList
-//	fluidui.NewTaskList("plan", fluidui.TaskListProps{Tasks: []fluidui.Task{
+//	fluidui.NewTaskList(fluidui.TaskListProps{Tasks: []fluidui.Task{
 //		{Title: "Read the config loader", Status: fluidui.TaskCompleted},
 //		{Title: "Apply defaults first", Status: fluidui.TaskRunning},
 //		{Title: "Add a test for an empty path"},
 //	}}).Into(&plan)
 //	// when the agent updates its plan
 //	err := plan.SetTasks(tasks)
-func NewTaskList(id string, props TaskListProps) Element {
+func NewTaskList(props TaskListProps) Element {
+	return idNewTaskList(placeholderID(), props)
+}
+
+// idNewTaskList is NewTaskList with the ID it is given.
+func idNewTaskList(id string, props TaskListProps) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("task list requires an ID"))
 	}

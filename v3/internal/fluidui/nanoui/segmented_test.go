@@ -150,8 +150,8 @@ func TestSegmentedControlSelectsWithPointerAndKeyboard(t *testing.T) {
 	t.Cleanup(renderer.Close)
 	view := fluidui.NewUI()
 	view.MeasureWidget = renderer.MeasureWidget
-	root := fluidui.NewFlex("root", fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(SegmentedHeight + 20)},
-		control)
+	root := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(SegmentedHeight + 20)},
+		control).ID("root")
 	if err := view.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

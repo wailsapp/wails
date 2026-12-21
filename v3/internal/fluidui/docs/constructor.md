@@ -1,6 +1,6 @@
 # Native Constructor editor
 
-`cmd/constructor` starts the UI port of [Wails Constructor](https://github.com/leaanthony/constructor), using FluidUI controls and the reusable `workspaces` package. It is a Wails application: `application.New`, a window from `NewFluidWindow` with `window.Retained`, and a native menu from `app.Menu`. On macOS it needs a C compiler to build, as any Wails application does there. On Linux it is built with `-tags purego`, which opens GTK at run time, and on Windows it needs no compiler either.
+`cmd/constructor` starts the UI port of [Wails Constructor](https://github.com/leaanthony/constructor), using FluidUI controls and the reusable `workspaces` package. It is a Wails application: `application.New`, a window from `NewFluidUIWindow` with `window.Retained`, and a native menu from `app.Menu`. On macOS it needs a C compiler to build, as any Wails application does there. On Linux it is built with `-tags purego`, which opens GTK at run time, and on Windows it needs no compiler either.
 
 The application menu is native on all three platforms: the bar at the top of the screen on macOS, and the window's own elsewhere. There is one list of commands, whose state follows the editor. Edit commands reach a focused text field through the menu as they do from the keyboard. A native menu takes its colours from the system, so on Windows and Linux a dark Constructor on a light desktop has a light menu bar.
 

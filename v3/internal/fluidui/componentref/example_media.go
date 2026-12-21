@@ -18,8 +18,8 @@ import (
 var samplePDF = components.SamplePDF()
 
 func mapExample() fluidui.Element {
-	status := fluidui.NewText("map-status", "Drag to pan, scroll to zoom, click a marker", fluidui.TextProps{})
-	return fluidui.NewFlex("map-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+	status := fluidui.NewText("Drag to pan, scroll to zoom, click a marker", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
 		// With no tile source set, tiles come from OpenStreetMap.
 		fluidui.NewMap("europe", fluidui.MapProps{
 			Camera: geomap.Camera{Center: geomap.LatLng{Lat: 48.5, Lng: 8}, Zoom: 4},
@@ -43,7 +43,7 @@ func pdfViewerExample() fluidui.Element {
 		FitWidth: true,
 	})
 	if err != nil {
-		return fluidui.NewText("pdf-error", "Cannot open the document: "+err.Error(), fluidui.TextProps{})
+		return fluidui.NewText("Cannot open the document: "+err.Error(), fluidui.TextProps{})
 	}
 	return viewer.Element.WithHeight(fluidui.Px(420))
 }
@@ -51,7 +51,7 @@ func pdfViewerExample() fluidui.Element {
 func imageComparisonExample() fluidui.Element {
 	// In an app, load photos with fluidui.LoadBitmap; here two drawings stand in for them.
 	original, graded := sampleScene(false), sampleScene(true)
-	return fluidui.NewImageComparison("grade", fluidui.ImageComparisonProps{
+	return fluidui.NewImageComparison(fluidui.ImageComparisonProps{
 		Label:    "Colour grade",
 		Before:   fluidui.ImageComparisonImage{Bitmap: original, Label: "Original"},
 		After:    fluidui.ImageComparisonImage{Bitmap: graded, Label: "Graded"},
@@ -115,7 +115,7 @@ func videoExample(u *fluidui.UI, parent string) error {
 	}
 	// The player decodes away from the UI; Update brings in its newest frame, so
 	// call it once a frame.
-	host := fluidui.NewFlex("player", fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1}).
+	host := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1}).
 		OnFrame(func(float64) bool { return video.Update() })
 	if err := u.AddChildTree(parent, host); err != nil {
 		return err

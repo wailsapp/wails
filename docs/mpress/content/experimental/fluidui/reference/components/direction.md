@@ -17,14 +17,14 @@ anywhere a window's tree takes one.
 
 ```go
 func directionExample() fluidui.Element {
-	return fluidui.NewDirection("rtl", fluidui.RightToLeft,
-		fluidui.NewFlex("rtl-form", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(8)},
-			fluidui.NewText("rtl-label", "اسم المستخدم", fluidui.TextProps{}),
-			fluidui.NewInput("rtl-name", fluidui.InputProps{Placeholder: "اكتب اسمك"}),
+	return fluidui.NewDirection(fluidui.RightToLeft,
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(8)},
+			fluidui.NewText("اسم المستخدم", fluidui.TextProps{}),
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "اكتب اسمك"}),
 			// A row runs from the right, and "start" is the right edge.
-			fluidui.NewFlex("rtl-actions", fluidui.FlexStyle{Gap: 8},
-				fluidui.NewButton("rtl-save", "حفظ", fluidui.ButtonProps{}),
-				fluidui.NewButton("rtl-cancel", "إلغاء", fluidui.ButtonProps{Variant: fluidui.Outline}))))
+			fluidui.NewFlex(fluidui.FlexStyle{Gap: 8},
+				fluidui.NewButton("حفظ", fluidui.ButtonProps{}),
+				fluidui.NewButton("إلغاء", fluidui.ButtonProps{Variant: fluidui.Outline}))))
 }
 ```
 
@@ -33,7 +33,7 @@ func directionExample() fluidui.Element {
 ### NewDirection
 
 ```go
-func NewDirection(id string, direction Direction, children ...Element) Element
+func NewDirection(direction Direction, children ...Element) Element
 ```
 
 NewDirection sets inherited visual flow and logical alignment. It preserves caller-owned widgets/styles; effective styles are derived during layout. Nested direction containers override their parent's direction.

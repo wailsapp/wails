@@ -7,7 +7,7 @@ import (
 
 func TestViewportRootRetainsLiveMeasurementOrder(t *testing.T) {
 	app := NewUI()
-	root := FlexColumn("root", Button("leaf", "sample"))
+	root := idFlexColumn("root", idButton("leaf", "sample"))
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

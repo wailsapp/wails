@@ -17,16 +17,16 @@ anywhere a window's tree takes one.
 
 ```go
 func textareaExample() fluidui.Element {
-	count := fluidui.NewText("message-count", "0 characters", fluidui.TextProps{})
-	return fluidui.NewFlex("textarea-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(380)},
-		fluidui.NewLabel("message-label", "Message").For("message"),
-		fluidui.NewTextarea("message", fluidui.TextareaProps{
+	count := fluidui.NewText("0 characters", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(380)},
+		fluidui.NewLabel("Message").For("message"),
+		fluidui.NewTextarea(fluidui.TextareaProps{
 			Placeholder: "Tell us what you think",
 			Resizable:   true,
 			OnChange: func(text string) {
 				count.Widget.Text = fmt.Sprintf("%d characters", len([]rune(text)))
 			},
-		}).WithHeight(fluidui.Px(110)),
+		}).ID("message").WithHeight(fluidui.Px(110)),
 		count)
 }
 ```
@@ -36,7 +36,7 @@ func textareaExample() fluidui.Element {
 ### NewTextarea
 
 ```go
-func NewTextarea(id string, props TextareaProps) Element
+func NewTextarea(props TextareaProps) Element
 ```
 
 ### TextareaProps

@@ -5,7 +5,7 @@ import "testing"
 func TestSystemWebViewClipsHigherGPUControls(t *testing.T) {
 	u := NewUI()
 	u.Viewport = Rect{W: 300, H: 200}
-	if err := u.AddTree(NewSystemWebView("web", SystemWebViewProps{HTML: "<p>hello</p>"}).WithBounds(Rect{X: 20, Y: 20, W: 200, H: 150}), Button("overlay", "GPU").WithBounds(Rect{X: 100, Y: 50, W: 100, H: 40})); err != nil {
+	if err := u.AddTree(idNewSystemWebView("web", SystemWebViewProps{HTML: "<p>hello</p>"}).WithBounds(Rect{X: 20, Y: 20, W: 200, H: 150}), idButton("overlay", "GPU").WithBounds(Rect{X: 100, Y: 50, W: 100, H: 40})); err != nil {
 		t.Fatal(err)
 	}
 	frames := u.SystemWebViews()
@@ -44,7 +44,7 @@ func TestSystemWebViewDetachedRegionsAndViewport(t *testing.T) {
 	u := NewUI()
 	u.Viewport = Rect{W: 100, H: 80}
 	origins := []string{"https://example.com"}
-	if err := u.AddTree(NewSystemWebView("web", SystemWebViewProps{AllowedOrigins: origins}).WithBounds(Rect{X: -20, Y: 10, W: 150, H: 100})); err != nil {
+	if err := u.AddTree(idNewSystemWebView("web", SystemWebViewProps{AllowedOrigins: origins}).WithBounds(Rect{X: -20, Y: 10, W: 150, H: 100})); err != nil {
 		t.Fatal(err)
 	}
 	origins[0] = "https://evil.test"
@@ -60,9 +60,9 @@ func TestSystemWebViewDetachedRegionsAndViewport(t *testing.T) {
 }
 
 func TestSystemWebViewHidesUnsupportedPresentations(t *testing.T) {
-	rotated := NewSystemWebView("web", SystemWebViewProps{})
+	rotated := idNewSystemWebView("web", SystemWebViewProps{})
 	rotated.Widget.Transform = &Transform{Rotation: .2}
-	for _, e := range []Element{NewSystemWebView("web", SystemWebViewProps{}).WithOpacity(.5), rotated} {
+	for _, e := range []Element{idNewSystemWebView("web", SystemWebViewProps{}).WithOpacity(.5), rotated} {
 		u := NewUI()
 		u.Viewport = Rect{W: 300, H: 200}
 		if err := u.AddTree(e.WithBounds(Rect{W: 100, H: 100})); err != nil {

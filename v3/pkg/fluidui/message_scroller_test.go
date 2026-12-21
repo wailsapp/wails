@@ -9,7 +9,7 @@ import (
 )
 
 func scrollerItem(id string, height float64) Element {
-	return Button(id, id).Height(Px(height)).NoShrink()
+	return idButton(id, id).Height(Px(height)).NoShrink()
 }
 
 func scrollerFixture(t *testing.T, follow bool) (*UI, *MessageScroller) {
@@ -139,7 +139,7 @@ func TestMessageScrollerWrappedReflowAndStreamingKeepAnchor(t *testing.T) {
 	ui := NewUI()
 	var messages []Element
 	for i := 0; i < 6; i++ {
-		messages = append(messages, NewTypography(fmt.Sprintf("text%d", i), strings.Repeat("A real paragraph wraps and changes height. ", 5), TypographyProps{}))
+		messages = append(messages, idNewTypography(fmt.Sprintf("text%d", i), strings.Repeat("A real paragraph wraps and changes height. ", 5), TypographyProps{}))
 	}
 	s, err := ui.AddMessageScroller(MessageScrollerOptions{ID: "history", Messages: messages})
 	if err != nil {
@@ -232,9 +232,9 @@ func TestMessageScrollerRequestsSnapshotsAndFailedBatches(t *testing.T) {
 func TestMessageScrollerRealMessagesPaintOnGPU(t *testing.T) {
 	ui := NewUI()
 	s, err := ui.AddMessageScroller(MessageScrollerOptions{ID: "conversation", Messages: []Element{
-		NewMarker("date", "Today", MarkerProps{}),
-		NewMessage("assistant", "Native text, a real card and a real action.", MessageProps{Role: MessageAssistant, Author: "Assistant", Initials: "AI", Actions: []MessageAction{{Label: "Copy"}}}),
-		NewMessage("user", "Show the attachment.", MessageProps{Role: MessageUser}, NewAttachment("attachment", "capture.png", AttachmentProps{Description: "PNG image", Status: AttachmentDone})),
+		idNewMarker("date", "Today", MarkerProps{}),
+		idNewMessage("assistant", "Native text, a real card and a real action.", MessageProps{Role: MessageAssistant, Author: "Assistant", Initials: "AI", Actions: []MessageAction{{Label: "Copy"}}}),
+		idNewMessage("user", "Show the attachment.", MessageProps{Role: MessageUser}, idNewAttachment("attachment", "capture.png", AttachmentProps{Description: "PNG image", Status: AttachmentDone})),
 	}})
 	if err != nil {
 		t.Fatal(err)

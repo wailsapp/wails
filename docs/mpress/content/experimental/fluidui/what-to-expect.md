@@ -70,40 +70,6 @@ This is an early preview, and the file formats may change.
 
 ## Older projects
 
-### Made before FluidUI
-
-Early-access builds of FluidUI used the names "GPU UI" and "Aurora". A project made with one of them imports
-`github.com/wailsapp/wails/v3/pkg/ui` and stops building. One command moves it across:
-
-```sh
-wails3 migrate fluidui --dry-run   # list what would change
-wails3 migrate fluidui
-```
-
-It rewrites the imports and every use of the package, as `fluidui.Text` for `ui.Text`,
-and leaves a variable called `ui` alone. `app.Window.NewGPUWindow` becomes `NewFluidWindow`
-and `application.GPUWindowOptions` `FluidWindowOptions`. It also fixes go.mod's paths into
-the toolkit, the environment variables (`WAILS_AURORA_MCP` is now `WAILS_FLUIDUI_MCP`, and
-`GPU_UI_` settings start `FLUIDUI_`), the template names (`gpu-starter` is `fluid-starter`)
-and the project's Markdown. Run `wails3 edit sync` afterwards if the project has views.
-
-To have an AI agent do it, and check its work, give it what `wails3 migrate fluidui
---prompt` prints. It runs the command, builds, finds what the command cannot see in comments
-and scripts, and compares a `wails3 shot` from before with one from after.
-
-### Made before FluidUI windows
-
-A window is now opened the way Wails opens any other. `view.NewWindow` and
-`view.WindowOptions` have gone, so a project made before that stops building, with
-`undefined: view.NewWindow` and nothing to say why. Replace the call with this line:
-
-```go
-app.Window.NewFluidWindow(application.FluidWindowOptions{Content: view.Content(page)})
-```
-
-An `OnError` moves to `view.Content(page, view.OnError(handler))`, and a title or size
-goes in `FluidWindowOptions`.
-
 ### Taskfile and build files
 
 A project made before native projects used Wake has a `Taskfile.yml` and `build/config.yml`,

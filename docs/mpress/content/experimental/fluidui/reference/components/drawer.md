@@ -17,18 +17,18 @@ anywhere a window's tree takes one.
 
 ```go
 func drawerExample() fluidui.Element {
-	return fluidui.NewFlex("drawer-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewButton("open", "Set daily goal", fluidui.ButtonProps{Variant: fluidui.Outline, Trigger: "goal"}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewButton("Set daily goal", fluidui.ButtonProps{Variant: fluidui.Outline, Trigger: "goal"}).ID("open"),
 		// A drawer rises from the bottom and snaps to the sizes in SnapPoints; drag its handle or use the arrow keys.
-		fluidui.NewDrawer("goal", fluidui.DrawerOptions{
+		fluidui.NewDrawer(fluidui.DrawerOptions{
 			Title:       "Daily move goal",
 			Description: "Set how many calories you want to burn each day.",
 			SnapPoints:  []float64{.6, .9},
 			Content: []fluidui.Element{
-				fluidui.NewSlider("calories", fluidui.SliderProps{Value: 350, Min: 100, Max: 800}),
+				fluidui.NewSlider(fluidui.SliderProps{Value: 350, Min: 100, Max: 800}),
 			},
-			Footer: []fluidui.Element{fluidui.NewButton("done", "Done", fluidui.ButtonProps{CloseTarget: "goal"})},
-		}))
+			Footer: []fluidui.Element{fluidui.NewButton("Done", fluidui.ButtonProps{CloseTarget: "goal"})},
+		}).ID("goal"))
 }
 ```
 
@@ -37,7 +37,7 @@ func drawerExample() fluidui.Element {
 ### NewDrawer
 
 ```go
-func NewDrawer(id string, options DrawerOptions) Element
+func NewDrawer(options DrawerOptions) Element
 ```
 
 NewDrawer is a sheet that snaps between sizes and can be dragged by its grip. Options.ID is replaced by id. Use Into to reach its \*Drawer.

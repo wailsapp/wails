@@ -34,11 +34,11 @@ type ToggleProps = SwitchProps
 // native switch input, focus, keyboard and accessibility behaviour; only its
 // appearance is supplied by the NanoUI painter.
 func NewSwitch(id string, props SwitchProps) fluidui.Element {
-	e := fluidui.NewSwitch(id, fluidui.SwitchProps{
+	e := fluidui.NewSwitch(fluidui.SwitchProps{
 		Checked:  props.Checked,
 		Disabled: props.Disabled,
 		OnChange: props.OnChange,
-	})
+	}).ID(id)
 	e.Widget.PaintControl = paintSwitch
 	return e.WithFlex(fluidui.FlexStyle{
 		Width:    fluidui.Px(SwitchWidth),
@@ -63,12 +63,12 @@ func NewToggle(id, label string, props ToggleProps) fluidui.Element {
 		text.Widget.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityPresentation}
 		children = append(children, text)
 	}
-	return fluidui.NewFlex(id, fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction:  fluidui.Row,
 		Gap:        SwitchLabelGap,
 		AlignItems: fluidui.AlignCenter,
 		NoShrink:   true,
-	}, children...)
+	}, children...).ID(id)
 }
 
 // paintSwitch reproduces NanoUI's toggle: a muted rounded track that eases to

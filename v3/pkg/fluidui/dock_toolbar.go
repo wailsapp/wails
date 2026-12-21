@@ -45,7 +45,7 @@ func (v *dockView) syncToolbar(group *DockNode) error {
 		} else {
 			action := id
 			node := group.ID
-			e = Button(v.controlID(group.ID, key), "").Variant(Ghost).OnClick(func() {
+			e = idButton(v.controlID(group.ID, key), "").Variant(Ghost).OnClick(func() {
 				if err := v.runTool(node, action); err != nil {
 					v.ui.emit(v.root, DockError, err)
 				}

@@ -43,7 +43,7 @@ func TestBindVisibleLeavesByTheExitAndComesBackByTheEntrance(t *testing.T) {
 		Exit:       animations.NewProps().WithOpacity(0),
 		Transition: animations.TweenTransition(1, animations.Linear),
 	}
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").WithMotion(spec).BindVisible(shown)))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").WithMotion(spec).BindVisible(shown)))
 	card, _ := view.Lookup("card")
 	advance(t, view, 0)
 	advance(t, view, 2)
@@ -92,7 +92,7 @@ func TestBindVisibleLeavesByTheExitAndComesBackByTheEntrance(t *testing.T) {
 
 func TestBindVisibleUsesAComponentTransition(t *testing.T) {
 	shown := NewProperty(true)
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").
 		WithComponentTransition(ComponentTransitionSpec{Effect: TransitionFade, Timing: Transition{Duration: 1}}).BindVisible(shown)))
 	card, _ := view.Lookup("card")
 	advance(t, view, 0)
@@ -110,7 +110,7 @@ func TestBindVisibleUsesAComponentTransition(t *testing.T) {
 func TestBindVisibleWithReducedMotionIsImmediate(t *testing.T) {
 	shown := NewProperty(true)
 	spec := &MotionSpec{Animate: animations.NewProps(), Exit: animations.NewProps().WithOpacity(0), Transition: animations.TweenTransition(1, animations.Linear)}
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").WithMotion(spec).BindVisible(shown)))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").WithMotion(spec).BindVisible(shown)))
 	view.ReducedMotion = true
 	advance(t, view, 0)
 	shown.Set(false)
@@ -127,7 +127,7 @@ func TestExitOfARepeatingSpecEnds(t *testing.T) {
 		t.Fatal("no preset")
 	}
 	spec.Exit = animations.NewProps().WithOpacity(0)
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").WithMotion(spec)))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").WithMotion(spec)))
 	advance(t, view, 0)
 	if err := view.RemoveAnimated("card"); err != nil {
 		t.Fatal(err)
@@ -148,7 +148,7 @@ func TestExitPresetPlaysKeyframes(t *testing.T) {
 	if (&MotionSpec{}).ExitPreset("nothing", AnimationPresetOptions{}) != nil {
 		t.Fatal("an unknown preset was accepted")
 	}
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").WithMotion(spec)))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").WithMotion(spec)))
 	advance(t, view, 0)
 	if err := view.RemoveAnimated("card"); err != nil {
 		t.Fatal(err)
@@ -171,7 +171,7 @@ func TestExitVariantAloneIsAnExit(t *testing.T) {
 		ExitVariant: "gone",
 		Transition:  animations.TweenTransition(1, animations.Linear),
 	}
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").WithMotion(spec)))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").WithMotion(spec)))
 	advance(t, view, 0)
 	if err := view.RemoveAnimated("card"); err != nil {
 		t.Fatal(err)
@@ -182,7 +182,7 @@ func TestExitVariantAloneIsAnExit(t *testing.T) {
 }
 
 func TestAnimatePlaysAPresetOnAWidgetOnScreen(t *testing.T) {
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello")))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello")))
 	if err := view.Animate("card", nil); err == nil {
 		t.Fatal("a nil spec was accepted")
 	}
@@ -206,7 +206,7 @@ func TestReplayMotionPlaysTheEntranceAgain(t *testing.T) {
 		Animate:    animations.NewProps().WithOpacity(1),
 		Transition: animations.TweenTransition(1, animations.Linear),
 	}
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").WithMotion(spec)))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").WithMotion(spec)))
 	advance(t, view, 0)
 	advance(t, view, 2)
 	if err := view.ReplayMotion("card"); err != nil {
@@ -227,22 +227,22 @@ func TestReplayMotionPlaysTheEntranceAgain(t *testing.T) {
 }
 
 func TestWithAnimationPresetReportsAnUnknownName(t *testing.T) {
-	element := Text("card", "Hello").WithAnimationPreset("nothing")
+	element := idText("card", "Hello").WithAnimationPreset("nothing")
 	if element.Err() == nil {
 		t.Fatal("no error")
 	}
 	if err := NewUI().AddTree(element); err == nil {
 		t.Fatal("AddTree took it")
 	}
-	if Text("card", "Hello").WithAnimationPreset("fadeIn", AnimationPresetOptions{Duration: 1}).Widget.Motion == nil {
+	if idText("card", "Hello").WithAnimationPreset("fadeIn", AnimationPresetOptions{Duration: 1}).Widget.Motion == nil {
 		t.Fatal("no motion")
 	}
 }
 
 func TestHoverReachesADecorationAndWhatIsInIt(t *testing.T) {
 	spec := &MotionSpec{Animate: animations.NewProps().WithScale(1), WhileHover: animations.NewProps().WithScale(2), Transition: animations.TweenTransition(.1, animations.Linear)}
-	view := motionUI(t, FlexColumn("root",
-		FlexColumn("card", Button("inside", "Press").Width(Px(100)).Height(Px(30))).Width(Px(200)).Height(Px(100)).WithMotion(spec),
+	view := motionUI(t, idFlexColumn("root",
+		idFlexColumn("card", idButton("inside", "Press").Width(Px(100)).Height(Px(30))).Width(Px(200)).Height(Px(100)).WithMotion(spec),
 	))
 	advance(t, view, 0)
 	advance(t, view, 1)
@@ -270,8 +270,8 @@ func TestHoverReachesADecorationAndWhatIsInIt(t *testing.T) {
 func TestOnFrameStopsWhenHiddenOrReduced(t *testing.T) {
 	calls := 0
 	shown := NewProperty(true)
-	view := motionUI(t, FlexColumn("root",
-		FlexColumn("page", NewCustom("clock", func(*Renderer, Rect) {}).WithFlex(FlexStyle{Width: Px(10), Height: Px(10)}).
+	view := motionUI(t, idFlexColumn("root",
+		idFlexColumn("page", idNewCustom("clock", func(*Renderer, Rect) {}).WithFlex(FlexStyle{Width: Px(10), Height: Px(10)}).
 			OnFrame(func(float64) bool { calls++; return true })).BindVisible(shown),
 	))
 	step := func() bool {
@@ -297,8 +297,8 @@ func TestOnFrameStopsWhenHiddenOrReduced(t *testing.T) {
 
 func morphStatesUI(t *testing.T, look Ref[string]) *UI {
 	t.Helper()
-	return motionUI(t, FlexColumn("root",
-		Text("title", "Hello").Width(Px(100)).WithSurface(SurfaceStyle{Radius: 4}).WithMorphStates(MorphStates{
+	return motionUI(t, idFlexColumn("root",
+		idText("title", "Hello").Width(Px(100)).WithSurface(SurfaceStyle{Radius: 4}).WithMorphStates(MorphStates{
 			Initial: "small",
 			Timing:  Transition{Duration: 1},
 			States: map[string]func(*ComponentMorph){
@@ -354,7 +354,7 @@ func TestMorphStatesRefuseWhatTheyDoNotHave(t *testing.T) {
 }
 
 func TestComponentMorphPart(t *testing.T) {
-	view := motionUI(t, FlexColumn("root", Text("title", "Hello").Width(Px(100))))
+	view := motionUI(t, idFlexColumn("root", idText("title", "Hello").Width(Px(100))))
 	target, err := view.CaptureComponentMorph("root")
 	if err != nil {
 		t.Fatal(err)
@@ -376,7 +376,7 @@ func TestMotionVariantFollowsAProperty(t *testing.T) {
 		Variants:   animations.Variants{"faint": animations.NewProps().WithOpacity(.25)},
 		Transition: animations.TweenTransition(.1, animations.Linear),
 	}
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").WithMotion(spec).BindMotionVariant(variant)))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").WithMotion(spec).BindMotionVariant(variant)))
 	advance(t, view, 0)
 	variant.Set("faint")
 	advance(t, view, 0)
@@ -388,7 +388,7 @@ func TestMotionVariantFollowsAProperty(t *testing.T) {
 
 func TestReducedMotionEndsWhereAPresetEnds(t *testing.T) {
 	spec, _ := AnimationPreset("fadeOut")
-	view := motionUI(t, FlexColumn("root", Text("card", "Hello").WithMotion(spec)))
+	view := motionUI(t, idFlexColumn("root", idText("card", "Hello").WithMotion(spec)))
 	view.ReducedMotion = true
 	advance(t, view, 0)
 	advance(t, view, 0)
@@ -410,7 +410,7 @@ func TestReducedMotionEndsWhereAPresetEnds(t *testing.T) {
 
 func TestMorphStatesMoveWithNoTimingOfTheirOwn(t *testing.T) {
 	look := NewProperty("a")
-	view := motionUI(t, FlexColumn("root", Text("title", "Hello").Width(Px(100)).WithMorphStates(MorphStates{
+	view := motionUI(t, idFlexColumn("root", idText("title", "Hello").Width(Px(100)).WithMorphStates(MorphStates{
 		Initial: "a",
 		States: map[string]func(*ComponentMorph){
 			"a": nil,

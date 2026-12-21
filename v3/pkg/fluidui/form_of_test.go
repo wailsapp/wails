@@ -13,10 +13,10 @@ func formTitle(n *formNote) *string { return &n.Title }
 func formBody(n *formNote) *string  { return &n.Body }
 
 func noteForm(note Ref[formNote], save func(formNote) error) Element {
-	return FormOf("form", note, save,
-		Field("title-field", Input("title").BindValue(FieldOf(note, formTitle))).Label("Title").Required(),
-		Textarea("body").BindValue(FieldOf(note, formBody)),
-		FlexRow("actions", Button("save", "Save"), Button("delete", "Delete").Variant(Destructive)))
+	return idFormOf("form", note, save,
+		idField("title-field", idInput("title").BindValue(FieldOf(note, formTitle))).Label("Title").Required(),
+		idTextarea("body").BindValue(FieldOf(note, formBody)),
+		idFlexRow("actions", idButton("save", "Save"), idButton("delete", "Delete").Variant(Destructive)))
 }
 
 // drain lets queued actions finish and shows what they did.
@@ -230,9 +230,9 @@ func TestNavHistory(t *testing.T) {
 
 func TestPagesKeepTheirStateAndFocus(t *testing.T) {
 	nav := NewNav("one")
-	view := mountTree(t, Pages("p", nav).
-		Page("one", Input("name"), ScrollArea("area", FlexColumn("tall").Height(Px(2000))).Size(200, 100)).
-		Page("two", Button("press", "Press")))
+	view := mountTree(t, idPages("p", nav).
+		Page("one", idInput("name"), idScrollArea("area", idFlexColumn("tall").Height(Px(2000))).Size(200, 100)).
+		Page("two", idButton("press", "Press")))
 	laidOut(t, view)
 	if !view.Visible("name") || view.Visible("press") {
 		t.Fatal("the wrong page shows")
@@ -268,7 +268,7 @@ func TestPagesKeepTheirStateAndFocus(t *testing.T) {
 
 func TestPagesFollowAnyRef(t *testing.T) {
 	page := NewProperty("")
-	view := mountTree(t, Pages("p", page).Page("a", Text("in-a", "A")).Page("b", Text("in-b", "B")))
+	view := mountTree(t, idPages("p", page).Page("a", idText("in-a", "A")).Page("b", idText("in-b", "B")))
 	var failed *ActionError
 	view.OnActionError = func(failure *ActionError) bool { failed = failure; return true }
 	if !view.Visible("in-a") {
@@ -289,7 +289,7 @@ func TestPagesFollowAnyRef(t *testing.T) {
 func TestAListInAPage(t *testing.T) {
 	nav := NewNav("other")
 	notes := NewProperty(someNotes(100))
-	view := listView(t, Pages("p", nav).Page("other", Text("t", "x")).Page("notes", List("l", notes, noteRow).Key(noteKey).Element))
+	view := listView(t, idPages("p", nav).Page("other", idText("t", "x")).Page("notes", idList("l", notes, noteRow).Key(noteKey).Element))
 	notes.Set(someNotes(50))
 	layoutTwice(t, view)
 	nav.Set("notes")

@@ -15,11 +15,11 @@ func attachedFixture(t *testing.T) (*Editor, *fluidui.UI, fluidui.Element, fluid
 	t.Helper()
 	app := fluidui.NewUI()
 	app.MeasureWidget = func(w *fluidui.Widget) (float64, float64) { return float64(len(w.Text))*6 + 16, 32 }
-	input := fluidui.NewInput("customer-filter", fluidui.InputProps{Value: "keep this draft"})
-	card := fluidui.NewFlex("customer-pane", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(180), NoShrink: true}, input).WithLayoutGroup(fluidui.Transition{Duration: .24})
+	input := fluidui.NewInput(fluidui.InputProps{Value: "keep this draft"}).ID("customer-filter")
+	card := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(180), NoShrink: true}, input).ID("customer-pane").WithLayoutGroup(fluidui.Transition{Duration: .24})
 	card.Widget.Surface = &fluidui.SurfaceStyle{Radius: 4, Fill: fluidui.Paint{Color: color.NRGBA{R: 190, A: 255}}}
 	editor := New("inspector", Options{})
-	tree := fluidui.NewFlex("user-layout", fluidui.FlexStyle{}, card, editor.Element().WithFlex(fluidui.FlexStyle{Width: fluidui.Px(300), NoShrink: true}))
+	tree := fluidui.NewFlex(fluidui.FlexStyle{}, card, editor.Element().WithFlex(fluidui.FlexStyle{Width: fluidui.Px(300), NoShrink: true})).ID("user-layout")
 	if err := app.AddTree(tree); err != nil {
 		t.Fatal(err)
 	}
@@ -84,7 +84,7 @@ func TestRefreshTracksInsertRemoveAndReusedIDs(t *testing.T) {
 	if err := app.RemoveTree(input.Widget.ID); err != nil {
 		t.Fatal(err)
 	}
-	replacement := fluidui.NewButton(input.Widget.ID, "Replacement", fluidui.ButtonProps{}).WithLayoutGroup(fluidui.Transition{Duration: .7})
+	replacement := fluidui.NewButton("Replacement", fluidui.ButtonProps{}).ID(input.Widget.ID).WithLayoutGroup(fluidui.Transition{Duration: .7})
 	if err := app.AddChildTree(card.Widget.ID, replacement); err != nil {
 		t.Fatal(err)
 	}
@@ -100,7 +100,7 @@ func TestRefreshTracksInsertRemoveAndReusedIDs(t *testing.T) {
 	if replacement.Widget.LayoutGroup.Duration != .7 {
 		t.Fatal("replacement reset used original removed widget settings")
 	}
-	added := fluidui.NewButton("new-report", "Report", fluidui.ButtonProps{})
+	added := fluidui.NewButton("Report", fluidui.ButtonProps{}).ID("new-report")
 	if err := app.AddChildTree(card.Widget.ID, added); err != nil {
 		t.Fatal(err)
 	}
@@ -246,7 +246,7 @@ func TestFailedAttachKeepsBindingAndNewAttachDropsOldState(t *testing.T) {
 		t.Fatal("failed attachment changed current binding")
 	}
 	replacement := fluidui.NewUI()
-	other := fluidui.NewFlex(card.Widget.ID, fluidui.FlexStyle{}).WithLayoutGroup(fluidui.Transition{Duration: .8})
+	other := fluidui.NewFlex(fluidui.FlexStyle{}).ID(card.Widget.ID).WithLayoutGroup(fluidui.Transition{Duration: .8})
 	if err := replacement.AddTree(other); err != nil {
 		t.Fatal(err)
 	}
@@ -300,7 +300,7 @@ func (p *shaderAmountProbe) Compose(_ fluidui.Rect, composition fluidui.Composit
 
 func TestPixelateEditorAmountReachesCompositionShader(t *testing.T) {
 	app := fluidui.NewUI()
-	target := fluidui.NewFlex("arbitrary-shader-target", fluidui.FlexStyle{})
+	target := fluidui.NewFlex(fluidui.FlexStyle{}).ID("arbitrary-shader-target")
 	if err := app.AddTree(target); err != nil {
 		t.Fatal(err)
 	}

@@ -145,10 +145,10 @@ func TestOneAddressServesEveryWindow(t *testing.T) {
 	second, stopSecond := attach(t, windows, "Settings", nil)
 	address := windows.Address().String()
 	firstView, secondView := fluidui.NewUI(), fluidui.NewUI()
-	if err := firstView.AddTree(fluidui.Button("main-button", "Main")); err != nil {
+	if err := firstView.AddTree(fluidui.Button("Main").ID("main-button")); err != nil {
 		t.Fatal(err)
 	}
-	if err := secondView.AddTree(fluidui.Button("settings-button", "Settings")); err != nil {
+	if err := secondView.AddTree(fluidui.Button("Settings").ID("settings-button")); err != nil {
 		t.Fatal(err)
 	}
 	pump(t, first, firstView)

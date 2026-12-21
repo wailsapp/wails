@@ -7,7 +7,7 @@ import (
 
 func ExampleUI_BeginTextInput() {
 	app := fluidui.NewUI()
-	field := fluidui.NewInput("name", fluidui.InputProps{Value: "Hello "}).WithBounds(fluidui.Rect{W: 240, H: 36})
+	field := fluidui.NewInput(fluidui.InputProps{Value: "Hello "}).ID("name").WithBounds(fluidui.Rect{W: 240, H: 36})
 	if err := app.AddTree(field); err != nil {
 		panic(err)
 	}

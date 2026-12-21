@@ -10,7 +10,7 @@ import (
 func dockFixture(t *testing.T) *DockWorkspace {
 	t.Helper()
 	w, err := NewDockWorkspace([]DockPanel{
-		{ID: "editor", Content: Input("editor-text").Value("retained")},
+		{ID: "editor", Content: idInput("editor-text").Value("retained")},
 		{ID: "preview"}, {ID: "files", Unclosable: true}, {ID: "console"},
 	}, DockLayout{Version: 1, Root: &DockNode{ID: "root", Axis: DockHorizontal, Ratio: .25,
 		First: &DockNode{ID: "tools", Tabs: []string{"files"}, Active: "files"},

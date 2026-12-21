@@ -122,7 +122,7 @@ func NewRichText(id, text string, props RichTextProps, spans ...RichTextSpan) fl
 
 	// Typography owns the intrinsic, wrapped height and the accessible text
 	// leaf. PaintControl replaces only the glyph painting with the styled runs.
-	e := fluidui.NewTypography(id, text, fluidui.TypographyProps{Style: fluidui.MutedText})
+	e := fluidui.NewTypography(text, fluidui.TypographyProps{Style: fluidui.MutedText}).ID(id)
 	e.Widget.PaintControl = rt.paintControl
 	e.Widget.OnPointer = rt.pointer
 	e.Widget.OnKey = rt.key

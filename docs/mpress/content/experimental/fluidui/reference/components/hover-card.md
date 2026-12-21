@@ -17,11 +17,11 @@ anywhere a window's tree takes one.
 
 ```go
 func hoverCardExample() fluidui.Element {
-	return fluidui.NewFlex("hover-card-example", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-		fluidui.NewText("by", "Released by", fluidui.TextProps{}),
-		fluidui.NewButton("author", "@wails", fluidui.ButtonProps{Variant: fluidui.Link}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+		fluidui.NewText("Released by", fluidui.TextProps{}),
+		fluidui.NewButton("@wails", fluidui.ButtonProps{Variant: fluidui.Link}).ID("author"),
 		// The card opens when the pointer rests on the anchor, and closes when it leaves.
-		fluidui.NewHoverCard("author-card", fluidui.HoverCardProps{
+		fluidui.NewHoverCard(fluidui.HoverCardProps{
 			Title:       "The Wails team",
 			Description: "Build desktop apps in Go with a native look. Joined March 2019.",
 			Options:     fluidui.HoverCardOptions{AnchorID: "author"},
@@ -34,7 +34,7 @@ func hoverCardExample() fluidui.Element {
 ### NewHoverCard
 
 ```go
-func NewHoverCard(id string, props HoverCardProps, children ...Element) Element
+func NewHoverCard(props HoverCardProps, children ...Element) Element
 ```
 
 ### HoverCardProps

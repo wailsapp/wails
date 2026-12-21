@@ -18,6 +18,9 @@ import (
 // has the focus. CmdOrCtrl is Command on macOS and Control elsewhere.
 const shortcut = "CmdOrCtrl+Shift+Space"
 
+// commandList is the command list's ID: the window focuses its search field when it opens.
+const commandList = "commands"
+
 func main() {
 	keys := "Ctrl+Shift+Space"
 	if runtime.GOOS == "darwin" {
@@ -64,8 +67,8 @@ func main() {
 
 	var focusOnce sync.Once
 	content := func() fluidui.Element {
-		return fluidui.FlexColumn("root",
-			fluidui.NewCommand("commands", fluidui.CommandProps{
+		return fluidui.FlexColumn(
+			fluidui.NewCommand(fluidui.CommandProps{
 				Options: fluidui.CommandOptions{
 					Placeholder: "Type a command",
 					EmptyText:   "No command matches.",
@@ -81,15 +84,15 @@ func main() {
 					},
 				},
 				OnSelect: func(selection fluidui.CommandSelection) { run(selection.ID) },
-			}).Grow(1).WithBeforeLayout(func(u *fluidui.UI, _ *fluidui.Widget) {
+			}).ID(commandList).Grow(1).WithBeforeLayout(func(u *fluidui.UI, _ *fluidui.Widget) {
 				// Typing goes to the search field from the start.
-				focusOnce.Do(func() { _ = u.Focus("commands::input") })
+				focusOnce.Do(func() { _ = u.Focus(commandList + "::input") })
 			}),
-			fluidui.Text("said", "").BindText(said).Muted().FontSize(12).Padding(0, 12),
+			fluidui.Text("").BindText(said).Muted().FontSize(12).Padding(0, 12),
 		).Padding(8).Gap(8).Fill().WindowDrag()
 	}
 
-	launcher := app.Window.NewFluidWindow(application.FluidWindowOptions{
+	launcher := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Name: "launcher", Title: "{{.ProjectName}}", Width: 560, Height: 360,
 		Frameless: true, AlwaysOnTop: true, DisableResize: true,
 		KeyBindings: map[string]func(application.Window){"escape": func(w application.Window) {

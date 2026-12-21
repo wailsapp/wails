@@ -29,7 +29,7 @@ func dockSplits(node *DockNode) []*DockNode {
 func (v *dockView) controlID(node, kind string) string { return v.groupID(node) + "::" + kind }
 
 func (v *dockView) geometryControl(node, kind, text string) Element {
-	e := Button(v.controlID(node, kind), text).Variant(Ghost).WithFlex(FlexStyle{Position: Absolute, Order: 10})
+	e := idButton(v.controlID(node, kind), text).Variant(Ghost).WithFlex(FlexStyle{Position: Absolute, Order: 10})
 	w := e.Widget
 	if v.chrome != nil {
 		w.PaintControl = v.chrome.Control
@@ -306,7 +306,7 @@ func (v *dockView) layoutTabClose(trigger *Widget) {
 // newTabButton is the "+" control. It lives in the tab list at the lowest
 // paint order, so it tucks behind the tabs it overlaps.
 func (v *dockView) newTabButton(node string) Element {
-	e := Button(v.controlID(node, "add"), "+").Variant(Ghost).OnClick(func() { v.chrome.NewTab(node) }).WithFlex(FlexStyle{Position: Absolute, Order: -1})
+	e := idButton(v.controlID(node, "add"), "+").Variant(Ghost).OnClick(func() { v.chrome.NewTab(node) }).WithFlex(FlexStyle{Position: Absolute, Order: -1})
 	e.Widget.PaintControl = v.chrome.Control
 	e.Widget.Tooltip = "New tab"
 	e.Widget.component = &componentHooks{headerControl: true}
@@ -316,7 +316,7 @@ func (v *dockView) newTabButton(node string) Element {
 
 // tabCloseButton builds the per-tab close control for a closable panel.
 func (v *dockView) tabCloseButton(triggerID, panel string, closable bool) Element {
-	e := Button(triggerID+"::tabx", "×").Variant(Ghost).OnClick(func() {
+	e := idButton(triggerID+"::tabx", "×").Variant(Ghost).OnClick(func() {
 		if err := v.workspace.Close(panel); err != nil {
 			v.ui.emit(v.root, DockError, err)
 		}

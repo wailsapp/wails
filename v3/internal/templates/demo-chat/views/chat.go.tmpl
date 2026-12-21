@@ -49,10 +49,10 @@ func (c *Chat) Load() error {
 // Conversation is the go-element in the view. A fluidui.MessageScroller keeps your place
 // as messages arrive, and follows the newest while you are at the bottom.
 func (c *Chat) Conversation() fluidui.Element {
-	return fluidui.NewMessageScroller("messages", fluidui.MessageScrollerOptions{
+	return fluidui.NewMessageScroller(fluidui.MessageScrollerOptions{
 		Follow: true, Gap: 14, Padding: fluidui.Edges{Top: 16, Right: 18, Bottom: 16, Left: 18},
 		Flex: &fluidui.FlexStyle{Width: fluidui.Percent(100), Grow: 1, Basis: fluidui.Px(0)},
-	}).Into(&c.scroller)
+	}).ID("messages").Into(&c.scroller)
 }
 
 // Send is the form: it runs for Enter and for the send button.
@@ -112,8 +112,8 @@ func (c *Chat) say(side int, text string) *fluidui.Property[string] {
 func bubble(id string, side int, text *fluidui.Property[string]) fluidui.Element {
 	// A Text wraps at the width it is given, so the bubble hugs a short message and
 	// a long one wraps inside its 78%.
-	body := fluidui.Card(id+"-bubble", fluidui.Text(id+"-text", "").BindText(text)).Padding(10, 14).MaxWidth(fluidui.Percent(78))
-	row := fluidui.FlexRow(id).Width(fluidui.Percent(100))
+	body := fluidui.Card(fluidui.Text("").ID(id+"-text").BindText(text)).ID(id+"-bubble").Padding(10, 14).MaxWidth(fluidui.Percent(78))
+	row := fluidui.FlexRow().ID(id).Width(fluidui.Percent(100))
 	if side == person {
 		body = body.Background(fluidui.Paint{Theme: fluidui.ColorAccent})
 		row = row.Justify(fluidui.JustifyEnd)

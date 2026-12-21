@@ -22,7 +22,7 @@ var metrics = fluidui.Metrics{
 }
 
 func NewButton(id, text string, props fluidui.ButtonProps) fluidui.Element {
-	return control(fluidui.NewButton(id, text, props), ButtonHeight)
+	return control(fluidui.NewButton(text, props).ID(id), ButtonHeight)
 }
 
 func NewPillButton(id, text string, props fluidui.ButtonProps) fluidui.Element {
@@ -50,47 +50,47 @@ func NewIcon(id string, glyph lucide.Icon) fluidui.Element {
 }
 
 func NewToggle(id, text string, props fluidui.ToggleProps) fluidui.Element {
-	return control(fluidui.NewToggle(id, text, props), ButtonHeight)
+	return control(fluidui.NewToggle(text, props).ID(id), ButtonHeight)
 }
 
 func NewInput(id string, props fluidui.InputProps) fluidui.Element {
-	e := fluidui.NewInput(id, props).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(ControlHeight), NoShrink: true})
+	e := fluidui.NewInput(props).ID(id).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(ControlHeight), NoShrink: true})
 	e.Widget.PaintFrame = paintFrame
 	e.Widget.Size = 13
 	return e
 }
 
 func NewTextarea(id string, props fluidui.TextareaProps) fluidui.Element {
-	e := fluidui.NewTextarea(id, props).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(metrics.TextareaHeight), NoShrink: true})
+	e := fluidui.NewTextarea(props).ID(id).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(metrics.TextareaHeight), NoShrink: true})
 	e.Widget.PaintFrame = paintFrame
 	e.Widget.Size = 13
 	return e
 }
 
 func NewSelect(id string, props fluidui.SelectProps) fluidui.Element {
-	e := control(fluidui.NewSelect(id, props), ControlHeight)
+	e := control(fluidui.NewSelect(props).ID(id), ControlHeight)
 	e.Widget.Size = 12
 	return e
 }
 
 func NewDropdownMenu(id, text string, props fluidui.DropdownMenuProps) fluidui.Element {
-	e := control(fluidui.NewDropdownMenu(id, text, props), ButtonHeight)
+	e := control(fluidui.NewDropdownMenu(text, props).ID(id), ButtonHeight)
 	e.Widget.Size = 12
 	return e
 }
 
 func NewCheckbox(id string, props fluidui.CheckboxProps) fluidui.Element {
-	e := control(fluidui.NewCheckbox(id, props), metrics.CheckboxSize)
+	e := control(fluidui.NewCheckbox(props).ID(id), metrics.CheckboxSize)
 	return e.WithFlex(fluidui.FlexStyle{Width: fluidui.Px(metrics.CheckboxSize), Height: fluidui.Px(metrics.CheckboxSize), NoShrink: true})
 }
 
 func NewSwitch(id string, props fluidui.SwitchProps) fluidui.Element {
-	e := control(fluidui.NewSwitch(id, props), metrics.SwitchHeight)
+	e := control(fluidui.NewSwitch(props).ID(id), metrics.SwitchHeight)
 	return e.WithFlex(fluidui.FlexStyle{Width: fluidui.Px(metrics.SwitchWidth), Height: fluidui.Px(metrics.SwitchHeight), NoShrink: true})
 }
 
 func NewRadioGroup(id string, props fluidui.RadioGroupProps) fluidui.Element {
-	e := fluidui.NewRadioGroup(id, props)
+	e := fluidui.NewRadioGroup(props).ID(id)
 	e.Widget.Flex.Gap = 9
 	for _, row := range e.Children {
 		radio := row.Children[0].Widget
@@ -103,15 +103,15 @@ func NewRadioGroup(id string, props fluidui.RadioGroupProps) fluidui.Element {
 }
 
 func NewSlider(id string, props fluidui.SliderProps) fluidui.Element {
-	return control(fluidui.NewSlider(id, props), metrics.SliderHeight)
+	return control(fluidui.NewSlider(props).ID(id), metrics.SliderHeight)
 }
 
 func NewProgress(id string, value float64) fluidui.Element {
-	return control(fluidui.NewProgress(id, value), metrics.ProgressHeight)
+	return control(fluidui.NewProgress(value).ID(id), metrics.ProgressHeight)
 }
 
 func NewProgressRing(id string, value float64) fluidui.Element {
-	e := fluidui.NewProgress(id, value).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(66), Height: fluidui.Px(66), NoShrink: true})
+	e := fluidui.NewProgress(value).ID(id).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(66), Height: fluidui.Px(66), NoShrink: true})
 	e.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, _ fluidui.ControlState) bool {
 		w.Text = fmt.Sprintf("%.0f%%", max(0, min(1, w.Value))*100)
 		paintRing(r, w)
@@ -121,16 +121,16 @@ func NewProgressRing(id string, value float64) fluidui.Element {
 }
 
 func NewBadge(id, text string, variant fluidui.Variant) fluidui.Element {
-	return control(fluidui.NewBadge(id, text, variant), metrics.BadgeHeight)
+	return control(fluidui.NewBadge(text, variant).ID(id), metrics.BadgeHeight)
 }
 
 func NewAvatar(id string, props fluidui.AvatarProps) fluidui.Element {
-	return fluidui.NewAvatar(id, props)
+	return fluidui.NewAvatar(props).ID(id)
 }
 
 func NewTabs(id string, props fluidui.TabsProps) fluidui.Element {
 	props.Variant = fluidui.Default
-	return skinTabs(fluidui.NewTabs(id, props), props.Orientation)
+	return skinTabs(fluidui.NewTabs(props).ID(id), props.Orientation)
 }
 func skinTabs(e fluidui.Element, orientation fluidui.TabsOrientation) fluidui.Element {
 	list := &e.Children[0]
@@ -147,7 +147,7 @@ func skinTabs(e fluidui.Element, orientation fluidui.TabsOrientation) fluidui.El
 }
 
 func NewScrollArea(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewScrollArea(id, fluidui.ScrollAreaProps{}, children...)
+	return fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, children...).ID(id)
 }
 
 func NewText(id, text string) fluidui.Element { return textAt(id, text, 13, 400, false) }
@@ -157,7 +157,7 @@ func NewHeading(id, text string) fluidui.Element { return textAt(id, text, 13, 5
 func NewCaption(id, text string) fluidui.Element { return textAt(id, text, 12, 400, true) }
 
 func textAt(id, text string, size float64, weight int, muted bool) fluidui.Element {
-	e := fluidui.NewText(id, text, fluidui.TextProps{Size: size, Weight: weight})
+	e := fluidui.NewText(text, fluidui.TextProps{Size: size, Weight: weight}).ID(id)
 	if muted {
 		e.Widget.Variant = fluidui.Secondary
 	}
@@ -189,7 +189,7 @@ func NewCard(id string, layout *fluidui.FlexStyle, children ...fluidui.Element) 
 	if layout != nil {
 		style = *layout
 	}
-	e := fluidui.NewFlex(id, style, children...)
+	e := fluidui.NewFlex(style, children...).ID(id)
 	e.Widget.Paint = paintPanel
 	return e
 }
@@ -204,7 +204,7 @@ func NewSearchBar(id string, props fluidui.InputProps) fluidui.Element {
 	field.Widget.Size = 12
 	icon := NewIcon(id+"::icon", lucide.Search)
 	icon.Widget.IconOptions.Color = Dark().MutedForeground
-	group := fluidui.NewInputGroup(id, field, fluidui.NewInputGroupAddon(id+"::leading", fluidui.InputGroupAddonOptions{}, icon))
+	group := fluidui.NewInputGroup(field, fluidui.NewInputGroupAddon(fluidui.InputGroupAddonOptions{}, icon).ID(id+"::leading")).ID(id)
 	group.Widget.Disabled = props.Disabled
 	group.Widget.PaintFrame = paintFrame
 	return group.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(34), MinWidth: fluidui.Px(0), NoShrink: true})
@@ -222,7 +222,7 @@ func NewClearableInput(id string, props fluidui.InputProps) fluidui.Element {
 		}
 	}}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(24), Height: fluidui.Px(24), NoShrink: true})
 	// Input group children keep the editor's selection and IME path borderless.
-	group := fluidui.NewInputGroup(id, field, fluidui.NewInputGroupAddon(id+"::trailing", fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd}, clear))
+	group := fluidui.NewInputGroup(field, fluidui.NewInputGroupAddon(fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd}, clear).ID(id+"::trailing")).ID(id)
 	group.Widget.Disabled = props.Disabled
 	group.Widget.PaintFrame = paintFrame
 	return group.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(36), NoShrink: true})

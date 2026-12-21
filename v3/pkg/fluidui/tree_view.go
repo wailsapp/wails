@@ -102,12 +102,17 @@ type TreeView struct {
 }
 
 func (ui *UI) AddTreeView(options TreeViewOptions) (*TreeView, error) {
-	return addMounted[*TreeView](ui, NewTreeView(options.ID, options))
+	return addMounted[*TreeView](ui, idNewTreeView(options.ID, options))
 }
 
 // NewTreeView is an expandable tree. Options.ID is replaced by id. Use Into to
 // reach its *TreeView.
-func NewTreeView(id string, options TreeViewOptions) Element {
+func NewTreeView(options TreeViewOptions) Element {
+	return idNewTreeView(placeholderID(), options)
+}
+
+// idNewTreeView is NewTreeView with the ID it is given.
+func idNewTreeView(id string, options TreeViewOptions) Element {
 	height := options.RowHeight
 	if height == 0 {
 		height = 30
@@ -143,9 +148,9 @@ func NewTreeView(id string, options TreeViewOptions) Element {
 		t.selected, t.focused = options.Selected, options.Selected
 		t.expandAncestors(options.Selected)
 	}
-	content := NewCustom(id+"::rows", t.paint)
+	content := idNewCustom(id+"::rows", t.paint)
 	t.content = content.Widget
-	root := ScrollArea(id, content)
+	root := idScrollArea(id, content)
 	t.root = root.Widget
 	t.root.StateProvider = t
 	t.root.Parent = options.Parent

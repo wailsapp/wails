@@ -61,13 +61,13 @@ func TestCalendarVariantsMatchBrowser(t *testing.T) {
 func checkCalendarVariant(t *testing.T, f calendarVariantFixture, want calendarVariantState) {
 	t.Helper()
 	ui := NewUI()
-	calendar := NewCalendar("calendar", CalendarProps{Options: f.options(t)})
+	calendar := idNewCalendar("calendar", CalendarProps{Options: f.options(t)})
 	width, _ := calendarSize(calendar.Widget)
 	if f.Width > 0 {
 		width = f.Width
 	}
 	calendar = calendar.Width(Px(width)).NoShrink()
-	root := NewDirection("dir", f.Direction, calendar).WithBounds(Rect{X: 20, Y: 30}).WithFlex(FlexStyle{Direction: Column, Width: Px(width), Height: Px(500)})
+	root := idNewDirection("dir", f.Direction, calendar).WithBounds(Rect{X: 20, Y: 30}).WithFlex(FlexStyle{Direction: Column, Width: Px(width), Height: Px(500)})
 	if err := ui.AddTree(root); err != nil {
 		t.Fatal(err)
 	}
@@ -119,7 +119,7 @@ func checkCalendarVariant(t *testing.T, f calendarVariantFixture, want calendarV
 
 func TestCalendarVariantValidationAndFormatters(t *testing.T) {
 	for _, options := range []CalendarOptions{{CellSize: -1}, {CellSize: 513}, {CellSize: math.Inf(1)}, {CellSize: math.NaN()}, {FirstWeekContainsDate: -1}, {FirstWeekContainsDate: 8}} {
-		if err := NewUI().AddTree(NewCalendar("bad", CalendarProps{Options: options})); err == nil {
+		if err := NewUI().AddTree(idNewCalendar("bad", CalendarProps{Options: options})); err == nil {
 			t.Fatalf("accepted invalid calendar: %+v", options)
 		}
 	}

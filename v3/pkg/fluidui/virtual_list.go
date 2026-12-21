@@ -65,12 +65,17 @@ type VirtualList struct {
 }
 
 func (ui *UI) AddVirtualList(o VirtualListOptions) (*VirtualList, error) {
-	return addMounted[*VirtualList](ui, NewVirtualList(o.ID, o))
+	return addMounted[*VirtualList](ui, idNewVirtualList(o.ID, o))
 }
 
 // NewVirtualList paints only the visible rows of a long list. Options.ID is
 // replaced by id. Use Into to reach its *VirtualList.
-func NewVirtualList(id string, o VirtualListOptions) Element {
+func NewVirtualList(o VirtualListOptions) Element {
+	return idNewVirtualList(placeholderID(), o)
+}
+
+// idNewVirtualList is NewVirtualList with the ID it is given.
+func idNewVirtualList(id string, o VirtualListOptions) Element {
 	height := o.RowHeight
 	if height == 0 {
 		height = 22
@@ -83,9 +88,9 @@ func NewVirtualList(id string, o VirtualListOptions) Element {
 	}
 	l := &VirtualList{accessibleLabel: o.AccessibleLabel, ui: unmounted, count: o.Count, baseRowHeight: height, fixedRowHeight: o.FixedRowHeight, selected: -1, hovered: -1, focused: -1, lastPressRow: -1,
 		paint: o.Paint, background: o.Background, onSelect: o.OnSelect, onActivate: o.OnActivate, onHover: o.OnHover, onKey: o.OnKey, onPress: o.OnPress, family: o.FontFamily}
-	content := NewCustom(id+"::rows", l.paintRows)
+	content := idNewCustom(id+"::rows", l.paintRows)
 	l.content = content.Widget
-	root := ScrollArea(id, content)
+	root := idScrollArea(id, content)
 	l.root = root.Widget
 	l.root.StateProvider = l
 	l.root.Parent = o.Parent

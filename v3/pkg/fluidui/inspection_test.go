@@ -7,8 +7,8 @@ import (
 
 func TestInspectionReportsDetachedGeometryAndAuthoredSource(t *testing.T) {
 	ui := NewUI()
-	button := NewButton("action", "", ButtonProps{}).WithFlex(FlexStyle{Width: Px(80), Height: Px(32)}).AtSource()
-	root := NewFlex("root", FlexStyle{Direction: Column, Padding: AllEdges(12)}, button)
+	button := idNewButton("action", "", ButtonProps{}).WithFlex(FlexStyle{Width: Px(80), Height: Px(32)}).AtSource()
+	root := idNewFlex("root", FlexStyle{Direction: Column, Padding: AllEdges(12)}, button)
 	if err := ui.AddTree(root); err != nil {
 		t.Fatal(err)
 	}
@@ -57,7 +57,7 @@ func TestInspectionNeverUsesPasswordValueAsName(t *testing.T) {
 
 func TestInspectionSourceIdentifiesAuthoredAncestor(t *testing.T) {
 	app := NewUI()
-	root := NewFlex("authored", FlexStyle{}, NewButton("generated-child", "OK", ButtonProps{})).AtSource()
+	root := idNewFlex("authored", FlexStyle{}, idNewButton("generated-child", "OK", ButtonProps{})).AtSource()
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

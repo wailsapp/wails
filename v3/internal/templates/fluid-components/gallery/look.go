@@ -19,7 +19,7 @@ func Theme(dark bool) fluidui.Theme {
 // studioText is a single line of text at a size and weight, muted or not, that shortens
 // with an ellipsis rather than wrapping.
 func studioText(id, text string, size float64, weight int, muted bool) fluidui.Element {
-	e := fluidui.NewText(id, text, fluidui.TextProps{Size: size, Weight: weight}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(size + 7), NoShrink: true})
+	e := fluidui.NewText(text, fluidui.TextProps{Size: size, Weight: weight}).ID(id).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(size + 7), NoShrink: true})
 	e.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
 		ink := r.Theme.Foreground
 		if muted {
@@ -65,7 +65,7 @@ func studyField(id, label string, control fluidui.Element) fluidui.Element {
 func studySection(id, title, description string, children ...fluidui.Element) fluidui.Element {
 	body := []fluidui.Element{studioText(id+"-title", title, 16, 600, false), studioText(id+"-description", description, 12, 400, true).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(20), NoShrink: true, Margin: fluidui.Edges{Bottom: 6}})}
 	body = append(body, children...)
-	e := fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 6}, body...)
+	e := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 6}, body...).ID(id)
 	e.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 8, r.Theme.Card)
 		r.Border(b, 8, 1, r.Theme.Border)
@@ -75,10 +75,10 @@ func studySection(id, title, description string, children ...fluidui.Element) fl
 
 // workspaceBody is the content of a docked panel: a padded column filling it.
 func workspaceBody(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100), Gap: 10, Padding: fluidui.AllEdges(14)}, children...)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100), Gap: 10, Padding: fluidui.AllEdges(14)}, children...).ID(id)
 }
 
 // inspectorField is a control with a small muted label above it.
 func inspectorField(id, label string, control fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6}, studioText(id+"-label", label, 12, 400, true), control)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6}, studioText(id+"-label", label, 12, 400, true), control).ID(id)
 }

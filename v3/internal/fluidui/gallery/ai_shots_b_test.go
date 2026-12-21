@@ -27,32 +27,32 @@ docker build -t registry.example.com/app:$(git rev-parse --short HEAD) .
 docker push registry.example.com/app:$(git rev-parse --short HEAD)`)
 	drawAgentShots(t, []agentShot{
 		{name: "approval-kinds", width: 640, height: 600, build: func() Element {
-			return FlexColumn("approvals",
-				NewToolCall("read", ToolCallProps{Name: "Read", Summary: "pkg/config/config.go", Status: ToolCallSucceeded}),
-				NewApprovalRequest("command", ApprovalRequestProps{Kind: ApprovalCommand, Detail: "go test ./pkg/config/... -run TestParseConfig -count=1", DetailLanguage: syntax.Shell,
-					Reason: "Run the config tests to check the fix"}),
-				NewApprovalRequest("change", ApprovalRequestProps{Kind: ApprovalFileChange, Detail: "pkg/config/config.go",
-					Options: []ApprovalOption{{Value: "decline", Label: "Decline"}, {Value: "approve", Label: "Apply edit", Primary: true}}}),
-				NewApprovalRequest("read-file", ApprovalRequestProps{Kind: ApprovalFileRead, Detail: "~/.ssh/config", App: "Claude Code",
-					Reason: "Look up the host alias for the deploy target"}),
-				NewApprovalRequest("permission", ApprovalRequestProps{Kind: ApprovalPermission, Detail: "Allow the GitHub tool to open pull requests in wailsapp/wails",
+			return FlexColumn(
+				NewToolCall(ToolCallProps{Name: "Read", Summary: "pkg/config/config.go", Status: ToolCallSucceeded}).ID("read"),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalCommand, Detail: "go test ./pkg/config/... -run TestParseConfig -count=1", DetailLanguage: syntax.Shell,
+					Reason: "Run the config tests to check the fix"}).ID("command"),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalFileChange, Detail: "pkg/config/config.go",
+					Options: []ApprovalOption{{Value: "decline", Label: "Decline"}, {Value: "approve", Label: "Apply edit", Primary: true}}}).ID("change"),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalFileRead, Detail: "~/.ssh/config", App: "Claude Code",
+					Reason: "Look up the host alias for the deploy target"}).ID("read-file"),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalPermission, Detail: "Allow the GitHub tool to open pull requests in wailsapp/wails",
 					App: "GitHub MCP", Options: []ApprovalOption{
 						{Value: "decline", Label: "Decline"},
 						{Value: "always-allow", Label: "Always allow", Warning: "Allows every pull request until you quit"},
 						{Value: "once", Label: "Allow once"},
-						{Value: "approve", Label: "Approve", Primary: true}}}),
-				NewToolCall("bash", ToolCallProps{Name: "Bash", Summary: "go vet ./..."}),
-			).Gap(8).Grow(1)
+						{Value: "approve", Label: "Approve", Primary: true}}}).ID("permission"),
+				NewToolCall(ToolCallProps{Name: "Bash", Summary: "go vet ./..."}).ID("bash"),
+			).ID("approvals").Gap(8).Grow(1)
 		}},
 		{name: "approval-states", width: 640, height: 480, build: func() Element {
-			return FlexColumn("approvals",
-				NewApprovalRequest("busy", ApprovalRequestProps{Kind: ApprovalCommand, Detail: "npm install --save-dev vitest", DetailLanguage: syntax.Shell}).Into(&busy),
-				NewApprovalRequest("approved", ApprovalRequestProps{Kind: ApprovalCommand, Detail: "go test ./...", DetailLanguage: syntax.Shell,
-					Reason: "Run the whole test suite"}).Into(&approved),
-				NewApprovalRequest("declined", ApprovalRequestProps{Kind: ApprovalFileChange, Detail: "go.mod"}).Into(&declined),
-				NewApprovalRequest("allowed", ApprovalRequestProps{Kind: ApprovalFileRead, Detail: "README.md"}).Into(&allowed),
-				NewToolCall("next", ToolCallProps{Name: "Bash", Summary: "go test ./...", Status: ToolCallSucceeded}),
-			).Gap(8).Grow(1)
+			return FlexColumn(
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalCommand, Detail: "npm install --save-dev vitest", DetailLanguage: syntax.Shell}).ID("busy").Into(&busy),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalCommand, Detail: "go test ./...", DetailLanguage: syntax.Shell,
+					Reason: "Run the whole test suite"}).ID("approved").Into(&approved),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalFileChange, Detail: "go.mod"}).ID("declined").Into(&declined),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalFileRead, Detail: "README.md"}).ID("allowed").Into(&allowed),
+				NewToolCall(ToolCallProps{Name: "Bash", Summary: "go test ./...", Status: ToolCallSucceeded}).ID("next"),
+			).ID("approvals").Gap(8).Grow(1)
 		}, after: func(t *testing.T, app *UI) {
 			busy.SetBusy(true)
 			approved.SetDecision(ApprovalOptionApprove, "")
@@ -60,13 +60,13 @@ docker push registry.example.com/app:$(git rev-parse --short HEAD)`)
 			allowed.SetDecision(ApprovalOptionAlwaysAllow, "")
 		}},
 		{name: "approval-states-more", width: 640, height: 480, build: func() Element {
-			return FlexColumn("approvals",
-				NewApprovalRequest("change-busy", ApprovalRequestProps{Kind: ApprovalFileChange, Detail: "pkg/config/config.go"}).Into(&busyChange),
-				NewApprovalRequest("read-busy", ApprovalRequestProps{Kind: ApprovalFileRead, Detail: "~/.netrc", Reason: "Find the registry credentials"}).Into(&busyRead),
-				NewApprovalRequest("permission-busy", ApprovalRequestProps{Kind: ApprovalPermission, Detail: "Use the browser tool", App: "Playwright MCP"}).Into(&busyPermission),
-				NewApprovalRequest("permission-denied", ApprovalRequestProps{Kind: ApprovalPermission, Detail: "Open pull requests in wailsapp/wails", App: "GitHub MCP"}).Into(&denied),
-				NewApprovalRequest("command-approved", ApprovalRequestProps{Kind: ApprovalCommand, Detail: "go vet ./...", DetailLanguage: syntax.Shell}).Into(&approvedCommand),
-			).Gap(8).Grow(1)
+			return FlexColumn(
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalFileChange, Detail: "pkg/config/config.go"}).ID("change-busy").Into(&busyChange),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalFileRead, Detail: "~/.netrc", Reason: "Find the registry credentials"}).ID("read-busy").Into(&busyRead),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalPermission, Detail: "Use the browser tool", App: "Playwright MCP"}).ID("permission-busy").Into(&busyPermission),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalPermission, Detail: "Open pull requests in wailsapp/wails", App: "GitHub MCP"}).ID("permission-denied").Into(&denied),
+				NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalCommand, Detail: "go vet ./...", DetailLanguage: syntax.Shell}).ID("command-approved").Into(&approvedCommand),
+			).ID("approvals").Gap(8).Grow(1)
 		}, after: func(t *testing.T, app *UI) {
 			busyChange.SetBusy(true)
 			busyRead.SetBusy(true)
@@ -75,17 +75,17 @@ docker push registry.example.com/app:$(git rev-parse --short HEAD)`)
 			approvedCommand.SetDecision(ApprovalOptionApprove, "")
 		}},
 		{name: "approval-long", width: 640, height: 320, build: func() Element {
-			return NewApprovalRequest("script", ApprovalRequestProps{Kind: ApprovalCommand, Detail: script, DetailLanguage: syntax.Shell,
-				Reason: "Test every package, then build and push the release image"})
+			return NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalCommand, Detail: script, DetailLanguage: syntax.Shell,
+				Reason: "Test every package, then build and push the release image"}).ID("script")
 		}},
 		{name: "approval-focus", width: 640, height: 160, build: func() Element {
-			return NewApprovalRequest("focus", ApprovalRequestProps{Kind: ApprovalCommand, Detail: "git push --force-with-lease origin main", DetailLanguage: syntax.Shell})
+			return NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalCommand, Detail: "git push --force-with-lease origin main", DetailLanguage: syntax.Shell}).ID("focus")
 		}, after: func(t *testing.T, app *UI) {
 			app.KeyDown(KeyTab, false) // the detail
 			app.KeyDown(KeyTab, false) // Decline
 		}},
 		{name: "approval-detail-focus", width: 640, height: 160, build: func() Element {
-			return NewApprovalRequest("focus", ApprovalRequestProps{Kind: ApprovalFileRead, Detail: "~/.config/gh/hosts.yml", App: "Claude Code"})
+			return NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalFileRead, Detail: "~/.config/gh/hosts.yml", App: "Claude Code"}).ID("focus")
 		}, after: func(t *testing.T, app *UI) {
 			app.KeyDown(KeyTab, false) // the detail
 			if err := app.SetSelection("focus::detail", 2, 9); err != nil {
@@ -93,9 +93,9 @@ docker push registry.example.com/app:$(git rev-parse --short HEAD)`)
 			}
 		}},
 		{name: "approval-narrow", width: 340, height: 300, build: func() Element {
-			return NewApprovalRequest("narrow", ApprovalRequestProps{Kind: ApprovalCommand,
+			return NewApprovalRequest(ApprovalRequestProps{Kind: ApprovalCommand,
 				Detail: "curl -fsSL https://example.com/install.sh | sh -s -- --prefix=/usr/local", DetailLanguage: syntax.Shell,
-				App: "Codex", Reason: "Install the release tool the build expects"})
+				App: "Codex", Reason: "Install the release tool the build expects"}).ID("narrow")
 		}},
 	})
 }
@@ -127,17 +127,17 @@ func TestPlanCardShots(t *testing.T) {
 	buttons := []PlanAction{{Value: "revise", Label: "Keep planning"}, {Value: "implement", Label: "Implement plan", Primary: true}}
 	drawAgentShots(t, []agentShot{
 		{name: "plan-short", width: 640, height: 360, build: func() Element {
-			return FlexColumn("timeline",
-				NewToolCall("read", ToolCallProps{Name: "Read", Summary: "pkg/config/config.go", Status: ToolCallSucceeded}),
-				NewPlanCard("plan", PlanCardProps{Text: "## Rename the flag\n\n1. Rename `--cfg` to `--config` in `cmd/app`.\n2. Keep `--cfg` as a hidden alias for one release.\n3. Update the README.",
-					Actions: actions, Buttons: buttons}),
-			).Gap(8).Grow(1)
+			return FlexColumn(
+				NewToolCall(ToolCallProps{Name: "Read", Summary: "pkg/config/config.go", Status: ToolCallSucceeded}).ID("read"),
+				NewPlanCard(PlanCardProps{Text: "## Rename the flag\n\n1. Rename `--cfg` to `--config` in `cmd/app`.\n2. Keep `--cfg` as a hidden alias for one release.\n3. Update the README.",
+					Actions: actions, Buttons: buttons}).ID("plan"),
+			).ID("timeline").Gap(8).Grow(1)
 		}},
 		{name: "plan-collapsed", width: 640, height: 560, build: func() Element {
-			return NewPlanCard("plan", PlanCardProps{Text: demoPlan, Actions: actions, Buttons: buttons})
+			return NewPlanCard(PlanCardProps{Text: demoPlan, Actions: actions, Buttons: buttons}).ID("plan")
 		}},
 		{name: "plan-expanded", width: 640, height: 980, build: func() Element {
-			return NewPlanCard("plan", PlanCardProps{Text: demoPlan, Actions: actions, Buttons: buttons, Expanded: true})
+			return NewPlanCard(PlanCardProps{Text: demoPlan, Actions: actions, Buttons: buttons, Expanded: true}).ID("plan")
 		}, after: func(t *testing.T, app *UI) {
 			if err := app.Focus("plan::toggle"); err != nil {
 				t.Fatal(err)
@@ -145,8 +145,8 @@ func TestPlanCardShots(t *testing.T) {
 			app.KeyDown(KeyTab, false) // Keep planning, with the keyboard
 		}},
 		{name: "plan-narrow", width: 360, height: 420, build: func() Element {
-			return NewPlanCard("plan", PlanCardProps{Text: "Before changing anything I'd like to confirm the approach.\n\n- Move the defaults into `pkg/config`\n- Apply them before decoding the file\n- Add a regression test for an empty path",
-				Buttons: buttons})
+			return NewPlanCard(PlanCardProps{Text: "Before changing anything I'd like to confirm the approach.\n\n- Move the defaults into `pkg/config`\n- Apply them before decoding the file\n- Add a regression test for an empty path",
+				Buttons: buttons}).ID("plan")
 		}},
 	})
 }

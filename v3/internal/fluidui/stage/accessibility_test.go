@@ -36,8 +36,8 @@ func TestAccessibilityActionPublishesSettledBindingAndLayout(t *testing.T) {
 	defer scope.Dispose()
 	count := reactive.NewSignal(scope, 0)
 	view := fluidui.NewUI()
-	button := fluidui.NewButton("increment", "Increment", fluidui.ButtonProps{OnClick: func() { count.Set(count.Peek() + 1) }})
-	label := fluidui.NewText("count", "0", fluidui.TextProps{})
+	button := fluidui.NewButton("Increment", fluidui.ButtonProps{OnClick: func() { count.Set(count.Peek() + 1) }}).ID("increment")
+	label := fluidui.NewText("0", fluidui.TextProps{}).ID("count")
 	if err := view.AddTree(button, label); err != nil {
 		t.Fatal(err)
 	}

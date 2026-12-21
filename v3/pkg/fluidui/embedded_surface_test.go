@@ -11,7 +11,7 @@ func TestEmbeddedSurfaceInputOwnership(t *testing.T) {
 	var text string
 	var focused bool
 	var wheels, keys, clicks, removed int
-	host := NewEmbeddedSurface("html", EmbeddedSurfaceProps{
+	host := idNewEmbeddedSurface("html", EmbeddedSurfaceProps{
 		Pointer: func(e SurfacePointer) { events = append(events, e) },
 		Text:    func(s string, _ Modifiers) { text += s },
 		Key:     func(k Key, _ Modifiers) bool { keys++; return k != KeyTab },
@@ -25,7 +25,7 @@ func TestEmbeddedSurfaceInputOwnership(t *testing.T) {
 		},
 		Removed: func() { removed++ },
 	}).WithBounds(Rect{X: 20, Y: 30, W: 120, H: 100})
-	native := Button("native", "Native").OnClick(func() { clicks++ }).WithBounds(Rect{X: 170, Y: 30, W: 100, H: 40})
+	native := idButton("native", "Native").OnClick(func() { clicks++ }).WithBounds(Rect{X: 170, Y: 30, W: 100, H: 40})
 	if err := u.AddTree(host, native); err != nil {
 		t.Fatal(err)
 	}
@@ -75,7 +75,7 @@ func TestEmbeddedSurfacePaintingBorrowsGPUAndClips(t *testing.T) {
 	u := NewUI()
 	paints := 0
 	bounds := Rect{X: 20, Y: 30, W: 120, H: 100}
-	e := NewEmbeddedSurface("html", EmbeddedSurfaceProps{Paint: func(r *Renderer, b Rect) {
+	e := idNewEmbeddedSurface("html", EmbeddedSurfaceProps{Paint: func(r *Renderer, b Rect) {
 		paints++
 		if b != bounds {
 			t.Fatalf("paint bounds: %v", b)

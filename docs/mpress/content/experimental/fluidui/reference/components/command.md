@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func commandExample() fluidui.Element {
-	status := fluidui.NewText("command-status", "Type to search, Enter to run", fluidui.TextProps{})
-	return fluidui.NewFlex("command-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewCommand("palette", fluidui.CommandProps{
+	status := fluidui.NewText("Type to search, Enter to run", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewCommand(fluidui.CommandProps{
 			Options: fluidui.CommandOptions{
 				Placeholder: "Type a command or search...",
 				EmptyText:   "No results found.",
@@ -46,7 +46,7 @@ func commandExample() fluidui.Element {
 ### NewCommand
 
 ```go
-func NewCommand(id string, props CommandProps) Element
+func NewCommand(props CommandProps) Element
 ```
 
 ### CommandProps

@@ -16,20 +16,20 @@ func disclosure(id, title string, open bool, children ...fluidui.Element) fluidu
 	if open {
 		values = []string{id}
 	}
-	return fluidui.NewAccordion(id, fluidui.AccordionProps{Collapsible: true, Values: values,
+	return fluidui.NewAccordion(fluidui.AccordionProps{Collapsible: true, Values: values,
 		Items: []fluidui.AccordionItem{{Value: id, Title: title, Children: []fluidui.Element{
-			fluidui.NewFlex(id+"-body", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6}, children...)}}}})
+			fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6}, children...).ID(id + "-body")}}}}).ID(id)
 }
 
 // numberField edits a number between low and high, stepping by step and keeping up to
 // two decimals of what is typed.
 func numberField(id string, value, low, high, step float64, onChange func(float64)) fluidui.Element {
-	return fluidui.NewNumberInput(id, fluidui.NumberInputOptions{Value: fluidui.NumberValue{Number: value}, Min: &low, Max: &high, Step: step, Precision: 2,
+	return fluidui.NewNumberInput(fluidui.NumberInputOptions{Value: fluidui.NumberValue{Number: value}, Min: &low, Max: &high, Step: step, Precision: 2,
 		OnChange: func(v fluidui.NumberValue) {
 			if onChange != nil {
 				onChange(v.Number)
 			}
-		}})
+		}}).ID(id)
 }
 
 // colorEditor edits a colour in place.

@@ -30,7 +30,7 @@ func (w *DockWorkspace) PanelHeaderID(panel string) string {
 // under its empty part is still the group's to drag; what the application puts in it is
 // a header control, which a press works rather than moving the panel.
 func (v *dockView) headerSlot(triggerID string) Element {
-	e := NewFlex(triggerID+dockHeaderSuffix, FlexStyle{Position: Absolute, Direction: Row, Gap: 4, AlignItems: AlignCenter, Order: 4000})
+	e := idNewFlex(triggerID+dockHeaderSuffix, FlexStyle{Position: Absolute, Direction: Row, Gap: 4, AlignItems: AlignCenter, Order: 4000})
 	e.Widget.Hidden = true
 	e.Widget.component = &componentHooks{clip: true}
 	return e

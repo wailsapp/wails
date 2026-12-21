@@ -29,12 +29,12 @@ func Counter() App {
 	minus := nanoui.NewButton("counter-decrement", "−", nanoui.ButtonProps{OnClick: func() { state.Add(-1); update() }, Label: "Decrement"})
 	plus := nanoui.NewButton("counter-increment", "Increment", nanoui.ButtonProps{Variant: nanoui.ButtonPrimary, OnClick: func() { state.Add(1); update() }})
 	reset = nanoui.NewButton("counter-reset", "Reset", nanoui.ButtonProps{Variant: nanoui.ButtonGhost, Disabled: true, OnClick: func() { state.Reset(); update() }})
-	row := fluidui.NewFlex("counter-actions", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter}, minus, plus, reset)
-	content := fluidui.NewFlex("counter-content", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100), Padding: fluidui.AllEdges(32), Gap: 18, AlignItems: fluidui.AlignCenter, Justify: fluidui.JustifyCenter},
+	row := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter}, minus, plus, reset).ID("counter-actions")
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100), Padding: fluidui.AllEdges(32), Gap: 18, AlignItems: fluidui.AlignCenter, Justify: fluidui.JustifyCenter},
 		nanoui.NewHeading("counter-title", "Counter", nanoui.HeadingProps{Level: nanoui.HeadingLevel1}),
 		value,
 		row,
 		nanoui.NewText("counter-hint", "Increment, decrement, or reset the value.", nanoui.TextProps{Tone: nanoui.TextToneMuted}),
-	)
+	).ID("counter-content")
 	return App{Title: "Counter", Width: 520, Height: 360, View: func() fluidui.Element { return content }}
 }

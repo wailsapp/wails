@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func tableExample() fluidui.Element {
-	return fluidui.NewTable("invoices", fluidui.TableOptions{
+	return fluidui.NewTable(fluidui.TableOptions{
 		Columns: []fluidui.TableColumn{
 			{Label: "Invoice", Width: 110},
 			{Label: "Customer", Width: 190},
@@ -39,7 +39,7 @@ func tableExample() fluidui.Element {
 ### NewTable
 
 ```go
-func NewTable(id string, options TableOptions) Element
+func NewTable(options TableOptions) Element
 ```
 
 NewTable is a plain table of text. Options.ID is replaced by id. Use Into to reach its \*Table.

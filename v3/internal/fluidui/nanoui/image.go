@@ -34,11 +34,11 @@ type ImageProps struct {
 // rendering remain owned by the shared renderer. The image never stretches
 // unless ImageFill is requested explicitly.
 func NewImage(id string, props ImageProps) fluidui.Element {
-	e := fluidui.NewImage(id, fluidui.ImageProps{
+	e := fluidui.NewImage(fluidui.ImageProps{
 		Image:  props.Image,
 		Fit:    normalizedImageFit(props.Fit),
 		Radius: normalizedImageRadius(props.Radius),
-	})
+	}).ID(id)
 	if props.Opacity != nil {
 		e = e.WithOpacity(normalizedImageOpacity(*props.Opacity))
 	}

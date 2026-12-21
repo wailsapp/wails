@@ -84,9 +84,9 @@ func NewIcon(id string, glyph lucide.Icon, props IconProps) fluidui.Element {
 
 	ink := props.Color
 	weight := props.Weight
-	element := fluidui.NewCustom(id, func(r *fluidui.Renderer, bounds fluidui.Rect) {
+	element := fluidui.NewCustom(func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		paintIcon(r, bounds, glyph, size, weight, ink)
-	})
+	}).ID(id)
 	element = element.WithFlex(fluidui.FlexStyle{
 		Width:    fluidui.Px(frame),
 		Height:   fluidui.Px(frame),

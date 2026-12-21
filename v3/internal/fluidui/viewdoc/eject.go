@@ -172,6 +172,9 @@ func options(items []string) string {
 }
 
 // children writes a node's children as arguments.
+// childList is children as the whole of an argument list.
+func (e *ejector) childList(n *Node) string { return strings.TrimPrefix(e.children(n), ",") }
+
 func (e *ejector) children(n *Node) string {
 	parts := make([]string, len(n.Children))
 	for i, child := range n.Children {
@@ -207,22 +210,22 @@ func (e *ejector) node(n *Node) string {
 	var code string
 	switch n.Type {
 	case "page", "column", "form", "tab", "sidebar", "aspect-ratio", "grid", "resizable", "carousel", "context-menu":
-		code = "fluidui.FlexColumn(" + id + e.children(n) + ")" + flexModifiers(p)
+		code = "fluidui.FlexColumn(" + e.childList(n) + ").ID(" + id + ")" + flexModifiers(p)
 		if n.Type != "page" && n.Type != "column" && n.Type != "form" && n.Type != "tab" {
 			code = e.todo(n, "was a "+n.Type+"; it is a plain column here", code)
 		}
 	case "row", "toolbar", "titlebar", "statusbar":
-		code = "fluidui.FlexRow(" + id + e.children(n) + ")" + flexModifiers(p)
+		code = "fluidui.FlexRow(" + e.childList(n) + ").ID(" + id + ")" + flexModifiers(p)
 	case "card":
-		code = "fluidui.Card(" + id + e.children(n) + ")"
+		code = "fluidui.Card(" + e.childList(n) + ").ID(" + id + ")"
 	case "scroll":
-		code = "fluidui.ScrollArea(" + id + e.children(n) + ")"
+		code = "fluidui.ScrollArea(" + e.childList(n) + ").ID(" + id + ")"
 	case "dialog", "sheet", "popover", "hover-card":
-		code = "fluidui." + map[string]string{"dialog": "Dialog", "sheet": "Sheet", "popover": "Popover", "hover-card": "HoverCard"}[n.Type] + "(" + id + e.children(n) + ").Title(" + text("title") + ")"
+		code = "fluidui." + map[string]string{"dialog": "Dialog", "sheet": "Sheet", "popover": "Popover", "hover-card": "HoverCard"}[n.Type] + "(" + e.childList(n) + ").ID(" + id + ").Title(" + text("title") + ")"
 	case PagesType:
 		code = e.pages(n)
 	case "tabs":
-		code = "fluidui.Tabs(" + id + ")"
+		code = "fluidui.Tabs().ID(" + id + ")"
 		for _, tab := range Panes(n) {
 			label := NodeProps(tab).str("label")
 			code += fmt.Sprintf(".\nTab(%q, %s%s)", tab.ID, e.text(label), e.children(tab))
@@ -233,7 +236,7 @@ func (e *ejector) node(n *Node) string {
 			}
 		}
 	case "heading", "text", "label", "code":
-		code = "fluidui.Text(" + id + ", " + text("text") + ")"
+		code = "fluidui.Text(" + text("text") + ").ID(" + id + ")"
 		if n.Type == "heading" {
 			levels := []float64{34, 28, 24, 20, 18, 16}
 			code += fmt.Sprintf(".FontSize(%g).Weight(600)", levels[max(0, min(5, int(p.num("level", 2))-1))])
@@ -249,22 +252,22 @@ func (e *ejector) node(n *Node) string {
 			code += ".Tone(fluidui.ToneMuted)"
 		}
 	case "link":
-		code = "fluidui.Button(" + id + ", " + text("text") + ").Variant(fluidui.Link)"
+		code = "fluidui.Button(" + text("text") + ").ID(" + id + ").Variant(fluidui.Link)"
 	case "badge":
 		code = e.badge(id, text("text"), p.str("variant"))
 	case "button":
-		code = "fluidui.Button(" + id + ", " + text("label") + ")"
+		code = "fluidui.Button(" + text("label") + ").ID(" + id + ")"
 		if e.fromRow(p.str("variant")) {
 			code += ".Variant(" + e.helper("viewVariant", viewVariantGo) + "(" + e.text(p.str("variant")) + "))"
 		} else if look := variantName(p.str("variant")); look != "" {
 			code += ".Variant(" + look + ")"
 		}
 	case "iconbutton":
-		code = "fluidui.Button(" + id + `, "").Icon(` + text("icon") + ")"
+		code = "fluidui.Button(\"\").ID(" + id + ").Icon(" + text("icon") + ")"
 	case "input", "search", "textarea":
-		code = "fluidui.Input(" + id + ")"
+		code = "fluidui.Input().ID(" + id + ")"
 		if n.Type == "textarea" {
-			code = "fluidui.Textarea(" + id + ")"
+			code = "fluidui.Textarea().ID(" + id + ")"
 		}
 		if value := p.str("placeholder"); value != "" {
 			code += ".Placeholder(" + e.text(value) + ")"
@@ -274,40 +277,40 @@ func (e *ejector) node(n *Node) string {
 		}
 		code = e.labelled(n, p, code)
 	case "checkbox", "switch":
-		code = "fluidui." + goName(n.Type) + "(" + id + ")"
+		code = "fluidui." + goName(n.Type) + "().ID(" + id + ")"
 		if p.flag("checked") {
 			code += ".Checked()"
 		}
 		code = e.labelled(n, p, code)
 	case "slider":
-		code = fmt.Sprintf("fluidui.NewSlider(%s, fluidui.SliderProps{Value: %g, Min: %g, Max: %g, Step: %g})", id, p.num("value", 50), p.num("min", 0), p.num("max", 100), p.num("step", 1))
+		code = fmt.Sprintf("fluidui.NewSlider(fluidui.SliderProps{Value: %g, Min: %g, Max: %g, Step: %g}).ID(%s)", p.num("value", 50), p.num("min", 0), p.num("max", 100), p.num("step", 1), id)
 		code = e.labelled(n, p, code)
 	case "select":
-		code = "fluidui.Select(" + id + ").Options(" + options(p.list("options")) + ")"
+		code = "fluidui.Select().ID(" + id + ").Options(" + options(p.list("options")) + ")"
 		code = e.labelled(n, p, code)
 	case "dropdown":
-		code = "fluidui.NewDropdownMenu(" + id + ", " + text("label") + ", fluidui.DropdownMenuProps{Options: " + options(p.list("items")) + "})"
+		code = "fluidui.NewDropdownMenu(" + text("label") + ", fluidui.DropdownMenuProps{Options: " + options(p.list("items")) + "}).ID(" + id + ")"
 	case "date":
-		code = "fluidui.NewDatePicker(" + id + ", fluidui.DatePickerProps{})"
+		code = "fluidui.NewDatePicker(fluidui.DatePickerProps{}).ID(" + id + ")"
 		code = e.labelled(n, p, code)
 	case "calendar":
-		code = "fluidui.NewCalendar(" + id + ", fluidui.CalendarProps{})"
+		code = "fluidui.NewCalendar(fluidui.CalendarProps{}).ID(" + id + ")"
 	case "toggle":
-		code = "fluidui.Toggle(" + id + ", " + text("label") + ")"
+		code = "fluidui.Toggle(" + text("label") + ").ID(" + id + ")"
 	case "progress":
-		code = fmt.Sprintf("fluidui.NewProgress(%s, %g)", id, p.num("value", 40)/max(1, p.num("max", 100)))
+		code = fmt.Sprintf("fluidui.NewProgress(%g).ID(%s)", p.num("value", 40)/max(1, p.num("max", 100)), id)
 	case "spinner":
-		code = "fluidui.NewSpinner(" + id + ")"
+		code = "fluidui.NewSpinner().ID(" + id + ")"
 	case "divider":
-		code = "fluidui.NewSeparator(" + id + ")"
+		code = "fluidui.NewSeparator().ID(" + id + ")"
 	case "skeleton":
-		code = "fluidui.NewSkeleton(" + id + ")"
+		code = "fluidui.NewSkeleton().ID(" + id + ")"
 	case "alert":
-		code = "fluidui.Alert(" + id + ", " + text("title") + ").Description(" + text("message") + ")"
+		code = "fluidui.Alert(" + text("title") + ").ID(" + id + ").Description(" + text("message") + ")"
 	case "avatar":
-		code = "fluidui.Avatar(" + id + ").Fallback(" + strconv.Quote(initials(p.str("name"))) + ")"
+		code = "fluidui.Avatar().ID(" + id + ").Fallback(" + strconv.Quote(initials(p.str("name"))) + ")"
 		if source := p.str("src"); source != "" {
-			code = fmt.Sprintf("fluidui.NewAvatar(%s, fluidui.AvatarProps{Fallback: %q, Source: %s, Fit: fluidui.ImageCover})", id, initials(p.str("name")), e.text(source))
+			code = fmt.Sprintf("fluidui.NewAvatar(fluidui.AvatarProps{Fallback: %q, Source: %s, Fit: fluidui.ImageCover}).ID(%s)", initials(p.str("name")), e.text(source), id)
 		}
 		code = e.pictures(n, p, code)
 	case "image":
@@ -315,23 +318,23 @@ func (e *ejector) node(n *Node) string {
 	case "stat":
 		code = e.stat(n, p)
 	case "empty-state":
-		code = "fluidui.Empty(" + id + ", " + text("title") + ").Description(" + text("description") + ")"
+		code = "fluidui.Empty(" + text("title") + ").ID(" + id + ").Description(" + text("description") + ")"
 	case "output", "event-log":
-		code = "fluidui.Textarea(" + id + ")"
+		code = "fluidui.Textarea().ID(" + id + ")"
 	case "spacer":
-		code = "fluidui.FlexColumn(" + id + ").Grow(1)"
+		code = "fluidui.FlexColumn().ID(" + id + ").Grow(1)"
 	case "list":
 		code = e.list(n, p)
 	case DataSourceType:
-		return e.todo(n, "is data, not a control: datasource.Bind registers the same names in Go", `fluidui.FlexColumn(`+id+`)`)
+		return e.todo(n, "is data, not a control: datasource.Bind registers the same names in Go", `fluidui.FlexColumn().ID(`+id+`)`)
 	case "go-element":
 		slot := p.str("slot")
 		if _, name, found := strings.Cut(slot, "."); found {
 			return e.receiver + "." + goName(name) + "()"
 		}
-		return e.todo(n, "names no method for its Go", `fluidui.Text(`+id+`, "")`)
+		return e.todo(n, "names no method for its Go", `fluidui.Text("").ID(`+id+`)`)
 	default:
-		code = e.todo(n, "has no one Go form: write it by hand", "fluidui.Text("+id+", "+strconv.Quote(n.Type)+")")
+		code = e.todo(n, "has no one Go form: write it by hand", "fluidui.Text("+strconv.Quote(n.Type)+").ID("+id+")")
 	}
 	return e.connected(n, e.rowStyle(n, code))
 }
@@ -370,7 +373,7 @@ func (e *ejector) badge(id, text, variant string) string {
 	} else if variant != "" {
 		look = "fluidui.Default"
 	}
-	code := "fluidui.NewBadge(" + id + ", " + text + ", " + look + ")"
+	code := "fluidui.NewBadge(" + text + ", " + look + ").ID(" + id + ")"
 	if tone != "" {
 		code += ".Tone(" + tone + ")"
 	}
@@ -397,15 +400,15 @@ const viewBadgeGo = `// viewBadge is a badge whose look is a view's word for it:
 func viewBadge(id, text, look string) fluidui.Element {
 	switch look {
 	case "accent", "primary":
-		return fluidui.NewBadge(id, text, fluidui.Default)
+		return fluidui.NewBadge(text, fluidui.Default).ID(id)
 	case "success":
-		return fluidui.NewBadge(id, text, fluidui.Default).Tone(fluidui.ToneSuccess)
+		return fluidui.NewBadge(text, fluidui.Default).ID(id).Tone(fluidui.ToneSuccess)
 	case "warning":
-		return fluidui.NewBadge(id, text, fluidui.Default).Tone(fluidui.ToneWarning)
+		return fluidui.NewBadge(text, fluidui.Default).ID(id).Tone(fluidui.ToneWarning)
 	case "secondary", "outline", "ghost", "link", "danger", "destructive":
-		return fluidui.NewBadge(id, text, viewVariant(look))
+		return fluidui.NewBadge(text, viewVariant(look)).ID(id)
 	}
-	return fluidui.NewBadge(id, text, fluidui.Secondary)
+	return fluidui.NewBadge(text, fluidui.Secondary).ID(id)
 }
 `
 
@@ -431,7 +434,7 @@ func (e *ejector) labelled(n *Node, p Props, code string) string {
 	if label == "" {
 		return code
 	}
-	field := "fluidui.Field(" + strconv.Quote(n.ID+"-field") + ", " + e.connected(n, code) + ").Label(" + e.text(label) + ")"
+	field := "fluidui.Field(" + e.connected(n, code) + ").ID(" + strconv.Quote(n.ID+"-field") + ").Label(" + e.text(label) + ")"
 	if p.flag("required") {
 		field += ".Required()"
 	}
@@ -454,19 +457,19 @@ func (e *ejector) list(n *Node, p Props) string {
 	if !typed || len(n.Children) == 0 {
 		var parts []string
 		for i, item := range p.list("items") {
-			parts = append(parts, fmt.Sprintf("fluidui.Text(%q, %q)", fmt.Sprintf("%s-%d", n.ID, i), item))
+			parts = append(parts, fmt.Sprintf("fluidui.Text(%q).ID(%q)", item, fmt.Sprintf("%s-%d", n.ID, i)))
 		}
 		if len(parts) == 0 {
-			return "fluidui.FlexColumn(" + id + ")"
+			return "fluidui.FlexColumn().ID(" + id + ")"
 		}
-		return "fluidui.FlexColumn(" + id + ",\n" + strings.Join(parts, ",\n") + ",\n)"
+		return "fluidui.FlexColumn(\n" + strings.Join(parts, ",\n") + ",\n).ID(" + id + ")"
 	}
 	rowType := strings.TrimPrefix(e.types.Properties[rows.Source], "[]")
 	outerType, outerRow := e.rowType, e.row
 	e.rowType, e.row = rowType, "row"
 	body := e.node(n.Children[0])
 	e.rowType, e.row = outerType, outerRow
-	code := fmt.Sprintf("fluidui.List(%s, %s, func(row %s) fluidui.Element {\nreturn %s\n})", id, e.reference(rows.Source), rowType, body)
+	code := fmt.Sprintf("fluidui.List(%s, func(row %s) fluidui.Element {\nreturn %s\n}).ID(%s)", e.reference(rows.Source), rowType, body, id)
 	if key := p.str("rowKey"); key != "" {
 		code += fmt.Sprintf(".\nKey(func(row %s) string { return row.%s })", rowType, e.field(rowType, key))
 	}
@@ -504,7 +507,7 @@ func (e *ejector) image(n *Node, p Props) string {
 	if p.flag("rounded") {
 		fields = append(fields, "Radius: 8")
 	}
-	code := "fluidui.NewImage(" + strconv.Quote(n.ID) + ", fluidui.ImageProps{" + strings.Join(fields, ", ") + "})"
+	code := "fluidui.NewImage(fluidui.ImageProps{" + strings.Join(fields, ", ") + "}).ID(" + strconv.Quote(n.ID) + ")"
 	bindings, _ := n.Bindings()
 	_, bound := bindings["src"]
 	if width := n.Style["width"]; strings.HasSuffix(width, "px") {
@@ -543,13 +546,13 @@ func (e *ejector) stat(n *Node, p Props) string {
 		return code
 	}
 	parts := []string{
-		fmt.Sprintf("fluidui.Text(%q, %s).Tone(fluidui.ToneMuted)", n.ID+"-label", e.text(p.str("label"))),
-		part("value", fmt.Sprintf("fluidui.Text(%q, %s).FontSize(32).Weight(600)", n.ID+"-value", e.text(p.str("value")))),
+		fmt.Sprintf("fluidui.Text(%s).ID(%q).Tone(fluidui.ToneMuted)", e.text(p.str("label")), n.ID+"-label"),
+		part("value", fmt.Sprintf("fluidui.Text(%s).ID(%q).FontSize(32).Weight(600)", e.text(p.str("value")), n.ID+"-value")),
 	}
 	if _, bound := bindings["delta"]; bound || p.str("delta") != "" {
-		parts = append(parts, part("delta", fmt.Sprintf("fluidui.Text(%q, %s)", n.ID+"-delta", e.text(p.str("delta")))))
+		parts = append(parts, part("delta", fmt.Sprintf("fluidui.Text(%s).ID(%q)", e.text(p.str("delta")), n.ID+"-delta")))
 	}
-	return "fluidui.Card(" + strconv.Quote(n.ID) + ",\n" + strings.Join(parts, ",\n") + ",\n)"
+	return "fluidui.Card(\n" + strings.Join(parts, ",\n") + ",\n).ID(" + strconv.Quote(n.ID) + ")"
 }
 
 // connectedDone marks a labelled control's connections as written: they went on the

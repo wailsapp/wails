@@ -32,8 +32,13 @@ var (
 // *values, which the application updates in place (then invalidates the
 // host). Hovering a ring reports it through OnHover ("margin", "border",
 // "padding", "content" or "") when Hover is set.
-func NewBoxModel(id string, values *BoxModelValues) Element {
-	return NewCustom(id, func(r *Renderer, b Rect) { paintBoxModel(r, b, values) }).WithFlex(FlexStyle{Height: Px(190), NoShrink: true})
+func NewBoxModel(values *BoxModelValues) Element {
+	return idNewBoxModel(placeholderID(), values)
+}
+
+// idNewBoxModel is NewBoxModel with the ID it is given.
+func idNewBoxModel(id string, values *BoxModelValues) Element {
+	return idNewCustom(id, func(r *Renderer, b Rect) { paintBoxModel(r, b, values) }).WithFlex(FlexStyle{Height: Px(190), NoShrink: true})
 }
 
 func paintBoxModel(r *Renderer, b Rect, v *BoxModelValues) {

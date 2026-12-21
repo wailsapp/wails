@@ -171,12 +171,12 @@ func runForShot(program string, request uihost.Shot, limit time.Duration) error 
 	cmd.Stdout, cmd.Stderr = &output, &output
 	if err := cmd.Run(); err != nil {
 		if ctx.Err() != nil {
-			return fmt.Errorf("the application opened no window in %s; wails3 shot needs a window from app.Window.NewFluidWindow", limit)
+			return fmt.Errorf("the application opened no window in %s; wails3 shot needs a window from app.Window.NewFluidUIWindow", limit)
 		}
 		return viewShotFailure(output.String(), err)
 	}
 	if _, err := os.Stat(request.Path); err != nil {
-		return errors.New("the application ended without opening a window; wails3 shot needs a window from app.Window.NewFluidWindow")
+		return errors.New("the application ended without opening a window; wails3 shot needs a window from app.Window.NewFluidUIWindow")
 	}
 	return nil
 }

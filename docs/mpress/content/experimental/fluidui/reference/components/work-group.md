@@ -18,15 +18,15 @@ anywhere a window's tree takes one.
 ```go
 func workGroupExample() fluidui.Element {
 	step := func(id, name, summary string) fluidui.Element {
-		return fluidui.NewToolCall(id, fluidui.ToolCallProps{Name: name, Summary: summary, Status: fluidui.ToolCallSucceeded, Quiet: true})
+		return fluidui.NewToolCall(fluidui.ToolCallProps{Name: name, Summary: summary, Status: fluidui.ToolCallSucceeded, Quiet: true}).ID(id)
 	}
-	return fluidui.NewFlex("work", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
-		fluidui.NewWorkGroup("done", fluidui.WorkGroupProps{Summary: "Ran 2 commands and read 2 files"},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+		fluidui.NewWorkGroup(fluidui.WorkGroupProps{Summary: "Ran 2 commands and read 2 files"},
 			step("d1", "Read", "config.go"), step("d2", "Read", "config_test.go"),
 			step("d3", "Bash", "go test ./..."), step("d4", "Bash", "go vet ./...")),
-		fluidui.NewWorkGroup("live", fluidui.WorkGroupProps{Summary: "Running go test ./...", Active: true, Open: true},
+		fluidui.NewWorkGroup(fluidui.WorkGroupProps{Summary: "Running go test ./...", Active: true, Open: true},
 			step("l1", "Read", "main.go"),
-			fluidui.NewToolCall("l2", fluidui.ToolCallProps{Name: "Bash", Summary: "go test ./...", Status: fluidui.ToolCallRunning, Quiet: true})))
+			fluidui.NewToolCall(fluidui.ToolCallProps{Name: "Bash", Summary: "go test ./...", Status: fluidui.ToolCallRunning, Quiet: true})))
 }
 ```
 
@@ -35,13 +35,13 @@ func workGroupExample() fluidui.Element {
 ### NewWorkGroup
 
 ```go
-func NewWorkGroup(id string, props WorkGroupProps, entries ...Element) Element
+func NewWorkGroup(props WorkGroupProps, entries ...Element) Element
 ```
 
 NewWorkGroup folds entries, an agent's steps such as ToolCall rows, under a one-line summary and a chevron. Pointer, Enter and Space open it to list them. A group of one entry has nothing to fold, so it shows just that entry; the summary line appears once a second entry arrives. Append adds entries as the agent works. Use Into to reach its \*WorkGroup:
 
 	var work *fluidui.WorkGroup
-	fluidui.NewWorkGroup("work-1", fluidui.WorkGroupProps{Summary: "Running go test", Active: true}, read, test).Into(&work)
+	fluidui.NewWorkGroup(fluidui.WorkGroupProps{Summary: "Running go test", Active: true}, read, test).Into(&work)
 	// when the run ends
 	work.SetActive(false)
 	work.SetSummary("Ran 1 command and read 1 file")

@@ -21,7 +21,7 @@ var samplePDF []byte
 var offlineTiles bool
 
 func demoMap() fluidui.Element {
-	status := fluidui.NewText("map-status", "Drag to pan, scroll to zoom, click a marker", fluidui.TextProps{})
+	status := fluidui.NewText("Drag to pan, scroll to zoom, click a marker", fluidui.TextProps{}).ID("map-status")
 	var tiles geomap.TileProvider
 	if offlineTiles {
 		tiles = offlineTileProvider()
@@ -44,16 +44,16 @@ func demoMap() fluidui.Element {
 		},
 	})
 	fly := func(id, text string, marker geomap.Marker) fluidui.Element {
-		return fluidui.NewButton(id, text, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+		return fluidui.NewButton(text, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 			camera := m.Camera()
 			camera.Center, camera.Zoom = marker.Position, 5
 			m.FlyToCamera(camera, 600*time.Millisecond)
-		}})
+		}}).ID(id)
 	}
 	return column("map-demo",
 		row("map-controls",
-			fluidui.NewButton("map-zoom-in", "Zoom in", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, OnClick: m.ZoomIn}),
-			fluidui.NewButton("map-zoom-out", "Zoom out", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Minus}, OnClick: m.ZoomOut}),
+			fluidui.NewButton("Zoom in", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, OnClick: m.ZoomIn}).ID("map-zoom-in"),
+			fluidui.NewButton("Zoom out", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Minus}, OnClick: m.ZoomOut}).ID("map-zoom-out"),
 			fly("map-fly-london", "London", places[0]),
 			fly("map-fly-sydney", "Sydney", places[1]),
 			fly("map-fly-sf", "San Francisco", places[2])),
@@ -82,7 +82,7 @@ func offlineTileProvider() geomap.TileProvider {
 func demoPDF() fluidui.Element {
 	viewer, err := fluidui.NewPDFViewerFromBytes("pdf-viewer", samplePDF, fluidui.PDFViewerProps{Label: "Sample document", FitWidth: true})
 	if err != nil {
-		return fluidui.NewText("pdf-error", "Cannot open the sample PDF: "+err.Error(), fluidui.TextProps{})
+		return fluidui.NewText("Cannot open the sample PDF: "+err.Error(), fluidui.TextProps{}).ID("pdf-error")
 	}
 	return viewer.Element.WithWidth(fluidui.Px(760)).WithHeight(fluidui.Px(520))
 }

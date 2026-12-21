@@ -48,14 +48,14 @@ func main() {
 		OnError: finish,
 		NewView: func() (*window.View, error) {
 			model = fluidui.NewUI()
-			input := fluidui.NewInput("range-input", fluidui.InputProps{Value: "A😀B"})
+			input := fluidui.NewInput(fluidui.InputProps{Value: "A😀B"}).ID("range-input")
 			field = input.Widget
 			field.OnEvent = func(event fluidui.Event) {
 				if event.Type == fluidui.CompositionChange {
 					preedit, _ = event.Value.(fluidui.TextComposition)
 				}
 			}
-			if err := model.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Padding: fluidui.AllEdges(24)}, input)); err != nil {
+			if err := model.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.AllEdges(24)}, input).ID("root")); err != nil {
 				return nil, err
 			}
 			if err := model.Focus(field.ID); err != nil {

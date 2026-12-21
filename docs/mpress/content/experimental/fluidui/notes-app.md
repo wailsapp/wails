@@ -45,6 +45,21 @@ type Note struct {
 
 func noteID(n Note) string { return n.ID }
 
+// The IDs of what a test presses, types into and reads. Nothing else needs one: a
+// window names the rest by their place.
+const (
+	newButton    = "new"
+	noteList     = "notes"
+	noteCount    = "count"
+	hint         = "nothing"
+	noteForm     = "note"
+	titleField   = "title"
+	titleInput   = "title-input"
+	bodyInput    = "body-input"
+	saveButton   = "save"
+	deleteButton = "delete"
+)
+
 func load(file string) ([]Note, error) {
 	data, err := os.ReadFile(file)
 	if errors.Is(err, fs.ErrNotExist) {
@@ -102,7 +117,7 @@ func notes() fluidui.Element {
 		return nil
 	}
 	row := func(n Note) fluidui.Element {
-		return fluidui.FlexColumn("row", fluidui.Text("title", n.Title).Weight(600), fluidui.Text("body", n.Body).FontSize(12)).Gap(2)
+		return fluidui.FlexColumn(fluidui.Text(n.Title).Weight(600), fluidui.Text(n.Body).FontSize(12)).Gap(2)
 	}
 	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
 	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
@@ -115,23 +130,23 @@ func notes() fluidui.Element {
 	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
 	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
 
-	return fluidui.FlexRow("root",
-		fluidui.FlexColumn("side",
-			fluidui.Button("new", "New note").OnClick(func() {
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").ID(newButton).OnClick(func() {
 				current.Set(Note{ID: strconv.FormatInt(time.Now().UnixNano(), 36)})
 			}),
-			fluidui.List("notes", rows, row).Key(noteID).Select(current).Grow(1),
-			fluidui.Text("count", "").BindText(count).FontSize(12),
+			fluidui.List(rows, row).ID(noteList).Key(noteID).Select(current).Grow(1),
+			fluidui.Text("").ID(noteCount).BindText(count).FontSize(12),
 		).Width(fluidui.Px(280)).NoShrink().Gap(8).Padding(12),
-		fluidui.Text("nothing", "Choose a note, or start a new one.").BindVisible(idle).Grow(1).Padding(24),
-		fluidui.FormOf("note", current, save,
-			fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-			fluidui.Field("body", fluidui.Textarea("body-input").BindValue(body).Height(fluidui.Px(320))).Label("Note"),
-			fluidui.FlexRow("actions",
-				fluidui.Button("save", "Save"),
-				fluidui.Button("delete", "Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, remove)),
+		fluidui.Text("Choose a note, or start a new one.").ID(hint).BindVisible(idle).Grow(1).Padding(24),
+		fluidui.FormOf(current, save,
+			fluidui.Field(fluidui.Input().ID(titleInput).BindValue(title)).ID(titleField).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().ID(bodyInput).BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save").ID(saveButton),
+				fluidui.Button("Delete").ID(deleteButton).Variant(fluidui.Destructive).DoWith(fluidui.With(current, remove)),
 			).Gap(8),
-		).BindVisible(editing).Grow(1).Padding(24),
+		).ID(noteForm).BindVisible(editing).Grow(1).Padding(24),
 	)
 }
 
@@ -140,7 +155,7 @@ func main() {
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(notes),
 	})
@@ -171,8 +186,13 @@ edited, which is a draft. A change to it reaches `rows` when `save` runs.
 thousand notes cost what a screenful does. `Key` says what identifies a row. `Select`
 copies the chosen row into `current`, so pressing a row fills the form. A value whose key
 no row has chooses nothing, which is how **New note** starts a note that is not in the
-list yet, and deleting a row empties `current`. The IDs in `row` need only be unique
-within a row.
+list yet, and deleting a row empties `current`.
+
+### IDs
+
+Only what a test presses, types into or reads has an ID, and the IDs are constants, so a
+typo fails to compile. Nothing else needs one: a window names the rest by their place,
+and the rows of a list by their place in the row.
 
 ### Fields and derived values
 
@@ -231,16 +251,16 @@ func main() {
 	current, opened := fluidui.NewProperty(Note{}), fluidui.NewProperty("Nothing opened yet")
 	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
 	records := func() fluidui.Element {
-		return fluidui.FlexColumn("root",
-			fluidui.List("notes", notes, func(n Note) fluidui.Element { return fluidui.Text("title", n.Title) }).
+		return fluidui.FlexColumn(
+			fluidui.List(notes, func(n Note) fluidui.Element { return fluidui.Text(n.Title) }).
 				Key(func(n Note) string { return n.ID }).
 				Select(current).
 				OnRow(func(n Note) error {
 					opened.Set("Opened note " + n.ID)
 					return nil
 				}).Height(fluidui.Px(120)),
-			fluidui.Input("body").BindValue(body).Fluid(),
-			fluidui.Text("opened", "").BindText(opened).Muted(),
+			fluidui.Input().BindValue(body).Fluid(),
+			fluidui.Text("").BindText(opened).Muted(),
 		).Padding(24).Gap(12)
 	}
 
@@ -248,7 +268,7 @@ func main() {
 		Name: "Records",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Records", Width: 420, Height: 300,
 		Content: window.Content(records),
 	})
@@ -286,9 +306,11 @@ starts wherever the last one was left. Call `UI.ScrollTo` when the user navigate
 `0, 0` for the top. `ui` is the window's `*fluidui.UI`, the `UI` field of its `window.View`:
 
 ```go
+const pageArea = "page" // the ID given to the page's fluidui.ScrollArea
+
 nav := fluidui.NewNav("inbox")
 nav.Watch(func(string) {
-	ui.Post(func() { _ = ui.ScrollTo("page", 0, 0) })
+	ui.Post(func() { _ = ui.ScrollTo(pageArea, 0, 0) })
 })
 ```
 
@@ -329,10 +351,10 @@ if err != nil {
 and an action take, with nothing in between:
 
 ```go
-fluidui.List("notes", all, row).Key(noteID).Select(current)
-fluidui.FormOf("note", current, notes.Put, fields...)
-fluidui.Button("delete", "Delete").DoWith(fluidui.With(current, notes.Delete))
-fluidui.Button("new", "New note").OnClick(func() { current.Set(Note{ID: data.NewID()}) })
+fluidui.List(all, row).ID(noteList).Key(noteID).Select(current)
+fluidui.FormOf(current, notes.Put, fields...).ID(noteForm)
+fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, notes.Delete))
+fluidui.Button("New note").ID(newButton).OnClick(func() { current.Set(Note{ID: data.NewID()}) })
 ```
 
 A write runs off the UI thread, as any action does, and the list has followed it by the

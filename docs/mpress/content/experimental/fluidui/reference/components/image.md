@@ -31,12 +31,12 @@ func imageExample() fluidui.Element {
 		<circle cx="24" cy="24" r="22" fill="#6d4aff"/>
 		<path d="M14 25l7 7 13-15" fill="none" stroke="#fff" stroke-width="4"/>
 	</svg>`))
-	return fluidui.NewFlex("image-example", fluidui.FlexStyle{Gap: 16, AlignItems: fluidui.AlignCenter},
-		fluidui.NewImage("cover", fluidui.ImageProps{Image: photo, Fit: fluidui.ImageCover, Radius: 12}).
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 16, AlignItems: fluidui.AlignCenter},
+		fluidui.NewImage(fluidui.ImageProps{Image: photo, Fit: fluidui.ImageCover, Radius: 12}).
 			WithWidth(fluidui.Px(240)).WithHeight(fluidui.Px(135)),
-		fluidui.NewImage("square", fluidui.ImageProps{Image: photo, Fit: fluidui.ImageCover, Radius: 12}).
+		fluidui.NewImage(fluidui.ImageProps{Image: photo, Fit: fluidui.ImageCover, Radius: 12}).
 			WithWidth(fluidui.Px(135)).WithHeight(fluidui.Px(135)),
-		fluidui.NewImage("tick", fluidui.ImageProps{Image: tick, Fit: fluidui.ImageContain}).
+		fluidui.NewImage(fluidui.ImageProps{Image: tick, Fit: fluidui.ImageContain}).
 			WithWidth(fluidui.Px(72)).WithHeight(fluidui.Px(72)))
 }
 ```
@@ -46,7 +46,7 @@ func imageExample() fluidui.Element {
 ### NewImage
 
 ```go
-func NewImage(id string, props ImageProps) Element
+func NewImage(props ImageProps) Element
 ```
 
 NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations once. Give it Image, or a Source to load in the background, and size it with its flex style; Fit chooses how the picture fills that box.

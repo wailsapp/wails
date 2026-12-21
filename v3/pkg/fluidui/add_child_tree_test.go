@@ -4,10 +4,10 @@ import "testing"
 
 func TestAddChildTreeMountsUnderExistingParent(t *testing.T) {
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("root").Fluid().Height(Percent(100))); err != nil {
+	if err := ui.AddTree(idFlexColumn("root").Fluid().Height(Percent(100))); err != nil {
 		t.Fatal(err)
 	}
-	row := FlexRow("row", Text("row-copy", "row")).Height(Px(30))
+	row := idFlexRow("row", idText("row-copy", "row")).Height(Px(30))
 	if err := ui.AddChildTree("root", row); err != nil {
 		t.Fatal(err)
 	}

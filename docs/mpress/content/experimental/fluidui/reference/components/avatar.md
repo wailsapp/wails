@@ -18,10 +18,10 @@ anywhere a window's tree takes one.
 ```go
 func avatarExample() fluidui.Element {
 	// Without a picture an avatar shows its fallback, usually initials.
-	return fluidui.NewFlex("avatar-example", fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
-		fluidui.NewAvatar("small", fluidui.AvatarProps{Fallback: "MK"}).WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)),
-		fluidui.NewAvatar("medium", fluidui.AvatarProps{Fallback: "AL"}).WithWidth(fluidui.Px(40)).WithHeight(fluidui.Px(40)),
-		fluidui.NewAvatar("large", fluidui.AvatarProps{Fallback: "JR"}).WithWidth(fluidui.Px(56)).WithHeight(fluidui.Px(56)))
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
+		fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "MK"}).WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)),
+		fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "AL"}).WithWidth(fluidui.Px(40)).WithHeight(fluidui.Px(40)),
+		fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "JR"}).WithWidth(fluidui.Px(56)).WithHeight(fluidui.Px(56)))
 }
 ```
 
@@ -30,7 +30,7 @@ func avatarExample() fluidui.Element {
 ### NewAvatar
 
 ```go
-func NewAvatar(id string, props AvatarProps) Element
+func NewAvatar(props AvatarProps) Element
 ```
 
 ### AvatarProps

@@ -31,7 +31,7 @@ func (p *interactionProbe) prepareDock(groups int) error {
 	targets := []string{"documents", "inspector", "assets-group", "navigator-group"}
 	for i := range groups {
 		id := fmt.Sprintf("load-group-%d", i)
-		content := fluidui.FlexColumn(id+"-body", fluidui.NewText(id+"-title", fmt.Sprintf("Panel %d", i), fluidui.TextProps{Size: 12})).Grow(1).Padding(8)
+		content := fluidui.FlexColumn(fluidui.NewText(fmt.Sprintf("Panel %d", i), fluidui.TextProps{Size: 12}).ID(id + "-title")).ID(id + "-body").Grow(1).Padding(8)
 		edge := fluidui.DockRight
 		if i%2 == 1 {
 			edge = fluidui.DockBottom

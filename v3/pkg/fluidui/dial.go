@@ -7,8 +7,13 @@ import (
 
 // NewDial is a slider drawn as a round dial: drag across it, or use the slider's
 // arrow, Home and End keys. Its value, range, step and callbacks are a Slider's.
-func NewDial(id string, p SliderProps) Element {
-	e := NewSlider(id, p).WithFlex(FlexStyle{Width: Px(52), Height: Px(52), NoShrink: true})
+func NewDial(p SliderProps) Element {
+	return idNewDial(placeholderID(), p)
+}
+
+// idNewDial is NewDial with the ID it is given.
+func idNewDial(id string, p SliderProps) Element {
+	e := idNewSlider(id, p).WithFlex(FlexStyle{Width: Px(52), Height: Px(52), NoShrink: true})
 	e.Widget.PaintControl = func(r *Renderer, w *Widget, s ControlState) bool {
 		r.WithOpacity(s.DisabledOpacity(.45), func() { paintDial(r, w, s) })
 		return true

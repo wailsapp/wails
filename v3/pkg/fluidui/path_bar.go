@@ -33,12 +33,17 @@ type pathBarView struct {
 // NewPathBar supplies one Tab stop. Left/Right and Home/End move the
 // keyboard cursor; Enter/Space activate it through OnSelect. Each step also
 // exposes native accessibility focus and activation actions.
-func NewPathBar(id string, b *PathBar) Element {
+func NewPathBar(b *PathBar) Element {
+	return idNewPathBar(placeholderID(), b)
+}
+
+// idNewPathBar is NewPathBar with the ID it is given.
+func idNewPathBar(id string, b *PathBar) Element {
 	if b == nil {
 		b = &PathBar{}
 	}
 	v := &pathBarView{model: b}
-	e := NewCustom(id, v.paint).WithFlex(FlexStyle{Height: TextPx(24), NoShrink: true})
+	e := idNewCustom(id, v.paint).WithFlex(FlexStyle{Height: TextPx(24), NoShrink: true})
 	v.root = e.Widget
 	e.Widget.OnPointer = v.pointer
 	e.Widget.OnKey = v.key

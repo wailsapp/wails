@@ -44,11 +44,11 @@ func Capture(_ uihost.Key, frameLimit int, path string) Option {
 
 // Content is what a GPU window shows: a view, from LoadView.
 //
-//	app.Window.NewFluidWindow(application.FluidWindowOptions{Content: view.Content(page)})
+//	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Content: view.Content(page)})
 //
 // A Title, Width or Height left empty comes from the view file, and a view with a
 // title bar of its own makes the window frameless. Everything else about the window
-// is in application.FluidWindowOptions. A view opened by open: or OpenView gets a window
+// is in application.FluidUIWindowOptions. A view opened by open: or OpenView gets a window
 // the same way.
 func Content(view *View, options ...Option) application.Content {
 	s := settings{}

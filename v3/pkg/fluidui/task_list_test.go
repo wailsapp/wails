@@ -12,7 +12,7 @@ func mountTaskList(t *testing.T, props TaskListProps) (*UI, *TaskList) {
 	r, _ := newFillRecorder(t, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
 	var c *TaskList
-	if err := ui.AddTree(FlexColumn("timeline", NewTaskList("plan", props).Into(&c)).Size(480, 600)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", idNewTaskList("plan", props).Into(&c)).Size(480, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 480, 600)
@@ -40,17 +40,17 @@ func taskListWidget(t *testing.T, ui *UI, id string) *Widget {
 
 func TestTaskListValidation(t *testing.T) {
 	for name, element := range map[string]Element{
-		"empty ID":       NewTaskList("", TaskListProps{}),
-		"unknown status": NewTaskList("plan", TaskListProps{Tasks: []Task{{Title: "a", Status: "paused"}}}),
+		"empty ID":       idNewTaskList("", TaskListProps{}),
+		"unknown status": idNewTaskList("plan", TaskListProps{Tasks: []Task{{Title: "a", Status: "paused"}}}),
 	} {
 		if element.Err() == nil {
 			t.Errorf("%s was accepted", name)
 		}
 	}
-	if err := NewUI().AddTree(NewTaskList("plan", TaskListProps{Tasks: []Task{{Title: "a", Status: "done"}}})); err == nil {
+	if err := NewUI().AddTree(idNewTaskList("plan", TaskListProps{Tasks: []Task{{Title: "a", Status: "done"}}})); err == nil {
 		t.Fatal("AddTree took a task list with an unknown status")
 	}
-	if NewTaskList("plan", TaskListProps{}).Err() != nil {
+	if idNewTaskList("plan", TaskListProps{}).Err() != nil {
 		t.Fatal("an empty task list is valid")
 	}
 	_, c := mountTaskList(t, TaskListProps{Tasks: planTasks()})
@@ -250,13 +250,13 @@ func TestTaskListAsksForFramesOnlyWhileAStepRunsInView(t *testing.T) {
 func TestTaskListControllerBeforeAndAfterMount(t *testing.T) {
 	var c *TaskList
 	open := NewProperty(false)
-	element := NewTaskList("plan", TaskListProps{}).Into(&c).BindOpen(open)
+	element := idNewTaskList("plan", TaskListProps{}).Into(&c).BindOpen(open)
 	if err := c.SetTasks(planTasks()[:2]); err != nil {
 		t.Fatal(err)
 	}
 	c.SetOpen(true)
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("timeline", element).Size(400, 400)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", element).Size(400, 400)); err != nil {
 		t.Fatal(err)
 	}
 	ui.Flush()

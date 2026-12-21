@@ -65,5 +65,5 @@ func (d *Demo) addUnifiedPatch() error {
 }
 
 func (d *Demo) patchCaption() fluidui.Element {
-	return fluidui.Text("patch-caption", "Round-trip: diff → unified patch → parse → apply, with no conflicts.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	return fluidui.Text("Round-trip: diff → unified patch → parse → apply, with no conflicts.").ID("patch-caption").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 }

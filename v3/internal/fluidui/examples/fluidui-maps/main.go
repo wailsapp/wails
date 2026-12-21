@@ -105,16 +105,16 @@ func newApp(options appOptions) (*app, error) {
 		}))
 	}
 
-	title := fluidui.NewText("title", "FluidUI Atlas", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true})
-	subtitle := fluidui.Text("subtitle", "OpenStreetMap tiles, live city autocomplete and a shared native/HTML renderer.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
-	headerCopy := fluidui.NewFlex("header-copy", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3, Grow: 1, MinWidth: fluidui.Px(0)}, title, subtitle)
-	mode := fluidui.Text("mode", "Live Photon search").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	title := fluidui.NewText("FluidUI Atlas", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title")
+	subtitle := fluidui.Text("OpenStreetMap tiles, live city autocomplete and a shared native/HTML renderer.").ID("subtitle").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	headerCopy := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3, Grow: 1, MinWidth: fluidui.Px(0)}, title, subtitle).ID("header-copy")
+	mode := fluidui.Text("Live Photon search").ID("mode").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	if options.Offline {
 		mode.Widget.Text = "Offline city index"
 	}
-	header := fluidui.NewFlex("header", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 12, NoShrink: true}, headerCopy, mode)
+	header := fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 12, NoShrink: true}, headerCopy, mode).ID("header")
 
-	search := fluidui.NewCombobox("city-search", fluidui.ComboboxProps{
+	search := fluidui.NewCombobox(fluidui.ComboboxProps{
 		Placeholder: "Type a city, e.g. Tokyo, Paris or Cape Town…",
 		Options: fluidui.ComboboxOptions{
 			Options:       a.featuredOptions(),
@@ -128,53 +128,53 @@ func newApp(options appOptions) (*app, error) {
 				a.commitSelection(selection.Value, selection.Text)
 			}
 		},
-	})
+	}).ID("city-search")
 	search.Widget.Flex = &fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(38), NoShrink: true}
-	goButton := fluidui.Button("go", "Go").OnClick(a.goToFirstMatch)
-	searchRow := fluidui.NewFlex("search-row", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 10, NoShrink: true}, search, goButton)
+	goButton := fluidui.Button("Go").ID("go").OnClick(a.goToFirstMatch)
+	searchRow := fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 10, NoShrink: true}, search, goButton).ID("search-row")
 
 	// The search field's popup is anchored, so it remains visible over the map.
 	mapElement := a.mapView.Element
 	mapElement.Widget.Parent = ""
 	mapElement.Widget.Flex = &fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}
-	status := fluidui.Text("status", "Pick a city to begin.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	status := fluidui.Text("Pick a city to begin.").ID("status").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	a.status = status.Widget
-	infoName := fluidui.NewText("info-name", "World view", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true})
+	infoName := fluidui.NewText("World view", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("info-name")
 	a.infoName = infoName.Widget
-	infoDetail := fluidui.Text("info-detail", "Search for a city, then press Enter to fly there.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	infoDetail := fluidui.Text("Search for a city, then press Enter to fly there.").ID("info-detail").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	a.infoDetail = infoDetail.Widget
-	infoCoords := fluidui.Text("info-coords", "No place selected").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	infoCoords := fluidui.Text("No place selected").ID("info-coords").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	a.infoCoords = infoCoords.Widget
-	searchState := fluidui.Text("search-state", "Local city index ready.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	searchState := fluidui.Text("Local city index ready.").ID("search-state").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	a.searchState = searchState.Widget
 
-	details := fluidui.NewCard("details", fluidui.CardProps{
+	details := fluidui.NewCard(fluidui.CardProps{
 		Title:       "Selected place",
 		Description: "The shared camera fit frames city bounds when available.",
-	}, infoName, infoDetail, infoCoords, searchState)
+	}, infoName, infoDetail, infoCoords, searchState).ID("details")
 
-	quick := fluidui.NewCard("quick", fluidui.CardProps{
+	quick := fluidui.NewCard(fluidui.CardProps{
 		Title:       "Quick picks",
 		Description: "Try a name, or jump straight to a well-known city.",
-	}, quickPickRow(a))
+	}, quickPickRow(a)).ID("quick")
 
-	about := fluidui.NewCard("about", fluidui.CardProps{
+	about := fluidui.NewCard(fluidui.CardProps{
 		Title:       "Shared map stack",
 		Description: "One implementation, two renderers.",
-	}, fluidui.NewText("about-copy", "Tiles © OpenStreetMap contributors (ODbL). The native canvas and the HTML serialiser both consume shared/maps.", fluidui.TextProps{Truncate: true}))
+	}, fluidui.NewText("Tiles © OpenStreetMap contributors (ODbL). The native canvas and the HTML serialiser both consume shared/maps.", fluidui.TextProps{Truncate: true}).ID("about-copy")).ID("about")
 
-	sidebar := fluidui.NewFlex("sidebar", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(300), NoShrink: true}, details, quick, about)
-	body := fluidui.NewFlex("body", fluidui.FlexStyle{Gap: 14, Grow: 1, MinHeight: fluidui.Px(0)}, mapElement, sidebar)
+	sidebar := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(300), NoShrink: true}, details, quick, about).ID("sidebar")
+	body := fluidui.NewFlex(fluidui.FlexStyle{Gap: 14, Grow: 1, MinHeight: fluidui.Px(0)}, mapElement, sidebar).ID("body")
 
-	footer := fluidui.NewFlex("footer", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 10, NoShrink: true},
+	footer := fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 10, NoShrink: true},
 		status,
-		fluidui.NewFlex("footer-space", fluidui.FlexStyle{Grow: 1}),
-		fluidui.Text("footer-hint", "Enter commits · Esc closes · drag/scroll the map").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+		fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("footer-space"),
+		fluidui.Text("Enter commits · Esc closes · drag/scroll the map").ID("footer-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})).ID("footer")
 
-	root := fluidui.NewFlex("app", fluidui.FlexStyle{
+	root := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 12,
 		Width: fluidui.Percent(100), Height: fluidui.Percent(100),
-	}, header, searchRow, body, footer)
+	}, header, searchRow, body, footer).ID("app")
 	root.Widget.OnStep = a.monitor
 	if err := a.ui.AddTree(root); err != nil {
 		return nil, err
@@ -188,11 +188,11 @@ func quickPickRow(a *app) fluidui.Element {
 	for _, name := range names {
 		name := name
 		id := "quick-" + strings.ToLower(strings.ReplaceAll(name, " ", "-"))
-		buttons = append(buttons, fluidui.Button(id, name).OnClick(func() {
+		buttons = append(buttons, fluidui.Button(name).ID(id).OnClick(func() {
 			a.selectByName(name)
 		}))
 	}
-	return fluidui.NewFlex("quick-row", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 6}, buttons...)
+	return fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 6}, buttons...).ID("quick-row")
 }
 
 func (a *app) featuredOptions() []fluidui.ComboboxOption {

@@ -52,7 +52,7 @@ func sampleScene(warm bool) *fluidui.Bitmap {
 func imageComparisonExample() fluidui.Element {
 	// In an app, load photos with fluidui.LoadBitmap; here two drawings stand in for them.
 	original, graded := sampleScene(false), sampleScene(true)
-	return fluidui.NewImageComparison("grade", fluidui.ImageComparisonProps{
+	return fluidui.NewImageComparison(fluidui.ImageComparisonProps{
 		Label:    "Colour grade",
 		Before:   fluidui.ImageComparisonImage{Bitmap: original, Label: "Original"},
 		After:    fluidui.ImageComparisonImage{Bitmap: graded, Label: "Graded"},
@@ -67,7 +67,7 @@ func imageComparisonExample() fluidui.Element {
 ### NewImageComparison
 
 ```go
-func NewImageComparison(id string, props ImageComparisonProps) Element
+func NewImageComparison(props ImageComparisonProps) Element
 ```
 
 NewImageComparison composes two aligned bitmap views behind one slider-backed divider. Both images are clipped to the same destination rectangle, so they remain registered when the component or its images have different aspect ratios. A missing, loading or failed side shows the available image whole and disables the divider. Use Into to reach its \*ImageComparison.

@@ -39,7 +39,7 @@ func NewCard(id string, props CardProps, children ...fluidui.Element) fluidui.El
 	if props.Layout != nil {
 		style = *props.Layout
 	}
-	card := fluidui.NewFlex(id, style, children...)
+	card := fluidui.NewFlex(style, children...).ID(id)
 	card.Widget.Paint, card.Widget.PaintsPanel = paintCard, true
 	card.Widget.Accessibility = &fluidui.AccessibilityOptions{
 		Role:        fluidui.AccessibilityGroup,

@@ -80,7 +80,7 @@ func newApp() (*app, error) {
 
 func (a *app) buildTree() error {
 	header := a.header()
-	board := fluidui.NewFlex("motion-board", fluidui.FlexStyle{
+	board := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Wrap: fluidui.Wrap, Gap: 16,
 		Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
 	},
@@ -101,9 +101,9 @@ func (a *app) buildTree() error {
 		a.filtersSection(),
 		a.flip.section(),
 		a.apiSection(),
-	)
-	scroll := fluidui.NewScrollArea("motion-page", fluidui.ScrollAreaProps{}, board).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)})
-	root := fluidui.NewFlex("motion-app", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 14}, header, scroll)
+	).ID("motion-board")
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, board).ID("motion-page").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)})
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 14}, header, scroll).ID("motion-app")
 	if err := a.ui.AddTree(root); err != nil {
 		return err
 	}
@@ -117,7 +117,7 @@ func (a *app) buildTree() error {
 }
 
 func (a *app) header() fluidui.Element {
-	reduced := fluidui.Switch("reduced-motion").OnChange(func(on bool) {
+	reduced := fluidui.Switch().ID("reduced-motion").OnChange(func(on bool) {
 		a.ui.ReducedMotion = on
 		if on {
 			a.setStatus("Reduced motion: transitions snap and text effects stop.")
@@ -125,22 +125,22 @@ func (a *app) header() fluidui.Element {
 			a.setStatus("Reduced motion off: full animation restored.")
 		}
 	})
-	return fluidui.NewFlex("motion-header", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap, NoShrink: true,
 	},
-		fluidui.NewFlex("motion-heading", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Grow: 1, MinWidth: fluidui.Px(280)},
-			fluidui.NewText("motion-title", "FluidUI Motion Kitchen Sink", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}),
-			fluidui.NewText("motion-copy", "Every shared motion API, live on native widgets: easing, springs, keyframes, timelines, variants, gestures, scroll, FLIP, filters, text and wipes.", fluidui.TextProps{Truncate: true}),
-			fluidui.Text("motion-status", "Starting…").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		),
-		fluidui.NewFlex("motion-header-actions", fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
-			fluidui.NewText("reduced-label", "Reduced motion", fluidui.TextProps{Truncate: true}),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Grow: 1, MinWidth: fluidui.Px(280)},
+			fluidui.NewText("FluidUI Motion Kitchen Sink", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("motion-title"),
+			fluidui.NewText("Every shared motion API, live on native widgets: easing, springs, keyframes, timelines, variants, gestures, scroll, FLIP, filters, text and wipes.", fluidui.TextProps{Truncate: true}).ID("motion-copy"),
+			fluidui.Text("Starting…").ID("motion-status").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		).ID("motion-heading"),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
+			fluidui.NewText("Reduced motion", fluidui.TextProps{Truncate: true}).ID("reduced-label"),
 			reduced,
-			fluidui.Button("replay-all", "Replay everything").OnClick(func() {
+			fluidui.Button("Replay everything").ID("replay-all").OnClick(func() {
 				a.replayAll()
 			}),
-		),
-	)
+		).ID("motion-header-actions"),
+	).ID("motion-header")
 }
 
 func (a *app) replayAll() {
@@ -165,12 +165,12 @@ func (a *app) setStatus(text string) {
 }
 
 func (a *app) sectionElement(id, title, description string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewCard(id, fluidui.CardProps{Title: title, Description: description}, children...).
+	return fluidui.NewCard(fluidui.CardProps{Title: title, Description: description}, children...).ID(id).
 		WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(610), Grow: 1, MinWidth: fluidui.Px(430), Gap: 12})
 }
 
 func row(id string, children ...fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap}, children...)
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap}, children...).ID(id)
 }
 
 func run() error {

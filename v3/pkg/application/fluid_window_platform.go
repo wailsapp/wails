@@ -10,7 +10,7 @@ import (
 // of MacWindow, MacTitleBar, WindowsWindow and LinuxWindow is here, and a test holds it
 // to that, so a field added for web windows has to be decided on for GPU windows too. An
 // empty note means it works. Otherwise it does nothing, the note says why, and
-// NewFluidWindow warns when the field is set.
+// NewFluidUIWindow warns when the field is set.
 var gpuPlatformOptions = map[string]string{
 	"Mac.Backdrop":                           "",
 	"Mac.TranslucentMaterial":                "",
@@ -68,7 +68,7 @@ var gpuPlatformOptions = map[string]string{
 
 // warnGPUPlatformOptions says which of what was set will do nothing, rather than leave
 // someone to find out by looking.
-func (a *App) warnGPUPlatformOptions(options FluidWindowOptions) {
+func (a *App) warnGPUPlatformOptions(options FluidUIWindowOptions) {
 	value := reflect.ValueOf(options)
 	for path, note := range gpuPlatformOptions {
 		if note != "" && !gpuOptionField(value, path).IsZero() {

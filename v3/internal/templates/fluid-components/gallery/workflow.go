@@ -11,10 +11,10 @@ import (
 // small deploy pipeline with labelled edges, an animated retry loop, handles,
 // a minimap and zoom controls.
 func (d *Demo) workflowSection() fluidui.Element {
-	return fluidui.NewCard("workflow", fluidui.CardProps{
+	return fluidui.NewCard(fluidui.CardProps{
 		Title:       "Workflow Builder",
 		Description: "Click canvas for wheel zoom · drag nodes, pan, select and connect handles",
-	}).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(680), MinWidth: fluidui.Px(260), Height: fluidui.Px(420), Grow: 1, MaxWidth: fluidui.Px(780)})
+	}).ID("workflow").WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(680), MinWidth: fluidui.Px(260), Height: fluidui.Px(420), Grow: 1, MaxWidth: fluidui.Px(780)})
 }
 
 func (d *Demo) addWorkflow() error {

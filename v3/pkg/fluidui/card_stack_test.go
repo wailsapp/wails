@@ -18,7 +18,7 @@ func cardStackCards() []CardStackCard {
 func TestCardStackNavigationStateAndAccessibility(t *testing.T) {
 	var changes []CardStackState
 	var stack *CardStack
-	stackElement := NewCardStack("stack", CardStackProps{Label: "Design review", Depth: 1, OnChange: func(state CardStackState) {
+	stackElement := idNewCardStack("stack", CardStackProps{Label: "Design review", Depth: 1, OnChange: func(state CardStackState) {
 		changes = append(changes, state)
 	}}, cardStackCards()...).Into(&stack)
 	view := testUI(t, stackElement)
@@ -97,7 +97,7 @@ func TestCardStackNavigationStateAndAccessibility(t *testing.T) {
 
 func TestCardStackDepthLayoutAndPointerDrag(t *testing.T) {
 	var stack *CardStack
-	stackElement := NewCardStack("depth", CardStackProps{Depth: 1}, cardStackCards()...).Into(&stack)
+	stackElement := idNewCardStack("depth", CardStackProps{Depth: 1}, cardStackCards()...).Into(&stack)
 	stack.SetActive(2)
 	view := testUI(t, stackElement)
 
@@ -129,7 +129,7 @@ func TestCardStackDepthLayoutAndPointerDrag(t *testing.T) {
 	}
 
 	var loop *CardStack
-	loopElement := NewCardStack("loop", CardStackProps{Depth: 1, Loop: true, Active: 3}, cardStackCards()...).Into(&loop)
+	loopElement := idNewCardStack("loop", CardStackProps{Depth: 1, Loop: true, Active: 3}, cardStackCards()...).Into(&loop)
 	loopView := testUI(t, loopElement)
 	next, _ := loopView.Lookup("loop::card:0")
 	previous, _ := loopView.Lookup("loop::card:2")
@@ -138,7 +138,7 @@ func TestCardStackDepthLayoutAndPointerDrag(t *testing.T) {
 	}
 
 	var flat *CardStack
-	flatElement := NewCardStack("flat", CardStackProps{Depth: -1}, cardStackCards()...).Into(&flat)
+	flatElement := idNewCardStack("flat", CardStackProps{Depth: -1}, cardStackCards()...).Into(&flat)
 	flat.SetActive(1)
 	flatView := testUI(t, flatElement)
 	for i := 0; i < 4; i++ {
@@ -149,7 +149,7 @@ func TestCardStackDepthLayoutAndPointerDrag(t *testing.T) {
 	}
 
 	var defaulted *CardStack
-	defaultedElement := NewCardStack("default-depth", CardStackProps{}, cardStackCards()...).Into(&defaulted)
+	defaultedElement := idNewCardStack("default-depth", CardStackProps{}, cardStackCards()...).Into(&defaulted)
 	defaultView := testUI(t, defaultedElement)
 	for i := 0; i < 4; i++ {
 		card, _ := defaultView.Lookup(fmt.Sprintf("default-depth::card:%d", i))
@@ -161,7 +161,7 @@ func TestCardStackDepthLayoutAndPointerDrag(t *testing.T) {
 
 func TestCardStackReducedMotionTransitions(t *testing.T) {
 	var stack *CardStack
-	stackElement := NewCardStack("motion", CardStackProps{Depth: 2}, cardStackCards()...).Into(&stack)
+	stackElement := idNewCardStack("motion", CardStackProps{Depth: 2}, cardStackCards()...).Into(&stack)
 	view := testUI(t, stackElement)
 	view.Motion = DefaultMotion()
 	view.AnimationTime = 0
@@ -196,7 +196,7 @@ func TestCardStackReducedMotionTransitions(t *testing.T) {
 	}
 
 	var local *CardStack
-	NewCardStack("local-motion", CardStackProps{ReducedMotion: true, Depth: 1}, cardStackCards()...).Into(&local)
+	idNewCardStack("local-motion", CardStackProps{ReducedMotion: true, Depth: 1}, cardStackCards()...).Into(&local)
 	if local.cards[0].TransformTransition.Duration != 0 {
 		t.Fatal("local ReducedMotion retained a transition")
 	}
@@ -204,9 +204,9 @@ func TestCardStackReducedMotionTransitions(t *testing.T) {
 
 func TestCardStackOnlyActiveContentIsInteractive(t *testing.T) {
 	var stack *CardStack
-	stackElement := NewCardStack("interactive", CardStackProps{Depth: 2},
-		CardStackCard{Title: "One", Content: []Element{Button("one-action", "One")}},
-		CardStackCard{Title: "Two", Content: []Element{Button("two-action", "Two")}}).Into(&stack)
+	stackElement := idNewCardStack("interactive", CardStackProps{Depth: 2},
+		CardStackCard{Title: "One", Content: []Element{idButton("one-action", "One")}},
+		CardStackCard{Title: "Two", Content: []Element{idButton("two-action", "Two")}}).Into(&stack)
 	view := testUI(t, stackElement)
 	one, _ := view.Lookup("one-action")
 	two, _ := view.Lookup("two-action")

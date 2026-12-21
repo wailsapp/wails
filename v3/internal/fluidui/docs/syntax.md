@@ -10,13 +10,13 @@ import (
     "github.com/wailsapp/wails/v3/internal/fluidui/syntax"
 )
 
-editor := fluidui.NewTextarea("source", fluidui.TextareaProps{
+editor := fluidui.NewTextarea(fluidui.TextareaProps{
     Value: "package main\n",
-}).WithFontFamily(fluidui.MonospaceFont).WithSyntax(syntax.Go)
+}).ID("source").WithFontFamily(fluidui.MonospaceFont).WithSyntax(syntax.Go)
 
-code := fluidui.NewTypography("example", source, fluidui.TypographyProps{
+code := fluidui.NewTypography(source, fluidui.TypographyProps{
     Style: fluidui.CodeBlock,
-}).WithSyntax(syntax.Go)
+}).ID("example").WithSyntax(syntax.Go)
 
 preview, err := fluidui.AddTextView(fluidui.TextViewOptions{
     ID: "preview", Text: source, LineNumbers: true,

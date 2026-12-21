@@ -33,7 +33,7 @@ func VirtualListDemoSection() DemoSection {
 }
 
 func virtualListStates() fluidui.Element {
-	left := fluidui.NewFlex("nanoui-virtual-list-left", fluidui.FlexStyle{
+	left := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 16, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		virtualListPanel("nanoui-virtual-list-panel-normal", "Normal · selected row",
@@ -42,8 +42,8 @@ func virtualListStates() fluidui.Element {
 		virtualListPanel("nanoui-virtual-list-panel-focus", "Focused",
 			"Tab or click the list and use the arrow, Home, End and Page keys.",
 			VirtualListDemoFocusID, 184),
-	)
-	right := fluidui.NewFlex("nanoui-virtual-list-right", fluidui.FlexStyle{
+	).ID("nanoui-virtual-list-left")
+	right := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 16, Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0),
 	},
 		virtualListPanel("nanoui-virtual-list-panel-disabled", "Disabled",
@@ -55,20 +55,20 @@ func virtualListStates() fluidui.Element {
 		virtualListPanel("nanoui-virtual-list-panel-large", "Large collection · end",
 			"Ten thousand rows share one viewport; only the visible rows are painted.",
 			VirtualListDemoLargeID, 188),
-	)
-	return fluidui.NewFlex("nanoui-virtual-list-states", fluidui.FlexStyle{
+	).ID("nanoui-virtual-list-right")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 16, Width: fluidui.Percent(100), AlignItems: fluidui.AlignStart,
-	}, left, right)
+	}, left, right).ID("nanoui-virtual-list-states")
 }
 
 func virtualListPanel(id, title, description, hostID string, height float64) fluidui.Element {
-	host := fluidui.NewFlex(hostID+"-host", fluidui.FlexStyle{
+	host := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Width:     fluidui.Percent(100),
 		Height:    fluidui.Px(height),
 		MinWidth:  fluidui.Px(0),
 		NoShrink:  true,
-	})
+	}).ID(hostID + "-host")
 	return textStatePanel(id, title, description, host)
 }
 

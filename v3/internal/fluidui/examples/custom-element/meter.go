@@ -25,10 +25,10 @@ var (
 
 func newLevelMeter(id, label string, value float64) (fluidui.Element, *levelMeter) {
 	meter := &levelMeter{value: value}
-	element := fluidui.NewCustomElement(id, meter, fluidui.CustomElementOptions{
+	element := fluidui.NewCustomElement(meter, fluidui.CustomElementOptions{
 		Focusable:     true,
 		Accessibility: &fluidui.AccessibilityOptions{Role: fluidui.AccessibilitySlider, Label: &label},
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(128), NoShrink: true})
+	}).ID(id).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(128), NoShrink: true})
 	return element, meter
 }
 func (*levelMeter) Measure(fluidui.ElementConstraints) fluidui.ElementSize {

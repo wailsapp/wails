@@ -18,7 +18,7 @@ anywhere a window's tree takes one.
 ```go
 func inspectorListExample() fluidui.Element {
 	ink := fluidui.RGB(0x2563eb)
-	return fluidui.NewInspectorList("styles", fluidui.InspectorListOptions{
+	return fluidui.NewInspectorList(fluidui.InspectorListOptions{
 		NameWidth: 120,
 		Flex:      &fluidui.FlexStyle{Height: fluidui.Px(140)},
 		Rows: []fluidui.InspectorRow{
@@ -38,7 +38,7 @@ func inspectorListExample() fluidui.Element {
 ### NewInspectorList
 
 ```go
-func NewInspectorList(id string, o InspectorListOptions) Element
+func NewInspectorList(o InspectorListOptions) Element
 ```
 
 NewInspectorList is a list of names and values, as an inspector shows the properties of what is selected: rows that can be switched off, expanded, coloured or acted on. Options.ID is replaced by id. Use Into to reach its \*InspectorList.

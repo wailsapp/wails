@@ -12,7 +12,7 @@ import (
 func TestAttachmentValidationUpdatesAndRealActions(t *testing.T) {
 	for _, props := range []AttachmentProps{{Status: "bogus"}, {Progress: -.1}, {Progress: 1.1}, {Progress: math.NaN()}} {
 		ui := NewUI()
-		if err := ui.AddTree(NewAttachment("bad", "file.txt", props)); err == nil {
+		if err := ui.AddTree(idNewAttachment("bad", "file.txt", props)); err == nil {
 			t.Fatalf("accepted invalid attachment %+v", props)
 		}
 		if len(ui.widgets) != 0 {
@@ -23,7 +23,7 @@ func TestAttachmentValidationUpdatesAndRealActions(t *testing.T) {
 	r, gpu := gpuRoutingRenderer(t, 600, 400, 1, NeutralDark())
 	ui.MeasureWidget = r.MeasureWidget
 	opens, removes := 0, 0
-	if err := ui.AddTree(NewAttachment("file", "report.pdf", AttachmentProps{Description: "PDF document", OnOpen: func() { opens++ }, OnRemove: func() { removes++ }})); err != nil {
+	if err := ui.AddTree(idNewAttachment("file", "report.pdf", AttachmentProps{Description: "PDF document", OnOpen: func() { opens++ }, OnRemove: func() { removes++ }})); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 600, 400)
@@ -72,7 +72,7 @@ func TestBubbleReactionsAreRetainedAndValidateProps(t *testing.T) {
 	ui.MeasureWidget = r.MeasureWidget
 	var values []bool
 	props := BubbleProps{Reactions: []BubbleReaction{{Label: "Helpful", Count: 2, OnChange: func(value bool) { values = append(values, value) }}}}
-	if err := ui.AddTree(NewBubble("bubble", "Native bubble", props)); err != nil {
+	if err := ui.AddTree(idNewBubble("bubble", "Native bubble", props)); err != nil {
 		t.Fatal(err)
 	}
 	props.Reactions[0].Label = "mutated input"
@@ -92,11 +92,11 @@ func TestBubbleReactionsAreRetainedAndValidateProps(t *testing.T) {
 		t.Fatalf("reaction callbacks %v", values)
 	}
 	for _, element := range []Element{
-		NewBubble("bad", "", BubbleProps{Variant: "bogus"}),
-		NewBubble("bad", "", BubbleProps{Reactions: []BubbleReaction{{Label: "", Count: 1}}}),
-		NewBubble("bad", "", BubbleProps{Reactions: []BubbleReaction{{Label: "Oops", Count: -1}}}),
-		NewMessage("bad", "", MessageProps{Role: "bogus"}),
-		NewAttachment("bad", "", AttachmentProps{}),
+		idNewBubble("bad", "", BubbleProps{Variant: "bogus"}),
+		idNewBubble("bad", "", BubbleProps{Reactions: []BubbleReaction{{Label: "", Count: 1}}}),
+		idNewBubble("bad", "", BubbleProps{Reactions: []BubbleReaction{{Label: "Oops", Count: -1}}}),
+		idNewMessage("bad", "", MessageProps{Role: "bogus"}),
+		idNewAttachment("bad", "", AttachmentProps{}),
 	} {
 		if err := NewUI().AddTree(element); err == nil {
 			t.Fatal("accepted invalid conversational props")
@@ -111,7 +111,7 @@ func TestMessageWrappedTextFitsBubbleAtFinalWidth(t *testing.T) {
 			r, _ := gpuRoutingRenderer(t, width, 800, 1, NeutralDark())
 			ui.MeasureWidget = r.MeasureWidget
 			text := "Message 7. Scroll upward, then append or prepend history: your reading position stays stable."
-			if err := ui.AddTree(NewMessage("message", text, MessageProps{Role: role, Initials: "GO"})); err != nil {
+			if err := ui.AddTree(idNewMessage("message", text, MessageProps{Role: role, Initials: "GO"})); err != nil {
 				t.Fatal(err)
 			}
 			layoutAt(t, ui, float64(width), 800)
@@ -132,9 +132,9 @@ func TestBubbleMatchesReplyTextAndFitsShortText(t *testing.T) {
 	r, _ := gpuRoutingRenderer(t, 800, 600, 1, NeutralDark())
 	ui.MeasureWidget = r.MeasureWidget
 	long := "A longer message that wraps: it keeps going well past the width of the row, so that it has to break onto a second line."
-	if err := ui.AddTree(FlexColumn("root",
-		NewMessage("short", "hi", MessageProps{Role: MessageUser}),
-		NewMessage("long", long, MessageProps{Role: MessageUser}),
+	if err := ui.AddTree(idFlexColumn("root",
+		idNewMessage("short", "hi", MessageProps{Role: MessageUser}),
+		idNewMessage("long", long, MessageProps{Role: MessageUser}),
 	).Fill()); err != nil {
 		t.Fatal(err)
 	}
@@ -195,7 +195,7 @@ func TestBubbleReactionContrastOnPrimarySurface(t *testing.T) {
 			t.Cleanup(r.Close)
 			ui := NewUI()
 			ui.MeasureWidget = r.MeasureWidget
-			if err := ui.AddTree(NewBubble("bubble", "Primary bubble", BubbleProps{Reactions: []BubbleReaction{{Label: "Helpful", Count: 1, Selected: selected}}})); err != nil {
+			if err := ui.AddTree(idNewBubble("bubble", "Primary bubble", BubbleProps{Reactions: []BubbleReaction{{Label: "Helpful", Count: 1, Selected: selected}}})); err != nil {
 				t.Fatal(err)
 			}
 			layoutAt(t, ui, 400, 240)

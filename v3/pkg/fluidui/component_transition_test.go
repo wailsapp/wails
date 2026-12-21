@@ -10,8 +10,8 @@ import (
 func transitionFixture(t *testing.T) (*UI, *Widget, *Widget) {
 	t.Helper()
 	app := NewUI()
-	input := NewInput("field", InputProps{Value: "draft"}).WithFlex(FlexStyle{Width: Px(140), Height: Px(32)})
-	root := NewFlex("panel", FlexStyle{Width: Px(200), Height: Px(120)}, input)
+	input := idNewInput("field", InputProps{Value: "draft"}).WithFlex(FlexStyle{Width: Px(140), Height: Px(32)})
+	root := idNewFlex("panel", FlexStyle{Width: Px(200), Height: Px(120)}, input)
 	root.Widget.Surface = &SurfaceStyle{Radius: 4, Fill: Paint{Color: color.NRGBA{R: 200, A: 255}}}
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
@@ -242,12 +242,12 @@ func TestMorphCaptureUsesTargetsAndPreservesNilOverrides(t *testing.T) {
 
 func TestMorphSettlesSpecialAndHiddenNodes(t *testing.T) {
 	app := NewUI()
-	content := NewCollapsibleContent("content", NewButton("child", "Child", ButtonProps{}))
-	hidden := NewFlex("hidden", FlexStyle{})
+	content := idNewCollapsibleContent("content", idNewButton("child", "Child", ButtonProps{}))
+	hidden := idNewFlex("hidden", FlexStyle{})
 	hidden.Widget.Hidden = true
-	presented := NewFlex("presented", FlexStyle{})
+	presented := idNewFlex("presented", FlexStyle{})
 	presented.Widget.PresentationBounds = func() Rect { return Rect{W: 80, H: 40} }
-	tree := NewFlex("root", FlexStyle{Direction: Column}, NewCollapsible("fold", CollapsibleProps{Open: true}, content), hidden, presented)
+	tree := idNewFlex("root", FlexStyle{Direction: Column}, idNewCollapsible("fold", CollapsibleProps{Open: true}, content), hidden, presented)
 	if err := app.AddTree(tree); err != nil {
 		t.Fatal(err)
 	}
@@ -283,7 +283,7 @@ func TestMorphSettlesSpecialAndHiddenNodes(t *testing.T) {
 
 func TestMorphNeedsViewportBeforeMutation(t *testing.T) {
 	app := NewUI()
-	root := NewFlex("root", FlexStyle{Width: Px(100)})
+	root := idNewFlex("root", FlexStyle{Width: Px(100)})
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

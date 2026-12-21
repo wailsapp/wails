@@ -16,7 +16,7 @@ func microControlsFixture(t *testing.T) *Demo {
 	d.UI.Motion = borealis.Skin().Motion()
 	// The native host supplies intrinsic text sizes through its renderer.
 	d.UI.MeasureWidget = func(*fluidui.Widget) (float64, float64) { return 100, 32 }
-	if err := d.UI.AddTree(fluidui.NewFlex("micro-fixture", fluidui.FlexStyle{Direction: fluidui.Column}, dynamicMicroControls(d))); err != nil {
+	if err := d.UI.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, dynamicMicroControls(d)).ID("micro-fixture")); err != nil {
 		t.Fatal(err)
 	}
 	if err := d.UI.Layout(fluidui.Rect{W: 1128, H: 800}); err != nil {

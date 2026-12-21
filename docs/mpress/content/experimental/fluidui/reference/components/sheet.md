@@ -17,21 +17,21 @@ anywhere a window's tree takes one.
 
 ```go
 func sheetExample() fluidui.Element {
-	return fluidui.NewFlex("sheet-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewButton("open", "Open settings", fluidui.ButtonProps{Variant: fluidui.Outline, Trigger: "settings"}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewButton("Open settings", fluidui.ButtonProps{Variant: fluidui.Outline, Trigger: "settings"}).ID("open"),
 		// The children stack under the title and scroll if they need to; a last
 		// row of buttons stays at the foot.
-		fluidui.NewSheet("settings", fluidui.SheetProps{
+		fluidui.NewSheet(fluidui.SheetProps{
 			Title:       "Settings",
 			Description: "Change how the app looks and behaves.",
 			Options:     fluidui.SheetOptions{Side: fluidui.SheetRight, Extent: 320},
 		},
-			fluidui.NewInput("display-name", fluidui.InputProps{Placeholder: "Display name"}),
-			fluidui.NewFlex("notify-row", fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
-				fluidui.NewSwitch("notify", fluidui.SwitchProps{Checked: true}),
-				fluidui.NewText("notify-label", "Email notifications", fluidui.TextProps{})),
-			fluidui.NewFlex("settings-footer", fluidui.FlexStyle{Gap: 8},
-				fluidui.NewButton("save", "Save changes", fluidui.ButtonProps{CloseTarget: "settings"}))))
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "Display name"}),
+			fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter},
+				fluidui.NewSwitch(fluidui.SwitchProps{Checked: true}).ID("notify"),
+				fluidui.NewText("Email notifications", fluidui.TextProps{})),
+			fluidui.NewFlex(fluidui.FlexStyle{Gap: 8},
+				fluidui.NewButton("Save changes", fluidui.ButtonProps{CloseTarget: "settings"}).ID("save"))).ID("settings"))
 }
 ```
 
@@ -40,7 +40,7 @@ func sheetExample() fluidui.Element {
 ### NewSheet
 
 ```go
-func NewSheet(id string, props SheetProps, children ...Element) Element
+func NewSheet(props SheetProps, children ...Element) Element
 ```
 
 NewSheet is a panel that slides in from an edge of the window. Its ordinary children are stacked under the title and description with a 16px gap, and scroll when they are taller than the room; a last child that is a row of buttons, or the child named by FooterID, is the footer at its foot. Name a scroll area as Options.ContentID to arrange the content yourself, or place children with Bounds to put them exactly.

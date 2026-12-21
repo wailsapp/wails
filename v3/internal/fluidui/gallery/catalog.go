@@ -78,33 +78,33 @@ func NewComponentCatalogWithExamples(theme Theme, examples ...ComponentExample) 
 	for i, entry := range c.entries {
 		choices[i] = SelectOption{Value: entry.ID, Label: entry.Name}
 	}
-	picker := Select("catalog-picker").Options(choices).Value("button").OnChange(func(id string) {
+	picker := Select().ID("catalog-picker").Options(choices).Value("button").OnChange(func(id string) {
 		if err := c.Select(id); err != nil {
 			c.status(err.Error())
 		}
 	}).Fluid().Height(Px(36)).NoShrink()
-	search := Input("catalog-search").Placeholder("Find a component…").OnChange(c.Filter).Width(Px(250)).Height(Px(36)).NoShrink()
+	search := Input().ID("catalog-search").Placeholder("Find a component…").OnChange(c.Filter).Width(Px(250)).Height(Px(36)).NoShrink()
 
 	headerChildren := []Element{
-		Text("catalog-brand", "Australis / Go").FontSize(20).Weight(600).Grow(1), search,
+		Text("Australis / Go").ID("catalog-brand").FontSize(20).Weight(600).Grow(1), search,
 	}
 	headerChildren = append(headerChildren, c.themeControls()...)
 	headerChildren = append(headerChildren, picker)
-	header := FlexRow("catalog-header", headerChildren...).Wrap().Gap(12).Padding(16).Align(AlignCenter).NoShrink()
-	nav := FlexColumn("catalog-nav").Gap(2).Fluid().Padding(8)
+	header := FlexRow(headerChildren...).ID("catalog-header").Wrap().Gap(12).Padding(16).Align(AlignCenter).NoShrink()
+	nav := FlexColumn().ID("catalog-nav").Gap(2).Fluid().Padding(8)
 	for _, entry := range c.entries {
-		button := Button("catalog-nav::"+entry.ID, entry.Name).Variant(Ghost).OnClick(func() {
+		button := Button(entry.Name).ID("catalog-nav::" + entry.ID).Variant(Ghost).OnClick(func() {
 			if err := c.Select(entry.ID); err != nil {
 				c.status(err.Error())
 			}
 		}).Height(Px(34)).Fluid().NoShrink()
 		nav = nav.WithChildren(button)
 	}
-	side := ScrollArea("catalog-navigation", nav).Width(Px(210)).Height(Percent(100)).NoShrink()
-	viewport := ScrollArea("catalog-preview").WithFlex(FlexStyle{Grow: 1, Height: Percent(100), MinWidth: Px(0)})
-	main := NewFlex("catalog-main", FlexStyle{Direction: Row, Grow: 1, MinHeight: Px(0)}, side, viewport)
-	footer := Text("catalog-status", fmt.Sprintf("%d native component examples · Tab to navigate · all controls are live", len(c.entries))).FontSize(12).WithFlex(FlexStyle{Height: Px(32), NoShrink: true, Margin: Edges{Left: 16}})
-	root := FlexColumn("catalog", header, NewSeparator("catalog-rule").Height(Px(1)).NoShrink(), main, footer).Fluid().Height(Percent(100))
+	side := ScrollArea(nav).ID("catalog-navigation").Width(Px(210)).Height(Percent(100)).NoShrink()
+	viewport := ScrollArea().ID("catalog-preview").WithFlex(FlexStyle{Grow: 1, Height: Percent(100), MinWidth: Px(0)})
+	main := NewFlex(FlexStyle{Direction: Row, Grow: 1, MinHeight: Px(0)}, side, viewport).ID("catalog-main")
+	footer := Text(fmt.Sprintf("%d native component examples · Tab to navigate · all controls are live", len(c.entries))).ID("catalog-status").FontSize(12).WithFlex(FlexStyle{Height: Px(32), NoShrink: true, Margin: Edges{Left: 16}})
+	root := FlexColumn(header, NewSeparator().ID("catalog-rule").Height(Px(1)).NoShrink(), main, footer).ID("catalog").Fluid().Height(Percent(100))
 	root = root.WithBeforeLayout(func(app *UI, _ *Widget) {
 		compact := app.Viewport.W < 700
 		byID(app, "catalog-navigation").Hidden = compact
@@ -156,9 +156,9 @@ func (c *ComponentCatalog) Select(id string) error {
 			return err
 		}
 	}
-	page := FlexColumn("catalog-page",
-		NewTypography("catalog-title", entry.Name, TypographyProps{Style: Heading2}),
-		NewTypography("catalog-description", "Native widgets, real state and typed Go callbacks. Try the controls below.", TypographyProps{Style: MutedText})).Gap(20).Padding(28).Fluid()
+	page := FlexColumn(
+		NewTypography(entry.Name, TypographyProps{Style: Heading2}).ID("catalog-title"),
+		NewTypography("Native widgets, real state and typed Go callbacks. Try the controls below.", TypographyProps{Style: MutedText}).ID("catalog-description")).ID("catalog-page").Gap(20).Padding(28).Fluid()
 	page.Widget.Parent = "catalog-preview"
 	if err := c.UI.AddTree(page); err != nil {
 		return err

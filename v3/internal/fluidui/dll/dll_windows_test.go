@@ -66,7 +66,7 @@ func TestDirectoriesStopAtNearestModule(t *testing.T) {
 
 func TestLoadDoesNotSearchPath(t *testing.T) {
 	dir := t.TempDir()
-	const name = "fluid_ui_path_only_regression.dll"
+	const name = "fluid_path_only_regression.dll"
 	if err := os.WriteFile(filepath.Join(dir, name), []byte("not a DLL"), 0600); err != nil {
 		t.Fatal(err)
 	}

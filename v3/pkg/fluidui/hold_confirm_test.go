@@ -18,7 +18,7 @@ func holdCenter(t *testing.T, view *UI, id string) (float64, float64) {
 func TestHoldToConfirmPointerProgressAndExactlyOnce(t *testing.T) {
 	confirms, cancels := 0, 0
 	var hold *HoldToConfirm
-	holdElement := NewHoldToConfirm("hold", "Delete", HoldToConfirmProps{
+	holdElement := idNewHoldToConfirm("hold", "Delete", HoldToConfirmProps{
 		Duration:  500 * time.Millisecond,
 		OnConfirm: func() { confirms++ },
 		OnCancel:  func() { cancels++ },
@@ -57,7 +57,7 @@ func TestHoldToConfirmPointerProgressAndExactlyOnce(t *testing.T) {
 func TestHoldToConfirmPointerLeaveAndReleaseCancel(t *testing.T) {
 	confirms, cancels := 0, 0
 	var hold *HoldToConfirm
-	holdElement := NewHoldToConfirm("hold", "Delete", HoldToConfirmProps{
+	holdElement := idNewHoldToConfirm("hold", "Delete", HoldToConfirmProps{
 		Duration:  time.Second,
 		OnConfirm: func() { confirms++ },
 		OnCancel:  func() { cancels++ },
@@ -90,12 +90,12 @@ func TestHoldToConfirmPointerLeaveAndReleaseCancel(t *testing.T) {
 func TestHoldToConfirmKeyboardUsesSameDurationAndCancelsOnRelease(t *testing.T) {
 	confirms, cancels := 0, 0
 	var hold *HoldToConfirm
-	holdElement := NewHoldToConfirm("hold", "Publish", HoldToConfirmProps{
+	holdElement := idNewHoldToConfirm("hold", "Publish", HoldToConfirmProps{
 		Duration:  500 * time.Millisecond,
 		OnConfirm: func() { confirms++ },
 		OnCancel:  func() { cancels++ },
 	}).Into(&hold)
-	view := testUI(t, holdElement, Button("other", "Other"))
+	view := testUI(t, holdElement, idButton("other", "Other"))
 	if err := view.Focus("hold"); err != nil {
 		t.Fatal(err)
 	}
@@ -158,7 +158,7 @@ func TestHoldToConfirmPaintsProgressAndCancelFeedback(t *testing.T) {
 	}
 	defer renderer.Close()
 	var hold *HoldToConfirm
-	holdElement := NewHoldToConfirm("hold", "Delete", HoldToConfirmProps{Duration: 500 * time.Millisecond}).Into(&hold)
+	holdElement := idNewHoldToConfirm("hold", "Delete", HoldToConfirmProps{Duration: 500 * time.Millisecond}).Into(&hold)
 	view := testUI(t, holdElement)
 	view.Draw(renderer)
 	x, y := holdCenter(t, view, "hold")
@@ -173,7 +173,7 @@ func TestHoldToConfirmPaintsProgressAndCancelFeedback(t *testing.T) {
 func TestHoldToConfirmHiddenAncestorCancels(t *testing.T) {
 	confirms, cancels := 0, 0
 	var hold *HoldToConfirm
-	holdElement := NewHoldToConfirm("hold", "Delete", HoldToConfirmProps{
+	holdElement := idNewHoldToConfirm("hold", "Delete", HoldToConfirmProps{
 		Duration:  500 * time.Millisecond,
 		OnConfirm: func() { confirms++ },
 		OnCancel:  func() { cancels++ },
@@ -198,7 +198,7 @@ func TestHoldToConfirmHiddenAncestorCancels(t *testing.T) {
 func TestHoldToConfirmDisabledReducedMotionAndAccessibility(t *testing.T) {
 	confirms, cancels := 0, 0
 	var hold *HoldToConfirm
-	holdElement := NewHoldToConfirm("hold", "Delete", HoldToConfirmProps{
+	holdElement := idNewHoldToConfirm("hold", "Delete", HoldToConfirmProps{
 		Duration:  500 * time.Millisecond,
 		Disabled:  true,
 		OnConfirm: func() { confirms++ },
@@ -250,7 +250,7 @@ func TestHoldToConfirmDisabledReducedMotionAndAccessibility(t *testing.T) {
 
 func TestHoldToConfirmOnlySchedulesItsActiveSemanticTimers(t *testing.T) {
 	var hold *HoldToConfirm
-	holdElement := NewHoldToConfirm("hold-idle", "Confirm", HoldToConfirmProps{Duration: 500 * time.Millisecond}).Into(&hold)
+	holdElement := idNewHoldToConfirm("hold-idle", "Confirm", HoldToConfirmProps{Duration: 500 * time.Millisecond}).Into(&hold)
 	view := testUI(t, holdElement)
 	if view.HasPendingTimers() {
 		t.Fatal("idle hold control keeps host awake")

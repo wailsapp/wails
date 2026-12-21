@@ -90,7 +90,7 @@ type Snapshot struct {
 // queued, which is what the user was looking at, however long it waits behind
 // others. Two quick clicks each save what they saw:
 //
-//	fluidui.Button("save", "Save").DoWith(fluidui.With(title, save))
+//	fluidui.Button("Save").DoWith(fluidui.With(title, save))
 func With[T any](r Ref[T], f func(T) error) Snapshot {
 	return Snapshot{capture: func() capturedAction {
 		value := r.Get()

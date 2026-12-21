@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func virtualListExample() fluidui.Element {
-	status := fluidui.NewText("list-status", "Choose a line", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a line", fluidui.TextProps{})
 	const count = 100000
-	return fluidui.NewFlex("list-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewVirtualList("log", fluidui.VirtualListOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewVirtualList(fluidui.VirtualListOptions{
 			Count:      count,
 			RowHeight:  24,
 			FontFamily: fluidui.MonospaceFont,
@@ -36,7 +36,7 @@ func virtualListExample() fluidui.Element {
 				r.Text(line, fmt.Sprintf("%06d  request handled in %d ms", index+1, 3+index%40), 13, 400, r.Theme.Foreground, false)
 			},
 			OnSelect: func(index int) { status.Widget.Text = fmt.Sprintf("Line %d of %d", index+1, count) },
-		}),
+		}).ID("log"),
 		status)
 }
 ```
@@ -46,7 +46,7 @@ func virtualListExample() fluidui.Element {
 ### NewVirtualList
 
 ```go
-func NewVirtualList(id string, o VirtualListOptions) Element
+func NewVirtualList(o VirtualListOptions) Element
 ```
 
 NewVirtualList paints only the visible rows of a long list. Options.ID is replaced by id. Use Into to reach its \*VirtualList.

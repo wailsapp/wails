@@ -38,10 +38,15 @@ type SystemWebViewFrame struct {
 }
 type SystemWebViewProvider interface{ SystemWebViews() []SystemWebViewFrame }
 
-func NewSystemWebView(id string, props SystemWebViewProps) Element {
+func NewSystemWebView(props SystemWebViewProps) Element {
+	return idNewSystemWebView(placeholderID(), props)
+}
+
+// idNewSystemWebView is NewSystemWebView with the ID it is given.
+func idNewSystemWebView(id string, props SystemWebViewProps) Element {
 	state := &systemWebView{props: props, instance: systemWebViewSerial.Add(1)}
 	state.props.AllowedOrigins = append([]string(nil), props.AllowedOrigins...)
-	e := NewEmbeddedSurface(id, EmbeddedSurfaceProps{})
+	e := idNewEmbeddedSurface(id, EmbeddedSurfaceProps{})
 	e.Widget.component.state = state
 	label := "Web content"
 	e.Widget.Accessibility = &AccessibilityOptions{Label: &label}

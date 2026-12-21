@@ -29,7 +29,7 @@ func (b *widgetCompiler) toasterPlaceholder(_ *Node, w *fluidui.Widget, p Props)
 func (b *widgetCompiler) contextMenu(_ *Node, w *fluidui.Widget, p Props) string {
 	w.Flex.Gap = cssPixels(p.str("gap"), 8)
 	if !b.design {
-		b.adopt(w, fluidui.NewContextMenu(w.ID, fluidui.ContextMenuProps{Options: selectOptions("dropdown", p.list("items"))}))
+		b.adopt(w, fluidui.NewContextMenu(fluidui.ContextMenuProps{Options: selectOptions("dropdown", p.list("items"))}).ID(w.ID))
 	}
 	return w.ID
 }
@@ -55,9 +55,9 @@ func (b *widgetCompiler) calendar(n *Node, w *fluidui.Widget, p Props) {
 	if err != nil {
 		b.issueOn(n, "value", err.Error())
 	}
-	b.adopt(w, fluidui.NewCalendar(w.ID, fluidui.CalendarProps{Options: fluidui.CalendarOptions{Mode: fluidui.CalendarSelectionMode(p.str("mode")), Selected: dates,
+	b.adopt(w, fluidui.NewCalendar(fluidui.CalendarProps{Options: fluidui.CalendarOptions{Mode: fluidui.CalendarSelectionMode(p.str("mode")), Selected: dates,
 		MinDate: b.dateProp(n, p, "min"), MaxDate: b.dateProp(n, p, "max"), FixedWeeks: p.flag("fixedWeeks"),
-		ShowWeekNumbers: p.flag("weekNumbers"), HideOutsideDays: p.flag("hideOutsideDays")}}))
+		ShowWeekNumbers: p.flag("weekNumbers"), HideOutsideDays: p.flag("hideOutsideDays")}}).ID(w.ID))
 	w.Flex.AlignSelf = fluidui.AlignStart
 }
 
@@ -107,8 +107,8 @@ func (b *widgetCompiler) combobox(n *Node, w *fluidui.Widget, p Props) {
 		b.issueOn(n, "value", fmt.Sprintf("%q is not one of the options", selected))
 		selected = ""
 	}
-	b.adopt(control, fluidui.NewCombobox(control.ID, fluidui.ComboboxProps{Placeholder: p.str("placeholder"),
-		Options: fluidui.ComboboxOptions{Options: options, Selected: selected, EmptyText: p.str("emptyText"), ShowClear: p.flag("clearable"), AutoHighlight: true}}))
+	b.adopt(control, fluidui.NewCombobox(fluidui.ComboboxProps{Placeholder: p.str("placeholder"),
+		Options: fluidui.ComboboxOptions{Options: options, Selected: selected, EmptyText: p.str("emptyText"), ShowClear: p.flag("clearable"), AutoHighlight: true}}).ID(control.ID))
 	control.Flex.Height = fluidui.Px(skinSize(b.metrics().ControlHeight, 36))
 }
 
@@ -139,7 +139,7 @@ func (b *widgetCompiler) command(n *Node, w *fluidui.Widget, p Props) {
 		b.issueOn(n, "value", fmt.Sprintf("%q is not one of the commands", selected))
 		selected = ""
 	}
-	b.adopt(w, fluidui.NewCommand(w.ID, fluidui.CommandProps{Options: fluidui.CommandOptions{Items: items, Selected: selected, Placeholder: p.str("placeholder"), EmptyText: p.str("emptyText"), Loop: true}}))
+	b.adopt(w, fluidui.NewCommand(fluidui.CommandProps{Options: fluidui.CommandOptions{Items: items, Selected: selected, Placeholder: p.str("placeholder"), EmptyText: p.str("emptyText"), Loop: true}}).ID(w.ID))
 	w.Flex.Height = fluidui.Px(p.num("height", 280))
 }
 
@@ -153,7 +153,7 @@ func commandItems(list []string) []fluidui.CommandItem {
 }
 
 func (b *widgetCompiler) toggle(w *fluidui.Widget, p Props) {
-	b.adopt(w, fluidui.NewToggle(w.ID, p.str("label"), fluidui.ToggleProps{Pressed: p.flag("checked"), Variant: variant(p.str("variant")), Icons: fluidui.IconSlots{Leading: renderIcon(p.str("icon"))}}))
+	b.adopt(w, fluidui.NewToggle(p.str("label"), fluidui.ToggleProps{Pressed: p.flag("checked"), Variant: variant(p.str("variant")), Icons: fluidui.IconSlots{Leading: renderIcon(p.str("icon"))}}).ID(w.ID))
 	w.Flex.Height = fluidui.Px(controlSize(p.str("size"), b.metrics().ButtonHeight))
 	w.Flex.AlignSelf = fluidui.AlignStart
 }
@@ -167,7 +167,7 @@ func (b *widgetCompiler) inputOTP(n *Node, w *fluidui.Widget, p Props) {
 		b.issueOn(n, "value", fmt.Sprintf("%q does not fit this code", value))
 		value = ""
 	}
-	b.adopt(control, fluidui.NewInputOTP(control.ID, fluidui.InputOTPProps{Value: value, Options: *options}))
+	b.adopt(control, fluidui.NewInputOTP(fluidui.InputOTPProps{Value: value, Options: *options}).ID(control.ID))
 	control.Flex.Height = fluidui.Px(36)
 	control.Flex.AlignSelf = fluidui.AlignStart
 }

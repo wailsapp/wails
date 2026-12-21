@@ -44,15 +44,15 @@ func checkInputGroupAccessibilityNative(t *testing.T, dark bool, scale float64, 
 	app := fluidui.NewUI()
 	app.ReducedMotion = true
 	app.MeasureWidget = r.MeasureWidget
-	status := fluidui.Text("status", "Ready").Height(fluidui.Px(24))
+	status := fluidui.Text("Ready").ID("status").Height(fluidui.Px(24))
 	calls := 0
-	button := fluidui.NewInputGroupButton("send", "Send", fluidui.InputGroupButtonProps{ButtonProps: fluidui.ButtonProps{OnClick: func() {
+	button := fluidui.NewInputGroupButton("Send", fluidui.InputGroupButtonProps{ButtonProps: fluidui.ButtonProps{OnClick: func() {
 		calls++
 		status.Widget.Text = fmt.Sprintf("Sent %d", calls)
-	}}})
-	group := fluidui.NewInputGroup("compose", fluidui.Input("editor").Value("Retained draft"),
-		fluidui.NewInputGroupAddon("tools", fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd}, button)).Width(fluidui.Percent(100)).Height(fluidui.Px(36))
-	root := fluidui.FlexColumn("stage", group, status).Gap(12).Padding(12).Width(fluidui.Px(float64(width)))
+	}}}).ID("send")
+	group := fluidui.NewInputGroup(fluidui.Input().ID("editor").Value("Retained draft"),
+		fluidui.NewInputGroupAddon(fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd}, button).ID("tools")).ID("compose").Width(fluidui.Percent(100)).Height(fluidui.Px(36))
+	root := fluidui.FlexColumn(group, status).ID("stage").Gap(12).Padding(12).Width(fluidui.Px(float64(width)))
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

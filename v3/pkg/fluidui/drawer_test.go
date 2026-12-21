@@ -23,7 +23,7 @@ func TestDrawerValidationIsAtomic(t *testing.T) {
 		{ID: "drawer", SnapPoints: []float64{.5, .25}}, {ID: "drawer", SnapPoints: []float64{.5, .5}},
 		{ID: "drawer", SnapPoints: []float64{1.1}}, {ID: "drawer", SnapPoints: []float64{math.NaN()}},
 		{ID: "drawer", InitialSnap: 2}, {ID: "drawer", AnimationDuration: -time.Millisecond},
-		{ID: "drawer", Content: []Element{Button("drawer::handle", "Duplicate")}},
+		{ID: "drawer", Content: []Element{idButton("drawer::handle", "Duplicate")}},
 	}
 	for _, options := range cases {
 		ui, _, _ := drawerTestUI(t)
@@ -38,14 +38,14 @@ func TestDrawerValidationIsAtomic(t *testing.T) {
 
 func TestDrawerKeyboardFocusAndModalDismissal(t *testing.T) {
 	ui, _, _ := drawerTestUI(t)
-	opener := Button("open", "Open").Trigger("drawer").WithBounds(Rect{20, 20, 100, 36})
+	opener := idButton("open", "Open").Trigger("drawer").WithBounds(Rect{20, 20, 100, 36})
 	if err := ui.AddTree(opener); err != nil {
 		t.Fatal(err)
 	}
 	changes := 0
 	d, err := ui.AddDrawer(DrawerOptions{ID: "drawer", Title: "Edit settings", Description: "These are real native controls.",
-		Content: []Element{Input("name").Value("Lea").Height(Px(36)).NoShrink()},
-		Footer:  []Element{Button("cancel", "Cancel").CloseTarget("drawer")},
+		Content: []Element{idInput("name").Value("Lea").Height(Px(36)).NoShrink()},
+		Footer:  []Element{idButton("cancel", "Cancel").CloseTarget("drawer")},
 		OnEvent: func(e Event) {
 			if e.Type == Change {
 				snap := e.Value.(DrawerSnap)
@@ -166,10 +166,10 @@ func TestDrawerResponsiveSidesAndIndependentScrolling(t *testing.T) {
 			ui, _, _ := drawerTestUI(t)
 			children := make([]Element, 12)
 			for i := range children {
-				children[i] = Text(string(rune('a'+i)), "Scrollable row").Height(Px(40)).NoShrink()
+				children[i] = idText(string(rune('a'+i)), "Scrollable row").Height(Px(40)).NoShrink()
 			}
 			d, err := ui.AddDrawer(DrawerOptions{ID: "drawer", Side: side, Open: true, Content: children,
-				Footer: []Element{Button("done", "Done").CloseTarget("drawer")}})
+				Footer: []Element{idButton("done", "Done").CloseTarget("drawer")}})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -217,7 +217,7 @@ func TestDrawerResponsiveSidesAndIndependentScrolling(t *testing.T) {
 func TestDrawerAnimationUsesExplicitUIClockAndGPUPrimitives(t *testing.T) {
 	ui, r, g := drawerTestUI(t)
 	d, err := ui.AddDrawer(DrawerOptions{ID: "drawer", Open: true, AnimationDuration: 200 * time.Millisecond, Title: "Native drawer",
-		Description: "Content and handle are retained widgets.", Content: []Element{Input("real-input").Value("Editable")}})
+		Description: "Content and handle are retained widgets.", Content: []Element{idInput("real-input").Value("Editable")}})
 	if err != nil {
 		t.Fatal(err)
 	}

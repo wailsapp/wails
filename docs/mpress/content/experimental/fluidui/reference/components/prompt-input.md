@@ -17,12 +17,12 @@ anywhere a window's tree takes one.
 
 ```go
 func promptInputExample() fluidui.Element {
-	status := fluidui.NewText("prompt-status", "Ask for a change", fluidui.TextProps{})
+	status := fluidui.NewText("Ask for a change", fluidui.TextProps{})
 	var prompt *fluidui.PromptInput
-	return fluidui.NewFlex("prompt-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewPromptInput("prompt", fluidui.PromptInputProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewPromptInput(fluidui.PromptInputProps{
 			Placeholder: "Ask the assistant to change something",
-			Footer:      []fluidui.Element{fluidui.NewText("hint", "Enter to send, Shift+Enter for a new line", fluidui.TextProps{Size: 12, Truncate: true}).Muted()},
+			Footer:      []fluidui.Element{fluidui.NewText("Enter to send, Shift+Enter for a new line", fluidui.TextProps{Size: 12, Truncate: true}).Muted()},
 			OnSubmit: func(text string) {
 				status.Widget.Text = "Working on: " + text
 				// While busy the Send button becomes Stop.
@@ -42,13 +42,13 @@ func promptInputExample() fluidui.Element {
 ### NewPromptInput
 
 ```go
-func NewPromptInput(id string, props PromptInputProps) Element
+func NewPromptInput(props PromptInputProps) Element
 ```
 
 NewPromptInput is a chat composer: a framed field that grows with its text, over a row of Footer elements and a Send button, or Stop while Busy. BindValue binds the field's text as it does a Textarea's, and BindEnabled enables the whole composer. Use Into to reach its \*PromptInput:
 
 	var prompt *fluidui.PromptInput
-	fluidui.NewPromptInput("prompt", fluidui.PromptInputProps{
+	fluidui.NewPromptInput(fluidui.PromptInputProps{
 		Placeholder: "Ask Claude to change something…",
 		OnSubmit:    func(text string) { prompt.SetBusy(true); go run(text) },
 		OnStop:      cancel,

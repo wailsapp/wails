@@ -129,18 +129,18 @@ func (l *timelineLab) seek(seconds float64) {
 
 func (l *timelineLab) section() fluidui.Element {
 	bars := []fluidui.Element{
-		fluidui.NewFlex("timeline-track-a", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Padding: fluidui.AllEdges(6), Height: fluidui.Px(50), NoShrink: true}, fluidui.Text("timeline-caption-a", "track A · at 0").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), motionViewport("timeline-lane-a", 16, timelineBar(l.barIDs[0]))),
-		fluidui.NewFlex("timeline-track-b", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Padding: fluidui.AllEdges(6), Height: fluidui.Px(50), NoShrink: true}, fluidui.Text("timeline-caption-b", "track B · at label second").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), motionViewport("timeline-lane-b", 16, timelineBar(l.barIDs[1]))),
-		fluidui.NewFlex("timeline-track-c", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Padding: fluidui.AllEdges(6), Height: fluidui.Px(50), NoShrink: true}, fluidui.Text("timeline-caption-c", "track C · at label third").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), motionViewport("timeline-lane-c", 16, timelineBar(l.barIDs[2]))),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Padding: fluidui.AllEdges(6), Height: fluidui.Px(50), NoShrink: true}, fluidui.Text("track A · at 0").ID("timeline-caption-a").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), motionViewport("timeline-lane-a", 16, timelineBar(l.barIDs[0]))).ID("timeline-track-a"),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Padding: fluidui.AllEdges(6), Height: fluidui.Px(50), NoShrink: true}, fluidui.Text("track B · at label second").ID("timeline-caption-b").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), motionViewport("timeline-lane-b", 16, timelineBar(l.barIDs[1]))).ID("timeline-track-b"),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Padding: fluidui.AllEdges(6), Height: fluidui.Px(50), NoShrink: true}, fluidui.Text("track C · at label third").ID("timeline-caption-c").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), motionViewport("timeline-lane-c", 16, timelineBar(l.barIDs[2]))).ID("timeline-track-c"),
 	}
 	controls := row("timeline-controls",
-		fluidui.Button("timeline-play", "Play").OnClick(l.play),
-		fluidui.Button("timeline-pause", "Pause").OnClick(l.pause),
-		fluidui.Button("timeline-reverse", "Reverse").OnClick(l.reverse),
-		fluidui.Button("timeline-restart", "Restart").OnClick(l.restart),
+		fluidui.Button("Play").ID("timeline-play").OnClick(l.play),
+		fluidui.Button("Pause").ID("timeline-pause").OnClick(l.pause),
+		fluidui.Button("Reverse").ID("timeline-reverse").OnClick(l.reverse),
+		fluidui.Button("Restart").ID("timeline-restart").OnClick(l.restart),
 	)
-	progress := fluidui.Slider("timeline-progress").Position(0).Step(.01).OnChange(func(v float64) { l.seek(v) }).Range(0, l.timeline.Duration())
-	status := fluidui.NewText("timeline-status", "playhead 0.00 / 0.00 s", fluidui.TextProps{Truncate: true})
+	progress := fluidui.Slider().ID("timeline-progress").Position(0).Step(.01).OnChange(func(v float64) { l.seek(v) }).Range(0, l.timeline.Duration())
+	status := fluidui.NewText("playhead 0.00 / 0.00 s", fluidui.TextProps{Truncate: true}).ID("timeline-status")
 	e := l.app.sectionElement("timeline-panel", "Timeline transport", "Tracks, labels, play/pause, reverse, restart and scrubbing with one animations.Sequence playhead.", bars[0], bars[1], bars[2], controls, progress, status)
 	e.Widget.OnStep = func(u *fluidui.UI, _ *fluidui.Widget) bool { return l.step(u.AnimationTime) }
 	return e

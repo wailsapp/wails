@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func switchExample() fluidui.Element {
-	status := fluidui.NewText("airplane-status", "Airplane mode is off", fluidui.TextProps{})
-	return fluidui.NewFlex("switch-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewFlex("airplane-row", fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
-			fluidui.NewSwitch("airplane", fluidui.SwitchProps{
+	status := fluidui.NewText("Airplane mode is off", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
+			fluidui.NewSwitch(fluidui.SwitchProps{
 				OnChange: func(on bool) {
 					if on {
 						status.Widget.Text = "Airplane mode is on"
@@ -28,12 +28,12 @@ func switchExample() fluidui.Element {
 						status.Widget.Text = "Airplane mode is off"
 					}
 				},
-			}),
-			fluidui.NewLabel("airplane-label", "Airplane mode").For("airplane")),
+			}).ID("airplane"),
+			fluidui.NewLabel("Airplane mode").For("airplane")),
 		status,
-		fluidui.NewFlex("wifi-row", fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
-			fluidui.NewSwitch("wifi", fluidui.SwitchProps{Checked: true}),
-			fluidui.NewLabel("wifi-label", "Wi-Fi").For("wifi")))
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, AlignItems: fluidui.AlignCenter},
+			fluidui.NewSwitch(fluidui.SwitchProps{Checked: true}).ID("wifi"),
+			fluidui.NewLabel("Wi-Fi").For("wifi")))
 }
 ```
 
@@ -42,7 +42,7 @@ func switchExample() fluidui.Element {
 ### NewSwitch
 
 ```go
-func NewSwitch(id string, props SwitchProps) Element
+func NewSwitch(props SwitchProps) Element
 ```
 
 ### SwitchProps

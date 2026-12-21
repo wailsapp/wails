@@ -42,11 +42,11 @@ func TestCalendarDirectionBrowserKeys(t *testing.T) {
 				disabled[date] = true
 			}
 			ui := NewUI()
-			calendar := NewCalendar("calendar", CalendarProps{Options: CalendarOptions{
+			calendar := idNewCalendar("calendar", CalendarProps{Options: CalendarOptions{
 				Month: parse(tc.Month), Today: testDate(2026, 10, 4), Selected: []time.Time{parse(tc.Selected)}, WeekStartsOn: tc.WeekStartsOn,
 				DisabledDate: func(date time.Time) bool { return disabled[date.Format("2006-01-02")] },
 			}}).WithBounds(Rect{20, 30, 248, 331.1875})
-			if err := ui.AddTree(NewDirection("dir", tc.Direction, calendar)); err != nil {
+			if err := ui.AddTree(idNewDirection("dir", tc.Direction, calendar)); err != nil {
 				t.Fatal(err)
 			}
 			checkCalendarDirectionPaint(t, ui, calendar.Widget, tc.Direction)
@@ -140,10 +140,10 @@ func TestCalendarDirectionPointerAndNestedOverride(t *testing.T) {
 	for _, direction := range []Direction{LeftToRight, RightToLeft} {
 		t.Run(string(direction), func(t *testing.T) {
 			ui := NewUI()
-			calendar := NewCalendar("calendar", CalendarProps{Options: CalendarOptions{
+			calendar := idNewCalendar("calendar", CalendarProps{Options: CalendarOptions{
 				Month: testDate(2026, 10, 1), Today: testDate(2026, 10, 4), WeekStartsOn: time.Monday,
 			}}).WithBounds(Rect{20, 30, 248, 331.1875})
-			if err := ui.AddTree(NewDirection("outer", RightToLeft, NewDirection("inner", direction, calendar))); err != nil {
+			if err := ui.AddTree(idNewDirection("outer", RightToLeft, idNewDirection("inner", direction, calendar))); err != nil {
 				t.Fatal(err)
 			}
 			checkCalendarDirectionPaint(t, ui, calendar.Widget, direction)
@@ -187,10 +187,10 @@ func TestCalendarDirectionPointerAndNestedOverride(t *testing.T) {
 func TestDatePickerRTLRevealsMirroredWeekday(t *testing.T) {
 	ui := NewUI()
 	ui.Viewport = Rect{10, 20, 165, 210}
-	picker := NewDatePicker("date", DatePickerProps{Options: DatePickerOptions{Calendar: CalendarOptions{
+	picker := idNewDatePicker("date", DatePickerProps{Options: DatePickerOptions{Calendar: CalendarOptions{
 		Today: testDate(2026, 10, 4), Selected: []time.Time{testDate(2026, 10, 4)},
 	}}}).WithBounds(Rect{20, 40, 130, 36})
-	if err := ui.AddTree(NewDirection("rtl", RightToLeft, picker)); err != nil {
+	if err := ui.AddTree(idNewDirection("rtl", RightToLeft, picker)); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.OpenDatePicker("date"); err != nil {

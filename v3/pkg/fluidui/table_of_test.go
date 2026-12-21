@@ -73,7 +73,7 @@ func TestTableColumnsComeFromTheStruct(t *testing.T) {
 
 func TestATableShowsAndFormatsItsRows(t *testing.T) {
 	orders := NewProperty(someOrders(100))
-	view := listView(t, TableOf("orders", orders).Key(orderKey).Element)
+	view := listView(t, idTableOf("orders", orders).Key(orderKey).Element)
 	got := bodyRow(t, view, "orders", 2)
 	if got[0] != "Order 0098" || got[1] != "3" || got[2] != "No" || got[3] != "2026-01-01 14:00" {
 		t.Fatalf("%q", got)
@@ -90,7 +90,7 @@ func TestATableShowsAndFormatsItsRows(t *testing.T) {
 func TestATableSorts(t *testing.T) {
 	orders := NewProperty(someOrders(1000))
 	chosen := NewProperty(tableOrder{})
-	view := listView(t, TableOf("orders", orders).Key(orderKey).Select(chosen).Element)
+	view := listView(t, idTableOf("orders", orders).Key(orderKey).Select(chosen).Element)
 	clickWidget(t, view, "orders::heading-0")
 	layoutTwice(t, view)
 	if got := bodyRow(t, view, "orders", 0)[0]; got != "Order 0001" {
@@ -133,7 +133,7 @@ func TestATableSorts(t *testing.T) {
 
 func TestATableIsATable(t *testing.T) {
 	orders := NewProperty(someOrders(50))
-	view := listView(t, TableOf("orders", orders).Key(orderKey).Element)
+	view := listView(t, idTableOf("orders", orders).Key(orderKey).Element)
 	roles := map[AccessibilityRole]int{}
 	for _, node := range view.AccessibilityTree() {
 		roles[node.Role]++
@@ -146,7 +146,7 @@ func TestATableIsATable(t *testing.T) {
 func TestATableOfPointers(t *testing.T) {
 	first := tableOrder{ID: "a", Name: "First"}
 	orders := NewProperty([]*tableOrder{&first, nil})
-	view := listView(t, TableOf("orders", orders).Element)
+	view := listView(t, idTableOf("orders", orders).Element)
 	clickWidget(t, view, "orders::heading-0")
 	layoutTwice(t, view)
 	if got := bodyRow(t, view, "orders", 1)[0]; got != "First" {
@@ -156,7 +156,7 @@ func TestATableOfPointers(t *testing.T) {
 
 func BenchmarkSortATableOfTenThousand(b *testing.B) {
 	orders := NewProperty(someOrders(10000))
-	view := listView(b, TableOf("orders", orders).Key(orderKey).Element)
+	view := listView(b, idTableOf("orders", orders).Key(orderKey).Element)
 	b.ResetTimer()
 	for i := 0; b.Loop(); i++ {
 		view.Dispatch(Event{Type: Click, ID: "orders::heading-0"})
@@ -168,7 +168,7 @@ func BenchmarkSortATableOfTenThousand(b *testing.B) {
 
 func BenchmarkSetATableOfTenThousand(b *testing.B) {
 	orders := NewProperty(someOrders(10000))
-	view := listView(b, TableOf("orders", orders).Key(orderKey).Element)
+	view := listView(b, idTableOf("orders", orders).Key(orderKey).Element)
 	view.Dispatch(Event{Type: Click, ID: "orders::heading-0"})
 	first, next := orders.Get(), someOrders(10000)
 	for i := range next {

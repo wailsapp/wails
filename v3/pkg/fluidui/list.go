@@ -26,7 +26,7 @@ const (
 // a list of T can take. Go has no generic methods, so Key and Select cannot be on
 // Element itself. Call them first: any Element modifier gives a plain Element.
 //
-//	fluidui.List("notes", notes, row).Key(noteID).Select(current).Width(fluidui.Px(260))
+//	fluidui.List(notes, row).Key(noteID).Select(current).Width(fluidui.Px(260))
 //
 // Where a plain Element is needed with no modifier, use its Element field.
 type ListElement[T any] struct {
@@ -65,8 +65,8 @@ func (l ListElement[T]) OnRow(action func(T) error) ListElement[T] {
 
 // List shows a slice as a scrolling column of rows, one Element per row:
 //
-//	fluidui.List("notes", notes, func(n Note) fluidui.Element {
-//		return fluidui.FlexRow("row", fluidui.Text("title", n.Title).Grow(1), fluidui.Button("x", "Delete").Do(remove(n)))
+//	fluidui.List(notes, func(n Note) fluidui.Element {
+//		return fluidui.FlexRow(fluidui.Text(n.Title).Grow(1), fluidui.Button("Delete").Do(remove(n)))
 //	})
 //
 // Rows are real widgets, however long the slice: only those in view exist, in slots
@@ -87,7 +87,12 @@ func (l ListElement[T]) OnRow(action func(T) error) ListElement[T] {
 //
 // Use it inside a tree with AddTree. There is no UI.AddList, because a method cannot
 // be generic.
-func List[T any](id string, rows Ref[[]T], row func(T) Element) ListElement[T] {
+func List[T any](rows Ref[[]T], row func(T) Element) ListElement[T] {
+	return idList[T](placeholderID(), rows, row)
+}
+
+// idList is List with the ID it is given.
+func idList[T any](id string, rows Ref[[]T], row func(T) Element) ListElement[T] {
 	list := &typedList[T]{rows: rows, row: row}
 	if rows == nil || row == nil || id == "" {
 		return ListElement[T]{failedElement(id, errors.New("a list needs an ID, a Ref and a row function")), list}
@@ -329,8 +334,8 @@ func newRowPool(id string, source rowSource, options rowPoolOptions) *rowPool {
 
 // element builds the pool's widgets. connect runs when they are registered.
 func (p *rowPool) element(connect func(*UI, string) error) Element {
-	content := FlexColumn(p.id + "::rows").Width(Percent(100)).Height(Px(0))
-	root := ScrollArea(p.id, content).WithFlex(FlexStyle{Width: Percent(100), Grow: 1, Basis: Px(0), MinHeight: Px(0), MinWidth: Px(0)}).handle(func(event Event) {
+	content := idFlexColumn(p.id + "::rows").Width(Percent(100)).Height(Px(0))
+	root := idScrollArea(p.id, content).WithFlex(FlexStyle{Width: Percent(100), Grow: 1, Basis: Px(0), MinHeight: Px(0), MinWidth: Px(0)}).handle(func(event Event) {
 		if event.Type == Scroll {
 			p.scrolled()
 		}
@@ -677,7 +682,7 @@ func (p *rowPool) place(slot *rowSlot, i int) {
 func (p *rowPool) build(slot *rowSlot, i int, sameRow bool) {
 	var fresh []*Widget
 	var parentOf []int
-	element, err := scopeRow(p.source.rowElement(i), slot.root.ID+":", -1, &fresh, &parentOf)
+	element, err := scopeRowIDs(p.source.rowElement(i), slot.root.ID+":", &fresh, &parentOf)
 	if err == nil && element.Widget == nil {
 		err = errors.New("a row returned no element")
 	}
@@ -730,7 +735,30 @@ func (p *rowPool) flushMounts() {
 }
 
 // scopeRow resolves a row's element, and makes its IDs unique to its slot.
-func scopeRow(e Element, prefix string, parent int, widgets *[]*Widget, parents *[]int) (Element, error) {
+// scopeRowIDs is scopeRow for a whole row. An element of the row without an ID is
+// named by its place in the row, so a row's widgets have the same IDs each time it
+// is built, and IDs in the row that name others of its widgets are scoped with them.
+func scopeRowIDs(e Element, prefix string, widgets *[]*Widget, parents *[]int) (Element, error) {
+	r := newIDResolver(nil)
+	start := len(*widgets)
+	e, err := scopeRow(r, e, prefix, "", map[string]int{}, -1, widgets, parents)
+	if err != nil {
+		return e, err
+	}
+	for _, w := range (*widgets)[start:] {
+		// The row's widgets have their IDs already, and their parents and where focus
+		// returns to are not scoped.
+		id, parent, returnFocus := w.ID, w.Parent, w.returnFocus
+		renameReferences(w, func(reference string) string { return prefix + r.apply(reference) })
+		w.ID, w.Parent, w.returnFocus = id, parent, returnFocus
+	}
+	return e, nil
+}
+
+func scopeRow(r *idResolver, e Element, prefix, local string, counts map[string]int, parent int, widgets *[]*Widget, parents *[]int) (Element, error) {
+	if e.Widget != nil {
+		r.name(e.Widget, local, counts)
+	}
 	e = e.built()
 	w := e.Widget
 	if w == nil {
@@ -739,22 +767,15 @@ func scopeRow(e Element, prefix string, parent int, widgets *[]*Widget, parents 
 	if e.err != nil {
 		return e, fmt.Errorf("element %q: %w", w.ID, e.err)
 	}
+	w.ID = r.apply(w.ID)
+	local = w.ID
 	w.ID = prefix + w.ID
-	if w.component != nil {
-		if field, ok := w.component.state.(*fieldState); ok {
-			field.control = prefix + field.control
-		}
-	}
-	for _, reference := range []*string{&w.Group, &w.Trigger, &w.CloseTarget, &w.labelFor, &w.DragWithin} {
-		if *reference != "" {
-			*reference = prefix + *reference
-		}
-	}
 	own := len(*widgets)
 	*widgets, *parents = append(*widgets, w), append(*parents, parent)
 	children := make([]Element, len(e.Children))
+	childCounts := map[string]int{}
 	for i, child := range e.Children {
-		scoped, err := scopeRow(child, prefix, own, widgets, parents)
+		scoped, err := scopeRow(r, child, prefix, local, childCounts, own, widgets, parents)
 		if err != nil {
 			return e, err
 		}

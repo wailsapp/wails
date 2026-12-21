@@ -12,7 +12,7 @@ import (
 func (d *Demo) imageComparison() fluidui.Element {
 	before, after := comparisonDemoImages()
 	var comparison *fluidui.ImageComparison
-	comparisonElement := fluidui.NewImageComparison("image-comparison-demo", fluidui.ImageComparisonProps{
+	comparisonElement := fluidui.NewImageComparison(fluidui.ImageComparisonProps{
 		Label:    "Landscape grade comparison",
 		Before:   fluidui.ImageComparisonImage{Bitmap: before, Label: "Original"},
 		After:    fluidui.ImageComparisonImage{Bitmap: after, Label: "Graded"},
@@ -20,10 +20,10 @@ func (d *Demo) imageComparison() fluidui.Element {
 		OnChange: func(position float64) {
 			d.status(fmt.Sprintf("Image comparison: %.0f%% original", position))
 		},
-	}).Into(&comparison)
+	}).ID("image-comparison-demo").Into(&comparison)
 	return section("image-comparison", "Image Comparison", "Aligned images with a draggable, keyboard-operable divider", 500, 340,
 		comparisonElement,
-		fluidui.Text("image-comparison-hint", "Drag anywhere on the image, or focus the divider and use the arrow keys, Home or End.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+		fluidui.Text("Drag anywhere on the image, or focus the divider and use the arrow keys, Home or End.").ID("image-comparison-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 }
 
 func comparisonDemoImages() (*fluidui.Bitmap, *fluidui.Bitmap) {

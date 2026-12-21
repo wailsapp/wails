@@ -45,28 +45,28 @@ func newStockStudy(d *Demo) *stockStudy {
 func (s *stockStudy) workspace() fluidui.Element {
 	count := studioText("study-stock-count", "12 instruments", 11, 500, true)
 	s.count = count.Widget
-	filter := fluidui.NewTabs("study-stock-filter", fluidui.TabsProps{Value: "all", Items: []fluidui.TabItem{{Value: "all", Text: "All"}, {Value: "gainers", Text: "Gainers"}, {Value: "losers", Text: "Losers"}}, OnChange: func(v string) { s.filter = v; s.filterStocks() }}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
-	search := fluidui.Input("study-stock-search").Placeholder("Find a symbol or company…").OnChange(func(q string) { s.query = q; s.filterStocks() })
+	filter := fluidui.NewTabs(fluidui.TabsProps{Value: "all", Items: []fluidui.TabItem{{Value: "all", Text: "All"}, {Value: "gainers", Text: "Gainers"}, {Value: "losers", Text: "Losers"}}, OnChange: func(v string) { s.filter = v; s.filterStocks() }}).ID("study-stock-filter").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
+	search := fluidui.Input().ID("study-stock-search").Placeholder("Find a symbol or company…").OnChange(func(q string) { s.query = q; s.filterStocks() })
 	searchLabel := "Find a symbol or company"
 	search.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &searchLabel}
-	list := fluidui.NewFlex("study-stock-rows", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0})
+	list := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0}).ID("study-stock-rows")
 	for i, stock := range s.stocks {
 		list.Children = append(list.Children, s.stockRow(stock, i))
 	}
-	watchlist := fluidui.NewFlex("study-watchlist", fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(354), MinWidth: fluidui.Px(260), Grow: 1, Gap: 0},
-		fluidui.NewFlex("study-watchlist-heading", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(16), Gap: 10},
-			fluidui.NewFlex("study-watchlist-title-row", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter}, studioText("study-watchlist-title", "Watchlist", 13, 600, false), fluidui.NewFlex("study-count-gap", fluidui.FlexStyle{Grow: 1}), count), search, filter), list)
+	watchlist := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(354), MinWidth: fluidui.Px(260), Grow: 1, Gap: 0},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(16), Gap: 10},
+			fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter}, studioText("study-watchlist-title", "Watchlist", 13, 600, false), fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("study-count-gap"), count).ID("study-watchlist-title-row"), search, filter).ID("study-watchlist-heading"), list).ID("study-watchlist")
 	watchlist.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		studyFlatSurface(r, b)
 		r.Fill(fluidui.Rect{X: b.X + b.W - 1, Y: b.Y, W: 1, H: b.H}, 0, r.Theme.Border)
 	}
 	detail := s.detail()
-	body := fluidui.NewFlex("study-stock-panes", fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: 0, AlignItems: fluidui.AlignStretch}, watchlist, detail)
-	return fluidui.NewScrollArea("study-workspace-scroll", fluidui.ScrollAreaProps{}, body).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
+	body := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: 0, AlignItems: fluidui.AlignStretch}, watchlist, detail).ID("study-stock-panes")
+	return fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, body).ID("study-workspace-scroll").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
 }
 
 func (s *stockStudy) stockRow(stock *studyStock, index int) fluidui.Element {
-	e := fluidui.Button("study-stock-"+stock.symbol, stock.symbol).OnClick(func() { s.selectStock(stock) }).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(58), NoShrink: true})
+	e := fluidui.Button(stock.symbol).ID("study-stock-" + stock.symbol).OnClick(func() { s.selectStock(stock) }).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(58), NoShrink: true})
 	stock.row = e.Widget
 	label := stock.symbol + ", " + stock.name
 	e.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
@@ -127,35 +127,35 @@ func (s *stockStudy) detail() fluidui.Element {
 			return true
 		}
 	}
-	stats := fluidui.NewFlex("study-stock-statistics", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 16})
+	stats := fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 16}).ID("study-stock-statistics")
 	for i, label := range []string{"Open", "Previous close", "Average price", "Volume", "Day low", "Day high", "Turnover", "Market"} {
 		value := studioText(fmt.Sprintf("study-stat-%d", i), "", 13, 500, false)
 		s.statistics = append(s.statistics, value.Widget)
-		stats.Children = append(stats.Children, fluidui.NewFlex(fmt.Sprintf("study-stat-field-%d", i), fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Percent(21), Grow: 1, MinWidth: fluidui.Px(82), Gap: 4}, studioText(fmt.Sprintf("study-stat-label-%d", i), label, 11, 400, true), value))
+		stats.Children = append(stats.Children, fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Percent(21), Grow: 1, MinWidth: fluidui.Px(82), Gap: 4}, studioText(fmt.Sprintf("study-stat-label-%d", i), label, 11, 400, true), value).ID(fmt.Sprintf("study-stat-field-%d", i)))
 	}
-	heading := fluidui.NewFlex("study-stock-summary", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 12},
-		fluidui.NewFlex("study-stock-identity", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 16}, fluidui.NewFlex("study-stock-names", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3, Grow: 1}, title, name), sector),
-		fluidui.NewFlex("study-stock-quote", fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 16}, price, change), stats)
+	heading := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 12},
+		fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 16}, fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3, Grow: 1}, title, name).ID("study-stock-names"), sector).ID("study-stock-identity"),
+		fluidui.NewFlex(fluidui.FlexStyle{AlignItems: fluidui.AlignCenter, Gap: 16}, price, change).ID("study-stock-quote"), stats).ID("study-stock-summary")
 	heading.Widget.Paint = studyFlatSurface
-	period := fluidui.NewTabs("study-stock-period", fluidui.TabsProps{Value: "day", Items: []fluidui.TabItem{{Value: "day", Text: "Intraday"}, {Value: "week", Text: "1 week"}, {Value: "month", Text: "1 month"}, {Value: "year", Text: "1 year"}}, OnChange: func(v string) { s.period = v; s.updateChart() }}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
-	chart := fluidui.NewChart("study-stock-chart", fluidui.ChartProps{Options: fluidui.ChartOptions{Labels: []string{"09:30", "10:00"}, Series: []fluidui.ChartSeries{{Key: "price", Label: "Price", Values: []float64{47, 46.64}}}}, OnChange: func(p fluidui.ChartSelection) {
+	period := fluidui.NewTabs(fluidui.TabsProps{Value: "day", Items: []fluidui.TabItem{{Value: "day", Text: "Intraday"}, {Value: "week", Text: "1 week"}, {Value: "month", Text: "1 month"}, {Value: "year", Text: "1 year"}}, OnChange: func(v string) { s.period = v; s.updateChart() }}).ID("study-stock-period").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
+	chart := fluidui.NewChart(fluidui.ChartProps{Options: fluidui.ChartOptions{Labels: []string{"09:30", "10:00"}, Series: []fluidui.ChartSeries{{Key: "price", Label: "Price", Values: []float64{47, 46.64}}}}, OnChange: func(p fluidui.ChartSelection) {
 		s.d.status(fmt.Sprintf("%s · %s · %.2f", s.selected.symbol, p.Label, p.Value))
-	}}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(326), NoShrink: true})
+	}}).ID("study-stock-chart").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(326), NoShrink: true})
 	s.chart = chart.Widget
-	chartSection := fluidui.NewFlex("study-stock-chart-section", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 12}, period, chart)
+	chartSection := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 12}, period, chart).ID("study-stock-chart-section")
 	chartSection.Widget.Paint = studyFlatSurface
-	ranges := fluidui.NewFlex("study-stock-ranges", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 12}, studioText("study-stock-ranges-title", "Price ranges", 13, 600, false))
+	ranges := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(20), Gap: 12}, studioText("study-stock-ranges-title", "Price ranges", 13, 600, false)).ID("study-stock-ranges")
 	for i, text := range []string{"5 days", "20 days", "60 days"} {
 		caption := studioText(fmt.Sprintf("study-range-caption-%d", i), "", 11, 400, true)
 		s.ranges = append(s.ranges, caption.Widget)
-		bar := fluidui.NewProgress(fmt.Sprintf("study-range-value-%d", i), 0).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(6), Grow: 1})
+		bar := fluidui.NewProgress(0).ID(fmt.Sprintf("study-range-value-%d", i)).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(6), Grow: 1})
 		s.rangeBars = append(s.rangeBars, bar.Widget)
-		ranges.Children = append(ranges.Children, fluidui.NewFlex(fmt.Sprintf("study-range-%d", i), fluidui.FlexStyle{Gap: 16, AlignItems: fluidui.AlignCenter}, studioText(fmt.Sprintf("study-range-label-%d", i), text, 11, 400, true).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(60), NoShrink: true}), bar, caption))
+		ranges.Children = append(ranges.Children, fluidui.NewFlex(fluidui.FlexStyle{Gap: 16, AlignItems: fluidui.AlignCenter}, studioText(fmt.Sprintf("study-range-label-%d", i), text, 11, 400, true).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(60), NoShrink: true}), bar, caption).ID(fmt.Sprintf("study-range-%d", i)))
 	}
 	ranges.Widget.Paint = studyFlatSurface
-	actions := fluidui.NewFlex("study-order-actions", fluidui.FlexStyle{Gap: 10, Padding: fluidui.AllEdges(20), AlignItems: fluidui.AlignCenter}, studioText("study-order-note", "Sample orders", 11, 400, true), fluidui.NewFlex("study-order-spacer", fluidui.FlexStyle{Grow: 1}),
-		fluidui.Button("study-sell", "Sell…").Variant(fluidui.Outline).OnClick(func() { s.openOrder("Sell") }).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(100), Height: fluidui.Px(32)}), fluidui.Button("study-buy", "Buy…").OnClick(func() { s.openOrder("Buy") }).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(100), Height: fluidui.Px(32)}))
-	detail := fluidui.NewFlex("study-stock-detail", fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(600), Grow: 2, MinWidth: fluidui.Px(380), Gap: 0}, heading, chartSection, ranges, actions)
+	actions := fluidui.NewFlex(fluidui.FlexStyle{Gap: 10, Padding: fluidui.AllEdges(20), AlignItems: fluidui.AlignCenter}, studioText("study-order-note", "Sample orders", 11, 400, true), fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("study-order-spacer"),
+		fluidui.Button("Sell…").ID("study-sell").Variant(fluidui.Outline).OnClick(func() { s.openOrder("Sell") }).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(100), Height: fluidui.Px(32)}), fluidui.Button("Buy…").ID("study-buy").OnClick(func() { s.openOrder("Buy") }).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(100), Height: fluidui.Px(32)})).ID("study-order-actions")
+	detail := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Basis: fluidui.Px(600), Grow: 2, MinWidth: fluidui.Px(380), Gap: 0}, heading, chartSection, ranges, actions).ID("study-stock-detail")
 	detail.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, r.Theme.Card) }
 	return detail
 }
@@ -215,9 +215,9 @@ func (s *stockStudy) filterStocks() {
 }
 
 func (s *stockStudy) orderDialog() fluidui.Element {
-	dialog := fluidui.NewDialog("study-order-dialog", fluidui.DialogProps{Title: "Order preview", Description: "This is sample data. No order will be placed."},
+	dialog := fluidui.NewDialog(fluidui.DialogProps{Title: "Order preview", Description: "This is sample data. No order will be placed."},
 		studyField("study-order-quantity-field", "Quantity", numberField("study-order-quantity", 10, 1, 1000, 1, nil)),
-		fluidui.Button("study-order-done", "Close preview").OnClick(func() { _ = s.d.UI.CloseOverlay("study-order-dialog") }))
+		fluidui.Button("Close preview").ID("study-order-done").OnClick(func() { _ = s.d.UI.CloseOverlay("study-order-dialog") })).ID("study-order-dialog")
 	s.order = dialog.Widget
 	return dialog
 }

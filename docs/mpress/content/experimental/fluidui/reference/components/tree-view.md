@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func treeViewExample() fluidui.Element {
-	status := fluidui.NewText("tree-status", "Choose a file", fluidui.TextProps{})
-	return fluidui.NewFlex("tree-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewTreeView("project", fluidui.TreeViewOptions{
+	status := fluidui.NewText("Choose a file", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewTreeView(fluidui.TreeViewOptions{
 			Nodes: []fluidui.TreeNode{
 				{ID: "cmd", Text: "cmd", Branch: true, Icon: lucide.Folder},
 				{ID: "main", Parent: "cmd", Text: "main.go", Icon: lucide.File, Detail: "1.2 kB"},
@@ -44,7 +44,7 @@ func treeViewExample() fluidui.Element {
 ### NewTreeView
 
 ```go
-func NewTreeView(id string, options TreeViewOptions) Element
+func NewTreeView(options TreeViewOptions) Element
 ```
 
 NewTreeView is an expandable tree. Options.ID is replaced by id. Use Into to reach its \*TreeView.

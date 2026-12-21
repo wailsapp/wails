@@ -7,7 +7,7 @@ import (
 )
 
 func TestTheHostHearsWhatTheUILeaves(t *testing.T) {
-	view := mountTree(t, Input("title"))
+	view := mountTree(t, idInput("title"))
 	var heard []Key
 	bound := true
 	view.SetHostKeys(uihost.Key{}, func(key Key, _ Modifiers) bool {
@@ -45,7 +45,7 @@ func TestTheHostHearsWhatTheUILeaves(t *testing.T) {
 }
 
 func TestAFieldDoesItsOwnEditsBeforeTheHostHears(t *testing.T) {
-	view := mountTree(t, Input("title"))
+	view := mountTree(t, idInput("title"))
 	var heard []Key
 	view.SetHostKeys(uihost.Key{}, func(key Key, _ Modifiers) bool {
 		heard = append(heard, key)

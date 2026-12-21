@@ -169,9 +169,9 @@ presence amount:
 
 ```go
 // One menu.
-menu := fluidui.NewDropdownMenu("menu", "Open", fluidui.DropdownMenuProps{
+menu := fluidui.NewDropdownMenu("Open", fluidui.DropdownMenuProps{
     PopupAnimation: fluidui.PopupSlideDown, Options: options,
-})
+}).ID("menu")
 
 // Every popup in the UI (a widget's own style still wins).
 view.Motion = fluidui.DefaultMotion()
@@ -186,9 +186,9 @@ every style immediate. `UI.PopupPresence(id)` reports the live open amount.
 ## Native FluidUI integration
 
 ```go
-card := fluidui.NewCard("stats", fluidui.CardProps{Title: "Statistics"},
-    fluidui.NewText("copy", "FluidUI keeps its native geometry.", fluidui.TextProps{Truncate: true}),
-).WithMotion(&fluidui.MotionSpec{
+card := fluidui.NewCard(fluidui.CardProps{Title: "Statistics"},
+    fluidui.NewText("FluidUI keeps its native geometry.", fluidui.TextProps{Truncate: true}).ID("copy"),
+).ID("stats").WithMotion(&fluidui.MotionSpec{
     Initial:    animations.NewProps().WithOpacity(0).WithY(24).WithScale(.96),
     Animate:    animations.NewProps().WithOpacity(1),
     Transition: animations.SpringTransition(animations.SpringGentle()),
@@ -202,7 +202,7 @@ custom hosts advance `UI.AnimationTime` and call `UI.StepEffects` after input.
 ### Gestures
 
 ```go
-button := fluidui.NewButton("save", "Save", fluidui.ButtonProps{OnClick: save}).
+button := fluidui.NewButton("Save", fluidui.ButtonProps{OnClick: save}).ID("save").
     WithMotion(&fluidui.MotionSpec{
         Animate:    animations.NewProps().WithScale(1),
         WhileHover: animations.NewProps().WithScale(1.04),
@@ -219,7 +219,7 @@ currently displayed value.
 ### Drag
 
 ```go
-card := fluidui.NewFlex("card", fluidui.FlexStyle{Height: fluidui.Px(80)}, content...).
+card := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(80)}, content...).ID("card").
     WithMotion(&fluidui.MotionSpec{
         Animate:   animations.NewProps(),
         WhileDrag: animations.NewProps().WithScale(1.04),
@@ -251,9 +251,9 @@ A `MotionSpec` can resolve named states directly, so switching a variant does no
 rebuild the widget or its animation:
 
 ```go
-card := fluidui.NewCard("card", fluidui.CardProps{Title: "Card"},
-    fluidui.NewText("copy", "Named states, one retained widget.", fluidui.TextProps{Truncate: true}),
-).WithMotion(&fluidui.MotionSpec{
+card := fluidui.NewCard(fluidui.CardProps{Title: "Card"},
+    fluidui.NewText("Named states, one retained widget.", fluidui.TextProps{Truncate: true}).ID("copy"),
+).ID("card").WithMotion(&fluidui.MotionSpec{
     Variants: animations.Variants{
         "hidden": animations.NewProps().WithOpacity(0).WithY(16),
         "shown":  animations.NewProps().WithOpacity(1),
@@ -299,7 +299,7 @@ automatically: the control's surface token still owns it.
 ### Text flying in
 
 ```go
-title := fluidui.NewText("title", "Motion, natively.", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).
+title := fluidui.NewText("Motion, natively.", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title").
     WithMotion(&fluidui.MotionSpec{
         Animate: animations.NewProps(),
         Text: &fluidui.TextMotion{
@@ -327,7 +327,7 @@ wipe := &fluidui.MotionSpec{
     Animate:    animations.NewProps().WithWipe(animations.Wipe{Shape: animations.WipeRect, Progress: 1}),
     Transition: animations.TweenTransition(.45, animations.EaseInOut),
 }
-screen := fluidui.NewFlex("screen", fluidui.FlexStyle{Direction: fluidui.Column}, content...).WithMotion(wipe)
+screen := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, content...).ID("screen").WithMotion(wipe)
 ```
 
 `WipeRect` moves a straight edge in `Angle` degrees, `WipeCircle` grows from a
@@ -368,7 +368,7 @@ keyframe. It belongs on the UI goroutine like any other mutation.
 ### Exit and presence
 
 ```go
-toast := fluidui.NewNotification("saved", fluidui.NotificationProps{...}).
+toast := fluidui.NewNotification(fluidui.NotificationProps{...}).ID("saved").
     WithMotion(&fluidui.MotionSpec{
         Initial: animations.NewProps().WithOpacity(0).WithY(-8),
         Animate: animations.NewProps().WithOpacity(1),
@@ -698,7 +698,7 @@ bounds; rendering, clipping and pointer hits follow the displayed controls.
 Text is redrawn at its normal size rather than scaled as a screenshot.
 
 ```go
-pane := fluidui.NewFlex("workspace", fluidui.FlexStyle{Grow: 1}, sidebar, document).
+pane := fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}, sidebar, document).ID("workspace").
     WithLayoutGroup(fluidui.Transition{Duration: .22, Easing: fluidui.EaseOut})
 ```
 

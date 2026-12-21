@@ -32,8 +32,13 @@ type EmbeddedSurfaceProps struct {
 
 // NewEmbeddedSurface creates a focusable host without introducing a dependency
 // on its document or graphics engine into the native component library.
-func NewEmbeddedSurface(id string, p EmbeddedSurfaceProps) Element {
-	e := Button(id, "")
+func NewEmbeddedSurface(p EmbeddedSurfaceProps) Element {
+	return idNewEmbeddedSurface(placeholderID(), p)
+}
+
+// idNewEmbeddedSurface is NewEmbeddedSurface with the ID it is given.
+func idNewEmbeddedSurface(id string, p EmbeddedSurfaceProps) Element {
+	e := idButton(id, "")
 	s := &embeddedSurface{props: p}
 	e.Widget.PaintControl = func(r *Renderer, w *Widget, _ ControlState) bool {
 		if p.Paint != nil {

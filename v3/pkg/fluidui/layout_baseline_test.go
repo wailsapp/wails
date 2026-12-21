@@ -7,14 +7,14 @@ import (
 
 func TestFlexAndGridAlignRealTextBaselines(t *testing.T) {
 	for _, grid := range []bool{false, true} {
-		large := NewTypography("large", "Heading", TypographyProps{Style: Heading1})
-		small := NewLabel("small", "unit").Size(40, 20)
-		box := NewFlex("box", FlexStyle{Width: Px(10), Height: Px(10)})
+		large := idNewTypography("large", "Heading", TypographyProps{Style: Heading1})
+		small := idNewLabel("small", "unit").Size(40, 20)
+		box := idNewFlex("box", FlexStyle{Width: Px(10), Height: Px(10)})
 		var parent Element
 		if grid {
-			parent = NewGrid("row", GridStyle{Columns: []GridTrack{ContentTrack(), ContentTrack(), ContentTrack()}}, large, small, box).Align(AlignBaseline).Height(Px(60))
+			parent = idNewGrid("row", GridStyle{Columns: []GridTrack{ContentTrack(), ContentTrack(), ContentTrack()}}, large, small, box).Align(AlignBaseline).Height(Px(60))
 		} else {
-			parent = FlexRow("row", large, small, box).Align(AlignBaseline).Height(Px(60))
+			parent = idFlexRow("row", large, small, box).Align(AlignBaseline).Height(Px(60))
 		}
 		app := NewUI()
 		// Deliberately not 80% of the em: prove layout uses host metrics.
@@ -39,11 +39,11 @@ func TestFlexAndGridAlignRealTextBaselines(t *testing.T) {
 }
 
 func TestBaselineContainerAndMarginsContributeToIntrinsicHeight(t *testing.T) {
-	child := NewLabel("nested-label", "Text").Size(40, 20)
-	container := FlexColumn("nested", child).Padding(5, 0, 7, 0).NoShrink()
-	a := NewLabel("label", "A").Size(40, 30).Margin(8, 0, 4, 0)
-	row := FlexRow("row", container, a).Align(AlignBaseline)
-	app := gridTestApp(t, FlexColumn("outer", row), 300, 200)
+	child := idNewLabel("nested-label", "Text").Size(40, 20)
+	container := idFlexColumn("nested", child).Padding(5, 0, 7, 0).NoShrink()
+	a := idNewLabel("label", "A").Size(40, 30).Margin(8, 0, 4, 0)
+	row := idFlexRow("row", container, a).Align(AlignBaseline)
+	app := gridTestApp(t, idFlexColumn("outer", row), 300, 200)
 	left, right := app.byID["nested"], app.byID["label"]
 	if b1, b2 := left.Bounds.Y+app.widgetBaseline(left, left.Bounds.W, left.Bounds.H), right.Bounds.Y+app.widgetBaseline(right, right.Bounds.W, right.Bounds.H); b1 != b2 {
 		t.Fatalf("nested baseline %g != %g", b1, b2)

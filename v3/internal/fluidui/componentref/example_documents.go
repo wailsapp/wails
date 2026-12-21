@@ -9,7 +9,7 @@ import (
 )
 
 func textViewExample() fluidui.Element {
-	return fluidui.NewTextView("server", fluidui.TextViewOptions{
+	return fluidui.NewTextView(fluidui.TextViewOptions{
 		Text: `package main
 
 import (
@@ -25,13 +25,13 @@ func main() {
 		Language:    syntax.Go,
 		LineNumbers: true,
 		Flex:        &fluidui.FlexStyle{Height: fluidui.Px(270)},
-	})
+	}).ID("server")
 }
 
 func richTextEditorExample() fluidui.Element {
-	status := fluidui.NewText("editor-status", "Edit the note, or select text to format it", fluidui.TextProps{})
-	return fluidui.NewFlex("editor-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewRichTextEditor("note", fluidui.RichTextEditorOptions{
+	status := fluidui.NewText("Edit the note, or select text to format it", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewRichTextEditor(fluidui.RichTextEditorOptions{
 			Document: fluidui.ParseRichTextMarkdown("# Release notes\n\nVersion **2.4** is out. It adds *offline mode* and fixes the sync bug.\n\n- Faster start-up\n- Dark theme for the editor\n- Fewer crashes on resume\n"),
 			Label:    "Release notes",
 			Flex:     &fluidui.FlexStyle{Height: fluidui.Px(190)},
@@ -43,15 +43,15 @@ func richTextEditorExample() fluidui.Element {
 }
 
 func markdownViewExample() fluidui.Element {
-	status := fluidui.NewText("markdown-status", "Links report where they point", fluidui.TextProps{})
-	return fluidui.NewFlex("markdown-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewMarkdownView("readme", fluidui.MarkdownViewOptions{
+	status := fluidui.NewText("Links report where they point", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewMarkdownView(fluidui.MarkdownViewOptions{
 			Text: "# Getting started\n\nInstall the CLI, then read the [guide](https://wails.io/docs).\n\n" +
 				"| Command | What it does |\n| --- | --- |\n| `wails3 init` | Create a project |\n| `wails3 dev` | Run with live reload |\n\n" +
 				"```go\napp := application.New(application.Options{Name: \"notes\"})\n```\n",
 			Flex:   &fluidui.FlexStyle{Height: fluidui.Px(290)},
 			OnLink: func(url string) { status.Widget.Text = "Link: " + url },
-		}),
+		}).ID("readme"),
 		status)
 }
 
@@ -61,13 +61,13 @@ func diffViewExample() fluidui.Element {
 	// CompareText can take a while on large files; call it off the UI goroutine there.
 	changes, err := fluidui.CompareText(context.Background(), before, after)
 	if err != nil {
-		return fluidui.NewText("diff-error", err.Error(), fluidui.TextProps{})
+		return fluidui.NewText(err.Error(), fluidui.TextProps{})
 	}
-	return fluidui.NewDiffView("config", fluidui.DiffViewOptions{
+	return fluidui.NewDiffView(fluidui.DiffViewOptions{
 		Diff:     changes,
 		Language: syntax.Go,
 		Flex:     &fluidui.FlexStyle{Height: fluidui.Px(215)},
-	})
+	}).ID("config")
 }
 
 func terminalExample() fluidui.Element {
@@ -81,9 +81,9 @@ func terminalExample() fluidui.Element {
 			"\x1b[31mFAIL\x1b[0m  app/server  0.140s\r\n" +
 			"\x1b[32m$\x1b[0m "))
 	}
-	return fluidui.NewFlex("terminal-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewButton("run", "Run tests", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: run}),
-		fluidui.NewTerminal("shell", fluidui.TerminalOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewButton("Run tests", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: run}).ID("run"),
+		fluidui.NewTerminal(fluidui.TerminalOptions{
 			Columns: 44,
 			Rows:    5,
 			// Connect OnInput to your own process or PTY.

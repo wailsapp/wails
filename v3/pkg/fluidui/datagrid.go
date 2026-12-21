@@ -176,13 +176,18 @@ const (
 
 // AddDataGrid adds a data grid to the UI, as NewDataGrid and AddTree do.
 func (ui *UI) AddDataGrid(o DataGridOptions) (*DataGrid, error) {
-	return addMounted[*DataGrid](ui, NewDataGrid(o.ID, o))
+	return addMounted[*DataGrid](ui, idNewDataGrid(o.ID, o))
 }
 
 // NewDataGrid is a grid of rows and columns, sorted, filtered and paged, whose columns
 // can be resized and reordered and whose cells can be edited. Options.ID is replaced
 // by id. Use Into to reach its *DataGrid.
-func NewDataGrid(id string, o DataGridOptions) Element {
+func NewDataGrid(o DataGridOptions) Element {
+	return idNewDataGrid(placeholderID(), o)
+}
+
+// idNewDataGrid is NewDataGrid with the ID it is given.
+func idNewDataGrid(id string, o DataGridOptions) Element {
 	o.ID = id
 	if o.ID == "" || len(o.Columns) == 0 {
 		return failedElement(id, fmt.Errorf("grid needs an ID and columns"))
@@ -227,7 +232,7 @@ func NewDataGrid(id string, o DataGridOptions) Element {
 	if g.fixedRowHeight {
 		headerHeight = Px(g.rowH + 4)
 	}
-	head := NewCustom(o.ID+"::header", g.paintHeader).WithFlex(FlexStyle{Height: headerHeight, NoShrink: true, Width: Percent(100)})
+	head := idNewCustom(o.ID+"::header", g.paintHeader).WithFlex(FlexStyle{Height: headerHeight, NoShrink: true, Width: Percent(100)})
 	// A button kind supplies the standard focus and Tab-stop contract for the
 	// header without using its default appearance; PaintControl owns the paint.
 	head.Widget.Kind = ButtonKind
@@ -250,14 +255,14 @@ func NewDataGrid(id string, o DataGridOptions) Element {
 		style.Direction = Column
 	}
 	grow := FlexStyle{Grow: 1, MinHeight: Px(0), MinWidth: Px(0), Width: Percent(100)}
-	rows := NewVirtualList(o.ID+"::rows", VirtualListOptions{Flex: &grow, RowHeight: g.rowH, FixedRowHeight: g.fixedRowHeight, Count: 0,
+	rows := idNewVirtualList(o.ID+"::rows", VirtualListOptions{Flex: &grow, RowHeight: g.rowH, FixedRowHeight: g.fixedRowHeight, Count: 0,
 		Paint: g.paintRow, FontFamily: o.FontFamily, OnSelect: g.selected(g.onSelect), OnActivate: g.activateInput,
 		OnHover: g.selected(g.onHover), OnKey: g.cellKey, OnPress: g.cellPress})
 	if rows.err != nil {
 		return failedElement(id, rows.err)
 	}
 	rows.Into(&g.list)
-	root := NewFlex(o.ID, style, head, rows, g.footer())
+	root := idNewFlex(o.ID, style, head, rows, g.footer())
 	root.Widget.Parent = o.Parent
 	root.Widget.OnStep = g.step
 	// The editor follows layout changes; it owns no clock-driven work.
@@ -277,12 +282,12 @@ func NewDataGrid(id string, o DataGridOptions) Element {
 // footer is the grid's summary, page size and page controls.
 func (g *DataGrid) footer() Element {
 	g.summary = caption(g.id+"::summary", "").WithFlex(FlexStyle{Grow: 1, MinWidth: Px(0)}).Widget
-	g.sizeButton = Button(g.id+"::size", "").Variant(Ghost).OnClick(g.cycleSize).WithFlex(FlexStyle{Width: TextPx(84), Height: TextPx(24), NoShrink: true}).Widget
-	g.prev = NewButton(g.id+"::prev", "Previous page", ButtonProps{Variant: Ghost, OnClick: func() { g.SetPage(g.page - 1) }, Icons: IconSlots{Leading: lucide.ChevronLeft}, IconOnly: true}).Widget
+	g.sizeButton = idButton(g.id+"::size", "").Variant(Ghost).OnClick(g.cycleSize).WithFlex(FlexStyle{Width: TextPx(84), Height: TextPx(24), NoShrink: true}).Widget
+	g.prev = idNewButton(g.id+"::prev", "Previous page", ButtonProps{Variant: Ghost, OnClick: func() { g.SetPage(g.page - 1) }, Icons: IconSlots{Leading: lucide.ChevronLeft}, IconOnly: true}).Widget
 	g.pages = caption(g.id+"::pages", "").WithFlex(FlexStyle{NoShrink: true, MinWidth: Px(64)}).Widget
-	g.next = NewButton(g.id+"::next", "Next page", ButtonProps{Variant: Ghost, OnClick: func() { g.SetPage(g.page + 1) }, Icons: IconSlots{Leading: lucide.ChevronRight}, IconOnly: true}).Widget
-	navigation := NewFlex(g.id+"::page-controls", FlexStyle{AlignItems: AlignCenter, Gap: 4, NoShrink: true}, Element{Widget: g.prev}, Element{Widget: g.pages}, Element{Widget: g.next})
-	footer := NewFlex(g.id+"::footer", FlexStyle{AlignItems: AlignCenter, Wrap: Wrap, Gap: 4, MinHeight: TextPx(30), NoShrink: true, Width: Percent(100), Padding: Edges{Left: 8, Right: 4}},
+	g.next = idNewButton(g.id+"::next", "Next page", ButtonProps{Variant: Ghost, OnClick: func() { g.SetPage(g.page + 1) }, Icons: IconSlots{Leading: lucide.ChevronRight}, IconOnly: true}).Widget
+	navigation := idNewFlex(g.id+"::page-controls", FlexStyle{AlignItems: AlignCenter, Gap: 4, NoShrink: true}, Element{Widget: g.prev}, Element{Widget: g.pages}, Element{Widget: g.next})
+	footer := idNewFlex(g.id+"::footer", FlexStyle{AlignItems: AlignCenter, Wrap: Wrap, Gap: 4, MinHeight: TextPx(30), NoShrink: true, Width: Percent(100), Padding: Edges{Left: 8, Right: 4}},
 		Element{Widget: g.summary}, Element{Widget: g.sizeButton}, navigation)
 	footer.Widget.Paint = func(r *Renderer, b Rect) {
 		r.Fill(Rect{X: b.X, Y: b.Y, W: b.W, H: 1}, 0, r.Theme.Border)

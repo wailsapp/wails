@@ -6,16 +6,16 @@ The gallery's **Grid layout** section contains an editable form and a baseline
 example (`cmd/fluidui-demo --gallery --section=grid-layout`).
 
 ```go
-form := fluidui.NewGrid("form", fluidui.GridStyle{
+form := fluidui.NewGrid(fluidui.GridStyle{
     Columns: []fluidui.GridTrack{fluidui.ContentTrack(), fluidui.FractionTrack(1)},
 },
-    fluidui.NewLabel("name-label", "Name").For("name"),
-    fluidui.NewInput("name", fluidui.InputProps{}),
-    fluidui.NewLabel("notes-label", "Notes").For("notes"),
-    fluidui.NewTextarea("notes", fluidui.TextareaProps{}).Height(fluidui.Px(80)),
-    fluidui.NewButton("save", "Save", fluidui.ButtonProps{}).
+    fluidui.NewLabel("Name").ID("name-label").For("name"),
+    fluidui.NewInput(fluidui.InputProps{}).ID("name"),
+    fluidui.NewLabel("Notes").ID("notes-label").For("notes"),
+    fluidui.NewTextarea(fluidui.TextareaProps{}).ID("notes").Height(fluidui.Px(80)),
+    fluidui.NewButton("Save", fluidui.ButtonProps{}).ID("save").
         InGrid(fluidui.GridCell{ColumnSpan: -1}),
-).Gap(12).Align(fluidui.AlignCenter)
+).ID("form").Gap(12).Align(fluidui.AlignCenter)
 ```
 
 `FixedTrack(120)` reserves logical pixels. `ContentTrack()` sizes to natural
@@ -49,10 +49,10 @@ preserving item identity and declaration order.
 `AlignBaseline` aligns the first text line in a flex row or each grid row:
 
 ```go
-row := fluidui.FlexRow("price",
-    fluidui.NewText("amount", "42", fluidui.TextProps{Size: 32, Weight: 600}),
-    fluidui.NewText("unit", "items", fluidui.TextProps{Size: 14}),
-).Gap(8).Align(fluidui.AlignBaseline)
+row := fluidui.FlexRow(
+    fluidui.NewText("42", fluidui.TextProps{Size: 32, Weight: 600}).ID("amount"),
+    fluidui.NewText("items", fluidui.TextProps{Size: 14}).ID("unit"),
+).ID("price").Gap(8).Align(fluidui.AlignBaseline)
 ```
 
 GPU hosts install `Renderer.MeasureTextBaseline` alongside `MeasureWidget` so

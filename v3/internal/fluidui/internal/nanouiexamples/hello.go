@@ -149,7 +149,7 @@ func Hello() App {
 			rows[index].row.Widget.Hidden = true
 			refresh()
 		}})
-		row := fluidui.NewFlex(fmt.Sprintf("hello-row-%d", i), fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Percent(100), Gap: 10, AlignItems: fluidui.AlignCenter}, check, remove)
+		row := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Percent(100), Gap: 10, AlignItems: fluidui.AlignCenter}, check, remove).ID(fmt.Sprintf("hello-row-%d", i))
 		row.Widget.Hidden, remove.Widget.Hidden = true, true
 		rows[i] = todoRow{row: row, check: check, remove: remove}
 	}
@@ -173,7 +173,7 @@ func Hello() App {
 			taskInput.Widget.Text = ""
 		}
 	}})
-	taskRow := fluidui.NewFlex("hello-todo-entry", fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Percent(100), Gap: 8, AlignItems: fluidui.AlignCenter}, taskInput, addButton)
+	taskRow := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Percent(100), Gap: 8, AlignItems: fluidui.AlignCenter}, taskInput, addButton).ID("hello-todo-entry")
 	children := []fluidui.Element{
 		greeting,
 		nanoui.NewText("hello-copy", "A native greeting, editable todo list and live status.", nanoui.TextProps{Tone: nanoui.TextToneMuted}),
@@ -187,7 +187,7 @@ func Hello() App {
 		children = append(children, row.row)
 	}
 	page := nanoui.NewScrollView("hello-page", nanoui.ScrollViewProps{Label: "Hello", Description: "Greeting and todo example"},
-		fluidui.NewFlex("hello-content", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(32), Gap: 14}, children...),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(32), Gap: 14}, children...).ID("hello-content"),
 	).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)})
 	return App{Title: "Hello", Width: 720, Height: 560, View: func() fluidui.Element { return page }, Tick: func() bool {
 		if !state.Tick(time.Now()) {

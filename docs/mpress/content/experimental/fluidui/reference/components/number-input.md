@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func numberInputExample() fluidui.Element {
-	status := fluidui.NewText("width-status", "Width: 240px", fluidui.TextProps{})
-	return fluidui.NewFlex("number-input-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(240)},
-		fluidui.NewNumberInput("width", fluidui.NumberInputOptions{
+	status := fluidui.NewText("Width: 240px", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(240)},
+		fluidui.NewNumberInput(fluidui.NumberInputOptions{
 			Label: "Width",
 			Value: fluidui.NumberValue{Number: 240, Unit: "px"},
 			Units: []fluidui.NumberUnit{
@@ -31,7 +31,7 @@ func numberInputExample() fluidui.Element {
 			Min:      fluidui.NumberLimit(0),
 			OnCommit: func(v fluidui.NumberValue) { status.Widget.Text = "Width: " + v.String() },
 		}),
-		fluidui.NewNumberInput("duration", fluidui.NumberInputOptions{
+		fluidui.NewNumberInput(fluidui.NumberInputOptions{
 			Label:  "Duration",
 			Value:  fluidui.NumberValue{Number: 0.3},
 			Suffix: "s",
@@ -47,7 +47,7 @@ func numberInputExample() fluidui.Element {
 ### NewNumberInput
 
 ```go
-func NewNumberInput(id string, options NumberInputOptions) Element
+func NewNumberInput(options NumberInputOptions) Element
 ```
 
 NewNumberInput edits a number, usually with a unit. Options.ID is replaced by id. Use Into to reach its \*NumberInput.

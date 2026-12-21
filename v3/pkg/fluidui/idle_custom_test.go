@@ -25,7 +25,7 @@ func TestCustomElementsOnlyKeepAHostAwakeForTheirOwnUpdate(t *testing.T) {
 		{"with an Update", polledElement{}, true},
 	} {
 		ui := NewUI()
-		if err := ui.AddTree(NewCustomElement("element", test.element, CustomElementOptions{})); err != nil {
+		if err := ui.AddTree(idNewCustomElement("element", test.element, CustomElementOptions{})); err != nil {
 			t.Fatal(err)
 		}
 		if got := ui.HasPendingTimers(); got != test.pending {

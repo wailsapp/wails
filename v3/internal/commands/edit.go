@@ -338,7 +338,7 @@ func EditEject(options *EditEjectOptions) error {
 	if err := os.WriteFile(target, code.Bytes(), 0o644); err != nil {
 		return err
 	}
-	fmt.Printf("wrote %s\nIt is yours now. Show it with window.Content in app.Window.NewFluidWindow, and delete %s when you have.\n", target, view)
+	fmt.Printf("wrote %s\nIt is yours now. Show it with window.Content in app.Window.NewFluidUIWindow, and delete %s when you have.\n", target, view)
 	return nil
 }
 

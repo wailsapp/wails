@@ -179,7 +179,7 @@ func TestEmbeddedSurfaceGetsTheGestureAsItIs(t *testing.T) {
 	ui := NewUI()
 	ui.Viewport = Rect{W: 400, H: 300}
 	var got [2]float64
-	surface := NewEmbeddedSurface("surface", EmbeddedSurfaceProps{Wheel: func(_, _, dx, dy float64) bool {
+	surface := idNewEmbeddedSurface("surface", EmbeddedSurfaceProps{Wheel: func(_, _, dx, dy float64) bool {
 		got[0], got[1] = got[0]+dx, got[1]+dy
 		return true
 	}}).Widget
@@ -210,7 +210,7 @@ func TestCustomElementKeepsItsWheelAxisOnRequest(t *testing.T) {
 		ui := NewUI()
 		ui.Viewport = Rect{W: 400, H: 300}
 		element := &wheelElement{}
-		if err := ui.AddTree(NewCustomElement("element", element, CustomElementOptions{KeepWheelAxis: keep})); err != nil {
+		if err := ui.AddTree(idNewCustomElement("element", element, CustomElementOptions{KeepWheelAxis: keep})); err != nil {
 			t.Fatal(err)
 		}
 		if err := ui.Layout(ui.Viewport); err != nil {

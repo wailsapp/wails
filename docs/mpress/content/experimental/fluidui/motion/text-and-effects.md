@@ -14,7 +14,7 @@ These run on the GPU, so they need one. `wails3 shot`, and a machine with no GPU
 <!-- compile: text -->
 ```go
 func text() fluidui.Element {
-	return fluidui.Text("flying", "Motion, natively.").FontSize(40).Weight(700).WithMotion(&fluidui.MotionSpec{
+	return fluidui.Text("Motion, natively.").FontSize(40).Weight(700).WithMotion(&fluidui.MotionSpec{
 		Animate: animations.NewProps(),
 		Text: &fluidui.TextMotion{
 			Split:      animations.SplitGraphemes,
@@ -41,7 +41,7 @@ func wipe() fluidui.Element {
 	reveal := func(progress float64) animations.Props {
 		return animations.NewProps().WithWipe(animations.Wipe{Shape: animations.WipeCircle, OriginX: .5, OriginY: .5, Progress: progress})
 	}
-	return fluidui.FlexRow("wipe-page",
+	return fluidui.FlexRow(
 		tile("wiped", "Wipe").WithMotion(&fluidui.MotionSpec{
 			Initial: reveal(0), Animate: reveal(1),
 			Transition: animations.TweenTransition(.7, animations.EaseInOut),
@@ -67,7 +67,7 @@ func wipe() fluidui.Element {
 ```go
 func particles() fluidui.Element {
 	var now float64
-	return fluidui.NewCustom("field", func(r *fluidui.Renderer, b fluidui.Rect) {
+	return fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.MotionField(b, fluidui.MotionField{Shape: "helix", Count: 1800, Time: now, Trails: true, Grid: true})
 	}).WithHeight(fluidui.Px(320)).OnFrame(func(seconds float64) bool {
 		now = seconds
@@ -88,15 +88,15 @@ func particles() fluidui.Element {
 ```go
 func glass() fluidui.Element {
 	var now float64
-	return fluidui.FlexRow("stage",
-		fluidui.NewCustom("behind", func(r *fluidui.Renderer, b fluidui.Rect) {
+	return fluidui.FlexRow(
+		fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 			r.MotionField(b, fluidui.MotionField{Shape: "wave", Count: 1200, Time: now, Grid: true})
 		}).WithFlex(fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(0), Right: fluidui.Px(0), Bottom: fluidui.Px(0)}).
 			OnFrame(func(seconds float64) bool {
 				now = seconds
 				return true
 			}),
-		fluidui.FlexColumn("pane", fluidui.Text("pane-title", "Liquid glass").FontSize(20).Weight(700)).
+		fluidui.FlexColumn(fluidui.Text("Liquid glass").FontSize(20).Weight(700)).
 			Width(fluidui.Px(260)).Height(fluidui.Px(120)).Padding(18).WithGlass(fluidui.GlassOptions{Radius: 22}),
 	).Height(fluidui.Px(320)).Padding(32)
 }

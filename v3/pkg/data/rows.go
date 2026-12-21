@@ -16,8 +16,8 @@ import (
 //
 //	all, err := notes.Rows(data.OrderBy("Title"))
 //	...
-//	fluidui.List("notes", all, row).Key(noteID).Select(current)
-//	fluidui.TableOf("notes", all)
+//	fluidui.List(all, row).ID("notes").Key(noteID).Select(current)
+//	fluidui.TableOf(all).ID("notes")
 //	count := fluidui.Computed(all, func(n []Note) string { return fmt.Sprint(len(n), " notes") })
 type Rows[T any] struct {
 	store *Store[T]

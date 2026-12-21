@@ -40,21 +40,21 @@ type dashboardService struct {
 // dashboardTop is the reference's opening band: a wide welcome card and the
 // profile/quick-settings card that sits beside it.
 func (d *Demo) dashboardTop() fluidui.Element {
-	return fluidui.NewFlex("dash-top", fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart},
-		d.welcomeCard(), d.profileCard())
+	return fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart},
+		d.welcomeCard(), d.profileCard()).ID("dash-top")
 }
 
 // dashboardSecondary is the reference's second band: a colourful activity panel
 // and the compact integration list.
 func (d *Demo) dashboardSecondary() fluidui.Element {
-	return fluidui.NewFlex("dash-secondary", fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart},
-		d.insightsCard(), d.servicesCard())
+	return fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart},
+		d.insightsCard(), d.servicesCard()).ID("dash-secondary")
 }
 
 func (d *Demo) welcomeCard() fluidui.Element {
 	label := "FluidUI dashboard: greeting, date and studio statistics"
 	description := "Good morning, FluidUI. Thursday 19 October 2026. 1,284 sessions, 128 components, 12 themes and 99.8% GPU health."
-	e := fluidui.NewCustom("gallery-hero", d.paintWelcome).
+	e := fluidui.NewCustom(d.paintWelcome).ID("gallery-hero").
 		WithFlex(fluidui.FlexStyle{Basis: fluidui.Px(760), Grow: 2, MinWidth: fluidui.Px(420), Height: fluidui.Px(galleryHeroHeight)})
 	e.Widget.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityGroup, Label: &label, Description: description}
 	return e
@@ -204,61 +204,61 @@ func paintStatGlyph(r *fluidui.Renderer, b fluidui.Rect, glyph int, ink, backdro
 }
 
 func (d *Demo) profileCard() fluidui.Element {
-	identity := fluidui.NewFlex("profile-identity", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
-		fluidui.NewText("profile-name", "Avery Quinn", fluidui.TextProps{Size: 16, Weight: 600}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(21), NoShrink: true}),
-		fluidui.Text("profile-role", "Product designer · FluidUI").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		fluidui.Text("profile-address", "avery@example.com").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
-	head := fluidui.NewFlex("profile-head", fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
-		avatarElement("profile-avatar", "AQ", "Avery Quinn, signed in", 56), identity)
+	identity := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
+		fluidui.NewText("Avery Quinn", fluidui.TextProps{Size: 16, Weight: 600}).ID("profile-name").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(21), NoShrink: true}),
+		fluidui.Text("Product designer · FluidUI").ID("profile-role").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("avery@example.com").ID("profile-address").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})).ID("profile-identity")
+	head := fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter},
+		avatarElement("profile-avatar", "AQ", "Avery Quinn, signed in", 56), identity).ID("profile-head")
 
-	notify := fluidui.Switch("profile-email").Checked().OnChange(func(on bool) {
+	notify := fluidui.Switch().ID("profile-email").Checked().OnChange(func(on bool) {
 		if on {
 			d.status("Email notifications on")
 		} else {
 			d.status("Email notifications muted")
 		}
 	})
-	dark := fluidui.Switch("profile-dark").Checked(d.Dark).OnChange(d.setDark)
+	dark := fluidui.Switch().ID("profile-dark").Checked(d.Dark).OnChange(d.setDark)
 	d.profileTheme = dark.Widget
-	language := fluidui.Select("profile-language").Value("en").Options([]fluidui.SelectOption{
+	language := fluidui.Select().ID("profile-language").Value("en").Options([]fluidui.SelectOption{
 		{Value: "en", Label: "English"}, {Value: "de", Label: "Deutsch"}, {Value: "ja", Label: "日本語"},
 	}).OnChange(func(v string) { d.status("Language: " + v) }).
 		WithFlex(fluidui.FlexStyle{Width: fluidui.Px(132), Height: fluidui.Px(30), NoShrink: true})
 
-	card := fluidui.NewFlex("profile-card", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(20), Height: fluidui.Px(galleryHeroHeight), Basis: fluidui.Px(400), Grow: 1, MinWidth: fluidui.Px(300)},
+	card := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(20), Height: fluidui.Px(galleryHeroHeight), Basis: fluidui.Px(400), Grow: 1, MinWidth: fluidui.Px(300)},
 		head,
 		dividerLine("profile-divider"),
 		sectionKicker("profile-kicker", "QUICK SETTINGS"),
 		settingRow("profile-notifications", "Email notifications", notify),
 		settingRow("profile-theme-row", "Dark mode", dark),
-		fluidui.NewFlex("profile-language-row", fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true, Gap: 10, AlignItems: fluidui.AlignCenter},
-			fluidui.NewText("profile-language-label", "Language", fluidui.TextProps{Size: 12.5, Weight: 500}).WithFlex(fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(18), NoShrink: true}),
-			language),
-		fluidui.NewFlex("profile-spacer", fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)}),
-		fluidui.Button("profile-manage", "Manage account").Variant(fluidui.Outline).Trigger("settings").
-			WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(32), NoShrink: true}))
+		fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true, Gap: 10, AlignItems: fluidui.AlignCenter},
+			fluidui.NewText("Language", fluidui.TextProps{Size: 12.5, Weight: 500}).ID("profile-language-label").WithFlex(fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(18), NoShrink: true}),
+			language).ID("profile-language-row"),
+		fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)}).ID("profile-spacer"),
+		fluidui.Button("Manage account").ID("profile-manage").Variant(fluidui.Outline).Trigger("settings").
+			WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(32), NoShrink: true})).ID("profile-card")
 	card.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { paintGlassCard(r, b, heroRadius, r.Theme.Chart[4]) }
 	return card
 }
 
 func settingRow(id, label string, control fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true, Gap: 10, AlignItems: fluidui.AlignCenter},
-		fluidui.NewText(id+"::label", label, fluidui.TextProps{Size: 12.5, Weight: 500}).
+	return fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true, Gap: 10, AlignItems: fluidui.AlignCenter},
+		fluidui.NewText(label, fluidui.TextProps{Size: 12.5, Weight: 500}).ID(id+"::label").
 			WithFlex(fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(18), NoShrink: true}),
-		control)
+		control).ID(id)
 }
 
 func dividerLine(id string) fluidui.Element {
-	e := fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	e := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y + b.H/2, W: b.W, H: 1}, 0, mixTone(r.Theme.Border, r.Theme.Background, .25))
-	})
+	}).ID(id)
 	return e.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(1), NoShrink: true})
 }
 
 func sectionKicker(id, text string) fluidui.Element {
-	e := fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	e := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Text(b, text, 9, 700, mixTone(r.Theme.MutedForeground, r.Theme.Primary, .42), false)
-	})
+	}).ID(id)
 	return e.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(14), NoShrink: true})
 }
 
@@ -266,7 +266,7 @@ func sectionKicker(id, text string) fluidui.Element {
 // keeps the identity in the accessibility tree even though the disc is custom
 // paint.
 func avatarElement(id, initials, label string, size float64) fluidui.Element {
-	e := fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) { paintAvatarDisc(r, b, initials) })
+	e := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) { paintAvatarDisc(r, b, initials) }).ID(id)
 	e.Widget.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityText, Label: &label}
 	return e.WithFlex(fluidui.FlexStyle{Width: fluidui.Px(size), Height: fluidui.Px(size), NoShrink: true})
 }
@@ -288,7 +288,7 @@ func paintAvatarDisc(r *fluidui.Renderer, b fluidui.Rect, initials string) {
 // microText is a small text run whose height is fixed for dense rows; FluidUI's
 // caption height would overflow the header chip and sidebar identity stack.
 func microText(id, text string, size float64, weight int, muted bool) fluidui.Element {
-	e := fluidui.NewText(id, text, fluidui.TextProps{Size: size, Weight: weight})
+	e := fluidui.NewText(text, fluidui.TextProps{Size: size, Weight: weight}).ID(id)
 	e.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
 		ink := r.Theme.Foreground
 		if muted {
@@ -306,7 +306,7 @@ func microText(id, text string, size float64, weight int, muted bool) fluidui.El
 func (d *Demo) insightsCard() fluidui.Element {
 	label := "Studio activity: weekly sessions, GPU budget and theme mix"
 	description := "Seven-day session chart; 86% GPU budget donut split across components, themes, sessions, docs and other work."
-	e := fluidui.NewCustom("insights", d.paintInsights).
+	e := fluidui.NewCustom(d.paintInsights).ID("insights").
 		WithFlex(fluidui.FlexStyle{Basis: fluidui.Px(700), Grow: 2, MinWidth: fluidui.Px(360), Height: fluidui.Px(dashboardRowHeight)})
 	e.Widget.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityGroup, Label: &label, Description: description}
 	return e
@@ -453,14 +453,14 @@ func (d *Demo) servicesCard() fluidui.Element {
 		{"git", "GitHub", "12 pushes today", "Pulled", 1, 2},
 		{"slack", "Slack", "3 unread threads", "Live", 2, 3},
 	}
-	children := []fluidui.Element{fluidui.NewFlex("services::header", fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true, Gap: 8, AlignItems: fluidui.AlignCenter},
-		fluidui.NewFlex("services::titles", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
-			fluidui.NewText("services::title", "Connected services", fluidui.TextProps{Size: 15, Weight: 600}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(20), NoShrink: true}),
-			microText("services::subtitle", "Drive · Git · Slack", 9.5, 400, true)),
-		fluidui.Text("services::count", "3 online").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))}
+	children := []fluidui.Element{fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true, Gap: 8, AlignItems: fluidui.AlignCenter},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
+			fluidui.NewText("Connected services", fluidui.TextProps{Size: 15, Weight: 600}).ID("services::title").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(20), NoShrink: true}),
+			microText("services::subtitle", "Drive · Git · Slack", 9.5, 400, true)).ID("services::titles"),
+		fluidui.Text("3 online").ID("services::count").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})).ID("services::header")}
 	for _, svc := range services {
 		svc := svc
-		button := fluidui.Button("service-"+svc.id, svc.name).Variant(fluidui.Ghost).OnClick(func() {
+		button := fluidui.Button(svc.name).ID("service-" + svc.id).Variant(fluidui.Ghost).OnClick(func() {
 			d.status("Service: " + svc.name + " · " + svc.status)
 		})
 		button.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {
@@ -469,8 +469,8 @@ func (d *Demo) servicesCard() fluidui.Element {
 		}
 		children = append(children, button.WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(50), NoShrink: true}))
 	}
-	children = append(children, fluidui.Text("services::footer", "Last sync just now · native callbacks, no web view").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
-	card := fluidui.NewFlex("services", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(16), Height: fluidui.Px(dashboardRowHeight), Basis: fluidui.Px(430), Grow: 1, MinWidth: fluidui.Px(300)}, children...)
+	children = append(children, fluidui.Text("Last sync just now · native callbacks, no web view").ID("services::footer").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+	card := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(16), Height: fluidui.Px(dashboardRowHeight), Basis: fluidui.Px(430), Grow: 1, MinWidth: fluidui.Px(300)}, children...).ID("services")
 	card.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { paintGlassCard(r, b, cardRadius, r.Theme.Chart[1]) }
 	return card
 }
@@ -523,8 +523,8 @@ func paintServiceGlyph(r *fluidui.Renderer, b fluidui.Rect, glyph int, ink color
 // a project-tasks table. Both cards keep the same quiet surface language as the
 // opening rows; colour lives in the calendar range and the task status chips.
 func (d *Demo) dashboardTertiary() fluidui.Element {
-	return fluidui.NewFlex("dash-tertiary", fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart},
-		d.scheduleCard(), d.tasksCard())
+	return fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart},
+		d.scheduleCard(), d.tasksCard()).ID("dash-tertiary")
 }
 
 // scheduleCard embeds a real fluidui.NewCalendar in range mode with a pink/coral
@@ -537,7 +537,7 @@ func (d *Demo) scheduleCard() fluidui.Element {
 		time.Date(2026, time.October, 10, 0, 0, 0, 0, time.UTC),
 		time.Date(2026, time.October, 12, 0, 0, 0, 0, time.UTC),
 	}
-	calendar := fluidui.NewCalendar("schedule-calendar", fluidui.CalendarProps{
+	calendar := fluidui.NewCalendar(fluidui.CalendarProps{
 		Options: fluidui.CalendarOptions{
 			Month: month, Today: today,
 			Mode: fluidui.CalendarRange, FixedWeeks: true,
@@ -553,21 +553,21 @@ func (d *Demo) scheduleCard() fluidui.Element {
 			}
 			d.status("Availability: " + value.Dates[0].Format("Jan 2") + " – " + value.Dates[len(value.Dates)-1].Format("Jan 2"))
 		},
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(248), NoShrink: true, AlignSelf: fluidui.AlignCenter})
+	}).ID("schedule-calendar").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(248), NoShrink: true, AlignSelf: fluidui.AlignCenter})
 
-	header := fluidui.NewFlex("schedule-header", fluidui.FlexStyle{Height: fluidui.Px(44), NoShrink: true, AlignItems: fluidui.AlignCenter},
-		fluidui.NewFlex("schedule-titles", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
-			fluidui.NewText("schedule-title", "Set Hours", fluidui.TextProps{Size: 15.5, Weight: 600}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(21), NoShrink: true}),
-			microText("schedule-subtitle", "October 2026", 9.5, 400, true)),
-		fluidui.NewText("schedule-hours", "20 hours", fluidui.TextProps{Size: 24, Weight: 700}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true}))
-	button := fluidui.Button("schedule-set", "Set Hours & Timeframes").OnClick(func() {
+	header := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(44), NoShrink: true, AlignItems: fluidui.AlignCenter},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
+			fluidui.NewText("Set Hours", fluidui.TextProps{Size: 15.5, Weight: 600}).ID("schedule-title").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(21), NoShrink: true}),
+			microText("schedule-subtitle", "October 2026", 9.5, 400, true)).ID("schedule-titles"),
+		fluidui.NewText("20 hours", fluidui.TextProps{Size: 24, Weight: 700}).ID("schedule-hours").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true})).ID("schedule-header")
+	button := fluidui.Button("Set Hours & Timeframes").ID("schedule-set").OnClick(func() {
 		d.status("Availability saved: 20 hours this week")
 	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(32), NoShrink: true})
 
 	label := "Schedule: availability calendar and weekly hours"
 	description := "Set your weekly availability. 20 hours this week. Selected range 10 to 12 October 2026; today is 3 October 2026."
-	card := fluidui.NewFlex("schedule", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(20), Height: fluidui.Px(dashboardTertiaryHeight), Basis: fluidui.Px(360), Grow: 1, MinWidth: fluidui.Px(300)},
-		header, calendar, button)
+	card := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(20), Height: fluidui.Px(dashboardTertiaryHeight), Basis: fluidui.Px(360), Grow: 1, MinWidth: fluidui.Px(300)},
+		header, calendar, button).ID("schedule")
 	card.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { paintGlassCard(r, b, cardRadius, r.Theme.Primary) }
 	card.Widget.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityGroup, Label: &label, Description: description}
 	return card
@@ -624,7 +624,7 @@ var dashboardTasks = []dashboardTask{
 // column headers, blue checkboxes, avatar pairs, thin hue-blended progress
 // bars, due dates, status chips and a footer with Accept/Reject.
 func (d *Demo) tasksCard() fluidui.Element {
-	tabs := fluidui.NewTabs("tasks-tabs", fluidui.TabsProps{
+	tabs := fluidui.NewTabs(fluidui.TabsProps{
 		Items: []fluidui.TabItem{
 			{Value: "all", Text: "All"},
 			{Value: "progress", Text: "In Progress"},
@@ -632,44 +632,44 @@ func (d *Demo) tasksCard() fluidui.Element {
 		},
 		Value:    "all",
 		OnChange: func(v string) { d.status("Tasks filter: " + v) },
-	})
+	}).ID("tasks-tabs")
 	// The managed tab panels are empty for a filter-only segmented control;
 	// collapse the inter-panel gaps so the tabs read as a single row.
 	tabs.Widget.Flex.Gap = 0
 
-	title := fluidui.NewFlex("tasks-title", fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true, AlignItems: fluidui.AlignCenter},
-		fluidui.NewText("tasks-title-text", "Project Tasks", fluidui.TextProps{Size: 15.5, Weight: 600}).WithFlex(fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(20), NoShrink: true}))
-	header := fluidui.NewCustom("tasks-header", paintTasksHeader).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(22), NoShrink: true})
-	rows := fluidui.NewCustom("tasks-rows", d.paintTasks).WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(120)})
+	title := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true, AlignItems: fluidui.AlignCenter},
+		fluidui.NewText("Project Tasks", fluidui.TextProps{Size: 15.5, Weight: 600}).ID("tasks-title-text").WithFlex(fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(20), NoShrink: true})).ID("tasks-title")
+	header := fluidui.NewCustom(paintTasksHeader).ID("tasks-header").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(22), NoShrink: true})
+	rows := fluidui.NewCustom(d.paintTasks).ID("tasks-rows").WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(120)})
 	// Keep the five columns at the card's natural content width. On narrow
 	// screens the shared scroll area moves headers and rows together, while
 	// the filter tabs and footer remain visible. Leave room for its thumb.
-	table := fluidui.NewFlex("tasks-table", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8,
-		Width: fluidui.Percent(100), MinWidth: fluidui.TextPx(620), Height: fluidui.Percent(100), Padding: fluidui.Edges{Bottom: 10}}, header, rows)
-	scroll := fluidui.NewScrollArea("tasks-table-scroll", fluidui.ScrollAreaProps{}, table).
+	table := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8,
+		Width: fluidui.Percent(100), MinWidth: fluidui.TextPx(620), Height: fluidui.Percent(100), Padding: fluidui.Edges{Bottom: 10}}, header, rows).ID("tasks-table")
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, table).ID("tasks-table-scroll").
 		WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(160)})
 	footer := d.tasksFooter()
 
 	label := "Project Tasks: five of twelve sprint tasks"
 	description := "Five of twelve tasks with assignees, progress, due dates and status chips."
-	card := fluidui.NewFlex("tasks", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(20), Height: fluidui.Px(dashboardTertiaryHeight), Basis: fluidui.Px(660), Grow: 2, MinWidth: fluidui.Px(360)},
-		title, tabs, scroll, footer)
+	card := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(20), Height: fluidui.Px(dashboardTertiaryHeight), Basis: fluidui.Px(660), Grow: 2, MinWidth: fluidui.Px(360)},
+		title, tabs, scroll, footer).ID("tasks")
 	card.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { paintGlassCard(r, b, cardRadius, r.Theme.Chart[0]) }
 	card.Widget.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityGroup, Label: &label, Description: description}
 	return card
 }
 
 func (d *Demo) tasksFooter() fluidui.Element {
-	accept := fluidui.Button("tasks-accept", "Accept").Variant(fluidui.Default).OnClick(func() { d.status("Tasks: accepted") }).
+	accept := fluidui.Button("Accept").ID("tasks-accept").Variant(fluidui.Default).OnClick(func() { d.status("Tasks: accepted") }).
 		WithFlex(fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true})
-	reject := fluidui.Button("tasks-reject", "Reject").Variant(fluidui.Outline).OnClick(func() { d.status("Tasks: rejected") }).
+	reject := fluidui.Button("Reject").ID("tasks-reject").Variant(fluidui.Outline).OnClick(func() { d.status("Tasks: rejected") }).
 		WithFlex(fluidui.FlexStyle{Height: fluidui.Px(30), NoShrink: true})
 	count := microText("tasks-footer-count", "5 of 12 tasks", 9, 700, true)
-	prev := fluidui.NewButton("tasks-prev", "Previous tasks", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { d.status("Tasks: previous page") }, Icons: fluidui.IconSlots{Leading: lucide.ArrowLeft}, IconOnly: true})
-	next := fluidui.NewButton("tasks-next", "Next tasks", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { d.status("Tasks: next page") }, Icons: fluidui.IconSlots{Leading: lucide.ArrowRight}, IconOnly: true})
-	return fluidui.NewFlex("tasks-footer", fluidui.FlexStyle{MinHeight: fluidui.Px(36), NoShrink: true, Wrap: fluidui.Wrap, Gap: 8, Justify: fluidui.SpaceBetween, AlignItems: fluidui.AlignCenter},
-		fluidui.NewFlex("tasks-footer-actions", fluidui.FlexStyle{NoShrink: true, Gap: 8, AlignItems: fluidui.AlignCenter}, accept, reject),
-		fluidui.NewFlex("tasks-footer-pages", fluidui.FlexStyle{NoShrink: true, Gap: 8, AlignItems: fluidui.AlignCenter}, count, prev, next))
+	prev := fluidui.NewButton("Previous tasks", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { d.status("Tasks: previous page") }, Icons: fluidui.IconSlots{Leading: lucide.ArrowLeft}, IconOnly: true}).ID("tasks-prev")
+	next := fluidui.NewButton("Next tasks", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { d.status("Tasks: next page") }, Icons: fluidui.IconSlots{Leading: lucide.ArrowRight}, IconOnly: true}).ID("tasks-next")
+	return fluidui.NewFlex(fluidui.FlexStyle{MinHeight: fluidui.Px(36), NoShrink: true, Wrap: fluidui.Wrap, Gap: 8, Justify: fluidui.SpaceBetween, AlignItems: fluidui.AlignCenter},
+		fluidui.NewFlex(fluidui.FlexStyle{NoShrink: true, Gap: 8, AlignItems: fluidui.AlignCenter}, accept, reject).ID("tasks-footer-actions"),
+		fluidui.NewFlex(fluidui.FlexStyle{NoShrink: true, Gap: 8, AlignItems: fluidui.AlignCenter}, count, prev, next).ID("tasks-footer-pages")).ID("tasks-footer")
 }
 
 // taskColumns maps the content width to the five table column bands.

@@ -93,25 +93,25 @@ var galleryNavigation = []navGroup{
 
 func (d *Demo) header() fluidui.Element {
 	// The Wails logo is an animated SVG: an image plays it once as the window opens.
-	logo := fluidui.NewImage("wails-logo", fluidui.ImageProps{Image: wailsLogo, Fit: fluidui.ImageContain}).
+	logo := fluidui.NewImage(fluidui.ImageProps{Image: wailsLogo, Fit: fluidui.ImageContain}).ID("wails-logo").
 		WithFlex(fluidui.FlexStyle{Width: fluidui.Px(galleryLogoHeight * 1291 / 314), Height: fluidui.Px(galleryLogoHeight), NoShrink: true})
 	label := "Wails"
 	logo.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
-	brand := fluidui.NewFlex("brand-lockup", fluidui.FlexStyle{Width: fluidui.TextPx(76), Height: fluidui.TextPx(32), NoShrink: true, AlignItems: fluidui.AlignCenter},
-		fluidui.NewText("brand", "Borealis", fluidui.TextProps{Size: 16, Weight: 600}))
-	context := fluidui.Text("gallery-context", "Component gallery").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.TextPx(32)})
-	theme := fluidui.Switch("theme").Checked(d.Dark).OnChange(d.setDark).
+	brand := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.TextPx(76), Height: fluidui.TextPx(32), NoShrink: true, AlignItems: fluidui.AlignCenter},
+		fluidui.NewText("Borealis", fluidui.TextProps{Size: 16, Weight: 600}).ID("brand")).ID("brand-lockup")
+	context := fluidui.Text("Component gallery").ID("gallery-context").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.TextPx(32)})
+	theme := fluidui.Switch().ID("theme").Checked(d.Dark).OnChange(d.setDark).
 		WithTooltip("Use the dark theme")
 	d.headerTheme = theme.Widget
-	motion := fluidui.NewSwitch("gallery-motion", fluidui.SwitchProps{Checked: !d.UI.ReducedMotion, OnChange: func(enabled bool) {
+	motion := fluidui.NewSwitch(fluidui.SwitchProps{Checked: !d.UI.ReducedMotion, OnChange: func(enabled bool) {
 		d.UI.ReducedMotion = !enabled
-	}}).WithTooltip("Animate control state changes")
+	}}).ID("gallery-motion").WithTooltip("Animate control state changes")
 	motionOption := dynamicOption("gallery-motion-option", "Animations", motion)
 	themeOption := dynamicOption("gallery-theme-option", "Dark", theme)
 	motionOption.Widget.Flex.NoShrink, themeOption.Widget.Flex.NoShrink = true, true
-	header := fluidui.NewFlex("header", fluidui.FlexStyle{MinHeight: fluidui.TextPx(galleryHeaderHeight), NoShrink: true, Wrap: fluidui.Wrap,
+	header := fluidui.NewFlex(fluidui.FlexStyle{MinHeight: fluidui.TextPx(galleryHeaderHeight), NoShrink: true, Wrap: fluidui.Wrap,
 		Padding: fluidui.Edges{Left: 16, Right: 16, Top: 10, Bottom: 10}, Gap: 12, AlignItems: fluidui.AlignCenter},
-		logo, brand, context, motionOption, themeOption)
+		logo, brand, context, motionOption, themeOption).ID("header")
 	header.Widget.Paint = paintHeader
 	return header
 }
@@ -124,14 +124,14 @@ func paintHeader(r *fluidui.Renderer, b fluidui.Rect) {
 }
 
 func (d *Demo) footer() fluidui.Element {
-	dot := fluidui.NewCustom("footer-status-dot", func(r *fluidui.Renderer, b fluidui.Rect) {
+	dot := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, b.W/2, r.Theme.Chart[1])
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(7), Height: fluidui.Px(7), NoShrink: true})
+	}).ID("footer-status-dot").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(7), Height: fluidui.Px(7), NoShrink: true})
 	message := d.message
 	message.Flex = &fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)}
-	meta := fluidui.Text("footer-meta", "Choose a component from the list to jump to its example").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
-	footer := fluidui.NewFlex("footer", fluidui.FlexStyle{Height: fluidui.TextPx(galleryFooterHeight), NoShrink: true, Padding: fluidui.Edges{Left: 20, Right: 20}, Gap: 10, AlignItems: fluidui.AlignCenter},
-		dot, fluidui.Element{Widget: message}, meta)
+	meta := fluidui.Text("Choose a component from the list to jump to its example").ID("footer-meta").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	footer := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.TextPx(galleryFooterHeight), NoShrink: true, Padding: fluidui.Edges{Left: 20, Right: 20}, Gap: 10, AlignItems: fluidui.AlignCenter},
+		dot, fluidui.Element{Widget: message}, meta).ID("footer")
 	footer.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		t := r.Theme
 		r.Fill(b, 0, mixTone(t.Background, t.Card, .28))
@@ -167,7 +167,7 @@ func (d *Demo) ShowGallerySection(id string) error {
 
 func (d *Demo) navigation() fluidui.Element {
 	d.gallerySection = "dash-top"
-	nav := fluidui.NewFlex("navigation", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Padding: fluidui.Edges{Top: galleryBoardPadding, Left: 12, Right: 12, Bottom: 12}})
+	nav := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Padding: fluidui.Edges{Top: galleryBoardPadding, Left: 12, Right: 12, Bottom: 12}}).ID("navigation")
 	for groupIndex, group := range galleryNavigation {
 		gi := groupIndex
 		margin := fluidui.Edges{Top: 16}
@@ -175,14 +175,14 @@ func (d *Demo) navigation() fluidui.Element {
 			margin = fluidui.Edges{Top: 0}
 		}
 		groupTitle := group.label
-		label := fluidui.NewCustom("nav-group-"+strings.ToLower(strings.ReplaceAll(group.label, " ", "-")), func(r *fluidui.Renderer, b fluidui.Rect) {
+		label := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 			// Group labels follow the same alignment in both themes.
 			r.Text(fluidui.Rect{X: b.X + 10, Y: b.Y, W: max(0, b.W-14), H: b.H}, groupTitle, 11, 500, r.Theme.MutedForeground, false)
-		}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.TextPx(24), NoShrink: true, Margin: margin})
+		}).ID("nav-group-" + strings.ToLower(strings.ReplaceAll(group.label, " ", "-"))).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.TextPx(24), NoShrink: true, Margin: margin})
 		nav = nav.WithChildren(label)
 		for _, p := range group.items {
 			p := p
-			item := fluidui.Button("nav-"+p.id, p.label).Variant(fluidui.Ghost).OnClick(func() {
+			item := fluidui.Button(p.label).ID("nav-" + p.id).Variant(fluidui.Ghost).OnClick(func() {
 				if err := d.ShowGallerySection(p.id); err == nil {
 					d.status("Viewing " + p.label)
 				}
@@ -200,12 +200,12 @@ func (d *Demo) navigation() fluidui.Element {
 			nav = nav.WithChildren(item)
 		}
 	}
-	search := fluidui.Input("catalogue-search").Placeholder("Find a component…").OnChange(d.FilterCatalogue).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.TextPx(32), NoShrink: true})
+	search := fluidui.Input().ID("catalogue-search").Placeholder("Find a component…").OnChange(d.FilterCatalogue).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.TextPx(32), NoShrink: true})
 	nav.Children = append([]fluidui.Element{search}, nav.Children...)
 	nav.Widget.Flex.Width = fluidui.Percent(100)
-	scroll := fluidui.NewScrollArea("nav-scroll", fluidui.ScrollAreaProps{}, nav).WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)})
-	sidebar := fluidui.NewFlex("sidebar", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(gallerySidebarWidth), NoShrink: true},
-		scroll)
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, nav).ID("nav-scroll").WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)})
+	sidebar := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(gallerySidebarWidth), NoShrink: true},
+		scroll).ID("sidebar")
 	sidebar.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		t := r.Theme
 		r.Fill(b, 0, t.Sidebar)
@@ -240,10 +240,10 @@ func (d *Demo) featureBand(charts fluidui.Element, side ...fluidui.Element) flui
 	// width, so a narrow window wraps the rail below instead of overflowing the
 	// vertical scroll area horizontally.
 	charts.Widget.Flex.NoShrink = false
-	rail := fluidui.NewFlex("feature-rail", fluidui.FlexStyle{Direction: fluidui.Column, Gap: galleryGap, Basis: fluidui.Px(430), Grow: 1, MinWidth: fluidui.Px(300)}, side...)
+	rail := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: galleryGap, Basis: fluidui.Px(430), Grow: 1, MinWidth: fluidui.Px(300)}, side...).ID("feature-rail")
 	rail = withHeight(rail, galleryFeatureHeight)
 	rail.Widget.Flex.NoShrink = false
-	return fluidui.NewFlex("feature-band", fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart}, charts, rail)
+	return fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, AlignItems: fluidui.AlignStart}, charts, rail).ID("feature-band")
 }
 
 func withHeight(e fluidui.Element, height float64) fluidui.Element {

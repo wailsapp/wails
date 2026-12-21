@@ -17,12 +17,12 @@ anywhere a window's tree takes one.
 
 ```go
 func cardExample() fluidui.Element {
-	return fluidui.NewCard("plan", fluidui.CardProps{
+	return fluidui.NewCard(fluidui.CardProps{
 		Title: "Team plan", Description: "Everything your team needs to ship.",
-		Actions: []fluidui.Element{fluidui.NewBadge("tag", "Popular", fluidui.Secondary)}},
-		fluidui.NewText("price", "$24 per seat each month", fluidui.TextProps{Weight: 600}),
-		fluidui.NewText("seats", "Up to 20 seats, 100 GB of shared storage.", fluidui.TextProps{}),
-		fluidui.NewButton("choose", "Choose plan", fluidui.ButtonProps{})).
+		Actions: []fluidui.Element{fluidui.NewBadge("Popular", fluidui.Secondary)}},
+		fluidui.NewText("$24 per seat each month", fluidui.TextProps{Weight: 600}),
+		fluidui.NewText("Up to 20 seats, 100 GB of shared storage.", fluidui.TextProps{}),
+		fluidui.NewButton("Choose plan", fluidui.ButtonProps{})).ID("plan").
 		WithWidth(fluidui.Px(380))
 }
 ```
@@ -32,7 +32,7 @@ func cardExample() fluidui.Element {
 ### NewCard
 
 ```go
-func NewCard(id string, props CardProps, children ...Element) Element
+func NewCard(props CardProps, children ...Element) Element
 ```
 
 NewCard is a container: its children participate in layout and interaction.

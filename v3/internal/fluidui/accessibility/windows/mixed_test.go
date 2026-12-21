@@ -34,7 +34,7 @@ func TestMixedCheckboxSnapshotAndToggleState(t *testing.T) {
 
 func TestMixedCheckboxRoleOverrideSnapshot(t *testing.T) {
 	view := fluidui.NewUI()
-	control := fluidui.NewCheckbox("all", fluidui.CheckboxProps{Indeterminate: true}).Widget
+	control := fluidui.NewCheckbox(fluidui.CheckboxProps{Indeterminate: true}).ID("all").Widget
 	control.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilitySwitch}
 	if err := view.Add(control); err != nil {
 		t.Fatal(err)

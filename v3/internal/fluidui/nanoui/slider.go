@@ -31,10 +31,10 @@ type SliderProps struct {
 // accent range and raised thumb. FluidUI continues to own pointer capture,
 // keyboard stepping, range clamping, focus and accessibility actions.
 func NewSlider(id string, props SliderProps) fluidui.Element {
-	e := fluidui.NewSlider(id, fluidui.SliderProps{
+	e := fluidui.NewSlider(fluidui.SliderProps{
 		Value: props.Value, Min: props.Min, Max: props.Max, Step: props.Step,
 		Disabled: props.Disabled, OnChange: props.OnChange, OnCommit: props.OnCommit,
-	})
+	}).ID(id)
 	label := props.Label
 	if label == "" {
 		label = id

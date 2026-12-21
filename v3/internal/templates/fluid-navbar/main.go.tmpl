@@ -13,29 +13,29 @@ func main() {
 	nav := fluidui.NewNav("overview")
 	search := fluidui.NewProperty("")
 
-	page := func(id, title, body string, more ...fluidui.Element) fluidui.Element {
-		return fluidui.FlexColumn(id, append([]fluidui.Element{
-			fluidui.NewTypography(id+"-title", title, fluidui.TypographyProps{Style: fluidui.Heading3}),
-			fluidui.Text(id+"-body", body).Muted(),
+	page := func(title, body string, more ...fluidui.Element) fluidui.Element {
+		return fluidui.FlexColumn(append([]fluidui.Element{
+			fluidui.NewTypography(title, fluidui.TypographyProps{Style: fluidui.Heading3}),
+			fluidui.Text(body).Muted(),
 		}, more...)...).Gap(8)
 	}
-	tile := func(id, label, value string) fluidui.Element {
-		return fluidui.Card(id,
-			fluidui.Text(id+"-label", label).Muted().FontSize(13),
-			fluidui.Text(id+"-value", value).FontSize(24).Weight(600),
+	tile := func(label, value string) fluidui.Element {
+		return fluidui.Card(
+			fluidui.Text(label).Muted().FontSize(13),
+			fluidui.Text(value).FontSize(24).Weight(600),
 		).Grow(1).Basis(fluidui.Px(0))
 	}
 
 	content := func() fluidui.Element {
-		navbar := fluidui.FlexRow("navbar",
-			fluidui.Text("brand", "{{.ProjectName}}").Weight(600).FontSize(16),
-			fluidui.FlexRow("spacer").Grow(1),
-			fluidui.Input("search").Placeholder("Search").BindValue(search).Width(fluidui.Px(240)),
-			fluidui.Button("help", "Help").Variant(fluidui.Ghost),
-			fluidui.NewAvatar("me", fluidui.AvatarProps{Fallback: "ME"}),
+		navbar := fluidui.FlexRow(
+			fluidui.Text("{{.ProjectName}}").Weight(600).FontSize(16),
+			fluidui.FlexRow().Grow(1),
+			fluidui.Input().Placeholder("Search").BindValue(search).Width(fluidui.Px(240)),
+			fluidui.Button("Help").Variant(fluidui.Ghost),
+			fluidui.NewAvatar(fluidui.AvatarProps{Fallback: "ME"}),
 		).Align(fluidui.AlignCenter).Gap(12).Padding(10, 16).WindowDrag()
 
-		sidebar := fluidui.NewSidebar("sidebar", fluidui.SidebarOptions{
+		sidebar := fluidui.NewSidebar(fluidui.SidebarOptions{
 			Items: []fluidui.SidebarItem{
 				{Value: "overview", Text: "Overview"},
 				{Value: "reports", Text: "Reports"},
@@ -45,18 +45,18 @@ func main() {
 			Active: "overview",
 		}).BindValue(nav)
 
-		pages := fluidui.Pages("pages", nav).
-			Page("overview", page("overview", "Overview", "What matters most, at a glance.",
-				fluidui.FlexRow("tiles", tile("visitors", "Visitors", "1,204"), tile("orders", "Orders", "86"), tile("revenue", "Revenue", "$4,310")).Gap(12).Margin(12, 0, 0, 0),
+		pages := fluidui.Pages(nav).
+			Page("overview", page("Overview", "What matters most, at a glance.",
+				fluidui.FlexRow(tile("Visitors", "1,204"), tile("Orders", "86"), tile("Revenue", "$4,310")).Gap(12).Margin(12, 0, 0, 0),
 			)).
-			Page("reports", page("reports", "Reports", "Put your reports here.")).
-			Page("team", page("team", "Team", "Put the people you work with here.")).
-			Page("settings", page("settings", "Settings", "Put your settings here."))
+			Page("reports", page("Reports", "Put your reports here.")).
+			Page("team", page("Team", "Put the people you work with here.")).
+			Page("settings", page("Settings", "Put your settings here."))
 
-		return fluidui.FlexColumn("root",
+		return fluidui.FlexColumn(
 			navbar,
-			fluidui.NewSeparator("navbar-rule"),
-			fluidui.FlexRow("body", sidebar, fluidui.FlexColumn("content", pages).Grow(1).Padding(24)).Grow(1),
+			fluidui.NewSeparator(),
+			fluidui.FlexRow(sidebar, fluidui.FlexColumn(pages).Grow(1).Padding(24)).Grow(1),
 		).Fill()
 	}
 
@@ -64,7 +64,7 @@ func main() {
 		Name: "{{.ProjectName}}",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "{{.ProjectName}}", Width: 1000, Height: 640, MinWidth: 640, MinHeight: 400,
 		Content: window.Content(content{{if eq .Look "australis"}}, window.Skin(skins.Australis){{end}}),
 	})

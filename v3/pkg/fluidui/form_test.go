@@ -17,15 +17,15 @@ func TestAFormBuiltInGoValidatesAndSubmits(t *testing.T) {
 		done(true)
 	}
 	form := forms.Form("note", true)
-	title := Input("title")
-	body := Textarea("body")
-	save := Button("save", "Save")
+	title := idInput("title")
+	body := idTextarea("body")
+	save := idButton("save", "Save")
 	clicks := 0
 	save = save.OnClick(func() { clicks++ })
 	forms.Field(form, title.Widget, "title-field::error", FieldRules{Required: true, MinLength: 3})
 	forms.Field(form, body.Widget, "", FieldRules{})
 	form.Button(save.Widget)
-	if err := view.AddTree(FlexColumn("page", Field("title-field", title).Label("Title"), body, save)); err != nil {
+	if err := view.AddTree(idFlexColumn("page", idField("title-field", title).Label("Title"), body, save)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, view, 480, 400)
@@ -81,11 +81,11 @@ func TestSubmittingHoldsTheButtons(t *testing.T) {
 		finish = done
 	}
 	form := forms.Form("note", false)
-	title := Input("title")
-	save := Button("save", "Save")
+	title := idInput("title")
+	save := idButton("save", "Save")
 	forms.Field(form, title.Widget, "", FieldRules{})
 	form.Button(save.Widget)
-	if err := view.AddTree(FlexColumn("page", title, save)); err != nil {
+	if err := view.AddTree(idFlexColumn("page", title, save)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, view, 480, 400)

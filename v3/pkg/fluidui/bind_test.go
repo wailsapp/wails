@@ -31,7 +31,7 @@ func widget(t *testing.T, view *UI, id string) *Widget {
 
 func TestAValueReachesItsControlAndComesBack(t *testing.T) {
 	title := NewProperty("first")
-	view := mountTree(t, Input("title").BindValue(title))
+	view := mountTree(t, idInput("title").BindValue(title))
 	input := widget(t, view, "title")
 	if input.Text != "first" {
 		t.Fatalf("the first value did not show: %q", input.Text)
@@ -55,15 +55,15 @@ func TestEveryTargetReachesItsControl(t *testing.T) {
 	number, progress := NewProperty(10.0), NewProperty(0.25)
 	text, items := NewProperty("hello"), NewProperty([]string{"x", "y"})
 	view := mountTree(t,
-		Input("input").BindValue(value),
-		Select("select").BindItems(items).BindEnabled(on),
-		NewRadioGroup("radio", RadioGroupProps{Options: []Choice{{Value: "one", Text: "One"}, {Value: "two", Text: "Two"}}}).BindValue(picked),
-		NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}}).BindValue(tab),
-		Checkbox("check").BindChecked(checked),
-		Slider("slider").BindNumber(number),
-		NewProgress("progress", 0).BindNumber(progress),
-		Text("text", "").BindText(text).BindVisible(shown),
-		Button("button", "Go").BindText(text),
+		idInput("input").BindValue(value),
+		idSelect("select").BindItems(items).BindEnabled(on),
+		idNewRadioGroup("radio", RadioGroupProps{Options: []Choice{{Value: "one", Text: "One"}, {Value: "two", Text: "Two"}}}).BindValue(picked),
+		idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}}).BindValue(tab),
+		idCheckbox("check").BindChecked(checked),
+		idSlider("slider").BindNumber(number),
+		idNewProgress("progress", 0).BindNumber(progress),
+		idText("text", "").BindText(text).BindVisible(shown),
+		idButton("button", "Go").BindText(text),
 	)
 	view.Flush()
 	if got := widget(t, view, "radio::two"); !got.Checked {
@@ -115,7 +115,7 @@ func TestEveryTargetReachesItsControl(t *testing.T) {
 
 func TestOpenIsTwoWay(t *testing.T) {
 	open := NewProperty(false)
-	view := mountTree(t, Dialog("dialog").Title("Hello").BindOpen(open))
+	view := mountTree(t, idDialog("dialog").Title("Hello").BindOpen(open))
 	view.Viewport = Rect{W: 800, H: 600}
 	open.Set(true)
 	view.Flush()
@@ -132,21 +132,21 @@ func TestOpenIsTwoWay(t *testing.T) {
 
 func TestAnElementThatCannotBindSaysSo(t *testing.T) {
 	view := NewUI()
-	err := view.AddTree(Text("text", "").BindChecked(NewProperty(false)))
+	err := view.AddTree(idText("text", "").BindChecked(NewProperty(false)))
 	if err == nil || !strings.Contains(err.Error(), "cannot bind checked") {
 		t.Fatalf("got %v", err)
 	}
 	if _, ok := view.Lookup("text"); ok {
 		t.Fatal("a tree that cannot bind was registered")
 	}
-	if err := view.AddTree(Input("input").BindValue(nil)); err == nil {
+	if err := view.AddTree(idInput("input").BindValue(nil)); err == nil {
 		t.Fatal("a nil Ref was accepted")
 	}
 }
 
 func TestAFocusedFieldKeepsWhatIsBeingTyped(t *testing.T) {
 	title := NewProperty("a")
-	view := mountTree(t, Input("title").BindValue(title))
+	view := mountTree(t, idInput("title").BindValue(title))
 	if err := view.Focus("title"); err != nil {
 		t.Fatal(err)
 	}
@@ -184,7 +184,7 @@ func (r *loudRef) Watch(fn func(bool)) func() {
 func TestSettingAControlDoesNotEcho(t *testing.T) {
 	ref := &loudRef{Property: NewProperty(false)}
 	var plain Ref[bool] = struct{ Ref[bool] }{ref}
-	view := mountTree(t, Dialog("dialog").Title("Hello").BindOpen(plain))
+	view := mountTree(t, idDialog("dialog").Title("Hello").BindOpen(plain))
 	view.Viewport = Rect{W: 800, H: 600}
 	view.Flush()
 	ref.Set(true)
@@ -208,7 +208,7 @@ func TestABindingEndsWithItsWidget(t *testing.T) {
 	for _, test := range removal {
 		t.Run(test.name, func(t *testing.T) {
 			title := NewProperty("a")
-			view := mountTree(t, FlexColumn("box", Input("title").BindValue(title)))
+			view := mountTree(t, idFlexColumn("box", idInput("title").BindValue(title)))
 			if err := test.remove(view); err != nil {
 				t.Fatal(err)
 			}
@@ -225,7 +225,7 @@ func TestABindingEndsWithItsWidget(t *testing.T) {
 
 func TestAPendingChangeDiesWithItsWidget(t *testing.T) {
 	title := NewProperty("a")
-	view := mountTree(t, Input("title").BindValue(title))
+	view := mountTree(t, idInput("title").BindValue(title))
 	input := widget(t, view, "title")
 	title.Set("b")
 	if err := view.RemoveTree("title"); err != nil {
@@ -239,8 +239,8 @@ func TestAPendingChangeDiesWithItsWidget(t *testing.T) {
 
 func TestReplacingAWidgetDoesNotBindTheNewOne(t *testing.T) {
 	first, second := NewProperty("a"), NewProperty("b")
-	view := mountTree(t, Input("title").BindValue(first))
-	replacement := Input("title").BindValue(second)
+	view := mountTree(t, idInput("title").BindValue(first))
+	replacement := idInput("title").BindValue(second)
 	if err := view.Replace("title", replacement.Widget); err != nil {
 		t.Fatal(err)
 	}
@@ -255,7 +255,7 @@ func TestReplacingAWidgetDoesNotBindTheNewOne(t *testing.T) {
 
 func TestABindingFollowsAControlItRebuilds(t *testing.T) {
 	items := NewProperty([]string{"a"})
-	view := mountTree(t, FlexColumn("list"))
+	view := mountTree(t, idFlexColumn("list"))
 	builds := 0
 	unbind, err := Bind(view, "list", items, Target[[]string]{Name: "items", Apply: func(view *UI, w *Widget, value []string) error {
 		builds++
@@ -281,7 +281,7 @@ func TestABindingFollowsAControlItRebuilds(t *testing.T) {
 func TestClosingEndsEveryBinding(t *testing.T) {
 	title := NewProperty("a")
 	view := NewUI()
-	if err := view.AddTree(Input("title").BindValue(title)); err != nil {
+	if err := view.AddTree(idInput("title").BindValue(title)); err != nil {
 		t.Fatal(err)
 	}
 	view.Close()
@@ -295,7 +295,7 @@ func TestClosingEndsEveryBinding(t *testing.T) {
 
 func TestACompoundElementBinds(t *testing.T) {
 	open := NewProperty(false)
-	view := mountTree(t, Sheet("sheet").BindOpen(open))
+	view := mountTree(t, idSheet("sheet").BindOpen(open))
 	view.Viewport = Rect{W: 800, H: 600}
 	open.Set(true)
 	view.Flush()
@@ -306,7 +306,7 @@ func TestACompoundElementBinds(t *testing.T) {
 
 func TestWidgetsAddedDirectlyBindToo(t *testing.T) {
 	title := NewProperty("a")
-	element := Input("title").BindValue(title)
+	element := idInput("title").BindValue(title)
 	view := NewUI()
 	if err := view.AddWidgets(element.Widget); err != nil {
 		t.Fatal(err)
@@ -315,7 +315,7 @@ func TestWidgetsAddedDirectlyBindToo(t *testing.T) {
 	if got := widget(t, view, "title").Text; got != "a" {
 		t.Fatalf("got %q", got)
 	}
-	single := Input("single").BindValue(title)
+	single := idInput("single").BindValue(title)
 	if err := view.Add(single.Widget); err != nil {
 		t.Fatal(err)
 	}
@@ -353,7 +353,7 @@ func TestPostWakesTheHostAndRunsInOrder(t *testing.T) {
 // interleave with its frames, and no widget may be touched off the UI thread.
 func TestWritesFromAnyGoroutineReachTheUIThread(t *testing.T) {
 	title := NewProperty("start")
-	view := mountTree(t, Input("title").BindValue(title), Text("copy", "").BindText(title))
+	view := mountTree(t, idInput("title").BindValue(title), idText("copy", "").BindText(title))
 	var writers sync.WaitGroup
 	for writer := range 8 {
 		writers.Add(1)
@@ -406,7 +406,7 @@ func TestUnbindingWhileAnotherGoroutineSets(t *testing.T) {
 		}
 	}()
 	for i := range 200 {
-		if err := view.AddTree(Input("title").BindValue(title)); err != nil {
+		if err := view.AddTree(idInput("title").BindValue(title)); err != nil {
 			t.Fatal(i, err)
 		}
 		view.Flush()

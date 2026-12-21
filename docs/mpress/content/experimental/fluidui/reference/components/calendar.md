@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func calendarExample() fluidui.Element {
-	status := fluidui.NewText("range-status", "Pick a range", fluidui.TextProps{})
-	return fluidui.NewFlex("calendar-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewCalendarControls("trip", fluidui.CalendarControlsProps{
+	status := fluidui.NewText("Pick a range", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewCalendarControls(fluidui.CalendarControlsProps{
 			StartYear: 2025,
 			EndYear:   2030,
 			CalendarProps: fluidui.CalendarProps{
@@ -46,7 +46,7 @@ func calendarExample() fluidui.Element {
 ### NewCalendar
 
 ```go
-func NewCalendar(id string, props CalendarProps) Element
+func NewCalendar(props CalendarProps) Element
 ```
 
 ### CalendarProps
@@ -104,7 +104,7 @@ CalendarOptions configures a single-month calendar. Dates use civil year, month 
 ### NewCalendarControls
 
 ```go
-func NewCalendarControls(id string, props CalendarControlsProps) Element
+func NewCalendarControls(props CalendarControlsProps) Element
 ```
 
 ### CalendarControlsProps

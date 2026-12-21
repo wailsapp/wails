@@ -207,9 +207,9 @@ func TestATakenBorderAndShadowStartAtTheSkins(t *testing.T) {
 
 func structuralPair(t *testing.T, l look, from, to fluidui.Element) *morphScreen {
 	t.Helper()
-	s := onScreen(t, l, fluidui.FlexColumn("root", fluidui.FlexColumn("scene", from)).Size(900, 700))
+	s := onScreen(t, l, fluidui.FlexColumn(fluidui.FlexColumn(from).ID("scene")).ID("root").Size(900, 700))
 	if err := s.view.MorphStructure("scene", fluidui.StructuralMorph{
-		Tree: fluidui.FlexColumn("scene", to), Retain: []string{"panel"},
+		Tree: fluidui.FlexColumn(to).ID("scene"), Retain: []string{"panel"},
 	}, aSecond); err != nil {
 		t.Fatal(err)
 	}
@@ -219,12 +219,12 @@ func structuralPair(t *testing.T, l look, from, to fluidui.Element) *morphScreen
 func TestAStructuralMorphToABackgroundStartsAtTheSkin(t *testing.T) {
 	for _, l := range looks() {
 		t.Run(l.name, func(t *testing.T) {
-			plain := fluidui.Card("panel", fluidui.Text("t", "Hello")).Size(300, 200)
-			s := onScreen(t, l, fluidui.FlexColumn("root", fluidui.FlexColumn("scene", plain)).Size(900, 700))
+			plain := fluidui.Card(fluidui.Text("Hello").ID("t")).ID("panel").Size(300, 200)
+			s := onScreen(t, l, fluidui.FlexColumn(fluidui.FlexColumn(plain).ID("scene")).ID("root").Size(900, 700))
 			b := panelBounds(t, s.view, "panel")
 			before, _ := boxFill(s.frame(10), b)
-			target := fluidui.Card("panel").Size(300, 200).Background(fluidui.Solid(scarlet))
-			if err := s.view.MorphStructure("scene", fluidui.StructuralMorph{Tree: fluidui.FlexColumn("scene", target), Retain: []string{"panel"}}, aSecond); err != nil {
+			target := fluidui.Card().ID("panel").Size(300, 200).Background(fluidui.Solid(scarlet))
+			if err := s.view.MorphStructure("scene", fluidui.StructuralMorph{Tree: fluidui.FlexColumn(target).ID("scene"), Retain: []string{"panel"}}, aSecond); err != nil {
 				t.Fatal(err)
 			}
 			first, _ := boxFill(s.frame(10), b)
@@ -240,12 +240,12 @@ func TestAStructuralMorphToABackgroundStartsAtTheSkin(t *testing.T) {
 
 func TestAStructuralMorphThroughALinkStartsAtTheSkin(t *testing.T) {
 	l := looks()[0]
-	plain := fluidui.Card("panel", fluidui.Text("t", "Hello")).Size(300, 200)
-	s := onScreen(t, l, fluidui.FlexColumn("root", fluidui.FlexColumn("scene", plain)).Size(900, 700))
+	plain := fluidui.Card(fluidui.Text("Hello").ID("t")).ID("panel").Size(300, 200)
+	s := onScreen(t, l, fluidui.FlexColumn(fluidui.FlexColumn(plain).ID("scene")).ID("root").Size(900, 700))
 	b := panelBounds(t, s.view, "panel")
 	before, _ := boxFill(s.frame(10), b)
-	next := fluidui.Card("next").Size(300, 200).Background(fluidui.Solid(scarlet))
-	if err := s.view.MorphStructure("scene", fluidui.StructuralMorph{Tree: fluidui.FlexColumn("scene", next), Links: []fluidui.MorphLink{{From: []string{"panel"}, To: []string{"next"}}}}, aSecond); err != nil {
+	next := fluidui.Card().ID("next").Size(300, 200).Background(fluidui.Solid(scarlet))
+	if err := s.view.MorphStructure("scene", fluidui.StructuralMorph{Tree: fluidui.FlexColumn(next).ID("scene"), Links: []fluidui.MorphLink{{From: []string{"panel"}, To: []string{"next"}}}}, aSecond); err != nil {
 		t.Fatal(err)
 	}
 	first, _ := boxFill(s.frame(10), b)
@@ -257,14 +257,14 @@ func TestAStructuralMorphThroughALinkStartsAtTheSkin(t *testing.T) {
 func TestAPanelGoingBackToItsSkinDoesNotFlash(t *testing.T) {
 	for _, l := range looks() {
 		t.Run(l.name, func(t *testing.T) {
-			s := structuralPair(t, l, fluidui.Card("panel").Size(300, 200).Background(fluidui.Solid(scarlet)), fluidui.Card("panel").Size(300, 200))
+			s := structuralPair(t, l, fluidui.Card().ID("panel").Size(300, 200).Background(fluidui.Solid(scarlet)), fluidui.Card().ID("panel").Size(300, 200))
 			b := panelBounds(t, s.view, "panel")
 			first, ok := boxFill(s.frame(10), b)
 			if !ok || inkOfFill(first) != scarlet {
 				t.Fatalf("the first frame's fill is %+v, and scarlet was on screen", first)
 			}
 			skin := func() color.NRGBA {
-				plain := onScreen(t, l, fluidui.FlexColumn("root", fluidui.FlexColumn("scene", fluidui.Card("panel").Size(300, 200))).Size(900, 700))
+				plain := onScreen(t, l, fluidui.FlexColumn(fluidui.FlexColumn(fluidui.Card().ID("panel").Size(300, 200)).ID("scene")).ID("root").Size(900, 700))
 				fill, _ := boxFill(plain.frame(10), panelBounds(t, plain.view, "panel"))
 				return inkOfFill(fill)
 			}()
@@ -286,7 +286,7 @@ func TestAPanelGoingBackToItsSkinDoesNotFlash(t *testing.T) {
 func TestAWholeSurfaceGoingBackToTheSkinDrawsOnce(t *testing.T) {
 	l := looks()[0]
 	whole := fluidui.SurfaceStyle{Radius: 4, Fill: fluidui.Solid(scarlet)}
-	s := structuralPair(t, l, fluidui.Card("panel").Size(300, 200).WithSurface(whole), fluidui.Card("panel").Size(300, 200))
+	s := structuralPair(t, l, fluidui.Card().ID("panel").Size(300, 200).WithSurface(whole), fluidui.Card().ID("panel").Size(300, 200))
 	b := panelBounds(t, s.view, "panel")
 	fills := 0
 	for _, op := range s.frame(10.1) {
@@ -363,12 +363,12 @@ func TestReducedMotionGoesStraightToTheTarget(t *testing.T) {
 		}
 	})
 	t.Run("structural", func(t *testing.T) {
-		plain := fluidui.Card("panel").Size(300, 200)
-		s := onScreen(t, l, fluidui.FlexColumn("root", fluidui.FlexColumn("scene", plain)).Size(900, 700))
+		plain := fluidui.Card().ID("panel").Size(300, 200)
+		s := onScreen(t, l, fluidui.FlexColumn(fluidui.FlexColumn(plain).ID("scene")).ID("root").Size(900, 700))
 		b := panelBounds(t, s.view, "panel")
 		s.view.ReducedMotion = true
-		target := fluidui.Card("panel").Size(300, 200).Background(fluidui.Solid(scarlet))
-		if err := s.view.MorphStructure("scene", fluidui.StructuralMorph{Tree: fluidui.FlexColumn("scene", target), Retain: []string{"panel"}}, aSecond); err != nil {
+		target := fluidui.Card().ID("panel").Size(300, 200).Background(fluidui.Solid(scarlet))
+		if err := s.view.MorphStructure("scene", fluidui.StructuralMorph{Tree: fluidui.FlexColumn(target).ID("scene"), Retain: []string{"panel"}}, aSecond); err != nil {
 			t.Fatal(err)
 		}
 		if fill, _ := boxFill(s.frame(10), b); inkOfFill(fill) != scarlet {
@@ -380,10 +380,10 @@ func TestReducedMotionGoesStraightToTheTarget(t *testing.T) {
 // WithPresence works on the elements that are built late, as on any other.
 func TestACompoundOverlayKeepsItsPresence(t *testing.T) {
 	for name, overlay := range map[string]fluidui.Element{
-		"dialog":  fluidui.Dialog("panel"),
-		"sheet":   fluidui.Sheet("panel"),
-		"popover": fluidui.Popover("panel"),
-		"alert":   fluidui.AlertDialog("panel"),
+		"dialog":  fluidui.Dialog().ID("panel"),
+		"sheet":   fluidui.Sheet().ID("panel"),
+		"popover": fluidui.Popover().ID("panel"),
+		"alert":   fluidui.AlertDialog().ID("panel"),
 	} {
 		t.Run(name, func(t *testing.T) {
 			view := fluidui.NewUI()

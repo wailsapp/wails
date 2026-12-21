@@ -17,13 +17,13 @@ anywhere a window's tree takes one.
 
 ```go
 func messageExample() fluidui.Element {
-	return fluidui.NewFlex("messages", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewMessage("question", "Can you review my pull request?", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
-		fluidui.NewMessage("answer", "Sure. I left two comments on the parser.", fluidui.MessageProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewMessage("Can you review my pull request?", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
+		fluidui.NewMessage("Sure. I left two comments on the parser.", fluidui.MessageProps{
 			Author: "Riley", Initials: "RK", Status: "Seen 2:14 PM",
 			Actions: []fluidui.MessageAction{{Label: "Reply"}, {Label: "Copy"}},
 		}),
-		fluidui.NewMessage("notice", "Riley joined the thread", fluidui.MessageProps{Role: fluidui.MessageSystem}))
+		fluidui.NewMessage("Riley joined the thread", fluidui.MessageProps{Role: fluidui.MessageSystem}))
 }
 ```
 
@@ -32,7 +32,7 @@ func messageExample() fluidui.Element {
 ### NewMessage
 
 ```go
-func NewMessage(id, text string, props MessageProps, children ...Element) Element
+func NewMessage(text string, props MessageProps, children ...Element) Element
 ```
 
 ### MessageProps

@@ -39,7 +39,7 @@ func NewTransitions(dark bool) (*Demo, error) {
 	sidebar := s.buildSidebar(timing)
 	library := s.buildLibrary()
 	editor := s.buildDocument()
-	s.panes = fluidui.NewFlex("transition-panes", fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, sidebar, library, editor).WithLayoutGroup(timing)
+	s.panes = fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, sidebar, library, editor).ID("transition-panes").WithLayoutGroup(timing)
 	s.editor = transitioneditor.New("motion-editor", transitioneditor.Options{
 		Animations: true, OnReplay: s.replay, Theme: func() fluidui.Theme { return ApplicationTheme(d.Dark) },
 		OnCopy: func(code string) error {
@@ -49,16 +49,16 @@ func NewTransitions(dark bool) (*Demo, error) {
 			return d.UI.Clipboard.WriteText(code)
 		},
 	})
-	inspector := fluidui.NewScrollArea("transition-inspector", fluidui.ScrollAreaProps{}, s.editor.Element()).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(300), NoShrink: true, MinHeight: fluidui.Px(0)})
+	inspector := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, s.editor.Element()).ID("transition-inspector").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(300), NoShrink: true, MinHeight: fluidui.Px(0)})
 	s.inspector = inspector.Widget
 	inspector.Widget.ScrollArea = &fluidui.ScrollAreaOptions{RequireChildScrollFocus: true}
 
-	body := fluidui.NewFlex("transition-body", fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, s.panes, inspector)
+	body := fluidui.NewFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}, s.panes, inspector).ID("transition-body")
 	status := studioText("transition-status", "Select a view, hide a pane, or rearrange the collection.", 12, 400, true)
 	s.status, d.message = status.Widget, status.Widget
-	footer := fluidui.NewFlex("transition-footer", fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true, Padding: fluidui.Edges{Left: 16, Right: 16}, AlignItems: fluidui.AlignCenter}, status)
+	footer := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true, Padding: fluidui.Edges{Left: 16, Right: 16}, AlignItems: fluidui.AlignCenter}, status).ID("transition-footer")
 	footer.Widget.Paint = studyFlatSurface
-	root := fluidui.NewFlex("transition-root", fluidui.FlexStyle{Direction: fluidui.Column}, s.toolbar(), body, footer)
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column}, s.toolbar(), body, footer).ID("transition-root")
 	root.Widget.Paint = paintRoot
 	root.Widget.OnStep = func(app *fluidui.UI, _ *fluidui.Widget) bool {
 		s.editor.SetAnimations(!app.ReducedMotion)
@@ -187,10 +187,10 @@ func (s *transitionStudy) reorder() {
 
 func (s *transitionStudy) toolbar() fluidui.Element {
 	action := func(id, label string, icon lucide.Icon, fn func()) fluidui.Element {
-		return fluidui.NewButton(id, label, fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: icon}, OnClick: fn}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
+		return fluidui.NewButton(label, fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: icon}, OnClick: fn}).ID(id).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
 	}
 	theme := action("transition-theme", "Appearance", lucide.SunMoon, func() { s.demo.setDark(!s.demo.Dark) })
-	bar := fluidui.NewFlex("transition-toolbar", fluidui.FlexStyle{Height: fluidui.Px(56), NoShrink: true, Padding: fluidui.Edges{Left: 16, Right: 12}, Gap: 8, AlignItems: fluidui.AlignCenter},
+	bar := fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(56), NoShrink: true, Padding: fluidui.Edges{Left: 16, Right: 12}, Gap: 8, AlignItems: fluidui.AlignCenter},
 		studioText("transition-brand", "Borealis", 17, 600, false),
 		studioText("transition-caption", "Transition studio", 12, 400, true).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)}),
 		action("transition-sidebar-toggle", "Sidebar", lucide.PanelLeft, func() { s.togglePane(true) }),
@@ -201,18 +201,18 @@ func (s *transitionStudy) toolbar() fluidui.Element {
 			s.sizePanes()
 			s.demo.UI.SnapLayout()
 			s.relayout()
-		}))
+		})).ID("transition-toolbar")
 	bar.Widget.Paint = studyFlatSurface
 	return bar
 }
 
 func (s *transitionStudy) buildSidebar(timing fluidui.Transition) fluidui.Element {
-	s.navigation = fluidui.NewFlex("transition-navigation", fluidui.FlexStyle{Gap: 6, Height: fluidui.Px(36), NoShrink: true}).WithLayoutGroup(timing)
+	s.navigation = fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, Height: fluidui.Px(36), NoShrink: true}).ID("transition-navigation").WithLayoutGroup(timing)
 	for i, item := range []struct {
 		label string
 		icon  lucide.Icon
 	}{{"Inbox", lucide.Inbox}, {"All notes", lucide.Files}, {"Recent", lucide.Clock}} {
-		e := fluidui.NewToggle(fmt.Sprintf("transition-nav-%d", i), item.label, fluidui.ToggleProps{Pressed: i == 0, OnChange: func(bool) { s.selectNav(i) }})
+		e := fluidui.NewToggle(item.label, fluidui.ToggleProps{Pressed: i == 0, OnChange: func(bool) { s.selectNav(i) }}).ID(fmt.Sprintf("transition-nav-%d", i))
 		width := 36.0
 		if i == 0 {
 			width = 112
@@ -224,21 +224,21 @@ func (s *transitionStudy) buildSidebar(timing fluidui.Transition) fluidui.Elemen
 		s.nav = append(s.nav, e.Widget)
 		s.navigation.Children = append(s.navigation.Children, e)
 	}
-	s.order = fluidui.NewFlex("transition-projects", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4}).WithLayoutGroup(timing)
+	s.order = fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4}).ID("transition-projects").WithLayoutGroup(timing)
 	for i, title := range []string{"Field journal", "Ideas & fragments", "Reading notes", "Archive"} {
-		row := fluidui.NewButton(fmt.Sprintf("transition-project-%d", i), title, fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: lucide.Folder}, OnClick: func() { s.status.Text = title + " selected" }})
+		row := fluidui.NewButton(title, fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: lucide.Folder}, OnClick: func() { s.status.Text = title + " selected" }}).ID(fmt.Sprintf("transition-project-%d", i))
 		row = row.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(34), NoShrink: true, Order: i})
 		row.Widget.PaintControl = paintProjectRow
 		s.projects = append(s.projects, row.Widget)
 		s.order.Children = append(s.order.Children, row)
 	}
-	content := fluidui.NewFlex("transition-sidebar-content", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(232), NoShrink: true, Padding: fluidui.AllEdges(16), Gap: 14},
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(232), NoShrink: true, Padding: fluidui.AllEdges(16), Gap: 14},
 		studioText("transition-workspace-name", "Fieldnotes", 23, 600, false),
 		studioText("transition-workspace-subtitle", "A little room to think.", 12, 400, true), s.navigation,
 		studioText("transition-collections-label", "COLLECTIONS", 10, 600, true).WithFlex(fluidui.FlexStyle{Margin: fluidui.Edges{Top: 24}, Height: fluidui.Px(20)}), s.order,
-		fluidui.NewButton("transition-reorder", "Reverse order", fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: lucide.ArrowDownUp}, OnClick: s.reorder}),
-		studioText("transition-sidebar-hint", "Your notes stay where you left them.", 11, 400, true))
-	viewport := fluidui.NewScrollArea("transition-sidebar", fluidui.ScrollAreaProps{}, content).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(232), NoShrink: true, MinWidth: fluidui.Px(0)})
+		fluidui.NewButton("Reverse order", fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: lucide.ArrowDownUp}, OnClick: s.reorder}).ID("transition-reorder"),
+		studioText("transition-sidebar-hint", "Your notes stay where you left them.", 11, 400, true)).ID("transition-sidebar-content")
+	viewport := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, content).ID("transition-sidebar").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(232), NoShrink: true, MinWidth: fluidui.Px(0)})
 	viewport.Widget.ScrollArea = &fluidui.ScrollAreaOptions{Scrollbars: &fluidui.ScrollbarStyle{Mode: fluidui.ScrollbarsOverlay}}
 	s.sidebar = viewport.Widget
 	return viewport
@@ -247,23 +247,23 @@ func (s *transitionStudy) buildSidebar(timing fluidui.Transition) fluidui.Elemen
 func (s *transitionStudy) buildLibrary() fluidui.Element {
 	heading := studioText("transition-library-heading", "Inbox", 18, 600, false)
 	s.heading = heading.Widget
-	search := fluidui.NewInput("transition-search", fluidui.InputProps{Placeholder: "Find a note…", OnChange: func(value string) {
+	search := fluidui.NewInput(fluidui.InputProps{Placeholder: "Find a note…", OnChange: func(value string) {
 		for i, title := range transitionTitles {
 			if w, ok := s.demo.UI.Lookup(fmt.Sprintf("transition-document-%d", i)); ok {
 				w.Hidden = !strings.Contains(strings.ToLower(title), strings.ToLower(value))
 			}
 		}
 		s.relayout()
-	}})
+	}}).ID("transition-search")
 	items := []fluidui.Element{heading, studioText("transition-library-count", "3 notes · local drafts", 11, 400, true), search}
 	for i, title := range transitionTitles {
-		row := fluidui.NewButton(fmt.Sprintf("transition-document-%d", i), title, fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { s.status.Text = title + " · preview selected; your draft is kept below" }})
+		row := fluidui.NewButton(title, fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { s.status.Text = title + " · preview selected; your draft is kept below" }}).ID(fmt.Sprintf("transition-document-%d", i))
 		row.Widget.Content = []string{"A quieter place for ideas.", "Small details, lasting impressions.", "Leave enough room to notice."}[i]
 		row.Widget.PaintControl = paintDocumentRow
 		items = append(items, row.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(76), NoShrink: true}))
 	}
-	content := fluidui.NewFlex("transition-library-content", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(252), NoShrink: true, Padding: fluidui.AllEdges(16), Gap: 10}, items...)
-	viewport := fluidui.NewScrollArea("transition-library", fluidui.ScrollAreaProps{}, content).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(252), NoShrink: true, MinWidth: fluidui.Px(0)})
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(252), NoShrink: true, Padding: fluidui.AllEdges(16), Gap: 10}, items...).ID("transition-library-content")
+	viewport := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, content).ID("transition-library").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(252), NoShrink: true, MinWidth: fluidui.Px(0)})
 	viewport.Widget.ScrollArea = &fluidui.ScrollAreaOptions{Scrollbars: &fluidui.ScrollbarStyle{Mode: fluidui.ScrollbarsOverlay}}
 	s.library = viewport.Widget
 	return viewport
@@ -272,7 +272,7 @@ func (s *transitionStudy) buildLibrary() fluidui.Element {
 var transitionTitles = []string{"The shape of a good day", "Working notes", "Along the coast"}
 
 func (s *transitionStudy) buildDocument() fluidui.Element {
-	note := fluidui.NewTextarea("transition-note", fluidui.TextareaProps{Value: "Some ideas need a little space.\n\nGood tools make room for the work. Their controls stay familiar as the workspace changes around them.\n\nWrite here, then try the transitions below. Your draft, selection and undo history stay in place.", OnChange: func(string) { s.status.Text = "Draft kept in this session" }})
+	note := fluidui.NewTextarea(fluidui.TextareaProps{Value: "Some ideas need a little space.\n\nGood tools make room for the work. Their controls stay familiar as the workspace changes around them.\n\nWrite here, then try the transitions below. Your draft, selection and undo history stay in place.", OnChange: func(string) { s.status.Text = "Draft kept in this session" }}).ID("transition-note")
 	note.Widget.Size = 16
 	note.Widget.PaintFrame = func(*fluidui.Renderer, *fluidui.Widget, fluidui.ControlState) bool { return true }
 	note = note.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(180), NoShrink: true, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
@@ -280,10 +280,10 @@ func (s *transitionStudy) buildDocument() fluidui.Element {
 	note.Widget.Accessibility = &fluidui.AccessibilityOptions{Description: "Editable draft. Pane transitions preserve your text and editing state."}
 	name := "Draft text"
 	note.Widget.Accessibility.Label = &name
-	content := fluidui.NewFlex("transition-document", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), NoShrink: true, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0), Padding: fluidui.AllEdges(28), Gap: 18},
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), NoShrink: true, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0), Padding: fluidui.AllEdges(28), Gap: 18},
 		studioText("transition-document-kicker", "FIELD JOURNAL  /  DRAFT", 10, 600, true),
 		studioText("transition-document-title", transitionTitles[0], 26, 600, false),
-		studioText("transition-document-meta", "Personal notes   ·   Just now", 12, 400, true), note, controlMorphExample(s.demo, "transition-control-morph"), s.buildEffectLab())
+		studioText("transition-document-meta", "Personal notes   ·   Just now", 12, 400, true), note, controlMorphExample(s.demo, "transition-control-morph"), s.buildEffectLab()).ID("transition-document")
 	content.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, r.Theme.Background) }
-	return fluidui.NewScrollArea("transition-document-scroll", fluidui.ScrollAreaProps{}, content).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
+	return fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, content).ID("transition-document-scroll").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
 }

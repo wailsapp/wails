@@ -20,22 +20,22 @@ type DiffTool struct {
 
 func NewDiffTool() (*DiffTool, error) {
 	d := &DiffTool{UI: fluidui.NewUI(), task: newLatestTask[fluidui.TextDiff](), change: -1}
-	before := fluidui.NewTextarea("before", fluidui.TextareaProps{Placeholder: "Paste the original text", OnChange: func(string) { d.Compare() }}).WithFontFamily(fluidui.MonospaceFont).WithFlex(fill())
-	after := fluidui.NewTextarea("after", fluidui.TextareaProps{Placeholder: "Paste the changed text", OnChange: func(string) { d.Compare() }}).WithFontFamily(fluidui.MonospaceFont).WithFlex(fill())
+	before := fluidui.NewTextarea(fluidui.TextareaProps{Placeholder: "Paste the original text", OnChange: func(string) { d.Compare() }}).ID("before").WithFontFamily(fluidui.MonospaceFont).WithFlex(fill())
+	after := fluidui.NewTextarea(fluidui.TextareaProps{Placeholder: "Paste the changed text", OnChange: func(string) { d.Compare() }}).ID("after").WithFontFamily(fluidui.MonospaceFont).WithFlex(fill())
 	d.before, d.after = before.Widget, after.Widget
 	d.before.Syntax, d.after.Syntax = syntax.Go, syntax.Go
-	inputs := fluidui.NewResizable("inputs", fluidui.ResizableProps{},
-		fluidui.NewFlex("before-pane", column(), fluidui.NewLabel("before-label", "Original"), before),
-		fluidui.NewFlex("after-pane", column(), fluidui.NewLabel("after-label", "Changed"), after),
-	)
-	result := fluidui.NewFlex("result-pane", column())
-	split := fluidui.NewResizable("split", fluidui.ResizableProps{Options: fluidui.ResizableOptions{Vertical: true, WithHandle: true, Panels: map[string]fluidui.ResizablePanelOptions{
+	inputs := fluidui.NewResizable(fluidui.ResizableProps{},
+		fluidui.NewFlex(column(), fluidui.NewLabel("Original").ID("before-label"), before).ID("before-pane"),
+		fluidui.NewFlex(column(), fluidui.NewLabel("Changed").ID("after-label"), after).ID("after-pane"),
+	).ID("inputs")
+	result := fluidui.NewFlex(column()).ID("result-pane")
+	split := fluidui.NewResizable(fluidui.ResizableProps{Options: fluidui.ResizableOptions{Vertical: true, WithHandle: true, Panels: map[string]fluidui.ResizablePanelOptions{
 		"inputs": {Size: 38, MinSize: 20}, "result-pane": {Size: 62, MinSize: 25},
-	}}}, inputs, result).WithFlex(fill())
-	status := fluidui.NewText("status", "Paste text into both buffers to compare.", fluidui.TextProps{Size: 12}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
+	}}}, inputs, result).ID("split").WithFlex(fill())
+	status := fluidui.NewText("Paste text into both buffers to compare.", fluidui.TextProps{Size: 12}).ID("status").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(24), NoShrink: true})
 	d.status = status.Widget
-	toolbar := fluidui.NewFlex("toolbar", fluidui.FlexStyle{Gap: 8, Height: fluidui.Px(36), NoShrink: true},
-		fluidui.NewSelect("language", fluidui.SelectProps{Value: string(syntax.Go), Options: []fluidui.SelectOption{
+	toolbar := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Height: fluidui.Px(36), NoShrink: true},
+		fluidui.NewSelect(fluidui.SelectProps{Value: string(syntax.Go), Options: []fluidui.SelectOption{
 			{Value: "plain", Label: "Plain text"}, {Value: string(syntax.Go), Label: "Go"}, {Value: string(syntax.JSON), Label: "JSON"},
 			{Value: string(syntax.JavaScript), Label: "JavaScript"}, {Value: string(syntax.TypeScript), Label: "TypeScript"},
 			{Value: string(syntax.Python), Label: "Python"}, {Value: string(syntax.Shell), Label: "Shell"},
@@ -46,12 +46,12 @@ func NewDiffTool() (*DiffTool, error) {
 			}
 			d.before.Syntax, d.after.Syntax = language, language
 			_ = d.Diff.SetLanguage(language)
-		}}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(130), NoShrink: true}),
-		fluidui.NewButton("compare", "Compare", fluidui.ButtonProps{OnClick: d.Compare}),
-		fluidui.NewButton("previous", "Previous change", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { d.navigate(-1) }}),
-		fluidui.NewButton("next", "Next change", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { d.navigate(1) }}),
-		fluidui.NewButton("swap", "Swap", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { d.before.Text, d.after.Text = d.after.Text, d.before.Text; d.Compare() }}),
-	)
+		}}).ID("language").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(130), NoShrink: true}),
+		fluidui.NewButton("Compare", fluidui.ButtonProps{OnClick: d.Compare}).ID("compare"),
+		fluidui.NewButton("Previous change", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { d.navigate(-1) }}).ID("previous"),
+		fluidui.NewButton("Next change", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { d.navigate(1) }}).ID("next"),
+		fluidui.NewButton("Swap", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() { d.before.Text, d.after.Text = d.after.Text, d.before.Text; d.Compare() }}).ID("swap"),
+	).ID("toolbar")
 	if err := d.UI.AddTree(utilityPage("Text Compare", toolbar, split, status)); err != nil {
 		d.Close()
 		return nil, err

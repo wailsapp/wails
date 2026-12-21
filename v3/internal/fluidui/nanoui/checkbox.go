@@ -59,12 +59,12 @@ type CheckboxProps struct {
 // target, matching NanoUI's pressable checkbox row. Use WithFlex to give it a
 // fixed width. An unlabelled checkbox stays an 18 px square.
 func NewCheckbox(id string, props CheckboxProps) fluidui.Element {
-	element := fluidui.NewCheckbox(id, fluidui.CheckboxProps{
+	element := fluidui.NewCheckbox(fluidui.CheckboxProps{
 		Checked:  props.Checked,
 		Disabled: props.Disabled,
 		Invalid:  props.Invalid,
 		OnChange: props.OnChange,
-	})
+	}).ID(id)
 	w := element.Widget
 	w.Text = props.Label
 	w.Size = CheckboxLabelSize

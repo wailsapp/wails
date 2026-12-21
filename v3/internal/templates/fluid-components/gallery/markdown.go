@@ -73,8 +73,8 @@ func markdownSample() string {
 }
 
 func (d *Demo) markdownSection() fluidui.Element {
-	actions := fluidui.NewFlex("markdown-actions", fluidui.FlexStyle{Gap: 6, NoShrink: true},
-		fluidui.Button("markdown-copy-text", "Copy text").Variant(fluidui.Secondary).OnClick(func() {
+	actions := fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, NoShrink: true},
+		fluidui.Button("Copy text").ID("markdown-copy-text").Variant(fluidui.Secondary).OnClick(func() {
 			if d.markdownView == nil {
 				return
 			}
@@ -84,7 +84,7 @@ func (d *Demo) markdownSection() fluidui.Element {
 				d.status("Markdown selection copied as plain text")
 			}
 		}),
-		fluidui.Button("markdown-copy-source", "Copy Markdown").Variant(fluidui.Secondary).OnClick(func() {
+		fluidui.Button("Copy Markdown").ID("markdown-copy-source").Variant(fluidui.Secondary).OnClick(func() {
 			if d.markdownView == nil {
 				return
 			}
@@ -93,7 +93,7 @@ func (d *Demo) markdownSection() fluidui.Element {
 			} else {
 				d.status("Markdown source copied")
 			}
-		}))
+		})).ID("markdown-actions")
 	return section("markdown", "Markdown", "Select text, copy plain text or source, and activate links", 620, 620, actions)
 }
 

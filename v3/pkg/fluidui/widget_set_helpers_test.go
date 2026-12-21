@@ -89,7 +89,7 @@ func testUI(t *testing.T, elements ...Element) *UI {
 	t.Helper()
 	view := NewUI()
 	view.SetSkin(sizedSkin{}) // natural sizes without a text measurer
-	if err := view.AddTree(NewFlex("root", FlexStyle{Direction: Column, Gap: 8}, elements...)); err != nil {
+	if err := view.AddTree(idNewFlex("root", FlexStyle{Direction: Column, Gap: 8}, elements...)); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(Rect{W: 400, H: 700}); err != nil {

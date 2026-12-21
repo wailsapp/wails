@@ -73,8 +73,10 @@ again after one; its named properties, what was typed and where it was scrolled 
 with them. `wails3 mcp` has its own tools named `wails_view_*`. Those work on JSON view
 files, and in this project they say so and change nothing.
 
-A widget's ID is the one its `Element` was given, so `fluidui.Button("save", "Save")` is
-`save`. Give a control an ID that says what it is, because that is how you will find it.
+A widget's ID is the one `ID` gave its `Element`, so `fluidui.Button("Save").ID(saveButton)`
+is `save` when `saveButton = "save"`. A widget with no ID is named by its place, such as
+`@flex1/button2` for the second button in the first flex. That name changes when the tree
+around it does, so give an ID to a control you will come back to.
 A part of a widget is `<id>::<part>`, such as the `title::label` of a field. To press
 something, read its `bounds` and click the middle. `hidden` means it is not on screen:
 pages and forms that are not showing still have widgets and bounds. To type, click the
@@ -115,23 +117,41 @@ go doc github.com/wailsapp/wails/v3/pkg/fluidui Element        # every modifier
 go doc github.com/wailsapp/wails/v3/pkg/fluidui Element.BindValue   # how a control connects
 go doc github.com/wailsapp/wails/v3/pkg/fluidui.Tabs           # one widget
 go doc github.com/wailsapp/wails/v3/pkg/fluidui/window         # window.Content and its options
-go doc github.com/wailsapp/wails/v3/pkg/application FluidWindowOptions # a window's options
+go doc github.com/wailsapp/wails/v3/pkg/application FluidUIWindowOptions # a window's options
 ```
 
 ## Elements
 
-Every widget is an `Element`. `fluidui.Button`, `fluidui.Input` and the other short names take an
-ID and chain modifiers. `fluidui.NewDataTable` and the other `New` names take a props struct.
-IDs are unique in a window. Layout is flexbox: `FlexRow`, `FlexColumn`, then `Gap`,
+Every widget is an `Element`. `fluidui.Button`, `fluidui.Input` and the other short names
+take their content and chain modifiers. `fluidui.NewDataTable` and the other `New` names
+take a props struct. Layout is flexbox: `FlexRow`, `FlexColumn`, then `Gap`,
 `Padding`, `Grow`, `Fluid`, `Width` and `Height`. A fixed-width sidebar also needs `NoShrink`.
 For navigation use `fluidui.NewSidebar`, not a column of buttons: its items start at the left edge, show
 which page is active, and collapse.
 
 ```go
-fluidui.FlexRow("toolbar",
-	fluidui.Input("search").Placeholder("Search").Fluid().Grow(1),
-	fluidui.Button("add", "Add").Variant(fluidui.Outline),
+fluidui.FlexRow(
+	fluidui.Input().ID(searchField).Placeholder("Search").Fluid().Grow(1),
+	fluidui.Button("Add").Variant(fluidui.Outline),
 ).Gap(8)
+```
+
+Set an ID with `ID` only where something refers to the element:
+
+- code that finds it: `Focus`, `Lookup`, `ScrollTo` and the other `UI` methods;
+- another element: `Trigger`, `CloseTarget` and `For` take the ID of what they open,
+  close or label;
+- you, through MCP, or a test;
+- `wails3 dev`, when its state must come back after a rebuild that moves it.
+
+IDs are unique in a window, and may not be empty or begin with `@`. Declare them in a
+`const` block, so that a typo fails to compile rather than finding nothing:
+
+```go
+const (
+	searchField = "search"
+	saveButton  = "save"
+)
 ```
 
 A button with a menu beside it, a split button, is a button group of a button and a
@@ -139,9 +159,9 @@ dropdown menu. The menu's half shows only an icon, so name it with `AccessibleNa
 VoiceOver. (`Label` labels a `fluidui.Field`, and nothing else.)
 
 ```go
-fluidui.NewButtonGroup("save-group", fluidui.ButtonGroupOptions{},
-	fluidui.Button("save", "Save").OnClick(save),
-	fluidui.NewDropdownMenu("save-more", "", fluidui.DropdownMenuProps{Options: ways, OnAction: saveAs}).
+fluidui.NewButtonGroup(fluidui.ButtonGroupOptions{},
+	fluidui.Button("Save").ID(saveButton).OnClick(save),
+	fluidui.NewDropdownMenu("", fluidui.DropdownMenuProps{Options: ways, OnAction: saveAs}).
 		Icon("chevron-down").AccessibleName("More ways to save"),
 )
 ```
@@ -151,7 +171,7 @@ callback, which runs on the UI thread:
 
 ```go
 var table *fluidui.DataTable
-fluidui.NewDataTable("orders", fluidui.DataTableOptions{Columns: columns}).Into(&table)
+fluidui.NewDataTable(fluidui.DataTableOptions{Columns: columns}).Into(&table)
 ```
 
 ## Backgrounds
@@ -160,10 +180,10 @@ Any element takes a colour, a gradient or an image with `Background`, and it com
 `Radius`, `Border` and `Shadow` in any order. `Fill` is layout, not paint.
 
 ```go
-fluidui.Card("note", title).Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12)
-fluidui.FlexColumn("hero").Background(fluidui.LinearFill(135, fluidui.ColorPrimary, fluidui.RGB(0x7c3aed)))
-fluidui.FlexColumn("photo").Background(fluidui.BitmapFill(bitmap)).Radius(16).Shadow(fluidui.Elevation(2)...)
-fluidui.FlexColumn("paper").Background(fluidui.TileFill(bitmap).Over(fluidui.Solid(fluidui.ColorCard)))
+fluidui.Card(title).Background(fluidui.Solid(fluidui.ColorMuted)).Radius(12)
+fluidui.FlexColumn().Background(fluidui.LinearFill(135, fluidui.ColorPrimary, fluidui.RGB(0x7c3aed)))
+fluidui.FlexColumn().Background(fluidui.BitmapFill(bitmap)).Radius(16).Shadow(fluidui.Elevation(2)...)
+fluidui.FlexColumn().Background(fluidui.TileFill(bitmap).Over(fluidui.Solid(fluidui.ColorCard)))
 ```
 
 A `fluidui.ColorPrimary` and the other theme colours follow light and dark; `theme.Primary` does
@@ -189,7 +209,7 @@ on a `Card` or `Dialog` replaces its fill. The skin keeps its border, shadow and
 A list is a `fluidui.Property` of a slice and a function that makes a row:
 
 ```go
-fluidui.List("notes", notes, func(n Note) fluidui.Element { return fluidui.Text("title", n.Title) }).
+fluidui.List(notes, func(n Note) fluidui.Element { return fluidui.Text(n.Title) }).
 	Key(func(n Note) string { return n.ID }).
 	Select(current).
 	OnRow(func(n Note) error { return open(n) })
@@ -210,7 +230,7 @@ window, and scrolls the rest itself. Rows are all one height.
 
 This project has no views, and needs none. If it grows one with `wails3 edit new view home`,
 `page.Element("home")` puts the loaded view in a tree built here, as in
-`fluidui.FlexRow("around", side, page.Element("home"))`, and a `go-element` node in a view shows
+`fluidui.FlexRow(side, page.Element("home"))`, and a `go-element` node in a view shows
 a method `func() fluidui.Element`. `wails3 edit eject` writes a view as Go, one way.
 
 ## State and actions
@@ -221,10 +241,10 @@ a time in the order they were pressed, so it can be slow and it can set properti
 
 ```go
 title := fluidui.NewProperty("")
-fluidui.Input("title").BindValue(title)                    // both ways
-fluidui.Text("shown", "").BindText(title)                  // one way
-fluidui.Button("save", "Save").Do(func() error { return save(title.Get()) })
-fluidui.Button("send", "Send").DoWith(fluidui.With(title, send)) // given the value when pressed
+fluidui.Input().BindValue(title)                    // both ways
+fluidui.Text("").BindText(title)                    // one way
+fluidui.Button("Save").Do(func() error { return save(title.Get()) })
+fluidui.Button("Send").DoWith(fluidui.With(title, send)) // given the value when pressed
 ```
 
 Also `BindChecked`, `BindNumber`, `BindItems`, `BindEnabled`, `BindVisible` and `BindOpen`.
@@ -245,7 +265,7 @@ count := fluidui.Computed(notes, func(all []Note) string {
 	}
 	return fmt.Sprint(len(all), " notes")
 })
-fluidui.Text("count", "").BindText(count).FontSize(12).Muted()  // the theme's quieter colour
+fluidui.Text("").BindText(count).FontSize(12).Muted()  // the theme's quieter colour
 ```
 
 `fluidui.Mapped` presents a `Ref` as another type, with a function each way, so a value no
@@ -266,8 +286,8 @@ the row. Rows are all one height, that of the tallest shown so far.
 ```go
 notes := fluidui.NewProperty([]Note{})
 current := fluidui.NewProperty(Note{})
-fluidui.List("notes", notes, func(n Note) fluidui.Element {
-	return fluidui.Text("title", n.Title)
+fluidui.List(notes, func(n Note) fluidui.Element {
+	return fluidui.Text(n.Title)
 }).Key(func(n Note) string { return n.ID }).Select(current).Grow(1)
 ```
 
@@ -285,7 +305,7 @@ type Order struct {
 	Name  string
 	Total float64 `ui:"Total (GBP)"`
 }
-fluidui.TableOf("orders", orders).Key(orderID).Select(current).Height(fluidui.Px(300))
+fluidui.TableOf(orders).Key(orderID).Select(current).Height(fluidui.Px(300))
 ```
 
 ## Forms
@@ -295,9 +315,9 @@ valid submit passes the whole struct to your function, off the UI thread:
 
 ```go
 title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
-fluidui.FormOf("note", current, save,
-	fluidui.Field("title", fluidui.Input("title-input").BindValue(title)).Label("Title").Required(),
-	fluidui.Button("save", "Save"),
+fluidui.FormOf(current, save,
+	fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+	fluidui.Button("Save"),
 )
 ```
 
@@ -325,9 +345,9 @@ db, err := data.OpenApp("my-app")         // data.db in the user's config folder
 notes, err := data.Open[Note](db)         // a struct with an ID field; makes or updates the table
 all, err := notes.Rows(data.OrderBy("-Made")) // call before the window opens, or in an action
 
-fluidui.List("notes", all, row).Key(noteID).Select(current)
-fluidui.FormOf("note", current, notes.Put, fields...)
-fluidui.Button("delete", "Delete").DoWith(fluidui.With(current, notes.Delete))
+fluidui.List(all, row).Key(noteID).Select(current)
+fluidui.FormOf(current, notes.Put, fields...)
+fluidui.Button("Delete").DoWith(fluidui.With(current, notes.Delete))
 ```
 
 Call a store's methods in actions, never in `OnClick`: they wait for the database. `Put`
@@ -366,12 +386,17 @@ dialog waits for an answer, so open one in an action. Attach it to the window, o
 free on Linux.
 
 ```go
-fluidui.AlertDialog("confirm",                          // a sole row is the footer
-	fluidui.FlexRow("answers",
-		fluidui.Button("keep", "Keep").Variant(fluidui.Outline).CloseTarget("confirm"),
-		fluidui.Button("yes", "Delete").Variant(fluidui.Destructive).CloseTarget("confirm").Do(remove),
+const (
+	confirmDelete = "confirm-delete" // CloseTarget and CancelID name these
+	keepButton    = "keep"
+)
+
+fluidui.AlertDialog(// a sole row is the footer
+	fluidui.FlexRow(
+		fluidui.Button("Keep").ID(keepButton).Variant(fluidui.Outline).CloseTarget(confirmDelete),
+		fluidui.Button("Delete").Variant(fluidui.Destructive).CloseTarget(confirmDelete).Do(remove),
 	),
-).Title("Delete this note?").Description("This cannot be undone.").CancelID("keep").BindOpen(asking)
+).ID(confirmDelete).Title("Delete this note?").Description("This cannot be undone.").CancelID(keepButton).BindOpen(asking)
 
 app := application.New(application.Options{
 	Name:       "Notes",
@@ -385,7 +410,7 @@ app.Menu.Set(menu)
 tray := app.SystemTray.New()
 tray.SetLabel("Notes")
 tray.SetMenu(menu)
-app.Window.NewFluidWindow(application.FluidWindowOptions{
+app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 	Title: "Notes", Width: 900, Height: 600, UseApplicationMenu: true,
 	Content: window.Content(notes),
 })
@@ -409,7 +434,7 @@ the skin's control transitions for you. `wails3 init -n tour -t fluid-motion` ma
 example of everything here, in one `main.go`.
 
 ```go
-fluidui.Card("c", title).WithAnimationPreset("fadeInUp")          // one of 97: fluidui.AnimationPresetNames()
+fluidui.Card(title).WithAnimationPreset("fadeInUp")                 // one of 97: fluidui.AnimationPresetNames()
 
 tile.WithMotion(&fluidui.MotionSpec{                              // import pkg/fluidui/animations
 	Initial:    animations.NewProps().WithOpacity(0).WithY(24), // what it enters from
@@ -472,7 +497,7 @@ moves text a letter at a time. For anything drawn from a clock, use `OnFrame`:
 
 ```go
 var now float64
-fluidui.NewCustom("field", func(r *fluidui.Renderer, b fluidui.Rect) {
+fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 	r.MotionField(b, fluidui.MotionField{Shape: "helix", Time: now}) // helix orbit wave wails
 }).OnFrame(func(seconds float64) bool { now = seconds; return true })
 ```
@@ -508,10 +533,10 @@ says which, with history:
 
 ```go
 nav := fluidui.NewNav("home")
-fluidui.FlexColumn("root",
-	fluidui.Button("back", "Back").OnClick(nav.Back),
-	fluidui.Button("open-settings", "Settings").OnClick(func() { nav.Set("settings") }),
-	fluidui.Pages("pages", nav).Page("home", home()).Page("settings", settings()),
+fluidui.FlexColumn(
+	fluidui.Button("Back").OnClick(nav.Back),
+	fluidui.Button("Settings").OnClick(func() { nav.Set("settings") }),
+	fluidui.Pages(nav).Page("home", home()).Page("settings", settings()),
 )
 ```
 
@@ -522,7 +547,7 @@ To move between screens in one movement, give `Pages` a scene. A component on th
 being left flies to its counterpart on the page shown, and the rest crosses:
 
 ```go
-fluidui.Pages("pages", nav).Scene(fluidui.SceneTransition{Effect: fluidui.TransitionSlide, Angle: 90}).
+fluidui.Pages(nav).Scene(fluidui.SceneTransition{Effect: fluidui.TransitionSlide, Angle: 90}).
 	Page("home", home()).Page("projects", projects())
 ```
 
@@ -532,8 +557,8 @@ their text. `Links` switches a pair off or adds one, with a `Fit`, `Fade`, `Dela
 `Timing` of its own, and `Parts` gives a component its own entrance and delay. With reduced
 motion the page changes at once. Record it with `start_video` to see it.
 
-For a second window, call `app.Window.NewFluidWindow` again, at any time, and give it a `Name`
-to find it with `app.Window.GetByName`. `FluidWindowOptions` has the fields of
+For a second window, call `app.Window.NewFluidUIWindow` again, at any time, and give it a `Name`
+to find it with `app.Window.GetByName`. `FluidUIWindowOptions` has the fields of
 `WebviewWindowOptions` that do not need a web page, and `SizeToContent: true` opens a window
 at the size of what it shows. A `Width` stays fixed and the height follows, so give one when
 text from `fluidui.Text` or `fluidui.NewTypography` should wrap; `.Truncate()` keeps a `fluidui.Text` to one line. It sizes the content area, once, as the window opens, and `MinWidth` and

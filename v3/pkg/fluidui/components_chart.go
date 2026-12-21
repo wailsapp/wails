@@ -7,7 +7,12 @@ type ChartProps struct {
 }
 
 // NewChart owns a copy of the dataset and renders native GPU chart geometry.
-func NewChart(id string, props ChartProps) Element {
+func NewChart(props ChartProps) Element {
+	return idNewChart(placeholderID(), props)
+}
+
+// idNewChart is NewChart with the ID it is given.
+func idNewChart(id string, props ChartProps) Element {
 	w := cloneElementWidget(&Widget{ID: id, Kind: ChartKind, Chart: &props.Options})
 	w.OnEvent = func(event Event) {
 		if event.Type != Change {

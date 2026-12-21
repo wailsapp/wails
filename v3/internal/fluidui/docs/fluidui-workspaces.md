@@ -151,11 +151,11 @@ carries the result.
 view := fluidui.NewUI()
 workspace, err := fluidui.NewDockWorkspace([]fluidui.DockPanel{
     {ID: "layers", Title: "Layers",
-        Content: fluidui.NewText("layers-content", "Your layer controls", fluidui.TextProps{Truncate: true})},
+        Content: fluidui.NewText("Your layer controls", fluidui.TextProps{Truncate: true}).ID("layers-content")},
     {ID: "document", Title: "Document", Unclosable: true,
-        Content: fluidui.NewTextarea("editor", fluidui.TextareaProps{Value: "Draft"})},
+        Content: fluidui.NewTextarea(fluidui.TextareaProps{Value: "Draft"}).ID("editor")},
     {ID: "notes", Title: "Notes",
-        Content: fluidui.NewTextarea("notes-editor", fluidui.TextareaProps{})},
+        Content: fluidui.NewTextarea(fluidui.TextareaProps{}).ID("notes-editor")},
 }, fluidui.HorizontalSplit("columns", .25,
     fluidui.TabGroup("sidebar", "layers", "layers"),
     fluidui.TabGroup("documents", "document", "document", "notes"),

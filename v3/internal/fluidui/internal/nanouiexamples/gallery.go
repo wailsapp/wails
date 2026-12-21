@@ -40,18 +40,18 @@ func Gallery() App {
 
 	controls := nanoui.NewCard("gallery-controls-card", nanoui.CardProps{Label: "Controls"},
 		nanoui.NewHeading("gallery-controls-title", "Controls", nanoui.HeadingProps{Level: nanoui.HeadingLevel3}),
-		fluidui.NewFlex("gallery-buttons", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, Wrap: fluidui.Wrap},
 			button,
 			nanoui.NewButton("gallery-secondary", "Secondary", nanoui.ButtonProps{}),
 			nanoui.NewButton("gallery-ghost", "Ghost", nanoui.ButtonProps{Variant: nanoui.ButtonGhost}),
 			nanoui.NewButton("gallery-danger", "Delete", nanoui.ButtonProps{Variant: nanoui.ButtonDanger}),
 			nanoui.NewButton("gallery-disabled", "Disabled", nanoui.ButtonProps{Disabled: true}),
 			clickCount,
-		),
+		).ID("gallery-buttons"),
 		notifications, sync, remember,
-		fluidui.NewFlex("gallery-volume-row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, AlignItems: fluidui.AlignCenter}, nanoui.NewLabel("gallery-volume-label", "Volume"), volumeSlider, volumeValue),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, AlignItems: fluidui.AlignCenter}, nanoui.NewLabel("gallery-volume-label", "Volume"), volumeSlider, volumeValue).ID("gallery-volume-row"),
 		volumeProgress,
-		fluidui.NewFlex("gallery-speed-row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, AlignItems: fluidui.AlignCenter}, nanoui.NewLabel("gallery-speed-label", "Speed"), speedSlider, speedValue),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, AlignItems: fluidui.AlignCenter}, nanoui.NewLabel("gallery-speed-label", "Speed"), speedSlider, speedValue).ID("gallery-speed-row"),
 		nanoui.NewTextField("gallery-name", nanoui.TextFieldProps{Placeholder: "Your name", Label: "Your name"}),
 	).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Gap: 12})
 
@@ -69,9 +69,9 @@ func Gallery() App {
 	listCard := nanoui.NewCard("gallery-list-card", nanoui.CardProps{Label: "Large virtual list"},
 		nanoui.NewHeading("gallery-list-title", "List", nanoui.HeadingProps{Level: nanoui.HeadingLevel3}),
 		nanoui.NewText("gallery-list-description", "Ten thousand rows. Only visible rows are painted.", nanoui.TextProps{Tone: nanoui.TextToneMuted}),
-		fluidui.NewFlex(galleryListID+"-host", fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(300), MinWidth: fluidui.Px(0)}),
+		fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(300), MinWidth: fluidui.Px(0)}).ID(galleryListID+"-host"),
 	).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Gap: 10})
-	glass := fluidui.NewFlex("gallery-glass-demo", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Px(150), Padding: fluidui.AllEdges(18), Gap: 10})
+	glass := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Px(150), Padding: fluidui.AllEdges(18), Gap: 10}).ID("gallery-glass-demo")
 	glass.Widget.Glass = &fluidui.GlassOptions{Radius: 18, Thickness: 10}
 	glass = glass.WithChildren(
 		nanoui.NewHeading("gallery-glass-title", "Liquid Glass", nanoui.HeadingProps{Level: nanoui.HeadingLevel3}),
@@ -80,11 +80,11 @@ func Gallery() App {
 	)
 	glassCard := nanoui.NewCard("gallery-glass-card", nanoui.CardProps{Label: "Glass material"}, glass).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100)})
 
-	content := fluidui.NewFlex("gallery-page-content", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(28), Gap: 18},
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Percent(100), Padding: fluidui.AllEdges(28), Gap: 18},
 		nanoui.NewHeading("gallery-title-heading", "Gallery", nanoui.HeadingProps{Level: nanoui.HeadingLevel1}),
 		nanoui.NewText("gallery-subtitle", "A tour of native controls, tasks, typography, virtualisation and material.", nanoui.TextProps{Tone: nanoui.TextToneMuted}),
 		controls, tasks, typography, listCard, glassCard,
-	)
+	).ID("gallery-page-content")
 	page := nanoui.NewScrollView("gallery-page", nanoui.ScrollViewProps{Label: "Gallery", Description: "Scrollable tour of NanoUI example components"}, content).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)})
 	return App{
 		Title: "Gallery", Width: 1000, Height: 900, View: func() fluidui.Element { return page },
@@ -143,7 +143,7 @@ func taskGalleryCard() fluidui.Element {
 			rows[index].root.Widget.Hidden = true
 			refresh()
 		}})
-		root := fluidui.NewFlex(fmt.Sprintf("gallery-task-row-%d", i), fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Percent(100), Gap: 10, AlignItems: fluidui.AlignCenter}, check, remove)
+		root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Percent(100), Gap: 10, AlignItems: fluidui.AlignCenter}, check, remove).ID(fmt.Sprintf("gallery-task-row-%d", i))
 		root.Widget.Hidden, remove.Widget.Hidden = true, true
 		rows[i] = row{root: root, check: check, remove: remove}
 	}
@@ -171,9 +171,9 @@ func taskGalleryCard() fluidui.Element {
 			}
 		}
 	}
-	entry := fluidui.NewFlex("gallery-task-entry", fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Percent(100), Gap: 8, AlignItems: fluidui.AlignCenter}, input,
+	entry := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Width: fluidui.Percent(100), Gap: 8, AlignItems: fluidui.AlignCenter}, input,
 		nanoui.NewButton("gallery-task-add", "Add", nanoui.ButtonProps{Variant: nanoui.ButtonPrimary, OnClick: add}),
-	)
+	).ID("gallery-task-entry")
 	children := []fluidui.Element{
 		nanoui.NewHeading("gallery-tasks-title", "Tasks", nanoui.HeadingProps{Level: nanoui.HeadingLevel3}),
 		entry, status,

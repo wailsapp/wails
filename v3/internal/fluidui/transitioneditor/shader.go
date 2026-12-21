@@ -12,14 +12,14 @@ const defaultShaderSource = `func Transition(uv vec2, progress float, params vec
 }`
 
 func (e *Editor) shaderFields() fluidui.Element {
-	source := fluidui.NewTextarea(e.id+"-shader-source", fluidui.TextareaProps{Value: defaultShaderSource, OnChange: func(value string) { e.shaderDrafts[e.selected] = value }}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(160), NoShrink: true, MinWidth: fluidui.Px(0)})
+	source := fluidui.NewTextarea(fluidui.TextareaProps{Value: defaultShaderSource, OnChange: func(value string) { e.shaderDrafts[e.selected] = value }}).ID(e.id + "-shader-source").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(160), NoShrink: true, MinWidth: fluidui.Px(0)})
 	source.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: stringPtr("Transition shader source")}
 	source.Widget.Size = 11
 	source.Widget.FontFamily = fluidui.MonospaceFont
 	source.Widget.LineNumbers = true
 	source.Widget.Tooltip = "Define Transition(uv vec2, progress float, params vec4, color vec4) vec4. The GPU compiler checks source before applying it."
 	e.fields["shader-source"] = source.Widget
-	apply := fluidui.NewButton(e.id+"-shader-apply", "Apply shader", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	apply := fluidui.NewButton("Apply shader", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 		draft := e.fields["shader-source"].Text
 		e.changeComponent(func(spec *fluidui.ComponentTransitionSpec) {
 			spec.Effect = fluidui.TransitionCustom
@@ -31,9 +31,9 @@ func (e *Editor) shaderFields() fluidui.Element {
 		if applied, ok := e.ComponentSettings(e.selected); ok && applied.Shader != nil && applied.Shader.Source == draft {
 			delete(e.shaderDrafts, e.selected)
 		}
-	}}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
+	}}).ID(e.id + "-shader-apply").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(32), NoShrink: true})
 	e.controls["shader-apply"] = apply.Widget
-	children := []fluidui.Element{fluidui.Text(e.id+"-shader-label", "Custom GPU shader").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), source, apply}
+	children := []fluidui.Element{fluidui.Text("Custom GPU shader").ID(e.id + "-shader-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), source, apply}
 	for i := 0; i < 4; i++ {
 		index := i
 		children = append(children, e.valueNumber("shader-param-"+strconv.Itoa(i), fmt.Sprintf("Parameter %d", i+1), -1000, 1000, .1,
@@ -52,7 +52,7 @@ func (e *Editor) shaderFields() fluidui.Element {
 				})
 			}))
 	}
-	root := fluidui.NewFlex(e.id+"-shader", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, NoShrink: true}, children...)
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6, NoShrink: true}, children...).ID(e.id + "-shader")
 	e.sections["shader"] = root.Widget
 	return root
 }

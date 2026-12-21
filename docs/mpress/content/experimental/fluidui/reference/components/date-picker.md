@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func datePickerExample() fluidui.Element {
-	status := fluidui.NewText("date-status", "No date chosen", fluidui.TextProps{})
-	return fluidui.NewFlex("date-picker-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewDatePicker("due", fluidui.DatePickerProps{
+	status := fluidui.NewText("No date chosen", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewDatePicker(fluidui.DatePickerProps{
 			Placeholder: "Pick a due date",
 			Options: fluidui.DatePickerOptions{Calendar: fluidui.CalendarOptions{
 				Month: time.Date(2026, time.October, 1, 0, 0, 0, 0, time.UTC),
@@ -39,7 +39,7 @@ func datePickerExample() fluidui.Element {
 ### NewDatePicker
 
 ```go
-func NewDatePicker(id string, props DatePickerProps) Element
+func NewDatePicker(props DatePickerProps) Element
 ```
 
 ### DatePickerProps

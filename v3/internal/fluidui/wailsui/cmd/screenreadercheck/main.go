@@ -53,36 +53,36 @@ func newModel() (*fluidui.UI, error) {
 		return e
 	}
 	line := func(id, label string, control fluidui.Element) fluidui.Element {
-		return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true},
-			fluidui.NewText(id+"-label", label, fluidui.TextProps{Truncate: true}).For(control.Widget.ID).Width(fluidui.Px(160)), control)
+		return fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true},
+			fluidui.NewText(label, fluidui.TextProps{Truncate: true}).ID(id+"-label").For(control.Widget.ID).Width(fluidui.Px(160)), control).ID(id + "-row")
 	}
-	name := labelled("Audit name", fluidui.NewInput("name", fluidui.InputProps{Value: "FluidUI"})).Width(fluidui.Px(440))
-	password := labelled("Audit password", fluidui.NewInput("password", fluidui.InputProps{Value: "example-only"})).Width(fluidui.Px(440))
+	name := labelled("Audit name", fluidui.NewInput(fluidui.InputProps{Value: "FluidUI"}).ID("name")).Width(fluidui.Px(440))
+	password := labelled("Audit password", fluidui.NewInput(fluidui.InputProps{Value: "example-only"}).ID("password")).Width(fluidui.Px(440))
 	password.Widget.Password = true
-	checkbox := labelled("Remember settings", fluidui.NewCheckbox("remember", fluidui.CheckboxProps{}))
-	enabled := labelled("Enable preview", fluidui.NewSwitch("enabled", fluidui.SwitchProps{}))
-	volume := labelled("Output volume", fluidui.NewSlider("volume", fluidui.SliderProps{Value: 50, Step: 5})).Width(fluidui.Px(440))
+	checkbox := labelled("Remember settings", fluidui.NewCheckbox(fluidui.CheckboxProps{}).ID("remember"))
+	enabled := labelled("Enable preview", fluidui.NewSwitch(fluidui.SwitchProps{}).ID("enabled"))
+	volume := labelled("Output volume", fluidui.NewSlider(fluidui.SliderProps{Value: 50, Step: 5}).ID("volume")).Width(fluidui.Px(440))
 	volume.Widget.Accessibility.FormatValue = func(value float64) string { return fmt.Sprintf("%.0f percent", value) }
-	choice := labelled("Quality", fluidui.NewSelect("quality", fluidui.SelectProps{Value: "normal", Options: []fluidui.SelectOption{{Value: "normal", Label: "Normal"}, {Value: "high", Label: "High"}}})).Width(fluidui.Px(200))
-	trigger := fluidui.NewButton("advanced-trigger", "Advanced settings", fluidui.ButtonProps{Variant: fluidui.Outline})
+	choice := labelled("Quality", fluidui.NewSelect(fluidui.SelectProps{Value: "normal", Options: []fluidui.SelectOption{{Value: "normal", Label: "Normal"}, {Value: "high", Label: "High"}}}).ID("quality")).Width(fluidui.Px(200))
+	trigger := fluidui.NewButton("Advanced settings", fluidui.ButtonProps{Variant: fluidui.Outline}).ID("advanced-trigger")
 	trigger.Widget.Trigger = "advanced"
-	advanced := fluidui.NewCollapsible("advanced", fluidui.CollapsibleProps{}, trigger,
-		fluidui.NewCollapsibleContent("advanced-content", line("normalize", "Normalise audio", labelled("Normalise audio", fluidui.NewCheckbox("normalize", fluidui.CheckboxProps{})))))
-	tabs := fluidui.NewTabs("tabs", fluidui.TabsProps{Items: []fluidui.TabItem{
-		{Value: "general", Text: "General", Children: []fluidui.Element{fluidui.NewText("general-text", "General settings panel", fluidui.TextProps{Truncate: true})}},
-		{Value: "details", Text: "Details", Children: []fluidui.Element{fluidui.NewText("details-text", "Details settings panel", fluidui.TextProps{Truncate: true})}},
-	}})
-	announce := fluidui.NewButton("announce", "Save changes", fluidui.ButtonProps{OnClick: func() { model.Announce("Settings saved successfully") }})
-	open := fluidui.NewButton("open-dialog", "Open confirmation", fluidui.ButtonProps{Variant: fluidui.Outline})
+	advanced := fluidui.NewCollapsible(fluidui.CollapsibleProps{}, trigger,
+		fluidui.NewCollapsibleContent(line("normalize", "Normalise audio", labelled("Normalise audio", fluidui.NewCheckbox(fluidui.CheckboxProps{}).ID("normalize")))).ID("advanced-content")).ID("advanced")
+	tabs := fluidui.NewTabs(fluidui.TabsProps{Items: []fluidui.TabItem{
+		{Value: "general", Text: "General", Children: []fluidui.Element{fluidui.NewText("General settings panel", fluidui.TextProps{Truncate: true}).ID("general-text")}},
+		{Value: "details", Text: "Details", Children: []fluidui.Element{fluidui.NewText("Details settings panel", fluidui.TextProps{Truncate: true}).ID("details-text")}},
+	}}).ID("tabs")
+	announce := fluidui.NewButton("Save changes", fluidui.ButtonProps{OnClick: func() { model.Announce("Settings saved successfully") }}).ID("announce")
+	open := fluidui.NewButton("Open confirmation", fluidui.ButtonProps{Variant: fluidui.Outline}).ID("open-dialog")
 	open.Widget.Trigger = "confirmation"
-	dialog := fluidui.NewDialog("confirmation", fluidui.DialogProps{Title: "Confirm settings", Description: "This dialog contains one action. Escape closes it."},
-		fluidui.NewButton("confirm", "Confirm", fluidui.ButtonProps{OnClick: func() { model.Announce("Settings confirmed") }}))
-	root := fluidui.NewFlex("content", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16, Width: fluidui.Percent(100)},
-		fluidui.NewText("title", "Native screen reader acceptance", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}),
+	dialog := fluidui.NewDialog(fluidui.DialogProps{Title: "Confirm settings", Description: "This dialog contains one action. Escape closes it."},
+		fluidui.NewButton("Confirm", fluidui.ButtonProps{OnClick: func() { model.Announce("Settings confirmed") }}).ID("confirm")).ID("confirmation")
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16, Width: fluidui.Percent(100)},
+		fluidui.NewText("Native screen reader acceptance", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title"),
 		line("name", "Audit name", name), line("password", "Audit password", password),
 		line("remember", "Remember settings", checkbox), line("enabled", "Enable preview", enabled),
 		line("volume", "Output volume", volume), line("quality", "Quality", choice), advanced, tabs,
-		fluidui.NewFlex("actions", fluidui.FlexStyle{Gap: 12}, announce, open))
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 12}, announce, open).ID("actions")).ID("content")
 	var observe func(fluidui.Element)
 	observe = func(e fluidui.Element) {
 		if w := e.Widget; w != nil {
@@ -103,7 +103,7 @@ func newModel() (*fluidui.UI, error) {
 	}
 	observe(root)
 	observe(dialog)
-	page := fluidui.NewScrollArea("page", fluidui.ScrollAreaProps{}, root).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)})
+	page := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, root).ID("page").WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)})
 	if err := model.AddTree(page, dialog); err != nil {
 		return nil, err
 	}

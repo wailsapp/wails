@@ -17,14 +17,14 @@ anywhere a window's tree takes one.
 
 ```go
 func inputGroupExample() fluidui.Element {
-	status := fluidui.NewText("address-status", "Type an address", fluidui.TextProps{})
-	return fluidui.NewFlex("input-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(380)},
-		fluidui.NewInputGroup("address",
-			fluidui.NewInputGroupAddon("address-start", fluidui.InputGroupAddonOptions{},
-				fluidui.NewInputGroupText("scheme", "https://")),
-			fluidui.NewInput("address-input", fluidui.InputProps{Placeholder: "example.com"}),
-			fluidui.NewInputGroupAddon("address-end", fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd},
-				fluidui.NewInputGroupButton("go", "Go", fluidui.InputGroupButtonProps{ButtonProps: fluidui.ButtonProps{
+	status := fluidui.NewText("Type an address", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(380)},
+		fluidui.NewInputGroup(
+			fluidui.NewInputGroupAddon(fluidui.InputGroupAddonOptions{},
+				fluidui.NewInputGroupText("https://")),
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "example.com"}),
+			fluidui.NewInputGroupAddon(fluidui.InputGroupAddonOptions{Align: fluidui.InputGroupInlineEnd},
+				fluidui.NewInputGroupButton("Go", fluidui.InputGroupButtonProps{ButtonProps: fluidui.ButtonProps{
 					Variant: fluidui.Secondary,
 					OnClick: func() { status.Widget.Text = "Address submitted" },
 				}}))),
@@ -37,13 +37,13 @@ func inputGroupExample() fluidui.Element {
 ### NewInputGroup
 
 ```go
-func NewInputGroup(id string, children ...Element) Element
+func NewInputGroup(children ...Element) Element
 ```
 
 ### NewInputGroupAddon
 
 ```go
-func NewInputGroupAddon(id string, options InputGroupAddonOptions, children ...Element) Element
+func NewInputGroupAddon(options InputGroupAddonOptions, children ...Element) Element
 ```
 
 ### InputGroupAddonOptions
@@ -55,13 +55,13 @@ type InputGroupAddonOptions struct{ Align InputGroupAlign }
 ### NewInputGroupText
 
 ```go
-func NewInputGroupText(id, text string) Element
+func NewInputGroupText(text string) Element
 ```
 
 ### NewInputGroupButton
 
 ```go
-func NewInputGroupButton(id, text string, props InputGroupButtonProps) Element
+func NewInputGroupButton(text string, props InputGroupButtonProps) Element
 ```
 
 ### InputGroupButtonProps

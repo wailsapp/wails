@@ -10,7 +10,7 @@ import (
 // TestTitledCardHasAHeaderOverItsContent: a card with a title gets a header holding the
 // title, description and actions, with the content below it in the card's body.
 func TestTitledCardHasAHeaderOverItsContent(t *testing.T) {
-	view := testUI(t, NewCard("card", CardProps{Title: "Orders", Description: "This week", Actions: []Element{Button("export", "Export")}}, Text("body-text", "Rows")))
+	view := testUI(t, idNewCard("card", CardProps{Title: "Orders", Description: "This week", Actions: []Element{idButton("export", "Export")}}, idText("body-text", "Rows")))
 	for id, parent := range map[string]string{"card::header": "card", "card::title": "card::titles", "card::description": "card::titles", "export": "card::header", "body-text": "card::body"} {
 		if w, ok := view.Lookup(id); !ok || w.Parent != parent {
 			t.Errorf("%s: under %q, want %q", id, w.Parent, parent)
@@ -21,7 +21,7 @@ func TestTitledCardHasAHeaderOverItsContent(t *testing.T) {
 	if body.Y < header.Y+header.H {
 		t.Fatalf("the content %v overlaps the header %v", body, header)
 	}
-	if plain := NewCard("plain", CardProps{}); len(plain.Children) != 0 {
+	if plain := idNewCard("plain", CardProps{}); len(plain.Children) != 0 {
 		t.Fatal("a card with no title grew a header")
 	}
 }
@@ -50,7 +50,7 @@ func TestRoundControlsOfferTheirBodyToTheSkin(t *testing.T) {
 		}
 		skin := &partSkin{claim: claim}
 		r.skin = skin
-		dial := NewDial("dial", SliderProps{Value: 25, Max: 100})
+		dial := idNewDial("dial", SliderProps{Value: 25, Max: 100})
 		dial.Widget.Bounds = Rect{W: 52, H: 52}
 		dial.Widget.Min, dial.Widget.Max, dial.Widget.Value = 0, 100, 25
 		dial.Widget.PaintControl(r, dial.Widget, ControlState{State: State{Hovered: true}})
@@ -74,8 +74,8 @@ func TestRoundControlsOfferTheirBodyToTheSkin(t *testing.T) {
 // they were given, and neither their label nor the icon slots, which a skin would draw.
 func TestIconButtonsDrawOnlyTheirIcon(t *testing.T) {
 	for _, e := range []Element{
-		NewButton("add", "Add", ButtonProps{Icons: IconSlots{Leading: lucide.Plus}, IconOnly: true}),
-		NewToggle("grid", "Grid", ToggleProps{Icons: IconSlots{Leading: lucide.LayoutGrid}, IconOnly: true}),
+		idNewButton("add", "Add", ButtonProps{Icons: IconSlots{Leading: lucide.Plus}, IconOnly: true}),
+		idNewToggle("grid", "Grid", ToggleProps{Icons: IconSlots{Leading: lucide.LayoutGrid}, IconOnly: true}),
 	} {
 		e.Widget.Bounds = Rect{W: 32, H: 32}
 		gpu := paintActionContent(t, NeutralDark(), e, ControlState{})
@@ -108,7 +108,7 @@ func TestNotificationSeveritiesAreTones(t *testing.T) {
 // the UI is drawn, a partial repaint and a prepared draw included, not only by Draw.
 func TestEveryPaintPathKnowsTheSkin(t *testing.T) {
 	skin := &partSkin{}
-	view := testUI(t, NewDial("dial", SliderProps{Value: 25, Max: 100}))
+	view := testUI(t, idNewDial("dial", SliderProps{Value: 25, Max: 100}))
 	view.SetSkin(skin)
 	gpu := &actionContentGPU{opacity: 1}
 	r, err := NewGPURenderer(uihost.Key{}, 400, 700, 1, NeutralLight(), gpu)
@@ -128,11 +128,11 @@ func TestEveryPaintPathKnowsTheSkin(t *testing.T) {
 // TestIconOnlyKeepsTheLabelAsTheName: an icon-only button's label is its tooltip and,
 // as its text, its accessible name, though it is not drawn.
 func TestIconOnlyKeepsTheLabelAsTheName(t *testing.T) {
-	e := NewButton("add", "Add", ButtonProps{Icons: IconSlots{Leading: lucide.Plus}, IconOnly: true})
+	e := idNewButton("add", "Add", ButtonProps{Icons: IconSlots{Leading: lucide.Plus}, IconOnly: true})
 	if e.Widget.Text != "Add" || e.Widget.Tooltip != "Add" || e.Widget.PaintControl == nil {
 		t.Fatalf("icon-only button: text %q tooltip %q", e.Widget.Text, e.Widget.Tooltip)
 	}
-	if plain := NewButton("save", "Save", ButtonProps{Icons: IconSlots{Leading: lucide.Save}}); plain.Widget.PaintControl != nil || plain.Widget.Tooltip != "" {
+	if plain := idNewButton("save", "Save", ButtonProps{Icons: IconSlots{Leading: lucide.Save}}); plain.Widget.PaintControl != nil || plain.Widget.Tooltip != "" {
 		t.Fatal("a button with an icon and a label became icon-only")
 	}
 }

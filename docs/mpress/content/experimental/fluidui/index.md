@@ -243,7 +243,7 @@ Each project's README says what is where and what to change first.
 
 Read it in order: each page builds on the one before.
 
-1. [Your first app](/experimental/fluidui/first-app/)
+1. [Quick start](/experimental/fluidui/first-app/)
 2. [Write a notes app](/experimental/fluidui/notes-app/)
 3. [Windows](/experimental/fluidui/windows/)
 4. [Themes and skins](/experimental/fluidui/themes/)
@@ -258,7 +258,7 @@ for the colour, gradient or image behind anything, [Motion](/experimental/fluidu
 for making it move, and the [Component gallery](/experimental/fluidui/components/), a
 project with every component in it.
 
-Next: [Your first app](/experimental/fluidui/first-app/).
+Next: [Quick start](/experimental/fluidui/first-app/).
 
 ## Tell us what you find
 

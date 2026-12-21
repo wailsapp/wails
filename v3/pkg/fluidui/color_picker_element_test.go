@@ -10,7 +10,7 @@ import (
 func TestColorPickerAsAnElement(t *testing.T) {
 	var got color.NRGBA
 	picker := NewColorPicker(ColorPickerOptions{Color: RGB(0x3a7bff), OnChange: func(c color.NRGBA) { got = c }})
-	view := testUI(t, NewCard("card", CardProps{Title: "Colour"}, picker.Element("tint")))
+	view := testUI(t, idNewCard("card", CardProps{Title: "Colour"}, picker.Element("tint")))
 	if _, ok := view.Lookup("tint:hex"); !ok {
 		t.Fatal("the picker's fields are not in the tree")
 	}

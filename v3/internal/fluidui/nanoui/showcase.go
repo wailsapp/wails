@@ -18,115 +18,115 @@ const ShowcaseWidth, ShowcaseHeight = 1180, 1040
 // disabled and content edge cases, scroll views and dividers. Press T in
 // cmd/nanoui-demo to compare the light and dark palettes.
 func NewShowcase() fluidui.Element {
-	board := fluidui.NewFlex("nanoui-board", fluidui.FlexStyle{
+	board := fluidui.NewFlex(fluidui.FlexStyle{
 		Width:     fluidui.Px(ShowcaseWidth),
 		NoShrink:  true,
 		Direction: fluidui.Column,
 		Padding:   fluidui.AllEdges(32),
 		Gap:       20,
-	})
+	}).ID("nanoui-board")
 	board.Widget.Paint = func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		r.Fill(bounds, 0, r.Theme.Background)
 	}
 
-	header := fluidui.NewFlex("nanoui-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	header := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		sized(text("nanoui-title", "Card surface", 28, 700), 0, 34),
 		paragraph("nanoui-subtitle", "A calm macOS-inspired grouping surface with rounded geometry, a 16 px inset and an understated lowered shadow.", 720),
-	)
+	).ID("nanoui-header")
 
-	row1 := fluidui.NewFlex("nanoui-row-1", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true},
+	row1 := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true},
 		overviewCard(),
 		statesCard(),
 		nestedCard(),
-	)
-	row2 := fluidui.NewFlex("nanoui-row-2", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true},
+	).ID("nanoui-row-1")
+	row2 := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true},
 		edgeCard(),
 		longCopyCard(),
 		tokensCard(),
-	)
+	).ID("nanoui-row-2")
 
-	scrollHeader := fluidui.NewFlex("nanoui-scrollview-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	scrollHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		sized(text("nanoui-scrollview-title", "Scroll view", 28, 700), 0, 34),
 		paragraph("nanoui-scrollview-subtitle", "Quiet native scrolling with overlay indicators, keyboard focus and disabled states.", 720),
-	)
+	).ID("nanoui-scrollview-header")
 
-	textHeader := fluidui.NewFlex("nanoui-text-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	textHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewText("nanoui-text-title", "Text", TextProps{Variant: TextLargeTitle}),
 		NewText("nanoui-text-subtitle", "System typography with one consistent size and weight ramp, semantic theme tones and readable contrast.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-text-header")
 
-	textFieldHeader := fluidui.NewFlex("nanoui-textfield-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	textFieldHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-textfield-title", "Text Field", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-textfield-subtitle", "A 34 px single-line field with a calm card surface, rounded geometry, a blue accent focus border and glow, and native selection, IME and caret behaviour.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-textfield-header")
 
-	richHeader := fluidui.NewFlex("nanoui-rich-text-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	richHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-rich-text-title", "Rich text", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-rich-text-subtitle", "Styled runs, selection and syntax colour in a single native paragraph.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
-	labelHeader := fluidui.NewFlex("nanoui-label-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	).ID("nanoui-rich-text-header")
+	labelHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewText("nanoui-label-title", "Label", TextProps{Variant: TextLargeTitle}),
 		NewLabel("nanoui-label-subtitle", "NanoUI's muted small-label treatment for secondary descriptions, legible in light and dark themes."),
-	)
+	).ID("nanoui-label-header")
 
-	iconHeader := fluidui.NewFlex("nanoui-icon-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	iconHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewText("nanoui-icon-title", "Icons", TextProps{Variant: TextLargeTitle}),
 		NewText("nanoui-icon-subtitle", "A 16 px default symbol with proportional weights, theme ink and an optional square frame for alignment.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-icon-header")
 
-	imageHeader := fluidui.NewFlex("nanoui-image-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	imageHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-image-title", "Image", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-image-subtitle", "Native bitmap fitting with preserved aspect ratio, rounded clipping and group opacity.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
-	sliderHeader := fluidui.NewFlex("nanoui-slider-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	).ID("nanoui-image-header")
+	sliderHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-slider-title", "Slider", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-slider-subtitle", "A slim accent range and raised thumb with native pointer, keyboard and accessibility behaviour.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
-	buttonHeader := fluidui.NewFlex("nanoui-button-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	).ID("nanoui-slider-header")
+	buttonHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewText("nanoui-button-title", "Buttons", TextProps{Variant: TextLargeTitle}),
 		NewText("nanoui-button-subtitle", "NanoUI's rounded control geometry, subdued secondary and ghost surfaces, blue primary accent and eased interaction states.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-button-header")
 
-	badgeHeader := fluidui.NewFlex("nanoui-badge-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	badgeHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewText("nanoui-badge-title", "Badge", TextProps{Variant: TextLargeTitle}),
 		NewText("nanoui-badge-subtitle", "A compact pill with softly tinted semantic surfaces, semibold coloured labels and no interaction state by design.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-badge-header")
 
-	keycapHeader := fluidui.NewFlex("nanoui-keycap-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	keycapHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-keycap-title", "Keyboard keycap", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-keycap-subtitle", "A compact shortcut label with a 6% foreground fill, a 12% border, muted 10.5 px text and platform-correct glyphs.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-keycap-header")
 
-	checkboxHeader := fluidui.NewFlex("nanoui-checkbox-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	checkboxHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-checkbox-title", "Checkbox", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-checkbox-subtitle", "A compact 18 px rounded box with an eased checkmark, hover tint, accent fill and an aligned label.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-checkbox-header")
 
-	switchHeader := fluidui.NewFlex("nanoui-switch-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	switchHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-switch-title", "Switch & Toggle", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-switch-subtitle", "NanoUI's 40 × 24 pill switch with eased knob travel, success-green selection and a 10 px label gap.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
-	progressHeader := fluidui.NewFlex("nanoui-progress-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	).ID("nanoui-switch-header")
+	progressHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-progress-title", "Progress", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-progress-subtitle", "A slim rounded track, blue accent fill and eased determinate value transition, with clamped values and progress accessibility semantics.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-progress-header")
 
-	segmentedHeader := fluidui.NewFlex("nanoui-segmented-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	segmentedHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-segmented-title", "Segmented Control", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-segmented-subtitle", "An inset rounded track with an eased card-colored selection, quiet hover and native arrow-key navigation.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-segmented-header")
 
-	virtualListHeader := fluidui.NewFlex("nanoui-virtual-list-header", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
+	virtualListHeader := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5, NoShrink: true},
 		NewHeading("nanoui-virtual-list-title", "Virtualised List", HeadingProps{Level: HeadingLevel1}),
 		NewText("nanoui-virtual-list-subtitle", "Uniform 36 px rows painted on demand, with stable identities, an accent selection and native keyboard navigation.", TextProps{Variant: TextBody, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-virtual-list-header")
 
 	board = board.WithChildren(header, headingShowcaseSection(), row1, row2, buttonHeader, buttonShowcaseSection(), badgeHeader, badgeShowcaseSection(), keycapHeader, keycapStates("nanoui-keycap"), textFieldHeader, textFieldShowcaseSection(), scrollHeader, scrollViewStates(), dividerShowcaseSection(),
 		iconHeader, iconShowcaseSection(), textHeader, textShowcaseSection(), labelHeader, labelShowcaseSection(), richHeader, richTextShowcaseSection(),
 		sliderHeader, sliderShowcaseSection(), imageHeader, imageDemoStates("nanoui-image"), checkboxHeader, checkboxShowcaseSection(), switchHeader, switchShowcaseSection(), progressHeader, progressShowcaseSection(), segmentedHeader, segmentedControlShowcaseSection(), virtualListHeader, VirtualListDemoSection().Content)
-	scroll := fluidui.NewScrollArea("nanoui-scroll", fluidui.ScrollAreaProps{}, board)
-	return fluidui.NewFlex("nanoui-root", fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)},
-		scroll.WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}))
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, board).ID("nanoui-scroll")
+	return fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)},
+		scroll.WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)})).ID("nanoui-root")
 }
 
 func overviewCard() fluidui.Element {
@@ -138,12 +138,12 @@ func overviewCard() fluidui.Element {
 		sized(text("nanoui-card-overview::eyebrow", "NANOUI · SURFACE", 11, 600), 0, 16),
 		sized(text("nanoui-card-overview::title", "Quiet by default", 20, 600), 0, 26),
 		paragraph("nanoui-card-overview::body", "Cards group related content without competing with it. The surface, radius and shadow come from the active NanoUI theme.", 0),
-		sized(fluidui.NewSeparator("nanoui-card-overview::rule"), 0, 1),
+		sized(fluidui.NewSeparator().ID("nanoui-card-overview::rule"), 0, 1),
 		paragraph("nanoui-card-overview::caption", "Padding stays at 16 logical pixels at every density.", 0),
-		sized(fluidui.NewFlex("nanoui-card-overview::actions", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, NoShrink: true},
-			fluidui.NewButton("nanoui-card-overview::primary", "Continue", fluidui.ButtonProps{}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(34), NoShrink: true}),
-			fluidui.NewButton("nanoui-card-overview::secondary", "Details", fluidui.ButtonProps{Variant: fluidui.Secondary}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(34), NoShrink: true}),
-		), 0, 34),
+		sized(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, NoShrink: true},
+			fluidui.NewButton("Continue", fluidui.ButtonProps{}).ID("nanoui-card-overview::primary").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(34), NoShrink: true}),
+			fluidui.NewButton("Details", fluidui.ButtonProps{Variant: fluidui.Secondary}).ID("nanoui-card-overview::secondary").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(34), NoShrink: true}),
+		).ID("nanoui-card-overview::actions"), 0, 34),
 	)
 	card.Widget.Flex.AlignItems = fluidui.AlignStart
 	return card
@@ -158,11 +158,11 @@ func statesCard() fluidui.Element {
 		sized(text("nanoui-card-states::title", "States around the surface", 20, 600), 0, 26),
 		paragraph("nanoui-card-states::body", "The card itself is a grouping surface. Controls inside it keep their native focus, hover and disabled feedback.", 0),
 		sized(text("nanoui-card-states::focus-label", "Keyboard focus", 12, 500), 0, 18),
-		sized(fluidui.NewButton("nanoui-card-states::focus", "Focused action", fluidui.ButtonProps{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(170), Height: fluidui.Px(34), NoShrink: true}), 0, 34),
+		sized(fluidui.NewButton("Focused action", fluidui.ButtonProps{}).ID("nanoui-card-states::focus").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(170), Height: fluidui.Px(34), NoShrink: true}), 0, 34),
 		sized(text("nanoui-card-states::hover-label", "Pointer hover", 12, 500), 0, 18),
-		sized(fluidui.NewButton("nanoui-card-states::hover", "Hovered action", fluidui.ButtonProps{Variant: fluidui.Secondary}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(170), Height: fluidui.Px(34), NoShrink: true}), 0, 34),
+		sized(fluidui.NewButton("Hovered action", fluidui.ButtonProps{Variant: fluidui.Secondary}).ID("nanoui-card-states::hover").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(170), Height: fluidui.Px(34), NoShrink: true}), 0, 34),
 		sized(text("nanoui-card-states::disabled-label", "Disabled", 12, 500), 0, 18),
-		sized(fluidui.NewButton("nanoui-card-states::disabled", "Unavailable", fluidui.ButtonProps{Variant: fluidui.Outline, Disabled: true}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(170), Height: fluidui.Px(34), NoShrink: true}), 0, 34),
+		sized(fluidui.NewButton("Unavailable", fluidui.ButtonProps{Variant: fluidui.Outline, Disabled: true}).ID("nanoui-card-states::disabled").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(170), Height: fluidui.Px(34), NoShrink: true}), 0, 34),
 	)
 	card.Widget.Flex.AlignItems = fluidui.AlignStart
 	return card
@@ -208,7 +208,7 @@ func edgeCard() fluidui.Element {
 	},
 		sized(text("nanoui-card-edge::title", "Edge sizes", 20, 600), 0, 26),
 		paragraph("nanoui-card-edge::body", "An empty card is still a visible surface. Narrow cards preserve the corner radius and inset without clipping their content.", 0),
-		sized(fluidui.NewFlex("nanoui-card-edge::pair", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, NoShrink: true}, empty, narrow), 0, 126),
+		sized(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, NoShrink: true}, empty, narrow).ID("nanoui-card-edge::pair"), 0, 126),
 	)
 	card.Widget.Flex.AlignItems = fluidui.AlignStart
 	return card
@@ -225,7 +225,7 @@ func longCopyCard() fluidui.Element {
 		sized(text("nanoui-card-copy::item-1", "12 px corner geometry", 13, 500), 0, 19),
 		sized(text("nanoui-card-copy::item-2", "16 px content inset", 13, 500), 0, 19),
 		sized(text("nanoui-card-copy::item-3", "4 px lowered shadow", 13, 500), 0, 19),
-		sized(fluidui.NewSeparator("nanoui-card-copy::rule"), 0, 1),
+		sized(fluidui.NewSeparator().ID("nanoui-card-copy::rule"), 0, 1),
 		paragraph("nanoui-card-copy::note", "Text wraps are owned by the hosting layout; the card only contributes its surface and inset.", 0),
 	)
 	card.Widget.Flex.AlignItems = fluidui.AlignStart
@@ -242,7 +242,7 @@ func tokensCard() fluidui.Element {
 		paragraph("nanoui-card-tokens::body", "Surfaces use semantic tokens, so switching the renderer to the dark palette keeps child text legible.", 0),
 		sized(swatchRow("nanoui-card-tokens::light", "Light", false), 0, 34),
 		sized(swatchRow("nanoui-card-tokens::dark", "Dark", true), 0, 34),
-		sized(fluidui.NewSeparator("nanoui-card-tokens::rule"), 0, 1),
+		sized(fluidui.NewSeparator().ID("nanoui-card-tokens::rule"), 0, 1),
 		paragraph("nanoui-card-tokens::hint", "Press T in the demo window to toggle the system palette.", 0),
 	)
 	card.Widget.Flex.AlignItems = fluidui.AlignStart
@@ -255,19 +255,19 @@ func swatchRow(id, label string, dark bool) fluidui.Element {
 	if dark {
 		surface, background = fluidui.RGB(0x2c2c2e), fluidui.RGB(0x1c1c1e)
 	}
-	swatch := fluidui.NewCustom(id+"::surface", func(r *fluidui.Renderer, bounds fluidui.Rect) {
+	swatch := fluidui.NewCustom(func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		r.Fill(bounds, 6, surface)
 		r.Border(bounds, 6, 1, r.Theme.Border)
-	})
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, AlignItems: fluidui.AlignCenter, NoShrink: true},
+	}).ID(id + "::surface")
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 10, AlignItems: fluidui.AlignCenter, NoShrink: true},
 		text(id+"::label", label, 12, 500).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(38), Height: fluidui.Px(18)}),
 		swatch.WithFlex(fluidui.FlexStyle{Width: fluidui.Px(54), Height: fluidui.Px(26)}),
-		fluidui.NewCustom(id+"::background", func(r *fluidui.Renderer, bounds fluidui.Rect) {
+		fluidui.NewCustom(func(r *fluidui.Renderer, bounds fluidui.Rect) {
 			r.Fill(bounds, 6, background)
 			r.Border(bounds, 6, 1, r.Theme.Border)
-		}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(54), Height: fluidui.Px(26)}),
+		}).ID(id+"::background").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(54), Height: fluidui.Px(26)}),
 		mutedText(id+"::hint", "surface / background", 11, 400).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(130), Height: fluidui.Px(18)}),
-	)
+	).ID(id)
 }
 
 // textFieldShowcaseSection frames the reference's single-line field states in
@@ -315,31 +315,31 @@ func textFieldShowcaseSection() fluidui.Element {
 			}),
 		textFieldShowcaseNarrow("nanoui-textfield-narrow"),
 	)
-	return fluidui.NewFlex("nanoui-textfield-section", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true,
-	}, editing, edges)
+	}, editing, edges).ID("nanoui-textfield-section")
 }
 
 func textFieldShowcaseRow(id, label string, props TextFieldProps) fluidui.Element {
 	field := NewTextField(id, props)
 	field.Widget.Flex.Width = fluidui.Percent(100)
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		NewText(id+"-label", label, TextProps{Variant: TextCaption, Tone: TextToneMuted}),
 		field,
-	)
+	).ID(id + "-row")
 }
 
 func textFieldShowcaseNarrow(id string) fluidui.Element {
 	field := NewTextField(id, TextFieldProps{Value: "Narrow", Label: "Narrow field"})
 	field.Widget.Flex.Width = fluidui.Px(150)
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		NewText(id+"-label", "Narrow · 150 px", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
 		field,
-	)
+	).ID(id + "-row")
 }
 
 // checkboxShowcaseSection frames the reference's selection states in two
@@ -372,7 +372,7 @@ func checkboxShowcaseSection() fluidui.Element {
 		NewCheckbox("nanoui-checkbox-invalid-checked", CheckboxProps{Label: "Renew licence", Checked: true, Invalid: true}),
 		checkboxShowcaseUnlabelled(),
 	)
-	return fluidui.NewFlex("nanoui-checkbox-showcase", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, states, edges)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, states, edges).ID("nanoui-checkbox-showcase")
 }
 
 func checkboxShowcaseUnlabelled() fluidui.Element {
@@ -382,10 +382,10 @@ func checkboxShowcaseUnlabelled() fluidui.Element {
 		Label:       &name,
 		Description: "An 18 by 18 pixel checkbox without a visible label",
 	}
-	return fluidui.NewFlex("nanoui-checkbox-unlabelled-row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100)},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100)},
 		checkbox,
 		NewText("nanoui-checkbox-unlabelled-caption", "Unlabelled · 18 px", TextProps{Size: 12, Tone: TextToneMuted}),
-	)
+	).ID("nanoui-checkbox-unlabelled-row")
 }
 
 func cardLayout(width, height float64) *fluidui.FlexStyle {
@@ -407,7 +407,7 @@ func paragraph(id, value string, width float64) fluidui.Element {
 	} else {
 		style.Width = fluidui.Percent(100)
 	}
-	return fluidui.NewTypography(id, value, fluidui.TypographyProps{Style: fluidui.MutedText}).WithFlex(style)
+	return fluidui.NewTypography(value, fluidui.TypographyProps{Style: fluidui.MutedText}).ID(id).WithFlex(style)
 }
 
 func sized(e fluidui.Element, width, height float64) fluidui.Element {
@@ -456,9 +456,9 @@ func headingShowcaseSection() fluidui.Element {
 		headingSample("nanoui-heading-context::card-title", "A card title", HeadingLevel4),
 		headingSample("nanoui-heading-context::body-title", "A supporting heading", HeadingLevel5),
 	)
-	return fluidui.NewFlex("nanoui-heading-section", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true,
-	}, hierarchy, context)
+	}, hierarchy, context).ID("nanoui-heading-section")
 }
 
 func headingSample(id, value string, level HeadingLevel) fluidui.Element {
@@ -467,10 +467,10 @@ func headingSample(id, value string, level HeadingLevel) fluidui.Element {
 		WithFlex(fluidui.FlexStyle{Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0), Height: fluidui.Px(metrics.LineHeight), NoShrink: true})
 	caption := mutedText(id+"::metrics",
 		fmt.Sprintf("%g px · %g px line · %d", metrics.Size, metrics.LineHeight, metrics.Weight), 11, 400)
-	return fluidui.NewFlex(id+"::row", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Height: fluidui.Px(metrics.LineHeight), Gap: 16,
 		AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100), NoShrink: true,
-	}, heading, caption)
+	}, heading, caption).ID(id + "::row")
 }
 
 func richTextShowcaseSection() fluidui.Element {
@@ -506,16 +506,16 @@ func richTextShowcaseSection() fluidui.Element {
 	styles := NewCard("nanoui-rich-text-card-styles", CardProps{Label: "Rich text styles", Layout: cardStyle},
 		text("nanoui-rich-text-card-styles::title", "Styled runs", 16, 600),
 		basic,
-		fluidui.NewSeparator("nanoui-rich-text-card-styles::rule"),
+		fluidui.NewSeparator().ID("nanoui-rich-text-card-styles::rule"),
 		selected,
 	)
 	colors := NewCard("nanoui-rich-text-card-colors", CardProps{Label: "Rich text syntax and wrapping", Layout: cardStyle},
 		text("nanoui-rich-text-card-colors::title", "Wrapping and syntax", 16, 600),
 		wrapped,
-		fluidui.NewSeparator("nanoui-rich-text-card-colors::rule"),
+		fluidui.NewSeparator().ID("nanoui-rich-text-card-colors::rule"),
 		syntaxView,
 	)
-	return fluidui.NewFlex("nanoui-rich-text-section", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, styles, colors)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, styles, colors).ID("nanoui-rich-text-section")
 }
 
 func dividerShowcaseSection() fluidui.Element {
@@ -535,7 +535,7 @@ func dividerShowcaseSection() fluidui.Element {
 		Layout: &fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(18)},
 	},
 		text("nanoui-divider-inline::title", "Inline separators", 16, 600),
-		fluidui.NewFlex("nanoui-divider-inline::row", fluidui.FlexStyle{
+		fluidui.NewFlex(fluidui.FlexStyle{
 			Direction: fluidui.Row, Height: fluidui.Px(28), Gap: 14, AlignItems: fluidui.AlignCenter, NoShrink: true,
 		},
 			text("nanoui-divider-inline::overview", "Overview", 13, 400),
@@ -543,10 +543,10 @@ func dividerShowcaseSection() fluidui.Element {
 			text("nanoui-divider-inline::activity", "Activity", 13, 400),
 			NewVerticalDivider("nanoui-divider-vertical-two"),
 			text("nanoui-divider-inline::settings", "Settings", 13, 400),
-		),
+		).ID("nanoui-divider-inline::row"),
 		text("nanoui-divider-inline::note", "Dividers are presentation-only; interaction and focus belong to neighboring controls.", 12, 400),
 	)
-	return fluidui.NewFlex("nanoui-divider-section", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, inContext, inline)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, inContext, inline).ID("nanoui-divider-section")
 }
 
 func labelShowcaseSection() fluidui.Element {
@@ -583,7 +583,7 @@ func labelShowcaseSection() fluidui.Element {
 		NewDivider("nanoui-label-context::rule"),
 		NewLabel("nanoui-label-context::help", "Descriptions explain secondary state; interaction stays with the associated control."),
 	)
-	return fluidui.NewFlex("nanoui-label-section", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, treatments, context)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, treatments, context).ID("nanoui-label-section")
 }
 
 func labelValueRow(id, label, value string) fluidui.Element {
@@ -592,10 +592,10 @@ func labelValueRow(id, label, value string) fluidui.Element {
 	if name.Widget.Flex != nil {
 		style.Height = name.Widget.Flex.Height
 	}
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Row, Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true},
 		name.WithFlex(style),
 		NewText(id+"::value", value, TextProps{Size: 13}),
-	)
+	).ID(id)
 }
 
 func iconShowcaseSection() fluidui.Element {
@@ -619,16 +619,16 @@ func iconShowcaseSection() fluidui.Element {
 		iconExampleRow("nanoui-icon-weight-bold", "Bold", "strongest", NewIcon("nanoui-icon-weight-bold::icon", lucide.Bell, IconProps{Weight: IconWeightBold})),
 	)
 
-	toolbar := fluidui.NewFlex("nanoui-icon-toolbar", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 6, AlignItems: fluidui.AlignCenter, NoShrink: true},
+	toolbar := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 6, AlignItems: fluidui.AlignCenter, NoShrink: true},
 		iconFrameCell("nanoui-icon-toolbar-search", NewIcon("nanoui-icon-toolbar-search::icon", lucide.Search, IconProps{Frame: 28}), 28),
 		iconFrameCell("nanoui-icon-toolbar-bell", NewIcon("nanoui-icon-toolbar-bell::icon", lucide.Bell, IconProps{Frame: 28}), 28),
 		iconFrameCell("nanoui-icon-toolbar-settings", NewIcon("nanoui-icon-toolbar-settings::icon", lucide.Settings, IconProps{Frame: 28}), 28),
-	)
-	colors := fluidui.NewFlex("nanoui-icon-colors", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 6, AlignItems: fluidui.AlignCenter, NoShrink: true},
+	).ID("nanoui-icon-toolbar")
+	colors := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 6, AlignItems: fluidui.AlignCenter, NoShrink: true},
 		NewIcon("nanoui-icon-color-default", lucide.Heart, IconProps{Frame: 24}),
 		NewIcon("nanoui-icon-color-accent", lucide.Heart, IconProps{Frame: 24, Color: Light().Primary}),
 		NewIcon("nanoui-icon-color-muted", lucide.Heart, IconProps{Frame: 24, Color: Light().MutedForeground}),
-	)
+	).ID("nanoui-icon-colors")
 
 	frames := NewCard("nanoui-icon-frames", CardProps{
 		Label:       "Icon square frames",
@@ -647,31 +647,31 @@ func iconShowcaseSection() fluidui.Element {
 		iconExampleRow("nanoui-icon-toolbar-row", "Toolbar", "3 × 28 frames", toolbar),
 		iconExampleRow("nanoui-icon-colors-row", "Ink", "foreground · accent · muted", colors),
 	)
-	return fluidui.NewFlex("nanoui-icon-section", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true}, metrics, frames)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true}, metrics, frames).ID("nanoui-icon-section")
 }
 
 func iconExampleRow(id, label, note string, slot fluidui.Element) fluidui.Element {
 	labelText := NewText(id+"::label", label, TextProps{Variant: TextCaption, Tone: TextToneMuted}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(72), Height: fluidui.Px(18), NoShrink: true})
-	slotBox := fluidui.NewFlex(id+"::slot", fluidui.FlexStyle{
+	slotBox := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Width: fluidui.Px(84), Height: fluidui.Px(34),
 		AlignItems: fluidui.AlignCenter, Justify: fluidui.JustifyStart, NoShrink: true,
-	}, slot)
-	return fluidui.NewFlex(id, fluidui.FlexStyle{
+	}, slot).ID(id + "::slot")
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 10, Height: fluidui.Px(34), AlignItems: fluidui.AlignCenter, NoShrink: true,
 	},
 		labelText,
 		slotBox,
 		NewText(id+"::note", note, TextProps{Variant: TextCaption, Tone: TextToneMuted}),
-	)
+	).ID(id)
 }
 
 // iconFrameCell draws the frame bounds behind a framed icon so the showcase can
 // show alignment explicitly. The icon widget itself paints only the symbol.
 func iconFrameCell(id string, icon fluidui.Element, frame float64) fluidui.Element {
-	cell := fluidui.NewFlex(id, fluidui.FlexStyle{
+	cell := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Width: fluidui.Px(frame), Height: fluidui.Px(frame),
 		AlignItems: fluidui.AlignCenter, Justify: fluidui.JustifyCenter, NoShrink: true,
-	}, icon)
+	}, icon).ID(id)
 	cell.Widget.Paint = func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		r.Fill(bounds, 7, r.Theme.Secondary)
 		r.Border(bounds, 7, 1, r.Theme.Border)
@@ -714,7 +714,7 @@ func textShowcaseSection() fluidui.Element {
 		textToneRow("nanoui-text-weight-medium", "Medium", "500 · labels", TextProps{Weight: 500}),
 		textToneRow("nanoui-text-weight-semibold", "Semibold", "600 · headings", TextProps{Weight: 600}),
 	)
-	return fluidui.NewFlex("nanoui-text-section", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, scale, tones)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, NoShrink: true}, scale, tones).ID("nanoui-text-section")
 }
 
 func textVariantRow(id, label string, variant TextVariant, sample string) fluidui.Element {
@@ -736,10 +736,10 @@ func textRow(id, label string, sample fluidui.Element) fluidui.Element {
 	if sample.Widget.Flex != nil {
 		sampleStyle.Height = sample.Widget.Flex.Height
 	}
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Row, Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true},
 		name.WithFlex(labelStyle),
 		sample.WithFlex(sampleStyle),
-	)
+	).ID(id)
 }
 
 func buttonShowcaseSection() fluidui.Element {
@@ -753,21 +753,21 @@ func buttonShowcaseSection() fluidui.Element {
 	},
 		NewText("nanoui-button-variants::title", "Variants", TextProps{Variant: TextTitle}),
 		NewText("nanoui-button-variants::caption", "Secondary is the resting default. Primary uses the system blue, ghost stays quiet until interaction and danger is reserved for destructive actions.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
-		fluidui.NewFlex("nanoui-button-variants::row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
 			NewButton("nanoui-button-primary", "Continue", ButtonProps{Variant: ButtonPrimary}),
 			NewButton("nanoui-button-secondary", "Details", ButtonProps{Variant: ButtonSecondary}),
 			NewButton("nanoui-button-ghost", "Cancel", ButtonProps{Variant: ButtonGhost}),
 			NewButton("nanoui-button-danger", "Delete", ButtonProps{Variant: ButtonDanger}),
-		),
+		).ID("nanoui-button-variants::row"),
 		NewDivider("nanoui-button-variants::rule"),
 		NewText("nanoui-button-variants::icon-title", "Icon spacing", TextProps{Variant: TextLabel}),
-		fluidui.NewFlex("nanoui-button-variants::icons", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
 			NewButton("nanoui-button-icon", "Save", ButtonProps{Variant: ButtonPrimary, Icon: lucide.Save}),
 			NewButton("nanoui-button-icon-secondary", "Next", ButtonProps{Variant: ButtonSecondary, Icon: lucide.ArrowRight}),
 			NewButton("nanoui-button-icon-only", "", ButtonProps{
 				Variant: ButtonGhost, Icon: lucide.Plus, Label: "Add item", Description: "Adds an item to the list",
 			}).WithTooltip("Add item"),
-		),
+		).ID("nanoui-button-variants::icons"),
 	)
 
 	states := NewCard("nanoui-button-states", CardProps{
@@ -780,22 +780,22 @@ func buttonShowcaseSection() fluidui.Element {
 	},
 		NewText("nanoui-button-states::title", "States and edges", TextProps{Variant: TextTitle}),
 		NewText("nanoui-button-states::caption", "Tab reaches every action. Hover, focus and press ease in and out; disabled controls fade and stop responding.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
-		fluidui.NewFlex("nanoui-button-states::focus-row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, AlignItems: fluidui.AlignCenter, NoShrink: true},
 			NewButton("nanoui-button-focus", "Focused action", ButtonProps{Variant: ButtonPrimary}),
 			NewButton("nanoui-button-hover", "Hovered action", ButtonProps{Variant: ButtonSecondary}),
-		),
+		).ID("nanoui-button-states::focus-row"),
 		NewDivider("nanoui-button-states::rule"),
 		NewText("nanoui-button-states::disabled-title", "Disabled", TextProps{Variant: TextLabel}),
-		fluidui.NewFlex("nanoui-button-states::disabled-row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
 			NewButton("nanoui-button-disabled-secondary", "Unavailable", ButtonProps{Variant: ButtonSecondary, Disabled: true}),
 			NewButton("nanoui-button-disabled-primary", "Disabled", ButtonProps{Variant: ButtonPrimary, Disabled: true}),
 			NewButton("nanoui-button-disabled-icon", "", ButtonProps{
 				Variant: ButtonGhost, Icon: lucide.LockKeyhole, Disabled: true, Label: "Locked action",
 			}).WithTooltip("Locked action"),
-		),
+		).ID("nanoui-button-states::disabled-row"),
 		NewText("nanoui-button-states::hint", "An icon-only button keeps its accessible name and tooltip, so the compact edge state stays operable.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
 	)
-	return fluidui.NewFlex("nanoui-button-section", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true}, variants, states)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true}, variants, states).ID("nanoui-button-section")
 }
 
 func badgeShowcaseSection() fluidui.Element {
@@ -810,20 +810,20 @@ func badgeShowcaseSection() fluidui.Element {
 	},
 		NewText("nanoui-badge-variants::title", "Semantic variants", TextProps{Variant: TextTitle}),
 		NewText("nanoui-badge-variants::caption", "Every variant uses the same 8 × 2 inset, 10 px corners and 11 px semibold label; only the theme token changes.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
-		fluidui.NewFlex("nanoui-badge-variants::row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
 			NewBadge("nanoui-badge-accent", "New", BadgeProps{}),
 			NewBadge("nanoui-badge-success", "Done", BadgeProps{Variant: BadgeSuccess}),
 			NewBadge("nanoui-badge-warning", "Pending", BadgeProps{Variant: BadgeWarning}),
 			NewBadge("nanoui-badge-danger", "Failed", BadgeProps{Variant: BadgeDanger}),
 			NewBadge("nanoui-badge-neutral", "Draft", BadgeProps{Variant: BadgeNeutral}),
-		),
+		).ID("nanoui-badge-variants::row"),
 		NewDivider("nanoui-badge-variants::rule"),
 		NewText("nanoui-badge-variants::counts-title", "Counts", TextProps{Variant: TextLabel}),
-		fluidui.NewFlex("nanoui-badge-variants::counts", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
 			NewBadge("nanoui-badge-count-one", "1", BadgeProps{Label: "1 unread item"}),
 			NewBadge("nanoui-badge-count-many", "99+", BadgeProps{Label: "More than 99 items", Description: "Unread notification count"}),
 			NewBadge("nanoui-badge-count-total", "1,204", BadgeProps{Variant: BadgeNeutral, Label: "1,204 archived items"}),
-		),
+		).ID("nanoui-badge-variants::counts"),
 		NewText("nanoui-badge-variants::note", "The background is the variant color at 15% opacity; the label keeps the full token color.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
 	)
 
@@ -835,17 +835,17 @@ func badgeShowcaseSection() fluidui.Element {
 		NewText("nanoui-badge-edges::title", "Content edges", TextProps{Variant: TextTitle}),
 		NewText("nanoui-badge-edges::caption", "Auto layout measures each pill from its label. Badges stay on one line and never enter the focus order.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
 		NewBadge("nanoui-badge-long", "Awaiting platform review", BadgeProps{Variant: BadgeNeutral}),
-		fluidui.NewFlex("nanoui-badge-edges::row", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignCenter, NoShrink: true},
 			NewBadge("nanoui-badge-empty", "", BadgeProps{Label: "Empty badge"}),
 			NewBadge("nanoui-badge-described", "Beta", BadgeProps{Description: "This workspace uses an early preview build"}),
 			NewText("nanoui-badge-edges::hint", "empty · described", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
-		),
+		).ID("nanoui-badge-edges::row"),
 		NewDivider("nanoui-badge-edges::rule"),
 		NewText("nanoui-badge-edges::note", "Static labels have no hover, press or disabled treatment. Pair the badge with a button when the label must be actionable.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
 	)
-	return fluidui.NewFlex("nanoui-badge-section", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true,
-	}, variants, edges)
+	}, variants, edges).ID("nanoui-badge-section")
 }
 
 func switchShowcaseSection() fluidui.Element {
@@ -881,19 +881,19 @@ func switchShowcaseSection() fluidui.Element {
 		NewDivider("nanoui-toggle-card::rule"),
 		NewText("nanoui-toggle-card::note", "Labels name the switch for assistive technology; the visual text is presentational.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
 	)
-	return fluidui.NewFlex("nanoui-switch-section", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true,
-	}, switches, toggles)
+	}, switches, toggles).ID("nanoui-switch-section")
 }
 
 func switchShowcaseRow(id, label string, control fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 12, Height: fluidui.Px(32),
 		AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100), NoShrink: true,
 	},
 		control,
 		NewText(id+"::label", label, TextProps{Size: 13}),
-	)
+	).ID(id)
 }
 
 // progressShowcaseSection frames the determinate value range and the states
@@ -916,21 +916,21 @@ func progressShowcaseSection() fluidui.Element {
 		progressShowcaseRow("nanoui-progress-clamped-high", "Clamped high · 160%", 1.6, false),
 		progressShowcaseNarrowRow("nanoui-progress-narrow"),
 	)
-	return fluidui.NewFlex("nanoui-progress-section", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true}, values, edges)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true}, values, edges).ID("nanoui-progress-section")
 }
 
 func progressShowcaseRow(id, label string, value float64, disabled bool) fluidui.Element {
 	bar := NewProgress(id, ProgressProps{Value: value, Label: label, Disabled: disabled})
 	bar.Widget.Flex = &fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(ProgressHeight), NoShrink: true}
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true},
-		NewText(id+"-label", label, TextProps{Variant: TextCaption, Tone: TextToneMuted}), bar)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true},
+		NewText(id+"-label", label, TextProps{Variant: TextCaption, Tone: TextToneMuted}), bar).ID(id + "-row")
 }
 
 func progressShowcaseNarrowRow(id string) fluidui.Element {
 	bar := NewProgress(id, ProgressProps{Value: .4, Label: "Narrow progress track"})
 	bar.Widget.Flex = &fluidui.FlexStyle{Width: fluidui.Px(96), Height: fluidui.Px(ProgressHeight), NoShrink: true}
-	return fluidui.NewFlex(id+"-row", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true},
-		NewText(id+"-label", "Narrow · 96 px", TextProps{Variant: TextCaption, Tone: TextToneMuted}), bar)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Width: fluidui.Percent(100), NoShrink: true},
+		NewText(id+"-label", "Narrow · 96 px", TextProps{Variant: TextCaption, Tone: TextToneMuted}), bar).ID(id + "-row")
 }
 
 // segmentedControlShowcaseSection frames the reference's state set in two
@@ -1001,7 +1001,7 @@ func segmentedControlShowcaseSection() fluidui.Element {
 		NewDivider("nanoui-segmented-edges::rule"),
 		NewText("nanoui-segmented-edges::note", "Tab enters the group once; arrow keys, Home and End move and select without leaving the track.", TextProps{Variant: TextCaption, Tone: TextToneMuted}),
 	)
-	return fluidui.NewFlex("nanoui-segmented-section", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true,
-	}, states, edges)
+	}, states, edges).ID("nanoui-segmented-section")
 }

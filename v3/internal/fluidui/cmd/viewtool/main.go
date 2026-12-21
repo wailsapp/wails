@@ -435,7 +435,7 @@ func runShot(files fs.FS, file, out string, dark bool, width, height int) error 
 	})
 	const settleFrames = 30
 	var failure error
-	app.Window.NewFluidWindow(application.FluidWindowOptions{Width: width, Height: height, Content: view.Content(page,
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Width: width, Height: height, Content: view.Content(page,
 		view.OnError(func(err error) { failure = err }), view.Capture(uihost.Key{}, settleFrames, out))})
 	if err := app.Run(); err != nil {
 		return err

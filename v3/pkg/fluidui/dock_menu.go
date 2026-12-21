@@ -8,7 +8,7 @@ import (
 func (v *dockView) tabMenuID() string { return v.root.ID + "::tab-menu" }
 
 func (v *dockView) tabListButton(id, text string, compact bool) Element {
-	e := Button(id, text).Variant(Ghost).OnClick(func() {
+	e := idButton(id, text).Variant(Ghost).OnClick(func() {
 		if err := v.workspace.OpenTabList(id); err != nil {
 			v.ui.emit(v.root, DockError, err)
 		}
@@ -27,7 +27,7 @@ func (v *dockView) tabListButton(id, text string, compact bool) Element {
 // It is not a tab stop or an invisible hit target. Its visible invoking button
 // owns return focus, including a button outside the workspace.
 func (v *dockView) tabListMenu() Element {
-	e := NewContextMenu(v.tabMenuID(), ContextMenuProps{OnAction: v.activateListedTab}).WithFlex(FlexStyle{Position: Absolute, Width: Px(0), Height: Px(0)})
+	e := idNewContextMenu(v.tabMenuID(), ContextMenuProps{OnAction: v.activateListedTab}).WithFlex(FlexStyle{Position: Absolute, Width: Px(0), Height: Px(0)})
 	e.Widget.component = &componentHooks{tabStop: func(*UI, *Widget) bool { return false }}
 	return e
 }

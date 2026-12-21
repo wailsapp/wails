@@ -7,7 +7,7 @@ import (
 
 func TestATallTextareaHasAScrollbarToDrag(t *testing.T) {
 	app := NewUI()
-	editor := NewTextarea("code", TextareaProps{Value: strings.Repeat("line\n", 200), LineNumbers: true}).WithBounds(Rect{X: 10, Y: 10, W: 300, H: 200})
+	editor := idNewTextarea("code", TextareaProps{Value: strings.Repeat("line\n", 200), LineNumbers: true}).WithBounds(Rect{X: 10, Y: 10, W: 300, H: 200})
 	if err := app.AddTree(editor); err != nil {
 		t.Fatal(err)
 	}
@@ -38,7 +38,7 @@ func TestATallTextareaHasAScrollbarToDrag(t *testing.T) {
 		t.Fatalf("a press at the top left the text scrolled %v", p.scrollY)
 	}
 	// Short text has none.
-	short := NewTextarea("short", TextareaProps{Value: "one\ntwo"}).WithBounds(Rect{X: 10, Y: 300, W: 300, H: 200})
+	short := idNewTextarea("short", TextareaProps{Value: "one\ntwo"}).WithBounds(Rect{X: 10, Y: 300, W: 300, H: 200})
 	if err := app.AddTree(short); err != nil {
 		t.Fatal(err)
 	}

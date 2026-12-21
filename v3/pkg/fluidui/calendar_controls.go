@@ -16,10 +16,15 @@ type CalendarControlsProps struct {
 	MonthNames         []string
 }
 
-func NewCalendarControls(id string, props CalendarControlsProps) Element {
-	root := FlexColumn(id).Gap(8).NoShrink()
+func NewCalendarControls(props CalendarControlsProps) Element {
+	return idNewCalendarControls(placeholderID(), props)
+}
+
+// idNewCalendarControls is NewCalendarControls with the ID it is given.
+func idNewCalendarControls(id string, props CalendarControlsProps) Element {
+	root := idFlexColumn(id).Gap(8).NoShrink()
 	root.Widget.Disabled = props.Disabled
-	calendar := NewCalendar(id+"::calendar", props.CalendarProps).Fluid().NoShrink()
+	calendar := idNewCalendar(id+"::calendar", props.CalendarProps).Fluid().NoShrink()
 	start, end, err := calendarControlYears(calendar.Widget.Calendar, props)
 	if err != nil {
 		root.err = err
@@ -39,9 +44,9 @@ func NewCalendarControls(id string, props CalendarControlsProps) Element {
 		label := strconv.Itoa(year)
 		years = append(years, SelectOption{Value: label, Label: label})
 	}
-	month := Select(id + "::month").Options(months).Disabled(props.Disabled).WithFlex(FlexStyle{Height: Px(32), MinWidth: Px(0)})
-	year := Select(id + "::year").Options(years).Disabled(props.Disabled).Height(Px(32)).NoShrink()
-	caption := NewFlex(id+"::caption", FlexStyle{Direction: Row, Gap: 6, Justify: JustifyCenter, AlignItems: AlignCenter,
+	month := idSelect(id + "::month").Options(months).Disabled(props.Disabled).WithFlex(FlexStyle{Height: Px(32), MinWidth: Px(0)})
+	year := idSelect(id + "::year").Options(years).Disabled(props.Disabled).Height(Px(32)).NoShrink()
+	caption := idNewFlex(id+"::caption", FlexStyle{Direction: Row, Gap: 6, Justify: JustifyCenter, AlignItems: AlignCenter,
 		Position: Absolute, Left: Px(calendarPadding), Right: Px(calendarPadding), Height: Px(32), Order: 1}, month, year)
 	state := &calendarControls{calendar: calendar.Widget, month: month.Widget, year: year.Widget}
 	root.Widget.component = &componentHooks{state: state, beforeLayout: func(ui *UI, _ *Widget) {

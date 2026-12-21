@@ -455,7 +455,7 @@ func (e *ejector) pages(n *Node) string {
 	if bindings, _ := n.Bindings(); bindings["value"].Source != "" {
 		ref = e.reference(bindings["value"].Source)
 	}
-	code := "fluidui.Pages(" + strconv.Quote(n.ID) + ", " + ref + ")"
+	code := "fluidui.Pages(" + ref + ").ID(" + strconv.Quote(n.ID) + ")"
 	if motion, _ := n.Motion(); motion != nil && motion.Scene != nil {
 		code += ".\n" + e.scene(n, motion.Scene)
 	}

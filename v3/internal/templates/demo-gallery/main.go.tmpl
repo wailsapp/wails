@@ -22,7 +22,7 @@ func main() {
 		Name: "{{.ProjectName}}",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Content: view.Content(page, view.OnError(func(err error) { log.Print(err) })),
 	})
 	if err := app.Run(); err != nil {

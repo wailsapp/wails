@@ -31,5 +31,5 @@ func PDF() (fluidui.Element, func(), error) {
 	return viewer.Element.WithWidth(fluidui.Percent(100)).WithHeight(fluidui.Px(540)).AtSource(), nil, nil
 }
 func timeExample() (fluidui.Element, func(), error) {
-	return fluidui.NewTimePicker("catalogue-time", fluidui.TimePickerProps{}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(220), Height: fluidui.TextPx(32)}).AtSource(), nil, nil
+	return fluidui.NewTimePicker(fluidui.TimePickerProps{}).ID("catalogue-time").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(220), Height: fluidui.TextPx(32)}).AtSource(), nil, nil
 }

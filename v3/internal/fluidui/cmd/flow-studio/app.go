@@ -118,9 +118,9 @@ func newStudio(dark bool, path string) (*studio, error) {
 		},
 	})
 
-	root := fluidui.NewFlex("app", fluidui.FlexStyle{
+	root := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Width: fluidui.Percent(100), Height: fluidui.Percent(100),
-	}, s.header(), s.body(), s.footer())
+	}, s.header(), s.body(), s.footer()).ID("app")
 	root.Widget.Paint = paintBackdrop
 	if err := s.ui.AddTree(root); err != nil {
 		return nil, err
@@ -138,23 +138,23 @@ func newStudio(dark bool, path string) (*studio, error) {
 }
 
 func (s *studio) header() fluidui.Element {
-	brand := fluidui.NewCustom("brand", paintBrand).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(36), Height: fluidui.Px(36), NoShrink: true})
-	brandText := fluidui.NewFlex("brand-copy", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
-		fluidui.NewText("brand-title", "Flow Studio", fluidui.TextProps{Size: 20, Weight: 700}),
-		fluidui.Text("brand-subtitle", "FluidUI native workflow editor · save & load").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-	)
-	saveState := fluidui.Text("save-state", "Unsaved sample").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	brand := fluidui.NewCustom(paintBrand).ID("brand").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(36), Height: fluidui.Px(36), NoShrink: true})
+	brandText := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 0, Grow: 1, MinWidth: fluidui.Px(0)},
+		fluidui.NewText("Flow Studio", fluidui.TextProps{Size: 20, Weight: 700}).ID("brand-title"),
+		fluidui.Text("FluidUI native workflow editor · save & load").ID("brand-subtitle").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+	).ID("brand-copy")
+	saveState := fluidui.Text("Unsaved sample").ID("save-state").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	s.saveState = saveState.Widget
-	zoomLabel := fluidui.Text("zoom-label", "100%").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	zoomLabel := fluidui.Text("100%").ID("zoom-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	s.zoomLabel = zoomLabel.Widget
-	themeLabel := fluidui.Text("theme-label", themeName(s.dark)).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	themeLabel := fluidui.Text(themeName(s.dark)).ID("theme-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	s.themeLabel = themeLabel.Widget
-	header := fluidui.NewFlex("header", fluidui.FlexStyle{
+	header := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true,
 		Height: fluidui.Px(64), Padding: fluidui.Edges{Top: 12, Right: 18, Bottom: 12, Left: 18},
 	}, brand, brandText, saveState, zoomLabel, themeLabel,
-		fluidui.NewSwitch("theme", fluidui.SwitchProps{Checked: s.dark, OnChange: s.setDark}),
-	)
+		fluidui.NewSwitch(fluidui.SwitchProps{Checked: s.dark, OnChange: s.setDark}).ID("theme"),
+	).ID("header")
 	header.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.FillVerticalGradient(b, 0, r.Theme.Card, blend(r.Theme.Card, r.Theme.Background, .55))
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y + b.H - 1, W: b.W, H: 1}, 0, r.Theme.Border)
@@ -163,60 +163,60 @@ func (s *studio) header() fluidui.Element {
 }
 
 func (s *studio) body() fluidui.Element {
-	return fluidui.NewFlex("body", fluidui.FlexStyle{
+	return fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 14, Padding: fluidui.AllEdges(14), Grow: 1, MinHeight: fluidui.Px(0),
-	}, s.tools(), s.canvas(), s.inspector())
+	}, s.tools(), s.canvas(), s.inspector()).ID("body")
 }
 
 func (s *studio) tools() fluidui.Element {
-	content := fluidui.NewFlex("tools-content", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(12), Width: fluidui.Percent(100)},
-		fluidui.Text("file-label", "FILE").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(12), Width: fluidui.Percent(100)},
+		fluidui.Text("FILE").ID("file-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		sideCard("file-card",
-			fluidui.NewInput("workflow-path", fluidui.InputProps{Value: s.path, Placeholder: defaultSavePath, OnChange: s.setPath}).
+			fluidui.NewInput(fluidui.InputProps{Value: s.path, Placeholder: defaultSavePath, OnChange: s.setPath}).ID("workflow-path").
 				WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true}),
-			fluidui.NewFlex("file-actions", fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap},
-				growButton(fluidui.NewButton("save-workflow", "Save", fluidui.ButtonProps{OnClick: func() { s.saveFromUI() }}), 1),
-				growButton(fluidui.NewButton("load-workflow", "Load", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: func() { s.loadFromUI() }}), 1),
-			),
-			fluidui.NewFlex("file-actions-2", fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap},
-				growButton(fluidui.NewButton("export-html", "Export HTML", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { s.exportFromUI() }}), 1),
-				growButton(fluidui.NewButton("reset-workflow", "Reset", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { s.resetWorkflow(); s.setStatus("Sample workflow restored") }}), 1),
-			),
-			fluidui.Text("file-hint", "Ctrl+S save · Ctrl+O load").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+			fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap},
+				growButton(fluidui.NewButton("Save", fluidui.ButtonProps{OnClick: func() { s.saveFromUI() }}).ID("save-workflow"), 1),
+				growButton(fluidui.NewButton("Load", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: func() { s.loadFromUI() }}).ID("load-workflow"), 1),
+			).ID("file-actions"),
+			fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap},
+				growButton(fluidui.NewButton("Export HTML", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { s.exportFromUI() }}).ID("export-html"), 1),
+				growButton(fluidui.NewButton("Reset", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { s.resetWorkflow(); s.setStatus("Sample workflow restored") }}).ID("reset-workflow"), 1),
+			).ID("file-actions-2"),
+			fluidui.Text("Ctrl+S save · Ctrl+O load").ID("file-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		),
-		fluidui.Text("palette-label", "ADD STEP").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("ADD STEP").ID("palette-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		sideCard("palette-card", s.palette()),
-		fluidui.Text("about-label", "ABOUT").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("ABOUT").ID("about-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		sideCard("about-card",
-			fluidui.NewFlex("about-title-row", fluidui.FlexStyle{Gap: 7, AlignItems: fluidui.AlignCenter},
-				fluidui.NewCustom("about-dot", func(r *fluidui.Renderer, b fluidui.Rect) {
+			fluidui.NewFlex(fluidui.FlexStyle{Gap: 7, AlignItems: fluidui.AlignCenter},
+				fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 					r.Fill(b, b.W/2, r.Theme.Primary)
-				}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(7), Height: fluidui.Px(7), NoShrink: true}),
-				fluidui.NewText("about-title", "React Flow in Go", fluidui.TextProps{Truncate: true}),
-			),
-			fluidui.Text("about-copy", "Native GPU canvas.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-			fluidui.Text("about-html", "JSON save/load · HTML export.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+				}).ID("about-dot").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(7), Height: fluidui.Px(7), NoShrink: true}),
+				fluidui.NewText("React Flow in Go", fluidui.TextProps{Truncate: true}).ID("about-title"),
+			).ID("about-title-row"),
+			fluidui.Text("Native GPU canvas.").ID("about-copy").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+			fluidui.Text("JSON save/load · HTML export.").ID("about-html").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		),
-	)
-	scroll := fluidui.NewScrollArea("tools-scroll", fluidui.ScrollAreaProps{}, content).
+	).ID("tools-content")
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, content).ID("tools-scroll").
 		WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)})
-	tools := fluidui.NewFlex("tools", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(244), NoShrink: true}, scroll)
+	tools := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(244), NoShrink: true}, scroll).ID("tools")
 	tools.Widget.Paint = paintSidebar
 	return tools
 }
 
 func (s *studio) palette() fluidui.Element {
-	grid := fluidui.NewFlex("palette-grid", fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 6})
+	grid := fluidui.NewFlex(fluidui.FlexStyle{Wrap: fluidui.Wrap, Gap: 6}).ID("palette-grid")
 	for _, kind := range stepKinds {
 		kind := kind
-		button := fluidui.NewButton("add-"+kind.Key, kind.Name, fluidui.ButtonProps{
+		button := fluidui.NewButton(kind.Name, fluidui.ButtonProps{
 			Variant: fluidui.Secondary,
 			OnClick: func() {
 				if err := s.addStep(kind.Key); err != nil {
 					s.setStatus("Add step: " + err.Error())
 				}
 			},
-		})
+		}).ID("add-" + kind.Key)
 		grid = grid.WithChildren(button.WithFlex(fluidui.FlexStyle{
 			Width: fluidui.Percent(48), Height: fluidui.Px(30), NoShrink: true,
 		}))
@@ -226,25 +226,25 @@ func (s *studio) palette() fluidui.Element {
 
 func (s *studio) canvas() fluidui.Element {
 	s.flow.Element.Widget.Flex = &fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)}
-	panel := fluidui.NewCard("canvas-panel", fluidui.CardProps{
+	panel := fluidui.NewCard(fluidui.CardProps{
 		Title:       s.title,
 		Description: "Live canvas · drag, pan, zoom, connect",
 		Actions: []fluidui.Element{
-			fluidui.NewButton("fit-view", "Fit workflow", fluidui.ButtonProps{Variant: fluidui.Ghost,
-				OnClick: func() { s.fitView() }, Icons: fluidui.IconSlots{Leading: lucide.Expand}, IconOnly: true}),
+			fluidui.NewButton("Fit workflow", fluidui.ButtonProps{Variant: fluidui.Ghost,
+				OnClick: func() { s.fitView() }, Icons: fluidui.IconSlots{Leading: lucide.Expand}, IconOnly: true}).ID("fit-view"),
 		},
 		Layout: &fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(12), Gap: 0, Grow: 1},
-	}, s.flow.Element).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
+	}, s.flow.Element).ID("canvas-panel").WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, MinWidth: fluidui.Px(0), MinHeight: fluidui.Px(0)})
 	return panel
 }
 
 func (s *studio) inspector() fluidui.Element {
-	nodeName := fluidui.NewText("inspector-name", "No node selected", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true})
+	nodeName := fluidui.NewText("No node selected", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("inspector-name")
 	s.nodeName = nodeName.Widget
-	nodeMeta := fluidui.Text("inspector-meta", "Click a node to inspect its card").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	nodeMeta := fluidui.Text("Click a node to inspect its card").ID("inspector-meta").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	s.nodeMeta = nodeMeta.Widget
 
-	titleInput := fluidui.NewInput("node-title", fluidui.InputProps{
+	titleInput := fluidui.NewInput(fluidui.InputProps{
 		Placeholder: "Card title",
 		OnChange: func(value string) {
 			s.updateSelectedNode(func(node *flow.Node) {
@@ -253,9 +253,9 @@ func (s *studio) inspector() fluidui.Element {
 				node.Data = data
 			})
 		},
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
+	}).ID("node-title").WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
 	s.titleInput = titleInput.Widget
-	descInput := fluidui.NewInput("node-description", fluidui.InputProps{
+	descInput := fluidui.NewInput(fluidui.InputProps{
 		Placeholder: "Short description",
 		OnChange: func(value string) {
 			s.updateSelectedNode(func(node *flow.Node) {
@@ -264,9 +264,9 @@ func (s *studio) inspector() fluidui.Element {
 				node.Data = data
 			})
 		},
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
+	}).ID("node-description").WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
 	s.descInput = descInput.Widget
-	badgeInput := fluidui.NewInput("node-badge", fluidui.InputProps{
+	badgeInput := fluidui.NewInput(fluidui.InputProps{
 		Placeholder: "Optional badge",
 		OnChange: func(value string) {
 			s.updateSelectedNode(func(node *flow.Node) {
@@ -275,7 +275,7 @@ func (s *studio) inspector() fluidui.Element {
 				node.Data = data
 			})
 		},
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
+	}).ID("node-badge").WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
 	s.badgeInput = badgeInput.Widget
 
 	iconOptions := []fluidui.SelectOption{
@@ -285,54 +285,54 @@ func (s *studio) inspector() fluidui.Element {
 		{Value: "user", Label: "User"}, {Value: "cloud", Label: "Cloud"},
 		{Value: "server", Label: "Server"}, {Value: "settings", Label: "Settings"},
 	}
-	iconSelect := fluidui.NewSelect("node-icon", fluidui.SelectProps{Options: iconOptions, OnChange: func(value string) {
+	iconSelect := fluidui.NewSelect(fluidui.SelectProps{Options: iconOptions, OnChange: func(value string) {
 		s.updateSelectedNode(func(node *flow.Node) {
 			data := nodeData(*node)
 			data.Icon = value
 			node.Data = data
 		})
-	}}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
+	}}).ID("node-icon").WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
 	s.iconSelect = iconSelect.Widget
 	accentOptions := make([]fluidui.SelectOption, 0, len(accentChoices))
 	for _, choice := range accentChoices {
 		accentOptions = append(accentOptions, fluidui.SelectOption{Value: choice.Name, Label: choice.Name})
 	}
-	accentSelect := fluidui.NewSelect("node-accent", fluidui.SelectProps{Options: accentOptions, OnChange: func(value string) {
+	accentSelect := fluidui.NewSelect(fluidui.SelectProps{Options: accentOptions, OnChange: func(value string) {
 		s.updateSelectedNode(func(node *flow.Node) {
 			data := nodeData(*node)
 			data.Accent = accentColor(value)
 			node.Data = data
 		})
-	}}).WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
+	}}).ID("node-accent").WithFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(30), NoShrink: true})
 	s.accentSelect = accentSelect.Widget
 
-	duplicate := fluidui.NewButton("duplicate-node", "Duplicate", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: func() {
+	duplicate := fluidui.NewButton("Duplicate", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: func() {
 		if err := s.duplicateSelected(); err != nil {
 			s.setStatus("Duplicate: " + err.Error())
 		}
-	}})
+	}}).ID("duplicate-node")
 	s.duplicateButton = duplicate.Widget
-	focus := fluidui.NewButton("focus-node", "Focus", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
+	focus := fluidui.NewButton("Focus", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() {
 		s.focusNode(s.selected)
-	}})
+	}}).ID("focus-node")
 	s.focusButton = focus.Widget
-	deleteButton := fluidui.NewButton("delete-node", "Delete", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: func() {
+	deleteButton := fluidui.NewButton("Delete", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: func() {
 		s.deleteSelected()
-	}})
+	}}).ID("delete-node")
 	s.deleteButton = deleteButton.Widget
 
-	content := fluidui.NewFlex("inspector-content", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Padding: fluidui.AllEdges(12), Width: fluidui.Percent(100)},
-		fluidui.Text("inspector-label", "INSPECTOR").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Padding: fluidui.AllEdges(12), Width: fluidui.Percent(100)},
+		fluidui.Text("INSPECTOR").ID("inspector-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		nodeName, nodeMeta,
 		field("field-title", "TITLE", titleInput),
 		field("field-description", "DESCRIPTION", descInput),
 		field("field-badge", "BADGE", badgeInput),
 		field("field-icon", "ICON", iconSelect),
 		field("field-accent", "ACCENT", accentSelect),
-		fluidui.NewFlex("inspector-actions", fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, Margin: fluidui.Edges{Top: 2}},
-			growButton(focus, 1), growButton(duplicate, 1), growButton(deleteButton, 1)),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, Wrap: fluidui.Wrap, Margin: fluidui.Edges{Top: 2}},
+			growButton(focus, 1), growButton(duplicate, 1), growButton(deleteButton, 1)).ID("inspector-actions"),
 		divider("inspector-divider"),
-		fluidui.Text("shortcuts-label", "SHORTCUTS").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		fluidui.Text("SHORTCUTS").ID("shortcuts-label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
 		sideCard("shortcuts-card",
 			shortcut("Wheel", "Zoom around pointer"),
 			shortcut("Drag", "Pan the background"),
@@ -343,24 +343,24 @@ func (s *studio) inspector() fluidui.Element {
 			shortcut("Delete", "Remove selection"),
 			shortcut("Ctrl S / O", "Save / load JSON"),
 		),
-	)
-	scroll := fluidui.NewScrollArea("inspector-scroll", fluidui.ScrollAreaProps{}, content).
+	).ID("inspector-content")
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, content).ID("inspector-scroll").
 		WithFlex(fluidui.FlexStyle{Grow: 1, MinHeight: fluidui.Px(0)})
-	inspector := fluidui.NewFlex("inspector", fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(272), NoShrink: true}, scroll)
+	inspector := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(272), NoShrink: true}, scroll).ID("inspector")
 	inspector.Widget.Paint = paintSidebar
 	return inspector
 }
 
 func (s *studio) footer() fluidui.Element {
-	status := fluidui.NewText("status", "Ready", fluidui.TextProps{Size: 12, Weight: 500}).
+	status := fluidui.NewText("Ready", fluidui.TextProps{Size: 12, Weight: 500}).ID("status").
 		WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(18)})
 	s.status = status.Widget
-	counts := fluidui.Text("counts", "0 nodes · 0 edges").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	counts := fluidui.Text("0 nodes · 0 edges").ID("counts").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
 	s.counts = counts.Widget
-	footer := fluidui.NewFlex("footer", fluidui.FlexStyle{
+	footer := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Gap: 12, AlignItems: fluidui.AlignCenter, NoShrink: true,
 		Height: fluidui.Px(32), Padding: fluidui.Edges{Left: 18, Right: 18},
-	}, status, counts, fluidui.Text("footer-hint", "Ctrl+S save · Ctrl+O load").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+	}, status, counts, fluidui.Text("Ctrl+S save · Ctrl+O load").ID("footer-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})).ID("footer")
 	footer.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 0, r.Theme.Card)
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y, W: b.W, H: 1}, 0, r.Theme.Border)
@@ -800,7 +800,7 @@ func themeName(dark bool) string {
 }
 
 func sideCard(id string, children ...fluidui.Element) fluidui.Element {
-	card := fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(12), Width: fluidui.Percent(100)}, children...)
+	card := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(12), Width: fluidui.Percent(100)}, children...).ID(id)
 	card.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 10, r.Theme.Card)
 		r.Border(b, 10, 1, blend(r.Theme.Border, r.Theme.Background, .25))
@@ -848,22 +848,22 @@ func growButton(element fluidui.Element, grow float64) fluidui.Element {
 }
 
 func field(id, label string, control fluidui.Element) fluidui.Element {
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4}, fluidui.Text(id+"::label", label).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), control)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4}, fluidui.Text(label).ID(id+"::label").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), control).ID(id)
 }
 
 func shortcut(key, description string) fluidui.Element {
-	return fluidui.NewFlex("shortcut-"+strings.ReplaceAll(strings.ToLower(key), " ", "-"), fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, NoShrink: true},
-		fluidui.NewText("shortcut-"+strings.ReplaceAll(strings.ToLower(key), " ", "-")+"::key", key, fluidui.TextProps{Size: 10, Weight: 600}).
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, AlignItems: fluidui.AlignCenter, NoShrink: true},
+		fluidui.NewText(key, fluidui.TextProps{Size: 10, Weight: 600}).ID("shortcut-"+strings.ReplaceAll(strings.ToLower(key), " ", "-")+"::key").
 			WithFlex(fluidui.FlexStyle{Width: fluidui.Px(68), NoShrink: true}),
-		fluidui.Text("shortcut-"+strings.ReplaceAll(strings.ToLower(key), " ", "-")+"::description", description).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).
+		fluidui.Text(description).ID("shortcut-"+strings.ReplaceAll(strings.ToLower(key), " ", "-")+"::description").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}).
 			WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)}),
-	)
+	).ID("shortcut-" + strings.ReplaceAll(strings.ToLower(key), " ", "-"))
 }
 
 func divider(id string) fluidui.Element {
-	return fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	return fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(fluidui.Rect{X: b.X, Y: b.Y + b.H/2, W: b.W, H: 1}, 0, r.Theme.Border)
-	}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(1), NoShrink: true})
+	}).ID(id).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(1), NoShrink: true})
 }
 
 func blend(a, b color.NRGBA, t float64) color.NRGBA {

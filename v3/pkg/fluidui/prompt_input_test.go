@@ -27,7 +27,7 @@ func newPromptFixture(t *testing.T, props PromptInputProps, measured bool) *prom
 	props.OnSubmit = func(text string) { f.submitted = append(f.submitted, text) }
 	props.OnStop = func() { f.stops++ }
 	props.OnChange = func(text string) { f.changes = append(f.changes, text) }
-	if err := f.ui.AddTree(FlexColumn("page", NewPromptInput("prompt", props).Into(&f.prompt)).Fluid().Height(Percent(100))); err != nil {
+	if err := f.ui.AddTree(idFlexColumn("page", idNewPromptInput("prompt", props).Into(&f.prompt)).Fluid().Height(Percent(100))); err != nil {
 		t.Fatal(err)
 	}
 	f.layout(t)
@@ -57,14 +57,14 @@ func TestPromptInputValidation(t *testing.T) {
 		"min above max": {MinRows: 5, MaxRows: 3},
 		"negative min":  {MinRows: -1},
 	} {
-		if NewPromptInput("prompt", props).Err() == nil {
+		if idNewPromptInput("prompt", props).Err() == nil {
 			t.Errorf("%s was accepted", name)
 		}
 	}
-	if NewPromptInput("", PromptInputProps{}).Err() == nil {
+	if idNewPromptInput("", PromptInputProps{}).Err() == nil {
 		t.Error("an empty ID was accepted")
 	}
-	if err := NewPromptInput("prompt", PromptInputProps{MinRows: 12}).Err(); err != nil {
+	if err := idNewPromptInput("prompt", PromptInputProps{MinRows: 12}).Err(); err != nil {
 		t.Error("MinRows above the default MaxRows should raise MaxRows", err)
 	}
 }
@@ -253,7 +253,7 @@ func TestPromptInputDisabledAndBindEnabled(t *testing.T) {
 	enabled := NewProperty(false)
 	ui := NewUI()
 	var prompt *PromptInput
-	if err := ui.AddTree(NewPromptInput("p", PromptInputProps{Value: "hi"}).Into(&prompt).BindEnabled(enabled)); err != nil {
+	if err := ui.AddTree(idNewPromptInput("p", PromptInputProps{Value: "hi"}).Into(&prompt).BindEnabled(enabled)); err != nil {
 		t.Fatal(err)
 	}
 	ui.Flush()
@@ -272,7 +272,7 @@ func TestPromptInputBindValue(t *testing.T) {
 	ui := NewUI()
 	var prompt *PromptInput
 	submitted := ""
-	if err := ui.AddTree(NewPromptInput("p", PromptInputProps{OnSubmit: func(text string) { submitted = text }}).Into(&prompt).BindValue(draft)); err != nil {
+	if err := ui.AddTree(idNewPromptInput("p", PromptInputProps{OnSubmit: func(text string) { submitted = text }}).Into(&prompt).BindValue(draft)); err != nil {
 		t.Fatal(err)
 	}
 	ui.Flush()
@@ -297,15 +297,15 @@ func TestPromptInputBindValue(t *testing.T) {
 	if submit, _ := ui.Lookup("p::submit"); !submit.Disabled {
 		t.Fatal("Send stays enabled after the Ref emptied the field")
 	}
-	if NewPromptInput("p", PromptInputProps{}).BindChecked(NewProperty(true)).Err() == nil {
+	if idNewPromptInput("p", PromptInputProps{}).BindChecked(NewProperty(true)).Err() == nil {
 		t.Fatal("a composer has no checked state to bind")
 	}
 }
 
 func TestPromptInputFooterSitsLeftOfTheButtons(t *testing.T) {
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("page", NewPromptInput("p", PromptInputProps{Footer: []Element{
-		Text("p-hint", "Enter to send"), Select("p-model").Options([]SelectOption{{Value: "opus", Label: "Opus"}}).Value("opus"),
+	if err := ui.AddTree(idFlexColumn("page", idNewPromptInput("p", PromptInputProps{Footer: []Element{
+		idText("p-hint", "Enter to send"), idSelect("p-model").Options([]SelectOption{{Value: "opus", Label: "Opus"}}).Value("opus"),
 	}})).Size(600, 400)); err != nil {
 		t.Fatal(err)
 	}
@@ -325,7 +325,7 @@ func TestPromptInputGrowsAtOnceUnderLayoutMotion(t *testing.T) {
 	ui := NewUI()
 	ui.Motion = &MotionTheme{Layout: Transition{Duration: .3, Easing: EaseLinear}}
 	var prompt *PromptInput
-	if err := ui.AddTree(FlexColumn("page", NewPromptInput("p", PromptInputProps{}).Into(&prompt), Text("below", "below")).Fluid().Height(Percent(100))); err != nil {
+	if err := ui.AddTree(idFlexColumn("page", idNewPromptInput("p", PromptInputProps{}).Into(&prompt), idText("below", "below")).Fluid().Height(Percent(100))); err != nil {
 		t.Fatal(err)
 	}
 	view := Rect{W: 480, H: 600}

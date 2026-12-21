@@ -102,7 +102,7 @@ offers every other view, or write it in the file:
 
 It opens in its own window, and comes forward if it is already showing. From Go, call
 `OpenView("billing")` on a view that is in a window. `main.go` shows the first view the way
-it shows any window, with `Content: view.Content(page)` in `app.Window.NewFluidWindow`. A
+it shows any window, with `Content: view.Content(page)` in `app.Window.NewFluidUIWindow`. A
 title or size you leave out there comes from the view file.
 
 `wails3 edit --view billing.view.json` opens it in Constructor.

@@ -9,8 +9,8 @@ import (
 )
 
 // webOnlyOptions are the fields of WebviewWindowOptions that mean nothing without a
-// web page. Everything else has to be in FluidWindowOptions, so a new field fails
-// TestFluidWindowOptionsMatchWebviewWindowOptions until someone decides which it is.
+// web page. Everything else has to be in FluidUIWindowOptions, so a new field fails
+// TestFluidUIWindowOptionsMatchWebviewWindowOptions until someone decides which it is.
 var webOnlyOptions = []string{
 	"NativeContent", "URL", "HTML", "JS", "CSS", "AllowSimpleEventEmit", "Zoom", "ZoomControlEnabled",
 	"Permissions", "OpenInspectorOnStartup", "DevToolsEnabled", "DefaultContextMenuDisabled",
@@ -20,9 +20,9 @@ var webOnlyOptions = []string{
 // because a web page cannot be measured before it has loaded.
 var gpuOnlyOptions = []string{"Content", "SizeToContent"}
 
-func TestFluidWindowOptionsMatchWebviewWindowOptions(t *testing.T) {
+func TestFluidUIWindowOptionsMatchWebviewWindowOptions(t *testing.T) {
 	web := reflect.TypeFor[WebviewWindowOptions]()
-	gpu := reflect.TypeFor[FluidWindowOptions]()
+	gpu := reflect.TypeFor[FluidUIWindowOptions]()
 	for field := range web.Fields() {
 		if !field.IsExported() {
 			continue
@@ -30,19 +30,19 @@ func TestFluidWindowOptionsMatchWebviewWindowOptions(t *testing.T) {
 		same, found := gpu.FieldByName(field.Name)
 		if slices.Contains(webOnlyOptions, field.Name) {
 			if found {
-				t.Errorf("%s is web-only and should not be in FluidWindowOptions", field.Name)
+				t.Errorf("%s is web-only and should not be in FluidUIWindowOptions", field.Name)
 			}
 			continue
 		}
 		if !found {
-			t.Errorf("FluidWindowOptions has no %s: add it, or list it as web-only", field.Name)
+			t.Errorf("FluidUIWindowOptions has no %s: add it, or list it as web-only", field.Name)
 		} else if same.Type != field.Type {
 			t.Errorf("%s is %s here and %s on a web window", field.Name, same.Type, field.Type)
 		}
 	}
 	for field := range gpu.Fields() {
 		if _, found := web.FieldByName(field.Name); !found && !slices.Contains(gpuOnlyOptions, field.Name) {
-			t.Errorf("FluidWindowOptions.%s has no web counterpart", field.Name)
+			t.Errorf("FluidUIWindowOptions.%s has no web counterpart", field.Name)
 		}
 	}
 }
@@ -50,7 +50,7 @@ func TestFluidWindowOptionsMatchWebviewWindowOptions(t *testing.T) {
 // TestEveryGPUWindowOptionReachesTheWindow sets every field, so a field added to the
 // struct and forgotten in the copy fails.
 func TestEveryGPUWindowOptionReachesTheWindow(t *testing.T) {
-	var options FluidWindowOptions
+	var options FluidUIWindowOptions
 	value := reflect.ValueOf(&options).Elem()
 	for i := range value.NumField() {
 		field := value.Field(i)
@@ -141,7 +141,7 @@ func TestAGPUWindowIsAWailsWindow(t *testing.T) {
 	app := newGPUTestApp(t, Options{Name: "GPU"})
 	var created []Window
 	app.Window.OnCreate(func(window Window) { created = append(created, window) })
-	window := app.Window.NewFluidWindow(FluidWindowOptions{Name: "main", Title: "Main", Content: fakeContent{}})
+	window := app.Window.NewFluidUIWindow(FluidUIWindowOptions{Name: "main", Title: "Main", Content: fakeContent{}})
 	var _ Window = window
 	found, ok := app.Window.GetByName("main")
 	if !ok || found != Window(window) {
@@ -166,7 +166,7 @@ func TestWebAndGPUWindowsSitSideBySide(t *testing.T) {
 	app := newGPUTestApp(t, Options{Name: "Mixed"})
 	events := make(chan *CustomEvent, 1)
 	web := app.Window.NewWithOptions(WebviewWindowOptions{Name: "web", HTML: "<p>web</p>"})
-	gpu := app.Window.NewFluidWindow(FluidWindowOptions{Name: "gpu", Content: fakeContent{events: events}})
+	gpu := app.Window.NewFluidUIWindow(FluidUIWindowOptions{Name: "gpu", Content: fakeContent{events: events}})
 	if len(app.Window.GetAll()) != 2 {
 		t.Fatal("both windows should be registered:", app.Window.GetAll())
 	}
@@ -193,7 +193,7 @@ type noWebview struct{ webviewWindowImpl }
 func TestWebOnlyCallsOnAGPUWindowAreSafeAndSaySo(t *testing.T) {
 	var warnings []string
 	app := newGPUTestApp(t, Options{Name: "GPU", WarningHandler: func(warning string) { warnings = append(warnings, warning) }})
-	window := app.Window.NewFluidWindow(FluidWindowOptions{Name: "main", Content: fakeContent{}})
+	window := app.Window.NewFluidUIWindow(FluidUIWindowOptions{Name: "main", Content: fakeContent{}})
 	window.impl = noWebview{}
 	calls := map[string]func(){
 		"ExecJS":       func() { window.ExecJS("1") },
@@ -249,7 +249,7 @@ func TestAGPUWindowThatCannotOpenStopsRun(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			app := newGPUTestApp(t, Options{Name: "GPU"})
-			window := app.Window.NewFluidWindow(FluidWindowOptions{Name: "main", Title: "Notes", Content: test.content})
+			window := app.Window.NewFluidUIWindow(FluidUIWindowOptions{Name: "main", Title: "Notes", Content: test.content})
 			if window == nil {
 				t.Fatal("a window that cannot open is still something to call")
 			}
@@ -277,7 +277,7 @@ func TestAGPUWindowThatFailsOnceRunningHasSomewhereToGo(t *testing.T) {
 	var heard []error
 	app := newGPUTestApp(t, Options{Name: "GPU", ErrorHandler: func(err error) { heard = append(heard, err) }})
 	app.starting = true
-	app.Window.NewFluidWindow(FluidWindowOptions{Title: "Late", Content: fakeContent{err: errors.New("too late")}})
+	app.Window.NewFluidUIWindow(FluidUIWindowOptions{Title: "Late", Content: fakeContent{err: errors.New("too late")}})
 	if len(heard) != 1 || !strings.Contains(heard[0].Error(), "too late") {
 		t.Fatal(heard)
 	}
@@ -295,7 +295,7 @@ func wrapping(width, height int) (int, int) {
 }
 
 // fitOptions is what a window holds once NewWindow has given it the default size.
-func fitOptions(options FluidWindowOptions) WebviewWindowOptions {
+func fitOptions(options FluidUIWindowOptions) WebviewWindowOptions {
 	options.SizeToContent = true
 	web := options.webviewOptions()
 	web.Width, web.Height = 800, 600
@@ -303,14 +303,14 @@ func fitOptions(options FluidWindowOptions) WebviewWindowOptions {
 }
 
 func TestSizeToContentIsOffByDefault(t *testing.T) {
-	width, height := FluidWindowOptions{}.webviewOptions().SizesToContent()
+	width, height := FluidUIWindowOptions{}.webviewOptions().SizesToContent()
 	if width || height {
 		t.Fatal("a window that did not ask must not change")
 	}
 }
 
 func TestAFixedWidthWrapsAndTheHeightFollows(t *testing.T) {
-	options := FluidWindowOptions{Width: 420, SizeToContent: true}.webviewOptions()
+	options := FluidUIWindowOptions{Width: 420, SizeToContent: true}.webviewOptions()
 	if width, height := options.SizesToContent(); width || !height {
 		t.Fatal("a Width stays, and only the height is free", width, height)
 	}
@@ -321,7 +321,7 @@ func TestAFixedWidthWrapsAndTheHeightFollows(t *testing.T) {
 }
 
 func TestAFixedHeightLeavesTheWidthFree(t *testing.T) {
-	options := FluidWindowOptions{Height: 300, SizeToContent: true}.webviewOptions()
+	options := FluidUIWindowOptions{Height: 300, SizeToContent: true}.webviewOptions()
 	options.Width = 800
 	if width, height := options.FitContent(Rect{}, wrapping); width != 840 || height != 300 {
 		t.Fatalf("%v by %v", width, height)
@@ -329,7 +329,7 @@ func TestAFixedHeightLeavesTheWidthFree(t *testing.T) {
 }
 
 func TestBothSidesFixedLeavesNothingToCalculate(t *testing.T) {
-	options := FluidWindowOptions{Width: 500, Height: 400, SizeToContent: true}.webviewOptions()
+	options := FluidUIWindowOptions{Width: 500, Height: 400, SizeToContent: true}.webviewOptions()
 	if width, height := options.SizesToContent(); width || height {
 		t.Fatal("nothing is free")
 	}
@@ -339,22 +339,22 @@ func TestBothSidesFixedLeavesNothingToCalculate(t *testing.T) {
 }
 
 func TestLimitsClampTheResultAndTheHeightFollowsTheClampedWidth(t *testing.T) {
-	options := fitOptions(FluidWindowOptions{MaxWidth: 300, MinHeight: 100, MaxHeight: 180})
+	options := fitOptions(FluidUIWindowOptions{MaxWidth: 300, MinHeight: 100, MaxHeight: 180})
 	if width, height := options.FitContent(Rect{}, wrapping); width != 300 || height != 100 {
 		t.Fatalf("840 wide clamps to 300, where it is 60 high, and 100 is the least: %v by %v", width, height)
 	}
-	options = fitOptions(FluidWindowOptions{MinWidth: 1000})
+	options = fitOptions(FluidUIWindowOptions{MinWidth: 1000})
 	if width, height := options.FitContent(Rect{}, wrapping); width != 1000 || height != 20 {
 		t.Fatalf("%v by %v", width, height)
 	}
-	options = fitOptions(FluidWindowOptions{MaxWidth: 40, MaxHeight: 160})
+	options = fitOptions(FluidUIWindowOptions{MaxWidth: 40, MaxHeight: 160})
 	if width, height := options.FitContent(Rect{}, wrapping); width != 40 || height != 160 {
 		t.Fatalf("%v by %v", width, height)
 	}
 }
 
 func TestContentFitsTheWorkArea(t *testing.T) {
-	options := fitOptions(FluidWindowOptions{MinWidth: 700})
+	options := fitOptions(FluidUIWindowOptions{MinWidth: 700})
 	width, height := options.FitContent(Rect{Width: 420, Height: 30}, wrapping)
 	if width != 420 || height != 30 {
 		t.Fatalf("the screen comes before a minimum: %v by %v", width, height)
@@ -362,7 +362,7 @@ func TestContentFitsTheWorkArea(t *testing.T) {
 }
 
 func TestASideWithNoNaturalSizeKeepsTheDefault(t *testing.T) {
-	options := fitOptions(FluidWindowOptions{})
+	options := fitOptions(FluidUIWindowOptions{})
 	nothing := func(int, int) (int, int) { return 0, 0 }
 	if width, height := options.FitContent(Rect{}, nothing); width != 800 || height != 600 {
 		t.Fatalf("%v by %v", width, height)
@@ -390,7 +390,7 @@ func (f *fakeSizer) getScreen() (*Screen, error) {
 
 func TestAWindowGetsItsSizeBeforeItIsShown(t *testing.T) {
 	var sized [2]int
-	options := fitOptions(FluidWindowOptions{MinWidth: 2000})
+	options := fitOptions(FluidUIWindowOptions{MinWidth: 2000})
 	options.NativeContent = &NativeContentOptions{ContentSize: func(width, height int) (int, int) { return 1500, 900 }, Sized: func(w, h int) { sized = [2]int{w, h} }}
 	window := &WebviewWindow{options: options}
 	platform := &fakeSizer{}
@@ -411,7 +411,7 @@ func TestAWindowThatDidNotAskIsLeftAlone(t *testing.T) {
 	window := &WebviewWindow{options: WebviewWindowOptions{NativeContent: &NativeContentOptions{ContentSize: func(int, int) (int, int) { t.Fatal("measured"); return 0, 0 }}}}
 	window.impl = &fakeSizer{}
 	window.sizeToContent()
-	kept := fitOptions(FluidWindowOptions{})
+	kept := fitOptions(FluidUIWindowOptions{})
 	kept.NativeContent = &NativeContentOptions{} // an earlier run's size outranks it
 	window = &WebviewWindow{options: kept}
 	platform := &fakeSizer{}
@@ -453,11 +453,11 @@ func TestEveryPlatformOptionIsDecidedOn(t *testing.T) {
 func TestAnOptionThatDoesNothingSaysSo(t *testing.T) {
 	var warnings []string
 	app := newGPUTestApp(t, Options{Name: "GPU", WarningHandler: func(warning string) { warnings = append(warnings, warning) }})
-	app.Window.NewFluidWindow(FluidWindowOptions{Title: "Quiet", Content: fakeContent{}, Mac: MacWindow{DisableShadow: true}})
+	app.Window.NewFluidUIWindow(FluidUIWindowOptions{Title: "Quiet", Content: fakeContent{}, Mac: MacWindow{DisableShadow: true}})
 	if len(warnings) != 0 {
 		t.Fatal(warnings)
 	}
-	app.Window.NewFluidWindow(FluidWindowOptions{Title: "Noisy", Content: fakeContent{}, Windows: WindowsWindow{GeneralAutofillEnabled: true}})
+	app.Window.NewFluidUIWindow(FluidUIWindowOptions{Title: "Noisy", Content: fakeContent{}, Windows: WindowsWindow{GeneralAutofillEnabled: true}})
 	if len(warnings) != 1 || !strings.Contains(warnings[0], "GeneralAutofillEnabled") || !strings.Contains(warnings[0], "WebView2") {
 		t.Fatal(warnings)
 	}

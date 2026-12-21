@@ -45,7 +45,7 @@ func TestProjectiveBoundsClipsNearPlane(t *testing.T) {
 func TestProjectedWidgetInputBackfaceAndPortal(t *testing.T) {
 	app := NewUI()
 	clicked := 0
-	parent := NewFlex("projected", FlexStyle{}, NewButton("button", "Click", ButtonProps{OnClick: func() { clicked++ }}))
+	parent := idNewFlex("projected", FlexStyle{}, idNewButton("button", "Click", ButtonProps{OnClick: func() { clicked++ }}))
 	parent.Widget.Bounds = Rect{X: 50, Y: 50, W: 300, H: 200}
 	parent.Widget.Flex = nil
 	parent.Widget.Transform = &Transform{RotationY: .6, RotationX: -.15, Perspective: 500, OriginX: .5, OriginY: .5, BackfaceHidden: true}
@@ -84,7 +84,7 @@ func TestPerspectiveTransitionInterpolatesInverseDistanceAndMorphSnapshot(t *tes
 		t.Fatal("perspective crosses camera on enable", got)
 	}
 	app := NewUI()
-	w := NewButton("button", "Example", ButtonProps{})
+	w := idNewButton("button", "Example", ButtonProps{})
 	if err := app.AddTree(w); err != nil {
 		t.Fatal(err)
 	}
@@ -108,10 +108,10 @@ func TestPerspectiveTransitionInterpolatesInverseDistanceAndMorphSnapshot(t *tes
 
 func TestProjectedCaretAccessibilityAndNativeBrowserGeometry(t *testing.T) {
 	app := NewUI()
-	field := NewInput("text", InputProps{Value: "FluidUI"})
+	field := idNewInput("text", InputProps{Value: "FluidUI"})
 	field.Widget.Bounds = Rect{X: 24, Y: 30, W: 220, H: 32}
 	field.Widget.Flex = nil
-	parent := NewFlex("panel", FlexStyle{}, field)
+	parent := idNewFlex("panel", FlexStyle{}, field)
 	parent.Widget.Bounds = Rect{X: 40, Y: 50, W: 320, H: 180}
 	parent.Widget.Flex = nil
 	if err := app.AddTree(parent); err != nil {
@@ -146,7 +146,7 @@ func TestProjectedCaretAccessibilityAndNativeBrowserGeometry(t *testing.T) {
 	if !nearProjectedRect(inspected.Screen, tr.ProjectiveMatrix(parent.Widget.Bounds).Bounds(app.worldBounds(field.Widget))) {
 		t.Fatal("inspector geometry disagrees", inspected.Screen)
 	}
-	browser := NewSystemWebView("browser", SystemWebViewProps{HTML: "<p>Example</p>"}).WithBounds(Rect{X: 10, Y: 90, W: 100, H: 60})
+	browser := idNewSystemWebView("browser", SystemWebViewProps{HTML: "<p>Example</p>"}).WithBounds(Rect{X: 10, Y: 90, W: 100, H: 60})
 	if err := app.AddChildTree("panel", browser); err != nil {
 		t.Fatal(err)
 	}
@@ -162,7 +162,7 @@ func nearProjectedRect(a, b Rect) bool {
 
 func TestProjectiveTransformSavedStateValidationAndLegacyCompatibility(t *testing.T) {
 	app := NewUI()
-	element := NewButton("button", "Example", ButtonProps{}).WithFlex(FlexStyle{Width: Px(100), Height: Px(32)})
+	element := idNewButton("button", "Example", ButtonProps{}).WithFlex(FlexStyle{Width: Px(100), Height: Px(32)})
 	if err := app.AddTree(element); err != nil {
 		t.Fatal(err)
 	}
@@ -199,8 +199,8 @@ func TestProjectiveTransformSavedStateValidationAndLegacyCompatibility(t *testin
 
 func TestNestedProjectionCannotRestoreClippedInput(t *testing.T) {
 	app := NewUI()
-	child := NewButton("child", "Child", ButtonProps{})
-	parent := NewFlex("parent", FlexStyle{}, child)
+	child := idNewButton("child", "Child", ButtonProps{})
+	parent := idNewFlex("parent", FlexStyle{}, child)
 	if err := app.AddTree(parent); err != nil {
 		t.Fatal(err)
 	}

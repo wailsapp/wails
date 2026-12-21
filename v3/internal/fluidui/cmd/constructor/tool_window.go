@@ -27,7 +27,7 @@ func (h *host) openToolWindow(o constructor.ToolWindowOptions) (constructor.Tool
 	t.view = &window.View{UI: o.UI, Theme: h.editor.Theme, FontData: interfaceFont, MonoFontData: codeFont, MonoBoldFontData: codeBold,
 		// It changes when the editor changes it, and says so with Invalidate.
 		NextUpdate: func() time.Duration { return -1 }}
-	t.native = h.app.Window.NewFluidWindow(application.FluidWindowOptions{Name: o.Name, Title: o.Title,
+	t.native = h.app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: o.Name, Title: o.Title,
 		Width: o.Width, Height: o.Height, MinWidth: o.Width, MinHeight: o.Height, DisableResize: true, AlwaysOnTop: true,
 		Content: window.Retained(func() (*window.View, error) { return t.view, nil })})
 	t.native.OnWindowEvent(events.Common.WindowClosing, func(*application.WindowEvent) {

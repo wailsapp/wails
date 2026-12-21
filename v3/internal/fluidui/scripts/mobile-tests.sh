@@ -67,5 +67,6 @@ python3 $SCRIPTS/mobile-filecov.py $OUT/*.cov \
 	wailsui/touch_batch.go wailsui/surface_android.go wailsui/surface_ios.go wailsui/editor_ios.go wailsui/editor_android.go wailsui/mobile_editor.go \
 	systemprefs/preferences_android.go systemprefs/preferences_ios.go \
 	clipboard/formats_ios.go clipboard/uniform_type_darwin.go \
-	gpu/fluid_host_mobile.go gpu/fluid_host_android.go gpu/fluid_host_ios.go
+	gpu/fluid_host_mobile.go gpu/fluid_host_android.go gpu/fluid_host_ios.go \
+	internal/ui/fluid_host_mobile.go internal/ui/fluid_host_android.go internal/ui/fluid_host_ios.go
 exit $failed

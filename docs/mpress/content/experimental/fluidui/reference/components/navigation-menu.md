@@ -17,22 +17,22 @@ anywhere a window's tree takes one.
 
 ```go
 func navigationMenuExample() fluidui.Element {
-	status := fluidui.NewText("menu-status", "Open a menu", fluidui.TextProps{})
-	return fluidui.NewFlex("menu-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Height: fluidui.Px(300)},
-		fluidui.NewNavigationMenu("site-menu", fluidui.NavigationMenuOptions{
+	status := fluidui.NewText("Open a menu", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Height: fluidui.Px(300)},
+		fluidui.NewNavigationMenu(fluidui.NavigationMenuOptions{
 			Items: []fluidui.NavigationItem{
 				// An item with Content opens a popup when it is hovered or pressed.
 				{ID: "guides", Label: "Guides", Content: []fluidui.Element{
-					fluidui.NewTypography("guides-heading", "Learn the toolkit", fluidui.TypographyProps{Style: fluidui.Heading4}),
-					fluidui.NewButton("install", "Installation", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { status.Widget.Text = "Installation" }}),
-					fluidui.NewButton("tutorial", "First app", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { status.Widget.Text = "First app" }}),
+					fluidui.NewTypography("Learn the toolkit", fluidui.TypographyProps{Style: fluidui.Heading4}),
+					fluidui.NewButton("Installation", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { status.Widget.Text = "Installation" }}),
+					fluidui.NewButton("First app", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: func() { status.Widget.Text = "First app" }}),
 				}},
 				{ID: "components", Label: "Components", Content: []fluidui.Element{
-					fluidui.NewInput("search", fluidui.InputProps{Placeholder: "Search components"})}},
+					fluidui.NewInput(fluidui.InputProps{Placeholder: "Search components"})}},
 				// An item with OnClick and no Content is a plain link.
 				{ID: "changelog", Label: "Changelog", OnClick: func() { status.Widget.Text = "Changelog" }},
 			},
-		}),
+		}).ID("site-menu"),
 		status)
 }
 ```
@@ -42,7 +42,7 @@ func navigationMenuExample() fluidui.Element {
 ### NewNavigationMenu
 
 ```go
-func NewNavigationMenu(id string, options NavigationMenuOptions) Element
+func NewNavigationMenu(options NavigationMenuOptions) Element
 ```
 
 NewNavigationMenu is a row of links and panels. Options.ID is replaced by id. Use Into to reach its \*NavigationMenu.

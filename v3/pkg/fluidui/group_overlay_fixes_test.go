@@ -20,12 +20,12 @@ func TestSkinsLearnWhereGroupedControlsJoin(t *testing.T) {
 	skin := &joinsSkin{seen: map[string]Joins{}}
 	view := NewUI()
 	view.SetSkin(skin)
-	if err := view.AddTree(NewFlex("root", FlexStyle{Direction: Column, Gap: 8},
-		NewButtonGroup("row", ButtonGroupOptions{},
-			NewButton("a", "A", ButtonProps{}), NewButton("b", "B", ButtonProps{}), NewButton("c", "C", ButtonProps{})),
-		NewButtonGroup("column", ButtonGroupOptions{Vertical: true},
-			NewButton("top", "Top", ButtonProps{}), NewButton("bottom", "Bottom", ButtonProps{})),
-		NewButton("alone", "Alone", ButtonProps{}))); err != nil {
+	if err := view.AddTree(idNewFlex("root", FlexStyle{Direction: Column, Gap: 8},
+		idNewButtonGroup("row", ButtonGroupOptions{},
+			idNewButton("a", "A", ButtonProps{}), idNewButton("b", "B", ButtonProps{}), idNewButton("c", "C", ButtonProps{})),
+		idNewButtonGroup("column", ButtonGroupOptions{Vertical: true},
+			idNewButton("top", "Top", ButtonProps{}), idNewButton("bottom", "Bottom", ButtonProps{})),
+		idNewButton("alone", "Alone", ButtonProps{}))); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(Rect{W: 400, H: 400}); err != nil {
@@ -81,8 +81,8 @@ func TestPaintJoinedLeavesAnUnjoinedBodyAlone(t *testing.T) {
 // invalidity: an input given Invalid stays invalid inside a field with no Error.
 func TestAFieldWithNoErrorKeepsItsControlsInvalid(t *testing.T) {
 	view := testUI(t,
-		NewField("plain", FieldProps{Label: "Name"}, NewInput("own", InputProps{Invalid: true})),
-		NewField("checked", FieldProps{Label: "Email", Error: "Not an address"}, NewInput("given", InputProps{})))
+		idNewField("plain", FieldProps{Label: "Name"}, idNewInput("own", InputProps{Invalid: true})),
+		idNewField("checked", FieldProps{Label: "Email", Error: "Not an address"}, idNewInput("given", InputProps{})))
 	for _, id := range []string{"own", "given"} {
 		if w, _ := view.Lookup(id); w == nil || !w.Invalid {
 			t.Errorf("%s is not invalid", id)
@@ -93,18 +93,18 @@ func TestAFieldWithNoErrorKeepsItsControlsInvalid(t *testing.T) {
 // TestPopoverAndSheetStackChildrenUnderTheirHeader holds that a titled popover's
 // and sheet's ordinary children start below the title and description.
 func TestPopoverAndSheetStackChildrenUnderTheirHeader(t *testing.T) {
-	popover := NewPopover("pop", PopoverProps{Title: "Size", Description: "Set it."}, NewInput("w", InputProps{}), NewInput("h", InputProps{}))
+	popover := idNewPopover("pop", PopoverProps{Title: "Size", Description: "Set it."}, idNewInput("w", InputProps{}), idNewInput("h", InputProps{}))
 	if len(popover.Children) != 1 || popover.Children[0].Widget.ID != "pop::content" || popover.Children[0].Widget.Bounds.Y < 70 {
 		t.Fatalf("popover children %+v: want one column below the description", popover.Children)
 	}
-	placed := NewPopover("placed", PopoverProps{Title: "Size"}, NewInput("x", InputProps{}).WithBounds(Rect{X: 5, Y: 5}))
+	placed := idNewPopover("placed", PopoverProps{Title: "Size"}, idNewInput("x", InputProps{}).WithBounds(Rect{X: 5, Y: 5}))
 	if len(placed.Children) != 1 || placed.Children[0].Widget.ID != "x" {
 		t.Fatalf("a child placed with Bounds was moved: %+v", placed.Children)
 	}
 
-	sheet := NewSheet("sheet", SheetProps{Title: "Settings"},
-		NewInput("name", InputProps{}),
-		NewFlex("footer", FlexStyle{Gap: 8}, NewButton("save", "Save", ButtonProps{})))
+	sheet := idNewSheet("sheet", SheetProps{Title: "Settings"},
+		idNewInput("name", InputProps{}),
+		idNewFlex("footer", FlexStyle{Gap: 8}, idNewButton("save", "Save", ButtonProps{})))
 	if sheet.Widget.Sheet.ContentID != "sheet::content" || sheet.Widget.Sheet.FooterID != "footer" {
 		t.Fatalf("sheet content %q footer %q: want the input in sheet::content and the button row as the footer",
 			sheet.Widget.Sheet.ContentID, sheet.Widget.Sheet.FooterID)

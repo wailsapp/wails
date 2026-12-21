@@ -11,14 +11,14 @@ func TestControlPainterReceivesWorldBoundsStateAndFallback(t *testing.T) {
 	var state ControlState
 	var bounds Rect
 	replace := true
-	button := Button("button", "Action").WithBounds(Rect{X: 10, Y: 20, W: 100, H: 32})
+	button := idButton("button", "Action").WithBounds(Rect{X: 10, Y: 20, W: 100, H: 32})
 	button.Widget.PaintControl = func(_ *Renderer, w *Widget, s ControlState) bool {
 		state = s
 		bounds = w.Bounds
 		w.Text = "display copy"
 		return replace
 	}
-	if err := ui.AddTree(FlexRow("parent", button).Width(Px(200)).Height(Px(160)).WithBounds(Rect{X: 40, Y: 30, W: 200, H: 160})); err != nil {
+	if err := ui.AddTree(idFlexRow("parent", button).Width(Px(200)).Height(Px(160)).WithBounds(Rect{X: 40, Y: 30, W: 200, H: 160})); err != nil {
 		t.Fatal(err)
 	}
 	// Manual parent placement lets this test distinguish local and world bounds.
@@ -66,13 +66,13 @@ func TestDisabledControlPainterState(t *testing.T) {
 				view := NewUI()
 				view.Motion = DefaultMotion()
 				probe := &controlStateSkin{}
-				control := Toggle("control", "Selected").Pressed().WithBounds(Rect{20, 20, 100, 32})
+				control := idToggle("control", "Selected").Pressed().WithBounds(Rect{20, 20, 100, 32})
 				if painter == "skin" {
 					view.SetSkin(probe)
 				} else {
 					control.Widget.PaintControl = probe.PaintControl
 				}
-				parent := NewFlex("parent", FlexStyle{}, control)
+				parent := idNewFlex("parent", FlexStyle{}, control)
 				if err := view.AddTree(parent); err != nil {
 					t.Fatal(err)
 				}

@@ -17,10 +17,10 @@ anywhere a window's tree takes one.
 
 ```go
 func bubbleExample() fluidui.Element {
-	status := fluidui.NewText("bubble-status", "React to a message", fluidui.TextProps{})
-	return fluidui.NewFlex("bubbles", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
-		fluidui.NewBubble("received", "Lunch at noon?", fluidui.BubbleProps{Variant: fluidui.BubbleSecondary}),
-		fluidui.NewBubble("sent", "Sounds good, see you there.", fluidui.BubbleProps{
+	status := fluidui.NewText("React to a message", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+		fluidui.NewBubble("Lunch at noon?", fluidui.BubbleProps{Variant: fluidui.BubbleSecondary}),
+		fluidui.NewBubble("Sounds good, see you there.", fluidui.BubbleProps{
 			End: true,
 			Reactions: []fluidui.BubbleReaction{
 				{Label: "Like", Count: 2, OnChange: func(on bool) { status.Widget.Text = fmt.Sprintf("Liked: %t", on) }},
@@ -35,7 +35,7 @@ func bubbleExample() fluidui.Element {
 ### NewBubble
 
 ```go
-func NewBubble(id, text string, props BubbleProps, children ...Element) Element
+func NewBubble(text string, props BubbleProps, children ...Element) Element
 ```
 
 ### BubbleProps

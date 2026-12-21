@@ -18,16 +18,16 @@ anywhere a window's tree takes one.
 ```go
 func toastExample() fluidui.Element {
 	var toaster *fluidui.Toaster
-	return fluidui.NewFlex("toast-example", fluidui.FlexStyle{Gap: 8},
-		fluidui.NewButton("saved", "Save", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 8},
+		fluidui.NewButton("Save", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 			_, _ = toaster.Add(fluidui.ToastOptions{Title: "Changes saved", Description: "Your profile was updated.",
 				ActionLabel: "Undo", OnAction: func() {}})
 		}}),
-		fluidui.NewButton("failed", "Fail", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: func() {
+		fluidui.NewButton("Fail", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: func() {
 			_, _ = toaster.Add(fluidui.ToastOptions{Title: "Could not save", Description: "The server did not answer.", Variant: fluidui.Destructive})
 		}}),
 		// Put the toaster last in the window's root, so toasts draw above everything else.
-		fluidui.NewToaster("toaster", fluidui.ToasterOptions{Position: fluidui.ToastBottomRight}).Into(&toaster))
+		fluidui.NewToaster(fluidui.ToasterOptions{Position: fluidui.ToastBottomRight}).ID("toaster").Into(&toaster))
 }
 ```
 
@@ -36,7 +36,7 @@ func toastExample() fluidui.Element {
 ### NewToaster
 
 ```go
-func NewToaster(id string, options ToasterOptions) Element
+func NewToaster(options ToasterOptions) Element
 ```
 
 NewToaster shows notifications in a corner of the window. Put it directly in the root, last, so toasts draw above their siblings: it takes no space there. Options.ID is replaced by id. Use Into to reach its \*Toaster, then call Add.

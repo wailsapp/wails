@@ -8,11 +8,11 @@ import "github.com/wailsapp/wails/v3/pkg/fluidui"
 // scrollbars; transforms never enlarge scroll content. Disable elastic gestures
 // so a preview cannot be pulled away from its boundary.
 func motionViewport(id string, height float64, content fluidui.Element) fluidui.Element {
-	lane := fluidui.NewFlex(id+"::content", fluidui.FlexStyle{
+	lane := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Row, Justify: fluidui.JustifyCenter, AlignItems: fluidui.AlignCenter,
 		Width: fluidui.Percent(100), Height: fluidui.Px(height),
-	}, content)
-	viewport := fluidui.NewScrollArea(id, fluidui.ScrollAreaProps{}, lane).WithFlex(fluidui.FlexStyle{
+	}, content).ID(id + "::content")
+	viewport := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, lane).ID(id).WithFlex(fluidui.FlexStyle{
 		Width: fluidui.Percent(100), Height: fluidui.Px(height), NoShrink: true, MinWidth: fluidui.Px(0),
 	})
 	viewport.Widget.ScrollArea = &fluidui.ScrollAreaOptions{

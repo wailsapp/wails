@@ -246,7 +246,7 @@ func (c *invocationCustom) PerformAccessibilityAction(ctx CustomElementContext, 
 func TestAccessibilityInvocationCustomOrdinaryAndNativeRoutes(t *testing.T) {
 	app := NewUI()
 	custom := &invocationCustom{}
-	widget := NewCustomElement("command", custom, CustomElementOptions{Focusable: true, Accessibility: &AccessibilityOptions{Role: AccessibilityButton}})
+	widget := idNewCustomElement("command", custom, CustomElementOptions{Focusable: true, Accessibility: &AccessibilityOptions{Role: AccessibilityButton}})
 	if err := app.AddTree(widget); err != nil {
 		t.Fatal(err)
 	}

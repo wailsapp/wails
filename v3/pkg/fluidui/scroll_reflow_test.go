@@ -21,7 +21,7 @@ func reflowScrollFixture(t *testing.T, kind string) (*UI, *Widget) {
 	var err error
 	rows := make([]Element, 100)
 	for i := range rows {
-		rows[i] = Text(fmt.Sprint("row-", i), "A scrollable row").Height(Px(32)).NoShrink()
+		rows[i] = idText(fmt.Sprint("row-", i), "A scrollable row").Height(Px(32)).NoShrink()
 	}
 	switch kind {
 	case "tree":

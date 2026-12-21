@@ -121,7 +121,7 @@ func (v *dockView) groupElementWithPanels(group *DockNode, content bool, panels 
 			}
 			if !panel.Fill {
 				bodyID := v.groupID(group.ID) + "::body:" + id
-				children = []Element{ScrollArea(bodyID, children...).WithFlex(FlexStyle{Grow: 1, Width: Percent(100), Height: Percent(100), MinHeight: Px(0)})}
+				children = []Element{idScrollArea(bodyID, children...).WithFlex(FlexStyle{Grow: 1, Width: Percent(100), Height: Percent(100), MinHeight: Px(0)})}
 			}
 			props.Items = append(props.Items, TabItem{Value: id, Text: title, Icons: IconSlots{Leading: panel.Icon}, Children: children})
 		}
@@ -133,7 +133,7 @@ func (v *dockView) groupElementWithPanels(group *DockNode, content bool, panels 
 			v.ui.emit(v.root, DockError, err)
 		}
 	}
-	e := NewTabs(v.groupID(group.ID), props).WithFlex(FlexStyle{Position: Absolute, Direction: Column})
+	e := idNewTabs(v.groupID(group.ID), props).WithFlex(FlexStyle{Position: Absolute, Direction: Column})
 	e.Widget.Tabs.flush = true
 	if v.chrome.TabBarHeight > 0 && len(e.Children) > 0 {
 		list := &e.Children[0]
@@ -189,7 +189,7 @@ func (w *DockWorkspace) Mount(ui *UI, options DockMountOptions) error {
 	if ui == nil || options.ID == "" || w.view != nil {
 		return fmt.Errorf("dock mount requires a UI, an ID and an unmounted workspace")
 	}
-	root := NewFlex(options.ID, options.Flex)
+	root := idNewFlex(options.ID, options.Flex)
 	root.Widget.Parent = options.Parent
 	v := &dockView{workspace: w, ui: ui, root: root.Widget, chrome: dockChrome(ui, options), groups: make(map[string]*Widget), panels: make(map[string]dockPanelWidgets), dividers: make(map[string]*Widget), pins: make(map[string][]string), tools: make(map[string][]string), shapes: make(map[string]dockGroupShape), reveals: make(map[string]*dockReveal), strips: make(map[string]*Widget)}
 	w.titleHeight = dockTitleHeight
@@ -197,7 +197,7 @@ func (w *DockWorkspace) Mount(ui *UI, options DockMountOptions) error {
 		w.titleHeight = v.chrome.TabBarHeight
 	}
 	root.Children = append(root.Children, v.tabListMenu(), v.tabListButton(options.ID+"::tabs", "Reopen a tab…", false))
-	preview := NewFlex(options.ID+"::transfer-preview", FlexStyle{Position: Absolute, Order: 1000000})
+	preview := idNewFlex(options.ID+"::transfer-preview", FlexStyle{Position: Absolute, Order: 1000000})
 	preview.Widget.Hidden, preview.Widget.Inert = true, true
 	preview.Widget.Paint = func(r *Renderer, b Rect) {
 		if v.flight != nil {

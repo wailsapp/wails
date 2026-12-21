@@ -8,8 +8,8 @@ import (
 func TestMorphThemeInterpolationInheritanceAndReversal(t *testing.T) {
 	app := NewUI()
 	app.renderTheme = NeutralDark()
-	child := NewLabel("label", "Kept")
-	parent := NewFlex("panel", FlexStyle{Width: Px(180), Height: Px(80)}, child)
+	child := idNewLabel("label", "Kept")
+	parent := idNewFlex("panel", FlexStyle{Width: Px(180), Height: Px(80)}, child)
 	if err := app.AddTree(parent); err != nil {
 		t.Fatal(err)
 	}
@@ -106,9 +106,9 @@ func TestMorphCapturesUnmanagedBoundsAndKeepsLegacyThemes(t *testing.T) {
 
 func TestMorphCoordinatesDisplacedSiblingsWithoutChangingTheirTimings(t *testing.T) {
 	app := NewUI()
-	a := NewButton("a", "First", ButtonProps{}).WithFlex(FlexStyle{Width: Px(100), Height: Px(32), NoShrink: true})
-	b := NewButton("b", "Second", ButtonProps{}).WithFlex(FlexStyle{Width: Px(100), Height: Px(32), NoShrink: true})
-	tree := NewFlex("row", FlexStyle{Gap: 8}, a, b)
+	a := idNewButton("a", "First", ButtonProps{}).WithFlex(FlexStyle{Width: Px(100), Height: Px(32), NoShrink: true})
+	b := idNewButton("b", "Second", ButtonProps{}).WithFlex(FlexStyle{Width: Px(100), Height: Px(32), NoShrink: true})
+	tree := idNewFlex("row", FlexStyle{Gap: 8}, a, b)
 	if err := app.AddTree(tree); err != nil {
 		t.Fatal(err)
 	}

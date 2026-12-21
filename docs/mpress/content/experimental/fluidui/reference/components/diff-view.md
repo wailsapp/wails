@@ -22,13 +22,13 @@ func diffViewExample() fluidui.Element {
 	// CompareText can take a while on large files; call it off the UI goroutine there.
 	changes, err := fluidui.CompareText(context.Background(), before, after)
 	if err != nil {
-		return fluidui.NewText("diff-error", err.Error(), fluidui.TextProps{})
+		return fluidui.NewText(err.Error(), fluidui.TextProps{})
 	}
-	return fluidui.NewDiffView("config", fluidui.DiffViewOptions{
+	return fluidui.NewDiffView(fluidui.DiffViewOptions{
 		Diff:     changes,
 		Language: syntax.Go,
 		Flex:     &fluidui.FlexStyle{Height: fluidui.Px(215)},
-	})
+	}).ID("config")
 }
 ```
 
@@ -37,7 +37,7 @@ func diffViewExample() fluidui.Element {
 ### NewDiffView
 
 ```go
-func NewDiffView(id string, options DiffViewOptions) Element
+func NewDiffView(options DiffViewOptions) Element
 ```
 
 NewDiffView is a unified diff with line numbers and +/- markers. Options.ID is replaced by id. Use Into to reach its \*DiffView.

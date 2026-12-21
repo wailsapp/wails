@@ -47,14 +47,14 @@ func checkSceneNative(t *testing.T, dark bool, scale float64) {
 	app.MeasureWidget = r.MeasureWidget
 	nav := fluidui.NewNav("home")
 	page := func(id, title string, card fluidui.Element, rest ...fluidui.Element) fluidui.Element {
-		return fluidui.FlexColumn(id+"-body", append([]fluidui.Element{fluidui.Text(id+"-title", title).FontSize(24).Weight(700), card}, rest...)...).Gap(12).Padding(16)
+		return fluidui.FlexColumn(append([]fluidui.Element{fluidui.Text(title).ID(id + "-title").FontSize(24).Weight(700), card}, rest...)...).ID(id + "-body").Gap(12).Padding(16)
 	}
-	pages := fluidui.Pages("pages", nav).
+	pages := fluidui.Pages(nav).ID("pages").
 		Scene(fluidui.SceneTransition{Effect: fluidui.TransitionSlide, Angle: 90, Timing: fluidui.Transition{Duration: 1, Easing: fluidui.EaseLinear}}).
-		Page("home", page("home", "Good morning", fluidui.Card("recent", fluidui.Text("recent-name", "FluidUI redesign")).Width(fluidui.Px(220)).SceneKey("project"),
-			fluidui.Text("home-only-home", "Visits 1,204"))).
-		Page("projects", page("projects", "Projects", fluidui.Card("open", fluidui.Text("open-name", "FluidUI redesign").FontSize(20), fluidui.Text("open-note", "Eleven screens")).SceneKey("project")))
-	if err := app.AddTree(fluidui.FlexColumn("root", pages).Size(w, h)); err != nil {
+		Page("home", page("home", "Good morning", fluidui.Card(fluidui.Text("FluidUI redesign").ID("recent-name")).ID("recent").Width(fluidui.Px(220)).SceneKey("project"),
+			fluidui.Text("Visits 1,204").ID("home-only-home"))).
+		Page("projects", page("projects", "Projects", fluidui.Card(fluidui.Text("FluidUI redesign").ID("open-name").FontSize(20), fluidui.Text("Eleven screens").ID("open-note")).ID("open").SceneKey("project")))
+	if err := app.AddTree(fluidui.FlexColumn(pages).ID("root").Size(w, h)); err != nil {
 		t.Fatal(err)
 	}
 	frame := 0

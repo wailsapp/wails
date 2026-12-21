@@ -55,7 +55,7 @@ const (
 
 // AddPlanCard is NewPlanCard followed by AddTree.
 func (ui *UI) AddPlanCard(id string, props PlanCardProps) (*PlanCard, error) {
-	return addMounted[*PlanCard](ui, NewPlanCard(id, props))
+	return addMounted[*PlanCard](ui, idNewPlanCard(id, props))
 }
 
 // NewPlanCard is a card holding a plan written in Markdown. Its header is a
@@ -67,7 +67,7 @@ func (ui *UI) AddPlanCard(id string, props PlanCardProps) (*PlanCard, error) {
 // and tables work as in any MarkdownView. Use Into to reach its *PlanCard:
 //
 //	var plan *fluidui.PlanCard
-//	fluidui.NewPlanCard("plan-1", fluidui.PlanCardProps{
+//	fluidui.NewPlanCard(fluidui.PlanCardProps{
 //		Text:    proposal,
 //		Actions: []fluidui.SelectOption{{Value: "copy", Label: "Copy to clipboard"}},
 //		Buttons: []fluidui.PlanAction{{Value: "implement", Label: "Implement plan", Primary: true}, {Value: "revise", Label: "Keep planning"}},
@@ -77,7 +77,12 @@ func (ui *UI) AddPlanCard(id string, props PlanCardProps) (*PlanCard, error) {
 //			}
 //		},
 //	}).Into(&plan)
-func NewPlanCard(id string, props PlanCardProps) Element {
+func NewPlanCard(props PlanCardProps) Element {
+	return idNewPlanCard(placeholderID(), props)
+}
+
+// idNewPlanCard is NewPlanCard with the ID it is given.
+func idNewPlanCard(id string, props PlanCardProps) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("plan card requires an ID"))
 	}
@@ -108,7 +113,7 @@ func NewPlanCard(id string, props PlanCardProps) Element {
 		r.Border(b, radius, 1, r.Theme.Border)
 	}}
 
-	badge := NewBadge(id+"::badge", "Plan", Secondary)
+	badge := idNewBadge(id+"::badge", "Plan", Secondary)
 	badge.Widget.Flex = &FlexStyle{NoShrink: true}
 	badge.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityPresentation}
 	p.title = &Widget{ID: id + "::title", Kind: TextKind, Size: 14, Weight: 500, Truncate: true,
@@ -171,7 +176,7 @@ func NewPlanCard(id string, props PlanCardProps) Element {
 	}
 	p.setText(props.Text)
 	return mounted(tree, p, func(ui *UI) { p.ui = ui }, func(ui *UI) error {
-		view := NewMarkdownView(id+"::markdown", MarkdownViewOptions{Text: p.shown, AutoHeight: true, Padding: &Edges{}}).Into(&p.view)
+		view := idNewMarkdownView(tree.Widget.ID+"::markdown", MarkdownViewOptions{Text: p.shown, AutoHeight: true, Padding: &Edges{}}).Into(&p.view)
 		view.Widget.Parent = p.body.ID
 		return ui.AddTree(view)
 	})

@@ -9,9 +9,9 @@ import (
 func accessibleInputGroupFixture(t *testing.T, theme Theme, width float64) (*UI, *Widget, *int) {
 	t.Helper()
 	calls := 0
-	button := NewInputGroupButton("send", "Send", InputGroupButtonProps{ButtonProps: ButtonProps{OnClick: func() { calls++ }}})
-	group := NewInputGroup("compose", Input("editor").Value("Retained draft"),
-		NewInputGroupAddon("tools", InputGroupAddonOptions{Align: InputGroupInlineEnd}, button)).Width(Px(width)).Height(Px(36))
+	button := idNewInputGroupButton("send", "Send", InputGroupButtonProps{ButtonProps: ButtonProps{OnClick: func() { calls++ }}})
+	group := idNewInputGroup("compose", idInput("editor").Value("Retained draft"),
+		idNewInputGroupAddon("tools", InputGroupAddonOptions{Align: InputGroupInlineEnd}, button)).Width(Px(width)).Height(Px(36))
 	app := NewUI()
 	r, err := newTestRenderer(int(width), 120, 1, theme)
 	if err != nil {
@@ -19,7 +19,7 @@ func accessibleInputGroupFixture(t *testing.T, theme Theme, width float64) (*UI,
 	}
 	t.Cleanup(r.Close)
 	app.MeasureWidget = r.MeasureWidget
-	if err := app.AddTree(FlexColumn("root", group, Button("after", "After"))); err != nil {
+	if err := app.AddTree(idFlexColumn("root", group, idButton("after", "After"))); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, app, width, 120)
@@ -134,13 +134,13 @@ func TestAccessibilityInputGroupButtonRejectsQueuedActions(t *testing.T) {
 					addWidget(t, app, w)
 				}
 			case "replaced":
-				replacement := NewInputGroupButton(w.ID, "Send", InputGroupButtonProps{}).Widget
+				replacement := idNewInputGroupButton(w.ID, "Send", InputGroupButtonProps{}).Widget
 				replacement.Parent = w.Parent
 				if err := app.Replace(w.ID, replacement); err != nil {
 					t.Fatal(err)
 				}
 			case "modal":
-				if err := app.AddTree(NewDialog("dialog", DialogProps{HideClose: true}, Button("inside", "Inside")).WithBounds(Rect{W: 100, H: 80})); err != nil {
+				if err := app.AddTree(idNewDialog("dialog", DialogProps{HideClose: true}, idButton("inside", "Inside")).WithBounds(Rect{W: 100, H: 80})); err != nil {
 					t.Fatal(err)
 				}
 				if err := app.OpenOverlay("dialog"); err != nil {

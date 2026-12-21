@@ -81,7 +81,7 @@ func (l *flipLab) section() fluidui.Element {
 	canvas := &fluidui.Widget{ID: "flip-canvas", Kind: fluidui.CustomKind, Flex: &fluidui.FlexStyle{Height: fluidui.Px(220), NoShrink: true}}
 	canvas.Paint = l.paint
 	canvas.OnStep = func(u *fluidui.UI, _ *fluidui.Widget) bool { return l.step(u.AnimationTime) }
-	button := fluidui.Button("flip-swap", "Swap layout").OnClick(func() {
+	button := fluidui.Button("Swap layout").ID("flip-swap").OnClick(func() {
 		l.swap(l.app.ui.AnimationTime)
 		l.app.setStatus("FLIP: the same widgets move to their new layout.")
 	})

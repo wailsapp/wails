@@ -11,7 +11,7 @@ func touchFixture(t *testing.T) (*fluidui.UI, *touchInput, *int) {
 	t.Helper()
 	app := fluidui.NewUI()
 	clicks := new(int)
-	if err := app.AddTree(fluidui.Button("button", "Tap").OnClick(func() { *clicks++ }).WithBounds(fluidui.Rect{X: 10, Y: 10, W: 100, H: 40}), fluidui.Input("input").WithBounds(fluidui.Rect{X: 10, Y: 70, W: 200, H: 32})); err != nil {
+	if err := app.AddTree(fluidui.Button("Tap").ID("button").OnClick(func() { *clicks++ }).WithBounds(fluidui.Rect{X: 10, Y: 10, W: 100, H: 40}), fluidui.Input().ID("input").WithBounds(fluidui.Rect{X: 10, Y: 70, W: 200, H: 32})); err != nil {
 		t.Fatal(err)
 	}
 	return app, &touchInput{}, clicks
@@ -96,7 +96,7 @@ func TestTouchOutAndBackScrollDoesNotActivateButton(t *testing.T) {
 		t.Fatal(err)
 	}
 	clicks := 0
-	button := fluidui.Button("button", "Tap").OnClick(func() { clicks++ }).WithBounds(fluidui.Rect{X: 10, Y: 80, W: 100, H: 40})
+	button := fluidui.Button("Tap").ID("button").OnClick(func() { clicks++ }).WithBounds(fluidui.Rect{X: 10, Y: 80, W: 100, H: 40})
 	button.Widget.Parent = "scroll"
 	if err := app.AddTree(button); err != nil {
 		t.Fatal(err)

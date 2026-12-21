@@ -58,13 +58,13 @@ func checkAvatarGroupNative(t *testing.T, dark bool, scale float64) {
 	}
 	calls := 0
 	members := []fluidui.AvatarMember{{Name: "Ada Lovelace", Fallback: "AL"}, {Name: "Grace Hopper", Fallback: "GH"}, {Name: "Alan Turing", Fallback: "AT"}, {Name: "Katherine Johnson", Fallback: "KJ"}}
-	group := fluidui.NewAvatarGroup("team", fluidui.AvatarGroupProps{Max: 3, OnOverflow: func() { calls++ }}, members...)
+	group := fluidui.NewAvatarGroup(fluidui.AvatarGroupProps{Max: 3, OnOverflow: func() { calls++ }}, members...).ID("team")
 	ring := fluidui.RGB(0xcaa26c)
-	images := fluidui.NewAvatarGroup("images", fluidui.AvatarGroupProps{Layout: fluidui.AvatarGroupRow, Size: 40, Ring: &ring}, fluidui.AvatarMember{Name: "Cover", Image: bitmap, Fit: fluidui.ImageCover}, fluidui.AvatarMember{Name: "Contain", Image: bitmap, Fit: fluidui.ImageContain})
-	custom := fluidui.NewAvatarGroup("ring", fluidui.AvatarGroupProps{Ring: &ring}, members[:2]...)
-	rtl := fluidui.NewDirection("rtl", fluidui.RightToLeft, fluidui.NewAvatarGroup("rtl-team", fluidui.AvatarGroupProps{}, members[:3]...))
-	empty := fluidui.NewAvatarGroup("empty", fluidui.AvatarGroupProps{Label: "Empty team"})
-	root := fluidui.NewFlex("root", fluidui.FlexStyle{Direction: fluidui.Column, AlignItems: fluidui.AlignStart, Gap: 12, Padding: fluidui.Edges{Top: 16, Right: 16, Bottom: 16, Left: 16}, Width: fluidui.Px(320)}, group, images, custom, rtl, empty)
+	images := fluidui.NewAvatarGroup(fluidui.AvatarGroupProps{Layout: fluidui.AvatarGroupRow, Size: 40, Ring: &ring}, fluidui.AvatarMember{Name: "Cover", Image: bitmap, Fit: fluidui.ImageCover}, fluidui.AvatarMember{Name: "Contain", Image: bitmap, Fit: fluidui.ImageContain}).ID("images")
+	custom := fluidui.NewAvatarGroup(fluidui.AvatarGroupProps{Ring: &ring}, members[:2]...).ID("ring")
+	rtl := fluidui.NewDirection(fluidui.RightToLeft, fluidui.NewAvatarGroup(fluidui.AvatarGroupProps{}, members[:3]...).ID("rtl-team")).ID("rtl")
+	empty := fluidui.NewAvatarGroup(fluidui.AvatarGroupProps{Label: "Empty team"}).ID("empty")
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, AlignItems: fluidui.AlignStart, Gap: 12, Padding: fluidui.Edges{Top: 16, Right: 16, Bottom: 16, Left: 16}, Width: fluidui.Px(320)}, group, images, custom, rtl, empty).ID("root")
 	app := fluidui.NewUI()
 	app.SetSkin(borealis.Skin())
 	app.Motion = borealis.Skin().Motion()

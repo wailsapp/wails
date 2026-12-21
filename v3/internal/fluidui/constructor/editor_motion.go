@@ -355,7 +355,7 @@ func (e *Editor) motionField(parent, nodeID, id, label, value, placeholder, suff
 		})
 		e.inspectorDirty, e.motionRefresh = dirty, true
 	})
-	e.numberFields = append(e.numberFields, fluidui.NewNumberInput(id, options))
+	e.numberFields = append(e.numberFields, fluidui.NewNumberInput(options).ID(id))
 }
 
 // setMotion changes a node's motion as one undo step. A motion with nothing left in it

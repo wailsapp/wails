@@ -35,7 +35,7 @@ func NewStatusIcon(id string, tone StatusTone, square bool) fluidui.Element {
 	if square {
 		size = 34
 	}
-	e := fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	e := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		glyph, variant := statusIcon(tone)
 		fill, edge, ink := badgeColors(r.Theme, variant)
 		if tone == StatusSuccess {
@@ -55,7 +55,7 @@ func NewStatusIcon(id string, tone StatusTone, square bool) fluidui.Element {
 			inset = min(b.W, b.H) * .24
 		}
 		drawIcon(r, b.Inset(inset), glyph, ink)
-	}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(size), Height: fluidui.Px(size), NoShrink: true})
+	}).ID(id).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(size), Height: fluidui.Px(size), NoShrink: true})
 	return e
 }
 
@@ -65,8 +65,8 @@ func NewStatus(id, label, detail string, tone StatusTone) fluidui.Element {
 	if detail != "" {
 		children = append(children, NewCaption(id+"::detail", detail))
 	}
-	copy := fluidui.NewFlex(id+"::copy", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Grow: 1, MinWidth: fluidui.Px(0)}, children...)
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter}, NewStatusIcon(id+"::icon", tone, false), copy)
+	copy := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 2, Grow: 1, MinWidth: fluidui.Px(0)}, children...).ID(id + "::copy")
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 12, AlignItems: fluidui.AlignCenter}, NewStatusIcon(id+"::icon", tone, false), copy).ID(id)
 }
 
 type NotificationProps struct {
@@ -80,8 +80,8 @@ func NewNotification(id string, p NotificationProps) fluidui.Element {
 	if p.Avatar != nil {
 		icon = NewAvatar(id+"::avatar", fluidui.AvatarProps{Image: p.Avatar}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(34), Height: fluidui.Px(34), NoShrink: true})
 	}
-	copy := fluidui.NewFlex(id+"::copy", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3, Grow: 1, MinWidth: fluidui.Px(0)},
-		textAt(id+"::title", p.Title, 12, 500, false), textAt(id+"::description", p.Description, 11, 400, true))
+	copy := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 3, Grow: 1, MinWidth: fluidui.Px(0)},
+		textAt(id+"::title", p.Title, 12, 500, false), textAt(id+"::description", p.Description, 11, 400, true)).ID(id + "::copy")
 	time := textAt(id+"::time", p.Time, 10, 400, true).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(40), NoShrink: true})
-	return fluidui.NewFlex(id, fluidui.FlexStyle{Gap: 14, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(44), NoShrink: true}, icon, copy, time)
+	return fluidui.NewFlex(fluidui.FlexStyle{Gap: 14, AlignItems: fluidui.AlignCenter, Height: fluidui.Px(44), NoShrink: true}, icon, copy, time).ID(id)
 }

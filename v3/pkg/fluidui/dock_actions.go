@@ -323,7 +323,7 @@ func (v *dockView) isHeaderControl(w *Widget) bool {
 
 func (v *dockView) menuButton(node string) Element {
 	id := v.controlID(node, "menu")
-	e := Button(id, "").Variant(Ghost).OnClick(func() {
+	e := idButton(id, "").Variant(Ghost).OnClick(func() {
 		group := dockGroup(&v.workspace.layout, node)
 		if group == nil {
 			return
@@ -343,7 +343,7 @@ func (v *dockView) menuButton(node string) Element {
 }
 
 func (v *dockView) pinButton(node, action string) Element {
-	e := Button(v.controlID(node, "pin:"+action), "").Variant(Ghost).OnClick(func() {
+	e := idButton(v.controlID(node, "pin:"+action), "").Variant(Ghost).OnClick(func() {
 		if err := v.runPinned(node, action); err != nil {
 			v.ui.emit(v.root, DockError, err)
 		}

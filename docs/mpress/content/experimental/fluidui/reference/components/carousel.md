@@ -19,12 +19,12 @@ anywhere a window's tree takes one.
 func carouselExample() fluidui.Element {
 	var slides []fluidui.Element
 	for i, title := range []string{"Mountains", "Lakes", "Forests", "Deserts"} {
-		slides = append(slides, fluidui.NewCard(fmt.Sprintf("slide-%d", i), fluidui.CardProps{Title: title, Description: fmt.Sprintf("Photo %d of 4", i+1)},
-			fluidui.NewText(fmt.Sprintf("caption-%d", i), "Drag, use the arrow keys or press a button.", fluidui.TextProps{})))
+		slides = append(slides, fluidui.NewCard(fluidui.CardProps{Title: title, Description: fmt.Sprintf("Photo %d of 4", i+1)},
+			fluidui.NewText("Drag, use the arrow keys or press a button.", fluidui.TextProps{}).ID(fmt.Sprintf("caption-%d", i))).ID(fmt.Sprintf("slide-%d", i)))
 	}
 	// The buttons sit 16px outside the slides, so leave room for them.
-	return fluidui.NewFlex("carousel-example", fluidui.FlexStyle{Padding: fluidui.Edges{Left: 48, Right: 48}},
-		fluidui.NewCarousel("photos", fluidui.CarouselProps{Options: fluidui.CarouselOptions{Loop: true}}, slides...).
+	return fluidui.NewFlex(fluidui.FlexStyle{Padding: fluidui.Edges{Left: 48, Right: 48}},
+		fluidui.NewCarousel(fluidui.CarouselProps{Options: fluidui.CarouselOptions{Loop: true}}, slides...).
 			WithFlex(fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(160)}))
 }
 ```
@@ -34,7 +34,7 @@ func carouselExample() fluidui.Element {
 ### NewCarousel
 
 ```go
-func NewCarousel(id string, props CarouselProps, slides ...Element) Element
+func NewCarousel(props CarouselProps, slides ...Element) Element
 ```
 
 ### CarouselProps

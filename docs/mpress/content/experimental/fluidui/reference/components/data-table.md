@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func dataTableExample() fluidui.Element {
-	status := fluidui.NewText("table-status", "Search, sort or select rows", fluidui.TextProps{})
+	status := fluidui.NewText("Search, sort or select rows", fluidui.TextProps{})
 	customers := []string{"Northwind Traders", "Contoso Ltd", "Fabrikam", "Adventure Works", "Tailspin Toys"}
 	states := []string{"Paid", "Pending", "Overdue"}
 	var rows []fluidui.DataTableRow
@@ -32,8 +32,8 @@ func dataTableExample() fluidui.Element {
 			},
 		})
 	}
-	return fluidui.NewFlex("table-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewDataTable("invoices", fluidui.DataTableOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewDataTable(fluidui.DataTableOptions{
 			Columns: []fluidui.DataTableColumn{
 				{ID: "invoice", Label: "Invoice", Width: 120, Sortable: true},
 				{ID: "customer", Label: "Customer", Width: 180, Sortable: true, Filterable: true},
@@ -63,7 +63,7 @@ func dataTableExample() fluidui.Element {
 ### NewDataTable
 
 ```go
-func NewDataTable(id string, options DataTableOptions) Element
+func NewDataTable(options DataTableOptions) Element
 ```
 
 NewDataTable is a table with filtering, sorting, selection and paging. Options.ID is replaced by id. Use Into to reach its \*DataTable.

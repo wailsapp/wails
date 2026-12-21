@@ -51,7 +51,7 @@ type Sidebar struct {
 }
 
 func (ui *UI) AddSidebar(options SidebarOptions) (*Sidebar, error) {
-	s, err := addMounted[*Sidebar](ui, NewSidebar(options.ID, options))
+	s, err := addMounted[*Sidebar](ui, idNewSidebar(options.ID, options))
 	if err != nil {
 		return nil, err
 	}
@@ -66,7 +66,12 @@ func (ui *UI) AddSidebar(options SidebarOptions) (*Sidebar, error) {
 
 // NewSidebar is collapsible navigation that becomes a sheet on narrow windows.
 // Options.ID is replaced by id. Use Into to reach its *Sidebar.
-func NewSidebar(id string, options SidebarOptions) Element {
+func NewSidebar(options SidebarOptions) Element {
+	return idNewSidebar(placeholderID(), options)
+}
+
+// idNewSidebar is NewSidebar with the ID it is given.
+func idNewSidebar(id string, options SidebarOptions) Element {
 	options.ID = id
 	if options.Width == 0 {
 		options.Width = 256
@@ -109,7 +114,7 @@ func NewSidebar(id string, options SidebarOptions) Element {
 		}
 	}
 	s.expandedWidth = style.Width
-	root := NewFlex(options.ID, style).WithBounds(options.Bounds)
+	root := idNewFlex(options.ID, style).WithBounds(options.Bounds)
 	s.root = root.Widget
 	s.root.surface = sidebarSurface
 	s.root.Parent = options.Parent
@@ -121,27 +126,27 @@ func NewSidebar(id string, options SidebarOptions) Element {
 		r.Fill(bounds, 0, r.Theme.Sidebar)
 		r.Fill(Rect{bounds.X + bounds.W - 1, bounds.Y, 1, bounds.H}, 0, r.Theme.SidebarBorder)
 	}
-	toggle := NewButton(options.ID+"::toggle", "Collapse sidebar", ButtonProps{Variant: Ghost, IconOnly: true,
+	toggle := idNewButton(options.ID+"::toggle", "Collapse sidebar", ButtonProps{Variant: Ghost, IconOnly: true,
 		Icons: IconSlots{Leading: lucide.PanelLeftClose}, OnClick: func() { _ = s.Toggle() }}).
 		WithFlex(FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true, AlignSelf: AlignEnd})
 	s.toggle = toggle.Widget
-	inline := NewFlex(options.ID+"::body", FlexStyle{Direction: Column, Gap: 12, Grow: 1, Basis: Px(0)})
+	inline := idNewFlex(options.ID+"::body", FlexStyle{Direction: Column, Gap: 12, Grow: 1, Basis: Px(0)})
 	s.body = inline.Widget
-	header := FlexColumn(options.ID+"::header", options.Header...).Gap(8).NoShrink()
-	footer := FlexColumn(options.ID+"::footer", options.Footer...).Gap(8).NoShrink()
+	header := idFlexColumn(options.ID+"::header", options.Header...).Gap(8).NoShrink()
+	footer := idFlexColumn(options.ID+"::footer", options.Footer...).Gap(8).NoShrink()
 	s.header, s.footer = header.Widget, footer.Widget
 	header.Widget.Hidden, footer.Widget.Hidden = len(options.Header) == 0, len(options.Footer) == 0
-	nav := FlexColumn(options.ID + "::nav").Gap(4).Fluid()
+	nav := idFlexColumn(options.ID + "::nav").Gap(4).Fluid()
 	for _, item := range s.items {
 		item := item
-		button := Button(options.ID+"::item:"+item.Value, item.Text).Variant(Ghost).Disabled(item.Disabled).OnClick(func() { s.navigate(item.Value) }).Height(Px(36)).NoShrink()
+		button := idButton(options.ID+"::item:"+item.Value, item.Text).Variant(Ghost).Disabled(item.Disabled).OnClick(func() { s.navigate(item.Value) }).Height(Px(36)).NoShrink()
 		s.buttons = append(s.buttons, button.Widget)
 		nav = nav.WithChildren(button)
 	}
-	scroll := ScrollArea(options.ID+"::scroll", nav).WithFlex(FlexStyle{Grow: 1, Basis: Px(0), MinHeight: Px(3)})
+	scroll := idScrollArea(options.ID+"::scroll", nav).WithFlex(FlexStyle{Grow: 1, Basis: Px(0), MinHeight: Px(3)})
 	s.scroll = scroll.Widget
 	inline = inline.WithChildren(header, scroll, footer)
-	sheet := Sheet(options.ID + "::sheet").Edge(SheetLeft).Extent(options.Width).OnOpenChange(func(bool) { s.emitChange() }).built()
+	sheet := idSheet(options.ID + "::sheet").Edge(SheetLeft).Extent(options.Width).OnOpenChange(func(bool) { s.emitChange() }).built()
 	s.sheet = sheet.Widget
 	s.sheet.surface = sidebarSurface
 	s.root.component = &componentHooks{

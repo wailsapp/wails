@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func chartExample() fluidui.Element {
-	status := fluidui.NewText("chart-status", "Choose a point or bar", fluidui.TextProps{})
-	return fluidui.NewFlex("chart-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewChart("visits", fluidui.ChartProps{
+	status := fluidui.NewText("Choose a point or bar", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewChart(fluidui.ChartProps{
 			Options: fluidui.ChartOptions{
 				Type:   fluidui.ChartBar,
 				Title:  "Visits per month",
@@ -42,7 +42,7 @@ func chartExample() fluidui.Element {
 ### NewChart
 
 ```go
-func NewChart(id string, props ChartProps) Element
+func NewChart(props ChartProps) Element
 ```
 
 NewChart owns a copy of the dataset and renders native GPU chart geometry.

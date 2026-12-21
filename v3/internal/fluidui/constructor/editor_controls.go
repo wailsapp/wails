@@ -145,11 +145,11 @@ func (e *Editor) numberWidgets(parent, id string, spec viewdoc.PropertySpec, tex
 	}
 	var field *fluidui.NumberInput
 	if !hasSlider(spec) {
-		e.numberFields = append(e.numberFields, fluidui.NewNumberInput(id, options))
+		e.numberFields = append(e.numberFields, fluidui.NewNumberInput(options).ID(id))
 		return []*fluidui.Widget{label, container}
 	}
 	options.Flex = &fluidui.FlexStyle{Width: fluidui.Px(sliderField), Height: fluidui.Px(32), NoShrink: true}
-	e.numberFields = append(e.numberFields, fluidui.NewNumberInput(id, options).Into(&field))
+	e.numberFields = append(e.numberFields, fluidui.NewNumberInput(options).ID(id).Into(&field))
 	pending := ""
 	slider := &fluidui.Widget{ID: sliderID, Parent: row, Kind: fluidui.SliderKind, Value: value.Number, Min: *spec.Min, Max: *spec.Max, Step: options.Step, Tooltip: spec.Label, Disabled: locked,
 		Flex: &fluidui.FlexStyle{Grow: 1, Height: fluidui.Px(24)}}

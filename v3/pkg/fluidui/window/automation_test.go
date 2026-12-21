@@ -184,16 +184,16 @@ func TestAGoBuiltWindowIsDrivenOverMCP(t *testing.T) {
 	saved := fluidui.NewProperty("")
 	title := fluidui.NewProperty("").Named("title")
 	view, err := newContentView(func() fluidui.Element {
-		secret := fluidui.Input("secret").BindValue(fluidui.NewProperty("hidden"))
+		secret := fluidui.Input().ID("secret").BindValue(fluidui.NewProperty("hidden"))
 		secret.Widget.Password = true
-		return fluidui.FlexColumn("root",
-			fluidui.Input("title-input").BindValue(title),
-			fluidui.Button("save", "Save").DoWith(fluidui.With[string](title, func(value string) error {
+		return fluidui.FlexColumn(
+			fluidui.Input().ID("title-input").BindValue(title),
+			fluidui.Button("Save").ID("save").DoWith(fluidui.With[string](title, func(value string) error {
 				saved.Set(value)
 				return nil
 			})),
 			secret,
-		).Padding(16).Gap(8)
+		).ID("root").Padding(16).Gap(8)
 	}, collect(nil))
 	if err != nil {
 		t.Fatal(err)

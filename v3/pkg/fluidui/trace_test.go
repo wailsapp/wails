@@ -45,8 +45,8 @@ func awaitActionEnd(t *testing.T, r *viewtrace.Recorder, name string) viewtrace.
 func TestAGoBuiltUIIsRecorded(t *testing.T) {
 	r := recordingRun(t)
 	title := NewProperty("Ada")
-	view := mountTree(t, Input("title").BindValue(title), Text("copy", "").BindText(title),
-		Button("save", "Save").DoWith(With(title, func(string) error { return errors.New("no disk") })))
+	view := mountTree(t, idInput("title").BindValue(title), idText("copy", "").BindText(title),
+		idButton("save", "Save").DoWith(With(title, func(string) error { return errors.New("no disk") })))
 	view.Dispatch(Event{Type: Change, ID: "title", Value: "Lin"})
 	view.Dispatch(Event{Type: Click, ID: "save"})
 	end := awaitActionEnd(t, r, "save")
@@ -86,7 +86,7 @@ func TestAGoBuiltUIIsRecorded(t *testing.T) {
 
 func TestASuccessHasNoOut(t *testing.T) {
 	r := recordingRun(t)
-	view := mountTree(t, Button("save", "Save").Do(func() error { return nil }))
+	view := mountTree(t, idButton("save", "Save").Do(func() error { return nil }))
 	view.Dispatch(Event{Type: Click, ID: "save"})
 	if end := awaitActionEnd(t, r, "save"); end.Out != nil || end.Error != "" {
 		t.Fatalf("%+v", end)
@@ -100,7 +100,7 @@ func TestASecretArgumentStaysSecret(t *testing.T) {
 	r := recordingRun(t)
 	token := NewProperty("hunter2").Named("token")
 	token.MarkSecret()
-	view := mountTree(t, Button("save", "Save").DoWith(With(token, func(value string) error { return errors.New("bad token " + value) })))
+	view := mountTree(t, idButton("save", "Save").DoWith(With(token, func(value string) error { return errors.New("bad token " + value) })))
 	view.Dispatch(Event{Type: Click, ID: "save"})
 	end := awaitActionEnd(t, r, "save")
 	start := held(r, viewtrace.KindAction)[0]
@@ -124,7 +124,7 @@ func TestAPanicWithASecretArgumentStaysSecret(t *testing.T) {
 func TestMarkSecretLaterScrubsArguments(t *testing.T) {
 	r := recordingRun(t)
 	token := NewProperty("hunter2").Named("token")
-	view := mountTree(t, Button("save", "Save").DoWith(With(token, func(string) error { return nil })))
+	view := mountTree(t, idButton("save", "Save").DoWith(With(token, func(string) error { return nil })))
 	view.Dispatch(Event{Type: Click, ID: "save"})
 	awaitActionEnd(t, r, "save")
 	if start := held(r, viewtrace.KindAction)[0]; start.In == nil {
@@ -139,7 +139,7 @@ func TestMarkSecretLaterScrubsArguments(t *testing.T) {
 func TestAPasswordIsSecretOnceBound(t *testing.T) {
 	r := recordingRun(t)
 	password := NewProperty("")
-	field := Input("pass")
+	field := idInput("pass")
 	field.Widget.Password = true
 	view := mountTree(t, field.BindValue(password))
 	view.Dispatch(Event{Type: Change, ID: "pass", Value: "hunter2"})
@@ -159,7 +159,7 @@ func TestAMappedRefKeepsItsCauseAndName(t *testing.T) {
 	type mode string
 	r := recordingRun(t)
 	property := NewProperty(mode("a")).Named("mode")
-	view := mountTree(t, Input("mode").BindValue(Mapped[mode, string](property, func(m mode) string { return string(m) }, func(s string) mode { return mode(s) })))
+	view := mountTree(t, idInput("mode").BindValue(Mapped[mode, string](property, func(m mode) string { return string(m) }, func(s string) mode { return mode(s) })))
 	view.Dispatch(Event{Type: Change, ID: "mode", Value: "b"})
 	view.Flush()
 	changes := held(r, viewtrace.KindProperty)
@@ -173,7 +173,7 @@ func TestAMappedRefKeepsItsCauseAndName(t *testing.T) {
 
 func TestStagingATreeRecordsNothing(t *testing.T) {
 	r := recordingRun(t)
-	view := mountTree(t, FlexColumn("box", Input("title")))
+	view := mountTree(t, idFlexColumn("box", idInput("title")))
 	if err := view.Replace("box", &Widget{ID: "box", Kind: FlexKind}); err != nil {
 		t.Fatal(err)
 	}
@@ -185,7 +185,7 @@ func TestStagingATreeRecordsNothing(t *testing.T) {
 func TestAFocusedFieldIsRecordedAsWaiting(t *testing.T) {
 	r := recordingRun(t)
 	title := NewProperty("a")
-	view := mountTree(t, Input("title").BindValue(title))
+	view := mountTree(t, idInput("title").BindValue(title))
 	if err := view.Focus("title"); err != nil {
 		t.Fatal(err)
 	}
@@ -199,7 +199,7 @@ func TestAFocusedFieldIsRecordedAsWaiting(t *testing.T) {
 func TestEveryChangeReachesTheRecordWhenRecording(t *testing.T) {
 	r := recordingRun(t)
 	title := NewProperty("a")
-	view := mountTree(t, Input("title").BindValue(title))
+	view := mountTree(t, idInput("title").BindValue(title))
 	title.Set("b")
 	title.Set("c")
 	view.Flush()
@@ -216,7 +216,7 @@ func TestAGoBuiltUIReachesTheFile(t *testing.T) {
 	t.Cleanup(session.Close) // the file goes before its folder does
 	t.Cleanup(viewtrace.Use(session))
 	title := NewProperty("a")
-	view := mountTree(t, Input("title").BindValue(title))
+	view := mountTree(t, idInput("title").BindValue(title))
 	view.Dispatch(Event{Type: Change, ID: "title", Value: "from the user"})
 	deadline := time.Now().Add(patience)
 	for time.Now().Before(deadline) {
@@ -230,7 +230,7 @@ func TestAGoBuiltUIReachesTheFile(t *testing.T) {
 
 func TestOffCostsNothing(t *testing.T) {
 	t.Cleanup(viewtrace.Use(nil))
-	view := mountTree(t, Input("plain"))
+	view := mountTree(t, idInput("plain"))
 	event := Event{Type: Change, ID: "plain", Value: "text"}
 	if got := testing.AllocsPerRun(1000, func() { view.Dispatch(event) }); got != 0 {
 		t.Fatalf("delivering an event costs %v allocations", got)
@@ -249,7 +249,7 @@ func TestOffCostsNothing(t *testing.T) {
 func TestAFailureInTheRecorderStaysThere(t *testing.T) {
 	session := viewtrace.NewSession(8)
 	t.Cleanup(viewtrace.Use(session))
-	view := mountTree(t, Input("title"))
+	view := mountTree(t, idInput("title"))
 	view.NameEvents("source", func(Event) (EventName, bool) { panic("a bad namer") })
 	view.Dispatch(Event{Type: Change, ID: "title", Value: "x"})
 	if got := session.Recorder.Since(0, 0).Failed; got != 1 {
@@ -262,7 +262,7 @@ func TestAFailedKeepIsInTheRecordingWithItsCause(t *testing.T) {
 	title := NewProperty("a").Named("title")
 	failure := errors.New("disk full")
 	Keep[string](title, func(string) error { return failure })
-	view := mountTree(t, Input("field").BindValue(title))
+	view := mountTree(t, idInput("field").BindValue(title))
 	reported := make(chan *ActionError, 1)
 	view.OnActionError = func(err *ActionError) bool {
 		reported <- err
@@ -314,7 +314,7 @@ func TestAFieldIsRecordedUnderItsOwnNameAndLeavesTheWholeAlone(t *testing.T) {
 	whole := NewProperty(tracedComputer{Name: "studio-mac"})
 	sleep := FieldOf(whole, func(c *tracedComputer) *bool { return &c.PreventSleep })
 	volume := FieldOf(whole, func(c *tracedComputer) *float64 { return &c.Prefs.Volume })
-	view := mountTree(t, NewSwitch("prevent-sleep-switch", SwitchProps{}).BindChecked(sleep), NewSlider("volume", SliderProps{}).BindNumber(volume))
+	view := mountTree(t, idNewSwitch("prevent-sleep-switch", SwitchProps{}).BindChecked(sleep), idNewSlider("volume", SliderProps{}).BindNumber(volume))
 	if got := whole.labelled(); got != "tracedComputer" {
 		t.Fatalf("the whole is named %q, not after a control", got)
 	}
@@ -344,7 +344,7 @@ func TestANamedWholeKeepsItsNameForItsFields(t *testing.T) {
 	recordingRun(t)
 	whole := NewProperty(tracedComputer{}).Named("computers")
 	sleep := FieldOf(whole, func(c *tracedComputer) *bool { return &c.PreventSleep })
-	mountTree(t, NewSwitch("s", SwitchProps{}).BindChecked(sleep))
+	mountTree(t, idNewSwitch("s", SwitchProps{}).BindChecked(sleep))
 	if whole.labelled() != "computers" || recordingOf(sleep).labelled() != "computers.PreventSleep" {
 		t.Fatalf("whole %q, field %q", whole.labelled(), recordingOf(sleep).labelled())
 	}

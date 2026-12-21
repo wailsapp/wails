@@ -42,7 +42,7 @@ func main() {
 		Name: "Notes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", Width: 900, Height: 600,
 		Content: window.Content(notes, window.Theme(brand)),
 	})
@@ -117,8 +117,8 @@ func content() fluidui.Element {
 		Transition: animations.TweenTransition(.3, animations.EaseOut),
 	}
 	fill := fluidui.Paint{Color: color.NRGBA{R: 82, G: 104, B: 232, A: 255}}
-	return fluidui.FlexColumn("root",
-		fluidui.Card("tile", fluidui.Text("label", "Hello").Weight(600)).
+	return fluidui.FlexColumn(
+		fluidui.Card(fluidui.Text("Hello").Weight(600)).ID("tile").
 			WithSurface(fluidui.SurfaceStyle{Radius: 14, Fill: fill}).Width(fluidui.Px(200)).
 			WithMotion(spec).BindVisible(shown).
 			WithMorphStates(fluidui.MorphStates{
@@ -131,8 +131,8 @@ func content() fluidui.Element {
 					},
 				},
 			}).BindMorphState(look),
-		fluidui.Button("toggle", "Show or hide").OnClick(func() { shown.Set(!shown.Get()) }),
-		fluidui.Button("morph", "Morph").Variant(fluidui.Outline).OnClick(func() {
+		fluidui.Button("Show or hide").OnClick(func() { shown.Set(!shown.Get()) }),
+		fluidui.Button("Morph").Variant(fluidui.Outline).OnClick(func() {
 			look.Set(map[string]string{"small": "large", "large": "small"}[look.Get()])
 		}),
 	).Padding(24).Gap(12)
@@ -143,7 +143,7 @@ func main() {
 		Name: "Motion",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Motion", Width: 480, Height: 340,
 		Content: window.Content(content),
 	})

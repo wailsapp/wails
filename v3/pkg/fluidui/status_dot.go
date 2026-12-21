@@ -36,7 +36,7 @@ const statusDotPeriod = 1.6
 
 // AddStatusDot is NewStatusDot followed by AddTree.
 func (ui *UI) AddStatusDot(id string, props StatusDotProps) (*StatusDot, error) {
-	return addMounted[*StatusDot](ui, NewStatusDot(id, props))
+	return addMounted[*StatusDot](ui, idNewStatusDot(id, props))
 }
 
 // NewStatusDot is an 8px round indicator coloured by props.Tone. It centres
@@ -44,14 +44,19 @@ func (ui *UI) AddStatusDot(id string, props StatusDotProps) (*StatusDot, error) 
 // *StatusDot.
 //
 //	var agent *fluidui.StatusDot
-//	fluidui.FlexRow("agent",
-//		fluidui.NewStatusDot("agent-state", fluidui.StatusDotProps{Tone: fluidui.ToneWarning, Pulse: true, Label: "Running"}).Into(&agent),
-//		fluidui.Text("agent-name", "Claude Code"),
+//	fluidui.FlexRow(
+//		fluidui.NewStatusDot(fluidui.StatusDotProps{Tone: fluidui.ToneWarning, Pulse: true, Label: "Running"}).Into(&agent),
+//		fluidui.Text("Claude Code"),
 //	).Gap(8)
 //	// when it finishes
 //	agent.SetPulse(false)
 //	agent.SetTone(fluidui.ToneSuccess)
-func NewStatusDot(id string, props StatusDotProps) Element {
+func NewStatusDot(props StatusDotProps) Element {
+	return idNewStatusDot(placeholderID(), props)
+}
+
+// idNewStatusDot is NewStatusDot with the ID it is given.
+func idNewStatusDot(id string, props StatusDotProps) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("status dot requires an ID"))
 	}

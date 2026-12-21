@@ -138,7 +138,12 @@ func (c CustomElementContext) ReducedMotion() bool { return !c.valid() || c.ui.R
 // paint, input and removal. Add with UI.AddTree; nil (including typed nil) is a
 // registration error. Do not replace its Kind, PaintControl or lifecycle hooks.
 // NewCustom remains the simpler paint-only decoration constructor.
-func NewCustomElement(id string, element CustomElement, options CustomElementOptions) Element {
+func NewCustomElement(element CustomElement, options CustomElementOptions) Element {
+	return idNewCustomElement(placeholderID(), element, options)
+}
+
+// idNewCustomElement is NewCustomElement with the ID it is given.
+func idNewCustomElement(id string, element CustomElement, options CustomElementOptions) Element {
 	if nilCustomElement(element) {
 		return Element{Widget: &Widget{ID: id, Kind: CustomKind}, err: fmt.Errorf("custom element %q has a nil implementation", id)}
 	}

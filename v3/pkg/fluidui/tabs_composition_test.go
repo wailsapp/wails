@@ -10,11 +10,11 @@ func TestTypedTabsManualOrientationAndRTL(t *testing.T) {
 			orientation, next = TabsVertical, KeyDown
 		}
 		var values []string
-		tabs := NewTabs("tabs", TabsProps{Orientation: orientation, ActivationMode: TabsManual,
+		tabs := idNewTabs("tabs", TabsProps{Orientation: orientation, ActivationMode: TabsManual,
 			Items:    []TabItem{{Value: "a", Text: "First"}, {Value: "disabled", Text: "Disabled", Disabled: true}, {Value: "b", Text: "Last"}},
 			OnChange: func(value string) { values = append(values, value) },
 		})
-		if err := ui.AddTree(NewDirection("rtl", RightToLeft, tabs).WithBounds(Rect{W: 500, H: 300})); err != nil {
+		if err := ui.AddTree(idNewDirection("rtl", RightToLeft, tabs).WithBounds(Rect{W: 500, H: 300})); err != nil {
 			t.Fatal(err)
 		}
 		if err := ui.Focus("tabs::tab:a"); err != nil {
@@ -33,9 +33,9 @@ func TestTypedTabsManualOrientationAndRTL(t *testing.T) {
 
 func TestTypedTabsValidationDoesNotMutateOptions(t *testing.T) {
 	ui := NewUI()
-	tabs := NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: "A"}}})
+	tabs := idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: "A"}}})
 	original := *tabs.Widget.Tabs
-	if err := ui.AddTree(tabs, Button("tabs", "Duplicate")); err == nil {
+	if err := ui.AddTree(tabs, idButton("tabs", "Duplicate")); err == nil {
 		t.Fatal("duplicate accepted")
 	}
 	if *tabs.Widget.Tabs != original || len(ui.widgets) != 0 {

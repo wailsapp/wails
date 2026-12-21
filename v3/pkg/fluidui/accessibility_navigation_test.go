@@ -16,11 +16,11 @@ func navigationFixture(t *testing.T, kind Kind, multiple bool) (*UI, *Widget, *[
 	var root Element
 	switch kind {
 	case BreadcrumbKind:
-		root = NewBreadcrumb("nav", BreadcrumbProps{Items: []BreadcrumbItem{{Value: "a", Text: "Home"}, {Value: "b", Text: "Workspace"}, {Value: "c", Text: "Current", Current: true}}, OnNavigate: func(value string) { calls = append(calls, value) }})
+		root = idNewBreadcrumb("nav", BreadcrumbProps{Items: []BreadcrumbItem{{Value: "a", Text: "Home"}, {Value: "b", Text: "Workspace"}, {Value: "c", Text: "Current", Current: true}}, OnNavigate: func(value string) { calls = append(calls, value) }})
 	case PaginationKind:
-		root = NewPagination("nav", PaginationProps{Pages: 3, Page: 1, OnChange: func(value int) { calls = append(calls, strconv.Itoa(value)) }})
+		root = idNewPagination("nav", PaginationProps{Pages: 3, Page: 1, OnChange: func(value int) { calls = append(calls, strconv.Itoa(value)) }})
 	case ToggleGroupKind:
-		root = NewToggleGroup("nav", ToggleGroupProps{Options: []Choice{{Value: "a", Text: "Bold"}, {Value: "b", Text: "Italic"}, {Value: "c", Text: "Underline", Disabled: true}}, Values: []string{"a"}, Multiple: multiple, OnChange: func(value []string) { calls = append(calls, strings.Join(value, ",")) }})
+		root = idNewToggleGroup("nav", ToggleGroupProps{Options: []Choice{{Value: "a", Text: "Bold"}, {Value: "b", Text: "Italic"}, {Value: "c", Text: "Underline", Disabled: true}}, Values: []string{"a"}, Multiple: multiple, OnChange: func(value []string) { calls = append(calls, strings.Join(value, ",")) }})
 	}
 	ui := NewUI()
 	r, err := newTestRenderer(360, 160, 1, NeutralLight())
@@ -29,7 +29,7 @@ func navigationFixture(t *testing.T, kind Kind, multiple bool) (*UI, *Widget, *[
 	}
 	t.Cleanup(r.Close)
 	ui.MeasureWidget = r.MeasureWidget
-	if err := ui.AddTree(FlexColumn("container", root, Button("after", "After"))); err != nil {
+	if err := ui.AddTree(idFlexColumn("container", root, idButton("after", "After"))); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 360, 160)

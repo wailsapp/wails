@@ -435,7 +435,7 @@ func (b *widgetCompiler) page(_ *Node, w *fluidui.Widget, p Props) string {
 
 // card is fluidui.NewCard, with a title and description that wrap.
 func (b *widgetCompiler) card(n *Node, w *fluidui.Widget, p Props) string {
-	b.adopt(w, fluidui.NewCard(w.ID, fluidui.CardProps{Layout: w.Flex}))
+	b.adopt(w, fluidui.NewCard(fluidui.CardProps{Layout: w.Flex}).ID(w.ID))
 	return b.titled(n, w, p)
 }
 
@@ -460,7 +460,7 @@ func (b *widgetCompiler) overlayPanel(n *Node, w *fluidui.Widget, p Props) strin
 
 func (b *widgetCompiler) emptyState(_ *Node, w *fluidui.Widget, p Props) string {
 	message := b.part(w, "message", fluidui.EmptyKind, "", 180)
-	b.adopt(message, fluidui.NewEmpty(message.ID, p.str("title"), fluidui.EmptyProps{Description: p.str("description")}))
+	b.adopt(message, fluidui.NewEmpty(p.str("title"), fluidui.EmptyProps{Description: p.str("description")}).ID(message.ID))
 	message.Icons.Leading = renderIcon(p.str("icon"))
 	w.Flex.AlignItems = fluidui.AlignCenter
 	return w.ID
@@ -484,7 +484,7 @@ func (b *widgetCompiler) collapsible(_ *Node, w *fluidui.Widget, p Props) string
 	w.Open = b.design || p.flag("open")
 	b.accordionGroup(w, p.str("group"))
 	header := b.part(w, "trigger", fluidui.ButtonKind, "", 40)
-	b.adopt(header, fluidui.NewButton(header.ID, p.str("title"), fluidui.ButtonProps{Variant: fluidui.Ghost, Trigger: w.ID, Icons: fluidui.IconSlots{Trailing: lucide.ChevronDown}}))
+	b.adopt(header, fluidui.NewButton(p.str("title"), fluidui.ButtonProps{Variant: fluidui.Ghost, Trigger: w.ID, Icons: fluidui.IconSlots{Trailing: lucide.ChevronDown}}).ID(header.ID))
 	header.Flex.AlignSelf = fluidui.AlignStart
 	body := b.part(w, "content", fluidui.CollapsibleContentKind, "", 0)
 	body.Flex.Height = fluidui.Length{}
@@ -763,7 +763,7 @@ func (b *widgetCompiler) text(n *Node, w *fluidui.Widget, p Props) {
 // link is a button: it takes focus, activates from the keyboard and shows its
 // pointer, which painted text cannot.
 func (b *widgetCompiler) link(_ *Node, w *fluidui.Widget, p Props) {
-	b.adopt(w, fluidui.NewButton(w.ID, p.str("text"), fluidui.ButtonProps{Variant: fluidui.Link}))
+	b.adopt(w, fluidui.NewButton(p.str("text"), fluidui.ButtonProps{Variant: fluidui.Link}).ID(w.ID))
 	w.Tooltip = p.str("href")
 	w.Flex.Height = fluidui.Px(fluidui.TextLineHeight(14))
 	w.Flex.AlignSelf = fluidui.AlignStart
@@ -771,7 +771,7 @@ func (b *widgetCompiler) link(_ *Node, w *fluidui.Widget, p Props) {
 
 func (b *widgetCompiler) badge(_ *Node, w *fluidui.Widget, p Props) {
 	look, tone := badgeLook(p.str("variant"))
-	b.adopt(w, fluidui.NewBadge(w.ID, p.str("text"), look).Tone(tone))
+	b.adopt(w, fluidui.NewBadge(p.str("text"), look).ID(w.ID).Tone(tone))
 	w.Flex.Height = fluidui.Px(24)
 	if p.str("size") == "sm" {
 		w.Flex.Height = fluidui.Px(20)
@@ -936,7 +936,7 @@ func (b *widgetCompiler) configureInput(n *Node, control *fluidui.Widget, p Prop
 		if n.Type == "iconbutton" {
 			label = ""
 		}
-		b.adopt(control, fluidui.NewButton(control.ID, label, fluidui.ButtonProps{Variant: variant(p.str("variant")), Icons: fluidui.IconSlots{Leading: renderIcon(p.str("icon"))}}))
+		b.adopt(control, fluidui.NewButton(label, fluidui.ButtonProps{Variant: variant(p.str("variant")), Icons: fluidui.IconSlots{Leading: renderIcon(p.str("icon"))}}).ID(control.ID))
 		control.Flex.Height = fluidui.Px(controlSize(p.str("size"), b.metrics().ButtonHeight))
 		if !p.flag("fullWidth") {
 			control.Flex.AlignSelf = fluidui.AlignStart
@@ -946,17 +946,17 @@ func (b *widgetCompiler) configureInput(n *Node, control *fluidui.Widget, p Prop
 			control.Flex.Width = control.Flex.Height
 		}
 	case "input", "search":
-		b.adopt(control, fluidui.NewInput(control.ID, text))
+		b.adopt(control, fluidui.NewInput(text).ID(control.ID))
 	case "checkbox":
-		b.adopt(control, fluidui.NewCheckbox(control.ID, fluidui.CheckboxProps{Checked: p.flag("checked")}))
+		b.adopt(control, fluidui.NewCheckbox(fluidui.CheckboxProps{Checked: p.flag("checked")}).ID(control.ID))
 		size := skinSize(b.metrics().CheckboxSize, 16)
 		control.Flex.Width, control.Flex.Height = fluidui.Px(size), fluidui.Px(size)
 	case "switch":
-		b.adopt(control, fluidui.NewSwitch(control.ID, fluidui.SwitchProps{Checked: p.flag("checked")}))
+		b.adopt(control, fluidui.NewSwitch(fluidui.SwitchProps{Checked: p.flag("checked")}).ID(control.ID))
 		control.Flex.Width = fluidui.Px(skinSize(b.metrics().SwitchWidth, 32))
 		control.Flex.Height = fluidui.Px(skinSize(b.metrics().SwitchHeight, 19))
 	case "textarea":
-		b.adopt(control, fluidui.NewTextarea(control.ID, text))
+		b.adopt(control, fluidui.NewTextarea(text).ID(control.ID))
 		height := skinSize(b.metrics().TextareaHeight, 98)
 		if rows := p.num("rows", 0); rows > 0 {
 			height = max(64, rows*20+18)
@@ -972,7 +972,7 @@ func (b *widgetCompiler) configureInput(n *Node, control *fluidui.Widget, p Prop
 			step = 1
 			b.issueOn(n, "step", "Slider step must be positive")
 		}
-		b.adopt(control, fluidui.NewSlider(control.ID, fluidui.SliderProps{Value: p.num("value", 50), Min: lowest, Max: highest, Step: step}))
+		b.adopt(control, fluidui.NewSlider(fluidui.SliderProps{Value: p.num("value", 50), Min: lowest, Max: highest, Step: step}).ID(control.ID))
 		control.Flex.Height = fluidui.Px(skinSize(b.metrics().SliderHeight, 20))
 		if p.flag("showValue") {
 			format := sliderFormat(control.Step)
@@ -993,7 +993,7 @@ func (b *widgetCompiler) configureInput(n *Node, control *fluidui.Widget, p Prop
 		}
 		if p.str("mode") != "" && p.str("mode") != "date" {
 			text.Placeholder = "HH:MM"
-			b.adopt(control, fluidui.NewInput(control.ID, text))
+			b.adopt(control, fluidui.NewInput(text).ID(control.ID))
 			break
 		}
 		options := fluidui.DatePickerOptions{}
@@ -1001,7 +1001,7 @@ func (b *widgetCompiler) configureInput(n *Node, control *fluidui.Widget, p Prop
 			options.Calendar.Selected = []time.Time{date}
 		}
 		options.Calendar.MinDate, options.Calendar.MaxDate = b.dateProp(n, p, "min"), b.dateProp(n, p, "max")
-		b.adopt(control, fluidui.NewDatePicker(control.ID, fluidui.DatePickerProps{Options: options, Placeholder: text.Placeholder}))
+		b.adopt(control, fluidui.NewDatePicker(fluidui.DatePickerProps{Options: options, Placeholder: text.Placeholder}).ID(control.ID))
 		control.Text = text.Value
 	}
 	control.ReadOnly = p.flag("readonly")
@@ -1023,13 +1023,13 @@ func (b *widgetCompiler) selectControl(n *Node, w *fluidui.Widget, p Props) {
 		w = control
 	}
 	if n.Type == "dropdown" {
-		b.adopt(w, fluidui.NewDropdownMenu(w.ID, p.str("label"), fluidui.DropdownMenuProps{Options: selectOptions(n.Type, p.list("items")), Variant: variant(p.str("variant"))}))
+		b.adopt(w, fluidui.NewDropdownMenu(p.str("label"), fluidui.DropdownMenuProps{Options: selectOptions(n.Type, p.list("items")), Variant: variant(p.str("variant"))}).ID(w.ID))
 		w.Flex.Height = fluidui.Px(controlSize(p.str("size"), b.metrics().ButtonHeight))
 		w.Flex.AlignSelf = fluidui.AlignStart
 		w.Icons.Leading = renderIcon(p.str("icon"))
 		w.Icons.Trailing = lucide.ChevronDown
 	} else {
-		b.adopt(w, fluidui.NewSelect(w.ID, fluidui.SelectProps{Value: p.str("value"), Placeholder: p.str("placeholder"), Options: selectOptions(n.Type, p.list("options"))}))
+		b.adopt(w, fluidui.NewSelect(fluidui.SelectProps{Value: p.str("value"), Placeholder: p.str("placeholder"), Options: selectOptions(n.Type, p.list("options"))}).ID(w.ID))
 		w.Flex.Height = fluidui.Px(skinSize(b.metrics().ControlHeight, 36))
 	}
 	w.Choice = p.str("value")
@@ -1173,7 +1173,7 @@ func (b *widgetCompiler) icon(_ *Node, w *fluidui.Widget, p Props) {
 			ink.Color = paintColor(value) // a theme token is read as the icon draws
 		}
 	}
-	b.adopt(w, fluidui.NewIcon(w.ID, renderIcon(p.str("name")), ink))
+	b.adopt(w, fluidui.NewIcon(renderIcon(p.str("name")), ink).ID(w.ID))
 	size := p.num("size", 20)
 	w.Flex.Width = fluidui.Px(size)
 	w.Flex.Height = fluidui.Px(size)
@@ -1187,14 +1187,14 @@ func (b *widgetCompiler) avatar(n *Node, w *fluidui.Widget, p Props) {
 	} else {
 		look.Image = b.imageAsset(n, "src", p.str("src"))
 	}
-	b.adopt(w, fluidui.NewAvatar(w.ID, look))
+	b.adopt(w, fluidui.NewAvatar(look).ID(w.ID))
 	w.Flex.Width = fluidui.Px(p.num("size", 40))
 	w.Flex.Height = w.Flex.Width
 	w.Flex.AlignSelf = fluidui.AlignStart
 }
 
 func (b *widgetCompiler) spinner(_ *Node, w *fluidui.Widget, p Props) {
-	b.adopt(w, fluidui.NewSpinner(w.ID))
+	b.adopt(w, fluidui.NewSpinner().ID(w.ID))
 	w.Flex.Width = fluidui.Px(p.num("size", 24))
 	w.Flex.Height = w.Flex.Width
 	w.Flex.AlignSelf = fluidui.AlignStart
@@ -1226,7 +1226,7 @@ func (b *widgetCompiler) progress(w *fluidui.Widget, p Props) {
 			b.valueReadout(head, control.ID, "100%", func(value float64) string { return fmt.Sprintf("%.0f%%", value*100) })
 		}
 	}
-	b.adopt(control, fluidui.NewProgress(control.ID, p.num("value", 40)/max(1, p.num("max", 100))))
+	b.adopt(control, fluidui.NewProgress(p.num("value", 40)/max(1, p.num("max", 100))).ID(control.ID))
 	control.Flex.Height = fluidui.Px(8)
 	if indeterminate {
 		control.Indeterminate = true
@@ -1244,7 +1244,7 @@ func (b *widgetCompiler) progress(w *fluidui.Widget, p Props) {
 
 func (b *widgetCompiler) divider(n *Node, w *fluidui.Widget, p Props) {
 	if p.str("orientation") == "vertical" {
-		b.adopt(w, fluidui.NewSeparator(w.ID))
+		b.adopt(w, fluidui.NewSeparator().ID(w.ID))
 		w.Flex.Width = fluidui.Px(1)
 		w.Flex.Height = fluidui.Px(24)
 		if p.str("label") != "" {
@@ -1254,7 +1254,7 @@ func (b *widgetCompiler) divider(n *Node, w *fluidui.Widget, p Props) {
 	}
 	label := p.str("label")
 	if label == "" {
-		b.adopt(w, fluidui.NewSeparator(w.ID))
+		b.adopt(w, fluidui.NewSeparator().ID(w.ID))
 		w.Flex.Height = fluidui.Px(1)
 		return
 	}
@@ -1296,7 +1296,7 @@ func (b *widgetCompiler) alert(w *fluidui.Widget, p Props) {
 			}
 		}
 	}
-	b.adopt(control, fluidui.NewAlert(control.ID, p.str("title"), fluidui.AlertProps{Description: p.str("message")}))
+	b.adopt(control, fluidui.NewAlert(p.str("title"), fluidui.AlertProps{Description: p.str("message")}).ID(control.ID))
 	control.Icons.Leading = lucide.Info
 	switch p.str("variant") {
 	case "danger":
@@ -1330,17 +1330,17 @@ func (b *widgetCompiler) image(n *Node, w *fluidui.Widget, p Props) {
 		// The picture changes, so the image is the placeholder's size whatever it
 		// shows, unless the style says otherwise: a new picture moves nothing.
 		look.Source = p.str("src")
-		b.adopt(w, fluidui.NewImage(w.ID, look))
+		b.adopt(w, fluidui.NewImage(look).ID(w.ID))
 		w.Text = label
 		w.Flex.Height = fluidui.Px(160)
 		return
 	}
 	if look.Image = b.imageAsset(n, "src", p.str("src")); look.Image != nil {
-		b.adopt(w, fluidui.NewImage(w.ID, look))
+		b.adopt(w, fluidui.NewImage(look).ID(w.ID))
 		return
 	}
 	// The same placeholder as fluidui.Image's without its picture: the label only where it fits.
-	b.adopt(w, fluidui.NewCustom(w.ID, func(r *fluidui.Renderer, bounds fluidui.Rect) {
+	b.adopt(w, fluidui.NewCustom(func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		r.Fill(bounds, min(8, bounds.W/2, bounds.H/2), r.Theme.Muted)
 		icon := min(32, bounds.W*.5, bounds.H*.5)
 		withLabel := bounds.H >= 80 && bounds.W >= 64
@@ -1352,7 +1352,7 @@ func (b *widgetCompiler) image(n *Node, w *fluidui.Widget, p Props) {
 		if withLabel {
 			r.Text(fluidui.Rect{X: bounds.X, Y: bounds.Y + bounds.H/2 + 12, W: bounds.W, H: 20}, label, 12, 400, r.Theme.MutedForeground, true)
 		}
-	}))
+	}).ID(w.ID))
 	w.Flex.Height = fluidui.Px(160)
 }
 
@@ -1395,7 +1395,7 @@ func (b *widgetCompiler) imageAsset(n *Node, property, source string) *fluidui.B
 
 func (b *widgetCompiler) skeleton(w *fluidui.Widget, p Props) {
 	if p.str("shape") != "text" {
-		b.adopt(w, fluidui.NewSkeleton(w.ID))
+		b.adopt(w, fluidui.NewSkeleton().ID(w.ID))
 		size := 96.
 		if p.str("shape") == "circle" {
 			size = 40
@@ -1877,9 +1877,9 @@ func (b *widgetCompiler) clock(_ *Node, w *fluidui.Widget, p Props) {
 	if p.flag("showDate") {
 		format = "Mon 2 Jan · " + format
 	}
-	b.adopt(w, fluidui.NewCustom(w.ID, func(r *fluidui.Renderer, bounds fluidui.Rect) {
+	b.adopt(w, fluidui.NewCustom(func(r *fluidui.Renderer, bounds fluidui.Rect) {
 		r.Text(bounds, time.Now().Format(format), textSize(p.str("size")), 400, r.Theme.Foreground, false)
-	}))
+	}).ID(w.ID))
 	w.Flex.Height = fluidui.Px(fluidui.TextLineHeight(textSize(p.str("size"))))
 	// Sized for its widest reading, so the time never shifts or clips its row.
 	w.Size = textSize(p.str("size"))
@@ -1922,7 +1922,7 @@ func (b *widgetCompiler) logBox(n *Node, w *fluidui.Widget, p Props) {
 	if n.Type == "event-log" {
 		empty = p.str("emptyText")
 	}
-	b.adopt(w, fluidui.NewTextarea(w.ID, fluidui.TextareaProps{Placeholder: empty}))
+	b.adopt(w, fluidui.NewTextarea(fluidui.TextareaProps{Placeholder: empty}).ID(w.ID))
 	w.ReadOnly = true
 	w.Flex.Height = fluidui.Px(p.num("minHeight", 80))
 	if p.flag("monospace") {
@@ -1931,7 +1931,7 @@ func (b *widgetCompiler) logBox(n *Node, w *fluidui.Widget, p Props) {
 }
 
 func (b *widgetCompiler) dropzone(_ *Node, w *fluidui.Widget, p Props) {
-	b.adopt(w, fluidui.NewEmpty(w.ID, p.str("label"), fluidui.EmptyProps{Description: p.str("hint")}))
+	b.adopt(w, fluidui.NewEmpty(p.str("label"), fluidui.EmptyProps{Description: p.str("hint")}).ID(w.ID))
 	w.Icons.Leading = renderIcon(p.str("icon"))
 	w.Flex.Height = fluidui.Px(160)
 }
@@ -1948,7 +1948,7 @@ func (b *widgetCompiler) windowControls(_ *Node, w *fluidui.Widget, p Props) {
 			continue
 		}
 		button := b.part(w, control.flag, fluidui.ButtonKind, "", 24)
-		b.adopt(button, fluidui.NewButton(button.ID, "", fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: control.glyph}}))
+		b.adopt(button, fluidui.NewButton("", fluidui.ButtonProps{Variant: fluidui.Ghost, Icons: fluidui.IconSlots{Leading: control.glyph}}).ID(button.ID))
 		button.Flex.Width = fluidui.Px(24)
 		button.Tooltip = control.name
 	}

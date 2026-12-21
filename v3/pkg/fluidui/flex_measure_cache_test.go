@@ -10,9 +10,9 @@ func nestedMeasurementFixture(t *testing.T) (*UI, *Widget, *int) {
 	app := NewUI()
 	calls := new(int)
 	app.MeasureWidget = func(*Widget) (float64, float64) { *calls++; return 50, 20 }
-	tree := Button("leaf", "sample")
+	tree := idButton("leaf", "sample")
 	for i := 0; i < 7; i++ {
-		tree = FlexColumn(fmt.Sprintf("level-%d", i), tree)
+		tree = idFlexColumn(fmt.Sprintf("level-%d", i), tree)
 	}
 	if err := app.AddTree(tree); err != nil {
 		t.Fatal(err)
@@ -50,12 +50,12 @@ func TestFlexMeasurementMemoIsScopedToOneQuery(t *testing.T) {
 func TestFlexMeasurementMemoKeepsFinalComponentGeometry(t *testing.T) {
 	app := NewUI()
 	measuredWidth := 0.
-	content := Text("wrapped", "Words wrap at the final width")
+	content := idText("wrapped", "Words wrap at the final width")
 	content.Widget.component = &componentHooks{measure: func(_ *UI, _ *Widget, width, _ float64) (float64, float64) {
 		measuredWidth = width
 		return width, 12000 / width
 	}}
-	root := FlexColumn("root", FlexColumn("wrapper", content))
+	root := idFlexColumn("root", idFlexColumn("wrapper", content))
 	if err := app.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

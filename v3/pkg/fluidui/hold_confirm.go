@@ -70,13 +70,18 @@ type HoldToConfirm struct {
 // Generated state is internal; mount Element once and call controller methods
 // on the UI goroutine.
 // Use Into to reach its *HoldToConfirm.
-func NewHoldToConfirm(id, text string, props HoldToConfirmProps) Element {
+func NewHoldToConfirm(text string, props HoldToConfirmProps) Element {
+	return idNewHoldToConfirm(placeholderID(), text, props)
+}
+
+// idNewHoldToConfirm is NewHoldToConfirm with the ID it is given.
+func idNewHoldToConfirm(id, text string, props HoldToConfirmProps) Element {
 	duration := props.Duration
 	if duration <= 0 {
 		duration = defaultHoldToConfirmDuration
 	}
 	h := &HoldToConfirm{props: props, seconds: duration.Seconds()}
-	e := Button(id, text).Variant(props.Variant).Disabled(props.Disabled)
+	e := idButton(id, text).Variant(props.Variant).Disabled(props.Disabled)
 	w := e.Widget
 	h.root, h.element = w, e
 

@@ -9,11 +9,11 @@ import (
 )
 
 func trafficLights(id string) fluidui.Element {
-	return fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	return fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		for i, ink := range []color.NRGBA{fluidui.RGB(0xff605c), fluidui.RGB(0xffbd44), fluidui.RGB(0x00ca4e)} {
 			r.Fill(fluidui.Rect{X: b.X + float64(i)*20, Y: b.Y, W: 11, H: 11}, 5.5, ink)
 		}
-	})
+	}).ID(id)
 }
 
 func demoAvatar(id string, images ShowcaseImages, index int) fluidui.Element {
@@ -25,11 +25,11 @@ func demoAvatar(id string, images ShowcaseImages, index int) fluidui.Element {
 }
 
 func sidebar(report func(string) func(), images ShowcaseImages) fluidui.Element {
-	logo := fluidui.NewCustom("nova-brand", func(r *fluidui.Renderer, b fluidui.Rect) {
+	logo := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.FillVerticalGradient(b, 7, fluidui.RGB(0x7661ff), fluidui.RGB(0x345eff))
 		r.Border(b, 7, 1, fluidui.RGB(0x8597ff))
 		r.Text(b, "N", 18, 600, fluidui.RGB(0xffffff), true)
-	})
+	}).ID("nova-brand")
 	rail := NewCard("nova-sidebar", &fluidui.FlexStyle{},
 		at(logo, 14, 13, 30, 30),
 		at(NewText("nova-brand-label", "Nova UI"), 52, 13, 96, 30),
@@ -118,14 +118,14 @@ func notifications(report func(string) func(), images ShowcaseImages) fluidui.El
 }
 
 func folderTile(id string) fluidui.Element {
-	return fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	return fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.FillVerticalGradient(b, 9, fluidui.RGB(0x2c3445), fluidui.RGB(0x242c3a))
 		x, y := b.X+b.W/2-15, b.Y+b.H/2-8
 		r.Shadow(fluidui.Rect{X: x, Y: y, W: 30, H: 25}, 3, 8, color.NRGBA{R: 26, G: 98, B: 255, A: 100})
 		r.Fill(fluidui.Rect{X: x, Y: y - 5, W: 13, H: 8}, 3, fluidui.RGB(0x3d8aff))
 		r.FillVerticalGradient(fluidui.Rect{X: x, Y: y - 2, W: 30, H: 25}, 3, fluidui.RGB(0x9bc6ff), fluidui.RGB(0x2d6eeb))
 		r.FillVerticalGradient(fluidui.Rect{X: x, Y: y + 4, W: 30, H: 19}, 3, fluidui.RGB(0x58a4ff), fluidui.RGB(0x2469fc))
-	})
+	}).ID(id)
 }
 
 func projectCard(report func(string) func(), images ShowcaseImages) fluidui.Element {
@@ -204,7 +204,7 @@ func layoutExample(report func(string) func(), images ShowcaseImages) fluidui.El
 		var tile fluidui.Element
 		id := fmt.Sprintf("nova-photo-%d", i)
 		if len(images.Photos) > 0 {
-			tile = fluidui.NewImage(id, fluidui.ImageProps{Image: images.Photos[i%len(images.Photos)], Fit: fluidui.ImageCover, Radius: 7})
+			tile = fluidui.NewImage(fluidui.ImageProps{Image: images.Photos[i%len(images.Photos)], Fit: fluidui.ImageCover, Radius: 7}).ID(id)
 		} else {
 			tile = NewCard(id, &fluidui.FlexStyle{},
 				at(NewIcon(id+"::icon", lucide.Image), 25, 24, 24, 24))

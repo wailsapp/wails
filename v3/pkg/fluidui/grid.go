@@ -43,8 +43,13 @@ type GridCell struct {
 	JustifySelf                      FlexAlign
 }
 
-func NewGrid(id string, style GridStyle, children ...Element) Element {
-	e := NewFlex(id, FlexStyle{}, children...)
+func NewGrid(style GridStyle, children ...Element) Element {
+	return idNewGrid(placeholderID(), style, children...)
+}
+
+// idNewGrid is NewGrid with the ID it is given.
+func idNewGrid(id string, style GridStyle, children ...Element) Element {
+	e := idNewFlex(id, FlexStyle{}, children...)
 	e.Widget.Grid = cloneGrid(&style)
 	return e
 }

@@ -18,25 +18,25 @@ anywhere a window's tree takes one.
 ```go
 func buttonExample() fluidui.Element {
 	presses := 0
-	status := fluidui.NewText("button-status", "Press any button", fluidui.TextProps{})
+	status := fluidui.NewText("Press any button", fluidui.TextProps{})
 	press := func() {
 		presses++
 		status.Widget.Text = fmt.Sprintf("Pressed %d times", presses)
 	}
-	return fluidui.NewFlex("buttons", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16},
-		fluidui.NewFlex("variants", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap},
-			fluidui.NewButton("default", "Default", fluidui.ButtonProps{OnClick: press}),
-			fluidui.NewButton("secondary", "Secondary", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: press}),
-			fluidui.NewButton("outline", "Outline", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: press}),
-			fluidui.NewButton("ghost", "Ghost", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: press}),
-			fluidui.NewButton("destructive", "Destructive", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: press}),
-			fluidui.NewButton("link", "Link", fluidui.ButtonProps{Variant: fluidui.Link, OnClick: press}),
-			fluidui.NewButton("disabled", "Disabled", fluidui.ButtonProps{Disabled: true})),
-		fluidui.NewFlex("with-icons", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap},
-			fluidui.NewButton("download", "Download", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Download}, OnClick: press}),
-			fluidui.NewButton("next", "Next", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Trailing: lucide.ChevronRight}, OnClick: press}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16},
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap},
+			fluidui.NewButton("Default", fluidui.ButtonProps{OnClick: press}),
+			fluidui.NewButton("Secondary", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: press}),
+			fluidui.NewButton("Outline", fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: press}),
+			fluidui.NewButton("Ghost", fluidui.ButtonProps{Variant: fluidui.Ghost, OnClick: press}),
+			fluidui.NewButton("Destructive", fluidui.ButtonProps{Variant: fluidui.Destructive, OnClick: press}),
+			fluidui.NewButton("Link", fluidui.ButtonProps{Variant: fluidui.Link, OnClick: press}),
+			fluidui.NewButton("Disabled", fluidui.ButtonProps{Disabled: true})),
+		fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap},
+			fluidui.NewButton("Download", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Download}, OnClick: press}),
+			fluidui.NewButton("Next", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Trailing: lucide.ChevronRight}, OnClick: press}),
 			// An icon-only button keeps its text as its tooltip and accessible name.
-			fluidui.NewButton("add", "Add", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true, OnClick: press})),
+			fluidui.NewButton("Add", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true, OnClick: press})),
 		status)
 }
 ```
@@ -46,7 +46,7 @@ func buttonExample() fluidui.Element {
 ### NewButton
 
 ```go
-func NewButton(id, text string, props ButtonProps) Element
+func NewButton(text string, props ButtonProps) Element
 ```
 
 NewButton is a button labelled text that runs props.OnClick when it is pressed with the pointer, Enter or Space. With IconOnly, text is its tooltip and the name a screen reader says.

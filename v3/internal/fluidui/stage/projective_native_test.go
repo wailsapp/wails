@@ -66,13 +66,13 @@ func TestProjectedControlsRetainedInputAndBackface(t *testing.T) {
 				transform := fluidui.Transform{RotationY: .5, RotationX: -.12, Perspective: 600, OriginX: .5, OriginY: .5, BackfaceHidden: true}
 				panel := &fluidui.Widget{ID: "panel", Kind: fluidui.ScrollAreaKind, Bounds: fluidui.Rect{X: 56, Y: 56, W: 480, H: 330}, Transform: &transform, ContentHeight: 640}
 				calls := 0
-				field := fluidui.NewInput("field", fluidui.InputProps{Value: "Edit through the projection"})
+				field := fluidui.NewInput(fluidui.InputProps{Value: "Edit through the projection"}).ID("field")
 				field.Widget.Bounds = fluidui.Rect{X: 28, Y: 64, W: 300, H: 32}
 				field.Widget.Flex = &fluidui.FlexStyle{Width: fluidui.Px(300), Height: fluidui.TextPx(32), NoShrink: true}
-				button := fluidui.NewButton("button", "Apply changes", fluidui.ButtonProps{OnClick: func() { calls++ }})
+				button := fluidui.NewButton("Apply changes", fluidui.ButtonProps{OnClick: func() { calls++ }}).ID("button")
 				button.Widget.Bounds = fluidui.Rect{X: 28, Y: 116, W: 200, H: 32}
 				button.Widget.Flex = &fluidui.FlexStyle{Width: fluidui.Px(200), Height: fluidui.TextPx(32), NoShrink: true}
-				nested := fluidui.NewFlex("nested", fluidui.FlexStyle{Width: fluidui.Px(440), Height: fluidui.Px(280), Direction: fluidui.Column, Padding: fluidui.AllEdges(28), Gap: 12}, fluidui.NewText("heading", "Projected live controls", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}), field, button)
+				nested := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Px(440), Height: fluidui.Px(280), Direction: fluidui.Column, Padding: fluidui.AllEdges(28), Gap: 12}, fluidui.NewText("Projected live controls", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("heading"), field, button).ID("nested")
 
 				nested.Widget.Bounds = fluidui.Rect{W: 440, H: 280}
 				nested.Widget.Transform = &fluidui.Transform{SkewX: .08, RotationY: -.16, Perspective: 700, OriginX: .5, OriginY: .5}

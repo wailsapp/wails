@@ -55,7 +55,7 @@ const (
 
 // AddReasoning is NewReasoning followed by AddTree.
 func (ui *UI) AddReasoning(id string, props ReasoningProps) (*Reasoning, error) {
-	return addMounted[*Reasoning](ui, NewReasoning(id, props))
+	return addMounted[*Reasoning](ui, idNewReasoning(id, props))
 }
 
 // NewReasoning is a row for a model's reasoning in an agent's timeline. Closed,
@@ -68,12 +68,17 @@ func (ui *UI) AddReasoning(id string, props ReasoningProps) (*Reasoning, error) 
 // opens and closes it. Use Into to reach its *Reasoning:
 //
 //	var thought *fluidui.Reasoning
-//	fluidui.NewReasoning("thinking-1", fluidui.ReasoningProps{Active: true}).Into(&thought)
+//	fluidui.NewReasoning(fluidui.ReasoningProps{Active: true}).Into(&thought)
 //	// as deltas stream in
 //	thought.AppendText(delta)
 //	// when the model stops thinking
 //	thought.SetActive(false)
-func NewReasoning(id string, props ReasoningProps) Element {
+func NewReasoning(props ReasoningProps) Element {
+	return idNewReasoning(placeholderID(), props)
+}
+
+// idNewReasoning is NewReasoning with the ID it is given.
+func idNewReasoning(id string, props ReasoningProps) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("reasoning requires an ID"))
 	}
@@ -125,7 +130,7 @@ func NewReasoning(id string, props ReasoningProps) Element {
 		_ = r.DrawIcon(b, glyph, IconOptions{Color: r.Theme.MutedForeground})
 	}
 
-	markdown := NewMarkdownView(id+"::text", MarkdownViewOptions{Text: props.Text, AutoHeight: true,
+	markdown := idNewMarkdownView(id+"::text", MarkdownViewOptions{Text: props.Text, AutoHeight: true,
 		Padding: &Edges{Left: reasoningIndent, Right: reasoningPadX}}).Into(&c.view)
 	// The reasoning is quieter than an answer: the view paints in the muted
 	// colour, and its headings are bold lines of body text.

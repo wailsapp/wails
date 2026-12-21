@@ -7,19 +7,19 @@ import (
 
 func ExampleNewTabs() {
 	app := fluidui.NewUI()
-	tabs := fluidui.NewTabs("settings", fluidui.TabsProps{
+	tabs := fluidui.NewTabs(fluidui.TabsProps{
 		Orientation:    fluidui.TabsVertical,
 		ActivationMode: fluidui.TabsManual,
 		Items: []fluidui.TabItem{
 			{Value: "account", Text: "Account", Children: []fluidui.Element{
-				fluidui.NewInput("name", fluidui.InputProps{Value: "Alex"}),
+				fluidui.NewInput(fluidui.InputProps{Value: "Alex"}).ID("name"),
 			}},
 			{Value: "security", Text: "Security", Children: []fluidui.Element{
-				fluidui.NewSwitch("notifications", fluidui.SwitchProps{Checked: true}),
+				fluidui.NewSwitch(fluidui.SwitchProps{Checked: true}).ID("notifications"),
 			}},
 		},
 		OnChange: func(value string) { fmt.Println("Selected:", value) },
-	})
+	}).ID("settings")
 	if err := app.AddTree(tabs); err != nil {
 		panic(err)
 	}

@@ -18,9 +18,9 @@ func (a *app) keyframesSection() fluidui.Element {
 	makeCard := func(index int, title, copy string, frames []animations.Keyframe) fluidui.Element {
 		id := fmt.Sprintf("keyframe-%d", index)
 		a.keyframes = append(a.keyframes, id)
-		return fluidui.NewCard(id, fluidui.CardProps{Title: title, Description: copy},
-			fluidui.Text(id+"::copy", "multi-stop · repeat ∞").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(150), MinWidth: fluidui.Px(125), Height: fluidui.Px(130)}).
+		return fluidui.NewCard(fluidui.CardProps{Title: title, Description: copy},
+			fluidui.Text("multi-stop · repeat ∞").ID(id+"::copy").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		).ID(id).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(150), MinWidth: fluidui.Px(125), Height: fluidui.Px(130)}).
 			WithMotion(&fluidui.MotionSpec{
 				Keyframes: frames,
 				Transition: animations.Transition{
@@ -56,7 +56,7 @@ func (a *app) variantsSection() fluidui.Element {
 	}
 	cards := make([]fluidui.Element, 0, len(a.variants))
 	for i, id := range a.variants {
-		cards = append(cards, fluidui.NewCard(id, fluidui.CardProps{Title: fmt.Sprintf("%02d", i+1), Description: "variant"}, fluidui.Text(id+"::copy", "hidden → shown").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})).
+		cards = append(cards, fluidui.NewCard(fluidui.CardProps{Title: fmt.Sprintf("%02d", i+1), Description: "variant"}, fluidui.Text("hidden → shown").ID(id+"::copy").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})).ID(id).
 			WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(90), MinWidth: fluidui.Px(76), Height: fluidui.Px(100)}).
 			WithMotion(&fluidui.MotionSpec{
 				Variants: animations.Variants{
@@ -79,16 +79,16 @@ func (a *app) variantsSection() fluidui.Element {
 		}
 	}
 	controls := row("variant-controls",
-		fluidui.Button("variants-show", "Show").OnClick(stagger("shown", 1)),
-		fluidui.Button("variants-hide", "Hide").OnClick(stagger("hidden", 1)),
-		fluidui.Button("variants-reverse", "Reverse show").OnClick(stagger("shown", -1)),
+		fluidui.Button("Show").ID("variants-show").OnClick(stagger("shown", 1)),
+		fluidui.Button("Hide").ID("variants-hide").OnClick(stagger("hidden", 1)),
+		fluidui.Button("Reverse show").ID("variants-reverse").OnClick(stagger("shown", -1)),
 	)
-	layout := fluidui.NewFlex("variant-cards", fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignStretch}, cards...)
+	layout := fluidui.NewFlex(fluidui.FlexStyle{Gap: 8, Wrap: fluidui.Wrap, AlignItems: fluidui.AlignStretch}, cards...).ID("variant-cards")
 	return a.sectionElement("variants-panel", "Variants and orchestration", "Named states with delayChildren, staggerChildren and reverse direction through one retained widget tree.", controls, layout)
 }
 
 func (a *app) gesturesSection() fluidui.Element {
-	press := fluidui.Button("gesture-button", "Hover, focus and press").OnClick(func() {
+	press := fluidui.Button("Hover, focus and press").ID("gesture-button").OnClick(func() {
 		a.setStatus("The gesture button accepted the click.")
 	}).WithMotion(&fluidui.MotionSpec{
 		Animate:    animations.NewProps().WithScale(1),
@@ -97,8 +97,8 @@ func (a *app) gesturesSection() fluidui.Element {
 		WhileFocus: animations.NewProps().WithY(-1),
 		Transition: animations.TweenTransition(.12, animations.EaseOut),
 	})
-	dragCopy := fluidui.NewText("drag-copy", "Drag me. Release springs back to the declarative target.", fluidui.TextProps{Truncate: true})
-	drag := fluidui.NewFlex("drag-card", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Height: fluidui.Px(92), Padding: fluidui.AllEdges(14)})
+	dragCopy := fluidui.NewText("Drag me. Release springs back to the declarative target.", fluidui.TextProps{Truncate: true}).ID("drag-copy")
+	drag := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 4, Height: fluidui.Px(92), Padding: fluidui.AllEdges(14)}).ID("drag-card")
 	drag.Widget.Paint = func(r *fluidui.Renderer, b fluidui.Rect) {
 		r.Fill(b, 12, r.Theme.Accent)
 		r.Border(b, 12, 1, r.Theme.Border)
@@ -132,9 +132,9 @@ func (a *app) textSection() fluidui.Element {
 			},
 		})
 	}
-	chars := makeText("text-chars", animations.SplitGraphemes, .02, fluidui.NewText("text-chars", "Everything moves.", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}))
-	words := makeText("text-words", animations.SplitWords, .09, fluidui.NewText("text-words", "Words stagger independently.", fluidui.TextProps{Truncate: true}))
-	lines := makeText("text-lines", animations.SplitLines, .16, fluidui.NewText("text-lines", "Lines\nstack too.", fluidui.TextProps{Truncate: true}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(38), NoShrink: true}))
+	chars := makeText("text-chars", animations.SplitGraphemes, .02, fluidui.NewText("Everything moves.", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("text-chars"))
+	words := makeText("text-words", animations.SplitWords, .09, fluidui.NewText("Words stagger independently.", fluidui.TextProps{Truncate: true}).ID("text-words"))
+	lines := makeText("text-lines", animations.SplitLines, .16, fluidui.NewText("Lines\nstack too.", fluidui.TextProps{Truncate: true}).ID("text-lines").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(38), NoShrink: true}))
 	replay := func(id string) func() {
 		return func() {
 			if err := a.ui.ReplayMotion(id); err != nil {
@@ -143,9 +143,9 @@ func (a *app) textSection() fluidui.Element {
 		}
 	}
 	controls := row("text-controls",
-		fluidui.Button("text-replay-chars", "Replay chars").OnClick(replay("text-chars")),
-		fluidui.Button("text-replay-words", "Replay words").OnClick(replay("text-words")),
-		fluidui.Button("text-replay-lines", "Replay lines").OnClick(replay("text-lines")),
+		fluidui.Button("Replay chars").ID("text-replay-chars").OnClick(replay("text-chars")),
+		fluidui.Button("Replay words").ID("text-replay-words").OnClick(replay("text-words")),
+		fluidui.Button("Replay lines").ID("text-replay-lines").OnClick(replay("text-lines")),
 	)
 	return a.sectionElement("text-panel", "Per-glyph text", "Grapheme, word and line splits with per-unit transform, opacity and stagger.", chars, words, lines, controls)
 }
@@ -154,7 +154,7 @@ func (a *app) wipesSection() fluidui.Element {
 	makeWipe := func(index int, title string, shape animations.WipeShape, angle float64) fluidui.Element {
 		id := fmt.Sprintf("wipe-%d", index)
 		a.wipes = append(a.wipes, id)
-		return fluidui.NewCard(id, fluidui.CardProps{Title: title, Description: "shared mask"}, fluidui.NewText(id+"::copy", "A composition mask, not a second render target.", fluidui.TextProps{Truncate: true})).
+		return fluidui.NewCard(fluidui.CardProps{Title: title, Description: "shared mask"}, fluidui.NewText("A composition mask, not a second render target.", fluidui.TextProps{Truncate: true}).ID(id+"::copy")).ID(id).
 			WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(160), MinWidth: fluidui.Px(130), Height: fluidui.Px(150)}).
 			WithMotion(&fluidui.MotionSpec{
 				Initial:    animations.NewProps().WithWipe(animations.Wipe{Shape: shape, Angle: angle, Progress: 0, Softness: .03}),
@@ -168,9 +168,9 @@ func (a *app) wipesSection() fluidui.Element {
 		makeWipe(2, "Clock", animations.WipeClock, -90),
 	)
 	replay := row("wipe-replay",
-		fluidui.Button("wipe-replay-0", "Replay rect").OnClick(func() { _ = a.ui.ReplayMotion("wipe-0") }),
-		fluidui.Button("wipe-replay-1", "Replay circle").OnClick(func() { _ = a.ui.ReplayMotion("wipe-1") }),
-		fluidui.Button("wipe-replay-2", "Replay clock").OnClick(func() { _ = a.ui.ReplayMotion("wipe-2") }),
+		fluidui.Button("Replay rect").ID("wipe-replay-0").OnClick(func() { _ = a.ui.ReplayMotion("wipe-0") }),
+		fluidui.Button("Replay circle").ID("wipe-replay-1").OnClick(func() { _ = a.ui.ReplayMotion("wipe-1") }),
+		fluidui.Button("Replay clock").ID("wipe-replay-2").OnClick(func() { _ = a.ui.ReplayMotion("wipe-2") }),
 	)
 	return a.sectionElement("wipes-panel", "Wipes", "Rectangular, circular and clock reveals use the shared GPU composition shader.", cards, replay)
 }
@@ -179,7 +179,7 @@ func (a *app) filtersSection() fluidui.Element {
 	makeFilter := func(index int, title, description string, from, to animations.Props) fluidui.Element {
 		swatch := &fluidui.Widget{ID: fmt.Sprintf("filter-swatch-%d", index), Kind: fluidui.CustomKind, Flex: &fluidui.FlexStyle{Height: fluidui.Px(56)}}
 		swatch.Paint = func(r *fluidui.Renderer, b fluidui.Rect) { paintFilterSwatch(r, b) }
-		return fluidui.NewCard(fmt.Sprintf("filter-%d", index), fluidui.CardProps{Title: title, Description: description}, fluidui.Element{Widget: swatch}).
+		return fluidui.NewCard(fluidui.CardProps{Title: title, Description: description}, fluidui.Element{Widget: swatch}).ID(fmt.Sprintf("filter-%d", index)).
 			WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Grow: 1, Basis: fluidui.Px(160), MinWidth: fluidui.Px(130), Height: fluidui.Px(150)}).
 			WithMotion(&fluidui.MotionSpec{
 				Initial: from,
@@ -190,7 +190,7 @@ func (a *app) filtersSection() fluidui.Element {
 				},
 			})
 	}
-	colorText := fluidui.NewText("filter-color-text", "Foreground colour animates through Renderer.WithTextTint.", fluidui.TextProps{Truncate: true})
+	colorText := fluidui.NewText("Foreground colour animates through Renderer.WithTextTint.", fluidui.TextProps{Truncate: true}).ID("filter-color-text")
 	colorText.Widget.Motion = &fluidui.MotionSpec{
 		Initial: animations.NewProps().WithColor(animations.RGB(56, 189, 248)),
 		Animate: animations.NewProps().WithColor(animations.RGB(236, 72, 153)),
@@ -208,13 +208,13 @@ func (a *app) filtersSection() fluidui.Element {
 }
 
 func (a *app) inViewSection() fluidui.Element {
-	content := fluidui.NewFlex("inview-content", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(8)})
+	content := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Padding: fluidui.AllEdges(8)}).ID("inview-content")
 	for i := 0; i < 8; i++ {
 		id := fmt.Sprintf("inview-card-%d", i)
 		a.inview = append(a.inview, id)
-		content = content.WithChildren(fluidui.NewFlex(id, fluidui.FlexStyle{Height: fluidui.Px(64), Padding: fluidui.AllEdges(10), NoShrink: true},
-			fluidui.NewText(id+"::copy", fmt.Sprintf("Card %02d — scrolling into view animates this card.", i+1), fluidui.TextProps{Truncate: true}),
-		).WithMotion(&fluidui.MotionSpec{
+		content = content.WithChildren(fluidui.NewFlex(fluidui.FlexStyle{Height: fluidui.Px(64), Padding: fluidui.AllEdges(10), NoShrink: true},
+			fluidui.NewText(fmt.Sprintf("Card %02d — scrolling into view animates this card.", i+1), fluidui.TextProps{Truncate: true}).ID(id+"::copy"),
+		).ID(id).WithMotion(&fluidui.MotionSpec{
 			Initial:         animations.NewProps().WithOpacity(.22).WithY(16),
 			Animate:         animations.NewProps().WithOpacity(.22).WithY(16),
 			WhileInView:     animations.NewProps().WithOpacity(1),
@@ -222,11 +222,11 @@ func (a *app) inViewSection() fluidui.Element {
 			Transition:      animations.TweenTransition(.28, animations.EaseOut),
 		}))
 	}
-	progress := fluidui.NewProgress("inview-progress", 0)
-	status := fluidui.Text("inview-status", "Scroll the list. In view: 0 / 8").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
-	scroll := fluidui.NewScrollArea("inview-scroll", fluidui.ScrollAreaProps{OnScroll: func(offset fluidui.ScrollOffset) {
+	progress := fluidui.NewProgress(0).ID("inview-progress")
+	status := fluidui.Text("Scroll the list. In view: 0 / 8").ID("inview-status").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true})
+	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{OnScroll: func(offset fluidui.ScrollOffset) {
 		a.inviewScrolled(offset)
-	}}, content).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(236), NoShrink: true})
+	}}, content).ID("inview-scroll").WithFlex(fluidui.FlexStyle{Height: fluidui.Px(236), NoShrink: true})
 	scroll.Widget.OnStep = func(_ *fluidui.UI, w *fluidui.Widget) bool {
 		return a.inviewScrolled(fluidui.ScrollOffset{Y: w.ScrollY})
 	}
@@ -272,7 +272,7 @@ func (a *app) apiSection() fluidui.Element {
 	}
 	children := make([]fluidui.Element, 0, len(lines))
 	for i, line := range lines {
-		children = append(children, fluidui.Text(fmt.Sprintf("api-line-%d", i), "· "+line).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
+		children = append(children, fluidui.Text("· "+line).ID(fmt.Sprintf("api-line-%d", i)).FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}))
 	}
-	return a.sectionElement("api-panel", "API map", "The package-level surface used by this demo.", fluidui.NewFlex("api-list", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5}, children...))
+	return a.sectionElement("api-panel", "API map", "The package-level surface used by this demo.", fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 5}, children...).ID("api-list"))
 }

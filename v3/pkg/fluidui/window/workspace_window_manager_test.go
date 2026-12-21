@@ -31,7 +31,7 @@ func managerTestWindow(t *testing.T, id string, panels []fluidui.DockPanel, layo
 
 func managerTestSource(t *testing.T, id string, factory func(*fluidui.UI) (fluidui.DockContent, error)) *workspaceWindow {
 	t.Helper()
-	return managerTestWindow(t, id, []fluidui.DockPanel{{ID: "document", Content: fluidui.Input("editor").Value("unsaved text"), Recreate: factory}},
+	return managerTestWindow(t, id, []fluidui.DockPanel{{ID: "document", Content: fluidui.Input().ID("editor").Value("unsaved text"), Recreate: factory}},
 		fluidui.DockLayout{Version: 1, Root: &fluidui.DockNode{ID: "documents", Tabs: []string{"document"}, Active: "document"}})
 }
 
@@ -61,7 +61,7 @@ func TestWorkspaceWindowCancelledDragKeepsSourceAndRejectsForeignTokens(t *testi
 	var failures []error
 	m := NewWorkspaceWindows(nil, WorkspaceWindowOptions{OnError: func(err error) { failures = append(failures, err) }})
 	source := managerTestSource(t, "source", func(*fluidui.UI) (fluidui.DockContent, error) {
-		return fluidui.DockContent{Element: fluidui.Input("editor")}, nil
+		return fluidui.DockContent{Element: fluidui.Input().ID("editor")}, nil
 	})
 	target := managerTestWindow(t, "target", nil, fluidui.DockLayout{Version: 1})
 	m.main = target
@@ -93,7 +93,7 @@ func TestWorkspaceWindowRejectedDropDoesNotFallBackToTearoff(t *testing.T) {
 	var failures []error
 	m := NewWorkspaceWindows(nil, WorkspaceWindowOptions{OnError: func(err error) { failures = append(failures, err) }})
 	source := managerTestSource(t, "source", func(*fluidui.UI) (fluidui.DockContent, error) {
-		return fluidui.DockContent{Element: fluidui.Input("copy"), Mounted: func() error { return failure }}, nil
+		return fluidui.DockContent{Element: fluidui.Input().ID("copy"), Mounted: func() error { return failure }}, nil
 	})
 	target := managerTestWindow(t, "target", nil, fluidui.DockLayout{Version: 1})
 	m.main = target
@@ -123,7 +123,7 @@ func TestWorkspaceWindowCommittedDropIgnoresMisleadingNativeEnd(t *testing.T) {
 	var failures []error
 	m := NewWorkspaceWindows(nil, WorkspaceWindowOptions{OnError: func(err error) { failures = append(failures, err) }})
 	source := managerTestSource(t, "source", func(*fluidui.UI) (fluidui.DockContent, error) {
-		return fluidui.DockContent{Element: fluidui.Input("editor").Value("unsaved text")}, nil
+		return fluidui.DockContent{Element: fluidui.Input().ID("editor").Value("unsaved text")}, nil
 	})
 	target := managerTestWindow(t, "target", nil, fluidui.DockLayout{Version: 1})
 	// The primary source stays available after its last tab moves, so endpoint
@@ -164,7 +164,7 @@ func TestWorkspaceWindowOutsideReleaseIgnoresNativeDeleteDataFlag(t *testing.T) 
 func TestWorkspaceWindowClosingSourceCancelsDragAndOtherWindowPreview(t *testing.T) {
 	m := NewWorkspaceWindows(nil, WorkspaceWindowOptions{})
 	source := managerTestSource(t, "source", func(*fluidui.UI) (fluidui.DockContent, error) {
-		return fluidui.DockContent{Element: fluidui.Input("copy")}, nil
+		return fluidui.DockContent{Element: fluidui.Input().ID("copy")}, nil
 	})
 	target := managerTestWindow(t, "target", nil, fluidui.DockLayout{Version: 1})
 	m.main = target
@@ -248,7 +248,7 @@ func TestWorkspaceWindowDetachWaitsForSuccessfulHostInitialization(t *testing.T)
 			factories, updates, closed := 0, 0, 0
 			source := managerTestSource(t, "source", func(*fluidui.UI) (fluidui.DockContent, error) {
 				factories++
-				return fluidui.DockContent{Element: fluidui.Input("editor").Value("unsaved text"), Mounted: func() error {
+				return fluidui.DockContent{Element: fluidui.Input().ID("editor").Value("unsaved text"), Mounted: func() error {
 					if outcome == "view-failure" {
 						return failure
 					}
@@ -309,7 +309,7 @@ func TestWorkspaceWindowRejectsClosingOrUnregisteredEndpoints(t *testing.T) {
 			t.Run(endpoint+"/"+disposition, func(t *testing.T) {
 				m := NewWorkspaceWindows(nil, WorkspaceWindowOptions{})
 				source := managerTestSource(t, "source", func(*fluidui.UI) (fluidui.DockContent, error) {
-					return fluidui.DockContent{Element: fluidui.Input("editor")}, nil
+					return fluidui.DockContent{Element: fluidui.Input().ID("editor")}, nil
 				})
 				target := managerTestWindow(t, "target", nil, fluidui.DockLayout{Version: 1})
 				m.main = source

@@ -2,7 +2,7 @@
 
 This package exposes the complete FluidUI widget API, plus a Wails window host. It does not change or publish upstream Wails.
 
-An application opens a window with `app.Window.NewFluidWindow` and `window.Content`. What follows is the layer beneath, for this module's own hosts.
+An application opens a window with `app.Window.NewFluidUIWindow` and `window.Content`. What follows is the layer beneath, for this module's own hosts.
 
 ```go
 app := application.New(application.Options{Name: "My FluidUI app"})
@@ -10,10 +10,10 @@ window, err := fw.NewWindow(app, fw.WindowOptions{
     Window: application.WebviewWindowOptions{Title: "My app", Width: 900, Height: 600},
     NewView: func() (*fw.View, error) {
         view := &fw.View{UI: fluidui.NewUI(), Theme: fw.Light()}
-        err := view.UI.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{
+        err := view.UI.AddTree(fluidui.NewFlex(fluidui.FlexStyle{
             Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 12,
-        }, fluidui.NewText("title", "Hello, FluidUI", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}),
-            fluidui.NewButton("save", "Save", fluidui.ButtonProps{OnClick: save})))
+        }, fluidui.NewText("Hello, FluidUI", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title"),
+            fluidui.NewButton("Save", fluidui.ButtonProps{OnClick: save}).ID("save")).ID("root"))
         return view, err
     },
 })

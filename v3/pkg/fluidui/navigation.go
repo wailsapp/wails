@@ -30,12 +30,17 @@ type Menubar struct {
 
 func (m *Menubar) Root() *Widget { return m.root }
 func (ui *UI) AddMenubar(options MenubarOptions) (*Menubar, error) {
-	return addMounted[*Menubar](ui, NewMenubar(options.ID, options))
+	return addMounted[*Menubar](ui, idNewMenubar(options.ID, options))
 }
 
 // NewMenubar is an application menu bar. Options.ID is replaced by id. Use Into
 // to reach its *Menubar.
-func NewMenubar(id string, options MenubarOptions) Element {
+func NewMenubar(options MenubarOptions) Element {
+	return idNewMenubar(placeholderID(), options)
+}
+
+// idNewMenubar is NewMenubar with the ID it is given.
+func idNewMenubar(id string, options MenubarOptions) Element {
 	options.ID = id
 	m, tree, err := buildMenubar(&Widget{ID: id, Parent: options.Parent, Bounds: options.Bounds}, options)
 	if err != nil {
@@ -280,12 +285,17 @@ func (n *NavigationMenu) Close() {
 }
 
 func (ui *UI) AddNavigationMenu(options NavigationMenuOptions) (*NavigationMenu, error) {
-	return addMounted[*NavigationMenu](ui, NewNavigationMenu(options.ID, options))
+	return addMounted[*NavigationMenu](ui, idNewNavigationMenu(options.ID, options))
 }
 
 // NewNavigationMenu is a row of links and panels. Options.ID is replaced by id.
 // Use Into to reach its *NavigationMenu.
-func NewNavigationMenu(id string, options NavigationMenuOptions) Element {
+func NewNavigationMenu(options NavigationMenuOptions) Element {
+	return idNewNavigationMenu(placeholderID(), options)
+}
+
+// idNewNavigationMenu is NewNavigationMenu with the ID it is given.
+func idNewNavigationMenu(id string, options NavigationMenuOptions) Element {
 	options.ID = id
 	n, tree, err := buildNavigationMenu(&Widget{ID: id, Parent: options.Parent, Bounds: options.Bounds}, options)
 	if err != nil {
@@ -371,7 +381,7 @@ func buildNavigationMenu(root *Widget, options NavigationMenuOptions) (*Navigati
 		tree.Children = append(tree.Children, Element{Widget: button})
 		if len(item.Content) > 0 {
 			content := Element{Widget: &Widget{ID: id + "::body", Kind: FlexKind, Flex: &FlexStyle{Direction: Column, Gap: 12, Width: Px(max(0, n.width-32))}}, Children: item.Content}
-			viewport := ScrollArea(id+"::viewport", content).WithBounds(Rect{16, 16, 300, 200})
+			viewport := idScrollArea(id+"::viewport", content).WithBounds(Rect{16, 16, 300, 200})
 			viewport.Widget.component = &componentHooks{tabStop: func(*UI, *Widget) bool { return false }}
 			tree.Children = append(tree.Children, Element{Widget: &Widget{ID: id + "::popup", Kind: PopoverKind, Bounds: Rect{W: n.width, H: 180}}, Children: []Element{viewport}})
 		}

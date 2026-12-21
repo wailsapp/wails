@@ -11,11 +11,11 @@ func TestSelectionHighlightOwnershipPreservesBuiltInAndCustomPaint(t *testing.T)
 		t.Run(mode, func(t *testing.T) {
 			ui := NewUI()
 			ui.Motion = DefaultMotion()
-			root := NewTabs("tabs", TabsProps{Value: "a", Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
+			root := idNewTabs("tabs", TabsProps{Value: "a", Items: []TabItem{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
 			if err := ui.AddTree(root); err != nil {
 				t.Fatal(err)
 			}
-			group := NewToggleGroup("group", ToggleGroupProps{Values: []string{"a"}, Options: []Choice{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
+			group := idNewToggleGroup("group", ToggleGroupProps{Values: []string{"a"}, Options: []Choice{{Value: "a", Text: "A"}, {Value: "b", Text: "B"}}})
 			if err := ui.AddTree(group); err != nil {
 				t.Fatal(err)
 			}

@@ -179,7 +179,7 @@ func TestButtonIconOnlyKeepsNamedAction(t *testing.T) {
 	}
 	t.Cleanup(renderer.Close)
 	view.MeasureWidget = renderer.MeasureWidget
-	root := fluidui.NewFlex("root", fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, button)
+	root := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Percent(100)}, button).ID("root")
 	if err := view.AddTree(root); err != nil {
 		t.Fatal(err)
 	}

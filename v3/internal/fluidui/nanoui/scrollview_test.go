@@ -39,7 +39,7 @@ func TestThemesMatchNanoUIReference(t *testing.T) {
 }
 
 func TestNewScrollViewUsesNativeScrollArea(t *testing.T) {
-	child := fluidui.NewFlex("child", fluidui.FlexStyle{Width: fluidui.Px(120), Height: fluidui.Px(400)})
+	child := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Px(120), Height: fluidui.Px(400)}).ID("child")
 	element := NewScrollView("scroll", ScrollViewProps{
 		ContentWidth: 180, ContentHeight: 600,
 		Offset:    fluidui.ScrollOffset{X: 12, Y: 34},
@@ -177,7 +177,7 @@ func TestDemoMountsAndDraws(t *testing.T) {
 
 func scrollFixture(t *testing.T, props ScrollViewProps, focus bool) (*fluidui.UI, fluidui.Element) {
 	t.Helper()
-	content := fluidui.NewFlex("content", fluidui.FlexStyle{Width: fluidui.Px(200), Height: fluidui.Px(600)})
+	content := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Px(200), Height: fluidui.Px(600)}).ID("content")
 	element := NewScrollView("scroll", props, content).WithBounds(fluidui.Rect{W: 200, H: 120})
 	view := fluidui.NewUI()
 	view.SetSkin(Skin())

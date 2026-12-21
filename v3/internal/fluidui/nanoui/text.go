@@ -89,7 +89,7 @@ func NewText(id, value string, props TextProps) fluidui.Element {
 	if props.Weight > 0 {
 		weight = props.Weight
 	}
-	element := fluidui.NewText(id, value, fluidui.TextProps{Size: size, Weight: weight})
+	element := fluidui.NewText(value, fluidui.TextProps{Size: size, Weight: weight}).ID(id)
 	element.Widget.FontFamily = fluidui.SansFont
 	element.Widget.Flex = &fluidui.FlexStyle{Height: fluidui.Px(size * 1.4), NoShrink: true}
 	element.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, _ fluidui.ControlState) bool {

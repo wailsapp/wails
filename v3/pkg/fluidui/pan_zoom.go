@@ -48,10 +48,15 @@ type PanZoom struct {
 }
 
 func (ui *UI) AddPanZoom(options PanZoomOptions) (*PanZoom, error) {
-	return addMounted[*PanZoom](ui, NewPanZoom(options.ID, options))
+	return addMounted[*PanZoom](ui, idNewPanZoom(options.ID, options))
 }
 
-func NewPanZoom(id string, options PanZoomOptions) Element {
+func NewPanZoom(options PanZoomOptions) Element {
+	return idNewPanZoom(placeholderID(), options)
+}
+
+// idNewPanZoom is NewPanZoom with the ID it is given.
+func idNewPanZoom(id string, options PanZoomOptions) Element {
 	if options.MinZoom == 0 {
 		options.MinZoom = flowDefaultMinZoom
 	}
@@ -70,9 +75,9 @@ func NewPanZoom(id string, options PanZoomOptions) Element {
 	p := &PanZoom{ui: unmounted, minZoom: options.MinZoom, maxZoom: options.MaxZoom, background: options.Background, gap: options.BackgroundGap,
 		paint: options.Paint, onChange: options.OnViewportChange, gestures: true}
 	p.view = options.Viewport.Normalize(p.minZoom, p.maxZoom)
-	board := NewCustom(id+"::board", p.paintBoard)
+	board := idNewCustom(id+"::board", p.paintBoard)
 	p.board = board.Widget
-	root := ScrollArea(id, board)
+	root := idScrollArea(id, board)
 	p.root = root.Widget
 	p.root.Parent = options.Parent
 	if options.Bounds != (Rect{}) {

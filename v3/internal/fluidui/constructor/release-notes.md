@@ -2,8 +2,7 @@
 
 ## A new name
 
-- The toolkit is now FluidUI. Its package is `github.com/wailsapp/wails/v3/pkg/fluidui`, and a window opens with `app.Window.NewFluidWindow`. The templates are `fluid-starter`, `fluid-sidebar` and the rest.
-- A project made before the rename moves across with `wails3 migrate fluidui`. To have an AI agent do it and check the result, give it what `wails3 migrate fluidui --prompt` prints.
+- The toolkit is now FluidUI. Its package is `github.com/wailsapp/wails/v3/pkg/fluidui`, and a window opens with `app.Window.NewFluidUIWindow`. The templates are `fluid-starter`, `fluid-sidebar` and the rest.
 
 ## Move between screens
 

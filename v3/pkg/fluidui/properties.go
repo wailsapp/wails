@@ -93,13 +93,18 @@ type rowHit struct{ check, swatch, expand, action Rect }
 
 // AddInspectorList adds an inspector list to the UI, as NewInspectorList and AddTree do.
 func (ui *UI) AddInspectorList(o InspectorListOptions) (*InspectorList, error) {
-	return addMounted[*InspectorList](ui, NewInspectorList(o.ID, o))
+	return addMounted[*InspectorList](ui, idNewInspectorList(o.ID, o))
 }
 
 // NewInspectorList is a list of names and values, as an inspector shows the properties of
 // what is selected: rows that can be switched off, expanded, coloured or acted on.
 // Options.ID is replaced by id. Use Into to reach its *InspectorList.
-func NewInspectorList(id string, o InspectorListOptions) Element {
+func NewInspectorList(o InspectorListOptions) Element {
+	return idNewInspectorList(placeholderID(), o)
+}
+
+// idNewInspectorList is NewInspectorList with the ID it is given.
+func idNewInspectorList(id string, o InspectorListOptions) Element {
 	o.ID = id
 	p := &InspectorList{rows: o.Rows, size: o.FontSize, nameWidth: o.NameWidth, onToggle: o.OnToggle, onSwatch: o.OnSwatch, onExpand: o.OnExpand, onAction: o.OnAction, hits: map[int]rowHit{}}
 	if p.size == 0 {
@@ -125,7 +130,7 @@ func NewInspectorList(id string, o InspectorListOptions) Element {
 		}
 		return func(i int) { f(rowID(i)) }
 	}
-	list := NewVirtualList(o.ID, VirtualListOptions{Parent: o.Parent, Bounds: o.Bounds, Flex: o.Flex, RowHeight: height, Count: len(o.Rows),
+	list := idNewVirtualList(o.ID, VirtualListOptions{Parent: o.Parent, Bounds: o.Bounds, Flex: o.Flex, RowHeight: height, Count: len(o.Rows),
 		Paint: p.paintRow, FontFamily: family, OnSelect: call(o.OnSelect), OnActivate: call(o.OnActivate), OnHover: call(o.OnHover), OnPress: p.press, OnKey: p.key(o.OnKey)})
 	if list.err != nil {
 		return list

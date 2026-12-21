@@ -17,13 +17,13 @@ anywhere a window's tree takes one.
 
 ```go
 func reasoningExample() fluidui.Element {
-	return fluidui.NewFlex("reasoning-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
-		fluidui.NewReasoning("done", fluidui.ReasoningProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8},
+		fluidui.NewReasoning(fluidui.ReasoningProps{
 			Open: true,
 			Text: "The user wants the **defaults** applied before the file is read.\n\nThe loader zeroes the struct, so the defaults are lost. I'll apply them first, then decode.",
 		}),
 		// An active row says "Thinking" and shimmers until you set it inactive.
-		fluidui.NewReasoning("live", fluidui.ReasoningProps{Active: true, Text: "Let me check the tests"}))
+		fluidui.NewReasoning(fluidui.ReasoningProps{Active: true, Text: "Let me check the tests"}))
 }
 ```
 
@@ -32,13 +32,13 @@ func reasoningExample() fluidui.Element {
 ### NewReasoning
 
 ```go
-func NewReasoning(id string, props ReasoningProps) Element
+func NewReasoning(props ReasoningProps) Element
 ```
 
 NewReasoning is a row for a model's reasoning in an agent's timeline. Closed, it is one line: a brain icon, "Thinking" while Active, with a shimmer, or "Thought" once done, then the start of the reasoning as plain muted text, cut short to fit, and a chevron. Pointer, Enter and Space open it, to show the reasoning as Markdown in the muted colour, under the label. Long reasoning scrolls beyond a bounded height, and while it is Active and open it keeps the newest text in view, unless the reader has scrolled up to read. BindOpen opens and closes it. Use Into to reach its \*Reasoning:
 
 	var thought *fluidui.Reasoning
-	fluidui.NewReasoning("thinking-1", fluidui.ReasoningProps{Active: true}).Into(&thought)
+	fluidui.NewReasoning(fluidui.ReasoningProps{Active: true}).Into(&thought)
 	// as deltas stream in
 	thought.AppendText(delta)
 	// when the model stops thinking

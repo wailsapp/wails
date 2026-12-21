@@ -53,7 +53,7 @@ func (e Element) Err() error { return e.err }
 // tree can drive it. target is a pointer to the controller's pointer type:
 //
 //	var table *fluidui.DataTable
-//	fluidui.NewDataTable("orders", options).Into(&table)
+//	fluidui.NewDataTable(options).Into(&table)
 //
 // The controller is set at once, and is for use after the element is registered.
 // Before that its methods have nothing to act on: most report that the widget is

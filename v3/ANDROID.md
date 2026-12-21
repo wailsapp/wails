@@ -33,7 +33,7 @@ toolchain) and loaded by a small Java host (`MainActivity` + `WailsBridge`).
 | Window geometry (SetSize/SetPosition/Minimize/...) | Intentional no-ops (apps are fullscreen) |
 | Menus, system tray | Intentional no-ops |
 | Multiple windows | ⚠️ Only the first window is displayed |
-| FluidUI windows (`NewFluidWindow`, FluidUI projects) | ✅ OpenGL ES, touch and the input method, see [FluidUI windows](#fluidui-windows) |
+| FluidUI windows (`NewFluidUIWindow`, FluidUI projects) | ✅ OpenGL ES, touch and the input method, see [FluidUI windows](#fluidui-windows) |
 | Emulator + device builds | ✅ emulator: `wails3 task android:run` / `android:deploy-emulator`; physical device: `android:run:device` / `android:deploy-device` |
 | Release signing | ✅ Debug keystore by default; real keystore via env vars |
 | Play Store submission pipeline | ⚠️ Sign a release APK/AAB with your own keystore (see below) |

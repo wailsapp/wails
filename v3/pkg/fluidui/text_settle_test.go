@@ -10,7 +10,7 @@ import (
 
 func focusedField(t *testing.T, value Ref[string]) *UI {
 	t.Helper()
-	view := mountTree(t, Input("title").BindValue(value))
+	view := mountTree(t, idInput("title").BindValue(value))
 	if err := view.Focus("title"); err != nil {
 		t.Fatal(err)
 	}

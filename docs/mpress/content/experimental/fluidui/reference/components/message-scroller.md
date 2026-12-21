@@ -17,16 +17,16 @@ anywhere a window's tree takes one.
 
 ```go
 func messageScrollerExample() fluidui.Element {
-	return fluidui.NewMessageScroller("history", fluidui.MessageScrollerOptions{
+	return fluidui.NewMessageScroller(fluidui.MessageScrollerOptions{
 		Padding: fluidui.AllEdges(12),
 		Flex:    &fluidui.FlexStyle{Height: fluidui.Px(340)},
 		Messages: []fluidui.Element{
-			fluidui.NewMarker("day", "Today", fluidui.MarkerProps{}),
-			fluidui.NewMessage("m1", "Did the build finish?", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
-			fluidui.NewMessage("m2", "Yes, all 214 tests passed.", fluidui.MessageProps{Author: "CI", Initials: "CI"}),
-			fluidui.NewMessage("m3", "Great, can you tag a release?", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
-			fluidui.NewMessage("m4", "Tagged v2.4.0 and started the publish job.", fluidui.MessageProps{Author: "CI", Initials: "CI"}),
-			fluidui.NewMessage("m5", "Thank you!", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
+			fluidui.NewMarker("Today", fluidui.MarkerProps{}),
+			fluidui.NewMessage("Did the build finish?", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
+			fluidui.NewMessage("Yes, all 214 tests passed.", fluidui.MessageProps{Author: "CI", Initials: "CI"}),
+			fluidui.NewMessage("Great, can you tag a release?", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
+			fluidui.NewMessage("Tagged v2.4.0 and started the publish job.", fluidui.MessageProps{Author: "CI", Initials: "CI"}),
+			fluidui.NewMessage("Thank you!", fluidui.MessageProps{Role: fluidui.MessageUser, Initials: "ME"}),
 		},
 	})
 }
@@ -37,7 +37,7 @@ func messageScrollerExample() fluidui.Element {
 ### NewMessageScroller
 
 ```go
-func NewMessageScroller(id string, options MessageScrollerOptions) Element
+func NewMessageScroller(options MessageScrollerOptions) Element
 ```
 
 NewMessageScroller is a conversation that keeps the reader's place as messages arrive. Options.ID is replaced by id. Use Into to reach its \*MessageScroller.

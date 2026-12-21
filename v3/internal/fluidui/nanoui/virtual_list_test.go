@@ -13,11 +13,11 @@ func virtualListFixture(t *testing.T, props VirtualListProps, width, height floa
 	t.Helper()
 	view := fluidui.NewUI()
 	view.SetSkin(Skin())
-	host := fluidui.NewFlex("host", fluidui.FlexStyle{
+	host := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column,
 		Width:     fluidui.Px(width),
 		Height:    fluidui.Px(height),
-	})
+	}).ID("host")
 	if err := view.AddTree(host); err != nil {
 		t.Fatal(err)
 	}

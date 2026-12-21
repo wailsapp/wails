@@ -15,12 +15,12 @@ func pressCentre(t *testing.T, view *UI, id string) {
 }
 
 func fieldInARow(n listNote) Element {
-	return Field("field", Input("edit").Value(n.Title)).Label("Title")
+	return idField("field", idInput("edit").Value(n.Title)).Label("Title")
 }
 
 func TestPressingAFieldsLabelInARowFocusesItsControl(t *testing.T) {
 	notes := NewProperty(someNotes(10))
-	view := listView(t, List("l", notes, fieldInARow).Key(noteKey).Element)
+	view := listView(t, idList("l", notes, fieldInARow).Key(noteKey).Element)
 	pool := view.mustPool("l")
 	press := func(row int, when string) {
 		t.Helper()
@@ -44,8 +44,8 @@ func TestPressingAFieldsLabelInARowFocusesItsControl(t *testing.T) {
 
 func TestPressingAFieldsLabelInARowActivatesACheckbox(t *testing.T) {
 	notes := NewProperty(someNotes(3))
-	view := listView(t, List("l", notes, func(listNote) Element {
-		return Field("field", Checkbox("done")).Label("Finished")
+	view := listView(t, idList("l", notes, func(listNote) Element {
+		return idField("field", idCheckbox("done")).Label("Finished")
 	}).Key(noteKey).Element)
 	slot := view.mustPool("l").slotAt(1)
 	pressCentre(t, view, slot.root.ID+":field::label")
@@ -57,8 +57,8 @@ func TestPressingAFieldsLabelInARowActivatesACheckbox(t *testing.T) {
 
 func TestPressingAForLabelInARowFocusesItsControl(t *testing.T) {
 	notes := NewProperty(someNotes(3))
-	view := listView(t, List("l", notes, func(n listNote) Element {
-		return FlexRow("row", NewLabel("caption", "Title").For("edit"), Input("edit").Value(n.Title))
+	view := listView(t, idList("l", notes, func(n listNote) Element {
+		return idFlexRow("row", idNewLabel("caption", "Title").For("edit"), idInput("edit").Value(n.Title))
 	}).Key(noteKey).Element)
 	slot := view.mustPool("l").slotAt(1)
 	pressCentre(t, view, slot.root.ID+":caption")
@@ -69,7 +69,7 @@ func TestPressingAForLabelInARowFocusesItsControl(t *testing.T) {
 
 func TestSetFieldErrorInARow(t *testing.T) {
 	notes := NewProperty(someNotes(3))
-	view := listView(t, List("l", notes, fieldInARow).Key(noteKey).Element)
+	view := listView(t, idList("l", notes, fieldInARow).Key(noteKey).Element)
 	slot := view.mustPool("l").slotAt(1)
 	if err := view.SetFieldError(slot.root.ID+":field", "Too long"); err != nil {
 		t.Fatal(err)

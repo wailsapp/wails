@@ -5,14 +5,14 @@ import "testing"
 func TestFluentCompoundsRegister(t *testing.T) {
 	var changed string
 	ui := NewUI()
-	err := ui.AddTree(FlexColumn("root",
-		Tabs("t").Tab("a", "Account", Text("ta", "A")).Tab("b", "Password", Text("tb", "B")).Value("b").OnChange(func(s string) { changed = s }),
-		Accordion("acc").Section("x", "X", Text("ax", "x")).Section("y", "Y").Expanded("y"),
-		Field("f", Input("name")).Label("Name").Required().Gap(2),
-		Dialog("d", Text("dbody", "hi"), FlexRow("dfoot")).Title("Hello").FooterID("dfoot").Open(),
-		Popover("p", Text("pbody", "p")).Title("P"),
-		Sheet("s", Text("sbody", "s")).Edge(SheetLeft),
-		AlertDialog("ad", Text("adbody", "?").WithBounds(Rect{X: 24, Y: 80})).Title("Sure?").Small(),
+	err := ui.AddTree(idFlexColumn("root",
+		idTabs("t").Tab("a", "Account", idText("ta", "A")).Tab("b", "Password", idText("tb", "B")).Value("b").OnChange(func(s string) { changed = s }),
+		idAccordion("acc").Section("x", "X", idText("ax", "x")).Section("y", "Y").Expanded("y"),
+		idField("f", idInput("name")).Label("Name").Required().Gap(2),
+		idDialog("d", idText("dbody", "hi"), idFlexRow("dfoot")).Title("Hello").FooterID("dfoot").Open(),
+		idPopover("p", idText("pbody", "p")).Title("P"),
+		idSheet("s", idText("sbody", "s")).Edge(SheetLeft),
+		idAlertDialog("ad", idText("adbody", "?").WithBounds(Rect{X: 24, Y: 80})).Title("Sure?").Small(),
 	))
 	if err != nil {
 		t.Fatal(err)

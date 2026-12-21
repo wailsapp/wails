@@ -60,7 +60,12 @@ type AvatarGroupProps struct {
 // tooltip list the hidden members and their count.
 //
 // Generated child IDs are "<id>::avatar:<index>" and "<id>::overflow".
-func NewAvatarGroup(id string, props AvatarGroupProps, members ...AvatarMember) Element {
+func NewAvatarGroup(props AvatarGroupProps, members ...AvatarMember) Element {
+	return idNewAvatarGroup(placeholderID(), props, members...)
+}
+
+// idNewAvatarGroup is NewAvatarGroup with the ID it is given.
+func idNewAvatarGroup(id string, props AvatarGroupProps, members ...AvatarMember) Element {
 	size := props.Size
 	if !(size > 0) {
 		size = 32
@@ -95,7 +100,7 @@ func NewAvatarGroup(id string, props AvatarGroupProps, members ...AvatarMember) 
 	children := make([]Element, 0, visible+1)
 	for i := 0; i < visible; i++ {
 		member := members[i]
-		avatar := NewAvatar(fmt.Sprintf("%s::avatar:%d", id, i), AvatarProps{
+		avatar := idNewAvatar(fmt.Sprintf("%s::avatar:%d", id, i), AvatarProps{
 			Fallback: member.Fallback,
 			Image:    member.Image,
 			Fit:      member.Fit,
@@ -113,7 +118,7 @@ func NewAvatarGroup(id string, props AvatarGroupProps, members ...AvatarMember) 
 
 	if hidden := len(members) - visible; hidden > 0 {
 		label, tooltip := avatarOverflowText(hidden, members[visible:])
-		indicator := Button(id+"::overflow", fmt.Sprintf("+%d", hidden)).OnClick(props.OnOverflow)
+		indicator := idButton(id+"::overflow", fmt.Sprintf("+%d", hidden)).OnClick(props.OnOverflow)
 		indicator = indicator.WithFlex(FlexStyle{Width: Px(size), Height: Px(size), NoShrink: true})
 		if props.Layout == AvatarGroupStack && visible > 0 {
 			indicator.Widget.Flex.Margin.Left = -hiddenWidth
@@ -124,7 +129,7 @@ func NewAvatarGroup(id string, props AvatarGroupProps, members ...AvatarMember) 
 		children = append(children, indicator)
 	}
 
-	group := NewFlex(id, style, children...)
+	group := idNewFlex(id, style, children...)
 	label := avatarGroupLabel(props.Label, len(members))
 	group.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityGroup, Label: &label}
 	return group

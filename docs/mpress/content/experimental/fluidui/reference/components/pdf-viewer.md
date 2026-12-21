@@ -30,7 +30,7 @@ func pdfViewerExample() fluidui.Element {
 		FitWidth: true,
 	})
 	if err != nil {
-		return fluidui.NewText("pdf-error", "Cannot open the document: "+err.Error(), fluidui.TextProps{})
+		return fluidui.NewText("Cannot open the document: "+err.Error(), fluidui.TextProps{})
 	}
 	return viewer.Element.WithHeight(fluidui.Px(420))
 }

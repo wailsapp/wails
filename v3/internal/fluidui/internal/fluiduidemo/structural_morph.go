@@ -17,13 +17,13 @@ func (d *Demo) structuralControls() fluidui.Element {
 // Mount the element, then call the returned registration function.
 func StructuralMorphSample(app *fluidui.UI, status func(string)) (fluidui.Element, func() error) {
 	s := &structuralControlsDemo{app: app, status: status, levels: [2]float64{35, 75}, enabled: [2]bool{true, false}}
-	actions := fluidui.FlexRow("structure-actions",
-		fluidui.Button("structure-combine", "Combine channels").OnClick(func() { s.change(true) }),
-		fluidui.Button("structure-split", "Split channels").Variant(fluidui.Outline).OnClick(func() { s.change(false) }),
-	).Gap(8)
-	return fluidui.FlexColumn("structure-sample", s.tree(false), actions,
-			fluidui.Text("structure-hint", "Adjust both channels together. Select Channel controls in the inspector to save A/B states.").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
-		).Gap(14).MinWidth(fluidui.Px(0)), func() error {
+	actions := fluidui.FlexRow(
+		fluidui.Button("Combine channels").ID("structure-combine").OnClick(func() { s.change(true) }),
+		fluidui.Button("Split channels").ID("structure-split").Variant(fluidui.Outline).OnClick(func() { s.change(false) }),
+	).ID("structure-actions").Gap(8)
+	return fluidui.FlexColumn(s.tree(false), actions,
+			fluidui.Text("Adjust both channels together. Select Channel controls in the inspector to save A/B states.").ID("structure-hint").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}),
+		).ID("structure-sample").Gap(14).MinWidth(fluidui.Px(0)), func() error {
 			return app.RegisterStructuralStates("structure-scene", fluidui.StructuralStates{
 				Initial: "channels",
 				Build: map[string]func(string) (fluidui.StructuralMorph, error){
@@ -51,49 +51,49 @@ type structuralControlsDemo struct {
 }
 
 func (s *structuralControlsDemo) tree(grouped bool) fluidui.Element {
-	title := fluidui.NewInput("structure-name", fluidui.InputProps{Value: "Studio mix"}).Height(fluidui.Px(32))
+	title := fluidui.NewInput(fluidui.InputProps{Value: "Studio mix"}).ID("structure-name").Height(fluidui.Px(32))
 	titleLabel := "Mix name"
 	title.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &titleLabel}
 	var content fluidui.Element
 	if grouped {
-		master := fluidui.NewDial("structure-master", fluidui.SliderProps{Value: s.master, OnChange: func(value float64) {
+		master := fluidui.NewDial(fluidui.SliderProps{Value: s.master, OnChange: func(value float64) {
 			delta := value - s.master
 			for i := range s.levels {
 				s.levels[i] = max(0, min(100, s.levels[i]+delta))
 			}
 			s.master = value
-		}}).Width(fluidui.Px(76)).Height(fluidui.Px(76))
+		}}).ID("structure-master").Width(fluidui.Px(76)).Height(fluidui.Px(76))
 		masterLabel := "Master level"
 		master.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &masterLabel}
-		enabled := fluidui.NewCheckbox("structure-enabled", fluidui.CheckboxProps{Checked: s.enabled[0] && s.enabled[1], OnChange: func(on bool) {
+		enabled := fluidui.NewCheckbox(fluidui.CheckboxProps{Checked: s.enabled[0] && s.enabled[1], OnChange: func(on bool) {
 			s.enabled = [2]bool{on, on}
 			if w, ok := s.app.Lookup("structure-enabled"); ok {
 				w.Indeterminate = false
 			}
-		}})
+		}}).ID("structure-enabled")
 		enabled.Widget.Indeterminate = s.enabled[0] != s.enabled[1]
 		enabledLabel := "Enable both channels"
 		enabled.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &enabledLabel}
-		content = fluidui.FlexRow("structure-master-panel", master,
-			fluidui.FlexColumn("structure-master-text", fluidui.NewText("structure-master-title", "Master channel", fluidui.TextProps{Truncate: true}), fluidui.Text("structure-master-description", "Adjust both levels together").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), fluidui.FlexRow("structure-enabled-row", enabled, fluidui.NewText("structure-enabled-label", "Channels enabled", fluidui.TextProps{Truncate: true}).For("structure-enabled")).Gap(8).Align(fluidui.AlignCenter)).Gap(10),
-		).Gap(22).Align(fluidui.AlignCenter).Padding(18).Height(fluidui.Px(124)).Width(fluidui.Percent(100))
+		content = fluidui.FlexRow(master,
+			fluidui.FlexColumn(fluidui.NewText("Master channel", fluidui.TextProps{Truncate: true}).ID("structure-master-title"), fluidui.Text("Adjust both levels together").ID("structure-master-description").FontSize(12).Muted().Truncate().WithFlex(fluidui.FlexStyle{Height: fluidui.TextPx(18), NoShrink: true}), fluidui.FlexRow(enabled, fluidui.NewText("Channels enabled", fluidui.TextProps{Truncate: true}).ID("structure-enabled-label").For("structure-enabled")).ID("structure-enabled-row").Gap(8).Align(fluidui.AlignCenter)).ID("structure-master-text").Gap(10),
+		).ID("structure-master-panel").Gap(22).Align(fluidui.AlignCenter).Padding(18).Height(fluidui.Px(124)).Width(fluidui.Percent(100))
 	} else {
 		var channels []fluidui.Element
 		for i, label := range []string{"Left channel", "Right channel"} {
 			id := fmt.Sprintf("structure-channel-%d", i)
-			level := fluidui.NewSlider(id+"-level", fluidui.SliderProps{Value: s.levels[i], OnChange: func(value float64) { s.levels[i] = value }}).Height(fluidui.Px(28))
+			level := fluidui.NewSlider(fluidui.SliderProps{Value: s.levels[i], OnChange: func(value float64) { s.levels[i] = value }}).ID(id + "-level").Height(fluidui.Px(28))
 			levelLabel := label + " level"
 			level.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &levelLabel}
-			on := fluidui.NewSwitch(id+"-enabled", fluidui.SwitchProps{Checked: s.enabled[i], OnChange: func(value bool) { s.enabled[i] = value }})
+			on := fluidui.NewSwitch(fluidui.SwitchProps{Checked: s.enabled[i], OnChange: func(value bool) { s.enabled[i] = value }}).ID(id + "-enabled")
 			enableLabel := "Enable " + label
 			on.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &enableLabel}
-			channels = append(channels, fluidui.FlexColumn(id,
-				fluidui.FlexRow(id+"-heading", fluidui.NewText(id+"-title", label, fluidui.TextProps{Truncate: true}).Grow(1), on).Align(fluidui.AlignCenter).Gap(8), level,
-			).Gap(16).Padding(18).Height(fluidui.Px(124)).Grow(1).Basis(fluidui.Px(0)).MinWidth(fluidui.Px(0)))
+			channels = append(channels, fluidui.FlexColumn(
+				fluidui.FlexRow(fluidui.NewText(label, fluidui.TextProps{Truncate: true}).ID(id+"-title").Grow(1), on).ID(id+"-heading").Align(fluidui.AlignCenter).Gap(8), level,
+			).ID(id).Gap(16).Padding(18).Height(fluidui.Px(124)).Grow(1).Basis(fluidui.Px(0)).MinWidth(fluidui.Px(0)))
 		}
-		content = fluidui.FlexRow("structure-individual", channels...).Gap(20).Width(fluidui.Percent(100))
+		content = fluidui.FlexRow(channels...).ID("structure-individual").Gap(20).Width(fluidui.Percent(100))
 	}
-	root := fluidui.FlexColumn("structure-scene", title, content).Gap(14).Height(fluidui.Px(170)).Width(fluidui.Percent(100))
+	root := fluidui.FlexColumn(title, content).ID("structure-scene").Gap(14).Height(fluidui.Px(170)).Width(fluidui.Percent(100))
 	label := "Channel controls"
 	root.Widget.Accessibility = &fluidui.AccessibilityOptions{Label: &label}
 	return root

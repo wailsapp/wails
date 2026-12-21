@@ -283,7 +283,7 @@ func (a *App) do(work func()) func() error {
 
 // Content is the wizard's window: the backdrop, the sidebar and the page.
 func (a *App) Content() fluidui.Element {
-	pages := fluidui.Pages("steps", a.step).
+	pages := fluidui.Pages(a.step).ID("steps").
 		Page(stepSplash, a.splashPage()).
 		Page(stepChecking, a.checkingPage()).
 		Page(stepDepsReady, a.depsReadyPage()).
@@ -301,18 +301,18 @@ func (a *App) Content() fluidui.Element {
 		Page(stepTemplateSelect, a.templatePage()).
 		Page(stepComplete, a.completePage())
 
-	content := fluidui.FlexColumn("content",
-		fluidui.FlexColumn("pages", pages).Grow(1).Fill(),
+	content := fluidui.FlexColumn(
+		fluidui.FlexColumn(pages).ID("pages").Grow(1).Fill(),
 		a.toast(),
-	).Grow(1).MinWidth(fluidui.Px(576)).Background(fluidui.Solid(fluidui.ColorCard))
+	).ID("content").Grow(1).MinWidth(fluidui.Px(576)).Background(fluidui.Solid(fluidui.ColorCard))
 
-	root := fluidui.FlexRow("root",
-		fluidui.NewCustom("backdrop", a.paintBackdrop).Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0)),
+	root := fluidui.FlexRow(
+		fluidui.NewCustom(a.paintBackdrop).ID("backdrop").Absolute(fluidui.Px(0), fluidui.Px(0), fluidui.Px(0), fluidui.Px(0)),
 		a.sidebar(),
-		fluidui.FlexColumn("divider").Width(fluidui.Px(1)).NoShrink().Background(fluidui.Solid(fluidui.ColorBorder)),
+		fluidui.FlexColumn().ID("divider").Width(fluidui.Px(1)).NoShrink().Background(fluidui.Solid(fluidui.ColorBorder)),
 		content,
 		a.bugDialog(),
-	).Fill()
+	).ID("root").Fill()
 	return root.WithBeforeLayout(a.beforeLayout)
 }
 
@@ -369,7 +369,7 @@ func (a *App) sidebar() fluidui.Element {
 	logo := custom("sidebar-logo", 144, 96, func(r *fluidui.Renderer, b fluidui.Rect) {
 		drawBitmap(r, b, a.assets.logo(r.Theme.Dark))
 	})
-	footer := fluidui.FlexRow("sidebar-footer",
+	footer := fluidui.FlexRow(
 		a.footerButton("report-bug", "Report a bug", func(r *fluidui.Renderer, b fluidui.Rect) {
 			_ = r.DrawIcon(b, lucide.TriangleAlert, fluidui.IconOptions{Color: pick(r, gray500, gray400), StrokeWidth: 2})
 		}, a.do(a.reportBug)),
@@ -377,12 +377,12 @@ func (a *App) sidebar() fluidui.Element {
 			drawBitmap(r, b, a.assets.glyph(heartPath, box24, red500))
 		}, a.do(func() { a.open("https://github.com/sponsors/leaanthony") })),
 		a.themeButton(),
-	).Gap(12).Justify(fluidui.JustifyCenter).Padding(16)
-	return fluidui.FlexColumn("sidebar",
-		fluidui.FlexRow("sidebar-logo-box", logo).Justify(fluidui.JustifyCenter).Padding(24),
-		fluidui.FlexColumn("sidebar-steps", rows...).Gap(4).Padding(8, 16).Grow(1),
+	).ID("sidebar-footer").Gap(12).Justify(fluidui.JustifyCenter).Padding(16)
+	return fluidui.FlexColumn(
+		fluidui.FlexRow(logo).ID("sidebar-logo-box").Justify(fluidui.JustifyCenter).Padding(24),
+		fluidui.FlexColumn(rows...).ID("sidebar-steps").Gap(4).Padding(8, 16).Grow(1),
 		footer,
-	).Width(fluidui.Px(192)).Height(fluidui.Percent(100)).NoShrink().Background(fluidui.Solid(fluidui.ColorSidebar))
+	).ID("sidebar").Width(fluidui.Px(192)).Height(fluidui.Percent(100)).NoShrink().Background(fluidui.Solid(fluidui.ColorSidebar))
 }
 
 // stageRow is one stage in the sidebar: a numbered or ticked circle and its name.
@@ -440,7 +440,7 @@ func (a *App) dockerSubtask() fluidui.Element {
 
 // footerButton is one of the sidebar's icon buttons.
 func (a *App) footerButton(id, label string, paintIcon func(*fluidui.Renderer, fluidui.Rect), action func() error) fluidui.Element {
-	b := fluidui.Button(id, label).Size(24, 24).Padding(0).WithTooltip(label).Do(action)
+	b := fluidui.Button(label).ID(id).Size(24, 24).Padding(0).WithTooltip(label).Do(action)
 	b.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {
 		paintIconButton(r, w.Bounds, s, paintIcon)
 		return true
@@ -462,7 +462,7 @@ func paintIconButton(r *fluidui.Renderer, b fluidui.Rect, s fluidui.ControlState
 
 // themeButton switches light and dark: a sun in dark, a moon in light.
 func (a *App) themeButton() fluidui.Element {
-	b := fluidui.Button("theme", "Switch to light mode").Size(24, 24).Padding(0).OnClick(func() {
+	b := fluidui.Button("Switch to light mode").ID("theme").Size(24, 24).Padding(0).OnClick(func() {
 		dark := !a.shownDark.Load()
 		if a.platform.SetDark != nil {
 			a.platform.SetDark(dark)
@@ -521,13 +521,13 @@ func (a *App) reportBug() {
 
 // bugDialog is the web wizard's bug report overlay.
 func (a *App) bugDialog() fluidui.Element {
-	return fluidui.Dialog("bug-dialog",
-		fluidui.FlexRow("bug-head",
+	return fluidui.Dialog(
+		fluidui.FlexRow(
 			badge("bug-check", 40, 20, 0, modal(rgb(0xdcfce7), rgb(0x14532d)), lucide.Check, modal(green600, rgb(0x4ade80)), 2),
-			fluidui.Text("bug-title", "Template Copied!").FontSize(18).Weight(600),
-		).Gap(12).Align(fluidui.AlignCenter),
-		fluidui.Text("bug-body", "The issue template has been copied to your clipboard. Click below to open the GitHub issue and paste it into a new comment.").FontSize(14).Muted(),
-		fluidui.FlexRow("bug-actions",
+			fluidui.Text("Template Copied!").ID("bug-title").FontSize(18).Weight(600),
+		).ID("bug-head").Gap(12).Align(fluidui.AlignCenter),
+		fluidui.Text("The issue template has been copied to your clipboard. Click below to open the GitHub issue and paste it into a new comment.").ID("bug-body").FontSize(14).Muted(),
+		fluidui.FlexRow(
 			button("bug-cancel", "Cancel", styleSoft).Grow(1).OnClick(func() { a.bugOpen.Set(false) }),
 			button("bug-open", "Open GitHub", styleSolidRed).Grow(1).Do(a.do(func() {
 				if url, _ := a.bugURL.Load().(string); url != "" {
@@ -535,19 +535,19 @@ func (a *App) bugDialog() fluidui.Element {
 				}
 				a.bugOpen.Set(false)
 			})),
-		).Gap(12),
-	).BindOpen(a.bugOpen).Width(fluidui.Px(384)).Gap(16)
+		).ID("bug-actions").Gap(12),
+	).ID("bug-dialog").BindOpen(a.bugOpen).Width(fluidui.Px(384)).Gap(16)
 }
 
 // toast is the "Docker image ready" notice the page shows when a background
 // download finishes.
 func (a *App) toast() fluidui.Element {
-	return fluidui.FlexRow("docker-toast",
+	return fluidui.FlexRow(
 		custom("docker-toast-icon", 16, 16, func(r *fluidui.Renderer, b fluidui.Rect) {
 			_ = r.DrawIcon(b, lucide.Check, fluidui.IconOptions{Color: white, StrokeWidth: 2.5})
 		}),
-		fluidui.Text("docker-toast-text", "Docker image ready").FontSize(14).Weight(500).Color(white),
-	).Gap(8).Align(fluidui.AlignCenter).Padding(8, 12).Radius(8).Background(fluidui.Solid(green500)).
+		fluidui.Text("Docker image ready").ID("docker-toast-text").FontSize(14).Weight(500).Color(white),
+	).ID("docker-toast").Gap(8).Align(fluidui.AlignCenter).Padding(8, 12).Radius(8).Background(fluidui.Solid(green500)).
 		Shadow(fluidui.Elevation(3)...).Absolute(fluidui.Px(16), fluidui.Px(16), fluidui.Length{}, fluidui.Length{}).BindVisible(a.dockerToast)
 }
 

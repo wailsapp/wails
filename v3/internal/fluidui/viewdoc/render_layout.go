@@ -202,7 +202,7 @@ func (b *widgetCompiler) chart(n *Node, w *fluidui.Widget, p Props) {
 	if !circular {
 		chart.Max = RoundedScale(rows)
 	}
-	b.adopt(w, fluidui.NewChart(w.ID, fluidui.ChartProps{Options: *chart}))
+	b.adopt(w, fluidui.NewChart(fluidui.ChartProps{Options: *chart}).ID(w.ID))
 	w.Flex.Height = fluidui.Px(cssPixels(p.str("height"), 240))
 }
 

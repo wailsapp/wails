@@ -25,9 +25,9 @@ func NewVerticalDivider(id string) fluidui.Element {
 }
 
 func newDivider(id string, vertical bool) fluidui.Element {
-	e := fluidui.NewCustom(id, func(r *fluidui.Renderer, b fluidui.Rect) {
+	e := fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
 		paintDivider(r, b, vertical)
-	})
+	}).ID(id)
 	style := fluidui.FlexStyle{Width: fluidui.Percent(100), Height: fluidui.Px(DividerThickness), NoShrink: true}
 	if vertical {
 		style.Width, style.Height = fluidui.Px(DividerThickness), fluidui.Percent(100)

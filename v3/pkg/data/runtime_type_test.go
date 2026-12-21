@@ -395,7 +395,7 @@ func TestATableOfRowsFromARuntimeStore(t *testing.T) {
 	must(t, notes.Put(record(shape, map[string]any{"ID": "a", "Title": "One"})))
 	list, err := notes.Rows()
 	must(t, err)
-	table := fluidui.TableOf[any]("notes", list)
+	table := fluidui.TableOf[any](list).ID("notes")
 	if err := table.Err(); err != nil {
 		t.Fatal(err)
 	}
@@ -404,7 +404,7 @@ func TestATableOfRowsFromARuntimeStore(t *testing.T) {
 		_, ok := view.Lookup("notes::body")
 		return ok
 	})
-	if bare := fluidui.TableOf[any]("bare", fluidui.NewProperty([]any{})); bare.Err() == nil {
+	if bare := fluidui.TableOf[any](fluidui.NewProperty([]any{})).ID("bare"); bare.Err() == nil {
 		t.Fatal("a table of any with nothing to say what it holds was accepted")
 	}
 }

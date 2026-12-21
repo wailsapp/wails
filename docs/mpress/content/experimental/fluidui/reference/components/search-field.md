@@ -18,11 +18,11 @@ anywhere a window's tree takes one.
 ```go
 func searchFieldExample() fluidui.Element {
 	files := []string{"README.md", "main.go", "main_test.go", "go.mod", "ui.go"}
-	status := fluidui.NewText("search-status", "5 files", fluidui.TextProps{})
+	status := fluidui.NewText("5 files", fluidui.TextProps{})
 	var matches []string
 	step := 0
-	return fluidui.NewFlex("search-field-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(340)},
-		fluidui.NewSearchField("search", fluidui.SearchFieldProps{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Width: fluidui.Px(340)},
+		fluidui.NewSearchField(fluidui.SearchFieldProps{
 			Placeholder: "Find a file",
 			OnChange: func(query string) {
 				matches, step = nil, 0
@@ -55,7 +55,7 @@ func searchFieldExample() fluidui.Element {
 ### NewSearchField
 
 ```go
-func NewSearchField(id string, p SearchFieldProps) Element
+func NewSearchField(p SearchFieldProps) Element
 ```
 
 NewSearchField returns the SearchField as an element. Use Into to reach its \*SearchField.

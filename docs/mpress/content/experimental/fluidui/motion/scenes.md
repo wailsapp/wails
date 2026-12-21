@@ -18,27 +18,27 @@ Give `fluidui.Pages` a scene. Components that are the same thing on two pages fl
 func scenes() fluidui.Element {
 	nav := fluidui.NewNav("home")
 	stat := func(id, caption, value string) fluidui.Element {
-		return fluidui.Card(id, fluidui.Text(id+"-caption", caption).Muted(), fluidui.Text(id+"-value", value).FontSize(26).Weight(700)).Grow(1)
+		return fluidui.Card(fluidui.Text(caption).ID(id+"-caption").Muted(), fluidui.Text(value).ID(id+"-value").FontSize(26).Weight(700)).ID(id).Grow(1)
 	}
-	home := fluidui.FlexColumn("home-body",
-		fluidui.Text("home-title", "Good morning").FontSize(28).Weight(700),
-		fluidui.FlexRow("home-stats", stat("visits", "Visits", "1,204"), stat("signups", "Sign-ups", "87")).Gap(12),
-		fluidui.Card("recent", fluidui.Text("recent-name", "FluidUI redesign").Weight(600)).Width(fluidui.Px(280)).SceneKey("project"),
-	).Gap(16)
-	projects := fluidui.FlexColumn("projects-body",
-		fluidui.Text("projects-title", "Projects").FontSize(28).Weight(700),
-		fluidui.Card("open", fluidui.Text("open-name", "FluidUI redesign").FontSize(24).Weight(700)).SceneKey("project"),
-	).Gap(16)
-	return fluidui.FlexRow("scene-app",
-		fluidui.NewSidebar("sidebar", fluidui.SidebarOptions{
+	home := fluidui.FlexColumn(
+		fluidui.Text("Good morning").ID("home-title").FontSize(28).Weight(700),
+		fluidui.FlexRow(stat("visits", "Visits", "1,204"), stat("signups", "Sign-ups", "87")).ID("home-stats").Gap(12),
+		fluidui.Card(fluidui.Text("FluidUI redesign").ID("recent-name").Weight(600)).ID("recent").Width(fluidui.Px(280)).SceneKey("project"),
+	).ID("home-body").Gap(16)
+	projects := fluidui.FlexColumn(
+		fluidui.Text("Projects").ID("projects-title").FontSize(28).Weight(700),
+		fluidui.Card(fluidui.Text("FluidUI redesign").ID("open-name").FontSize(24).Weight(700)).ID("open").SceneKey("project"),
+	).ID("projects-body").Gap(16)
+	return fluidui.FlexRow(
+		fluidui.NewSidebar(fluidui.SidebarOptions{
 			Items:  []fluidui.SidebarItem{{Value: "home", Text: "Home"}, {Value: "projects", Text: "Projects"}},
 			Active: "home",
-		}).BindValue(nav),
-		fluidui.Pages("pages", nav).
+		}).ID("sidebar").BindValue(nav),
+		fluidui.Pages(nav).ID("pages").
 			Scene(fluidui.SceneTransition{Effect: fluidui.TransitionSlide, Angle: 90, Timing: fluidui.Transition{Duration: .5, Easing: fluidui.EaseInOut}}).
 			Page("home", home).
 			Page("projects", projects),
-	).Fill()
+	).ID("scene-app").Fill()
 }
 ```
 
@@ -78,12 +78,12 @@ Every suggestion can be changed. `Links` switches a pair off, adds one, or gives
 ```go
 func tuned() fluidui.Element {
 	nav := fluidui.NewNav("list")
-	return fluidui.FlexColumn("tuned-app",
-		fluidui.FlexRow("tuned-switch",
-			fluidui.Button("show-list", "List").OnClick(func() { nav.Set("list") }),
-			fluidui.Button("show-detail", "Detail").OnClick(func() { nav.Set("detail") }),
-		).Gap(8),
-		fluidui.Pages("tuned", nav).
+	return fluidui.FlexColumn(
+		fluidui.FlexRow(
+			fluidui.Button("List").ID("show-list").OnClick(func() { nav.Set("list") }),
+			fluidui.Button("Detail").ID("show-detail").OnClick(func() { nav.Set("detail") }),
+		).ID("tuned-switch").Gap(8),
+		fluidui.Pages(nav).ID("tuned").
 			Scene(fluidui.SceneTransition{
 				Effect: fluidui.TransitionFade,
 				Links: []fluidui.SceneLink{
@@ -95,17 +95,17 @@ func tuned() fluidui.Element {
 					{ID: "detail-actions", Effect: fluidui.TransitionSlide, Delay: .2},
 				},
 			}).
-			Page("list", fluidui.FlexColumn("list-body",
-				fluidui.Text("list-title", "Photos").FontSize(24),
-				fluidui.Card("row-photo", fluidui.Text("row-caption", "Harbour at dawn")).Size(160, 90),
-			).Gap(12)).
-			Page("detail", fluidui.FlexColumn("detail-body",
-				fluidui.Text("detail-title", "Harbour at dawn").FontSize(24),
-				fluidui.Card("hero", fluidui.Text("hero-caption", "Harbour at dawn")).Height(fluidui.Px(240)),
-				fluidui.Text("detail-text", "Taken on the first morning."),
-				fluidui.Button("detail-actions", "Share"),
-			).Gap(12)),
-	).Gap(12)
+			Page("list", fluidui.FlexColumn(
+				fluidui.Text("Photos").ID("list-title").FontSize(24),
+				fluidui.Card(fluidui.Text("Harbour at dawn").ID("row-caption")).ID("row-photo").Size(160, 90),
+			).ID("list-body").Gap(12)).
+			Page("detail", fluidui.FlexColumn(
+				fluidui.Text("Harbour at dawn").ID("detail-title").FontSize(24),
+				fluidui.Card(fluidui.Text("Harbour at dawn").ID("hero-caption")).ID("hero").Height(fluidui.Px(240)),
+				fluidui.Text("Taken on the first morning.").ID("detail-text"),
+				fluidui.Button("Share").ID("detail-actions"),
+			).ID("detail-body").Gap(12)),
+	).ID("tuned-app").Gap(12)
 }
 ```
 

@@ -77,9 +77,9 @@ func main() {
 		time.AfterFunc(5*time.Second, app.Quit)
 		switch mode {
 		case "plain":
-			app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Plain", Width: 500, Height: 300, Content: window.Content(form)})
+			app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Plain", Width: 500, Height: 300, Content: window.Content(form)})
 		case "sized":
-			app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Sized", SizeToContent: true, Content: window.Content(form)})
+			app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Sized", SizeToContent: true, Content: window.Content(form)})
 		case "web":
 			app.Window.NewWithOptions(application.WebviewWindowOptions{Title: "Web", Width: 500, Height: 300, URL: "/"})
 		}
@@ -97,19 +97,19 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
-		app.Window.NewFluidWindow(application.FluidWindowOptions{Content: view.Content(page, view.OnError(func(err error) { log.Print(err) }))})
+		app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Content: view.Content(page, view.OnError(func(err error) { log.Print(err) }))})
 		run(app)
 		return
 	case "bad skin":
-		app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Bad", Content: window.Content(content, window.Skin("chintz"))})
+		app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Bad", Content: window.Content(content, window.Skin("chintz"))})
 		run(app)
 		return
 	case "no element":
-		app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Empty", Content: window.Content(func() fluidui.Element { return fluidui.Element{} })})
+		app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Empty", Content: window.Content(func() fluidui.Element { return fluidui.Element{} })})
 		run(app)
 		return
 	case "dies":
-		dies := app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Dies", Width: 300, Height: 200, Content: window.Content(content, window.WithView(func(v *window.View) {
+		dies := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Dies", Width: 300, Height: 200, Content: window.Content(content, window.WithView(func(v *window.View) {
 			v.Layout = func(width, _ int) error {
 				if width > 300 {
 					return errors.New("the window died")
@@ -121,7 +121,7 @@ func main() {
 		run(app)
 		return
 	case "no content":
-		app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "None"})
+		app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "None"})
 		run(app)
 		return
 	}
@@ -143,56 +143,56 @@ func main() {
 	tray := app.SystemTray.New()
 	tray.SetLabel("Mixed")
 	var main *application.WebviewWindow
-	main = app.Window.NewFluidWindow(application.FluidWindowOptions{
+	main = app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Name: "main", Title: "Main", Width: 420, Height: 420, MinWidth: 300, MinHeight: 300, UseApplicationMenu: true,
 		KeyBindings: map[string]func(application.Window){"F2": func(application.Window) { state.Set("key binding") }},
 		Content: window.Content(func() fluidui.Element {
-			return fluidui.FlexColumn("root",
-				fluidui.Text("message", "").BindText(message),
-				fluidui.Text("state", "").BindText(state),
-				fluidui.Button("ping", "Ping").OnClick(func() { app.Event.Emit("gpu:ping") }),
-				fluidui.Button("probe", "Probe").Do(func() error {
+			return fluidui.FlexColumn(
+				fluidui.Text("").ID("message").BindText(message),
+				fluidui.Text("").ID("state").BindText(state),
+				fluidui.Button("Ping").ID("ping").OnClick(func() { app.Event.Emit("gpu:ping") }),
+				fluidui.Button("Probe").ID("probe").Do(func() error {
 					state.Set(probe(app, main, web, tray))
 					return nil
 				}),
-				fluidui.Button("second", "Second window").Do(func() error {
-					second := app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "second", Title: "Second", Width: 300, Height: 200, Content: window.Content(content)})
+				fluidui.Button("Second window").ID("second").Do(func() error {
+					second := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "second", Title: "Second", Width: 300, Height: 200, Content: window.Content(content)})
 					second.OnWindowEvent(events.Common.WindowClosing, func(*application.WindowEvent) { fmt.Println("event: second closing") })
 					return nil
 				}),
-				fluidui.Button("missing", "A window that cannot open").Do(func() error {
+				fluidui.Button("A window that cannot open").ID("missing").Do(func() error {
 					state.Set("opening a bad window")
-					app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Late", Content: window.Content(content, window.Skin("chintz"))})
+					app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Late", Content: window.Content(content, window.Skin("chintz"))})
 					return nil
 				}),
-				fluidui.Button("failing", "A window with no content").Do(func() error {
-					app.Window.NewFluidWindow(application.FluidWindowOptions{Title: "Failing", Content: window.Content(func() fluidui.Element { return fluidui.Element{} })})
+				fluidui.Button("A window with no content").ID("failing").Do(func() error {
+					app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Title: "Failing", Content: window.Content(func() fluidui.Element { return fluidui.Element{} })})
 					return nil
 				}),
-				fluidui.Button("dialog", "A dialog").Do(func() error {
+				fluidui.Button("A dialog").ID("dialog").Do(func() error {
 					go app.Dialog.Info().SetTitle("Over a GPU window").SetMessage("Attached").AttachToWindow(main).Show()
 					return nil
 				}),
-				fluidui.Button("quit", "Quit").Do(func() error {
+				fluidui.Button("Quit").ID("quit").Do(func() error {
 					draft.Set("the last thing typed")
 					app.Quit()
 					return nil
 				}),
-			).Padding(16).Gap(6)
+			).ID("root").Padding(16).Gap(6)
 		}),
 	})
 	main.OnWindowEvent(events.Common.WindowFocus, func(*application.WindowEvent) { fmt.Println("event: main focused") })
 	app.Event.On("web:ready", func(event *application.CustomEvent) { message.Set(fmt.Sprint(event.Data)) })
 	app.Event.On("web:pong", func(event *application.CustomEvent) { message.Set(fmt.Sprint(event.Data)) })
 
-	tray.AttachWindow(app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "tray", Title: "Tray", Width: 200, Height: 120, Hidden: true, HideOnEscape: true, Content: window.Content(content)}))
+	tray.AttachWindow(app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "tray", Title: "Tray", Width: 200, Height: 120, Hidden: true, HideOnEscape: true, Content: window.Content(content)}))
 	run(app)
 }
 
-func content() fluidui.Element { return fluidui.Text("hello", "Hello") }
+func content() fluidui.Element { return fluidui.Text("Hello").ID("hello") }
 
 // styles is each look a GPU window can ask for, one at a time.
-var styles = map[string]application.FluidWindowOptions{
+var styles = map[string]application.FluidUIWindowOptions{
 	"solid":       {},
 	"transparent": {BackgroundType: application.BackgroundTypeTransparent, Mac: application.MacWindow{Backdrop: application.MacBackdropTransparent}},
 	"translucent": {BackgroundType: application.BackgroundTypeTranslucent, Mac: application.MacWindow{Backdrop: application.MacBackdropTranslucent}},
@@ -218,17 +218,17 @@ func style(app *application.App, name string) {
 	options.Name, options.Title, options.Width, options.Height = "main", "Style "+name, 500, 300
 	options.EnableFileDrop = true
 	options.Content = window.Content(func() fluidui.Element {
-		return fluidui.FlexColumn("root",
-			fluidui.FlexRow("handle", fluidui.Text("grip", "Drag here"), fluidui.Button("inside", "Inside the handle").Variant(fluidui.Outline)).Height(fluidui.Px(48)).Gap(12).WindowDrag(),
-			fluidui.Text("title", "The quick brown fox").FontSize(24).Weight(600),
-			fluidui.Text("status", "").BindText(status),
-			fluidui.FlexRow("drop", fluidui.Text("droptext", "Drop files here")).Padding(16).OnFileDrop(func(paths []string) error {
+		return fluidui.FlexColumn(
+			fluidui.FlexRow(fluidui.Text("Drag here").ID("grip"), fluidui.Button("Inside the handle").ID("inside").Variant(fluidui.Outline)).ID("handle").Height(fluidui.Px(48)).Gap(12).WindowDrag(),
+			fluidui.Text("The quick brown fox").ID("title").FontSize(24).Weight(600),
+			fluidui.Text("").ID("status").BindText(status),
+			fluidui.FlexRow(fluidui.Text("Drop files here").ID("droptext")).ID("drop").Padding(16).OnFileDrop(func(paths []string) error {
 				status.Set("element got " + strings.Join(paths, ","))
 				return nil
 			}),
-		).Padding(24).Gap(12)
+		).ID("root").Padding(24).Gap(12)
 	})
-	win := app.Window.NewFluidWindow(options)
+	win := app.Window.NewFluidUIWindow(options)
 	win.OnWindowEvent(events.Common.WindowFilesDropped, func(event *application.WindowEvent) {
 		fmt.Println("dropped", event.Context().DroppedFiles(), "on", event.Context().DropTargetDetails().ElementID)
 	})
@@ -248,24 +248,24 @@ const prose = "The quick brown fox jumps over the lazy dog, and then the dog get
 func tall() fluidui.Element {
 	rows := make([]fluidui.Element, 60)
 	for i := range rows {
-		rows[i] = fluidui.Button(fmt.Sprint("row-", i), "Row")
+		rows[i] = fluidui.Button("Row").ID(fmt.Sprint("row-", i))
 	}
-	return fluidui.FlexColumn("root", rows...).Padding(16).Gap(12)
+	return fluidui.FlexColumn(rows...).ID("root").Padding(16).Gap(12)
 }
 
 func form() fluidui.Element {
-	return fluidui.FlexColumn("root",
-		fluidui.Text("title", "Sized to fit").FontSize(24).Weight(600),
-		fluidui.Input("name").Placeholder("Your name").Fluid(),
-		fluidui.Button("save", "Save"),
-	).Padding(24).Gap(12)
+	return fluidui.FlexColumn(
+		fluidui.Text("Sized to fit").ID("title").FontSize(24).Weight(600),
+		fluidui.Input().ID("name").Placeholder("Your name").Fluid(),
+		fluidui.Button("Save").ID("save"),
+	).ID("root").Padding(24).Gap(12)
 }
 
 func wrapped() fluidui.Element {
-	return fluidui.FlexColumn("root",
-		fluidui.NewTypography("text", prose, fluidui.TypographyProps{Style: fluidui.Paragraph}),
-		fluidui.Button("save", "Save"),
-	).Padding(24).Gap(12)
+	return fluidui.FlexColumn(
+		fluidui.NewTypography(prose, fluidui.TypographyProps{Style: fluidui.Paragraph}).ID("text"),
+		fluidui.Button("Save").ID("save"),
+	).ID("root").Padding(24).Gap(12)
 }
 
 // fit opens each kind of window that sizes to its content, and logs each frame's size
@@ -293,30 +293,30 @@ func fit(app *application.App) {
 		if err != nil {
 			log.Fatal(err)
 		}
-		app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "first", Title: "First", SizeToContent: true, Content: window.Content(form, window.Capture(uihost.Key{}, frames, capture))})
+		app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "first", Title: "First", SizeToContent: true, Content: window.Content(form, window.Capture(uihost.Key{}, frames, capture))})
 		return
 	}
-	watch("Form", app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "form", Title: "Form", SizeToContent: true, Content: window.Content(form, logged("Form"))}))
-	watch("Wrapped", app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "wrapped", Title: "Wrapped", Width: 420, SizeToContent: true, Content: window.Content(wrapped, logged("Wrapped"))}))
-	watch("Clamped", app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "clamped", Title: "Clamped", MinWidth: 500, MaxHeight: 150, SizeToContent: true, Content: window.Content(form, logged("Clamped"))}))
-	watch("Empty", app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "empty", Title: "Empty", SizeToContent: true, Content: window.Content(func() fluidui.Element {
-		return fluidui.FlexColumn("root", fluidui.FlexRow("spare").Grow(1)).Grow(1)
+	watch("Form", app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "form", Title: "Form", SizeToContent: true, Content: window.Content(form, logged("Form"))}))
+	watch("Wrapped", app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "wrapped", Title: "Wrapped", Width: 420, SizeToContent: true, Content: window.Content(wrapped, logged("Wrapped"))}))
+	watch("Clamped", app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "clamped", Title: "Clamped", MinWidth: 500, MaxHeight: 150, SizeToContent: true, Content: window.Content(form, logged("Clamped"))}))
+	watch("Empty", app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "empty", Title: "Empty", SizeToContent: true, Content: window.Content(func() fluidui.Element {
+		return fluidui.FlexColumn(fluidui.FlexRow().ID("spare").Grow(1)).ID("root").Grow(1)
 	}, logged("Empty"))}))
-	watch("Tall", app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "tall", Title: "Tall", SizeToContent: true, Content: window.Content(tall, logged("Tall"))}))
-	hidden := watch("Hidden", app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "hidden", Title: "Hidden", Hidden: true, SizeToContent: true, Content: window.Content(form, logged("Hidden"))}))
+	watch("Tall", app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "tall", Title: "Tall", SizeToContent: true, Content: window.Content(tall, logged("Tall"))}))
+	hidden := watch("Hidden", app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "hidden", Title: "Hidden", Hidden: true, SizeToContent: true, Content: window.Content(form, logged("Hidden"))}))
 	time.AfterFunc(1500*time.Millisecond, func() { hidden.Show() })
 	page, err := view.LoadView(fstest.MapFS{"home.view.json": viewFile("Home", "home")}, "home.view.json", view.NewBindings())
 	if err != nil {
 		log.Fatal(err)
 	}
-	watch("View", app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "view", Title: "View", SizeToContent: true, Content: view.Content(page)}))
+	watch("View", app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "view", Title: "View", SizeToContent: true, Content: view.Content(page)}))
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
 		time.AfterFunc(2500*time.Millisecond, func() {
 			for _, win := range app.Window.GetAll() {
 				width, height := win.Size()
 				fmt.Printf("size %s %dx%d\n", win.Name(), width, height)
 			}
-			second := watch("Second", app.Window.NewFluidWindow(application.FluidWindowOptions{Name: "second", Title: "Second", SizeToContent: true, Content: window.Content(form, logged("Second"))}))
+			second := watch("Second", app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{Name: "second", Title: "Second", SizeToContent: true, Content: window.Content(form, logged("Second"))}))
 			_ = second
 		})
 	})

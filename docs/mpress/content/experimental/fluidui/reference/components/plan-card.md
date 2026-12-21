@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func planCardExample() fluidui.Element {
-	status := fluidui.NewText("plan-status", "Choose what happens to the plan", fluidui.TextProps{})
-	return fluidui.NewFlex("plan-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewPlanCard("plan", fluidui.PlanCardProps{
+	status := fluidui.NewText("Choose what happens to the plan", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewPlanCard(fluidui.PlanCardProps{
 			Text:    "# Apply config defaults before decoding\n\n1. Move `applyDefaults` ahead of `json.Unmarshal` in `LoadConfig`.\n2. Add a test for an empty path.\n3. Run `go test ./pkg/config/...`.",
 			Actions: []fluidui.SelectOption{{Value: "copy", Label: "Copy to clipboard"}},
 			Buttons: []fluidui.PlanAction{
@@ -27,7 +27,7 @@ func planCardExample() fluidui.Element {
 				{Value: "implement", Label: "Implement plan", Primary: true},
 			},
 			OnAction: func(value string) { status.Widget.Text = "Chose: " + value },
-		}),
+		}).ID("plan"),
 		status)
 }
 ```
@@ -37,13 +37,13 @@ func planCardExample() fluidui.Element {
 ### NewPlanCard
 
 ```go
-func NewPlanCard(id string, props PlanCardProps) Element
+func NewPlanCard(props PlanCardProps) Element
 ```
 
 NewPlanCard is a card holding a plan written in Markdown. Its header is a "Plan" badge and a title: the plan's first heading, which is then left out of the body, or "Proposed plan" when it has none. A long plan, over 20 lines or 900 characters, starts collapsed to its first ten lines, fading into the card, with an "Expand plan" button beneath to show it all and "Collapse plan" to fold it again. The body can be selected and copied, and its links and tables work as in any MarkdownView. Use Into to reach its \*PlanCard:
 
 	var plan *fluidui.PlanCard
-	fluidui.NewPlanCard("plan-1", fluidui.PlanCardProps{
+	fluidui.NewPlanCard(fluidui.PlanCardProps{
 		Text:    proposal,
 		Actions: []fluidui.SelectOption{{Value: "copy", Label: "Copy to clipboard"}},
 		Buttons: []fluidui.PlanAction{{Value: "implement", Label: "Implement plan", Primary: true}, {Value: "revise", Label: "Keep planning"}},

@@ -58,8 +58,8 @@ func TestSidebarNavigationAndCollapse(t *testing.T) {
 
 func TestSidebarMobileSheetPreservesChildrenAndRestoresFocus(t *testing.T) {
 	ui := NewUI()
-	draft := Input("search").Value("unfinished search").Height(Px(36))
-	sidebar, err := ui.AddSidebar(SidebarOptions{ID: "sidebar", Header: []Element{draft}, Footer: []Element{NewLabel("footer", "Signed in")},
+	draft := idInput("search").Value("unfinished search").Height(Px(36))
+	sidebar, err := ui.AddSidebar(SidebarOptions{ID: "sidebar", Header: []Element{draft}, Footer: []Element{idNewLabel("footer", "Signed in")},
 		Items: []SidebarItem{{Value: "one", Text: "One"}, {Value: "two", Text: "Two"}}})
 	if err != nil {
 		t.Fatal(err)
@@ -128,7 +128,7 @@ func TestSidebarValidationAndGeneratedIDCollision(t *testing.T) {
 		}
 	}
 	ui := NewUI()
-	label := NewLabel("sidebar::sheet::close", "Existing")
+	label := idNewLabel("sidebar::sheet::close", "Existing")
 	if err := ui.AddTree(label); err != nil {
 		t.Fatal(err)
 	}
@@ -140,7 +140,7 @@ func TestSidebarValidationAndGeneratedIDCollision(t *testing.T) {
 func TestSidebarDispatchesBothThemesToGPU(t *testing.T) {
 	for _, theme := range []Theme{NeutralLight(), NeutralDark()} {
 		ui := NewUI()
-		_, err := ui.AddSidebar(SidebarOptions{ID: "sidebar", Header: []Element{Text("brand", "Acme").Weight(600)},
+		_, err := ui.AddSidebar(SidebarOptions{ID: "sidebar", Header: []Element{idText("brand", "Acme").Weight(600)},
 			Items: []SidebarItem{{Value: "home", Text: "Home"}, {Value: "projects", Text: "Projects"}}, Active: "home"})
 		if err != nil {
 			t.Fatal(err)

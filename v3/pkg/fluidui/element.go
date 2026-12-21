@@ -207,7 +207,28 @@ type elementEntry struct {
 }
 
 func flattenElements(elements []Element, parent string, entries *[]elementEntry, seen map[*Widget]bool) error {
+	return flattenElementsIn(nil, elements, parent, entries, seen)
+}
+
+// flattenElementsIn is flattenElements in a window that has the IDs taken reports, so
+// that an element named by its place is given one it does not have.
+func flattenElementsIn(taken func(string) bool, elements []Element, parent string, entries *[]elementEntry, seen map[*Widget]bool) error {
+	r := newIDResolver(taken)
+	start := len(*entries)
+	if err := r.flatten(elements, parent, entries, seen); err != nil {
+		return err
+	}
+	r.finish((*entries)[start:])
+	return nil
+}
+
+func (r *idResolver) flatten(elements []Element, parent string, entries *[]elementEntry, seen map[*Widget]bool) error {
+	counts := map[string]int{}
 	for _, element := range elements {
+		if element.Widget != nil && !seen[element.Widget] {
+			// A shell builds its parts from its ID, so it needs its final one first.
+			r.name(element.Widget, parent, counts)
+		}
 		element = element.built()
 		w := element.Widget
 		if w == nil {
@@ -223,6 +244,7 @@ func flattenElements(elements []Element, parent string, entries *[]elementEntry,
 			return fmt.Errorf("element %q: unknown font family %q", w.ID, w.FontFamily)
 		}
 		seen[w] = true
+		w.ID, w.Parent = r.apply(w.ID), r.apply(w.Parent)
 		if parent != "" && w.Parent != "" && w.Parent != parent {
 			return fmt.Errorf("element %q specifies parent %q inside %q", w.ID, w.Parent, parent)
 		}
@@ -231,7 +253,7 @@ func flattenElements(elements []Element, parent string, entries *[]elementEntry,
 			owner = w.Parent
 		}
 		*entries = append(*entries, elementEntry{w, owner})
-		if err := flattenElements(element.Children, w.ID, entries, seen); err != nil {
+		if err := r.flatten(element.Children, w.ID, entries, seen); err != nil {
 			return err
 		}
 	}
@@ -269,7 +291,8 @@ func (ui *UI) addElementTree(parent string, elements ...Element) error {
 		return fmt.Errorf("cannot add elements to a nil UI")
 	}
 	var entries []elementEntry
-	if err := flattenElements(elements, parent, &entries, make(map[*Widget]bool)); err != nil {
+	taken := func(id string) bool { return ui.byID[id] != nil }
+	if err := flattenElementsIn(taken, elements, parent, &entries, make(map[*Widget]bool)); err != nil {
 		return err
 	}
 	bindElements(ui, entries)

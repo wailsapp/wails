@@ -622,11 +622,11 @@ func TestNumberInputRejectsBadOptions(t *testing.T) {
 		"step":            {Step: -1},
 		"unknown value":   {Value: NumberValue{Unit: "vh"}, Units: testUnits},
 	} {
-		if err := NewNumberInput("n", options).Err(); err == nil {
+		if err := idNewNumberInput("n", options).Err(); err == nil {
 			t.Errorf("%s was accepted", name)
 		}
 	}
-	if err := NewNumberInput("", NumberInputOptions{}).Err(); err == nil {
+	if err := idNewNumberInput("", NumberInputOptions{}).Err(); err == nil {
 		t.Error("no id was accepted")
 	}
 }

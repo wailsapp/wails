@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func taskListExample() fluidui.Element {
-	return fluidui.NewTaskList("plan", fluidui.TaskListProps{
+	return fluidui.NewTaskList(fluidui.TaskListProps{
 		Open:   true,
 		Active: true,
 		Tasks: []fluidui.Task{
@@ -26,7 +26,7 @@ func taskListExample() fluidui.Element {
 			{Title: "Add a test for an empty path"},
 			{Title: "Run go test ./pkg/config/..."},
 		},
-	})
+	}).ID("plan")
 }
 ```
 
@@ -35,13 +35,13 @@ func taskListExample() fluidui.Element {
 ### NewTaskList
 
 ```go
-func NewTaskList(id string, props TaskListProps) Element
+func NewTaskList(props TaskListProps) Element
 ```
 
 NewTaskList is a row for an agent's plan. Closed, it is one line: a list icon, "Tasks", how many are done of how many, the step under way, or else the next one to do, cut short to fit, and a chevron. Once every step is done it says so. Pointer, Enter and Space open it, to list each step with its status: a check for a completed step, a ringed dot and a shimmering title for the one running, and an empty ring for one still to do. SetTasks replaces the plan as the agent revises it. BindOpen opens and closes it. Use Into to reach its \*TaskList:
 
 	var plan *fluidui.TaskList
-	fluidui.NewTaskList("plan", fluidui.TaskListProps{Tasks: []fluidui.Task{
+	fluidui.NewTaskList(fluidui.TaskListProps{Tasks: []fluidui.Task{
 		{Title: "Read the config loader", Status: fluidui.TaskCompleted},
 		{Title: "Apply defaults first", Status: fluidui.TaskRunning},
 		{Title: "Add a test for an empty path"},

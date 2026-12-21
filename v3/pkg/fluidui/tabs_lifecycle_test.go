@@ -19,7 +19,7 @@ func TestTabsRemovalDuringCallbacksDoesNotNotifyReplacement(t *testing.T) {
 				if err := ui.Remove("tabs"); err != nil {
 					t.Fatal(err)
 				}
-				if err := ui.AddTree(NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "new", Text: "Replacement"}}})); err != nil {
+				if err := ui.AddTree(idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "new", Text: "Replacement"}}})); err != nil {
 					t.Fatal(err)
 				}
 			}

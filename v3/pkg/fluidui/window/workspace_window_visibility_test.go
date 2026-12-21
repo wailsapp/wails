@@ -56,7 +56,7 @@ func TestWorkspaceWindowHideCancelsDragAndRejectsHiddenTargets(t *testing.T) {
 	m := NewWorkspaceWindows(nil, WorkspaceWindowOptions{})
 	main := managerTestWindow(t, "main", nil, fluidui.DockLayout{Version: 1})
 	source := managerTestSource(t, "source", func(*fluidui.UI) (fluidui.DockContent, error) {
-		return fluidui.DockContent{Element: fluidui.Input("editor")}, nil
+		return fluidui.DockContent{Element: fluidui.Input().ID("editor")}, nil
 	})
 	target := managerTestWindow(t, "target", nil, fluidui.DockLayout{Version: 1})
 	m.main = main

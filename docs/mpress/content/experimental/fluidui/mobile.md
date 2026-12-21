@@ -7,7 +7,7 @@ sourcePath: "experimental/fluidui/mobile.md"
 
 The same `main.go` runs on an iPhone, an iPad or an Android device. On iOS the window draws
 with Metal, and on Android with OpenGL ES. Nothing in your code changes. The window you open
-with `app.Window.NewFluidWindow` fills the screen, and the widgets take touch as well as a
+with `app.Window.NewFluidUIWindow` fills the screen, and the widgets take touch as well as a
 mouse and keyboard.
 
 @carousel{label="The component gallery on Android"}

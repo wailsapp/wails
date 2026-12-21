@@ -9,7 +9,7 @@ import (
 func conversationTestUI(t *testing.T, options ConversationOptions) (*UI, *Conversation) {
 	t.Helper()
 	view := NewUI()
-	if err := view.AddTree(NewFlex("root", FlexStyle{Direction: Column, Gap: 8})); err != nil {
+	if err := view.AddTree(idNewFlex("root", FlexStyle{Direction: Column, Gap: 8})); err != nil {
 		t.Fatal(err)
 	}
 	options.Parent = "root"
@@ -83,7 +83,7 @@ func TestConversationCompositionActivitiesAndHistory(t *testing.T) {
 
 func TestConversationValidationIsTransactional(t *testing.T) {
 	view := NewUI()
-	if err := view.AddTree(NewFlex("root", FlexStyle{})); err != nil {
+	if err := view.AddTree(idNewFlex("root", FlexStyle{})); err != nil {
 		t.Fatal(err)
 	}
 	for _, options := range []ConversationOptions{
@@ -115,7 +115,7 @@ func TestConversationValidationIsTransactional(t *testing.T) {
 func composerTestUI(t *testing.T, props ComposerProps) (*UI, *Composer) {
 	t.Helper()
 	var composer *Composer
-	composerElement := NewComposer("composer", props).Into(&composer)
+	composerElement := idNewComposer("composer", props).Into(&composer)
 	view := testUI(t, composerElement)
 	return view, composer
 }
@@ -134,7 +134,7 @@ func accessibleComposerNode(t *testing.T, view *UI, id string) AccessibilityNode
 func TestComposerSubmitKeyboardAndBusy(t *testing.T) {
 	var submitted, changed []string
 	var composer *Composer
-	composerElement := NewComposer("composer", ComposerProps{
+	composerElement := idNewComposer("composer", ComposerProps{
 		Label: "Conversation composer",
 		OnSubmit: func(text string) {
 			submitted = append(submitted, text)
@@ -209,7 +209,7 @@ func TestComposerSubmitKeyboardAndBusy(t *testing.T) {
 func TestComposerDisabledKeyboardHookAndAccessibility(t *testing.T) {
 	hook := 0
 	var composer *Composer
-	composerElement := NewComposer("composer", ComposerProps{Disabled: true, Label: "Reply composer",
+	composerElement := idNewComposer("composer", ComposerProps{Disabled: true, Label: "Reply composer",
 		OnKey: func(key Key, modifiers Modifiers) bool {
 			if key == KeyEscape {
 				hook++

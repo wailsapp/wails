@@ -13,10 +13,10 @@ func TestEditorCapturesLoadsAndPreviewsDifferentControlTrees(t *testing.T) {
 		Initial: "single",
 		Build: map[string]func(string) (fluidui.StructuralMorph, error){
 			"single": func(string) (fluidui.StructuralMorph, error) {
-				return fluidui.StructuralMorph{Tree: fluidui.FlexColumn(root, fluidui.NewInput(input.Widget.ID, fluidui.InputProps{})).Width(fluidui.Px(180)), Retain: []string{input.Widget.ID}}, nil
+				return fluidui.StructuralMorph{Tree: fluidui.FlexColumn(fluidui.NewInput(fluidui.InputProps{}).ID(input.Widget.ID)).ID(root).Width(fluidui.Px(180)), Retain: []string{input.Widget.ID}}, nil
 			},
 			"expanded": func(string) (fluidui.StructuralMorph, error) {
-				return fluidui.StructuralMorph{Tree: fluidui.FlexColumn(root, fluidui.NewInput(input.Widget.ID, fluidui.InputProps{}), fluidui.NewCheckbox("extra-choice", fluidui.CheckboxProps{})).Width(fluidui.Px(270)), Retain: []string{input.Widget.ID}}, nil
+				return fluidui.StructuralMorph{Tree: fluidui.FlexColumn(fluidui.NewInput(fluidui.InputProps{}).ID(input.Widget.ID), fluidui.NewCheckbox(fluidui.CheckboxProps{}).ID("extra-choice")).ID(root).Width(fluidui.Px(270)), Retain: []string{input.Widget.ID}}, nil
 			},
 		},
 	}); err != nil {

@@ -34,21 +34,21 @@ func TestAIShotsA(t *testing.T) {
 	streaming := strings.Repeat("I should check where the defaults are applied before the file is read, and whether an empty path is handled. ", 30)
 	drawAgentShots(t, []agentShot{
 		{name: "reasoning", width: 640, height: 720, build: func() Element {
-			return FlexColumn("thoughts",
-				NewReasoning("thinking", ReasoningProps{Text: "Let me look at **LoadConfig** and the `parseConfig` helper before changing anything.", Active: true}),
-				NewReasoning("thought", ReasoningProps{Text: demoReasoningText}),
-				NewReasoning("empty", ReasoningProps{Active: true}),
-				NewReasoning("open", ReasoningProps{Text: demoReasoningText, Open: true}),
-			).Gap(4).Grow(1)
+			return FlexColumn(
+				NewReasoning(ReasoningProps{Text: "Let me look at **LoadConfig** and the `parseConfig` helper before changing anything.", Active: true}).ID("thinking"),
+				NewReasoning(ReasoningProps{Text: demoReasoningText}).ID("thought"),
+				NewReasoning(ReasoningProps{Active: true}).ID("empty"),
+				NewReasoning(ReasoningProps{Text: demoReasoningText, Open: true}).ID("open"),
+			).ID("thoughts").Gap(4).Grow(1)
 		}, after: func(t *testing.T, app *UI) {
 			app.KeyDown(KeyTab, false) // keyboard focus on the first row
 		}},
 		{name: "reasoning-streaming", width: 560, height: 520, build: func() Element {
-			return FlexColumn("stream",
-				NewToolCall("read", ToolCallProps{Name: "Read", Summary: "pkg/config/config.go", Status: ToolCallSucceeded, Quiet: true}),
-				NewReasoning("live", ReasoningProps{Text: streaming, Active: true, Open: true}),
-				NewToolCall("bash", ToolCallProps{Name: "Bash", Summary: "go test ./pkg/config/...", Quiet: true}),
-			).Gap(2).Grow(1)
+			return FlexColumn(
+				NewToolCall(ToolCallProps{Name: "Read", Summary: "pkg/config/config.go", Status: ToolCallSucceeded, Quiet: true}).ID("read"),
+				NewReasoning(ReasoningProps{Text: streaming, Active: true, Open: true}).ID("live"),
+				NewToolCall(ToolCallProps{Name: "Bash", Summary: "go test ./pkg/config/...", Quiet: true}).ID("bash"),
+			).ID("stream").Gap(2).Grow(1)
 		}},
 		{name: "task-list", width: 640, height: 560, build: func() Element {
 			done := demoTaskPlan()
@@ -57,30 +57,30 @@ func TestAIShotsA(t *testing.T) {
 			}
 			next := demoTaskPlan()
 			next[2].Status = TaskCompleted
-			return FlexColumn("plans",
-				NewTaskList("running", TaskListProps{Tasks: demoTaskPlan()}),
-				NewTaskList("next", TaskListProps{Tasks: next}),
-				NewTaskList("done", TaskListProps{Tasks: done}),
-				NewTaskList("empty", TaskListProps{}),
-				NewTaskList("open", TaskListProps{Tasks: demoTaskPlan(), Open: true}),
-			).Gap(4).Grow(1)
+			return FlexColumn(
+				NewTaskList(TaskListProps{Tasks: demoTaskPlan()}).ID("running"),
+				NewTaskList(TaskListProps{Tasks: next}).ID("next"),
+				NewTaskList(TaskListProps{Tasks: done}).ID("done"),
+				NewTaskList(TaskListProps{}).ID("empty"),
+				NewTaskList(TaskListProps{Tasks: demoTaskPlan(), Open: true}).ID("open"),
+			).ID("plans").Gap(4).Grow(1)
 		}},
 		{name: "task-list-narrow", width: 340, height: 300, build: func() Element {
 			plan := demoTaskPlan()
 			plan[3].Title = "Add a test for an empty path, and one for a path that does not exist"
-			return FlexColumn("narrow",
-				NewTaskList("plan", TaskListProps{Tasks: plan, Open: true}),
-				NewReasoning("why", ReasoningProps{Text: "A long preview that has to be cut short well before the chevron at this width."}),
-			).Gap(4).Grow(1)
+			return FlexColumn(
+				NewTaskList(TaskListProps{Tasks: plan, Open: true}).ID("plan"),
+				NewReasoning(ReasoningProps{Text: "A long preview that has to be cut short well before the chevron at this width."}).ID("why"),
+			).ID("narrow").Gap(4).Grow(1)
 		}},
 		{name: "ai-timeline", width: 640, height: 520, build: func() Element {
-			return FlexColumn("timeline",
-				NewReasoning("t1", ReasoningProps{Text: demoReasoningText}),
-				NewTaskList("t2", TaskListProps{Tasks: demoTaskPlan()}),
-				NewToolCall("t3", ToolCallProps{Name: "Edit", Summary: "pkg/config/config.go · +2 -1", Status: ToolCallSucceeded, Quiet: true}),
-				NewToolCall("t4", ToolCallProps{Name: "Bash", Summary: "go test ./pkg/config/...", Quiet: true}),
-				NewReasoning("t5", ReasoningProps{Text: "The test passes. Now the empty path.", Active: true}),
-			).Gap(2).Grow(1)
+			return FlexColumn(
+				NewReasoning(ReasoningProps{Text: demoReasoningText}).ID("t1"),
+				NewTaskList(TaskListProps{Tasks: demoTaskPlan()}).ID("t2"),
+				NewToolCall(ToolCallProps{Name: "Edit", Summary: "pkg/config/config.go · +2 -1", Status: ToolCallSucceeded, Quiet: true}).ID("t3"),
+				NewToolCall(ToolCallProps{Name: "Bash", Summary: "go test ./pkg/config/...", Quiet: true}).ID("t4"),
+				NewReasoning(ReasoningProps{Text: "The test passes. Now the empty path.", Active: true}).ID("t5"),
+			).ID("timeline").Gap(2).Grow(1)
 		}, after: func(t *testing.T, app *UI) {
 			_ = app.Focus("t2::header")
 		}},

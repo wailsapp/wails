@@ -589,7 +589,7 @@ func main() {
 		Name: "cnotes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "cnotes", Width: 760, Height: 640,
 		Content: window.Content(func() fluidui.Element {
 			return fluidui.FlexRow("around",
@@ -624,7 +624,7 @@ func main() {
 		Name: "cnotes",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "cnotes", Width: 560, Height: 620,
 		Content: window.Content(func() fluidui.Element { return views.HomeView(home) }),
 	})

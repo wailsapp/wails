@@ -12,10 +12,10 @@ import (
 
 func TestAWindowHandleMovesTheWindowAndLeavesItsControlsAlone(t *testing.T) {
 	view := sized(t, skins.Borealis, func() fluidui.Element {
-		return fluidui.FlexColumn("root",
-			fluidui.FlexRow("bar", fluidui.Text("title", "Notes"), fluidui.FlexRow("group", fluidui.Button("close", "Close"))).Height(fluidui.Px(48)).Gap(12).WindowDrag(),
-			fluidui.Text("body", "Under the bar"),
-		)
+		return fluidui.FlexColumn(
+			fluidui.FlexRow(fluidui.Text("Notes").ID("title"), fluidui.FlexRow(fluidui.Button("Close").ID("close")).ID("group")).ID("bar").Height(fluidui.Px(48)).Gap(12).WindowDrag(),
+			fluidui.Text("Under the bar").ID("body"),
+		).ID("root")
 	})
 	at := func(id string) (float64, float64) {
 		t.Helper()
@@ -42,7 +42,7 @@ func TestAWindowHandleMovesTheWindowAndLeavesItsControlsAlone(t *testing.T) {
 }
 
 func TestAPageWithNoHandleMovesNothing(t *testing.T) {
-	view := sized(t, skins.Borealis, func() fluidui.Element { return fluidui.FlexColumn("root", fluidui.Text("body", "Text")) })
+	view := sized(t, skins.Borealis, func() fluidui.Element { return fluidui.FlexColumn(fluidui.Text("Text").ID("body")).ID("root") })
 	if view.WindowDragAt(uihost.Key{}, 10, 10) {
 		t.Fatal("nothing asked to move the window")
 	}
@@ -53,23 +53,23 @@ func TestADropGoesToTheNearestTargetUnderIt(t *testing.T) {
 	var lock sync.Mutex
 	var outer, inner []string
 	view := sized(t, skins.Borealis, func() fluidui.Element {
-		return fluidui.FlexColumn("root",
-			fluidui.FlexColumn("outer",
-				fluidui.FlexRow("inner", fluidui.Text("label", "Drop here")).OnFileDrop(func(paths []string) error {
+		return fluidui.FlexColumn(
+			fluidui.FlexColumn(
+				fluidui.FlexRow(fluidui.Text("Drop here").ID("label")).ID("inner").OnFileDrop(func(paths []string) error {
 					lock.Lock()
 					defer lock.Unlock()
 					inner = paths
 					return nil
 				}),
-				fluidui.Text("other", "Beside it"),
-			).OnFileDrop(func(paths []string) error {
+				fluidui.Text("Beside it").ID("other"),
+			).ID("outer").OnFileDrop(func(paths []string) error {
 				lock.Lock()
 				defer lock.Unlock()
 				outer = paths
 				return nil
 			}),
-			fluidui.Text("nothing", "Not a target"),
-		)
+			fluidui.Text("Not a target").ID("nothing"),
+		).ID("root")
 	})
 	drop := func(id string) string {
 		t.Helper()

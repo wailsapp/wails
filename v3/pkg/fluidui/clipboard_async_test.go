@@ -34,7 +34,7 @@ func laterField(t *testing.T) (*UI, *laterClipboard, *[]error) {
 	clipboard := &laterClipboard{}
 	ui.Clipboard = clipboard
 	failures := &[]error{}
-	if err := ui.AddTree(Input("field"), Input("other")); err != nil {
+	if err := ui.AddTree(idInput("field"), idInput("other")); err != nil {
 		t.Fatal(err)
 	}
 	fieldOf(t, ui, "field").OnEvent = func(e Event) {

@@ -14,7 +14,7 @@ func addApprovalRequest(t *testing.T, props ApprovalRequestProps) (*UI, *Approva
 	r, _ := newFillRecorder(t, NeutralLight())
 	ui.MeasureWidget = r.MeasureWidget
 	var request *ApprovalRequest
-	if err := ui.AddTree(FlexColumn("timeline", NewApprovalRequest("approval", props).Into(&request)).Size(560, 600)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", idNewApprovalRequest("approval", props).Into(&request)).Size(560, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 560, 600)
@@ -23,25 +23,25 @@ func addApprovalRequest(t *testing.T, props ApprovalRequestProps) (*UI, *Approva
 
 func TestApprovalRequestValidation(t *testing.T) {
 	for name, element := range map[string]Element{
-		"empty ID":       NewApprovalRequest("", ApprovalRequestProps{}),
-		"unknown kind":   NewApprovalRequest("a", ApprovalRequestProps{Kind: "network"}),
-		"language":       NewApprovalRequest("a", ApprovalRequestProps{DetailLanguage: "cobol"}),
-		"no options":     NewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{}}),
-		"empty value":    NewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{{Value: " ", Label: "Yes"}}}),
-		"empty label":    NewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{{Value: "yes"}}}),
-		"repeated value": NewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{{Value: "yes", Label: "Yes"}, {Value: "yes", Label: "Sure"}}}),
-		"two primary": NewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{
+		"empty ID":       idNewApprovalRequest("", ApprovalRequestProps{}),
+		"unknown kind":   idNewApprovalRequest("a", ApprovalRequestProps{Kind: "network"}),
+		"language":       idNewApprovalRequest("a", ApprovalRequestProps{DetailLanguage: "cobol"}),
+		"no options":     idNewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{}}),
+		"empty value":    idNewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{{Value: " ", Label: "Yes"}}}),
+		"empty label":    idNewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{{Value: "yes"}}}),
+		"repeated value": idNewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{{Value: "yes", Label: "Yes"}, {Value: "yes", Label: "Sure"}}}),
+		"two primary": idNewApprovalRequest("a", ApprovalRequestProps{Options: []ApprovalOption{
 			{Value: "yes", Label: "Yes", Primary: true}, {Value: "ok", Label: "OK", Primary: true}}}),
 	} {
 		if element.Err() == nil {
 			t.Errorf("%s was accepted", name)
 		}
 	}
-	if err := NewUI().AddTree(NewApprovalRequest("a", ApprovalRequestProps{Kind: "network"})); err == nil {
+	if err := NewUI().AddTree(idNewApprovalRequest("a", ApprovalRequestProps{Kind: "network"})); err == nil {
 		t.Fatal("AddTree took a request whose constructor failed")
 	}
 	var request *ApprovalRequest
-	if element := NewApprovalRequest("a", ApprovalRequestProps{}).Into(&request); element.Err() != nil || request.Kind() != ApprovalPermission {
+	if element := idNewApprovalRequest("a", ApprovalRequestProps{}).Into(&request); element.Err() != nil || request.Kind() != ApprovalPermission {
 		t.Fatalf("the empty kind should be a permission request: %v", element.Err())
 	}
 }
@@ -324,11 +324,11 @@ func TestApprovalRequestSettledFromAnOptionLabel(t *testing.T) {
 
 func TestApprovalRequestControllerBeforeMount(t *testing.T) {
 	var request *ApprovalRequest
-	element := NewApprovalRequest("approval", ApprovalRequestProps{Kind: ApprovalCommand, Detail: "make"}).Into(&request)
+	element := idNewApprovalRequest("approval", ApprovalRequestProps{Kind: ApprovalCommand, Detail: "make"}).Into(&request)
 	request.SetBusy(true)
 	request.SetDecision(ApprovalOptionApprove, "Approved in the composer")
 	ui := NewUI()
-	if err := ui.AddTree(FlexColumn("timeline", element).Size(400, 300)); err != nil {
+	if err := ui.AddTree(idFlexColumn("timeline", element).Size(400, 300)); err != nil {
 		t.Fatal(err)
 	}
 	layoutAt(t, ui, 400, 300)

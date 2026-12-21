@@ -17,20 +17,20 @@ anywhere a window's tree takes one.
 
 ```go
 func buttonGroupExample() fluidui.Element {
-	status := fluidui.NewText("group-status", "Choose a layout", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a layout", fluidui.TextProps{})
 	pick := func(name string) func() { return func() { status.Widget.Text = name + " layout" } }
-	return fluidui.NewFlex("button-group-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
-		fluidui.NewButtonGroup("layouts", fluidui.ButtonGroupOptions{},
-			fluidui.NewButton("list", "List", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("List")}),
-			fluidui.NewButtonGroupSeparator("layouts-rule", fluidui.ButtonGroupSeparatorOptions{}),
-			fluidui.NewButton("grid", "Grid", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("Grid")}),
-			fluidui.NewButtonGroupSeparator("layouts-rule-2", fluidui.ButtonGroupSeparatorOptions{}),
-			fluidui.NewButton("board", "Board", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("Board")})),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, AlignItems: fluidui.AlignStart},
+		fluidui.NewButtonGroup(fluidui.ButtonGroupOptions{},
+			fluidui.NewButton("List", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("List")}),
+			fluidui.NewButtonGroupSeparator(fluidui.ButtonGroupSeparatorOptions{}),
+			fluidui.NewButton("Grid", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("Grid")}).ID("grid"),
+			fluidui.NewButtonGroupSeparator(fluidui.ButtonGroupSeparatorOptions{}),
+			fluidui.NewButton("Board", fluidui.ButtonProps{Variant: fluidui.Secondary, OnClick: pick("Board")})),
 		// A group can also hold plain text, and stack its buttons.
-		fluidui.NewButtonGroup("zoom", fluidui.ButtonGroupOptions{},
-			fluidui.NewButtonGroupText("zoom-label", "Zoom"),
-			fluidui.NewButton("zoom-out", "Zoom out", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Minus}, IconOnly: true}),
-			fluidui.NewButton("zoom-in", "Zoom in", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true})),
+		fluidui.NewButtonGroup(fluidui.ButtonGroupOptions{},
+			fluidui.NewButtonGroupText("Zoom"),
+			fluidui.NewButton("Zoom out", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Minus}, IconOnly: true}),
+			fluidui.NewButton("Zoom in", fluidui.ButtonProps{Variant: fluidui.Outline, Icons: fluidui.IconSlots{Leading: lucide.Plus}, IconOnly: true})).ID("zoom"),
 		status)
 }
 ```
@@ -40,7 +40,7 @@ func buttonGroupExample() fluidui.Element {
 ### NewButtonGroup
 
 ```go
-func NewButtonGroup(id string, options ButtonGroupOptions, children ...Element) Element
+func NewButtonGroup(options ButtonGroupOptions, children ...Element) Element
 ```
 
 NewButtonGroup joins related buttons into one control: the children share their borders, and only the group's outer corners are rounded. Each button stays its own Tab stop with its own events. Children are buttons, toggles, NewButtonGroupText labels and NewButtonGroupSeparator rules; a nested group keeps its own joins. Vertical stacks them.
@@ -58,7 +58,7 @@ ButtonGroupOptions joins the corners and borders of direct children. Nested grou
 ### NewButtonGroupSeparator
 
 ```go
-func NewButtonGroupSeparator(id string, options ButtonGroupSeparatorOptions) Element
+func NewButtonGroupSeparator(options ButtonGroupSeparatorOptions) Element
 ```
 
 NewButtonGroupSeparator is a thin rule between buttons of a group, for buttons whose variant has no border of its own to divide them.
@@ -76,7 +76,7 @@ ButtonGroupSeparatorOptions defaults to a vertical separator, independently of i
 ### NewButtonGroupText
 
 ```go
-func NewButtonGroupText(id, text string) Element
+func NewButtonGroupText(text string) Element
 ```
 
 NewButtonGroupText is a label inside a button group, such as a unit or a caption for the buttons beside it.

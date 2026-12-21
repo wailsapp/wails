@@ -20,7 +20,7 @@ func TestWheelBurstKeepsPageWhenContentMovesUnderPointer(t *testing.T) {
 			calls := 0
 			child := &Widget{ID: "child", Kind: ScrollAreaKind, Parent: outer.ID, Bounds: Rect{10, 50, 180, 100}, ContentHeight: 400, ScrollArea: &ScrollAreaOptions{Behavior: ScrollInstant}}
 			if control {
-				child = NewEmbeddedSurface("child", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { calls++; return true }}).Widget
+				child = idNewEmbeddedSurface("child", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { calls++; return true }}).Widget
 				child.Parent, child.Bounds = outer.ID, Rect{10, 50, 180, 100}
 			}
 			addWidget(t, u, child)
@@ -107,7 +107,7 @@ func TestChildScrollFocusProtectsTimePickerAndEmbeddedSurface(t *testing.T) {
 				}
 			}
 			if kind == "surface" {
-				w = NewEmbeddedSurface("child", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { changes++; return true }}).Widget
+				w = idNewEmbeddedSurface("child", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { changes++; return true }}).Widget
 			}
 			w.Parent, w.Bounds = outer.ID, Rect{10, 10, 180, 40}
 			addWidget(t, u, w)
@@ -197,12 +197,12 @@ func TestChildScrollFocusRecognizesTerminalRoot(t *testing.T) {
 func TestExplicitWheelControlRetainsIdentityAcrossLayout(t *testing.T) {
 	u, outer := wheelRoutingFixture(t, false)
 	calls, replacement := 0, 0
-	w := NewEmbeddedSurface("surface", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { calls++; return true }}).Widget
+	w := idNewEmbeddedSurface("surface", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { calls++; return true }}).Widget
 	w.Parent, w.Bounds = outer.ID, Rect{10, 10, 150, 80}
 	addWidget(t, u, w)
 	u.HandleScroll(ScrollInput{X: 20, Y: 20, DeltaY: 10, Phase: ScrollBegin, Precise: true})
 	w.Bounds.Y = 200
-	other := NewEmbeddedSurface("other", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { replacement++; return true }}).Widget
+	other := idNewEmbeddedSurface("other", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { replacement++; return true }}).Widget
 	other.Parent, other.Bounds = outer.ID, Rect{10, 10, 150, 80}
 	addWidget(t, u, other)
 	u.HandleScroll(ScrollInput{X: 100, Y: 100, DeltaY: 10, Phase: ScrollUpdate, Precise: true})
@@ -218,7 +218,7 @@ func TestOwnedWheelCancellationDoesNotLeakToReplacement(t *testing.T) {
 				u, outer := wheelRoutingFixture(t, false)
 				calls := 0
 				makeControl := func() *Widget {
-					w := NewEmbeddedSurface("surface", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { calls++; return true }}).Widget
+					w := idNewEmbeddedSurface("surface", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool { calls++; return true }}).Widget
 					w.Parent, w.Bounds = outer.ID, Rect{10, 10, 150, 80}
 					addWidget(t, u, w)
 					return w
@@ -257,7 +257,7 @@ func TestOwnedWheelCancellationDoesNotLeakToReplacement(t *testing.T) {
 func TestWheelCallbackCancellationAndIdle(t *testing.T) {
 	u, outer := wheelRoutingFixture(t, false)
 	calls := 0
-	w := NewEmbeddedSurface("surface", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool {
+	w := idNewEmbeddedSurface("surface", EmbeddedSurfaceProps{Wheel: func(_, _, _, _ float64) bool {
 		calls++
 		if calls == 2 {
 			u.CancelPointer()

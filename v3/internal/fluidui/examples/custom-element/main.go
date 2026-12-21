@@ -35,17 +35,17 @@ func run() error {
 	meter, state := newLevelMeter("level", "Output level", 65)
 	disabled, _ := newLevelMeter("disabled", "Disabled output level", 35)
 	disabled.Widget.Disabled = true
-	animate := fluidui.Button("animate", "Toggle animation")
+	animate := fluidui.Button("Toggle animation").ID("animate")
 	animate.Widget.OnEvent = func(e fluidui.Event) {
 		if e.Type == fluidui.Click {
 			state.animate = !state.animate
 		}
 	}
-	root := fluidui.NewFlex("root", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Padding: fluidui.AllEdges(28), AlignItems: fluidui.AlignStart},
-		fluidui.NewText("title", "Public custom elements", fluidui.TextProps{Size: 24, Weight: 600}),
-		fluidui.NewText("help", "Drag the level. Tab to focus; arrows adjust; Home/End set limits.", fluidui.TextProps{Size: 14}),
+	root := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Padding: fluidui.AllEdges(28), AlignItems: fluidui.AlignStart},
+		fluidui.NewText("Public custom elements", fluidui.TextProps{Size: 24, Weight: 600}).ID("title"),
+		fluidui.NewText("Drag the level. Tab to focus; arrows adjust; Home/End set limits.", fluidui.TextProps{Size: 14}).ID("help"),
 		meter, disabled, animate,
-	)
+	).ID("root")
 	if err := view.AddTree(root); err != nil {
 		return err
 	}

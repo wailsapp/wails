@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func resizableExample() fluidui.Element {
-	return fluidui.NewResizable("panes", fluidui.ResizableProps{
+	return fluidui.NewResizable(fluidui.ResizableProps{
 		Options: fluidui.ResizableOptions{
 			WithHandle: true,
 			// Sizes are percentages, keyed by the panel's ID.
@@ -26,10 +26,10 @@ func resizableExample() fluidui.Element {
 			},
 		},
 	},
-		fluidui.NewCard("folders", fluidui.CardProps{Title: "Folders", Description: "Drag the divider."},
-			fluidui.NewText("folders-text", "Inbox, Sent, Drafts", fluidui.TextProps{})),
-		fluidui.NewCard("message", fluidui.CardProps{Title: "Message", Description: "Or focus it and use the arrow keys."},
-			fluidui.NewText("message-text", "Hello, the new build is ready for review.", fluidui.TextProps{}))).
+		fluidui.NewCard(fluidui.CardProps{Title: "Folders", Description: "Drag the divider."},
+			fluidui.NewText("Inbox, Sent, Drafts", fluidui.TextProps{})),
+		fluidui.NewCard(fluidui.CardProps{Title: "Message", Description: "Or focus it and use the arrow keys."},
+			fluidui.NewText("Hello, the new build is ready for review.", fluidui.TextProps{})).ID("message")).
 		WithFlex(fluidui.FlexStyle{Height: fluidui.Px(180)})
 }
 ```
@@ -39,7 +39,7 @@ func resizableExample() fluidui.Element {
 ### NewResizable
 
 ```go
-func NewResizable(id string, props ResizableProps, panels ...Element) Element
+func NewResizable(props ResizableProps, panels ...Element) Element
 ```
 
 ### ResizableProps

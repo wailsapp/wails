@@ -147,14 +147,14 @@ func (e *Editor) effectFields() []fluidui.Element {
 	for _, choice := range effectChoices {
 		choices = append(choices, fluidui.SelectOption{Value: string(choice.effect), Label: choice.label})
 	}
-	picker := fluidui.NewSelect(e.id+"-effect", fluidui.SelectProps{Options: choices, OnChange: func(value string) {
+	picker := fluidui.NewSelect(fluidui.SelectProps{Options: choices, OnChange: func(value string) {
 		e.changeComponent(func(s *fluidui.ComponentTransitionSpec) {
 			s.Effect = fluidui.TransitionEffect(value)
 			if s.Effect == fluidui.TransitionCustom && s.Shader == nil {
 				s.Shader = &fluidui.TransitionShader{Name: "Custom", Source: defaultShaderSource}
 			}
 		})
-	}})
+	}}).ID(e.id + "-effect")
 	e.controls["effect"] = picker.Widget
 	items := []fluidui.Element{e.field("effect", "Effect", picker)}
 	for _, field := range effectNumbers {
@@ -253,7 +253,7 @@ func (e *Editor) componentCode() string {
 
 func (e *Editor) visibilityControls() fluidui.Element {
 	button := func(key, label string, visible bool) fluidui.Element {
-		value := fluidui.NewButton(e.id+"-"+key, label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
+		value := fluidui.NewButton(label, fluidui.ButtonProps{Variant: fluidui.Outline, OnClick: func() {
 			if _, err := e.attachedWidget(e.selected); err != nil {
 				e.fail(err)
 				return
@@ -261,11 +261,11 @@ func (e *Editor) visibilityControls() fluidui.Element {
 			if err := e.attached.app.SetComponentVisible(e.selected, visible); err != nil {
 				e.fail(err)
 			}
-		}}).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(32)})
+		}}).ID(e.id + "-" + key).WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0), Height: fluidui.Px(32)})
 		e.controls[key] = value.Widget
 		return value
 	}
-	row := fluidui.NewFlex(e.id+"-visibility", fluidui.FlexStyle{Gap: 6, NoShrink: true}, button("show", "Show", true), button("hide", "Hide", false))
+	row := fluidui.NewFlex(fluidui.FlexStyle{Gap: 6, NoShrink: true}, button("show", "Show", true), button("hide", "Hide", false)).ID(e.id + "-visibility")
 	e.sections["visibility"] = row.Widget
 	return row
 }

@@ -9,13 +9,13 @@ import (
 func TestComponentGroupCompositionRetainsState(t *testing.T) {
 	ui := NewUI()
 	selected := ""
-	input := Input("draft").Value("keep this draft")
-	tabs := NewTabs("tabs", TabsProps{Items: []TabItem{
+	input := idInput("draft").Value("keep this draft")
+	tabs := idNewTabs("tabs", TabsProps{Items: []TabItem{
 		{Value: "account", Text: "Account", Children: []Element{input}},
-		{Value: "security", Text: "Security", Children: []Element{NewLabel("security-label", "Security")}},
+		{Value: "security", Text: "Security", Children: []Element{idNewLabel("security-label", "Security")}},
 	}, OnChange: func(value string) { selected = value }}).WithBounds(Rect{W: 400, H: 240})
-	accordion := NewAccordion("faq", AccordionProps{Collapsible: true, Items: []AccordionItem{
-		{Value: "details", Title: "Details", Children: []Element{Input("details-input").Value("also retained")}},
+	accordion := idNewAccordion("faq", AccordionProps{Collapsible: true, Items: []AccordionItem{
+		{Value: "details", Title: "Details", Children: []Element{idInput("details-input").Value("also retained")}},
 	}}).WithBounds(Rect{Y: 250, W: 400, H: 180})
 	if err := ui.AddTree(tabs, accordion); err != nil {
 		t.Fatal(err)
@@ -44,7 +44,7 @@ func TestComponentGroupCompositionRetainsState(t *testing.T) {
 func TestRadioLabelsAndTypedSelection(t *testing.T) {
 	ui := NewUI()
 	selected := ""
-	group := NewRadioGroup("plan", RadioGroupProps{Options: []Choice{{Value: "free", Text: "Free"}, {Value: "pro", Text: "Pro"}},
+	group := idNewRadioGroup("plan", RadioGroupProps{Options: []Choice{{Value: "free", Text: "Free"}, {Value: "pro", Text: "Pro"}},
 		OnChange: func(value string) { selected = value }}).WithBounds(Rect{W: 240, H: 90})
 	if err := ui.AddTree(group); err != nil {
 		t.Fatal(err)
@@ -65,12 +65,12 @@ func TestRadioLabelsAndTypedSelection(t *testing.T) {
 
 func TestComponentPropsValidationAndOwnership(t *testing.T) {
 	invalid := []Element{
-		NewRadioGroup("radio", RadioGroupProps{Options: []Choice{{Value: "a"}}, Value: "missing"}),
-		NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "same"}, {Value: "same"}}}),
-		NewToggleGroup("toggle", ToggleGroupProps{Options: []Choice{{Value: "a"}, {Value: "b"}}, Values: []string{"a", "b"}}),
-		NewAccordion("accordion", AccordionProps{Items: []AccordionItem{{Title: "missing value"}}}),
-		NewPagination("pagination", PaginationProps{Pages: 2, Page: 3}),
-		Select("select").Options([]SelectOption{{Value: "a", Label: "A"}}).Value("missing"),
+		idNewRadioGroup("radio", RadioGroupProps{Options: []Choice{{Value: "a"}}, Value: "missing"}),
+		idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "same"}, {Value: "same"}}}),
+		idNewToggleGroup("toggle", ToggleGroupProps{Options: []Choice{{Value: "a"}, {Value: "b"}}, Values: []string{"a", "b"}}),
+		idNewAccordion("accordion", AccordionProps{Items: []AccordionItem{{Title: "missing value"}}}),
+		idNewPagination("pagination", PaginationProps{Pages: 2, Page: 3}),
+		idSelect("select").Options([]SelectOption{{Value: "a", Label: "A"}}).Value("missing"),
 	}
 	for _, element := range invalid {
 		ui := NewUI()
@@ -79,13 +79,13 @@ func TestComponentPropsValidationAndOwnership(t *testing.T) {
 		}
 	}
 	options := []SelectOption{{Value: "parent", Children: []SelectOption{{Value: "child", Label: "Child"}}}}
-	menu := NewDropdownMenu("menu", "Menu", DropdownMenuProps{Options: options})
+	menu := idNewDropdownMenu("menu", "Menu", DropdownMenuProps{Options: options})
 	menu.Widget.Options[0].Children[0].Label = "Changed"
 	if options[0].Children[0].Label != "Child" {
 		t.Fatal("constructor retained caller-owned mutable menu data")
 	}
 	ui := NewUI()
-	selectElement := Select("selection").Options([]SelectOption{{Value: "a", Label: "A"}}).Value("a")
+	selectElement := idSelect("selection").Options([]SelectOption{{Value: "a", Label: "A"}}).Value("a")
 	if err := ui.AddTree(selectElement); err != nil {
 		t.Fatal(err)
 	}
@@ -99,7 +99,7 @@ func TestElementTrialClonesChartData(t *testing.T) {
 	options := &ChartOptions{Labels: []string{"Actual"}, Series: []ChartSeries{{Key: "one", Values: []float64{7}}}, Selection: selection}
 	chart := Element{Widget: &Widget{ID: "chart", Kind: ChartKind, Chart: options}}
 	ui := NewUI()
-	if err := ui.AddTree(chart, Slider("invalid").Range(2, 1)); err == nil {
+	if err := ui.AddTree(chart, idSlider("invalid").Range(2, 1)); err == nil {
 		t.Fatal("invalid collection must fail")
 	}
 	if options.Selection != selection || selection.Label != "caller label" || len(ui.widgets) != 0 {
@@ -119,30 +119,30 @@ func TestComponentConstructorsUseRetainedGPUPath(t *testing.T) {
 		t.Fatal(err)
 	}
 	elements := []Element{
-		Button("button", "Button"), Checkbox("checkbox"), Switch("switch"),
-		Toggle("toggle", "Toggle"), Input("input"), Textarea("textarea"),
-		Slider("slider"), Select("select").Options([]SelectOption{{Value: "a", Label: "A"}}),
-		NewDropdownMenu("menu", "Menu", DropdownMenuProps{Options: []SelectOption{{Value: "a", Label: "A"}}}),
-		NewContextMenu("context", ContextMenuProps{Options: []SelectOption{{Value: "a", Label: "A"}}}, NewLabel("context-label", "Context")),
-		NewLabel("label", "Label"), Text("text", "Text"), NewBadge("badge", "Badge", Secondary), NewSeparator("separator"),
-		NewProgress("progress", .5), NewSkeleton("skeleton"), NewAlert("alert", "Alert", AlertProps{Description: "Description"}),
-		NewAvatar("avatar", AvatarProps{Fallback: "AA"}), NewImage("image", ImageProps{Image: bitmap}), NewKbd("kbd", "⌘K"), NewSpinner("spinner"),
-		NewEmpty("empty", "Empty", EmptyProps{}), NewItem("item", "Item", ItemProps{}), NewCustom("custom", func(r *Renderer, b Rect) { r.Card(b) }),
-		Card("card", NewLabel("card-label", "Retained")), NewAspectRatio("ratio", 16.0/9), ScrollArea("scroll"),
-		Dialog("dialog"), Popover("popover"), Sheet("sheet"), AlertDialog("alert-dialog"),
-		HoverCard("hover").Anchor("button"),
-		NewCalendar("calendar", CalendarProps{}), NewDatePicker("date", DatePickerProps{}),
-		NewCarousel("carousel", CarouselProps{}, FlexRow("slide")), NewCommand("command", CommandProps{}),
-		NewCombobox("combobox", ComboboxProps{}), NewInputOTP("otp", InputOTPProps{}), NewResizable("resize", ResizableProps{}, FlexRow("panel")),
-		NewCollapsible("collapsible", CollapsibleProps{}, NewCollapsibleContent("collapsible-content", NewLabel("collapsed-label", "Content"))),
-		NewButtonGroup("buttons", ButtonGroupOptions{}, NewButtonGroupText("button-text", "Text"), NewButtonGroupSeparator("button-separator", ButtonGroupSeparatorOptions{})),
-		NewInputGroup("inputs", Input("group-input"), NewInputGroupAddon("addon", InputGroupAddonOptions{},
-			NewInputGroupText("group-text", "Text"), NewInputGroupButton("group-button", "Go", InputGroupButtonProps{}))),
-		NewRadioGroup("radios", RadioGroupProps{Options: []Choice{{Value: "one", Text: "One"}}}),
-		NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "one", Text: "One", Children: []Element{NewLabel("tab-content", "Panel")}}}}),
-		NewAccordion("accordion", AccordionProps{Items: []AccordionItem{{Value: "one", Title: "One"}}}),
-		NewToggleGroup("toggles", ToggleGroupProps{Options: []Choice{{Value: "one", Text: "One"}}}),
-		NewPagination("pagination", PaginationProps{Pages: 3}), NewBreadcrumb("breadcrumb", BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}}}),
+		idButton("button", "Button"), idCheckbox("checkbox"), idSwitch("switch"),
+		idToggle("toggle", "Toggle"), idInput("input"), idTextarea("textarea"),
+		idSlider("slider"), idSelect("select").Options([]SelectOption{{Value: "a", Label: "A"}}),
+		idNewDropdownMenu("menu", "Menu", DropdownMenuProps{Options: []SelectOption{{Value: "a", Label: "A"}}}),
+		idNewContextMenu("context", ContextMenuProps{Options: []SelectOption{{Value: "a", Label: "A"}}}, idNewLabel("context-label", "Context")),
+		idNewLabel("label", "Label"), idText("text", "Text"), idNewBadge("badge", "Badge", Secondary), idNewSeparator("separator"),
+		idNewProgress("progress", .5), idNewSkeleton("skeleton"), idNewAlert("alert", "Alert", AlertProps{Description: "Description"}),
+		idNewAvatar("avatar", AvatarProps{Fallback: "AA"}), idNewImage("image", ImageProps{Image: bitmap}), idNewKbd("kbd", "⌘K"), idNewSpinner("spinner"),
+		idNewEmpty("empty", "Empty", EmptyProps{}), idNewItem("item", "Item", ItemProps{}), idNewCustom("custom", func(r *Renderer, b Rect) { r.Card(b) }),
+		idCard("card", idNewLabel("card-label", "Retained")), idNewAspectRatio("ratio", 16.0/9), idScrollArea("scroll"),
+		idDialog("dialog"), idPopover("popover"), idSheet("sheet"), idAlertDialog("alert-dialog"),
+		idHoverCard("hover").Anchor("button"),
+		idNewCalendar("calendar", CalendarProps{}), idNewDatePicker("date", DatePickerProps{}),
+		idNewCarousel("carousel", CarouselProps{}, idFlexRow("slide")), idNewCommand("command", CommandProps{}),
+		idNewCombobox("combobox", ComboboxProps{}), idNewInputOTP("otp", InputOTPProps{}), idNewResizable("resize", ResizableProps{}, idFlexRow("panel")),
+		idNewCollapsible("collapsible", CollapsibleProps{}, idNewCollapsibleContent("collapsible-content", idNewLabel("collapsed-label", "Content"))),
+		idNewButtonGroup("buttons", ButtonGroupOptions{}, idNewButtonGroupText("button-text", "Text"), idNewButtonGroupSeparator("button-separator", ButtonGroupSeparatorOptions{})),
+		idNewInputGroup("inputs", idInput("group-input"), idNewInputGroupAddon("addon", InputGroupAddonOptions{},
+			idNewInputGroupText("group-text", "Text"), idNewInputGroupButton("group-button", "Go", InputGroupButtonProps{}))),
+		idNewRadioGroup("radios", RadioGroupProps{Options: []Choice{{Value: "one", Text: "One"}}}),
+		idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "one", Text: "One", Children: []Element{idNewLabel("tab-content", "Panel")}}}}),
+		idNewAccordion("accordion", AccordionProps{Items: []AccordionItem{{Value: "one", Title: "One"}}}),
+		idNewToggleGroup("toggles", ToggleGroupProps{Options: []Choice{{Value: "one", Text: "One"}}}),
+		idNewPagination("pagination", PaginationProps{Pages: 3}), idNewBreadcrumb("breadcrumb", BreadcrumbProps{Items: []BreadcrumbItem{{Value: "home", Text: "Home"}}}),
 	}
 	for _, theme := range []Theme{NeutralLight(), NeutralDark()} {
 		ui := NewUI()
@@ -184,7 +184,7 @@ func TestToggleGroupCallbackAlwaysReturnsValues(t *testing.T) {
 	for _, multiple := range []bool{false, true} {
 		ui := NewUI()
 		var selected []string
-		group := NewToggleGroup("group", ToggleGroupProps{Options: []Choice{{Value: "one", Text: "One"}, {Value: "two", Text: "Two"}},
+		group := idNewToggleGroup("group", ToggleGroupProps{Options: []Choice{{Value: "one", Text: "One"}, {Value: "two", Text: "Two"}},
 			Multiple: multiple, OnChange: func(values []string) { selected = values }}).WithBounds(Rect{W: 200, H: 40})
 		if err := ui.AddTree(group); err != nil {
 			t.Fatal(err)

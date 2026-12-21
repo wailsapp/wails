@@ -156,21 +156,11 @@ func main() {
 		return commands.Dev(&devOptions, args...)
 	})
 	app.NewSubCommandFunction("mcp", "Run the Wails project MCP server", commands.MCP)
-	// migrate is Wake's manifest migration; with FluidUI on it also has migrate fluidui,
-	// which moves a project from GPU UI's names to FluidUI's.
-	if features.WakeEnabled() || features.FluidUIEnabled() {
+	if features.WakeEnabled() {
 		migrate := app.NewSubCommand("migrate", "Create or activate a reviewed wails.yaml migration draft")
-		if features.FluidUIEnabled() {
-			migrateFluidUI := migrate.NewSubCommand("fluidui", "Move a project from GPU UI's names to FluidUI's: packages, the window API, go.mod and environment variables")
-			var migrateFluidUIOptions commands.MigrateFluidUIOptions
-			migrateFluidUI.AddFlags(&migrateFluidUIOptions)
-			migrateFluidUI.Action(func() error { return commands.MigrateFluidUI(&migrateFluidUIOptions) })
-		}
-		if features.WakeEnabled() {
-			var migrateOptions commands.MigrateOptions
-			migrate.AddFlags(&migrateOptions)
-			migrate.Action(func() error { return commands.Migrate(&migrateOptions) })
-		}
+		var migrateOptions commands.MigrateOptions
+		migrate.AddFlags(&migrateOptions)
+		migrate.Action(func() error { return commands.Migrate(&migrateOptions) })
 	}
 	if features.WakeEnabled() {
 		config := app.NewSubCommand("config", "Validate Wails configuration")

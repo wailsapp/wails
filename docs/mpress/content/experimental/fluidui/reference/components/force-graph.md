@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func forceGraphExample() fluidui.Element {
-	status := fluidui.NewText("graph-status", "Choose a package", fluidui.TextProps{})
+	status := fluidui.NewText("Choose a package", fluidui.TextProps{})
 	graph := fluidui.NewForceGraph("packages", fluidui.ForceGraphProps{
 		Label: "Package dependencies",
 		Nodes: []fluidui.ForceGraphNode{
@@ -37,7 +37,7 @@ func forceGraphExample() fluidui.Element {
 		Selected: "server",
 		OnSelect: func(id string) { status.Widget.Text = "Selected " + id },
 	})
-	return fluidui.NewFlex("graph-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
 		graph.Element.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(300), NoShrink: true}),
 		status)
 }

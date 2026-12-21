@@ -19,8 +19,8 @@ func paintBitmap(t *testing.T) *Bitmap {
 
 func TestBackgroundComposesWithRadiusInEitherOrder(t *testing.T) {
 	blue := Solid(color.NRGBA{B: 255, A: 255})
-	first := FlexColumn("a").Radius(12).Background(blue)
-	second := FlexColumn("b").Background(blue).Radius(12)
+	first := idFlexColumn("a").Radius(12).Background(blue)
+	second := idFlexColumn("b").Background(blue).Radius(12)
 	for _, e := range []Element{first, second} {
 		s := e.Widget.Surface
 		if s == nil || s.Radius != 12 || s.Fill.Color.B != 255 {
@@ -31,7 +31,7 @@ func TestBackgroundComposesWithRadiusInEitherOrder(t *testing.T) {
 
 func TestSurfaceModifiersKeepEachOther(t *testing.T) {
 	blue, red := Solid(color.NRGBA{B: 255, A: 255}), Solid(color.NRGBA{R: 255, A: 255})
-	e := FlexColumn("a").Background(blue).Border(2, red).Shadow(Elevation(2)...).Radius(6).Background(red)
+	e := idFlexColumn("a").Background(blue).Border(2, red).Shadow(Elevation(2)...).Radius(6).Background(red)
 	s := e.Widget.Surface
 	if s.Radius != 6 || s.BorderWidth != 2 || s.Border.Color.R != 255 || len(s.Shadows) == 0 || s.Fill.Color.R != 255 {
 		t.Fatalf("%+v", s)
@@ -40,7 +40,7 @@ func TestSurfaceModifiersKeepEachOther(t *testing.T) {
 
 func TestBackgroundDoesNotShareAStyle(t *testing.T) {
 	style := &SurfaceStyle{Radius: 3}
-	a := FlexColumn("a")
+	a := idFlexColumn("a")
 	a.Widget.Surface = style
 	a.Background(Solid(color.NRGBA{A: 255}))
 	if style.Fill.Color.A != 0 {
@@ -50,7 +50,7 @@ func TestBackgroundDoesNotShareAStyle(t *testing.T) {
 
 func TestBackgroundReachesACompoundElement(t *testing.T) {
 	fill := Solid(color.NRGBA{G: 255, A: 255})
-	e := Dialog("d").Background(fill).built()
+	e := idDialog("d").Background(fill).built()
 	if e.Widget.Surface == nil || e.Widget.Surface.Fill.Color.G != 255 {
 		t.Fatalf("surface did not carry over: %+v", e.Widget.Surface)
 	}
@@ -242,7 +242,7 @@ func TestBlendPaintBetweenGradientKinds(t *testing.T) {
 func TestMorphChangesAnImageWithoutFailing(t *testing.T) {
 	view := NewUI()
 	defer view.Close()
-	panel := FlexColumn("panel").Size(100, 100).Background(BitmapFill(paintBitmap(t)))
+	panel := idFlexColumn("panel").Size(100, 100).Background(BitmapFill(paintBitmap(t)))
 	if err := view.AddTree(panel); err != nil {
 		t.Fatal(err)
 	}
@@ -276,7 +276,7 @@ func TestMorphResolvesThemeColors(t *testing.T) {
 	view := NewUI()
 	defer view.Close()
 	view.renderTheme = NeutralDark()
-	if err := view.AddTree(FlexColumn("panel").Size(100, 100).Background(Solid(ColorPrimary))); err != nil {
+	if err := view.AddTree(idFlexColumn("panel").Size(100, 100).Background(Solid(ColorPrimary))); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(Rect{W: 200, H: 200}); err != nil {
@@ -353,7 +353,7 @@ func TestReuseKeySeesEveryPartOfAnImage(t *testing.T) {
 func TestAddTreeRejectsAnImageBorder(t *testing.T) {
 	view := NewUI()
 	defer view.Close()
-	err := view.AddTree(FlexColumn("panel").Border(1, BitmapFill(paintBitmap(t))))
+	err := view.AddTree(idFlexColumn("panel").Border(1, BitmapFill(paintBitmap(t))))
 	if err == nil || !strings.Contains(err.Error(), "border cannot be an image") {
 		t.Fatalf("got %v", err)
 	}
@@ -362,7 +362,7 @@ func TestAddTreeRejectsAnImageBorder(t *testing.T) {
 func TestInspectionReportsAnImageBorder(t *testing.T) {
 	view := NewUI()
 	defer view.Close()
-	if err := view.AddTree(FlexColumn("panel")); err != nil {
+	if err := view.AddTree(idFlexColumn("panel")); err != nil {
 		t.Fatal(err)
 	}
 	w, _ := view.Lookup("panel")
@@ -378,13 +378,13 @@ func TestInspectionReportsAnImageBorder(t *testing.T) {
 
 func TestOverlaysDrawTheirSurfaceAsTheirPanel(t *testing.T) {
 	fill := Solid(color.NRGBA{R: 255, A: 255})
-	for _, e := range []Element{Sheet("a").Background(fill), Dialog("b").Background(fill), Popover("c").Background(fill)} {
+	for _, e := range []Element{idSheet("a").Background(fill), idDialog("b").Background(fill), idPopover("c").Background(fill)} {
 		w := e.built().Widget
 		if !paintsOwnPanel(w) {
 			t.Fatalf("%s paints its surface under its scrim", w.Kind)
 		}
 	}
-	if paintsOwnPanel(FlexColumn("a").Widget) {
+	if paintsOwnPanel(idFlexColumn("a").Widget) {
 		t.Fatal("a flex has no panel of its own")
 	}
 }

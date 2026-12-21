@@ -35,8 +35,8 @@ func sliderShowcaseSection() fluidui.Element {
 		Description: "A live brightness control, keyboard focus state and disabled state.",
 		Layout:      &fluidui.FlexStyle{Direction: fluidui.Column, Gap: 10, Padding: fluidui.AllEdges(18), Grow: 1, Basis: fluidui.Px(0), MinWidth: fluidui.Px(0)},
 	},
-		fluidui.NewFlex("nanoui-slider-value-row", fluidui.FlexStyle{Direction: fluidui.Row, AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100)},
-			NewLabel("nanoui-slider-label", "Screen brightness"), fluidui.NewFlex("nanoui-slider-value-spacer", fluidui.FlexStyle{Grow: 1}), value),
+		fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, AlignItems: fluidui.AlignCenter, Width: fluidui.Percent(100)},
+			NewLabel("nanoui-slider-label", "Screen brightness"), fluidui.NewFlex(fluidui.FlexStyle{Grow: 1}).ID("nanoui-slider-value-spacer"), value).ID("nanoui-slider-value-row"),
 		interactive,
 		NewLabel("nanoui-slider-help", "Drag the thumb or use the arrow keys."),
 		NewDivider("nanoui-slider-divider"),
@@ -53,5 +53,5 @@ func sliderShowcaseSection() fluidui.Element {
 		NewLabel("nanoui-slider-maximum-caption", "Maximum · 10"), steppedMax,
 		NewLabel("nanoui-slider-range-help", "The range and step remain available to accessibility clients."),
 	)
-	return fluidui.NewFlex("nanoui-slider-section", fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true}, left, right)
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Row, Gap: 20, AlignItems: fluidui.AlignStart, NoShrink: true}, left, right).ID("nanoui-slider-section")
 }

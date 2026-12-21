@@ -17,16 +17,16 @@ anywhere a window's tree takes one.
 
 ```go
 func popoverExample() fluidui.Element {
-	return fluidui.NewFlex("popover-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
-		fluidui.NewButton("open", "Dimensions", fluidui.ButtonProps{Variant: fluidui.Outline, Trigger: "dimensions"}),
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, AlignItems: fluidui.AlignStart},
+		fluidui.NewButton("Dimensions", fluidui.ButtonProps{Variant: fluidui.Outline, Trigger: "dimensions"}).ID("open"),
 		// The popover opens beside its anchor; its children stack under the title.
-		fluidui.NewPopover("dimensions", fluidui.PopoverProps{
+		fluidui.NewPopover(fluidui.PopoverProps{
 			Title:       "Dimensions",
 			Description: "Set the size of the layer.",
 			Options:     fluidui.PopoverOptions{AnchorID: "open", Align: fluidui.PopoverStart},
 		},
-			fluidui.NewInput("width", fluidui.InputProps{Placeholder: "Width, 100%"}),
-			fluidui.NewInput("height", fluidui.InputProps{Placeholder: "Height, auto"})))
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "Width, 100%"}),
+			fluidui.NewInput(fluidui.InputProps{Placeholder: "Height, auto"})).ID("dimensions"))
 }
 ```
 
@@ -35,7 +35,7 @@ func popoverExample() fluidui.Element {
 ### NewPopover
 
 ```go
-func NewPopover(id string, props PopoverProps, children ...Element) Element
+func NewPopover(props PopoverProps, children ...Element) Element
 ```
 
 NewPopover is a panel anchored to Options.AnchorID, opened by a button whose Trigger names it. With a Title or Description, its ordinary children are stacked under them with a 12px gap; children placed with Bounds keep their place, measured from the panel's corner.

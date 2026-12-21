@@ -29,8 +29,8 @@ func TestTooltipPointerPathsMatchBrowser(t *testing.T) {
 		t.Run(tc.Name, func(t *testing.T) {
 			ui := NewUI()
 			ui.Viewport = Rect{W: 320, H: 300}
-			e := Button("help", "Help").WithBounds(tc.Anchor).WithTooltip("Help").WithTooltipOptions(tc.Options)
-			if err := ui.AddTree(NewDirection("dir", tc.Direction, e)); err != nil {
+			e := idButton("help", "Help").WithBounds(tc.Anchor).WithTooltip("Help").WithTooltipOptions(tc.Options)
+			if err := ui.AddTree(idNewDirection("dir", tc.Direction, e)); err != nil {
 				t.Fatal(err)
 			}
 			for i, step := range tc.Steps {
@@ -116,7 +116,7 @@ func TestTooltipDelayCancellationOverrideAndSkipDisabled(t *testing.T) {
 		t.Fatal("second tooltip did not open on schedule")
 	}
 	negative := -time.Second
-	err := ui.AddTree(Button("bad-delay", "Bad").WithTooltip("Help").WithTooltipOptions(TooltipOptions{OpenDelay: &negative}))
+	err := ui.AddTree(idButton("bad-delay", "Bad").WithTooltip("Help").WithTooltipOptions(TooltipOptions{OpenDelay: &negative}))
 	if err == nil || ui.byID["bad-delay"] != nil {
 		t.Fatal("negative tooltip delay was registered")
 	}
@@ -204,7 +204,7 @@ func TestTooltipPointerPressCancelsPending(t *testing.T) {
 
 func TestTooltipEscapeKeepsItsDialogOpen(t *testing.T) {
 	ui := NewUI()
-	if err := ui.AddTree(Dialog("dialog", Button("help", "Help").WithTooltip("Help"))); err != nil {
+	if err := ui.AddTree(idDialog("dialog", idButton("help", "Help").WithTooltip("Help"))); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.OpenOverlay("dialog"); err != nil {

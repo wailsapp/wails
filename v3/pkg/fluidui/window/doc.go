@@ -1,7 +1,7 @@
 // Package window puts toolkit content in Wails windows. It is the only place
 // where package ui meets pkg/application.
 //
-// A window comes from app.Window.NewFluidWindow, as it does in any Wails application,
+// A window comes from app.Window.NewFluidUIWindow, as it does in any Wails application,
 // and Content is what it shows. NewWindow and View are the layer beneath, for this
 // module's hosts.
 //

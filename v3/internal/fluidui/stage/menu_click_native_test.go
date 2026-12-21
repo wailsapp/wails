@@ -52,11 +52,11 @@ func TestMenuNativeClicksAtPaintedRows(t *testing.T) {
 				skin := &menuClickSkin{Skin: borealis.Skin(), rows: make(map[string]fluidui.Rect)}
 				app.SetSkin(skin)
 				options := []fluidui.SelectOption{{Value: "one", Label: "First"}, {Value: "disabled", Label: "Disabled", Disabled: true}, {Value: "two", Label: "Second"}, {Value: "three", Label: "Third"}}
-				selected := fluidui.NewSelect("select", fluidui.SelectProps{Options: options, Value: "one"})
+				selected := fluidui.NewSelect(fluidui.SelectProps{Options: options, Value: "one"}).ID("select")
 				action := ""
-				dropdown := fluidui.NewDropdownMenu("dropdown", "Actions", fluidui.DropdownMenuProps{Options: options, OnAction: func(v string) { action = v }})
-				body := fluidui.NewFlex("body", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(10), Height: fluidui.Px(600)}, selected, dropdown)
-				root := fluidui.NewScrollArea("scroll", fluidui.ScrollAreaProps{}, body).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(260), Height: fluidui.Px(110)})
+				dropdown := fluidui.NewDropdownMenu("Actions", fluidui.DropdownMenuProps{Options: options, OnAction: func(v string) { action = v }}).ID("dropdown")
+				body := fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12, Padding: fluidui.AllEdges(10), Height: fluidui.Px(600)}, selected, dropdown).ID("body")
+				root := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, body).ID("scroll").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(260), Height: fluidui.Px(110)})
 				if err := app.AddTree(root); err != nil {
 					t.Fatal(err)
 				}

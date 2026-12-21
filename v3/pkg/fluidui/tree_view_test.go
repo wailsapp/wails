@@ -157,7 +157,7 @@ func TestTreePointerUsesScrolledRowsAndScrollbar(t *testing.T) {
 
 func TestTreeRespectsModalAndPointerFocusRemoval(t *testing.T) {
 	ui, tree := treeFixture(t)
-	if err := ui.AddTree(Dialog("modal", Input("input")).Title("Dialog").Open()); err != nil {
+	if err := ui.AddTree(idDialog("modal", idInput("input")).Title("Dialog").Open()); err != nil {
 		t.Fatal(err)
 	}
 	ui.KeyDown(KeyDown, false)

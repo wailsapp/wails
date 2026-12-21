@@ -30,9 +30,9 @@
 //
 //	all, err := notes.Rows(data.OrderBy("Title"))
 //	...
-//	fluidui.List("notes", all, row).Key(noteID).Select(current)
-//	fluidui.FormOf("note", current, notes.Put, fields...)
-//	fluidui.Button("delete", "Delete").DoWith(fluidui.With(current, notes.Delete))
+//	fluidui.List(all, row).ID("notes").Key(noteID).Select(current)
+//	fluidui.FormOf(current, notes.Put, fields...).ID("note")
+//	fluidui.Button("Delete").ID("delete").DoWith(fluidui.With(current, notes.Delete))
 //
 // A window never waits for the database. A list keeps its rows in memory and reading
 // it does nothing more, while a store's methods run where they are called. Called in

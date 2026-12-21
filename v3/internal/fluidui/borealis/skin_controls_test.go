@@ -11,7 +11,7 @@ func testUI(t *testing.T, elements ...fluidui.Element) *fluidui.UI {
 	t.Helper()
 	view := fluidui.NewUI()
 	view.SetSkin(Skin())
-	if err := view.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8}, elements...)); err != nil {
+	if err := view.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8}, elements...).ID("root")); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(fluidui.Rect{W: 400, H: 700}); err != nil {
@@ -43,7 +43,7 @@ func click(t *testing.T, view *fluidui.UI, id string) {
 }
 func TestNativeActionsDisabledFocusAndDismiss(t *testing.T) {
 	calls, dismiss := 0, 0
-	view := testUI(t, fluidui.Button("button", "Action").OnClick(func() { calls++ }), fluidui.Button("disabled", "Disabled").Disabled().OnClick(func() { calls++ }), fluidui.NewNotification("notice", fluidui.NotificationProps{Title: "Saved", OnDismiss: func() { dismiss++ }}))
+	view := testUI(t, fluidui.Button("Action").ID("button").OnClick(func() { calls++ }), fluidui.Button("Disabled").ID("disabled").Disabled().OnClick(func() { calls++ }), fluidui.NewNotification(fluidui.NotificationProps{Title: "Saved", OnDismiss: func() { dismiss++ }}).ID("notice"))
 	click(t, view, "button")
 	click(t, view, "disabled")
 	if calls != 1 {
@@ -68,9 +68,9 @@ func TestNativeActionsDisabledFocusAndDismiss(t *testing.T) {
 
 func TestDisclosureDialAndVerticalTabs(t *testing.T) {
 	dial := 0.
-	view := testUI(t, fluidui.NewCollapsible("panel", fluidui.CollapsibleProps{}, fluidui.Button("panel::trigger", "Properties").Trigger("panel"), fluidui.NewCollapsibleContent("panel::content", fluidui.Input("hidden-input"))),
-		fluidui.NewDial("dial", fluidui.SliderProps{Value: 50, OnChange: func(v float64) { dial = v }}),
-		fluidui.NewTabs("tabs", fluidui.TabsProps{Orientation: fluidui.TabsVertical, Items: []fluidui.TabItem{{Value: "a", Text: "One", Children: []fluidui.Element{fluidui.NewText("a-text", "First", fluidui.TextProps{Truncate: true})}}, {Value: "b", Text: "Two", Children: []fluidui.Element{fluidui.NewText("b-text", "Second", fluidui.TextProps{Truncate: true})}}}}))
+	view := testUI(t, fluidui.NewCollapsible(fluidui.CollapsibleProps{}, fluidui.Button("Properties").ID("panel::trigger").Trigger("panel"), fluidui.NewCollapsibleContent(fluidui.Input().ID("hidden-input")).ID("panel::content")).ID("panel"),
+		fluidui.NewDial(fluidui.SliderProps{Value: 50, OnChange: func(v float64) { dial = v }}).ID("dial"),
+		fluidui.NewTabs(fluidui.TabsProps{Orientation: fluidui.TabsVertical, Items: []fluidui.TabItem{{Value: "a", Text: "One", Children: []fluidui.Element{fluidui.NewText("First", fluidui.TextProps{Truncate: true}).ID("a-text")}}, {Value: "b", Text: "Two", Children: []fluidui.Element{fluidui.NewText("Second", fluidui.TextProps{Truncate: true}).ID("b-text")}}}}).ID("tabs"))
 	if err := view.Focus("hidden-input"); err == nil {
 		t.Fatal("collapsed content focusable")
 	}
@@ -98,7 +98,7 @@ func TestDisclosureDialAndVerticalTabs(t *testing.T) {
 func TestSkinStylesPlainWidgetsAndDocking(t *testing.T) {
 	view := fluidui.NewUI()
 	view.SetSkin(Skin())
-	panels := []fluidui.DockPanel{{ID: "a", Title: "A", Content: fluidui.NewText("a-text", "A", fluidui.TextProps{})}}
+	panels := []fluidui.DockPanel{{ID: "a", Title: "A", Content: fluidui.NewText("A", fluidui.TextProps{}).ID("a-text")}}
 	w, err := fluidui.NewDockWorkspace(panels, fluidui.DockLayout{Version: 1, Root: fluidui.TabGroup("g", "a", "a")})
 	if err != nil {
 		t.Fatal(err)
@@ -124,9 +124,9 @@ func TestSkinSetsControlSizes(t *testing.T) {
 	view := fluidui.NewUI()
 	view.SetSkin(Skin())
 	view.MeasureWidget = r.MeasureWidget
-	if err := view.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Direction: fluidui.Column, AlignItems: fluidui.AlignStart},
-		fluidui.Button("button", "Save"), fluidui.Input("input"), fluidui.Textarea("textarea"),
-		fluidui.Checkbox("checkbox"), fluidui.Switch("switch"), fluidui.NewProgress("progress", .5))); err != nil {
+	if err := view.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, AlignItems: fluidui.AlignStart},
+		fluidui.Button("Save").ID("button"), fluidui.Input().ID("input"), fluidui.Textarea().ID("textarea"),
+		fluidui.Checkbox().ID("checkbox"), fluidui.Switch().ID("switch"), fluidui.NewProgress(.5).ID("progress")).ID("root")); err != nil {
 		t.Fatal(err)
 	}
 	if err := view.Layout(fluidui.Rect{W: 400, H: 700}); err != nil {

@@ -33,43 +33,43 @@ func main() {
 		return fmt.Sprintf("%s Updates are %s and usage statistics are %s.", thanks, onOff(updates.Get()), onOff(telemetry.Get()))
 	})
 
-	page := func(id, title, body string, more ...fluidui.Element) fluidui.Element {
-		return fluidui.FlexColumn(id, append([]fluidui.Element{
-			fluidui.NewTypography(id+"-title", title, fluidui.TypographyProps{Style: fluidui.Heading3}),
-			fluidui.Text(id+"-body", body).Muted(),
+	page := func(title, body string, more ...fluidui.Element) fluidui.Element {
+		return fluidui.FlexColumn(append([]fluidui.Element{
+			fluidui.NewTypography(title, fluidui.TypographyProps{Style: fluidui.Heading3}),
+			fluidui.Text(body).Muted(),
 		}, more...)...).Gap(12)
 	}
 
 	var app *application.App
 	content := func() fluidui.Element {
-		pages := fluidui.Pages("steps", step).
-			Page("welcome", page("welcome", "Welcome", "This takes a minute. You can change all of it later.")).
-			Page("account", page("account", "Your account", "Who is using this application?",
-				fluidui.Field("name-field", fluidui.Input("name").Placeholder("Ada Lovelace").BindValue(name)).Label("Name"),
-				fluidui.Field("email-field", fluidui.Input("email").Placeholder("ada@example.com").BindValue(email)).Label("Email"),
+		pages := fluidui.Pages(step).
+			Page("welcome", page("Welcome", "This takes a minute. You can change all of it later.")).
+			Page("account", page("Your account", "Who is using this application?",
+				fluidui.Field(fluidui.Input().Placeholder("Ada Lovelace").BindValue(name)).Label("Name"),
+				fluidui.Field(fluidui.Input().Placeholder("ada@example.com").BindValue(email)).Label("Email"),
 			)).
-			Page("preferences", page("preferences", "Preferences", "Choose what the application may do.",
-				fluidui.FlexRow("updates-row", fluidui.Text("updates-label", "Check for updates").Grow(1), fluidui.Switch("updates").BindChecked(updates)).Align(fluidui.AlignCenter),
-				fluidui.FlexRow("telemetry-row", fluidui.Text("telemetry-label", "Send usage statistics").Grow(1), fluidui.Switch("telemetry").BindChecked(telemetry)).Align(fluidui.AlignCenter),
+			Page("preferences", page("Preferences", "Choose what the application may do.",
+				fluidui.FlexRow(fluidui.Text("Check for updates").Grow(1), fluidui.Switch().BindChecked(updates)).Align(fluidui.AlignCenter),
+				fluidui.FlexRow(fluidui.Text("Send usage statistics").Grow(1), fluidui.Switch().BindChecked(telemetry)).Align(fluidui.AlignCenter),
 			)).
-			Page("done", page("done", "All set", "Press Finish to start.",
-				fluidui.Text("summary", "").BindText(summary),
+			Page("done", page("All set", "Press Finish to start.",
+				fluidui.Text("").BindText(summary),
 			))
 
 		move := func(by int) func() {
 			return func() { step.Set(steps[at(step.Get())+by]) }
 		}
-		return fluidui.FlexColumn("root",
-			fluidui.FlexRow("top",
-				fluidui.Text("counter", "").BindText(counter).Muted().FontSize(13).Grow(1),
+		return fluidui.FlexColumn(
+			fluidui.FlexRow(
+				fluidui.Text("").BindText(counter).Muted().FontSize(13).Grow(1),
 			),
-			fluidui.NewProgress("progress", 0).BindNumber(progress),
-			fluidui.FlexColumn("body", pages).Grow(1).Margin(16, 0, 0, 0),
-			fluidui.FlexRow("footer",
-				fluidui.Button("back", "Back").Variant(fluidui.Outline).BindEnabled(canBack).OnClick(move(-1)),
-				fluidui.FlexRow("gap").Grow(1),
-				fluidui.Button("next", "Next").BindVisible(notLast).OnClick(move(1)),
-				fluidui.Button("finish", "Finish").BindVisible(last).OnClick(func() { app.Quit() }),
+			fluidui.NewProgress(0).BindNumber(progress),
+			fluidui.FlexColumn(pages).Grow(1).Margin(16, 0, 0, 0),
+			fluidui.FlexRow(
+				fluidui.Button("Back").Variant(fluidui.Outline).BindEnabled(canBack).OnClick(move(-1)),
+				fluidui.FlexRow().Grow(1),
+				fluidui.Button("Next").BindVisible(notLast).OnClick(move(1)),
+				fluidui.Button("Finish").BindVisible(last).OnClick(func() { app.Quit() }),
 			).Gap(8),
 		).Padding(24).Gap(8).Fill()
 	}
@@ -78,7 +78,7 @@ func main() {
 		Name: "{{.ProjectName}}",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "{{.ProjectName}}", Width: 520, Height: 420, DisableResize: true,
 		Content: window.Content(content{{if eq .Look "australis"}}, window.Skin(skins.Australis){{end}}),
 	})

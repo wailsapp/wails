@@ -192,7 +192,7 @@ func NewPDFViewer(id string, props PDFViewerProps) *PDFViewer {
 
 	previous := pdfIconButton(id+"::previous", "Previous page", lucide.ArrowLeft, ButtonProps{Variant: Outline, OnClick: func() { p.previous(true) }})
 	next := pdfIconButton(id+"::next", "Next page", lucide.ArrowRight, ButtonProps{Variant: Outline, OnClick: func() { p.next(true) }})
-	pageField := NewInput(id+"::page-field", InputProps{Value: p.pageField(), Placeholder: "Page", OnCommit: func(value string) { p.commitPageField(value) }}).WithFlex(FlexStyle{Width: Px(64), NoShrink: true})
+	pageField := idNewInput(id+"::page-field", InputProps{Value: p.pageField(), Placeholder: "Page", OnCommit: func(value string) { p.commitPageField(value) }}).WithFlex(FlexStyle{Width: Px(64), NoShrink: true})
 	p.pageInput = pageField.Widget
 	p.pageInput.Accessibility = &AccessibilityOptions{Role: AccessibilityText, Label: label("Page number")}
 	p.pageInput.OnKey = func(key Key, mods Modifiers) bool {
@@ -212,47 +212,47 @@ func NewPDFViewer(id string, props PDFViewerProps) *PDFViewer {
 		}
 		return false
 	}
-	zoomOutButton := NewButton(id+"::zoom-out", "−", ButtonProps{Variant: Outline, OnClick: func() { p.setZoom(p.zoom/1.25, true) }}).WithFlex(FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true}).WithTooltip("Zoom out")
+	zoomOutButton := idNewButton(id+"::zoom-out", "−", ButtonProps{Variant: Outline, OnClick: func() { p.setZoom(p.zoom/1.25, true) }}).WithFlex(FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true}).WithTooltip("Zoom out")
 	zoomOutButton.Widget.Accessibility = &AccessibilityOptions{Label: label("Zoom out")}
 	zoomOut := zoomOutButton
-	zoomInButton := NewButton(id+"::zoom-in", "+", ButtonProps{Variant: Outline, OnClick: func() { p.setZoom(p.zoom*1.25, true) }}).WithFlex(FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true}).WithTooltip("Zoom in")
+	zoomInButton := idNewButton(id+"::zoom-in", "+", ButtonProps{Variant: Outline, OnClick: func() { p.setZoom(p.zoom*1.25, true) }}).WithFlex(FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true}).WithTooltip("Zoom in")
 	zoomInButton.Widget.Accessibility = &AccessibilityOptions{Label: label("Zoom in")}
 	zoomIn := zoomInButton
 	fitWidth := pdfIconButton(id+"::fit-width", "Fit width", lucide.Maximize, ButtonProps{Variant: Outline, OnClick: func() { p.requestFit() }})
 	reload := pdfIconButton(id+"::reload", "Reload page", lucide.RefreshCw, ButtonProps{Variant: Outline, OnClick: func() { p.Reload() }})
-	p.pageLabel = NewText(id+"::page-label", p.pageLabelText(), TextProps{}).WithFlex(FlexStyle{Height: Px(20), NoShrink: true}).Widget
-	p.zoomLabel = NewText(id+"::zoom-label", p.zoomLabelText(), TextProps{}).WithFlex(FlexStyle{Height: Px(20), NoShrink: true}).Widget
-	spacer := NewFlex(id+"::spacer", FlexStyle{Grow: 1, MinWidth: Px(0)})
+	p.pageLabel = idNewText(id+"::page-label", p.pageLabelText(), TextProps{}).WithFlex(FlexStyle{Height: Px(20), NoShrink: true}).Widget
+	p.zoomLabel = idNewText(id+"::zoom-label", p.zoomLabelText(), TextProps{}).WithFlex(FlexStyle{Height: Px(20), NoShrink: true}).Widget
+	spacer := idNewFlex(id+"::spacer", FlexStyle{Grow: 1, MinWidth: Px(0)})
 
 	toolbar := pdfToolbar(id+"::toolbar", previous, next, p.pageInputElement(), p.pageLabelElement(), spacer,
 		zoomOut, p.zoomLabelElement(), zoomIn, fitWidth, reload)
 
-	p.railContent = NewCustom(id+"::rail-content", p.paintRail).Widget
+	p.railContent = idNewCustom(id+"::rail-content", p.paintRail).Widget
 	p.railContent.Accessibility = &AccessibilityOptions{Role: AccessibilityGroup, Label: label("Page thumbnails")}
 	p.railContent.OnPointer = p.railPointer
-	rail := NewScrollArea(id+"::rail", ScrollAreaProps{}, Element{Widget: p.railContent})
+	rail := idNewScrollArea(id+"::rail", ScrollAreaProps{}, Element{Widget: p.railContent})
 	p.rail = rail.Widget
 	p.rail.Flex = &FlexStyle{Width: Px(pdfRailWidth), NoShrink: true, Grow: 0}
 	p.rail.OnKey = p.railKey
 	p.rail.Accessibility = &AccessibilityOptions{Role: AccessibilityGroup, Label: label("Page thumbnails")}
 
-	p.pageWidget = NewCustom(id+"::page", p.paintPage).Widget
+	p.pageWidget = idNewCustom(id+"::page", p.paintPage).Widget
 	p.pageWidget.Accessibility = &AccessibilityOptions{Role: AccessibilityText, Label: label("Page surface")}
-	surface := NewScrollArea(id+"::surface", ScrollAreaProps{}, Element{Widget: p.pageWidget})
+	surface := idNewScrollArea(id+"::surface", ScrollAreaProps{}, Element{Widget: p.pageWidget})
 	p.surface = surface.Widget
 	p.surface.Flex = &FlexStyle{Grow: 1, Basis: Px(0), MinWidth: Px(0), MinHeight: Px(0)}
 	p.surface.OnKey = p.surfaceKey
 	p.surface.Accessibility = &AccessibilityOptions{Role: AccessibilityGroup, Label: label("Page surface")}
 
-	body := NewFlex(id+"::body", FlexStyle{Direction: Row, Gap: 8, Grow: 1, Basis: Px(0), MinHeight: Px(120)},
+	body := idNewFlex(id+"::body", FlexStyle{Direction: Row, Gap: 8, Grow: 1, Basis: Px(0), MinHeight: Px(120)},
 		rail, surface)
 
-	p.status = NewCustom(id+"::status", func(r *Renderer, b Rect) {
+	p.status = idNewCustom(id+"::status", func(r *Renderer, b Rect) {
 		r.Text(b, fitLabel(r, p.statusMessage(), b.W, 10.5, 400), 10.5, 400, r.Theme.MutedForeground, false)
 	}).Widget
 	p.status.Flex = &FlexStyle{Height: Px(16), NoShrink: true}
 
-	rootElement := NewFlex(id, FlexStyle{Direction: Column, Padding: AllEdges(12), Gap: 8}, toolbar, body, Element{Widget: p.status})
+	rootElement := idNewFlex(id, FlexStyle{Direction: Column, Padding: AllEdges(12), Gap: 8}, toolbar, body, Element{Widget: p.status})
 	p.root = rootElement.Widget
 	p.root.Accessibility = &AccessibilityOptions{Role: AccessibilityGroup, Label: label(props.Label), Description: "Provider-backed PDF viewer"}
 	p.root.OnStep = func(*UI, *Widget) bool {
@@ -936,12 +936,12 @@ func fitLabel(r *Renderer, text string, width, size float64, weight int) string 
 // an accessible name.
 func pdfIconButton(id, name string, icon lucide.Icon, props ButtonProps) Element {
 	props.Icons = IconSlots{Leading: icon}
-	b := NewButton(id, "", props).WithFlex(FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true}).WithTooltip(name)
+	b := idNewButton(id, "", props).WithFlex(FlexStyle{Width: Px(32), Height: Px(32), NoShrink: true}).WithTooltip(name)
 	b.Widget.Accessibility = &AccessibilityOptions{Label: label(name)}
 	return b
 }
 
 // pdfToolbar lays the viewer's controls out in one row.
 func pdfToolbar(id string, children ...Element) Element {
-	return NewFlex(id, FlexStyle{Direction: Row, Gap: 8, AlignItems: AlignCenter, NoShrink: true}, children...)
+	return idNewFlex(id, FlexStyle{Direction: Row, Gap: 8, AlignItems: AlignCenter, NoShrink: true}, children...)
 }

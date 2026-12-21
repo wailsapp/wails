@@ -17,7 +17,7 @@ anywhere a window's tree takes one.
 
 ```go
 func pixelGridExample() fluidui.Element {
-	status := fluidui.NewText("pixel-status", "Hover or choose a cell", fluidui.TextProps{})
+	status := fluidui.NewText("Hover or choose a cell", fluidui.TextProps{})
 	// A heart, one character a cell.
 	art := []string{
 		"..##..##..",
@@ -38,8 +38,8 @@ func pixelGridExample() fluidui.Element {
 			cells = append(cells, cell)
 		}
 	}
-	return fluidui.NewFlex("pixels-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewPixelGrid("sprite", fluidui.PixelGridOptions{
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewPixelGrid(fluidui.PixelGridOptions{
 			Rows: len(art), Cols: len(art[0]),
 			CellSize: 28,
 			Cells:    cells,
@@ -60,7 +60,7 @@ func pixelGridExample() fluidui.Element {
 ### NewPixelGrid
 
 ```go
-func NewPixelGrid(id string, o PixelGridOptions) Element
+func NewPixelGrid(o PixelGridOptions) Element
 ```
 
 NewPixelGrid is a grid of paintable cells. Rows and Cols must be positive. Options.ID is replaced by id. Use Into to reach its \*PixelGrid.

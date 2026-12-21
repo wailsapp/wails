@@ -87,12 +87,17 @@ func (ui *UI) AddDrawer(options DrawerOptions) (*Drawer, error) {
 	if options.Open && options.Parent != "" && !ui.available(ui.byID[options.Parent]) {
 		return nil, fmt.Errorf("initially open drawer parent %q is unavailable", options.Parent)
 	}
-	return addMounted[*Drawer](ui, NewDrawer(options.ID, options))
+	return addMounted[*Drawer](ui, idNewDrawer(options.ID, options))
 }
 
 // NewDrawer is a sheet that snaps between sizes and can be dragged by its grip.
 // Options.ID is replaced by id. Use Into to reach its *Drawer.
-func NewDrawer(id string, options DrawerOptions) Element {
+func NewDrawer(options DrawerOptions) Element {
+	return idNewDrawer(placeholderID(), options)
+}
+
+// idNewDrawer is NewDrawer with the ID it is given.
+func idNewDrawer(id string, options DrawerOptions) Element {
 	options.ID = id
 	if options.Side == "" {
 		options.Side = SheetBottom

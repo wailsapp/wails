@@ -55,7 +55,7 @@ const toolCallCodeHeight = 240
 
 // AddToolCall is NewToolCall followed by AddTree.
 func (ui *UI) AddToolCall(id string, props ToolCallProps) (*ToolCall, error) {
-	return addMounted[*ToolCall](ui, NewToolCall(id, props))
+	return addMounted[*ToolCall](ui, idNewToolCall(id, props))
 }
 
 // NewToolCall is a row for one tool call of an agent. Closed, it is one line: a
@@ -67,12 +67,17 @@ func (ui *UI) AddToolCall(id string, props ToolCallProps) (*ToolCall, error) {
 // BindEnabled disables its row. Use Into to reach its *ToolCall:
 //
 //	var call *fluidui.ToolCall
-//	fluidui.NewToolCall("call-1", fluidui.ToolCallProps{Name: "Bash", Summary: "go test ./...",
+//	fluidui.NewToolCall(fluidui.ToolCallProps{Name: "Bash", Summary: "go test ./...",
 //		Input: `{"command": "go test ./..."}`, InputLanguage: syntax.JSON}).Into(&call)
 //	// when the result arrives
 //	call.SetOutput(result)
 //	call.SetStatus(fluidui.ToolCallSucceeded)
-func NewToolCall(id string, props ToolCallProps) Element {
+func NewToolCall(props ToolCallProps) Element {
+	return idNewToolCall(placeholderID(), props)
+}
+
+// idNewToolCall is NewToolCall with the ID it is given.
+func idNewToolCall(id string, props ToolCallProps) Element {
 	status, err := validToolCallStatus(props.Status)
 	switch {
 	case id == "":
@@ -147,7 +152,7 @@ func NewToolCall(id string, props ToolCallProps) Element {
 func toolCallBlock(id, label, text string, language syntax.Language) (Element, *Widget, *Widget, *TextView) {
 	caption := &Widget{ID: id + "::label", Kind: TextKind, Text: label, Size: 11, Weight: 600, Tone: ToneMuted, Flex: &FlexStyle{NoShrink: true}}
 	var view *TextView
-	code := NewTextView(id+"::text", TextViewOptions{Text: text, Language: language,
+	code := idNewTextView(id+"::text", TextViewOptions{Text: text, Language: language,
 		Flex: &FlexStyle{Width: Percent(100), Height: Px(toolCallCodeLines(text)), NoShrink: true}}).Into(&view)
 	frame := &Widget{ID: id + "::frame", Kind: FlexKind, Flex: &FlexStyle{Direction: Column, Width: Percent(100), NoShrink: true}}
 	frame.component = &componentHooks{clip: true, paint: func(r *Renderer, _ *Widget, b Rect) {

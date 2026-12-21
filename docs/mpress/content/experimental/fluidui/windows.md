@@ -31,27 +31,27 @@ func main() {
 		Name: "Windows",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Button", Width: 300, Height: 200,
 		Content: window.Content(func() fluidui.Element {
-			return fluidui.FlexColumn("root",
-				fluidui.Button("press", "Press").Do(func() error {
+			return fluidui.FlexColumn(
+				fluidui.Button("Press").Do(func() error {
 					pressed.Set(pressed.Get() + 1)
 					return nil
 				}),
-				fluidui.Button("more", "One more window").Do(func() error {
-					app.Window.NewFluidWindow(application.FluidWindowOptions{
+				fluidui.Button("One more window").Do(func() error {
+					app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 						Title: "Another", Width: 240, Height: 120,
-						Content: window.Content(func() fluidui.Element { return fluidui.Text("total", "").BindText(total).Padding(24) }),
+						Content: window.Content(func() fluidui.Element { return fluidui.Text("").BindText(total).Padding(24) }),
 					})
 					return nil
 				}),
 			).Padding(24).Gap(12)
 		}),
 	})
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Total", Width: 240, Height: 120,
-		Content: window.Content(func() fluidui.Element { return fluidui.Text("total", "").BindText(total).Padding(24) }),
+		Content: window.Content(func() fluidui.Element { return fluidui.Text("").BindText(total).Padding(24) }),
 	})
 	if err := app.Run(); err != nil {
 		log.Fatal(err)
@@ -63,10 +63,10 @@ func main() {
 
 ### Opening and finding windows
 
-`NewFluidWindow` works before `app.Run` and at any time after it, as the **One more window**
+`NewFluidUIWindow` works before `app.Run` and at any time after it, as the **One more window**
 button shows. What it returns is a Wails window, so `SetTitle`, `Close` and the rest of
 its API are there, as `wails3 docs` describes, and `app.Window.GetByName` and `GetAll` find
-it. Give it a `Name` to look it up by. `FluidWindowOptions` has the fields of
+it. Give it a `Name` to look it up by. `FluidUIWindowOptions` has the fields of
 `WebviewWindowOptions` that do not need a web page, with the same names and defaults:
 `MinWidth`, `X`, `Frameless`, `Mac` and so on. The default size is Wails's 800 by 600.
 
@@ -87,7 +87,7 @@ program and everything else about them.
 
 ## How a window looks
 
-The rest of `FluidWindowOptions` works as it does for a web window, with some things to know.
+The rest of `FluidUIWindowOptions` works as it does for a web window, with some things to know.
 
 ### Moving a window
 
@@ -200,19 +200,25 @@ func main() {
 		return err
 	}
 
+	// CloseTarget and CancelID name these, so they have IDs.
+	const (
+		confirmDialog = "confirm"
+		keepButton    = "keep"
+	)
+
 	content := func() fluidui.Element {
-		return fluidui.FlexColumn("root",
-			fluidui.Text("chosen", "").BindText(chosen).Muted(),
-			fluidui.Button("open", "Open").Do(choose),
-			fluidui.Button("delete", "Delete").Variant(fluidui.Outline).OnClick(func() { asking.Set(true) }),
-			fluidui.AlertDialog("confirm",
-				fluidui.FlexRow("answers",
-					fluidui.Button("keep", "Keep").Variant(fluidui.Outline).CloseTarget("confirm"),
-					fluidui.Button("yes", "Delete").CloseTarget("confirm").
+		return fluidui.FlexColumn(
+			fluidui.Text("").BindText(chosen).Muted(),
+			fluidui.Button("Open").Do(choose),
+			fluidui.Button("Delete").Variant(fluidui.Outline).OnClick(func() { asking.Set(true) }),
+			fluidui.AlertDialog(
+				fluidui.FlexRow(
+					fluidui.Button("Keep").ID(keepButton).Variant(fluidui.Outline).CloseTarget(confirmDialog),
+					fluidui.Button("Delete").CloseTarget(confirmDialog).
 						OnClick(func() { chosen.Set("No file chosen") }),
 				),
-			).Title("Forget this file?").Description("The file stays where it is.").
-				CancelID("keep").BindOpen(asking),
+			).ID(confirmDialog).Title("Forget this file?").Description("The file stays where it is.").
+				CancelID(keepButton).BindOpen(asking),
 		).Padding(24).Gap(12)
 	}
 
@@ -231,7 +237,7 @@ func main() {
 	tray.SetLabel("Notes")
 	tray.SetMenu(menu)
 
-	app.Window.NewFluidWindow(application.FluidWindowOptions{
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "Notes", UseApplicationMenu: true,
 		Content: window.Content(content),
 	})
@@ -265,7 +271,7 @@ at once:
 name := fluidui.NewProperty("gaming-pc")
 title := fluidui.Computed(name, func(n string) string { return "Remove " + n + "?" })
 
-fluidui.AlertDialog("remove", keep, remove).BindTitle(title).CancelID("keep").BindOpen(asking)
+fluidui.AlertDialog(keep, remove).BindTitle(title).CancelID(keepButton).BindOpen(asking)
 ```
 
 Any other kind of element refuses them, as `BindText` refuses what has no text.

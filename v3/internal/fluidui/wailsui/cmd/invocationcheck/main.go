@@ -45,20 +45,20 @@ func main() {
 			}
 		}
 		complete := func(id string) { state.Counts[id]++; write(); log.Printf("completed %s %d", id, state.Counts[id]) }
-		run := fluidui.NewButton("run", "Run command", fluidui.ButtonProps{OnClick: func() { complete("run") }})
-		remove := fluidui.NewButton("remove", "Remove command", fluidui.ButtonProps{OnClick: func() { complete("remove"); _ = model.Remove("remove") }})
-		disabled := fluidui.NewButton("disabled", "Disabled command", fluidui.ButtonProps{OnClick: func() { complete("disabled") }})
+		run := fluidui.NewButton("Run command", fluidui.ButtonProps{OnClick: func() { complete("run") }}).ID("run")
+		remove := fluidui.NewButton("Remove command", fluidui.ButtonProps{OnClick: func() { complete("remove"); _ = model.Remove("remove") }}).ID("remove")
+		disabled := fluidui.NewButton("Disabled command", fluidui.ButtonProps{OnClick: func() { complete("disabled") }}).ID("disabled")
 		disabled.Widget.Disabled = true
-		menu := fluidui.NewDropdownMenu("menu", "Commands", fluidui.DropdownMenuProps{Options: []fluidui.SelectOption{{Value: "run", Label: "Menu command"}}, OnAction: func(string) { complete("menu") }})
+		menu := fluidui.NewDropdownMenu("Commands", fluidui.DropdownMenuProps{Options: []fluidui.SelectOption{{Value: "run", Label: "Menu command"}}, OnAction: func(string) { complete("menu") }}).ID("menu")
 		rejectName := "Reject command"
-		reject := fluidui.NewCustomElement("reject", &rejectedCommand{}, fluidui.CustomElementOptions{Focusable: true, Accessibility: &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityButton, Label: &rejectName}})
+		reject := fluidui.NewCustomElement(&rejectedCommand{}, fluidui.CustomElementOptions{Focusable: true, Accessibility: &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityButton, Label: &rejectName}}).ID("reject")
 		model.OnEvent = func(event fluidui.Event) {
 			if event.Type == fluidui.Focus {
 				state.Focus = event.ID
 				write()
 			}
 		}
-		err := model.AddTree(fluidui.NewFlex("root", fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16}, fluidui.NewText("title", "Invocation completion audit", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}), run, remove, disabled, reject, menu))
+		err := model.AddTree(fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 16}, fluidui.NewText("Invocation completion audit", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title"), run, remove, disabled, reject, menu).ID("root"))
 		write()
 		return &window.View{UI: model, Theme: borealis.Light()}, err
 	}, OnError: func(err error) { log.Print(err); app.Quit() }})

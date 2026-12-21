@@ -43,11 +43,11 @@ func TestSkinPaintsControlsUnlessWidgetOverrides(t *testing.T) {
 	skin := &recordingSkin{claim: true}
 	ui := NewUI()
 	ui.SetSkin(skin)
-	own := Switch("own")
+	own := idSwitch("own")
 	ownCalls := 0
 	own.Widget.PaintControl = func(*Renderer, *Widget, ControlState) bool { ownCalls++; return true }
-	drawSkinned(t, ui, FlexColumn("root",
-		Button("b", "Go"), Checkbox("c"), own, Input("i")))
+	drawSkinned(t, ui, idFlexColumn("root",
+		idButton("b", "Go"), idCheckbox("c"), own, idInput("i")))
 	seen := map[Kind]bool{}
 	for _, k := range skin.kinds {
 		seen[k] = true
@@ -69,7 +69,7 @@ func TestSkinReturningFalseFallsBackToBuiltIn(t *testing.T) {
 	skin := &recordingSkin{}
 	ui := NewUI()
 	ui.SetSkin(skin)
-	drawSkinned(t, ui, FlexRow("root", Button("b", "Go")))
+	drawSkinned(t, ui, idFlexRow("root", idButton("b", "Go")))
 	if len(skin.kinds) == 0 {
 		t.Fatal("skin was not consulted")
 	}
@@ -133,9 +133,9 @@ func TestSkinPaintsMenuSurfaceAndItems(t *testing.T) {
 	skin := &recordingSkin{}
 	ui := NewUI()
 	ui.SetSkin(skin)
-	menu := NewDropdownMenu("menu", "Open", DropdownMenuProps{Options: []SelectOption{
+	menu := idNewDropdownMenu("menu", "Open", DropdownMenuProps{Options: []SelectOption{
 		{Value: "a", Label: "Alpha"}, {Kind: MenuSeparator}, {Value: "b", Label: "Beta"}}})
-	if err := ui.AddTree(FlexRow("root", menu.Width(Px(120)).Height(Px(32)))); err != nil {
+	if err := ui.AddTree(idFlexRow("root", menu.Width(Px(120)).Height(Px(32)))); err != nil {
 		t.Fatal(err)
 	}
 	if err := ui.Layout(Rect{W: 300, H: 300}); err != nil {
@@ -172,10 +172,10 @@ func TestSkinPaintsOverlaySurfaces(t *testing.T) {
 	ui := NewUI()
 	ui.SetSkin(skin)
 	ui.Viewport = Rect{W: 400, H: 400}
-	drawSkinned(t, ui, FlexColumn("root",
-		NewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: "A"}}, Value: "a"}),
-		Popover("pop").Title("T").Open(),
-		Dialog("dlg").Title("D").Open(),
+	drawSkinned(t, ui, idFlexColumn("root",
+		idNewTabs("tabs", TabsProps{Items: []TabItem{{Value: "a", Text: "A"}}, Value: "a"}),
+		idPopover("pop").Title("T").Open(),
+		idDialog("dlg").Title("D").Open(),
 	))
 	r, err := newTestRenderer(400, 400, 1, NeutralLight())
 	if err != nil {
@@ -195,8 +195,8 @@ func TestSkinPaintsTooltipSurface(t *testing.T) {
 	ui := NewUI()
 	ui.SetSkin(skin)
 	ui.Viewport = Rect{W: 400, H: 400}
-	hint := Button("hint", "Hint").Width(Px(80)).Height(Px(32)).WithTooltip("Helpful")
-	drawSkinned(t, ui, FlexColumn("root", hint))
+	hint := idButton("hint", "Hint").Width(Px(80)).Height(Px(32)).WithTooltip("Helpful")
+	drawSkinned(t, ui, idFlexColumn("root", hint))
 	b := ui.worldBounds(ui.byID["hint"])
 	ui.PointerMove(b.X+4, b.Y+4)
 	ui.Update(time.Second)
@@ -227,10 +227,10 @@ func TestSkinPaintsCompositeWidgetParts(t *testing.T) {
 	ui := NewUI()
 	ui.SetSkin(skin)
 	month := time.Date(2026, time.October, 1, 0, 0, 0, 0, time.UTC)
-	drawSkinned(t, ui, FlexColumn("root",
-		NewCalendar("cal", CalendarProps{Options: CalendarOptions{Month: month, Today: month.AddDate(0, 0, 10)}}).Width(Px(280)).Height(Px(300)),
-		NewCommand("cmd", CommandProps{Options: CommandOptions{Items: []CommandItem{{ID: "a", Text: "Alpha", Value: "a"}}, Selected: "a"}}).Width(Px(280)).Height(Px(120)),
-		NewChart("chart", ChartProps{Options: ChartOptions{Type: ChartBar, Labels: []string{"x"}, Series: []ChartSeries{{Key: "k", Values: []float64{1}}}}}).Width(Px(280)).Height(Px(120)),
+	drawSkinned(t, ui, idFlexColumn("root",
+		idNewCalendar("cal", CalendarProps{Options: CalendarOptions{Month: month, Today: month.AddDate(0, 0, 10)}}).Width(Px(280)).Height(Px(300)),
+		idNewCommand("cmd", CommandProps{Options: CommandOptions{Items: []CommandItem{{ID: "a", Text: "Alpha", Value: "a"}}, Selected: "a"}}).Width(Px(280)).Height(Px(120)),
+		idNewChart("chart", ChartProps{Options: ChartOptions{Type: ChartBar, Labels: []string{"x"}, Series: []ChartSeries{{Key: "k", Values: []float64{1}}}}}).Width(Px(280)).Height(Px(120)),
 	))
 	for _, k := range []PartKind{PartCalendarSurface, PartCalendarNav, PartCalendarDay, PartCommandSurface, PartCommandItem, PartChartFrame} {
 		if skin.parts[k] == 0 {
@@ -256,9 +256,9 @@ func TestSkinMetricsOverrideNaturalSizesOnly(t *testing.T) {
 		ui := NewUI()
 		ui.SetSkin(skin)
 		ui.MeasureWidget = r.MeasureWidget
-		explicit := Button("explicit", "X").Height(Px(20))
-		if err := ui.AddTree(FlexColumn("root",
-			Button("b", "Go"), Input("i"), Checkbox("c"), explicit).Align(AlignStart)); err != nil {
+		explicit := idButton("explicit", "X").Height(Px(20))
+		if err := ui.AddTree(idFlexColumn("root",
+			idButton("b", "Go"), idInput("i"), idCheckbox("c"), explicit).Align(AlignStart)); err != nil {
 			t.Fatal(err)
 		}
 		if err := ui.Layout(Rect{W: 300, H: 300}); err != nil {
@@ -283,15 +283,15 @@ func TestSkinPaintsRemainingStructuralParts(t *testing.T) {
 	skin := &recordingSkin{}
 	ui := NewUI()
 	ui.SetSkin(skin)
-	scroll := ScrollArea("scroll", FlexRow("tall").Height(Px(800))).ContentSize(0, 800).Width(Px(120)).Height(Px(100))
-	panels := NewResizable("split", ResizableProps{Options: ResizableOptions{WithHandle: true, Panels: map[string]ResizablePanelOptions{
+	scroll := idScrollArea("scroll", idFlexRow("tall").Height(Px(800))).ContentSize(0, 800).Width(Px(120)).Height(Px(100))
+	panels := idNewResizable("split", ResizableProps{Options: ResizableOptions{WithHandle: true, Panels: map[string]ResizablePanelOptions{
 		"left": {Size: 50}, "right": {Size: 50}}}},
-		FlexRow("left"), FlexRow("right")).Width(Px(200)).Height(Px(60))
-	carousel := NewCarousel("car", CarouselProps{}, FlexRow("s1"), FlexRow("s2")).Width(Px(200)).Height(Px(100))
-	accordion := NewAccordion("acc", AccordionProps{Items: []AccordionItem{{Value: "a", Title: "A", Description: "Body"}}, Values: []string{"a"}})
-	drawSkinned(t, ui, FlexColumn("root",
-		Card("card"), scroll, panels, carousel, accordion,
-		NewInputOTP("otp", InputOTPProps{Options: InputOTPOptions{MaxLength: 4, Groups: []int{2, 2}}}),
+		idFlexRow("left"), idFlexRow("right")).Width(Px(200)).Height(Px(60))
+	carousel := idNewCarousel("car", CarouselProps{}, idFlexRow("s1"), idFlexRow("s2")).Width(Px(200)).Height(Px(100))
+	accordion := idNewAccordion("acc", AccordionProps{Items: []AccordionItem{{Value: "a", Title: "A", Description: "Body"}}, Values: []string{"a"}})
+	drawSkinned(t, ui, idFlexColumn("root",
+		idCard("card"), scroll, panels, carousel, accordion,
+		idNewInputOTP("otp", InputOTPProps{Options: InputOTPOptions{MaxLength: 4, Groups: []int{2, 2}}}),
 	))
 	for kind, name := range map[PartKind]string{PartScrollThumb: "scroll thumb", PartResizeHandle: "resize handle", PartCarouselButton: "carousel button", PartAccordionContent: "accordion content", PartOTPSlot: "otp slot"} {
 		if skin.parts[kind] == 0 {

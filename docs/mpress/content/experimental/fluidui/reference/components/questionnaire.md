@@ -17,9 +17,9 @@ anywhere a window's tree takes one.
 
 ```go
 func questionnaireExample() fluidui.Element {
-	status := fluidui.NewText("questionnaire-status", "Answer the questions", fluidui.TextProps{})
-	return fluidui.NewFlex("questionnaire-example", fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
-		fluidui.NewQuestionnaire("setup", fluidui.QuestionnaireOptions{
+	status := fluidui.NewText("Answer the questions", fluidui.TextProps{})
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
+		fluidui.NewQuestionnaire(fluidui.QuestionnaireOptions{
 			Questions: []fluidui.Question{
 				{ID: "plan", Title: "Choose your workspace", Description: "You can change this later.", Required: true,
 					Options: []fluidui.Choice{{Value: "personal", Text: "Personal"}, {Value: "team", Text: "Team"}}},
@@ -40,7 +40,7 @@ func questionnaireExample() fluidui.Element {
 ### NewQuestionnaire
 
 ```go
-func NewQuestionnaire(id string, options QuestionnaireOptions) Element
+func NewQuestionnaire(options QuestionnaireOptions) Element
 ```
 
 NewQuestionnaire asks questions one at a time and collects typed answers. Options.ID is replaced by id. Use Into to reach its \*Questionnaire.

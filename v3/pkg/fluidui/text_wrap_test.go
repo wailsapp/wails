@@ -33,9 +33,9 @@ func drawn(gpu *componentIconGPU) []string {
 }
 
 func TestTextWrapsInAColumnAndPushesWhatFollows(t *testing.T) {
-	view, gpu := wrapView(t, 100, 400, FlexColumn("root",
-		Text("long", "aaaa bbbb cccc dddd"),
-		Text("after", "next"),
+	view, gpu := wrapView(t, 100, 400, idFlexColumn("root",
+		idText("long", "aaaa bbbb cccc dddd"),
+		idText("after", "next"),
 	).Width(Px(100)).Gap(4))
 	long, after := view.byID["long"], view.byID["after"]
 	if long.Bounds.H != 40 || long.Bounds.W != 100 {
@@ -54,9 +54,9 @@ func TestTextWrapsInAColumnAndPushesWhatFollows(t *testing.T) {
 
 // Text that fits is one line, measured and painted exactly as before wrapping.
 func TestTextThatFitsStaysOneLineAndHugs(t *testing.T) {
-	view, gpu := wrapView(t, 300, 200, FlexColumn("root",
-		Text("short", "short"),
-		Text("sized", "sized").FontSize(16),
+	view, gpu := wrapView(t, 300, 200, idFlexColumn("root",
+		idText("short", "short"),
+		idText("sized", "sized").FontSize(16),
 	).Width(Px(300)).Align(AlignStart))
 	if b := view.byID["short"].Bounds; b.W != 35 || b.H != 20 {
 		t.Fatalf("short text is %+v, want 35×20", b)
@@ -71,12 +71,12 @@ func TestTextThatFitsStaysOneLineAndHugs(t *testing.T) {
 
 // In a row a Text gives way to what is beside it, and the row grows to its lines.
 func TestTextWrapsInARowAndTheRowTakesItsHeight(t *testing.T) {
-	view, _ := wrapView(t, 400, 400, FlexColumn("root",
-		FlexRow("row",
-			Text("long", "aaaa bbbb cccc dddd"),
-			FlexColumn("side").Width(Px(100)).NoShrink(),
+	view, _ := wrapView(t, 400, 400, idFlexColumn("root",
+		idFlexRow("row",
+			idText("long", "aaaa bbbb cccc dddd"),
+			idFlexColumn("side").Width(Px(100)).NoShrink(),
 		).Width(Px(200)),
-		Text("below", "below"),
+		idText("below", "below"),
 	))
 	if b := view.byID["long"].Bounds; b.W != 100 || b.H != 40 {
 		t.Fatalf("text in the row is %+v, want 100×40", b)
@@ -92,8 +92,8 @@ func TestTextWrapsInARowAndTheRowTakesItsHeight(t *testing.T) {
 // A Card with a maximum width wraps its text there, as a chat bubble does.
 func TestTextWrapsInsideAMaxWidthCard(t *testing.T) {
 	text := strings.Repeat("word ", 20) // 100 characters: 700px on one line
-	view, _ := wrapView(t, 400, 600, FlexColumn("root",
-		FlexRow("row", Card("bubble", Text("text", text)).Padding(10, 14).MaxWidth(Px(200))).Width(Percent(100)),
+	view, _ := wrapView(t, 400, 600, idFlexColumn("root",
+		idFlexRow("row", idCard("bubble", idText("text", text)).Padding(10, 14).MaxWidth(Px(200))).Width(Percent(100)),
 	))
 	bubble, inner := view.byID["bubble"].Bounds, view.byID["text"].Bounds
 	if bubble.W != 200 || inner.W >= 200 || inner.W < 160 {
@@ -106,9 +106,9 @@ func TestTextWrapsInsideAMaxWidthCard(t *testing.T) {
 }
 
 func TestTruncatedTextStaysOneLine(t *testing.T) {
-	view, gpu := wrapView(t, 100, 400, FlexColumn("root",
-		Text("cut", "aaaa bbbb cccc dddd").Truncate(),
-		NewText("props", "aaaa bbbb cccc dddd", TextProps{Truncate: true}),
+	view, gpu := wrapView(t, 100, 400, idFlexColumn("root",
+		idText("cut", "aaaa bbbb cccc dddd").Truncate(),
+		idNewText("props", "aaaa bbbb cccc dddd", TextProps{Truncate: true}),
 	).Width(Px(100)))
 	for _, id := range []string{"cut", "props"} {
 		if b := view.byID[id].Bounds; b.H != 20 {
@@ -120,14 +120,14 @@ func TestTruncatedTextStaysOneLine(t *testing.T) {
 			t.Fatalf("truncated text painted %+v", l)
 		}
 	}
-	if !view.byID["cut"].Truncate || Text("t", "").Truncate().Truncate(false).Widget.Truncate {
+	if !view.byID["cut"].Truncate || idText("t", "").Truncate().Truncate(false).Widget.Truncate {
 		t.Fatal("Truncate does not set and clear")
 	}
 }
 
 // A word longer than the line breaks between characters instead of overflowing.
 func TestTextBreaksAWordLongerThanItsLine(t *testing.T) {
-	view, gpu := wrapView(t, 70, 400, FlexColumn("root", Text("word", strings.Repeat("a", 25))).Width(Px(70)))
+	view, gpu := wrapView(t, 70, 400, idFlexColumn("root", idText("word", strings.Repeat("a", 25))).Width(Px(70)))
 	if b := view.byID["word"].Bounds; b.H != 60 {
 		t.Fatalf("long word is %+v, want three lines", b)
 	}
@@ -137,7 +137,7 @@ func TestTextBreaksAWordLongerThanItsLine(t *testing.T) {
 }
 
 func TestTextKeepsItsLineBreaks(t *testing.T) {
-	view, gpu := wrapView(t, 300, 400, FlexColumn("root", Text("lines", "one\ntwo\n\nfour")).Width(Px(300)).Align(AlignStart))
+	view, gpu := wrapView(t, 300, 400, idFlexColumn("root", idText("lines", "one\ntwo\n\nfour")).Width(Px(300)).Align(AlignStart))
 	if b := view.byID["lines"].Bounds; b.H != 80 || b.W != 28 {
 		t.Fatalf("four lines are %+v, want 28×80", b)
 	}
@@ -165,9 +165,9 @@ func TestTextAlignPlacesEachLine(t *testing.T) {
 		{TextAlignStart, true, 0, 0, 100},
 		{TextAlignEnd, true, 0, 0, 63},
 	} {
-		root := FlexColumn("root", Text("text", "aaaa bbbb cccc dddd").TextAlign(test.align)).Width(Px(100))
+		root := idFlexColumn("root", idText("text", "aaaa bbbb cccc dddd").TextAlign(test.align)).Width(Px(100))
 		if test.rtl {
-			root = NewDirection("root-dir", RightToLeft, root)
+			root = idNewDirection("root-dir", RightToLeft, root)
 		}
 		_, gpu := wrapView(t, 100, 400, root)
 		if len(gpu.labels) != 2 {
@@ -178,7 +178,7 @@ func TestTextAlignPlacesEachLine(t *testing.T) {
 			t.Fatalf("%+v: lines at %+v and %+v", test, first, second)
 		}
 	}
-	if NewText("t", "", TextProps{Align: TextAlignEnd}).Widget.TextAlign != TextAlignEnd {
+	if idNewText("t", "", TextProps{Align: TextAlignEnd}).Widget.TextAlign != TextAlignEnd {
 		t.Fatal("TextProps.Align is not the widget's")
 	}
 }
@@ -187,9 +187,9 @@ func TestTextAlignPlacesEachLine(t *testing.T) {
 func TestTextWrapsMixedScripts(t *testing.T) {
 	text := "Hello مرحبا بالعالم world"
 	for _, rtl := range []bool{false, true} {
-		var root Element = FlexColumn("root", Text("text", text)).Width(Px(84))
+		var root Element = idFlexColumn("root", idText("text", text)).Width(Px(84))
 		if rtl {
-			root = NewDirection("dir", RightToLeft, root)
+			root = idNewDirection("dir", RightToLeft, root)
 		}
 		view, gpu := wrapView(t, 84, 400, root)
 		got := drawn(gpu)
@@ -207,14 +207,14 @@ func TestTextWrapsMixedScripts(t *testing.T) {
 // A box one line tall that is too narrow shows its text as it always has, on that
 // line; one with room for some lines ends the last it shows with an ellipsis.
 func TestTextInAFixedBox(t *testing.T) {
-	_, gpu := wrapView(t, 400, 400, FlexColumn("root",
-		Text("one", "aaaa bbbb cccc dddd").Width(Px(70)).Height(Px(20)),
+	_, gpu := wrapView(t, 400, 400, idFlexColumn("root",
+		idText("one", "aaaa bbbb cccc dddd").Width(Px(70)).Height(Px(20)),
 	).Align(AlignStart))
 	if got := drawn(gpu); len(got) != 1 || got[0] != "aaaa bbbb cccc dddd" {
 		t.Fatalf("one-line box painted %q", got)
 	}
-	_, gpu = wrapView(t, 400, 400, FlexColumn("root",
-		Text("two", "aaaa bbbb cccc dddd eeee").Width(Px(70)).Height(Px(40)),
+	_, gpu = wrapView(t, 400, 400, idFlexColumn("root",
+		idText("two", "aaaa bbbb cccc dddd eeee").Width(Px(70)).Height(Px(40)),
 	).Align(AlignStart))
 	if got := drawn(gpu); len(got) != 2 || got[0] != "aaaa bbbb " || got[1] != "cccc dddd…" && got[1] != "cccc ddd…" || gpu.labels[1].bounds.Y != 20 {
 		t.Fatalf("two-line box painted %q at %+v", got, gpu.labels)
@@ -223,8 +223,8 @@ func TestTextInAFixedBox(t *testing.T) {
 
 // Flex arithmetic that leaves a row a fraction short does not wrap its text.
 func TestTextAFractionShortStaysOneLine(t *testing.T) {
-	view, _ := wrapView(t, 400, 400, FlexColumn("root",
-		FlexRow("row", Text("text", "abcdef"), FlexColumn("side").Width(Px(100.3)).NoShrink()).Width(Px(142)),
+	view, _ := wrapView(t, 400, 400, idFlexColumn("root",
+		idFlexRow("row", idText("text", "abcdef"), idFlexColumn("side").Width(Px(100.3)).NoShrink()).Width(Px(142)),
 	))
 	if b := view.byID["text"].Bounds; b.H != 20 {
 		t.Fatalf("text %+v wrapped for a fraction of a pixel", b)
@@ -233,10 +233,10 @@ func TestTextAFractionShortStaysOneLine(t *testing.T) {
 
 // Baseline alignment uses a wrapped Text's first line, not the middle of its block.
 func TestWrappedTextBaselineIsItsFirstLine(t *testing.T) {
-	view, _ := wrapView(t, 400, 400, FlexColumn("root",
-		FlexRow("row",
-			Text("label", "Name"),
-			Text("long", "aaaa bbbb cccc dddd").Width(Px(100)),
+	view, _ := wrapView(t, 400, 400, idFlexColumn("root",
+		idFlexRow("row",
+			idText("label", "Name"),
+			idText("long", "aaaa bbbb cccc dddd").Width(Px(100)),
 		).Align(AlignBaseline).Width(Px(300)),
 	).Align(AlignStart))
 	label, long := view.byID["label"].Bounds, view.byID["long"].Bounds
@@ -246,7 +246,7 @@ func TestWrappedTextBaselineIsItsFirstLine(t *testing.T) {
 }
 
 func TestEmptyTextKeepsOneLine(t *testing.T) {
-	view, _ := wrapView(t, 100, 400, FlexColumn("root", Text("empty", "")).Width(Px(100)))
+	view, _ := wrapView(t, 100, 400, idFlexColumn("root", idText("empty", "")).Width(Px(100)))
 	if b := view.byID["empty"].Bounds; b.H != 20 {
 		t.Fatalf("empty text is %+v, want one line", b)
 	}
@@ -261,7 +261,7 @@ func TestTextWrapIsCached(t *testing.T) {
 		calls++
 		return r.MeasureWidget(w)
 	}
-	if err := view.AddTree(FlexColumn("root", Text("text", strings.Repeat("word ", 40))).Width(Px(100))); err != nil {
+	if err := view.AddTree(idFlexColumn("root", idText("text", strings.Repeat("word ", 40))).Width(Px(100))); err != nil {
 		t.Fatal(err)
 	}
 	w := view.byID["text"]
@@ -278,10 +278,10 @@ func TestTextWrapIsCached(t *testing.T) {
 // In a column a Text is measured at the width it will have: within its maximum, and
 // less its margins.
 func TestTextInAColumnWrapsAtItsOwnWidth(t *testing.T) {
-	view, _ := wrapView(t, 200, 400, FlexColumn("root",
-		Text("max", "aaaa bbbb cccc dddd").MaxWidth(Px(70)),
-		Text("margin", "aaaa bbbb cccc dddd").Margin(0, 50),
-		NewTypography("prose", "aaaa bbbb cccc dddd", TypographyProps{}).MaxWidth(Px(70)),
+	view, _ := wrapView(t, 200, 400, idFlexColumn("root",
+		idText("max", "aaaa bbbb cccc dddd").MaxWidth(Px(70)),
+		idText("margin", "aaaa bbbb cccc dddd").Margin(0, 50),
+		idNewTypography("prose", "aaaa bbbb cccc dddd", TypographyProps{}).MaxWidth(Px(70)),
 	).Width(Px(200)))
 	if b := view.byID["max"].Bounds; b.W != 70 || b.H != 40 {
 		t.Fatalf("text with a maximum width is %+v, want 70×40", b)
@@ -302,7 +302,7 @@ func (ui *UI) textLinesForTypography(w *Widget) []string {
 // A window that takes its height from its content, at a width it was given, is as
 // tall as its text wraps to there.
 func TestContentSizeFollowsWrappedText(t *testing.T) {
-	view, _ := wrapView(t, 100, 400, FlexColumn("root", Text("long", "aaaa bbbb cccc dddd"), Text("short", "end")))
+	view, _ := wrapView(t, 100, 400, idFlexColumn("root", idText("long", "aaaa bbbb cccc dddd"), idText("short", "end")))
 	if width, height := view.contentSize(100, 0); width != 100 || height != 60 {
 		t.Fatalf("content at 100 wide is %v×%v, want 100×60", width, height)
 	}

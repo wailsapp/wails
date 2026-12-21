@@ -103,12 +103,17 @@ type numberDrag struct {
 
 // AddNumberInput mounts a number input and returns its controller.
 func (ui *UI) AddNumberInput(options NumberInputOptions) (*NumberInput, error) {
-	return addMounted[*NumberInput](ui, NewNumberInput(options.ID, options))
+	return addMounted[*NumberInput](ui, idNewNumberInput(options.ID, options))
 }
 
 // NewNumberInput edits a number, usually with a unit. Options.ID is replaced by id. Use
 // Into to reach its *NumberInput.
-func NewNumberInput(id string, options NumberInputOptions) Element {
+func NewNumberInput(options NumberInputOptions) Element {
+	return idNewNumberInput(placeholderID(), options)
+}
+
+// idNewNumberInput is NewNumberInput with the ID it is given.
+func idNewNumberInput(id string, options NumberInputOptions) Element {
 	if id == "" {
 		return failedElement(id, fmt.Errorf("number input requires an ID"))
 	}
@@ -161,7 +166,7 @@ func NewNumberInput(id string, options NumberInputOptions) Element {
 	case len(n.units) > 0 || len(options.Keywords) > 0:
 		children = append(children, n.unitChoice())
 	case options.Suffix != "":
-		children = append(children, NewInputGroupAddon(id+"::addon", InputGroupAddonOptions{Align: InputGroupInlineEnd}, NewInputGroupText(id+"::suffix", options.Suffix)))
+		children = append(children, idNewInputGroupAddon(id+"::addon", InputGroupAddonOptions{Align: InputGroupInlineEnd}, idNewInputGroupText(id+"::suffix", options.Suffix)))
 	}
 	return mounted(Element{Widget: n.root, Children: children}, n, func(ui *UI) { n.ui = ui }, func(*UI) error {
 		n.show()

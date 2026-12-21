@@ -49,7 +49,7 @@ const (
 type contentAxes struct{ width, height bool }
 
 // SizesToContent reports which sides of the window its content decides: what
-// FluidWindowOptions.SizeToContent left open.
+// FluidUIWindowOptions.SizeToContent left open.
 //
 // Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
 func (o WebviewWindowOptions) SizesToContent() (width, height bool) {

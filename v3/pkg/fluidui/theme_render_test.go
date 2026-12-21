@@ -93,13 +93,13 @@ func TestSurfaceForegroundScopesAndSidebarTokens(t *testing.T) {
 	r, p := themeProbeRenderer(t, theme)
 	ui := NewUI()
 	if err := ui.AddTree(
-		Card("card", Text("card-text", "Card text")).WithBounds(Rect{W: 220, H: 120}),
-		Text("outside", "Outside").WithBounds(Rect{Y: 140, W: 200, H: 20}),
-		Popover("popup", Text("popup-text", "Popover text").WithBounds(Rect{W: 100, H: 20})).Open().WithBounds(Rect{X: 300, Y: 300, W: 200, H: 120}),
+		idCard("card", idText("card-text", "Card text")).WithBounds(Rect{W: 220, H: 120}),
+		idText("outside", "Outside").WithBounds(Rect{Y: 140, W: 200, H: 20}),
+		idPopover("popup", idText("popup-text", "Popover text").WithBounds(Rect{W: 100, H: 20})).Open().WithBounds(Rect{X: 300, Y: 300, W: 200, H: 120}),
 	); err != nil {
 		t.Fatal(err)
 	}
-	sidebar, err := ui.AddSidebar(SidebarOptions{ID: "sidebar", Bounds: Rect{X: 500, W: 220, H: 400}, Items: []SidebarItem{{Value: "home", Text: "Home"}}, Active: "home", Header: []Element{Button("sidebar-primary", "Sidebar action")}})
+	sidebar, err := ui.AddSidebar(SidebarOptions{ID: "sidebar", Bounds: Rect{X: 500, W: 220, H: 400}, Items: []SidebarItem{{Value: "home", Text: "Home"}}, Active: "home", Header: []Element{idButton("sidebar-primary", "Sidebar action")}})
 	if err != nil {
 		t.Fatal(err)
 	}
