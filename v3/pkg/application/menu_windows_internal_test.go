@@ -307,7 +307,8 @@ func commandIDOf(popup *Win32Menu, item *MenuItem) int {
 }
 
 // A WM_COMMAND still queued from a build of a popup that was rebuilt since
-// matches no row of the new build, rather than the row now at that position.
+// matches no row of the new build, rather than the row now at that position,
+// as long as the counter has not gone round to its ID again.
 func TestWin32MenuRebuildGivesNewCommandIDs(t *testing.T) {
 	menu := NewMenu()
 	old := menu.Add("Old")
@@ -331,8 +332,9 @@ func TestWin32MenuRebuildGivesNewCommandIDs(t *testing.T) {
 	}
 }
 
-// Two popups, such as a tray menu cleared and set again, never share a
-// command ID, nor does a context menu with a window's menu.
+// Two popups, such as a tray menu cleared and set again, do not share a
+// command ID until the counter goes round, nor does a context menu with a
+// window's menu.
 func TestWin32MenuPopupsGetDistinctCommandIDs(t *testing.T) {
 	first := NewMenu()
 	a := first.Add("A")
@@ -352,21 +354,84 @@ func TestWin32MenuPopupsGetDistinctCommandIDs(t *testing.T) {
 	}
 }
 
-// Command IDs stay above MenuItemMsgID and within WM_COMMAND's low word,
-// going round after the last one.
-func TestNextMenuCommandIDGoesRound(t *testing.T) {
+// Command IDs stay above MenuItemMsgID and within WM_COMMAND's low word, and
+// a block that would pass the last one starts again above MenuItemMsgID.
+func TestReserveMenuCommandIDsGoesRound(t *testing.T) {
 	saved := menuCommandID.Load()
 	t.Cleanup(func() { menuCommandID.Store(saved) })
 
+	reserve := func(count int) int {
+		t.Helper()
+		first, err := reserveMenuCommandIDs(count)
+		if err != nil {
+			t.Fatalf("reserveMenuCommandIDs(%d): %v", count, err)
+		}
+		return first
+	}
+
 	menuCommandID.Store(lastMenuCommandID - 1)
-	if got := nextMenuCommandID(); got != lastMenuCommandID {
+	if got := reserve(1); got != lastMenuCommandID {
 		t.Fatalf("next = %#x, want %#x", got, lastMenuCommandID)
 	}
-	if got := nextMenuCommandID(); got != MenuItemMsgID+1 {
+	if got := reserve(1); got != MenuItemMsgID+1 {
 		t.Fatalf("after the last ID next = %#x, want %#x", got, MenuItemMsgID+1)
 	}
 	menuCommandID.Store(0)
-	if got := nextMenuCommandID(); got != MenuItemMsgID+1 {
+	if got := reserve(1); got != MenuItemMsgID+1 {
 		t.Fatalf("first ID = %#x, want %#x", got, MenuItemMsgID+1)
+	}
+
+	menuCommandID.Store(lastMenuCommandID - 2)
+	if got := reserve(3); got != MenuItemMsgID+1 {
+		t.Fatalf("a block past the last ID starts at %#x, want %#x", got, MenuItemMsgID+1)
+	}
+	if got := reserve(2); got != MenuItemMsgID+4 {
+		t.Fatalf("the block after it starts at %#x, want %#x", got, MenuItemMsgID+4)
+	}
+
+	for _, count := range []int{0, lastMenuCommandID - MenuItemMsgID + 1} {
+		if _, err := reserveMenuCommandIDs(count); err == nil {
+			t.Errorf("reserveMenuCommandIDs(%d) succeeded", count)
+		}
+	}
+}
+
+// A build that starts just below the last command ID still numbers each radio
+// group in one ascending run, so checking one of its rows checks that row.
+func TestWin32MenuRadioGroupAcrossTheLastCommandID(t *testing.T) {
+	saved := menuCommandID.Load()
+	t.Cleanup(func() { menuCommandID.Store(saved) })
+	menuCommandID.Store(lastMenuCommandID - 2)
+
+	menu := NewMenu()
+	menu.Add("Before")
+	radios := []*MenuItem{
+		menu.AddRadio("A", true),
+		menu.AddRadio("B", false),
+		menu.AddRadio("C", false),
+	}
+	popup := NewPopupMenu(0, menu)
+	defer popup.Destroy()
+
+	ids := make([]int, len(radios))
+	for i, radio := range radios {
+		ids[i] = commandIDOf(popup, radio)
+		if ids[i] <= MenuItemMsgID || ids[i] > lastMenuCommandID {
+			t.Fatalf("radio %d command ID = %#x, outside (%#x, %#x]", i, ids[i], MenuItemMsgID, lastMenuCommandID)
+		}
+		if i > 0 && ids[i] != ids[i-1]+1 {
+			t.Fatalf("radio group command IDs %#x are not one ascending run", ids)
+		}
+	}
+
+	if !popup.ProcessCommand(ids[1]) {
+		t.Fatal("the popup did not take the radio row's command")
+	}
+	for i := range radios {
+		// Position 0 is "Before"; the radio rows follow it.
+		state := snapshotNativeMenuItem(t, popup.menu, uint32(i+1)).state
+		if checked := state&w32.MFS_CHECKED != 0; checked != (i == 1) {
+			t.Errorf("radio %d checked = %v after selecting radio 1", i, checked)
+		}
 	}
 }
