@@ -507,6 +507,9 @@ func (a *constructorLive) run() *liveApplication {
 	a.showStage("test")
 	state := a.inspect()
 	started := len(automationAddress.FindAllString(a.console(state), -1))
+	// Run ignores a press just after a command ends, taking it for a second press on
+	// the Stop that was there (constructor's runGuard, 400ms): wait that out.
+	time.Sleep(500 * time.Millisecond)
 	a.click(a.widget(state, "editor:run-app"))
 	a.waitLonger(buildLimit, func(s []fluidui.WidgetInfo) bool {
 		return findConstructorWidget(s, "editor:console-state").Text == "Running" && len(automationAddress.FindAllString(a.console(s), -1)) > started

@@ -372,10 +372,15 @@ func TestLiveReorderMoves(t *testing.T) {
 	// One event over the line and watch at once: a path of many events outlasts the
 	// spring on a software renderer, and there would be nothing left to see.
 	drag.x = large.X + large.W*.32
+	app.call("frame_timing", map[string]any{"reset": true})
 	app.input(automation.InputEvent{Type: "move", X: drag.x, Y: drag.y})
 	crossed := time.Now()
 	samples := app.presented("design:large", 2*time.Second)
 	t.Logf("large moved through %v, in %v", samples, time.Since(crossed))
+	// Each sample is an inspection, on some systems slower than the spring: the frames
+	// the window drew meanwhile say whether the motion itself was smooth.
+	timing, _ := json.Marshal(app.call("frame_timing", nil).Content)
+	t.Logf("frames while it moved: %s", timing)
 	between := 0
 	for _, x := range samples {
 		if x > home+.5 && x < large.X-.5 {
