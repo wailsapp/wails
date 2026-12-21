@@ -12,6 +12,7 @@ import (
 	"github.com/ebitengine/purego/objc"
 	"github.com/wailsapp/wails/v3/internal/assetserver"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 	"github.com/wailsapp/wails/v3/internal/runtime"
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
@@ -401,7 +402,7 @@ func registerWindowDelegateClass() id {
 					panel.send("setCanChooseDirectories:", get[bool](id(params), "allowsDirectories"))
 				}
 				window := id(wv).send("window")
-				block := objc.NewBlock(func(b objc.Block, result int) {
+				block := objcblock.New(func(b objc.Block, result int) {
 					var urls objc.ID
 					if result == nsModalResponseOK {
 						urls = panel.send("URLs").raw()
@@ -1604,7 +1605,7 @@ func (w *macosWebviewWindow) attachModal(modalWindow *WebviewWindow) {
 	}
 	modal := id(uintptr(modalNativeWindow))
 	runOnMain(func() {
-		block := objc.NewBlock(func(b objc.Block, returnCode int) {})
+		block := objcblock.New(func(b objc.Block, returnCode int) {})
 		w.win().send("beginSheet:completionHandler:", modal, block)
 		// beginSheet: copies the block; release our +1.
 		block.Release()
