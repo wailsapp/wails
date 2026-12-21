@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -144,28 +145,38 @@ func walkTour(t *testing.T, look, label string) {
 	t.Cleanup(func() { liveLimit = 45 * time.Second })
 	// A walk that fails with the practice app up would leave it running.
 	t.Cleanup(func() { stopProcess("my-first-app") })
+	// Practice projects go in a folder in the home folder, so the walk has a home of its
+	// own: a test must not leave tutorials in a real one. Go keeps its caches.
+	home := t.TempDir()
+	for _, name := range []string{"GOPATH", "GOMODCACHE", "GOCACHE"} {
+		value, err := exec.Command("go", "env", name).Output()
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv(name, strings.TrimSpace(string(value)))
+	}
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
 	w := &tourWalk{liveStart: launchStart(t, wails3, "--appearance="+look), t: t, look: look}
 
-	// The offer, made because nobody has been here: the state folder is new.
-	state := w.waitFor(func(s []fluidui.WidgetInfo) bool {
-		card := findConstructorWidget(s, "tour:primary")
-		return card.ID != "" && !card.Hidden && card.Text == "Start the tutorial"
+	// The offer is the Start screen's first button, made because nobody has been here:
+	// the state folder is new.
+	w.waitFor(func(s []fluidui.WidgetInfo) bool {
+		button := findConstructorWidget(s, "editor:start-first-tutorial")
+		return button.ID != "" && !button.Hidden
 	})
 	if status := w.card(); status.Active {
 		t.Fatalf("the tour is running before it was accepted: %+v", status)
 	}
-	if !hasWidget(state, "editor:start-first-tutorial") {
-		t.Error("the Start screen has no way into the tour")
-	}
 	w.screenshot(look + "-tour-00-offer.png")
-	w.press("tour:primary", "Start the tutorial")
+	w.press("editor:start-first-tutorial", "Start the first tutorial")
 
 	// Its practice project is made with wails3 init, where the Start screen makes projects.
 	w.during("project", buildLimit, func(constructor.TourStatus) bool { return false })
 	status := w.card()
 	project := status.Project
-	if filepath.Dir(project) != w.projects {
-		t.Fatalf("the practice project is %s, outside %s", project, w.projects)
+	if want := filepath.Join(home, "Constructor tutorials"); filepath.Dir(project) != want {
+		t.Fatalf("the practice project is %s, outside %s", project, want)
 	}
 	view := filepath.Join(project, "views", "home.view.json")
 	if _, err := os.Stat(view); err != nil {
