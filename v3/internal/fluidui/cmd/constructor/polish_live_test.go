@@ -104,7 +104,7 @@ func TestLiveShowAppAndLaterRuns(t *testing.T) {
 	app.waitRunnable()
 
 	app.showStage("deploy")
-	app.click(app.widget(app.inspect(), "editor:package-app"))
+	app.click(app.widget(app.inspect(), "deploy:package-app"))
 	state = app.waitResult("Packaged ")
 	app.screenshot("packaged.png")
 	var names []string

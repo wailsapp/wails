@@ -104,7 +104,7 @@ func TestLiveOpensTheBuiltApp(t *testing.T) {
 	app := launchProject(t, filepath.Join(root, "views", "preferences.view.json"), liveWindow(wails3)...)
 	app.settled()
 	app.showStage("deploy")
-	app.click(app.widget(app.inspect(), "editor:build-app"))
+	app.click(app.widget(app.inspect(), "deploy:build-app"))
 	app.waitResult("Built ")
 	open := app.widget(app.settled(), "editor:console-open")
 	if open.Hidden || open.Text != "Open built app" {

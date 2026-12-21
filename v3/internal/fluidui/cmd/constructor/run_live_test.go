@@ -61,7 +61,7 @@ func TestLiveBuildMoment(t *testing.T) {
 	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:run-app").ID != "" })
 	app.showStage("deploy")
 	app.call("start_video", map[string]any{"fps": 30, "max_seconds": 60})
-	app.click(app.widget(app.inspect(), "editor:build-app"))
+	app.click(app.widget(app.inspect(), "deploy:build-app"))
 	app.waitResult("Built ")
 	time.Sleep(1200 * time.Millisecond)
 	app.saveVideo()
@@ -86,7 +86,7 @@ func TestLiveBuildFailureMoment(t *testing.T) {
 	app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:run-app").ID != "" })
 	app.showStage("deploy")
 	app.call("start_video", map[string]any{"fps": 30, "max_seconds": 60})
-	app.click(app.widget(app.inspect(), "editor:build-app"))
+	app.click(app.widget(app.inspect(), "deploy:build-app"))
 	app.waitLonger(buildLimit, func(s []fluidui.WidgetInfo) bool {
 		return strings.HasPrefix(findConstructorWidget(s, "editor:console-banner").Text, "Does not compile") ||
 			findConstructorWidget(s, "editor:console-state").Text == "Build failed"
@@ -178,12 +178,12 @@ func TestLiveRunsProject(t *testing.T) {
 
 	// Build and Package report what they made.
 	app.showStage("deploy")
-	app.click(app.widget(app.inspect(), "editor:build-app"))
+	app.click(app.widget(app.inspect(), "deploy:build-app"))
 	state = app.waitResult("Built ")
 	app.screenshot("run-built.png")
 	app.click(app.widget(state, "editor:console-action"))
 	app.waitLonger(5*time.Second, func([]fluidui.WidgetInfo) bool { return opened.saw("bin") })
-	app.click(app.widget(state, "editor:package-app"))
+	app.click(app.widget(state, "deploy:package-app"))
 	state = app.waitResult("Packaged ")
 	app.screenshot("run-packaged.png")
 	banner := app.widget(state, "editor:console-banner").Text
@@ -200,7 +200,7 @@ func TestLiveRunsProject(t *testing.T) {
 	}
 	writeFile(t, model, append(code, []byte("\nvar stopBuild = \""+time.Now().String()+"\"\n")...))
 	app.showStage("deploy")
-	app.click(app.widget(app.inspect(), "editor:build-app"))
+	app.click(app.widget(app.inspect(), "deploy:build-app"))
 	state = app.waitLonger(10*time.Second, func(s []fluidui.WidgetInfo) bool { return !findConstructorWidget(s, "editor:stop-app").Hidden })
 	app.click(app.widget(state, "editor:stop-app"))
 	app.showStage("test")
@@ -312,7 +312,7 @@ func TestLiveFromNothingToAPackage(t *testing.T) {
 	useSmallScreen(t)
 	app := launchStart(t, wails3, "--width=1200", "--height=720")
 	state := app.waitFor(func(s []fluidui.WidgetInfo) bool { return findConstructorWidget(s, "editor:start-new").ID != "" })
-	if hasWidget(state, "editor:run-app") || hasWidget(state, "editor:package-app") || hasWidget(state, "editor:console-copy") {
+	if hasWidget(state, "editor:run-app") || hasWidget(state, "deploy:package-app") || hasWidget(state, "editor:console-copy") {
 		t.Fatal("the Start screen offers what only a project can do")
 	}
 	app.click(app.widget(state, "editor:start-new"))
@@ -330,10 +330,10 @@ func TestLiveFromNothingToAPackage(t *testing.T) {
 	app.waitRunnable()
 	running.waitGone(t)
 	app.showStage("deploy")
-	app.click(app.widget(app.inspect(), "editor:build-app"))
+	app.click(app.widget(app.inspect(), "deploy:build-app"))
 	app.waitResult("Built ")
 	app.showStage("deploy")
-	app.click(app.widget(app.inspect(), "editor:package-app"))
+	app.click(app.widget(app.inspect(), "deploy:package-app"))
 	app.waitResult("Packaged ")
 	app.screenshot("journey-packaged.png")
 	app.call("close_window", nil)
