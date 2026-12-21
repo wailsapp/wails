@@ -1,6 +1,7 @@
 package componentref
 
 import (
+	"os/exec"
 	"testing"
 
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -13,8 +14,11 @@ import (
 func TestEveryPictureCanBeOpened(t *testing.T) {
 	for _, entry := range Entries() {
 		t.Run(entry.ID, func(t *testing.T) {
-			if entry.ID == "video" && testing.Short() {
-				t.Skip("the video example streams from the network")
+			if entry.ID == "video" {
+				// It plays a YouTube address, through yt-dlp and the network.
+				if _, err := exec.LookPath("yt-dlp"); err != nil || testing.Short() {
+					t.Skip("the video example needs yt-dlp and the network")
+				}
 			}
 			u := fluidui.NewUI()
 			width := entry.Width
