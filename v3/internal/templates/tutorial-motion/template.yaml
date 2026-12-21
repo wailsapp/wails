@@ -3,7 +3,7 @@ shortname: tutorial-motion
 title: Bring it to life
 author: Wails
 description: A card with a heading, a line of text and a button, ready for an entrance.
-helpurl: https://github.com/wailsapp/wails-gpu
+helpurl: https://v3.wails.io/experimental/constructor/
 version: v0.0.1
 wailsVersion: 3
 native: true

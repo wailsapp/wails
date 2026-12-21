@@ -3,7 +3,7 @@ shortname: tutorial-components
 title: Make a component
 author: Wails
 description: A page with a heading and two near-identical cards, which make the case for a reusable component.
-helpurl: https://github.com/wailsapp/wails-gpu
+helpurl: https://v3.wails.io/experimental/constructor/
 version: v0.0.1
 wailsVersion: 3
 native: true
