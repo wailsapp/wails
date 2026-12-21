@@ -8,6 +8,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -99,13 +100,31 @@ func (a *constructorLive) boardInks(name string) int {
 	state := a.inspect()
 	page, board := a.widget(state, "design:content").Bounds, a.widget(state, "editor:canvas-scroll").Bounds
 	scale := float64(pixels.Bounds().Dx()) / a.widget(state, "editor:chrome").Bounds.W
-	inks := map[color.Color]bool{}
+	counts := map[color.RGBA]int{}
 	for y := int(page.Y * scale); y < int((page.Y+page.H)*scale); y++ {
 		for x := int((page.X + page.W + 48) * scale); x < int((board.X+board.W-24)*scale); x++ {
-			inks[pixels.At(x, y)] = true
+			counts[color.RGBAModel.Convert(pixels.At(x, y)).(color.RGBA)]++
 		}
 	}
-	return len(inks)
+	// The page's shadow fades by a level or two a step, far out, which is no dot: a dot
+	// is a clearly different colour from the board's own.
+	var ground color.RGBA
+	for c, n := range counts {
+		if n > counts[ground] {
+			ground = c
+		}
+	}
+	near := func(a, b uint8) bool { return a < b+5 && b < a+5 }
+	inks := 1
+	seen := []color.RGBA{}
+	for c := range counts {
+		if near(c.R, ground.R) && near(c.G, ground.G) && near(c.B, ground.B) || slices.ContainsFunc(seen, func(o color.RGBA) bool { return near(c.R, o.R) && near(c.G, o.G) && near(c.B, o.B) }) {
+			continue
+		}
+		seen = append(seen, c)
+		inks++
+	}
+	return inks
 }
 
 // TestLiveCompletion runs the real gopls behind the real editor: a member of the

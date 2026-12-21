@@ -31,8 +31,18 @@ func TestLiveDragLeavesNoTooltip(t *testing.T) {
 		t.Fatal(err)
 	}
 	scale := float64(frame.Bounds().Dx()) / 1440
-	r, g, b, _ := frame.At(int((card.Bounds.X+card.Bounds.W/2)*scale), int((card.Bounds.Y-24)*scale)).RGBA()
-	if (r+g+b)/3 < 0x8000 {
+	// A row across the item's width, above it. A tooltip is a wide dark box there, while
+	// whatever else the Library keeps above the item is a few dark pixels of text.
+	dark, total := 0, 0
+	y := int((card.Bounds.Y - 24) * scale)
+	for x := int(card.Bounds.X * scale); x < int((card.Bounds.X+card.Bounds.W)*scale); x++ {
+		r, g, b, _ := frame.At(x, y).RGBA()
+		total++
+		if (r+g+b)/3 < 0x8000 {
+			dark++
+		}
+	}
+	if dark*2 > total {
 		t.Fatal("the tooltip of the dragged item hangs on after the drop")
 	}
 }
