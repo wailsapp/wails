@@ -410,9 +410,15 @@ func (m *windowsApp) unregisterWindow(w *windowsWebviewWindow) {
 		return
 	}
 	// A window whose content never attached leaves the quitting to QuitWithError, which
-	// has the failure to exit with, and cleaning up first would lose it.
+	// has the failure to exit with: ending the message loop or cleaning up first would
+	// lose it, and the process would exit with status 0. Should nothing call
+	// QuitWithError, the application still ends with its last window, a little later.
 	if w.contentFailed && w.parent.options.NativeContent != nil {
-		w32.PostQuitMessage(0)
+		time.AfterFunc(quitWithErrorTimeout, func() {
+			if globalApplication.exitError.Load() == nil {
+				InvokeAsync(m.destroy)
+			}
+		})
 		return
 	}
 	// This was the last window. Quit through destroy so the shutdown hooks run, matching Linux.
