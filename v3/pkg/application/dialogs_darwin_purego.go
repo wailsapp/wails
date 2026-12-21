@@ -18,6 +18,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // ---------------------------------------------------------------------------
@@ -203,7 +204,7 @@ func (m *macosDialog) show() {
 			alert.send("release")
 			dialogCallback(callBackID, getButtonNumber(response))
 		} else {
-			block := objc.NewBlock(func(b objc.Block, response int) {
+			block := objcblock.New(func(b objc.Block, response int) {
 				alert.send("release")
 				dialogCallback(callBackID, getButtonNumber(response))
 			})
@@ -420,7 +421,7 @@ func (m *macosOpenFileDialog) show() (chan string, error) {
 	// backend's //export callbacks — and the channel consumer (the calling
 	// goroutine) is already blocked reading when the sends happen.
 	dialogID := m.dialog.id
-	block := objc.NewBlock(func(b objc.Block, result int) {
+	block := objcblock.New(func(b objc.Block, result int) {
 		var paths []string
 		if result == nsModalResponseOK {
 			paths = collectOpenPanelPaths(panel)
@@ -517,7 +518,7 @@ func (m *macosSaveFileDialog) show() (chan string, error) {
 	// See the open-panel note above: the handler runs on the main thread after
 	// show() returns, keeping all response-map access main-thread-confined.
 	dialogID := m.dialog.id
-	block := objc.NewBlock(func(b objc.Block, result int) {
+	block := objcblock.New(func(b objc.Block, result int) {
 		var path string
 		if result == nsModalResponseOK {
 			path = panel.send("URL").send("path").string()
