@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:32:57Z"
     },
     "b0002-text-01": {
-      "sourceHash": "eb89374ca3e77d1e08abbc9139d60fc26d039101b2ba5a8432153afd21520582",
-      "targetHash": "ac354982e4506324b317660bcb701eb1b7ee90b0a66f496b29c61ee2511402f0",
-      "machineHash": "ac354982e4506324b317660bcb701eb1b7ee90b0a66f496b29c61ee2511402f0",
-      "machineText": "Constructor 是视图的可视化编辑器：视图由纯 JSON 文件描述，并使用与 Go 编写的[FluidUI](/experimental/fluidui/)应用程序相同的微件。",
+      "sourceHash": "28ecc0eae6d2a5a38eb707fef4480ac35203e0e47aaa2fe146c0848449f5ae17",
+      "targetHash": "ceb4706baab66e40304ff4e82e8b9e1d81c4d35ed382d6b8ae3689eba2200c35",
+      "machineHash": "ceb4706baab66e40304ff4e82e8b9e1d81c4d35ed382d6b8ae3689eba2200c35",
+      "machineText": "Constructor 是视图的可视化编辑器：视图是使用纯 JSON 文件描述的屏幕，由与使用 Go 编写的[FluidUI](/experimental/fluidui/)应用程序相同的部件组成。\nConstructor 使用您计算机上的 Go、gopls 和调试器，因此可在 macOS、Windows 和 Linux 上运行。它创建的应用程序也可以在[手机和平板电脑](/experimental/fluidui/mobile/)上运行。",
       "status": "machine-translated",
       "sourcePreview": "Constructor is the visual editor for views: screens described in plain JSON files, made of the same …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:32:57Z"
+      "updatedAt": "2026-12-22T03:16:49Z"
     },
     "b0003-text-01": {
       "sourceHash": "31f57424e1116ef1ba361bbc3b420de79030b560c3e91d9fd9c06ad25c6ded5d",

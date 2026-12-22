@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:33:27Z"
     },
     "b0002-text-01": {
-      "sourceHash": "eb89374ca3e77d1e08abbc9139d60fc26d039101b2ba5a8432153afd21520582",
-      "targetHash": "85d17906ebd4d6d72c2d2a3129e85d7ac6e5edb88646ea58fa4e294ab5136e7e",
-      "machineHash": "85d17906ebd4d6d72c2d2a3129e85d7ac6e5edb88646ea58fa4e294ab5136e7e",
-      "machineText": "Constructor는 뷰용 시각적 편집기입니다. 뷰는 일반 JSON 파일로 기술되며, Go로 작성한 [FluidUI](/experimental/fluidui/) 애플리케이션과 동일한 위젯으로 구성됩니다.",
+      "sourceHash": "28ecc0eae6d2a5a38eb707fef4480ac35203e0e47aaa2fe146c0848449f5ae17",
+      "targetHash": "40ee415eee08e5111103d870a0bd5116c4913fbaa958e920a3f545604347de8f",
+      "machineHash": "40ee415eee08e5111103d870a0bd5116c4913fbaa958e920a3f545604347de8f",
+      "machineText": "Constructor는 뷰를 위한 시각적 편집기입니다. 뷰는 일반 JSON 파일로 기술된 화면이며, Go로 작성된 [FluidUI](/experimental/fluidui/) 애플리케이션과 동일한 위젯으로 구성됩니다.\nConstructor는 컴퓨터에 설치된 Go, gopls 및 디버거를 사용하므로 macOS, Windows 및 Linux에서 실행됩니다. Constructor로 만든 애플리케이션은 [휴대전화와 태블릿](/experimental/fluidui/mobile/)에서도 실행할 수 있습니다.",
       "status": "machine-translated",
       "sourcePreview": "Constructor is the visual editor for views: screens described in plain JSON files, made of the same …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:27Z"
+      "updatedAt": "2026-12-22T03:16:49Z"
     },
     "b0003-text-01": {
       "sourceHash": "31f57424e1116ef1ba361bbc3b420de79030b560c3e91d9fd9c06ad25c6ded5d",

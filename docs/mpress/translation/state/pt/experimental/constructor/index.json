@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:32:56Z"
     },
     "b0002-text-01": {
-      "sourceHash": "eb89374ca3e77d1e08abbc9139d60fc26d039101b2ba5a8432153afd21520582",
-      "targetHash": "76bf901030b6e087df1fc58ca3c9ff535b247fbe904c743430eb2724f1fc5ce2",
-      "machineHash": "76bf901030b6e087df1fc58ca3c9ff535b247fbe904c743430eb2724f1fc5ce2",
-      "machineText": "O Constructor é o editor visual de views: telas descritas em arquivos JSON simples, compostas pelos mesmos widgets usados nos aplicativos [FluidUI](/experimental/fluidui/) escritos em Go.",
+      "sourceHash": "28ecc0eae6d2a5a38eb707fef4480ac35203e0e47aaa2fe146c0848449f5ae17",
+      "targetHash": "94337749aa2466af40adefd505f1a2eb7029b348c2d311a7fdb65543de0ee200",
+      "machineHash": "94337749aa2466af40adefd505f1a2eb7029b348c2d311a7fdb65543de0ee200",
+      "machineText": "O Constructor é o editor visual de views: telas descritas em arquivos JSON simples, compostas pelos mesmos widgets usados em aplicativos [FluidUI](/experimental/fluidui/) escritos em Go.\nEle é executado no macOS, Windows e Linux, pois usa o Go, o gopls e um depurador instalados no seu computador. Os aplicativos que ele cria também podem ser executados em [celulares e tablets](/experimental/fluidui/mobile/).",
       "status": "machine-translated",
       "sourcePreview": "Constructor is the visual editor for views: screens described in plain JSON files, made of the same …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:32:56Z"
+      "updatedAt": "2026-12-22T03:16:49Z"
     },
     "b0003-text-01": {
       "sourceHash": "31f57424e1116ef1ba361bbc3b420de79030b560c3e91d9fd9c06ad25c6ded5d",

@@ -10,7 +10,10 @@ Constructor adalah eksperimen yang harus diaktifkan secara khusus. [Aktifkan](/e
 
 @end
 
-Constructor adalah editor visual untuk tampilan: layar yang dideskripsikan dalam file JSON biasa dan dibuat dari widget yang sama dengan aplikasi [FluidUI](/experimental/fluidui/) yang ditulis dalam Go.
+Constructor adalah editor visual untuk view: layar yang dideskripsikan dalam file JSON biasa dan dibuat dari
+widget yang sama seperti aplikasi [FluidUI](/experimental/fluidui/) yang ditulis dalam Go.
+Constructor berjalan di macOS, Windows, dan Linux karena menggunakan Go, gopls, serta debugger di
+komputer Anda. Aplikasi yang dibuatnya juga dapat berjalan di [ponsel dan tablet](/experimental/fluidui/mobile/).
 
 Sebelum memulai, ikuti petunjuk [Aktifkan](/experimental/fluidui/#turn-it-on) di halaman FluidUI. Halaman ini mengasumsikan proyek `hello` dari [Buat aplikasi](/experimental/fluidui/#create-an-application) tersedia di samping Anda; [perintah](/experimental/constructor/commands/) dan [hasil yang diharapkan](/experimental/fluidui/what-to-expect/) di halaman tersebut juga berlaku di sini.
 

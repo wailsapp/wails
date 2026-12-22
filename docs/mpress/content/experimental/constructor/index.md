@@ -13,6 +13,8 @@ and expect the file formats to change between releases.
 
 Constructor is the visual editor for views: screens described in plain JSON files, made of
 the same widgets as [FluidUI](/experimental/fluidui/) applications written in Go.
+It runs on macOS, Windows and Linux, because it uses Go, gopls and a debugger on your
+computer. The applications it makes can also run on [phones and tablets](/experimental/fluidui/mobile/).
 
 Before you start, follow [Turn it on](/experimental/fluidui/#turn-it-on) on the FluidUI page.
 This page assumes the `hello` project from

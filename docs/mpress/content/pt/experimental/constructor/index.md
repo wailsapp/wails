@@ -10,7 +10,8 @@ O Constructor é um recurso experimental que precisa ser habilitado. Primeiro, [
 
 @end
 
-O Constructor é o editor visual de views: telas descritas em arquivos JSON simples, compostas pelos mesmos widgets usados nos aplicativos [FluidUI](/experimental/fluidui/) escritos em Go.
+O Constructor é o editor visual de views: telas descritas em arquivos JSON simples, compostas pelos mesmos widgets usados em aplicativos [FluidUI](/experimental/fluidui/) escritos em Go.
+Ele é executado no macOS, Windows e Linux, pois usa o Go, o gopls e um depurador instalados no seu computador. Os aplicativos que ele cria também podem ser executados em [celulares e tablets](/experimental/fluidui/mobile/).
 
 Antes de começar, siga as instruções em [Ative-o](/experimental/fluidui/#turn-it-on) na página do FluidUI. Esta página pressupõe que você tenha ao lado o projeto `hello` de [Criar um aplicativo](/experimental/fluidui/#create-an-application); os [comandos](/experimental/constructor/commands/) e [o que esperar](/experimental/fluidui/what-to-expect/) descritos lá também se aplicam aqui.
 

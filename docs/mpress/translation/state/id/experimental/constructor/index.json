@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:33:06Z"
     },
     "b0002-text-01": {
-      "sourceHash": "eb89374ca3e77d1e08abbc9139d60fc26d039101b2ba5a8432153afd21520582",
-      "targetHash": "49b41e388cb3357e7b8a777a401577d7af5c5bf05ecbfc6ba2727ba7784a1e28",
-      "machineHash": "49b41e388cb3357e7b8a777a401577d7af5c5bf05ecbfc6ba2727ba7784a1e28",
-      "machineText": "Constructor adalah editor visual untuk tampilan: layar yang dideskripsikan dalam file JSON biasa dan dibuat dari widget yang sama dengan aplikasi [FluidUI](/experimental/fluidui/) yang ditulis dalam Go.",
+      "sourceHash": "28ecc0eae6d2a5a38eb707fef4480ac35203e0e47aaa2fe146c0848449f5ae17",
+      "targetHash": "ae8ad9cba0f1cd08c49bc5c7881fe71e2a346962281aaf31975843470ceb8b1e",
+      "machineHash": "ae8ad9cba0f1cd08c49bc5c7881fe71e2a346962281aaf31975843470ceb8b1e",
+      "machineText": "Constructor adalah editor visual untuk view: layar yang dideskripsikan dalam file JSON biasa dan dibuat dari\nwidget yang sama seperti aplikasi [FluidUI](/experimental/fluidui/) yang ditulis dalam Go.\nConstructor berjalan di macOS, Windows, dan Linux karena menggunakan Go, gopls, serta debugger di\nkomputer Anda. Aplikasi yang dibuatnya juga dapat berjalan di [ponsel dan tablet](/experimental/fluidui/mobile/).",
       "status": "machine-translated",
       "sourcePreview": "Constructor is the visual editor for views: screens described in plain JSON files, made of the same …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:06Z"
+      "updatedAt": "2026-12-22T03:16:49Z"
     },
     "b0003-text-01": {
       "sourceHash": "31f57424e1116ef1ba361bbc3b420de79030b560c3e91d9fd9c06ad25c6ded5d",

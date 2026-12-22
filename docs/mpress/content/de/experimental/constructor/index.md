@@ -10,7 +10,8 @@ Constructor ist ein optionales Experiment. [Aktivieren Sie es](/experimental/flu
 
 @end
 
-Constructor ist der visuelle Editor für Ansichten: Bildschirme, die in einfachen JSON-Dateien beschrieben werden und aus denselben Widgets bestehen wie in Go geschriebene [FluidUI](/experimental/fluidui/)-Anwendungen.
+Constructor ist der visuelle Editor für Views: in einfachen JSON-Dateien beschriebene Ansichten, die aus denselben Widgets bestehen wie in Go geschriebene [FluidUI](/experimental/fluidui/)-Anwendungen.
+Constructor läuft unter macOS, Windows und Linux, da es Go, gopls und einen Debugger auf dem Computer verwendet. Die damit erstellten Anwendungen können auch auf [Smartphones und Tablets](/experimental/fluidui/mobile/) ausgeführt werden.
 
 Bevor Sie beginnen, folgen Sie auf der FluidUI-Seite der Anleitung [Aktivieren](/experimental/fluidui/#turn-it-on). Diese Seite setzt voraus, dass das Projekt `hello` aus [Eine Anwendung erstellen](/experimental/fluidui/#create-an-application) bereitliegt. Die dort beschriebenen [Befehle](/experimental/constructor/commands/) und [Erwartungen](/experimental/fluidui/what-to-expect/) gelten auch hier.
 

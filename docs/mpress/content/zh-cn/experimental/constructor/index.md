@@ -10,7 +10,8 @@ Constructor 是一项需要主动启用的实验性功能。请先[将其启用]
 
 @end
 
-Constructor 是视图的可视化编辑器：视图由纯 JSON 文件描述，并使用与 Go 编写的[FluidUI](/experimental/fluidui/)应用程序相同的微件。
+Constructor 是视图的可视化编辑器：视图是使用纯 JSON 文件描述的屏幕，由与使用 Go 编写的[FluidUI](/experimental/fluidui/)应用程序相同的部件组成。
+Constructor 使用您计算机上的 Go、gopls 和调试器，因此可在 macOS、Windows 和 Linux 上运行。它创建的应用程序也可以在[手机和平板电脑](/experimental/fluidui/mobile/)上运行。
 
 开始之前，请按照 FluidUI 页面上的[将其启用](/experimental/fluidui/#turn-it-on)进行操作。本页假定你身边已有[创建应用程序](/experimental/fluidui/#create-an-application)中的`hello`项目；其中的[命令](/experimental/constructor/commands/)和[预期结果](/experimental/fluidui/what-to-expect/)也适用于此处。
 
