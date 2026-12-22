@@ -46,7 +46,8 @@ func TestPublicAPI(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := strings.Split(strings.TrimSuffix(string(data), "\n"), "\n")
+	// A Windows checkout may have turned the recording's line endings into CRLF.
+	want := strings.Split(strings.TrimSuffix(strings.ReplaceAll(string(data), "\r\n", "\n"), "\n"), "\n")
 	var changes []string
 	for _, line := range want {
 		if _, found := slices.BinarySearch(got, line); !found {
@@ -175,7 +176,7 @@ func TestApplicationAPIOnlyGrows(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, line := range strings.Split(strings.TrimSuffix(string(data), "\n"), "\n") {
+	for _, line := range strings.Split(strings.TrimSuffix(strings.ReplaceAll(string(data), "\r\n", "\n"), "\n"), "\n") {
 		if _, found := slices.BinarySearch(got, line); !found {
 			t.Errorf("gone from pkg/application: %s", line)
 		}
