@@ -289,6 +289,19 @@ fluidui.Button("Save").Do(func() error { return save(title.Get()) })
 fluidui.Button("Send").DoWith(fluidui.With(title, send)) // given the value when pressed
 ```
 
+`count.Update(func(n int) int { return n + 1 })` changes a property from its current value
+in one step, safe from any goroutine, where `Get` then `Set` can lose a change. For long work
+a user can stop, a `fluidui.Job` gives the work a context and a progress value:
+
+```go
+job := fluidui.NewJob()
+fluidui.Button("Import").Do(job.Run(func(ctx context.Context, progress func(float64)) error {
+	return importAll(ctx, progress) // return ctx.Err() when cancelled: no error is shown
+}))
+fluidui.NewProgress(0).BindNumber(job.Progress)
+fluidui.Button("Cancel").OnClick(job.Cancel).BindEnabled(job.Running) // OnClick, not Do
+```
+
 Also `BindChecked`, `BindNumber`, `BindItems`, `BindEnabled`, `BindVisible` and `BindOpen`.
 `BindItems` gives a select or menu plain entries; `BindOptions` gives it `fluidui.SelectOption`s,
 which keep their icons and check marks.
@@ -411,6 +424,9 @@ window.Content(notes, window.WithView(func(v *window.View) {
 	}
 }))
 ```
+
+An error from work that is not an action, such as your own goroutine, reaches the same toast
+with `ui.ReportError("sync", err)`, from any goroutine.
 
 What stops the first window opening ends the process with status 1, and the reason goes to
 stderr at once, wherever stderr goes, including a log file. Someone who started the

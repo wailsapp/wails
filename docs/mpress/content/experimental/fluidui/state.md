@@ -34,7 +34,15 @@ n := count.Get() // 5
   shared with the property.
 
 `Get` followed by `Set` is two steps. If two goroutines both add one to a count this way,
-one addition can be lost. Change such a value in one place, or guard it with a mutex.
+one addition can be lost. `Update` does the read and the write as one step, safe from any
+goroutine:
+
+```go
+count.Update(func(n int) int { return n + 1 })
+```
+
+The function runs while the property is locked, so keep it quick, and do not use the same
+property inside it.
 
 ### Watch a property
 

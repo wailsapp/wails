@@ -49,6 +49,16 @@ func (p *Property[T]) Get() T {
 // changes to the caller's slice cannot change the property.
 func (p *Property[T]) Set(value T) { p.set(value, 0) }
 
+// Update sets the value change returns from the current one, with nothing else able
+// to change the property in between, so a read-modify-write is safe from any
+// goroutine where Get followed by Set is not:
+//
+//	count.Update(func(n int) int { return n + 1 })
+//
+// change runs while the property is locked: it must be quick, and it must not use
+// this property. It is given a copy, as Get gives. An equal result does nothing.
+func (p *Property[T]) Update(change func(T) T) { p.update(change, 0) }
+
 // set is Set with the recorded event that wrote the value, if a control did.
 // Watchers receive the recorded change.
 func (p *Property[T]) set(value T, cause uint64) {

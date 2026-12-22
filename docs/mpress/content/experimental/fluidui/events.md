@@ -116,6 +116,17 @@ It can run on any goroutine, so only set properties or `Post` in it. It also hea
 
 Handlers such as `OnClick` return nothing. Show their failures with a property.
 
+Work that is not an action, such as a goroutine of your own, can report its errors the same
+way with `ReportError`, which is safe from any goroutine:
+
+```go
+go func() {
+	if err := syncNow(); err != nil {
+		ui.ReportError("sync", err) // OnActionError hears it, or a toast shows it
+	}
+}()
+```
+
 ## Keyboard shortcuts
 
 For a shortcut that runs your own code, add `KeyBindings` to the window's options:
@@ -157,9 +168,14 @@ Returning `true` for a key such as Enter or Backspace takes it from the focused 
 
 ## Long work, progress and cancel
 
-Set properties from the action as it goes, and bind them. There is no built-in cancel:
-check a flag, or cancel a `context.Context`, from your own code. The button that cancels
-must use `OnClick`. An action would wait in the queue behind the work it is meant to stop.
+A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is.
+`job.Run` makes the action for `Do`. Your work gets a `context.Context` that `job.Cancel`
+ends, and a function that sets `job.Progress`, from 0 to 1. `job.Running` is true while it
+runs. Bind both.
+
+The button that cancels must use `OnClick`. An action would wait in the queue behind the work
+it is meant to stop. Work that stops because it was cancelled, by returning the context's
+error, is not a failure, so no toast shows.
 
 This program pretends to export a file. Tick the box first to see it fail.
 
@@ -168,9 +184,9 @@ This program pretends to export a file. Tick the box first to see it fail.
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
-	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -181,44 +197,39 @@ import (
 const failBox = "fail"
 
 func main() {
-	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
-	done := fluidui.NewProperty(0.0)
+	job := fluidui.NewJob()
+	fail := fluidui.NewProperty(false)
 	status := fluidui.NewProperty("Ready")
-	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
-	var stop atomic.Bool
+	idle := fluidui.Computed(job.Running, func(b bool) bool { return !b })
 
-	export := func() error {
-		stop.Store(false)
-		busy.Set(true)
-		defer busy.Set(false)
-		done.Set(0)
+	export := job.Run(func(ctx context.Context, progress func(float64)) error {
 		status.Set("Exporting")
-
 		const steps = 20
 		for step := 1; step <= steps; step++ {
-			if stop.Load() {
+			select {
+			case <-ctx.Done():
 				status.Set("Cancelled")
-				return nil
+				return ctx.Err()
+			case <-time.After(200 * time.Millisecond): // the slow part
 			}
-			time.Sleep(200 * time.Millisecond) // the slow part
 			if step == steps/2 && fail.Get() {
 				status.Set("Failed")
 				return errors.New("the disk is full")
 			}
-			done.Set(float64(step) / steps)
+			progress(float64(step) / steps)
 		}
 		status.Set("Exported")
 		return nil
-	}
+	})
 
 	exporter := func() fluidui.Element {
 		return fluidui.FlexColumn(
 			fluidui.Text("").BindText(status).FontSize(24),
-			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.NewProgress(0).BindNumber(job.Progress).Fluid(),
 			fluidui.FlexRow(
 				fluidui.Button("Export").BindEnabled(idle).Do(export),
-				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
-					OnClick(func() { stop.Store(true) }),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(job.Running).
+					OnClick(job.Cancel),
 			).Gap(8),
 			fluidui.FlexRow(
 				fluidui.Checkbox().ID(failBox).BindChecked(fail),
@@ -241,13 +252,12 @@ func main() {
 }
 ```
 
-- `export` runs off the UI thread, so it can sleep, and the window stays live.
-- `busy` disables **Export** while it runs and enables **Cancel**.
-- `stop` is an `atomic.Bool` because two goroutines use it.
-- The returned error becomes a toast.
+- The work runs off the UI thread, so it can wait, and the window stays live.
+- `job.Running` enables **Cancel** while it runs, and `idle` disables **Export**.
+- The work waits with `select`, so it sees a cancel at once rather than after the next step.
+- The returned error becomes a toast. A cancel does not.
 
-Work that should not hold up other actions can go in a goroutine of your own, started
-from `OnClick`. Its errors are then yours to show: FluidUI only reports those from
-actions.
+Work that should not hold up other actions can go in a goroutine of your own, started from
+`OnClick`. Report its errors with `ReportError`, as above.
 
 Next: [Lists, forms and data](/experimental/fluidui/notes-app/)

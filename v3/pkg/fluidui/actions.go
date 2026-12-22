@@ -220,6 +220,25 @@ func (s *sharedState) finish(item queuedAction, err error) {
 	}
 }
 
+// ReportError tells the user about err as a failed action named name would be told:
+// OnActionError hears it, and if that does not say it has dealt with it, a toast
+// shows it. It is for work that is not an action, such as a goroutine of your own,
+// and is safe to call from any goroutine. A nil err does nothing. It returns false,
+// and logs err, when the window has closed and nobody can be told.
+func (ui *UI) ReportError(name string, err error) bool {
+	if err == nil {
+		return true
+	}
+	failure := &ActionError{Action: name, Err: err}
+	// The reporter reads the UI, so it is made on the UI thread, and it runs the
+	// application's handler off it, as it does for an action.
+	if !ui.shared().post(func() { go ui.actionReporter()(failure) }) {
+		log.Printf("ui: %v", failure)
+		return false
+	}
+	return true
+}
+
 // actionReporter returns what reports a failure from any goroutine. It is built on
 // the UI thread because reading OnActionError later would read through the UI.
 func (ui *UI) actionReporter() func(*ActionError) {

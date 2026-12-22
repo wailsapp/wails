@@ -1244,6 +1244,8 @@ pkg/fluidui InteractionProgress.Pressed float64
 pkg/fluidui ItemProps.Description string
 pkg/fluidui ItemProps.Icon string
 pkg/fluidui ItemProps.Variant Variant
+pkg/fluidui Job.Progress *Property[float64]
+pkg/fluidui Job.Running *Property[bool]
 pkg/fluidui Joins.Bottom bool
 pkg/fluidui Joins.Left bool
 pkg/fluidui Joins.Right bool
@@ -3538,6 +3540,8 @@ pkg/fluidui func (*InspectorList) Rows() []InspectorRow
 pkg/fluidui func (*InspectorList) Select(id string)
 pkg/fluidui func (*InspectorList) Selected() string
 pkg/fluidui func (*InspectorList) SetRows(rows []InspectorRow)
+pkg/fluidui func (*Job) Cancel()
+pkg/fluidui func (*Job) Run(work func(ctx context.Context, progress func(float64)) error) func() error
 pkg/fluidui func (*Map) AddMarker(marker geomap.Marker) error
 pkg/fluidui func (*Map) Camera() geomap.Camera
 pkg/fluidui func (*Map) CenterOn(point geomap.LatLng)
@@ -3668,6 +3672,7 @@ pkg/fluidui func (*Property[T]) MarkSecret()
 pkg/fluidui func (*Property[T]) Named(name string) *Property[T]
 pkg/fluidui func (*Property[T]) Secret() bool
 pkg/fluidui func (*Property[T]) Set(value T)
+pkg/fluidui func (*Property[T]) Update(change func(T) T)
 pkg/fluidui func (*Property[T]) Watch(fn func(T)) (cancel func())
 pkg/fluidui func (*Questionnaire) Back()
 pkg/fluidui func (*Questionnaire) Next() error
@@ -4089,6 +4094,7 @@ pkg/fluidui func (*UI) Replace(id string, widgets ...*Widget) error
 pkg/fluidui func (*UI) ReplaceText(id string, start, end int, text string) error
 pkg/fluidui func (*UI) ReplayComponentTransition(id string) error
 pkg/fluidui func (*UI) ReplayMotion(id string) error
+pkg/fluidui func (*UI) ReportError(name string, err error) bool
 pkg/fluidui func (*UI) ResizableLayout(id string) ([]ResizablePanelSize, error)
 pkg/fluidui func (*UI) RestoreComponentState(root string, state ComponentState) error
 pkg/fluidui func (*UI) RestoreFocus(id string) bool
@@ -4623,6 +4629,7 @@ pkg/fluidui func NewInputGroupText(text string) Element
 pkg/fluidui func NewInputOTP(props InputOTPProps) Element
 pkg/fluidui func NewInspectorList(o InspectorListOptions) Element
 pkg/fluidui func NewItem(title string, props ItemProps) Element
+pkg/fluidui func NewJob() *Job
 pkg/fluidui func NewKbd(text string) Element
 pkg/fluidui func NewLabel(text string) Element
 pkg/fluidui func NewLocale(name string) (Locale, error)
@@ -5021,6 +5028,7 @@ pkg/fluidui type InspectorRow struct
 pkg/fluidui type InspectorRowKind uint8
 pkg/fluidui type InteractionProgress struct
 pkg/fluidui type ItemProps struct
+pkg/fluidui type Job struct
 pkg/fluidui type Joins struct
 pkg/fluidui type Key string
 pkg/fluidui type Kind string
