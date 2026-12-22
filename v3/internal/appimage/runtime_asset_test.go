@@ -3,6 +3,7 @@ package appimage
 import (
 	"context"
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -155,4 +156,35 @@ func TestRuntimeRefreshKeepsCacheWhenNoSourceHasPinnedBytes(t *testing.T) {
 	if err != nil || string(data) != string(contents) {
 		t.Fatalf("cached runtime lost: %q, %v", data, err)
 	}
+}
+
+func TestRuntimeCacheSurvivesCancelledVerification(t *testing.T) {
+	contents := minimalELF("amd64", true)
+	pinTestRuntime(t, contents)
+	client := runtimeClient(t, func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write(contents) })
+	options := Options{Root: t.TempDir(), Arch: "amd64", Client: client}
+	filename, err := options.PrepareRuntime(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := &cancelledAfterFirstCheck{Context: t.Context()}
+	if _, err = options.PrepareRuntime(ctx); !errors.Is(err, context.Canceled) {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if data, err := os.ReadFile(filename); err != nil || string(data) != string(contents) {
+		t.Fatalf("cached runtime lost: %q, %v", data, err)
+	}
+}
+
+type cancelledAfterFirstCheck struct {
+	context.Context
+	checks int
+}
+
+func (ctx *cancelledAfterFirstCheck) Err() error {
+	ctx.checks++
+	if ctx.checks > 1 {
+		return context.Canceled
+	}
+	return nil
 }

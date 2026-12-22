@@ -41,10 +41,12 @@ func (asset runtimeAsset) verifyDigest(ctx context.Context, filename string) err
 		return err
 	}
 	if fmt.Sprintf("%x", hash.Sum(nil)) != asset.sha256 {
-		return fmt.Errorf("AppImage runtime SHA256 does not match pinned release asset %s", asset.id)
+		return fmt.Errorf("%w %s", errRuntimeDigest, asset.id)
 	}
 	return nil
 }
+
+var errRuntimeDigest = errors.New("AppImage runtime SHA256 does not match pinned release asset")
 
 type runtimeTransport struct{ base http.RoundTripper }
 
@@ -89,12 +91,17 @@ func (options Options) PrepareRuntime(ctx context.Context) (string, error) {
 			break
 		}
 		failures = append(failures, err)
+		if ctx.Err() != nil {
+			break
+		}
 	}
 	if err := errors.Join(failures...); err != nil {
 		return "", err
 	}
 	if err := check(filename); err != nil {
-		os.Remove(filename)
+		if errors.Is(err, errRuntimeDigest) {
+			os.Remove(filename)
+		}
 		return "", err
 	}
 	return filename, verify(filename, options.Arch)
