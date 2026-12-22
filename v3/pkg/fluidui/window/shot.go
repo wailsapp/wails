@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/borealis"
@@ -45,6 +46,12 @@ func NewWindow(app *application.App, options WindowOptions) (*Window, error) {
 		}
 		return window, err
 	}
+	if !claimShot() {
+		// The picture is of the first window. Another would write the same file and
+		// end the process when it is drawn, so it may be the one in the picture.
+		besideShot(&options)
+		return newWindow(app, options)
+	}
 	options.FrameLimit, options.ScreenshotPath = shotSettleFrames, shot.Path
 	shotWindow(&options, shot)
 	window, err := newWindow(app, options)
@@ -60,6 +67,20 @@ func NewWindow(app *application.App, options WindowOptions) (*Window, error) {
 		endProcess(window.Err())
 	}()
 	return window, nil
+}
+
+// shotTaker is set once a window has taken the picture.
+var shotTaker atomic.Bool
+
+// claimShot reports whether this window is the one to take the picture: the first.
+func claimShot() bool { return shotTaker.CompareAndSwap(false, true) }
+
+// besideShot keeps a window that is not in the picture out of the way: hidden, off
+// the screen, and not remembering a size or place.
+func besideShot(options *WindowOptions) {
+	window := &options.Window
+	window.Hidden, window.ShowInactive = true, true
+	window.InitialPosition, window.X, window.Y = application.WindowXY, offScreen, offScreen
 }
 
 // offScreen is far past any display, so that nobody sees the window take the picture.

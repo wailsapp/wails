@@ -159,3 +159,21 @@ func TestAShotWindowsViewHasNoMotion(t *testing.T) {
 		t.Fatal("the picture would catch an animation part of the way through")
 	}
 }
+
+// Only the first window takes the picture: a second would write the same file and
+// end the process, so the picture could be of either.
+func TestOnlyTheFirstWindowTakesTheShot(t *testing.T) {
+	shotTaker.Store(false)
+	defer shotTaker.Store(false)
+	if !claimShot() {
+		t.Fatal("the first window did not take the picture")
+	}
+	if claimShot() {
+		t.Fatal("a second window took the picture too")
+	}
+	options := WindowOptions{Window: application.WebviewWindowOptions{Name: "stats", Width: 260, Height: 120}}
+	besideShot(&options)
+	if window := options.Window; !window.Hidden || window.X != offScreen || window.Y != offScreen {
+		t.Fatalf("a window beside the picture is shown: %+v", window)
+	}
+}
