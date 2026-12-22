@@ -40,12 +40,19 @@ var overlayEntries = []Entry{
 	{
 		ID: "drawer", Name: "Drawer",
 		Summary: "A drawer is a sheet that rises from the bottom edge and snaps between sizes. The user drags its handle, or uses the arrow keys on it, to make it taller or shorter.",
-		Alt:     "An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a description, a slider and a Done button, over a dimmed window, with a small tooltip above the handle",
+		Alt:     "An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a description, a slider and a Done button, over a dimmed window",
 		API:     []string{"NewDrawer", "DrawerOptions", "Drawer", "UI.AddDrawer", "UI.OpenOverlay"},
 		Example: drawerExample,
-		Open:    func(u *fluidui.UI) error { return u.OpenOverlay("goal") },
-		Height:  420,
-		Frame:   []string{"goal"},
+		// Focus goes to the slider, so the handle's tooltip does not stand above the frame.
+		Open: func(u *fluidui.UI) error {
+			if err := u.OpenOverlay("goal"); err != nil {
+				return err
+			}
+			u.FocusWidget("calories")
+			return nil
+		},
+		Height: 420,
+		Frame:  []string{"goal"},
 	},
 	{
 		ID: "popover", Name: "Popover",
