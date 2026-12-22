@@ -8,27 +8,27 @@
   "segments": {
     "a0001-alt-01": {
       "sourceHash": "080a1f4a2d89ac89b1233b74085907cf678dbacc262ec630b78cd2ef9a1904f4",
-      "targetHash": "001182dfe7d2d38dd0f14d3461a561b95df16396163e28d4f7e34aba04f3fea1",
-      "machineHash": "001182dfe7d2d38dd0f14d3461a561b95df16396163e28d4f7e34aba04f3fea1",
-      "machineText": "Deploy: identitas aplikasi dan apa yang dibuat oleh Package di sebelah kiri, dengan Build dan Package di bagian bawahnya, serta Pipeline di sebelah kanan, mulai dari tampilan, proses kompilasi, hingga setiap paket Linux",
+      "targetHash": "7f57afc924e4e1553104299969ec01cf2a6fca1bc5de84e16f66c48b7cc4b5cf",
+      "machineHash": "7f57afc924e4e1553104299969ec01cf2a6fca1bc5de84e16f66c48b7cc4b5cf",
+      "machineText": "Deploy: identitas aplikasi dan hasil yang dibuat Package di sebelah kiri, dengan Build dan Package di bagian bawahnya, serta Pipeline di sebelah kanan, mulai dari tampilan, kompilasi, hingga setiap paket Linux",
       "status": "machine-translated",
       "sourcePreview": "Deploy: the application's identity and what Package makes on the left, with Build and Package at its…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0001-text-01": {
       "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
-      "targetHash": "fab09a19311c8bb49fc8497f4ca1875ddc868f62eead9d12cf6196df0a4c8a11",
-      "machineHash": "fab09a19311c8bb49fc8497f4ca1875ddc868f62eead9d12cf6196df0a4c8a11",
-      "machineText": "Tahap **Deploy** mengubah proyek Anda menjadi sesuatu yang dapat diberikan kepada orang lain. Panel di sebelah kiri menunjukkan nama aplikasi dan apa yang akan dibuat. **Build** dan **Package** berada di bagian bawahnya, sedangkan **Pipeline** di sebelah kanan menampilkan setiap langkah saat dijalankan.",
+      "targetHash": "25b27b3cb500deeaa34dc4ca413062aba8a54e9fbd196e0d31eb0838773a0529",
+      "machineHash": "25b27b3cb500deeaa34dc4ca413062aba8a54e9fbd196e0d31eb0838773a0529",
+      "machineText": "Tahap **Deploy** mengubah proyek Anda menjadi sesuatu yang dapat diserahkan kepada orang lain. Panel di sebelah kiri menampilkan nama aplikasi dan apa yang akan dibuat. **Build** dan **Package** berada di bagian bawahnya, sedangkan **Pipeline** di sebelah kanan mengikuti setiap langkah saat dijalankan.",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:44Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -40,31 +40,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0003-text-01": {
       "sourceHash": "786498452b20af926d64ab0f4b00adf192cc172803eb6901f28bb8eaf4235b9c",
-      "targetHash": "ac1c93e43a3f34e407ee646d26b321f441c9a68dafc18db6bfdb15df4469ac21",
-      "machineHash": "ac1c93e43a3f34e407ee646d26b321f441c9a68dafc18db6bfdb15df4469ac21",
-      "machineText": "Bagian atas panel Deploy memuat identitas aplikasi: **Nama produk**, **Perusahaan**, **ID aplikasi**, **Versi**, serta **Deskripsi** di bawah **Detail**. Setiap nilai disimpan ke `wails.yaml`, di bawah `project:`, saat Anda meninggalkan kolom tersebut. Mengganti nama produk juga mengganti nama jendela yang judulnya menggunakan nama lama.",
+      "targetHash": "5467f810f40aa1f4027142cdc401742715c1ee46cad15c9f87732770b2477714",
+      "machineHash": "5467f810f40aa1f4027142cdc401742715c1ee46cad15c9f87732770b2477714",
+      "machineText": "Bagian atas panel Deploy memuat identitas aplikasi: **Nama produk**, **Perusahaan**, **ID aplikasi**, **Versi**, dan di bawah **Detail**, sebuah **Deskripsi**. Setiap nilai disimpan ke `wails.yaml` di bawah `project:` saat Anda meninggalkan kolom tersebut. Mengganti nama produk juga mengganti nama jendela yang judulnya masih menggunakan nama lama.",
       "status": "machine-translated",
       "sourcePreview": "The top of the Deploy panel is the application's identity: **Product name**, **Company**, **Applicat…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0004-text-01": {
       "sourceHash": "3d38b42c58eae40ab529721b0ffbbd8b2bc9166d52e99718c57dd6214a0188ed",
-      "targetHash": "ebec2bc0d75b09de090d175e198cd93698e51c290fde12aa9f8b63ead2cc397a",
-      "machineHash": "ebec2bc0d75b09de090d175e198cd93698e51c290fde12aa9f8b63ead2cc397a",
-      "machineText": "Ikon menggunakan satu gambar untuk semua sistem: PNG atau JPEG persegi, idealnya berukuran 1024 × 1024, yang disimpan sebagai `build/appicon.png`. Tekan **Ubah…** untuk memilih gambar lain. Gambar yang tidak persegi akan ditolak, sedangkan gambar kecil diterima dengan peringatan bahwa tampilannya akan kurang tajam.",
+      "targetHash": "925edefef747bce411814f673106cde353fd0bb5f17e0c3aca8f86992b302f1f",
+      "machineHash": "925edefef747bce411814f673106cde353fd0bb5f17e0c3aca8f86992b302f1f",
+      "machineText": "Ikon menggunakan satu gambar untuk setiap sistem: PNG atau JPEG persegi, idealnya berukuran 1024 × 1024, yang disimpan sebagai `build/appicon.png`. Tekan **Ubah…** untuk memilih gambar lain. Gambar yang tidak persegi akan ditolak, sedangkan gambar kecil diterima dengan peringatan bahwa tampilannya akan terlihat buram.",
       "status": "machine-translated",
       "sourcePreview": "The icon is one picture for every system: a square PNG or JPEG, 1024 × 1024 at best, kept as `build/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0005-heading-01": {
       "sourceHash": "6b4e735ec43761cf53ad849691d49976c94eec0f0d2fa295e9bd9b955d9eb480",
@@ -76,7 +76,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0006-text-01": {
       "sourceHash": "7878d6677ed4d0cddbc678512a61511045ed6ed0819aca98f7d03bdec909514f",
@@ -88,55 +88,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0007-text-01": {
       "sourceHash": "913a6a33bf58f953bd7c94012d8cf19ced799aed383a68dde9f4cc70a8b5b17b",
-      "targetHash": "d5bdcaf96b5be249f12a0d8cac7ed5847961590b6870a2ca7d0ff5da0f40f0fc",
-      "machineHash": "d5bdcaf96b5be249f12a0d8cac7ed5847961590b6870a2ca7d0ff5da0f40f0fc",
-      "machineText": "**Package** adalah `wails3 package`: aplikasi beserta paket yang dipilih di bagian **Yang dibuat Package**.",
+      "targetHash": "b5880d809a865cfa9edd8bcc6e1a25250f8e4651cc82ddcf0a9d7ea8e877abb9",
+      "machineHash": "b5880d809a865cfa9edd8bcc6e1a25250f8e4651cc82ddcf0a9d7ea8e877abb9",
+      "machineText": "**Package** adalah `wails3 package`: aplikasi dan paket yang dipilih di bagian **Hasil Package**.",
       "status": "machine-translated",
       "sourcePreview": "**Package** is `wails3 package`: the application and the packages chosen under **Package makes**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0008-text-01": {
       "sourceHash": "9ddc047cb8ff8d38fe08a6b3f6b204ea6e1e63b5ff9feb08cd650db4a48451d1",
-      "targetHash": "b657ef9c3e53188df5b4909aea4f7d48e15e51d227f624e8240a1b0ffddd2c30",
-      "machineHash": "b657ef9c3e53188df5b4909aea4f7d48e15e51d227f624e8240a1b0ffddd2c30",
-      "machineText": "Console menampilkan keluarannya, dan judulnya menampilkan \"Berhasil di-build\" atau \"Berhasil dikemas\" setelah proses selesai, dengan **Tampilkan** untuk menampilkan hasil di pengelola berkas Anda dan **Buka aplikasi hasil build** untuk menjalankannya. Jika terjadi kegagalan, judul menjelaskan penyebabnya, langkah yang gagal berubah merah di Pipeline, dan langkah-langkah setelahnya menampilkan \"Diblokir\".",
+      "targetHash": "eaaf23f083df59fc54cb6786d2ed312b2b8181575c5960cf9c5f4cb05e303a11",
+      "machineHash": "eaaf23f083df59fc54cb6786d2ed312b2b8181575c5960cf9c5f4cb05e303a11",
+      "machineText": "Console menampilkan output keduanya, dan judulnya menampilkan \"Berhasil di-build\" atau \"Berhasil dikemas\" setelah proses selesai, beserta **Tampilkan** untuk menampilkan hasil di pengelola file Anda dan **Buka aplikasi hasil build** untuk menjalankannya. Jika terjadi kegagalan, judul akan menjelaskan penyebabnya, langkah yang gagal berubah menjadi merah di Pipeline, dan langkah-langkah sesudahnya menampilkan \"Diblokir\".",
       "status": "machine-translated",
       "sourcePreview": "The Console shows their output, and its headline says \"Built\" or \"Packaged\" when they finish, with *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0009-heading-01": {
       "sourceHash": "b461c5a056d03f68111c6e612898e77774806a930f5ddba0ee3911c6d2df7bd9",
-      "targetHash": "548c050692ae6e6bf6638607ed2fd82de36437199f9e5947edb92745af5c483f",
-      "machineHash": "548c050692ae6e6bf6638607ed2fd82de36437199f9e5947edb92745af5c483f",
-      "machineText": "Pilih apa yang dibuat oleh Package",
+      "targetHash": "cfdd86d5f933c8f78558b5f21b0d8435338320f01462f91bc07ded6ebb30b0b9",
+      "machineHash": "cfdd86d5f933c8f78558b5f21b0d8435338320f01462f91bc07ded6ebb30b0b9",
+      "machineText": "Pilih hasil yang dibuat Package",
       "status": "machine-translated",
       "sourcePreview": "Choose what Package makes",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0010-text-01": {
       "sourceHash": "829a69ba09262669c879abcb1c10b65e25a382d3773be175c4dc894f8c2f648c",
-      "targetHash": "b3649f1add1da740c5019a0dfbaa011263ea485fa0ea09e75a51009363c0acfb",
-      "machineHash": "b3649f1add1da740c5019a0dfbaa011263ea485fa0ea09e75a51009363c0acfb",
-      "machineText": "**Yang dibuat Package** mencantumkan apa saja yang dapat dibuat oleh komputer ini. Aplikasinya sendiri selalu dibuat. Setiap paket memiliki sakelar, dan **\u003e** di sampingnya akan membuka pengaturannya.",
+      "targetHash": "37dd8c810bddd1a6e9a67fde25a141fe1d9542ff1b22bb66d162c06322d5bf2c",
+      "machineHash": "37dd8c810bddd1a6e9a67fde25a141fe1d9542ff1b22bb66d162c06322d5bf2c",
+      "machineText": "**Hasil Package** mencantumkan apa saja yang dapat dibuat oleh komputer ini. Aplikasinya sendiri selalu dibuat. Setiap paket memiliki tombol alih, dan **\u003e** di sebelahnya membuka pengaturannya.",
       "status": "machine-translated",
       "sourcePreview": "**Package makes** lists what this computer can make. The application itself is always made. Each pac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0011-text-01": {
       "sourceHash": "5d9bb0950995bb240a67284c2feea9d06b3bf7e96b217746f8f92859423e8e2f",
@@ -148,19 +148,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0012-text-01": {
       "sourceHash": "2eebb599ec33a2224a9bd564f650cd23db0460fe0ca14f19b0e05b7cdd0575f7",
-      "targetHash": "918ac4a06039063806a1e797aac6aa9bfaa3601d92a4ef818b058439bb4ba6e4",
-      "machineHash": "918ac4a06039063806a1e797aac6aa9bfaa3601d92a4ef818b058439bb4ba6e4",
-      "machineText": "**Penginstal** (`.exe`), yaitu penginstal NSIS. Aktif secara default. Penginstal bawaan dibuat dengan Go, sehingga NSIS hanya diperlukan untuk skrip buatan Anda sendiri, definisi, atau bahasa selain Inggris.",
+      "targetHash": "1db7f15f841079d45788528bb433fac0aad2f9fd4c9d9cde00f63d5137620171",
+      "machineHash": "1db7f15f841079d45788528bb433fac0aad2f9fd4c9d9cde00f63d5137620171",
+      "machineText": "**Penginstal** (`.exe`), yaitu penginstal NSIS. Aktif secara default. Penginstal bawaan dibuat dengan Go, sehingga NSIS hanya diperlukan untuk skrip buatan Anda sendiri, define, atau bahasa selain Inggris.",
       "status": "machine-translated",
       "sourcePreview": "**Installer** (`.exe`), an NSIS installer. On by default. The stock one is built in Go, so NSIS itse…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0013-text-01": {
       "sourceHash": "58a943b503c9d83a960d6f9593dbf645634463903977bdd9be903cdb0580d0f4",
@@ -172,7 +172,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0014-text-01": {
       "sourceHash": "631f03467b766a191f20d922114b2e74cea9f01bd8a68174ece1e9357189cf26",
@@ -184,7 +184,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0015-text-01": {
       "sourceHash": "e3d09f367d5c102924761d3fba8b00ca50fc9621b5b9c7667822c9fda59a4bfb",
@@ -196,103 +196,103 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0016-text-01": {
       "sourceHash": "05fbaafcf67c8d9777cf6d8d6ceea89bae12d66e763011042428778b3eac5b38",
-      "targetHash": "9dfe528a5830762451146174baac56137ce5aa086df2469a80711eb9508d8029",
-      "machineHash": "9dfe528a5830762451146174baac56137ce5aa086df2469a80711eb9508d8029",
-      "machineText": "Pilihan Anda disimpan di `wails.yaml` sebagai `formats:` pada setiap sistem. Paket yang alatnya tidak tersedia akan menampilkan tombol peringatan, seperti **Memerlukan NSIS**, di samping sakelarnya.",
+      "targetHash": "dd9445c7cc6023cf3f07164d6c3b12e752a1ab5e65d4e2999ddd65eea40af7df",
+      "machineHash": "dd9445c7cc6023cf3f07164d6c3b12e752a1ab5e65d4e2999ddd65eea40af7df",
+      "machineText": "Pilihan Anda disimpan di `wails.yaml` sebagai `formats:` di bawah setiap sistem. Paket yang alatnya tidak tersedia akan menampilkan tombol peringatan, seperti **Memerlukan NSIS**, di sebelah tombol alihnya.",
       "status": "machine-translated",
       "sourcePreview": "Your choices are saved in `wails.yaml`, as `formats:` under each system. A package whose tool is mis…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:39Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0017-text-01": {
       "sourceHash": "4146315047e2db5a35e2355a80ba19094754e1df54bbefd67d3e8f9cb544ca4a",
-      "targetHash": "1db433aa11a865b406a271006a5b3b4f5503694ffa6fee691bdcb21004b2a25d",
-      "machineHash": "1db433aa11a865b406a271006a5b3b4f5503694ffa6fee691bdcb21004b2a25d",
-      "machineText": "**Target lain** di bawah mencantumkan sistem lain beserta jumlah paket yang dibuat untuk masing-masing sistem. Pilih salah satunya untuk menentukan apa yang dibuat dan mengemas aplikasi bagi sistem tersebut dari sini, jika komputer ini mampu melakukannya. **Alat** menjelaskan apa yang diperlukan untuk melakukan build bagi sistem lain, seperti Docker atau Podman.",
+      "targetHash": "be38c5098676cf2b9c36745b79ec40370dfb56acd7d2a5da9f43de83a325b32c",
+      "machineHash": "be38c5098676cf2b9c36745b79ec40370dfb56acd7d2a5da9f43de83a325b32c",
+      "machineText": "**Target lain** di bawahnya mencantumkan sistem lain beserta jumlah paket yang dibuat oleh masing-masing sistem. Pilih salah satunya untuk menentukan apa yang akan dibuat dan menjalankan Package untuk sistem tersebut dari sini, jika komputer ini mampu melakukannya. **Alat** menjelaskan apa yang diperlukan untuk melakukan build bagi sistem lain, seperti Docker atau Podman.",
       "status": "machine-translated",
       "sourcePreview": "**Other targets**, below, lists the other systems, each with how many packages it makes. Choose one …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0018-heading-01": {
       "sourceHash": "0e6330b40396867f8782eb3e541afe9d7872ffbc147eae4232023769cc58dc93",
-      "targetHash": "cbd3acf5f4e55ca8273792bb421081e4905ffeb48768a4e0d094dabe4bc09f5a",
-      "machineHash": "cbd3acf5f4e55ca8273792bb421081e4905ffeb48768a4e0d094dabe4bc09f5a",
-      "machineText": "Tanda tangani",
+      "targetHash": "f712b2400509b9a3e7b8adb97047fc10a05ce08fef8fdf0156b1d9d0f4443cd7",
+      "machineHash": "f712b2400509b9a3e7b8adb97047fc10a05ce08fef8fdf0156b1d9d0f4443cd7",
+      "machineText": "Tandatangani",
       "status": "machine-translated",
       "sourcePreview": "Sign it",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0019-text-01": {
       "sourceHash": "b8a415acdbbe674b51062845a4fee4b308d1e37e4223fb88f102d06bc6645cab",
-      "targetHash": "6a454f790121aea15a5bcfa42ab82c595d449598cc8aa8f57cd8c3a0d03ffd8f",
-      "machineHash": "6a454f790121aea15a5bcfa42ab82c595d449598cc8aa8f57cd8c3a0d03ffd8f",
-      "machineText": "Aktifkan **Tanda tangani** untuk menandatangani apa yang dibuat oleh Package agar dapat dibuka di komputer orang lain tanpa peringatan. Di sampingnya, sebuah catatan menjelaskan cakupannya, seperti \"Ditandatangani dan dinotarisasi\" atau \"Tidak ditandatangani\". Penandatanganan memerlukan konfigurasi terlebih dahulu:",
+      "targetHash": "27baed3651e778a6418dc636c317a0fbc2ee1bcbb03cdf5680ff70678c07faec",
+      "machineHash": "27baed3651e778a6418dc636c317a0fbc2ee1bcbb03cdf5680ff70678c07faec",
+      "machineText": "Aktifkan **Tandatangani** untuk menandatangani hasil yang dibuat Package agar dapat dibuka di komputer orang lain tanpa peringatan. Catatan di sebelahnya menjelaskan cakupan proses tersebut, misalnya \"Ditandatangani dan dinotariskan\" atau \"Tidak ditandatangani\". Penandatanganan memerlukan pengaturan berikut terlebih dahulu:",
       "status": "machine-translated",
       "sourcePreview": "Turn on **Sign** to sign what Package makes, so that it opens on someone else's computer without a w…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0020-text-01": {
       "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
-      "targetHash": "3e021b9fdc96d9db962d8cc6240641e0e3fc7f0eff3e91daf24ed288417a330e",
-      "machineHash": "3e021b9fdc96d9db962d8cc6240641e0e3fc7f0eff3e91daf24ed288417a330e",
-      "machineText": "**Identitas penandatanganan** atau **file sertifikat** (`.p12`), di bagian **Penandatanganan** dalam pengaturan macOS. Tanpa keduanya, aplikasi ditandatangani secara ad hoc, hanya untuk Mac ini. Dengan **profil Keychain** dari `xcrun notarytool store-credentials`, atau kunci API App Store Connect beserta ID dan ID penerbitnya, Package juga menotarisasi aplikasi tersebut.",
+      "targetHash": "ca081810f3ca5db3ac1e604571ea01e1cb3658cfa7d74f41d8c59e7b96dfb636",
+      "machineHash": "ca081810f3ca5db3ac1e604571ea01e1cb3658cfa7d74f41d8c59e7b96dfb636",
+      "machineText": "Sebuah **Identitas penandatanganan** atau **File sertifikat** (`.p12`), di bawah **Penandatanganan** dalam pengaturan macOS. Tanpa keduanya, aplikasi ditandatangani secara ad hoc dan hanya berlaku untuk Mac ini. Dengan **Profil Keychain** dari `xcrun notarytool store-credentials`, atau kunci API App Store Connect beserta ID kunci dan ID penerbitnya, Package juga menotariskannya.",
       "status": "machine-translated",
       "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:44Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",
-      "targetHash": "0fc5f2c0ede0367458721d83b6fffc980bf8912d9f1c907492813be280d6fdf9",
-      "machineHash": "0fc5f2c0ede0367458721d83b6fffc980bf8912d9f1c907492813be280d6fdf9",
-      "machineText": "Sebuah **Berkas sertifikat** (`.pfx`) atau **Thumbprint sertifikat**, di bawah **Penandatanganan** dalam pengaturan Windows. Thumbprint memerlukan SignTool. **Server stempel waktu** adalah `http://timestamp.digicert.com` kecuali jika Anda menetapkan server lain.",
+      "targetHash": "62ad8b7d171ed33d2b6e61bbbd0e9e8a6873e62336135b04bba951d755a968f1",
+      "machineHash": "62ad8b7d171ed33d2b6e61bbbd0e9e8a6873e62336135b04bba951d755a968f1",
+      "machineText": "Sebuah **File sertifikat** (`.pfx`) atau **Sidik jari sertifikat**, di bawah **Penandatanganan** dalam pengaturan Windows. Sidik jari memerlukan SignTool. **Server stempel waktu** adalah `http://timestamp.digicert.com` kecuali Anda menetapkan server lain.",
       "status": "machine-translated",
       "sourcePreview": "A **Certificate file** (`.pfx`) or a **Certificate thumbprint**, under **Signing** in the Windows se…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0022-text-01": {
       "sourceHash": "6340bab4139cc9381fc4c98ab1ea164425ca78bc27b11f9f48d8104868f2ab4c",
-      "targetHash": "0c8e63f0422019e010c7b5ace3cc15c5f27cacae57ff2e5729dd64d04ac53487",
-      "machineHash": "0c8e63f0422019e010c7b5ace3cc15c5f27cacae57ff2e5729dd64d04ac53487",
-      "machineText": "Sebuah **Berkas kunci PGP**, di bawah **Penandatanganan** dalam pengaturan Linux. AppImage maupun paket Void tidak dapat ditandatangani, jadi nonaktifkan keduanya untuk menandatangani paket lainnya.",
+      "targetHash": "b1c5d354cda6b8438ceefc88fb5d63600829d649e0588d444ceef15b7efb0622",
+      "machineHash": "b1c5d354cda6b8438ceefc88fb5d63600829d649e0588d444ceef15b7efb0622",
+      "machineText": "Sebuah **File kunci PGP**, di bawah **Penandatanganan** dalam pengaturan Linux. AppImage dan paket Void tidak dapat ditandatangani, jadi nonaktifkan keduanya untuk menandatangani paket lainnya.",
       "status": "machine-translated",
       "sourcePreview": "A **PGP key file**, under **Signing** in the Linux settings. Nothing signs an AppImage or a Void pac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0023-text-01": {
       "sourceHash": "8d85b03561da57a107d1ba9d40acf5ba9107014dc675674d808eb8e4d8cd836d",
-      "targetHash": "e5f8f5c82246bccbde3cc4ab797373198597edf6b5d4612f70824a05d3bd1251",
-      "machineHash": "e5f8f5c82246bccbde3cc4ab797373198597edf6b5d4612f70824a05d3bd1251",
-      "machineText": "Fitur Tanda tangani menulis profil bernama `signed` ke `wails.yaml`, dan saat fitur tersebut aktif, Package adalah `wails3 build signed`. Jika `wails.yaml` sudah memiliki profil dengan nama tersebut yang tidak ditulis oleh fitur Tanda tangani, ganti namanya terlebih dahulu.",
+      "targetHash": "b3a5276c908c7cd7ebf73188e2e48caaa9de5a67a71234b7cdf1a49bd1781dbe",
+      "machineHash": "b3a5276c908c7cd7ebf73188e2e48caaa9de5a67a71234b7cdf1a49bd1781dbe",
+      "machineText": "Tandatangani menulis profil bernama `signed` ke `wails.yaml`, dan saat fitur ini aktif, Package adalah `wails3 build signed`. Jika `wails.yaml` sudah memiliki profil dengan nama tersebut yang bukan ditulis oleh Tandatangani, ganti namanya terlebih dahulu.",
       "status": "machine-translated",
       "sourcePreview": "Sign writes a profile called `signed` to `wails.yaml`, and with it on, Package is `wails3 build sign…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0024-heading-01": {
       "sourceHash": "39063ae1f52d0b918d858931255448ad26024323ec1212a54c596bbe66e71a98",
@@ -304,19 +304,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0025-text-01": {
       "sourceHash": "7294c391fbcb50a3b692c8c5f1e0d7b33e0ec5a98740e80ac8d43ff2d387a22e",
-      "targetHash": "6f87f68cd407ae26d314c2cd0a719b64172510151cedae4ef9223ed803d1ab3b",
-      "machineHash": "6f87f68cd407ae26d314c2cd0a719b64172510151cedae4ef9223ed803d1ab3b",
-      "machineText": "**\u003e** di samping paket, atau sistem di bawah **Target lain**, membuka pengaturannya di panel **Target**, yang menggantikan Pipeline dan Console sampai Anda menutupnya. Tab-tabnya adalah **macOS**, **Windows**, **Linux**, **Default**, dan **Alat**.",
+      "targetHash": "abf8f5d813d18b7c03e4ee8fcc7f6673283486ecb9fc537e32d376b8789f94d1",
+      "machineHash": "abf8f5d813d18b7c03e4ee8fcc7f6673283486ecb9fc537e32d376b8789f94d1",
+      "machineText": "**\u003e** di sebelah paket, atau sistem di bawah **Target lain**, membuka pengaturannya di panel **Target**, yang menggantikan Pipeline dan Console hingga Anda menutupnya. Tabnya adalah **macOS**, **Windows**, **Linux**, **Default**, dan **Alat**.",
       "status": "machine-translated",
       "sourcePreview": "The **\u003e** beside a package, or a system under **Other targets**, opens its settings in the **Targets…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0026-text-01": {
       "sourceHash": "28d493dc761fd8f65654b1262c448456cf9f4aa9346fca27c5df2222b40af766",
@@ -328,7 +328,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0027-text-01": {
       "sourceHash": "8813b44f13061635a0bb60e4275ecccf4878a3fd9c794f8af03da5be1dc602df",
@@ -340,7 +340,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0028-text-01": {
       "sourceHash": "871ad503b30b9f08ea5871a0c841d2090e5cb6ee5a4bfecb508a90d81f2d7278",
@@ -352,19 +352,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0029-text-01": {
       "sourceHash": "07a0aa44e270e4c94b940dd631c77cdab53621d8d26a67d02c25cdd227cbc0eb",
-      "targetHash": "4b21c2b3b1b9ba705a237356ad021a4fc9b0db07d8179465619da0904f590a87",
-      "machineHash": "4b21c2b3b1b9ba705a237356ad021a4fc9b0db07d8179465619da0904f590a87",
-      "machineText": "**Penginstal**: **Instal untuk** semua orang atau hanya orang yang menginstal, **Bahasa**, **Pintasan**, **Kompresi**, **Folder instalasi**, **Berkas lisensi**, dan, untuk aplikasi dengan tampilan web, apakah akan menginstal **WebView2** jika belum tersedia. **Skrip penginstal** buatan Anda sendiri akan menggantikan skrip bawaan.",
+      "targetHash": "b011ef344b51283227c0806a072103a72be3cb71cb4334cca82aa0d43eaa8907",
+      "machineHash": "b011ef344b51283227c0806a072103a72be3cb71cb4334cca82aa0d43eaa8907",
+      "machineText": "**Penginstal**: **Instal untuk** semua orang atau hanya orang yang melakukan instalasi, **Bahasa**, **Pintasan**, **Kompresi**, **Folder instalasi**, **File lisensi**, serta, untuk aplikasi dengan tampilan web, apakah **WebView2** akan diinstal jika belum tersedia. **Skrip penginstal** buatan Anda sendiri menggantikan skrip bawaan.",
       "status": "machine-translated",
       "sourcePreview": "**Installer**: **Install for** everyone or just the person installing, the **Language**, the **Short…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0030-text-01": {
       "sourceHash": "e7dd6111d069341bc6a2b46e7a271405c67fbddab5e25f40f73744dd882116fd",
@@ -376,7 +376,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0031-text-01": {
       "sourceHash": "0c32aaddce0144c8bb189afcf95038b43eb483f3e56031bbe5773fea5aefdc79",
@@ -388,43 +388,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0032-text-01": {
       "sourceHash": "a84d3c5d97b5f1305d97d0a0a2a99cc31c882afcc2a8d2288d04a9f0a2f0e7cc",
-      "targetHash": "6be261097d096f591b8fab5742a0234d8c79f51e79f00fcad337c66a2b9738ec",
-      "machineHash": "6be261097d096f591b8fab5742a0234d8c79f51e79f00fcad337c66a2b9738ec",
-      "machineText": "**Semua paket**: **Pemelihara**, dalam format `Name \u003cemail\u003e`.",
+      "targetHash": "cca99316351c419d0023d5152de4cbd9dda1f3fa9a498fb10733918c5fa38b82",
+      "machineHash": "cca99316351c419d0023d5152de4cbd9dda1f3fa9a498fb10733918c5fa38b82",
+      "machineText": "**Semua paket**: **Pemelihara**, sebagai `Name \u003cemail\u003e`.",
       "status": "machine-translated",
       "sourcePreview": "**All packages**: the **Maintainer**, as `Name \u003cemail\u003e`.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0033-text-01": {
       "sourceHash": "18accd116e6f22feb9c0eb1cebc5cb486c586f20f338889d8d0ea65b11485b2d",
-      "targetHash": "73a26f238a28a4a5d48da62e80ccc0ca2f3f97c8420145c44fca03f85eab3ec1",
-      "machineHash": "73a26f238a28a4a5d48da62e80ccc0ca2f3f97c8420145c44fca03f85eab3ec1",
-      "machineText": "**Dependensi** setiap paket, serta **Bagian** milik `.deb`.",
+      "targetHash": "5c6344e163e5081c776d99032735fe6ca64d835bd01b51e8e522e1e8f4766323",
+      "machineHash": "5c6344e163e5081c776d99032735fe6ca64d835bd01b51e8e522e1e8f4766323",
+      "machineText": "**Dependensi** setiap paket, dan **Bagian** milik sebuah `.deb`.",
       "status": "machine-translated",
       "sourcePreview": "Each package's **Dependencies**, and a `.deb`'s **Section**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0034-text-01": {
       "sourceHash": "03e31dcb9aa9df23f1905b411d660955e1b524ff37dab7aff439008f4951cd90",
-      "targetHash": "c581d11953de328daa57ccd9f8a5ee67b4c0b1630d1d6fe38a818a46b7f03583",
-      "machineHash": "c581d11953de328daa57ccd9f8a5ee67b4c0b1630d1d6fe38a818a46b7f03583",
-      "machineText": "**AppImage**: **Kategori**, **GTK** 3 atau 4, **Informasi pembaruan**, dan\n  **File checksum**.",
+      "targetHash": "63b92f093a0a40629533815adb299a60961d6e7a0361971b19a72d9c65c2e83e",
+      "machineHash": "63b92f093a0a40629533815adb299a60961d6e7a0361971b19a72d9c65c2e83e",
+      "machineText": "**AppImage**: **Kategori**, **GTK** 3 atau 4, **Informasi pembaruan**, dan\n  **File checksum**-nya.",
       "status": "machine-translated",
       "sourcePreview": "**AppImage**: its **Categories**, **GTK** 3 or 4, **Update information** and a **Checksum file**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0035-text-01": {
       "sourceHash": "0c32aaddce0144c8bb189afcf95038b43eb483f3e56031bbe5773fea5aefdc79",
@@ -436,21 +436,81 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0036-text-01": {
       "sourceHash": "4e4bf064c8834bc6cd4b76dc9b59a328f77c53f1fb7c1c3d20bcd233ed2b3cc1",
-      "targetHash": "53d0a6e68003c59bc6fee7040d1c9d1fa2322bed24916497888ed269c986e189",
-      "machineHash": "53d0a6e68003c59bc6fee7040d1c9d1fa2322bed24916497888ed269c986e189",
-      "machineText": "Suatu pengaturan berasal dari `wails.yaml` proyek, atau dari default Anda sendiri, atau dari\nnilai bawaan, dan labelnya menunjukkan sumbernya. Arahkan penunjuk ke pengaturan untuk menetapkannya dalam\nproyek ini, mengembalikannya ke default, atau memilih **Simpan sebagai default Anda untuk semua proyek**. Tab\n**Default** mencantumkan default Anda, yang disimpan di `~/.config/wails/defaults.yaml` pada setiap\nsistem, atau di bawah `$XDG_CONFIG_HOME` jika nilai tersebut ditetapkan.",
+      "targetHash": "81db72ba4cce8de5838cc361cb787450fc61e0a44cc19fa6de2cb03c4404a7d4",
+      "machineHash": "81db72ba4cce8de5838cc361cb787450fc61e0a44cc19fa6de2cb03c4404a7d4",
+      "machineText": "Pengaturan berasal dari `wails.yaml` proyek, atau jika tidak ada, dari nilai default Anda sendiri, atau jika masih tidak ada,\ndari nilai bawaan. Labelnya menunjukkan sumber yang digunakan. Arahkan penunjuk ke pengaturan untuk menetapkannya dalam\nproyek ini, kembali ke nilai default, atau **Simpan sebagai nilai default Anda untuk semua proyek**. Tab\n**Nilai default** mencantumkan nilai default Anda, yang disimpan di `~/.config/wails/defaults.yaml` pada setiap\nsistem, atau di bawah `$XDG_CONFIG_HOME` jika opsi tersebut ditetapkan.",
       "status": "machine-translated",
       "sourcePreview": "A setting comes from the project's `wails.yaml`, or else from your own defaults, or else what is bui…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "b0037-heading-01": {
+      "sourceHash": "578553d2af56fb1dc1a0f3926e5e00cecc1631610e1457a6ba6be385567f0e19",
+      "targetHash": "381b26f865858a8c2244cc9ce33531e02d070b7fce2967397e67d5c9eea7707f",
+      "machineHash": "381b26f865858a8c2244cc9ce33531e02d070b7fce2967397e67d5c9eea7707f",
+      "machineText": "Ponsel dan tablet",
+      "status": "machine-translated",
+      "sourcePreview": "Phones and tablets",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:38Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "a37c9979d51f238a1237aff3d35622a27378e908b1216d6b13a0d8102823fc01",
+      "targetHash": "1dd8475a6fbb7a1789b25a4a8dbe2df5f07a945b43ede4d2d61ef1625cbf8e68",
+      "machineHash": "1dd8475a6fbb7a1789b25a4a8dbe2df5f07a945b43ede4d2d61ef1625cbf8e68",
+      "machineText": "**Target lain** juga mencantumkan iOS dan Android. Pilih salah satunya. Jika proyek belum dapat di-build\nuntuk target tersebut, **Tambahkan iOS** atau **Tambahkan Android** akan menambahkannya. Tindakan ini hanya menulis target ke\n`wails.yaml`: tampilan dan kode Go Anda tetap seperti semula, sedangkan Wake membuat proyek ponsel\ndi bawah `.wails` setiap kali melakukan build. Proyek yang di-build dengan Taskfile harus\nberalih ke Wake terlebih dahulu.",
+      "status": "machine-translated",
+      "sourcePreview": "**Other targets** lists iOS and Android too. Choose one, and if the project does not build for it ye…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:38Z"
+    },
+    "b0039-text-01": {
+      "sourceHash": "319729792fa395e9314a38df6939c7706943d91a0d96655c1876f125011aff52",
+      "targetHash": "4ae646b99906ef0c347c3784e6f80bf56def132850729e6533c77d21a1b15183",
+      "machineHash": "4ae646b99906ef0c347c3784e6f80bf56def132850729e6533c77d21a1b15183",
+      "machineText": "**iOS** di-build pada Mac dengan Xcode. Di Windows atau Linux, Anda tetap dapat menambahkan dan\n  menyiapkannya, lalu melakukan build pada Mac. **Build untuk Simulator** membuat aplikasi untuk iOS Simulator dan\n  tidak memerlukan akun Apple. **Paketkan untuk iOS** membuat `.ipa` untuk perangkat atau App Store,\n  serta memerlukan **Identitas penandatanganan** dan **Profil penyediaan**.",
+      "status": "machine-translated",
+      "sourcePreview": "**iOS** is built on a Mac with Xcode. On Windows or Linux you can still add it and set it up, then b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:38Z"
+    },
+    "b0040-text-01": {
+      "sourceHash": "820d0f1730b56981b7f1659d42d9317404d396a5281e5c72f38ca0dad86393d5",
+      "targetHash": "7041a670f2ed2b675d190a05893db272141d4c5dab77b8591eb6fecea1aeb121",
+      "machineHash": "7041a670f2ed2b675d190a05893db272141d4c5dab77b8591eb6fecea1aeb121",
+      "machineText": "**Android** memerlukan Java, Android SDK, dan Android NDK. Tab **Alat** menunjukkan cara menginstal masing-masing komponen. **Paketkan untuk Android** membuat paket\nyang tidak ditandatangani sehingga Play Console menolaknya. **Paketkan dan tandatangani** membuat paket yang ditandatangani,\nserta memerlukan **Keystore**, **Alias kunci**, dan **Variabel kata sandi**: nama\nvariabel lingkungan yang menyimpan kata sandi dan ditetapkan sebelum Anda memulai Constructor.",
+      "status": "machine-translated",
+      "sourcePreview": "**Android** needs Java, the Android SDK and the Android NDK, and the **Tools** tab shows how to inst…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:38Z"
+    },
+    "b0041-text-01": {
+      "sourceHash": "c4cf9766e015dcffd10cc8144c294024c16373adddcc2ad4a0ec028d01c35a61",
+      "targetHash": "734f86a29173d14531545087d756e1d946b4fce98c9c0d5bad1bb41950b850e3",
+      "machineHash": "734f86a29173d14531545087d756e1d946b4fce98c9c0d5bad1bb41950b850e3",
+      "machineText": "Halaman ponsel menyebutkan setiap alat yang belum tersedia serta hasil dari setiap build yang ditampilkan di Pipeline.\n[Ponsel dan tablet](/experimental/fluidui/mobile/) membahas alat serta cara menjalankan aplikasi pada\nsimulator, emulator, atau perangkat.",
+      "status": "machine-translated",
+      "sourcePreview": "A phone's page names any tool it lacks, and what each build makes appears in the Pipeline. [Phones a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:38Z"
+    },
+    "b0042-heading-01": {
       "sourceHash": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
       "targetHash": "eb7ecbf36c9a465749460826b405ceba59d0bb0f5d337879e163213553b2a9f7",
       "machineHash": "eb7ecbf36c9a465749460826b405ceba59d0bb0f5d337879e163213553b2a9f7",
@@ -460,21 +520,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
-    "b0038-text-01": {
+    "b0043-text-01": {
       "sourceHash": "876677841e445e818610309cae7b4fd26c4abbf330f3d3237ef2118fbdf6b1be",
-      "targetHash": "8ccd65f1ac1fa001d9cae57aaeb518c7b901c27365cb55fcd9c679398c6c5630",
-      "machineHash": "8ccd65f1ac1fa001d9cae57aaeb518c7b901c27365cb55fcd9c679398c6c5630",
-      "machineText": "Tab **Alat** menunjukkan apa saja yang terinstal di komputer ini. Hanya Go yang wajib tersedia:\nyang lain hanya diperlukan untuk paket dan target yang menyebutkannya, seperti NSIS, Docker\natau Podman, Xcode, atau SignTool. Alat yang belum tersedia memiliki opsi **Cara menginstal** beserta perintah untuk\nsistem Anda, dan **Periksa lagi** akan memeriksanya kembali setelah Anda menginstalnya.",
+      "targetHash": "14cd0e64b5d64dfb82871dea0edd76bedc50c6f1b5fd99a450fcb94086ff3c89",
+      "machineHash": "14cd0e64b5d64dfb82871dea0edd76bedc50c6f1b5fd99a450fcb94086ff3c89",
+      "machineText": "Tab **Alat** menunjukkan apa saja yang terinstal di komputer ini. Hanya Go yang wajib tersedia:\nyang lain hanya diperlukan untuk paket dan target yang menyebutkannya, seperti NSIS, Docker\natau Podman, Xcode, atau SignTool. Alat yang belum tersedia memiliki opsi **Cara menginstal** beserta perintah untuk\nsistem Anda. Setelah menginstalnya, **Periksa lagi** akan melakukan pemeriksaan ulang.",
       "status": "machine-translated",
       "sourcePreview": "The **Tools** tab says what is installed on this computer. Go is the only one you must have: the res…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
-    "b0039-heading-01": {
+    "b0044-heading-01": {
       "sourceHash": "3204b046f036f101604d61f82a08d52ff1e74fb895cb78d1a10017d1c515a495",
       "targetHash": "37e1c775f452d695697b6e3389169e4109236f420f9ece420af0d5e7bb9b1533",
       "machineHash": "37e1c775f452d695697b6e3389169e4109236f420f9ece420af0d5e7bb9b1533",
@@ -484,33 +544,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
-    "b0040-text-01": {
+    "b0045-text-01": {
       "sourceHash": "5c04cb74ac36cf4bc0cec5fac80fb5406984665f30180e5a2996fddaf56427ae",
-      "targetHash": "85774a298f2dfe04e5ba8770118bae4cf15d650a4208fab2e9cb60bd24cb32c6",
-      "machineHash": "85774a298f2dfe04e5ba8770118bae4cf15d650a4208fab2e9cb60bd24cb32c6",
-      "machineText": "**Pipeline** menggambarkan langkah-langkah Build dan Package sebelum dijalankan berdasarkan rencana\ndari [Wake](/experimental/wake/), sistem build: tampilan, ikon, kompilasi,\npenandatanganan, dan setiap paket. Saat dijalankan, setiap langkah menyala, lalu menunjukkan durasinya,\natau \"Sudah mutakhir\" jika tidak ada yang berubah. Klik langkah yang telah selesai untuk melihat hasilnya, atau langkah\nyang gagal untuk melihat penyebabnya di Console. Seret untuk menggeser tampilan. Gunakan roda tetikus, gestur cubit, atau\nCtrl-scroll untuk memperbesar atau memperkecil tampilan.",
+      "targetHash": "57a823322eb40ed1bb49071bb61f564e50b8f6dc47bf19357d2b5ed517cb3b37",
+      "machineHash": "57a823322eb40ed1bb49071bb61f564e50b8f6dc47bf19357d2b5ed517cb3b37",
+      "machineText": "**Pipeline** menggambarkan langkah-langkah Build dan Package sebelum dijalankan berdasarkan rencana\ndari [Wake](/experimental/wake/), yaitu sistem build: tampilan, ikon, kompilasi,\npenandatanganan, dan setiap paket. Saat dijalankan, setiap langkah menyala, lalu menunjukkan durasi pengerjaannya,\natau \"Terkini\" jika tidak ada perubahan. Klik langkah yang telah selesai untuk melihat hasilnya, atau langkah\nyang gagal untuk melihat penyebabnya di Console. Seret untuk menjelajahinya. Gunakan roda tetikus, gestur cubit, atau\nCtrl-gulir untuk memperbesar atau memperkecil.",
       "status": "machine-translated",
       "sourcePreview": "The **Pipeline** draws the steps of Build and Package before they run, from the plan of [Wake](/expe…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
-    "b0041-text-01": {
+    "b0046-text-01": {
       "sourceHash": "489fddaa3af0b443b3700df31327d44f68b28741ed52e452cb9973ac237392ff",
-      "targetHash": "6e99d6246f3129f443c0d27263613836387091e77b7d6a45861c9eceac1b6dd9",
-      "machineHash": "6e99d6246f3129f443c0d27263613836387091e77b7d6a45861c9eceac1b6dd9",
-      "machineText": "Proyek yang dibuat sebelum Wake dibangun menggunakan Taskfile. Tahap Deploy-nya berfungsi, tetapi beberapa pengaturan diredupkan, dan Sign menampilkan \"Khusus Wake\". `wails3 migrate` belum dapat memigrasikan proyek seperti itu. Jadi, untuk memindahkannya ke Wake, buat proyek baru dengan `wails3 init` lalu salin `main.go`, `views/`, dan gambar Anda ke dalamnya, seperti dijelaskan dalam [Batasan yang diketahui](/experimental/fluidui/what-to-expect/).",
+      "targetHash": "5ecbb631371b623fa31136d596df94e4742d0d6c89ed73bfb19cc86495de896f",
+      "machineHash": "5ecbb631371b623fa31136d596df94e4742d0d6c89ed73bfb19cc86495de896f",
+      "machineText": "Proyek yang dibuat sebelum Wake di-build dengan Taskfile. Tahap Deploy-nya berfungsi, tetapi beberapa\npengaturan diredupkan dan Sign menampilkan \"Hanya Wake\". `wails3 migrate` belum dapat memigrasikan proyek\nseperti ini. Jadi, untuk memindahkannya ke Wake, buat proyek baru dengan `wails3 init`, lalu salin\n`main.go`, `views/`, dan gambar Anda ke dalamnya, seperti yang dijelaskan dalam [Batasan yang diketahui](/experimental/fluidui/what-to-expect/).",
       "status": "machine-translated",
       "sourcePreview": "A project made before Wake builds with a Taskfile. Its Deploy stage works, but some settings are dim…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:39Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
-    "b0042-text-01": {
+    "b0047-text-01": {
       "sourceHash": "0b26a5c94f5af787ec3b1814cebe986991816adaf34df61023c7cdacf472e943",
       "targetHash": "27d2072d9ebe2159621601df1f1e4b1d1e16720ff0ef661587be668c520a610f",
       "machineHash": "27d2072d9ebe2159621601df1f1e4b1d1e16720ff0ef661587be668c520a610f",
@@ -520,31 +580,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "fm-description": {
       "sourceHash": "b9d1f71a6f62f8441e6ea52709a5e1af70ee4b89bd0052e270f75981e375c8f5",
-      "targetHash": "319e4ab4cb035d0b4a8131d0329d6b914bf58b477d8df60121ee70821e5bad15",
-      "machineHash": "319e4ab4cb035d0b4a8131d0329d6b914bf58b477d8df60121ee70821e5bad15",
-      "machineText": "Beri nama aplikasi Anda, pilih apa yang dibuat oleh Package untuk setiap sistem, tanda tangani, lalu pantau proses build di Pipeline, dari tahap Deploy milik Constructor.",
+      "targetHash": "1c4be8ad8a54d839a50bc439c2b9a13020a636431d84184c3873208f68dc5dc6",
+      "machineHash": "1c4be8ad8a54d839a50bc439c2b9a13020a636431d84184c3873208f68dc5dc6",
+      "machineText": "Beri nama aplikasi Anda, pilih hasil yang dibuat Package untuk setiap sistem, tandatangani, lalu ikuti proses build di Pipeline dari tahap Deploy pada Constructor.",
       "status": "machine-translated",
       "sourcePreview": "Name your application, choose what Package makes for each system, sign it, and follow the build in t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "fm-title": {
       "sourceHash": "a5101b8ee7dc81c7cc077b7349fded33f5df09f7920fb30f8509f5dcd06e23ef",
-      "targetHash": "8dba698ed759f524209ebf9d47b569ccbb954ada252c7416ae0157a9a0c7ed59",
-      "machineHash": "8dba698ed759f524209ebf9d47b569ccbb954ada252c7416ae0157a9a0c7ed59",
-      "machineText": "Build, kemas, dan tanda tangani",
+      "targetHash": "27f1c6aaf734d8425f82fba5bdfe81b8870de60d8716e84697ff0c0fdff711ad",
+      "machineHash": "27f1c6aaf734d8425f82fba5bdfe81b8870de60d8716e84697ff0c0fdff711ad",
+      "machineText": "Build, kemas, dan tandatangani",
       "status": "machine-translated",
       "sourcePreview": "Build, package and sign",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0002-label-002": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -556,7 +616,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0002-label-003": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -568,7 +628,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0002-label-004": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -580,7 +640,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0003-label-005": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -592,7 +652,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0003-label-006": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -604,7 +664,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0003-label-007": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -616,7 +676,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0004-label-008": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -628,7 +688,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0004-label-009": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -640,7 +700,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     },
     "tab0004-label-010": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -652,7 +712,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:38Z"
     }
   }
 }

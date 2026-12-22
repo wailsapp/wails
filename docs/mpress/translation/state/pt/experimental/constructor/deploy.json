@@ -8,27 +8,27 @@
   "segments": {
     "a0001-alt-01": {
       "sourceHash": "080a1f4a2d89ac89b1233b74085907cf678dbacc262ec630b78cd2ef9a1904f4",
-      "targetHash": "9e54a785c6f69a3a1e5b322171f2c520b059ccd2526759603c1a904292b2e5b0",
-      "machineHash": "9e54a785c6f69a3a1e5b322171f2c520b059ccd2526759603c1a904292b2e5b0",
-      "machineText": "Deploy: à esquerda, a identidade do aplicativo e o que o Package cria, com Build e Package na parte inferior; à direita, o Pipeline, desde as visualizações, passando pela compilação, até cada pacote Linux",
+      "targetHash": "98b738e19e1124770358bde6c5a7349d901cb2fbea99d9feb6219b1606676d97",
+      "machineHash": "98b738e19e1124770358bde6c5a7349d901cb2fbea99d9feb6219b1606676d97",
+      "machineText": "Implantar: à esquerda, a identidade do aplicativo e o que Empacotar cria, com Compilar e Empacotar na parte inferior; à direita, o Pipeline, desde as visualizações, passando pela compilação, até cada pacote Linux",
       "status": "machine-translated",
       "sourcePreview": "Deploy: the application's identity and what Package makes on the left, with Build and Package at its…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0001-text-01": {
       "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
-      "targetHash": "e4180f4dd03238339e0e66db99325158e7f45ed2be1a0f3a1375a7cc3c025e90",
-      "machineHash": "e4180f4dd03238339e0e66db99325158e7f45ed2be1a0f3a1375a7cc3c025e90",
-      "machineText": "O estágio **Implantar** transforma seu projeto em algo que pode ser entregue a alguém. O painel à esquerda informa o nome do aplicativo e o que deve ser gerado. **Compilar** e **Empacotar** ficam na parte inferior, e o **Pipeline** à direita acompanha cada etapa durante a execução.",
+      "targetHash": "b703f636f948622a8eb5747e81ed1a440de66af641bcb0e0d20963d781b1ab31",
+      "machineHash": "b703f636f948622a8eb5747e81ed1a440de66af641bcb0e0d20963d781b1ab31",
+      "machineText": "O estágio **Implantar** transforma seu projeto em algo que pode ser entregue a alguém. O painel à esquerda mostra o nome do aplicativo e o que será criado. **Compilar** e **Empacotar** ficam na parte inferior, e o **Pipeline** à direita acompanha cada etapa durante a execução.",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:45Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -40,127 +40,127 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0003-text-01": {
       "sourceHash": "786498452b20af926d64ab0f4b00adf192cc172803eb6901f28bb8eaf4235b9c",
-      "targetHash": "0c84e40805ace5e9be40f0a5703e8d4efcedf3f0bce4374d0e4289ad649e1721",
-      "machineHash": "0c84e40805ace5e9be40f0a5703e8d4efcedf3f0bce4374d0e4289ad649e1721",
-      "machineText": "Na parte superior do painel Deploy fica a identidade do aplicativo: **Nome do produto**, **Empresa**, **ID do aplicativo**, **Versão** e, em **Detalhes**, uma **Descrição**. Cada item é salvo em `wails.yaml`, sob `project:`, quando você sai do campo. Renomear o produto também renomeia qualquer janela cujo título seja o nome anterior.",
+      "targetHash": "f3b23bac97898d6a0b92ad07d00674e453635fdc7927547d50f2cc9535f80011",
+      "machineHash": "f3b23bac97898d6a0b92ad07d00674e453635fdc7927547d50f2cc9535f80011",
+      "machineText": "A parte superior do painel Implantar contém a identidade do aplicativo: **Nome do produto**, **Empresa**, **ID do aplicativo**, **Versão** e, em **Detalhes**, uma **Descrição**. Cada valor é salvo em `wails.yaml`, sob `project:`, quando você sai do campo. Renomear o produto também renomeia qualquer janela cujo título era o nome anterior.",
       "status": "machine-translated",
       "sourcePreview": "The top of the Deploy panel is the application's identity: **Product name**, **Company**, **Applicat…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0004-text-01": {
       "sourceHash": "3d38b42c58eae40ab529721b0ffbbd8b2bc9166d52e99718c57dd6214a0188ed",
-      "targetHash": "b7f70f927458e1e938af04a0f7bd5adf0219ad5c6dbc1157811379c712fb2e4c",
-      "machineHash": "b7f70f927458e1e938af04a0f7bd5adf0219ad5c6dbc1157811379c712fb2e4c",
-      "machineText": "O ícone é uma única imagem para todos os sistemas: um PNG ou JPEG quadrado, de preferência com 1024 × 1024, armazenado como `build/appicon.png`. Pressione **Alterar…** para escolher outro. Uma imagem que não seja quadrada é recusada, e uma imagem pequena é aceita com um aviso de que ficará sem nitidez.",
+      "targetHash": "8cac154b6fc770275c763f4c43655eb120bd384e0914744ba95f9cc73d5388ec",
+      "machineHash": "8cac154b6fc770275c763f4c43655eb120bd384e0914744ba95f9cc73d5388ec",
+      "machineText": "O ícone é uma única imagem para todos os sistemas: um PNG ou JPEG quadrado, preferencialmente com 1024 × 1024, armazenado como `build/appicon.png`. Pressione **Alterar…** para escolher outro. Imagens que não sejam quadradas são recusadas; imagens pequenas são aceitas com um aviso de que ficarão pouco nítidas.",
       "status": "machine-translated",
       "sourcePreview": "The icon is one picture for every system: a square PNG or JPEG, 1024 × 1024 at best, kept as `build/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0005-heading-01": {
       "sourceHash": "6b4e735ec43761cf53ad849691d49976c94eec0f0d2fa295e9bd9b955d9eb480",
-      "targetHash": "7e501c960464a6ae9d4022e09dd45034c9c01ca1346830fd158325820de208da",
-      "machineHash": "7e501c960464a6ae9d4022e09dd45034c9c01ca1346830fd158325820de208da",
-      "machineText": "Build e Package",
+      "targetHash": "7e5ba4b3b32cb6568d9f6db5a378b7266f6ce38cc5298d52b94fef760e34310c",
+      "machineHash": "7e5ba4b3b32cb6568d9f6db5a378b7266f6ce38cc5298d52b94fef760e34310c",
+      "machineText": "Compilar e Empacotar",
       "status": "machine-translated",
       "sourcePreview": "Build and Package",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0006-text-01": {
       "sourceHash": "7878d6677ed4d0cddbc678512a61511045ed6ed0819aca98f7d03bdec909514f",
-      "targetHash": "732f926123c4e61ca04d9919f9eeeab39221b5bf6a9ee2797d2623330a9b00dd",
-      "machineHash": "732f926123c4e61ca04d9919f9eeeab39221b5bf6a9ee2797d2623330a9b00dd",
-      "machineText": "**Build** é `wails3 build`: cria o aplicativo para este computador, sem empacotá-lo.",
+      "targetHash": "1114de04c3096999c53015670634fa83950b399f3aeefbde7e23b5c1d158d7b3",
+      "machineHash": "1114de04c3096999c53015670634fa83950b399f3aeefbde7e23b5c1d158d7b3",
+      "machineText": "**Compilar** corresponde a `wails3 build`: o aplicativo para este computador, sem empacotá-lo.",
       "status": "machine-translated",
       "sourcePreview": "**Build** is `wails3 build`: the application for this computer, without packaging it.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0007-text-01": {
       "sourceHash": "913a6a33bf58f953bd7c94012d8cf19ced799aed383a68dde9f4cc70a8b5b17b",
-      "targetHash": "6517fd1b1620a121672c926a5d7981dfe46200bc5099d97e13932afe8a976e75",
-      "machineHash": "6517fd1b1620a121672c926a5d7981dfe46200bc5099d97e13932afe8a976e75",
-      "machineText": "**Package** é `wails3 package`: cria o aplicativo e os pacotes escolhidos em **O Package cria**.",
+      "targetHash": "69f0a70ad39cf7179c606aa1fabc6f72aafed9dc52eb0b6fe011c815daa59fde",
+      "machineHash": "69f0a70ad39cf7179c606aa1fabc6f72aafed9dc52eb0b6fe011c815daa59fde",
+      "machineText": "**Empacotar** corresponde a `wails3 package`: o aplicativo e os pacotes selecionados em **Empacotar cria**.",
       "status": "machine-translated",
       "sourcePreview": "**Package** is `wails3 package`: the application and the packages chosen under **Package makes**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0008-text-01": {
       "sourceHash": "9ddc047cb8ff8d38fe08a6b3f6b204ea6e1e63b5ff9feb08cd650db4a48451d1",
-      "targetHash": "0126be468ff6c131274afb4c6f1378209624006f1932ba618b5d37d98d90ba7b",
-      "machineHash": "0126be468ff6c131274afb4c6f1378209624006f1932ba618b5d37d98d90ba7b",
-      "machineText": "O Console mostra a saída dessas operações, e seu cabeçalho exibe \"Compilado\" ou \"Empacotado\" quando elas terminam, com **Mostrar** para exibir o resultado no gerenciador de arquivos e **Abrir aplicativo compilado** para iniciá-lo. Se algo falhar, o cabeçalho informará o motivo, a etapa que falhou ficará vermelha no Pipeline e as etapas posteriores exibirão \"Bloqueado\".",
+      "targetHash": "652c99fb186e1496aa7e60d4a804fbb67aaee006522c1564fee54fe9d48b80a0",
+      "machineHash": "652c99fb186e1496aa7e60d4a804fbb67aaee006522c1564fee54fe9d48b80a0",
+      "machineText": "O Console mostra a saída dessas operações e, ao término, seu cabeçalho exibe \"Compilado\" ou \"Empacotado\", com **Mostrar** para exibir o resultado no gerenciador de arquivos e **Abrir aplicativo compilado** para iniciá-lo. Se algo falhar, o cabeçalho informa o motivo, a etapa com falha fica vermelha no Pipeline e as etapas posteriores exibem \"Bloqueada\".",
       "status": "machine-translated",
       "sourcePreview": "The Console shows their output, and its headline says \"Built\" or \"Packaged\" when they finish, with *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0009-heading-01": {
       "sourceHash": "b461c5a056d03f68111c6e612898e77774806a930f5ddba0ee3911c6d2df7bd9",
-      "targetHash": "56c3e20c6e707a0577ef478ff61638e9966c7be0a6fa53b81668600d4771fa02",
-      "machineHash": "56c3e20c6e707a0577ef478ff61638e9966c7be0a6fa53b81668600d4771fa02",
-      "machineText": "Escolha o que o Package cria",
+      "targetHash": "9d67ba39c694a22d7e1b5d1ff84e46f52a020078b838d861d263009cd1037385",
+      "machineHash": "9d67ba39c694a22d7e1b5d1ff84e46f52a020078b838d861d263009cd1037385",
+      "machineText": "Escolha o que Empacotar cria",
       "status": "machine-translated",
       "sourcePreview": "Choose what Package makes",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0010-text-01": {
       "sourceHash": "829a69ba09262669c879abcb1c10b65e25a382d3773be175c4dc894f8c2f648c",
-      "targetHash": "84af687a12906a63fcda3e39433186d284814e1edf85cda20601191dd3aa2eee",
-      "machineHash": "84af687a12906a63fcda3e39433186d284814e1edf85cda20601191dd3aa2eee",
-      "machineText": "**O Package cria** lista o que este computador pode criar. O próprio aplicativo é sempre criado. Cada pacote tem um seletor, e o botão **\u003e** ao lado abre suas configurações.",
+      "targetHash": "d5fd3493e10a962c712d8a0326452472246f7669784ac9f8c2b0350887edf201",
+      "machineHash": "d5fd3493e10a962c712d8a0326452472246f7669784ac9f8c2b0350887edf201",
+      "machineText": "**Empacotar cria** lista o que este computador pode criar. O próprio aplicativo é sempre criado. Cada pacote tem um seletor, e o **\u003e** ao lado abre suas configurações.",
       "status": "machine-translated",
       "sourcePreview": "**Package makes** lists what this computer can make. The application itself is always made. Each pac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0011-text-01": {
       "sourceHash": "5d9bb0950995bb240a67284c2feea9d06b3bf7e96b217746f8f92859423e8e2f",
-      "targetHash": "01bf49c0e8fba623191cd320b59c0ff7b4a9662ecc8105c980f67f96655836b2",
-      "machineHash": "01bf49c0e8fba623191cd320b59c0ff7b4a9662ecc8105c980f67f96655836b2",
-      "machineText": "**Imagem de disco** (`.dmg`), a janela da qual alguém arrasta seu aplicativo para Aplicativos. Ativada por padrão.",
+      "targetHash": "3a037b320ad3cc6e034f05090645e492c3ac99bfd0901722eaaf7f09e4646d36",
+      "machineHash": "3a037b320ad3cc6e034f05090645e492c3ac99bfd0901722eaaf7f09e4646d36",
+      "machineText": "**Imagem de disco** (`.dmg`), a janela da qual o usuário arrasta seu aplicativo para Aplicativos. Ativada por padrão.",
       "status": "machine-translated",
       "sourcePreview": "**Disk image** (`.dmg`), the window someone drags your application from into Applications. On by def…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0012-text-01": {
       "sourceHash": "2eebb599ec33a2224a9bd564f650cd23db0460fe0ca14f19b0e05b7cdd0575f7",
-      "targetHash": "ce316dbc1e7701ab7bd8c0465a372b43d049405e44f992a02be493be91c87bf5",
-      "machineHash": "ce316dbc1e7701ab7bd8c0465a372b43d049405e44f992a02be493be91c87bf5",
-      "machineText": "**Instalador** (`.exe`), um instalador NSIS. Ativado por padrão. O instalador padrão é criado em Go; portanto, o próprio NSIS só é necessário para usar um script próprio, definições ou um idioma diferente do inglês.",
+      "targetHash": "b7ff3dd25f04f6c815f7d817931579cbda5accb5fe89ace43dcf3c7d1c2fc037",
+      "machineHash": "b7ff3dd25f04f6c815f7d817931579cbda5accb5fe89ace43dcf3c7d1c2fc037",
+      "machineText": "**Instalador** (`.exe`), um instalador NSIS. Ativado por padrão. O instalador padrão é feito em Go; portanto, o próprio NSIS só é necessário para usar um script personalizado, definições ou um idioma diferente do inglês.",
       "status": "machine-translated",
       "sourcePreview": "**Installer** (`.exe`), an NSIS installer. On by default. The stock one is built in Go, so NSIS itse…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0013-text-01": {
       "sourceHash": "58a943b503c9d83a960d6f9593dbf645634463903977bdd9be903cdb0580d0f4",
@@ -172,19 +172,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0014-text-01": {
       "sourceHash": "631f03467b766a191f20d922114b2e74cea9f01bd8a68174ece1e9357189cf26",
-      "targetHash": "3c6e73459e9c80ff04cdf58540f5ec5d1f3b67942c30183314bad1b0736eb567",
-      "machineHash": "3c6e73459e9c80ff04cdf58540f5ec5d1f3b67942c30183314bad1b0736eb567",
-      "machineText": "**Debian e Ubuntu** (`.deb`), **Fedora** (`.rpm`), **Arch** (`.pkg.tar.zst`) e **Void** (`.xbps`), que solicitam GTK e WebKitGTK ao sistema.",
+      "targetHash": "0d7eb15fda94062122de42288fdc3a8b38aab7c0488022731de0f3e55f5d053d",
+      "machineHash": "0d7eb15fda94062122de42288fdc3a8b38aab7c0488022731de0f3e55f5d053d",
+      "machineText": "**Debian e Ubuntu** (`.deb`), **Fedora** (`.rpm`), **Arch** (`.pkg.tar.zst`) e **Void** (`.xbps`), que obtêm GTK e WebKitGTK do sistema.",
       "status": "machine-translated",
       "sourcePreview": "**Debian and Ubuntu** (`.deb`), **Fedora** (`.rpm`), **Arch** (`.pkg.tar.zst`) and **Void** (`.xbps`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0015-text-01": {
       "sourceHash": "e3d09f367d5c102924761d3fba8b00ca50fc9621b5b9c7667822c9fda59a4bfb",
@@ -196,31 +196,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0016-text-01": {
       "sourceHash": "05fbaafcf67c8d9777cf6d8d6ceea89bae12d66e763011042428778b3eac5b38",
-      "targetHash": "43ff1c25eb7b9ce5d22e8534235a8ab61cd1e751c9c606d923202960b560423d",
-      "machineHash": "43ff1c25eb7b9ce5d22e8534235a8ab61cd1e751c9c606d923202960b560423d",
-      "machineText": "Suas escolhas são salvas em `wails.yaml`, como `formats:` em cada sistema. Quando a ferramenta de um pacote está ausente, um botão de aviso, como **Requer NSIS**, aparece ao lado do seletor correspondente.",
+      "targetHash": "0d7a47cc2eb1c128525be9a6a7036b141ef11384c829f4d272ef7f7d610c63af",
+      "machineHash": "0d7a47cc2eb1c128525be9a6a7036b141ef11384c829f4d272ef7f7d610c63af",
+      "machineText": "Suas escolhas são salvas em `wails.yaml`, como `formats:` em cada sistema. Quando falta a ferramenta de um pacote, um botão de aviso, como **Requer NSIS**, aparece ao lado do seletor.",
       "status": "machine-translated",
       "sourcePreview": "Your choices are saved in `wails.yaml`, as `formats:` under each system. A package whose tool is mis…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:39Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0017-text-01": {
       "sourceHash": "4146315047e2db5a35e2355a80ba19094754e1df54bbefd67d3e8f9cb544ca4a",
-      "targetHash": "8a38480a6806de24c7bb63b210c0078336307cd4a18f392b363b640d2e79ab17",
-      "machineHash": "8a38480a6806de24c7bb63b210c0078336307cd4a18f392b363b640d2e79ab17",
-      "machineText": "A seção **Outros destinos**, abaixo, lista os demais sistemas e quantos pacotes cada um cria. Escolha um deles para definir o que será criado e empacotar para esse sistema a partir daqui, quando este computador for capaz de fazer isso. **Ferramentas** informa o que é necessário para compilar para outro sistema, como Docker ou Podman.",
+      "targetHash": "41bedcc159b8986a6bad8cb01ed162af014370adc25f40e32e556529e4ab9701",
+      "machineHash": "41bedcc159b8986a6bad8cb01ed162af014370adc25f40e32e556529e4ab9701",
+      "machineText": "A seção **Outros destinos**, abaixo, lista os demais sistemas e quantos pacotes cada um cria. Selecione um para definir o que ele cria e empacotar para esse sistema a partir daqui, quando este computador puder fazê-lo. **Ferramentas** informa o que é necessário para compilar para outro sistema, como Docker ou Podman.",
       "status": "machine-translated",
       "sourcePreview": "**Other targets**, below, lists the other systems, each with how many packages it makes. Choose one …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0018-heading-01": {
       "sourceHash": "0e6330b40396867f8782eb3e541afe9d7872ffbc147eae4232023769cc58dc93",
@@ -232,67 +232,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0019-text-01": {
       "sourceHash": "b8a415acdbbe674b51062845a4fee4b308d1e37e4223fb88f102d06bc6645cab",
-      "targetHash": "c48a3f40d3467095220014452cc520345190e2b3ae5fa278355f00b993453a5c",
-      "machineHash": "c48a3f40d3467095220014452cc520345190e2b3ae5fa278355f00b993453a5c",
-      "machineText": "Ative **Assinar** para assinar o que o Package cria, permitindo que seja aberto no computador de outra pessoa sem um aviso. Ao lado, uma observação informa o alcance da assinatura, como \"Assinado e autenticado em cartório\" ou \"Não assinado\". Para assinar, primeiro é preciso configurar algo:",
+      "targetHash": "40b217aa5071c9c03a430882af2d545acbcb858ddf5ef6960dc63ca8bfc2e6a3",
+      "machineHash": "40b217aa5071c9c03a430882af2d545acbcb858ddf5ef6960dc63ca8bfc2e6a3",
+      "machineText": "Ative **Assinar** para assinar o que Empacotar cria, permitindo que seja aberto no computador de outra pessoa sem aviso. Ao lado, uma observação informa o alcance da assinatura, como \"Assinado e notarizado\" ou \"Não assinado\". Para assinar, primeiro é necessário configurar algo:",
       "status": "machine-translated",
       "sourcePreview": "Turn on **Sign** to sign what Package makes, so that it opens on someone else's computer without a w…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0020-text-01": {
       "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
-      "targetHash": "9a6bd4ed0d8145998a2b059ea2d51b8b6feb66f1bb84b2f732b192a3ce5ea587",
-      "machineHash": "9a6bd4ed0d8145998a2b059ea2d51b8b6feb66f1bb84b2f732b192a3ce5ea587",
-      "machineText": "Uma **Identidade de assinatura** ou um **Arquivo de certificado** (`.p12`), em **Assinatura** nas configurações do macOS. Sem nenhum dos dois, o aplicativo é assinado ad hoc, apenas para este Mac. Com um **Perfil do Keychain** de `xcrun notarytool store-credentials`, ou uma chave de API do App Store Connect, seu ID e o ID do emissor, o Package também autentica o aplicativo em cartório.",
+      "targetHash": "448b3defffca2369b39f3cd870a0215b47fc17c4ff70eda4a0e47e8c07ae8b09",
+      "machineHash": "448b3defffca2369b39f3cd870a0215b47fc17c4ff70eda4a0e47e8c07ae8b09",
+      "machineText": "Uma **Identidade de assinatura** ou um **Arquivo de certificado** (`.p12`), em **Assinatura** nas configurações do macOS. Sem um deles, o aplicativo é assinado ad hoc somente para este Mac. Com um **Perfil das Chaves** de `xcrun notarytool store-credentials`, ou uma chave da API do App Store Connect, seu ID e o ID do emissor, Empacotar também o notariza.",
       "status": "machine-translated",
       "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:45Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",
-      "targetHash": "8636014db05a4603bc3b02c1e33ad7eb0090170ec3320b09bb6dbecc8f4b9043",
-      "machineHash": "8636014db05a4603bc3b02c1e33ad7eb0090170ec3320b09bb6dbecc8f4b9043",
-      "machineText": "Um **Arquivo de certificado** (`.pfx`) ou uma **Impressão digital do certificado**, em **Assinatura** nas configurações do Windows. Uma impressão digital requer o SignTool. O **Servidor de carimbo de data/hora** é `http://timestamp.digicert.com`, a menos que você configure outro.",
+      "targetHash": "348a02a622f38868b6c628df9a60e7ba5b159ba206975f7cb4f7ab6ff0a63a40",
+      "machineHash": "348a02a622f38868b6c628df9a60e7ba5b159ba206975f7cb4f7ab6ff0a63a40",
+      "machineText": "Um **Arquivo de certificado** (`.pfx`) ou uma **Impressão digital do certificado**, em **Assinatura** nas configurações do Windows. Uma impressão digital requer o SignTool. O **Servidor de carimbo de data/hora** é `http://timestamp.digicert.com`, a menos que você defina outro.",
       "status": "machine-translated",
       "sourcePreview": "A **Certificate file** (`.pfx`) or a **Certificate thumbprint**, under **Signing** in the Windows se…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0022-text-01": {
       "sourceHash": "6340bab4139cc9381fc4c98ab1ea164425ca78bc27b11f9f48d8104868f2ab4c",
-      "targetHash": "d131e3b644060407e3b5fbd3364d03a831d1b9c67c2d4213120764acc683921f",
-      "machineHash": "d131e3b644060407e3b5fbd3364d03a831d1b9c67c2d4213120764acc683921f",
-      "machineText": "Um **Arquivo de chave PGP**, em **Assinatura** nas configurações do Linux. AppImages e pacotes Void não são assinados; portanto, desative-os para assinar os demais.",
+      "targetHash": "ea3c40743996f015fdb3d047665ee146905252aa1130dd07c6e985612e884cf4",
+      "machineHash": "ea3c40743996f015fdb3d047665ee146905252aa1130dd07c6e985612e884cf4",
+      "machineText": "Um **Arquivo de chave PGP**, em **Assinatura** nas configurações do Linux. Nada assina um AppImage ou um pacote Void; portanto, desative-os para assinar os demais.",
       "status": "machine-translated",
       "sourcePreview": "A **PGP key file**, under **Signing** in the Linux settings. Nothing signs an AppImage or a Void pac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0023-text-01": {
       "sourceHash": "8d85b03561da57a107d1ba9d40acf5ba9107014dc675674d808eb8e4d8cd836d",
-      "targetHash": "a7ad45c62cc78b2721a598d85e47a8ce054bf31460f8a743df59f04dc375d896",
-      "machineHash": "a7ad45c62cc78b2721a598d85e47a8ce054bf31460f8a743df59f04dc375d896",
-      "machineText": "A opção Assinar grava um perfil chamado `signed` em `wails.yaml` e, quando ela está ativada, Package é `wails3 build signed`. Se `wails.yaml` já tiver um perfil com esse nome que não tenha sido gravado pela opção Assinar, renomeie-o primeiro.",
+      "targetHash": "a2948f998d7513095fffe42822247c3ec46800c27a10037a9a27738d849c4ba1",
+      "machineHash": "a2948f998d7513095fffe42822247c3ec46800c27a10037a9a27738d849c4ba1",
+      "machineText": "Assinar grava um perfil chamado `signed` em `wails.yaml` e, quando a opção está ativada, Empacotar corresponde a `wails3 build signed`. Se `wails.yaml` já tiver um perfil com esse nome que não tenha sido gravado por Assinar, renomeie-o primeiro.",
       "status": "machine-translated",
       "sourcePreview": "Sign writes a profile called `signed` to `wails.yaml`, and with it on, Package is `wails3 build sign…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0024-heading-01": {
       "sourceHash": "39063ae1f52d0b918d858931255448ad26024323ec1212a54c596bbe66e71a98",
@@ -304,79 +304,79 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0025-text-01": {
       "sourceHash": "7294c391fbcb50a3b692c8c5f1e0d7b33e0ec5a98740e80ac8d43ff2d387a22e",
-      "targetHash": "ba62a379df86fcf7d9590014d2d2dca60ae958deaeb0da8aa9904e1c938d66f9",
-      "machineHash": "ba62a379df86fcf7d9590014d2d2dca60ae958deaeb0da8aa9904e1c938d66f9",
-      "machineText": "O botão **\u003e** ao lado de um pacote, ou um sistema em **Outros destinos**, abre suas configurações no painel **Destinos**, que substitui o Pipeline e o Console até ser fechado. Suas abas são **macOS**, **Windows**, **Linux**, **Padrões** e **Ferramentas**.",
+      "targetHash": "e1a7b4a24a7301378781d159d3b059aca248b1910ce69aff85289b7a7d4b6502",
+      "machineHash": "e1a7b4a24a7301378781d159d3b059aca248b1910ce69aff85289b7a7d4b6502",
+      "machineText": "O **\u003e** ao lado de um pacote, ou um sistema em **Outros destinos**, abre suas configurações no painel **Destinos**, que substitui o Pipeline e o Console até ser fechado. Suas abas são **macOS**, **Windows**, **Linux**, **Padrões** e **Ferramentas**.",
       "status": "machine-translated",
       "sourcePreview": "The **\u003e** beside a package, or a system under **Other targets**, opens its settings in the **Targets…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0026-text-01": {
       "sourceHash": "28d493dc761fd8f65654b1262c448456cf9f4aa9346fca27c5df2222b40af766",
-      "targetHash": "f40d1f27d6494c53d5742ad999b9bf3896abca0b770afda1501b43bafbcd3a9b",
-      "machineHash": "f40d1f27d6494c53d5742ad999b9bf3896abca0b770afda1501b43bafbcd3a9b",
-      "machineText": "**Aplicativo**: o **macOS mínimo**.",
+      "targetHash": "abc32649f5cd14208bf234068ffb9cbbf6dcdab542034f44852b728490fdf22b",
+      "machineHash": "abc32649f5cd14208bf234068ffb9cbbf6dcdab542034f44852b728490fdf22b",
+      "machineText": "**Aplicativo**: a **Versão mínima do macOS**.",
       "status": "machine-translated",
       "sourcePreview": "**App**: the **Minimum macOS**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0027-text-01": {
       "sourceHash": "8813b44f13061635a0bb60e4275ecccf4878a3fd9c794f8af03da5be1dc602df",
-      "targetHash": "1431a6ead142f01f94349598fe9e66677208330985f712e207a23fbd461855e0",
-      "machineHash": "1431a6ead142f01f94349598fe9e66677208330985f712e207a23fbd461855e0",
-      "machineText": "**Imagem de disco**: **Criar design da imagem de disco…** abre um editor para a janela. Arraste os ícones para posicioná-los e escolha um tamanho e uma cor, um gradiente ou uma imagem de fundo. As alterações são salvas em `build/darwin/dmg.json` à medida que você as faz.",
+      "targetHash": "e44d27e3b92a65057bf0b5c848e396cfcad6f94339b41b05e6a5b69501a41c23",
+      "machineHash": "e44d27e3b92a65057bf0b5c848e396cfcad6f94339b41b05e6a5b69501a41c23",
+      "machineText": "**Imagem de disco**: **Criar design da imagem de disco…** abre um editor para a janela. Arraste os ícones para posicioná-los e escolha um tamanho, uma cor de fundo, um gradiente ou uma imagem. As alterações são salvas em `build/darwin/dmg.json` à medida que você as faz.",
       "status": "machine-translated",
       "sourcePreview": "**Disk image**: **Design disk image…** opens a designer for its window. Drag the icons to place them…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0028-text-01": {
       "sourceHash": "871ad503b30b9f08ea5871a0c841d2090e5cb6ee5a4bfecb508a90d81f2d7278",
-      "targetHash": "340bc0ab5b8c6a6e9d759625230c67087c03c9e67deaea97cfda62b80248d085",
-      "machineHash": "340bc0ab5b8c6a6e9d759625230c67087c03c9e67deaea97cfda62b80248d085",
-      "machineText": "**Assinatura** e **Autenticação em cartório**, descritas acima.",
+      "targetHash": "993bed2c776849fc0b28f1c09679e03691ae4ee17a1d6fff4ca50d6fbfafd422",
+      "machineHash": "993bed2c776849fc0b28f1c09679e03691ae4ee17a1d6fff4ca50d6fbfafd422",
+      "machineText": "**Assinatura** e **Notarização**, descritas acima.",
       "status": "machine-translated",
       "sourcePreview": "**Signing** and **Notarising**, above.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0029-text-01": {
       "sourceHash": "07a0aa44e270e4c94b940dd631c77cdab53621d8d26a67d02c25cdd227cbc0eb",
-      "targetHash": "5ddfe00be5560837a7275b0d9bc01c181afc3e9980402217572a113405330de1",
-      "machineHash": "5ddfe00be5560837a7275b0d9bc01c181afc3e9980402217572a113405330de1",
-      "machineText": "**Instalador**: **Instalar para** todos ou somente para a pessoa que estiver instalando, o **Idioma**, os **Atalhos**, a **Compactação**, a **Pasta de instalação**, um **Arquivo de licença** e, para um aplicativo com uma visualização Web, se o **WebView2** deve ser instalado quando estiver ausente. Um **Script do instalador** próprio substitui o padrão.",
+      "targetHash": "349ea230c73a32593cfc95d1a1c55b1ff74a7066658c7f2cbd3245cac1a45311",
+      "machineHash": "349ea230c73a32593cfc95d1a1c55b1ff74a7066658c7f2cbd3245cac1a45311",
+      "machineText": "**Instalador**: **Instalar para** todos ou apenas para a pessoa que está instalando, o **Idioma**, os **Atalhos**, a **Compactação**, a **Pasta de instalação**, um **Arquivo de licença** e, para um aplicativo com uma web view, se o **WebView2** deve ser instalado quando estiver ausente. Um **Script do instalador** personalizado substitui o padrão.",
       "status": "machine-translated",
       "sourcePreview": "**Installer**: **Install for** everyone or just the person installing, the **Language**, the **Short…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0030-text-01": {
       "sourceHash": "e7dd6111d069341bc6a2b46e7a271405c67fbddab5e25f40f73744dd882116fd",
-      "targetHash": "2a2e1d3dcb7c3b7ab4250c89f74c73fd222292d0bcb7e36808f34425914380f9",
-      "machineHash": "2a2e1d3dcb7c3b7ab4250c89f74c73fd222292d0bcb7e36808f34425914380f9",
-      "machineText": "**MSIX**: o **Publicador**, que deve corresponder ao assunto do certificado, e o **Manifesto**.",
+      "targetHash": "89574faa2ca929634b6a885c24215b1056950e1bc9eb995fbcffa9ca39a14e6f",
+      "machineHash": "89574faa2ca929634b6a885c24215b1056950e1bc9eb995fbcffa9ca39a14e6f",
+      "machineText": "**MSIX**: o **Publicador**, que deve corresponder ao titular do certificado, e o **Manifesto**.",
       "status": "machine-translated",
       "sourcePreview": "**MSIX**: the **Publisher**, which has to match the certificate's subject, and the **Manifest**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0031-text-01": {
       "sourceHash": "0c32aaddce0144c8bb189afcf95038b43eb483f3e56031bbe5773fea5aefdc79",
@@ -388,7 +388,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0032-text-01": {
       "sourceHash": "a84d3c5d97b5f1305d97d0a0a2a99cc31c882afcc2a8d2288d04a9f0a2f0e7cc",
@@ -400,7 +400,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0033-text-01": {
       "sourceHash": "18accd116e6f22feb9c0eb1cebc5cb486c586f20f338889d8d0ea65b11485b2d",
@@ -412,7 +412,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0034-text-01": {
       "sourceHash": "03e31dcb9aa9df23f1905b411d660955e1b524ff37dab7aff439008f4951cd90",
@@ -424,7 +424,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0035-text-01": {
       "sourceHash": "0c32aaddce0144c8bb189afcf95038b43eb483f3e56031bbe5773fea5aefdc79",
@@ -436,21 +436,81 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0036-text-01": {
       "sourceHash": "4e4bf064c8834bc6cd4b76dc9b59a328f77c53f1fb7c1c3d20bcd233ed2b3cc1",
-      "targetHash": "154f85bb1fd1a7d73777de52dbee582930a054620e7769dd58c79155a8366fef",
-      "machineHash": "154f85bb1fd1a7d73777de52dbee582930a054620e7769dd58c79155a8366fef",
-      "machineText": "Uma configuração vem de `wails.yaml` do projeto ou, caso contrário, dos seus próprios padrões ou dos valores\nintegrados, e o rótulo indica a origem. Repouse o ponteiro sobre uma configuração para defini-la neste\nprojeto, voltar ao padrão ou **Salvar como seu padrão para todos os projetos**. A guia\n**Padrões** lista os seus, que são armazenados em `~/.config/wails/defaults.yaml` em todos os\nsistemas ou em `$XDG_CONFIG_HOME` quando essa opção está definida.",
+      "targetHash": "90586f218bded2895363e24219f7e2f4eabc15b608982c1029ba11400f732753",
+      "machineHash": "90586f218bded2895363e24219f7e2f4eabc15b608982c1029ba11400f732753",
+      "machineText": "Uma configuração vem do `wails.yaml` do projeto; caso contrário, dos seus próprios padrões; ou, na falta deles,\ndos valores integrados. O rótulo indica a origem. Mantenha o ponteiro sobre uma configuração para defini-la neste\nprojeto, voltar ao padrão ou **Salvar como seu padrão para todos os projetos**. A guia\n**Padrões** lista os seus, que ficam armazenados em `~/.config/wails/defaults.yaml` em todos os\nsistemas ou em `$XDG_CONFIG_HOME` quando essa opção está definida.",
       "status": "machine-translated",
       "sourcePreview": "A setting comes from the project's `wails.yaml`, or else from your own defaults, or else what is bui…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "b0037-heading-01": {
+      "sourceHash": "578553d2af56fb1dc1a0f3926e5e00cecc1631610e1457a6ba6be385567f0e19",
+      "targetHash": "66b02288f26b5b222cdf22118c19bcd9517b82cbb609dc19aa70374593917000",
+      "machineHash": "66b02288f26b5b222cdf22118c19bcd9517b82cbb609dc19aa70374593917000",
+      "machineText": "Celulares e tablets",
+      "status": "machine-translated",
+      "sourcePreview": "Phones and tablets",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:39Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "a37c9979d51f238a1237aff3d35622a27378e908b1216d6b13a0d8102823fc01",
+      "targetHash": "92994f371979a7d8b0b72884d6e4911a1a1c6b14dd88a1ce876ef808d1d2f83f",
+      "machineHash": "92994f371979a7d8b0b72884d6e4911a1a1c6b14dd88a1ce876ef808d1d2f83f",
+      "machineText": "**Outros destinos** também lista iOS e Android. Escolha um deles e, se o projeto ainda não for compilado\npara esse destino, **Adicionar iOS** ou **Adicionar Android** o adicionará. Isso grava apenas o destino em\n`wails.yaml`: suas views e seu código Go permanecem como estão, e o Wake cria o projeto para celular\nem `.wails` a cada compilação. Um projeto compilado com um Taskfile precisa primeiro migrar para\no Wake.",
+      "status": "machine-translated",
+      "sourcePreview": "**Other targets** lists iOS and Android too. Choose one, and if the project does not build for it ye…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:39Z"
+    },
+    "b0039-text-01": {
+      "sourceHash": "319729792fa395e9314a38df6939c7706943d91a0d96655c1876f125011aff52",
+      "targetHash": "f14319de445a798f5a96e2e30a69f16069b346f722a90b99eea0705ddcbe4962",
+      "machineHash": "f14319de445a798f5a96e2e30a69f16069b346f722a90b99eea0705ddcbe4962",
+      "machineText": "**iOS** é compilado em um Mac com Xcode. No Windows ou Linux, você ainda pode adicioná-lo e configurá-lo\n  e depois compilá-lo em um Mac. **Compilar para o simulador** cria um aplicativo para o Simulador do iOS e\n  não exige uma conta Apple. **Empacotar para iOS** cria um `.ipa` para um dispositivo ou para a App Store\n  e exige uma **Identidade de assinatura** e um **Perfil de provisionamento**.",
+      "status": "machine-translated",
+      "sourcePreview": "**iOS** is built on a Mac with Xcode. On Windows or Linux you can still add it and set it up, then b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:39Z"
+    },
+    "b0040-text-01": {
+      "sourceHash": "820d0f1730b56981b7f1659d42d9317404d396a5281e5c72f38ca0dad86393d5",
+      "targetHash": "07d18ecd399b81dab182474515cbbc6cb67c7e814963e590f417ceb49dddeac5",
+      "machineHash": "07d18ecd399b81dab182474515cbbc6cb67c7e814963e590f417ceb49dddeac5",
+      "machineText": "**Android** exige Java, o Android SDK e o Android NDK, e a guia **Ferramentas** mostra como instalar cada um. **Empacotar para Android** cria um pacote\n  não assinado, que o Play Console recusa. **Empacotar e assinar** cria um pacote assinado\n  e exige um **Keystore**, um **Alias da chave** e uma **Variável de senha**: o nome de uma\n  variável de ambiente que contém a senha, definida antes de iniciar o Constructor.",
+      "status": "machine-translated",
+      "sourcePreview": "**Android** needs Java, the Android SDK and the Android NDK, and the **Tools** tab shows how to inst…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:39Z"
+    },
+    "b0041-text-01": {
+      "sourceHash": "c4cf9766e015dcffd10cc8144c294024c16373adddcc2ad4a0ec028d01c35a61",
+      "targetHash": "7c0305b01f78b494c890062c053ab3b5918c17e71a24a3704ea48bf16fd8b72f",
+      "machineHash": "7c0305b01f78b494c890062c053ab3b5918c17e71a24a3704ea48bf16fd8b72f",
+      "machineText": "A página de um celular informa qualquer ferramenta ausente, e o que cada compilação produz aparece no Pipeline.\n[Celulares e tablets](/experimental/fluidui/mobile/) aborda as ferramentas e a execução em um\nsimulador, emulador ou dispositivo.",
+      "status": "machine-translated",
+      "sourcePreview": "A phone's page names any tool it lacks, and what each build makes appears in the Pipeline. [Phones a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:39Z"
+    },
+    "b0042-heading-01": {
       "sourceHash": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
       "targetHash": "b96a67bfde3ea52a927b4642e9b0c2cf27595b8b6b436015912439da39f17e45",
       "machineHash": "b96a67bfde3ea52a927b4642e9b0c2cf27595b8b6b436015912439da39f17e45",
@@ -460,57 +520,57 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
-    "b0038-text-01": {
+    "b0043-text-01": {
       "sourceHash": "876677841e445e818610309cae7b4fd26c4abbf330f3d3237ef2118fbdf6b1be",
-      "targetHash": "cc021df2fe04a9fa2036de6b2112055e1269266b939f2be9e172a3eb00c0e712",
-      "machineHash": "cc021df2fe04a9fa2036de6b2112055e1269266b939f2be9e172a3eb00c0e712",
-      "machineText": "A guia **Ferramentas** mostra o que está instalado neste computador. Go é a única ferramenta obrigatória:\nas demais são necessárias apenas para os pacotes e destinos que as mencionam, como NSIS, Docker\nou Podman, Xcode ou SignTool. Uma ferramenta ausente exibe **Como instalar**, com o comando para\no seu sistema, e **Verificar novamente** faz uma nova verificação depois da instalação.",
+      "targetHash": "33c3d8433a5ad3fe649b27a4b107a837ddb654babf77901c02195b0f4059ecbc",
+      "machineHash": "33c3d8433a5ad3fe649b27a4b107a837ddb654babf77901c02195b0f4059ecbc",
+      "machineText": "A guia **Ferramentas** informa o que está instalado neste computador. Go é a única ferramenta obrigatória:\nas demais são necessárias apenas para os pacotes e destinos que as mencionam, como NSIS, Docker\nou Podman, Xcode ou SignTool. Uma ferramenta ausente apresenta **Como instalar**, com o comando para\nseu sistema, e **Verificar novamente** faz uma nova verificação após a instalação.",
       "status": "machine-translated",
       "sourcePreview": "The **Tools** tab says what is installed on this computer. Go is the only one you must have: the res…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
-    "b0039-heading-01": {
+    "b0044-heading-01": {
       "sourceHash": "3204b046f036f101604d61f82a08d52ff1e74fb895cb78d1a10017d1c515a495",
-      "targetHash": "ec6b3136f30e87d45d61d043fe1771c55faeb22273c5055768f5a5a9c702f098",
-      "machineHash": "ec6b3136f30e87d45d61d043fe1771c55faeb22273c5055768f5a5a9c702f098",
-      "machineText": "O pipeline",
+      "targetHash": "6172bfc8a97513877126bf4531088f8828c47570cab0203adb3cae36514042de",
+      "machineHash": "6172bfc8a97513877126bf4531088f8828c47570cab0203adb3cae36514042de",
+      "machineText": "O Pipeline",
       "status": "machine-translated",
       "sourcePreview": "The Pipeline",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
-    "b0040-text-01": {
+    "b0045-text-01": {
       "sourceHash": "5c04cb74ac36cf4bc0cec5fac80fb5406984665f30180e5a2996fddaf56427ae",
-      "targetHash": "6fa37571123373ff8069da3e7d8fb69b6c9d86ab74eeb00d82158e6dd77719cb",
-      "machineHash": "6fa37571123373ff8069da3e7d8fb69b6c9d86ab74eeb00d82158e6dd77719cb",
-      "machineText": "O **Pipeline** apresenta as etapas de Build and Package antes da execução, com base no plano\ndo [Wake](/experimental/wake/), o sistema de build: as visualizações, os ícones, a compilação,\na assinatura e cada pacote. Durante a execução, cada etapa se ilumina e depois mostra quanto tempo levou\nou \"Atualizado\" quando nada mudou. Clique em uma etapa concluída para ver o que ela gerou ou em uma\netapa com falha para ver o motivo no Console. Arraste para navegar pelo diagrama. Use a roda do mouse, o gesto de pinça ou\nCtrl e rolagem para ajustar o zoom.",
+      "targetHash": "8ad5bca1cccd588038cccdf8f8e4bfdde5267ec5fc8c24ab110bd821b378133c",
+      "machineHash": "8ad5bca1cccd588038cccdf8f8e4bfdde5267ec5fc8c24ab110bd821b378133c",
+      "machineText": "O **Pipeline** representa as etapas de Compilar e Empacotar antes da execução, com base no plano\ndo [Wake](/experimental/wake/), o sistema de compilação: as views, os ícones, a compilação,\na assinatura e cada pacote. Durante a execução, cada etapa se acende e depois mostra quanto tempo levou\nou exibe \"Atualizado\" quando nada mudou. Clique em uma etapa concluída para ver o que ela produziu ou em uma\netapa com falha para consultar o motivo no Console. Arraste para navegar pelo Pipeline. Use a roda do mouse, o gesto de pinça ou\nCtrl+rolagem para aplicar zoom.",
       "status": "machine-translated",
       "sourcePreview": "The **Pipeline** draws the steps of Build and Package before they run, from the plan of [Wake](/expe…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
-    "b0041-text-01": {
+    "b0046-text-01": {
       "sourceHash": "489fddaa3af0b443b3700df31327d44f68b28741ed52e452cb9973ac237392ff",
-      "targetHash": "a03d14a8fe74a3347c649612776776b8c2d8265214ce92b9cad61ad71032ca09",
-      "machineHash": "a03d14a8fe74a3347c649612776776b8c2d8265214ce92b9cad61ad71032ca09",
-      "machineText": "Um projeto criado antes do Wake é compilado com um Taskfile. Sua etapa Deploy funciona, mas algumas configurações ficam esmaecidas, e Sign exibe \"Somente Wake\". `wails3 migrate` ainda não migra esse tipo de projeto; portanto, para migrá-lo para o Wake, crie um novo projeto com `wails3 init` e copie seus `main.go`, `views/` e imagens, conforme descrito em [Limitações conhecidas](/experimental/fluidui/what-to-expect/).",
+      "targetHash": "cf6187fd2ab162e9eea06c707aaae48df48e18744bd358c192b3d69185f9b295",
+      "machineHash": "cf6187fd2ab162e9eea06c707aaae48df48e18744bd358c192b3d69185f9b295",
+      "machineText": "Um projeto criado antes do Wake é compilado com um Taskfile. Sua etapa Deploy funciona, mas algumas\nconfigurações ficam esmaecidas, e Assinar exibe \"Somente Wake\". `wails3 migrate` ainda não migra automaticamente esse tipo de\nprojeto. Portanto, para migrá-lo para o Wake, crie um novo projeto com `wails3 init` e copie para ele\nseus `main.go`, `views/` e imagens, conforme descrito em [Limitações conhecidas](/experimental/fluidui/what-to-expect/).",
       "status": "machine-translated",
       "sourcePreview": "A project made before Wake builds with a Taskfile. Its Deploy stage works, but some settings are dim…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:39Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
-    "b0042-text-01": {
+    "b0047-text-01": {
       "sourceHash": "0b26a5c94f5af787ec3b1814cebe986991816adaf34df61023c7cdacf472e943",
       "targetHash": "60c5e613d202c36e6c422fba1e0f4a5b68276331f98a37a4f209ac7f536293b5",
       "machineHash": "60c5e613d202c36e6c422fba1e0f4a5b68276331f98a37a4f209ac7f536293b5",
@@ -520,19 +580,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "fm-description": {
       "sourceHash": "b9d1f71a6f62f8441e6ea52709a5e1af70ee4b89bd0052e270f75981e375c8f5",
-      "targetHash": "99fc930a307e1deec7e359c9696ce3dbb1e73126371de45ba8b986f0cff89886",
-      "machineHash": "99fc930a307e1deec7e359c9696ce3dbb1e73126371de45ba8b986f0cff89886",
-      "machineText": "Dê um nome ao aplicativo, escolha o que o Package cria para cada sistema, assine-o e acompanhe a compilação no Pipeline, a partir do estágio Deploy do Constructor.",
+      "targetHash": "97ca563644a666ca8689678366f39adf64ff9c5b2e46836e0cbf6885bfd205ac",
+      "machineHash": "97ca563644a666ca8689678366f39adf64ff9c5b2e46836e0cbf6885bfd205ac",
+      "machineText": "Dê um nome ao aplicativo, escolha o que o recurso Empacotar criará para cada sistema, assine-o e acompanhe a compilação no Pipeline, a partir do estágio Implantar do Constructor.",
       "status": "machine-translated",
       "sourcePreview": "Name your application, choose what Package makes for each system, sign it, and follow the build in t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "fm-title": {
       "sourceHash": "a5101b8ee7dc81c7cc077b7349fded33f5df09f7920fb30f8509f5dcd06e23ef",
@@ -544,7 +604,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0002-label-002": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -556,7 +616,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0002-label-003": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -568,7 +628,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0002-label-004": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -580,7 +640,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0003-label-005": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -592,7 +652,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0003-label-006": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -604,7 +664,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0003-label-007": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -616,7 +676,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0004-label-008": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -628,7 +688,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0004-label-009": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -640,7 +700,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     },
     "tab0004-label-010": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -652,7 +712,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T11:54:39Z"
     }
   }
 }

@@ -8,27 +8,27 @@
   "segments": {
     "a0001-alt-01": {
       "sourceHash": "080a1f4a2d89ac89b1233b74085907cf678dbacc262ec630b78cd2ef9a1904f4",
-      "targetHash": "7e50c500e95a9e2eed101ddafa6220f2fc4d914fdf7eb8f73196ad9360191ace",
-      "machineHash": "7e50c500e95a9e2eed101ddafa6220f2fc4d914fdf7eb8f73196ad9360191ace",
-      "machineText": "Deploy：左侧显示应用的标识信息、Package 要生成的内容，底部是 Build 和 Package；右侧是 Pipeline，展示从视图到编译，再到各个 Linux 软件包的流程",
+      "targetHash": "f8d04a4e91cbf02420332e37ca101a89af19c8e099fd9158443be138dc1f0f33",
+      "machineHash": "f8d04a4e91cbf02420332e37ca101a89af19c8e099fd9158443be138dc1f0f33",
+      "machineText": "Deploy：左侧显示应用标识和 Package 生成的内容，底部是 Build 和 Package；右侧是 Pipeline，从视图开始，经过编译，直至生成各个 Linux 软件包",
       "status": "machine-translated",
       "sourcePreview": "Deploy: the application's identity and what Package makes on the left, with Build and Package at its…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0001-text-01": {
       "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
-      "targetHash": "b10665b54914831b9a4e6dc69f1a05a8da1a2513fe3ddc7e80f260bd054b2a8b",
-      "machineHash": "b10665b54914831b9a4e6dc69f1a05a8da1a2513fe3ddc7e80f260bd054b2a8b",
-      "machineText": "**部署**阶段会将项目转换为可交付给他人的成果。左侧面板显示应用程序的名称以及要生成的内容。面板底部提供**构建**和**打包**，右侧的**流水线**会在每个步骤运行时跟踪其进度。",
+      "targetHash": "b0ae68cc7a2e57e97a5ebf1c2ec30ec0155dac6fa58c4e4159443dcd33d585af",
+      "machineHash": "b0ae68cc7a2e57e97a5ebf1c2ec30ec0155dac6fa58c4e4159443dcd33d585af",
+      "machineText": "**Deploy** 阶段会将项目转换为可交付给他人的成品。左侧面板显示应用名称及要生成的内容。底部有 **Build** 和 **Package**，右侧的 **Pipeline** 会在每个步骤运行时跟踪其进度。",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:44Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -40,31 +40,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0003-text-01": {
       "sourceHash": "786498452b20af926d64ab0f4b00adf192cc172803eb6901f28bb8eaf4235b9c",
-      "targetHash": "868a64848c6d7401d43868a497c0572011f32cf8bf2bae4c8b7ce2bd9b0bb8b8",
-      "machineHash": "868a64848c6d7401d43868a497c0572011f32cf8bf2bae4c8b7ce2bd9b0bb8b8",
-      "machineText": "Deploy 面板顶部是应用的标识信息：**Product name**、**Company**、**Application ID**、**Version**，以及 **Details** 下的 **Description**。离开字段时，每项都会保存到 `wails.yaml` 的 `project:` 下。重命名产品时，标题仍为旧名称的窗口也会随之重命名。",
+      "targetHash": "79fa98a848eec2ef26d9c19604e4daf8eda8ff75e4061c95a0f6250ced277cfa",
+      "machineHash": "79fa98a848eec2ef26d9c19604e4daf8eda8ff75e4061c95a0f6250ced277cfa",
+      "machineText": "Deploy 面板顶部是应用标识，包括 **产品名称**、**公司**、**应用 ID**、**版本**，以及 **详细信息** 下的 **描述**。离开相应字段时，每项内容都会保存到 `wails.yaml` 的 `project:` 下。重命名产品时，标题仍为旧名称的窗口也会随之重命名。",
       "status": "machine-translated",
       "sourcePreview": "The top of the Deploy panel is the application's identity: **Product name**, **Company**, **Applicat…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0004-text-01": {
       "sourceHash": "3d38b42c58eae40ab529721b0ffbbd8b2bc9166d52e99718c57dd6214a0188ed",
-      "targetHash": "ed1f67c8cafe2441eeced0545c04c56f7356788d3fc9cba63689fdf2b7ad911f",
-      "machineHash": "ed1f67c8cafe2441eeced0545c04c56f7356788d3fc9cba63689fdf2b7ad911f",
-      "machineText": "所有系统共用一张图标图片：应为正方形 PNG 或 JPEG，最佳尺寸为 1024 × 1024，并保存为 `build/appicon.png`。按 **Change…** 可选择其他图片。非正方形图片会被拒绝；尺寸较小的图片可以使用，但会显示警告，提示其效果将不够清晰。",
+      "targetHash": "1a5518f398cb8dfdee35ef503869427b60d08670e86db529c9e62ab22b674a45",
+      "machineHash": "1a5518f398cb8dfdee35ef503869427b60d08670e86db529c9e62ab22b674a45",
+      "machineText": "所有系统共用一张图标图片：最好是尺寸为 1024 × 1024 的正方形 PNG 或 JPEG，并保存为 `build/appicon.png`。按 \u003cstrong\u003e更改…\u003c/strong\u003e可选择其他图片。非正方形图片会被拒绝；尺寸较小的图片可以使用，但系统会警告其显示效果可能模糊。",
       "status": "machine-translated",
       "sourcePreview": "The icon is one picture for every system: a square PNG or JPEG, 1024 × 1024 at best, kept as `build/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0005-heading-01": {
       "sourceHash": "6b4e735ec43761cf53ad849691d49976c94eec0f0d2fa295e9bd9b955d9eb480",
@@ -76,7 +76,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0006-text-01": {
       "sourceHash": "7878d6677ed4d0cddbc678512a61511045ed6ed0819aca98f7d03bdec909514f",
@@ -88,31 +88,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0007-text-01": {
       "sourceHash": "913a6a33bf58f953bd7c94012d8cf19ced799aed383a68dde9f4cc70a8b5b17b",
-      "targetHash": "9605ddf4d3ed2c68b1563c21a91335333bc1dc550ba057ce72218d493cebd218",
-      "machineHash": "9605ddf4d3ed2c68b1563c21a91335333bc1dc550ba057ce72218d493cebd218",
-      "machineText": "**Package** 即 `wails3 package`：生成应用以及在 **Package makes** 下选择的软件包。",
+      "targetHash": "b423f217f9432c8c302d2b5c455efa37f169c4fcd469240a7e212159016fd143",
+      "machineHash": "b423f217f9432c8c302d2b5c455efa37f169c4fcd469240a7e212159016fd143",
+      "machineText": "**Package** 即 `wails3 package`：构建应用以及在 **Package 生成内容** 下选择的软件包。",
       "status": "machine-translated",
       "sourcePreview": "**Package** is `wails3 package`: the application and the packages chosen under **Package makes**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0008-text-01": {
       "sourceHash": "9ddc047cb8ff8d38fe08a6b3f6b204ea6e1e63b5ff9feb08cd650db4a48451d1",
-      "targetHash": "02cbabec13aa53b66f19862d051dc8aa72406a08f158c8f380e0960e65438bdd",
-      "machineHash": "02cbabec13aa53b66f19862d051dc8aa72406a08f158c8f380e0960e65438bdd",
-      "machineText": "Console 会显示它们的输出。完成时，其标题会显示“Built”或“Packaged”，并提供 **Reveal**，用于在文件管理器中显示结果，以及 **Open built app**，用于启动应用。如果出现失败，标题会说明原因，Pipeline 中失败的步骤会变为红色，其后的步骤则显示“Blocked”。",
+      "targetHash": "edce412efdfad4419c2f0ec1dbf5f60a3e73b1f5eef958cd4e79d2fae0c3903b",
+      "machineHash": "edce412efdfad4419c2f0ec1dbf5f60a3e73b1f5eef958cd4e79d2fae0c3903b",
+      "machineText": "Console 会显示其输出。完成后，标题会显示“已构建”或“已打包”，并提供 **显示位置**以在文件管理器中显示结果，以及 **打开已构建的应用**以启动应用。如果出现失败，标题会说明原因，Pipeline 中失败的步骤会变为红色，后续步骤则显示“已阻止”。",
       "status": "machine-translated",
       "sourcePreview": "The Console shows their output, and its headline says \"Built\" or \"Packaged\" when they finish, with *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0009-heading-01": {
       "sourceHash": "b461c5a056d03f68111c6e612898e77774806a930f5ddba0ee3911c6d2df7bd9",
@@ -124,43 +124,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0010-text-01": {
       "sourceHash": "829a69ba09262669c879abcb1c10b65e25a382d3773be175c4dc894f8c2f648c",
-      "targetHash": "458b6ebe89d5c833b172d6fa2b877a93f1b1930b7e531ee24d6af60110c1321b",
-      "machineHash": "458b6ebe89d5c833b172d6fa2b877a93f1b1930b7e531ee24d6af60110c1321b",
-      "machineText": "**Package makes** 会列出当前计算机可以生成的内容。应用本身始终会生成。每个软件包都有一个开关，旁边的 **\u003e** 可打开其设置。",
+      "targetHash": "9bead263e546b2131fbddf8d971fb6fbd65217db8ab14196597721943ffc2b7e",
+      "machineHash": "9bead263e546b2131fbddf8d971fb6fbd65217db8ab14196597721943ffc2b7e",
+      "machineText": "**Package 生成内容**列出当前计算机可以生成的内容。应用本身始终会生成。每种软件包都有一个开关，旁边的 **\u003e** 可打开其设置。",
       "status": "machine-translated",
       "sourcePreview": "**Package makes** lists what this computer can make. The application itself is always made. Each pac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0011-text-01": {
       "sourceHash": "5d9bb0950995bb240a67284c2feea9d06b3bf7e96b217746f8f92859423e8e2f",
-      "targetHash": "a79ac57112b280dfd0fc212c996fa38a90fc1df59826b6695d8800974f51a32e",
-      "machineHash": "a79ac57112b280dfd0fc212c996fa38a90fc1df59826b6695d8800974f51a32e",
-      "machineText": "**Disk image**（`.dmg`）：显示一个窗口，用户可从中将应用拖入 Applications。默认启用。",
+      "targetHash": "9ea791c3e367cda7f55cf4f2cdcf52b184d570c5d92492d9894dad7991d746bc",
+      "machineHash": "9ea791c3e367cda7f55cf4f2cdcf52b184d570c5d92492d9894dad7991d746bc",
+      "machineText": "**磁盘映像**（`.dmg`）：用户可从其窗口将应用拖入 Applications。默认启用。",
       "status": "machine-translated",
       "sourcePreview": "**Disk image** (`.dmg`), the window someone drags your application from into Applications. On by def…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0012-text-01": {
       "sourceHash": "2eebb599ec33a2224a9bd564f650cd23db0460fe0ca14f19b0e05b7cdd0575f7",
-      "targetHash": "12e87af85897b0f86fdc179ed2dbc62eb7c30615a43ac17745f96d4542b9d75f",
-      "machineHash": "12e87af85897b0f86fdc179ed2dbc62eb7c30615a43ac17745f96d4542b9d75f",
-      "machineText": "**Installer**（`.exe`）：NSIS 安装程序。默认启用。内置安装程序使用 Go 构建，因此只有使用自定义脚本、定义或英语之外的语言时才需要 NSIS 本身。",
+      "targetHash": "86a0947fc753aff1d34b5b84fd450d6ea0e34919693e7bdc233828bf8f6ba5bc",
+      "machineHash": "86a0947fc753aff1d34b5b84fd450d6ea0e34919693e7bdc233828bf8f6ba5bc",
+      "machineText": "**安装程序**（`.exe`）：NSIS 安装程序。默认启用。内置安装程序使用 Go 构建，因此只有使用自定义脚本、定义或英语以外的语言时才需要 NSIS 本身。",
       "status": "machine-translated",
       "sourcePreview": "**Installer** (`.exe`), an NSIS installer. On by default. The stock one is built in Go, so NSIS itse…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0013-text-01": {
       "sourceHash": "58a943b503c9d83a960d6f9593dbf645634463903977bdd9be903cdb0580d0f4",
@@ -172,55 +172,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0014-text-01": {
       "sourceHash": "631f03467b766a191f20d922114b2e74cea9f01bd8a68174ece1e9357189cf26",
-      "targetHash": "4345d9b1d89a83e8e17130b2de0eea41c7646bdfb995738d392e1c58cef333ae",
-      "machineHash": "4345d9b1d89a83e8e17130b2de0eea41c7646bdfb995738d392e1c58cef333ae",
-      "machineText": "**Debian and Ubuntu**（`.deb`）、**Fedora**（`.rpm`）、**Arch**（`.pkg.tar.zst`）和 **Void**（`.xbps`）：这些软件包会要求系统提供 GTK 和 WebKitGTK。",
+      "targetHash": "3334db830eadd1b81aaf9d1571b19fde8b67536c8f9fc5b71b198ba0fe8ca137",
+      "machineHash": "3334db830eadd1b81aaf9d1571b19fde8b67536c8f9fc5b71b198ba0fe8ca137",
+      "machineText": "**Debian 和 Ubuntu**（`.deb`）、**Fedora**（`.rpm`）、**Arch**（`.pkg.tar.zst`）和 **Void**（`.xbps`）：这些软件包会从系统获取 GTK 和 WebKitGTK。",
       "status": "machine-translated",
       "sourcePreview": "**Debian and Ubuntu** (`.deb`), **Fedora** (`.rpm`), **Arch** (`.pkg.tar.zst`) and **Void** (`.xbps`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0015-text-01": {
       "sourceHash": "e3d09f367d5c102924761d3fba8b00ca50fc9621b5b9c7667822c9fda59a4bfb",
-      "targetHash": "0616bb4cc1e4736b7f7a03e85a7eb6402eff03483ee1e6c761ee3efce2e5f9ae",
-      "machineHash": "0616bb4cc1e4736b7f7a03e85a7eb6402eff03483ee1e6c761ee3efce2e5f9ae",
-      "machineText": "**AppImage**：会自行携带这些依赖项。默认启用。",
+      "targetHash": "a9744cc32b7c5d51216187c7c0cec949e423281a1c2297bd95897741d11543d6",
+      "machineHash": "a9744cc32b7c5d51216187c7c0cec949e423281a1c2297bd95897741d11543d6",
+      "machineText": "**AppImage**：会自带 GTK 和 WebKitGTK。默认启用。",
       "status": "machine-translated",
       "sourcePreview": "**AppImage**, which brings them with it. On by default.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0016-text-01": {
       "sourceHash": "05fbaafcf67c8d9777cf6d8d6ceea89bae12d66e763011042428778b3eac5b38",
-      "targetHash": "142ff504d74695a4b04506cb658ba5ec785f121ec8cc5fb8d9cfe8fe32ee4263",
-      "machineHash": "142ff504d74695a4b04506cb658ba5ec785f121ec8cc5fb8d9cfe8fe32ee4263",
-      "machineText": "你的选择会保存在`wails.yaml`中，作为每个系统下的`formats:`。如果缺少某个软件包所需的工具，其开关旁会显示警告按钮，例如**需要 NSIS**。",
+      "targetHash": "b058e6bc3e05a74613cafd9e2740c1d17198c67d2da179a69532a28fe017ff0e",
+      "machineHash": "b058e6bc3e05a74613cafd9e2740c1d17198c67d2da179a69532a28fe017ff0e",
+      "machineText": "所做选择会作为各系统下的 `formats:` 保存到 `wails.yaml`。如果缺少某种软件包所需的工具，其开关旁会显示警告按钮，例如 **需要 NSIS**。",
       "status": "machine-translated",
       "sourcePreview": "Your choices are saved in `wails.yaml`, as `formats:` under each system. A package whose tool is mis…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:38Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0017-text-01": {
       "sourceHash": "4146315047e2db5a35e2355a80ba19094754e1df54bbefd67d3e8f9cb544ca4a",
-      "targetHash": "64bbb1d1624198e67aa5281bb1e6fd29185ef5b3bf245de510fc11e359f3c07b",
-      "machineHash": "64bbb1d1624198e67aa5281bb1e6fd29185ef5b3bf245de510fc11e359f3c07b",
-      "machineText": "下方的 **Other targets** 会列出其他系统，并显示每个系统会生成多少个软件包。选择一个系统即可设置要生成的内容；如果当前计算机支持，也可从此处为该系统打包。**Tools** 会说明为其他系统构建所需的工具，例如 Docker 或 Podman。",
+      "targetHash": "2a53bf0e5333454ec015df4fddb242d1458e3c42b0f48c967b78e52609ec59b4",
+      "machineHash": "2a53bf0e5333454ec015df4fddb242d1458e3c42b0f48c967b78e52609ec59b4",
+      "machineText": "下方的 **其他目标**列出其他系统，并显示每个系统会生成多少种软件包。如果当前计算机具备相应能力，可在此选择一个系统，设置要为其生成的内容并进行打包。**工具**会说明为其他系统构建所需的工具，例如 Docker 或 Podman。",
       "status": "machine-translated",
       "sourcePreview": "**Other targets**, below, lists the other systems, each with how many packages it makes. Choose one …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0018-heading-01": {
       "sourceHash": "0e6330b40396867f8782eb3e541afe9d7872ffbc147eae4232023769cc58dc93",
@@ -232,67 +232,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0019-text-01": {
       "sourceHash": "b8a415acdbbe674b51062845a4fee4b308d1e37e4223fb88f102d06bc6645cab",
-      "targetHash": "6a1f42c1eda4cd7ec573089f58c3be4d5174416cd6bb9654d35208f8cdce32b9",
-      "machineHash": "6a1f42c1eda4cd7ec573089f58c3be4d5174416cd6bb9654d35208f8cdce32b9",
-      "machineText": "启用 **Sign** 可对 Package 生成的内容进行签名，使其在其他人的计算机上打开时不显示警告。旁边的说明会指出签名达到的程度，例如“Signed and notarised”或“Not signed”。使用 Sign 前需要先完成以下设置：",
+      "targetHash": "c16079171b4450c85d81f8d1e9bc7807f893fe4a100b533e306f416f75f9ed84",
+      "machineHash": "c16079171b4450c85d81f8d1e9bc7807f893fe4a100b533e306f416f75f9ed84",
+      "machineText": "启用 **签名**可对 Package 生成的内容进行签名，使其在其他人的计算机上打开时不出现警告。旁边的说明会显示签名达到的程度，例如“已签名并经过公证”或“未签名”。签名前需要先设置以下内容：",
       "status": "machine-translated",
       "sourcePreview": "Turn on **Sign** to sign what Package makes, so that it opens on someone else's computer without a w…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0020-text-01": {
       "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
-      "targetHash": "34f6858f52241fd75b3faa4d544cb2d3a1ac28f6c66b62a072410e6b6d551613",
-      "machineHash": "34f6858f52241fd75b3faa4d544cb2d3a1ac28f6c66b62a072410e6b6d551613",
-      "machineText": "在 macOS 设置的**签名**下，指定**签名身份**或**证书文件**（`.p12`）。如果两者均未指定，应用程序将使用仅适用于这台 Mac 的临时签名。如果提供来自`xcrun notarytool store-credentials`的**钥匙串配置文件**，或者提供 App Store Connect API 密钥及其 ID 和颁发者 ID，Package 还会对应用程序进行公证。",
+      "targetHash": "3ef6766d854623db46b67fbe88d275ff7812e955fa65bb8871f9a1b60b2736d1",
+      "machineHash": "3ef6766d854623db46b67fbe88d275ff7812e955fa65bb8871f9a1b60b2736d1",
+      "machineText": "在 macOS 设置的 **签名** 下设置 **签名身份**或 **证书文件**（`.p12`）。如果两者都没有设置，应用将使用临时签名，且仅适用于这台 Mac。如果有来自 `xcrun notarytool store-credentials` 的 **钥匙串配置文件**，或者 App Store Connect API 密钥及其 ID 和颁发者 ID，Package 还会对应用进行公证。",
       "status": "machine-translated",
       "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:44Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",
-      "targetHash": "7c24d43e6da00206cd5c9b39f1e58e8fc9be5533d38da96f78b184da5a1cff68",
-      "machineHash": "7c24d43e6da00206cd5c9b39f1e58e8fc9be5533d38da96f78b184da5a1cff68",
-      "machineText": "在 Windows 设置的 **Signing** 下设置 **Certificate file**（`.pfx`）或 **Certificate thumbprint**。使用证书指纹需要 SignTool。除非另行设置，否则 **Timestamp server** 为 `http://timestamp.digicert.com`。",
+      "targetHash": "be4368f9df2e8e366a4aad95303d843a1548d80d7324370c860457871fd810c2",
+      "machineHash": "be4368f9df2e8e366a4aad95303d843a1548d80d7324370c860457871fd810c2",
+      "machineText": "在 Windows 设置的 **签名** 下设置 **证书文件**（`.pfx`）或 **证书指纹**。使用证书指纹需要 SignTool。除非另行设置，否则 **时间戳服务器**为 `http://timestamp.digicert.com`。",
       "status": "machine-translated",
       "sourcePreview": "A **Certificate file** (`.pfx`) or a **Certificate thumbprint**, under **Signing** in the Windows se…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0022-text-01": {
       "sourceHash": "6340bab4139cc9381fc4c98ab1ea164425ca78bc27b11f9f48d8104868f2ab4c",
-      "targetHash": "be2e79960d384b6a17f51ecfcaeb2222cac4e72b9de837adcb9c4bc5f7081582",
-      "machineHash": "be2e79960d384b6a17f51ecfcaeb2222cac4e72b9de837adcb9c4bc5f7081582",
-      "machineText": "在 Linux 设置的 **Signing** 下设置 **PGP key file**。AppImage 和 Void 软件包都不会被签名，因此若要签名其他软件包，请将这两项关闭。",
+      "targetHash": "afda82c766ccabb040d8c72341b66bcddd255da8508dec4ad243cc1b49823d5a",
+      "machineHash": "afda82c766ccabb040d8c72341b66bcddd255da8508dec4ad243cc1b49823d5a",
+      "machineText": "在 Linux 设置的 **签名** 下设置 **PGP 密钥文件**。AppImage 和 Void 软件包均无法签名，因此要为其他软件包签名，请关闭这两项。",
       "status": "machine-translated",
       "sourcePreview": "A **PGP key file**, under **Signing** in the Linux settings. Nothing signs an AppImage or a Void pac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0023-text-01": {
       "sourceHash": "8d85b03561da57a107d1ba9d40acf5ba9107014dc675674d808eb8e4d8cd836d",
-      "targetHash": "f73799da73f6728eaa0912ca5eb5144f3f4449b5e70306ac2997d3b91081837b",
-      "machineHash": "f73799da73f6728eaa0912ca5eb5144f3f4449b5e70306ac2997d3b91081837b",
-      "machineText": "Sign 会将名为 `signed` 的配置文件写入 `wails.yaml`；启用后，Package 为 `wails3 build signed`。如果 `wails.yaml` 中已有同名配置文件，但它并非由 Sign 写入，请先将其重命名。",
+      "targetHash": "38751ee56df542b2cb0cd013b6f1b56dd4fef342c2bc23a27e8da43dc66e1a02",
+      "machineHash": "38751ee56df542b2cb0cd013b6f1b56dd4fef342c2bc23a27e8da43dc66e1a02",
+      "machineText": "Sign 会将名为 `signed` 的配置文件写入 `wails.yaml`；启用后，Package 为 `wails3 build signed`。如果 `wails.yaml` 中已有同名但并非由 Sign 写入的配置文件，请先将其重命名。",
       "status": "machine-translated",
       "sourcePreview": "Sign writes a profile called `signed` to `wails.yaml`, and with it on, Package is `wails3 build sign…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0024-heading-01": {
       "sourceHash": "39063ae1f52d0b918d858931255448ad26024323ec1212a54c596bbe66e71a98",
@@ -304,127 +304,127 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0025-text-01": {
       "sourceHash": "7294c391fbcb50a3b692c8c5f1e0d7b33e0ec5a98740e80ac8d43ff2d387a22e",
-      "targetHash": "f5bab32b9786aaa6a595213d09bb349e3258e5f7f6eb58957e9eba5730eda3e1",
-      "machineHash": "f5bab32b9786aaa6a595213d09bb349e3258e5f7f6eb58957e9eba5730eda3e1",
-      "machineText": "软件包旁边的 **\u003e**，或 **Other targets** 下的某个系统，会在 **Targets** 面板中打开相应设置。关闭该面板前，它会取代 Pipeline 和 Console。面板中的选项卡为 **macOS**、**Windows**、**Linux**、**Defaults** 和 **Tools**。",
+      "targetHash": "be9dee3c409634e130f510e71fdb724efc16042d31cb067b39ebde5098838b51",
+      "machineHash": "be9dee3c409634e130f510e71fdb724efc16042d31cb067b39ebde5098838b51",
+      "machineText": "软件包旁的 **\u003e**，或 **其他目标** 下的系统，可在 **目标** 面板中打开相应设置。关闭该面板之前，它会取代 Pipeline 和 Console。面板包含 **macOS**、**Windows**、**Linux**、**默认值**和 **工具**选项卡。",
       "status": "machine-translated",
       "sourcePreview": "The **\u003e** beside a package, or a system under **Other targets**, opens its settings in the **Targets…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0026-text-01": {
       "sourceHash": "28d493dc761fd8f65654b1262c448456cf9f4aa9346fca27c5df2222b40af766",
-      "targetHash": "d19b0bb18304cdb470a063c6b4a7b6ca6002011d3f39a9be804432ee07a1e713",
-      "machineHash": "d19b0bb18304cdb470a063c6b4a7b6ca6002011d3f39a9be804432ee07a1e713",
-      "machineText": "**App**：**Minimum macOS**。",
+      "targetHash": "d64b7791757d3900df77cb45a756b239cd4b21563506313f85c6f6f83d78e8ea",
+      "machineHash": "d64b7791757d3900df77cb45a756b239cd4b21563506313f85c6f6f83d78e8ea",
+      "machineText": "**应用**：**最低 macOS 版本**。",
       "status": "machine-translated",
       "sourcePreview": "**App**: the **Minimum macOS**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0027-text-01": {
       "sourceHash": "8813b44f13061635a0bb60e4275ecccf4878a3fd9c794f8af03da5be1dc602df",
-      "targetHash": "efcef177b059ffdeb566ca8ee6766e382de9ec548251d189727b54d11e435cdd",
-      "machineHash": "efcef177b059ffdeb566ca8ee6766e382de9ec548251d189727b54d11e435cdd",
-      "machineText": "**Disk image**：**Design disk image…** 会打开用于设计其窗口的设计器。拖动图标来放置它们，并选择尺寸以及背景颜色、渐变或图片。更改会随时保存到 `build/darwin/dmg.json`。",
+      "targetHash": "682e1a7b99117fd2948321fd10ea0b1652a25e55a9218b484a3361a1702b2f11",
+      "machineHash": "682e1a7b99117fd2948321fd10ea0b1652a25e55a9218b484a3361a1702b2f11",
+      "machineText": "\u003cstrong\u003e磁盘映像\u003c/strong\u003e：\u003cstrong\u003e设计磁盘映像…\u003c/strong\u003e会打开其窗口设计器。拖动图标来放置它们，并选择尺寸、背景颜色、渐变或图片。更改会随时保存到 `build/darwin/dmg.json`。",
       "status": "machine-translated",
       "sourcePreview": "**Disk image**: **Design disk image…** opens a designer for its window. Drag the icons to place them…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0028-text-01": {
       "sourceHash": "871ad503b30b9f08ea5871a0c841d2090e5cb6ee5a4bfecb508a90d81f2d7278",
-      "targetHash": "575863e35e0aa05d86ddea52c915ca09029ecf93d5a648e8105210aa96c39321",
-      "machineHash": "575863e35e0aa05d86ddea52c915ca09029ecf93d5a648e8105210aa96c39321",
-      "machineText": "上述 **Signing** 和 **Notarising**。",
+      "targetHash": "3d91f9e1748bf4fde13ee083e8c3b95947f7e243594eef6c7fd2c840d049a3b6",
+      "machineHash": "3d91f9e1748bf4fde13ee083e8c3b95947f7e243594eef6c7fd2c840d049a3b6",
+      "machineText": "上文所述的 **签名**和 **公证**。",
       "status": "machine-translated",
       "sourcePreview": "**Signing** and **Notarising**, above.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0029-text-01": {
       "sourceHash": "07a0aa44e270e4c94b940dd631c77cdab53621d8d26a67d02c25cdd227cbc0eb",
-      "targetHash": "ab4979eee6e8bd04e645785a4374ba091d425752e5489054d01ed1b453f13c5d",
-      "machineHash": "ab4979eee6e8bd04e645785a4374ba091d425752e5489054d01ed1b453f13c5d",
-      "machineText": "**Installer**：通过 **Install for** 选择为所有人安装还是仅为执行安装的用户安装，并设置 **Language**、**Shortcuts**、**Compression**、**Install folder** 和 **License file**；对于带 Web 视图的应用，还可设置在缺少 **WebView2** 时是否安装它。自定义的 **Installer script** 会取代内置脚本。",
+      "targetHash": "b3a279aedde18d4bb610dffafc34744369e03f2e13775c5d2d236dd6b2ccc677",
+      "machineHash": "b3a279aedde18d4bb610dffafc34744369e03f2e13775c5d2d236dd6b2ccc677",
+      "machineText": "**安装程序**：**安装范围**可选择所有人或仅安装者，还可设置 **语言**、**快捷方式**、**压缩**、**安装文件夹**、**许可证文件**，以及对于包含 Web 视图的应用，在缺少 **WebView2** 时是否安装它。自定义的 **安装程序脚本**会取代内置脚本。",
       "status": "machine-translated",
       "sourcePreview": "**Installer**: **Install for** everyone or just the person installing, the **Language**, the **Short…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0030-text-01": {
       "sourceHash": "e7dd6111d069341bc6a2b46e7a271405c67fbddab5e25f40f73744dd882116fd",
-      "targetHash": "885f259c2dd45a88cf46ee9cf1b972bb435db793b41e44671867a1a6fd52a62e",
-      "machineHash": "885f259c2dd45a88cf46ee9cf1b972bb435db793b41e44671867a1a6fd52a62e",
-      "machineText": "**MSIX**：**Publisher** 和 **Manifest**；Publisher 必须与证书的主题匹配。",
+      "targetHash": "7bae0910af47aad104e7ae985ff0c79409f7dc359b6bae19d3b08e5f2ca8b3a6",
+      "machineHash": "7bae0910af47aad104e7ae985ff0c79409f7dc359b6bae19d3b08e5f2ca8b3a6",
+      "machineText": "**MSIX**：**发布者**（必须与证书的主题匹配）以及 **清单**。",
       "status": "machine-translated",
       "sourcePreview": "**MSIX**: the **Publisher**, which has to match the certificate's subject, and the **Manifest**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0031-text-01": {
       "sourceHash": "0c32aaddce0144c8bb189afcf95038b43eb483f3e56031bbe5773fea5aefdc79",
-      "targetHash": "0e2501de14c09e965f0b8fc9dde1f91b21010671d57934533e2d61efd6f23c70",
-      "machineHash": "0e2501de14c09e965f0b8fc9dde1f91b21010671d57934533e2d61efd6f23c70",
-      "machineText": "上述 **Signing**。",
+      "targetHash": "3a540b79cf4167c982f053842a412b549126a3aced1e4d9a91fc9650f0da2d68",
+      "machineHash": "3a540b79cf4167c982f053842a412b549126a3aced1e4d9a91fc9650f0da2d68",
+      "machineText": "上文所述的 **签名**。",
       "status": "machine-translated",
       "sourcePreview": "**Signing**, above.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0032-text-01": {
       "sourceHash": "a84d3c5d97b5f1305d97d0a0a2a99cc31c882afcc2a8d2288d04a9f0a2f0e7cc",
-      "targetHash": "d4e68251608ce2ef3acf5230b563c9f373f25d8e0f6aef59c0d50645da0514e0",
-      "machineHash": "d4e68251608ce2ef3acf5230b563c9f373f25d8e0f6aef59c0d50645da0514e0",
-      "machineText": "**All packages**：以 `Name \u003cemail\u003e` 表示的 **Maintainer**。",
+      "targetHash": "79e615ce44fa96a3d75af8d052fe531eb3b43951060f4ff61387e05dcecc1060",
+      "machineHash": "79e615ce44fa96a3d75af8d052fe531eb3b43951060f4ff61387e05dcecc1060",
+      "machineText": "**所有软件包**：**维护者**，格式为 `Name \u003cemail\u003e`。",
       "status": "machine-translated",
       "sourcePreview": "**All packages**: the **Maintainer**, as `Name \u003cemail\u003e`.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0033-text-01": {
       "sourceHash": "18accd116e6f22feb9c0eb1cebc5cb486c586f20f338889d8d0ea65b11485b2d",
-      "targetHash": "73cf6d7ed9c5ee0ed865a350f40fbd6359bca88c096814857fb70348484a9421",
-      "machineHash": "73cf6d7ed9c5ee0ed865a350f40fbd6359bca88c096814857fb70348484a9421",
-      "machineText": "每个软件包的 **Dependencies**，以及 `.deb` 的 **Section**。",
+      "targetHash": "c466708252f9a57f2a8a08b514b16b415b71c9d9c5c9a393b6d3609e587541e8",
+      "machineHash": "c466708252f9a57f2a8a08b514b16b415b71c9d9c5c9a393b6d3609e587541e8",
+      "machineText": "每种软件包的 **依赖项**，以及 `.deb` 的 **分类**。",
       "status": "machine-translated",
       "sourcePreview": "Each package's **Dependencies**, and a `.deb`'s **Section**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0034-text-01": {
       "sourceHash": "03e31dcb9aa9df23f1905b411d660955e1b524ff37dab7aff439008f4951cd90",
-      "targetHash": "bbc77f1da18e12148f8c57dd637a5ad1560e39a9c8c0df1bd5aea9893f58b10b",
-      "machineHash": "bbc77f1da18e12148f8c57dd637a5ad1560e39a9c8c0df1bd5aea9893f58b10b",
-      "machineText": "**AppImage**：其**类别**、**GTK** 3或4、**更新信息**以及一个**校验和文件**。",
+      "targetHash": "282ea0f119b346ea7650baec59d08c24b328d5105e4c44237cf35fe77814598a",
+      "machineHash": "282ea0f119b346ea7650baec59d08c24b328d5105e4c44237cf35fe77814598a",
+      "machineText": "**AppImage**：它的**类别**、**GTK** 3或4、**更新信息**以及一个\n  **校验和文件**。",
       "status": "machine-translated",
       "sourcePreview": "**AppImage**: its **Categories**, **GTK** 3 or 4, **Update information** and a **Checksum file**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0035-text-01": {
       "sourceHash": "0c32aaddce0144c8bb189afcf95038b43eb483f3e56031bbe5773fea5aefdc79",
@@ -436,21 +436,81 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0036-text-01": {
       "sourceHash": "4e4bf064c8834bc6cd4b76dc9b59a328f77c53f1fb7c1c3d20bcd233ed2b3cc1",
-      "targetHash": "31220eb155416df22c2149f9a1e8c5cb42748705ce6c61ce7204521420ef4c11",
-      "machineHash": "31220eb155416df22c2149f9a1e8c5cb42748705ce6c61ce7204521420ef4c11",
-      "machineText": "设置取自项目的`wails.yaml`；若项目中没有，则取自你的默认值；若仍没有，则使用内置值。设置的标签会注明其来源。将指针停在某项设置上，即可为当前项目设置该项、恢复默认值，或**保存为所有项目的默认值**。**默认值**选项卡列出了你的默认值；在所有系统上，这些默认值都保存在`~/.config/wails/defaults.yaml`中；如果设置了`$XDG_CONFIG_HOME`，则保存在该目录下。",
+      "targetHash": "61d79d50d0f4cf14566f4f4e83bf6c80ef0776466036f79d966aee76e07c1ad4",
+      "machineHash": "61d79d50d0f4cf14566f4f4e83bf6c80ef0776466036f79d966aee76e07c1ad4",
+      "machineText": "设置取自项目的`wails.yaml`；如果项目中没有，则取自你的默认设置；如果仍没有，则使用内置值。设置的标签会标明其来源。将指针停在某项设置上，即可为当前项目设置它、恢复默认值，或**保存为所有项目的默认值**。**默认值**选项卡会列出你的默认设置；在所有系统上，这些设置都保存在`~/.config/wails/defaults.yaml`中，若设置了`$XDG_CONFIG_HOME`，则保存在该目录下。",
       "status": "machine-translated",
       "sourcePreview": "A setting comes from the project's `wails.yaml`, or else from your own defaults, or else what is bui…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "b0037-heading-01": {
+      "sourceHash": "578553d2af56fb1dc1a0f3926e5e00cecc1631610e1457a6ba6be385567f0e19",
+      "targetHash": "9ea1c23c0ac02ec0ef2cbc79fdd81a92d4bd569030c010c59c981778765fc1b0",
+      "machineHash": "9ea1c23c0ac02ec0ef2cbc79fdd81a92d4bd569030c010c59c981778765fc1b0",
+      "machineText": "手机和平板电脑",
+      "status": "machine-translated",
+      "sourcePreview": "Phones and tablets",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:57:05Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "a37c9979d51f238a1237aff3d35622a27378e908b1216d6b13a0d8102823fc01",
+      "targetHash": "3eb9a7af76c389b8cfb579bf2532fec7315f109d83294db6052d2edb6d90597e",
+      "machineHash": "3eb9a7af76c389b8cfb579bf2532fec7315f109d83294db6052d2edb6d90597e",
+      "machineText": "**其他目标**中也列出了 iOS 和 Android。选择其中一个；如果项目尚不能为该目标构建，**添加 iOS**或**添加 Android**会将其添加到项目中。此操作只会将目标写入`wails.yaml`：视图和 Go 代码保持不变，而 Wake 每次构建时都会在`.wails`下生成手机项目。使用 Taskfile 构建的项目必须先迁移到 Wake。",
+      "status": "machine-translated",
+      "sourcePreview": "**Other targets** lists iOS and Android too. Choose one, and if the project does not build for it ye…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:57:05Z"
+    },
+    "b0039-text-01": {
+      "sourceHash": "319729792fa395e9314a38df6939c7706943d91a0d96655c1876f125011aff52",
+      "targetHash": "4d115382c419584fb7f023e0e00dd4376ee2faafdc24af289dca45c799be3831",
+      "machineHash": "4d115382c419584fb7f023e0e00dd4376ee2faafdc24af289dca45c799be3831",
+      "machineText": "**iOS**需要在装有 Xcode 的 Mac 上构建。在 Windows 或 Linux 上，你仍可添加并配置 iOS 目标，然后在 Mac 上构建。**为模拟器构建**会生成供 iOS Simulator 使用的应用，无需 Apple 账户。**为 iOS 打包**会生成用于设备或 App Store 的`.ipa`，并且需要**签名身份**和**预置描述文件**。",
+      "status": "machine-translated",
+      "sourcePreview": "**iOS** is built on a Mac with Xcode. On Windows or Linux you can still add it and set it up, then b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:57:05Z"
+    },
+    "b0040-text-01": {
+      "sourceHash": "820d0f1730b56981b7f1659d42d9317404d396a5281e5c72f38ca0dad86393d5",
+      "targetHash": "b55621e547c92d352cd2bd0e66121221e8329761a5ba54d7cbbe0ce0a06b545e",
+      "machineHash": "b55621e547c92d352cd2bd0e66121221e8329761a5ba54d7cbbe0ce0a06b545e",
+      "machineText": "**Android**需要 Java、Android SDK 和 Android NDK；**工具**选项卡会说明如何安装每一项。**为 Android 打包**会生成未签名的软件包，因此 Play Console 会拒绝它。**打包并签名**会生成已签名的软件包，并且需要**密钥库**、**密钥别名**和**密码变量**。密码变量是存放密码的环境变量名称，必须在启动 Constructor 前设置。",
+      "status": "machine-translated",
+      "sourcePreview": "**Android** needs Java, the Android SDK and the Android NDK, and the **Tools** tab shows how to inst…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:57:05Z"
+    },
+    "b0041-text-01": {
+      "sourceHash": "c4cf9766e015dcffd10cc8144c294024c16373adddcc2ad4a0ec028d01c35a61",
+      "targetHash": "8c39e30cd3b9b7d159018a8687a2148f33452d49e113b9729c0a37dc46c23395",
+      "machineHash": "8c39e30cd3b9b7d159018a8687a2148f33452d49e113b9729c0a37dc46c23395",
+      "machineText": "每个手机目标的页面都会列出缺少的工具，而每次构建生成的内容则显示在流水线中。[手机和平板电脑](/experimental/fluidui/mobile/)介绍了所需工具，以及如何在模拟器、仿真器或设备上运行。",
+      "status": "machine-translated",
+      "sourcePreview": "A phone's page names any tool it lacks, and what each build makes appears in the Pipeline. [Phones a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:57:05Z"
+    },
+    "b0042-heading-01": {
       "sourceHash": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
       "targetHash": "5ca6730d441522017552bf309fcddbed161b77440dc3a11d9945788d802afdb3",
       "machineHash": "5ca6730d441522017552bf309fcddbed161b77440dc3a11d9945788d802afdb3",
@@ -460,21 +520,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
-    "b0038-text-01": {
+    "b0043-text-01": {
       "sourceHash": "876677841e445e818610309cae7b4fd26c4abbf330f3d3237ef2118fbdf6b1be",
-      "targetHash": "0303231a5de437ce502ebf0b2efb02feb4252b161f4ce2d7535b06f67787f15c",
-      "machineHash": "0303231a5de437ce502ebf0b2efb02feb4252b161f4ce2d7535b06f67787f15c",
-      "machineText": "**工具**选项卡会显示此计算机上已安装的工具。Go 是唯一必须安装的工具；其余工具仅在名称中指定了它们的软件包和目标需要，例如 NSIS、Docker 或 Podman、Xcode 或 SignTool。缺少的工具旁会显示**如何安装**，其中包含适用于你的系统的命令；安装后，点击**再次检查**即可重新检查。",
+      "targetHash": "1932d79f116a2101a1f24ab55c06c85591a846c5e92f30936b569c125df971a7",
+      "machineHash": "1932d79f116a2101a1f24ab55c06c85591a846c5e92f30936b569c125df971a7",
+      "machineText": "**工具**选项卡会显示这台计算机上已安装的工具。Go 是唯一必须安装的工具；其余工具仅在使用明确要求它们的软件包和目标时才需要，例如 NSIS、Docker 或 Podman、Xcode 或 SignTool。缺少的工具会提供**安装方法**，其中包含适用于你的系统的命令；安装后，选择**重新检查**即可再次检测。",
       "status": "machine-translated",
       "sourcePreview": "The **Tools** tab says what is installed on this computer. Go is the only one you must have: the res…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
-    "b0039-heading-01": {
+    "b0044-heading-01": {
       "sourceHash": "3204b046f036f101604d61f82a08d52ff1e74fb895cb78d1a10017d1c515a495",
       "targetHash": "87f4616ccb7e433b74507491b510cd6bdae7ab84572e9195afa3c3fd50ecbd30",
       "machineHash": "87f4616ccb7e433b74507491b510cd6bdae7ab84572e9195afa3c3fd50ecbd30",
@@ -484,33 +544,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
-    "b0040-text-01": {
+    "b0045-text-01": {
       "sourceHash": "5c04cb74ac36cf4bc0cec5fac80fb5406984665f30180e5a2996fddaf56427ae",
-      "targetHash": "3defaa8533679a462e7956ea05ad199f00916454c8f87a5df56e30c694374454",
-      "machineHash": "3defaa8533679a462e7956ea05ad199f00916454c8f87a5df56e30c694374454",
-      "machineText": "**流水线**会在运行构建和打包之前，根据构建系统[Wake](/experimental/wake/)的计划绘制各个步骤：视图、图标、编译、签名以及每个软件包。运行时，各步骤会依次亮起，随后显示耗时；如果没有任何更改，则显示“已是最新”。点击已完成的步骤可查看其生成的内容；点击失败的步骤可在控制台中查看失败原因。拖动可在其中移动。使用鼠标滚轮、双指捏合或按住 Ctrl 滚动可进行缩放。",
+      "targetHash": "bf635741341c825300eb97629cdd7766805ec70487ec0ac0b14bd8219439c0a1",
+      "machineHash": "bf635741341c825300eb97629cdd7766805ec70487ec0ac0b14bd8219439c0a1",
+      "machineText": "**流水线**会在运行前，根据构建系统[Wake](/experimental/wake/)的计划绘制“构建”和“打包”的各个步骤：视图、图标、编译、签名以及各个软件包。运行时，每个步骤会亮起，随后显示所用时间；如果没有任何变化，则显示“已是最新”。单击已完成的步骤可查看其生成的内容；单击失败的步骤可在控制台中查看原因。拖动可以在流水线中移动。使用鼠标滚轮、双指捏合或按住 Ctrl 滚动可以缩放。",
       "status": "machine-translated",
       "sourcePreview": "The **Pipeline** draws the steps of Build and Package before they run, from the plan of [Wake](/expe…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
-    "b0041-text-01": {
+    "b0046-text-01": {
       "sourceHash": "489fddaa3af0b443b3700df31327d44f68b28741ed52e452cb9973ac237392ff",
-      "targetHash": "dbd543da6d6cd263e040ff7e42dde1619d760f543d33b39f3ce8ff14f06b35ec",
-      "machineHash": "dbd543da6d6cd263e040ff7e42dde1619d760f543d33b39f3ce8ff14f06b35ec",
-      "machineText": "在 Wake 推出之前创建的项目使用 Taskfile 构建。其 Deploy 阶段可以运行，但部分设置会呈灰色，Sign 会显示“仅限 Wake”。`wails3 migrate`目前还不能迁移此类项目，因此要将其迁移到 Wake，请使用`wails3 init`新建一个项目，然后按照[已知限制](/experimental/fluidui/what-to-expect/)中的说明，将你的`main.go`、`views/`和图片复制进去。",
+      "targetHash": "862dc322ae025e5a0538438bd400f9d24224b97ac2c804025cbf4a6e8039fbbd",
+      "machineHash": "862dc322ae025e5a0538438bd400f9d24224b97ac2c804025cbf4a6e8039fbbd",
+      "machineText": "在 Wake 出现之前创建的项目使用 Taskfile 构建。其 Deploy 阶段可以工作，但部分设置会变灰，而且 Sign 会显示“仅限 Wake”。`wails3 migrate`目前还不能迁移此类项目。因此，要将项目迁移到 Wake，请使用`wails3 init`创建新项目，再复制你的`main.go`、`views/`和图片，具体方法见[已知限制](/experimental/fluidui/what-to-expect/)。",
       "status": "machine-translated",
       "sourcePreview": "A project made before Wake builds with a Taskfile. Its Deploy stage works, but some settings are dim…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:38Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
-    "b0042-text-01": {
+    "b0047-text-01": {
       "sourceHash": "0b26a5c94f5af787ec3b1814cebe986991816adaf34df61023c7cdacf472e943",
       "targetHash": "e3d53fbcdf319b6744f856510c22bbb9be3e1bfecf6e1b8af47d5a80a84b9062",
       "machineHash": "e3d53fbcdf319b6744f856510c22bbb9be3e1bfecf6e1b8af47d5a80a84b9062",
@@ -520,19 +580,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "fm-description": {
       "sourceHash": "b9d1f71a6f62f8441e6ea52709a5e1af70ee4b89bd0052e270f75981e375c8f5",
-      "targetHash": "9da4a316523fac81ed92f321922d40846255a021c3178a3d57f32dd2b0e4a984",
-      "machineHash": "9da4a316523fac81ed92f321922d40846255a021c3178a3d57f32dd2b0e4a984",
-      "machineText": "为应用命名，选择 Package 在各系统上生成的内容，对其进行签名，并在 Constructor 的 Deploy 阶段通过 Pipeline 跟踪构建过程。",
+      "targetHash": "ba3aa4c0c2dfc1f55bb7075b64ba47ff7d6658204e1c0cce787b5c8e7ef502b8",
+      "machineHash": "ba3aa4c0c2dfc1f55bb7075b64ba47ff7d6658204e1c0cce787b5c8e7ef502b8",
+      "machineText": "为应用命名，选择 Package 在各系统上生成的内容，为其签名，并在 Constructor 的 Deploy 阶段通过 Pipeline 跟踪构建过程。",
       "status": "machine-translated",
       "sourcePreview": "Name your application, choose what Package makes for each system, sign it, and follow the build in t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "fm-title": {
       "sourceHash": "a5101b8ee7dc81c7cc077b7349fded33f5df09f7920fb30f8509f5dcd06e23ef",
@@ -544,7 +604,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0002-label-002": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -556,7 +616,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0002-label-003": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -568,7 +628,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0002-label-004": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -580,7 +640,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0003-label-005": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -592,7 +652,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0003-label-006": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -604,7 +664,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0003-label-007": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -616,7 +676,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0004-label-008": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -628,7 +688,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0004-label-009": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -640,7 +700,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     },
     "tab0004-label-010": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -652,7 +712,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T11:57:05Z"
     }
   }
 }

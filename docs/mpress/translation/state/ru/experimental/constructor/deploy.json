@@ -8,51 +8,51 @@
   "segments": {
     "a0001-alt-01": {
       "sourceHash": "080a1f4a2d89ac89b1233b74085907cf678dbacc262ec630b78cd2ef9a1904f4",
-      "targetHash": "d95b4ca3ea59b705dfe338b55953bfbb75b15127ccdb82c9496436642b8ee428",
-      "machineHash": "d95b4ca3ea59b705dfe338b55953bfbb75b15127ccdb82c9496436642b8ee428",
-      "machineText": "Развёртывание: слева — идентификационные данные приложения и пакеты, создаваемые командой «Упаковать», внизу — кнопки «Собрать» и «Упаковать», а справа — конвейер от представлений и компиляции до создания каждого пакета Linux",
+      "targetHash": "9c290ddc22fd81561a3a00ffea4a7595fdd282e6443dd666eab97c6640e25d98",
+      "machineHash": "9c290ddc22fd81561a3a00ffea4a7595fdd282e6443dd666eab97c6640e25d98",
+      "machineText": "Развёртывание: слева — сведения о приложении и пакеты, создаваемые командой «Создать пакет», внизу — кнопки «Собрать» и «Создать пакет», а справа — конвейер от представлений и компиляции до создания каждого пакета Linux",
       "status": "machine-translated",
       "sourcePreview": "Deploy: the application's identity and what Package makes on the left, with Build and Package at its…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0001-text-01": {
       "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
-      "targetHash": "d57d3fb251c34a863ce090ebddb6c4c2b8865650f6b30029b5de68c3e9457102",
-      "machineHash": "d57d3fb251c34a863ce090ebddb6c4c2b8865650f6b30029b5de68c3e9457102",
-      "machineText": "На этапе **Развёртывание** проект превращается в готовый продукт, который можно передать пользователю. На панели слева указаны название приложения и то, что нужно создать. В нижней части находятся кнопки **Собрать** и **Упаковать**, а панель **Конвейер** справа отображает выполнение каждого шага.",
+      "targetHash": "14e32911c1b37039ea5778f698e41b073fab06f7a903515e5f59cb356b009af8",
+      "machineHash": "14e32911c1b37039ea5778f698e41b073fab06f7a903515e5f59cb356b009af8",
+      "machineText": "На этапе **Развёртывание** проект превращается в готовый к передаче продукт. На панели слева указаны имя приложения и то, что нужно создать. В нижней части расположены кнопки **Собрать** и **Создать пакет**, а **Конвейер** справа позволяет следить за выполнением каждого шага.",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:44Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
-      "targetHash": "aa20ef525cada74a801f7711effd42fb334653ddceedc17e8de62ff4c242da15",
-      "machineHash": "aa20ef525cada74a801f7711effd42fb334653ddceedc17e8de62ff4c242da15",
-      "machineText": "Укажите имя",
+      "targetHash": "efbcaa68914c09b9e3bc6b32097777fc68f76bd70c925f4907b5db4b90f27a23",
+      "machineHash": "efbcaa68914c09b9e3bc6b32097777fc68f76bd70c925f4907b5db4b90f27a23",
+      "machineText": "Задайте имя",
       "status": "machine-translated",
       "sourcePreview": "Name it",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0003-text-01": {
       "sourceHash": "786498452b20af926d64ab0f4b00adf192cc172803eb6901f28bb8eaf4235b9c",
-      "targetHash": "0b925ff807c36fa6d57e3b1d142b75ee722389415028fecc2c943ba9a5a2f860",
-      "machineHash": "0b925ff807c36fa6d57e3b1d142b75ee722389415028fecc2c943ba9a5a2f860",
-      "machineText": "В верхней части панели «Развёртывание» находятся идентификационные данные приложения: **Название продукта**, **Компания**, **Идентификатор приложения**, **Версия** и **Описание** в разделе **Сведения**. При выходе из каждого поля его значение сохраняется в `wails.yaml` в разделе `project:`. При переименовании продукта также переименовывается окно, заголовком которого было прежнее имя.",
+      "targetHash": "3a2bedf8b1ec359aaf5c1511dba4a8a02190aecb1efe58b52cfa580684eb1666",
+      "machineHash": "3a2bedf8b1ec359aaf5c1511dba4a8a02190aecb1efe58b52cfa580684eb1666",
+      "machineText": "В верхней части панели «Развёртывание» находятся сведения о приложении: **Название продукта**, **Компания**, **Идентификатор приложения**, **Версия** и **Описание** в разделе **Подробности**. Значение каждого поля сохраняется в `wails.yaml` в разделе `project:` при выходе из поля. При переименовании продукта также переименовывается окно, заголовком которого служило прежнее название.",
       "status": "machine-translated",
       "sourcePreview": "The top of the Deploy panel is the application's identity: **Product name**, **Company**, **Applicat…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0004-text-01": {
       "sourceHash": "3d38b42c58eae40ab529721b0ffbbd8b2bc9166d52e99718c57dd6214a0188ed",
@@ -64,79 +64,79 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0005-heading-01": {
       "sourceHash": "6b4e735ec43761cf53ad849691d49976c94eec0f0d2fa295e9bd9b955d9eb480",
-      "targetHash": "ae9effdd2d0eed5a20f02af1a862fb729964c5cf301449e4e91a4dbc450700ed",
-      "machineHash": "ae9effdd2d0eed5a20f02af1a862fb729964c5cf301449e4e91a4dbc450700ed",
-      "machineText": "Сборка и упаковка",
+      "targetHash": "c876a948eb27b572d11102e3d5b31830bbb736217762af7a787092f86c8f6d6d",
+      "machineHash": "c876a948eb27b572d11102e3d5b31830bbb736217762af7a787092f86c8f6d6d",
+      "machineText": "Сборка и создание пакетов",
       "status": "machine-translated",
       "sourcePreview": "Build and Package",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0006-text-01": {
       "sourceHash": "7878d6677ed4d0cddbc678512a61511045ed6ed0819aca98f7d03bdec909514f",
-      "targetHash": "d52d435a6eccba71636e23cb8e269923e4bca4ab49281cf2a9151ff5c6141923",
-      "machineHash": "d52d435a6eccba71636e23cb8e269923e4bca4ab49281cf2a9151ff5c6141923",
-      "machineText": "**Собрать** — это `wails3 build`: приложение для данного компьютера без создания пакета.",
+      "targetHash": "3531941e2285c9ed3d168b4692ff1ea4260157de819617d16907b316b687b9eb",
+      "machineHash": "3531941e2285c9ed3d168b4692ff1ea4260157de819617d16907b316b687b9eb",
+      "machineText": "**Собрать** — это `wails3 build`: приложение для этого компьютера без создания пакета.",
       "status": "machine-translated",
       "sourcePreview": "**Build** is `wails3 build`: the application for this computer, without packaging it.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0007-text-01": {
       "sourceHash": "913a6a33bf58f953bd7c94012d8cf19ced799aed383a68dde9f4cc70a8b5b17b",
-      "targetHash": "308d9e9d8864d1d5b936968ccdcda74e5e197bc4075af73fca4196fbe17ec542",
-      "machineHash": "308d9e9d8864d1d5b936968ccdcda74e5e197bc4075af73fca4196fbe17ec542",
-      "machineText": "**Упаковать** — это `wails3 package`: приложение и пакеты, выбранные в разделе **Создаваемые пакеты**.",
+      "targetHash": "e5afa3bb93831517c5314762afff8604c2394e82b88c5b575df5b7a39531074b",
+      "machineHash": "e5afa3bb93831517c5314762afff8604c2394e82b88c5b575df5b7a39531074b",
+      "machineText": "**Создать пакет** — это `wails3 package`: приложение и пакеты, выбранные в разделе **Создаваемые пакеты**.",
       "status": "machine-translated",
       "sourcePreview": "**Package** is `wails3 package`: the application and the packages chosen under **Package makes**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0008-text-01": {
       "sourceHash": "9ddc047cb8ff8d38fe08a6b3f6b204ea6e1e63b5ff9feb08cd650db4a48451d1",
-      "targetHash": "fa8861c86d41e43c15e97eceb7515db735ab06a0042aba5fe06b4fd2a402b393",
-      "machineHash": "fa8861c86d41e43c15e97eceb7515db735ab06a0042aba5fe06b4fd2a402b393",
-      "machineText": "В консоли отображается вывод этих операций, а после их завершения в заголовке появляется сообщение «Собрано» или «Упаковано», кнопка **Показать** для отображения результата в файловом менеджере и кнопка **Открыть собранное приложение** для его запуска. Если происходит сбой, в заголовке указывается причина, завершившийся ошибкой шаг в конвейере становится красным, а у последующих шагов появляется пометка «Заблокировано».",
+      "targetHash": "5673ef822448b47e94d2617d297eb0541fd0782972e6b16db92afe0c460affa9",
+      "machineHash": "5673ef822448b47e94d2617d297eb0541fd0782972e6b16db92afe0c460affa9",
+      "machineText": "В консоли отображается вывод этих операций, а после их завершения в её заголовке появляется надпись «Собрано» или «Пакет создан», а также кнопки **Показать** для отображения результата в файловом менеджере и **Открыть собранное приложение** для его запуска. В случае ошибки в заголовке указывается её причина, завершившийся ошибкой шаг становится красным в конвейере, а у последующих шагов появляется состояние «Заблокировано».",
       "status": "machine-translated",
       "sourcePreview": "The Console shows their output, and its headline says \"Built\" or \"Packaged\" when they finish, with *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0009-heading-01": {
       "sourceHash": "b461c5a056d03f68111c6e612898e77774806a930f5ddba0ee3911c6d2df7bd9",
-      "targetHash": "0e18dbb697b0b7b72f5d76e042b9540401b719d6c0efc4de942cde9bcbd26f5b",
-      "machineHash": "0e18dbb697b0b7b72f5d76e042b9540401b719d6c0efc4de942cde9bcbd26f5b",
-      "machineText": "Выберите, что создавать при упаковке",
+      "targetHash": "a9b52ad54e23110318c93a2be0a94a14a08f776220753633eebf0e5c3fd3e00e",
+      "machineHash": "a9b52ad54e23110318c93a2be0a94a14a08f776220753633eebf0e5c3fd3e00e",
+      "machineText": "Выберите создаваемые пакеты",
       "status": "machine-translated",
       "sourcePreview": "Choose what Package makes",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0010-text-01": {
       "sourceHash": "829a69ba09262669c879abcb1c10b65e25a382d3773be175c4dc894f8c2f648c",
-      "targetHash": "79a64fd3165a1667555e4ad34cb9ac1adcc95f4393e118324f62860f3f1d9a59",
-      "machineHash": "79a64fd3165a1667555e4ad34cb9ac1adcc95f4393e118324f62860f3f1d9a59",
-      "machineText": "В разделе **Создаваемые пакеты** перечислено всё, что можно создать на этом компьютере. Само приложение создаётся всегда. Для каждого пакета предусмотрен переключатель, а расположенная рядом кнопка **\u003e** открывает его настройки.",
+      "targetHash": "aface31e9bf94c4366f53f1765c8cff38599b6f46dd8bb3e68d3aa7e66cff4a9",
+      "machineHash": "aface31e9bf94c4366f53f1765c8cff38599b6f46dd8bb3e68d3aa7e66cff4a9",
+      "machineText": "В разделе **Создаваемые пакеты** перечислено всё, что можно создать на этом компьютере. Само приложение создаётся всегда. У каждого пакета есть переключатель, а кнопка **\u003e** рядом с ним открывает его настройки.",
       "status": "machine-translated",
       "sourcePreview": "**Package makes** lists what this computer can make. The application itself is always made. Each pac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0011-text-01": {
       "sourceHash": "5d9bb0950995bb240a67284c2feea9d06b3bf7e96b217746f8f92859423e8e2f",
@@ -148,19 +148,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0012-text-01": {
       "sourceHash": "2eebb599ec33a2224a9bd564f650cd23db0460fe0ca14f19b0e05b7cdd0575f7",
-      "targetHash": "d2143c5baadc9625167d5afcac0071e583c4531f30ed913a63a554f55ae5dd74",
-      "machineHash": "d2143c5baadc9625167d5afcac0071e583c4531f30ed913a63a554f55ae5dd74",
-      "machineText": "**Установщик** (`.exe`) — установщик NSIS. Включён по умолчанию. Стандартный установщик написан на Go, поэтому сам NSIS требуется только при использовании собственного сценария, определений или языка, отличного от английского.",
+      "targetHash": "5f7a65f41e842abe2cf4916fa55e2cad316e468284e9d0d67a6784a763309c9c",
+      "machineHash": "5f7a65f41e842abe2cf4916fa55e2cad316e468284e9d0d67a6784a763309c9c",
+      "machineText": "**Установщик** (`.exe`) — установщик NSIS. Включён по умолчанию. Стандартный установщик написан на Go, поэтому сам NSIS требуется только для собственного сценария, определений или языка, отличного от английского.",
       "status": "machine-translated",
       "sourcePreview": "**Installer** (`.exe`), an NSIS installer. On by default. The stock one is built in Go, so NSIS itse…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0013-text-01": {
       "sourceHash": "58a943b503c9d83a960d6f9593dbf645634463903977bdd9be903cdb0580d0f4",
@@ -172,55 +172,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0014-text-01": {
       "sourceHash": "631f03467b766a191f20d922114b2e74cea9f01bd8a68174ece1e9357189cf26",
-      "targetHash": "ff4339e5397dc9059f9fedc6ade1dec66219a9d1706db22f98bc765b212b63f6",
-      "machineHash": "ff4339e5397dc9059f9fedc6ade1dec66219a9d1706db22f98bc765b212b63f6",
-      "machineText": "**Debian и Ubuntu** (`.deb`), **Fedora** (`.rpm`), **Arch** (`.pkg.tar.zst`) и **Void** (`.xbps`), которые используют установленные в системе GTK и WebKitGTK.",
+      "targetHash": "be740c9b58448128f1601eb6acd2ddf1648180781e42c857a01f1a8a37695e10",
+      "machineHash": "be740c9b58448128f1601eb6acd2ddf1648180781e42c857a01f1a8a37695e10",
+      "machineText": "**Debian и Ubuntu** (`.deb`), **Fedora** (`.rpm`), **Arch** (`.pkg.tar.zst`) и **Void** (`.xbps`), которые получают GTK и WebKitGTK из системы.",
       "status": "machine-translated",
       "sourcePreview": "**Debian and Ubuntu** (`.deb`), **Fedora** (`.rpm`), **Arch** (`.pkg.tar.zst`) and **Void** (`.xbps`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0015-text-01": {
       "sourceHash": "e3d09f367d5c102924761d3fba8b00ca50fc9621b5b9c7667822c9fda59a4bfb",
-      "targetHash": "fb0d305adebea64f6aa9d694bf78d320a06eb0aa5b1873720bdc8243555fa977",
-      "machineHash": "fb0d305adebea64f6aa9d694bf78d320a06eb0aa5b1873720bdc8243555fa977",
-      "machineText": "**AppImage**, в состав которого они входят. Включено по умолчанию.",
+      "targetHash": "51c32c41199d261d7012b4068db0339db3fa03bda962251b4145d4a295661443",
+      "machineHash": "51c32c41199d261d7012b4068db0339db3fa03bda962251b4145d4a295661443",
+      "machineText": "**AppImage**, который включает их в себя. Включён по умолчанию.",
       "status": "machine-translated",
       "sourcePreview": "**AppImage**, which brings them with it. On by default.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0016-text-01": {
       "sourceHash": "05fbaafcf67c8d9777cf6d8d6ceea89bae12d66e763011042428778b3eac5b38",
-      "targetHash": "c8893320c08714855f062f044fc52374d37b7c45a09a6a38dd5e4c8bc53205fc",
-      "machineHash": "c8893320c08714855f062f044fc52374d37b7c45a09a6a38dd5e4c8bc53205fc",
-      "machineText": "Ваш выбор сохраняется в `wails.yaml` в виде `formats:` для каждой системы. Если инструмент для создания пакета отсутствует, рядом с его переключателем отображается кнопка с предупреждением, например **Требуется NSIS**.",
+      "targetHash": "028180bf11e462b50b50d5ae9a268f7bd2a14da23808c093459764d3a75e214b",
+      "machineHash": "028180bf11e462b50b50d5ae9a268f7bd2a14da23808c093459764d3a75e214b",
+      "machineText": "Ваш выбор сохраняется в `wails.yaml` как `formats:` для каждой системы. Если необходимый для пакета инструмент отсутствует, рядом с его переключателем отображается кнопка с предупреждением, например **Требуется NSIS**.",
       "status": "machine-translated",
       "sourcePreview": "Your choices are saved in `wails.yaml`, as `formats:` under each system. A package whose tool is mis…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:38Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0017-text-01": {
       "sourceHash": "4146315047e2db5a35e2355a80ba19094754e1df54bbefd67d3e8f9cb544ca4a",
-      "targetHash": "57af6e088e1294f5ed2a5b921e138f08c658e41b7a1b47275bf3c6f74d0d5add",
-      "machineHash": "57af6e088e1294f5ed2a5b921e138f08c658e41b7a1b47275bf3c6f74d0d5add",
-      "machineText": "Ниже в разделе **Другие целевые системы** перечислены остальные системы и количество создаваемых для каждой из них пакетов. Выберите систему, чтобы указать, какие пакеты для неё создавать, и запустить их упаковку отсюда, если этот компьютер поддерживает такую возможность. В разделе **Инструменты** указано, что требуется для сборки под другую систему, например Docker или Podman.",
+      "targetHash": "1e12a80b6e16ddafcaf1744a146c703c5e69cab550e5b154bb3701743a551409",
+      "machineHash": "1e12a80b6e16ddafcaf1744a146c703c5e69cab550e5b154bb3701743a551409",
+      "machineText": "Ниже, в разделе **Другие целевые системы**, перечислены остальные системы и количество создаваемых для каждой из них пакетов. Выберите систему, чтобы настроить создаваемые для неё пакеты и создать их отсюда, если этот компьютер поддерживает такую возможность. В разделе **Инструменты** указано, что требуется для сборки под другую систему, например Docker или Podman.",
       "status": "machine-translated",
       "sourcePreview": "**Other targets**, below, lists the other systems, each with how many packages it makes. Choose one …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0018-heading-01": {
       "sourceHash": "0e6330b40396867f8782eb3e541afe9d7872ffbc147eae4232023769cc58dc93",
@@ -232,67 +232,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0019-text-01": {
       "sourceHash": "b8a415acdbbe674b51062845a4fee4b308d1e37e4223fb88f102d06bc6645cab",
-      "targetHash": "6ed15534847d5d35562dce5da3972cb9f6fcb74f616410e51681cb0fab7d6fac",
-      "machineHash": "6ed15534847d5d35562dce5da3972cb9f6fcb74f616410e51681cb0fab7d6fac",
-      "machineText": "Включите **Подписать**, чтобы подписать создаваемые при упаковке файлы и избежать предупреждения при их открытии на другом компьютере. Рядом отображается примечание о степени обработки, например «Подписано и нотариально заверено» или «Не подписано». Для подписания сначала необходимо настроить следующее:",
+      "targetHash": "52b9c40f9446071118ca5f6cf435d8c9e478b2d84cbbc9730fcd6df59ee455dc",
+      "machineHash": "52b9c40f9446071118ca5f6cf435d8c9e478b2d84cbbc9730fcd6df59ee455dc",
+      "machineText": "Включите **Подписывать**, чтобы подписать создаваемые пакеты и при их открытии на чужом компьютере не появлялось предупреждение. В примечании рядом указывается степень защиты, например «Подписано и нотариально заверено» или «Не подписано». Для подписи сначала необходимо настроить следующее:",
       "status": "machine-translated",
       "sourcePreview": "Turn on **Sign** to sign what Package makes, so that it opens on someone else's computer without a w…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0020-text-01": {
       "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
-      "targetHash": "c84fbe31da368c90fa7f6bc10b3b027ecbd52cf34385b3d6b4747d00d83caa8b",
-      "machineHash": "c84fbe31da368c90fa7f6bc10b3b027ecbd52cf34385b3d6b4747d00d83caa8b",
-      "machineText": "В разделе **Подписание** настроек macOS укажите **идентификатор подписывающего лица** или **файл сертификата** (`.p12`). Если не указано ни то ни другое, приложение подписывается специальной подписью ad hoc, действующей только на этом компьютере Mac. Если указан **профиль Связки ключей** из `xcrun notarytool store-credentials` либо ключ API App Store Connect, его ID и ID издателя, команда Package также нотариально заверяет приложение.",
+      "targetHash": "f01397c66221c27b5d85d5a27a4ff4bcf01803409fa17b5b1b77ae1a962bd438",
+      "machineHash": "f01397c66221c27b5d85d5a27a4ff4bcf01803409fa17b5b1b77ae1a962bd438",
+      "machineText": "**Идентификатор подписи** или **Файл сертификата** (`.p12`) в разделе **Подпись** настроек macOS. Если не указано ни то ни другое, приложение подписывается ситуативной подписью только для этого компьютера Mac. Если указан **Профиль связки ключей** из `xcrun notarytool store-credentials` либо ключ API App Store Connect вместе с его идентификатором и идентификатором издателя, команда «Создать пакет» также выполняет нотариальное заверение.",
       "status": "machine-translated",
       "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:44Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",
-      "targetHash": "cb4bc763d7630d061727c3237c384eb1e3467e51fa61453f55b715fb4e9aa0e7",
-      "machineHash": "cb4bc763d7630d061727c3237c384eb1e3467e51fa61453f55b715fb4e9aa0e7",
-      "machineText": "**Файл сертификата** (`.pfx`) или **Отпечаток сертификата** в разделе **Подписание** настроек Windows. Для использования отпечатка требуется SignTool. Если не указан другой **Сервер меток времени**, используется `http://timestamp.digicert.com`.",
+      "targetHash": "cd8c505c75ea79791c9870491cabfa6685d50d38871cdf72c5ead4d7520e3464",
+      "machineHash": "cd8c505c75ea79791c9870491cabfa6685d50d38871cdf72c5ead4d7520e3464",
+      "machineText": "**Файл сертификата** (`.pfx`) или **Отпечаток сертификата** в разделе **Подпись** настроек Windows. Для использования отпечатка требуется SignTool. В качестве **Сервера меток времени** используется `http://timestamp.digicert.com`, если вы не укажете другой.",
       "status": "machine-translated",
       "sourcePreview": "A **Certificate file** (`.pfx`) or a **Certificate thumbprint**, under **Signing** in the Windows se…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0022-text-01": {
       "sourceHash": "6340bab4139cc9381fc4c98ab1ea164425ca78bc27b11f9f48d8104868f2ab4c",
-      "targetHash": "60c6459c9f85a1b51074f8901e5d6072634eb54df54e428f585dd91c73669c92",
-      "machineHash": "60c6459c9f85a1b51074f8901e5d6072634eb54df54e428f585dd91c73669c92",
-      "machineText": "**Файл ключа PGP** в разделе **Подписание** настроек Linux. AppImage и пакет Void подписать невозможно, поэтому отключите их, чтобы подписать остальные пакеты.",
+      "targetHash": "00f50537b3f7280774479d47b32d0b767bb560256fd2c1eb1a81f6c15aebeb26",
+      "machineHash": "00f50537b3f7280774479d47b32d0b767bb560256fd2c1eb1a81f6c15aebeb26",
+      "machineText": "**Файл ключа PGP** в разделе **Подпись** настроек Linux. AppImage и пакет Void не подписываются, поэтому отключите их, чтобы подписать остальные пакеты.",
       "status": "machine-translated",
       "sourcePreview": "A **PGP key file**, under **Signing** in the Linux settings. Nothing signs an AppImage or a Void pac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0023-text-01": {
       "sourceHash": "8d85b03561da57a107d1ba9d40acf5ba9107014dc675674d808eb8e4d8cd836d",
-      "targetHash": "e5241bb9b12ef9184a4d3fd4abe32e93f4a584ec4bcde155455aae9a26b17c5a",
-      "machineHash": "e5241bb9b12ef9184a4d3fd4abe32e93f4a584ec4bcde155455aae9a26b17c5a",
-      "machineText": "Функция подписания записывает профиль с именем `signed` в `wails.yaml`. Когда она включена, команда «Упаковать» выполняется как `wails3 build signed`. Если в `wails.yaml` уже существует профиль с таким именем, созданный не этой функцией, сначала переименуйте его.",
+      "targetHash": "8402118d1a9f53fcba021f6290a969695b68831a040a38c50ccf1996087e89e3",
+      "machineHash": "8402118d1a9f53fcba021f6290a969695b68831a040a38c50ccf1996087e89e3",
+      "machineText": "При включении подписи профиль с именем `signed` записывается в `wails.yaml`, а команда «Создать пакет» получает значение `wails3 build signed`. Если в `wails.yaml` уже есть профиль с таким именем, созданный не этой функцией подписи, сначала переименуйте его.",
       "status": "machine-translated",
       "sourcePreview": "Sign writes a profile called `signed` to `wails.yaml`, and with it on, Package is `wails3 build sign…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0024-heading-01": {
       "sourceHash": "39063ae1f52d0b918d858931255448ad26024323ec1212a54c596bbe66e71a98",
@@ -304,19 +304,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0025-text-01": {
       "sourceHash": "7294c391fbcb50a3b692c8c5f1e0d7b33e0ec5a98740e80ac8d43ff2d387a22e",
-      "targetHash": "b20bbcef1013fd4c77d2c0fe199184a117298bcf0482ba82cc0b66102a65a131",
-      "machineHash": "b20bbcef1013fd4c77d2c0fe199184a117298bcf0482ba82cc0b66102a65a131",
-      "machineText": "Кнопка **\u003e** рядом с пакетом или система в разделе **Другие целевые системы** открывает соответствующие настройки на панели **Целевые системы**. До её закрытия эта панель заменяет конвейер и консоль. На ней доступны вкладки **macOS**, **Windows**, **Linux**, **Значения по умолчанию** и **Инструменты**.",
+      "targetHash": "9ad25dee8bf891589cfb6937020fabdc7b1f52a511a5caaf64562d77578e41dd",
+      "machineHash": "9ad25dee8bf891589cfb6937020fabdc7b1f52a511a5caaf64562d77578e41dd",
+      "machineText": "Кнопка **\u003e** рядом с пакетом или система в разделе **Другие целевые системы** открывает её настройки на панели **Целевые системы**. Пока вы не закроете эту панель, она отображается вместо конвейера и консоли. На ней есть вкладки **macOS**, **Windows**, **Linux**, **Значения по умолчанию** и **Инструменты**.",
       "status": "machine-translated",
       "sourcePreview": "The **\u003e** beside a package, or a system under **Other targets**, opens its settings in the **Targets…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0026-text-01": {
       "sourceHash": "28d493dc761fd8f65654b1262c448456cf9f4aa9346fca27c5df2222b40af766",
@@ -328,43 +328,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0027-text-01": {
       "sourceHash": "8813b44f13061635a0bb60e4275ecccf4878a3fd9c794f8af03da5be1dc602df",
-      "targetHash": "b56dd9334e6fe8f2808bb030d0247f0015ae7b63677a625bb2a41507935c957c",
-      "machineHash": "b56dd9334e6fe8f2808bb030d0247f0015ae7b63677a625bb2a41507935c957c",
-      "machineText": "**Образ диска**: кнопка **Оформить образ диска…** открывает редактор его окна. Перетащите значки в нужные места и выберите размер, цвет фона, градиент или изображение. Изменения сохраняются в `build/darwin/dmg.json` по мере внесения.",
+      "targetHash": "580ccab57b6a10fd5e6b8af8eaaa17e7d7180f03703ae89a353684af7d7ebf15",
+      "machineHash": "580ccab57b6a10fd5e6b8af8eaaa17e7d7180f03703ae89a353684af7d7ebf15",
+      "machineText": "**Образ диска**: кнопка **Оформить образ диска…** открывает редактор его окна. Перетащите значки в нужные места и выберите размер, цвет фона, градиент или изображение. Изменения сохраняются в `build/darwin/dmg.json` по мере редактирования.",
       "status": "machine-translated",
       "sourcePreview": "**Disk image**: **Design disk image…** opens a designer for its window. Drag the icons to place them…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0028-text-01": {
       "sourceHash": "871ad503b30b9f08ea5871a0c841d2090e5cb6ee5a4bfecb508a90d81f2d7278",
-      "targetHash": "1474df994addcc424461a5caa2cd8099581ed6a40185f88473e7ac9fc8168899",
-      "machineHash": "1474df994addcc424461a5caa2cd8099581ed6a40185f88473e7ac9fc8168899",
-      "machineText": "**Подписание** и **Нотариальное заверение**, описанные выше.",
+      "targetHash": "612f9e767f69079c7a4e5573f7284b53f6f069347058bfddbea4cbab0f20b5ad",
+      "machineHash": "612f9e767f69079c7a4e5573f7284b53f6f069347058bfddbea4cbab0f20b5ad",
+      "machineText": "**Подпись** и **Нотариальное заверение**, описанные выше.",
       "status": "machine-translated",
       "sourcePreview": "**Signing** and **Notarising**, above.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0029-text-01": {
       "sourceHash": "07a0aa44e270e4c94b940dd631c77cdab53621d8d26a67d02c25cdd227cbc0eb",
-      "targetHash": "134ea9f58d5a858793fc73fe0083be76fa05bd5e6de06350cb50f9bdd617bfec",
-      "machineHash": "134ea9f58d5a858793fc73fe0083be76fa05bd5e6de06350cb50f9bdd617bfec",
-      "machineText": "**Установщик**: параметр **Установить для** всех пользователей или только пользователя, выполняющего установку; **Язык**; **Ярлыки**; **Сжатие**; **Папка установки**; **Файл лицензии**; а для приложения с веб-представлением — устанавливать ли **WebView2**, если он отсутствует. Собственный **Сценарий установщика** заменяет стандартный.",
+      "targetHash": "29efcaae2b9b6b7027f22a626d4feef92a447e66c1b015028842c2dac8e6f674",
+      "machineHash": "29efcaae2b9b6b7027f22a626d4feef92a447e66c1b015028842c2dac8e6f674",
+      "machineText": "**Установщик**: **Для кого установить** — для всех пользователей или только для пользователя, выполняющего установку; **Язык**; **Ярлыки**; **Сжатие**; **Папка установки**; **Файл лицензии**; а для приложения с веб-представлением — устанавливать ли **WebView2**, если он отсутствует. Собственный **Сценарий установщика** заменяет стандартный.",
       "status": "machine-translated",
       "sourcePreview": "**Installer**: **Install for** everyone or just the person installing, the **Language**, the **Short…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0030-text-01": {
       "sourceHash": "e7dd6111d069341bc6a2b46e7a271405c67fbddab5e25f40f73744dd882116fd",
@@ -376,19 +376,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0031-text-01": {
       "sourceHash": "0c32aaddce0144c8bb189afcf95038b43eb483f3e56031bbe5773fea5aefdc79",
-      "targetHash": "040f01fffa8b0a302c89d85ff0001bc4f6f1019d9954b4c68b82f794c4fc8065",
-      "machineHash": "040f01fffa8b0a302c89d85ff0001bc4f6f1019d9954b4c68b82f794c4fc8065",
-      "machineText": "**Подписание**, описанное выше.",
+      "targetHash": "6c608b26e5c3d070f8689d167b980cfb6e2f09f9a6ea8f4012e87d4da521d15d",
+      "machineHash": "6c608b26e5c3d070f8689d167b980cfb6e2f09f9a6ea8f4012e87d4da521d15d",
+      "machineText": "**Подпись**, описанная выше.",
       "status": "machine-translated",
       "sourcePreview": "**Signing**, above.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0032-text-01": {
       "sourceHash": "a84d3c5d97b5f1305d97d0a0a2a99cc31c882afcc2a8d2288d04a9f0a2f0e7cc",
@@ -400,7 +400,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0033-text-01": {
       "sourceHash": "18accd116e6f22feb9c0eb1cebc5cb486c586f20f338889d8d0ea65b11485b2d",
@@ -412,45 +412,105 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0034-text-01": {
       "sourceHash": "03e31dcb9aa9df23f1905b411d660955e1b524ff37dab7aff439008f4951cd90",
-      "targetHash": "e6522a0cf4de8f213bc6b352d6849ba49029d2754dca4d0c99365e18a188f023",
-      "machineHash": "e6522a0cf4de8f213bc6b352d6849ba49029d2754dca4d0c99365e18a188f023",
-      "machineText": "**AppImage**: его **категории**, **GTK** 3 или 4, **информация об обновлении** и\n  **файл контрольной суммы**.",
+      "targetHash": "b67103e7cef5afd061fa039eb5c4eaad9e361d5939a0f0c05e284dc07e248aec",
+      "machineHash": "b67103e7cef5afd061fa039eb5c4eaad9e361d5939a0f0c05e284dc07e248aec",
+      "machineText": "**AppImage**: его **Категории**, **GTK** 3 или 4, **Информация об обновлении** и\n  **Файл контрольной суммы**.",
       "status": "machine-translated",
       "sourcePreview": "**AppImage**: its **Categories**, **GTK** 3 or 4, **Update information** and a **Checksum file**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0035-text-01": {
       "sourceHash": "0c32aaddce0144c8bb189afcf95038b43eb483f3e56031bbe5773fea5aefdc79",
-      "targetHash": "7a87f4a582fc9b2b8f1a49a839f57fa38264ea36ced159bb4ccca797f1b14a75",
-      "machineHash": "7a87f4a582fc9b2b8f1a49a839f57fa38264ea36ced159bb4ccca797f1b14a75",
-      "machineText": "**Подписание** описано выше.",
+      "targetHash": "97c87fd8dff4ed63922d824bbcd3dd87425c0c7c7c43be1ad12b60237a324f9b",
+      "machineHash": "97c87fd8dff4ed63922d824bbcd3dd87425c0c7c7c43be1ad12b60237a324f9b",
+      "machineText": "**Подписывание** описано выше.",
       "status": "machine-translated",
       "sourcePreview": "**Signing**, above.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0036-text-01": {
       "sourceHash": "4e4bf064c8834bc6cd4b76dc9b59a328f77c53f1fb7c1c3d20bcd233ed2b3cc1",
-      "targetHash": "363578d05fb393a07757dc94848633c79a48fd476bf0e610d90b5cd06f3459a8",
-      "machineHash": "363578d05fb393a07757dc94848633c79a48fd476bf0e610d90b5cd06f3459a8",
-      "machineText": "Значение параметра берётся из `wails.yaml` проекта, а при его отсутствии — из ваших собственных значений по умолчанию или из встроенных значений; источник указан в подписи. Наведите указатель на параметр, чтобы задать его для этого проекта, вернуться к значению по умолчанию или **сохранить как собственное значение по умолчанию для всех проектов**. На вкладке **Значения по умолчанию** перечислены ваши значения. Во всех системах они хранятся в `~/.config/wails/defaults.yaml`, а если задан `$XDG_CONFIG_HOME` — в указанном там расположении.",
+      "targetHash": "2dd276d19cd45e720be4ed6d532219f4868a4113abe0907ece65066483d47e02",
+      "machineHash": "2dd276d19cd45e720be4ed6d532219f4868a4113abe0907ece65066483d47e02",
+      "machineText": "Значение параметра берётся из `wails.yaml` проекта, а если там его нет — из ваших собственных значений по умолчанию или из встроенных значений; метка показывает источник. Наведите указатель на параметр, чтобы задать его для этого проекта, вернуться к значению по умолчанию или выбрать **Сохранить как значение по умолчанию для всех проектов**. На вкладке **Значения по умолчанию** перечислены ваши значения, которые во всех системах хранятся в `~/.config/wails/defaults.yaml` либо в `$XDG_CONFIG_HOME`, если этот путь задан.",
       "status": "machine-translated",
       "sourcePreview": "A setting comes from the project's `wails.yaml`, or else from your own defaults, or else what is bui…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "b0037-heading-01": {
+      "sourceHash": "578553d2af56fb1dc1a0f3926e5e00cecc1631610e1457a6ba6be385567f0e19",
+      "targetHash": "7ae25fc6203058eec24bdd342377360aac13d14ea9fdf06ca3ed82154d8feef8",
+      "machineHash": "7ae25fc6203058eec24bdd342377360aac13d14ea9fdf06ca3ed82154d8feef8",
+      "machineText": "Телефоны и планшеты",
+      "status": "machine-translated",
+      "sourcePreview": "Phones and tablets",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:42Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "a37c9979d51f238a1237aff3d35622a27378e908b1216d6b13a0d8102823fc01",
+      "targetHash": "b2ce7e59e433de6d4a556a39bbccfda217b40fc9b8be2abb8033666fd2d0f1c1",
+      "machineHash": "b2ce7e59e433de6d4a556a39bbccfda217b40fc9b8be2abb8033666fd2d0f1c1",
+      "machineText": "В списке **Другие целевые платформы** также есть iOS и Android. Выберите одну из них. Если проект для неё ещё не собирается, добавьте поддержку с помощью **Добавить iOS** или **Добавить Android**. При этом в `wails.yaml` записывается только целевая платформа: представления и код Go остаются без изменений, а Wake при каждой сборке создаёт проект для телефона в `.wails`. Проект, собираемый с помощью Taskfile, необходимо сначала перенести на Wake.",
+      "status": "machine-translated",
+      "sourcePreview": "**Other targets** lists iOS and Android too. Choose one, and if the project does not build for it ye…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:42Z"
+    },
+    "b0039-text-01": {
+      "sourceHash": "319729792fa395e9314a38df6939c7706943d91a0d96655c1876f125011aff52",
+      "targetHash": "8358401e87a7013453ebdd21422eb8d1f321f3e2410eb87d235ed83a28b2b3a0",
+      "machineHash": "8358401e87a7013453ebdd21422eb8d1f321f3e2410eb87d235ed83a28b2b3a0",
+      "machineText": "**iOS** собирается на Mac с помощью Xcode. В Windows или Linux поддержку iOS всё равно можно добавить и настроить, а затем выполнить сборку на Mac. Команда **Собрать для симулятора** создаёт приложение для симулятора iOS, и для неё не требуется учётная запись Apple. Команда **Создать пакет для iOS** создаёт `.ipa` для устройства или App Store; для неё требуются **Идентификатор подписи** и **Профиль подготовки**.",
+      "status": "machine-translated",
+      "sourcePreview": "**iOS** is built on a Mac with Xcode. On Windows or Linux you can still add it and set it up, then b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:42Z"
+    },
+    "b0040-text-01": {
+      "sourceHash": "820d0f1730b56981b7f1659d42d9317404d396a5281e5c72f38ca0dad86393d5",
+      "targetHash": "9aa974ce1bd8f730eef07b485d31db141d331ce481c952f6ab66e8684f62a4ef",
+      "machineHash": "9aa974ce1bd8f730eef07b485d31db141d331ce481c952f6ab66e8684f62a4ef",
+      "machineText": "Для **Android** требуются Java, Android SDK и Android NDK; на вкладке **Инструменты** показано, как установить каждый из них. Команда **Создать пакет для Android** создаёт неподписанный пакет, поэтому Play Console отклоняет его. Команда **Создать и подписать пакет** создаёт подписанный пакет; для неё требуются **Хранилище ключей**, **Псевдоним ключа** и **Переменная пароля** — имя переменной среды, содержащей пароль. Её необходимо задать до запуска Constructor.",
+      "status": "machine-translated",
+      "sourcePreview": "**Android** needs Java, the Android SDK and the Android NDK, and the **Tools** tab shows how to inst…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:42Z"
+    },
+    "b0041-text-01": {
+      "sourceHash": "c4cf9766e015dcffd10cc8144c294024c16373adddcc2ad4a0ec028d01c35a61",
+      "targetHash": "a778562c53a0c8f62d5ad3a111c9ff1502dccd4efabc81a5ea89340e5b0d2c6b",
+      "machineHash": "a778562c53a0c8f62d5ad3a111c9ff1502dccd4efabc81a5ea89340e5b0d2c6b",
+      "machineText": "На странице телефона указаны все отсутствующие инструменты, а результаты каждого варианта сборки показаны в конвейере. В разделе [Телефоны и планшеты](/experimental/fluidui/mobile/) описаны инструменты и запуск в симуляторе, эмуляторе или на устройстве.",
+      "status": "machine-translated",
+      "sourcePreview": "A phone's page names any tool it lacks, and what each build makes appears in the Pipeline. [Phones a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:54:42Z"
+    },
+    "b0042-heading-01": {
       "sourceHash": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
       "targetHash": "4e90074f740b0f43094ea1cef4c4885cda516b231f9c48379c197f38a75995b3",
       "machineHash": "4e90074f740b0f43094ea1cef4c4885cda516b231f9c48379c197f38a75995b3",
@@ -460,21 +520,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
-    "b0038-text-01": {
+    "b0043-text-01": {
       "sourceHash": "876677841e445e818610309cae7b4fd26c4abbf330f3d3237ef2118fbdf6b1be",
-      "targetHash": "9f811e03d9c1f1ea14e50b64d09894c5fd8bf3b6b72731582dbf6fa5175e4419",
-      "machineHash": "9f811e03d9c1f1ea14e50b64d09894c5fd8bf3b6b72731582dbf6fa5175e4419",
-      "machineText": "На вкладке **Инструменты** указано, что установлено на этом компьютере. Обязательно нужен только Go: остальные инструменты требуются лишь для пакетов и целевых платформ, в которых они указаны, например NSIS, Docker или Podman, Xcode либо SignTool. Для отсутствующего инструмента доступна ссылка **Как установить** с командой для вашей системы, а кнопка **Проверить снова** повторно выполняет проверку после установки.",
+      "targetHash": "89fec940aed35d52804b04e7763534ba802711e35a056b7ef4ad624aa8ad0c53",
+      "machineHash": "89fec940aed35d52804b04e7763534ba802711e35a056b7ef4ad624aa8ad0c53",
+      "machineText": "На вкладке **Инструменты** указано, что установлено на этом компьютере. Обязательно нужен только Go: остальные инструменты требуются лишь для пакетов и целевых платформ, в которых они указаны, например NSIS, Docker или Podman, Xcode либо SignTool. Для отсутствующего инструмента доступна команда **Как установить** с инструкцией для вашей системы. После установки выберите **Проверить ещё раз**, чтобы повторить проверку.",
       "status": "machine-translated",
       "sourcePreview": "The **Tools** tab says what is installed on this computer. Go is the only one you must have: the res…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
-    "b0039-heading-01": {
+    "b0044-heading-01": {
       "sourceHash": "3204b046f036f101604d61f82a08d52ff1e74fb895cb78d1a10017d1c515a495",
       "targetHash": "f2b2cd49a8c2c253b7a714a05ee89d152dfbe528b71fc53ee07c82e5929184bd",
       "machineHash": "f2b2cd49a8c2c253b7a714a05ee89d152dfbe528b71fc53ee07c82e5929184bd",
@@ -484,67 +544,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
-    "b0040-text-01": {
+    "b0045-text-01": {
       "sourceHash": "5c04cb74ac36cf4bc0cec5fac80fb5406984665f30180e5a2996fddaf56427ae",
-      "targetHash": "c16aa921e1817dc2c729813803d81d19fd93f1d3b519f52176853edd8390e6ca",
-      "machineHash": "c16aa921e1817dc2c729813803d81d19fd93f1d3b519f52176853edd8390e6ca",
-      "machineText": "На вкладке **Конвейер** до запуска отображаются этапы сборки и создания пакетов из плана [Wake](/experimental/wake/) — системы сборки: представления, значки, компиляция, подписание и каждый пакет. Во время выполнения каждый этап подсвечивается, а затем показывает, сколько времени он занял, либо сообщение «Актуально», если ничего не изменилось. Нажмите завершённый этап, чтобы увидеть, что он создал, или неудачно завершившийся этап, чтобы узнать причину в консоли. Перетаскивайте схему, чтобы перемещаться по ней. Для масштабирования используйте колёсико мыши, жест сведения или прокрутку с нажатой клавишей Ctrl.",
+      "targetHash": "381507ec541ef857038309ecff2eb1b257310873eda44fa89890b0cba9b7014a",
+      "machineHash": "381507ec541ef857038309ecff2eb1b257310873eda44fa89890b0cba9b7014a",
+      "machineText": "До запуска **Конвейер** отображает этапы сборки и создания пакета по плану [Wake](/experimental/wake/) — системы сборки: представления, значки, компиляцию, подписывание и каждый пакет. Во время выполнения каждый этап подсвечивается, а затем показывает, сколько времени он занял, или сообщение «Актуально», если ничего не изменилось. Нажмите завершённый этап, чтобы увидеть, что он создал, или завершившийся с ошибкой, чтобы посмотреть её причину в консоли. Перетаскивайте схему для навигации. Масштаб изменяется колёсом мыши, жестом сведения или прокруткой с нажатой клавишей Ctrl.",
       "status": "machine-translated",
       "sourcePreview": "The **Pipeline** draws the steps of Build and Package before they run, from the plan of [Wake](/expe…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
-    "b0041-text-01": {
+    "b0046-text-01": {
       "sourceHash": "489fddaa3af0b443b3700df31327d44f68b28741ed52e452cb9973ac237392ff",
-      "targetHash": "4230b0b397df0886acd0b440edac067eb20372fe3b2ecaca74c2d575666c427a",
-      "machineHash": "4230b0b397df0886acd0b440edac067eb20372fe3b2ecaca74c2d575666c427a",
-      "machineText": "Проект, созданный до появления Wake, собирается с помощью Taskfile. Его этап Deploy работает, но некоторые настройки недоступны, а в разделе Sign указано «Только для Wake». `wails3 migrate` пока не умеет переносить такие проекты, поэтому для перехода на Wake создайте новый проект с помощью `wails3 init` и скопируйте в него свои `main.go`, `views/` и изображения, как описано в разделе [Известные ограничения](/experimental/fluidui/what-to-expect/).",
+      "targetHash": "620d07b71f3f3dd0630c8e368b8bf974f79c72f23e2e5273215e5b0ac01c6bee",
+      "machineHash": "620d07b71f3f3dd0630c8e368b8bf974f79c72f23e2e5273215e5b0ac01c6bee",
+      "machineText": "Проект, созданный до появления Wake, собирается с помощью Taskfile. Его этап Deploy работает, но некоторые параметры недоступны, а в разделе Sign отображается «Только Wake». `wails3 migrate` пока не переносит такие проекты, поэтому для перехода на Wake создайте новый проект с помощью `wails3 init` и скопируйте в него свои `main.go`, `views/` и изображения, как описано в разделе [Известные ограничения](/experimental/fluidui/what-to-expect/).",
       "status": "machine-translated",
       "sourcePreview": "A project made before Wake builds with a Taskfile. Its Deploy stage works, but some settings are dim…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:38Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
-    "b0042-text-01": {
+    "b0047-text-01": {
       "sourceHash": "0b26a5c94f5af787ec3b1814cebe986991816adaf34df61023c7cdacf472e943",
-      "targetHash": "331f6bd94e7a40473ad470c1c22f1867d9b9f5bee53ee741cb333d92fa4de2f8",
-      "machineHash": "331f6bd94e7a40473ad470c1c22f1867d9b9f5bee53ee741cb333d92fa4de2f8",
-      "machineText": "Далее: [Настройки и учебные материалы](/experimental/constructor/settings/).",
+      "targetHash": "253510dba22a3d4d91e0843a20fe35f4d8b4d976eaae22842574f5bc805c42a6",
+      "machineHash": "253510dba22a3d4d91e0843a20fe35f4d8b4d976eaae22842574f5bc805c42a6",
+      "machineText": "Далее: [Настройки и руководства](/experimental/constructor/settings/).",
       "status": "machine-translated",
       "sourcePreview": "Next: [Settings and tutorials](/experimental/constructor/settings/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "fm-description": {
       "sourceHash": "b9d1f71a6f62f8441e6ea52709a5e1af70ee4b89bd0052e270f75981e375c8f5",
-      "targetHash": "d67d2797c1543cdc180183282017765104381e4d7fcccbac7a242d8b27c114e7",
-      "machineHash": "d67d2797c1543cdc180183282017765104381e4d7fcccbac7a242d8b27c114e7",
-      "machineText": "Укажите имя приложения, выберите пакеты для каждой системы, подпишите их и отслеживайте сборку в конвейере, начиная с этапа «Развёртывание» в Constructor.",
+      "targetHash": "488e970720740eab8ec38f8a72066051e7db5ce4bba1ba820136b95dfc08bf13",
+      "machineHash": "488e970720740eab8ec38f8a72066051e7db5ce4bba1ba820136b95dfc08bf13",
+      "machineText": "Задайте имя приложения, выберите пакеты, создаваемые для каждой системы, подпишите их и отслеживайте сборку в конвейере на этапе «Развёртывание» в Constructor.",
       "status": "machine-translated",
       "sourcePreview": "Name your application, choose what Package makes for each system, sign it, and follow the build in t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "fm-title": {
       "sourceHash": "a5101b8ee7dc81c7cc077b7349fded33f5df09f7920fb30f8509f5dcd06e23ef",
-      "targetHash": "d33c0d3eae82818ca92d6d81b4093e9a313a6cff1888cc0a8a7b68729c5c2ce3",
-      "machineHash": "d33c0d3eae82818ca92d6d81b4093e9a313a6cff1888cc0a8a7b68729c5c2ce3",
-      "machineText": "Сборка, упаковка и подписание",
+      "targetHash": "6787b5ac7c07be3dac056f750f21e73f8c9682c87419e1fe28c3291e67a1c57f",
+      "machineHash": "6787b5ac7c07be3dac056f750f21e73f8c9682c87419e1fe28c3291e67a1c57f",
+      "machineText": "Сборка, создание пакетов и подпись",
       "status": "machine-translated",
       "sourcePreview": "Build, package and sign",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0002-label-002": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -556,7 +616,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0002-label-003": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -568,7 +628,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0002-label-004": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -580,7 +640,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0003-label-005": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -592,7 +652,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0003-label-006": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -604,7 +664,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0003-label-007": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -616,7 +676,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0004-label-008": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -628,7 +688,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0004-label-009": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -640,7 +700,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     },
     "tab0004-label-010": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -652,7 +712,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T11:54:42Z"
     }
   }
 }
