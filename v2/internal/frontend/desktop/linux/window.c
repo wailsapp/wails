@@ -489,9 +489,50 @@ gboolean close_button_pressed(GtkWidget *widget, GdkEvent *event, void *data)
 }
 
 char *droppedFiles = NULL;
+static gboolean dragInside = FALSE;
+static guint dragLeaveSource = 0;
+
+static gboolean onDragLeft(gpointer data)
+{
+    dragLeaveSource = 0;
+    dragInside = FALSE;
+    free(droppedFiles);
+    droppedFiles = NULL;
+    return G_SOURCE_REMOVE;
+}
+
+static void cancelDragLeave()
+{
+    if(dragLeaveSource != 0)
+    {
+        g_source_remove(dragLeaveSource);
+        dragLeaveSource = 0;
+    }
+}
+
+static gboolean onDragMotion(GtkWidget *self, GdkDragContext *context, gint x, gint y, guint time, gpointer data)
+{
+    cancelDragLeave();
+    dragInside = TRUE;
+    return FALSE;
+}
+
+// Forget the dragged files when the drag leaves without a drop. GTK also emits
+// drag-leave just before drag-drop, so defer this to let onDragDrop run first.
+static void onDragLeave(GtkWidget *self, GdkDragContext *context, guint time, gpointer data)
+{
+    cancelDragLeave();
+    dragLeaveSource = g_idle_add(onDragLeft, NULL);
+}
 
 static void onDragDataReceived(GtkWidget *self, GdkDragContext *context, gint x, gint y, GtkSelectionData *selection_data, guint target_type, guint time, gpointer data)
 {
+    // The data can arrive after the drag has already left.
+    if(!dragInside)
+    {
+        return;
+    }
+
     if(selection_data == NULL || (gtk_selection_data_get_length(selection_data) <= 0) || target_type != 2)
     {
         return;
@@ -574,6 +615,8 @@ GtkWidget *SetupWebview(void *contentManager, GtkWindow *window, int hideWindowO
 
     if(enableDragAndDrop)
     {
+        g_signal_connect(G_OBJECT(webview), "drag-motion", G_CALLBACK(onDragMotion), NULL);
+        g_signal_connect(G_OBJECT(webview), "drag-leave", G_CALLBACK(onDragLeave), NULL);
         g_signal_connect(G_OBJECT(webview), "drag-data-received", G_CALLBACK(onDragDataReceived), NULL);
         g_signal_connect(G_OBJECT(webview), "drag-drop", G_CALLBACK(onDragDrop), NULL);
     }
