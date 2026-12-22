@@ -12,6 +12,7 @@
 
 - For a bug fix, link the bug issue where one exists. For an enhancement implementation, link the accepted WEP PR.
 - **DO NOT EDIT or recreate `v3/UNRELEASED_CHANGELOG.md`.** Release notes are generated from merged PRs at release time. Describe the user-visible change clearly in the PR title and description.
+- If your change breaks existing apps, add `!` to the title (for example `fix(mobile)!: return browser launch errors`), tick "Breaking change" below, or write what users must change under "Breaking changes". The release notes list it under Breaking Changes.
 - Please fill in the checklists.
 
 -->
@@ -31,6 +32,10 @@ Please select the option that is relevant.
 - [ ] WEP (proposal only; no implementation)
 - [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
 - [ ] This change requires a documentation update
+
+## Breaking changes
+
+<!-- Leave this empty when nothing breaks. When something breaks, write what users must change. The release notes show this text under "Breaking Changes". -->
 
 # How Has This Been Tested?
   

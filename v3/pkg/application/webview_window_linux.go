@@ -46,6 +46,12 @@ type linuxWebviewWindow struct {
 	// placement, as run() does after show() for a visible window.
 	placeOnShow bool
 	gtkmenu     pointer
+	// pendingX and pendingY hold a position requested before the window is
+	// shown. GTK4 has no gtk_window_move, so move() stores it and applies it
+	// when the window is shown.
+	pendingX           int
+	pendingY           int
+	hasPendingPosition bool
 	// menuInstalled is the explicit menu whose bar is shown in the window, so
 	// a later setMenu knows which accelerators to unregister. nil when the
 	// window shows no menu or the application menu.

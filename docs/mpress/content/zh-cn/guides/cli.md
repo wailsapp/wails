@@ -496,7 +496,8 @@ wails3 service init [flags]
 
 ### `tool checkport`
 
-检查端口是否开放。可用于测试 vite 是否正在运行。
+检查 TCP 端口是否开放。可用于测试 Vite 是否正在运行。
+HTTP 和 HTTPS URL 分别使用端口 80 和 443，除非显式指定了端口。
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | 标志 | 说明 | 默认值 |
 | --- | --- | --- |
-| `-port` | 要检查的端口 | `9245` |
-| `-host` | 要检查的主机 | `localhost` |
+| `-u` | 要检查的 URL |  |
+| `-h` | 要检查的主机 | `localhost` |
+| `-p` | 要检查的端口（未指定 `-u` 时必填） |  |
 
 ### `tool watcher`
 
@@ -661,7 +663,23 @@ wails3 tool has-cc
 
 ## 更新命令
 
-更新命令用于管理和更新项目资源。所有更新命令都使用基础命令：`wails3 update <command>`。
+更新命令用于管理 CLI 安装和项目资源。
+
+### `update`
+
+就地更新正在运行的 CLI，包括安装在默认 Go 二进制目录之外的 CLI。
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+稳定版默认接收稳定版更新。带有预发布后缀的版本（包括 beta、RC 和 dev 构建）默认接收 nightly 更新，即使用最新的 `vX.Y.0-nightly.DATE` 标签。这两个渠道标志不能同时使用。显式切换渠道可能会安装较低的版本；自动更新绝不会降级。如果渠道不可用，命令会报错，且不会更改已安装的 CLI。
+
+该命令需要 Go，以及对 CLI 安装目录的写入权限。它会在可执行文件旁的临时目录中构建替换文件，保留权限，然后替换原文件。通过符号链接启动时，会更新链接的目标。构建失败时，原可执行文件保持不变。在 Windows 上，替换时会先将正在运行的映像重命名，如果安装新的二进制文件失败则回滚；被锁定的备份会由后续更新清理。
+
+此命令更新的是 CLI 安装。如有需要，请单独更新项目的 Wails 依赖项。`update cli` 和 `update build-assets` 子命令仍然可用。
 
 ### `update cli`
 

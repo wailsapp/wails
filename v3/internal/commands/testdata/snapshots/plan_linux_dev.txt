@@ -1,0 +1,11 @@
+collect:artifacts kind=CollectArtifacts deps=[target:linux/arm64:compile] output=".wails/artifacts/receipt.json"
+  {"Artifacts":[{"Key":"target:linux/arm64:compile","Path":".wails/dev/linux-arm64/char","Identity":{"Kind":"binary","Target":{"OS":"linux","Arch":"arm64"},"Format":"","Signed":false,"Notarized":false}}],"Receipt":".wails/artifacts/receipt.json"}
+frontend:bindings kind=GenerateBindings deps=[] output="frontend/bindings"
+  {"CGOEnabled":"","Package":"","Config":{"typescript":true,"interfaces":true,"output_directory":"bindings","models_filename":"models","index_filename":"index","time_type":"string"},"Tags":null,"Obfuscated":false}
+frontend:build kind=BuildFrontend deps=[frontend:install frontend:bindings] output="frontend/dist"
+  {"Manager":"npm","Directory":"frontend","Command":"build:dev","Output":"frontend/dist","Arguments":["npm","run","build"],"Production":false,"Environment":{}}
+frontend:install kind=InstallFrontendDependencies deps=[] output=""
+  {"Manager":"npm","Directory":"frontend","Command":"install","Arguments":["npm","install"],"Environment":{}}
+target:linux/arm64:compile kind=CompileApplication deps=[frontend:build] output=".wails/dev/linux-arm64/char"
+  {"CGOEnabled":"1","Package":"","Console":false,"UPXLevel":0,"TargetOS":"linux","TargetArch":"arm64","Output":".wails/dev/linux-arm64/char","Assets":".wails/dev/linux-arm64/assets","Destination":"","MinimumVersion":"","Tags":null,"LinkerFlags":null,"CompilerFlags":null,"GarbleArgs":null,"LocalRoots":null,"Production":false,"Obfuscated":false,"TrimPath":false,"Strip":false,"VCSInfo":false,"Toolchain":"","ContainerRuntime":"","ContainerImage":"","Environment":{}}
+artifacts=[target:linux/arm64:compile]

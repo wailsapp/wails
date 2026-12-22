@@ -496,7 +496,8 @@ Werkzeugbefehle stellen Hilfsfunktionen für Entwicklung und Debugging bereit. A
 
 ### `tool checkport`
 
-Prüft, ob ein Port geöffnet ist. Nützlich, um zu testen, ob vite ausgeführt wird.
+Prüft, ob ein TCP-Port geöffnet ist. Nützlich, um zu testen, ob Vite ausgeführt wird.
+HTTP- und HTTPS-URLs verwenden die Ports 80 und 443, sofern kein Port ausdrücklich angegeben ist.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Option | Beschreibung | Standardwert |
 | --- | --- | --- |
-| `-port` | Zu prüfender Port | `9245` |
-| `-host` | Zu prüfender Host | `localhost` |
+| `-u` | Zu prüfende URL |  |
+| `-h` | Zu prüfender Host | `localhost` |
+| `-p` | Zu prüfender Port (erforderlich ohne `-u`) |  |
 
 ### `tool watcher`
 
@@ -661,7 +663,23 @@ wails3 tool has-cc
 
 ## Aktualisierungsbefehle
 
-Aktualisierungsbefehle helfen dabei, Projektressourcen zu verwalten und zu aktualisieren. Alle Aktualisierungsbefehle verwenden den Basisbefehl `wails3 update <command>`.
+Die Update-Befehle verwalten die CLI-Installation und die Projekt-Assets.
+
+### `update`
+
+Aktualisiert die laufende CLI an Ort und Stelle, auch bei Installationen außerhalb des Standardverzeichnisses für Go-Binärdateien.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+Stabile Versionen erhalten standardmäßig stabile Updates. Versionen mit einem Vorabversions-Suffix (einschließlich Beta-, RC- und Dev-Builds) erhalten standardmäßig Nightly-Updates, die den neuesten Tag `vX.Y.0-nightly.DATE` verwenden. Die beiden Kanal-Flags können nicht kombiniert werden. Ein ausdrücklicher Kanalwechsel kann eine niedrigere Version installieren; automatische Updates führen nie ein Downgrade durch. Ist ein Kanal nicht verfügbar, meldet der Befehl einen Fehler, ohne die installierte CLI zu ändern.
+
+Der Befehl benötigt Go und Schreibzugriff auf das Installationsverzeichnis der CLI. Er erstellt den Ersatz in einem temporären Verzeichnis neben der ausführbaren Datei, behält die Berechtigungen bei und ersetzt dann das Original. Beim Start über einen symbolischen Link wird dessen Ziel aktualisiert. Schlägt der Build fehl, bleibt die ursprüngliche ausführbare Datei unverändert. Unter Windows wird beim Ersetzen das laufende Image umbenannt und zurückgesetzt, falls die Installation der neuen Binärdatei fehlschlägt; eine gesperrte Sicherung wird bei einem späteren Update entfernt.
+
+Dieser Befehl aktualisiert die CLI-Installation. Aktualisieren Sie die Wails-Abhängigkeit Ihres Projekts bei Bedarf separat. Die Unterbefehle `update cli` und `update build-assets` bleiben verfügbar.
 
 ### `update cli`
 

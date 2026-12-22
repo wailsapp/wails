@@ -1,0 +1,99 @@
+
+  build › linux/amd64 (5 steps)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+\e[?2026h  · [1/5]
+  · [2/5]
+  · [3/5]
+  · [4/5]
+  · [5/5]
+
+  ────────────────────────────────────────────────────────    0% Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K▎ ▁ [1/5] go:mod:tidy Nms
+  · [2/5]
+  · [3/5]
+  · [4/5]
+  · [5/5]
+
+  ────────────────────────────────────────────────────────    0% Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K▎ ▁ [1/5] go:mod:tidy  • tidying Nms
+  · [2/5]
+  · [3/5]
+  · [4/5]
+  · [5/5]
+
+  ────────────────────────────────────────────────────────    0% Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+  · [2/5]
+  · [3/5]
+  · [4/5]
+  · [5/5]
+
+  ━━━━━━━━━━━▏────────────────────────────────────────────   20% Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+▎ ▁ [2/5] Build frontend Nms
+  · [3/5]
+  · [4/5]
+  · [5/5]
+
+  ━━━━━━━━━━━▏────────────────────────────────────────────   20% Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+▎ ▁ [2/5] Build frontend Nms
+▎ ▁ [3/5] test:unit Nms
+  · [4/5]
+  · [5/5]
+
+  ━━━━━━━━━━━▏────────────────────────────────────────────   20% Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+▎ ▁ [2/5] Build frontend Nms
+▎ ▁ [3/5] test:unit  • running Nms
+  · [4/5]
+  · [5/5]
+
+  ━━━━━━━━━━━▏────────────────────────────────────────────   20% Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+▎ ▁ [2/5] Build frontend Nms
+  ⊙ [3/5] test:unit                                                       cached
+  · [4/5]
+  · [5/5]
+
+  ━━━━━━━━━━━━━━━━━━━━━━▍─────────────────────────────────   40%  ETA Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+▎ ▁ [2/5] Build frontend Nms
+  ⊙ [3/5] test:unit                                                       cached
+▎ ▁ [4/5] package:deb Nms
+  · [5/5]
+
+  ━━━━━━━━━━━━━━━━━━━━━━▍─────────────────────────────────   40%  ETA Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+▎ ▁ [2/5] Build frontend Nms
+  ⊙ [3/5] test:unit                                                       cached
+  · [4/5] package:deb                                                    skipped
+  · [5/5]
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▌──────────────────────   60%  ETA Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+  ✓ [2/5] Build frontend                                                   12.0s
+  ⊙ [3/5] test:unit                                                       cached
+  · [4/5] package:deb                                                    skipped
+  · [5/5]
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▊───────────   80%  ETA Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+  ✓ [2/5] Build frontend                                                   12.0s
+  ⊙ [3/5] test:unit                                                       cached
+  · [4/5] package:deb                                                    skipped
+▎ ▁ [5/5] Sign it Nms
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▊───────────   80%  ETA Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+  ✓ [2/5] Build frontend                                                   12.0s
+  ⊙ [3/5] test:unit                                                       cached
+  · [4/5] package:deb                                                    skipped
+  ✓ [5/5] Sign it                                                           2.0s
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╾  100% Nms\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  ✓ [1/5] go:mod:tidy                                                       1.5s
+  ✓ [2/5] Build frontend                                                   12.0s
+  ⊙ [3/5] test:unit                                                       cached
+  · [4/5] package:deb                                                    skipped
+  ✓ [5/5] Sign it                                                           2.0s\e[?2026l
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✓  build succeeded    10.0s  17.5s summed step time  3 ran  •  1 cached  •  1 skipped
+
+  Where time went  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                   compile 12.0s  package 2.0s  prepare 1.5s
+
+  Output
+  bin/app  binary                                                        3.0 MiB
+  /abs/app.deb                                                             512 B
+

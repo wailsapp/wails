@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "Bounds": {
+      "Height": 1080,
+      "Width": 1920,
+      "X": 1920,
+      "Y": 0
+    },
+    "ID": "second",
+    "IsPrimary": false,
+    "Name": "Second",
+    "PhysicalBounds": {
+      "Height": 1080,
+      "Width": 1920,
+      "X": 1920,
+      "Y": 0
+    },
+    "PhysicalWorkArea": {
+      "Height": 1040,
+      "Width": 1920,
+      "X": 1920,
+      "Y": 0
+    },
+    "Rotation": 0,
+    "ScaleFactor": 1,
+    "Size": {
+      "Height": 1080,
+      "Width": 1920
+    },
+    "WorkArea": {
+      "Height": 1040,
+      "Width": 1920,
+      "X": 1920,
+      "Y": 0
+    },
+    "X": 1920,
+    "Y": 0
+  },
+  "calls": [
+    "app.getCurrentWindowID()",
+    "window:other.getScreen()"
+  ]
+}
