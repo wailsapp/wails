@@ -551,6 +551,7 @@ static gboolean onDragDrop(GtkWidget* self, GdkDragContext* context, gint x, gin
     }
 
     processMessage(res);
+    gtk_drag_finish(context, TRUE, FALSE, time);
     return TRUE;
 }
 
