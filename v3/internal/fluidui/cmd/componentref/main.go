@@ -16,7 +16,10 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"strings"
+
+	"github.com/wailsapp/wails/v3/internal/fluidui/componentref"
 )
 
 func main() {
@@ -34,6 +37,7 @@ func run() error {
 	uiDir := flag.String("ui", "pkg/fluidui", "package fluidui's directory, for its documentation")
 	only := flag.String("only", "", "comma-separated entry IDs to write; all when empty")
 	noPictures := flag.Bool("no-pictures", false, "write the pages without drawing the pictures again")
+	guides := flag.Bool("guides", false, "draw only the guides' pictures, such as the layout diagrams")
 	flag.Parse()
 	if flag.NArg() != 0 {
 		return fmt.Errorf("unexpected arguments: %v", flag.Args())
@@ -43,6 +47,17 @@ func run() error {
 			return fmt.Errorf("-capture needs -out")
 		}
 		return captureEntry(*capture, *dark, *out)
+	}
+	if *guides {
+		for _, e := range componentref.Guides() {
+			if *only != "" && !slices.Contains(strings.Split(*only, ","), e.ID) {
+				continue
+			}
+			if err := pictureIn(*docs, guidePictureDir, e.ID); err != nil {
+				return err
+			}
+		}
+		return nil
 	}
 	var ids []string
 	if *only != "" {

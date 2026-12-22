@@ -19,7 +19,9 @@ const (
 	pageDir    = "content/experimental/fluidui/reference/components"
 	pageSlug   = "experimental/fluidui/reference/components"
 	pictureDir = "static/assets/fluidui/reference"
-	pictureURL = "/assets/fluidui/reference"
+	// guidePictureDir holds the guides' pictures, such as the layout diagrams.
+	guidePictureDir = "static/assets/fluidui/guides"
+	pictureURL      = "/assets/fluidui/reference"
 )
 
 type writeOptions struct {
@@ -74,7 +76,10 @@ func write(o writeOptions) error {
 
 // picture draws an entry in both themes, each in its own process because a
 // process can run one window, and keeps them as WebP.
-func picture(docs, id string) error {
+func picture(docs, id string) error { return pictureIn(docs, pictureDir, id) }
+
+// pictureIn is picture, written to dir under the site's static files.
+func pictureIn(docs, dir, id string) error {
 	self, err := os.Executable()
 	if err != nil {
 		return err
@@ -84,7 +89,7 @@ func picture(docs, id string) error {
 		return err
 	}
 	defer os.RemoveAll(tmp)
-	if err := os.MkdirAll(filepath.Join(docs, pictureDir), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(docs, dir), 0o755); err != nil {
 		return err
 	}
 	for _, theme := range []string{"light", "dark"} {
@@ -98,7 +103,7 @@ func picture(docs, id string) error {
 		if err := cmd.Run(); err != nil {
 			return fmt.Errorf("%s (%s): %w", id, theme, err)
 		}
-		webp := filepath.Join(docs, pictureDir, fmt.Sprintf("%s-%s.webp", id, theme))
+		webp := filepath.Join(docs, dir, fmt.Sprintf("%s-%s.webp", id, theme))
 		if out, err := exec.Command("cwebp", "-quiet", "-q", "86", png, "-o", webp).CombinedOutput(); err != nil {
 			return fmt.Errorf("cwebp: %v: %s", err, out)
 		}

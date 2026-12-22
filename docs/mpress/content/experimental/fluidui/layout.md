@@ -26,6 +26,8 @@ fluidui.FlexColumn(
 
 The outermost element fills the window, unless you give it a width or height of its own.
 
+@image{light="/assets/fluidui/guides/layout-rows-columns-light.webp" dark="/assets/fluidui/guides/layout-rows-columns-dark.webp" alt="On the left a FlexRow with boxes 1, 2 and 3 side by side; on the right a FlexColumn with the same boxes one above another"}
+
 ## Gap and padding
 
 `Gap` is the space between children. `Padding` is the space inside an element's edges, and
@@ -35,6 +37,8 @@ high-density screen.
 `Padding` and `Margin` take one value for all sides, two for top and bottom then left and
 right, or four for top, right, bottom and left. Any other number of values is ignored.
 `GapXY(row, column)` gives rows and columns different gaps.
+
+@image{light="/assets/fluidui/guides/layout-gap-padding-light.webp" dark="/assets/fluidui/guides/layout-gap-padding-dark.webp" alt="A row of three boxes inside a shaded container: the 24-pixel band around them is marked Padding(24) and the 12-pixel spaces between them Gap(12)"}
 
 ## Chain methods and FlexStyle
 
@@ -87,6 +91,8 @@ shortcuts too:
 | `Fluid()` | Width of 100% |
 | `Fill()` | Width and height of 100% |
 
+@image{light="/assets/fluidui/guides/layout-sizing-light.webp" dark="/assets/fluidui/guides/layout-sizing-dark.webp" alt="Four bars in the same container: one only as wide as its label, one 280 pixels wide, one half the container's width, and one filling it with Fluid()"}
+
 ## Growing and shrinking
 
 In a row or column, `Grow` shares out the space left over. An element with `Grow(2)` takes
@@ -113,6 +119,8 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="Three rows: two boxes that grow equally from a basis of zero; a box with Grow(1) beside one with Grow(2), twice as wide; and a fixed 120-pixel box that does not shrink beside one that grows into the rest"}
+
 ## Alignment
 
 `Justify` places children along the row or column. `Align` places them across it. Both are
@@ -126,10 +134,16 @@ set on the parent.
 Each name is in the `fluidui` package, as in `fluidui.SpaceBetween`. `AlignSelf` lets one
 child differ from the others, and `Center()` centres the children both ways.
 
+@image{light="/assets/fluidui/guides/layout-justify-light.webp" dark="/assets/fluidui/guides/layout-justify-dark.webp" alt="Six rows of three boxes, placed along the row by JustifyStart, JustifyCenter, JustifyEnd, SpaceBetween, SpaceAround and SpaceEvenly"}
+
+@image{light="/assets/fluidui/guides/layout-align-light.webp" dark="/assets/fluidui/guides/layout-align-dark.webp" alt="Four rows of three boxes of different heights, placed across the row by AlignStretch, where they fill its height, AlignStart, AlignCenter and AlignEnd"}
+
 ## Wrapping
 
 `Wrap()` lets a row carry on to a new line when its children do not fit. Give each child a
 `Basis`, the width it would like, and `Grow(1)` to fill out its line.
+
+@image{light="/assets/fluidui/guides/layout-wrap-light.webp" dark="/assets/fluidui/guides/layout-wrap-dark.webp" alt="Seven boxes in a row with Wrap(): four fit on the first line and three carry on to a second, each line's boxes growing to fill it"}
 
 ## Grids
 
@@ -147,6 +161,8 @@ fluidui.NewGrid(fluidui.GridStyle{
 	fluidui.Button("Save").InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1}),
 ).Gap(12)
 ```
+
+@image{light="/assets/fluidui/guides/layout-grid-light.webp" dark="/assets/fluidui/guides/layout-grid-dark.webp" alt="A form drawn by the grid example: Name and Email labels in a 120-pixel column beside inputs that fill the rest, and a Save button across both columns below"}
 
 `FixedTrack` is a width in pixels, `FractionTrack` a share of what is left, and
 `ContentTrack` as wide as its content. `InGrid` places one child. Columns count from one, and

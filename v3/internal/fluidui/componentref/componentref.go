@@ -84,7 +84,7 @@ func Entries() []Entry {
 
 // Lookup finds an entry by ID.
 func Lookup(id string) (Entry, bool) {
-	for _, e := range Entries() {
+	for _, e := range append(Entries(), Guides()...) {
 		if e.ID == id {
 			return e, true
 		}
