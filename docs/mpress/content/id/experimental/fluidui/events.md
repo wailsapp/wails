@@ -99,7 +99,7 @@ Fungsi tersebut dapat berjalan di goroutine mana pun, jadi di dalamnya hanya atu
 
 Handler seperti `OnClick` tidak mengembalikan apa pun. Tampilkan kegagalannya melalui properti.
 
-Pekerjaan yang bukan merupakan aksi, seperti goroutine yang Anda buat sendiri, dapat melaporkan error dengan cara yang sama menggunakan `ReportError`, yang aman dipanggil dari goroutine mana pun:
+Pekerjaan yang bukan tindakan, seperti goroutine yang Anda buat sendiri, dapat melaporkan kesalahannya dengan cara yang sama menggunakan `ReportError`, yang aman dipanggil dari goroutine mana pun. `ui` adalah UI jendela, yang berasal dari [Mengakses jendela dari kode Anda](#mengakses-jendela-dari-kode-anda):
 
 ```go
 go func() {
@@ -228,6 +228,8 @@ func main() {
 - `job.Running` mengaktifkan **Batal** selama pekerjaan berjalan, sedangkan `idle` menonaktifkan **Ekspor**.
 - Pekerjaan menunggu dengan `select` sehingga pembatalan langsung terdeteksi, bukan setelah langkah berikutnya.
 - Error yang dikembalikan ditampilkan sebagai toast. Pembatalan tidak.
+
+Job adalah tindakan, sehingga tindakan berikutnya pada jendela menunggu selama job tersebut berjalan, dan setelah sepuluh detik, toast "Masih bekerja" memberi tahu pengguna mengenai hal itu. Itulah sebabnya `idle` menonaktifkan **Ekspor**: penekanan kedua akan menunggu dalam antrean lalu mengekspor lagi setelah yang pertama selesai. Menutup jendela tidak membatalkan pekerjaan tersebut: panggil `job.Cancel` ketika jendela ditutup jika pekerjaan harus dihentikan.
 
 Pekerjaan yang tidak boleh menghambat aksi lain dapat dijalankan dalam goroutine yang Anda buat sendiri, yang dimulai dari `OnClick`. Laporkan error-nya dengan `ReportError`, seperti di atas.
 

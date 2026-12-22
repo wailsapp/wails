@@ -99,7 +99,7 @@ window.Content(form, window.WithView(func(v *window.View) {
 
 `OnClick`等处理程序没有返回值。请通过属性显示其失败信息。
 
-非操作类工作（例如你自己创建的 goroutine）可以使用`ReportError`以相同方式报告错误；该方法可从任何 goroutine 安全调用：
+非操作类工作（例如你自己启动的 goroutine）也可以用同样的方式通过`ReportError`报告错误；从任何 goroutine 调用它都是安全的。`ui`是窗口的 UI，可通过[从代码中访问窗口](#heading-2)：
 
 ```go
 go func() {
@@ -228,6 +228,8 @@ func main() {
 - 运行期间，`job.Running`会启用**取消**，而`idle`会禁用**导出**。
 - 工作使用`select`等待，因此能立即检测到取消，而不必等到下一步之后。
 - 返回的错误会转为 toast 通知；取消则不会。
+
+作业是一项操作，因此在其运行期间，窗口中后续的操作会等待；十秒后，还会显示一条“仍在工作”的提示消息来说明这一情况。因此，`idle`会禁用**导出**：再次按下会使操作进入队列等待，并在第一次导出完成后再次导出。关闭窗口不会取消该工作；如果关闭窗口时应停止工作，请调用`job.Cancel`。
 
 不应阻塞其他操作的工作可以放入你自己创建的 goroutine 中，并从`OnClick`启动。请像上文一样使用`ReportError`报告其错误。
 

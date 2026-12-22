@@ -403,16 +403,16 @@
       "updatedAt": "2026-12-22T11:21:50Z"
     },
     "b0035-text-01": {
-      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
-      "targetHash": "1e6b1c832d378efeab05a0bf293287a8c809d5b092ab951832d423980b5f58a4",
-      "machineHash": "1e6b1c832d378efeab05a0bf293287a8c809d5b092ab951832d423980b5f58a4",
-      "machineText": "Pekerjaan yang bukan merupakan aksi, seperti goroutine yang Anda buat sendiri, dapat melaporkan error dengan cara yang sama menggunakan `ReportError`, yang aman dipanggil dari goroutine mana pun:",
+      "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
+      "targetHash": "778082b28d1126fce0e64d1aa77765d84ff367cca882569ea2a8f7fa2c67a88a",
+      "machineHash": "778082b28d1126fce0e64d1aa77765d84ff367cca882569ea2a8f7fa2c67a88a",
+      "machineText": "Pekerjaan yang bukan tindakan, seperti goroutine yang Anda buat sendiri, dapat melaporkan kesalahannya dengan cara yang sama menggunakan `ReportError`, yang aman dipanggil dari goroutine mana pun. `ui` adalah UI jendela, yang berasal dari [Mengakses jendela dari kode Anda](#reach-the-window-from-your-code):",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:57Z"
+      "updatedAt": "2026-12-22T13:28:51Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -571,6 +571,18 @@
       "updatedAt": "2026-12-22T13:13:57Z"
     },
     "b0049-text-01": {
+      "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
+      "targetHash": "e8cc74478bef8ebc7db8d67df60f5e41bc093136f3da3ec6601b795133f9aa72",
+      "machineHash": "e8cc74478bef8ebc7db8d67df60f5e41bc093136f3da3ec6601b795133f9aa72",
+      "machineText": "Job adalah tindakan, sehingga tindakan berikutnya pada jendela menunggu selama job tersebut berjalan, dan setelah sepuluh detik, toast \"Masih bekerja\" memberi tahu pengguna mengenai hal itu. Itulah sebabnya `idle` menonaktifkan **Ekspor**: penekanan kedua akan menunggu dalam antrean lalu mengekspor lagi setelah yang pertama selesai. Menutup jendela tidak membatalkan pekerjaan tersebut: panggil `job.Cancel` ketika jendela ditutup jika pekerjaan harus dihentikan.",
+      "status": "machine-translated",
+      "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:28:51Z"
+    },
+    "b0050-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
       "targetHash": "1f62a077e163f6fc4657f437f4f17f98a585477628dd0f5e8141a9c44077bc8d",
       "machineHash": "1f62a077e163f6fc4657f437f4f17f98a585477628dd0f5e8141a9c44077bc8d",
@@ -582,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T13:13:57Z"
     },
-    "b0050-text-01": {
+    "b0051-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "34dfcf740113d5e5a1856984f42e02e827213e664595b15ddf97b9b2ed6eebdc",
       "machineHash": "34dfcf740113d5e5a1856984f42e02e827213e664595b15ddf97b9b2ed6eebdc",

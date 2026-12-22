@@ -403,16 +403,16 @@
       "updatedAt": "2026-12-22T11:21:53Z"
     },
     "b0035-text-01": {
-      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
-      "targetHash": "db79b685ed52be34e69259e43f02fd1d006e95fb8cbf3069eb6f38d097867556",
-      "machineHash": "db79b685ed52be34e69259e43f02fd1d006e95fb8cbf3069eb6f38d097867556",
-      "machineText": "不是動作的工作（例如您自行建立的 goroutine）可以用 `ReportError` 以相同方式回報錯誤；從任何 goroutine 呼叫它都很安全：",
+      "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
+      "targetHash": "b6d1cbd96c355c0489f471f5df928066c13c4657a0f59eecd14d537a5c7dc116",
+      "machineHash": "b6d1cbd96c355c0489f471f5df928066c13c4657a0f59eecd14d537a5c7dc116",
+      "machineText": "非動作的工作（例如您自行啟動的 goroutine）也能以相同方式透過 `ReportError` 回報錯誤；從任何 goroutine 呼叫它都很安全。`ui` 是視窗的 UI，來源請參閱[從程式碼存取視窗](#reach-the-window-from-your-code)：",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:00Z"
+      "updatedAt": "2026-12-22T13:28:51Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -571,6 +571,18 @@
       "updatedAt": "2026-12-22T13:14:00Z"
     },
     "b0049-text-01": {
+      "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
+      "targetHash": "d08712d5912f611937143bf742c34016ca5f65a66694fded971b3ea28ca864c1",
+      "machineHash": "d08712d5912f611937143bf742c34016ca5f65a66694fded971b3ea28ca864c1",
+      "machineText": "工作是動作，因此執行期間，視窗後續的動作都會等待；十秒後會顯示「仍在處理」的快顯通知來說明狀況。因此，`idle` 會停用**匯出**：再次按下會在佇列中等待，並在第一次匯出完成後再次匯出。關閉視窗不會取消這項工作；如果視窗關閉時應停止工作，請呼叫 `job.Cancel`。",
+      "status": "machine-translated",
+      "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:28:51Z"
+    },
+    "b0050-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
       "targetHash": "5f1d637f7c3afa2269e941bd556186f25dd85b36b29b839546cde1c45ee59515",
       "machineHash": "5f1d637f7c3afa2269e941bd556186f25dd85b36b29b839546cde1c45ee59515",
@@ -582,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T13:14:00Z"
     },
-    "b0050-text-01": {
+    "b0051-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "7ecf17a009edd0091fd64bb5349e562196f7ecca5767d83d169812a9e8a959f7",
       "machineHash": "7ecf17a009edd0091fd64bb5349e562196f7ecca5767d83d169812a9e8a959f7",

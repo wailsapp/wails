@@ -99,7 +99,7 @@ Es kann in jeder Goroutine ausgeführt werden. Setze darin daher nur Eigenschaft
 
 Handler wie `OnClick` geben nichts zurück. Zeige ihre Fehler über eine Eigenschaft an.
 
-Arbeit, die keine Aktion ist, etwa eine eigene Goroutine, kann ihre Fehler auf dieselbe Weise mit `ReportError` melden. Dies ist aus jeder Goroutine sicher:
+Arbeit, die keine Aktion ist, etwa eine eigene Goroutine, kann ihre Fehler auf dieselbe Weise mit `ReportError` melden; dies ist aus jeder Goroutine sicher. `ui` ist die Benutzeroberfläche des Fensters aus [Fenster aus dem eigenen Code erreichen](#aus-deinem-code-auf-das-fenster-zugreifen):
 
 ```go
 go func() {
@@ -228,6 +228,8 @@ func main() {
 - Während der Ausführung aktiviert `job.Running` die Schaltfläche **Abbrechen**, und `idle` deaktiviert die Schaltfläche **Exportieren**.
 - Die Arbeit wartet mit `select` und erkennt einen Abbruch daher sofort und nicht erst nach dem nächsten Schritt.
 - Der zurückgegebene Fehler wird als Toast-Benachrichtigung angezeigt. Bei einem Abbruch geschieht dies nicht.
+
+Ein Auftrag ist eine Aktion. Daher warten spätere Aktionen des Fensters, solange er ausgeführt wird, und nach zehn Sekunden weist eine „Noch in Arbeit“-Benachrichtigung darauf hin. Deshalb deaktiviert `idle` die Option **Exportieren**: Ein zweiter Klick würde in der Warteschlange warten und nach Abschluss des ersten Exports erneut exportieren. Das Schließen des Fensters bricht die Arbeit nicht ab: Rufe beim Schließen des Fensters `job.Cancel` auf, wenn sie beendet werden soll.
 
 Arbeit, die andere Aktionen nicht aufhalten soll, kann in einer eigenen Goroutine ausgeführt werden, die aus `OnClick` gestartet wird. Melden Sie ihre Fehler wie oben mit `ReportError`.
 

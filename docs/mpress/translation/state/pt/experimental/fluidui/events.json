@@ -403,16 +403,16 @@
       "updatedAt": "2026-12-22T11:21:47Z"
     },
     "b0035-text-01": {
-      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
-      "targetHash": "54d0bf0cf6ef929fbd1e46f3324f4b074329c7c1e1ae85afb3abd3de5cecfb66",
-      "machineHash": "54d0bf0cf6ef929fbd1e46f3324f4b074329c7c1e1ae85afb3abd3de5cecfb66",
-      "machineText": "O trabalho que não é uma ação, como uma goroutine própria, pode relatar erros da mesma\nforma com `ReportError`, que pode ser usado com segurança em qualquer goroutine:",
+      "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
+      "targetHash": "794b1f1d69992b5604264a85d018d92486697af704c0db1451a1fe903a2bdc1a",
+      "machineHash": "794b1f1d69992b5604264a85d018d92486697af704c0db1451a1fe903a2bdc1a",
+      "machineText": "Um trabalho que não seja uma ação, como uma goroutine própria, pode relatar seus erros da mesma\nforma com `ReportError`, que pode ser usado com segurança em qualquer goroutine. `ui` é a interface do usuário da janela, obtida em\n[Acesse a janela pelo seu código](#reach-the-window-from-your-code):",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:55Z"
+      "updatedAt": "2026-12-22T13:28:50Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -571,6 +571,18 @@
       "updatedAt": "2026-12-22T13:13:55Z"
     },
     "b0049-text-01": {
+      "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
+      "targetHash": "c44fd63a12d0c524ade2d5727941671238bd0909e95070272b1bced28aac037b",
+      "machineHash": "c44fd63a12d0c524ade2d5727941671238bd0909e95070272b1bced28aac037b",
+      "machineText": "Um job é uma ação, portanto as ações posteriores da janela aguardam enquanto ele é executado e, após dez segundos,\numa notificação \"Ainda trabalhando\" informa isso. É por isso que `idle` desabilita **Exportar**: um segundo clique\nficaria aguardando na fila e executaria a exportação novamente quando o primeiro terminasse. Fechar a janela não\ncancela o trabalho: chame `job.Cancel` quando a janela for fechada se o trabalho precisar ser interrompido.",
+      "status": "machine-translated",
+      "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:28:50Z"
+    },
+    "b0050-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
       "targetHash": "037f9e2a400ec511def8870a4db33d16c34f37eb9edf291e42c5941550f54f19",
       "machineHash": "037f9e2a400ec511def8870a4db33d16c34f37eb9edf291e42c5941550f54f19",
@@ -582,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T13:13:55Z"
     },
-    "b0050-text-01": {
+    "b0051-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "fcc56856265bc1cc97d264bd7dc57c32e3f636782b4e7702d853fc7eedc44e89",
       "machineHash": "fcc56856265bc1cc97d264bd7dc57c32e3f636782b4e7702d853fc7eedc44e89",

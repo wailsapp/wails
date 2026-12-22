@@ -403,16 +403,16 @@
       "updatedAt": "2026-12-22T11:21:50Z"
     },
     "b0035-text-01": {
-      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
-      "targetHash": "b96dc4edfecd6b60c3ea00822f31f806b131f2fe05e7182ad7792e5e1364a5eb",
-      "machineHash": "b96dc4edfecd6b60c3ea00822f31f806b131f2fe05e7182ad7792e5e1364a5eb",
-      "machineText": "직접 만든 고루틴 같은 액션이 아닌 작업에서도 모든 고루틴에서 안전하게 사용할 수 있는 `ReportError`을 통해 같은 방식으로 오류를 보고할 수 있습니다.",
+      "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
+      "targetHash": "bea742243893de1f9014032a130245728941d0c2ccd769defe8c476667158a86",
+      "machineHash": "bea742243893de1f9014032a130245728941d0c2ccd769defe8c476667158a86",
+      "machineText": "직접 시작한 고루틴처럼 액션이 아닌 작업에서도 같은 방식으로 `ReportError`을 사용해 오류를 보고할 수 있습니다. 이 메서드는 어느 고루틴에서든 안전하게 호출할 수 있습니다. `ui`는 창의 UI이며, [코드에서 창에 접근하기](#reach-the-window-from-your-code)에서 가져옵니다:",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:28:51Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -571,6 +571,18 @@
       "updatedAt": "2026-12-22T13:13:59Z"
     },
     "b0049-text-01": {
+      "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
+      "targetHash": "3485daada2b7f8f305fedb3c7dc3edfdf6bae2fc573365bef93411f4fb48ef11",
+      "machineHash": "3485daada2b7f8f305fedb3c7dc3edfdf6bae2fc573365bef93411f4fb48ef11",
+      "machineText": "작업은 액션이므로 실행되는 동안 해당 창의 후속 액션은 대기하며, 10초가 지나면 \"작업이 아직 진행 중입니다\"라는 토스트 알림이 이를 알립니다. 따라서 `idle`은 **내보내기**를 비활성화합니다. 버튼을 다시 누르면 요청이 대기열에서 기다리다가 첫 번째 작업이 끝난 후 다시 내보내기 때문입니다. 창을 닫아도 작업은 취소되지 않습니다. 창이 닫힐 때 작업을 중지해야 한다면 `job.Cancel`을 호출하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:28:51Z"
+    },
+    "b0050-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
       "targetHash": "7e86d071efda4877df26a70944b76032a89b3ca1283d7dc4f43dc46a3bff716c",
       "machineHash": "7e86d071efda4877df26a70944b76032a89b3ca1283d7dc4f43dc46a3bff716c",
@@ -582,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T13:13:59Z"
     },
-    "b0050-text-01": {
+    "b0051-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "e0222355290a2e3968a721b24c03654afff982ecfaa367e84f0754e32637cb89",
       "machineHash": "e0222355290a2e3968a721b24c03654afff982ecfaa367e84f0754e32637cb89",

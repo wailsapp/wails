@@ -403,16 +403,16 @@
       "updatedAt": "2026-12-22T11:21:53Z"
     },
     "b0035-text-01": {
-      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
-      "targetHash": "32bc916391e93fecf3591821a66cb7ca1a829d25936095f06cebd8fba4326b00",
-      "machineHash": "32bc916391e93fecf3591821a66cb7ca1a829d25936095f06cebd8fba4326b00",
-      "machineText": "Les tâches qui ne sont pas des actions, comme celles exécutées dans une goroutine que vous avez créée, peuvent signaler leurs erreurs de la même manière avec `ReportError`, qui peut être appelé en toute sécurité depuis n’importe quelle goroutine :",
+      "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
+      "targetHash": "35ce40d06f12541f219001b6ad74a9b6c167cfa64c55e5d6afd38b8395fe220d",
+      "machineHash": "35ce40d06f12541f219001b6ad74a9b6c167cfa64c55e5d6afd38b8395fe220d",
+      "machineText": "Une tâche qui n’est pas une action, comme une goroutine que vous avez créée, peut signaler ses erreurs de la même manière avec `ReportError`, qui peut être appelé en toute sécurité depuis n’importe quelle goroutine. `ui` est l’interface utilisateur de la fenêtre, accessible depuis [Accéder à la fenêtre depuis votre code](#reach-the-window-from-your-code) :",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:28:51Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -571,6 +571,18 @@
       "updatedAt": "2026-12-22T13:13:59Z"
     },
     "b0049-text-01": {
+      "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
+      "targetHash": "4e3fe5c11b5a9c793bd618f6e0084b6283ca79286437f6f0bbbd8fbb2e08e7e0",
+      "machineHash": "4e3fe5c11b5a9c793bd618f6e0084b6283ca79286437f6f0bbbd8fbb2e08e7e0",
+      "machineText": "Une tâche est une action : les actions suivantes de la fenêtre attendent donc pendant son exécution et, au bout de dix secondes, une notification « Traitement toujours en cours » l’indique. C’est pourquoi `idle` désactive **Exporter** : un deuxième clic serait placé dans la file d’attente, puis relancerait l’exportation une fois la première terminée. Fermer la fenêtre n’annule pas la tâche : appelez `job.Cancel` lors de la fermeture de la fenêtre si elle doit s’arrêter.",
+      "status": "machine-translated",
+      "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:28:51Z"
+    },
+    "b0050-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
       "targetHash": "c78020a7fa73c468c41e59d0ac61cf1d7b1dbb14ed974abb9cb1303b546a73e8",
       "machineHash": "c78020a7fa73c468c41e59d0ac61cf1d7b1dbb14ed974abb9cb1303b546a73e8",
@@ -582,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T13:13:59Z"
     },
-    "b0050-text-01": {
+    "b0051-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "277f860ecfc7f78627cb9552685a864f57ab7fb6a5fd76f8c2b01a638575bba0",
       "machineHash": "277f860ecfc7f78627cb9552685a864f57ab7fb6a5fd76f8c2b01a638575bba0",

@@ -403,16 +403,16 @@
       "updatedAt": "2026-12-22T11:21:42Z"
     },
     "b0035-text-01": {
-      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
-      "targetHash": "c8a355d15cf495936a23bf37b0bcff19725e9795149ddb887810afdafa3cc682",
-      "machineHash": "c8a355d15cf495936a23bf37b0bcff19725e9795149ddb887810afdafa3cc682",
-      "machineText": "非操作类工作（例如你自己创建的 goroutine）可以使用`ReportError`以相同方式报告错误；该方法可从任何 goroutine 安全调用：",
+      "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
+      "targetHash": "19d7874a09b1575702bedca8e4e0956a9483091ea6a0f89a22decc32bb129291",
+      "machineHash": "19d7874a09b1575702bedca8e4e0956a9483091ea6a0f89a22decc32bb129291",
+      "machineText": "非操作类工作（例如你自己启动的 goroutine）也可以用同样的方式通过`ReportError`报告错误；从任何 goroutine 调用它都是安全的。`ui`是窗口的 UI，可通过[从代码中访问窗口](#reach-the-window-from-your-code)：",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:54Z"
+      "updatedAt": "2026-12-22T13:28:50Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -571,6 +571,18 @@
       "updatedAt": "2026-12-22T13:13:54Z"
     },
     "b0049-text-01": {
+      "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
+      "targetHash": "1babe80df9b9820903ad9022700c15452319ec1a5394557b6c7bb11ae4cc9afe",
+      "machineHash": "1babe80df9b9820903ad9022700c15452319ec1a5394557b6c7bb11ae4cc9afe",
+      "machineText": "作业是一项操作，因此在其运行期间，窗口中后续的操作会等待；十秒后，还会显示一条“仍在工作”的提示消息来说明这一情况。因此，`idle`会禁用**导出**：再次按下会使操作进入队列等待，并在第一次导出完成后再次导出。关闭窗口不会取消该工作；如果关闭窗口时应停止工作，请调用`job.Cancel`。",
+      "status": "machine-translated",
+      "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:28:50Z"
+    },
+    "b0050-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
       "targetHash": "83c0833b7323597282ba0dbee3f60329260c050e77a82904da65d9dcd2e48c09",
       "machineHash": "83c0833b7323597282ba0dbee3f60329260c050e77a82904da65d9dcd2e48c09",
@@ -582,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T13:13:54Z"
     },
-    "b0050-text-01": {
+    "b0051-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "de1e96ccddb590b169ad96886491b87880a39c92604ae6fb6838b249443fa79a",
       "machineHash": "de1e96ccddb590b169ad96886491b87880a39c92604ae6fb6838b249443fa79a",

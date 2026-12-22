@@ -690,7 +690,7 @@ Untuk memasangnya di ponsel, instal komponen yang tercantum di [Ponsel dan table
 ```bash
 # The iOS Simulator
 wails3 run --target ios/arm64
-# A connected Android phone, or the Android Emulator on a Mac with Apple silicon
+# The Android Emulator on a Mac with Apple silicon, or an Android phone (not yet tried)
 wails3 run --target android/arm64
 # The Android Emulator on a Linux or Windows PC, or an Intel Mac
 wails3 run --target android/amd64

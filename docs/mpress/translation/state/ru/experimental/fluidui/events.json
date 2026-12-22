@@ -403,16 +403,16 @@
       "updatedAt": "2026-12-22T11:21:49Z"
     },
     "b0035-text-01": {
-      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
-      "targetHash": "5b59e1fc1d56ac37c77fc835c197ce1a7c732a038b35f6bf55f4556d1cfff6c3",
-      "machineHash": "5b59e1fc1d56ac37c77fc835c197ce1a7c732a038b35f6bf55f4556d1cfff6c3",
-      "machineText": "Работа, которая не является действием, например запущенная вами горутина, может сообщать об ошибках тем же способом с помощью `ReportError`, который безопасно вызывать из любой горутины:",
+      "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
+      "targetHash": "b545340f522b506e5ae050088427ed052a71392fcbf7eddf187f42bc3f7d3fe0",
+      "machineHash": "b545340f522b506e5ae050088427ed052a71392fcbf7eddf187f42bc3f7d3fe0",
+      "machineText": "Работа, не являющаяся действием, например запущенная вами горутина, может сообщать об ошибках таким же\nобразом с помощью `ReportError`, который безопасно вызывать из любой горутины. `ui` — это пользовательский интерфейс окна из раздела\n[Доступ к окну из вашего кода](#reach-the-window-from-your-code):",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:28:50Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -571,6 +571,18 @@
       "updatedAt": "2026-12-22T13:13:59Z"
     },
     "b0049-text-01": {
+      "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
+      "targetHash": "129d05da439e2514a319d3b6c6831bbea1561b21a09b021b706adc38a3e94d5d",
+      "machineHash": "129d05da439e2514a319d3b6c6831bbea1561b21a09b021b706adc38a3e94d5d",
+      "machineText": "Задача является действием, поэтому последующие действия окна ожидают, пока она выполняется, а через десять секунд\nпоявляется всплывающее уведомление «Работа продолжается». Поэтому `idle` отключает **Экспорт**: повторное нажатие\nожидало бы в очереди, а после завершения первого экспорта запустило бы его снова. Закрытие окна\nне отменяет работу: если при закрытии окна её нужно остановить, вызовите `job.Cancel`.",
+      "status": "machine-translated",
+      "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:28:50Z"
+    },
+    "b0050-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
       "targetHash": "07a13832ba5c54b368591613370cd04aa5aca333d3fd66803365cce419cc455f",
       "machineHash": "07a13832ba5c54b368591613370cd04aa5aca333d3fd66803365cce419cc455f",
@@ -582,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T13:13:59Z"
     },
-    "b0050-text-01": {
+    "b0051-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "68e11b137a64965b84b25a13105d6702865967984a5a036deaf0b44f9e5ce15b",
       "machineHash": "68e11b137a64965b84b25a13105d6702865967984a5a036deaf0b44f9e5ce15b",

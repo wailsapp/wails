@@ -99,7 +99,7 @@ Il peut s’exécuter dans n’importe quelle goroutine ; n’y définissez don
 
 Les gestionnaires tels que `OnClick` ne renvoient rien. Affichez leurs échecs au moyen d’une propriété.
 
-Les tâches qui ne sont pas des actions, comme celles exécutées dans une goroutine que vous avez créée, peuvent signaler leurs erreurs de la même manière avec `ReportError`, qui peut être appelé en toute sécurité depuis n’importe quelle goroutine :
+Une tâche qui n’est pas une action, comme une goroutine que vous avez créée, peut signaler ses erreurs de la même manière avec `ReportError`, qui peut être appelé en toute sécurité depuis n’importe quelle goroutine. `ui` est l’interface utilisateur de la fenêtre, accessible depuis [Accéder à la fenêtre depuis votre code](#accder--la-fentre-depuis-votre-code) :
 
 ```go
 go func() {
@@ -228,6 +228,8 @@ func main() {
 - `job.Running` active **Annuler** pendant l’exécution, tandis que `idle` désactive **Exporter**.
 - La tâche attend avec `select` ; elle détecte donc immédiatement une annulation au lieu d’attendre l’étape suivante.
 - L’erreur renvoyée devient une notification toast. Une annulation, non.
+
+Une tâche est une action : les actions suivantes de la fenêtre attendent donc pendant son exécution et, au bout de dix secondes, une notification « Traitement toujours en cours » l’indique. C’est pourquoi `idle` désactive **Exporter** : un deuxième clic serait placé dans la file d’attente, puis relancerait l’exportation une fois la première terminée. Fermer la fenêtre n’annule pas la tâche : appelez `job.Cancel` lors de la fermeture de la fenêtre si elle doit s’arrêter.
 
 Une tâche qui ne doit pas retarder les autres actions peut être placée dans une goroutine que vous avez créée, lancée depuis `OnClick`. Signalez ses erreurs avec `ReportError`, comme ci-dessus.
 

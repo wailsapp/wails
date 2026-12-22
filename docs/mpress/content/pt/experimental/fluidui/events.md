@@ -99,8 +99,9 @@ Ele pode ser executado em qualquer goroutine, portanto defina apenas propriedade
 
 Manipuladores como `OnClick` não retornam nada. Exiba suas falhas por meio de uma propriedade.
 
-O trabalho que não é uma ação, como uma goroutine própria, pode relatar erros da mesma
-forma com `ReportError`, que pode ser usado com segurança em qualquer goroutine:
+Um trabalho que não seja uma ação, como uma goroutine própria, pode relatar seus erros da mesma
+forma com `ReportError`, que pode ser usado com segurança em qualquer goroutine. `ui` é a interface do usuário da janela, obtida em
+[Acesse a janela pelo seu código](#acesse-a-janela-pelo-seu-cdigo):
 
 ```go
 go func() {
@@ -234,6 +235,11 @@ func main() {
 - `job.Running` habilita **Cancelar** durante a execução, e `idle` desabilita **Exportar**.
 - O trabalho aguarda com `select`, portanto detecta o cancelamento imediatamente, em vez de somente após a próxima etapa.
 - O erro retornado é exibido como uma notificação. Um cancelamento não.
+
+Um job é uma ação, portanto as ações posteriores da janela aguardam enquanto ele é executado e, após dez segundos,
+uma notificação "Ainda trabalhando" informa isso. É por isso que `idle` desabilita **Exportar**: um segundo clique
+ficaria aguardando na fila e executaria a exportação novamente quando o primeiro terminasse. Fechar a janela não
+cancela o trabalho: chame `job.Cancel` quando a janela for fechada se o trabalho precisar ser interrompido.
 
 O trabalho que não deve atrasar outras ações pode ser colocado em uma goroutine própria, iniciada em
 `OnClick`. Relate os erros com `ReportError`, como mostrado acima.
