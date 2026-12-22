@@ -125,6 +125,8 @@ alat akan berfungsi lagi. `raise_window` hanya meminta sistem jendela untuk mena
 dan compositor mungkin menolaknya. GNOME di Wayland mengabaikan permintaan fokus dari program, meskipun
 alat membalas bahwa permintaan tersebut telah dikirim. Jika jendela tidak muncul ke depan, bawa sendiri ke depan.
 
+Di Linux, jendela yang dibuat tersembunyi, seperti jendela yang ditampilkan oleh ikon baki sistem, tidak memiliki konten hingga pertama kali ditampilkan. Karena itu, `windows` tidak mencantumkannya sebelum jendela tersebut ditampilkan.
+
 ### Alamat sedang digunakan
 
 Jika proses sebelumnya masih menggunakan alamat tersebut, log langsung menyatakannya dan jendela menunggu hingga

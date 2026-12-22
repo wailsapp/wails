@@ -99,6 +99,8 @@ codex mcp add app --url http://127.0.0.1:8765/mcp               # Codex
 被遮住或最小化的視窗可能停止繪製，因為包括 GNOME 在內的 Wayland 合成器不會向隱藏視窗傳送影格，而視窗只有在繪製時才會更新。
 若約2秒未收到影格，`inspect`、`list_properties`、`get_property`和`frame_timing`會根據最後繪製的影格回覆，並包含`"stale": true`和`last_frame_age_ms`。需要影格的工具（例如`input`和`screenshot`）會立即以「the window isn't drawing」失敗，而不會等待30秒。讓視窗不再被遮住後，這些工具便可再次運作。`raise_window`只會要求視窗系統將視窗提升至最前方並使其取得焦點，合成器可能會拒絕。Wayland 上的 GNOME 會忽略程式要求取得焦點的請求，但工具仍會回覆已提出要求。如果視窗沒有移至最前方，請自行將它移至最前方。
 
+在 Linux 上，設為隱藏的視窗（例如由系統匣圖示顯示的視窗）在首次顯示前沒有任何內容，因此在此之前，`windows`不會列出該視窗。
+
 ### 位址已被占用
 
 如果另一次執行仍占用該位址，記錄會立即顯示此情況，而視窗會等待它結束，最長30秒；`wails3 dev`在舊建置停止前啟動新建置時需要這項行為。

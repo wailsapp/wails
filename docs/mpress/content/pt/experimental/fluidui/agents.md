@@ -125,6 +125,8 @@ que voltem a funcionar. `raise_window` apenas solicita ao sistema de janelas que
 e um compositor pode recusar. No Wayland, o GNOME ignora a solicitação de foco feita por um programa, embora
 a ferramenta responda que fez a solicitação. Se a janela não vier para a frente, traga-a você mesmo.
 
+No Linux, uma janela criada como oculta, por exemplo, uma janela exibida por um ícone na bandeja, não tem conteúdo até ser mostrada pela primeira vez. Por isso, `windows` não a lista antes disso.
+
 ### Endereço em uso
 
 Se outra execução ainda estiver usando o endereço, o log informará isso imediatamente, e a janela aguardará até

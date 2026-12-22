@@ -125,6 +125,9 @@ they work again. `raise_window` only asks the window system to raise and focus t
 and a compositor may refuse. GNOME on Wayland ignores a program's request for focus, though
 the tool replies that it asked. If it does not come forward, bring it forward yourself.
 
+On Linux a window made hidden, such as one a tray icon shows, has no content until it is
+first shown, so `windows` does not list it until then.
+
 ### Address in use
 
 If another run still holds the address, the log says so at once and the window waits up to

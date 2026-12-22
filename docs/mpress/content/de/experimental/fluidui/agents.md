@@ -124,6 +124,8 @@ sie erneut funktionieren. `raise_window` fordert das Fenstersystem lediglich auf
 der Compositor kann dies ablehnen. GNOME unter Wayland ignoriert die Fokusanforderung eines Programms, obwohl
 das Werkzeug bestätigt, dass es sie gestellt hat. Falls das Fenster nicht in den Vordergrund kommt, bringen Sie es selbst dorthin.
 
+Unter Linux hat ein ausgeblendetes Fenster, beispielsweise eines, das über ein Taskleistensymbol angezeigt wird, erst Inhalt, nachdem es erstmals eingeblendet wurde. Daher führt `windows` es vorher nicht auf.
+
 ### Adresse bereits belegt
 
 Wenn ein anderer Durchlauf die Adresse noch belegt, meldet das Protokoll dies sofort, und das Fenster wartet bis zu

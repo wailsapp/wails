@@ -29,7 +29,7 @@ offers a person the same choice in a dialog, and remembers it in
 device, so a machine with a GPU still uses the GPU.
 
 `wails3 build` makes the application, and `wails3 package` adds what you hand to someone:
-a `.dmg` on macOS, an installer on Windows if NSIS is installed, and `.deb`, `.rpm`, Arch and
+a `.dmg` on macOS, an installer on Windows (made in Go; NSIS only for what only NSIS does), and `.deb`, `.rpm`, Arch and
 AppImage packages on Linux, all in `bin/`. A package that this computer cannot make is
 skipped with the reason, and the rest are still made. `formats` in the `darwin`, `windows` and
 `linux` blocks of `wails.yaml` lists which, and `build/appicon.png` is the icon on every

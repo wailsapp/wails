@@ -125,6 +125,8 @@ qu’ils fonctionnent de nouveau. `raise_window` demande seulement au système d
 un compositeur peut refuser. Sous Wayland, GNOME ignore la demande de focus d’un programme, même si
 l’outil répond qu’il l’a effectuée. Si la fenêtre ne passe pas au premier plan, faites-le vous-même.
 
+Sous Linux, une fenêtre créée masquée, comme une fenêtre affichée par une icône de la zone de notification, n’a aucun contenu tant qu’elle n’a pas été affichée une première fois. `windows` ne la répertorie donc pas avant.
+
 ### Adresse déjà utilisée
 
 Si une autre exécution utilise encore l’adresse, le journal l’indique immédiatement et la fenêtre attend jusqu’à

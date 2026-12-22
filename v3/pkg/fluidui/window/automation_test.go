@@ -406,7 +406,8 @@ func TestLiveGoBuiltWindow(t *testing.T) {
 	widgets := waitForWidgets(t, ctx, driver, "the first window", func(widgets map[string]fluidui.WidgetInfo) bool {
 		return widgets["new"].Bounds.W > 0
 	})
-	for _, id := range []string{"root", "side", "new", "notes", "count", "note", "title-input", "body-input", "save", "delete"} {
+	// Only what the example names: everything else is named by its place.
+	for _, id := range []string{"new", "notes", "count", "note", "title-input", "body-input", "save", "delete"} {
 		if _, ok := widgets[id]; !ok {
 			t.Errorf("inspect does not show %q", id)
 		}
@@ -430,8 +431,8 @@ func TestLiveGoBuiltWindow(t *testing.T) {
 	driver.click(ctx, widgets["save"])
 	waitForWidgets(t, ctx, driver, "the note in the list", func(widgets map[string]fluidui.WidgetInfo) bool {
 		for id, widget := range widgets {
-			// A row is found by what it shows: its ID names the slot showing it.
-			if strings.HasPrefix(id, "notes:row:") && strings.HasSuffix(id, ":title") && !widget.Hidden && widget.Text == "Written over MCP" {
+			// A row is found by what it shows; its parts are named by their place in it.
+			if strings.HasPrefix(id, "notes:row:") && !widget.Hidden && widget.Text == "Written over MCP" {
 				return widgets["count"].Text == "1 note"
 			}
 		}
