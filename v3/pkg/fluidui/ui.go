@@ -511,7 +511,8 @@ type UI struct {
 	pressFocused                    string // what a pointer press last left focused
 	OnEvent                         func(Event)
 	// OnActionError hears an action that failed, panicked, stalled or was refused.
-	// Set it before the window shows. It runs off the UI thread, and returns true
+	// Set it before the window shows. It can run on any goroutine, the UI thread
+	// included when a binding fails to apply, so it must not block. It returns true
 	// to say it has told the user. Otherwise the user sees a toast, so a failure is
 	// never only in a log. See ActionToast.
 	OnActionError func(*ActionError) bool

@@ -53,8 +53,8 @@
 // # How a tree is written
 //
 // Every widget is an Element made by a constructor. Button, Text, Input, Select,
-// Tabs, Dialog and the other short names take an ID and are refined with chained
-// modifiers. NewButton, NewDataTable and the other New names take a props struct.
+// Tabs, Dialog and the other short names take their content, such as a button's
+// text, and are refined with chained modifiers; .ID names one when it needs a name. NewButton, NewDataTable and the other New names take a props struct.
 // Both return the same Element, and both accept the same modifiers:
 //
 //	fluidui.Button("Save").Variant(fluidui.Outline).OnClick(save)

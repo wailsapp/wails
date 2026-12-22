@@ -546,8 +546,9 @@ func (e Element) BindNumber(r Ref[float64]) Element {
 }
 
 // BindText shows r as the element's text, one way. It suits anything with fixed
-// text: text, typography, labels, badges, buttons, alerts, and the text of a text
-// view or markdown view.
+// text: text, typography, labels, badges, buttons, alerts, toggles, dropdown
+// triggers, keyboard keys, a text area's text, and the text of a text view or
+// markdown view.
 func (e Element) BindText(r Ref[string]) Element {
 	return bindElement(e, r, Target[string]{Name: "text"})
 }

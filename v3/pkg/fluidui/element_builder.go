@@ -1,6 +1,9 @@
 package fluidui
 
-import "image/color"
+import (
+	"fmt"
+	"image/color"
+)
 
 // Fluent constructors for the common controls. Each returns the same Element
 // as its New* counterpart with defaults applied; refine it with the chainable
@@ -161,14 +164,23 @@ func (e Element) Options(options []SelectOption) Element {
 func (e Element) OnClick(fn func()) Element { return e.handle(elementAction(Click, fn)) }
 
 // OnChange accepts func(bool), func(string) or func(float64), whichever the
-// control produces; other signatures panic at construction.
+// control produces; Tabs take func(string) and an Accordion func([]string). Other
+// signatures panic at construction.
 func (e Element) OnChange(fn any) Element {
 	switch spec := e.spec.(type) {
 	case *tabsSpec:
-		spec.onChange, _ = fn.(func(string))
+		f, ok := fn.(func(string))
+		if !ok && fn != nil {
+			panic(fmt.Sprintf("fluidui: Tabs.OnChange takes func(string), not %T", fn))
+		}
+		spec.onChange = f
 		return e
 	case *accordionSpec:
-		spec.onChange, _ = fn.(func([]string))
+		f, ok := fn.(func([]string))
+		if !ok && fn != nil {
+			panic(fmt.Sprintf("fluidui: Accordion.OnChange takes func([]string), not %T", fn))
+		}
+		spec.onChange = f
 		return e
 	}
 	return e.handle(valueHandler(Change, fn))
@@ -188,7 +200,7 @@ func valueHandler(t EventType, fn any) func(Event) {
 	case func(float64):
 		return elementValue(t, f)
 	}
-	panic("Australis: unsupported callback type for OnChange/OnCommit")
+	panic(fmt.Sprintf("fluidui: OnChange and OnCommit take func(bool), func(string) or func(float64), not %T", fn))
 }
 
 // Card is an outlined vertical stack with 24px padding and a 16px gap; adjust
