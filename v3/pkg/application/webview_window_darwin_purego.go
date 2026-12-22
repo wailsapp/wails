@@ -664,7 +664,7 @@ func (w *macosWebviewWindow) createWindow(options WebviewWindowOptions) {
 
 	// WebView configuration.
 	config := class("WKWebViewConfiguration").send("alloc").send("init")
-	config.send("setSuppressesIncrementalRendering:", true)
+	config.send("setSuppressesIncrementalRendering:", macSuppressesIncrementalRendering(osVersion()))
 	appName := options.Mac.WebviewPreferences.ApplicationNameForUserAgent
 	if appName == "" {
 		appName = "wails.io"
@@ -884,6 +884,17 @@ func (w *macosWebviewWindow) installFileDropView(contentView id, width, height i
 	contentView.send("addSubview:", dragView)
 	// The content view retains the drag view; drop the creation reference.
 	dragView.send("release")
+}
+
+// macSuppressesIncrementalRendering reports whether the web view should hold
+// back painting while a load is unfinished. That crashed the web view on macOS
+// 26 (#4592). It also withholds painting for seconds, and for as long as new
+// navigations keep restarting that wait (#6706).
+//
+// macOS went from 15 to 26, so the cut-off is 16: it also covers a system that
+// reports macOS 26 as 16 to a binary stamped with an older SDK.
+func macSuppressesIncrementalRendering(v nsOperatingSystemVersion) bool {
+	return v.Major < 16
 }
 
 func applyWebviewPreferences(webView, config id, prefs MacWebviewPreferences, fraudulentWarnings bool) {

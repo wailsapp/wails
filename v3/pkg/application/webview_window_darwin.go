@@ -172,7 +172,14 @@ void* windowNew(unsigned int id, int width, int height, bool fraudulentWebsiteWa
 	if (preferences.MinimumFontSize != NULL) {
 		config.preferences.minimumFontSize = *preferences.MinimumFontSize;
 	}
-	config.suppressesIncrementalRendering = true;
+	// Suppression crashed the web view on macOS 26 (#4592). It also withholds
+	// painting for seconds while a load is unfinished, and for as long as new
+	// navigations keep restarting that wait (#6706).
+	if (@available(macOS 26.0, *)) {
+		config.suppressesIncrementalRendering = false;
+	} else {
+		config.suppressesIncrementalRendering = true;
+	}
 	if (applicationNameForUserAgent != NULL && applicationNameForUserAgent[0] != '\0') {
 		config.applicationNameForUserAgent = [NSString stringWithUTF8String:applicationNameForUserAgent];
 	} else {
