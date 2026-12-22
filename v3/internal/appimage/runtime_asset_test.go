@@ -98,6 +98,30 @@ func TestRuntimeDownloadDoesNotNeedTheRateLimitedAPI(t *testing.T) {
 	}
 }
 
+func TestRuntimeDownloadFollowsReleaseRedirect(t *testing.T) {
+	contents := minimalELF("amd64", true)
+	pinTestRuntime(t, contents)
+	client := runtimeClient(t, func(w http.ResponseWriter, r *http.Request) {
+		switch r.Host + r.URL.Path {
+		case "github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64":
+			http.Redirect(w, r, "https://release-assets.githubusercontent.com/runtime-x86_64", http.StatusFound)
+		case "release-assets.githubusercontent.com/runtime-x86_64":
+			_, _ = w.Write(contents)
+		default:
+			http.Error(w, "API rate limit exceeded", http.StatusForbidden)
+		}
+	})
+	options := Options{Root: t.TempDir(), Arch: "amd64", Client: client}
+	filename, err := options.PrepareRuntime(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filename)
+	if err != nil || string(data) != string(contents) {
+		t.Fatalf("runtime=%q err=%v", data, err)
+	}
+}
+
 func TestRuntimeDownloadFallsBackToPinnedAssetID(t *testing.T) {
 	for name, release := range map[string]http.HandlerFunc{
 		"release asset replaced": func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write([]byte("newer runtime")) },
