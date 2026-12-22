@@ -556,19 +556,25 @@ static void onDragDataReceived(GtkWidget *self, GdkDragContext *context, gint x,
     int iter = 0;
     while(filenames[iter] != NULL) // The last URI list element is NULL.
     {
-        if(iter != 0)
-        {
-            strncat(droppedFiles, "\n", 1);
-        }
         char *filename = g_filename_from_uri(filenames[iter], NULL, NULL);
-        if (filename == NULL)
-        {
-            break;
-        }
-        strncat(droppedFiles, filename, strlen(filename));
-
-        free(filename);
         iter++;
+        if (filename == NULL) // Not a local file, e.g. a web link.
+        {
+            continue;
+        }
+        if(droppedFiles[0] != '\0')
+        {
+            strcat(droppedFiles, "\n");
+        }
+        strcat(droppedFiles, filename);
+        g_free(filename);
+    }
+
+    // No local files: leave the drop to WebKit.
+    if(droppedFiles[0] == '\0')
+    {
+        free(droppedFiles);
+        droppedFiles = NULL;
     }
 
     g_strfreev(filenames);
