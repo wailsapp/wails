@@ -241,6 +241,15 @@ func TestStartFailureRules(t *testing.T) {
 	if told != 1 {
 		t.Fatal("a failure after the start was told as one before it")
 	}
+
+	// A phone's second window, made before the first has started, is not shown; the
+	// application goes on with the first.
+	reset()
+	second := fmt.Errorf("window %q: %w", "stats", errOneWindow)
+	window().complete(second, func(error) { reported++ })
+	if reported != 2 || len(quit) != 0 || starting.err() != nil {
+		t.Fatalf("a window a phone does not show ended the application: reported %d, quits %d", reported, len(quit))
+	}
 }
 
 func TestNobodyReadsTheNullDevice(t *testing.T) {

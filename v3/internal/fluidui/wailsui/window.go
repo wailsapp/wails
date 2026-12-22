@@ -108,6 +108,10 @@ type Window struct {
 func (w *Window) Done() <-chan struct{} { return w.done }
 func (w *Window) Err() error            { w.mu.Lock(); defer w.mu.Unlock(); return w.err }
 
+// errOneWindow is a window a phone does not show. The first window is the screen,
+// so another is reported and the application carries on.
+var errOneWindow = errors.New("an Android application shows one GPU window")
+
 // complete is where every window ends, on every platform. A failure before any
 // window started leaves the application with nothing to show, so it ends the
 // process with the reason as its last words, rather than reporting it and
@@ -120,7 +124,7 @@ func (w *Window) complete(err error, report func(error)) {
 		close(w.done)
 		switch {
 		case err == nil:
-		case w.quit != nil && starting.fail(err):
+		case w.quit != nil && !errors.Is(err, errOneWindow) && starting.fail(err):
 			go func() {
 				// An empty window behind the dialog says something is still coming.
 				if w.Native != nil {

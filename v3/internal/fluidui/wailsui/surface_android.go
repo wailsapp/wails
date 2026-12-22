@@ -143,7 +143,7 @@ func newSurface(window *application.WebviewWindow, result *Window, options Optio
 	host := &surface{window: window}
 	host.view.Store(&androidView{density: 1, visible: true, focused: true})
 	if !androidHost.CompareAndSwap(nil, host) {
-		return nil, fmt.Errorf("window %q: an Android application shows one GPU window", window.Name())
+		return nil, fmt.Errorf("window %q: %w", window.Name(), errOneWindow)
 	}
 	host.result, host.options = result, options
 	host.schedule.request = androidCalls.requestFrame
