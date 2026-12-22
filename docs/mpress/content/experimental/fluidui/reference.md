@@ -39,6 +39,32 @@ out, ready to fill in. Use one in place of `fluid-starter`, as in
 | `fluid-wizard` | A setup assistant: steps, a progress bar, Back and Next |
 | `fluid-launcher` | A frameless command launcher, in the way of Spotlight, that a global shortcut brings back |
 
+@carousel{label="The layout templates, as wails3 init makes them"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="A new fluid-sidebar project: a sidebar with the project name and Home, Projects and Settings, beside the Home page"}
+
+**`fluid-sidebar`.** A sidebar of pages beside the page you chose.
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="The fluid-tray panel: the project name, how long it has been running, Running and Notifications switches, and Quit"}
+
+**`fluid-tray`.** The small panel the tray icon opens.
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="A new fluid-navbar project: a top bar with search, Help and an avatar, over a sidebar of pages and an Overview with three figures"}
+
+**`fluid-navbar`.** A navbar across the top, over a sidebar and the page.
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="A new fluid-list-detail project: a list of contacts on the left and the chosen contact's details on the right, with a divider between"}
+
+**`fluid-list-detail`.** A list beside the chosen entry, with a divider to drag.
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="The first step of a new fluid-wizard project: Step 1 of 4 with a progress bar, a Welcome page, and Back and Next buttons"}
+
+**`fluid-wizard`.** Steps with a progress bar, Back and Next.
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="The fluid-launcher window: a search field over a list of commands, and a hint that Ctrl+Shift+Space brings it back"}
+
+**`fluid-launcher`.** A command launcher that a global shortcut brings back.
+@end
+
 Each project's README says what is where and what to change first.
 
 ## Update FluidUI
