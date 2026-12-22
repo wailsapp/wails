@@ -402,7 +402,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0035-heading-01": {
+    "b0035-text-01": {
+      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
+      "targetHash": "1e6b1c832d378efeab05a0bf293287a8c809d5b092ab951832d423980b5f58a4",
+      "machineHash": "1e6b1c832d378efeab05a0bf293287a8c809d5b092ab951832d423980b5f58a4",
+      "machineText": "Pekerjaan yang bukan merupakan aksi, seperti goroutine yang Anda buat sendiri, dapat melaporkan error dengan cara yang sama menggunakan `ReportError`, yang aman dipanggil dari goroutine mana pun:",
+      "status": "machine-translated",
+      "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:57Z"
+    },
+    "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
       "targetHash": "33db3dc6db1c97781c2f0bac914e0db512392bc135453fcf06add9b0344949ae",
       "machineHash": "33db3dc6db1c97781c2f0bac914e0db512392bc135453fcf06add9b0344949ae",
@@ -414,7 +426,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0036-text-01": {
+    "b0037-text-01": {
       "sourceHash": "ad4166d6ce6bd5b97a49914b04f5338e0772457ae802f1cf378caec083151ded",
       "targetHash": "76bf20c324bc167bbebdbbce93229c02f1b8bb340381967b46c22ebeb604350d",
       "machineHash": "76bf20c324bc167bbebdbbce93229c02f1b8bb340381967b46c22ebeb604350d",
@@ -426,7 +438,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0037-text-01": {
+    "b0038-text-01": {
       "sourceHash": "a52b62d4529393f0eb0acd44800dfc0c928b5dd7a0fed0c6207c313763afe670",
       "targetHash": "162e681c11e553c80dfaf75eccc16ca9c2deed11ed91854a1e689dc9bb521886",
       "machineHash": "162e681c11e553c80dfaf75eccc16ca9c2deed11ed91854a1e689dc9bb521886",
@@ -438,7 +450,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0038-text-01": {
+    "b0039-text-01": {
       "sourceHash": "1035ed5fb6f55fdcfa0ac665a5125a0f4aab8fa5aef0d5d0cae3fa3871ef5369",
       "targetHash": "99372ea97a69f9fb1b582e3ce10933c54916385f978a4858a39cbd9056508087",
       "machineHash": "99372ea97a69f9fb1b582e3ce10933c54916385f978a4858a39cbd9056508087",
@@ -450,7 +462,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0039-text-01": {
+    "b0040-text-01": {
       "sourceHash": "b11fc1b77a3ccc7d31a1252417c29d966f281cd9d9486529a47682c8896e1721",
       "targetHash": "ea2d45dbaa7780ffc76d916b8559b69d54c46d512dee93e6e4b9a42dc448e362",
       "machineHash": "ea2d45dbaa7780ffc76d916b8559b69d54c46d512dee93e6e4b9a42dc448e362",
@@ -462,7 +474,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0040-heading-01": {
+    "b0041-heading-01": {
       "sourceHash": "0c5862bd2c55d9917f756ec78061a4e13105a939b804f2854b846ab2edd8d79a",
       "targetHash": "d1ed942008eda27c84b3232a84ef8358457e3b45e0f41aca00bc7904124fb757",
       "machineHash": "d1ed942008eda27c84b3232a84ef8358457e3b45e0f41aca00bc7904124fb757",
@@ -474,19 +486,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0041-text-01": {
-      "sourceHash": "0d46d497b167cac9924448166684af4c9b23696f8fd99e9904f24dfecf04dd99",
-      "targetHash": "5cbf6ff15b4fa1be693bf52cb4c17ba66c9032a2c56e504586fda45d07ff7eae",
-      "machineHash": "5cbf6ff15b4fa1be693bf52cb4c17ba66c9032a2c56e504586fda45d07ff7eae",
-      "machineText": "Atur properti dari tindakan selagi berjalan, lalu ikat properti tersebut. Tidak tersedia pembatalan bawaan: periksa sebuah flag atau batalkan `context.Context` dari kode Anda sendiri. Tombol pembatalan harus menggunakan `OnClick`. Jika menggunakan tindakan, tindakan tersebut akan menunggu dalam antrean di belakang pekerjaan yang hendak dihentikannya.",
+    "b0042-text-01": {
+      "sourceHash": "279edfa85372bdccc3a867ad75971356bc938ee0fa0c500b70a5ecafe390a2fe",
+      "targetHash": "fd618d91d510ee903b739e5d2b76ec947b864d6441c6bddc92a575fdb66a265c",
+      "machineHash": "fd618d91d510ee903b739e5d2b76ec947b864d6441c6bddc92a575fdb66a265c",
+      "machineText": "`fluidui.Job` menjalankan pekerjaan berdurasi panjang sebagai aksi yang dapat dibatalkan dan menampilkan progresnya. `job.Run` membuat aksi untuk `Do`. Pekerjaan Anda menerima `context.Context` yang akan dihentikan oleh `job.Cancel`, serta fungsi yang mengatur `job.Progress` dari 0 hingga 1. `job.Running` bernilai true selama aksi berjalan. Ikat keduanya.",
       "status": "machine-translated",
-      "sourcePreview": "Set properties from the action as it goes, and bind them. There is no built-in cancel: check a flag,…",
+      "sourcePreview": "A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is. `job.Run`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:13:57Z"
     },
-    "b0042-text-01": {
+    "b0043-text-01": {
+      "sourceHash": "b38b0133d2accf9c34466b8e074dff0d47e685d9406236033588a91aff0fd23a",
+      "targetHash": "b5b1f72e5b26457b6dcf6d111c4cb769d2a03e535651cff13a8c48252eecbfba",
+      "machineHash": "b5b1f72e5b26457b6dcf6d111c4cb769d2a03e535651cff13a8c48252eecbfba",
+      "machineText": "Tombol pembatalan harus menggunakan `OnClick`. Jika menggunakan aksi, aksi tersebut akan menunggu dalam antrean di belakang pekerjaan yang hendak dihentikannya. Pekerjaan yang berhenti karena dibatalkan, dengan mengembalikan error dari konteks, bukan merupakan kegagalan sehingga tidak ada toast yang ditampilkan.",
+      "status": "machine-translated",
+      "sourcePreview": "The button that cancels must use `OnClick`. An action would wait in the queue behind the work it is …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:57Z"
+    },
+    "b0044-text-01": {
       "sourceHash": "28c41c26ab207aade82a416962f52fda4c538df1e9a8985c2772a48b759f3062",
       "targetHash": "b8d5376d3f7b9470863fd121dbc4fa23f4bba17b936f43a53f56ec36b2e286e8",
       "machineHash": "b8d5376d3f7b9470863fd121dbc4fa23f4bba17b936f43a53f56ec36b2e286e8",
@@ -498,67 +522,67 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0043-text-01": {
-      "sourceHash": "43c7a57c8c537d52c39c8ce0f3b91df31ecfeaffa6d4ea3ccd664618c3142b20",
-      "targetHash": "cb450efc03c7affce27c0015ee40e4bb185555b5bda863447d80df8f9e5146a3",
-      "machineHash": "cb450efc03c7affce27c0015ee40e4bb185555b5bda863447d80df8f9e5146a3",
-      "machineText": "`export` berjalan di luar thread UI sehingga dapat melakukan sleep, sementara jendela tetap responsif.",
-      "status": "machine-translated",
-      "sourcePreview": "`export` runs off the UI thread, so it can sleep, and the window stays live.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
-    },
-    "b0044-text-01": {
-      "sourceHash": "a4048863e7c29ca137bfde063bf5d6f6f8d2b2a00205aec4e3455df6d226970a",
-      "targetHash": "6c03dbc90c78fa69b0a981df776c55a854a8a3868b7161facc13fed1965c38c3",
-      "machineHash": "6c03dbc90c78fa69b0a981df776c55a854a8a3868b7161facc13fed1965c38c3",
-      "machineText": "`busy` menonaktifkan **Ekspor** saat berjalan dan mengaktifkan **Batalkan**.",
-      "status": "machine-translated",
-      "sourcePreview": "`busy` disables **Export** while it runs and enables **Cancel**.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
-    },
     "b0045-text-01": {
-      "sourceHash": "9a66274bd6729941cb4fad3f87c44295e8d16ef321383e848cf5778a7e459361",
-      "targetHash": "bec182d27f8aa40a01df4fa0fdafcd564f9a91eea1c60b005338772cdcd7ec0c",
-      "machineHash": "bec182d27f8aa40a01df4fa0fdafcd564f9a91eea1c60b005338772cdcd7ec0c",
-      "machineText": "`stop` adalah `atomic.Bool` karena digunakan oleh dua goroutine.",
+      "sourceHash": "4798d0658ad5d7a5cb03d9205d5809661d06861b81b6364aa1e027c57b8a4cc7",
+      "targetHash": "ae8f46d38aee448f6ee7fd7f5f37a08892c65b8a2cca3fd2960d3925784399b2",
+      "machineHash": "ae8f46d38aee448f6ee7fd7f5f37a08892c65b8a2cca3fd2960d3925784399b2",
+      "machineText": "Pekerjaan berjalan di luar thread UI sehingga dapat menunggu, sementara jendela tetap responsif.",
       "status": "machine-translated",
-      "sourcePreview": "`stop` is an `atomic.Bool` because two goroutines use it.",
+      "sourcePreview": "The work runs off the UI thread, so it can wait, and the window stays live.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:13:57Z"
     },
     "b0046-text-01": {
-      "sourceHash": "3cbe7570e2007adce09c317943d8f315c4bba4a6fa484b1f9b6361c74b639eb5",
-      "targetHash": "b33544ee07d3b5bacea4bd0834b164ca0403ef91db2e046f0d70a431ad4f09de",
-      "machineHash": "b33544ee07d3b5bacea4bd0834b164ca0403ef91db2e046f0d70a431ad4f09de",
-      "machineText": "Kesalahan yang dikembalikan menjadi toast.",
+      "sourceHash": "a28858c838e28f1c0fe771b51cd5ac80db21839a5dd7d0bb419b2de95008a2e6",
+      "targetHash": "5a4b58199d84ea29a5e073650023e00c6a0624902bfa97a3eff3596a0e948018",
+      "machineHash": "5a4b58199d84ea29a5e073650023e00c6a0624902bfa97a3eff3596a0e948018",
+      "machineText": "`job.Running` mengaktifkan **Batal** selama pekerjaan berjalan, sedangkan `idle` menonaktifkan **Ekspor**.",
       "status": "machine-translated",
-      "sourcePreview": "The returned error becomes a toast.",
+      "sourcePreview": "`job.Running` enables **Cancel** while it runs, and `idle` disables **Export**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:13:57Z"
     },
     "b0047-text-01": {
-      "sourceHash": "3639b399708f25246a92df58d25d1875803765ea2c0bcc1f006183fc67349ea4",
-      "targetHash": "9ccf341b6b50c5ca280bf5e9f22284dd5718dc1ddc6e12319d571ffcd01d9373",
-      "machineHash": "9ccf341b6b50c5ca280bf5e9f22284dd5718dc1ddc6e12319d571ffcd01d9373",
-      "machineText": "Pekerjaan yang tidak boleh menghambat tindakan lain dapat ditempatkan dalam goroutine Anda sendiri yang dimulai dari `OnClick`. Anda sendiri kemudian harus menampilkan kesalahannya: FluidUI hanya melaporkan kesalahan dari tindakan.",
+      "sourceHash": "cf66a0e80e9270608b950a34ce1b858a819533dced7b23e7c855d94d9b9f20e9",
+      "targetHash": "9e76af23cc063a7f375c4efb0a6470c4c79f7391629c18d1a96d4ed805b3f486",
+      "machineHash": "9e76af23cc063a7f375c4efb0a6470c4c79f7391629c18d1a96d4ed805b3f486",
+      "machineText": "Pekerjaan menunggu dengan `select` sehingga pembatalan langsung terdeteksi, bukan setelah langkah berikutnya.",
+      "status": "machine-translated",
+      "sourcePreview": "The work waits with `select`, so it sees a cancel at once rather than after the next step.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:57Z"
+    },
+    "b0048-text-01": {
+      "sourceHash": "27b5f7374898df810dd601006e832083fdb2ce1b85f378c751aadf2ee76d258c",
+      "targetHash": "857ee8fd74b39408128f4b7fee8a80e67d3430d046a7b5d9fe1861f4c7475b36",
+      "machineHash": "857ee8fd74b39408128f4b7fee8a80e67d3430d046a7b5d9fe1861f4c7475b36",
+      "machineText": "Error yang dikembalikan ditampilkan sebagai toast. Pembatalan tidak.",
+      "status": "machine-translated",
+      "sourcePreview": "The returned error becomes a toast. A cancel does not.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:57Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
+      "targetHash": "1f62a077e163f6fc4657f437f4f17f98a585477628dd0f5e8141a9c44077bc8d",
+      "machineHash": "1f62a077e163f6fc4657f437f4f17f98a585477628dd0f5e8141a9c44077bc8d",
+      "machineText": "Pekerjaan yang tidak boleh menghambat aksi lain dapat dijalankan dalam goroutine yang Anda buat sendiri, yang dimulai dari `OnClick`. Laporkan error-nya dengan `ReportError`, seperti di atas.",
       "status": "machine-translated",
       "sourcePreview": "Work that should not hold up other actions can go in a goroutine of your own, started from `OnClick`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:13:57Z"
     },
-    "b0048-text-01": {
+    "b0050-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "34dfcf740113d5e5a1856984f42e02e827213e664595b15ddf97b9b2ed6eebdc",
       "machineHash": "34dfcf740113d5e5a1856984f42e02e827213e664595b15ddf97b9b2ed6eebdc",

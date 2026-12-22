@@ -99,6 +99,16 @@ Fungsi tersebut dapat berjalan di goroutine mana pun, jadi di dalamnya hanya atu
 
 Handler seperti `OnClick` tidak mengembalikan apa pun. Tampilkan kegagalannya melalui properti.
 
+Pekerjaan yang bukan merupakan aksi, seperti goroutine yang Anda buat sendiri, dapat melaporkan error dengan cara yang sama menggunakan `ReportError`, yang aman dipanggil dari goroutine mana pun:
+
+```go
+go func() {
+	if err := syncNow(); err != nil {
+		ui.ReportError("sync", err) // OnActionError hears it, or a toast shows it
+	}
+}()
+```
+
 ## Pintasan papan ketik
 
 Untuk pintasan yang menjalankan kode Anda sendiri, tambahkan `KeyBindings` ke opsi jendela:
@@ -135,7 +145,9 @@ Menu atau dialog yang terbuka menerima tombol terlebih dahulu, demikian pula wid
 
 ## Pekerjaan panjang, progres, dan pembatalan
 
-Atur properti dari tindakan selagi berjalan, lalu ikat properti tersebut. Tidak tersedia pembatalan bawaan: periksa sebuah flag atau batalkan `context.Context` dari kode Anda sendiri. Tombol pembatalan harus menggunakan `OnClick`. Jika menggunakan tindakan, tindakan tersebut akan menunggu dalam antrean di belakang pekerjaan yang hendak dihentikannya.
+`fluidui.Job` menjalankan pekerjaan berdurasi panjang sebagai aksi yang dapat dibatalkan dan menampilkan progresnya. `job.Run` membuat aksi untuk `Do`. Pekerjaan Anda menerima `context.Context` yang akan dihentikan oleh `job.Cancel`, serta fungsi yang mengatur `job.Progress` dari 0 hingga 1. `job.Running` bernilai true selama aksi berjalan. Ikat keduanya.
+
+Tombol pembatalan harus menggunakan `OnClick`. Jika menggunakan aksi, aksi tersebut akan menunggu dalam antrean di belakang pekerjaan yang hendak dihentikannya. Pekerjaan yang berhenti karena dibatalkan, dengan mengembalikan error dari konteks, bukan merupakan kegagalan sehingga tidak ada toast yang ditampilkan.
 
 Program ini menyimulasikan ekspor file. Centang kotaknya terlebih dahulu untuk melihat proses tersebut gagal.
 
@@ -144,9 +156,9 @@ Program ini menyimulasikan ekspor file. Centang kotaknya terlebih dahulu untuk m
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
-	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -157,44 +169,39 @@ import (
 const failBox = "fail"
 
 func main() {
-	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
-	done := fluidui.NewProperty(0.0)
+	job := fluidui.NewJob()
+	fail := fluidui.NewProperty(false)
 	status := fluidui.NewProperty("Ready")
-	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
-	var stop atomic.Bool
+	idle := fluidui.Computed(job.Running, func(b bool) bool { return !b })
 
-	export := func() error {
-		stop.Store(false)
-		busy.Set(true)
-		defer busy.Set(false)
-		done.Set(0)
+	export := job.Run(func(ctx context.Context, progress func(float64)) error {
 		status.Set("Exporting")
-
 		const steps = 20
 		for step := 1; step <= steps; step++ {
-			if stop.Load() {
+			select {
+			case <-ctx.Done():
 				status.Set("Cancelled")
-				return nil
+				return ctx.Err()
+			case <-time.After(200 * time.Millisecond): // the slow part
 			}
-			time.Sleep(200 * time.Millisecond) // the slow part
 			if step == steps/2 && fail.Get() {
 				status.Set("Failed")
 				return errors.New("the disk is full")
 			}
-			done.Set(float64(step) / steps)
+			progress(float64(step) / steps)
 		}
 		status.Set("Exported")
 		return nil
-	}
+	})
 
 	exporter := func() fluidui.Element {
 		return fluidui.FlexColumn(
 			fluidui.Text("").BindText(status).FontSize(24),
-			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.NewProgress(0).BindNumber(job.Progress).Fluid(),
 			fluidui.FlexRow(
 				fluidui.Button("Export").BindEnabled(idle).Do(export),
-				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
-					OnClick(func() { stop.Store(true) }),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(job.Running).
+					OnClick(job.Cancel),
 			).Gap(8),
 			fluidui.FlexRow(
 				fluidui.Checkbox().ID(failBox).BindChecked(fail),
@@ -217,11 +224,11 @@ func main() {
 }
 ```
 
-- `export` berjalan di luar thread UI sehingga dapat melakukan sleep, sementara jendela tetap responsif.
-- `busy` menonaktifkan **Ekspor** saat berjalan dan mengaktifkan **Batalkan**.
-- `stop` adalah `atomic.Bool` karena digunakan oleh dua goroutine.
-- Kesalahan yang dikembalikan menjadi toast.
+- Pekerjaan berjalan di luar thread UI sehingga dapat menunggu, sementara jendela tetap responsif.
+- `job.Running` mengaktifkan **Batal** selama pekerjaan berjalan, sedangkan `idle` menonaktifkan **Ekspor**.
+- Pekerjaan menunggu dengan `select` sehingga pembatalan langsung terdeteksi, bukan setelah langkah berikutnya.
+- Error yang dikembalikan ditampilkan sebagai toast. Pembatalan tidak.
 
-Pekerjaan yang tidak boleh menghambat tindakan lain dapat ditempatkan dalam goroutine Anda sendiri yang dimulai dari `OnClick`. Anda sendiri kemudian harus menampilkan kesalahannya: FluidUI hanya melaporkan kesalahan dari tindakan.
+Pekerjaan yang tidak boleh menghambat aksi lain dapat dijalankan dalam goroutine yang Anda buat sendiri, yang dimulai dari `OnClick`. Laporkan error-nya dengan `ReportError`, seperti di atas.
 
 Berikutnya: [Daftar, formulir, dan data](/experimental/fluidui/notes-app/)

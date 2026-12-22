@@ -99,6 +99,17 @@ Ele pode ser executado em qualquer goroutine, portanto defina apenas propriedade
 
 Manipuladores como `OnClick` não retornam nada. Exiba suas falhas por meio de uma propriedade.
 
+O trabalho que não é uma ação, como uma goroutine própria, pode relatar erros da mesma
+forma com `ReportError`, que pode ser usado com segurança em qualquer goroutine:
+
+```go
+go func() {
+	if err := syncNow(); err != nil {
+		ui.ReportError("sync", err) // OnActionError hears it, or a toast shows it
+	}
+}()
+```
+
 ## Atalhos de teclado
 
 Para criar um atalho que execute seu próprio código, adicione `KeyBindings` às opções da janela:
@@ -135,7 +146,14 @@ Um menu ou uma caixa de diálogo aberta recebe a tecla primeiro, assim como um w
 
 ## Trabalhos demorados, progresso e cancelamento
 
-Defina propriedades durante a execução da ação e vincule-as. Não há cancelamento integrado: verifique um sinalizador ou cancele um `context.Context` pelo seu próprio código. O botão de cancelamento deve usar `OnClick`. Uma ação aguardaria na fila atrás do trabalho que deveria interromper.
+Um `fluidui.Job` executa um trabalho demorado como uma ação que pode ser cancelada e mostra seu progresso.
+`job.Run` cria a ação para `Do`. Seu trabalho recebe um `context.Context` que `job.Cancel`
+encerra e uma função que define `job.Progress`, de 0 a 1. `job.Running` permanece verdadeiro durante a
+execução. Vincule ambos.
+
+O botão de cancelamento deve usar `OnClick`. Uma ação aguardaria na fila atrás do trabalho
+que deveria interromper. Se o trabalho for interrompido por ter sido cancelado e retornar o erro
+do contexto, isso não será uma falha e nenhuma notificação será exibida.
 
 Este programa simula a exportação de um arquivo. Marque primeiro a caixa para ver a operação falhar.
 
@@ -144,9 +162,9 @@ Este programa simula a exportação de um arquivo. Marque primeiro a caixa para 
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
-	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -157,44 +175,39 @@ import (
 const failBox = "fail"
 
 func main() {
-	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
-	done := fluidui.NewProperty(0.0)
+	job := fluidui.NewJob()
+	fail := fluidui.NewProperty(false)
 	status := fluidui.NewProperty("Ready")
-	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
-	var stop atomic.Bool
+	idle := fluidui.Computed(job.Running, func(b bool) bool { return !b })
 
-	export := func() error {
-		stop.Store(false)
-		busy.Set(true)
-		defer busy.Set(false)
-		done.Set(0)
+	export := job.Run(func(ctx context.Context, progress func(float64)) error {
 		status.Set("Exporting")
-
 		const steps = 20
 		for step := 1; step <= steps; step++ {
-			if stop.Load() {
+			select {
+			case <-ctx.Done():
 				status.Set("Cancelled")
-				return nil
+				return ctx.Err()
+			case <-time.After(200 * time.Millisecond): // the slow part
 			}
-			time.Sleep(200 * time.Millisecond) // the slow part
 			if step == steps/2 && fail.Get() {
 				status.Set("Failed")
 				return errors.New("the disk is full")
 			}
-			done.Set(float64(step) / steps)
+			progress(float64(step) / steps)
 		}
 		status.Set("Exported")
 		return nil
-	}
+	})
 
 	exporter := func() fluidui.Element {
 		return fluidui.FlexColumn(
 			fluidui.Text("").BindText(status).FontSize(24),
-			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.NewProgress(0).BindNumber(job.Progress).Fluid(),
 			fluidui.FlexRow(
 				fluidui.Button("Export").BindEnabled(idle).Do(export),
-				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
-					OnClick(func() { stop.Store(true) }),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(job.Running).
+					OnClick(job.Cancel),
 			).Gap(8),
 			fluidui.FlexRow(
 				fluidui.Checkbox().ID(failBox).BindChecked(fail),
@@ -217,11 +230,12 @@ func main() {
 }
 ```
 
-- `export` é executado fora da thread da interface, portanto pode aguardar, enquanto a janela continua responsiva.
-- `busy` desabilita **Exportar** durante sua execução e habilita **Cancelar**.
-- `stop` é um `atomic.Bool` porque duas goroutines o utilizam.
-- O erro retornado se transforma em uma notificação temporária.
+- O trabalho é executado fora da thread da interface do usuário, portanto pode aguardar sem que a janela deixe de responder.
+- `job.Running` habilita **Cancelar** durante a execução, e `idle` desabilita **Exportar**.
+- O trabalho aguarda com `select`, portanto detecta o cancelamento imediatamente, em vez de somente após a próxima etapa.
+- O erro retornado é exibido como uma notificação. Um cancelamento não.
 
-Um trabalho que não deva atrasar outras ações pode ser colocado em uma goroutine própria, iniciada a partir de `OnClick`. Nesse caso, cabe a você exibir seus erros: o FluidUI relata apenas os erros provenientes de ações.
+O trabalho que não deve atrasar outras ações pode ser colocado em uma goroutine própria, iniciada em
+`OnClick`. Relate os erros com `ReportError`, como mostrado acima.
 
 Próximo: [Listas, formulários e dados](/experimental/fluidui/notes-app/)

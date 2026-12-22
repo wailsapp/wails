@@ -366,6 +366,10 @@ Setiap komponen tersedia dalam paket `github.com/wailsapp/wails/v3/pkg/fluidui` 
 ![Bagan batang kunjungan bulanan selama enam bulan, dengan batang Web berwarna biru dan batang Mobile kedua untuk setiap bulan, sebuah legenda, serta satu baris di bawahnya](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![Bagan batang kunjungan bulanan selama enam bulan, dengan batang Web berwarna biru dan batang Mobile kedua untuk setiap bulan, sebuah legenda, serta satu baris di bawahnya](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[Sarang lebah](/experimental/fluidui/reference/components/honeycomb/)
+![Kisi berjudul yang berisi ubin heksagonal, satu untuk setiap kota, masing-masing menampilkan jumlah pesanannya dan diberi gradasi warna dari ungu muda hingga ungu tua berdasarkan jumlah tersebut, dengan legenda dari 18 hingga 95 di bawahnya](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![Kisi berjudul yang berisi ubin heksagonal, satu untuk setiap kota, masing-masing menampilkan jumlah pesanannya dan diberi gradasi warna dari ungu muda hingga ungu tua berdasarkan jumlah tersebut, dengan legenda dari 18 hingga 95 di bawahnya](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [Daftar pemeriksa](/experimental/fluidui/reference/components/inspector-list/)
 ![Daftar deklarasi CSS untuk button.primary, masing-masing dengan kotak centang, nama, nilai, dan baris sumber, dengan satu warna memiliki swatch biru dan satu deklarasi dicoret](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![Daftar deklarasi CSS untuk button.primary, masing-masing dengan kotak centang, nama, nilai, dan baris sumber, dengan satu warna memiliki swatch biru dan satu deklarasi dicoret](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

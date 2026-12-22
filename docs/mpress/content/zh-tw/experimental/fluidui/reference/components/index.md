@@ -366,6 +366,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![一張顯示六個月每月造訪次數的長條圖，每個月份都有一根藍色的 Web 長條與另一根 Mobile 長條，並附有圖例及下方的一行文字](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![一張顯示六個月每月造訪次數的長條圖，每個月份都有一根藍色的 Web 長條與另一根 Mobile 長條，並附有圖例及下方的一行文字](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[蜂巢圖](/experimental/fluidui/reference/components/honeycomb/)
+![一個帶有標題的六角形圖塊網格，每座城市各有一個圖塊；每個圖塊顯示該城市的訂單數量，並依數量以淺紫至深紫色呈現，下方附有從18到95的圖例](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![一個帶有標題的六角形圖塊網格，每座城市各有一個圖塊；每個圖塊顯示該城市的訂單數量，並依數量以淺紫至深紫色呈現，下方附有從18到95的圖例](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [檢查器清單](/experimental/fluidui/reference/components/inspector-list/)
 ![button.primary 的 CSS 宣告清單，每個宣告都有核取方塊、名稱、值與來源行；其中一個色彩值附有藍色色票，另有一個宣告被刪除線劃掉](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![button.primary 的 CSS 宣告清單，每個宣告都有核取方塊、名稱、值與來源行；其中一個色彩值附有藍色色票，另有一個宣告被刪除線劃掉](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

@@ -310,6 +310,8 @@
                   link: "/experimental/fluidui/reference/components/virtual-grid/"
                 - label: "차트"
                   link: "/experimental/fluidui/reference/components/chart/"
+                - label: "벌집형"
+                  link: "/experimental/fluidui/reference/components/honeycomb/"
                 - label: "인스펙터 목록"
                   link: "/experimental/fluidui/reference/components/inspector-list/"
                 - label: "개요 보기"

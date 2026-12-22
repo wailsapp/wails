@@ -310,6 +310,8 @@
                   link: "/experimental/fluidui/reference/components/virtual-grid/"
                 - label: "Graphique"
                   link: "/experimental/fluidui/reference/components/chart/"
+                - label: "Nid d’abeille"
+                  link: "/experimental/fluidui/reference/components/honeycomb/"
                 - label: "Liste d’inspection"
                   link: "/experimental/fluidui/reference/components/inspector-list/"
                 - label: "Vue hiérarchique"
@@ -613,7 +615,7 @@
       link: "/reference/overview/"
     - label: "Application"
       link: "/reference/application/"
-    - label: "Fenêtres"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "API des fenêtres"
@@ -651,7 +653,7 @@
       link: "/faq/"
     - label: "Fichiers syso sous macOS"
       link: "/troubleshooting/mac-syso/"
-    - label: "Windows"
+    - label: "Fenêtres"
       collapsed: true
       items:
         - label: "Problèmes liés à RDP"

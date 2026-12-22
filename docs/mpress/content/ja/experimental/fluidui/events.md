@@ -99,6 +99,16 @@ window.Content(form, window.WithView(func(v *window.View) {
 
 `OnClick` などのハンドラーは何も返しません。ハンドラーの失敗はプロパティを使って表示してください。
 
+独自の goroutine で行う処理など、アクションではない処理でも、どの goroutine からでも安全に呼び出せる `ReportError` を使って、同じ方法でエラーを報告できます。
+
+```go
+go func() {
+	if err := syncNow(); err != nil {
+		ui.ReportError("sync", err) // OnActionError hears it, or a toast shows it
+	}
+}()
+```
+
 ## キーボードショートカット
 
 独自のコードを実行するショートカットを作成するには、ウィンドウのオプションに `KeyBindings` を追加します。
@@ -135,7 +145,9 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 
 ## 長時間の処理、進行状況、キャンセル
 
-アクションの進行に合わせてプロパティを設定し、それらをバインドします。組み込みのキャンセル機能はありません。独自のコードでフラグを確認するか、`context.Context` をキャンセルしてください。キャンセルボタンには `OnClick` を使用する必要があります。アクションを使用すると、停止対象の処理より後ろでキューを待つことになります。
+`fluidui.Job` は、長時間かかる処理をキャンセル可能なアクションとして実行し、その進捗を表示します。`job.Run` は `Do` 用のアクションを作成します。処理には、`job.Cancel` が終了させる `context.Context` と、0 から 1 までの `job.Progress` を設定する関数が渡されます。実行中は `job.Running` が true になります。両方をバインドしてください。
+
+キャンセルボタンでは、必ず `OnClick` を使用してください。アクションを使用すると、停止対象の処理より後ろでキュー内の順番を待つことになります。キャンセルされたためにコンテキストのエラーを返して停止した処理は失敗とは見なされないため、トーストは表示されません。
 
 このプログラムはファイルのエクスポートを模擬します。先にチェックボックスをオンにすると、失敗する様子を確認できます。
 
@@ -144,9 +156,9 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
-	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -157,44 +169,39 @@ import (
 const failBox = "fail"
 
 func main() {
-	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
-	done := fluidui.NewProperty(0.0)
+	job := fluidui.NewJob()
+	fail := fluidui.NewProperty(false)
 	status := fluidui.NewProperty("Ready")
-	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
-	var stop atomic.Bool
+	idle := fluidui.Computed(job.Running, func(b bool) bool { return !b })
 
-	export := func() error {
-		stop.Store(false)
-		busy.Set(true)
-		defer busy.Set(false)
-		done.Set(0)
+	export := job.Run(func(ctx context.Context, progress func(float64)) error {
 		status.Set("Exporting")
-
 		const steps = 20
 		for step := 1; step <= steps; step++ {
-			if stop.Load() {
+			select {
+			case <-ctx.Done():
 				status.Set("Cancelled")
-				return nil
+				return ctx.Err()
+			case <-time.After(200 * time.Millisecond): // the slow part
 			}
-			time.Sleep(200 * time.Millisecond) // the slow part
 			if step == steps/2 && fail.Get() {
 				status.Set("Failed")
 				return errors.New("the disk is full")
 			}
-			done.Set(float64(step) / steps)
+			progress(float64(step) / steps)
 		}
 		status.Set("Exported")
 		return nil
-	}
+	})
 
 	exporter := func() fluidui.Element {
 		return fluidui.FlexColumn(
 			fluidui.Text("").BindText(status).FontSize(24),
-			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.NewProgress(0).BindNumber(job.Progress).Fluid(),
 			fluidui.FlexRow(
 				fluidui.Button("Export").BindEnabled(idle).Do(export),
-				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
-					OnClick(func() { stop.Store(true) }),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(job.Running).
+					OnClick(job.Cancel),
 			).Gap(8),
 			fluidui.FlexRow(
 				fluidui.Checkbox().ID(failBox).BindChecked(fail),
@@ -217,11 +224,11 @@ func main() {
 }
 ```
 
-- `export` は UI スレッド外で実行されるため、スリープしてもウィンドウは応答し続けます。
-- `busy` は実行中に **エクスポート** を無効にし、**キャンセル** を有効にします。
-- 2 つの goroutine が使用するため、`stop` は `atomic.Bool` です。
-- 返されたエラーはトーストになります。
+- 処理は UI スレッド外で実行されるため、待機している間もウィンドウは応答を維持します。
+- `job.Running` は、処理の実行中に **キャンセル** を有効にし、`idle` は **エクスポート** を無効にします。
+- 処理は `select` を使って待機するため、次のステップまで待たず、キャンセルを即座に検知します。
+- 返されたエラーはトーストとして表示されます。キャンセルの場合は表示されません。
 
-ほかのアクションを待たせるべきでない処理は、`OnClick` から起動する独自の goroutine で実行できます。その場合、エラーは自分で表示する必要があります。FluidUI が報告するのは、アクションからのエラーだけです。
+ほかのアクションを滞らせるべきではない処理は、`OnClick` から開始する独自の goroutine で実行できます。そのエラーは、前述のように `ReportError` で報告してください。
 
 次へ：[リスト、フォーム、データ](/experimental/fluidui/notes-app/)

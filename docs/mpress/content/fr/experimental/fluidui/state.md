@@ -25,7 +25,13 @@ n := count.Get() // 5
 - Une tranche est copiée par `NewProperty`, `Set` et `Get`. Modifier ensuite votre tranche ne modifie pas la propriété.
 - La copie est superficielle. Une map, un pointeur et tout ce vers quoi pointent les éléments d’une tranche sont partagés avec la propriété.
 
-`Get` suivi de `Set` constitue deux étapes. Si deux goroutines ajoutent chacune un à un compteur de cette manière, une addition peut être perdue. Modifiez une telle valeur à un seul endroit ou protégez-la avec un mutex.
+`Get` suivi de `Set` constitue deux étapes. Si deux goroutines ajoutent chacune un à un compteur de cette manière, une des additions peut être perdue. `Update` effectue la lecture et l’écriture en une seule étape, de façon sûre depuis n’importe quelle goroutine :
+
+```go
+count.Update(func(n int) int { return n + 1 })
+```
+
+La fonction s’exécute pendant que la propriété est verrouillée : veillez donc à ce qu’elle soit rapide et n’y utilisez pas cette même propriété.
 
 ### Observer une propriété
 

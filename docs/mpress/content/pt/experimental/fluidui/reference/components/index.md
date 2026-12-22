@@ -368,6 +368,10 @@ todos de uma vez, crie a [galeria de componentes](/experimental/fluidui/componen
 ![Um gráfico de barras das visitas mensais durante seis meses, com uma barra azul Web e uma segunda barra Mobile para cada mês, uma legenda e uma linha abaixo do gráfico](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![Um gráfico de barras das visitas mensais durante seis meses, com uma barra azul Web e uma segunda barra Mobile para cada mês, uma legenda e uma linha abaixo do gráfico](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[Colmeia](/experimental/fluidui/reference/components/honeycomb/)
+![Uma grade intitulada de blocos hexagonais, um para cada cidade, cada um mostrando seu número de pedidos e sombreado do roxo-claro ao roxo-escuro de acordo com esse número, com uma legenda abaixo que vai de 18 a 95](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![Uma grade intitulada de blocos hexagonais, um para cada cidade, cada um mostrando seu número de pedidos e sombreado do roxo-claro ao roxo-escuro de acordo com esse número, com uma legenda abaixo que vai de 18 a 95](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [Lista do inspetor](/experimental/fluidui/reference/components/inspector-list/)
 ![Uma lista de declarações CSS para button.primary, cada uma com uma caixa de seleção, um nome, um valor e uma linha de origem, sendo uma cor acompanhada de uma amostra azul e uma declaração riscada](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![Uma lista de declarações CSS para button.primary, cada uma com uma caixa de seleção, um nome, um valor e uma linha de origem, sendo uma cor acompanhada de uma amostra azul e uma declaração riscada](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

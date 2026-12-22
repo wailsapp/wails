@@ -25,7 +25,13 @@ n := count.Get() // 5
 - Slice disalin oleh `NewProperty`, `Set`, dan `Get`. Mengubah slice Anda setelahnya tidak mengubah properti.
 - Salinan tersebut bersifat dangkal. Map, pointer, dan apa pun yang dirujuk oleh item-item slice digunakan bersama dengan properti.
 
-`Get` yang diikuti oleh `Set` merupakan dua langkah. Jika dua goroutine sama-sama menambahkan satu ke hitungan dengan cara ini, salah satu penambahan dapat hilang. Ubah nilai semacam itu di satu tempat atau lindungi dengan mutex.
+`Get` yang diikuti oleh `Set` merupakan dua langkah. Jika dua goroutine sama-sama menambahkan satu ke suatu hitungan dengan cara ini, salah satu penambahan dapat hilang. `Update` melakukan pembacaan dan penulisan sebagai satu langkah yang aman dari goroutine mana pun:
+
+```go
+count.Update(func(n int) int { return n + 1 })
+```
+
+Fungsi berjalan saat properti terkunci, jadi pastikan eksekusinya cepat dan jangan gunakan properti yang sama di dalamnya.
 
 ### Memantau properti
 

@@ -402,7 +402,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0035-heading-01": {
+    "b0035-text-01": {
+      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
+      "targetHash": "b96dc4edfecd6b60c3ea00822f31f806b131f2fe05e7182ad7792e5e1364a5eb",
+      "machineHash": "b96dc4edfecd6b60c3ea00822f31f806b131f2fe05e7182ad7792e5e1364a5eb",
+      "machineText": "직접 만든 고루틴 같은 액션이 아닌 작업에서도 모든 고루틴에서 안전하게 사용할 수 있는 `ReportError`을 통해 같은 방식으로 오류를 보고할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:59Z"
+    },
+    "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
       "targetHash": "61c5231bf19f43887e4b1f9607d4bcc2a4bc6109e24a44fdea4944a06e8a2bb2",
       "machineHash": "61c5231bf19f43887e4b1f9607d4bcc2a4bc6109e24a44fdea4944a06e8a2bb2",
@@ -414,7 +426,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0036-text-01": {
+    "b0037-text-01": {
       "sourceHash": "ad4166d6ce6bd5b97a49914b04f5338e0772457ae802f1cf378caec083151ded",
       "targetHash": "db9f6cea869e2646069b6e49b0073e56868a46e091b6559873a9d5ca34e129c2",
       "machineHash": "db9f6cea869e2646069b6e49b0073e56868a46e091b6559873a9d5ca34e129c2",
@@ -426,7 +438,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0037-text-01": {
+    "b0038-text-01": {
       "sourceHash": "a52b62d4529393f0eb0acd44800dfc0c928b5dd7a0fed0c6207c313763afe670",
       "targetHash": "e3304eb2832afe3f5032c9285dddeb71e0dc05075783e76421954bca59e69b41",
       "machineHash": "e3304eb2832afe3f5032c9285dddeb71e0dc05075783e76421954bca59e69b41",
@@ -438,7 +450,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0038-text-01": {
+    "b0039-text-01": {
       "sourceHash": "1035ed5fb6f55fdcfa0ac665a5125a0f4aab8fa5aef0d5d0cae3fa3871ef5369",
       "targetHash": "23556104256f4bb0de21780da86c23d6bc7c686ec891ac35ed0d7ae1b6c68d25",
       "machineHash": "23556104256f4bb0de21780da86c23d6bc7c686ec891ac35ed0d7ae1b6c68d25",
@@ -450,7 +462,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0039-text-01": {
+    "b0040-text-01": {
       "sourceHash": "b11fc1b77a3ccc7d31a1252417c29d966f281cd9d9486529a47682c8896e1721",
       "targetHash": "1bd396db0d3bbc5cf5d36c9b3c192f3cbeabc4d9ff44419abb966cafa0dc0194",
       "machineHash": "1bd396db0d3bbc5cf5d36c9b3c192f3cbeabc4d9ff44419abb966cafa0dc0194",
@@ -462,7 +474,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0040-heading-01": {
+    "b0041-heading-01": {
       "sourceHash": "0c5862bd2c55d9917f756ec78061a4e13105a939b804f2854b846ab2edd8d79a",
       "targetHash": "068d38789b59fff8e167b34671bf759d608bbc5e312e9e9fb781d465a1b3bf5e",
       "machineHash": "068d38789b59fff8e167b34671bf759d608bbc5e312e9e9fb781d465a1b3bf5e",
@@ -474,19 +486,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0041-text-01": {
-      "sourceHash": "0d46d497b167cac9924448166684af4c9b23696f8fd99e9904f24dfecf04dd99",
-      "targetHash": "65aba3f609c6df0714357b539ef733d4118583c94eadd7b16dcc4665a552448a",
-      "machineHash": "65aba3f609c6df0714357b539ef733d4118583c94eadd7b16dcc4665a552448a",
-      "machineText": "액션이 진행되는 동안 속성을 설정하고 해당 속성을 바인딩하세요. 기본 제공되는 취소 기능은 없습니다. 자체 코드에서 플래그를 확인하거나 `context.Context`을 취소하세요. 취소 버튼에는 `OnClick`을 사용해야 합니다. 액션을 사용하면 중단하려는 작업 뒤에서 큐를 기다리게 됩니다.",
+    "b0042-text-01": {
+      "sourceHash": "279edfa85372bdccc3a867ad75971356bc938ee0fa0c500b70a5ecafe390a2fe",
+      "targetHash": "3c279d36e049231fdea535e1f3a1a8e4f03cb7a992386589d11381b2113c526b",
+      "machineHash": "3c279d36e049231fdea535e1f3a1a8e4f03cb7a992386589d11381b2113c526b",
+      "machineText": "`fluidui.Job`은 오래 걸리는 작업을 취소 가능한 액션으로 실행하고 진행 정도를 표시합니다. `job.Run`은 `Do`에 사용할 액션을 만듭니다. 작업에는 `job.Cancel`이 종료시키는 `context.Context`와, `job.Progress`을 0부터 1까지의 값으로 설정하는 함수가 전달됩니다. 실행 중에는 `job.Running`이 true입니다. 둘 다 바인딩하세요.",
       "status": "machine-translated",
-      "sourcePreview": "Set properties from the action as it goes, and bind them. There is no built-in cancel: check a flag,…",
+      "sourcePreview": "A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is. `job.Run`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:13:59Z"
     },
-    "b0042-text-01": {
+    "b0043-text-01": {
+      "sourceHash": "b38b0133d2accf9c34466b8e074dff0d47e685d9406236033588a91aff0fd23a",
+      "targetHash": "f1baa63a5e8724afed602199fb18afebf6208853c6c28c07b3ebf025b6d37813",
+      "machineHash": "f1baa63a5e8724afed602199fb18afebf6208853c6c28c07b3ebf025b6d37813",
+      "machineText": "취소 버튼에는 반드시 `OnClick`을 사용해야 합니다. 액션을 사용하면 중지해야 할 작업의 뒤에서 큐에 대기하게 됩니다. 취소되어 중지된 작업이 컨텍스트의 오류를 반환해도 실패로 간주되지 않으므로 토스트가 표시되지 않습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The button that cancels must use `OnClick`. An action would wait in the queue behind the work it is …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:59Z"
+    },
+    "b0044-text-01": {
       "sourceHash": "28c41c26ab207aade82a416962f52fda4c538df1e9a8985c2772a48b759f3062",
       "targetHash": "af4df985850a46e0b2b0f5d49690028e7fd6d9144ece6010008b360ebf941598",
       "machineHash": "af4df985850a46e0b2b0f5d49690028e7fd6d9144ece6010008b360ebf941598",
@@ -498,67 +522,67 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:50Z"
     },
-    "b0043-text-01": {
-      "sourceHash": "43c7a57c8c537d52c39c8ce0f3b91df31ecfeaffa6d4ea3ccd664618c3142b20",
-      "targetHash": "d2d25f7d2db89ee15fbae26d1f1c08398f6011f7607a5ed54c9f95bd75cae251",
-      "machineHash": "d2d25f7d2db89ee15fbae26d1f1c08398f6011f7607a5ed54c9f95bd75cae251",
-      "machineText": "`export`은 UI 스레드 밖에서 실행되므로 대기할 수 있으며, 창은 계속 응답합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`export` runs off the UI thread, so it can sleep, and the window stays live.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
-    },
-    "b0044-text-01": {
-      "sourceHash": "a4048863e7c29ca137bfde063bf5d6f6f8d2b2a00205aec4e3455df6d226970a",
-      "targetHash": "3120b318df4e0ba44bbb2ebcfa9ed68837db2f0b5de9712b10cd0809b0022099",
-      "machineHash": "3120b318df4e0ba44bbb2ebcfa9ed68837db2f0b5de9712b10cd0809b0022099",
-      "machineText": "`busy`은 실행 중에 **내보내기**를 비활성화하고 **취소**를 활성화합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`busy` disables **Export** while it runs and enables **Cancel**.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
-    },
     "b0045-text-01": {
-      "sourceHash": "9a66274bd6729941cb4fad3f87c44295e8d16ef321383e848cf5778a7e459361",
-      "targetHash": "97ad346a3e74a936cd1705b84c32974caa9dea3564997e3fbeffe47378e08a48",
-      "machineHash": "97ad346a3e74a936cd1705b84c32974caa9dea3564997e3fbeffe47378e08a48",
-      "machineText": "두 goroutine이 사용하므로 `stop`은 `atomic.Bool`입니다.",
+      "sourceHash": "4798d0658ad5d7a5cb03d9205d5809661d06861b81b6364aa1e027c57b8a4cc7",
+      "targetHash": "e6b36041be8485b735f849d1dabb58336519026307883b1e54c6bdac46e5d6b8",
+      "machineHash": "e6b36041be8485b735f849d1dabb58336519026307883b1e54c6bdac46e5d6b8",
+      "machineText": "작업은 UI 스레드 밖에서 실행되므로 대기할 수 있으며, 창은 계속 응답합니다.",
       "status": "machine-translated",
-      "sourcePreview": "`stop` is an `atomic.Bool` because two goroutines use it.",
+      "sourcePreview": "The work runs off the UI thread, so it can wait, and the window stays live.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:13:59Z"
     },
     "b0046-text-01": {
-      "sourceHash": "3cbe7570e2007adce09c317943d8f315c4bba4a6fa484b1f9b6361c74b639eb5",
-      "targetHash": "0013aa9888dc84d23b7cd005196ba4225ba8264582ee3e9660801c964abc9938",
-      "machineHash": "0013aa9888dc84d23b7cd005196ba4225ba8264582ee3e9660801c964abc9938",
-      "machineText": "반환된 오류는 토스트로 표시됩니다.",
+      "sourceHash": "a28858c838e28f1c0fe771b51cd5ac80db21839a5dd7d0bb419b2de95008a2e6",
+      "targetHash": "7af336773f1416c15643e619478412656ea8c1699460a6e1fedf0fb656bf6d02",
+      "machineHash": "7af336773f1416c15643e619478412656ea8c1699460a6e1fedf0fb656bf6d02",
+      "machineText": "실행 중에는 `job.Running`이 **취소**를 활성화하고, `idle`이 **내보내기**를 비활성화합니다.",
       "status": "machine-translated",
-      "sourcePreview": "The returned error becomes a toast.",
+      "sourcePreview": "`job.Running` enables **Cancel** while it runs, and `idle` disables **Export**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:13:59Z"
     },
     "b0047-text-01": {
-      "sourceHash": "3639b399708f25246a92df58d25d1875803765ea2c0bcc1f006183fc67349ea4",
-      "targetHash": "e38c69824e2a9ad1d97ef71b99005520d329b158c7c9daeb5549792d14157969",
-      "machineHash": "e38c69824e2a9ad1d97ef71b99005520d329b158c7c9daeb5549792d14157969",
-      "machineText": "다른 액션을 지연시키면 안 되는 작업은 `OnClick`에서 시작한 자체 goroutine에 넣을 수 있습니다. 이 경우 오류는 직접 표시해야 합니다. FluidUI는 액션에서 발생한 오류만 보고합니다.",
+      "sourceHash": "cf66a0e80e9270608b950a34ce1b858a819533dced7b23e7c855d94d9b9f20e9",
+      "targetHash": "c2589873669bff805486a556938112bece6b55bf5dc5fac8b4d4051d02a00067",
+      "machineHash": "c2589873669bff805486a556938112bece6b55bf5dc5fac8b4d4051d02a00067",
+      "machineText": "작업은 `select`을 사용해 대기하므로 다음 단계가 끝난 뒤가 아니라 취소 즉시 이를 감지합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The work waits with `select`, so it sees a cancel at once rather than after the next step.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:59Z"
+    },
+    "b0048-text-01": {
+      "sourceHash": "27b5f7374898df810dd601006e832083fdb2ce1b85f378c751aadf2ee76d258c",
+      "targetHash": "dd2a013ff5c0dcf9879318084276b71a55cc705d43ec38919adb9b227d8f448c",
+      "machineHash": "dd2a013ff5c0dcf9879318084276b71a55cc705d43ec38919adb9b227d8f448c",
+      "machineText": "반환된 오류는 토스트로 표시됩니다. 취소는 표시되지 않습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The returned error becomes a toast. A cancel does not.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:59Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
+      "targetHash": "7e86d071efda4877df26a70944b76032a89b3ca1283d7dc4f43dc46a3bff716c",
+      "machineHash": "7e86d071efda4877df26a70944b76032a89b3ca1283d7dc4f43dc46a3bff716c",
+      "machineText": "다른 액션을 지연시키지 않아야 하는 작업은 `OnClick`에서 시작한 별도의 고루틴에 넣을 수 있습니다. 위와 같이 `ReportError`을 사용해 오류를 보고하세요.",
       "status": "machine-translated",
       "sourcePreview": "Work that should not hold up other actions can go in a goroutine of your own, started from `OnClick`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:13:59Z"
     },
-    "b0048-text-01": {
+    "b0050-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "e0222355290a2e3968a721b24c03654afff982ecfaa367e84f0754e32637cb89",
       "machineHash": "e0222355290a2e3968a721b24c03654afff982ecfaa367e84f0754e32637cb89",

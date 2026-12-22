@@ -368,6 +368,10 @@ auf einmal zu sehen, erstelle die [Komponentengalerie](/experimental/fluidui/com
 ![Ein Balkendiagramm der monatlichen Besuche über sechs Monate mit einem blauen Balken „Web“ und einem zweiten Balken „Mobil“ für jeden Monat, einer Legende und einer Zeile darunter](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![Ein Balkendiagramm der monatlichen Besuche über sechs Monate mit einem blauen Balken „Web“ und einem zweiten Balken „Mobil“ für jeden Monat, einer Legende und einer Zeile darunter](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[Wabenraster](/experimental/fluidui/reference/components/honeycomb/)
+![Ein beschriftetes Raster aus sechseckigen Kacheln, eine pro Stadt, die jeweils die Anzahl der Bestellungen anzeigt und abhängig von dieser Zahl von Hell- bis Dunkelviolett eingefärbt ist; darunter befindet sich eine Legende von 18 bis 95](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![Ein beschriftetes Raster aus sechseckigen Kacheln, eine pro Stadt, die jeweils die Anzahl der Bestellungen anzeigt und abhängig von dieser Zahl von Hell- bis Dunkelviolett eingefärbt ist; darunter befindet sich eine Legende von 18 bis 95](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [Inspektorliste](/experimental/fluidui/reference/components/inspector-list/)
 ![Eine Liste von CSS-Deklarationen für button.primary, jeweils mit einem Kontrollkästchen, einem Namen, einem Wert und einer Quellzeile. Eine Farbe wird mit einem blauen Farbfeld dargestellt und eine Deklaration ist durchgestrichen](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![Eine Liste von CSS-Deklarationen für button.primary, jeweils mit einem Kontrollkästchen, einem Namen, einem Wert und einer Quellzeile. Eine Farbe wird mit einem blauen Farbfeld dargestellt und eine Deklaration ist durchgestrichen](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

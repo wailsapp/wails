@@ -402,7 +402,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:42Z"
     },
-    "b0035-heading-01": {
+    "b0035-text-01": {
+      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
+      "targetHash": "c8a355d15cf495936a23bf37b0bcff19725e9795149ddb887810afdafa3cc682",
+      "machineHash": "c8a355d15cf495936a23bf37b0bcff19725e9795149ddb887810afdafa3cc682",
+      "machineText": "非操作类工作（例如你自己创建的 goroutine）可以使用`ReportError`以相同方式报告错误；该方法可从任何 goroutine 安全调用：",
+      "status": "machine-translated",
+      "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:54Z"
+    },
+    "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
       "targetHash": "89ce481a4b23d2a4dd9d85b89ae2ba0ef72a8be6ecee89fae3c26fa24cc8d019",
       "machineHash": "89ce481a4b23d2a4dd9d85b89ae2ba0ef72a8be6ecee89fae3c26fa24cc8d019",
@@ -414,7 +426,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:42Z"
     },
-    "b0036-text-01": {
+    "b0037-text-01": {
       "sourceHash": "ad4166d6ce6bd5b97a49914b04f5338e0772457ae802f1cf378caec083151ded",
       "targetHash": "b8391bc5eb29541b29d851d5e432a8bb14009756640354cb3639754351e49692",
       "machineHash": "b8391bc5eb29541b29d851d5e432a8bb14009756640354cb3639754351e49692",
@@ -426,7 +438,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:42Z"
     },
-    "b0037-text-01": {
+    "b0038-text-01": {
       "sourceHash": "a52b62d4529393f0eb0acd44800dfc0c928b5dd7a0fed0c6207c313763afe670",
       "targetHash": "2e0f398cbacd332268e0e366b784b5d2a2ebdb99290988d99c5576d09ddcc203",
       "machineHash": "2e0f398cbacd332268e0e366b784b5d2a2ebdb99290988d99c5576d09ddcc203",
@@ -438,7 +450,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:42Z"
     },
-    "b0038-text-01": {
+    "b0039-text-01": {
       "sourceHash": "1035ed5fb6f55fdcfa0ac665a5125a0f4aab8fa5aef0d5d0cae3fa3871ef5369",
       "targetHash": "aa8e66b79097cd1e4910eda83840ab3df83a69ccd00d174d78a4dca2f83d7418",
       "machineHash": "aa8e66b79097cd1e4910eda83840ab3df83a69ccd00d174d78a4dca2f83d7418",
@@ -450,7 +462,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:42Z"
     },
-    "b0039-text-01": {
+    "b0040-text-01": {
       "sourceHash": "b11fc1b77a3ccc7d31a1252417c29d966f281cd9d9486529a47682c8896e1721",
       "targetHash": "637948e54d4f246a84d1ae2327e7b9d5adf2c10a5d3acc0cf62ecba6ad0a4abc",
       "machineHash": "637948e54d4f246a84d1ae2327e7b9d5adf2c10a5d3acc0cf62ecba6ad0a4abc",
@@ -462,7 +474,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:42Z"
     },
-    "b0040-heading-01": {
+    "b0041-heading-01": {
       "sourceHash": "0c5862bd2c55d9917f756ec78061a4e13105a939b804f2854b846ab2edd8d79a",
       "targetHash": "0354068480889b086d4db3f69814ab916e610d9c14cfa3cb1d4cbc5453769535",
       "machineHash": "0354068480889b086d4db3f69814ab916e610d9c14cfa3cb1d4cbc5453769535",
@@ -474,19 +486,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:42Z"
     },
-    "b0041-text-01": {
-      "sourceHash": "0d46d497b167cac9924448166684af4c9b23696f8fd99e9904f24dfecf04dd99",
-      "targetHash": "ac61d9c9fc475fe482ed66540c09f00ac1f7b0fd8f3e048763e91139f5997262",
-      "machineHash": "ac61d9c9fc475fe482ed66540c09f00ac1f7b0fd8f3e048763e91139f5997262",
-      "machineText": "在操作执行过程中设置属性，并将其绑定。没有内置的取消功能：请在自己的代码中检查标志，或取消`context.Context`。取消按钮必须使用`OnClick`。如果使用操作，它会排在需要停止的任务之后等待。",
+    "b0042-text-01": {
+      "sourceHash": "279edfa85372bdccc3a867ad75971356bc938ee0fa0c500b70a5ecafe390a2fe",
+      "targetHash": "c7c2686c3f74c14a03be95f8495143ae64ab79691d606f24c2cf4ce7aa00a575",
+      "machineHash": "c7c2686c3f74c14a03be95f8495143ae64ab79691d606f24c2cf4ce7aa00a575",
+      "machineText": "`fluidui.Job`将耗时工作作为可取消的操作运行，并显示其进度。`job.Run`为`Do`创建该操作。你的工作会获得一个由`job.Cancel`终止的`context.Context`，以及一个用于设置`job.Progress`（范围为0到1）的函数。运行期间，`job.Running`为 true。请绑定这两者。",
       "status": "machine-translated",
-      "sourcePreview": "Set properties from the action as it goes, and bind them. There is no built-in cancel: check a flag,…",
+      "sourcePreview": "A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is. `job.Run`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:42Z"
+      "updatedAt": "2026-12-22T13:13:54Z"
     },
-    "b0042-text-01": {
+    "b0043-text-01": {
+      "sourceHash": "b38b0133d2accf9c34466b8e074dff0d47e685d9406236033588a91aff0fd23a",
+      "targetHash": "4934b97467d845bb648f4814d6634ec310aaf55bf1bd24a29b93abe88044a780",
+      "machineHash": "4934b97467d845bb648f4814d6634ec310aaf55bf1bd24a29b93abe88044a780",
+      "machineText": "取消按钮必须使用`OnClick`。如果使用操作，它会在队列中排到其本应停止的工作之后。工作因取消而停止并返回上下文错误时，不视为失败，因此不会显示 toast 通知。",
+      "status": "machine-translated",
+      "sourcePreview": "The button that cancels must use `OnClick`. An action would wait in the queue behind the work it is …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:54Z"
+    },
+    "b0044-text-01": {
       "sourceHash": "28c41c26ab207aade82a416962f52fda4c538df1e9a8985c2772a48b759f3062",
       "targetHash": "b81e2b3e304a152de7c9c79afc869cfd2c215f3f31ef20ae572c6c1f4503e748",
       "machineHash": "b81e2b3e304a152de7c9c79afc869cfd2c215f3f31ef20ae572c6c1f4503e748",
@@ -498,67 +522,67 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:42Z"
     },
-    "b0043-text-01": {
-      "sourceHash": "43c7a57c8c537d52c39c8ce0f3b91df31ecfeaffa6d4ea3ccd664618c3142b20",
-      "targetHash": "d0aa109649c737afd5968664e8d453c613fae2b0134fceef8260b68ff6f57368",
-      "machineHash": "d0aa109649c737afd5968664e8d453c613fae2b0134fceef8260b68ff6f57368",
-      "machineText": "`export`在 UI 线程之外运行，因此它可以休眠，而窗口仍能正常响应。",
-      "status": "machine-translated",
-      "sourcePreview": "`export` runs off the UI thread, so it can sleep, and the window stays live.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:42Z"
-    },
-    "b0044-text-01": {
-      "sourceHash": "a4048863e7c29ca137bfde063bf5d6f6f8d2b2a00205aec4e3455df6d226970a",
-      "targetHash": "68072d1c8fe1eaa80774bdd6cfeae57713d728a8f6c5903fdbdbab4d8c5e570d",
-      "machineHash": "68072d1c8fe1eaa80774bdd6cfeae57713d728a8f6c5903fdbdbab4d8c5e570d",
-      "machineText": "`busy`运行时会禁用**导出**，并启用**取消**。",
-      "status": "machine-translated",
-      "sourcePreview": "`busy` disables **Export** while it runs and enables **Cancel**.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:42Z"
-    },
     "b0045-text-01": {
-      "sourceHash": "9a66274bd6729941cb4fad3f87c44295e8d16ef321383e848cf5778a7e459361",
-      "targetHash": "c4e33b041d6bd8cb5d2d876eac4769c43f458d5f397868f9fc0cc4703ca36738",
-      "machineHash": "c4e33b041d6bd8cb5d2d876eac4769c43f458d5f397868f9fc0cc4703ca36738",
-      "machineText": "`stop`是`atomic.Bool`，因为有两个 goroutine 使用它。",
+      "sourceHash": "4798d0658ad5d7a5cb03d9205d5809661d06861b81b6364aa1e027c57b8a4cc7",
+      "targetHash": "f65e89f29bee37d3ff25da0a03582a643c555f7e4516c2c3fe1ba441b297bfe6",
+      "machineHash": "f65e89f29bee37d3ff25da0a03582a643c555f7e4516c2c3fe1ba441b297bfe6",
+      "machineText": "工作在 UI 线程之外运行，因此可以等待，而窗口仍能保持响应。",
       "status": "machine-translated",
-      "sourcePreview": "`stop` is an `atomic.Bool` because two goroutines use it.",
+      "sourcePreview": "The work runs off the UI thread, so it can wait, and the window stays live.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:42Z"
+      "updatedAt": "2026-12-22T13:13:54Z"
     },
     "b0046-text-01": {
-      "sourceHash": "3cbe7570e2007adce09c317943d8f315c4bba4a6fa484b1f9b6361c74b639eb5",
-      "targetHash": "59b2a98572feb1bc5deda8bb1c567e85247b50a18fba9398dd383309bff4d9a1",
-      "machineHash": "59b2a98572feb1bc5deda8bb1c567e85247b50a18fba9398dd383309bff4d9a1",
-      "machineText": "返回的错误会显示为提示消息。",
+      "sourceHash": "a28858c838e28f1c0fe771b51cd5ac80db21839a5dd7d0bb419b2de95008a2e6",
+      "targetHash": "167407ca209ef42137df664337b9c093eff13c4ee8b5e38f881718d25d93f19b",
+      "machineHash": "167407ca209ef42137df664337b9c093eff13c4ee8b5e38f881718d25d93f19b",
+      "machineText": "运行期间，`job.Running`会启用**取消**，而`idle`会禁用**导出**。",
       "status": "machine-translated",
-      "sourcePreview": "The returned error becomes a toast.",
+      "sourcePreview": "`job.Running` enables **Cancel** while it runs, and `idle` disables **Export**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:42Z"
+      "updatedAt": "2026-12-22T13:13:54Z"
     },
     "b0047-text-01": {
-      "sourceHash": "3639b399708f25246a92df58d25d1875803765ea2c0bcc1f006183fc67349ea4",
-      "targetHash": "cc70b1ee35f579608470754ba9b1379d9a00efbde7c4f43df981189fc41c3a9f",
-      "machineHash": "cc70b1ee35f579608470754ba9b1379d9a00efbde7c4f43df981189fc41c3a9f",
-      "machineText": "不应阻塞其他操作的任务可以放入你自己的 goroutine 中，并从`OnClick`启动。届时需要由你负责显示其中的错误：FluidUI 只报告操作返回的错误。",
+      "sourceHash": "cf66a0e80e9270608b950a34ce1b858a819533dced7b23e7c855d94d9b9f20e9",
+      "targetHash": "c17e209bf7490a1f296139ee285a58f654aa9a7dff29ff4db1901b98c0a3fa07",
+      "machineHash": "c17e209bf7490a1f296139ee285a58f654aa9a7dff29ff4db1901b98c0a3fa07",
+      "machineText": "工作使用`select`等待，因此能立即检测到取消，而不必等到下一步之后。",
+      "status": "machine-translated",
+      "sourcePreview": "The work waits with `select`, so it sees a cancel at once rather than after the next step.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:54Z"
+    },
+    "b0048-text-01": {
+      "sourceHash": "27b5f7374898df810dd601006e832083fdb2ce1b85f378c751aadf2ee76d258c",
+      "targetHash": "eb40d8d12f3c7917eac1b072116c07cf7704b8cfc93433c58f07aa3b63ce781c",
+      "machineHash": "eb40d8d12f3c7917eac1b072116c07cf7704b8cfc93433c58f07aa3b63ce781c",
+      "machineText": "返回的错误会转为 toast 通知；取消则不会。",
+      "status": "machine-translated",
+      "sourcePreview": "The returned error becomes a toast. A cancel does not.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:54Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
+      "targetHash": "83c0833b7323597282ba0dbee3f60329260c050e77a82904da65d9dcd2e48c09",
+      "machineHash": "83c0833b7323597282ba0dbee3f60329260c050e77a82904da65d9dcd2e48c09",
+      "machineText": "不应阻塞其他操作的工作可以放入你自己创建的 goroutine 中，并从`OnClick`启动。请像上文一样使用`ReportError`报告其错误。",
       "status": "machine-translated",
       "sourcePreview": "Work that should not hold up other actions can go in a goroutine of your own, started from `OnClick`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:42Z"
+      "updatedAt": "2026-12-22T13:13:54Z"
     },
-    "b0048-text-01": {
+    "b0050-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "de1e96ccddb590b169ad96886491b87880a39c92604ae6fb6838b249443fa79a",
       "machineHash": "de1e96ccddb590b169ad96886491b87880a39c92604ae6fb6838b249443fa79a",

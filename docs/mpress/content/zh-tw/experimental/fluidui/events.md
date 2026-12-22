@@ -99,6 +99,16 @@ window.Content(form, window.WithView(func(v *window.View) {
 
 像`OnClick`這樣的處理常式不會傳回任何值。請透過屬性顯示其失敗。
 
+不是動作的工作（例如您自行建立的 goroutine）可以用 `ReportError` 以相同方式回報錯誤；從任何 goroutine 呼叫它都很安全：
+
+```go
+go func() {
+	if err := syncNow(); err != nil {
+		ui.ReportError("sync", err) // OnActionError hears it, or a toast shows it
+	}
+}()
+```
+
 ## 鍵盤快速鍵
 
 若要讓快速鍵執行自己的程式碼，請將`KeyBindings`加入視窗選項：
@@ -135,7 +145,9 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 
 ## 長時間工作、進度與取消
 
-動作執行期間，請隨進度設定屬性並繫結這些屬性。系統沒有內建取消功能：請從自己的程式碼檢查旗標，或取消`context.Context`。取消按鈕必須使用`OnClick`。若使用動作，它會排在要停止的工作之後等待。
+`fluidui.Job` 會將耗時工作當作可取消的動作執行，並顯示其進度。`job.Run` 會為 `Do` 建立動作。您的工作會取得一個 `context.Context`；`job.Cancel` 會將其結束，另有一個函式可設定 `job.Progress`，範圍從 0 到 1。執行期間，`job.Running` 為 true。請繫結兩者。
+
+取消按鈕必須使用 `OnClick`。如果使用動作，它會在佇列中等待排在前方、原本應由它停止的工作。工作因取消而停止時，若回傳 context 的錯誤，就不算失敗，因此不會顯示快顯通知。
 
 這個程式會模擬匯出檔案。請先勾選方塊以查看失敗情形。
 
@@ -144,9 +156,9 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
-	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -157,44 +169,39 @@ import (
 const failBox = "fail"
 
 func main() {
-	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
-	done := fluidui.NewProperty(0.0)
+	job := fluidui.NewJob()
+	fail := fluidui.NewProperty(false)
 	status := fluidui.NewProperty("Ready")
-	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
-	var stop atomic.Bool
+	idle := fluidui.Computed(job.Running, func(b bool) bool { return !b })
 
-	export := func() error {
-		stop.Store(false)
-		busy.Set(true)
-		defer busy.Set(false)
-		done.Set(0)
+	export := job.Run(func(ctx context.Context, progress func(float64)) error {
 		status.Set("Exporting")
-
 		const steps = 20
 		for step := 1; step <= steps; step++ {
-			if stop.Load() {
+			select {
+			case <-ctx.Done():
 				status.Set("Cancelled")
-				return nil
+				return ctx.Err()
+			case <-time.After(200 * time.Millisecond): // the slow part
 			}
-			time.Sleep(200 * time.Millisecond) // the slow part
 			if step == steps/2 && fail.Get() {
 				status.Set("Failed")
 				return errors.New("the disk is full")
 			}
-			done.Set(float64(step) / steps)
+			progress(float64(step) / steps)
 		}
 		status.Set("Exported")
 		return nil
-	}
+	})
 
 	exporter := func() fluidui.Element {
 		return fluidui.FlexColumn(
 			fluidui.Text("").BindText(status).FontSize(24),
-			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.NewProgress(0).BindNumber(job.Progress).Fluid(),
 			fluidui.FlexRow(
 				fluidui.Button("Export").BindEnabled(idle).Do(export),
-				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
-					OnClick(func() { stop.Store(true) }),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(job.Running).
+					OnClick(job.Cancel),
 			).Gap(8),
 			fluidui.FlexRow(
 				fluidui.Checkbox().ID(failBox).BindChecked(fail),
@@ -217,11 +224,11 @@ func main() {
 }
 ```
 
-- `export`在 UI 執行緒之外執行，因此可以休眠，而視窗仍能保持回應。
-- `busy`會在執行期間停用**匯出**，並啟用**取消**。
-- 由於有兩個 goroutine 使用`stop`，所以它是`atomic.Bool`。
-- 傳回的錯誤會成為快顯通知。
+- 工作會在 UI 執行緒之外執行，因此可以等待，而視窗仍會保持回應。
+- 執行期間，`job.Running` 會啟用 **取消**，而 `idle` 會停用 **匯出**。
+- 工作會使用 `select` 等待，因此可立即偵測到取消，而不是等到下一個步驟之後。
+- 回傳的錯誤會顯示為快顯通知；取消則不會。
 
-不應阻礙其他動作的工作，可放入從`OnClick`啟動的自有 goroutine。此時其錯誤必須由你自行顯示：FluidUI 只會回報動作產生的錯誤。
+不應延誤其他動作的工作，可以放在您自行建立、從 `OnClick` 啟動的 goroutine 中。請如上所述，使用 `ReportError` 回報其錯誤。
 
 下一篇：[清單、表單與資料](/experimental/fluidui/notes-app/)

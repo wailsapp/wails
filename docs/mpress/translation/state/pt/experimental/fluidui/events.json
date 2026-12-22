@@ -402,7 +402,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:47Z"
     },
-    "b0035-heading-01": {
+    "b0035-text-01": {
+      "sourceHash": "9ec67c030a8601e44c9b14170a0b43f2679447a924814f56a8b317214f50d71a",
+      "targetHash": "54d0bf0cf6ef929fbd1e46f3324f4b074329c7c1e1ae85afb3abd3de5cecfb66",
+      "machineHash": "54d0bf0cf6ef929fbd1e46f3324f4b074329c7c1e1ae85afb3abd3de5cecfb66",
+      "machineText": "O trabalho que não é uma ação, como uma goroutine própria, pode relatar erros da mesma\nforma com `ReportError`, que pode ser usado com segurança em qualquer goroutine:",
+      "status": "machine-translated",
+      "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:55Z"
+    },
+    "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
       "targetHash": "9ad60b9db886ba8beacb1cb2cb1e1e020d27261534198e36a7c467eda1fd4deb",
       "machineHash": "9ad60b9db886ba8beacb1cb2cb1e1e020d27261534198e36a7c467eda1fd4deb",
@@ -414,7 +426,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:47Z"
     },
-    "b0036-text-01": {
+    "b0037-text-01": {
       "sourceHash": "ad4166d6ce6bd5b97a49914b04f5338e0772457ae802f1cf378caec083151ded",
       "targetHash": "45e02218f53cf67d9dcf10a96542663426eb72c82b1ad42644d471cf4437145f",
       "machineHash": "45e02218f53cf67d9dcf10a96542663426eb72c82b1ad42644d471cf4437145f",
@@ -426,7 +438,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:47Z"
     },
-    "b0037-text-01": {
+    "b0038-text-01": {
       "sourceHash": "a52b62d4529393f0eb0acd44800dfc0c928b5dd7a0fed0c6207c313763afe670",
       "targetHash": "a52ef38e0d82db6177562bf20788a00b975d541eba9ccc56734f874d344556ba",
       "machineHash": "a52ef38e0d82db6177562bf20788a00b975d541eba9ccc56734f874d344556ba",
@@ -438,7 +450,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:47Z"
     },
-    "b0038-text-01": {
+    "b0039-text-01": {
       "sourceHash": "1035ed5fb6f55fdcfa0ac665a5125a0f4aab8fa5aef0d5d0cae3fa3871ef5369",
       "targetHash": "274da2716eaac2723896c477c8b78fe90aa894efc491ce78c612a3a03aea2452",
       "machineHash": "274da2716eaac2723896c477c8b78fe90aa894efc491ce78c612a3a03aea2452",
@@ -450,7 +462,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:47Z"
     },
-    "b0039-text-01": {
+    "b0040-text-01": {
       "sourceHash": "b11fc1b77a3ccc7d31a1252417c29d966f281cd9d9486529a47682c8896e1721",
       "targetHash": "6068563248e026cda132f3a1e1e58f9f8d49c66045a62312cd76570dfa75f464",
       "machineHash": "6068563248e026cda132f3a1e1e58f9f8d49c66045a62312cd76570dfa75f464",
@@ -462,7 +474,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:47Z"
     },
-    "b0040-heading-01": {
+    "b0041-heading-01": {
       "sourceHash": "0c5862bd2c55d9917f756ec78061a4e13105a939b804f2854b846ab2edd8d79a",
       "targetHash": "b50a750628a969bf18c25d21c98d6cdb348486f12390da9554d8d4bbf4a92f8d",
       "machineHash": "b50a750628a969bf18c25d21c98d6cdb348486f12390da9554d8d4bbf4a92f8d",
@@ -474,19 +486,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:47Z"
     },
-    "b0041-text-01": {
-      "sourceHash": "0d46d497b167cac9924448166684af4c9b23696f8fd99e9904f24dfecf04dd99",
-      "targetHash": "0d00b15503d1b8970f4e24caf6dcc078bfef80d90b1ee8ebc23154ddd7957637",
-      "machineHash": "0d00b15503d1b8970f4e24caf6dcc078bfef80d90b1ee8ebc23154ddd7957637",
-      "machineText": "Defina propriedades durante a execução da ação e vincule-as. Não há cancelamento integrado: verifique um sinalizador ou cancele um `context.Context` pelo seu próprio código. O botão de cancelamento deve usar `OnClick`. Uma ação aguardaria na fila atrás do trabalho que deveria interromper.",
+    "b0042-text-01": {
+      "sourceHash": "279edfa85372bdccc3a867ad75971356bc938ee0fa0c500b70a5ecafe390a2fe",
+      "targetHash": "d12827c677d57d6ac4849cbf67a406e931fe68d79adc83358d715f4be563839d",
+      "machineHash": "d12827c677d57d6ac4849cbf67a406e931fe68d79adc83358d715f4be563839d",
+      "machineText": "Um `fluidui.Job` executa um trabalho demorado como uma ação que pode ser cancelada e mostra seu progresso.\n`job.Run` cria a ação para `Do`. Seu trabalho recebe um `context.Context` que `job.Cancel`\nencerra e uma função que define `job.Progress`, de 0 a 1. `job.Running` permanece verdadeiro durante a\nexecução. Vincule ambos.",
       "status": "machine-translated",
-      "sourcePreview": "Set properties from the action as it goes, and bind them. There is no built-in cancel: check a flag,…",
+      "sourcePreview": "A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is. `job.Run`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:47Z"
+      "updatedAt": "2026-12-22T13:13:55Z"
     },
-    "b0042-text-01": {
+    "b0043-text-01": {
+      "sourceHash": "b38b0133d2accf9c34466b8e074dff0d47e685d9406236033588a91aff0fd23a",
+      "targetHash": "0a8e9f123c6a4146a12ae790370c39fd9d77c71716ed2dfd5b439a463ca3ddb0",
+      "machineHash": "0a8e9f123c6a4146a12ae790370c39fd9d77c71716ed2dfd5b439a463ca3ddb0",
+      "machineText": "O botão de cancelamento deve usar `OnClick`. Uma ação aguardaria na fila atrás do trabalho\nque deveria interromper. Se o trabalho for interrompido por ter sido cancelado e retornar o erro\ndo contexto, isso não será uma falha e nenhuma notificação será exibida.",
+      "status": "machine-translated",
+      "sourcePreview": "The button that cancels must use `OnClick`. An action would wait in the queue behind the work it is …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:55Z"
+    },
+    "b0044-text-01": {
       "sourceHash": "28c41c26ab207aade82a416962f52fda4c538df1e9a8985c2772a48b759f3062",
       "targetHash": "9b11e61b2926ed5f31ba4be3da85a71872b80a37a0e238b4da64199a6e2e0259",
       "machineHash": "9b11e61b2926ed5f31ba4be3da85a71872b80a37a0e238b4da64199a6e2e0259",
@@ -498,67 +522,67 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T11:21:47Z"
     },
-    "b0043-text-01": {
-      "sourceHash": "43c7a57c8c537d52c39c8ce0f3b91df31ecfeaffa6d4ea3ccd664618c3142b20",
-      "targetHash": "10058715f13ef74424313e787e082248ea2daddd895d98c1246e40b998954af9",
-      "machineHash": "10058715f13ef74424313e787e082248ea2daddd895d98c1246e40b998954af9",
-      "machineText": "`export` é executado fora da thread da interface, portanto pode aguardar, enquanto a janela continua responsiva.",
-      "status": "machine-translated",
-      "sourcePreview": "`export` runs off the UI thread, so it can sleep, and the window stays live.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:47Z"
-    },
-    "b0044-text-01": {
-      "sourceHash": "a4048863e7c29ca137bfde063bf5d6f6f8d2b2a00205aec4e3455df6d226970a",
-      "targetHash": "80e77f89160e266467978aa27c3b591e455827221fd4d477840d5965b07634ee",
-      "machineHash": "80e77f89160e266467978aa27c3b591e455827221fd4d477840d5965b07634ee",
-      "machineText": "`busy` desabilita **Exportar** durante sua execução e habilita **Cancelar**.",
-      "status": "machine-translated",
-      "sourcePreview": "`busy` disables **Export** while it runs and enables **Cancel**.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:47Z"
-    },
     "b0045-text-01": {
-      "sourceHash": "9a66274bd6729941cb4fad3f87c44295e8d16ef321383e848cf5778a7e459361",
-      "targetHash": "6a17689ea48d170ed65251c8fba715d956d9827e2362b81fe64da1c64d8dea5f",
-      "machineHash": "6a17689ea48d170ed65251c8fba715d956d9827e2362b81fe64da1c64d8dea5f",
-      "machineText": "`stop` é um `atomic.Bool` porque duas goroutines o utilizam.",
+      "sourceHash": "4798d0658ad5d7a5cb03d9205d5809661d06861b81b6364aa1e027c57b8a4cc7",
+      "targetHash": "04515de62d382bec5acfc9a40ef744d793b552ed19dcf534915ce923cb5a1b6c",
+      "machineHash": "04515de62d382bec5acfc9a40ef744d793b552ed19dcf534915ce923cb5a1b6c",
+      "machineText": "O trabalho é executado fora da thread da interface do usuário, portanto pode aguardar sem que a janela deixe de responder.",
       "status": "machine-translated",
-      "sourcePreview": "`stop` is an `atomic.Bool` because two goroutines use it.",
+      "sourcePreview": "The work runs off the UI thread, so it can wait, and the window stays live.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:47Z"
+      "updatedAt": "2026-12-22T13:13:55Z"
     },
     "b0046-text-01": {
-      "sourceHash": "3cbe7570e2007adce09c317943d8f315c4bba4a6fa484b1f9b6361c74b639eb5",
-      "targetHash": "6f9894b5615f01c7ec14fe18dbda30e9d3377be0f9f742f5e845f10991ffc9a4",
-      "machineHash": "6f9894b5615f01c7ec14fe18dbda30e9d3377be0f9f742f5e845f10991ffc9a4",
-      "machineText": "O erro retornado se transforma em uma notificação temporária.",
+      "sourceHash": "a28858c838e28f1c0fe771b51cd5ac80db21839a5dd7d0bb419b2de95008a2e6",
+      "targetHash": "b0aad8df3d726deafbec9b7b164930c218146b213b370a40025fe704179e816b",
+      "machineHash": "b0aad8df3d726deafbec9b7b164930c218146b213b370a40025fe704179e816b",
+      "machineText": "`job.Running` habilita **Cancelar** durante a execução, e `idle` desabilita **Exportar**.",
       "status": "machine-translated",
-      "sourcePreview": "The returned error becomes a toast.",
+      "sourcePreview": "`job.Running` enables **Cancel** while it runs, and `idle` disables **Export**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:47Z"
+      "updatedAt": "2026-12-22T13:13:55Z"
     },
     "b0047-text-01": {
-      "sourceHash": "3639b399708f25246a92df58d25d1875803765ea2c0bcc1f006183fc67349ea4",
-      "targetHash": "71ff5521c094c4a82e7f2fd9ef387946989171e226f31b08150f6edceae9f92b",
-      "machineHash": "71ff5521c094c4a82e7f2fd9ef387946989171e226f31b08150f6edceae9f92b",
-      "machineText": "Um trabalho que não deva atrasar outras ações pode ser colocado em uma goroutine própria, iniciada a partir de `OnClick`. Nesse caso, cabe a você exibir seus erros: o FluidUI relata apenas os erros provenientes de ações.",
+      "sourceHash": "cf66a0e80e9270608b950a34ce1b858a819533dced7b23e7c855d94d9b9f20e9",
+      "targetHash": "4f50364ed9ced802d47d02319f9720acb7ba248150250762072447d768701e48",
+      "machineHash": "4f50364ed9ced802d47d02319f9720acb7ba248150250762072447d768701e48",
+      "machineText": "O trabalho aguarda com `select`, portanto detecta o cancelamento imediatamente, em vez de somente após a próxima etapa.",
+      "status": "machine-translated",
+      "sourcePreview": "The work waits with `select`, so it sees a cancel at once rather than after the next step.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:55Z"
+    },
+    "b0048-text-01": {
+      "sourceHash": "27b5f7374898df810dd601006e832083fdb2ce1b85f378c751aadf2ee76d258c",
+      "targetHash": "df338769ece1af1f6171698b80d89b705b327d06718844db1d1459a3036a0fee",
+      "machineHash": "df338769ece1af1f6171698b80d89b705b327d06718844db1d1459a3036a0fee",
+      "machineText": "O erro retornado é exibido como uma notificação. Um cancelamento não.",
+      "status": "machine-translated",
+      "sourcePreview": "The returned error becomes a toast. A cancel does not.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:13:55Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
+      "targetHash": "037f9e2a400ec511def8870a4db33d16c34f37eb9edf291e42c5941550f54f19",
+      "machineHash": "037f9e2a400ec511def8870a4db33d16c34f37eb9edf291e42c5941550f54f19",
+      "machineText": "O trabalho que não deve atrasar outras ações pode ser colocado em uma goroutine própria, iniciada em\n`OnClick`. Relate os erros com `ReportError`, como mostrado acima.",
       "status": "machine-translated",
       "sourcePreview": "Work that should not hold up other actions can go in a goroutine of your own, started from `OnClick`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:47Z"
+      "updatedAt": "2026-12-22T13:13:55Z"
     },
-    "b0048-text-01": {
+    "b0050-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "fcc56856265bc1cc97d264bd7dc57c32e3f636782b4e7702d853fc7eedc44e89",
       "machineHash": "fcc56856265bc1cc97d264bd7dc57c32e3f636782b4e7702d853fc7eedc44e89",

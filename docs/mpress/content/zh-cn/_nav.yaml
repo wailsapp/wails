@@ -310,6 +310,8 @@
                   link: "/experimental/fluidui/reference/components/virtual-grid/"
                 - label: "图表"
                   link: "/experimental/fluidui/reference/components/chart/"
+                - label: "蜂窝图"
+                  link: "/experimental/fluidui/reference/components/honeycomb/"
                 - label: "检查器列表"
                   link: "/experimental/fluidui/reference/components/inspector-list/"
                 - label: "大纲视图"
@@ -451,7 +453,7 @@
           link: "/features/events/window/"
         - label: "自定义事件"
           link: "/features/events/custom/"
-    - label: "Windows"
+    - label: "窗口"
       collapsed: true
       items:
         - label: "窗口基础"
@@ -613,7 +615,7 @@
       link: "/reference/overview/"
     - label: "应用"
       link: "/reference/application/"
-    - label: "窗口"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "窗口 API"

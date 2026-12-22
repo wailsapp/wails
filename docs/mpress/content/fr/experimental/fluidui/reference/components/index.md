@@ -366,6 +366,10 @@ Tous les composants se trouvent dans le paquet `github.com/wailsapp/wails/v3/pkg
 ![Un histogramme des visites mensuelles sur six mois, avec pour chaque mois une barre Web bleue et une seconde barre Mobile, une légende et une ligne en dessous](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![Un histogramme des visites mensuelles sur six mois, avec pour chaque mois une barre Web bleue et une seconde barre Mobile, une légende et une ligne en dessous](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[Nid d’abeilles](/experimental/fluidui/reference/components/honeycomb/)
+![Une grille titrée de tuiles hexagonales, une par ville, indiquant chacune son nombre de commandes et colorée du violet clair au violet profond en fonction de ce nombre, avec une légende allant de 18 à 95 en dessous](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![Une grille titrée de tuiles hexagonales, une par ville, indiquant chacune son nombre de commandes et colorée du violet clair au violet profond en fonction de ce nombre, avec une légende allant de 18 à 95 en dessous](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [Liste de l’inspecteur](/experimental/fluidui/reference/components/inspector-list/)
 ![Une liste de déclarations CSS pour button.primary, chacune comprenant une case à cocher, un nom, une valeur et une ligne source, avec une couleur accompagnée d’un échantillon bleu et une déclaration barrée](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![Une liste de déclarations CSS pour button.primary, chacune comprenant une case à cocher, un nom, une valeur et une ligne source, avec une couleur accompagnée d’un échantillon bleu et une déclaration barrée](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

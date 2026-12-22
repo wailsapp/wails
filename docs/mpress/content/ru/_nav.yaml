@@ -310,6 +310,8 @@
                   link: "/experimental/fluidui/reference/components/virtual-grid/"
                 - label: "Диаграмма"
                   link: "/experimental/fluidui/reference/components/chart/"
+                - label: "Сотовая диаграмма"
+                  link: "/experimental/fluidui/reference/components/honeycomb/"
                 - label: "Список инспектора"
                   link: "/experimental/fluidui/reference/components/inspector-list/"
                 - label: "Иерархическое представление"

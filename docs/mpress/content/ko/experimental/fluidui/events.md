@@ -99,6 +99,16 @@ window.Content(form, window.WithView(func(v *window.View) {
 
 `OnClick` 같은 핸들러는 아무것도 반환하지 않습니다. 해당 실패는 속성을 사용해 표시하세요.
 
+직접 만든 고루틴 같은 액션이 아닌 작업에서도 모든 고루틴에서 안전하게 사용할 수 있는 `ReportError`을 통해 같은 방식으로 오류를 보고할 수 있습니다.
+
+```go
+go func() {
+	if err := syncNow(); err != nil {
+		ui.ReportError("sync", err) // OnActionError hears it, or a toast shows it
+	}
+}()
+```
+
 ## 키보드 단축키
 
 자체 코드를 실행하는 단축키를 만들려면 창의 옵션에 `KeyBindings`을 추가하세요.
@@ -135,7 +145,9 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 
 ## 장시간 작업, 진행률 및 취소
 
-액션이 진행되는 동안 속성을 설정하고 해당 속성을 바인딩하세요. 기본 제공되는 취소 기능은 없습니다. 자체 코드에서 플래그를 확인하거나 `context.Context`을 취소하세요. 취소 버튼에는 `OnClick`을 사용해야 합니다. 액션을 사용하면 중단하려는 작업 뒤에서 큐를 기다리게 됩니다.
+`fluidui.Job`은 오래 걸리는 작업을 취소 가능한 액션으로 실행하고 진행 정도를 표시합니다. `job.Run`은 `Do`에 사용할 액션을 만듭니다. 작업에는 `job.Cancel`이 종료시키는 `context.Context`와, `job.Progress`을 0부터 1까지의 값으로 설정하는 함수가 전달됩니다. 실행 중에는 `job.Running`이 true입니다. 둘 다 바인딩하세요.
+
+취소 버튼에는 반드시 `OnClick`을 사용해야 합니다. 액션을 사용하면 중지해야 할 작업의 뒤에서 큐에 대기하게 됩니다. 취소되어 중지된 작업이 컨텍스트의 오류를 반환해도 실패로 간주되지 않으므로 토스트가 표시되지 않습니다.
 
 이 프로그램은 파일을 내보내는 작업을 흉내 냅니다. 실패하는 모습을 보려면 먼저 확인란을 선택하세요.
 
@@ -144,9 +156,9 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
-	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -157,44 +169,39 @@ import (
 const failBox = "fail"
 
 func main() {
-	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
-	done := fluidui.NewProperty(0.0)
+	job := fluidui.NewJob()
+	fail := fluidui.NewProperty(false)
 	status := fluidui.NewProperty("Ready")
-	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
-	var stop atomic.Bool
+	idle := fluidui.Computed(job.Running, func(b bool) bool { return !b })
 
-	export := func() error {
-		stop.Store(false)
-		busy.Set(true)
-		defer busy.Set(false)
-		done.Set(0)
+	export := job.Run(func(ctx context.Context, progress func(float64)) error {
 		status.Set("Exporting")
-
 		const steps = 20
 		for step := 1; step <= steps; step++ {
-			if stop.Load() {
+			select {
+			case <-ctx.Done():
 				status.Set("Cancelled")
-				return nil
+				return ctx.Err()
+			case <-time.After(200 * time.Millisecond): // the slow part
 			}
-			time.Sleep(200 * time.Millisecond) // the slow part
 			if step == steps/2 && fail.Get() {
 				status.Set("Failed")
 				return errors.New("the disk is full")
 			}
-			done.Set(float64(step) / steps)
+			progress(float64(step) / steps)
 		}
 		status.Set("Exported")
 		return nil
-	}
+	})
 
 	exporter := func() fluidui.Element {
 		return fluidui.FlexColumn(
 			fluidui.Text("").BindText(status).FontSize(24),
-			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.NewProgress(0).BindNumber(job.Progress).Fluid(),
 			fluidui.FlexRow(
 				fluidui.Button("Export").BindEnabled(idle).Do(export),
-				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
-					OnClick(func() { stop.Store(true) }),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(job.Running).
+					OnClick(job.Cancel),
 			).Gap(8),
 			fluidui.FlexRow(
 				fluidui.Checkbox().ID(failBox).BindChecked(fail),
@@ -217,11 +224,11 @@ func main() {
 }
 ```
 
-- `export`은 UI 스레드 밖에서 실행되므로 대기할 수 있으며, 창은 계속 응답합니다.
-- `busy`은 실행 중에 **내보내기**를 비활성화하고 **취소**를 활성화합니다.
-- 두 goroutine이 사용하므로 `stop`은 `atomic.Bool`입니다.
-- 반환된 오류는 토스트로 표시됩니다.
+- 작업은 UI 스레드 밖에서 실행되므로 대기할 수 있으며, 창은 계속 응답합니다.
+- 실행 중에는 `job.Running`이 **취소**를 활성화하고, `idle`이 **내보내기**를 비활성화합니다.
+- 작업은 `select`을 사용해 대기하므로 다음 단계가 끝난 뒤가 아니라 취소 즉시 이를 감지합니다.
+- 반환된 오류는 토스트로 표시됩니다. 취소는 표시되지 않습니다.
 
-다른 액션을 지연시키면 안 되는 작업은 `OnClick`에서 시작한 자체 goroutine에 넣을 수 있습니다. 이 경우 오류는 직접 표시해야 합니다. FluidUI는 액션에서 발생한 오류만 보고합니다.
+다른 액션을 지연시키지 않아야 하는 작업은 `OnClick`에서 시작한 별도의 고루틴에 넣을 수 있습니다. 위와 같이 `ReportError`을 사용해 오류를 보고하세요.
 
 다음: [목록, 폼 및 데이터](/experimental/fluidui/notes-app/)

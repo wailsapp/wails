@@ -366,6 +366,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![6개월간의 월별 방문 수를 보여 주는 막대 차트. 각 월마다 파란색 Web 막대와 두 번째 Mobile 막대가 있고, 범례와 그 아래 텍스트 한 줄이 있음](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![6개월간의 월별 방문 수를 보여 주는 막대 차트. 각 월마다 파란색 Web 막대와 두 번째 Mobile 막대가 있고, 범례와 그 아래 텍스트 한 줄이 있음](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[허니콤](/experimental/fluidui/reference/components/honeycomb/)
+![도시별 육각형 타일로 구성된 제목 있는 그리드. 각 타일에는 주문 수가 표시되며, 그 수에 따라 연한 보라색에서 진한 보라색까지 음영 처리되어 있고 아래에는 18부터 95까지의 범례가 있음](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![도시별 육각형 타일로 구성된 제목 있는 그리드. 각 타일에는 주문 수가 표시되며, 그 수에 따라 연한 보라색에서 진한 보라색까지 음영 처리되어 있고 아래에는 18부터 95까지의 범례가 있음](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [인스펙터 목록](/experimental/fluidui/reference/components/inspector-list/)
 ![button.primary의 CSS 선언 목록. 각 선언에는 체크박스, 이름, 값, 소스 줄이 있으며, 색상 하나에는 파란색 견본이 표시되고 선언 하나에는 취소선이 그어져 있음](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![button.primary의 CSS 선언 목록. 각 선언에는 체크박스, 이름, 값, 소스 줄이 있으며, 색상 하나에는 파란색 견본이 표시되고 선언 하나에는 취소선이 그어져 있음](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

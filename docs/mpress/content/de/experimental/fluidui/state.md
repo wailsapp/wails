@@ -25,7 +25,13 @@ n := count.Get() // 5
 - Ein Slice wird von `NewProperty`, `Set` und `Get` kopiert. Nachträgliche Änderungen an Ihrem Slice ändern die Property nicht.
 - Die Kopie ist flach. Eine Map, ein Zeiger und alle Werte, auf die die Elemente eines Slice verweisen, werden mit der Property geteilt.
 
-`Get` gefolgt von `Set` sind zwei Schritte. Wenn zwei Goroutinen auf diese Weise einen Zähler jeweils um eins erhöhen, kann eine Erhöhung verloren gehen. Ändern Sie einen solchen Wert nur an einer Stelle oder schützen Sie ihn mit einem Mutex.
+`Get` gefolgt von `Set` besteht aus zwei Schritten. Wenn zwei Goroutinen auf diese Weise jeweils eins zu einem Zähler addieren, kann eine Addition verloren gehen. `Update` führt das Lesen und Schreiben als einen einzigen Schritt aus und kann sicher aus jeder Goroutine aufgerufen werden:
+
+```go
+count.Update(func(n int) int { return n + 1 })
+```
+
+Die Funktion wird ausgeführt, während die Property gesperrt ist. Halten Sie sie daher kurz und verwenden Sie darin nicht dieselbe Property.
 
 ### Eine Property beobachten
 

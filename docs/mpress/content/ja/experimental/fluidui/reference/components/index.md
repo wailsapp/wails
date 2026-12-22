@@ -368,6 +368,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![六か月分の月間訪問数の棒グラフで、各月に青い Web の棒と二つ目の Mobile の棒があり、凡例とその下に一行ある](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![六か月分の月間訪問数の棒グラフで、各月に青い Web の棒と二つ目の Mobile の棒があり、凡例とその下に一行ある](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[ハニカム](/experimental/fluidui/reference/components/honeycomb/)
+![タイトル付きの六角形タイルのグリッド。都市ごとに1つのタイルがあり、それぞれに注文数が表示され、その数に応じて薄紫から濃紫までの色で塗り分けられています。下部には18から95までの凡例があります](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![タイトル付きの六角形タイルのグリッド。都市ごとに1つのタイルがあり、それぞれに注文数が表示され、その数に応じて薄紫から濃紫までの色で塗り分けられています。下部には18から95までの凡例があります](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [インスペクターリスト](/experimental/fluidui/reference/components/inspector-list/)
 ![button.primary の CSS 宣言のリストで、それぞれにチェックボックス、名前、値、ソース行があり、一つの色には青いスウォッチ、一つの宣言には取り消し線が付いている](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![button.primary の CSS 宣言のリストで、それぞれにチェックボックス、名前、値、ソース行があり、一つの色には青いスウォッチ、一つの宣言には取り消し線が付いている](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

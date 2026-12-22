@@ -99,6 +99,16 @@ Es kann in jeder Goroutine ausgeführt werden. Setze darin daher nur Eigenschaft
 
 Handler wie `OnClick` geben nichts zurück. Zeige ihre Fehler über eine Eigenschaft an.
 
+Arbeit, die keine Aktion ist, etwa eine eigene Goroutine, kann ihre Fehler auf dieselbe Weise mit `ReportError` melden. Dies ist aus jeder Goroutine sicher:
+
+```go
+go func() {
+	if err := syncNow(); err != nil {
+		ui.ReportError("sync", err) // OnActionError hears it, or a toast shows it
+	}
+}()
+```
+
 ## Tastenkürzel
 
 Füge für ein Tastenkürzel, das deinen eigenen Code ausführt, `KeyBindings` zu den Optionen des Fensters hinzu:
@@ -135,7 +145,9 @@ Ein geöffnetes Menü oder Dialogfeld erhält die Taste zuerst, ebenso ein fokus
 
 ## Lange Vorgänge, Fortschritt und Abbruch
 
-Setze im Verlauf der Aktion Eigenschaften und binde sie. Es gibt keine integrierte Abbruchfunktion: Prüfe in deinem eigenen Code ein Flag oder brich eine `context.Context` ab. Die Schaltfläche zum Abbrechen muss `OnClick` verwenden. Eine Aktion würde in der Warteschlange hinter dem Vorgang warten, den sie beenden soll.
+Ein `fluidui.Job` führt länger dauernde Arbeit als abbrechbare Aktion aus und zeigt ihren Fortschritt an. `job.Run` erstellt die Aktion für `Do`. Ihre Arbeit erhält einen `context.Context`, dessen `job.Cancel` bei einem Abbruch beendet wird, sowie eine Funktion, die `job.Progress` auf einen Wert zwischen 0 und 1 setzt. Während der Ausführung ist `job.Running` wahr. Binden Sie beide.
+
+Die Schaltfläche zum Abbrechen muss `OnClick` verwenden. Eine Aktion würde in der Warteschlange hinter der Arbeit warten, die sie beenden soll. Wird die Arbeit aufgrund eines Abbruchs beendet, indem sie den Fehler des Kontexts zurückgibt, gilt dies nicht als Fehlschlag. Daher wird keine Toast-Benachrichtigung angezeigt.
 
 Dieses Programm simuliert den Export einer Datei. Aktiviere zuerst das Kontrollkästchen, um einen Fehler auszulösen.
 
@@ -144,9 +156,9 @@ Dieses Programm simuliert den Export einer Datei. Aktiviere zuerst das Kontrollk
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
-	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -157,44 +169,39 @@ import (
 const failBox = "fail"
 
 func main() {
-	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
-	done := fluidui.NewProperty(0.0)
+	job := fluidui.NewJob()
+	fail := fluidui.NewProperty(false)
 	status := fluidui.NewProperty("Ready")
-	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
-	var stop atomic.Bool
+	idle := fluidui.Computed(job.Running, func(b bool) bool { return !b })
 
-	export := func() error {
-		stop.Store(false)
-		busy.Set(true)
-		defer busy.Set(false)
-		done.Set(0)
+	export := job.Run(func(ctx context.Context, progress func(float64)) error {
 		status.Set("Exporting")
-
 		const steps = 20
 		for step := 1; step <= steps; step++ {
-			if stop.Load() {
+			select {
+			case <-ctx.Done():
 				status.Set("Cancelled")
-				return nil
+				return ctx.Err()
+			case <-time.After(200 * time.Millisecond): // the slow part
 			}
-			time.Sleep(200 * time.Millisecond) // the slow part
 			if step == steps/2 && fail.Get() {
 				status.Set("Failed")
 				return errors.New("the disk is full")
 			}
-			done.Set(float64(step) / steps)
+			progress(float64(step) / steps)
 		}
 		status.Set("Exported")
 		return nil
-	}
+	})
 
 	exporter := func() fluidui.Element {
 		return fluidui.FlexColumn(
 			fluidui.Text("").BindText(status).FontSize(24),
-			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.NewProgress(0).BindNumber(job.Progress).Fluid(),
 			fluidui.FlexRow(
 				fluidui.Button("Export").BindEnabled(idle).Do(export),
-				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
-					OnClick(func() { stop.Store(true) }),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(job.Running).
+					OnClick(job.Cancel),
 			).Gap(8),
 			fluidui.FlexRow(
 				fluidui.Checkbox().ID(failBox).BindChecked(fail),
@@ -217,11 +224,11 @@ func main() {
 }
 ```
 
-- `export` wird außerhalb des UI-Threads ausgeführt. Daher kann es pausieren, während das Fenster weiter reagiert.
-- Während der Ausführung deaktiviert `busy` die Schaltfläche **Exportieren** und aktiviert **Abbrechen**.
-- `stop` ist ein `atomic.Bool`, weil zwei Goroutinen es verwenden.
-- Der zurückgegebene Fehler wird als Toast-Benachrichtigung angezeigt.
+- Die Arbeit läuft außerhalb des UI-Threads. Daher kann sie warten, während das Fenster reaktionsfähig bleibt.
+- Während der Ausführung aktiviert `job.Running` die Schaltfläche **Abbrechen**, und `idle` deaktiviert die Schaltfläche **Exportieren**.
+- Die Arbeit wartet mit `select` und erkennt einen Abbruch daher sofort und nicht erst nach dem nächsten Schritt.
+- Der zurückgegebene Fehler wird als Toast-Benachrichtigung angezeigt. Bei einem Abbruch geschieht dies nicht.
 
-Arbeit, die andere Aktionen nicht aufhalten soll, kann in einer eigenen, von `OnClick` gestarteten Goroutine ausgeführt werden. Für die Anzeige ihrer Fehler bist dann du verantwortlich: FluidUI meldet nur Fehler von Aktionen.
+Arbeit, die andere Aktionen nicht aufhalten soll, kann in einer eigenen Goroutine ausgeführt werden, die aus `OnClick` gestartet wird. Melden Sie ihre Fehler wie oben mit `ReportError`.
 
 Weiter: [Listen, Formulare und Daten](/experimental/fluidui/notes-app/)

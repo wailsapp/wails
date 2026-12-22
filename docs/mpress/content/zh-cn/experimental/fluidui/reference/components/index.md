@@ -366,6 +366,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![一个展示六个月月度访问量的条形图，每个月都有一个蓝色的 Web 条形和另一个 Mobile 条形，并配有图例，图表下方还有一行文本](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![一个展示六个月月度访问量的条形图，每个月都有一个蓝色的 Web 条形和另一个 Mobile 条形，并配有图例，图表下方还有一行文本](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[蜂窝图](/experimental/fluidui/reference/components/honeycomb/)
+![带标题的六边形图块网格，每个城市对应一个图块；各图块显示该城市的订单数，并根据该数值以由浅到深的紫色着色，下方带有从18到95的图例](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![带标题的六边形图块网格，每个城市对应一个图块；各图块显示该城市的订单数，并根据该数值以由浅到深的紫色着色，下方带有从18到95的图例](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [检查器列表](/experimental/fluidui/reference/components/inspector-list/)
 ![button.primary 的 CSS 声明列表，每条声明都包含一个复选框、名称、值和源代码行；其中一种颜色带有蓝色色块，并且有一条声明被划掉](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![button.primary 的 CSS 声明列表，每条声明都包含一个复选框、名称、值和源代码行；其中一种颜色带有蓝色色块，并且有一条声明被划掉](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

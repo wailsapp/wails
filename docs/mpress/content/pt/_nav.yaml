@@ -310,6 +310,8 @@
                   link: "/experimental/fluidui/reference/components/virtual-grid/"
                 - label: "Gráfico"
                   link: "/experimental/fluidui/reference/components/chart/"
+                - label: "Colmeia"
+                  link: "/experimental/fluidui/reference/components/honeycomb/"
                 - label: "Lista do inspetor"
                   link: "/experimental/fluidui/reference/components/inspector-list/"
                 - label: "Exibição de estrutura de tópicos"
@@ -613,7 +615,7 @@
       link: "/reference/overview/"
     - label: "Aplicativo"
       link: "/reference/application/"
-    - label: "Janelas"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "API de janelas"
@@ -651,7 +653,7 @@
       link: "/faq/"
     - label: "Arquivos Syso no macOS"
       link: "/troubleshooting/mac-syso/"
-    - label: "Windows"
+    - label: "Janelas"
       collapsed: true
       items:
         - label: "Problemas com RDP"

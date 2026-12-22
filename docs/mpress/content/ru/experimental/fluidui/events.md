@@ -99,6 +99,16 @@ window.Content(form, window.WithView(func(v *window.View) {
 
 Обработчики, например `OnClick`, ничего не возвращают. Сообщайте об их сбоях с помощью свойства.
 
+Работа, которая не является действием, например запущенная вами горутина, может сообщать об ошибках тем же способом с помощью `ReportError`, который безопасно вызывать из любой горутины:
+
+```go
+go func() {
+	if err := syncNow(); err != nil {
+		ui.ReportError("sync", err) // OnActionError hears it, or a toast shows it
+	}
+}()
+```
+
 ## Сочетания клавиш
 
 Чтобы сочетание клавиш запускало ваш код, добавьте `KeyBindings` в параметры окна:
@@ -135,7 +145,9 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 
 ## Длительные операции, прогресс и отмена
 
-По мере выполнения действия задавайте свойства и привязывайте их. Встроенной отмены нет: проверяйте флаг или отменяйте `context.Context` из своего кода. Кнопка отмены должна использовать `OnClick`. Действие ожидало бы в очереди за той операцией, которую оно должно остановить.
+`fluidui.Job` выполняет длительную работу как отменяемое действие и отображает ход её выполнения. `job.Run` создаёт действие для `Do`. Ваша функция получает `context.Context`, который завершается при вызове `job.Cancel`, и функцию, задающую `job.Progress` в диапазоне от 0 до 1. Пока действие выполняется, `job.Running` имеет значение true. Привяжите оба свойства.
+
+Кнопка отмены должна использовать `OnClick`. В противном случае действие ожидало бы в очереди за работой, которую оно должно остановить. Если работа прекращается из-за отмены и возвращает ошибку контекста, это не считается сбоем, поэтому всплывающее уведомление не появляется.
 
 Эта программа имитирует экспорт файла. Сначала установите флажок, чтобы увидеть ошибку.
 
@@ -144,9 +156,9 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
-	"sync/atomic"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -157,44 +169,39 @@ import (
 const failBox = "fail"
 
 func main() {
-	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
-	done := fluidui.NewProperty(0.0)
+	job := fluidui.NewJob()
+	fail := fluidui.NewProperty(false)
 	status := fluidui.NewProperty("Ready")
-	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
-	var stop atomic.Bool
+	idle := fluidui.Computed(job.Running, func(b bool) bool { return !b })
 
-	export := func() error {
-		stop.Store(false)
-		busy.Set(true)
-		defer busy.Set(false)
-		done.Set(0)
+	export := job.Run(func(ctx context.Context, progress func(float64)) error {
 		status.Set("Exporting")
-
 		const steps = 20
 		for step := 1; step <= steps; step++ {
-			if stop.Load() {
+			select {
+			case <-ctx.Done():
 				status.Set("Cancelled")
-				return nil
+				return ctx.Err()
+			case <-time.After(200 * time.Millisecond): // the slow part
 			}
-			time.Sleep(200 * time.Millisecond) // the slow part
 			if step == steps/2 && fail.Get() {
 				status.Set("Failed")
 				return errors.New("the disk is full")
 			}
-			done.Set(float64(step) / steps)
+			progress(float64(step) / steps)
 		}
 		status.Set("Exported")
 		return nil
-	}
+	})
 
 	exporter := func() fluidui.Element {
 		return fluidui.FlexColumn(
 			fluidui.Text("").BindText(status).FontSize(24),
-			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.NewProgress(0).BindNumber(job.Progress).Fluid(),
 			fluidui.FlexRow(
 				fluidui.Button("Export").BindEnabled(idle).Do(export),
-				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
-					OnClick(func() { stop.Store(true) }),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(job.Running).
+					OnClick(job.Cancel),
 			).Gap(8),
 			fluidui.FlexRow(
 				fluidui.Checkbox().ID(failBox).BindChecked(fail),
@@ -217,11 +224,11 @@ func main() {
 }
 ```
 
-- `export` выполняется вне потока пользовательского интерфейса, поэтому может приостанавливать выполнение, а окно при этом остаётся отзывчивым.
-- На время выполнения `busy` отключает кнопку **Экспорт** и включает кнопку **Отмена**.
-- `stop` является `atomic.Bool`, поскольку его используют две горутины.
-- Возвращённая ошибка отображается во всплывающем уведомлении.
+- Работа выполняется вне потока пользовательского интерфейса, поэтому она может ожидать, а окно при этом остаётся отзывчивым.
+- `job.Running` включает **Отмена** на время выполнения, а `idle` отключает **Экспорт**.
+- Работа ожидает с помощью `select`, поэтому отмена обнаруживается сразу, а не после следующего шага.
+- Возвращённая ошибка отображается как всплывающее уведомление. Отмена — нет.
 
-Работу, которая не должна задерживать другие действия, можно поместить в собственную горутину, запущенную из `OnClick`. Тогда сообщать о её ошибках нужно самостоятельно: FluidUI сообщает только об ошибках действий.
+Работу, которая не должна задерживать другие действия, можно выполнять в собственной горутине, запущенной из `OnClick`. Сообщайте о её ошибках с помощью `ReportError`, как описано выше.
 
 Далее: [Списки, формы и данные](/experimental/fluidui/notes-app/)
