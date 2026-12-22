@@ -20,6 +20,7 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 - New, save and delete
 - Storage in SQLite, with no SQL
 - A packaged application you can hand to someone
+- The same application on an iPhone and an Android phone
 
 ## What you'll learn
 
@@ -27,6 +28,7 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 - How properties connect state to widgets
 - How actions keep slow work away from the interface
 - How a Wails application is put together: `application.New`, windows from `app.Window`, and `app.Run`
+- How one layout fits both a window and a phone
 - How to look at your application from the terminal, the way an agent does
 
 ## Install FluidUI
@@ -641,6 +643,62 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 
 This serves [MCP](https://modelcontextprotocol.io) at `http://127.0.0.1:8765/mcp`, with tools to list every widget, click, type, take a screenshot and read what happened. It is off unless you set the address, and a built application can't serve it at all.
 
+### Run it on a phone
+
+The same file runs on an iPhone and an Android phone. Two things are different there: the screen is narrow, and a phone shows only an application's first window, so Stats does not appear.
+
+The list is 280 pixels wide and the form takes the rest, which on a phone leaves the form almost no room. Let the row wrap instead. `Basis` is the width a part would like, `Grow` is its share of what is left over, and `Wrap` moves a part that does not fit onto a line of its own. In a wide window the list and the form sit side by side as before, and on a phone the list goes above the form. Replace the `notes` function with this:
+
+<!-- compile: phone -->
+```go
+func notes(store *data.Store[Note], rows fluidui.Ref[[]Note]) fluidui.Element {
+	current := fluidui.NewProperty(Note{})
+	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
+	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
+	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
+	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
+
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
+				current.Set(Note{ID: data.NewID()})
+			}),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
+		).Basis(fluidui.Px(280)).Grow(1).Gap(8).Padding(12),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+		fluidui.FormOf(current, store.Put,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
+			).Gap(8),
+		).BindVisible(editing).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+	).Wrap()
+}
+```
+
+Four things changed: `.Width(fluidui.Px(280)).NoShrink()` on the list is now `.Basis(fluidui.Px(280)).Grow(1)`, the text and the form have `.Basis(fluidui.Px(320)).Grow(2)` in place of `.Grow(1)`, and the row ends in `.Wrap()`. Run `wails3 dev` and make the window narrow, and the form moves under the list.
+
+To put it on a phone, install what [Phones and tablets](/experimental/fluidui/mobile/#what-you-need) lists: Xcode on a Mac for an iPhone, and the Android SDK with its NDK for Android. Then, from the project:
+
+```bash
+# The iOS Simulator
+wails3 run --target ios/arm64
+# A connected Android phone, or the Android Emulator on a Mac with Apple silicon
+wails3 run --target android/arm64
+# The Android Emulator on a Linux or Windows PC, or an Intel Mac
+wails3 run --target android/amd64
+```
+
+Each builds the application, installs it and starts it. The notes are kept on the phone, in the application's own storage.
+
+@video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="The notes application on the iOS Simulator and the Android Emulator: two notes are added, opened and one is deleted" width="1248" height="1320"}
+
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="The notes application on an iPhone and an Android phone, with two notes in the list above the form, which shows the first of them"}
+
+On an iPhone, tap an empty part of the screen to put the keyboard away; Android's keyboard has a key for it. `wails3 shot` and the MCP address are for the desktop: a phone build has neither.
+
 ### Build it and hand it over
 
 ```bash
@@ -661,6 +719,7 @@ Open the packaged application from your file manager, add a note, close it and o
 | `invalid remote git URL` from `wails3 init` | Your `wails3` doesn't know `fluid-starter`, so it is an older copy. Check `wails3 version` |
 | `wails3` prints its help and does nothing | The same older copy, which doesn't know the command |
 | `no required module provides package` or `missing go.sum entry` for `pkg/data` | Run `go mod tidy` in the project. The `go get` line Go suggests is not what you need here |
+| `requires an Android NDK` from `wails3 run` | Install the NDK, as [Phones and tablets](/experimental/fluidui/mobile/#android-tools) shows, and set `ANDROID_HOME` |
 | The application refuses to start and mentions rendering | This computer has no GPU the toolkit can use. Set `WAILS_FLUIDUI_SOFTWARE=1` to run it once |
 
 ## Next steps

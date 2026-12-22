@@ -20,6 +20,7 @@ FluidUI 是一項可選用的實驗性功能。請先[啟用它](/experimental/f
 - 新增、儲存及刪除
 - 使用 SQLite 儲存，無須編寫 SQL
 - 可交付給他人的封裝應用程式
+- 同一個應用程式在 iPhone 和 Android 手機上的畫面
 
 ## 你將學到的內容
 
@@ -27,6 +28,7 @@ FluidUI 是一項可選用的實驗性功能。請先[啟用它](/experimental/f
 - 屬性如何連接狀態與小工具
 - 動作如何讓耗時工作遠離介面
 - Wails 應用程式如何組成：`application.New`、來自`app.Window`的視窗，以及`app.Run`
+- 同一個版面配置如何同時適應視窗和手機
 - 如何像代理程式一樣，從終端機查看你的應用程式
 
 ## 安裝 FluidUI
@@ -641,6 +643,62 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 
 這會在`http://127.0.0.1:8765/mcp`提供[MCP](https://modelcontextprotocol.io)服務，並提供列出所有小工具、點擊、輸入、擷取螢幕畫面及讀取所發生事件的工具。除非設定位址，否則此功能會關閉；建置完成的應用程式完全無法提供此服務。
 
+### 在手機上執行
+
+同一個檔案可在 iPhone 和 Android 手機上執行。手機上有兩點不同：螢幕較窄，而且手機只會顯示應用程式的第一個視窗，因此 Stats 不會出現。
+
+清單的寬度是280像素，表單則占用其餘空間；在手機上，這會讓表單幾乎沒有空間。改為允許這一列換行。`Basis`是元件期望的寬度，`Grow`是它在剩餘空間中所占的比例，而`Wrap`會將放不下的元件移到單獨一行。在寬視窗中，清單和表單會像之前一樣並排顯示；在手機上，清單則會移到表單上方。將`notes`函式替換為以下內容：
+
+<!-- compile: phone -->
+```go
+func notes(store *data.Store[Note], rows fluidui.Ref[[]Note]) fluidui.Element {
+	current := fluidui.NewProperty(Note{})
+	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
+	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
+	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
+	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
+
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
+				current.Set(Note{ID: data.NewID()})
+			}),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
+		).Basis(fluidui.Px(280)).Grow(1).Gap(8).Padding(12),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+		fluidui.FormOf(current, store.Put,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
+			).Gap(8),
+		).BindVisible(editing).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+	).Wrap()
+}
+```
+
+這裡變更了四處：清單上的`.Width(fluidui.Px(280)).NoShrink()`現在改為`.Basis(fluidui.Px(280)).Grow(1)`，文字和表單以`.Basis(fluidui.Px(320)).Grow(2)`取代`.Grow(1)`，而這一列的結尾則加上`.Wrap()`。執行`wails3 dev`並縮窄視窗，表單便會移到清單下方。
+
+若要將它安裝到手機上，請安裝[手機和平板電腦](/experimental/fluidui/mobile/#what-you-need)中列出的項目：若要用於 iPhone，請在 Mac 上安裝 Xcode；若要用於 Android，請安裝 Android SDK 及其 NDK。接著，在專案目錄中執行：
+
+```bash
+# The iOS Simulator
+wails3 run --target ios/arm64
+# A connected Android phone, or the Android Emulator on a Mac with Apple silicon
+wails3 run --target android/arm64
+# The Android Emulator on a Linux or Windows PC, or an Intel Mac
+wails3 run --target android/amd64
+```
+
+每個命令都會建置、安裝並啟動應用程式。筆記會儲存在手機上，位於應用程式自己的儲存空間中。
+
+@video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS Simulator 和 Android Emulator 上的筆記應用程式：新增並開啟兩則筆記，然後刪除其中一則" width="1248" height="1320"}
+
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iPhone 和 Android 手機上的筆記應用程式，表單上方的清單中有兩則筆記，表單顯示其中第一則"}
+
+在 iPhone 上，點一下螢幕的空白處即可收起鍵盤；Android 鍵盤則有用來收起鍵盤的按鍵。`wails3 shot`和 MCP 位址僅適用於桌面版：手機版建置不包含這兩者。
+
 ### 建置並交付
 
 ```bash
@@ -661,6 +719,7 @@ wails3 package
 | 來自`wails3 init`的`invalid remote git URL` | 您的`wails3`不認得`fluid-starter`，因此是較舊的版本。請檢查`wails3 version` |
 | `wails3`印出說明後沒有執行任何動作 | 同樣是較舊的版本，不認得這個命令 |
 | `pkg/data`的`no required module provides package`或`missing go.sum entry` | 請在專案中執行`go mod tidy`。Go 建議的`go get`那一行不是這裡所需的做法 |
+| 來自`wails3 run`的`requires an Android NDK` | 依照[手機和平板電腦](/experimental/fluidui/mobile/#android-tools)所示安裝 NDK，並設定`ANDROID_HOME` |
 | 應用程式拒絕啟動，並提到算繪 | 這台電腦沒有工具組可用的 GPU。請設定`WAILS_FLUIDUI_SOFTWARE=1`，以執行一次 |
 
 ## 後續步驟

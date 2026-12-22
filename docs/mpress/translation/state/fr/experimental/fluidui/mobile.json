@@ -43,6 +43,18 @@
       "updatedAt": "2026-12-21T21:46:15Z"
     },
     "a0004-title-01": {
+      "sourceHash": "1f7296697402f6caaa003ba2473dbceb5babfdd701eaa9a80e825432e287f427",
+      "targetHash": "68e14d03887fef248778938f6ef8a20e16fde9b672dc4dea78f1ca01bdcbedfc",
+      "machineHash": "68e14d03887fef248778938f6ef8a20e16fde9b672dc4dea78f1ca01bdcbedfc",
+      "machineText": "La galerie de composants dans l’émulateur Android : le tableau de bord défile, le thème sombre est activé et le sélecteur ouvre les graphiques",
+      "status": "machine-translated",
+      "sourcePreview": "The component gallery on the Android Emulator: the dashboard scrolls, the dark theme is turned on, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:14Z"
+    },
+    "a0005-title-01": {
       "sourceHash": "18fdd549b2ed367ac0c74cbec1214644728515b30edbcb78e7d322757a7c8359",
       "targetHash": "c3634f2edeef0bdd3dab224dae4bc5ab78dd1f23d6d05d4ef6e1e1c7710738da",
       "machineHash": "c3634f2edeef0bdd3dab224dae4bc5ab78dd1f23d6d05d4ef6e1e1c7710738da",
@@ -55,16 +67,16 @@
       "updatedAt": "2026-12-21T21:46:15Z"
     },
     "b0001-text-01": {
-      "sourceHash": "52b22413a90ca50f36b492d13e926aa3d7869dbb4b61310c6e00021c73f175d2",
-      "targetHash": "f56c4483628ce17f6fcd03c45424510f5a78de0d6ba25f2d991c4aea6381afea",
-      "machineHash": "f56c4483628ce17f6fcd03c45424510f5a78de0d6ba25f2d991c4aea6381afea",
-      "machineText": "Le même `main.go` s’exécute sur un iPhone, un iPad ou un appareil Android. Sous iOS, la fenêtre est dessinée avec Metal, et sous Android avec OpenGL ES. Votre code ne change pas. La fenêtre que vous ouvrez avec `app.Window.NewFluidUIWindow` occupe tout l’écran, et les widgets acceptent les interactions tactiles ainsi que la souris et le clavier.",
+      "sourceHash": "afdc314c4d404e563bf7455a796966e767b23e0e5cd5f95cba3290a98022a9a0",
+      "targetHash": "3663c7966fe0a5459a3929dbf38a2396b3925a1cd9acca0aa5ae92a9dc7d6171",
+      "machineHash": "3663c7966fe0a5459a3929dbf38a2396b3925a1cd9acca0aa5ae92a9dc7d6171",
+      "machineText": "Le même `main.go` fonctionne sur un iPhone, un iPad ou un appareil Android. Sous iOS, la fenêtre est dessinée avec Metal, et sous Android avec OpenGL ES. Votre code ne contient aucun élément propre à une plateforme. La première fenêtre que vous ouvrez avec `app.Window.NewFluidUIWindow` occupe tout l’écran, et les widgets acceptent aussi bien les interactions tactiles que la souris et le clavier. Sur un téléphone, une mise en page conçue pour une fenêtre large peut nécessiter un retour à la ligne : les dernières étapes du [tutoriel sur les notes](/tutorials/05-notes-fluidui/) montrent comment procéder.",
       "status": "machine-translated",
       "sourcePreview": "The same `main.go` runs on an iPhone, an iPad or an Android device. On iOS the window draws with Met…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:15Z"
+      "updatedAt": "2026-12-22T06:54:38Z"
     },
     "b0002-heading-01": {
       "sourceHash": "77e0984d5008cddd7342c3d9865b283958413fa493ec300a1eafeb0e1c13c013",

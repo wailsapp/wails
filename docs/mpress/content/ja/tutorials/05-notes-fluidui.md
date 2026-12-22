@@ -20,6 +20,7 @@ FluidUI は、明示的な有効化が必要な試験的機能です。このチ
 - 新規作成、保存、削除
 - SQL を使わない SQLite ストレージ
 - ほかの人に渡せるパッケージ済みアプリケーション
+- iPhoneとAndroidスマートフォンで動作する同じアプリケーション
 
 ## 学ぶこと
 
@@ -27,6 +28,7 @@ FluidUI は、明示的な有効化が必要な試験的機能です。このチ
 - プロパティで状態とウィジェットを接続する方法
 - 時間のかかる処理をアクションによってインターフェースから切り離す方法
 - Wails アプリケーションの構成：`application.New`、`app.Window`から作成するウィンドウ、`app.Run`
+- 1つのレイアウトをウィンドウとスマートフォンの両方に適合させる方法
 - エージェントと同じように、ターミナルからアプリケーションを確認する方法
 
 ## FluidUI をインストールする
@@ -44,7 +46,7 @@ wails3 version
 ```
 
 [Windows]
-PowerShell で次を実行します。
+PowerShell では、次を実行します。
 
 ```powershell
 $env:Path = "$(go env GOPATH)\bin;$env:Path"
@@ -626,7 +628,7 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
 [Windows]
-PowerShell では、次を実行します。
+PowerShell で次を実行します。
 
 ```powershell
 $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
@@ -640,6 +642,62 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 @end
 
 これにより、すべてのウィジェットの一覧表示、クリック、入力、スクリーンショットの撮影、発生した内容の読み取りを行うツールを備えた [MCP](https://modelcontextprotocol.io) が `http://127.0.0.1:8765/mcp` で提供されます。アドレスを設定しない限り無効であり、ビルド済みアプリケーションでは提供自体ができません。
+
+### スマートフォンで実行する
+
+同じファイルがiPhoneとAndroidスマートフォンで動作します。ただし、画面の幅が狭いことと、スマートフォンにはアプリケーションの最初のウィンドウしか表示されないためStatsが表示されないことの2点が異なります。
+
+リストの幅は280ピクセルで、フォームが残りの領域を占めるため、スマートフォンではフォームの領域がほとんど残りません。代わりに、行を折り返せるようにします。`Basis`は各部分が希望する幅、`Grow`は残りの領域に対する各部分の配分、`Wrap`は収まらない部分を独立した行に移動します。幅の広いウィンドウでは、これまでどおりリストとフォームが横に並び、スマートフォンではリストがフォームの上に配置されます。`notes`関数を次の内容に置き換えてください。
+
+<!-- compile: phone -->
+```go
+func notes(store *data.Store[Note], rows fluidui.Ref[[]Note]) fluidui.Element {
+	current := fluidui.NewProperty(Note{})
+	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
+	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
+	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
+	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
+
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
+				current.Set(Note{ID: data.NewID()})
+			}),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
+		).Basis(fluidui.Px(280)).Grow(1).Gap(8).Padding(12),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+		fluidui.FormOf(current, store.Put,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
+			).Gap(8),
+		).BindVisible(editing).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+	).Wrap()
+}
+```
+
+4点を変更しました。リストの`.Width(fluidui.Px(280)).NoShrink()`を`.Basis(fluidui.Px(280)).Grow(1)`に変更し、テキストとフォームでは`.Grow(1)`を`.Basis(fluidui.Px(320)).Grow(2)`に置き換え、行の末尾に`.Wrap()`を指定しました。`wails3 dev`を実行してウィンドウの幅を狭くすると、フォームがリストの下に移動します。
+
+スマートフォンに配置するには、[スマートフォンとタブレット](/experimental/fluidui/mobile/#what-you-need)に記載されているものをインストールします。iPhoneの場合はMacにXcodeを、Androidの場合はNDKを含むAndroid SDKをインストールしてください。その後、プロジェクトで次を実行します。
+
+```bash
+# The iOS Simulator
+wails3 run --target ios/arm64
+# A connected Android phone, or the Android Emulator on a Mac with Apple silicon
+wails3 run --target android/arm64
+# The Android Emulator on a Linux or Windows PC, or an Intel Mac
+wails3 run --target android/amd64
+```
+
+各コマンドはアプリケーションをビルドし、インストールして起動します。ノートはスマートフォン上のアプリケーション専用ストレージに保存されます。
+
+@video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS SimulatorとAndroid Emulator上のノートアプリケーション：2件のノートを追加して開き、そのうち1件を削除する様子" width="1248" height="1320"}
+
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iPhoneとAndroidスマートフォン上のノートアプリケーション。フォームの上のリストに2件のノートがあり、フォームにはそのうち最初のノートが表示されている"}
+
+iPhoneでは、画面の空いている部分をタップしてキーボードを閉じます。Androidのキーボードには、そのためのキーがあります。`wails3 shot`とMCPアドレスはデスクトップ用であり、スマートフォン向けビルドにはどちらもありません。
 
 ### ビルドして引き渡す
 
@@ -661,6 +719,7 @@ wails3 package
 | `wails3 init` からの `invalid remote git URL` | 使用している `wails3` は `fluid-starter` を認識しないため、古いコピーです。`wails3 version` を確認してください |
 | `wails3` がヘルプを表示するだけで、何も実行しない | 同じく、そのコマンドを認識しない古いコピーです |
 | `pkg/data` に対する `no required module provides package` または `missing go.sum entry` | プロジェクト内で `go mod tidy` を実行してください。Go が提案する `go get` の行は、ここで必要なものではありません |
+| `wails3 run`からの`requires an Android NDK` | [スマートフォンとタブレット](/experimental/fluidui/mobile/#android-tools)の説明に従ってNDKをインストールし、`ANDROID_HOME`を設定する |
 | アプリケーションが起動を拒否し、レンダリングについてのメッセージが表示される | このコンピューターには、ツールキットが使用できる GPU がありません。`WAILS_FLUIDUI_SOFTWARE=1` を設定して一度実行してください |
 
 ## 次のステップ

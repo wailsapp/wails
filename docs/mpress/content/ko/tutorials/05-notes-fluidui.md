@@ -20,6 +20,7 @@ FluidUI는 선택해서 사용하는 실험적 기능입니다. 이 튜토리얼
 - 새로 만들기, 저장 및 삭제
 - SQL 없이 SQLite에 저장
 - 다른 사람에게 전달할 수 있도록 패키징된 애플리케이션
+- iPhone과 Android 휴대전화에서 실행되는 동일한 애플리케이션
 
 ## 배우게 될 내용
 
@@ -27,6 +28,7 @@ FluidUI는 선택해서 사용하는 실험적 기능입니다. 이 튜토리얼
 - 속성으로 상태를 위젯에 연결하는 방법
 - 액션을 사용해 느린 작업을 인터페이스와 분리하는 방법
 - Wails 애플리케이션의 구성 방식: `application.New`, `app.Window`에서 생성하는 창 및 `app.Run`
+- 하나의 레이아웃을 창과 휴대전화 모두에 맞추는 방법
 - 에이전트처럼 터미널에서 애플리케이션을 살펴보는 방법
 
 ## FluidUI 설치
@@ -44,7 +46,7 @@ wails3 version
 ```
 
 [Windows]
-PowerShell에서 다음을 실행하세요.
+PowerShell에서:
 
 ```powershell
 $env:Path = "$(go env GOPATH)\bin;$env:Path"
@@ -626,7 +628,7 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
 [Windows]
-PowerShell에서:
+PowerShell에서 다음을 실행하세요.
 
 ```powershell
 $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
@@ -640,6 +642,62 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 @end
 
 이렇게 하면 모든 위젯을 나열하고 클릭하고 입력하고 스크린샷을 찍고 발생한 일을 읽을 수 있는 도구와 함께 [MCP](https://modelcontextprotocol.io)가 `http://127.0.0.1:8765/mcp`에서 제공됩니다. 주소를 설정하지 않으면 비활성화되며, 빌드된 애플리케이션에서는 전혀 제공할 수 없습니다.
+
+### 휴대전화에서 실행하기
+
+동일한 파일이 iPhone과 Android 휴대전화에서 실행됩니다. 여기에는 두 가지 차이점이 있습니다. 화면이 좁고, 휴대전화에는 애플리케이션의 첫 번째 창만 표시되므로 Stats는 나타나지 않습니다.
+
+목록의 너비는 280픽셀이고 폼이 나머지 공간을 차지하므로, 휴대전화에서는 폼에 사용할 공간이 거의 남지 않습니다. 대신 행이 줄바꿈되도록 하세요. `Basis`은 각 부분이 원하는 너비이고, `Grow`는 남은 공간에서 해당 부분이 차지하는 비율이며, `Wrap`은 들어갈 공간이 없는 부분을 별도의 줄로 옮깁니다. 넓은 창에서는 이전과 마찬가지로 목록과 폼이 나란히 배치되고, 휴대전화에서는 목록이 폼 위로 이동합니다. `notes` 함수를 다음과 같이 바꾸세요:
+
+<!-- compile: phone -->
+```go
+func notes(store *data.Store[Note], rows fluidui.Ref[[]Note]) fluidui.Element {
+	current := fluidui.NewProperty(Note{})
+	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
+	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
+	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
+	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
+
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
+				current.Set(Note{ID: data.NewID()})
+			}),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
+		).Basis(fluidui.Px(280)).Grow(1).Gap(8).Padding(12),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+		fluidui.FormOf(current, store.Put,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
+			).Gap(8),
+		).BindVisible(editing).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+	).Wrap()
+}
+```
+
+네 가지가 변경되었습니다. 목록의 `.Width(fluidui.Px(280)).NoShrink()`은 이제 `.Basis(fluidui.Px(280)).Grow(1)`이고, 텍스트와 폼에서는 `.Grow(1)` 대신 `.Basis(fluidui.Px(320)).Grow(2)`을 사용하며, 행 끝에는 `.Wrap()`이 추가되었습니다. `wails3 dev`을 실행하고 창을 좁히면 폼이 목록 아래로 이동합니다.
+
+휴대전화에 설치하려면 [휴대전화 및 태블릿](/experimental/fluidui/mobile/#what-you-need)에 나열된 항목을 설치하세요. iPhone용으로는 Mac에 Xcode를 설치하고, Android용으로는 NDK가 포함된 Android SDK를 설치합니다. 그런 다음 프로젝트에서 다음을 실행하세요:
+
+```bash
+# The iOS Simulator
+wails3 run --target ios/arm64
+# A connected Android phone, or the Android Emulator on a Mac with Apple silicon
+wails3 run --target android/arm64
+# The Android Emulator on a Linux or Windows PC, or an Intel Mac
+wails3 run --target android/amd64
+```
+
+각 명령은 애플리케이션을 빌드하고 설치한 후 실행합니다. 메모는 휴대전화의 애플리케이션 전용 저장소에 보관됩니다.
+
+@video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS Simulator와 Android Emulator에서 실행되는 메모 애플리케이션: 메모 두 개를 추가하고 열어 본 후 하나를 삭제하는 모습" width="1248" height="1320"}
+
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iPhone과 Android 휴대전화에서 실행되는 메모 애플리케이션. 폼 위의 목록에 메모 두 개가 있고 폼에는 첫 번째 메모가 표시되어 있음"}
+
+iPhone에서는 화면의 빈 부분을 탭하여 키보드를 숨기세요. Android 키보드에는 이를 위한 키가 있습니다. `wails3 shot`과 MCP 주소는 데스크톱용이며, 휴대전화 빌드에는 둘 다 없습니다.
 
 ### 빌드하여 전달하기
 
@@ -661,6 +719,7 @@ wails3 package
 | `wails3 init`의 `invalid remote git URL` | 사용 중인 `wails3`이 `fluid-starter`을 알지 못하므로 이전 버전입니다. `wails3 version`을 확인하세요 |
 | `wails3`이 도움말을 출력하고 아무 작업도 하지 않음 | 명령을 알지 못하는 동일한 이전 버전입니다 |
 | `pkg/data`에 대한 `no required module provides package` 또는 `missing go.sum entry` | 프로젝트에서 `go mod tidy`을 실행하세요. Go가 제안하는 `go get` 줄은 여기서 필요한 명령이 아닙니다 |
+| `wails3 run`의 `requires an Android NDK` | [휴대전화 및 태블릿](/experimental/fluidui/mobile/#android-tools)에 나온 대로 NDK를 설치하고 `ANDROID_HOME`을 설정하세요 |
 | 애플리케이션이 시작을 거부하며 렌더링을 언급함 | 이 컴퓨터에는 툴킷에서 사용할 수 있는 GPU가 없습니다. 한 번 실행하려면 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요 |
 
 ## 다음 단계

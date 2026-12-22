@@ -43,6 +43,18 @@
       "updatedAt": "2026-12-21T21:48:24Z"
     },
     "a0004-title-01": {
+      "sourceHash": "1f7296697402f6caaa003ba2473dbceb5babfdd701eaa9a80e825432e287f427",
+      "targetHash": "36776d70012ffa558270a4aaa766820a8c8f23e1da43639caf99b7b81ebd26aa",
+      "machineHash": "36776d70012ffa558270a4aaa766820a8c8f23e1da43639caf99b7b81ebd26aa",
+      "machineText": "Android Emulator의 컴포넌트 갤러리: 대시보드를 스크롤할 수 있고, 어두운 테마가 켜져 있으며, 선택 도구로 차트를 열 수 있습니다",
+      "status": "machine-translated",
+      "sourcePreview": "The component gallery on the Android Emulator: the dashboard scrolls, the dark theme is turned on, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:15Z"
+    },
+    "a0005-title-01": {
       "sourceHash": "18fdd549b2ed367ac0c74cbec1214644728515b30edbcb78e7d322757a7c8359",
       "targetHash": "113ce17492d363d2ce1fa7b42130280d5d973a61c33678373127b1f38b5f912e",
       "machineHash": "113ce17492d363d2ce1fa7b42130280d5d973a61c33678373127b1f38b5f912e",
@@ -55,16 +67,16 @@
       "updatedAt": "2026-12-21T21:48:24Z"
     },
     "b0001-text-01": {
-      "sourceHash": "52b22413a90ca50f36b492d13e926aa3d7869dbb4b61310c6e00021c73f175d2",
-      "targetHash": "78f180a70f9fe792b79e9de7195a564e6dae501fa2f6b0faff490840737dd152",
-      "machineHash": "78f180a70f9fe792b79e9de7195a564e6dae501fa2f6b0faff490840737dd152",
-      "machineText": "동일한 `main.go`이 iPhone, iPad 또는 Android 기기에서 실행됩니다. iOS에서는 창을 Metal로 그리고 Android에서는 OpenGL ES로 그립니다. 코드를 변경할 필요가 없습니다. `app.Window.NewFluidUIWindow`로 연 창은 화면을 가득 채우며, 위젯은 마우스와 키보드뿐 아니라 터치 입력도 받습니다.",
+      "sourceHash": "afdc314c4d404e563bf7455a796966e767b23e0e5cd5f95cba3290a98022a9a0",
+      "targetHash": "67c55b02a9fcc6d3b372449c06bdfc579e204ac1fa8f3d117ec88eae22f10cfa",
+      "machineHash": "67c55b02a9fcc6d3b372449c06bdfc579e204ac1fa8f3d117ec88eae22f10cfa",
+      "machineText": "동일한 `main.go`가 iPhone, iPad 또는 Android 기기에서 실행됩니다. iOS에서는 창이 Metal로 렌더링되고 Android에서는 OpenGL ES로 렌더링됩니다. 코드에는 특정 플랫폼 전용 부분이 없습니다. `app.Window.NewFluidUIWindow`로 처음 여는 창은 화면을 가득 채우며, 위젯은 마우스와 키보드뿐 아니라 터치 입력도 받습니다. 넓은 창을 기준으로 만든 레이아웃은 휴대폰에서 줄바꿈이 필요할 수 있습니다. 방법은 [notes 튜토리얼](/tutorials/05-notes-fluidui/)의 마지막 단계에서 확인할 수 있습니다.",
       "status": "machine-translated",
       "sourcePreview": "The same `main.go` runs on an iPhone, an iPad or an Android device. On iOS the window draws with Met…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:48:24Z"
+      "updatedAt": "2026-12-22T06:54:39Z"
     },
     "b0002-heading-01": {
       "sourceHash": "77e0984d5008cddd7342c3d9865b283958413fa493ec300a1eafeb0e1c13c013",

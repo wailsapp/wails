@@ -43,6 +43,18 @@
       "updatedAt": "2026-12-21T21:47:31Z"
     },
     "a0004-title-01": {
+      "sourceHash": "1f7296697402f6caaa003ba2473dbceb5babfdd701eaa9a80e825432e287f427",
+      "targetHash": "5a333d1ab5ace033060596af9e5fad26e2f7747792564af9f41eeaf55126922a",
+      "machineHash": "5a333d1ab5ace033060596af9e5fad26e2f7747792564af9f41eeaf55126922a",
+      "machineText": "Android 模拟器中的组件库：仪表板可滚动，深色主题已启用，选择器打开图表",
+      "status": "machine-translated",
+      "sourcePreview": "The component gallery on the Android Emulator: the dashboard scrolls, the dark theme is turned on, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:12Z"
+    },
+    "a0005-title-01": {
       "sourceHash": "18fdd549b2ed367ac0c74cbec1214644728515b30edbcb78e7d322757a7c8359",
       "targetHash": "0006d696d8e1ec28a134667ab0b633e632f11501e4938a9c617ba7212e2e1bf3",
       "machineHash": "0006d696d8e1ec28a134667ab0b633e632f11501e4938a9c617ba7212e2e1bf3",
@@ -55,16 +67,16 @@
       "updatedAt": "2026-12-21T21:47:31Z"
     },
     "b0001-text-01": {
-      "sourceHash": "52b22413a90ca50f36b492d13e926aa3d7869dbb4b61310c6e00021c73f175d2",
-      "targetHash": "ddf9e6d2478a825e66769f07c6b4f5984e494533710fcbe26c7255f4f8479036",
-      "machineHash": "ddf9e6d2478a825e66769f07c6b4f5984e494533710fcbe26c7255f4f8479036",
-      "machineText": "同一个`main.go`可在 iPhone、iPad 或 Android 设备上运行。在 iOS 上，窗口使用 Metal 绘制；在 Android 上，则使用 OpenGL ES。你的代码无需任何更改。通过`app.Window.NewFluidUIWindow`打开的窗口会填满屏幕，并且组件除了支持鼠标和键盘外，也支持触控操作。",
+      "sourceHash": "afdc314c4d404e563bf7455a796966e767b23e0e5cd5f95cba3290a98022a9a0",
+      "targetHash": "b6ba1ecb92ad45e6799c40fe936939eed90e5b2e14382c9bfe49197a2adf39a0",
+      "machineHash": "b6ba1ecb92ad45e6799c40fe936939eed90e5b2e14382c9bfe49197a2adf39a0",
+      "machineText": "同一个`main.go`可在 iPhone、iPad 或 Android 设备上运行。在 iOS 上，窗口使用 Metal 绘制；在 Android 上，则使用 OpenGL ES。你的代码中没有任何内容是特定于某个平台的。通过`app.Window.NewFluidUIWindow`打开的第一个窗口会铺满屏幕，其中的控件既支持触控，也支持鼠标和键盘。为宽窗口设计的布局在手机上可能需要换行：[笔记教程](/tutorials/05-notes-fluidui/)的最后几个步骤展示了具体做法。",
       "status": "machine-translated",
       "sourcePreview": "The same `main.go` runs on an iPhone, an iPad or an Android device. On iOS the window draws with Met…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:31Z"
+      "updatedAt": "2026-12-22T06:54:38Z"
     },
     "b0002-heading-01": {
       "sourceHash": "77e0984d5008cddd7342c3d9865b283958413fa493ec300a1eafeb0e1c13c013",

@@ -30,6 +30,30 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
+    "a0006-title-01": {
+      "sourceHash": "0421cdb54960210c1cadd1a70e19ec6224c206abb8ecec9c1a2646a0cc8f7248",
+      "targetHash": "dff37bcc1875503d53c0000ef4ee47ee219155dc0f9dd6422039220231130864",
+      "machineHash": "dff37bcc1875503d53c0000ef4ee47ee219155dc0f9dd6422039220231130864",
+      "machineText": "iOS Simulator와 Android Emulator에서 실행되는 메모 애플리케이션: 메모 두 개를 추가하고 열어 본 후 하나를 삭제하는 모습",
+      "status": "machine-translated",
+      "sourcePreview": "The notes application on the iOS Simulator and the Android Emulator: two notes are added, opened and…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "a0007-alt-01": {
+      "sourceHash": "ca3f3ea183d03da1e3e083afb1e803f03543e2d662695f872627fbd29e728d5b",
+      "targetHash": "0240d4c4940803611e6f156ead0ec0621681f90eab3c5b58a27f48496e16d415",
+      "machineHash": "0240d4c4940803611e6f156ead0ec0621681f90eab3c5b58a27f48496e16d415",
+      "machineText": "iPhone과 Android 휴대전화에서 실행되는 메모 애플리케이션. 폼 위의 목록에 메모 두 개가 있고 폼에는 첫 번째 메모가 표시되어 있음",
+      "status": "machine-translated",
+      "sourcePreview": "The notes application on an iPhone and an Android phone, with two notes in the list above the form, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
     "b0001-text-01": {
       "sourceHash": "41035fd6c049fb1bde0b77d7dae3f8f522ecbdb0b505e5d76c1ce0ca8043a891",
       "targetHash": "21b7e9981a1e8a9079e832cb75dc2fa5e1399ca8a02944b54e77fd0f986f8329",
@@ -126,7 +150,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0009-heading-01": {
+    "b0009-text-01": {
+      "sourceHash": "cf63c858fb8d02f8b9470136fd233ce38929354bfe007f58c386541ed1a3305b",
+      "targetHash": "1f860e676ae32d64ae7c96966c4e0a5d3b80fbda50506052c8e1f1e9d3afd933",
+      "machineHash": "1f860e676ae32d64ae7c96966c4e0a5d3b80fbda50506052c8e1f1e9d3afd933",
+      "machineText": "iPhone과 Android 휴대전화에서 실행되는 동일한 애플리케이션",
+      "status": "machine-translated",
+      "sourcePreview": "The same application on an iPhone and an Android phone",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0010-heading-01": {
       "sourceHash": "1c1710e31c7cf7c4421ebf663e9209d95ec55b980e98f279320019664bbd157e",
       "targetHash": "b396b93c02a7292b926b6501b8fa71cb24878e717df163158c486c17c435fb3a",
       "machineHash": "b396b93c02a7292b926b6501b8fa71cb24878e717df163158c486c17c435fb3a",
@@ -138,7 +174,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0010-text-01": {
+    "b0011-text-01": {
       "sourceHash": "32adf3c0acafe0ba727999ff7e1594d9ddef7c276598be6e5c84345d6411415d",
       "targetHash": "ccbed5390ac6054466d741ef0e9a1e21d5fe8d12d5fa70f472ff81b70568a80a",
       "machineHash": "ccbed5390ac6054466d741ef0e9a1e21d5fe8d12d5fa70f472ff81b70568a80a",
@@ -150,7 +186,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0011-text-01": {
+    "b0012-text-01": {
       "sourceHash": "394f4f2b58e63acec46603aeae7af5efd320f95b83847c3e63394ca6e16e7be0",
       "targetHash": "d31ec02df2f3cd218451298b669150534cc5db980744e7dd926f0e9acdad2311",
       "machineHash": "d31ec02df2f3cd218451298b669150534cc5db980744e7dd926f0e9acdad2311",
@@ -162,7 +198,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0012-text-01": {
+    "b0013-text-01": {
       "sourceHash": "cbf476196af80c089f880e1f19cdee6cacd0e69d92cc59adb08429e1f7973534",
       "targetHash": "846264528f02b1124d42510b850e4b78cf5c895974163d76b0e37327bfdca56c",
       "machineHash": "846264528f02b1124d42510b850e4b78cf5c895974163d76b0e37327bfdca56c",
@@ -174,7 +210,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0013-text-01": {
+    "b0014-text-01": {
       "sourceHash": "c951ef44e4e2a518cd0506f104968e3ef274a0f86899e89fd483418bc262739a",
       "targetHash": "2ad6ffb940dc5e2a92d8349a4ace1a73317ea17b3688481adf32f2ae24c8452a",
       "machineHash": "2ad6ffb940dc5e2a92d8349a4ace1a73317ea17b3688481adf32f2ae24c8452a",
@@ -186,7 +222,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0014-text-01": {
+    "b0015-text-01": {
+      "sourceHash": "46d2d1a684d9a32c8d79988e0c07f969471108cc0bb9d24cbd617f2a39018647",
+      "targetHash": "303fa2340d531f7bb88ff2b8d7aa6e38db2cc2f3acb78dcce1c55e22ae091996",
+      "machineHash": "303fa2340d531f7bb88ff2b8d7aa6e38db2cc2f3acb78dcce1c55e22ae091996",
+      "machineText": "하나의 레이아웃을 창과 휴대전화 모두에 맞추는 방법",
+      "status": "machine-translated",
+      "sourcePreview": "How one layout fits both a window and a phone",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0016-text-01": {
       "sourceHash": "2ffcecbfbf09e0d9deefd4cf24e997726662a1aae11f8fe04dbb866a804b8404",
       "targetHash": "b536088e5ab1d6f530bcb97f20ac13437eab9bb16fab544fc6464737b0b36fd6",
       "machineHash": "b536088e5ab1d6f530bcb97f20ac13437eab9bb16fab544fc6464737b0b36fd6",
@@ -198,7 +246,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0015-heading-01": {
+    "b0017-heading-01": {
       "sourceHash": "8be8b0c902fc332118870c488d814cce9731cb16c74d5261d890e88b74f91480",
       "targetHash": "386625775a3e91538cb706a06c9d52a5a9e9c9b508c93d79acfdca2ea0a411cc",
       "machineHash": "386625775a3e91538cb706a06c9d52a5a9e9c9b508c93d79acfdca2ea0a411cc",
@@ -210,7 +258,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0016-text-01": {
+    "b0018-text-01": {
       "sourceHash": "1e5f85286d8171ef0fba7b0589c1d680647f1bf581d6504dce3338494ca24d13",
       "targetHash": "c71eeac5bd4a5e5c85e05b4138a72ecfa2592e42108c2ee3eb14cc6f823c04a3",
       "machineHash": "c71eeac5bd4a5e5c85e05b4138a72ecfa2592e42108c2ee3eb14cc6f823c04a3",
@@ -222,7 +270,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0017-text-01": {
+    "b0019-text-01": {
       "sourceHash": "ee5cbb15f487b8d3b20ddfa483000f9bae4f80dfcf5dd6958c5c80c519035763",
       "targetHash": "e861cd750767f1cfcf4d1e00e12da4af516a08fbf0d03c60476e1f8640eb12e6",
       "machineHash": "e861cd750767f1cfcf4d1e00e12da4af516a08fbf0d03c60476e1f8640eb12e6",
@@ -234,607 +282,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0018-text-01": {
-      "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "targetHash": "839ec283e74766df28ba5fa1685d2a8efbee6e15ab494ce3cdee79b8979460e2",
-      "machineHash": "839ec283e74766df28ba5fa1685d2a8efbee6e15ab494ce3cdee79b8979460e2",
-      "machineText": "PowerShell에서 다음을 실행하세요.",
-      "status": "machine-translated",
-      "sourcePreview": "In PowerShell:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0019-text-01": {
-      "sourceHash": "2f75b085eb26c8030a2a1ce61a2de7a19032f708c7a976f0efdc3e1b6786fd9a",
-      "targetHash": "47ab91d2886e1404c833081b1ed6c65b93c6ad914cbe902d11a2f0bf64b31006",
-      "machineHash": "47ab91d2886e1404c833081b1ed6c65b93c6ad914cbe902d11a2f0bf64b31006",
-      "machineText": "C 컴파일러와 GTK 4 및 WebKitGTK 6.0 개발 패키지도 필요합니다. Ubuntu 또는 Debian에서는 `sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev`을 사용하세요.",
-      "status": "machine-translated",
-      "sourcePreview": "You also need a C compiler and the GTK 4 and WebKitGTK 6.0 development packages. On Ubuntu or Debian…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
     "b0020-text-01": {
-      "sourceHash": "83c6bfdb79516df1eb55080b36cfa9b80a5a750be50e5aca5f5bfe3153a87342",
-      "targetHash": "2ee30f8fbf5ffb1c9167a67690e6afbeb696338a4df2446d4c097717bcce595a",
-      "machineHash": "2ee30f8fbf5ffb1c9167a67690e6afbeb696338a4df2446d4c097717bcce595a",
-      "machineText": "`wails3`에서 예상하지 못한 내용이 출력된다면, `PATH`에서 이전 `wails3`이 새 버전보다 앞에 있을 수 있습니다. `which -a wails3`(PowerShell에서는 `where.exe wails3`)을 실행하면 시도되는 순서대로 모든 사본이 표시됩니다.",
-      "status": "machine-translated",
-      "sourcePreview": "If `wails3` prints anything unexpected, an older `wails3` may be ahead of the new one on your `PATH`…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0021-text-01": {
-      "sourceHash": "6b20b22b49aca4be9f025becabd1f971365a40e04000a0ef96de4ffcc884e426",
-      "targetHash": "3a68958cb1beb28d48f0a8da78e4b5c00ab4ff2506414b4214c0ce8df0ff7f09",
-      "machineHash": "3a68958cb1beb28d48f0a8da78e4b5c00ab4ff2506414b4214c0ce8df0ff7f09",
-      "machineText": "사용하는 모든 터미널에서 `export WAILS_FLUIDUI_SOFTWARE=1`을 실행하지 않으면 애플리케이션이 중지되고 그 이유를 알려 줍니다. PowerShell에서는 `$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`을 실행하세요.",
-      "status": "machine-translated",
-      "sourcePreview": "Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0022-heading-01": {
-      "sourceHash": "566990c215276d6ba91013828d87f44145debc3a3e05f8c92c826260304e1455",
-      "targetHash": "b69ce66f16a9d2366fbecf758d7ff95e99670adca499ee4911ae8c3463214314",
-      "machineHash": "b69ce66f16a9d2366fbecf758d7ff95e99670adca499ee4911ae8c3463214314",
-      "machineText": "앱 빌드",
-      "status": "machine-translated",
-      "sourcePreview": "Build the app",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0023-heading-01": {
-      "sourceHash": "25c173f6ced6f99ec77add8c3bc15df61b51db04149b136bd84933cb4648ff7a",
-      "targetHash": "5620744bbd4d1165eb34e9c0447e1898f4678c280f0f514b3e19ead12700158b",
-      "machineHash": "5620744bbd4d1165eb34e9c0447e1898f4678c280f0f514b3e19ead12700158b",
-      "machineText": "프로젝트 만들기",
-      "status": "machine-translated",
-      "sourcePreview": "Create the project",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0024-text-01": {
-      "sourceHash": "56c4bf382baeb5b2a0b5c10f70267464d17f217d5047b40944ce9061c54d9107",
-      "targetHash": "356dfb470c0b66e380bcbb76c4439138afb054fae5289df1437994d466c90fa5",
-      "machineHash": "356dfb470c0b66e380bcbb76c4439138afb054fae5289df1437994d466c90fa5",
-      "machineText": "Go 템플릿을 이름으로 지정하세요. `-t`이 없으면 `wails3 init`에서 웹 프런트엔드를 만듭니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Ask for the Go template by name. With no `-t`, `wails3 init` makes a web frontend.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0025-text-01": {
-      "sourceHash": "8320454e939f0363f7b5cb41135bb7f979a2f6ca48ad09a1b8731232f1593968",
-      "targetHash": "bd8b9628f4161aede9acf49d9313d383c885296d8bda0625e826f355ba0560fe",
-      "machineHash": "bd8b9628f4161aede9acf49d9313d383c885296d8bda0625e826f355ba0560fe",
-      "machineText": "처음 실행할 때는 렌더러를 준비하고 툴킷을 컴파일하므로 1~2분 정도 걸립니다. 그러면 창이 열리고 이름을 묻습니다. 이름을 입력하고 **인사하기**를 누르세요.",
-      "status": "machine-translated",
-      "sourcePreview": "The first time, this prepares the renderer and compiles the toolkit, so it takes a minute or two. Th…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0026-text-01": {
-      "sourceHash": "0d1b7e7d9aed9361578282670afba4b6daeabb489135bbf27a14bf9f3b973ecd",
-      "targetHash": "4656b4b2241fd28aa46fff9b8de8b13be916171c19bca515e2c451bcfc3da71c",
-      "machineHash": "4656b4b2241fd28aa46fff9b8de8b13be916171c19bca515e2c451bcfc3da71c",
-      "machineText": "![시작용 애플리케이션](/assets/tutorials/notes-fluidui/hello.png)",
-      "status": "machine-translated",
-      "sourcePreview": "![The starter application](/assets/tutorials/notes-fluidui/hello.png)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0027-text-01": {
-      "sourceHash": "3e06ad4afcb98e4126b05cd55b3d65b39dc8afc22b9ebc5d4e20d0fdf93e18ca",
-      "targetHash": "a52511607a043b70498618bc84c98b17b02a1b5ab686cae8ef222aa8e7d18b6c",
-      "machineHash": "a52511607a043b70498618bc84c98b17b02a1b5ab686cae8ef222aa8e7d18b6c",
-      "machineText": "`wails3 dev`을 계속 실행해 두세요. `.go` 파일을 저장할 때마다 애플리케이션을 다시 빌드하고 시작합니다. 코드가 컴파일되지 않으면 터미널에 오류가 표시되며, 오류를 수정할 때까지 애플리케이션은 열린 상태로 유지됩니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Leave `wails3 dev` running. Each time you save a `.go` file it rebuilds and restarts the application…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0028-text-01": {
-      "sourceHash": "bd9b8bacddef9223b43bb9b9ded531341465f474f9aca02faefcfc4d09648329",
-      "targetHash": "a3b92420d605a3b2f9c55448a5d44c102a267523df6848a64e4b7281fecb612e",
-      "machineHash": "a3b92420d605a3b2f9c55448a5d44c102a267523df6848a64e4b7281fecb612e",
-      "machineText": "`main.go`을 여세요. 이 파일 하나가 애플리케이션 전체입니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Open `main.go`. That one file is the whole application.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0029-heading-01": {
-      "sourceHash": "c48489cc5935a7c4c2877760f676073f9d31a482ffc36dde3e620b6a119761f6",
-      "targetHash": "8eafbf7580b6a573c8142e6c340c1e4ce165f448cb5367cbd2d1fa7789917dfc",
-      "machineHash": "8eafbf7580b6a573c8142e6c340c1e4ce165f448cb5367cbd2d1fa7789917dfc",
-      "machineText": "메모 목록 표시",
-      "status": "machine-translated",
-      "sourcePreview": "Show a list of notes",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0030-text-01": {
-      "sourceHash": "94bd2d5c3110da6b413a82fac39c9ade027967a5e6f43728e168a2833382fd48",
-      "targetHash": "610d0c74edfd92b4dd778e4425b7ed4e41fda483fa4eaa2272e7a9fcc0d68f00",
-      "machineHash": "610d0c74edfd92b4dd778e4425b7ed4e41fda483fa4eaa2272e7a9fcc0d68f00",
-      "machineText": "`main.go`의 모든 내용을 다음 코드로 바꾸고 저장하세요.",
-      "status": "machine-translated",
-      "sourcePreview": "Replace everything in `main.go` with this, and save:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0031-text-01": {
-      "sourceHash": "98063ea099a64570ef7eb4d25f2081c49bb2eeab9cdb160a62f573aee90bb4ef",
-      "targetHash": "bd6655ac7d61325ca505e8aa5c1b6a4cbaed1cf7ba289b20b3a11306c601c384",
-      "machineHash": "bd6655ac7d61325ca505e8aa5c1b6a4cbaed1cf7ba289b20b3a11306c601c384",
-      "machineText": "![목록에 표시된 메모 세 개](/assets/tutorials/notes-fluidui/list.png)",
-      "status": "machine-translated",
-      "sourcePreview": "![Three notes in a list](/assets/tutorials/notes-fluidui/list.png)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0032-text-01": {
-      "sourceHash": "77a7cf734b1182448eacab273a192fcf56698e59960727a35c308f668b0a6a80",
-      "targetHash": "2ba225b338bf06ebaa0261bc265a2a6528eff3e6fa3312503c91ad7e43129df1",
-      "machineHash": "2ba225b338bf06ebaa0261bc265a2a6528eff3e6fa3312503c91ad7e43129df1",
-      "machineText": "모든 Wails 애플리케이션에서 동일하므로 `main`부터 살펴보겠습니다. `application.New`은 애플리케이션을 만듭니다. 애플리케이션은 이름, 메뉴, 대화 상자, 서비스 및 이벤트처럼 창의 콘텐츠가 아닌 모든 것을 소유합니다. `app.Window`에서는 창을 생성하며, `NewFluidUIWindow`은 제목과 크기를 지정해 창 하나를 요청합니다. `app.Run`는 애플리케이션을 시작하고 애플리케이션이 종료되면 반환합니다. macOS에서는 별도로 종료하도록 요청하지 않는 한 마지막 창을 닫아도 애플리케이션이 계속 실행되며, `Mac` 줄에서 종료를 요청합니다. Windows와 Linux에서는 자동으로 종료됩니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Start at `main`, because it is the same in every Wails application. `application.New` makes the appl…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0033-text-01": {
-      "sourceHash": "e70f5f5d5ac4c09643fc3af8cf29c8ac3badfd71aa96f20804d79c433a40a840",
-      "targetHash": "a984336297b380fbdcfcc72853886bc740337e75794eba039314c3c8f0984701",
-      "machineHash": "a984336297b380fbdcfcc72853886bc740337e75794eba039314c3c8f0984701",
-      "machineText": "`window.Content`은 창에 표시되는 내용입니다. 첫 프레임 전에 실행되어 창의 모든 콘텐츠를 반환하는 함수를 받습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`window.Content` is what the window shows. It takes your function, which runs before the first frame…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0034-text-01": {
-      "sourceHash": "98a83396a1067b3e8f401f1020b845d1c17b9777bf0d17b5735c76290dd30bdc",
-      "targetHash": "6819d75136a9409e95e9398a69fc92df048ac088d155a66ff14a2653bcf8562e",
-      "machineHash": "6819d75136a9409e95e9398a69fc92df048ac088d155a66ff14a2653bcf8562e",
-      "machineText": "`fluidui.Property`은 상태이며 어느 goroutine에서든 안전하게 사용할 수 있습니다. 모든 위젯은 `Element`입니다. 생성자 다음에 수정자를 연이어 호출하는 방식입니다. 레이아웃은 flexbox이므로 `FlexRow`는 자식 요소를 나란히 배치하고, `Grow(1)`은 남는 높이를 목록에 할당합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "A `fluidui.Property` is state, and it is safe to use from any goroutine. Every widget is an `Element…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0035-text-01": {
-      "sourceHash": "2b717a348fe8dda6edfa3d0764e68468b20e6a9fcbf071ea22056cbc4ad26d93",
-      "targetHash": "2b4221fbdf45d42f08fbf36a41648265b71ac549e14fd09af56c7258adf44cfd",
-      "machineHash": "2b4221fbdf45d42f08fbf36a41648265b71ac549e14fd09af56c7258adf44cfd",
-      "machineText": "`fluidui.List`은 메모마다 `Element`을 하나씩 그립니다. 화면에 보이는 행만 존재하므로 메모가 1만 개여도 한 화면 분량과 같은 비용만 듭니다. `Key`는 행을 식별하는 값을 지정합니다. 따라서 두 메모의 제목이 모두 \"Shopping\"이어도 서로 다른 두 메모로 유지됩니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`fluidui.List` draws one `Element` per note, and only the rows in view exist, so ten thousand notes …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0036-heading-01": {
-      "sourceHash": "0a8606ec5484a96e45ecf51b7fe81fe4e4882b9591fd9df99eda16131c846e8b",
-      "targetHash": "8e78d03cf0719288cf3f207744b8bf428e323a184b8e90c0bff22907901f2b81",
-      "machineHash": "8e78d03cf0719288cf3f207744b8bf428e323a184b8e90c0bff22907901f2b81",
-      "machineText": "양식에서 메모 편집",
-      "status": "machine-translated",
-      "sourcePreview": "Edit a note in a form",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0037-text-01": {
-      "sourceHash": "4a9ccecf2c65c4943227e25b93e24f8278fa9634282fe85baac65105dd4c7452",
-      "targetHash": "23632b8da277ca68fe90fc83c0a5fccb8444212b747dac0158440cce102efa84",
-      "machineHash": "23632b8da277ca68fe90fc83c0a5fccb8444212b747dac0158440cce102efa84",
-      "machineText": "`main.go`을 다시 바꾸세요. 다음 코드는 편집 중인 메모인 `current`과 해당 메모의 양식을 추가합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Replace `main.go` again. This adds `current`, the note being edited, and a form on it:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0038-text-01": {
-      "sourceHash": "0200a27657a0f7e0dda441ab8f9ae15603ce94f02170d400d358f890c8f47ddd",
-      "targetHash": "3aef079961e5ebd0d1e71df2d444c106a7fd76d77f6db0d33665dd8c9c5199f6",
-      "machineHash": "3aef079961e5ebd0d1e71df2d444c106a7fd76d77f6db0d33665dd8c9c5199f6",
-      "machineText": "두 번째 \"Shopping\" 행을 누르세요. 양식에 \"Bread\"가 표시됩니다. 내용을 바꾸고 **저장**을 누르면 행에도 변경 내용이 반영됩니다. 제목을 지우고 **저장**을 누르면 필드에 저장할 수 없는 이유가 표시됩니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Press the second \"Shopping\" row. The form shows \"Bread\". Change it and press **Save**, and the row f…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0039-text-01": {
-      "sourceHash": "ed837fca0d565db9798188040976aa5248e39e7051109934904d0d28ed103a25",
-      "targetHash": "09a860cc7ace336b7da6fe0884d2812970f9e0d19183904bbfb16219cc3cdbe5",
-      "machineHash": "09a860cc7ace336b7da6fe0884d2812970f9e0d19183904bbfb16219cc3cdbe5",
-      "machineText": "![양식에 열린 메모](/assets/tutorials/notes-fluidui/form.png)",
-      "status": "machine-translated",
-      "sourcePreview": "![A note open in the form](/assets/tutorials/notes-fluidui/form.png)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0040-text-01": {
-      "sourceHash": "965de594894fe64e8e20e67a8d15562a6a32d7446bab1b96e3638aa21bb61b86",
-      "targetHash": "4e9463af61e168dd8faa9fa3926d0ee73f0fa27bb9f9e9bd4521a7c8521e205d",
-      "machineHash": "4e9463af61e168dd8faa9fa3926d0ee73f0fa27bb9f9e9bd4521a7c8521e205d",
-      "machineText": "`Select`은 선택한 행을 `current`에 복사합니다. `current`은 초안입니다. 입력하는 내용에 따라 초안은 변경되지만, `save`이 실행되기 전까지 목록은 바뀌지 않습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`Select` copies the chosen row into `current`. `current` is a draft: what you type changes it, and t…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0041-text-01": {
-      "sourceHash": "5171761fb6759a49adb506c8e3b61646767653b28ae506012160c2c2606ec5c1",
-      "targetHash": "98e68757c58d9cd05f858ed2a7e34754f1e47bb853a0b45ec625fe7d7c71d0d3",
-      "machineHash": "98e68757c58d9cd05f858ed2a7e34754f1e47bb853a0b45ec625fe7d7c71d0d3",
-      "machineText": "`fluidui.FieldOf`은 구조체의 필드 하나를 컨트롤이 바인딩할 수 있는 형태로 제공합니다. 따라서 **제목**에 입력하면 `Title`은 변경되지만 `Body`은 그대로 유지됩니다. `BindValue`는 컨트롤을 양방향으로 연결합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`fluidui.FieldOf` presents one field of a struct as something a control can bind, so typing in **Tit…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0042-text-01": {
-      "sourceHash": "728486ddf533a7d4ff5bb0990003ff639eac3a304b2e619f232d4c7631b31013",
-      "targetHash": "66653e751152ccfedde26455413c085dc9be8a584e2dd7d9523e62957d37ecd3",
-      "machineHash": "66653e751152ccfedde26455413c085dc9be8a584e2dd7d9523e62957d37ecd3",
-      "machineText": "`fluidui.FormOf`은 `current`에 연결된 양식입니다. 유효성 검사에는 `Required`만 있으면 됩니다. 양식에서 마지막 기본 버튼을 누르면 제출되며, 한 줄 필드에서 Enter를 눌러도 마찬가지입니다. `save`은 바로 그 순간의 메모를 받습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`fluidui.FormOf` is a form on `current`. `Required` is all validation takes. The form's last default…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0043-heading-01": {
-      "sourceHash": "116090b185fdc07fc4c45a778f7724a8e15680299f856fb537002e34c16cbc9c",
-      "targetHash": "a37c2c9c3352fd77d3395e75431ac58fdd5251b970d5e74523aa22b11057ecf2",
-      "machineHash": "a37c2c9c3352fd77d3395e75431ac58fdd5251b970d5e74523aa22b11057ecf2",
-      "machineText": "새 메모 추가 및 삭제",
-      "status": "machine-translated",
-      "sourcePreview": "Add new and delete",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0044-text-01": {
-      "sourceHash": "ea17465b2d12de9b659bf6b1a58956e41ab06e6c660053abcd5789de28c9143f",
-      "targetHash": "397af97aaf802aa1cbe0035b2d2c20f243cde4b1f83dffd8eace5bb7d71b6fdf",
-      "machineHash": "397af97aaf802aa1cbe0035b2d2c20f243cde4b1f83dffd8eace5bb7d71b6fdf",
-      "machineText": "`main.go`을 한 번 더 바꾸세요.",
-      "status": "machine-translated",
-      "sourcePreview": "Replace `main.go` once more:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0045-text-01": {
-      "sourceHash": "2a3f84986c1135549cbe352382d942a0d71f52f5d1a00adbca9ffcbf501e207c",
-      "targetHash": "a8b3c0c6a66a2a1e451dbdcbcb82bec1bc74a113c5af37edc6f33e80cca407d3",
-      "machineHash": "a8b3c0c6a66a2a1e451dbdcbcb82bec1bc74a113c5af37edc6f33e80cca407d3",
-      "machineText": "**새 메모**를 누르고 내용을 입력한 뒤 저장하세요. 그런 다음 해당 메모를 선택하고 **삭제**를 누르세요.",
-      "status": "machine-translated",
-      "sourcePreview": "Press **New note**, fill it in and save it. Then select it and press **Delete**.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0046-text-01": {
-      "sourceHash": "7a07bbfd72d1c56ab7a7a4be057a945882bbb0dad81fe1da848121420d11d033",
-      "targetHash": "dbc1747883f4fc572c73ac44c1cd86c0114f254e0453baefc2e75f93227a071c",
-      "machineHash": "dbc1747883f4fc572c73ac44c1cd86c0114f254e0453baefc2e75f93227a071c",
-      "machineText": "![아무것도 선택되지 않은 애플리케이션](/assets/tutorials/notes-fluidui/actions.png)",
-      "status": "machine-translated",
-      "sourcePreview": "![The application with nothing selected](/assets/tutorials/notes-fluidui/actions.png)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0047-text-01": {
-      "sourceHash": "098c0c6fa2c17c161719eab0cc51d691687b0344ed82c27d5033501a78eeac30",
-      "targetHash": "278b97c278055ff40297b4e3d5e46fa939c5912b7d7cff5e574f083c425a5966",
-      "machineHash": "278b97c278055ff40297b4e3d5e46fa939c5912b7d7cff5e574f083c425a5966",
-      "machineText": "`fluidui.Computed`은 값을 파생하고 최신 상태로 유지합니다. 여기서는 양식과 안내 문구 중 무엇을 표시할지 결정합니다. 새 메모에는 ID가 즉시 할당되지만 아직 목록에는 없습니다. 어떤 행에도 없는 키를 가진 값을 사용하면 아무것도 선택되지 않기 때문입니다. 선택한 행을 삭제하면 `current`이 비워져 안내 문구가 다시 나타납니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`fluidui.Computed` derives a value and keeps it up to date. Here it decides whether you see the form…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0048-text-01": {
-      "sourceHash": "f9e5562608417ed3a85b46ec4c329939b74cf245ad8ab940048ff2349e3c4196",
-      "targetHash": "697306e11e0a00f653f247533a557ebf4211f9edbe431ffc614496b37605ce86",
-      "machineHash": "697306e11e0a00f653f247533a557ebf4211f9edbe431ffc614496b37605ce86",
-      "machineText": "액션은 UI 스레드 밖에서 한 번에 하나씩 순서대로 실행됩니다. 따라서 `save`과 `remove`은 잠금 없이 `rows`을 읽고 설정할 수 있으며, 실행 시간이 아무리 오래 걸려도 됩니다. `DoWith`과 `fluidui.With`는 버튼을 누른 순간의 메모를 **삭제**에 전달합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Actions run one at a time, in order and off the UI thread. That is why `save` and `remove` can read …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0049-text-01": {
-      "sourceHash": "b849e8787730439fb53133970a083064d729016ce216590426f8585443a910e3",
-      "targetHash": "1b04f23c9e8a83c6af150656aa3c211fdc6c5618ae1251eb6eb9b56a63340b6d",
-      "machineHash": "1b04f23c9e8a83c6af150656aa3c211fdc6c5618ae1251eb6eb9b56a63340b6d",
-      "machineText": "액션이 오류를 반환하면 애플리케이션에서 토스트로 표시합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "If an action returns an error, the application shows it in a toast.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0050-heading-01": {
-      "sourceHash": "4cd37762c26e8d729d304384af8e91acd21e6db187bda4dadf836408383d1256",
-      "targetHash": "6725edbbd7e0441d06afc54909e50d440e8b249b2badb7637be7ad09e1274997",
-      "machineHash": "6725edbbd7e0441d06afc54909e50d440e8b249b2badb7637be7ad09e1274997",
-      "machineText": "데이터베이스에 메모 저장",
-      "status": "machine-translated",
-      "sourcePreview": "Store the notes in a database",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0051-text-01": {
-      "sourceHash": "1c5def5e10fa484f12802ba779d091794f9d0178d24e1b14c3481ccfdeee3814",
-      "targetHash": "c2fa48687e51211a036b8fcc9b47bd9962a3da883328f4334d46b8530c5f3f78",
-      "machineHash": "c2fa48687e51211a036b8fcc9b47bd9962a3da883328f4334d46b8530c5f3f78",
-      "machineText": "애플리케이션을 닫으면 메모가 사라집니다. 이를 해결하려면 `main.go`을 다음 코드로 바꾸세요.",
-      "status": "machine-translated",
-      "sourcePreview": "Close the application and your notes are gone. Fix that by replacing `main.go` with this:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0052-text-01": {
-      "sourceHash": "b899ed49c600c17c42849751f3ec15f4a397c4f83e2e00bf26d860ad0d4f0ab0",
-      "targetHash": "3592aa47f8fa1aa492d27f6e62425598e211a6f8c729e121062e928284216573",
-      "machineHash": "3592aa47f8fa1aa492d27f6e62425598e211a6f8c729e121062e928284216573",
-      "machineText": "`pkg/data`은 새로 추가한 import이므로 `go.mod`에 해당 드라이버가 필요합니다. 같은 폴더에서 두 번째 터미널을 열고 다음 명령을 한 번 실행하세요.",
-      "status": "machine-translated",
-      "sourcePreview": "`pkg/data` is a new import, so `go.mod` needs its driver. In a second terminal, in the same folder, …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0053-text-01": {
-      "sourceHash": "ceca39891b1c25e5404aa7e201aaf3a6d4a56312bd294d0f714dea91dd563393",
-      "targetHash": "17de36ffe4a039238b67a39bb0527c1f4b45071838c3d16ed72b7602e080f999",
-      "machineHash": "17de36ffe4a039238b67a39bb0527c1f4b45071838c3d16ed72b7602e080f999",
-      "machineText": "`wails3 dev`은 `go.mod`의 변경을 감지해 다시 빌드합니다. 이전 `wails3`로 만든 프로젝트에서는 Go 파일만 감시하므로 `main.go`을 다시 저장하세요. 애플리케이션은 빈 목록으로 시작합니다. 메모를 추가하고 창을 닫은 뒤 다시 실행해도 메모가 그대로 남아 있습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`wails3 dev` sees `go.mod` change and rebuilds. In a project made with an older `wails3`, it only wa…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0054-text-01": {
-      "sourceHash": "f4b2d7dcd68e0aa989b3459330d7f66dd70257cd1aeed5a21ba2d26aea03ef7f",
-      "targetHash": "a6690ca1eb1d5c06ab042a09e0f590d43a78bc3be43dde96c0f4634b25d977f8",
-      "machineHash": "a6690ca1eb1d5c06ab042a09e0f590d43a78bc3be43dde96c0f4634b25d977f8",
-      "machineText": "이전 단계와 비교해 보세요. `save` 및 `remove`와 함께 샘플 데이터도 사라졌습니다. 구조체가 스키마 역할을 합니다. `data.Open`가 테이블을 만들거나 새 항목을 추가하므로 SQL은 없습니다. `store.Rows`는 다른 속성과 마찬가지로 바인딩되는 실시간 목록이므로 쓰기 작업이 발생할 때마다 목록이 갱신됩니다. `store.Put` 및 `store.Delete`의 형태는 `FormOf` 및 `With`가 받는 형태와 같으므로 그대로 연결할 수 있습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Compare this with the last step. `save` and `remove` are gone, and so is the sample data. The struct…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0055-text-01": {
-      "sourceHash": "eb4e70abeda5a7dfe9a60f3f3635df3fb0e52bccb34387c255249f99d60b7a10",
-      "targetHash": "768ecb30b8c4af93bb28d7bfca302b5b36f5c260036376b92924ea0a017ebffc",
-      "machineHash": "768ecb30b8c4af93bb28d7bfca302b5b36f5c260036376b92924ea0a017ebffc",
-      "machineText": "`data.OpenApp(\"notes\")`는 `data.db`을 애플리케이션 옆이 아니라 사용자 구성 폴더에 보관합니다. 애플리케이션이 쓰기 권한이 없는 위치에 있을 수도 있기 때문입니다. 순수 Go로 구현된 SQLite이므로 빌드에 C 라이브러리를 추가하지 않으며, `pkg/data`을 임포트하지 않는 프로젝트에는 포함되지 않습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`data.OpenApp(\"notes\")` keeps a `data.db` in your user config folder, not beside the application, wh…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0056-heading-01": {
-      "sourceHash": "d94ea3c74897a2c8e4e6bf2da440a04f642784f49f8fa9a6a8cadbb5cfd86c6e",
-      "targetHash": "7e45034b39dd3eb5117a7ad0a4b92ce0e4b865df90f4440924a6b1f934a5bc03",
-      "machineHash": "7e45034b39dd3eb5117a7ad0a4b92ce0e4b865df90f4440924a6b1f934a5bc03",
-      "machineText": "모양 변경하기",
-      "status": "machine-translated",
-      "sourcePreview": "Change how it looks",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0057-text-01": {
-      "sourceHash": "8f34c676025a23ece85d5db1e773098f9d084daa0af532a42bd9861397ac6eb7",
-      "targetHash": "cdb8846c55b53b42d6137a2048fa2749a009c6f7fc86c4995a427fafe1e0bfce",
-      "machineHash": "cdb8846c55b53b42d6137a2048fa2749a009c6f7fc86c4995a427fafe1e0bfce",
-      "machineText": "위젯 세트는 하나뿐입니다. 스킨은 위젯의 모양과 움직임만 바꾸며 동작은 절대 바꾸지 않습니다. 모양은 창이 아니라 콘텐츠에 속하므로 `window.Content`의 옵션입니다. 임포트에 `\"github.com/wailsapp/wails/v3/pkg/fluidui/skins\"`을 추가하고 `main`을 다음 내용으로 바꾸세요:",
-      "status": "machine-translated",
-      "sourcePreview": "There is one set of widgets. A skin changes how they look and move, never what they do. The look bel…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0058-text-01": {
-      "sourceHash": "c175d0f84f48dd7487a63e967aa5341067d3b90acf07f1b1c5c512d808fed1f0",
-      "targetHash": "3618e16f4b152372097f5def7b4427c162fc3064e0d8dcfcf32d4f5b698cb307",
-      "machineHash": "3618e16f4b152372097f5def7b4427c162fc3064e0d8dcfcf32d4f5b698cb307",
-      "machineText": "테마는 위젯을 교체하는 대신 동일한 위젯을 변경하므로 모든 컨트롤에 적용됩니다. 토큰의 철자가 틀리면 사용할 수 있는 이름과 함께 오류가 보고됩니다. 창은 시스템의 밝은 모드 또는 어두운 모드 설정을 따릅니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Every control follows, because a theme changes the same widgets rather than replacing them. A misspe…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0059-heading-01": {
-      "sourceHash": "2c1a7ca2e2a99fdfc059829ee7d8cf573c79a7b2afcab2b627f3409b4eafaf82",
-      "targetHash": "407bdd9043ce705079cee5098b7cdebd9f617483859765b1ccb8c4d491cd09f7",
-      "machineHash": "407bdd9043ce705079cee5098b7cdebd9f617483859765b1ccb8c4d491cd09f7",
-      "machineText": "두 번째 창 열기",
-      "status": "machine-translated",
-      "sourcePreview": "Open a second window",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0060-text-01": {
-      "sourceHash": "55f742d09774c61498f2eb9725e3c70ac7da166dd459ae3ade815d2037b43651",
-      "targetHash": "32156f17f6782ac012c956124f98f6df2f8a9a89e9d9dafe8644b66eda9ce2b2",
-      "machineHash": "32156f17f6782ac012c956124f98f6df2f8a9a89e9d9dafe8644b66eda9ce2b2",
-      "machineText": "두 번째 창은 두 번째 호출로 만듭니다. 이 창은 동일한 실시간 목록에서 노트 수를 가져와 표시하므로 저장할 때마다 갱신됩니다. 두 창에서 데이터베이스를 공유할 수 있도록 데이터베이스를 `main`으로 옮기고, `OnShutdown`에서 닫습니다. macOS에서는 애플리케이션이 종료될 때 `app.Run`가 반환되지 않으므로 `main`의 `defer`가 실행되지 않을 수 있습니다. `OnShutdown`가 실행될 때는 진행 중이던 저장 작업이 모두 완료된 상태입니다. `main.go`을 다음 내용으로 바꾸세요:",
-      "status": "machine-translated",
-      "sourcePreview": "A second window is a second call. This one shows how many notes there are, from the same live list, …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0061-text-01": {
-      "sourceHash": "6adc1a4583ed60d469a6466f18c46eeaf901edf5135331263264722ed9269940",
-      "targetHash": "b234a8c30509d605c9df1bcd9c1f27cc7457f69ff32e5bcda920dfc06c61b97d",
-      "machineHash": "b234a8c30509d605c9df1bcd9c1f27cc7457f69ff32e5bcda920dfc06c61b97d",
-      "machineText": "두 창 모두 화면 가운데 열리고 나중에 만든 창이 위에 표시되므로 Stats 창을 옆으로 옮기세요. 한 창에서 노트를 저장하면 다른 창의 개수가 바뀝니다. 각 창에는 자체 위젯이 있지만, 두 창에 바인딩된 값은 하나의 값입니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Both windows open in the middle of the screen, the last one made on top, so move Stats aside. Save a…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0062-text-01": {
-      "sourceHash": "4d62a208fbf9be3e992a86fc6dafdb9b5fb6f42957880f9e7a41172b5eeb8105",
-      "targetHash": "f3f9bbc467611757805699febf8c14932849a026e8f75c948ffab74b2b0af1c6",
-      "machineHash": "f3f9bbc467611757805699febf8c14932849a026e8f75c948ffab74b2b0af1c6",
-      "machineText": "`NewFluidUIWindow`은 언제든 작동하므로 버튼의 `Do`에서도 창을 열 수 있습니다. 이와 같은 작은 창에서는 `Width` 및 `Height` 대신 `SizeToContent: true`를 설정할 수 있으며, 표시하는 콘텐츠의 크기에 맞춰 열립니다. 지정한 `Width`는 고정되고 높이는 계산되므로, `fluidui.Text` 또는 `fluidui.NewTypography`의 텍스트는 `.Truncate()`이 한 줄로 제한하지 않는 한 해당 너비에서 줄바꿈됩니다. 반환값은 Wails 창이므로 `SetTitle`, `Close`을 비롯한 나머지 창 API를 사용할 수 있으며, `app.Window.GetByName(\"stats\")`으로 이 창을 찾을 수 있습니다. 옵션 이름은 웹 창과 동일하며 `MinWidth`, `X`, `Frameless`, `Mac` 등이 있습니다. `app.Window.NewWithOptions`을 사용하면 같은 애플리케이션에서 이러한 창과 웹 창을 함께 둘 수 있습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`NewFluidUIWindow` works at any time, so a button's `Do` can open a window too. Instead of a `Width`…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0063-text-01": {
-      "sourceHash": "791405ef4e04d22afc7d05d7d365eb97854a7074b9fdd4ec132724cb6e300005",
-      "targetHash": "bf2c733eae9686b6ad0a88719b3b1c97e21b7481543c498cfe0da925ff49f022",
-      "machineHash": "bf2c733eae9686b6ad0a88719b3b1c97e21b7481543c498cfe0da925ff49f022",
-      "machineText": "이 애플리케이션은 일반적인 Wails 애플리케이션이므로 Wails의 나머지 기능도 모두 사용할 수 있습니다. 메뉴는 `app.Menu.Set`에 넣고, Windows 및 Linux에서 메뉴를 표시하는 창에는 `UseApplicationMenu: true`을 사용합니다. 서비스는 `application.Options`에 넣고 이벤트는 `app.Event`을 통해 전달하며, 이 튜토리얼 시리즈의 다른 부분과 같은 방식입니다.",
-      "status": "machine-translated",
-      "sourcePreview": "This is a normal Wails application, so the rest of Wails is there too. A menu goes in `app.Menu.Set`…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0064-heading-01": {
-      "sourceHash": "62a54230773dc2ec013ad435e683b749990d2174db471170da18173587dc20f8",
-      "targetHash": "4cc95c7e72fbb1ad18030dc6b70987b956255948a71fa72b18e830463ea54e33",
-      "machineHash": "4cc95c7e72fbb1ad18030dc6b70987b956255948a71fa72b18e830463ea54e33",
-      "machineText": "터미널에서 살펴보기",
-      "status": "machine-translated",
-      "sourcePreview": "Look at it from the terminal",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0065-text-01": {
-      "sourceHash": "eb93ae4d1f79e40a1f9221d41d9bf6c92318207db90b79cfebfad4048fb9bd99",
-      "targetHash": "c4731abc49717965467f6d853131bc1028b4c9f49640a6d8ce84b66e07c804d6",
-      "machineHash": "c4731abc49717965467f6d853131bc1028b4c9f49640a6d8ce84b66e07c804d6",
-      "machineText": "Ctrl+C로 `wails3 dev`을 중지하세요. 에이전트는 다음과 같은 방법으로 작업을 확인하며, 여러분도 그렇게 할 수 있습니다:",
-      "status": "machine-translated",
-      "sourcePreview": "Stop `wails3 dev` with Ctrl+C. An agent checks its work this way, and so can you:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0066-text-01": {
-      "sourceHash": "1f782fd50bb89c54e0aaf48cf6e7ebf3dc2bfc5824c10dcc2a8a0682dd62d1e7",
-      "targetHash": "58b77aec4a4e2cb609b227028845f3ca23d3a5c4101715e63e8284f1d19ee4e9",
-      "machineHash": "58b77aec4a4e2cb609b227028845f3ca23d3a5c4101715e63e8284f1d19ee4e9",
-      "machineText": "`wails3 shot`은 프로젝트를 빌드하고 실행한 뒤, 첫 번째 창을 화면 밖의 창에 렌더링하고 중지합니다. 빌드 오류는 텍스트로 반환됩니다. `go doc`은 모든 위젯을 다루는 참고 자료입니다:",
-      "status": "machine-translated",
-      "sourcePreview": "`wails3 shot` builds and runs the project, draws its first window in a window off the screen and sto…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0067-text-01": {
-      "sourceHash": "62adb07f1aa20e2e0c50e2b24ee539a6e27432b36105259e49dd0b9d9209d169",
-      "targetHash": "32845f42bb75e35d3cf637742bdfda349effa335f8905db0075333864c092e6d",
-      "machineHash": "32845f42bb75e35d3cf637742bdfda349effa335f8905db0075333864c092e6d",
-      "machineText": "프로젝트의 `AGENTS.md`은 에이전트에게도 같은 내용을 알려 주므로, \"노트 아래에 단어 수를 추가해 줘\"와 같은 변경을 요청할 수 있습니다. 에이전트가 실행 중인 애플리케이션도 조작하게 하려면 주소를 지정해 시작하세요:",
-      "status": "machine-translated",
-      "sourcePreview": "The project's `AGENTS.md` teaches an agent the same things, so you can ask one for a change, such as…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
-    },
-    "b0068-text-01": {
       "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
       "targetHash": "7fa692d4e2a1f7b7a53068455ca5cf709099b679a6424264b7614ac13a3e32f9",
       "machineHash": "7fa692d4e2a1f7b7a53068455ca5cf709099b679a6424264b7614ac13a3e32f9",
@@ -846,7 +294,607 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
+    "b0021-text-01": {
+      "sourceHash": "2f75b085eb26c8030a2a1ce61a2de7a19032f708c7a976f0efdc3e1b6786fd9a",
+      "targetHash": "47ab91d2886e1404c833081b1ed6c65b93c6ad914cbe902d11a2f0bf64b31006",
+      "machineHash": "47ab91d2886e1404c833081b1ed6c65b93c6ad914cbe902d11a2f0bf64b31006",
+      "machineText": "C 컴파일러와 GTK 4 및 WebKitGTK 6.0 개발 패키지도 필요합니다. Ubuntu 또는 Debian에서는 `sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev`을 사용하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "You also need a C compiler and the GTK 4 and WebKitGTK 6.0 development packages. On Ubuntu or Debian…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0022-text-01": {
+      "sourceHash": "83c6bfdb79516df1eb55080b36cfa9b80a5a750be50e5aca5f5bfe3153a87342",
+      "targetHash": "2ee30f8fbf5ffb1c9167a67690e6afbeb696338a4df2446d4c097717bcce595a",
+      "machineHash": "2ee30f8fbf5ffb1c9167a67690e6afbeb696338a4df2446d4c097717bcce595a",
+      "machineText": "`wails3`에서 예상하지 못한 내용이 출력된다면, `PATH`에서 이전 `wails3`이 새 버전보다 앞에 있을 수 있습니다. `which -a wails3`(PowerShell에서는 `where.exe wails3`)을 실행하면 시도되는 순서대로 모든 사본이 표시됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "If `wails3` prints anything unexpected, an older `wails3` may be ahead of the new one on your `PATH`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0023-text-01": {
+      "sourceHash": "6b20b22b49aca4be9f025becabd1f971365a40e04000a0ef96de4ffcc884e426",
+      "targetHash": "3a68958cb1beb28d48f0a8da78e4b5c00ab4ff2506414b4214c0ce8df0ff7f09",
+      "machineHash": "3a68958cb1beb28d48f0a8da78e4b5c00ab4ff2506414b4214c0ce8df0ff7f09",
+      "machineText": "사용하는 모든 터미널에서 `export WAILS_FLUIDUI_SOFTWARE=1`을 실행하지 않으면 애플리케이션이 중지되고 그 이유를 알려 줍니다. PowerShell에서는 `$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0024-heading-01": {
+      "sourceHash": "566990c215276d6ba91013828d87f44145debc3a3e05f8c92c826260304e1455",
+      "targetHash": "b69ce66f16a9d2366fbecf758d7ff95e99670adca499ee4911ae8c3463214314",
+      "machineHash": "b69ce66f16a9d2366fbecf758d7ff95e99670adca499ee4911ae8c3463214314",
+      "machineText": "앱 빌드",
+      "status": "machine-translated",
+      "sourcePreview": "Build the app",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0025-heading-01": {
+      "sourceHash": "25c173f6ced6f99ec77add8c3bc15df61b51db04149b136bd84933cb4648ff7a",
+      "targetHash": "5620744bbd4d1165eb34e9c0447e1898f4678c280f0f514b3e19ead12700158b",
+      "machineHash": "5620744bbd4d1165eb34e9c0447e1898f4678c280f0f514b3e19ead12700158b",
+      "machineText": "프로젝트 만들기",
+      "status": "machine-translated",
+      "sourcePreview": "Create the project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0026-text-01": {
+      "sourceHash": "56c4bf382baeb5b2a0b5c10f70267464d17f217d5047b40944ce9061c54d9107",
+      "targetHash": "356dfb470c0b66e380bcbb76c4439138afb054fae5289df1437994d466c90fa5",
+      "machineHash": "356dfb470c0b66e380bcbb76c4439138afb054fae5289df1437994d466c90fa5",
+      "machineText": "Go 템플릿을 이름으로 지정하세요. `-t`이 없으면 `wails3 init`에서 웹 프런트엔드를 만듭니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Ask for the Go template by name. With no `-t`, `wails3 init` makes a web frontend.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0027-text-01": {
+      "sourceHash": "8320454e939f0363f7b5cb41135bb7f979a2f6ca48ad09a1b8731232f1593968",
+      "targetHash": "bd8b9628f4161aede9acf49d9313d383c885296d8bda0625e826f355ba0560fe",
+      "machineHash": "bd8b9628f4161aede9acf49d9313d383c885296d8bda0625e826f355ba0560fe",
+      "machineText": "처음 실행할 때는 렌더러를 준비하고 툴킷을 컴파일하므로 1~2분 정도 걸립니다. 그러면 창이 열리고 이름을 묻습니다. 이름을 입력하고 **인사하기**를 누르세요.",
+      "status": "machine-translated",
+      "sourcePreview": "The first time, this prepares the renderer and compiles the toolkit, so it takes a minute or two. Th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0028-text-01": {
+      "sourceHash": "0d1b7e7d9aed9361578282670afba4b6daeabb489135bbf27a14bf9f3b973ecd",
+      "targetHash": "4656b4b2241fd28aa46fff9b8de8b13be916171c19bca515e2c451bcfc3da71c",
+      "machineHash": "4656b4b2241fd28aa46fff9b8de8b13be916171c19bca515e2c451bcfc3da71c",
+      "machineText": "![시작용 애플리케이션](/assets/tutorials/notes-fluidui/hello.png)",
+      "status": "machine-translated",
+      "sourcePreview": "![The starter application](/assets/tutorials/notes-fluidui/hello.png)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0029-text-01": {
+      "sourceHash": "3e06ad4afcb98e4126b05cd55b3d65b39dc8afc22b9ebc5d4e20d0fdf93e18ca",
+      "targetHash": "a52511607a043b70498618bc84c98b17b02a1b5ab686cae8ef222aa8e7d18b6c",
+      "machineHash": "a52511607a043b70498618bc84c98b17b02a1b5ab686cae8ef222aa8e7d18b6c",
+      "machineText": "`wails3 dev`을 계속 실행해 두세요. `.go` 파일을 저장할 때마다 애플리케이션을 다시 빌드하고 시작합니다. 코드가 컴파일되지 않으면 터미널에 오류가 표시되며, 오류를 수정할 때까지 애플리케이션은 열린 상태로 유지됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Leave `wails3 dev` running. Each time you save a `.go` file it rebuilds and restarts the application…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0030-text-01": {
+      "sourceHash": "bd9b8bacddef9223b43bb9b9ded531341465f474f9aca02faefcfc4d09648329",
+      "targetHash": "a3b92420d605a3b2f9c55448a5d44c102a267523df6848a64e4b7281fecb612e",
+      "machineHash": "a3b92420d605a3b2f9c55448a5d44c102a267523df6848a64e4b7281fecb612e",
+      "machineText": "`main.go`을 여세요. 이 파일 하나가 애플리케이션 전체입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Open `main.go`. That one file is the whole application.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0031-heading-01": {
+      "sourceHash": "c48489cc5935a7c4c2877760f676073f9d31a482ffc36dde3e620b6a119761f6",
+      "targetHash": "8eafbf7580b6a573c8142e6c340c1e4ce165f448cb5367cbd2d1fa7789917dfc",
+      "machineHash": "8eafbf7580b6a573c8142e6c340c1e4ce165f448cb5367cbd2d1fa7789917dfc",
+      "machineText": "메모 목록 표시",
+      "status": "machine-translated",
+      "sourcePreview": "Show a list of notes",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0032-text-01": {
+      "sourceHash": "94bd2d5c3110da6b413a82fac39c9ade027967a5e6f43728e168a2833382fd48",
+      "targetHash": "610d0c74edfd92b4dd778e4425b7ed4e41fda483fa4eaa2272e7a9fcc0d68f00",
+      "machineHash": "610d0c74edfd92b4dd778e4425b7ed4e41fda483fa4eaa2272e7a9fcc0d68f00",
+      "machineText": "`main.go`의 모든 내용을 다음 코드로 바꾸고 저장하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Replace everything in `main.go` with this, and save:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0033-text-01": {
+      "sourceHash": "98063ea099a64570ef7eb4d25f2081c49bb2eeab9cdb160a62f573aee90bb4ef",
+      "targetHash": "bd6655ac7d61325ca505e8aa5c1b6a4cbaed1cf7ba289b20b3a11306c601c384",
+      "machineHash": "bd6655ac7d61325ca505e8aa5c1b6a4cbaed1cf7ba289b20b3a11306c601c384",
+      "machineText": "![목록에 표시된 메모 세 개](/assets/tutorials/notes-fluidui/list.png)",
+      "status": "machine-translated",
+      "sourcePreview": "![Three notes in a list](/assets/tutorials/notes-fluidui/list.png)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0034-text-01": {
+      "sourceHash": "77a7cf734b1182448eacab273a192fcf56698e59960727a35c308f668b0a6a80",
+      "targetHash": "2ba225b338bf06ebaa0261bc265a2a6528eff3e6fa3312503c91ad7e43129df1",
+      "machineHash": "2ba225b338bf06ebaa0261bc265a2a6528eff3e6fa3312503c91ad7e43129df1",
+      "machineText": "모든 Wails 애플리케이션에서 동일하므로 `main`부터 살펴보겠습니다. `application.New`은 애플리케이션을 만듭니다. 애플리케이션은 이름, 메뉴, 대화 상자, 서비스 및 이벤트처럼 창의 콘텐츠가 아닌 모든 것을 소유합니다. `app.Window`에서는 창을 생성하며, `NewFluidUIWindow`은 제목과 크기를 지정해 창 하나를 요청합니다. `app.Run`는 애플리케이션을 시작하고 애플리케이션이 종료되면 반환합니다. macOS에서는 별도로 종료하도록 요청하지 않는 한 마지막 창을 닫아도 애플리케이션이 계속 실행되며, `Mac` 줄에서 종료를 요청합니다. Windows와 Linux에서는 자동으로 종료됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Start at `main`, because it is the same in every Wails application. `application.New` makes the appl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0035-text-01": {
+      "sourceHash": "e70f5f5d5ac4c09643fc3af8cf29c8ac3badfd71aa96f20804d79c433a40a840",
+      "targetHash": "a984336297b380fbdcfcc72853886bc740337e75794eba039314c3c8f0984701",
+      "machineHash": "a984336297b380fbdcfcc72853886bc740337e75794eba039314c3c8f0984701",
+      "machineText": "`window.Content`은 창에 표시되는 내용입니다. 첫 프레임 전에 실행되어 창의 모든 콘텐츠를 반환하는 함수를 받습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`window.Content` is what the window shows. It takes your function, which runs before the first frame…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0036-text-01": {
+      "sourceHash": "98a83396a1067b3e8f401f1020b845d1c17b9777bf0d17b5735c76290dd30bdc",
+      "targetHash": "6819d75136a9409e95e9398a69fc92df048ac088d155a66ff14a2653bcf8562e",
+      "machineHash": "6819d75136a9409e95e9398a69fc92df048ac088d155a66ff14a2653bcf8562e",
+      "machineText": "`fluidui.Property`은 상태이며 어느 goroutine에서든 안전하게 사용할 수 있습니다. 모든 위젯은 `Element`입니다. 생성자 다음에 수정자를 연이어 호출하는 방식입니다. 레이아웃은 flexbox이므로 `FlexRow`는 자식 요소를 나란히 배치하고, `Grow(1)`은 남는 높이를 목록에 할당합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "A `fluidui.Property` is state, and it is safe to use from any goroutine. Every widget is an `Element…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0037-text-01": {
+      "sourceHash": "2b717a348fe8dda6edfa3d0764e68468b20e6a9fcbf071ea22056cbc4ad26d93",
+      "targetHash": "2b4221fbdf45d42f08fbf36a41648265b71ac549e14fd09af56c7258adf44cfd",
+      "machineHash": "2b4221fbdf45d42f08fbf36a41648265b71ac549e14fd09af56c7258adf44cfd",
+      "machineText": "`fluidui.List`은 메모마다 `Element`을 하나씩 그립니다. 화면에 보이는 행만 존재하므로 메모가 1만 개여도 한 화면 분량과 같은 비용만 듭니다. `Key`는 행을 식별하는 값을 지정합니다. 따라서 두 메모의 제목이 모두 \"Shopping\"이어도 서로 다른 두 메모로 유지됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.List` draws one `Element` per note, and only the rows in view exist, so ten thousand notes …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0038-heading-01": {
+      "sourceHash": "0a8606ec5484a96e45ecf51b7fe81fe4e4882b9591fd9df99eda16131c846e8b",
+      "targetHash": "8e78d03cf0719288cf3f207744b8bf428e323a184b8e90c0bff22907901f2b81",
+      "machineHash": "8e78d03cf0719288cf3f207744b8bf428e323a184b8e90c0bff22907901f2b81",
+      "machineText": "양식에서 메모 편집",
+      "status": "machine-translated",
+      "sourcePreview": "Edit a note in a form",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0039-text-01": {
+      "sourceHash": "4a9ccecf2c65c4943227e25b93e24f8278fa9634282fe85baac65105dd4c7452",
+      "targetHash": "23632b8da277ca68fe90fc83c0a5fccb8444212b747dac0158440cce102efa84",
+      "machineHash": "23632b8da277ca68fe90fc83c0a5fccb8444212b747dac0158440cce102efa84",
+      "machineText": "`main.go`을 다시 바꾸세요. 다음 코드는 편집 중인 메모인 `current`과 해당 메모의 양식을 추가합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Replace `main.go` again. This adds `current`, the note being edited, and a form on it:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0040-text-01": {
+      "sourceHash": "0200a27657a0f7e0dda441ab8f9ae15603ce94f02170d400d358f890c8f47ddd",
+      "targetHash": "3aef079961e5ebd0d1e71df2d444c106a7fd76d77f6db0d33665dd8c9c5199f6",
+      "machineHash": "3aef079961e5ebd0d1e71df2d444c106a7fd76d77f6db0d33665dd8c9c5199f6",
+      "machineText": "두 번째 \"Shopping\" 행을 누르세요. 양식에 \"Bread\"가 표시됩니다. 내용을 바꾸고 **저장**을 누르면 행에도 변경 내용이 반영됩니다. 제목을 지우고 **저장**을 누르면 필드에 저장할 수 없는 이유가 표시됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Press the second \"Shopping\" row. The form shows \"Bread\". Change it and press **Save**, and the row f…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0041-text-01": {
+      "sourceHash": "ed837fca0d565db9798188040976aa5248e39e7051109934904d0d28ed103a25",
+      "targetHash": "09a860cc7ace336b7da6fe0884d2812970f9e0d19183904bbfb16219cc3cdbe5",
+      "machineHash": "09a860cc7ace336b7da6fe0884d2812970f9e0d19183904bbfb16219cc3cdbe5",
+      "machineText": "![양식에 열린 메모](/assets/tutorials/notes-fluidui/form.png)",
+      "status": "machine-translated",
+      "sourcePreview": "![A note open in the form](/assets/tutorials/notes-fluidui/form.png)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0042-text-01": {
+      "sourceHash": "965de594894fe64e8e20e67a8d15562a6a32d7446bab1b96e3638aa21bb61b86",
+      "targetHash": "4e9463af61e168dd8faa9fa3926d0ee73f0fa27bb9f9e9bd4521a7c8521e205d",
+      "machineHash": "4e9463af61e168dd8faa9fa3926d0ee73f0fa27bb9f9e9bd4521a7c8521e205d",
+      "machineText": "`Select`은 선택한 행을 `current`에 복사합니다. `current`은 초안입니다. 입력하는 내용에 따라 초안은 변경되지만, `save`이 실행되기 전까지 목록은 바뀌지 않습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`Select` copies the chosen row into `current`. `current` is a draft: what you type changes it, and t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0043-text-01": {
+      "sourceHash": "5171761fb6759a49adb506c8e3b61646767653b28ae506012160c2c2606ec5c1",
+      "targetHash": "98e68757c58d9cd05f858ed2a7e34754f1e47bb853a0b45ec625fe7d7c71d0d3",
+      "machineHash": "98e68757c58d9cd05f858ed2a7e34754f1e47bb853a0b45ec625fe7d7c71d0d3",
+      "machineText": "`fluidui.FieldOf`은 구조체의 필드 하나를 컨트롤이 바인딩할 수 있는 형태로 제공합니다. 따라서 **제목**에 입력하면 `Title`은 변경되지만 `Body`은 그대로 유지됩니다. `BindValue`는 컨트롤을 양방향으로 연결합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.FieldOf` presents one field of a struct as something a control can bind, so typing in **Tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0044-text-01": {
+      "sourceHash": "728486ddf533a7d4ff5bb0990003ff639eac3a304b2e619f232d4c7631b31013",
+      "targetHash": "66653e751152ccfedde26455413c085dc9be8a584e2dd7d9523e62957d37ecd3",
+      "machineHash": "66653e751152ccfedde26455413c085dc9be8a584e2dd7d9523e62957d37ecd3",
+      "machineText": "`fluidui.FormOf`은 `current`에 연결된 양식입니다. 유효성 검사에는 `Required`만 있으면 됩니다. 양식에서 마지막 기본 버튼을 누르면 제출되며, 한 줄 필드에서 Enter를 눌러도 마찬가지입니다. `save`은 바로 그 순간의 메모를 받습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.FormOf` is a form on `current`. `Required` is all validation takes. The form's last default…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0045-heading-01": {
+      "sourceHash": "116090b185fdc07fc4c45a778f7724a8e15680299f856fb537002e34c16cbc9c",
+      "targetHash": "a37c2c9c3352fd77d3395e75431ac58fdd5251b970d5e74523aa22b11057ecf2",
+      "machineHash": "a37c2c9c3352fd77d3395e75431ac58fdd5251b970d5e74523aa22b11057ecf2",
+      "machineText": "새 메모 추가 및 삭제",
+      "status": "machine-translated",
+      "sourcePreview": "Add new and delete",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0046-text-01": {
+      "sourceHash": "ea17465b2d12de9b659bf6b1a58956e41ab06e6c660053abcd5789de28c9143f",
+      "targetHash": "397af97aaf802aa1cbe0035b2d2c20f243cde4b1f83dffd8eace5bb7d71b6fdf",
+      "machineHash": "397af97aaf802aa1cbe0035b2d2c20f243cde4b1f83dffd8eace5bb7d71b6fdf",
+      "machineText": "`main.go`을 한 번 더 바꾸세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Replace `main.go` once more:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0047-text-01": {
+      "sourceHash": "2a3f84986c1135549cbe352382d942a0d71f52f5d1a00adbca9ffcbf501e207c",
+      "targetHash": "a8b3c0c6a66a2a1e451dbdcbcb82bec1bc74a113c5af37edc6f33e80cca407d3",
+      "machineHash": "a8b3c0c6a66a2a1e451dbdcbcb82bec1bc74a113c5af37edc6f33e80cca407d3",
+      "machineText": "**새 메모**를 누르고 내용을 입력한 뒤 저장하세요. 그런 다음 해당 메모를 선택하고 **삭제**를 누르세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Press **New note**, fill it in and save it. Then select it and press **Delete**.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0048-text-01": {
+      "sourceHash": "7a07bbfd72d1c56ab7a7a4be057a945882bbb0dad81fe1da848121420d11d033",
+      "targetHash": "dbc1747883f4fc572c73ac44c1cd86c0114f254e0453baefc2e75f93227a071c",
+      "machineHash": "dbc1747883f4fc572c73ac44c1cd86c0114f254e0453baefc2e75f93227a071c",
+      "machineText": "![아무것도 선택되지 않은 애플리케이션](/assets/tutorials/notes-fluidui/actions.png)",
+      "status": "machine-translated",
+      "sourcePreview": "![The application with nothing selected](/assets/tutorials/notes-fluidui/actions.png)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "098c0c6fa2c17c161719eab0cc51d691687b0344ed82c27d5033501a78eeac30",
+      "targetHash": "278b97c278055ff40297b4e3d5e46fa939c5912b7d7cff5e574f083c425a5966",
+      "machineHash": "278b97c278055ff40297b4e3d5e46fa939c5912b7d7cff5e574f083c425a5966",
+      "machineText": "`fluidui.Computed`은 값을 파생하고 최신 상태로 유지합니다. 여기서는 양식과 안내 문구 중 무엇을 표시할지 결정합니다. 새 메모에는 ID가 즉시 할당되지만 아직 목록에는 없습니다. 어떤 행에도 없는 키를 가진 값을 사용하면 아무것도 선택되지 않기 때문입니다. 선택한 행을 삭제하면 `current`이 비워져 안내 문구가 다시 나타납니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.Computed` derives a value and keeps it up to date. Here it decides whether you see the form…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0050-text-01": {
+      "sourceHash": "f9e5562608417ed3a85b46ec4c329939b74cf245ad8ab940048ff2349e3c4196",
+      "targetHash": "697306e11e0a00f653f247533a557ebf4211f9edbe431ffc614496b37605ce86",
+      "machineHash": "697306e11e0a00f653f247533a557ebf4211f9edbe431ffc614496b37605ce86",
+      "machineText": "액션은 UI 스레드 밖에서 한 번에 하나씩 순서대로 실행됩니다. 따라서 `save`과 `remove`은 잠금 없이 `rows`을 읽고 설정할 수 있으며, 실행 시간이 아무리 오래 걸려도 됩니다. `DoWith`과 `fluidui.With`는 버튼을 누른 순간의 메모를 **삭제**에 전달합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Actions run one at a time, in order and off the UI thread. That is why `save` and `remove` can read …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0051-text-01": {
+      "sourceHash": "b849e8787730439fb53133970a083064d729016ce216590426f8585443a910e3",
+      "targetHash": "1b04f23c9e8a83c6af150656aa3c211fdc6c5618ae1251eb6eb9b56a63340b6d",
+      "machineHash": "1b04f23c9e8a83c6af150656aa3c211fdc6c5618ae1251eb6eb9b56a63340b6d",
+      "machineText": "액션이 오류를 반환하면 애플리케이션에서 토스트로 표시합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "If an action returns an error, the application shows it in a toast.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0052-heading-01": {
+      "sourceHash": "4cd37762c26e8d729d304384af8e91acd21e6db187bda4dadf836408383d1256",
+      "targetHash": "6725edbbd7e0441d06afc54909e50d440e8b249b2badb7637be7ad09e1274997",
+      "machineHash": "6725edbbd7e0441d06afc54909e50d440e8b249b2badb7637be7ad09e1274997",
+      "machineText": "데이터베이스에 메모 저장",
+      "status": "machine-translated",
+      "sourcePreview": "Store the notes in a database",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0053-text-01": {
+      "sourceHash": "1c5def5e10fa484f12802ba779d091794f9d0178d24e1b14c3481ccfdeee3814",
+      "targetHash": "c2fa48687e51211a036b8fcc9b47bd9962a3da883328f4334d46b8530c5f3f78",
+      "machineHash": "c2fa48687e51211a036b8fcc9b47bd9962a3da883328f4334d46b8530c5f3f78",
+      "machineText": "애플리케이션을 닫으면 메모가 사라집니다. 이를 해결하려면 `main.go`을 다음 코드로 바꾸세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Close the application and your notes are gone. Fix that by replacing `main.go` with this:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0054-text-01": {
+      "sourceHash": "b899ed49c600c17c42849751f3ec15f4a397c4f83e2e00bf26d860ad0d4f0ab0",
+      "targetHash": "3592aa47f8fa1aa492d27f6e62425598e211a6f8c729e121062e928284216573",
+      "machineHash": "3592aa47f8fa1aa492d27f6e62425598e211a6f8c729e121062e928284216573",
+      "machineText": "`pkg/data`은 새로 추가한 import이므로 `go.mod`에 해당 드라이버가 필요합니다. 같은 폴더에서 두 번째 터미널을 열고 다음 명령을 한 번 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "`pkg/data` is a new import, so `go.mod` needs its driver. In a second terminal, in the same folder, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0055-text-01": {
+      "sourceHash": "ceca39891b1c25e5404aa7e201aaf3a6d4a56312bd294d0f714dea91dd563393",
+      "targetHash": "17de36ffe4a039238b67a39bb0527c1f4b45071838c3d16ed72b7602e080f999",
+      "machineHash": "17de36ffe4a039238b67a39bb0527c1f4b45071838c3d16ed72b7602e080f999",
+      "machineText": "`wails3 dev`은 `go.mod`의 변경을 감지해 다시 빌드합니다. 이전 `wails3`로 만든 프로젝트에서는 Go 파일만 감시하므로 `main.go`을 다시 저장하세요. 애플리케이션은 빈 목록으로 시작합니다. 메모를 추가하고 창을 닫은 뒤 다시 실행해도 메모가 그대로 남아 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`wails3 dev` sees `go.mod` change and rebuilds. In a project made with an older `wails3`, it only wa…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0056-text-01": {
+      "sourceHash": "f4b2d7dcd68e0aa989b3459330d7f66dd70257cd1aeed5a21ba2d26aea03ef7f",
+      "targetHash": "a6690ca1eb1d5c06ab042a09e0f590d43a78bc3be43dde96c0f4634b25d977f8",
+      "machineHash": "a6690ca1eb1d5c06ab042a09e0f590d43a78bc3be43dde96c0f4634b25d977f8",
+      "machineText": "이전 단계와 비교해 보세요. `save` 및 `remove`와 함께 샘플 데이터도 사라졌습니다. 구조체가 스키마 역할을 합니다. `data.Open`가 테이블을 만들거나 새 항목을 추가하므로 SQL은 없습니다. `store.Rows`는 다른 속성과 마찬가지로 바인딩되는 실시간 목록이므로 쓰기 작업이 발생할 때마다 목록이 갱신됩니다. `store.Put` 및 `store.Delete`의 형태는 `FormOf` 및 `With`가 받는 형태와 같으므로 그대로 연결할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Compare this with the last step. `save` and `remove` are gone, and so is the sample data. The struct…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0057-text-01": {
+      "sourceHash": "eb4e70abeda5a7dfe9a60f3f3635df3fb0e52bccb34387c255249f99d60b7a10",
+      "targetHash": "768ecb30b8c4af93bb28d7bfca302b5b36f5c260036376b92924ea0a017ebffc",
+      "machineHash": "768ecb30b8c4af93bb28d7bfca302b5b36f5c260036376b92924ea0a017ebffc",
+      "machineText": "`data.OpenApp(\"notes\")`는 `data.db`을 애플리케이션 옆이 아니라 사용자 구성 폴더에 보관합니다. 애플리케이션이 쓰기 권한이 없는 위치에 있을 수도 있기 때문입니다. 순수 Go로 구현된 SQLite이므로 빌드에 C 라이브러리를 추가하지 않으며, `pkg/data`을 임포트하지 않는 프로젝트에는 포함되지 않습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`data.OpenApp(\"notes\")` keeps a `data.db` in your user config folder, not beside the application, wh…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0058-heading-01": {
+      "sourceHash": "d94ea3c74897a2c8e4e6bf2da440a04f642784f49f8fa9a6a8cadbb5cfd86c6e",
+      "targetHash": "7e45034b39dd3eb5117a7ad0a4b92ce0e4b865df90f4440924a6b1f934a5bc03",
+      "machineHash": "7e45034b39dd3eb5117a7ad0a4b92ce0e4b865df90f4440924a6b1f934a5bc03",
+      "machineText": "모양 변경하기",
+      "status": "machine-translated",
+      "sourcePreview": "Change how it looks",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0059-text-01": {
+      "sourceHash": "8f34c676025a23ece85d5db1e773098f9d084daa0af532a42bd9861397ac6eb7",
+      "targetHash": "cdb8846c55b53b42d6137a2048fa2749a009c6f7fc86c4995a427fafe1e0bfce",
+      "machineHash": "cdb8846c55b53b42d6137a2048fa2749a009c6f7fc86c4995a427fafe1e0bfce",
+      "machineText": "위젯 세트는 하나뿐입니다. 스킨은 위젯의 모양과 움직임만 바꾸며 동작은 절대 바꾸지 않습니다. 모양은 창이 아니라 콘텐츠에 속하므로 `window.Content`의 옵션입니다. 임포트에 `\"github.com/wailsapp/wails/v3/pkg/fluidui/skins\"`을 추가하고 `main`을 다음 내용으로 바꾸세요:",
+      "status": "machine-translated",
+      "sourcePreview": "There is one set of widgets. A skin changes how they look and move, never what they do. The look bel…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0060-text-01": {
+      "sourceHash": "c175d0f84f48dd7487a63e967aa5341067d3b90acf07f1b1c5c512d808fed1f0",
+      "targetHash": "3618e16f4b152372097f5def7b4427c162fc3064e0d8dcfcf32d4f5b698cb307",
+      "machineHash": "3618e16f4b152372097f5def7b4427c162fc3064e0d8dcfcf32d4f5b698cb307",
+      "machineText": "테마는 위젯을 교체하는 대신 동일한 위젯을 변경하므로 모든 컨트롤에 적용됩니다. 토큰의 철자가 틀리면 사용할 수 있는 이름과 함께 오류가 보고됩니다. 창은 시스템의 밝은 모드 또는 어두운 모드 설정을 따릅니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Every control follows, because a theme changes the same widgets rather than replacing them. A misspe…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0061-heading-01": {
+      "sourceHash": "2c1a7ca2e2a99fdfc059829ee7d8cf573c79a7b2afcab2b627f3409b4eafaf82",
+      "targetHash": "407bdd9043ce705079cee5098b7cdebd9f617483859765b1ccb8c4d491cd09f7",
+      "machineHash": "407bdd9043ce705079cee5098b7cdebd9f617483859765b1ccb8c4d491cd09f7",
+      "machineText": "두 번째 창 열기",
+      "status": "machine-translated",
+      "sourcePreview": "Open a second window",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0062-text-01": {
+      "sourceHash": "55f742d09774c61498f2eb9725e3c70ac7da166dd459ae3ade815d2037b43651",
+      "targetHash": "32156f17f6782ac012c956124f98f6df2f8a9a89e9d9dafe8644b66eda9ce2b2",
+      "machineHash": "32156f17f6782ac012c956124f98f6df2f8a9a89e9d9dafe8644b66eda9ce2b2",
+      "machineText": "두 번째 창은 두 번째 호출로 만듭니다. 이 창은 동일한 실시간 목록에서 노트 수를 가져와 표시하므로 저장할 때마다 갱신됩니다. 두 창에서 데이터베이스를 공유할 수 있도록 데이터베이스를 `main`으로 옮기고, `OnShutdown`에서 닫습니다. macOS에서는 애플리케이션이 종료될 때 `app.Run`가 반환되지 않으므로 `main`의 `defer`가 실행되지 않을 수 있습니다. `OnShutdown`가 실행될 때는 진행 중이던 저장 작업이 모두 완료된 상태입니다. `main.go`을 다음 내용으로 바꾸세요:",
+      "status": "machine-translated",
+      "sourcePreview": "A second window is a second call. This one shows how many notes there are, from the same live list, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0063-text-01": {
+      "sourceHash": "6adc1a4583ed60d469a6466f18c46eeaf901edf5135331263264722ed9269940",
+      "targetHash": "b234a8c30509d605c9df1bcd9c1f27cc7457f69ff32e5bcda920dfc06c61b97d",
+      "machineHash": "b234a8c30509d605c9df1bcd9c1f27cc7457f69ff32e5bcda920dfc06c61b97d",
+      "machineText": "두 창 모두 화면 가운데 열리고 나중에 만든 창이 위에 표시되므로 Stats 창을 옆으로 옮기세요. 한 창에서 노트를 저장하면 다른 창의 개수가 바뀝니다. 각 창에는 자체 위젯이 있지만, 두 창에 바인딩된 값은 하나의 값입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Both windows open in the middle of the screen, the last one made on top, so move Stats aside. Save a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0064-text-01": {
+      "sourceHash": "4d62a208fbf9be3e992a86fc6dafdb9b5fb6f42957880f9e7a41172b5eeb8105",
+      "targetHash": "f3f9bbc467611757805699febf8c14932849a026e8f75c948ffab74b2b0af1c6",
+      "machineHash": "f3f9bbc467611757805699febf8c14932849a026e8f75c948ffab74b2b0af1c6",
+      "machineText": "`NewFluidUIWindow`은 언제든 작동하므로 버튼의 `Do`에서도 창을 열 수 있습니다. 이와 같은 작은 창에서는 `Width` 및 `Height` 대신 `SizeToContent: true`를 설정할 수 있으며, 표시하는 콘텐츠의 크기에 맞춰 열립니다. 지정한 `Width`는 고정되고 높이는 계산되므로, `fluidui.Text` 또는 `fluidui.NewTypography`의 텍스트는 `.Truncate()`이 한 줄로 제한하지 않는 한 해당 너비에서 줄바꿈됩니다. 반환값은 Wails 창이므로 `SetTitle`, `Close`을 비롯한 나머지 창 API를 사용할 수 있으며, `app.Window.GetByName(\"stats\")`으로 이 창을 찾을 수 있습니다. 옵션 이름은 웹 창과 동일하며 `MinWidth`, `X`, `Frameless`, `Mac` 등이 있습니다. `app.Window.NewWithOptions`을 사용하면 같은 애플리케이션에서 이러한 창과 웹 창을 함께 둘 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`NewFluidUIWindow` works at any time, so a button's `Do` can open a window too. Instead of a `Width`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0065-text-01": {
+      "sourceHash": "791405ef4e04d22afc7d05d7d365eb97854a7074b9fdd4ec132724cb6e300005",
+      "targetHash": "bf2c733eae9686b6ad0a88719b3b1c97e21b7481543c498cfe0da925ff49f022",
+      "machineHash": "bf2c733eae9686b6ad0a88719b3b1c97e21b7481543c498cfe0da925ff49f022",
+      "machineText": "이 애플리케이션은 일반적인 Wails 애플리케이션이므로 Wails의 나머지 기능도 모두 사용할 수 있습니다. 메뉴는 `app.Menu.Set`에 넣고, Windows 및 Linux에서 메뉴를 표시하는 창에는 `UseApplicationMenu: true`을 사용합니다. 서비스는 `application.Options`에 넣고 이벤트는 `app.Event`을 통해 전달하며, 이 튜토리얼 시리즈의 다른 부분과 같은 방식입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is a normal Wails application, so the rest of Wails is there too. A menu goes in `app.Menu.Set`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0066-heading-01": {
+      "sourceHash": "62a54230773dc2ec013ad435e683b749990d2174db471170da18173587dc20f8",
+      "targetHash": "4cc95c7e72fbb1ad18030dc6b70987b956255948a71fa72b18e830463ea54e33",
+      "machineHash": "4cc95c7e72fbb1ad18030dc6b70987b956255948a71fa72b18e830463ea54e33",
+      "machineText": "터미널에서 살펴보기",
+      "status": "machine-translated",
+      "sourcePreview": "Look at it from the terminal",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0067-text-01": {
+      "sourceHash": "eb93ae4d1f79e40a1f9221d41d9bf6c92318207db90b79cfebfad4048fb9bd99",
+      "targetHash": "c4731abc49717965467f6d853131bc1028b4c9f49640a6d8ce84b66e07c804d6",
+      "machineHash": "c4731abc49717965467f6d853131bc1028b4c9f49640a6d8ce84b66e07c804d6",
+      "machineText": "Ctrl+C로 `wails3 dev`을 중지하세요. 에이전트는 다음과 같은 방법으로 작업을 확인하며, 여러분도 그렇게 할 수 있습니다:",
+      "status": "machine-translated",
+      "sourcePreview": "Stop `wails3 dev` with Ctrl+C. An agent checks its work this way, and so can you:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0068-text-01": {
+      "sourceHash": "1f782fd50bb89c54e0aaf48cf6e7ebf3dc2bfc5824c10dcc2a8a0682dd62d1e7",
+      "targetHash": "58b77aec4a4e2cb609b227028845f3ca23d3a5c4101715e63e8284f1d19ee4e9",
+      "machineHash": "58b77aec4a4e2cb609b227028845f3ca23d3a5c4101715e63e8284f1d19ee4e9",
+      "machineText": "`wails3 shot`은 프로젝트를 빌드하고 실행한 뒤, 첫 번째 창을 화면 밖의 창에 렌더링하고 중지합니다. 빌드 오류는 텍스트로 반환됩니다. `go doc`은 모든 위젯을 다루는 참고 자료입니다:",
+      "status": "machine-translated",
+      "sourcePreview": "`wails3 shot` builds and runs the project, draws its first window in a window off the screen and sto…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
     "b0069-text-01": {
+      "sourceHash": "62adb07f1aa20e2e0c50e2b24ee539a6e27432b36105259e49dd0b9d9209d169",
+      "targetHash": "32845f42bb75e35d3cf637742bdfda349effa335f8905db0075333864c092e6d",
+      "machineHash": "32845f42bb75e35d3cf637742bdfda349effa335f8905db0075333864c092e6d",
+      "machineText": "프로젝트의 `AGENTS.md`은 에이전트에게도 같은 내용을 알려 주므로, \"노트 아래에 단어 수를 추가해 줘\"와 같은 변경을 요청할 수 있습니다. 에이전트가 실행 중인 애플리케이션도 조작하게 하려면 주소를 지정해 시작하세요:",
+      "status": "machine-translated",
+      "sourcePreview": "The project's `AGENTS.md` teaches an agent the same things, so you can ask one for a change, such as…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0070-text-01": {
+      "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
+      "targetHash": "839ec283e74766df28ba5fa1685d2a8efbee6e15ab494ce3cdee79b8979460e2",
+      "machineHash": "839ec283e74766df28ba5fa1685d2a8efbee6e15ab494ce3cdee79b8979460e2",
+      "machineText": "PowerShell에서 다음을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "In PowerShell:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:38:01Z"
+    },
+    "b0071-text-01": {
       "sourceHash": "c36999bf23212d9969905c40a550140689e71850cdeee3816a4a336fa7d8217c",
       "targetHash": "b575ec08a8fdd30dc4364b68e349ed1a89c1334c8f7256643b40a4540578f282",
       "machineHash": "b575ec08a8fdd30dc4364b68e349ed1a89c1334c8f7256643b40a4540578f282",
@@ -858,7 +906,91 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0070-heading-01": {
+    "b0072-heading-01": {
+      "sourceHash": "d568f7d16bda9768ba6d27900e428dd6d95aa7f7ace4757e65d91d51db181f4f",
+      "targetHash": "4b50f039b300a110ee55d70035512412ec77c073e0f9c479b6cf26b9a0cba409",
+      "machineHash": "4b50f039b300a110ee55d70035512412ec77c073e0f9c479b6cf26b9a0cba409",
+      "machineText": "휴대전화에서 실행하기",
+      "status": "machine-translated",
+      "sourcePreview": "Run it on a phone",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0073-text-01": {
+      "sourceHash": "75582314ea4a94e06c8bed0e4283125dfff1eec2c4d63f2aea0da27fba6160ce",
+      "targetHash": "df5bd14d55bf04eb5631b9dd43508da34479f95a3ea19e660e0e3fc13bf2ac87",
+      "machineHash": "df5bd14d55bf04eb5631b9dd43508da34479f95a3ea19e660e0e3fc13bf2ac87",
+      "machineText": "동일한 파일이 iPhone과 Android 휴대전화에서 실행됩니다. 여기에는 두 가지 차이점이 있습니다. 화면이 좁고, 휴대전화에는 애플리케이션의 첫 번째 창만 표시되므로 Stats는 나타나지 않습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The same file runs on an iPhone and an Android phone. Two things are different there: the screen is …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0074-text-01": {
+      "sourceHash": "10fd5baf0cf8c35a3d94d7361199bb97e469064427a637a03c7e8b56aff36fe2",
+      "targetHash": "146080bed18c778b080e34ca03dd870b1cda99c4c2e2ddc909b077aa0a23aee5",
+      "machineHash": "146080bed18c778b080e34ca03dd870b1cda99c4c2e2ddc909b077aa0a23aee5",
+      "machineText": "목록의 너비는 280픽셀이고 폼이 나머지 공간을 차지하므로, 휴대전화에서는 폼에 사용할 공간이 거의 남지 않습니다. 대신 행이 줄바꿈되도록 하세요. `Basis`은 각 부분이 원하는 너비이고, `Grow`는 남은 공간에서 해당 부분이 차지하는 비율이며, `Wrap`은 들어갈 공간이 없는 부분을 별도의 줄로 옮깁니다. 넓은 창에서는 이전과 마찬가지로 목록과 폼이 나란히 배치되고, 휴대전화에서는 목록이 폼 위로 이동합니다. `notes` 함수를 다음과 같이 바꾸세요:",
+      "status": "machine-translated",
+      "sourcePreview": "The list is 280 pixels wide and the form takes the rest, which on a phone leaves the form almost no …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0075-text-01": {
+      "sourceHash": "b01fec335b452b1eb3ad916a88d0405f376ed72181203eba7271a341c3dee608",
+      "targetHash": "204e84b313178ef446a09489baabf83bf47d8f5dbd6c12e4415ad98f7ca3b352",
+      "machineHash": "204e84b313178ef446a09489baabf83bf47d8f5dbd6c12e4415ad98f7ca3b352",
+      "machineText": "네 가지가 변경되었습니다. 목록의 `.Width(fluidui.Px(280)).NoShrink()`은 이제 `.Basis(fluidui.Px(280)).Grow(1)`이고, 텍스트와 폼에서는 `.Grow(1)` 대신 `.Basis(fluidui.Px(320)).Grow(2)`을 사용하며, 행 끝에는 `.Wrap()`이 추가되었습니다. `wails3 dev`을 실행하고 창을 좁히면 폼이 목록 아래로 이동합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Four things changed: `.Width(fluidui.Px(280)).NoShrink()` on the list is now `.Basis(fluidui.Px(280)…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0076-text-01": {
+      "sourceHash": "c3f230a3e0ae4b6c315cb74153111b5e299bcd8327803bed7e60f8e3611033a4",
+      "targetHash": "f51d97419445c838ce67b2b8d5e0fee780486c1d3efc202a9eacd4728de112e6",
+      "machineHash": "f51d97419445c838ce67b2b8d5e0fee780486c1d3efc202a9eacd4728de112e6",
+      "machineText": "휴대전화에 설치하려면 [휴대전화 및 태블릿](/experimental/fluidui/mobile/#what-you-need)에 나열된 항목을 설치하세요. iPhone용으로는 Mac에 Xcode를 설치하고, Android용으로는 NDK가 포함된 Android SDK를 설치합니다. 그런 다음 프로젝트에서 다음을 실행하세요:",
+      "status": "machine-translated",
+      "sourcePreview": "To put it on a phone, install what [Phones and tablets](/experimental/fluidui/mobile/#what-you-need)…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0077-text-01": {
+      "sourceHash": "77b374e36bdd6e1701f0cb781f8bc858dc61e168849083143d13897c393bccff",
+      "targetHash": "0107a48fa6559cb608e1ea8f7162e2ef596ff261c81d446fda0cdb5cbc33aaea",
+      "machineHash": "0107a48fa6559cb608e1ea8f7162e2ef596ff261c81d446fda0cdb5cbc33aaea",
+      "machineText": "각 명령은 애플리케이션을 빌드하고 설치한 후 실행합니다. 메모는 휴대전화의 애플리케이션 전용 저장소에 보관됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Each builds the application, installs it and starts it. The notes are kept on the phone, in the appl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0078-text-01": {
+      "sourceHash": "88d911cde0469303432c2f75ac1fe6c209c861e6ba2778385cde7087b7ae27a2",
+      "targetHash": "bb2f60eb5d62aca1ed4abac5a6fc25cd628a3991aa4ac3492e72781dbc15ba5a",
+      "machineHash": "bb2f60eb5d62aca1ed4abac5a6fc25cd628a3991aa4ac3492e72781dbc15ba5a",
+      "machineText": "iPhone에서는 화면의 빈 부분을 탭하여 키보드를 숨기세요. Android 키보드에는 이를 위한 키가 있습니다. `wails3 shot`과 MCP 주소는 데스크톱용이며, 휴대전화 빌드에는 둘 다 없습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "On an iPhone, tap an empty part of the screen to put the keyboard away; Android's keyboard has a key…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0079-heading-01": {
       "sourceHash": "3fdbe508d6b86ffe51f8bea46134888334d6a73de1ca494b9eeb87db954c02dd",
       "targetHash": "a93c7a77c71fd06dc2830fb7cfeec5da07f09b2f5b9c90d45e03a21fd2273ba5",
       "machineHash": "a93c7a77c71fd06dc2830fb7cfeec5da07f09b2f5b9c90d45e03a21fd2273ba5",
@@ -870,7 +1002,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0071-text-01": {
+    "b0080-text-01": {
       "sourceHash": "f53f5db9fe53ffa88885e35b76a591c2d393142551ec7926f4d180e16d917c60",
       "targetHash": "64c39b862e151a0fe78c1feb67d17fd1f49a15cacfe05abc7ba7590c0e5f49f6",
       "machineHash": "64c39b862e151a0fe78c1feb67d17fd1f49a15cacfe05abc7ba7590c0e5f49f6",
@@ -882,7 +1014,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0072-text-01": {
+    "b0081-text-01": {
       "sourceHash": "7423a104d429308374d1580278ddb132fc30f086dfdb2ba5ff0b75495d4fb9d0",
       "targetHash": "b9d3b932a3c145322cb6f80b3c4fffe4a6a9da880274ec8cff872acebbf0ddd3",
       "machineHash": "b9d3b932a3c145322cb6f80b3c4fffe4a6a9da880274ec8cff872acebbf0ddd3",
@@ -894,7 +1026,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0073-heading-01": {
+    "b0082-heading-01": {
       "sourceHash": "1a766f8f96efa4185fafbc67f9f582b292238974c64d2ffc599ee5a8f8012988",
       "targetHash": "da86ee24e881228ff5a355d1304ec5813222ace9348068874fa5c2d15ea609b5",
       "machineHash": "da86ee24e881228ff5a355d1304ec5813222ace9348068874fa5c2d15ea609b5",
@@ -906,7 +1038,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0074-cell-01": {
+    "b0083-cell-01": {
       "sourceHash": "fd4e554fab6a718c4537938c69f4cc1a4aeebd8a5014ef8ca5887a62a3e81138",
       "targetHash": "3950465df5b3f1fed1fcae676aa62b3a9aabe696d7318994d09c78598f785dfd",
       "machineHash": "3950465df5b3f1fed1fcae676aa62b3a9aabe696d7318994d09c78598f785dfd",
@@ -918,7 +1050,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0075-cell-01": {
+    "b0084-cell-01": {
       "sourceHash": "eed88f3aa1edf2d62d803be6144739c31dc30b1e8c796009e0dac48d49ea4324",
       "targetHash": "adfc8cc897bfb433c0d979a09b475f45d2024bb055ec6b8c25a496834063f5de",
       "machineHash": "adfc8cc897bfb433c0d979a09b475f45d2024bb055ec6b8c25a496834063f5de",
@@ -930,7 +1062,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0076-cell-01": {
+    "b0085-cell-01": {
       "sourceHash": "88dcdd7bd171e39df6cd90d70e8b25353aa92e9e3f3ec5ddb7452a25432d12c3",
       "targetHash": "a14e25ef0d26b8526c383de43351d4853e9c4cc8828e3477c3ff8a5f4c95ecc9",
       "machineHash": "a14e25ef0d26b8526c383de43351d4853e9c4cc8828e3477c3ff8a5f4c95ecc9",
@@ -942,7 +1074,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0077-cell-01": {
+    "b0086-cell-01": {
       "sourceHash": "cf30f643e6bfc3673216eb2b48811ed71e5e63fe38a090e7f8e1440409c543f1",
       "targetHash": "746873dc8c919765c9170493b025dd5c7f895e554277c9bcc7643c9f60de99ea",
       "machineHash": "746873dc8c919765c9170493b025dd5c7f895e554277c9bcc7643c9f60de99ea",
@@ -954,7 +1086,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0078-cell-01": {
+    "b0087-cell-01": {
       "sourceHash": "87d33777bb144eef31f6765696545f788107b80ca1fc920c1c38419db2fb9c9b",
       "targetHash": "ce7535825eb4216e2daa6a16da2138bf2f2c80ecbab8ed4adaf2475a01dfc3c1",
       "machineHash": "ce7535825eb4216e2daa6a16da2138bf2f2c80ecbab8ed4adaf2475a01dfc3c1",
@@ -966,7 +1098,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0079-cell-01": {
+    "b0088-cell-01": {
       "sourceHash": "18272bcae98ae58edeaeaa7b6d9ed4999a59c690fa258c596ef3fbcc719752a0",
       "targetHash": "5391b7eed8bb6a0b2d7284b59b77b56bf971c6ee4d8c6f2e30106586e8656720",
       "machineHash": "5391b7eed8bb6a0b2d7284b59b77b56bf971c6ee4d8c6f2e30106586e8656720",
@@ -978,7 +1110,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0080-cell-01": {
+    "b0089-cell-01": {
       "sourceHash": "7692e2ba2ec3feb93f424241ce847dc4381da606853b5fdfbd5cb323a5228bff",
       "targetHash": "c3ccbe2738cfa6fa8c86c1f539113915a83a98d2cc0aab7607796d72f9d1205c",
       "machineHash": "c3ccbe2738cfa6fa8c86c1f539113915a83a98d2cc0aab7607796d72f9d1205c",
@@ -990,7 +1122,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0081-cell-01": {
+    "b0090-cell-01": {
       "sourceHash": "7954efd9d8c41adbd9bb08ff425f6f9741c1c26ce3edb3acfbc95ea8b8878a86",
       "targetHash": "9f89d49cb8b24384ebcee850409e4051bf28e5cd79eb8d3f1d99f2dcee126538",
       "machineHash": "9f89d49cb8b24384ebcee850409e4051bf28e5cd79eb8d3f1d99f2dcee126538",
@@ -1002,7 +1134,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0082-cell-01": {
+    "b0091-cell-01": {
+      "sourceHash": "13e186227b7912e1b422fd173ed53b3326638d9bdbe39e8803ad3b3d95308bc6",
+      "targetHash": "3d123743cb34a81688f3df455aa83ba113dbf979f11ae774bafa5f941c920840",
+      "machineHash": "3d123743cb34a81688f3df455aa83ba113dbf979f11ae774bafa5f941c920840",
+      "machineText": "`wails3 run`의 `requires an Android NDK`",
+      "status": "machine-translated",
+      "sourcePreview": "`requires an Android NDK` from `wails3 run`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0092-cell-01": {
+      "sourceHash": "c7612ba53babacaebfac37963b30887f68c0d5d838fca534c9d6dd25024f4b75",
+      "targetHash": "44d1057cb668a1f18118e1d5b97832584db6a4c265184e48cc4938beef33a5a3",
+      "machineHash": "44d1057cb668a1f18118e1d5b97832584db6a4c265184e48cc4938beef33a5a3",
+      "machineText": "[휴대전화 및 태블릿](/experimental/fluidui/mobile/#android-tools)에 나온 대로 NDK를 설치하고 `ANDROID_HOME`을 설정하세요",
+      "status": "machine-translated",
+      "sourcePreview": "Install the NDK, as [Phones and tablets](/experimental/fluidui/mobile/#android-tools) shows, and set…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:07Z"
+    },
+    "b0093-cell-01": {
       "sourceHash": "00e718bc667ce65d54a63ace7c2933971fa278be75244ee3ccffe12492bebc85",
       "targetHash": "9c8cb06fc4aef2e9bda7267c7cc9bcfe5a952903400c88bcb6e90732f285bd93",
       "machineHash": "9c8cb06fc4aef2e9bda7267c7cc9bcfe5a952903400c88bcb6e90732f285bd93",
@@ -1014,7 +1170,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0083-cell-01": {
+    "b0094-cell-01": {
       "sourceHash": "336660038da3a08059e7c69e9814929ae092d95081f4f5372c4320d4c8c076c6",
       "targetHash": "7ef00457d63711c4a5d0fc2ca79c9fef6fb2efc946430fa951f7c86b58406a2c",
       "machineHash": "7ef00457d63711c4a5d0fc2ca79c9fef6fb2efc946430fa951f7c86b58406a2c",
@@ -1026,7 +1182,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0084-heading-01": {
+    "b0095-heading-01": {
       "sourceHash": "dd00d3d3e9f73d277737cfacfb788bc46a717458297644788de995b658ceb915",
       "targetHash": "7ff6390c3baa42126f0e4cfefd0c270806407c290cc453c70c5466d8f9b43be4",
       "machineHash": "7ff6390c3baa42126f0e4cfefd0c270806407c290cc453c70c5466d8f9b43be4",
@@ -1038,7 +1194,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0085-text-01": {
+    "b0096-text-01": {
       "sourceHash": "f8c38e931c36ebd0a6b3b2f035a7f0ce679b890ca1bac2ae1b63309a6347951d",
       "targetHash": "541014be333b170c7767012b85e2bb6ed4dbca283662f6652c3390588359d744",
       "machineHash": "541014be333b170c7767012b85e2bb6ed4dbca283662f6652c3390588359d744",
@@ -1050,7 +1206,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0086-text-01": {
+    "b0097-text-01": {
       "sourceHash": "0b49aad12611f3e10fc79c0bafe64b6c6a4e14713edab29bf1bab74caafa1b8e",
       "targetHash": "bc83c3aee73eef316e8c765698a10bf6a1fadac7afa928a1e5f3801dccae445f",
       "machineHash": "bc83c3aee73eef316e8c765698a10bf6a1fadac7afa928a1e5f3801dccae445f",
@@ -1062,7 +1218,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0087-text-01": {
+    "b0098-text-01": {
       "sourceHash": "cc31b622665b5105078b1b6592ccbac3f90ae96c6ccdc760141a569b5f267978",
       "targetHash": "5e5a60741e192eecc8c4772ebc6a5f4625fd5d8c718489f22eb8972639df446e",
       "machineHash": "5e5a60741e192eecc8c4772ebc6a5f4625fd5d8c718489f22eb8972639df446e",
@@ -1074,7 +1230,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:38:01Z"
     },
-    "b0088-text-01": {
+    "b0099-text-01": {
       "sourceHash": "aabb53db5814883f7e0faef6675c2f8329c6d0fae0ef1446ef4b260ddd26be80",
       "targetHash": "10c273f5633e20b80f5479105a936de285fcbeed852bc105ce5f55881ec9b523",
       "machineHash": "10c273f5633e20b80f5479105a936de285fcbeed852bc105ce5f55881ec9b523",

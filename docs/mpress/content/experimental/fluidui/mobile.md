@@ -6,9 +6,10 @@ sourcePath: "experimental/fluidui/mobile.md"
 ---
 
 The same `main.go` runs on an iPhone, an iPad or an Android device. On iOS the window draws
-with Metal, and on Android with OpenGL ES. Nothing in your code changes. The window you open
-with `app.Window.NewFluidUIWindow` fills the screen, and the widgets take touch as well as a
-mouse and keyboard.
+with Metal, and on Android with OpenGL ES. Nothing in your code is for one platform. The first
+window you open with `app.Window.NewFluidUIWindow` fills the screen, and the widgets take touch
+as well as a mouse and keyboard. A layout made for a wide window may need to wrap on a phone:
+the [notes tutorial](/tutorials/05-notes-fluidui/) shows how in its last steps.
 
 @carousel{label="The component gallery on Android"}
 @image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="The component gallery on two Android phones: one shows the dashboard of stat tiles and a profile card, the other the charts section, each under the Wails logo and a section picker" expand}
@@ -19,6 +20,8 @@ mouse and keyboard.
 
 **Tablet.** A tablet has room for the same layout as the desktop. Both follow the system's light or dark setting.
 @end
+
+@video{src="/assets/videos/gallery-android-av1.mp4, /assets/videos/gallery-android-h264.mp4" poster="/assets/videos/gallery-android-poster.webp" title="The component gallery on the Android Emulator: the dashboard scrolls, the dark theme is turned on, and the picker opens the charts" width="540" height="1212"}
 
 @note{type="caution" title="New"}
 Phones and tablets are newer than the desktop. Typing and installing have been tried on an

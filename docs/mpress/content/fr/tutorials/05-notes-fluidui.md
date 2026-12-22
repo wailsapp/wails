@@ -20,6 +20,7 @@ FluidUI est une fonctionnalité expérimentale facultative. [Activez-la](/experi
 - Créer, enregistrer et supprimer
 - Un stockage dans SQLite, sans SQL
 - Une application empaquetée que vous pouvez remettre à quelqu’un
+- La même application sur un iPhone et un téléphone Android
 
 ## Ce que vous allez apprendre
 
@@ -27,6 +28,7 @@ FluidUI est une fonctionnalité expérimentale facultative. [Activez-la](/experi
 - Comment les propriétés relient l’état aux widgets
 - Comment les actions tiennent les opérations lentes à l’écart de l’interface
 - Comment une application Wails est constituée : `application.New`, les fenêtres provenant de `app.Window` et `app.Run`
+- Comment une même mise en page s’adapte à une fenêtre et à un téléphone
 - Comment examiner votre application depuis le terminal, comme le fait un agent
 
 ## Installer FluidUI
@@ -641,6 +643,62 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 
 Cela expose le service [MCP](https://modelcontextprotocol.io) à l’adresse `http://127.0.0.1:8765/mcp`, avec des outils permettant de répertorier tous les widgets, de cliquer, de saisir du texte, de prendre une capture d’écran et de consulter ce qui s’est passé. Le service reste désactivé tant que vous ne définissez pas l’adresse, et une application compilée ne peut en aucun cas l’exposer.
 
+### Exécuter l’application sur un téléphone
+
+Le même fichier s’exécute sur un iPhone et un téléphone Android. Deux choses y sont différentes : l’écran est étroit et un téléphone n’affiche que la première fenêtre d’une application ; Stats n’apparaît donc pas.
+
+La liste fait 280 pixels de large et le formulaire occupe le reste de l’espace, ce qui ne lui laisse presque aucune place sur un téléphone. Autorisez plutôt le retour à la ligne. `Basis` correspond à la largeur souhaitée par un élément, `Grow` à sa part de l’espace restant, et `Wrap` place sur une nouvelle ligne tout élément qui ne tient pas sur la ligne actuelle. Dans une fenêtre large, la liste et le formulaire restent côte à côte comme auparavant ; sur un téléphone, la liste passe au-dessus du formulaire. Remplacez la fonction `notes` par celle-ci :
+
+<!-- compile: phone -->
+```go
+func notes(store *data.Store[Note], rows fluidui.Ref[[]Note]) fluidui.Element {
+	current := fluidui.NewProperty(Note{})
+	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
+	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
+	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
+	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
+
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
+				current.Set(Note{ID: data.NewID()})
+			}),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
+		).Basis(fluidui.Px(280)).Grow(1).Gap(8).Padding(12),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+		fluidui.FormOf(current, store.Put,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
+			).Gap(8),
+		).BindVisible(editing).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+	).Wrap()
+}
+```
+
+Quatre éléments ont changé : `.Width(fluidui.Px(280)).NoShrink()` sur la liste vaut désormais `.Basis(fluidui.Px(280)).Grow(1)`, le texte et le formulaire utilisent `.Basis(fluidui.Px(320)).Grow(2)` à la place de `.Grow(1)`, et la ligne se termine par `.Wrap()`. Exécutez `wails3 dev`, puis réduisez la largeur de la fenêtre : le formulaire passe sous la liste.
+
+Pour installer l’application sur un téléphone, installez les éléments indiqués dans [Téléphones et tablettes](/experimental/fluidui/mobile/#what-you-need) : Xcode sur un Mac pour un iPhone, ou le SDK Android avec son NDK pour Android. Ensuite, depuis le projet :
+
+```bash
+# The iOS Simulator
+wails3 run --target ios/arm64
+# A connected Android phone, or the Android Emulator on a Mac with Apple silicon
+wails3 run --target android/arm64
+# The Android Emulator on a Linux or Windows PC, or an Intel Mac
+wails3 run --target android/amd64
+```
+
+Chaque commande compile l’application, l’installe et la démarre. Les notes sont conservées sur le téléphone, dans le stockage propre à l’application.
+
+@video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="L’application de notes dans le simulateur iOS et l’émulateur Android : deux notes sont ajoutées et ouvertes, puis l’une d’elles est supprimée" width="1248" height="1320"}
+
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="L’application de notes sur un iPhone et un téléphone Android, avec deux notes dans la liste au-dessus du formulaire, qui affiche la première"}
+
+Sur un iPhone, touchez une zone vide de l’écran pour masquer le clavier ; le clavier Android comporte une touche prévue à cet effet. `wails3 shot` et l’adresse MCP sont réservés à la version de bureau : une version pour téléphone ne possède ni l’un ni l’autre.
+
 ### Compiler l’application et la distribuer
 
 ```bash
@@ -661,6 +719,7 @@ Ouvrez l’application empaquetée depuis votre gestionnaire de fichiers, ajoute
 | `invalid remote git URL` provenant de `wails3 init` | Votre `wails3` ne reconnaît pas `fluid-starter` : il s’agit donc d’une ancienne copie. Vérifiez `wails3 version` |
 | `wails3` affiche son aide et ne fait rien | Il s’agit de la même ancienne copie, qui ne reconnaît pas la commande |
 | `no required module provides package` ou `missing go.sum entry` pour `pkg/data` | Exécutez `go mod tidy` dans le projet. La ligne `go get` suggérée par Go n’est pas celle dont vous avez besoin ici |
+| `requires an Android NDK` depuis `wails3 run` | Installez le NDK comme indiqué dans [Téléphones et tablettes](/experimental/fluidui/mobile/#android-tools), puis définissez `ANDROID_HOME` |
 | L’application refuse de démarrer et mentionne le rendu | Cet ordinateur ne possède aucun GPU utilisable par la boîte à outils. Définissez `WAILS_FLUIDUI_SOFTWARE=1` pour l’exécuter une fois |
 
 ## Étapes suivantes

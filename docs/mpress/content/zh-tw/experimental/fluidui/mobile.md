@@ -5,7 +5,7 @@ slug: "experimental/fluidui/mobile"
 sourcePath: "experimental/fluidui/mobile.md"
 ---
 
-同一個`main.go`可在 iPhone、iPad 或 Android 裝置上執行。在 iOS 上，視窗使用 Metal 繪製；在 Android 上則使用 OpenGL ES。您的程式碼完全不必變更。使用`app.Window.NewFluidUIWindow`開啟的視窗會填滿螢幕，而小工具除了滑鼠和鍵盤外，也接受觸控操作。
+同一個`main.go`可在 iPhone、iPad 或 Android 裝置上執行。在 iOS 上，視窗使用 Metal 繪製；在 Android 上則使用 OpenGL ES。您的程式碼中沒有任何內容是針對單一平台編寫的。您使用`app.Window.NewFluidUIWindow`開啟的第一個視窗會填滿螢幕，而小工具除了滑鼠和鍵盤外，也接受觸控操作。為寬視窗設計的版面配置在手機上可能需要換行：[筆記教學](/tutorials/05-notes-fluidui/)的最後幾個步驟示範了做法。
 
 @carousel{label="Android 上的元件展示庫"}
 @image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="兩部 Android 手機上的元件展示庫：一部顯示包含統計資訊方塊和個人資料卡片的儀表板，另一部顯示圖表區段；兩者上方都有 Wails 標誌和區段選擇器" expand}
@@ -16,6 +16,8 @@ sourcePath: "experimental/fluidui/mobile.md"
 
 <strong>平板電腦。</strong>平板電腦有足夠空間採用與桌面版相同的版面配置。兩者都會配合系統的淺色或深色設定。
 @end
+
+@video{src="/assets/videos/gallery-android-av1.mp4, /assets/videos/gallery-android-h264.mp4" poster="/assets/videos/gallery-android-poster.webp" title="Android 模擬器中的元件展示區：儀表板可捲動、已開啟深色主題，且選擇器會開啟圖表" width="540" height="1212"}
 
 @note{type="caution" title="新功能"}
 手機和平板電腦支援比桌面版更新。已在 iPhone 上測試輸入和安裝，其餘功能則在 iOS Simulator 和 Android Emulator 上測試；目前尚未在實體 Android 裝置上執行。請參閱[已知限制](/experimental/fluidui/what-to-expect/)，瞭解目前已知無法運作的功能。

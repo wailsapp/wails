@@ -5,7 +5,7 @@ slug: "experimental/fluidui/mobile"
 sourcePath: "experimental/fluidui/mobile.md"
 ---
 
-同じ `main.go` が iPhone、iPad、Android デバイスで動作します。ウィンドウの描画には、iOS では Metal、Android では OpenGL ES が使用されます。コードを変更する必要はありません。`app.Window.NewFluidUIWindow` で開いたウィンドウは画面全体に表示され、ウィジェットはマウスやキーボードだけでなく、タッチでも操作できます。
+同じ`main.go`が、iPhone、iPad、Android デバイスで動作します。iOS ではウィンドウを Metal で描画し、Android では OpenGL ES で描画します。コードに特定のプラットフォーム専用の部分はありません。`app.Window.NewFluidUIWindow`で最初に開くウィンドウは画面全体に表示され、ウィジェットはマウスやキーボードだけでなくタッチでも操作できます。幅の広いウィンドウ向けのレイアウトは、スマートフォンでは折り返しが必要になる場合があります。その方法は、[notes チュートリアル](/tutorials/05-notes-fluidui/)の最後の手順で説明しています。
 
 @carousel{label="Android 上のコンポーネントギャラリー"}
 @image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="2 台の Android スマートフォンに表示されたコンポーネントギャラリー。一方には統計タイルとプロフィールカードのダッシュボード、もう一方にはチャートセクションが表示され、どちらも Wails ロゴとセクション選択欄の下に配置されている" expand}
@@ -16,6 +16,8 @@ sourcePath: "experimental/fluidui/mobile.md"
 
 **タブレット。** タブレットには、デスクトップと同じレイアウトを表示できるだけの領域があります。どちらもシステムのライトまたはダーク設定に従います。
 @end
+
+@video{src="/assets/videos/gallery-android-av1.mp4, /assets/videos/gallery-android-h264.mp4" poster="/assets/videos/gallery-android-poster.webp" title="Android Emulator 上のコンポーネントギャラリー：ダッシュボードはスクロール可能で、ダークテーマが有効になっており、ピッカーからチャートを開いています" width="540" height="1212"}
 
 @note{type="caution" title="新機能"}
 スマートフォンとタブレットへの対応は、デスクトップへの対応より新しいものです。入力とインストールは iPhone で検証済みで、それ以外は iOS Simulator と Android Emulator で検証されています。Android の実機ではまだ何も実行されていません。動作しないことが判明している項目については、[既知の制限](/experimental/fluidui/what-to-expect/)を参照してください。

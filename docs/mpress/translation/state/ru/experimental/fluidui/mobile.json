@@ -43,6 +43,18 @@
       "updatedAt": "2026-12-21T21:46:14Z"
     },
     "a0004-title-01": {
+      "sourceHash": "1f7296697402f6caaa003ba2473dbceb5babfdd701eaa9a80e825432e287f427",
+      "targetHash": "61b9a1a54c36b767231fc26715e768ebaad94a55e43e788d94b6f745212c9bad",
+      "machineHash": "61b9a1a54c36b767231fc26715e768ebaad94a55e43e788d94b6f745212c9bad",
+      "machineText": "Галерея компонентов в эмуляторе Android: панель прокручивается, включена тёмная тема, а средство выбора открывает диаграммы",
+      "status": "machine-translated",
+      "sourcePreview": "The component gallery on the Android Emulator: the dashboard scrolls, the dark theme is turned on, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:13Z"
+    },
+    "a0005-title-01": {
       "sourceHash": "18fdd549b2ed367ac0c74cbec1214644728515b30edbcb78e7d322757a7c8359",
       "targetHash": "7200631f8dc1d3c17fa13223a49765ad96829743e49a459e32fd4dc1c0a45a07",
       "machineHash": "7200631f8dc1d3c17fa13223a49765ad96829743e49a459e32fd4dc1c0a45a07",
@@ -55,16 +67,16 @@
       "updatedAt": "2026-12-21T21:46:14Z"
     },
     "b0001-text-01": {
-      "sourceHash": "52b22413a90ca50f36b492d13e926aa3d7869dbb4b61310c6e00021c73f175d2",
-      "targetHash": "960c5e88bb5d4272b60d875d559f659c836b9397a909929a6fc656d4ac7453c3",
-      "machineHash": "960c5e88bb5d4272b60d875d559f659c836b9397a909929a6fc656d4ac7453c3",
-      "machineText": "Один и тот же `main.go` работает на iPhone, iPad и устройствах Android. В iOS окно отрисовывается с помощью Metal, а в Android — с помощью OpenGL ES. Менять код не требуется. Окно, открытое с помощью `app.Window.NewFluidUIWindow`, заполняет весь экран, а виджеты поддерживают не только мышь и клавиатуру, но и сенсорный ввод.",
+      "sourceHash": "afdc314c4d404e563bf7455a796966e767b23e0e5cd5f95cba3290a98022a9a0",
+      "targetHash": "015ae4d4618e01c739f68eaadac884bcdea408430161c448c75474ebe894192b",
+      "machineHash": "015ae4d4618e01c739f68eaadac884bcdea408430161c448c75474ebe894192b",
+      "machineText": "Один и тот же `main.go` работает на iPhone, iPad и устройствах Android. В iOS окно отрисовывается\nс помощью Metal, а в Android — с помощью OpenGL ES. В вашем коде нет ничего, предназначенного только для одной платформы. Первое\nокно, которое вы открываете с помощью `app.Window.NewFluidUIWindow`, заполняет экран, а виджеты поддерживают не только мышь и клавиатуру,\nно и сенсорный ввод. На телефоне макету, рассчитанному на широкое окно, может потребоваться перенос элементов:\nв последних шагах [руководства по заметкам](/tutorials/05-notes-fluidui/) показано, как это сделать.",
       "status": "machine-translated",
       "sourcePreview": "The same `main.go` runs on an iPhone, an iPad or an Android device. On iOS the window draws with Met…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:14Z"
+      "updatedAt": "2026-12-22T06:54:38Z"
     },
     "b0002-heading-01": {
       "sourceHash": "77e0984d5008cddd7342c3d9865b283958413fa493ec300a1eafeb0e1c13c013",

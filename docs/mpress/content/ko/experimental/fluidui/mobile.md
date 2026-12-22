@@ -5,7 +5,7 @@ slug: "experimental/fluidui/mobile"
 sourcePath: "experimental/fluidui/mobile.md"
 ---
 
-동일한 `main.go`이 iPhone, iPad 또는 Android 기기에서 실행됩니다. iOS에서는 창을 Metal로 그리고 Android에서는 OpenGL ES로 그립니다. 코드를 변경할 필요가 없습니다. `app.Window.NewFluidUIWindow`로 연 창은 화면을 가득 채우며, 위젯은 마우스와 키보드뿐 아니라 터치 입력도 받습니다.
+동일한 `main.go`가 iPhone, iPad 또는 Android 기기에서 실행됩니다. iOS에서는 창이 Metal로 렌더링되고 Android에서는 OpenGL ES로 렌더링됩니다. 코드에는 특정 플랫폼 전용 부분이 없습니다. `app.Window.NewFluidUIWindow`로 처음 여는 창은 화면을 가득 채우며, 위젯은 마우스와 키보드뿐 아니라 터치 입력도 받습니다. 넓은 창을 기준으로 만든 레이아웃은 휴대폰에서 줄바꿈이 필요할 수 있습니다. 방법은 [notes 튜토리얼](/tutorials/05-notes-fluidui/)의 마지막 단계에서 확인할 수 있습니다.
 
 @carousel{label="Android의 컴포넌트 갤러리"}
 @image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="Android 휴대전화 두 대에 표시된 컴포넌트 갤러리. 한쪽에는 통계 타일과 프로필 카드로 구성된 대시보드가, 다른 쪽에는 차트 섹션이 표시되며, 둘 다 Wails 로고와 섹션 선택기 아래에 있습니다." expand}
@@ -16,6 +16,8 @@ sourcePath: "experimental/fluidui/mobile.md"
 
 **태블릿.** 태블릿은 데스크톱과 동일한 레이아웃을 표시할 공간이 충분합니다. 둘 다 시스템의 라이트 또는 다크 설정을 따릅니다.
 @end
+
+@video{src="/assets/videos/gallery-android-av1.mp4, /assets/videos/gallery-android-h264.mp4" poster="/assets/videos/gallery-android-poster.webp" title="Android Emulator의 컴포넌트 갤러리: 대시보드를 스크롤할 수 있고, 어두운 테마가 켜져 있으며, 선택 도구로 차트를 열 수 있습니다" width="540" height="1212"}
 
 @note{type="caution" title="신규"}
 휴대전화 및 태블릿 지원은 데스크톱 지원보다 새롭습니다. iPhone에서는 입력과 설치를 시험했으며, 나머지는 iOS Simulator와 Android Emulator에서 시험했습니다. 아직 Android 기기에서는 실행해 보지 않았습니다. 작동하지 않는 것으로 알려진 사항은 [알려진 제한 사항](/experimental/fluidui/what-to-expect/)을 참조하세요.

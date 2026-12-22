@@ -5,7 +5,7 @@ slug: "experimental/fluidui/mobile"
 sourcePath: "experimental/fluidui/mobile.md"
 ---
 
-`main.go` yang sama berjalan di iPhone, iPad, atau perangkat Android. Di iOS, jendela digambar dengan Metal, sedangkan di Android dengan OpenGL ES. Tidak ada perubahan pada kode Anda. Jendela yang Anda buka dengan `app.Window.NewFluidUIWindow` memenuhi layar, dan widget menerima input sentuh maupun input dari mouse dan papan ketik.
+`main.go` yang sama dapat dijalankan di iPhone, iPad, atau perangkat Android. Di iOS, jendela dirender dengan Metal, sedangkan di Android dengan OpenGL ES. Tidak ada bagian kode Anda yang dikhususkan untuk satu platform. Jendela pertama yang Anda buka dengan `app.Window.NewFluidUIWindow` akan memenuhi layar, dan widget dapat menerima input sentuh maupun input dari mouse dan papan ketik. Tata letak yang dibuat untuk jendela lebar mungkin perlu dibungkus pada ponsel: langkah-langkah terakhir dalam [tutorial catatan](/tutorials/05-notes-fluidui/) menunjukkan caranya.
 
 @carousel{label="Galeri komponen di Android"}
 @image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="Galeri komponen di dua ponsel Android: satu menampilkan dasbor berisi petak statistik dan kartu profil, sedangkan yang lain menampilkan bagian bagan; masing-masing berada di bawah logo Wails dan pemilih bagian" expand}
@@ -16,6 +16,8 @@ sourcePath: "experimental/fluidui/mobile.md"
 
 **Tablet.** Tablet memiliki cukup ruang untuk tata letak yang sama seperti desktop. Keduanya mengikuti pengaturan terang atau gelap sistem.
 @end
+
+@video{src="/assets/videos/gallery-android-av1.mp4, /assets/videos/gallery-android-h264.mp4" poster="/assets/videos/gallery-android-poster.webp" title="Galeri komponen di Android Emulator: dasbor dapat digulir, tema gelap diaktifkan, dan pemilih membuka bagan" width="540" height="1212"}
 
 @note{type="caution" title="Baru"}
 Dukungan ponsel dan tablet lebih baru daripada dukungan desktop. Pengetikan dan penginstalan telah diuji di iPhone, sedangkan fitur lainnya diuji di iOS Simulator dan Android Emulator; belum ada yang dijalankan di perangkat Android. Lihat [Batasan yang diketahui](/experimental/fluidui/what-to-expect/) untuk mengetahui fitur yang diketahui belum berfungsi.

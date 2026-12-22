@@ -5,7 +5,11 @@ slug: "experimental/fluidui/mobile"
 sourcePath: "experimental/fluidui/mobile.md"
 ---
 
-O mesmo `main.go` é executado em um iPhone, iPad ou dispositivo Android. No iOS, a janela é renderizada com Metal; no Android, com OpenGL ES. Nada muda no seu código. A janela aberta com `app.Window.NewFluidUIWindow` ocupa toda a tela, e os widgets respondem tanto ao toque quanto ao mouse e ao teclado.
+O mesmo `main.go` é executado em um iPhone, iPad ou dispositivo Android. No iOS, a janela é renderizada
+com Metal e, no Android, com OpenGL ES. Nada no seu código é específico de uma plataforma. A primeira
+janela aberta com `app.Window.NewFluidUIWindow` ocupa toda a tela, e os widgets respondem ao toque,
+além de mouse e teclado. Um layout criado para uma janela ampla talvez precise reorganizar os elementos em um celular:
+o [tutorial de notas](/tutorials/05-notes-fluidui/) mostra como fazer isso nas últimas etapas.
 
 @carousel{label="A galeria de componentes no Android"}
 @image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="A galeria de componentes em dois celulares Android: um mostra o painel com blocos de estatísticas e um cartão de perfil; o outro mostra a seção de gráficos, ambos abaixo do logotipo do Wails e de um seletor de seção" expand}
@@ -16,6 +20,8 @@ O mesmo `main.go` é executado em um iPhone, iPad ou dispositivo Android. No iOS
 
 **Tablet.** Um tablet tem espaço para o mesmo layout da versão para desktop. Ambos seguem a configuração de tema claro ou escuro do sistema.
 @end
+
+@video{src="/assets/videos/gallery-android-av1.mp4, /assets/videos/gallery-android-h264.mp4" poster="/assets/videos/gallery-android-poster.webp" title="A galeria de componentes no Android Emulator: o painel pode ser rolado, o tema escuro está ativado e o seletor abre os gráficos" width="540" height="1212"}
 
 @note{type="caution" title="Novo"}
 O suporte a celulares e tablets é mais recente que o suporte a desktop. A digitação e a instalação foram testadas em um iPhone, e o restante, no Simulador do iOS e no Emulador do Android; nada foi executado em um dispositivo Android até o momento. Consulte [Limitações conhecidas](/experimental/fluidui/what-to-expect/) para saber o que comprovadamente não funciona.

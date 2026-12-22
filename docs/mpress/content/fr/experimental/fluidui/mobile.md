@@ -5,7 +5,7 @@ slug: "experimental/fluidui/mobile"
 sourcePath: "experimental/fluidui/mobile.md"
 ---
 
-Le même `main.go` s’exécute sur un iPhone, un iPad ou un appareil Android. Sous iOS, la fenêtre est dessinée avec Metal, et sous Android avec OpenGL ES. Votre code ne change pas. La fenêtre que vous ouvrez avec `app.Window.NewFluidUIWindow` occupe tout l’écran, et les widgets acceptent les interactions tactiles ainsi que la souris et le clavier.
+Le même `main.go` fonctionne sur un iPhone, un iPad ou un appareil Android. Sous iOS, la fenêtre est dessinée avec Metal, et sous Android avec OpenGL ES. Votre code ne contient aucun élément propre à une plateforme. La première fenêtre que vous ouvrez avec `app.Window.NewFluidUIWindow` occupe tout l’écran, et les widgets acceptent aussi bien les interactions tactiles que la souris et le clavier. Sur un téléphone, une mise en page conçue pour une fenêtre large peut nécessiter un retour à la ligne : les dernières étapes du [tutoriel sur les notes](/tutorials/05-notes-fluidui/) montrent comment procéder.
 
 @carousel{label="La galerie de composants sous Android"}
 @image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="La galerie de composants sur deux téléphones Android : l’un affiche le tableau de bord composé de tuiles statistiques et d’une fiche de profil, l’autre la section des graphiques, chacun sous le logo Wails et un sélecteur de section" expand}
@@ -16,6 +16,8 @@ Le même `main.go` s’exécute sur un iPhone, un iPad ou un appareil Android. S
 
 **Tablette.** Une tablette offre assez de place pour utiliser la même disposition que sur ordinateur. Les deux suivent le réglage clair ou sombre du système.
 @end
+
+@video{src="/assets/videos/gallery-android-av1.mp4, /assets/videos/gallery-android-h264.mp4" poster="/assets/videos/gallery-android-poster.webp" title="La galerie de composants dans l’émulateur Android : le tableau de bord défile, le thème sombre est activé et le sélecteur ouvre les graphiques" width="540" height="1212"}
 
 @note{type="caution" title="Nouveau"}
 La prise en charge des téléphones et des tablettes est plus récente que celle des ordinateurs. La saisie et l’installation ont été testées sur un iPhone, et le reste dans le simulateur iOS et l’émulateur Android ; rien n’a encore été exécuté sur un appareil Android. Consultez les [limitations connues](/experimental/fluidui/what-to-expect/) pour connaître les fonctionnalités qui ne fonctionnent pas.

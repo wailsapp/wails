@@ -20,6 +20,7 @@ FluidUI adalah eksperimen yang harus diaktifkan secara khusus. [Aktifkan fitur i
 - Buat baru, simpan, dan hapus
 - Penyimpanan di SQLite, tanpa SQL
 - Aplikasi terpaket yang dapat Anda serahkan kepada orang lain
+- Aplikasi yang sama di iPhone dan ponsel Android
 
 ## Yang akan Anda pelajari
 
@@ -27,6 +28,7 @@ FluidUI adalah eksperimen yang harus diaktifkan secara khusus. [Aktifkan fitur i
 - Cara properti menghubungkan state dengan widget
 - Cara action menjauhkan pekerjaan lambat dari antarmuka
 - Cara aplikasi Wails disusun: `application.New`, window dari `app.Window`, dan `app.Run`
+- Cara satu tata letak menyesuaikan diri dengan jendela dan ponsel
 - Cara melihat aplikasi Anda dari terminal, seperti yang dilakukan agen
 
 ## Instal FluidUI
@@ -641,6 +643,62 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 
 Ini menyediakan [MCP](https://modelcontextprotocol.io) di `http://127.0.0.1:8765/mcp`, dengan alat untuk mencantumkan setiap widget, mengeklik, mengetik, mengambil tangkapan layar, dan membaca apa yang terjadi. Layanan ini nonaktif kecuali Anda menetapkan alamat tersebut, dan aplikasi yang sudah dibangun sama sekali tidak dapat menyediakannya.
 
+### Jalankan di ponsel
+
+File yang sama berjalan di iPhone dan ponsel Android. Ada dua perbedaan: layarnya sempit, dan ponsel hanya menampilkan jendela pertama aplikasi, sehingga Stats tidak muncul.
+
+Lebar daftar adalah 280 piksel dan formulir menggunakan ruang yang tersisa. Akibatnya, di ponsel hampir tidak ada ruang untuk formulir. Sebagai gantinya, izinkan baris membungkus. `Basis` adalah lebar yang diinginkan suatu bagian, `Grow` adalah bagiannya dari ruang yang tersisa, dan `Wrap` memindahkan bagian yang tidak muat ke baris tersendiri. Di jendela yang lebar, daftar dan formulir tetap berdampingan seperti sebelumnya, sedangkan di ponsel daftar berada di atas formulir. Ganti fungsi `notes` dengan ini:
+
+<!-- compile: phone -->
+```go
+func notes(store *data.Store[Note], rows fluidui.Ref[[]Note]) fluidui.Element {
+	current := fluidui.NewProperty(Note{})
+	title := fluidui.FieldOf(current, func(n *Note) *string { return &n.Title })
+	body := fluidui.FieldOf(current, func(n *Note) *string { return &n.Body })
+	editing := fluidui.Computed(current, func(n Note) bool { return n.ID != "" })
+	idle := fluidui.Computed(current, func(n Note) bool { return n.ID == "" })
+
+	return fluidui.FlexRow(
+		fluidui.FlexColumn(
+			fluidui.Button("New note").OnClick(func() {
+				current.Set(Note{ID: data.NewID()})
+			}),
+			fluidui.List(rows, noteRow).Key(noteID).Select(current).Grow(1),
+		).Basis(fluidui.Px(280)).Grow(1).Gap(8).Padding(12),
+		fluidui.Text("Choose a note, or start a new one.").BindVisible(idle).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+		fluidui.FormOf(current, store.Put,
+			fluidui.Field(fluidui.Input().BindValue(title)).Label("Title").Required(),
+			fluidui.Field(fluidui.Textarea().BindValue(body).Height(fluidui.Px(320))).Label("Note"),
+			fluidui.FlexRow(
+				fluidui.Button("Save"),
+				fluidui.Button("Delete").Variant(fluidui.Destructive).DoWith(fluidui.With(current, store.Delete)),
+			).Gap(8),
+		).BindVisible(editing).Basis(fluidui.Px(320)).Grow(2).Padding(24),
+	).Wrap()
+}
+```
+
+Ada empat perubahan: `.Width(fluidui.Px(280)).NoShrink()` pada daftar sekarang menjadi `.Basis(fluidui.Px(280)).Grow(1)`, teks dan formulir menggunakan `.Basis(fluidui.Px(320)).Grow(2)` sebagai pengganti `.Grow(1)`, dan baris diakhiri dengan `.Wrap()`. Jalankan `wails3 dev` lalu persempit jendela; formulir akan berpindah ke bawah daftar.
+
+Untuk memasangnya di ponsel, instal komponen yang tercantum di [Ponsel dan tablet](/experimental/fluidui/mobile/#what-you-need): Xcode di Mac untuk iPhone, serta Android SDK beserta NDK-nya untuk Android. Kemudian, dari proyek:
+
+```bash
+# The iOS Simulator
+wails3 run --target ios/arm64
+# A connected Android phone, or the Android Emulator on a Mac with Apple silicon
+wails3 run --target android/arm64
+# The Android Emulator on a Linux or Windows PC, or an Intel Mac
+wails3 run --target android/amd64
+```
+
+Setiap perintah membangun aplikasi, menginstalnya, lalu menjalankannya. Catatan disimpan di ponsel, dalam penyimpanan milik aplikasi itu sendiri.
+
+@video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="Aplikasi catatan di iOS Simulator dan Android Emulator: dua catatan ditambahkan dan dibuka, lalu salah satunya dihapus" width="1248" height="1320"}
+
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="Aplikasi catatan di iPhone dan ponsel Android, dengan dua catatan dalam daftar di atas formulir yang menampilkan catatan pertama"}
+
+Di iPhone, ketuk bagian layar yang kosong untuk menyembunyikan papan ketik; papan ketik Android memiliki tombol untuk melakukannya. `wails3 shot` dan alamat MCP hanya tersedia untuk desktop; build untuk ponsel tidak memiliki keduanya.
+
 ### Bangun dan serahkan aplikasinya
 
 ```bash
@@ -661,6 +719,7 @@ Buka aplikasi yang telah dipaketkan dari pengelola berkas Anda, tambahkan catata
 | `invalid remote git URL` dari `wails3 init` | `wails3` Anda tidak mengenali `fluid-starter`, sehingga merupakan salinan versi lama. Periksa `wails3 version` |
 | `wails3` menampilkan bantuannya dan tidak melakukan apa pun | Ini adalah salinan versi lama yang sama, yang tidak mengenali perintah tersebut |
 | `no required module provides package` atau `missing go.sum entry` untuk `pkg/data` | Jalankan `go mod tidy` di dalam proyek. Baris `go get` yang disarankan Go bukan yang Anda perlukan di sini |
+| `requires an Android NDK` dari `wails3 run` | Instal NDK seperti yang ditunjukkan di [Ponsel dan tablet](/experimental/fluidui/mobile/#android-tools), lalu atur `ANDROID_HOME` |
 | Aplikasi menolak untuk dimulai dan menyebutkan rendering | Komputer ini tidak memiliki GPU yang dapat digunakan toolkit. Tetapkan `WAILS_FLUIDUI_SOFTWARE=1` untuk menjalankannya sekali |
 
 ## Langkah selanjutnya

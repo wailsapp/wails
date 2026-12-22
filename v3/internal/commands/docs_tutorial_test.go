@@ -66,4 +66,10 @@ func TestNotesTutorialBuildsAtEveryStep(t *testing.T) {
 		t.Fatal("the tutorial has no block tagged \"windows\"")
 	}
 	build("windows", blocks["windows"])
+	// The phone step replaces the notes function of the last listing.
+	start, end := strings.Index(blocks["windows"], "func notes("), strings.Index(blocks["windows"], "func stats(")
+	if blocks["phone"] == "" || start < 0 || end < start {
+		t.Fatal("the phone step replaces notes, which the listing before it needs, before stats")
+	}
+	build("phone", blocks["windows"][:start]+blocks["phone"]+"\n\n"+blocks["windows"][end:])
 }

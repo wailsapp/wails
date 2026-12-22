@@ -43,6 +43,18 @@
       "updatedAt": "2026-12-21T21:45:29Z"
     },
     "a0004-title-01": {
+      "sourceHash": "1f7296697402f6caaa003ba2473dbceb5babfdd701eaa9a80e825432e287f427",
+      "targetHash": "3b1748d657e4414a3ba16491a0ea98c6d750c16bd48f741177ec2a0a96253666",
+      "machineHash": "3b1748d657e4414a3ba16491a0ea98c6d750c16bd48f741177ec2a0a96253666",
+      "machineText": "Galeri komponen di Android Emulator: dasbor dapat digulir, tema gelap diaktifkan, dan pemilih membuka bagan",
+      "status": "machine-translated",
+      "sourcePreview": "The component gallery on the Android Emulator: the dashboard scrolls, the dark theme is turned on, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T06:50:14Z"
+    },
+    "a0005-title-01": {
       "sourceHash": "18fdd549b2ed367ac0c74cbec1214644728515b30edbcb78e7d322757a7c8359",
       "targetHash": "e318575cb739c16e0e7ba737c013e739b2686080a478cf060bb8b125c70fa574",
       "machineHash": "e318575cb739c16e0e7ba737c013e739b2686080a478cf060bb8b125c70fa574",
@@ -55,16 +67,16 @@
       "updatedAt": "2026-12-21T21:45:29Z"
     },
     "b0001-text-01": {
-      "sourceHash": "52b22413a90ca50f36b492d13e926aa3d7869dbb4b61310c6e00021c73f175d2",
-      "targetHash": "2bed4e70a54f1d997cbd3fc260fdc55c72a9f412d82b9fb60a4a6770ff98919b",
-      "machineHash": "2bed4e70a54f1d997cbd3fc260fdc55c72a9f412d82b9fb60a4a6770ff98919b",
-      "machineText": "`main.go` yang sama berjalan di iPhone, iPad, atau perangkat Android. Di iOS, jendela digambar dengan Metal, sedangkan di Android dengan OpenGL ES. Tidak ada perubahan pada kode Anda. Jendela yang Anda buka dengan `app.Window.NewFluidUIWindow` memenuhi layar, dan widget menerima input sentuh maupun input dari mouse dan papan ketik.",
+      "sourceHash": "afdc314c4d404e563bf7455a796966e767b23e0e5cd5f95cba3290a98022a9a0",
+      "targetHash": "e363c0442fe24aa9985e54fa1986102cd15eee55d27d4505a632feb6e7008ed0",
+      "machineHash": "e363c0442fe24aa9985e54fa1986102cd15eee55d27d4505a632feb6e7008ed0",
+      "machineText": "`main.go` yang sama dapat dijalankan di iPhone, iPad, atau perangkat Android. Di iOS, jendela dirender dengan Metal, sedangkan di Android dengan OpenGL ES. Tidak ada bagian kode Anda yang dikhususkan untuk satu platform. Jendela pertama yang Anda buka dengan `app.Window.NewFluidUIWindow` akan memenuhi layar, dan widget dapat menerima input sentuh maupun input dari mouse dan papan ketik. Tata letak yang dibuat untuk jendela lebar mungkin perlu dibungkus pada ponsel: langkah-langkah terakhir dalam [tutorial catatan](/tutorials/05-notes-fluidui/) menunjukkan caranya.",
       "status": "machine-translated",
       "sourcePreview": "The same `main.go` runs on an iPhone, an iPad or an Android device. On iOS the window draws with Met…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:45:29Z"
+      "updatedAt": "2026-12-22T06:54:38Z"
     },
     "b0002-heading-01": {
       "sourceHash": "77e0984d5008cddd7342c3d9865b283958413fa493ec300a1eafeb0e1c13c013",

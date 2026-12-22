@@ -5,7 +5,7 @@ slug: "experimental/fluidui/mobile"
 sourcePath: "experimental/fluidui/mobile.md"
 ---
 
-Dieselbe `main.go` läuft auf einem iPhone, einem iPad oder einem Android-Gerät. Unter iOS zeichnet das Fenster mit Metal, unter Android mit OpenGL ES. An Ihrem Code ändert sich nichts. Das mit `app.Window.NewFluidUIWindow` geöffnete Fenster füllt den Bildschirm aus, und die Widgets lassen sich sowohl per Touch als auch mit Maus und Tastatur bedienen.
+Dieselbe `main.go` läuft auf einem iPhone, einem iPad oder einem Android-Gerät. Unter iOS wird das Fenster mit Metal gezeichnet, unter Android mit OpenGL ES. Ihr Code enthält nichts Plattformspezifisches. Das erste Fenster, das Sie mit `app.Window.NewFluidUIWindow` öffnen, füllt den Bildschirm aus, und die Widgets lassen sich sowohl per Touch als auch mit Maus und Tastatur bedienen. Ein für ein breites Fenster erstelltes Layout muss auf einem Smartphone möglicherweise umbrechen: Das [Notes-Tutorial](/tutorials/05-notes-fluidui/) zeigt in seinen letzten Schritten, wie das geht.
 
 @carousel{label="Die Komponentengalerie unter Android"}
 @image{light="/assets/fluidui/mobile-phone-light.webp" dark="/assets/fluidui/mobile-phone-dark.webp" alt="Die Komponentengalerie auf zwei Android-Smartphones: Eines zeigt das Dashboard mit Statistik-Kacheln und einer Profilkarte, das andere den Diagrammbereich; jeweils unter dem Wails-Logo und einer Bereichsauswahl" expand}
@@ -16,6 +16,8 @@ Dieselbe `main.go` läuft auf einem iPhone, einem iPad oder einem Android-Gerät
 
 **Tablet.** Auf einem Tablet ist genug Platz für dasselbe Layout wie auf dem Desktop. Beide folgen der Hell- oder Dunkeleinstellung des Systems.
 @end
+
+@video{src="/assets/videos/gallery-android-av1.mp4, /assets/videos/gallery-android-h264.mp4" poster="/assets/videos/gallery-android-poster.webp" title="Die Komponentengalerie im Android-Emulator: Das Dashboard lässt sich scrollen, das dunkle Design ist aktiviert und der Auswahlbereich öffnet die Diagramme" width="540" height="1212"}
 
 @note{type="caution" title="Neu"}
 Die Unterstützung für Smartphones und Tablets ist neuer als die für Desktops. Texteingabe und Installation wurden auf einem iPhone getestet, alles Weitere im iOS Simulator und im Android Emulator; auf einem Android-Gerät wurde noch nichts ausgeführt. Unter [Bekannte Einschränkungen](/experimental/fluidui/what-to-expect/) finden Sie die Funktionen, von denen bekannt ist, dass sie nicht funktionieren.
