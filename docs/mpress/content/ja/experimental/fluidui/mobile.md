@@ -60,6 +60,8 @@ wails3 run --target android/amd64
 
 どちらもアプリケーションをビルドしてインストールし、起動します。Android ではさらにログも表示します。`--device` は特定のデバイスまたはシミュレーターを選択するもので、iPhone または iPad では必須です。Android では、`--emulator` に起動する仮想デバイスの名前を指定します。`wails3 dev` でも同じ `--target` を指定できます。
 
+`data` または SQLite サービスを使用してデータを保存するアプリケーションは、x86_64 Android を実行する PC 上の Android Emulator では即座に停止します。これらが使用する SQLite が、x86_64 Android で禁止されているシステムコールを行うためです。この問題がアップストリームで修正されるまでは、まずプロジェクト内で `go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1` と `go mod tidy` を実行してください。実機のスマートフォンと arm64 エミュレーターには影響しません。
+
 Android Emulator は、コンピューターの GPU を使用して描画する必要があります。使用できる GPU がない場合にエミュレーターが行うような、SwiftShader によるソフトウェア描画は拒否されます。アプリケーションは起動後すぐに終了し、ログには `hardware GPU required` と表示されます。スマートフォンでは、現時点でソフトウェア描画を許可する設定はありません。そのため、GPU を有効にしてエミュレーターを起動してください：
 `emulator -avd <name> -gpu host`。
 

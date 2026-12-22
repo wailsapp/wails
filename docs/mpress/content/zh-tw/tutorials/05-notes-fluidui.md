@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 每個命令都會建置、安裝並啟動應用程式。筆記會儲存在手機上，位於應用程式自己的儲存空間中。
 
+PC 上的 Android Emulator 執行 x86_64 Android；如果應用程式呼叫了 x86_64 從較新版系統呼叫出現前保留下來的某些系統呼叫，系統便會阻止該應用程式執行，而 `data` 所使用的 SQLite 正會呼叫這些系統呼叫。在上游修正此問題之前，請先將專案指向修補過的副本，再執行 `android/amd64`：
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+手機以及搭載 Apple 晶片的 Mac 上的模擬器都執行 arm64 Android，不需要進行上述任何處理。
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS Simulator 和 Android Emulator 上的筆記應用程式：新增並開啟兩則筆記，然後刪除其中一則" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iOS 模擬器與 Android 模擬器中的筆記應用程式，表單上方的清單中有兩則筆記，表單顯示其中第一則筆記"}

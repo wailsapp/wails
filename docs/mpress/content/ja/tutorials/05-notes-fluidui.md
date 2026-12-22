@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 各コマンドはアプリケーションをビルドし、インストールして起動します。ノートはスマートフォン上のアプリケーション専用ストレージに保存されます。
 
+PC 上の Android Emulator は x86_64 Android を実行します。この環境では、新しいシステムコールが導入される前から x86_64 に残されている一部のシステムコールを使用するアプリケーションは停止され、`data` が使用する SQLite はそれらのシステムコールを使用します。アップストリームで修正されるまでは、`android/amd64` を実行する前に、プロジェクトの参照先をパッチ適用済みのコピーに変更してください。
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+実機のスマートフォンと Apple シリコン搭載 Mac 上のエミュレーターは arm64 Android を実行するため、この対応は一切不要です。
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS SimulatorとAndroid Emulator上のノートアプリケーション：2件のノートを追加して開き、そのうち1件を削除する様子" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iOS Simulator と Android Emulator 上のノートアプリケーション。フォームの上のリストに 2 件のノートがあり、フォームにはそのうち最初のノートが表示されている"}

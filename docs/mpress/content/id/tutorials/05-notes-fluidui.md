@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 Setiap perintah membangun aplikasi, menginstalnya, lalu menjalankannya. Catatan disimpan di ponsel, dalam penyimpanan milik aplikasi itu sendiri.
 
+Android Emulator di PC menjalankan Android x86_64, yang menghentikan aplikasi jika aplikasi tersebut melakukan beberapa panggilan sistem lama yang dipertahankan x86_64 sebelum panggilan yang lebih baru tersedia; SQLite yang digunakan oleh `data` melakukan panggilan tersebut. Hingga masalah ini diperbaiki di upstream, arahkan proyek ke salinan yang telah ditambal sebelum menjalankan `android/amd64`:
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+Ponsel, serta emulator di Mac dengan Apple silicon, menjalankan Android arm64 dan tidak memerlukan semua ini.
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="Aplikasi catatan di iOS Simulator dan Android Emulator: dua catatan ditambahkan dan dibuka, lalu salah satunya dihapus" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="Aplikasi catatan di iOS Simulator dan Android Emulator, dengan dua catatan dalam daftar di atas formulir yang menampilkan catatan pertama"}

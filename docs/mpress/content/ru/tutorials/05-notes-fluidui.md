@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 Каждая из этих команд собирает приложение, устанавливает и запускает его. Заметки хранятся на телефоне в собственном хранилище приложения.
 
+Эмулятор Android на ПК запускает x86_64-версию Android, которая останавливает приложение, если оно выполняет некоторые системные вызовы, сохранённые в x86_64 со времён до появления их более новых вариантов; именно такие вызовы выполняет SQLite, используемый `data`. Пока проблема не будет исправлена в исходном проекте, перед запуском `android/amd64` укажите проекту исправленную копию:
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+Телефон и эмулятор на компьютере Mac с процессором Apple silicon запускают arm64-версию Android, поэтому всё это для них не требуется.
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="Приложение заметок в симуляторе iOS и эмуляторе Android: добавлены и открыты две заметки, затем одна из них удалена" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="Приложение для заметок в симуляторе iOS и эмуляторе Android: над формой отображается список из двух заметок, а в форме — первая из них"}

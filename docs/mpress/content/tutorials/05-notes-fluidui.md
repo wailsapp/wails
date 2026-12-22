@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 Each builds the application, installs it and starts it. The notes are kept on the phone, in the application's own storage.
 
+The Android Emulator on a PC runs x86_64 Android, which stops an application that makes some of the system calls x86_64 kept from before the newer ones, and the SQLite that `data` uses makes them. Until that is fixed upstream, point the project at a patched copy before you run `android/amd64`:
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+A phone, and the emulator on a Mac with Apple silicon, run arm64 Android and need none of this.
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="The notes application on the iOS Simulator and the Android Emulator: two notes are added, opened and one is deleted" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="The notes application on the iOS Simulator and the Android Emulator, with two notes in the list above the form, which shows the first of them"}

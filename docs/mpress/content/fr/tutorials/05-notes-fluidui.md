@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 Chaque commande compile l’application, l’installe et la démarre. Les notes sont conservées sur le téléphone, dans le stockage propre à l’application.
 
+L’émulateur Android sur un PC exécute Android x86_64, qui arrête toute application effectuant certains appels système x86_64 conservés d’avant l’introduction des plus récents. Or, la version de SQLite utilisée par `data` effectue ces appels. En attendant que ce problème soit corrigé en amont, configurez le projet pour utiliser une copie corrigée avant d’exécuter `android/amd64` :
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+Un téléphone, ainsi que l’émulateur sur un Mac avec puce Apple, exécute Android arm64 et ne nécessite aucune de ces étapes.
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="L’application de notes dans le simulateur iOS et l’émulateur Android : deux notes sont ajoutées et ouvertes, puis l’une d’elles est supprimée" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="L’application de notes dans le simulateur iOS et l’émulateur Android, avec deux notes dans la liste au-dessus du formulaire, qui affiche la première"}

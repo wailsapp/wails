@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 每条命令都会构建并安装应用，然后启动它。笔记保存在手机上应用自己的存储空间中。
 
+PC 上的 Android Emulator 运行 x86_64 Android。对于某些系统调用，x86_64 保留了旧调用，之后才引入了新调用；如果应用程序使用了这些旧调用，Android 就会终止该应用程序，而 `data` 使用的 SQLite 正会发出这些调用。在上游修复此问题之前，请先将项目指向已打补丁的副本，再运行 `android/amd64`：
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+实体手机以及搭载 Apple 芯片的 Mac 上的模拟器运行 arm64 Android，无需进行上述任何操作。
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS 模拟器和 Android 模拟器中的笔记应用：添加并打开了两条笔记，随后删除了其中一条" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iOS 模拟器和 Android 模拟器中的笔记应用：表单上方的列表中有两条笔记，表单显示其中第一条"}

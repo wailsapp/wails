@@ -171,3 +171,5 @@ require (
 	modernc.org/memory v1.11.0 // indirect
 	mvdan.cc/sh/v3 v3.12.0 // indirect
 )
+
+replace modernc.org/libc => github.com/wailsapp/libc v1.67.6-wails.1

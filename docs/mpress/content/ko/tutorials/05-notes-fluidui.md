@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 각 명령은 애플리케이션을 빌드하고 설치한 후 실행합니다. 메모는 휴대전화의 애플리케이션 전용 저장소에 보관됩니다.
 
+PC의 Android Emulator는 x86_64 Android를 실행합니다. 이 환경은 최신 시스템 호출이 도입되기 전부터 x86_64에 남아 있던 일부 시스템 호출을 사용하는 애플리케이션을 중지하며, `data`에서 사용하는 SQLite가 이러한 호출을 수행합니다. 이 문제가 업스트림에서 수정될 때까지는 `android/amd64`을 실행하기 전에 프로젝트가 패치된 복사본을 가리키도록 설정하세요.
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+휴대전화와 Apple silicon이 탑재된 Mac의 에뮬레이터는 arm64 Android를 실행하므로 이 작업이 전혀 필요하지 않습니다.
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS Simulator와 Android Emulator에서 실행되는 메모 애플리케이션: 메모 두 개를 추가하고 열어 본 후 하나를 삭제하는 모습" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iOS Simulator와 Android Emulator에서 실행 중인 메모 애플리케이션. 양식 위 목록에 메모 두 개가 있고, 양식에는 첫 번째 메모가 표시되어 있음"}

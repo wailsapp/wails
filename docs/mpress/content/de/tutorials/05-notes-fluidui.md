@@ -693,6 +693,15 @@ wails3 run --target android/amd64
 
 Jeder dieser Befehle erstellt die Anwendung, installiert sie und startet sie. Die Notizen werden auf dem Smartphone im anwendungseigenen Speicher abgelegt.
 
+Der Android-Emulator auf einem PC führt x86_64-Android aus. Dieses beendet eine Anwendung, die einige der älteren, von x86_64 beibehaltenen Systemaufrufe verwendet; das von `data` verwendete SQLite führt solche Aufrufe aus. Bis dies im Upstream behoben ist, verweise das Projekt auf eine gepatchte Kopie, bevor du `android/amd64` ausführst:
+
+```bash
+go mod edit -replace modernc.org/libc=github.com/wailsapp/libc@v1.67.6-wails.1
+go mod tidy
+```
+
+Ein Smartphone und der Emulator auf einem Mac mit Apple-Chip führen arm64-Android aus und benötigen nichts davon.
+
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="Die Notizanwendung im iOS Simulator und Android Emulator: Zwei Notizen werden hinzugefügt und geöffnet, anschließend wird eine davon gelöscht" width="1248" height="1320"}
 
 @image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="Die Notizenanwendung im iOS-Simulator und Android-Emulator mit zwei Notizen in der Liste über dem Formular, das die erste davon anzeigt"}
