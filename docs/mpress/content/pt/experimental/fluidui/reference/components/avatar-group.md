@@ -1,6 +1,6 @@
 ---
 title: "Grupo de avatares"
-description: "Um grupo de avatares mostra várias pessoas ao mesmo tempo, seja sobrepostas em uma pilha ou lado a lado. Quando há mais pessoas do que Max, as restantes são agrupadas em um círculo +N."
+description: "Um grupo de avatares exibe várias pessoas ao mesmo tempo, sobrepostas em uma pilha ou lado a lado. Quando há mais membros do que o valor de Max, ele exibe Max círculos, sendo o último um +N que representa os demais."
 slug: "experimental/fluidui/reference/components/avatar-group"
 sourcePath: "experimental/fluidui/reference/components/avatar-group.md"
 ---

@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T22:13:13Z"
     },
     "b0005-text-01": {
-      "sourceHash": "ca727c2178de6ad3d602fcca9633647a4e4a909fad3b7d43727aa5ecae5a19ec",
-      "targetHash": "03605cc8f98f75c3a2b8edb95776681b1732bd449fbce4b567510a3e73bf3318",
-      "machineHash": "03605cc8f98f75c3a2b8edb95776681b1732bd449fbce4b567510a3e73bf3318",
-      "machineText": "NewImage は、ビットマップまたは SVG の画像を表示します。SVG はベクターとして描画され、CSS アニメーションは一度だけ再生されます。Image を指定するか、Source を指定してバックグラウンドで読み込み、flex スタイルでサイズを設定します。Fit は、そのボックスを画像がどのように満たすかを指定します。",
+      "sourceHash": "7bb31227e2fdcba8cea36eaa089e778e60b99edf4cf40c6059b4be80544bb642",
+      "targetHash": "8891418e89368353d972011e28946180b11fe79bac597fe94831a0f95a1a76e0",
+      "machineHash": "8891418e89368353d972011e28946180b11fe79bac597fe94831a0f95a1a76e0",
+      "machineText": "NewImage は、ビットマップまたは SVG の画像を表示します。SVG はベクターとして描画され、CSS アニメーションを再生します。Image を指定するか、Source を指定してバックグラウンドで読み込み、flex スタイルでサイズを設定します。Fit は、画像がそのボックスをどのように満たすかを選択します。",
       "status": "machine-translated",
-      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations …",
+      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations.…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:13Z"
+      "updatedAt": "2026-12-22T10:34:40Z"
     },
     "b0006-heading-01": {
       "sourceHash": "3e4d4340d07f6cf9e01715b31c65957e9feb7704868f43bc420181637e4d7203",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-21T22:13:13Z"
     },
     "b0007-text-01": {
-      "sourceHash": "6bf148f214bb70884c8d07c67e61a7f4dc282b0c2f46ab3827e7797364d7af57",
-      "targetHash": "369c98ec8ca262b737b67dc7ff233218051cd58744ab31f3a392947185f5a85b",
-      "machineHash": "369c98ec8ca262b737b67dc7ff233218051cd58744ab31f3a392947185f5a85b",
-      "machineText": "ImageProps は、画像に表示する内容を指定します。SVG（DecodeSVG、または末尾が .svg の Source、もしくは data:image/svg+xml URL）は、どのサイズでもベクターとして描画されます。初めて表示されたときに CSS アニメーションが一度だけ再生され、動きを抑える設定の場合はアニメーション終了時の状態が表示されます。SVG 内の currentColor には、テーマの前景色が使用されます。",
+      "sourceHash": "4b7be7c1052ca9ab9481e4b900b3e58dd725a41c3ff3a3d88b69393456887ae5",
+      "targetHash": "6eae819f5ba6732de3e1a12f2bf205775138e4728048235a670c67650e403750",
+      "machineHash": "6eae819f5ba6732de3e1a12f2bf205775138e4728048235a670c67650e403750",
+      "machineText": "ImageProps は、画像に何を表示するかを指定します。SVG（DecodeSVG、または .svg で終わる Source、もしくは data:image/svg+xml URL を参照）は、どのサイズでもベクターとして描画され、初めて表示された時点から CSS アニメーションをそれぞれに指定された回数だけ再生します。モーションを減らす設定の場合は、各アニメーションの終了状態を表示します。SVG 内の currentColor には、テーマの前景色が使用されます。",
       "status": "machine-translated",
       "sourcePreview": "ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:13Z"
+      "updatedAt": "2026-12-22T10:34:40Z"
     },
     "b0008-heading-01": {
       "sourceHash": "16e2bd0e4682dd4397e47b4b29438e8840e68bc230f0e75627bff28f399050d6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:13:13Z"
     },
     "fm-description": {
-      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
-      "targetHash": "953bb327b62863d357a59573d0945bc369da3b0eb1248c0b6e096eba9be88813",
-      "machineHash": "953bb327b62863d357a59573d0945bc369da3b0eb1248c0b6e096eba9be88813",
-      "machineText": "画像には、メモリ上のビットマップまたは SVG、あるいはパスや data:image URL からバックグラウンドで読み込んだビットマップまたは SVG を表示できます。デフォルトでは作業ディレクトリ配下のファイルのみ読み込み可能で、ダウンロードは行われません。この動作は UI.SetImageLoader で変更できます。SVG はどのサイズでもベクターとして描画され、CSS アニメーションは一度だけ再生されます。Fit はボックス内での表示方法を選択し、Radius は角を丸めます。",
+      "sourceHash": "65e8647a43e082be66758202cc0db2c94eac76318e5c00b72b381595b16b3ec2",
+      "targetHash": "cbe582e6a7702274813236d2f224b81f11f2a0f33b8b1ececc1661a56cc99809",
+      "machineHash": "cbe582e6a7702274813236d2f224b81f11f2a0f33b8b1ececc1661a56cc99809",
+      "machineText": "画像には、メモリ上のビットマップまたは SVG、あるいはパスや data:image URL からバックグラウンドで読み込んだビットマップまたは SVG が表示されます。デフォルトでは、作業ディレクトリ配下のファイルのみ読み込み可能で、何もダウンロードされません。この動作は UI.SetImageLoader で変更できます。SVG はどのサイズでもベクターとして描画され、表示されると CSS アニメーションを再生します。繰り返しが設定されたアニメーションは反復再生されます。Fit は画像がボックスをどのように満たすかを選択し、Radius は角を丸めます。",
       "status": "machine-translated",
       "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:54Z"
+      "updatedAt": "2026-12-22T10:34:40Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

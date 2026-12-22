@@ -199,16 +199,16 @@
       "updatedAt": "2026-12-21T21:55:17Z"
     },
     "fm-description": {
-      "sourceHash": "4e99293cbead557d9d4d8b3c587516901956c3ee84c8e18f5822b2f7e72daa17",
-      "targetHash": "eb325a20e57fe026095f97c9853197fe771c5682f8e18757851d88b84d9241e1",
-      "machineHash": "eb325a20e57fe026095f97c9853197fe771c5682f8e18757851d88b84d9241e1",
-      "machineText": "Группа аватаров одновременно показывает нескольких людей: с наложением в стопке или рядом друг с другом. Если их больше, чем Max, остальные сворачиваются в круг с обозначением +N.",
+      "sourceHash": "98d6302e80b8f8a9ded5db669cfac45a6144fe9e3dd13c65cc51b67c346c2063",
+      "targetHash": "26018356777a32eff8d544f9725fb47f9ed9f7b7cf5972abb54718ad10424721",
+      "machineHash": "26018356777a32eff8d544f9725fb47f9ed9f7b7cf5972abb54718ad10424721",
+      "machineText": "Группа аватаров отображает несколько человек одновременно: аватары либо частично перекрывают друг друга в стопке, либо располагаются рядом. Если количество участников превышает Max, отображается Max кругов, последний из которых содержит +N, обозначающее остальных участников.",
       "status": "machine-translated",
       "sourcePreview": "An avatar group shows several people at once, either overlapping in a stack or side by side. When th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:17Z"
+      "updatedAt": "2026-12-22T10:34:05Z"
     },
     "fm-title": {
       "sourceHash": "b2b33516237bc9ca83ba8a7529772ce28fc97498c5f824dc3fe45902cfd8eb25",

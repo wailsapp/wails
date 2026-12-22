@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T22:05:32Z"
     },
     "b0005-text-01": {
-      "sourceHash": "ca727c2178de6ad3d602fcca9633647a4e4a909fad3b7d43727aa5ecae5a19ec",
-      "targetHash": "86ca73b0db41437fad3d6b4e7f57c4d0e04932bd1765df38a3539e107e566784",
-      "machineHash": "86ca73b0db41437fad3d6b4e7f57c4d0e04932bd1765df38a3539e107e566784",
-      "machineText": "NewImage menampilkan gambar: bitmap atau SVG, yang digambar sebagai vektor dan memutar animasi CSS-nya satu kali. Berikan Image atau Source untuk dimuat di latar belakang, lalu atur ukurannya dengan gaya flex; Fit menentukan cara gambar mengisi kotak tersebut.",
+      "sourceHash": "7bb31227e2fdcba8cea36eaa089e778e60b99edf4cf40c6059b4be80544bb642",
+      "targetHash": "7afbab0b80d0d946dca71efb87fb3e774b398bacaf395983c21582aa3ce4b00a",
+      "machineHash": "7afbab0b80d0d946dca71efb87fb3e774b398bacaf395983c21582aa3ce4b00a",
+      "machineText": "NewImage menampilkan gambar: bitmap atau SVG, yang digambar sebagai vektor dan menjalankan animasi CSS-nya. Berikan Image atau Source untuk dimuat di latar belakang, lalu atur ukurannya dengan gaya flex; Fit menentukan cara gambar mengisi kotak tersebut.",
       "status": "machine-translated",
-      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations …",
+      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations.…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:05:32Z"
+      "updatedAt": "2026-12-22T10:34:32Z"
     },
     "b0006-heading-01": {
       "sourceHash": "3e4d4340d07f6cf9e01715b31c65957e9feb7704868f43bc420181637e4d7203",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-21T22:05:32Z"
     },
     "b0007-text-01": {
-      "sourceHash": "6bf148f214bb70884c8d07c67e61a7f4dc282b0c2f46ab3827e7797364d7af57",
-      "targetHash": "6032b143c2021efd6c6a8ecc0e1279f3e31b36a996452da53f4be5a8fdcf10fd",
-      "machineHash": "6032b143c2021efd6c6a8ecc0e1279f3e31b36a996452da53f4be5a8fdcf10fd",
-      "machineText": "ImageProps menentukan apa yang ditampilkan oleh gambar. SVG (lihat DecodeSVG, atau Source yang berakhiran .svg maupun URL data:image/svg+xml) digambar sebagai vektor pada ukuran apa pun dan memutar animasi CSS-nya satu kali saat pertama kali ditampilkan, atau menampilkan keadaan akhirnya ketika gerakan dikurangi. currentColor di dalamnya adalah warna latar depan tema.",
+      "sourceHash": "4b7be7c1052ca9ab9481e4b900b3e58dd725a41c3ff3a3d88b69393456887ae5",
+      "targetHash": "9ecf6f7e57003f5257fb30fa8795dfdbf86e344f0689749870c1b29da751208b",
+      "machineHash": "9ecf6f7e57003f5257fb30fa8795dfdbf86e344f0689749870c1b29da751208b",
+      "machineText": "ImageProps menentukan apa yang ditampilkan oleh gambar. SVG (lihat DecodeSVG, atau gunakan Source yang berakhiran .svg maupun URL data:image/svg+xml) digambar sebagai vektor pada ukuran berapa pun dan menjalankan animasi CSS-nya sejak pertama kali ditampilkan, sebanyak jumlah pengulangan yang ditentukan oleh masing-masing animasi, atau menampilkan keadaan akhirnya saat pengurangan gerakan diaktifkan. currentColor di dalamnya adalah warna latar depan tema.",
       "status": "machine-translated",
       "sourcePreview": "ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:05:32Z"
+      "updatedAt": "2026-12-22T10:34:32Z"
     },
     "b0008-heading-01": {
       "sourceHash": "16e2bd0e4682dd4397e47b4b29438e8840e68bc230f0e75627bff28f399050d6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:05:32Z"
     },
     "fm-description": {
-      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
-      "targetHash": "20ff6cb17ee836dcec8e3e50bb0a6306447b5eeaefacd5c580d0dbd32ec188e6",
-      "machineHash": "20ff6cb17ee836dcec8e3e50bb0a6306447b5eeaefacd5c580d0dbd32ec188e6",
-      "machineText": "Gambar menampilkan bitmap atau SVG, baik dari memori maupun yang dimuat di latar belakang dari sebuah path atau URL data:image. Secara default, hanya berkas di dalam direktori kerja yang dapat dimuat dan tidak ada apa pun yang diunduh; UI.SetImageLoader mengubah perilaku tersebut. SVG dirender sebagai vektor pada ukuran apa pun dan menjalankan animasi CSS-nya satu kali. Fit menentukan cara gambar mengisi kotaknya, sedangkan Radius membulatkan sudut-sudutnya.",
+      "sourceHash": "65e8647a43e082be66758202cc0db2c94eac76318e5c00b72b381595b16b3ec2",
+      "targetHash": "10cfc5d82a9b3f94653f8d65918c4e9393a7e83e2859e2048516c295a8a966d9",
+      "machineHash": "10cfc5d82a9b3f94653f8d65918c4e9393a7e83e2859e2048516c295a8a966d9",
+      "machineText": "Gambar menampilkan bitmap atau SVG, baik dari memori maupun yang dimuat di latar belakang dari suatu path atau URL data:image. Secara default, hanya berkas di bawah direktori kerja yang dapat dimuat dan tidak ada yang diunduh; UI.SetImageLoader mengubah perilaku tersebut. SVG digambar sebagai vektor pada ukuran berapa pun dan menjalankan animasi CSS-nya saat ditampilkan, dengan mengulang animasi yang diatur untuk berulang. Fit menentukan cara gambar mengisi kotaknya, sedangkan Radius membulatkan sudutnya.",
       "status": "machine-translated",
       "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:46Z"
+      "updatedAt": "2026-12-22T10:34:32Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

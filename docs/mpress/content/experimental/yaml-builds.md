@@ -41,6 +41,11 @@ Without the variable, YAML build/dev routing and YAML project generation are
 disabled, and `migrate`, `config` and `eject` commands are unavailable.
 Projects that have not migrated continue through the separate embedded Task runtime.
 
+A [FluidUI](/experimental/fluidui/) project, with `native: true` in its `wails.yaml`,
+opts in by itself and needs no variable. Its stock Windows installer is built in Go, so
+it needs no `makensis`. NSIS is needed only for an installer script of your own, NSIS
+defines, or an installer language other than English.
+
 ## Configure a project
 
 To create and configure a project in the browser, run `wails3 init -ui` with the opt-in enabled and follow the [Wake tutorial](/experimental/wake/). Project choices live in `wails.yaml`; edit that file to change an existing project. `wails3 setup` configures shared preferences, tools and signing credentials.
@@ -445,6 +450,7 @@ During `wails3 dev`, enter a command followed by Enter:
 | Command | Action |
 | --- | --- |
 | `r` | Force a rebuild and restart, including an unchanged backend. |
+| `n` | Rebuild and restart with none of the application's state kept. For FluidUI projects on desktop targets. |
 | `b` | Regenerate bindings and rebuild. |
 | `f` | Restart the frontend. |
 | `c` | Clear the terminal. |

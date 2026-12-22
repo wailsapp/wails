@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T22:28:32Z"
     },
     "b0005-text-01": {
-      "sourceHash": "43b847f7884dfff2bee81e558418d0a6521e293f52a6c21b55055bc787261e85",
-      "targetHash": "d2663528623d7af708014254753ad593cd7ab2dcee751e7b9de100e103fb347f",
-      "machineHash": "d2663528623d7af708014254753ad593cd7ab2dcee751e7b9de100e103fb347f",
-      "machineText": "`wails3 init -l` lista todos eles, e `wails3 constructor` abre um projeto com o grafo Connections, que mostra como os elementos estão conectados.",
+      "sourceHash": "eb3a850b128b8386dd92d018adbb79aac8cab1c0b03c0cb3be36684cee7424c3",
+      "targetHash": "503e6d296dc2ffada19a89ca9b3f3771f01505da496db76ef210124449cc3ac6",
+      "machineHash": "503e6d296dc2ffada19a89ca9b3f3771f01505da496db76ef210124449cc3ac6",
+      "machineText": "`wails3 init -l` lista todos eles quando o FluidUI está [ativado](/experimental/fluidui/#turn-it-on), e `wails3 constructor` abre um projeto com o gráfico Connections, que mostra o que está conectado a quê.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 init -l` lists them all, and `wails3 constructor` opens a project with the Connections graph…",
+      "sourcePreview": "`wails3 init -l` lists them all once FluidUI is [turned on](/experimental/fluidui/#turn-it-on), and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:32Z"
+      "updatedAt": "2026-12-22T10:34:56Z"
     },
     "b0006-heading-01": {
       "sourceHash": "19f4cc5db0b94b6e913b7c8cf443c70f0569d93b5cdd99ba5c9e35f76899640f",

@@ -151,16 +151,16 @@
       "updatedAt": "2026-12-21T22:03:40Z"
     },
     "fm-description": {
-      "sourceHash": "07c714ca50e0785c366315930562f80caacdadd87d19f3ad4a9ee566164b88e4",
-      "targetHash": "cc4ebfa285856a4a70fa0757ec88acf90a296c6406a0e1f53eaae255ba47ac25",
-      "machineHash": "cc4ebfa285856a4a70fa0757ec88acf90a296c6406a0e1f53eaae255ba47ac25",
-      "machineText": "Une boîte de dialogue est une fenêtre qui s’affiche par-dessus l’application et conserve le focus jusqu’à sa fermeture. Un bouton l’ouvre en la désignant comme son Trigger. La touche Échap, le bouton de fermeture ou un bouton qui la désigne comme son CloseTarget la ferme.",
+      "sourceHash": "f598e5a85991ad8bdfd47a40ce458eb309c86508a40828a8007a343aff97f98d",
+      "targetHash": "47b7ff03662fa9e41009f91ef19c946a486a6d99a46e323e0158bbcb4fa5a690",
+      "machineHash": "47b7ff03662fa9e41009f91ef19c946a486a6d99a46e323e0158bbcb4fa5a690",
+      "machineText": "Une boîte de dialogue est une fenêtre qui s’affiche par-dessus l’application et conserve le focus jusqu’à sa fermeture. Un bouton l’ouvre en la désignant comme son Trigger. La touche Échap, le bouton de fermeture ou un bouton qui la désigne comme son CloseTarget la ferme. Une pression à l’extérieur la ferme également, sauf si StayOpen est défini.",
       "status": "machine-translated",
       "sourcePreview": "A dialog is a window over the application that holds the focus until it is closed. A button opens it…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:03:40Z"
+      "updatedAt": "2026-12-22T10:34:20Z"
     },
     "fm-title": {
       "sourceHash": "69b51517d04bcfedc122b1ec4e02d8bf21a0137df16babe884974a4f88de8cbf",

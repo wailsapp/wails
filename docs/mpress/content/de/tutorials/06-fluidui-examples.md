@@ -22,7 +22,7 @@ cd tasks
 wails3 dev
 ```
 
-`wails3 init -l` listet alle Beispiele auf, und `wails3 constructor` öffnet ein Projekt mit dem Verbindungsdiagramm, das zeigt, was womit verbunden ist.
+`wails3 init -l` listet sie alle auf, sobald FluidUI [aktiviert](/experimental/fluidui/#turn-it-on) ist, und `wails3 constructor` öffnet ein Projekt mit dem Verbindungsgraphen, der zeigt, was womit verbunden ist.
 
 ## Die Beispiele
 

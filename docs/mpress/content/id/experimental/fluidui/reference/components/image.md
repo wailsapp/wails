@@ -1,6 +1,6 @@
 ---
 title: "Gambar"
-description: "Gambar menampilkan bitmap atau SVG, baik dari memori maupun yang dimuat di latar belakang dari sebuah path atau URL data:image. Secara default, hanya berkas di dalam direktori kerja yang dapat dimuat dan tidak ada apa pun yang diunduh; UI.SetImageLoader mengubah perilaku tersebut. SVG dirender sebagai vektor pada ukuran apa pun dan menjalankan animasi CSS-nya satu kali. Fit menentukan cara gambar mengisi kotaknya, sedangkan Radius membulatkan sudut-sudutnya."
+description: "Gambar menampilkan bitmap atau SVG, baik dari memori maupun yang dimuat di latar belakang dari suatu path atau URL data:image. Secara default, hanya berkas di bawah direktori kerja yang dapat dimuat dan tidak ada yang diunduh; UI.SetImageLoader mengubah perilaku tersebut. SVG digambar sebagai vektor pada ukuran berapa pun dan menjalankan animasi CSS-nya saat ditampilkan, dengan mengulang animasi yang diatur untuk berulang. Fit menentukan cara gambar mengisi kotaknya, sedangkan Radius membulatkan sudutnya."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -48,7 +48,7 @@ func imageExample() fluidui.Element {
 func NewImage(props ImageProps) Element
 ```
 
-NewImage menampilkan gambar: bitmap atau SVG, yang digambar sebagai vektor dan memutar animasi CSS-nya satu kali. Berikan Image atau Source untuk dimuat di latar belakang, lalu atur ukurannya dengan gaya flex; Fit menentukan cara gambar mengisi kotak tersebut.
+NewImage menampilkan gambar: bitmap atau SVG, yang digambar sebagai vektor dan menjalankan animasi CSS-nya. Berikan Image atau Source untuk dimuat di latar belakang, lalu atur ukurannya dengan gaya flex; Fit menentukan cara gambar mengisi kotak tersebut.
 
 ### ImageProps
 
@@ -63,7 +63,7 @@ type ImageProps struct {
 }
 ```
 
-ImageProps menentukan apa yang ditampilkan oleh gambar. SVG (lihat DecodeSVG, atau Source yang berakhiran .svg maupun URL data:image/svg+xml) digambar sebagai vektor pada ukuran apa pun dan memutar animasi CSS-nya satu kali saat pertama kali ditampilkan, atau menampilkan keadaan akhirnya ketika gerakan dikurangi. currentColor di dalamnya adalah warna latar depan tema.
+ImageProps menentukan apa yang ditampilkan oleh gambar. SVG (lihat DecodeSVG, atau gunakan Source yang berakhiran .svg maupun URL data:image/svg+xml) digambar sebagai vektor pada ukuran berapa pun dan menjalankan animasi CSS-nya sejak pertama kali ditampilkan, sebanyak jumlah pengulangan yang ditentukan oleh masing-masing animasi, atau menampilkan keadaan akhirnya saat pengurangan gerakan diaktifkan. currentColor di dalamnya adalah warna latar depan tema.
 
 ### ImageFit
 

@@ -1,6 +1,6 @@
 ---
 title: "토스트"
-description: "토스트는 창 모서리에 잠시 나타났다가 자동으로 사라지는 메시지입니다. 코드 어디에서나 추가할 수 있으며, 실행 취소 같은 동작을 선택적으로 넣을 수 있습니다."
+description: "토스트는 창 모서리에 잠시 나타났다가 자동으로 사라지는 메시지입니다. 창에 NewToaster를 배치한 다음, 코드에서 이 토스터에 토스트를 추가하고 필요에 따라 실행 취소와 같은 작업을 제공할 수 있습니다."
 slug: "experimental/fluidui/reference/components/toast"
 sourcePath: "experimental/fluidui/reference/components/toast.md"
 ---

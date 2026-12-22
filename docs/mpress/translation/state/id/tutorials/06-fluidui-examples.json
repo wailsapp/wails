@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T22:28:47Z"
     },
     "b0005-text-01": {
-      "sourceHash": "43b847f7884dfff2bee81e558418d0a6521e293f52a6c21b55055bc787261e85",
-      "targetHash": "c28e0d9573e6b50f1a2da0323db65e7496085013706d4b2981e4024018fadbba",
-      "machineHash": "c28e0d9573e6b50f1a2da0323db65e7496085013706d4b2981e4024018fadbba",
-      "machineText": "`wails3 init -l` mencantumkan semuanya, sedangkan `wails3 constructor` membuka proyek dengan grafik Koneksi yang menunjukkan hubungan antarbagian.",
+      "sourceHash": "eb3a850b128b8386dd92d018adbb79aac8cab1c0b03c0cb3be36684cee7424c3",
+      "targetHash": "ea9912925fb37d6e827cd5b780d48a2803b9773f1f0b283f07cfc072e5bc0517",
+      "machineHash": "ea9912925fb37d6e827cd5b780d48a2803b9773f1f0b283f07cfc072e5bc0517",
+      "machineText": "`wails3 init -l` mencantumkan semuanya setelah FluidUI [diaktifkan](/experimental/fluidui/#turn-it-on), dan `wails3 constructor` membuka proyek dengan grafik Connections yang menunjukkan hubungan antarbagian.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 init -l` lists them all, and `wails3 constructor` opens a project with the Connections graph…",
+      "sourcePreview": "`wails3 init -l` lists them all once FluidUI is [turned on](/experimental/fluidui/#turn-it-on), and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:47Z"
+      "updatedAt": "2026-12-22T10:34:51Z"
     },
     "b0006-heading-01": {
       "sourceHash": "19f4cc5db0b94b6e913b7c8cf443c70f0569d93b5cdd99ba5c9e35f76899640f",

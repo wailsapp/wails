@@ -1,6 +1,6 @@
 ---
 title: "Toast"
-description: "Un toast est un bref message qui s’affiche dans un coin de la fenêtre, puis disparaît de lui-même. Ajoutez-en un depuis n’importe quel endroit de votre code, avec une action facultative telle qu’Annuler."
+description: "Un toast est un bref message qui s’affiche dans un coin de la fenêtre, puis disparaît automatiquement. Placez un NewToaster dans la fenêtre, puis ajoutez-y des toasts depuis votre code, avec éventuellement une action telle que Undo."
 slug: "experimental/fluidui/reference/components/toast"
 sourcePath: "experimental/fluidui/reference/components/toast.md"
 ---

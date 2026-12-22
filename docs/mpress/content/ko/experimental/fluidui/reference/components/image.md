@@ -1,6 +1,6 @@
 ---
 title: "이미지"
-description: "이미지는 메모리에 있는 비트맵 또는 SVG나 경로 또는 data:image URL에서 백그라운드로 불러온 비트맵 또는 SVG를 표시합니다. 기본적으로 작업 디렉터리 아래의 파일만 불러올 수 있으며 아무것도 다운로드하지 않습니다. UI.SetImageLoader를 사용하면 이 동작을 변경할 수 있습니다. SVG는 어떤 크기에서도 벡터로 그려지며 CSS 애니메이션은 한 번 재생됩니다. Fit은 이미지가 상자를 채우는 방식을 지정하고 Radius는 모서리를 둥글게 만듭니다."
+description: "이미지는 메모리에 있는 비트맵 또는 SVG를 표시하거나, 경로 또는 data:image URL에서 백그라운드로 불러와 표시합니다. 기본적으로 작업 디렉터리 아래의 파일만 불러올 수 있으며 아무것도 다운로드하지 않습니다. UI.SetImageLoader를 사용하면 이 동작을 변경할 수 있습니다. SVG는 크기에 관계없이 벡터로 그려지고, 표시되면 CSS 애니메이션을 재생하며 반복하도록 설정된 애니메이션은 반복 재생합니다. Fit은 이미지가 상자를 채우는 방식을 선택하고, Radius는 모서리를 둥글게 만듭니다."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -48,7 +48,7 @@ func imageExample() fluidui.Element {
 func NewImage(props ImageProps) Element
 ```
 
-NewImage는 비트맵 또는 SVG 그림을 표시합니다. SVG는 벡터로 그려지며 CSS 애니메이션을 한 번 재생합니다. Image를 지정하거나 Source를 지정하여 백그라운드에서 불러오고, flex 스타일로 크기를 설정하세요. Fit은 그림이 해당 상자를 채우는 방식을 선택합니다.
+NewImage는 비트맵 또는 SVG 그림을 표시합니다. SVG는 벡터로 그려지고 CSS 애니메이션을 재생합니다. Image를 지정하거나 Source를 지정하여 백그라운드로 불러오고, flex 스타일로 크기를 설정하세요. Fit은 그림이 해당 상자를 채우는 방식을 선택합니다.
 
 ### ImageProps
 
@@ -63,7 +63,7 @@ type ImageProps struct {
 }
 ```
 
-ImageProps는 이미지에 표시할 내용을 나타냅니다. SVG(DecodeSVG 또는 .svg로 끝나는 Source나 data:image/svg+xml URL 참조)는 크기에 관계없이 벡터로 그려집니다. 처음 표시될 때 CSS 애니메이션을 한 번 재생하며, 모션 감소가 설정되어 있으면 애니메이션이 끝난 상태를 표시합니다. SVG의 currentColor에는 테마의 전경색이 사용됩니다.
+ImageProps는 이미지가 표시할 내용을 정의합니다. SVG(DecodeSVG 또는 .svg로 끝나는 Source나 data:image/svg+xml URL 참조)는 크기에 관계없이 벡터로 그려지며, 처음 표시된 시점부터 각 애니메이션에 지정된 횟수만큼 CSS 애니메이션을 재생합니다. 모션 감소가 설정된 경우에는 애니메이션이 끝난 상태를 표시합니다. SVG의 currentColor에는 테마의 전경색이 사용됩니다.
 
 ### ImageFit
 

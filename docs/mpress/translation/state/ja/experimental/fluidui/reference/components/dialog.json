@@ -151,16 +151,16 @@
       "updatedAt": "2026-12-21T22:07:48Z"
     },
     "fm-description": {
-      "sourceHash": "07c714ca50e0785c366315930562f80caacdadd87d19f3ad4a9ee566164b88e4",
-      "targetHash": "af65cf863cc978e7be6ab3af8784f76798dffb90d064537e6f103887cc42b7c4",
-      "machineHash": "af65cf863cc978e7be6ab3af8784f76798dffb90d064537e6f103887cc42b7c4",
-      "machineText": "ダイアログは、閉じられるまでフォーカスを保持する、アプリケーションの上に表示されるウィンドウです。Trigger としてダイアログ名を指定したボタンで開き、Escape キー、閉じるボタン、または CloseTarget としてダイアログ名を指定したボタンで閉じます。",
+      "sourceHash": "f598e5a85991ad8bdfd47a40ce458eb309c86508a40828a8007a343aff97f98d",
+      "targetHash": "40339a8d6b130637a4ae4986b910013e7aa78f0f71c185066f3d1f945a36b1fa",
+      "machineHash": "40339a8d6b130637a4ae4986b910013e7aa78f0f71c185066f3d1f945a36b1fa",
+      "machineText": "ダイアログはアプリケーション上に表示され、閉じられるまでフォーカスを保持するウィンドウです。ボタンの Trigger にダイアログを指定すると開き、Escape キー、閉じるボタン、または CloseTarget にダイアログを指定したボタンで閉じます。StayOpen が設定されていない限り、ダイアログの外側を押しても閉じます。",
       "status": "machine-translated",
       "sourcePreview": "A dialog is a window over the application that holds the focus until it is closed. A button opens it…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:48Z"
+      "updatedAt": "2026-12-22T10:34:29Z"
     },
     "fm-title": {
       "sourceHash": "69b51517d04bcfedc122b1ec4e02d8bf21a0137df16babe884974a4f88de8cbf",

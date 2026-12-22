@@ -108,26 +108,26 @@ Dalam Go, komponen adalah fungsi yang mengembalikan `Element`. Agen menulis komp
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### Yang membuatnya dapat digunakan kembali
 
-Ada dua hal yang membuatnya dapat digunakan kembali. Setiap ID di dalamnya diawali dengan ID yang diberikan kepadanya karena ID harus unik dalam satu jendela, sehingga nomor ubin kedua adalah `signups-value`. Komponen juga menerima nilainya sebagai `fluidui.Ref`, sehingga nilainya dikendalikan oleh properti. Tetapkan `revenue` dari suatu tindakan, dan ubin akan mengikuti perubahan tersebut. `Grow(1).Basis(fluidui.Px(0))` membagi baris secara merata untuk ketiga ubin.
+Ada dua hal yang membuatnya dapat digunakan kembali. Komponen ini tidak memerlukan ID sendiri, sehingga dapat digunakan lebih dari sekali dalam sebuah jendela: elemen yang dibuatnya diidentifikasi berdasarkan posisinya. Selain itu, komponen ini menerima nilainya sebagai `fluidui.Ref`, sehingga nilainya dikendalikan oleh sebuah properti. Tetapkan `revenue` dari sebuah aksi, dan tile akan mengikuti perubahan tersebut. `Grow(1).Basis(fluidui.Px(0))` membuat ketiga tile memperoleh bagian baris yang sama besar.
 
 `wails_project_shot` menampilkan hasilnya—gambar di bagian atas halaman ini—dalam jendela selebar 560. Dalam jendela yang lebih sempit, "£3,420" berpindah baris, lalu agen memperlebar jendela kembali.
 

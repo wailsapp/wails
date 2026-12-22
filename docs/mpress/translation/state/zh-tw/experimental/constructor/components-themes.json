@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T21:29:52Z"
     },
     "b0017-text-01": {
-      "sourceHash": "307ead837955493d26beb6a789887b801beab17783e9093b758095228a2927b0",
-      "targetHash": "7b1d6d56bf25c7fb50000397f4d0b760efa6dba04234440a5d3e239f075ee3dc",
-      "machineHash": "7b1d6d56bf25c7fb50000397f4d0b760efa6dba04234440a5d3e239f075ee3dc",
-      "machineText": "若要建立自己的主題，請在 Project 分頁中選擇**New theme…**，主題檔案會在設計旁開啟；你也可以自行建立主題檔案。其格式就是 Go 中`window.Theme`所接受的格式：",
+      "sourceHash": "fdfd79a276cedd6734275b64e7f39ae7742dcc6c290b86312b54288cef1debe6",
+      "targetHash": "447f42d272004b474f13766d13f28b685949b0b5ffdba248cce8d7d9b17a5ad9",
+      "machineHash": "447f42d272004b474f13766d13f28b685949b0b5ffdba248cce8d7d9b17a5ad9",
+      "machineText": "若要建立自訂主題，請在「專案」分頁中選擇**新增主題…**，這會開啟設計旁的檔案；您也可以自行建立主題檔案。在 Go 中，`skins.ParseTheme`會讀取相同的格式，而`window.Theme`則接受其傳回的內容。若要從終端機建立檔案：",
       "status": "machine-translated",
       "sourcePreview": "To make your own, choose **New theme…** in the Project tab, which opens the file beside the design, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:29:52Z"
+      "updatedAt": "2026-12-22T10:33:34Z"
     },
     "b0018-text-01": {
       "sourceHash": "aeb14253e367951b6076c7a18abac25a5905688a01b12e0a7516d2190eaf2769",

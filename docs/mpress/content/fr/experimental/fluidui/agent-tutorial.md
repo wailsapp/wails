@@ -108,26 +108,26 @@ En Go, un composant est une fonction qui renvoie un `Element`. Comme `AGENTS.md`
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### Ce qui le rend réutilisable
 
-Deux éléments le rendent réutilisable. Chaque ID qu’il contient commence par celui qui lui a été fourni, car les ID sont uniques dans une fenêtre ; l’ID du nombre de la deuxième vignette est donc `signups-value`. De plus, il reçoit sa valeur sous forme de `fluidui.Ref`, afin qu’une propriété la pilote. Définissez `revenue` à partir d’une action et la vignette suivra. `Grow(1).Basis(fluidui.Px(0))` attribue aux trois vignettes des parts égales de la rangée.
+Deux caractéristiques le rendent réutilisable. Il n’a besoin d’aucun identifiant propre et peut donc être utilisé plusieurs fois dans une fenêtre : ce qu’il crée est nommé d’après son emplacement. De plus, il reçoit sa valeur sous forme de `fluidui.Ref`, ce qui permet de le piloter à l’aide d’une propriété. Définissez `revenue` depuis une action, et la tuile est mise à jour en conséquence. `Grow(1).Basis(fluidui.Px(0))` attribue aux trois tuiles des parts égales de la ligne.
 
 `wails_project_shot` affiche le résultat, illustré par l’image en haut de cette page, dans une fenêtre d’une largeur de 560. Dans une fenêtre plus étroite, « £3,420 » passe à la ligne et l’agent élargit de nouveau la fenêtre.
 

@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T21:29:42Z"
     },
     "b0017-text-01": {
-      "sourceHash": "307ead837955493d26beb6a789887b801beab17783e9093b758095228a2927b0",
-      "targetHash": "949a90db1d858a5bcffd20ae1b8cfc10dd36164b01151b3cf169ec6898b2b769",
-      "machineHash": "949a90db1d858a5bcffd20ae1b8cfc10dd36164b01151b3cf169ec6898b2b769",
-      "machineText": "Untuk membuat tema sendiri, pilih **Tema baru…** di tab Project. Berkas akan terbuka di samping desain. Anda juga dapat membuat berkas tema secara langsung. Formatnya sama dengan yang diterima oleh `window.Theme` di Go:",
+      "sourceHash": "fdfd79a276cedd6734275b64e7f39ae7742dcc6c290b86312b54288cef1debe6",
+      "targetHash": "e2005553c65fc73bef13ad739bea0dc6995148b0803bd82e92893f75804a47e6",
+      "machineHash": "e2005553c65fc73bef13ad739bea0dc6995148b0803bd82e92893f75804a47e6",
+      "machineText": "Untuk membuat tema sendiri, pilih **Tema baru…** di tab Project untuk membuka file di samping desain, atau buat file tema. Di Go, `skins.ParseTheme` membaca format yang sama, lalu `window.Theme` menerima nilai yang dikembalikannya. Untuk membuat file dari terminal:",
       "status": "machine-translated",
       "sourcePreview": "To make your own, choose **New theme…** in the Project tab, which opens the file beside the design, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:29:42Z"
+      "updatedAt": "2026-12-22T10:33:33Z"
     },
     "b0018-text-01": {
       "sourceHash": "aeb14253e367951b6076c7a18abac25a5905688a01b12e0a7516d2190eaf2769",

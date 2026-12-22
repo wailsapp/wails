@@ -1,6 +1,6 @@
 ---
 title: "浮动通知"
-description: "浮动通知是一条短消息，会显示在窗口的一角，然后自行消失。你可以在代码中的任何位置添加浮动通知，并可选择附加“撤销”等操作。"
+description: "Toast 是一种短暂显示在窗口角落、随后自动消失的消息。请在窗口中放置一个 NewToaster，然后通过代码向其中添加 Toast，并可选择提供“撤销”等操作。"
 slug: "experimental/fluidui/reference/components/toast"
 sourcePath: "experimental/fluidui/reference/components/toast.md"
 ---

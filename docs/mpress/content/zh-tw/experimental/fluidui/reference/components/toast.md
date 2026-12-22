@@ -1,6 +1,6 @@
 ---
 title: "快顯通知"
-description: "快顯通知是短暫顯示在視窗角落，之後會自行消失的訊息。您可以在程式碼中的任何位置新增快顯通知，並選擇性提供「復原」之類的動作。"
+description: "Toast 是短暫顯示在視窗角落的訊息，之後會自行消失。請在視窗中放置 NewToaster，再從程式碼將 Toast 加入其中，並可選擇提供「復原」之類的操作。"
 slug: "experimental/fluidui/reference/components/toast"
 sourcePath: "experimental/fluidui/reference/components/toast.md"
 ---

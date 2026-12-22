@@ -1,13 +1,13 @@
 ---
 title: "对话框"
-description: "对话框是显示在应用程序上方的窗口，在关闭前会一直保持焦点。按钮通过将其指定为 Trigger 来打开对话框；按 Escape、点击关闭按钮，或点击将其指定为 CloseTarget 的按钮，都可关闭对话框。"
+description: "对话框是显示在应用程序之上的窗口，关闭前会一直保持焦点。将对话框指定为按钮的 Trigger，即可通过该按钮打开它；按 Escape 键、单击关闭按钮，或将其指定为按钮的 CloseTarget，均可关闭它。单击对话框外部也会将其关闭，除非设置了 StayOpen。"
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="一个标题为“编辑个人资料”的已打开对话框，其中包含说明、文本输入框和“完成”按钮；对话框显示在变暗的窗口上方，窗口中可见用于打开它的“打开对话框”按钮" width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="一个标题为“编辑个人资料”的已打开对话框，其中包含说明、文本输入框和“完成”按钮；对话框显示在变暗的窗口上方，窗口中可见用于打开它的“打开对话框”按钮" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="一个标题为“编辑个人资料”的已打开对话框，其中包含说明、文本输入框和“完成”按钮；对话框显示在变暗的窗口上方，窗口中可见用于打开它的“打开对话框”按钮" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="一个标题为“编辑个人资料”的已打开对话框，其中包含说明、文本输入框和“完成”按钮；对话框显示在变暗的窗口上方，窗口中可见用于打开它的“打开对话框”按钮" width="840" height="319">
 </figure>
 
 ## 示例

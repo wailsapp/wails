@@ -1,6 +1,6 @@
 ---
 title: "面包屑导航"
-description: "面包屑导航以链接路径的形式显示用户在层级结构中的位置，并允许用户返回上级。最后一项是当前页面。"
+description: "面包屑以链接路径的形式显示用户在层级结构中的当前位置，并可让用户返回上级。标记为“当前”的项目表示当前页面。"
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

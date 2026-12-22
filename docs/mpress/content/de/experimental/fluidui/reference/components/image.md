@@ -1,6 +1,6 @@
 ---
 title: "Bild"
-description: "Ein Bild zeigt eine Bitmap oder eine SVG-Grafik, entweder aus dem Arbeitsspeicher oder im Hintergrund aus einem Pfad beziehungsweise einer data:image-URL geladen. Standardmäßig können nur Dateien unterhalb des Arbeitsverzeichnisses geladen werden, und es wird nichts heruntergeladen; UI.SetImageLoader ändert dieses Verhalten. Eine SVG-Grafik wird in jeder Größe als Vektorgrafik dargestellt und spielt ihre CSS-Animationen einmal ab. Fit legt fest, wie sie ihren Rahmen ausfüllt, und Radius rundet die Ecken ab."
+description: "Ein Bild zeigt eine Bitmap oder eine SVG-Grafik aus dem Speicher oder lädt sie im Hintergrund über einen Pfad oder eine data:image-URL. Standardmäßig können nur Dateien unterhalb des Arbeitsverzeichnisses geladen werden, und es wird nichts heruntergeladen; UI.SetImageLoader ändert dieses Verhalten. Eine SVG-Grafik wird bei jeder Größe als Vektorgrafik gezeichnet und gibt beim Anzeigen ihre CSS-Animationen wieder; als wiederholend definierte Animationen werden wiederholt. Fit legt fest, wie das Bild seinen Rahmen ausfüllt, und Radius rundet die Ecken ab."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -48,7 +48,7 @@ func imageExample() fluidui.Element {
 func NewImage(props ImageProps) Element
 ```
 
-NewImage zeigt ein Bild an: eine Bitmap oder eine SVG-Grafik, die als Vektorgrafik gezeichnet wird und ihre CSS-Animationen einmal abspielt. Gib Image oder eine Source zum Laden im Hintergrund an und lege die Größe über den Flex-Stil fest. Fit bestimmt, wie das Bild diesen Rahmen ausfüllt.
+NewImage zeigt ein Bild an: eine Bitmap oder eine SVG-Grafik, die als Vektorgrafik gezeichnet wird und ihre CSS-Animationen wiedergibt. Übergib das Bild mit Image oder eine im Hintergrund zu ladende Quelle mit Source und lege seine Größe über den Flex-Stil fest; Fit bestimmt, wie das Bild diesen Rahmen ausfüllt.
 
 ### ImageProps
 
@@ -63,7 +63,7 @@ type ImageProps struct {
 }
 ```
 
-ImageProps legt fest, was ein Bild anzeigt. Eine SVG-Grafik (siehe DecodeSVG oder eine Source mit der Endung .svg beziehungsweise eine data:image/svg+xml-URL) wird bei jeder Größe als Vektorgrafik gezeichnet. Beim ersten Anzeigen spielt sie ihre CSS-Animationen einmal ab; bei reduzierter Bewegung zeigt sie deren Endzustand. currentColor entspricht darin der Vordergrundfarbe des Themes.
+ImageProps legt fest, was ein Bild zeigt. Eine SVG-Grafik (siehe DecodeSVG oder eine Source, die auf .svg endet oder eine data:image/svg+xml-URL enthält) wird bei jeder Größe als Vektorgrafik gezeichnet und gibt ihre CSS-Animationen ab dem ersten Anzeigen so oft wieder, wie jeweils festgelegt; bei reduzierter Bewegung zeigt sie stattdessen deren Endzustände. currentColor entspricht darin der Vordergrundfarbe des Themes.
 
 ### ImageFit
 

@@ -1,13 +1,13 @@
 ---
 title: "대화 상자"
-description: "대화 상자는 닫힐 때까지 포커스를 유지하며 애플리케이션 위에 표시되는 창입니다. 버튼에서 대화 상자를 Trigger로 지정하면 열리고, Escape 키나 닫기 버튼을 누르거나 해당 대화 상자를 CloseTarget으로 지정한 버튼을 누르면 닫힙니다."
+description: "대화 상자는 닫힐 때까지 포커스를 유지하며 애플리케이션 위에 표시되는 창입니다. 버튼에서 대화 상자를 Trigger로 지정하면 열리고, Escape 키나 닫기 버튼 또는 대화 상자를 CloseTarget으로 지정한 버튼을 누르면 닫힙니다. StayOpen이 설정되어 있지 않으면 대화 상자 바깥을 눌러도 닫힙니다."
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="어두워진 창 위에 열린 Edit profile 대화 상자. 설명, 텍스트 입력란, Done 버튼과 이 대화 상자를 연 Open dialog 버튼이 표시되어 있습니다." width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="어두워진 창 위에 열린 Edit profile 대화 상자. 설명, 텍스트 입력란, Done 버튼과 이 대화 상자를 연 Open dialog 버튼이 표시되어 있습니다." width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="어두워진 창 위에 열린 Edit profile 대화 상자. 설명, 텍스트 입력란, Done 버튼과 이 대화 상자를 연 Open dialog 버튼이 표시되어 있습니다." width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="어두워진 창 위에 열린 Edit profile 대화 상자. 설명, 텍스트 입력란, Done 버튼과 이 대화 상자를 연 Open dialog 버튼이 표시되어 있습니다." width="840" height="319">
 </figure>
 
 ## 예제

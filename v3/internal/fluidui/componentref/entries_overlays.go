@@ -9,7 +9,7 @@ import (
 var overlayEntries = []Entry{
 	{
 		ID: "dialog", Name: "Dialog",
-		Summary: "A dialog is a window over the application that holds the focus until it is closed. A button opens it by naming it as its Trigger, and Escape, the close button or a button naming it as its CloseTarget closes it.",
+		Summary: "A dialog is a window over the application that holds the focus until it is closed. A button opens it by naming it as its Trigger, and Escape, the close button or a button naming it as its CloseTarget closes it. A press outside it closes it too, unless StayOpen is set.",
 		Alt:     "An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it",
 		API:     []string{"NewDialog", "DialogProps", "DialogOptions", "UI.OpenOverlay"},
 		Example: dialogExample,
@@ -76,7 +76,7 @@ var overlayEntries = []Entry{
 	},
 	{
 		ID: "toast", Name: "Toast",
-		Summary: "A toast is a brief message that appears in a corner of the window, then goes away on its own. Add one from anywhere in your code, with an optional action such as Undo.",
+		Summary: "A toast is a brief message that appears in a corner of the window, then goes away on its own. Put a NewToaster in the window, then add toasts to it from your code, with an optional action such as Undo.",
 		Alt:     "A window with Save and Fail buttons and, in its bottom right corner, two toast cards: Changes saved with Undo and Dismiss buttons, and a red Could not save",
 		API:     []string{"NewToaster", "ToasterOptions", "Toaster", "ToastOptions", "ToastPosition", "UI.AddToaster"},
 		Example: toastExample,

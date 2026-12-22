@@ -151,16 +151,16 @@
       "updatedAt": "2026-12-21T22:03:14Z"
     },
     "fm-description": {
-      "sourceHash": "07c714ca50e0785c366315930562f80caacdadd87d19f3ad4a9ee566164b88e4",
-      "targetHash": "01270c3811abd70a11cdfa9124c7a0160deeda3e95afe206b4eb9ccd83a8f967",
-      "machineHash": "01270c3811abd70a11cdfa9124c7a0160deeda3e95afe206b4eb9ccd83a8f967",
-      "machineText": "对话框是显示在应用程序上方的窗口，在关闭前会一直保持焦点。按钮通过将其指定为 Trigger 来打开对话框；按 Escape、点击关闭按钮，或点击将其指定为 CloseTarget 的按钮，都可关闭对话框。",
+      "sourceHash": "f598e5a85991ad8bdfd47a40ce458eb309c86508a40828a8007a343aff97f98d",
+      "targetHash": "015e984a6b1bf0a5962ad6d2fa1e4d198f8ad2c9aa39b023e4ee7a74c30b7fff",
+      "machineHash": "015e984a6b1bf0a5962ad6d2fa1e4d198f8ad2c9aa39b023e4ee7a74c30b7fff",
+      "machineText": "对话框是显示在应用程序之上的窗口，关闭前会一直保持焦点。将对话框指定为按钮的 Trigger，即可通过该按钮打开它；按 Escape 键、单击关闭按钮，或将其指定为按钮的 CloseTarget，均可关闭它。单击对话框外部也会将其关闭，除非设置了 StayOpen。",
       "status": "machine-translated",
       "sourcePreview": "A dialog is a window over the application that holds the focus until it is closed. A button opens it…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:03:14Z"
+      "updatedAt": "2026-12-22T10:34:16Z"
     },
     "fm-title": {
       "sourceHash": "69b51517d04bcfedc122b1ec4e02d8bf21a0137df16babe884974a4f88de8cbf",

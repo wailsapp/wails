@@ -199,16 +199,16 @@
       "updatedAt": "2026-12-21T21:55:59Z"
     },
     "fm-description": {
-      "sourceHash": "4e99293cbead557d9d4d8b3c587516901956c3ee84c8e18f5822b2f7e72daa17",
-      "targetHash": "bcd734dbc99c21a26d4b6c1c5f27fc6a5e2d9ea6e16bbc556ba444ee488265fc",
-      "machineHash": "bcd734dbc99c21a26d4b6c1c5f27fc6a5e2d9ea6e16bbc556ba444ee488265fc",
-      "machineText": "头像组可同时显示多个人，既可以堆叠重叠，也可以并排排列。当人数超过 Max 时，其余成员会折叠为一个 +N 圆形指示项。",
+      "sourceHash": "98d6302e80b8f8a9ded5db669cfac45a6144fe9e3dd13c65cc51b67c346c2063",
+      "targetHash": "4dc7883aecfae318dc8579f9422cf42945d2ef01c4626457c741065f46b2a681",
+      "machineHash": "4dc7883aecfae318dc8579f9422cf42945d2ef01c4626457c741065f46b2a681",
+      "machineText": "头像组可同时显示多个人，可采用重叠堆叠或并排布局。当成员数超过 Max 时，它会显示 Max 个圆形头像，其中最后一个以 +N 表示其余成员。",
       "status": "machine-translated",
       "sourcePreview": "An avatar group shows several people at once, either overlapping in a stack or side by side. When th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:59Z"
+      "updatedAt": "2026-12-22T10:34:03Z"
     },
     "fm-title": {
       "sourceHash": "b2b33516237bc9ca83ba8a7529772ce28fc97498c5f824dc3fe45902cfd8eb25",

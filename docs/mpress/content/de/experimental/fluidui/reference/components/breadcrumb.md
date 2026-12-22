@@ -1,6 +1,6 @@
 ---
 title: "Breadcrumb-Navigation"
-description: "Eine Breadcrumb-Navigation zeigt anhand einer Folge von Links, wo sich der Benutzer in einer Hierarchie befindet, und führt ihn zu übergeordneten Ebenen zurück. Das letzte Element ist die aktuelle Seite."
+description: "Eine Breadcrumb-Navigation zeigt die Position des Benutzers innerhalb einer Hierarchie als Folge von Links an und ermöglicht die Navigation zurück zu übergeordneten Ebenen. Das mit „Current“ gekennzeichnete Element ist die aktuelle Seite."
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

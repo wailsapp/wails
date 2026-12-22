@@ -19,16 +19,16 @@
       "updatedAt": "2026-12-21T21:31:05Z"
     },
     "b0001-text-01": {
-      "sourceHash": "c1e23dd1057265a60c71989293144fb6c319feca84fa0c069788a1bd4dc474a1",
-      "targetHash": "8097ac61db9bd644254c2b0e29604c3ffce309c02ef94befa5837dbf7b733732",
-      "machineHash": "8097ac61db9bd644254c2b0e29604c3ffce309c02ef94befa5837dbf7b733732",
-      "machineText": "**Deploy** 階段會將專案轉換成可交付給他人的成品。左側面板會顯示應用程式的名稱及要產生的項目。底部有 **Build** 和 **Package**，中間的 **Pipeline** 則會在每個步驟執行時追蹤其進度。",
+      "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
+      "targetHash": "34aa98bf558ca5efc4bbdf895ca93ff3e8754cc34564265c967f89dcddf664ca",
+      "machineHash": "34aa98bf558ca5efc4bbdf895ca93ff3e8754cc34564265c967f89dcddf664ca",
+      "machineText": "**部署**階段會將您的專案轉換成可交付給他人的成品。左側面板會顯示應用程式的名稱及要建立的項目。面板底部有**建置**和**封裝**，右側的**管線**則會在每個步驟執行時追蹤其進度。",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:31:05Z"
+      "updatedAt": "2026-12-22T10:33:45Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:31:05Z"
     },
     "b0020-text-01": {
-      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
-      "targetHash": "8dc5e4481357a4aadbad9e4b8943f8ca61f40735bdf1d1bc547de94fb202b0bf",
-      "machineHash": "8dc5e4481357a4aadbad9e4b8943f8ca61f40735bdf1d1bc547de94fb202b0bf",
-      "machineText": "在 macOS 設定的**簽署**下設定**簽署身分**。若未設定，應用程式會以臨時方式簽署，且僅適用於這台 Mac。若使用來自`xcrun notarytool store-credentials`的**鑰匙圈描述檔**，或使用 App Store Connect API 金鑰及其 ID 和簽發者 ID，Package 也會為應用程式進行公證。",
+      "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
+      "targetHash": "fe0a515bd41f2706b766890257a41cc1e28aa86dcdeed6a9fd14ff4a5369c6c9",
+      "machineHash": "fe0a515bd41f2706b766890257a41cc1e28aa86dcdeed6a9fd14ff4a5369c6c9",
+      "machineText": "在 macOS 設定的**簽署**下，指定**簽署身分**或**憑證檔案**（`.p12`）。若兩者皆未指定，應用程式會使用臨時簽署，且僅適用於這台 Mac。若提供來自`xcrun notarytool store-credentials`的**鑰匙圈描述檔**，或提供 App Store Connect API 金鑰、其 ID 與簽發者 ID，Package 也會為應用程式進行公證。",
       "status": "machine-translated",
-      "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
+      "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:39Z"
+      "updatedAt": "2026-12-22T10:33:45Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",

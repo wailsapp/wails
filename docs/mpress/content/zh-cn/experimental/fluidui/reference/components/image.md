@@ -1,6 +1,6 @@
 ---
 title: "图像"
-description: "图像可显示位图或 SVG；数据既可来自内存，也可在后台从路径或 data:image URL 加载。默认情况下，只能加载工作目录下的文件，且不会下载任何内容；UI.SetImageLoader 可更改此行为。SVG 会以矢量形式按任意尺寸绘制，并播放一次其 CSS 动画。Fit 用于选择图像填充其容器的方式，Radius 用于设置圆角。"
+description: "图像可显示位图或 SVG；其内容可以来自内存，也可以在后台从路径或 data:image URL 加载。默认情况下，只能加载工作目录下的文件，并且不会下载任何内容；UI.SetImageLoader 可更改此行为。SVG 会以矢量方式按任意尺寸绘制，并在显示时播放其 CSS 动画，其中设为重复的动画会循环播放。Fit 用于选择图像如何填充其容器，Radius 用于将边角设为圆角。"
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -48,7 +48,7 @@ func imageExample() fluidui.Element {
 func NewImage(props ImageProps) Element
 ```
 
-NewImage 用于显示图片：位图或 SVG。SVG 会以矢量形式绘制，并播放一次 CSS 动画。通过 Image 提供图片，或通过 Source 在后台加载图片；使用其 flex 样式设置尺寸。Fit 决定图片如何填充该区域。
+NewImage 用于显示图片：可以是位图，也可以是以矢量方式绘制并播放 CSS 动画的 SVG。通过 Image 提供图片，或通过 Source 在后台加载图片，并使用其 flex 样式设置尺寸；Fit 用于选择图片如何填充该容器。
 
 ### ImageProps
 
@@ -63,7 +63,7 @@ type ImageProps struct {
 }
 ```
 
-ImageProps 指定图像显示的内容。SVG（参见 DecodeSVG，或使用以 .svg 结尾的 Source 或 data:image/svg+xml URL）能以矢量形式按任意尺寸绘制；首次显示时会播放一次 CSS 动画，启用减少动态效果时则显示动画结束时的状态。其中的 currentColor 是主题的前景色。
+ImageProps 用于指定图像显示的内容。SVG（参见 DecodeSVG，或使用以 .svg 结尾的 Source 或 data:image/svg+xml URL）会以矢量方式按任意尺寸绘制，并从首次显示时开始播放其 CSS 动画；每个动画按各自指定的次数播放，启用减少动态效果时则显示动画结束时的状态。其中的 currentColor 是主题的前景色。
 
 ### ImageFit
 

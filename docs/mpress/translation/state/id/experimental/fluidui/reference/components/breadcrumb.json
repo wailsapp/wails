@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T21:54:55Z"
     },
     "fm-description": {
-      "sourceHash": "81a1965143cd23f3196e082cb772d6909e1b0ee909fd66659ad9ffb4f2fa9f01",
-      "targetHash": "74e063a2cc6195111534835cee000a7a920fdeef7ee05131c771b1d0e103540f",
-      "machineHash": "74e063a2cc6195111534835cee000a7a920fdeef7ee05131c771b1d0e103540f",
-      "machineText": "Breadcrumb menunjukkan posisi pengguna dalam hierarki sebagai rangkaian tautan dan memungkinkan pengguna kembali ke tingkat sebelumnya. Item terakhir adalah halaman saat ini.",
+      "sourceHash": "6688d8f918514d7b2abb798bf0f3bf7b57572d5153b59f564b9df4bb159237e7",
+      "targetHash": "2542dbd89208127b037039a0c31ad5c389f8c26fac4ef1ff8208aec1a323af7b",
+      "machineHash": "2542dbd89208127b037039a0c31ad5c389f8c26fac4ef1ff8208aec1a323af7b",
+      "machineText": "Breadcrumb menunjukkan posisi pengguna dalam suatu hierarki sebagai rangkaian tautan dan memungkinkan mereka kembali ke tingkat yang lebih tinggi. Item yang ditandai Current adalah halaman saat ini.",
       "status": "machine-translated",
       "sourcePreview": "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:54:55Z"
+      "updatedAt": "2026-12-22T10:34:09Z"
     },
     "fm-title": {
       "sourceHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",

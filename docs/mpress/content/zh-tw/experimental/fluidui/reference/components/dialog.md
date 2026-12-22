@@ -1,13 +1,13 @@
 ---
 title: "對話方塊"
-description: "對話方塊是顯示在應用程式上方的視窗，在關閉前會一直保持焦點。按鈕將它指定為 Trigger 即可開啟；按 Escape、關閉按鈕，或按下將它指定為 CloseTarget 的按鈕即可關閉。"
+description: "對話方塊是顯示在應用程式上方的視窗，關閉前會一直保持焦點。按鈕將它指定為 Trigger 即可開啟它；按下 Escape、關閉按鈕，或按下將它指定為 CloseTarget 的按鈕，都會將它關閉。按下對話方塊外部也會將它關閉，除非已設定 StayOpen。"
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="已開啟且標題為「編輯個人資料」的對話方塊，其中包含說明、文字輸入欄位和「完成」按鈕；下方是變暗的視窗，其中有開啟此對話方塊的「開啟對話方塊」按鈕" width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="已開啟且標題為「編輯個人資料」的對話方塊，其中包含說明、文字輸入欄位和「完成」按鈕；下方是變暗的視窗，其中有開啟此對話方塊的「開啟對話方塊」按鈕" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="已開啟且標題為「編輯個人資料」的對話方塊，其中包含說明、文字輸入欄位和「完成」按鈕；下方是變暗的視窗，其中有開啟此對話方塊的「開啟對話方塊」按鈕" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="已開啟且標題為「編輯個人資料」的對話方塊，其中包含說明、文字輸入欄位和「完成」按鈕；下方是變暗的視窗，其中有開啟此對話方塊的「開啟對話方塊」按鈕" width="840" height="319">
 </figure>
 
 ## 範例

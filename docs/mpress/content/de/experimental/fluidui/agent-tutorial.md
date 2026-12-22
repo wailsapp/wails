@@ -108,26 +108,26 @@ In Go ist eine Komponente eine Funktion, die ein `Element` zurückgibt. Da `AGEN
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### Was sie wiederverwendbar macht
 
-Zwei Eigenschaften machen sie wiederverwendbar. Jede enthaltene ID beginnt mit der übergebenen ID, da IDs innerhalb eines Fensters eindeutig sein müssen. Deshalb lautet die ID für die Zahl der zweiten Kachel `signups-value`. Außerdem nimmt die Komponente ihren Wert als `fluidui.Ref` entgegen, sodass er durch eine Eigenschaft gesteuert wird. Setzen Sie `revenue` über eine Aktion, und die Kachel übernimmt die Änderung. Mit `Grow(1).Basis(fluidui.Px(0))` erhalten die drei Kacheln gleich große Anteile der Zeile.
+Zwei Eigenschaften machen die Komponente wiederverwendbar. Sie benötigt keine eigenen IDs und kann daher mehrfach in einem Fenster verwendet werden: Die erzeugten Elemente werden durch ihre Position identifiziert. Außerdem erhält sie ihren Wert als `fluidui.Ref`, sodass er von einer Eigenschaft gesteuert wird. Wird `revenue` durch eine Aktion gesetzt, übernimmt die Kachel die Änderung. `Grow(1).Basis(fluidui.Px(0))` weist den drei Kacheln gleich große Anteile der Zeile zu.
 
 `wails_project_shot` zeigt das Ergebnis – das Bild oben auf dieser Seite – in einem 560 breiten Fenster. In einem schmaleren Fenster wird „£3,420“ umgebrochen, woraufhin der Agent das Fenster wieder verbreitert.
 

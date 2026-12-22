@@ -1,13 +1,13 @@
 ---
 title: "Dialog"
-description: "Dialog adalah jendela di atas aplikasi yang mempertahankan fokus sampai ditutup. Sebuah tombol membukanya dengan menyebut dialog tersebut sebagai Trigger-nya, sedangkan tombol Escape, tombol tutup, atau tombol yang menyebutnya sebagai CloseTarget akan menutupnya."
+description: "Dialog adalah jendela di atas aplikasi yang mempertahankan fokus hingga ditutup. Sebuah tombol membukanya dengan menetapkannya sebagai Trigger, sedangkan tombol Escape, tombol tutup, atau tombol yang menetapkannya sebagai CloseTarget akan menutupnya. Menekan area di luarnya juga akan menutupnya, kecuali StayOpen ditetapkan."
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="Dialog terbuka berjudul Edit profile, dengan deskripsi, input teks, dan tombol Done, di atas jendela yang diredupkan dengan tombol Open dialog yang membukanya" width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="Dialog terbuka berjudul Edit profile, dengan deskripsi, input teks, dan tombol Done, di atas jendela yang diredupkan dengan tombol Open dialog yang membukanya" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="Dialog terbuka berjudul Edit profile, dengan deskripsi, input teks, dan tombol Done, di atas jendela yang diredupkan dengan tombol Open dialog yang membukanya" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="Dialog terbuka berjudul Edit profile, dengan deskripsi, input teks, dan tombol Done, di atas jendela yang diredupkan dengan tombol Open dialog yang membukanya" width="840" height="319">
 </figure>
 
 ## Contoh

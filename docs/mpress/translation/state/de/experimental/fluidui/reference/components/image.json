@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T22:07:20Z"
     },
     "b0005-text-01": {
-      "sourceHash": "ca727c2178de6ad3d602fcca9633647a4e4a909fad3b7d43727aa5ecae5a19ec",
-      "targetHash": "e69313a3ba8f969c2f2ab09fb2fb85a6d1e6ad1ca1b2b2de89f082f7ef6fcaae",
-      "machineHash": "e69313a3ba8f969c2f2ab09fb2fb85a6d1e6ad1ca1b2b2de89f082f7ef6fcaae",
-      "machineText": "NewImage zeigt ein Bild an: eine Bitmap oder eine SVG-Grafik, die als Vektorgrafik gezeichnet wird und ihre CSS-Animationen einmal abspielt. Gib Image oder eine Source zum Laden im Hintergrund an und lege die Größe über den Flex-Stil fest. Fit bestimmt, wie das Bild diesen Rahmen ausfüllt.",
+      "sourceHash": "7bb31227e2fdcba8cea36eaa089e778e60b99edf4cf40c6059b4be80544bb642",
+      "targetHash": "71269f4528039f1b75a47825b8b18547dcf5fd6e006f1f7eb4c3abe286b0832f",
+      "machineHash": "71269f4528039f1b75a47825b8b18547dcf5fd6e006f1f7eb4c3abe286b0832f",
+      "machineText": "NewImage zeigt ein Bild an: eine Bitmap oder eine SVG-Grafik, die als Vektorgrafik gezeichnet wird und ihre CSS-Animationen wiedergibt. Übergib das Bild mit Image oder eine im Hintergrund zu ladende Quelle mit Source und lege seine Größe über den Flex-Stil fest; Fit bestimmt, wie das Bild diesen Rahmen ausfüllt.",
       "status": "machine-translated",
-      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations …",
+      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations.…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:20Z"
+      "updatedAt": "2026-12-22T10:34:33Z"
     },
     "b0006-heading-01": {
       "sourceHash": "3e4d4340d07f6cf9e01715b31c65957e9feb7704868f43bc420181637e4d7203",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-21T22:07:20Z"
     },
     "b0007-text-01": {
-      "sourceHash": "6bf148f214bb70884c8d07c67e61a7f4dc282b0c2f46ab3827e7797364d7af57",
-      "targetHash": "dcdfa32d2477da111d2482f137dba4f0500c3493d9bd6b580cc01d3db06c35cb",
-      "machineHash": "dcdfa32d2477da111d2482f137dba4f0500c3493d9bd6b580cc01d3db06c35cb",
-      "machineText": "ImageProps legt fest, was ein Bild anzeigt. Eine SVG-Grafik (siehe DecodeSVG oder eine Source mit der Endung .svg beziehungsweise eine data:image/svg+xml-URL) wird bei jeder Größe als Vektorgrafik gezeichnet. Beim ersten Anzeigen spielt sie ihre CSS-Animationen einmal ab; bei reduzierter Bewegung zeigt sie deren Endzustand. currentColor entspricht darin der Vordergrundfarbe des Themes.",
+      "sourceHash": "4b7be7c1052ca9ab9481e4b900b3e58dd725a41c3ff3a3d88b69393456887ae5",
+      "targetHash": "696f4b7eadd06af93137424c6496e9259219081c8a60cc2d0c7ddbf6e96a5085",
+      "machineHash": "696f4b7eadd06af93137424c6496e9259219081c8a60cc2d0c7ddbf6e96a5085",
+      "machineText": "ImageProps legt fest, was ein Bild zeigt. Eine SVG-Grafik (siehe DecodeSVG oder eine Source, die auf .svg endet oder eine data:image/svg+xml-URL enthält) wird bei jeder Größe als Vektorgrafik gezeichnet und gibt ihre CSS-Animationen ab dem ersten Anzeigen so oft wieder, wie jeweils festgelegt; bei reduzierter Bewegung zeigt sie stattdessen deren Endzustände. currentColor entspricht darin der Vordergrundfarbe des Themes.",
       "status": "machine-translated",
       "sourcePreview": "ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:20Z"
+      "updatedAt": "2026-12-22T10:34:33Z"
     },
     "b0008-heading-01": {
       "sourceHash": "16e2bd0e4682dd4397e47b4b29438e8840e68bc230f0e75627bff28f399050d6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:07:20Z"
     },
     "fm-description": {
-      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
-      "targetHash": "211c9048260bb95db948848345978a51e25afde7f494b9437f819134343cdc2c",
-      "machineHash": "211c9048260bb95db948848345978a51e25afde7f494b9437f819134343cdc2c",
-      "machineText": "Ein Bild zeigt eine Bitmap oder eine SVG-Grafik, entweder aus dem Arbeitsspeicher oder im Hintergrund aus einem Pfad beziehungsweise einer data:image-URL geladen. Standardmäßig können nur Dateien unterhalb des Arbeitsverzeichnisses geladen werden, und es wird nichts heruntergeladen; UI.SetImageLoader ändert dieses Verhalten. Eine SVG-Grafik wird in jeder Größe als Vektorgrafik dargestellt und spielt ihre CSS-Animationen einmal ab. Fit legt fest, wie sie ihren Rahmen ausfüllt, und Radius rundet die Ecken ab.",
+      "sourceHash": "65e8647a43e082be66758202cc0db2c94eac76318e5c00b72b381595b16b3ec2",
+      "targetHash": "1b170c419ff4848777a9622e960cf8ebe310044eef2cd27a0bb1a03881ea2764",
+      "machineHash": "1b170c419ff4848777a9622e960cf8ebe310044eef2cd27a0bb1a03881ea2764",
+      "machineText": "Ein Bild zeigt eine Bitmap oder eine SVG-Grafik aus dem Speicher oder lädt sie im Hintergrund über einen Pfad oder eine data:image-URL. Standardmäßig können nur Dateien unterhalb des Arbeitsverzeichnisses geladen werden, und es wird nichts heruntergeladen; UI.SetImageLoader ändert dieses Verhalten. Eine SVG-Grafik wird bei jeder Größe als Vektorgrafik gezeichnet und gibt beim Anzeigen ihre CSS-Animationen wieder; als wiederholend definierte Animationen werden wiederholt. Fit legt fest, wie das Bild seinen Rahmen ausfüllt, und Radius rundet die Ecken ab.",
       "status": "machine-translated",
       "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:49Z"
+      "updatedAt": "2026-12-22T10:34:33Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

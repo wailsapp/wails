@@ -1,6 +1,6 @@
 ---
 title: "麵包屑導覽"
-description: "麵包屑導覽以連結路徑顯示使用者在階層結構中的位置，並讓使用者返回上層。最後一個項目是目前頁面。"
+description: "麵包屑導覽以連結路徑顯示使用者目前在階層結構中的位置，並可讓使用者返回上層。標示為「目前」的項目即為目前頁面。"
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

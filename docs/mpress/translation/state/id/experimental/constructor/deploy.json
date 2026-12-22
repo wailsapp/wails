@@ -19,16 +19,16 @@
       "updatedAt": "2026-12-21T21:30:51Z"
     },
     "b0001-text-01": {
-      "sourceHash": "c1e23dd1057265a60c71989293144fb6c319feca84fa0c069788a1bd4dc474a1",
-      "targetHash": "7be1d7b2bc95eb7f7e9c4d2d400b6be0093b7c0faeeaa54dd22a5d53707c4a2f",
-      "machineHash": "7be1d7b2bc95eb7f7e9c4d2d400b6be0093b7c0faeeaa54dd22a5d53707c4a2f",
-      "machineText": "Tahap **Deploy** mengubah proyek Anda menjadi sesuatu yang dapat diberikan kepada orang lain. Panel di sebelah kiri menampilkan nama aplikasi dan apa yang akan dibuat. **Build** dan **Package** berada di bagian bawahnya, sedangkan **Pipeline** di tengah memantau setiap langkah saat dijalankan.",
+      "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
+      "targetHash": "fab09a19311c8bb49fc8497f4ca1875ddc868f62eead9d12cf6196df0a4c8a11",
+      "machineHash": "fab09a19311c8bb49fc8497f4ca1875ddc868f62eead9d12cf6196df0a4c8a11",
+      "machineText": "Tahap **Deploy** mengubah proyek Anda menjadi sesuatu yang dapat diberikan kepada orang lain. Panel di sebelah kiri menunjukkan nama aplikasi dan apa yang akan dibuat. **Build** dan **Package** berada di bagian bawahnya, sedangkan **Pipeline** di sebelah kanan menampilkan setiap langkah saat dijalankan.",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T10:33:44Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:30:51Z"
     },
     "b0020-text-01": {
-      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
-      "targetHash": "31f4f24be6116503c436f6bf7a5da409ac601c67aee06e238873f169024247b7",
-      "machineHash": "31f4f24be6116503c436f6bf7a5da409ac601c67aee06e238873f169024247b7",
-      "machineText": "Sebuah **Identitas penandatanganan**, di bagian **Penandatanganan** dalam pengaturan macOS. Tanpa identitas tersebut, aplikasi ditandatangani secara ad hoc, hanya untuk Mac ini. Dengan **Profil Keychain** dari `xcrun notarytool store-credentials`, atau kunci API App Store Connect beserta ID dan ID penerbitnya, Package juga melakukan notarisasi aplikasi tersebut.",
+      "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
+      "targetHash": "3e021b9fdc96d9db962d8cc6240641e0e3fc7f0eff3e91daf24ed288417a330e",
+      "machineHash": "3e021b9fdc96d9db962d8cc6240641e0e3fc7f0eff3e91daf24ed288417a330e",
+      "machineText": "**Identitas penandatanganan** atau **file sertifikat** (`.p12`), di bagian **Penandatanganan** dalam pengaturan macOS. Tanpa keduanya, aplikasi ditandatangani secara ad hoc, hanya untuk Mac ini. Dengan **profil Keychain** dari `xcrun notarytool store-credentials`, atau kunci API App Store Connect beserta ID dan ID penerbitnya, Package juga menotarisasi aplikasi tersebut.",
       "status": "machine-translated",
-      "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
+      "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:39Z"
+      "updatedAt": "2026-12-22T10:33:44Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",

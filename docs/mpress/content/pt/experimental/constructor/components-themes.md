@@ -85,8 +85,7 @@ Há duas aparências integradas: `borealis` e `australis`. Para compará-las, se
 
 ### Escreva seu próprio tema
 
-Para criar seu próprio tema, selecione **Novo tema…** na guia Projeto, o que abrirá o arquivo ao lado do design, ou crie um arquivo de tema. Esse é o formato que `window.Theme` recebe em Go:
-
+Para criar seu próprio tema, selecione **Novo tema…** na guia Projeto, que abrirá o arquivo ao lado do design, ou crie um arquivo de tema. Em Go, `skins.ParseTheme` lê o mesmo formato, e `window.Theme` recebe o valor retornado. Para criar o arquivo pelo terminal:
 
 ```sh
 wails3 edit new theme brand

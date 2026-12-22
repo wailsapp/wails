@@ -7,7 +7,7 @@ sourcePath: "experimental/constructor/deploy.md"
 
 The **Deploy** stage turns your project into something to hand to someone. Its panel on the
 left says what the application is called and what to make. **Build** and **Package** are at
-its foot, and the **Pipeline** in the middle follows each step as it runs.
+its foot, and the **Pipeline** on the right follows each step as it runs.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy: the application's identity and what Package makes on the left, with Build and Package at its foot, and on the right the Pipeline, from the views through the compile to each Linux package" expand}
 
@@ -71,8 +71,9 @@ or "Not signed". Sign needs something set first:
 
 @tabs{sync-key="platform"}
 [macOS]
-A **Signing identity**, under **Signing** in the macOS settings. Without one, an
-application is signed ad hoc, for this Mac only. With a **Keychain profile** from
+A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS
+settings. Without either, an application is signed ad hoc, for this Mac only. With a
+**Keychain profile** from
 `xcrun notarytool store-credentials`, or an App Store Connect API key, its ID and issuer
 ID, Package notarises it too.
 

@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T22:05:20Z"
     },
     "b0005-text-01": {
-      "sourceHash": "ca727c2178de6ad3d602fcca9633647a4e4a909fad3b7d43727aa5ecae5a19ec",
-      "targetHash": "42e298d2a2a791448d5a21c6cd0e9cf759ab6a79049f96e791209e0e3d8be007",
-      "machineHash": "42e298d2a2a791448d5a21c6cd0e9cf759ab6a79049f96e791209e0e3d8be007",
-      "machineText": "NewImage exibe uma imagem: um bitmap ou um SVG, que é desenhado como vetor e reproduz suas animações CSS uma vez. Forneça Image ou Source para carregá-la em segundo plano e defina seu tamanho com o estilo flex; Fit determina como a imagem preenche essa caixa.",
+      "sourceHash": "7bb31227e2fdcba8cea36eaa089e778e60b99edf4cf40c6059b4be80544bb642",
+      "targetHash": "cbb4690d962b5103db3832263b2fea1014484b3a1e181d4f438f38f030499870",
+      "machineHash": "cbb4690d962b5103db3832263b2fea1014484b3a1e181d4f438f38f030499870",
+      "machineText": "NewImage exibe uma imagem: um bitmap ou um SVG, que é renderizado como vetor e reproduz suas animações CSS. Forneça Image ou um Source para carregamento em segundo plano e defina o tamanho com o estilo flex; Fit determina como a imagem preenche essa caixa.",
       "status": "machine-translated",
-      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations …",
+      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations.…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:05:20Z"
+      "updatedAt": "2026-12-22T10:34:37Z"
     },
     "b0006-heading-01": {
       "sourceHash": "3e4d4340d07f6cf9e01715b31c65957e9feb7704868f43bc420181637e4d7203",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-21T22:05:20Z"
     },
     "b0007-text-01": {
-      "sourceHash": "6bf148f214bb70884c8d07c67e61a7f4dc282b0c2f46ab3827e7797364d7af57",
-      "targetHash": "f084ee4dba33fcbf4a1ac512eefed21b5c5218e0838812f3de39e966850708df",
-      "machineHash": "f084ee4dba33fcbf4a1ac512eefed21b5c5218e0838812f3de39e966850708df",
-      "machineText": "ImageProps define o que uma imagem exibe. Um SVG (consulte DecodeSVG ou use um Source terminado em .svg ou um URL data:image/svg+xml) é desenhado como vetor em qualquer tamanho e reproduz suas animações CSS uma vez ao ser exibido pela primeira vez; quando o movimento está reduzido, exibe o estado final delas. O currentColor contido nele corresponde à cor de primeiro plano do tema.",
+      "sourceHash": "4b7be7c1052ca9ab9481e4b900b3e58dd725a41c3ff3a3d88b69393456887ae5",
+      "targetHash": "f73d6cde718c69e5a770624090b76cc91a61d25af36b4e12f211f779fa27c2aa",
+      "machineHash": "f73d6cde718c69e5a770624090b76cc91a61d25af36b4e12f211f779fa27c2aa",
+      "machineText": "ImageProps define o que uma imagem exibe. Um SVG (consulte DecodeSVG ou use um Source terminado em .svg ou uma URL data:image/svg+xml) é renderizado como vetor em qualquer tamanho e reproduz suas animações CSS a partir da primeira vez que é exibido, pelo número de vezes definido por cada animação; quando o movimento é reduzido, exibe o estado final delas. O currentColor usado nele corresponde à cor de primeiro plano do tema.",
       "status": "machine-translated",
       "sourcePreview": "ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:05:20Z"
+      "updatedAt": "2026-12-22T10:34:37Z"
     },
     "b0008-heading-01": {
       "sourceHash": "16e2bd0e4682dd4397e47b4b29438e8840e68bc230f0e75627bff28f399050d6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:05:20Z"
     },
     "fm-description": {
-      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
-      "targetHash": "27bd5552e662867a030a28f8ab985fecdeb644e9c09c35c65af727b5fe6831e7",
-      "machineHash": "27bd5552e662867a030a28f8ab985fecdeb644e9c09c35c65af727b5fe6831e7",
-      "machineText": "Uma imagem exibe um bitmap ou SVG, armazenado na memória ou carregado em segundo plano de um caminho ou de uma URL data:image. Por padrão, somente arquivos no diretório de trabalho podem ser carregados e nenhum conteúdo é baixado; UI.SetImageLoader altera esse comportamento. Um SVG é renderizado como vetor em qualquer tamanho e executa suas animações CSS uma vez. Fit define como a imagem preenche sua caixa, e Radius arredonda os cantos.",
+      "sourceHash": "65e8647a43e082be66758202cc0db2c94eac76318e5c00b72b381595b16b3ec2",
+      "targetHash": "42b18545f0d727175748ff6d0abd7c680c178b0740613bf16e588f634bf46598",
+      "machineHash": "42b18545f0d727175748ff6d0abd7c680c178b0740613bf16e588f634bf46598",
+      "machineText": "Uma imagem exibe um bitmap ou um SVG, armazenado na memória ou carregado em segundo plano a partir de um caminho ou de uma URL data:image. Por padrão, somente arquivos no diretório de trabalho podem ser carregados e nada é baixado; UI.SetImageLoader altera esse comportamento. Um SVG é renderizado como vetor em qualquer tamanho e, quando exibido, reproduz suas animações CSS, repetindo as configuradas para se repetir. Fit define como a imagem preenche sua caixa, e Radius arredonda os cantos.",
       "status": "machine-translated",
       "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:46Z"
+      "updatedAt": "2026-12-22T10:34:37Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

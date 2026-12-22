@@ -1,6 +1,6 @@
 ---
 title: "头像组"
-description: "头像组可同时显示多个人，既可以堆叠重叠，也可以并排排列。当人数超过 Max 时，其余成员会收合为一个 +N 圆圈。"
+description: "頭像群組可同時顯示多位使用者，並以重疊堆疊或並排方式呈現。當成員數量超過 Max 時，會顯示 Max 個圓形，其中最後一個以 +N 表示其餘成員。"
 slug: "experimental/fluidui/reference/components/avatar-group"
 sourcePath: "experimental/fluidui/reference/components/avatar-group.md"
 ---

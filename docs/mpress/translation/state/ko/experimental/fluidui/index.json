@@ -415,16 +415,16 @@
       "updatedAt": "2026-12-21T21:47:27Z"
     },
     "b0032-text-01": {
-      "sourceHash": "ef6512e3a1d101c2263d92750c660ca2f1c1bea50162f97e003f9f5d8d545680",
-      "targetHash": "e23a3cc25c9b45f99b4e6f0bd447a6a2645297fb255dd982a0d1c8a3e99fb9a1",
-      "machineHash": "e23a3cc25c9b45f99b4e6f0bd447a6a2645297fb255dd982a0d1c8a3e99fb9a1",
-      "machineText": "이를 `0` 또는 `false`로 설정하면 프로젝트에서도 FluidUI가 비활성화됩니다. FluidUI 프로젝트나 해당 설정이 없으면 기존 프로젝트나 워크플로의 어떤 부분도 변경되지 않습니다.",
+      "sourceHash": "637204b1d5720ef9445e695aff02c7ec902462abdf6012962fc4667114169f30",
+      "targetHash": "dc9f396c79e554b17a59ecfd17a64c46c39f6d06337670129492aea3ad00692a",
+      "machineHash": "dc9f396c79e554b17a59ecfd17a64c46c39f6d06337670129492aea3ad00692a",
+      "machineText": "이 값을 `0` 또는 `false`로 설정하면 프로젝트뿐 아니라 `wails3 mcp`에서도 FluidUI가 비활성화됩니다.\n단, `wails3 constructor`은 예외로 항상 FluidUI를 활성화합니다. FluidUI 프로젝트가 아니고 이 설정도 없다면 기존 프로젝트나 작업 흐름은 전혀 달라지지 않습니다.",
       "status": "machine-translated",
-      "sourcePreview": "Setting it to `0` or `false` turns FluidUI off, in projects too. Without a FluidUI project or the se…",
+      "sourcePreview": "Setting it to `0` or `false` turns FluidUI off, in projects and for `wails3 mcp` too. `wails3 constr…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T10:33:58Z"
     },
     "b0033-text-01": {
       "sourceHash": "7cfdbb8a4d94af593f610e5cbbde691736bdc6b4063d4bfc631171725d55d3e3",

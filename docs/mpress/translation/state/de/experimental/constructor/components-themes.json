@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T21:29:46Z"
     },
     "b0017-text-01": {
-      "sourceHash": "307ead837955493d26beb6a789887b801beab17783e9093b758095228a2927b0",
-      "targetHash": "aad6ab24a36536694b521b729a3364c3a4488531ebbf65ce9080d54b3eb7600d",
-      "machineHash": "aad6ab24a36536694b521b729a3364c3a4488531ebbf65ce9080d54b3eb7600d",
-      "machineText": "Um ein eigenes Theme zu erstellen, wählen Sie auf der Registerkarte Project die Option **New theme…**. Dadurch wird die Datei neben dem Design geöffnet. Alternativ erstellen Sie eine Theme-Datei. Sie hat das Format, das `window.Theme` in Go entgegennimmt:",
+      "sourceHash": "fdfd79a276cedd6734275b64e7f39ae7742dcc6c290b86312b54288cef1debe6",
+      "targetHash": "c0a1a7ef2f8ce3e9105da32f10b9be6b3af539749648285df380a2b937bb65f5",
+      "machineHash": "c0a1a7ef2f8ce3e9105da32f10b9be6b3af539749648285df380a2b937bb65f5",
+      "machineText": "Um ein eigenes Theme zu erstellen, wählen Sie im Tab „Project“ **New theme…**. Dadurch wird die Datei neben dem Entwurf geöffnet. Alternativ können Sie eine Theme-Datei erstellen. In Go liest `skins.ParseTheme` dasselbe Format, und `window.Theme` übernimmt den Rückgabewert. So erstellen Sie die Datei im Terminal:",
       "status": "machine-translated",
       "sourcePreview": "To make your own, choose **New theme…** in the Project tab, which opens the file beside the design, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:29:46Z"
+      "updatedAt": "2026-12-22T10:33:33Z"
     },
     "b0018-text-01": {
       "sourceHash": "aeb14253e367951b6076c7a18abac25a5905688a01b12e0a7516d2190eaf2769",

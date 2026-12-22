@@ -85,8 +85,7 @@ err := bindings.RegisterComponent("stat-tile", data)
 
 ### 编写自己的主题
 
-要创建自己的主题，请在“项目”选项卡中选择**新建主题…**，主题文件会在设计旁边打开；也可以自行创建主题文件。它采用 Go 中`window.Theme`所接受的格式：
-
+要创建自己的主题，请在 Project 选项卡中选择**新建主题…**，这会打开设计旁边的文件；也可以创建一个主题文件。在 Go 中，`skins.ParseTheme`会读取相同的格式，而`window.Theme`则接受其返回结果。要从终端创建该文件，请运行：
 
 ```sh
 wails3 edit new theme brand

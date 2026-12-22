@@ -22,7 +22,7 @@ cd tasks
 wails3 dev
 ```
 
-`wails3 init -l` les répertorie tous, tandis que `wails3 constructor` ouvre un projet avec le graphe des connexions, qui montre comment les éléments sont reliés.
+`wails3 init -l` les répertorie tous une fois FluidUI [activé](/experimental/fluidui/#turn-it-on), et `wails3 constructor` ouvre un projet avec le graphe Connections qui indique les éléments reliés entre eux.
 
 ## Les exemples
 

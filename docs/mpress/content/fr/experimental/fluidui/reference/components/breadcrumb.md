@@ -1,6 +1,6 @@
 ---
 title: "Fil d’Ariane"
-description: "Un fil d’Ariane indique la position de l’utilisateur dans une hiérarchie sous la forme d’une suite de liens et lui permet de remonter celle-ci. Le dernier élément correspond à la page actuelle."
+description: "Un fil d’Ariane indique la position de l’utilisateur dans une hiérarchie sous la forme d’une suite de liens et lui permet de remonter dans celle-ci. L’élément marqué « Actuel » correspond à la page actuelle."
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

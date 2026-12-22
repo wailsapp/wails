@@ -103,8 +103,8 @@ and dark morph smoothly: try **Appearance** in the running application.
 ### Write your own theme
 
 To make your own, choose **New theme…** in the Project tab, which opens the file beside
-the design, or create a theme file. It is the format `window.Theme` takes in Go:
-
+the design, or create a theme file. In Go, `skins.ParseTheme` reads the same format, and
+`window.Theme` takes what it returns. To create the file from a terminal:
 
 ```sh
 wails3 edit new theme brand

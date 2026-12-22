@@ -1,6 +1,6 @@
 ---
 title: "이동 경로"
-description: "이동 경로는 링크 목록으로 계층 구조에서 사용자의 현재 위치를 보여 주고, 상위 단계로 돌아갈 수 있게 합니다. 마지막 항목은 현재 페이지입니다."
+description: "브레드크럼은 계층 구조에서 사용자의 현재 위치를 링크 경로로 표시하고, 사용자가 상위 단계로 돌아갈 수 있게 합니다. Current로 표시된 항목이 현재 페이지입니다."
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

@@ -108,26 +108,26 @@ Em Go, um componente é uma função que retorna um `Element`. O agente escreve 
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### O que o torna reutilizável
 
-Duas coisas o tornam reutilizável. Todos os IDs internos começam com o ID fornecido ao componente, pois os IDs são únicos em uma janela; portanto, o número do segundo bloco é `signups-value`. Além disso, ele recebe seu valor como um `fluidui.Ref`, permitindo que uma propriedade o controle. Defina `revenue` por meio de uma ação, e o bloco acompanhará a alteração. `Grow(1).Basis(fluidui.Px(0))` atribui aos três blocos partes iguais da linha.
+Duas coisas tornam esse componente reutilizável. Ele não precisa de IDs próprios, portanto pode ser usado mais de uma vez em uma janela: o que ele cria é identificado por sua posição. Além disso, ele recebe seu valor como uma `fluidui.Ref`, portanto é controlado por uma propriedade. Defina `revenue` em uma ação, e o bloco será atualizado de acordo. `Grow(1).Basis(fluidui.Px(0))` faz com que os três blocos ocupem partes iguais da linha.
 
 `wails_project_shot` mostra o resultado — a imagem no topo desta página — em uma janela com 560 de largura. Em uma janela mais estreita, "£3,420" quebra de linha, e o agente aumenta novamente a largura da janela.
 

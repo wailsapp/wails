@@ -85,8 +85,7 @@ Deux apparences sont intégrées : `borealis` et `australis`. Pour les comparer
 
 ### Écrire votre propre thème
 
-Pour créer votre propre thème, choisissez **Nouveau thème…** dans l’onglet Projet : le fichier s’ouvre à côté de la conception. Vous pouvez également créer un fichier de thème. Il utilise le format accepté par `window.Theme` en Go :
-
+Pour créer votre propre thème, choisissez **Nouveau thème…** dans l’onglet Projet, ce qui ouvre le fichier à côté de la conception, ou créez un fichier de thème. En Go, `skins.ParseTheme` lit le même format et `window.Theme` accepte la valeur renvoyée. Pour créer le fichier depuis un terminal :
 
 ```sh
 wails3 edit new theme brand

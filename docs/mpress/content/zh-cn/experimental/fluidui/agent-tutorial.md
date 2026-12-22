@@ -108,26 +108,26 @@ Make the tile a component, and add a third one: Revenue £3,420.
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### 可复用的原因
 
-有两点使它可以复用。由于窗口中的 ID 必须唯一，其内部的每个 ID 都以传入的 ID 开头，因此第二个卡片的数字 ID 是`signups-value`。此外，它以`fluidui.Ref`的形式接收值，因此该值由属性驱动。通过操作设置`revenue`后，卡片会随之更新。`Grow(1).Basis(fluidui.Px(0))`让三个卡片在这一行中各占相同比例。
+它的可复用性来自两点。首先，它本身不需要任何 ID，因此可在同一窗口中多次使用：它所创建的内容由其所在位置命名。其次，它通过`fluidui.Ref`接收值，因此可由属性驱动。从某个操作中设置`revenue`后，该信息块便会随之更新。`Grow(1).Basis(fluidui.Px(0))`让三个信息块等分这一行。
 
 `wails_project_shot`会在宽度为560的窗口中显示结果，也就是本页顶部的图像。在较窄的窗口中，“£3,420”会换行，智能体随后会再次加宽窗口。
 

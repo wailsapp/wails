@@ -134,28 +134,28 @@ because `AGENTS.md` shows how:
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### What makes it reusable
 
-Two things make it reusable. Every ID inside starts with the one it was given, because IDs
-are unique in a window, so the second tile's number is `signups-value`. And it takes its
-value as a `fluidui.Ref`, so a property drives it. Set `revenue` from an action, and the tile
+Two things make it reusable. It needs no IDs of its own, so it can be used more than once
+in a window: what it makes is named by its place. And it takes its value as a
+`fluidui.Ref`, so a property drives it. Set `revenue` from an action, and the tile
 follows. `Grow(1).Basis(fluidui.Px(0))` gives the three tiles equal shares of the row.
 
 `wails_project_shot` shows the result, the picture at the top of this page, in a window

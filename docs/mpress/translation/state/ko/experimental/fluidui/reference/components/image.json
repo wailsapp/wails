@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T22:11:44Z"
     },
     "b0005-text-01": {
-      "sourceHash": "ca727c2178de6ad3d602fcca9633647a4e4a909fad3b7d43727aa5ecae5a19ec",
-      "targetHash": "fce6f6ba2718064fb1f5d610a7e62bdddf67b3ee85746d4dc080896de1ba455b",
-      "machineHash": "fce6f6ba2718064fb1f5d610a7e62bdddf67b3ee85746d4dc080896de1ba455b",
-      "machineText": "NewImage는 비트맵 또는 SVG 그림을 표시합니다. SVG는 벡터로 그려지며 CSS 애니메이션을 한 번 재생합니다. Image를 지정하거나 Source를 지정하여 백그라운드에서 불러오고, flex 스타일로 크기를 설정하세요. Fit은 그림이 해당 상자를 채우는 방식을 선택합니다.",
+      "sourceHash": "7bb31227e2fdcba8cea36eaa089e778e60b99edf4cf40c6059b4be80544bb642",
+      "targetHash": "1f2dd5777e789ec341e491cafc0091606d746d9259ebd607031d9e47c2270baf",
+      "machineHash": "1f2dd5777e789ec341e491cafc0091606d746d9259ebd607031d9e47c2270baf",
+      "machineText": "NewImage는 비트맵 또는 SVG 그림을 표시합니다. SVG는 벡터로 그려지고 CSS 애니메이션을 재생합니다. Image를 지정하거나 Source를 지정하여 백그라운드로 불러오고, flex 스타일로 크기를 설정하세요. Fit은 그림이 해당 상자를 채우는 방식을 선택합니다.",
       "status": "machine-translated",
-      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations …",
+      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations.…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:11:44Z"
+      "updatedAt": "2026-12-22T10:34:42Z"
     },
     "b0006-heading-01": {
       "sourceHash": "3e4d4340d07f6cf9e01715b31c65957e9feb7704868f43bc420181637e4d7203",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-21T22:11:44Z"
     },
     "b0007-text-01": {
-      "sourceHash": "6bf148f214bb70884c8d07c67e61a7f4dc282b0c2f46ab3827e7797364d7af57",
-      "targetHash": "08e5c5f22c06a4ddbb97ecc847aa169a2ded1fd726a6f8b2eb89f3a8d2b7eff2",
-      "machineHash": "08e5c5f22c06a4ddbb97ecc847aa169a2ded1fd726a6f8b2eb89f3a8d2b7eff2",
-      "machineText": "ImageProps는 이미지에 표시할 내용을 나타냅니다. SVG(DecodeSVG 또는 .svg로 끝나는 Source나 data:image/svg+xml URL 참조)는 크기에 관계없이 벡터로 그려집니다. 처음 표시될 때 CSS 애니메이션을 한 번 재생하며, 모션 감소가 설정되어 있으면 애니메이션이 끝난 상태를 표시합니다. SVG의 currentColor에는 테마의 전경색이 사용됩니다.",
+      "sourceHash": "4b7be7c1052ca9ab9481e4b900b3e58dd725a41c3ff3a3d88b69393456887ae5",
+      "targetHash": "d2b09c96a28210d2c512d1bcdf6494ec886ceb3df853e7c64349fd3772686215",
+      "machineHash": "d2b09c96a28210d2c512d1bcdf6494ec886ceb3df853e7c64349fd3772686215",
+      "machineText": "ImageProps는 이미지가 표시할 내용을 정의합니다. SVG(DecodeSVG 또는 .svg로 끝나는 Source나 data:image/svg+xml URL 참조)는 크기에 관계없이 벡터로 그려지며, 처음 표시된 시점부터 각 애니메이션에 지정된 횟수만큼 CSS 애니메이션을 재생합니다. 모션 감소가 설정된 경우에는 애니메이션이 끝난 상태를 표시합니다. SVG의 currentColor에는 테마의 전경색이 사용됩니다.",
       "status": "machine-translated",
       "sourcePreview": "ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:11:44Z"
+      "updatedAt": "2026-12-22T10:34:42Z"
     },
     "b0008-heading-01": {
       "sourceHash": "16e2bd0e4682dd4397e47b4b29438e8840e68bc230f0e75627bff28f399050d6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:11:44Z"
     },
     "fm-description": {
-      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
-      "targetHash": "612bc797e287402d92de2facbdc135208513187e63cc9b0065cc70d7ad6e9113",
-      "machineHash": "612bc797e287402d92de2facbdc135208513187e63cc9b0065cc70d7ad6e9113",
-      "machineText": "이미지는 메모리에 있는 비트맵 또는 SVG나 경로 또는 data:image URL에서 백그라운드로 불러온 비트맵 또는 SVG를 표시합니다. 기본적으로 작업 디렉터리 아래의 파일만 불러올 수 있으며 아무것도 다운로드하지 않습니다. UI.SetImageLoader를 사용하면 이 동작을 변경할 수 있습니다. SVG는 어떤 크기에서도 벡터로 그려지며 CSS 애니메이션은 한 번 재생됩니다. Fit은 이미지가 상자를 채우는 방식을 지정하고 Radius는 모서리를 둥글게 만듭니다.",
+      "sourceHash": "65e8647a43e082be66758202cc0db2c94eac76318e5c00b72b381595b16b3ec2",
+      "targetHash": "f27b77936cd026d018c4cb70cd4384a68fd50730611c4d8e8008b59725b7bf7a",
+      "machineHash": "f27b77936cd026d018c4cb70cd4384a68fd50730611c4d8e8008b59725b7bf7a",
+      "machineText": "이미지는 메모리에 있는 비트맵 또는 SVG를 표시하거나, 경로 또는 data:image URL에서 백그라운드로 불러와 표시합니다. 기본적으로 작업 디렉터리 아래의 파일만 불러올 수 있으며 아무것도 다운로드하지 않습니다. UI.SetImageLoader를 사용하면 이 동작을 변경할 수 있습니다. SVG는 크기에 관계없이 벡터로 그려지고, 표시되면 CSS 애니메이션을 재생하며 반복하도록 설정된 애니메이션은 반복 재생합니다. Fit은 이미지가 상자를 채우는 방식을 선택하고, Radius는 모서리를 둥글게 만듭니다.",
       "status": "machine-translated",
       "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:59Z"
+      "updatedAt": "2026-12-22T10:34:42Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

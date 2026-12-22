@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T22:11:17Z"
     },
     "b0005-text-01": {
-      "sourceHash": "ca727c2178de6ad3d602fcca9633647a4e4a909fad3b7d43727aa5ecae5a19ec",
-      "targetHash": "eb1b1043dc6766083093babe47989923e2dceae0d1a280dc730d3cb5847440e8",
-      "machineHash": "eb1b1043dc6766083093babe47989923e2dceae0d1a280dc730d3cb5847440e8",
-      "machineText": "NewImage 會顯示圖片：點陣圖或 SVG。SVG 會以向量形式繪製，且其 CSS 動畫只會播放一次。請提供 Image，或提供 Source 以便在背景中載入，並使用其彈性樣式設定大小；Fit 決定圖片如何填滿該方框。",
+      "sourceHash": "7bb31227e2fdcba8cea36eaa089e778e60b99edf4cf40c6059b4be80544bb642",
+      "targetHash": "22a0abb57986db5898add9eb2a6a735670132be81640caf71b18d64a576ef02a",
+      "machineHash": "22a0abb57986db5898add9eb2a6a735670132be81640caf71b18d64a576ef02a",
+      "machineText": "NewImage 會顯示圖片：點陣圖或 SVG；SVG 會以向量方式繪製並播放其 CSS 動畫。請提供 Image，或提供 Source 以在背景中載入圖片，並使用其 flex 樣式設定大小；Fit 決定圖片如何填滿該方框。",
       "status": "machine-translated",
-      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations …",
+      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations.…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:11:17Z"
+      "updatedAt": "2026-12-22T10:34:37Z"
     },
     "b0006-heading-01": {
       "sourceHash": "3e4d4340d07f6cf9e01715b31c65957e9feb7704868f43bc420181637e4d7203",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-21T22:11:17Z"
     },
     "b0007-text-01": {
-      "sourceHash": "6bf148f214bb70884c8d07c67e61a7f4dc282b0c2f46ab3827e7797364d7af57",
-      "targetHash": "09306ea31dd43f0fdd304878a663c12816cd996a1fd6892057c895adf3ab8798",
-      "machineHash": "09306ea31dd43f0fdd304878a663c12816cd996a1fd6892057c895adf3ab8798",
-      "machineText": "ImageProps 指定圖片所顯示的內容。SVG（請參閱 DecodeSVG，或使用以 .svg 結尾的 Source 或 data:image/svg+xml URL）會以向量形式繪製，無論尺寸為何皆適用。首次顯示時，其 CSS 動畫會播放一次；若已啟用減少動態效果，則會顯示動畫結束時的狀態。其中的 currentColor 是佈景主題的前景色。",
+      "sourceHash": "4b7be7c1052ca9ab9481e4b900b3e58dd725a41c3ff3a3d88b69393456887ae5",
+      "targetHash": "7e6ff2574b651cd157b30fe71c7e6b89ac6f2c2bfbcbba3917507a961f36ce51",
+      "machineHash": "7e6ff2574b651cd157b30fe71c7e6b89ac6f2c2bfbcbba3917507a961f36ce51",
+      "machineText": "ImageProps 指定影像顯示的內容。SVG（請參閱 DecodeSVG，或使用以 .svg 結尾的 Source 或 data:image/svg+xml URL）無論大小皆以向量方式繪製，並從首次顯示時開始播放其 CSS 動畫；每個動畫會依各自的設定次數播放，而啟用減少動態效果時，則顯示動畫結束時的狀態。其中的 currentColor 是佈景主題的前景色。",
       "status": "machine-translated",
       "sourcePreview": "ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:11:17Z"
+      "updatedAt": "2026-12-22T10:34:37Z"
     },
     "b0008-heading-01": {
       "sourceHash": "16e2bd0e4682dd4397e47b4b29438e8840e68bc230f0e75627bff28f399050d6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:11:17Z"
     },
     "fm-description": {
-      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
-      "targetHash": "4b24dd996c3a47f13eef0dc395bc700d0d692f7779ba90ddb2813aa989a758d3",
-      "machineHash": "4b24dd996c3a47f13eef0dc395bc700d0d692f7779ba90ddb2813aa989a758d3",
-      "machineText": "Image 可顯示來自記憶體的點陣圖或 SVG，也可在背景中從路徑或 data:image URL 載入。預設只能載入工作目錄下的檔案，且不會下載任何內容；UI.SetImageLoader 可變更此行為。SVG 會以向量方式繪製成任意大小，並播放一次其中的 CSS 動畫。Fit 決定影像如何填滿其方框，Radius 則將邊角設為圓角。",
+      "sourceHash": "65e8647a43e082be66758202cc0db2c94eac76318e5c00b72b381595b16b3ec2",
+      "targetHash": "db34fd63fbab5a1ac35df92865cf7f1d4557ad8d055f2d69c057230012d929bd",
+      "machineHash": "db34fd63fbab5a1ac35df92865cf7f1d4557ad8d055f2d69c057230012d929bd",
+      "machineText": "影像會顯示點陣圖或 SVG；內容可來自記憶體，也可在背景中從路徑或 data:image URL 載入。預設只能載入工作目錄下的檔案，且不會下載任何內容；可透過 UI.SetImageLoader 變更此行為。SVG 無論大小皆以向量方式繪製，顯示時會播放其 CSS 動畫，設為重複的動畫會循環播放。Fit 決定影像如何填滿其方框，Radius 則將邊角設為圓角。",
       "status": "machine-translated",
       "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:51Z"
+      "updatedAt": "2026-12-22T10:34:37Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

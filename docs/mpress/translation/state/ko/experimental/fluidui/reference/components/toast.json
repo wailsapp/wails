@@ -175,16 +175,16 @@
       "updatedAt": "2026-12-21T22:31:16Z"
     },
     "fm-description": {
-      "sourceHash": "5b9db66d3c790f8fefabab5f1bd4725e9845df7a509de9686108d1dcc79f12d8",
-      "targetHash": "f4abe5b16bfe9a771b03a1e632aa6aa041226375f5610991c88d805b2ac65eb3",
-      "machineHash": "f4abe5b16bfe9a771b03a1e632aa6aa041226375f5610991c88d805b2ac65eb3",
-      "machineText": "토스트는 창 모서리에 잠시 나타났다가 자동으로 사라지는 메시지입니다. 코드 어디에서나 추가할 수 있으며, 실행 취소 같은 동작을 선택적으로 넣을 수 있습니다.",
+      "sourceHash": "a9de901ed5bf0cca3ac9ef9a50454659a65079337a9be387b16f8b3dfbe29b5c",
+      "targetHash": "362743e42afcc226f5f8e84560d523b92cbd41ee1d48b32006a04a40b408bdc9",
+      "machineHash": "362743e42afcc226f5f8e84560d523b92cbd41ee1d48b32006a04a40b408bdc9",
+      "machineText": "토스트는 창 모서리에 잠시 나타났다가 자동으로 사라지는 메시지입니다. 창에 NewToaster를 배치한 다음, 코드에서 이 토스터에 토스트를 추가하고 필요에 따라 실행 취소와 같은 작업을 제공할 수 있습니다.",
       "status": "machine-translated",
-      "sourcePreview": "A toast is a brief message that appears in a corner of the window, then goes away on its own. Add on…",
+      "sourcePreview": "A toast is a brief message that appears in a corner of the window, then goes away on its own. Put a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:16Z"
+      "updatedAt": "2026-12-22T10:34:48Z"
     },
     "fm-title": {
       "sourceHash": "34b86033459d0ea573e955a0433e2d81f15636a38d912130a7dd64e44b566739",

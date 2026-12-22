@@ -108,26 +108,26 @@ Go では、コンポーネントは `Element` を返す関数です。`AGENTS.m
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### 再利用を可能にする仕組み
 
-再利用を可能にする要素は 2 つあります。ウィンドウ内で ID は一意であるため、内部の各 ID は渡された ID で始まります。そのため、2 番目のタイルの数値の ID は `signups-value` になります。また、値を `fluidui.Ref` として受け取るため、プロパティによって制御されます。アクションから `revenue` を設定すると、タイルも追従します。`Grow(1).Basis(fluidui.Px(0))` により、3 つのタイルには行が均等に割り当てられます。
+再利用可能にしている要素は 2 つあります。独自の ID を必要としないため、1 つのウィンドウ内で複数回使用できます。生成されるものは、その配置場所によって識別されます。また、値を `fluidui.Ref` として受け取るため、プロパティによって動作します。アクションから `revenue` を設定すると、タイルにも反映されます。`Grow(1).Basis(fluidui.Px(0))` により、3 つのタイルが行を均等に分け合います。
 
 `wails_project_shot` は、このページ上部の画像と同じ結果を、幅 560 のウィンドウに表示します。これより狭いウィンドウでは「£3,420」が折り返されるため、エージェントは再びウィンドウを広げます。
 

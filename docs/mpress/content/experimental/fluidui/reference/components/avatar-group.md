@@ -1,6 +1,6 @@
 ---
 title: "Avatar group"
-description: "An avatar group shows several people at once, either overlapping in a stack or side by side. When there are more than Max, the rest collapse into a +N circle."
+description: "An avatar group shows several people at once, either overlapping in a stack or side by side. When there are more members than Max, it shows Max circles, the last a +N for the rest."
 slug: "experimental/fluidui/reference/components/avatar-group"
 sourcePath: "experimental/fluidui/reference/components/avatar-group.md"
 ---

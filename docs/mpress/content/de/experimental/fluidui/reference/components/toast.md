@@ -1,6 +1,6 @@
 ---
 title: "Toast"
-description: "Ein Toast ist eine kurze Meldung, die in einer Ecke des Fensters erscheint und anschließend von selbst verschwindet. Sie können ihn an beliebiger Stelle im Code hinzufügen, optional mit einer Aktion wie „Rückgängig“."
+description: "Ein Toast ist eine kurze Meldung, die in einer Ecke des Fensters angezeigt wird und anschließend von selbst verschwindet. Fügen Sie dem Fenster einen NewToaster hinzu und fügen Sie diesem anschließend aus Ihrem Code Toasts hinzu, optional mit einer Aktion wie „Rückgängig“."
 slug: "experimental/fluidui/reference/components/toast"
 sourcePath: "experimental/fluidui/reference/components/toast.md"
 ---

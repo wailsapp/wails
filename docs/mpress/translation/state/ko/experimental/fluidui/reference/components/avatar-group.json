@@ -151,13 +151,16 @@
       "adoptedFrom": "working-tree"
     },
     "fm-description": {
-      "sourceHash": "4e99293cbead557d9d4d8b3c587516901956c3ee84c8e18f5822b2f7e72daa17",
-      "targetHash": "28e724842dbc9bbbafc03119b78e9c1be99cd59393ff60bdd8a5374aafeb03a9",
-      "status": "adopted",
+      "sourceHash": "98d6302e80b8f8a9ded5db669cfac45a6144fe9e3dd13c65cc51b67c346c2063",
+      "targetHash": "365ebbad6880885b69a07fe1379e53edda5270d26eb03508d47899323f9739f7",
+      "machineHash": "365ebbad6880885b69a07fe1379e53edda5270d26eb03508d47899323f9739f7",
+      "machineText": "아바타 그룹은 여러 사람을 한 번에 겹쳐 쌓거나 나란히 표시합니다. 구성원 수가 Max보다 많으면 원을 Max개 표시하며, 마지막 원에는 나머지 인원수를 +N으로 표시합니다.",
+      "status": "machine-translated",
       "sourcePreview": "An avatar group shows several people at once, either overlapping in a stack or side by side. When th…",
-      "provider": "adopted",
-      "updatedAt": "2026-12-21T23:26:33Z",
-      "adoptedFrom": "working-tree"
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T10:34:04Z"
     },
     "fm-title": {
       "sourceHash": "b2b33516237bc9ca83ba8a7529772ce28fc97498c5f824dc3fe45902cfd8eb25",

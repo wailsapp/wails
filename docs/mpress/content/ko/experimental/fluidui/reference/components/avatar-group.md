@@ -1,6 +1,6 @@
 ---
 title: "아바타 그룹"
-description: "아바타 그룹은 여러 사람을 한꺼번에 보여 주며, 서로 겹쳐 쌓거나 나란히 놓을 수 있습니다. Max보다 많으면 나머지는 +N 원 하나로 접힙니다."
+description: "아바타 그룹은 여러 사람을 한 번에 겹쳐 쌓거나 나란히 표시합니다. 구성원 수가 Max보다 많으면 원을 Max개 표시하며, 마지막 원에는 나머지 인원수를 +N으로 표시합니다."
 slug: "experimental/fluidui/reference/components/avatar-group"
 sourcePath: "experimental/fluidui/reference/components/avatar-group.md"
 ---

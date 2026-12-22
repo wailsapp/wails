@@ -5,7 +5,7 @@ slug: "experimental/constructor/deploy"
 sourcePath: "experimental/constructor/deploy.md"
 ---
 
-Tahap **Deploy** mengubah proyek Anda menjadi sesuatu yang dapat diberikan kepada orang lain. Panel di sebelah kiri menampilkan nama aplikasi dan apa yang akan dibuat. **Build** dan **Package** berada di bagian bawahnya, sedangkan **Pipeline** di tengah memantau setiap langkah saat dijalankan.
+Tahap **Deploy** mengubah proyek Anda menjadi sesuatu yang dapat diberikan kepada orang lain. Panel di sebelah kiri menunjukkan nama aplikasi dan apa yang akan dibuat. **Build** dan **Package** berada di bagian bawahnya, sedangkan **Pipeline** di sebelah kanan menampilkan setiap langkah saat dijalankan.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy: identitas aplikasi dan apa yang dibuat oleh Package di sebelah kiri, dengan Build dan Package di bagian bawahnya, serta Pipeline di sebelah kanan, mulai dari tampilan, proses kompilasi, hingga setiap paket Linux" expand}
 
@@ -50,7 +50,7 @@ Aktifkan **Tanda tangani** untuk menandatangani apa yang dibuat oleh Package aga
 
 @tabs{sync-key="platform"}
 [macOS]
-Sebuah **Identitas penandatanganan**, di bagian **Penandatanganan** dalam pengaturan macOS. Tanpa identitas tersebut, aplikasi ditandatangani secara ad hoc, hanya untuk Mac ini. Dengan **Profil Keychain** dari `xcrun notarytool store-credentials`, atau kunci API App Store Connect beserta ID dan ID penerbitnya, Package juga melakukan notarisasi aplikasi tersebut.
+**Identitas penandatanganan** atau **file sertifikat** (`.p12`), di bagian **Penandatanganan** dalam pengaturan macOS. Tanpa keduanya, aplikasi ditandatangani secara ad hoc, hanya untuk Mac ini. Dengan **profil Keychain** dari `xcrun notarytool store-credentials`, atau kunci API App Store Connect beserta ID dan ID penerbitnya, Package juga menotarisasi aplikasi tersebut.
 
 [Windows]
 Sebuah **Berkas sertifikat** (`.pfx`) atau **Thumbprint sertifikat**, di bawah **Penandatanganan** dalam pengaturan Windows. Thumbprint memerlukan SignTool. **Server stempel waktu** adalah `http://timestamp.digicert.com` kecuali jika Anda menetapkan server lain.

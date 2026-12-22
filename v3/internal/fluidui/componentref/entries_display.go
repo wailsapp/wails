@@ -31,7 +31,7 @@ var displayEntries = []Entry{
 	},
 	{
 		ID: "avatar-group", Name: "Avatar group",
-		Summary: "An avatar group shows several people at once, either overlapping in a stack or side by side. When there are more than Max, the rest collapse into a +N circle.",
+		Summary: "An avatar group shows several people at once, either overlapping in a stack or side by side. When there are more members than Max, it shows Max circles, the last a +N for the rest.",
 		Alt:     "An overlapping stack of four circles, three with initials and a fourth reading +3, over a row of three separate larger avatars",
 		API:     []string{"NewAvatarGroup", "AvatarGroupProps", "AvatarMember", "AvatarGroupLayout"},
 		Example: avatarGroupExample,
@@ -52,7 +52,7 @@ var displayEntries = []Entry{
 	},
 	{
 		ID: "image", Name: "Image",
-		Summary: "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:image URL. By default only files under the working directory can be loaded and nothing is downloaded; UI.SetImageLoader changes that. An SVG draws as a vector at any size and plays its CSS animations once. Fit chooses how it fills its box, and Radius rounds the corners.",
+		Summary: "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:image URL. By default only files under the working directory can be loaded and nothing is downloaded; UI.SetImageLoader changes that. An SVG draws as a vector at any size and plays its CSS animations when it is shown, repeating those set to repeat. Fit chooses how it fills its box, and Radius rounds the corners.",
 		Alt:     "A blue, purple and teal gradient picture drawn twice with rounded corners, once as a wide 16:9 rectangle and once as a square, both cropped to fill, and beside them an SVG of a purple circle holding a white tick",
 		API:     []string{"NewImage", "ImageProps", "ImageFit", "NewBitmap", "LoadBitmap", "DecodeBitmap", "DecodeSVG", "Bitmap"},
 		Example: imageExample,

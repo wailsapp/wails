@@ -483,3 +483,9 @@ pre, code { tab-size: 4; -moz-tab-size: 4; }
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
 }
+
+/* Carousels keep the height of their tallest slide, so the arrows stay under the
+   pointer and the page below does not move when the slide changes. */
+.mpress-carousel-viewport { display: grid; }
+.mpress-carousel-slide { grid-area: 1 / 1; }
+html.js .mpress-carousel-slide[hidden] { display: block; visibility: hidden; }

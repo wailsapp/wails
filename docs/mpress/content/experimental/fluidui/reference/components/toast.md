@@ -1,6 +1,6 @@
 ---
 title: "Toast"
-description: "A toast is a brief message that appears in a corner of the window, then goes away on its own. Add one from anywhere in your code, with an optional action such as Undo."
+description: "A toast is a brief message that appears in a corner of the window, then goes away on its own. Put a NewToaster in the window, then add toasts to it from your code, with an optional action such as Undo."
 slug: "experimental/fluidui/reference/components/toast"
 sourcePath: "experimental/fluidui/reference/components/toast.md"
 ---

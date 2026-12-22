@@ -1,6 +1,6 @@
 ---
 title: "画像"
-description: "画像には、メモリ上のビットマップまたは SVG、あるいはパスや data:image URL からバックグラウンドで読み込んだビットマップまたは SVG を表示できます。デフォルトでは作業ディレクトリ配下のファイルのみ読み込み可能で、ダウンロードは行われません。この動作は UI.SetImageLoader で変更できます。SVG はどのサイズでもベクターとして描画され、CSS アニメーションは一度だけ再生されます。Fit はボックス内での表示方法を選択し、Radius は角を丸めます。"
+description: "画像には、メモリ上のビットマップまたは SVG、あるいはパスや data:image URL からバックグラウンドで読み込んだビットマップまたは SVG が表示されます。デフォルトでは、作業ディレクトリ配下のファイルのみ読み込み可能で、何もダウンロードされません。この動作は UI.SetImageLoader で変更できます。SVG はどのサイズでもベクターとして描画され、表示されると CSS アニメーションを再生します。繰り返しが設定されたアニメーションは反復再生されます。Fit は画像がボックスをどのように満たすかを選択し、Radius は角を丸めます。"
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -48,7 +48,7 @@ func imageExample() fluidui.Element {
 func NewImage(props ImageProps) Element
 ```
 
-NewImage は、ビットマップまたは SVG の画像を表示します。SVG はベクターとして描画され、CSS アニメーションは一度だけ再生されます。Image を指定するか、Source を指定してバックグラウンドで読み込み、flex スタイルでサイズを設定します。Fit は、そのボックスを画像がどのように満たすかを指定します。
+NewImage は、ビットマップまたは SVG の画像を表示します。SVG はベクターとして描画され、CSS アニメーションを再生します。Image を指定するか、Source を指定してバックグラウンドで読み込み、flex スタイルでサイズを設定します。Fit は、画像がそのボックスをどのように満たすかを選択します。
 
 ### ImageProps
 
@@ -63,7 +63,7 @@ type ImageProps struct {
 }
 ```
 
-ImageProps は、画像に表示する内容を指定します。SVG（DecodeSVG、または末尾が .svg の Source、もしくは data:image/svg+xml URL）は、どのサイズでもベクターとして描画されます。初めて表示されたときに CSS アニメーションが一度だけ再生され、動きを抑える設定の場合はアニメーション終了時の状態が表示されます。SVG 内の currentColor には、テーマの前景色が使用されます。
+ImageProps は、画像に何を表示するかを指定します。SVG（DecodeSVG、または .svg で終わる Source、もしくは data:image/svg+xml URL を参照）は、どのサイズでもベクターとして描画され、初めて表示された時点から CSS アニメーションをそれぞれに指定された回数だけ再生します。モーションを減らす設定の場合は、各アニメーションの終了状態を表示します。SVG 内の currentColor には、テーマの前景色が使用されます。
 
 ### ImageFit
 

@@ -1,6 +1,6 @@
 ---
 title: "Toast"
-description: "Toast adalah pesan singkat yang muncul di sudut jendela, lalu menghilang dengan sendirinya. Tambahkan toast dari mana saja dalam kode Anda, dengan tindakan opsional seperti Urungkan."
+description: "Toast adalah pesan singkat yang muncul di sudut jendela, lalu menghilang dengan sendirinya. Tempatkan NewToaster di jendela, lalu tambahkan toast ke dalamnya dari kode Anda, dengan tindakan opsional seperti Undo."
 slug: "experimental/fluidui/reference/components/toast"
 sourcePath: "experimental/fluidui/reference/components/toast.md"
 ---

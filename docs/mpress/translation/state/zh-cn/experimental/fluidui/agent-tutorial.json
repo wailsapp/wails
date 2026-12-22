@@ -595,16 +595,16 @@
       "updatedAt": "2026-12-21T21:41:52Z"
     },
     "b0049-text-01": {
-      "sourceHash": "7048277806702996750c3c5e183fbb72337a98f14e7e92da93095bdba3328a4f",
-      "targetHash": "2eb2c241c4375e7669d223f909fc5e1d6122d77771c03ee7b114fd41fd3525ab",
-      "machineHash": "2eb2c241c4375e7669d223f909fc5e1d6122d77771c03ee7b114fd41fd3525ab",
-      "machineText": "有两点使它可以复用。由于窗口中的 ID 必须唯一，其内部的每个 ID 都以传入的 ID 开头，因此第二个卡片的数字 ID 是`signups-value`。此外，它以`fluidui.Ref`的形式接收值，因此该值由属性驱动。通过操作设置`revenue`后，卡片会随之更新。`Grow(1).Basis(fluidui.Px(0))`让三个卡片在这一行中各占相同比例。",
+      "sourceHash": "5862122b8fb46a694a6d527be349697ef42caf13620add2a03e1d37b3bf4a2ff",
+      "targetHash": "279ce258fc328974c0a5bed9788a421e3b9590a73039a4fe8407ab8630079984",
+      "machineHash": "279ce258fc328974c0a5bed9788a421e3b9590a73039a4fe8407ab8630079984",
+      "machineText": "它的可复用性来自两点。首先，它本身不需要任何 ID，因此可在同一窗口中多次使用：它所创建的内容由其所在位置命名。其次，它通过`fluidui.Ref`接收值，因此可由属性驱动。从某个操作中设置`revenue`后，该信息块便会随之更新。`Grow(1).Basis(fluidui.Px(0))`让三个信息块等分这一行。",
       "status": "machine-translated",
-      "sourcePreview": "Two things make it reusable. Every ID inside starts with the one it was given, because IDs are uniqu…",
+      "sourcePreview": "Two things make it reusable. It needs no IDs of its own, so it can be used more than once in a windo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:41:52Z"
+      "updatedAt": "2026-12-22T10:33:50Z"
     },
     "b0050-text-01": {
       "sourceHash": "380adf4a0512ac16348a3b89b4021b5a6e89383067ea1360d6f098166b0a6767",

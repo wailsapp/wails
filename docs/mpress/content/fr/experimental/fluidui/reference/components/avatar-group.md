@@ -1,6 +1,6 @@
 ---
 title: "Groupe d’avatars"
-description: "Un groupe d’avatars affiche plusieurs personnes à la fois, soit en les superposant dans une pile, soit côte à côte. Lorsque leur nombre dépasse Max, les avatars restants sont regroupés dans un cercle +N."
+description: "Un groupe d’avatars affiche plusieurs personnes à la fois, soit dans une pile avec chevauchement, soit côte à côte. Lorsque le nombre de membres dépasse Max, il affiche Max cercles, le dernier indiquant +N pour les membres restants."
 slug: "experimental/fluidui/reference/components/avatar-group"
 sourcePath: "experimental/fluidui/reference/components/avatar-group.md"
 ---

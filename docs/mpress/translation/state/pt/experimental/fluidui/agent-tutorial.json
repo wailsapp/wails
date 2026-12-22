@@ -595,16 +595,16 @@
       "updatedAt": "2026-12-21T21:39:30Z"
     },
     "b0049-text-01": {
-      "sourceHash": "7048277806702996750c3c5e183fbb72337a98f14e7e92da93095bdba3328a4f",
-      "targetHash": "90a954c63765674e3f214747e625796f5cad557e0b67444c97d0e2b0267deeb2",
-      "machineHash": "90a954c63765674e3f214747e625796f5cad557e0b67444c97d0e2b0267deeb2",
-      "machineText": "Duas coisas o tornam reutilizável. Todos os IDs internos começam com o ID fornecido ao componente, pois os IDs são únicos em uma janela; portanto, o número do segundo bloco é `signups-value`. Além disso, ele recebe seu valor como um `fluidui.Ref`, permitindo que uma propriedade o controle. Defina `revenue` por meio de uma ação, e o bloco acompanhará a alteração. `Grow(1).Basis(fluidui.Px(0))` atribui aos três blocos partes iguais da linha.",
+      "sourceHash": "5862122b8fb46a694a6d527be349697ef42caf13620add2a03e1d37b3bf4a2ff",
+      "targetHash": "14ef10fccd197338df876d2f129d59c5d32f22f866b618562673dd30c098b2d8",
+      "machineHash": "14ef10fccd197338df876d2f129d59c5d32f22f866b618562673dd30c098b2d8",
+      "machineText": "Duas coisas tornam esse componente reutilizável. Ele não precisa de IDs próprios, portanto pode ser usado mais de uma vez em uma janela: o que ele cria é identificado por sua posição. Além disso, ele recebe seu valor como uma `fluidui.Ref`, portanto é controlado por uma propriedade. Defina `revenue` em uma ação, e o bloco será atualizado de acordo. `Grow(1).Basis(fluidui.Px(0))` faz com que os três blocos ocupem partes iguais da linha.",
       "status": "machine-translated",
-      "sourcePreview": "Two things make it reusable. Every ID inside starts with the one it was given, because IDs are uniqu…",
+      "sourcePreview": "Two things make it reusable. It needs no IDs of its own, so it can be used more than once in a windo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:39:30Z"
+      "updatedAt": "2026-12-22T10:33:55Z"
     },
     "b0050-text-01": {
       "sourceHash": "380adf4a0512ac16348a3b89b4021b5a6e89383067ea1360d6f098166b0a6767",

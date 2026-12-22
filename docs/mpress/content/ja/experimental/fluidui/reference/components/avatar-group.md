@@ -1,6 +1,6 @@
 ---
 title: "アバターグループ"
-description: "アバターグループは、複数の人を重ねて積み上げた形、または横に並べた形で一度に表示します。Maxを超える場合は、残りが+Nの円にまとめられます。"
+description: "アバターグループは、複数の人物を重ねてスタック表示するか、横に並べて一度に表示します。メンバー数が Max を超える場合は Max 個の円を表示し、最後の円には残りの人数を +N で示します。"
 slug: "experimental/fluidui/reference/components/avatar-group"
 sourcePath: "experimental/fluidui/reference/components/avatar-group.md"
 ---

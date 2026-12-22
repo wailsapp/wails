@@ -1,6 +1,6 @@
 ---
 title: "Breadcrumb"
-description: "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. The last item is the current page."
+description: "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. The item marked Current is the current page."
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

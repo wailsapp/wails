@@ -28,6 +28,8 @@ $env:WAILS_EXP_USE_WAKE = '1'
 
 L’activation dépend de la présence de la variable : même une valeur vide ou `false` l’active. Supprimez-la (avec `unset WAILS_EXP_USE_WAKE` dans Bash/Zsh ou `Remove-Item Env:WAILS_EXP_USE_WAKE` dans PowerShell) pour désactiver l’expérimentation. Une fois `wails.yaml` actif, les commandes exigent de réactiver Wake et ne reviennent jamais aux Taskfiles. Sans cette variable, le routage des builds et du développement via YAML ainsi que la génération de projets YAML sont désactivés, et les commandes `migrate`, `config` et `eject` sont indisponibles. Les projets qui n’ont pas migré continuent d’utiliser le runtime Task intégré distinct.
 
+Un projet [FluidUI](/experimental/fluidui/) dont le `wails.yaml` contient `native: true` s’active de lui-même et ne nécessite aucune variable. Son programme d’installation Windows standard est écrit en Go et ne nécessite donc pas `makensis`. NSIS n’est nécessaire que si vous utilisez votre propre script d’installation, des définitions NSIS ou une langue d’installation autre que l’anglais.
+
 ## Configurer un projet
 
 Pour créer et configurer un projet dans le navigateur, exécutez `wails3 init -ui` après avoir activé l’option, puis suivez le [tutoriel Wake](/experimental/wake/). Les choix propres au projet sont enregistrés dans `wails.yaml` ; modifiez ce fichier pour changer un projet existant. `wails3 setup` permet de configurer les préférences partagées, les outils et les identifiants de signature.
@@ -260,6 +262,7 @@ Pendant `wails3 dev`, saisissez une commande, puis appuyez sur Entrée :
 | Commande | Action |
 | --- | --- |
 | `r` | Forcer une recompilation et un redémarrage, même si le back-end n’a pas changé. |
+| `n` | Reconstruire et redémarrer sans conserver l’état de l’application. Pour les projets FluidUI ciblant les plateformes de bureau. |
 | `b` | Régénérer les liaisons et recompiler. |
 | `f` | Redémarrer le front-end. |
 | `c` | Effacer le terminal. |

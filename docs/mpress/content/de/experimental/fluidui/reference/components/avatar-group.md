@@ -1,6 +1,6 @@
 ---
 title: "Avatargruppe"
-description: "Eine Avatargruppe zeigt mehrere Personen gleichzeitig, entweder überlappend als Stapel oder nebeneinander. Wenn mehr als Max vorhanden sind, werden die übrigen in einem +N-Kreis zusammengefasst."
+description: "Eine Avatargruppe zeigt mehrere Personen gleichzeitig, entweder überlappend gestapelt oder nebeneinander. Wenn die Gruppe mehr Mitglieder als Max enthält, zeigt sie Max Kreise an; der letzte enthält „+N“ für die übrigen Mitglieder."
 slug: "experimental/fluidui/reference/components/avatar-group"
 sourcePath: "experimental/fluidui/reference/components/avatar-group.md"
 ---

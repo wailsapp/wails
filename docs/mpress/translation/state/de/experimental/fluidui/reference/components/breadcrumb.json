@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T21:55:55Z"
     },
     "fm-description": {
-      "sourceHash": "81a1965143cd23f3196e082cb772d6909e1b0ee909fd66659ad9ffb4f2fa9f01",
-      "targetHash": "4a14ade5026728f740e6ced1ad1b015b894d53bae1bb7f6bcde80ef9ec179175",
-      "machineHash": "4a14ade5026728f740e6ced1ad1b015b894d53bae1bb7f6bcde80ef9ec179175",
-      "machineText": "Eine Breadcrumb-Navigation zeigt anhand einer Folge von Links, wo sich der Benutzer in einer Hierarchie befindet, und führt ihn zu übergeordneten Ebenen zurück. Das letzte Element ist die aktuelle Seite.",
+      "sourceHash": "6688d8f918514d7b2abb798bf0f3bf7b57572d5153b59f564b9df4bb159237e7",
+      "targetHash": "9fafebba88e9a11b2addd150eb3bb8ff15baeb27bee6d1b3d0e16566c344a18f",
+      "machineHash": "9fafebba88e9a11b2addd150eb3bb8ff15baeb27bee6d1b3d0e16566c344a18f",
+      "machineText": "Eine Breadcrumb-Navigation zeigt die Position des Benutzers innerhalb einer Hierarchie als Folge von Links an und ermöglicht die Navigation zurück zu übergeordneten Ebenen. Das mit „Current“ gekennzeichnete Element ist die aktuelle Seite.",
       "status": "machine-translated",
       "sourcePreview": "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:55Z"
+      "updatedAt": "2026-12-22T10:34:09Z"
     },
     "fm-title": {
       "sourceHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",

@@ -22,7 +22,7 @@ cd tasks
 wails3 dev
 ```
 
-`wails3 init -l` を実行するとすべてのサンプルが一覧表示され、`wails3 constructor` を実行すると、何が何に接続されているかを示す Connections グラフとともにプロジェクトが開きます。
+FluidUI を[有効にする](/experimental/fluidui/#turn-it-on)と、`wails3 init -l`にすべてのサンプルが一覧表示されます。また、`wails3 constructor`を実行するとプロジェクトが開き、何が何に接続されているかを示す Connections グラフが表示されます。
 
 ## サンプル
 

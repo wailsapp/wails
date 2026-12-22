@@ -19,16 +19,16 @@
       "updatedAt": "2026-12-21T21:30:57Z"
     },
     "b0001-text-01": {
-      "sourceHash": "c1e23dd1057265a60c71989293144fb6c319feca84fa0c069788a1bd4dc474a1",
-      "targetHash": "f7322c4e228a0dbf6b5eab7ddfe223b8bd0e7a4e83dd81653b2b55ca8c8a1338",
-      "machineHash": "f7322c4e228a0dbf6b5eab7ddfe223b8bd0e7a4e83dd81653b2b55ca8c8a1338",
-      "machineText": "На этапе **Развёртывание** проект превращается в готовый к передаче продукт. На панели слева указаны имя приложения и создаваемые пакеты. Внизу находятся кнопки **Собрать** и **Упаковать**, а расположенный посередине **Конвейер** позволяет следить за выполнением каждого шага.",
+      "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
+      "targetHash": "d57d3fb251c34a863ce090ebddb6c4c2b8865650f6b30029b5de68c3e9457102",
+      "machineHash": "d57d3fb251c34a863ce090ebddb6c4c2b8865650f6b30029b5de68c3e9457102",
+      "machineText": "На этапе **Развёртывание** проект превращается в готовый продукт, который можно передать пользователю. На панели слева указаны название приложения и то, что нужно создать. В нижней части находятся кнопки **Собрать** и **Упаковать**, а панель **Конвейер** справа отображает выполнение каждого шага.",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:57Z"
+      "updatedAt": "2026-12-22T10:33:44Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:30:57Z"
     },
     "b0020-text-01": {
-      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
-      "targetHash": "a69ae79f2cec73b5e786e90458a1426319751f121e3f685794754da3f8cb5cb1",
-      "machineHash": "a69ae79f2cec73b5e786e90458a1426319751f121e3f685794754da3f8cb5cb1",
-      "machineText": "Укажите **идентификатор подписи** в разделе **Подписание** настроек macOS. Без него приложение подписывается ситуативной подписью только для этого компьютера Mac. При наличии **профиля Keychain** из `xcrun notarytool store-credentials` либо ключа API App Store Connect с его ID и ID издателя Package также нотариально заверяет приложение.",
+      "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
+      "targetHash": "c84fbe31da368c90fa7f6bc10b3b027ecbd52cf34385b3d6b4747d00d83caa8b",
+      "machineHash": "c84fbe31da368c90fa7f6bc10b3b027ecbd52cf34385b3d6b4747d00d83caa8b",
+      "machineText": "В разделе **Подписание** настроек macOS укажите **идентификатор подписывающего лица** или **файл сертификата** (`.p12`). Если не указано ни то ни другое, приложение подписывается специальной подписью ad hoc, действующей только на этом компьютере Mac. Если указан **профиль Связки ключей** из `xcrun notarytool store-credentials` либо ключ API App Store Connect, его ID и ID издателя, команда Package также нотариально заверяет приложение.",
       "status": "machine-translated",
-      "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
+      "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:38Z"
+      "updatedAt": "2026-12-22T10:33:44Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",

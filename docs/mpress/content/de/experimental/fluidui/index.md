@@ -126,7 +126,8 @@ In PowerShell unter Windows:
 $env:WAILS_EXP_FLUIDUI = "1"
 ```
 
-Wenn Sie den Wert auf `0` oder `false` setzen, wird FluidUI auch in Projekten deaktiviert. Ohne ein FluidUI-Projekt oder diese Einstellung ändert sich nichts an Ihren bestehenden Projekten oder Arbeitsabläufen.
+Wenn Sie die Einstellung auf `0` oder `false` setzen, wird FluidUI sowohl in Projekten als auch für `wails3 mcp` deaktiviert.
+`wails3 constructor` ist die Ausnahme: Damit wird FluidUI immer aktiviert. Ohne ein FluidUI-Projekt oder diese Einstellung ändert sich nichts an Ihren vorhandenen Projekten oder Ihrem bisherigen Workflow.
 
 FluidUI-Projekte werden mit [Wake](/experimental/yaml-builds/) gebaut, demselben optional aktivierbaren Build-System. `wails3` aktiviert es für diese Projekte automatisch. Setzen Sie `WAILS_EXP_USE_WAKE` nicht selbst.
 

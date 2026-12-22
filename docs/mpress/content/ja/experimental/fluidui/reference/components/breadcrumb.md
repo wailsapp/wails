@@ -1,6 +1,6 @@
 ---
 title: "パンくずリスト"
-description: "パンくずリストは、リンクを連ねて階層内でのユーザーの現在位置を示し、上位階層へ戻れるようにします。最後の項目が現在のページです。"
+description: "パンくずリストは、階層内でのユーザーの現在位置をリンクの並びとして示し、上位階層へ戻れるようにします。Current と示された項目が現在のページです。"
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

@@ -22,7 +22,7 @@ cd tasks
 wails3 dev
 ```
 
-`wails3 init -l` 명령은 모든 예제를 나열하고, `wails3 constructor` 명령은 무엇이 무엇에 연결되어 있는지 보여 주는 Connections 그래프와 함께 프로젝트를 엽니다.
+FluidUI가 [활성화되면](/experimental/fluidui/#turn-it-on) `wails3 init -l`에 모든 예제가 표시되며, `wails3 constructor`을 사용하면 무엇이 어디에 연결되어 있는지 보여 주는 Connections 그래프가 포함된 프로젝트가 열립니다.
 
 ## 예제
 

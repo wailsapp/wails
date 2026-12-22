@@ -151,16 +151,16 @@
       "updatedAt": "2026-12-21T22:00:54Z"
     },
     "fm-description": {
-      "sourceHash": "07c714ca50e0785c366315930562f80caacdadd87d19f3ad4a9ee566164b88e4",
-      "targetHash": "ba655991c191828c025b530498f86b50d53dc39a5d7129c9e41678d0c1cceab5",
-      "machineHash": "ba655991c191828c025b530498f86b50d53dc39a5d7129c9e41678d0c1cceab5",
-      "machineText": "Dialog adalah jendela di atas aplikasi yang mempertahankan fokus sampai ditutup. Sebuah tombol membukanya dengan menyebut dialog tersebut sebagai Trigger-nya, sedangkan tombol Escape, tombol tutup, atau tombol yang menyebutnya sebagai CloseTarget akan menutupnya.",
+      "sourceHash": "f598e5a85991ad8bdfd47a40ce458eb309c86508a40828a8007a343aff97f98d",
+      "targetHash": "cdb988c8e0d3b3ac705b710c0f13a57c319098e3090b1b50a1ca06d1acd977e9",
+      "machineHash": "cdb988c8e0d3b3ac705b710c0f13a57c319098e3090b1b50a1ca06d1acd977e9",
+      "machineText": "Dialog adalah jendela di atas aplikasi yang mempertahankan fokus hingga ditutup. Sebuah tombol membukanya dengan menetapkannya sebagai Trigger, sedangkan tombol Escape, tombol tutup, atau tombol yang menetapkannya sebagai CloseTarget akan menutupnya. Menekan area di luarnya juga akan menutupnya, kecuali StayOpen ditetapkan.",
       "status": "machine-translated",
       "sourcePreview": "A dialog is a window over the application that holds the focus until it is closed. A button opens it…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:00:54Z"
+      "updatedAt": "2026-12-22T10:34:15Z"
     },
     "fm-title": {
       "sourceHash": "69b51517d04bcfedc122b1ec4e02d8bf21a0137df16babe884974a4f88de8cbf",

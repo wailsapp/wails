@@ -85,8 +85,7 @@ Tersedia dua tampilan bawaan, yaitu `borealis` dan `australis`. Untuk membanding
 
 ### Tulis tema sendiri
 
-Untuk membuat tema sendiri, pilih **Tema baru…** di tab Project. Berkas akan terbuka di samping desain. Anda juga dapat membuat berkas tema secara langsung. Formatnya sama dengan yang diterima oleh `window.Theme` di Go:
-
+Untuk membuat tema sendiri, pilih **Tema baru…** di tab Project untuk membuka file di samping desain, atau buat file tema. Di Go, `skins.ParseTheme` membaca format yang sama, lalu `window.Theme` menerima nilai yang dikembalikannya. Untuk membuat file dari terminal:
 
 ```sh
 wails3 edit new theme brand

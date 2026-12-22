@@ -5,7 +5,7 @@ slug: "experimental/constructor/deploy"
 sourcePath: "experimental/constructor/deploy.md"
 ---
 
-L’étape **Deploy** transforme votre projet en un livrable. Son panneau de gauche indique le nom de l’application et ce qu’il faut créer. **Build** et **Package** se trouvent en bas, tandis que le **Pipeline**, au centre, permet de suivre chaque étape pendant son exécution.
+L’étape **Déployer** transforme votre projet en un livrable. Son panneau de gauche indique le nom de l’application et ce qui doit être produit. Les boutons **Compiler** et **Créer le paquet** se trouvent en bas, tandis que le **Pipeline** à droite suit chaque étape pendant son exécution.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy : à gauche, l’identité de l’application et ce que Package crée, avec Build et Package en bas ; à droite, le Pipeline, des vues à chaque paquet Linux en passant par la compilation" expand}
 
@@ -50,7 +50,7 @@ Activez **Signer** pour signer ce que Package crée afin que le résultat s’ou
 
 @tabs{sync-key="platform"}
 [macOS]
-Une **identité de signature**, dans la section **Signature** des paramètres macOS. Sans cette identité, une application est signée ad hoc, uniquement pour ce Mac. Avec un **profil de trousseau** provenant de `xcrun notarytool store-credentials`, ou avec une clé API App Store Connect, son ID et l’ID de son émetteur, Package la notarise également.
+Une **identité de signature** ou un **fichier de certificat** (`.p12`), sous **Signature** dans les paramètres macOS. Sans l’un ou l’autre, l’application est signée ad hoc, uniquement pour ce Mac. Avec un **profil de trousseau** provenant de `xcrun notarytool store-credentials`, ou avec une clé d’API App Store Connect, son identifiant et l’identifiant de son émetteur, Package la fait également notarier.
 
 [Windows]
 Un **Fichier de certificat** (`.pfx`) ou une **Empreinte de certificat**, sous **Signature** dans les paramètres Windows. Une empreinte nécessite SignTool. Le **Serveur d’horodatage** est `http://timestamp.digicert.com`, sauf si vous en définissez un autre.

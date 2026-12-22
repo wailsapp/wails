@@ -5,7 +5,7 @@ slug: "experimental/constructor/deploy"
 sourcePath: "experimental/constructor/deploy.md"
 ---
 
-**Deploy** 단계에서는 프로젝트를 다른 사람에게 전달할 수 있는 형태로 만듭니다. 왼쪽 패널에는 애플리케이션 이름과 생성할 항목이 표시됩니다. 아래쪽에는 **Build**와 **Package**가 있으며, 가운데의 **Pipeline**에서는 각 단계가 실행되는 과정을 확인할 수 있습니다.
+**배포** 단계에서는 프로젝트를 다른 사람에게 전달할 수 있는 형태로 만듭니다. 왼쪽 패널에서 애플리케이션의 이름과 생성할 항목을 지정합니다. 아래쪽에는 **빌드**와 **패키지**가 있으며, 오른쪽의 **파이프라인**에서는 실행되는 각 단계를 확인할 수 있습니다.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy: 왼쪽에는 애플리케이션의 식별 정보와 Package가 생성할 항목이 있고 그 아래에는 Build와 Package가 있으며, 오른쪽에는 뷰부터 컴파일을 거쳐 각 Linux 패키지까지 이어지는 Pipeline이 있습니다." expand}
 
@@ -50,7 +50,7 @@ Package가 생성하는 항목에 서명하여 다른 사람의 컴퓨터에서 
 
 @tabs{sync-key="platform"}
 [macOS]
-macOS 설정의 **서명** 아래에서 **서명 ID**를 지정합니다. 이를 지정하지 않으면 애플리케이션은 현재 Mac에서만 사용할 수 있도록 임시(ad hoc) 서명됩니다. `xcrun notarytool store-credentials`의 **키체인 프로필**이나 App Store Connect API 키와 해당 키의 ID 및 발급자 ID가 있으면 Package가 공증도 수행합니다.
+macOS 설정의 **서명**에서 **서명 ID** 또는 **인증서 파일**(`.p12`)을 지정합니다. 둘 다 없으면 애플리케이션은 이 Mac에서만 사용할 수 있도록 임시 서명됩니다. `xcrun notarytool store-credentials`에서 생성한 **키체인 프로필**이나 App Store Connect API 키와 해당 키의 ID 및 발급자 ID가 있으면 Package에서 공증도 수행합니다.
 
 [Windows]
 Windows 설정의 **Signing** 아래에서 **Certificate file**(`.pfx`) 또는 **Certificate thumbprint**를 설정합니다. 지문을 사용하려면 SignTool이 필요합니다. 다른 서버를 설정하지 않으면 **Timestamp server**는 `http://timestamp.digicert.com`입니다.

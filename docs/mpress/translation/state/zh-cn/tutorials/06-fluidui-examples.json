@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T22:31:15Z"
     },
     "b0005-text-01": {
-      "sourceHash": "43b847f7884dfff2bee81e558418d0a6521e293f52a6c21b55055bc787261e85",
-      "targetHash": "54e3f754d2914e3a66cc95404d3ec0761d8ca3c5eec75c9bbf4a21332883d4bc",
-      "machineHash": "54e3f754d2914e3a66cc95404d3ec0761d8ca3c5eec75c9bbf4a21332883d4bc",
-      "machineText": "`wails3 init -l`会列出所有示例，而`wails3 constructor`会打开项目，并通过 Connections 图显示各部分之间的连接关系。",
+      "sourceHash": "eb3a850b128b8386dd92d018adbb79aac8cab1c0b03c0cb3be36684cee7424c3",
+      "targetHash": "d1f7b0be0e66f9bf03737dbc56937d7007ae423e6fad990b78b413198c7507a9",
+      "machineHash": "d1f7b0be0e66f9bf03737dbc56937d7007ae423e6fad990b78b413198c7507a9",
+      "machineText": "启用[FluidUI](/experimental/fluidui/#turn-it-on)后，`wails3 init -l`会列出所有示例；`wails3 constructor`会打开一个项目，并通过 Connections 图显示各项之间的连接关系。",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 init -l` lists them all, and `wails3 constructor` opens a project with the Connections graph…",
+      "sourcePreview": "`wails3 init -l` lists them all once FluidUI is [turned on](/experimental/fluidui/#turn-it-on), and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:15Z"
+      "updatedAt": "2026-12-22T10:34:54Z"
     },
     "b0006-heading-01": {
       "sourceHash": "19f4cc5db0b94b6e913b7c8cf443c70f0569d93b5cdd99ba5c9e35f76899640f",

@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T22:37:01Z"
     },
     "b0005-text-01": {
-      "sourceHash": "43b847f7884dfff2bee81e558418d0a6521e293f52a6c21b55055bc787261e85",
-      "targetHash": "94131154fed5fb37358013fb6ba7d601472f7584e23ff43749f60b83ae818d4d",
-      "machineHash": "94131154fed5fb37358013fb6ba7d601472f7584e23ff43749f60b83ae818d4d",
-      "machineText": "`wails3 init -l`會列出所有範例；`wails3 constructor`則會開啟專案，並以 Connections 圖表顯示各項目之間的連接關係。",
+      "sourceHash": "eb3a850b128b8386dd92d018adbb79aac8cab1c0b03c0cb3be36684cee7424c3",
+      "targetHash": "211996a3852a5aa1ca26491d36b183623af70fa0ad4b85bb3ad097d38cd9f04c",
+      "machineHash": "211996a3852a5aa1ca26491d36b183623af70fa0ad4b85bb3ad097d38cd9f04c",
+      "machineText": "啟用[FluidUI](/experimental/fluidui/#turn-it-on)後，`wails3 init -l`會列出所有範例，而`wails3 constructor`會開啟專案，並透過 Connections 圖表顯示各項元件之間的連接關係。",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 init -l` lists them all, and `wails3 constructor` opens a project with the Connections graph…",
+      "sourcePreview": "`wails3 init -l` lists them all once FluidUI is [turned on](/experimental/fluidui/#turn-it-on), and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:37:01Z"
+      "updatedAt": "2026-12-22T10:34:57Z"
     },
     "b0006-heading-01": {
       "sourceHash": "19f4cc5db0b94b6e913b7c8cf443c70f0569d93b5cdd99ba5c9e35f76899640f",

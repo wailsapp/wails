@@ -151,16 +151,16 @@
       "updatedAt": "2026-12-21T22:06:14Z"
     },
     "fm-description": {
-      "sourceHash": "07c714ca50e0785c366315930562f80caacdadd87d19f3ad4a9ee566164b88e4",
-      "targetHash": "30f79e870cc4ef58a63f7ab1d240f8372997dc49058affbef147cefc61f4711a",
-      "machineHash": "30f79e870cc4ef58a63f7ab1d240f8372997dc49058affbef147cefc61f4711a",
-      "machineText": "對話方塊是顯示在應用程式上方的視窗，在關閉前會一直保持焦點。按鈕將它指定為 Trigger 即可開啟；按 Escape、關閉按鈕，或按下將它指定為 CloseTarget 的按鈕即可關閉。",
+      "sourceHash": "f598e5a85991ad8bdfd47a40ce458eb309c86508a40828a8007a343aff97f98d",
+      "targetHash": "1d04b480a61a4406b182dabba8d952944d7db9b174fd7ad59d20fcb1935aad27",
+      "machineHash": "1d04b480a61a4406b182dabba8d952944d7db9b174fd7ad59d20fcb1935aad27",
+      "machineText": "對話方塊是顯示在應用程式上方的視窗，關閉前會一直保持焦點。按鈕將它指定為 Trigger 即可開啟它；按下 Escape、關閉按鈕，或按下將它指定為 CloseTarget 的按鈕，都會將它關閉。按下對話方塊外部也會將它關閉，除非已設定 StayOpen。",
       "status": "machine-translated",
       "sourcePreview": "A dialog is a window over the application that holds the focus until it is closed. A button opens it…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:06:14Z"
+      "updatedAt": "2026-12-22T10:34:27Z"
     },
     "fm-title": {
       "sourceHash": "69b51517d04bcfedc122b1ec4e02d8bf21a0137df16babe884974a4f88de8cbf",

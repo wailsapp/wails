@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T22:38:22Z"
     },
     "b0005-text-01": {
-      "sourceHash": "43b847f7884dfff2bee81e558418d0a6521e293f52a6c21b55055bc787261e85",
-      "targetHash": "c884ce1b1ade5fc979aab14188cbc1fbdd4e1c03e3051638c81f725a80aa993d",
-      "machineHash": "c884ce1b1ade5fc979aab14188cbc1fbdd4e1c03e3051638c81f725a80aa993d",
-      "machineText": "`wails3 init -l` 명령은 모든 예제를 나열하고, `wails3 constructor` 명령은 무엇이 무엇에 연결되어 있는지 보여 주는 Connections 그래프와 함께 프로젝트를 엽니다.",
+      "sourceHash": "eb3a850b128b8386dd92d018adbb79aac8cab1c0b03c0cb3be36684cee7424c3",
+      "targetHash": "2e2ea6e3745601d875769d63cfef5b059c9098f522d0db809b29e481b3b8b1f2",
+      "machineHash": "2e2ea6e3745601d875769d63cfef5b059c9098f522d0db809b29e481b3b8b1f2",
+      "machineText": "FluidUI가 [활성화되면](/experimental/fluidui/#turn-it-on) `wails3 init -l`에 모든 예제가 표시되며, `wails3 constructor`을 사용하면 무엇이 어디에 연결되어 있는지 보여 주는 Connections 그래프가 포함된 프로젝트가 열립니다.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 init -l` lists them all, and `wails3 constructor` opens a project with the Connections graph…",
+      "sourcePreview": "`wails3 init -l` lists them all once FluidUI is [turned on](/experimental/fluidui/#turn-it-on), and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:22Z"
+      "updatedAt": "2026-12-22T10:35:04Z"
     },
     "b0006-heading-01": {
       "sourceHash": "19f4cc5db0b94b6e913b7c8cf443c70f0569d93b5cdd99ba5c9e35f76899640f",

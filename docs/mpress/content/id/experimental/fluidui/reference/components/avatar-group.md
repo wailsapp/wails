@@ -1,6 +1,6 @@
 ---
 title: "Grup avatar"
-description: "Grup avatar menampilkan beberapa orang sekaligus, baik saling tumpang tindih dalam tumpukan maupun berdampingan. Jika jumlahnya melebihi Max, sisanya diringkas menjadi lingkaran +N."
+description: "Grup avatar menampilkan beberapa orang sekaligus, baik bertumpuk dan saling tumpang tindih maupun berjajar. Jika jumlah anggota melebihi Max, grup menampilkan Max lingkaran, dengan lingkaran terakhir berisi +N yang menunjukkan jumlah anggota lainnya."
 slug: "experimental/fluidui/reference/components/avatar-group"
 sourcePath: "experimental/fluidui/reference/components/avatar-group.md"
 ---

@@ -132,29 +132,26 @@ Go에서 구성 요소는 `Element`을 반환하는 함수입니다. `AGENTS.md`
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### 재사용할 수 있는 이유
 
-두 가지 특성 덕분에 재사용할 수 있습니다. 창 안의 ID는 고유해야 하므로 내부의 모든 ID는
-전달받은 ID로 시작합니다. 따라서 두 번째 타일의 숫자는 `signups-value`입니다. 또한 값을
-`fluidui.Ref`로 받으므로 속성이 구성 요소를 제어합니다. 작업에서 `revenue`을 설정하면 타일에도
-반영됩니다. `Grow(1).Basis(fluidui.Px(0))`은 세 타일이 행을 같은 비율로 나누게 합니다.
+두 가지 특성 덕분에 재사용할 수 있습니다. 자체 ID가 필요하지 않으므로 한 창에서 두 번 이상 사용할 수 있습니다. 이 컴포넌트가 생성하는 요소는 배치된 위치에 따라 식별됩니다. 또한 값을 `fluidui.Ref`로 받으므로 속성으로 제어할 수 있습니다. 액션에서 `revenue`을 설정하면 타일도 그에 따라 바뀝니다. `Grow(1).Basis(fluidui.Px(0))`를 사용하면 세 타일이 행을 동일한 비율로 나눠 차지합니다.
 
 `wails_project_shot`은 이 페이지 위쪽의 이미지와 같은 결과를 너비가 560인 창에 표시합니다.
 더 좁은 창에서는 "£3,420"이 줄바꿈되므로 에이전트가 창을 다시 넓힙니다.

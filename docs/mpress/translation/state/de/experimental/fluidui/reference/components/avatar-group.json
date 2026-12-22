@@ -199,16 +199,16 @@
       "updatedAt": "2026-12-21T21:55:03Z"
     },
     "fm-description": {
-      "sourceHash": "4e99293cbead557d9d4d8b3c587516901956c3ee84c8e18f5822b2f7e72daa17",
-      "targetHash": "40930da132d7d855d508fa77eda5a4eb16ddb111dba4a7bf84e7f15161eb779a",
-      "machineHash": "40930da132d7d855d508fa77eda5a4eb16ddb111dba4a7bf84e7f15161eb779a",
-      "machineText": "Eine Avatargruppe zeigt mehrere Personen gleichzeitig, entweder überlappend als Stapel oder nebeneinander. Wenn mehr als Max vorhanden sind, werden die übrigen in einem +N-Kreis zusammengefasst.",
+      "sourceHash": "98d6302e80b8f8a9ded5db669cfac45a6144fe9e3dd13c65cc51b67c346c2063",
+      "targetHash": "bb173f6c5c0c41018beb26514f8c36f7f4fb0dee7a14ae47948df39248157846",
+      "machineHash": "bb173f6c5c0c41018beb26514f8c36f7f4fb0dee7a14ae47948df39248157846",
+      "machineText": "Eine Avatargruppe zeigt mehrere Personen gleichzeitig, entweder überlappend gestapelt oder nebeneinander. Wenn die Gruppe mehr Mitglieder als Max enthält, zeigt sie Max Kreise an; der letzte enthält „+N“ für die übrigen Mitglieder.",
       "status": "machine-translated",
       "sourcePreview": "An avatar group shows several people at once, either overlapping in a stack or side by side. When th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:03Z"
+      "updatedAt": "2026-12-22T10:34:02Z"
     },
     "fm-title": {
       "sourceHash": "b2b33516237bc9ca83ba8a7529772ce28fc97498c5f824dc3fe45902cfd8eb25",

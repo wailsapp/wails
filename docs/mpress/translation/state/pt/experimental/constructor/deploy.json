@@ -19,16 +19,16 @@
       "updatedAt": "2026-12-21T21:30:51Z"
     },
     "b0001-text-01": {
-      "sourceHash": "c1e23dd1057265a60c71989293144fb6c319feca84fa0c069788a1bd4dc474a1",
-      "targetHash": "f4dd800399a150a0efc0491b4f753abd387adca117959dcc9900ab0cd63720c2",
-      "machineHash": "f4dd800399a150a0efc0491b4f753abd387adca117959dcc9900ab0cd63720c2",
-      "machineText": "O estágio **Deploy** transforma seu projeto em algo que você pode entregar a alguém. O painel à esquerda mostra o nome do aplicativo e o que será criado. **Build** e **Package** ficam na parte inferior, e o **Pipeline**, no centro, acompanha cada etapa durante a execução.",
+      "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
+      "targetHash": "e4180f4dd03238339e0e66db99325158e7f45ed2be1a0f3a1375a7cc3c025e90",
+      "machineHash": "e4180f4dd03238339e0e66db99325158e7f45ed2be1a0f3a1375a7cc3c025e90",
+      "machineText": "O estágio **Implantar** transforma seu projeto em algo que pode ser entregue a alguém. O painel à esquerda informa o nome do aplicativo e o que deve ser gerado. **Compilar** e **Empacotar** ficam na parte inferior, e o **Pipeline** à direita acompanha cada etapa durante a execução.",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:51Z"
+      "updatedAt": "2026-12-22T10:33:45Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:30:51Z"
     },
     "b0020-text-01": {
-      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
-      "targetHash": "cf92f824702edcc138fe17a1a14d7fcc42d9101d59ecc738e39166427d48adaa",
-      "machineHash": "cf92f824702edcc138fe17a1a14d7fcc42d9101d59ecc738e39166427d48adaa",
-      "machineText": "Uma **Identidade de assinatura**, em **Assinatura** nas configurações do macOS. Sem uma identidade, o aplicativo é assinado ad hoc, apenas para este Mac. Com um **Perfil do Keychain** de `xcrun notarytool store-credentials`, ou uma chave de API do App Store Connect, seu ID e o ID do emissor, o Package também autentica o aplicativo em cartório.",
+      "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
+      "targetHash": "9a6bd4ed0d8145998a2b059ea2d51b8b6feb66f1bb84b2f732b192a3ce5ea587",
+      "machineHash": "9a6bd4ed0d8145998a2b059ea2d51b8b6feb66f1bb84b2f732b192a3ce5ea587",
+      "machineText": "Uma **Identidade de assinatura** ou um **Arquivo de certificado** (`.p12`), em **Assinatura** nas configurações do macOS. Sem nenhum dos dois, o aplicativo é assinado ad hoc, apenas para este Mac. Com um **Perfil do Keychain** de `xcrun notarytool store-credentials`, ou uma chave de API do App Store Connect, seu ID e o ID do emissor, o Package também autentica o aplicativo em cartório.",
       "status": "machine-translated",
-      "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
+      "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:39Z"
+      "updatedAt": "2026-12-22T10:33:45Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",

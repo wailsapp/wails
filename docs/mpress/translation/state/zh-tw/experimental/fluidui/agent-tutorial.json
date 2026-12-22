@@ -595,16 +595,16 @@
       "updatedAt": "2026-12-21T21:42:38Z"
     },
     "b0049-text-01": {
-      "sourceHash": "7048277806702996750c3c5e183fbb72337a98f14e7e92da93095bdba3328a4f",
-      "targetHash": "3a5e9ca2f53506eaa9ff0e6d5d162d275fc969c219da3289965c04e3e30662a2",
-      "machineHash": "3a5e9ca2f53506eaa9ff0e6d5d162d275fc969c219da3289965c04e3e30662a2",
-      "machineText": "它有兩項特性可供重複使用。由於 ID 在視窗中不得重複，內部的每個 ID 都會以傳入的 ID 開頭，因此第二個圖塊的數字 ID 是`signups-value`。此外，它會以`fluidui.Ref`接收值，因此可由屬性驅動。透過動作設定`revenue`後，圖塊便會隨之變更。`Grow(1).Basis(fluidui.Px(0))`讓三個圖塊平均分配該列的空間。",
+      "sourceHash": "5862122b8fb46a694a6d527be349697ef42caf13620add2a03e1d37b3bf4a2ff",
+      "targetHash": "e01205b19ba21c609a32e5711eddd5d8c4021f971c8bc3547bb2b88753dfa474",
+      "machineHash": "e01205b19ba21c609a32e5711eddd5d8c4021f971c8bc3547bb2b88753dfa474",
+      "machineText": "有兩點使它可以重複使用。它本身不需要任何 ID，因此可在同一個視窗中使用多次：它所建立的項目由其所在位置命名。此外，它以`fluidui.Ref`的形式接收值，因此可由屬性驅動。透過動作設定`revenue`後，資訊磚便會隨之更新。`Grow(1).Basis(fluidui.Px(0))`讓三個資訊磚在同一列中各占相同比例。",
       "status": "machine-translated",
-      "sourcePreview": "Two things make it reusable. Every ID inside starts with the one it was given, because IDs are uniqu…",
+      "sourcePreview": "Two things make it reusable. It needs no IDs of its own, so it can be used more than once in a windo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:38Z"
+      "updatedAt": "2026-12-22T10:33:52Z"
     },
     "b0050-text-01": {
       "sourceHash": "380adf4a0512ac16348a3b89b4021b5a6e89383067ea1360d6f098166b0a6767",

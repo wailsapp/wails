@@ -5,7 +5,7 @@ slug: "experimental/constructor/deploy"
 sourcePath: "experimental/constructor/deploy.md"
 ---
 
-**Deploy** ステージでは、プロジェクトを他の人に渡せる形にします。左側のパネルには、アプリケーションの名前と作成するものが表示されます。その下部には **Build** と **Package** があり、中央の **Pipeline** では、実行中の各ステップを確認できます。
+**Deploy** ステージでは、プロジェクトを他の人に渡せる形にします。左側のパネルでは、アプリケーション名と作成する成果物を指定します。下部には **Build** と **Package** があり、右側の **Pipeline** では、実行中の各ステップを確認できます。
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy：左側にアプリケーションの識別情報と Package が作成するもの、その下部に Build と Package、右側にビューからコンパイルを経て各 Linux パッケージに至る Pipeline" expand}
 
@@ -50,7 +50,7 @@ Console には出力が表示され、処理が完了すると、その見出し
 
 @tabs{sync-key="platform"}
 [macOS]
-macOS 設定の **署名** で、**署名 ID** を設定します。設定しない場合、アプリケーションはこの Mac でのみ使用できるアドホック署名になります。`xcrun notarytool store-credentials` の **キーチェーンプロファイル**、または App Store Connect API キーとその ID および発行者 ID を設定すると、Package はアプリケーションの公証も行います。
+macOS 設定の **Signing** で、**Signing identity** または **Certificate file**（`.p12`）を指定します。どちらも指定しない場合、アプリケーションはこの Mac でのみ使用できるアドホック署名になります。`xcrun notarytool store-credentials` から取得した **Keychain profile**、または App Store Connect API キーとその ID および発行者 ID を指定すると、Package はアプリケーションの公証も行います。
 
 [Windows]
 Windows 設定の **Signing** にある **Certificate file**（`.pfx`）または **Certificate thumbprint**。拇印を使用するには SignTool が必要です。別のサーバーを設定しない限り、**Timestamp server** は `http://timestamp.digicert.com` です。

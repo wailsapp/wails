@@ -26,7 +26,7 @@ var navigationEntries = []Entry{
 	},
 	{
 		ID: "breadcrumb", Name: "Breadcrumb",
-		Summary: "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. The last item is the current page.",
+		Summary: "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. The item marked Current is the current page.",
 		Alt:     "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong text, above a line saying to click a crumb",
 		API:     []string{"NewBreadcrumb", "BreadcrumbProps", "BreadcrumbItem"},
 		Example: breadcrumbExample,

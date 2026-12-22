@@ -1,6 +1,6 @@
 ---
 title: "Breadcrumb"
-description: "Breadcrumb menunjukkan posisi pengguna dalam hierarki sebagai rangkaian tautan dan memungkinkan pengguna kembali ke tingkat sebelumnya. Item terakhir adalah halaman saat ini."
+description: "Breadcrumb menunjukkan posisi pengguna dalam suatu hierarki sebagai rangkaian tautan dan memungkinkan mereka kembali ke tingkat yang lebih tinggi. Item yang ditandai Current adalah halaman saat ini."
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

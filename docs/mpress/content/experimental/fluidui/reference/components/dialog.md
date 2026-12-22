@@ -1,13 +1,13 @@
 ---
 title: "Dialog"
-description: "A dialog is a window over the application that holds the focus until it is closed. A button opens it by naming it as its Trigger, and Escape, the close button or a button naming it as its CloseTarget closes it."
+description: "A dialog is a window over the application that holds the focus until it is closed. A button opens it by naming it as its Trigger, and Escape, the close button or a button naming it as its CloseTarget closes it. A press outside it closes it too, unless StayOpen is set."
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it" width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="An open dialog titled Edit profile, with a description, a text input and a Done button, over a dimmed window with the Open dialog button that opened it" width="840" height="319">
 </figure>
 
 ## Example

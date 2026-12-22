@@ -5,7 +5,7 @@ slug: "experimental/constructor/deploy"
 sourcePath: "experimental/constructor/deploy.md"
 ---
 
-O estágio **Deploy** transforma seu projeto em algo que você pode entregar a alguém. O painel à esquerda mostra o nome do aplicativo e o que será criado. **Build** e **Package** ficam na parte inferior, e o **Pipeline**, no centro, acompanha cada etapa durante a execução.
+O estágio **Implantar** transforma seu projeto em algo que pode ser entregue a alguém. O painel à esquerda informa o nome do aplicativo e o que deve ser gerado. **Compilar** e **Empacotar** ficam na parte inferior, e o **Pipeline** à direita acompanha cada etapa durante a execução.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy: à esquerda, a identidade do aplicativo e o que o Package cria, com Build e Package na parte inferior; à direita, o Pipeline, desde as visualizações, passando pela compilação, até cada pacote Linux" expand}
 
@@ -50,7 +50,7 @@ Ative **Assinar** para assinar o que o Package cria, permitindo que seja aberto 
 
 @tabs{sync-key="platform"}
 [macOS]
-Uma **Identidade de assinatura**, em **Assinatura** nas configurações do macOS. Sem uma identidade, o aplicativo é assinado ad hoc, apenas para este Mac. Com um **Perfil do Keychain** de `xcrun notarytool store-credentials`, ou uma chave de API do App Store Connect, seu ID e o ID do emissor, o Package também autentica o aplicativo em cartório.
+Uma **Identidade de assinatura** ou um **Arquivo de certificado** (`.p12`), em **Assinatura** nas configurações do macOS. Sem nenhum dos dois, o aplicativo é assinado ad hoc, apenas para este Mac. Com um **Perfil do Keychain** de `xcrun notarytool store-credentials`, ou uma chave de API do App Store Connect, seu ID e o ID do emissor, o Package também autentica o aplicativo em cartório.
 
 [Windows]
 Um **Arquivo de certificado** (`.pfx`) ou uma **Impressão digital do certificado**, em **Assinatura** nas configurações do Windows. Uma impressão digital requer o SignTool. O **Servidor de carimbo de data/hora** é `http://timestamp.digicert.com`, a menos que você configure outro.

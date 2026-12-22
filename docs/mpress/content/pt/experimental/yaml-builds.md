@@ -30,6 +30,9 @@ A adesão é determinada pela presença da variável: até mesmo um valor vazio 
 Sem a variável, o roteamento de builds e sessões de desenvolvimento por YAML e a geração de projetos YAML ficam desabilitados, e os comandos `migrate`, `config` e `eject` ficam indisponíveis.
 Projetos que ainda não foram migrados continuam usando o runtime Task integrado separado.
 
+Um projeto [FluidUI](/experimental/fluidui/), com `native: true` em seu `wails.yaml`,
+ativa esse recurso por conta própria e não precisa de nenhuma variável. Seu instalador padrão para Windows é criado em Go, portanto não precisa do `makensis`. O NSIS só é necessário para um script de instalação próprio, definições do NSIS ou um idioma do instalador diferente do inglês.
+
 ## Configurar um projeto
 
 Para criar e configurar um projeto no navegador, execute `wails3 init -ui` com a opção habilitada e siga o [tutorial do Wake](/experimental/wake/). As escolhas do projeto ficam em `wails.yaml`; edite esse arquivo para alterar um projeto existente. `wails3 setup` configura preferências compartilhadas, ferramentas e credenciais de assinatura.
@@ -263,6 +266,7 @@ Durante `wails3 dev`, digite um comando seguido de Enter:
 | Comando | Ação |
 | --- | --- |
 | `r` | Forçar uma nova compilação e reinicialização, inclusive quando o backend não tiver sido alterado. |
+| `n` | Recompile e reinicie sem preservar nenhum estado do aplicativo. Para projetos FluidUI destinados a plataformas desktop. |
 | `b` | Gerar novamente os bindings e recompilar. |
 | `f` | Reiniciar o frontend. |
 | `c` | Limpar o terminal. |

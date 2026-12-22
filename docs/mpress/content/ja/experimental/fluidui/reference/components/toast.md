@@ -1,6 +1,6 @@
 ---
 title: "トースト"
-description: "トーストは、ウィンドウの隅に表示された後、自動的に消える短いメッセージです。コード内のどこからでも追加でき、元に戻すなどのアクションも任意で設定できます。"
+description: "トーストはウィンドウの隅に短時間表示され、その後自動的に消えるメッセージです。ウィンドウに NewToaster を配置し、コードからそのトースターにトーストを追加します。必要に応じて、Undo などのアクションを指定できます。"
 slug: "experimental/fluidui/reference/components/toast"
 sourcePath: "experimental/fluidui/reference/components/toast.md"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Image"
-description: "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:image URL. By default only files under the working directory can be loaded and nothing is downloaded; UI.SetImageLoader changes that. An SVG draws as a vector at any size and plays its CSS animations once. Fit chooses how it fills its box, and Radius rounds the corners."
+description: "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:image URL. By default only files under the working directory can be loaded and nothing is downloaded; UI.SetImageLoader changes that. An SVG draws as a vector at any size and plays its CSS animations when it is shown, repeating those set to repeat. Fit chooses how it fills its box, and Radius rounds the corners."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -49,7 +49,7 @@ func imageExample() fluidui.Element {
 func NewImage(props ImageProps) Element
 ```
 
-NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations once. Give it Image, or a Source to load in the background, and size it with its flex style; Fit chooses how the picture fills that box.
+NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations. Give it Image, or a Source to load in the background, and size it with its flex style; Fit chooses how the picture fills that box.
 
 ### ImageProps
 
@@ -64,7 +64,7 @@ type ImageProps struct {
 }
 ```
 
-ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image/svg+xml URL) draws as a vector at any size and plays its CSS animations once as it is first shown, or shows where they end when motion is reduced. currentColor in it is the theme's foreground.
+ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image/svg+xml URL) draws as a vector at any size and plays its CSS animations from when it is first shown, as many times as each one says, or shows where they end when motion is reduced. currentColor in it is the theme's foreground.
 
 ### ImageFit
 

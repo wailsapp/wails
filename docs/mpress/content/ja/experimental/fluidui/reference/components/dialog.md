@@ -1,13 +1,13 @@
 ---
 title: "ダイアログ"
-description: "ダイアログは、閉じられるまでフォーカスを保持する、アプリケーションの上に表示されるウィンドウです。Trigger としてダイアログ名を指定したボタンで開き、Escape キー、閉じるボタン、または CloseTarget としてダイアログ名を指定したボタンで閉じます。"
+description: "ダイアログはアプリケーション上に表示され、閉じられるまでフォーカスを保持するウィンドウです。ボタンの Trigger にダイアログを指定すると開き、Escape キー、閉じるボタン、または CloseTarget にダイアログを指定したボタンで閉じます。StayOpen が設定されていない限り、ダイアログの外側を押しても閉じます。"
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="暗く表示されたウィンドウの上に開かれた「プロフィールを編集」というタイトルのダイアログ。説明、テキスト入力、完了ボタンがあり、その背後のウィンドウにはこのダイアログを開いた「ダイアログを開く」ボタンがある" width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="暗く表示されたウィンドウの上に開かれた「プロフィールを編集」というタイトルのダイアログ。説明、テキスト入力、完了ボタンがあり、その背後のウィンドウにはこのダイアログを開いた「ダイアログを開く」ボタンがある" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="暗く表示されたウィンドウの上に開かれた「プロフィールを編集」というタイトルのダイアログ。説明、テキスト入力、完了ボタンがあり、その背後のウィンドウにはこのダイアログを開いた「ダイアログを開く」ボタンがある" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="暗く表示されたウィンドウの上に開かれた「プロフィールを編集」というタイトルのダイアログ。説明、テキスト入力、完了ボタンがあり、その背後のウィンドウにはこのダイアログを開いた「ダイアログを開く」ボタンがある" width="840" height="319">
 </figure>
 
 ## 例

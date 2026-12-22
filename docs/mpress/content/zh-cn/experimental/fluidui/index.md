@@ -126,7 +126,8 @@ export WAILS_EXP_FLUIDUI=1
 $env:WAILS_EXP_FLUIDUI = "1"
 ```
 
-将其设为`0`或`false`会关闭 FluidUI，在项目中也是如此。如果既没有 FluidUI 项目也没有这项设置，你现有的项目和工作流程不会发生任何变化。
+将其设为`0`或`false`会关闭 FluidUI，这既适用于项目，也适用于`wails3 mcp`。
+`wails3 constructor`是个例外：它始终会启用 FluidUI。如果既没有 FluidUI 项目，也未进行此项设置，你现有的项目或工作流程都不会发生任何变化。
 
 FluidUI 项目使用同样需要主动启用的构建系统[Wake](/experimental/yaml-builds/)进行构建，`wails3`会为这些项目自动启用它。你无需自行设置`WAILS_EXP_USE_WAKE`。
 

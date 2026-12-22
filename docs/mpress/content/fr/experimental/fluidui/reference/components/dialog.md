@@ -1,13 +1,13 @@
 ---
 title: "Boîte de dialogue"
-description: "Une boîte de dialogue est une fenêtre qui s’affiche par-dessus l’application et conserve le focus jusqu’à sa fermeture. Un bouton l’ouvre en la désignant comme son Trigger. La touche Échap, le bouton de fermeture ou un bouton qui la désigne comme son CloseTarget la ferme."
+description: "Une boîte de dialogue est une fenêtre qui s’affiche par-dessus l’application et conserve le focus jusqu’à sa fermeture. Un bouton l’ouvre en la désignant comme son Trigger. La touche Échap, le bouton de fermeture ou un bouton qui la désigne comme son CloseTarget la ferme. Une pression à l’extérieur la ferme également, sauf si StayOpen est défini."
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="Une boîte de dialogue ouverte intitulée Modifier le profil, avec une description, un champ de saisie de texte et un bouton Terminé, par-dessus une fenêtre assombrie contenant le bouton Ouvrir la boîte de dialogue qui l’a ouverte" width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="Une boîte de dialogue ouverte intitulée Modifier le profil, avec une description, un champ de saisie de texte et un bouton Terminé, par-dessus une fenêtre assombrie contenant le bouton Ouvrir la boîte de dialogue qui l’a ouverte" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="Une boîte de dialogue ouverte intitulée Modifier le profil, avec une description, un champ de saisie de texte et un bouton Terminé, par-dessus une fenêtre assombrie contenant le bouton Ouvrir la boîte de dialogue qui l’a ouverte" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="Une boîte de dialogue ouverte intitulée Modifier le profil, avec une description, un champ de saisie de texte et un bouton Terminé, par-dessus une fenêtre assombrie contenant le bouton Ouvrir la boîte de dialogue qui l’a ouverte" width="840" height="319">
 </figure>
 
 ## Exemple

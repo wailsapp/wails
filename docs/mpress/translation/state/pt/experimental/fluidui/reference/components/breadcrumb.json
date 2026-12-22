@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T21:54:41Z"
     },
     "fm-description": {
-      "sourceHash": "81a1965143cd23f3196e082cb772d6909e1b0ee909fd66659ad9ffb4f2fa9f01",
-      "targetHash": "64fd09386c2d4ab6231149228060d309bcd27c1db04a299f21cf4fa6b9ceafba",
-      "machineHash": "64fd09386c2d4ab6231149228060d309bcd27c1db04a299f21cf4fa6b9ceafba",
-      "machineText": "Uma trilha de navegação mostra a posição do usuário em uma hierarquia como uma sequência de links e permite voltar aos níveis anteriores. O último item é a página atual.",
+      "sourceHash": "6688d8f918514d7b2abb798bf0f3bf7b57572d5153b59f564b9df4bb159237e7",
+      "targetHash": "0c7445fbcdbe31a0e0bea969f0392083dceaccd64f2562377feb0f167675063b",
+      "machineHash": "0c7445fbcdbe31a0e0bea969f0392083dceaccd64f2562377feb0f167675063b",
+      "machineText": "Um breadcrumb mostra a posição do usuário em uma hierarquia como uma sequência de links e permite que ele retorne aos níveis anteriores. O item marcado como Atual corresponde à página atual.",
       "status": "machine-translated",
       "sourcePreview": "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:54:41Z"
+      "updatedAt": "2026-12-22T10:34:13Z"
     },
     "fm-title": {
       "sourceHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",

@@ -22,7 +22,7 @@ cd tasks
 wails3 dev
 ```
 
-Команда `wails3 init -l` выводит список всех примеров, а `wails3 constructor` открывает проект с графом Connections, который показывает связи между его элементами.
+`wails3 init -l` выводит список всех примеров после того, как FluidUI [включён](/experimental/fluidui/#turn-it-on), а `wails3 constructor` открывает проект с графом Connections, показывающим связи между компонентами.
 
 ## Примеры
 

@@ -415,16 +415,16 @@
       "updatedAt": "2026-12-21T21:44:35Z"
     },
     "b0032-text-01": {
-      "sourceHash": "ef6512e3a1d101c2263d92750c660ca2f1c1bea50162f97e003f9f5d8d545680",
-      "targetHash": "85fbdd982ba9b52a2ef10d50d3b75b8f1b6ba9a1b24d44de90b02140ae511fa8",
-      "machineHash": "85fbdd982ba9b52a2ef10d50d3b75b8f1b6ba9a1b24d44de90b02140ae511fa8",
-      "machineText": "Menetapkannya ke `0` atau `false` akan menonaktifkan FluidUI, termasuk di dalam proyek. Tanpa proyek FluidUI atau pengaturan tersebut, tidak ada perubahan pada proyek maupun alur kerja Anda yang sudah ada.",
+      "sourceHash": "637204b1d5720ef9445e695aff02c7ec902462abdf6012962fc4667114169f30",
+      "targetHash": "43849a50c115687238d3d686fd2f3df1358d091783eb3f8bd2d8dc376fe89afa",
+      "machineHash": "43849a50c115687238d3d686fd2f3df1358d091783eb3f8bd2d8dc376fe89afa",
+      "machineText": "Menetapkannya ke `0` atau `false` akan menonaktifkan FluidUI, baik dalam proyek maupun untuk `wails3 mcp`.\n`wails3 constructor` merupakan pengecualian: perintah ini selalu mengaktifkan FluidUI. Tanpa proyek FluidUI atau pengaturan tersebut, tidak ada yang berubah pada proyek maupun alur kerja Anda yang sudah ada.",
       "status": "machine-translated",
-      "sourcePreview": "Setting it to `0` or `false` turns FluidUI off, in projects too. Without a FluidUI project or the se…",
+      "sourcePreview": "Setting it to `0` or `false` turns FluidUI off, in projects and for `wails3 mcp` too. `wails3 constr…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:35Z"
+      "updatedAt": "2026-12-22T10:33:57Z"
     },
     "b0033-text-01": {
       "sourceHash": "7cfdbb8a4d94af593f610e5cbbde691736bdc6b4063d4bfc631171725d55d3e3",

@@ -303,8 +303,8 @@ func idNewAvatar(id string, props AvatarProps) Element {
 
 // ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in
 // .svg or a data:image/svg+xml URL) draws as a vector at any size and plays its CSS
-// animations once as it is first shown, or shows where they end when motion is
-// reduced. currentColor in it is the theme's foreground.
+// animations from when it is first shown, as many times as each one says, or shows
+// where they end when motion is reduced. currentColor in it is the theme's foreground.
 type ImageProps struct {
 	Image *Bitmap
 	// Source names a picture to load, off the UI thread, as Widget.ImageSource does.
@@ -315,7 +315,7 @@ type ImageProps struct {
 }
 
 // NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its
-// CSS animations once. Give it Image, or a Source to load in the background, and size
+// CSS animations. Give it Image, or a Source to load in the background, and size
 // it with its flex style; Fit chooses how the picture fills that box.
 func NewImage(props ImageProps) Element {
 	return idNewImage(placeholderID(), props)

@@ -151,16 +151,16 @@
       "updatedAt": "2026-12-21T22:06:28Z"
     },
     "fm-description": {
-      "sourceHash": "07c714ca50e0785c366315930562f80caacdadd87d19f3ad4a9ee566164b88e4",
-      "targetHash": "93efccf24e982298802f9d3afd918df869f2ab124bb17c45ce61a78f792944e2",
-      "machineHash": "93efccf24e982298802f9d3afd918df869f2ab124bb17c45ce61a78f792944e2",
-      "machineText": "대화 상자는 닫힐 때까지 포커스를 유지하며 애플리케이션 위에 표시되는 창입니다. 버튼에서 대화 상자를 Trigger로 지정하면 열리고, Escape 키나 닫기 버튼을 누르거나 해당 대화 상자를 CloseTarget으로 지정한 버튼을 누르면 닫힙니다.",
+      "sourceHash": "f598e5a85991ad8bdfd47a40ce458eb309c86508a40828a8007a343aff97f98d",
+      "targetHash": "97bb99c180f59cecff2ef35ed5a2b3e562c7fc19b5f9718e81db94be1bd6e4c6",
+      "machineHash": "97bb99c180f59cecff2ef35ed5a2b3e562c7fc19b5f9718e81db94be1bd6e4c6",
+      "machineText": "대화 상자는 닫힐 때까지 포커스를 유지하며 애플리케이션 위에 표시되는 창입니다. 버튼에서 대화 상자를 Trigger로 지정하면 열리고, Escape 키나 닫기 버튼 또는 대화 상자를 CloseTarget으로 지정한 버튼을 누르면 닫힙니다. StayOpen이 설정되어 있지 않으면 대화 상자 바깥을 눌러도 닫힙니다.",
       "status": "machine-translated",
       "sourcePreview": "A dialog is a window over the application that holds the focus until it is closed. A button opens it…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:06:28Z"
+      "updatedAt": "2026-12-22T10:34:20Z"
     },
     "fm-title": {
       "sourceHash": "69b51517d04bcfedc122b1ec4e02d8bf21a0137df16babe884974a4f88de8cbf",

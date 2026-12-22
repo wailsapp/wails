@@ -85,8 +85,7 @@ Es gibt zwei integrierte Erscheinungsbilder: `borealis` und `australis`. Um sie 
 
 ### Eigenes Theme erstellen
 
-Um ein eigenes Theme zu erstellen, wählen Sie auf der Registerkarte Project die Option **New theme…**. Dadurch wird die Datei neben dem Design geöffnet. Alternativ erstellen Sie eine Theme-Datei. Sie hat das Format, das `window.Theme` in Go entgegennimmt:
-
+Um ein eigenes Theme zu erstellen, wählen Sie im Tab „Project“ **New theme…**. Dadurch wird die Datei neben dem Entwurf geöffnet. Alternativ können Sie eine Theme-Datei erstellen. In Go liest `skins.ParseTheme` dasselbe Format, und `window.Theme` übernimmt den Rückgabewert. So erstellen Sie die Datei im Terminal:
 
 ```sh
 wails3 edit new theme brand

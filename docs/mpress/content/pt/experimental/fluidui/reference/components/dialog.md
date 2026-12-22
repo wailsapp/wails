@@ -1,13 +1,13 @@
 ---
 title: "Caixa de diálogo"
-description: "Uma caixa de diálogo é uma janela sobre o aplicativo que mantém o foco até ser fechada. Um botão a abre ao especificá-la como seu Trigger, e a tecla Escape, o botão de fechar ou um botão que a especifique como seu CloseTarget a fecha."
+description: "Uma caixa de diálogo é uma janela sobre o aplicativo que mantém o foco até ser fechada. Um botão a abre ao defini-la como seu Trigger, e a tecla Escape, o botão de fechar ou um botão que a defina como seu CloseTarget a fecha. Pressionar fora dela também a fecha, a menos que StayOpen esteja definido."
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="Uma caixa de diálogo aberta intitulada Editar perfil, com uma descrição, um campo de texto e um botão Concluir, sobre uma janela escurecida com o botão Abrir caixa de diálogo que a abriu" width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="Uma caixa de diálogo aberta intitulada Editar perfil, com uma descrição, um campo de texto e um botão Concluir, sobre uma janela escurecida com o botão Abrir caixa de diálogo que a abriu" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="Uma caixa de diálogo aberta intitulada Editar perfil, com uma descrição, um campo de texto e um botão Concluir, sobre uma janela escurecida com o botão Abrir caixa de diálogo que a abriu" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="Uma caixa de diálogo aberta intitulada Editar perfil, com uma descrição, um campo de texto e um botão Concluir, sobre uma janela escurecida com o botão Abrir caixa de diálogo que a abriu" width="840" height="319">
 </figure>
 
 ## Exemplo

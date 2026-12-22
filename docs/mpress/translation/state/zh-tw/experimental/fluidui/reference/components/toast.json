@@ -175,16 +175,16 @@
       "updatedAt": "2026-12-21T22:29:44Z"
     },
     "fm-description": {
-      "sourceHash": "5b9db66d3c790f8fefabab5f1bd4725e9845df7a509de9686108d1dcc79f12d8",
-      "targetHash": "057dae25a38d69b3e35039614c1f171a5f1f5cc40f6e855f1e2e82607ae9854d",
-      "machineHash": "057dae25a38d69b3e35039614c1f171a5f1f5cc40f6e855f1e2e82607ae9854d",
-      "machineText": "快顯通知是短暫顯示在視窗角落，之後會自行消失的訊息。您可以在程式碼中的任何位置新增快顯通知，並選擇性提供「復原」之類的動作。",
+      "sourceHash": "a9de901ed5bf0cca3ac9ef9a50454659a65079337a9be387b16f8b3dfbe29b5c",
+      "targetHash": "c04becbdd04459aafcefa7cc5b07547aa20ff6fae52088a6270bcbb2c6a940cc",
+      "machineHash": "c04becbdd04459aafcefa7cc5b07547aa20ff6fae52088a6270bcbb2c6a940cc",
+      "machineText": "Toast 是短暫顯示在視窗角落的訊息，之後會自行消失。請在視窗中放置 NewToaster，再從程式碼將 Toast 加入其中，並可選擇提供「復原」之類的操作。",
       "status": "machine-translated",
-      "sourcePreview": "A toast is a brief message that appears in a corner of the window, then goes away on its own. Add on…",
+      "sourcePreview": "A toast is a brief message that appears in a corner of the window, then goes away on its own. Put a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:29:44Z"
+      "updatedAt": "2026-12-22T10:34:43Z"
     },
     "fm-title": {
       "sourceHash": "34b86033459d0ea573e955a0433e2d81f15636a38d912130a7dd64e44b566739",

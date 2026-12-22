@@ -22,7 +22,7 @@ cd tasks
 wails3 dev
 ```
 
-`wails3 init -l` lists them all, and `wails3 constructor` opens a project with the Connections graph showing what is wired to what.
+`wails3 init -l` lists them all once FluidUI is [turned on](/experimental/fluidui/#turn-it-on), and `wails3 constructor` opens a project with the Connections graph showing what is wired to what.
 
 ## The examples
 

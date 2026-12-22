@@ -19,16 +19,16 @@
       "updatedAt": "2026-12-21T21:31:16Z"
     },
     "b0001-text-01": {
-      "sourceHash": "c1e23dd1057265a60c71989293144fb6c319feca84fa0c069788a1bd4dc474a1",
-      "targetHash": "f8283e0557507a53aead6880f20bc1ba359c9712c8a2eb4f5e23ba45146b7a71",
-      "machineHash": "f8283e0557507a53aead6880f20bc1ba359c9712c8a2eb4f5e23ba45146b7a71",
-      "machineText": "**Deploy** ステージでは、プロジェクトを他の人に渡せる形にします。左側のパネルには、アプリケーションの名前と作成するものが表示されます。その下部には **Build** と **Package** があり、中央の **Pipeline** では、実行中の各ステップを確認できます。",
+      "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
+      "targetHash": "b92fd1286f8644c3df3c9dae3f797a338fa2d09b8e18cbd8e718744122cbd729",
+      "machineHash": "b92fd1286f8644c3df3c9dae3f797a338fa2d09b8e18cbd8e718744122cbd729",
+      "machineText": "**Deploy** ステージでは、プロジェクトを他の人に渡せる形にします。左側のパネルでは、アプリケーション名と作成する成果物を指定します。下部には **Build** と **Package** があり、右側の **Pipeline** では、実行中の各ステップを確認できます。",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:31:16Z"
+      "updatedAt": "2026-12-22T10:33:50Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:31:16Z"
     },
     "b0020-text-01": {
-      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
-      "targetHash": "b67eecde639c41390bdc884671557a07e27e71b1ffbb605bf57ac61c572a62b3",
-      "machineHash": "b67eecde639c41390bdc884671557a07e27e71b1ffbb605bf57ac61c572a62b3",
-      "machineText": "macOS 設定の **署名** で、**署名 ID** を設定します。設定しない場合、アプリケーションはこの Mac でのみ使用できるアドホック署名になります。`xcrun notarytool store-credentials` の **キーチェーンプロファイル**、または App Store Connect API キーとその ID および発行者 ID を設定すると、Package はアプリケーションの公証も行います。",
+      "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
+      "targetHash": "f92b64d88aaf4b5b8fe5d87c6a6ad7623f90be34ff309115bb133338ef23a097",
+      "machineHash": "f92b64d88aaf4b5b8fe5d87c6a6ad7623f90be34ff309115bb133338ef23a097",
+      "machineText": "macOS 設定の **Signing** で、**Signing identity** または **Certificate file**（`.p12`）を指定します。どちらも指定しない場合、アプリケーションはこの Mac でのみ使用できるアドホック署名になります。`xcrun notarytool store-credentials` から取得した **Keychain profile**、または App Store Connect API キーとその ID および発行者 ID を指定すると、Package はアプリケーションの公証も行います。",
       "status": "machine-translated",
-      "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
+      "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:40Z"
+      "updatedAt": "2026-12-22T10:33:50Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",

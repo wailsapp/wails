@@ -22,7 +22,7 @@ cd tasks
 wails3 dev
 ```
 
-`wails3 init -l`会列出所有示例，而`wails3 constructor`会打开项目，并通过 Connections 图显示各部分之间的连接关系。
+启用[FluidUI](/experimental/fluidui/#turn-it-on)后，`wails3 init -l`会列出所有示例；`wails3 constructor`会打开一个项目，并通过 Connections 图显示各项之间的连接关系。
 
 ## 示例
 

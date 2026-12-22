@@ -199,16 +199,16 @@
       "updatedAt": "2026-12-21T21:54:07Z"
     },
     "fm-description": {
-      "sourceHash": "4e99293cbead557d9d4d8b3c587516901956c3ee84c8e18f5822b2f7e72daa17",
-      "targetHash": "2d5b1cc600f07963effcbf338beef56a0bb831b6161c7a27636c70288f80cac6",
-      "machineHash": "2d5b1cc600f07963effcbf338beef56a0bb831b6161c7a27636c70288f80cac6",
-      "machineText": "Grup avatar menampilkan beberapa orang sekaligus, baik saling tumpang tindih dalam tumpukan maupun berdampingan. Jika jumlahnya melebihi Max, sisanya diringkas menjadi lingkaran +N.",
+      "sourceHash": "98d6302e80b8f8a9ded5db669cfac45a6144fe9e3dd13c65cc51b67c346c2063",
+      "targetHash": "8efd152cdb2b5ebd626b578111bea5a1a9cf618b34e24110efc4cb575e018624",
+      "machineHash": "8efd152cdb2b5ebd626b578111bea5a1a9cf618b34e24110efc4cb575e018624",
+      "machineText": "Grup avatar menampilkan beberapa orang sekaligus, baik bertumpuk dan saling tumpang tindih maupun berjajar. Jika jumlah anggota melebihi Max, grup menampilkan Max lingkaran, dengan lingkaran terakhir berisi +N yang menunjukkan jumlah anggota lainnya.",
       "status": "machine-translated",
       "sourcePreview": "An avatar group shows several people at once, either overlapping in a stack or side by side. When th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:54:07Z"
+      "updatedAt": "2026-12-22T10:34:04Z"
     },
     "fm-title": {
       "sourceHash": "b2b33516237bc9ca83ba8a7529772ce28fc97498c5f824dc3fe45902cfd8eb25",

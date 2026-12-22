@@ -1,13 +1,13 @@
 ---
 title: "Dialog"
-description: "Ein Dialog ist ein Fenster über der Anwendung, das den Fokus behält, bis es geschlossen wird. Eine Schaltfläche öffnet ihn, indem sie ihn als Trigger angibt. Escape, die Schließen-Schaltfläche oder eine Schaltfläche, die ihn als CloseTarget angibt, schließt ihn."
+description: "Ein Dialog ist ein Fenster über der Anwendung, auf dem der Fokus bleibt, bis es geschlossen wird. Eine Schaltfläche öffnet ihn, indem sie ihn als Trigger angibt. Escape, die Schließen-Schaltfläche oder eine Schaltfläche, die ihn als CloseTarget angibt, schließt ihn. Auch ein Klick außerhalb des Dialogs schließt ihn, sofern StayOpen nicht gesetzt ist."
 slug: "experimental/fluidui/reference/components/dialog"
 sourcePath: "experimental/fluidui/reference/components/dialog.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="Ein geöffneter Dialog mit dem Titel „Profil bearbeiten“, einer Beschreibung, einem Texteingabefeld und einer Fertig-Schaltfläche über einem abgedunkelten Fenster mit der Schaltfläche „Dialog öffnen“, die ihn geöffnet hat" width="840" height="372">
-<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="Ein geöffneter Dialog mit dem Titel „Profil bearbeiten“, einer Beschreibung, einem Texteingabefeld und einer Fertig-Schaltfläche über einem abgedunkelten Fenster mit der Schaltfläche „Dialog öffnen“, die ihn geöffnet hat" width="840" height="372">
+<img src="/assets/fluidui/reference/dialog-dark.webp?theme=dark" alt="Ein geöffneter Dialog mit dem Titel „Profil bearbeiten“, einer Beschreibung, einem Texteingabefeld und einer Fertig-Schaltfläche über einem abgedunkelten Fenster mit der Schaltfläche „Dialog öffnen“, die ihn geöffnet hat" width="840" height="319">
+<img src="/assets/fluidui/reference/dialog-light.webp?theme=light" alt="Ein geöffneter Dialog mit dem Titel „Profil bearbeiten“, einer Beschreibung, einem Texteingabefeld und einer Fertig-Schaltfläche über einem abgedunkelten Fenster mit der Schaltfläche „Dialog öffnen“, die ihn geöffnet hat" width="840" height="319">
 </figure>
 
 ## Beispiel

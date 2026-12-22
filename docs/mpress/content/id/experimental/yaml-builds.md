@@ -29,6 +29,8 @@ $env:WAILS_EXP_USE_WAKE = '1'
 Variabel ini mengaktifkan fitur berdasarkan keberadaannya: nilai kosong sekalipun atau `false` akan mengaktifkannya. Hapus variabel tersebut (`unset WAILS_EXP_USE_WAKE` di Bash/Zsh atau `Remove-Item Env:WAILS_EXP_USE_WAKE` di PowerShell) untuk menonaktifkan eksperimen. Setelah `wails.yaml` aktif, perintah mengharuskan Wake diaktifkan kembali dan tidak pernah kembali menggunakan Taskfile.
 Tanpa variabel tersebut, perutean build/dev YAML dan pembuatan proyek YAML dinonaktifkan, serta perintah `migrate`, `config`, dan `eject` tidak tersedia. Proyek yang belum dimigrasikan tetap diproses melalui runtime Task tertanam yang terpisah.
 
+Proyek [FluidUI](/experimental/fluidui/) yang menyertakan `native: true` dalam `wails.yaml`-nya akan ikut serta secara otomatis dan tidak memerlukan variabel. Penginstal Windows bawaannya dibuat dengan Go sehingga tidak memerlukan `makensis`. NSIS hanya diperlukan untuk skrip penginstal buatan Anda sendiri, definisi NSIS, atau bahasa penginstal selain bahasa Inggris.
+
 ## Mengonfigurasi proyek
 
 Untuk membuat dan mengonfigurasi proyek di browser, jalankan `wails3 init -ui` dengan opsi keikutsertaan diaktifkan, lalu ikuti [tutorial Wake](/experimental/wake/). Pilihan proyek tersimpan di `wails.yaml`; edit file tersebut untuk mengubah proyek yang sudah ada. `wails3 setup` mengonfigurasi preferensi bersama, alat, dan kredensial penandatanganan.
@@ -288,6 +290,7 @@ Selama `wails3 dev` berjalan, masukkan perintah lalu tekan Enter:
 | Perintah | Tindakan |
 | --- | --- |
 | `r` | Paksa build ulang dan mulai ulang, termasuk backend yang tidak berubah. |
+| `n` | Bangun ulang dan mulai ulang tanpa mempertahankan status aplikasi apa pun. Untuk proyek FluidUI dengan target desktop. |
 | `b` | Buat ulang binding dan lakukan build ulang. |
 | `f` | Mulai ulang frontend. |
 | `c` | Bersihkan terminal. |

@@ -1,6 +1,6 @@
 ---
 title: "Trilha de navegação"
-description: "Uma trilha de navegação mostra a posição do usuário em uma hierarquia como uma sequência de links e permite voltar aos níveis anteriores. O último item é a página atual."
+description: "Um breadcrumb mostra a posição do usuário em uma hierarquia como uma sequência de links e permite que ele retorne aos níveis anteriores. O item marcado como Atual corresponde à página atual."
 slug: "experimental/fluidui/reference/components/breadcrumb"
 sourcePath: "experimental/fluidui/reference/components/breadcrumb.md"
 ---

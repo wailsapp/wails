@@ -277,7 +277,7 @@ Ein Scrollbereich behält seine Position bei, wenn sich sein Inhalt ändert. Ein
 ```go
 const pageArea = "page" // the ID given to the page's fluidui.ScrollArea
 
-nav := fluidui.NewNav("inbox")
+nav := fluidui.NewNav("notes") // the name of the page to start on, not an ID
 nav.Watch(func(string) {
 	ui.Post(func() { _ = ui.ScrollTo(pageArea, 0, 0) })
 })

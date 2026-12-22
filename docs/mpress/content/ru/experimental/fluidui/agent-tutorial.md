@@ -108,26 +108,26 @@ Make the tile a component, and add a third one: Revenue £3,420.
 
 ```go
 // statTile is a caption over a large number.
-func statTile(id, caption string, value fluidui.Ref[string]) fluidui.Element {
+func statTile(caption string, value fluidui.Ref[string]) fluidui.Element {
 	return fluidui.Card(
-		fluidui.Text(caption).ID(id+"-caption").FontSize(12).Muted(),
-		fluidui.Text("").ID(id+"-value").BindText(value).FontSize(28).Weight(700),
-	).ID(id).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
+		fluidui.Text(caption).FontSize(12).Muted(),
+		fluidui.Text("").BindText(value).FontSize(28).Weight(700),
+	).Gap(4).Padding(16).Grow(1).Basis(fluidui.Px(0))
 }
 ```
 
 ```go
 visits, signups, revenue := fluidui.NewProperty("1,204"), fluidui.NewProperty("87"), fluidui.NewProperty("£3,420")
 fluidui.FlexRow(
-	statTile("visits", "Visits", visits),
-	statTile("signups", "Sign-ups", signups),
-	statTile("revenue", "Revenue", revenue),
-).ID("tiles").Gap(12)
+	statTile("Visits", visits),
+	statTile("Sign-ups", signups),
+	statTile("Revenue", revenue),
+).Gap(12)
 ```
 
 ### Что делает его переиспользуемым
 
-Переиспользуемость обеспечивают две особенности. Каждый внутренний ID начинается с переданного компоненту значения, поскольку ID должны быть уникальны в пределах окна, поэтому ID числа на второй плитке — `signups-value`. Кроме того, компонент принимает значение как `fluidui.Ref`, поэтому им управляет свойство. Задайте `revenue` из действия, и плитка обновится вслед за ним. `Grow(1).Basis(fluidui.Px(0))` выделяет трём плиткам равные доли строки.
+Повторное использование обеспечивают две особенности. Компоненту не нужны собственные идентификаторы, поэтому его можно использовать в одном окне несколько раз: создаваемый им элемент определяется своим расположением. Кроме того, он принимает значение как `fluidui.Ref`, поэтому им управляет свойство. Задайте `revenue` из действия, и плитка обновится вслед за ним. `Grow(1).Basis(fluidui.Px(0))` отводит каждой из трёх плиток равную долю строки.
 
 `wails_project_shot` показывает результат — изображение в верхней части этой страницы — в окне шириной 560. В более узком окне «£3,420» переносится на другую строку, и агент снова увеличивает ширину окна.
 

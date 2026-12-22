@@ -28,6 +28,8 @@ $env:WAILS_EXP_USE_WAKE = '1'
 
 此變數是依是否存在來選擇啟用：即使值為空或`false`，也會啟用。若要停用這項實驗，請取消設定此變數（Bash/Zsh 使用`unset WAILS_EXP_USE_WAKE`，PowerShell 使用`Remove-Item Env:WAILS_EXP_USE_WAKE`）。啟用`wails.yaml`後，命令會要求重新啟用 Wake，且絕不會回退至 Taskfile。若未設定此變數，YAML 建置／開發路由和 YAML 專案產生功能都會停用，且無法使用`migrate`、`config`和`eject`命令。尚未遷移的專案會繼續透過獨立的內嵌 Task 執行階段運作。
 
+[FluidUI](/experimental/fluidui/) 專案若在其 `wails.yaml` 中包含 `native: true`，便會自行選擇加入，無須設定任何變數。其標準 Windows 安裝程式以 Go 建置，因此不需要 `makensis`。只有在使用自訂安裝程式指令碼、NSIS 定義，或英語以外的安裝程式語言時，才需要 NSIS。
+
 ## 設定專案
 
 若要在瀏覽器中建立及設定專案，請在啟用選擇加入功能的情況下執行`wails3 init -ui`，並依照[Wake 教學課程](/experimental/wake/)操作。專案選項儲存在`wails.yaml`中；若要變更現有專案，請編輯該檔案。`wails3 setup`用於設定共用偏好設定、工具及簽署認證。
@@ -261,6 +263,7 @@ API 模式會以 Go 提交、上傳及輪詢，不使用`notarytool`。請設定
 | 命令 | 動作 |
 | --- | --- |
 | `r` | 強制重新建置並重新啟動，包括未變更的後端。 |
+| `n` | 重新建置並重新啟動，且不保留應用程式的任何狀態。適用於以桌面平台為目標的 FluidUI 專案。 |
 | `b` | 重新產生繫結並重新建置。 |
 | `f` | 重新啟動前端。 |
 | `c` | 清除終端機畫面。 |

@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T22:07:34Z"
     },
     "b0005-text-01": {
-      "sourceHash": "ca727c2178de6ad3d602fcca9633647a4e4a909fad3b7d43727aa5ecae5a19ec",
-      "targetHash": "b3eb8ee0b66df321fa45eacdf3df99dcd707b26aa8fd3a8564dc371b756f15c6",
-      "machineHash": "b3eb8ee0b66df321fa45eacdf3df99dcd707b26aa8fd3a8564dc371b756f15c6",
-      "machineText": "NewImage отображает изображение: растровую графику или SVG, который отрисовывается как вектор и однократно воспроизводит CSS-анимации. Передайте изображение в Image либо укажите Source для фоновой загрузки и задайте размер с помощью flex-стиля; Fit определяет, как изображение заполняет эту область.",
+      "sourceHash": "7bb31227e2fdcba8cea36eaa089e778e60b99edf4cf40c6059b4be80544bb642",
+      "targetHash": "396c7548d7ae6b94a2d7de80d6d624432ef8871959192d3e15fd91491895eef9",
+      "machineHash": "396c7548d7ae6b94a2d7de80d6d624432ef8871959192d3e15fd91491895eef9",
+      "machineText": "NewImage отображает изображение: растровое или SVG, которое отрисовывается как векторное и воспроизводит свои CSS-анимации. Передайте его через Image или укажите Source для загрузки в фоновом режиме, а размер задайте с помощью стиля flex; Fit определяет, как изображение заполняет этот контейнер.",
       "status": "machine-translated",
-      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations …",
+      "sourcePreview": "NewImage shows a picture: a bitmap, or an SVG, which draws as a vector and plays its CSS animations.…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:34Z"
+      "updatedAt": "2026-12-22T10:34:34Z"
     },
     "b0006-heading-01": {
       "sourceHash": "3e4d4340d07f6cf9e01715b31c65957e9feb7704868f43bc420181637e4d7203",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-21T22:07:34Z"
     },
     "b0007-text-01": {
-      "sourceHash": "6bf148f214bb70884c8d07c67e61a7f4dc282b0c2f46ab3827e7797364d7af57",
-      "targetHash": "8a6349442724f3d73eda96f51f3efb355ac32f420095cc37908fc3f92b8716b7",
-      "machineHash": "8a6349442724f3d73eda96f51f3efb355ac32f420095cc37908fc3f92b8716b7",
-      "machineText": "ImageProps определяет, что отображает изображение. SVG (см. DecodeSVG, Source с окончанием .svg или URL вида data:image/svg+xml) отрисовывается как вектор при любом размере и при первом отображении однократно воспроизводит CSS-анимации, а при включённом уменьшении движения показывает их конечное состояние. Значение currentColor в SVG соответствует цвету переднего плана темы.",
+      "sourceHash": "4b7be7c1052ca9ab9481e4b900b3e58dd725a41c3ff3a3d88b69393456887ae5",
+      "targetHash": "8a8d11057dcce597e7cff757f3b0914cb3a347d7593d903a159a072f0e9e591a",
+      "machineHash": "8a8d11057dcce597e7cff757f3b0914cb3a347d7593d903a159a072f0e9e591a",
+      "machineText": "ImageProps определяет, что отображает изображение. SVG (см. DecodeSVG; его также можно задать через Source, оканчивающийся на .svg, или URL-адрес data:image/svg+xml) отрисовывается как векторное изображение при любом размере и с момента первого появления воспроизводит каждую CSS-анимацию указанное для неё число раз; если включено уменьшение движения, отображается конечное состояние анимаций. Значение currentColor в SVG соответствует цвету переднего плана темы.",
       "status": "machine-translated",
       "sourcePreview": "ImageProps is what an image shows. An SVG (see DecodeSVG, or a Source ending in .svg or a data:image…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:34Z"
+      "updatedAt": "2026-12-22T10:34:34Z"
     },
     "b0008-heading-01": {
       "sourceHash": "16e2bd0e4682dd4397e47b4b29438e8840e68bc230f0e75627bff28f399050d6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:07:34Z"
     },
     "fm-description": {
-      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
-      "targetHash": "91aea622c31f97b311243987163c17daba13ace361a51bab4b30012c8f2b5bbc",
-      "machineHash": "91aea622c31f97b311243987163c17daba13ace361a51bab4b30012c8f2b5bbc",
-      "machineText": "Изображение отображает растровую графику или SVG из памяти либо загружает их в фоновом режиме по пути или URL-адресу data:image. По умолчанию можно загружать только файлы из рабочего каталога, а загрузка из сети не выполняется; это поведение можно изменить с помощью UI.SetImageLoader. SVG отрисовывается как векторное изображение любого размера и однократно воспроизводит CSS-анимации. Параметр Fit определяет, как изображение заполняет свою область, а Radius скругляет углы.",
+      "sourceHash": "65e8647a43e082be66758202cc0db2c94eac76318e5c00b72b381595b16b3ec2",
+      "targetHash": "71e8e4fc25194fce3bd85b2c0b7fe4c6c827f9b346d498c4414883d1455faa69",
+      "machineHash": "71e8e4fc25194fce3bd85b2c0b7fe4c6c827f9b346d498c4414883d1455faa69",
+      "machineText": "Изображение отображает растровую графику или SVG из памяти либо загружает их в фоновом режиме из пути или URL-адреса data:image. По умолчанию можно загружать только файлы из рабочего каталога, а данные из сети не скачиваются; это поведение изменяется с помощью UI.SetImageLoader. SVG отрисовывается как векторное изображение при любом размере и после появления воспроизводит свои CSS-анимации, повторяя те, для которых задан повтор. Fit определяет, как изображение заполняет свой контейнер, а Radius скругляет углы.",
       "status": "machine-translated",
       "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:51Z"
+      "updatedAt": "2026-12-22T10:34:34Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

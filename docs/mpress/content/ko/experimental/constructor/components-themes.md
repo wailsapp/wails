@@ -85,8 +85,7 @@ err := bindings.RegisterComponent("stat-tile", data)
 
 ### 나만의 테마 작성하기
 
-나만의 테마를 만들려면 Project 탭에서 <strong>New theme…</strong>를 선택하여 디자인 옆에 파일을 열거나, 테마 파일을 직접 만듭니다. 이 파일은 Go에서 `window.Theme`이 사용하는 형식입니다:
-
+직접 테마를 만들려면 Project 탭에서 <strong>새 테마…</strong>를 선택하여 디자인 옆에 파일을 열거나 테마 파일을 생성하세요. Go에서는 `skins.ParseTheme`가 동일한 형식을 읽고, `window.Theme`는 이 함수가 반환한 값을 받습니다. 터미널에서 파일을 생성하려면 다음을 실행하세요:
 
 ```sh
 wails3 edit new theme brand

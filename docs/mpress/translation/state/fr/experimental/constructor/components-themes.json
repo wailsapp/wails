@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T21:29:46Z"
     },
     "b0017-text-01": {
-      "sourceHash": "307ead837955493d26beb6a789887b801beab17783e9093b758095228a2927b0",
-      "targetHash": "a5b310b392f2d17076629aabea4a1ed08f2752f311f57c87147f8ffefdbb6053",
-      "machineHash": "a5b310b392f2d17076629aabea4a1ed08f2752f311f57c87147f8ffefdbb6053",
-      "machineText": "Pour créer votre propre thème, choisissez **Nouveau thème…** dans l’onglet Projet : le fichier s’ouvre à côté de la conception. Vous pouvez également créer un fichier de thème. Il utilise le format accepté par `window.Theme` en Go :",
+      "sourceHash": "fdfd79a276cedd6734275b64e7f39ae7742dcc6c290b86312b54288cef1debe6",
+      "targetHash": "46d56aa344b5b6c1ce96b63a608497aab0536d8f208ed3e0b678929e4aeb5e6f",
+      "machineHash": "46d56aa344b5b6c1ce96b63a608497aab0536d8f208ed3e0b678929e4aeb5e6f",
+      "machineText": "Pour créer votre propre thème, choisissez **Nouveau thème…** dans l’onglet Projet, ce qui ouvre le fichier à côté de la conception, ou créez un fichier de thème. En Go, `skins.ParseTheme` lit le même format et `window.Theme` accepte la valeur renvoyée. Pour créer le fichier depuis un terminal :",
       "status": "machine-translated",
       "sourcePreview": "To make your own, choose **New theme…** in the Project tab, which opens the file beside the design, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:29:46Z"
+      "updatedAt": "2026-12-22T10:33:34Z"
     },
     "b0018-text-01": {
       "sourceHash": "aeb14253e367951b6076c7a18abac25a5905688a01b12e0a7516d2190eaf2769",

@@ -22,7 +22,7 @@ cd tasks
 wails3 dev
 ```
 
-`wails3 init -l` mencantumkan semuanya, sedangkan `wails3 constructor` membuka proyek dengan grafik Koneksi yang menunjukkan hubungan antarbagian.
+`wails3 init -l` mencantumkan semuanya setelah FluidUI [diaktifkan](/experimental/fluidui/#turn-it-on), dan `wails3 constructor` membuka proyek dengan grafik Connections yang menunjukkan hubungan antarbagian.
 
 ## Contoh yang tersedia
 

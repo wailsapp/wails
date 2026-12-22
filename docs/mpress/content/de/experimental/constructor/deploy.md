@@ -5,7 +5,7 @@ slug: "experimental/constructor/deploy"
 sourcePath: "experimental/constructor/deploy.md"
 ---
 
-Die Phase **Bereitstellen** macht aus deinem Projekt etwas, das du weitergeben kannst. In ihrem linken Bereich stehen der Name der Anwendung und die zu erzeugenden Ergebnisse. Am unteren Rand befinden sich **Erstellen** und **Paketieren**; die **Pipeline** in der Mitte zeigt jeden Schritt während seiner Ausführung.
+Die Phase **Bereitstellen** macht aus dem Projekt etwas, das weitergegeben werden kann. In ihrem Bereich links wird festgelegt, wie die Anwendung heißt und was erstellt werden soll. **Erstellen** und **Paketieren** befinden sich am unteren Rand. Die **Pipeline** rechts zeigt jeden Schritt während seiner Ausführung an.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Bereitstellen: links die Identität der Anwendung und die von „Paketieren“ erzeugten Ergebnisse, darunter „Erstellen“ und „Paketieren“; rechts die Pipeline von den Ansichten über die Kompilierung bis zu den einzelnen Linux-Paketen" expand}
 
@@ -50,7 +50,7 @@ Aktiviere **Signieren**, um die von „Paketieren“ erzeugten Ergebnisse zu sig
 
 @tabs{sync-key="platform"}
 [macOS]
-In den macOS-Einstellungen unter **Signierung** können Sie eine **Signierungsidentität** angeben. Ohne diese wird eine Anwendung ad hoc und nur für diesen Mac signiert. Mit einem **Schlüsselbundprofil** aus `xcrun notarytool store-credentials` oder mit einem App Store Connect API-Schlüssel samt dessen ID und Aussteller-ID notarisiert Package die Anwendung ebenfalls.
+Eine **Signierungsidentität** oder eine **Zertifikatsdatei** (`.p12`) unter **Signierung** in den macOS-Einstellungen. Ohne beides wird eine Anwendung ad hoc und nur für diesen Mac signiert. Mit einem **Schlüsselbundprofil** aus `xcrun notarytool store-credentials` oder einem App-Store-Connect-API-Schlüssel samt dessen ID und Aussteller-ID notarisiert Package die Anwendung ebenfalls.
 
 [Windows]
 Eine **Zertifikatsdatei** (`.pfx`) oder ein **Zertifikatfingerabdruck** unter **Signierung** in den Windows-Einstellungen. Für einen Fingerabdruck ist SignTool erforderlich. Als **Zeitstempelserver** wird `http://timestamp.digicert.com` verwendet, sofern du keinen anderen festlegst.

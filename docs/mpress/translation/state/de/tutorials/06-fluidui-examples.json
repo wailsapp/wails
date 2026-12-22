@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T22:32:05Z"
     },
     "b0005-text-01": {
-      "sourceHash": "43b847f7884dfff2bee81e558418d0a6521e293f52a6c21b55055bc787261e85",
-      "targetHash": "5b5661d119b93c19ed2bd016e6370142eb645b3c9efa6f0d7be6c8e4c4886fcd",
-      "machineHash": "5b5661d119b93c19ed2bd016e6370142eb645b3c9efa6f0d7be6c8e4c4886fcd",
-      "machineText": "`wails3 init -l` listet alle Beispiele auf, und `wails3 constructor` öffnet ein Projekt mit dem Verbindungsdiagramm, das zeigt, was womit verbunden ist.",
+      "sourceHash": "eb3a850b128b8386dd92d018adbb79aac8cab1c0b03c0cb3be36684cee7424c3",
+      "targetHash": "179935305000f0f1b66e2e0a032384a2a79fbdc5071a38d06193e30b6e883de8",
+      "machineHash": "179935305000f0f1b66e2e0a032384a2a79fbdc5071a38d06193e30b6e883de8",
+      "machineText": "`wails3 init -l` listet sie alle auf, sobald FluidUI [aktiviert](/experimental/fluidui/#turn-it-on) ist, und `wails3 constructor` öffnet ein Projekt mit dem Verbindungsgraphen, der zeigt, was womit verbunden ist.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 init -l` lists them all, and `wails3 constructor` opens a project with the Connections graph…",
+      "sourcePreview": "`wails3 init -l` lists them all once FluidUI is [turned on](/experimental/fluidui/#turn-it-on), and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:32:05Z"
+      "updatedAt": "2026-12-22T10:34:52Z"
     },
     "b0006-heading-01": {
       "sourceHash": "19f4cc5db0b94b6e913b7c8cf443c70f0569d93b5cdd99ba5c9e35f76899640f",

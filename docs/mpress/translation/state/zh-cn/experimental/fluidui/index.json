@@ -415,16 +415,16 @@
       "updatedAt": "2026-12-21T21:46:38Z"
     },
     "b0032-text-01": {
-      "sourceHash": "ef6512e3a1d101c2263d92750c660ca2f1c1bea50162f97e003f9f5d8d545680",
-      "targetHash": "c1a04d5e90bf3de93dad17a9f0177124ff285c6d54b5623bd2aff6f7c5d7d398",
-      "machineHash": "c1a04d5e90bf3de93dad17a9f0177124ff285c6d54b5623bd2aff6f7c5d7d398",
-      "machineText": "将其设为`0`或`false`会关闭 FluidUI，在项目中也是如此。如果既没有 FluidUI 项目也没有这项设置，你现有的项目和工作流程不会发生任何变化。",
+      "sourceHash": "637204b1d5720ef9445e695aff02c7ec902462abdf6012962fc4667114169f30",
+      "targetHash": "5d92843818f47ad7417e4fab8ad3f00f3ab961e94441f976e115431eced4ec94",
+      "machineHash": "5d92843818f47ad7417e4fab8ad3f00f3ab961e94441f976e115431eced4ec94",
+      "machineText": "将其设为`0`或`false`会关闭 FluidUI，这既适用于项目，也适用于`wails3 mcp`。\n`wails3 constructor`是个例外：它始终会启用 FluidUI。如果既没有 FluidUI 项目，也未进行此项设置，你现有的项目或工作流程都不会发生任何变化。",
       "status": "machine-translated",
-      "sourcePreview": "Setting it to `0` or `false` turns FluidUI off, in projects too. Without a FluidUI project or the se…",
+      "sourcePreview": "Setting it to `0` or `false` turns FluidUI off, in projects and for `wails3 mcp` too. `wails3 constr…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:38Z"
+      "updatedAt": "2026-12-22T10:33:58Z"
     },
     "b0033-text-01": {
       "sourceHash": "7cfdbb8a4d94af593f610e5cbbde691736bdc6b4063d4bfc631171725d55d3e3",

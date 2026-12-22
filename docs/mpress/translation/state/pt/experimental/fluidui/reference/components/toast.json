@@ -175,16 +175,16 @@
       "updatedAt": "2026-12-21T22:21:54Z"
     },
     "fm-description": {
-      "sourceHash": "5b9db66d3c790f8fefabab5f1bd4725e9845df7a509de9686108d1dcc79f12d8",
-      "targetHash": "48aeb2e306045959d84aa187cc6c1a266be7d0f3f3a8fd00f67795178017daac",
-      "machineHash": "48aeb2e306045959d84aa187cc6c1a266be7d0f3f3a8fd00f67795178017daac",
-      "machineText": "Um toast é uma mensagem breve que aparece em um canto da janela e depois desaparece por conta própria. Adicione um toast de qualquer parte do código, com uma ação opcional, como Desfazer.",
+      "sourceHash": "a9de901ed5bf0cca3ac9ef9a50454659a65079337a9be387b16f8b3dfbe29b5c",
+      "targetHash": "e1247d1c547e4b1d7bc5811474143c6d118621189e7f38743e523966b190338b",
+      "machineHash": "e1247d1c547e4b1d7bc5811474143c6d118621189e7f38743e523966b190338b",
+      "machineText": "Um toast é uma mensagem breve que aparece em um canto da janela e desaparece sozinha. Adicione um NewToaster à janela e, em seguida, inclua toasts nele por meio do seu código, com uma ação opcional, como Desfazer.",
       "status": "machine-translated",
-      "sourcePreview": "A toast is a brief message that appears in a corner of the window, then goes away on its own. Add on…",
+      "sourcePreview": "A toast is a brief message that appears in a corner of the window, then goes away on its own. Put a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:21:54Z"
+      "updatedAt": "2026-12-22T10:34:42Z"
     },
     "fm-title": {
       "sourceHash": "34b86033459d0ea573e955a0433e2d81f15636a38d912130a7dd64e44b566739",

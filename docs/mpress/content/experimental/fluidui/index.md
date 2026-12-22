@@ -158,7 +158,8 @@ In PowerShell on Windows:
 $env:WAILS_EXP_FLUIDUI = "1"
 ```
 
-Setting it to `0` or `false` turns FluidUI off, in projects too. Without a FluidUI
+Setting it to `0` or `false` turns FluidUI off, in projects and for `wails3 mcp` too.
+`wails3 constructor` is the exception: it always turns FluidUI on. Without a FluidUI
 project or the setting, nothing about your existing projects or workflow changes.
 
 FluidUI projects build with [Wake](/experimental/yaml-builds/), the same opt-in build

@@ -126,7 +126,8 @@ Windows PowerShell에서는 다음과 같이 설정합니다.
 $env:WAILS_EXP_FLUIDUI = "1"
 ```
 
-이를 `0` 또는 `false`로 설정하면 프로젝트에서도 FluidUI가 비활성화됩니다. FluidUI 프로젝트나 해당 설정이 없으면 기존 프로젝트나 워크플로의 어떤 부분도 변경되지 않습니다.
+이 값을 `0` 또는 `false`로 설정하면 프로젝트뿐 아니라 `wails3 mcp`에서도 FluidUI가 비활성화됩니다.
+단, `wails3 constructor`은 예외로 항상 FluidUI를 활성화합니다. FluidUI 프로젝트가 아니고 이 설정도 없다면 기존 프로젝트나 작업 흐름은 전혀 달라지지 않습니다.
 
 FluidUI 프로젝트는 동일한 선택형 빌드 시스템인 [Wake](/experimental/yaml-builds/)로 빌드되며, `wails3`가 이를 자동으로 활성화합니다. `WAILS_EXP_USE_WAKE`를 직접 설정하지 마세요.
 

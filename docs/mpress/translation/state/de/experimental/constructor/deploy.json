@@ -19,16 +19,16 @@
       "updatedAt": "2026-12-21T21:30:56Z"
     },
     "b0001-text-01": {
-      "sourceHash": "c1e23dd1057265a60c71989293144fb6c319feca84fa0c069788a1bd4dc474a1",
-      "targetHash": "5c000e8d9931587f3487fa068128f8e0cde0b76db31100b5bde5732b0b4f28a4",
-      "machineHash": "5c000e8d9931587f3487fa068128f8e0cde0b76db31100b5bde5732b0b4f28a4",
-      "machineText": "Die Phase **Bereitstellen** macht aus deinem Projekt etwas, das du weitergeben kannst. In ihrem linken Bereich stehen der Name der Anwendung und die zu erzeugenden Ergebnisse. Am unteren Rand befinden sich **Erstellen** und **Paketieren**; die **Pipeline** in der Mitte zeigt jeden Schritt während seiner Ausführung.",
+      "sourceHash": "3a8d25c1fc556db36fb484e88d3b788ca9c5395d9e917246929c4f1f29d54a8f",
+      "targetHash": "fc54bea9d503c6245271b08a956b0ca6e59898a7ba4e7a94c1c5a70c5123f792",
+      "machineHash": "fc54bea9d503c6245271b08a956b0ca6e59898a7ba4e7a94c1c5a70c5123f792",
+      "machineText": "Die Phase **Bereitstellen** macht aus dem Projekt etwas, das weitergegeben werden kann. In ihrem Bereich links wird festgelegt, wie die Anwendung heißt und was erstellt werden soll. **Erstellen** und **Paketieren** befinden sich am unteren Rand. Die **Pipeline** rechts zeigt jeden Schritt während seiner Ausführung an.",
       "status": "machine-translated",
       "sourcePreview": "The **Deploy** stage turns your project into something to hand to someone. Its panel on the left say…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:56Z"
+      "updatedAt": "2026-12-22T10:33:44Z"
     },
     "b0002-heading-01": {
       "sourceHash": "615f0f0b55db8a1c467d360072a2f42b14fb6d36cef442b57de63827e01de1f6",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:30:56Z"
     },
     "b0020-text-01": {
-      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
-      "targetHash": "638c58f7f73dd6d060095e7a18fec9415413b5c90f2701c2d800eb699613ef54",
-      "machineHash": "638c58f7f73dd6d060095e7a18fec9415413b5c90f2701c2d800eb699613ef54",
-      "machineText": "In den macOS-Einstellungen unter **Signierung** können Sie eine **Signierungsidentität** angeben. Ohne diese wird eine Anwendung ad hoc und nur für diesen Mac signiert. Mit einem **Schlüsselbundprofil** aus `xcrun notarytool store-credentials` oder mit einem App Store Connect API-Schlüssel samt dessen ID und Aussteller-ID notarisiert Package die Anwendung ebenfalls.",
+      "sourceHash": "369a7b67bf9a3d4606e6b0757a8781afde35add057bd76dc95230c5da386bea2",
+      "targetHash": "869cccc8ec7a028398a5f8325c2c60b362fbf1cb1736ee72968953b524fde17f",
+      "machineHash": "869cccc8ec7a028398a5f8325c2c60b362fbf1cb1736ee72968953b524fde17f",
+      "machineText": "Eine **Signierungsidentität** oder eine **Zertifikatsdatei** (`.p12`) unter **Signierung** in den macOS-Einstellungen. Ohne beides wird eine Anwendung ad hoc und nur für diesen Mac signiert. Mit einem **Schlüsselbundprofil** aus `xcrun notarytool store-credentials` oder einem App-Store-Connect-API-Schlüssel samt dessen ID und Aussteller-ID notarisiert Package die Anwendung ebenfalls.",
       "status": "machine-translated",
-      "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
+      "sourcePreview": "A **Signing identity** or a **Certificate file** (`.p12`), under **Signing** in the macOS settings. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:24:38Z"
+      "updatedAt": "2026-12-22T10:33:44Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",

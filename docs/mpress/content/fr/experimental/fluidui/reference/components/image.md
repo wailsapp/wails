@@ -1,6 +1,6 @@
 ---
 title: "Image"
-description: "Une image affiche un bitmap ou un SVG, fourni en mémoire ou chargé en arrière-plan depuis un chemin ou une URL data:image. Par défaut, seuls les fichiers situés dans le répertoire de travail peuvent être chargés et rien n’est téléchargé ; UI.SetImageLoader modifie ce comportement. Un SVG est rendu sous forme vectorielle, quelle que soit sa taille, et ses animations CSS sont exécutées une seule fois. Fit détermine comment l’image remplit son cadre, tandis que Radius arrondit ses angles."
+description: "Une image affiche un bitmap ou un SVG, provenant de la mémoire ou chargé en arrière-plan depuis un chemin ou une URL data:image. Par défaut, seuls les fichiers situés sous le répertoire de travail peuvent être chargés et aucun contenu n’est téléchargé ; UI.SetImageLoader modifie ce comportement. Un SVG est rendu sous forme vectorielle à n’importe quelle taille et, lorsqu’il est affiché, exécute ses animations CSS, en répétant celles configurées pour se répéter. Fit détermine comment l’image remplit son cadre, tandis que Radius en arrondit les angles."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -48,7 +48,7 @@ func imageExample() fluidui.Element {
 func NewImage(props ImageProps) Element
 ```
 
-NewImage affiche une image : une image matricielle ou un SVG, qui est dessiné sous forme vectorielle et exécute une fois ses animations CSS. Fournissez-lui Image ou une Source à charger en arrière-plan, puis dimensionnez-la avec son style flex ; Fit détermine comment l’image remplit ce cadre.
+NewImage affiche une image : un bitmap ou un SVG, rendu sous forme vectorielle et exécutant ses animations CSS. Fournissez-lui Image, ou une Source à charger en arrière-plan, puis dimensionnez-la avec son style flex ; Fit détermine comment l’image remplit ce cadre.
 
 ### ImageProps
 
@@ -63,7 +63,7 @@ type ImageProps struct {
 }
 ```
 
-ImageProps définit ce qu’affiche une image. Un SVG (voir DecodeSVG, ou une Source se terminant par .svg, ou encore une URL data:image/svg+xml) est dessiné sous forme vectorielle quelle que soit sa taille et exécute une fois ses animations CSS lors de son premier affichage ; lorsque les animations sont réduites, il affiche leur état final. La valeur currentColor qu’il contient correspond à la couleur de premier plan du thème.
+ImageProps définit ce qu’affiche une image. Un SVG (voir DecodeSVG, ou une Source se terminant par .svg ou contenant une URL data:image/svg+xml) est rendu sous forme vectorielle à n’importe quelle taille et exécute ses animations CSS dès son premier affichage, chacune autant de fois qu’elle le spécifie ; lorsque les animations sont réduites, il affiche leur état final. La valeur currentColor qu’il contient correspond à la couleur de premier plan du thème.
 
 ### ImageFit
 

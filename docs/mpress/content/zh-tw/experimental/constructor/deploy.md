@@ -5,7 +5,7 @@ slug: "experimental/constructor/deploy"
 sourcePath: "experimental/constructor/deploy.md"
 ---
 
-**Deploy** 階段會將專案轉換成可交付給他人的成品。左側面板會顯示應用程式的名稱及要產生的項目。底部有 **Build** 和 **Package**，中間的 **Pipeline** 則會在每個步驟執行時追蹤其進度。
+**部署**階段會將您的專案轉換成可交付給他人的成品。左側面板會顯示應用程式的名稱及要建立的項目。面板底部有**建置**和**封裝**，右側的**管線**則會在每個步驟執行時追蹤其進度。
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy：左側顯示應用程式識別資訊及 Package 產生的項目，底部有 Build 和 Package；右側則是 Pipeline，顯示從各個檢視、編譯到每個 Linux 套件的流程" expand}
 
@@ -50,7 +50,7 @@ Console 會顯示其輸出，完成時標題會顯示「Built」或「Packaged�
 
 @tabs{sync-key="platform"}
 [macOS]
-在 macOS 設定的**簽署**下設定**簽署身分**。若未設定，應用程式會以臨時方式簽署，且僅適用於這台 Mac。若使用來自`xcrun notarytool store-credentials`的**鑰匙圈描述檔**，或使用 App Store Connect API 金鑰及其 ID 和簽發者 ID，Package 也會為應用程式進行公證。
+在 macOS 設定的**簽署**下，指定**簽署身分**或**憑證檔案**（`.p12`）。若兩者皆未指定，應用程式會使用臨時簽署，且僅適用於這台 Mac。若提供來自`xcrun notarytool store-credentials`的**鑰匙圈描述檔**，或提供 App Store Connect API 金鑰、其 ID 與簽發者 ID，Package 也會為應用程式進行公證。
 
 [Windows]
 在 Windows 設定的 **Signing** 下設定 **Certificate file**（`.pfx`）或 **Certificate thumbprint**。使用憑證指紋需要 SignTool。除非另行設定，**Timestamp server** 為 `http://timestamp.digicert.com`。
