@@ -154,6 +154,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![一張藍色、紫色與藍綠色漸層圖片，以圓角繪製兩次：一次是寬幅 16:9 矩形，一次是正方形，兩者都經裁切以填滿區域；旁邊是一個 SVG，呈現帶有白色勾號的紫色圓形](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![一張藍色、紫色與藍綠色漸層圖片，以圓角繪製兩次：一次是寬幅 16:9 矩形，一次是正方形，兩者都經裁切以填滿區域；旁邊是一個 SVG，呈現帶有白色勾號的紫色圓形](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[自訂繪圖](/experimental/fluidui/reference/components/custom/)
+![三個帶有標籤的長條：儲存空間，已使用 72%；記憶體，已使用 35%；以及電池，剩餘 90%。每個長條都是圓角灰色軌道，並依相應比例填入強調色](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![三個帶有標籤的長條：儲存空間，已使用 72%；記憶體，已使用 35%；以及電池，剩餘 90%。每個長條都是圓角灰色軌道，並依相應比例填入強調色](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [分隔線](/experimental/fluidui/reference/components/separator/)
 ![一個標題和一句標語，下方是一條水平線，再下方是「文件」、「原始碼」和「部落格」三個連結，以短垂直線分隔](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![一個標題和一句標語，下方是一條水平線，再下方是「文件」、「原始碼」和「部落格」三個連結，以短垂直線分隔](/assets/fluidui/reference/separator-light.webp?theme=light)

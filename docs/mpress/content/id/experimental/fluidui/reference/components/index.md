@@ -154,6 +154,10 @@ Setiap komponen tersedia dalam paket `github.com/wailsapp/wails/v3/pkg/fluidui` 
 ![Gambar gradien biru, ungu, dan hijau kebiruan yang ditampilkan dua kali dengan sudut membulat, pertama sebagai persegi panjang lebar 16:9 dan kedua sebagai persegi; keduanya dipangkas agar memenuhi area, dengan SVG berupa lingkaran ungu berisi tanda centang putih di sampingnya](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![Gambar gradien biru, ungu, dan hijau kebiruan yang ditampilkan dua kali dengan sudut membulat, pertama sebagai persegi panjang lebar 16:9 dan kedua sebagai persegi; keduanya dipangkas agar memenuhi area, dengan SVG berupa lingkaran ungu berisi tanda centang putih di sampingnya](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[Gambar kustom](/experimental/fluidui/reference/components/custom/)
+![Tiga bilah berlabel, Penyimpanan, 72% digunakan, Memori, 35% digunakan, dan Baterai, tersisa 90%, masing-masing berupa jalur abu-abu bersudut membulat yang terisi warna aksen sesuai proporsinya](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![Tiga bilah berlabel, Penyimpanan, 72% digunakan, Memori, 35% digunakan, dan Baterai, tersisa 90%, masing-masing berupa jalur abu-abu bersudut membulat yang terisi warna aksen sesuai proporsinya](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [Pemisah](/experimental/fluidui/reference/components/separator/)
 ![Judul dan slogan, sebuah garis horizontal, lalu tiga tautan di bawahnya, Dokumentasi, Sumber, dan Blog, yang dipisahkan oleh garis vertikal pendek](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![Judul dan slogan, sebuah garis horizontal, lalu tiga tautan di bawahnya, Dokumentasi, Sumber, dan Blog, yang dipisahkan oleh garis vertikal pendek](/assets/fluidui/reference/separator-light.webp?theme=light)

@@ -156,6 +156,10 @@ auf einmal zu sehen, erstelle die [Komponentengalerie](/experimental/fluidui/com
 ![Ein Bild mit einem blau-violett-petrolfarbenen Farbverlauf, zweimal mit abgerundeten Ecken dargestellt: einmal als breites 16:9-Rechteck und einmal als Quadrat, beide zum Ausfüllen zugeschnitten; daneben eine SVG-Grafik mit einem violetten Kreis und einem weißen Häkchen](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![Ein Bild mit einem blau-violett-petrolfarbenen Farbverlauf, zweimal mit abgerundeten Ecken dargestellt: einmal als breites 16:9-Rechteck und einmal als Quadrat, beide zum Ausfüllen zugeschnitten; daneben eine SVG-Grafik mit einem violetten Kreis und einem weißen Häkchen](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[Benutzerdefiniertes Zeichnen](/experimental/fluidui/reference/components/custom/)
+![Drei beschriftete Balken: Speicherplatz, 72 % belegt, Arbeitsspeicher, 35 % belegt, und Akku, 90 % verbleibend. Jeder Balken besteht aus einer abgerundeten grauen Spur, die entsprechend dem jeweiligen Anteil mit der Akzentfarbe gefüllt ist.](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![Drei beschriftete Balken: Speicherplatz, 72 % belegt, Arbeitsspeicher, 35 % belegt, und Akku, 90 % verbleibend. Jeder Balken besteht aus einer abgerundeten grauen Spur, die entsprechend dem jeweiligen Anteil mit der Akzentfarbe gefüllt ist.](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [Trennlinie](/experimental/fluidui/reference/components/separator/)
 ![Eine Überschrift mit Unterzeile, eine horizontale Linie und darunter die drei durch kurze vertikale Linien getrennten Links „Dokumentation“, „Quellcode“ und „Blog“](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![Eine Überschrift mit Unterzeile, eine horizontale Linie und darunter die drei durch kurze vertikale Linien getrennten Links „Dokumentation“, „Quellcode“ und „Blog“](/assets/fluidui/reference/separator-light.webp?theme=light)

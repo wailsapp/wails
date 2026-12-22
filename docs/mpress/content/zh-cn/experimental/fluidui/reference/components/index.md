@@ -154,6 +154,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![一张蓝色、紫色和青绿色的渐变图片以圆角形式绘制两次：一次为宽16:9矩形，一次为正方形，两者都经过裁剪以填满区域；旁边是一个紫色圆形内含白色对勾的 SVG](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![一张蓝色、紫色和青绿色的渐变图片以圆角形式绘制两次：一次为宽16:9矩形，一次为正方形，两者都经过裁剪以填满区域；旁边是一个紫色圆形内含白色对勾的 SVG](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[自定义绘制](/experimental/fluidui/reference/components/custom/)
+![三个带标签的条形指示器：存储空间已使用 72%，内存已使用 35%，电池剩余 90%；每个指示器都有圆角灰色轨道，并按相应比例填充强调色](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![三个带标签的条形指示器：存储空间已使用 72%，内存已使用 35%，电池剩余 90%；每个指示器都有圆角灰色轨道，并按相应比例填充强调色](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [分隔线](/experimental/fluidui/reference/components/separator/)
 ![一个标题和一行标语，下方是一条水平线；再下方是“文档”“源代码”和“博客”三个链接，并以短竖线分隔](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![一个标题和一行标语，下方是一条水平线；再下方是“文档”“源代码”和“博客”三个链接，并以短竖线分隔](/assets/fluidui/reference/separator-light.webp?theme=light)

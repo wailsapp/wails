@@ -200,6 +200,8 @@
                   link: "/experimental/fluidui/reference/components/icon/"
                 - label: "影像"
                   link: "/experimental/fluidui/reference/components/image/"
+                - label: "自訂繪圖"
+                  link: "/experimental/fluidui/reference/components/custom/"
                 - label: "分隔線"
                   link: "/experimental/fluidui/reference/components/separator/"
                 - label: "骨架畫面"
@@ -607,7 +609,7 @@
 - label: "API 參考"
   collapsed: true
   items:
-    - label: "概覽"
+    - label: "概觀"
       link: "/reference/overview/"
     - label: "應用程式"
       link: "/reference/application/"
@@ -683,7 +685,7 @@
     - label: "作品展示"
       collapsed: true
       items:
-        - label: "概觀"
+        - label: "概覽"
           link: "/community/showcase/"
         - label: "應用程式"
           autogenerate:

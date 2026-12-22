@@ -200,6 +200,8 @@
                   link: "/experimental/fluidui/reference/components/icon/"
                 - label: "Image"
                   link: "/experimental/fluidui/reference/components/image/"
+                - label: "Dessin personnalisé"
+                  link: "/experimental/fluidui/reference/components/custom/"
                 - label: "Séparateur"
                   link: "/experimental/fluidui/reference/components/separator/"
                 - label: "Squelette"
@@ -611,7 +613,7 @@
       link: "/reference/overview/"
     - label: "Application"
       link: "/reference/application/"
-    - label: "Windows"
+    - label: "Fenêtres"
       collapsed: true
       items:
         - label: "API des fenêtres"
@@ -649,7 +651,7 @@
       link: "/faq/"
     - label: "Fichiers syso sous macOS"
       link: "/troubleshooting/mac-syso/"
-    - label: "Fenêtres"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "Problèmes liés à RDP"

@@ -156,6 +156,10 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A blue, purple and teal gradient picture drawn twice with rounded corners, once as a wide 16:9 rectangle and once as a square, both cropped to fill, and beside them an SVG of a purple circle holding a white tick](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![A blue, purple and teal gradient picture drawn twice with rounded corners, once as a wide 16:9 rectangle and once as a square, both cropped to fill, and beside them an SVG of a purple circle holding a white tick](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[Custom drawing](/experimental/fluidui/reference/components/custom/)
+![Three labelled bars, Storage, 72% used, Memory, 35% used and Battery, 90% left, each a rounded grey track filled in the accent colour to that share](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![Three labelled bars, Storage, 72% used, Memory, 35% used and Battery, 90% left, each a rounded grey track filled in the accent colour to that share](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [Separator](/experimental/fluidui/reference/components/separator/)
 ![A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided by short vertical lines](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided by short vertical lines](/assets/fluidui/reference/separator-light.webp?theme=light)

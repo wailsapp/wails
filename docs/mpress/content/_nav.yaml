@@ -200,6 +200,8 @@
                   link: "/experimental/fluidui/reference/components/icon/"
                 - label: "Image"
                   link: "/experimental/fluidui/reference/components/image/"
+                - label: "Custom drawing"
+                  link: "/experimental/fluidui/reference/components/custom/"
                 - label: "Separator"
                   link: "/experimental/fluidui/reference/components/separator/"
                 - label: "Skeleton"

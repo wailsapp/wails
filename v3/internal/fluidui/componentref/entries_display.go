@@ -58,6 +58,13 @@ var displayEntries = []Entry{
 		Example: imageExample,
 	},
 	{
+		ID: "custom", Name: "Custom drawing",
+		Summary: "A custom element paints itself: NewCustom takes a function that draws with the Renderer into the space the layout gives it. Use it for a shape no component draws. It has no size of its own, so give it one, and take colours from the Renderer's Theme so it follows light and dark. The Renderer is public but may change.",
+		Alt:     "Three labelled bars, Storage, 72% used, Memory, 35% used and Battery, 90% left, each a rounded grey track filled in the accent colour to that share",
+		API:     []string{"NewCustom", "Renderer", "Rect"},
+		Example: customExample,
+	},
+	{
 		ID: "separator", Name: "Separator",
 		Summary: "A separator is a thin line that divides content, across a column or between neighbours in a row. Give it a height of one pixel to run across, or a width of one and a height to stand between items.",
 		Alt:     "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided by short vertical lines",

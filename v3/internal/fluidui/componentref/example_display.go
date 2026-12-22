@@ -204,3 +204,19 @@ func aspectRatioExample() fluidui.Element {
 			fluidui.NewTypography("16 : 9", fluidui.TypographyProps{Style: fluidui.Heading2})).ID("poster").Fill()).ID("video").
 		WithWidth(fluidui.Px(320))
 }
+
+func customExample() fluidui.Element {
+	// meter is a bar filled to share, from 0 to 1, painted by hand.
+	meter := func(share float64) fluidui.Element {
+		return fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
+			r.Fill(b, 4, r.Theme.Muted)
+			r.Fill(fluidui.Rect{X: b.X, Y: b.Y, W: b.W * share, H: b.H}, 4, r.Theme.Primary)
+		}).Height(fluidui.Px(8))
+	}
+	row := func(label string, share float64) fluidui.Element {
+		return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 6},
+			fluidui.NewText(label, fluidui.TextProps{}), meter(share))
+	}
+	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 16, Width: fluidui.Px(320)},
+		row("Storage, 72% used", .72), row("Memory, 35% used", .35), row("Battery, 90% left", .9))
+}

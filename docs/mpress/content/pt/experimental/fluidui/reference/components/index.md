@@ -156,6 +156,10 @@ todos de uma vez, crie a [galeria de componentes](/experimental/fluidui/componen
 ![Uma imagem com gradiente azul, roxo e verde-azulado, desenhada duas vezes com cantos arredondados: uma como um retângulo largo de 16:9 e outra como um quadrado, ambas cortadas para preencher, e ao lado delas um SVG de um círculo roxo com uma marca de seleção branca](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![Uma imagem com gradiente azul, roxo e verde-azulado, desenhada duas vezes com cantos arredondados: uma como um retângulo largo de 16:9 e outra como um quadrado, ambas cortadas para preencher, e ao lado delas um SVG de um círculo roxo com uma marca de seleção branca](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[Desenho personalizado](/experimental/fluidui/reference/components/custom/)
+![Três barras identificadas: Armazenamento, 72% usado; Memória, 35% usada; e Bateria, 90% restante. Cada uma tem uma trilha cinza arredondada, preenchida com a cor de destaque na proporção correspondente](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![Três barras identificadas: Armazenamento, 72% usado; Memória, 35% usada; e Bateria, 90% restante. Cada uma tem uma trilha cinza arredondada, preenchida com a cor de destaque na proporção correspondente](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [Separador](/experimental/fluidui/reference/components/separator/)
 ![Um título e um slogan, uma linha horizontal e, abaixo dela, três links, Documentação, Código-fonte e Blog, divididos por linhas verticais curtas](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![Um título e um slogan, uma linha horizontal e, abaixo dela, três links, Documentação, Código-fonte e Blog, divididos por linhas verticais curtas](/assets/fluidui/reference/separator-light.webp?theme=light)

@@ -154,6 +154,10 @@ Tous les composants se trouvent dans le paquet `github.com/wailsapp/wails/v3/pkg
 ![Une image en dégradé bleu, violet et bleu sarcelle, représentée deux fois avec des coins arrondis : une fois sous forme de large rectangle 16:9 et une fois sous forme de carré, tous deux recadrés pour remplir leur cadre ; à côté, un SVG représentant un cercle violet contenant une coche blanche](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![Une image en dégradé bleu, violet et bleu sarcelle, représentée deux fois avec des coins arrondis : une fois sous forme de large rectangle 16:9 et une fois sous forme de carré, tous deux recadrés pour remplir leur cadre ; à côté, un SVG représentant un cercle violet contenant une coche blanche](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[Dessin personnalisé](/experimental/fluidui/reference/components/custom/)
+![Trois barres avec libellé, Stockage, 72 % utilisé, Mémoire, 35 % utilisée et Batterie, 90 % restante, chacune composée d’une piste grise arrondie remplie avec la couleur d’accentuation selon cette proportion](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![Trois barres avec libellé, Stockage, 72 % utilisé, Mémoire, 35 % utilisée et Batterie, 90 % restante, chacune composée d’une piste grise arrondie remplie avec la couleur d’accentuation selon cette proportion](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [Séparateur](/experimental/fluidui/reference/components/separator/)
 ![Un titre et un slogan, une ligne horizontale, puis en dessous trois liens, Documentation, Source et Blog, séparés par de courtes lignes verticales](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![Un titre et un slogan, une ligne horizontale, puis en dessous trois liens, Documentation, Source et Blog, séparés par de courtes lignes verticales](/assets/fluidui/reference/separator-light.webp?theme=light)

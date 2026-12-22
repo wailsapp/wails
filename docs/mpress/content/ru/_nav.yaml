@@ -200,6 +200,8 @@
                   link: "/experimental/fluidui/reference/components/icon/"
                 - label: "Изображение"
                   link: "/experimental/fluidui/reference/components/image/"
+                - label: "Пользовательская отрисовка"
+                  link: "/experimental/fluidui/reference/components/custom/"
                 - label: "Разделитель"
                   link: "/experimental/fluidui/reference/components/separator/"
                 - label: "Каркас загрузки"
@@ -611,7 +613,7 @@
       link: "/reference/overview/"
     - label: "Приложение"
       link: "/reference/application/"
-    - label: "Окна"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "API окон"
@@ -649,7 +651,7 @@
       link: "/faq/"
     - label: "Файлы syso в macOS"
       link: "/troubleshooting/mac-syso/"
-    - label: "Windows"
+    - label: "Окна"
       collapsed: true
       items:
         - label: "Проблемы с RDP"

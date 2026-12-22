@@ -200,6 +200,8 @@
                   link: "/experimental/fluidui/reference/components/icon/"
                 - label: "画像"
                   link: "/experimental/fluidui/reference/components/image/"
+                - label: "カスタム描画"
+                  link: "/experimental/fluidui/reference/components/custom/"
                 - label: "区切り線"
                   link: "/experimental/fluidui/reference/components/separator/"
                 - label: "スケルトン"
@@ -449,7 +451,7 @@
           link: "/features/events/window/"
         - label: "カスタムイベント"
           link: "/features/events/custom/"
-    - label: "ウィンドウ"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "ウィンドウの基本"
@@ -649,7 +651,7 @@
       link: "/faq/"
     - label: "macOS上のSysoファイル"
       link: "/troubleshooting/mac-syso/"
-    - label: "Windows"
+    - label: "ウィンドウ"
       collapsed: true
       items:
         - label: "RDPの問題"

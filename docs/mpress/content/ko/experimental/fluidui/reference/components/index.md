@@ -154,6 +154,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![파란색, 보라색, 청록색 그라데이션 그림이 둥근 모서리로 두 번 표시됨. 하나는 넓은 16:9 직사각형이고 다른 하나는 정사각형이며, 둘 다 영역을 채우도록 잘려 있음. 그 옆에는 흰색 체크 표시가 들어 있는 보라색 원의 SVG가 있음](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![파란색, 보라색, 청록색 그라데이션 그림이 둥근 모서리로 두 번 표시됨. 하나는 넓은 16:9 직사각형이고 다른 하나는 정사각형이며, 둘 다 영역을 채우도록 잘려 있음. 그 옆에는 흰색 체크 표시가 들어 있는 보라색 원의 SVG가 있음](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[사용자 지정 그리기](/experimental/fluidui/reference/components/custom/)
+![저장 공간, 72% 사용, 메모리, 35% 사용, 배터리, 90% 남음으로 표시된 막대 3개. 각 막대는 해당 비율만큼 강조색으로 채워진 모서리가 둥근 회색 트랙](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![저장 공간, 72% 사용, 메모리, 35% 사용, 배터리, 90% 남음으로 표시된 막대 3개. 각 막대는 해당 비율만큼 강조색으로 채워진 모서리가 둥근 회색 트랙](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [구분선](/experimental/fluidui/reference/components/separator/)
 ![제목과 태그라인, 가로선, 그리고 그 아래에서 짧은 세로선으로 구분된 문서, 소스, 블로그 링크 세 개](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![제목과 태그라인, 가로선, 그리고 그 아래에서 짧은 세로선으로 구분된 문서, 소스, 블로그 링크 세 개](/assets/fluidui/reference/separator-light.webp?theme=light)

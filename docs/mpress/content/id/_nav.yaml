@@ -200,6 +200,8 @@
                   link: "/experimental/fluidui/reference/components/icon/"
                 - label: "Gambar"
                   link: "/experimental/fluidui/reference/components/image/"
+                - label: "Penggambaran khusus"
+                  link: "/experimental/fluidui/reference/components/custom/"
                 - label: "Pemisah"
                   link: "/experimental/fluidui/reference/components/separator/"
                 - label: "Kerangka"

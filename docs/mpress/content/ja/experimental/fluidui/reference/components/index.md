@@ -156,6 +156,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![青、紫、青緑のグラデーション画像を角丸で二回描いたもので、一つは横長の 16:9 の長方形、もう一つは正方形で、どちらも切り抜いて埋められており、その横に白いチェックマークの入った紫の円の SVG](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![青、紫、青緑のグラデーション画像を角丸で二回描いたもので、一つは横長の 16:9 の長方形、もう一つは正方形で、どちらも切り抜いて埋められており、その横に白いチェックマークの入った紫の円の SVG](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[カスタム描画](/experimental/fluidui/reference/components/custom/)
+![「ストレージ、72% 使用済み」「メモリ、35% 使用済み」「バッテリー、残り 90%」というラベルが付いた3本のバー。それぞれ、丸みを帯びたグレーのトラックが割合に応じてアクセントカラーで塗りつぶされている](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![「ストレージ、72% 使用済み」「メモリ、35% 使用済み」「バッテリー、残り 90%」というラベルが付いた3本のバー。それぞれ、丸みを帯びたグレーのトラックが割合に応じてアクセントカラーで塗りつぶされている](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [セパレーター](/experimental/fluidui/reference/components/separator/)
 ![見出しとキャッチコピー、水平線、その下に短い縦線で区切られた三つのリンク(Docs、Source、Blog)](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![見出しとキャッチコピー、水平線、その下に短い縦線で区切られた三つのリンク(Docs、Source、Blog)](/assets/fluidui/reference/separator-light.webp?theme=light)

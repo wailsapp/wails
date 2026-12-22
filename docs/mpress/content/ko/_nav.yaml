@@ -200,6 +200,8 @@
                   link: "/experimental/fluidui/reference/components/icon/"
                 - label: "이미지"
                   link: "/experimental/fluidui/reference/components/image/"
+                - label: "사용자 지정 그리기"
+                  link: "/experimental/fluidui/reference/components/custom/"
                 - label: "구분선"
                   link: "/experimental/fluidui/reference/components/separator/"
                 - label: "스켈레톤"
@@ -449,7 +451,7 @@
           link: "/features/events/window/"
         - label: "사용자 정의 이벤트"
           link: "/features/events/custom/"
-    - label: "Windows"
+    - label: "창"
       collapsed: true
       items:
         - label: "창 기본 사항"
@@ -611,7 +613,7 @@
       link: "/reference/overview/"
     - label: "애플리케이션"
       link: "/reference/application/"
-    - label: "창"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "창 API"

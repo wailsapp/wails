@@ -200,6 +200,8 @@
                   link: "/experimental/fluidui/reference/components/icon/"
                 - label: "图像"
                   link: "/experimental/fluidui/reference/components/image/"
+                - label: "自定义绘制"
+                  link: "/experimental/fluidui/reference/components/custom/"
                 - label: "分隔线"
                   link: "/experimental/fluidui/reference/components/separator/"
                 - label: "骨架屏"
@@ -449,7 +451,7 @@
           link: "/features/events/window/"
         - label: "自定义事件"
           link: "/features/events/custom/"
-    - label: "窗口"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "窗口基础"
@@ -649,7 +651,7 @@
       link: "/faq/"
     - label: "macOS 上的 Syso 文件"
       link: "/troubleshooting/mac-syso/"
-    - label: "Windows"
+    - label: "窗口"
       collapsed: true
       items:
         - label: "RDP 问题"

@@ -156,6 +156,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![Изображение с сине-фиолетово-бирюзовым градиентом, дважды показанное со скруглёнными углами: как широкий прямоугольник 16:9 и как квадрат; оба варианта обрезаны с заполнением области. Рядом находится SVG с фиолетовым кругом и белой галочкой внутри](/assets/fluidui/reference/image-dark.webp?theme=dark)
 ![Изображение с сине-фиолетово-бирюзовым градиентом, дважды показанное со скруглёнными углами: как широкий прямоугольник 16:9 и как квадрат; оба варианта обрезаны с заполнением области. Рядом находится SVG с фиолетовым кругом и белой галочкой внутри](/assets/fluidui/reference/image-light.webp?theme=light)
 ---
+[Пользовательская отрисовка](/experimental/fluidui/reference/components/custom/)
+![Три полосы с подписями: «Хранилище», использовано 72 %, «Память», использовано 35 %, и «Батарея», осталось 90 %; каждая представляет собой закруглённую серую дорожку, заполненную акцентным цветом в соответствующей пропорции](/assets/fluidui/reference/custom-dark.webp?theme=dark)
+![Три полосы с подписями: «Хранилище», использовано 72 %, «Память», использовано 35 %, и «Батарея», осталось 90 %; каждая представляет собой закруглённую серую дорожку, заполненную акцентным цветом в соответствующей пропорции](/assets/fluidui/reference/custom-light.webp?theme=light)
+---
 [Разделитель](/experimental/fluidui/reference/components/separator/)
 ![Заголовок и слоган, горизонтальная линия, а под ней три ссылки — «Документация», «Исходный код» и «Блог», разделённые короткими вертикальными линиями](/assets/fluidui/reference/separator-dark.webp?theme=dark)
 ![Заголовок и слоган, горизонтальная линия, а под ней три ссылки — «Документация», «Исходный код» и «Блог», разделённые короткими вертикальными линиями](/assets/fluidui/reference/separator-light.webp?theme=light)
@@ -433,10 +437,10 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![Воспроизводится музыкальный клип Lion исполнителя Casi; под ним расположен ряд элементов управления: пауза, шкала времени, время, отключение звука, громкость и полноэкранный режим](/assets/fluidui/reference/video-light.webp?theme=light)
 @end
 
-## Общение
+## Диалог
 
 @cards{cols="3"}
-[Диалог](/experimental/fluidui/reference/components/conversation/)
+[Общение](/experimental/fluidui/reference/components/conversation/)
 ![Диалог между пользователем и ассистентом: два сообщения пользователя и ответ ассистента со строкой Read config.go, помеченной как завершённая, и строкой Run go test, помеченной как выполняющаяся](/assets/fluidui/reference/conversation-dark.webp?theme=dark)
 ![Диалог между пользователем и ассистентом: два сообщения пользователя и ответ ассистента со строкой Read config.go, помеченной как завершённая, и строкой Run go test, помеченной как выполняющаяся](/assets/fluidui/reference/conversation-light.webp?theme=light)
 ---
