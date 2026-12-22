@@ -7,13 +7,45 @@ import (
 	"unsafe"
 )
 
+type macosRect struct {
+	x, y, width, height float64
+}
+
 type macosWebviewWindow struct {
 	nsWindow unsafe.Pointer // NSWindow*
 	parent   *WebviewWindow
 
+	// directMaximiseRestoreFrame preserves the pre-maximise AppKit window frame
+	// when a non-resizable (DisableResize: true) window is sized directly to
+	// the screen visibleFrame, where AppKit's zoom: is a no-op and does not
+	// record a restore frame.
+	directMaximiseRestoreFrame    macosRect
+	hasDirectMaximiseRestoreFrame bool
+
 	// macosWindowNative is the backend's own state: empty for cgo, which keeps
 	// it on the Objective-C side; the purego backend holds it here.
 	macosWindowNative
+}
+
+func (w *macosWebviewWindow) saveDirectMaximiseRestoreFrame(frame macosRect) {
+	if w.hasDirectMaximiseRestoreFrame {
+		return
+	}
+	w.directMaximiseRestoreFrame = frame
+	w.hasDirectMaximiseRestoreFrame = true
+}
+
+func (w *macosWebviewWindow) takeDirectMaximiseRestoreFrame() (macosRect, bool) {
+	if !w.hasDirectMaximiseRestoreFrame {
+		return macosRect{}, false
+	}
+	frame := w.directMaximiseRestoreFrame
+	w.hasDirectMaximiseRestoreFrame = false
+	return frame, true
+}
+
+func (w *macosWebviewWindow) clearDirectMaximiseRestoreFrame() {
+	w.hasDirectMaximiseRestoreFrame = false
 }
 
 // applyWindowButtonStates applies the title-bar button states, hiding all three
