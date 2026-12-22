@@ -2,6 +2,7 @@ package componentref
 
 import (
 	"fmt"
+	"image/color"
 	"strconv"
 
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -362,4 +363,24 @@ func flowExample() fluidui.Element {
 	return fluidui.NewFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 12},
 		canvas.Element.WithFlex(fluidui.FlexStyle{Height: fluidui.Px(230), NoShrink: true}),
 		status)
+}
+
+func honeycombExample() fluidui.Element {
+	orders := []fluidui.HoneycombTile{
+		{Key: "lis", Label: "Lisbon", Value: 42}, {Key: "mad", Label: "Madrid", Value: 77},
+		{Key: "par", Label: "Paris", Value: 95}, {Key: "ams", Label: "Amsterdam", Value: 61},
+		{Key: "ber", Label: "Berlin", Value: 88}, {Key: "cph", Label: "Copenhagen", Value: 23},
+		{Key: "rom", Label: "Rome", Value: 54}, {Key: "vie", Label: "Vienna", Value: 36},
+		{Key: "prg", Label: "Prague", Value: 18}, {Key: "war", Label: "Warsaw", Value: 47},
+		{Key: "sto", Label: "Stockholm", Value: 29}, {Key: "dub", Label: "Dublin", Value: 66},
+	}
+	return fluidui.NewHoneycomb(fluidui.HoneycombProps{
+		Options: fluidui.HoneycombOptions{
+			Title: "Orders by city",
+			Tiles: orders,
+			// Low to high: a sequential scale reads as more or less, where the
+			// theme's chart colours, made for telling series apart, do not.
+			Colors: []color.NRGBA{{R: 0x9d, G: 0x93, B: 0xe8, A: 0xff}, {R: 0x3b, G: 0x2a, B: 0xa8, A: 0xff}},
+		},
+	}).WithWidth(fluidui.Px(520)).WithHeight(fluidui.Px(340))
 }

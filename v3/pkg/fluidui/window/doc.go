@@ -1,5 +1,5 @@
 // Package window puts toolkit content in Wails windows. It is the only place
-// where package ui meets pkg/application.
+// where package fluidui meets pkg/application.
 //
 // A window comes from app.Window.NewFluidUIWindow, as it does in any Wails application,
 // and Content is what it shows. NewWindow and View are the layer beneath, for this
@@ -10,6 +10,5 @@
 // share the host lifecycle. UI callbacks
 // and View.Update run on the render thread (GTK main thread on Linux, a worker
 // on macOS and Windows); enqueue external work instead of mutating widgets from service/event
-// goroutines. Native IME and accessibility support
-// retain the limitations documented by fluidui/wailsui.
+// goroutines.
 package window

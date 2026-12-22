@@ -375,7 +375,7 @@ type Widget struct {
 	Syntax     syntax.Language
 	Tabs       *TabsOptions
 	Chart      *ChartOptions
-	honeycomb  *honeycombOptions
+	honeycomb  *HoneycombOptions
 	Graph      *ForceGraphOptions
 	Map        *MapOptions
 	Flow       *FlowOptions

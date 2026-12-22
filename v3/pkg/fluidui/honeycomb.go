@@ -2,7 +2,6 @@ package fluidui
 
 import (
 	"fmt"
-	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"image/color"
 	"math"
 	"strconv"
@@ -16,17 +15,10 @@ const (
 	honeycombMaxRadius = 56.0
 )
 
-type (
-	honeycombTile      = uihost.HoneycombTile
-	honeycombOptions   = uihost.HoneycombOptions
-	honeycombSelection = uihost.HoneycombSelection
-	honeycombProps     = uihost.HoneycombProps
-)
-
 func validateHoneycomb(w *Widget) error {
 	c := w.honeycomb
 	if c == nil {
-		return fmt.Errorf("honeycomb requires honeycombOptions")
+		return fmt.Errorf("honeycomb requires HoneycombOptions")
 	}
 	if len(c.Tiles) == 0 {
 		if c.Selection != nil {
@@ -64,7 +56,7 @@ func validateHoneycomb(w *Widget) error {
 	return nil
 }
 
-func honeycombDomain(c *honeycombOptions) (lo, hi float64) {
+func honeycombDomain(c *HoneycombOptions) (lo, hi float64) {
 	if c == nil || len(c.Tiles) == 0 {
 		return 0, 0
 	}
@@ -81,19 +73,25 @@ func honeycombDomain(c *honeycombOptions) (lo, hi float64) {
 	return lo, hi
 }
 
-func honeycombTileAt(c *honeycombOptions, index int) (honeycombSelection, bool) {
+func honeycombTileAt(c *HoneycombOptions, index int) (HoneycombSelection, bool) {
 	if c == nil || index < 0 || index >= len(c.Tiles) {
-		return honeycombSelection{}, false
+		return HoneycombSelection{}, false
 	}
 	tile := c.Tiles[index]
-	return honeycombSelection{Index: index, Key: tile.Key, Label: honeycombLabel(tile), Value: tile.Value}, true
+	return HoneycombSelection{Index: index, Key: tile.Key, Label: honeycombLabel(tile), Value: tile.Value}, true
 }
 
-func honeycombLabel(tile honeycombTile) string {
+func honeycombLabel(tile HoneycombTile) string {
 	if tile.Label != "" {
 		return tile.Label
 	}
 	return tile.Key
+}
+
+// SetHoneycombSelection selects the tile at index in the honeycomb id, and emits
+// Change when that differs. Pass -1 to clear the selection.
+func (ui *UI) SetHoneycombSelection(id string, index int) error {
+	return ui.setHoneycombSelection(id, index)
 }
 
 // setHoneycombSelection selects a tile and emits Change when it differs. Pass -1
@@ -122,11 +120,12 @@ func (ui *UI) setHoneycombSelection(id string, index int) error {
 	return nil
 }
 
-// honeycombSelection returns the persistent selection, excluding hover.
-func (ui *UI) honeycombSelection(id string) (honeycombSelection, bool) {
+// HoneycombSelection returns the selected tile of the honeycomb id, not the one
+// under the pointer, and false when none is selected.
+func (ui *UI) HoneycombSelection(id string) (HoneycombSelection, bool) {
 	w := ui.byID[id]
 	if w == nil || w.Kind != honeycombKind || w.honeycomb == nil || w.honeycomb.Selection == nil {
-		return honeycombSelection{}, false
+		return HoneycombSelection{}, false
 	}
 	return honeycombTileAt(w.honeycomb, w.honeycomb.Selection.Index)
 }
@@ -141,7 +140,7 @@ type honeycombLayout struct {
 // honeycombLayoutFor lays tiles out in staggered pointy-top rows. It chooses the
 // column count that maximises the tile radius for the available plot, which
 // keeps small datasets proportionate instead of stretching one tile huge.
-func honeycombLayoutFor(b Rect, c *honeycombOptions) honeycombLayout {
+func honeycombLayoutFor(b Rect, c *HoneycombOptions) honeycombLayout {
 	plot := b.Inset(16)
 	if c.Title != "" {
 		plot.Y += 26
@@ -230,17 +229,17 @@ func honeycombContains(center [2]float64, radius, x, y float64) bool {
 	return radius > 0 && dx <= math.Sqrt(3)*radius/2 && dy <= radius && dx+math.Sqrt(3)*dy <= math.Sqrt(3)*radius
 }
 
-func honeycombHit(c *honeycombOptions, b Rect, x, y float64) (honeycombSelection, bool) {
+func honeycombHit(c *HoneycombOptions, b Rect, x, y float64) (HoneycombSelection, bool) {
 	layout := honeycombLayoutFor(b, c)
 	if len(layout.centers) == 0 || !b.Contains(x, y) {
-		return honeycombSelection{}, false
+		return HoneycombSelection{}, false
 	}
 	for i, center := range layout.centers {
 		if honeycombContains(center, layout.radius, x, y) {
 			return honeycombTileAt(c, i)
 		}
 	}
-	return honeycombSelection{}, false
+	return HoneycombSelection{}, false
 }
 
 func honeycombNormalize(value, lo, hi float64) float64 {
@@ -259,7 +258,7 @@ func honeycombMix(a, b color.NRGBA, t float64) color.NRGBA {
 // honeycombValueColor maps one value through ColorMap or the Colors/theme stops.
 // It does not consult per-tile colour overrides, so legends always explain the
 // shared value mapping.
-func honeycombValueColor(c *honeycombOptions, t Theme, value, lo, hi float64) color.NRGBA {
+func honeycombValueColor(c *HoneycombOptions, t Theme, value, lo, hi float64) color.NRGBA {
 	if c.ColorMap != nil {
 		return c.ColorMap(value, lo, hi)
 	}
@@ -283,7 +282,7 @@ func honeycombValueColor(c *honeycombOptions, t Theme, value, lo, hi float64) co
 	return honeycombMix(stops[index], stops[index+1], position-float64(index))
 }
 
-func honeycombTileColor(c *honeycombOptions, t Theme, index int, lo, hi float64) color.NRGBA {
+func honeycombTileColor(c *HoneycombOptions, t Theme, index int, lo, hi float64) color.NRGBA {
 	tile := c.Tiles[index]
 	if t.Dark && tile.DarkColor.A != 0 {
 		return tile.DarkColor
@@ -294,7 +293,7 @@ func honeycombTileColor(c *honeycombOptions, t Theme, index int, lo, hi float64)
 	return honeycombValueColor(c, t, tile.Value, lo, hi)
 }
 
-func honeycombFormat(c *honeycombOptions, value float64) string {
+func honeycombFormat(c *HoneycombOptions, value float64) string {
 	if c.ValueFormat != nil {
 		return c.ValueFormat(value)
 	}
@@ -316,7 +315,7 @@ func (ui *UI) drawHoneycomb(r *Renderer, w *Widget, s State) {
 
 // Honeycomb draws a hexagonal tile chart directly through the renderer. Use a
 // honeycombKind widget for pointer, focus, keyboard and accessibility behaviour.
-func (r *Renderer) honeycomb(b Rect, c *honeycombOptions, s State) {
+func (r *Renderer) honeycomb(b Rect, c *HoneycombOptions, s State) {
 	if c == nil || b.W <= 0 || b.H <= 0 {
 		return
 	}
@@ -325,7 +324,7 @@ func (r *Renderer) honeycomb(b Rect, c *honeycombOptions, s State) {
 	})
 }
 
-func (r *Renderer) honeycombContent(b Rect, c *honeycombOptions) {
+func (r *Renderer) honeycombContent(b Rect, c *HoneycombOptions) {
 	layout := honeycombLayoutFor(b, c)
 	y := b.Y + 16
 	if c.Title != "" {
@@ -372,7 +371,7 @@ func (r *Renderer) honeycombContent(b Rect, c *honeycombOptions) {
 	}
 }
 
-func (r *Renderer) honeycombTile(c *honeycombOptions, layout honeycombLayout, index int, highlighted bool, lo, hi float64) {
+func (r *Renderer) honeycombTile(c *HoneycombOptions, layout honeycombLayout, index int, highlighted bool, lo, hi float64) {
 	ink := honeycombTileColor(c, r.Theme, index, lo, hi)
 	if highlighted {
 		r.Polygon(honeycombPolygon(layout.centers[index], layout.radius+2), alpha(r.Theme.Foreground, .8))
@@ -392,7 +391,7 @@ func (r *Renderer) honeycombTile(c *honeycombOptions, layout honeycombLayout, in
 	r.Text(Rect{center[0] - width/2, center[1] - 8, width, 16}, value, size, 600, honeycombTextInk(ink), true)
 }
 
-func (r *Renderer) honeycombLegend(c *honeycombOptions, b Rect) {
+func (r *Renderer) honeycombLegend(c *HoneycombOptions, b Rect) {
 	if c.HideLegend || len(c.Tiles) == 0 || b.W <= 0 || b.H <= 0 {
 		return
 	}
@@ -418,7 +417,7 @@ func (r *Renderer) honeycombLegend(c *honeycombOptions, b Rect) {
 	r.Text(Rect{b.X + b.W - endWidth, b.Y, endWidth, b.H}, end, 11, 400, r.Theme.MutedForeground, false)
 }
 
-func (r *Renderer) honeycombTooltip(c *honeycombOptions, b Rect, layout honeycombLayout, selection honeycombSelection) {
+func (r *Renderer) honeycombTooltip(c *HoneycombOptions, b Rect, layout honeycombLayout, selection HoneycombSelection) {
 	label := selection.Label
 	value := "Value  " + honeycombFormat(c, selection.Value)
 	if !strings.EqualFold(selection.Label, selection.Key) {

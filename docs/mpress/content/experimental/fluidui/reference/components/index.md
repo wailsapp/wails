@@ -368,6 +368,10 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A bar chart of monthly visits for six months, with a blue Web bar and a second Mobile bar for each month, a legend, and a line below it](/assets/fluidui/reference/chart-dark.webp?theme=dark)
 ![A bar chart of monthly visits for six months, with a blue Web bar and a second Mobile bar for each month, a legend, and a line below it](/assets/fluidui/reference/chart-light.webp?theme=light)
 ---
+[Honeycomb](/experimental/fluidui/reference/components/honeycomb/)
+![A titled grid of hexagonal tiles, one per city, each showing its number of orders and shaded from light to deep purple by that number, with a legend from 18 to 95 below](/assets/fluidui/reference/honeycomb-dark.webp?theme=dark)
+![A titled grid of hexagonal tiles, one per city, each showing its number of orders and shaded from light to deep purple by that number, with a legend from 18 to 95 below](/assets/fluidui/reference/honeycomb-light.webp?theme=light)
+---
 [Inspector list](/experimental/fluidui/reference/components/inspector-list/)
 ![A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one colour with a blue swatch and one declaration crossed out](/assets/fluidui/reference/inspector-list-dark.webp?theme=dark)
 ![A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one colour with a blue swatch and one declaration crossed out](/assets/fluidui/reference/inspector-list-light.webp?theme=light)

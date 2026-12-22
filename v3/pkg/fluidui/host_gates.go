@@ -56,11 +56,6 @@ func SettleKeeps(_ uihost.Key, limit time.Duration) bool { return settleKeeps(li
 // window's host reaches what the application bound outside the toolkit.
 func (ui *UI) SetHostKeys(_ uihost.Key, keys func(Key, Modifiers) bool) { ui.hostKeys = keys }
 
-// NewHoneycomb draws a hexagonal tile chart. It is only used by the Borealis demo.
-func NewHoneycomb(_ uihost.Key, id string, props uihost.HoneycombProps) Element {
-	return newHoneycomb(id, props)
-}
-
 // WhenReady runs ready once e and the tree around it are registered, which is when
 // something that adds widgets of its own can do so.
 func WhenReady(_ uihost.Key, e Element, ready func(*UI) error) Element {

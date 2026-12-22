@@ -15,9 +15,9 @@ var notOnAPage = []string{
 	"NewButtonGroupSeparator", "NewButtonGroupText", "NewCalendarControls", "NewCollapsibleContent",
 	"NewFieldError", "NewInputGroupAddon", "NewInputGroupButton", "NewInputGroupText",
 	// For making new widgets, not using them.
-	"NewCustom", "NewCustomElement", "NewEmbeddedSurface",
+	"NewCustomElement", "NewEmbeddedSurface",
 	// Not yet part of the toolkit's public look.
-	"NewHoneycomb", "NewSystemWebView",
+	"NewSystemWebView",
 }
 
 var elementConstructor = regexp.MustCompile(`^pkg/fluidui func (New[A-Za-z]+)\(.*\) (Element|\*[A-Za-z]+|\([^)]*\))$`)

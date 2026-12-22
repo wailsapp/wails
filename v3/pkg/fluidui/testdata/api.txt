@@ -1130,6 +1130,34 @@ pkg/fluidui HoldToConfirmProps.Duration time.Duration
 pkg/fluidui HoldToConfirmProps.OnCancel func()
 pkg/fluidui HoldToConfirmProps.OnConfirm func()
 pkg/fluidui HoldToConfirmProps.Variant Variant
+pkg/fluidui HoneycombOptions.ColorMap func(value, min, max float64) color.NRGBA
+pkg/fluidui HoneycombOptions.Colors []color.NRGBA
+pkg/fluidui HoneycombOptions.Description string
+pkg/fluidui HoneycombOptions.HideLegend bool
+pkg/fluidui HoneycombOptions.HideTooltip bool
+pkg/fluidui HoneycombOptions.HideValues bool
+pkg/fluidui HoneycombOptions.Hover *HoneycombSelection
+pkg/fluidui HoneycombOptions.Max *float64
+pkg/fluidui HoneycombOptions.Min *float64
+pkg/fluidui HoneycombOptions.Selection *HoneycombSelection
+pkg/fluidui HoneycombOptions.Tiles []HoneycombTile
+pkg/fluidui HoneycombOptions.Title string
+pkg/fluidui HoneycombOptions.ValueFormat func(float64) string
+pkg/fluidui HoneycombProps.Description string
+pkg/fluidui HoneycombProps.Label string
+pkg/fluidui HoneycombProps.OnActivate func(HoneycombSelection)
+pkg/fluidui HoneycombProps.OnChange func(HoneycombSelection)
+pkg/fluidui HoneycombProps.OnClear func()
+pkg/fluidui HoneycombProps.Options HoneycombOptions
+pkg/fluidui HoneycombSelection.Index int
+pkg/fluidui HoneycombSelection.Key string
+pkg/fluidui HoneycombSelection.Label string
+pkg/fluidui HoneycombSelection.Value float64
+pkg/fluidui HoneycombTile.Color color.NRGBA
+pkg/fluidui HoneycombTile.DarkColor color.NRGBA
+pkg/fluidui HoneycombTile.Key string
+pkg/fluidui HoneycombTile.Label string
+pkg/fluidui HoneycombTile.Value float64
 pkg/fluidui HoverCardOptions.Align HoverCardAlign
 pkg/fluidui HoverCardOptions.AlignOffset float64
 pkg/fluidui HoverCardOptions.AnchorID string
@@ -4032,6 +4060,7 @@ pkg/fluidui func (*UI) GroupValue(group string) (string, bool)
 pkg/fluidui func (*UI) HandleScroll(in ScrollInput) bool
 pkg/fluidui func (*UI) HasPendingSurfaceUpdates() bool
 pkg/fluidui func (*UI) HasPendingTimers() bool
+pkg/fluidui func (*UI) HoneycombSelection(id string) (HoneycombSelection, bool)
 pkg/fluidui func (*UI) HostCommitComposition(_ uihost.Key, id uint64) bool
 pkg/fluidui func (*UI) HostComposeText(_ uihost.Key, id uint64, text string, start, end int) bool
 pkg/fluidui func (*UI) HostEditsText(_ uihost.Key) bool
@@ -4132,6 +4161,7 @@ pkg/fluidui func (*UI) SetComponentVisible(id string, visible bool) error
 pkg/fluidui func (*UI) SetDatePickerMonth(id string, month time.Time) error
 pkg/fluidui func (*UI) SetDatePickerSelection(id string, dates ...time.Time) error
 pkg/fluidui func (*UI) SetFieldError(id, message string) error
+pkg/fluidui func (*UI) SetHoneycombSelection(id string, index int) error
 pkg/fluidui func (*UI) SetHostKeys(_ uihost.Key, keys func(Key, Modifiers) bool)
 pkg/fluidui func (*UI) SetHostTextEditing(_ uihost.Key, on bool)
 pkg/fluidui func (*UI) SetHoverCardSelection(id string, anchor, caret int) error
@@ -4616,7 +4646,7 @@ pkg/fluidui func NewForms(view *UI) *Forms
 pkg/fluidui func NewGPURenderer(_ uihost.Key, width, height int, scale float64, theme Theme, backend uihost.Backend[Rect]) (*Renderer, error)
 pkg/fluidui func NewGrid(style GridStyle, children ...Element) Element
 pkg/fluidui func NewHoldToConfirm(text string, props HoldToConfirmProps) Element
-pkg/fluidui func NewHoneycomb(_ uihost.Key, id string, props uihost.HoneycombProps) Element
+pkg/fluidui func NewHoneycomb(props HoneycombProps) Element
 pkg/fluidui func NewHoverCard(props HoverCardProps, children ...Element) Element
 pkg/fluidui func NewIcon(glyph lucide.Icon, options IconOptions) Element
 pkg/fluidui func NewImage(props ImageProps) Element
@@ -4999,6 +5029,10 @@ pkg/fluidui type GridTrack struct
 pkg/fluidui type GridTrackKind uint8
 pkg/fluidui type HoldToConfirm struct
 pkg/fluidui type HoldToConfirmProps struct
+pkg/fluidui type HoneycombOptions struct
+pkg/fluidui type HoneycombProps struct
+pkg/fluidui type HoneycombSelection struct
+pkg/fluidui type HoneycombTile struct
 pkg/fluidui type HoverCardAlign string
 pkg/fluidui type HoverCardOptions struct
 pkg/fluidui type HoverCardProps struct

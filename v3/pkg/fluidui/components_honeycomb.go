@@ -6,7 +6,7 @@ import "slices"
 // Label and Description name the accessible group; Label defaults to the
 // options Title. OnChange receives a tile, OnClear receives no selection, and
 // OnActivate runs for Enter/Space.
-func newHoneycomb(id string, props honeycombProps) Element {
+func newHoneycomb(id string, props HoneycombProps) Element {
 	options := props.Options
 	options.Tiles = slices.Clone(options.Tiles)
 	options.Colors = slices.Clone(options.Colors)
@@ -23,7 +23,7 @@ func newHoneycomb(id string, props honeycombProps) Element {
 	w.OnEvent = func(event Event) {
 		switch event.Type {
 		case Change:
-			if selection, ok := event.Value.(honeycombSelection); ok {
+			if selection, ok := event.Value.(HoneycombSelection); ok {
 				if props.OnChange != nil {
 					props.OnChange(selection)
 				}
@@ -31,10 +31,17 @@ func newHoneycomb(id string, props honeycombProps) Element {
 				props.OnClear()
 			}
 		case Commit:
-			if selection, ok := event.Value.(honeycombSelection); ok && props.OnActivate != nil {
+			if selection, ok := event.Value.(HoneycombSelection); ok && props.OnActivate != nil {
 				props.OnActivate(selection)
 			}
 		}
 	}
 	return Element{Widget: w}
+}
+
+// NewHoneycomb draws values as a hexagonal tile chart, coloured from low to high,
+// with a legend, a tooltip on hover, and a selection the keyboard can move. It
+// owns a copy of the tiles.
+func NewHoneycomb(props HoneycombProps) Element {
+	return newHoneycomb(placeholderID(), props)
 }

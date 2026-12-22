@@ -1,57 +1,58 @@
-# FluidUI in embedded Wails
+# FluidUI windows
 
-This package exposes the complete FluidUI widget API, plus a Wails window host. It does not change or publish upstream Wails.
-
-An application opens a window with `app.Window.NewFluidUIWindow` and `window.Content`. What follows is the layer beneath, for this module's own hosts.
+Package `window` puts FluidUI content in Wails windows. An application opens one with
+`app.Window.NewFluidUIWindow`, and `window.Content` is what it shows:
 
 ```go
-app := application.New(application.Options{Name: "My FluidUI app"})
-window, err := fw.NewWindow(app, fw.WindowOptions{
-    Window: application.WebviewWindowOptions{Title: "My app", Width: 900, Height: 600},
-    NewView: func() (*fw.View, error) {
-        view := &fw.View{UI: fluidui.NewUI(), Theme: fw.Light()}
-        err := view.UI.AddTree(fluidui.NewFlex(fluidui.FlexStyle{
-            Direction: fluidui.Column, Padding: fluidui.AllEdges(24), Gap: 12,
-        }, fluidui.NewText("Hello, FluidUI", fluidui.TextProps{Size: 16, Weight: 600, Truncate: true}).ID("title"),
-            fluidui.NewButton("Save", fluidui.ButtonProps{OnClick: save}).ID("save")).ID("root"))
-        return view, err
-    },
-})
-// Handle err, then app.Run(). window.Native is registered with app.Window.
+package main
+
+import (
+	"log"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/window"
+)
+
+func main() {
+	name, greeting := fluidui.NewProperty(""), fluidui.NewProperty("Who are you?")
+	hello := func() fluidui.Element {
+		return fluidui.FlexColumn(
+			fluidui.Text("").BindText(greeting).FontSize(24).Weight(600),
+			fluidui.Input().Placeholder("Your name").BindValue(name).Fluid(),
+			fluidui.Button("Greet").Do(func() error {
+				greeting.Set("Hello, " + name.Get())
+				return nil
+			}),
+		).Padding(24).Gap(12)
+	}
+
+	app := application.New(application.Options{
+		Name: "hello",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+		Title: "hello", Width: 420, Height: 220,
+		Content: window.Content(hello),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
-Use `github.com/wailsapp/wails/v3/pkg/fluidui/window` for FluidUI components and `github.com/wailsapp/wails/v3/pkg/fluidui` (the shared package, imported as `fluidui` in the example below, with this package imported as `fw`) for shared props, elements and flex layout. The generated facade uses type aliases and forwarding functions, preserving identity and methods. Run `go generate ./pkg/fluidui/window` from `v3` after the toolkit's exported API changes.
+`window.WithView` reaches the window's `UI`, for settings such as `OnActionError`:
 
-`NewView` constructs content on the Wails main thread before rendering starts. Afterwards all view and widget mutations belong to the render thread: the GTK main thread on Linux and a worker on macOS and Windows. Use callbacks or drain service/event channels from `View.Update`. Set `View.Theme` there to switch theme without discarding state. `View.Layout` handles logical-size changes; ordinary flex trees can leave it nil. `View.Close` releases view resources after rendering ends, before native destruction.
-
-## Application starter
-
-Use `wails3 init -n workbench -t fluidui` for a desktop application with shared documents, docking and multiple windows. The [start guide](../../../internal/fluidui/docs/start-here.md) covers generation, the authoritative catalogue and the integrated inspector. The `fluidui` template below remains a learning guide for the component API.
-
-## Interactive documentation example
-
-From the FluidUI root:
-
-```sh
-cd v3
-go build -o ../wails3 ./cmd/wails3
-../wails3 init -n toolkit-guide -t fluidui -d /path/to/projects
-cd /path/to/projects/toolkit-guide
-go run .
+```go
+window.Content(hello, window.WithView(func(v *window.View) {
+	v.UI.OnActionError = func(failure *fluidui.ActionError) bool { /* ... */ return false }
+}))
 ```
 
-The starter has 16 live documentation chapters, searchable navigation, source drawn from its own Go examples, theme switching, reset, keyboard notes and an event readout. Its tests check interaction and both compact and wide layouts. `go run . -selftest` additionally exercises the native window and verifies renderer cleanup before Wails service shutdown.
+The guides are at https://v3.wails.io/experimental/fluidui/. `wails3 init -l` lists the
+FluidUI templates.
 
-For model-only tests without native libraries, the generated guide also supports a headless build:
-
-```sh
-cd /path/to/projects/toolkit-guide
-CGO_ENABLED=0 go test -tags server ./...
-```
-
-The same integration can be built without Wails at all. The [FluidUI app tutorial](../../../internal/fluidui/docs/fluidui-tutorial.md) walks through a fluidui-only host using `gpudraw` and `stage.Stage`, with a complete example under `fluidui/examples/fluidui-starter`.
-
-This host supports multiple native toolkit windows with GTK4 OpenGL/OpenGL ES on Linux, Metal on macOS and Direct3D on Windows. GTK3 and headless builds return `ErrUnsupportedPlatform`. The template requires a local FluidUI checkout and prepared Ebitengine/typography dependencies; it does not resolve against the public Wails module. Native IME, accessibility and mixed-window limitations are documented in `fluidui/wailsui/README.md`.
+`NewWindow` and `View` are the layer beneath `NewFluidUIWindow`, for this module's own hosts.
 
 ## Tabs in native windows
 
@@ -94,9 +95,3 @@ a detached window. Keep source content until the destination has accepted its tr
 new window has initialised successfully. Different windows own separate `UI`
 instances; recreate controls against the destination UI while retaining their
 application model, rather than attaching a controller bound to the source UI.
-For the Linux SQL workbench showcase, select `-t fluidui` during generation. Its
-window uses the same API. `View.FontData` supplies an embedded primary typeface;
-empty retains the default Inter. `WindowOptions.FrameLimit` provides a bounded
-Linux run, and `ScreenshotPath` captures the final rendered framebuffer when the
-limit is positive. Capture is explicit diagnostics; ordinary presentation remains
-on the GPU. These diagnostic options are currently unsupported on macOS.

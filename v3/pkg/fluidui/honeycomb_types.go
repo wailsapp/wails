@@ -1,4 +1,4 @@
-package uihost
+package fluidui
 
 import "image/color"
 
@@ -39,7 +39,9 @@ type HoneycombSelection struct {
 	Value      float64
 }
 
-// HoneycombProps configures fluidui.NewHoneycomb.
+// HoneycombProps configures NewHoneycomb. Label and Description name the chart for
+// assistive technology; Label defaults to the title. OnChange hears a new selection,
+// OnClear a cleared one, and OnActivate Enter or Space on the selected tile.
 type HoneycombProps struct {
 	Options     HoneycombOptions
 	Label       string

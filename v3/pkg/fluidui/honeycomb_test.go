@@ -8,31 +8,31 @@ import (
 	"testing"
 )
 
-func honeycombTestOptions() honeycombOptions {
-	tiles := []honeycombTile{
+func honeycombTestOptions() HoneycombOptions {
+	tiles := []HoneycombTile{
 		{Key: "north", Label: "North", Value: 12},
 		{Key: "south", Label: "South", Value: 48},
 		{Key: "east", Value: 24},
 		{Key: "west", Value: 96},
 		{Key: "centre", Label: "Centre", Value: 60},
 	}
-	return honeycombOptions{Tiles: tiles, Title: "Regional activity"}
+	return HoneycombOptions{Tiles: tiles, Title: "Regional activity"}
 }
 
 func TestHoneycombValidation(t *testing.T) {
 	tests := []struct {
 		name   string
-		change func(*honeycombOptions)
+		change func(*HoneycombOptions)
 	}{
-		{"missing key", func(c *honeycombOptions) { c.Tiles[0].Key = "" }},
-		{"duplicate key", func(c *honeycombOptions) { c.Tiles[1].Key = c.Tiles[0].Key }},
-		{"nan", func(c *honeycombOptions) { c.Tiles[0].Value = math.NaN() }},
-		{"infinity", func(c *honeycombOptions) { c.Tiles[0].Value = math.Inf(1) }},
-		{"invalid bound", func(c *honeycombOptions) { v := math.NaN(); c.Min = &v }},
-		{"reversed domain", func(c *honeycombOptions) { lo, hi := 20., 10.; c.Min, c.Max = &lo, &hi }},
-		{"min above data", func(c *honeycombOptions) { v := 200.; c.Min = &v }},
-		{"max below data", func(c *honeycombOptions) { v := -1.; c.Max = &v }},
-		{"selection", func(c *honeycombOptions) { c.Selection = &honeycombSelection{Index: 9} }},
+		{"missing key", func(c *HoneycombOptions) { c.Tiles[0].Key = "" }},
+		{"duplicate key", func(c *HoneycombOptions) { c.Tiles[1].Key = c.Tiles[0].Key }},
+		{"nan", func(c *HoneycombOptions) { c.Tiles[0].Value = math.NaN() }},
+		{"infinity", func(c *HoneycombOptions) { c.Tiles[0].Value = math.Inf(1) }},
+		{"invalid bound", func(c *HoneycombOptions) { v := math.NaN(); c.Min = &v }},
+		{"reversed domain", func(c *HoneycombOptions) { lo, hi := 20., 10.; c.Min, c.Max = &lo, &hi }},
+		{"min above data", func(c *HoneycombOptions) { v := 200.; c.Min = &v }},
+		{"max below data", func(c *HoneycombOptions) { v := -1.; c.Max = &v }},
+		{"selection", func(c *HoneycombOptions) { c.Selection = &HoneycombSelection{Index: 9} }},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -46,18 +46,18 @@ func TestHoneycombValidation(t *testing.T) {
 	if err := NewUI().Add(&Widget{ID: "honeycomb", Kind: honeycombKind}); err == nil {
 		t.Fatal("nil honeycomb options accepted")
 	}
-	if err := NewUI().Add(&Widget{ID: "empty", Kind: honeycombKind, honeycomb: &honeycombOptions{}}); err != nil {
+	if err := NewUI().Add(&Widget{ID: "empty", Kind: honeycombKind, honeycomb: &HoneycombOptions{}}); err != nil {
 		t.Fatalf("empty state: %v", err)
 	}
 	c := honeycombTestOptions()
 	c.Tiles = nil
-	c.Selection = &honeycombSelection{}
+	c.Selection = &HoneycombSelection{}
 	if err := NewUI().Add(&Widget{ID: "empty-selection", Kind: honeycombKind, honeycomb: &c}); err == nil {
 		t.Fatal("empty honeycomb accepted a selection")
 	}
-	tooMany := honeycombOptions{Tiles: make([]honeycombTile, honeycombMaxTiles+1)}
+	tooMany := HoneycombOptions{Tiles: make([]HoneycombTile, honeycombMaxTiles+1)}
 	for i := range tooMany.Tiles {
-		tooMany.Tiles[i] = honeycombTile{Key: string(rune(i + 1))}
+		tooMany.Tiles[i] = HoneycombTile{Key: string(rune(i + 1))}
 	}
 	if err := NewUI().Add(&Widget{ID: "large", Kind: honeycombKind, honeycomb: &tooMany}); err == nil {
 		t.Fatal("oversized honeycomb accepted")
@@ -71,7 +71,7 @@ func TestHoneycombLayoutFitsSmallAndRegularDatasets(t *testing.T) {
 			options := honeycombTestOptions()
 			options.Tiles = options.Tiles[:min(count, len(options.Tiles))]
 			for len(options.Tiles) < count {
-				options.Tiles = append(options.Tiles, honeycombTile{Key: string(rune('a' + len(options.Tiles))), Value: float64(len(options.Tiles))})
+				options.Tiles = append(options.Tiles, HoneycombTile{Key: string(rune('a' + len(options.Tiles))), Value: float64(len(options.Tiles))})
 			}
 			layout := honeycombLayoutFor(bounds, &options)
 			if count == 0 {
@@ -168,7 +168,7 @@ func TestHoneycombValueColourMapping(t *testing.T) {
 	if got := honeycombTileColor(&options, theme, 0, lo, hi); got != RGB(0x123456) {
 		t.Fatalf("tile override = %v", got)
 	}
-	constant := honeycombOptions{Tiles: []honeycombTile{{Key: "only", Value: 7}}}
+	constant := HoneycombOptions{Tiles: []HoneycombTile{{Key: "only", Value: 7}}}
 	if got := honeycombValueColor(&constant, theme, 7, 7, 7); got == (color.NRGBA{}) {
 		t.Fatal("constant dataset has no colour")
 	}
@@ -177,12 +177,12 @@ func TestHoneycombValueColourMapping(t *testing.T) {
 func TestHoneycombHitTestingAndInput(t *testing.T) {
 	ui := NewUI()
 	options := honeycombTestOptions()
-	var changes []honeycombSelection
+	var changes []HoneycombSelection
 	clears, commits := 0, 0
 	w := &Widget{ID: "honeycomb", Kind: honeycombKind, Bounds: Rect{0, 0, 400, 300}, honeycomb: &options, OnEvent: func(event Event) {
 		switch event.Type {
 		case Change:
-			if selection, ok := event.Value.(honeycombSelection); ok {
+			if selection, ok := event.Value.(HoneycombSelection); ok {
 				changes = append(changes, selection)
 			} else {
 				clears++
@@ -212,21 +212,21 @@ func TestHoneycombHitTestingAndInput(t *testing.T) {
 	if commits != 0 {
 		t.Fatalf("unselected tile activated %d times", commits)
 	}
-	if _, ok := ui.honeycombSelection("honeycomb"); ok {
+	if _, ok := ui.HoneycombSelection("honeycomb"); ok {
 		t.Fatal("activation selected a tile without user selection")
 	}
 	ui.KeyDown(KeyRight, false)
-	if selected, ok := ui.honeycombSelection("honeycomb"); !ok || selected.Index != 0 {
+	if selected, ok := ui.HoneycombSelection("honeycomb"); !ok || selected.Index != 0 {
 		t.Fatalf("first arrow = %+v, %v", selected, ok)
 	}
 	ui.KeyDown(KeyRight, false)
 	ui.KeyDown(KeyDown, false)
-	selected, _ := ui.honeycombSelection("honeycomb")
+	selected, _ := ui.HoneycombSelection("honeycomb")
 	if selected.Index != 1+layout.cols {
 		t.Fatalf("row navigation = %+v, want columns=%d", selected, layout.cols)
 	}
 	ui.KeyDown(KeyHome, false)
-	if selected, _ := ui.honeycombSelection("honeycomb"); selected.Index != 0 {
+	if selected, _ := ui.HoneycombSelection("honeycomb"); selected.Index != 0 {
 		t.Fatalf("Home = %+v", selected)
 	}
 	ui.KeyDown(KeyEnd, false)
@@ -235,7 +235,7 @@ func TestHoneycombHitTestingAndInput(t *testing.T) {
 		t.Fatalf("Enter commits=%d", commits)
 	}
 	ui.KeyDown(KeyEscape, false)
-	if _, ok := ui.honeycombSelection("honeycomb"); ok {
+	if _, ok := ui.HoneycombSelection("honeycomb"); ok {
 		t.Fatal("Escape did not clear selection")
 	}
 	if clears != 1 {
@@ -246,12 +246,12 @@ func TestHoneycombHitTestingAndInput(t *testing.T) {
 	if options.Hover == nil || options.Hover.Index != 3 {
 		t.Fatalf("hover = %+v", options.Hover)
 	}
-	if _, ok := ui.honeycombSelection("honeycomb"); ok {
+	if _, ok := ui.HoneycombSelection("honeycomb"); ok {
 		t.Fatal("hover changed persistent selection")
 	}
 	ui.PointerDown(layout.centers[3][0], layout.centers[3][1])
 	ui.PointerUp(layout.centers[3][0], layout.centers[3][1])
-	if selected, _ := ui.honeycombSelection("honeycomb"); selected.Index != 3 {
+	if selected, _ := ui.HoneycombSelection("honeycomb"); selected.Index != 3 {
 		t.Fatalf("pointer selection = %+v", selected)
 	}
 	ui.PointerMove(399, 299)
@@ -264,14 +264,14 @@ func TestHoneycombHitTestingAndInput(t *testing.T) {
 	w.Disabled = true
 	ui.KeyDown(KeyRight, false)
 	ui.PointerDown(layout.centers[0][0], layout.centers[0][1])
-	if selected, _ := ui.honeycombSelection("honeycomb"); selected.Index != 3 {
+	if selected, _ := ui.HoneycombSelection("honeycomb"); selected.Index != 3 {
 		t.Fatal("disabled honeycomb accepted input")
 	}
 }
 
 func TestHoneycombAccessibilityAndAirspace(t *testing.T) {
 	ui := NewUI()
-	w := newHoneycomb("honeycomb", honeycombProps{Options: honeycombTestOptions(), Label: "Regional activity", Description: "Select a region"}).Widget
+	w := newHoneycomb("honeycomb", HoneycombProps{Options: honeycombTestOptions(), Label: "Regional activity", Description: "Select a region"}).Widget
 	w.Bounds = Rect{0, 0, 400, 300}
 	if err := ui.Add(w); err != nil {
 		t.Fatal(err)
@@ -299,7 +299,7 @@ func TestHoneycombSubmitsNativeTileGeometry(t *testing.T) {
 			}
 			defer r.Close()
 			options := honeycombTestOptions()
-			options.Selection = &honeycombSelection{Index: 1}
+			options.Selection = &HoneycombSelection{Index: 1}
 			ui := NewUI()
 			if err := ui.Add(&Widget{ID: "honeycomb", Kind: honeycombKind, Bounds: Rect{0, 0, 400, 300}, honeycomb: &options}); err != nil {
 				t.Fatal(err)
@@ -329,7 +329,7 @@ func TestHoneycombEmptyStateRendersNoTiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer r.Close()
-	options := honeycombOptions{Title: "No region selected"}
+	options := HoneycombOptions{Title: "No region selected"}
 	ui := NewUI()
 	if err := ui.Add(&Widget{ID: "honeycomb", Kind: honeycombKind, Bounds: Rect{0, 0, 300, 200}, honeycomb: &options}); err != nil {
 		t.Fatal(err)

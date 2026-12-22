@@ -50,6 +50,13 @@ var dataEntries = []Entry{
 		Example: chartExample,
 	},
 	{
+		ID: "honeycomb", Name: "Honeycomb",
+		Summary: "A honeycomb shows one value per tile as a grid of hexagons, coloured from low to high, with a legend and a tooltip that names the tile on hover. The user can select a tile with the pointer or the arrow keys, and Enter or Space activates it. Give it Colors or a ColorMap, or it takes the theme's chart colours.",
+		Alt:     "A titled grid of hexagonal tiles, one per city, each showing its number of orders and shaded from light to deep purple by that number, with a legend from 18 to 95 below",
+		API:     []string{"NewHoneycomb", "HoneycombProps", "HoneycombOptions", "HoneycombTile", "HoneycombSelection", "UI.HoneycombSelection", "UI.SetHoneycombSelection"},
+		Example: honeycombExample,
+	},
+	{
 		ID: "inspector-list", Name: "Inspector list",
 		Summary: "An inspector list shows named values in the style of a browser's developer tools. Rows can have a checkbox to switch them off, a colour swatch, a struck-out value and a source on the right.",
 		Alt:     "A list of CSS declarations for button.primary, each with a checkbox, a name, a value and a source line, one colour with a blue swatch and one declaration crossed out",
