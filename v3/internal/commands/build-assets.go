@@ -2,7 +2,8 @@ package commands
 
 import (
 	"embed"
-
+	"encoding/xml"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -11,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/buildmeta"
 	"github.com/wailsapp/wails/v3/internal/gosod"
 	"gopkg.in/yaml.v3"
 	"howett.net/plist"
@@ -58,12 +60,19 @@ type BuildAssetsOptions struct {
 type TemplateEnrichment struct {
 	Cls string `description:"A helper for using close template tags safely }}" default:"}}"`
 	Opn string `description:"A helper for using open template tags safely {{" default:"{{"`
+	// LinuxHicolorIcons indicates that the project's preserved common Taskfile
+	// generates the complete Linux hicolor icon set used by the nfpm template.
+	LinuxHicolorIcons bool `yaml:"-"`
 	// BackgroundModes feeds the iOS Info.plist template's UIBackgroundModes block.
 	// It's populated by the iOS Xcode generator from ios.backgroundModes in
 	// build/config.yml; the generic build-assets path leaves it empty (like
 	// MinIOSVersion there, it doesn't read the ios: section), so no
 	// UIBackgroundModes key is emitted unless configured.
 	BackgroundModes []string `yaml:"-"`
+	// ManifestLevel and ManifestUIAccess are the execution level of the Windows
+	// manifest, escaped for XML. The template has a default for both.
+	ManifestLevel    string `yaml:"-"`
+	ManifestUIAccess string `yaml:"-"`
 }
 
 // BuildConfig defines the configuration for generating build assets.
@@ -113,6 +122,7 @@ func GenerateBuildAssets(options *BuildAssetsOptions) error {
 	var config BuildConfig
 	config.Cls = "}}"
 	config.Opn = "{{"
+	config.LinuxHicolorIcons = true
 
 	if options.ProductComments == "" {
 		options.ProductComments = fmt.Sprintf("(c) %d %s", time.Now().Year(), options.ProductCompany)
@@ -278,6 +288,7 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 
 	config.Cls = "}}"
 	config.Opn = "{{"
+	config.LinuxHicolorIcons = taskfileSupportsLinuxHicolorIcons(options.Dir)
 
 	// If directory doesn't exist, create it
 	if _, err := os.Stat(options.Dir); os.IsNotExist(err) {
@@ -304,32 +315,77 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
-	// Backup existing plist files before extraction
-	backups, err := backupPlistFiles(options.Dir)
+	// The new manifest keeps the user's execution level. Read it before
+	// anything changes.
+	config.ManifestLevel, config.ManifestUIAccess, err = readManifestExecutionLevel(filepath.Join(options.Dir, "windows", "wails.exe.manifest"))
 	if err != nil {
 		return err
 	}
 
-	// Extract new assets (overwrites existing files)
-	err = gosod.New(tfs).Extract(options.Dir, config)
+	// Make the new files in a temporary folder and merge the user's plist files
+	// there, so that an error does not change a file of the user.
+	staged, err := os.MkdirTemp("", "wails-build-assets-")
 	if err != nil {
 		return err
 	}
-
-	// Merge backed-up content into newly extracted plists
-	err = mergeBackupPlists(backups)
+	defer os.RemoveAll(staged)
+	err = gosod.New(tfs).Extract(staged, config)
+	if err == nil {
+		err = mergePlistFiles(staged, options.Dir)
+	}
+	if err == nil {
+		err = publishBuildAssets(staged, options.Dir)
+	}
 	if err != nil {
 		return err
 	}
-
-	// Clean up backup files
-	cleanupBackups(backups)
 
 	if !options.Silent {
 		println("Successfully updated build assets in " + options.Dir)
 	}
 
 	return nil
+}
+
+func taskfileSupportsLinuxHicolorIcons(buildDir string) bool {
+	data, err := os.ReadFile(filepath.Join(buildDir, "Taskfile.yml"))
+	if err != nil {
+		return false
+	}
+	var taskfile struct {
+		Tasks map[string]struct {
+			Cmds      []string `yaml:"cmds"`
+			Generates []string `yaml:"generates"`
+		} `yaml:"tasks"`
+	}
+	if err := yaml.Unmarshal(data, &taskfile); err != nil {
+		return false
+	}
+	task, ok := taskfile.Tasks["generate:icons"]
+	if !ok {
+		return false
+	}
+	content := strings.Join(task.Cmds, "\n")
+	if !strings.Contains(content, "-linuxoutputdir linux/icons") {
+		return false
+	}
+	if strings.Contains(content, "-linuxsizes") && !strings.Contains(content, "-linuxsizes "+defaultLinuxIconSizes) {
+		return false
+	}
+	for _, size := range strings.Split(defaultLinuxIconSizes, ",") {
+		expected := "linux/icons/" + size + "x" + size + ".png"
+		found := false
+		for _, generated := range task.Generates {
+			if generated == expected {
+				found = true
+				break
+			}
+		}
+		if !found {
+			return false
+		}
+	}
+	return true
 }
 
 func normaliseName(name string) string {
@@ -365,47 +421,85 @@ func mergeMaps(dst, src map[string]any) {
 	}
 }
 
-// plistBackup holds the original path and backup path for a plist file
-type plistBackup struct {
-	originalPath string
-	backupPath   string
-}
-
-// backupPlistFiles finds all .plist files in dir and renames them to .plist.bak
-func backupPlistFiles(dir string) ([]plistBackup, error) {
-	var backups []plistBackup
-
-	err := filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
+// walkBuildAssets calls visit for each file in staged, with the path that it gets in dir.
+func walkBuildAssets(staged, dir string, visit func(path, target string) error) error {
+	return filepath.Walk(staged, func(path string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() {
+			return err
+		}
+		relative, err := filepath.Rel(staged, path)
 		if err != nil {
 			return err
 		}
-		if info.IsDir() || !strings.HasSuffix(path, ".plist") {
-			return nil
-		}
-
-		backupPath := path + ".bak"
-		if err := os.Rename(path, backupPath); err != nil {
-			return fmt.Errorf("failed to backup plist %s: %w", path, err)
-		}
-		backups = append(backups, plistBackup{originalPath: path, backupPath: backupPath})
-		return nil
+		return visit(path, filepath.Join(dir, relative))
 	})
-
-	return backups, err
 }
 
-// mergeBackupPlists merges the backed-up plist content into the newly extracted plists
-func mergeBackupPlists(backups []plistBackup) error {
-	for _, backup := range backups {
-		// Read the backup (original user content)
-		backupContent, err := os.ReadFile(backup.backupPath)
-		if err != nil {
-			return fmt.Errorf("failed to read backup %s: %w", backup.backupPath, err)
+// publishBuildAssets puts the staged files into dir.
+func publishBuildAssets(staged, dir string) error {
+	return walkBuildAssets(staged, dir, func(path, target string) error {
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+			return err
 		}
+		content, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		if strings.HasSuffix(path, ".plist") {
+			return replacePlistFile(target, content)
+		}
+		return os.WriteFile(target, content, 0o666)
+	})
+}
 
-		var backupDict map[string]any
-		if _, err := plist.Unmarshal(backupContent, &backupDict); err != nil {
-			return fmt.Errorf("failed to parse backup plist %s: %w", backup.backupPath, err)
+// replacePlistFile writes a plist file in a folder beside it and renames it into
+// its place, so that a failed write does not leave a part of a file. It keeps the
+// mode of the old file.
+func replacePlistFile(path string, content []byte) error {
+	folder, err := os.MkdirTemp(filepath.Dir(path), ".update-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(folder)
+	temporary := filepath.Join(folder, filepath.Base(path))
+	if err := os.WriteFile(temporary, content, 0o666); err != nil {
+		return err
+	}
+	if info, err := os.Stat(path); err == nil {
+		if err := os.Chmod(temporary, info.Mode().Perm()); err != nil {
+			return err
+		}
+	}
+	// Windows does not replace a read-only file.
+	if info, err := os.Lstat(path); err == nil && runtime.GOOS == "windows" && info.Mode().IsRegular() {
+		if err := os.Chmod(path, 0o666); err != nil {
+			return err
+		}
+		if err := os.Rename(temporary, path); err != nil {
+			return errors.Join(err, os.Chmod(path, info.Mode().Perm()))
+		}
+		return nil
+	}
+	return os.Rename(temporary, path)
+}
+
+// mergePlistFiles merges the content of the user's plist files in dir into the
+// new ones in staged.
+func mergePlistFiles(staged, dir string) error {
+	return walkBuildAssets(staged, dir, func(path, target string) error {
+		if !strings.HasSuffix(path, ".plist") {
+			return nil
+		}
+		userContent, err := os.ReadFile(target)
+		if errors.Is(err, fs.ErrNotExist) {
+			return nil
+		}
+		if err != nil {
+			return fmt.Errorf("failed to read plist %s: %w", target, err)
+		}
+		var userDict map[string]any
+		if _, err := plist.Unmarshal(userContent, &userDict); err != nil {
+			return fmt.Errorf("failed to parse plist %s: %w", target, err)
 		}
 
 		// Remove any string values that contain Go template syntax. Older
@@ -413,45 +507,57 @@ func mergeBackupPlists(backups []plistBackup) error {
 		// file; the XML parser treats block-level directives as text nodes
 		// (dropping them) but captures inner <string>{{.Ext}}</string> literals
 		// as real values, which would otherwise appear as garbage in the output.
-		backupDict = sanitizePlistDict(backupDict)
+		userDict = sanitizePlistDict(userDict)
 
-		// Read the newly extracted plist
-		newContent, err := os.ReadFile(backup.originalPath)
+		newContent, err := os.ReadFile(path)
 		if err != nil {
-			// New file might not exist if template didn't generate one for this path
-			continue
+			return err
 		}
-
 		var newDict map[string]any
 		if _, err := plist.Unmarshal(newContent, &newDict); err != nil {
-			return fmt.Errorf("failed to parse new plist %s: %w", backup.originalPath, err)
+			return fmt.Errorf("failed to parse new plist %s: %w", target, err)
 		}
 
-		// Merge: start with backup (user's content), apply new values on top
-		mergeMaps(backupDict, newDict)
-
-		// Write merged result
-		file, err := os.Create(backup.originalPath)
+		// Merge: start with the user's content, apply new values on top
+		mergeMaps(userDict, newDict)
+		merged, err := plist.MarshalIndent(userDict, plist.XMLFormat, "\t")
 		if err != nil {
-			return fmt.Errorf("failed to create merged plist %s: %w", backup.originalPath, err)
+			return fmt.Errorf("failed to encode merged plist %s: %w", target, err)
 		}
-
-		encoder := plist.NewEncoder(file)
-		encoder.Indent("\t")
-		if err := encoder.Encode(backupDict); err != nil {
-			file.Close()
-			return fmt.Errorf("failed to encode merged plist %s: %w", backup.originalPath, err)
-		}
-		file.Close()
-	}
-	return nil
+		return os.WriteFile(path, merged, 0o644)
+	})
 }
 
-// cleanupBackups removes the backup files after successful merge
-func cleanupBackups(backups []plistBackup) {
-	for _, backup := range backups {
-		os.Remove(backup.backupPath)
+// readManifestExecutionLevel returns the level and uiAccess values of a
+// Windows manifest, escaped for XML. It reads the manifest as winres does when
+// it makes the resources of the executable: it finds the same values, and a
+// manifest that winres cannot read, also an empty one, is an error. A value that
+// the manifest does not have, or a missing manifest, gives "".
+func readManifestExecutionLevel(path string) (level, uiAccess string, err error) {
+	content, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return "", "", nil
 	}
+	var manifest struct {
+		RequestedExecutionLevel struct {
+			Level    string `xml:"level,attr"`
+			UIAccess string `xml:"uiAccess,attr"`
+		} `xml:"trustInfo>security>requestedPrivileges>requestedExecutionLevel"`
+	}
+	if err == nil {
+		err = xml.Unmarshal(content, &manifest)
+	}
+	if err != nil {
+		return "", "", fmt.Errorf("failed to read the execution level of %s: %w", path, err)
+	}
+
+	escape := func(value string) string {
+		var result strings.Builder
+		_ = xml.EscapeText(&result, []byte(value)) // a Builder does not fail
+		return result.String()
+	}
+	element := manifest.RequestedExecutionLevel
+	return escape(element.Level), escape(element.UIAccess), nil
 }
 
 // sanitizePlistDict recursively removes any plist entries whose string values
@@ -504,4 +610,18 @@ func sanitizePlistValue(v any) (any, bool) {
 	default:
 		return v, true
 	}
+}
+
+// WindowsVersion is the numeric MSIX identity; display metadata retains semver.
+func (config BuildConfig) WindowsVersion() string {
+	return windowsIdentityVersion(config.ProductVersion)
+}
+func (config UpdateConfig) WindowsVersion() string {
+	return windowsIdentityVersion(config.ProductVersion)
+}
+func windowsIdentityVersion(value string) string {
+	if info, err := buildmeta.Parse(value); err == nil {
+		return info.Core + ".0"
+	}
+	return value
 }

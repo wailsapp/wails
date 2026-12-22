@@ -2,6 +2,7 @@ package application
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"slices"
 	"strconv"
@@ -83,10 +84,14 @@ func NewMessageProcessor(logger *slog.Logger) *MessageProcessor {
 }
 
 func (m *MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *RuntimeRequest) (resp any, err error) {
+	// A panic while serving a runtime call must reject that call, not end the
+	// application: this runs on goroutines with nothing else to recover it, and
+	// the default panic handler is fatal. Bound methods do the same (#5037).
+	// recover only works when called directly by the deferred function.
 	defer func() {
-		if handlePanic() {
-			// TODO: return panic error itself?
-			err = errs.NewInvalidRuntimeCallErrorf("runtime panic detected!")
+		if e := recover(); e != nil {
+			reportRuntimeCallPanic(e)
+			resp, err = nil, errs.NewInvalidRuntimeCallErrorf("runtime panic detected!")
 		}
 	}()
 	targetWindow, nameOrID := m.getTargetWindow(req)
@@ -134,6 +139,25 @@ func (m *MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *Ru
 	}
 }
 
+// reportRuntimeCallPanic hands a recovered panic to the PanicHandler, or logs
+// it when none is registered.
+func reportRuntimeCallPanic(recovered any) {
+	if globalApplication == nil {
+		return
+	}
+	panicErr, ok := recovered.(error)
+	if !ok {
+		panicErr = fmt.Errorf("%v", recovered)
+	}
+	// Skip this function and the deferred closure, leaving the panic site.
+	stackTrace := getStackTrace(3, 0)
+	if handler := globalApplication.options.PanicHandler; handler != nil {
+		handler(newPanicDetails(panicErr, stackTrace))
+		return
+	}
+	globalApplication.error("panic in runtime call: %s\n%s", panicErr, stackTrace)
+}
+
 func (m *MessageProcessor) getTargetWindow(req *RuntimeRequest) (Window, string) {
 	// Check for browser window first (server mode)
 	if req.ClientID != "" {
@@ -157,9 +181,9 @@ func (m *MessageProcessor) getTargetWindow(req *RuntimeRequest) (Window, string)
 	targetWindow, _ := globalApplication.Window.GetByID(uint(req.WebviewWindowID))
 	if targetWindow == nil {
 		m.Error("Window ID not found:", "id", req.WebviewWindowID)
-		return nil, strconv.Itoa(int(req.WebviewWindowID))
+		return nil, strconv.FormatUint(uint64(req.WebviewWindowID), 10)
 	}
-	return targetWindow, strconv.Itoa(int(req.WebviewWindowID))
+	return targetWindow, strconv.FormatUint(uint64(req.WebviewWindowID), 10)
 }
 
 func (m *MessageProcessor) Error(message string, args ...any) {

@@ -1,0 +1,37 @@
+{
+  "calls": [
+    "menuitem:check.setChecked(true)",
+    "menuitem:check.setChecked(false)",
+    "menuitem:r1.setChecked(false)",
+    "menuitem:r2.setChecked(false)",
+    "menuitem:r2.setChecked(true)"
+  ],
+  "checked": [
+    false,
+    false,
+    true,
+    true
+  ],
+  "clicks": [
+    {
+      "Label": "plain",
+      "Checked": false,
+      "Data": "ctx"
+    },
+    {
+      "Label": "check",
+      "Checked": true,
+      "Data": "ctx"
+    },
+    {
+      "Label": "check",
+      "Checked": false,
+      "Data": "ctx"
+    },
+    {
+      "Label": "r2",
+      "Checked": true,
+      "Data": "ctx"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+
+  \e[1m\e[94mbuild\e[0m \e[90m›\e[0m linux/amd64 \e[2m(5 steps)\e[0m
+  \e[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\e[0m
+
+\e[?2026h\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[1/5]\e[0m go:mod:tidy \e[37mNms\e[0m
+  \e[90m────────────────────────────────────────────────────────\e[0m  \e[1m  0%\e[0m \e[2mNms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[1/5]\e[0m go:mod:tidy  \e[90m• tidying\e[0m \e[37mNms\e[0m
+  \e[90m────────────────────────────────────────────────────────\e[0m  \e[1m  0%\e[0m \e[2mNms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K      \e[90m$\e[0m \e[37mgo mod tidy\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[1/5]\e[0m go:mod:tidy  \e[90m• tidying\e[0m \e[37mNms\e[0m
+  \e[90m────────────────────────────────────────────────────────\e[0m  \e[1m  0%\e[0m \e[2mNms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K      output line
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[1/5]\e[0m go:mod:tidy  \e[90m• tidying\e[0m \e[37mNms\e[0m
+  \e[90m────────────────────────────────────────────────────────\e[0m  \e[1m  0%\e[0m \e[2mNms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K  \e[92m✓\e[0m \e[90m[1/5]\e[0m go:mod:tidy                                                       \e[2m1.5s\e[0m
+\e[?2026l\e[?2026h\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[2/5]\e[0m Build frontend \e[37mNms\e[0m
+  \e[94m━━━━━━━━━━━\e[0m\e[94m▏\e[0m\e[90m────────────────────────────────────────────\e[0m  \e[1m 20%\e[0m \e[2mNms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K  \e[2mActive\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[2/5]\e[0m Build frontend \e[37mNms\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[3/5]\e[0m test:unit \e[37mNms\e[0m
+
+  \e[94m━━━━━━━━━━━\e[0m\e[94m▏\e[0m\e[90m────────────────────────────────────────────\e[0m  \e[1m 20%\e[0m \e[2mNms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  \e[2mActive\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[2/5]\e[0m Build frontend \e[37mNms\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[3/5]\e[0m test:unit  \e[90m• running\e[0m \e[37mNms\e[0m
+
+  \e[94m━━━━━━━━━━━\e[0m\e[94m▏\e[0m\e[90m────────────────────────────────────────────\e[0m  \e[1m 20%\e[0m \e[2mNms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  \e[96m⊙\e[0m \e[90m[3/5]\e[0m test:unit                                                       \e[96mcached\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[2/5]\e[0m Build frontend \e[37mNms\e[0m
+  \e[94m━━━━━━━━━━━━━━━━━━━━━━\e[0m\e[94m▍\e[0m\e[90m─────────────────────────────────\e[0m  \e[1m 40%\e[0m  \e[2mETA Nms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K  \e[2mActive\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[2/5]\e[0m Build frontend \e[37mNms\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[4/5]\e[0m package:deb \e[37mNms\e[0m
+
+  \e[94m━━━━━━━━━━━━━━━━━━━━━━\e[0m\e[94m▍\e[0m\e[90m─────────────────────────────────\e[0m  \e[1m 40%\e[0m  \e[2mETA Nms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K\e[1A\e[2K  \e[90m·\e[0m \e[90m[4/5]\e[0m package:deb                                                    \e[90mskipped\e[0m
+\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[2/5]\e[0m Build frontend \e[37mNms\e[0m
+  \e[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\e[0m\e[94m▌\e[0m\e[90m──────────────────────\e[0m  \e[1m 60%\e[0m  \e[2mETA Nms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K  \e[92m✓\e[0m \e[90m[2/5]\e[0m Build frontend                                                   \e[93m12.0s\e[0m
+\e[?2026l\e[?2026h\e[94m▎\e[0m \e[94m▁\e[0m \e[90m[5/5]\e[0m Sign it \e[37mNms\e[0m
+  \e[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\e[0m\e[94m▊\e[0m\e[90m───────────\e[0m  \e[1m 80%\e[0m  \e[2mETA Nms\e[0m\e[?2026l\e[?2026h\r\e[2K\e[1A\e[2K  \e[91m✗\e[0m \e[90m[5/5]\e[0m Sign it                                                          \e[91m1m30s\e[0m
+\e[?2026l
+  \e[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\e[0m
+
+  \e[91m✗\e[0m  \e[1m\e[91mbuild failed\e[0m\e[0m    \e[2mafter 10.0s\e[0m  \e[2m1m45s summed step time\e[0m  \e[92m2 ran\e[0m  \e[90m•\e[0m  \e[96m1 cached\e[0m  \e[90m•\e[0m  \e[90m1 skipped\e[0m  \e[90m•\e[0m  \e[91m1 failed\e[0m
+
+  \e[2mWhere time went\e[0m  \e[94m━━━━━━━\e[0m\e[93m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\e[0m\e[96m━\e[0m
+                   \e[94mcompile\e[0m \e[2m12.0s\e[0m  \e[93mpackage\e[0m \e[2m1m30s\e[0m  \e[96mprepare\e[0m \e[2m1.5s\e[0m
+
+  \e[2mOutput\e[0m
+  \e]8;;file:///work/bin/app\e\bin/app\e]8;;\e\  \e[2mbinary\e[0m                                                        \e[37m3.0 MiB\e[0m
+  \e]8;;file:///abs/app.deb\e\/abs/app.deb\e]8;;\e\                                                             \e[37m512 B\e[0m
+
+  \e[91m╭─ \e[0m\e[1m\e[91msign\e[0m\e[0m\e[91m ────────────────────── \e[0m\e[1m\e[91mexit 2\e[0m\e[0m\e[91m ─╮\e[0m
+  \e[91m│\e[0m \e[1m\e[91mcommand  \e[0m\e[0m sign app                   \e[91m│\e[0m
+  \e[91m│\e[0m                                      \e[91m│\e[0m
+  \e[91m│\e[0m \e[1m\e[91mFAIL\e[0m\e[0m \e[1m\e[92mpass\e[0m\e[0m Error \e[1m\e[91merror\e[0m\e[0m \e]8;;file:///work/pkg/a.go\e\./pkg/a.go:3:4\e]8;;\e\ \e[91m│\e[0m
+  \e[91m╰──────────────────────────────────────╯\e[0m
+

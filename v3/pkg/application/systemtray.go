@@ -1,6 +1,7 @@
 package application
 
 import (
+	"cmp"
 	"errors"
 	"runtime"
 	"strings"
@@ -79,12 +80,14 @@ type systemTrayImpl interface {
 
 type SystemTray struct {
 	id           uint
+	textLock     sync.RWMutex // guards label and tooltip
 	label        string
 	tooltip      string
 	icon         []byte
 	darkModeIcon []byte
 	iconPosition IconPosition
 
+	clickHandlerLock        sync.RWMutex // guards clickHandler
 	clickHandler            func()
 	rightClickHandler       func()
 	doubleClickHandler      func()
@@ -117,8 +120,10 @@ func newSystemTray(id uint) *SystemTray {
 }
 
 func (s *SystemTray) SetLabel(label string) {
+	s.textLock.Lock()
+	s.label = label
+	s.textLock.Unlock()
 	if s.impl == nil {
-		s.label = label
 		return
 	}
 	InvokeSync(func() {
@@ -127,7 +132,17 @@ func (s *SystemTray) SetLabel(label string) {
 }
 
 func (s *SystemTray) Label() string {
+	s.textLock.RLock()
+	defer s.textLock.RUnlock()
 	return s.label
+}
+
+// tooltipOrLabel is the text Windows shows on hover: the tooltip, or the label when
+// no tooltip is set, since Windows has no text next to the tray icon.
+func (s *SystemTray) tooltipOrLabel() string {
+	s.textLock.RLock()
+	defer s.textLock.RUnlock()
+	return cmp.Or(s.tooltip, s.label)
 }
 
 func (s *SystemTray) Run() {
@@ -136,7 +151,7 @@ func (s *SystemTray) Run() {
 	}
 
 	s.applySmartDefaults()
-	s.impl = newSystemTrayImpl(s)
+	s.impl = makeSystemTrayImpl(s)
 	InvokeSync(s.impl.run)
 }
 
@@ -144,9 +159,11 @@ func (s *SystemTray) applySmartDefaults() {
 	hasWindow := s.attachedWindow.Window != nil
 	hasMenu := s.menu != nil
 
+	s.clickHandlerLock.Lock()
 	if s.clickHandler == nil && hasWindow {
 		s.clickHandler = s.ToggleWindow
 	}
+	s.clickHandlerLock.Unlock()
 
 	if s.rightClickHandler == nil && hasMenu {
 		s.rightClickHandler = s.ShowMenu
@@ -255,6 +272,7 @@ func (s *SystemTray) SetMenu(menu *Menu) *SystemTray {
 		s.menu = menu
 	} else {
 		InvokeSync(func() {
+			s.menu = menu
 			s.impl.setMenu(menu)
 		})
 	}
@@ -285,8 +303,10 @@ func (s *SystemTray) SetTemplateIcon(icon []byte) *SystemTray {
 }
 
 func (s *SystemTray) SetTooltip(tooltip string) {
+	s.textLock.Lock()
+	s.tooltip = tooltip
+	s.textLock.Unlock()
 	if s.impl == nil {
-		s.tooltip = tooltip
 		return
 	}
 	InvokeSync(func() {
@@ -305,8 +325,21 @@ func (s *SystemTray) destroy() {
 	s.impl.destroy()
 }
 
+func (s *SystemTray) currentClickHandler() func() {
+	s.clickHandlerLock.RLock()
+	defer s.clickHandlerLock.RUnlock()
+	return s.clickHandler
+}
+
 func (s *SystemTray) OnClick(handler func()) *SystemTray {
+	s.clickHandlerLock.Lock()
 	s.clickHandler = handler
+	s.clickHandlerLock.Unlock()
+	// Linux tells the desktop whether a click opens the menu instead. OnClick
+	// does not wait for that, so a service can call it while it shuts down.
+	if impl, ok := s.impl.(interface{ clickHandlerChanged() }); ok {
+		InvokeAsync(impl.clickHandlerChanged)
+	}
 	return s
 }
 
@@ -397,11 +430,12 @@ func (s *SystemTray) WindowDebounce(debounce time.Duration) *SystemTray {
 }
 
 func (s *SystemTray) OpenMenu() {
-	if s.menu == nil {
-		return
-	}
 	if s.impl == nil {
 		return
 	}
-	InvokeSync(s.impl.openMenu)
+	InvokeSync(func() {
+		if s.menu != nil {
+			s.impl.openMenu()
+		}
+	})
 }

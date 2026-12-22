@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -162,7 +163,7 @@ func (p *Provider) Check(ctx context.Context, req updater.CheckRequest) (*update
 
 	// Stash the download URL on Metadata so Download can find it without
 	// re-querying the API.
-	out.Metadata["github.asset.url"] = picked.BrowserDownloadURL
+	out.Metadata["github.asset.url"] = picked.URL
 
 	// Optional verification via a sibling checksum asset.
 	if p.cfg.ChecksumAsset != "" {
@@ -196,8 +197,8 @@ func (p *Provider) Download(ctx context.Context, rel *updater.Release, dst io.Wr
 	if err != nil {
 		return err
 	}
-	// browser_download_url returns 302 → a presigned URL. The redirect
-	// chain may go to a different host; we strip Authorization on the hop.
+
+	// The redirect chain may go to a different host; we strip Authorization on the hop.
 	req.Header.Set("Accept", "application/octet-stream")
 	p.setAuth(req)
 
@@ -247,8 +248,16 @@ func (p *Provider) followAndStrip(req *http.Request) (*http.Response, error) {
 	client := *p.client
 	prev := client.CheckRedirect
 	client.CheckRedirect = func(r *http.Request, via []*http.Request) error {
-		if len(via) > 0 && !strings.EqualFold(via[len(via)-1].URL.Host, r.URL.Host) {
-			r.Header.Del("Authorization")
+		if len(via) > 0 {
+			// Compare with the first request, not the previous hop: the
+			// client copies its headers afresh onto every redirect.
+			first := via[0].URL
+			crossHost := !strings.EqualFold(first.Host, r.URL.Host)
+			downgrade := strings.EqualFold(r.URL.Scheme, "http") &&
+				slices.ContainsFunc(via, func(hop *http.Request) bool { return strings.EqualFold(hop.URL.Scheme, "https") })
+			if crossHost || downgrade {
+				r.Header.Del("Authorization")
+			}
 		}
 		if prev != nil {
 			return prev(r, via)
@@ -323,7 +332,7 @@ func (p *Provider) fetchChecksumFor(ctx context.Context, assets []apiAsset, side
 	if idx < 0 {
 		return nil, nil
 	}
-	urlStr := assets[idx].BrowserDownloadURL
+	urlStr := assets[idx].URL
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, urlStr, nil)
 	if err != nil {
 		return nil, err
@@ -471,7 +480,7 @@ func asReleaseAssets(in []apiAsset) []ReleaseAsset {
 			Name:        a.Name,
 			ContentType: a.ContentType,
 			Size:        a.Size,
-			URL:         a.BrowserDownloadURL,
+			URL:         a.URL,
 		}
 	}
 	return out
@@ -491,9 +500,9 @@ type apiRelease struct {
 }
 
 type apiAsset struct {
-	ID                 int64  `json:"id"`
-	Name               string `json:"name"`
-	ContentType        string `json:"content_type"`
-	Size               int64  `json:"size"`
-	BrowserDownloadURL string `json:"browser_download_url"`
+	ID          int64  `json:"id"`
+	Name        string `json:"name"`
+	ContentType string `json:"content_type"`
+	Size        int64  `json:"size"`
+	URL         string `json:"url"`
 }

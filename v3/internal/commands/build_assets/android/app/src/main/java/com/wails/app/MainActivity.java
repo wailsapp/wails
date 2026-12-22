@@ -22,6 +22,10 @@ import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.util.Base64;
 import android.util.Log;
+import android.webkit.ConsoleMessage;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebChromeClient.FileChooserParams;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -32,6 +36,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewAssetLoader;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
 
 import org.json.JSONObject;
 
@@ -56,18 +62,26 @@ public class MainActivity extends AppCompatActivity {
     private static final int FILE_PICKER_REQUEST = 7001;
 
     private WebView webView;
+    private Uri devServer;
     private WailsBridge bridge;
     // Battery: system-event receivers are registered only while the activity is
     // in the foreground (onStart) and torn down in onStop, so background battery/
     // network/screen broadcasts don't wake the app.
     private boolean systemReceiversRegistered = false;
     private WebViewAssetLoader assetLoader;
+    // Runtime core to run on page load when DOCUMENT_START_SCRIPT is not supported
+    private String fallbackRuntimeScript;
 
     // The Go-side dialog ID of the in-flight file picker (-1 when idle)
     private int pendingFilePickerCallbackID = -1;
     private static final int PHOTO_CAPTURE_REQUEST = 7002;
     private static final int VIDEO_CAPTURE_REQUEST = 7003;
     private static final int CAMERA_PERMISSION_REQUEST = 7010;
+
+    // In-flight callback for an HTML <input type="file"> chooser opened by the
+    // WebView's WebChromeClient (null when idle).
+    private static final int WEBVIEW_FILE_CHOOSER_REQUEST = 7004;
+    private ValueCallback<Uri[]> webViewFileChooserCallback;
     private File pendingCaptureFile;
     private boolean pendingCaptureIsVideo;
 
@@ -85,6 +99,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        String devURL = WailsBridge.devServerURL(this);
+        if (devURL != null) devServer = Uri.parse(devURL);
+
         // Initialize the native Go library
         bridge = new WailsBridge(this);
         bridge.initialize();
@@ -100,6 +117,18 @@ public class MainActivity extends AppCompatActivity {
     private void setupWebView() {
         webView = findViewById(R.id.webview);
         bridge.setWebView(webView);
+
+        // Inject the runtime core (window._wails.environment etc.) before page
+        // scripts run, as the desktop backends do.
+        String runtimeScript = bridge.getRuntimeScript();
+        if (runtimeScript != null) {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                WebViewCompat.addDocumentStartJavaScript(webView, runtimeScript,
+                        java.util.Collections.singleton("*"));
+            } else {
+                fallbackRuntimeScript = runtimeScript;
+            }
+        }
 
         // Configure WebView settings
         WebSettings settings = webView.getSettings();
@@ -129,7 +158,9 @@ public class MainActivity extends AppCompatActivity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 // Handle wails.localhost requests
                 if (request.getUrl().getHost() != null &&
-                        request.getUrl().getHost().equals(WAILS_HOST)) {
+                        (request.getUrl().getHost().equals(WAILS_HOST) ||
+                         (devServer != null && request.getUrl().getScheme().equals(devServer.getScheme()) &&
+                          request.getUrl().getAuthority().equals(devServer.getAuthority())))) {
 
                     // For wails API calls (runtime, capabilities, etc.) pass the
                     // full URL including the query string, because
@@ -151,11 +182,25 @@ public class MainActivity extends AppCompatActivity {
                             headers.put("Cache-Control", "no-cache");
                             headers.put("Content-Type", "application/json");
 
+                            // Detect error envelopes: if the body starts with
+                            // {"ok":false, return HTTP 500 so the fallback
+                            // transport's fetch() rejects the promise.
+                            int status = 200;
+                            String reason = "OK";
+                            if (data.length > 12) {
+                                String prefix = new String(data, 0, Math.min(data.length, 20),
+                                        java.nio.charset.StandardCharsets.UTF_8);
+                                if (prefix.contains("\"ok\":false")) {
+                                    status = 500;
+                                    reason = "Internal Error";
+                                }
+                            }
+
                             return new WebResourceResponse(
                                 "application/json",
                                 "UTF-8",
-                                200,
-                                "OK",
+                                status,
+                                reason,
                                 headers,
                                 inputStream
                             );
@@ -177,6 +222,11 @@ public class MainActivity extends AppCompatActivity {
                         return serveCaptureFile(path.substring("/__capture__/".length()), request);
                     }
 
+                    // Vite serves its own HTTP headers and WebSocket endpoint.
+                    if (devServer != null && !request.getUrl().getHost().equals(WAILS_HOST)) {
+                        return super.shouldInterceptRequest(view, request);
+                    }
+
                     // For regular assets, use the asset loader
                     return assetLoader.shouldInterceptRequest(request.getUrl());
                 }
@@ -188,6 +238,9 @@ public class MainActivity extends AppCompatActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 if (DEBUG) Log.d(TAG, "Page loaded: " + url);
+                if (fallbackRuntimeScript != null) {
+                    view.evaluateJavascript(fallbackRuntimeScript, null);
+                }
                 bridge.onPageFinished(url);
                 // Now that JS listeners are mounted, push a snapshot of the
                 // current battery / network / theme so the UI starts populated.
@@ -197,10 +250,49 @@ public class MainActivity extends AppCompatActivity {
 
         // Add JavaScript interface for Go communication
         webView.addJavascriptInterface(new WailsJSBridge(bridge, webView), "wails");
+
+        // A WebChromeClient is required for HTML <input type="file"> elements to
+        // work; without onShowFileChooser the WebView silently ignores clicks on
+        // file inputs. It also forwards JS console messages to logcat for
+        // debugging. Note: in-page permission prompts (geolocation, getUserMedia)
+        // require an onPermissionRequest override which is not provided here;
+        // those requests will be denied by the default implementation until a
+        // scoped permissions handler is added.
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage msg) {
+                if (DEBUG) {
+                    Log.d(TAG, "[WebView] " + msg.messageLevel() + ": " + msg.message()
+                            + " (" + msg.sourceId() + ":" + msg.lineNumber() + ")");
+                }
+                return true;
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView view,
+                                             ValueCallback<Uri[]> filePathCallback,
+                                             FileChooserParams fileChooserParams) {
+                // Cancel any previous, still-pending chooser before starting a new one.
+                if (webViewFileChooserCallback != null) {
+                    webViewFileChooserCallback.onReceiveValue(null);
+                }
+                webViewFileChooserCallback = filePathCallback;
+
+                Intent intent = fileChooserParams.createIntent();
+                try {
+                    startActivityForResult(intent, WEBVIEW_FILE_CHOOSER_REQUEST);
+                } catch (android.content.ActivityNotFoundException e) {
+                    webViewFileChooserCallback = null;
+                    filePathCallback.onReceiveValue(null);
+                    return false;
+                }
+                return true;
+            }
+        });
     }
 
     private void loadApplication() {
-        String url = WAILS_SCHEME + "://" + WAILS_HOST + "/";
+        String url = devServer != null ? devServer.toString() + "/" : WAILS_SCHEME + "://" + WAILS_HOST + "/";
         if (DEBUG) Log.d(TAG, "Loading URL: " + url);
         webView.loadUrl(url);
     }
@@ -451,6 +543,41 @@ public class MainActivity extends AppCompatActivity {
             handleCaptureResult(resultCode, data);
             return;
         }
+        if (requestCode == WEBVIEW_FILE_CHOOSER_REQUEST) {
+            if (webViewFileChooserCallback == null) {
+                return;
+            }
+            Uri[] results = null;
+            if (resultCode == RESULT_OK && data != null) {
+                if (data.getClipData() != null) {
+                    // Multiple selection (<input type="file" multiple>) is
+                    // returned as ClipData. FileChooserParams.parseResult only
+                    // reads getData(), so it would drop all but one (and return
+                    // null when getData() is empty) — read every item explicitly.
+                    int count = data.getClipData().getItemCount();
+                    java.util.List<Uri> validated = new java.util.ArrayList<>(count);
+                    for (int i = 0; i < count; i++) {
+                        Uri uri = data.getClipData().getItemAt(i).getUri();
+                        if (isFileChooserUriSafe(uri)) validated.add(uri);
+                    }
+                    if (!validated.isEmpty()) {
+                        results = validated.toArray(new Uri[0]);
+                    }
+                } else if (data.getData() != null) {
+                    Uri uri = data.getData();
+                    if (isFileChooserUriSafe(uri)) {
+                        results = new Uri[]{ uri };
+                    }
+                }
+            }
+            if (results == null) {
+                // Fallback for pickers that report the result differently.
+                results = FileChooserParams.parseResult(resultCode, data);
+            }
+            webViewFileChooserCallback.onReceiveValue(results);
+            webViewFileChooserCallback = null;
+            return;
+        }
         if (requestCode != FILE_PICKER_REQUEST) {
             return;
         }
@@ -481,6 +608,23 @@ public class MainActivity extends AppCompatActivity {
             }
             bridge.filePickerDone(callbackID);
         }).start();
+    }
+
+    /**
+     * Validate that a file-chooser URI is safe to pass to the WebView.
+     * Rejects file:// URIs pointing at the app's own private data (a malicious
+     * third-party picker could return such URIs to exfiltrate sensitive files).
+     * Only content:// URIs (the standard document-picker output) are accepted.
+     */
+    private boolean isFileChooserUriSafe(Uri uri) {
+        if (uri == null) return false;
+        String scheme = uri.getScheme();
+        // content:// URIs are the standard, safe output of document pickers.
+        if ("content".equals(scheme)) return true;
+        // Reject file:// URIs — they can point at app-private data.
+        // Also reject anything else (null scheme, unknown schemes).
+        if (DEBUG) Log.w(TAG, "Rejected unsafe file-chooser URI: " + uri);
+        return false;
     }
 
     /**

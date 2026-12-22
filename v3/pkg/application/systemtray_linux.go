@@ -202,6 +202,20 @@ func (s *linuxSystemTray) processMenu(menu *Menu, parentId int32) {
 	}
 }
 
+var trayErrorLock sync.Mutex
+
+// reportTrayError does not wait for the application's error handler: the caller
+// holds itemMapLock, and the handler can call a method that takes it. The
+// handler gets one tray error at a time.
+func reportTrayError(message string, args ...any) {
+	go func() {
+		defer handlePanic()
+		trayErrorLock.Lock()
+		defer trayErrorLock.Unlock()
+		globalApplication.error(message, args...)
+	}()
+}
+
 // refreshLocked bumps the menu revision and emits the dbusmenu LayoutUpdated
 // signal. The caller must hold itemMapLock for writing: this guarantees that
 // (a) the (layout, revision) pair observed by GetLayout under RLock is always
@@ -215,7 +229,7 @@ func (s *linuxSystemTray) refreshLocked() {
 	}
 	if err := s.menuProps.Set("com.canonical.dbusmenu", "Version",
 		dbus.MakeVariant(v)); err != nil {
-		globalApplication.error("systray error: failed to update menu version: %w", err)
+		reportTrayError("systray error: failed to update menu version: %w", err)
 		return
 	}
 	if err := menu.Emit(s.conn, &menu.Dbusmenu_LayoutUpdatedSignal{
@@ -224,7 +238,7 @@ func (s *linuxSystemTray) refreshLocked() {
 			Revision: v,
 		},
 	}); err != nil {
-		globalApplication.error("systray error: failed to emit layout updated signal: %w", err)
+		reportTrayError("systray error: failed to emit layout updated signal: %w", err)
 	}
 }
 
@@ -245,7 +259,32 @@ func (s *linuxSystemTray) setMenu(menu *Menu) {
 		s.processMenu(menu, 0)
 	}
 	s.menu = menu
+	s.publishItemIsMenuLocked()
 	s.refreshLocked()
+}
+
+// refreshSystemTrayMenus rebuilds the dbusmenu layout of every tray showing
+// menu. That layout is built from the Menu by setMenu, separately from the
+// native menu Menu.Update rebuilds, so without this a tray never shows changes
+// made with Menu.Update.
+func refreshSystemTrayMenus(menu *Menu) {
+	app := globalApplication
+	if app == nil {
+		return
+	}
+	InvokeSync(func() {
+		app.systemTraysLock.Lock()
+		var trays []*linuxSystemTray
+		for _, tray := range app.systemTrays {
+			if impl, ok := tray.impl.(*linuxSystemTray); ok && tray.menu == menu {
+				trays = append(trays, impl)
+			}
+		}
+		app.systemTraysLock.Unlock()
+		for _, tray := range trays {
+			tray.setMenu(menu)
+		}
+	})
 }
 
 func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
@@ -449,8 +488,24 @@ func (s *linuxSystemTray) run() {
 	s.setMenu(s.menu)
 }
 
-func (s *linuxSystemTray) setTooltip(_ string) {
-	// TBD
+func (s *linuxSystemTray) setTooltip(text string) {
+	s.tooltip = text
+	s.updateToolTip()
+}
+
+// updateToolTip republishes the ToolTip property. Its title is the item's name
+// and its description is what SetTooltip was given, which is the line a desktop
+// shows under the name on hover. The property is declared with prop.EmitTrue,
+// so setting it is what tells the host to re-read it.
+func (s *linuxSystemTray) updateToolTip() {
+	if s.props == nil {
+		return
+	}
+
+	if err := s.props.Set("org.kde.StatusNotifierItem", "ToolTip",
+		dbus.MakeVariant(tooltip{V2: s.label, V3: s.tooltip})); err != nil {
+		globalApplication.error("systray error: failed to set ToolTip prop: %w", err)
+	}
 }
 
 func (s *linuxSystemTray) setIcon(icon []byte) {
@@ -521,6 +576,9 @@ func (s *linuxSystemTray) setLabel(label string) {
 		return
 	}
 
+	// The tooltip repeats the name as its title, so it follows the label.
+	s.updateToolTip()
+
 	if s.conn == nil {
 		return
 	}
@@ -532,10 +590,12 @@ func (s *linuxSystemTray) setLabel(label string) {
 		globalApplication.error("systray error: failed to emit new title signal: %w", err)
 		return
 	}
-
 }
 
 func (s *linuxSystemTray) destroy() {
+	// Under the lock, so ItemIsMenu is not published after this returns.
+	s.itemMapLock.Lock()
+	defer s.itemMapLock.Unlock()
 	close(s.quitChan)
 }
 
@@ -617,7 +677,7 @@ func (s *linuxSystemTray) createPropSpec() map[string]map[string]*prop.Prop {
 			Callback: nil,
 		},
 		"ItemIsMenu": {
-			Value:    false,
+			Value:    s.itemIsMenu(),
 			Writable: false,
 			Emit:     prop.EmitTrue,
 			Callback: nil,
@@ -642,18 +702,54 @@ func (s *linuxSystemTray) createPropSpec() map[string]map[string]*prop.Prop {
 		}
 	}
 
-	if s.menu != nil {
-		props["Menu"] = &prop.Prop{
-			Value:    dbus.ObjectPath(menuPath),
-			Writable: true,
-			Emit:     prop.EmitTrue,
-			Callback: nil,
-		}
+	// The dbusmenu object is exported at menuPath whether or not a menu is set yet. A tray created after
+	// the app runs registers before SetMenu, and hosts such as GNOME's AppIndicator extension drop an
+	// item whose Menu property is missing.
+	props["Menu"] = &prop.Prop{
+		Value:    dbus.ObjectPath(menuPath),
+		Writable: true,
+		Emit:     prop.EmitTrue,
+		Callback: nil,
 	}
 
 	return map[string]map[string]*prop.Prop{
 		"org.kde.StatusNotifierItem": props,
 	}
+}
+
+// itemIsMenu tells the host to open the menu on a primary click. This is
+// true only when there is a menu and no click handler, so Activate has
+// nothing to do.
+func (s *linuxSystemTray) itemIsMenu() bool {
+	return s.menu != nil && s.parent != nil && s.parent.currentClickHandler() == nil
+}
+
+// publishItemIsMenuLocked tells the host when a menu or a click handler is
+// set or removed. The property is read-only for the host, and Set honours that
+// for this process too, so it takes SetMust. That panics if the signal cannot be
+// sent, which must not end the application. The caller holds itemMapLock.
+func (s *linuxSystemTray) publishItemIsMenuLocked() {
+	if s.props == nil || s.conn == nil || !s.conn.Connected() {
+		return
+	}
+	select {
+	case <-s.quitChan: // destroyed: a new tray can use the same path now
+		return
+	default:
+	}
+	defer func() {
+		if err := recover(); err != nil {
+			reportTrayError("systray error: failed to update ItemIsMenu: %v", err)
+		}
+	}()
+	s.props.SetMust("org.kde.StatusNotifierItem", "ItemIsMenu", s.itemIsMenu())
+}
+
+// clickHandlerChanged is called by OnClick.
+func (s *linuxSystemTray) clickHandlerChanged() {
+	s.itemMapLock.Lock()
+	defer s.itemMapLock.Unlock()
+	s.publishItemIsMenuLocked()
 }
 
 func (s *linuxSystemTray) register() bool {
@@ -718,9 +814,11 @@ func (s *linuxSystemTray) Event(id int32, eventID string, data dbus.Variant, tim
 			gtkDispatch(item.menuItem.handleClick)
 		}
 	case "opened":
-		if s.parent.clickHandler != nil {
-			s.parent.clickHandler()
-		}
+		// Not the click handler: "opened" says the host is about to show the
+		// context menu. With a click handler ItemIsMenu is false, so
+		// a primary click arrives as Activate and is handled there — firing the
+		// click handler here as well makes every right-click do whatever a
+		// left-click does, on top of opening the menu.
 		if s.parent.onMenuOpen != nil {
 			s.parent.onMenuOpen()
 		}
@@ -823,8 +921,8 @@ func (s *linuxSystemTray) Activate(x int32, y int32) (err *dbus.Error) {
 	s.lastClickX = int(x)
 	s.lastClickY = int(y)
 	globalApplication.debug("systray Activate called", "x", x, "y", y)
-	if s.parent.clickHandler != nil {
-		s.parent.clickHandler()
+	if handler := s.parent.currentClickHandler(); handler != nil {
+		handler()
 	}
 	return
 }

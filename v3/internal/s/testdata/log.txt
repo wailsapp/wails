@@ -1,0 +1,28 @@
+MKDIR d/e (perms: -rwxr-xr-x)
+MKDIR m (perms: -rwx------)
+SAVESTRING d/a
+SAVEBYTES d/e/b
+LOADSTRING d/a
+REPLACEALL d/a (map[world:there])
+LOADSTRING d/a
+SAVESTRING d/a
+LOADBYTES d/a
+TOUCH t
+EXISTS t -> true
+EXISTS missing -> false
+RENAME t -> t2
+MOVE t2 -> m/t2
+RM m/t2
+TOUCH x
+DELETE x
+CWD $WD
+DELETE x
+CWD $WD
+TOUCH y
+DELETE y
+CWD $WD
+CONTAINS b in abc: true
+CONTAINS zzz in a list that is longer than thi...: false
+CHMOD d/a -rw-------
+RMDIR n
+EXISTS n -> false

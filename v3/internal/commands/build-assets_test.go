@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -373,38 +374,38 @@ func TestCFBundleIconNameDetection(t *testing.T) {
 	defer os.RemoveAll(tempDir)
 
 	tests := []struct {
-		name                string
-		createAssetsCar     bool
-		configIconName      string
-		expectedIconName    string
+		name                  string
+		createAssetsCar       bool
+		configIconName        string
+		expectedIconName      string
 		expectIconNameInPlist bool
 	}{
 		{
-			name:                "Assets.car exists, no config - should default to appicon",
-			createAssetsCar:     true,
-			configIconName:      "",
-			expectedIconName:    "appicon",
+			name:                  "Assets.car exists, no config - should default to appicon",
+			createAssetsCar:       true,
+			configIconName:        "",
+			expectedIconName:      "appicon",
 			expectIconNameInPlist: true,
 		},
 		{
-			name:                "Assets.car exists, config set - should use config",
-			createAssetsCar:     true,
-			configIconName:      "custom-icon",
-			expectedIconName:    "custom-icon",
+			name:                  "Assets.car exists, config set - should use config",
+			createAssetsCar:       true,
+			configIconName:        "custom-icon",
+			expectedIconName:      "custom-icon",
 			expectIconNameInPlist: true,
 		},
 		{
-			name:                "No Assets.car, no config - should not set",
-			createAssetsCar:     false,
-			configIconName:      "",
-			expectedIconName:    "",
+			name:                  "No Assets.car, no config - should not set",
+			createAssetsCar:       false,
+			configIconName:        "",
+			expectedIconName:      "",
 			expectIconNameInPlist: false,
 		},
 		{
-			name:                "No Assets.car, config set - should use config",
-			createAssetsCar:     false,
-			configIconName:      "config-icon",
-			expectedIconName:    "config-icon",
+			name:                  "No Assets.car, config set - should use config",
+			createAssetsCar:       false,
+			configIconName:        "config-icon",
+			expectedIconName:      "config-icon",
 			expectIconNameInPlist: true,
 		},
 	}
@@ -469,14 +470,14 @@ func TestCFBundleIconNameDetection(t *testing.T) {
 
 			options := &UpdateBuildAssetsOptions{
 				Dir:               buildDir,
-				Name:               "TestApp",
-				ProductName:        "Test App",
-				ProductVersion:     "1.0.0",
-				ProductCompany:     "Test Company",
-				ProductIdentifier:  "com.test.app",
-				CFBundleIconName:   tt.configIconName,
-				Config:             configFile,
-				Silent:             true,
+				Name:              "TestApp",
+				ProductName:       "Test App",
+				ProductVersion:    "1.0.0",
+				ProductCompany:    "Test Company",
+				ProductIdentifier: "com.test.app",
+				CFBundleIconName:  tt.configIconName,
+				Config:            configFile,
+				Silent:            true,
 			}
 
 			err = UpdateBuildAssets(options)
@@ -848,7 +849,7 @@ func TestPreserveOriginallyEmptyContainers(t *testing.T) {
 			name: "map with mixed content keeps real values and drops templates",
 			input: map[string]any{
 				"MixedMap": map[string]any{
-					"RealKey":    "RealValue",
+					"RealKey":     "RealValue",
 					"TemplateKey": "{{.Ext}}",
 				},
 			},
@@ -879,13 +880,13 @@ func TestPreserveOriginallyEmptyContainers(t *testing.T) {
 			name: "nested originally empty containers are preserved",
 			input: map[string]any{
 				"Outer": map[string]any{
-					"InnerMap":  map[string]any{},
+					"InnerMap":   map[string]any{},
 					"InnerArray": []any{},
 				},
 			},
 			expected: map[string]any{
 				"Outer": map[string]any{
-					"InnerMap":  map[string]any{},
+					"InnerMap":   map[string]any{},
 					"InnerArray": []any{},
 				},
 			},
@@ -924,5 +925,158 @@ func TestPreserveOriginallyEmptyContainers(t *testing.T) {
 				t.Errorf("sanitizePlistDict() got\n%v\nexpected\n%v", result, tt.expected)
 			}
 		})
+	}
+}
+
+// TestWindowsInfoJSONLanguage verifies that the rendered Windows info.json
+// uses language code 0409 (en-US) so Explorer shows version details.
+// See: https://github.com/wailsapp/wails/issues/6210
+func TestWindowsInfoJSONLanguage(t *testing.T) {
+	dir := t.TempDir()
+
+	err := GenerateBuildAssets(&BuildAssetsOptions{
+		Dir:                filepath.Join(dir, "build"),
+		Name:               "InfoJSONLangApp",
+		ProductName:        "InfoJSONLangApp",
+		ProductDescription: "A test application",
+		ProductVersion:     "1.0.0",
+		ProductCompany:     "Test Company",
+		ProductCopyright:   "© 2024 Test Company",
+		ProductComments:    "Test comments",
+		Silent:             true,
+	})
+	if err != nil {
+		t.Fatalf("GenerateBuildAssets failed: %v", err)
+	}
+
+	content, err := os.ReadFile(filepath.Join(dir, "build", "windows", "info.json"))
+	if err != nil {
+		t.Fatalf("Failed to read rendered windows/info.json: %v", err)
+	}
+
+	var rendered struct {
+		Info map[string]map[string]string `json:"info"`
+	}
+	if err := json.Unmarshal(content, &rendered); err != nil {
+		t.Fatalf("Failed to parse rendered windows/info.json: %v", err)
+	}
+
+	if len(rendered.Info) != 1 {
+		t.Fatalf("Expected info to have exactly 1 language entry, got %d", len(rendered.Info))
+	}
+	if _, ok := rendered.Info["0409"]; !ok {
+		t.Errorf("Expected info to contain language key \"0409\"")
+	}
+	if _, ok := rendered.Info["0000"]; ok {
+		t.Errorf("Rendered info.json must not contain language key \"0000\" - Explorer hides version details for the neutral language")
+	}
+}
+
+// An update must not lose a plist file of the user.
+func TestUpdateBuildAssetsKeepsPlistFiles(t *testing.T) {
+	update := func(dir string) error {
+		return UpdateBuildAssets(&UpdateBuildAssetsOptions{Dir: dir, Name: "Plist", ProductVersion: "1.2.3", Silent: true})
+	}
+	dir := t.TempDir()
+	if err := update(dir); err != nil {
+		t.Fatal(err)
+	}
+	info := filepath.Join(dir, "darwin", "Info.plist")
+	// Files that the templates do not have. They need not have a dictionary.
+	want := map[string]string{
+		filepath.Join(dir, "ios", "GoogleService-Info.plist"): `<?xml version="1.0"?><plist version="1.0"><dict><key>API</key><string>{{.Key}}</string></dict></plist>`,
+		filepath.Join(dir, "darwin", "list.plist"):            `<plist version="1.0"><array><string>a</string></array></plist>`,
+		info + ".bak": "from an earlier update",
+	}
+	write := func(path, content string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	check := func() {
+		t.Helper()
+		for path, content := range want {
+			got, err := os.ReadFile(path)
+			if err != nil || string(got) != content {
+				t.Errorf("%s: got %q, %v", path, got, err)
+			}
+		}
+	}
+	for path, content := range want {
+		write(path, content)
+	}
+	if err := update(dir); err != nil {
+		t.Fatal(err)
+	}
+	check()
+
+	// If a file cannot be merged, no file changes, also after a retry.
+	dev := filepath.Join(dir, "darwin", "Info.dev.plist")
+	want[dev] = `<plist version="1.0"><dict><key>Mine</key><string>yes</string></dict></plist>`
+	want[info] = "<plist><dict>"
+	write(dev, want[dev])
+	write(info, want[info])
+	for range 2 {
+		if err := update(dir); err == nil || !strings.Contains(err.Error(), info) {
+			t.Errorf("error %v does not name %s", err, info)
+		}
+		check()
+	}
+
+	// The repaired file is merged as before.
+	write(info, want[dev])
+	delete(want, info)
+	delete(want, dev)
+	if err := update(dir); err != nil {
+		t.Fatal(err)
+	}
+	check()
+	for _, path := range []string{info, dev} {
+		got, err := os.ReadFile(path)
+		if err != nil || !strings.Contains(string(got), "<key>Mine</key>") || !strings.Contains(string(got), "1.2.3") {
+			t.Errorf("%s: got %q, %v", path, got, err)
+		}
+	}
+
+	// A link is replaced. The file that it points to does not change.
+	linked := filepath.Join(t.TempDir(), "other.plist")
+	want[linked] = `<plist version="1.0"><dict><key>Mine</key><string>yes</string></dict></plist>`
+	write(linked, want[linked])
+	if err := os.Remove(info); err != nil {
+		t.Fatal(err)
+	}
+	if os.Symlink(linked, info) == nil {
+		if err := update(dir); err != nil {
+			t.Fatal(err)
+		}
+		check()
+		got, err := os.ReadFile(info)
+		if err != nil || !strings.Contains(string(got), "<key>Mine</key>") || !strings.Contains(string(got), "1.2.3") {
+			t.Errorf("%s: got %q, %v", info, got, err)
+		}
+	}
+
+	// The new file has the mode of the old one, and no temporary file stays.
+	for _, mode := range []os.FileMode{0o600, 0o444} {
+		if err := os.Chmod(dev, mode); err != nil {
+			t.Fatal(err)
+		}
+		before, err := os.Stat(dev)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := update(dir); err != nil {
+			t.Fatal(err)
+		}
+		if after, err := os.Stat(dev); err != nil || after.Mode() != before.Mode() {
+			t.Errorf("%s: does not keep the mode %v: %v", dev, before.Mode(), err)
+		}
+	}
+	if left, _ := filepath.Glob(filepath.Join(dir, "*", ".update-*")); len(left) != 0 {
+		t.Errorf("temporary files stay: %v", left)
 	}
 }

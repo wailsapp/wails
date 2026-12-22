@@ -1,4 +1,4 @@
-//go:build ios
+//go:build ios && !server
 #import "webview_window_ios.h"
 #import "application_ios.h"
 #import "application_ios_delegate.h"
@@ -123,21 +123,22 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
     return self;
 }
 - (void)userContentController:(WKUserContentController *)userContentController didReceiveScriptMessage:(WKScriptMessage *)message {
+    bool isMainFrame = message.frameInfo.isMainFrame;
     // Support both plain string messages and structured objects
     if ([message.body isKindOfClass:[NSString class]]) {
         NSString *msg = (NSString *)message.body;
-        HandleJSMessage(self.windowID, (char *)[msg UTF8String]);
+        HandleJSMessage(self.windowID, (char *)[msg UTF8String], isMainFrame);
         return;
     }
     NSError *error = nil;
     NSData *jsonData = [NSJSONSerialization dataWithJSONObject:message.body options:0 error:&error];
     if (!error && jsonData) {
         NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-        HandleJSMessage(self.windowID, (char *)[jsonString UTF8String]);
+        HandleJSMessage(self.windowID, (char *)[jsonString UTF8String], isMainFrame);
     } else {
         // Fallback: attempt to stringify non-serializable payloads
         NSString *desc = [NSString stringWithFormat:@"%@", message.body];
-        HandleJSMessage(self.windowID, (char *)[desc UTF8String]);
+        HandleJSMessage(self.windowID, (char *)[desc UTF8String], isMainFrame);
     }
 }
 @end
@@ -222,14 +223,17 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
     sv.showsHorizontalScrollIndicator = indicatorsDisabled ? NO : YES;
     sv.contentInset = UIEdgeInsetsZero;
     sv.scrollIndicatorInsets = UIEdgeInsetsZero;
-    if (@available(iOS 11.0, *)) {
-        sv.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
-    }
+    // Leave contentInsetAdjustmentBehavior alone: WebKit then follows the page's
+    // viewport-fit. The page stays in the safe area, or fills the web view with
+    // viewport-fit=cover.
     // Inspector
     BOOL inspectorOn = ios_is_inspectable_disabled() ? NO : YES;
+#if defined(__IPHONE_16_4) && __IPHONE_OS_VERSION_MAX_ALLOWED >= 160400
     if (@available(iOS 16.4, *)) {
         self.webView.inspectable = inspectorOn;
-    } else {
+    } else
+#endif
+    {
         @try { [self.webView setValue:@(inspectorOn) forKey:@"inspectable"]; } @catch (__unused NSException *e) {}
     }
     [self.view addSubview:self.webView];
@@ -255,22 +259,21 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
 }
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    // Layout webView and optional tabBar respecting safe area
+    // The webView goes to the edges of the screen; see viewport-fit in viewDidLoad.
+    // Only the optional tabBar takes space from it.
     UIEdgeInsets safe = UIEdgeInsetsZero;
     if (@available(iOS 11.0, *)) {
         safe = self.view.safeAreaInsets;
     }
     CGFloat width = self.view.bounds.size.width;
     CGFloat height = self.view.bounds.size.height;
-    CGFloat tabH = 0;
+    CGFloat webHeight = height;
     if (self.tabBar && !self.tabBar.isHidden) {
         CGSize size = [self.tabBar sizeThatFits:CGSizeMake(width, CGFLOAT_MAX)];
-        tabH = size.height;
-        self.tabBar.frame = CGRectMake(0, height - safe.bottom - tabH, width, tabH);
+        webHeight = height - safe.bottom - size.height;
+        self.tabBar.frame = CGRectMake(0, webHeight, width, size.height);
     }
-    CGFloat webTop = safe.top;
-    CGFloat webBottom = safe.bottom + tabH;
-    self.webView.frame = UIEdgeInsetsInsetRect(self.view.bounds, UIEdgeInsetsMake(webTop, safe.left, webBottom, safe.right));
+    self.webView.frame = CGRectMake(0, 0, width, webHeight);
 }
 // Orientation lock and status-bar appearance are driven by global state set
 // from Go (see mobile_features_ios.m). These overrides feed UIKit the current
@@ -503,6 +506,17 @@ void ios_window_set_html(void* viewController, const char* html) {
     NSString *htmlString = [NSString stringWithUTF8String:html];
     dispatch_async(dispatch_get_main_queue(), ^{
         [vc.webView loadHTMLString:htmlString baseURL:[NSURL URLWithString:@"wails://localhost/"]];
+    });
+}
+// Inject a script at document start for every later navigation (runtime core)
+void ios_window_add_runtime_script(void* viewController, const char* js) {
+    if (!viewController || !js) return;
+    WailsViewController *vc = (__bridge WailsViewController *)viewController;
+    NSString *jsString = [NSString stringWithUTF8String:js];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        WKUserScript *script = [[WKUserScript alloc] initWithSource:jsString
+            injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:YES];
+        [vc.webView.configuration.userContentController addUserScript:script];
     });
 }
 unsigned int ios_window_get_id(void* viewController) {

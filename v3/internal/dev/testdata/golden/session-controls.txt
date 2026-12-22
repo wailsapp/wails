@@ -1,0 +1,71 @@
+Getwd#1
+Load#1
+Target#1
+CheckPort#1
+port 127.0.0.1:9245
+Build#1
+url http://127.0.0.1:9245 forced=false generation=0
+StartFrontend#1
+WaitFrontendReady#1
+  event g0 frontend/ready "Frontend process started at http://127.0.0.1:9245"
+BinaryPath#1
+StartApp#1
+args []
+WaitReady#1
+StartWatches#1
+  event g0 backend/ready "Backend built and started"
+  event g0 session/controls "Controls (press Enter): r rebuild/restart, b bindings, f frontend restart, c clear, q quit, h help"
+  event g1 build/started "Rebuilding"
+Load#2
+Build#2
+url http://127.0.0.1:9245 forced=true generation=1
+BackendChanged#1
+BinaryPath#2
+StartApp#2
+args []
+WaitReady#2
+stop app of StartApp#1
+discard app of StartApp#1
+  event g1 session/updated "Backend rebuilt and restarted"
+  event g2 build/started "Rebuilding"
+Load#3
+GenerateBindings#1
+Build#3
+url http://127.0.0.1:9245 forced=false generation=2
+BackendChanged#2
+BinaryPath#3
+StartApp#3
+args []
+WaitReady#3
+stop app of StartApp#2
+discard app of StartApp#2
+  event g2 session/updated "Backend rebuilt and restarted"
+  event g3 build/started "Rebuilding"
+Load#4
+Build#4
+url http://127.0.0.1:9245 forced=true generation=3
+BackendChanged#3
+BinaryPath#4
+StartApp#4
+args []
+WaitReady#4
+stop app of StartApp#3
+discard app of StartApp#3
+  event g3 session/updated "Backend restarted with updated arguments"
+  event g4 build/started "Rebuilding"
+Load#5
+GenerateBindings#2
+Build#5
+url http://127.0.0.1:9245 forced=false generation=4
+BackendChanged#4
+  event g4 session/updated "Build is current; backend unchanged"
+stop frontend of StartFrontend#1
+StartFrontend#2
+WaitFrontendReady#2
+  event g0 session/controls "Controls (press Enter): r rebuild/restart, b bindings, f frontend restart, c clear, q quit, h help"
+  event g0 session/controls "Controls (press Enter): r rebuild/restart, b bindings, f frontend restart, c clear, q quit, h help"
+stop watches of StartWatches#1
+stop app of StartApp#4
+discard app of StartApp#4
+stop frontend of StartFrontend#2
+return <nil>

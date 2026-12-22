@@ -1,0 +1,31 @@
+empty input: PFX or password exceeds supported size
+long password: PFX or password exceeds supported size
+wrong password: PFX integrity check failed (wrong password or modified data)
+version: PFX requires version 3 password-MAC integrity
+trailing: decode PFX: trailing ASN.1 data
+safe not octets: asn1: structure error
+mac parameters: invalid PFX digest parameters
+mac iterations: PFX key derivation exceeds supported iteration budget
+mac salt: invalid PFX MAC salt
+mac digest: unsupported PFX digest algorithm 1.2
+contents not a sequence: asn1: structure error
+too many safes: too many PFX safe contents
+content type: unsupported PFX content type 1.2
+data safe not octets: asn1: structure error
+encrypted malformed: asn1: structure error
+encrypted version: unsupported encrypted PFX safe contents
+encrypted inner type: unsupported encrypted PFX safe contents
+encrypted algorithm: unsupported PFX encryption profile: 1.2; re-export using AES or 3DES (RC2 is not supported)
+bags not a sequence: asn1: structure error
+too many bags: too many PFX safe bags
+unknown bag: unsupported PFX safe bag 1.2
+cert bag malformed: asn1: structure error
+cert not X509: PFX contains a non-X509 certificate
+cert garbage: x509: malformed certificate
+key garbage: asn1: structure error
+two keys: PFX contains multiple private keys
+shrouded malformed: asn1: structure error
+shrouded algorithm: unsupported PFX encryption profile: 1.2; re-export using AES or 3DES (RC2 is not supported)
+no key: PFX does not contain a private signing key
+no certificate: PFX certificate does not match the private key
+duplicate certificate: PFX contains multiple matching signing certificates

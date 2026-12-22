@@ -1,0 +1,30 @@
+[
+  {
+    "name": "all",
+    "method": 0,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": null
+    }
+  },
+  {
+    "name": "primary",
+    "method": 1,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": null
+    }
+  },
+  {
+    "name": "by id",
+    "method": 3,
+    "args": "{\"id\":\"mock-screen\"}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid screens call: screen not found: mock-screen"
+    }
+  }
+]

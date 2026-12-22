@@ -137,6 +137,8 @@ char* build_accelerator_string(guint key, GdkModifierType mods);
 void set_action_enabled(const char *action_name, gboolean enabled);
 void set_action_state(const char *action_name, gboolean state);
 gboolean get_action_state(const char *action_name);
+char* get_action_state_string(const char *action_name);
+void set_action_state_string(const char *action_name, const char *value);
 void menu_remove_item(GMenu *menu, gint position);
 void menu_insert_item(GMenu *menu, gint position, GMenuItem *item);
 void show_context_menu(GtkWidget *parent, GMenu *menu_model, int x, int y);
@@ -159,6 +161,7 @@ void beginWindowResize(GtkWindow *window, GdkSurfaceEdge edge, int button, doubl
 // ============================================================================
 
 void window_move_x11(GtkWindow *window, int x, int y);
+GdkMonitor *primary_monitor_x11(GdkDisplay *display);
 void window_get_position_x11(GtkWindow *window, int *x, int *y);
 void window_set_always_on_top(GtkWindow *window, gboolean always_on_top);
 void window_apply_pending_always_on_top(GtkWindow *window);
