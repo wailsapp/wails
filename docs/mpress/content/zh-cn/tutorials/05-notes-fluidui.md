@@ -20,7 +20,7 @@ FluidUI 是一项需要主动启用的实验性功能。请先[将其启用](/ex
 - 新建、保存和删除功能
 - 使用 SQLite 存储，但无需编写 SQL
 - 可交付给他人的打包应用
-- iPhone 和 Android 手机上运行的同一个应用
+- iOS 和 Android 上的同一个应用
 
 ## 你将学到什么
 
@@ -645,7 +645,7 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 
 ### 在手机上运行
 
-同一个文件可以在 iPhone 和 Android 手机上运行。手机上有两点不同：屏幕较窄，而且手机只显示应用的第一个窗口，因此不会显示 Stats。
+同一个文件可在 iOS 和 Android 上运行。手机上有两点不同：屏幕较窄，而且手机只显示应用的第一个窗口，因此不会显示 Stats。
 
 列表宽 280 像素，表单占据其余空间，因此在手机上几乎没有空间留给表单。改为允许这一行换行。`Basis` 是某一部分期望的宽度，`Grow` 是它在剩余空间中所占的份额，而 `Wrap` 会将放不下的部分移到单独一行。在较宽的窗口中，列表和表单仍像以前一样并排显示；在手机上，列表则会移到表单上方。将 `notes` 函数替换为以下内容：
 
@@ -695,7 +695,7 @@ wails3 run --target android/amd64
 
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS 模拟器和 Android 模拟器中的笔记应用：添加并打开了两条笔记，随后删除了其中一条" width="1248" height="1320"}
 
-@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iPhone 和 Android 手机上的笔记应用：表单上方的列表中有两条笔记，表单显示其中第一条"}
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iOS 模拟器和 Android 模拟器中的笔记应用：表单上方的列表中有两条笔记，表单显示其中第一条"}
 
 在 iPhone 上，轻点屏幕空白处即可收起键盘；Android 键盘上有用于收起键盘的按键。`wails3 shot` 和 MCP 地址仅适用于桌面端，手机版构建中两者都没有。
 
@@ -719,6 +719,7 @@ wails3 package
 | 来自`wails3 init`的`invalid remote git URL` | 你的`wails3`无法识别`fluid-starter`，因此它是较旧的副本。请检查`wails3 version` |
 | `wails3`打印帮助信息，但不执行任何操作 | 仍是同一个较旧的副本，它无法识别该命令 |
 | `pkg/data`的`no required module provides package`或`missing go.sum entry` | 在项目中运行`go mod tidy`。Go 建议的`go get`命令在这里并不是你所需要的 |
+| 应用在 Android 模拟器上打开后立即关闭，日志中显示 `hardware GPU required` | 模拟器正在使用软件渲染。启动时改用计算机的 GPU：`emulator -avd <name> -gpu host` |
 | `wails3 run` 中的 `requires an Android NDK` | 按照 [手机和平板电脑](/experimental/fluidui/mobile/#android-tools) 中的说明安装 NDK，并设置 `ANDROID_HOME` |
 | 应用程序拒绝启动，并提到渲染问题 | 这台计算机没有该工具包可用的 GPU。设置`WAILS_FLUIDUI_SOFTWARE=1`以运行一次 |
 

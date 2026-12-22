@@ -60,6 +60,9 @@ wails3 run --target android/amd64
 
 Jeder Befehl erstellt die Anwendung, installiert und startet sie und zeigt unter Android ihr Protokoll an. Mit `--device` wählen Sie ein bestimmtes Gerät oder einen bestimmten Simulator aus; für ein iPhone oder iPad ist diese Angabe erforderlich. Unter Android bezeichnet `--emulator` das zu startende virtuelle Gerät. `wails3 dev` akzeptiert dieselbe Option `--target`.
 
+Der Android Emulator muss die GPU Ihres Computers zum Rendern verwenden. Ein Emulator, der per Software mit SwiftShader rendert, wie es ohne verfügbare GPU der Fall ist, wird nicht unterstützt: Die Anwendung wird geöffnet und sofort wieder geschlossen, und im Protokoll steht `hardware GPU required`. Auf einem Smartphone gibt es noch keine Einstellung, die Software-Rendering erlaubt. Starten Sie den Emulator daher mit der GPU:
+`emulator -avd <name> -gpu host`.
+
 ## Anwendung erstellen
 
 ```sh

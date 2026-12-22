@@ -20,7 +20,7 @@ FluidUI は、明示的な有効化が必要な試験的機能です。このチ
 - 新規作成、保存、削除
 - SQL を使わない SQLite ストレージ
 - ほかの人に渡せるパッケージ済みアプリケーション
-- iPhoneとAndroidスマートフォンで動作する同じアプリケーション
+- iOS と Android で動作する同じアプリケーション
 
 ## 学ぶこと
 
@@ -645,7 +645,7 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 
 ### スマートフォンで実行する
 
-同じファイルがiPhoneとAndroidスマートフォンで動作します。ただし、画面の幅が狭いことと、スマートフォンにはアプリケーションの最初のウィンドウしか表示されないためStatsが表示されないことの2点が異なります。
+同じファイルが iOS と Android で動作します。スマートフォンでは、画面が狭いことと、アプリケーションの最初のウィンドウしか表示されないことの 2 点が異なるため、Stats は表示されません。
 
 リストの幅は280ピクセルで、フォームが残りの領域を占めるため、スマートフォンではフォームの領域がほとんど残りません。代わりに、行を折り返せるようにします。`Basis`は各部分が希望する幅、`Grow`は残りの領域に対する各部分の配分、`Wrap`は収まらない部分を独立した行に移動します。幅の広いウィンドウでは、これまでどおりリストとフォームが横に並び、スマートフォンではリストがフォームの上に配置されます。`notes`関数を次の内容に置き換えてください。
 
@@ -695,7 +695,7 @@ wails3 run --target android/amd64
 
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS SimulatorとAndroid Emulator上のノートアプリケーション：2件のノートを追加して開き、そのうち1件を削除する様子" width="1248" height="1320"}
 
-@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iPhoneとAndroidスマートフォン上のノートアプリケーション。フォームの上のリストに2件のノートがあり、フォームにはそのうち最初のノートが表示されている"}
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iOS Simulator と Android Emulator 上のノートアプリケーション。フォームの上のリストに 2 件のノートがあり、フォームにはそのうち最初のノートが表示されている"}
 
 iPhoneでは、画面の空いている部分をタップしてキーボードを閉じます。Androidのキーボードには、そのためのキーがあります。`wails3 shot`とMCPアドレスはデスクトップ用であり、スマートフォン向けビルドにはどちらもありません。
 
@@ -719,6 +719,7 @@ wails3 package
 | `wails3 init` からの `invalid remote git URL` | 使用している `wails3` は `fluid-starter` を認識しないため、古いコピーです。`wails3 version` を確認してください |
 | `wails3` がヘルプを表示するだけで、何も実行しない | 同じく、そのコマンドを認識しない古いコピーです |
 | `pkg/data` に対する `no required module provides package` または `missing go.sum entry` | プロジェクト内で `go mod tidy` を実行してください。Go が提案する `go get` の行は、ここで必要なものではありません |
+| Android Emulator でアプリケーションが開いてすぐに閉じ、ログに `hardware GPU required` と表示される | エミュレーターがソフトウェアレンダリングを使用しています。コンピューターの GPU を使用して起動してください: `emulator -avd <name> -gpu host` |
 | `wails3 run`からの`requires an Android NDK` | [スマートフォンとタブレット](/experimental/fluidui/mobile/#android-tools)の説明に従ってNDKをインストールし、`ANDROID_HOME`を設定する |
 | アプリケーションが起動を拒否し、レンダリングについてのメッセージが表示される | このコンピューターには、ツールキットが使用できる GPU がありません。`WAILS_FLUIDUI_SOFTWARE=1` を設定して一度実行してください |
 

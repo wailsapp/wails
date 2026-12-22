@@ -60,6 +60,9 @@ wails3 run --target android/amd64
 
 Chaque commande compile l’application, l’installe et la démarre ; sous Android, elle affiche également son journal. `--device` sélectionne un appareil ou un simulateur précis, et doit être indiqué pour un iPhone ou un iPad ; sous Android, `--emulator` désigne l’appareil virtuel à démarrer. `wails3 dev` accepte le même `--target`.
 
+L’émulateur Android doit effectuer le rendu avec le GPU de votre ordinateur. Le rendu logiciel avec SwiftShader, utilisé par l’émulateur lorsqu’aucun GPU n’est disponible, est refusé : l’application s’ouvre puis se ferme immédiatement, et son journal affiche `hardware GPU required`. Sur un téléphone, aucun réglage ne permet encore d’utiliser le rendu logiciel. Démarrez donc l’émulateur avec le GPU :
+`emulator -avd <name> -gpu host`.
+
 ## Compiler l’application
 
 ```sh

@@ -20,7 +20,7 @@ FluidUI는 선택해서 사용하는 실험적 기능입니다. 이 튜토리얼
 - 새로 만들기, 저장 및 삭제
 - SQL 없이 SQLite에 저장
 - 다른 사람에게 전달할 수 있도록 패키징된 애플리케이션
-- iPhone과 Android 휴대전화에서 실행되는 동일한 애플리케이션
+- iOS와 Android에서 실행되는 동일한 애플리케이션
 
 ## 배우게 될 내용
 
@@ -645,7 +645,7 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 
 ### 휴대전화에서 실행하기
 
-동일한 파일이 iPhone과 Android 휴대전화에서 실행됩니다. 여기에는 두 가지 차이점이 있습니다. 화면이 좁고, 휴대전화에는 애플리케이션의 첫 번째 창만 표시되므로 Stats는 나타나지 않습니다.
+동일한 파일이 iOS와 Android에서 실행됩니다. 휴대폰에서는 두 가지가 다릅니다. 화면이 좁고 애플리케이션의 첫 번째 창만 표시되므로 Stats는 나타나지 않습니다.
 
 목록의 너비는 280픽셀이고 폼이 나머지 공간을 차지하므로, 휴대전화에서는 폼에 사용할 공간이 거의 남지 않습니다. 대신 행이 줄바꿈되도록 하세요. `Basis`은 각 부분이 원하는 너비이고, `Grow`는 남은 공간에서 해당 부분이 차지하는 비율이며, `Wrap`은 들어갈 공간이 없는 부분을 별도의 줄로 옮깁니다. 넓은 창에서는 이전과 마찬가지로 목록과 폼이 나란히 배치되고, 휴대전화에서는 목록이 폼 위로 이동합니다. `notes` 함수를 다음과 같이 바꾸세요:
 
@@ -695,7 +695,7 @@ wails3 run --target android/amd64
 
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="iOS Simulator와 Android Emulator에서 실행되는 메모 애플리케이션: 메모 두 개를 추가하고 열어 본 후 하나를 삭제하는 모습" width="1248" height="1320"}
 
-@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iPhone과 Android 휴대전화에서 실행되는 메모 애플리케이션. 폼 위의 목록에 메모 두 개가 있고 폼에는 첫 번째 메모가 표시되어 있음"}
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="iOS Simulator와 Android Emulator에서 실행 중인 메모 애플리케이션. 양식 위 목록에 메모 두 개가 있고, 양식에는 첫 번째 메모가 표시되어 있음"}
 
 iPhone에서는 화면의 빈 부분을 탭하여 키보드를 숨기세요. Android 키보드에는 이를 위한 키가 있습니다. `wails3 shot`과 MCP 주소는 데스크톱용이며, 휴대전화 빌드에는 둘 다 없습니다.
 
@@ -719,6 +719,7 @@ wails3 package
 | `wails3 init`의 `invalid remote git URL` | 사용 중인 `wails3`이 `fluid-starter`을 알지 못하므로 이전 버전입니다. `wails3 version`을 확인하세요 |
 | `wails3`이 도움말을 출력하고 아무 작업도 하지 않음 | 명령을 알지 못하는 동일한 이전 버전입니다 |
 | `pkg/data`에 대한 `no required module provides package` 또는 `missing go.sum entry` | 프로젝트에서 `go mod tidy`을 실행하세요. Go가 제안하는 `go get` 줄은 여기서 필요한 명령이 아닙니다 |
+| Android Emulator에서 애플리케이션이 열리자마자 닫히고, 로그에 `hardware GPU required`이 표시됩니다. | 에뮬레이터가 소프트웨어 렌더링을 사용하고 있습니다. 컴퓨터의 GPU를 사용하도록 다음과 같이 시작하세요. `emulator -avd <name> -gpu host` |
 | `wails3 run`의 `requires an Android NDK` | [휴대전화 및 태블릿](/experimental/fluidui/mobile/#android-tools)에 나온 대로 NDK를 설치하고 `ANDROID_HOME`을 설정하세요 |
 | 애플리케이션이 시작을 거부하며 렌더링을 언급함 | 이 컴퓨터에는 툴킷에서 사용할 수 있는 GPU가 없습니다. 한 번 실행하려면 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요 |
 

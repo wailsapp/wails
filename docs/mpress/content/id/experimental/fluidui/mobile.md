@@ -60,6 +60,9 @@ wails3 run --target android/amd64
 
 Setiap perintah membangun, menginstal, dan memulai aplikasi, serta menampilkan log-nya di Android. `--device` memilih perangkat atau simulator tertentu, dan diperlukan untuk iPhone atau iPad; di Android, `--emulator` menentukan nama perangkat virtual yang akan dimulai. `wails3 dev` menerima `--target` yang sama.
 
+Android Emulator harus merender menggunakan GPU komputer Anda. Emulator yang merender melalui perangkat lunak dengan SwiftShader, seperti ketika tidak tersedia GPU yang dapat digunakan, akan ditolak: aplikasi langsung terbuka lalu tertutup, dan log-nya menampilkan `hardware GPU required`. Di ponsel, belum ada pengaturan yang mengizinkan rendering melalui perangkat lunak. Karena itu, jalankan emulator dengan GPU:
+`emulator -avd <name> -gpu host`.
+
 ## Membangunnya
 
 ```sh

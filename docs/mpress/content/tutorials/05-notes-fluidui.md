@@ -20,7 +20,7 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 - New, save and delete
 - Storage in SQLite, with no SQL
 - A packaged application you can hand to someone
-- The same application on an iPhone and an Android phone
+- The same application on iOS and Android
 
 ## What you'll learn
 
@@ -645,7 +645,7 @@ This serves [MCP](https://modelcontextprotocol.io) at `http://127.0.0.1:8765/mcp
 
 ### Run it on a phone
 
-The same file runs on an iPhone and an Android phone. Two things are different there: the screen is narrow, and a phone shows only an application's first window, so Stats does not appear.
+The same file runs on iOS and Android. Two things are different on a phone: the screen is narrow, and a phone shows only an application's first window, so Stats does not appear.
 
 The list is 280 pixels wide and the form takes the rest, which on a phone leaves the form almost no room. Let the row wrap instead. `Basis` is the width a part would like, `Grow` is its share of what is left over, and `Wrap` moves a part that does not fit onto a line of its own. In a wide window the list and the form sit side by side as before, and on a phone the list goes above the form. Replace the `notes` function with this:
 
@@ -695,7 +695,7 @@ Each builds the application, installs it and starts it. The notes are kept on th
 
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="The notes application on the iOS Simulator and the Android Emulator: two notes are added, opened and one is deleted" width="1248" height="1320"}
 
-@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="The notes application on an iPhone and an Android phone, with two notes in the list above the form, which shows the first of them"}
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="The notes application on the iOS Simulator and the Android Emulator, with two notes in the list above the form, which shows the first of them"}
 
 On an iPhone, tap an empty part of the screen to put the keyboard away; Android's keyboard has a key for it. `wails3 shot` and the MCP address are for the desktop: a phone build has neither.
 
@@ -719,6 +719,7 @@ Open the packaged application from your file manager, add a note, close it and o
 | `invalid remote git URL` from `wails3 init` | Your `wails3` doesn't know `fluid-starter`, so it is an older copy. Check `wails3 version` |
 | `wails3` prints its help and does nothing | The same older copy, which doesn't know the command |
 | `no required module provides package` or `missing go.sum entry` for `pkg/data` | Run `go mod tidy` in the project. The `go get` line Go suggests is not what you need here |
+| The application opens and closes at once on the Android Emulator, and its log says `hardware GPU required` | The emulator is drawing in software. Start it with your computer's GPU: `emulator -avd <name> -gpu host` |
 | `requires an Android NDK` from `wails3 run` | Install the NDK, as [Phones and tablets](/experimental/fluidui/mobile/#android-tools) shows, and set `ANDROID_HOME` |
 | The application refuses to start and mentions rendering | This computer has no GPU the toolkit can use. Set `WAILS_FLUIDUI_SOFTWARE=1` to run it once |
 

@@ -20,7 +20,7 @@ O FluidUI é um recurso experimental opcional. [Ative-o](/experimental/fluidui/#
 - Criar, salvar e excluir
 - Armazenamento no SQLite, sem SQL
 - Um aplicativo empacotado que você pode entregar a alguém
-- O mesmo aplicativo em um iPhone e em um telefone Android
+- O mesmo aplicativo no iOS e no Android
 
 ## O que você aprenderá
 
@@ -645,7 +645,7 @@ Isso disponibiliza o [MCP](https://modelcontextprotocol.io) em `http://127.0.0.1
 
 ### Execute-o em um telefone
 
-O mesmo arquivo é executado em um iPhone e em um telefone Android. Neles, duas coisas são diferentes: a tela é estreita e o telefone mostra apenas a primeira janela do aplicativo; por isso, Stats não aparece.
+O mesmo arquivo é executado no iOS e no Android. Duas coisas são diferentes em um celular: a tela é estreita, e o celular mostra apenas a primeira janela de um aplicativo; por isso, Stats não aparece.
 
 A lista tem 280 pixels de largura e o formulário ocupa o espaço restante, o que, em um telefone, deixa o formulário quase sem espaço. Em vez disso, permita que a linha seja quebrada. `Basis` é a largura desejada por uma parte, `Grow` é a proporção dela no espaço restante e `Wrap` move para uma linha própria uma parte que não cabe. Em uma janela larga, a lista e o formulário continuam lado a lado como antes; em um telefone, a lista fica acima do formulário. Substitua a função `notes` por esta:
 
@@ -695,7 +695,7 @@ Cada comando compila o aplicativo, instala-o e o inicia. As notas ficam armazena
 
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="O aplicativo de notas no Simulador do iOS e no Emulador do Android: duas notas são adicionadas e abertas, e uma delas é excluída" width="1248" height="1320"}
 
-@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="O aplicativo de notas em um iPhone e em um telefone Android, com duas notas na lista acima do formulário, que mostra a primeira delas"}
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="O aplicativo de notas no Simulador do iOS e no Emulador do Android, com duas notas na lista acima do formulário, que mostra a primeira delas"}
 
 Em um iPhone, toque em uma área vazia da tela para ocultar o teclado; o teclado do Android tem uma tecla para isso. `wails3 shot` e o endereço MCP são para o desktop: uma compilação para telefone não inclui nenhum dos dois.
 
@@ -719,6 +719,7 @@ Abra o aplicativo empacotado pelo gerenciador de arquivos, adicione uma nota, fe
 | `invalid remote git URL` de `wails3 init` | Seu `wails3` não reconhece `fluid-starter`, portanto é uma cópia mais antiga. Verifique `wails3 version` |
 | `wails3` exibe a ajuda e não faz nada | É a mesma cópia mais antiga, que não reconhece o comando |
 | `no required module provides package` ou `missing go.sum entry` para `pkg/data` | Execute `go mod tidy` no projeto. A linha `go get` sugerida pelo Go não é o que você precisa aqui |
+| O aplicativo abre e fecha imediatamente no Emulador do Android, e o log exibe `hardware GPU required` | O emulador está renderizando por software. Inicie-o usando a GPU do seu computador: `emulator -avd <name> -gpu host` |
 | `requires an Android NDK` de `wails3 run` | Instale o NDK, conforme mostrado em [Telefones e tablets](/experimental/fluidui/mobile/#android-tools), e defina `ANDROID_HOME` |
 | O aplicativo se recusa a iniciar e menciona a renderização | Este computador não tem uma GPU que o toolkit possa usar. Defina `WAILS_FLUIDUI_SOFTWARE=1` para executá-lo uma vez |
 

@@ -60,6 +60,9 @@ wails3 run --target android/amd64
 
 どちらもアプリケーションをビルドしてインストールし、起動します。Android ではさらにログも表示します。`--device` は特定のデバイスまたはシミュレーターを選択するもので、iPhone または iPad では必須です。Android では、`--emulator` に起動する仮想デバイスの名前を指定します。`wails3 dev` でも同じ `--target` を指定できます。
 
+Android Emulator は、コンピューターの GPU を使用して描画する必要があります。使用できる GPU がない場合にエミュレーターが行うような、SwiftShader によるソフトウェア描画は拒否されます。アプリケーションは起動後すぐに終了し、ログには `hardware GPU required` と表示されます。スマートフォンでは、現時点でソフトウェア描画を許可する設定はありません。そのため、GPU を有効にしてエミュレーターを起動してください：
+`emulator -avd <name> -gpu host`。
+
 ## ビルドする
 
 ```sh

@@ -70,6 +70,12 @@ Each builds the application, installs it and starts it, and on Android shows its
 `--device` chooses a particular device or simulator, and an iPhone or iPad needs it; on
 Android `--emulator` names the virtual device to start. `wails3 dev` takes the same `--target`.
 
+The Android Emulator must draw with your computer's GPU. One that draws in software, with
+SwiftShader, as an emulator does when it has no GPU to use, is refused: the application opens
+and closes at once, and its log says `hardware GPU required`. On a phone there is no setting
+that allows software drawing yet, so start the emulator with the GPU:
+`emulator -avd <name> -gpu host`.
+
 ## Build it
 
 ```sh

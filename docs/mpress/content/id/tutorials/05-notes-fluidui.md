@@ -20,7 +20,7 @@ FluidUI adalah eksperimen yang harus diaktifkan secara khusus. [Aktifkan fitur i
 - Buat baru, simpan, dan hapus
 - Penyimpanan di SQLite, tanpa SQL
 - Aplikasi terpaket yang dapat Anda serahkan kepada orang lain
-- Aplikasi yang sama di iPhone dan ponsel Android
+- Aplikasi yang sama di iOS dan Android
 
 ## Yang akan Anda pelajari
 
@@ -645,7 +645,7 @@ Ini menyediakan [MCP](https://modelcontextprotocol.io) di `http://127.0.0.1:8765
 
 ### Jalankan di ponsel
 
-File yang sama berjalan di iPhone dan ponsel Android. Ada dua perbedaan: layarnya sempit, dan ponsel hanya menampilkan jendela pertama aplikasi, sehingga Stats tidak muncul.
+File yang sama berjalan di iOS dan Android. Ada dua perbedaan pada ponsel: layarnya sempit, dan ponsel hanya menampilkan jendela pertama aplikasi, sehingga Stats tidak muncul.
 
 Lebar daftar adalah 280 piksel dan formulir menggunakan ruang yang tersisa. Akibatnya, di ponsel hampir tidak ada ruang untuk formulir. Sebagai gantinya, izinkan baris membungkus. `Basis` adalah lebar yang diinginkan suatu bagian, `Grow` adalah bagiannya dari ruang yang tersisa, dan `Wrap` memindahkan bagian yang tidak muat ke baris tersendiri. Di jendela yang lebar, daftar dan formulir tetap berdampingan seperti sebelumnya, sedangkan di ponsel daftar berada di atas formulir. Ganti fungsi `notes` dengan ini:
 
@@ -695,7 +695,7 @@ Setiap perintah membangun aplikasi, menginstalnya, lalu menjalankannya. Catatan 
 
 @video{src="/assets/videos/notes-phones-av1.mp4, /assets/videos/notes-phones-h264.mp4" poster="/assets/videos/notes-phones-poster.webp" title="Aplikasi catatan di iOS Simulator dan Android Emulator: dua catatan ditambahkan dan dibuka, lalu salah satunya dihapus" width="1248" height="1320"}
 
-@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="Aplikasi catatan di iPhone dan ponsel Android, dengan dua catatan dalam daftar di atas formulir yang menampilkan catatan pertama"}
+@image{light="/assets/tutorials/notes-fluidui/phones-light.webp" dark="/assets/tutorials/notes-fluidui/phones-dark.webp" alt="Aplikasi catatan di iOS Simulator dan Android Emulator, dengan dua catatan dalam daftar di atas formulir yang menampilkan catatan pertama"}
 
 Di iPhone, ketuk bagian layar yang kosong untuk menyembunyikan papan ketik; papan ketik Android memiliki tombol untuk melakukannya. `wails3 shot` dan alamat MCP hanya tersedia untuk desktop; build untuk ponsel tidak memiliki keduanya.
 
@@ -719,6 +719,7 @@ Buka aplikasi yang telah dipaketkan dari pengelola berkas Anda, tambahkan catata
 | `invalid remote git URL` dari `wails3 init` | `wails3` Anda tidak mengenali `fluid-starter`, sehingga merupakan salinan versi lama. Periksa `wails3 version` |
 | `wails3` menampilkan bantuannya dan tidak melakukan apa pun | Ini adalah salinan versi lama yang sama, yang tidak mengenali perintah tersebut |
 | `no required module provides package` atau `missing go.sum entry` untuk `pkg/data` | Jalankan `go mod tidy` di dalam proyek. Baris `go get` yang disarankan Go bukan yang Anda perlukan di sini |
+| Aplikasi langsung terbuka lalu tertutup di Android Emulator, dan log-nya menampilkan `hardware GPU required` | Emulator melakukan rendering menggunakan perangkat lunak. Jalankan dengan GPU komputer Anda: `emulator -avd <name> -gpu host` |
 | `requires an Android NDK` dari `wails3 run` | Instal NDK seperti yang ditunjukkan di [Ponsel dan tablet](/experimental/fluidui/mobile/#android-tools), lalu atur `ANDROID_HOME` |
 | Aplikasi menolak untuk dimulai dan menyebutkan rendering | Komputer ini tidak memiliki GPU yang dapat digunakan toolkit. Tetapkan `WAILS_FLUIDUI_SOFTWARE=1` untuk menjalankannya sekali |
 

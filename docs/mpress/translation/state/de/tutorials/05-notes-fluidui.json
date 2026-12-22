@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-22T06:50:04Z"
     },
     "a0007-alt-01": {
-      "sourceHash": "ca3f3ea183d03da1e3e083afb1e803f03543e2d662695f872627fbd29e728d5b",
-      "targetHash": "e7369f49e155d5a61766cc2dd6b5fa716fd8ffa87d900c11f2b821968241a79f",
-      "machineHash": "e7369f49e155d5a61766cc2dd6b5fa716fd8ffa87d900c11f2b821968241a79f",
-      "machineText": "Die Notizanwendung auf einem iPhone und einem Android-Smartphone mit zwei Notizen in der Liste über dem Formular, das die erste Notiz anzeigt",
+      "sourceHash": "eeae410255acda0ca67fae38ecd4a7a234aafa2c7d49dd82f01a3e772eed29f3",
+      "targetHash": "5cd0e1b0c2fcb1aafdb1ab33415d1b2d19991501f1e03257a724e8b5f4dd6253",
+      "machineHash": "5cd0e1b0c2fcb1aafdb1ab33415d1b2d19991501f1e03257a724e8b5f4dd6253",
+      "machineText": "Die Notizenanwendung im iOS-Simulator und Android-Emulator mit zwei Notizen in der Liste über dem Formular, das die erste davon anzeigt",
       "status": "machine-translated",
-      "sourcePreview": "The notes application on an iPhone and an Android phone, with two notes in the list above the form, …",
+      "sourcePreview": "The notes application on the iOS Simulator and the Android Emulator, with two notes in the list abov…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T06:50:04Z"
+      "updatedAt": "2026-12-22T07:08:35Z"
     },
     "b0001-text-01": {
       "sourceHash": "41035fd6c049fb1bde0b77d7dae3f8f522ecbdb0b505e5d76c1ce0ca8043a891",
@@ -151,16 +151,16 @@
       "updatedAt": "2026-12-21T22:31:45Z"
     },
     "b0009-text-01": {
-      "sourceHash": "cf63c858fb8d02f8b9470136fd233ce38929354bfe007f58c386541ed1a3305b",
-      "targetHash": "25454d89e7993fa733e721609d1263351fb8d690c6ddce419247b82c3b0319d5",
-      "machineHash": "25454d89e7993fa733e721609d1263351fb8d690c6ddce419247b82c3b0319d5",
-      "machineText": "Dieselbe Anwendung auf einem iPhone und einem Android-Smartphone",
+      "sourceHash": "4570994266c30fa483eaba2b8207d44a0ff96350f4cf0a07a1bdd94d0c016b4e",
+      "targetHash": "b9ec34b3da5f064006f88bee6268d12b95a1f3a5618828a6825ac72a08076113",
+      "machineHash": "b9ec34b3da5f064006f88bee6268d12b95a1f3a5618828a6825ac72a08076113",
+      "machineText": "Dieselbe Anwendung unter iOS und Android",
       "status": "machine-translated",
-      "sourcePreview": "The same application on an iPhone and an Android phone",
+      "sourcePreview": "The same application on iOS and Android",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T06:50:04Z"
+      "updatedAt": "2026-12-22T07:08:35Z"
     },
     "b0010-heading-01": {
       "sourceHash": "1c1710e31c7cf7c4421ebf663e9209d95ec55b980e98f279320019664bbd157e",
@@ -919,16 +919,16 @@
       "updatedAt": "2026-12-22T06:50:04Z"
     },
     "b0073-text-01": {
-      "sourceHash": "75582314ea4a94e06c8bed0e4283125dfff1eec2c4d63f2aea0da27fba6160ce",
-      "targetHash": "82802dd5bfbbb1ca48e1b0cc49128ad3b959e17b5feec462da4b80b2f399f925",
-      "machineHash": "82802dd5bfbbb1ca48e1b0cc49128ad3b959e17b5feec462da4b80b2f399f925",
-      "machineText": "Dieselbe Datei läuft auf einem iPhone und einem Android-Smartphone. Dort gibt es zwei Unterschiede: Der Bildschirm ist schmal, und ein Smartphone zeigt nur das erste Fenster einer Anwendung an. Daher wird Stats nicht angezeigt.",
+      "sourceHash": "401e8572bfc2f3e7c11046ae9263ffc71bfedda87fc2027a5b77ebd4d3695fe0",
+      "targetHash": "bf432367200d19bcbd55e697815819d205f50d7554bbee07b13504a7286ed2f8",
+      "machineHash": "bf432367200d19bcbd55e697815819d205f50d7554bbee07b13504a7286ed2f8",
+      "machineText": "Dieselbe Datei läuft unter iOS und Android. Auf einem Smartphone sind zwei Dinge anders: Der Bildschirm ist schmal, und es zeigt nur das erste Fenster einer Anwendung an. Daher wird Stats nicht angezeigt.",
       "status": "machine-translated",
-      "sourcePreview": "The same file runs on an iPhone and an Android phone. Two things are different there: the screen is …",
+      "sourcePreview": "The same file runs on iOS and Android. Two things are different on a phone: the screen is narrow, an…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T06:50:04Z"
+      "updatedAt": "2026-12-22T07:08:35Z"
     },
     "b0074-text-01": {
       "sourceHash": "10fd5baf0cf8c35a3d94d7361199bb97e469064427a637a03c7e8b56aff36fe2",
@@ -1135,6 +1135,30 @@
       "updatedAt": "2026-12-21T22:31:45Z"
     },
     "b0091-cell-01": {
+      "sourceHash": "eeb563d3001d2735dc9a9e590ec2a3d1b2d6d0288b49d7b19ec559ce7d1f4748",
+      "targetHash": "ca5572ffeb3c746ecaca5db5d2d3fae853a5ea2ed67731622620fc4796f61160",
+      "machineHash": "ca5572ffeb3c746ecaca5db5d2d3fae853a5ea2ed67731622620fc4796f61160",
+      "machineText": "Die Anwendung wird im Android-Emulator geöffnet und sofort wieder geschlossen. Im Protokoll steht `hardware GPU required`",
+      "status": "machine-translated",
+      "sourcePreview": "The application opens and closes at once on the Android Emulator, and its log says `hardware GPU req…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T07:08:35Z"
+    },
+    "b0092-cell-01": {
+      "sourceHash": "e2849081f683e03e29533a156fcba4194d3bcf060b6f00cb0145bbd4bd3e0c49",
+      "targetHash": "51c07f7668813d10c53cb7410188e37c622d13af27e57aefe4766b2511b76ef6",
+      "machineHash": "51c07f7668813d10c53cb7410188e37c622d13af27e57aefe4766b2511b76ef6",
+      "machineText": "Der Emulator rendert per Software. Starten Sie ihn mit der GPU Ihres Computers: `emulator -avd \u003cname\u003e -gpu host`",
+      "status": "machine-translated",
+      "sourcePreview": "The emulator is drawing in software. Start it with your computer's GPU: `emulator -avd \u003cname\u003e -gpu h…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T07:08:35Z"
+    },
+    "b0093-cell-01": {
       "sourceHash": "13e186227b7912e1b422fd173ed53b3326638d9bdbe39e8803ad3b3d95308bc6",
       "targetHash": "75781e820a1f8abce1983a376e2776dcb846d892ff10bded1a4f02c8b104ad7e",
       "machineHash": "75781e820a1f8abce1983a376e2776dcb846d892ff10bded1a4f02c8b104ad7e",
@@ -1146,7 +1170,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T06:50:04Z"
     },
-    "b0092-cell-01": {
+    "b0094-cell-01": {
       "sourceHash": "c7612ba53babacaebfac37963b30887f68c0d5d838fca534c9d6dd25024f4b75",
       "targetHash": "ba540bc994febdca4a19c1cf6779a55557fe5e5de119ae22f9183d71cdc86165",
       "machineHash": "ba540bc994febdca4a19c1cf6779a55557fe5e5de119ae22f9183d71cdc86165",
@@ -1158,7 +1182,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T06:50:04Z"
     },
-    "b0093-cell-01": {
+    "b0095-cell-01": {
       "sourceHash": "00e718bc667ce65d54a63ace7c2933971fa278be75244ee3ccffe12492bebc85",
       "targetHash": "68e32b9af35822db41c923bc6490b7a47b7f3c9ae42ad5e144d9a11dd2d5c010",
       "machineHash": "68e32b9af35822db41c923bc6490b7a47b7f3c9ae42ad5e144d9a11dd2d5c010",
@@ -1170,7 +1194,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:31:45Z"
     },
-    "b0094-cell-01": {
+    "b0096-cell-01": {
       "sourceHash": "336660038da3a08059e7c69e9814929ae092d95081f4f5372c4320d4c8c076c6",
       "targetHash": "9f4d5eeffab5b7fa6cbafeedc44032cfa17d7ceb79007b0719f530c044ef892c",
       "machineHash": "9f4d5eeffab5b7fa6cbafeedc44032cfa17d7ceb79007b0719f530c044ef892c",
@@ -1182,7 +1206,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:31:45Z"
     },
-    "b0095-heading-01": {
+    "b0097-heading-01": {
       "sourceHash": "dd00d3d3e9f73d277737cfacfb788bc46a717458297644788de995b658ceb915",
       "targetHash": "89efd75817e71ea005cbb6b5b10f9570d655a663e5c0f905ad29e43824e1bd4c",
       "machineHash": "89efd75817e71ea005cbb6b5b10f9570d655a663e5c0f905ad29e43824e1bd4c",
@@ -1194,7 +1218,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:31:45Z"
     },
-    "b0096-text-01": {
+    "b0098-text-01": {
       "sourceHash": "f8c38e931c36ebd0a6b3b2f035a7f0ce679b890ca1bac2ae1b63309a6347951d",
       "targetHash": "4da2cc052bdaf3249ca08115796173c786d508a34cb143085f92557f56e0b2d6",
       "machineHash": "4da2cc052bdaf3249ca08115796173c786d508a34cb143085f92557f56e0b2d6",
@@ -1206,7 +1230,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:31:45Z"
     },
-    "b0097-text-01": {
+    "b0099-text-01": {
       "sourceHash": "0b49aad12611f3e10fc79c0bafe64b6c6a4e14713edab29bf1bab74caafa1b8e",
       "targetHash": "6647facaabc91306f4b34f3f20f8c665b12c06de2d7ca0bf9a7a9a4ec3a71577",
       "machineHash": "6647facaabc91306f4b34f3f20f8c665b12c06de2d7ca0bf9a7a9a4ec3a71577",
@@ -1218,7 +1242,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:31:45Z"
     },
-    "b0098-text-01": {
+    "b0100-text-01": {
       "sourceHash": "cc31b622665b5105078b1b6592ccbac3f90ae96c6ccdc760141a569b5f267978",
       "targetHash": "12c6d1bd3634be4b274934e9c14f0dc9cbe0990a319a1c3107469cc663ab76bd",
       "machineHash": "12c6d1bd3634be4b274934e9c14f0dc9cbe0990a319a1c3107469cc663ab76bd",
@@ -1230,7 +1254,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:31:45Z"
     },
-    "b0099-text-01": {
+    "b0101-text-01": {
       "sourceHash": "aabb53db5814883f7e0faef6675c2f8329c6d0fae0ef1446ef4b260ddd26be80",
       "targetHash": "71aff7deae97af35b81417a81f742a028115842f27920eb69be83e2f99380d1c",
       "machineHash": "71aff7deae97af35b81417a81f742a028115842f27920eb69be83e2f99380d1c",
