@@ -426,7 +426,8 @@ window.Content(notes, window.WithView(func(v *window.View) {
 ```
 
 An error from work that is not an action, such as your own goroutine, reaches the same toast
-with `ui.ReportError("sync", err)`, from any goroutine.
+with `ui.ReportError("sync", err)`, from any goroutine, where `ui` is `v.UI` from
+`window.WithView`.
 
 What stops the first window opening ends the process with status 1, and the reason goes to
 stderr at once, wherever stderr goes, including a log file. Someone who started the

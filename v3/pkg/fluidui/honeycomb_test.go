@@ -243,8 +243,8 @@ func TestHoneycombHitTestingAndInput(t *testing.T) {
 	}
 
 	ui.PointerMove(layout.centers[3][0], layout.centers[3][1])
-	if options.Hover == nil || options.Hover.Index != 3 {
-		t.Fatalf("hover = %+v", options.Hover)
+	if options.hover == nil || options.hover.Index != 3 {
+		t.Fatalf("hover = %+v", options.hover)
 	}
 	if _, ok := ui.HoneycombSelection("honeycomb"); ok {
 		t.Fatal("hover changed persistent selection")
@@ -255,8 +255,8 @@ func TestHoneycombHitTestingAndInput(t *testing.T) {
 		t.Fatalf("pointer selection = %+v", selected)
 	}
 	ui.PointerMove(399, 299)
-	if options.Hover != nil {
-		t.Fatalf("hover survived pointer departure: %+v", options.Hover)
+	if options.hover != nil {
+		t.Fatalf("hover survived pointer departure: %+v", options.hover)
 	}
 	if err := ui.setHoneycombSelection("honeycomb", 99); err == nil {
 		t.Fatal("out-of-range programme selection accepted")

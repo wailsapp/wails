@@ -1136,7 +1136,6 @@ pkg/fluidui HoneycombOptions.Description string
 pkg/fluidui HoneycombOptions.HideLegend bool
 pkg/fluidui HoneycombOptions.HideTooltip bool
 pkg/fluidui HoneycombOptions.HideValues bool
-pkg/fluidui HoneycombOptions.Hover *HoneycombSelection
 pkg/fluidui HoneycombOptions.Max *float64
 pkg/fluidui HoneycombOptions.Min *float64
 pkg/fluidui HoneycombOptions.Selection *HoneycombSelection
@@ -5367,6 +5366,7 @@ pkg/fluidui var ErrActionQueueFull
 pkg/fluidui var ErrActionStalled
 pkg/fluidui var ErrClipboardChanged
 pkg/fluidui var ErrClipboardUnavailable
+pkg/fluidui var ErrJobRunning
 pkg/fluidui var ErrMarkdownSourceUnavailable
 pkg/fluidui var ErrVideoPresentationUnsupported
 pkg/fluidui/animations Animation.Frames []Keyframe

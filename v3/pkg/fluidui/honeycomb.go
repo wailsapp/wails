@@ -342,8 +342,8 @@ func (r *Renderer) honeycombContent(b Rect, c *HoneycombOptions) {
 		return
 	}
 	active := c.Selection
-	if c.Hover != nil {
-		active = c.Hover
+	if c.hover != nil {
+		active = c.hover
 	}
 	if active != nil {
 		if refreshed, ok := honeycombTileAt(c, active.Index); ok {
@@ -447,12 +447,12 @@ func (ui *UI) honeycombPointerMove(x, y float64) {
 		if w.Kind != honeycombKind || w.honeycomb == nil {
 			continue
 		}
-		w.honeycomb.Hover = nil
+		w.honeycomb.hover = nil
 		if ui.hover != w.ID || !ui.available(w) {
 			continue
 		}
 		if selection, ok := honeycombHit(w.honeycomb, ui.worldBounds(w), x, y); ok {
-			w.honeycomb.Hover = &selection
+			w.honeycomb.hover = &selection
 		}
 	}
 }
@@ -511,13 +511,13 @@ func (ui *UI) honeycombKey(w *Widget, key Key) bool {
 		}
 		return true
 	case KeyEscape:
-		c.Hover = nil
+		c.hover = nil
 		_ = ui.setHoneycombSelection(w.ID, -1)
 		return true
 	default:
 		return false
 	}
-	c.Hover = nil
+	c.hover = nil
 	_ = ui.setHoneycombSelection(w.ID, max(0, min(len(c.Tiles)-1, index)))
 	return true
 }

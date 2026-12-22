@@ -3,6 +3,7 @@ package fluidui
 import (
 	"sync"
 	"testing"
+	"time"
 )
 
 // Update loses no change when many goroutines add to one value at once, where
@@ -32,5 +33,24 @@ func TestPropertyUpdateIsAtomic(t *testing.T) {
 	count.Update(func(n int) int { return n })
 	if heard != 5000 {
 		t.Fatal("an equal result notified watchers")
+	}
+}
+
+// A change that panics leaves the property usable.
+func TestPropertyUpdateUnlocksWhenChangePanics(t *testing.T) {
+	p := NewProperty(1)
+	func() {
+		defer func() { _ = recover() }()
+		p.Update(func(int) int { panic("boom") })
+	}()
+	done := make(chan int, 1)
+	go func() { done <- p.Get() }()
+	select {
+	case v := <-done:
+		if v != 1 {
+			t.Fatalf("value = %d, want 1", v)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("Get hung: the panic left the property locked")
 	}
 }

@@ -16,7 +16,12 @@ import (
 //	fluidui.Button("Cancel").OnClick(job.Cancel).BindEnabled(job.Running)
 //
 // Cancel is an OnClick handler, not an action: an action would wait in the queue
-// behind the work it means to stop. A Job runs one piece of work at a time.
+// behind the work it means to stop. Like any action, the work holds up the window's
+// later actions while it runs, and after ten seconds the user is told it is still
+// working. A second press in the same window waits in that queue and runs the work
+// again afterwards, so disable the button while Running. A run that starts while
+// another is going, from another window, returns ErrJobRunning. Closing the window
+// does not cancel the work; quitting waits a little for it, as for any action.
 type Job struct {
 	// Progress is how far the work is, from 0 to 1. Run sets it to 0 as the work
 	// starts, and to 1 when it ends without an error.
@@ -27,6 +32,10 @@ type Job struct {
 	mu     sync.Mutex
 	cancel context.CancelFunc
 }
+
+// ErrJobRunning is what Run's action returns when the Job's work is already running,
+// as it can be when two windows share a Job.
+var ErrJobRunning = errors.New("it is already running")
 
 // NewJob returns a Job that is not running.
 func NewJob() *Job {
@@ -41,6 +50,11 @@ func (j *Job) Run(work func(ctx context.Context, progress func(float64)) error) 
 	return func() error {
 		ctx, cancel := context.WithCancel(context.Background())
 		j.mu.Lock()
+		if j.cancel != nil {
+			j.mu.Unlock()
+			cancel()
+			return ErrJobRunning
+		}
 		j.cancel = cancel
 		j.mu.Unlock()
 		defer func() {

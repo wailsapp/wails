@@ -45,8 +45,8 @@
 //
 // wails3 init makes a project like this one, with the same setup as any other:
 // wails3 dev, wails3 build and wails3 package. To see what you wrote without opening
-// a window, run wails3 shot in the project: it draws the first window to shot.png,
-// on the CPU, with no GPU. To inspect and drive a running window from an MCP client,
+// a window, run wails3 shot in the project: a real window, off the screen, draws
+// the first window to shot.png on whatever graphics device there is. To inspect and drive a running window from an MCP client,
 // set WAILS_FLUIDUI_MCP to a loopback address for wails3 dev. A production build has
 // neither.
 //

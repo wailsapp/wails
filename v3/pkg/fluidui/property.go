@@ -70,7 +70,16 @@ func (p *Property[T]) set(value T, cause uint64) {
 // can change it. It is what lets two goroutines set different fields of a struct.
 func (p *Property[T]) update(change func(T) T, cause uint64) {
 	p.mu.Lock()
-	p.commit(change(own(p.value)), cause)
+	changed := false
+	defer func() {
+		// change panicked: the property must not stay locked behind the panic.
+		if !changed {
+			p.mu.Unlock()
+		}
+	}()
+	value := change(own(p.value))
+	changed = true
+	p.commit(value, cause)
 }
 
 // commit stores value, holding p.mu on entry and releasing it to notify watchers.

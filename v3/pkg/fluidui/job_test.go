@@ -65,3 +65,28 @@ func TestJobPassesOnARealError(t *testing.T) {
 		t.Fatal("a failed job reports it finished")
 	}
 }
+
+// A second run while one is going is refused, and leaves the first alone.
+func TestJobRefusesASecondRun(t *testing.T) {
+	job := NewJob()
+	started, release := make(chan struct{}), make(chan struct{})
+	first := make(chan error, 1)
+	go func() {
+		first <- job.Run(func(context.Context, func(float64)) error {
+			close(started)
+			<-release
+			return nil
+		})()
+	}()
+	<-started
+	if err := job.Run(func(context.Context, func(float64)) error { return nil })(); !errors.Is(err, ErrJobRunning) {
+		t.Fatalf("second run: %v, want ErrJobRunning", err)
+	}
+	if !job.Running.Get() {
+		t.Fatal("the refused run cleared Running")
+	}
+	close(release)
+	if err := <-first; err != nil {
+		t.Fatal(err)
+	}
+}

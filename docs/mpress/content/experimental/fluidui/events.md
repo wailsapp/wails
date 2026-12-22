@@ -117,7 +117,8 @@ It can run on any goroutine, so only set properties or `Post` in it. It also hea
 Handlers such as `OnClick` return nothing. Show their failures with a property.
 
 Work that is not an action, such as a goroutine of your own, can report its errors the same
-way with `ReportError`, which is safe from any goroutine:
+way with `ReportError`, which is safe from any goroutine. `ui` is the window's UI, from
+[Reach the window from your code](#reach-the-window-from-your-code):
 
 ```go
 go func() {
@@ -256,6 +257,11 @@ func main() {
 - `job.Running` enables **Cancel** while it runs, and `idle` disables **Export**.
 - The work waits with `select`, so it sees a cancel at once rather than after the next step.
 - The returned error becomes a toast. A cancel does not.
+
+A job is an action, so the window's later actions wait while it runs, and after ten seconds
+a "Still working" toast says so. That is why `idle` disables **Export**: a second press
+would wait in the queue and export again once the first finished. Closing the window does
+not cancel the work: call `job.Cancel` when the window closes if it should stop.
 
 Work that should not hold up other actions can go in a goroutine of your own, started from
 `OnClick`. Report its errors with `ReportError`, as above.

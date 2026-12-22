@@ -37,3 +37,22 @@ func TestReportErrorReachesOnActionError(t *testing.T) {
 		}
 	}
 }
+
+// With no OnActionError, a reported error shows the same toast an action's does.
+func TestReportErrorShowsTheToastByDefault(t *testing.T) {
+	view := mountTree(t, idButton("save", "Save"))
+	go view.ReportError("sync", errors.New("the sync server did not answer"))
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		view.Flush()
+		if view.errorToaster != nil {
+			toasts := view.errorToaster.State()
+			if len(toasts) == 1 && toasts[0].Description == "the sync server did not answer" {
+				return
+			}
+			t.Fatalf("%+v", toasts)
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	t.Fatal("no toast showed the reported error")
+}

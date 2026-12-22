@@ -457,7 +457,7 @@ func cloneElementWidget(original *Widget) *Widget {
 	if w.honeycomb != nil {
 		w.honeycomb.Tiles, w.honeycomb.Colors = slices.Clone(w.honeycomb.Tiles), slices.Clone(w.honeycomb.Colors)
 		w.honeycomb.Min, w.honeycomb.Max = copyElementValue(w.honeycomb.Min), copyElementValue(w.honeycomb.Max)
-		w.honeycomb.Selection, w.honeycomb.Hover = copyElementValue(w.honeycomb.Selection), copyElementValue(w.honeycomb.Hover)
+		w.honeycomb.Selection, w.honeycomb.hover = copyElementValue(w.honeycomb.Selection), copyElementValue(w.honeycomb.hover)
 	}
 	w.Combobox = copyElementValue(w.Combobox)
 	if w.Combobox != nil {
