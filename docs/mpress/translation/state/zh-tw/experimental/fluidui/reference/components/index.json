@@ -643,16 +643,16 @@
       "updatedAt": "2026-12-21T22:13:49Z"
     },
     "b0054-heading-01": {
-      "sourceHash": "e190d6e7da0fe7b1995e81224b95e0c724981977ed967a2c0c36186d9cc7bae8",
-      "targetHash": "acaa283c4f90bd81dbbfd663bdf7e5704f8bd24c53e9082a0e8f9562c3493085",
-      "machineHash": "acaa283c4f90bd81dbbfd663bdf7e5704f8bd24c53e9082a0e8f9562c3493085",
-      "machineText": "![視窗底部已開啟的抽屜，其中有拖曳把手、標題「Daily move goal」、說明、滑桿和「Done」按鈕；下方是已變暗的視窗，把手上方另有一個小型工具提示](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![視窗底部已開啟的抽屜，其中有拖曳把手、標題「Daily move goal」、說明、滑桿和「Done」按鈕；下方是已變暗的視窗，把手上方另有一個小型工具提示](/assets/fluidui/reference/drawer-light.webp?theme=light)",
+      "sourceHash": "521e3e2a6ad991fa276ed8a44a90f477b0ed41c24be3e97897091747d9214231",
+      "targetHash": "19dfe9947f924443b05ad9b1bda0599c3fb529438c13f5962895106681d7880b",
+      "machineHash": "19dfe9947f924443b05ad9b1bda0599c3fb529438c13f5962895106681d7880b",
+      "machineText": "![視窗底部開啟的抽屜，包含拖曳控點、「每日活動目標」標題、說明、滑桿和「完成」按鈕，背景視窗已變暗](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![視窗底部開啟的抽屜，包含拖曳控點、「每日活動目標」標題、說明、滑桿和「完成」按鈕，背景視窗已變暗](/assets/fluidui/reference/drawer-light.webp?theme=light)",
       "status": "machine-translated",
       "sourcePreview": "![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descri…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:49Z"
+      "updatedAt": "2026-12-22T12:25:25Z"
     },
     "b0055-heading-01": {
       "sourceHash": "894276fc59186b92e30eea893c65bc90b3059c12e3448fd7b5ffffae70661f5f",

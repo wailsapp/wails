@@ -6,8 +6,8 @@ sourcePath: "experimental/fluidui/reference/components/drawer.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/drawer-dark.webp?theme=dark" alt="Открытая выдвижная панель в нижней части окна с маркером перетаскивания, заголовком «Дневная цель движения», описанием, ползунком и кнопкой «Готово» поверх затемнённого окна; над маркером показана небольшая всплывающая подсказка" width="840" height="380">
-<img src="/assets/fluidui/reference/drawer-light.webp?theme=light" alt="Открытая выдвижная панель в нижней части окна с маркером перетаскивания, заголовком «Дневная цель движения», описанием, ползунком и кнопкой «Готово» поверх затемнённого окна; над маркером показана небольшая всплывающая подсказка" width="840" height="380">
+<img src="/assets/fluidui/reference/drawer-dark.webp?theme=dark" alt="Открытая панель в нижней части окна с маркером перетаскивания, заголовком «Ежедневная цель активности», описанием, ползунком и кнопкой «Готово» поверх затемнённого окна" width="840" height="380">
+<img src="/assets/fluidui/reference/drawer-light.webp?theme=light" alt="Открытая панель в нижней части окна с маркером перетаскивания, заголовком «Ежедневная цель активности», описанием, ползунком и кнопкой «Готово» поверх затемнённого окна" width="840" height="380">
 </figure>
 
 ## Пример
@@ -24,7 +24,7 @@ func drawerExample() fluidui.Element {
 			Description: "Set how many calories you want to burn each day.",
 			SnapPoints:  []float64{.6, .9},
 			Content: []fluidui.Element{
-				fluidui.NewSlider(fluidui.SliderProps{Value: 350, Min: 100, Max: 800}),
+				fluidui.NewSlider(fluidui.SliderProps{Value: 350, Min: 100, Max: 800}).ID("calories"),
 			},
 			Footer: []fluidui.Element{fluidui.NewButton("Done", fluidui.ButtonProps{CloseTarget: "goal"})},
 		}).ID("goal"))

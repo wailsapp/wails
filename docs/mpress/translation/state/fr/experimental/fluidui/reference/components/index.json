@@ -643,16 +643,16 @@
       "updatedAt": "2026-12-21T22:10:47Z"
     },
     "b0054-heading-01": {
-      "sourceHash": "e190d6e7da0fe7b1995e81224b95e0c724981977ed967a2c0c36186d9cc7bae8",
-      "targetHash": "798bed6f05f520b6398fbb2f1372a375ccfa195466c8de375fc871a40c8b082b",
-      "machineHash": "798bed6f05f520b6398fbb2f1372a375ccfa195466c8de375fc871a40c8b082b",
-      "machineText": "![Un tiroir ouvert en bas de la fenêtre, avec une poignée de déplacement, le titre Objectif d’activité quotidien, une description, un curseur et un bouton Terminé, au-dessus d’une fenêtre assombrie, avec une petite infobulle au-dessus de la poignée](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![Un tiroir ouvert en bas de la fenêtre, avec une poignée de déplacement, le titre Objectif d’activité quotidien, une description, un curseur et un bouton Terminé, au-dessus d’une fenêtre assombrie, avec une petite infobulle au-dessus de la poignée](/assets/fluidui/reference/drawer-light.webp?theme=light)",
+      "sourceHash": "521e3e2a6ad991fa276ed8a44a90f477b0ed41c24be3e97897091747d9214231",
+      "targetHash": "8faef62bc1db306e513ff93055a5a84309a227024bd4ea6f190c1fdcf7c4d04c",
+      "machineHash": "8faef62bc1db306e513ff93055a5a84309a227024bd4ea6f190c1fdcf7c4d04c",
+      "machineText": "![Un tiroir ouvert en bas de la fenêtre, au-dessus d’une fenêtre assombrie, avec une poignée de déplacement, le titre Objectif de mouvement quotidien, une description, un curseur et un bouton Terminé](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![Un tiroir ouvert en bas de la fenêtre, au-dessus d’une fenêtre assombrie, avec une poignée de déplacement, le titre Objectif de mouvement quotidien, une description, un curseur et un bouton Terminé](/assets/fluidui/reference/drawer-light.webp?theme=light)",
       "status": "machine-translated",
       "sourcePreview": "![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descri…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:10:47Z"
+      "updatedAt": "2026-12-22T12:25:23Z"
     },
     "b0055-heading-01": {
       "sourceHash": "894276fc59186b92e30eea893c65bc90b3059c12e3448fd7b5ffffae70661f5f",

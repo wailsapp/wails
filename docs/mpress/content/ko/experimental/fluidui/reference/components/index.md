@@ -215,8 +215,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![어두워진 창의 오른쪽 가장자리에 열린 설정 시트. 설명, 표시 이름 입력란, 켜진 이메일 알림 스위치, 변경 사항 저장 버튼이 있음](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [드로어](/experimental/fluidui/reference/components/drawer/)
-![어두워진 창 하단에 열린 드로어. 드래그 핸들, 일일 운동 목표 제목, 설명, 슬라이더, 완료 버튼이 있으며, 핸들 위에는 작은 도구 설명이 있음](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![어두워진 창 하단에 열린 드로어. 드래그 핸들, 일일 운동 목표 제목, 설명, 슬라이더, 완료 버튼이 있으며, 핸들 위에는 작은 도구 설명이 있음](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![어둡게 처리된 창 위로 열린 하단 드로어. 드래그 핸들, ‘일일 활동 목표’ 제목, 설명, 슬라이더, 완료 버튼이 표시되어 있음](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![어둡게 처리된 창 위로 열린 하단 드로어. 드래그 핸들, ‘일일 활동 목표’ 제목, 설명, 슬라이더, 완료 버튼이 표시되어 있음](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [팝오버](/experimental/fluidui/reference/components/popover/)
 ![치수 버튼 아래에 열린 팝오버. 치수 제목, 흐리게 표시된 안내 문구, 너비와 높이를 입력하는 두 개의 입력란이 있음](/assets/fluidui/reference/popover-dark.webp?theme=dark)

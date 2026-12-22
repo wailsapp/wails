@@ -487,13 +487,16 @@
       "adoptedFrom": "working-tree"
     },
     "b0054-heading-01": {
-      "sourceHash": "e190d6e7da0fe7b1995e81224b95e0c724981977ed967a2c0c36186d9cc7bae8",
-      "targetHash": "2e546c6e0e42259273147e3c3d803ab79ab530f16ef6af18a17209fc8c4a7e0d",
-      "status": "adopted",
+      "sourceHash": "521e3e2a6ad991fa276ed8a44a90f477b0ed41c24be3e97897091747d9214231",
+      "targetHash": "1bbda87d63667688878b1eabff03528ac88c7ca8183e4e22ed14a88b8950751c",
+      "machineHash": "1bbda87d63667688878b1eabff03528ac88c7ca8183e4e22ed14a88b8950751c",
+      "machineText": "![暗く表示されたウィンドウの下部に開いているドロワー。ドラッグハンドル、「Daily move goal」というタイトル、説明、スライダー、Done ボタンが表示されている](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![暗く表示されたウィンドウの下部に開いているドロワー。ドラッグハンドル、「Daily move goal」というタイトル、説明、スライダー、Done ボタンが表示されている](/assets/fluidui/reference/drawer-light.webp?theme=light)",
+      "status": "machine-translated",
       "sourcePreview": "![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descri…",
-      "provider": "adopted",
-      "updatedAt": "2026-12-21T23:27:03Z",
-      "adoptedFrom": "working-tree"
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T12:25:25Z"
     },
     "b0055-heading-01": {
       "sourceHash": "894276fc59186b92e30eea893c65bc90b3059c12e3448fd7b5ffffae70661f5f",

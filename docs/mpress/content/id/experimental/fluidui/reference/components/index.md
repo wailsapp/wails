@@ -215,8 +215,8 @@ Setiap komponen tersedia dalam paket `github.com/wailsapp/wails/v3/pkg/fluidui` 
 ![Panel lembar terbuka di tepi kanan berjudul Pengaturan, dengan deskripsi, input nama tampilan, sakelar Notifikasi email yang aktif, dan tombol Simpan perubahan, di atas jendela yang diredupkan](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [Laci](/experimental/fluidui/reference/components/drawer/)
-![Laci terbuka di bagian bawah jendela dengan gagang seret, judul Target aktivitas harian, deskripsi, penggeser, dan tombol Selesai, di atas jendela yang diredupkan, dengan tooltip kecil di atas gagang](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![Laci terbuka di bagian bawah jendela dengan gagang seret, judul Target aktivitas harian, deskripsi, penggeser, dan tombol Selesai, di atas jendela yang diredupkan, dengan tooltip kecil di atas gagang](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![Drawer terbuka di bagian bawah jendela dengan gagang seret, judul Target gerak harian, deskripsi, penggeser, dan tombol Selesai, di atas jendela yang diredupkan](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![Drawer terbuka di bagian bawah jendela dengan gagang seret, judul Target gerak harian, deskripsi, penggeser, dan tombol Selesai, di atas jendela yang diredupkan](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [Popover](/experimental/fluidui/reference/components/popover/)
 ![Popover terbuka di bawah tombol Dimensi, dengan judul Dimensi, petunjuk yang diredupkan, serta dua input untuk lebar dan tinggi](/assets/fluidui/reference/popover-dark.webp?theme=dark)

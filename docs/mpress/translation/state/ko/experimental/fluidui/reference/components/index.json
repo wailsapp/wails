@@ -643,16 +643,16 @@
       "updatedAt": "2026-12-21T22:48:48Z"
     },
     "b0054-heading-01": {
-      "sourceHash": "e190d6e7da0fe7b1995e81224b95e0c724981977ed967a2c0c36186d9cc7bae8",
-      "targetHash": "7137e926e99824f5728ffafdf70a2cf9bf13d34c2ad2f297bc5692f0ee348ba2",
-      "machineHash": "7137e926e99824f5728ffafdf70a2cf9bf13d34c2ad2f297bc5692f0ee348ba2",
-      "machineText": "![어두워진 창 하단에 열린 드로어. 드래그 핸들, 일일 운동 목표 제목, 설명, 슬라이더, 완료 버튼이 있으며, 핸들 위에는 작은 도구 설명이 있음](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![어두워진 창 하단에 열린 드로어. 드래그 핸들, 일일 운동 목표 제목, 설명, 슬라이더, 완료 버튼이 있으며, 핸들 위에는 작은 도구 설명이 있음](/assets/fluidui/reference/drawer-light.webp?theme=light)",
+      "sourceHash": "521e3e2a6ad991fa276ed8a44a90f477b0ed41c24be3e97897091747d9214231",
+      "targetHash": "7ca04130a3255a5645af47bc4d67675e800a5bf6de9b987494322c043073cf35",
+      "machineHash": "7ca04130a3255a5645af47bc4d67675e800a5bf6de9b987494322c043073cf35",
+      "machineText": "![어둡게 처리된 창 위로 열린 하단 드로어. 드래그 핸들, ‘일일 활동 목표’ 제목, 설명, 슬라이더, 완료 버튼이 표시되어 있음](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![어둡게 처리된 창 위로 열린 하단 드로어. 드래그 핸들, ‘일일 활동 목표’ 제목, 설명, 슬라이더, 완료 버튼이 표시되어 있음](/assets/fluidui/reference/drawer-light.webp?theme=light)",
       "status": "machine-translated",
       "sourcePreview": "![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descri…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:48:48Z"
+      "updatedAt": "2026-12-22T12:25:24Z"
     },
     "b0055-heading-01": {
       "sourceHash": "894276fc59186b92e30eea893c65bc90b3059c12e3448fd7b5ffffae70661f5f",

@@ -6,8 +6,8 @@ sourcePath: "experimental/fluidui/reference/components/drawer.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/drawer-dark.webp?theme=dark" alt="Uma gaveta aberta na parte inferior da janela, com uma alça de arraste, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluído, sobre uma janela escurecida, com uma pequena dica acima da alça" width="840" height="380">
-<img src="/assets/fluidui/reference/drawer-light.webp?theme=light" alt="Uma gaveta aberta na parte inferior da janela, com uma alça de arraste, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluído, sobre uma janela escurecida, com uma pequena dica acima da alça" width="840" height="380">
+<img src="/assets/fluidui/reference/drawer-dark.webp?theme=dark" alt="Uma gaveta aberta na parte inferior da janela, com uma alça de arraste, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluído, sobre uma janela escurecida" width="840" height="380">
+<img src="/assets/fluidui/reference/drawer-light.webp?theme=light" alt="Uma gaveta aberta na parte inferior da janela, com uma alça de arraste, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluído, sobre uma janela escurecida" width="840" height="380">
 </figure>
 
 ## Exemplo
@@ -24,7 +24,7 @@ func drawerExample() fluidui.Element {
 			Description: "Set how many calories you want to burn each day.",
 			SnapPoints:  []float64{.6, .9},
 			Content: []fluidui.Element{
-				fluidui.NewSlider(fluidui.SliderProps{Value: 350, Min: 100, Max: 800}),
+				fluidui.NewSlider(fluidui.SliderProps{Value: 350, Min: 100, Max: 800}).ID("calories"),
 			},
 			Footer: []fluidui.Element{fluidui.NewButton("Done", fluidui.ButtonProps{CloseTarget: "goal"})},
 		}).ID("goal"))

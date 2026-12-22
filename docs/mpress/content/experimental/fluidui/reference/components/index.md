@@ -217,8 +217,8 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![An open sheet on the right edge titled Settings with a description, a display name input, an Email notifications switch that is on and a Save changes button, over a dimmed window](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [Drawer](/experimental/fluidui/reference/components/drawer/)
-![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a description, a slider and a Done button, over a dimmed window, with a small tooltip above the handle](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a description, a slider and a Done button, over a dimmed window, with a small tooltip above the handle](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a description, a slider and a Done button, over a dimmed window](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a description, a slider and a Done button, over a dimmed window](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [Popover](/experimental/fluidui/reference/components/popover/)
 ![An open popover under a Dimensions button, with the heading Dimensions, a muted hint and two inputs for width and height](/assets/fluidui/reference/popover-dark.webp?theme=dark)

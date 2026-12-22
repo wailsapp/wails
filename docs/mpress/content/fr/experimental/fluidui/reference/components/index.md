@@ -215,8 +215,8 @@ Tous les composants se trouvent dans le paquet `github.com/wailsapp/wails/v3/pkg
 ![Un panneau ouvert sur le bord droit, intitulé Paramètres, avec une description, un champ de saisie du nom d’affichage, un interrupteur Notifications par e-mail activé et un bouton Enregistrer les modifications, au-dessus d’une fenêtre assombrie](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [Tiroir](/experimental/fluidui/reference/components/drawer/)
-![Un tiroir ouvert en bas de la fenêtre, avec une poignée de déplacement, le titre Objectif d’activité quotidien, une description, un curseur et un bouton Terminé, au-dessus d’une fenêtre assombrie, avec une petite infobulle au-dessus de la poignée](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![Un tiroir ouvert en bas de la fenêtre, avec une poignée de déplacement, le titre Objectif d’activité quotidien, une description, un curseur et un bouton Terminé, au-dessus d’une fenêtre assombrie, avec une petite infobulle au-dessus de la poignée](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![Un tiroir ouvert en bas de la fenêtre, au-dessus d’une fenêtre assombrie, avec une poignée de déplacement, le titre Objectif de mouvement quotidien, une description, un curseur et un bouton Terminé](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![Un tiroir ouvert en bas de la fenêtre, au-dessus d’une fenêtre assombrie, avec une poignée de déplacement, le titre Objectif de mouvement quotidien, une description, un curseur et un bouton Terminé](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [Fenêtre contextuelle](/experimental/fluidui/reference/components/popover/)
 ![Une fenêtre contextuelle ouverte sous un bouton Dimensions, avec l’en-tête Dimensions, une indication estompée et deux champs de saisie pour la largeur et la hauteur](/assets/fluidui/reference/popover-dark.webp?theme=dark)

@@ -217,8 +217,8 @@ todos de uma vez, crie a [galeria de componentes](/experimental/fluidui/componen
 ![Um painel aberto na borda direita, intitulado Configurações, com uma descrição, um campo de nome de exibição, um controle ativado de Notificações por e-mail e um botão Salvar alterações, sobre uma janela escurecida](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [Gaveta](/experimental/fluidui/reference/components/drawer/)
-![Uma gaveta aberta na parte inferior da janela, com uma alça de arrastar, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluir, sobre uma janela escurecida, com uma pequena dica acima da alça](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![Uma gaveta aberta na parte inferior da janela, com uma alça de arrastar, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluir, sobre uma janela escurecida, com uma pequena dica acima da alça](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![Uma gaveta aberta na parte inferior da janela, com uma alça de arrastar, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluir, sobre uma janela escurecida](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![Uma gaveta aberta na parte inferior da janela, com uma alça de arrastar, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluir, sobre uma janela escurecida](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [Popover](/experimental/fluidui/reference/components/popover/)
 ![Um popover aberto sob um botão Dimensões, com o título Dimensões, uma dica em tom discreto e dois campos para largura e altura](/assets/fluidui/reference/popover-dark.webp?theme=dark)

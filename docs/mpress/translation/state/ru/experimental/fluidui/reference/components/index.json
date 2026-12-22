@@ -643,16 +643,16 @@
       "updatedAt": "2026-12-21T23:17:15Z"
     },
     "b0054-heading-01": {
-      "sourceHash": "e190d6e7da0fe7b1995e81224b95e0c724981977ed967a2c0c36186d9cc7bae8",
-      "targetHash": "eabad1b794f00ca0d58817e60b25ac86a8bc4401a54b322dd69458ad04ec2c03",
-      "machineHash": "eabad1b794f00ca0d58817e60b25ac86a8bc4401a54b322dd69458ad04ec2c03",
-      "machineText": "![Открытая в нижней части окна выдвижная панель с маркером перетаскивания, заголовком «Дневная цель активности», описанием, ползунком и кнопкой «Готово» поверх затемнённого окна; над маркером отображается небольшая подсказка](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![Открытая в нижней части окна выдвижная панель с маркером перетаскивания, заголовком «Дневная цель активности», описанием, ползунком и кнопкой «Готово» поверх затемнённого окна; над маркером отображается небольшая подсказка](/assets/fluidui/reference/drawer-light.webp?theme=light)",
+      "sourceHash": "521e3e2a6ad991fa276ed8a44a90f477b0ed41c24be3e97897091747d9214231",
+      "targetHash": "6c23b62526a0678c0aee3143ac784686190e27d28b5e6c89a92b910c09a7f440",
+      "machineHash": "6c23b62526a0678c0aee3143ac784686190e27d28b5e6c89a92b910c09a7f440",
+      "machineText": "![Открытая панель в нижней части окна с маркером перетаскивания, заголовком «Ежедневная цель активности», описанием, ползунком и кнопкой «Готово» поверх затемнённого окна](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![Открытая панель в нижней части окна с маркером перетаскивания, заголовком «Ежедневная цель активности», описанием, ползунком и кнопкой «Готово» поверх затемнённого окна](/assets/fluidui/reference/drawer-light.webp?theme=light)",
       "status": "machine-translated",
       "sourcePreview": "![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descri…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T23:17:15Z"
+      "updatedAt": "2026-12-22T12:25:24Z"
     },
     "b0055-heading-01": {
       "sourceHash": "894276fc59186b92e30eea893c65bc90b3059c12e3448fd7b5ffffae70661f5f",

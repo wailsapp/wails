@@ -187,28 +187,28 @@
       "updatedAt": "2026-12-21T22:04:54Z"
     },
     "h0001-text-001": {
-      "sourceHash": "3501c55759d033940a4ab75bf4cb728c8e0898da41b47ca9f45bb8457b44ddc0",
-      "targetHash": "c070e2cbf4c2c998c90173ad39203417f0d57c1fe69af6bf6183115e3ade717c",
-      "machineHash": "c070e2cbf4c2c998c90173ad39203417f0d57c1fe69af6bf6183115e3ade717c",
-      "machineText": "Un tiroir ouvert au bas de la fenêtre, avec une poignée de déplacement, le titre Objectif de mouvement quotidien, une description, un curseur et un bouton Terminé, superposé à une fenêtre assombrie, avec une petite infobulle au-dessus de la poignée",
+      "sourceHash": "de9d08cfde9552fa4a08ac8bcac449c84c817a142be3ec2aec972281235c1280",
+      "targetHash": "8280bce71a5c871a611dfa6f03e20cf50cb3beb1f56e9796f70b7af33e521ded",
+      "machineHash": "8280bce71a5c871a611dfa6f03e20cf50cb3beb1f56e9796f70b7af33e521ded",
+      "machineText": "Un tiroir ouvert en bas de la fenêtre, affiché par-dessus une fenêtre assombrie, avec une poignée de redimensionnement, le titre « Objectif de mouvement quotidien », une description, un curseur et un bouton « Terminé »",
       "status": "machine-translated",
       "sourcePreview": "An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descript…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:04:54Z"
+      "updatedAt": "2026-12-22T12:25:16Z"
     },
     "h0001-text-002": {
-      "sourceHash": "3501c55759d033940a4ab75bf4cb728c8e0898da41b47ca9f45bb8457b44ddc0",
-      "targetHash": "c070e2cbf4c2c998c90173ad39203417f0d57c1fe69af6bf6183115e3ade717c",
-      "machineHash": "c070e2cbf4c2c998c90173ad39203417f0d57c1fe69af6bf6183115e3ade717c",
-      "machineText": "Un tiroir ouvert au bas de la fenêtre, avec une poignée de déplacement, le titre Objectif de mouvement quotidien, une description, un curseur et un bouton Terminé, superposé à une fenêtre assombrie, avec une petite infobulle au-dessus de la poignée",
+      "sourceHash": "de9d08cfde9552fa4a08ac8bcac449c84c817a142be3ec2aec972281235c1280",
+      "targetHash": "8280bce71a5c871a611dfa6f03e20cf50cb3beb1f56e9796f70b7af33e521ded",
+      "machineHash": "8280bce71a5c871a611dfa6f03e20cf50cb3beb1f56e9796f70b7af33e521ded",
+      "machineText": "Un tiroir ouvert en bas de la fenêtre, affiché par-dessus une fenêtre assombrie, avec une poignée de redimensionnement, le titre « Objectif de mouvement quotidien », une description, un curseur et un bouton « Terminé »",
       "status": "machine-translated",
       "sourcePreview": "An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descript…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:04:54Z"
+      "updatedAt": "2026-12-22T12:25:16Z"
     }
   }
 }

@@ -6,8 +6,8 @@ sourcePath: "experimental/fluidui/reference/components/drawer.md"
 ---
 
 <figure class="component-shot wide">
-<img src="/assets/fluidui/reference/drawer-dark.webp?theme=dark" alt="視窗底部開啟的抽屜，帶有拖曳把手、標題「每日活動目標」、說明、滑桿及「完成」按鈕；抽屜覆蓋在變暗的視窗上，把手上方有一個小型工具提示" width="840" height="380">
-<img src="/assets/fluidui/reference/drawer-light.webp?theme=light" alt="視窗底部開啟的抽屜，帶有拖曳把手、標題「每日活動目標」、說明、滑桿及「完成」按鈕；抽屜覆蓋在變暗的視窗上，把手上方有一個小型工具提示" width="840" height="380">
+<img src="/assets/fluidui/reference/drawer-dark.webp?theme=dark" alt="視窗底部開啟的抽屜式面板，帶有拖曳控點、標題「每日活動目標」、說明文字、滑桿和「完成」按鈕，背景視窗已變暗" width="840" height="380">
+<img src="/assets/fluidui/reference/drawer-light.webp?theme=light" alt="視窗底部開啟的抽屜式面板，帶有拖曳控點、標題「每日活動目標」、說明文字、滑桿和「完成」按鈕，背景視窗已變暗" width="840" height="380">
 </figure>
 
 ## 範例
@@ -24,7 +24,7 @@ func drawerExample() fluidui.Element {
 			Description: "Set how many calories you want to burn each day.",
 			SnapPoints:  []float64{.6, .9},
 			Content: []fluidui.Element{
-				fluidui.NewSlider(fluidui.SliderProps{Value: 350, Min: 100, Max: 800}),
+				fluidui.NewSlider(fluidui.SliderProps{Value: 350, Min: 100, Max: 800}).ID("calories"),
 			},
 			Footer: []fluidui.Element{fluidui.NewButton("Done", fluidui.ButtonProps{CloseTarget: "goal"})},
 		}).ID("goal"))

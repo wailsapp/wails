@@ -215,8 +215,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![窗口右侧边缘已打开一个标题为“设置”的侧边面板，其中包含说明、显示名称输入框、已开启的“电子邮件通知”开关和“保存更改”按钮；面板覆盖在变暗的窗口上](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [抽屉](/experimental/fluidui/reference/components/drawer/)
-![窗口底部已打开一个抽屉，其中有拖动手柄、“每日活动目标”标题、说明、滑块和“完成”按钮；抽屉覆盖在变暗的窗口上，手柄上方有一个小工具提示](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![窗口底部已打开一个抽屉，其中有拖动手柄、“每日活动目标”标题、说明、滑块和“完成”按钮；抽屉覆盖在变暗的窗口上，手柄上方有一个小工具提示](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![窗口底部打开的抽屉，带有拖动手柄、标题“每日活动目标”、说明、滑块和“完成”按钮，背景窗口已变暗](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![窗口底部打开的抽屉，带有拖动手柄、标题“每日活动目标”、说明、滑块和“完成”按钮，背景窗口已变暗](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [弹出框](/experimental/fluidui/reference/components/popover/)
 ![“尺寸”按钮下方已打开一个弹出框，其中有“尺寸”标题、弱化显示的提示，以及宽度和高度两个输入框](/assets/fluidui/reference/popover-dark.webp?theme=dark)

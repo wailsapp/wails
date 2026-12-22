@@ -217,8 +217,8 @@ auf einmal zu sehen, erstelle die [Komponentengalerie](/experimental/fluidui/com
 ![Eine geöffnete Seitenleiste am rechten Rand mit dem Titel „Einstellungen“, einer Beschreibung, einem Eingabefeld für den Anzeigenamen, einem aktivierten Schalter für E-Mail-Benachrichtigungen und der Schaltfläche „Änderungen speichern“ über einem abgedunkelten Fenster](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [Schublade](/experimental/fluidui/reference/components/drawer/)
-![Eine geöffnete Schublade am unteren Fensterrand mit einem Ziehgriff, dem Titel „Tägliches Bewegungsziel“, einer Beschreibung, einem Schieberegler und der Schaltfläche „Fertig“ über einem abgedunkelten Fenster sowie einem kleinen Tooltip über dem Griff](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![Eine geöffnete Schublade am unteren Fensterrand mit einem Ziehgriff, dem Titel „Tägliches Bewegungsziel“, einer Beschreibung, einem Schieberegler und der Schaltfläche „Fertig“ über einem abgedunkelten Fenster sowie einem kleinen Tooltip über dem Griff](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![Ein geöffnetes Drawer-Element am unteren Fensterrand mit einem Ziehgriff, dem Titel „Tägliches Bewegungsziel“, einer Beschreibung, einem Schieberegler und einer Schaltfläche „Fertig“ über einem abgedunkelten Fenster](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![Ein geöffnetes Drawer-Element am unteren Fensterrand mit einem Ziehgriff, dem Titel „Tägliches Bewegungsziel“, einer Beschreibung, einem Schieberegler und einer Schaltfläche „Fertig“ über einem abgedunkelten Fenster](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [Popover](/experimental/fluidui/reference/components/popover/)
 ![Ein geöffnetes Popover unter der Schaltfläche „Abmessungen“ mit der Überschrift „Abmessungen“, einem dezenten Hinweis und zwei Eingabefeldern für Breite und Höhe](/assets/fluidui/reference/popover-dark.webp?theme=dark)

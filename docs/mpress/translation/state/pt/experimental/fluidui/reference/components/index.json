@@ -643,16 +643,16 @@
       "updatedAt": "2026-12-21T22:07:32Z"
     },
     "b0054-heading-01": {
-      "sourceHash": "e190d6e7da0fe7b1995e81224b95e0c724981977ed967a2c0c36186d9cc7bae8",
-      "targetHash": "5c08e48b0707e91cb05480fa7fea755ed0341a2fa8dd13165d6336a6ee9b0723",
-      "machineHash": "5c08e48b0707e91cb05480fa7fea755ed0341a2fa8dd13165d6336a6ee9b0723",
-      "machineText": "![Uma gaveta aberta na parte inferior da janela, com uma alça de arrastar, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluir, sobre uma janela escurecida, com uma pequena dica acima da alça](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![Uma gaveta aberta na parte inferior da janela, com uma alça de arrastar, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluir, sobre uma janela escurecida, com uma pequena dica acima da alça](/assets/fluidui/reference/drawer-light.webp?theme=light)",
+      "sourceHash": "521e3e2a6ad991fa276ed8a44a90f477b0ed41c24be3e97897091747d9214231",
+      "targetHash": "6141f9ccb46f52b038825107a62c1978dc2210d0c581835d3c81bc1552871165",
+      "machineHash": "6141f9ccb46f52b038825107a62c1978dc2210d0c581835d3c81bc1552871165",
+      "machineText": "![Uma gaveta aberta na parte inferior da janela, com uma alça de arrastar, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluir, sobre uma janela escurecida](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![Uma gaveta aberta na parte inferior da janela, com uma alça de arrastar, o título Meta diária de movimento, uma descrição, um controle deslizante e um botão Concluir, sobre uma janela escurecida](/assets/fluidui/reference/drawer-light.webp?theme=light)",
       "status": "machine-translated",
       "sourcePreview": "![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descri…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:32Z"
+      "updatedAt": "2026-12-22T12:25:23Z"
     },
     "b0055-heading-01": {
       "sourceHash": "894276fc59186b92e30eea893c65bc90b3059c12e3448fd7b5ffffae70661f5f",

@@ -215,8 +215,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![視窗右側已開啟、標題為「Settings」的面板，其中包含說明、顯示名稱輸入欄位、已開啟的「Email notifications」開關和「Save changes」按鈕；下方是已變暗的視窗](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [抽屜](/experimental/fluidui/reference/components/drawer/)
-![視窗底部已開啟的抽屜，其中有拖曳把手、標題「Daily move goal」、說明、滑桿和「Done」按鈕；下方是已變暗的視窗，把手上方另有一個小型工具提示](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![視窗底部已開啟的抽屜，其中有拖曳把手、標題「Daily move goal」、說明、滑桿和「Done」按鈕；下方是已變暗的視窗，把手上方另有一個小型工具提示](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![視窗底部開啟的抽屜，包含拖曳控點、「每日活動目標」標題、說明、滑桿和「完成」按鈕，背景視窗已變暗](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![視窗底部開啟的抽屜，包含拖曳控點、「每日活動目標」標題、說明、滑桿和「完成」按鈕，背景視窗已變暗](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [彈出框](/experimental/fluidui/reference/components/popover/)
 ![「Dimensions」按鈕下方已開啟的彈出框，其中有標題「Dimensions」、淡色提示，以及寬度和高度兩個輸入欄位](/assets/fluidui/reference/popover-dark.webp?theme=dark)

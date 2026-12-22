@@ -643,16 +643,16 @@
       "updatedAt": "2026-12-21T22:10:01Z"
     },
     "b0054-heading-01": {
-      "sourceHash": "e190d6e7da0fe7b1995e81224b95e0c724981977ed967a2c0c36186d9cc7bae8",
-      "targetHash": "20389bbc1820f90706213ed952a04de3e8a2b48ef7e1986f2b886a8287af63b1",
-      "machineHash": "20389bbc1820f90706213ed952a04de3e8a2b48ef7e1986f2b886a8287af63b1",
-      "machineText": "![窗口底部已打开一个抽屉，其中有拖动手柄、“每日活动目标”标题、说明、滑块和“完成”按钮；抽屉覆盖在变暗的窗口上，手柄上方有一个小工具提示](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![窗口底部已打开一个抽屉，其中有拖动手柄、“每日活动目标”标题、说明、滑块和“完成”按钮；抽屉覆盖在变暗的窗口上，手柄上方有一个小工具提示](/assets/fluidui/reference/drawer-light.webp?theme=light)",
+      "sourceHash": "521e3e2a6ad991fa276ed8a44a90f477b0ed41c24be3e97897091747d9214231",
+      "targetHash": "36d23e7b28b36fbb833a5e90db716fc263c47f3046b4fc51dc2cabfcef85fb2c",
+      "machineHash": "36d23e7b28b36fbb833a5e90db716fc263c47f3046b4fc51dc2cabfcef85fb2c",
+      "machineText": "![窗口底部打开的抽屉，带有拖动手柄、标题“每日活动目标”、说明、滑块和“完成”按钮，背景窗口已变暗](/assets/fluidui/reference/drawer-dark.webp?theme=dark)\n![窗口底部打开的抽屉，带有拖动手柄、标题“每日活动目标”、说明、滑块和“完成”按钮，背景窗口已变暗](/assets/fluidui/reference/drawer-light.webp?theme=light)",
       "status": "machine-translated",
       "sourcePreview": "![An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descri…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:10:01Z"
+      "updatedAt": "2026-12-22T12:25:24Z"
     },
     "b0055-heading-01": {
       "sourceHash": "894276fc59186b92e30eea893c65bc90b3059c12e3448fd7b5ffffae70661f5f",

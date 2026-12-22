@@ -217,8 +217,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![右端に開いた Settings というタイトルのシートで、説明、表示名の入力、オンの Email notifications スイッチ、Save changes ボタンがあり、背後のウィンドウは暗くなっている](/assets/fluidui/reference/sheet-light.webp?theme=light)
 ---
 [ドロワー](/experimental/fluidui/reference/components/drawer/)
-![ウィンドウの下部に開いたドロワーで、ドラッグハンドル、Daily move goal というタイトル、説明、スライダー、Done ボタンがあり、背後のウィンドウは暗くなっていて、ハンドルの上に小さなツールチップがある](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
-![ウィンドウの下部に開いたドロワーで、ドラッグハンドル、Daily move goal というタイトル、説明、スライダー、Done ボタンがあり、背後のウィンドウは暗くなっていて、ハンドルの上に小さなツールチップがある](/assets/fluidui/reference/drawer-light.webp?theme=light)
+![暗く表示されたウィンドウの下部に開いているドロワー。ドラッグハンドル、「Daily move goal」というタイトル、説明、スライダー、Done ボタンが表示されている](/assets/fluidui/reference/drawer-dark.webp?theme=dark)
+![暗く表示されたウィンドウの下部に開いているドロワー。ドラッグハンドル、「Daily move goal」というタイトル、説明、スライダー、Done ボタンが表示されている](/assets/fluidui/reference/drawer-light.webp?theme=light)
 ---
 [ポップオーバー](/experimental/fluidui/reference/components/popover/)
 ![Dimensions ボタンの下に開いたポップオーバーで、Dimensions という見出し、控えめなヒント、幅と高さの二つの入力がある](/assets/fluidui/reference/popover-dark.webp?theme=dark)

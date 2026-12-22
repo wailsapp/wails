@@ -187,28 +187,28 @@
       "updatedAt": "2026-12-21T22:08:01Z"
     },
     "h0001-text-001": {
-      "sourceHash": "3501c55759d033940a4ab75bf4cb728c8e0898da41b47ca9f45bb8457b44ddc0",
-      "targetHash": "41cf1665d4b6245b852bd0b1729f69977b4826b2e7083b037d3825aa0d954a34",
-      "machineHash": "41cf1665d4b6245b852bd0b1729f69977b4826b2e7083b037d3825aa0d954a34",
-      "machineText": "어두워진 창 위로 창 하단에 열린 드로어가 있으며, 드래그 핸들, 일일 활동 목표라는 제목, 설명, 슬라이더, 완료 버튼이 있고 핸들 위에는 작은 툴팁이 표시된 모습",
+      "sourceHash": "de9d08cfde9552fa4a08ac8bcac449c84c817a142be3ec2aec972281235c1280",
+      "targetHash": "0b68c125ed38c1f2dcd0f9e23997b43d408288839d323efe5d22de39c9e7f1b8",
+      "machineHash": "0b68c125ed38c1f2dcd0f9e23997b43d408288839d323efe5d22de39c9e7f1b8",
+      "machineText": "어둡게 처리된 창 위에 드래그 핸들, ‘일일 활동 목표’ 제목, 설명, 슬라이더, 완료 버튼이 표시된 열린 드로어가 창 하단에 있는 모습",
       "status": "machine-translated",
       "sourcePreview": "An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descript…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:08:01Z"
+      "updatedAt": "2026-12-22T12:25:16Z"
     },
     "h0001-text-002": {
-      "sourceHash": "3501c55759d033940a4ab75bf4cb728c8e0898da41b47ca9f45bb8457b44ddc0",
-      "targetHash": "41cf1665d4b6245b852bd0b1729f69977b4826b2e7083b037d3825aa0d954a34",
-      "machineHash": "41cf1665d4b6245b852bd0b1729f69977b4826b2e7083b037d3825aa0d954a34",
-      "machineText": "어두워진 창 위로 창 하단에 열린 드로어가 있으며, 드래그 핸들, 일일 활동 목표라는 제목, 설명, 슬라이더, 완료 버튼이 있고 핸들 위에는 작은 툴팁이 표시된 모습",
+      "sourceHash": "de9d08cfde9552fa4a08ac8bcac449c84c817a142be3ec2aec972281235c1280",
+      "targetHash": "0b68c125ed38c1f2dcd0f9e23997b43d408288839d323efe5d22de39c9e7f1b8",
+      "machineHash": "0b68c125ed38c1f2dcd0f9e23997b43d408288839d323efe5d22de39c9e7f1b8",
+      "machineText": "어둡게 처리된 창 위에 드래그 핸들, ‘일일 활동 목표’ 제목, 설명, 슬라이더, 완료 버튼이 표시된 열린 드로어가 창 하단에 있는 모습",
       "status": "machine-translated",
       "sourcePreview": "An open drawer at the bottom of the window with a drag handle, the title Daily move goal, a descript…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:08:01Z"
+      "updatedAt": "2026-12-22T12:25:16Z"
     }
   }
 }
