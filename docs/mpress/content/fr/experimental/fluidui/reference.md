@@ -37,6 +37,32 @@ Ces modèles sont également des `main.go`. Chacun fournit une structure d’app
 | `fluid-wizard` | Un assistant de configuration : des étapes, une barre de progression, Précédent et Suivant |
 | `fluid-launcher` | Un lanceur de commandes sans cadre, à la manière de Spotlight, qu’un raccourci clavier global permet de faire réapparaître |
 
+@carousel{label="Les modèles de mise en page, tels que wails3 init les génère"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="Un nouveau projet fluid-sidebar : une barre latérale affichant le nom du projet ainsi que les entrées Accueil, Projets et Paramètres, à côté de la page Accueil"}
+
+**`fluid-sidebar`.** Une barre latérale de pages à côté de la page choisie.
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="Le panneau fluid-tray : le nom du projet, sa durée d’exécution, les interrupteurs En cours d’exécution et Notifications, ainsi que Quitter"}
+
+**`fluid-tray`.** Le petit panneau ouvert par l’icône de la zone de notification.
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="Un nouveau projet fluid-navbar : une barre supérieure avec un champ de recherche, l’entrée Aide et un avatar, au-dessus d’une barre latérale de pages et d’une vue d’ensemble comprenant trois chiffres clés"}
+
+**`fluid-navbar`.** Une barre de navigation en haut, au-dessus d’une barre latérale et de la page.
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="Un nouveau projet fluid-list-detail : une liste de contacts à gauche et les détails du contact choisi à droite, séparés par une barre de redimensionnement"}
+
+**`fluid-list-detail`.** Une liste à côté de l’entrée choisie, avec une barre de séparation à faire glisser.
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="La première étape d’un nouveau projet fluid-wizard : Étape 1 sur 4, avec une barre de progression, une page de bienvenue et les boutons Précédent et Suivant"}
+
+**`fluid-wizard`.** Des étapes avec une barre de progression, Précédent et Suivant.
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="La fenêtre fluid-launcher : un champ de recherche au-dessus d’une liste de commandes et une indication précisant que Ctrl+Shift+Space la fait réapparaître"}
+
+**`fluid-launcher`.** Un lanceur de commandes qu’un raccourci global fait réapparaître.
+@end
+
 Le README de chaque projet indique où se trouve chaque élément et ce qu’il faut modifier en premier.
 
 ## Mettre à jour FluidUI

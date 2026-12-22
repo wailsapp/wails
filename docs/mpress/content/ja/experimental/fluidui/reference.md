@@ -37,6 +37,32 @@ sourcePath: "experimental/fluidui/reference.md"
 | `fluid-wizard` | セットアップアシスタント。手順、進行状況バー、Back、Next で構成されます |
 | `fluid-launcher` | Spotlight のようなフレームレスのコマンドランチャー。グローバルショートカットで再表示できます |
 
+@carousel{label="wails3 init で作成されるレイアウトテンプレート"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="新しい fluid-sidebar プロジェクト：プロジェクト名と Home、Projects、Settings を表示するサイドバーが Home ページの横に配置されている"}
+
+**`fluid-sidebar`.** 選択したページの横に配置されるページ用サイドバー。
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="fluid-tray パネル：プロジェクト名、実行時間、Running と Notifications のスイッチ、および Quit"}
+
+**`fluid-tray`.** トレイアイコンから開く小さなパネル。
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="新しい fluid-navbar プロジェクト：検索、Help、アバターを備えた上部バーの下に、ページ用サイドバーと3つの数値を表示する Overview が配置されている"}
+
+**`fluid-navbar`.** サイドバーとページの上部に横いっぱいに配置されるナビゲーションバー。
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="新しい fluid-list-detail プロジェクト：左側に連絡先の一覧、右側に選択した連絡先の詳細が表示され、その間に区切り線がある"}
+
+**`fluid-list-detail`.** 選択した項目の横に配置され、区切り線をドラッグできるリスト。
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="新しい fluid-wizard プロジェクトの最初のステップ：進行状況バー、Welcome ページ、Back ボタンと Next ボタンを備えた、全 4 ステップ中のステップ 1"}
+
+**`fluid-wizard`.** 進行状況バー、Back、Next を備えたステップ。
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="fluid-launcher ウィンドウ：コマンド一覧の上に検索フィールドがあり、Ctrl+Shift+Space で再表示できることを示すヒントがある"}
+
+**`fluid-launcher`.** グローバルショートカットで再表示できるコマンドランチャー。
+@end
+
 各プロジェクトの README には、何がどこにあり、最初に何を変更すべきかが記載されています。
 
 ## FluidUI を更新する

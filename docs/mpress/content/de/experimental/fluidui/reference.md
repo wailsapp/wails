@@ -37,6 +37,32 @@ Auch diese Vorlagen sind jeweils eine `main.go`. Sie enthalten bereits eine gän
 | `fluid-wizard` | Ein Einrichtungsassistent mit Schritten, Fortschrittsanzeige sowie „Zurück“ und „Weiter“ |
 | `fluid-launcher` | Ein rahmenloser Befehlsstarter nach Art von Spotlight, den ein globales Tastenkürzel wieder einblendet |
 
+@carousel{label="Die Layoutvorlagen, wie sie von wails3 init erstellt werden"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="Ein neues fluid-sidebar-Projekt: eine Seitenleiste mit dem Projektnamen sowie Home, Projects und Settings neben der Home-Seite"}
+
+**`fluid-sidebar`.** Eine Seitenleiste mit Seiten neben der ausgewählten Seite.
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="Das fluid-tray-Panel: der Projektname, die bisherige Laufzeit, Schalter für Running und Notifications sowie Quit"}
+
+**`fluid-tray`.** Das kleine Panel, das über das Taskleistensymbol geöffnet wird.
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="Ein neues fluid-navbar-Projekt: eine obere Leiste mit Suche, Help und einem Avatar über einer Seitenleiste mit Seiten und einer Overview mit drei Kennzahlen"}
+
+**`fluid-navbar`.** Eine Navigationsleiste am oberen Rand über einer Seitenleiste und der Seite.
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="Ein neues fluid-list-detail-Projekt: links eine Kontaktliste und rechts die Details des ausgewählten Kontakts, dazwischen eine Trennlinie"}
+
+**`fluid-list-detail`.** Eine Liste neben dem ausgewählten Eintrag mit einer verschiebbaren Trennlinie.
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="Der erste Schritt eines neuen fluid-wizard-Projekts: Schritt 1 von 4 mit Fortschrittsbalken, einer Welcome-Seite sowie den Schaltflächen Back und Next"}
+
+**`fluid-wizard`.** Schritte mit Fortschrittsbalken sowie Back und Next.
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="Das fluid-launcher-Fenster: ein Suchfeld über einer Befehlsliste und ein Hinweis, dass Strg+Umschalt+Leertaste es wieder aufruft"}
+
+**`fluid-launcher`.** Ein Befehlsstarter, der über ein globales Tastenkürzel wieder aufgerufen wird.
+@end
+
 Die README jedes Projekts beschreibt, wo sich was befindet und was du zuerst ändern solltest.
 
 ## FluidUI aktualisieren

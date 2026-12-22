@@ -38,6 +38,32 @@ sourcePath: "experimental/fluidui/reference.md"
 | `fluid-wizard` | Мастер настройки: шаги, индикатор выполнения и кнопки «Назад» и «Далее» |
 | `fluid-launcher` | Средство запуска команд без рамки, подобное Spotlight, которое можно повторно вызвать глобальным сочетанием клавиш |
 
+@carousel{label="Шаблоны макетов в том виде, в котором их создаёт wails3 init"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="Новый проект fluid-sidebar: боковая панель с названием проекта и пунктами «Главная», «Проекты» и «Настройки» рядом с главной страницей"}
+
+**`fluid-sidebar`.** Боковая панель со страницами рядом с выбранной страницей.
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="Панель fluid-tray: название проекта, время его работы, переключатели «Запущено» и «Уведомления», а также кнопка «Выйти»"}
+
+**`fluid-tray`.** Небольшая панель, которая открывается по значку в области уведомлений.
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="Новый проект fluid-navbar: верхняя панель с поиском, пунктом «Справка» и аватаром над боковой панелью со страницами и страницей обзора с тремя показателями"}
+
+**`fluid-navbar`.** Панель навигации сверху, над боковой панелью и страницей.
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="Новый проект fluid-list-detail: список контактов слева и сведения о выбранном контакте справа, разделённые перегородкой"}
+
+**`fluid-list-detail`.** Список рядом с выбранной записью и перетаскиваемый разделитель между ними.
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="Первый шаг нового проекта fluid-wizard: шаг 1 из 4 с индикатором выполнения, страницей приветствия и кнопками «Назад» и «Далее»"}
+
+**`fluid-wizard`.** Шаги с индикатором выполнения и кнопками «Назад» и «Далее».
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="Окно fluid-launcher: поле поиска над списком команд и подсказка о том, что сочетание Ctrl+Shift+Space снова открывает окно"}
+
+**`fluid-launcher`.** Панель запуска команд, которую можно снова открыть глобальным сочетанием клавиш.
+@end
+
 В README каждого проекта указано, что где находится и что следует изменить в первую очередь.
 
 ## Обновление FluidUI

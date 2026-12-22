@@ -38,6 +38,32 @@ sourcePath: "experimental/fluidui/reference.md"
 | `fluid-wizard` | 设置向导：包含操作步骤、进度条、“上一步”和“下一步” |
 | `fluid-launcher` | 类似 Spotlight 的无边框命令启动器，可通过全局快捷键再次调出 |
 
+@carousel{label="由 wails3 init 创建的布局模板"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="新建的 fluid-sidebar 项目：侧边栏中显示项目名称以及“主页”“项目”和“设置”，旁边是主页"}
+
+**`fluid-sidebar`.** 所选页面旁显示其他页面的侧边栏。
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="fluid-tray 面板：项目名称、已运行时长、“运行中”和“通知”开关，以及“退出”"}
+
+**`fluid-tray`.** 点击托盘图标打开的小面板。
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="新建的 fluid-navbar 项目：顶部栏中包含搜索、“帮助”和头像，下方是页面侧边栏以及显示三个数字的“概览”页面"}
+
+**`fluid-navbar`.** 顶部横向导航栏，下方是侧边栏和页面。
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="新建的 fluid-list-detail 项目：左侧是联系人列表，右侧是所选联系人的详细信息，中间有一条分隔线"}
+
+**`fluid-list-detail`.** 所选条目旁显示列表，并可拖动分隔线。
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="新建的 fluid-wizard 项目的第一步：带进度条的第 1 步（共 4 步）、欢迎页面，以及“上一步”和“下一步”按钮"}
+
+**`fluid-wizard`.** 带进度条、“上一步”和“下一步”的分步流程。
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="fluid-launcher 窗口：命令列表上方有搜索字段，并提示按 Ctrl+Shift+Space 可将其重新调出"}
+
+**`fluid-launcher`.** 可通过全局快捷键重新调出的命令启动器。
+@end
+
 每个项目的 README 都会说明各部分的位置以及首先要修改的内容。
 
 ## 更新 FluidUI

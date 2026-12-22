@@ -37,6 +37,32 @@ Templat-templat ini juga merupakan `main.go`. Masing-masing sudah memiliki struk
 | `fluid-wizard` | Asisten penyiapan: langkah-langkah, bilah kemajuan, Kembali, dan Berikutnya |
 | `fluid-launcher` | Peluncur perintah tanpa bingkai seperti Spotlight, yang dapat ditampilkan kembali dengan pintasan global |
 
+@carousel{label="Templat tata letak, sebagaimana dibuat oleh wails3 init"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="Proyek fluid-sidebar baru: bilah sisi dengan nama proyek serta Home, Projects, dan Settings, di samping halaman Home"}
+
+**`fluid-sidebar`.** Bilah sisi berisi halaman di samping halaman yang Anda pilih.
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="Panel fluid-tray: nama proyek, durasi proyek telah berjalan, tombol alih Running dan Notifications, serta Quit"}
+
+**`fluid-tray`.** Panel kecil yang dibuka oleh ikon baki sistem.
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="Proyek fluid-navbar baru: bilah atas dengan pencarian, Help, dan avatar, di atas bilah sisi berisi halaman serta halaman Overview dengan tiga angka"}
+
+**`fluid-navbar`.** Bilah navigasi di bagian atas, di atas bilah sisi dan halaman.
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="Proyek fluid-list-detail baru: daftar kontak di sebelah kiri dan detail kontak yang dipilih di sebelah kanan, dengan pemisah di antaranya"}
+
+**`fluid-list-detail`.** Daftar di samping entri yang dipilih, dengan pemisah yang dapat diseret.
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="Langkah pertama proyek fluid-wizard baru: Langkah 1 dari 4 dengan bilah progres, halaman Welcome, serta tombol Back dan Next"}
+
+**`fluid-wizard`.** Langkah-langkah dengan bilah progres, Back, dan Next.
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="Jendela fluid-launcher: kolom pencarian di atas daftar perintah, serta petunjuk bahwa Ctrl+Shift+Space akan menampilkannya kembali"}
+
+**`fluid-launcher`.** Peluncur perintah yang dapat ditampilkan kembali dengan pintasan global.
+@end
+
 README setiap proyek menjelaskan lokasi setiap bagian dan apa yang perlu diubah terlebih dahulu.
 
 ## Memperbarui FluidUI

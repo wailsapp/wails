@@ -37,6 +37,32 @@ sourcePath: "experimental/fluidui/reference.md"
 | `fluid-wizard` | 設定助理：包含步驟、進度列、上一步和下一步 |
 | `fluid-launcher` | 類似 Spotlight 的無框命令啟動器，可透過全域快速鍵再次叫出 |
 
+@carousel{label="wails3 init 所建立的版面配置範本"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="新的 fluid-sidebar 專案：側邊欄顯示專案名稱及「首頁」、「專案」和「設定」，位於首頁頁面旁"}
+
+**`fluid-sidebar`.** 所選頁面旁設有包含各頁面的側邊欄。
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="fluid-tray 面板：顯示專案名稱、已執行時間、「執行中」與「通知」開關，以及「結束」"}
+
+**`fluid-tray`.** 點選系統匣圖示時開啟的小面板。
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="新的 fluid-navbar 專案：頂端列包含搜尋、「說明」和使用者頭像，位於頁面側邊欄及顯示三項數據的「概觀」上方"}
+
+**`fluid-navbar`.** 頂端有導覽列，下方是側邊欄和頁面。
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="新的 fluid-list-detail 專案：左側是聯絡人清單，右側是所選聯絡人的詳細資料，中間設有分隔線"}
+
+**`fluid-list-detail`.** 所選項目旁設有清單，並可拖曳分隔線。
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="新 fluid-wizard 專案的第一個步驟：第 1 步，共 4 步，包含進度列、歡迎頁面，以及「上一步」和「下一步」按鈕"}
+
+**`fluid-wizard`.** 包含進度列、「上一步」和「下一步」的多個步驟。
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="fluid-launcher 視窗：命令清單上方有搜尋欄位，並提示可按 Ctrl+Shift+Space 重新叫出視窗"}
+
+**`fluid-launcher`.** 可使用全域快速鍵重新叫出的命令啟動器。
+@end
+
 每個專案的 README 都會說明各項內容的位置，以及應優先變更哪些內容。
 
 ## 更新 FluidUI

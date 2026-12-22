@@ -37,6 +37,32 @@ sourcePath: "experimental/fluidui/reference.md"
 | `fluid-wizard` | 단계, 진행률 표시줄, 뒤로 및 다음 버튼으로 구성된 설정 도우미 |
 | `fluid-launcher` | 전역 단축키로 다시 불러올 수 있는 Spotlight 방식의 프레임 없는 명령 실행기 |
 
+@carousel{label="wails3 init에서 생성되는 레이아웃 템플릿"}
+@image{light="/assets/fluidui/templates/fluid-sidebar-light.webp" dark="/assets/fluidui/templates/fluid-sidebar-dark.webp" alt="새 fluid-sidebar 프로젝트: 프로젝트 이름과 Home, Projects, Settings가 표시된 사이드바가 Home 페이지 옆에 배치되어 있음"}
+
+**`fluid-sidebar`.** 선택한 페이지 옆에 페이지 사이드바를 표시합니다.
+---
+@image{light="/assets/fluidui/templates/fluid-tray-light.webp" dark="/assets/fluidui/templates/fluid-tray-dark.webp" alt="fluid-tray 패널: 프로젝트 이름, 실행 시간, Running 및 Notifications 스위치, Quit가 표시되어 있음"}
+
+**`fluid-tray`.** 트레이 아이콘으로 여는 작은 패널입니다.
+---
+@image{light="/assets/fluidui/templates/fluid-navbar-light.webp" dark="/assets/fluidui/templates/fluid-navbar-dark.webp" alt="새 fluid-navbar 프로젝트: 검색, Help, 아바타가 있는 상단 표시줄이 페이지 사이드바와 세 가지 수치가 표시된 Overview 위에 배치되어 있음"}
+
+**`fluid-navbar`.** 사이드바와 페이지 위를 가로지르는 상단 탐색 모음입니다.
+---
+@image{light="/assets/fluidui/templates/fluid-list-detail-light.webp" dark="/assets/fluidui/templates/fluid-list-detail-dark.webp" alt="새 fluid-list-detail 프로젝트: 왼쪽에는 연락처 목록이, 오른쪽에는 선택한 연락처의 세부 정보가 표시되고 그 사이에 구분선이 있음"}
+
+**`fluid-list-detail`.** 선택한 항목 옆에 목록이 있고, 드래그할 수 있는 구분선으로 나뉩니다.
+---
+@image{light="/assets/fluidui/templates/fluid-wizard-light.webp" dark="/assets/fluidui/templates/fluid-wizard-dark.webp" alt="새 fluid-wizard 프로젝트의 첫 단계: 진행률 표시줄, Welcome 페이지, Back 및 Next 버튼과 함께 4단계 중 1단계가 표시되어 있음"}
+
+**`fluid-wizard`.** 진행률 표시줄과 Back 및 Next가 있는 단계별 화면입니다.
+---
+@image{light="/assets/fluidui/templates/fluid-launcher-light.webp" dark="/assets/fluidui/templates/fluid-launcher-dark.webp" alt="fluid-launcher 창: 명령 목록 위에 검색 필드가 있고, Ctrl+Shift+Space를 누르면 창이 다시 나타난다는 안내가 표시되어 있음"}
+
+**`fluid-launcher`.** 전역 단축키로 다시 불러올 수 있는 명령 실행기입니다.
+@end
+
 각 프로젝트의 README에는 무엇이 어디에 있으며 무엇을 먼저 변경해야 하는지 설명되어 있습니다.
 
 ## FluidUI 업데이트
