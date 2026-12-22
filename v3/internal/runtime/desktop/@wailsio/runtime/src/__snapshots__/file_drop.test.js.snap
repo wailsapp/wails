@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`hooks called by Go > forwards a platform drop with the target's details 1`] = `
+[
+  {
+    "args": {
+      "elementDetails": {
+        "attributes": {
+          "data-file-drop-target": "",
+          "data-x": "1",
+          "id": "zone",
+        },
+        "classList": [
+          "box",
+          "file-drop-target-active",
+        ],
+        "id": "zone",
+      },
+      "filenames": [
+        "/tmp/a",
+      ],
+      "x": 7,
+      "y": 8,
+    },
+    "method": 50,
+    "object": 6,
+  },
+]
+`;

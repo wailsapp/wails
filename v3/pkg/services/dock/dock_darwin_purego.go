@@ -23,6 +23,7 @@ import (
 
 	"github.com/ebitengine/purego"
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // NSApplicationActivationPolicy values (AppKit).
@@ -134,7 +135,7 @@ func onMain(fn func()) {
 		fn()
 		return
 	}
-	block := objc.NewBlock(func(objc.Block) {
+	block := objcblock.New(func(objc.Block) {
 		fn()
 	})
 	dispatchSync(dispatchMainQueue, block)

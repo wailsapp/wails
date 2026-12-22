@@ -1,0 +1,53 @@
+[
+  {
+    "name": "open",
+    "method": 0,
+    "args": "{\"id\":\"ctx\",\"x\":10,\"y\":20,\"data\":\"payload\"}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.openContextMenu([{\"label\":\"Item\",\"type\":\"text\"}], {\"id\":\"ctx\",\"x\":10,\"y\":20,\"data\":\"payload\"})"
+      ]
+    }
+  },
+  {
+    "name": "unknown menu still succeeds",
+    "method": 0,
+    "args": "{\"id\":\"nope\"}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {}
+    }
+  },
+  {
+    "name": "bad type",
+    "method": 0,
+    "args": "{\"x\":\"ten\"}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid context menu call: error parsing parameters: <json error>"
+    }
+  },
+  {
+    "name": "no args",
+    "method": 0,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid context menu call: error parsing parameters: <json error>"
+    }
+  },
+  {
+    "name": "unknown",
+    "method": 99,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid context menu call: unknown method: 99"
+    }
+  }
+]

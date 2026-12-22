@@ -1,0 +1,12 @@
+no manifest: could not find wails.yaml from $ROOT
+no manifest (write): could not find wails.yaml from $ROOT
+kind: application type must be gui, cli or server
+kind (write): application type must be gui, cli or server
+profile: setup may edit only the setup profile
+profile (write): setup may edit only the setup profile
+duplicate target: duplicate setup target "linux/amd64"
+duplicate target (write): duplicate setup target "linux/amd64"
+bad target: $ROOT/wails.yaml:25:3: targets["plan9/amd64"]: unsupported target "plan9/amd64"; supported targets: [windows/amd64 windows/arm64 darwin/amd64 darwin/arm64 darwin/universal linux/amd64 linux/arm64 ios/arm64 android/amd64 android/arm64 android/universal]
+bad target (write): $ROOT/wails.yaml:25:3: targets["plan9/amd64"]: unsupported target "plan9/amd64"; supported targets: [windows/amd64 windows/arm64 darwin/amd64 darwin/arm64 darwin/universal linux/amd64 linux/arm64 ios/arm64 android/amd64 android/arm64 android/universal]
+bad format: $ROOT/wails.yaml:32:18: profiles["setup"].targets["linux/amd64"].formats: format "msi" is not a production format for linux/amd64
+bad format (write): $ROOT/wails.yaml:32:18: profiles["setup"].targets["linux/amd64"].formats: format "msi" is not a production format for linux/amd64

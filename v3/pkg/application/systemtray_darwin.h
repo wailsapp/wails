@@ -2,7 +2,7 @@
 
 #include <Cocoa/Cocoa.h>
 
-@interface StatusItemController : NSObject <NSMenuDelegate>
+@interface WailsStatusItemController : NSObject <NSMenuDelegate>
 @property long id;
 @property (assign) NSStatusItem *statusItem;
 @property (assign) NSMenu *cachedMenu;
@@ -28,7 +28,7 @@ int statusBarHeight();
 void systemTrayPositionWindow(void* nsStatusItem, void* nsWindow, int offset);
 
 // systemTrayCoerceEventType maps the raw NSEvent.type observed inside
-// -[StatusItemController statusItemClicked:] to a mouse-button event type
+// -[WailsStatusItemController statusItemClicked:] to a mouse-button event type
 // that Go's processClick can dispatch on. On current macOS betas the
 // currentEvent at action time is no longer the originating mouse-down
 // (typically a later NSEventTypeMouseMoved), so callers fall back to

@@ -552,13 +552,18 @@ static gboolean on_drop(GtkDropTarget *target, const GValue *value, gdouble x, g
     guint i = 0;
     for (GSList *l = file_list; l != NULL; l = l->next) {
         GFile *file = G_FILE(l->data);
-        paths[i++] = g_file_get_path(file);
+        // Non-local GFiles have no path; storing NULL would end the
+        // NULL-terminated list early on the Go side and drop later files.
+        char *path = g_file_get_path(file);
+        if (path != NULL) {
+            paths[i++] = path;
+        }
     }
-    paths[count] = NULL;
+    paths[i] = NULL;
 
     onDropFiles(paths, (gint)x, (gint)y, (uintptr_t)data);
 
-    for (i = 0; i < count; i++) {
+    for (i = 0; paths[i] != NULL; i++) {
         g_free(paths[i]);
     }
     g_free(paths);
@@ -1017,6 +1022,20 @@ void clipboard_free_text(char *text) {
 // ============================================================================
 // Window position (X11 only)
 // ============================================================================
+
+// primary_monitor_x11 returns the monitor that the user made primary, or NULL if
+// the display is not X11 or has none. The caller does not own it.
+GdkMonitor *primary_monitor_x11(GdkDisplay *display) {
+    GdkMonitor *monitor = NULL;
+#ifdef GDK_WINDOWING_X11
+    if (GDK_IS_X11_DISPLAY(display)) {
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+        monitor = gdk_x11_display_get_primary_monitor(display);
+        G_GNUC_END_IGNORE_DEPRECATIONS
+    }
+#endif
+    return monitor;
+}
 
 void window_move_x11(GtkWindow *window, int x, int y) {
 #ifdef GDK_WINDOWING_X11

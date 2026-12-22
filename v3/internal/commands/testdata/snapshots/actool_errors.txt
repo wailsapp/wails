@@ -1,0 +1,15 @@
+CHAR_MACOS="26": failed to parse macOS version "26"
+CHAR_MACOS="x.1": failed to parse macOS version "x.1"
+CHAR_MACOS="15.0": mac asset generation requires macOS 26 or later (detected macOS 15.0)
+CHAR_VERSION_PLIST="junk{": failed to parse actool version output
+CHAR_VERSION_PLIST="<plist><dict/></plist>": failed to read actool version from plist
+CHAR_VERSION_PLIST="<plist><dict><key>com.apple.actool.version</key><dict/></dict></plist>": failed to read actool short-bundle-version from plist
+CHAR_ACTOOL_VERSION="x": failed to parse actool version "x"
+CHAR_ACTOOL_VERSION="16.0": mac asset generation requires actool 26 or later (detected actool 16.0)
+CHAR_COMPILE_PLIST="junk{": failed to parse actool compilation results: plist: error parsing text property list: missing = in dictionary at line 0 character 5
+CHAR_COMPILE_PLIST="<plist><dict/></plist>": failed to find com.apple.actool.compilation-results in plist
+CHAR_COMPILE_PLIST="<plist><dict><key>com.apple.actool.compilation-results</key><dict/></dict></plist>": failed to find output-files array in compilation results
+CHAR_COMPILE_PLIST="<plist><dict><key>com.apple.actool.compilation-results</key><dict><key>output-files</key><array><integer>1</integer></array></dict></dict></plist>": output file is not a string: 1
+CHAR_ACTOOL_FILES="temp.plist appicon.icns": no .car file found in output files
+CHAR_ACTOOL_FILES="Assets.car appicon.icns": no .plist file found in output files
+CHAR_ACTOOL_FILES="Assets.car temp.plist": no .icns file found in output files

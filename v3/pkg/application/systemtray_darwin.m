@@ -22,8 +22,8 @@ int systemTrayCoerceEventType(int rawEventType, unsigned long pressedMouseButton
 	return (int)NSEventTypeLeftMouseDown;
 }
 
-// StatusItemController.m
-@implementation StatusItemController
+// WailsStatusItemController.m
+@implementation WailsStatusItemController
 
 - (void)statusItemClicked:(id)sender {
 	NSEvent *event = [NSApp currentEvent];
@@ -48,7 +48,7 @@ int systemTrayCoerceEventType(int rawEventType, unsigned long pressedMouseButton
 
 // Create a new system tray
 void* systemTrayNew(long id) {
-	StatusItemController *controller = [[StatusItemController alloc] init];
+	WailsStatusItemController *controller = [[WailsStatusItemController alloc] init];
 	controller.id = id;
 	NSStatusItem *statusItem = [[[NSStatusBar systemStatusBar] statusItemWithLength:NSVariableStatusItemLength] retain];
 	controller.statusItem = statusItem;
@@ -193,7 +193,7 @@ void systemTrayDestroy(void* nsStatusItem) {
 	// Remove the status item from the status bar and its associated menu
 	dispatch_async(dispatch_get_main_queue(), ^{
 		NSStatusItem *statusItem = (NSStatusItem *)nsStatusItem;
-		StatusItemController *controller = (StatusItemController *)[statusItem target];
+		WailsStatusItemController *controller = (WailsStatusItemController *)[statusItem target];
 		if (controller.eventMonitor) {
 			[NSEvent removeMonitor:controller.eventMonitor];
 			controller.eventMonitor = nil;
@@ -210,7 +210,7 @@ void showMenu(void* nsStatusItem, void *nsMenu) {
 	dispatch_async(dispatch_get_main_queue(), ^{
 		NSStatusItem *statusItem = (NSStatusItem *)nsStatusItem;
 		NSMenu *menu = (NSMenu *)nsMenu;
-		StatusItemController *controller = (StatusItemController *)[statusItem target];
+		WailsStatusItemController *controller = (WailsStatusItemController *)[statusItem target];
 
 		// Temporarily assign the menu for native tracking.
 		menu.delegate = controller;
@@ -239,7 +239,7 @@ void showMenu(void* nsStatusItem, void *nsMenu) {
 
 void systemTraySetCachedMenu(void* nsStatusItem, void *nsMenu) {
 	NSStatusItem *statusItem = (NSStatusItem *)nsStatusItem;
-	StatusItemController *controller = (StatusItemController *)[statusItem target];
+	WailsStatusItemController *controller = (WailsStatusItemController *)[statusItem target];
 	controller.cachedMenu = (NSMenu *)nsMenu;
 }
 

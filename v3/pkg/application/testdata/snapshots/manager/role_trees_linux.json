@@ -1,0 +1,519 @@
+{
+  "About": [
+    {
+      "label": "About Harness",
+      "type": "text",
+      "role": 12
+    }
+  ],
+  "AppMenu": [],
+  "BringAllToFront": [
+    {
+      "label": "Bring All to Front",
+      "type": "text",
+      "role": 10
+    }
+  ],
+  "CloseWindow": [
+    {
+      "label": "Close",
+      "type": "text",
+      "role": 24,
+      "accelerator": "Ctrl+W"
+    }
+  ],
+  "Copy": [
+    {
+      "label": "Copy",
+      "type": "text",
+      "role": 16,
+      "accelerator": "Ctrl+C"
+    }
+  ],
+  "Cut": [
+    {
+      "label": "Cut",
+      "type": "text",
+      "role": 15,
+      "accelerator": "Ctrl+X"
+    }
+  ],
+  "Delete": [
+    {
+      "label": "Delete",
+      "type": "text",
+      "role": 20
+    }
+  ],
+  "EditMenu": [
+    {
+      "label": "Edit",
+      "type": "submenu",
+      "role": 2,
+      "submenu": [
+        {
+          "label": "Undo",
+          "type": "text",
+          "role": 13,
+          "accelerator": "Ctrl+Z"
+        },
+        {
+          "label": "Redo",
+          "type": "text",
+          "role": 14,
+          "accelerator": "Ctrl+Shift+Z"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "label": "Cut",
+          "type": "text",
+          "role": 15,
+          "accelerator": "Ctrl+X"
+        },
+        {
+          "label": "Copy",
+          "type": "text",
+          "role": 16,
+          "accelerator": "Ctrl+C"
+        },
+        {
+          "label": "Paste",
+          "type": "text",
+          "role": 17,
+          "accelerator": "Ctrl+V"
+        },
+        {
+          "label": "Delete",
+          "type": "text",
+          "role": 20
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "label": "Select All",
+          "type": "text",
+          "role": 19,
+          "accelerator": "Ctrl+A"
+        }
+      ]
+    }
+  ],
+  "FileMenu": [
+    {
+      "label": "File",
+      "type": "submenu",
+      "role": 23,
+      "submenu": [
+        {
+          "label": "Quit",
+          "type": "text",
+          "role": 22,
+          "accelerator": "Ctrl+Q"
+        }
+      ]
+    }
+  ],
+  "Find": [
+    {
+      "label": "Find...",
+      "type": "text",
+      "role": 44,
+      "accelerator": "Ctrl+F"
+    }
+  ],
+  "FindAndReplace": [
+    {
+      "label": "Find and Replace...",
+      "type": "text",
+      "role": 45,
+      "accelerator": "Ctrl+Shift+F"
+    }
+  ],
+  "FindNext": [
+    {
+      "label": "Find Next",
+      "type": "text",
+      "role": 46,
+      "accelerator": "Ctrl+G"
+    }
+  ],
+  "FindPrevious": [
+    {
+      "label": "Find Previous",
+      "type": "text",
+      "role": 47,
+      "accelerator": "Ctrl+Shift+G"
+    }
+  ],
+  "ForceReload": [
+    {
+      "label": "Force Reload",
+      "type": "text",
+      "role": 26,
+      "accelerator": "Ctrl+Shift+R"
+    }
+  ],
+  "Front": [
+    {
+      "label": "Bring All to Front",
+      "type": "text",
+      "role": 48
+    }
+  ],
+  "FullScreen": [
+    {
+      "label": "Fullscreen",
+      "type": "text",
+      "role": 34
+    }
+  ],
+  "Help": [
+    {
+      "label": "Help",
+      "type": "text",
+      "role": 49,
+      "accelerator": "Ctrl+?"
+    }
+  ],
+  "HelpMenu": [
+    {
+      "label": "Help",
+      "type": "submenu",
+      "role": 6,
+      "submenu": [
+        {
+          "label": "Learn More",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "Hide": [
+    {
+      "label": "Hide Harness",
+      "type": "text",
+      "role": 7,
+      "accelerator": "Ctrl+H"
+    }
+  ],
+  "HideOthers": [
+    {
+      "label": "Hide Others",
+      "type": "text",
+      "role": 8,
+      "accelerator": "Alt+Ctrl+H"
+    }
+  ],
+  "Minimise": [
+    {
+      "label": "Minimize",
+      "type": "text",
+      "role": 32,
+      "accelerator": "Ctrl+M"
+    }
+  ],
+  "NewFile": [
+    {
+      "label": "New File",
+      "type": "text",
+      "role": 35,
+      "accelerator": "Ctrl+N"
+    }
+  ],
+  "NoRole": [],
+  "Open": [
+    {
+      "label": "Open...",
+      "type": "text",
+      "role": 36,
+      "accelerator": "Ctrl+O"
+    }
+  ],
+  "OpenDevTools": [
+    {
+      "label": "Open Developer Tools",
+      "type": "text",
+      "role": 27,
+      "accelerator": "Alt+Ctrl+I"
+    }
+  ],
+  "PageLayout": [
+    {
+      "label": "Page Setup...",
+      "type": "text",
+      "role": 43,
+      "accelerator": "Ctrl+Shift+P"
+    }
+  ],
+  "Paste": [
+    {
+      "label": "Paste",
+      "type": "text",
+      "role": 17,
+      "accelerator": "Ctrl+V"
+    }
+  ],
+  "PasteAndMatchStyle": [
+    {
+      "label": "Paste and Match Style",
+      "type": "text",
+      "role": 18,
+      "accelerator": "Alt+Ctrl+Shift+V"
+    }
+  ],
+  "Print": [
+    {
+      "label": "Print",
+      "type": "text",
+      "role": 42,
+      "accelerator": "Ctrl+P"
+    }
+  ],
+  "Quit": [
+    {
+      "label": "Quit",
+      "type": "text",
+      "role": 22,
+      "accelerator": "Ctrl+Q"
+    }
+  ],
+  "Redo": [
+    {
+      "label": "Redo",
+      "type": "text",
+      "role": 14,
+      "accelerator": "Ctrl+Shift+Z"
+    }
+  ],
+  "Reload": [
+    {
+      "label": "Reload",
+      "type": "text",
+      "role": 25,
+      "accelerator": "Ctrl+R"
+    }
+  ],
+  "ResetZoom": [
+    {
+      "label": "Actual Size",
+      "type": "text",
+      "role": 28,
+      "accelerator": "Ctrl+0"
+    }
+  ],
+  "Revert": [
+    {
+      "label": "Revert",
+      "type": "text",
+      "role": 41,
+      "accelerator": "Ctrl+R"
+    }
+  ],
+  "Save": [
+    {
+      "label": "Save",
+      "type": "text",
+      "role": 37,
+      "accelerator": "Ctrl+S"
+    }
+  ],
+  "SaveAs": [
+    {
+      "label": "Save As...",
+      "type": "text",
+      "role": 38,
+      "accelerator": "Ctrl+Shift+S"
+    }
+  ],
+  "SelectAll": [
+    {
+      "label": "Select All",
+      "type": "text",
+      "role": 19,
+      "accelerator": "Ctrl+A"
+    }
+  ],
+  "ServicesMenu": [
+    {
+      "label": "Services",
+      "type": "submenu",
+      "role": 5
+    }
+  ],
+  "ShowAll": [
+    {
+      "label": "Show All",
+      "type": "text",
+      "role": 9
+    }
+  ],
+  "SpeechMenu": [
+    {
+      "label": "Speech",
+      "type": "submenu",
+      "role": 21,
+      "submenu": [
+        {
+          "label": "Start Speaking",
+          "type": "text",
+          "role": 39,
+          "accelerator": "Alt+Ctrl+Shift+."
+        },
+        {
+          "label": "Stop Speaking",
+          "type": "text",
+          "role": 40,
+          "accelerator": "Alt+Ctrl+Shift+,"
+        }
+      ]
+    }
+  ],
+  "StartSpeaking": [
+    {
+      "label": "Start Speaking",
+      "type": "text",
+      "role": 39,
+      "accelerator": "Alt+Ctrl+Shift+."
+    }
+  ],
+  "StopSpeaking": [
+    {
+      "label": "Stop Speaking",
+      "type": "text",
+      "role": 40,
+      "accelerator": "Alt+Ctrl+Shift+,"
+    }
+  ],
+  "ToggleFullscreen": [
+    {
+      "label": "Toggle Full Screen",
+      "type": "text",
+      "role": 31,
+      "accelerator": "F11"
+    }
+  ],
+  "UnHide": [
+    {
+      "label": "Show All",
+      "type": "text",
+      "role": 11
+    }
+  ],
+  "Undo": [
+    {
+      "label": "Undo",
+      "type": "text",
+      "role": 13,
+      "accelerator": "Ctrl+Z"
+    }
+  ],
+  "ViewMenu": [
+    {
+      "label": "View",
+      "type": "submenu",
+      "role": 3,
+      "submenu": [
+        {
+          "label": "Reload",
+          "type": "text",
+          "role": 25,
+          "accelerator": "Ctrl+R"
+        },
+        {
+          "label": "Force Reload",
+          "type": "text",
+          "role": 26,
+          "accelerator": "Ctrl+Shift+R"
+        },
+        {
+          "label": "Open Developer Tools",
+          "type": "text",
+          "role": 27,
+          "accelerator": "Alt+Ctrl+I"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "label": "Actual Size",
+          "type": "text",
+          "role": 28,
+          "accelerator": "Ctrl+0"
+        },
+        {
+          "label": "Zoom In",
+          "type": "text",
+          "role": 29,
+          "accelerator": "Ctrl++"
+        },
+        {
+          "label": "Zoom Out",
+          "type": "text",
+          "role": 30,
+          "accelerator": "Ctrl+-"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "label": "Toggle Full Screen",
+          "type": "text",
+          "role": 31,
+          "accelerator": "F11"
+        }
+      ]
+    }
+  ],
+  "WindowMenu": [
+    {
+      "label": "Window",
+      "type": "submenu",
+      "role": 4,
+      "submenu": [
+        {
+          "label": "Minimize",
+          "type": "text",
+          "role": 32,
+          "accelerator": "Ctrl+M"
+        },
+        {
+          "label": "Zoom",
+          "type": "text",
+          "role": 33
+        },
+        {
+          "label": "Close",
+          "type": "text",
+          "role": 24,
+          "accelerator": "Ctrl+W"
+        }
+      ]
+    }
+  ],
+  "Zoom": [
+    {
+      "label": "Zoom",
+      "type": "text",
+      "role": 33
+    }
+  ],
+  "ZoomIn": [
+    {
+      "label": "Zoom In",
+      "type": "text",
+      "role": 29,
+      "accelerator": "Ctrl++"
+    }
+  ],
+  "ZoomOut": [
+    {
+      "label": "Zoom Out",
+      "type": "text",
+      "role": 30,
+      "accelerator": "Ctrl+-"
+    }
+  ]
+}

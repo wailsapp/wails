@@ -3,11 +3,14 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"os/exec"
+	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -191,6 +194,9 @@ func checkNativeAPIs(app *application.App, window *application.WebviewWindow) er
 	if err := checkPlatform(app, window); err != nil {
 		return err
 	}
+	if err := checkHiddenPlacement(app); err != nil {
+		return err
+	}
 	// Checking a radio item unchecks the rest of its group (pg-n5z).
 	radios := application.NewMenu()
 	first := radios.AddRadio("First", true)
@@ -208,7 +214,8 @@ func checkNativeAPIs(app *application.App, window *application.WebviewWindow) er
 		dialog := app.Dialog.Info().SetTitle("Parity message").SetMessage("Native dialog callback")
 		dialog.AddButton("Accept").SetAsDefault().OnClick(func() { result <- struct{}{} })
 		keys := make(chan error, 1)
-		go func() { keys <- pressDialogKey("Parity message", "Return") }()
+		before := visibleWindows()
+		go func() { keys <- pressDialogKey("Parity message", "Return", before) }()
 		dialog.Show()
 		if err := <-keys; err != nil {
 			return err
@@ -218,7 +225,7 @@ func checkNativeAPIs(app *application.App, window *application.WebviewWindow) er
 		case <-time.After(5 * time.Second):
 			return fmt.Errorf("message dialog callback timed out")
 		}
-		go func() { keys <- pressDialogKey("Parity file", "Escape") }()
+		go func() { keys <- pressDialogKey("Parity file", "Escape", nil) }()
 		file, err := app.Dialog.OpenFile().SetTitle("Parity file").AttachToWindow(window).AddFilter("Text", "*.txt").PromptForSingleSelection()
 		if err != nil || file != "" {
 			return fmt.Errorf("cancelled file dialog returned %q, %v", file, err)
@@ -231,23 +238,90 @@ func checkNativeAPIs(app *application.App, window *application.WebviewWindow) er
 	return nil
 }
 
-// Only enable dialog automation inside an isolated X server.
-func pressDialogKey(title, key string) error {
+// checkHiddenPlacement shows windows that were created hidden. Each must open at
+// its position (#6714, #6704). Only X11 lets an application place its windows.
+func checkHiddenPlacement(app *application.App) error {
+	if runtime.GOOS != "linux" || os.Getenv("GDK_BACKEND") != "x11" {
+		return nil
+	}
+	// A hidden window is on no monitor yet, so it opens on the primary one.
+	screen := app.Screen.GetPrimary()
+	if screen == nil {
+		return errors.New("no primary screen")
+	}
+	const width, height = 300, 200
+	centreX, centreY := screen.X+(screen.Size.Width-width)/2, screen.Y+(screen.Size.Height-height)/2
+	initialX, initialY := screen.X+150, screen.Y+120
+	var failed []string
+	for _, test := range []struct {
+		name    string
+		initial application.WindowStartPosition
+		move    func(*application.WebviewWindow)
+		show    func(*application.WebviewWindow)
+		x, y    int
+	}{
+		{"initial position", application.WindowXY, nil, nil, initialX, initialY},
+		{"initially centred", application.WindowCentered, nil, nil, centreX, centreY},
+		{"SetPosition", application.WindowCentered, func(w *application.WebviewWindow) { w.SetPosition(90, 70) }, nil, 90, 70},
+		{"Center", application.WindowXY, func(w *application.WebviewWindow) { w.Center() }, nil, centreX, centreY},
+		// App.Show uses GTK on the calling goroutine, which GTK3 does not allow.
+		{"App.Show", application.WindowXY, nil, func(*application.WebviewWindow) { application.InvokeSync(app.Show) }, initialX, initialY},
+		{"Focus", application.WindowXY, nil, func(w *application.WebviewWindow) { w.Focus() }, initialX, initialY},
+	} {
+		w := app.Window.NewWithOptions(application.WebviewWindowOptions{Title: test.name, Width: width, Height: height,
+			Hidden: true, InitialPosition: test.initial, X: 150, Y: 120, HTML: "<p>" + test.name})
+		if test.move != nil {
+			test.move(w)
+		}
+		if test.show != nil {
+			test.show(w)
+		} else {
+			w.Show()
+		}
+		placed := eventually(func() bool { x, y := w.Position(); return x == test.x && y == test.y })
+		x, y := w.Position()
+		line := fmt.Sprintf("hidden window, %s: at %d,%d, want %d,%d", test.name, x, y, test.x, test.y)
+		fmt.Println(line)
+		if !placed {
+			failed = append(failed, line)
+		}
+		w.Close()
+		// Closing is asynchronous, and the dialog checks must not find this window.
+		if !eventually(func() bool { _, open := app.Window.GetByID(w.ID()); return !open }) {
+			failed = append(failed, fmt.Sprintf("hidden window, %s: did not close", test.name))
+		}
+	}
+	if len(failed) > 0 {
+		return errors.New(strings.Join(failed, "; "))
+	}
+	return nil
+}
+
+// visibleWindows are the IDs of this process's visible X windows.
+func visibleWindows() []string {
+	output, _ := exec.Command("xdotool", "search", "--onlyvisible", "--pid", strconv.Itoa(os.Getpid())).Output()
+	return strings.Fields(string(output))
+}
+
+// Only enable dialog automation inside an isolated X server. before are the
+// windows that were there already, so none of them is the dialog.
+func pressDialogKey(title, key string, before []string) error {
 	deadline := time.Now().Add(5 * time.Second)
 	var lastErr error
 	for time.Now().Before(deadline) {
 		output, err := exec.Command("xdotool", "search", "--onlyvisible", "--name", "^"+title+"$").Output()
 		ids := strings.Fields(string(output))
 		// GTK4's message dialog renders the title as a heading inside an
-		// otherwise untitled window. Find that application's other window.
+		// otherwise untitled window. Find that application's new window.
 		if title == "Parity message" && (err != nil || len(ids) == 0) {
-			output, err = exec.Command("xdotool", "search", "--onlyvisible", "--pid", strconv.Itoa(os.Getpid())).Output()
-			for _, id := range strings.Fields(string(output)) {
+			ids = nil
+			for _, id := range visibleWindows() {
 				name, nameErr := exec.Command("xdotool", "getwindowname", id).Output()
-				if nameErr == nil && strings.TrimSpace(string(name)) != "Native API probe" {
+				if nameErr == nil && strings.TrimSpace(string(name)) != "Native API probe" && !slices.Contains(before, id) {
 					ids = append(ids, id)
 				}
 			}
+			err = nil
 		}
 		if err == nil && len(ids) != 0 {
 			// A dialog can be found before it is mapped and able to take
@@ -257,6 +331,13 @@ func pressDialogKey(title, key string) error {
 			if err := exec.Command("xdotool", "windowfocus", "--sync", id).Run(); err != nil {
 				lastErr = fmt.Errorf("xdotool windowfocus %s: %w", id, err)
 			} else if err := exec.Command("xdotool", "key", "--window", id, key).Run(); err != nil {
+				// The key press can close the dialog before xdotool sends the
+				// release, and xdotool then fails because the window is gone.
+				// The caller checks what the dialog returned.
+				var gone *exec.ExitError
+				if errors.As(exec.Command("xdotool", "getwindowname", id).Run(), &gone) {
+					return nil
+				}
 				lastErr = fmt.Errorf("xdotool key %s %s: %w", key, id, err)
 			} else {
 				return nil
