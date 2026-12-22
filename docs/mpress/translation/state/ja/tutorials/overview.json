@@ -211,16 +211,16 @@
       "updatedAt": "2026-12-21T23:36:42Z"
     },
     "b0017-text-01": {
-      "sourceHash": "48ef7a6792bc70c94d51a50c5d0fd77552f5fdcdb1d6289fa26182488f6f687c",
-      "targetHash": "00925cb6f4f8c0733bacd09662dc291a883d4f93abbb24b662da886862ddb85a",
-      "machineHash": "00925cb6f4f8c0733bacd09662dc291a883d4f93abbb24b662da886862ddb85a",
-      "machineText": "任意のモバイル向けレッスンとして、[最初のモバイルアプリ](/guides/mobile/first-mobile-app/)を進めることもできます。モバイル対応は試験的な機能です。",
+      "sourceHash": "0e173b583c4247808dbf0d3efda5d5a1bdcde0690b3028f23f3182e2b18fdd11",
+      "targetHash": "8670053597e0ff90a29881bf47af632a290ca53ce1336db6d6dfa59044e91589",
+      "machineHash": "8670053597e0ff90a29881bf47af632a290ca53ce1336db6d6dfa59044e91589",
+      "machineText": "任意のモバイル向けレッスンについては、[初めてのモバイルアプリ](/guides/mobile/first-mobile-app/)を参照してください。",
       "status": "machine-translated",
-      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/). Mob…",
+      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:42Z"
+      "updatedAt": "2026-12-22T09:02:54Z"
     },
     "b0018-text-01": {
       "sourceHash": "67f04a2f487875940766c51bcbd719a11f04ae6a55ed1c020e3f77a128537994",

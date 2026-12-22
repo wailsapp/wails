@@ -21,7 +21,7 @@ Après votre première application, suivez les tutoriels pour ordinateur dans ce
 | [Application avec mise à jour automatique](/tutorials/04-self-update-a-wails-app/) | Rechercher et appliquer des mises à jour depuis GitHub Releases |
 | [Notes en Go avec FluidUI](/tutorials/05-notes-fluidui/) | Développement d’une application entière en Go, sans interface web, avec un rendu assuré par le GPU et un stockage dans SQLite (expérimental) |
 
-Pour suivre un tutoriel mobile facultatif, consultez [Votre première application mobile](/guides/mobile/first-mobile-app/). La prise en charge des plateformes mobiles est expérimentale.
+Pour suivre une leçon facultative sur le développement mobile, consultez [Votre première application mobile](/guides/mobile/first-mobile-app/).
 
 Si vous travaillez sur une application existante et devez accomplir une tâche particulière, choisissez plutôt un [guide pratique](/quick-start/next-steps/#features). Pour comprendre les principes de conception, consultez les [Concepts fondamentaux](/concepts/architecture/).
 

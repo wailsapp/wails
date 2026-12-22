@@ -190,7 +190,7 @@ wails3 task android:run  # run your existing app on Android Emulator
 Berikutnya: [bangun aplikasi lengkap](/tutorials/03-notes-vanilla/), telusuri [contoh](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples), atau lihat [referensi API](/reference/application/). Bermigrasi dari v2? Lihat [panduan peningkatan versi](/migration/v2-to-v3/).
 
 @note{type="info" title="Wails v3.0.0"}
-Wails v3.0.0 adalah rilis stabil untuk aplikasi desktop di Windows, macOS, dan Linux. Dukungan Android dan iOS masih bersifat eksperimental dan berada di luar kontrak kompatibilitas desktop stabil.
+Wails v3.0.0 adalah rilis stabil untuk aplikasi desktop di Windows, macOS, dan Linux. Android dan iOS didukung mulai v3.2.0.
 
 @end
 

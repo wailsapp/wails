@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-21T21:55:02Z"
     },
     "b0002-text-01": {
-      "sourceHash": "9cd03b86b8e3ffed5f0cf36186f108b48009fe1861585e96ed6f32d45668514a",
-      "targetHash": "08f9a3984a262e93726664ff6c2bb67b6352c2bd420ad5a1709330bc24a79509",
-      "machineHash": "08f9a3984a262e93726664ff6c2bb67b6352c2bd420ad5a1709330bc24a79509",
-      "machineText": "另有一個較慢、循序漸進的版本，會逐一建置各個部分，並將資料儲存在資料庫中。若要跟著操作，請閱讀[使用 Go 與 FluidUI 建立筆記](/tutorials/05-notes-fluidui/)。",
+      "sourceHash": "d930161a55bfab4a2c0674d3d9e1613b364304262c32b253ea211129cf667114",
+      "targetHash": "17fb92e240ddb537b50e0d7bed7982342c7f3b1a3a8cdb239a68121be564cc69",
+      "machineHash": "17fb92e240ddb537b50e0d7bed7982342c7f3b1a3a8cdb239a68121be564cc69",
+      "machineText": "較慢、按部就班的版本會一次建置一個部分，並將資料儲存在資料庫中。\n若要依照此版本操作，請閱讀[使用 Go 與 FluidUI 建立筆記](/tutorials/05-notes-fluidui/)。若要在不撰寫 Go 程式碼的情況下建立\n筆記應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。",
       "status": "machine-translated",
       "sourcePreview": "A slower, step-by-step version builds it one piece at a time and stores it in a database. To follow …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T09:01:24Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

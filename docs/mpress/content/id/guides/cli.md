@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-Tag diteruskan sebagai `EXTRA_TAGS` ke Taskfile yang mendasarinya. Menetapkan `WAILS_PUREGO=1` akan menambahkan tag `purego` ke `build`, `package`, dan `dev` tanpa flag; lihat [build tanpa CGO](/experimental/#cgo-free-builds-purego).
+Tag diteruskan sebagai `EXTRA_TAGS` ke Taskfile yang mendasarinya. Menetapkan `WAILS_PUREGO=1` akan menambahkan tag `purego` ke `build`, `package`, dan `dev` tanpa flag; lihat [Build tanpa CGO](/experimental/purego/).
 
 @note{type="info"}
 Ini setara dengan menjalankan `wails3 task build`, yang akan menjalankan tugas `build` dalam Taskfile utama proyek. Semua variabel CLI yang diberikan kepada `build` diteruskan ke tugas yang mendasarinya. Anda dapat menyesuaikan proses build dengan mengedit file `Taskfile.yml`.

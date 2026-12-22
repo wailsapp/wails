@@ -133,4 +133,6 @@ Pour abandonner entièrement l’approche sans code, écrivez un modèle portant
 Une compilation `production` dépourvue de `note_gen.go` pour un fichier de données ne se compile pas, car rien ne définit ce que les vues utilisent. Si son `note_gen.go` est antérieur au fichier de données, elle refuse de démarrer et en indique la raison. `wails3 build` les génère d’abord : vous ne rencontrez donc ce cas qu’avec un simple `go build` qui ne l’a pas fait.
 La synchronisation refuse deux objets portant le même nom, deux champs partageant le même ID, une structure que vous avez également écrite à la main et un champ supprimé d’un fichier de données sans `remove-field`.
 
+La même application écrite en Go est présentée dans [Écrire une application de notes](/experimental/fluidui/notes-app/), dans un seul fichier, et expliquée pas à pas dans [Notes en Go avec FluidUI](/tutorials/05-notes-fluidui/).
+
 Suite : [Composants et thèmes](/experimental/constructor/components-themes/).

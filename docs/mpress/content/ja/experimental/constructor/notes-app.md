@@ -130,4 +130,6 @@ func (n *Note) BeforeSave() error {
 データファイルに対応する `note_gen.go` がない `production` ビルドは、ビューが使用するものを何も定義していないため、コンパイルできません。`note_gen.go` がデータファイルより古い場合は、理由を示して起動を拒否します。`wails3 build` は最初にそれらを生成するため、この問題が発生するのは、それを行わなかった単独の `go build` を実行した場合だけです。
 Sync は、同じ名前を持つ 2 つのオブジェクト、同じ ID を持つ 2 つのフィールド、手動でも記述した構造体、および `remove-field` を使わずにデータファイルから削除されたフィールドを拒否します。
 
+同じアプリを Go で実装する方法については、1 ファイルにまとめた[メモアプリを作成する](/experimental/fluidui/notes-app/)と、手順を追って解説する[FluidUI を使用した Go のメモアプリ](/tutorials/05-notes-fluidui/)を参照してください。
+
 次へ：[コンポーネントとテーマ](/experimental/constructor/components-themes/)。

@@ -1111,16 +1111,16 @@
       "updatedAt": "2026-10-25T21:45:37Z"
     },
     "b0095-text-01": {
-      "sourceHash": "09b814af40cd9311fefe54003402529482e4c0bdf1ce4384ace1f606ddd33ce7",
-      "targetHash": "f461407c2a864a5c642f944d22d4dcc09691ee757745a0179b4798669ece52aa",
-      "machineHash": "f461407c2a864a5c642f944d22d4dcc09691ee757745a0179b4798669ece52aa",
-      "machineText": "태그는 기본 Taskfile에 `EXTRA_TAGS`로 전달됩니다. `WAILS_PUREGO=1`을 설정하면 플래그 없이 `build`, `package` 및 `dev`에 `purego` 태그가 추가됩니다. 자세한 내용은 [CGO 없는 빌드](/experimental/#cgo-free-builds-purego)를 참조하세요.",
+      "sourceHash": "e373af1bfaf8404f174d4a5c199a656132096fdbe5b4e0d0c52345d0fa1c3d60",
+      "targetHash": "8e6b04224727b7edf78c6d6b96684f035f6169eb1b09a7bad8ff064b293ab5ef",
+      "machineHash": "8e6b04224727b7edf78c6d6b96684f035f6169eb1b09a7bad8ff064b293ab5ef",
+      "machineText": "태그는 기본 Taskfile에 `EXTRA_TAGS`로 전달됩니다. `WAILS_PUREGO=1`을 설정하면 별도의 플래그 없이 `build`, `package` 및 `dev`에 `purego` 태그가 추가됩니다. 자세한 내용은 [CGO를 사용하지 않는 빌드](/experimental/purego/)를 참조하세요.",
       "status": "machine-translated",
       "sourcePreview": "Tags are forwarded as `EXTRA_TAGS` to the underlying Taskfile. Setting `WAILS_PUREGO=1` adds the `pu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-02T23:46:49Z"
+      "updatedAt": "2026-12-22T09:02:00Z"
     },
     "b0096-text-01": {
       "sourceHash": "bac751fba659d086ff31f5890c178969fbb0ea5dd576836338f25439094265a5",

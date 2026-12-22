@@ -18,7 +18,7 @@ Wails 是一个使用 Go 和 Web 技术构建桌面应用程序的框架。应�
 | Windows | AMD64 和 ARM64。使用 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。 |
 | macOS | Intel 需要 10.15 或更高版本（应用程序可以 10.13 或更高版本为目标），Apple Silicon 需要 11.0 或更高版本。支持通用二进制文件。 |
 | Linux | AMD64 和 ARM64。默认技术栈为 GTK4 和 WebKitGTK 6.0（Ubuntu 24.04+、Debian 13+、Fedora 40+ 及类似发行版）。仅提供 WebKit2GTK 4.1 的发行版（例如 Ubuntu 22.04、Debian 12 和 RHEL 9）可通过旧版 `-tags gtk3` 构建获得支持（支持截至 v3.1）。仅提供 WebKit2GTK 4.0 的发行版不受支持。请参阅 [Linux 构建指南](/guides/build/linux/)。 |
-| iOS 和 Android | 实验性支持。请参阅[移动端指南](/guides/mobile/)。 |
+| iOS 和 Android | 自v3.2.0起受支持。请参阅[移动端指南](/guides/mobile/)。 |
 
 还可以使用[服务器构建](/guides/server-build/)，将应用程序作为普通 Web 应用提供。
 
@@ -34,7 +34,7 @@ Wails 是一个使用 Go 和 Web 技术构建桌面应用程序的框架。应�
 
 ### Wails v3 是否已可用于生产环境？
 
-Wails v3.0.0 是面向 Windows、macOS 和 Linux 桌面应用程序的稳定版本。Android 和 iOS 支持仍处于实验阶段，不在稳定桌面版兼容性约定的范围内。请参阅[项目状态页面](/status/)。
+Wails v3.0.0是面向 Windows、macOS 和 Linux 桌面应用的稳定版本。自v3.2.0起支持 Android 和 iOS。请参阅[项目状态页面](/status/)。
 
 ## 开发
 

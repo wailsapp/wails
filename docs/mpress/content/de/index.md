@@ -190,7 +190,7 @@ wails3 task android:run  # run your existing app on Android Emulator
 Als Nächstes kannst du [eine vollständige Anwendung entwickeln](/tutorials/03-notes-vanilla/), [Beispiele](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples) durchsuchen oder die [API-Referenz](/reference/application/) aufrufen. Du migrierst von v2? Dann sieh dir den [Upgrade-Leitfaden](/migration/v2-to-v3/) an.
 
 @note{type="info" title="Wails v3.0.0"}
-Wails v3.0.0 ist die stabile Version für Desktop-Anwendungen unter Windows, macOS und Linux. Die Unterstützung für Android und iOS bleibt experimentell und fällt nicht unter die Kompatibilitätsgarantie für stabile Desktop-Versionen.
+Wails v3.0.0 ist die stabile Version für Desktopanwendungen unter Windows, macOS und Linux. Android und iOS werden ab v3.2.0 unterstützt.
 
 @end
 

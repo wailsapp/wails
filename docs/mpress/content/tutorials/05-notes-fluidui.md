@@ -14,6 +14,11 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 
 @end
 
+@note{type="tip"}
+For the finished app in one step, see [Write a notes app](/experimental/fluidui/notes-app/). To make one without writing Go, see [A notes app from a data file](/experimental/constructor/notes-app/).
+
+@end
+
 ## What you'll build
 
 - A list of notes on the left and a form to edit one on the right

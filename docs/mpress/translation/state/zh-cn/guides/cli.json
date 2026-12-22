@@ -1111,16 +1111,16 @@
       "updatedAt": "2026-10-25T21:45:36Z"
     },
     "b0095-text-01": {
-      "sourceHash": "09b814af40cd9311fefe54003402529482e4c0bdf1ce4384ace1f606ddd33ce7",
-      "targetHash": "2b66941e5a783ce25e7b924b45167be5723c27b4c47bc0e560c4868cc65ffcf6",
-      "machineHash": "2b66941e5a783ce25e7b924b45167be5723c27b4c47bc0e560c4868cc65ffcf6",
-      "machineText": "标签会以`EXTRA_TAGS`的形式传递给底层 Taskfile。设置`WAILS_PUREGO=1`后，无需使用标志即可将`purego`标签添加到`build`、`package`和`dev`；请参阅[无 CGO 构建](/experimental/#cgo-free-builds-purego)。",
+      "sourceHash": "e373af1bfaf8404f174d4a5c199a656132096fdbe5b4e0d0c52345d0fa1c3d60",
+      "targetHash": "89ffbe2c984a9b17dc86bf489db1aa538c985efee7d30bd9567757aed2d25b0c",
+      "machineHash": "89ffbe2c984a9b17dc86bf489db1aa538c985efee7d30bd9567757aed2d25b0c",
+      "machineText": "标签会作为`EXTRA_TAGS`转发到底层 Taskfile。设置`WAILS_PUREGO=1`后，无需使用标志即可将`purego`标签添加到`build`、`package`和`dev`；请参阅[无 CGO 构建](/experimental/purego/)。",
       "status": "machine-translated",
       "sourcePreview": "Tags are forwarded as `EXTRA_TAGS` to the underlying Taskfile. Setting `WAILS_PUREGO=1` adds the `pu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-02T23:46:50Z"
+      "updatedAt": "2026-12-22T09:01:59Z"
     },
     "b0096-text-01": {
       "sourceHash": "bac751fba659d086ff31f5890c178969fbb0ea5dd576836338f25439094265a5",

@@ -131,4 +131,6 @@ func (n *Note) BeforeSave() error {
 如果`production`建置中沒有資料檔案對應的`note_gen.go`，就無法編譯，因為沒有任何內容定義檢視所使用的項目。如果其中的`note_gen.go`比資料檔案舊，應用程式會拒絕啟動並說明原因。`wails3 build`會先產生這些內容，因此只有在直接執行未進行此步驟的`go build`時，才會看到這種情況。
 同步會拒絕下列情況：兩個物件使用同一名稱、兩個欄位使用同一 ID、存在您另外手動撰寫的結構，以及欄位未透過`remove-field`就從資料檔案中移除。
 
+以 Go 編寫的同一個應用程式可參閱[編寫筆記應用程式](/experimental/fluidui/notes-app/)（單一檔案），以及[使用 FluidUI 以 Go 編寫 Notes](/tutorials/05-notes-fluidui/)（逐步教學）。
+
 下一篇：[元件與佈景主題](/experimental/constructor/components-themes/)。

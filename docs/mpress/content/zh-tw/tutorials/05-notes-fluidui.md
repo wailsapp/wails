@@ -14,6 +14,11 @@ FluidUI 是一項可選用的實驗性功能。請先[啟用它](/experimental/f
 
 @end
 
+@note{type="tip"}
+若要一步完成應用程式，請參閱[撰寫筆記應用程式](/experimental/fluidui/notes-app/)。若要在不撰寫 Go 程式碼的情況下建立應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。
+
+@end
+
 ## 你將建構的內容
 
 - 左側是筆記清單，右側是用來編輯筆記的表單

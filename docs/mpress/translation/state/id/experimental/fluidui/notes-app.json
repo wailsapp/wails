@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-21T21:51:00Z"
     },
     "b0002-text-01": {
-      "sourceHash": "9cd03b86b8e3ffed5f0cf36186f108b48009fe1861585e96ed6f32d45668514a",
-      "targetHash": "cf6a85afcda5388d1d845bffa2b54d5edf1a726250e872f47a261d51b968854f",
-      "machineHash": "cf6a85afcda5388d1d845bffa2b54d5edf1a726250e872f47a261d51b968854f",
-      "machineText": "Versi langkah demi langkah yang lebih lambat membangunnya satu bagian demi satu dan menyimpannya dalam basis data. Untuk mengikutinya, baca [Catatan di Go dengan FluidUI](/tutorials/05-notes-fluidui/).",
+      "sourceHash": "d930161a55bfab4a2c0674d3d9e1613b364304262c32b253ea211129cf667114",
+      "targetHash": "9c8baf1dcd2f38c364fc2edf8acd6bd0e8c16bcdfd1d0520db8674f005459586",
+      "machineHash": "9c8baf1dcd2f38c364fc2edf8acd6bd0e8c16bcdfd1d0520db8674f005459586",
+      "machineText": "Versi yang lebih perlahan dan bertahap membangunnya bagian demi bagian, lalu menyimpannya dalam basis data.\nUntuk mengikutinya, baca [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/). Untuk membuat\naplikasi catatan tanpa menulis kode Go, lihat [Aplikasi catatan dari file data](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
       "sourcePreview": "A slower, step-by-step version builds it one piece at a time and stores it in a database. To follow …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T09:01:24Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

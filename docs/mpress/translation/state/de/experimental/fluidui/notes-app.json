@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-21T21:51:51Z"
     },
     "b0002-text-01": {
-      "sourceHash": "9cd03b86b8e3ffed5f0cf36186f108b48009fe1861585e96ed6f32d45668514a",
-      "targetHash": "e50c552c485f8dd8edf7235ed3500ced016936a295d3bf81641e5255b1ece0eb",
-      "machineHash": "e50c552c485f8dd8edf7235ed3500ced016936a295d3bf81641e5255b1ece0eb",
-      "machineText": "Eine ausführlichere Schritt-für-Schritt-Version baut die Anwendung Teil für Teil auf und speichert sie in einer Datenbank. Lies dazu [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/).",
+      "sourceHash": "d930161a55bfab4a2c0674d3d9e1613b364304262c32b253ea211129cf667114",
+      "targetHash": "f7c187582707ece17845ebbba7511cd174fc0057bfa23fec4ad4ceb215e1f1f0",
+      "machineHash": "f7c187582707ece17845ebbba7511cd174fc0057bfa23fec4ad4ceb215e1f1f0",
+      "machineText": "Eine langsamere Schritt-für-Schritt-Version baut die Anwendung Stück für Stück auf und speichert sie in einer Datenbank.\nEine Anleitung dazu finden Sie unter [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/). Wie Sie eine\nNotizen-App erstellen, ohne Go-Code zu schreiben, erfahren Sie unter [Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
       "sourcePreview": "A slower, step-by-step version builds it one piece at a time and stores it in a database. To follow …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:51Z"
+      "updatedAt": "2026-12-22T09:01:23Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

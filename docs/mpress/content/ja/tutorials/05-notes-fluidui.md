@@ -14,6 +14,11 @@ FluidUI は、明示的な有効化が必要な試験的機能です。このチ
 
 @end
 
+@note{type="tip"}
+完成済みのアプリを一度に作成するには、[メモアプリを作成する](/experimental/fluidui/notes-app/)を参照してください。Go コードを書かずに作成するには、[データファイルからメモアプリを作成する](/experimental/constructor/notes-app/)を参照してください。
+
+@end
+
 ## 作成するもの
 
 - 左側にノートの一覧、右側に選択したノートを編集するフォーム
@@ -46,7 +51,7 @@ wails3 version
 ```
 
 [Windows]
-PowerShell では、次を実行します。
+PowerShell で次を実行します。
 
 ```powershell
 $env:Path = "$(go env GOPATH)\bin;$env:Path"
@@ -628,7 +633,7 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
 [Windows]
-PowerShell で次を実行します。
+PowerShell では、次を実行します。
 
 ```powershell
 $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev

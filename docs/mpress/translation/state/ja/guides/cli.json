@@ -1111,16 +1111,16 @@
       "updatedAt": "2026-10-25T21:45:50Z"
     },
     "b0095-text-01": {
-      "sourceHash": "09b814af40cd9311fefe54003402529482e4c0bdf1ce4384ace1f606ddd33ce7",
-      "targetHash": "7fef1a0c60ef2a40e5c52d02be05651da2b8bd4cf75e178ce092dd7e8acaaec8",
-      "machineHash": "7fef1a0c60ef2a40e5c52d02be05651da2b8bd4cf75e178ce092dd7e8acaaec8",
-      "machineText": "タグは `EXTRA_TAGS` として基盤の Taskfile に渡されます。`WAILS_PUREGO=1` を設定すると、フラグを指定しなくても `build`、`package`、`dev` に `purego` タグが追加されます。[CGO を使用しないビルド](/experimental/#cgo-free-builds-purego)を参照してください。",
+      "sourceHash": "e373af1bfaf8404f174d4a5c199a656132096fdbe5b4e0d0c52345d0fa1c3d60",
+      "targetHash": "23947e98d9f2f08d0a4617d4ed0cbdc64822ae01ce38317b1096d50365cd832a",
+      "machineHash": "23947e98d9f2f08d0a4617d4ed0cbdc64822ae01ce38317b1096d50365cd832a",
+      "machineText": "タグは `EXTRA_TAGS` として基盤の Taskfile に転送されます。`WAILS_PUREGO=1` を設定すると、フラグを指定しなくても `build`、`package`、`dev` に `purego` タグが追加されます。詳しくは、[CGO を使用しないビルド](/experimental/purego/)を参照してください。",
       "status": "machine-translated",
       "sourcePreview": "Tags are forwarded as `EXTRA_TAGS` to the underlying Taskfile. Setting `WAILS_PUREGO=1` adds the `pu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-02T23:46:50Z"
+      "updatedAt": "2026-12-22T09:02:05Z"
     },
     "b0096-text-01": {
       "sourceHash": "bac751fba659d086ff31f5890c178969fbb0ea5dd576836338f25439094265a5",

@@ -35,7 +35,7 @@
       link: "/tutorials/06-fluidui-examples/"
     - label: "可自動更新的應用程式"
       link: "/tutorials/04-self-update-a-wails-app/"
-    - label: "你的第一個行動應用程式（實驗性）"
+    - label: "你的第一個行動應用程式"
       link: "/guides/mobile/first-mobile-app/"
 - label: "實驗性功能"
   collapsed: true
@@ -45,17 +45,38 @@
     - label: "FluidUI"
       collapsed: true
       items:
-        - label: "概觀與安裝"
+        - label: "概覽與安裝"
           link: "/experimental/fluidui/"
         - label: "快速入門"
           link: "/experimental/fluidui/first-app/"
+        - label: "已知限制"
+          link: "/experimental/fluidui/what-to-expect/"
         - label: "編寫筆記應用程式"
           link: "/experimental/fluidui/notes-app/"
         - label: "視窗"
           link: "/experimental/fluidui/windows/"
         - label: "主題與外觀"
           link: "/experimental/fluidui/themes/"
-        - label: "螢幕擷取畫面與 AI 代理程式"
+        - label: "背景"
+          link: "/experimental/fluidui/backgrounds/"
+        - label: "動態效果"
+          collapsed: true
+          items:
+            - label: "概觀"
+              link: "/experimental/fluidui/motion/"
+            - label: "預設效果、進場與退場"
+              link: "/experimental/fluidui/motion/enter-and-exit/"
+            - label: "轉場與著色器"
+              link: "/experimental/fluidui/motion/transitions/"
+            - label: "狀態間的形變"
+              link: "/experimental/fluidui/motion/morphing/"
+            - label: "畫面間的移動"
+              link: "/experimental/fluidui/motion/scenes/"
+            - label: "文字動態、粒子與玻璃效果"
+              link: "/experimental/fluidui/motion/text-and-effects/"
+            - label: "檢視中的動態效果"
+              link: "/experimental/fluidui/motion/views/"
+        - label: "螢幕截圖與 AI 代理程式"
           link: "/experimental/fluidui/agents/"
         - label: "教學：使用 AI 代理程式建置"
           link: "/experimental/fluidui/agent-tutorial/"
@@ -63,14 +84,14 @@
           link: "/experimental/fluidui/build/"
         - label: "手機與平板電腦"
           link: "/experimental/fluidui/mobile/"
-        - label: "元件庫"
+        - label: "元件圖庫"
           link: "/experimental/fluidui/components/"
         - label: "參考資料"
           collapsed: true
           items:
             - label: "命令"
               link: "/experimental/fluidui/reference/"
-            - label: "跨重新建置保留狀態"
+            - label: "重新建置時保留狀態"
               link: "/experimental/fluidui/rebuild-state/"
             # Begin: written by internal/fluidui/cmd/componentref
             - label: "元件"
@@ -330,27 +351,6 @@
                 - label: "問卷"
                   link: "/experimental/fluidui/reference/components/questionnaire/"
             # End: written by internal/fluidui/cmd/componentref
-        - label: "已知限制"
-          link: "/experimental/fluidui/what-to-expect/"
-        - label: "背景"
-          link: "/experimental/fluidui/backgrounds/"
-        - label: "動態效果"
-          collapsed: true
-          items:
-            - label: "概覽"
-              link: "/experimental/fluidui/motion/"
-            - label: "預設、進場與退場"
-              link: "/experimental/fluidui/motion/enter-and-exit/"
-            - label: "轉場與著色器"
-              link: "/experimental/fluidui/motion/transitions/"
-            - label: "狀態間的形變"
-              link: "/experimental/fluidui/motion/morphing/"
-            - label: "畫面間的移動"
-              link: "/experimental/fluidui/motion/scenes/"
-            - label: "文字動態、粒子與玻璃效果"
-              link: "/experimental/fluidui/motion/text-and-effects/"
-            - label: "檢視中的動態效果"
-              link: "/experimental/fluidui/motion/views/"
     - label: "Constructor"
       collapsed: true
       items:
@@ -364,7 +364,7 @@
           link: "/experimental/constructor/views/"
         - label: "將檢視連接至 Go"
           link: "/experimental/constructor/go/"
-        - label: "以資料檔案建立筆記應用程式"
+        - label: "從資料檔案建立筆記應用程式"
           link: "/experimental/constructor/notes-app/"
         - label: "元件與主題"
           link: "/experimental/constructor/components-themes/"
@@ -380,16 +380,19 @@
           link: "/experimental/constructor/settings/"
         - label: "Constructor 命令"
           link: "/experimental/constructor/commands/"
-    - label: "開始使用 Wake"
-      link: "/experimental/wake/"
-    - label: "使用 wails.yaml 設定建置"
-      link: "/experimental/yaml-builds/"
-    - label: "YAML 資訊清單欄位"
-      link: "/reference/wails-yaml-fields/"
-    - label: "YAML 執行設定"
-      link: "/reference/wails-yaml-run/"
-    - label: "LLM 控制（MCP）"
-      link: "/guides/mcp-service/"
+    - label: "Wake"
+      collapsed: true
+      items:
+        - label: "開始使用 Wake"
+          link: "/experimental/wake/"
+        - label: "使用 wails.yaml 設定建置"
+          link: "/experimental/yaml-builds/"
+        - label: "YAML 資訊清單欄位"
+          link: "/reference/wails-yaml-fields/"
+        - label: "YAML 執行設定"
+          link: "/reference/wails-yaml-run/"
+    - label: "無需 CGO 的建置"
+      link: "/experimental/purego/"
 - label: "操作指南"
   collapsed: true
   items:
@@ -419,7 +422,7 @@
           link: "/features/events/window/"
         - label: "自訂事件"
           link: "/features/events/custom/"
-    - label: "Windows"
+    - label: "視窗"
       collapsed: true
       items:
         - label: "視窗基礎"
@@ -490,6 +493,8 @@
           link: "/guides/dev/debugging/"
         - label: "測試"
           link: "/guides/testing/"
+        - label: "LLM 控制（MCP）"
+          link: "/guides/mcp-service/"
     - label: "建置與封裝"
       collapsed: true
       items:
@@ -550,7 +555,7 @@
           link: "/guides/panic-handling/"
         - label: "安全性最佳實務"
           link: "/guides/security/"
-    - label: "行動平台（實驗性）"
+    - label: "行動裝置"
       collapsed: true
       items:
         - label: "概觀"
@@ -579,7 +584,7 @@
       link: "/reference/overview/"
     - label: "應用程式"
       link: "/reference/application/"
-    - label: "視窗"
+    - label: "Windows"
       collapsed: true
       items:
         - label: "視窗 API"
@@ -608,7 +613,7 @@
           link: "/guides/cli/"
     - label: "更新資訊清單通訊協定"
       link: "/reference/update-manifest/"
-    - label: "行動平台 API（實驗性）"
+    - label: "行動裝置 API"
       link: "/guides/mobile/mobile-api/"
 - label: "疑難排解"
   collapsed: true
@@ -651,7 +656,7 @@
     - label: "作品展示"
       collapsed: true
       items:
-        - label: "概觀"
+        - label: "概覽"
           link: "/community/showcase/"
         - label: "應用程式"
           autogenerate:

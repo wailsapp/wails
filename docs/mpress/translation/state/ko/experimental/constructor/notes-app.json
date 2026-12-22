@@ -505,6 +505,18 @@
       "updatedAt": "2026-12-21T21:35:02Z"
     },
     "b0045-text-01": {
+      "sourceHash": "af8a782f01b08b398ccdc4c3dbe220cb59c9116933a22234566d4b8cb0ad88ff",
+      "targetHash": "ea7f954a680095865760a7795e734ee0791f00acc864653160480513f03b2edd",
+      "machineHash": "ea7f954a680095865760a7795e734ee0791f00acc864653160480513f03b2edd",
+      "machineText": "Go로 작성한 동일한 앱은 한 파일로 된 [메모 앱 작성하기](/experimental/fluidui/notes-app/)에서 볼 수 있으며, [FluidUI로 Go에서 메모 앱 만들기](/tutorials/05-notes-fluidui/)에서는 단계별로 설명합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The same app written in Go is [Write a notes app](/experimental/fluidui/notes-app/), in one file, an…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:01:18Z"
+    },
+    "b0046-text-01": {
       "sourceHash": "d39f58c1a8dc0e97eee7caf48ffb7a66bf496091e8a4c675ca3c686851b441da",
       "targetHash": "d9b52cf993220a3e955129df0355d95f588de77c4d3f93d036c8b3aaac75862c",
       "machineHash": "d9b52cf993220a3e955129df0355d95f588de77c4d3f93d036c8b3aaac75862c",

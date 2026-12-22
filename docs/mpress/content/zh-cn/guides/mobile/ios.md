@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="实验性功能"}
-iOS 支持仍处于实验阶段，未来版本中可能会发生变化。
-
-@end
-
 @note{type="tip"}
 刚开始使用 Wails 进行移动端开发？请先阅读[你的第一个移动应用 →](/guides/mobile/first-mobile-app/)，按照分步指南完成操作，然后返回此处查阅完整参考。
 

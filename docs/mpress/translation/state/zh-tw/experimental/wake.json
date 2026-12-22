@@ -583,16 +583,16 @@
       "updatedAt": "2026-11-01T05:56:14Z"
     },
     "b0047-text-01": {
-      "sourceHash": "ab7435c956c602681c61e98dd12d9fbc6b8e654274afa6c32ee2c93c9b59aa67",
-      "targetHash": "24a8639fbca1bfd76bd43e34c99c7288d90e56aa4b0f2994b3dfef4675581879",
-      "machineHash": "24a8639fbca1bfd76bd43e34c99c7288d90e56aa4b0f2994b3dfef4675581879",
-      "machineText": "額外架構、macOS 通用建置及實驗性行動裝置目標請留待稍後處理。第一次本機建置完成後，您可以將它們加入`wails.yaml`。",
-      "status": "reviewed",
-      "sourcePreview": "Leave additional architectures, macOS universal builds and experimental mobile targets for later. Yo…",
+      "sourceHash": "0166b548833d1224b9e73b844281e1c450397a5785d8b464503e8d0da1a157a7",
+      "targetHash": "a27274df1566bb50a4dfcf8407c006c7d634ac232416ca81cd3bf26d4c42b6db",
+      "machineHash": "a27274df1566bb50a4dfcf8407c006c7d634ac232416ca81cd3bf26d4c42b6db",
+      "machineText": "其他架構、macOS 通用版本和行動裝置目標可留待稍後處理。完成第一次本機建置後，你可以將它們新增至`wails.yaml`。",
+      "status": "machine-translated",
+      "sourcePreview": "Leave additional architectures, macOS universal builds and mobile targets for later. You can add the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:14Z"
+      "updatedAt": "2026-12-22T09:01:46Z"
     },
     "b0048-heading-01": {
       "sourceHash": "b4957542684c0e4314729c581f5a1caccde6b49578814530f832453e748e922d",
@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-11-01T05:56:14Z"
     },
     "b0099-text-01": {
-      "sourceHash": "143a2be1f20940665441114f6267e59248f1ba6560be05545dfd6d9d460fc275",
-      "targetHash": "941975175cd305f662d3ebc48c14e0517bc8a4034a0aa32269dc0f8739252dde",
-      "machineHash": "941975175cd305f662d3ebc48c14e0517bc8a4034a0aa32269dc0f8739252dde",
-      "machineText": "iOS 和 Android 仍屬實驗性功能，需要各自的平台 SDK 與 CGo，且不在這篇第一個桌面應用程式教學的範圍內。精靈不會讓行動平台建置可在任意主機間移植。",
-      "status": "reviewed",
-      "sourcePreview": "iOS and Android remain experimental, need their platform SDKs and CGo, and are outside this first de…",
+      "sourceHash": "1116887cb42ab1a7f55ca55df93bd6b9927ea9db7eba86c2d35e37c41c54cd88",
+      "targetHash": "8febd3281885c1e56febc8c4e1dba73b5c8ce724dd2b3463a184bd64817517ae",
+      "machineHash": "8febd3281885c1e56febc8c4e1dba73b5c8ce724dd2b3463a184bd64817517ae",
+      "machineText": "iOS 和 Android 需要各自的平台 SDK 與 CGo，因此不在第一堂桌面應用程式課程的範圍內。此精靈無法讓行動裝置版本在任意主機之間通用。",
+      "status": "machine-translated",
+      "sourcePreview": "iOS and Android need their platform SDKs and CGo, and are outside this first desktop lesson. The wiz…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:14Z"
+      "updatedAt": "2026-12-22T09:01:46Z"
     },
     "b0100-heading-01": {
       "sourceHash": "391ff241dbd12b1515fc1bb2839545855c219145a62076327fbb7dc4acabe618",

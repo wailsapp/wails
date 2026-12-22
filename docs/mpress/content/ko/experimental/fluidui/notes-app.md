@@ -7,7 +7,9 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 이것은 메모 목록, 메모 하나를 편집하는 폼, 디스크의 JSON까지 하나의 파일에 담은 완전한 애플리케이션입니다. `main.go`의 내용을 모두 이것으로 바꾸고 저장하세요.
 
-더 천천히 단계별로 진행하는 버전에서는 구성 요소를 하나씩 만들고 데이터베이스에 저장합니다. 이 버전을 따라 하려면 [FluidUI로 Go 메모 앱 만들기](/tutorials/05-notes-fluidui/)를 읽으세요.
+좀 더 천천히 단계별로 진행하는 버전에서는 각 부분을 하나씩 만들고 데이터베이스에 저장합니다.
+이 과정을 따라 하려면 [FluidUI를 사용해 Go로 메모 앱 만들기](/tutorials/05-notes-fluidui/)를 읽어 보세요. Go 코드를 작성하지 않고
+메모 앱을 만들려면 [데이터 파일로 메모 앱 만들기](/experimental/constructor/notes-app/)를 참조하세요.
 
 ## 전체 애플리케이션
 

@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="実験的機能"}
-iOS サポートは実験的な機能であり、今後のリリースで変更される可能性があります。
-
-@end
-
 @note{type="tip"}
 Wails を使ったモバイル開発が初めての場合は、まず [初めてのモバイルアプリ →](/guides/mobile/first-mobile-app/) の手順に沿って進めてから、完全なリファレンスとしてこのページに戻ってください。
 

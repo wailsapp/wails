@@ -14,6 +14,11 @@ FluidUI는 선택해서 사용하는 실험적 기능입니다. 이 튜토리얼
 
 @end
 
+@note{type="tip"}
+한 단계로 완성된 앱을 만들려면 [메모 앱 작성하기](/experimental/fluidui/notes-app/)를 참조하세요. Go 코드를 작성하지 않고 만들려면 [데이터 파일로 메모 앱 만들기](/experimental/constructor/notes-app/)를 참조하세요.
+
+@end
+
 ## 만들게 될 기능
 
 - 왼쪽에는 메모 목록, 오른쪽에는 메모 하나를 편집하는 양식
@@ -46,7 +51,7 @@ wails3 version
 ```
 
 [Windows]
-PowerShell에서:
+PowerShell에서 다음을 실행하세요.
 
 ```powershell
 $env:Path = "$(go env GOPATH)\bin;$env:Path"
@@ -628,7 +633,7 @@ WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
 ```
 
 [Windows]
-PowerShell에서 다음을 실행하세요.
+PowerShell에서:
 
 ```powershell
 $env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev

@@ -211,16 +211,16 @@
       "updatedAt": "2026-12-21T23:36:54Z"
     },
     "b0017-text-01": {
-      "sourceHash": "48ef7a6792bc70c94d51a50c5d0fd77552f5fdcdb1d6289fa26182488f6f687c",
-      "targetHash": "d4109586c658ee7ee9dfd3d4da72e71064aa171ba8e3c9f6074e895b3263d9c5",
-      "machineHash": "d4109586c658ee7ee9dfd3d4da72e71064aa171ba8e3c9f6074e895b3263d9c5",
-      "machineText": "若要選修行動應用程式課程，請參閱[你的第一個行動應用程式](/guides/mobile/first-mobile-app/)。行動平台支援仍處於實驗階段。",
+      "sourceHash": "0e173b583c4247808dbf0d3efda5d5a1bdcde0690b3028f23f3182e2b18fdd11",
+      "targetHash": "eed5644ddd722ccc0a266212cd5a1ef0e1858c95b86f3e3ba6f40a2deee91c7d",
+      "machineHash": "eed5644ddd722ccc0a266212cd5a1ef0e1858c95b86f3e3ba6f40a2deee91c7d",
+      "machineText": "如需選修行動應用程式課程，請按照[您的第一個行動應用程式](/guides/mobile/first-mobile-app/)進行操作。",
       "status": "machine-translated",
-      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/). Mob…",
+      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:56:05Z"
+      "updatedAt": "2026-12-22T09:02:39Z"
     },
     "b0018-text-01": {
       "sourceHash": "67f04a2f487875940766c51bcbd719a11f04ae6a55ed1c020e3f77a128537994",

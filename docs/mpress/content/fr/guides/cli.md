@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-Les balises sont transmises au Taskfile sous la forme `EXTRA_TAGS`. Définir `WAILS_PUREGO=1` ajoute, sans indicateur, la balise `purego` à `build`, `package` et `dev` ; consultez [Compilations sans CGO](/experimental/#cgo-free-builds-purego).
+Les tags sont transmis au Taskfile sous-jacent sous la forme `EXTRA_TAGS`. Définir `WAILS_PUREGO=1` ajoute le tag `purego` à `build`, `package` et `dev` sans indicateur ; consultez [les builds sans CGO](/experimental/purego/).
 
 @note{type="info"}
 Cela revient à exécuter `wails3 task build`, qui lance la tâche `build` du Taskfile principal du projet. Toutes les variables de la CLI transmises à `build` sont transférées à la tâche sous-jacente. Vous pouvez personnaliser le processus de compilation en modifiant le fichier `Taskfile.yml`.

@@ -21,7 +21,7 @@ Setelah membuat aplikasi pertama, ikuti tutorial desktop dengan urutan berikut:
 | [Aplikasi yang dapat memperbarui diri](/tutorials/04-self-update-a-wails-app/) | Memeriksa dan menerapkan pembaruan dari GitHub Releases |
 | [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/) | Menulis seluruh aplikasi dalam Go tanpa frontend web, dirender oleh GPU, dan disimpan di SQLite (eksperimental) |
 
-Untuk tutorial seluler opsional, ikuti [Aplikasi Seluler Pertama Anda](/guides/mobile/first-mobile-app/). Dukungan seluler masih bersifat eksperimental.
+Untuk pelajaran seluler opsional, ikuti [Aplikasi Seluler Pertama Anda](/guides/mobile/first-mobile-app/).
 
 Jika Anda mengerjakan aplikasi yang sudah ada dan perlu menyelesaikan tugas tertentu, pilih [panduan praktis](/quick-start/next-steps/#features). Untuk mempelajari dasar-dasar desainnya, gunakan [Konsep Inti](/concepts/architecture/).
 

@@ -133,4 +133,6 @@ func (n *Note) BeforeSave() error {
 데이터 파일에 대응하는 `note_gen.go` 없이 `production` 빌드를 실행하면 뷰에서 사용하는 항목을 정의하는 것이 없으므로 컴파일되지 않습니다. `note_gen.go`가 데이터 파일보다 오래된 빌드는 시작을 거부하고 그 이유를 알립니다. `wails3 build`는 먼저 이를 생성하므로, 이 작업을 수행하지 않은 단독 `go build`에서만 이런 상황이 발생합니다.
 동기화는 이름이 같은 객체 두 개, ID가 같은 필드 두 개, 직접 작성한 중복 구조체, 그리고 `remove-field` 없이 데이터 파일에서 제거된 필드를 거부합니다.
 
+Go로 작성한 동일한 앱은 한 파일로 된 [메모 앱 작성하기](/experimental/fluidui/notes-app/)에서 볼 수 있으며, [FluidUI로 Go에서 메모 앱 만들기](/tutorials/05-notes-fluidui/)에서는 단계별로 설명합니다.
+
 다음: [컴포넌트와 테마](/experimental/constructor/components-themes/).

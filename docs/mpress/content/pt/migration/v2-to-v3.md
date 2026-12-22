@@ -683,7 +683,7 @@ wails3 generate bindings
 
 **P: Posso executar v2 e v3 lado a lado?** R: Sim, eles usam caminhos de importação diferentes.
 
-**P: O v3 está pronto para produção?** O Wails v3.0.0 é a versão estável para aplicativos desktop no Windows, macOS e Linux. O suporte a Android e iOS continua experimental e não faz parte do contrato de compatibilidade estável para desktop.
+**P: O v3 está pronto para uso em produção?** O Wails v3.0.0 é a versão estável para aplicativos de desktop no Windows, macOS e Linux. O suporte a Android e iOS está disponível a partir da v3.2.0.
 
 **P: O v2 continuará recebendo manutenção?** R: Sim, o v2 receberá atualizações críticas.
 

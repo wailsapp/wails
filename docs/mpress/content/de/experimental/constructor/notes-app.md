@@ -129,4 +129,6 @@ Um No-Code vollständig zu verlassen, schreiben Sie ein Modell mit denselben Nam
 Ein `production`-Build ohne `note_gen.go` für eine Datendatei lässt sich nicht kompilieren, weil nichts definiert, was die Ansichten verwenden. Ist sein `note_gen.go` älter als die Datendatei, verweigert er den Start und nennt den Grund. `wails3 build` generiert diese Dateien zuerst. Dieser Fall tritt daher nur bei einem direkten `go build` auf, bei dem dies nicht geschah.
 Die Synchronisierung verweigert zwei Objekte mit demselben Namen, zwei Felder mit derselben ID, eine zusätzlich von Ihnen manuell geschriebene Struktur sowie ein Feld, das ohne `remove-field` aus einer Datendatei entfernt wurde.
 
+Dieselbe in Go geschriebene App finden Sie unter [Eine Notiz-App erstellen](/experimental/fluidui/notes-app/) in einer einzigen Datei sowie Schritt für Schritt unter [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/).
+
 Weiter: [Komponenten und Themes](/experimental/constructor/components-themes/).

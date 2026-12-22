@@ -505,6 +505,18 @@
       "updatedAt": "2026-12-21T21:35:31Z"
     },
     "b0045-text-01": {
+      "sourceHash": "af8a782f01b08b398ccdc4c3dbe220cb59c9116933a22234566d4b8cb0ad88ff",
+      "targetHash": "2bb181dd8b47a58edafc9317c4195c738f6274c7bb4daaaef912cd92fe8048b0",
+      "machineHash": "2bb181dd8b47a58edafc9317c4195c738f6274c7bb4daaaef912cd92fe8048b0",
+      "machineText": "同じアプリを Go で実装する方法については、1 ファイルにまとめた[メモアプリを作成する](/experimental/fluidui/notes-app/)と、手順を追って解説する[FluidUI を使用した Go のメモアプリ](/tutorials/05-notes-fluidui/)を参照してください。",
+      "status": "machine-translated",
+      "sourcePreview": "The same app written in Go is [Write a notes app](/experimental/fluidui/notes-app/), in one file, an…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:01:18Z"
+    },
+    "b0046-text-01": {
       "sourceHash": "d39f58c1a8dc0e97eee7caf48ffb7a66bf496091e8a4c675ca3c686851b441da",
       "targetHash": "60301cb61b567ed857db3a1f64a0765c2290ee2414f1ce5ca9d8772e2633c4dd",
       "machineHash": "60301cb61b567ed857db3a1f64a0765c2290ee2414f1ce5ca9d8772e2633c4dd",

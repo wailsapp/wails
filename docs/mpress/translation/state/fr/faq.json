@@ -163,16 +163,16 @@
       "updatedAt": "2026-10-25T22:04:53Z"
     },
     "b0014-cell-01": {
-      "sourceHash": "75cb35ac7f6353f78bcd908315f406c55da54454f46bcca032c71b49cc1ce596",
-      "targetHash": "656a0cf2247f6a28fd7adcb3adc49bd7338141fb58de1bb0b183c49ec90d222f",
-      "machineHash": "656a0cf2247f6a28fd7adcb3adc49bd7338141fb58de1bb0b183c49ec90d222f",
-      "machineText": "Expérimental. Consultez les [guides pour plateformes mobiles](/guides/mobile/).",
+      "sourceHash": "3e7c1d7a7e842ec001e13be094a1cbfb084adaf6cbcc3339ed9233e21a2c7d3a",
+      "targetHash": "2016b1d903ba01ce9ff34d98e60977f7010137b4320e08d8bdc2d4554411eb11",
+      "machineHash": "2016b1d903ba01ce9ff34d98e60977f7010137b4320e08d8bdc2d4554411eb11",
+      "machineText": "Pris en charge à partir de v3.2.0. Consultez les [guides pour appareils mobiles](/guides/mobile/).",
       "status": "machine-translated",
-      "sourcePreview": "Experimental. See the [mobile guides](/guides/mobile/).",
+      "sourcePreview": "Supported from v3.2.0. See the [mobile guides](/guides/mobile/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:04:53Z"
+      "updatedAt": "2026-12-22T09:01:56Z"
     },
     "b0015-text-01": {
       "sourceHash": "309ca21f747d8b2918af56300837b59450f2438dc8bb70327d4bff651ff3acda",
@@ -271,16 +271,16 @@
       "updatedAt": "2026-10-25T22:04:53Z"
     },
     "b0023-text-01": {
-      "sourceHash": "a6ec9929e7bdb7ba6ee4e6d5e8b2caa8491edd1818d09e2560f172e8213b8246",
-      "targetHash": "afb08111cee2af49ebad0c1ea49a02ba06e66d5937d65ec777c1a506a83acc11",
-      "machineHash": "afb08111cee2af49ebad0c1ea49a02ba06e66d5937d65ec777c1a506a83acc11",
-      "machineText": "Wails v3.0.0 est la version stable pour les applications de bureau sous Windows, macOS et Linux. La prise en charge d’Android et d’iOS reste expérimentale et ne relève pas du contrat de compatibilité stable pour les applications de bureau. Consultez la [page d’état du projet](/status/).",
+      "sourceHash": "b220b4aad3e2233fb86485afa9e92786d8289c501fc7f16893b6bc362c8da1d7",
+      "targetHash": "d2fe1811489e8f3a3764c9945e8d3d2d168932456fb9d0d1394e271f3dbfb02d",
+      "machineHash": "d2fe1811489e8f3a3764c9945e8d3d2d168932456fb9d0d1394e271f3dbfb02d",
+      "machineText": "Wails v3.0.0 est la version stable pour les applications de bureau sous Windows, macOS et Linux. Android et iOS sont pris en charge à partir de v3.2.0. Consultez la [page sur l’état du projet](/status/).",
       "status": "machine-translated",
       "sourcePreview": "Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:04:53Z"
+      "updatedAt": "2026-12-22T09:01:56Z"
     },
     "b0024-heading-01": {
       "sourceHash": "21b6a798321a49f75b9c3827fa3cfdb7efe2c4e05c3d13aefe1c825b9774a158",

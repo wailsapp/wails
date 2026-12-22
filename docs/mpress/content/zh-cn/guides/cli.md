@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-标签会以`EXTRA_TAGS`的形式传递给底层 Taskfile。设置`WAILS_PUREGO=1`后，无需使用标志即可将`purego`标签添加到`build`、`package`和`dev`；请参阅[无 CGO 构建](/experimental/#cgo-free-builds-purego)。
+标签会作为`EXTRA_TAGS`转发到底层 Taskfile。设置`WAILS_PUREGO=1`后，无需使用标志即可将`purego`标签添加到`build`、`package`和`dev`；请参阅[无 CGO 构建](/experimental/purego/)。
 
 @note{type="info"}
 这等同于运行`wails3 task build`，后者会执行项目主 Taskfile 中的`build`任务。传给`build`的所有 CLI 变量都会转发给底层任务。你可以编辑`Taskfile.yml`文件来自定义构建流程。

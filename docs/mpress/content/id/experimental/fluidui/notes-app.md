@@ -7,7 +7,9 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 Ini adalah aplikasi lengkap dalam satu berkas: daftar catatan, formulir untuk mengedit salah satunya, dan JSON pada disk. Ganti seluruh isi `main.go` dengan kode ini, lalu simpan.
 
-Versi langkah demi langkah yang lebih lambat membangunnya satu bagian demi satu dan menyimpannya dalam basis data. Untuk mengikutinya, baca [Catatan di Go dengan FluidUI](/tutorials/05-notes-fluidui/).
+Versi yang lebih perlahan dan bertahap membangunnya bagian demi bagian, lalu menyimpannya dalam basis data.
+Untuk mengikutinya, baca [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/). Untuk membuat
+aplikasi catatan tanpa menulis kode Go, lihat [Aplikasi catatan dari file data](/experimental/constructor/notes-app/).
 
 ## Aplikasi lengkap
 

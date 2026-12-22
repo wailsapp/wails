@@ -139,8 +139,8 @@ Target names combine an operating system and CPU architecture: for example,
 `darwin` means macOS. Selecting another target requests an executable for that
 machine; it does not make that executable runnable on your current computer.
 
-Leave additional architectures, macOS universal builds and experimental mobile
-targets for later. You can add them to `wails.yaml` after the first local build.
+Leave additional architectures, macOS universal builds and mobile targets for
+later. You can add them to `wails.yaml` after the first local build.
 
 ### Packages — Choose release outputs
 
@@ -270,8 +270,8 @@ Use the
 requirements. GUI applications still need the destination's system libraries;
 Pure Go does not turn them into completely static applications.
 
-iOS and Android remain experimental, need their platform SDKs and CGo, and are
-outside this first desktop lesson. The wizard does not make mobile builds
+iOS and Android need their platform SDKs and CGo, and are outside this first
+desktop lesson. The wizard does not make mobile builds
 portable across arbitrary hosts.
 
 ## Migrate an existing project

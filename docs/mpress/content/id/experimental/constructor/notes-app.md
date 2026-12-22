@@ -130,4 +130,6 @@ Untuk sepenuhnya beralih dari pendekatan tanpa kode, tulis model dengan nama yan
 Build `production` tanpa `note_gen.go` untuk file data tidak dapat dikompilasi karena tidak ada yang mendefinisikan hal yang digunakan tampilan. Build dengan `note_gen.go` yang lebih lama daripada file data akan menolak untuk dimulai dan menjelaskan alasannya. `wails3 build` menghasilkannya terlebih dahulu, sehingga Anda hanya akan mengalami hal ini dari `go build` langsung yang tidak melakukannya.
 Sinkronisasi menolak dua objek dengan nama yang sama, dua field dengan satu ID, struct yang juga Anda tulis secara manual, dan field yang dihapus dari file data tanpa `remove-field`.
 
+Aplikasi yang sama, yang ditulis dalam Go, tersedia di [Membuat aplikasi catatan](/experimental/fluidui/notes-app/) dalam satu file, dan dijelaskan langkah demi langkah di [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/).
+
 Berikutnya: [Komponen dan tema](/experimental/constructor/components-themes/).

@@ -211,16 +211,16 @@
       "updatedAt": "2026-12-21T23:36:37Z"
     },
     "b0017-text-01": {
-      "sourceHash": "48ef7a6792bc70c94d51a50c5d0fd77552f5fdcdb1d6289fa26182488f6f687c",
-      "targetHash": "9bb0ece0c1c973b48aa45ecf181df2dd4329a83e7fcf373d827539ddda8cd584",
-      "machineHash": "9bb0ece0c1c973b48aa45ecf181df2dd4329a83e7fcf373d827539ddda8cd584",
-      "machineText": "선택적으로 모바일 강의를 진행하려면 [첫 번째 모바일 앱](/guides/mobile/first-mobile-app/)을 따라 하세요. 모바일 지원은 실험적 기능입니다.",
+      "sourceHash": "0e173b583c4247808dbf0d3efda5d5a1bdcde0690b3028f23f3182e2b18fdd11",
+      "targetHash": "c5174ace27d55a5799f32069b39b3e42beead3db02473c3def8421d593db0d86",
+      "machineHash": "c5174ace27d55a5799f32069b39b3e42beead3db02473c3def8421d593db0d86",
+      "machineText": "선택 사항인 모바일 강의를 진행하려면 [첫 번째 모바일 앱](/guides/mobile/first-mobile-app/)을 따라 하세요.",
       "status": "machine-translated",
-      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/). Mob…",
+      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:02:40Z"
     },
     "b0018-text-01": {
       "sourceHash": "67f04a2f487875940766c51bcbd719a11f04ae6a55ed1c020e3f77a128537994",

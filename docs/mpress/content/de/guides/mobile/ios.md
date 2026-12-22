@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="Experimentelle Funktion"}
-Die iOS-Unterstützung ist experimentell und kann sich in zukünftigen Versionen ändern.
-
-@end
-
 @note{type="tip"}
 Noch keine Erfahrung mit mobilen Wails-Apps? Beginnen Sie mit [Ihre erste mobile App →](/guides/mobile/first-mobile-app/), um eine schrittweise Anleitung zu erhalten. Kehren Sie anschließend hierher zurück, um die vollständige Referenz zu lesen.
 

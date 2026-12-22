@@ -14,6 +14,11 @@ FluidUI ist ein optionales Experiment. [Aktivieren Sie es](/experimental/fluidui
 
 @end
 
+@note{type="tip"}
+Die fertige App in einem einzigen Schritt erstellen Sie unter [Eine Notizen-App schreiben](/experimental/fluidui/notes-app/). Wie Sie eine solche App ohne Go-Code erstellen, erfahren Sie unter [Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).
+
+@end
+
 ## Was Sie entwickeln werden
 
 - Eine Notizenliste auf der linken Seite und ein Formular zum Bearbeiten einer Notiz auf der rechten Seite

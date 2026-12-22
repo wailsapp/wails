@@ -1,11 +1,8 @@
 ---
 title: "使用 wails.yaml 設定建置"
 description: "使用單一 wails.yaml 檔案設定並執行實驗性的 Wails v3 原生建置系統。"
-sidebar:
-  order: 2
-  badge:
-    text: "實驗性功能"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="實驗性預覽"}

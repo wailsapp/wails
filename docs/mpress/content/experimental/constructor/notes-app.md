@@ -162,4 +162,7 @@ from a bare `go build` that did not.
 Sync refuses two objects with one name, two fields with one ID, a struct you also wrote
 by hand, and a field that left a data file without `remove-field`.
 
+The same app written in Go is [Write a notes app](/experimental/fluidui/notes-app/), in one
+file, and [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/), step by step.
+
 Next: [Components and themes](/experimental/constructor/components-themes/).

@@ -190,7 +190,7 @@ wails3 task android:run  # run your existing app on Android Emulator
 次は、[完全なアプリケーションを構築する](/tutorials/03-notes-vanilla/)か、[サンプル](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)を参照するか、[API リファレンス](/reference/application/)を確認してください。v2 から移行する場合は、[アップグレードガイド](/migration/v2-to-v3/)を参照してください。
 
 @note{type="info" title="Wails v3.0.0"}
-Wails v3.0.0 は、Windows、macOS、Linux 向けデスクトップアプリケーションの安定版です。Android と iOS のサポートは引き続き実験的であり、安定版デスクトップの互換性保証の対象外です。
+Wails v3.0.0 は、Windows、macOS、Linux 向けデスクトップアプリケーションの安定版です。Android と iOS は v3.2.0 以降でサポートされています。
 
 @end
 

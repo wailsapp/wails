@@ -93,7 +93,7 @@ Mantenha apenas o destino correspondente ao computador que você está usando e 
 
 Os nomes dos destinos combinam um sistema operacional e uma arquitetura de CPU: por exemplo, `windows/amd64`, `darwin/arm64` para um Mac com Apple Silicon ou `linux/amd64`. `darwin` significa macOS. Selecionar outro destino solicita um executável para essa máquina; isso não torna o executável compatível com a execução no computador atual.
 
-Deixe arquiteturas adicionais, compilações universais para macOS e destinos móveis experimentais para depois. Você poderá adicioná-los a `wails.yaml` após a primeira compilação local.
+Deixe as arquiteturas adicionais, os builds universais do macOS e os alvos móveis para mais tarde. Você poderá adicioná-los a `wails.yaml` após o primeiro build local.
 
 ### Pacotes — Escolha os artefatos da versão
 
@@ -219,9 +219,7 @@ Consulte o
 de pacotes. Aplicativos com GUI ainda precisam das bibliotecas de sistema do destino;
 o Go puro não os transforma em aplicativos completamente estáticos.
 
-iOS e Android continuam experimentais, exigem seus respectivos SDKs de plataforma e CGo e
-não fazem parte desta primeira lição sobre desktop. O assistente não torna as compilações para dispositivos móveis
-portáteis entre hosts arbitrários.
+O iOS e o Android exigem os respectivos SDKs de plataforma e CGo e não fazem parte desta primeira lição sobre desktop. O assistente não torna os builds móveis portáveis entre hosts arbitrários.
 
 ## Migrar um projeto existente
 

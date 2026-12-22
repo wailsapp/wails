@@ -7,7 +7,9 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 這是單一檔案中的完整應用程式：包含筆記清單、用來編輯筆記的表單，以及磁碟上的 JSON。請以此取代 `main.go` 中的所有內容，然後儲存。
 
-另有一個較慢、循序漸進的版本，會逐一建置各個部分，並將資料儲存在資料庫中。若要跟著操作，請閱讀[使用 Go 與 FluidUI 建立筆記](/tutorials/05-notes-fluidui/)。
+較慢、按部就班的版本會一次建置一個部分，並將資料儲存在資料庫中。
+若要依照此版本操作，請閱讀[使用 Go 與 FluidUI 建立筆記](/tutorials/05-notes-fluidui/)。若要在不撰寫 Go 程式碼的情況下建立
+筆記應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。
 
 ## 完整應用程式
 

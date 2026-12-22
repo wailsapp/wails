@@ -7,7 +7,9 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 Dies ist eine vollständige Anwendung in einer einzigen Datei: eine Liste mit Notizen, ein Formular zum Bearbeiten einer Notiz und JSON-Daten auf dem Datenträger. Ersetze damit den gesamten Inhalt von `main.go` und speichere die Datei.
 
-Eine ausführlichere Schritt-für-Schritt-Version baut die Anwendung Teil für Teil auf und speichert sie in einer Datenbank. Lies dazu [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/).
+Eine langsamere Schritt-für-Schritt-Version baut die Anwendung Stück für Stück auf und speichert sie in einer Datenbank.
+Eine Anleitung dazu finden Sie unter [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/). Wie Sie eine
+Notizen-App erstellen, ohne Go-Code zu schreiben, erfahren Sie unter [Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).
 
 ## Die vollständige Anwendung
 

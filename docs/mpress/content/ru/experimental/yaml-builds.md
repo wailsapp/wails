@@ -1,11 +1,8 @@
 ---
 title: "Настройка сборок с помощью wails.yaml"
 description: "Настройка и запуск экспериментальной нативной системы сборки Wails v3 с помощью одного файла wails.yaml."
-sidebar:
-  order: 2
-  badge:
-    text: "Экспериментальная функция"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="Экспериментальная предварительная версия"}

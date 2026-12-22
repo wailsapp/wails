@@ -14,6 +14,11 @@ O FluidUI é um recurso experimental opcional. [Ative-o](/experimental/fluidui/#
 
 @end
 
+@note{type="tip"}
+Para criar o aplicativo completo em uma única etapa, consulte [Criar um aplicativo de notas](/experimental/fluidui/notes-app/). Para criá-lo sem escrever código Go, consulte [Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).
+
+@end
+
 ## O que você criará
 
 - Uma lista de notas à esquerda e um formulário à direita para editar uma delas

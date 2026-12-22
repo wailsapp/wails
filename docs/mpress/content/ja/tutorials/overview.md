@@ -21,7 +21,7 @@ sourcePath: "tutorials/overview.md"
 | [自己更新アプリ](/tutorials/04-self-update-a-wails-app/) | GitHub Releases から更新を確認して適用する |
 | [FluidUI を使用した Go 製ノートアプリ](/tutorials/05-notes-fluidui/) | Web フロントエンドを使わず、GPU で描画し、SQLite にデータを保存するアプリケーション全体を Go で作成します（実験的） |
 
-任意のモバイル向けレッスンとして、[最初のモバイルアプリ](/guides/mobile/first-mobile-app/)を進めることもできます。モバイル対応は試験的な機能です。
+任意のモバイル向けレッスンについては、[初めてのモバイルアプリ](/guides/mobile/first-mobile-app/)を参照してください。
 
 既存のアプリで特定のタスクを完了する必要がある場合は、代わりに[ハウツーガイド](/quick-start/next-steps/#features)を選んでください。設計の背景については、[コアコンセプト](/concepts/architecture/)を参照してください。
 

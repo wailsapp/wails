@@ -5,11 +5,6 @@ slug: "guides/mobile/android"
 sourcePath: "guides/mobile/android.md"
 ---
 
-@note{type="caution" title="실험적 기능"}
-Android 지원은 실험적 기능이며 향후 릴리스에서 변경될 수 있습니다.
-
-@end
-
 @note{type="tip"}
 Wails로 모바일 개발을 처음 시작하시나요? 단계별 안내인 [첫 번째 모바일 앱 →](/guides/mobile/first-mobile-app/)부터 살펴본 후 전체 참조 문서를 확인하려면 여기로 돌아오세요.
 

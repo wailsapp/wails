@@ -505,6 +505,18 @@
       "updatedAt": "2026-12-21T21:34:36Z"
     },
     "b0045-text-01": {
+      "sourceHash": "af8a782f01b08b398ccdc4c3dbe220cb59c9116933a22234566d4b8cb0ad88ff",
+      "targetHash": "a24721b0414717d2c31c98f52c586b1170b88798c9d3ada2ffe707c1f913eef8",
+      "machineHash": "a24721b0414717d2c31c98f52c586b1170b88798c9d3ada2ffe707c1f913eef8",
+      "machineText": "Aplikasi yang sama, yang ditulis dalam Go, tersedia di [Membuat aplikasi catatan](/experimental/fluidui/notes-app/) dalam satu file, dan dijelaskan langkah demi langkah di [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/).",
+      "status": "machine-translated",
+      "sourcePreview": "The same app written in Go is [Write a notes app](/experimental/fluidui/notes-app/), in one file, an…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:01:17Z"
+    },
+    "b0046-text-01": {
       "sourceHash": "d39f58c1a8dc0e97eee7caf48ffb7a66bf496091e8a4c675ca3c686851b441da",
       "targetHash": "fd193a1a9a086aa82afdc6ab5f91b9bab5e2022399e50f0bd313659a43ccaaab",
       "machineHash": "fd193a1a9a086aa82afdc6ab5f91b9bab5e2022399e50f0bd313659a43ccaaab",

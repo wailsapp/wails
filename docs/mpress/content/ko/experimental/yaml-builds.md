@@ -1,11 +1,8 @@
 ---
 title: "wails.yaml로 빌드 구성"
 description: "하나의 wails.yaml 파일로 실험적인 Wails v3 네이티브 빌드 시스템을 구성하고 실행합니다."
-sidebar:
-  order: 2
-  badge:
-    text: "실험적 기능"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="실험적 미리 보기"}

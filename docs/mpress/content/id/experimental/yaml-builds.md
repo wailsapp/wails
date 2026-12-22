@@ -1,11 +1,8 @@
 ---
 title: "Konfigurasikan build dengan wails.yaml"
 description: "Konfigurasikan dan jalankan sistem build native Wails v3 eksperimental dengan satu file wails.yaml."
-sidebar:
-  order: 2
-  badge:
-    text: "Eksperimental"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="Pratinjau eksperimental"}

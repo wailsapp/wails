@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="Fonctionnalité expérimentale"}
-La prise en charge d’iOS est expérimentale et peut évoluer dans les prochaines versions.
-
-@end
-
 @note{type="tip"}
 Vous débutez dans le développement mobile avec Wails ? Commencez par [Votre première application mobile →](/guides/mobile/first-mobile-app/) pour suivre un guide pas à pas, puis revenez ici pour consulter la documentation de référence complète.
 

@@ -21,7 +21,7 @@ After your first app, follow the desktop lessons in this order:
 | [Self-updating app](/tutorials/04-self-update-a-wails-app/) | Checking and applying updates from GitHub Releases |
 | [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/) | Writing a whole application in Go with no web frontend, drawn by the GPU and stored in SQLite (experimental) |
 
-For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/). Mobile support is experimental.
+For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/).
 
 If you're working on an existing app and need to complete a particular task, choose a [how-to guide](/quick-start/next-steps/#features) instead. For design background, use [Core Concepts](/concepts/architecture/).
 

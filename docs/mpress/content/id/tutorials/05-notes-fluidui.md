@@ -14,6 +14,11 @@ FluidUI adalah eksperimen yang harus diaktifkan secara khusus. [Aktifkan fitur i
 
 @end
 
+@note{type="tip"}
+Untuk membuat aplikasi jadi dalam satu langkah, lihat [Membuat aplikasi catatan](/experimental/fluidui/notes-app/). Untuk membuatnya tanpa menulis kode Go, lihat [Aplikasi catatan dari berkas data](/experimental/constructor/notes-app/).
+
+@end
+
 ## Yang akan Anda buat
 
 - Daftar catatan di sebelah kiri dan formulir untuk mengedit catatan di sebelah kanan

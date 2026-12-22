@@ -683,7 +683,7 @@ wails3 generate bindings
 
 **T: Dapatkah saya menjalankan v2 dan v3 secara berdampingan?** J: Ya, keduanya menggunakan jalur impor yang berbeda.
 
-**T: Apakah v3 siap digunakan dalam produksi?** Wails v3.0.0 adalah rilis stabil untuk aplikasi desktop di Windows, macOS, dan Linux. Dukungan Android dan iOS masih bersifat eksperimental dan berada di luar kontrak kompatibilitas desktop stabil.
+**T: Apakah v3 siap digunakan dalam produksi?** Wails v3.0.0 adalah rilis stabil untuk aplikasi desktop di Windows, macOS, dan Linux. Android dan iOS didukung mulai v3.2.0.
 
 **T: Apakah v2 akan terus dipelihara?** J: Ya, v2 akan menerima pembaruan penting.
 

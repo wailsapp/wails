@@ -163,16 +163,16 @@
       "updatedAt": "2026-10-25T22:05:00Z"
     },
     "b0014-cell-01": {
-      "sourceHash": "75cb35ac7f6353f78bcd908315f406c55da54454f46bcca032c71b49cc1ce596",
-      "targetHash": "f4898ffb15e200a6378aa89c9b402b9942e0f85146d20d3894363b2095ef2674",
-      "machineHash": "f4898ffb15e200a6378aa89c9b402b9942e0f85146d20d3894363b2095ef2674",
-      "machineText": "실험적 지원입니다. [모바일 가이드](/guides/mobile/)를 참조하세요.",
+      "sourceHash": "3e7c1d7a7e842ec001e13be094a1cbfb084adaf6cbcc3339ed9233e21a2c7d3a",
+      "targetHash": "6c591093299a6daea9723b37df6e839657eec883ac312a154d16d526a937efd9",
+      "machineHash": "6c591093299a6daea9723b37df6e839657eec883ac312a154d16d526a937efd9",
+      "machineText": "v3.2.0부터 지원됩니다. [모바일 가이드](/guides/mobile/)를 참조하세요.",
       "status": "machine-translated",
-      "sourcePreview": "Experimental. See the [mobile guides](/guides/mobile/).",
+      "sourcePreview": "Supported from v3.2.0. See the [mobile guides](/guides/mobile/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:05:00Z"
+      "updatedAt": "2026-12-22T09:01:54Z"
     },
     "b0015-text-01": {
       "sourceHash": "309ca21f747d8b2918af56300837b59450f2438dc8bb70327d4bff651ff3acda",
@@ -271,16 +271,16 @@
       "updatedAt": "2026-10-25T22:05:00Z"
     },
     "b0023-text-01": {
-      "sourceHash": "a6ec9929e7bdb7ba6ee4e6d5e8b2caa8491edd1818d09e2560f172e8213b8246",
-      "targetHash": "1a2d0f799e8237ee708b955134d439339e00046624968669e4450812a1415c54",
-      "machineHash": "1a2d0f799e8237ee708b955134d439339e00046624968669e4450812a1415c54",
-      "machineText": "Wails v3.0.0은 Windows, macOS 및 Linux용 데스크톱 애플리케이션을 위한 안정화 릴리스입니다. Android 및 iOS 지원은 여전히 실험적이며 안정적인 데스크톱 호환성 보장 범위에 포함되지 않습니다. [프로젝트 상태 페이지](/status/)를 참조하세요.",
+      "sourceHash": "b220b4aad3e2233fb86485afa9e92786d8289c501fc7f16893b6bc362c8da1d7",
+      "targetHash": "c00fd8c1a4d5b5ce5c991659bc434be719b18333dc8524067eeadebab43f2176",
+      "machineHash": "c00fd8c1a4d5b5ce5c991659bc434be719b18333dc8524067eeadebab43f2176",
+      "machineText": "Wails v3.0.0은 Windows, macOS 및 Linux용 데스크톱 애플리케이션의 안정화 릴리스입니다. Android와 iOS는 v3.2.0부터 지원됩니다. [프로젝트 상태 페이지](/status/)를 참조하세요.",
       "status": "machine-translated",
       "sourcePreview": "Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:05:00Z"
+      "updatedAt": "2026-12-22T09:01:54Z"
     },
     "b0024-heading-01": {
       "sourceHash": "21b6a798321a49f75b9c3827fa3cfdb7efe2c4e05c3d13aefe1c825b9774a158",

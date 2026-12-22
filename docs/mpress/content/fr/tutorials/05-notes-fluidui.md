@@ -14,6 +14,11 @@ FluidUI est une fonctionnalité expérimentale facultative. [Activez-la](/experi
 
 @end
 
+@note{type="tip"}
+Pour obtenir l’application terminée en une seule étape, consultez [Créer une application de notes](/experimental/fluidui/notes-app/). Pour en créer une sans écrire de code Go, consultez [Une application de notes à partir d’un fichier de données](/experimental/constructor/notes-app/).
+
+@end
+
 ## Ce que vous allez créer
 
 - Une liste de notes à gauche et un formulaire pour en modifier une à droite

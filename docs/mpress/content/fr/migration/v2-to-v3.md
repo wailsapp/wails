@@ -25,7 +25,7 @@ Dans v2, la mise en place de l’application, la configuration des fenêtres et 
 
 v3 sépare ces responsabilités en différentes phases : création de l’application, création des fenêtres et exécution. Cette séparation vous donne un contrôle explicite sur chaque étape du cycle de vie de votre application et rend le code plus modulaire et plus facile à tester.
 
-**v2 :**
+**v2:**
 
 ```go
 err := wails.Run(&options.App{
@@ -38,7 +38,7 @@ err := wails.Run(&options.App{
 })
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 app := application.New(application.Options{
@@ -71,7 +71,7 @@ Dans v2, chaque structure exposée devait comporter un champ de contexte et une 
 
 v3 introduit le modèle de services, dans lequel vos structures sont totalement autonomes et n’ont pas besoin de stocker le contexte d’exécution. Si un service doit accéder à l’instance de l’application, il la reçoit explicitement par injection de dépendances plutôt que par propagation implicite du contexte.
 
-**v2 :**
+**v2:**
 
 ```go
 type App struct {
@@ -87,7 +87,7 @@ func (a *App) Greet(name string) string {
 }
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 type GreetService struct{}
@@ -118,7 +118,7 @@ Dans v2, toutes les opérations d’exécution nécessitaient de transmettre un 
 
 v3 remplace l’environnement d’exécution fondé sur le contexte par des appels directs aux méthodes des objets d’application et de fenêtre. Les opérations sont appelées directement sur les objets qu’elles affectent, ce qui rend le code plus intuitif et davantage orienté objet.
 
-**v2 :**
+**v2:**
 
 ```go
 import "github.com/wailsapp/wails/v2/pkg/runtime"
@@ -127,7 +127,7 @@ runtime.WindowSetTitle(a.ctx, "New Title")
 runtime.EventsEmit(a.ctx, "event-name", data)
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 // Store app reference
@@ -159,7 +159,7 @@ Dans v2, les liaisons étaient organisées selon le paquet Go et le nom de la st
 
 v3 organise les liaisons par nom de service et module d’application, ce qui crée une structure logique plus claire. Les liaisons sont générées dans un répertoire `bindings` organisé selon le nom de votre application et les noms des services, ce qui permet de comprendre plus facilement les fonctionnalités disponibles.
 
-**v2 :**
+**v2:**
 
 ```javascript
 import { Greet } from '../wailsjs/go/main/App'
@@ -167,7 +167,7 @@ import { Greet } from '../wailsjs/go/main/App'
 const result = await Greet("World")
 ```
 
-**v3 :**
+**v3:**
 
 ```javascript
 import { Greet } from './bindings/changeme/greetservice'
@@ -189,7 +189,7 @@ Dans v2, les événements utilisaient des paramètres variadiques `interface{}` 
 
 v3 introduit des objets d’événement typés et supprime l’exigence de contexte. Les gestionnaires d’événements reçoivent un véritable objet d’événement contenant des données typées, ce qui rend le système d’événements plus fiable et plus facile à utiliser.
 
-**v2 :**
+**v2:**
 
 ```go
 runtime.EventsOn(ctx, "event-name", func(data ...interface{}) {
@@ -199,7 +199,7 @@ runtime.EventsOn(ctx, "event-name", func(data ...interface{}) {
 runtime.EventsEmit(ctx, "event-name", data)
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 app.Event.On("event-name", func(e *application.CustomEvent) {
@@ -224,14 +224,14 @@ v2 ne prenait en charge qu’une seule fenêtre par application. La fenêtre ét
 
 v3 introduit la prise en charge native de plusieurs fenêtres en tant que fonctionnalité centrale. Chaque fenêtre est un objet de premier ordre doté de ses propres méthodes et de son propre cycle de vie. Vous pouvez créer, gérer et détruire dynamiquement plusieurs fenêtres pendant toute la durée de vie de votre application.
 
-**v2 :**
+**v2:**
 
 ```go
 // Single window only
 runtime.WindowSetSize(ctx, 800, 600)
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 // Multiple windows supported
@@ -275,7 +275,7 @@ go mod tidy
 
 ### Étape 2 : mettre à jour main.go
 
-**v2 :**
+**v2:**
 
 ```go
 package main
@@ -314,7 +314,7 @@ func main() {
 }
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 package main
@@ -353,7 +353,7 @@ func main() {
 
 ### Étape 3 : convertir la structure App en service
 
-**v2 :**
+**v2:**
 
 ```go
 type App struct {
@@ -374,7 +374,7 @@ func (a *App) Greet(name string) string {
 }
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 type MyService struct {
@@ -401,7 +401,7 @@ app.RegisterService(application.NewService(NewMyService(app)))
 
 ### Étape 4 : mettre à jour les appels au runtime
 
-**v2 :**
+**v2:**
 
 ```go
 func (a *App) DoSomething() {
@@ -411,7 +411,7 @@ func (a *App) DoSomething() {
 }
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 func (s *MyService) DoSomething() {
@@ -498,7 +498,7 @@ Events.Emit("action", data)
 
 ### Boîtes de dialogue
 
-**v2 :**
+**v2:**
 
 ```go
 selection, err := runtime.OpenFileDialog(ctx, runtime.OpenDialogOptions{
@@ -506,7 +506,7 @@ selection, err := runtime.OpenFileDialog(ctx, runtime.OpenDialogOptions{
 })
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 selection, err := app.Dialog.OpenFileWithOptions(&application.OpenFileDialogOptions{
@@ -516,7 +516,7 @@ selection, err := app.Dialog.OpenFileWithOptions(&application.OpenFileDialogOpti
 
 ### Menus
 
-**v2 :**
+**v2:**
 
 ```go
 menu := menu.NewMenu()
@@ -527,7 +527,7 @@ menu.Append(menu.Text("File", nil, []*menu.MenuItem{
 }))
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 menu := app.NewMenu()
@@ -539,13 +539,13 @@ fileMenu.Add("Quit").OnClick(func(ctx *application.Context) {
 
 ### Zone de notification
 
-**v2 :**
+**v2:**
 
 ```go
 // Not available in v2
 ```
 
-**v3 :**
+**v3:**
 
 ```go
 systray := app.SystemTray.New()
@@ -683,7 +683,7 @@ wails3 generate bindings
 
 **Q : Puis-je exécuter v2 et v3 côte à côte ?** R : Oui, ils utilisent des chemins d’importation différents.
 
-**Q : v3 est-il prêt pour la production ?** Wails v3.0.0 est la version stable pour les applications de bureau sous Windows, macOS et Linux. La prise en charge d’Android et d’iOS reste expérimentale et ne relève pas du contrat de compatibilité stable pour les applications de bureau.
+**Q : v3 est-elle prête pour la production ?** Wails v3.0.0 est la version stable pour les applications de bureau sous Windows, macOS et Linux. Android et iOS sont pris en charge à partir de v3.2.0.
 
 **Q : v2 sera-t-il maintenu ?** R : Oui, v2 recevra des mises à jour critiques.
 

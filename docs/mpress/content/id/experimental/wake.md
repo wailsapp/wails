@@ -93,7 +93,7 @@ Pertahankan hanya target untuk komputer yang sedang Anda gunakan, lalu klik **La
 
 Nama target menggabungkan sistem operasi dan arsitektur CPU: misalnya, `windows/amd64`, `darwin/arm64` untuk Mac Apple Silicon, atau `linux/amd64`. `darwin` berarti macOS. Memilih target lain meminta executable untuk mesin tersebut; tindakan ini tidak membuat executable itu dapat dijalankan di komputer Anda saat ini.
 
-Tunda arsitektur tambahan, build universal macOS, dan target seluler eksperimental untuk nanti. Anda dapat menambahkannya ke `wails.yaml` setelah build lokal pertama.
+Biarkan arsitektur tambahan, build universal macOS, dan target seluler untuk nanti. Anda dapat menambahkannya ke `wails.yaml` setelah build lokal pertama.
 
 ### Paket — Pilih output rilis
 
@@ -172,7 +172,7 @@ Sekarang Anda memiliki proyek sumber, profil build yang telah ditinjau, dan sikl
 
 Edit `profiles.setup`, profil bernama lainnya, dan pengaturan lanjutan di `wails.yaml`. Gunakan `wails3 setup` untuk mengubah preferensi dan kredensial bersama. Gunakan [panduan build YAML](/experimental/yaml-builds/) untuk contoh lengkap dan persyaratan paket. Aplikasi GUI tetap memerlukan pustaka sistem di tujuan; Pure Go tidak menjadikannya aplikasi yang sepenuhnya statis.
 
-iOS dan Android masih bersifat eksperimental, memerlukan SDK platform masing-masing dan CGo, serta berada di luar cakupan pelajaran desktop pertama ini. Wizard tidak membuat build seluler menjadi portabel di sembarang host.
+iOS dan Android memerlukan SDK platform masing-masing serta CGo, dan berada di luar cakupan pelajaran desktop pertama ini. Wizard tidak membuat build seluler dapat dibangun secara portabel di sembarang host.
 
 ## Migrasikan proyek yang sudah ada
 

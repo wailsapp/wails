@@ -211,16 +211,16 @@
       "updatedAt": "2026-12-21T23:36:35Z"
     },
     "b0017-text-01": {
-      "sourceHash": "48ef7a6792bc70c94d51a50c5d0fd77552f5fdcdb1d6289fa26182488f6f687c",
-      "targetHash": "e799b59e0d9cb855d9e99b69e27ae4f49fb7f4f971d6f585851cdb6c18e4bfc2",
-      "machineHash": "e799b59e0d9cb855d9e99b69e27ae4f49fb7f4f971d6f585851cdb6c18e4bfc2",
-      "machineText": "Untuk tutorial seluler opsional, ikuti [Aplikasi Seluler Pertama Anda](/guides/mobile/first-mobile-app/). Dukungan seluler masih bersifat eksperimental.",
+      "sourceHash": "0e173b583c4247808dbf0d3efda5d5a1bdcde0690b3028f23f3182e2b18fdd11",
+      "targetHash": "b749c5886860a52053d835fff1c98ea6eff96fafa559cee07b44647648fbbc9b",
+      "machineHash": "b749c5886860a52053d835fff1c98ea6eff96fafa559cee07b44647648fbbc9b",
+      "machineText": "Untuk pelajaran seluler opsional, ikuti [Aplikasi Seluler Pertama Anda](/guides/mobile/first-mobile-app/).",
       "status": "machine-translated",
-      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/). Mob…",
+      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:56:16Z"
+      "updatedAt": "2026-12-22T09:02:50Z"
     },
     "b0018-text-01": {
       "sourceHash": "67f04a2f487875940766c51bcbd719a11f04ae6a55ed1c020e3f77a128537994",

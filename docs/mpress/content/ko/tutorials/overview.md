@@ -21,7 +21,7 @@ sourcePath: "tutorials/overview.md"
 | [자동 업데이트 앱](/tutorials/04-self-update-a-wails-app/) | GitHub Releases에서 업데이트를 확인하고 적용하기 |
 | [FluidUI를 사용한 Go 메모 앱](/tutorials/05-notes-fluidui/) | 웹 프런트엔드 없이 전체 애플리케이션을 Go로 작성하고, GPU로 렌더링하며, SQLite에 데이터를 저장합니다(실험적 기능). |
 
-선택적으로 모바일 강의를 진행하려면 [첫 번째 모바일 앱](/guides/mobile/first-mobile-app/)을 따라 하세요. 모바일 지원은 실험적 기능입니다.
+선택 사항인 모바일 강의를 진행하려면 [첫 번째 모바일 앱](/guides/mobile/first-mobile-app/)을 따라 하세요.
 
 기존 앱에서 특정 작업을 완료해야 한다면 대신 [방법 가이드](/quick-start/next-steps/#features)를 선택하세요. 설계 배경을 알아보려면 [핵심 개념](/concepts/architecture/)을 참고하세요.
 

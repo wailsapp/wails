@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="Fitur Eksperimental"}
-Dukungan iOS bersifat eksperimental dan dapat berubah dalam rilis mendatang.
-
-@end
-
 @note{type="tip"}
 Baru menggunakan Wails untuk perangkat seluler? Mulailah dengan [Aplikasi Seluler Pertama Anda →](/guides/mobile/first-mobile-app/) untuk mengikuti panduan langkah demi langkah, lalu kembali ke sini untuk melihat referensi lengkap.
 

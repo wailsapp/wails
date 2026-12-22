@@ -21,7 +21,7 @@ sourcePath: "tutorials/overview.md"
 | [可自動更新的應用程式](/tutorials/04-self-update-a-wails-app/) | 從 GitHub Releases 檢查並套用更新 |
 | [使用 Go 與 FluidUI 製作筆記應用程式](/tutorials/05-notes-fluidui/) | 完全使用 Go 編寫應用程式，不使用網頁前端，由 GPU 繪製並將資料儲存在 SQLite 中（實驗性） |
 
-若要選修行動應用程式課程，請參閱[你的第一個行動應用程式](/guides/mobile/first-mobile-app/)。行動平台支援仍處於實驗階段。
+如需選修行動應用程式課程，請按照[您的第一個行動應用程式](/guides/mobile/first-mobile-app/)進行操作。
 
 如果你正在處理現有應用程式，並需要完成特定工作，請改用[操作指南](/quick-start/next-steps/#features)。若要瞭解設計背景，請參閱[核心概念](/concepts/architecture/)。
 

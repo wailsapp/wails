@@ -1,11 +1,8 @@
 ---
 title: "wails.yaml でビルドを構成する"
 description: "1 つの wails.yaml ファイルで、実験的な Wails v3 ネイティブビルドシステムを設定して実行します。"
-sidebar:
-  order: 2
-  badge:
-    text: "実験的機能"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="実験的プレビュー"}

@@ -18,7 +18,7 @@ Wails is a framework for building desktop applications with Go and web technolog
 | Windows | AMD64 and ARM64. Uses the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/). |
 | macOS | 10.15+ on Intel (applications can target 10.13+), 11.0+ on Apple Silicon. Universal binaries are supported. |
 | Linux | AMD64 and ARM64. The default stack is GTK4 with WebKitGTK 6.0 (Ubuntu 24.04+, Debian 13+, Fedora 40+ and similar). Distributions that only ship WebKit2GTK 4.1, such as Ubuntu 22.04, Debian 12 and RHEL 9, are supported via the legacy `-tags gtk3` build (available until v3.1). Distributions with only WebKit2GTK 4.0 are not supported. See the [Linux build guide](/guides/build/linux/). |
-| iOS and Android | Experimental. See the [mobile guides](/guides/mobile/). |
+| iOS and Android | Supported from v3.2.0. See the [mobile guides](/guides/mobile/). |
 
 You can also serve your application as a regular web app using the [server build](/guides/server-build/).
 
@@ -34,7 +34,7 @@ Run `wails3 doctor` at any time to check your system and get platform-specific i
 
 ### Is Wails v3 production-ready?
 
-Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and iOS support remains experimental and is outside the stable desktop compatibility contract. See [project status page](/status/).
+Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and iOS are supported from v3.2.0. See [project status page](/status/).
 
 ## Development
 

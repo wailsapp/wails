@@ -505,6 +505,18 @@
       "updatedAt": "2026-12-21T21:34:40Z"
     },
     "b0045-text-01": {
+      "sourceHash": "af8a782f01b08b398ccdc4c3dbe220cb59c9116933a22234566d4b8cb0ad88ff",
+      "targetHash": "dfe4585b205341b1fb95412c4cdf170fe6183dbbab931bdebe61ed55ef7cc8d5",
+      "machineHash": "dfe4585b205341b1fb95412c4cdf170fe6183dbbab931bdebe61ed55ef7cc8d5",
+      "machineText": "Dieselbe in Go geschriebene App finden Sie unter [Eine Notiz-App erstellen](/experimental/fluidui/notes-app/) in einer einzigen Datei sowie Schritt für Schritt unter [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/).",
+      "status": "machine-translated",
+      "sourcePreview": "The same app written in Go is [Write a notes app](/experimental/fluidui/notes-app/), in one file, an…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:01:17Z"
+    },
+    "b0046-text-01": {
       "sourceHash": "d39f58c1a8dc0e97eee7caf48ffb7a66bf496091e8a4c675ca3c686851b441da",
       "targetHash": "182bca3f8cb330d39a7493d934b7d39d12dd60a680596dd73599c467853deb9d",
       "machineHash": "182bca3f8cb330d39a7493d934b7d39d12dd60a680596dd73599c467853deb9d",

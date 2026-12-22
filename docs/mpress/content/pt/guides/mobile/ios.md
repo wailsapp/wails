@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="Recurso experimental"}
-O suporte ao iOS é experimental e pode mudar em versões futuras.
-
-@end
-
 @note{type="tip"}
 Está começando a desenvolver para dispositivos móveis com o Wails? Comece por [Seu primeiro aplicativo móvel →](/guides/mobile/first-mobile-app/) para ver um passo a passo e depois volte aqui para consultar a referência completa.
 

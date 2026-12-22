@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-21T21:52:02Z"
     },
     "b0002-text-01": {
-      "sourceHash": "9cd03b86b8e3ffed5f0cf36186f108b48009fe1861585e96ed6f32d45668514a",
-      "targetHash": "943937dba9a3f1b9f2a8eec88e692df881f8cc15e4b13852a1f7976c3700816d",
-      "machineHash": "943937dba9a3f1b9f2a8eec88e692df881f8cc15e4b13852a1f7976c3700816d",
-      "machineText": "В более подробном пошаговом варианте приложение создаётся по частям, а данные сохраняются в базе данных. Чтобы пройти это руководство, прочитайте раздел [«Заметки на Go с FluidUI»](/tutorials/05-notes-fluidui/).",
+      "sourceHash": "d930161a55bfab4a2c0674d3d9e1613b364304262c32b253ea211129cf667114",
+      "targetHash": "91377a63835f8dc91cabfa6f76ce60db69a5754f9f3321e3fb155ee80c6a3bb8",
+      "machineHash": "91377a63835f8dc91cabfa6f76ce60db69a5754f9f3321e3fb155ee80c6a3bb8",
+      "machineText": "В более подробной пошаговой версии приложение создаётся по частям, а данные сохраняются в базе данных.\nСледуйте руководству [«Заметки на Go с FluidUI»](/tutorials/05-notes-fluidui/). Чтобы создать\nприложение для заметок без написания кода на Go, см. [«Приложение для заметок из файла данных»](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
       "sourcePreview": "A slower, step-by-step version builds it one piece at a time and stores it in a database. To follow …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:02Z"
+      "updatedAt": "2026-12-22T09:01:25Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

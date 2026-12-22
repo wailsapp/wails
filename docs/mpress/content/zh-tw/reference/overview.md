@@ -19,7 +19,7 @@ sourcePath: "reference/overview.md"
 - [前端執行階段](/reference/frontend-runtime/)－前端執行階段 API
 - [CLI 命令概覽](/reference/cli/)－依用途分類的命令；[旗標與範例](/guides/cli/)提供各個命令的詳細資訊
 - [更新資訊清單通訊協定](/reference/update-manifest/)－更新中繼資料與驗證欄位
-- [行動裝置 API](/guides/mobile/mobile-api/)－實驗性行動裝置 API
+- [行動版 API](/guides/mobile/mobile-api/) - 行動版 API
 
 ## API 慣例
 

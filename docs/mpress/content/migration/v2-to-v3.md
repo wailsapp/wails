@@ -683,7 +683,7 @@ wails3 generate bindings
 
 **Q: Can I run v2 and v3 side by side?** A: Yes, they use different import paths.
 
-**Q: Is v3 production-ready?** Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and iOS support remains experimental and is outside the stable desktop compatibility contract.
+**Q: Is v3 production-ready?** Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and iOS are supported from v3.2.0.
 
 **Q: Will v2 be maintained?** A: Yes, v2 will receive critical updates.
 

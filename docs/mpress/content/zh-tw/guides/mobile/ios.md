@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="實驗性功能"}
-iOS 支援目前仍屬實驗性質，未來版本可能有所變更。
-
-@end
-
 @note{type="tip"}
 剛開始使用 Wails 開發行動應用程式嗎？請先參閱[您的第一個行動應用程式 →](/guides/mobile/first-mobile-app/)，依照逐步指南操作，再回到此處查看完整參考資料。
 

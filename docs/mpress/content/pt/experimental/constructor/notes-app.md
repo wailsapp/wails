@@ -161,4 +161,6 @@ com um `go build` executado diretamente que não tenha feito essa geração.
 A sincronização recusa dois objetos com o mesmo nome, dois campos com o mesmo ID, uma struct que você também tenha escrito
 manualmente e um campo que tenha saído de um arquivo de dados sem `remove-field`.
 
+O mesmo aplicativo escrito em Go está em [Criar um aplicativo de notas](/experimental/fluidui/notes-app/), em um único arquivo, e em [Notas em Go com FluidUI](/tutorials/05-notes-fluidui/), com instruções passo a passo.
+
 Próximo: [Componentes e temas](/experimental/constructor/components-themes/).

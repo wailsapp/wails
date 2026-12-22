@@ -505,6 +505,18 @@
       "updatedAt": "2026-12-21T21:35:04Z"
     },
     "b0045-text-01": {
+      "sourceHash": "af8a782f01b08b398ccdc4c3dbe220cb59c9116933a22234566d4b8cb0ad88ff",
+      "targetHash": "2c363652436b1b67dcab71286d9cd75e35a0b0cd03a65d76da153b0003697dbf",
+      "machineHash": "2c363652436b1b67dcab71286d9cd75e35a0b0cd03a65d76da153b0003697dbf",
+      "machineText": "以 Go 編寫的同一個應用程式可參閱[編寫筆記應用程式](/experimental/fluidui/notes-app/)（單一檔案），以及[使用 FluidUI 以 Go 編寫 Notes](/tutorials/05-notes-fluidui/)（逐步教學）。",
+      "status": "machine-translated",
+      "sourcePreview": "The same app written in Go is [Write a notes app](/experimental/fluidui/notes-app/), in one file, an…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:01:18Z"
+    },
+    "b0046-text-01": {
       "sourceHash": "d39f58c1a8dc0e97eee7caf48ffb7a66bf496091e8a4c675ca3c686851b441da",
       "targetHash": "12f7a7e6a1e506ff8187c1b1f9b6438e7ab1aa942bc50f0da347c64651a75938",
       "machineHash": "12f7a7e6a1e506ff8187c1b1f9b6438e7ab1aa942bc50f0da347c64651a75938",

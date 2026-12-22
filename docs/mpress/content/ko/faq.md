@@ -18,7 +18,7 @@ Wails는 Go와 웹 기술로 데스크톱 애플리케이션을 빌드하기 위
 | Windows | AMD64 및 ARM64. [WebView2 런타임](https://developer.microsoft.com/microsoft-edge/webview2/)을 사용합니다. |
 | macOS | Intel에서는 10.15 이상(애플리케이션은 10.13 이상을 대상으로 지정 가능), Apple Silicon에서는 11.0 이상이 필요합니다. 유니버설 바이너리를 지원합니다. |
 | Linux | AMD64 및 ARM64. 기본 스택은 WebKitGTK 6.0을 사용하는 GTK4입니다(Ubuntu 24.04 이상, Debian 13 이상, Fedora 40 이상 및 유사 배포판). Ubuntu 22.04, Debian 12, RHEL 9처럼 WebKit2GTK 4.1만 제공하는 배포판은 레거시 `-tags gtk3` 빌드를 통해 지원됩니다(v3.1까지 제공). WebKit2GTK 4.0만 제공하는 배포판은 지원되지 않습니다. [Linux 빌드 가이드](/guides/build/linux/)를 참조하세요. |
-| iOS 및 Android | 실험적 지원입니다. [모바일 가이드](/guides/mobile/)를 참조하세요. |
+| iOS 및 Android | v3.2.0부터 지원됩니다. [모바일 가이드](/guides/mobile/)를 참조하세요. |
 
 [서버 빌드](/guides/server-build/)를 사용하여 애플리케이션을 일반 웹 앱으로 제공할 수도 있습니다.
 
@@ -34,7 +34,7 @@ Wails는 Go와 웹 기술로 데스크톱 애플리케이션을 빌드하기 위
 
 ### Wails v3은 프로덕션에 사용할 준비가 되었나요?
 
-Wails v3.0.0은 Windows, macOS 및 Linux용 데스크톱 애플리케이션을 위한 안정화 릴리스입니다. Android 및 iOS 지원은 여전히 실험적이며 안정적인 데스크톱 호환성 보장 범위에 포함되지 않습니다. [프로젝트 상태 페이지](/status/)를 참조하세요.
+Wails v3.0.0은 Windows, macOS 및 Linux용 데스크톱 애플리케이션의 안정화 릴리스입니다. Android와 iOS는 v3.2.0부터 지원됩니다. [프로젝트 상태 페이지](/status/)를 참조하세요.
 
 ## 개발
 

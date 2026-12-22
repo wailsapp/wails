@@ -7,7 +7,8 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 这是一个全部写在单个文件中的完整应用：笔记列表、用于编辑一条笔记的表单，以及磁盘上的 JSON 数据。用它替换`main.go`中的全部内容，然后保存。
 
-另一个节奏较慢的分步版本会逐个构建各个部分，并将数据存入数据库。要跟随该教程，请阅读[使用 Go 和 FluidUI 编写笔记应用](/tutorials/05-notes-fluidui/)。
+另一个节奏更慢的分步版本会逐一构建各个部分，并将数据存储在数据库中。
+要按该版本操作，请阅读[使用 Go 和 FluidUI 构建笔记应用](/tutorials/05-notes-fluidui/)。要在不编写 Go 代码的情况下创建笔记应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。
 
 ## 完整应用
 

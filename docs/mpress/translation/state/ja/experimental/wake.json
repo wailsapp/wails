@@ -583,16 +583,16 @@
       "updatedAt": "2026-11-01T05:55:49Z"
     },
     "b0047-text-01": {
-      "sourceHash": "ab7435c956c602681c61e98dd12d9fbc6b8e654274afa6c32ee2c93c9b59aa67",
-      "targetHash": "6c7a20d7730f37a86f159ff1950a516282769e0edd7a9091c59bd10508e1360f",
-      "machineHash": "6c7a20d7730f37a86f159ff1950a516282769e0edd7a9091c59bd10508e1360f",
-      "machineText": "追加のアーキテクチャ、macOS ユニバーサルビルド、試験的なモバイルターゲットは後で設定してください。最初のローカルビルド後に `wails.yaml` へ追加できます。",
+      "sourceHash": "0166b548833d1224b9e73b844281e1c450397a5785d8b464503e8d0da1a157a7",
+      "targetHash": "490d76ed6802b1f2d8cbf5a23aa24207e10188995e3746361432e6bfcdad3907",
+      "machineHash": "490d76ed6802b1f2d8cbf5a23aa24207e10188995e3746361432e6bfcdad3907",
+      "machineText": "追加のアーキテクチャ、macOS ユニバーサルビルド、モバイルターゲットの設定は後に回してください。最初のローカルビルドが完了した後で、`wails.yaml` に追加できます。",
       "status": "machine-translated",
-      "sourcePreview": "Leave additional architectures, macOS universal builds and experimental mobile targets for later. Yo…",
+      "sourcePreview": "Leave additional architectures, macOS universal builds and mobile targets for later. You can add the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-22T09:01:47Z"
     },
     "b0048-heading-01": {
       "sourceHash": "b4957542684c0e4314729c581f5a1caccde6b49578814530f832453e748e922d",
@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-11-01T05:55:49Z"
     },
     "b0099-text-01": {
-      "sourceHash": "143a2be1f20940665441114f6267e59248f1ba6560be05545dfd6d9d460fc275",
-      "targetHash": "4244d1723940b781301bcc1546ccfb88f1f61b92da657ce9bb10fa07d9656dfe",
-      "machineHash": "4244d1723940b781301bcc1546ccfb88f1f61b92da657ce9bb10fa07d9656dfe",
-      "machineText": "iOS と Android は引き続き実験的な機能であり、それぞれのプラットフォーム SDK と CGo が必要です。この最初のデスクトップ向けレッスンの対象外です。ウィザードを使用しても、任意のホスト間でモバイルビルドを移植可能にはできません。",
+      "sourceHash": "1116887cb42ab1a7f55ca55df93bd6b9927ea9db7eba86c2d35e37c41c54cd88",
+      "targetHash": "e6d1805cd4cbba29d94f55d1adae2ba29bf7251015b93e0e1fed112946db2e68",
+      "machineHash": "e6d1805cd4cbba29d94f55d1adae2ba29bf7251015b93e0e1fed112946db2e68",
+      "machineText": "iOS と Android には、それぞれのプラットフォーム SDK と CGo が必要なため、この最初のデスクトップ向けレッスンでは扱いません。ウィザードを使用しても、任意のホスト間でモバイルビルドを移植できるようにはなりません。",
       "status": "machine-translated",
-      "sourcePreview": "iOS and Android remain experimental, need their platform SDKs and CGo, and are outside this first de…",
+      "sourcePreview": "iOS and Android need their platform SDKs and CGo, and are outside this first desktop lesson. The wiz…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-22T09:01:47Z"
     },
     "b0100-heading-01": {
       "sourceHash": "391ff241dbd12b1515fc1bb2839545855c219145a62076327fbb7dc4acabe618",

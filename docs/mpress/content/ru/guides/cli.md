@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-Теги передаются в базовый Taskfile как `EXTRA_TAGS`. Если задать `WAILS_PUREGO=1`, тег `purego` будет добавлен в `build`, `package` и `dev` без указания флага; см. раздел [«Сборки без CGO»](/experimental/#cgo-free-builds-purego).
+Теги передаются базовому Taskfile как `EXTRA_TAGS`. Если задать `WAILS_PUREGO=1`, тег `purego` будет добавлен к `build`, `package` и `dev` без использования флага; см. раздел [«Сборки без CGO»](/experimental/purego/).
 
 @note{type="info"}
 Это эквивалентно выполнению `wails3 task build`, которое запускает задачу `build` из основного Taskfile проекта. Все переменные CLI, переданные в `build`, перенаправляются базовой задаче. Чтобы настроить процесс сборки, измените файл `Taskfile.yml`.

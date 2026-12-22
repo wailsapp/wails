@@ -1,11 +1,8 @@
 ---
 title: "使用 wails.yaml 配置构建"
 description: "使用一个 wails.yaml 文件配置并运行实验性 Wails v3 原生构建系统。"
-sidebar:
-  order: 2
-  badge:
-    text: "实验性"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="实验性预览"}

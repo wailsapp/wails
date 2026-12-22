@@ -1,11 +1,8 @@
 ---
 title: "Builds mit wails.yaml konfigurieren"
 description: "Konfigurieren und verwenden Sie das experimentelle native Build-System von Wails v3 mit einer einzigen wails.yaml-Datei."
-sidebar:
-  order: 2
-  badge:
-    text: "Experimentell"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="Experimentelle Vorschau"}

@@ -583,16 +583,16 @@
       "updatedAt": "2026-11-01T05:56:27Z"
     },
     "b0047-text-01": {
-      "sourceHash": "ab7435c956c602681c61e98dd12d9fbc6b8e654274afa6c32ee2c93c9b59aa67",
-      "targetHash": "2829cb89059d351dcefade32771bdcb919564e8719284e008645a773cf07bf1d",
-      "machineHash": "2829cb89059d351dcefade32771bdcb919564e8719284e008645a773cf07bf1d",
-      "machineText": "Zusätzliche Architekturen, universelle macOS-Builds und experimentelle Mobilziele kannst du später hinzufügen. Ergänze sie nach dem ersten lokalen Build in `wails.yaml`.",
+      "sourceHash": "0166b548833d1224b9e73b844281e1c450397a5785d8b464503e8d0da1a157a7",
+      "targetHash": "e740cc8accd84693ca7f95f051c45ad582e4364e2b610010444f3c1c122002a0",
+      "machineHash": "e740cc8accd84693ca7f95f051c45ad582e4364e2b610010444f3c1c122002a0",
+      "machineText": "Weitere Architekturen, universelle macOS-Builds und mobile Zielplattformen können Sie später hinzufügen. Fügen Sie sie nach dem ersten lokalen Build zu `wails.yaml` hinzu.",
       "status": "machine-translated",
-      "sourcePreview": "Leave additional architectures, macOS universal builds and experimental mobile targets for later. Yo…",
+      "sourcePreview": "Leave additional architectures, macOS universal builds and mobile targets for later. You can add the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:27Z"
+      "updatedAt": "2026-12-22T09:01:46Z"
     },
     "b0048-heading-01": {
       "sourceHash": "b4957542684c0e4314729c581f5a1caccde6b49578814530f832453e748e922d",
@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-11-01T05:56:27Z"
     },
     "b0099-text-01": {
-      "sourceHash": "143a2be1f20940665441114f6267e59248f1ba6560be05545dfd6d9d460fc275",
-      "targetHash": "a04825c1e3dc9a7b4ed411bc8947e2543fcca8ab6d41c2351baf898b919c8db9",
-      "machineHash": "a04825c1e3dc9a7b4ed411bc8947e2543fcca8ab6d41c2351baf898b919c8db9",
-      "machineText": "iOS und Android sind weiterhin experimentell, benötigen ihre jeweiligen Plattform-SDKs sowie CGo und liegen außerhalb dieser ersten Desktop-Lektion. Der Assistent macht mobile Builds nicht zwischen beliebigen Hosts portierbar.",
+      "sourceHash": "1116887cb42ab1a7f55ca55df93bd6b9927ea9db7eba86c2d35e37c41c54cd88",
+      "targetHash": "aa6848fd4f5007ed33f9a7b092d004d0be63c3b1018ce4022e4be0a0f874766f",
+      "machineHash": "aa6848fd4f5007ed33f9a7b092d004d0be63c3b1018ce4022e4be0a0f874766f",
+      "machineText": "iOS und Android benötigen ihre jeweiligen Plattform-SDKs sowie CGo und werden in dieser ersten Lektion zu Desktopanwendungen nicht behandelt. Der Assistent macht mobile Builds nicht auf beliebigen Hostsystemen portierbar.",
       "status": "machine-translated",
-      "sourcePreview": "iOS and Android remain experimental, need their platform SDKs and CGo, and are outside this first de…",
+      "sourcePreview": "iOS and Android need their platform SDKs and CGo, and are outside this first desktop lesson. The wiz…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:27Z"
+      "updatedAt": "2026-12-22T09:01:46Z"
     },
     "b0100-heading-01": {
       "sourceHash": "391ff241dbd12b1515fc1bb2839545855c219145a62076327fbb7dc4acabe618",

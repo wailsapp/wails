@@ -583,16 +583,16 @@
       "updatedAt": "2026-11-01T05:56:31Z"
     },
     "b0047-text-01": {
-      "sourceHash": "ab7435c956c602681c61e98dd12d9fbc6b8e654274afa6c32ee2c93c9b59aa67",
-      "targetHash": "4bcfae46fa4f205469206370b39813178a8447080d67b63e250881e70fe8d61b",
-      "machineHash": "4bcfae46fa4f205469206370b39813178a8447080d67b63e250881e70fe8d61b",
-      "machineText": "Tunda arsitektur tambahan, build universal macOS, dan target seluler eksperimental untuk nanti. Anda dapat menambahkannya ke `wails.yaml` setelah build lokal pertama.",
+      "sourceHash": "0166b548833d1224b9e73b844281e1c450397a5785d8b464503e8d0da1a157a7",
+      "targetHash": "2f490d77f50d07aa8a0dd8da313b6392e2fec091ff704fa62e960675f3346543",
+      "machineHash": "2f490d77f50d07aa8a0dd8da313b6392e2fec091ff704fa62e960675f3346543",
+      "machineText": "Biarkan arsitektur tambahan, build universal macOS, dan target seluler untuk nanti. Anda dapat menambahkannya ke `wails.yaml` setelah build lokal pertama.",
       "status": "machine-translated",
-      "sourcePreview": "Leave additional architectures, macOS universal builds and experimental mobile targets for later. Yo…",
+      "sourcePreview": "Leave additional architectures, macOS universal builds and mobile targets for later. You can add the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:31Z"
+      "updatedAt": "2026-12-22T09:01:47Z"
     },
     "b0048-heading-01": {
       "sourceHash": "b4957542684c0e4314729c581f5a1caccde6b49578814530f832453e748e922d",
@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-11-01T05:56:31Z"
     },
     "b0099-text-01": {
-      "sourceHash": "143a2be1f20940665441114f6267e59248f1ba6560be05545dfd6d9d460fc275",
-      "targetHash": "4d2d5f14e275cb7996bf6f3a6d5601f4609020657f4d30117a9b62ea742835b0",
-      "machineHash": "4d2d5f14e275cb7996bf6f3a6d5601f4609020657f4d30117a9b62ea742835b0",
-      "machineText": "iOS dan Android masih bersifat eksperimental, memerlukan SDK platform masing-masing dan CGo, serta berada di luar cakupan pelajaran desktop pertama ini. Wizard tidak membuat build seluler menjadi portabel di sembarang host.",
+      "sourceHash": "1116887cb42ab1a7f55ca55df93bd6b9927ea9db7eba86c2d35e37c41c54cd88",
+      "targetHash": "7c89030e24d2b21dfca47c4e539f34f1915ed818d71eac19bb2e0d865b625e25",
+      "machineHash": "7c89030e24d2b21dfca47c4e539f34f1915ed818d71eac19bb2e0d865b625e25",
+      "machineText": "iOS dan Android memerlukan SDK platform masing-masing serta CGo, dan berada di luar cakupan pelajaran desktop pertama ini. Wizard tidak membuat build seluler dapat dibangun secara portabel di sembarang host.",
       "status": "machine-translated",
-      "sourcePreview": "iOS and Android remain experimental, need their platform SDKs and CGo, and are outside this first de…",
+      "sourcePreview": "iOS and Android need their platform SDKs and CGo, and are outside this first desktop lesson. The wiz…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:56:31Z"
+      "updatedAt": "2026-12-22T09:01:47Z"
     },
     "b0100-heading-01": {
       "sourceHash": "391ff241dbd12b1515fc1bb2839545855c219145a62076327fbb7dc4acabe618",

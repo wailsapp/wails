@@ -93,7 +93,7 @@ Behalte nur das Ziel für den Computer bei, den du gerade verwendest, und klicke
 
 Zielnamen kombinieren ein Betriebssystem mit einer CPU-Architektur, beispielsweise `windows/amd64`, `darwin/arm64` für einen Apple-Silicon-Mac oder `linux/amd64`. `darwin` steht für macOS. Wenn du ein anderes Ziel auswählst, forderst du eine ausführbare Datei für diesen Computer an; dadurch kann sie nicht auf deinem aktuellen Computer ausgeführt werden.
 
-Zusätzliche Architekturen, universelle macOS-Builds und experimentelle Mobilziele kannst du später hinzufügen. Ergänze sie nach dem ersten lokalen Build in `wails.yaml`.
+Weitere Architekturen, universelle macOS-Builds und mobile Zielplattformen können Sie später hinzufügen. Fügen Sie sie nach dem ersten lokalen Build zu `wails.yaml` hinzu.
 
 ### Pakete – Release-Ausgaben auswählen
 
@@ -172,7 +172,7 @@ Sie verfügen nun über ein Quellprojekt, ein geprüftes Build-Profil und einen 
 
 Bearbeiten Sie `profiles.setup`, andere benannte Profile und erweiterte Einstellungen in `wails.yaml`. Verwenden Sie `wails3 setup`, um gemeinsame Einstellungen und Anmeldedaten zu ändern. Vollständige Beispiele und Paketanforderungen finden Sie im [Leitfaden für YAML-Builds](/experimental/yaml-builds/). GUI-Anwendungen benötigen weiterhin die Systembibliotheken des Zielsystems; Pure Go macht sie nicht zu vollständig statischen Anwendungen.
 
-iOS und Android sind weiterhin experimentell, benötigen ihre jeweiligen Plattform-SDKs sowie CGo und liegen außerhalb dieser ersten Desktop-Lektion. Der Assistent macht mobile Builds nicht zwischen beliebigen Hosts portierbar.
+iOS und Android benötigen ihre jeweiligen Plattform-SDKs sowie CGo und werden in dieser ersten Lektion zu Desktopanwendungen nicht behandelt. Der Assistent macht mobile Builds nicht auf beliebigen Hostsystemen portierbar.
 
 ## Ein vorhandenes Projekt migrieren
 

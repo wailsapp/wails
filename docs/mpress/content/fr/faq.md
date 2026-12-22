@@ -18,7 +18,7 @@ Wails est un framework permettant de créer des applications de bureau avec Go e
 | Windows | AMD64 et ARM64. Utilise le runtime [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). |
 | macOS | 10.15 ou version ultérieure sur Intel (les applications peuvent cibler 10.13 ou une version ultérieure), 11.0 ou version ultérieure sur Apple Silicon. Les binaires universels sont pris en charge. |
 | Linux | AMD64 et ARM64. La pile par défaut utilise GTK4 avec WebKitGTK 6.0 (Ubuntu 24.04 ou version ultérieure, Debian 13 ou version ultérieure, Fedora 40 ou version ultérieure et distributions similaires). Les distributions qui ne fournissent que WebKit2GTK 4.1, comme Ubuntu 22.04, Debian 12 et RHEL 9, sont prises en charge au moyen de l’ancien build `-tags gtk3` (disponible jusqu’à v3.1). Les distributions qui ne disposent que de WebKit2GTK 4.0 ne sont pas prises en charge. Consultez le [guide de compilation pour Linux](/guides/build/linux/). |
-| iOS et Android | Expérimental. Consultez les [guides pour plateformes mobiles](/guides/mobile/). |
+| iOS et Android | Pris en charge à partir de v3.2.0. Consultez les [guides pour appareils mobiles](/guides/mobile/). |
 
 Vous pouvez également servir votre application comme une application web classique à l’aide du [build serveur](/guides/server-build/).
 
@@ -34,7 +34,7 @@ Exécutez `wails3 doctor` à tout moment pour vérifier votre système et obteni
 
 ### Wails v3 est-il prêt pour la production ?
 
-Wails v3.0.0 est la version stable pour les applications de bureau sous Windows, macOS et Linux. La prise en charge d’Android et d’iOS reste expérimentale et ne relève pas du contrat de compatibilité stable pour les applications de bureau. Consultez la [page d’état du projet](/status/).
+Wails v3.0.0 est la version stable pour les applications de bureau sous Windows, macOS et Linux. Android et iOS sont pris en charge à partir de v3.2.0. Consultez la [page sur l’état du projet](/status/).
 
 ## Développement
 

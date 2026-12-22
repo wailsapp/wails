@@ -9,7 +9,8 @@ This is a whole application in one file: a list of notes, a form to edit one, an
 on disk. Replace everything in `main.go` with it, and save.
 
 A slower, step-by-step version builds it one piece at a time and stores it in a database.
-To follow it, read [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/).
+To follow it, read [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/). To make a
+notes app without writing Go, see [A notes app from a data file](/experimental/constructor/notes-app/).
 
 ## The whole application
 

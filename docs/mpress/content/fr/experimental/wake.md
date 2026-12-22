@@ -93,7 +93,7 @@ Ne conservez que la cible correspondant à l’ordinateur que vous utilisez, pui
 
 Le nom d’une cible associe un système d’exploitation et une architecture de processeur : par exemple, `windows/amd64`, `darwin/arm64` pour un Mac Apple Silicon, ou `linux/amd64`. `darwin` désigne macOS. Sélectionner une autre cible demande la création d’un exécutable pour cette machine ; cela ne rend pas cet exécutable utilisable sur votre ordinateur actuel.
 
-Réservez pour plus tard les architectures supplémentaires, les compilations universelles macOS et les cibles mobiles expérimentales. Vous pourrez les ajouter à `wails.yaml` après la première compilation locale.
+Laissez de côté pour l’instant les architectures supplémentaires, les builds universels macOS et les cibles mobiles. Vous pourrez les ajouter à `wails.yaml` après le premier build local.
 
 ### Paquets — Choisir les formats de publication
 
@@ -172,7 +172,7 @@ Vous disposez maintenant d’un projet source, d’un profil de compilation vér
 
 Modifiez `profiles.setup`, les autres profils nommés et les paramètres avancés dans `wails.yaml`. Utilisez `wails3 setup` pour modifier les préférences et identifiants partagés. Consultez le [guide de compilation YAML](/experimental/yaml-builds/) pour obtenir des exemples complets et connaître les prérequis des paquets. Les applications avec interface graphique ont toujours besoin des bibliothèques système de la destination ; Go pur n’en fait pas des applications entièrement statiques.
 
-iOS et Android restent expérimentaux, nécessitent leurs SDK de plateforme et CGo, et sortent du cadre de cette première leçon consacrée aux applications de bureau. L’assistant ne rend pas les compilations mobiles portables entre des systèmes hôtes arbitraires.
+iOS et Android nécessitent leurs SDK de plateforme ainsi que CGo et ne sont pas abordés dans cette première leçon consacrée aux applications de bureau. L’assistant ne rend pas les builds mobiles portables entre des hôtes arbitraires.
 
 ## Migrer un projet existant
 

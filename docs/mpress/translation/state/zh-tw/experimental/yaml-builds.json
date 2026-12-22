@@ -1434,18 +1434,6 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-31T23:20:23Z"
     },
-    "fm-sidebar-badge-text": {
-      "sourceHash": "3dc9f569422dcfdadcb2c33f3eb2ee6fcebc8ba679bd63e690f9ddd0ff7c24be",
-      "targetHash": "5b00b4a97282b8b8c3cd1dc82069ceb4de88206277b38ca2a0dadaf7d5d8765d",
-      "machineHash": "5b00b4a97282b8b8c3cd1dc82069ceb4de88206277b38ca2a0dadaf7d5d8765d",
-      "machineText": "實驗性功能",
-      "status": "machine-translated",
-      "sourcePreview": "Experimental",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-31T23:20:23Z"
-    },
     "fm-title": {
       "sourceHash": "3e1f7c75989ec0105fb4d2e47a956dbdd2bbf65d7c5e2adb7f5a69adeca88a7e",
       "targetHash": "65c649dbb1c77970d01e2be0966fc987ecf4205ac4eb2e8834f8ab0f17709ef5",

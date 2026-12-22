@@ -19,7 +19,7 @@ In diesem Abschnitt können Sie beim Arbeiten an einer Anwendung Wails-Typen, -M
 - [Frontend-Laufzeit](/reference/frontend-runtime/) – APIs der Frontend-Laufzeit
 - [Übersicht der CLI-Befehle](/reference/cli/) – Nach Zweck gruppierte Befehle; [Flags und Beispiele](/guides/cli/) enthält Details zu den einzelnen Befehlen
 - [Protokoll für Aktualisierungsmanifeste](/reference/update-manifest/) – Aktualisierungsmetadaten und Prüffelder
-- [Mobile API](/guides/mobile/mobile-api/) – Experimentelle APIs für Mobilgeräte
+- [Mobile-API](/guides/mobile/mobile-api/) – Mobile-APIs
 
 ## API-Konventionen
 
