@@ -186,8 +186,13 @@ func renameReferences(w *Widget, rename func(string) string) {
 // renameHeld renames the IDs a widget's controller or state keeps of its own, such as
 // the ID it was made with and the options it was given: the strings in the struct it
 // points to and in the structs in that, but not what it points to in turn. Only an ID
-// that rename knows changes, so nothing else it holds can.
+// that rename knows changes, so nothing else it holds can. A controller that holds
+// IDs elsewhere, as Forms does in its maps and forms, renames them itself.
 func renameHeld(held any, rename func(string) string) {
+	if renamer, ok := held.(interface{ renameIDs(func(string) string) }); ok {
+		renamer.renameIDs(rename)
+		return
+	}
 	v := reflect.ValueOf(held)
 	if !v.IsValid() || v.Kind() != reflect.Pointer || v.IsNil() || v.Elem().Kind() != reflect.Struct {
 		return

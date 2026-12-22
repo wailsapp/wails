@@ -124,6 +124,9 @@ type Forms struct {
 
 	view   *UI
 	fields map[string]*formField
+	forms  []*Form
+	// controls finds a control from its ID or its Field's, for FormOf.
+	controls map[string]string
 }
 
 // Form is one form of Forms.
@@ -156,7 +159,33 @@ func NewForms(view *UI) *Forms {
 }
 
 // Form creates a form. With reset, a successful submit empties its fields.
-func (f *Forms) Form(id string, reset bool) *Form { return &Form{id: id, reset: reset, forms: f} }
+func (f *Forms) Form(id string, reset bool) *Form {
+	form := &Form{id: id, reset: reset, forms: f}
+	f.forms = append(f.forms, form)
+	return form
+}
+
+// renameIDs gives what the forms hold their elements' final IDs, as a window names
+// the elements that were added with none.
+func (f *Forms) renameIDs(rename func(string) string) {
+	fields := make(map[string]*formField, len(f.fields))
+	for _, field := range f.fields {
+		field.control, field.label = rename(field.control), rename(field.label)
+		fields[field.control] = field
+	}
+	f.fields = fields
+	for _, form := range f.forms {
+		form.id = rename(form.id)
+		for i, id := range form.buttons {
+			form.buttons[i] = rename(id)
+		}
+	}
+	controls := make(map[string]string, len(f.controls))
+	for id, control := range f.controls {
+		controls[rename(id)] = rename(control)
+	}
+	f.controls = controls
+}
 
 // Field connects a control's definition to its rules, and to form unless that is
 // nil. errorID names the NewFieldError to show messages in; a Field element's is

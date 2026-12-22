@@ -44,6 +44,7 @@ func idFormOf[T any](id string, r Ref[T], submit func(T) error, children ...Elem
 	forms := NewForms(unmounted)
 	form := forms.Form(id, false)
 	built := resolveForm(forms, form, children)
+	forms.controls = built.controls
 	root := idFlexColumn(id, built.children...).Gap(12)
 	// The form's ID is final only when it is added: until then it may be a placeholder.
 	id = ""
@@ -58,7 +59,7 @@ func idFormOf[T any](id string, r Ref[T], submit func(T) error, children ...Elem
 			return err
 		}), Done: func(err error) {
 			if problem != nil {
-				if control, ok := built.controls[problem.Field]; ok {
+				if control, ok := forms.controls[problem.Field]; ok {
 					forms.SetFieldMessage(control, problem.Message)
 				} else {
 					forms.view.failed(formID(), problem)

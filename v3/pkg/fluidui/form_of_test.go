@@ -298,3 +298,62 @@ func TestAListInAPage(t *testing.T) {
 		t.Fatalf("%v", titles)
 	}
 }
+
+// A form written as the tutorials write it names nothing: its button is found by
+// where it is, once the form is added, and pressing it still submits.
+func TestFormOfSubmitsFromAnUnnamedButton(t *testing.T) {
+	note := NewProperty(formNote{ID: "1", Title: "One"})
+	saved := make(chan formNote, 2)
+	view := mountTree(t, FlexRow(FormOf(note, func(n formNote) error {
+		saved <- n
+		return nil
+	},
+		Field(Input().BindValue(FieldOf(note, formTitle))).Label("Title").Required(),
+		FlexRow(Button("Save"), Button("Delete").Variant(Destructive)))))
+	laidOut(t, view)
+	var save string
+	for id, w := range view.byID {
+		if w.Kind == ButtonKind && w.Text == "Save" {
+			save = id
+		}
+	}
+	if save == "" {
+		t.Fatal("no Save button")
+	}
+	clickWidget(t, view, save)
+	drain(t, view, func() bool {
+		select {
+		case <-saved:
+			return true
+		default:
+			return false
+		}
+	})
+}
+
+// An unnamed required field still stops the form and says why.
+func TestFormOfChecksAnUnnamedField(t *testing.T) {
+	note := NewProperty(formNote{ID: "1"})
+	saved := 0
+	view := mountTree(t, FormOf(note, func(formNote) error { saved++; return nil },
+		Field(Input().BindValue(FieldOf(note, formTitle))).Label("Title").Required(),
+		Button("Save")))
+	laidOut(t, view)
+	var save, title string
+	for id, w := range view.byID {
+		switch {
+		case w.Kind == ButtonKind && w.Text == "Save":
+			save = id
+		case w.Kind == InputKind:
+			title = id
+		}
+	}
+	clickWidget(t, view, save)
+	view.Flush()
+	if saved != 0 || !widget(t, view, title).Invalid {
+		t.Fatalf("saved %d times, invalid %v", saved, widget(t, view, title).Invalid)
+	}
+	if label := widget(t, view, title[:strings.LastIndex(title, "::body/")]+"::error"); label.Hidden || label.Text == "" {
+		t.Fatalf("no message: %+v", label.Text)
+	}
+}
