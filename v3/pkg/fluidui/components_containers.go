@@ -164,6 +164,23 @@ func scrollDialogContent(id, contentID string, children []Element) ([]Element, s
 	return children, contentID
 }
 
+// scrollSheetContent puts a sheet's named content, when it is a flex container and
+// not the scroll area the sheet lays out, in a scroll area with the sheet's side
+// padding, and names that area as the content, as a sheet does with content it
+// arranges itself.
+func scrollSheetContent(id, contentID string, children []Element) ([]Element, string) {
+	for i, child := range children {
+		if contentID == "" || child.Widget == nil || child.Widget.ID != contentID || child.Widget.Kind != FlexKind {
+			continue
+		}
+		scrollID := id + "::content"
+		children = slices.Clone(children)
+		children[i] = idNewScrollArea(scrollID, ScrollAreaProps{}, idFlexColumn(id+"::body", child).Padding(4, 16))
+		return children, scrollID
+	}
+	return children, contentID
+}
+
 // isButtonRow reports whether an element is a row with only buttons in it.
 // placedByHand is true when a child was given a position with Bounds, so the
 // children are laid out as given rather than stacked.
@@ -307,6 +324,8 @@ func idNewSheet(id string, props SheetProps, children ...Element) Element {
 			body := idFlexColumn(id+"::body", content...).Gap(16).Padding(4, 16)
 			children = append([]Element{idNewScrollArea(props.Options.ContentID, ScrollAreaProps{}, body)}, footer...)
 		}
+	} else {
+		children, props.Options.ContentID = scrollSheetContent(id, props.Options.ContentID, children)
 	}
 	return Element{Widget: &Widget{ID: id, Kind: SheetKind, Text: props.Title, Content: props.Description, Sheet: &props.Options,
 		Open: props.Open, HideClose: props.HideClose, OnEvent: elementValue(OpenChange, props.OnOpenChange)}, Children: children,

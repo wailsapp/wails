@@ -181,6 +181,42 @@ func renameReferences(w *Widget, rename func(string) string) {
 	if w.mount != nil {
 		renameHeld(w.mount.controller, rename)
 	}
+	renameOptionIDs(w, rename)
+}
+
+// renameOptionIDs renames the IDs a widget's options name, such as a dialog's
+// ContentID or an alert dialog's CancelID: the string fields whose names end in ID,
+// and the string slices whose names end in IDs, of each options struct it points to.
+// A compound element names its parts from its own ID, so without this, naming one
+// with Element.ID after it was made left its options naming the old parts.
+func renameOptionIDs(w *Widget, rename func(string) string) {
+	v := reflect.ValueOf(w).Elem()
+	for i := range v.NumField() {
+		field := v.Field(i)
+		if field.Kind() != reflect.Pointer || field.IsNil() || field.Type().Elem().Kind() != reflect.Struct ||
+			!strings.HasSuffix(field.Type().Elem().Name(), "Options") {
+			continue
+		}
+		options := field.Elem()
+		for j := range options.NumField() {
+			name, value := options.Type().Field(j).Name, options.Field(j)
+			if !value.CanSet() {
+				continue
+			}
+			switch {
+			case value.Kind() == reflect.String && strings.HasSuffix(name, "ID"):
+				if s := value.String(); s != "" {
+					value.SetString(rename(s))
+				}
+			case value.Kind() == reflect.Slice && value.Type().Elem().Kind() == reflect.String && strings.HasSuffix(name, "IDs"):
+				for k := range value.Len() {
+					if s := value.Index(k).String(); s != "" {
+						value.Index(k).SetString(rename(s))
+					}
+				}
+			}
+		}
+	}
 }
 
 // renameHeld renames the IDs a widget's controller or state keeps of its own, such as
