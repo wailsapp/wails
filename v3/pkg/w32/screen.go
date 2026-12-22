@@ -4,6 +4,7 @@ package w32
 
 import (
 	"fmt"
+	"sync"
 	"syscall"
 	"unsafe"
 )
@@ -83,9 +84,33 @@ var cursorPosForScreens = func() (cursor POINT, ok bool) {
 	return cursor, ret != 0
 }
 
+// monitorEnumState collects the screens found by one GetAllScreens call.
+type monitorEnumState struct {
+	result     []*Screen
+	errMessage string
+	cursor     POINT
+	cursorOK   bool
+}
+
+var (
+	// monitorEnumMu serialises GetAllScreens calls, since they share
+	// monitorEnum. EnumDisplayMonitors invokes its callback synchronously on
+	// the calling thread, so the state is only read while the lock is held.
+	monitorEnumMu sync.Mutex
+	monitorEnum   *monitorEnumState
+
+	// enumMonitorsProc is created once. Go never frees callbacks made by
+	// syscall.NewCallback and a process may only create 2000 of them, so
+	// creating one per call crashed long-running apps after enough
+	// WM_DISPLAYCHANGE events ("too many callback functions").
+	enumMonitorsProc = sync.OnceValue(func() uintptr {
+		return syscall.NewCallback(enumMonitorsCallback)
+	})
+)
+
 func GetAllScreens() ([]*Screen, error) {
-	var result []*Screen
-	var errMessage string
+	monitorEnumMu.Lock()
+	defer monitorEnumMu.Unlock()
 
 	// The cursor position is used only to set the cosmetic IsCurrent flag
 	// (which monitor the pointer is on). A failed query must NOT abort
@@ -93,61 +118,68 @@ func GetAllScreens() ([]*Screen, error) {
 	// startup (os.Exit), so a locked/secure desktop at launch would crash the
 	// app before it ever shows. Degrade gracefully - no screen is marked
 	// current, and the flag self-corrects on the next display-change re-cache.
-	cursor, cursorOK := cursorPosForScreens()
+	state := &monitorEnumState{}
+	state.cursor, state.cursorOK = cursorPosForScreens()
+	monitorEnum = state
+	defer func() { monitorEnum = nil }()
 
-	// Enumerate the monitors
-	enumFunc := func(hMonitor uintptr, hdc uintptr, lprcMonitor *RECT, lParam uintptr) uintptr {
-		monitor := MONITORINFOEX{
-			MONITORINFO: MONITORINFO{
-				CbSize: uint32(unsafe.Sizeof(MONITORINFOEX{})),
-			},
-			SzDevice: [32]uint16{},
-		}
-		ret, _, _ := procGetMonitorInfo.Call(hMonitor, uintptr(unsafe.Pointer(&monitor)))
-		if ret == 0 {
-			errMessage = "GetMonitorInfo failed"
-			return 0 // Stop enumeration
-		}
-
-		screen := &Screen{
-			MONITORINFOEX: monitor,
-			HMonitor:      hMonitor,
-			IsPrimary:     monitor.DwFlags == MONITORINFOF_PRIMARY,
-			IsCurrent:     cursorOK && rectContainsPoint(monitor.RcMonitor, cursor),
-		}
-
-		// Get monitor name
-		name, err := getMonitorName(syscall.UTF16ToString(monitor.SzDevice[:]))
-		if err == nil {
-			screen.Name = name
-		}
-
-		// Get DPI for monitor
-		var dpiX, dpiY uint
-		ret = GetDPIForMonitor(hMonitor, MDT_EFFECTIVE_DPI, &dpiX, &dpiY)
-		if ret != S_OK {
-			errMessage = "GetDpiForMonitor failed"
-			return 0 // Stop enumeration
-		}
-		// Convert to scale factor
-		screen.ScaleFactor = float32(dpiX) / 96.0
-
-		// Get rotation of monitor
-		rot, err := GetRotationForMonitor(monitor.SzDevice)
-		if err == nil {
-			screen.Rotation = rot
-		}
-
-		result = append(result, screen)
-		return 1 // Continue enumeration
-	}
-
-	ret, _, _ := procEnumDisplayMonitors.Call(0, 0, syscall.NewCallback(enumFunc), 0)
+	ret, _, _ := procEnumDisplayMonitors.Call(0, 0, enumMonitorsProc(), 0)
 	if ret == 0 {
-		return nil, fmt.Errorf("EnumDisplayMonitors failed: %s", errMessage)
+		return nil, fmt.Errorf("EnumDisplayMonitors failed: %s", state.errMessage)
 	}
 
-	return result, nil
+	return state.result, nil
+}
+
+// enumMonitorsCallback is the MONITORENUMPROC used by GetAllScreens.
+func enumMonitorsCallback(hMonitor uintptr, hdc uintptr, lprcMonitor *RECT, lParam uintptr) uintptr {
+	state := monitorEnum
+	if state == nil {
+		return 0 // Not called from GetAllScreens
+	}
+	monitor := MONITORINFOEX{
+		MONITORINFO: MONITORINFO{
+			CbSize: uint32(unsafe.Sizeof(MONITORINFOEX{})),
+		},
+		SzDevice: [32]uint16{},
+	}
+	ret, _, _ := procGetMonitorInfo.Call(hMonitor, uintptr(unsafe.Pointer(&monitor)))
+	if ret == 0 {
+		state.errMessage = "GetMonitorInfo failed"
+		return 0 // Stop enumeration
+	}
+
+	screen := &Screen{
+		MONITORINFOEX: monitor,
+		HMonitor:      hMonitor,
+		IsPrimary:     monitor.DwFlags == MONITORINFOF_PRIMARY,
+		IsCurrent:     state.cursorOK && rectContainsPoint(monitor.RcMonitor, state.cursor),
+	}
+
+	// Get monitor name
+	name, err := getMonitorName(syscall.UTF16ToString(monitor.SzDevice[:]))
+	if err == nil {
+		screen.Name = name
+	}
+
+	// Get DPI for monitor
+	var dpiX, dpiY uint
+	ret = GetDPIForMonitor(hMonitor, MDT_EFFECTIVE_DPI, &dpiX, &dpiY)
+	if ret != S_OK {
+		state.errMessage = "GetDpiForMonitor failed"
+		return 0 // Stop enumeration
+	}
+	// Convert to scale factor
+	screen.ScaleFactor = float32(dpiX) / 96.0
+
+	// Get rotation of monitor
+	rot, err := GetRotationForMonitor(monitor.SzDevice)
+	if err == nil {
+		screen.Rotation = rot
+	}
+
+	state.result = append(state.result, screen)
+	return 1 // Continue enumeration
 }
 
 func rectContainsPoint(r RECT, p POINT) bool {
