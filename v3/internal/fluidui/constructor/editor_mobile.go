@@ -17,11 +17,10 @@ import (
 // a phone opens on this computer. And what Apple and Google want signed needs an account
 // that no tool can set up, so these pages say what it takes rather than failing later.
 
-// phonesOffered is whether Deploy offers iOS and Android at all. Constructor's projects
-// are FluidUI, which has no phone backend yet: pkg/fluidui/window refuses to open a window on
-// either, so a phone build would package and then exit with ErrUnsupportedPlatform. The
-// phone pages below stay for when it has one, and this turns them back on.
-const phonesOffered = false
+// phonesOffered is whether Deploy offers iOS and Android. FluidUI windows open on both
+// from v3.2.0, so a Constructor project builds, runs and packages for a phone as it does
+// for a desktop.
+const phonesOffered = true
 
 // phoneFormat is what Package makes for a phone.
 func phoneFormat(target string) string {

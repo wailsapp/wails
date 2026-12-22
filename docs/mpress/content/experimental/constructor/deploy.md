@@ -130,6 +130,27 @@ project, go back to the default, or **Save as your default for all projects**. T
 **Defaults** tab lists yours, which are kept in `~/.config/wails/defaults.yaml` on every
 system, or under `$XDG_CONFIG_HOME` when that is set.
 
+## Phones and tablets
+
+**Other targets** lists iOS and Android too. Choose one, and if the project does not build
+for it yet, **Add iOS** or **Add Android** adds it. That writes only the target to
+`wails.yaml`: your views and Go code stay as they are, and Wake makes the phone project
+under `.wails` each time it builds. A project that builds with a Taskfile has to move to
+Wake first.
+
+- **iOS** is built on a Mac with Xcode. On Windows or Linux you can still add it and set it
+  up, then build it on a Mac. **Build for Simulator** makes an app for the iOS Simulator and
+  needs no Apple account. **Package for iOS** makes an `.ipa` for a device or the App Store,
+  and needs a **Signing identity** and a **Provisioning profile**.
+- **Android** needs Java, the Android SDK and the Android NDK, and the **Tools** tab shows how to install each. **Package for Android** makes a package
+  that is not signed, so Play Console refuses it. **Package and sign** makes a signed one,
+  and needs a **Keystore**, a **Key alias** and a **Password variable**: the name of an
+  environment variable that holds the password, set before you start Constructor.
+
+A phone's page names any tool it lacks, and what each build makes appears in the Pipeline.
+[Phones and tablets](/experimental/fluidui/mobile/) covers the tools and running on a
+simulator, an emulator or a device.
+
 ## Tools
 
 The **Tools** tab says what is installed on this computer. Go is the only one you must have:
