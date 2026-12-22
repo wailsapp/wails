@@ -167,6 +167,34 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 An open menu or dialog gets the key first, and so does a focused widget that handles it.
 Returning `true` for a key such as Enter or Backspace takes it from the focused field.
 
+## Wails events
+
+A FluidUI window does not need events to change what it shows: a property does that. Wails
+events are still there for what happens outside the window, as in any Wails application.
+`app.Event.On` hears a custom event from a service, another window or a web page, and
+`OnWindowEvent` hears a window's own events, such as focus:
+
+```go
+status := fluidui.NewProperty("Waiting")
+
+app.Event.On("sync-finished", func(e *application.CustomEvent) {
+	status.Set("Synced")
+})
+
+w := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+	Title:   "events",
+	Content: window.Content(func() fluidui.Element { return fluidui.Text("").BindText(status) }),
+})
+w.OnWindowEvent(events.Common.WindowFocus, func(*application.WindowEvent) {
+	status.Set("Focused")
+})
+```
+
+A callback runs on a goroutine of its own, not the UI thread, so set a property in it, as
+here, or use `Post`. To tell others, call `app.Event.Emit("name", data)` from an action or
+a handler. A web window in the same application hears it too: see
+[Web and FluidUI windows together](/experimental/fluidui/windows/#web-and-fluidui-windows-together).
+
 ## Long work, progress and cancel
 
 A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is.
