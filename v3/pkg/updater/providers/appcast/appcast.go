@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -337,8 +338,16 @@ func wrapStripAuthOnRedirect(c *http.Client) *http.Client {
 	clone := *c
 	prev := clone.CheckRedirect
 	clone.CheckRedirect = func(req *http.Request, via []*http.Request) error {
-		if len(via) > 0 && !strings.EqualFold(via[len(via)-1].URL.Host, req.URL.Host) {
-			req.Header.Del("Authorization")
+		if len(via) > 0 {
+			// Compare with the first request, not the previous hop: the
+			// client copies its headers afresh onto every redirect.
+			first := via[0].URL
+			crossHost := !strings.EqualFold(first.Host, req.URL.Host)
+			downgrade := strings.EqualFold(req.URL.Scheme, "http") &&
+				slices.ContainsFunc(via, func(hop *http.Request) bool { return strings.EqualFold(hop.URL.Scheme, "https") })
+			if crossHost || downgrade {
+				req.Header.Del("Authorization")
+			}
 		}
 		if prev != nil {
 			return prev(req, via)

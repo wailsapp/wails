@@ -1,0 +1,2 @@
+#include <x.h>
+_Static_assert(sizeof(void*) == 8 && sizeof(long) == 8, "puregogen requires LP64");

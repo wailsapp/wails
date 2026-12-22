@@ -5,6 +5,11 @@ on:
     paths:
       - 'v3/**'
       - '.github/workflows/linux-purego-v3.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'v3/**'
+      - '.github/workflows/linux-purego-v3.yml'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +42,16 @@ jobs:
         run: |
           go run ./internal/puregogen -manifest internal/puregogen/gtk4.json -out pkg/application/linux_purego_generated.go -check
           go run ./internal/puregogen -cgo-manifest internal/puregogen/gtk3.json -check
+      - name: Check native symbols, stubs and version guards
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          for tags in purego purego,gtk3; do
+            go run ./internal/puregocheck -tags "$tags" resolve
+          done
+          for tags in purego purego,private_mac_apis purego,production; do
+            go run ./internal/puregocheck -goos darwin -tags "$tags" static
+          done
       - name: Test both backends and their reference implementations
         env:
           GDK_BACKEND: x11
@@ -51,7 +66,7 @@ jobs:
         run: |
           for tags in purego purego,gtk3 '' gtk3; do
             case "$tags" in *purego*) export CGO_ENABLED=0;; *) export CGO_ENABLED=1;; esac
-            xvfb-run -a dbus-run-session -- go test -tags "$tags" ./pkg/application ./internal/assetserver/webview ./internal/puregogen
+            xvfb-run -a dbus-run-session -- go test -tags "$tags" ./pkg/application ./internal/assetserver/webview ./internal/puregogen ./internal/objcblock
             go build -tags "$tags" -o /tmp/wails-parity ./tests/purego
             GOGC=1 xvfb-run -a dbus-run-session -- /tmp/wails-parity
           done

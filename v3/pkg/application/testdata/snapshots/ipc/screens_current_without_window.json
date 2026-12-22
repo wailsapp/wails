@@ -1,0 +1,8 @@
+{
+  "status": 422,
+  "contentType": "text/plain",
+  "body": "Invalid runtime call: runtime panic detected!",
+  "calls": [
+    "app.getCurrentWindowID()"
+  ]
+}

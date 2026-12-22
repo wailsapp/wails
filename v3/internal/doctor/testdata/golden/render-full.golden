@@ -1,0 +1,54 @@
+
+# System
+
+┌─────────────────────────────┐
+| Name         | TestOS       |
+| Version      | 1            |
+| ID           | test         |
+| Branding     | One          |
+| Platform     | linux        |
+| Architecture | amd64        |
+| a            | 1            |
+| b            | 2            |
+| CPU          | cpu          |
+| GPU          | gpu (vendor) |
+| Memory       | 8GB          |
+└─────────────────────────────┘
+
+# Build Environment
+
+┌──────────────────┐
+| Wails CLI  | v0  |
+| Go Version | go0 |
+| y          | 2   |
+| z          | 1   |
+└──────────────────┘
+
+# Dependencies
+
+┌───────────────────────────┐
+| gcc    | not installed.   |
+| npm    | 10               |
+| docker | *optional        |
+|                           |
+└─ * - Optional Dependency ─┘
+
+# Signing
+
+┌──────────────────────────────────┐
+| macOS Signing   | Not configured |
+| Windows Signing | Not configured |
+| Linux Signing   | GPG key: K     |
+└──────────────────────────────────┘
+
+# Checking for issues
+
+ WARNING  Found potential issues:
+• relative: bad
+  For more information: \e]8;;https://v3.wails.io/help\e\https://v3.wails.io/help\e]8;;\e\
+• absolute: worse
+  For more information: \e]8;;https://example.invalid/x\e\https://example.invalid/x\e]8;;\e\
+
+# Diagnosis
+
+ WARNING  There are some items above that need addressing!

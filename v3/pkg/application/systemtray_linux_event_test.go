@@ -60,8 +60,8 @@ func TestLinuxSystemTrayMenuEventsDoNotClick(t *testing.T) {
 	counts.check(t, `Event("closed")`, 0, 1, 1)
 }
 
-// The counterpart: ItemIsMenu is published as false, so the primary button
-// arrives as Activate, which is now the only path to the click handler.
+// The counterpart: with a click handler ItemIsMenu is published as false, so the
+// primary button arrives as Activate, which is the only path to the handler.
 func TestLinuxSystemTrayActivateClicks(t *testing.T) {
 	var counts trayHandlerCounts
 	tray := newCountingTray(t, &counts)

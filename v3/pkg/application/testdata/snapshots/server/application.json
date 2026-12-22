@@ -1,0 +1,31 @@
+{
+  "accentColor": "",
+  "currentWindowID": 0,
+  "envAccentColor": "",
+  "envIsDarkMode": false,
+  "flags": {
+    "custom": 1,
+    "server": true
+  },
+  "flagsOverrideServer": {
+    "server": false
+  },
+  "invokeSyncRan": true,
+  "isDarkMode": false,
+  "isDesktop": false,
+  "isMobile": false,
+  "isOnMainThread": true,
+  "isPlatformLinux": false,
+  "isPlatformServer": true,
+  "isServer": true,
+  "logs": [
+    "warning: showAboutDialog called in server mode - operation ignored"
+  ],
+  "name": "Server App",
+  "platformInfo": {
+    "mode": "server"
+  },
+  "primaryScreen": "<nil> screen information not available in server mode",
+  "screens": "0 screen information not available in server mode",
+  "storedFunctionRuns": 1
+}

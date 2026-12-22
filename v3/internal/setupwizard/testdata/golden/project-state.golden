@@ -1,0 +1,20 @@
+"" ts=false interfaces=false err=project state requires projectName, productName, productIdentifier, version
+"My_App_" ts=true interfaces=true err=<nil>
+"a_b" ts=false interfaces=false err=<nil>
+"old" ts=true interfaces=true err=<nil>
+{
+  "info": {
+    "projectName": "n",
+    "companyName": "c",
+    "productName": "p",
+    "productIdentifier": "i",
+    "description": "d",
+    "copyright": "r",
+    "comments": "m",
+    "version": "v"
+  },
+  "bindings": {
+    "typescript": true,
+    "interfaces": false
+  }
+}

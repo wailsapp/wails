@@ -112,6 +112,7 @@ public class WailsBridge {
     private static native void nativeOnStop();
     private static native void nativeOnLowMemory();
     private static native void nativeOnPageFinished(String url);
+    private static native String nativeGetRuntimeScript();
     private static native byte[] nativeServeAsset(String path, String method, String headers);
     private static native String nativeHandleMessage(String message);
     private static native String nativeHandleRuntimeCall(String payload);
@@ -210,6 +211,20 @@ public class WailsBridge {
 
     public void onLowMemory() {
         if (initialized) nativeOnLowMemory();
+    }
+
+    /**
+     * The runtime core script (window._wails.environment etc.) to inject at
+     * document start. Returns null if it is not available.
+     */
+    public String getRuntimeScript() {
+        if (!initialized) return null;
+        try {
+            return nativeGetRuntimeScript();
+        } catch (Throwable e) {
+            Log.e(TAG, "getRuntimeScript failed", e);
+            return null;
+        }
     }
 
     /**
