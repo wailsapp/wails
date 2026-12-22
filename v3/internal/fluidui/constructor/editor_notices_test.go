@@ -50,3 +50,21 @@ func TestTheEditorSpeaksInToastsNotAStatusBar(t *testing.T) {
 		t.Fatalf("a problem put right stays: %q", got)
 	}
 }
+
+// A job that starts says so once: its own toast, which lasts as long as it runs, and
+// not a second, brief one with the same words.
+func TestAJobIsOneToast(t *testing.T) {
+	e := editorFixture(t)
+	layoutEditor(t, e, fluidui.Rect{W: 1440, H: 900})
+	e.Tick()
+	for _, kind := range []JobKind{PackageJob, BuildJob, RunJob} {
+		e.StartJob(kind, &fakeJob{}, "wails3 task")
+		e.Tick()
+		if got := noticeTexts(e); len(got) != 1 {
+			t.Fatalf("%v: the toasts are %q, want the job's alone", kind, got)
+		}
+		e.console.job = nil
+		e.Status = "Done"
+		e.Tick()
+	}
+}

@@ -55,6 +55,9 @@ func (e *Editor) syncNotices() bool {
 	if job == "Does not compile" {
 		job = "" // Problems says it, with the lines
 	}
+	if said == job {
+		said = "" // a job's toast says it, and stays for as long as the job runs
+	}
 	changed := false
 	if said != n.said {
 		n.said, changed = said, true
