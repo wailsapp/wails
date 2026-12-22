@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-22T13:13:22Z"
     },
     "b0010-text-01": {
-      "sourceHash": "bea771a95911784f17b004d36a065fd47e53c6b327172c9695276729a9b3e0f6",
-      "targetHash": "a21fb19a116187adca64d3eecdf5279d502f7082609ea755536a73aeab17f909",
-      "machineHash": "a21fb19a116187adca64d3eecdf5279d502f7082609ea755536a73aeab17f909",
-      "machineText": "Le survol affiche temporairement les détails ; un clic ou la navigation au clavier met à jour Selection et émet un événement Change. Entrée/Espace émet Commit. Lorsque Tiles est vide, un état vide explicite est affiché. Les options et les données ne doivent pas être modifiées pendant Draw.",
+      "sourceHash": "0e77af7cb1234745d2b2a2b30c93828428c902959788ef187eee1c846ab438c0",
+      "targetHash": "db18916e88e17e742c5a9ed8c9b3df57ae62dfd3ab868062a3ab739743fb2985",
+      "machineHash": "db18916e88e17e742c5a9ed8c9b3df57ae62dfd3ab868062a3ab739743fb2985",
+      "machineText": "Le survol d’une tuile affiche ses détails ; un clic ou la navigation au clavier met à jour Selection en émettant un événement Change. La touche Entrée ou Espace émet Commit. Lorsque Tiles est vide, un état vide explicite est affiché. Options et les données ne doivent pas être modifiées pendant Draw.",
       "status": "machine-translated",
-      "sourcePreview": "Hover shows temporary details; click or keyboard navigation updates Selection with a Change event. E…",
+      "sourcePreview": "Hovering a tile shows its details; click or keyboard navigation updates Selection with a Change even…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:22Z"
+      "updatedAt": "2026-12-22T13:29:07Z"
     },
     "b0011-heading-01": {
       "sourceHash": "3131ef366c913335ca368d1bc05ac85465517087535e5bc68baea260c8ae2550",

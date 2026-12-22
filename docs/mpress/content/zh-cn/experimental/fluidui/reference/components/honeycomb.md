@@ -73,13 +73,13 @@ type HoneycombOptions struct {
 	ColorMap                            func(value, min, max float64) color.NRGBA
 	ValueFormat                         func(float64) string
 	Selection                           *HoneycombSelection
-	Hover                               *HoneycombSelection
+	// contains filtered or unexported fields
 }
 ```
 
 HoneycombOptions 描述数据驱动的六边形图块图表。设置 ColorMap 时使用它将值映射为颜色，否则使用 Colors；若两者均未设置，则使用主题的图表调色板。Colors 被视为由低到高的渐变，并采用线性插值。Min/Max 可选择性地覆盖该值域。默认主题调色板在深色模式下会反转，使较大的值保持明亮。
 
-悬停会显示临时详细信息；单击或使用键盘导航会更新 Selection，并发出 Change 事件。按 Enter/空格键会发出 Commit。Tiles 为空时会渲染明确的空状态。不得在 Draw 期间修改选项和数据。
+将鼠标悬停在图块上会显示其详细信息；单击或使用键盘导航会更新 Selection 并触发 Change 事件。按 Enter/Space 会触发 Commit。Tiles 为空时会呈现明确的空状态。在 Draw 期间不得修改 Options 和数据。
 
 ### HoneycombTile
 

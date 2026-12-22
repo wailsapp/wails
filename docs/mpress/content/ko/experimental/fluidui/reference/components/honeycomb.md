@@ -73,13 +73,13 @@ type HoneycombOptions struct {
 	ColorMap                            func(value, min, max float64) color.NRGBA
 	ValueFormat                         func(float64) string
 	Selection                           *HoneycombSelection
-	Hover                               *HoneycombSelection
+	// contains filtered or unexported fields
 }
 ```
 
 HoneycombOptions는 데이터 기반 육각형 타일 차트를 정의합니다. ColorMap이 설정되어 있으면 이를 사용하여 값을 색상에 매핑하고, 그렇지 않으면 Colors를, 이마저 없으면 테마의 차트 팔레트를 사용합니다. Colors는 선형 보간을 사용하는 낮은 값부터 높은 값까지의 그라데이션으로 처리됩니다. Min/Max를 사용하면 해당 값 범위를 선택적으로 재정의할 수 있습니다. 기본 테마 팔레트는 큰 값이 계속 밝게 표시되도록 다크 모드에서 순서가 반전됩니다.
 
-포인터를 올리면 임시 세부 정보가 표시됩니다. 클릭하거나 키보드로 이동하면 Change 이벤트와 함께 Selection이 업데이트됩니다. Enter/Space는 Commit을 발생시킵니다. Tiles가 비어 있으면 명시적인 빈 상태를 렌더링합니다. Draw 중에는 옵션과 데이터를 변경해서는 안 됩니다.
+타일 위에 마우스 포인터를 올리면 세부 정보가 표시되고, 클릭하거나 키보드로 탐색하면 Change 이벤트와 함께 Selection이 업데이트됩니다. Enter/Space를 누르면 Commit이 발생합니다. Tiles가 비어 있으면 명시적인 빈 상태가 렌더링됩니다. Draw 중에는 Options와 데이터를 변경해서는 안 됩니다.
 
 ### HoneycombTile
 

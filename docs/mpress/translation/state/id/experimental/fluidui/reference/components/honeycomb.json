@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-22T13:13:22Z"
     },
     "b0010-text-01": {
-      "sourceHash": "bea771a95911784f17b004d36a065fd47e53c6b327172c9695276729a9b3e0f6",
-      "targetHash": "369a914acf165f5a5074d7c0053ac81e4551d6b100c4c13f42ff8225c2c24cd5",
-      "machineHash": "369a914acf165f5a5074d7c0053ac81e4551d6b100c4c13f42ff8225c2c24cd5",
-      "machineText": "Mengarahkan penunjuk ke ubin akan menampilkan detail sementara; klik atau navigasi papan ketik memperbarui Selection dengan peristiwa Change. Enter/Spasi memancarkan Commit. Tiles yang kosong merender status kosong secara eksplisit. Options dan data tidak boleh diubah selama Draw.",
+      "sourceHash": "0e77af7cb1234745d2b2a2b30c93828428c902959788ef187eee1c846ab438c0",
+      "targetHash": "be4ae72a139fc781db8d9e945b112194a925725ba1b12549a986c161bb7ee0f6",
+      "machineHash": "be4ae72a139fc781db8d9e945b112194a925725ba1b12549a986c161bb7ee0f6",
+      "machineText": "Mengarahkan penunjuk ke atas ubin akan menampilkan detailnya; klik atau navigasi keyboard memperbarui Selection dengan peristiwa Change. Tombol Enter/Spasi memicu Commit. Tiles yang kosong merender status kosong secara eksplisit. Options dan data tidak boleh diubah selama Draw.",
       "status": "machine-translated",
-      "sourcePreview": "Hover shows temporary details; click or keyboard navigation updates Selection with a Change event. E…",
+      "sourcePreview": "Hovering a tile shows its details; click or keyboard navigation updates Selection with a Change even…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:22Z"
+      "updatedAt": "2026-12-22T13:29:07Z"
     },
     "b0011-heading-01": {
       "sourceHash": "3131ef366c913335ca368d1bc05ac85465517087535e5bc68baea260c8ae2550",

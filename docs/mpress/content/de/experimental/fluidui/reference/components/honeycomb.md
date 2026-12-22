@@ -73,13 +73,13 @@ type HoneycombOptions struct {
 	ColorMap                            func(value, min, max float64) color.NRGBA
 	ValueFormat                         func(float64) string
 	Selection                           *HoneycombSelection
-	Hover                               *HoneycombSelection
+	// contains filtered or unexported fields
 }
 ```
 
 HoneycombOptions beschreibt ein datengesteuertes Diagramm aus sechseckigen Kacheln. Werte werden mit ColorMap auf Farben abgebildet, wenn diese festgelegt ist, andernfalls mit Colors und sonst mit der Diagrammfarbpalette des Themes. Colors wird als Farbverlauf von niedrigen zu hohen Werten mit linearer Interpolation behandelt. Min/Max können diesen Wertebereich optional überschreiben. Die Standardpalette des Themes wird im dunklen Modus umgekehrt, damit größere Werte hell bleiben.
 
-Beim Zeigen mit dem Zeiger werden vorübergehend Details angezeigt; ein Klick oder die Tastaturnavigation aktualisiert Selection und löst ein Change-Ereignis aus. Die Eingabe- oder Leertaste löst Commit aus. Leere Tiles zeigen ausdrücklich einen leeren Zustand an. Options und Daten dürfen während Draw nicht verändert werden.
+Beim Bewegen des Mauszeigers über eine Kachel werden deren Details angezeigt; ein Klick oder die Tastaturnavigation aktualisiert Selection und löst ein Change-Ereignis aus. Die Eingabetaste bzw. die Leertaste löst Commit aus. Bei leerem Tiles wird ausdrücklich ein leerer Zustand dargestellt. Options und die Daten dürfen während Draw nicht verändert werden.
 
 ### HoneycombTile
 

@@ -74,13 +74,13 @@ type HoneycombOptions struct {
 	ColorMap                            func(value, min, max float64) color.NRGBA
 	ValueFormat                         func(float64) string
 	Selection                           *HoneycombSelection
-	Hover                               *HoneycombSelection
+	// contains filtered or unexported fields
 }
 ```
 
 HoneycombOptions describes a data-driven hexagonal tile chart. Values are mapped to colours using ColorMap when set, otherwise Colors, otherwise the theme chart palette. Colors are treated as a low-to-high gradient with linear interpolation. Min/Max optionally override that value domain. The default theme palette reverses in dark mode so larger values stay bright.
 
-Hover shows temporary details; click or keyboard navigation updates Selection with a Change event. Enter/Space emits Commit. Empty Tiles render an explicit empty state. Options and data must not be mutated during Draw.
+Hovering a tile shows its details; click or keyboard navigation updates Selection with a Change event. Enter/Space emits Commit. Empty Tiles render an explicit empty state. Options and data must not be mutated during Draw.
 
 ### HoneycombTile
 

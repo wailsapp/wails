@@ -73,13 +73,13 @@ type HoneycombOptions struct {
 	ColorMap                            func(value, min, max float64) color.NRGBA
 	ValueFormat                         func(float64) string
 	Selection                           *HoneycombSelection
-	Hover                               *HoneycombSelection
+	// contains filtered or unexported fields
 }
 ```
 
 HoneycombOptions décrit un graphique à tuiles hexagonales alimenté par des données. Les valeurs sont associées à des couleurs à l’aide de ColorMap lorsqu’elle est définie, sinon de Colors, ou à défaut de la palette de graphiques du thème. Colors est interprété comme un dégradé des valeurs faibles aux valeurs élevées, avec interpolation linéaire. Min/Max peuvent remplacer la plage de valeurs. La palette par défaut du thème est inversée en mode sombre afin que les valeurs élevées restent lumineuses.
 
-Le survol affiche temporairement les détails ; un clic ou la navigation au clavier met à jour Selection et émet un événement Change. Entrée/Espace émet Commit. Lorsque Tiles est vide, un état vide explicite est affiché. Les options et les données ne doivent pas être modifiées pendant Draw.
+Le survol d’une tuile affiche ses détails ; un clic ou la navigation au clavier met à jour Selection en émettant un événement Change. La touche Entrée ou Espace émet Commit. Lorsque Tiles est vide, un état vide explicite est affiché. Options et les données ne doivent pas être modifiées pendant Draw.
 
 ### HoneycombTile
 

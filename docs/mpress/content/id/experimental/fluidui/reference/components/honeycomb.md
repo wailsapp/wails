@@ -73,13 +73,13 @@ type HoneycombOptions struct {
 	ColorMap                            func(value, min, max float64) color.NRGBA
 	ValueFormat                         func(float64) string
 	Selection                           *HoneycombSelection
-	Hover                               *HoneycombSelection
+	// contains filtered or unexported fields
 }
 ```
 
 HoneycombOptions mendeskripsikan bagan ubin heksagonal berbasis data. Nilai dipetakan ke warna menggunakan ColorMap jika ditetapkan, atau Colors jika tidak, dan jika keduanya tidak ditetapkan, menggunakan palet bagan dari tema. Colors diperlakukan sebagai gradien dari rendah ke tinggi dengan interpolasi linear. Min/Max dapat digunakan untuk mengganti domain nilai tersebut. Palet tema default dibalik dalam mode gelap agar nilai yang lebih besar tetap cerah.
 
-Mengarahkan penunjuk ke ubin akan menampilkan detail sementara; klik atau navigasi papan ketik memperbarui Selection dengan peristiwa Change. Enter/Spasi memancarkan Commit. Tiles yang kosong merender status kosong secara eksplisit. Options dan data tidak boleh diubah selama Draw.
+Mengarahkan penunjuk ke atas ubin akan menampilkan detailnya; klik atau navigasi keyboard memperbarui Selection dengan peristiwa Change. Tombol Enter/Spasi memicu Commit. Tiles yang kosong merender status kosong secara eksplisit. Options dan data tidak boleh diubah selama Draw.
 
 ### HoneycombTile
 

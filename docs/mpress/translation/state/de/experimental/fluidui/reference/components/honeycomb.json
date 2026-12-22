@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-22T13:13:22Z"
     },
     "b0010-text-01": {
-      "sourceHash": "bea771a95911784f17b004d36a065fd47e53c6b327172c9695276729a9b3e0f6",
-      "targetHash": "6329c91ecf82305303292323be54d8be34490d868f3c43a349ad994e0f1e7cd5",
-      "machineHash": "6329c91ecf82305303292323be54d8be34490d868f3c43a349ad994e0f1e7cd5",
-      "machineText": "Beim Zeigen mit dem Zeiger werden vorübergehend Details angezeigt; ein Klick oder die Tastaturnavigation aktualisiert Selection und löst ein Change-Ereignis aus. Die Eingabe- oder Leertaste löst Commit aus. Leere Tiles zeigen ausdrücklich einen leeren Zustand an. Options und Daten dürfen während Draw nicht verändert werden.",
+      "sourceHash": "0e77af7cb1234745d2b2a2b30c93828428c902959788ef187eee1c846ab438c0",
+      "targetHash": "4d9e2de7911984ca881fdd197e2652999d39fd7b34f37bd1a48bb90914f4f651",
+      "machineHash": "4d9e2de7911984ca881fdd197e2652999d39fd7b34f37bd1a48bb90914f4f651",
+      "machineText": "Beim Bewegen des Mauszeigers über eine Kachel werden deren Details angezeigt; ein Klick oder die Tastaturnavigation aktualisiert Selection und löst ein Change-Ereignis aus. Die Eingabetaste bzw. die Leertaste löst Commit aus. Bei leerem Tiles wird ausdrücklich ein leerer Zustand dargestellt. Options und die Daten dürfen während Draw nicht verändert werden.",
       "status": "machine-translated",
-      "sourcePreview": "Hover shows temporary details; click or keyboard navigation updates Selection with a Change event. E…",
+      "sourcePreview": "Hovering a tile shows its details; click or keyboard navigation updates Selection with a Change even…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:22Z"
+      "updatedAt": "2026-12-22T13:29:08Z"
     },
     "b0011-heading-01": {
       "sourceHash": "3131ef366c913335ca368d1bc05ac85465517087535e5bc68baea260c8ae2550",

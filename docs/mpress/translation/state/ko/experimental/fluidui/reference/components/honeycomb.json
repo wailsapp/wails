@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-22T13:13:24Z"
     },
     "b0010-text-01": {
-      "sourceHash": "bea771a95911784f17b004d36a065fd47e53c6b327172c9695276729a9b3e0f6",
-      "targetHash": "c46c6c36e7b198c698fac1e8eb906dc5f8e172ed205f712d5f4da4ca747476f5",
-      "machineHash": "c46c6c36e7b198c698fac1e8eb906dc5f8e172ed205f712d5f4da4ca747476f5",
-      "machineText": "포인터를 올리면 임시 세부 정보가 표시됩니다. 클릭하거나 키보드로 이동하면 Change 이벤트와 함께 Selection이 업데이트됩니다. Enter/Space는 Commit을 발생시킵니다. Tiles가 비어 있으면 명시적인 빈 상태를 렌더링합니다. Draw 중에는 옵션과 데이터를 변경해서는 안 됩니다.",
+      "sourceHash": "0e77af7cb1234745d2b2a2b30c93828428c902959788ef187eee1c846ab438c0",
+      "targetHash": "5bf48e9835236d519c5511cd9fc4f3c7db5e1c5b82ae02e07924f3322dffbcd2",
+      "machineHash": "5bf48e9835236d519c5511cd9fc4f3c7db5e1c5b82ae02e07924f3322dffbcd2",
+      "machineText": "타일 위에 마우스 포인터를 올리면 세부 정보가 표시되고, 클릭하거나 키보드로 탐색하면 Change 이벤트와 함께 Selection이 업데이트됩니다. Enter/Space를 누르면 Commit이 발생합니다. Tiles가 비어 있으면 명시적인 빈 상태가 렌더링됩니다. Draw 중에는 Options와 데이터를 변경해서는 안 됩니다.",
       "status": "machine-translated",
-      "sourcePreview": "Hover shows temporary details; click or keyboard navigation updates Selection with a Change event. E…",
+      "sourcePreview": "Hovering a tile shows its details; click or keyboard navigation updates Selection with a Change even…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:24Z"
+      "updatedAt": "2026-12-22T13:29:07Z"
     },
     "b0011-heading-01": {
       "sourceHash": "3131ef366c913335ca368d1bc05ac85465517087535e5bc68baea260c8ae2550",

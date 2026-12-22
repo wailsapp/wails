@@ -73,13 +73,13 @@ type HoneycombOptions struct {
 	ColorMap                            func(value, min, max float64) color.NRGBA
 	ValueFormat                         func(float64) string
 	Selection                           *HoneycombSelection
-	Hover                               *HoneycombSelection
+	// contains filtered or unexported fields
 }
 ```
 
 HoneycombOptionsは、データ駆動型の六角形タイルチャートを定義します。値から色へのマッピングには、ColorMapが設定されていればColorMapを使用し、それ以外ではColorsを使用します。どちらも設定されていない場合は、テーマのチャートパレットを使用します。Colorsは、線形補間による低い値から高い値へのグラデーションとして扱われます。Min/Maxを指定すると、値域を上書きできます。デフォルトのテーマパレットはダークモードで反転するため、大きい値は明るく表示されます。
 
-ポインターを合わせると一時的な詳細が表示されます。クリックまたはキーボード操作によってSelectionが更新され、Changeイベントが発生します。Enter/Spaceを押すとCommitが発生します。Tilesが空の場合は、明示的な空状態が表示されます。Drawの実行中にOptionsやデータを変更してはなりません。
+タイルにポインターを合わせると詳細が表示され、クリックまたはキーボード操作を行うと Change イベントとともに Selection が更新されます。Enter/Space キーを押すと Commit が発行されます。Tiles が空の場合は、明示的な空状態が表示されます。Draw の実行中は、Options とデータを変更してはなりません。
 
 ### HoneycombTile
 

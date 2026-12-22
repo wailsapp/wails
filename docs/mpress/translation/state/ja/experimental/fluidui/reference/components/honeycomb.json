@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-22T13:13:26Z"
     },
     "b0010-text-01": {
-      "sourceHash": "bea771a95911784f17b004d36a065fd47e53c6b327172c9695276729a9b3e0f6",
-      "targetHash": "33da75817c0c1d19ea681aa664cca98d34aa4e19c2f56b977192e7079f51859b",
-      "machineHash": "33da75817c0c1d19ea681aa664cca98d34aa4e19c2f56b977192e7079f51859b",
-      "machineText": "ポインターを合わせると一時的な詳細が表示されます。クリックまたはキーボード操作によってSelectionが更新され、Changeイベントが発生します。Enter/Spaceを押すとCommitが発生します。Tilesが空の場合は、明示的な空状態が表示されます。Drawの実行中にOptionsやデータを変更してはなりません。",
+      "sourceHash": "0e77af7cb1234745d2b2a2b30c93828428c902959788ef187eee1c846ab438c0",
+      "targetHash": "b09eee42527b91933c39bea2db439e66bd76e2896b9792579e04df18ee358431",
+      "machineHash": "b09eee42527b91933c39bea2db439e66bd76e2896b9792579e04df18ee358431",
+      "machineText": "タイルにポインターを合わせると詳細が表示され、クリックまたはキーボード操作を行うと Change イベントとともに Selection が更新されます。Enter/Space キーを押すと Commit が発行されます。Tiles が空の場合は、明示的な空状態が表示されます。Draw の実行中は、Options とデータを変更してはなりません。",
       "status": "machine-translated",
-      "sourcePreview": "Hover shows temporary details; click or keyboard navigation updates Selection with a Change event. E…",
+      "sourcePreview": "Hovering a tile shows its details; click or keyboard navigation updates Selection with a Change even…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:26Z"
+      "updatedAt": "2026-12-22T13:29:08Z"
     },
     "b0011-heading-01": {
       "sourceHash": "3131ef366c913335ca368d1bc05ac85465517087535e5bc68baea260c8ae2550",

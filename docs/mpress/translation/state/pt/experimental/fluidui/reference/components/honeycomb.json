@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-22T13:13:21Z"
     },
     "b0010-text-01": {
-      "sourceHash": "bea771a95911784f17b004d36a065fd47e53c6b327172c9695276729a9b3e0f6",
-      "targetHash": "450f0f416dfd681397e8d3de76b8f279e2d631ebed3c8a921cc1aef934e4d9d9",
-      "machineHash": "450f0f416dfd681397e8d3de76b8f279e2d631ebed3c8a921cc1aef934e4d9d9",
-      "machineText": "Passar o ponteiro mostra detalhes temporários; clicar ou navegar pelo teclado atualiza Selection com um evento Change. Enter/Espaço emite Commit. Tiles vazio renderiza um estado vazio explícito. As opções e os dados não devem ser modificados durante Draw.",
+      "sourceHash": "0e77af7cb1234745d2b2a2b30c93828428c902959788ef187eee1c846ab438c0",
+      "targetHash": "a21afc8a69e060a2750b14c94b20c5f68997e8b4c0ca4606d9b43dbe6134afde",
+      "machineHash": "a21afc8a69e060a2750b14c94b20c5f68997e8b4c0ca4606d9b43dbe6134afde",
+      "machineText": "Ao passar o ponteiro sobre um bloco, seus detalhes são exibidos; o clique ou a navegação pelo teclado atualiza Selection com um evento Change. Enter/Espaço emite Commit. Se Tiles estiver vazio, um estado vazio explícito será renderizado. Options e os dados não devem ser alterados durante Draw.",
       "status": "machine-translated",
-      "sourcePreview": "Hover shows temporary details; click or keyboard navigation updates Selection with a Change event. E…",
+      "sourcePreview": "Hovering a tile shows its details; click or keyboard navigation updates Selection with a Change even…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:21Z"
+      "updatedAt": "2026-12-22T13:29:07Z"
     },
     "b0011-heading-01": {
       "sourceHash": "3131ef366c913335ca368d1bc05ac85465517087535e5bc68baea260c8ae2550",
