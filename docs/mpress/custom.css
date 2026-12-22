@@ -470,7 +470,8 @@ html[data-theme="dark"] img[src$="?theme=light"] { display: none; }
 pre, code { tab-size: 4; -moz-tab-size: 4; }
 
 /* A component's picture in the reference, shown larger than life: as wide as it is, up to
-   the text column. One wider than the column is cut off there, its right edge fading. */
+   the text column. One wider than the column, or than a phone's screen, shrinks to fit it,
+   so none of it is cut off. */
 .docs-page figure.component-shot {
   margin: 1.5rem 0;
   width: fit-content;
@@ -478,8 +479,8 @@ pre, code { tab-size: 4; -moz-tab-size: 4; }
   overflow: hidden;
   border-radius: 12px;
 }
-.docs-page figure.component-shot img { max-width: none; height: auto; vertical-align: top; }
-.docs-page figure.component-shot.wide {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
-}
+.docs-page figure.component-shot img { max-width: 100%; height: auto; vertical-align: top; }
+
+/* A portrait video, such as a phone recording, is no taller than the screen: stretched to
+   the column's width it would run far past it. */
+.docs-page .mpress-video video { width: auto; max-width: 100%; max-height: 85vh; margin-inline: auto; }

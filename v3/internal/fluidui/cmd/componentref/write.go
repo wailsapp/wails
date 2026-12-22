@@ -223,8 +223,8 @@ func writeNav(docs string) error {
 
 // The pictures are shown larger than life, so a component reads at a glance:
 // displayScale CSS pixels for each logical pixel. columnWidth is about the
-// documentation's text column; a picture wider than it is marked wide, and its
-// right edge fades out where the column cuts it off.
+// documentation's text column; a picture wider than it is marked wide, and the
+// page's style shrinks it to fit the column, as it does any picture on a phone.
 const (
 	displayScale = 1.4
 	columnWidth  = 680
