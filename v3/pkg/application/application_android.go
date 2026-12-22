@@ -1100,7 +1100,7 @@ func handleRuntimeCallForAndroid(app *App, payload string) string {
 	} else {
 		envelope = map[string]any{"ok": true, "data": resp}
 	}
-	b, err := json.Marshal(envelope)
+	b, err := marshalJSON(envelope)
 	if err != nil {
 		return fail("unable to marshal response: " + err.Error())
 	}
