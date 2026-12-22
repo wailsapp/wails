@@ -155,10 +155,10 @@ home.view.json node card property motion.enter.opcity: unknown property; did you
 
 `wails3 edit list`은 `motion` 아래에 `motion`에서 사용할 수 있는 항목을 출력합니다. 여기에는 키, 속성, 프리셋, 일반적인 등장 및 퇴장, 이징, 스프링, 효과가 포함됩니다. `wails3 mcp`의 `wails_view_catalog` 도구는 에이전트에 동일한 정보를 제공하고, `wails_view_check`은 이를 검증합니다.
 
-Constructor의 캔버스는 노드를 정지 상태로 표시하므로 모션이 편집을 방해하지 않으며, 저장할 때 `motion` 키를 유지합니다. Inspector에는 Style 아래에 Enter와 Exit가 포함된 Motion 섹션이 있으며, Play를 사용하면 파일을 변경하지 않고 캔버스에서 두 애니메이션을 모두 볼 수 있습니다. `wails3 shot` 및 `wails_view_shot`은 모션이 끝나는 위치를 보여 줍니다. 모션 감소 기능은 [Go에서](/experimental/fluidui/motion/#reduced-motion)와 동일하게 작동합니다.
+Constructor의 캔버스는 노드를 정지 상태로 표시하므로 모션이 편집을 방해하지 않으며, 저장할 때 `motion` 키를 유지합니다. Inspector에는 Enter와 Exit가 있는 Motion 탭이 있으며, Play를 사용하면 파일을 변경하지 않고 캔버스에서 두 모션을 모두 확인할 수 있습니다. `wails3 shot`와 `wails_view_shot`는 모션이 끝나는 위치를 보여 줍니다. 모션 줄이기는 [Go에서](/experimental/fluidui/motion/#reduced-motion)와 동일하게 작동합니다.
 
 `wails3 edit eject`은 모션을 `WithMotion` 및 `WithAnimationPreset` 형태의 Go 코드로 작성하고, 페이지 노드는 장면의 쌍을 명시한 `fluidui.Pages` 형태로 작성합니다. 모프 상태에는 무엇이 변경되는지 지정하는 Go 코드가 필요하므로, 상태 이름이 적힌 `TODO`을 남깁니다.
 
-일부 기능은 Go에서만 사용할 수 있습니다. 여기에는 텍스트 모션, 와이프, `WithWipe` 형태의 필터, 변형, 드래그, 타임라인, 파티클, 글라스 및 셰이더가 포함됩니다. `go-element` 노드를 사용하면 이 중 어느 것이든 뷰에 넣을 수 있습니다. 프로젝트의 `AGENTS.md`에 있는 뷰 가이드를 참조하세요.
+뷰에서는 `blur` 및 `brightness` 같은 필터에 애니메이션을 적용할 수 있으며, 위에서 설명한 `wipe` 효과도 사용할 수 있습니다. 텍스트 모션, `WithWipe`, variants, dragging, timelines, particles, glass, shaders는 Go에서만 사용할 수 있습니다. `go-element` 노드를 사용하면 이 중 무엇이든 뷰에 넣을 수 있습니다. 프로젝트의 `AGENTS.md`에 있는 뷰 가이드를 참조하세요.
 
 다음: [컴포넌트 갤러리](/experimental/fluidui/components/).

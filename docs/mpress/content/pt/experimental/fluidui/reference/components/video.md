@@ -1,6 +1,6 @@
 ---
 title: "Vídeo"
-description: "Um vídeo reproduz um arquivo, um fluxo ou um endereço do YouTube por meio da infraestrutura de mídia da plataforma e renderiza seus quadros na GPU junto com o restante da janela, com controles de reprodução, linha do tempo, tempo, som e tela cheia."
+description: "Um vídeo reproduz um arquivo, um fluxo ou um endereço do YouTube por meio do framework de mídia da plataforma e renderiza os quadros na GPU com o restante da janela, com controles de reprodução, linha do tempo, tempo e som. O player integrado está disponível para macOS e Linux — onde requer o GStreamer —, mas não para Windows nem iOS. Um endereço do YouTube requer o yt-dlp. O botão de tela cheia não faz parte dos controles padrão e requer um callback Fullscreen para funcionar."
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

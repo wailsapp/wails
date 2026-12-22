@@ -111,8 +111,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![월 및 연도 드롭다운이 있고 12일부터 16일까지가 범위로 강조된 2026년 10월 달력과 그 아래의 범위 선택 줄](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [시간 선택기](/experimental/fluidui/reference/components/time-picker/)
-![시와 분 구간으로 07:30을 표시하는 시간 필드와 그 아래의 알람 시간 07:30 줄](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![시와 분 구간으로 07:30을 표시하는 시간 필드와 그 아래의 알람 시간 07:30 줄](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![07:30이 표시된 시간 필드. 그 위에는 Alarm at 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark) 문구가 있습니다.
+![07:30이 표시된 시간 필드. 그 위에는 Alarm at 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light) 문구가 있습니다.
 ---
 [색상 선택기](/experimental/fluidui/reference/components/color-picker/)
 ![보라색 채도 사각형, 색조 슬라이더, 7C3AED를 표시하는 16진수 필드가 있는 색상 선택기와 그 아래의 강조색 #7C3AED 줄](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

@@ -1,6 +1,6 @@
 ---
 title: "Vidéo"
-description: "Une vidéo lit un fichier, un flux ou une adresse YouTube à l’aide de l’infrastructure multimédia de la plateforme et affiche ses images sur le GPU avec le reste de la fenêtre, avec des commandes de lecture, de navigation dans la chronologie, d’affichage du temps, de son et de plein écran."
+description: "Une vidéo lit un fichier, un flux ou une adresse YouTube au moyen de l’infrastructure multimédia de la plateforme et affiche ses images sur le GPU avec le reste de la fenêtre, sous des commandes de lecture, de progression, de temps et de son. Le lecteur intégré est disponible sur macOS et Linux, où il nécessite GStreamer ; il n’existe ni sous Windows ni sous iOS. Une adresse YouTube nécessite yt-dlp. Le bouton Plein écran ne fait pas partie des commandes par défaut et nécessite un rappel Fullscreen pour fonctionner."
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

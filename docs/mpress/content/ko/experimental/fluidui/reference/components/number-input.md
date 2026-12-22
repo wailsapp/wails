@@ -1,6 +1,6 @@
 ---
 title: "숫자 입력"
-description: "숫자 입력은 키보드, 화살표 키 또는 레이블 드래그로 숫자를 편집합니다. 단위, auto 같은 키워드, 단계 값 및 제한을 지정할 수 있습니다."
+description: "숫자 입력은 키보드, 화살표 키 또는 필드에서 드래그하여 숫자를 편집합니다. 단위, auto와 같은 키워드, 증감 단위 및 제한을 지정할 수 있습니다."
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

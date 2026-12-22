@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:49:52Z"
     },
     "b0027-text-01": {
-      "sourceHash": "36ff36d7ed232a8f31e2b44a3cf8f3424d344e4516876a03e5035d4078547707",
-      "targetHash": "95b1e4f5a9f01599077d940e407b75f1c81852b78fad343a5a7bce505bf16805",
-      "machineHash": "95b1e4f5a9f01599077d940e407b75f1c81852b78fad343a5a7bce505bf16805",
-      "machineText": "A tela de desenho do Constructor mostra o nó em repouso, para que o movimento não atrapalhe a edição, e mantém a chave `motion` ao salvar. Seu Inspector contém uma seção Movimento em Estilo, com Entrada e Saída; a opção Reproduzir mostra ambas na tela de desenho sem alterar o arquivo. `wails3 shot` e `wails_view_shot` mostram onde o movimento termina. A redução de movimento funciona da mesma forma que [em Go](/experimental/fluidui/motion/#reduced-motion).",
+      "sourceHash": "1683bbd63f2f5b8c529f078dc2dbefb10f19a8780f5ab1de951e0a96ab8e6d1e",
+      "targetHash": "3d9fdce7402f2279049ba4a14ab3d7041c228eb3f3f7273fce5d637ed6816066",
+      "machineHash": "3d9fdce7402f2279049ba4a14ab3d7041c228eb3f3f7273fce5d637ed6816066",
+      "machineText": "A tela do Constructor mostra um nó em repouso, para que o movimento não atrapalhe a edição, e mantém a chave `motion` ao salvar. O Inspector inclui uma guia Motion, com Enter e Exit, e a opção Play mostra ambos na tela sem alterar o arquivo. `wails3 shot` e `wails_view_shot` mostram onde o movimento termina. A redução de movimento funciona da mesma forma que [em Go](/experimental/fluidui/motion/#reduced-motion).",
       "status": "machine-translated",
       "sourcePreview": "Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:49:52Z"
+      "updatedAt": "2026-12-22T09:25:15Z"
     },
     "b0028-text-01": {
       "sourceHash": "6232af174acb47159350a967defda9c74663fcecd593bf949fe20a57013ae9c2",
@@ -355,16 +355,16 @@
       "updatedAt": "2026-12-21T21:49:52Z"
     },
     "b0029-text-01": {
-      "sourceHash": "959b782be03af98b10e0286a93575c216240ea8b4218c69875b50799e9ae4dc4",
-      "targetHash": "56d2c21eadfdf62d386694adec9ba6f6302beaadbdd73b22c7f8bdaba4f5e2b4",
-      "machineHash": "56d2c21eadfdf62d386694adec9ba6f6302beaadbdd73b22c7f8bdaba4f5e2b4",
-      "machineText": "Alguns recursos só estão disponíveis em Go: movimento de texto, transições de varredura, filtros como `WithWipe`, variantes, arraste, linhas do tempo, partículas, vidro e shaders. Um nó `go-element` pode incluir qualquer um deles em uma view: consulte o guia de views no `AGENTS.md` do seu projeto.",
+      "sourceHash": "af6c0ef5de47ff97fd92116c1925086f8cae945a3b50aee88e03862d120f941e",
+      "targetHash": "6a19a4bf57a98156ea4b14a9456d9c7cca8efb2c774891f6a678be5da2df433d",
+      "machineHash": "6a19a4bf57a98156ea4b14a9456d9c7cca8efb2c774891f6a678be5da2df433d",
+      "machineText": "As views podem animar filtros como `blur` e `brightness` e têm um efeito `wipe`, descrito acima. Alguns recursos estão disponíveis apenas em Go: movimento de texto, `WithWipe`, variantes, arrastar, linhas do tempo, partículas, vidro e shaders. Um nó `go-element` pode inserir qualquer um deles em uma view: consulte o guia de views no `AGENTS.md` do seu projeto.",
       "status": "machine-translated",
-      "sourcePreview": "Some things are only in Go: text motion, wipes, filters as a `WithWipe`, variants, dragging, timelin…",
+      "sourcePreview": "Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:49:52Z"
+      "updatedAt": "2026-12-22T09:25:15Z"
     },
     "b0030-text-01": {
       "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",

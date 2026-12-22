@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:08:33Z"
     },
     "fm-description": {
-      "sourceHash": "d04d1cb04aa957f29f3b07ab0b4c57f47f7fcfba73a7e73c780e6bfeb4ee192e",
-      "targetHash": "7ea07871111eafa6d2edb9889e43866dfb58d1a12ff75bdc40ebce68726e1abb",
-      "machineHash": "7ea07871111eafa6d2edb9889e43866dfb58d1a12ff75bdc40ebce68726e1abb",
-      "machineText": "Une image affiche une image matricielle ou un SVG, fourni en mémoire ou chargé en arrière-plan depuis un chemin ou une URL. Un SVG est dessiné sous forme vectorielle quelle que soit sa taille et exécute une fois ses animations CSS. Fit détermine comment l’image remplit son cadre, tandis que Radius en arrondit les angles.",
+      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
+      "targetHash": "8ee875897f541b341d5b462dadbb148c191049476f4299668668145b61dc4466",
+      "machineHash": "8ee875897f541b341d5b462dadbb148c191049476f4299668668145b61dc4466",
+      "machineText": "Une image affiche un bitmap ou un SVG, fourni en mémoire ou chargé en arrière-plan depuis un chemin ou une URL data:image. Par défaut, seuls les fichiers situés dans le répertoire de travail peuvent être chargés et rien n’est téléchargé ; UI.SetImageLoader modifie ce comportement. Un SVG est rendu sous forme vectorielle, quelle que soit sa taille, et ses animations CSS sont exécutées une seule fois. Fit détermine comment l’image remplit son cadre, tandis que Radius arrondit ses angles.",
       "status": "machine-translated",
-      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SV…",
+      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:08:33Z"
+      "updatedAt": "2026-12-22T09:25:45Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

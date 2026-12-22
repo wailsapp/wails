@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T21:54:40Z"
     },
     "fm-description": {
-      "sourceHash": "2ce7c0726de1f33195c585ce2c2b8f758c4b66b85acf0ef5938493e9d3590556",
-      "targetHash": "5b274da207cf1434f6bb2ccc12acba1d3ad885276a769469c4bb768ca5058318",
-      "machineHash": "5b274da207cf1434f6bb2ccc12acba1d3ad885276a769469c4bb768ca5058318",
-      "machineText": "警告对话框要求用户确认无法撤销的操作。它是模态对话框，会忽略其外部的点击，并将焦点置于“取消”按钮上，确保按 Enter 键绝不会意外确认。",
+      "sourceHash": "c17488141b44f1d3c597aed5b2eb283d0bacefb356561e4dac1998ebd748c9c1",
+      "targetHash": "886a1d3147eee86c3f618c021b0894ef86736f5687028c9f89b040801af3ebbf",
+      "machineHash": "886a1d3147eee86c3f618c021b0894ef86736f5687028c9f89b040801af3ebbf",
+      "machineText": "警告对话框会要求用户确认无法撤销的操作。它是模态对话框，会忽略对话框外部的点击；当 CancelID 指定了其“取消”按钮时，焦点会置于该按钮上，因此按 Enter 键绝不会意外确认操作。",
       "status": "machine-translated",
       "sourcePreview": "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores c…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:54:40Z"
+      "updatedAt": "2026-12-22T09:25:33Z"
     },
     "fm-title": {
       "sourceHash": "247b86b1a288d080c9271da77473b716bd3129fd35cca0674f9816b9cecb4f61",

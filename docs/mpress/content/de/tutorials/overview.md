@@ -34,7 +34,7 @@ Absolviere die [Go Tour](https://go.dev/tour/), bevor du mit den Tutorials begin
 
 ![QR-Code-Beispiel](/assets/qr1.png)
 
-Lerne die Grundlagen von Wails-Diensten kennen, indem du einen QR-Code-Generator erstellst. Dieses Tutorial führt dich in die Kernkonzepte zur Organisation deiner Anwendungslogik in wiederverwendbaren Diensten ein.
+Lernen Sie die Grundlagen von Wails-Diensten kennen, indem Sie einen QR-Code-Generator entwickeln. Dieses Tutorial führt Sie in die zentralen Konzepte ein, mit denen Sie Ihre Anwendungslogik in wiederverwendbaren Diensten organisieren.
 
 **Das wirst du lernen:**
 

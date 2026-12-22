@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T22:29:41Z"
     },
     "b0025-text-01": {
-      "sourceHash": "3c9b88183a3b7f92ee5bfac89b10d3ea0723d71b181d948513768cb467a88c4b",
-      "targetHash": "e7e6b237168e38f5957b1bc4086437ea3febee9eb304e8531a91b7873fc92bd8",
-      "machineHash": "e7e6b237168e38f5957b1bc4086437ea3febee9eb304e8531a91b7873fc92bd8",
-      "machineText": "`wails3 migrate` migriert ein solches Projekt noch nicht: Es behandelt das native Taskfile als angepasst und weist Sie an, es beizubehalten. Um ein Projekt manuell zu migrieren, erstellen Sie mit `wails3\ninit` ein neues Projekt. Kopieren Sie anschließend Ihre `main.go`, `views/` und Bilder sowie Ihren Namen und Ihre Version hinein.",
+      "sourceHash": "c36f5bcb1463ab64e0e289cda5fcde61d98b780aefb80e4aa1dec26bb7d528ae",
+      "targetHash": "b38f949fe5e487cc5260e91b025e7036b3e03937579d8943baba86c28566185c",
+      "machineHash": "b38f949fe5e487cc5260e91b025e7036b3e03937579d8943baba86c28566185c",
+      "machineText": "`wails3 migrate`, das nur vorhanden ist, wenn `WAILS_EXP_USE_WAKE=1` festgelegt ist, migriert ein solches Projekt noch nicht: Es behandelt das native Taskfile als angepasst und weist Sie an, es beizubehalten.\nUm ein Projekt manuell zu migrieren, erstellen Sie mit `wails3 init` ein neues Projekt. Kopieren Sie anschließend `main.go`, `views/` und Ihre Bilder sowie Ihren Namen und Ihre Version hinein.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 migrate` does not yet carry such a project across: it treats the native Taskfile as customis…",
+      "sourcePreview": "`wails3 migrate`, which is there only when `WAILS_EXP_USE_WAKE=1` is set, does not yet carry such a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:29:41Z"
+      "updatedAt": "2026-12-22T09:26:44Z"
     },
     "b0026-text-01": {
       "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",

@@ -351,8 +351,8 @@ keyboard or your close button.
   agent started in. Start the agent in the folder that holds the projects.
 - **The application's tools stop answering.** Each save restarts the application. Wait for
   `View automation` in the log, and try again.
-- **No picture in a virtual machine.** `wails3 shot` needs no GPU. For `wails3 dev`, set
-  `WAILS_FLUIDUI_SOFTWARE=1`.
+- **No picture in a virtual machine.** `wails3 shot` needs no GPU. For `wails3 dev` on Windows
+  or Linux, set `WAILS_FLUIDUI_SOFTWARE=1`.
 - **Constructor's command has a port other than 8766.** Something else had 8766, so
   Constructor took a free one. Run the command it shows, which has the right port.
 

@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:13:59Z"
     },
     "fm-description": {
-      "sourceHash": "7546abe1e46165dfaadc5ecda539a005f790074ce3b5c1baf706e3b77d9e44f9",
-      "targetHash": "e3eda01449fb55e947a70209b8e05aa8f1e89bf06d80ff5b551703d6ca3fc92e",
-      "machineHash": "e3eda01449fb55e947a70209b8e05aa8f1e89bf06d80ff5b551703d6ca3fc92e",
-      "machineText": "数字输入框可通过键盘、方向键或拖动其标签来编辑数字。它可以包含单位、auto 等关键字、步长和限制。",
+      "sourceHash": "0248a95505fab299caec98bb05bbe9b09418c93d4ea47d2cef6b05db5e8fd475",
+      "targetHash": "71025b03685027dbffb8caa82a24f1d238498fb10f03b48278d63745904f67c1",
+      "machineHash": "71025b03685027dbffb8caa82a24f1d238498fb10f03b48278d63745904f67c1",
+      "machineText": "数字输入框可通过键盘输入、方向键或在字段上拖动来编辑数值。它可以带有单位、auto 等关键字、步长和取值限制。",
       "status": "machine-translated",
-      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on its label. It can carry…",
+      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:59Z"
+      "updatedAt": "2026-12-22T09:26:12Z"
     },
     "fm-title": {
       "sourceHash": "ef76dcaf4bfd2edc84a3f584b8468f5d134017eba614aa9d554e5f5f3d44a8ac",

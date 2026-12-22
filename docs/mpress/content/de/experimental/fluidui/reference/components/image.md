@@ -1,6 +1,6 @@
 ---
 title: "Bild"
-description: "Ein Bild zeigt eine Bitmap oder eine SVG-Grafik aus dem Speicher oder lädt sie im Hintergrund von einem Pfad oder einer URL. Eine SVG-Grafik wird bei jeder Größe als Vektorgrafik gezeichnet und spielt ihre CSS-Animationen einmal ab. Fit bestimmt, wie sie ihren Rahmen ausfüllt, und Radius rundet die Ecken ab."
+description: "Ein Bild zeigt eine Bitmap oder eine SVG-Grafik, entweder aus dem Arbeitsspeicher oder im Hintergrund aus einem Pfad beziehungsweise einer data:image-URL geladen. Standardmäßig können nur Dateien unterhalb des Arbeitsverzeichnisses geladen werden, und es wird nichts heruntergeladen; UI.SetImageLoader ändert dieses Verhalten. Eine SVG-Grafik wird in jeder Größe als Vektorgrafik dargestellt und spielt ihre CSS-Animationen einmal ab. Fit legt fest, wie sie ihren Rahmen ausfüllt, und Radius rundet die Ecken ab."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -17,7 +17,7 @@ Dies ist der Code, der das obige Bild gezeichnet hat. Er gibt ein `Element` zur�
 ```go
 func imageExample() fluidui.Element {
 	// Any image.Image becomes a Bitmap. fluidui.LoadBitmap reads one from a file, and
-	// ImageProps.Source loads one in the background by path or URL.
+	// ImageProps.Source loads one in the background by path or data:image URL.
 	canvas := image.NewRGBA(image.Rect(0, 0, 320, 180))
 	for y := range 180 {
 		for x := range 320 {

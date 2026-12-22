@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T21:56:23Z"
     },
     "fm-description": {
-      "sourceHash": "2ce7c0726de1f33195c585ce2c2b8f758c4b66b85acf0ef5938493e9d3590556",
-      "targetHash": "3e5a4f8e702ba4a7946aa2220ac46553dd88c31d3088a4688339fad96749c099",
-      "machineHash": "3e5a4f8e702ba4a7946aa2220ac46553dd88c31d3088a4688339fad96749c099",
-      "machineText": "경고 대화상자는 되돌릴 수 없는 작업을 사용자에게 확인하도록 요청합니다. 모달 방식이며 외부 클릭을 무시하고 취소에 포커스를 두므로, Enter 키로 실수로 확인하는 일이 없습니다.",
+      "sourceHash": "c17488141b44f1d3c597aed5b2eb283d0bacefb356561e4dac1998ebd748c9c1",
+      "targetHash": "29ad0d37b760114920c2708e987ee792de342bec962fe9daca640ff5788850ac",
+      "machineHash": "29ad0d37b760114920c2708e987ee792de342bec962fe9daca640ff5788850ac",
+      "machineText": "경고 대화 상자는 되돌릴 수 없는 작업을 확인하도록 사용자에게 요청합니다. 이 대화 상자는 모달 방식으로 동작하고 외부 클릭을 무시하며, CancelID로 취소 버튼을 지정하면 해당 버튼에 포커스를 두어 Enter 키를 실수로 눌러 작업이 확인되지 않도록 합니다.",
       "status": "machine-translated",
       "sourcePreview": "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores c…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:56:23Z"
+      "updatedAt": "2026-12-22T09:25:37Z"
     },
     "fm-title": {
       "sourceHash": "247b86b1a288d080c9271da77473b716bd3129fd35cca0674f9816b9cecb4f61",

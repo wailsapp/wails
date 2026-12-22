@@ -82,7 +82,7 @@ func iconExample() fluidui.Element {
 
 func imageExample() fluidui.Element {
 	// Any image.Image becomes a Bitmap. fluidui.LoadBitmap reads one from a file, and
-	// ImageProps.Source loads one in the background by path or URL.
+	// ImageProps.Source loads one in the background by path or data:image URL.
 	canvas := image.NewRGBA(image.Rect(0, 0, 320, 180))
 	for y := range 180 {
 		for x := range 320 {

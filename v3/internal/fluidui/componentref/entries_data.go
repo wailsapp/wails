@@ -9,7 +9,7 @@ var dataEntries = []Entry{
 		Example: dataGridExample,
 	}, {
 		ID: "table", Name: "Table",
-		Summary: "A table lays out a small set of rows in aligned columns. It grows to fit its rows and scrolls sideways when the columns are wider than the space. Use a data table when the user needs to sort, search or page.",
+		Summary: "A table lays out a small set of rows, at most 1,000, in aligned columns. It grows to fit its rows and scrolls sideways when the columns are wider than the space. Use a data table when the user needs to sort, search or page, or when there are more rows.",
 		Alt:     "A table of four invoices with Invoice, Customer, Status and Amount columns, the amounts right-aligned",
 		API:     []string{"NewTable", "TableOptions", "TableColumn", "UI.AddTable", "Table"},
 		Example: tableExample,

@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:57:19Z"
     },
     "fm-description": {
-      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
-      "targetHash": "69b70bde84e20f19bcdd7f6cd4cafb0c64ce0685ca96132abf024a68181ec49f",
-      "machineHash": "69b70bde84e20f19bcdd7f6cd4cafb0c64ce0685ca96132abf024a68181ec49f",
-      "machineText": "종횡비 상자는 너비에 비례하도록 높이를 유지하므로 동영상이나 그림이 어떤 크기에서도 형태를 유지합니다. 자식 요소는 상자를 가득 채웁니다.",
+      "sourceHash": "e11b7700ba969be6fc4038bdaab793b16b19aa41689d1fe047eb80fd1bc9ce7a",
+      "targetHash": "43fd6d230bf715c8683d066fb3408fd0f9f5d3373d150f628811bc658c01e436",
+      "machineHash": "43fd6d230bf715c8683d066fb3408fd0f9f5d3373d150f628811bc658c01e436",
+      "machineText": "종횡비 상자는 높이를 너비에 비례하게 유지하므로 동영상이나 이미지가 어떤 크기에서도 형태를 유지합니다. 자식 요소가 .Fill()을 사용하면 상자를 가득 채웁니다.",
       "status": "machine-translated",
       "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:57:19Z"
+      "updatedAt": "2026-12-22T09:25:42Z"
     },
     "fm-title": {
       "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",

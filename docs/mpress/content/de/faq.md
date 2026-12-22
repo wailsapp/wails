@@ -187,7 +187,7 @@ Probieren Sie diese üblichen Lösungen in der angegebenen Reihenfolge:
 
 1. `go mod tidy`
 2. `cd frontend && npm install` (eine fehlende `node_modules` ist die häufigste Ursache)
-3. Aktualisieren Sie die CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. Aktualisieren Sie die CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. Prüfen Sie unter Linux mit `wails3 doctor`, ob GTK-/WebKit-Pakete fehlen
 
 ### Meine Bindings fehlen oder sind veraltet

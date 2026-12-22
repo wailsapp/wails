@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:13:49Z"
     },
     "b0028-heading-01": {
-      "sourceHash": "a1f86a8e3ef95b48b9cce313315caa67e1059fc72591156a44e9150267282079",
-      "targetHash": "5b828508a6626659bc3a80283844b63cd5eaa7893e83f0db5e9fa70acc0216ba",
-      "machineHash": "5b828508a6626659bc3a80283844b63cd5eaa7893e83f0db5e9fa70acc0216ba",
-      "machineText": "![一個顯示 07:30 的時間欄位，包含小時與分鐘區段；下方顯示「鬧鐘設於 07:30」](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![一個顯示 07:30 的時間欄位，包含小時與分鐘區段；下方顯示「鬧鐘設於 07:30」](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
+      "sourceHash": "a212c754a52c971be0eff34ca2df3679f4e94c207ea2dac80dc32c235a7d43f3",
+      "targetHash": "24a5df351c3d13db950c3318f5a45e69521c648bb57f5712bad542ad8965f151",
+      "machineHash": "24a5df351c3d13db950c3318f5a45e69521c648bb57f5712bad542ad8965f151",
+      "machineText": "![一個顯示07:30的時間欄位，位於「鬧鐘設定於07:30」這行文字的上方](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![一個顯示07:30的時間欄位，位於「鬧鐘設定於07:30」這行文字的上方](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
       "status": "machine-translated",
-      "sourcePreview": "![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/asse…",
+      "sourcePreview": "![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-d…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:49Z"
+      "updatedAt": "2026-12-22T09:25:59Z"
     },
     "b0029-text-01": {
       "sourceHash": "9b37efb3b47b9959a3c9035e96364a69d80190bbdae68a251af7c9a3ce1aa5d0",

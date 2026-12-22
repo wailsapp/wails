@@ -1,6 +1,6 @@
 ---
 title: "Video"
-description: "Video memutar file, stream, atau alamat YouTube melalui framework media platform dan menggambar frame-nya pada GPU bersama bagian jendela lainnya, dengan kontrol untuk pemutaran, lini masa, waktu, suara, dan layar penuh."
+description: "Video memutar berkas, stream, atau alamat YouTube melalui kerangka kerja media platform dan menggambar frame-nya di GPU bersama bagian jendela lainnya, dengan kontrol untuk pemutaran, lini masa, waktu, dan suara. Pemutar bawaan tersedia untuk macOS dan Linux, yang memerlukan GStreamer; pemutar ini tidak tersedia di Windows maupun iOS. Alamat YouTube memerlukan yt-dlp. Tombol layar penuh bukan salah satu kontrol default dan memerlukan callback Fullscreen agar berfungsi."
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

@@ -73,7 +73,7 @@ wails3 version
 Jika `wails3` mencetak sesuatu yang tidak semestinya, `wails3` versi lama mungkin berada sebelum versi baru di `PATH` Anda. `which -a wails3` (`where.exe wails3` di PowerShell) menampilkan setiap salinan sesuai urutan percobaannya.
 
 @note{type="tip" title="Di mesin virtual tanpa GPU"}
-Jalankan `export WAILS_FLUIDUI_SOFTWARE=1` di setiap terminal yang Anda gunakan. Jika tidak, aplikasi akan berhenti dan menjelaskan penyebabnya. Di PowerShell, perintahnya adalah `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
+Di Windows atau Linux, jalankan `export WAILS_FLUIDUI_SOFTWARE=1` di setiap terminal yang Anda gunakan; jika tidak, aplikasi akan berhenti dan memberi tahu alasannya. Di PowerShell, perintahnya adalah `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
 
 @end
 
@@ -720,7 +720,7 @@ wails3 build
 wails3 package
 ```
 
-`wails3 build` menempatkan aplikasi di `bin/`, dan aplikasi tersebut tidak memerlukan berkas lain. `wails3 package` menambahkan artefak yang Anda serahkan kepada orang lain: `.dmg` di macOS, penginstal di Windows jika NSIS terpasang, serta paket `.deb`, `.rpm`, Arch, dan AppImage di Linux, semuanya di `bin/`. Perintah ini membuat artefak yang dicantumkan oleh `wails.yaml` di bawah `formats`, dan melewati artefak yang tidak dapat dibuat oleh komputer ini dengan menyertakan alasannya.
+`wails3 build` menempatkan aplikasi di `bin/`, dan aplikasi tersebut tidak memerlukan berkas lain. `wails3 package` menambahkan hasil yang Anda serahkan kepada orang lain: `.dmg` di macOS; penginstal di Windows yang tidak memerlukan perangkat lunak lain untuk diinstal; serta paket `.deb`, `.rpm`, Arch, dan AppImage di Linux. Semuanya berada di `bin/`. Perintah ini membuat hasil yang dicantumkan oleh `wails.yaml` di bawah `formats` dan melewati hasil yang tidak dapat dibuat oleh komputer ini, beserta alasannya.
 
 Buka aplikasi yang telah dipaketkan dari pengelola berkas Anda, tambahkan catatan, tutup aplikasi, lalu buka kembali.
 
@@ -735,11 +735,11 @@ Buka aplikasi yang telah dipaketkan dari pengelola berkas Anda, tambahkan catata
 | `no required module provides package` atau `missing go.sum entry` untuk `pkg/data` | Jalankan `go mod tidy` di dalam proyek. Baris `go get` yang disarankan Go bukan yang Anda perlukan di sini |
 | Aplikasi langsung terbuka lalu tertutup di Android Emulator, dan log-nya menampilkan `hardware GPU required` | Emulator melakukan rendering menggunakan perangkat lunak. Jalankan dengan GPU komputer Anda: `emulator -avd <name> -gpu host` |
 | `requires an Android NDK` dari `wails3 run` | Instal NDK seperti yang ditunjukkan di [Ponsel dan tablet](/experimental/fluidui/mobile/#android-tools), lalu atur `ANDROID_HOME` |
-| Aplikasi menolak untuk dimulai dan menyebutkan rendering | Komputer ini tidak memiliki GPU yang dapat digunakan toolkit. Tetapkan `WAILS_FLUIDUI_SOFTWARE=1` untuk menjalankannya sekali |
+| Aplikasi menolak untuk dimulai dan menyebutkan rendering | Komputer ini tidak memiliki GPU yang dapat digunakan oleh toolkit. Di Windows atau Linux, tetapkan `WAILS_FLUIDUI_SOFTWARE=1` untuk menjalankannya sekali; macOS memerlukan GPU |
 
 ## Langkah selanjutnya
 
-- Jalankan `wails3 docs` untuk membaca situs ini di komputer Anda sendiri
+- Jalankan `wails3 docs` untuk membuka situs web dokumentasi di browser Anda
 - [Panduan Windows](/experimental/fluidui/windows/) membahas menu, dialog, dan baki sistem, yang sama seperti pada aplikasi Wails lainnya
 - Constructor, editor visualnya, membangun widget yang sama dengan seret dan lepas: jalankan `wails3 constructor`
 - [Beri tahu kami apa yang Anda temukan](https://github.com/wailsapp/wails/discussions/categories/experiments), termasuk bagian mana pun dalam tutorial ini yang membuat Anda harus menebak

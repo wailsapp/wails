@@ -73,7 +73,7 @@ wails3 version
 Se `wails3` exibir algo inesperado, talvez um `wails3` mais antigo apareça antes do novo em seu `PATH`; `which -a wails3` (`where.exe wails3` no PowerShell) mostra todas as cópias na ordem em que são testadas.
 
 @note{type="tip" title="Em uma máquina virtual sem GPU"}
-Execute `export WAILS_FLUIDUI_SOFTWARE=1` em cada terminal que usar; caso contrário, o aplicativo será interrompido e informará o motivo. No PowerShell, use `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
+No Windows ou Linux, execute `export WAILS_FLUIDUI_SOFTWARE=1` em todos os terminais que você usar; caso contrário, o aplicativo será interrompido e informará o motivo. No PowerShell, use `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
 
 @end
 
@@ -720,7 +720,7 @@ wails3 build
 wails3 package
 ```
 
-`wails3 build` coloca o aplicativo em `bin/`, sem precisar de nenhum outro arquivo. `wails3 package` acrescenta o que você entrega a outra pessoa: um `.dmg` no macOS; um instalador no Windows, se o NSIS estiver instalado; e pacotes `.deb`, `.rpm`, Arch e AppImage no Linux, todos em `bin/`. Ele cria o que `wails.yaml` lista em `formats` e ignora, informando o motivo, tudo o que este computador não consegue criar.
+`wails3 build` coloca o aplicativo em `bin/`, sem precisar de nenhum outro arquivo. `wails3 package` adiciona o que você entrega a outra pessoa: um `.dmg` no macOS; um instalador no Windows, que não exige nenhuma outra instalação; e pacotes `.deb`, `.rpm`, Arch e AppImage no Linux, todos em `bin/`. Ele cria o que `wails.yaml` lista em `formats` e ignora, informando o motivo, qualquer item que não possa ser criado neste computador.
 
 Abra o aplicativo empacotado pelo gerenciador de arquivos, adicione uma nota, feche-o e abra-o novamente.
 
@@ -735,11 +735,11 @@ Abra o aplicativo empacotado pelo gerenciador de arquivos, adicione uma nota, fe
 | `no required module provides package` ou `missing go.sum entry` para `pkg/data` | Execute `go mod tidy` no projeto. A linha `go get` sugerida pelo Go não é o que você precisa aqui |
 | O aplicativo abre e fecha imediatamente no Emulador do Android, e o log exibe `hardware GPU required` | O emulador está renderizando por software. Inicie-o usando a GPU do seu computador: `emulator -avd <name> -gpu host` |
 | `requires an Android NDK` de `wails3 run` | Instale o NDK, conforme mostrado em [Telefones e tablets](/experimental/fluidui/mobile/#android-tools), e defina `ANDROID_HOME` |
-| O aplicativo se recusa a iniciar e menciona a renderização | Este computador não tem uma GPU que o toolkit possa usar. Defina `WAILS_FLUIDUI_SOFTWARE=1` para executá-lo uma vez |
+| O aplicativo se recusa a iniciar e menciona a renderização | Este computador não tem uma GPU que o toolkit possa usar. No Windows ou Linux, defina `WAILS_FLUIDUI_SOFTWARE=1` para executá-lo uma vez; o macOS requer uma GPU |
 
 ## Próximas etapas
 
-- Execute `wails3 docs` para ler este site no seu próprio computador
+- Execute `wails3 docs` para abrir o site da documentação no navegador
 - O [guia do Windows](/experimental/fluidui/windows/) aborda menus, caixas de diálogo e a bandeja do sistema, que funcionam da mesma forma que em qualquer aplicativo Wails
 - O Constructor, o editor visual, cria os mesmos widgets por meio de arrastar e soltar: execute `wails3 constructor`
 - [Conte-nos o que você encontrou](https://github.com/wailsapp/wails/discussions/categories/experiments), inclusive qualquer ponto em que este tutorial tenha deixado você na dúvida

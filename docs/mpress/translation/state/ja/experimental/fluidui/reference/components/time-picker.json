@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:32:26Z"
     },
     "fm-description": {
-      "sourceHash": "38cde7782becd2928b9ed0046f618237e67dea853bbff445ac5342dbe7792621",
-      "targetHash": "827701847129f4507b6a157ba41ff806b6fd03d9fc2bdeb4e268b532a3493a23",
-      "machineHash": "827701847129f4507b6a157ba41ff806b6fd03d9fc2bdeb4e268b532a3493a23",
-      "machineText": "時刻ピッカーでは、矢印キーまたは文字入力を使って、時刻をフィールドごとに編集できます。精度は時、分、秒のいずれかに設定できます。",
+      "sourceHash": "a51b721229073f819189ea09b2f1d2e15525bce413ee7162ee1c2d30e55ceda4",
+      "targetHash": "f14d65b7d85e01375d57fe0b2707fcb56e7e01a160886126190b4c5263d56f6b",
+      "machineHash": "f14d65b7d85e01375d57fe0b2707fcb56e7e01a160886126190b4c5263d56f6b",
+      "machineText": "タイムピッカーでは、1つのテキストフィールドに時刻を入力するか、上矢印キーと下矢印キーを使って時刻を編集できます。精度は時、分、秒のいずれかに設定できます。",
       "status": "machine-translated",
-      "sourcePreview": "A time picker edits a time of day field by field, with the arrow keys or typing. Its precision can b…",
+      "sourcePreview": "A time picker edits a time of day in one text field, by typing or with the Up and Down arrow keys. I…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:32:26Z"
+      "updatedAt": "2026-12-22T09:26:41Z"
     },
     "fm-title": {
       "sourceHash": "f1da28ad2044d469fdb37ea6a146cf3ee8b15a6e22e812432b7c175cde60f6b5",
@@ -211,28 +211,28 @@
       "updatedAt": "2026-12-21T22:32:26Z"
     },
     "h0001-text-001": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "4584c4d36b5735d6026754666872f59e35423f34462e5660c0981b7f35361fc3",
-      "machineHash": "4584c4d36b5735d6026754666872f59e35423f34462e5660c0981b7f35361fc3",
-      "machineText": "時と分のセグメントで 07:30 を表示する時刻フィールド。その下に「アラーム時刻 07:30」と表示されています",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "74d82b557e8928b08cf3d6dbc79517e24464c8b1e2b898eae217f155047aa508",
+      "machineHash": "74d82b557e8928b08cf3d6dbc79517e24464c8b1e2b898eae217f155047aa508",
+      "machineText": "07:30 と表示された時刻フィールド。その下の行に「アラーム時刻 07:30」と表示されています",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:32:26Z"
+      "updatedAt": "2026-12-22T09:26:41Z"
     },
     "h0001-text-002": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "4584c4d36b5735d6026754666872f59e35423f34462e5660c0981b7f35361fc3",
-      "machineHash": "4584c4d36b5735d6026754666872f59e35423f34462e5660c0981b7f35361fc3",
-      "machineText": "時と分のセグメントで 07:30 を表示する時刻フィールド。その下に「アラーム時刻 07:30」と表示されています",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "74d82b557e8928b08cf3d6dbc79517e24464c8b1e2b898eae217f155047aa508",
+      "machineHash": "74d82b557e8928b08cf3d6dbc79517e24464c8b1e2b898eae217f155047aa508",
+      "machineText": "07:30 と表示された時刻フィールド。その下の行に「アラーム時刻 07:30」と表示されています",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:32:26Z"
+      "updatedAt": "2026-12-22T09:26:41Z"
     }
   }
 }

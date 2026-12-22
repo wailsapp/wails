@@ -403,16 +403,16 @@
       "updatedAt": "2026-10-31T23:20:47Z"
     },
     "b0033-text-01": {
-      "sourceHash": "5b91d3d924ff83f196e827bfa11bcbfe4eb52391947a2195d0de70337f5a9794",
-      "targetHash": "50387b273ed755d3b25c073ab6538f3c395354ddc8d7b41a1b0b7c535a193e17",
-      "machineHash": "50387b273ed755d3b25c073ab6538f3c395354ddc8d7b41a1b0b7c535a193e17",
-      "machineText": "Les charges utiles IPA et les archives ZIP de notarisation macOS sont écrites en Go, tout en conservant les chemins des bundles, les autorisations d’exécution et les liens symboliques relatifs. Aucune de ces opérations ne nécessite d’exécutable `zip` ou `ditto` externe. Ces archives contiennent les fichiers de l’application, et non les métadonnées du Finder ni les fourches de ressources ; la signature macOS supprime déjà ces métadonnées, car elles invalident les bundles signés.",
+      "sourceHash": "5db0721b04258034a55c2c15ea7d95e9beee7a878b59eb4b588f38a880bf4fd9",
+      "targetHash": "3eadb267bba0d057088f44feb5466a80320619c542d56567065378434c033048",
+      "machineHash": "3eadb267bba0d057088f44feb5466a80320619c542d56567065378434c033048",
+      "machineText": "Les charges utiles IPA et les archives ZIP de notarisation macOS sont créées en Go, tout en conservant les chemins des bundles, les autorisations d’exécution et les liens symboliques relatifs. Aucune de ces opérations ne nécessite d’exécutable `zip` ou `ditto` externe. Ces archives contiennent les fichiers de l’application, et non les métadonnées du Finder ni les fourches de ressources ; la signature macOS supprime déjà ces métadonnées, car elles invalident les bundles signés.",
       "status": "machine-translated",
-      "sourcePreview": "IPA payloads and macOS notarization ZIPs are written in Go, retaining bundle paths, executable permi…",
+      "sourcePreview": "IPA payloads and macOS notarisation ZIPs are written in Go, retaining bundle paths, executable permi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:53Z"
+      "updatedAt": "2026-12-22T09:27:11Z"
     },
     "b0034-cell-01": {
       "sourceHash": "b2439bcb8dee14b685f137f294b0e0cb62f5aadf45143ce01d79777d435a93b4",
@@ -547,7 +547,7 @@
       "updatedAt": "2026-10-31T23:20:47Z"
     },
     "b0045-cell-01": {
-      "sourceHash": "3c2def42226b4d09ba4e03d68cd26d8bc6613358e2d5d0e06784c1c73405cca9",
+      "sourceHash": "2161a1200c6f500232274bd9f8f48c935cabed802671af41559f3de8c204058c",
       "targetHash": "d55f7fb3ff16cef41c1cbbcf006148ee9a96ca9fefb26b23353c1f4f0aa8f8ad",
       "machineHash": "d55f7fb3ff16cef41c1cbbcf006148ee9a96ca9fefb26b23353c1f4f0aa8f8ad",
       "machineText": "Signature en Go avec une identité RSA PKCS#12 exportée, ou signature ad hoc ; les identités du trousseau continuent d’utiliser les outils macOS. La notarisation par clé d’API et l’agrafage du ticket s’exécutent en Go.",
@@ -556,7 +556,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:53Z"
+      "updatedAt": "2026-12-22T09:27:11Z"
     },
     "b0046-cell-01": {
       "sourceHash": "f1d4c9e8cefe70483cc6ab160c5ac51f2ef8a87b5fae3dea9e52bd42f04f7939",
@@ -655,16 +655,16 @@
       "updatedAt": "2026-11-01T04:33:53Z"
     },
     "b0054-text-01": {
-      "sourceHash": "7859d241e4f12cfb9537ee267ac380eedbebfbf3e97491484d718e392847c406",
-      "targetHash": "7cd31dbf678076583fa7cf0f132a06bb68d7a2947fe2e70b92674a6720f96cbf",
-      "machineHash": "7cd31dbf678076583fa7cf0f132a06bb68d7a2947fe2e70b92674a6720f96cbf",
-      "machineText": "Pour la notarisation, une identité Developer ID exportée nécessite également un service `darwin.signing.timestamp_server` RFC 3161 compatible. Le vérificateur partagé accepte les profils d’horodatage SHA-2 qu’il prend en charge et rejette les anciens algorithmes non pris en charge. Une signature ad hoc ne peut pas être notariée. La validation native du format du certificat est distincte de la confiance réelle accordée au Developer ID et de l’acceptation d’une soumission par Apple.",
+      "sourceHash": "bb04f597e91bb0210f5e9828d4162c1abda6e546d08360e0adaf9668a7f683cf",
+      "targetHash": "403f8140a7a18e5fd0bb9a8c83814c5676cbfaffb0f366ec7179647644cbdc1d",
+      "machineHash": "403f8140a7a18e5fd0bb9a8c83814c5676cbfaffb0f366ec7179647644cbdc1d",
+      "machineText": "Pour la notarisation, une identité Developer ID exportée nécessite également un service d’horodatage RFC 3161 `darwin.signing.timestamp_server` compatible. Le vérificateur partagé accepte les profils d’horodatage SHA-2 pris en charge et rejette les anciens algorithmes non pris en charge. Une signature ad hoc ne peut pas être notariée. La validation du format natif du certificat est distincte de la confiance réellement accordée au Developer ID et de l’acceptation d’une soumission par Apple.",
       "status": "machine-translated",
-      "sourcePreview": "For notarization, an exported Developer ID identity also needs a compatible RFC 3161 `darwin.signing…",
+      "sourcePreview": "For notarisation, an exported Developer ID identity also needs a compatible RFC 3161 `darwin.signing…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:53Z"
+      "updatedAt": "2026-12-22T09:27:11Z"
     },
     "b0055-text-01": {
       "sourceHash": "4a78320bd224d2b2570cc9153ecacc53611951d63c9f2e701a5536df88bbbc61",
@@ -751,16 +751,16 @@
       "updatedAt": "2026-10-31T23:20:47Z"
     },
     "b0062-text-01": {
-      "sourceHash": "2067fa204b9397bee5099b7360e9a13b515629e0cc9614d0c6116bb81075a722",
-      "targetHash": "6b23c0d6f227a0f328462aea973022497a532a047897f7c783fc5d5dc07f6d4e",
-      "machineHash": "6b23c0d6f227a0f328462aea973022497a532a047897f7c783fc5d5dc07f6d4e",
-      "machineText": "La signature DEB, RPM et Arch peut utiliser des clés privées OpenPGP exportées, au format ASCII armor ou binaire, sur tout hôte de bureau pris en charge, sans GnuPG, `dpkg-sig` ni `rpmsign`. Configurez `linux.signing.certificate` avec le fichier de clé et `credential` avec le nom de la variable d’environnement contenant sa phrase secrète. DEB et RPM incorporent les signatures ; Arch publie une signature détachée. Les clés privées sont lues uniquement lors de l’étape de signature et ne sont copiées ni dans les ressources du paquet ni dans les artefacts de cache réutilisables.",
+      "sourceHash": "11162317f1d6a49cf3080431f3c496ea844f95f66a70d2c3fed2a75326c45012",
+      "targetHash": "a4ee48a2e6d2fa25076d91e4ed17fcd18f647e98e72596692c95c3985a7baae2",
+      "machineHash": "a4ee48a2e6d2fa25076d91e4ed17fcd18f647e98e72596692c95c3985a7baae2",
+      "machineText": "La signature des paquets DEB, RPM et Arch peut utiliser des clés privées OpenPGP exportées, au format ASCII avec armure ou binaire, sur tout hôte de bureau pris en charge, sans GnuPG, `dpkg-sig` ni `rpmsign`. Configurez `linux.signing.certificate` avec le fichier de clé et `credential` avec le nom de la variable d’environnement contenant sa phrase secrète. Les paquets DEB et RPM incorporent les signatures ; Arch publie une signature détachée. Les clés privées sont lues uniquement lors de l’étape de signature et ne sont copiées ni dans les ressources du paquet ni dans les artefacts de cache réutilisables.",
       "status": "machine-translated",
-      "sourcePreview": "DEB, RPM and Arch signing can use exported armored or binary OpenPGP private keys on any supported d…",
+      "sourcePreview": "DEB, RPM and Arch signing can use exported armoured or binary OpenPGP private keys on any supported …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:53Z"
+      "updatedAt": "2026-12-22T09:27:11Z"
     },
     "b0063-text-01": {
       "sourceHash": "2f80154a413abfff21e5797fad57c9ca811472653f4957420dd32a9adb7f6b70",
@@ -775,16 +775,16 @@
       "updatedAt": "2026-11-01T04:33:53Z"
     },
     "b0064-text-01": {
-      "sourceHash": "0e09095d765b5190ee6aaf743e177eaa49d9dc1e50bc6877105cd3ce72771ed5",
-      "targetHash": "b388f2cef6a42f72eb479331f8348008083cac455a2895c18123b9b49839c84b",
-      "machineHash": "b388f2cef6a42f72eb479331f8348008083cac455a2895c18123b9b49839c84b",
-      "machineText": "Pour créer un paquet Arch et une signature détachée, utilisez un fichier exporté contenant une clé privée PGP au format ASCII armor et, si nécessaire, indiquez le nom d’une variable d’environnement contenant la phrase secrète :",
+      "sourceHash": "b5d0668a9fe22f445d18c33b03c5add63ea31063ce7b00e025636a2f4f364bba",
+      "targetHash": "22321a293f4b5b813559e12fbd9acf481738c3db760138c963474951dc9200ce",
+      "machineHash": "22321a293f4b5b813559e12fbd9acf481738c3db760138c963474951dc9200ce",
+      "machineText": "Pour créer un paquet Arch et une signature détachée, utilisez un fichier de clé privée PGP exportée au format ASCII avec armure et indiquez éventuellement le nom d’une variable d’environnement contenant la phrase secrète :",
       "status": "machine-translated",
-      "sourcePreview": "To create an Arch package and detached signature, use an exported armored PGP private-key file and o…",
+      "sourcePreview": "To create an Arch package and detached signature, use an exported armoured PGP private-key file and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-31T23:20:47Z"
+      "updatedAt": "2026-12-22T09:27:11Z"
     },
     "b0065-text-01": {
       "sourceHash": "704f658453c7b1cad30561999877190bf0f77b24da12855554f62c32bf99da2b",
@@ -799,16 +799,16 @@
       "updatedAt": "2026-10-31T23:20:47Z"
     },
     "b0066-text-01": {
-      "sourceHash": "fec1eeffb57832e527f353a5b9c231c542373d97fb7e57c255b8f2d07d2e284f",
-      "targetHash": "7ed3e7a010c0f8568342bbd96eae3a49a10fe732c050788939574cc9fc2ac9db",
-      "machineHash": "7ed3e7a010c0f8568342bbd96eae3a49a10fe732c050788939574cc9fc2ac9db",
-      "machineText": "Les bundles d’application macOS incluent les programmes compagnons. Définissez `darwin.microphone_usage_description` pour ajouter le texte décrivant l’utilisation ainsi que, lorsqu’aucun fichier de droits personnalisé n’est fourni, le droit d’accès à l’entrée audio. Les sources plist et de droits personnalisées restent inchangées. Une identité RSA PKCS#12 exportée utilise la signature en Go sur tout hôte de bureau ; `identity: \"-\"` sélectionne la signature ad hoc portable. Les identités du trousseau continuent d’utiliser `codesign` sous macOS. L’agrafage du ticket s’exécute en Go. La soumission pour notarisation peut utiliser un profil de trousseau notarial macOS existant ou les identifiants d’API d’équipe App Store Connect :",
+      "sourceHash": "d89871bb479b650836e60deb8c2006e4e641279cfcd8449e7c6f4bf78580cd1d",
+      "targetHash": "7a642e6d34fe2979e7c20a680739fbabe30c349944c37efe3b02de93c950a149",
+      "machineHash": "7a642e6d34fe2979e7c20a680739fbabe30c349944c37efe3b02de93c950a149",
+      "machineText": "Les bundles d’applications macOS incluent les programmes auxiliaires. Définissez `darwin.microphone_usage_description` pour ajouter le texte d’utilisation et, lorsqu’aucun fichier de droits personnalisé n’est fourni, le droit d’accès à l’entrée audio. Les sources plist et de droits personnalisées restent inchangées. Une identité RSA PKCS#12 exportée utilise la signature en Go sur chaque hôte de bureau ; `identity: \"-\"` sélectionne la signature ad hoc portable. Les identités du trousseau continuent d’utiliser `codesign` sous macOS. L’agrafage du ticket s’exécute en Go. La soumission pour notarisation peut utiliser soit un profil de trousseau notarial macOS existant, soit les identifiants d’API d’équipe App Store Connect :",
       "status": "machine-translated",
       "sourcePreview": "macOS app bundles include companion programs. Set `darwin.microphone_usage_description` to add the u…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:53Z"
+      "updatedAt": "2026-12-22T09:27:11Z"
     },
     "b0067-text-01": {
       "sourceHash": "2b268b7d83a26619d8dbe9a168e6bc70672680d8660a75c40391cf6f240821c3",
@@ -823,16 +823,16 @@
       "updatedAt": "2026-11-01T04:33:53Z"
     },
     "b0068-text-01": {
-      "sourceHash": "ec3c1d7db13ffbd40600d8f27e569f1a57f4f9c7b5e7ff977edd9b489501c666",
-      "targetHash": "e85514bd8f1bf0e307be1d83e8d22635c4f3c90744007eca08733267a45919cc",
-      "machineHash": "e85514bd8f1bf0e307be1d83e8d22635c4f3c90744007eca08733267a45919cc",
-      "machineText": "La signature portable par certificat prend en charge les identités RSA dans des fichiers PKCS#12 utilisant AES/PBKDF2 ou l’ancien chiffrement 3DES. Les exportations chiffrées avec RC2 doivent être réexportées avec un algorithme de chiffrement pris en charge. Les signatures portables notariées nécessitent un service d’horodatage RFC 3161 SHA-2 explicite ; le vérificateur Go rejette les anciennes signatures d’horodatage SHA-1. Le service de tickets suit le protocole observé d’Apple et épingle Apple Root G3 ; Gatekeeper reste l’autorité en matière de confiance pour la distribution et de révocation.",
+      "sourceHash": "7efe0af426a3f3d17ee60d50919d63a7ecb1c63d378e839153a405c274aeba86",
+      "targetHash": "24689829a65751c769b964c66a9f2f6bce1d154c006642ee7173d38400a1170f",
+      "machineHash": "24689829a65751c769b964c66a9f2f6bce1d154c006642ee7173d38400a1170f",
+      "machineText": "La signature portable par certificat prend en charge les identités RSA contenues dans des fichiers PKCS#12 chiffrés avec AES/PBKDF2 ou l’ancien algorithme 3DES. Les exportations chiffrées avec RC2 doivent être réexportées avec un algorithme de chiffrement pris en charge. Les signatures portables notariées nécessitent un service d’horodatage RFC 3161 SHA-2 explicite ; le vérificateur Go rejette les signatures d’horodatage utilisant l’ancien algorithme SHA-1. Le service de tickets suit le protocole observé d’Apple et épingle Apple Root G3 ; Gatekeeper reste l’autorité compétente en matière de confiance pour la distribution et de révocation.",
       "status": "machine-translated",
       "sourcePreview": "Portable certificate signing supports RSA identities in AES/PBKDF2 or legacy 3DES PKCS#12 files. RC2…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:53Z"
+      "updatedAt": "2026-12-22T09:27:11Z"
     },
     "b0069-text-01": {
       "sourceHash": "2a1e4d142d34e5ab0e0ff1a5965215d7cb7bc79c96e64f04a7941871eac592f4",

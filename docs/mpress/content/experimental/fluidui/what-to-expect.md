@@ -81,8 +81,9 @@ and goes on building with them: Build, Package, Run and the Deploy page all stil
 nothing moves a project without being asked. Those files do not update themselves, so if a
 task behaves differently from this guide, compare them with `wails3 init`'s from before.
 
-`wails3 migrate` does not yet carry such a project across: it treats the native Taskfile as
-customised, and tells you to keep it. To move one by hand, make a new project with `wails3
-init`, then copy in your `main.go`, `views/` and pictures, and your name and version.
+`wails3 migrate`, which is there only when `WAILS_EXP_USE_WAKE=1` is set, does not yet carry
+such a project across: it treats the native Taskfile as customised, and tells you to keep it.
+To move one by hand, make a new project with `wails3 init`, then copy in your `main.go`,
+`views/` and pictures, and your name and version.
 
 Next: [Backgrounds](/experimental/fluidui/backgrounds/).

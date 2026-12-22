@@ -43,16 +43,16 @@
       "updatedAt": "2026-10-26T00:55:42Z"
     },
     "b0003-heading-01": {
-      "sourceHash": "b890073369bf78bcd7b48b8ee10fcc97d2cb821d7cde464bc738963f89a38fb9",
+      "sourceHash": "151e424c8d5852b488eb760ba228be9d90611cf73a83fe99dac56fdbc0f3316e",
       "targetHash": "686d2fd3af55a26f39f484c456d2ea33a5912fc161975495f7571cb10552664b",
       "machineHash": "686d2fd3af55a26f39f484c456d2ea33a5912fc161975495f7571cb10552664b",
       "machineText": "チュートリアルを選ぶ",
       "status": "machine-translated",
-      "sourcePreview": "Choose a Tutorial",
+      "sourcePreview": "Choose a tutorial",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:42Z"
+      "updatedAt": "2026-12-22T09:28:14Z"
     },
     "b0004-text-01": {
       "sourceHash": "33e7c189c9ae0c519bcb795c6d8c81c5668a2a2a43bcb2f6e04df8f1b99e02c9",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-10-26T00:55:42Z"
     },
     "b0020-heading-01": {
-      "sourceHash": "fc74d619e575a0c09150578fdd93f597471579bb6fc8944b9bc49ab7915e18d0",
-      "targetHash": "64f8801ce52e6cb96b02552e813f7c988ec621c81348ef562e20b1c8c5620488",
-      "machineHash": "64f8801ce52e6cb96b02552e813f7c988ec621c81348ef562e20b1c8c5620488",
-      "machineText": "QR コードサービス",
+      "sourceHash": "c9c73f89e904a12fdbd2cc4979528cb92e75435813996b84168b0bc874a642c5",
+      "targetHash": "33506c25c8aba2f40bcbfe5be50885da78cbad52f069bca3226ed62d31823b0e",
+      "machineHash": "33506c25c8aba2f40bcbfe5be50885da78cbad52f069bca3226ed62d31823b0e",
+      "machineText": "QRコードサービス",
       "status": "machine-translated",
-      "sourcePreview": "QR Code Service",
+      "sourcePreview": "QR code service",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:42Z"
+      "updatedAt": "2026-12-22T09:28:14Z"
     },
     "b0021-text-01": {
       "sourceHash": "1210e44b556496d6ca36d2858c6bf1fb65da764aae438694002519f689150a6e",
@@ -271,16 +271,16 @@
       "updatedAt": "2026-10-26T00:55:42Z"
     },
     "b0022-text-01": {
-      "sourceHash": "a40d43e3dee12461e162f15eac7d463e40eeb40d19ea4a37b0a1676df5df2fb1",
-      "targetHash": "fe27ee831d0bcac5a3b290f672cbc0da1da5fb18aea917e6e84839c0abe7efcb",
-      "machineHash": "fe27ee831d0bcac5a3b290f672cbc0da1da5fb18aea917e6e84839c0abe7efcb",
-      "machineText": "QR コードジェネレーターを構築しながら、Wails サービスの基礎を学びます。このチュートリアルでは、アプリケーションロジックを再利用可能なサービスとして整理するためのコアコンセプトを紹介します。",
+      "sourceHash": "46281748dbdce661c1c8cfa20c00349e178f249633fb15b48c8285648dc25375",
+      "targetHash": "045bac100a337300cd2fbbc8a76681c16fe3ebd5ddced3ce1c0210b2914dc80e",
+      "machineHash": "045bac100a337300cd2fbbc8a76681c16fe3ebd5ddced3ce1c0210b2914dc80e",
+      "machineText": "QRコードジェネレーターを作成しながら、Wailsサービスの基礎を学びます。このチュートリアルでは、アプリケーションロジックを再利用可能なサービスとして整理するための中核的な概念を紹介します。",
       "status": "machine-translated",
       "sourcePreview": "Learn the fundamentals of Wails services by building a QR code generator. This tutorial introduces y…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:42Z"
+      "updatedAt": "2026-12-22T09:28:14Z"
     },
     "b0023-text-01": {
       "sourceHash": "e03ab1f0e062992b9ccf5daac55a89c3572257541fb7e013ff95973213b7fbab",
@@ -343,16 +343,16 @@
       "updatedAt": "2026-10-26T00:55:42Z"
     },
     "b0028-text-01": {
-      "sourceHash": "88f2a40f92ba599e2f689966403a1fd0917b7b202dcafb3bc523f6335f2ad89d",
-      "targetHash": "eec869bca0fd76f5c0253faa94fd8d0c5a268bcc649ab0962245ad7fed0b1d98",
-      "machineHash": "eec869bca0fd76f5c0253faa94fd8d0c5a268bcc649ab0962245ad7fed0b1d98",
-      "machineText": "保守性を高めるコード構成",
+      "sourceHash": "77bc18995551c215475347fb334d56f246542e8bdf6390204c2f6cca7f5dbf0d",
+      "targetHash": "524f8dfcada44374aca45f97a55c5d0966abd1a7fbf77e1a7ac7a1e12e341ec0",
+      "machineHash": "524f8dfcada44374aca45f97a55c5d0966abd1a7fbf77e1a7ac7a1e12e341ec0",
+      "machineText": "保守しやすいコードの構成",
       "status": "machine-translated",
-      "sourcePreview": "Organizing code for maintainability",
+      "sourcePreview": "Organising code for maintainability",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:42Z"
+      "updatedAt": "2026-12-22T09:28:14Z"
     },
     "b0029-text-01": {
       "sourceHash": "c75ca524caae3afcf0abb8acdb4d537da77f86e0d3cc4093bb829c02bf6d4395",
@@ -367,16 +367,16 @@
       "updatedAt": "2026-10-26T00:55:42Z"
     },
     "b0030-heading-01": {
-      "sourceHash": "1271e04b378be9c762fd564435abaed4af2ca64e9d33ff2ae4141bec3d1fe7d8",
-      "targetHash": "cb1fc4e6ecec4d66ea18327545b6305e55247cd4e220276e0fe65dea978e0819",
-      "machineHash": "cb1fc4e6ecec4d66ea18327545b6305e55247cd4e220276e0fe65dea978e0819",
-      "machineText": "TODO リスト",
+      "sourceHash": "d4739446b9f88ad74b5bdabe3950cb228ade639604dee9030a65ab9cb62660e3",
+      "targetHash": "30865c5fb7e428ed88ec3b07b39f1ec350e7012874a885f4daa5aac7fa07cd0c",
+      "machineHash": "30865c5fb7e428ed88ec3b07b39f1ec350e7012874a885f4daa5aac7fa07cd0c",
+      "machineText": "TODOリスト",
       "status": "machine-translated",
-      "sourcePreview": "TODO List",
+      "sourcePreview": "TODO list",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:42Z"
+      "updatedAt": "2026-12-22T09:28:14Z"
     },
     "b0031-text-01": {
       "sourceHash": "3732ee15574164790be071e8756ceee29bef82ee64cfd6240ec62e0d3ba80d9b",
@@ -631,16 +631,16 @@
       "updatedAt": "2026-10-26T00:55:42Z"
     },
     "b0052-heading-01": {
-      "sourceHash": "c2c94159b4e50441dcacd96d22303d133dee92eb41289df5c2cf5f97e11ca90f",
-      "targetHash": "2919238d815feb4c0a43152a140a867f801dd44e6edd95a6d39fbf820d449860",
-      "machineHash": "2919238d815feb4c0a43152a140a867f801dd44e6edd95a6d39fbf820d449860",
-      "machineText": "自己更新する Wails アプリ",
+      "sourceHash": "fed55c37bec1794d575da5ede9ccf71305dc61b9015c464a24e9e5eb748ef43f",
+      "targetHash": "5ff0ff45a48d1087ce2501bacd659bfdeb96c775e464aa738b08b991c486f642",
+      "machineHash": "5ff0ff45a48d1087ce2501bacd659bfdeb96c775e464aa738b08b991c486f642",
+      "machineText": "自己更新機能を備えたWailsアプリ",
       "status": "machine-translated",
-      "sourcePreview": "Self-Updating Wails App",
+      "sourcePreview": "Self-updating Wails app",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:42Z"
+      "updatedAt": "2026-12-22T09:28:14Z"
     },
     "b0053-text-01": {
       "sourceHash": "cc6b8a6e15bf0992d9dae6b5537ddf9ac940e8cd448c50cec8c7b628440a2a83",

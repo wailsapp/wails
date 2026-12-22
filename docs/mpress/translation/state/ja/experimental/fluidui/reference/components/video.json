@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:35:08Z"
     },
     "fm-description": {
-      "sourceHash": "94112664ea0641ab026cdd83299573dcb2219e38ffc957065401a7a405e31f3d",
-      "targetHash": "48f6ce64a75fd52621b23694c4ee352e8780103feb1823c6da91c14ccd0e5f3b",
-      "machineHash": "48f6ce64a75fd52621b23694c4ee352e8780103feb1823c6da91c14ccd0e5f3b",
-      "machineText": "動画は、プラットフォームのメディアフレームワークを介してファイル、ストリーム、または YouTube アドレスを再生し、再生、タイムライン、時刻、音声、全画面表示のコントロールの下で、ウィンドウの他の部分とともにフレームを GPU で描画します。",
+      "sourceHash": "c32ddd30f3303068ec0cf01c1d778f49190219c5405bcd9f1393a5ab72390cf9",
+      "targetHash": "d3bb97a586d3c8607d9b40ec24a2028ae11f8935aed8b613a78fd6f716ff32d0",
+      "machineHash": "d3bb97a586d3c8607d9b40ec24a2028ae11f8935aed8b613a78fd6f716ff32d0",
+      "machineText": "動画は、プラットフォームのメディアフレームワークを介してファイル、ストリーム、または YouTube アドレスを再生し、再生、タイムライン、時間、音声の各コントロールの下で、ウィンドウの他の部分とともに GPU 上にフレームを描画します。組み込みプレーヤーは macOS と Linux 向けで、Linux では GStreamer が必要です。Windows と iOS には組み込みプレーヤーはありません。YouTube アドレスには yt-dlp が必要です。全画面表示ボタンはデフォルトのコントロールには含まれておらず、動作させるには Fullscreen コールバックが必要です。",
       "status": "machine-translated",
       "sourcePreview": "A video plays a file, a stream or a YouTube address through the platform's media framework and draws…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:35:08Z"
+      "updatedAt": "2026-12-22T09:26:49Z"
     },
     "fm-title": {
       "sourceHash": "d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",

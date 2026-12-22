@@ -187,7 +187,7 @@ wails3 doctor
 
 1. `go mod tidy`
 2. `cd frontend && npm install`（最常见的原因是缺少 `node_modules`）
-3. 更新 CLI：`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. 更新 CLI：`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. 在 Linux 上，检查 `wails3 doctor` 是否报告缺少 GTK/WebKit 软件包
 
 ### 我的绑定缺失或已过期

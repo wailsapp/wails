@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:09:50Z"
     },
     "b0028-heading-01": {
-      "sourceHash": "a1f86a8e3ef95b48b9cce313315caa67e1059fc72591156a44e9150267282079",
-      "targetHash": "e26a2598dadaaddf95a89d087148e2389f6f095a23dede65fcd82589383e68f9",
-      "machineHash": "e26a2598dadaaddf95a89d087148e2389f6f095a23dede65fcd82589383e68f9",
-      "machineText": "![Ein Zeitfeld mit der Anzeige 07:30 und Segmenten für Stunden und Minuten, über der Zeile „Alarm um 07:30“](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![Ein Zeitfeld mit der Anzeige 07:30 und Segmenten für Stunden und Minuten, über der Zeile „Alarm um 07:30“](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
+      "sourceHash": "a212c754a52c971be0eff34ca2df3679f4e94c207ea2dac80dc32c235a7d43f3",
+      "targetHash": "224afb3c3d2d27495289eeea2ffdad0ecf52302dd54cbefdaa252a5db9cf480f",
+      "machineHash": "224afb3c3d2d27495289eeea2ffdad0ecf52302dd54cbefdaa252a5db9cf480f",
+      "machineText": "![Ein Zeitfeld mit der Anzeige 07:30 über der Zeile „Wecker um 07:30“](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![Ein Zeitfeld mit der Anzeige 07:30 über der Zeile „Wecker um 07:30“](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
       "status": "machine-translated",
-      "sourcePreview": "![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/asse…",
+      "sourcePreview": "![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-d…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:09:50Z"
+      "updatedAt": "2026-12-22T09:25:57Z"
     },
     "b0029-text-01": {
       "sourceHash": "9b37efb3b47b9959a3c9035e96364a69d80190bbdae68a251af7c9a3ce1aa5d0",

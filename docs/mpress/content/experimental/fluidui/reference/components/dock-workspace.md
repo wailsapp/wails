@@ -1,6 +1,6 @@
 ---
 title: "Dock workspace"
-description: "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drags tabs to join, split, float or hide them and the layout can be saved and restored. NewWorkspace is the one to use in an app: it wraps the layout model of NewDockWorkspace and mounts it with the skin's chrome."
+description: "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drags tabs to join, split or float them, can close panels, and the layout can be saved and restored. NewWorkspace is the one to use in an app: it wraps the layout model of NewDockWorkspace and mounts it with the skin's chrome."
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

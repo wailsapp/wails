@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T21:52:45Z"
     },
     "fm-description": {
-      "sourceHash": "2ce7c0726de1f33195c585ce2c2b8f758c4b66b85acf0ef5938493e9d3590556",
-      "targetHash": "04d1d43eb913fe1a85f17507972aae3e1be0b8b51af1f8f5d3cddf3a731a7e6c",
-      "machineHash": "04d1d43eb913fe1a85f17507972aae3e1be0b8b51af1f8f5d3cddf3a731a7e6c",
-      "machineText": "Dialog peringatan meminta pengguna mengonfirmasi tindakan yang tidak dapat dibatalkan. Dialog ini bersifat modal, mengabaikan klik di luarnya, dan menempatkan fokus pada Batal agar tombol Enter tidak pernah mengonfirmasi secara tidak sengaja.",
+      "sourceHash": "c17488141b44f1d3c597aed5b2eb283d0bacefb356561e4dac1998ebd748c9c1",
+      "targetHash": "8cf17e6858da9fac8a53a9bdb5ca7907c31e95a17072700b966d6a2c190c3113",
+      "machineHash": "8cf17e6858da9fac8a53a9bdb5ca7907c31e95a17072700b966d6a2c190c3113",
+      "machineText": "Dialog peringatan meminta pengguna mengonfirmasi tindakan yang tidak dapat dibatalkan. Dialog ini bersifat modal, mengabaikan klik di luar dialog, dan, jika CancelID menentukan tombol Batal, memindahkan fokus ke tombol tersebut agar tombol Enter tidak pernah mengonfirmasi secara tidak sengaja.",
       "status": "machine-translated",
       "sourcePreview": "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores c…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:45Z"
+      "updatedAt": "2026-12-22T09:25:22Z"
     },
     "fm-title": {
       "sourceHash": "247b86b1a288d080c9271da77473b716bd3129fd35cca0674f9816b9cecb4f61",

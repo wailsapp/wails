@@ -127,28 +127,28 @@
       "updatedAt": "2026-12-22T09:03:46Z"
     },
     "b0010-text-01": {
-      "sourceHash": "631f1584eb7ddb8905bbd63c974ba46f27963318ccc232a8bbde9a8485a93364",
-      "targetHash": "c432d97078340e4d01cb446c00766600cf30c435ac825573df229e20529bfef5",
-      "machineHash": "c432d97078340e4d01cb446c00766600cf30c435ac825573df229e20529bfef5",
-      "machineText": "Use versões da CLI e do framework que incluam este experimento. Atualizar somente a CLI não adiciona o backend a uma dependência antiga do framework no `go.mod` do seu aplicativo. Para experimentar a versão de desenvolvimento, execute estes comandos no diretório do aplicativo:",
+      "sourceHash": "9bdbc5517acdc6ddf138f1de8769c9ba9cf70913fe175828e0c3301bf3ebd629",
+      "targetHash": "689bcae1009cdbe81ee56e58a8d0db7eed9bfcaea6fa2c87cf2806b7ca18231a",
+      "machineHash": "689bcae1009cdbe81ee56e58a8d0db7eed9bfcaea6fa2c87cf2806b7ca18231a",
+      "machineText": "Use a versão v3.2.0 ou posterior tanto da CLI quanto do framework. Atualizar apenas a CLI não adiciona o backend a uma dependência mais antiga do framework no `go.mod` do seu aplicativo. Execute estes comandos no diretório do aplicativo:",
       "status": "machine-translated",
-      "sourcePreview": "Use a CLI and framework version that both include this experiment. Updating only the CLI does not ad…",
+      "sourcePreview": "Use v3.2.0 or later of both the CLI and the framework. Updating only the CLI does not add the backen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:03:46Z"
+      "updatedAt": "2026-12-22T09:26:46Z"
     },
     "b0011-text-01": {
-      "sourceHash": "96da1a737968a20bdefbacc477bee84f42d564a9cb3b4cb250b9f8704fa61de4",
-      "targetHash": "72e03fbdb747e1f376fe63dff4d74856c81adae4e3458c3bdb6b27bf848dec1b",
-      "machineHash": "72e03fbdb747e1f376fe63dff4d74856c81adae4e3458c3bdb6b27bf848dec1b",
-      "machineText": "Ambos os comandos acompanham a ramificação móvel `master`. Para compilações reproduzíveis, use o mesmo commit testado para a CLI e o framework. Siga o [guia de instalação](/getting-started/installation/) para configurar a cadeia de ferramentas Go e a CLI.",
+      "sourceHash": "b20a71f5c3c7f0d5c89bd7807712a8e866a6014ad619671444a2d6dcf45cd9e4",
+      "targetHash": "02ae2eba24a43dce70919d23d9fd7ac69c4952b532d63f8587eed59b27caf297",
+      "machineHash": "02ae2eba24a43dce70919d23d9fd7ac69c4952b532d63f8587eed59b27caf297",
+      "machineText": "As versões da CLI e do framework devem ser iguais. Siga o [guia de instalação](/getting-started/installation/) para configurar o conjunto de ferramentas do Go e a CLI.",
       "status": "machine-translated",
-      "sourcePreview": "Both commands track the moving `master` branch. For reproducible builds, use the same tested commit …",
+      "sourcePreview": "The CLI and framework versions must match. Follow the [installation guide](/getting-started/installa…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:03:46Z"
+      "updatedAt": "2026-12-22T09:26:46Z"
     },
     "b0012-text-01": {
       "sourceHash": "40e54739e4cf74ac3016cb2b2d673c1c7fae81339c81419846d6d20a7739c28a",

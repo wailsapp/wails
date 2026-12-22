@@ -73,7 +73,7 @@ wails3 version
 Wenn `wails3` etwas Unerwartetes ausgibt, steht möglicherweise ein älteres `wails3` in Ihrem `PATH` vor dem neuen. `which -a wails3` (in PowerShell `where.exe wails3`) zeigt alle Kopien in der Reihenfolge an, in der sie ausprobiert werden.
 
 @note{type="tip" title="In einer virtuellen Maschine ohne GPU"}
-Führen Sie `export WAILS_FLUIDUI_SOFTWARE=1` in jedem verwendeten Terminal aus. Andernfalls wird die Anwendung beendet und teilt Ihnen den Grund mit. In PowerShell lautet der Befehl `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
+Führe unter Windows oder Linux in jedem verwendeten Terminal `export WAILS_FLUIDUI_SOFTWARE=1` aus. Andernfalls wird die Anwendung beendet und gibt den Grund dafür an. In PowerShell lautet der Befehl `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
 
 @end
 
@@ -720,7 +720,7 @@ wails3 build
 wails3 package
 ```
 
-`wails3 build` legt die Anwendung in `bin/` ab; weitere Dateien benötigt sie nicht. `wails3 package` fügt die Artefakte hinzu, die du weitergibst: ein `.dmg` unter macOS, ein Installationsprogramm unter Windows, sofern NSIS installiert ist, sowie `.deb`-, `.rpm`-, Arch- und AppImage-Pakete unter Linux – alle in `bin/`. Es erstellt, was `wails.yaml` unter `formats` aufführt, und überspringt alles, was dieser Computer nicht erstellen kann, unter Angabe des Grundes.
+`wails3 build` legt die Anwendung in `bin/` ab; weitere Dateien sind nicht erforderlich. `wails3 package` fügt die weiterzugebenden Artefakte hinzu: unter macOS ein `.dmg`, unter Windows ein Installationsprogramm, das keine weitere installierte Software benötigt, und unter Linux Pakete für `.deb`, `.rpm`, Arch und AppImage. Alle befinden sich in `bin/`. Der Befehl erstellt die unter `formats` von `wails.yaml` aufgeführten Artefakte und überspringt alle, die auf diesem Computer nicht erstellt werden können, unter Angabe des Grundes.
 
 Öffne die paketierte Anwendung über deinen Dateimanager, füge eine Notiz hinzu, schließe die Anwendung und öffne sie erneut.
 
@@ -735,11 +735,11 @@ wails3 package
 | `no required module provides package` oder `missing go.sum entry` für `pkg/data` | Führe im Projekt `go mod tidy` aus. Die von Go vorgeschlagene `go get`-Zeile ist hier nicht die richtige Lösung |
 | Die Anwendung wird im Android-Emulator geöffnet und sofort wieder geschlossen. Im Protokoll steht `hardware GPU required` | Der Emulator rendert per Software. Starten Sie ihn mit der GPU Ihres Computers: `emulator -avd <name> -gpu host` |
 | `requires an Android NDK` aus `wails3 run` | Installiere das NDK wie unter [Smartphones und Tablets](/experimental/fluidui/mobile/#android-tools) beschrieben und setze `ANDROID_HOME` |
-| Die Anwendung verweigert den Start und erwähnt das Rendering | Dieser Computer besitzt keine GPU, die das Toolkit verwenden kann. Setze `WAILS_FLUIDUI_SOFTWARE=1`, um die Anwendung einmal auszuführen |
+| Die Anwendung verweigert den Start und erwähnt das Rendering | Dieser Computer verfügt über keine GPU, die das Toolkit verwenden kann. Setze unter Windows oder Linux `WAILS_FLUIDUI_SOFTWARE=1`, um die Anwendung einmal auszuführen; macOS benötigt eine GPU |
 
 ## Nächste Schritte
 
-- Führe `wails3 docs` aus, um diese Website auf deinem eigenen Computer zu lesen
+- Führe `wails3 docs` aus, um die Dokumentationswebsite im Browser zu öffnen
 - Der [Windows-Leitfaden](/experimental/fluidui/windows/) behandelt Menüs, Dialogfelder und den Infobereich. Diese funktionieren wie in jeder anderen Wails-Anwendung
 - Constructor, der visuelle Editor, erstellt dieselben Widgets per Drag-and-drop: Führe `wails3 constructor` aus
 - [Teile uns deine Erkenntnisse mit](https://github.com/wailsapp/wails/discussions/categories/experiments), auch an allen Stellen, an denen du in diesem Tutorial raten musstest

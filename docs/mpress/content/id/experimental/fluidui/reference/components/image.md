@@ -1,6 +1,6 @@
 ---
 title: "Gambar"
-description: "Gambar menampilkan bitmap atau SVG, baik dari memori maupun yang dimuat di latar belakang dari jalur atau URL. SVG digambar sebagai vektor pada ukuran apa pun dan memutar animasi CSS-nya satu kali. Fit menentukan cara gambar mengisi kotaknya, sedangkan Radius membulatkan sudutnya."
+description: "Gambar menampilkan bitmap atau SVG, baik dari memori maupun yang dimuat di latar belakang dari sebuah path atau URL data:image. Secara default, hanya berkas di dalam direktori kerja yang dapat dimuat dan tidak ada apa pun yang diunduh; UI.SetImageLoader mengubah perilaku tersebut. SVG dirender sebagai vektor pada ukuran apa pun dan menjalankan animasi CSS-nya satu kali. Fit menentukan cara gambar mengisi kotaknya, sedangkan Radius membulatkan sudut-sudutnya."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -17,7 +17,7 @@ Berikut adalah kode yang menggambar gambar di atas. Kode ini mengembalikan `Elem
 ```go
 func imageExample() fluidui.Element {
 	// Any image.Image becomes a Bitmap. fluidui.LoadBitmap reads one from a file, and
-	// ImageProps.Source loads one in the background by path or URL.
+	// ImageProps.Source loads one in the background by path or data:image URL.
 	canvas := image.NewRGBA(image.Rect(0, 0, 320, 180))
 	for y := range 180 {
 		for x := range 320 {

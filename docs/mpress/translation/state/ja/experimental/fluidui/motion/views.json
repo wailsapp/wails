@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:54:43Z"
     },
     "b0027-text-01": {
-      "sourceHash": "36ff36d7ed232a8f31e2b44a3cf8f3424d344e4516876a03e5035d4078547707",
-      "targetHash": "4726fdc9b3cfa7b767bd77c692ae85f5181f9d81e987fdc4f5b829ee7dada444",
-      "machineHash": "4726fdc9b3cfa7b767bd77c692ae85f5181f9d81e987fdc4f5b829ee7dada444",
-      "machineText": "Constructor のキャンバスではノードが静止状態で表示されるため、モーションが編集の妨げにならず、保存時にも `motion` キーが維持されます。Inspector の Style の下には、Enter と Exit を含む Motion セクションがあります。Play を使うと、ファイルを変更せずに両方をキャンバス上で表示できます。`wails3 shot` と `wails_view_shot` は、モーションの終了位置を示します。視差効果を抑える設定は、[Go の場合](/experimental/fluidui/motion/#reduced-motion)と同様に機能します。",
+      "sourceHash": "1683bbd63f2f5b8c529f078dc2dbefb10f19a8780f5ab1de951e0a96ab8e6d1e",
+      "targetHash": "cd7708a702f42fdc901ef47a1729d1701f1e107d7b5e1abbd1c609e27f19c082",
+      "machineHash": "cd7708a702f42fdc901ef47a1729d1701f1e107d7b5e1abbd1c609e27f19c082",
+      "machineText": "Constructor のキャンバスではノードが静止状態で表示されるため、モーションが編集の妨げになりません。また、保存時にも `motion` キーが維持されます。Inspector には Motion タブがあり、Enter と Exit を設定できます。Play を使用すると、ファイルを変更せずにキャンバス上で両方を確認できます。`wails3 shot` と `wails_view_shot` は、モーションの終了位置を示します。モーションの抑制は、[Go の場合](/experimental/fluidui/motion/#reduced-motion)と同様に機能します。",
       "status": "machine-translated",
       "sourcePreview": "Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:54:43Z"
+      "updatedAt": "2026-12-22T09:25:23Z"
     },
     "b0028-text-01": {
       "sourceHash": "6232af174acb47159350a967defda9c74663fcecd593bf949fe20a57013ae9c2",
@@ -355,16 +355,16 @@
       "updatedAt": "2026-12-21T21:54:43Z"
     },
     "b0029-text-01": {
-      "sourceHash": "959b782be03af98b10e0286a93575c216240ea8b4218c69875b50799e9ae4dc4",
-      "targetHash": "3f6616dea9968a4599e641a3b9531afa58e12b2c7e9659d186fbcfe0fe315e25",
-      "machineHash": "3f6616dea9968a4599e641a3b9531afa58e12b2c7e9659d186fbcfe0fe315e25",
-      "machineText": "テキストモーション、ワイプ、`WithWipe` としてのフィルター、バリアント、ドラッグ、タイムライン、パーティクル、ガラス、シェーダーは Go でのみ使用できます。`go-element` ノードを使えば、これらをどれでもビューに組み込めます。プロジェクトの `AGENTS.md` にあるビューガイドを参照してください。",
+      "sourceHash": "af6c0ef5de47ff97fd92116c1925086f8cae945a3b50aee88e03862d120f941e",
+      "targetHash": "f92e5a8589c05d9aeeb241f1072d3bca29051917474f5f4a155814f3bb926181",
+      "machineHash": "f92e5a8589c05d9aeeb241f1072d3bca29051917474f5f4a155814f3bb926181",
+      "machineText": "ビューでは、`blur` や `brightness` などのフィルターをアニメーション化でき、前述の `wipe` エフェクトも使用できます。一部の機能は Go でのみ利用できます。テキストモーション、`WithWipe`、バリアント、ドラッグ、タイムライン、パーティクル、ガラス、シェーダーが該当します。`go-element` ノードを使用すると、これらのどれでもビューに配置できます。プロジェクトの `AGENTS.md` にあるビューガイドを参照してください。",
       "status": "machine-translated",
-      "sourcePreview": "Some things are only in Go: text motion, wipes, filters as a `WithWipe`, variants, dragging, timelin…",
+      "sourcePreview": "Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:54:43Z"
+      "updatedAt": "2026-12-22T09:25:23Z"
     },
     "b0030-text-01": {
       "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",

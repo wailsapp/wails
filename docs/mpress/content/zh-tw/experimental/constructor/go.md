@@ -166,14 +166,17 @@ Inspector 中的**資料列索引鍵**可從結構欄位中選擇。Constructor 
 
 ### 在應用程式啟動時載入資料
 
-在頁面上按一下滑鼠右鍵，然後選擇**載入時…**。這會將一個方法新增至檢視的型別：
+在頁面上按一下滑鼠右鍵，然後選擇**載入時…**。這會在檢視的型別中新增一個空白方法：
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+填入要載入的內容，例如
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`。
 
 檢視第一次開啟時，它會在 UI 執行緒之外執行一次。儲存而重新載入檢視時不會再次執行，關閉後重新開啟視窗也不會。你也可以在`LoadView`之前於`main.go`中執行，Settings 正是以此方式呼叫`preferences.Open()`。
 

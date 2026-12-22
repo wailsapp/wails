@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:01:40Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "bf8041e51eca42e82f26a0d77aff93ddb66946d259939ff56648b6bf7c8b2dbd",
-      "machineHash": "bf8041e51eca42e82f26a0d77aff93ddb66946d259939ff56648b6bf7c8b2dbd",
-      "machineText": "Um espaço de trabalho com painéis acopláveis é uma organização no estilo de uma IDE, com painéis em grupos de abas e divisões, na qual o usuário arrasta abas para agrupá-las, dividi-las, torná-las flutuantes ou ocultá-las, e o layout pode ser salvo e restaurado. NewWorkspace é a opção a ser usada em um aplicativo: ele encapsula o modelo de layout de NewDockWorkspace e o monta com os elementos visuais do tema.",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "088623d22dcbb286cf238efc8d290cf34c3482a04620f6596956f88049c1d668",
+      "machineHash": "088623d22dcbb286cf238efc8d290cf34c3482a04620f6596956f88049c1d668",
+      "machineText": "Um espaço de trabalho com encaixe é uma organização de painéis no estilo de uma IDE, dispostos em grupos de abas e divisões, na qual o usuário arrasta abas para agrupá-las, dividi-las ou torná-las flutuantes, pode fechar painéis e pode salvar e restaurar o layout. NewWorkspace é a opção a ser usada em um aplicativo: ele encapsula o modelo de layout de NewDockWorkspace e o monta com os elementos visuais do tema.",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:01:40Z"
+      "updatedAt": "2026-12-22T09:25:39Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

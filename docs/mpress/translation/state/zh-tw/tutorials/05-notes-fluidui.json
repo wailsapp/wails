@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:36:39Z"
     },
     "b0024-text-01": {
-      "sourceHash": "6b20b22b49aca4be9f025becabd1f971365a40e04000a0ef96de4ffcc884e426",
-      "targetHash": "5a443ba83ac487ecad045833ac42d16d3b1a66250899de1446b825a8ba854667",
-      "machineHash": "5a443ba83ac487ecad045833ac42d16d3b1a66250899de1446b825a8ba854667",
-      "machineText": "請在你使用的每個終端機中執行`export WAILS_FLUIDUI_SOFTWARE=1`，否則應用程式會停止並告知原因。在 PowerShell 中，對應的指令是`$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`。",
+      "sourceHash": "8175d26e9de1f8d2e1802e3eb5d0d7fb7bdd69e2bc746539e80c032fde993fcd",
+      "targetHash": "63f99f43520d4dc98bed4e32f4ec2875e87242b8c2c5e00afc35f5ed24bd49c2",
+      "machineHash": "63f99f43520d4dc98bed4e32f4ec2875e87242b8c2c5e00afc35f5ed24bd49c2",
+      "machineText": "在 Windows 或 Linux 上，請在使用的每個終端機中執行`export WAILS_FLUIDUI_SOFTWARE=1`，否則應用程式會停止並說明原因。在 PowerShell 中，請執行`$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`。",
       "status": "machine-translated",
-      "sourcePreview": "Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells …",
+      "sourcePreview": "On Windows or Linux, run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the applica…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:36:39Z"
+      "updatedAt": "2026-12-22T09:27:57Z"
     },
     "b0025-heading-01": {
       "sourceHash": "566990c215276d6ba91013828d87f44145debc3a3e05f8c92c826260304e1455",
@@ -1039,16 +1039,16 @@
       "updatedAt": "2026-12-21T22:36:39Z"
     },
     "b0083-text-01": {
-      "sourceHash": "f53f5db9fe53ffa88885e35b76a591c2d393142551ec7926f4d180e16d917c60",
-      "targetHash": "e44a0c0fe476b1f0b4975b9f31268b79e5bc08de97b24d258df26ec9dc7432ac",
-      "machineHash": "e44a0c0fe476b1f0b4975b9f31268b79e5bc08de97b24d258df26ec9dc7432ac",
-      "machineText": "`wails3 build`會將應用程式放入`bin/`，且不需要任何其他檔案。`wails3 package`會加入可交付給他人的項目：macOS 上的`.dmg`、已安裝 NSIS 時 Windows 上的安裝程式，以及 Linux 上的`.deb`、`.rpm`、Arch 和 AppImage 套件；所有項目都位於`bin/`中。它會建立`wails.yaml`在`formats`下列出的項目；對於這台電腦無法建立的項目，則會略過並說明原因。",
+      "sourceHash": "0b7cf2f47a35b2dd1bc8427aed1ce8d36dccdb384116eda17066b2942b36cd06",
+      "targetHash": "f5453775ca43a24a78aba80b22f9eb8273c2a8db10716a8d84021cfbbd235b32",
+      "machineHash": "f5453775ca43a24a78aba80b22f9eb8273c2a8db10716a8d84021cfbbd235b32",
+      "machineText": "`wails3 build`會將應用程式放入`bin/`，且不需要任何其他檔案。`wails3 package`則會加入交付給他人的內容：在 macOS 上是`.dmg`；在 Windows 上是不需要安裝任何其他項目的安裝程式；在 Linux 上則是`.deb`、`.rpm`、Arch 和 AppImage 套件，全部都位於`bin/`。它會產生`wails.yaml`在`formats`下列出的項目；若這台電腦無法產生其中任何項目，則會略過並說明原因。",
       "status": "machine-translated",
       "sourcePreview": "`wails3 build` puts the application in `bin/`, and it needs no other files. `wails3 package` adds wh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:36:39Z"
+      "updatedAt": "2026-12-22T09:27:57Z"
     },
     "b0084-text-01": {
       "sourceHash": "7423a104d429308374d1580278ddb132fc30f086dfdb2ba5ff0b75495d4fb9d0",
@@ -1231,16 +1231,16 @@
       "updatedAt": "2026-12-21T22:36:39Z"
     },
     "b0099-cell-01": {
-      "sourceHash": "336660038da3a08059e7c69e9814929ae092d95081f4f5372c4320d4c8c076c6",
-      "targetHash": "e99dd8f32819a1618a37c44ae2c1b7a6824418024a264d2e098c0d5f9bdd756c",
-      "machineHash": "e99dd8f32819a1618a37c44ae2c1b7a6824418024a264d2e098c0d5f9bdd756c",
-      "machineText": "這台電腦沒有工具組可用的 GPU。請設定`WAILS_FLUIDUI_SOFTWARE=1`，以執行一次",
+      "sourceHash": "4889d78fe8edd461b913e40ee7ce8d000039c2e224a31e79fd369d7c0d45610f",
+      "targetHash": "afe1912dda8b7780c90110d12daa32c0d27ca6172e6441e718f5d2e5d136aceb",
+      "machineHash": "afe1912dda8b7780c90110d12daa32c0d27ca6172e6441e718f5d2e5d136aceb",
+      "machineText": "這台電腦沒有工具組可使用的 GPU。在 Windows 或 Linux 上，設定`WAILS_FLUIDUI_SOFTWARE=1`即可執行一次；macOS 則需要 GPU",
       "status": "machine-translated",
-      "sourcePreview": "This computer has no GPU the toolkit can use. Set `WAILS_FLUIDUI_SOFTWARE=1` to run it once",
+      "sourcePreview": "This computer has no GPU the toolkit can use. On Windows or Linux, set `WAILS_FLUIDUI_SOFTWARE=1` to…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:36:39Z"
+      "updatedAt": "2026-12-22T09:27:57Z"
     },
     "b0100-heading-01": {
       "sourceHash": "dd00d3d3e9f73d277737cfacfb788bc46a717458297644788de995b658ceb915",
@@ -1255,16 +1255,16 @@
       "updatedAt": "2026-12-21T22:36:39Z"
     },
     "b0101-text-01": {
-      "sourceHash": "f8c38e931c36ebd0a6b3b2f035a7f0ce679b890ca1bac2ae1b63309a6347951d",
-      "targetHash": "0e8747620a35a957770a810bccf37cbe07d093b59aa680a2611216eb2b460dbb",
-      "machineHash": "0e8747620a35a957770a810bccf37cbe07d093b59aa680a2611216eb2b460dbb",
-      "machineText": "執行`wails3 docs`，在您自己的電腦上閱讀這個網站",
+      "sourceHash": "4770c48b5920ce647ae3a9afd19be558e348906746597036069b56bd2c725cb7",
+      "targetHash": "69cd1f149b53046a53fc43111b4b0190d8219203f932c59ce6906268ae4839ca",
+      "machineHash": "69cd1f149b53046a53fc43111b4b0190d8219203f932c59ce6906268ae4839ca",
+      "machineText": "執行`wails3 docs`，在瀏覽器中開啟文件網站",
       "status": "machine-translated",
-      "sourcePreview": "Run `wails3 docs` to read this site on your own computer",
+      "sourcePreview": "Run `wails3 docs` to open the documentation website in your browser",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:36:39Z"
+      "updatedAt": "2026-12-22T09:27:57Z"
     },
     "b0102-text-01": {
       "sourceHash": "0b49aad12611f3e10fc79c0bafe64b6c6a4e14713edab29bf1bab74caafa1b8e",

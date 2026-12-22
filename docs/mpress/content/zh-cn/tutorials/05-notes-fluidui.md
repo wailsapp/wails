@@ -73,7 +73,7 @@ wails3 version
 如果`wails3`输出了任何意外内容，可能是旧版`wails3`在`PATH`中的位置排在新版之前；`which -a wails3`（PowerShell 中为`where.exe wails3`）会按尝试顺序显示所有副本。
 
 @note{type="tip" title="在没有 GPU 的虚拟机中"}
-请在使用的每个终端中运行`export WAILS_FLUIDUI_SOFTWARE=1`，否则应用会停止并说明原因。在 PowerShell 中，对应的命令是`$env:WAILS_FLUIDUI_SOFTWARE = "1"`。
+在 Windows 或 Linux 上，请在你使用的每个终端中运行`export WAILS_FLUIDUI_SOFTWARE=1`，否则应用程序会停止运行并说明原因。在 PowerShell 中，对应的命令是`$env:WAILS_FLUIDUI_SOFTWARE = "1"`。
 
 @end
 
@@ -720,7 +720,7 @@ wails3 build
 wails3 package
 ```
 
-`wails3 build`会将应用程序放入`bin/`，且不需要其他文件。`wails3 package`会添加可交付给他人的内容：macOS 上的`.dmg`、安装了 NSIS 时 Windows 上的安装程序，以及 Linux 上的`.deb`、`.rpm`、Arch 和 AppImage 软件包；这些内容全都位于`bin/`中。它会生成`wails.yaml`在`formats`下列出的内容；对于当前计算机无法生成的任何内容，则会跳过并说明原因。
+`wails3 build`会将应用程序放入`bin/`中，且无需任何其他文件。`wails3 package`会添加用于交付给他人的内容：macOS 上的`.dmg`、Windows 上无需安装任何其他软件即可使用的安装程序，以及 Linux 上的`.deb`、`.rpm`、Arch 和 AppImage 软件包；它们全都位于`bin/`中。该命令会生成`wails.yaml`在`formats`下列出的内容；对于这台计算机无法生成的内容，则会跳过并说明原因。
 
 从文件管理器中打开打包后的应用程序，添加一条笔记，关闭应用程序，然后再次打开。
 
@@ -735,11 +735,11 @@ wails3 package
 | `pkg/data`的`no required module provides package`或`missing go.sum entry` | 在项目中运行`go mod tidy`。Go 建议的`go get`命令在这里并不是你所需要的 |
 | 应用在 Android 模拟器上打开后立即关闭，日志中显示 `hardware GPU required` | 模拟器正在使用软件渲染。启动时改用计算机的 GPU：`emulator -avd <name> -gpu host` |
 | `wails3 run` 中的 `requires an Android NDK` | 按照 [手机和平板电脑](/experimental/fluidui/mobile/#android-tools) 中的说明安装 NDK，并设置 `ANDROID_HOME` |
-| 应用程序拒绝启动，并提到渲染问题 | 这台计算机没有该工具包可用的 GPU。设置`WAILS_FLUIDUI_SOFTWARE=1`以运行一次 |
+| 应用程序拒绝启动，并提到渲染问题 | 这台计算机没有工具包可用的 GPU。在 Windows 或 Linux 上，设置`WAILS_FLUIDUI_SOFTWARE=1`即可运行一次；macOS 需要 GPU |
 
 ## 后续步骤
 
-- 运行`wails3 docs`，在你自己的计算机上阅读此网站
+- 运行`wails3 docs`，在浏览器中打开文档网站
 - [Windows 指南](/experimental/fluidui/windows/)介绍了菜单、对话框和托盘；它们与任何 Wails 应用程序中的相同
 - 可视化编辑器 Constructor 通过拖放构建同样的部件：运行`wails3 constructor`
 - [告诉我们你的发现](https://github.com/wailsapp/wails/discussions/categories/experiments)，包括本教程中任何让你不得不猜测的地方

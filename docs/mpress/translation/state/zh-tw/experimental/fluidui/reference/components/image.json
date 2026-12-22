@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:11:17Z"
     },
     "fm-description": {
-      "sourceHash": "d04d1cb04aa957f29f3b07ab0b4c57f47f7fcfba73a7e73c780e6bfeb4ee192e",
-      "targetHash": "d56fe3b83341f0b8af339e1dccc059ce135c5715d658831dbde356b72150ae0f",
-      "machineHash": "d56fe3b83341f0b8af339e1dccc059ce135c5715d658831dbde356b72150ae0f",
-      "machineText": "圖片會顯示點陣圖或 SVG；內容可來自記憶體，也可在背景中從路徑或 URL 載入。SVG 會以向量形式繪製，無論尺寸為何皆適用，且其 CSS 動畫只會播放一次。Fit 決定圖片如何填滿其方框，Radius 則將角落設為圓角。",
+      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
+      "targetHash": "4b24dd996c3a47f13eef0dc395bc700d0d692f7779ba90ddb2813aa989a758d3",
+      "machineHash": "4b24dd996c3a47f13eef0dc395bc700d0d692f7779ba90ddb2813aa989a758d3",
+      "machineText": "Image 可顯示來自記憶體的點陣圖或 SVG，也可在背景中從路徑或 data:image URL 載入。預設只能載入工作目錄下的檔案，且不會下載任何內容；UI.SetImageLoader 可變更此行為。SVG 會以向量方式繪製成任意大小，並播放一次其中的 CSS 動畫。Fit 決定影像如何填滿其方框，Radius 則將邊角設為圓角。",
       "status": "machine-translated",
-      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SV…",
+      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:11:17Z"
+      "updatedAt": "2026-12-22T09:25:51Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | `doctor` の新しい TUI 版です。 |
 | `wails3 version` | CLI のバージョンを出力します。 |
 | `wails3 releasenotes` | 最近のリリースノートを出力します。 |
-| `wails3 docs` | このコンピューターでドキュメントを配信し、ブラウザーで開きます。 |
+| `wails3 docs` | ブラウザーでドキュメント Web サイトを開きます。 |
 | `wails3 sponsor` | スポンサーページを開きます。 |
 
 ## 生成

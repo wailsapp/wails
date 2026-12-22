@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:04:33Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "ec2c1c82636d31e75d121447a5c242dc758325b9b185421c713ee350c4b45c1c",
-      "machineHash": "ec2c1c82636d31e75d121447a5c242dc758325b9b185421c713ee350c4b45c1c",
-      "machineText": "Un espace de travail ancrable organise des panneaux comme dans un IDE, à l’aide de groupes d’onglets et de divisions. L’utilisateur peut faire glisser les onglets pour les regrouper, les diviser, les rendre flottants ou les masquer, et la disposition peut être enregistrée puis restaurée. Dans une application, utilisez NewWorkspace : il encapsule le modèle de disposition de NewDockWorkspace et le monte avec l’habillage visuel du thème.",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "8c98f485abe8114feb1f00881fdd844b3236d1b6cbd3ad81e3f7aaa6b21683c2",
+      "machineHash": "8c98f485abe8114feb1f00881fdd844b3236d1b6cbd3ad81e3f7aaa6b21683c2",
+      "machineText": "Un espace de travail ancré organise, à la manière d’un IDE, des panneaux en groupes d’onglets et en vues fractionnées. L’utilisateur peut faire glisser les onglets pour les regrouper, fractionner la vue ou les rendre flottants, fermer des panneaux, ainsi qu’enregistrer et restaurer la disposition. NewWorkspace est le composant à utiliser dans une application : il encapsule le modèle de disposition de NewDockWorkspace et le monte avec l’habillage visuel du thème.",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:04:33Z"
+      "updatedAt": "2026-12-22T09:25:37Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

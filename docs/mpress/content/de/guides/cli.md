@@ -734,22 +734,11 @@ Hilfsbefehle bieten praktische Kurzbefehle für häufige Aufgaben. Verwenden Sie
 
 ### `docs`
 
-Stellt die Dokumentation auf diesem Computer bereit und öffnet sie im Standardbrowser.
+Öffnet die Dokumentationswebsite in Ihrem Standardbrowser. Der Befehl akzeptiert keine Flags und stellt die Dokumentation nicht auf Ihrem Computer bereit.
 
 ```bash
-wails3 docs [flags]
+wails3 docs
 ```
-
-Bereitgestellt wird in dieser Reihenfolge die aktuelle Arbeitskopie, die Arbeitskopie, auf die `go.mod` Ihres Projekts verweist, oder die Arbeitskopie, aus der dieses `wails3` erstellt wurde. Die Live-Vorschau funktioniert: Wenn Sie eine Seite in einer Arbeitskopie bearbeiten, wird der Browser aktualisiert. Ist keine Arbeitskopie vorhanden, etwa nach `go install`, werden nur die Dokumentationsdateien in Ihren benutzerspezifischen Cache-Ordner heruntergeladen und bei jedem erreichbaren GitHub-Zugriff aktualisiert. Nach dem Herunterladen sind sie offline verfügbar.
-
-Beim ersten Ausführen wird die festgelegte M-Press-Version mit Go erstellt, sofern die richtige Version nicht über `PATH` verfügbar ist.
-
-| Flag | Flag |
-| --- | --- |
-| `--port` | Port für die Bereitstellung. Standardmäßig 3000 oder der nächste freie Port |
-| `--dir` | Bereitzustellende Wails-Arbeitskopie |
-| `--page` | Zu öffnende Seite, beispielsweise `tutorials/05-notes-fluidui` |
-| `--no-open` | Keinen Browser öffnen |
 
 ### `releasenotes`
 
@@ -761,7 +750,7 @@ wails3 releasenotes [flags]
 
 #### Flags
 
-| Flag | Beschreibung | Standardwert |
+| Flag | Flag | Standardwert |
 | --- | --- | --- |
 | `-v` | Version, deren Versionshinweise angezeigt werden sollen |  |
 | `-n` | Farbausgabe deaktivieren | `false` |

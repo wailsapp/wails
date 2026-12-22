@@ -111,8 +111,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![2026 年 10 月的日曆，含月份與年份下拉式選單，並將 12 日至 16 日醒目標示為一個範圍；下方顯示「選擇範圍」](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [時間選擇器](/experimental/fluidui/reference/components/time-picker/)
-![一個顯示 07:30 的時間欄位，包含小時與分鐘區段；下方顯示「鬧鐘設於 07:30」](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![一個顯示 07:30 的時間欄位，包含小時與分鐘區段；下方顯示「鬧鐘設於 07:30」](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![一個顯示07:30的時間欄位，位於「鬧鐘設定於07:30」這行文字的上方](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![一個顯示07:30的時間欄位，位於「鬧鐘設定於07:30」這行文字的上方](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [色彩選擇器](/experimental/fluidui/reference/components/color-picker/)
 ![一個色彩選擇器，包含紫色飽和度方塊、色相滑桿，以及顯示 7C3AED 的十六進位欄位；下方顯示「強調色 #7C3AED」](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

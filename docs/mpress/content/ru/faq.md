@@ -187,7 +187,7 @@ wails3 doctor
 
 1. `go mod tidy`
 2. `cd frontend && npm install` (чаще всего причина заключается в отсутствии `node_modules`)
-3. Обновите CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. Обновите CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. В Linux проверьте с помощью `wails3 doctor`, не отсутствуют ли пакеты GTK/WebKit
 
 ### Мои привязки отсутствуют или устарели

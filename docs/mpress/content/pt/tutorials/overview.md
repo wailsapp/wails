@@ -30,11 +30,11 @@ Conclua o [Tour de Go](https://go.dev/tour/) antes de começar os tutoriais.
 
 @end
 
-## Serviço de código QR
+## Serviço de QR Code
 
 ![Exemplo de código QR](/assets/qr1.png)
 
-Aprenda os fundamentos dos serviços do Wails criando um gerador de códigos QR. Este tutorial apresenta os conceitos essenciais para organizar a lógica da sua aplicação em serviços reutilizáveis.
+Aprenda os fundamentos dos serviços do Wails criando um gerador de QR Code. Este tutorial apresenta os principais conceitos para organizar a lógica da sua aplicação em serviços reutilizáveis.
 
 **O que você aprenderá:**
 
@@ -100,7 +100,7 @@ Crie uma aplicação no estilo do Apple Notes, com caixas de diálogo nativas pa
 
 ---
 
-### Aplicação Wails com atualização automática
+### Aplicativo Wails com atualização automática
 
 Adicione atualizações automáticas dentro da aplicação a uma aplicação Wails, começando com um `wails3 init` novo, passando pela verificação assinada de versões e chegando à substituição do binário no modo auxiliar. Usa o GitHub Releases como fonte das atualizações.
 

@@ -187,7 +187,7 @@ Cobalah solusi umum berikut secara berurutan:
 
 1. `go mod tidy`
 2. `cd frontend && npm install` (`node_modules` yang tidak tersedia adalah penyebab paling umum)
-3. Perbarui CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. Perbarui CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. Pada Linux, periksa paket GTK/WebKit yang belum tersedia dengan `wails3 doctor`
 
 ### Binding saya hilang atau kedaluwarsa

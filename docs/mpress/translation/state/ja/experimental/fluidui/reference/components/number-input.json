@@ -178,13 +178,16 @@
       "adoptedFrom": "working-tree"
     },
     "fm-description": {
-      "sourceHash": "7546abe1e46165dfaadc5ecda539a005f790074ce3b5c1baf706e3b77d9e44f9",
-      "targetHash": "4508fa5a005889d65b4ddda2c762d5edd09000f9160e5a4c6e3ff50e95818f17",
-      "status": "adopted",
-      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on its label. It can carry…",
-      "provider": "adopted",
-      "updatedAt": "2026-12-21T23:26:22Z",
-      "adoptedFrom": "working-tree"
+      "sourceHash": "0248a95505fab299caec98bb05bbe9b09418c93d4ea47d2cef6b05db5e8fd475",
+      "targetHash": "55bd7e757bc50cb3ac10ef6214e07b647bd9985e8de126cce9ce5ad8e024b424",
+      "machineHash": "55bd7e757bc50cb3ac10ef6214e07b647bd9985e8de126cce9ce5ad8e024b424",
+      "machineText": "数値入力では、キーボードや矢印キーを使用するか、フィールドをドラッグして数値を編集できます。単位、auto などのキーワード、ステップ値、制限を指定できます。",
+      "status": "machine-translated",
+      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:26:26Z"
     },
     "fm-title": {
       "sourceHash": "ef76dcaf4bfd2edc84a3f584b8468f5d134017eba614aa9d554e5f5f3d44a8ac",

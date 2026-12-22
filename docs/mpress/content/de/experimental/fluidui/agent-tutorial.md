@@ -286,7 +286,7 @@ Constructor lauscht nur auf diesem Computer und nur, solange der Assistent oder 
 - **Der Server meldet „Genehmigung ausstehend“.** Er wurde mit `--scope project` hinzugefügt. Starten Sie `claude` in diesem Ordner und genehmigen Sie ihn, oder fügen Sie ihn ohne `--scope` erneut hinzu.
 - **„liegt außerhalb des zulässigen MCP-Stammverzeichnisses“.** `wails3 mcp` funktioniert nur innerhalb des Ordners, in dem der Agent gestartet wurde. Starten Sie den Agenten in dem Ordner, der die Projekte enthält.
 - **Die Tools der Anwendung antworten nicht mehr.** Bei jedem Speichern wird die Anwendung neu gestartet. Warten Sie, bis `View automation` im Protokoll erscheint, und versuchen Sie es erneut.
-- **Kein Bild in einer virtuellen Maschine.** `wails3 shot` benötigt keine GPU. Setzen Sie für `wails3 dev` den Wert `WAILS_FLUIDUI_SOFTWARE=1`.
+- **Kein Bild in einer virtuellen Maschine.** `wails3 shot` benötigt keine GPU. Legen Sie für `wails3 dev` unter Windows oder Linux `WAILS_FLUIDUI_SOFTWARE=1` fest.
 - **Der Befehl von Constructor verwendet einen anderen Port als 8766.** 8766 war bereits durch einen anderen Prozess belegt, daher hat Constructor einen freien Port gewählt. Führen Sie den angezeigten Befehl aus; er enthält den richtigen Port.
 
 Alle Tools der ersten beiden Server sind unter [Screenshots und KI-Agenten](/experimental/fluidui/agents/) aufgeführt, die View-Tools unter [Mit einem KI-Agenten arbeiten](/experimental/constructor/agents/).

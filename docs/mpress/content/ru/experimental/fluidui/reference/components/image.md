@@ -1,6 +1,6 @@
 ---
 title: "Изображение"
-description: "Изображение отображает растровую графику или SVG из памяти либо загружает их в фоновом режиме по пути или URL. SVG отрисовывается как вектор при любом размере и однократно воспроизводит CSS-анимации. Fit определяет, как изображение заполняет свою область, а Radius скругляет углы."
+description: "Изображение отображает растровую графику или SVG из памяти либо загружает их в фоновом режиме по пути или URL-адресу data:image. По умолчанию можно загружать только файлы из рабочего каталога, а загрузка из сети не выполняется; это поведение можно изменить с помощью UI.SetImageLoader. SVG отрисовывается как векторное изображение любого размера и однократно воспроизводит CSS-анимации. Параметр Fit определяет, как изображение заполняет свою область, а Radius скругляет углы."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -17,7 +17,7 @@ sourcePath: "experimental/fluidui/reference/components/image.md"
 ```go
 func imageExample() fluidui.Element {
 	// Any image.Image becomes a Bitmap. fluidui.LoadBitmap reads one from a file, and
-	// ImageProps.Source loads one in the background by path or URL.
+	// ImageProps.Source loads one in the background by path or data:image URL.
 	canvas := image.NewRGBA(image.Rect(0, 0, 320, 180))
 	for y := range 180 {
 		for x := range 320 {

@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T22:35:52Z"
     },
     "b0025-text-01": {
-      "sourceHash": "3c9b88183a3b7f92ee5bfac89b10d3ea0723d71b181d948513768cb467a88c4b",
-      "targetHash": "cf4438e23e75ee55f4b130390d91e452ad97474fe13648e6b98586e77c6c2742",
-      "machineHash": "cf4438e23e75ee55f4b130390d91e452ad97474fe13648e6b98586e77c6c2742",
-      "machineText": "`wails3 migrate`은 아직 이러한 프로젝트를 마이그레이션하지 못합니다. 네이티브 Taskfile을 사용자 지정된 것으로 간주하고 그대로 유지하라고 안내합니다. 수동으로 마이그레이션하려면 `wails3\ninit`으로 새 프로젝트를 만든 다음, `main.go`, `views/`, 이미지, 이름 및 버전을 복사하세요.",
+      "sourceHash": "c36f5bcb1463ab64e0e289cda5fcde61d98b780aefb80e4aa1dec26bb7d528ae",
+      "targetHash": "63a2d3f10b4dc25f8e34be2632a4f6ca7f3bc18f45c48b2e35a5d9c56c4b1251",
+      "machineHash": "63a2d3f10b4dc25f8e34be2632a4f6ca7f3bc18f45c48b2e35a5d9c56c4b1251",
+      "machineText": "`WAILS_EXP_USE_WAKE=1`이 설정된 경우에만 제공되는 `wails3 migrate`은 아직 이러한 프로젝트를 마이그레이션하지 못합니다. 네이티브 Taskfile을 사용자 지정 파일로 간주하고 그대로 유지하라고 안내합니다.\n수동으로 마이그레이션하려면 `wails3 init`로 새 프로젝트를 만든 다음, `main.go`, `views/`, 이미지, 이름 및 버전을 복사해 넣으세요.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 migrate` does not yet carry such a project across: it treats the native Taskfile as customis…",
+      "sourcePreview": "`wails3 migrate`, which is there only when `WAILS_EXP_USE_WAKE=1` is set, does not yet carry such a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:35:52Z"
+      "updatedAt": "2026-12-22T09:27:03Z"
     },
     "b0026-text-01": {
       "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",

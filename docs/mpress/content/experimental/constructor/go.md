@@ -207,14 +207,17 @@ nothing.
 
 ### Load data when the application starts
 
-Right-click the page and choose **On load…**. That adds a method to your view's type:
+Right-click the page and choose **On load…**. That adds an empty method to your view's type:
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+Fill it in with what to load, such as
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`.
 
 It runs once, off the UI thread, when the view first opens. A save that reloads the view
 does not run it again, and nor does a window closed and opened again. You can also do it

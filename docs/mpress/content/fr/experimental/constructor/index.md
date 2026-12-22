@@ -70,7 +70,11 @@ Choisissez **Paramètres**, nommez le projet `prefs`, puis appuyez sur **Créer 
 
 Vous n’avez pas besoin d’un terminal pour l’exécuter. Appuyez sur **Exécuter** dans la barre d’outils de Constructor.
 
-Une fenêtre intitulée Préférences s’ouvre derrière Constructor, ce qui vous permet de rester dans votre espace de travail. Appuyez sur **Afficher l’application** pour la faire passer au premier plan. La première compilation prend un peu plus de temps. Laissez l’application s’exécuter pendant le reste du tutoriel. Si votre code ne se compile pas, l’erreur apparaît dans la Console avec un bouton qui ouvre le fichier à la ligne concernée dans l’espace de travail Code de Constructor. L’application reste ouverte et est recompilée dès que vous corrigez l’erreur. Fermer la fenêtre met fin à l’exécution.
+Une fenêtre intitulée Préférences s’ouvre derrière Constructor, afin que vous restiez là où vous travaillez.
+Passez à **Test** et appuyez sur **Afficher l’application** pour la faire passer au premier plan. La première compilation prend un peu plus de temps. Laissez l’application
+s’exécuter pendant le reste du tutoriel. Si votre code ne se compile pas, l’erreur apparaît dans
+la console, accompagnée d’un bouton qui ouvre le fichier à la ligne concernée dans l’espace de travail Code de Constructor.
+L’application reste ouverte et est recompilée lorsque vous corrigez l’erreur. La fermeture de la fenêtre met fin à l’exécution.
 
 ### Position et taille de la fenêtre
 

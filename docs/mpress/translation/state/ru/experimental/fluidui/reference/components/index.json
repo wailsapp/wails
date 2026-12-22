@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T23:17:15Z"
     },
     "b0028-heading-01": {
-      "sourceHash": "a1f86a8e3ef95b48b9cce313315caa67e1059fc72591156a44e9150267282079",
-      "targetHash": "2841919abbb1c8541e129deec2073658a768ea88581e6d79298d7c239f38768b",
-      "machineHash": "2841919abbb1c8541e129deec2073658a768ea88581e6d79298d7c239f38768b",
-      "machineText": "![Поле времени со значением 07:30 и отдельными сегментами часов и минут; ниже находится строка «Будильник на 07:30»](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![Поле времени со значением 07:30 и отдельными сегментами часов и минут; ниже находится строка «Будильник на 07:30»](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
+      "sourceHash": "a212c754a52c971be0eff34ca2df3679f4e94c207ea2dac80dc32c235a7d43f3",
+      "targetHash": "e3112e36b9fadb766248795a047760fe0964b93a7179daa3d8e174cc53e48c16",
+      "machineHash": "e3112e36b9fadb766248795a047760fe0964b93a7179daa3d8e174cc53e48c16",
+      "machineText": "![Поле времени со значением 07:30, расположенное над строкой «Будильник на 07:30»](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![Поле времени со значением 07:30, расположенное над строкой «Будильник на 07:30»](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
       "status": "machine-translated",
-      "sourcePreview": "![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/asse…",
+      "sourcePreview": "![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-d…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T23:17:15Z"
+      "updatedAt": "2026-12-22T09:25:58Z"
     },
     "b0029-text-01": {
       "sourceHash": "9b37efb3b47b9959a3c9035e96364a69d80190bbdae68a251af7c9a3ce1aa5d0",

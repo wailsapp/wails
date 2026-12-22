@@ -1,6 +1,6 @@
 ---
 title: "ネイティブ選択"
-description: "ネイティブ選択は、オペレーティングシステムが描画する、プラットフォーム固有のドロップダウンです。システム標準の外観や、タッチデバイスでの動作が重要な場合に使用します。"
+description: "ネイティブセレクトは、単純な選択肢のリストを受け取り、プラットフォームのセレクトと同様に動作するドロップダウンです。オペレーティングシステムではなく、ウィンドウの他の部分とともに GPU で描画されるメニューです。"
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

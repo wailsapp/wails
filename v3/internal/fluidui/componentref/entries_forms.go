@@ -40,7 +40,7 @@ var formEntries = []Entry{
 	},
 	{
 		ID: "number-input", Name: "Number input",
-		Summary: "A number input edits a number with the keyboard, the arrow keys or a drag on its label. It can carry a unit, keywords such as auto, a step and limits.",
+		Summary: "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry a unit, keywords such as auto, a step and limits.",
 		Alt:     "Two number inputs, the first showing 240 with a px unit drop-down and the second showing 0.3 with an s suffix, above the line Width: 240px",
 		API:     []string{"NewNumberInput", "NumberInputOptions", "NumberValue", "NumberUnit", "NumberLimit", "UI.AddNumberInput"},
 		Example: numberInputExample,
@@ -98,7 +98,7 @@ var formEntries = []Entry{
 	},
 	{
 		ID: "native-select", Name: "Native select",
-		Summary: "A native select is the platform's own drop-down, drawn by the operating system. Use it where the system look or its behaviour on touch devices matters.",
+		Summary: "A native select is a drop-down that takes a plain list of options and behaves like a platform select. It is a menu drawn on the GPU with the rest of the window, not by the operating system.",
 		Alt:     "A drop-down box with the placeholder Choose a language and a chevron, above the line Pick a language",
 		API:     []string{"NewNativeSelect", "NativeSelectProps", "SelectOption"},
 		Example: nativeSelectExample,
@@ -144,8 +144,8 @@ var formEntries = []Entry{
 	},
 	{
 		ID: "time-picker", Name: "Time picker",
-		Summary: "A time picker edits a time of day field by field, with the arrow keys or typing. Its precision can be hours, minutes or seconds.",
-		Alt:     "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+		Summary: "A time picker edits a time of day in one text field, by typing or with the Up and Down arrow keys. Its precision can be hours, minutes or seconds.",
+		Alt:     "A time field showing 07:30, above the line Alarm at 07:30",
 		API:     []string{"NewTimePicker", "TimePickerProps", "TimePickerOptions", "TimeOfDay", "TimePrecision"},
 		Example: timePickerExample,
 	},

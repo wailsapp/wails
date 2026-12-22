@@ -10,7 +10,7 @@ sourcePath: "quick-start/installation.md"
 @note{type="tip" title="En bref — Développeurs expérimentés"}
 ```bash
 # Install Go 1.26+, then:
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 wails3 setup   # Interactive setup wizard (experimental)
 ```
 
@@ -197,7 +197,7 @@ Si votre distribution cible ne fournit pas encore WebKitGTK 6.0 (par exemple Ubu
 
 ### Installer la CLI Wails
 ```bash
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
 Cette opération installe la commande `wails3` dans `~/go/bin` (ou dans `%USERPROFILE%\go\bin` sous Windows).

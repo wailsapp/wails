@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:33:16Z"
     },
     "b0021-text-01": {
-      "sourceHash": "8721589bc3326b0b3722f444e8ae83310c791b29794f61b66d507cb6d90bbb80",
-      "targetHash": "e323389d5c7907147972564355d0107972b5b0054b83663eb8afa7b6dced8281",
-      "machineHash": "e323389d5c7907147972564355d0107972b5b0054b83663eb8afa7b6dced8281",
-      "machineText": "Окно с названием Preferences открывается позади Constructor, поэтому вы остаётесь там, где работаете. Нажмите **Показать приложение**, чтобы вывести его на передний план. Первая сборка занимает немного больше времени. Оставьте приложение запущенным до конца учебного руководства. Если код не компилируется, ошибка появляется в консоли вместе с кнопкой, которая открывает файл на соответствующей строке в рабочей области кода Constructor. Приложение остаётся открытым и пересобирается после исправления ошибки. Закрытие окна завершает запуск.",
+      "sourceHash": "3b7ca49899daf89b8b0651b9a018b85003a41c1257abfa8fb135354d350b27f7",
+      "targetHash": "a2ba60187c45c273ff5c5ff10a658d06364141dac6c0164d5d17080570d7768a",
+      "machineHash": "a2ba60187c45c273ff5c5ff10a658d06364141dac6c0164d5d17080570d7768a",
+      "machineText": "Окно Preferences открывается позади Constructor, поэтому вы остаётесь там, где работаете.\nПерейдите на вкладку **Test** и нажмите **Show app**, чтобы вывести его на передний план. Первая сборка занимает немного больше времени. Оставьте приложение\nзапущенным до конца этого руководства. Если код не компилируется, ошибка появляется в\nConsole вместе с кнопкой, которая открывает файл на соответствующей строке в рабочей области Code приложения Constructor;\nприложение остаётся открытым и пересобирается после исправления ошибки. Закрытие окна завершает запуск.",
       "status": "machine-translated",
-      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Press **Sho…",
+      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Switch to *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:16Z"
+      "updatedAt": "2026-12-22T09:24:53Z"
     },
     "b0022-heading-01": {
       "sourceHash": "dac7509c7be7fcf798652852e3b21a5c860ae4902c448e7c8df44b6dc9e7bbc9",

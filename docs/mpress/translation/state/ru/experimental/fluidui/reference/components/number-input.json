@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:15:26Z"
     },
     "fm-description": {
-      "sourceHash": "7546abe1e46165dfaadc5ecda539a005f790074ce3b5c1baf706e3b77d9e44f9",
-      "targetHash": "b2238ef344d93a16cb59dd8d8dd0941732d93c0d10029b62cf03971bad616570",
-      "machineHash": "b2238ef344d93a16cb59dd8d8dd0941732d93c0d10029b62cf03971bad616570",
-      "machineText": "Числовое поле позволяет изменять число с клавиатуры, клавишами со стрелками или перетаскиванием его метки. Оно может поддерживать единицу измерения, ключевые слова вроде auto, шаг и ограничения.",
+      "sourceHash": "0248a95505fab299caec98bb05bbe9b09418c93d4ea47d2cef6b05db5e8fd475",
+      "targetHash": "700e448b1ff9028a9dbb1832b0c6364490a26f6d19a3bb4fb020c6d9b953ccfc",
+      "machineHash": "700e448b1ff9028a9dbb1832b0c6364490a26f6d19a3bb4fb020c6d9b953ccfc",
+      "machineText": "Поле ввода чисел позволяет изменять число с помощью клавиатуры, клавиш со стрелками или перетаскивания в поле. Оно может поддерживать единицу измерения, ключевые слова, такие как auto, шаг изменения и ограничения.",
       "status": "machine-translated",
-      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on its label. It can carry…",
+      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:15:26Z"
+      "updatedAt": "2026-12-22T09:26:10Z"
     },
     "fm-title": {
       "sourceHash": "ef76dcaf4bfd2edc84a3f584b8468f5d134017eba614aa9d554e5f5f3d44a8ac",

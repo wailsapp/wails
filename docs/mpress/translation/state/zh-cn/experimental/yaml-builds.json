@@ -403,16 +403,16 @@
       "updatedAt": "2026-10-31T23:20:20Z"
     },
     "b0033-text-01": {
-      "sourceHash": "5b91d3d924ff83f196e827bfa11bcbfe4eb52391947a2195d0de70337f5a9794",
-      "targetHash": "1d99d2d15253e881cf70e86803cd7cb82cf90fa007db7b5a970dc57380b8caf7",
-      "machineHash": "1d99d2d15253e881cf70e86803cd7cb82cf90fa007db7b5a970dc57380b8caf7",
-      "machineText": "IPA 有效负载和用于 macOS 公证的 ZIP 均由 Go 写入，并保留 bundle 路径、可执行权限和相对符号链接。这两项操作都不需要外部`zip`或`ditto`可执行文件。这些归档包含应用程序文件，而非 Finder 元数据或资源分支；macOS 签名本身就会移除这些元数据，因为它们会导致已签名的 bundle 失效。",
+      "sourceHash": "5db0721b04258034a55c2c15ea7d95e9beee7a878b59eb4b588f38a880bf4fd9",
+      "targetHash": "f690653cdfc59e7cc55d57d4486b7371d2fbbbdce6e2a2143a6b1e7ba5b6c9d6",
+      "machineHash": "f690653cdfc59e7cc55d57d4486b7371d2fbbbdce6e2a2143a6b1e7ba5b6c9d6",
+      "machineText": "IPA 载荷和 macOS 公证 ZIP 均由 Go 写入，并保留包路径、可执行权限和相对符号链接。这两项操作都不需要外部 `zip` 或 `ditto` 可执行文件。这些归档包含应用程序文件，而非 Finder 元数据或资源分支；macOS 签名过程已移除这些元数据，因为它们会导致已签名的包失效。",
       "status": "machine-translated",
-      "sourcePreview": "IPA payloads and macOS notarization ZIPs are written in Go, retaining bundle paths, executable permi…",
+      "sourcePreview": "IPA payloads and macOS notarisation ZIPs are written in Go, retaining bundle paths, executable permi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:09Z"
+      "updatedAt": "2026-12-22T09:27:18Z"
     },
     "b0034-cell-01": {
       "sourceHash": "b2439bcb8dee14b685f137f294b0e0cb62f5aadf45143ce01d79777d435a93b4",
@@ -547,16 +547,16 @@
       "updatedAt": "2026-10-31T23:20:20Z"
     },
     "b0045-cell-01": {
-      "sourceHash": "3c2def42226b4d09ba4e03d68cd26d8bc6613358e2d5d0e06784c1c73405cca9",
-      "targetHash": "455f64178e4aee9a2c5b59fa03d7c520b2f502b303ce4749de578297fadac3a2",
-      "machineHash": "455f64178e4aee9a2c5b59fa03d7c520b2f502b303ce4749de578297fadac3a2",
-      "machineText": "使用导出的 RSA PKCS#12身份通过 Go 签名，或进行临时签名；钥匙串身份仍使用 macOS 工具。API 密钥公证和票据装订通过 Go 运行。",
+      "sourceHash": "2161a1200c6f500232274bd9f8f48c935cabed802671af41559f3de8c204058c",
+      "targetHash": "d84949599b9fe316bee4d771745a345005d3684d72e70358e590ccd2e2e88113",
+      "machineHash": "d84949599b9fe316bee4d771745a345005d3684d72e70358e590ccd2e2e88113",
+      "machineText": "使用导出的 RSA PKCS#12 身份在 Go 中签名，或使用临时签名；钥匙串身份仍使用 macOS 工具。API 密钥公证和票据装订在 Go 中运行。",
       "status": "machine-translated",
       "sourcePreview": "Go signing with an exported RSA PKCS#12 identity, or ad-hoc signing; keychain identities retain macO…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:09Z"
+      "updatedAt": "2026-12-22T09:27:18Z"
     },
     "b0046-cell-01": {
       "sourceHash": "f1d4c9e8cefe70483cc6ab160c5ac51f2ef8a87b5fae3dea9e52bd42f04f7939",
@@ -655,16 +655,16 @@
       "updatedAt": "2026-11-01T04:33:09Z"
     },
     "b0054-text-01": {
-      "sourceHash": "7859d241e4f12cfb9537ee267ac380eedbebfbf3e97491484d718e392847c406",
-      "targetHash": "cad673b38fd919a5e91785a0d45a7c20346d792b3512edc7240f87f6e2463f6f",
-      "machineHash": "cad673b38fd919a5e91785a0d45a7c20346d792b3512edc7240f87f6e2463f6f",
-      "machineText": "进行公证时，导出的 Developer ID 身份还需要兼容 RFC 3161 的`darwin.signing.timestamp_server`。共享验证器接受其支持的 SHA-2时间戳配置，并拒绝不受支持的旧版算法。临时签名无法通过公证。原生证书格式验证与真正的 Developer ID 信任及 Apple 是否接受提交相互独立。",
+      "sourceHash": "bb04f597e91bb0210f5e9828d4162c1abda6e546d08360e0adaf9668a7f683cf",
+      "targetHash": "0855d6bf71d56f347287327aa47da8476c8ad6030777ec82555e3acc2238b5b3",
+      "machineHash": "0855d6bf71d56f347287327aa47da8476c8ad6030777ec82555e3acc2238b5b3",
+      "machineText": "要进行公证，导出的 Developer ID 身份还需要兼容的 RFC 3161 `darwin.signing.timestamp_server`。共享验证器接受其支持的 SHA-2 时间戳配置，并拒绝不受支持的旧版算法。临时签名无法进行公证。原生证书格式验证独立于实际的 Developer ID 信任以及 Apple 是否接受提交。",
       "status": "machine-translated",
-      "sourcePreview": "For notarization, an exported Developer ID identity also needs a compatible RFC 3161 `darwin.signing…",
+      "sourcePreview": "For notarisation, an exported Developer ID identity also needs a compatible RFC 3161 `darwin.signing…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:09Z"
+      "updatedAt": "2026-12-22T09:27:18Z"
     },
     "b0055-text-01": {
       "sourceHash": "4a78320bd224d2b2570cc9153ecacc53611951d63c9f2e701a5536df88bbbc61",
@@ -751,16 +751,16 @@
       "updatedAt": "2026-10-31T23:20:20Z"
     },
     "b0062-text-01": {
-      "sourceHash": "2067fa204b9397bee5099b7360e9a13b515629e0cc9614d0c6116bb81075a722",
-      "targetHash": "9175218534d6c7b2c5398059e877777c3a46fcaa70a0d6518e615a824decda56",
-      "machineHash": "9175218534d6c7b2c5398059e877777c3a46fcaa70a0d6518e615a824decda56",
-      "machineText": "在任何受支持的桌面主机上，DEB、RPM 和 Arch 签名均可使用导出的 ASCII 装甲格式或二进制 OpenPGP 私钥，而无需 GnuPG、`dpkg-sig`或`rpmsign`。通过`linux.signing.certificate`配置密钥文件，并通过`credential`配置其密码短语环境变量的名称。DEB 和 RPM 会嵌入签名；Arch 则发布分离式签名。私钥仅由签名步骤读取，不会复制到软件包资源或可复用的缓存制品中。",
+      "sourceHash": "11162317f1d6a49cf3080431f3c496ea844f95f66a70d2c3fed2a75326c45012",
+      "targetHash": "a141afcbfe34ac7c332efbc95e049eb1a5d7a2ea7a0d0a06b6383970851f9afe",
+      "machineHash": "a141afcbfe34ac7c332efbc95e049eb1a5d7a2ea7a0d0a06b6383970851f9afe",
+      "machineText": "在任何受支持的桌面主机上，DEB、RPM 和 Arch 签名均可使用导出的 ASCII 封装或二进制 OpenPGP 私钥，无需 GnuPG、`dpkg-sig` 或 `rpmsign`。将 `linux.signing.certificate` 配置为密钥文件，并将 `credential` 配置为其密码短语环境变量的名称。DEB 和 RPM 嵌入签名；Arch 发布分离式签名。私钥仅由签名步骤读取，不会复制到软件包资产或可复用的缓存制品中。",
       "status": "machine-translated",
-      "sourcePreview": "DEB, RPM and Arch signing can use exported armored or binary OpenPGP private keys on any supported d…",
+      "sourcePreview": "DEB, RPM and Arch signing can use exported armoured or binary OpenPGP private keys on any supported …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:09Z"
+      "updatedAt": "2026-12-22T09:27:18Z"
     },
     "b0063-text-01": {
       "sourceHash": "2f80154a413abfff21e5797fad57c9ca811472653f4957420dd32a9adb7f6b70",
@@ -775,16 +775,16 @@
       "updatedAt": "2026-11-01T04:33:09Z"
     },
     "b0064-text-01": {
-      "sourceHash": "0e09095d765b5190ee6aaf743e177eaa49d9dc1e50bc6877105cd3ce72771ed5",
-      "targetHash": "cca209ea8d126b7ac127fcb329c13d032b22ab89e7fb22ce8b20fa46802c22ef",
-      "machineHash": "cca209ea8d126b7ac127fcb329c13d032b22ab89e7fb22ce8b20fa46802c22ef",
-      "machineText": "要创建 Arch 软件包及其分离式签名，请使用导出的 ASCII 封装 PGP 私钥文件，并可选择指定一个口令环境变量：",
+      "sourceHash": "b5d0668a9fe22f445d18c33b03c5add63ea31063ce7b00e025636a2f4f364bba",
+      "targetHash": "1ad59091a99594bcd0f16ec26fede956e8539f2404d1fc197c800c935f2d6959",
+      "machineHash": "1ad59091a99594bcd0f16ec26fede956e8539f2404d1fc197c800c935f2d6959",
+      "machineText": "要创建 Arch 软件包和分离式签名，请使用导出的 ASCII 封装 PGP 私钥文件，并可选择指定密码短语环境变量的名称：",
       "status": "machine-translated",
-      "sourcePreview": "To create an Arch package and detached signature, use an exported armored PGP private-key file and o…",
+      "sourcePreview": "To create an Arch package and detached signature, use an exported armoured PGP private-key file and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-31T23:20:20Z"
+      "updatedAt": "2026-12-22T09:27:18Z"
     },
     "b0065-text-01": {
       "sourceHash": "704f658453c7b1cad30561999877190bf0f77b24da12855554f62c32bf99da2b",
@@ -799,16 +799,16 @@
       "updatedAt": "2026-10-31T23:20:20Z"
     },
     "b0066-text-01": {
-      "sourceHash": "fec1eeffb57832e527f353a5b9c231c542373d97fb7e57c255b8f2d07d2e284f",
-      "targetHash": "aa77396310bd4b9d82569cd8b2e8e0b1718973b09171d0b4992c73d461450d92",
-      "machineHash": "aa77396310bd4b9d82569cd8b2e8e0b1718973b09171d0b4992c73d461450d92",
-      "machineText": "macOS app bundle 包含伴随程序。设置`darwin.microphone_usage_description`可添加用途说明文本；若未提供自定义 entitlements 文件，还会添加音频输入 entitlement。自定义 plist 和 entitlements 源文件保持不变。导出的 RSA PKCS#12身份可在任何桌面主机上使用 Go 签名；`identity: \"-\"`用于选择可移植的临时签名。钥匙串身份在 macOS 上继续使用`codesign`。票据装订通过 Go 运行。公证提交可以使用现有的 macOS 公证钥匙串配置文件，也可以使用 App Store Connect 团队 API 凭据：",
+      "sourceHash": "d89871bb479b650836e60deb8c2006e4e641279cfcd8449e7c6f4bf78580cd1d",
+      "targetHash": "b3a2b6e4c0b60ce3d0e134806c674fd19dd5e512044537cb5c5fcd6e4b8a667e",
+      "machineHash": "b3a2b6e4c0b60ce3d0e134806c674fd19dd5e512044537cb5c5fcd6e4b8a667e",
+      "machineText": "macOS 应用包中包含配套程序。设置 `darwin.microphone_usage_description` 可添加用途说明文本；未提供自定义权利文件时，还会添加音频输入权利。自定义 plist 和权利源文件保持不变。导出的 RSA PKCS#12 身份会在所有桌面主机上使用 Go 签名；`identity: \"-\"` 用于选择可移植的临时签名。钥匙串身份在 macOS 上继续使用 `codesign`。票据装订在 Go 中运行。公证提交可以使用现有的 macOS 公证钥匙串配置文件，也可以使用 App Store Connect 团队 API 凭据：",
       "status": "machine-translated",
       "sourcePreview": "macOS app bundles include companion programs. Set `darwin.microphone_usage_description` to add the u…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:09Z"
+      "updatedAt": "2026-12-22T09:27:18Z"
     },
     "b0067-text-01": {
       "sourceHash": "2b268b7d83a26619d8dbe9a168e6bc70672680d8660a75c40391cf6f240821c3",
@@ -823,16 +823,16 @@
       "updatedAt": "2026-11-01T04:33:09Z"
     },
     "b0068-text-01": {
-      "sourceHash": "ec3c1d7db13ffbd40600d8f27e569f1a57f4f9c7b5e7ff977edd9b489501c666",
-      "targetHash": "7f2ccd6895c75fc99f14b39f4be70491df0b5a6787e24671bf90521d0750c097",
-      "machineHash": "7f2ccd6895c75fc99f14b39f4be70491df0b5a6787e24671bf90521d0750c097",
-      "machineText": "可移植证书签名支持采用 AES/PBKDF2 或旧版3DES 加密的 PKCS#12文件中的 RSA 身份。使用 RC2 加密的导出文件必须以受支持的密码重新导出。用于公证的可移植签名需要明确指定 SHA-2 RFC 3161时间戳服务；Go 验证器会拒绝旧版 SHA-1时间戳签名。票据服务遵循观测到的 Apple 协议，并固定信任 Apple Root G3；Gatekeeper 仍是分发信任和吊销的最终判定方。",
+      "sourceHash": "7efe0af426a3f3d17ee60d50919d63a7ecb1c63d378e839153a405c274aeba86",
+      "targetHash": "393483ecfcd4c82484a894daebc6f55cee2d584b94a159758386d128b106e1c6",
+      "machineHash": "393483ecfcd4c82484a894daebc6f55cee2d584b94a159758386d128b106e1c6",
+      "machineText": "可移植证书签名支持 AES/PBKDF2 或旧版 3DES PKCS#12 文件中的 RSA 身份。必须使用受支持的密码算法重新导出采用 RC2 加密的导出文件。经过公证的可移植签名需要显式指定 SHA-2 RFC 3161 时间戳服务；Go 验证器会拒绝旧版 SHA-1 时间戳签名。票据服务遵循观察到的 Apple 协议并固定信任 Apple Root G3；Gatekeeper 仍是分发信任和吊销的最终权威。",
       "status": "machine-translated",
       "sourcePreview": "Portable certificate signing supports RSA identities in AES/PBKDF2 or legacy 3DES PKCS#12 files. RC2…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:09Z"
+      "updatedAt": "2026-12-22T09:27:18Z"
     },
     "b0069-text-01": {
       "sourceHash": "2a1e4d142d34e5ab0e0ff1a5965215d7cb7bc79c96e64f04a7941871eac592f4",

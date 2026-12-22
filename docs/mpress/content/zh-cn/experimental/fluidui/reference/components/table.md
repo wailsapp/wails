@@ -1,6 +1,6 @@
 ---
 title: "表格"
-description: "表格以对齐的列排列少量行。它会随行数自然增长；当各列的总宽度超过可用空间时，可横向滚动。如果用户需要排序、搜索或分页，请使用数据表格。"
+description: "表格以对齐的列呈现少量数据行，最多为1,000行。它会随数据行增多而扩展；当各列的总宽度超过可用空间时，可以横向滚动。当用户需要排序、搜索或分页，或者数据行较多时，请使用数据表格。"
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

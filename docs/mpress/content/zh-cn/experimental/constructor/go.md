@@ -166,14 +166,17 @@ Inspector 中的**行键**可从结构体字段中选择。Constructor 会依次
 
 ### 在应用程序启动时加载数据
 
-右键单击页面并选择**加载时…**。这会向视图的类型添加一个方法：
+右键单击页面，然后选择**加载时…**。这会向视图的类型添加一个空方法：
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+在其中填入要加载的内容，例如
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`。
 
 视图首次打开时，它会在 UI 线程之外运行一次。保存操作导致视图重新加载时不会再次运行，窗口关闭后重新打开时也不会。你也可以在`LoadView`之前的`main.go`中执行此操作；Settings 正是以这种方式调用`preferences.Open()`。
 

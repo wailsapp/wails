@@ -1,6 +1,6 @@
 ---
 title: "動画"
-description: "動画は、プラットフォームのメディアフレームワークを介してファイル、ストリーム、または YouTube アドレスを再生し、再生、タイムライン、時刻、音声、全画面表示のコントロールの下で、ウィンドウの他の部分とともにフレームを GPU で描画します。"
+description: "動画は、プラットフォームのメディアフレームワークを介してファイル、ストリーム、または YouTube アドレスを再生し、再生、タイムライン、時間、音声の各コントロールの下で、ウィンドウの他の部分とともに GPU 上にフレームを描画します。組み込みプレーヤーは macOS と Linux 向けで、Linux では GStreamer が必要です。Windows と iOS には組み込みプレーヤーはありません。YouTube アドレスには yt-dlp が必要です。全画面表示ボタンはデフォルトのコントロールには含まれておらず、動作させるには Fullscreen コールバックが必要です。"
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

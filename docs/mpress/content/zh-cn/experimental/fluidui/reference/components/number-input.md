@@ -1,6 +1,6 @@
 ---
 title: "数字输入框"
-description: "数字输入框可通过键盘、方向键或拖动其标签来编辑数字。它可以包含单位、auto 等关键字、步长和限制。"
+description: "数字输入框可通过键盘输入、方向键或在字段上拖动来编辑数值。它可以带有单位、auto 等关键字、步长和取值限制。"
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

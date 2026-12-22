@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T21:54:55Z"
     },
     "fm-description": {
-      "sourceHash": "2ce7c0726de1f33195c585ce2c2b8f758c4b66b85acf0ef5938493e9d3590556",
-      "targetHash": "02abf8516ab6557e7c386bfca292fc48d4b9ea0236eaff978ad8b626d041f820",
-      "machineHash": "02abf8516ab6557e7c386bfca292fc48d4b9ea0236eaff978ad8b626d041f820",
-      "machineText": "Une boîte de dialogue d’alerte demande à l’utilisateur de confirmer une action irréversible. Elle est modale, ignore les clics effectués à l’extérieur et place le focus sur Annuler afin que la touche Entrée ne confirme jamais l’action par accident.",
+      "sourceHash": "c17488141b44f1d3c597aed5b2eb283d0bacefb356561e4dac1998ebd748c9c1",
+      "targetHash": "17f56449b046346bda3147d4b1d7df649a49141b6e7b6b5741c4a0d06494de06",
+      "machineHash": "17f56449b046346bda3147d4b1d7df649a49141b6e7b6b5741c4a0d06494de06",
+      "machineText": "Une boîte de dialogue d’alerte demande à l’utilisateur de confirmer une action irréversible. Elle est modale, ignore les clics effectués à l’extérieur et, lorsque CancelID désigne son bouton Annuler, place le focus sur celui-ci afin que la touche Entrée ne confirme jamais l’action par inadvertance.",
       "status": "machine-translated",
       "sourcePreview": "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores c…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:54:55Z"
+      "updatedAt": "2026-12-22T09:25:23Z"
     },
     "fm-title": {
       "sourceHash": "247b86b1a288d080c9271da77473b716bd3129fd35cca0674f9816b9cecb4f61",

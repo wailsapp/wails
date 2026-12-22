@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:25:42Z"
     },
     "fm-description": {
-      "sourceHash": "38cde7782becd2928b9ed0046f618237e67dea853bbff445ac5342dbe7792621",
-      "targetHash": "16fef916f66c7a23897aad345c18b532a380c004b30eec97733c78833a0a524e",
-      "machineHash": "16fef916f66c7a23897aad345c18b532a380c004b30eec97733c78833a0a524e",
-      "machineText": "Un sélecteur d’heure permet de modifier une heure de la journée champ par champ, à l’aide des touches fléchées ou par saisie. Sa précision peut être l’heure, la minute ou la seconde.",
+      "sourceHash": "a51b721229073f819189ea09b2f1d2e15525bce413ee7162ee1c2d30e55ceda4",
+      "targetHash": "e3f996f51174f920221d6576fc306c4be6d1e22d918458fd489d890bc6a74f04",
+      "machineHash": "e3f996f51174f920221d6576fc306c4be6d1e22d918458fd489d890bc6a74f04",
+      "machineText": "Un sélecteur d’heure permet de modifier une heure de la journée dans un seul champ de texte, par saisie ou à l’aide des touches fléchées Haut et Bas. Sa précision peut être à l’heure, à la minute ou à la seconde.",
       "status": "machine-translated",
-      "sourcePreview": "A time picker edits a time of day field by field, with the arrow keys or typing. Its precision can b…",
+      "sourcePreview": "A time picker edits a time of day in one text field, by typing or with the Up and Down arrow keys. I…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:25:42Z"
+      "updatedAt": "2026-12-22T09:26:27Z"
     },
     "fm-title": {
       "sourceHash": "f1da28ad2044d469fdb37ea6a146cf3ee8b15a6e22e812432b7c175cde60f6b5",
@@ -211,28 +211,28 @@
       "updatedAt": "2026-12-21T22:25:42Z"
     },
     "h0001-text-001": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "8c4f3b5b57f3380a658c5deca5667122e15140b9054847310ff8a82b6839ffde",
-      "machineHash": "8c4f3b5b57f3380a658c5deca5667122e15140b9054847310ff8a82b6839ffde",
-      "machineText": "Un champ d’heure affichant 07:30 avec ses segments d’heure et de minute, au-dessus de la ligne Alarme à 07:30",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "ec116911a974f769f8c06d16abcce45653489a999c4417f62d7c2e2bee55d821",
+      "machineHash": "ec116911a974f769f8c06d16abcce45653489a999c4417f62d7c2e2bee55d821",
+      "machineText": "Un champ d’heure affichant 07:30, au-dessus de la ligne Alarme à 07:30",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:25:42Z"
+      "updatedAt": "2026-12-22T09:26:27Z"
     },
     "h0001-text-002": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "8c4f3b5b57f3380a658c5deca5667122e15140b9054847310ff8a82b6839ffde",
-      "machineHash": "8c4f3b5b57f3380a658c5deca5667122e15140b9054847310ff8a82b6839ffde",
-      "machineText": "Un champ d’heure affichant 07:30 avec ses segments d’heure et de minute, au-dessus de la ligne Alarme à 07:30",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "ec116911a974f769f8c06d16abcce45653489a999c4417f62d7c2e2bee55d821",
+      "machineHash": "ec116911a974f769f8c06d16abcce45653489a999c4417f62d7c2e2bee55d821",
+      "machineText": "Un champ d’heure affichant 07:30, au-dessus de la ligne Alarme à 07:30",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:25:42Z"
+      "updatedAt": "2026-12-22T09:26:27Z"
     }
   }
 }

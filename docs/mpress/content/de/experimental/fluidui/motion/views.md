@@ -155,10 +155,10 @@ home.view.json node card property motion.enter.opcity: unknown property; did you
 
 `wails3 edit list` gibt unter `motion` aus, was `motion` akzeptiert: seine Schlüssel, Eigenschaften und Voreinstellungen sowie die gängigen Eintritte, Austritte, Easing-Funktionen, Federn und Effekte. Das Werkzeug `wails_view_catalog` in `wails3 mcp` stellt Agenten dieselben Informationen bereit, und `wails_view_check` validiert sie.
 
-Die Arbeitsfläche von Constructor zeigt einen Knoten im Ruhezustand, damit Bewegungen die Bearbeitung nicht behindern, und behält beim Speichern den Schlüssel `motion` bei. Der Inspector enthält unter „Stil“ einen Abschnitt „Bewegung“ mit „Eintritt“ und „Austritt“. „Abspielen“ zeigt beide auf der Arbeitsfläche, ohne die Datei zu ändern. `wails3 shot` und `wails_view_shot` zeigen, wo die Bewegung endet. Reduzierte Bewegung funktioniert wie [in Go](/experimental/fluidui/motion/#reduced-motion).
+Die Arbeitsfläche von Constructor zeigt einen ruhenden Knoten, damit Animationen die Bearbeitung nicht behindern, und behält beim Speichern den Schlüssel `motion` bei. Der Inspector enthält einen Tab „Motion“ mit „Enter“ und „Exit“. „Play“ zeigt beide Animationen auf der Arbeitsfläche, ohne die Datei zu ändern. `wails3 shot` und `wails_view_shot` zeigen, wo die Animation endet. Reduzierte Bewegung funktioniert wie [in Go](/experimental/fluidui/motion/#reduced-motion).
 
 `wails3 edit eject` schreibt Bewegungen als Go-Code in Form von `WithMotion` und `WithAnimationPreset` sowie einen Seitenknoten als `fluidui.Pages`, wobei die Paare seiner Szene ausgeschrieben werden. Morph-Zustände benötigen Go-Code, der die Änderungen angibt. Daher hinterlässt es ein `TODO`, das sie benennt.
 
-Einige Funktionen sind nur in Go verfügbar: Textbewegungen, Wipes, Filter als `WithWipe`, Varianten, Ziehen, Zeitleisten, Partikel, Glas und Shader. Mit einem `go-element`-Knoten kannst du jede davon in eine Ansicht einfügen. Weitere Informationen findest du im Ansichtsleitfaden unter `AGENTS.md` deines Projekts.
+Views können Filter wie `blur` und `brightness` animieren und verfügen über den oben beschriebenen Effekt `wipe`. Einige Funktionen sind nur in Go verfügbar: Textanimationen, `WithWipe`, Varianten, Ziehen, Zeitleisten, Partikel, Glas und Shader. Ein `go-element`-Knoten kann jede davon in eine View einfügen. Weitere Informationen findest du im View-Leitfaden in `AGENTS.md` deines Projekts.
 
 Als Nächstes: [Komponentengalerie](/experimental/fluidui/components/).

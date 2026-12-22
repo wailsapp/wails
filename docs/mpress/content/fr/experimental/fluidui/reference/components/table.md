@@ -1,6 +1,6 @@
 ---
 title: "Tableau"
-description: "Un tableau présente un petit nombre de lignes dans des colonnes alignées. Il s’agrandit pour contenir ses lignes et défile horizontalement lorsque les colonnes dépassent l’espace disponible. Utilisez une table de données lorsque l’utilisateur doit effectuer un tri, une recherche ou une pagination."
+description: "Un tableau présente un petit ensemble de lignes, au maximum 1,000, dans des colonnes alignées. Il s’agrandit pour s’adapter à ses lignes et défile horizontalement lorsque les colonnes sont plus larges que l’espace disponible. Utilisez un tableau de données lorsque l’utilisateur doit trier, rechercher ou parcourir les données par pages, ou lorsque le nombre de lignes est plus élevé."
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

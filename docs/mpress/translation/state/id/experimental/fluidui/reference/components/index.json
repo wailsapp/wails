@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:07:48Z"
     },
     "b0028-heading-01": {
-      "sourceHash": "a1f86a8e3ef95b48b9cce313315caa67e1059fc72591156a44e9150267282079",
-      "targetHash": "c1daa78899560dd0d9ea92b6581b628f60225f611b8f906e4bb5d37686ff0f8a",
-      "machineHash": "c1daa78899560dd0d9ea92b6581b628f60225f611b8f906e4bb5d37686ff0f8a",
-      "machineText": "![Kolom waktu yang menampilkan 07:30 dengan segmen jam dan menit, di atas teks Alarm pada 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![Kolom waktu yang menampilkan 07:30 dengan segmen jam dan menit, di atas teks Alarm pada 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
+      "sourceHash": "a212c754a52c971be0eff34ca2df3679f4e94c207ea2dac80dc32c235a7d43f3",
+      "targetHash": "a5e500b683a917b0760e3b0d3ac77fffdd0deb60a2ec09f47f353bfc9f85ab45",
+      "machineHash": "a5e500b683a917b0760e3b0d3ac77fffdd0deb60a2ec09f47f353bfc9f85ab45",
+      "machineText": "![Kolom waktu yang menampilkan 07:30, di atas baris Alarm pada 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![Kolom waktu yang menampilkan 07:30, di atas baris Alarm pada 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
       "status": "machine-translated",
-      "sourcePreview": "![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/asse…",
+      "sourcePreview": "![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-d…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:48Z"
+      "updatedAt": "2026-12-22T09:25:53Z"
     },
     "b0029-text-01": {
       "sourceHash": "9b37efb3b47b9959a3c9035e96364a69d80190bbdae68a251af7c9a3ce1aa5d0",

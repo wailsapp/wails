@@ -1,6 +1,6 @@
 ---
 title: "長寬比"
-description: "長寬比方塊會讓高度與寬度保持一定比例，使影片或圖片在任何尺寸下都維持原有形狀。其子元素會填滿方塊。"
+description: "長寬比方塊會讓高度與寬度保持一定比例，因此影片或圖片無論大小都能維持原有形狀。若其子元件使用 .Fill()，就會填滿方塊。"
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

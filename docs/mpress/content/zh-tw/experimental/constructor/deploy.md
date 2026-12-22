@@ -40,7 +40,7 @@ Console 會顯示其輸出，完成時標題會顯示「Built」或「Packaged�
 
 @end
 
-你的選擇會儲存在 `wails.yaml` 中，作為各系統下的 `formats:`。若缺少某個套件所需的工具，該套件會顯示警告按鈕（例如 **Needs NSIS**），而非開關。
+您的選擇會儲存在`wails.yaml`中，並列於各系統下的`formats:`。若套件所需的工具不存在，其開關旁會顯示警告按鈕，例如**需要 NSIS**。
 
 下方的 **Other targets** 會列出其他系統，以及各系統可產生的套件數量。當這部電腦具備相應能力時，選擇一個系統即可設定其產生項目，並從這裡為該系統封裝。**Tools** 會說明為其他系統建置所需的工具，例如 Docker 或 Podman。
 
@@ -50,7 +50,7 @@ Console 會顯示其輸出，完成時標題會顯示「Built」或「Packaged�
 
 @tabs{sync-key="platform"}
 [macOS]
-在 macOS 設定的 **Signing** 下設定 **Signing identity**。若未設定，應用程式只會進行臨時簽署，且僅適用於這部 Mac。若有來自 `xcrun notarytool store-credentials` 的 **Keychain profile**，或有 App Store Connect API 金鑰、其 ID 和簽發者 ID，Package 也會進行公證。
+在 macOS 設定的**簽署**下設定**簽署身分**。若未設定，應用程式會以臨時方式簽署，且僅適用於這台 Mac。若使用來自`xcrun notarytool store-credentials`的**鑰匙圈描述檔**，或使用 App Store Connect API 金鑰及其 ID 和簽發者 ID，Package 也會為應用程式進行公證。
 
 [Windows]
 在 Windows 設定的 **Signing** 下設定 **Certificate file**（`.pfx`）或 **Certificate thumbprint**。使用憑證指紋需要 SignTool。除非另行設定，**Timestamp server** 為 `http://timestamp.digicert.com`。
@@ -96,6 +96,6 @@ Sign 會將名為 `signed` 的設定檔寫入 `wails.yaml`；開啟 Sign 後，P
 
 **管線**會在建置與封裝步驟執行前，根據建置系統[Wake](/experimental/wake/)的計畫繪出這些步驟：檢視畫面、圖示、編譯、簽署及各個套件。執行時，每個步驟會亮起，接著顯示所耗時間；若沒有任何變更，則顯示「已是最新狀態」。按一下已完成的步驟可查看其產出；若步驟失敗，按一下即可在主控台中查看原因。拖曳即可在管線中移動。使用滑鼠滾輪、雙指撥動縮放手勢或按住 Ctrl 滾動即可縮放。
 
-在 Wake 推出前建立的專案使用 Taskfile 建置。其部署階段可以運作，但部分設定會變暗，且「簽署」會顯示「僅限 Wake」。`wails3 migrate`可將專案移轉至 Wake。
+在 Wake 推出前建立的專案會使用 Taskfile 建置。其 Deploy 階段可以運作，但部分設定會呈灰色，而 Sign 會顯示「僅限 Wake」。`wails3 migrate`目前尚無法移轉這類專案；若要將其移至 Wake，請使用`wails3 init`建立新專案，再依照[已知限制](/experimental/fluidui/what-to-expect/)中的說明，複製您的`main.go`、`views/`和圖片。
 
 下一步：[設定與教學課程](/experimental/constructor/settings/)。

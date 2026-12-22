@@ -1,13 +1,13 @@
 ---
 title: "Sélecteur d’heure"
-description: "Un sélecteur d’heure permet de modifier une heure de la journée champ par champ, à l’aide des touches fléchées ou par saisie. Sa précision peut être l’heure, la minute ou la seconde."
+description: "Un sélecteur d’heure permet de modifier une heure de la journée dans un seul champ de texte, par saisie ou à l’aide des touches fléchées Haut et Bas. Sa précision peut être à l’heure, à la minute ou à la seconde."
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Un champ d’heure affichant 07:30 avec ses segments d’heure et de minute, au-dessus de la ligne Alarme à 07:30" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Un champ d’heure affichant 07:30 avec ses segments d’heure et de minute, au-dessus de la ligne Alarme à 07:30" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Un champ d’heure affichant 07:30, au-dessus de la ligne Alarme à 07:30" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Un champ d’heure affichant 07:30, au-dessus de la ligne Alarme à 07:30" width="302" height="137">
 </figure>
 
 ## Exemple

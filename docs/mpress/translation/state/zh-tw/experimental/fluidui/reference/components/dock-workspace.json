@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:07:09Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "dc777ea336b6c8421c463dfc109595769a8ca5cb914408b0aa90f770b4893905",
-      "machineHash": "dc777ea336b6c8421c463dfc109595769a8ca5cb914408b0aa90f770b4893905",
-      "machineText": "停駐工作區是一種 IDE 風格的面板配置，由分頁群組與分割區域組成。使用者可拖曳分頁，將其併入群組、分割、浮動或隱藏，並可儲存及還原版面配置。在應用程式中應使用 NewWorkspace：它會包裝 NewDockWorkspace 的版面配置模型，並使用外觀主題的框架將其掛載。",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "915a317e588c2cb0ff24a9dbcde2aa167480f60afdb597a622fe6963ad9e93f6",
+      "machineHash": "915a317e588c2cb0ff24a9dbcde2aa167480f60afdb597a622fe6963ad9e93f6",
+      "machineText": "停駐工作區是 IDE 風格的面板配置，由分頁群組和分割區域組成；使用者可拖曳分頁，將其合併、分割或設為浮動，也可關閉面板，並能儲存及還原版面配置。在應用程式中應使用 NewWorkspace：它封裝 NewDockWorkspace 的版面配置模型，並使用外觀主題的介面框架掛載該模型。",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:09Z"
+      "updatedAt": "2026-12-22T09:25:40Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

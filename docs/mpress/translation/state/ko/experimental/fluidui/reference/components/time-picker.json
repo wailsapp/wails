@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:31:01Z"
     },
     "fm-description": {
-      "sourceHash": "38cde7782becd2928b9ed0046f618237e67dea853bbff445ac5342dbe7792621",
-      "targetHash": "ccfeb50756022556a8591ca7135f4bcc5e300b07055c7e4361cfeaadc0906ca4",
-      "machineHash": "ccfeb50756022556a8591ca7135f4bcc5e300b07055c7e4361cfeaadc0906ca4",
-      "machineText": "시간 선택기는 화살표 키나 직접 입력을 사용해 하루 중 시간을 필드별로 편집합니다. 정밀도는 시간, 분 또는 초 단위로 설정할 수 있습니다.",
+      "sourceHash": "a51b721229073f819189ea09b2f1d2e15525bce413ee7162ee1c2d30e55ceda4",
+      "targetHash": "62b6422c011404dbfc4f1382ecb2dc272b6da7e5cfd02146c48a44b4187b89eb",
+      "machineHash": "62b6422c011404dbfc4f1382ecb2dc272b6da7e5cfd02146c48a44b4187b89eb",
+      "machineText": "시간 선택기는 하나의 텍스트 필드에서 입력하거나 위쪽 및 아래쪽 화살표 키를 사용하여 하루 중 시간을 편집합니다. 정밀도는 시, 분 또는 초 단위로 설정할 수 있습니다.",
       "status": "machine-translated",
-      "sourcePreview": "A time picker edits a time of day field by field, with the arrow keys or typing. Its precision can b…",
+      "sourcePreview": "A time picker edits a time of day in one text field, by typing or with the Up and Down arrow keys. I…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:01Z"
+      "updatedAt": "2026-12-22T09:26:47Z"
     },
     "fm-title": {
       "sourceHash": "f1da28ad2044d469fdb37ea6a146cf3ee8b15a6e22e812432b7c175cde60f6b5",
@@ -211,28 +211,28 @@
       "updatedAt": "2026-12-21T22:31:01Z"
     },
     "h0001-text-001": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "ff325ebfa2bf776f7d1fbaf2f0e1f7114875c2c85609450e6d9986eebce0eb08",
-      "machineHash": "ff325ebfa2bf776f7d1fbaf2f0e1f7114875c2c85609450e6d9986eebce0eb08",
-      "machineText": "시 및 분 세그먼트로 07:30을 표시하는 시간 필드와 그 아래의 알람 시간 07:30 문구",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "eb8ea4c975788cf3a627ac7ab191cbd93f4f886f91e019c6c1ea0fc9240e88d8",
+      "machineHash": "eb8ea4c975788cf3a627ac7ab191cbd93f4f886f91e019c6c1ea0fc9240e88d8",
+      "machineText": "07:30이 표시된 시간 필드와 그 아래의 Alarm at 07:30 문구",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:01Z"
+      "updatedAt": "2026-12-22T09:26:47Z"
     },
     "h0001-text-002": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "ff325ebfa2bf776f7d1fbaf2f0e1f7114875c2c85609450e6d9986eebce0eb08",
-      "machineHash": "ff325ebfa2bf776f7d1fbaf2f0e1f7114875c2c85609450e6d9986eebce0eb08",
-      "machineText": "시 및 분 세그먼트로 07:30을 표시하는 시간 필드와 그 아래의 알람 시간 07:30 문구",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "eb8ea4c975788cf3a627ac7ab191cbd93f4f886f91e019c6c1ea0fc9240e88d8",
+      "machineHash": "eb8ea4c975788cf3a627ac7ab191cbd93f4f886f91e019c6c1ea0fc9240e88d8",
+      "machineText": "07:30이 표시된 시간 필드와 그 아래의 Alarm at 07:30 문구",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:01Z"
+      "updatedAt": "2026-12-22T09:26:47Z"
     }
   }
 }

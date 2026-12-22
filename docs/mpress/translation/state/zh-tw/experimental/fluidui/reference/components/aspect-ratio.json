@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:57:59Z"
     },
     "fm-description": {
-      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
-      "targetHash": "87d1c9501aa8e321ae83dd2b7810521a4c3d34547e4e0bb039253c7a21c3df93",
-      "machineHash": "87d1c9501aa8e321ae83dd2b7810521a4c3d34547e4e0bb039253c7a21c3df93",
-      "machineText": "長寬比方塊會讓高度與寬度保持一定比例，使影片或圖片在任何尺寸下都維持原有形狀。其子元素會填滿方塊。",
+      "sourceHash": "e11b7700ba969be6fc4038bdaab793b16b19aa41689d1fe047eb80fd1bc9ce7a",
+      "targetHash": "44acf327c0563ef9bb175d4dc3c1d134b9bff397b5232a94f29454d6ecf0b11f",
+      "machineHash": "44acf327c0563ef9bb175d4dc3c1d134b9bff397b5232a94f29454d6ecf0b11f",
+      "machineText": "長寬比方塊會讓高度與寬度保持一定比例，因此影片或圖片無論大小都能維持原有形狀。若其子元件使用 .Fill()，就會填滿方塊。",
       "status": "machine-translated",
       "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:57:59Z"
+      "updatedAt": "2026-12-22T09:25:33Z"
     },
     "fm-title": {
       "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",

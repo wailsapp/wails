@@ -1,6 +1,6 @@
 ---
 title: "Sélecteur natif"
-description: "Un sélecteur natif est la liste déroulante propre à la plateforme, dessinée par le système d’exploitation. Utilisez-le lorsque l’apparence du système ou son comportement sur les appareils tactiles est important."
+description: "Un sélecteur natif est une liste déroulante qui accepte une simple liste d’options et se comporte comme un sélecteur propre à la plateforme. Il s’agit d’un menu rendu par le GPU avec le reste de la fenêtre, et non par le système d’exploitation."
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "图像"
-description: "图像用于显示位图或 SVG，数据可来自内存，也可在后台从路径或 URL 加载。SVG 能以矢量形式按任意尺寸绘制，并播放一次 CSS 动画。Fit 决定图像如何填充其容器，Radius 则用于设置圆角。"
+description: "图像可显示位图或 SVG；数据既可来自内存，也可在后台从路径或 data:image URL 加载。默认情况下，只能加载工作目录下的文件，且不会下载任何内容；UI.SetImageLoader 可更改此行为。SVG 会以矢量形式按任意尺寸绘制，并播放一次其 CSS 动画。Fit 用于选择图像填充其容器的方式，Radius 用于设置圆角。"
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -17,7 +17,7 @@ sourcePath: "experimental/fluidui/reference/components/image.md"
 ```go
 func imageExample() fluidui.Element {
 	// Any image.Image becomes a Bitmap. fluidui.LoadBitmap reads one from a file, and
-	// ImageProps.Source loads one in the background by path or URL.
+	// ImageProps.Source loads one in the background by path or data:image URL.
 	canvas := image.NewRGBA(image.Rect(0, 0, 320, 180))
 	for y := range 180 {
 		for x := range 320 {

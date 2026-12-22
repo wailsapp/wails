@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-21T22:17:09Z"
     },
     "fm-description": {
-      "sourceHash": "14efa9026f625dc2efedb5f46d2d554c2a6cdaf5cbfdd708cb24e78d1dd8814f",
-      "targetHash": "9eacd62f9ac1d4e5b673e572c185be7535c1fa15f7b94c14c019935123d71070",
-      "machineHash": "9eacd62f9ac1d4e5b673e572c185be7535c1fa15f7b94c14c019935123d71070",
-      "machineText": "原生選取器是由作業系統繪製的平台下拉式選單。當系統外觀或其在觸控裝置上的行為很重要時，請使用它。",
+      "sourceHash": "47c25390227cedcf06dd56053bd67fac9b06b0cc242a231b3529c8fbaaeb4e13",
+      "targetHash": "c22913a227e640bd673fe3cbadf0f9436789a9a210a5ca8fb644c630baabc354",
+      "machineHash": "c22913a227e640bd673fe3cbadf0f9436789a9a210a5ca8fb644c630baabc354",
+      "machineText": "原生選取器是接受純選項清單的下拉式選單，其行為與平台選取器相同。它並非由作業系統繪製，而是與視窗其餘部分一同由 GPU 繪製的選單。",
       "status": "machine-translated",
-      "sourcePreview": "A native select is the platform's own drop-down, drawn by the operating system. Use it where the sys…",
+      "sourcePreview": "A native select is a drop-down that takes a plain list of options and behaves like a platform select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:17:09Z"
+      "updatedAt": "2026-12-22T09:26:07Z"
     },
     "fm-title": {
       "sourceHash": "73e6f710a839bf58ea9ecc5b70f35e7f37145e325bb1745a5ae2162bfbee14ab",

@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:05:20Z"
     },
     "fm-description": {
-      "sourceHash": "d04d1cb04aa957f29f3b07ab0b4c57f47f7fcfba73a7e73c780e6bfeb4ee192e",
-      "targetHash": "9829633e0268cd31b90f609e51d5c76216ad0792642cecff6ad828b1fabb888a",
-      "machineHash": "9829633e0268cd31b90f609e51d5c76216ad0792642cecff6ad828b1fabb888a",
-      "machineText": "Uma imagem exibe um bitmap ou um SVG, fornecido pela memória ou carregado em segundo plano de um caminho ou URL. Um SVG é desenhado como vetor em qualquer tamanho e reproduz suas animações CSS uma vez. Fit define como ele preenche sua caixa, e Radius arredonda os cantos.",
+      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
+      "targetHash": "27bd5552e662867a030a28f8ab985fecdeb644e9c09c35c65af727b5fe6831e7",
+      "machineHash": "27bd5552e662867a030a28f8ab985fecdeb644e9c09c35c65af727b5fe6831e7",
+      "machineText": "Uma imagem exibe um bitmap ou SVG, armazenado na memória ou carregado em segundo plano de um caminho ou de uma URL data:image. Por padrão, somente arquivos no diretório de trabalho podem ser carregados e nenhum conteúdo é baixado; UI.SetImageLoader altera esse comportamento. Um SVG é renderizado como vetor em qualquer tamanho e executa suas animações CSS uma vez. Fit define como a imagem preenche sua caixa, e Radius arredonda os cantos.",
       "status": "machine-translated",
-      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SV…",
+      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:05:20Z"
+      "updatedAt": "2026-12-22T09:25:46Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

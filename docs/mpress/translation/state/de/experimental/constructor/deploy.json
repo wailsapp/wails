@@ -199,16 +199,16 @@
       "updatedAt": "2026-12-21T21:30:56Z"
     },
     "b0016-text-01": {
-      "sourceHash": "7472726c3e2892e6212630a2306fd1d2390ce6c8685f7f2f825f7d7c174ba5ef",
-      "targetHash": "45ddefbce7bf29462e53b52b7fef42fcf3722dca0073b0e12a0bd39b85577f4a",
-      "machineHash": "45ddefbce7bf29462e53b52b7fef42fcf3722dca0073b0e12a0bd39b85577f4a",
-      "machineText": "Deine Auswahl wird unter jedem System als `formats:` in `wails.yaml` gespeichert. Fehlt das Werkzeug für ein Paket, wird statt des Schalters eine Warnschaltfläche wie **NSIS erforderlich** angezeigt.",
+      "sourceHash": "05fbaafcf67c8d9777cf6d8d6ceea89bae12d66e763011042428778b3eac5b38",
+      "targetHash": "57c92f77eda86994c14dca431ebfe81ddfbfb898d8f4e6ef4351caee41f09ab1",
+      "machineHash": "57c92f77eda86994c14dca431ebfe81ddfbfb898d8f4e6ef4351caee41f09ab1",
+      "machineText": "Ihre Auswahl wird in `wails.yaml` als `formats:` unter dem jeweiligen System gespeichert. Fehlt das Tool für ein Paket, wird neben dessen Schalter eine Warnschaltfläche wie **Benötigt NSIS** angezeigt.",
       "status": "machine-translated",
       "sourcePreview": "Your choices are saved in `wails.yaml`, as `formats:` under each system. A package whose tool is mis…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:56Z"
+      "updatedAt": "2026-12-22T09:24:38Z"
     },
     "b0017-text-01": {
       "sourceHash": "4146315047e2db5a35e2355a80ba19094754e1df54bbefd67d3e8f9cb544ca4a",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:30:56Z"
     },
     "b0020-text-01": {
-      "sourceHash": "8127c1696f13aeffdaf24c00f2e44ee1ef570f62f9174e8b54f64f03b938b642",
-      "targetHash": "964aad91f9c5865054c60d0b1fcfb5ef3ba1df3f4c3714999d5e62080d5da814",
-      "machineHash": "964aad91f9c5865054c60d0b1fcfb5ef3ba1df3f4c3714999d5e62080d5da814",
-      "machineText": "Eine **Signierungsidentität** unter **Signierung** in den macOS-Einstellungen. Ohne eine solche Identität wird eine Anwendung ad hoc und nur für diesen Mac signiert. Mit einem **Schlüsselbundprofil** aus `xcrun notarytool store-credentials` oder mit einem App-Store-Connect-API-Schlüssel samt dessen ID und Aussteller-ID wird sie von „Paketieren“ zusätzlich notarisiert.",
+      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
+      "targetHash": "638c58f7f73dd6d060095e7a18fec9415413b5c90f2701c2d800eb699613ef54",
+      "machineHash": "638c58f7f73dd6d060095e7a18fec9415413b5c90f2701c2d800eb699613ef54",
+      "machineText": "In den macOS-Einstellungen unter **Signierung** können Sie eine **Signierungsidentität** angeben. Ohne diese wird eine Anwendung ad hoc und nur für diesen Mac signiert. Mit einem **Schlüsselbundprofil** aus `xcrun notarytool store-credentials` oder mit einem App Store Connect API-Schlüssel samt dessen ID und Aussteller-ID notarisiert Package die Anwendung ebenfalls.",
       "status": "machine-translated",
       "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:56Z"
+      "updatedAt": "2026-12-22T09:24:38Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",
@@ -499,16 +499,16 @@
       "updatedAt": "2026-12-21T21:30:56Z"
     },
     "b0041-text-01": {
-      "sourceHash": "a2b38ebb4202e2380b3e22effce5743e6c33361a3b2b42ba254f5a3f5d7f5829",
-      "targetHash": "b176839b2b61b745b4990e9530fabd3f5440a101abfc9978ea1f37004519144d",
-      "machineHash": "b176839b2b61b745b4990e9530fabd3f5440a101abfc9978ea1f37004519144d",
-      "machineText": "Ein vor Wake erstelltes Projekt verwendet zum Bauen ein Taskfile. Seine Deploy-Phase funktioniert, einige Einstellungen sind jedoch abgeblendet, und bei Sign steht „Nur Wake“. `wails3 migrate` migriert das Projekt zu Wake.",
+      "sourceHash": "489fddaa3af0b443b3700df31327d44f68b28741ed52e452cb9973ac237392ff",
+      "targetHash": "0f68ae0417746728e80f2d9904075d56ab1a156f9212ea32de9ac9469c37092c",
+      "machineHash": "0f68ae0417746728e80f2d9904075d56ab1a156f9212ea32de9ac9469c37092c",
+      "machineText": "Ein vor Wake erstelltes Projekt wird mit einem Taskfile gebaut. Seine Deploy-Phase funktioniert, einige Einstellungen sind jedoch abgeblendet, und unter Sign steht „Nur Wake“. `wails3 migrate` kann ein solches Projekt noch nicht migrieren. Um es auf Wake umzustellen, erstellen Sie daher mit `wails3 init` ein neues Projekt und kopieren Sie Ihre `main.go`, `views/` und Bilder hinein, wie unter [Bekannte Einschränkungen](/experimental/fluidui/what-to-expect/) beschrieben.",
       "status": "machine-translated",
       "sourcePreview": "A project made before Wake builds with a Taskfile. Its Deploy stage works, but some settings are dim…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:56Z"
+      "updatedAt": "2026-12-22T09:24:38Z"
     },
     "b0042-text-01": {
       "sourceHash": "0b26a5c94f5af787ec3b1814cebe986991816adaf34df61023c7cdacf472e943",

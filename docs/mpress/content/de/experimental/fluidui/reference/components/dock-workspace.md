@@ -1,6 +1,6 @@
 ---
 title: "Dock-Arbeitsbereich"
-description: "Ein Dock-Arbeitsbereich ist eine IDE-ähnliche Anordnung von Panels in Registerkartengruppen und Teilungen. Benutzer können Registerkarten ziehen, um sie zusammenzuführen, zu teilen, frei schweben zu lassen oder auszublenden; das Layout lässt sich speichern und wiederherstellen. Verwenden Sie in einer App NewWorkspace: Es umschließt das Layoutmodell von NewDockWorkspace und bindet es mit dem Chrome des Skins ein."
+description: "Ein Dock-Arbeitsbereich ist eine IDE-ähnliche Anordnung von Panels in Registerkartengruppen und geteilten Bereichen. Benutzer können Registerkarten ziehen, um sie einer Gruppe hinzuzufügen, einen Bereich zu teilen oder sie schwebend anzuordnen, Panels schließen sowie das Layout speichern und wiederherstellen. Verwenden Sie in einer App NewWorkspace: Es umschließt das Layoutmodell von NewDockWorkspace und bindet es mit den Bedienelementen des Skins ein."
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

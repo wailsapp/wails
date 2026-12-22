@@ -1,6 +1,6 @@
 ---
 title: "도킹 워크스페이스"
-description: "도킹 워크스페이스는 탭 그룹과 분할 영역에 패널을 배치하는 IDE 스타일 레이아웃입니다. 사용자는 탭을 드래그하여 다른 그룹에 합치거나, 분할하거나, 플로팅하거나, 숨길 수 있으며 레이아웃을 저장하고 복원할 수 있습니다. 앱에서는 NewWorkspace를 사용하세요. NewWorkspace는 NewDockWorkspace의 레이아웃 모델을 래핑하고 스킨의 크롬과 함께 마운트합니다."
+description: "도킹 워크스페이스는 탭 그룹과 분할 영역에 패널을 배치하는 IDE 스타일의 구성입니다. 사용자는 탭을 드래그하여 다른 그룹에 합치거나, 분할하거나, 플로팅 상태로 전환할 수 있고 패널을 닫을 수도 있으며, 레이아웃을 저장하고 복원할 수 있습니다. 앱에서는 NewWorkspace를 사용하세요. NewWorkspace는 NewDockWorkspace의 레이아웃 모델을 래핑하고 스킨의 크롬과 함께 마운트합니다."
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

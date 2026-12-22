@@ -1,6 +1,6 @@
 ---
 title: "宽高比"
-description: "宽高比框会使高度与宽度保持相应比例，因此视频或图片无论采用何种尺寸都能保持原有形状。其子元素会填满该框。"
+description: "宽高比容器按宽度比例保持高度，因此视频或图片在任何尺寸下都能保持其形状。如果子元素使用 .Fill()，它将填满该容器。"
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:07:20Z"
     },
     "fm-description": {
-      "sourceHash": "d04d1cb04aa957f29f3b07ab0b4c57f47f7fcfba73a7e73c780e6bfeb4ee192e",
-      "targetHash": "d768d4c37a0eac5ba36565dc1d2e95ff53244770b2353252d124968d83b5d1d8",
-      "machineHash": "d768d4c37a0eac5ba36565dc1d2e95ff53244770b2353252d124968d83b5d1d8",
-      "machineText": "Ein Bild zeigt eine Bitmap oder eine SVG-Grafik aus dem Speicher oder lädt sie im Hintergrund von einem Pfad oder einer URL. Eine SVG-Grafik wird bei jeder Größe als Vektorgrafik gezeichnet und spielt ihre CSS-Animationen einmal ab. Fit bestimmt, wie sie ihren Rahmen ausfüllt, und Radius rundet die Ecken ab.",
+      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
+      "targetHash": "211c9048260bb95db948848345978a51e25afde7f494b9437f819134343cdc2c",
+      "machineHash": "211c9048260bb95db948848345978a51e25afde7f494b9437f819134343cdc2c",
+      "machineText": "Ein Bild zeigt eine Bitmap oder eine SVG-Grafik, entweder aus dem Arbeitsspeicher oder im Hintergrund aus einem Pfad beziehungsweise einer data:image-URL geladen. Standardmäßig können nur Dateien unterhalb des Arbeitsverzeichnisses geladen werden, und es wird nichts heruntergeladen; UI.SetImageLoader ändert dieses Verhalten. Eine SVG-Grafik wird in jeder Größe als Vektorgrafik dargestellt und spielt ihre CSS-Animationen einmal ab. Fit legt fest, wie sie ihren Rahmen ausfüllt, und Radius rundet die Ecken ab.",
       "status": "machine-translated",
-      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SV…",
+      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:20Z"
+      "updatedAt": "2026-12-22T09:25:49Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

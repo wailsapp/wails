@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:51:06Z"
     },
     "b0027-text-01": {
-      "sourceHash": "36ff36d7ed232a8f31e2b44a3cf8f3424d344e4516876a03e5035d4078547707",
-      "targetHash": "a74bdfbc54afeebeed5af01b05709c62d2eedc4d55b3675e1c8dd3ad98702186",
-      "machineHash": "a74bdfbc54afeebeed5af01b05709c62d2eedc4d55b3675e1c8dd3ad98702186",
-      "machineText": "Холст Constructor показывает узел в состоянии покоя, чтобы анимация не мешала редактированию, и сохраняет ключ `motion` при записи файла. В Инспекторе под разделом «Стиль» находится раздел «Анимация» с параметрами появления и исчезновения, а команда «Воспроизвести» показывает обе анимации на холсте, не изменяя файл. `wails3 shot` и `wails_view_shot` показывают конечное состояние анимации. Сокращение движения работает так же, как [в Go](/experimental/fluidui/motion/#reduced-motion).",
+      "sourceHash": "1683bbd63f2f5b8c529f078dc2dbefb10f19a8780f5ab1de951e0a96ab8e6d1e",
+      "targetHash": "6f9541eaf19e121ad12c96e9d2be654313bee1bfedc9740f5a5d24c3ade5fbfc",
+      "machineHash": "6f9541eaf19e121ad12c96e9d2be654313bee1bfedc9740f5a5d24c3ade5fbfc",
+      "machineText": "На холсте Constructor узел показан в состоянии покоя, поэтому анимация не мешает редактированию; при сохранении ключ `motion` сохраняется. В Inspector есть вкладка Motion с разделами Enter и Exit, а функция Play показывает на холсте обе анимации, не изменяя файл. `wails3 shot` и `wails_view_shot` показывают, где заканчивается анимация. Режим уменьшения движения работает так же, как [в Go](/experimental/fluidui/motion/#reduced-motion).",
       "status": "machine-translated",
       "sourcePreview": "Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:06Z"
+      "updatedAt": "2026-12-22T09:25:15Z"
     },
     "b0028-text-01": {
       "sourceHash": "6232af174acb47159350a967defda9c74663fcecd593bf949fe20a57013ae9c2",
@@ -355,16 +355,16 @@
       "updatedAt": "2026-12-21T21:51:06Z"
     },
     "b0029-text-01": {
-      "sourceHash": "959b782be03af98b10e0286a93575c216240ea8b4218c69875b50799e9ae4dc4",
-      "targetHash": "ad573b94591d275c95549d454af539b8fdadb00fcadc246f1e56279bcecefffc",
-      "machineHash": "ad573b94591d275c95549d454af539b8fdadb00fcadc246f1e56279bcecefffc",
-      "machineText": "Некоторые возможности доступны только в Go: анимация текста, вытеснения, фильтры в виде `WithWipe`, варианты, перетаскивание, временные шкалы, частицы, стекло и шейдеры. Узел `go-element` позволяет добавить любую из них в представление; см. руководство по представлениям в каталоге `AGENTS.md` вашего проекта.",
+      "sourceHash": "af6c0ef5de47ff97fd92116c1925086f8cae945a3b50aee88e03862d120f941e",
+      "targetHash": "bd1c017a2847b730be48b8b61c5cb8e055e21c64df21a9d1b22d115f5044d43b",
+      "machineHash": "bd1c017a2847b730be48b8b61c5cb8e055e21c64df21a9d1b22d115f5044d43b",
+      "machineText": "Представления могут анимировать фильтры, например `blur` и `brightness`, а также использовать описанный выше эффект `wipe`. Некоторые возможности доступны только в Go: анимация текста, `WithWipe`, варианты, перетаскивание, временные шкалы, частицы, стекло и шейдеры. Узел `go-element` позволяет добавить любую из них в представление; см. руководство по представлениям в файле `AGENTS.md` вашего проекта.",
       "status": "machine-translated",
-      "sourcePreview": "Some things are only in Go: text motion, wipes, filters as a `WithWipe`, variants, dragging, timelin…",
+      "sourcePreview": "Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:06Z"
+      "updatedAt": "2026-12-22T09:25:15Z"
     },
     "b0030-text-01": {
       "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",

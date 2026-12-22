@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-21T22:13:07Z"
     },
     "fm-description": {
-      "sourceHash": "14efa9026f625dc2efedb5f46d2d554c2a6cdaf5cbfdd708cb24e78d1dd8814f",
-      "targetHash": "611b437183a93f00a85513365069746ab47462368e31e06d14c435621bbbad46",
-      "machineHash": "611b437183a93f00a85513365069746ab47462368e31e06d14c435621bbbad46",
-      "machineText": "Eine native Auswahlliste ist das plattformeigene, vom Betriebssystem gezeichnete Dropdown-Menü. Verwenden Sie sie, wenn das Erscheinungsbild des Systems oder ihr Verhalten auf Touch-Geräten wichtig ist.",
+      "sourceHash": "47c25390227cedcf06dd56053bd67fac9b06b0cc242a231b3529c8fbaaeb4e13",
+      "targetHash": "57a1efa69e3d2be11636814b236dc15deff31db91caf52863ab33f2db921230d",
+      "machineHash": "57a1efa69e3d2be11636814b236dc15deff31db91caf52863ab33f2db921230d",
+      "machineText": "Ein natives Auswahlfeld ist ein Dropdown-Menü, das eine einfache Liste von Optionen übernimmt und sich wie ein plattformspezifisches Auswahlfeld verhält. Das Menü wird zusammen mit dem übrigen Fenster auf der GPU gezeichnet, nicht vom Betriebssystem.",
       "status": "machine-translated",
-      "sourcePreview": "A native select is the platform's own drop-down, drawn by the operating system. Use it where the sys…",
+      "sourcePreview": "A native select is a drop-down that takes a plain list of options and behaves like a platform select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:07Z"
+      "updatedAt": "2026-12-22T09:26:02Z"
     },
     "fm-title": {
       "sourceHash": "73e6f710a839bf58ea9ecc5b70f35e7f37145e325bb1745a5ae2162bfbee14ab",

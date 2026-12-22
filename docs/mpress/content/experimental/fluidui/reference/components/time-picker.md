@@ -1,13 +1,13 @@
 ---
 title: "Time picker"
-description: "A time picker edits a time of day field by field, with the arrow keys or typing. Its precision can be hours, minutes or seconds."
+description: "A time picker edits a time of day in one text field, by typing or with the Up and Down arrow keys. Its precision can be hours, minutes or seconds."
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="A time field showing 07:30, above the line Alarm at 07:30" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="A time field showing 07:30, above the line Alarm at 07:30" width="302" height="137">
 </figure>
 
 ## Example

@@ -734,22 +734,11 @@ Les commandes utilitaires fournissent des raccourcis pratiques pour les tâches 
 
 ### `docs`
 
-Sert la documentation sur cet ordinateur et l’ouvre dans votre navigateur par défaut.
+Ouvre le site de documentation dans votre navigateur par défaut. Cette commande n’accepte aucune option et n’héberge pas la documentation sur votre ordinateur.
 
 ```bash
-wails3 docs [flags]
+wails3 docs
 ```
-
-La commande sert, dans cet ordre, la copie de travail dans laquelle vous vous trouvez, celle vers laquelle pointe le fichier `go.mod` de votre projet ou celle à partir de laquelle cet exécutable `wails3` a été compilé. L’aperçu en direct est pris en charge : la modification d’une page dans une copie de travail actualise le navigateur. Si aucune copie de travail n’est disponible, comme après `go install`, la commande télécharge uniquement la documentation dans le dossier de cache de votre compte utilisateur et l’actualise chaque fois qu’elle peut accéder à GitHub. Une fois téléchargée, la documentation reste disponible hors ligne.
-
-Lors de la première exécution, la commande compile avec Go la version épinglée de M-Press, sauf si la version appropriée se trouve dans votre `PATH`.
-
-| Option | Indicateur |
-| --- | --- |
-| `--port` | Port sur lequel servir la documentation. Utilise par défaut 3000 ou le prochain port libre |
-| `--dir` | Copie de travail de Wails à servir |
-| `--page` | Page à ouvrir, par exemple `tutorials/05-notes-fluidui` |
-| `--no-open` | Ne pas ouvrir de navigateur |
 
 ### `releasenotes`
 

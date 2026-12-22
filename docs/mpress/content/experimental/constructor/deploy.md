@@ -57,7 +57,7 @@ made. Each package has a switch, and **>** beside it opens its settings.
 @end
 
 Your choices are saved in `wails.yaml`, as `formats:` under each system. A package whose
-tool is missing shows a warning button, such as **Needs NSIS**, instead of its switch.
+tool is missing shows a warning button, such as **Needs NSIS**, beside its switch.
 
 **Other targets**, below, lists the other systems, each with how many packages it makes.
 Choose one to set what it makes and to package for it from here, when this computer can.
@@ -74,7 +74,7 @@ or "Not signed". Sign needs something set first:
 A **Signing identity**, under **Signing** in the macOS settings. Without one, an
 application is signed ad hoc, for this Mac only. With a **Keychain profile** from
 `xcrun notarytool store-credentials`, or an App Store Connect API key, its ID and issuer
-ID, Package notarizes it too.
+ID, Package notarises it too.
 
 [Windows]
 A **Certificate file** (`.pfx`) or a **Certificate thumbprint**, under **Signing** in the
@@ -146,6 +146,9 @@ failed one to see why in the Console. Drag to move around it. A mouse wheel, a p
 Ctrl-scroll zooms it.
 
 A project made before Wake builds with a Taskfile. Its Deploy stage works, but some
-settings are dimmed, and Sign says "Wake only". `wails3 migrate` moves it to Wake.
+settings are dimmed, and Sign says "Wake only". `wails3 migrate` does not yet carry such a
+project across, so to move one to Wake, make a new project with `wails3 init` and copy in
+your `main.go`, `views/` and pictures, as [Known limits](/experimental/fluidui/what-to-expect/)
+describes.
 
 Next: [Settings and tutorials](/experimental/constructor/settings/).

@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:52:12Z"
     },
     "b0027-text-01": {
-      "sourceHash": "36ff36d7ed232a8f31e2b44a3cf8f3424d344e4516876a03e5035d4078547707",
-      "targetHash": "3641691041d07801c2116f9b09c80265fad6e1f850c3c0f215549f99912fb880",
-      "machineHash": "3641691041d07801c2116f9b09c80265fad6e1f850c3c0f215549f99912fb880",
-      "machineText": "Le canevas de Constructor affiche un nœud au repos afin que le mouvement ne gêne pas la modification, et conserve la clé `motion` lors de l’enregistrement. Son inspecteur comporte, sous Style, une section Mouvement avec les options Entrée et Sortie ; Lire affiche les deux sur le canevas sans modifier le fichier. `wails3 shot` et `wails_view_shot` indiquent où se termine le mouvement. La réduction des animations fonctionne comme [dans Go](/experimental/fluidui/motion/#reduced-motion).",
+      "sourceHash": "1683bbd63f2f5b8c529f078dc2dbefb10f19a8780f5ab1de951e0a96ab8e6d1e",
+      "targetHash": "7765f90e5ae9980d1dda04f8f5bd5db851ad6eb1bed1bb428a1c990be7268c09",
+      "machineHash": "7765f90e5ae9980d1dda04f8f5bd5db851ad6eb1bed1bb428a1c990be7268c09",
+      "machineText": "Le canevas de Constructor affiche un nœud au repos afin que les animations ne gênent pas la modification, et conserve la clé `motion` lors de l’enregistrement. Son inspecteur comporte un onglet Mouvement, avec les sections Entrée et Sortie ; la fonction Lire affiche les deux animations sur le canevas sans modifier le fichier. `wails3 shot` et `wails_view_shot` indiquent où se termine l’animation. La réduction des animations fonctionne comme [dans Go](/experimental/fluidui/motion/#reduced-motion).",
       "status": "machine-translated",
       "sourcePreview": "Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:12Z"
+      "updatedAt": "2026-12-22T09:25:17Z"
     },
     "b0028-text-01": {
       "sourceHash": "6232af174acb47159350a967defda9c74663fcecd593bf949fe20a57013ae9c2",
@@ -355,16 +355,16 @@
       "updatedAt": "2026-12-21T21:52:12Z"
     },
     "b0029-text-01": {
-      "sourceHash": "959b782be03af98b10e0286a93575c216240ea8b4218c69875b50799e9ae4dc4",
-      "targetHash": "f4af91cffdf5566801743d358a8d8e559dbe04f1603fd43438bba3685fb28b82",
-      "machineHash": "f4af91cffdf5566801743d358a8d8e559dbe04f1603fd43438bba3685fb28b82",
-      "machineText": "Certaines fonctionnalités ne sont disponibles que dans Go : animation du texte, balayages, filtres sous forme de `WithWipe`, variantes, glisser-déposer, chronologies, particules, verre et shaders. Un nœud `go-element` peut intégrer n’importe laquelle de ces fonctionnalités dans une vue : consultez le guide des vues dans le fichier `AGENTS.md` de votre projet.",
+      "sourceHash": "af6c0ef5de47ff97fd92116c1925086f8cae945a3b50aee88e03862d120f941e",
+      "targetHash": "122f96e8f54ef6eddb8634228e89cb10441b35d3a1000295062c690e8017ffb8",
+      "machineHash": "122f96e8f54ef6eddb8634228e89cb10441b35d3a1000295062c690e8017ffb8",
+      "machineText": "Les vues peuvent animer des filtres tels que `blur` et `brightness`, et disposent d’un effet `wipe` décrit ci-dessus. Certaines fonctionnalités ne sont disponibles que dans Go : animation de texte, `WithWipe`, variantes, glisser-déposer, chronologies, particules, verre et nuanceurs. Un nœud `go-element` peut intégrer n’importe laquelle de ces fonctionnalités dans une vue : consultez le guide des vues dans le fichier `AGENTS.md` de votre projet.",
       "status": "machine-translated",
-      "sourcePreview": "Some things are only in Go: text motion, wipes, filters as a `WithWipe`, variants, dragging, timelin…",
+      "sourcePreview": "Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:12Z"
+      "updatedAt": "2026-12-22T09:25:17Z"
     },
     "b0030-text-01": {
       "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",

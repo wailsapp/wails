@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-21T22:10:35Z"
     },
     "fm-description": {
-      "sourceHash": "14efa9026f625dc2efedb5f46d2d554c2a6cdaf5cbfdd708cb24e78d1dd8814f",
-      "targetHash": "4d60c7b9cc8cca336e35ac5b8b774daa3be0e776b2bd913ef4020ce3c25801e4",
-      "machineHash": "4d60c7b9cc8cca336e35ac5b8b774daa3be0e776b2bd913ef4020ce3c25801e4",
-      "machineText": "Uma seleção nativa é a lista suspensa da própria plataforma, desenhada pelo sistema operacional. Use-a quando a aparência do sistema ou o comportamento em dispositivos com tela sensível ao toque for importante.",
+      "sourceHash": "47c25390227cedcf06dd56053bd67fac9b06b0cc242a231b3529c8fbaaeb4e13",
+      "targetHash": "d413aeba436ee523eec56dfe228943f85b6dbcd404dcf1b642c584c584e8e9fc",
+      "machineHash": "d413aeba436ee523eec56dfe228943f85b6dbcd404dcf1b642c584c584e8e9fc",
+      "machineText": "Um seletor nativo é uma lista suspensa que recebe uma lista simples de opções e se comporta como um seletor da plataforma. É um menu renderizado pela GPU junto com o restante da janela, e não pelo sistema operacional.",
       "status": "machine-translated",
-      "sourcePreview": "A native select is the platform's own drop-down, drawn by the operating system. Use it where the sys…",
+      "sourcePreview": "A native select is a drop-down that takes a plain list of options and behaves like a platform select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:10:35Z"
+      "updatedAt": "2026-12-22T09:25:58Z"
     },
     "fm-title": {
       "sourceHash": "73e6f710a839bf58ea9ecc5b70f35e7f37145e325bb1745a5ae2162bfbee14ab",

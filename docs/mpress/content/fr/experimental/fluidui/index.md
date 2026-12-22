@@ -78,14 +78,9 @@ Pour exécuter aussi l’application sur un téléphone ou une tablette, ce qui 
 
 ### Machines sans GPU
 
-Les vues sont rendues par le GPU. Dans une machine virtuelle sans GPU, exécutez cette commande dans chaque terminal que vous utilisez ; sinon, l’application refuse de démarrer et vous en indique la raison :
+Les vues sont rendues par le GPU. Dans une machine virtuelle Windows ou Linux dépourvue de GPU, exécutez cette commande dans chaque terminal que vous utilisez, faute de quoi l’application refusera de démarrer et vous en indiquera la raison. macOS ne dispose d’aucun moteur de rendu logiciel et nécessite donc un GPU.
 
 @tabs{sync-key="platform"}
-[macOS]
-```sh
-export WAILS_FLUIDUI_SOFTWARE=1
-```
-
 [Windows]
 Dans PowerShell :
 

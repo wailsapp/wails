@@ -1,6 +1,6 @@
 ---
 title: "Zahleneingabe"
-description: "Eine Zahleneingabe bearbeitet eine Zahl über die Tastatur, die Pfeiltasten oder durch Ziehen an ihrer Beschriftung. Sie kann eine Einheit, Schlüsselwörter wie auto, eine Schrittweite und Grenzwerte enthalten."
+description: "Ein Zahlenfeld bearbeitet eine Zahl über die Tastatur, die Pfeiltasten oder durch Ziehen im Feld. Es kann eine Einheit, Schlüsselwörter wie auto, eine Schrittweite und Grenzwerte enthalten."
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

@@ -40,7 +40,7 @@ Console에는 Build와 Package의 출력이 표시됩니다. 작업이 끝나면
 
 @end
 
-선택 사항은 각 시스템 아래에 `formats:` 형식으로 `wails.yaml`에 저장됩니다. 필요한 도구가 없는 패키지에는 스위치 대신 **Needs NSIS** 같은 경고 버튼이 표시됩니다.
+선택한 항목은 `wails.yaml`에 저장되며, 각 시스템 아래의 `formats:`에 기록됩니다. 필요한 도구가 설치되지 않은 패키지의 경우 스위치 옆에 **NSIS 필요**와 같은 경고 버튼이 표시됩니다.
 
 아래의 **Other targets**에는 다른 시스템과 각 시스템에서 생성하는 패키지 수가 나열됩니다. 이 컴퓨터에서 가능한 경우, 시스템을 선택하여 생성할 항목을 설정하고 여기에서 해당 시스템용으로 패키징할 수 있습니다. **Tools**에는 다른 시스템용으로 빌드할 때 필요한 Docker 또는 Podman 같은 도구가 표시됩니다.
 
@@ -50,7 +50,7 @@ Package가 생성하는 항목에 서명하여 다른 사람의 컴퓨터에서 
 
 @tabs{sync-key="platform"}
 [macOS]
-macOS 설정의 **Signing** 아래에서 **Signing identity**를 설정합니다. 이 항목이 없으면 애플리케이션은 이 Mac에서만 사용할 수 있도록 임시 서명됩니다. `xcrun notarytool store-credentials`에서 가져온 **Keychain profile** 또는 App Store Connect API 키와 해당 ID 및 발급자 ID가 있으면 Package가 공증도 수행합니다.
+macOS 설정의 **서명** 아래에서 **서명 ID**를 지정합니다. 이를 지정하지 않으면 애플리케이션은 현재 Mac에서만 사용할 수 있도록 임시(ad hoc) 서명됩니다. `xcrun notarytool store-credentials`의 **키체인 프로필**이나 App Store Connect API 키와 해당 키의 ID 및 발급자 ID가 있으면 Package가 공증도 수행합니다.
 
 [Windows]
 Windows 설정의 **Signing** 아래에서 **Certificate file**(`.pfx`) 또는 **Certificate thumbprint**를 설정합니다. 지문을 사용하려면 SignTool이 필요합니다. 다른 서버를 설정하지 않으면 **Timestamp server**는 `http://timestamp.digicert.com`입니다.
@@ -107,7 +107,6 @@ Sign은 `signed`라는 프로필을 `wails.yaml`에 작성하며, Sign이 켜져
 실패한 단계를 클릭하면 Console에서 실패 원인을 확인할 수 있습니다. 드래그하여 화면을 이동할 수 있습니다. 마우스 휠, 핀치 또는
 Ctrl-스크롤로 확대하거나 축소할 수 있습니다.
 
-Wake 이전에 만든 프로젝트는 Taskfile로 빌드됩니다. Deploy 단계는 작동하지만 일부
-설정은 흐리게 표시되고 Sign에는 "Wake 전용"이라고 표시됩니다. `wails3 migrate`을 사용하면 프로젝트가 Wake로 이전됩니다.
+Wake 이전에 만든 프로젝트는 Taskfile을 사용해 빌드됩니다. Deploy 단계는 작동하지만 일부 설정은 비활성화되어 흐리게 표시되고, Sign에는 "Wake 전용"이라고 표시됩니다. `wails3 migrate`는 아직 이러한 프로젝트를 자동으로 이전하지 못합니다. 따라서 프로젝트를 Wake로 이전하려면 `wails3 init`로 새 프로젝트를 만든 다음, [알려진 제한 사항](/experimental/fluidui/what-to-expect/)의 설명에 따라 기존 `main.go`, `views/` 및 이미지 파일을 복사해 넣으십시오.
 
 다음: [설정 및 튜토리얼](/experimental/constructor/settings/).

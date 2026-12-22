@@ -736,22 +736,11 @@ Utility commands provide helpful shortcuts for common tasks. Use these commands 
 
 ### `docs`
 
-Serves the documentation on this computer and opens it in your default browser.
+Opens the documentation website in your default browser. It takes no flags and does not serve the docs on your computer.
 
 ```bash
-wails3 docs [flags]
+wails3 docs
 ```
-
-It serves the checkout you are in, the checkout your project's `go.mod` points at, or the one this `wails3` was built from, in that order. Live preview works, so editing a page in a checkout updates the browser. With no checkout, as after `go install`, it downloads the docs alone to your user cache folder, and refreshes them each time it can reach GitHub. Once downloaded, they work offline.
-
-The first run builds the pinned version of M-Press with Go, unless the right version is on your `PATH`.
-
-| Flag | Description |
-| --- | --- |
-| `--port` | Port to serve on. Defaults to 3000, or the next free port |
-| `--dir` | Wails checkout to serve |
-| `--page` | Page to open, such as `tutorials/05-notes-fluidui` |
-| `--no-open` | Do not open a browser |
 
 ### `releasenotes`
 

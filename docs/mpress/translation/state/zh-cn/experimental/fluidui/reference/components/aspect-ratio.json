@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:55:29Z"
     },
     "fm-description": {
-      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
-      "targetHash": "93748180bfc8c1fea58ccd62a84d2095367e19780cd5483afaae555c03394e38",
-      "machineHash": "93748180bfc8c1fea58ccd62a84d2095367e19780cd5483afaae555c03394e38",
-      "machineText": "宽高比框会使高度与宽度保持相应比例，因此视频或图片无论采用何种尺寸都能保持原有形状。其子元素会填满该框。",
+      "sourceHash": "e11b7700ba969be6fc4038bdaab793b16b19aa41689d1fe047eb80fd1bc9ce7a",
+      "targetHash": "1526c54e7cfd6648fb538435affb0a4867373055e76935af4b9c5069f5852a54",
+      "machineHash": "1526c54e7cfd6648fb538435affb0a4867373055e76935af4b9c5069f5852a54",
+      "machineText": "宽高比容器按宽度比例保持高度，因此视频或图片在任何尺寸下都能保持其形状。如果子元素使用 .Fill()，它将填满该容器。",
       "status": "machine-translated",
       "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:29Z"
+      "updatedAt": "2026-12-22T09:25:39Z"
     },
     "fm-title": {
       "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",

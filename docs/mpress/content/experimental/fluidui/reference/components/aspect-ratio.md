@@ -1,6 +1,6 @@
 ---
 title: "Aspect ratio"
-description: "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its shape at any size. Its child fills it."
+description: "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its shape at any size. Its child fills it if the child uses .Fill()."
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

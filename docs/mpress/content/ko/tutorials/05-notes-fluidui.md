@@ -73,7 +73,7 @@ wails3 version
 `wails3`에서 예상하지 못한 내용이 출력된다면, `PATH`에서 이전 `wails3`이 새 버전보다 앞에 있을 수 있습니다. `which -a wails3`(PowerShell에서는 `where.exe wails3`)을 실행하면 시도되는 순서대로 모든 사본이 표시됩니다.
 
 @note{type="tip" title="GPU가 없는 가상 머신"}
-사용하는 모든 터미널에서 `export WAILS_FLUIDUI_SOFTWARE=1`을 실행하지 않으면 애플리케이션이 중지되고 그 이유를 알려 줍니다. PowerShell에서는 `$env:WAILS_FLUIDUI_SOFTWARE = "1"`을 실행하세요.
+Windows 또는 Linux에서는 사용하는 모든 터미널에서 `export WAILS_FLUIDUI_SOFTWARE=1`을 실행해야 합니다. 그렇지 않으면 애플리케이션이 중지되고 그 이유를 알려 줍니다. PowerShell에서는 `$env:WAILS_FLUIDUI_SOFTWARE = "1"`입니다.
 
 @end
 
@@ -720,7 +720,7 @@ wails3 build
 wails3 package
 ```
 
-`wails3 build`은 애플리케이션을 `bin/`에 배치하며 다른 파일은 필요하지 않습니다. `wails3 package`은 다른 사람에게 전달할 항목을 추가합니다. macOS에서는 `.dmg`, Windows에서는 NSIS가 설치된 경우 설치 프로그램, Linux에서는 `.deb`, `.rpm`, Arch 및 AppImage 패키지를 만들며, 모두 `bin/`에 저장됩니다. `wails.yaml`의 `formats` 아래에 나열된 항목을 만들고, 이 컴퓨터에서 만들 수 없는 항목은 이유와 함께 건너뜁니다.
+`wails3 build`은 애플리케이션을 `bin/`에 배치하며, 다른 파일은 필요하지 않습니다. `wails3 package`는 다른 사람에게 전달할 파일도 추가합니다. macOS에서는 `.dmg`, Windows에서는 다른 소프트웨어를 설치할 필요가 없는 설치 프로그램, Linux에서는 `.deb`, `.rpm`, Arch 및 AppImage 패키지를 추가하며, 모두 `bin/`에 저장됩니다. 이 명령은 `wails.yaml`이 `formats` 아래에 나열하는 항목을 생성하고, 이 컴퓨터에서 생성할 수 없는 항목은 이유를 제시하고 건너뜁니다.
 
 파일 관리자에서 패키징된 애플리케이션을 열고 노트를 추가한 다음, 닫았다가 다시 여세요.
 
@@ -735,11 +735,11 @@ wails3 package
 | `pkg/data`에 대한 `no required module provides package` 또는 `missing go.sum entry` | 프로젝트에서 `go mod tidy`을 실행하세요. Go가 제안하는 `go get` 줄은 여기서 필요한 명령이 아닙니다 |
 | Android Emulator에서 애플리케이션이 열리자마자 닫히고, 로그에 `hardware GPU required`이 표시됩니다. | 에뮬레이터가 소프트웨어 렌더링을 사용하고 있습니다. 컴퓨터의 GPU를 사용하도록 다음과 같이 시작하세요. `emulator -avd <name> -gpu host` |
 | `wails3 run`의 `requires an Android NDK` | [휴대전화 및 태블릿](/experimental/fluidui/mobile/#android-tools)에 나온 대로 NDK를 설치하고 `ANDROID_HOME`을 설정하세요 |
-| 애플리케이션이 시작을 거부하며 렌더링을 언급함 | 이 컴퓨터에는 툴킷에서 사용할 수 있는 GPU가 없습니다. 한 번 실행하려면 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요 |
+| 애플리케이션이 시작을 거부하며 렌더링을 언급함 | 이 컴퓨터에는 툴킷에서 사용할 수 있는 GPU가 없습니다. Windows 또는 Linux에서는 한 번 실행할 때 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요. macOS에서는 GPU가 필요합니다. |
 
 ## 다음 단계
 
-- 자신의 컴퓨터에서 이 사이트를 읽으려면 `wails3 docs`을 실행하세요
+- 브라우저에서 문서 웹사이트를 열려면 `wails3 docs`을 실행하세요.
 - [Windows 가이드](/experimental/fluidui/windows/)에서는 모든 Wails 애플리케이션에서 동일하게 사용하는 메뉴, 대화 상자 및 트레이를 다룹니다
 - 비주얼 편집기인 Constructor에서는 드래그 앤 드롭으로 동일한 위젯을 만들 수 있습니다. `wails3 constructor`을 실행하세요
 - 이 튜토리얼 때문에 추측해야 했던 부분을 포함하여 [발견한 내용을 알려 주세요](https://github.com/wailsapp/wails/discussions/categories/experiments)

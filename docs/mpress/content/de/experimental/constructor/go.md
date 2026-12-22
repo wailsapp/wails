@@ -166,14 +166,17 @@ Das Setzen von `value` aus Go verschiebt die Markierung ebenso wie das Setzen vo
 
 ### Daten beim Start der Anwendung laden
 
-Klicke mit der rechten Maustaste auf die Seite und wähle **Beim Laden…**. Dadurch wird dem Typ deiner View eine Methode hinzugefügt:
+Klicken Sie mit der rechten Maustaste auf die Seite und wählen Sie **Beim Laden…**. Dadurch wird dem Typ Ihrer View eine leere Methode hinzugefügt:
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+Tragen Sie dort ein, was geladen werden soll, zum Beispiel
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`.
 
 Sie wird einmal außerhalb des UI-Threads ausgeführt, wenn die View zum ersten Mal geöffnet wird. Weder ein Speichervorgang, der die View neu lädt, noch das Schließen und erneute Öffnen eines Fensters führt sie erneut aus. Du kannst dies auch in `main.go` vor `LoadView` erledigen; auf diese Weise ruft Settings `preferences.Open()` auf.
 

@@ -1,6 +1,6 @@
 ---
 title: "Caixa de diálogo de alerta"
-description: "Uma caixa de diálogo de alerta solicita ao usuário que confirme algo que não pode ser desfeito. Ela é modal, ignora cliques fora de sua área e coloca o foco em Cancelar, para que a tecla Enter nunca confirme a ação por acidente."
+description: "Uma caixa de diálogo de alerta pede ao usuário que confirme uma ação que não pode ser desfeita. Ela é modal, ignora cliques fora dela e, quando CancelID identifica seu botão Cancelar, coloca o foco nesse botão para que pressionar Enter nunca confirme a ação por acidente."
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

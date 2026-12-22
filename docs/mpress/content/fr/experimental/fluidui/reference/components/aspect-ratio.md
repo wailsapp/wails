@@ -1,6 +1,6 @@
 ---
 title: "Rapport d’aspect"
-description: "Un conteneur de rapport d’aspect conserve une hauteur proportionnelle à sa largeur, afin qu’une vidéo ou une image garde sa forme quelle que soit sa taille. Son élément enfant le remplit."
+description: "Un conteneur de rapport d’aspect conserve une hauteur proportionnelle à sa largeur, afin qu’une vidéo ou une image garde ses proportions quelle que soit sa taille. Son élément enfant le remplit si celui-ci utilise .Fill()."
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

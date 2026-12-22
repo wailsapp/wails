@@ -1,6 +1,6 @@
 ---
 title: "Entrada numérica"
-description: "Uma entrada numérica permite editar um número com o teclado, as teclas de seta ou arrastando seu rótulo. Ela pode incluir uma unidade, palavras-chave como auto, um incremento e limites."
+description: "Um campo de entrada numérica permite editar um número com o teclado, as teclas de seta ou arrastando o próprio campo. Ele pode incluir uma unidade, palavras-chave como auto, um incremento e limites."
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

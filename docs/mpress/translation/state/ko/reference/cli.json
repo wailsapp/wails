@@ -343,16 +343,16 @@
       "updatedAt": "2026-10-25T21:49:26Z"
     },
     "b0029-cell-01": {
-      "sourceHash": "6bdff68fb0d1f1bb1b58c2fd9d226a8e69b509552606b4658998550dcb63c0ce",
-      "targetHash": "a59cf2652f1583fad865ff90a25f346f7efd283148a12c998359d5c306f9078d",
-      "machineHash": "a59cf2652f1583fad865ff90a25f346f7efd283148a12c998359d5c306f9078d",
-      "machineText": "이 컴퓨터에서 문서를 제공하고 브라우저에서 엽니다.",
+      "sourceHash": "7364bc96934c1ec91298e77484ebe2e81cb6f9a004d87ac35cf0f3b7fe10bc88",
+      "targetHash": "b25b9f1952aa3b510ae1df6c38a694ece596bb85efc1037204f0145543135e4e",
+      "machineHash": "b25b9f1952aa3b510ae1df6c38a694ece596bb85efc1037204f0145543135e4e",
+      "machineText": "브라우저에서 문서 웹사이트를 여세요.",
       "status": "machine-translated",
-      "sourcePreview": "Serve the docs on this computer and open them in your browser.",
+      "sourcePreview": "Open the documentation website in your browser.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T23:36:06Z"
+      "updatedAt": "2026-12-22T09:27:51Z"
     },
     "b0030-cell-01": {
       "sourceHash": "15ed77ca682a041ccd5ec72a847ec5455995f016b49358c199b7aedb5f142e7e",

@@ -1,6 +1,6 @@
 ---
 title: "圖片"
-description: "圖片會顯示點陣圖或 SVG；內容可來自記憶體，也可在背景中從路徑或 URL 載入。SVG 會以向量形式繪製，無論尺寸為何皆適用，且其 CSS 動畫只會播放一次。Fit 決定圖片如何填滿其方框，Radius 則將角落設為圓角。"
+description: "Image 可顯示來自記憶體的點陣圖或 SVG，也可在背景中從路徑或 data:image URL 載入。預設只能載入工作目錄下的檔案，且不會下載任何內容；UI.SetImageLoader 可變更此行為。SVG 會以向量方式繪製成任意大小，並播放一次其中的 CSS 動畫。Fit 決定影像如何填滿其方框，Radius 則將邊角設為圓角。"
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -17,7 +17,7 @@ sourcePath: "experimental/fluidui/reference/components/image.md"
 ```go
 func imageExample() fluidui.Element {
 	// Any image.Image becomes a Bitmap. fluidui.LoadBitmap reads one from a file, and
-	// ImageProps.Source loads one in the background by path or URL.
+	// ImageProps.Source loads one in the background by path or data:image URL.
 	canvas := image.NewRGBA(image.Rect(0, 0, 320, 180))
 	for y := range 180 {
 		for x := range 320 {

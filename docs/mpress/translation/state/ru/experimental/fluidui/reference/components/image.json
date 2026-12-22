@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:07:34Z"
     },
     "fm-description": {
-      "sourceHash": "d04d1cb04aa957f29f3b07ab0b4c57f47f7fcfba73a7e73c780e6bfeb4ee192e",
-      "targetHash": "d9618f0158c857b642ec24c57c96237e1faf778a0d3960c215f78237b428f402",
-      "machineHash": "d9618f0158c857b642ec24c57c96237e1faf778a0d3960c215f78237b428f402",
-      "machineText": "Изображение отображает растровую графику или SVG из памяти либо загружает их в фоновом режиме по пути или URL. SVG отрисовывается как вектор при любом размере и однократно воспроизводит CSS-анимации. Fit определяет, как изображение заполняет свою область, а Radius скругляет углы.",
+      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
+      "targetHash": "91aea622c31f97b311243987163c17daba13ace361a51bab4b30012c8f2b5bbc",
+      "machineHash": "91aea622c31f97b311243987163c17daba13ace361a51bab4b30012c8f2b5bbc",
+      "machineText": "Изображение отображает растровую графику или SVG из памяти либо загружает их в фоновом режиме по пути или URL-адресу data:image. По умолчанию можно загружать только файлы из рабочего каталога, а загрузка из сети не выполняется; это поведение можно изменить с помощью UI.SetImageLoader. SVG отрисовывается как векторное изображение любого размера и однократно воспроизводит CSS-анимации. Параметр Fit определяет, как изображение заполняет свою область, а Radius скругляет углы.",
       "status": "machine-translated",
-      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SV…",
+      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:34Z"
+      "updatedAt": "2026-12-22T09:25:51Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

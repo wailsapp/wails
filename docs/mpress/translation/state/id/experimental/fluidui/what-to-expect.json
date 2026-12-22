@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T22:26:24Z"
     },
     "b0025-text-01": {
-      "sourceHash": "3c9b88183a3b7f92ee5bfac89b10d3ea0723d71b181d948513768cb467a88c4b",
-      "targetHash": "e7c7e036ec98121348d15a32bdd7e60573e442cc69ecc22c4ddcc2b455c48252",
-      "machineHash": "e7c7e036ec98121348d15a32bdd7e60573e442cc69ecc22c4ddcc2b455c48252",
-      "machineText": "`wails3 migrate` belum dapat memigrasikan proyek semacam itu: fitur tersebut menganggap Taskfile native telah dikustomisasi dan meminta Anda mempertahankannya. Untuk memindahkannya secara manual, buat proyek baru dengan `wails3\ninit`, lalu salin `main.go`, `views/`, gambar, serta nama dan versi Anda ke proyek tersebut.",
+      "sourceHash": "c36f5bcb1463ab64e0e289cda5fcde61d98b780aefb80e4aa1dec26bb7d528ae",
+      "targetHash": "e06ba562a6a05a3e1578256f42737fbb84536daf4d5432787143c5399adcc8fd",
+      "machineHash": "e06ba562a6a05a3e1578256f42737fbb84536daf4d5432787143c5399adcc8fd",
+      "machineText": "`wails3 migrate`, yang hanya tersedia jika `WAILS_EXP_USE_WAKE=1` ditetapkan, belum dapat memigrasikan proyek semacam itu: perintah ini menganggap Taskfile native telah disesuaikan dan meminta Anda untuk mempertahankannya.\nUntuk memigrasikannya secara manual, buat proyek baru dengan `wails3 init`, lalu salin `main.go`, `views/`, gambar, serta nama dan versi Anda ke proyek tersebut.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 migrate` does not yet carry such a project across: it treats the native Taskfile as customis…",
+      "sourcePreview": "`wails3 migrate`, which is there only when `WAILS_EXP_USE_WAKE=1` is set, does not yet carry such a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:26:24Z"
+      "updatedAt": "2026-12-22T09:26:41Z"
     },
     "b0026-text-01": {
       "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",

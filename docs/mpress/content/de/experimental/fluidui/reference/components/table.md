@@ -1,6 +1,6 @@
 ---
 title: "Tabelle"
-description: "Eine Tabelle ordnet eine kleine Anzahl von Zeilen in ausgerichteten Spalten an. Sie wächst entsprechend ihren Zeilen und lässt sich horizontal scrollen, wenn die Spalten breiter als der verfügbare Platz sind. Verwenden Sie eine Datentabelle, wenn Benutzer sortieren, suchen oder seitenweise navigieren müssen."
+description: "Eine Tabelle stellt eine kleine Anzahl von höchstens 1,000 Zeilen in ausgerichteten Spalten dar. Ihre Höhe passt sich den Zeilen an; sind die Spalten breiter als der verfügbare Platz, lässt sie sich horizontal scrollen. Verwenden Sie eine Datentabelle, wenn Benutzer sortieren, suchen oder seitenweise navigieren müssen oder wenn mehr Zeilen vorhanden sind."
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

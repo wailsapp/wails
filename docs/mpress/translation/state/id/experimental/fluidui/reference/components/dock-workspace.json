@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:01:47Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "664932b0dda97866df96b689e0bd715a39ef1ebeaf7e22f8397cc9f066b71ece",
-      "machineHash": "664932b0dda97866df96b689e0bd715a39ef1ebeaf7e22f8397cc9f066b71ece",
-      "machineText": "Ruang kerja dock adalah susunan panel bergaya IDE dalam grup tab dan pemisahan, tempat pengguna menyeret tab untuk menggabungkan, memisahkan, mengambangkan, atau menyembunyikannya, serta tata letaknya dapat disimpan dan dipulihkan. NewWorkspace adalah yang digunakan dalam aplikasi: komponen ini membungkus model tata letak NewDockWorkspace dan memasangnya dengan chrome dari skin.",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "0a7d3a30c15430c207403073f169c0f8dc654632dd4b428f92b46a6b2b0f5c62",
+      "machineHash": "0a7d3a30c15430c207403073f169c0f8dc654632dd4b428f92b46a6b2b0f5c62",
+      "machineText": "Ruang kerja dock adalah susunan panel bergaya IDE dalam grup tab dan pembagian area. Pengguna dapat menyeret tab untuk menggabungkan, membagi, atau membuatnya mengambang, menutup panel, serta menyimpan dan memulihkan tata letak. Gunakan NewWorkspace dalam aplikasi: API ini membungkus model tata letak NewDockWorkspace dan memasangnya dengan elemen antarmuka skin.",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:01:47Z"
+      "updatedAt": "2026-12-22T09:25:38Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

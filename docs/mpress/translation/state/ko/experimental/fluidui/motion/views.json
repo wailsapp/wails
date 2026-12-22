@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:53:30Z"
     },
     "b0027-text-01": {
-      "sourceHash": "36ff36d7ed232a8f31e2b44a3cf8f3424d344e4516876a03e5035d4078547707",
-      "targetHash": "bccbf8428c2891fb932c79590d9f6f6a72612f934c3b48581d066992329fc828",
-      "machineHash": "bccbf8428c2891fb932c79590d9f6f6a72612f934c3b48581d066992329fc828",
-      "machineText": "Constructor의 캔버스는 노드를 정지 상태로 표시하므로 모션이 편집을 방해하지 않으며, 저장할 때 `motion` 키를 유지합니다. Inspector에는 Style 아래에 Enter와 Exit가 포함된 Motion 섹션이 있으며, Play를 사용하면 파일을 변경하지 않고 캔버스에서 두 애니메이션을 모두 볼 수 있습니다. `wails3 shot` 및 `wails_view_shot`은 모션이 끝나는 위치를 보여 줍니다. 모션 감소 기능은 [Go에서](/experimental/fluidui/motion/#reduced-motion)와 동일하게 작동합니다.",
+      "sourceHash": "1683bbd63f2f5b8c529f078dc2dbefb10f19a8780f5ab1de951e0a96ab8e6d1e",
+      "targetHash": "8ff7ced2f1cb749a580aa2556085997f0dd2cbe8d0faa311e4d5a7a37a19c141",
+      "machineHash": "8ff7ced2f1cb749a580aa2556085997f0dd2cbe8d0faa311e4d5a7a37a19c141",
+      "machineText": "Constructor의 캔버스는 노드를 정지 상태로 표시하므로 모션이 편집을 방해하지 않으며, 저장할 때 `motion` 키를 유지합니다. Inspector에는 Enter와 Exit가 있는 Motion 탭이 있으며, Play를 사용하면 파일을 변경하지 않고 캔버스에서 두 모션을 모두 확인할 수 있습니다. `wails3 shot`와 `wails_view_shot`는 모션이 끝나는 위치를 보여 줍니다. 모션 줄이기는 [Go에서](/experimental/fluidui/motion/#reduced-motion)와 동일하게 작동합니다.",
       "status": "machine-translated",
       "sourcePreview": "Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:53:30Z"
+      "updatedAt": "2026-12-22T09:25:20Z"
     },
     "b0028-text-01": {
       "sourceHash": "6232af174acb47159350a967defda9c74663fcecd593bf949fe20a57013ae9c2",
@@ -355,16 +355,16 @@
       "updatedAt": "2026-12-21T21:53:30Z"
     },
     "b0029-text-01": {
-      "sourceHash": "959b782be03af98b10e0286a93575c216240ea8b4218c69875b50799e9ae4dc4",
-      "targetHash": "21a0bbf51725f15a1a4e468267c7c4e4a3fffa1999241630e510fde5ded7df56",
-      "machineHash": "21a0bbf51725f15a1a4e468267c7c4e4a3fffa1999241630e510fde5ded7df56",
-      "machineText": "일부 기능은 Go에서만 사용할 수 있습니다. 여기에는 텍스트 모션, 와이프, `WithWipe` 형태의 필터, 변형, 드래그, 타임라인, 파티클, 글라스 및 셰이더가 포함됩니다. `go-element` 노드를 사용하면 이 중 어느 것이든 뷰에 넣을 수 있습니다. 프로젝트의 `AGENTS.md`에 있는 뷰 가이드를 참조하세요.",
+      "sourceHash": "af6c0ef5de47ff97fd92116c1925086f8cae945a3b50aee88e03862d120f941e",
+      "targetHash": "92036fd362d064ff9e4d6c201ce84c9acda61b009a3984580245515b9d2a10a6",
+      "machineHash": "92036fd362d064ff9e4d6c201ce84c9acda61b009a3984580245515b9d2a10a6",
+      "machineText": "뷰에서는 `blur` 및 `brightness` 같은 필터에 애니메이션을 적용할 수 있으며, 위에서 설명한 `wipe` 효과도 사용할 수 있습니다. 텍스트 모션, `WithWipe`, variants, dragging, timelines, particles, glass, shaders는 Go에서만 사용할 수 있습니다. `go-element` 노드를 사용하면 이 중 무엇이든 뷰에 넣을 수 있습니다. 프로젝트의 `AGENTS.md`에 있는 뷰 가이드를 참조하세요.",
       "status": "machine-translated",
-      "sourcePreview": "Some things are only in Go: text motion, wipes, filters as a `WithWipe`, variants, dragging, timelin…",
+      "sourcePreview": "Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:53:30Z"
+      "updatedAt": "2026-12-22T09:25:20Z"
     },
     "b0030-text-01": {
       "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",

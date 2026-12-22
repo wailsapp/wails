@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | `doctor`의 최신 TUI 변형입니다. |
 | `wails3 version` | CLI 버전을 출력합니다. |
 | `wails3 releasenotes` | 최근 릴리스 정보를 출력합니다. |
-| `wails3 docs` | 이 컴퓨터에서 문서를 제공하고 브라우저에서 엽니다. |
+| `wails3 docs` | 브라우저에서 문서 웹사이트를 여세요. |
 | `wails3 sponsor` | 후원 페이지를 엽니다. |
 
 ## 생성

@@ -1,6 +1,6 @@
 ---
 title: "アラートダイアログ"
-description: "アラートダイアログは、取り消せない操作についてユーザーに確認を求めます。これはモーダルであり、外側のクリックを無視し、フォーカスを［キャンセル］に置くため、Enter キーで誤って確定されることはありません。"
+description: "アラートダイアログは、取り消せない操作についてユーザーに確認を求めます。このダイアログはモーダルで、外側のクリックを無視します。また、CancelID でキャンセルボタンを指定すると、そのボタンにフォーカスが置かれるため、Enter キーで誤って確定されることはありません。"
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

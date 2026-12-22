@@ -1,13 +1,13 @@
 ---
 title: "Выбор времени"
-description: "Элемент выбора времени позволяет редактировать время суток по отдельным полям с помощью клавиш со стрелками или ввода с клавиатуры. Точность может составлять часы, минуты или секунды."
+description: "Поле выбора времени позволяет редактировать время суток в одном текстовом поле — вводом с клавиатуры или клавишами со стрелками вверх и вниз. Точность может составлять часы, минуты или секунды."
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Поле времени со значением 07:30 и сегментами часов и минут, расположенное над строкой «Будильник на 07:30»" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Поле времени со значением 07:30 и сегментами часов и минут, расположенное над строкой «Будильник на 07:30»" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Поле времени со значением 07:30 над строкой «Будильник на 07:30»" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Поле времени со значением 07:30 над строкой «Будильник на 07:30»" width="302" height="137">
 </figure>
 
 ## Пример

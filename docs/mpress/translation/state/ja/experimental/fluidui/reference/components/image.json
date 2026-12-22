@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:13:13Z"
     },
     "fm-description": {
-      "sourceHash": "d04d1cb04aa957f29f3b07ab0b4c57f47f7fcfba73a7e73c780e6bfeb4ee192e",
-      "targetHash": "4918c946e201c7b317f159013a5c9878a9d2a93d777843520a4d3d46bfc53949",
-      "machineHash": "4918c946e201c7b317f159013a5c9878a9d2a93d777843520a4d3d46bfc53949",
-      "machineText": "画像は、メモリ上のビットマップまたは SVG、あるいはパスや URL からバックグラウンドで読み込んだビットマップまたは SVG を表示します。SVG はどのサイズでもベクターとして描画され、CSS アニメーションは一度だけ再生されます。Fit はボックスをどのように満たすかを指定し、Radius は角を丸めます。",
+      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
+      "targetHash": "953bb327b62863d357a59573d0945bc369da3b0eb1248c0b6e096eba9be88813",
+      "machineHash": "953bb327b62863d357a59573d0945bc369da3b0eb1248c0b6e096eba9be88813",
+      "machineText": "画像には、メモリ上のビットマップまたは SVG、あるいはパスや data:image URL からバックグラウンドで読み込んだビットマップまたは SVG を表示できます。デフォルトでは作業ディレクトリ配下のファイルのみ読み込み可能で、ダウンロードは行われません。この動作は UI.SetImageLoader で変更できます。SVG はどのサイズでもベクターとして描画され、CSS アニメーションは一度だけ再生されます。Fit はボックス内での表示方法を選択し、Radius は角を丸めます。",
       "status": "machine-translated",
-      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SV…",
+      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:13Z"
+      "updatedAt": "2026-12-22T09:25:54Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

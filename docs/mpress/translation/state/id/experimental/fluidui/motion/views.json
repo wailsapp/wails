@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:50:05Z"
     },
     "b0027-text-01": {
-      "sourceHash": "36ff36d7ed232a8f31e2b44a3cf8f3424d344e4516876a03e5035d4078547707",
-      "targetHash": "6d238ea6a600bf5a24731424ff9057e7add1e73a2c3a480fd54797812efd4f27",
-      "machineHash": "6d238ea6a600bf5a24731424ff9057e7add1e73a2c3a480fd54797812efd4f27",
-      "machineText": "Kanvas Constructor menampilkan simpul dalam keadaan diam agar gerakan tidak mengganggu penyuntingan, dan mempertahankan kunci `motion` saat menyimpan. Inspector-nya memiliki bagian Gerakan di bawah Gaya, dengan Masuk dan Keluar, sedangkan Putar menampilkan keduanya di kanvas tanpa mengubah file. `wails3 shot` dan `wails_view_shot` menunjukkan posisi akhir gerakan. Pengurangan gerakan berfungsi seperti [di Go](/experimental/fluidui/motion/#reduced-motion).",
+      "sourceHash": "1683bbd63f2f5b8c529f078dc2dbefb10f19a8780f5ab1de951e0a96ab8e6d1e",
+      "targetHash": "1bdac4833497a3abe2153c5db390e72f633424044c06a947ff1747b9740b96cb",
+      "machineHash": "1bdac4833497a3abe2153c5db390e72f633424044c06a947ff1747b9740b96cb",
+      "machineText": "Kanvas Constructor menampilkan node dalam keadaan diam agar motion tidak mengganggu pengeditan, dan mempertahankan kunci `motion` saat menyimpan. Inspector-nya memiliki tab Motion, dengan Enter dan Exit, sedangkan Play menampilkan keduanya di kanvas tanpa mengubah file. `wails3 shot` dan `wails_view_shot` menunjukkan tempat motion berakhir. Pengurangan motion bekerja dengan cara yang sama seperti [di Go](/experimental/fluidui/motion/#reduced-motion).",
       "status": "machine-translated",
       "sourcePreview": "Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:50:05Z"
+      "updatedAt": "2026-12-22T09:25:17Z"
     },
     "b0028-text-01": {
       "sourceHash": "6232af174acb47159350a967defda9c74663fcecd593bf949fe20a57013ae9c2",
@@ -355,16 +355,16 @@
       "updatedAt": "2026-12-21T21:50:05Z"
     },
     "b0029-text-01": {
-      "sourceHash": "959b782be03af98b10e0286a93575c216240ea8b4218c69875b50799e9ae4dc4",
-      "targetHash": "5a54846a1d205fc00048d5c1846b7e65ef381f7e8d56131e89ca22e4a1785482",
-      "machineHash": "5a54846a1d205fc00048d5c1846b7e65ef381f7e8d56131e89ca22e4a1785482",
-      "machineText": "Beberapa hal hanya tersedia di Go: gerakan teks, wipe, filter sebagai `WithWipe`, varian, penyeretan, linimasa, partikel, kaca, dan shader. Simpul `go-element` dapat memasukkan semua itu ke dalam tampilan: lihat panduan tampilan dalam `AGENTS.md` proyek Anda.",
+      "sourceHash": "af6c0ef5de47ff97fd92116c1925086f8cae945a3b50aee88e03862d120f941e",
+      "targetHash": "733aa3d581fa7e33afcb3afca0e471649817b36ffebf2b3c9dff4a87e39c5b99",
+      "machineHash": "733aa3d581fa7e33afcb3afca0e471649817b36ffebf2b3c9dff4a87e39c5b99",
+      "machineText": "View dapat menganimasikan filter seperti `blur` dan `brightness`, serta memiliki efek `wipe` yang dijelaskan di atas. Beberapa hal hanya tersedia di Go: motion teks, `WithWipe`, varian, penyeretan, linimasa, partikel, kaca, dan shader. Node `go-element` dapat menempatkan semua itu dalam sebuah view: lihat panduan view di `AGENTS.md` proyek Anda.",
       "status": "machine-translated",
-      "sourcePreview": "Some things are only in Go: text motion, wipes, filters as a `WithWipe`, variants, dragging, timelin…",
+      "sourcePreview": "Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:50:05Z"
+      "updatedAt": "2026-12-22T09:25:17Z"
     },
     "b0030-text-01": {
       "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",

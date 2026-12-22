@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:48:48Z"
     },
     "b0028-heading-01": {
-      "sourceHash": "a1f86a8e3ef95b48b9cce313315caa67e1059fc72591156a44e9150267282079",
-      "targetHash": "3e2798e6ba44f8d3dca1efce426cd70c61cbdf88c54fb376bb13ac7820f0cdc5",
-      "machineHash": "3e2798e6ba44f8d3dca1efce426cd70c61cbdf88c54fb376bb13ac7820f0cdc5",
-      "machineText": "![시와 분 구간으로 07:30을 표시하는 시간 필드와 그 아래의 알람 시간 07:30 줄](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![시와 분 구간으로 07:30을 표시하는 시간 필드와 그 아래의 알람 시간 07:30 줄](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
+      "sourceHash": "a212c754a52c971be0eff34ca2df3679f4e94c207ea2dac80dc32c235a7d43f3",
+      "targetHash": "7ccaf8dd8c4e048c2aef902c1f275d64f28f51bdb225289503dab806d499558b",
+      "machineHash": "7ccaf8dd8c4e048c2aef902c1f275d64f28f51bdb225289503dab806d499558b",
+      "machineText": "![07:30이 표시된 시간 필드. 그 위에는 Alarm at 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark) 문구가 있습니다.\n![07:30이 표시된 시간 필드. 그 위에는 Alarm at 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light) 문구가 있습니다.",
       "status": "machine-translated",
-      "sourcePreview": "![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/asse…",
+      "sourcePreview": "![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-d…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:48:48Z"
+      "updatedAt": "2026-12-22T09:26:07Z"
     },
     "b0029-text-01": {
       "sourceHash": "9b37efb3b47b9959a3c9035e96364a69d80190bbdae68a251af7c9a3ce1aa5d0",

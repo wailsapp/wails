@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:52:05Z"
     },
     "b0027-text-01": {
-      "sourceHash": "36ff36d7ed232a8f31e2b44a3cf8f3424d344e4516876a03e5035d4078547707",
-      "targetHash": "3a3271ad592316202901aee819e87975dd891bf19b9647359e6ce465baa67d27",
-      "machineHash": "3a3271ad592316202901aee819e87975dd891bf19b9647359e6ce465baa67d27",
-      "machineText": "Constructor 的画布以静止状态显示节点，避免动效干扰编辑，并在保存时保留 `motion` 键。检查器的“样式”下有一个“动效”部分，其中包含“进入”和“退出”；“播放”可在不更改文件的情况下在画布上同时显示两者。`wails3 shot` 和 `wails_view_shot` 会显示动效的结束位置。减少动态效果的工作方式与 [Go 中的实现](/experimental/fluidui/motion/#reduced-motion)相同。",
+      "sourceHash": "1683bbd63f2f5b8c529f078dc2dbefb10f19a8780f5ab1de951e0a96ab8e6d1e",
+      "targetHash": "121a15edf885e0b6d84d96650a7b1128f36edf1e305d1d66886a002fedee2aab",
+      "machineHash": "121a15edf885e0b6d84d96650a7b1128f36edf1e305d1d66886a002fedee2aab",
+      "machineText": "Constructor 的画布会显示处于静止状态的节点，因此动效不会妨碍编辑，并且保存时会保留 `motion` 键。它的 Inspector 中有一个 Motion 选项卡，其中包含 Enter 和 Exit；使用 Play 可以在画布上同时预览两者，而不会更改文件。`wails3 shot` 和 `wails_view_shot` 用于显示动效的结束位置。减少动态效果的行为与[在 Go 中](/experimental/fluidui/motion/#reduced-motion)相同。",
       "status": "machine-translated",
       "sourcePreview": "Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:05Z"
+      "updatedAt": "2026-12-22T09:25:19Z"
     },
     "b0028-text-01": {
       "sourceHash": "6232af174acb47159350a967defda9c74663fcecd593bf949fe20a57013ae9c2",
@@ -355,16 +355,16 @@
       "updatedAt": "2026-12-21T21:52:05Z"
     },
     "b0029-text-01": {
-      "sourceHash": "959b782be03af98b10e0286a93575c216240ea8b4218c69875b50799e9ae4dc4",
-      "targetHash": "828493b18c6d1ce5c3d6f3242cdd01fa801c8952a9c7e8b455350e8828daf4e9",
-      "machineHash": "828493b18c6d1ce5c3d6f3242cdd01fa801c8952a9c7e8b455350e8828daf4e9",
-      "machineText": "有些功能只能在 Go 中使用：文本动效、擦除、作为 `WithWipe` 的滤镜、变体、拖动、时间线、粒子、玻璃效果和着色器。`go-element` 节点可以将其中任何功能放入视图：请参阅项目 `AGENTS.md` 中的视图指南。",
+      "sourceHash": "af6c0ef5de47ff97fd92116c1925086f8cae945a3b50aee88e03862d120f941e",
+      "targetHash": "039fa91f3bd744eba3fd810d8b1d3efbdacb3617459ed320081cdccd62bac785",
+      "machineHash": "039fa91f3bd744eba3fd810d8b1d3efbdacb3617459ed320081cdccd62bac785",
+      "machineText": "视图可以为 `blur` 和 `brightness` 等滤镜添加动画，并支持上文所述的 `wipe` 效果。有些功能仅在 Go 中提供：文本动效、`WithWipe`、变体、拖动、时间线、粒子、玻璃和着色器。`go-element` 节点可以将其中任何一种功能放入视图中：请参阅项目 `AGENTS.md` 中的视图指南。",
       "status": "machine-translated",
-      "sourcePreview": "Some things are only in Go: text motion, wipes, filters as a `WithWipe`, variants, dragging, timelin…",
+      "sourcePreview": "Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:05Z"
+      "updatedAt": "2026-12-22T09:25:19Z"
     },
     "b0030-text-01": {
       "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",

@@ -343,16 +343,16 @@
       "updatedAt": "2026-10-25T21:49:51Z"
     },
     "b0029-cell-01": {
-      "sourceHash": "6bdff68fb0d1f1bb1b58c2fd9d226a8e69b509552606b4658998550dcb63c0ce",
-      "targetHash": "f234c5891cdc7d19c353eac88650f2557dc377ebff6b155006cbfb167b215a13",
-      "machineHash": "f234c5891cdc7d19c353eac88650f2557dc377ebff6b155006cbfb167b215a13",
-      "machineText": "Запустить сервер документации на этом компьютере и открыть документацию в браузере.",
+      "sourceHash": "7364bc96934c1ec91298e77484ebe2e81cb6f9a004d87ac35cf0f3b7fe10bc88",
+      "targetHash": "40b7bc7d177cbc6ea24c1b4830e8820dd04586b76228fd6359bef6abc397aba3",
+      "machineHash": "40b7bc7d177cbc6ea24c1b4830e8820dd04586b76228fd6359bef6abc397aba3",
+      "machineText": "Открыть сайт документации в браузере.",
       "status": "machine-translated",
-      "sourcePreview": "Serve the docs on this computer and open them in your browser.",
+      "sourcePreview": "Open the documentation website in your browser.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T23:36:24Z"
+      "updatedAt": "2026-12-22T09:27:37Z"
     },
     "b0030-cell-01": {
       "sourceHash": "15ed77ca682a041ccd5ec72a847ec5455995f016b49358c199b7aedb5f142e7e",

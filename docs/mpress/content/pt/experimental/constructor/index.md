@@ -70,7 +70,11 @@ Escolha **Configurações**, dê ao projeto o nome `prefs` e pressione **Criar p
 
 Você não precisa de um terminal para executá-lo. Pressione **Executar** na barra de ferramentas do Constructor.
 
-Uma janela chamada Preferências é aberta atrás do Constructor, para que você permaneça onde está trabalhando. Pressione **Mostrar aplicativo** para trazê-la para a frente. A primeira compilação demora um pouco mais. Deixe o aplicativo em execução durante o restante do tutorial. Se o código não compilar, o erro aparecerá no Console com um botão que abre o arquivo nessa linha no espaço de trabalho Código do Constructor. O aplicativo permanecerá aberto e será recompilado quando você corrigir o erro. Fechar a janela encerra a execução.
+Uma janela chamada Preferências é aberta atrás do Constructor, para que você continue onde está trabalhando.
+Alterne para **Teste** e pressione **Mostrar aplicativo** para trazê-la para a frente. A primeira compilação demora um pouco mais. Deixe-a
+em execução durante o restante do tutorial. Se o código não for compilado, o erro aparecerá
+no Console com um botão que abre o arquivo nessa linha no espaço de trabalho Código do Constructor;
+o aplicativo permanecerá aberto e será recompilado quando você corrigir o erro. Fechar a janela encerra a execução.
 
 ### Posição e tamanho da janela
 

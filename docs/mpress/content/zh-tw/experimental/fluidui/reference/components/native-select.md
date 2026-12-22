@@ -1,6 +1,6 @@
 ---
 title: "原生選取器"
-description: "原生選取器是由作業系統繪製的平台下拉式選單。當系統外觀或其在觸控裝置上的行為很重要時，請使用它。"
+description: "原生選取器是接受純選項清單的下拉式選單，其行為與平台選取器相同。它並非由作業系統繪製，而是與視窗其餘部分一同由 GPU 繪製的選單。"
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Seitenverhältnis"
-description: "Ein Seitenverhältnis-Container hält seine Höhe proportional zu seiner Breite, sodass ein Video oder Bild bei jeder Größe seine Form beibehält. Sein untergeordnetes Element füllt ihn aus."
+description: "Ein Seitenverhältnis-Container hält seine Höhe proportional zu seiner Breite, sodass ein Video oder Bild bei jeder Größe seine Form beibehält. Sein untergeordnetes Element füllt ihn aus, wenn es .Fill() verwendet."
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Tabel"
-description: "Tabel menata sekumpulan kecil baris dalam kolom yang sejajar. Ukurannya bertambah agar sesuai dengan baris-barisnya dan dapat digulir secara horizontal jika kolom lebih lebar daripada ruang yang tersedia. Gunakan tabel data jika pengguna perlu mengurutkan, mencari, atau menelusuri halaman."
+description: "Tabel menyusun sekumpulan kecil baris, paling banyak 1,000, dalam kolom yang sejajar. Tinggi tabel bertambah agar sesuai dengan jumlah barisnya dan dapat digulir ke samping ketika kolom lebih lebar daripada ruang yang tersedia. Gunakan tabel data ketika pengguna perlu mengurutkan, mencari, atau membagi data ke dalam beberapa halaman, atau ketika jumlah baris lebih banyak."
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

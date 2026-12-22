@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:03:34Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "9b453b5276be6fde14362ab592d5b595b9f1e77a1a3dc2c594b79ac8b09a2e01",
-      "machineHash": "9b453b5276be6fde14362ab592d5b595b9f1e77a1a3dc2c594b79ac8b09a2e01",
-      "machineText": "Док-пространство — это компоновка панелей в стиле IDE с группами вкладок и разделёнными областями. Пользователь может перетаскивать вкладки, объединяя их в группы, разделяя, переводя в плавающий режим или скрывая, а компоновку можно сохранять и восстанавливать. В приложении следует использовать NewWorkspace: эта функция обёртывает модель компоновки NewDockWorkspace и монтирует её с элементами оформления темы.",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "4d90c316c644c269101ce93d696ab4e51c63f538d52a6cb55ea1a7e54ba185f6",
+      "machineHash": "4d90c316c644c269101ce93d696ab4e51c63f538d52a6cb55ea1a7e54ba185f6",
+      "machineText": "Док-рабочая область — это компоновка панелей в стиле IDE с группами вкладок и разделёнными областями. Пользователь может перетаскивать вкладки, чтобы объединять и разделять их или делать плавающими, закрывать панели, а также сохранять и восстанавливать компоновку. В приложении следует использовать NewWorkspace: он оборачивает модель компоновки NewDockWorkspace и отображает её с визуальным оформлением текущей темы.",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:03:34Z"
+      "updatedAt": "2026-12-22T09:25:43Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

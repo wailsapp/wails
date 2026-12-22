@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:23:49Z"
     },
     "fm-description": {
-      "sourceHash": "94112664ea0641ab026cdd83299573dcb2219e38ffc957065401a7a405e31f3d",
-      "targetHash": "bc7d4e4fe128c74ceafcbe11d20ffa93e276e042bef2712aef8f0ccd4519dc28",
-      "machineHash": "bc7d4e4fe128c74ceafcbe11d20ffa93e276e042bef2712aef8f0ccd4519dc28",
-      "machineText": "Um vídeo reproduz um arquivo, um fluxo ou um endereço do YouTube por meio da infraestrutura de mídia da plataforma e renderiza seus quadros na GPU junto com o restante da janela, com controles de reprodução, linha do tempo, tempo, som e tela cheia.",
+      "sourceHash": "c32ddd30f3303068ec0cf01c1d778f49190219c5405bcd9f1393a5ab72390cf9",
+      "targetHash": "9ee4fa09ed12ea19105516d0af79b443c28f62b0f0bc17bfbc9b4cf8ba496339",
+      "machineHash": "9ee4fa09ed12ea19105516d0af79b443c28f62b0f0bc17bfbc9b4cf8ba496339",
+      "machineText": "Um vídeo reproduz um arquivo, um fluxo ou um endereço do YouTube por meio do framework de mídia da plataforma e renderiza os quadros na GPU com o restante da janela, com controles de reprodução, linha do tempo, tempo e som. O player integrado está disponível para macOS e Linux — onde requer o GStreamer —, mas não para Windows nem iOS. Um endereço do YouTube requer o yt-dlp. O botão de tela cheia não faz parte dos controles padrão e requer um callback Fullscreen para funcionar.",
       "status": "machine-translated",
       "sourcePreview": "A video plays a file, a stream or a YouTube address through the platform's media framework and draws…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:23:49Z"
+      "updatedAt": "2026-12-22T09:26:32Z"
     },
     "fm-title": {
       "sourceHash": "d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",

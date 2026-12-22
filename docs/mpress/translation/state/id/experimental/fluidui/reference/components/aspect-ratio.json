@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:53:35Z"
     },
     "fm-description": {
-      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
-      "targetHash": "35ba39c79b656b9e994def7411fc969cae7bae61b897e8364e9a31fabc7ce93d",
-      "machineHash": "35ba39c79b656b9e994def7411fc969cae7bae61b897e8364e9a31fabc7ce93d",
-      "machineText": "Kotak rasio aspek mempertahankan tinggi yang sebanding dengan lebarnya, sehingga video atau gambar mempertahankan bentuknya pada ukuran apa pun. Elemen anaknya mengisi kotak tersebut.",
+      "sourceHash": "e11b7700ba969be6fc4038bdaab793b16b19aa41689d1fe047eb80fd1bc9ce7a",
+      "targetHash": "38bb83526d921acfb3d6549355b1db5d91a906889a699e1ff0c39e8d851a0e17",
+      "machineHash": "38bb83526d921acfb3d6549355b1db5d91a906889a699e1ff0c39e8d851a0e17",
+      "machineText": "Kotak rasio aspek mempertahankan tinggi yang sebanding dengan lebarnya, sehingga video atau gambar tetap memiliki bentuk yang sama pada ukuran apa pun. Elemen turunannya memenuhi kotak tersebut jika menggunakan .Fill().",
       "status": "machine-translated",
       "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:53:35Z"
+      "updatedAt": "2026-12-22T09:25:32Z"
     },
     "fm-title": {
       "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",

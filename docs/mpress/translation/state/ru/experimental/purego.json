@@ -127,28 +127,28 @@
       "updatedAt": "2026-12-22T09:03:49Z"
     },
     "b0010-text-01": {
-      "sourceHash": "631f1584eb7ddb8905bbd63c974ba46f27963318ccc232a8bbde9a8485a93364",
-      "targetHash": "e707be1d8a0e519547e015327ffd662ce967394cd0433746af63d8b282917fce",
-      "machineHash": "e707be1d8a0e519547e015327ffd662ce967394cd0433746af63d8b282917fce",
-      "machineText": "Используйте версии CLI и фреймворка, в которые входит этот эксперимент. Обновление только CLI не добавит бэкенд в зависимость от более старой версии фреймворка, указанную в `go.mod` вашего приложения. Чтобы опробовать версию в разработке, выполните следующие команды из каталога приложения:",
+      "sourceHash": "9bdbc5517acdc6ddf138f1de8769c9ba9cf70913fe175828e0c3301bf3ebd629",
+      "targetHash": "d7e13b21f74cfe7ed4d53e1f794446672cacea9aa779d8435c88abc529d9d986",
+      "machineHash": "d7e13b21f74cfe7ed4d53e1f794446672cacea9aa779d8435c88abc529d9d986",
+      "machineText": "Используйте v3.2.0 или более позднюю версию как CLI, так и фреймворка. Обновление только CLI не добавляет этот бэкенд в более старую зависимость фреймворка, указанную в файле `go.mod` вашего приложения. Выполните следующие команды из каталога приложения:",
       "status": "machine-translated",
-      "sourcePreview": "Use a CLI and framework version that both include this experiment. Updating only the CLI does not ad…",
+      "sourcePreview": "Use v3.2.0 or later of both the CLI and the framework. Updating only the CLI does not add the backen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:03:49Z"
+      "updatedAt": "2026-12-22T09:26:53Z"
     },
     "b0011-text-01": {
-      "sourceHash": "96da1a737968a20bdefbacc477bee84f42d564a9cb3b4cb250b9f8704fa61de4",
-      "targetHash": "2d38306e48d64777312efe3bcf30f7f74e4f56f29ed098122cb104fc9d9662d4",
-      "machineHash": "2d38306e48d64777312efe3bcf30f7f74e4f56f29ed098122cb104fc9d9662d4",
-      "machineText": "Обе команды отслеживают изменяющуюся ветку `master`. Для воспроизводимых сборок используйте один и тот же протестированный коммит CLI и фреймворка. Инструкции по настройке набора инструментов Go и CLI приведены в [руководстве по установке](/getting-started/installation/).",
+      "sourceHash": "b20a71f5c3c7f0d5c89bd7807712a8e866a6014ad619671444a2d6dcf45cd9e4",
+      "targetHash": "5788700425195b1214154ba6ef78a52cdaf52793e2ed9c94b22b1736d8201c65",
+      "machineHash": "5788700425195b1214154ba6ef78a52cdaf52793e2ed9c94b22b1736d8201c65",
+      "machineText": "Версии CLI и фреймворка должны совпадать. Настройте инструментарий Go и CLI, следуя [руководству по установке](/getting-started/installation/).",
       "status": "machine-translated",
-      "sourcePreview": "Both commands track the moving `master` branch. For reproducible builds, use the same tested commit …",
+      "sourcePreview": "The CLI and framework versions must match. Follow the [installation guide](/getting-started/installa…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:03:49Z"
+      "updatedAt": "2026-12-22T09:26:53Z"
     },
     "b0012-text-01": {
       "sourceHash": "40e54739e4cf74ac3016cb2b2d673c1c7fae81339c81419846d6d20a7739c28a",

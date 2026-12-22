@@ -1,6 +1,6 @@
 ---
 title: "Alert dialog"
-description: "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores clicks outside it, and puts the focus on Cancel so Enter never confirms by accident."
+description: "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores clicks outside it, and, when CancelID names its Cancel button, puts the focus there so Enter never confirms by accident."
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

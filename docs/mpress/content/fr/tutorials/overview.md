@@ -9,7 +9,7 @@ Choisissez un tutoriel guidé pour apprendre Wails en réalisant un projet. Chaq
 
 S’il s’agit de votre première visite, commencez par suivre [Installation](/quick-start/installation/) et [Votre première application](/quick-start/first-app/).
 
-## Choisir un tutoriel
+## Choisissez un tutoriel
 
 Après votre première application, suivez les tutoriels pour ordinateur dans cet ordre :
 
@@ -34,7 +34,7 @@ Suivez le [Tour de Go](https://go.dev/tour/) avant de commencer les tutoriels.
 
 ![Exemple de code QR](/assets/qr1.png)
 
-Apprenez les principes fondamentaux des services Wails en créant un générateur de codes QR. Ce tutoriel vous présente les concepts essentiels pour organiser la logique de votre application en services réutilisables.
+Découvrez les principes fondamentaux des services Wails en créant un générateur de codes QR. Ce tutoriel vous présente les concepts clés pour organiser la logique de votre application en services réutilisables.
 
 **Ce que vous apprendrez :**
 

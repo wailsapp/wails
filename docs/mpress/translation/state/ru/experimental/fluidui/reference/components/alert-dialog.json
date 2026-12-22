@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T21:53:51Z"
     },
     "fm-description": {
-      "sourceHash": "2ce7c0726de1f33195c585ce2c2b8f758c4b66b85acf0ef5938493e9d3590556",
-      "targetHash": "9812c9e01b82f1e9df9cdf365d4893ef26a1f71652da5c0f322aea998ada33c5",
-      "machineHash": "9812c9e01b82f1e9df9cdf365d4893ef26a1f71652da5c0f322aea998ada33c5",
-      "machineText": "Диалог предупреждения просит пользователя подтвердить необратимое действие. Это модальный диалог: он игнорирует щелчки за своими пределами и переводит фокус на кнопку «Отмена», чтобы нажатие Enter никогда не приводило к случайному подтверждению.",
+      "sourceHash": "c17488141b44f1d3c597aed5b2eb283d0bacefb356561e4dac1998ebd748c9c1",
+      "targetHash": "e2b60a797478f84bd80dc8e7f2fbdcb9adb5203f5013a980dd394399a0b4ddd0",
+      "machineHash": "e2b60a797478f84bd80dc8e7f2fbdcb9adb5203f5013a980dd394399a0b4ddd0",
+      "machineText": "Диалог предупреждения просит пользователя подтвердить необратимое действие. Он является модальным, не реагирует на щелчки за его пределами и, если CancelID указывает на кнопку отмены, устанавливает на неё фокус, чтобы нажатие Enter не привело к случайному подтверждению.",
       "status": "machine-translated",
       "sourcePreview": "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores c…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:53:51Z"
+      "updatedAt": "2026-12-22T09:25:20Z"
     },
     "fm-title": {
       "sourceHash": "247b86b1a288d080c9271da77473b716bd3129fd35cca0674f9816b9cecb4f61",

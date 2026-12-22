@@ -111,8 +111,8 @@ Setiap komponen tersedia dalam paket `github.com/wailsapp/wails/v3/pkg/fluidui` 
 ![Kalender untuk Oktober 2026 dengan menu tarik-turun bulan dan tahun serta tanggal 12 hingga 16 yang disorot sebagai rentang, di atas teks Pilih rentang](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [Pemilih waktu](/experimental/fluidui/reference/components/time-picker/)
-![Kolom waktu yang menampilkan 07:30 dengan segmen jam dan menit, di atas teks Alarm pada 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![Kolom waktu yang menampilkan 07:30 dengan segmen jam dan menit, di atas teks Alarm pada 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![Kolom waktu yang menampilkan 07:30, di atas baris Alarm pada 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![Kolom waktu yang menampilkan 07:30, di atas baris Alarm pada 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [Pemilih warna](/experimental/fluidui/reference/components/color-picker/)
 ![Pemilih warna dengan kotak saturasi ungu, penggeser rona, dan kolom heksadesimal yang menampilkan 7C3AED, di atas teks Aksen #7C3AED](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

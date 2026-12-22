@@ -43,16 +43,16 @@
       "updatedAt": "2026-10-26T00:55:55Z"
     },
     "b0003-heading-01": {
-      "sourceHash": "b890073369bf78bcd7b48b8ee10fcc97d2cb821d7cde464bc738963f89a38fb9",
+      "sourceHash": "151e424c8d5852b488eb760ba228be9d90611cf73a83fe99dac56fdbc0f3316e",
       "targetHash": "99c39412fa1c76f60efd2f0bde0ad63065c8bab0366844279f1671167d2330d2",
       "machineHash": "99c39412fa1c76f60efd2f0bde0ad63065c8bab0366844279f1671167d2330d2",
       "machineText": "选择教程",
       "status": "machine-translated",
-      "sourcePreview": "Choose a Tutorial",
+      "sourcePreview": "Choose a tutorial",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
     "b0004-text-01": {
       "sourceHash": "33e7c189c9ae0c519bcb795c6d8c81c5668a2a2a43bcb2f6e04df8f1b99e02c9",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-10-26T00:55:55Z"
     },
     "b0020-heading-01": {
-      "sourceHash": "fc74d619e575a0c09150578fdd93f597471579bb6fc8944b9bc49ab7915e18d0",
+      "sourceHash": "c9c73f89e904a12fdbd2cc4979528cb92e75435813996b84168b0bc874a642c5",
       "targetHash": "0c48a092965088dde226e499ffb8f8a6adbe6d18a5abde47ddccadb2b68fe15c",
       "machineHash": "0c48a092965088dde226e499ffb8f8a6adbe6d18a5abde47ddccadb2b68fe15c",
       "machineText": "二维码服务",
       "status": "machine-translated",
-      "sourcePreview": "QR Code Service",
+      "sourcePreview": "QR code service",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
     "b0021-text-01": {
       "sourceHash": "1210e44b556496d6ca36d2858c6bf1fb65da764aae438694002519f689150a6e",
@@ -271,16 +271,16 @@
       "updatedAt": "2026-10-26T00:55:55Z"
     },
     "b0022-text-01": {
-      "sourceHash": "a40d43e3dee12461e162f15eac7d463e40eeb40d19ea4a37b0a1676df5df2fb1",
-      "targetHash": "8b861d26d3523c5ffd44dd7e236f5ae7135e646da67c79ec98d28cff67bae24d",
-      "machineHash": "8b861d26d3523c5ffd44dd7e236f5ae7135e646da67c79ec98d28cff67bae24d",
-      "machineText": "通过构建二维码生成器，学习 Wails 服务的基础知识。本教程将介绍如何把应用程序逻辑组织成可复用服务这一核心概念。",
+      "sourceHash": "46281748dbdce661c1c8cfa20c00349e178f249633fb15b48c8285648dc25375",
+      "targetHash": "6772253303c3eb07a866449c757d8e55053e89ee422ec7b6f8ec3ba60b8e9ec0",
+      "machineHash": "6772253303c3eb07a866449c757d8e55053e89ee422ec7b6f8ec3ba60b8e9ec0",
+      "machineText": "通过构建二维码生成器来学习 Wails 服务的基础知识。本教程将介绍如何将应用程序逻辑组织成可复用服务的核心概念。",
       "status": "machine-translated",
       "sourcePreview": "Learn the fundamentals of Wails services by building a QR code generator. This tutorial introduces y…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
     "b0023-text-01": {
       "sourceHash": "e03ab1f0e062992b9ccf5daac55a89c3572257541fb7e013ff95973213b7fbab",
@@ -343,16 +343,16 @@
       "updatedAt": "2026-10-26T00:55:55Z"
     },
     "b0028-text-01": {
-      "sourceHash": "88f2a40f92ba599e2f689966403a1fd0917b7b202dcafb3bc523f6335f2ad89d",
+      "sourceHash": "77bc18995551c215475347fb334d56f246542e8bdf6390204c2f6cca7f5dbf0d",
       "targetHash": "e6ea8b69ec6c076cdb6bd7a49c32af3c19f0b3b056b59826b7888b572995be0b",
       "machineHash": "e6ea8b69ec6c076cdb6bd7a49c32af3c19f0b3b056b59826b7888b572995be0b",
       "machineText": "组织代码以提高可维护性",
       "status": "machine-translated",
-      "sourcePreview": "Organizing code for maintainability",
+      "sourcePreview": "Organising code for maintainability",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
     "b0029-text-01": {
       "sourceHash": "c75ca524caae3afcf0abb8acdb4d537da77f86e0d3cc4093bb829c02bf6d4395",
@@ -367,16 +367,16 @@
       "updatedAt": "2026-10-26T00:55:55Z"
     },
     "b0030-heading-01": {
-      "sourceHash": "1271e04b378be9c762fd564435abaed4af2ca64e9d33ff2ae4141bec3d1fe7d8",
-      "targetHash": "b7b704d129bc4d526c9070fe6c352b8125285b076533f8160981092bc9ff1049",
-      "machineHash": "b7b704d129bc4d526c9070fe6c352b8125285b076533f8160981092bc9ff1049",
-      "machineText": "TODO 列表",
+      "sourceHash": "d4739446b9f88ad74b5bdabe3950cb228ade639604dee9030a65ab9cb62660e3",
+      "targetHash": "cf230063849daf53ecfa3e6b141cce9bfcb211becf477001e602afa429b13dee",
+      "machineHash": "cf230063849daf53ecfa3e6b141cce9bfcb211becf477001e602afa429b13dee",
+      "machineText": "待办事项列表",
       "status": "machine-translated",
-      "sourcePreview": "TODO List",
+      "sourcePreview": "TODO list",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
     "b0031-text-01": {
       "sourceHash": "3732ee15574164790be071e8756ceee29bef82ee64cfd6240ec62e0d3ba80d9b",
@@ -631,16 +631,16 @@
       "updatedAt": "2026-10-26T00:55:55Z"
     },
     "b0052-heading-01": {
-      "sourceHash": "c2c94159b4e50441dcacd96d22303d133dee92eb41289df5c2cf5f97e11ca90f",
-      "targetHash": "1364e3036d50f9b5ae13b83ba142ed901b2d39d86e0843eb6718550b2ab5de68",
-      "machineHash": "1364e3036d50f9b5ae13b83ba142ed901b2d39d86e0843eb6718550b2ab5de68",
-      "machineText": "自更新 Wails 应用",
+      "sourceHash": "fed55c37bec1794d575da5ede9ccf71305dc61b9015c464a24e9e5eb748ef43f",
+      "targetHash": "26e0735d661c6b96a9cb0da670cf2af9dcea98be4fbd27fb6414eafd723d6bf7",
+      "machineHash": "26e0735d661c6b96a9cb0da670cf2af9dcea98be4fbd27fb6414eafd723d6bf7",
+      "machineText": "可自我更新的 Wails 应用",
       "status": "machine-translated",
-      "sourcePreview": "Self-Updating Wails App",
+      "sourcePreview": "Self-updating Wails app",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
     "b0053-text-01": {
       "sourceHash": "cc6b8a6e15bf0992d9dae6b5537ddf9ac940e8cd448c50cec8c7b628440a2a83",

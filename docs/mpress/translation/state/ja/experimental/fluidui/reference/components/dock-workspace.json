@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:08:47Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "31e5277a4e24ed025ddcda0f076efa1b9828dcb1b73b6622813049932974ed55",
-      "machineHash": "31e5277a4e24ed025ddcda0f076efa1b9828dcb1b73b6622813049932974ed55",
-      "machineText": "ドックワークスペースは、タブグループと分割領域にパネルを配置する IDE 形式のワークスペースです。ユーザーはタブをドラッグして、グループへの結合、分割、フローティング、非表示を行うことができ、レイアウトの保存と復元も可能です。アプリでは NewWorkspace を使用します。これは NewDockWorkspace のレイアウトモデルをラップし、スキンのクロームとともにマウントします。",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "af4aa36129d9f9ac7ec5dd35924d01fd077a83f4a0d05a53ff3ed29d85c3b60f",
+      "machineHash": "af4aa36129d9f9ac7ec5dd35924d01fd077a83f4a0d05a53ff3ed29d85c3b60f",
+      "machineText": "ドックワークスペースは、パネルをタブグループや分割領域に配置する IDE 形式のレイアウトです。ユーザーはタブをドラッグして結合、分割、またはフローティング表示にでき、パネルを閉じることもできます。また、レイアウトの保存と復元が可能です。アプリでは NewWorkspace を使用します。これは NewDockWorkspace のレイアウトモデルをラップし、スキンのクロームを適用してマウントします。",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:08:47Z"
+      "updatedAt": "2026-12-22T09:25:46Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

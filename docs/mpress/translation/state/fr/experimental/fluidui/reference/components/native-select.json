@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-21T22:13:59Z"
     },
     "fm-description": {
-      "sourceHash": "14efa9026f625dc2efedb5f46d2d554c2a6cdaf5cbfdd708cb24e78d1dd8814f",
-      "targetHash": "9b90174bb4818be255f277f5a6b5b9064c7dbbb134fb5fa1e92b81cf57aaf0f2",
-      "machineHash": "9b90174bb4818be255f277f5a6b5b9064c7dbbb134fb5fa1e92b81cf57aaf0f2",
-      "machineText": "Un sélecteur natif est la liste déroulante propre à la plateforme, dessinée par le système d’exploitation. Utilisez-le lorsque l’apparence du système ou son comportement sur les appareils tactiles est important.",
+      "sourceHash": "47c25390227cedcf06dd56053bd67fac9b06b0cc242a231b3529c8fbaaeb4e13",
+      "targetHash": "efc61d3a286c0174767a6b3dc5d4b9eae9c87abc0e7e27256527e978a183ff0c",
+      "machineHash": "efc61d3a286c0174767a6b3dc5d4b9eae9c87abc0e7e27256527e978a183ff0c",
+      "machineText": "Un sélecteur natif est une liste déroulante qui accepte une simple liste d’options et se comporte comme un sélecteur propre à la plateforme. Il s’agit d’un menu rendu par le GPU avec le reste de la fenêtre, et non par le système d’exploitation.",
       "status": "machine-translated",
-      "sourcePreview": "A native select is the platform's own drop-down, drawn by the operating system. Use it where the sys…",
+      "sourcePreview": "A native select is a drop-down that takes a plain list of options and behaves like a platform select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:59Z"
+      "updatedAt": "2026-12-22T09:25:59Z"
     },
     "fm-title": {
       "sourceHash": "73e6f710a839bf58ea9ecc5b70f35e7f37145e325bb1745a5ae2162bfbee14ab",

@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:03:22Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "d184b54c95f0904e6e993fb750d779653d4025ded3270aaa5176f0668d1aa722",
-      "machineHash": "d184b54c95f0904e6e993fb750d779653d4025ded3270aaa5176f0668d1aa722",
-      "machineText": "Ein Dock-Arbeitsbereich ist eine IDE-ähnliche Anordnung von Panels in Registerkartengruppen und Teilungen. Benutzer können Registerkarten ziehen, um sie zusammenzuführen, zu teilen, frei schweben zu lassen oder auszublenden; das Layout lässt sich speichern und wiederherstellen. Verwenden Sie in einer App NewWorkspace: Es umschließt das Layoutmodell von NewDockWorkspace und bindet es mit dem Chrome des Skins ein.",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "11402277984d7d37bc29186dd0d49b37f7026c5ea133ab8d0622d1a22331154e",
+      "machineHash": "11402277984d7d37bc29186dd0d49b37f7026c5ea133ab8d0622d1a22331154e",
+      "machineText": "Ein Dock-Arbeitsbereich ist eine IDE-ähnliche Anordnung von Panels in Registerkartengruppen und geteilten Bereichen. Benutzer können Registerkarten ziehen, um sie einer Gruppe hinzuzufügen, einen Bereich zu teilen oder sie schwebend anzuordnen, Panels schließen sowie das Layout speichern und wiederherstellen. Verwenden Sie in einer App NewWorkspace: Es umschließt das Layoutmodell von NewDockWorkspace und bindet es mit den Bedienelementen des Skins ein.",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:03:22Z"
+      "updatedAt": "2026-12-22T09:25:42Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

@@ -734,22 +734,11 @@ Os comandos utilitários oferecem atalhos úteis para tarefas comuns. Use esses 
 
 ### `docs`
 
-Disponibiliza a documentação neste computador e a abre no navegador padrão.
+Abre o site da documentação no navegador padrão. Não aceita flags nem disponibiliza a documentação em seu computador.
 
 ```bash
-wails3 docs [flags]
+wails3 docs
 ```
-
-A documentação disponibilizada vem, nesta ordem, da cópia de trabalho atual, da cópia de trabalho apontada por `go.mod` no seu projeto ou daquela usada para compilar este `wails3`. A visualização ao vivo funciona, portanto, editar uma página em uma cópia de trabalho atualiza o navegador. Quando não há uma cópia de trabalho, como após `go install`, somente a documentação é baixada para a pasta de cache do usuário e atualizada sempre que for possível acessar o GitHub. Após o download, ela funciona offline.
-
-Na primeira execução, a versão fixada do M-Press é compilada com o Go, a menos que a versão correta esteja no seu `PATH`.
-
-| Opção | Flag |
-| --- | --- |
-| `--port` | Porta usada para disponibilizar a documentação. O padrão é 3000 ou a próxima porta livre |
-| `--dir` | Cópia de trabalho do Wails a disponibilizar |
-| `--page` | Página a abrir, como `tutorials/05-notes-fluidui` |
-| `--no-open` | Não abrir um navegador |
 
 ### `releasenotes`
 
@@ -761,7 +750,7 @@ wails3 releasenotes [flags]
 
 #### Opções
 
-| Sinalizador | Descrição | Padrão |
+| Sinalizador | Flag | Padrão |
 | --- | --- | --- |
 | `-v` | Versão cujas notas de versão serão exibidas |  |
 | `-n` | Desativar a saída colorida | `false` |

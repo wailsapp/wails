@@ -1,13 +1,13 @@
 ---
 title: "시간 선택기"
-description: "시간 선택기는 화살표 키나 직접 입력을 사용해 하루 중 시간을 필드별로 편집합니다. 정밀도는 시간, 분 또는 초 단위로 설정할 수 있습니다."
+description: "시간 선택기는 하나의 텍스트 필드에서 입력하거나 위쪽 및 아래쪽 화살표 키를 사용하여 하루 중 시간을 편집합니다. 정밀도는 시, 분 또는 초 단위로 설정할 수 있습니다."
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="시 및 분 세그먼트로 07:30을 표시하는 시간 필드와 그 아래의 알람 시간 07:30 문구" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="시 및 분 세그먼트로 07:30을 표시하는 시간 필드와 그 아래의 알람 시간 07:30 문구" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="07:30이 표시된 시간 필드와 그 아래의 Alarm at 07:30 문구" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="07:30이 표시된 시간 필드와 그 아래의 Alarm at 07:30 문구" width="302" height="137">
 </figure>
 
 ## 예제

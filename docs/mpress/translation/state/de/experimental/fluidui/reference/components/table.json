@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:22:22Z"
     },
     "fm-description": {
-      "sourceHash": "2d4c8d581c68d7fcf853fda9338c25b8b8c38a1902a0c5129dfc506a8895d9d7",
-      "targetHash": "80b48a10bb8c6650a4b49e2616c6cc6a55c1181b9fa424daca6e06306a2345d2",
-      "machineHash": "80b48a10bb8c6650a4b49e2616c6cc6a55c1181b9fa424daca6e06306a2345d2",
-      "machineText": "Eine Tabelle ordnet eine kleine Anzahl von Zeilen in ausgerichteten Spalten an. Sie wächst entsprechend ihren Zeilen und lässt sich horizontal scrollen, wenn die Spalten breiter als der verfügbare Platz sind. Verwenden Sie eine Datentabelle, wenn Benutzer sortieren, suchen oder seitenweise navigieren müssen.",
+      "sourceHash": "20f81bf56e41b310575eec90c1af96a57aa7b598c34884ac157a80b6f75d05a3",
+      "targetHash": "50777f7a9783a9780252adbcdcbc1698d4a39b92ad6e4d250fe8b55bf2234a72",
+      "machineHash": "50777f7a9783a9780252adbcdcbc1698d4a39b92ad6e4d250fe8b55bf2234a72",
+      "machineText": "Eine Tabelle stellt eine kleine Anzahl von höchstens 1,000 Zeilen in ausgerichteten Spalten dar. Ihre Höhe passt sich den Zeilen an; sind die Spalten breiter als der verfügbare Platz, lässt sie sich horizontal scrollen. Verwenden Sie eine Datentabelle, wenn Benutzer sortieren, suchen oder seitenweise navigieren müssen oder wenn mehr Zeilen vorhanden sind.",
       "status": "machine-translated",
-      "sourcePreview": "A table lays out a small set of rows in aligned columns. It grows to fit its rows and scrolls sidewa…",
+      "sourcePreview": "A table lays out a small set of rows, at most 1,000, in aligned columns. It grows to fit its rows an…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:22:22Z"
+      "updatedAt": "2026-12-22T09:26:16Z"
     },
     "fm-title": {
       "sourceHash": "16d1c9050a0b32e83764a81d801a880773abedfd7f8b0b08a1cd87ca0e404f12",

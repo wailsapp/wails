@@ -111,8 +111,8 @@ Tous les composants se trouvent dans le paquet `github.com/wailsapp/wails/v3/pkg
 ![Un calendrier d’octobre 2026 avec des listes déroulantes pour le mois et l’année, et les jours 12 à 16 mis en évidence comme plage, au-dessus de la ligne Choisir une plage](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [Sélecteur d’heure](/experimental/fluidui/reference/components/time-picker/)
-![Un champ d’heure affichant 07:30 avec ses segments pour les heures et les minutes, au-dessus de la ligne Alarme à 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![Un champ d’heure affichant 07:30 avec ses segments pour les heures et les minutes, au-dessus de la ligne Alarme à 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![Un champ horaire affichant 07:30, au-dessus de la ligne Alarme à 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![Un champ horaire affichant 07:30, au-dessus de la ligne Alarme à 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [Sélecteur de couleur](/experimental/fluidui/reference/components/color-picker/)
 ![Un sélecteur de couleur avec un carré de saturation violet, un curseur de teinte et un champ hexadécimal affichant 7C3AED, au-dessus de la ligne Accentuation #7C3AED](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

@@ -1267,16 +1267,16 @@
       "updatedAt": "2026-12-21T21:40:14Z"
     },
     "b0109-text-01": {
-      "sourceHash": "289eea35524072dc6a636b04d69e4b29c6fc960ff7276d89e89b724b4cf4597e",
-      "targetHash": "ce22d37b0455c3230ba1f01bf576e3365a4bef4985a99ea5a7075b85d25edeb3",
-      "machineHash": "ce22d37b0455c3230ba1f01bf576e3365a4bef4985a99ea5a7075b85d25edeb3",
-      "machineText": "**Aucune image dans une machine virtuelle.** `wails3 shot` ne nécessite aucun GPU. Pour `wails3 dev`, définissez `WAILS_FLUIDUI_SOFTWARE=1`.",
+      "sourceHash": "2bd31298974c1776525293f337216e29e8d2d73ca4fadfcd6a7a6f1bbca2339f",
+      "targetHash": "760ea94c6e3f664bd9675a9ef2d96829e0e15d735faa62952a2fb4ed574a280d",
+      "machineHash": "760ea94c6e3f664bd9675a9ef2d96829e0e15d735faa62952a2fb4ed574a280d",
+      "machineText": "**Aucune image dans une machine virtuelle.** `wails3 shot` ne nécessite aucun GPU. Pour `wails3 dev` sous Windows ou Linux, définissez `WAILS_FLUIDUI_SOFTWARE=1`.",
       "status": "machine-translated",
-      "sourcePreview": "**No picture in a virtual machine.** `wails3 shot` needs no GPU. For `wails3 dev`, set `WAILS_FLUIDU…",
+      "sourcePreview": "**No picture in a virtual machine.** `wails3 shot` needs no GPU. For `wails3 dev` on Windows or Linu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:40:14Z"
+      "updatedAt": "2026-12-22T09:25:00Z"
     },
     "b0110-text-01": {
       "sourceHash": "63dd9dfe251fed91596c78e8a0548ba0d59543267a7b5cff05a35ebb13e0c68c",

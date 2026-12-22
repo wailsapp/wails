@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T22:28:57Z"
     },
     "b0025-text-01": {
-      "sourceHash": "3c9b88183a3b7f92ee5bfac89b10d3ea0723d71b181d948513768cb467a88c4b",
-      "targetHash": "c2030cf80736337889e7b2461a259dabc7dd5bca0b0590cfc1e5ceff89f6353f",
-      "machineHash": "c2030cf80736337889e7b2461a259dabc7dd5bca0b0590cfc1e5ceff89f6353f",
-      "machineText": "`wails3 migrate`目前还无法迁移这类项目：它会将原生 Taskfile 视为已自定义，并提示您保留该文件。若要手动迁移，请使用`wails3\ninit`创建新项目，然后复制您的`main.go`、`views/`和图片，以及名称和版本。",
+      "sourceHash": "c36f5bcb1463ab64e0e289cda5fcde61d98b780aefb80e4aa1dec26bb7d528ae",
+      "targetHash": "058a2e4aaef21ab7e0c61cd59dddc76cb48d2b37e8aff450782dd3d583d178f8",
+      "machineHash": "058a2e4aaef21ab7e0c61cd59dddc76cb48d2b37e8aff450782dd3d583d178f8",
+      "machineText": "`wails3 migrate` 仅在设置了 `WAILS_EXP_USE_WAKE=1` 时才会出现，但目前还不能迁移此类项目：它会将原生 Taskfile 视为已自定义，并提示你保留该文件。要手动迁移，请使用 `wails3 init` 创建一个新项目，然后复制你的 `main.go`、`views/` 和图片，以及项目名称和版本。",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 migrate` does not yet carry such a project across: it treats the native Taskfile as customis…",
+      "sourcePreview": "`wails3 migrate`, which is there only when `WAILS_EXP_USE_WAKE=1` is set, does not yet carry such a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:57Z"
+      "updatedAt": "2026-12-22T09:26:51Z"
     },
     "b0026-text-01": {
       "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",

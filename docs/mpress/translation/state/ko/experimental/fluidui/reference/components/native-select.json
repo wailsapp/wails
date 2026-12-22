@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-21T22:17:26Z"
     },
     "fm-description": {
-      "sourceHash": "14efa9026f625dc2efedb5f46d2d554c2a6cdaf5cbfdd708cb24e78d1dd8814f",
-      "targetHash": "d93ab527f43a5d026c76e8131f32d7c7e419242d73a46f1f79096b3918eee1a4",
-      "machineHash": "d93ab527f43a5d026c76e8131f32d7c7e419242d73a46f1f79096b3918eee1a4",
-      "machineText": "네이티브 선택 메뉴는 운영 체제가 그리는 플랫폼 고유의 드롭다운입니다. 시스템의 디자인이나 터치 기기에서의 동작이 중요한 경우 사용하세요.",
+      "sourceHash": "47c25390227cedcf06dd56053bd67fac9b06b0cc242a231b3529c8fbaaeb4e13",
+      "targetHash": "132a39d5d270bc709599be98bc31b8d9957f1a16b456251786e94f039564eda3",
+      "machineHash": "132a39d5d270bc709599be98bc31b8d9957f1a16b456251786e94f039564eda3",
+      "machineText": "네이티브 셀렉트는 단순한 옵션 목록을 받아 플랫폼의 셀렉트처럼 동작하는 드롭다운입니다. 운영 체제가 그리는 메뉴가 아니라, 창의 나머지 부분과 함께 GPU에서 그려지는 메뉴입니다.",
       "status": "machine-translated",
-      "sourcePreview": "A native select is the platform's own drop-down, drawn by the operating system. Use it where the sys…",
+      "sourcePreview": "A native select is a drop-down that takes a plain list of options and behaves like a platform select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:17:26Z"
+      "updatedAt": "2026-12-22T09:26:18Z"
     },
     "fm-title": {
       "sourceHash": "73e6f710a839bf58ea9ecc5b70f35e7f37145e325bb1745a5ae2162bfbee14ab",

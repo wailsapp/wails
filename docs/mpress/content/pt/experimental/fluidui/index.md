@@ -78,14 +78,9 @@ Para também executar em um celular ou tablet, o que é opcional, você precisa 
 
 ### Máquinas sem GPU
 
-As Views são renderizadas pela GPU. Em uma máquina virtual sem GPU, execute isto em cada terminal que usar; caso contrário, o aplicativo se recusará a iniciar e informará o motivo:
+As visualizações são renderizadas pela GPU. Em uma máquina virtual Windows ou Linux sem GPU, execute isto em cada terminal que você usar; caso contrário, o aplicativo se recusará a iniciar e informará o motivo. O macOS não tem renderizador por software e, portanto, precisa de uma GPU.
 
 @tabs{sync-key="platform"}
-[macOS]
-```sh
-export WAILS_FLUIDUI_SOFTWARE=1
-```
-
 [Windows]
 No PowerShell:
 

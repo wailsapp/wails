@@ -1,6 +1,6 @@
 ---
 title: "数値入力"
-description: "数値入力は、キーボード、矢印キー、またはラベルのドラッグで数値を編集します。単位、auto などのキーワード、ステップ、上限と下限を指定できます。"
+description: "数値入力では、キーボードや矢印キーを使用するか、フィールドをドラッグして数値を編集できます。単位、auto などのキーワード、ステップ値、制限を指定できます。"
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

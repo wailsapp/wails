@@ -155,10 +155,10 @@ home.view.json node card property motion.enter.opcity: unknown property; did you
 
 `wails3 edit list` は、`motion` が受け付ける内容を `motion` の下に出力します。これには、キー、プロパティ、プリセット、一般的な開始と終了、イージング、スプリング、エフェクトが含まれます。`wails3 mcp` の `wails_view_catalog` ツールはエージェントに同じ情報を提供し、`wails_view_check` はその内容を検証します。
 
-Constructor のキャンバスではノードが静止状態で表示されるため、モーションが編集の妨げにならず、保存時にも `motion` キーが維持されます。Inspector の Style の下には、Enter と Exit を含む Motion セクションがあります。Play を使うと、ファイルを変更せずに両方をキャンバス上で表示できます。`wails3 shot` と `wails_view_shot` は、モーションの終了位置を示します。視差効果を抑える設定は、[Go の場合](/experimental/fluidui/motion/#reduced-motion)と同様に機能します。
+Constructor のキャンバスではノードが静止状態で表示されるため、モーションが編集の妨げになりません。また、保存時にも `motion` キーが維持されます。Inspector には Motion タブがあり、Enter と Exit を設定できます。Play を使用すると、ファイルを変更せずにキャンバス上で両方を確認できます。`wails3 shot` と `wails_view_shot` は、モーションの終了位置を示します。モーションの抑制は、[Go の場合](/experimental/fluidui/motion/#reduced-motion)と同様に機能します。
 
 `wails3 edit eject` はモーションを Go として `WithMotion` および `WithAnimationPreset` の形で書き出し、ページノードを `fluidui.Pages` として、シーンのペアを明示して書き出します。モーフ状態には変更内容を示す Go コードが必要なため、それらの名前を列挙した `TODO` が残されます。
 
-テキストモーション、ワイプ、`WithWipe` としてのフィルター、バリアント、ドラッグ、タイムライン、パーティクル、ガラス、シェーダーは Go でのみ使用できます。`go-element` ノードを使えば、これらをどれでもビューに組み込めます。プロジェクトの `AGENTS.md` にあるビューガイドを参照してください。
+ビューでは、`blur` や `brightness` などのフィルターをアニメーション化でき、前述の `wipe` エフェクトも使用できます。一部の機能は Go でのみ利用できます。テキストモーション、`WithWipe`、バリアント、ドラッグ、タイムライン、パーティクル、ガラス、シェーダーが該当します。`go-element` ノードを使用すると、これらのどれでもビューに配置できます。プロジェクトの `AGENTS.md` にあるビューガイドを参照してください。
 
 次へ：[コンポーネントギャラリー](/experimental/fluidui/components/)。

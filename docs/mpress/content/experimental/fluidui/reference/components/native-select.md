@@ -1,6 +1,6 @@
 ---
 title: "Native select"
-description: "A native select is the platform's own drop-down, drawn by the operating system. Use it where the system look or its behaviour on touch devices matters."
+description: "A native select is a drop-down that takes a plain list of options and behaves like a platform select. It is a menu drawn on the GPU with the rest of the window, not by the operating system."
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

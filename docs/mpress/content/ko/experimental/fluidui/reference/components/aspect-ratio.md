@@ -1,6 +1,6 @@
 ---
 title: "종횡비"
-description: "종횡비 상자는 너비에 비례하도록 높이를 유지하므로 동영상이나 그림이 어떤 크기에서도 형태를 유지합니다. 자식 요소는 상자를 가득 채웁니다."
+description: "종횡비 상자는 높이를 너비에 비례하게 유지하므로 동영상이나 이미지가 어떤 크기에서도 형태를 유지합니다. 자식 요소가 .Fill()을 사용하면 상자를 가득 채웁니다."
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

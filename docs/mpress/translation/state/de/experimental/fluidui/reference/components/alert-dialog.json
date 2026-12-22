@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T21:53:39Z"
     },
     "fm-description": {
-      "sourceHash": "2ce7c0726de1f33195c585ce2c2b8f758c4b66b85acf0ef5938493e9d3590556",
-      "targetHash": "08c94a1c2680f82ab6a3bfc6130ca81af4dfda6e6a41f3dc2764c9bd909fcd25",
-      "machineHash": "08c94a1c2680f82ab6a3bfc6130ca81af4dfda6e6a41f3dc2764c9bd909fcd25",
-      "machineText": "Ein Warndialog fordert den Benutzer auf, etwas Unumkehrbares zu bestätigen. Er ist modal, ignoriert Klicks außerhalb des Dialogs und setzt den Fokus auf „Abbrechen“, damit die Eingabetaste nie versehentlich bestätigt.",
+      "sourceHash": "c17488141b44f1d3c597aed5b2eb283d0bacefb356561e4dac1998ebd748c9c1",
+      "targetHash": "c6d20c30fcf0ec951e8fd4eb70caf93cee8ab165d215a2f3c5db402202dd20af",
+      "machineHash": "c6d20c30fcf0ec951e8fd4eb70caf93cee8ab165d215a2f3c5db402202dd20af",
+      "machineText": "Ein Warndialog fordert den Benutzer auf, eine nicht rückgängig zu machende Aktion zu bestätigen. Er ist modal, ignoriert Klicks außerhalb des Dialogs und setzt den Fokus auf seine Abbrechen-Schaltfläche, wenn CancelID diese bezeichnet, sodass die Eingabetaste die Aktion niemals versehentlich bestätigt.",
       "status": "machine-translated",
       "sourcePreview": "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores c…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:53:39Z"
+      "updatedAt": "2026-12-22T09:25:21Z"
     },
     "fm-title": {
       "sourceHash": "247b86b1a288d080c9271da77473b716bd3129fd35cca0674f9816b9cecb4f61",

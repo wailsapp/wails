@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:14:57Z"
     },
     "fm-description": {
-      "sourceHash": "7546abe1e46165dfaadc5ecda539a005f790074ce3b5c1baf706e3b77d9e44f9",
-      "targetHash": "947fe818d5712077923c18d0a577486f5bbf9a6f0f1dbad18db44d6e9e71f3c2",
-      "machineHash": "947fe818d5712077923c18d0a577486f5bbf9a6f0f1dbad18db44d6e9e71f3c2",
-      "machineText": "Un champ numérique permet de modifier un nombre au clavier, à l’aide des touches fléchées ou en faisant glisser son libellé. Il peut comporter une unité, des mots-clés comme auto, un pas et des limites.",
+      "sourceHash": "0248a95505fab299caec98bb05bbe9b09418c93d4ea47d2cef6b05db5e8fd475",
+      "targetHash": "9c73baeb9c8d85056f7efb706687c3054566e3dc9a8613a085befb9e50ae6416",
+      "machineHash": "9c73baeb9c8d85056f7efb706687c3054566e3dc9a8613a085befb9e50ae6416",
+      "machineText": "Un champ numérique permet de modifier un nombre au clavier, avec les touches fléchées ou en faisant glisser le pointeur sur le champ. Il peut comporter une unité, des mots-clés tels que auto, un pas et des limites.",
       "status": "machine-translated",
-      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on its label. It can carry…",
+      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:14:57Z"
+      "updatedAt": "2026-12-22T09:26:05Z"
     },
     "fm-title": {
       "sourceHash": "ef76dcaf4bfd2edc84a3f584b8468f5d134017eba614aa9d554e5f5f3d44a8ac",

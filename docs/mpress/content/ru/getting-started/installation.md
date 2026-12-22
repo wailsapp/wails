@@ -73,7 +73,7 @@ xcode-select --install
 Чтобы установить Wails CLI с помощью модулей Go, выполните следующие команды:
 
 ```shell
-go install -v github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install -v github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
 Чтобы установить последнюю версию для разработки, выполните следующие команды:

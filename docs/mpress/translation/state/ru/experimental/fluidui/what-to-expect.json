@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T22:31:12Z"
     },
     "b0025-text-01": {
-      "sourceHash": "3c9b88183a3b7f92ee5bfac89b10d3ea0723d71b181d948513768cb467a88c4b",
-      "targetHash": "319c805aaa344a7737b8d92263f31ffca03641a9be027fa89cf37ce0c7c26424",
-      "machineHash": "319c805aaa344a7737b8d92263f31ffca03641a9be027fa89cf37ce0c7c26424",
-      "machineText": "`wails3 migrate` пока не переносит такой проект: нативный Taskfile считается изменённым, и вам предлагается сохранить его. Чтобы перенести проект вручную, создайте новый проект с помощью `wails3\ninit`, затем скопируйте в него свои `main.go`, `views/` и изображения, а также название и версию.",
+      "sourceHash": "c36f5bcb1463ab64e0e289cda5fcde61d98b780aefb80e4aa1dec26bb7d528ae",
+      "targetHash": "fdf6a1af3e67c754dc1301d9bf37b50c13dac9b7ffa1ab2895c5098ca34d24f7",
+      "machineHash": "fdf6a1af3e67c754dc1301d9bf37b50c13dac9b7ffa1ab2895c5098ca34d24f7",
+      "machineText": "`wails3 migrate`, доступная только при заданном `WAILS_EXP_USE_WAKE=1`, пока не переносит такой проект: она считает нативный Taskfile пользовательским и предлагает сохранить его. Чтобы перенести проект вручную, создайте новый проект с помощью `wails3 init`, затем скопируйте в него свои `main.go`, `views/` и изображения, а также укажите свои название и версию.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 migrate` does not yet carry such a project across: it treats the native Taskfile as customis…",
+      "sourcePreview": "`wails3 migrate`, which is there only when `WAILS_EXP_USE_WAKE=1` is set, does not yet carry such a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:12Z"
+      "updatedAt": "2026-12-22T09:26:46Z"
     },
     "b0026-text-01": {
       "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",

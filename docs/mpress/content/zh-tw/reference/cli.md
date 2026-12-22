@@ -32,12 +32,12 @@ wails3 <command> --help
 | `wails3 doctor-ng` | `doctor`的新版 TUI 變體。 |
 | `wails3 version` | 輸出 CLI 版本。 |
 | `wails3 releasenotes` | 輸出近期版本資訊。 |
-| `wails3 docs` | 在這台電腦上提供文件，並在瀏覽器中開啟。 |
+| `wails3 docs` | 在瀏覽器中開啟文件網站。 |
 | `wails3 sponsor` | 開啟贊助頁面。 |
 
 ## 產生
 
-`wails3 generate <subcommand>`：
+`wails3 generate <subcommand>`:
 
 | 子命令 | 說明 |
 | --- | --- |
@@ -84,7 +84,7 @@ wails3 <command> --help
 
 ## 工具
 
-`wails3 tool <subcommand>`：
+`wails3 tool <subcommand>`:
 
 | 子命令 | 說明 |
 | --- | --- |
@@ -100,7 +100,7 @@ wails3 <command> --help
 
 ## 服務
 
-`wails3 service <subcommand>`：
+`wails3 service <subcommand>`:
 
 | 子命令 | 說明 |
 | --- | --- |
@@ -108,7 +108,7 @@ wails3 <command> --help
 
 ## iOS
 
-`wails3 ios <subcommand>`：
+`wails3 ios <subcommand>`:
 
 | 子命令 | 說明 |
 | --- | --- |

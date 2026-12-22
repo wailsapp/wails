@@ -199,16 +199,16 @@
       "updatedAt": "2026-12-21T21:31:13Z"
     },
     "b0016-text-01": {
-      "sourceHash": "7472726c3e2892e6212630a2306fd1d2390ce6c8685f7f2f825f7d7c174ba5ef",
-      "targetHash": "cf213f726026ed734b011a990fa760eeeb9f9f2677294774ddd3d8bb05d2c251",
-      "machineHash": "cf213f726026ed734b011a990fa760eeeb9f9f2677294774ddd3d8bb05d2c251",
-      "machineText": "선택 사항은 각 시스템 아래에 `formats:` 형식으로 `wails.yaml`에 저장됩니다. 필요한 도구가 없는 패키지에는 스위치 대신 **Needs NSIS** 같은 경고 버튼이 표시됩니다.",
+      "sourceHash": "05fbaafcf67c8d9777cf6d8d6ceea89bae12d66e763011042428778b3eac5b38",
+      "targetHash": "64d734632a9dad9aed4760cf7efe46373477a25597cc15fa2f3df72860b89520",
+      "machineHash": "64d734632a9dad9aed4760cf7efe46373477a25597cc15fa2f3df72860b89520",
+      "machineText": "선택한 항목은 `wails.yaml`에 저장되며, 각 시스템 아래의 `formats:`에 기록됩니다. 필요한 도구가 설치되지 않은 패키지의 경우 스위치 옆에 **NSIS 필요**와 같은 경고 버튼이 표시됩니다.",
       "status": "machine-translated",
       "sourcePreview": "Your choices are saved in `wails.yaml`, as `formats:` under each system. A package whose tool is mis…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:31:13Z"
+      "updatedAt": "2026-12-22T09:24:39Z"
     },
     "b0017-text-01": {
       "sourceHash": "4146315047e2db5a35e2355a80ba19094754e1df54bbefd67d3e8f9cb544ca4a",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:31:13Z"
     },
     "b0020-text-01": {
-      "sourceHash": "8127c1696f13aeffdaf24c00f2e44ee1ef570f62f9174e8b54f64f03b938b642",
-      "targetHash": "0290250126e861916f671ac333513197be2234a63539745ba00d8c0c14aae304",
-      "machineHash": "0290250126e861916f671ac333513197be2234a63539745ba00d8c0c14aae304",
-      "machineText": "macOS 설정의 **Signing** 아래에서 **Signing identity**를 설정합니다. 이 항목이 없으면 애플리케이션은 이 Mac에서만 사용할 수 있도록 임시 서명됩니다. `xcrun notarytool store-credentials`에서 가져온 **Keychain profile** 또는 App Store Connect API 키와 해당 ID 및 발급자 ID가 있으면 Package가 공증도 수행합니다.",
+      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
+      "targetHash": "ed5a9631de9bfb76a700f91c98321b9fb2c98f1da05e6a2551fa1702a42c704c",
+      "machineHash": "ed5a9631de9bfb76a700f91c98321b9fb2c98f1da05e6a2551fa1702a42c704c",
+      "machineText": "macOS 설정의 **서명** 아래에서 **서명 ID**를 지정합니다. 이를 지정하지 않으면 애플리케이션은 현재 Mac에서만 사용할 수 있도록 임시(ad hoc) 서명됩니다. `xcrun notarytool store-credentials`의 **키체인 프로필**이나 App Store Connect API 키와 해당 키의 ID 및 발급자 ID가 있으면 Package가 공증도 수행합니다.",
       "status": "machine-translated",
       "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:31:13Z"
+      "updatedAt": "2026-12-22T09:24:39Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",
@@ -499,16 +499,16 @@
       "updatedAt": "2026-12-21T21:31:13Z"
     },
     "b0041-text-01": {
-      "sourceHash": "a2b38ebb4202e2380b3e22effce5743e6c33361a3b2b42ba254f5a3f5d7f5829",
-      "targetHash": "b4946d6f09dd4b187c17e6591767c3477cc02e942a526927fc8634a1a762b597",
-      "machineHash": "b4946d6f09dd4b187c17e6591767c3477cc02e942a526927fc8634a1a762b597",
-      "machineText": "Wake 이전에 만든 프로젝트는 Taskfile로 빌드됩니다. Deploy 단계는 작동하지만 일부\n설정은 흐리게 표시되고 Sign에는 \"Wake 전용\"이라고 표시됩니다. `wails3 migrate`을 사용하면 프로젝트가 Wake로 이전됩니다.",
+      "sourceHash": "489fddaa3af0b443b3700df31327d44f68b28741ed52e452cb9973ac237392ff",
+      "targetHash": "aa3f0c775f5211ca23b2e5e8cd5e6f2ffec134b619df6f20d73c021496744e7d",
+      "machineHash": "aa3f0c775f5211ca23b2e5e8cd5e6f2ffec134b619df6f20d73c021496744e7d",
+      "machineText": "Wake 이전에 만든 프로젝트는 Taskfile을 사용해 빌드됩니다. Deploy 단계는 작동하지만 일부 설정은 비활성화되어 흐리게 표시되고, Sign에는 \"Wake 전용\"이라고 표시됩니다. `wails3 migrate`는 아직 이러한 프로젝트를 자동으로 이전하지 못합니다. 따라서 프로젝트를 Wake로 이전하려면 `wails3 init`로 새 프로젝트를 만든 다음, [알려진 제한 사항](/experimental/fluidui/what-to-expect/)의 설명에 따라 기존 `main.go`, `views/` 및 이미지 파일을 복사해 넣으십시오.",
       "status": "machine-translated",
       "sourcePreview": "A project made before Wake builds with a Taskfile. Its Deploy stage works, but some settings are dim…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:31:13Z"
+      "updatedAt": "2026-12-22T09:24:39Z"
     },
     "b0042-text-01": {
       "sourceHash": "0b26a5c94f5af787ec3b1814cebe986991816adaf34df61023c7cdacf472e943",

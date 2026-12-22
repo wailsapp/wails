@@ -1,6 +1,6 @@
 ---
 title: "경고 대화상자"
-description: "경고 대화상자는 되돌릴 수 없는 작업을 사용자에게 확인하도록 요청합니다. 모달 방식이며 외부 클릭을 무시하고 취소에 포커스를 두므로, Enter 키로 실수로 확인하는 일이 없습니다."
+description: "경고 대화 상자는 되돌릴 수 없는 작업을 확인하도록 사용자에게 요청합니다. 이 대화 상자는 모달 방식으로 동작하고 외부 클릭을 무시하며, CancelID로 취소 버튼을 지정하면 해당 버튼에 포커스를 두어 Enter 키를 실수로 눌러 작업이 확인되지 않도록 합니다."
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

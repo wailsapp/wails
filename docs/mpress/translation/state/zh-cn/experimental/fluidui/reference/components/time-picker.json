@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:24:25Z"
     },
     "fm-description": {
-      "sourceHash": "38cde7782becd2928b9ed0046f618237e67dea853bbff445ac5342dbe7792621",
-      "targetHash": "a9d3844c446fb0254c51430dff7d5622a8c85c160ab352d814d58161799966e4",
-      "machineHash": "a9d3844c446fb0254c51430dff7d5622a8c85c160ab352d814d58161799966e4",
-      "machineText": "时间选择器可通过方向键或键入内容，逐字段编辑一天中的时间。其精度可以是小时、分钟或秒。",
+      "sourceHash": "a51b721229073f819189ea09b2f1d2e15525bce413ee7162ee1c2d30e55ceda4",
+      "targetHash": "bff136288dabeecdc5f34a2eb105a9018a4c16f9b97800a1fedf92ce558774a8",
+      "machineHash": "bff136288dabeecdc5f34a2eb105a9018a4c16f9b97800a1fedf92ce558774a8",
+      "machineText": "时间选择器可在单个文本字段中编辑一天中的时间，既可直接输入，也可使用向上和向下方向键操作。其精度可设为小时、分钟或秒。",
       "status": "machine-translated",
-      "sourcePreview": "A time picker edits a time of day field by field, with the arrow keys or typing. Its precision can b…",
+      "sourcePreview": "A time picker edits a time of day in one text field, by typing or with the Up and Down arrow keys. I…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:24:25Z"
+      "updatedAt": "2026-12-22T09:26:36Z"
     },
     "fm-title": {
       "sourceHash": "f1da28ad2044d469fdb37ea6a146cf3ee8b15a6e22e812432b7c175cde60f6b5",
@@ -211,28 +211,28 @@
       "updatedAt": "2026-12-21T22:24:25Z"
     },
     "h0001-text-001": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "f3a7d8a7f6b80e7dff326656764db73337d832f915d54e715a7d9a8895f9014b",
-      "machineHash": "f3a7d8a7f6b80e7dff326656764db73337d832f915d54e715a7d9a8895f9014b",
-      "machineText": "一个显示07:30的时间字段，其中包含小时和分钟片段；其下方一行显示“闹钟时间：07:30”",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "bf907c97cd93676dc96ceaa9ae5cd426094b2d403908aa24e1bdf27f884d15f7",
+      "machineHash": "bf907c97cd93676dc96ceaa9ae5cd426094b2d403908aa24e1bdf27f884d15f7",
+      "machineText": "显示 07:30 的时间字段，位于“闹钟时间：07:30”一行上方",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:24:25Z"
+      "updatedAt": "2026-12-22T09:26:36Z"
     },
     "h0001-text-002": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "f3a7d8a7f6b80e7dff326656764db73337d832f915d54e715a7d9a8895f9014b",
-      "machineHash": "f3a7d8a7f6b80e7dff326656764db73337d832f915d54e715a7d9a8895f9014b",
-      "machineText": "一个显示07:30的时间字段，其中包含小时和分钟片段；其下方一行显示“闹钟时间：07:30”",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "bf907c97cd93676dc96ceaa9ae5cd426094b2d403908aa24e1bdf27f884d15f7",
+      "machineHash": "bf907c97cd93676dc96ceaa9ae5cd426094b2d403908aa24e1bdf27f884d15f7",
+      "machineText": "显示 07:30 的时间字段，位于“闹钟时间：07:30”一行上方",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:24:25Z"
+      "updatedAt": "2026-12-22T09:26:36Z"
     }
   }
 }

@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T21:57:53Z"
     },
     "fm-description": {
-      "sourceHash": "2ce7c0726de1f33195c585ce2c2b8f758c4b66b85acf0ef5938493e9d3590556",
-      "targetHash": "878009ac138cf8e2dab778f9ab672b5c5cc06f98b06e1fcd85f5b0084f52c952",
-      "machineHash": "878009ac138cf8e2dab778f9ab672b5c5cc06f98b06e1fcd85f5b0084f52c952",
-      "machineText": "アラートダイアログは、取り消せない操作についてユーザーに確認を求めます。これはモーダルであり、外側のクリックを無視し、フォーカスを［キャンセル］に置くため、Enter キーで誤って確定されることはありません。",
+      "sourceHash": "c17488141b44f1d3c597aed5b2eb283d0bacefb356561e4dac1998ebd748c9c1",
+      "targetHash": "b370c39cde98574808b0aa725f09c20ebd25b7730fb8ef4623de4ea150c616bc",
+      "machineHash": "b370c39cde98574808b0aa725f09c20ebd25b7730fb8ef4623de4ea150c616bc",
+      "machineText": "アラートダイアログは、取り消せない操作についてユーザーに確認を求めます。このダイアログはモーダルで、外側のクリックを無視します。また、CancelID でキャンセルボタンを指定すると、そのボタンにフォーカスが置かれるため、Enter キーで誤って確定されることはありません。",
       "status": "machine-translated",
       "sourcePreview": "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores c…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:57:53Z"
+      "updatedAt": "2026-12-22T09:25:32Z"
     },
     "fm-title": {
       "sourceHash": "247b86b1a288d080c9271da77473b716bd3129fd35cca0674f9816b9cecb4f61",

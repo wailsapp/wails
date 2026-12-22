@@ -1,6 +1,6 @@
 ---
 title: "Video"
-description: "Ein Video gibt über das Medienframework der Plattform eine Datei, einen Stream oder eine YouTube-Adresse wieder und rendert seine Frames zusammen mit dem restlichen Fenster auf der GPU. Bedienelemente steuern Wiedergabe, Zeitleiste, Zeit, Ton und Vollbildmodus."
+description: "Ein Video gibt über das Medienframework der Plattform eine Datei, einen Stream oder eine YouTube-Adresse wieder und rendert die Einzelbilder zusammen mit dem übrigen Fenster auf der GPU. Steuerelemente ermöglichen die Wiedergabe sowie die Bedienung von Zeitleiste, Zeit und Ton. Der integrierte Player ist für macOS und Linux verfügbar, wobei er unter Linux GStreamer benötigt; für Windows oder iOS ist keiner vorhanden. Eine YouTube-Adresse erfordert yt-dlp. Die Vollbildschaltfläche gehört nicht zu den standardmäßigen Steuerelementen und benötigt einen Fullscreen-Callback, damit sie funktioniert."
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

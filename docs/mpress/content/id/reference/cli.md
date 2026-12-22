@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | Varian TUI yang lebih baru dari `doctor`. |
 | `wails3 version` | Cetak versi CLI. |
 | `wails3 releasenotes` | Cetak catatan rilis terbaru. |
-| `wails3 docs` | Sajikan dokumentasi di komputer ini dan buka di browser Anda. |
+| `wails3 docs` | Buka situs web dokumentasi di browser Anda. |
 | `wails3 sponsor` | Buka halaman sponsor. |
 
 ## Pembuatan

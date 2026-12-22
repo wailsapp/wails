@@ -403,16 +403,16 @@
       "updatedAt": "2026-10-31T23:20:26Z"
     },
     "b0033-text-01": {
-      "sourceHash": "5b91d3d924ff83f196e827bfa11bcbfe4eb52391947a2195d0de70337f5a9794",
-      "targetHash": "d804acc39fe714806ecd8ba865c9e42d09266a92b9c8801809fa003cd74781c8",
-      "machineHash": "d804acc39fe714806ecd8ba865c9e42d09266a92b9c8801809fa003cd74781c8",
-      "machineText": "IPA ペイロードと macOS 公証用 ZIP は、バンドル内のパス、実行権限、相対シンボリックリンクを維持したまま Go で書き込まれます。どちらの処理にも、外部の `zip` または `ditto` 実行ファイルは必要ありません。これらのアーカイブに含まれるのはアプリケーションファイルであり、Finder メタデータやリソースフォークではありません。これらのメタデータは署名済みバンドルを無効にするため、macOS の署名処理によってすでに削除されます。",
+      "sourceHash": "5db0721b04258034a55c2c15ea7d95e9beee7a878b59eb4b588f38a880bf4fd9",
+      "targetHash": "d4b6c01c096b31c444f79601e263954de6c6bd3334e645daaebcf6b7bf9e5995",
+      "machineHash": "d4b6c01c096b31c444f79601e263954de6c6bd3334e645daaebcf6b7bf9e5995",
+      "machineText": "IPA ペイロードと macOS 公証用 ZIP は Go で作成され、バンドル内のパス、実行権限、相対シンボリックリンクが維持されます。どちらの処理にも外部の `zip` または `ditto` 実行ファイルは必要ありません。これらのアーカイブには、Finder のメタデータやリソースフォークではなく、アプリケーションファイルが含まれます。macOS の署名処理では、こうしたメタデータが署名済みバンドルを無効にするため、すでに削除されています。",
       "status": "machine-translated",
-      "sourcePreview": "IPA payloads and macOS notarization ZIPs are written in Go, retaining bundle paths, executable permi…",
+      "sourcePreview": "IPA payloads and macOS notarisation ZIPs are written in Go, retaining bundle paths, executable permi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:14Z"
+      "updatedAt": "2026-12-22T09:27:32Z"
     },
     "b0034-cell-01": {
       "sourceHash": "b2439bcb8dee14b685f137f294b0e0cb62f5aadf45143ce01d79777d435a93b4",
@@ -547,16 +547,16 @@
       "updatedAt": "2026-10-31T23:20:26Z"
     },
     "b0045-cell-01": {
-      "sourceHash": "3c2def42226b4d09ba4e03d68cd26d8bc6613358e2d5d0e06784c1c73405cca9",
-      "targetHash": "9d03fcfb110e7bce88cdc10c29a38ca7f325f6b562494a845fb127bafca4fdd3",
-      "machineHash": "9d03fcfb110e7bce88cdc10c29a38ca7f325f6b562494a845fb127bafca4fdd3",
-      "machineText": "エクスポート済み RSA PKCS#12 ID を使用した Go 署名、またはアドホック署名。キーチェーン ID では引き続き macOS ツールを使用します。API キーによる公証とチケットのステープル処理は Go で実行されます。",
+      "sourceHash": "2161a1200c6f500232274bd9f8f48c935cabed802671af41559f3de8c204058c",
+      "targetHash": "2f10719d6fc78c9b3278886ab5a486636ead51e46f42a0380c8822ef6cce58a0",
+      "machineHash": "2f10719d6fc78c9b3278886ab5a486636ead51e46f42a0380c8822ef6cce58a0",
+      "machineText": "エクスポートした RSA PKCS#12 ID を使用した Go による署名、またはアドホック署名。キーチェーン ID では引き続き macOS ツールを使用します。API キーによる公証とチケットのステープル処理は Go で実行されます。",
       "status": "machine-translated",
       "sourcePreview": "Go signing with an exported RSA PKCS#12 identity, or ad-hoc signing; keychain identities retain macO…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:14Z"
+      "updatedAt": "2026-12-22T09:27:32Z"
     },
     "b0046-cell-01": {
       "sourceHash": "f1d4c9e8cefe70483cc6ab160c5ac51f2ef8a87b5fae3dea9e52bd42f04f7939",
@@ -655,16 +655,16 @@
       "updatedAt": "2026-11-01T04:33:14Z"
     },
     "b0054-text-01": {
-      "sourceHash": "7859d241e4f12cfb9537ee267ac380eedbebfbf3e97491484d718e392847c406",
-      "targetHash": "562cfa4f397f543b86548b28da3234aff05be3e085f76903e142689dd8e4c6d4",
-      "machineHash": "562cfa4f397f543b86548b28da3234aff05be3e085f76903e142689dd8e4c6d4",
-      "machineText": "公証には、エクスポート済み Developer ID ID に加えて、互換性のある RFC 3161 `darwin.signing.timestamp_server` も必要です。共通の検証機能は、サポート対象の SHA-2 タイムスタンププロファイルを受け入れ、サポート対象外の従来アルゴリズムを拒否します。アドホック署名は公証できません。ネイティブの証明書形式の検証は、実際の Developer ID に対する信頼や、Apple による申請の受理とは別のものです。",
+      "sourceHash": "bb04f597e91bb0210f5e9828d4162c1abda6e546d08360e0adaf9668a7f683cf",
+      "targetHash": "28afe1a3a4672f586cc654c8b9c1f2eff0f755ac58aa66d11d9ccf6fad0378ef",
+      "machineHash": "28afe1a3a4672f586cc654c8b9c1f2eff0f755ac58aa66d11d9ccf6fad0378ef",
+      "machineText": "公証には、エクスポートした Developer ID ID に加えて、互換性のある RFC 3161 `darwin.signing.timestamp_server` も必要です。共通検証機能は、サポートされている SHA-2 タイムスタンププロファイルを受け入れ、サポートされていないレガシーアルゴリズムを拒否します。アドホック署名は公証できません。ネイティブの証明書形式の検証は、実際の Developer ID の信頼性や、Apple による提出物の受理とは別のものです。",
       "status": "machine-translated",
-      "sourcePreview": "For notarization, an exported Developer ID identity also needs a compatible RFC 3161 `darwin.signing…",
+      "sourcePreview": "For notarisation, an exported Developer ID identity also needs a compatible RFC 3161 `darwin.signing…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:14Z"
+      "updatedAt": "2026-12-22T09:27:32Z"
     },
     "b0055-text-01": {
       "sourceHash": "4a78320bd224d2b2570cc9153ecacc53611951d63c9f2e701a5536df88bbbc61",
@@ -751,16 +751,16 @@
       "updatedAt": "2026-10-31T23:20:26Z"
     },
     "b0062-text-01": {
-      "sourceHash": "2067fa204b9397bee5099b7360e9a13b515629e0cc9614d0c6116bb81075a722",
-      "targetHash": "8254c8551dc68c04194dc67584d8c9bc68cc7389772fa82fe44983e80a53d9e9",
-      "machineHash": "8254c8551dc68c04194dc67584d8c9bc68cc7389772fa82fe44983e80a53d9e9",
-      "machineText": "DEB、RPM、Arch の署名では、GnuPG、`dpkg-sig`、`rpmsign` を使用せず、サポート対象のどのデスクトップホストでも、エクスポート済みの ASCII Armor 形式またはバイナリ形式の OpenPGP 秘密鍵を使用できます。`linux.signing.certificate` にキーファイルを、`credential` にそのパスフレーズを格納する環境変数の名前を設定します。DEB と RPM には署名が埋め込まれ、Arch では分離署名が公開されます。秘密鍵は署名手順でのみ読み取られ、パッケージアセットや再利用可能なキャッシュ成果物にはコピーされません。",
+      "sourceHash": "11162317f1d6a49cf3080431f3c496ea844f95f66a70d2c3fed2a75326c45012",
+      "targetHash": "72c7f556233765675368832b4508f99b5dd49e9fd07b8b95073f8890745d784e",
+      "machineHash": "72c7f556233765675368832b4508f99b5dd49e9fd07b8b95073f8890745d784e",
+      "machineText": "DEB、RPM、Arch の署名では、サポート対象の任意のデスクトップホスト上で、エクスポートした ASCII Armor 形式またはバイナリ形式の OpenPGP 秘密鍵を使用できます。GnuPG、`dpkg-sig`、`rpmsign` は必要ありません。`linux.signing.certificate` には鍵ファイルを、`credential` にはそのパスフレーズを格納する環境変数の名前を設定します。DEB と RPM には署名が埋め込まれ、Arch では分離署名が公開されます。秘密鍵は署名ステップでのみ読み取られ、パッケージアセットや再利用可能なキャッシュ成果物にはコピーされません。",
       "status": "machine-translated",
-      "sourcePreview": "DEB, RPM and Arch signing can use exported armored or binary OpenPGP private keys on any supported d…",
+      "sourcePreview": "DEB, RPM and Arch signing can use exported armoured or binary OpenPGP private keys on any supported …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:14Z"
+      "updatedAt": "2026-12-22T09:27:32Z"
     },
     "b0063-text-01": {
       "sourceHash": "2f80154a413abfff21e5797fad57c9ca811472653f4957420dd32a9adb7f6b70",
@@ -775,16 +775,16 @@
       "updatedAt": "2026-11-01T04:33:14Z"
     },
     "b0064-text-01": {
-      "sourceHash": "0e09095d765b5190ee6aaf743e177eaa49d9dc1e50bc6877105cd3ce72771ed5",
-      "targetHash": "6676f340f3e7b5bc841dac6e98d54916e427c89b15063eac7cd1d6c25b4ead3a",
-      "machineHash": "6676f340f3e7b5bc841dac6e98d54916e427c89b15063eac7cd1d6c25b4ead3a",
-      "machineText": "Arch パッケージと分離署名を作成するには、エクスポートした ASCII Armor 形式の PGP 秘密鍵ファイルを使用し、必要に応じてパスフレーズを格納する環境変数名を指定します。",
+      "sourceHash": "b5d0668a9fe22f445d18c33b03c5add63ea31063ce7b00e025636a2f4f364bba",
+      "targetHash": "d18b06a020c60845d50ca8aa7c241278a97b1fb410b00267735b5865f85c395d",
+      "machineHash": "d18b06a020c60845d50ca8aa7c241278a97b1fb410b00267735b5865f85c395d",
+      "machineText": "Arch パッケージと分離署名を作成するには、エクスポートした ASCII Armor 形式の PGP 秘密鍵ファイルを使用し、必要に応じてパスフレーズを格納する環境変数の名前を指定します。",
       "status": "machine-translated",
-      "sourcePreview": "To create an Arch package and detached signature, use an exported armored PGP private-key file and o…",
+      "sourcePreview": "To create an Arch package and detached signature, use an exported armoured PGP private-key file and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-31T23:20:26Z"
+      "updatedAt": "2026-12-22T09:27:32Z"
     },
     "b0065-text-01": {
       "sourceHash": "704f658453c7b1cad30561999877190bf0f77b24da12855554f62c32bf99da2b",
@@ -799,16 +799,16 @@
       "updatedAt": "2026-10-31T23:20:26Z"
     },
     "b0066-text-01": {
-      "sourceHash": "fec1eeffb57832e527f353a5b9c231c542373d97fb7e57c255b8f2d07d2e284f",
-      "targetHash": "f5fc3a596eb629441c5c2a5f1cbba28c6d320ecf79781f8c07974a5c1ba748b4",
-      "machineHash": "f5fc3a596eb629441c5c2a5f1cbba28c6d320ecf79781f8c07974a5c1ba748b4",
-      "machineText": "macOS アプリバンドルにはコンパニオンプログラムが含まれます。`darwin.microphone_usage_description` を設定すると、用途を説明するテキストが追加され、カスタムのエンタイトルメントファイルが指定されていない場合は、オーディオ入力のエンタイトルメントも追加されます。カスタムの plist とエンタイトルメントのソースは変更されません。エクスポート済み RSA PKCS#12 ID では、サポート対象のどのデスクトップホストでも Go 署名が使用されます。`identity: \"-\"` を指定すると、ポータブルなアドホック署名が選択されます。キーチェーン ID では、引き続き macOS 上で `codesign` を使用します。チケットのステープル処理は Go で実行されます。公証の申請には、既存の macOS 公証キーチェーンプロファイル、または App Store Connect のチーム API 認証情報を使用できます。",
+      "sourceHash": "d89871bb479b650836e60deb8c2006e4e641279cfcd8449e7c6f4bf78580cd1d",
+      "targetHash": "52a1d3da2c69f1220e9449e51b2a722b72e8ed4aa46a98880d36b9afa1744069",
+      "machineHash": "52a1d3da2c69f1220e9449e51b2a722b72e8ed4aa46a98880d36b9afa1744069",
+      "machineText": "macOS アプリバンドルには、付属プログラムが含まれます。`darwin.microphone_usage_description` を設定すると、用途説明文が追加されます。また、カスタムのエンタイトルメントファイルが指定されていない場合は、音声入力のエンタイトルメントも追加されます。カスタムの plist およびエンタイトルメントのソースは変更されません。エクスポートした RSA PKCS#12 ID では、すべてのデスクトップホストで Go による署名が使用されます。`identity: \"-\"` を指定すると、ポータブルなアドホック署名が選択されます。キーチェーン ID では、引き続き macOS 上の `codesign` が使用されます。チケットのステープル処理は Go で実行されます。公証の提出には、既存の macOS 公証用キーチェーンプロファイル、または App Store Connect のチーム API 認証情報を使用できます。",
       "status": "machine-translated",
       "sourcePreview": "macOS app bundles include companion programs. Set `darwin.microphone_usage_description` to add the u…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:14Z"
+      "updatedAt": "2026-12-22T09:27:32Z"
     },
     "b0067-text-01": {
       "sourceHash": "2b268b7d83a26619d8dbe9a168e6bc70672680d8660a75c40391cf6f240821c3",
@@ -823,16 +823,16 @@
       "updatedAt": "2026-11-01T04:33:14Z"
     },
     "b0068-text-01": {
-      "sourceHash": "ec3c1d7db13ffbd40600d8f27e569f1a57f4f9c7b5e7ff977edd9b489501c666",
-      "targetHash": "9f2ebbf353a1d65cd04b5e790d46b79a1aad18d25ae32026c5b955cbbdff7c79",
-      "machineHash": "9f2ebbf353a1d65cd04b5e790d46b79a1aad18d25ae32026c5b955cbbdff7c79",
-      "machineText": "ポータブルな証明書署名では、AES/PBKDF2 または従来の 3DES を使用する PKCS#12 ファイル内の RSA ID がサポートされます。RC2 で暗号化されたエクスポートは、サポート対象の暗号方式を使用して再エクスポートする必要があります。公証済みのポータブル署名には、明示的な SHA-2 RFC 3161 タイムスタンプサービスが必要です。Go の検証機能は、従来の SHA-1 タイムスタンプ署名を拒否します。チケットサービスは Apple の観測済みプロトコルに従い、Apple Root G3 を固定して使用します。配布における信頼性と失効については、引き続き Gatekeeper が最終的な判断を行います。",
+      "sourceHash": "7efe0af426a3f3d17ee60d50919d63a7ecb1c63d378e839153a405c274aeba86",
+      "targetHash": "68009093e2c8e5b18f578d397d97a1a280ca4d87b6d312d1fbabc38ef16e3f18",
+      "machineHash": "68009093e2c8e5b18f578d397d97a1a280ca4d87b6d312d1fbabc38ef16e3f18",
+      "machineText": "ポータブルな証明書署名では、AES/PBKDF2 またはレガシーな 3DES を使用した PKCS#12 ファイル内の RSA IDがサポートされます。RC2 で暗号化されたエクスポートは、サポート対象の暗号方式を使用して再エクスポートする必要があります。公証済みのポータブル署名には、SHA-2 を使用する RFC 3161 タイムスタンプサービスを明示的に指定する必要があります。Go の検証機能は、レガシーな SHA-1 タイムスタンプ署名を拒否します。チケットサービスは Apple で確認されたプロトコルに従い、Apple Root G3 をピン留めします。配布時の信頼性と失効については、引き続き Gatekeeper が最終的な判断を行います。",
       "status": "machine-translated",
       "sourcePreview": "Portable certificate signing supports RSA identities in AES/PBKDF2 or legacy 3DES PKCS#12 files. RC2…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:33:14Z"
+      "updatedAt": "2026-12-22T09:27:32Z"
     },
     "b0069-text-01": {
       "sourceHash": "2a1e4d142d34e5ab0e0ff1a5965215d7cb7bc79c96e64f04a7941871eac592f4",

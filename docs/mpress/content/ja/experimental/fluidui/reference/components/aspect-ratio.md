@@ -1,6 +1,6 @@
 ---
 title: "アスペクト比"
-description: "アスペクト比ボックスは、高さを幅に比例させるため、動画や画像はどのサイズでも形状を維持します。子要素はボックス全体に広がります。"
+description: "アスペクト比ボックスは高さを幅に比例させるため、動画や画像はどのようなサイズでも形状を維持します。子要素が .Fill() を使用している場合、その子要素はボックス全体に広がります。"
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

@@ -166,14 +166,17 @@ Definir `value` pelo Go move a marcação, assim como definir `selected`; limpá
 
 ### Carregar dados quando a aplicação é iniciada
 
-Clique na página com o botão direito e escolha **Ao carregar…**. Isso adiciona um método ao tipo de sua view:
+Clique com o botão direito na página e escolha **Ao carregar…**. Isso adiciona um método vazio ao tipo da sua view:
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+Preencha-o com o que deve ser carregado, como
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`.
 
 Ele é executado uma vez, fora da thread da interface, quando a view é aberta pela primeira vez. Salvar e recarregar a view não o executa novamente, assim como fechar e reabrir uma janela também não. Você também pode fazer isso em `main.go` antes de `LoadView`, que é como Settings chama `preferences.Open()`.
 

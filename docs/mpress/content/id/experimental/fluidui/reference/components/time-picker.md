@@ -1,13 +1,13 @@
 ---
 title: "Pemilih waktu"
-description: "Pemilih waktu mengedit waktu dalam sehari per bidang menggunakan tombol panah atau dengan mengetik. Presisinya dapat berupa jam, menit, atau detik."
+description: "Pemilih waktu mengedit waktu dalam satu bidang teks, dengan mengetik atau menggunakan tombol panah Atas dan Bawah. Presisinya dapat berupa jam, menit, atau detik."
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Bidang waktu yang menampilkan 07:30 dengan segmen jam dan menitnya, di atas baris Alarm pada 07:30" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Bidang waktu yang menampilkan 07:30 dengan segmen jam dan menitnya, di atas baris Alarm pada 07:30" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Bidang waktu yang menampilkan 07:30, di atas baris Alarm pada 07:30" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Bidang waktu yang menampilkan 07:30, di atas baris Alarm pada 07:30" width="302" height="137">
 </figure>
 
 ## Contoh

@@ -187,7 +187,7 @@ wails3 doctor
 
 1. `go mod tidy`
 2. `cd frontend && npm install`(`node_modules` 누락이 가장 흔한 원인입니다)
-3. CLI 업데이트: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. CLI를 업데이트하세요: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. Linux에서는 `wails3 doctor`을 확인하여 누락된 GTK/WebKit 패키지가 있는지 점검하세요
 
 ### 바인딩이 없거나 최신 상태가 아닙니다

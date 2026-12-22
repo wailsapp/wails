@@ -1,6 +1,6 @@
 ---
 title: "Espace de travail ancrable"
-description: "Un espace de travail ancrable organise des panneaux comme dans un IDE, à l’aide de groupes d’onglets et de divisions. L’utilisateur peut faire glisser les onglets pour les regrouper, les diviser, les rendre flottants ou les masquer, et la disposition peut être enregistrée puis restaurée. Dans une application, utilisez NewWorkspace : il encapsule le modèle de disposition de NewDockWorkspace et le monte avec l’habillage visuel du thème."
+description: "Un espace de travail ancré organise, à la manière d’un IDE, des panneaux en groupes d’onglets et en vues fractionnées. L’utilisateur peut faire glisser les onglets pour les regrouper, fractionner la vue ou les rendre flottants, fermer des panneaux, ainsi qu’enregistrer et restaurer la disposition. NewWorkspace est le composant à utiliser dans une application : il encapsule le modèle de disposition de NewDockWorkspace et le monte avec l’habillage visuel du thème."
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

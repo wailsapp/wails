@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | Neuere TUI-Variante von `doctor`. |
 | `wails3 version` | Gibt die CLI-Version aus. |
 | `wails3 releasenotes` | Gibt die aktuellen Versionshinweise aus. |
-| `wails3 docs` | Dokumentation auf diesem Computer bereitstellen und im Browser öffnen. |
+| `wails3 docs` | Öffnen Sie die Dokumentationswebsite in Ihrem Browser. |
 | `wails3 sponsor` | Öffnet die Sponsorenseite. |
 
 ## Generierung

@@ -1,6 +1,6 @@
 ---
 title: "數字輸入欄位"
-description: "數字輸入欄位可透過鍵盤、方向鍵或拖曳其標籤來編輯數字。它可以包含單位、auto 等關鍵字、步進值及上下限。"
+description: "數字輸入欄位可透過鍵盤、方向鍵或在欄位上拖曳來編輯數值。它可以包含單位、auto 等關鍵字、步進值及限制。"
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

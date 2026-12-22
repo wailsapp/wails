@@ -113,8 +113,8 @@ todos de uma vez, crie a [galeria de componentes](/experimental/fluidui/componen
 ![Um calendário de outubro de 2026 com menus suspensos de mês e ano e os dias 12 a 16 destacados como um intervalo, acima da linha Escolher um intervalo](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [Seletor de horário](/experimental/fluidui/reference/components/time-picker/)
-![Um campo de horário exibindo 07:30 com seus segmentos de hora e minuto, acima da linha Alarme às 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![Um campo de horário exibindo 07:30 com seus segmentos de hora e minuto, acima da linha Alarme às 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![Um campo de horário exibindo 07:30, acima da linha Alarme às 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![Um campo de horário exibindo 07:30, acima da linha Alarme às 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [Seletor de cores](/experimental/fluidui/reference/components/color-picker/)
 ![Um seletor de cores com um quadrado de saturação roxo, um controle deslizante de matiz e um campo hexadecimal exibindo 7C3AED, acima da linha Destaque #7C3AED](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

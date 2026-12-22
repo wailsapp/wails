@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:26:21Z"
     },
     "fm-description": {
-      "sourceHash": "38cde7782becd2928b9ed0046f618237e67dea853bbff445ac5342dbe7792621",
-      "targetHash": "5e75df2aeb01ef00fde0f9bf8735e34c771ad839a182fc3ba9129af14638d51b",
-      "machineHash": "5e75df2aeb01ef00fde0f9bf8735e34c771ad839a182fc3ba9129af14638d51b",
-      "machineText": "Элемент выбора времени позволяет редактировать время суток по отдельным полям с помощью клавиш со стрелками или ввода с клавиатуры. Точность может составлять часы, минуты или секунды.",
+      "sourceHash": "a51b721229073f819189ea09b2f1d2e15525bce413ee7162ee1c2d30e55ceda4",
+      "targetHash": "9d5fb9028e4f10b974cd9dd0a1cb15d2fdcec71eea49110196ea33d3d511c7ba",
+      "machineHash": "9d5fb9028e4f10b974cd9dd0a1cb15d2fdcec71eea49110196ea33d3d511c7ba",
+      "machineText": "Поле выбора времени позволяет редактировать время суток в одном текстовом поле — вводом с клавиатуры или клавишами со стрелками вверх и вниз. Точность может составлять часы, минуты или секунды.",
       "status": "machine-translated",
-      "sourcePreview": "A time picker edits a time of day field by field, with the arrow keys or typing. Its precision can b…",
+      "sourcePreview": "A time picker edits a time of day in one text field, by typing or with the Up and Down arrow keys. I…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:26:21Z"
+      "updatedAt": "2026-12-22T09:26:32Z"
     },
     "fm-title": {
       "sourceHash": "f1da28ad2044d469fdb37ea6a146cf3ee8b15a6e22e812432b7c175cde60f6b5",
@@ -211,28 +211,28 @@
       "updatedAt": "2026-12-21T22:26:21Z"
     },
     "h0001-text-001": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "2772eb109eebf4f1a29c7165331d55084c5531cb627e6d34debf01cf18000e70",
-      "machineHash": "2772eb109eebf4f1a29c7165331d55084c5531cb627e6d34debf01cf18000e70",
-      "machineText": "Поле времени со значением 07:30 и сегментами часов и минут, расположенное над строкой «Будильник на 07:30»",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "c27378735e7b16105a646158a47e81c41a927207c4890ddea03dca60736b817d",
+      "machineHash": "c27378735e7b16105a646158a47e81c41a927207c4890ddea03dca60736b817d",
+      "machineText": "Поле времени со значением 07:30 над строкой «Будильник на 07:30»",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:26:21Z"
+      "updatedAt": "2026-12-22T09:26:32Z"
     },
     "h0001-text-002": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "2772eb109eebf4f1a29c7165331d55084c5531cb627e6d34debf01cf18000e70",
-      "machineHash": "2772eb109eebf4f1a29c7165331d55084c5531cb627e6d34debf01cf18000e70",
-      "machineText": "Поле времени со значением 07:30 и сегментами часов и минут, расположенное над строкой «Будильник на 07:30»",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "c27378735e7b16105a646158a47e81c41a927207c4890ddea03dca60736b817d",
+      "machineHash": "c27378735e7b16105a646158a47e81c41a927207c4890ddea03dca60736b817d",
+      "machineText": "Поле времени со значением 07:30 над строкой «Будильник на 07:30»",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:26:21Z"
+      "updatedAt": "2026-12-22T09:26:32Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 ---
 title: "Dialog peringatan"
-description: "Dialog peringatan meminta pengguna mengonfirmasi tindakan yang tidak dapat dibatalkan. Dialog ini bersifat modal, mengabaikan klik di luarnya, dan menempatkan fokus pada Batal agar tombol Enter tidak pernah mengonfirmasi secara tidak sengaja."
+description: "Dialog peringatan meminta pengguna mengonfirmasi tindakan yang tidak dapat dibatalkan. Dialog ini bersifat modal, mengabaikan klik di luar dialog, dan, jika CancelID menentukan tombol Batal, memindahkan fokus ke tombol tersebut agar tombol Enter tidak pernah mengonfirmasi secara tidak sengaja."
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

@@ -88,7 +88,7 @@ created with a Git repository and a first commit, and opens in Constructor strai
 You do not need a terminal to run it. Press **Run** in Constructor's toolbar.
 
 A window called Preferences opens behind Constructor, so you stay where you are working.
-Press **Show app** to bring it forward. The first build takes a little longer. Leave it
+Switch to **Test** and press **Show app** to bring it forward. The first build takes a little longer. Leave it
 running for the rest of the tutorial. If your code does not compile, the error appears in
 the Console with a button that opens the file at that line in Constructor's Code workspace,
 the application stays open, and it rebuilds when you fix it. Closing the window ends the run.

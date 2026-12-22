@@ -166,14 +166,17 @@ Définir `value` depuis Go déplace la marque, tout comme définir `selected` ;
 
 ### Charger les données au démarrage de l’application
 
-Cliquez sur la page avec le bouton droit et choisissez **Au chargement…**. Cela ajoute une méthode au type de votre vue :
+Faites un clic droit sur la page, puis choisissez **Au chargement…**. Cela ajoute une méthode vide au type de votre vue :
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+Complétez-la avec les données à charger, par exemple
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`.
 
 Elle s’exécute une seule fois, hors du thread d’interface utilisateur, lors de la première ouverture de la vue. Un enregistrement qui recharge la vue ne la réexécute pas, pas plus que la fermeture puis la réouverture d’une fenêtre. Vous pouvez également effectuer cette opération dans `main.go` avant `LoadView` ; c’est ainsi que Settings appelle `preferences.Open()`.
 

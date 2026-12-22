@@ -1267,16 +1267,16 @@
       "updatedAt": "2026-12-21T21:42:06Z"
     },
     "b0109-text-01": {
-      "sourceHash": "289eea35524072dc6a636b04d69e4b29c6fc960ff7276d89e89b724b4cf4597e",
-      "targetHash": "3e94330335425f1f728f592df0034983bfc2ce2744d7857d35d607cdb270ca41",
-      "machineHash": "3e94330335425f1f728f592df0034983bfc2ce2744d7857d35d607cdb270ca41",
-      "machineText": "**가상 머신에서 이미지가 표시되지 않습니다.** `wails3 shot`에는 GPU가 필요하지 않습니다. `wails3 dev`의 경우 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요.",
+      "sourceHash": "2bd31298974c1776525293f337216e29e8d2d73ca4fadfcd6a7a6f1bbca2339f",
+      "targetHash": "e01413b18ebca91e5dd3f0c4564d539db9cb6d070c4ade605e0cb1eea1f6092c",
+      "machineHash": "e01413b18ebca91e5dd3f0c4564d539db9cb6d070c4ade605e0cb1eea1f6092c",
+      "machineText": "**가상 머신에서 화면이 표시되지 않습니다.** `wails3 shot`에는 GPU가 필요하지 않습니다. Windows 또는 Linux에서 `wails3 dev`을 사용하려면 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요.",
       "status": "machine-translated",
-      "sourcePreview": "**No picture in a virtual machine.** `wails3 shot` needs no GPU. For `wails3 dev`, set `WAILS_FLUIDU…",
+      "sourcePreview": "**No picture in a virtual machine.** `wails3 shot` needs no GPU. For `wails3 dev` on Windows or Linu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:06Z"
+      "updatedAt": "2026-12-22T09:25:01Z"
     },
     "b0110-text-01": {
       "sourceHash": "63dd9dfe251fed91596c78e8a0548ba0d59543267a7b5cff05a35ebb13e0c68c",

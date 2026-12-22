@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:58:53Z"
     },
     "fm-description": {
-      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
-      "targetHash": "b383572dce0d2bb1884d15baae5f499a960ac2dc82672112e3f2fb6d6f18d1de",
-      "machineHash": "b383572dce0d2bb1884d15baae5f499a960ac2dc82672112e3f2fb6d6f18d1de",
-      "machineText": "アスペクト比ボックスは、高さを幅に比例させるため、動画や画像はどのサイズでも形状を維持します。子要素はボックス全体に広がります。",
+      "sourceHash": "e11b7700ba969be6fc4038bdaab793b16b19aa41689d1fe047eb80fd1bc9ce7a",
+      "targetHash": "4381683b1cbb12ee70a92f5300395db214e3ea149ddc0a98ed35bf616e390a69",
+      "machineHash": "4381683b1cbb12ee70a92f5300395db214e3ea149ddc0a98ed35bf616e390a69",
+      "machineText": "アスペクト比ボックスは高さを幅に比例させるため、動画や画像はどのようなサイズでも形状を維持します。子要素が .Fill() を使用している場合、その子要素はボックス全体に広がります。",
       "status": "machine-translated",
       "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:58:53Z"
+      "updatedAt": "2026-12-22T09:25:38Z"
     },
     "fm-title": {
       "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",

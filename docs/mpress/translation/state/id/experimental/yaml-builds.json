@@ -403,16 +403,16 @@
       "updatedAt": "2026-10-31T23:21:07Z"
     },
     "b0033-text-01": {
-      "sourceHash": "5b91d3d924ff83f196e827bfa11bcbfe4eb52391947a2195d0de70337f5a9794",
-      "targetHash": "49943c0b9a903c26407438dfade3ab6f68f68ca998929ef450ccd8d1adae8484",
-      "machineHash": "49943c0b9a903c26407438dfade3ab6f68f68ca998929ef450ccd8d1adae8484",
-      "machineText": "Payload IPA dan ZIP notarisasi macOS ditulis dengan Go, dengan mempertahankan jalur bundle, izin executable, dan symlink relatif. Kedua operasi tersebut tidak memerlukan executable `zip` atau `ditto` eksternal. Arsip ini berisi file aplikasi, bukan metadata Finder atau resource fork; penandatanganan macOS memang sudah menghapus metadata tersebut karena metadata itu membuat bundle yang ditandatangani menjadi tidak valid.",
+      "sourceHash": "5db0721b04258034a55c2c15ea7d95e9beee7a878b59eb4b588f38a880bf4fd9",
+      "targetHash": "5fe7503bc1d568a829a9d272b99e99331ea7879de8f19c60a97d45a09b6bc9d4",
+      "machineHash": "5fe7503bc1d568a829a9d272b99e99331ea7879de8f19c60a97d45a09b6bc9d4",
+      "machineText": "Payload IPA dan ZIP notarisasi macOS dibuat dengan Go, dengan mempertahankan jalur\nbundle, izin eksekusi, dan symlink relatif. Kedua operasi tersebut tidak memerlukan\neksekutabel `zip` atau `ditto` eksternal. Arsip ini berisi file aplikasi,\nbukan metadata Finder atau resource fork; penandatanganan macOS sudah menghapus\nmetadata tersebut karena metadata itu membuat bundle yang ditandatangani menjadi tidak valid.",
       "status": "machine-translated",
-      "sourcePreview": "IPA payloads and macOS notarization ZIPs are written in Go, retaining bundle paths, executable permi…",
+      "sourcePreview": "IPA payloads and macOS notarisation ZIPs are written in Go, retaining bundle paths, executable permi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:34:28Z"
+      "updatedAt": "2026-12-22T09:27:13Z"
     },
     "b0034-cell-01": {
       "sourceHash": "b2439bcb8dee14b685f137f294b0e0cb62f5aadf45143ce01d79777d435a93b4",
@@ -547,16 +547,16 @@
       "updatedAt": "2026-10-31T23:21:07Z"
     },
     "b0045-cell-01": {
-      "sourceHash": "3c2def42226b4d09ba4e03d68cd26d8bc6613358e2d5d0e06784c1c73405cca9",
-      "targetHash": "36a482330903e22d7d4031e2b6c2578c5920f4cfb0b19a8cd781dba76f4c6567",
-      "machineHash": "36a482330903e22d7d4031e2b6c2578c5920f4cfb0b19a8cd781dba76f4c6567",
-      "machineText": "Penandatanganan dengan Go menggunakan identitas PKCS#12 RSA yang diekspor, atau penandatanganan ad hoc; identitas keychain tetap menggunakan alat macOS. Notarisasi dengan kunci API dan penempelan tiket dijalankan dengan Go.",
+      "sourceHash": "2161a1200c6f500232274bd9f8f48c935cabed802671af41559f3de8c204058c",
+      "targetHash": "7c5bec6f2fb4bf9dcebd755b1970942084cbd712785aa2463e82b39f8e7674ba",
+      "machineHash": "7c5bec6f2fb4bf9dcebd755b1970942084cbd712785aa2463e82b39f8e7674ba",
+      "machineText": "Penandatanganan dengan Go menggunakan identitas RSA PKCS#12 yang diekspor, atau penandatanganan ad-hoc; identitas keychain tetap menggunakan alat macOS. Notarisasi dengan kunci API dan penyematan tiket dijalankan dengan Go.",
       "status": "machine-translated",
       "sourcePreview": "Go signing with an exported RSA PKCS#12 identity, or ad-hoc signing; keychain identities retain macO…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:34:28Z"
+      "updatedAt": "2026-12-22T09:27:13Z"
     },
     "b0046-cell-01": {
       "sourceHash": "f1d4c9e8cefe70483cc6ab160c5ac51f2ef8a87b5fae3dea9e52bd42f04f7939",
@@ -655,16 +655,16 @@
       "updatedAt": "2026-11-01T04:34:28Z"
     },
     "b0054-text-01": {
-      "sourceHash": "7859d241e4f12cfb9537ee267ac380eedbebfbf3e97491484d718e392847c406",
-      "targetHash": "bdc3c5c26e9604f9f94e719e1067b01f4cd44b68cf3a9a4596dc92d8860a35fe",
-      "machineHash": "bdc3c5c26e9604f9f94e719e1067b01f4cd44b68cf3a9a4596dc92d8860a35fe",
-      "machineText": "Untuk notarisasi, identitas Developer ID yang diekspor juga memerlukan 3161 `darwin.signing.timestamp_server` RFC yang kompatibel. Verifikator bersama menerima profil stempel waktu SHA-2 yang didukungnya dan menolak algoritma lama yang tidak didukung. Tanda tangan ad hoc tidak dapat dinotarisasi. Validasi format sertifikat native terpisah dari kepercayaan Developer ID yang sebenarnya dan penerimaan kiriman oleh Apple.",
+      "sourceHash": "bb04f597e91bb0210f5e9828d4162c1abda6e546d08360e0adaf9668a7f683cf",
+      "targetHash": "89deb5aa362740e0bdae33f48a06cfb23ef8b799d1ee8cb594a544835ecd8916",
+      "machineHash": "89deb5aa362740e0bdae33f48a06cfb23ef8b799d1ee8cb594a544835ecd8916",
+      "machineText": "Untuk notarisasi, identitas Developer ID yang diekspor juga memerlukan\n`darwin.signing.timestamp_server` RFC 3161 yang kompatibel. Verifikator bersama menerima\nprofil stempel waktu SHA-2 yang didukungnya dan menolak algoritma lama yang tidak didukung.\nTanda tangan ad-hoc tidak dapat dinotarisasi. Validasi format sertifikat secara native\nberbeda dari kepercayaan Developer ID yang sebenarnya dan penerimaan pengajuan oleh Apple.",
       "status": "machine-translated",
-      "sourcePreview": "For notarization, an exported Developer ID identity also needs a compatible RFC 3161 `darwin.signing…",
+      "sourcePreview": "For notarisation, an exported Developer ID identity also needs a compatible RFC 3161 `darwin.signing…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:34:28Z"
+      "updatedAt": "2026-12-22T09:27:13Z"
     },
     "b0055-text-01": {
       "sourceHash": "4a78320bd224d2b2570cc9153ecacc53611951d63c9f2e701a5536df88bbbc61",
@@ -751,16 +751,16 @@
       "updatedAt": "2026-10-31T23:21:07Z"
     },
     "b0062-text-01": {
-      "sourceHash": "2067fa204b9397bee5099b7360e9a13b515629e0cc9614d0c6116bb81075a722",
-      "targetHash": "9c83bcec44e5555aa9da7770507c77640f9f48b38a98e2d2b1fd84b80def4efd",
-      "machineHash": "9c83bcec44e5555aa9da7770507c77640f9f48b38a98e2d2b1fd84b80def4efd",
-      "machineText": "Penandatanganan DEB, RPM, dan Arch dapat menggunakan kunci privat OpenPGP armored atau biner yang diekspor pada host desktop apa pun yang didukung, tanpa GnuPG, `dpkg-sig`, atau `rpmsign`. Konfigurasikan `linux.signing.certificate` dengan file kunci dan `credential` dengan nama variabel lingkungan frasa sandinya. DEB dan RPM menyematkan tanda tangan; Arch menerbitkan tanda tangan terpisah. Kunci privat hanya dibaca pada langkah penandatanganan dan tidak disalin ke aset paket maupun artefak cache yang dapat digunakan kembali.",
+      "sourceHash": "11162317f1d6a49cf3080431f3c496ea844f95f66a70d2c3fed2a75326c45012",
+      "targetHash": "2d0f5e4c3d97b6dfdb5bd31dd9923f68694a6bb61300af69f831d9b68fe8d6d1",
+      "machineHash": "2d0f5e4c3d97b6dfdb5bd31dd9923f68694a6bb61300af69f831d9b68fe8d6d1",
+      "machineText": "Penandatanganan DEB, RPM, dan Arch dapat menggunakan kunci privat OpenPGP berformat\narmoured atau biner yang diekspor pada host desktop apa pun yang didukung, tanpa GnuPG, `dpkg-sig`, atau `rpmsign`.\nKonfigurasikan `linux.signing.certificate` dengan file kunci dan `credential` dengan\nnama variabel lingkungan yang berisi frasa sandinya. DEB dan RPM menyematkan tanda tangan;\nArch menerbitkan tanda tangan terpisah. Kunci privat hanya dibaca oleh langkah penandatanganan\ndan tidak disalin ke aset paket atau artefak cache yang dapat digunakan kembali.",
       "status": "machine-translated",
-      "sourcePreview": "DEB, RPM and Arch signing can use exported armored or binary OpenPGP private keys on any supported d…",
+      "sourcePreview": "DEB, RPM and Arch signing can use exported armoured or binary OpenPGP private keys on any supported …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:34:28Z"
+      "updatedAt": "2026-12-22T09:27:13Z"
     },
     "b0063-text-01": {
       "sourceHash": "2f80154a413abfff21e5797fad57c9ca811472653f4957420dd32a9adb7f6b70",
@@ -775,16 +775,16 @@
       "updatedAt": "2026-11-01T04:34:28Z"
     },
     "b0064-text-01": {
-      "sourceHash": "0e09095d765b5190ee6aaf743e177eaa49d9dc1e50bc6877105cd3ce72771ed5",
-      "targetHash": "441689baf1558b313e46d941f7b95b8263251d8b880e3df4b6a623193bc1ef50",
-      "machineHash": "441689baf1558b313e46d941f7b95b8263251d8b880e3df4b6a623193bc1ef50",
-      "machineText": "Untuk membuat paket Arch dan tanda tangan terpisah, gunakan file kunci privat PGP berformat armored yang telah diekspor dan, jika perlu, tentukan nama variabel lingkungan untuk frasa sandi:",
+      "sourceHash": "b5d0668a9fe22f445d18c33b03c5add63ea31063ce7b00e025636a2f4f364bba",
+      "targetHash": "f639e318261d30bbee31a27b0d95314feb89cd05b9d12595cd5bc7a10529e11c",
+      "machineHash": "f639e318261d30bbee31a27b0d95314feb89cd05b9d12595cd5bc7a10529e11c",
+      "machineText": "Untuk membuat paket Arch dan tanda tangan terpisah, gunakan file kunci privat PGP\nberformat armoured yang diekspor dan, secara opsional, tentukan nama variabel lingkungan untuk frasa sandi:",
       "status": "machine-translated",
-      "sourcePreview": "To create an Arch package and detached signature, use an exported armored PGP private-key file and o…",
+      "sourcePreview": "To create an Arch package and detached signature, use an exported armoured PGP private-key file and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-31T23:21:07Z"
+      "updatedAt": "2026-12-22T09:27:13Z"
     },
     "b0065-text-01": {
       "sourceHash": "704f658453c7b1cad30561999877190bf0f77b24da12855554f62c32bf99da2b",
@@ -799,16 +799,16 @@
       "updatedAt": "2026-10-31T23:21:07Z"
     },
     "b0066-text-01": {
-      "sourceHash": "fec1eeffb57832e527f353a5b9c231c542373d97fb7e57c255b8f2d07d2e284f",
-      "targetHash": "722e59fbc3f9836d561fb383f493d7ca900329cb1ac5107dc07727a361a1a373",
-      "machineHash": "722e59fbc3f9836d561fb383f493d7ca900329cb1ac5107dc07727a361a1a373",
-      "machineText": "Bundle aplikasi macOS menyertakan program pendamping. Tetapkan `darwin.microphone_usage_description` untuk menambahkan teks penggunaan dan, jika tidak ada file entitlement khusus yang disediakan, entitlement input audio. Sumber plist dan entitlement khusus tetap tidak berubah. Identitas PKCS#12 RSA yang diekspor menggunakan penandatanganan Go pada setiap host desktop; `identity: \"-\"` memilih penandatanganan ad hoc portabel. Identitas keychain tetap menggunakan `codesign` di macOS. Penempelan tiket dijalankan dengan Go. Pengiriman notarisasi dapat menggunakan profil keychain notaris macOS yang sudah ada, atau kredensial API tim App Store Connect:",
+      "sourceHash": "d89871bb479b650836e60deb8c2006e4e641279cfcd8449e7c6f4bf78580cd1d",
+      "targetHash": "7fe3febac58ec227454bdcf7c4abb185df8522a0595d10262369a0717647caa4",
+      "machineHash": "7fe3febac58ec227454bdcf7c4abb185df8522a0595d10262369a0717647caa4",
+      "machineText": "Bundle aplikasi macOS menyertakan program pendamping. Tetapkan\n`darwin.microphone_usage_description` untuk menambahkan teks penggunaan dan, jika tidak ada file\nentitlement khusus yang diberikan, entitlement input audio. Sumber plist dan\nentitlement khusus tetap tidak berubah. Identitas RSA PKCS#12 yang diekspor menggunakan\npenandatanganan dengan Go pada setiap host desktop; `identity: \"-\"` memilih penandatanganan\nad-hoc portabel. Identitas keychain tetap menggunakan `codesign` di macOS. Penyematan\ntiket dijalankan dengan Go. Pengajuan notarisasi dapat menggunakan profil keychain notaris\nmacOS yang sudah ada, atau kredensial API tim App Store Connect:",
       "status": "machine-translated",
       "sourcePreview": "macOS app bundles include companion programs. Set `darwin.microphone_usage_description` to add the u…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:34:28Z"
+      "updatedAt": "2026-12-22T09:27:13Z"
     },
     "b0067-text-01": {
       "sourceHash": "2b268b7d83a26619d8dbe9a168e6bc70672680d8660a75c40391cf6f240821c3",
@@ -823,16 +823,16 @@
       "updatedAt": "2026-11-01T04:34:28Z"
     },
     "b0068-text-01": {
-      "sourceHash": "ec3c1d7db13ffbd40600d8f27e569f1a57f4f9c7b5e7ff977edd9b489501c666",
-      "targetHash": "8890f422155cfbd1a53ef7727dc70363153f05f199b79f686234079dbcbfafc9",
-      "machineHash": "8890f422155cfbd1a53ef7727dc70363153f05f199b79f686234079dbcbfafc9",
-      "machineText": "Penandatanganan sertifikat portabel mendukung identitas RSA dalam file PKCS#12 AES/PBKDF2 atau 3DES lama. Ekspor yang dienkripsi dengan RC2 harus diekspor ulang menggunakan cipher yang didukung. Tanda tangan portabel yang dinotarisasi memerlukan layanan stempel waktu SHA-2 RFC 3161 yang ditentukan secara eksplisit; verifikator Go menolak tanda tangan stempel waktu SHA-1 lama. Layanan tiket mengikuti protokol Apple yang diamati dan menyematkan Apple Root G3; Gatekeeper tetap menjadi otoritas untuk kepercayaan distribusi dan pencabutan.",
+      "sourceHash": "7efe0af426a3f3d17ee60d50919d63a7ecb1c63d378e839153a405c274aeba86",
+      "targetHash": "e030bf2756a725ef385f68e169bcf25ec8dc3ec0844effcfa088018f7fbe9018",
+      "machineHash": "e030bf2756a725ef385f68e169bcf25ec8dc3ec0844effcfa088018f7fbe9018",
+      "machineText": "Penandatanganan sertifikat portabel mendukung identitas RSA dalam file PKCS#12\nAES/PBKDF2 atau 3DES lama. Ekspor yang dienkripsi dengan RC2 harus diekspor ulang menggunakan\ncipher yang didukung. Tanda tangan portabel yang dinotarisasi memerlukan layanan stempel waktu\nRFC 3161 SHA-2 yang ditentukan secara eksplisit; verifikator Go menolak tanda tangan stempel waktu\nSHA-1 lama. Layanan tiket mengikuti protokol Apple yang telah diamati dan menyematkan\nApple Root G3; Gatekeeper tetap menjadi otoritas untuk kepercayaan distribusi dan pencabutan.",
       "status": "machine-translated",
       "sourcePreview": "Portable certificate signing supports RSA identities in AES/PBKDF2 or legacy 3DES PKCS#12 files. RC2…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T04:34:28Z"
+      "updatedAt": "2026-12-22T09:27:13Z"
     },
     "b0069-text-01": {
       "sourceHash": "2a1e4d142d34e5ab0e0ff1a5965215d7cb7bc79c96e64f04a7941871eac592f4",

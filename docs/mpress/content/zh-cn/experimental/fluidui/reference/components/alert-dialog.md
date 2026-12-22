@@ -1,6 +1,6 @@
 ---
 title: "警告对话框"
-description: "警告对话框要求用户确认无法撤销的操作。它是模态对话框，会忽略其外部的点击，并将焦点置于“取消”按钮上，确保按 Enter 键绝不会意外确认。"
+description: "警告对话框会要求用户确认无法撤销的操作。它是模态对话框，会忽略对话框外部的点击；当 CancelID 指定了其“取消”按钮时，焦点会置于该按钮上，因此按 Enter 键绝不会意外确认操作。"
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Video"
-description: "A video plays a file, a stream or a YouTube address through the platform's media framework and draws its frames on the GPU with the rest of the window, under controls for play, the timeline, time, sound and full screen."
+description: "A video plays a file, a stream or a YouTube address through the platform's media framework and draws its frames on the GPU with the rest of the window, under controls for play, the timeline, time and sound. The built-in player is for macOS and for Linux, where it needs GStreamer; there is none on Windows or iOS. A YouTube address needs yt-dlp. The full screen button is not one of the default controls, and needs a Fullscreen callback to work."
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

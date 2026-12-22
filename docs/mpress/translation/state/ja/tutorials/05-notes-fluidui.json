@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:40:24Z"
     },
     "b0024-text-01": {
-      "sourceHash": "6b20b22b49aca4be9f025becabd1f971365a40e04000a0ef96de4ffcc884e426",
-      "targetHash": "fb59373314e3d5df4a49c146555451cff4074cac8923462e1b642fefe2c540fd",
-      "machineHash": "fb59373314e3d5df4a49c146555451cff4074cac8923462e1b642fefe2c540fd",
-      "machineText": "使用するすべてのターミナルで`export WAILS_FLUIDUI_SOFTWARE=1`を実行してください。実行しない場合、アプリケーションは停止して理由を表示します。PowerShell では`$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`を実行します。",
+      "sourceHash": "8175d26e9de1f8d2e1802e3eb5d0d7fb7bdd69e2bc746539e80c032fde993fcd",
+      "targetHash": "9bc307cab7b5bcfbfb3f9ba26af6d520250d1d9c61f2de590e272bbdc3d6b666",
+      "machineHash": "9bc307cab7b5bcfbfb3f9ba26af6d520250d1d9c61f2de590e272bbdc3d6b666",
+      "machineText": "Windows または Linux では、使用するすべてのターミナルで `export WAILS_FLUIDUI_SOFTWARE=1` を実行してください。実行しない場合、アプリケーションは停止し、その理由を表示します。PowerShell では `$env:WAILS_FLUIDUI_SOFTWARE = \"1\"` を実行します。",
       "status": "machine-translated",
-      "sourcePreview": "Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells …",
+      "sourcePreview": "On Windows or Linux, run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the applica…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:40:24Z"
+      "updatedAt": "2026-12-22T09:28:07Z"
     },
     "b0025-heading-01": {
       "sourceHash": "566990c215276d6ba91013828d87f44145debc3a3e05f8c92c826260304e1455",
@@ -1039,16 +1039,16 @@
       "updatedAt": "2026-12-21T22:40:24Z"
     },
     "b0083-text-01": {
-      "sourceHash": "f53f5db9fe53ffa88885e35b76a591c2d393142551ec7926f4d180e16d917c60",
-      "targetHash": "227964c7182eb76443cb96a3fa57e2b2d32a680f31e8e0014bb75246da76c100",
-      "machineHash": "227964c7182eb76443cb96a3fa57e2b2d32a680f31e8e0014bb75246da76c100",
-      "machineText": "`wails3 build` はアプリケーションを `bin/` に配置します。ほかのファイルは必要ありません。`wails3 package` は、ほかの人に渡すものを追加します。macOS では `.dmg`、Windows では NSIS がインストールされている場合にインストーラー、Linux では `.deb`、`.rpm`、Arch、AppImage の各パッケージが、すべて `bin/` に作成されます。`wails.yaml` の `formats` に一覧表示されるものを作成し、このコンピューターで作成できないものは理由を示してスキップします。",
+      "sourceHash": "0b7cf2f47a35b2dd1bc8427aed1ce8d36dccdb384116eda17066b2942b36cd06",
+      "targetHash": "c653f60b199230c647a038a64472b23dc80484945dacc09bf7b7ab4f1c177bcd",
+      "machineHash": "c653f60b199230c647a038a64472b23dc80484945dacc09bf7b7ab4f1c177bcd",
+      "machineText": "`wails3 build` はアプリケーションを `bin/` に配置します。ほかのファイルは必要ありません。`wails3 package` は、ほかの人に渡すためのものも追加します。macOS では `.dmg`、Windows ではほかに何もインストールする必要がないインストーラー、Linux では `.deb`、`.rpm`、Arch、AppImage の各パッケージが、すべて `bin/` に作成されます。`wails.yaml` の `formats` に記載されているものを作成し、このコンピューターで作成できないものは理由を示してスキップします。",
       "status": "machine-translated",
       "sourcePreview": "`wails3 build` puts the application in `bin/`, and it needs no other files. `wails3 package` adds wh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:40:24Z"
+      "updatedAt": "2026-12-22T09:28:07Z"
     },
     "b0084-text-01": {
       "sourceHash": "7423a104d429308374d1580278ddb132fc30f086dfdb2ba5ff0b75495d4fb9d0",
@@ -1231,16 +1231,16 @@
       "updatedAt": "2026-12-21T22:40:24Z"
     },
     "b0099-cell-01": {
-      "sourceHash": "336660038da3a08059e7c69e9814929ae092d95081f4f5372c4320d4c8c076c6",
-      "targetHash": "c76f7f62c1d2854db351d3a91c81cde35470c4e0aa6b3336491542cdc39db2c5",
-      "machineHash": "c76f7f62c1d2854db351d3a91c81cde35470c4e0aa6b3336491542cdc39db2c5",
-      "machineText": "このコンピューターには、ツールキットが使用できる GPU がありません。`WAILS_FLUIDUI_SOFTWARE=1` を設定して一度実行してください",
+      "sourceHash": "4889d78fe8edd461b913e40ee7ce8d000039c2e224a31e79fd369d7c0d45610f",
+      "targetHash": "da0fab2e99c1e54f6766abe0812c60bc21d20b29d51585201d2d6b5dbbfb7361",
+      "machineHash": "da0fab2e99c1e54f6766abe0812c60bc21d20b29d51585201d2d6b5dbbfb7361",
+      "machineText": "このコンピューターには、ツールキットで使用できる GPU がありません。Windows または Linux では、一度実行するために `WAILS_FLUIDUI_SOFTWARE=1` を設定してください。macOS では GPU が必要です",
       "status": "machine-translated",
-      "sourcePreview": "This computer has no GPU the toolkit can use. Set `WAILS_FLUIDUI_SOFTWARE=1` to run it once",
+      "sourcePreview": "This computer has no GPU the toolkit can use. On Windows or Linux, set `WAILS_FLUIDUI_SOFTWARE=1` to…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:40:24Z"
+      "updatedAt": "2026-12-22T09:28:07Z"
     },
     "b0100-heading-01": {
       "sourceHash": "dd00d3d3e9f73d277737cfacfb788bc46a717458297644788de995b658ceb915",
@@ -1255,16 +1255,16 @@
       "updatedAt": "2026-12-21T22:40:24Z"
     },
     "b0101-text-01": {
-      "sourceHash": "f8c38e931c36ebd0a6b3b2f035a7f0ce679b890ca1bac2ae1b63309a6347951d",
-      "targetHash": "bf5a64129e840f903645a83737d39cb415a010dba09132850fd3010cee1a8e5a",
-      "machineHash": "bf5a64129e840f903645a83737d39cb415a010dba09132850fd3010cee1a8e5a",
-      "machineText": "`wails3 docs` を実行すると、このサイトを自分のコンピューター上で閲覧できます",
+      "sourceHash": "4770c48b5920ce647ae3a9afd19be558e348906746597036069b56bd2c725cb7",
+      "targetHash": "adf4e8e5ec34ce705676a3bfa5133d35199deff433ef65458e7e4cbee2db85e4",
+      "machineHash": "adf4e8e5ec34ce705676a3bfa5133d35199deff433ef65458e7e4cbee2db85e4",
+      "machineText": "`wails3 docs` を実行して、ブラウザーでドキュメントサイトを開きます",
       "status": "machine-translated",
-      "sourcePreview": "Run `wails3 docs` to read this site on your own computer",
+      "sourcePreview": "Run `wails3 docs` to open the documentation website in your browser",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:40:24Z"
+      "updatedAt": "2026-12-22T09:28:07Z"
     },
     "b0102-text-01": {
       "sourceHash": "0b49aad12611f3e10fc79c0bafe64b6c6a4e14713edab29bf1bab74caafa1b8e",

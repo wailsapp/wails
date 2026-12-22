@@ -78,14 +78,9 @@ targets:
 
 ### 没有 GPU 的计算机
 
-视图由 GPU 绘制。在没有 GPU 的虚拟机中，请在使用的每个终端内运行以下命令，否则应用会拒绝启动并说明原因：
+视图由 GPU 绘制。在没有 GPU 的 Windows 或 Linux 虚拟机中，请在使用的每个终端里运行此命令，否则应用程序会拒绝启动并告知原因。macOS 没有软件渲染器，因此需要 GPU。
 
 @tabs{sync-key="platform"}
-[macOS]
-```sh
-export WAILS_FLUIDUI_SOFTWARE=1
-```
-
 [Windows]
 在 PowerShell 中：
 

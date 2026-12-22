@@ -1,6 +1,6 @@
 ---
 title: "原生选择框"
-description: "原生选择框是由操作系统绘制的平台自带下拉框。适用于需要系统外观或重视其在触摸设备上的行为的场景。"
+description: "原生选择框是一种下拉控件，接收普通的选项列表，其行为与平台选择框一致。它与窗口的其余部分一起由 GPU 绘制，而非由操作系统绘制。"
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

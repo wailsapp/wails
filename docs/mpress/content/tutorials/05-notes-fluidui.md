@@ -73,7 +73,7 @@ wails3 version
 If `wails3` prints anything unexpected, an older `wails3` may be ahead of the new one on your `PATH`, and `which -a wails3` (`where.exe wails3` in PowerShell) shows every copy in the order they are tried.
 
 @note{type="tip" title="In a virtual machine with no GPU"}
-Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells you why. In PowerShell, that is `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
+On Windows or Linux, run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells you why. In PowerShell, that is `$env:WAILS_FLUIDUI_SOFTWARE = "1"`.
 
 @end
 
@@ -720,7 +720,7 @@ wails3 build
 wails3 package
 ```
 
-`wails3 build` puts the application in `bin/`, and it needs no other files. `wails3 package` adds what you hand to someone: a `.dmg` on macOS, an installer on Windows if NSIS is installed, and `.deb`, `.rpm`, Arch and AppImage packages on Linux, all in `bin/`. It makes what `wails.yaml` lists under `formats`, and skips with the reason any this computer cannot make.
+`wails3 build` puts the application in `bin/`, and it needs no other files. `wails3 package` adds what you hand to someone: a `.dmg` on macOS, an installer on Windows, which needs nothing else installed, and `.deb`, `.rpm`, Arch and AppImage packages on Linux, all in `bin/`. It makes what `wails.yaml` lists under `formats`, and skips with the reason any this computer cannot make.
 
 Open the packaged application from your file manager, add a note, close it and open it again.
 
@@ -735,11 +735,11 @@ Open the packaged application from your file manager, add a note, close it and o
 | `no required module provides package` or `missing go.sum entry` for `pkg/data` | Run `go mod tidy` in the project. The `go get` line Go suggests is not what you need here |
 | The application opens and closes at once on the Android Emulator, and its log says `hardware GPU required` | The emulator is drawing in software. Start it with your computer's GPU: `emulator -avd <name> -gpu host` |
 | `requires an Android NDK` from `wails3 run` | Install the NDK, as [Phones and tablets](/experimental/fluidui/mobile/#android-tools) shows, and set `ANDROID_HOME` |
-| The application refuses to start and mentions rendering | This computer has no GPU the toolkit can use. Set `WAILS_FLUIDUI_SOFTWARE=1` to run it once |
+| The application refuses to start and mentions rendering | This computer has no GPU the toolkit can use. On Windows or Linux, set `WAILS_FLUIDUI_SOFTWARE=1` to run it once; macOS needs a GPU |
 
 ## Next steps
 
-- Run `wails3 docs` to read this site on your own computer
+- Run `wails3 docs` to open the documentation website in your browser
 - The [Windows guide](/experimental/fluidui/windows/) covers menus, dialogs and the tray, which are the same as in any Wails application
 - Constructor, the visual editor, builds the same widgets with drag and drop: run `wails3 constructor`
 - [Tell us what you find](https://github.com/wailsapp/wails/discussions/categories/experiments), including anywhere this tutorial made you guess

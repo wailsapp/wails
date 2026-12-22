@@ -1,6 +1,6 @@
 ---
 title: "Rasio aspek"
-description: "Kotak rasio aspek mempertahankan tinggi yang sebanding dengan lebarnya, sehingga video atau gambar mempertahankan bentuknya pada ukuran apa pun. Elemen anaknya mengisi kotak tersebut."
+description: "Kotak rasio aspek mempertahankan tinggi yang sebanding dengan lebarnya, sehingga video atau gambar tetap memiliki bentuk yang sama pada ukuran apa pun. Elemen turunannya memenuhi kotak tersebut jika menggunakan .Fill()."
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

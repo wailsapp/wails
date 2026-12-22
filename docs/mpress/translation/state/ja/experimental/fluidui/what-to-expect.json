@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T22:37:56Z"
     },
     "b0025-text-01": {
-      "sourceHash": "3c9b88183a3b7f92ee5bfac89b10d3ea0723d71b181d948513768cb467a88c4b",
-      "targetHash": "f762ebdbbaf6696cf12ebefb8b76bdb4632cbf7a3ea94398c59ee9edd135c6d9",
-      "machineHash": "f762ebdbbaf6696cf12ebefb8b76bdb4632cbf7a3ea94398c59ee9edd135c6d9",
-      "machineText": "`wails3 migrate` はまだこのようなプロジェクトを移行できません。ネイティブ Taskfile をカスタマイズ済みとして扱い、そのまま維持するよう案内します。手動で移行するには、`wails3\ninit` で新しいプロジェクトを作成し、`main.go`、`views/`、画像、名前、バージョンをコピーしてください。",
+      "sourceHash": "c36f5bcb1463ab64e0e289cda5fcde61d98b780aefb80e4aa1dec26bb7d528ae",
+      "targetHash": "9a766ca5e5779af1b02e8b04a7c27cb4a8ae9ec62f47d8b5589ea7a1d607ad5c",
+      "machineHash": "9a766ca5e5779af1b02e8b04a7c27cb4a8ae9ec62f47d8b5589ea7a1d607ad5c",
+      "machineText": "`WAILS_EXP_USE_WAKE=1` が設定されている場合にのみ存在する `wails3 migrate` は、まだそのようなプロジェクトを移行できません。ネイティブの Taskfile をカスタマイズ済みとして扱い、そのまま保持するよう案内します。\n手動で移行するには、`wails3 init` を使用して新しいプロジェクトを作成し、そこに `main.go`、`views/`、画像、名前、バージョンをコピーしてください。",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 migrate` does not yet carry such a project across: it treats the native Taskfile as customis…",
+      "sourcePreview": "`wails3 migrate`, which is there only when `WAILS_EXP_USE_WAKE=1` is set, does not yet carry such a …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:37:56Z"
+      "updatedAt": "2026-12-22T09:26:56Z"
     },
     "b0026-text-01": {
       "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",

@@ -286,7 +286,7 @@ Constructor écoute uniquement sur cet ordinateur, et seulement tant que l’ass
 - **Le serveur indique « Approbation en attente ».** Il a été ajouté avec `--scope project`. Démarrez `claude` dans ce dossier et approuvez-le, ou ajoutez-le de nouveau sans `--scope`.
 - **« se trouve en dehors de la racine MCP autorisée ».** `wails3 mcp` fonctionne uniquement dans le dossier où l’agent a été démarré. Démarrez l’agent dans le dossier qui contient les projets.
 - **Les outils de l’application cessent de répondre.** Chaque enregistrement redémarre l’application. Attendez `View automation` dans le journal, puis réessayez.
-- **Aucune image dans une machine virtuelle.** `wails3 shot` ne nécessite aucun GPU. Pour `wails3 dev`, définissez `WAILS_FLUIDUI_SOFTWARE=1`.
+- **Aucune image dans une machine virtuelle.** `wails3 shot` ne nécessite aucun GPU. Pour `wails3 dev` sous Windows ou Linux, définissez `WAILS_FLUIDUI_SOFTWARE=1`.
 - **La commande de Constructor utilise un autre port que 8766.** Un autre processus utilisait déjà 8766 ; Constructor en a donc choisi un de libre. Exécutez la commande affichée, qui contient le bon port.
 
 Tous les outils des deux premiers serveurs sont répertoriés dans [Captures d’écran et agents d’IA](/experimental/fluidui/agents/), et les outils de vues dans [Travailler avec un agent d’IA](/experimental/constructor/agents/).

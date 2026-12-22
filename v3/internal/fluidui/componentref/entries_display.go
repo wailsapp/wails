@@ -52,7 +52,7 @@ var displayEntries = []Entry{
 	},
 	{
 		ID: "image", Name: "Image",
-		Summary: "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SVG draws as a vector at any size and plays its CSS animations once. Fit chooses how it fills its box, and Radius rounds the corners.",
+		Summary: "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:image URL. By default only files under the working directory can be loaded and nothing is downloaded; UI.SetImageLoader changes that. An SVG draws as a vector at any size and plays its CSS animations once. Fit chooses how it fills its box, and Radius rounds the corners.",
 		Alt:     "A blue, purple and teal gradient picture drawn twice with rounded corners, once as a wide 16:9 rectangle and once as a square, both cropped to fill, and beside them an SVG of a purple circle holding a white tick",
 		API:     []string{"NewImage", "ImageProps", "ImageFit", "NewBitmap", "LoadBitmap", "DecodeBitmap", "DecodeSVG", "Bitmap"},
 		Example: imageExample,
@@ -129,7 +129,7 @@ var displayEntries = []Entry{
 	},
 	{
 		ID: "aspect-ratio", Name: "Aspect ratio",
-		Summary: "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its shape at any size. Its child fills it.",
+		Summary: "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its shape at any size. Its child fills it if the child uses .Fill().",
 		Alt:     "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
 		API:     []string{"NewAspectRatio"},
 		Example: aspectRatioExample,

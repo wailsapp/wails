@@ -286,7 +286,7 @@ Constructor 仅监听这台计算机，并且只在向导或组件处于打开�
 - <strong>服务器显示“等待批准”。</strong>添加服务器时使用了`--scope project`。请在该文件夹中启动`claude`并批准它，或不使用`--scope`重新添加。
 - **“位于允许的 MCP 根目录之外”。**`wails3 mcp`只能在代理启动时所在的文件夹内工作。请在包含这些项目的文件夹中启动代理。
 - <strong>应用程序的工具停止响应。</strong>每次保存都会重启应用程序。请等待日志中出现`View automation`，然后重试。
-- **虚拟机中没有图像。**`wails3 shot`不需要 GPU。对于`wails3 dev`，请设置`WAILS_FLUIDUI_SOFTWARE=1`。
+- **虚拟机中没有画面。** `wails3 shot`不需要 GPU。要在 Windows 或 Linux 上使用`wails3 dev`，请设置`WAILS_FLUIDUI_SOFTWARE=1`。
 - <strong>Constructor 命令中的端口不是8766。</strong>其他程序已占用8766，因此 Constructor 选择了一个空闲端口。请运行它显示的命令，其中包含正确的端口。
 
 前两个服务器的所有工具均列在[屏幕截图和 AI 代理](/experimental/fluidui/agents/)中；视图工具则列在[使用 AI 代理](/experimental/constructor/agents/)中。

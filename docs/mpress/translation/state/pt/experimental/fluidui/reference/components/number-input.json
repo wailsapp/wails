@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:11:29Z"
     },
     "fm-description": {
-      "sourceHash": "7546abe1e46165dfaadc5ecda539a005f790074ce3b5c1baf706e3b77d9e44f9",
-      "targetHash": "b3de4df8596ab75e3c71de73c0717127db6f504c1346df8ed01ce8c0850e93b6",
-      "machineHash": "b3de4df8596ab75e3c71de73c0717127db6f504c1346df8ed01ce8c0850e93b6",
-      "machineText": "Uma entrada numérica permite editar um número com o teclado, as teclas de seta ou arrastando seu rótulo. Ela pode incluir uma unidade, palavras-chave como auto, um incremento e limites.",
+      "sourceHash": "0248a95505fab299caec98bb05bbe9b09418c93d4ea47d2cef6b05db5e8fd475",
+      "targetHash": "29ddf8b38292f27d0add82942d2d42fb331a1b5b10144a214ad8f187d9f22646",
+      "machineHash": "29ddf8b38292f27d0add82942d2d42fb331a1b5b10144a214ad8f187d9f22646",
+      "machineText": "Um campo de entrada numérica permite editar um número com o teclado, as teclas de seta ou arrastando o próprio campo. Ele pode incluir uma unidade, palavras-chave como auto, um incremento e limites.",
       "status": "machine-translated",
-      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on its label. It can carry…",
+      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:11:29Z"
+      "updatedAt": "2026-12-22T09:26:04Z"
     },
     "fm-title": {
       "sourceHash": "ef76dcaf4bfd2edc84a3f584b8468f5d134017eba614aa9d554e5f5f3d44a8ac",

@@ -1,6 +1,6 @@
 ---
 title: "Ruang kerja dock"
-description: "Ruang kerja dock adalah susunan panel bergaya IDE dalam grup tab dan pemisahan, tempat pengguna menyeret tab untuk menggabungkan, memisahkan, mengambangkan, atau menyembunyikannya, serta tata letaknya dapat disimpan dan dipulihkan. NewWorkspace adalah yang digunakan dalam aplikasi: komponen ini membungkus model tata letak NewDockWorkspace dan memasangnya dengan chrome dari skin."
+description: "Ruang kerja dock adalah susunan panel bergaya IDE dalam grup tab dan pembagian area. Pengguna dapat menyeret tab untuk menggabungkan, membagi, atau membuatnya mengambang, menutup panel, serta menyimpan dan memulihkan tata letak. Gunakan NewWorkspace dalam aplikasi: API ini membungkus model tata letak NewDockWorkspace dan memasangnya dengan elemen antarmuka skin."
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

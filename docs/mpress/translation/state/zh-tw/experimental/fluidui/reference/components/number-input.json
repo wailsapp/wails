@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:18:09Z"
     },
     "fm-description": {
-      "sourceHash": "7546abe1e46165dfaadc5ecda539a005f790074ce3b5c1baf706e3b77d9e44f9",
-      "targetHash": "707e7ee34ae1386368ae57c52217be45ab5c421cb90214924e9bbfd8cefb0ea5",
-      "machineHash": "707e7ee34ae1386368ae57c52217be45ab5c421cb90214924e9bbfd8cefb0ea5",
-      "machineText": "數字輸入欄位可透過鍵盤、方向鍵或拖曳其標籤來編輯數字。它可以包含單位、auto 等關鍵字、步進值及上下限。",
+      "sourceHash": "0248a95505fab299caec98bb05bbe9b09418c93d4ea47d2cef6b05db5e8fd475",
+      "targetHash": "243a2e0a54d575798dd15e2692b4021dd0fb70238193f8b431fc488ecef2e8cf",
+      "machineHash": "243a2e0a54d575798dd15e2692b4021dd0fb70238193f8b431fc488ecef2e8cf",
+      "machineText": "數字輸入欄位可透過鍵盤、方向鍵或在欄位上拖曳來編輯數值。它可以包含單位、auto 等關鍵字、步進值及限制。",
       "status": "machine-translated",
-      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on its label. It can carry…",
+      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:18:09Z"
+      "updatedAt": "2026-12-22T09:26:16Z"
     },
     "fm-title": {
       "sourceHash": "ef76dcaf4bfd2edc84a3f584b8468f5d134017eba614aa9d554e5f5f3d44a8ac",

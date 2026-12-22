@@ -25,14 +25,14 @@ Windows sudah dapat di-build tanpa cgo dan tidak terpengaruh.
 
 ## Sebelum mengaktifkannya
 
-Gunakan versi CLI dan framework yang sama-sama menyertakan eksperimen ini. Memperbarui CLI saja tidak menambahkan backend ke dependensi framework versi lama dalam `go.mod` aplikasi Anda. Untuk mencoba versi pengembangan, jalankan perintah berikut dari direktori aplikasi Anda:
+Gunakan v3.2.0 atau versi yang lebih baru untuk CLI dan framework. Memperbarui CLI saja tidak akan menambahkan backend ke dependensi framework versi lama dalam `go.mod` aplikasi Anda. Jalankan perintah berikut dari direktori aplikasi Anda:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@master
-go get github.com/wailsapp/wails/v3@master
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+go get github.com/wailsapp/wails/v3@latest
 ```
 
-Kedua perintah mengikuti branch `master` yang terus berubah. Agar build dapat direproduksi, gunakan commit teruji yang sama untuk CLI dan framework. Ikuti [panduan instalasi](/getting-started/installation/) untuk menyiapkan toolchain Go dan CLI.
+Versi CLI dan framework harus sama. Ikuti [panduan instalasi](/getting-started/installation/) untuk menyiapkan toolchain Go dan CLI.
 
 Backend eksperimental macOS dan Linux mendukung `amd64` dan `arm64`. Kompilasi silang membuat berkas executable untuk target yang diminta; proses ini tidak menjalankan executable tersebut pada mesin build. Uji executable pada sistem operasi dan arsitektur target.
 

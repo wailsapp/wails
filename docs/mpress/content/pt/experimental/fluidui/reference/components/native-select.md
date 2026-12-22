@@ -1,6 +1,6 @@
 ---
 title: "Seleção nativa"
-description: "Uma seleção nativa é a lista suspensa da própria plataforma, desenhada pelo sistema operacional. Use-a quando a aparência do sistema ou o comportamento em dispositivos com tela sensível ao toque for importante."
+description: "Um seletor nativo é uma lista suspensa que recebe uma lista simples de opções e se comporta como um seletor da plataforma. É um menu renderizado pela GPU junto com o restante da janela, e não pelo sistema operacional."
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

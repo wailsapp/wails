@@ -70,7 +70,8 @@ Wählen Sie **Einstellungen**, nennen Sie das Projekt `prefs` und klicken Sie au
 
 Zum Ausführen benötigen Sie kein Terminal. Klicken Sie in der Symbolleiste von Constructor auf **Ausführen**.
 
-Hinter Constructor öffnet sich ein Fenster namens „Preferences“, sodass Sie an Ihrer aktuellen Stelle weiterarbeiten können. Klicken Sie auf **App anzeigen**, um es nach vorn zu holen. Der erste Build dauert etwas länger. Lassen Sie die Anwendung für den Rest des Tutorials laufen. Wenn sich Ihr Code nicht kompilieren lässt, erscheint der Fehler in der Konsole. Eine Schaltfläche öffnet die Datei in der Code-Arbeitsumgebung von Constructor direkt an der betreffenden Zeile. Die Anwendung bleibt geöffnet und wird neu gebaut, sobald Sie den Fehler beheben. Durch Schließen des Fensters beenden Sie die Ausführung.
+Ein Fenster mit dem Namen „Preferences“ wird hinter Constructor geöffnet, sodass Sie an Ihrer aktuellen Stelle weiterarbeiten können.
+Wechseln Sie zu **Test** und klicken Sie auf **Show app**, um es in den Vordergrund zu holen. Der erste Build dauert etwas länger. Lassen Sie die Anwendung für den Rest des Tutorials geöffnet. Wenn Ihr Code nicht kompiliert, wird der Fehler in der Konsole zusammen mit einer Schaltfläche angezeigt, die die Datei in Constructors Code-Arbeitsbereich an der betreffenden Zeile öffnet. Die Anwendung bleibt geöffnet und wird neu gebaut, sobald Sie den Fehler beheben. Wenn Sie das Fenster schließen, wird die Ausführung beendet.
 
 ### Fensterposition und -größe
 

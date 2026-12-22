@@ -25,14 +25,14 @@ Windows est déjà compilé sans cgo et n’est pas concerné.
 
 ## Avant l’activation
 
-Utilisez des versions de la CLI et du framework qui incluent toutes deux cette fonctionnalité expérimentale. La seule mise à jour de la CLI n’ajoute pas le backend à une ancienne dépendance du framework dans le fichier `go.mod` de votre application. Pour essayer la version de développement, exécutez ces commandes depuis le répertoire de votre application :
+Utilisez la version v3.2.0 ou une version ultérieure à la fois pour la CLI et le framework. La mise à jour de la seule CLI n’ajoute pas le backend à une ancienne version du framework déclarée comme dépendance dans le fichier `go.mod` de votre application. Exécutez ces commandes depuis le répertoire de votre application :
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@master
-go get github.com/wailsapp/wails/v3@master
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+go get github.com/wailsapp/wails/v3@latest
 ```
 
-Les deux commandes suivent la branche `master`, qui évolue continuellement. Pour des builds reproductibles, utilisez le même commit testé pour la CLI et le framework. Consultez le [guide d’installation](/getting-started/installation/) pour configurer la chaîne d’outils Go et la CLI.
+Les versions de la CLI et du framework doivent correspondre. Suivez le [guide d’installation](/getting-started/installation/) pour configurer la chaîne d’outils Go et la CLI.
 
 Les backends expérimentaux pour macOS et Linux prennent en charge `amd64` et `arm64`. La compilation croisée crée un exécutable pour la cible demandée ; elle ne l’exécute pas sur la machine de compilation. Testez-le sur le système d’exploitation et l’architecture cibles.
 

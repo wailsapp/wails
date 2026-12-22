@@ -155,10 +155,10 @@ home.view.json node card property motion.enter.opcity: unknown property; did you
 
 `wails3 edit list` prints what `motion` takes, under `motion`: its keys, properties, presets, the common entrances and exits, eases, springs and effects. The `wails_view_catalog` tool in `wails3 mcp` gives agents the same, and `wails_view_check` validates it.
 
-Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keeps the `motion` key when it saves. Its Inspector has a Motion section under Style, with Enter and Exit, and Play shows both on the canvas without changing the file. `wails3 shot` and `wails_view_shot` show where motion ends. Reduced motion works as it does [in Go](/experimental/fluidui/motion/#reduced-motion).
+Constructor's canvas shows a node at rest, so motion does not get in the way of editing, and it keeps the `motion` key when it saves. Its Inspector has a Motion tab, with Enter and Exit, and Play shows both on the canvas without changing the file. `wails3 shot` and `wails_view_shot` show where motion ends. Reduced motion works as it does [in Go](/experimental/fluidui/motion/#reduced-motion).
 
 `wails3 edit eject` writes motion as Go, as `WithMotion` and `WithAnimationPreset`, and a pages node as `fluidui.Pages` with its scene's pairs written out. Morph states need Go that says what changes, so it leaves a `TODO` that names them.
 
-Some things are only in Go: text motion, wipes, filters as a `WithWipe`, variants, dragging, timelines, particles, glass and shaders. A `go-element` node can put any of them in a view: see the view guide in your project's `AGENTS.md`.
+Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above. Some things are only in Go: text motion, `WithWipe`, variants, dragging, timelines, particles, glass and shaders. A `go-element` node can put any of them in a view: see the view guide in your project's `AGENTS.md`.
 
 Next: [Component gallery](/experimental/fluidui/components/).

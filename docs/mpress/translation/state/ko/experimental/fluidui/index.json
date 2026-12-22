@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T21:47:27Z"
     },
     "b0023-text-01": {
-      "sourceHash": "a4e45b0a18c08c09ac3d510df594c6c50f3d1d8c0d638d74e33d1f8cf334ce1b",
-      "targetHash": "934d3ae043377d9add8b9cc2453d1a16a58dab05156d9a682cd0ef5e96877e82",
-      "machineHash": "934d3ae043377d9add8b9cc2453d1a16a58dab05156d9a682cd0ef5e96877e82",
-      "machineText": "Views는 GPU로 그려집니다. GPU가 없는 가상 머신에서는 사용하는 모든 터미널에서 다음 명령을 실행하세요. 그렇지 않으면 애플리케이션이 시작되지 않고 그 이유를 알려 줍니다.",
+      "sourceHash": "a06bbf38e63994cc251c4bc6d69582b9363ee5aae3e850fde20b62e71a334e05",
+      "targetHash": "ff63e03679bebe2fc093b3054ab624d073699f5952b228e3d1631aa69db3b60c",
+      "machineHash": "ff63e03679bebe2fc093b3054ab624d073699f5952b228e3d1631aa69db3b60c",
+      "machineText": "뷰는 GPU로 렌더링됩니다. GPU가 없는 Windows 또는 Linux 가상 머신에서는 사용하는 모든 터미널에서 다음 명령을 실행해야 합니다. 그렇지 않으면 애플리케이션이 시작되지 않고 그 이유를 알려 줍니다. macOS에는 소프트웨어 렌더러가 없으므로 GPU가 필요합니다.",
       "status": "machine-translated",
-      "sourcePreview": "Views are drawn by the GPU. In a virtual machine with no GPU, run this in every terminal you use, or…",
+      "sourcePreview": "Views are drawn by the GPU. In a Windows or Linux virtual machine with no GPU, run this in every ter…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T09:25:09Z"
     },
     "b0024-text-01": {
       "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
@@ -1069,18 +1069,6 @@
       "updatedAt": "2026-12-21T21:47:27Z"
     },
     "tab0004-label-006": {
-      "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "targetHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineText": "macOS",
-      "status": "machine-translated",
-      "sourcePreview": "macOS",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0004-label-007": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
       "targetHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
       "machineHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -1092,7 +1080,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:27Z"
     },
-    "tab0004-label-008": {
+    "tab0004-label-007": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
       "targetHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
       "machineHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
@@ -1104,7 +1092,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:27Z"
     },
-    "tab0005-label-009": {
+    "tab0005-label-008": {
       "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
       "targetHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
       "machineHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
@@ -1116,7 +1104,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:27Z"
     },
-    "tab0005-label-010": {
+    "tab0005-label-009": {
       "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
       "targetHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
       "machineHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
@@ -1128,7 +1116,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:27Z"
     },
-    "tab0005-label-011": {
+    "tab0005-label-010": {
       "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
       "targetHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
       "machineHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",

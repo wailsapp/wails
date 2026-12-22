@@ -32,12 +32,12 @@ wails3 <command> --help
 | `wails3 doctor-ng` | Variante TUI plus récente de `doctor`. |
 | `wails3 version` | Affichez la version de la CLI. |
 | `wails3 releasenotes` | Affichez les notes de version récentes. |
-| `wails3 docs` | Servez la documentation sur cet ordinateur et ouvrez-la dans votre navigateur. |
+| `wails3 docs` | Ouvrez le site web de la documentation dans votre navigateur. |
 | `wails3 sponsor` | Ouvrez la page de parrainage. |
 
 ## Génération
 
-`wails3 generate <subcommand>` :
+`wails3 generate <subcommand>`:
 
 | Sous-commande | Description |
 | --- | --- |
@@ -84,7 +84,7 @@ Dans cette version, l’analyseur de la CLI expose `signing` et `entitlements` a
 
 ## Outils
 
-`wails3 tool <subcommand>` :
+`wails3 tool <subcommand>`:
 
 | Sous-commande | Description |
 | --- | --- |
@@ -100,7 +100,7 @@ Dans cette version, l’analyseur de la CLI expose `signing` et `entitlements` a
 
 ## Services
 
-`wails3 service <subcommand>` :
+`wails3 service <subcommand>`:
 
 | Sous-commande | Description |
 | --- | --- |
@@ -108,7 +108,7 @@ Dans cette version, l’analyseur de la CLI expose `signing` et `entitlements` a
 
 ## iOS
 
-`wails3 ios <subcommand>` :
+`wails3 ios <subcommand>`:
 
 | Sous-commande | Description |
 | --- | --- |

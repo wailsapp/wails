@@ -199,16 +199,16 @@
       "updatedAt": "2026-12-21T21:30:47Z"
     },
     "b0016-text-01": {
-      "sourceHash": "7472726c3e2892e6212630a2306fd1d2390ce6c8685f7f2f825f7d7c174ba5ef",
-      "targetHash": "cf1229bf1e70dd0611240729d81b5db12a715b02ae923e9a6c2d6f26b662e7f4",
-      "machineHash": "cf1229bf1e70dd0611240729d81b5db12a715b02ae923e9a6c2d6f26b662e7f4",
-      "machineText": "你的选择会保存到 `wails.yaml`，作为各系统下的 `formats:`。如果缺少某个软件包所需的工具，其开关位置会改为显示警告按钮，例如 **Needs NSIS**。",
+      "sourceHash": "05fbaafcf67c8d9777cf6d8d6ceea89bae12d66e763011042428778b3eac5b38",
+      "targetHash": "142ff504d74695a4b04506cb658ba5ec785f121ec8cc5fb8d9cfe8fe32ee4263",
+      "machineHash": "142ff504d74695a4b04506cb658ba5ec785f121ec8cc5fb8d9cfe8fe32ee4263",
+      "machineText": "你的选择会保存在`wails.yaml`中，作为每个系统下的`formats:`。如果缺少某个软件包所需的工具，其开关旁会显示警告按钮，例如**需要 NSIS**。",
       "status": "machine-translated",
       "sourcePreview": "Your choices are saved in `wails.yaml`, as `formats:` under each system. A package whose tool is mis…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T09:24:38Z"
     },
     "b0017-text-01": {
       "sourceHash": "4146315047e2db5a35e2355a80ba19094754e1df54bbefd67d3e8f9cb544ca4a",
@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T21:30:47Z"
     },
     "b0020-text-01": {
-      "sourceHash": "8127c1696f13aeffdaf24c00f2e44ee1ef570f62f9174e8b54f64f03b938b642",
-      "targetHash": "9dc36d630251b8a170d1b41c6cf8e23bcc4643ce97bc595546aadb362da96f81",
-      "machineHash": "9dc36d630251b8a170d1b41c6cf8e23bcc4643ce97bc595546aadb362da96f81",
-      "machineText": "在 macOS 设置的 **Signing** 下设置 **Signing identity**。如果未设置，应用将使用临时签名，且仅适用于这台 Mac。如果配置了来自 `xcrun notarytool store-credentials` 的 **Keychain profile**，或者配置了 App Store Connect API 密钥及其 ID 和颁发者 ID，Package 还会对应用进行公证。",
+      "sourceHash": "6aece44b611b3dc3e94adf1739b09a670b490c73020b83e09bdb0e635de2055b",
+      "targetHash": "038c5842f0d4466a7e14c50a653c6ae41b9279a0dc43c696b658235162e23884",
+      "machineHash": "038c5842f0d4466a7e14c50a653c6ae41b9279a0dc43c696b658235162e23884",
+      "machineText": "在 macOS 设置的**签名**下指定**签名身份**。如果未指定，应用程序将使用仅适用于这台 Mac 的临时签名。如果提供来自`xcrun notarytool store-credentials`的**钥匙串配置文件**，或者提供 App Store Connect API 密钥及其 ID 和颁发者 ID，Package 还会对应用程序进行公证。",
       "status": "machine-translated",
       "sourcePreview": "A **Signing identity**, under **Signing** in the macOS settings. Without one, an application is sign…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T09:24:38Z"
     },
     "b0021-text-01": {
       "sourceHash": "ea279dbc35a202fb651794c5fc5facd74a5731a2bb6d95071d287caeb403b430",
@@ -499,16 +499,16 @@
       "updatedAt": "2026-12-21T21:30:47Z"
     },
     "b0041-text-01": {
-      "sourceHash": "a2b38ebb4202e2380b3e22effce5743e6c33361a3b2b42ba254f5a3f5d7f5829",
-      "targetHash": "a20d54eddd5c5a0675ca2531f016ca5f7cccb429412996c4c1e40dc06139580e",
-      "machineHash": "a20d54eddd5c5a0675ca2531f016ca5f7cccb429412996c4c1e40dc06139580e",
-      "machineText": "在 Wake 推出之前创建的项目使用 Taskfile 构建。其部署阶段可以正常工作，但部分设置会变灰，签名处会显示“仅限 Wake”。`wails3 migrate`可将其迁移到 Wake。",
+      "sourceHash": "489fddaa3af0b443b3700df31327d44f68b28741ed52e452cb9973ac237392ff",
+      "targetHash": "dbd543da6d6cd263e040ff7e42dde1619d760f543d33b39f3ce8ff14f06b35ec",
+      "machineHash": "dbd543da6d6cd263e040ff7e42dde1619d760f543d33b39f3ce8ff14f06b35ec",
+      "machineText": "在 Wake 推出之前创建的项目使用 Taskfile 构建。其 Deploy 阶段可以运行，但部分设置会呈灰色，Sign 会显示“仅限 Wake”。`wails3 migrate`目前还不能迁移此类项目，因此要将其迁移到 Wake，请使用`wails3 init`新建一个项目，然后按照[已知限制](/experimental/fluidui/what-to-expect/)中的说明，将你的`main.go`、`views/`和图片复制进去。",
       "status": "machine-translated",
       "sourcePreview": "A project made before Wake builds with a Taskfile. Its Deploy stage works, but some settings are dim…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:30:47Z"
+      "updatedAt": "2026-12-22T09:24:38Z"
     },
     "b0042-text-01": {
       "sourceHash": "0b26a5c94f5af787ec3b1814cebe986991816adaf34df61023c7cdacf472e943",

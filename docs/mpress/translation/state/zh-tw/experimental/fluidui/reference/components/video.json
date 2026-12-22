@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:31:51Z"
     },
     "fm-description": {
-      "sourceHash": "94112664ea0641ab026cdd83299573dcb2219e38ffc957065401a7a405e31f3d",
-      "targetHash": "605a3c674e286f6a36be1a57d9508d4151f01a2ec70abdb0fdeaef0699b8dda8",
-      "machineHash": "605a3c674e286f6a36be1a57d9508d4151f01a2ec70abdb0fdeaef0699b8dda8",
-      "machineText": "影片透過平台的媒體框架播放檔案、串流或 YouTube 位址，並與視窗其餘部分一同在 GPU 上繪製影格，同時提供播放、時間軸、時間、音效及全螢幕控制項。",
+      "sourceHash": "c32ddd30f3303068ec0cf01c1d778f49190219c5405bcd9f1393a5ab72390cf9",
+      "targetHash": "1b9cd1543b138c9ea37454cb982837938e962d159e12d8b947c4a37e5b7d9e5c",
+      "machineHash": "1b9cd1543b138c9ea37454cb982837938e962d159e12d8b947c4a37e5b7d9e5c",
+      "machineText": "影片會透過平台的媒體框架播放檔案、串流或 YouTube 位址，並與視窗的其他內容一起由 GPU 繪製畫面格；播放、時間軸、時間與音效則由控制項操作。內建播放器適用於 macOS 和 Linux，其中 Linux 需要 GStreamer；Windows 與 iOS 並未提供。YouTube 位址需要 yt-dlp。全螢幕按鈕不在預設控制項之列，且需要 Fullscreen 回呼函式才能運作。",
       "status": "machine-translated",
       "sourcePreview": "A video plays a file, a stream or a YouTube address through the platform's media framework and draws…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:51Z"
+      "updatedAt": "2026-12-22T09:26:43Z"
     },
     "fm-title": {
       "sourceHash": "d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",

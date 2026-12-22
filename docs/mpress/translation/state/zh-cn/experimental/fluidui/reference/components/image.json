@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:07:43Z"
     },
     "fm-description": {
-      "sourceHash": "d04d1cb04aa957f29f3b07ab0b4c57f47f7fcfba73a7e73c780e6bfeb4ee192e",
-      "targetHash": "5065dcdde94d4789b917290ca27d7bd374eed22b4a76be4c07db662328655b33",
-      "machineHash": "5065dcdde94d4789b917290ca27d7bd374eed22b4a76be4c07db662328655b33",
-      "machineText": "图像用于显示位图或 SVG，数据可来自内存，也可在后台从路径或 URL 加载。SVG 能以矢量形式按任意尺寸绘制，并播放一次 CSS 动画。Fit 决定图像如何填充其容器，Radius 则用于设置圆角。",
+      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
+      "targetHash": "10aed0375e377e08be59c08c6aef5797adda9356ecaddee94d8224930d6f503b",
+      "machineHash": "10aed0375e377e08be59c08c6aef5797adda9356ecaddee94d8224930d6f503b",
+      "machineText": "图像可显示位图或 SVG；数据既可来自内存，也可在后台从路径或 data:image URL 加载。默认情况下，只能加载工作目录下的文件，且不会下载任何内容；UI.SetImageLoader 可更改此行为。SVG 会以矢量形式按任意尺寸绘制，并播放一次其 CSS 动画。Fit 用于选择图像填充其容器的方式，Radius 用于设置圆角。",
       "status": "machine-translated",
-      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SV…",
+      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:43Z"
+      "updatedAt": "2026-12-22T09:25:53Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

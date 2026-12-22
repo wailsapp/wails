@@ -101,15 +101,11 @@ elsewhere, it asks for npm too.
 
 ### Machines with no GPU
 
-Views are drawn by the GPU. In a virtual machine with no GPU, run this in every terminal
-you use, or the application refuses to start and tells you why:
+Views are drawn by the GPU. In a Windows or Linux virtual machine with no GPU, run this in
+every terminal you use, or the application refuses to start and tells you why. macOS has no
+software renderer, so it needs a GPU.
 
 @tabs{sync-key="platform"}
-[macOS]
-```sh
-export WAILS_FLUIDUI_SOFTWARE=1
-```
-
 [Windows]
 In PowerShell:
 

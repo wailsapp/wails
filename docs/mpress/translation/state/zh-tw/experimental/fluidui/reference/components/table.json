@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:26:53Z"
     },
     "fm-description": {
-      "sourceHash": "2d4c8d581c68d7fcf853fda9338c25b8b8c38a1902a0c5129dfc506a8895d9d7",
-      "targetHash": "c04ac11a5e461b762ff280f2beacc8c436475879a0a49a2ab9e662328a69aa92",
-      "machineHash": "c04ac11a5e461b762ff280f2beacc8c436475879a0a49a2ab9e662328a69aa92",
-      "machineText": "表格會將少量資料列排列在對齊的欄中。它會隨資料列增加而展開，當各欄寬度超出可用空間時，可水平捲動。當使用者需要排序、搜尋或分頁時，請使用資料表格。",
+      "sourceHash": "20f81bf56e41b310575eec90c1af96a57aa7b598c34884ac157a80b6f75d05a3",
+      "targetHash": "f78773d577408443af70ff8025b12789eb981f155431e1816977f2931321d153",
+      "machineHash": "f78773d577408443af70ff8025b12789eb981f155431e1816977f2931321d153",
+      "machineText": "表格會將少量資料列（最多 1,000 列）排列在對齊的欄中。它會隨資料列增加而延伸；當欄的總寬度超出可用空間時，則可橫向捲動。當使用者需要排序、搜尋或分頁，或資料列數量更多時，請使用資料表。",
       "status": "machine-translated",
-      "sourcePreview": "A table lays out a small set of rows in aligned columns. It grows to fit its rows and scrolls sidewa…",
+      "sourcePreview": "A table lays out a small set of rows, at most 1,000, in aligned columns. It grows to fit its rows an…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:26:53Z"
+      "updatedAt": "2026-12-22T09:26:29Z"
     },
     "fm-title": {
       "sourceHash": "16d1c9050a0b32e83764a81d801a880773abedfd7f8b0b08a1cd87ca0e404f12",

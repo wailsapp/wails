@@ -1,6 +1,6 @@
 ---
 title: "Native Auswahlliste"
-description: "Eine native Auswahlliste ist das plattformeigene, vom Betriebssystem gezeichnete Dropdown-Menü. Verwenden Sie sie, wenn das Erscheinungsbild des Systems oder ihr Verhalten auf Touch-Geräten wichtig ist."
+description: "Ein natives Auswahlfeld ist ein Dropdown-Menü, das eine einfache Liste von Optionen übernimmt und sich wie ein plattformspezifisches Auswahlfeld verhält. Das Menü wird zusammen mit dem übrigen Fenster auf der GPU gezeichnet, nicht vom Betriebssystem."
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

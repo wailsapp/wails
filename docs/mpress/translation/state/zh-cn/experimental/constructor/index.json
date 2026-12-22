@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:32:57Z"
     },
     "b0021-text-01": {
-      "sourceHash": "8721589bc3326b0b3722f444e8ae83310c791b29794f61b66d507cb6d90bbb80",
-      "targetHash": "9a3fb7df3bc7d0d5d47cbef150a3733f95f6637808dfe7e9bb0f4eb5c6127aaf",
-      "machineHash": "9a3fb7df3bc7d0d5d47cbef150a3733f95f6637808dfe7e9bb0f4eb5c6127aaf",
-      "machineText": "名为 Preferences 的窗口会在 Constructor 后方打开，让你可以留在当前工作位置。按**显示应用程序**可将其移到前方。首次构建所需时间稍长。在教程的其余部分中，让它保持运行。如果代码无法编译，错误会显示在控制台中，并附带一个按钮，可在 Constructor 的“代码”工作区中打开文件并定位到相应行；应用程序会保持打开，并在你修复错误后重新构建。关闭窗口即会结束运行。",
+      "sourceHash": "3b7ca49899daf89b8b0651b9a018b85003a41c1257abfa8fb135354d350b27f7",
+      "targetHash": "9f70d12d6298115b35fe9de409fa83284c554d7809bf2fe430566ebfbaa7cc93",
+      "machineHash": "9f70d12d6298115b35fe9de409fa83284c554d7809bf2fe430566ebfbaa7cc93",
+      "machineText": "一个名为 Preferences 的窗口会在 Constructor 后方打开，让你可以留在当前工作位置。\n切换到**Test**，然后按**Show app**将其置于前台。首次构建需要稍长时间。在本教程的后续步骤中让它保持运行。如果代码无法编译，错误会显示在 Console 中，并附有一个按钮，可在 Constructor 的 Code 工作区中打开文件并跳转到相应行；应用程序会保持打开，并在你修复错误后重新构建。关闭窗口会结束此次运行。",
       "status": "machine-translated",
-      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Press **Sho…",
+      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Switch to *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:32:57Z"
+      "updatedAt": "2026-12-22T09:24:56Z"
     },
     "b0022-heading-01": {
       "sourceHash": "dac7509c7be7fcf798652852e3b21a5c860ae4902c448e7c8df44b6dc9e7bbc9",

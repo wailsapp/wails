@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T21:57:05Z"
     },
     "fm-description": {
-      "sourceHash": "2ce7c0726de1f33195c585ce2c2b8f758c4b66b85acf0ef5938493e9d3590556",
-      "targetHash": "9aad923dd27876198bf08775f2176e4c628ef2247e0a7487b8db8c91c014b18a",
-      "machineHash": "9aad923dd27876198bf08775f2176e4c628ef2247e0a7487b8db8c91c014b18a",
-      "machineText": "警示對話方塊會要求使用者確認無法復原的操作。它是強制回應式的，會忽略對話方塊外的點擊，並將焦點置於「取消」，因此按下 Enter 絕不會意外確認。",
+      "sourceHash": "c17488141b44f1d3c597aed5b2eb283d0bacefb356561e4dac1998ebd748c9c1",
+      "targetHash": "1848ece3a15725eac90c6bf29a1977e9952b23e4b610d0406a4f62caacfaab9f",
+      "machineHash": "1848ece3a15725eac90c6bf29a1977e9952b23e4b610d0406a4f62caacfaab9f",
+      "machineText": "警示對話方塊會要求使用者確認無法復原的操作。它是強制回應式對話方塊，會忽略外部的點擊；當 CancelID 指定其「取消」按鈕時，焦點會置於該按鈕，避免按下 Enter 時意外確認。",
       "status": "machine-translated",
       "sourcePreview": "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores c…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:57:05Z"
+      "updatedAt": "2026-12-22T09:25:24Z"
     },
     "fm-title": {
       "sourceHash": "247b86b1a288d080c9271da77473b716bd3129fd35cca0674f9816b9cecb4f61",

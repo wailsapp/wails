@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:33:05Z"
     },
     "b0021-text-01": {
-      "sourceHash": "8721589bc3326b0b3722f444e8ae83310c791b29794f61b66d507cb6d90bbb80",
-      "targetHash": "bf9235ccab768c3b798e8e619f47905e86953ca55b3a536c96a3802c68445886",
-      "machineHash": "bf9235ccab768c3b798e8e619f47905e86953ca55b3a536c96a3802c68445886",
-      "machineText": "Hinter Constructor öffnet sich ein Fenster namens „Preferences“, sodass Sie an Ihrer aktuellen Stelle weiterarbeiten können. Klicken Sie auf **App anzeigen**, um es nach vorn zu holen. Der erste Build dauert etwas länger. Lassen Sie die Anwendung für den Rest des Tutorials laufen. Wenn sich Ihr Code nicht kompilieren lässt, erscheint der Fehler in der Konsole. Eine Schaltfläche öffnet die Datei in der Code-Arbeitsumgebung von Constructor direkt an der betreffenden Zeile. Die Anwendung bleibt geöffnet und wird neu gebaut, sobald Sie den Fehler beheben. Durch Schließen des Fensters beenden Sie die Ausführung.",
+      "sourceHash": "3b7ca49899daf89b8b0651b9a018b85003a41c1257abfa8fb135354d350b27f7",
+      "targetHash": "0e07e74c780c5a5248b7df5d6261da8aa5773af0855ac194e969c62c54fd23bc",
+      "machineHash": "0e07e74c780c5a5248b7df5d6261da8aa5773af0855ac194e969c62c54fd23bc",
+      "machineText": "Ein Fenster mit dem Namen „Preferences“ wird hinter Constructor geöffnet, sodass Sie an Ihrer aktuellen Stelle weiterarbeiten können.\nWechseln Sie zu **Test** und klicken Sie auf **Show app**, um es in den Vordergrund zu holen. Der erste Build dauert etwas länger. Lassen Sie die Anwendung für den Rest des Tutorials geöffnet. Wenn Ihr Code nicht kompiliert, wird der Fehler in der Konsole zusammen mit einer Schaltfläche angezeigt, die die Datei in Constructors Code-Arbeitsbereich an der betreffenden Zeile öffnet. Die Anwendung bleibt geöffnet und wird neu gebaut, sobald Sie den Fehler beheben. Wenn Sie das Fenster schließen, wird die Ausführung beendet.",
       "status": "machine-translated",
-      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Press **Sho…",
+      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Switch to *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:05Z"
+      "updatedAt": "2026-12-22T09:24:53Z"
     },
     "b0022-heading-01": {
       "sourceHash": "dac7509c7be7fcf798652852e3b21a5c860ae4902c448e7c8df44b6dc9e7bbc9",

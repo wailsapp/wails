@@ -187,7 +187,7 @@ The usual fixes, in order:
 
 1. `go mod tidy`
 2. `cd frontend && npm install` (a missing `node_modules` is the most common cause)
-3. Update the CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. Update the CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. On Linux, check `wails3 doctor` for missing GTK/WebKit packages
 
 ### My bindings are missing or stale

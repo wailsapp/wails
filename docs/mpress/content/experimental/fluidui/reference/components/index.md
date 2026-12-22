@@ -113,8 +113,8 @@ all at once, make the [component gallery](/experimental/fluidui/components/).
 ![A calendar for October 2026 with month and year drop-downs and the days 12 to 16 highlighted as a range, above the line Pick a range](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [Time picker](/experimental/fluidui/reference/components/time-picker/)
-![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [Colour picker](/experimental/fluidui/reference/components/color-picker/)
 ![A colour picker with a purple saturation square, a hue slider and a hex field showing 7C3AED, above the line Accent #7C3AED](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

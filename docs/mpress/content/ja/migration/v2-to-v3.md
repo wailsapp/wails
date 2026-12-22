@@ -269,7 +269,7 @@ require (
 **更新後：**
 
 ```bash
-go get github.com/wailsapp/wails/v3@v3.0.0
+go get github.com/wailsapp/wails/v3@latest
 go mod tidy
 ```
 

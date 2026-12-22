@@ -1,6 +1,6 @@
 ---
 title: "동영상"
-description: "동영상은 플랫폼의 미디어 프레임워크를 통해 파일, 스트림 또는 YouTube 주소를 재생하고, 재생, 타임라인, 시간, 소리 및 전체 화면 컨트롤과 함께 해당 프레임을 창의 나머지 부분과 동일하게 GPU에서 그립니다."
+description: "비디오는 플랫폼의 미디어 프레임워크를 통해 파일, 스트림 또는 YouTube 주소를 재생하며, 재생, 타임라인, 시간 및 소리 컨트롤 아래에서 창의 나머지 부분과 함께 해당 프레임을 GPU로 렌더링합니다. 내장 플레이어는 macOS와 Linux용이며, Linux에서는 GStreamer가 필요합니다. Windows와 iOS에는 내장 플레이어가 없습니다. YouTube 주소를 사용하려면 yt-dlp가 필요합니다. 전체 화면 버튼은 기본 컨트롤에 포함되지 않으며, 작동하려면 Fullscreen 콜백이 필요합니다."
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

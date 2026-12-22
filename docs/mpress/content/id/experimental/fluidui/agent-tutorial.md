@@ -286,7 +286,8 @@ Constructor hanya mendengarkan di komputer ini dan hanya selama wizard atau komp
 - **Server menampilkan "Menunggu persetujuan".** Server ditambahkan dengan `--scope project`. Mulai `claude` dalam folder tersebut dan setujui, atau tambahkan lagi tanpa `--scope`.
 - **"berada di luar root MCP yang diizinkan".** `wails3 mcp` hanya berfungsi di dalam folder tempat agen dimulai. Mulai agen dalam folder yang berisi proyek-proyek tersebut.
 - **Alat aplikasi berhenti merespons.** Setiap penyimpanan akan memulai ulang aplikasi. Tunggu hingga `View automation` muncul dalam log, lalu coba lagi.
-- **Tidak ada gambar dalam mesin virtual.** `wails3 shot` tidak memerlukan GPU. Untuk `wails3 dev`, tetapkan `WAILS_FLUIDUI_SOFTWARE=1`.
+- **Tidak ada gambar di mesin virtual.** `wails3 shot` tidak memerlukan GPU. Untuk `wails3 dev` di Windows
+  atau Linux, tetapkan `WAILS_FLUIDUI_SOFTWARE=1`.
 - **Perintah Constructor menggunakan port selain 8766.** Port 8766 telah digunakan oleh proses lain, sehingga Constructor memilih port yang tersedia. Jalankan perintah yang ditampilkannya karena perintah tersebut menggunakan port yang benar.
 
 Semua alat dari dua server pertama tercantum dalam [Tangkapan layar dan agen AI](/experimental/fluidui/agents/), sedangkan alat view tercantum dalam [Bekerja dengan agen AI](/experimental/constructor/agents/).

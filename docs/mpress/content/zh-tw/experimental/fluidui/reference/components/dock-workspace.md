@@ -1,6 +1,6 @@
 ---
 title: "停駐工作區"
-description: "停駐工作區是一種 IDE 風格的面板配置，由分頁群組與分割區域組成。使用者可拖曳分頁，將其併入群組、分割、浮動或隱藏，並可儲存及還原版面配置。在應用程式中應使用 NewWorkspace：它會包裝 NewDockWorkspace 的版面配置模型，並使用外觀主題的框架將其掛載。"
+description: "停駐工作區是 IDE 風格的面板配置，由分頁群組和分割區域組成；使用者可拖曳分頁，將其合併、分割或設為浮動，也可關閉面板，並能儲存及還原版面配置。在應用程式中應使用 NewWorkspace：它封裝 NewDockWorkspace 的版面配置模型，並使用外觀主題的介面框架掛載該模型。"
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

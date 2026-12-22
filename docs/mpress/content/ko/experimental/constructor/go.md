@@ -166,14 +166,17 @@ Go에서 `value`를 설정하면 `selected`를 설정할 때와 마찬가지로 
 
 ### 애플리케이션 시작 시 데이터 불러오기
 
-페이지를 마우스 오른쪽 버튼으로 클릭하고 <strong>On load…</strong>를 선택하세요. 그러면 뷰의 타입에 메서드가 추가됩니다.
+페이지를 마우스 오른쪽 버튼으로 클릭하고 <strong>로드 시…</strong>를 선택하세요. 그러면 뷰의 타입에 빈 메서드가 추가됩니다.
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+다음과 같이 로드할 내용을 메서드에 작성하세요.
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`
 
 뷰가 처음 열릴 때 UI 스레드 밖에서 한 번 실행됩니다. 저장으로 뷰가 다시 로드되어도 재실행되지 않으며, 창을 닫았다가 다시 열어도 재실행되지 않습니다. `LoadView` 전에 `main.go`에서 실행할 수도 있으며, Settings는 이 방식으로 `preferences.Open()`를 호출합니다.
 

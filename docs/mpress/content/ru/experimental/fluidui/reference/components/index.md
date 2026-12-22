@@ -113,8 +113,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![Календарь за октябрь 2026 года с раскрывающимися списками месяца и года, в котором дни с 12 по 16 выделены как диапазон; ниже находится строка «Выберите диапазон»](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [Выбор времени](/experimental/fluidui/reference/components/time-picker/)
-![Поле времени со значением 07:30 и отдельными сегментами часов и минут; ниже находится строка «Будильник на 07:30»](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![Поле времени со значением 07:30 и отдельными сегментами часов и минут; ниже находится строка «Будильник на 07:30»](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![Поле времени со значением 07:30, расположенное над строкой «Будильник на 07:30»](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![Поле времени со значением 07:30, расположенное над строкой «Будильник на 07:30»](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [Выбор цвета](/experimental/fluidui/reference/components/color-picker/)
 ![Элемент выбора цвета с фиолетовым полем насыщенности, ползунком оттенка и полем шестнадцатеричного значения 7C3AED; ниже находится строка «Акцентный цвет #7C3AED»](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

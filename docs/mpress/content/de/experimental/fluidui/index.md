@@ -78,14 +78,9 @@ Wenn die Anwendung optional auch auf einem Smartphone oder Tablet laufen soll, b
 
 ### Rechner ohne GPU
 
-Views werden von der GPU gezeichnet. Führen Sie in einer virtuellen Maschine ohne GPU diesen Befehl in jedem verwendeten Terminal aus. Andernfalls verweigert die Anwendung den Start und nennt den Grund:
+Ansichten werden von der GPU gerendert. Führen Sie diesen Befehl in einer virtuellen Windows- oder Linux-Maschine ohne GPU in jedem verwendeten Terminal aus. Andernfalls verweigert die Anwendung den Start und nennt den Grund. macOS verfügt über keinen Software-Renderer und benötigt daher eine GPU.
 
 @tabs{sync-key="platform"}
-[macOS]
-```sh
-export WAILS_FLUIDUI_SOFTWARE=1
-```
-
 [Windows]
 In PowerShell:
 

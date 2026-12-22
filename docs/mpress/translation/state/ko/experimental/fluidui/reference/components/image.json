@@ -247,16 +247,16 @@
       "updatedAt": "2026-12-21T22:11:44Z"
     },
     "fm-description": {
-      "sourceHash": "d04d1cb04aa957f29f3b07ab0b4c57f47f7fcfba73a7e73c780e6bfeb4ee192e",
-      "targetHash": "d9ca9249f26e4b0e6365ba71fd415a3f360ddff9ffc39db0b285c42bf0f97e18",
-      "machineHash": "d9ca9249f26e4b0e6365ba71fd415a3f360ddff9ffc39db0b285c42bf0f97e18",
-      "machineText": "이미지는 메모리에 있는 비트맵이나 SVG를 표시하거나, 경로 또는 URL에서 백그라운드로 불러와 표시합니다. SVG는 크기에 관계없이 벡터로 그려지며 CSS 애니메이션을 한 번 재생합니다. Fit은 이미지를 상자에 채우는 방식을 선택하고, Radius는 모서리를 둥글게 만듭니다.",
+      "sourceHash": "2270997a8ad398ffbf1cc601acda32d5a5def09980e62d9167178722d995012b",
+      "targetHash": "612bc797e287402d92de2facbdc135208513187e63cc9b0065cc70d7ad6e9113",
+      "machineHash": "612bc797e287402d92de2facbdc135208513187e63cc9b0065cc70d7ad6e9113",
+      "machineText": "이미지는 메모리에 있는 비트맵 또는 SVG나 경로 또는 data:image URL에서 백그라운드로 불러온 비트맵 또는 SVG를 표시합니다. 기본적으로 작업 디렉터리 아래의 파일만 불러올 수 있으며 아무것도 다운로드하지 않습니다. UI.SetImageLoader를 사용하면 이 동작을 변경할 수 있습니다. SVG는 어떤 크기에서도 벡터로 그려지며 CSS 애니메이션은 한 번 재생됩니다. Fit은 이미지가 상자를 채우는 방식을 지정하고 Radius는 모서리를 둥글게 만듭니다.",
       "status": "machine-translated",
-      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or URL. An SV…",
+      "sourcePreview": "An image shows a bitmap or an SVG, from memory or loaded in the background from a path or a data:ima…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:11:44Z"
+      "updatedAt": "2026-12-22T09:25:59Z"
     },
     "fm-title": {
       "sourceHash": "1aa4cb0bcca76e92e30677e809bb3d4b5c066715ef4d558184e319496bcc5125",

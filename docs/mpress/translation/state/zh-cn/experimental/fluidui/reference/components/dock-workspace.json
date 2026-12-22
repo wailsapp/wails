@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:04:05Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "004ff98c72d81aaacc3d5066afce045558cc64d8f007de86dc7d034d51c87f08",
-      "machineHash": "004ff98c72d81aaacc3d5066afce045558cc64d8f007de86dc7d034d51c87f08",
-      "machineText": "停靠工作区是一种 IDE 风格的面板布局，由选项卡组和拆分区域组成。用户可以拖动选项卡，将其加入组、拆分、浮动或隐藏，并且可以保存和恢复布局。应用中应使用 NewWorkspace：它封装了 NewDockWorkspace 的布局模型，并使用皮肤的界面框架挂载该模型。",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "7203ddf32d168785445ce157e6bdcffbb45db7e807a706e9c4dbbe5b21d8a08e",
+      "machineHash": "7203ddf32d168785445ce157e6bdcffbb45db7e807a706e9c4dbbe5b21d8a08e",
+      "machineText": "停靠工作区是一种 IDE 风格的布局，通过选项卡组和拆分区域排列面板。用户可以拖动选项卡，将其合并、拆分或设为浮动状态，也可以关闭面板；布局还可保存和恢复。应用中应使用 NewWorkspace：它封装了 NewDockWorkspace 的布局模型，并使用皮肤的界面框架将其挂载。",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:04:05Z"
+      "updatedAt": "2026-12-22T09:25:46Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

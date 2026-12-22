@@ -40,7 +40,7 @@ La Console affiche leur sortie. À la fin, son en-tête indique « Compilé »
 
 @end
 
-Vos choix sont enregistrés dans `wails.yaml`, sous la forme `formats:` pour chaque système. Si l’outil requis par un paquet est absent, un bouton d’avertissement tel que **NSIS requis** remplace son interrupteur.
+Vos choix sont enregistrés dans `wails.yaml`, sous la forme de `formats:` pour chaque système. Si l’outil requis pour un paquet est absent, un bouton d’avertissement, tel que **Nécessite NSIS**, s’affiche à côté de son interrupteur.
 
 La section **Autres cibles**, plus bas, répertorie les autres systèmes et indique le nombre de paquets créés pour chacun. Sélectionnez-en un pour définir ce qu’il crée et, lorsque cet ordinateur le permet, effectuer son empaquetage depuis ici. **Outils** indique ce qui est nécessaire pour compiler pour un autre système, par exemple Docker ou Podman.
 
@@ -50,7 +50,7 @@ Activez **Signer** pour signer ce que Package crée afin que le résultat s’ou
 
 @tabs{sync-key="platform"}
 [macOS]
-Une **Identité de signature**, sous **Signature** dans les paramètres macOS. Sans identité, une application reçoit une signature ad hoc, valable uniquement sur ce Mac. Avec un **Profil de trousseau** provenant de `xcrun notarytool store-credentials`, ou une clé d’API App Store Connect accompagnée de son ID et de l’ID de son émetteur, Package la fait également notarier.
+Une **identité de signature**, dans la section **Signature** des paramètres macOS. Sans cette identité, une application est signée ad hoc, uniquement pour ce Mac. Avec un **profil de trousseau** provenant de `xcrun notarytool store-credentials`, ou avec une clé API App Store Connect, son ID et l’ID de son émetteur, Package la notarise également.
 
 [Windows]
 Un **Fichier de certificat** (`.pfx`) ou une **Empreinte de certificat**, sous **Signature** dans les paramètres Windows. Une empreinte nécessite SignTool. Le **Serveur d’horodatage** est `http://timestamp.digicert.com`, sauf si vous en définissez un autre.
@@ -108,7 +108,6 @@ ou « À jour » si rien n’a changé. Cliquez sur une étape terminée pour vo
 ayant échoué pour en connaître la cause dans la console. Faites glisser le pipeline pour vous y déplacer. Utilisez la molette de la souris, un geste de pincement ou
 Ctrl-défilement pour zoomer.
 
-Un projet créé avant Wake se compile avec un Taskfile. Son étape de déploiement fonctionne, mais certains
-paramètres sont grisés et la section Signature indique « Wake uniquement ». `wails3 migrate` le migre vers Wake.
+Un projet créé avant Wake est compilé à l’aide d’un Taskfile. Son étape Deploy fonctionne, mais certains paramètres sont grisés et Sign affiche « Wake uniquement ». `wails3 migrate` ne permet pas encore de migrer un tel projet. Pour le transférer vers Wake, créez donc un nouveau projet avec `wails3 init`, puis copiez-y vos `main.go`, `views/` et images, comme l’explique la section [Limites connues](/experimental/fluidui/what-to-expect/).
 
 Suite : [Paramètres et tutoriels](/experimental/constructor/settings/).

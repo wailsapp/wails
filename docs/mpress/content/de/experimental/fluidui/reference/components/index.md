@@ -113,8 +113,8 @@ auf einmal zu sehen, erstelle die [Komponentengalerie](/experimental/fluidui/com
 ![Ein Kalender für Oktober 2026 mit Dropdown-Menüs für Monat und Jahr sowie den als Bereich hervorgehobenen Tagen 12 bis 16, über der Zeile „Zeitraum auswählen“](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [Zeitauswahl](/experimental/fluidui/reference/components/time-picker/)
-![Ein Zeitfeld mit der Anzeige 07:30 und Segmenten für Stunden und Minuten, über der Zeile „Alarm um 07:30“](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![Ein Zeitfeld mit der Anzeige 07:30 und Segmenten für Stunden und Minuten, über der Zeile „Alarm um 07:30“](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![Ein Zeitfeld mit der Anzeige 07:30 über der Zeile „Wecker um 07:30“](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![Ein Zeitfeld mit der Anzeige 07:30 über der Zeile „Wecker um 07:30“](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [Farbauswahl](/experimental/fluidui/reference/components/color-picker/)
 ![Eine Farbauswahl mit einem violetten Sättigungsquadrat, einem Farbtonregler und einem Hexadezimalfeld mit dem Wert 7C3AED, über der Zeile „Akzentfarbe #7C3AED“](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

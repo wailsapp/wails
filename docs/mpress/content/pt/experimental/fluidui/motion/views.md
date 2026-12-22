@@ -155,10 +155,10 @@ home.view.json node card property motion.enter.opcity: unknown property; did you
 
 `wails3 edit list` mostra o que `motion` aceita, em `motion`: suas chaves, propriedades e predefinições, além das entradas e saídas comuns, curvas de aceleração, molas e efeitos. A ferramenta `wails_view_catalog` em `wails3 mcp` fornece as mesmas informações aos agentes, e `wails_view_check` faz a validação.
 
-A tela de desenho do Constructor mostra o nó em repouso, para que o movimento não atrapalhe a edição, e mantém a chave `motion` ao salvar. Seu Inspector contém uma seção Movimento em Estilo, com Entrada e Saída; a opção Reproduzir mostra ambas na tela de desenho sem alterar o arquivo. `wails3 shot` e `wails_view_shot` mostram onde o movimento termina. A redução de movimento funciona da mesma forma que [em Go](/experimental/fluidui/motion/#reduced-motion).
+A tela do Constructor mostra um nó em repouso, para que o movimento não atrapalhe a edição, e mantém a chave `motion` ao salvar. O Inspector inclui uma guia Motion, com Enter e Exit, e a opção Play mostra ambos na tela sem alterar o arquivo. `wails3 shot` e `wails_view_shot` mostram onde o movimento termina. A redução de movimento funciona da mesma forma que [em Go](/experimental/fluidui/motion/#reduced-motion).
 
 `wails3 edit eject` grava o movimento como Go, na forma de `WithMotion` e `WithAnimationPreset`, e um nó de páginas como `fluidui.Pages`, com os pares da cena escritos explicitamente. Os estados de transformação precisam de código Go que especifique o que muda; portanto, ele deixa um `TODO` que os nomeia.
 
-Alguns recursos só estão disponíveis em Go: movimento de texto, transições de varredura, filtros como `WithWipe`, variantes, arraste, linhas do tempo, partículas, vidro e shaders. Um nó `go-element` pode incluir qualquer um deles em uma view: consulte o guia de views no `AGENTS.md` do seu projeto.
+As views podem animar filtros como `blur` e `brightness` e têm um efeito `wipe`, descrito acima. Alguns recursos estão disponíveis apenas em Go: movimento de texto, `WithWipe`, variantes, arrastar, linhas do tempo, partículas, vidro e shaders. Um nó `go-element` pode inserir qualquer um deles em uma view: consulte o guia de views no `AGENTS.md` do seu projeto.
 
 Próximo: [Galeria de componentes](/experimental/fluidui/components/).

@@ -1,6 +1,6 @@
 ---
 title: "테이블"
-description: "테이블은 적은 수의 행을 정렬된 열에 배치합니다. 행에 맞게 커지며, 열 너비가 공간보다 넓으면 가로로 스크롤됩니다. 사용자가 정렬, 검색 또는 페이지 이동을 해야 한다면 데이터 테이블을 사용하세요."
+description: "테이블은 최대 1,000개의 소규모 행 집합을 정렬된 열에 배치합니다. 행 수에 맞게 커지며, 열 너비가 사용 가능한 공간보다 넓으면 가로로 스크롤됩니다. 사용자가 정렬, 검색 또는 페이지 이동을 해야 하거나 행이 더 많을 때는 데이터 테이블을 사용하세요."
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Warndialog"
-description: "Ein Warndialog fordert den Benutzer auf, etwas Unumkehrbares zu bestätigen. Er ist modal, ignoriert Klicks außerhalb des Dialogs und setzt den Fokus auf „Abbrechen“, damit die Eingabetaste nie versehentlich bestätigt."
+description: "Ein Warndialog fordert den Benutzer auf, eine nicht rückgängig zu machende Aktion zu bestätigen. Er ist modal, ignoriert Klicks außerhalb des Dialogs und setzt den Fokus auf seine Abbrechen-Schaltfläche, wenn CancelID diese bezeichnet, sodass die Eingabetaste die Aktion niemals versehentlich bestätigt."
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

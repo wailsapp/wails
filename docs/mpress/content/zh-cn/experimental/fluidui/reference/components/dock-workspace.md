@@ -1,6 +1,6 @@
 ---
 title: "停靠工作区"
-description: "停靠工作区是一种 IDE 风格的面板布局，由选项卡组和拆分区域组成。用户可以拖动选项卡，将其加入组、拆分、浮动或隐藏，并且可以保存和恢复布局。应用中应使用 NewWorkspace：它封装了 NewDockWorkspace 的布局模型，并使用皮肤的界面框架挂载该模型。"
+description: "停靠工作区是一种 IDE 风格的布局，通过选项卡组和拆分区域排列面板。用户可以拖动选项卡，将其合并、拆分或设为浮动状态，也可以关闭面板；布局还可保存和恢复。应用中应使用 NewWorkspace：它封装了 NewDockWorkspace 的布局模型，并使用皮肤的界面框架将其挂载。"
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

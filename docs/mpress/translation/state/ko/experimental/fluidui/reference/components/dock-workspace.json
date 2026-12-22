@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-21T22:07:42Z"
     },
     "fm-description": {
-      "sourceHash": "4a7047843444378d6f96be09046e59a887d63ccecd46c7c2b0c4fbdbeb410988",
-      "targetHash": "4631cff35c25428d188e992f932c3f54d34f6690a113ee8133e35a28369890d3",
-      "machineHash": "4631cff35c25428d188e992f932c3f54d34f6690a113ee8133e35a28369890d3",
-      "machineText": "도킹 워크스페이스는 탭 그룹과 분할 영역에 패널을 배치하는 IDE 스타일 레이아웃입니다. 사용자는 탭을 드래그하여 다른 그룹에 합치거나, 분할하거나, 플로팅하거나, 숨길 수 있으며 레이아웃을 저장하고 복원할 수 있습니다. 앱에서는 NewWorkspace를 사용하세요. NewWorkspace는 NewDockWorkspace의 레이아웃 모델을 래핑하고 스킨의 크롬과 함께 마운트합니다.",
+      "sourceHash": "5d977e6f20a2109dd85421dfca45144d1bc5bc682c323ec05e857fa98b72f09d",
+      "targetHash": "deff0d2a877ada6e3d5114887180bb7d16805045ada07aca861e29fe5e09e5bf",
+      "machineHash": "deff0d2a877ada6e3d5114887180bb7d16805045ada07aca861e29fe5e09e5bf",
+      "machineText": "도킹 워크스페이스는 탭 그룹과 분할 영역에 패널을 배치하는 IDE 스타일의 구성입니다. 사용자는 탭을 드래그하여 다른 그룹에 합치거나, 분할하거나, 플로팅 상태로 전환할 수 있고 패널을 닫을 수도 있으며, 레이아웃을 저장하고 복원할 수 있습니다. 앱에서는 NewWorkspace를 사용하세요. NewWorkspace는 NewDockWorkspace의 레이아웃 모델을 래핑하고 스킨의 크롬과 함께 마운트합니다.",
       "status": "machine-translated",
       "sourcePreview": "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:42Z"
+      "updatedAt": "2026-12-22T09:25:51Z"
     },
     "fm-title": {
       "sourceHash": "cd1f66ff6804df66403b27e0e8f354d19d23e015094c75e6bfc787358b90891d",

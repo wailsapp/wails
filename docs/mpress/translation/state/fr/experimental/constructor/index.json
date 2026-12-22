@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:33:16Z"
     },
     "b0021-text-01": {
-      "sourceHash": "8721589bc3326b0b3722f444e8ae83310c791b29794f61b66d507cb6d90bbb80",
-      "targetHash": "c69a2d5c030f02bc260446abaf90f40264db09b4b274bc55661f9c1fbb4457f0",
-      "machineHash": "c69a2d5c030f02bc260446abaf90f40264db09b4b274bc55661f9c1fbb4457f0",
-      "machineText": "Une fenêtre intitulée Préférences s’ouvre derrière Constructor, ce qui vous permet de rester dans votre espace de travail. Appuyez sur **Afficher l’application** pour la faire passer au premier plan. La première compilation prend un peu plus de temps. Laissez l’application s’exécuter pendant le reste du tutoriel. Si votre code ne se compile pas, l’erreur apparaît dans la Console avec un bouton qui ouvre le fichier à la ligne concernée dans l’espace de travail Code de Constructor. L’application reste ouverte et est recompilée dès que vous corrigez l’erreur. Fermer la fenêtre met fin à l’exécution.",
+      "sourceHash": "3b7ca49899daf89b8b0651b9a018b85003a41c1257abfa8fb135354d350b27f7",
+      "targetHash": "6ce6e57371e47c193c5dc4be3a0f91a5495bc1294f8ad094f5ab3afb7835e7be",
+      "machineHash": "6ce6e57371e47c193c5dc4be3a0f91a5495bc1294f8ad094f5ab3afb7835e7be",
+      "machineText": "Une fenêtre intitulée Préférences s’ouvre derrière Constructor, afin que vous restiez là où vous travaillez.\nPassez à **Test** et appuyez sur **Afficher l’application** pour la faire passer au premier plan. La première compilation prend un peu plus de temps. Laissez l’application\ns’exécuter pendant le reste du tutoriel. Si votre code ne se compile pas, l’erreur apparaît dans\nla console, accompagnée d’un bouton qui ouvre le fichier à la ligne concernée dans l’espace de travail Code de Constructor.\nL’application reste ouverte et est recompilée lorsque vous corrigez l’erreur. La fermeture de la fenêtre met fin à l’exécution.",
       "status": "machine-translated",
-      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Press **Sho…",
+      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Switch to *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:16Z"
+      "updatedAt": "2026-12-22T09:24:54Z"
     },
     "b0022-heading-01": {
       "sourceHash": "dac7509c7be7fcf798652852e3b21a5c860ae4902c448e7c8df44b6dc9e7bbc9",

@@ -25,14 +25,14 @@ Windows already builds without cgo and is unaffected.
 
 ## Before enabling it
 
-Use a CLI and framework version that both include this experiment. Updating only the CLI does not add the backend to an older framework dependency in your application's `go.mod`. To try the development version, run these commands from your application directory:
+Use v3.2.0 or later of both the CLI and the framework. Updating only the CLI does not add the backend to an older framework dependency in your application's `go.mod`. Run these commands from your application directory:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@master
-go get github.com/wailsapp/wails/v3@master
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+go get github.com/wailsapp/wails/v3@latest
 ```
 
-Both commands track the moving `master` branch. For reproducible builds, use the same tested commit for the CLI and framework. Follow the [installation guide](/getting-started/installation/) for the Go toolchain and CLI setup.
+The CLI and framework versions must match. Follow the [installation guide](/getting-started/installation/) for the Go toolchain and CLI setup.
 
 The experimental macOS and Linux backends support `amd64` and `arm64`. Cross-compilation creates an executable for the requested target; it does not run that executable on the build machine. Test it on the target operating system and architecture.
 

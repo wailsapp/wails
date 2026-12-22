@@ -1,6 +1,6 @@
 ---
 title: "テーブル"
-description: "テーブルは、少数の行を列に揃えて配置します。行数に合わせて拡張され、列の幅が表示領域を超えると横方向にスクロールします。ユーザーが並べ替え、検索、またはページ切り替えを行う必要がある場合は、データテーブルを使用してください。"
+description: "テーブルは、最大 1,000 の少数の行を、整列した列に配置します。行数に合わせて高さが増し、列の幅が表示領域を超える場合は横方向にスクロールします。ユーザーが並べ替え、検索、ページ切り替えを行う必要がある場合や、行数が多い場合は、データテーブルを使用してください。"
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

@@ -13,7 +13,7 @@ The setup wizard is new and primarily tested on Linux. If you encounter issues, 
 
 ```bash
 # 1. Install the Wails CLI
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 
 # 2. Run the setup wizard
 wails3 setup

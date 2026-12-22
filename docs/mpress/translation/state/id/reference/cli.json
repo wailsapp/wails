@@ -343,16 +343,16 @@
       "updatedAt": "2026-10-25T21:49:45Z"
     },
     "b0029-cell-01": {
-      "sourceHash": "6bdff68fb0d1f1bb1b58c2fd9d226a8e69b509552606b4658998550dcb63c0ce",
-      "targetHash": "fa331e8e38d6bc6068b0d50a21e508a40d29e649a1e280c747ebc889c3a5a4a9",
-      "machineHash": "fa331e8e38d6bc6068b0d50a21e508a40d29e649a1e280c747ebc889c3a5a4a9",
-      "machineText": "Sajikan dokumentasi di komputer ini dan buka di browser Anda.",
+      "sourceHash": "7364bc96934c1ec91298e77484ebe2e81cb6f9a004d87ac35cf0f3b7fe10bc88",
+      "targetHash": "7f096c37af49ff48fffb4753a62ca6915d598b477bbe3c29e1e5f6347ae5a75e",
+      "machineHash": "7f096c37af49ff48fffb4753a62ca6915d598b477bbe3c29e1e5f6347ae5a75e",
+      "machineText": "Buka situs web dokumentasi di browser Anda.",
       "status": "machine-translated",
-      "sourcePreview": "Serve the docs on this computer and open them in your browser.",
+      "sourcePreview": "Open the documentation website in your browser.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T23:36:06Z"
+      "updatedAt": "2026-12-22T09:27:31Z"
     },
     "b0030-cell-01": {
       "sourceHash": "15ed77ca682a041ccd5ec72a847ec5455995f016b49358c199b7aedb5f142e7e",

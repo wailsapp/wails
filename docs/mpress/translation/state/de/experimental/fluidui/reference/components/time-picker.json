@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:24:53Z"
     },
     "fm-description": {
-      "sourceHash": "38cde7782becd2928b9ed0046f618237e67dea853bbff445ac5342dbe7792621",
-      "targetHash": "d9d9cd746002e25d81899cede85f55647e5d36f334fae39d12a37d242ccb7033",
-      "machineHash": "d9d9cd746002e25d81899cede85f55647e5d36f334fae39d12a37d242ccb7033",
-      "machineText": "Eine Zeitauswahl bearbeitet eine Uhrzeit feldweise über die Pfeiltasten oder durch Texteingabe. Als Genauigkeit können Stunden, Minuten oder Sekunden festgelegt werden.",
+      "sourceHash": "a51b721229073f819189ea09b2f1d2e15525bce413ee7162ee1c2d30e55ceda4",
+      "targetHash": "a2ec3f536ae136e69096f8194b4de3163c92cedc523c5548a65a7fb654e94ee5",
+      "machineHash": "a2ec3f536ae136e69096f8194b4de3163c92cedc523c5548a65a7fb654e94ee5",
+      "machineText": "Eine Zeitauswahl bearbeitet eine Tageszeit in einem einzelnen Textfeld – durch Eingabe oder mit den Pfeiltasten nach oben und unten. Die Genauigkeit kann Stunden, Minuten oder Sekunden umfassen.",
       "status": "machine-translated",
-      "sourcePreview": "A time picker edits a time of day field by field, with the arrow keys or typing. Its precision can b…",
+      "sourcePreview": "A time picker edits a time of day in one text field, by typing or with the Up and Down arrow keys. I…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:24:53Z"
+      "updatedAt": "2026-12-22T09:26:31Z"
     },
     "fm-title": {
       "sourceHash": "f1da28ad2044d469fdb37ea6a146cf3ee8b15a6e22e812432b7c175cde60f6b5",
@@ -211,28 +211,28 @@
       "updatedAt": "2026-12-21T22:24:53Z"
     },
     "h0001-text-001": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "eb6b3918d49b35134f4d624b43658ba03ff0e49193ec74c525f9ad46b97bd7a5",
-      "machineHash": "eb6b3918d49b35134f4d624b43658ba03ff0e49193ec74c525f9ad46b97bd7a5",
-      "machineText": "Ein Zeitfeld mit 07:30 und seinen Stunden- und Minutensegmenten über der Zeile „Alarm um 07:30“",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "245e8b8cce960d68405187592404851db903ffa2421bb1b8246d9313eb60ed43",
+      "machineHash": "245e8b8cce960d68405187592404851db903ffa2421bb1b8246d9313eb60ed43",
+      "machineText": "Ein Zeitfeld mit 07:30 über der Zeile „Wecker um 07:30“",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:24:53Z"
+      "updatedAt": "2026-12-22T09:26:31Z"
     },
     "h0001-text-002": {
-      "sourceHash": "fabb6d5eb295abded7d0c7f9895c234cfae7450d53253c6add4e3aad1101cc28",
-      "targetHash": "eb6b3918d49b35134f4d624b43658ba03ff0e49193ec74c525f9ad46b97bd7a5",
-      "machineHash": "eb6b3918d49b35134f4d624b43658ba03ff0e49193ec74c525f9ad46b97bd7a5",
-      "machineText": "Ein Zeitfeld mit 07:30 und seinen Stunden- und Minutensegmenten über der Zeile „Alarm um 07:30“",
+      "sourceHash": "550cfafba0300738424768549da7a2340a46d59fb4cfa5b50dbe82fcce5618a4",
+      "targetHash": "245e8b8cce960d68405187592404851db903ffa2421bb1b8246d9313eb60ed43",
+      "machineHash": "245e8b8cce960d68405187592404851db903ffa2421bb1b8246d9313eb60ed43",
+      "machineText": "Ein Zeitfeld mit 07:30 über der Zeile „Wecker um 07:30“",
       "status": "machine-translated",
-      "sourcePreview": "A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30",
+      "sourcePreview": "A time field showing 07:30, above the line Alarm at 07:30",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:24:53Z"
+      "updatedAt": "2026-12-22T09:26:31Z"
     }
   }
 }

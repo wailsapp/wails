@@ -25,14 +25,14 @@ Windows는 이미 cgo 없이 빌드되므로 영향을 받지 않습니다.
 
 ## 활성화하기 전에
 
-이 실험 기능이 모두 포함된 CLI와 프레임워크 버전을 사용하세요. CLI만 업데이트해도 애플리케이션의 `go.mod`에 있는 이전 프레임워크 종속성에는 이 백엔드가 추가되지 않습니다. 개발 버전을 사용해 보려면 애플리케이션 디렉터리에서 다음 명령을 실행하세요.
+CLI와 프레임워크 모두 v3.2.0 이상 버전을 사용하세요. CLI만 업데이트해도 애플리케이션의 `go.mod`에 있는 이전 프레임워크 종속성에는 백엔드가 추가되지 않습니다. 애플리케이션 디렉터리에서 다음 명령을 실행하세요:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@master
-go get github.com/wailsapp/wails/v3@master
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+go get github.com/wailsapp/wails/v3@latest
 ```
 
-두 명령 모두 계속 변경되는 `master` 브랜치를 추적합니다. 재현 가능한 빌드를 위해 CLI와 프레임워크에 테스트를 마친 동일한 커밋을 사용하세요. Go 도구 체인과 CLI 설정은 [설치 가이드](/getting-started/installation/)를 따르세요.
+CLI와 프레임워크의 버전은 일치해야 합니다. Go 도구 체인 및 CLI 설정은 [설치 가이드](/getting-started/installation/)를 따르세요.
 
 실험적 macOS 및 Linux 백엔드는 `amd64` 및 `arm64`을 지원합니다. 크로스 컴파일은 요청한 대상용 실행 파일을 생성하며, 빌드 머신에서 해당 실행 파일을 실행하지는 않습니다. 대상 운영 체제와 아키텍처에서 테스트하세요.
 

@@ -111,8 +111,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![2026年 10 月的日历，带有月份和年份下拉菜单，并将12日至16日突出显示为一个范围；下方显示“选择范围”](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [时间选择器](/experimental/fluidui/reference/components/time-picker/)
-![一个显示07:30的时间字段，包含小时和分钟区段；下方显示“闹钟时间：07:30”](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![一个显示07:30的时间字段，包含小时和分钟区段；下方显示“闹钟时间：07:30”](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![一个显示07:30的时间字段，位于“Alarm at 07:30”文本上方](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![一个显示07:30的时间字段，位于“Alarm at 07:30”文本上方](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [颜色选择器](/experimental/fluidui/reference/components/color-picker/)
 ![一个颜色选择器，包含紫色饱和度方块、色相滑块，以及显示7C3AED 的十六进制字段；下方显示“强调色 #7C3AED”](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

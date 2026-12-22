@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-21T22:10:51Z"
     },
     "fm-description": {
-      "sourceHash": "14efa9026f625dc2efedb5f46d2d554c2a6cdaf5cbfdd708cb24e78d1dd8814f",
-      "targetHash": "e106dec7befc707dc6c8923c53e86f8172c098a321793335fef91ba439bcb3d2",
-      "machineHash": "e106dec7befc707dc6c8923c53e86f8172c098a321793335fef91ba439bcb3d2",
-      "machineText": "Pilihan native adalah menu tarik-turun bawaan platform yang digambar oleh sistem operasi. Gunakan saat tampilan sistem atau perilakunya pada perangkat sentuh penting.",
+      "sourceHash": "47c25390227cedcf06dd56053bd67fac9b06b0cc242a231b3529c8fbaaeb4e13",
+      "targetHash": "cce37bc138d324e54c869e94928352da50ccf3ee7766050f6c9a7a647c77046c",
+      "machineHash": "cce37bc138d324e54c869e94928352da50ccf3ee7766050f6c9a7a647c77046c",
+      "machineText": "Native select adalah daftar tarik-turun yang menerima daftar opsi biasa dan berperilaku seperti kontrol pemilihan platform. Menu ini dirender pada GPU bersama bagian jendela lainnya, bukan oleh sistem operasi.",
       "status": "machine-translated",
-      "sourcePreview": "A native select is the platform's own drop-down, drawn by the operating system. Use it where the sys…",
+      "sourcePreview": "A native select is a drop-down that takes a plain list of options and behaves like a platform select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:10:51Z"
+      "updatedAt": "2026-12-22T09:25:59Z"
     },
     "fm-title": {
       "sourceHash": "73e6f710a839bf58ea9ecc5b70f35e7f37145e325bb1745a5ae2162bfbee14ab",

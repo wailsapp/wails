@@ -1,6 +1,6 @@
 ---
 title: "Number input"
-description: "A number input edits a number with the keyboard, the arrow keys or a drag on its label. It can carry a unit, keywords such as auto, a step and limits."
+description: "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry a unit, keywords such as auto, a step and limits."
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

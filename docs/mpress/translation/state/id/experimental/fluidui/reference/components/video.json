@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:24:05Z"
     },
     "fm-description": {
-      "sourceHash": "94112664ea0641ab026cdd83299573dcb2219e38ffc957065401a7a405e31f3d",
-      "targetHash": "fd4298b34e7f4680efa2091379f84dcc8ed8b73f4f2ccf760769bddfc261d854",
-      "machineHash": "fd4298b34e7f4680efa2091379f84dcc8ed8b73f4f2ccf760769bddfc261d854",
-      "machineText": "Video memutar file, stream, atau alamat YouTube melalui framework media platform dan menggambar frame-nya pada GPU bersama bagian jendela lainnya, dengan kontrol untuk pemutaran, lini masa, waktu, suara, dan layar penuh.",
+      "sourceHash": "c32ddd30f3303068ec0cf01c1d778f49190219c5405bcd9f1393a5ab72390cf9",
+      "targetHash": "45ccfd5d47e019562efd5a811877a2e4b30cf6488d301f91385f0a7fbc558d60",
+      "machineHash": "45ccfd5d47e019562efd5a811877a2e4b30cf6488d301f91385f0a7fbc558d60",
+      "machineText": "Video memutar berkas, stream, atau alamat YouTube melalui kerangka kerja media platform dan menggambar frame-nya di GPU bersama bagian jendela lainnya, dengan kontrol untuk pemutaran, lini masa, waktu, dan suara. Pemutar bawaan tersedia untuk macOS dan Linux, yang memerlukan GStreamer; pemutar ini tidak tersedia di Windows maupun iOS. Alamat YouTube memerlukan yt-dlp. Tombol layar penuh bukan salah satu kontrol default dan memerlukan callback Fullscreen agar berfungsi.",
       "status": "machine-translated",
       "sourcePreview": "A video plays a file, a stream or a YouTube address through the platform's media framework and draws…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:24:05Z"
+      "updatedAt": "2026-12-22T09:26:33Z"
     },
     "fm-title": {
       "sourceHash": "d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",

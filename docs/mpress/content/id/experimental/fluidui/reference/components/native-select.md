@@ -1,6 +1,6 @@
 ---
 title: "Pilihan native"
-description: "Pilihan native adalah menu tarik-turun bawaan platform yang digambar oleh sistem operasi. Gunakan saat tampilan sistem atau perilakunya pada perangkat sentuh penting."
+description: "Native select adalah daftar tarik-turun yang menerima daftar opsi biasa dan berperilaku seperti kontrol pemilihan platform. Menu ini dirender pada GPU bersama bagian jendela lainnya, bukan oleh sistem operasi."
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

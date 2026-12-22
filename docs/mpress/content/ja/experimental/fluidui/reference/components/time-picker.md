@@ -1,13 +1,13 @@
 ---
 title: "時刻ピッカー"
-description: "時刻ピッカーでは、矢印キーまたは文字入力を使って、時刻をフィールドごとに編集できます。精度は時、分、秒のいずれかに設定できます。"
+description: "タイムピッカーでは、1つのテキストフィールドに時刻を入力するか、上矢印キーと下矢印キーを使って時刻を編集できます。精度は時、分、秒のいずれかに設定できます。"
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="時と分のセグメントで 07:30 を表示する時刻フィールド。その下に「アラーム時刻 07:30」と表示されています" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="時と分のセグメントで 07:30 を表示する時刻フィールド。その下に「アラーム時刻 07:30」と表示されています" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="07:30 と表示された時刻フィールド。その下の行に「アラーム時刻 07:30」と表示されています" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="07:30 と表示された時刻フィールド。その下の行に「アラーム時刻 07:30」と表示されています" width="302" height="137">
 </figure>
 
 ## 例

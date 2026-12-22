@@ -286,7 +286,7 @@ Constructor はこのコンピューター上でのみ、ウィザードまた�
 - **サーバーに「Pending approval」と表示される。** `--scope project` を指定して追加されています。そのフォルダーで `claude` を起動して承認するか、`--scope` を指定せずにもう一度追加してください。
 - **「is outside the allowed MCP root」と表示される。** `wails3 mcp` は、エージェントを起動したフォルダー内でのみ機能します。プロジェクトが格納されているフォルダーでエージェントを起動してください。
 - **アプリケーションのツールが応答しなくなる。** 保存するたびにアプリケーションが再起動します。ログに `View automation` と表示されるまで待ってから、もう一度試してください。
-- **仮想マシンで画像が表示されない。** `wails3 shot` には GPU は不要です。`wails3 dev` では、`WAILS_FLUIDUI_SOFTWARE=1` を設定してください。
+- **仮想マシンで画像が表示されない。** `wails3 shot` には GPU は不要です。Windows または Linux で `wails3 dev` を使用する場合は、`WAILS_FLUIDUI_SOFTWARE=1` を設定してください。
 - **Constructor のコマンドで 8766 以外のポートが指定されている。** 8766 がほかで使用されていたため、Constructor は空いているポートを使用しました。正しいポートが指定された、画面に表示されているコマンドを実行してください。
 
 最初の2つのサーバーの全ツールは [スクリーンショットと AI エージェント](/experimental/fluidui/agents/)に、ビューツールは [AI エージェントを利用する](/experimental/constructor/agents/)に一覧表示されています。

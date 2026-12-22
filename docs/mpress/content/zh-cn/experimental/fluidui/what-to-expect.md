@@ -43,7 +43,6 @@ FluidUI 是一项实验，其文件格式可能会发生变化。
 
 在原生项目改用 Wake 之前创建的项目包含`Taskfile.yml`和`build/config.yml`，并会继续使用它们构建：Build、Package、Run 和 Deploy 页面仍然都能正常工作，而且未经请求，不会迁移项目。这些文件不会自行更新，因此，如果某项任务的行为与本指南不同，请将这些文件与以前`wails3 init`中的对应文件进行比较。
 
-`wails3 migrate`目前还无法迁移这类项目：它会将原生 Taskfile 视为已自定义，并提示您保留该文件。若要手动迁移，请使用`wails3
-init`创建新项目，然后复制您的`main.go`、`views/`和图片，以及名称和版本。
+`wails3 migrate` 仅在设置了 `WAILS_EXP_USE_WAKE=1` 时才会出现，但目前还不能迁移此类项目：它会将原生 Taskfile 视为已自定义，并提示你保留该文件。要手动迁移，请使用 `wails3 init` 创建一个新项目，然后复制你的 `main.go`、`views/` 和图片，以及项目名称和版本。
 
 下一步：[背景](/experimental/fluidui/backgrounds/)。

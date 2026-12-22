@@ -1267,16 +1267,16 @@
       "updatedAt": "2026-12-21T21:42:38Z"
     },
     "b0109-text-01": {
-      "sourceHash": "289eea35524072dc6a636b04d69e4b29c6fc960ff7276d89e89b724b4cf4597e",
-      "targetHash": "0daf7993e18079d4295b587b800dae694b40b0ec5c54148ccb26ad369b2524fc",
-      "machineHash": "0daf7993e18079d4295b587b800dae694b40b0ec5c54148ccb26ad369b2524fc",
-      "machineText": "**虛擬機器中沒有圖片。**`wails3 shot`不需要 GPU。若要使用`wails3 dev`，請設定`WAILS_FLUIDUI_SOFTWARE=1`。",
+      "sourceHash": "2bd31298974c1776525293f337216e29e8d2d73ca4fadfcd6a7a6f1bbca2339f",
+      "targetHash": "456e64864fb2e1b4d0ccd173af84d68ef731768407113081a1ed22c4271c3f81",
+      "machineHash": "456e64864fb2e1b4d0ccd173af84d68ef731768407113081a1ed22c4271c3f81",
+      "machineText": "**虛擬機器中沒有畫面。** `wails3 shot`不需要 GPU。在 Windows 或 Linux 上使用`wails3 dev`時，請設定`WAILS_FLUIDUI_SOFTWARE=1`。",
       "status": "machine-translated",
-      "sourcePreview": "**No picture in a virtual machine.** `wails3 shot` needs no GPU. For `wails3 dev`, set `WAILS_FLUIDU…",
+      "sourcePreview": "**No picture in a virtual machine.** `wails3 shot` needs no GPU. For `wails3 dev` on Windows or Linu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:38Z"
+      "updatedAt": "2026-12-22T09:25:00Z"
     },
     "b0110-text-01": {
       "sourceHash": "63dd9dfe251fed91596c78e8a0548ba0d59543267a7b5cff05a35ebb13e0c68c",

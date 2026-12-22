@@ -1,6 +1,6 @@
 ---
 title: "Proporção de tela"
-description: "Uma caixa de proporção de tela mantém a altura proporcional à largura, para que um vídeo ou uma imagem preserve seu formato em qualquer tamanho. O elemento filho preenche a caixa."
+description: "Uma caixa de proporção mantém a altura proporcional à largura, para que um vídeo ou uma imagem preserve seu formato em qualquer tamanho. O elemento filho preenche a caixa se usar .Fill()."
 slug: "experimental/fluidui/reference/components/aspect-ratio"
 sourcePath: "experimental/fluidui/reference/components/aspect-ratio.md"
 ---

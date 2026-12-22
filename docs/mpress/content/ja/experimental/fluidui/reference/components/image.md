@@ -1,6 +1,6 @@
 ---
 title: "画像"
-description: "画像は、メモリ上のビットマップまたは SVG、あるいはパスや URL からバックグラウンドで読み込んだビットマップまたは SVG を表示します。SVG はどのサイズでもベクターとして描画され、CSS アニメーションは一度だけ再生されます。Fit はボックスをどのように満たすかを指定し、Radius は角を丸めます。"
+description: "画像には、メモリ上のビットマップまたは SVG、あるいはパスや data:image URL からバックグラウンドで読み込んだビットマップまたは SVG を表示できます。デフォルトでは作業ディレクトリ配下のファイルのみ読み込み可能で、ダウンロードは行われません。この動作は UI.SetImageLoader で変更できます。SVG はどのサイズでもベクターとして描画され、CSS アニメーションは一度だけ再生されます。Fit はボックス内での表示方法を選択し、Radius は角を丸めます。"
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -17,7 +17,7 @@ sourcePath: "experimental/fluidui/reference/components/image.md"
 ```go
 func imageExample() fluidui.Element {
 	// Any image.Image becomes a Bitmap. fluidui.LoadBitmap reads one from a file, and
-	// ImageProps.Source loads one in the background by path or URL.
+	// ImageProps.Source loads one in the background by path or data:image URL.
 	canvas := image.NewRGBA(image.Rect(0, 0, 320, 180))
 	for y := range 180 {
 		for x := range 320 {

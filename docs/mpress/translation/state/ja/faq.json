@@ -799,16 +799,16 @@
       "updatedAt": "2026-10-25T22:04:59Z"
     },
     "b0067-text-01": {
-      "sourceHash": "b3344baebf4648a337aebde7ecf30fc1e9cc5892d256c45c0f3257d900a50af7",
-      "targetHash": "43984e7b1d01eb60041b50f0ad39051619f4d61f5a0b8445f731c13dac684eec",
-      "machineHash": "43984e7b1d01eb60041b50f0ad39051619f4d61f5a0b8445f731c13dac684eec",
-      "machineText": "CLI を更新します：`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`",
+      "sourceHash": "50769bcc318ce6c0e47a318283a2bbb5bf9e404cf856c622ac042e8efb4244e9",
+      "targetHash": "51b0e51b71033c30f112e7804138eb35cf6c7d75801d190795ba710d7769bfcb",
+      "machineHash": "51b0e51b71033c30f112e7804138eb35cf6c7d75801d190795ba710d7769bfcb",
+      "machineText": "CLI を更新します：`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`",
       "status": "machine-translated",
-      "sourcePreview": "Update the CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`",
+      "sourcePreview": "Update the CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:04:59Z"
+      "updatedAt": "2026-12-22T09:27:38Z"
     },
     "b0068-text-01": {
       "sourceHash": "eb05e48d3f5df632a17f7186a4ed13ff8905bc836216e14c72aefbb15d3d7a78",

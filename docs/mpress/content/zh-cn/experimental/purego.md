@@ -25,14 +25,14 @@ Windows 构建本来就不使用 cgo，因此不受影响。
 
 ## 启用前的准备
 
-请使用均包含此实验性功能的 CLI 和框架版本。仅更新 CLI 不会将该后端添加到应用 `go.mod` 中较旧的框架依赖项。若要试用开发版本，请在应用目录中运行以下命令：
+CLI 和框架都应使用 v3.2.0 或更高版本。仅更新 CLI 并不会将该后端添加到应用程序 `go.mod` 中较旧的框架依赖项。请从应用程序目录运行以下命令：
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@master
-go get github.com/wailsapp/wails/v3@master
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+go get github.com/wailsapp/wails/v3@latest
 ```
 
-这两个命令都会跟踪不断变动的 `master` 分支。为确保构建可复现，请为 CLI 和框架使用同一个经过测试的提交。请按照 [安装指南](/getting-started/installation/)配置 Go 工具链和 CLI。
+CLI 与框架的版本必须匹配。请按照 [安装指南](/getting-started/installation/)配置 Go 工具链和 CLI。
 
 实验性的 macOS 和 Linux 后端支持 `amd64` 和 `arm64`。交叉编译会为指定目标创建可执行文件，但不会在构建机器上运行该文件。请在目标操作系统和体系结构上进行测试。
 

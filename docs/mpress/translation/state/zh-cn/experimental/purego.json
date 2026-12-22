@@ -127,28 +127,28 @@
       "updatedAt": "2026-12-22T09:03:41Z"
     },
     "b0010-text-01": {
-      "sourceHash": "631f1584eb7ddb8905bbd63c974ba46f27963318ccc232a8bbde9a8485a93364",
-      "targetHash": "ede35931393ece54c3304ae8841aafb04edd3d0577a693e1cf77bdd7e6d4c895",
-      "machineHash": "ede35931393ece54c3304ae8841aafb04edd3d0577a693e1cf77bdd7e6d4c895",
-      "machineText": "请使用均包含此实验性功能的 CLI 和框架版本。仅更新 CLI 不会将该后端添加到应用 `go.mod` 中较旧的框架依赖项。若要试用开发版本，请在应用目录中运行以下命令：",
+      "sourceHash": "9bdbc5517acdc6ddf138f1de8769c9ba9cf70913fe175828e0c3301bf3ebd629",
+      "targetHash": "d6eb2ca444791257e376af557d0357369ba3c9a9e6d994c01b0257ca57c94a2a",
+      "machineHash": "d6eb2ca444791257e376af557d0357369ba3c9a9e6d994c01b0257ca57c94a2a",
+      "machineText": "CLI 和框架都应使用 v3.2.0 或更高版本。仅更新 CLI 并不会将该后端添加到应用程序 `go.mod` 中较旧的框架依赖项。请从应用程序目录运行以下命令：",
       "status": "machine-translated",
-      "sourcePreview": "Use a CLI and framework version that both include this experiment. Updating only the CLI does not ad…",
+      "sourcePreview": "Use v3.2.0 or later of both the CLI and the framework. Updating only the CLI does not add the backen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:03:41Z"
+      "updatedAt": "2026-12-22T09:26:57Z"
     },
     "b0011-text-01": {
-      "sourceHash": "96da1a737968a20bdefbacc477bee84f42d564a9cb3b4cb250b9f8704fa61de4",
-      "targetHash": "6ec4cbf3fa6b44a49c7fcef891bc826bae590fb4c84dfd2cd8fc1051f7aeaf52",
-      "machineHash": "6ec4cbf3fa6b44a49c7fcef891bc826bae590fb4c84dfd2cd8fc1051f7aeaf52",
-      "machineText": "这两个命令都会跟踪不断变动的 `master` 分支。为确保构建可复现，请为 CLI 和框架使用同一个经过测试的提交。请按照 [安装指南](/getting-started/installation/)配置 Go 工具链和 CLI。",
+      "sourceHash": "b20a71f5c3c7f0d5c89bd7807712a8e866a6014ad619671444a2d6dcf45cd9e4",
+      "targetHash": "c34915a9fa51c74f207ef8dd8e7b79cba6eff7b77addffada07a3259c59d4478",
+      "machineHash": "c34915a9fa51c74f207ef8dd8e7b79cba6eff7b77addffada07a3259c59d4478",
+      "machineText": "CLI 与框架的版本必须匹配。请按照 [安装指南](/getting-started/installation/)配置 Go 工具链和 CLI。",
       "status": "machine-translated",
-      "sourcePreview": "Both commands track the moving `master` branch. For reproducible builds, use the same tested commit …",
+      "sourcePreview": "The CLI and framework versions must match. Follow the [installation guide](/getting-started/installa…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:03:41Z"
+      "updatedAt": "2026-12-22T09:26:57Z"
     },
     "b0012-text-01": {
       "sourceHash": "40e54739e4cf74ac3016cb2b2d673c1c7fae81339c81419846d6d20a7739c28a",

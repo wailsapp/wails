@@ -323,7 +323,7 @@ Constructor는 이 컴퓨터에서만, 마법사나 컴포넌트가 열려 있�
 - **서버에 "승인 대기 중"이라고 표시됩니다.** 서버가 `--scope project`을 사용해 추가되었습니다. 해당 폴더에서 `claude`을 시작해 승인하거나, `--scope` 없이 다시 추가하세요.
 - **"허용된 MCP 루트 외부에 있습니다".** `wails3 mcp`은 에이전트가 시작된 폴더 내에서만 작동합니다. 프로젝트가 들어 있는 폴더에서 에이전트를 시작하세요.
 - **애플리케이션 도구가 응답하지 않습니다.** 저장할 때마다 애플리케이션이 다시 시작됩니다. 로그에 `View automation`이 표시될 때까지 기다린 후 다시 시도하세요.
-- **가상 머신에서 이미지가 표시되지 않습니다.** `wails3 shot`에는 GPU가 필요하지 않습니다. `wails3 dev`의 경우 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요.
+- **가상 머신에서 화면이 표시되지 않습니다.** `wails3 shot`에는 GPU가 필요하지 않습니다. Windows 또는 Linux에서 `wails3 dev`을 사용하려면 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요.
 - **Constructor의 명령에 8766이 아닌 포트가 있습니다.** 다른 항목이 8766을 사용 중이어서 Constructor가 사용 가능한 포트를 선택한 것입니다. 올바른 포트가 포함된, Constructor에 표시되는 명령을 실행하세요.
 
 처음 두 서버의 모든 도구는 [스크린샷 및 AI 에이전트](/experimental/fluidui/agents/)에, 뷰 도구는 [AI 에이전트와 작업하기](/experimental/constructor/agents/)에 나열되어 있습니다.

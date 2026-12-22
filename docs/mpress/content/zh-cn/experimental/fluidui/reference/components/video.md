@@ -1,6 +1,6 @@
 ---
 title: "视频"
-description: "视频通过平台的媒体框架播放文件、流或 YouTube 地址，并与窗口的其余部分一起在 GPU 上绘制视频帧，同时提供播放、时间轴、时间、声音和全屏控制。"
+description: "视频组件通过平台的媒体框架播放文件、流或 YouTube 地址，并在 GPU 上将视频帧与窗口其余内容一起绘制，同时提供播放、时间轴、时间和声音控件。内置播放器适用于 macOS 和 Linux，在 Linux 上需要 GStreamer；Windows 和 iOS 不提供内置播放器。播放 YouTube 地址需要 yt-dlp。全屏按钮不属于默认控件，需要设置 Fullscreen 回调才能工作。"
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

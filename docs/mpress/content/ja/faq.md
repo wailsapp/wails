@@ -187,7 +187,7 @@ wails3 doctor
 
 1. `go mod tidy`
 2. `cd frontend && npm install`（`node_modules` がないことが最も一般的な原因です）
-3. CLI を更新します：`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. CLI を更新します：`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. Linux では、GTK/WebKit パッケージが不足していないか `wails3 doctor` で確認してください
 
 ### バインディングが見つからない、または古い

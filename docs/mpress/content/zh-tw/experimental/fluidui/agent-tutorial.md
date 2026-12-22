@@ -286,7 +286,7 @@ Constructor 只在這台電腦上監聽，而且僅在精靈或元件開啟時�
 - <strong>伺服器顯示「等待核准」。</strong>它是使用`--scope project`新增的。請在該資料夾中啟動`claude`並核准，或在不使用`--scope`的情況下重新新增。
 - **「位於允許的 MCP 根目錄之外」。**`wails3 mcp`只能在代理程式啟動時所在的資料夾內運作。請在包含這些專案的資料夾中啟動代理程式。
 - <strong>應用程式的工具停止回應。</strong>每次儲存都會重新啟動應用程式。請等到記錄中出現`View automation`，再重試。
-- **虛擬機器中沒有圖片。**`wails3 shot`不需要 GPU。若要使用`wails3 dev`，請設定`WAILS_FLUIDUI_SOFTWARE=1`。
+- **虛擬機器中沒有畫面。** `wails3 shot`不需要 GPU。在 Windows 或 Linux 上使用`wails3 dev`時，請設定`WAILS_FLUIDUI_SOFTWARE=1`。
 - <strong>Constructor 的命令使用的連接埠不是8766。</strong>已有其他程式占用8766，因此 Constructor 改用可用的連接埠。請執行它所顯示的命令，其中包含正確的連接埠。
 
 前兩個伺服器的所有工具都列在[螢幕擷取畫面與 AI 代理程式](/experimental/fluidui/agents/)中，而 view 工具則列在[與 AI 代理程式協作](/experimental/constructor/agents/)中。

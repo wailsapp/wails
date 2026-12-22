@@ -166,14 +166,16 @@ Go から `value` を設定すると、`selected` を設定した場合と同様
 
 ### アプリケーションの起動時にデータを読み込む
 
-ページを右クリックし、**On load…** を選択します。これにより、ビューの型にメソッドが追加されます。
+ページを右クリックし、<strong>読み込み時…</strong>を選択します。これにより、ビューの型に空のメソッドが追加されます。
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`など、読み込む内容をそのメソッドに実装します。
 
 このメソッドは、ビューを最初に開いたときに UI スレッド外で一度だけ実行されます。保存によってビューが再読み込みされても再実行されず、ウィンドウを閉じて再度開いた場合も実行されません。`LoadView` より前に `main.go` で実行することもできます。Settings はこの方法で `preferences.Open()` を呼び出します。
 

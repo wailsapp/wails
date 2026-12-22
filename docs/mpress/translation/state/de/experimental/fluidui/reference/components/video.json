@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:27:18Z"
     },
     "fm-description": {
-      "sourceHash": "94112664ea0641ab026cdd83299573dcb2219e38ffc957065401a7a405e31f3d",
-      "targetHash": "0b15d1e75a4f1ee7c919660908a5aa7e01f284373723c116e6494b12ee64521c",
-      "machineHash": "0b15d1e75a4f1ee7c919660908a5aa7e01f284373723c116e6494b12ee64521c",
-      "machineText": "Ein Video gibt über das Medienframework der Plattform eine Datei, einen Stream oder eine YouTube-Adresse wieder und rendert seine Frames zusammen mit dem restlichen Fenster auf der GPU. Bedienelemente steuern Wiedergabe, Zeitleiste, Zeit, Ton und Vollbildmodus.",
+      "sourceHash": "c32ddd30f3303068ec0cf01c1d778f49190219c5405bcd9f1393a5ab72390cf9",
+      "targetHash": "2e035566fde64cdc1fcdcf41b5b703422ded62a9154e4867be77b9adcf09b78b",
+      "machineHash": "2e035566fde64cdc1fcdcf41b5b703422ded62a9154e4867be77b9adcf09b78b",
+      "machineText": "Ein Video gibt über das Medienframework der Plattform eine Datei, einen Stream oder eine YouTube-Adresse wieder und rendert die Einzelbilder zusammen mit dem übrigen Fenster auf der GPU. Steuerelemente ermöglichen die Wiedergabe sowie die Bedienung von Zeitleiste, Zeit und Ton. Der integrierte Player ist für macOS und Linux verfügbar, wobei er unter Linux GStreamer benötigt; für Windows oder iOS ist keiner vorhanden. Eine YouTube-Adresse erfordert yt-dlp. Die Vollbildschaltfläche gehört nicht zu den standardmäßigen Steuerelementen und benötigt einen Fullscreen-Callback, damit sie funktioniert.",
       "status": "machine-translated",
       "sourcePreview": "A video plays a file, a stream or a YouTube address through the platform's media framework and draws…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:27:18Z"
+      "updatedAt": "2026-12-22T09:26:38Z"
     },
     "fm-title": {
       "sourceHash": "d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",

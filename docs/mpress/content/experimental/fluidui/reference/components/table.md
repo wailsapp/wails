@@ -1,6 +1,6 @@
 ---
 title: "Table"
-description: "A table lays out a small set of rows in aligned columns. It grows to fit its rows and scrolls sideways when the columns are wider than the space. Use a data table when the user needs to sort, search or page."
+description: "A table lays out a small set of rows, at most 1,000, in aligned columns. It grows to fit its rows and scrolls sideways when the columns are wider than the space. Use a data table when the user needs to sort, search or page, or when there are more rows."
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

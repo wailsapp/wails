@@ -1,6 +1,6 @@
 ---
 title: "警示對話方塊"
-description: "警示對話方塊會要求使用者確認無法復原的操作。它是強制回應式的，會忽略對話方塊外的點擊，並將焦點置於「取消」，因此按下 Enter 絕不會意外確認。"
+description: "警示對話方塊會要求使用者確認無法復原的操作。它是強制回應式對話方塊，會忽略外部的點擊；當 CancelID 指定其「取消」按鈕時，焦點會置於該按鈕，避免按下 Enter 時意外確認。"
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

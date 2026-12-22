@@ -1,6 +1,6 @@
 ---
 title: "Tabela"
-description: "Uma tabela organiza um pequeno conjunto de linhas em colunas alinhadas. Ela cresce para acomodar as linhas e rola horizontalmente quando as colunas são mais largas que o espaço disponível. Use uma tabela de dados quando o usuário precisar ordenar, pesquisar ou paginar."
+description: "Uma tabela organiza um pequeno conjunto de linhas, no máximo 1,000, em colunas alinhadas. Ela aumenta de tamanho para acomodar as linhas e permite rolagem horizontal quando as colunas são mais largas que o espaço disponível. Use uma tabela de dados quando o usuário precisar ordenar, pesquisar ou paginar os dados, ou quando houver mais linhas."
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

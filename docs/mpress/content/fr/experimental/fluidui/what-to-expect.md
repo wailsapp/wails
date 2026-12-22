@@ -43,7 +43,7 @@ FluidUI est une expérimentation, et ses formats de fichiers sont susceptibles d
 
 Un projet créé avant que les projets natifs n’utilisent Wake possède un `Taskfile.yml` et un `build/config.yml`, et continue à les utiliser pour la compilation : Build, Package, Run et la page Deploy fonctionnent toujours, et aucun projet n’est migré sans demande explicite. Ces fichiers ne se mettent pas à jour automatiquement ; si une tâche se comporte différemment de ce qui est décrit dans ce guide, comparez-les avec les versions antérieures de ceux de `wails3 init`.
 
-`wails3 migrate` ne permet pas encore de migrer un tel projet : il considère le Taskfile natif comme personnalisé et vous indique de le conserver. Pour effectuer la migration manuellement, créez un nouveau projet avec `wails3
-init`, puis copiez-y vos `main.go`, `views/` et images, ainsi que votre nom et votre version.
+`wails3 migrate`, qui n’est présent que lorsque `WAILS_EXP_USE_WAKE=1` est défini, ne permet pas encore de migrer un tel projet : il considère le Taskfile natif comme personnalisé et vous indique de le conserver.
+Pour effectuer la migration manuellement, créez un nouveau projet avec `wails3 init`, puis copiez-y vos `main.go`, `views/` et images, ainsi que votre nom et votre version.
 
 Suite : [Arrière-plans](/experimental/fluidui/backgrounds/).

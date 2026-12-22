@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:26:41Z"
     },
     "fm-description": {
-      "sourceHash": "94112664ea0641ab026cdd83299573dcb2219e38ffc957065401a7a405e31f3d",
-      "targetHash": "818ce193856d5eaa003e0051bf9b8353ae3ec27ad2765ad95586881e7b0364b7",
-      "machineHash": "818ce193856d5eaa003e0051bf9b8353ae3ec27ad2765ad95586881e7b0364b7",
-      "machineText": "视频通过平台的媒体框架播放文件、流或 YouTube 地址，并与窗口的其余部分一起在 GPU 上绘制视频帧，同时提供播放、时间轴、时间、声音和全屏控制。",
+      "sourceHash": "c32ddd30f3303068ec0cf01c1d778f49190219c5405bcd9f1393a5ab72390cf9",
+      "targetHash": "ef18d692da5c7f83914dd9827674d8be8cef4bba4344823990697882b9defa7f",
+      "machineHash": "ef18d692da5c7f83914dd9827674d8be8cef4bba4344823990697882b9defa7f",
+      "machineText": "视频组件通过平台的媒体框架播放文件、流或 YouTube 地址，并在 GPU 上将视频帧与窗口其余内容一起绘制，同时提供播放、时间轴、时间和声音控件。内置播放器适用于 macOS 和 Linux，在 Linux 上需要 GStreamer；Windows 和 iOS 不提供内置播放器。播放 YouTube 地址需要 yt-dlp。全屏按钮不属于默认控件，需要设置 Fullscreen 回调才能工作。",
       "status": "machine-translated",
       "sourcePreview": "A video plays a file, a stream or a YouTube address through the platform's media framework and draws…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:26:41Z"
+      "updatedAt": "2026-12-22T09:26:43Z"
     },
     "fm-title": {
       "sourceHash": "d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",

@@ -155,10 +155,10 @@ home.view.json node card property motion.enter.opcity: unknown property; did you
 
 `wails3 edit list` 會在 `motion` 下列印 `motion` 接受的內容：其鍵、屬性、預設、常用進場與退場效果、緩動、彈簧和特效。`wails3 mcp` 中的 `wails_view_catalog` 工具會向代理程式提供相同資訊，而 `wails_view_check` 會進行驗證。
 
-Constructor 的畫布會顯示靜止狀態的節點，因此動態效果不會妨礙編輯，且儲存時會保留 `motion` 鍵。其 Inspector 的 Style 下有一個 Motion 區段，其中包含 Enter 和 Exit；Play 可在不變更檔案的情況下，於畫布上顯示兩者。`wails3 shot` 和 `wails_view_shot` 會顯示動態效果的終點。減少動態效果的運作方式與[Go 中的方式](/experimental/fluidui/motion/#reduced-motion)相同。
+Constructor 的畫布會顯示靜止狀態的節點，因此動態效果不會妨礙編輯，且儲存時會保留 `motion` 鍵。其 Inspector 中有一個 Motion 分頁，包含 Enter 和 Exit；Play 則會在不變更檔案的情況下，於畫布上同時顯示兩者。`wails3 shot` 和 `wails_view_shot` 會顯示動態效果結束的位置。減少動態效果的運作方式與[Go 中的方式](/experimental/fluidui/motion/#reduced-motion)相同。
 
 `wails3 edit eject` 會將動態效果以 Go 寫成 `WithMotion` 和 `WithAnimationPreset`，並將頁面節點寫成 `fluidui.Pages`，其中會明確列出場景的配對。變形狀態需要以 Go 指定變更內容，因此它會留下列出這些狀態名稱的 `TODO`。
 
-有些功能只能在 Go 中使用：文字動態效果、擦除轉場、以 `WithWipe` 表示的濾鏡、變體、拖曳、時間軸、粒子、玻璃效果和著色器。`go-element` 節點可以將其中任何一項放入檢視；請參閱專案 `AGENTS.md` 中的檢視指南。
+檢視可以為 `blur` 和 `brightness` 等濾鏡加上動畫，也支援上述的 `wipe` 效果。有些功能僅在 Go 中提供：文字動態效果、`WithWipe`、變體、拖曳、時間軸、粒子、玻璃和著色器。`go-element` 節點可以將其中任何一項放入檢視中：請參閱專案 `AGENTS.md` 中的檢視指南。
 
 下一步：[元件庫](/experimental/fluidui/components/)。

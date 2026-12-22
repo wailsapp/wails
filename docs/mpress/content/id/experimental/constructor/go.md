@@ -166,14 +166,17 @@ Mengatur `value` dari Go memindahkan tanda, sebagaimana ketika mengatur `selecte
 
 ### Muat data saat aplikasi dimulai
 
-Klik kanan halaman lalu pilih **Saat dimuat…**. Tindakan ini menambahkan metode ke tipe tampilan Anda:
+Klik kanan halaman, lalu pilih **Saat dimuat…**. Tindakan ini menambahkan metode kosong ke tipe tampilan Anda:
 
 ```go
-func (m *Home) Load() error {
-	m.Notes.Set([]Note{{ID: "1", Title: "First note"}, {ID: "2", Title: "Second note"}})
+// Load is an action home.view.json can call.
+func (h *Home) Load() error {
 	return nil
 }
 ```
+
+Isi metode tersebut dengan hal yang perlu dimuat, misalnya
+`h.Notes.Set([]Note{{ID: "1", Title: "First note"}})`.
 
 Metode ini berjalan satu kali, di luar thread UI, ketika tampilan pertama kali dibuka. Penyimpanan yang memuat ulang tampilan tidak menjalankannya lagi; begitu pula jendela yang ditutup lalu dibuka kembali. Anda juga dapat melakukannya dalam `main.go` sebelum `LoadView`, seperti cara Settings memanggil `preferences.Open()`.
 

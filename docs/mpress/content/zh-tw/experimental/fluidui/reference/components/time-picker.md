@@ -1,13 +1,13 @@
 ---
 title: "時間選擇器"
-description: "時間選擇器可使用方向鍵或輸入，逐欄位編輯一天中的時間。其精度可設為小時、分鐘或秒。"
+description: "時間選擇器可讓使用者在單一文字欄位中透過輸入或使用向上鍵與向下鍵編輯一天中的時間。其精確度可設定為小時、分鐘或秒。"
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="時間欄位顯示07:30及其小時和分鐘區段，上方一行為「鬧鐘設於07:30」" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="時間欄位顯示07:30及其小時和分鐘區段，上方一行為「鬧鐘設於07:30」" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="顯示07:30的時間欄位，位於「鬧鐘時間：07:30」這一行上方" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="顯示07:30的時間欄位，位於「鬧鐘時間：07:30」這一行上方" width="302" height="137">
 </figure>
 
 ## 範例

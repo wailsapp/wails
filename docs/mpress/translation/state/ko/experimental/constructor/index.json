@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:33:27Z"
     },
     "b0021-text-01": {
-      "sourceHash": "8721589bc3326b0b3722f444e8ae83310c791b29794f61b66d507cb6d90bbb80",
-      "targetHash": "dcf7d5da15467421adaa158fadd4437562c764214d896c162e2f5e821101c069",
-      "machineHash": "dcf7d5da15467421adaa158fadd4437562c764214d896c162e2f5e821101c069",
-      "machineText": "작업하던 위치를 그대로 유지할 수 있도록 Preferences라는 창이 Constructor 뒤에서 열립니다. 이 창을 앞으로 가져오려면 **앱 표시**를 누르십시오. 첫 빌드에는 시간이 조금 더 걸립니다. 튜토리얼의 나머지 과정 동안 계속 실행해 두십시오. 코드가 컴파일되지 않으면 Constructor의 Code 작업 공간에서 해당 줄의 파일을 여는 버튼과 함께 Console에 오류가 표시됩니다. 애플리케이션은 열린 상태로 유지되며, 오류를 수정하면 다시 빌드됩니다. 창을 닫으면 실행이 종료됩니다.",
+      "sourceHash": "3b7ca49899daf89b8b0651b9a018b85003a41c1257abfa8fb135354d350b27f7",
+      "targetHash": "d4669749ec992d2f22d89a3ed7882aba16bcf27e48046e1325b9f3e765028357",
+      "machineHash": "d4669749ec992d2f22d89a3ed7882aba16bcf27e48046e1325b9f3e765028357",
+      "machineText": "Preferences라는 창이 Constructor 뒤에 열리므로 작업하던 위치를 그대로 유지할 수 있습니다.\n**Test**로 전환한 후 **Show app**을 눌러 창을 앞으로 가져오세요. 첫 빌드에는 시간이 조금 더 걸립니다. 튜토리얼의 나머지 단계를 진행하는 동안 애플리케이션을 계속 실행해 두세요. 코드가 컴파일되지 않으면 Console에 오류가 표시되며, 함께 표시되는 버튼을 누르면 Constructor의 Code 작업 공간에서 해당 파일의 오류가 발생한 줄이 열립니다. 애플리케이션은 열린 상태로 유지되며, 오류를 수정하면 다시 빌드됩니다. 창을 닫으면 실행이 종료됩니다.",
       "status": "machine-translated",
-      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Press **Sho…",
+      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Switch to *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:27Z"
+      "updatedAt": "2026-12-22T09:24:55Z"
     },
     "b0022-heading-01": {
       "sourceHash": "dac7509c7be7fcf798652852e3b21a5c860ae4902c448e7c8df44b6dc9e7bbc9",

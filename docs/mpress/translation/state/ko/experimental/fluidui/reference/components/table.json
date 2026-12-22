@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:28:33Z"
     },
     "fm-description": {
-      "sourceHash": "2d4c8d581c68d7fcf853fda9338c25b8b8c38a1902a0c5129dfc506a8895d9d7",
-      "targetHash": "4c2876a7288e8009a9ca0e9caa325863bda2cba02f70eab73028c8526dcce132",
-      "machineHash": "4c2876a7288e8009a9ca0e9caa325863bda2cba02f70eab73028c8526dcce132",
-      "machineText": "테이블은 적은 수의 행을 정렬된 열에 배치합니다. 행에 맞게 커지며, 열 너비가 공간보다 넓으면 가로로 스크롤됩니다. 사용자가 정렬, 검색 또는 페이지 이동을 해야 한다면 데이터 테이블을 사용하세요.",
+      "sourceHash": "20f81bf56e41b310575eec90c1af96a57aa7b598c34884ac157a80b6f75d05a3",
+      "targetHash": "d5bbf2403a61c15f11be477352894fe8a44123ccbcd65b8412220f96d222ffb4",
+      "machineHash": "d5bbf2403a61c15f11be477352894fe8a44123ccbcd65b8412220f96d222ffb4",
+      "machineText": "테이블은 최대 1,000개의 소규모 행 집합을 정렬된 열에 배치합니다. 행 수에 맞게 커지며, 열 너비가 사용 가능한 공간보다 넓으면 가로로 스크롤됩니다. 사용자가 정렬, 검색 또는 페이지 이동을 해야 하거나 행이 더 많을 때는 데이터 테이블을 사용하세요.",
       "status": "machine-translated",
-      "sourcePreview": "A table lays out a small set of rows in aligned columns. It grows to fit its rows and scrolls sidewa…",
+      "sourcePreview": "A table lays out a small set of rows, at most 1,000, in aligned columns. It grows to fit its rows an…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:33Z"
+      "updatedAt": "2026-12-22T09:26:40Z"
     },
     "fm-title": {
       "sourceHash": "16d1c9050a0b32e83764a81d801a880773abedfd7f8b0b08a1cd87ca0e404f12",

@@ -40,7 +40,7 @@ Die Konsole zeigt die Ausgabe an. Nach Abschluss steht in ihrer Überschrift „
 
 @end
 
-Deine Auswahl wird unter jedem System als `formats:` in `wails.yaml` gespeichert. Fehlt das Werkzeug für ein Paket, wird statt des Schalters eine Warnschaltfläche wie **NSIS erforderlich** angezeigt.
+Ihre Auswahl wird in `wails.yaml` als `formats:` unter dem jeweiligen System gespeichert. Fehlt das Tool für ein Paket, wird neben dessen Schalter eine Warnschaltfläche wie **Benötigt NSIS** angezeigt.
 
 **Andere Zielsysteme** darunter führt die übrigen Systeme mit der jeweiligen Anzahl erzeugter Pakete auf. Wähle ein System aus, um festzulegen, was dafür erzeugt wird, und um es von hier aus zu paketieren, sofern dieser Computer dazu in der Lage ist. Unter **Werkzeuge** steht, was zum Erstellen für ein anderes System benötigt wird, etwa Docker oder Podman.
 
@@ -50,7 +50,7 @@ Aktiviere **Signieren**, um die von „Paketieren“ erzeugten Ergebnisse zu sig
 
 @tabs{sync-key="platform"}
 [macOS]
-Eine **Signierungsidentität** unter **Signierung** in den macOS-Einstellungen. Ohne eine solche Identität wird eine Anwendung ad hoc und nur für diesen Mac signiert. Mit einem **Schlüsselbundprofil** aus `xcrun notarytool store-credentials` oder mit einem App-Store-Connect-API-Schlüssel samt dessen ID und Aussteller-ID wird sie von „Paketieren“ zusätzlich notarisiert.
+In den macOS-Einstellungen unter **Signierung** können Sie eine **Signierungsidentität** angeben. Ohne diese wird eine Anwendung ad hoc und nur für diesen Mac signiert. Mit einem **Schlüsselbundprofil** aus `xcrun notarytool store-credentials` oder mit einem App Store Connect API-Schlüssel samt dessen ID und Aussteller-ID notarisiert Package die Anwendung ebenfalls.
 
 [Windows]
 Eine **Zertifikatsdatei** (`.pfx`) oder ein **Zertifikatfingerabdruck** unter **Signierung** in den Windows-Einstellungen. Für einen Fingerabdruck ist SignTool erforderlich. Als **Zeitstempelserver** wird `http://timestamp.digicert.com` verwendet, sofern du keinen anderen festlegst.
@@ -95,6 +95,6 @@ Die Registerkarte **Werkzeuge** zeigt, was auf diesem Computer installiert ist. 
 
 Die **Pipeline** visualisiert vor der Ausführung die Schritte für Build und Paketerstellung anhand des Plans von [Wake](/experimental/wake/), dem Build-System: die Ansichten, die Symbole, die Kompilierung, die Signierung und jedes Paket. Während der Ausführung leuchtet jeder Schritt auf und zeigt anschließend seine Dauer an oder „Aktuell“, wenn sich nichts geändert hat. Klicken Sie auf einen abgeschlossenen Schritt, um dessen Ausgaben anzuzeigen, oder auf einen fehlgeschlagenen Schritt, um den Grund in der Konsole zu sehen. Ziehen Sie, um sich in der Ansicht zu bewegen. Mit dem Mausrad, einer Aufzieh- oder Zuziehbewegung oder Strg+Scrollen zoomen Sie.
 
-Ein vor Wake erstelltes Projekt verwendet zum Bauen ein Taskfile. Seine Deploy-Phase funktioniert, einige Einstellungen sind jedoch abgeblendet, und bei Sign steht „Nur Wake“. `wails3 migrate` migriert das Projekt zu Wake.
+Ein vor Wake erstelltes Projekt wird mit einem Taskfile gebaut. Seine Deploy-Phase funktioniert, einige Einstellungen sind jedoch abgeblendet, und unter Sign steht „Nur Wake“. `wails3 migrate` kann ein solches Projekt noch nicht migrieren. Um es auf Wake umzustellen, erstellen Sie daher mit `wails3 init` ein neues Projekt und kopieren Sie Ihre `main.go`, `views/` und Bilder hinein, wie unter [Bekannte Einschränkungen](/experimental/fluidui/what-to-expect/) beschrieben.
 
 Weiter: [Einstellungen und Tutorials](/experimental/constructor/settings/).

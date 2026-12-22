@@ -72,7 +72,11 @@ Pilih **Pengaturan**, beri nama proyek `prefs`, lalu tekan **Buat proyek**. Sebe
 
 Anda tidak memerlukan terminal untuk menjalankannya. Tekan **Jalankan** pada bilah alat Constructor.
 
-Jendela bernama Preferences terbuka di belakang Constructor sehingga Anda tetap berada di tempat kerja. Tekan **Tampilkan aplikasi** untuk membawanya ke depan. Build pertama memerlukan waktu sedikit lebih lama. Biarkan aplikasi tetap berjalan selama sisa tutorial. Jika kode Anda gagal dikompilasi, galat akan muncul di Konsol beserta tombol yang membuka file pada baris tersebut di ruang kerja Kode Constructor. Aplikasi tetap terbuka dan akan di-build ulang setelah Anda memperbaikinya. Menutup jendela akan mengakhiri proses yang berjalan.
+Jendela bernama Preferences terbuka di belakang Constructor, sehingga Anda tetap berada di tempat Anda bekerja.
+Beralihlah ke **Test** lalu tekan **Show app** untuk membawanya ke depan. Build pertama memerlukan waktu sedikit lebih lama. Biarkan aplikasi
+tetap berjalan selama sisa tutorial ini. Jika kode Anda tidak dapat dikompilasi, galat akan muncul di
+Console beserta tombol yang membuka berkas pada baris tersebut di ruang kerja Code milik Constructor,
+aplikasi tetap terbuka, dan build ulang dilakukan setelah Anda memperbaikinya. Menutup jendela akan mengakhiri proses yang sedang berjalan.
 
 ### Posisi dan ukuran jendela
 

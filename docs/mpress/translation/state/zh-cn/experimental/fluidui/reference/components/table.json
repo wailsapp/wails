@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:22:06Z"
     },
     "fm-description": {
-      "sourceHash": "2d4c8d581c68d7fcf853fda9338c25b8b8c38a1902a0c5129dfc506a8895d9d7",
-      "targetHash": "8cb2ad7a79052f8ebe80bdf3bf9d521ccb3efbb1e7c167e759dd324a10f47cbf",
-      "machineHash": "8cb2ad7a79052f8ebe80bdf3bf9d521ccb3efbb1e7c167e759dd324a10f47cbf",
-      "machineText": "表格以对齐的列排列少量行。它会随行数自然增长；当各列的总宽度超过可用空间时，可横向滚动。如果用户需要排序、搜索或分页，请使用数据表格。",
+      "sourceHash": "20f81bf56e41b310575eec90c1af96a57aa7b598c34884ac157a80b6f75d05a3",
+      "targetHash": "f2052a49e2ce280fed9aa1c79698978b6f9b2a79e52967bc2118181aceb4e469",
+      "machineHash": "f2052a49e2ce280fed9aa1c79698978b6f9b2a79e52967bc2118181aceb4e469",
+      "machineText": "表格以对齐的列呈现少量数据行，最多为1,000行。它会随数据行增多而扩展；当各列的总宽度超过可用空间时，可以横向滚动。当用户需要排序、搜索或分页，或者数据行较多时，请使用数据表格。",
       "status": "machine-translated",
-      "sourcePreview": "A table lays out a small set of rows in aligned columns. It grows to fit its rows and scrolls sidewa…",
+      "sourcePreview": "A table lays out a small set of rows, at most 1,000, in aligned columns. It grows to fit its rows an…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:22:06Z"
+      "updatedAt": "2026-12-22T09:26:29Z"
     },
     "fm-title": {
       "sourceHash": "16d1c9050a0b32e83764a81d801a880773abedfd7f8b0b08a1cd87ca0e404f12",

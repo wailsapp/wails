@@ -250,13 +250,16 @@
       "adoptedFrom": "working-tree"
     },
     "b0028-heading-01": {
-      "sourceHash": "a1f86a8e3ef95b48b9cce313315caa67e1059fc72591156a44e9150267282079",
-      "targetHash": "be61f495ef88ddff67c4f405ef734a851cc079447e57b6ebf377e47c39566d5b",
-      "status": "adopted",
-      "sourcePreview": "![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/asse…",
-      "provider": "adopted",
-      "updatedAt": "2026-12-21T23:27:03Z",
-      "adoptedFrom": "working-tree"
+      "sourceHash": "a212c754a52c971be0eff34ca2df3679f4e94c207ea2dac80dc32c235a7d43f3",
+      "targetHash": "6cd3630cab5ec5aef842663101e5473d4473ca3a2e2064a9ebd42ab915eaee4f",
+      "machineHash": "6cd3630cab5ec5aef842663101e5473d4473ca3a2e2064a9ebd42ab915eaee4f",
+      "machineText": "![時刻 07:30 を表示する時刻入力フィールド。「アラーム時刻 07:30」という行の上に配置](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![時刻 07:30 を表示する時刻入力フィールド。「アラーム時刻 07:30」という行の上に配置](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
+      "status": "machine-translated",
+      "sourcePreview": "![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-d…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:26:06Z"
     },
     "b0029-text-01": {
       "sourceHash": "9b37efb3b47b9959a3c9035e96364a69d80190bbdae68a251af7c9a3ce1aa5d0",

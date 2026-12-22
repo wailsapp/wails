@@ -1,6 +1,6 @@
 ---
 title: "ドックワークスペース"
-description: "ドックワークスペースは、タブグループと分割領域にパネルを配置する IDE 形式のワークスペースです。ユーザーはタブをドラッグして、グループへの結合、分割、フローティング、非表示を行うことができ、レイアウトの保存と復元も可能です。アプリでは NewWorkspace を使用します。これは NewDockWorkspace のレイアウトモデルをラップし、スキンのクロームとともにマウントします。"
+description: "ドックワークスペースは、パネルをタブグループや分割領域に配置する IDE 形式のレイアウトです。ユーザーはタブをドラッグして結合、分割、またはフローティング表示にでき、パネルを閉じることもできます。また、レイアウトの保存と復元が可能です。アプリでは NewWorkspace を使用します。これは NewDockWorkspace のレイアウトモデルをラップし、スキンのクロームを適用してマウントします。"
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:19:35Z"
     },
     "fm-description": {
-      "sourceHash": "2d4c8d581c68d7fcf853fda9338c25b8b8c38a1902a0c5129dfc506a8895d9d7",
-      "targetHash": "0ddac8a729a7d532ff121bfeff5842a4013ba836de7cad679c7ebd64541a6352",
-      "machineHash": "0ddac8a729a7d532ff121bfeff5842a4013ba836de7cad679c7ebd64541a6352",
-      "machineText": "Tabel menata sekumpulan kecil baris dalam kolom yang sejajar. Ukurannya bertambah agar sesuai dengan baris-barisnya dan dapat digulir secara horizontal jika kolom lebih lebar daripada ruang yang tersedia. Gunakan tabel data jika pengguna perlu mengurutkan, mencari, atau menelusuri halaman.",
+      "sourceHash": "20f81bf56e41b310575eec90c1af96a57aa7b598c34884ac157a80b6f75d05a3",
+      "targetHash": "9ca99358e97d526260a32afeb917aecaf589aa2b0e12662faecbfa2575db87ad",
+      "machineHash": "9ca99358e97d526260a32afeb917aecaf589aa2b0e12662faecbfa2575db87ad",
+      "machineText": "Tabel menyusun sekumpulan kecil baris, paling banyak 1,000, dalam kolom yang sejajar. Tinggi tabel bertambah agar sesuai dengan jumlah barisnya dan dapat digulir ke samping ketika kolom lebih lebar daripada ruang yang tersedia. Gunakan tabel data ketika pengguna perlu mengurutkan, mencari, atau membagi data ke dalam beberapa halaman, atau ketika jumlah baris lebih banyak.",
       "status": "machine-translated",
-      "sourcePreview": "A table lays out a small set of rows in aligned columns. It grows to fit its rows and scrolls sidewa…",
+      "sourcePreview": "A table lays out a small set of rows, at most 1,000, in aligned columns. It grows to fit its rows an…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:19:35Z"
+      "updatedAt": "2026-12-22T09:26:13Z"
     },
     "fm-title": {
       "sourceHash": "16d1c9050a0b32e83764a81d801a880773abedfd7f8b0b08a1cd87ca0e404f12",

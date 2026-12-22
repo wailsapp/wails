@@ -1,13 +1,13 @@
 ---
 title: "Seletor de horário"
-description: "Um seletor de horário edita a hora do dia campo por campo, usando as teclas de seta ou a digitação. Sua precisão pode ser de horas, minutos ou segundos."
+description: "Um seletor de horário permite editar um horário do dia em um único campo de texto, digitando ou usando as teclas de seta para cima e para baixo. Sua precisão pode ser de horas, minutos ou segundos."
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Um campo de horário exibindo 07:30 com seus segmentos de hora e minuto, acima da linha Alarme às 07:30" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Um campo de horário exibindo 07:30 com seus segmentos de hora e minuto, acima da linha Alarme às 07:30" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Um campo de horário exibindo 07:30, acima da linha Alarme às 07:30" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Um campo de horário exibindo 07:30, acima da linha Alarme às 07:30" width="302" height="137">
 </figure>
 
 ## Exemplo

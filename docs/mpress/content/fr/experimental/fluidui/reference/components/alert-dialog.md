@@ -1,6 +1,6 @@
 ---
 title: "Boîte de dialogue d’alerte"
-description: "Une boîte de dialogue d’alerte demande à l’utilisateur de confirmer une action irréversible. Elle est modale, ignore les clics effectués à l’extérieur et place le focus sur Annuler afin que la touche Entrée ne confirme jamais l’action par accident."
+description: "Une boîte de dialogue d’alerte demande à l’utilisateur de confirmer une action irréversible. Elle est modale, ignore les clics effectués à l’extérieur et, lorsque CancelID désigne son bouton Annuler, place le focus sur celui-ci afin que la touche Entrée ne confirme jamais l’action par inadvertance."
 slug: "experimental/fluidui/reference/components/alert-dialog"
 sourcePath: "experimental/fluidui/reference/components/alert-dialog.md"
 ---

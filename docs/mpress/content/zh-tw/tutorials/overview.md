@@ -9,7 +9,7 @@ sourcePath: "tutorials/overview.md"
 
 如果這是你第一次造訪，請先完成[安裝](/quick-start/installation/)和[你的第一個應用程式](/quick-start/first-app/)。
 
-## 選擇教學
+## 選擇教學課程
 
 完成第一個應用程式後，請依照以下順序進行桌面應用程式課程：
 
@@ -34,7 +34,7 @@ sourcePath: "tutorials/overview.md"
 
 ![QR Code 範例](/assets/qr1.png)
 
-建置 QR Code 產生器，學習 Wails 服務的基礎知識。本教學將帶你認識如何將應用程式邏輯整理成可重複使用服務的核心概念。
+透過建置 QR Code 產生器，學習 Wails 服務的基礎知識。本教學將介紹如何將應用程式邏輯組織成可重複使用的服務，並說明其中的核心概念。
 
 **你將學到：**
 
@@ -100,7 +100,7 @@ sourcePath: "tutorials/overview.md"
 
 ---
 
-### 可自動更新的 Wails 應用程式
+### 可自行更新的 Wails 應用程式
 
 從全新的`wails3 init`開始，為 Wails 應用程式加入應用程式內自動更新功能，完成簽署版本驗證及輔助模式的二進位檔案置換。使用 GitHub Releases 作為更新來源。
 

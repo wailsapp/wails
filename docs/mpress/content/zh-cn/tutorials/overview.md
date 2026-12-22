@@ -34,7 +34,7 @@ sourcePath: "tutorials/overview.md"
 
 ![二维码示例](/assets/qr1.png)
 
-通过构建二维码生成器，学习 Wails 服务的基础知识。本教程将介绍如何把应用程序逻辑组织成可复用服务这一核心概念。
+通过构建二维码生成器来学习 Wails 服务的基础知识。本教程将介绍如何将应用程序逻辑组织成可复用服务的核心概念。
 
 **你将学到：**
 
@@ -52,7 +52,7 @@ sourcePath: "tutorials/overview.md"
 
 ---
 
-### TODO 列表
+### 待办事项列表
 
 ![TODO 列表应用程序](/assets/todo-app.png)
 
@@ -100,7 +100,7 @@ sourcePath: "tutorials/overview.md"
 
 ---
 
-### 自更新 Wails 应用
+### 可自我更新的 Wails 应用
 
 从全新的`wails3 init`开始，为 Wails 应用添加应用内自更新功能，并完成签名版本验证和辅助模式下的二进制文件替换。使用 GitHub Releases 作为更新源。
 

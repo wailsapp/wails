@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-21T22:13:05Z"
     },
     "fm-description": {
-      "sourceHash": "14efa9026f625dc2efedb5f46d2d554c2a6cdaf5cbfdd708cb24e78d1dd8814f",
-      "targetHash": "d2e03d7e90cfb9303121d6280c489bc9dbb6c671cd43c1c4be6e9a9841c1df7e",
-      "machineHash": "d2e03d7e90cfb9303121d6280c489bc9dbb6c671cd43c1c4be6e9a9841c1df7e",
-      "machineText": "原生选择框是由操作系统绘制的平台自带下拉框。适用于需要系统外观或重视其在触摸设备上的行为的场景。",
+      "sourceHash": "47c25390227cedcf06dd56053bd67fac9b06b0cc242a231b3529c8fbaaeb4e13",
+      "targetHash": "be96ab7514e56be957802cffe602756cc1591524ce1834885d92ea7825b1504a",
+      "machineHash": "be96ab7514e56be957802cffe602756cc1591524ce1834885d92ea7825b1504a",
+      "machineText": "原生选择框是一种下拉控件，接收普通的选项列表，其行为与平台选择框一致。它与窗口的其余部分一起由 GPU 绘制，而非由操作系统绘制。",
       "status": "machine-translated",
-      "sourcePreview": "A native select is the platform's own drop-down, drawn by the operating system. Use it where the sys…",
+      "sourcePreview": "A native select is a drop-down that takes a plain list of options and behaves like a platform select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:13:05Z"
+      "updatedAt": "2026-12-22T09:26:06Z"
     },
     "fm-title": {
       "sourceHash": "73e6f710a839bf58ea9ecc5b70f35e7f37145e325bb1745a5ae2162bfbee14ab",

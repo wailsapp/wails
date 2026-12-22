@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:28:12Z"
     },
     "b0024-text-01": {
-      "sourceHash": "6b20b22b49aca4be9f025becabd1f971365a40e04000a0ef96de4ffcc884e426",
-      "targetHash": "de3e480d793361aa8777e45643839892b168d80b8750bdc24c17b1fc9c0a6237",
-      "machineHash": "de3e480d793361aa8777e45643839892b168d80b8750bdc24c17b1fc9c0a6237",
-      "machineText": "Execute `export WAILS_FLUIDUI_SOFTWARE=1` em cada terminal que usar; caso contrário, o aplicativo será interrompido e informará o motivo. No PowerShell, use `$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`.",
+      "sourceHash": "8175d26e9de1f8d2e1802e3eb5d0d7fb7bdd69e2bc746539e80c032fde993fcd",
+      "targetHash": "9a997ec217a69f7ba9e2c478599e156b94a71e9549a9ea4de646b9d91a4af880",
+      "machineHash": "9a997ec217a69f7ba9e2c478599e156b94a71e9549a9ea4de646b9d91a4af880",
+      "machineText": "No Windows ou Linux, execute `export WAILS_FLUIDUI_SOFTWARE=1` em todos os terminais que você usar; caso contrário, o aplicativo será interrompido e informará o motivo. No PowerShell, use `$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`.",
       "status": "machine-translated",
-      "sourcePreview": "Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells …",
+      "sourcePreview": "On Windows or Linux, run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the applica…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:12Z"
+      "updatedAt": "2026-12-22T09:27:40Z"
     },
     "b0025-heading-01": {
       "sourceHash": "566990c215276d6ba91013828d87f44145debc3a3e05f8c92c826260304e1455",
@@ -1039,16 +1039,16 @@
       "updatedAt": "2026-12-21T22:28:12Z"
     },
     "b0083-text-01": {
-      "sourceHash": "f53f5db9fe53ffa88885e35b76a591c2d393142551ec7926f4d180e16d917c60",
-      "targetHash": "e6dde4f14d7182a467f9aaf54b674e59ce23d64c08c91223d2c9415fc8dd238e",
-      "machineHash": "e6dde4f14d7182a467f9aaf54b674e59ce23d64c08c91223d2c9415fc8dd238e",
-      "machineText": "`wails3 build` coloca o aplicativo em `bin/`, sem precisar de nenhum outro arquivo. `wails3 package` acrescenta o que você entrega a outra pessoa: um `.dmg` no macOS; um instalador no Windows, se o NSIS estiver instalado; e pacotes `.deb`, `.rpm`, Arch e AppImage no Linux, todos em `bin/`. Ele cria o que `wails.yaml` lista em `formats` e ignora, informando o motivo, tudo o que este computador não consegue criar.",
+      "sourceHash": "0b7cf2f47a35b2dd1bc8427aed1ce8d36dccdb384116eda17066b2942b36cd06",
+      "targetHash": "3ceda913730e7593c482354d51543dbbda673b32678e4aaf2d94ffa0f81c49b4",
+      "machineHash": "3ceda913730e7593c482354d51543dbbda673b32678e4aaf2d94ffa0f81c49b4",
+      "machineText": "`wails3 build` coloca o aplicativo em `bin/`, sem precisar de nenhum outro arquivo. `wails3 package` adiciona o que você entrega a outra pessoa: um `.dmg` no macOS; um instalador no Windows, que não exige nenhuma outra instalação; e pacotes `.deb`, `.rpm`, Arch e AppImage no Linux, todos em `bin/`. Ele cria o que `wails.yaml` lista em `formats` e ignora, informando o motivo, qualquer item que não possa ser criado neste computador.",
       "status": "machine-translated",
       "sourcePreview": "`wails3 build` puts the application in `bin/`, and it needs no other files. `wails3 package` adds wh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:12Z"
+      "updatedAt": "2026-12-22T09:27:40Z"
     },
     "b0084-text-01": {
       "sourceHash": "7423a104d429308374d1580278ddb132fc30f086dfdb2ba5ff0b75495d4fb9d0",
@@ -1231,16 +1231,16 @@
       "updatedAt": "2026-12-21T22:28:12Z"
     },
     "b0099-cell-01": {
-      "sourceHash": "336660038da3a08059e7c69e9814929ae092d95081f4f5372c4320d4c8c076c6",
-      "targetHash": "8f970da9464a33aaed6727da29b9ba0412711b941c8485de6904e45effdbfc1f",
-      "machineHash": "8f970da9464a33aaed6727da29b9ba0412711b941c8485de6904e45effdbfc1f",
-      "machineText": "Este computador não tem uma GPU que o toolkit possa usar. Defina `WAILS_FLUIDUI_SOFTWARE=1` para executá-lo uma vez",
+      "sourceHash": "4889d78fe8edd461b913e40ee7ce8d000039c2e224a31e79fd369d7c0d45610f",
+      "targetHash": "d43a87d8eae13af048055af947265a413d05c44e43de04d15c8bfb842862c175",
+      "machineHash": "d43a87d8eae13af048055af947265a413d05c44e43de04d15c8bfb842862c175",
+      "machineText": "Este computador não tem uma GPU que o toolkit possa usar. No Windows ou Linux, defina `WAILS_FLUIDUI_SOFTWARE=1` para executá-lo uma vez; o macOS requer uma GPU",
       "status": "machine-translated",
-      "sourcePreview": "This computer has no GPU the toolkit can use. Set `WAILS_FLUIDUI_SOFTWARE=1` to run it once",
+      "sourcePreview": "This computer has no GPU the toolkit can use. On Windows or Linux, set `WAILS_FLUIDUI_SOFTWARE=1` to…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:12Z"
+      "updatedAt": "2026-12-22T09:27:40Z"
     },
     "b0100-heading-01": {
       "sourceHash": "dd00d3d3e9f73d277737cfacfb788bc46a717458297644788de995b658ceb915",
@@ -1255,16 +1255,16 @@
       "updatedAt": "2026-12-21T22:28:12Z"
     },
     "b0101-text-01": {
-      "sourceHash": "f8c38e931c36ebd0a6b3b2f035a7f0ce679b890ca1bac2ae1b63309a6347951d",
-      "targetHash": "e18d7907bd5233c7e5baee136eac78ced5d8882701f3cc9f280ebbd7dbcf4a48",
-      "machineHash": "e18d7907bd5233c7e5baee136eac78ced5d8882701f3cc9f280ebbd7dbcf4a48",
-      "machineText": "Execute `wails3 docs` para ler este site no seu próprio computador",
+      "sourceHash": "4770c48b5920ce647ae3a9afd19be558e348906746597036069b56bd2c725cb7",
+      "targetHash": "3aaf091ba59424ebe825517c7e280945e74db605fcc0f1c5294dc85be837574c",
+      "machineHash": "3aaf091ba59424ebe825517c7e280945e74db605fcc0f1c5294dc85be837574c",
+      "machineText": "Execute `wails3 docs` para abrir o site da documentação no navegador",
       "status": "machine-translated",
-      "sourcePreview": "Run `wails3 docs` to read this site on your own computer",
+      "sourcePreview": "Run `wails3 docs` to open the documentation website in your browser",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:12Z"
+      "updatedAt": "2026-12-22T09:27:40Z"
     },
     "b0102-text-01": {
       "sourceHash": "0b49aad12611f3e10fc79c0bafe64b6c6a4e14713edab29bf1bab74caafa1b8e",

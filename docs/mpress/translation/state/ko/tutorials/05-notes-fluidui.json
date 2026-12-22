@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:38:01Z"
     },
     "b0024-text-01": {
-      "sourceHash": "6b20b22b49aca4be9f025becabd1f971365a40e04000a0ef96de4ffcc884e426",
-      "targetHash": "3a68958cb1beb28d48f0a8da78e4b5c00ab4ff2506414b4214c0ce8df0ff7f09",
-      "machineHash": "3a68958cb1beb28d48f0a8da78e4b5c00ab4ff2506414b4214c0ce8df0ff7f09",
-      "machineText": "사용하는 모든 터미널에서 `export WAILS_FLUIDUI_SOFTWARE=1`을 실행하지 않으면 애플리케이션이 중지되고 그 이유를 알려 줍니다. PowerShell에서는 `$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`을 실행하세요.",
+      "sourceHash": "8175d26e9de1f8d2e1802e3eb5d0d7fb7bdd69e2bc746539e80c032fde993fcd",
+      "targetHash": "a2f5f09f864f749fb1aa9a5356dce3972dc3f3ac36b149a2e7278c9081be5983",
+      "machineHash": "a2f5f09f864f749fb1aa9a5356dce3972dc3f3ac36b149a2e7278c9081be5983",
+      "machineText": "Windows 또는 Linux에서는 사용하는 모든 터미널에서 `export WAILS_FLUIDUI_SOFTWARE=1`을 실행해야 합니다. 그렇지 않으면 애플리케이션이 중지되고 그 이유를 알려 줍니다. PowerShell에서는 `$env:WAILS_FLUIDUI_SOFTWARE = \"1\"`입니다.",
       "status": "machine-translated",
-      "sourcePreview": "Run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the application stops and tells …",
+      "sourcePreview": "On Windows or Linux, run `export WAILS_FLUIDUI_SOFTWARE=1` in every terminal you use, or the applica…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
+      "updatedAt": "2026-12-22T09:28:09Z"
     },
     "b0025-heading-01": {
       "sourceHash": "566990c215276d6ba91013828d87f44145debc3a3e05f8c92c826260304e1455",
@@ -1039,16 +1039,16 @@
       "updatedAt": "2026-12-21T22:38:01Z"
     },
     "b0083-text-01": {
-      "sourceHash": "f53f5db9fe53ffa88885e35b76a591c2d393142551ec7926f4d180e16d917c60",
-      "targetHash": "64c39b862e151a0fe78c1feb67d17fd1f49a15cacfe05abc7ba7590c0e5f49f6",
-      "machineHash": "64c39b862e151a0fe78c1feb67d17fd1f49a15cacfe05abc7ba7590c0e5f49f6",
-      "machineText": "`wails3 build`은 애플리케이션을 `bin/`에 배치하며 다른 파일은 필요하지 않습니다. `wails3 package`은 다른 사람에게 전달할 항목을 추가합니다. macOS에서는 `.dmg`, Windows에서는 NSIS가 설치된 경우 설치 프로그램, Linux에서는 `.deb`, `.rpm`, Arch 및 AppImage 패키지를 만들며, 모두 `bin/`에 저장됩니다. `wails.yaml`의 `formats` 아래에 나열된 항목을 만들고, 이 컴퓨터에서 만들 수 없는 항목은 이유와 함께 건너뜁니다.",
+      "sourceHash": "0b7cf2f47a35b2dd1bc8427aed1ce8d36dccdb384116eda17066b2942b36cd06",
+      "targetHash": "b72e279af417d4a4e0d37ed6fce0dd25295d77e37483847165cbe97747d6d501",
+      "machineHash": "b72e279af417d4a4e0d37ed6fce0dd25295d77e37483847165cbe97747d6d501",
+      "machineText": "`wails3 build`은 애플리케이션을 `bin/`에 배치하며, 다른 파일은 필요하지 않습니다. `wails3 package`는 다른 사람에게 전달할 파일도 추가합니다. macOS에서는 `.dmg`, Windows에서는 다른 소프트웨어를 설치할 필요가 없는 설치 프로그램, Linux에서는 `.deb`, `.rpm`, Arch 및 AppImage 패키지를 추가하며, 모두 `bin/`에 저장됩니다. 이 명령은 `wails.yaml`이 `formats` 아래에 나열하는 항목을 생성하고, 이 컴퓨터에서 생성할 수 없는 항목은 이유를 제시하고 건너뜁니다.",
       "status": "machine-translated",
       "sourcePreview": "`wails3 build` puts the application in `bin/`, and it needs no other files. `wails3 package` adds wh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
+      "updatedAt": "2026-12-22T09:28:09Z"
     },
     "b0084-text-01": {
       "sourceHash": "7423a104d429308374d1580278ddb132fc30f086dfdb2ba5ff0b75495d4fb9d0",
@@ -1231,16 +1231,16 @@
       "updatedAt": "2026-12-21T22:38:01Z"
     },
     "b0099-cell-01": {
-      "sourceHash": "336660038da3a08059e7c69e9814929ae092d95081f4f5372c4320d4c8c076c6",
-      "targetHash": "7ef00457d63711c4a5d0fc2ca79c9fef6fb2efc946430fa951f7c86b58406a2c",
-      "machineHash": "7ef00457d63711c4a5d0fc2ca79c9fef6fb2efc946430fa951f7c86b58406a2c",
-      "machineText": "이 컴퓨터에는 툴킷에서 사용할 수 있는 GPU가 없습니다. 한 번 실행하려면 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요",
+      "sourceHash": "4889d78fe8edd461b913e40ee7ce8d000039c2e224a31e79fd369d7c0d45610f",
+      "targetHash": "7218a3a42ecc2ddf002d6948a18565ab787bf8266e3cc6ba74e1970b7a8afa7e",
+      "machineHash": "7218a3a42ecc2ddf002d6948a18565ab787bf8266e3cc6ba74e1970b7a8afa7e",
+      "machineText": "이 컴퓨터에는 툴킷에서 사용할 수 있는 GPU가 없습니다. Windows 또는 Linux에서는 한 번 실행할 때 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요. macOS에서는 GPU가 필요합니다.",
       "status": "machine-translated",
-      "sourcePreview": "This computer has no GPU the toolkit can use. Set `WAILS_FLUIDUI_SOFTWARE=1` to run it once",
+      "sourcePreview": "This computer has no GPU the toolkit can use. On Windows or Linux, set `WAILS_FLUIDUI_SOFTWARE=1` to…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
+      "updatedAt": "2026-12-22T09:28:09Z"
     },
     "b0100-heading-01": {
       "sourceHash": "dd00d3d3e9f73d277737cfacfb788bc46a717458297644788de995b658ceb915",
@@ -1255,16 +1255,16 @@
       "updatedAt": "2026-12-21T22:38:01Z"
     },
     "b0101-text-01": {
-      "sourceHash": "f8c38e931c36ebd0a6b3b2f035a7f0ce679b890ca1bac2ae1b63309a6347951d",
-      "targetHash": "541014be333b170c7767012b85e2bb6ed4dbca283662f6652c3390588359d744",
-      "machineHash": "541014be333b170c7767012b85e2bb6ed4dbca283662f6652c3390588359d744",
-      "machineText": "자신의 컴퓨터에서 이 사이트를 읽으려면 `wails3 docs`을 실행하세요",
+      "sourceHash": "4770c48b5920ce647ae3a9afd19be558e348906746597036069b56bd2c725cb7",
+      "targetHash": "8d000707a27ef67e08ed51d6b59494892708c7750bc035ea3066004e6c59eca9",
+      "machineHash": "8d000707a27ef67e08ed51d6b59494892708c7750bc035ea3066004e6c59eca9",
+      "machineText": "브라우저에서 문서 웹사이트를 열려면 `wails3 docs`을 실행하세요.",
       "status": "machine-translated",
-      "sourcePreview": "Run `wails3 docs` to read this site on your own computer",
+      "sourcePreview": "Run `wails3 docs` to open the documentation website in your browser",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:38:01Z"
+      "updatedAt": "2026-12-22T09:28:09Z"
     },
     "b0102-text-01": {
       "sourceHash": "0b49aad12611f3e10fc79c0bafe64b6c6a4e14713edab29bf1bab74caafa1b8e",

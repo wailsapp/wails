@@ -40,7 +40,7 @@ Console には出力が表示され、処理が完了すると、その見出し
 
 @end
 
-選択内容は、各システムの `formats:` として `wails.yaml` に保存されます。必要なツールがないパッケージでは、スイッチの代わりに **Needs NSIS** のような警告ボタンが表示されます。
+選択内容は、システムごとに `formats:` として `wails.yaml` に保存されます。必要なツールがないパッケージでは、切り替えスイッチの横に **NSIS が必要** のような警告ボタンが表示されます。
 
 下の **Other targets** には、ほかのシステムと、それぞれで作成されるパッケージ数が一覧表示されます。このコンピューターで可能な場合は、システムを選択して作成するものを設定し、ここからそのシステム向けにパッケージ化できます。**Tools** には、Docker や Podman など、別のシステム向けのビルドに必要なものが表示されます。
 
@@ -50,7 +50,7 @@ Console には出力が表示され、処理が完了すると、その見出し
 
 @tabs{sync-key="platform"}
 [macOS]
-macOS 設定の **Signing** にある **Signing identity**。これがない場合、アプリケーションには、この Mac でのみ有効なアドホック署名が行われます。`xcrun notarytool store-credentials` から取得した **Keychain profile**、または App Store Connect API キーとその ID および発行者 ID がある場合、Package は公証も行います。
+macOS 設定の **署名** で、**署名 ID** を設定します。設定しない場合、アプリケーションはこの Mac でのみ使用できるアドホック署名になります。`xcrun notarytool store-credentials` の **キーチェーンプロファイル**、または App Store Connect API キーとその ID および発行者 ID を設定すると、Package はアプリケーションの公証も行います。
 
 [Windows]
 Windows 設定の **Signing** にある **Certificate file**（`.pfx`）または **Certificate thumbprint**。拇印を使用するには SignTool が必要です。別のサーバーを設定しない限り、**Timestamp server** は `http://timestamp.digicert.com` です。
@@ -96,6 +96,6 @@ Sign は `signed` という名前のプロファイルを `wails.yaml` に書き
 
 **パイプライン**には、ビルドシステムである [Wake](/experimental/wake/) のプランに基づき、Build と Package の実行前に、ビュー、アイコン、コンパイル、署名、各パッケージの処理手順が図示されます。実行時には各ステップが点灯し、完了すると所要時間が表示されます。変更がない場合は「最新」と表示されます。完了したステップをクリックすると生成物を確認でき、失敗したステップをクリックすると Console で原因を確認できます。ドラッグすると表示位置を移動できます。マウスホイール、ピンチ操作、または Ctrl キーを押しながらのスクロールで拡大・縮小できます。
 
-Wake の導入前に作成されたプロジェクトは、Taskfile を使用してビルドされます。Deploy ステージは機能しますが、一部の設定はグレー表示され、Sign には「Wake のみ」と表示されます。`wails3 migrate`を使用すると、プロジェクトを Wake に移行できます。
+Wake より前に作成されたプロジェクトは、Taskfile を使用してビルドされます。Deploy ステージは機能しますが、一部の設定はグレー表示になり、Sign には「Wake のみ」と表示されます。`wails3 migrate` では、このようなプロジェクトをまだ移行できません。Wake に移行するには、`wails3 init` で新しいプロジェクトを作成し、[既知の制限](/experimental/fluidui/what-to-expect/) の説明に従って、`main.go`、`views/`、画像をコピーしてください。
 
 次へ：[設定とチュートリアル](/experimental/constructor/settings/)。

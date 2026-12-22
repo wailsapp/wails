@@ -1,6 +1,6 @@
 ---
 title: "影片"
-description: "影片透過平台的媒體框架播放檔案、串流或 YouTube 位址，並與視窗其餘部分一同在 GPU 上繪製影格，同時提供播放、時間軸、時間、音效及全螢幕控制項。"
+description: "影片會透過平台的媒體框架播放檔案、串流或 YouTube 位址，並與視窗的其他內容一起由 GPU 繪製畫面格；播放、時間軸、時間與音效則由控制項操作。內建播放器適用於 macOS 和 Linux，其中 Linux 需要 GStreamer；Windows 與 iOS 並未提供。YouTube 位址需要 yt-dlp。全螢幕按鈕不在預設控制項之列，且需要 Fullscreen 回呼函式才能運作。"
 slug: "experimental/fluidui/reference/components/video"
 sourcePath: "experimental/fluidui/reference/components/video.md"
 ---

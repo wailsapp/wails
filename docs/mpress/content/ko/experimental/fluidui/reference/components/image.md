@@ -1,6 +1,6 @@
 ---
 title: "이미지"
-description: "이미지는 메모리에 있는 비트맵이나 SVG를 표시하거나, 경로 또는 URL에서 백그라운드로 불러와 표시합니다. SVG는 크기에 관계없이 벡터로 그려지며 CSS 애니메이션을 한 번 재생합니다. Fit은 이미지를 상자에 채우는 방식을 선택하고, Radius는 모서리를 둥글게 만듭니다."
+description: "이미지는 메모리에 있는 비트맵 또는 SVG나 경로 또는 data:image URL에서 백그라운드로 불러온 비트맵 또는 SVG를 표시합니다. 기본적으로 작업 디렉터리 아래의 파일만 불러올 수 있으며 아무것도 다운로드하지 않습니다. UI.SetImageLoader를 사용하면 이 동작을 변경할 수 있습니다. SVG는 어떤 크기에서도 벡터로 그려지며 CSS 애니메이션은 한 번 재생됩니다. Fit은 이미지가 상자를 채우는 방식을 지정하고 Radius는 모서리를 둥글게 만듭니다."
 slug: "experimental/fluidui/reference/components/image"
 sourcePath: "experimental/fluidui/reference/components/image.md"
 ---
@@ -17,7 +17,7 @@ sourcePath: "experimental/fluidui/reference/components/image.md"
 ```go
 func imageExample() fluidui.Element {
 	// Any image.Image becomes a Bitmap. fluidui.LoadBitmap reads one from a file, and
-	// ImageProps.Source loads one in the background by path or URL.
+	// ImageProps.Source loads one in the background by path or data:image URL.
 	canvas := image.NewRGBA(image.Rect(0, 0, 320, 180))
 	for y := range 180 {
 		for x := range 320 {

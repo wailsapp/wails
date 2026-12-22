@@ -19,7 +19,7 @@ var overlayEntries = []Entry{
 	},
 	{
 		ID: "alert-dialog", Name: "Alert dialog",
-		Summary: "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores clicks outside it, and puts the focus on Cancel so Enter never confirms by accident.",
+		Summary: "An alert dialog asks the user to confirm something that cannot be taken back. It is modal, ignores clicks outside it, and, when CancelID names its Cancel button, puts the focus there so Enter never confirms by accident.",
 		Alt:     "An open alert dialog asking Delete this project?, with a warning that it cannot be undone and Cancel and Delete buttons, over a dimmed window with a Delete project button",
 		API:     []string{"NewAlertDialog", "AlertDialogProps", "AlertDialogOptions", "UI.OpenOverlay", "UI.CloseOverlay"},
 		Example: alertDialogExample,

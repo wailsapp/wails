@@ -1,6 +1,6 @@
 ---
 title: "네이티브 선택 메뉴"
-description: "네이티브 선택 메뉴는 운영 체제가 그리는 플랫폼 고유의 드롭다운입니다. 시스템의 디자인이나 터치 기기에서의 동작이 중요한 경우 사용하세요."
+description: "네이티브 셀렉트는 단순한 옵션 목록을 받아 플랫폼의 셀렉트처럼 동작하는 드롭다운입니다. 운영 체제가 그리는 메뉴가 아니라, 창의 나머지 부분과 함께 GPU에서 그려지는 메뉴입니다."
 slug: "experimental/fluidui/reference/components/native-select"
 sourcePath: "experimental/fluidui/reference/components/native-select.md"
 ---

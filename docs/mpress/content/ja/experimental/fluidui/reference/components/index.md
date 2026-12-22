@@ -113,8 +113,8 @@ sourcePath: "experimental/fluidui/reference/components/index.md"
 ![月と年のドロップダウンを持つ 2026 年 10 月のカレンダーで、12 日から 16 日が範囲として強調されており、その上に Pick a range という行](/assets/fluidui/reference/calendar-light.webp?theme=light)
 ---
 [時刻ピッカー](/experimental/fluidui/reference/components/time-picker/)
-![時と分のセグメントを持つ 07:30 を表示する時刻フィールドと、その上の Alarm at 07:30 という行](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
-![時と分のセグメントを持つ 07:30 を表示する時刻フィールドと、その上の Alarm at 07:30 という行](/assets/fluidui/reference/time-picker-light.webp?theme=light)
+![時刻 07:30 を表示する時刻入力フィールド。「アラーム時刻 07:30」という行の上に配置](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)
+![時刻 07:30 を表示する時刻入力フィールド。「アラーム時刻 07:30」という行の上に配置](/assets/fluidui/reference/time-picker-light.webp?theme=light)
 ---
 [カラーピッカー](/experimental/fluidui/reference/components/color-picker/)
 ![紫の彩度の四角形、色相スライダー、7C3AED を表示する 16 進フィールドを持つカラーピッカーと、その上の Accent #7C3AED という行](/assets/fluidui/reference/color-picker-dark.webp?theme=dark)

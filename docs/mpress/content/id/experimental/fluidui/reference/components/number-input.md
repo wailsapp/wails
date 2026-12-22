@@ -1,6 +1,6 @@
 ---
 title: "Input angka"
-description: "Input angka mengedit angka dengan papan ketik, tombol panah, atau menyeret labelnya. Input ini dapat memiliki satuan, kata kunci seperti auto, langkah, dan batas."
+description: "Input angka memungkinkan pengguna mengedit angka dengan papan ketik, tombol panah, atau menyeret pada kolom. Input ini dapat memiliki satuan, kata kunci seperti auto, nilai langkah, dan batas."
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

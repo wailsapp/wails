@@ -78,14 +78,9 @@ Untuk menjalankannya juga pada ponsel atau tablet, yang bersifat opsional, Anda 
 
 ### Mesin tanpa GPU
 
-Views digambar oleh GPU. Dalam mesin virtual tanpa GPU, jalankan perintah berikut di setiap terminal yang Anda gunakan. Jika tidak, aplikasi akan menolak dimulai dan memberi tahu alasannya:
+Tampilan dirender oleh GPU. Di mesin virtual Windows atau Linux tanpa GPU, jalankan perintah ini di setiap terminal yang Anda gunakan; jika tidak, aplikasi akan menolak untuk dimulai dan memberi tahu alasannya. macOS tidak memiliki perender perangkat lunak, sehingga memerlukan GPU.
 
 @tabs{sync-key="platform"}
-[macOS]
-```sh
-export WAILS_FLUIDUI_SOFTWARE=1
-```
-
 [Windows]
 Di PowerShell:
 

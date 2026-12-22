@@ -115,16 +115,16 @@
       "updatedAt": "2026-12-21T22:19:20Z"
     },
     "fm-description": {
-      "sourceHash": "14efa9026f625dc2efedb5f46d2d554c2a6cdaf5cbfdd708cb24e78d1dd8814f",
-      "targetHash": "5cf87eea3c4fc9f08c3c2c4ef4c40d0341218960462a1b4370c3a215480cb5c9",
-      "machineHash": "5cf87eea3c4fc9f08c3c2c4ef4c40d0341218960462a1b4370c3a215480cb5c9",
-      "machineText": "ネイティブ選択は、オペレーティングシステムが描画する、プラットフォーム固有のドロップダウンです。システム標準の外観や、タッチデバイスでの動作が重要な場合に使用します。",
+      "sourceHash": "47c25390227cedcf06dd56053bd67fac9b06b0cc242a231b3529c8fbaaeb4e13",
+      "targetHash": "9fca80e0c8353cc087d57dfecd2dede95e0d06d1677321e9e0ef75835cb2bdde",
+      "machineHash": "9fca80e0c8353cc087d57dfecd2dede95e0d06d1677321e9e0ef75835cb2bdde",
+      "machineText": "ネイティブセレクトは、単純な選択肢のリストを受け取り、プラットフォームのセレクトと同様に動作するドロップダウンです。オペレーティングシステムではなく、ウィンドウの他の部分とともに GPU で描画されるメニューです。",
       "status": "machine-translated",
-      "sourcePreview": "A native select is the platform's own drop-down, drawn by the operating system. Use it where the sys…",
+      "sourcePreview": "A native select is a drop-down that takes a plain list of options and behaves like a platform select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:19:20Z"
+      "updatedAt": "2026-12-22T09:26:14Z"
     },
     "fm-title": {
       "sourceHash": "73e6f710a839bf58ea9ecc5b70f35e7f37145e325bb1745a5ae2162bfbee14ab",

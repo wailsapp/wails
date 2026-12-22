@@ -1,6 +1,6 @@
 ---
 title: "Espaço de trabalho com painéis acopláveis"
-description: "Um espaço de trabalho com painéis acopláveis é uma organização no estilo de uma IDE, com painéis em grupos de abas e divisões, na qual o usuário arrasta abas para agrupá-las, dividi-las, torná-las flutuantes ou ocultá-las, e o layout pode ser salvo e restaurado. NewWorkspace é a opção a ser usada em um aplicativo: ele encapsula o modelo de layout de NewDockWorkspace e o monta com os elementos visuais do tema."
+description: "Um espaço de trabalho com encaixe é uma organização de painéis no estilo de uma IDE, dispostos em grupos de abas e divisões, na qual o usuário arrasta abas para agrupá-las, dividi-las ou torná-las flutuantes, pode fechar painéis e pode salvar e restaurar o layout. NewWorkspace é a opção a ser usada em um aplicativo: ele encapsula o modelo de layout de NewDockWorkspace e o monta com os elementos visuais do tema."
 slug: "experimental/fluidui/reference/components/dock-workspace"
 sourcePath: "experimental/fluidui/reference/components/dock-workspace.md"
 ---

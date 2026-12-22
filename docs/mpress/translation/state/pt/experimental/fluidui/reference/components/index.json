@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T22:07:32Z"
     },
     "b0028-heading-01": {
-      "sourceHash": "a1f86a8e3ef95b48b9cce313315caa67e1059fc72591156a44e9150267282079",
-      "targetHash": "a990dbf3422f4a1cc31d87af5d25cade97bf09b06e9f5a363470a2a8eb252fff",
-      "machineHash": "a990dbf3422f4a1cc31d87af5d25cade97bf09b06e9f5a363470a2a8eb252fff",
-      "machineText": "![Um campo de horário exibindo 07:30 com seus segmentos de hora e minuto, acima da linha Alarme às 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![Um campo de horário exibindo 07:30 com seus segmentos de hora e minuto, acima da linha Alarme às 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
+      "sourceHash": "a212c754a52c971be0eff34ca2df3679f4e94c207ea2dac80dc32c235a7d43f3",
+      "targetHash": "f58ad12f13b090c0c66a12e7588619944ec21e99382f067b721dfd9c1dd91af5",
+      "machineHash": "f58ad12f13b090c0c66a12e7588619944ec21e99382f067b721dfd9c1dd91af5",
+      "machineText": "![Um campo de horário exibindo 07:30, acima da linha Alarme às 07:30](/assets/fluidui/reference/time-picker-dark.webp?theme=dark)\n![Um campo de horário exibindo 07:30, acima da linha Alarme às 07:30](/assets/fluidui/reference/time-picker-light.webp?theme=light)",
       "status": "machine-translated",
-      "sourcePreview": "![A time field showing 07:30 with its hour and minute segments, above the line Alarm at 07:30](/asse…",
+      "sourcePreview": "![A time field showing 07:30, above the line Alarm at 07:30](/assets/fluidui/reference/time-picker-d…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:07:32Z"
+      "updatedAt": "2026-12-22T09:25:52Z"
     },
     "b0029-text-01": {
       "sourceHash": "9b37efb3b47b9959a3c9035e96364a69d80190bbdae68a251af7c9a3ce1aa5d0",

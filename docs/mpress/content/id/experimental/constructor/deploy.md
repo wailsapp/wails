@@ -40,7 +40,7 @@ Console menampilkan keluarannya, dan judulnya menampilkan "Berhasil di-build" at
 
 @end
 
-Pilihan Anda disimpan di `wails.yaml` sebagai `formats:` di bawah setiap sistem. Paket yang alatnya tidak tersedia akan menampilkan tombol peringatan, seperti **Memerlukan NSIS**, sebagai pengganti sakelarnya.
+Pilihan Anda disimpan di `wails.yaml` sebagai `formats:` pada setiap sistem. Paket yang alatnya tidak tersedia akan menampilkan tombol peringatan, seperti **Memerlukan NSIS**, di samping sakelarnya.
 
 **Target lain** di bawah mencantumkan sistem lain beserta jumlah paket yang dibuat untuk masing-masing sistem. Pilih salah satunya untuk menentukan apa yang dibuat dan mengemas aplikasi bagi sistem tersebut dari sini, jika komputer ini mampu melakukannya. **Alat** menjelaskan apa yang diperlukan untuk melakukan build bagi sistem lain, seperti Docker atau Podman.
 
@@ -50,7 +50,7 @@ Aktifkan **Tanda tangani** untuk menandatangani apa yang dibuat oleh Package aga
 
 @tabs{sync-key="platform"}
 [macOS]
-Sebuah **Identitas penandatanganan**, di bawah **Penandatanganan** dalam pengaturan macOS. Tanpa identitas tersebut, aplikasi ditandatangani secara ad hoc hanya untuk Mac ini. Dengan **Profil Keychain** dari `xcrun notarytool store-credentials`, atau kunci API App Store Connect beserta ID dan ID penerbitnya, Package juga menotarisasinya.
+Sebuah **Identitas penandatanganan**, di bagian **Penandatanganan** dalam pengaturan macOS. Tanpa identitas tersebut, aplikasi ditandatangani secara ad hoc, hanya untuk Mac ini. Dengan **Profil Keychain** dari `xcrun notarytool store-credentials`, atau kunci API App Store Connect beserta ID dan ID penerbitnya, Package juga melakukan notarisasi aplikasi tersebut.
 
 [Windows]
 Sebuah **Berkas sertifikat** (`.pfx`) atau **Thumbprint sertifikat**, di bawah **Penandatanganan** dalam pengaturan Windows. Thumbprint memerlukan SignTool. **Server stempel waktu** adalah `http://timestamp.digicert.com` kecuali jika Anda menetapkan server lain.
@@ -108,7 +108,6 @@ atau "Sudah mutakhir" jika tidak ada yang berubah. Klik langkah yang telah seles
 yang gagal untuk melihat penyebabnya di Console. Seret untuk menggeser tampilan. Gunakan roda tetikus, gestur cubit, atau
 Ctrl-scroll untuk memperbesar atau memperkecil tampilan.
 
-Proyek yang dibuat sebelum Wake menggunakan Taskfile untuk build. Tahap Deploy-nya berfungsi, tetapi beberapa
-pengaturan diredupkan, dan Sign menampilkan "Hanya Wake". `wails3 migrate` memindahkannya ke Wake.
+Proyek yang dibuat sebelum Wake dibangun menggunakan Taskfile. Tahap Deploy-nya berfungsi, tetapi beberapa pengaturan diredupkan, dan Sign menampilkan "Khusus Wake". `wails3 migrate` belum dapat memigrasikan proyek seperti itu. Jadi, untuk memindahkannya ke Wake, buat proyek baru dengan `wails3 init` lalu salin `main.go`, `views/`, dan gambar Anda ke dalamnya, seperti dijelaskan dalam [Batasan yang diketahui](/experimental/fluidui/what-to-expect/).
 
 Berikutnya: [Pengaturan dan tutorial](/experimental/constructor/settings/).

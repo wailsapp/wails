@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:33:42Z"
     },
     "b0021-text-01": {
-      "sourceHash": "8721589bc3326b0b3722f444e8ae83310c791b29794f61b66d507cb6d90bbb80",
-      "targetHash": "2626a8fb1f60c32994c476aee46bec621f34a8be6754fb987d2b3d596a4e8384",
-      "machineHash": "2626a8fb1f60c32994c476aee46bec621f34a8be6754fb987d2b3d596a4e8384",
-      "machineText": "Preferences というウィンドウが Constructor の背後に開くため、作業中の画面に留まれます。前面に出すには、**アプリを表示**を押します。最初のビルドには少し時間がかかります。チュートリアルの残りの間は実行したままにしてください。コードをコンパイルできない場合は、エラーがコンソールに表示されます。そこにあるボタンを押すと、Constructor のコードワークスペースで該当ファイルの該当行が開きます。アプリケーションは開いたままで、エラーを修正すると再ビルドされます。ウィンドウを閉じると実行が終了します。",
+      "sourceHash": "3b7ca49899daf89b8b0651b9a018b85003a41c1257abfa8fb135354d350b27f7",
+      "targetHash": "565d0eb44212829b2ad65428a5bcd6b943b4d0b9cab585336e45a4e16178d0e8",
+      "machineHash": "565d0eb44212829b2ad65428a5bcd6b943b4d0b9cab585336e45a4e16178d0e8",
+      "machineText": "Preferences という名前のウィンドウが Constructor の背後に開くため、作業中の場所にそのままとどまれます。\n**Test** に切り替え、**Show app** を押して前面に表示します。最初のビルドには少し時間がかかります。チュートリアルの残りの手順が終わるまで、実行したままにしてください。コードがコンパイルできない場合、エラーが Console に表示されます。そこには、Constructor の Code ワークスペースで該当行のファイルを開くボタンがあります。アプリケーションは開いたままで、エラーを修正すると再ビルドされます。ウィンドウを閉じると実行が終了します。",
       "status": "machine-translated",
-      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Press **Sho…",
+      "sourcePreview": "A window called Preferences opens behind Constructor, so you stay where you are working. Switch to *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:42Z"
+      "updatedAt": "2026-12-22T09:24:57Z"
     },
     "b0022-heading-01": {
       "sourceHash": "dac7509c7be7fcf798652852e3b21a5c860ae4902c448e7c8df44b6dc9e7bbc9",

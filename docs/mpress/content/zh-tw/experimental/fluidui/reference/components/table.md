@@ -1,6 +1,6 @@
 ---
 title: "表格"
-description: "表格會將少量資料列排列在對齊的欄中。它會隨資料列增加而展開，當各欄寬度超出可用空間時，可水平捲動。當使用者需要排序、搜尋或分頁時，請使用資料表格。"
+description: "表格會將少量資料列（最多 1,000 列）排列在對齊的欄中。它會隨資料列增加而延伸；當欄的總寬度超出可用空間時，則可橫向捲動。當使用者需要排序、搜尋或分頁，或資料列數量更多時，請使用資料表。"
 slug: "experimental/fluidui/reference/components/table"
 sourcePath: "experimental/fluidui/reference/components/table.md"
 ---

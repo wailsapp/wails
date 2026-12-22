@@ -736,22 +736,11 @@ Perintah utilitas menyediakan pintasan praktis untuk tugas umum. Gunakan perinta
 
 ### `docs`
 
-Menyajikan dokumentasi di komputer ini dan membukanya di browser default Anda.
+Membuka situs web dokumentasi di peramban default Anda. Perintah ini tidak menerima flag dan tidak menyajikan dokumentasi dari komputer Anda.
 
 ```bash
-wails3 docs [flags]
+wails3 docs
 ```
-
-Dokumentasi yang disajikan berasal, secara berurutan, dari working tree yang sedang Anda gunakan, working tree yang dirujuk oleh `go.mod` proyek Anda, atau working tree tempat `wails3` ini dibuat. Pratinjau langsung tersedia, sehingga pengeditan halaman dalam working tree akan memperbarui browser. Jika tidak ada working tree, seperti setelah `go install`, perintah ini hanya mengunduh dokumentasi ke folder cache pengguna Anda dan memperbaruinya setiap kali dapat mengakses GitHub. Setelah diunduh, dokumentasi tersebut dapat digunakan secara luring.
-
-Saat pertama kali dijalankan, perintah ini membuat versi M-Press yang telah ditetapkan menggunakan Go, kecuali jika versi yang tepat tersedia di `PATH` Anda.
-
-| Flag | Flag |
-| --- | --- |
-| `--port` | Port yang akan digunakan untuk menyajikan dokumentasi. Default-nya 3000 atau port kosong berikutnya |
-| `--dir` | Working tree Wails yang akan disajikan |
-| `--page` | Halaman yang akan dibuka, seperti `tutorials/05-notes-fluidui` |
-| `--no-open` | Jangan buka browser |
 
 ### `releasenotes`
 
@@ -763,7 +752,7 @@ wails3 releasenotes [flags]
 
 #### Flag
 
-| Flag | Deskripsi | Default |
+| Flag | Flag | Default |
 | --- | --- | --- |
 | `-v` | Versi yang catatan rilisnya akan ditampilkan |  |
 | `-n` | Nonaktifkan keluaran berwarna | `false` |

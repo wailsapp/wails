@@ -31,7 +31,7 @@ var layoutEntries = []Entry{
 	},
 	{
 		ID: "dock-workspace", Name: "Dock workspace",
-		Summary: "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drags tabs to join, split, float or hide them and the layout can be saved and restored. NewWorkspace is the one to use in an app: it wraps the layout model of NewDockWorkspace and mounts it with the skin's chrome.",
+		Summary: "A dock workspace is an IDE-style arrangement of panels in tab groups and splits, where the user drags tabs to join, split or float them, can close panels, and the layout can be saved and restored. NewWorkspace is the one to use in an app: it wraps the layout model of NewDockWorkspace and mounts it with the skin's chrome.",
 		Alt:     "A workspace with a Files tab group at the left, a main.go and notes.md editor group at the top right and a Console group beneath it, each with a tab strip",
 		API: []string{"NewWorkspace", "WorkspaceProps", "Workspace", "DockPanel", "DockNode", "TabGroup", "HorizontalSplit", "VerticalSplit",
 			"NewDockWorkspace", "DockLayout", "DockWorkspace"},

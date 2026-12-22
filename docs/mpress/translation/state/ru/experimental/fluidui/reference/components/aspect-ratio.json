@@ -67,16 +67,16 @@
       "updatedAt": "2026-12-21T21:54:42Z"
     },
     "fm-description": {
-      "sourceHash": "272094cf1270d34d7419522d9519a756916b7c3d7accb43ed78306f430f14bb8",
-      "targetHash": "d0ca33c3fb3ba18a1deb25cb5d8228f4b9c3559c10b5d0291799470878118fd9",
-      "machineHash": "d0ca33c3fb3ba18a1deb25cb5d8228f4b9c3559c10b5d0291799470878118fd9",
-      "machineText": "Контейнер с заданным соотношением сторон сохраняет высоту пропорциональной ширине, поэтому видео или изображение сохраняет форму при любом размере. Дочерний элемент заполняет контейнер.",
+      "sourceHash": "e11b7700ba969be6fc4038bdaab793b16b19aa41689d1fe047eb80fd1bc9ce7a",
+      "targetHash": "a2d441c02d471954484ec6d210d8cb47348002d1a15089eb136d9f0cd48742ce",
+      "machineHash": "a2d441c02d471954484ec6d210d8cb47348002d1a15089eb136d9f0cd48742ce",
+      "machineText": "Блок с заданным соотношением сторон сохраняет высоту пропорциональной ширине, поэтому видео или изображение сохраняет форму при любом размере. Дочерний элемент заполняет этот блок, если для него используется .Fill().",
       "status": "machine-translated",
       "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:54:42Z"
+      "updatedAt": "2026-12-22T09:25:37Z"
     },
     "fm-title": {
       "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",

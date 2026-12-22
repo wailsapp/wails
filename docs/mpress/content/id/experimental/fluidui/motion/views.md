@@ -155,10 +155,10 @@ home.view.json node card property motion.enter.opcity: unknown property; did you
 
 `wails3 edit list` mencetak hal-hal yang diterima oleh `motion` di bawah `motion`: kunci, properti, preset, animasi masuk dan keluar umum, easing, pegas, serta efeknya. Alat `wails_view_catalog` dalam `wails3 mcp` memberikan informasi yang sama kepada agen, dan `wails_view_check` memvalidasinya.
 
-Kanvas Constructor menampilkan simpul dalam keadaan diam agar gerakan tidak mengganggu penyuntingan, dan mempertahankan kunci `motion` saat menyimpan. Inspector-nya memiliki bagian Gerakan di bawah Gaya, dengan Masuk dan Keluar, sedangkan Putar menampilkan keduanya di kanvas tanpa mengubah file. `wails3 shot` dan `wails_view_shot` menunjukkan posisi akhir gerakan. Pengurangan gerakan berfungsi seperti [di Go](/experimental/fluidui/motion/#reduced-motion).
+Kanvas Constructor menampilkan node dalam keadaan diam agar motion tidak mengganggu pengeditan, dan mempertahankan kunci `motion` saat menyimpan. Inspector-nya memiliki tab Motion, dengan Enter dan Exit, sedangkan Play menampilkan keduanya di kanvas tanpa mengubah file. `wails3 shot` dan `wails_view_shot` menunjukkan tempat motion berakhir. Pengurangan motion bekerja dengan cara yang sama seperti [di Go](/experimental/fluidui/motion/#reduced-motion).
 
 `wails3 edit eject` menulis gerakan sebagai Go, dalam bentuk `WithMotion` dan `WithAnimationPreset`, serta menulis simpul halaman sebagai `fluidui.Pages` dengan pasangan adegannya dicantumkan. Status morf memerlukan kode Go yang menentukan perubahan, sehingga alat ini meninggalkan `TODO` yang menyebutkan nama status tersebut.
 
-Beberapa hal hanya tersedia di Go: gerakan teks, wipe, filter sebagai `WithWipe`, varian, penyeretan, linimasa, partikel, kaca, dan shader. Simpul `go-element` dapat memasukkan semua itu ke dalam tampilan: lihat panduan tampilan dalam `AGENTS.md` proyek Anda.
+View dapat menganimasikan filter seperti `blur` dan `brightness`, serta memiliki efek `wipe` yang dijelaskan di atas. Beberapa hal hanya tersedia di Go: motion teks, `WithWipe`, varian, penyeretan, linimasa, partikel, kaca, dan shader. Node `go-element` dapat menempatkan semua itu dalam sebuah view: lihat panduan view di `AGENTS.md` proyek Anda.
 
 Berikutnya: [Galeri komponen](/experimental/fluidui/components/).

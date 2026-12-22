@@ -1,6 +1,6 @@
 ---
 title: "Champ numérique"
-description: "Un champ numérique permet de modifier un nombre au clavier, à l’aide des touches fléchées ou en faisant glisser son libellé. Il peut comporter une unité, des mots-clés comme auto, un pas et des limites."
+description: "Un champ numérique permet de modifier un nombre au clavier, avec les touches fléchées ou en faisant glisser le pointeur sur le champ. Il peut comporter une unité, des mots-clés tels que auto, un pas et des limites."
 slug: "experimental/fluidui/reference/components/number-input"
 sourcePath: "experimental/fluidui/reference/components/number-input.md"
 ---

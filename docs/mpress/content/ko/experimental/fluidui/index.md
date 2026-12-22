@@ -78,14 +78,9 @@ targets:
 
 ### GPU가 없는 머신
 
-Views는 GPU로 그려집니다. GPU가 없는 가상 머신에서는 사용하는 모든 터미널에서 다음 명령을 실행하세요. 그렇지 않으면 애플리케이션이 시작되지 않고 그 이유를 알려 줍니다.
+뷰는 GPU로 렌더링됩니다. GPU가 없는 Windows 또는 Linux 가상 머신에서는 사용하는 모든 터미널에서 다음 명령을 실행해야 합니다. 그렇지 않으면 애플리케이션이 시작되지 않고 그 이유를 알려 줍니다. macOS에는 소프트웨어 렌더러가 없으므로 GPU가 필요합니다.
 
 @tabs{sync-key="platform"}
-[macOS]
-```sh
-export WAILS_FLUIDUI_SOFTWARE=1
-```
-
 [Windows]
 PowerShell에서는 다음과 같이 실행합니다.
 

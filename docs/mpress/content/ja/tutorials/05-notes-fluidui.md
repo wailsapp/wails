@@ -73,7 +73,7 @@ wails3 version
 `wails3`から想定外の内容が出力された場合は、`PATH`上で古い`wails3`が新しいものより先に配置されている可能性があります。`which -a wails3`（PowerShell では`where.exe wails3`）を実行すると、すべてのコピーが試行順に表示されます。
 
 @note{type="tip" title="GPU のない仮想マシンの場合"}
-使用するすべてのターミナルで`export WAILS_FLUIDUI_SOFTWARE=1`を実行してください。実行しない場合、アプリケーションは停止して理由を表示します。PowerShell では`$env:WAILS_FLUIDUI_SOFTWARE = "1"`を実行します。
+Windows または Linux では、使用するすべてのターミナルで `export WAILS_FLUIDUI_SOFTWARE=1` を実行してください。実行しない場合、アプリケーションは停止し、その理由を表示します。PowerShell では `$env:WAILS_FLUIDUI_SOFTWARE = "1"` を実行します。
 
 @end
 
@@ -720,7 +720,7 @@ wails3 build
 wails3 package
 ```
 
-`wails3 build` はアプリケーションを `bin/` に配置します。ほかのファイルは必要ありません。`wails3 package` は、ほかの人に渡すものを追加します。macOS では `.dmg`、Windows では NSIS がインストールされている場合にインストーラー、Linux では `.deb`、`.rpm`、Arch、AppImage の各パッケージが、すべて `bin/` に作成されます。`wails.yaml` の `formats` に一覧表示されるものを作成し、このコンピューターで作成できないものは理由を示してスキップします。
+`wails3 build` はアプリケーションを `bin/` に配置します。ほかのファイルは必要ありません。`wails3 package` は、ほかの人に渡すためのものも追加します。macOS では `.dmg`、Windows ではほかに何もインストールする必要がないインストーラー、Linux では `.deb`、`.rpm`、Arch、AppImage の各パッケージが、すべて `bin/` に作成されます。`wails.yaml` の `formats` に記載されているものを作成し、このコンピューターで作成できないものは理由を示してスキップします。
 
 ファイルマネージャーからパッケージ化されたアプリケーションを開き、ノートを追加して閉じ、もう一度開いてください。
 
@@ -735,11 +735,11 @@ wails3 package
 | `pkg/data` に対する `no required module provides package` または `missing go.sum entry` | プロジェクト内で `go mod tidy` を実行してください。Go が提案する `go get` の行は、ここで必要なものではありません |
 | Android Emulator でアプリケーションが開いてすぐに閉じ、ログに `hardware GPU required` と表示される | エミュレーターがソフトウェアレンダリングを使用しています。コンピューターの GPU を使用して起動してください: `emulator -avd <name> -gpu host` |
 | `wails3 run`からの`requires an Android NDK` | [スマートフォンとタブレット](/experimental/fluidui/mobile/#android-tools)の説明に従ってNDKをインストールし、`ANDROID_HOME`を設定する |
-| アプリケーションが起動を拒否し、レンダリングについてのメッセージが表示される | このコンピューターには、ツールキットが使用できる GPU がありません。`WAILS_FLUIDUI_SOFTWARE=1` を設定して一度実行してください |
+| アプリケーションが起動を拒否し、レンダリングについてのメッセージが表示される | このコンピューターには、ツールキットで使用できる GPU がありません。Windows または Linux では、一度実行するために `WAILS_FLUIDUI_SOFTWARE=1` を設定してください。macOS では GPU が必要です |
 
 ## 次のステップ
 
-- `wails3 docs` を実行すると、このサイトを自分のコンピューター上で閲覧できます
+- `wails3 docs` を実行して、ブラウザーでドキュメントサイトを開きます
 - [Windows ガイド](/experimental/fluidui/windows/)では、メニュー、ダイアログ、トレイについて説明しています。これらはどの Wails アプリケーションでも同じです
 - ビジュアルエディターの Constructor では、ドラッグ＆ドロップで同じウィジェットを構築できます。`wails3 constructor` を実行してください
 - このチュートリアルで推測が必要だった箇所も含め、[気付いたことをお知らせください](https://github.com/wailsapp/wails/discussions/categories/experiments)

@@ -40,7 +40,7 @@ O Console mostra a saída dessas operações, e seu cabeçalho exibe "Compilado"
 
 @end
 
-Suas escolhas são salvas em `wails.yaml`, como `formats:` em cada sistema. Quando a ferramenta de um pacote não está disponível, um botão de aviso, como **Requer NSIS**, é exibido no lugar do seletor.
+Suas escolhas são salvas em `wails.yaml`, como `formats:` em cada sistema. Quando a ferramenta de um pacote está ausente, um botão de aviso, como **Requer NSIS**, aparece ao lado do seletor correspondente.
 
 A seção **Outros destinos**, abaixo, lista os demais sistemas e quantos pacotes cada um cria. Escolha um deles para definir o que será criado e empacotar para esse sistema a partir daqui, quando este computador for capaz de fazer isso. **Ferramentas** informa o que é necessário para compilar para outro sistema, como Docker ou Podman.
 
@@ -50,7 +50,7 @@ Ative **Assinar** para assinar o que o Package cria, permitindo que seja aberto 
 
 @tabs{sync-key="platform"}
 [macOS]
-Uma **Identidade de assinatura**, em **Assinatura** nas configurações do macOS. Sem uma identidade, o aplicativo recebe uma assinatura ad hoc, válida somente para este Mac. Com um **Perfil das Chaves** proveniente de `xcrun notarytool store-credentials`, ou uma chave de API do App Store Connect, seu ID e o ID do emissor, o Package também autentica o aplicativo em cartório.
+Uma **Identidade de assinatura**, em **Assinatura** nas configurações do macOS. Sem uma identidade, o aplicativo é assinado ad hoc, apenas para este Mac. Com um **Perfil do Keychain** de `xcrun notarytool store-credentials`, ou uma chave de API do App Store Connect, seu ID e o ID do emissor, o Package também autentica o aplicativo em cartório.
 
 [Windows]
 Um **Arquivo de certificado** (`.pfx`) ou uma **Impressão digital do certificado**, em **Assinatura** nas configurações do Windows. Uma impressão digital requer o SignTool. O **Servidor de carimbo de data/hora** é `http://timestamp.digicert.com`, a menos que você configure outro.
@@ -108,7 +108,6 @@ ou "Atualizado" quando nada mudou. Clique em uma etapa concluída para ver o que
 etapa com falha para ver o motivo no Console. Arraste para navegar pelo diagrama. Use a roda do mouse, o gesto de pinça ou
 Ctrl e rolagem para ajustar o zoom.
 
-Um projeto criado antes do Wake é compilado com um Taskfile. Sua etapa Deploy funciona, mas algumas
-configurações ficam esmaecidas, e Sign exibe "Somente Wake". `wails3 migrate` migra o projeto para o Wake.
+Um projeto criado antes do Wake é compilado com um Taskfile. Sua etapa Deploy funciona, mas algumas configurações ficam esmaecidas, e Sign exibe "Somente Wake". `wails3 migrate` ainda não migra esse tipo de projeto; portanto, para migrá-lo para o Wake, crie um novo projeto com `wails3 init` e copie seus `main.go`, `views/` e imagens, conforme descrito em [Limitações conhecidas](/experimental/fluidui/what-to-expect/).
 
 Próximo: [Configurações e tutoriais](/experimental/constructor/settings/).

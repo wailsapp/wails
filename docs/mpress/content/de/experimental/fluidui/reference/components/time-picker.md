@@ -1,13 +1,13 @@
 ---
 title: "Zeitauswahl"
-description: "Eine Zeitauswahl bearbeitet eine Uhrzeit feldweise über die Pfeiltasten oder durch Texteingabe. Als Genauigkeit können Stunden, Minuten oder Sekunden festgelegt werden."
+description: "Eine Zeitauswahl bearbeitet eine Tageszeit in einem einzelnen Textfeld – durch Eingabe oder mit den Pfeiltasten nach oben und unten. Die Genauigkeit kann Stunden, Minuten oder Sekunden umfassen."
 slug: "experimental/fluidui/reference/components/time-picker"
 sourcePath: "experimental/fluidui/reference/components/time-picker.md"
 ---
 
 <figure class="component-shot">
-<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Ein Zeitfeld mit 07:30 und seinen Stunden- und Minutensegmenten über der Zeile „Alarm um 07:30“" width="302" height="137">
-<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Ein Zeitfeld mit 07:30 und seinen Stunden- und Minutensegmenten über der Zeile „Alarm um 07:30“" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-dark.webp?theme=dark" alt="Ein Zeitfeld mit 07:30 über der Zeile „Wecker um 07:30“" width="302" height="137">
+<img src="/assets/fluidui/reference/time-picker-light.webp?theme=light" alt="Ein Zeitfeld mit 07:30 über der Zeile „Wecker um 07:30“" width="302" height="137">
 </figure>
 
 ## Beispiel
