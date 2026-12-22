@@ -1531,6 +1531,10 @@ func (w *WebviewWindow) DispatchWailsEvent(event *CustomEvent) {
 	}
 
 	payload := event.ToJSON()
+	if payload == "" {
+		// The event could not be encoded, and ToJSON has reported why.
+		return
+	}
 
 	// Large payloads are delivered by reference. Splicing them into the eval
 	// source makes WebKit transfer them out-of-line via shared memory, and the

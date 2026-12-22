@@ -3,6 +3,8 @@ package main
 import (
 	"context"
 	_ "embed"
+	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
 	"sync"
@@ -214,13 +216,28 @@ func (w *WebSocketTransport) handleRequest(ctx context.Context, messageChan chan
 	w.sendResponse(ctx, messageChan, msgID, response, err)
 }
 
+// encodeJSON encodes a call result or event data. Encoding can panic, for example
+// when another goroutine changes the value at the same time. Nothing else
+// recovers that in the writer goroutine, so it would end the application.
+func encodeJSON(value any) (data json.RawMessage, err error) {
+	defer func() {
+		if e := recover(); e != nil {
+			data, err = nil, fmt.Errorf("panic while encoding %T as JSON: %v", value, e)
+		}
+	}()
+	return json.Marshal(value)
+}
+
 // sendResponse sends a response message to the client
 func (w *WebSocketTransport) sendResponse(ctx context.Context, messageChan chan *WebSocketMessage, msgID string, resp any, err error) {
-	response := &wsResponse{
-		StatusCode: 200,
-		Data:       resp,
+	// Encode here rather than in the writer goroutine, so that a value that
+	// cannot be encoded rejects only this call.
+	response := &wsResponse{StatusCode: 200}
+	if err == nil {
+		response.Data, err = encodeJSON(resp)
 	}
 	if err != nil {
+		log.Printf("[WebSocket] Call failed: msgID=%s: %v", msgID, err)
 		response.StatusCode = 422
 		response.Data = err.Error()
 	}
@@ -245,9 +262,14 @@ func (w *WebSocketTransport) sendResponse(ctx context.Context, messageChan chan 
 // BroadcastEvent sends an event to all connected clients
 // This can be used for server-pushed events
 func (w *WebSocketTransport) DispatchWailsEvent(event *application.CustomEvent) {
+	data, err := encodeJSON(event.Data)
+	if err != nil {
+		log.Printf("[WebSocket] Dropped event %q: %v", event.Name, err)
+		return
+	}
 	msg := &WebSocketMessage{
 		Type:  "event",
-		Event: event,
+		Event: &application.CustomEvent{Name: event.Name, Data: data, Sender: event.Sender},
 	}
 
 	w.mu.RLock()
