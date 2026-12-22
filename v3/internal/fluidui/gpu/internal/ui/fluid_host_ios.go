@@ -18,6 +18,10 @@ func (u *UserInterface) NewHostedMetalGame(game Game, host Host) (*HostedMetalGa
 	if host == nil || host.NativeWindow() == 0 {
 		return nil, fmt.Errorf("fluidui host requires a UIView")
 	}
+	// Refuse a second game before the view it draws in becomes this process's.
+	if hostedMobile != nil {
+		return nil, fmt.Errorf("fluidui hosted renderer supports one game per process on mobile")
+	}
 	driver, err := metal.NewGraphics(color.ColorSpaceSRGB)
 	if err != nil {
 		return nil, err

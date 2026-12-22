@@ -77,8 +77,14 @@ func (s *mobileSurface) start(m Metrics, clipboard fluidui.Clipboard, newRendere
 		s.semantics.SetWake(s.wake)
 		game = &accessibleGame{Game: game, bridge: s.semantics, provider: session.Accessibility, dispatch: func(f func()) { f() }}
 	}
-	s.renderer, err = newRenderer(game)
-	return err
+	// A failed renderer may come back as a nil pointer in the interface, which
+	// release would call.
+	renderer, err := newRenderer(game)
+	if err != nil {
+		return err
+	}
+	s.renderer = renderer
+	return nil
 }
 
 // draw draws a frame. It reports whether the window goes on: a failure, or the

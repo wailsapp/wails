@@ -108,9 +108,9 @@ type Window struct {
 func (w *Window) Done() <-chan struct{} { return w.done }
 func (w *Window) Err() error            { w.mu.Lock(); defer w.mu.Unlock(); return w.err }
 
-// errOneWindow is a window a phone does not show. The first window is the screen,
-// so another is reported and the application carries on.
-var errOneWindow = errors.New("an Android application shows one GPU window")
+// errOneWindow is a window a phone or tablet does not show. The first window is the
+// screen, so another is reported and the application carries on.
+var errOneWindow = errors.New("a phone or tablet shows only an application's first window")
 
 // complete is where every window ends, on every platform. A failure before any
 // window started leaves the application with nothing to show, so it ends the

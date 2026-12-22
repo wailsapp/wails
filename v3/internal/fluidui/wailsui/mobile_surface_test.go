@@ -67,6 +67,17 @@ func TestMobileSurfaceStart(t *testing.T) {
 	if provider.Clipboard != clipboard {
 		t.Fatal("the host's clipboard is not the toolkit's")
 	}
+
+	// A renderer that fails as a nil pointer is not kept, so letting go of the
+	// window does not call it.
+	s = &mobileSurface{options: Options{NewSession: func(Metrics) (Session, error) { return Session{Game: game}, nil }}}
+	err = s.start(Metrics{}, nil, func(gpu.Game) (mobileRenderer, error) { return (*fakeRenderer)(nil), rendererFailure })
+	if !errors.Is(err, rendererFailure) || s.renderer != nil {
+		t.Fatalf("err=%v renderer=%v", err, s.renderer)
+	}
+	if err := s.release(); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestMobileSurfaceStartKeepsToolkitClipboardWithoutHostOne(t *testing.T) {

@@ -15,6 +15,7 @@ import (
 	"image/color"
 	"runtime/cgo"
 	"strings"
+	"sync/atomic"
 	"time"
 	"unsafe"
 
@@ -89,7 +90,14 @@ var iosCalls = struct {
 	},
 }
 
+// iosHost is set once a window has the screen. Windows with content run one after
+// another in the order they were made, so it is the first.
+var iosHost atomic.Bool
+
 func newSurface(window *application.WebviewWindow, result *Window, options Options) (*surface, error) {
+	if !iosHost.CompareAndSwap(false, true) {
+		return nil, fmt.Errorf("window %q: %w", window.Name(), errOneWindow)
+	}
 	return attachSurface(window.NativeWindow(), window, result, options)
 }
 
