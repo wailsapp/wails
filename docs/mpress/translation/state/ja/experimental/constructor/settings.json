@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:37:19Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "3676a66b4f00a58b4ebe2921e8536745f0bac5d5200ee944e82f23324a8a181d",
-      "machineHash": "3676a66b4f00a58b4ebe2921e8536745f0bac5d5200ee944e82f23324a8a181d",
-      "machineText": "Constructor 独自のコントロールにはライトを最大4つ配置できます。初期状態ではライトはありません。ライトをクリックして円形パッド上に配置し、強度と色を設定します。または、ライトを追加するには **+** を押します",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "5c6c21c1c38026d05505b3316e4a2d0d665a284586c28cdd5e2da6d7bd295ae2",
+      "machineHash": "5c6c21c1c38026d05505b3316e4a2d0d665a284586c28cdd5e2da6d7bd295ae2",
+      "machineText": "Constructor 独自のコントロールには最大4つのライトを設定できます。初期状態では、上方から白色のライトが1つ当たっています。ライトをクリックすると円形パッド上に配置して強度と色を設定でき、**+** でライトを追加できます。",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:37:19Z"
+      "updatedAt": "2026-12-21T23:53:51Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",

@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:35:54Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "875c7859718b857460fd53e7367c1c52d3e7ddb5349e63b5da436698dc4c1687",
-      "machineHash": "875c7859718b857460fd53e7367c1c52d3e7ddb5349e63b5da436698dc4c1687",
-      "machineText": "Jusqu’à quatre éclairages sur les propres contrôles de Constructor ; aucun n’est défini au départ. Cliquez sur un éclairage pour le placer sur un pavé circulaire et régler son intensité et sa couleur, ou sur **+** pour en ajouter un",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "17fc435cd90724ad6388eb7b5d1c8586d5c3039592f88db42371dc2f86d4e852",
+      "machineHash": "17fc435cd90724ad6388eb7b5d1c8586d5c3039592f88db42371dc2f86d4e852",
+      "machineText": "Jusqu’à quatre sources lumineuses sur les propres contrôles de Constructor, avec initialement une lumière blanche venant d’en haut. Cliquez sur une source pour la placer sur un socle rond et régler son intensité et sa couleur, ou utilisez **+** pour en ajouter une.",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:35:54Z"
+      "updatedAt": "2026-12-21T23:53:52Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",

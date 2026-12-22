@@ -14,7 +14,7 @@ Ouvrez **Paramètres…** depuis le menu Plus (**⋯**), ou appuyez sur Ctrl+, (
 | **Apparence** | Digital Wales, aux couleurs de la marque Wails, ou Classique |
 | **Clair ou sombre** | Comme le bureau, Clair ou Sombre. Le bouton Apparence de la barre supérieure modifie également ce paramètre |
 | **Dégradés de la marque sur les éléments mis en évidence** | Activés ou désactivés, avec Digital Wales |
-| **Éclairages** | Jusqu’à quatre éclairages sur les propres contrôles de Constructor ; aucun n’est défini au départ. Cliquez sur un éclairage pour le placer sur un pavé circulaire et régler son intensité et sa couleur, ou sur **+** pour en ajouter un |
+| **Éclairages** | Jusqu’à quatre sources lumineuses sur les propres contrôles de Constructor, avec initialement une lumière blanche venant d’en haut. Cliquez sur une source pour la placer sur un socle rond et régler son intensité et sa couleur, ou utilisez **+** pour en ajouter une. |
 | **Taille du texte** | Plus petite, Par défaut, Plus grande ou La plus grande, pour tout le texte de Constructor |
 | **Police de l’interface** | Inter ou une autre police détectée sur votre ordinateur, à compter du prochain démarrage |
 | **Réduire les animations** | Désactive l’animation des panneaux, du sélecteur d’étape et de la progression |

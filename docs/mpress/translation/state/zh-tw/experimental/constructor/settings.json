@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:36:22Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "19a01d12b837c8c0d803462d1fcaa26cebd1ec9a7c7402d6ae99cd87a34746a3",
-      "machineHash": "19a01d12b837c8c0d803462d1fcaa26cebd1ec9a7c7402d6ae99cd87a34746a3",
-      "machineText": "Constructor 自有的控制項上最多可放置四盞燈，初始時一盞也沒有。按一下其中一盞，即可將它放在圓形底座上並設定亮度與顏色；也可以按 **+** 新增一盞",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "ff5b698a47ed2c338e16025f20494a2e73fd9f335e917a1c53d5cb45b7f859b2",
+      "machineHash": "ff5b698a47ed2c338e16025f20494a2e73fd9f335e917a1c53d5cb45b7f859b2",
+      "machineText": "Constructor 自有控制項上最多可使用四盞燈，初始設定為一盞從上方照射的白燈。按一下其中一盞，即可將它放在圓形墊上並設定其強度與顏色；也可按 **+** 新增一盞燈",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:36:22Z"
+      "updatedAt": "2026-12-21T23:54:22Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",

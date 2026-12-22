@@ -14,7 +14,7 @@ Abra **Configurações…** no menu Mais (**⋯**) ou pressione Ctrl+, (⌘, no 
 | **Visual** | Digital Wales, com as cores da marca Wails, ou Clássico |
 | **Claro ou escuro** | Igual ao sistema, Claro ou Escuro. O botão Aparência na barra superior também define esta opção |
 | **Gradientes da marca nos destaques** | Ativados ou desativados, com Digital Wales |
-| **Luzes** | Até quatro luzes nos próprios controles do Constructor, que inicialmente não têm nenhuma. Clique em uma luz para colocá-la em uma base circular e definir sua intensidade e cor, ou em **+** para adicionar uma |
+| **Luzes** | Até quatro luzes nos próprios controles do Constructor, começando com uma luz branca vinda de cima. Clique em uma delas para posicioná-la em uma base redonda e definir sua intensidade e cor, ou use **+** para adicionar uma luz |
 | **Tamanho do texto** | Menor, Padrão, Maior ou Máximo, para todo o texto do Constructor |
 | **Fonte da interface** | Inter ou outra fonte encontrada no seu computador, a partir da próxima inicialização |
 | **Reduzir movimento** | Interrompe a animação dos painéis, do seletor de estágios e do progresso |

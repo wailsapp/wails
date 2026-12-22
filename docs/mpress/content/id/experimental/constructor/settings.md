@@ -14,7 +14,7 @@ Buka **Pengaturan…** dari menu Lainnya (**⋯**), atau tekan Ctrl+, (⌘, di m
 | **Tampilan** | Digital Wales, dengan warna merek Wails, atau Klasik |
 | **Terang atau gelap** | Mengikuti desktop, Terang, atau Gelap. Tombol Tampilan di bilah atas juga mengatur pilihan ini |
 | **Gradien merek pada sorotan** | Aktif atau nonaktif, dengan Digital Wales |
-| **Lampu** | Hingga empat lampu pada kontrol Constructor sendiri, yang awalnya tanpa lampu. Klik salah satunya untuk menempatkannya pada bidang bundar dan mengatur intensitas serta warnanya, atau klik **+** untuk menambahkan lampu |
+| **Lampu** | Hingga empat cahaya pada kontrol milik Constructor sendiri, yang awalnya menggunakan satu cahaya putih dari atas. Klik salah satunya untuk menempatkannya pada bidang bundar serta mengatur intensitas dan warnanya, atau **+** untuk menambahkan cahaya |
 | **Ukuran teks** | Lebih kecil, Bawaan, Lebih besar, atau Terbesar, untuk semua teks Constructor |
 | **Font antarmuka** | Inter, atau font lain yang ditemukan di komputer Anda, mulai saat aplikasi dibuka kembali |
 | **Kurangi gerakan** | Menghentikan animasi panel, pengalih stage, dan progres |

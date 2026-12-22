@@ -14,7 +14,7 @@ sourcePath: "experimental/constructor/settings.md"
 | **Erscheinungsbild** | Digital Wales in den Farben der Wails-Marke oder Klassisch |
 | **Hell oder dunkel** | Wie der Desktop, Hell oder Dunkel. Dies lässt sich auch über die Schaltfläche für das Erscheinungsbild in der oberen Leiste festlegen |
 | **Markenfarbverläufe bei Hervorhebungen** | Mit Digital Wales ein oder aus |
-| **Lichter** | Bis zu vier Lichter auf den eigenen Steuerelementen von Constructor; anfangs sind keine vorhanden. Klicken Sie auf ein Licht, um es auf einer runden Fläche zu platzieren und seine Stärke und Farbe festzulegen, oder auf **+**, um eines hinzuzufügen |
+| **Lichter** | Bis zu vier Lichtquellen für die Bedienelemente von Constructor; standardmäßig ist eine weiße Lichtquelle von oben aktiv. Klicken Sie auf eine Lichtquelle, um sie auf einem runden Feld zu positionieren und ihre Stärke und Farbe festzulegen, oder verwenden Sie **+**, um eine hinzuzufügen. |
 | **Textgröße** | Kleiner, Standard, Größer oder Am größten für den gesamten Text in Constructor |
 | **Oberflächenschriftart** | Inter oder eine andere auf Ihrem Computer vorhandene Schriftart; wirksam ab dem nächsten Start |
 | **Bewegung reduzieren** | Deaktiviert die Animation von Bereichen, der Arbeitsflächenumschaltung und des Fortschritts |

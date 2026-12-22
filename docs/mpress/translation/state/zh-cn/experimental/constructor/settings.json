@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:35:56Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "2e50e8936fcc470e3caf476de50b66c25509371ce24f615d22ecbcc87559c846",
-      "machineHash": "2e50e8936fcc470e3caf476de50b66c25509371ce24f615d22ecbcc87559c846",
-      "machineText": "Constructor 自带的控件上最多可有四盏灯，初始时一盏也没有。单击一盏灯可将其放到圆形垫上，并设置其强度和颜色；也可按 **+** 添加一盏灯",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "a806e32a0910b943304c183569d9296f6d79c333a9b3c8db3e5b3da1926d0700",
+      "machineHash": "a806e32a0910b943304c183569d9296f6d79c333a9b3c8db3e5b3da1926d0700",
+      "machineText": "Constructor 自身的控件上最多可有四盏灯，初始状态下有一盏从上方照射的白灯。单击一盏灯，将其放置在圆形垫上并设置强度和颜色；也可按 **+** 添加一盏灯。",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:35:56Z"
+      "updatedAt": "2026-12-21T23:54:48Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",

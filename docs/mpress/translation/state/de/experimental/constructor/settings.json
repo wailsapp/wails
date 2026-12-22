@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:35:39Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "3b6365666fde38148333ca6ee3b495e118eff6c58e07cdecc90a08c9947c4ba9",
-      "machineHash": "3b6365666fde38148333ca6ee3b495e118eff6c58e07cdecc90a08c9947c4ba9",
-      "machineText": "Bis zu vier Lichter auf den eigenen Steuerelementen von Constructor; anfangs sind keine vorhanden. Klicken Sie auf ein Licht, um es auf einer runden Fläche zu platzieren und seine Stärke und Farbe festzulegen, oder auf **+**, um eines hinzuzufügen",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "1e6e31fe85cf22f6b8c71da3f76bc2f52bd6e99dd81ac11f01ad57b862228fab",
+      "machineHash": "1e6e31fe85cf22f6b8c71da3f76bc2f52bd6e99dd81ac11f01ad57b862228fab",
+      "machineText": "Bis zu vier Lichtquellen für die Bedienelemente von Constructor; standardmäßig ist eine weiße Lichtquelle von oben aktiv. Klicken Sie auf eine Lichtquelle, um sie auf einem runden Feld zu positionieren und ihre Stärke und Farbe festzulegen, oder verwenden Sie **+**, um eine hinzuzufügen.",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:35:39Z"
+      "updatedAt": "2026-12-21T23:53:51Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",

@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:35:51Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "a6f643e00769819e2fbb5a58d149b83265a2644fd6e310942a3e6dab48c86148",
-      "machineHash": "a6f643e00769819e2fbb5a58d149b83265a2644fd6e310942a3e6dab48c86148",
-      "machineText": "До четырёх источников света на элементах управления самого Constructor; изначально их нет. Щёлкните источник, чтобы поместить его на круглую площадку и настроить интенсивность и цвет, либо нажмите **+**, чтобы добавить источник",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "6a5164e1abc3c65180069b97d1767f1ff17ffe94af7f15b22fc0513c573f4450",
+      "machineHash": "6a5164e1abc3c65180069b97d1767f1ff17ffe94af7f15b22fc0513c573f4450",
+      "machineText": "До четырёх источников света для собственных элементов управления Constructor; по умолчанию используется один источник белого света сверху. Щёлкните источник, чтобы поместить его на круглую площадку и настроить интенсивность и цвет, либо нажмите **+**, чтобы добавить источник",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:35:51Z"
+      "updatedAt": "2026-12-21T23:53:51Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",

@@ -88,8 +88,8 @@ This makes a production build you can hand to someone, in `bin/`:
   been tested. The real answer is a Developer ID certificate and notarization: put them
   under `signing` and `notarization` in the `darwin` block of `wails.yaml`, then run
   `wails3 sign`.
-- Windows: `{{.BinaryName}}.exe`, and an installer if NSIS is installed. Both carry the icon and
-  version.
+- Windows: `{{.BinaryName}}.exe`, and an installer made in Go. Both carry the icon and
+  version. NSIS is needed only for what only NSIS does, such as your own installer script.
 - Linux: `.deb`, `.rpm` and Arch packages, which install GTK 4 and WebKitGTK as
   dependencies, and an AppImage that bundles them. The AppImage can only be made on Linux,
   and needs an internet connection the first time; if it cannot be made you are told why,

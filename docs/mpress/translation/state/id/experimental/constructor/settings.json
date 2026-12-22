@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:35:35Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "29e8e1f80649d152d8165e24d469b95fc8d8db18fd2ec712866f0024c2e0727d",
-      "machineHash": "29e8e1f80649d152d8165e24d469b95fc8d8db18fd2ec712866f0024c2e0727d",
-      "machineText": "Hingga empat lampu pada kontrol Constructor sendiri, yang awalnya tanpa lampu. Klik salah satunya untuk menempatkannya pada bidang bundar dan mengatur intensitas serta warnanya, atau klik **+** untuk menambahkan lampu",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "66cfebcaaf72a458ea2b5e0c7b9785970213884169d7d4038c0f8ff3387e7ebe",
+      "machineHash": "66cfebcaaf72a458ea2b5e0c7b9785970213884169d7d4038c0f8ff3387e7ebe",
+      "machineText": "Hingga empat cahaya pada kontrol milik Constructor sendiri, yang awalnya menggunakan satu cahaya putih dari atas. Klik salah satunya untuk menempatkannya pada bidang bundar serta mengatur intensitas dan warnanya, atau **+** untuk menambahkan cahaya",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:35:35Z"
+      "updatedAt": "2026-12-21T23:53:51Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",

@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:35:27Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "7b9d9b8a631264db2f634bbd2db15fe5a01b24387ce6af670c418e60131d19aa",
-      "machineHash": "7b9d9b8a631264db2f634bbd2db15fe5a01b24387ce6af670c418e60131d19aa",
-      "machineText": "Até quatro luzes nos próprios controles do Constructor, que inicialmente não têm nenhuma. Clique em uma luz para colocá-la em uma base circular e definir sua intensidade e cor, ou em **+** para adicionar uma",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "ece24c6577ce34cbc7e074281d7459f75c015eba4b93060b3647cf32ff71e746",
+      "machineHash": "ece24c6577ce34cbc7e074281d7459f75c015eba4b93060b3647cf32ff71e746",
+      "machineText": "Até quatro luzes nos próprios controles do Constructor, começando com uma luz branca vinda de cima. Clique em uma delas para posicioná-la em uma base redonda e definir sua intensidade e cor, ou use **+** para adicionar uma luz",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:35:27Z"
+      "updatedAt": "2026-12-21T23:53:52Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",

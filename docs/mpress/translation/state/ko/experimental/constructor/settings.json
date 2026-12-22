@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T22:42:21Z"
     },
     "b0012-cell-01": {
-      "sourceHash": "ae24a8447d905c69b2e1b73aebb065a722a5bdfdaf81bbd88c0ed96cfff63929",
-      "targetHash": "0ba113e5acf3eb1e7902c175f6814c28276d370e632df1120d9eff7d1adfcf25",
-      "machineHash": "0ba113e5acf3eb1e7902c175f6814c28276d370e632df1120d9eff7d1adfcf25",
-      "machineText": "처음에는 조명이 없는 Constructor 자체 컨트롤에 최대 4개의 조명을 추가할 수 있습니다. 조명 하나를 클릭하여 원형 패드에 배치하고 강도와 색상을 설정하거나, **+** 키를 눌러 조명 하나를 추가합니다.",
+      "sourceHash": "b27ae8fb431f06b8b96dfea51ebe246cfd38228ef9f828b7c0c42f683aa31355",
+      "targetHash": "e520696591affb6f7a25e12bb8f269c945ac83aef6ca07fedc26a3a033152bec",
+      "machineHash": "e520696591affb6f7a25e12bb8f269c945ac83aef6ca07fedc26a3a033152bec",
+      "machineText": "Constructor 자체 컨트롤에는 최대 네 개의 조명을 사용할 수 있으며, 처음에는 위쪽에서 비추는 흰색 조명 하나가 배치됩니다. 조명을 클릭해 원형 패드에 놓고 밝기와 색상을 설정하거나, **+** 키를 눌러 조명을 하나 추가하세요.",
       "status": "machine-translated",
-      "sourcePreview": "Up to four lights on Constructor's own controls, which start with none. Click one to place it on a r…",
+      "sourcePreview": "Up to four lights on Constructor's own controls, which start with one white light from above. Click …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:42:21Z"
+      "updatedAt": "2026-12-21T23:54:31Z"
     },
     "b0013-cell-01": {
       "sourceHash": "86989d348905794bf2cc57f8c8e14f8df087017d3082bf2c878c51be4ac369a8",
