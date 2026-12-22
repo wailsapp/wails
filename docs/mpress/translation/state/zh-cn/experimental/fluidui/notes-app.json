@@ -8,51 +8,51 @@
   "segments": {
     "a0001-alt-01": {
       "sourceHash": "326a8f5e8ec640714f363a9cf5679e42a2bde8f867fccce29bcd1f14aa1b8ea8",
-      "targetHash": "2d98aa10427dcaa6a16f757831ec86427ca77a2b81b8fc4c6dbf61bae271637f",
-      "machineHash": "2d98aa10427dcaa6a16f757831ec86427ca77a2b81b8fc4c6dbf61bae271637f",
-      "machineText": "包含三条笔记的笔记应用：列表中选中了“Groceries”，其标题和笔记内容已打开供编辑，并显示“Save”和“Delete”按钮",
+      "targetHash": "2a928710caadb9e78787676f6824fe3f61fe6cce6b7d020e04225d84d09dd921",
+      "machineHash": "2a928710caadb9e78787676f6824fe3f61fe6cce6b7d020e04225d84d09dd921",
+      "machineText": "包含三条笔记的笔记应用：列表中选中了“Groceries”，其标题和笔记内容已打开以供编辑，并有“保存”和“删除”按钮",
       "status": "machine-translated",
       "sourcePreview": "The notes app with three notes: Groceries chosen in the list, and its title and note open to edit wi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "a0002-alt-01": {
       "sourceHash": "cee2d318b2bff066d77d4bb270ba54798a026a5dad956598565ede92d50f3175",
-      "targetHash": "3a8fa873851e7d42dcd430c7f7e16da00aa471f6b79f36588e8155cd375b3e0e",
-      "machineHash": "3a8fa873851e7d42dcd430c7f7e16da00aa471f6b79f36588e8155cd375b3e0e",
-      "machineText": "两条标题相同的记录，其中选中了第二条，下方字段显示其正文以及打开的是哪条笔记",
+      "targetHash": "9a293862e61696bb54158779fd6c6d146c267d699696b0e6920fa96b76242605",
+      "machineHash": "9a293862e61696bb54158779fd6c6d146c267d699696b0e6920fa96b76242605",
+      "machineText": "两条标题相同的记录，其中第二条已被选中，下方字段显示其正文以及打开的是哪条笔记",
       "status": "machine-translated",
       "sourcePreview": "Two records with the same title, the second chosen, and the field below showing its body and which n…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0001-text-01": {
-      "sourceHash": "de09c0a49403628e49ff5d6c2dcc4e67dbeb978d9e0eb3df2e2ce0807b15f417",
-      "targetHash": "d04c58c6c116f391cb879f404097a9d6fdc7a919bf21476dd7c35ba7b9456803",
-      "machineHash": "d04c58c6c116f391cb879f404097a9d6fdc7a919bf21476dd7c35ba7b9456803",
-      "machineText": "这是一个全部写在单个文件中的完整应用：笔记列表、用于编辑一条笔记的表单，以及磁盘上的 JSON 数据。用它替换`main.go`中的全部内容，然后保存。",
+      "sourceHash": "8bbec2fe01d95c53a5412257d98964079de032dd31fe20ba4afad359a573c955",
+      "targetHash": "35dead6c106fe848ea7033567911cce88e827b428d4454d897273f4c350f29a5",
+      "machineHash": "35dead6c106fe848ea7033567911cce88e827b428d4454d897273f4c350f29a5",
+      "machineText": "本指南展示大多数应用所需的部分：记录列表、用于编辑单条记录的表单，以及在磁盘或数据库中保存这些记录的位置。指南先给出一个完整的应用，即写在单个文件中的笔记应用，然后逐一说明各个部分。用它替换 `main.go` 中的所有内容，然后保存。",
       "status": "machine-translated",
-      "sourcePreview": "This is a whole application in one file: a list of notes, a form to edit one, and JSON on disk. Repl…",
+      "sourcePreview": "This guide shows the parts most applications need: a list of records, a form to edit one, and somewh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0002-text-01": {
-      "sourceHash": "d930161a55bfab4a2c0674d3d9e1613b364304262c32b253ea211129cf667114",
-      "targetHash": "372268a2af463db9f601a396b1ae5c65cc3138378f6e88383af7b034a000756c",
-      "machineHash": "372268a2af463db9f601a396b1ae5c65cc3138378f6e88383af7b034a000756c",
-      "machineText": "另一个节奏更慢的分步版本会逐一构建各个部分，并将数据存储在数据库中。\n要按该版本操作，请阅读[使用 Go 和 FluidUI 构建笔记应用](/tutorials/05-notes-fluidui/)。要在不编写 Go 代码的情况下创建笔记应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。",
+      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
+      "targetHash": "68a81fe4ea1929e46c4d61b1b82d27eea2e0bde2ed6ae84c4a333338d89c29a1",
+      "machineHash": "68a81fe4ea1929e46c4d61b1b82d27eea2e0bde2ed6ae84c4a333338d89c29a1",
+      "machineText": "本指南假定你已了解[状态和绑定](/experimental/fluidui/state/)以及[事件和操作](/experimental/fluidui/events/)。如果你更愿意逐步构建同一个应用，请按照教程[使用 Go 和 FluidUI 构建笔记应用](/tutorials/05-notes-fluidui/)操作。要在不编写 Go 的情况下创建笔记应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。",
       "status": "machine-translated",
-      "sourcePreview": "A slower, step-by-step version builds it one piece at a time and stores it in a database. To follow …",
+      "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:01:24Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",
@@ -64,7 +64,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0004-heading-01": {
       "sourceHash": "977fafeeccc94a8b00863c66319eec1c8eafb7ef88fd76769aa854dc63df96d7",
@@ -76,7 +76,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0005-heading-01": {
       "sourceHash": "359e9af543d4b4eefc356eca3e9aece59eda499ea413d8af16ee54b6fc9ef04f",
@@ -88,19 +88,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0006-text-01": {
       "sourceHash": "bc74cd9eedf89fd9e6ed186068c105f89a25c8bfeee52bae598ad8eb103a580a",
-      "targetHash": "a902d918aa770b72185c6641eb6c3fc313d109484979538ff3b88f6fa69126d8",
-      "machineHash": "a902d918aa770b72185c6641eb6c3fc313d109484979538ff3b88f6fa69126d8",
-      "machineText": "`Note`承担四项职责：它既是列表中的一行，也是表单的值、保存操作的参数，以及写入磁盘的内容。无需在不同数据结构之间复制字段。",
+      "targetHash": "4d8195f44d5b63bcc23eb64a47d9ca90d53ffd57047cfed1814a780335eff968",
+      "machineHash": "4d8195f44d5b63bcc23eb64a47d9ca90d53ffd57047cfed1814a780335eff968",
+      "machineText": "`Note` 承担四项职责：它既是列表中的一行，也是表单的值、保存操作的参数和写入磁盘的内容。无需在不同结构之间复制字段。",
       "status": "machine-translated",
       "sourcePreview": "`Note` does four jobs: it is a row of the list, the value of the form, the argument of the save, and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0007-heading-01": {
       "sourceHash": "0aaa26d8f110684478c2c299507ee08b7cce881a4df96bcb07c444f5025e9629",
@@ -112,19 +112,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0008-text-01": {
       "sourceHash": "5bd847fd1105fd016aa808c18611cefbbb7c9470bf4e2acb52ba8e10a198b6f3",
-      "targetHash": "52651d7b42c02cc36d1092da67ee3aef4028b9df0bcdae98c7fb1526bfa05fdc",
-      "machineHash": "52651d7b42c02cc36d1092da67ee3aef4028b9df0bcdae98c7fb1526bfa05fdc",
-      "machineText": "`notes`是窗口；`window.Content`接收它，因为窗口只需要一个返回`Element`的函数。`rows`保存所有笔记。`current`保存正在编辑的那一条，也就是草稿。当`save`运行时，对它的更改会传到`rows`。",
+      "targetHash": "b9e554bdb58304eac4a1f3612075d7319d5f17cbd155b96f0e9ff8b235a2662c",
+      "machineHash": "b9e554bdb58304eac4a1f3612075d7319d5f17cbd155b96f0e9ff8b235a2662c",
+      "machineText": "`notes` 是窗口；`window.Content` 接收它，因为窗口只需要一个返回 `Element` 的函数。`rows` 保存所有笔记。`current` 保存正在编辑的那条笔记，也就是草稿。`save` 运行时，对草稿所做的更改会传到 `rows`。",
       "status": "machine-translated",
       "sourcePreview": "`notes` is the window, and `window.Content` takes it because a function that returns an `Element` is…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0009-heading-01": {
       "sourceHash": "840178c46d1953b82c2a020983ba090b9a7f7d767a9bdd646bce9548393c2666",
@@ -136,19 +136,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0010-text-01": {
       "sourceHash": "4687e56a9b4fd6622e9a45d41e0f0321776ac3e0de109ef6e68c8c5d205629e1",
-      "targetHash": "98bf595eec9317efdde1dc59b5dc8716a2afed0f57ca3248a4473de635c20c2a",
-      "machineHash": "98bf595eec9317efdde1dc59b5dc8716a2afed0f57ca3248a4473de635c20c2a",
-      "machineText": "`fluidui.List`显示`rows`，每行一个`Element`；只有视野内的行实际存在，因此一万条笔记的开销与一屏笔记相当。`Key`指定如何标识一行。`Select`将选中的行复制到`current`，因此按下一行就会填充表单。键与任何行都不匹配的值表示不选择任何行；**新建笔记**正是通过这种方式创建尚未加入列表的笔记，而删除一行会清空`current`。",
+      "targetHash": "861be40b86af83c6b3a19893b88e079d09ae49a8771e1efa9610d028a2bb6de8",
+      "machineHash": "861be40b86af83c6b3a19893b88e079d09ae49a8771e1efa9610d028a2bb6de8",
+      "machineText": "`fluidui.List` 显示 `rows`，每行一个 `Element`。只有视野内的行实际存在，因此一万条笔记的开销与一屏笔记相当。`Key` 指定如何标识一行。`Select` 将选中的行复制到 `current`，因此按下一行就会填充表单。键与所有行都不匹配的值表示不选择任何内容；**新建笔记**正是以这种方式开始创建一条尚未进入列表的笔记，而删除一行则会清空 `current`。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.List` shows `rows`, one `Element` per row, and only the rows in view exist, so ten thousand…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0011-heading-01": {
       "sourceHash": "16ec2a275b9337a1b5698b91424bb95eb42cda5bed5aeb4f78f5c53b4d9ada26",
@@ -160,19 +160,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0012-text-01": {
       "sourceHash": "3342b85d561058cfae1628f490f002cd93af01b5b6205612d36fb12a44f51b8f",
-      "targetHash": "4fec267934e1094ed89bd2196d7d0ecf70216c8be8a7e5d28b0f448a925cc1e7",
-      "machineHash": "4fec267934e1094ed89bd2196d7d0ecf70216c8be8a7e5d28b0f448a925cc1e7",
-      "machineText": "只有测试会按下、向其中输入或读取的内容才有 ID，而且这些 ID 都是常量，因此拼写错误会导致编译失败。其他内容都不需要 ID：窗口按位置标识其余内容，列表中的行则按控件在行内的位置标识。",
+      "targetHash": "b72a23ca1cbe71f5a8db08976776bd763e3eb9e909e8b3445c5b9c8e70d65766",
+      "machineHash": "b72a23ca1cbe71f5a8db08976776bd763e3eb9e909e8b3445c5b9c8e70d65766",
+      "machineText": "只有测试会按下、输入或读取的内容才有 ID，而且这些 ID 都是常量，因此拼写错误会导致编译失败。其他内容不需要 ID：窗口通过位置来确定其余内容，列表中的行则通过它们在行内的位置来确定。",
       "status": "machine-translated",
       "sourcePreview": "Only what a test presses, types into or reads has an ID, and the IDs are constants, so a typo fails …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0013-heading-01": {
       "sourceHash": "a1dac01295008d185d600c6c58674dd6828279eae4306fad353a1990ae5a3233",
@@ -184,19 +184,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0014-text-01": {
       "sourceHash": "988c97b1e07890f605d8f8dda153fe4d55662cbfccbec56e6e502b070ffc5646",
-      "targetHash": "33dbc4744697bd55b01f58f8a4b17acaa591d7331420d3d10020e9a0f1f8f3c6",
-      "machineHash": "33dbc4744697bd55b01f58f8a4b17acaa591d7331420d3d10020e9a0f1f8f3c6",
-      "machineText": "`fluidui.FieldOf`将`current`的一个字段呈现为控件可以绑定的值，因此在**标题**中输入内容会更改`Title`，而不会影响`Body`。`fluidui.Computed`派生一个值，并使其始终保持最新：这里派生的是笔记数量，以及应显示表单还是提示。",
+      "targetHash": "9c1ea9ce0be7311def753fe48b64fbde991c8676d01fe8a2a115ff0fa238e4d3",
+      "machineHash": "9c1ea9ce0be7311def753fe48b64fbde991c8676d01fe8a2a115ff0fa238e4d3",
+      "machineText": "`fluidui.FieldOf` 将 `current` 的一个字段呈现为控件可以绑定的值，因此在**标题**中输入会更改 `Title`，而不会影响 `Body`。`fluidui.Computed` 会派生一个值，并让它始终保持最新；这里派生的是笔记数量，以及应显示表单还是提示。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.FieldOf` presents one field of `current` as something a control can bind, so typing in **Ti…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0015-heading-01": {
       "sourceHash": "7b893bca5e57b5d36afca6062764643fc0b54c0465e560820b478ee8b034e602",
@@ -208,19 +208,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0016-text-01": {
       "sourceHash": "aa27f431bff7cb75b59ac31f533b52fa2eaa87ebbfb5bf804f6eb109415ae668",
-      "targetHash": "3a6ea7a62f75b0b4936473739c6fad3497701e0ce86b37a65075d4ab4d1013fc",
-      "machineHash": "3a6ea7a62f75b0b4936473739c6fad3497701e0ce86b37a65075d4ab4d1013fc",
-      "machineText": "`fluidui.FormOf`是绑定到`current`的表单。只需`Required`：在标题为空时按下**保存**，字段就会说明原因并获得焦点。表单中最后一个默认变体的按钮会提交表单，就像在单行字段中按 Enter 一样；随后`save`会接收笔记在该时刻的状态并运行。操作会在 UI 线程之外按顺序逐个运行，因此`save`和`remove`无需加锁即可读取和设置`rows`。`DoWith`和`fluidui.With`以相同方式处理**删除**。",
+      "targetHash": "a84a04bc9d0cfbe36c9d96742f1bf9b4a0c442ae6959058733c76c5cc0f3a4d1",
+      "machineHash": "a84a04bc9d0cfbe36c9d96742f1bf9b4a0c442ae6959058733c76c5cc0f3a4d1",
+      "machineText": "`fluidui.FormOf` 是基于 `current` 的表单。只需 `Required`：在标题为空时按下**保存**，字段就会说明原因并获得焦点。表单中最后一个默认变体的按钮会提交表单，在单行字段中按 Enter 也会如此；随后 `save` 会接收笔记在那一刻的状态并运行。操作会按顺序逐个运行，并且不在 UI 线程上运行，因此 `save` 和 `remove` 可以读取并设置 `rows`，无需加锁。`DoWith` 和 `fluidui.With` 让**删除**获得相同的处理。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.FormOf` is a form on `current`. `Required` is all it takes: press **Save** with an empty ti…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0017-heading-01": {
       "sourceHash": "08bde03944a1c052b4e38e20f4f3c5a8e962ff53c470d4495f587ffb8d60c9a5",
@@ -232,19 +232,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0018-text-01": {
       "sourceHash": "cf96bfabf0c57d807cd112318a0959890285fe8165d45e9b9949da1e4790c054",
-      "targetHash": "9572047cd511db99715cd516f24704344da3a7d2d1da1948b22e476f1f1fddc0",
-      "machineHash": "9572047cd511db99715cd516f24704344da3a7d2d1da1948b22e476f1f1fddc0",
-      "machineText": "每次发生更改后，`fluidui.Keep`都会在 UI 线程之外调用`store`，因此界面绝不会等待磁盘操作。如果保存期间又有更改到来，只会写入最新版本。`store`会写入一个新文件，再将其重命名，因此写入失败不会丢失任何内容。请将要保存的内容放在`os.UserConfigDir()`中，不要放在应用旁边，因为应用所在的位置可能不可写。",
+      "targetHash": "1470ac34d5522688756834cfda24e21c39ac4ee924648643295fa24aeee7abbb",
+      "machineHash": "1470ac34d5522688756834cfda24e21c39ac4ee924648643295fa24aeee7abbb",
+      "machineText": "每次更改后，`fluidui.Keep` 都会在 UI 线程之外调用 `store`，因此界面绝不会等待磁盘。如果保存过程中又有更改到达，只会写入最新的更改。`store` 会写入一个新文件并将其重命名，因此写入失败不会丢失任何内容。请将要保存的内容放在 `os.UserConfigDir()` 中，而不是应用旁边，因为应用所在的位置可能不可写。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.Keep` calls `store` after each change, off the UI thread, so the interface never waits for …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0019-heading-01": {
       "sourceHash": "cb702378f31507efa79a2a2c6046050bc9f578f149c88e3c0a3d9532ab4b5300",
@@ -256,19 +256,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0020-text-01": {
       "sourceHash": "71384e0e31f02afe65d53c717a0c92a4ca238c1c532c765a6a8b26f32ad21022",
-      "targetHash": "fce5533db379590943be4ee5478c8b7bfa0a9f116fe37534777822c62534e9c0",
-      "machineHash": "fce5533db379590943be4ee5478c8b7bfa0a9f116fe37534777822c62534e9c0",
-      "machineText": "操作或返回错误的`Keep`会在浮层通知中显示该错误，因此`store`只需说明出了什么问题。可以替换默认处理方式。`UI.OnActionError`会接收每一次失败。",
+      "targetHash": "8b70b8dd72b38b570c0f2cfe5f423317c839102dd50126d166bb581eb89d7cb8",
+      "machineHash": "8b70b8dd72b38b570c0f2cfe5f423317c839102dd50126d166bb581eb89d7cb8",
+      "machineText": "操作或返回错误的 `Keep` 会在消息提示中显示该错误，因此 `store` 只需说明出了什么问题。可以替换默认处理方式。`UI.OnActionError` 会接收每一次失败。",
       "status": "machine-translated",
       "sourcePreview": "An action or a `Keep` that returns an error shows it in a toast, so `store` only has to say what wen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0021-heading-01": {
       "sourceHash": "2146f26a62045f5817fa6d2668614db8d121dc95505a9a159cb74cd19b1c0307",
@@ -280,19 +280,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0022-text-01": {
       "sourceHash": "b31438b633aee1fbe9bf50c5ac88cdc266f0f2a6cfee117de0bd0cee9cabcc3a",
-      "targetHash": "d56315f56c137325cb50105d6a3a93431b34fb67cd63a6a2fe6ee241010214cf",
-      "machineHash": "d56315f56c137325cb50105d6a3a93431b34fb67cd63a6a2fe6ee241010214cf",
-      "machineText": "记录列表由切片的`fluidui.Property`、用于创建行的函数和`Key`组成。用以下内容替换`main.go`并运行。它包含两条标题相同的笔记：",
+      "targetHash": "1a7e20c636351bdde7ed2e90fc21e756cb5799335ca0c2c85bc479202de60894",
+      "machineHash": "1a7e20c636351bdde7ed2e90fc21e756cb5799335ca0c2c85bc479202de60894",
+      "machineText": "记录列表由切片的 `fluidui.Property`、用于创建行的函数和 `Key` 组成。用以下内容替换 `main.go` 并运行。它包含两条标题相同的笔记：",
       "status": "machine-translated",
       "sourcePreview": "A list of records is a `fluidui.Property` of a slice, a function that makes a row, and `Key`. Replac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0023-heading-01": {
       "sourceHash": "f1cd7958f8a80b346ed4a3f56c8359e25aa73d557cf11722bc04fd93e8a66421",
@@ -304,19 +304,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0024-text-01": {
       "sourceHash": "219c4584e592ab0330de609415cc1723c3cf04d30dbc72694a5b973c664a911b",
-      "targetHash": "f16e97d1d61f2793bc0afc85a2446f1152dcfd63cac3baa22186c3ea5c4bf7fa",
-      "machineHash": "f16e97d1d61f2793bc0afc85a2446f1152dcfd63cac3baa22186c3ea5c4bf7fa",
-      "machineText": "按下第二行后会出现**Flour and butter**，因为`Key`规定，无论一行显示什么，其`ID`才是该行的标识。这样才能安全地保存或删除选中的行。键必须唯一、不能为空，并且在编辑记录时不得改变，因此应使用 ID，绝不能使用标题。`Select`需要`Key`，缺少它就会拒绝启动。",
+      "targetHash": "8affa93aa12f73ee86ebee455d4ed38f9ccdb0e98c8ddafa7e47d47fec535051",
+      "machineHash": "8affa93aa12f73ee86ebee455d4ed38f9ccdb0e98c8ddafa7e47d47fec535051",
+      "machineText": "按下第二行后会出现**Flour and butter**，因为 `Key` 指定一行由其 `ID` 标识，而不是由它显示的内容标识。这样才能安全地保存或删除选中的行。键必须唯一、不能为空，并且在编辑记录时不得改变，因此应使用 ID，绝不要使用标题。`Select` 需要 `Key`，缺少它时会拒绝启动。",
       "status": "machine-translated",
       "sourcePreview": "Press the second row and **Flour and butter** appears, because `Key` says that a row is its `ID`, wh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0025-heading-01": {
       "sourceHash": "75c3398aa5dfe17a05354b8999366ac7d61f4d2ca570a1b105b7aad28e5d5c1c",
@@ -328,19 +328,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0026-text-01": {
       "sourceHash": "ccf3791e6b0eb9f90101ebb47111b3bba439deb3a5c750a9c62c5cb5d3ba6e55",
-      "targetHash": "bf5bc6143c29a2cf7fba56ede7f1d4cedcb738fd429aacd74a2e9bd3a5803eb1",
-      "machineHash": "bf5bc6143c29a2cf7fba56ede7f1d4cedcb738fd429aacd74a2e9bd3a5803eb1",
-      "machineText": "`Select`会在`current`中保存整行的副本，表单编辑的就是这个副本。`OnRow`会携带选中的行在操作队列中运行，因此可以执行耗时操作；它接收到的是该行在选中时刻的状态。",
+      "targetHash": "18002291e247aa1cdfc257f80e9319c4652c96ecaa98f542f52081a4cad464c6",
+      "machineHash": "18002291e247aa1cdfc257f80e9319c4652c96ecaa98f542f52081a4cad464c6",
+      "machineText": "`Select` 会在 `current` 中保存整行的副本，表单编辑的正是这个副本。`OnRow` 会在操作队列中运行，并接收选中的行，因此它可以耗时较长；传给它的是该行在选中那一刻的状态。",
       "status": "machine-translated",
       "sourcePreview": "`Select` keeps a copy of the whole row in `current`, which is what a form edits. `OnRow` runs on the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0027-heading-01": {
       "sourceHash": "af5fab1cd1a25c3db4d844c38126d1910c08a89cf020dad166e2e267668fa027",
@@ -352,69 +352,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0028-text-01": {
       "sourceHash": "f9365759b7dfd2ceed70522f64411d244f2109b9ccdd1c90639234f9437ee443",
-      "targetHash": "2e4f5939d4c0e8a2a94903c4b680381bad313275116ab0b38098f9286f2e7e3b",
-      "machineHash": "2e4f5939d4c0e8a2a94903c4b680381bad313275116ab0b38098f9286f2e7e3b",
-      "machineText": "除非指定高度，否则列表会填满其父级。在可滚动的容器中没有可供填充的高度，因此列表高度与各行的总高度相同，但最多不超过窗口高度，其余内容由列表自身滚动。",
+      "targetHash": "3c247b773840d179f0b361a0a1f8917d4be5b9c1cec085e8ae82e20e158c6fc1",
+      "machineHash": "3c247b773840d179f0b361a0a1f8917d4be5b9c1cec085e8ae82e20e158c6fc1",
+      "machineText": "除非为列表指定高度，否则它会填满父级。在可滚动的容器内没有可供填充的高度，因此列表的高度与其所有行相同，但最多不超过窗口高度，其余内容由列表自身滚动。",
       "status": "machine-translated",
       "sourcePreview": "A list fills its parent unless you give it a height. Inside something that scrolls there is no heigh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0029-heading-01": {
-      "sourceHash": "9742048e831d04bc2abe107252c38fa5519f39fb96d7ff34b06949eae355c4bd",
-      "targetHash": "c8d726e3723834ecd5448808417d59da8721d87d096b2f88903e3f99ea9474d5",
-      "machineHash": "c8d726e3723834ecd5448808417d59da8721d87d096b2f88903e3f99ea9474d5",
-      "machineText": "滚动回顶部",
-      "status": "machine-translated",
-      "sourcePreview": "Scroll back to the top",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
-    },
-    "b0030-text-01": {
-      "sourceHash": "a50abf32cd143cc042241c4ad502791e9b2b47df28ecd54501f0d709c1dd8caf",
-      "targetHash": "21babec9fae1b1035a992ee5700ddf40f06b3b7e9eed88c32baf7eaa17d463e7",
-      "machineHash": "21babec9fae1b1035a992ee5700ddf40f06b3b7e9eed88c32baf7eaa17d463e7",
-      "machineText": "内容变化时，滚动区域会保留其偏移量，因此改为显示另一项的页面会从上一项最后停留的位置开始。当用户导航时调用`UI.ScrollTo`，并用`0, 0`表示顶部。`ui`是窗口的`*fluidui.UI`，即其`window.View`的`UI`字段：",
-      "status": "machine-translated",
-      "sourcePreview": "A scroll area keeps its offset when its content changes, so a page that shows another item starts wh…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
-    },
-    "b0031-text-01": {
-      "sourceHash": "b4f60f224387ea23995d9441edb747cf004f4ffdcaa0ac5c0eae47274e0739f2",
-      "targetHash": "d892d066b65629ee282280a51f8e39ba125f80dd514dbcfaafdb9daa69484ceb",
-      "machineHash": "d892d066b65629ee282280a51f8e39ba125f80dd514dbcfaafdb9daa69484ceb",
-      "machineText": "`ScrollToSmooth`接收相同的参数，但会以缓动动画滚动到该位置。两者都会将偏移量限制在内容范围内；如果 ID 指向的不是滚动区域，两者都会返回错误。",
-      "status": "machine-translated",
-      "sourcePreview": "`ScrollToSmooth` takes the same arguments and eases there instead. Both clamp the offset to the cont…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
-    },
-    "b0032-heading-01": {
       "sourceHash": "19f3fcb34a82daa8c90350f75ecc24fc898a991eda2bf8184039f7527d6e1f28",
-      "targetHash": "ca939d7f0d0421b6be5c17d44795dbb57550497134cf0e19fec2a86f1eb6d1ca",
-      "machineHash": "ca939d7f0d0421b6be5c17d44795dbb57550497134cf0e19fec2a86f1eb6d1ca",
-      "machineText": "存入数据库",
+      "targetHash": "1b4eaa9b2f84365a96fff84584bb405b270d4fa352c1c1301fd4531a32ec301d",
+      "machineHash": "1b4eaa9b2f84365a96fff84584bb405b270d4fa352c1c1301fd4531a32ec301d",
+      "machineText": "存储到数据库",
       "status": "machine-translated",
       "sourcePreview": "Store it in a database",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
-    "b0033-heading-01": {
+    "b0030-heading-01": {
       "sourceHash": "929e39c26a10062144c6ab033144d167aee2a4d9ff341720d40347444070202f",
       "targetHash": "6b8222b3301ba496d970df2cf67c09672000b495fa6ea38d1df41c06714febc3",
       "machineHash": "6b8222b3301ba496d970df2cf67c09672000b495fa6ea38d1df41c06714febc3",
@@ -424,21 +388,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
-    "b0034-text-01": {
+    "b0031-text-01": {
       "sourceHash": "4adc7d4c0711a774862a5bfb40203a99b7b4fed841465e792796ea39a2462f56",
-      "targetHash": "ee32cd1123a0bf1c2b85e70060c9eb33a3c7d55fba9be69382d4bfd745dda5fa",
-      "machineHash": "ee32cd1123a0bf1c2b85e70060c9eb33a3c7d55fba9be69382d4bfd745dda5fa",
-      "machineText": "`pkg/data`使用纯 Go 将结构体存入 SQLite，因此不会向构建中添加 C 库。结构体就是架构，无需 SQL，所以表单、行和记录是同一个值：",
+      "targetHash": "352f920979294e45662c83e120aafaf218a2e89aa61f7a6b7b497ac73673f6d2",
+      "machineHash": "352f920979294e45662c83e120aafaf218a2e89aa61f7a6b7b497ac73673f6d2",
+      "machineText": "`pkg/data` 使用纯 Go 将结构体保存在 SQLite 中，因此不会向构建中添加 C 库。结构体就是模式，而且无需 SQL，因此表单、行和记录使用同一个值：",
       "status": "machine-translated",
       "sourcePreview": "`pkg/data` keeps structs in SQLite, in pure Go, so it adds no C library to a build. The struct is th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
-    "b0035-heading-01": {
+    "b0032-heading-01": {
       "sourceHash": "3d9dba34e7b2d2c66de17619d74e30a7995a93d2d5e2cb1ddd1cfb39b969cd8a",
       "targetHash": "c845f7d2c6a52df189b17a23fc6e50d086035b41703c51127f75ca9cda1f5146",
       "machineHash": "c845f7d2c6a52df189b17a23fc6e50d086035b41703c51127f75ca9cda1f5146",
@@ -448,33 +412,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
-    "b0036-text-01": {
-      "sourceHash": "6b6e20b9ebd30a31eadacb8403dc2df9adad29c9f5d5e0c0d42d74d75654c27a",
-      "targetHash": "dd72dedf12c61fe5f83b64614489edd2773824d26a1ee7baf2c0aec7047a9505",
-      "machineHash": "dd72dedf12c61fe5f83b64614489edd2773824d26a1ee7baf2c0aec7047a9505",
-      "machineText": "`all`的绑定方式与任何`Ref`相同，而`notes.Put`和`notes.Delete`正是表单和操作所接收的函数，中间不需要任何转换：",
+    "b0033-text-01": {
+      "sourceHash": "b3336f7877e8e49734c6e49b87a39f01d5c1b518bd953362876c0860044436c1",
+      "targetHash": "2fd25bbc81c575f95f4c36fb40f20f313756d37ad7ed6ea966ae2af70e6315ef",
+      "machineHash": "2fd25bbc81c575f95f4c36fb40f20f313756d37ad7ed6ea966ae2af70e6315ef",
+      "machineText": "`all` 的绑定方式与任何 `Ref` 相同，而 `store.Put` 和 `store.Delete` 正是表单和操作所接收的函数，中间无需任何转换。`fields` 代表表单的字段，与上面的完整应用相同：",
       "status": "machine-translated",
-      "sourcePreview": "`all` binds as any `Ref` does, and `notes.Put` and `notes.Delete` are the functions a form and an ac…",
+      "sourcePreview": "`all` binds as any `Ref` does, and `store.Put` and `store.Delete` are the functions a form and an ac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
-    "b0037-text-01": {
+    "b0034-text-01": {
       "sourceHash": "f737c4c6a07e047e8aad90687f197d109dd89d67d347d7fd5266f6ad8916f791",
-      "targetHash": "0f56486879716572e098e141b7589f8d376f386a14da6aa182c4741230f09015",
-      "machineHash": "0f56486879716572e098e141b7589f8d376f386a14da6aa182c4741230f09015",
-      "machineText": "与任何操作一样，写入会在 UI 线程之外运行；操作结束时，列表已经同步更新。失败会成为该操作的错误。创建草稿时就为其分配 ID，这样保存两次会更新同一条记录。",
+      "targetHash": "e84ca7924c481f01bce0468d6e331058d7f9a87264579e1eac18fa7da7512663",
+      "machineHash": "e84ca7924c481f01bce0468d6e331058d7f9a87264579e1eac18fa7da7512663",
+      "machineText": "与任何操作一样，写入不在 UI 线程上运行，并且操作结束时列表已经同步更新。失败会成为该操作的错误。创建草稿时就为其分配 ID，这样保存两次会更新同一条记录。",
       "status": "machine-translated",
       "sourcePreview": "A write runs off the UI thread, as any action does, and the list has followed it by the time the act…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
-    "b0038-heading-01": {
+    "b0035-heading-01": {
       "sourceHash": "6642902cba18e8c3d59e87bd2506d82d894fa80a119f36d82fa1d3a1e4984515",
       "targetHash": "93383539abbdc6962fc4000c2ffbb3f71b5b535ba8742ffbaa36a17aead85d75",
       "machineHash": "93383539abbdc6962fc4000c2ffbb3f71b5b535ba8742ffbaa36a17aead85d75",
@@ -484,55 +448,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
-    "b0039-text-01": {
+    "b0036-text-01": {
       "sourceHash": "faf8f0b0cf59e03822020680d1ce4216495733992bd2d7b705fb6f40f3f6bee2",
-      "targetHash": "d2e2a4bb507349e13ca44b0e3ee855f12b40912ac8f482a3119608c867e20b9f",
-      "machineHash": "d2e2a4bb507349e13ca44b0e3ee855f12b40912ac8f482a3119608c867e20b9f",
-      "machineText": "首次导入后运行`go mod tidy`，它会将驱动程序添加到`go.mod`。从未导入`pkg/data`的项目不会包含 SQLite。要重命名字段，请使用保存旧名称的标签保留其 ID，如``Heading string `data:\"Title\"` ``所示，这样列及其中的值都会保留。其余内容请参阅`go doc github.com/wailsapp/wails/v3/pkg/data`。",
+      "targetHash": "ad5b690d1f8fefe45bcbf680b1ef5b7942028cc86e1fe3aba9648127cae82f85",
+      "machineHash": "ad5b690d1f8fefe45bcbf680b1ef5b7942028cc86e1fe3aba9648127cae82f85",
+      "machineText": "首次导入后运行 `go mod tidy`，它会将驱动程序添加到 `go.mod`。从未导入 `pkg/data` 的项目不会包含 SQLite。要重命名字段，请使用包含旧名称的标签保留其 ID，如 ``Heading string `data:\"Title\"` `` 所示，这样列及其中的值都会保留。其余内容请参阅 `go doc github.com/wailsapp/wails/v3/pkg/data`。",
       "status": "machine-translated",
       "sourcePreview": "Run `go mod tidy` after the first import, which adds the driver to `go.mod`. A project that never im…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
-    "b0040-text-01": {
-      "sourceHash": "d4674d6f12c5fee56b0efc9f925520c8c097c7e9a404a56c050ef0067cf881f6",
-      "targetHash": "1546799c2817be5487d934caf9ee0f26f50819d4e82600e677d2fef61ed18eea",
-      "machineHash": "1546799c2817be5487d934caf9ee0f26f50819d4e82600e677d2fef61ed18eea",
-      "machineText": "下一篇：[窗口](/experimental/fluidui/windows/)。",
+    "b0037-text-01": {
+      "sourceHash": "7bb2f5878c7922d0c471e25e79e4a9c04f0d8b016f15ee4149f5e16d63881989",
+      "targetHash": "c44cae51de3eeccbaa2b534bb4144e9f58e10851f5724bc1a1651f36b0ffc6e4",
+      "machineHash": "c44cae51de3eeccbaa2b534bb4144e9f58e10851f5724bc1a1651f36b0ffc6e4",
+      "machineText": "下一篇：[屏幕和导航](/experimental/fluidui/screens/)。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Windows](/experimental/fluidui/windows/).",
+      "sourcePreview": "Next: [Screens and navigation](/experimental/fluidui/screens/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "fm-description": {
-      "sourceHash": "2f0e0e82cced359d19fbcdbf216fb4d60e65e15bc6c23c8bb9e34f9c43aec73d",
-      "targetHash": "474f2ce5973bf29058417edcc7d6287d2138ee201922491b5f97aa2ce4f21f95",
-      "machineHash": "474f2ce5973bf29058417edcc7d6287d2138ee201922491b5f97aa2ce4f21f95",
-      "machineText": "在一个 Go 文件中构建笔记应用：属性、操作和列表，然后将记录存入数据库。",
+      "sourceHash": "b8ae50d06535fc6b4a33ad2e0a7c41e0e50b789e6ee13157c7be40bf9a51cbd4",
+      "targetHash": "58d641808a3e08fad2c4b95ec69ba972564ef4a53156b3d8c59b590ee6579798",
+      "machineHash": "58d641808a3e08fad2c4b95ec69ba972564ef4a53156b3d8c59b590ee6579798",
+      "machineText": "以单个 Go 文件中的笔记应用为例，展示记录列表、用于编辑单条记录的表单，以及在磁盘或数据库中存储数据的方法。",
       "status": "machine-translated",
-      "sourcePreview": "A notes app in one Go file: properties, actions and lists, then records in a database.",
+      "sourcePreview": "Lists of records, a form to edit one, and storage on disk or in a database, shown with a notes app i…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     },
     "fm-title": {
-      "sourceHash": "7074f1de8b45ab06cbcee96fa053af171d8a7648dc40f1114dcddf6b2da69849",
-      "targetHash": "c18b206b483601b3c93aa4e69a8217ccca5246b4664060e858a8024dbdb163cc",
-      "machineHash": "c18b206b483601b3c93aa4e69a8217ccca5246b4664060e858a8024dbdb163cc",
-      "machineText": "编写笔记应用",
+      "sourceHash": "0d6d7cf7cfb57ed8556f39023247345f978e9cdf970b7df590a6dced8a5aa3a7",
+      "targetHash": "07263ab9ad2ebc7e6380772cdda8b1cc0319478613e3e6c443c815f42b780252",
+      "machineHash": "07263ab9ad2ebc7e6380772cdda8b1cc0319478613e3e6c443c815f42b780252",
+      "machineText": "列表、表单和数据",
       "status": "machine-translated",
-      "sourcePreview": "Write a notes app",
+      "sourcePreview": "Lists, forms and data",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:57Z"
+      "updatedAt": "2026-12-22T11:26:18Z"
     }
   }
 }

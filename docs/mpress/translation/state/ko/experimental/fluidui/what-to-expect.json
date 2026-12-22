@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-22T09:27:03Z"
     },
     "b0026-text-01": {
-      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
-      "targetHash": "1647ff2b88a8de3fa248f89fe43e2618254656969e410fbdc17aacca46566b04",
-      "machineHash": "1647ff2b88a8de3fa248f89fe43e2618254656969e410fbdc17aacca46566b04",
-      "machineText": "다음: [배경](/experimental/fluidui/backgrounds/).",
+      "sourceHash": "8c14455284c79d2814758dddc4a5ebaf435df6381c99c3c82b53285630e48206",
+      "targetHash": "aa5770c3f626ef9040cdb85e412ecefb53b9d02bf566bb673250f0a22dc908ae",
+      "machineHash": "aa5770c3f626ef9040cdb85e412ecefb53b9d02bf566bb673250f0a22dc908ae",
+      "machineText": "[FluidUI 개요](/experimental/fluidui/)로 돌아갑니다.",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
+      "sourcePreview": "Back to the [FluidUI overview](/experimental/fluidui/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:35:52Z"
+      "updatedAt": "2026-12-22T11:29:28Z"
     },
     "fm-description": {
       "sourceHash": "58a546d5a5520fb46bc010cb092bf631e4caf83c25629bbbe2344ae12b5d647d",

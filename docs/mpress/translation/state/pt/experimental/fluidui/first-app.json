@@ -559,16 +559,16 @@
       "updatedAt": "2026-12-21T21:43:28Z"
     },
     "b0046-text-01": {
-      "sourceHash": "ccfbf7f291e138cf39daccc00958031d8b390bbf38ab628af74b7670d841055c",
-      "targetHash": "a688554798eed0288980185cb363aecf20c259649918f67187474894a9c66a6c",
-      "machineHash": "a688554798eed0288980185cb363aecf20c259649918f67187474894a9c66a6c",
-      "machineText": "A seguir: [Crie um aplicativo de anotações](/experimental/fluidui/notes-app/).",
+      "sourceHash": "9d4a1539117ce4753e682fa2de1f8d6b6f98bd7c1dffaa00a6b9a0dd7905af98",
+      "targetHash": "f3447d176f367160ab3932d2b2ab13a7ddc35af9049d880075609a3949b8d961",
+      "machineHash": "f3447d176f367160ab3932d2b2ab13a7ddc35af9049d880075609a3949b8d961",
+      "machineText": "A seguir: [Tutorial: um aplicativo de anotações](/tutorials/05-notes-fluidui/) ou, se preferir conhecer os conceitos primeiro, [Como o FluidUI funciona](/experimental/fluidui/how-it-works/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Write a notes app](/experimental/fluidui/notes-app/).",
+      "sourcePreview": "Next: [Tutorial: a notes app](/tutorials/05-notes-fluidui/), or, to learn the ideas first, [How Flui…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:28Z"
+      "updatedAt": "2026-12-22T11:21:54Z"
     },
     "fm-description": {
       "sourceHash": "a708579e089292c3d15b7e5e4f1bd03714a66b5739abd5d20a5ad78fcd38c4dc",

@@ -63,7 +63,7 @@ Content: window.Content(notes, window.FontSmoothing(fluidui.FontSmoothingMacOS))
 
 ## 加入動態效果
 
-每種外觀樣式的每個元素都內建動畫，無須設定。要查看所有動畫，最快的方法是參閱一個可閱讀並複製內容的導覽；它就是單一的`main.go`：
+每個外觀中的每個元素都內建動畫，不需要任何設定。要查看所有動畫，最快的方法是閱讀並複製這份導覽；它是一個`main.go`。其中涵蓋97預設效果、進入與退出、元件轉場與著色器、變形、文字、粒子和玻璃效果：
 
 ```sh
 wails3 init -n tour -t fluid-motion
@@ -71,7 +71,7 @@ wails3 init -n tour -t fluid-motion
 
 ### 完整範例
 
-它涵蓋97預設效果、進入與退出、元件轉場與著色器、形變、文字、粒子及玻璃效果。以下是完整程式。圖塊會以預設效果進入，游標停留時向上浮起；按鈕則可使用退出效果將其隱藏，並將其形變為另一種尺寸：
+這是一個完整的程式。圖塊會淡入並向上升起；游標停留時，圖塊會抬升；按鈕則可使用退出效果將其隱藏，或將其變形成其他大小：
 
 <!-- compile: motion -->
 ```go
@@ -141,4 +141,4 @@ func main() {
 
 `wails3 shot`會顯示動態效果的結束位置。JSON 檢視在[`motion`鍵](/experimental/constructor/more/#make-it-move-in-a-view)中提供相同的動態效果。完整說明位於[動態效果指南](/experimental/fluidui/motion/)，而每個專案的`AGENTS.md`會告訴代理程式如何使用它。
 
-下一篇：[螢幕擷取畫面與 AI 代理程式](/experimental/fluidui/agents/)。
+下一節：[背景](/experimental/fluidui/backgrounds/)。

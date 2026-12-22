@@ -1,15 +1,13 @@
 ---
-title: "메모 앱 작성하기"
-description: "하나의 Go 파일로 만드는 메모 앱입니다. 속성, 액션, 목록을 살펴본 다음 데이터베이스에 레코드를 저장합니다."
+title: "목록, 폼 및 데이터"
+description: "레코드 목록, 레코드 하나를 편집하는 폼, 디스크 또는 데이터베이스에 저장하는 방법을 하나의 Go 파일로 만든 메모 앱을 통해 설명합니다."
 slug: "experimental/fluidui/notes-app"
 sourcePath: "experimental/fluidui/notes-app.md"
 ---
 
-이것은 메모 목록, 메모 하나를 편집하는 폼, 디스크의 JSON까지 하나의 파일에 담은 완전한 애플리케이션입니다. `main.go`의 내용을 모두 이것으로 바꾸고 저장하세요.
+이 가이드에서는 대부분의 애플리케이션에 필요한 요소인 레코드 목록, 레코드 하나를 편집하는 폼, 그리고 이를 디스크나 데이터베이스에 보관할 저장소를 보여 줍니다. 하나의 파일로 작성된 완전한 메모 앱을 먼저 제시한 다음 각 부분을 설명합니다. `main.go`의 모든 내용을 이것으로 바꾸고 저장하세요.
 
-좀 더 천천히 단계별로 진행하는 버전에서는 각 부분을 하나씩 만들고 데이터베이스에 저장합니다.
-이 과정을 따라 하려면 [FluidUI를 사용해 Go로 메모 앱 만들기](/tutorials/05-notes-fluidui/)를 읽어 보세요. Go 코드를 작성하지 않고
-메모 앱을 만들려면 [데이터 파일로 메모 앱 만들기](/experimental/constructor/notes-app/)를 참조하세요.
+이 가이드에서는 [상태 및 바인딩](/experimental/fluidui/state/)과 [이벤트 및 액션](/experimental/fluidui/events/)을 이해하고 있다고 가정합니다. 같은 앱을 단계별로 만들고 싶다면 [FluidUI를 사용해 Go로 메모 앱 만들기](/tutorials/05-notes-fluidui/) 튜토리얼을 따라 하세요. Go 코드를 작성하지 않고 메모 앱을 만들려면 [데이터 파일로 메모 앱 만들기](/experimental/constructor/notes-app/)를 참조하세요.
 
 ## 전체 애플리케이션
 
@@ -165,13 +163,13 @@ func main() {
 }
 ```
 
-@image{light="/assets/fluidui/notes-light.webp" dark="/assets/fluidui/notes-dark.webp" alt="메모 세 개가 있는 메모 앱. 목록에서 Groceries가 선택되어 있고, 제목과 메모가 편집할 수 있도록 열려 있으며 Save 및 Delete 버튼이 표시되어 있음" expand}
+@image{light="/assets/fluidui/notes-light.webp" dark="/assets/fluidui/notes-dark.webp" alt="메모 세 개가 있는 메모 앱. 목록에서 장보기가 선택되어 있고, 제목과 메모가 편집할 수 있도록 열려 있으며 저장 및 삭제 버튼이 표시됨" expand}
 
 ## 메모 앱의 작동 방식
 
-### 모든 용도에 하나의 타입 사용하기
+### 모든 용도에 하나의 타입 사용
 
-`Note`은 네 가지 역할을 합니다. 목록의 행, 폼의 값, 저장 함수의 인수, 디스크에 기록되는 데이터입니다. 한 형태에서 다른 형태로 필드를 복사할 필요가 없습니다.
+`Note`은 목록의 행, 폼의 값, 저장 함수의 인수, 디스크에 기록되는 데이터라는 네 가지 역할을 합니다. 필드를 한 데이터 구조에서 다른 구조로 복사할 필요가 없습니다.
 
 ### 창과 상태
 
@@ -179,31 +177,31 @@ func main() {
 
 ### 목록
 
-`fluidui.List`은 `rows`을 표시하며, 각 행에는 `Element`이 하나씩 있습니다. 화면에 보이는 행만 존재하므로 메모가 만 개여도 화면 하나를 채우는 만큼의 비용만 듭니다. `Key`은 행을 식별하는 값을 지정합니다. `Select`는 선택한 행을 `current`에 복사하므로 행을 누르면 폼이 채워집니다. 어떤 행에도 없는 키를 가진 값은 아무것도 선택하지 않습니다. 이 방식으로 **새 메모**는 아직 목록에 없는 메모를 만들기 시작하며, 행을 삭제하면 `current`이 비워집니다.
+`fluidui.List`은 `rows`을 행마다 하나의 `Element`으로 표시합니다. 화면에 보이는 행만 존재하므로 메모가 만 개여도 화면 하나를 채우는 분량만큼의 비용만 듭니다. `Key`은 행을 식별하는 값을 지정합니다. `Select`는 선택한 행을 `current`에 복사하므로 행을 누르면 폼이 채워집니다. 어떤 행에도 없는 키를 가진 값은 아무것도 선택하지 않습니다. 이 방식으로 **새 메모**는 아직 목록에 없는 메모를 만들기 시작하며, 행을 삭제하면 `current`이 비워집니다.
 
 ### ID
 
-테스트에서 누르거나, 입력하거나, 읽는 항목에만 ID가 있습니다. ID는 상수이므로 오타가 있으면 컴파일에 실패합니다. 그 밖의 항목에는 ID가 필요하지 않습니다. 창은 나머지 항목을 위치로 식별하고, 목록의 행 안에 있는 항목도 해당 행에서의 위치로 식별합니다.
+테스트에서 누르거나, 입력하거나, 읽는 대상에만 ID가 있으며, ID는 상수이므로 오타가 있으면 컴파일에 실패합니다. 그 밖의 요소에는 ID가 필요하지 않습니다. 창은 나머지 요소를 그 위치로 식별하고, 목록의 행에 있는 요소도 행 안의 위치로 식별합니다.
 
 ### 필드와 파생 값
 
-`fluidui.FieldOf`은 `current`의 필드 하나를 컨트롤이 바인딩할 수 있는 형태로 제공합니다. 따라서 **제목**에 입력하면 `Title`은 변경되지만 `Body`은 그대로 유지됩니다. `fluidui.Computed`은 값을 파생하고 그 값을 최신 상태로 유지합니다. 여기서는 메모 개수와 폼 및 안내 문구 중 무엇을 표시할지 파생합니다.
+`fluidui.FieldOf`은 `current`의 필드 하나를 컨트롤이 바인딩할 수 있는 형태로 제공합니다. 따라서 **제목**에 입력하면 `Title`은 변경되지만 `Body`은 그대로 유지됩니다. `fluidui.Computed`은 값을 파생하고 그 값을 최신 상태로 유지합니다. 여기서는 메모 개수를 구하고, 폼과 안내 문구 중 무엇을 표시할지 결정합니다.
 
 ### 폼과 액션
 
-`fluidui.FormOf`은 `current`을 사용하는 폼입니다. `Required`만 있으면 됩니다. 제목이 빈 상태에서 **저장**을 누르면 해당 필드에 이유가 표시되고 포커스가 이동합니다. 기본 변형의 마지막 버튼은 폼을 제출하며, 한 줄 필드에서 Enter를 눌러도 마찬가지입니다. 그러면 `save`가 그 시점의 메모를 인수로 받아 실행됩니다. 액션은 UI 스레드 밖에서 한 번에 하나씩 순서대로 실행되므로 `save`과 `remove`은 잠금 없이 `rows`을 읽고 설정할 수 있습니다. `DoWith`과 `fluidui.With`은 **삭제**에도 같은 처리를 적용합니다.
+`fluidui.FormOf`은 `current`을 사용하는 폼입니다. 필요한 것은 `Required`뿐입니다. 제목을 비워 둔 채 **저장**을 누르면 필드에 그 이유가 표시되고 포커스가 이동합니다. 기본 변형의 마지막 버튼은 폼을 제출하며, 한 줄 필드에서 Enter를 눌러도 폼이 제출됩니다. 그러면 `save`가 그 시점의 메모를 인수로 받아 실행됩니다. 액션은 UI 스레드 밖에서 한 번에 하나씩 순서대로 실행되므로 `save`과 `remove`은 잠금 없이 `rows`을 읽고 설정할 수 있습니다. `DoWith`과 `fluidui.With`은 **삭제**에도 같은 방식을 적용합니다.
 
-### 디스크에 저장하기
+### 디스크에 저장
 
-`fluidui.Keep`은 변경될 때마다 UI 스레드 밖에서 `store`을 호출하므로 인터페이스가 디스크 작업을 기다리지 않습니다. 저장 중에 변경 사항이 추가로 들어오면 가장 최신 내용만 기록됩니다. `store`은 새 파일을 작성한 뒤 이름을 바꾸므로 쓰기에 실패해도 아무것도 손실되지 않습니다. 저장할 데이터는 애플리케이션 옆이 아니라 `os.UserConfigDir()`에 보관하세요. 애플리케이션이 쓰기 권한이 없는 위치에 있을 수 있습니다.
+`fluidui.Keep`은 변경될 때마다 UI 스레드 밖에서 `store`을 호출하므로 인터페이스가 디스크 작업을 기다리지 않습니다. 저장 중에 변경 사항이 추가로 들어오면 최신 내용만 기록됩니다. `store`은 새 파일을 쓴 다음 이름을 바꾸므로 쓰기에 실패해도 아무것도 손실되지 않습니다. 저장할 데이터는 애플리케이션 옆이 아니라 `os.UserConfigDir()`에 보관하세요. 애플리케이션이 쓰기 권한이 없는 위치에 있을 수 있기 때문입니다.
 
 ### 오류
 
-액션이나 `Keep`이 오류를 반환하면 토스트에 표시되므로 `store`은 무엇이 잘못되었는지만 설명하면 됩니다. 기본 동작은 교체할 수 있습니다. `UI.OnActionError`는 모든 실패를 전달받습니다.
+액션이나 `Keep`이 오류를 반환하면 토스트에 오류가 표시되므로 `store`은 무엇이 잘못되었는지만 알려 주면 됩니다. 기본 동작은 바꿀 수 있습니다. `UI.OnActionError`은 모든 실패를 전달받습니다.
 
 ## 레코드 목록
 
-레코드 목록은 슬라이스의 `fluidui.Property`, 행을 만드는 함수, `Key`으로 구성됩니다. `main.go`를 다음 코드로 바꾸고 실행하세요. 제목이 같은 메모 두 개가 있습니다:
+레코드 목록은 슬라이스의 `fluidui.Property`, 행을 만드는 함수, 그리고 `Key`으로 구성됩니다. `main.go`을 다음 내용으로 바꾸고 실행하세요. 제목이 같은 메모 두 개가 있습니다.
 
 <!-- compile: rows -->
 ```go
@@ -256,40 +254,25 @@ func main() {
 }
 ```
 
-@image{light="/assets/fluidui/rows-light.webp" dark="/assets/fluidui/rows-dark.webp" alt="제목이 같은 레코드 두 개 중 두 번째 레코드가 선택되어 있고, 아래 필드에 본문과 어떤 메모가 열렸는지가 표시되어 있음" expand}
+@image{light="/assets/fluidui/rows-light.webp" dark="/assets/fluidui/rows-dark.webp" alt="제목이 같은 레코드 두 개 중 두 번째 레코드가 선택되어 있고, 아래 필드에 그 본문과 어떤 메모가 열렸는지가 표시됨" expand}
 
 ### 행에 키가 필요한 이유
 
-두 번째 행을 누르면 **Flour and butter**가 나타납니다. 행에 무엇이 표시되든 `Key`이 해당 행의 `ID`을 식별자로 지정하기 때문입니다. 덕분에 선택한 행을 안전하게 저장하거나 삭제할 수 있습니다. 키는 고유해야 하고 비어 있으면 안 되며 레코드를 편집하는 동안 바뀌어서도 안 됩니다. 따라서 제목이 아닌 ID를 사용하세요. `Select`에는 `Key`이 필요하며, 이것이 없으면 시작되지 않습니다.
+두 번째 행을 누르면 **밀가루와 버터**가 나타납니다. 행에 무엇이 표시되든 `Key`이 그 행을 식별하는 값은 `ID`이라고 지정하기 때문입니다. 이 덕분에 선택한 행을 안전하게 저장하거나 삭제할 수 있습니다. 키는 고유하고 비어 있지 않아야 하며 레코드를 편집하는 동안 바뀌면 안 됩니다. 따라서 제목이 아닌 ID를 사용하세요. `Select`에는 `Key`이 필요하며, 이것이 없으면 시작되지 않습니다.
 
-### 행 선택하고 열기
+### 행 선택 및 열기
 
-`Select`은 전체 행의 복사본을 `current`에 보관하며, 폼은 이 복사본을 편집합니다. `OnRow`는 선택된 행을 인수로 받아 액션 큐에서 실행되므로 시간이 오래 걸려도 됩니다. 이때 전달되는 행은 선택된 시점의 상태입니다.
+`Select`은 전체 행의 복사본을 `current`에 보관하며, 폼은 이 복사본을 편집합니다. `OnRow`은 선택된 행을 받아 액션 큐에서 실행되므로 실행 시간이 길어도 되며, 해당 행은 선택 당시의 상태로 전달됩니다.
 
 ### 목록 높이
 
-목록에 높이를 지정하지 않으면 부모 영역을 채웁니다. 스크롤되는 요소 안에는 채울 높이가 없으므로 목록은 행 전체의 높이만큼 늘어나되 창 높이까지만 커지고, 나머지는 목록 자체에서 스크롤됩니다.
+목록에 높이를 지정하지 않으면 부모 영역을 가득 채웁니다. 스크롤되는 요소 안에는 채울 높이가 없으므로 목록은 창 높이를 한도로 행 전체의 높이만큼 커지고, 나머지 내용은 목록 자체에서 스크롤됩니다.
 
-## 맨 위로 스크롤하기
+## 데이터베이스에 저장
 
-스크롤 영역은 콘텐츠가 바뀌어도 오프셋을 유지하므로 다른 항목을 표시하는 페이지는 이전 항목에서 마지막으로 머물렀던 위치에서 시작합니다. 사용자가 이동할 때 `UI.ScrollTo`을 호출하고, 맨 위를 나타내려면 `0, 0`을 사용하세요. `ui`는 창의 `*fluidui.UI`, 즉 창의 `window.View`에 있는 `UI` 필드입니다:
+### 테이블 정의
 
-```go
-const pageArea = "page" // the ID given to the page's fluidui.ScrollArea
-
-nav := fluidui.NewNav("notes") // the name of the page to start on, not an ID
-nav.Watch(func(string) {
-	ui.Post(func() { _ = ui.ScrollTo(pageArea, 0, 0) })
-})
-```
-
-`ScrollToSmooth`은 같은 인수를 받고 해당 위치까지 부드럽게 스크롤합니다. 둘 다 오프셋을 콘텐츠 범위로 제한하며, ID가 스크롤 영역을 가리키지 않으면 오류를 반환합니다.
-
-## 데이터베이스에 저장하기
-
-### 테이블 정의하기
-
-`pkg/data`은 순수 Go로 SQLite에 구조체를 저장하므로 빌드에 C 라이브러리를 추가하지 않습니다. 구조체 자체가 스키마이고 SQL은 없으므로 폼, 행, 레코드가 하나의 값입니다:
+`pkg/data`은 순수 Go로 구조체를 SQLite에 보관하므로 빌드에 C 라이브러리가 추가되지 않습니다. 구조체가 스키마이며 SQL은 사용하지 않으므로 폼, 행, 레코드가 하나의 값입니다.
 
 ```go
 type Note struct {
@@ -302,31 +285,31 @@ db, err := data.OpenApp("notes") // data.db in the user's config folder
 if err != nil {
 	log.Fatal(err)
 }
-notes, err := data.Open[Note](db) // makes the table, or adds what is new
+store, err := data.Open[Note](db) // makes the table, or adds what is new
 if err != nil {
 	log.Fatal(err)
 }
-all, err := notes.Rows(data.OrderBy("Title")) // a live list, loaded before the window opens
+all, err := store.Rows(data.OrderBy("Title")) // a live list, loaded before the window opens
 if err != nil {
 	log.Fatal(err)
 }
 ```
 
-### 인터페이스에 바인딩하기
+### 인터페이스에 바인딩
 
-`all`은 다른 `Ref`과 같은 방식으로 바인딩됩니다. `notes.Put`와 `notes.Delete`은 폼과 액션이 받는 함수이며, 중간에 다른 계층은 없습니다:
+`all`은 다른 `Ref`과 같은 방식으로 바인딩됩니다. `store.Put`과 `store.Delete`은 폼과 액션이 각각 받는 함수이며, 그 사이에 다른 계층은 없습니다. 위의 전체 애플리케이션에서와 마찬가지로 `fields`은 폼의 필드를 나타냅니다.
 
 ```go
 fluidui.List(all, row).ID(noteList).Key(noteID).Select(current)
-fluidui.FormOf(current, notes.Put, fields...).ID(noteForm)
-fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, notes.Delete))
+fluidui.FormOf(current, store.Put, fields...).ID(noteForm)
+fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, store.Delete))
 fluidui.Button("New note").ID(newButton).OnClick(func() { current.Set(Note{ID: data.NewID()}) })
 ```
 
-쓰기 작업은 다른 액션과 마찬가지로 UI 스레드 밖에서 실행되며, 액션이 끝날 때에는 목록에도 결과가 반영되어 있습니다. 실패는 액션의 오류가 됩니다. 초안을 만들 때 ID를 지정하여 두 번 저장해도 하나의 레코드가 업데이트되도록 하세요.
+쓰기 작업은 다른 액션과 마찬가지로 UI 스레드 밖에서 실행되며, 액션이 끝날 때에는 목록에도 그 결과가 반영되어 있습니다. 실패는 해당 액션의 오류가 됩니다. 초안을 만들 때 ID를 지정하여 두 번 저장해도 하나의 레코드가 업데이트되도록 하세요.
 
-### 의존성과 이름 변경
+### 의존성 및 이름 변경
 
-처음으로 import한 뒤 `go mod tidy`을 실행하세요. 그러면 드라이버가 `go.mod`에 추가됩니다. `pkg/data`를 전혀 import하지 않는 프로젝트에는 SQLite가 포함되지 않습니다. 필드 이름을 바꾸려면 ``Heading string `data:"Title"` ``처럼 이전 이름을 담은 태그로 ID를 유지하세요. 그러면 열과 그 값이 그대로 유지됩니다. 나머지는 `go doc github.com/wailsapp/wails/v3/pkg/data`에서 확인할 수 있습니다.
+처음으로 import한 후 `go mod tidy`을 실행하면 드라이버가 `go.mod`에 추가됩니다. `pkg/data`을 한 번도 import하지 않는 프로젝트에는 SQLite가 포함되지 않습니다. 필드 이름을 바꾸려면 ``Heading string `data:"Title"` ``처럼 이전 이름이 들어 있는 태그로 ID를 유지하세요. 그러면 열과 그 값이 그대로 유지됩니다. 나머지 내용은 `go doc github.com/wailsapp/wails/v3/pkg/data`에서 확인할 수 있습니다.
 
-다음: [창](/experimental/fluidui/windows/).
+다음: [화면 및 탐색](/experimental/fluidui/screens/).

@@ -179,4 +179,4 @@ go doc github.com/wailsapp/wails/v3/pkg/fluidui Element.BindValue
 go doc github.com/wailsapp/wails/v3/pkg/fluidui/window
 ```
 
-Als Nächstes: [Eine Notizen-App schreiben](/experimental/fluidui/notes-app/).
+Weiter: [Tutorial: eine Notizen-App](/tutorials/05-notes-fluidui/). Oder lies zunächst [So funktioniert FluidUI](/experimental/fluidui/how-it-works/), um die Konzepte kennenzulernen.

@@ -77,4 +77,4 @@ wails3 dev
 
 整個展示庫都使用此工具組本身的小工具，因此你在這裡看到的小工具都可直接使用。`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid`之類的項目會逐一說明這些小工具。
 
-下一步：[Constructor，檢視的視覺化編輯器](/experimental/constructor/)。
+下一步：[元件](/experimental/fluidui/reference/components/)，其中每個元件都有專屬頁面，包含圖片、範例和 API。

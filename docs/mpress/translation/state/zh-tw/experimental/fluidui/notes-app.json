@@ -8,63 +8,63 @@
   "segments": {
     "a0001-alt-01": {
       "sourceHash": "326a8f5e8ec640714f363a9cf5679e42a2bde8f867fccce29bcd1f14aa1b8ea8",
-      "targetHash": "0d1b8cb7b0d71ca70bcb09f60daf70068053df63464d0504bb188a525cd445d0",
-      "machineHash": "0d1b8cb7b0d71ca70bcb09f60daf70068053df63464d0504bb188a525cd445d0",
-      "machineText": "包含三則筆記的筆記應用程式：清單中選取了「Groceries」，其標題與筆記內容已開啟供編輯，並有「Save」和「Delete」按鈕",
+      "targetHash": "9851f572df6cbd7f7af4972d7b52268798632a61bbc1ba9a3a61d61801f6512b",
+      "machineHash": "9851f572df6cbd7f7af4972d7b52268798632a61bbc1ba9a3a61d61801f6512b",
+      "machineText": "包含三則筆記的筆記應用程式：清單中已選取「Groceries」，其標題和筆記已開啟供編輯，並顯示「Save」與「Delete」按鈕",
       "status": "machine-translated",
       "sourcePreview": "The notes app with three notes: Groceries chosen in the list, and its title and note open to edit wi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "a0002-alt-01": {
       "sourceHash": "cee2d318b2bff066d77d4bb270ba54798a026a5dad956598565ede92d50f3175",
-      "targetHash": "c26d88a4bfce6c30737551697ac6c8e96f79f29c909273e60c8556f2d35d1d20",
-      "machineHash": "c26d88a4bfce6c30737551697ac6c8e96f79f29c909273e60c8556f2d35d1d20",
-      "machineText": "兩筆標題相同的記錄，其中選取了第二筆，下方欄位顯示其內文以及開啟的是哪一則筆記",
+      "targetHash": "6d583ed7c5dd6b42d0b73707f1fb49011004cb5c7c30b6f798e2f048152a1f13",
+      "machineHash": "6d583ed7c5dd6b42d0b73707f1fb49011004cb5c7c30b6f798e2f048152a1f13",
+      "machineText": "兩筆標題相同的記錄，其中第二筆已選取，下方欄位顯示其內文以及開啟的是哪一則筆記",
       "status": "machine-translated",
       "sourcePreview": "Two records with the same title, the second chosen, and the field below showing its body and which n…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0001-text-01": {
-      "sourceHash": "de09c0a49403628e49ff5d6c2dcc4e67dbeb978d9e0eb3df2e2ce0807b15f417",
-      "targetHash": "54b7894e88b4c1c47f8aa52c4d67075377cc3aa78f35fc0a04f3915e505b5ef9",
-      "machineHash": "54b7894e88b4c1c47f8aa52c4d67075377cc3aa78f35fc0a04f3915e505b5ef9",
-      "machineText": "這是單一檔案中的完整應用程式：包含筆記清單、用來編輯筆記的表單，以及磁碟上的 JSON。請以此取代 `main.go` 中的所有內容，然後儲存。",
+      "sourceHash": "8bbec2fe01d95c53a5412257d98964079de032dd31fe20ba4afad359a573c955",
+      "targetHash": "cdf8f9050f37df83f52385c5cc615394fc54c85e2bc2c28b206c9a79d1129748",
+      "machineHash": "cdf8f9050f37df83f52385c5cc615394fc54c85e2bc2c28b206c9a79d1129748",
+      "machineText": "本指南示範大多數應用程式需要的部分：記錄清單、編輯單筆記錄的表單，以及在磁碟或資料庫中保存這些記錄的位置。指南先提供一個完整的應用程式，也就是單一檔案中的筆記應用程式，再逐一說明各部分。請用它取代`main.go`中的所有內容，然後儲存。",
       "status": "machine-translated",
-      "sourcePreview": "This is a whole application in one file: a list of notes, a form to edit one, and JSON on disk. Repl…",
+      "sourcePreview": "This guide shows the parts most applications need: a list of records, a form to edit one, and somewh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0002-text-01": {
-      "sourceHash": "d930161a55bfab4a2c0674d3d9e1613b364304262c32b253ea211129cf667114",
-      "targetHash": "17fb92e240ddb537b50e0d7bed7982342c7f3b1a3a8cdb239a68121be564cc69",
-      "machineHash": "17fb92e240ddb537b50e0d7bed7982342c7f3b1a3a8cdb239a68121be564cc69",
-      "machineText": "較慢、按部就班的版本會一次建置一個部分，並將資料儲存在資料庫中。\n若要依照此版本操作，請閱讀[使用 Go 與 FluidUI 建立筆記](/tutorials/05-notes-fluidui/)。若要在不撰寫 Go 程式碼的情況下建立\n筆記應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。",
+      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
+      "targetHash": "9f8e07835d9d33dcc4d0db78436fbaa3dd8ce7bbc9f863fc87d06d3be12edafa",
+      "machineHash": "9f8e07835d9d33dcc4d0db78436fbaa3dd8ce7bbc9f863fc87d06d3be12edafa",
+      "machineText": "本指南假設你已閱讀[狀態與繫結](/experimental/fluidui/state/)和[事件與動作](/experimental/fluidui/events/)。如果你想逐步建置同一個應用程式，請依照教學[使用 Go 與 FluidUI 製作筆記應用程式](/tutorials/05-notes-fluidui/)操作。若要在不撰寫 Go 的情況下製作筆記應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。",
       "status": "machine-translated",
-      "sourcePreview": "A slower, step-by-step version builds it one piece at a time and stores it in a database. To follow …",
+      "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:01:24Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",
-      "targetHash": "2a870cf00be7be82bb4e0e8581c93cc0c454522b8e810350f4a4626482169999",
-      "machineHash": "2a870cf00be7be82bb4e0e8581c93cc0c454522b8e810350f4a4626482169999",
-      "machineText": "完整應用程式",
+      "targetHash": "cee493a68478e8f2ade48b625494e9a6543aa8aebb4dd848c1e216db70e695b6",
+      "machineHash": "cee493a68478e8f2ade48b625494e9a6543aa8aebb4dd848c1e216db70e695b6",
+      "machineText": "完整的應用程式",
       "status": "machine-translated",
       "sourcePreview": "The whole application",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0004-heading-01": {
       "sourceHash": "977fafeeccc94a8b00863c66319eec1c8eafb7ef88fd76769aa854dc63df96d7",
@@ -76,31 +76,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0005-heading-01": {
       "sourceHash": "359e9af543d4b4eefc356eca3e9aece59eda499ea413d8af16ee54b6fc9ef04f",
-      "targetHash": "23057e81da430ab8daddf3c2f4f38acf0b8fbe151ae12a4f795accd2de636f19",
-      "machineHash": "23057e81da430ab8daddf3c2f4f38acf0b8fbe151ae12a4f795accd2de636f19",
-      "machineText": "以一種型別處理所有用途",
+      "targetHash": "b8055079e524c7615e0cb79e6d2775d47c37a85c5614256cc82acd7055663b21",
+      "machineHash": "b8055079e524c7615e0cb79e6d2775d47c37a85c5614256cc82acd7055663b21",
+      "machineText": "所有用途共用一個型別",
       "status": "machine-translated",
       "sourcePreview": "One type for everything",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0006-text-01": {
       "sourceHash": "bc74cd9eedf89fd9e6ed186068c105f89a25c8bfeee52bae598ad8eb103a580a",
-      "targetHash": "a5c6960656d333ffc40395e9132f2b81c3ccd5a9586719d63c17655e80d9689e",
-      "machineHash": "a5c6960656d333ffc40395e9132f2b81c3ccd5a9586719d63c17655e80d9689e",
-      "machineText": "`Note` 承擔四項工作：它是清單中的一列、表單的值、儲存動作的引數，也是寫入磁碟的內容。不需要在不同資料結構之間複製欄位。",
+      "targetHash": "009b4515087c21676d1074c66235f6e19a25f38b8c19511d1598905afd2452f0",
+      "machineHash": "009b4515087c21676d1074c66235f6e19a25f38b8c19511d1598905afd2452f0",
+      "machineText": "`Note`負責四項工作：它是清單中的一列、表單的值、儲存動作的引數，也是寫入磁碟的內容。不需要在不同資料結構之間複製欄位。",
       "status": "machine-translated",
       "sourcePreview": "`Note` does four jobs: it is a row of the list, the value of the form, the argument of the save, and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0007-heading-01": {
       "sourceHash": "0aaa26d8f110684478c2c299507ee08b7cce881a4df96bcb07c444f5025e9629",
@@ -112,19 +112,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0008-text-01": {
       "sourceHash": "5bd847fd1105fd016aa808c18611cefbbb7c9470bf4e2acb52ba8e10a198b6f3",
-      "targetHash": "c4af7c577ad0f83f17e27e5ca747c20e2eff6d3b4c48784cee46139723b7d364",
-      "machineHash": "c4af7c577ad0f83f17e27e5ca747c20e2eff6d3b4c48784cee46139723b7d364",
-      "machineText": "`notes` 是視窗，而 `window.Content` 接受它，因為視窗只需要一個會傳回 `Element` 的函式。`rows` 保存所有筆記。`current` 保存目前正在編輯的筆記，也就是草稿。當 `save` 執行時，對草稿所做的變更會寫入 `rows`。",
+      "targetHash": "c64c8a738ad7db6ba6918f7c291caba0675bb438317ad62cacc5ed6c62ecba01",
+      "machineHash": "c64c8a738ad7db6ba6918f7c291caba0675bb438317ad62cacc5ed6c62ecba01",
+      "machineText": "`notes`是視窗，而`window.Content`會接收它，因為視窗只需要一個會傳回`Element`的函式。`rows`保存所有筆記。`current`保存目前正在編輯的筆記，也就是草稿。執行`save`時，對它所做的變更會套用至`rows`。",
       "status": "machine-translated",
       "sourcePreview": "`notes` is the window, and `window.Content` takes it because a function that returns an `Element` is…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0009-heading-01": {
       "sourceHash": "840178c46d1953b82c2a020983ba090b9a7f7d767a9bdd646bce9548393c2666",
@@ -136,19 +136,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0010-text-01": {
       "sourceHash": "4687e56a9b4fd6622e9a45d41e0f0321776ac3e0de109ef6e68c8c5d205629e1",
-      "targetHash": "0d3a7c2e9fd35528cc45b83475046eafd176d49a2a99770ff334559b6c4418f7",
-      "machineHash": "0d3a7c2e9fd35528cc45b83475046eafd176d49a2a99770ff334559b6c4418f7",
-      "machineText": "`fluidui.List` 顯示 `rows`，每列各有一個 `Element`，而且只有可見範圍內的列會實際存在，因此一萬則筆記的成本與一個畫面所能容納的筆記相同。`Key` 指定如何識別一列。`Select` 會將所選列複製到 `current`，因此按下某列便會填入表單。若某個值的鍵不屬於任何一列，就不會選取任何項目；**新增筆記**正是透過這種方式，開始建立尚未出現在清單中的筆記，而刪除一列則會清空 `current`。",
+      "targetHash": "732156f0145ca0a7084c9ee4aaef5c6f89ac48fcd39977786601d476a7946f80",
+      "machineHash": "732156f0145ca0a7084c9ee4aaef5c6f89ac48fcd39977786601d476a7946f80",
+      "machineText": "`fluidui.List`會顯示`rows`，每列一個`Element`，而且只建立目前可見的列，因此一萬則筆記所需的資源與一個畫面能顯示的筆記相同。`Key`指定如何識別一列。`Select`會將選取的列複製到`current`，所以按下某列就會填入表單。若某個值的索引鍵不屬於任何一列，就不會選取任何項目；**新增筆記**正是以這種方式開始建立尚未加入清單的筆記，而刪除某列則會清空`current`。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.List` shows `rows`, one `Element` per row, and only the rows in view exist, so ten thousand…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0011-heading-01": {
       "sourceHash": "16ec2a275b9337a1b5698b91424bb95eb42cda5bed5aeb4f78f5c53b4d9ada26",
@@ -160,19 +160,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0012-text-01": {
       "sourceHash": "3342b85d561058cfae1628f490f002cd93af01b5b6205612d36fb12a44f51b8f",
-      "targetHash": "b51119d9bf21392dccfe811fd6d3958b818cdebfb34487d2cdabf0d5ca7350e4",
-      "machineHash": "b51119d9bf21392dccfe811fd6d3958b818cdebfb34487d2cdabf0d5ca7350e4",
-      "machineText": "只有測試會按下、輸入或讀取的項目才有 ID，而且這些 ID 都是常數，因此拼字錯誤會導致編譯失敗。其他項目不需要 ID：視窗可依位置指明其餘項目，並依列中各項目的位置指明清單列中的項目。",
+      "targetHash": "60372892a6dbb0a729720c97bf46be7f6f4e73ab1c7a95c08bdc3bbcadb85757",
+      "machineHash": "60372892a6dbb0a729720c97bf46be7f6f4e73ab1c7a95c08bdc3bbcadb85757",
+      "machineText": "只有測試會按下、輸入或讀取的項目才有 ID，而且這些 ID 都是常數，因此拼字錯誤會導致編譯失敗。其他項目不需要 ID：視窗會依位置識別其餘項目，並依各列中的位置識別清單列內的項目。",
       "status": "machine-translated",
       "sourcePreview": "Only what a test presses, types into or reads has an ID, and the IDs are constants, so a typo fails …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0013-heading-01": {
       "sourceHash": "a1dac01295008d185d600c6c58674dd6828279eae4306fad353a1990ae5a3233",
@@ -184,19 +184,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0014-text-01": {
       "sourceHash": "988c97b1e07890f605d8f8dda153fe4d55662cbfccbec56e6e502b070ffc5646",
-      "targetHash": "207a95156feab7da7c3c3901235ffeb82673b823bb47caa6763eb81b0aec3637",
-      "machineHash": "207a95156feab7da7c3c3901235ffeb82673b823bb47caa6763eb81b0aec3637",
-      "machineText": "`fluidui.FieldOf` 將 `current` 的一個欄位呈現為控制項可繫結的值，因此在**標題**中輸入內容會變更 `Title`，但不會影響 `Body`。`fluidui.Computed` 會衍生一個值，並讓它保持最新；此處衍生的是筆記數量，以及應顯示表單還是提示。",
+      "targetHash": "a511cb5ac65555ccf461da71b191305efdecbb55ee04c225e8d76248a31ab47d",
+      "machineHash": "a511cb5ac65555ccf461da71b191305efdecbb55ee04c225e8d76248a31ab47d",
+      "machineText": "`fluidui.FieldOf`會將`current`的一個欄位呈現為控制項可繫結的內容，因此在**標題**中輸入文字會變更`Title`，而不影響`Body`。`fluidui.Computed`會衍生一個值，並使其保持最新；此處衍生的是筆記數量，以及應顯示表單還是提示。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.FieldOf` presents one field of `current` as something a control can bind, so typing in **Ti…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0015-heading-01": {
       "sourceHash": "7b893bca5e57b5d36afca6062764643fc0b54c0465e560820b478ee8b034e602",
@@ -208,19 +208,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0016-text-01": {
       "sourceHash": "aa27f431bff7cb75b59ac31f533b52fa2eaa87ebbfb5bf804f6eb109415ae668",
-      "targetHash": "a2381dfbd30d5957a02e215360a60e0fe68868ea0179b0c918c36fe9dcac1f88",
-      "machineHash": "a2381dfbd30d5957a02e215360a60e0fe68868ea0179b0c918c36fe9dcac1f88",
-      "machineText": "`fluidui.FormOf` 是以 `current` 為基礎的表單。只需 `Required`：在標題為空時按下**儲存**，欄位便會說明原因並取得焦點。表單中最後一個採用預設變體的按鈕會提交表單，如同在單行欄位中按 Enter；接著 `save` 會接收該時刻的筆記內容並執行。動作會依序逐一在 UI 執行緒之外執行，因此 `save` 和 `remove` 可以讀取及設定 `rows`，不需要鎖定。`DoWith` 和 `fluidui.With` 會以相同方式處理**刪除**。",
+      "targetHash": "959efbc3bdd1cd0e4bccc888b46118ce44737e19380e4d1dcf273f02056d042e",
+      "machineHash": "959efbc3bdd1cd0e4bccc888b46118ce44737e19380e4d1dcf273f02056d042e",
+      "machineText": "`fluidui.FormOf`是以`current`為基礎的表單。只需要`Required`：在標題空白時按下**儲存**，該欄位便會說明原因並取得焦點。預設變體中的最後一個按鈕會提交表單，在單行欄位中按 Enter 也一樣；接著`save`會使用該時刻的筆記內容執行。動作會依序逐一在 UI 執行緒之外執行，因此`save`和`remove`可以讀取並設定`rows`，不需要鎖定。`DoWith`和`fluidui.With`會以相同方式處理**刪除**。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.FormOf` is a form on `current`. `Required` is all it takes: press **Save** with an empty ti…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0017-heading-01": {
       "sourceHash": "08bde03944a1c052b4e38e20f4f3c5a8e962ff53c470d4495f587ffb8d60c9a5",
@@ -232,19 +232,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0018-text-01": {
       "sourceHash": "cf96bfabf0c57d807cd112318a0959890285fe8165d45e9b9949da1e4790c054",
-      "targetHash": "6c05acaf550a25ee2a03b5b6b58cae1f0d161876d52c6fae8b7a5cdb3f3900fd",
-      "machineHash": "6c05acaf550a25ee2a03b5b6b58cae1f0d161876d52c6fae8b7a5cdb3f3900fd",
-      "machineText": "每次變更後，`fluidui.Keep` 都會在 UI 執行緒之外呼叫 `store`，因此介面不必等待磁碟作業。若儲存期間又有變更，則只會寫入最新的內容。`store` 會寫入新檔案再將其重新命名，因此即使寫入失敗也不會遺失任何內容。請將要儲存的內容放在 `os.UserConfigDir()`，不要放在應用程式旁邊，因為應用程式所在位置可能不允許寫入。",
+      "targetHash": "b775b9c5e06e9b0b677c217acca36c563f3ef117a506e1481cd0a0e3a974382f",
+      "machineHash": "b775b9c5e06e9b0b677c217acca36c563f3ef117a506e1481cd0a0e3a974382f",
+      "machineText": "每次變更後，`fluidui.Keep`都會在 UI 執行緒之外呼叫`store`，因此介面絕不會等待磁碟作業。若儲存期間又有變更，只會寫入最新的內容。`store`會寫入新檔案再重新命名，因此寫入失敗不會遺失任何資料。請將要儲存的內容放在`os.UserConfigDir()`中，而不是應用程式旁邊，因為應用程式所在的位置可能無法寫入。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.Keep` calls `store` after each change, off the UI thread, so the interface never waits for …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0019-heading-01": {
       "sourceHash": "cb702378f31507efa79a2a2c6046050bc9f578f149c88e3c0a3d9532ab4b5300",
@@ -256,19 +256,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0020-text-01": {
       "sourceHash": "71384e0e31f02afe65d53c717a0c92a4ca238c1c532c765a6a8b26f32ad21022",
-      "targetHash": "1f6fbdec19c82fd449742fe75fcd78008584287692ba800fbbbfb5121afbb5c9",
-      "machineHash": "1f6fbdec19c82fd449742fe75fcd78008584287692ba800fbbbfb5121afbb5c9",
-      "machineText": "若動作或 `Keep` 傳回錯誤，該錯誤會顯示在快顯通知中，因此 `store` 只需要說明發生了什麼問題。預設處理方式可以取代。`UI.OnActionError` 會接收每次失敗。",
+      "targetHash": "d0eaa47e2ffb2511623a66cfbd6dbe886e4b6c2996cd1335ca801ecfc777769a",
+      "machineHash": "d0eaa47e2ffb2511623a66cfbd6dbe886e4b6c2996cd1335ca801ecfc777769a",
+      "machineText": "若動作或`Keep`傳回錯誤，錯誤會顯示在快顯通知中，因此`store`只需說明發生了什麼問題。你可以取代這項預設行為。`UI.OnActionError`會接收每一次失敗。",
       "status": "machine-translated",
       "sourcePreview": "An action or a `Keep` that returns an error shows it in a toast, so `store` only has to say what wen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0021-heading-01": {
       "sourceHash": "2146f26a62045f5817fa6d2668614db8d121dc95505a9a159cb74cd19b1c0307",
@@ -280,67 +280,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0022-text-01": {
       "sourceHash": "b31438b633aee1fbe9bf50c5ac88cdc266f0f2a6cfee117de0bd0cee9cabcc3a",
-      "targetHash": "45a8bd72bd878e7e921cba99885368625f749987634113b942208261645a6003",
-      "machineHash": "45a8bd72bd878e7e921cba99885368625f749987634113b942208261645a6003",
-      "machineText": "記錄清單由切片的 `fluidui.Property`、建立列的函式和 `Key` 組成。請以此取代 `main.go` 並執行。它包含兩則標題相同的筆記：",
+      "targetHash": "e67b74897a268d83c032875fb3f3688837ceb164c7817eea2e20b23254bd82bd",
+      "machineHash": "e67b74897a268d83c032875fb3f3688837ceb164c7817eea2e20b23254bd82bd",
+      "machineText": "記錄清單由切片的`fluidui.Property`、建立列的函式，以及`Key`組成。請用以下內容取代`main.go`並執行。它包含兩則標題相同的筆記：",
       "status": "machine-translated",
       "sourcePreview": "A list of records is a `fluidui.Property` of a slice, a function that makes a row, and `Key`. Replac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0023-heading-01": {
       "sourceHash": "f1cd7958f8a80b346ed4a3f56c8359e25aa73d557cf11722bc04fd93e8a66421",
-      "targetHash": "17ffcd224f78bf645d4bd8f2e5090e482fda862ced0374cfe37d150b76fc3a49",
-      "machineHash": "17ffcd224f78bf645d4bd8f2e5090e482fda862ced0374cfe37d150b76fc3a49",
-      "machineText": "為何列需要鍵",
+      "targetHash": "7db1eadeea0399823bd94c69d13b3eaae825b883ee7660b687002a0e600cf128",
+      "machineHash": "7db1eadeea0399823bd94c69d13b3eaae825b883ee7660b687002a0e600cf128",
+      "machineText": "列為何需要索引鍵",
       "status": "machine-translated",
       "sourcePreview": "Why rows need keys",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0024-text-01": {
       "sourceHash": "219c4584e592ab0330de609415cc1723c3cf04d30dbc72694a5b973c664a911b",
-      "targetHash": "805b8d2aa69942479d9709a9de23d54483eb21bbe56e5feade9b007909867f75",
-      "machineHash": "805b8d2aa69942479d9709a9de23d54483eb21bbe56e5feade9b007909867f75",
-      "machineText": "按下第二列後會顯示**麵粉和奶油**，因為 `Key` 指定一列是由其 `ID` 識別，而不是由它顯示的內容識別。這樣才能安全地儲存或刪除所選列。鍵必須唯一、不得為空，而且在編輯記錄時不得變更，因此請使用 ID，絕不要使用標題。`Select` 需要 `Key`，若未提供便會拒絕啟動。",
+      "targetHash": "8bd3d4321fb675268d9335de2924e5d336749f2ccd04fed86601e26c2780db08",
+      "machineHash": "8bd3d4321fb675268d9335de2924e5d336749f2ccd04fed86601e26c2780db08",
+      "machineText": "按下第二列後會顯示**Flour and butter**，因為`Key`指定無論一列顯示什麼，其識別依據都是它的`ID`。如此才能安全地儲存或刪除選取的列。索引鍵必須唯一、不得為空，而且在編輯記錄時不得變更，因此請使用 ID，絕不要使用標題。`Select`需要`Key`，缺少它就會拒絕啟動。",
       "status": "machine-translated",
       "sourcePreview": "Press the second row and **Flour and butter** appears, because `Key` says that a row is its `ID`, wh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0025-heading-01": {
       "sourceHash": "75c3398aa5dfe17a05354b8999366ac7d61f4d2ca570a1b105b7aad28e5d5c1c",
-      "targetHash": "3a5b9e7d8e78b537842a280933edd30e14b819ad1e5741d91147e5529130253d",
-      "machineHash": "3a5b9e7d8e78b537842a280933edd30e14b819ad1e5741d91147e5529130253d",
-      "machineText": "選取並開啟列",
+      "targetHash": "c63736b626fef5e39720512a5481221714ca3e3c47835a2ce36302d739398429",
+      "machineHash": "c63736b626fef5e39720512a5481221714ca3e3c47835a2ce36302d739398429",
+      "machineText": "選取及開啟列",
       "status": "machine-translated",
       "sourcePreview": "Selecting and opening rows",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0026-text-01": {
       "sourceHash": "ccf3791e6b0eb9f90101ebb47111b3bba439deb3a5c750a9c62c5cb5d3ba6e55",
-      "targetHash": "018f0b42820bff383ce89a47db86ab97c72a25462f5b89e4b6ad8b9c91a518a2",
-      "machineHash": "018f0b42820bff383ce89a47db86ab97c72a25462f5b89e4b6ad8b9c91a518a2",
-      "machineText": "`Select` 會在 `current` 中保存整列的副本，而表單編輯的就是這份副本。`OnRow` 會在動作佇列上執行，並接收所選列在當下的內容，因此它可以執行耗時作業。",
+      "targetHash": "9a69befa7ac251e7addcf75f027c1bf4cd3135cf84bf33c8371adb759e744b81",
+      "machineHash": "9a69befa7ac251e7addcf75f027c1bf4cd3135cf84bf33c8371adb759e744b81",
+      "machineText": "`Select`會在`current`中保存整列的副本，而表單編輯的就是這個副本。`OnRow`會以選取的列在動作佇列上執行，因此可以執行耗時操作；它接收到的是該列在選取當下的內容。",
       "status": "machine-translated",
       "sourcePreview": "`Select` keeps a copy of the whole row in `current`, which is what a form edits. `OnRow` runs on the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0027-heading-01": {
       "sourceHash": "af5fab1cd1a25c3db4d844c38126d1910c08a89cf020dad166e2e267668fa027",
@@ -352,57 +352,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0028-text-01": {
       "sourceHash": "f9365759b7dfd2ceed70522f64411d244f2109b9ccdd1c90639234f9437ee443",
-      "targetHash": "d8afb4d5502fc6b886baa95464bbf9ad9b5dfbf5178ce01a7f36b87110ea2d7b",
-      "machineHash": "d8afb4d5502fc6b886baa95464bbf9ad9b5dfbf5178ce01a7f36b87110ea2d7b",
-      "machineText": "除非指定高度，否則清單會填滿其父項目。在可捲動的項目內沒有可供填滿的高度，因此清單高度會等於其所有列的總高度，但不超過視窗高度，其餘內容則由清單自行捲動。",
+      "targetHash": "c4ad664a9c4b585c3ccf2462b2fac45dd7fc1a7e83bd80d89ebcc8315327b17d",
+      "machineHash": "c4ad664a9c4b585c3ccf2462b2fac45dd7fc1a7e83bd80d89ebcc8315327b17d",
+      "machineText": "除非指定高度，否則清單會填滿其父項目。在可捲動的項目內沒有可供填滿的高度，因此清單高度會等於其所有列的總高度，但不超過視窗高度，其餘內容則由清單本身捲動。",
       "status": "machine-translated",
       "sourcePreview": "A list fills its parent unless you give it a height. Inside something that scrolls there is no heigh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0029-heading-01": {
-      "sourceHash": "9742048e831d04bc2abe107252c38fa5519f39fb96d7ff34b06949eae355c4bd",
-      "targetHash": "c1a2299e9529d50576b5b5bd90151265fbd7cf04319b5522476540b9f9a94cb1",
-      "machineHash": "c1a2299e9529d50576b5b5bd90151265fbd7cf04319b5522476540b9f9a94cb1",
-      "machineText": "捲動回頂端",
-      "status": "machine-translated",
-      "sourcePreview": "Scroll back to the top",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
-    },
-    "b0030-text-01": {
-      "sourceHash": "a50abf32cd143cc042241c4ad502791e9b2b47df28ecd54501f0d709c1dd8caf",
-      "targetHash": "eb4ef90c419b1789c4780caedae5a91dd2b0f9a63370d070fd3197c3717a6cfb",
-      "machineHash": "eb4ef90c419b1789c4780caedae5a91dd2b0f9a63370d070fd3197c3717a6cfb",
-      "machineText": "內容變更時，捲動區域會保留其位移，因此顯示另一個項目的頁面會從上一個項目停留的位置開始。當使用者導覽時，請呼叫 `UI.ScrollTo`，並以 `0, 0` 表示頂端。`ui` 是視窗的 `*fluidui.UI`，也就是其 `window.View` 的 `UI` 欄位：",
-      "status": "machine-translated",
-      "sourcePreview": "A scroll area keeps its offset when its content changes, so a page that shows another item starts wh…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
-    },
-    "b0031-text-01": {
-      "sourceHash": "b4f60f224387ea23995d9441edb747cf004f4ffdcaa0ac5c0eae47274e0739f2",
-      "targetHash": "8c9feb5c913f2a5527c47372be1623b9145db35322bb996a45b187f802bb4836",
-      "machineHash": "8c9feb5c913f2a5527c47372be1623b9145db35322bb996a45b187f802bb4836",
-      "machineText": "`ScrollToSmooth` 接受相同的引數，但會以緩動方式移至該處。兩者都會將位移限制在內容範圍內；若 ID 指向的不是捲動區域，兩者也都會傳回錯誤。",
-      "status": "machine-translated",
-      "sourcePreview": "`ScrollToSmooth` takes the same arguments and eases there instead. Both clamp the offset to the cont…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
-    },
-    "b0032-heading-01": {
       "sourceHash": "19f3fcb34a82daa8c90350f75ecc24fc898a991eda2bf8184039f7527d6e1f28",
       "targetHash": "bb620a9a869e314f6cee489a3b02b831a95276bcbef8cdbe5e876070451b8ee6",
       "machineHash": "bb620a9a869e314f6cee489a3b02b831a95276bcbef8cdbe5e876070451b8ee6",
@@ -412,9 +376,9 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
-    "b0033-heading-01": {
+    "b0030-heading-01": {
       "sourceHash": "929e39c26a10062144c6ab033144d167aee2a4d9ff341720d40347444070202f",
       "targetHash": "7a430401d775e17a3fdb6af0fdf6901a7069d5cbb248ba96d0c244a46232e1af",
       "machineHash": "7a430401d775e17a3fdb6af0fdf6901a7069d5cbb248ba96d0c244a46232e1af",
@@ -424,21 +388,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
-    "b0034-text-01": {
+    "b0031-text-01": {
       "sourceHash": "4adc7d4c0711a774862a5bfb40203a99b7b4fed841465e792796ea39a2462f56",
-      "targetHash": "f2378155ce64ace6d470b9d14d0976fe262563f09d5a4c899f6a6852943c4e14",
-      "machineHash": "f2378155ce64ace6d470b9d14d0976fe262563f09d5a4c899f6a6852943c4e14",
-      "machineText": "`pkg/data` 以純 Go 將結構儲存在 SQLite 中，因此不會在組建中加入 C 程式庫。結構本身就是結構描述，且完全不需要 SQL，所以表單、列與記錄都是同一個值：",
+      "targetHash": "3a634cce6f1dfb8f94dd26b6c91539e666bcb43fdbe24f96a8cb21a5fca19a83",
+      "machineHash": "3a634cce6f1dfb8f94dd26b6c91539e666bcb43fdbe24f96a8cb21a5fca19a83",
+      "machineText": "`pkg/data`使用純 Go 將結構儲存在 SQLite 中，因此不會在建置中加入 C 程式庫。結構就是結構描述，而且不需要 SQL，因此表單、資料列與記錄都是同一個值：",
       "status": "machine-translated",
       "sourcePreview": "`pkg/data` keeps structs in SQLite, in pure Go, so it adds no C library to a build. The struct is th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
-    "b0035-heading-01": {
+    "b0032-heading-01": {
       "sourceHash": "3d9dba34e7b2d2c66de17619d74e30a7995a93d2d5e2cb1ddd1cfb39b969cd8a",
       "targetHash": "3eb8035bc1ea902634750135f53ea3b6965ad17e9b398a0512451608c88d5bc7",
       "machineHash": "3eb8035bc1ea902634750135f53ea3b6965ad17e9b398a0512451608c88d5bc7",
@@ -448,33 +412,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
-    "b0036-text-01": {
-      "sourceHash": "6b6e20b9ebd30a31eadacb8403dc2df9adad29c9f5d5e0c0d42d74d75654c27a",
-      "targetHash": "071c05f723f326604a6d30018cbcab7d7f0733ffd27f649e1cc331552ff12ca9",
-      "machineHash": "071c05f723f326604a6d30018cbcab7d7f0733ffd27f649e1cc331552ff12ca9",
-      "machineText": "`all` 的繫結方式與任何 `Ref` 相同，而 `notes.Put` 和 `notes.Delete` 正是表單與動作所接受的函式，中間不需要任何轉接層：",
+    "b0033-text-01": {
+      "sourceHash": "b3336f7877e8e49734c6e49b87a39f01d5c1b518bd953362876c0860044436c1",
+      "targetHash": "95954bfefba6cd5db907ae1e72efadc4a358ce4fbc495a5e3148c2e322b40840",
+      "machineHash": "95954bfefba6cd5db907ae1e72efadc4a358ce4fbc495a5e3148c2e322b40840",
+      "machineText": "`all`的繫結方式與任何`Ref`相同，而`store.Put`和`store.Delete`正是表單與動作所接收的函式，中間不需要任何轉換。`fields`代表表單欄位，與上方完整應用程式中的用法相同：",
       "status": "machine-translated",
-      "sourcePreview": "`all` binds as any `Ref` does, and `notes.Put` and `notes.Delete` are the functions a form and an ac…",
+      "sourcePreview": "`all` binds as any `Ref` does, and `store.Put` and `store.Delete` are the functions a form and an ac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
-    "b0037-text-01": {
+    "b0034-text-01": {
       "sourceHash": "f737c4c6a07e047e8aad90687f197d109dd89d67d347d7fd5266f6ad8916f791",
-      "targetHash": "629ca3e34287f83e8cf93c04354516a209844541cc53afcd9c1bf1d58166d76f",
-      "machineHash": "629ca3e34287f83e8cf93c04354516a209844541cc53afcd9c1bf1d58166d76f",
-      "machineText": "如同任何動作，寫入會在 UI 執行緒之外執行，而且動作結束時清單已同步更新。失敗會成為該動作的錯誤。建立草稿時就為其指定 ID，這樣儲存兩次會更新同一筆記錄。",
+      "targetHash": "a8c037c6546db01b730b1642ce3097b8a68b3903ef0f90c7d5693424d033dfd5",
+      "machineHash": "a8c037c6546db01b730b1642ce3097b8a68b3903ef0f90c7d5693424d033dfd5",
+      "machineText": "如同任何動作，寫入會在 UI 執行緒之外執行，而在動作結束時，清單也已隨之更新。若作業失敗，其錯誤就是該動作的錯誤。建立草稿時就為它指定 ID，這樣儲存兩次時會更新同一筆記錄。",
       "status": "machine-translated",
       "sourcePreview": "A write runs off the UI thread, as any action does, and the list has followed it by the time the act…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
-    "b0038-heading-01": {
+    "b0035-heading-01": {
       "sourceHash": "6642902cba18e8c3d59e87bd2506d82d894fa80a119f36d82fa1d3a1e4984515",
       "targetHash": "2dfb116280bb06258fddb71c62d572111ee4df14e75f74e1eb503244938b6983",
       "machineHash": "2dfb116280bb06258fddb71c62d572111ee4df14e75f74e1eb503244938b6983",
@@ -484,55 +448,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
-    "b0039-text-01": {
+    "b0036-text-01": {
       "sourceHash": "faf8f0b0cf59e03822020680d1ce4216495733992bd2d7b705fb6f40f3f6bee2",
-      "targetHash": "f541901e444849b514c2960579794dac3b374c44badbb9d058128210c6e9fbe7",
-      "machineHash": "f541901e444849b514c2960579794dac3b374c44badbb9d058128210c6e9fbe7",
-      "machineText": "第一次匯入後請執行 `go mod tidy`，這會將驅動程式加入 `go.mod`。從未匯入 `pkg/data` 的專案不會包含 SQLite。若要重新命名欄位，請使用保存舊名稱的標記來保留其 ID，如 ``Heading string `data:\"Title\"` `` 所示；資料行及其值都會保留。其餘內容請參閱 `go doc github.com/wailsapp/wails/v3/pkg/data`。",
+      "targetHash": "d0a76b67f05bab0e57e03b000c1759fdd550dcd2d649265d62016a2e6e4f3e4d",
+      "machineHash": "d0a76b67f05bab0e57e03b000c1759fdd550dcd2d649265d62016a2e6e4f3e4d",
+      "machineText": "第一次匯入後請執行`go mod tidy`，它會將驅動程式加入`go.mod`。從未匯入`pkg/data`的專案不會包含 SQLite。若要重新命名欄位，請使用保存舊名稱的標籤來保留其 ID，如``Heading string `data:\"Title\"` ``所示，這樣資料行及其中的值都會保留。其餘內容請參閱`go doc github.com/wailsapp/wails/v3/pkg/data`。",
       "status": "machine-translated",
       "sourcePreview": "Run `go mod tidy` after the first import, which adds the driver to `go.mod`. A project that never im…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
-    "b0040-text-01": {
-      "sourceHash": "d4674d6f12c5fee56b0efc9f925520c8c097c7e9a404a56c050ef0067cf881f6",
-      "targetHash": "e205af6dd69f0a55f03128fda9f84a476ac5f1e55d235819dc0854b9c9415c62",
-      "machineHash": "e205af6dd69f0a55f03128fda9f84a476ac5f1e55d235819dc0854b9c9415c62",
-      "machineText": "下一篇：[視窗](/experimental/fluidui/windows/)。",
+    "b0037-text-01": {
+      "sourceHash": "7bb2f5878c7922d0c471e25e79e4a9c04f0d8b016f15ee4149f5e16d63881989",
+      "targetHash": "9c05a3c266907dd5e14c24c8aa743494c9292fe1ed4354e00afbc226a16b80ad",
+      "machineHash": "9c05a3c266907dd5e14c24c8aa743494c9292fe1ed4354e00afbc226a16b80ad",
+      "machineText": "下一篇：[畫面與導覽](/experimental/fluidui/screens/)。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Windows](/experimental/fluidui/windows/).",
+      "sourcePreview": "Next: [Screens and navigation](/experimental/fluidui/screens/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "fm-description": {
-      "sourceHash": "2f0e0e82cced359d19fbcdbf216fb4d60e65e15bc6c23c8bb9e34f9c43aec73d",
-      "targetHash": "18d931e314c96d7ac2026e52fbbf190d3382aad7b60ec54961eaef0eb4d5b5ec",
-      "machineHash": "18d931e314c96d7ac2026e52fbbf190d3382aad7b60ec54961eaef0eb4d5b5ec",
-      "machineText": "以單一 Go 檔案建立筆記應用程式：先使用屬性、動作和清單，再將記錄儲存至資料庫。",
+      "sourceHash": "b8ae50d06535fc6b4a33ad2e0a7c41e0e50b789e6ee13157c7be40bf9a51cbd4",
+      "targetHash": "de0fd7168541273ad9e9e9ab922eccd212f54378aeb877ff04ce54dc82f4f3ef",
+      "machineHash": "de0fd7168541273ad9e9e9ab922eccd212f54378aeb877ff04ce54dc82f4f3ef",
+      "machineText": "以單一 Go 檔案中的筆記應用程式，示範記錄清單、編輯單筆記錄的表單，以及將資料儲存於磁碟或資料庫。",
       "status": "machine-translated",
-      "sourcePreview": "A notes app in one Go file: properties, actions and lists, then records in a database.",
+      "sourcePreview": "Lists of records, a form to edit one, and storage on disk or in a database, shown with a notes app i…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     },
     "fm-title": {
-      "sourceHash": "7074f1de8b45ab06cbcee96fa053af171d8a7648dc40f1114dcddf6b2da69849",
-      "targetHash": "6196df22f0618eb17a0b5aeef6d5479347a47f6003b16b4a5ce8ae1a3bdb4a30",
-      "machineHash": "6196df22f0618eb17a0b5aeef6d5479347a47f6003b16b4a5ce8ae1a3bdb4a30",
-      "machineText": "撰寫筆記應用程式",
+      "sourceHash": "0d6d7cf7cfb57ed8556f39023247345f978e9cdf970b7df590a6dced8a5aa3a7",
+      "targetHash": "f1ef4cf91dd44ed4af8822047c9d499c33ef1a2d2397ab1a5e9a35be3dd7adf5",
+      "machineHash": "f1ef4cf91dd44ed4af8822047c9d499c33ef1a2d2397ab1a5e9a35be3dd7adf5",
+      "machineText": "清單、表單與資料",
       "status": "machine-translated",
-      "sourcePreview": "Write a notes app",
+      "sourcePreview": "Lists, forms and data",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:02Z"
+      "updatedAt": "2026-12-22T11:26:54Z"
     }
   }
 }

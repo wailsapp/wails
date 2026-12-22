@@ -161,4 +161,4 @@ A tela do Constructor mostra um nó em repouso, para que o movimento não atrapa
 
 As views podem animar filtros como `blur` e `brightness` e têm um efeito `wipe`, descrito acima. Alguns recursos estão disponíveis apenas em Go: movimento de texto, `WithWipe`, variantes, arrastar, linhas do tempo, partículas, vidro e shaders. Um nó `go-element` pode inserir qualquer um deles em uma view: consulte o guia de views no `AGENTS.md` do seu projeto.
 
-Próximo: [Galeria de componentes](/experimental/fluidui/components/).
+A seguir: [Capturas de tela e agentes de IA](/experimental/fluidui/agents/).

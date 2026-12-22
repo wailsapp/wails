@@ -122,4 +122,4 @@ Windows では、新しいビルドが起動する前に実行中のビルドが
 
 同じ名前を使うことで、再ビルドせずに実行中のアプリケーションのプロパティを確認および変更できます。Constructor の**状態**パネルにそれらが一覧表示されます。[「状態」パネル](/experimental/constructor/visual-editor/#the-state-panel)を参照してください。AI エージェントも、アプリケーションのツールを介して同じ操作を行います。[スクリーンショットと AI エージェント](/experimental/fluidui/agents/)を参照してください。
 
-[クイックスタート](/experimental/fluidui/first-app/)に戻る。
+次へ: [既知の制限事項](/experimental/fluidui/what-to-expect/)。

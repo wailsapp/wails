@@ -1003,16 +1003,16 @@
       "updatedAt": "2026-12-21T21:56:52Z"
     },
     "b0084-text-01": {
-      "sourceHash": "c53069b39c40561995fce2d66c54255bcdb4b82121703ad14238aee2311bf405",
-      "targetHash": "57397c84e215d2d946a579b5c7102bc47ed72d3410bc6896c0e64cca6b884e17",
-      "machineHash": "57397c84e215d2d946a579b5c7102bc47ed72d3410bc6896c0e64cca6b884e17",
-      "machineText": "[クイックスタート](/experimental/fluidui/first-app/)に戻る。",
+      "sourceHash": "c86718a4620d11631a926cf7621ba81684a166b2d1a5dab749a715f642c14c70",
+      "targetHash": "866183c32c9a15280ea0adf92704eb942c0bd09ea2e832759f32e4cb95af5523",
+      "machineHash": "866183c32c9a15280ea0adf92704eb942c0bd09ea2e832759f32e4cb95af5523",
+      "machineText": "次へ: [既知の制限事項](/experimental/fluidui/what-to-expect/)。",
       "status": "machine-translated",
-      "sourcePreview": "Back to [Quick start](/experimental/fluidui/first-app/).",
+      "sourcePreview": "Next: [Known limits](/experimental/fluidui/what-to-expect/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:56:52Z"
+      "updatedAt": "2026-12-22T11:30:01Z"
     },
     "fm-description": {
       "sourceHash": "20b09d0e1e85329ad1950033cc19a2a6a3387ad328c3b826977e4e5824fcb162",

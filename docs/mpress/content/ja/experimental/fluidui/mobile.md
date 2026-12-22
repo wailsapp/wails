@@ -130,4 +130,4 @@ profiles:
 
 ファイル保存ダイアログはどちらのプラットフォームでもエラーを返し、Android ではフォルダーを選択できません。代わりにアプリ独自のストレージ内へ書き込み、作成したものを共有できるようにしてください。
 
-次へ：[コマンドリファレンス](/experimental/fluidui/reference/)。
+次へ：[コンポーネントギャラリー](/experimental/fluidui/components/)。

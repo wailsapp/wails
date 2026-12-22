@@ -179,4 +179,4 @@ go doc github.com/wailsapp/wails/v3/pkg/fluidui Element.BindValue
 go doc github.com/wailsapp/wails/v3/pkg/fluidui/window
 ```
 
-Étape suivante : [Écrire une application de prise de notes](/experimental/fluidui/notes-app/).
+Ensuite : [Tutoriel : une application de prise de notes](/tutorials/05-notes-fluidui/) ou, pour découvrir d’abord les concepts, [Fonctionnement de FluidUI](/experimental/fluidui/how-it-works/).

@@ -63,7 +63,7 @@ Content: window.Content(notes, window.FontSmoothing(fluidui.FontSmoothingMacOS))
 
 ## 添加动效
 
-每种皮肤中的每个元素都自带动画，无需任何设置。查看所有动画最快的方法是使用一个可供阅读和复制的导览，它就是一个`main.go`：
+每个皮肤中的每个元素都内置了动画，无需任何设置。最快的完整了解方式是阅读并复制这个导览，它就是一个`main.go`。其中涵盖97预设、进入与退出、组件过渡与着色器、变形、文本、粒子和玻璃效果：
 
 ```sh
 wails3 init -n tour -t fluid-motion
@@ -71,7 +71,7 @@ wails3 init -n tour -t fluid-motion
 
 ### 完整示例
 
-它涵盖97预设、进入与退出、组件过渡与着色器、形变、文本、粒子和玻璃效果。这是一个完整程序。卡片使用预设进入，悬停时会抬起；按钮可通过退出动效将其隐藏，也可使其变形为另一种尺寸：
+这是一个完整的程序。磁贴淡入并上升；悬停时，磁贴会抬起；按钮则可使用退出动画将其隐藏，或将其变形为另一种尺寸：
 
 <!-- compile: motion -->
 ```go
@@ -141,4 +141,4 @@ func main() {
 
 `wails3 shot`会显示动效的结束位置。JSON 视图通过[`motion`键](/experimental/constructor/more/#make-it-move-in-a-view)提供相同的动效。[动效指南](/experimental/fluidui/motion/)介绍了全部内容，而每个项目的`AGENTS.md`会告诉智能体如何使用它。
 
-下一篇：[屏幕截图与 AI 智能体](/experimental/fluidui/agents/)。
+下一节：[背景](/experimental/fluidui/backgrounds/)。

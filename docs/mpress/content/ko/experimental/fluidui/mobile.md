@@ -130,4 +130,4 @@ profiles:
 
 파일 저장 대화 상자는 두 플랫폼 모두에서 오류를 반환하며, Android에서는 폴더를 선택할 수 없습니다. 대신 앱 자체 저장소에 쓰고 만든 항목을 공유할 수 있도록 하세요.
 
-다음: [명령어 참조](/experimental/fluidui/reference/).
+다음: [컴포넌트 갤러리](/experimental/fluidui/components/).

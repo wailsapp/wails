@@ -739,6 +739,7 @@ wails3 package
 
 ## 다음 단계
 
+- [FluidUI의 작동 방식](/experimental/fluidui/how-it-works/)에서는 이 튜토리얼에서 사용한 개념을 설명하며, 이어지는 가이드에서는 각 개념을 더 자세히 다룹니다
 - 브라우저에서 문서 웹사이트를 열려면 `wails3 docs`을 실행하세요.
 - [Windows 가이드](/experimental/fluidui/windows/)에서는 모든 Wails 애플리케이션에서 동일하게 사용하는 메뉴, 대화 상자 및 트레이를 다룹니다
 - 비주얼 편집기인 Constructor에서는 드래그 앤 드롭으로 동일한 위젯을 만들 수 있습니다. `wails3 constructor`을 실행하세요

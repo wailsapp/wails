@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-22T09:26:46Z"
     },
     "b0026-text-01": {
-      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
-      "targetHash": "fe17a54d72aded6d4dbef09efb9af57d159d7442666d38390b77b7892983e1a5",
-      "machineHash": "fe17a54d72aded6d4dbef09efb9af57d159d7442666d38390b77b7892983e1a5",
-      "machineText": "Далее: [Фоны](/experimental/fluidui/backgrounds/).",
+      "sourceHash": "8c14455284c79d2814758dddc4a5ebaf435df6381c99c3c82b53285630e48206",
+      "targetHash": "ba62f5c6bedb384a01a52bd9e988148a0ad4b6ae7b5f69f31b968b091ef23064",
+      "machineHash": "ba62f5c6bedb384a01a52bd9e988148a0ad4b6ae7b5f69f31b968b091ef23064",
+      "machineText": "Вернуться к [обзору FluidUI](/experimental/fluidui/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
+      "sourcePreview": "Back to the [FluidUI overview](/experimental/fluidui/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:12Z"
+      "updatedAt": "2026-12-22T11:29:13Z"
     },
     "fm-description": {
       "sourceHash": "58a546d5a5520fb46bc010cb092bf631e4caf83c25629bbbe2344ae12b5d647d",

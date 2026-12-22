@@ -739,6 +739,7 @@ Buka aplikasi yang telah dipaketkan dari pengelola berkas Anda, tambahkan catata
 
 ## Langkah selanjutnya
 
+- [Cara kerja FluidUI](/experimental/fluidui/how-it-works/) menjelaskan konsep-konsep yang digunakan dalam tutorial ini, sedangkan panduan-panduan setelahnya membahas setiap konsep tersebut secara lebih mendalam
 - Jalankan `wails3 docs` untuk membuka situs web dokumentasi di browser Anda
 - [Panduan Windows](/experimental/fluidui/windows/) membahas menu, dialog, dan baki sistem, yang sama seperti pada aplikasi Wails lainnya
 - Constructor, editor visualnya, membangun widget yang sama dengan seret dan lepas: jalankan `wails3 constructor`

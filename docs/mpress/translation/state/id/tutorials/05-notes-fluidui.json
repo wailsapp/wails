@@ -1255,6 +1255,18 @@
       "updatedAt": "2026-12-21T22:28:28Z"
     },
     "b0101-text-01": {
+      "sourceHash": "542e5949ace643bf015adb9e3ab3f4ba2d6e0c159a4f5d903fd3985de416b45c",
+      "targetHash": "18e081226269abfd8089791c6ec839e8d7c53a9cc30e2cc3199cc293607bac1f",
+      "machineHash": "18e081226269abfd8089791c6ec839e8d7c53a9cc30e2cc3199cc293607bac1f",
+      "machineText": "[Cara kerja FluidUI](/experimental/fluidui/how-it-works/) menjelaskan konsep-konsep yang digunakan dalam tutorial ini, sedangkan panduan-panduan setelahnya membahas setiap konsep tersebut secara lebih mendalam",
+      "status": "machine-translated",
+      "sourcePreview": "[How FluidUI works](/experimental/fluidui/how-it-works/) explains the ideas this tutorial used, and …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:29:07Z"
+    },
+    "b0102-text-01": {
       "sourceHash": "4770c48b5920ce647ae3a9afd19be558e348906746597036069b56bd2c725cb7",
       "targetHash": "478ad1b18121e4f84c558f3657dd4de28f6bd5bd29454ab4d636ffb88ae45999",
       "machineHash": "478ad1b18121e4f84c558f3657dd4de28f6bd5bd29454ab4d636ffb88ae45999",
@@ -1266,7 +1278,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-22T09:27:46Z"
     },
-    "b0102-text-01": {
+    "b0103-text-01": {
       "sourceHash": "0b49aad12611f3e10fc79c0bafe64b6c6a4e14713edab29bf1bab74caafa1b8e",
       "targetHash": "53e4a3594901ebd6af7d6bf5f2ada7274304c224297ef734a21dc3978ea944c8",
       "machineHash": "53e4a3594901ebd6af7d6bf5f2ada7274304c224297ef734a21dc3978ea944c8",
@@ -1278,7 +1290,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:28:28Z"
     },
-    "b0103-text-01": {
+    "b0104-text-01": {
       "sourceHash": "cc31b622665b5105078b1b6592ccbac3f90ae96c6ccdc760141a569b5f267978",
       "targetHash": "aa8793c156785e70dd9a9c743f3538881b42d49a866b307d45681b153875ecaf",
       "machineHash": "aa8793c156785e70dd9a9c743f3538881b42d49a866b307d45681b153875ecaf",
@@ -1290,7 +1302,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T22:28:28Z"
     },
-    "b0104-text-01": {
+    "b0105-text-01": {
       "sourceHash": "aabb53db5814883f7e0faef6675c2f8329c6d0fae0ef1446ef4b260ddd26be80",
       "targetHash": "fa2985219fa7e4fa8b57c180fdaceb4fbeddc41a267d14e1e3cc13a949e8a296",
       "machineHash": "fa2985219fa7e4fa8b57c180fdaceb4fbeddc41a267d14e1e3cc13a949e8a296",

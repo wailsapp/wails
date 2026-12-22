@@ -63,7 +63,7 @@ Ela engrossa mais o texto fino sobre fundo escuro e engrossa textos maiores um p
 
 ## Adicione movimento
 
-A animação faz parte de todos os elementos, em todas as skins, e não exige configuração. A maneira mais rápida de ver tudo é por meio de uma demonstração que você pode consultar e copiar, composta por um único `main.go`:
+A animação faz parte de todos os elementos, em todos os temas visuais, e não requer configuração. A maneira mais rápida de ver tudo isso é fazer um tour que você pode ler e usar como referência, disponível em um único `main.go`. Ele aborda as predefinições de 97, entrada e saída, transições de componentes e shaders, morphing, texto, partículas e vidro:
 
 ```sh
 wails3 init -n tour -t fluid-motion
@@ -71,7 +71,7 @@ wails3 init -n tour -t fluid-motion
 
 ### Um exemplo completo
 
-Ela abrange as predefinições de 97, entrada e saída, transições de componentes e shaders, transformação, texto, partículas e vidro. Este é um programa completo. O bloco entra com uma predefinição, se eleva ao passar o ponteiro sobre ele, e os botões o ocultam usando sua saída e o transformam para outro tamanho:
+Este é um programa completo. O bloco aparece gradualmente enquanto sobe; ao passar o cursor sobre ele, ele se eleva; e os botões o ocultam usando sua animação de saída e transformam seu tamanho:
 
 <!-- compile: motion -->
 ```go
@@ -141,4 +141,4 @@ O movimento altera o que é pintado, portanto o layout e as áreas de clique per
 
 `wails3 shot` mostra onde o movimento termina. As visualizações JSON têm o mesmo movimento em uma [chave `motion`](/experimental/constructor/more/#make-it-move-in-a-view). Tudo está no [Guia de movimento](/experimental/fluidui/motion/), e o `AGENTS.md` de cada projeto informa a um agente como usá-lo.
 
-A seguir: [Capturas de tela e agentes de IA](/experimental/fluidui/agents/).
+Próximo: [Planos de fundo](/experimental/fluidui/backgrounds/).

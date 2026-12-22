@@ -77,4 +77,4 @@ Der Umschalter in der Kopfzeile wechselt zwischen dem hellen und dunklen Modus. 
 
 Die Galerie verwendet durchgehend die eigenen Widgets des Toolkits. Jedes hier sichtbare Widget kannst du daher selbst verwenden. `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid` und ähnliche Elemente beschreiben die einzelnen Widgets.
 
-Als Nächstes: [Constructor, der visuelle Editor für Ansichten](/experimental/constructor/).
+Als Nächstes: [Komponenten](/experimental/fluidui/reference/components/) – für jede Komponente eine Seite mit Abbildung, Beispiel und API.

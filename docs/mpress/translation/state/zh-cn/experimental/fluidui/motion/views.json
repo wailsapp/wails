@@ -367,16 +367,16 @@
       "updatedAt": "2026-12-22T09:25:19Z"
     },
     "b0030-text-01": {
-      "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",
-      "targetHash": "a702da6e8cfe4abb25b93bf6747dfa70ec6aad81f635ad5a302eb69aaebd6074",
-      "machineHash": "a702da6e8cfe4abb25b93bf6747dfa70ec6aad81f635ad5a302eb69aaebd6074",
-      "machineText": "下一篇：[组件库](/experimental/fluidui/components/)。",
+      "sourceHash": "93e56c7a5eb3da7f82ab38c7c31afeab8d4cfeb849dca3381993ca9747cab34c",
+      "targetHash": "828e7b6f42a42df7cb2cce55bfd5d84f8eae52dd43e1c6e903b13af14ae1026c",
+      "machineHash": "828e7b6f42a42df7cb2cce55bfd5d84f8eae52dd43e1c6e903b13af14ae1026c",
+      "machineText": "下一步：[屏幕截图与 AI 智能体](/experimental/fluidui/agents/)。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Component gallery](/experimental/fluidui/components/).",
+      "sourcePreview": "Next: [Screenshots and AI agents](/experimental/fluidui/agents/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:05Z"
+      "updatedAt": "2026-12-22T11:25:26Z"
     },
     "fm-description": {
       "sourceHash": "b93d4ac5aefaffb3d86b2bf2800e599ee7bb83575a3e6279b5a8552cf7096ed5",

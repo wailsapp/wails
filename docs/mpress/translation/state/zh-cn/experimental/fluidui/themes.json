@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:28:11Z"
     },
     "b0012-text-01": {
-      "sourceHash": "d92b2d67f889e5b2e8bf39ce62df19e78af4eb47c4d072f59d042ff21ccfee7b",
-      "targetHash": "79abf804a3f215d44d330f806a266e812101d2ef7f780de516b1b885b6a29663",
-      "machineHash": "79abf804a3f215d44d330f806a266e812101d2ef7f780de516b1b885b6a29663",
-      "machineText": "每种皮肤中的每个元素都自带动画，无需任何设置。查看所有动画最快的方法是使用一个可供阅读和复制的导览，它就是一个`main.go`：",
+      "sourceHash": "719d25b23125a9d65f31b95c929d3e6aac443c4541eb1e774ace0afc2a0f2f89",
+      "targetHash": "1f88449d6d08d45ecd7b1525976d43caf2c4ab1148dcf4bd14633013a85f36ae",
+      "machineHash": "1f88449d6d08d45ecd7b1525976d43caf2c4ab1148dcf4bd14633013a85f36ae",
+      "machineText": "每个皮肤中的每个元素都内置了动画，无需任何设置。最快的完整了解方式是阅读并复制这个导览，它就是一个`main.go`。其中涵盖97预设、进入与退出、组件过渡与着色器、变形、文本、粒子和玻璃效果：",
       "status": "machine-translated",
       "sourcePreview": "Animation is part of every element, in every skin, and needs no setup. The fastest way to see all of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:11Z"
+      "updatedAt": "2026-12-22T11:28:36Z"
     },
     "b0013-heading-01": {
       "sourceHash": "b9f9d1efb6758540c07ca8ed779c5017b999aa97649ba580aabe44819d96f6d3",
@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:28:11Z"
     },
     "b0014-text-01": {
-      "sourceHash": "d1c18d1b46cdd4a5cb4eaec7c2f78a5f7a2c4d778a202dfacecdcaa657bbd29d",
-      "targetHash": "880ec82271f11e6ea78339a8d6d3906f6d9922aac3fc9c734f86ea48206ab93d",
-      "machineHash": "880ec82271f11e6ea78339a8d6d3906f6d9922aac3fc9c734f86ea48206ab93d",
-      "machineText": "它涵盖97预设、进入与退出、组件过渡与着色器、形变、文本、粒子和玻璃效果。这是一个完整程序。卡片使用预设进入，悬停时会抬起；按钮可通过退出动效将其隐藏，也可使其变形为另一种尺寸：",
+      "sourceHash": "f6684fe13c33c97bcab1978db8751cac75ebfe9d03f1ba51cbfcdd18388c41e0",
+      "targetHash": "fde01f5061f4793b01c83baad050e215ad2e3f9c950ac02139a4f3e0ae3ee067",
+      "machineHash": "fde01f5061f4793b01c83baad050e215ad2e3f9c950ac02139a4f3e0ae3ee067",
+      "machineText": "这是一个完整的程序。磁贴淡入并上升；悬停时，磁贴会抬起；按钮则可使用退出动画将其隐藏，或将其变形为另一种尺寸：",
       "status": "machine-translated",
-      "sourcePreview": "It covers the 97 presets, enter and exit, component transitions and shaders, morphing, text, particl…",
+      "sourcePreview": "This is a whole program. The tile fades and rises in, hovering lifts it, and the buttons hide it wit…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:11Z"
+      "updatedAt": "2026-12-22T11:28:36Z"
     },
     "b0015-heading-01": {
       "sourceHash": "52e79fb87c3795ac2d225950a9a7038030ddf71bc267d120923e89dffcc4bc16",
@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:28:11Z"
     },
     "b0018-text-01": {
-      "sourceHash": "93e56c7a5eb3da7f82ab38c7c31afeab8d4cfeb849dca3381993ca9747cab34c",
-      "targetHash": "926894bc486a378a95b2696fdbb8c5a06b6d2ff72c2c72a17027306180aa577c",
-      "machineHash": "926894bc486a378a95b2696fdbb8c5a06b6d2ff72c2c72a17027306180aa577c",
-      "machineText": "下一篇：[屏幕截图与 AI 智能体](/experimental/fluidui/agents/)。",
+      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
+      "targetHash": "489401e31539ca9d1243faf5b5f916fef1c5ceb5a02ee070ecc134d527d5bcee",
+      "machineHash": "489401e31539ca9d1243faf5b5f916fef1c5ceb5a02ee070ecc134d527d5bcee",
+      "machineText": "下一节：[背景](/experimental/fluidui/backgrounds/)。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Screenshots and AI agents](/experimental/fluidui/agents/).",
+      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:11Z"
+      "updatedAt": "2026-12-22T11:28:36Z"
     },
     "fm-description": {
       "sourceHash": "3a00ce9d4e526f3f1372ff0defaaa44866d83217dbaf591868bb8c585e99d1f1",

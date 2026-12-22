@@ -16,7 +16,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "a0002-title-01": {
       "sourceHash": "3dc9f569422dcfdadcb2c33f3eb2ee6fcebc8ba679bd63e690f9ddd0ff7c24be",
@@ -28,31 +28,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "a0006-alt-01": {
+    "a0003-alt-01": {
       "sourceHash": "85ea284f61e5fc09458ec3524c80826c0461f54b1e83fbf4c78c282f528c086b",
-      "targetHash": "aed8cf321af4d4cb48ceeb34f6395d0055f2d53ac0202c8d8a49e4b2f6ab24e8",
-      "machineHash": "aed8cf321af4d4cb48ceeb34f6395d0055f2d53ac0202c8d8a49e4b2f6ab24e8",
-      "machineText": "Die Starter-Anwendung: eine Überschrift mit der Frage nach Ihrem Namen, ein Namensfeld und eine Schaltfläche „Begrüßen“",
+      "targetHash": "e9d4456836816ebd3d07db8e8d8e7f3b429c2e8bd0da62f6922089c0c7aa66bd",
+      "machineHash": "e9d4456836816ebd3d07db8e8d8e7f3b429c2e8bd0da62f6922089c0c7aa66bd",
+      "machineText": "Die Startanwendung: eine Überschrift mit der Frage nach Ihrem Namen, ein Namensfeld und eine Schaltfläche „Begrüßen“",
       "status": "machine-translated",
       "sourcePreview": "The starter application: a heading that asks who you are, a name field and a Greet button",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0001-text-01": {
-      "sourceHash": "a43a0456bca2105c1ab1a851291597a673520d81bb2c3c34cafc576b2dc80c6b",
-      "targetHash": "6f8c41aa7ce03277759c9ba7575b7eb35a82219465b5d0fe5b6c1d5652ba4aff",
-      "machineHash": "6f8c41aa7ce03277759c9ba7575b7eb35a82219465b5d0fe5b6c1d5652ba4aff",
-      "machineText": "*Das auf der GPU gezeichnete Beispiel `demo-dashboard`. Mit `wails3 init -n dashboard -t demo-dashboard` erstellen Sie Ihr eigenes.*",
+      "sourceHash": "41e281bbcf67a938a5e6074222dfabf748b17805281c904bd209bd8bbe2dffc9",
+      "targetHash": "0a363e8cfb70bed60dd4eb5fc4a12db7a1113d939167992681430974ddb014ab",
+      "machineHash": "0a363e8cfb70bed60dd4eb5fc4a12db7a1113d939167992681430974ddb014ab",
+      "machineText": "*Das auf der GPU gezeichnete Beispiel `demo-dashboard`.*",
       "status": "machine-translated",
-      "sourcePreview": "*The `demo-dashboard` example, drawn on the GPU. `wails3 init -n dashboard -t demo-dashboard` makes …",
+      "sourcePreview": "*The `demo-dashboard` example, drawn on the GPU.*",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0002-text-01": {
       "sourceHash": "a190dd6e15181b517e55d6cd2ddd119117b373a4213878df1dc85fd8a1d7e218",
@@ -64,285 +64,153 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0003-text-01": {
-      "sourceHash": "25c3cab277ebdab707687273f56e2db19b1504b7b3ef1d72b3da96e12299d4c1",
-      "targetHash": "082055fceac809ff8b924bdd98c0fcdbbaafc28b0099aafc0c1e55611b7a5cbb",
-      "machineHash": "082055fceac809ff8b924bdd98c0fcdbbaafc28b0099aafc0c1e55611b7a5cbb",
-      "machineText": "Mit FluidUI erstellen Sie eine native Desktopanwendung in Go ohne Web-Frontend. Sie schreiben die gesamte Benutzeroberfläche von Hand in eine einzige Go-Datei, die GPU zeichnet sie, und ein KI-Agent kann dasselbe tun und sich sein Ergebnis ansehen.",
+      "sourceHash": "4e26e0a1d89eb36347ca6b983d00f2ebd153fd6a85453c0a0e022cf091f86ea6",
+      "targetHash": "ce0efbd14b544d966195ba6fb05d89912fb9123cb7d7ecf85ef586203646a696",
+      "machineHash": "ce0efbd14b544d966195ba6fb05d89912fb9123cb7d7ecf85ef586203646a696",
+      "machineText": "FluidUI ist ein Toolkit zum Erstellen von Benutzeroberflächen in Go. Sie beschreiben das Fenster mit Go-Funktionen, und FluidUI zeichnet es auf der GPU. Es gibt weder HTML noch JavaScript oder eine Webview.",
       "status": "machine-translated",
-      "sourcePreview": "FluidUI lets you build a native desktop application in Go with no web frontend. You write the whole …",
+      "sourcePreview": "FluidUI is a toolkit for building user interfaces in Go. You describe the window with Go functions, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0004-text-01": {
-      "sourceHash": "3d3ab89711e0d6c9af58f962b10f8c7c3f7701881180a56a9aec1533c9be76ae",
-      "targetHash": "cddeab86a989c62338d364d387e9da8a222cc5c6e1956fb26f83a46abecd7e38",
-      "machineHash": "cddeab86a989c62338d364d387e9da8a222cc5c6e1956fb26f83a46abecd7e38",
-      "machineText": "**Dieser Leitfaden dauert etwa 15 Minuten.** Sie installieren das Toolkit, erstellen eine Anwendung, lesen deren Code Zeile für Zeile, schreiben eine Notizen-App in einer einzigen Datei, ändern ihr Erscheinungsbild, machen sie für einen Agenten sichtbar und bauen sie. Views – dieselben in einfachen Dateien beschriebenen Widgets – und [Constructor](/experimental/constructor/), der visuelle Editor dafür, sind optional und werden auf einer eigenen Seite behandelt.",
+      "sourceHash": "14846f4fe746b6ca31e7331c707018b7395736eb527f3e257b2ffe0b22f3eb43",
+      "targetHash": "976c55e6a167e6c61ee680b2540fc1ff2b2c39986942ae02db57bd2663fafecf",
+      "machineHash": "976c55e6a167e6c61ee680b2540fc1ff2b2c39986942ae02db57bd2663fafecf",
+      "machineText": "Es ist Teil von Wails v3. Ein FluidUI-Fenster ist ein Wails-Fenster. Daher funktionieren Menüs, Dialoge, der Infobereich des Systems, Ereignisse und Dienste wie in jeder anderen Wails-Anwendung. Verwenden Sie FluidUI, wenn Sie die gesamte Anwendung in Go schreiben möchten.",
       "status": "machine-translated",
-      "sourcePreview": "**This guide takes about 15 minutes.** You will install the toolkit, create an application, read its…",
+      "sourcePreview": "It is part of Wails v3. A FluidUI window is a Wails window, so menus, dialogs, the system tray, even…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0005-heading-01": {
-      "sourceHash": "e0cdd07f6a270b8269217510822daa4ace573309134278f75f5e16ed59a3583b",
-      "targetHash": "7f746fc447571d1b7a03fa4beddab596c04284b79a826540cad9b45d89880c5b",
-      "machineHash": "7f746fc447571d1b7a03fa4beddab596c04284b79a826540cad9b45d89880c5b",
-      "machineText": "Voraussetzungen",
+      "sourceHash": "73c0b5058d9e6197985b26be0978eccc43e877ed3808ec256217170e82fc8858",
+      "targetHash": "35cdea863f1cf5ae02b7d97ad59b6d715a0becd3a4d57f374ef2ac2af3df1036",
+      "machineHash": "35cdea863f1cf5ae02b7d97ad59b6d715a0becd3a4d57f374ef2ac2af3df1036",
+      "machineText": "Ein kleines Programm",
       "status": "machine-translated",
-      "sourcePreview": "Requirements",
+      "sourcePreview": "A small program",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0006-text-01": {
-      "sourceHash": "d16dca14f2336186e8b342b4509a60a375b717f2bb5830eec0499d0ee441d0ac",
-      "targetHash": "f4575ffe84331bacbee68131d95675700e0c3eb2fba23e3491c9c58dce049412",
-      "machineHash": "f4575ffe84331bacbee68131d95675700e0c3eb2fba23e3491c9c58dce049412",
-      "machineText": "Sie benötigen [Go 1.26](https://go.dev/dl/) oder neuer sowie Git. Go lädt selbstständig jede benötigte neuere Toolchain herunter. Der Renderer, eine gepatchte Version von Ebitengine, und der Text-Shaper sind Teil des Toolkits. Daher müssen Sie nichts Weiteres installieren oder vorbereiten. Falls Go fehlt, zeigt `wails3` dies an und nennt die Bezugsquelle. Installieren Sie es, öffnen Sie ein neues Terminal und führen Sie den Befehl erneut aus.",
+      "sourceHash": "c4e12955a71fdd0f22234949e990d4030514f14aa5e12c7f2be3a0654b0d6d85",
+      "targetHash": "d8dd79c26295537ca9f7efc4179556811e6d22b1287a1c9b4fae33963a6944ed",
+      "machineHash": "d8dd79c26295537ca9f7efc4179556811e6d22b1287a1c9b4fae33963a6944ed",
+      "machineText": "Dies ist eine vollständige Anwendung: ein Fenster mit einer Textzeile und einer Schaltfläche.",
       "status": "machine-translated",
-      "sourcePreview": "You need [Go 1.26](https://go.dev/dl/) or later and Git. Go downloads any newer toolchain it needs b…",
+      "sourcePreview": "This is a complete application: a window with a line of text and a button.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0007-heading-01": {
-      "sourceHash": "5c84e6b3ce5e6519b693984228970c7659d039212615ce4e804065f933fb945a",
-      "targetHash": "c973d8eb63dec12fe6539c5f8b5ac3fedbbc9e1d2294f24902ebe419dee2cf5d",
-      "machineHash": "c973d8eb63dec12fe6539c5f8b5ac3fedbbc9e1d2294f24902ebe419dee2cf5d",
-      "machineText": "Systemvoraussetzungen",
+    "b0007-text-01": {
+      "sourceHash": "492d0fb5e37db3b15ffe6e807cd0db4b00d5993c56e5b7097e473ccebb8a0bd4",
+      "targetHash": "e2f84d17ccc20d731ac086f95b31e4b4e06536ea70c7ce5dad597d96259b0466",
+      "machineHash": "e2f84d17ccc20d731ac086f95b31e4b4e06536ea70c7ce5dad597d96259b0466",
+      "machineText": "`greeting` ist eine `Property`: ein Wert, dem das Fenster folgt. Wenn Sie die Schaltfläche drücken, ändert sich die Eigenschaft und damit auch der Text.",
       "status": "machine-translated",
-      "sourcePreview": "System requirements",
+      "sourcePreview": "`greeting` is a `Property`: a value the window follows. Press the button, the property changes, and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0008-text-01": {
-      "sourceHash": "08cd7091bb3105fe79764cde563044870360e201cdd520284111bfb34642bd16",
-      "targetHash": "3e21739a60c79736cb86104328ae252eb423b5acdfb65fd507ce93ce8a95b8ce",
-      "machineHash": "3e21739a60c79736cb86104328ae252eb423b5acdfb65fd507ce93ce8a95b8ce",
-      "machineText": "Weitere Systemvoraussetzungen:",
+    "b0008-heading-01": {
+      "sourceHash": "41a1acbef29623685b95a7897210d52f3fa609998ccc95c68f266c423277c9e2",
+      "targetHash": "f0c985b64fbdfdc6c95f1dc675fa9d6970d3fce2927fd55d13643e87019d1058",
+      "machineHash": "f0c985b64fbdfdc6c95f1dc675fa9d6970d3fce2927fd55d13643e87019d1058",
+      "machineText": "Funktionsumfang",
       "status": "machine-translated",
-      "sourcePreview": "What else your system needs:",
+      "sourcePreview": "What you get",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0009-text-01": {
-      "sourceHash": "1c96c2c52c3da9e792ec417c0196b1e54c2af72a83396fca33fe56373147cdb5",
-      "targetHash": "60e1f19b5c9c2cd92db81ea84c432742d6bae3e9c459ab4748e04739a354ec55",
-      "machineHash": "60e1f19b5c9c2cd92db81ea84c432742d6bae3e9c459ab4748e04739a354ec55",
-      "machineText": "Die Xcode Command Line Tools:",
+      "sourceHash": "2ec4e5570a68b9f58dcc3b7e749d043d6ffda5155dfaa99656b70625d50f3faa",
+      "targetHash": "9e9afe2f84b27843453ff56d8bf7e6676c98af7ebce4be146c4337eb1118e1ff",
+      "machineHash": "9e9afe2f84b27843453ff56d8bf7e6676c98af7ebce4be146c4337eb1118e1ff",
+      "machineText": "**Komponenten:** Schaltflächen, Felder, Tabellen, Listen, Diagramme, Dialoge und vieles mehr. Weitere Informationen finden Sie in der [Komponentengalerie](/experimental/fluidui/components/).",
       "status": "machine-translated",
-      "sourcePreview": "The Xcode Command Line Tools:",
+      "sourcePreview": "**Components:** buttons, fields, tables, lists, charts, dialogs and many more. See the [component ga…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0010-text-01": {
-      "sourceHash": "8cf4b29a90bee6cac6450f0b92f29e4963cb7066efceb392be5adf95fe28a2a8",
-      "targetHash": "f5ad305328e11b0af5bc2e02f233c07c1963498bada6284f2c2a8ba4cc32e1eb",
-      "machineHash": "f5ad305328e11b0af5bc2e02f233c07c1963498bada6284f2c2a8ba4cc32e1eb",
-      "machineText": "Nichts weiter. Kein C-Compiler.",
+      "sourceHash": "c8c1437e0764784e375f0432dd485fce5d76dddf8fe33f00bb1fe2563215c381",
+      "targetHash": "6a14757ea07f25d86dec3ed00bd1d25c8a039d4cc30ff3b7d88d7ad2ca4dfa46",
+      "machineHash": "6a14757ea07f25d86dec3ed00bd1d25c8a039d4cc30ff3b7d88d7ad2ca4dfa46",
+      "machineText": "**Themes:** zwei Erscheinungsbilder, jeweils in einer hellen und dunklen Variante, sowie eigene Farben.",
       "status": "machine-translated",
-      "sourcePreview": "Nothing else. No C compiler.",
+      "sourcePreview": "**Themes:** two looks, each light and dark, and your own colours.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0011-text-01": {
-      "sourceHash": "9f657f377511758378bd26cb80a865383c64ac2cbc4bdaa6978e013aa906eef9",
-      "targetHash": "287d912c77fb69297dd7f04ea4c04a68d2f0303c1dbf9f5bdd650503215abca3",
-      "machineHash": "287d912c77fb69297dd7f04ea4c04a68d2f0303c1dbf9f5bdd650503215abca3",
-      "machineText": "Einen C-Compiler, `pkg-config` sowie die Entwicklungspakete für GTK 4 und WebKitGTK 6.0. Unter Ubuntu oder Debian:",
+      "sourceHash": "bd4f16e2ae9074b783116e7230e2d936291c2d832f4cf2c6f97acc8df7705af7",
+      "targetHash": "c3b1ac6d9b31b2593816756275f136f94c639df3fa5bc44ef235bb5f3ed32544",
+      "machineHash": "c3b1ac6d9b31b2593816756275f136f94c639df3fa5bc44ef235bb5f3ed32544",
+      "machineText": "**Animationen:** Einblenden, Ausblenden, Übergänge und Morphing für jedes Element.",
       "status": "machine-translated",
-      "sourcePreview": "A C compiler, `pkg-config`, and the GTK 4 and WebKitGTK 6.0 development packages. On Ubuntu or Debia…",
+      "sourcePreview": "**Motion:** entrances, exits, transitions and morphs on any element.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0012-text-01": {
-      "sourceHash": "9d0518548975c978a6077846d060bd6849d583fb420b2711575400b4081aef6a",
-      "targetHash": "1ee383e50a3387d849bcd82acae134209faffe110d4ea9dd0be8123d19a4c2e3",
-      "machineHash": "1ee383e50a3387d849bcd82acae134209faffe110d4ea9dd0be8123d19a4c2e3",
-      "machineText": "`wails3 doctor` listet sie für Ihre Distribution auf.",
+      "sourceHash": "44cd2ca3159d6983303e042562e17c7d1dab1b0a5da4426e3fd90dd6147ba781",
+      "targetHash": "8b021c14a7eb427afe6745274bb70938db8ed5507e05a338e536e638f9a03ebe",
+      "machineHash": "8b021c14a7eb427afe6745274bb70938db8ed5507e05a338e536e638f9a03ebe",
+      "machineText": "**Constructor:** ein optionaler [visueller Editor](/experimental/constructor/) für Ansichten, die als View-Dateien geschrieben sind.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 doctor` lists them for your distribution.",
+      "sourcePreview": "**Constructor:** an optional [visual editor](/experimental/constructor/) for screens written as view…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0013-text-01": {
-      "sourceHash": "972ccbcf09b137be9f170588c50e82707b0f8b179e45ded3a884701fee80c9b3",
-      "targetHash": "ab4df85322594ea0d2bd1ded402b53014c0de3ebee57b89b049259475c0711c6",
-      "machineHash": "ab4df85322594ea0d2bd1ded402b53014c0de3ebee57b89b049259475c0711c6",
-      "machineText": "GPU-Fenster benötigen GTK 4. Deshalb verweigert `wails3` bei diesen Projekten `-tags gtk3`.",
+      "sourceHash": "461d7d29b7a50d7289b07192fc1bc9c7707519dc7fca55238d532d7dcd9d7e6d",
+      "targetHash": "d54144b1da6c1eb3f856b8784777a214d4023bb46d698789800d886f5e9f4c04",
+      "machineHash": "d54144b1da6c1eb3f856b8784777a214d4023bb46d698789800d886f5e9f4c04",
+      "machineText": "**Agenten:** Ein KI-Agent kann einen Screenshot Ihrer Anwendung erstellen und ihn während der Entwicklung verwenden.",
       "status": "machine-translated",
-      "sourcePreview": "GPU windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects.",
+      "sourcePreview": "**Agents:** an AI agent can take a picture of your application and, while you develop it, use it.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "b0014-text-01": {
-      "sourceHash": "00e814bd43c8ffd863ff4c0b14e4167b2ad8ac8cc09ba0d06273b7a8b956d5c1",
-      "targetHash": "3463d8151e55bd52da464a2b1269c0ad66845a848faff13e1dd208bafb33f054",
-      "machineHash": "3463d8151e55bd52da464a2b1269c0ad66845a848faff13e1dd208bafb33f054",
-      "machineText": "`wails3 build`, `wails3 dev` und Constructor bauen Ihre Projekte unter macOS und Linux wie ein Webprojekt mit cgo und unter Windows ohne cgo. Das Bauen für ein anderes System funktioniert wie bei einem Webprojekt: von macOS oder Linux aus mit Docker oder Podman und von Windows aus nur für Windows, da die Container dort nicht laufen. Die Registerkarte **Tools** in Constructor zeigt an, was fehlt.",
+      "sourceHash": "7c386eb038fdcf349da42a54021ea258aee72488628accde66d616549920dad3",
+      "targetHash": "79a4b244ccc42438a3c62369417d30b1953c0f04560fea99ad9de418784932ba",
+      "machineHash": "79a4b244ccc42438a3c62369417d30b1953c0f04560fea99ad9de418784932ba",
+      "machineText": "FluidUI läuft unter macOS, Windows und Linux sowie unter iOS und Android, deren Unterstützung [neuer als die Desktop-Unterstützung ist](/experimental/fluidui/mobile/).",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 build`, `wails3 dev` and Constructor build your projects with cgo on macOS and Linux, as the…",
+      "sourcePreview": "FluidUI runs on macOS, Windows and Linux, and on iOS and Android, which are [newer than the desktop]…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0015-text-01": {
-      "sourceHash": "0340d860e25e148c165581309e5c7f33d88161ec25f21a2878a3ddebf6751461",
-      "targetHash": "e026d227ef1a51b829b9a8331de32e3566661f16f4eaed57244031326df1cf38",
-      "machineHash": "e026d227ef1a51b829b9a8331de32e3566661f16f4eaed57244031326df1cf38",
-      "machineText": "Ein einfaches `go build` funktioniert ebenfalls.",
-      "status": "machine-translated",
-      "sourcePreview": "A plain `go build` works too.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0016-text-01": {
-      "sourceHash": "96b5a6d679a3fa9e37070ef3c9f08966d37561ed47354aa7ab3d5eeecc290919",
-      "targetHash": "9932831692a79a14d02e8cf672a195d5df3c1fb3bb6a6db1a6da3de83fd0cffa",
-      "machineHash": "9932831692a79a14d02e8cf672a195d5df3c1fb3bb6a6db1a6da3de83fd0cffa",
-      "machineText": "Um ohne cgo, C-Compiler oder Entwicklungspakete zu bauen, setzen Sie `CGO_ENABLED: \"0\"` für jedes macOS- und Linux-Ziel in `wails.yaml`. Für Smartphones wird immer mit cgo gebaut. Daher gehört die Einstellung in die Desktopziele und nicht in die gesamte Build-Konfiguration:",
-      "status": "machine-translated",
-      "sourcePreview": "To build without cgo, with no C compiler or development packages, set `CGO_ENABLED: \"0\"` on each mac…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0017-text-01": {
-      "sourceHash": "115ffe70c009fca17345b300fade58dbdf2995c6924076bc6f5e7064ecd7732d",
-      "targetHash": "8e4fae49f03b5660addaa63a147ee1bf402316ee1f23e18c0c14f06637b88056",
-      "machineHash": "8e4fae49f03b5660addaa63a147ee1bf402316ee1f23e18c0c14f06637b88056",
-      "machineText": "Diese Ziele verwenden dann das reine Go-Backend, mit dem sie sich von jedem anderen System aus ohne Container bauen und paketieren lassen, einschließlich Windows. Bei einem ausgelassenen Ziel bleibt cgo aktiviert. Ein Projekt, das ein mit cgo geschriebenes Paket importiert, kann auf diese Weise nicht gebaut werden.",
-      "status": "machine-translated",
-      "sourcePreview": "Those targets then use the Go-only backend, which builds and packages them from any other system wit…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0018-heading-01": {
-      "sourceHash": "578553d2af56fb1dc1a0f3926e5e00cecc1631610e1457a6ba6be385567f0e19",
-      "targetHash": "583bdd8f7e7f709dc36e5e057ebee9240edc68c6e8065e39369314e1b9c0b944",
-      "machineHash": "583bdd8f7e7f709dc36e5e057ebee9240edc68c6e8065e39369314e1b9c0b944",
-      "machineText": "Smartphones und Tablets",
-      "status": "machine-translated",
-      "sourcePreview": "Phones and tablets",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0019-text-01": {
-      "sourceHash": "7409b5ddf6dadb0cafd49cd9b70affe14d5c91b6f437583ec0022f1446e7b014",
-      "targetHash": "3fdba10230d4bc618954e22619d69d5a09a328b367428e06966475238968d57a",
-      "machineHash": "3fdba10230d4bc618954e22619d69d5a09a328b367428e06966475238968d57a",
-      "machineText": "Wenn die Anwendung optional auch auf einem Smartphone oder Tablet laufen soll, benötigen Sie Xcode auf einem Mac oder das Android SDK, NDK und ein JDK. Siehe [Smartphones und Tablets](/experimental/fluidui/mobile/).",
-      "status": "machine-translated",
-      "sourcePreview": "To run on a phone or tablet as well, which is optional, you need Xcode on a Mac, or the Android SDK,…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0020-heading-01": {
-      "sourceHash": "44f74aa1ded7536925dfe59f4a2899281d68ab0cb0ee0ceba09e160e95473488",
-      "targetHash": "6a43b045a4ee802bfff286b40e7d10f2675f4d9c80fb5be41e6f026a1e35c7e9",
-      "machineHash": "6a43b045a4ee802bfff286b40e7d10f2675f4d9c80fb5be41e6f026a1e35c7e9",
-      "machineText": "Einrichtung prüfen",
-      "status": "machine-translated",
-      "sourcePreview": "Check your setup",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0021-text-01": {
-      "sourceHash": "9efcc0ad18c44b1acaa2dae898c69114df960df99a0e364370f5d8ed557b4a3c",
-      "targetHash": "a4a0451aa261dc9d75a94f8da2fd91cdc48a2151de63f78aee21b1720831ebd5",
-      "machineHash": "a4a0451aa261dc9d75a94f8da2fd91cdc48a2151de63f78aee21b1720831ebd5",
-      "machineText": "`wails3 doctor` zeigt an, was gefunden wurde. Führen Sie es in einem FluidUI-Projekt aus. Dort kennzeichnet es npm, das nur Webprojekte verwenden, als nicht erforderlich und berücksichtigt es nicht bei der Bereitschaftsprüfung. Außerhalb eines solchen Projekts verlangt es auch npm.",
-      "status": "machine-translated",
-      "sourcePreview": "`wails3 doctor` shows what it finds. Run it inside a FluidUI project and it marks npm, which only we…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0022-heading-01": {
-      "sourceHash": "cefa18fa07b703ff3ae1c9a242785716333a2a7ae97f37c98a6326038b520482",
-      "targetHash": "070dc7ea13eaa0f8f99ccb93f15caf2ea2c4e15a5ac7bdadcd74e6db446aed80",
-      "machineHash": "070dc7ea13eaa0f8f99ccb93f15caf2ea2c4e15a5ac7bdadcd74e6db446aed80",
-      "machineText": "Rechner ohne GPU",
-      "status": "machine-translated",
-      "sourcePreview": "Machines with no GPU",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0023-text-01": {
-      "sourceHash": "a06bbf38e63994cc251c4bc6d69582b9363ee5aae3e850fde20b62e71a334e05",
-      "targetHash": "2979852f363ef6b07bb9ac77b143006ad5fedcd761c3a1a40cd368dede8dbf6f",
-      "machineHash": "2979852f363ef6b07bb9ac77b143006ad5fedcd761c3a1a40cd368dede8dbf6f",
-      "machineText": "Ansichten werden von der GPU gerendert. Führen Sie diesen Befehl in einer virtuellen Windows- oder Linux-Maschine ohne GPU in jedem verwendeten Terminal aus. Andernfalls verweigert die Anwendung den Start und nennt den Grund. macOS verfügt über keinen Software-Renderer und benötigt daher eine GPU.",
-      "status": "machine-translated",
-      "sourcePreview": "Views are drawn by the GPU. In a Windows or Linux virtual machine with no GPU, run this in every ter…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:04Z"
-    },
-    "b0024-text-01": {
-      "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "targetHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "machineHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "machineText": "In PowerShell:",
-      "status": "machine-translated",
-      "sourcePreview": "In PowerShell:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0025-text-01": {
-      "sourceHash": "3a451c5afb86e89b0700a7071528fa4830dd04946d7b64795d608a33d2d6fb22",
-      "targetHash": "2810e79519b170df065ce7f607bd8f625ce381a8f668b54791f8f1508529c3c0",
-      "machineHash": "2810e79519b170df065ce7f607bd8f625ce381a8f668b54791f8f1508529c3c0",
-      "machineText": "Wenn Ihre Anwendung den Start verweigert, bietet die Konsole von Constructor dieselbe Umschaltmöglichkeit als Schaltfläche an. Eine gebaute Anwendung, die vom Desktop aus gestartet wird, bietet sie in einem Dialog an. Siehe [Bauen und paketieren](/experimental/fluidui/build/).",
-      "status": "machine-translated",
-      "sourcePreview": "Constructor's Console offers the same switch as a button when your application refuses, and a built …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0026-heading-01": {
+    "b0015-heading-01": {
       "sourceHash": "e679ca0953315c3170645705ad8ba98d66bbd7c52ac755782172e75c37e2dad6",
       "targetHash": "cfc694292805b70278e29d29cf5d358d00ec2142245d5c902ec332b27f7c2866",
       "machineHash": "cfc694292805b70278e29d29cf5d358d00ec2142245d5c902ec332b27f7c2866",
@@ -352,213 +220,57 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0027-text-01": {
-      "sourceHash": "fcab4ef91e6e2b76bd4cba55a5e6436de833d52c0064b1de9d32f41e016b906c",
-      "targetHash": "6a25cfa18ad9ea350868202cec7289e10775b3f589a873ea5e2cd634c43fc977",
-      "machineHash": "6a25cfa18ad9ea350868202cec7289e10775b3f589a873ea5e2cd634c43fc977",
-      "machineText": "FluidUI ist ein Experiment. Daher lässt `wails3` es deaktiviert, bis Sie es ausdrücklich anfordern. Installieren Sie `wails3` wie gewohnt:",
+    "b0016-text-01": {
+      "sourceHash": "61226377b12822c5002c0042db3a274c5c1dbe51b9a3bd743c392a3ef16f9a2b",
+      "targetHash": "004165ffcfd5d290806ce686d512a761ce5511d3bdb3f0047c42120327e07a0b",
+      "machineHash": "004165ffcfd5d290806ce686d512a761ce5511d3bdb3f0047c42120327e07a0b",
+      "machineText": "[Installieren](/experimental/fluidui/install/) Sie Go und `wails3`. Wenn Sie ein Projekt aus einer FluidUI-Vorlage erstellen, wird FluidUI dafür aktiviert. Sie müssen nichts weiter konfigurieren. Informationen zur Umgebungsvariable finden Sie unter [FluidUI aktivieren](/experimental/fluidui/install/#turn-fluidui-on).",
       "status": "machine-translated",
-      "sourcePreview": "FluidUI is an experiment, so `wails3` leaves it off until you ask. Install `wails3` the usual way:",
+      "sourcePreview": "[Install](/experimental/fluidui/install/) Go and `wails3`. Making a project from a FluidUI template …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0028-text-01": {
-      "sourceHash": "629dc45c8a02c6bfc9d95adee10f0f84bce9437b586daad5961047033b162fec",
-      "targetHash": "718ae1101c289d168b37b03daaf35d52cf1978dc91dcbe1bce0e58597b9eb31f",
-      "machineHash": "718ae1101c289d168b37b03daaf35d52cf1978dc91dcbe1bce0e58597b9eb31f",
-      "machineText": "Sie aktivieren die Funktion, indem Sie ein Projekt aus einer FluidUI-Vorlage erstellen:",
-      "status": "machine-translated",
-      "sourcePreview": "Making a project from a FluidUI template is how you opt in:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0029-text-01": {
-      "sourceHash": "4f8a3892aa791bb0d22133e948654060b653ee8e82cb7e403f32c2ffdd91b28c",
-      "targetHash": "f965c66e699a4da195a2d6a0b5eba2a55445b9709fca3f8b46e109b011b1a5e4",
-      "machineHash": "f965c66e699a4da195a2d6a0b5eba2a55445b9709fca3f8b46e109b011b1a5e4",
-      "machineText": "Die Datei `wails.yaml` des Projekts weist es als FluidUI-Projekt aus (`native: true`). Daher funktionieren in diesem Ordner `wails3 build`, `wails3 dev`, `wails3 edit` und `wails3 constructor`, ohne dass Sie etwas anderes festlegen müssen. Eine mit FluidUI gebaute Anwendung läuft auf jedem Computer ganz ohne Einstellung.",
-      "status": "machine-translated",
-      "sourcePreview": "The project's `wails.yaml` says it is a FluidUI project (`native: true`), so in that folder `wails3 …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0030-text-01": {
-      "sourceHash": "d69f37be5087d446f1443218a2832ba247e255044cd51cacce48d403e6b7f80d",
-      "targetHash": "3190b7b0e26f97c9d8d95d5968c30ccc1972e3f9ef416f3a77ac2c091ef3fcc8",
-      "machineHash": "3190b7b0e26f97c9d8d95d5968c30ccc1972e3f9ef416f3a77ac2c091ef3fcc8",
-      "machineText": "`wails3 constructor` funktioniert überall, ohne dass Sie etwas festlegen müssen. Um die FluidUI-Vorlagen in `wails3 init -l` anzuzeigen, setzen Sie `WAILS_EXP_FLUIDUI`. Für Bash oder Zsh:",
-      "status": "machine-translated",
-      "sourcePreview": "`wails3 constructor` works anywhere, with nothing to set. To see the FluidUI templates in `wails3 in…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0031-text-01": {
-      "sourceHash": "0e3cac693ee5d0ea58e3a9a6458946b50edd0b023e77c33aca6e30d105ab044c",
-      "targetHash": "98fb30d96a928dad6f94ec2b2f42bcfe2f99318375c56728582473e6d5066308",
-      "machineHash": "98fb30d96a928dad6f94ec2b2f42bcfe2f99318375c56728582473e6d5066308",
-      "machineText": "In PowerShell unter Windows:",
-      "status": "machine-translated",
-      "sourcePreview": "In PowerShell on Windows:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0032-text-01": {
-      "sourceHash": "637204b1d5720ef9445e695aff02c7ec902462abdf6012962fc4667114169f30",
-      "targetHash": "920f4cbf307e590f793a02aac336439519698c14bc9b39b91aabc8f72710b27a",
-      "machineHash": "920f4cbf307e590f793a02aac336439519698c14bc9b39b91aabc8f72710b27a",
-      "machineText": "Wenn Sie die Einstellung auf `0` oder `false` setzen, wird FluidUI sowohl in Projekten als auch für `wails3 mcp` deaktiviert.\n`wails3 constructor` ist die Ausnahme: Damit wird FluidUI immer aktiviert. Ohne ein FluidUI-Projekt oder diese Einstellung ändert sich nichts an Ihren vorhandenen Projekten oder Ihrem bisherigen Workflow.",
-      "status": "machine-translated",
-      "sourcePreview": "Setting it to `0` or `false` turns FluidUI off, in projects and for `wails3 mcp` too. `wails3 constr…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:57Z"
-    },
-    "b0033-text-01": {
-      "sourceHash": "7cfdbb8a4d94af593f610e5cbbde691736bdc6b4063d4bfc631171725d55d3e3",
-      "targetHash": "e3bc59e5800d8bdf0068b820fee50f516c8b463813f904877a8a705d160e86b5",
-      "machineHash": "e3bc59e5800d8bdf0068b820fee50f516c8b463813f904877a8a705d160e86b5",
-      "machineText": "FluidUI-Projekte werden mit [Wake](/experimental/yaml-builds/) gebaut, demselben optional aktivierbaren Build-System. `wails3` aktiviert es für diese Projekte automatisch. Setzen Sie `WAILS_EXP_USE_WAKE` nicht selbst.",
-      "status": "machine-translated",
-      "sourcePreview": "FluidUI projects build with [Wake](/experimental/yaml-builds/), the same opt-in build system, and `w…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0034-heading-01": {
-      "sourceHash": "fabe999f4dc730b1da548653952a19a05172b81cfd130e297cf1587181efb469",
-      "targetHash": "5538e1ba921196d0f728a3638a56191566d51800adfd689e1e27c00cd54184da",
-      "machineHash": "5538e1ba921196d0f728a3638a56191566d51800adfd689e1e27c00cd54184da",
-      "machineText": "PATH prüfen",
-      "status": "machine-translated",
-      "sourcePreview": "Check your PATH",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0035-text-01": {
-      "sourceHash": "d3e59df3d939d87ddf9121d111a73a2bf25d9ed43534ad4b121670455a6cb2aa",
-      "targetHash": "cf5d2e4a928a7aa86b28ac357030c0038612782f5917b8f3f0ffcbfc919bbec4",
-      "machineHash": "cf5d2e4a928a7aa86b28ac357030c0038612782f5917b8f3f0ffcbfc919bbec4",
-      "machineText": "Wenn Wails bereits installiert ist, prüfen Sie, welches `wails3` ausgeführt wird. Eine ältere Version, die in Ihrem `PATH` weiter vorn steht, kennt `constructor` oder `edit` nicht und meldet dies auch nicht: Sie gibt ihre Hilfe aus und wird beendet, als wäre alles in Ordnung. Stellen Sie den bin-Ordner von Go an den Anfang und prüfen Sie:",
-      "status": "machine-translated",
-      "sourcePreview": "If Wails is already installed, check which `wails3` runs. An older one earlier on your `PATH` does n…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0036-text-01": {
-      "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "targetHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "machineHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "machineText": "In PowerShell:",
-      "status": "machine-translated",
-      "sourcePreview": "In PowerShell:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0037-text-01": {
-      "sourceHash": "d7581253a3d0234a8283a05e6e8659cd31b93c2792afca449322f0c0aba86033",
-      "targetHash": "4a35b02f28fe12b57695038766a173f22dd25cf467615df8b2107d84d020f8fb",
-      "machineHash": "4a35b02f28fe12b57695038766a173f22dd25cf467615df8b2107d84d020f8fb",
-      "machineText": "Wenn `wails3` nicht gefunden wird oder nicht der gerade installierten Version entspricht, wurde die Zeile `PATH` nicht auf dieses Terminal angewendet. `which -a wails3` (`where.exe wails3` in PowerShell) listet alle vorhandenen Versionen in der Reihenfolge auf, in der sie ausprobiert werden.",
-      "status": "machine-translated",
-      "sourcePreview": "If `wails3` is not found, or is not the one you just installed, the `PATH` line did not apply to thi…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0038-heading-01": {
+    "b0017-heading-01": {
       "sourceHash": "3ed4f68a80b5740b19d98d1ff12c621942de43ded9ef80af0f2a5919b8da08a4",
-      "targetHash": "e32e0d8db5be8461679715f79f4a8e32b363a0e084287b0c4cc4243b0fa7bc08",
-      "machineHash": "e32e0d8db5be8461679715f79f4a8e32b363a0e084287b0c4cc4243b0fa7bc08",
-      "machineText": "Anwendung erstellen",
+      "targetHash": "c66445cd2a19c2ead510e738a8bc766e2c74d1f4b8a7412eba05739ab75547f2",
+      "machineHash": "c66445cd2a19c2ead510e738a8bc766e2c74d1f4b8a7412eba05739ab75547f2",
+      "machineText": "Eine Anwendung erstellen",
       "status": "machine-translated",
       "sourcePreview": "Create an application",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0039-text-01": {
-      "sourceHash": "226a8b932f9692a85120acc3f930a0ee669657c365751e0815b7cd984a346a34",
-      "targetHash": "6f8c56a2a1df27359daf6cb25474c3a4ba6e4e85ccf90fcf57113360569a28f7",
-      "machineHash": "6f8c56a2a1df27359daf6cb25474c3a4ba6e4e85ccf90fcf57113360569a28f7",
-      "machineText": "Erstellen Sie ein Projekt:",
+    "b0018-text-01": {
+      "sourceHash": "1d50010992edbee5a6f32d27e3910947cb33e470894f5d2530afabd6f9f67756",
+      "targetHash": "bb1c3a92e9392f8c5dc3842ddebac1c537d20d3620e23a8ef0aa9091d55578e1",
+      "machineHash": "bb1c3a92e9392f8c5dc3842ddebac1c537d20d3620e23a8ef0aa9091d55578e1",
+      "machineText": "Beim ersten Start werden die Go-Module aufgelöst und das Toolkit kompiliert. Das dauert ein bis zwei Minuten. Anschließend wird ein Fenster geöffnet, das Sie nach Ihrem Namen fragt. Geben Sie einen Namen ein und drücken Sie **Begrüßen**.",
       "status": "machine-translated",
-      "sourcePreview": "Make a project:",
+      "sourcePreview": "The first time, this resolves the Go modules and compiles the toolkit, so it takes a minute or two. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0040-heading-01": {
-      "sourceHash": "5d875e27399328ef69797ca7ae155a27079bb41acda28e8f4979ce1823cf1366",
-      "targetHash": "bbacaf9a60d648c2b5de27990e9d1e58e573088f6a2fcdf3f0960674e89fbc5d",
-      "machineHash": "bbacaf9a60d648c2b5de27990e9d1e58e573088f6a2fcdf3f0960674e89fbc5d",
-      "machineText": "Der erste Start",
+    "b0019-text-01": {
+      "sourceHash": "3564aa8177546e0d2e57a9ba0174a5853e5db270b6c1fe52deffdbd634d5ee2f",
+      "targetHash": "e3b4263048530cbe576b0b2baab2607bd1546023fccd49659bc5629458014b0f",
+      "machineHash": "e3b4263048530cbe576b0b2baab2607bd1546023fccd49659bc5629458014b0f",
+      "machineText": "Das Projekt enthält folgende Dateien:",
       "status": "machine-translated",
-      "sourcePreview": "The first run",
+      "sourcePreview": "The project has these files:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0041-text-01": {
-      "sourceHash": "d8c3e5af5e77d1f38df70671dd73269e6c55148e85a63ecdbc06786bf84e6c67",
-      "targetHash": "44d6f0d2879b06d5e6dbc05182d66b96451da3e64c5c947f5ae3fce25b359220",
-      "machineHash": "44d6f0d2879b06d5e6dbc05182d66b96451da3e64c5c947f5ae3fce25b359220",
-      "machineText": "Beim ersten Mal löst `wails3 init` die Go-Module auf, und beim ersten Build wird das Toolkit kompiliert. Dies dauert daher ein bis zwei Minuten. Anschließend öffnet sich ein Fenster und fragt nach Ihrem Namen. Geben Sie einen Namen ein und klicken Sie auf **Begrüßen**. Lassen Sie die Anwendung für die nächste Seite weiterlaufen.",
-      "status": "machine-translated",
-      "sourcePreview": "The first time, `wails3 init` resolves the Go modules, and the first build compiles the toolkit, so …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0042-heading-01": {
-      "sourceHash": "2a3d9a240c9206964ee7237a1d99fda05ed501a485262e18f33c446c9f735d1c",
-      "targetHash": "fb28bd3b711e77b87aa72fa68858b334a35a2b14ebcc930e37246deb4cd2d67f",
-      "machineHash": "fb28bd3b711e77b87aa72fa68858b334a35a2b14ebcc930e37246deb4cd2d67f",
-      "machineText": "Projektdateien",
-      "status": "machine-translated",
-      "sourcePreview": "Project files",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0043-text-01": {
-      "sourceHash": "03f69c8e1dd6962eac4cf798b60a11cf5868b514b6bd163cfeaac7cb6211f94b",
-      "targetHash": "0b9db35dd3dfa047c532d161711ffb521befe4e682e9ca03e673b0c9f524aabf",
-      "machineHash": "0b9db35dd3dfa047c532d161711ffb521befe4e682e9ca03e673b0c9f524aabf",
-      "machineText": "Mit diesen Dateien werden Sie arbeiten:",
-      "status": "machine-translated",
-      "sourcePreview": "These are the files you will work with:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0044-cell-01": {
+    "b0020-cell-01": {
       "sourceHash": "50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e",
       "targetHash": "e9028a569297f9f3f12231cea5ab723631acc83b7d0b52fdd9079ba5c3ee3143",
       "machineHash": "e9028a569297f9f3f12231cea5ab723631acc83b7d0b52fdd9079ba5c3ee3143",
@@ -568,27 +280,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0045-cell-01": {
+    "b0021-cell-01": {
       "sourceHash": "1f36becc3aa7c8a8893bc0688d52b8bef91dae5528528706003bc4f45e409f96",
-      "targetHash": "e9262f007dfbc513350f9396ca3ebf7aec9535551e4f9d3bbd54ac5bd57bb71c",
-      "machineHash": "e9262f007dfbc513350f9396ca3ebf7aec9535551e4f9d3bbd54ac5bd57bb71c",
-      "machineText": "Beschreibung",
+      "targetHash": "7519afc89b2686da8197ea177a4b357a7f8af7231cefca151f2b0ebf0e441c9d",
+      "machineHash": "7519afc89b2686da8197ea177a4b357a7f8af7231cefca151f2b0ebf0e441c9d",
+      "machineText": "Bedeutung",
       "status": "machine-translated",
       "sourcePreview": "What it is",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0046-cell-01": {
+    "b0022-cell-01": {
       "sourceHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
       "targetHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
-      "status": "protected",
-      "sourcePreview": "`main.go`"
+      "machineHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "machineText": "`main.go`",
+      "status": "machine-translated",
+      "sourcePreview": "`main.go`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0047-cell-01": {
+    "b0023-cell-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",
       "targetHash": "be49e1db30070050459631513aaf2af72992ee27f670304106c80755d707a879",
       "machineHash": "be49e1db30070050459631513aaf2af72992ee27f670304106c80755d707a879",
@@ -598,15 +316,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0048-cell-01": {
+    "b0024-cell-01": {
       "sourceHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
       "targetHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
-      "status": "protected",
-      "sourcePreview": "`AGENTS.md`"
+      "machineHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "machineText": "`AGENTS.md`",
+      "status": "machine-translated",
+      "sourcePreview": "`AGENTS.md`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0049-cell-01": {
+    "b0025-cell-01": {
       "sourceHash": "8fbc4a04607c7b40ee5f593604cae8685c4cccfd59e6782b867162529203ba2f",
       "targetHash": "12a0154fa686ff39a306c8f50dcfd508fc5fbfde48c4422b38f142db89d6ab9c",
       "machineHash": "12a0154fa686ff39a306c8f50dcfd508fc5fbfde48c4422b38f142db89d6ab9c",
@@ -616,51 +340,45 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0050-cell-01": {
+    "b0026-cell-01": {
       "sourceHash": "0722fa122524c0ffaf4f93947f5807fcdcbb6b7df75006c210a900ec3115512d",
       "targetHash": "0722fa122524c0ffaf4f93947f5807fcdcbb6b7df75006c210a900ec3115512d",
-      "status": "protected",
-      "sourcePreview": "`wails.yaml`, `build/`"
+      "machineHash": "0722fa122524c0ffaf4f93947f5807fcdcbb6b7df75006c210a900ec3115512d",
+      "machineText": "`wails.yaml`, `build/`",
+      "status": "machine-translated",
+      "sourcePreview": "`wails.yaml`, `build/`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0051-cell-01": {
+    "b0027-cell-01": {
       "sourceHash": "a390d36512ddb112bec227a22ab437201d5f4874c92f4d53a25fbb1ab934edeb",
-      "targetHash": "434b21696cc6b686f02eb7c63603d19cec165c0108cbaab2a866316d6f1467db",
-      "machineHash": "434b21696cc6b686f02eb7c63603d19cec165c0108cbaab2a866316d6f1467db",
-      "machineText": "Wie die Anwendung gebaut und paketiert wird und welche Bilder sie verwendet",
+      "targetHash": "89a92f2ad56403aa338aeb3137564cc40ab3eb3c4fffb0217798f774b77484d5",
+      "machineHash": "89a92f2ad56403aa338aeb3137564cc40ab3eb3c4fffb0217798f774b77484d5",
+      "machineText": "Wie die Anwendung gebaut und paketiert wird sowie die verwendeten Bilder",
       "status": "machine-translated",
       "sourcePreview": "How it builds and packages, and the pictures it uses",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0052-heading-01": {
-      "sourceHash": "90d8a75465529c792ac3116a6f03a02814ea851f2cbb451f6011609e55e4d2cb",
-      "targetHash": "3a9249f540b75f453cc5be0f7592f771d34d9040bd5f0bea8e70872b57d218d4",
-      "machineHash": "3a9249f540b75f453cc5be0f7592f771d34d9040bd5f0bea8e70872b57d218d4",
-      "machineText": "Projektoptionen",
+    "b0028-text-01": {
+      "sourceHash": "22c0c39ba3d816d6b1d309c8d0c01dd31b28cb2b13208c43768a9ad7ff84d7fa",
+      "targetHash": "4bb3023bb8b49b2b1aa65860d6c27db03b54396b341f4fc0d17b85ad7e481d96",
+      "machineHash": "4bb3023bb8b49b2b1aa65860d6c27db03b54396b341f4fc0d17b85ad7e481d96",
+      "machineText": "Es enthält außerdem ein Git-Repository und einen ersten Commit. Fügen Sie `--no-git` hinzu, um diese wegzulassen, oder `--look australis`, um mit dem anderen Erscheinungsbild zu beginnen.",
       "status": "machine-translated",
-      "sourcePreview": "Project options",
+      "sourcePreview": "It also has a Git repository and a first commit. Add `--no-git` to leave that out, or `--look austra…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0053-text-01": {
-      "sourceHash": "ca2c325c67f7a3176d8a2b1164a90939f6f05c00d78161e88de8683fef86b256",
-      "targetHash": "d97e4e058f96c3529def6719f7495c26e978bfdaf0146d784a138b4b71bcde90",
-      "machineHash": "d97e4e058f96c3529def6719f7495c26e978bfdaf0146d784a138b4b71bcde90",
-      "machineText": "Das Projekt enthält ein Git-Repository und einen ersten Commit. Fügen Sie `--no-git` hinzu, um beides wegzulassen, und `--look australis`, um mit dem anderen Erscheinungsbild zu beginnen. `wails3 init -l` listet die übrigen Optionen auf. Ohne `-t` erstellt `wails3 init` das übliche Wails-Web-Frontend oder die in Ihren Wails-Standardeinstellungen gespeicherte Vorlage.",
-      "status": "machine-translated",
-      "sourcePreview": "The project has a Git repository and a first commit. Add `--no-git` to leave that out, and `--look a…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0054-heading-01": {
+    "b0029-heading-01": {
       "sourceHash": "e06dac2d81b6c9ae64fa81c534dbae39641f1e094b3e315dc272491137ee5a36",
       "targetHash": "e82f10ae8f3e0c9e935109dc7dfea9d8194a73e55638ffcbda7095eaddaee3e8",
       "machineHash": "e82f10ae8f3e0c9e935109dc7dfea9d8194a73e55638ffcbda7095eaddaee3e8",
@@ -670,189 +388,69 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0055-text-01": {
-      "sourceHash": "a5bec1916ea01e0316e5146a5ee24714b962e4afd998a392392cbc5e715ef033",
-      "targetHash": "25a2575f61aa6f09cf4a3c4be94294243bbc85441819bea0757a41a49ae3cbca",
-      "machineHash": "25a2575f61aa6f09cf4a3c4be94294243bbc85441819bea0757a41a49ae3cbca",
-      "machineText": "Auch diese Vorlagen sind `main.go`. Jede enthält bereits eine gängige Anwendungsstruktur, die Sie nur noch ausfüllen müssen. Verwenden Sie eine davon anstelle von `fluid-starter`, wie in `wails3 init -n hello -t fluid-sidebar`:",
+    "b0030-text-01": {
+      "sourceHash": "33829f522fafd988ce7bc09aa68309c9c63e5d6c9f443c932d8c0a0de66d9895",
+      "targetHash": "e990938aa70689181fe54af8255d6276d165f4bd763c2f6d619cec27c76fcbff",
+      "machineHash": "e990938aa70689181fe54af8255d6276d165f4bd763c2f6d619cec27c76fcbff",
+      "machineText": "Es gibt außerdem Vorlagen mit einer Seitenleiste, einem Tray-Panel, einem Assistenten und anderen gängigen Strukturen. Weitere Informationen finden Sie unter [Mit einem Layout beginnen](/experimental/fluidui/reference/#start-from-a-layout).",
       "status": "machine-translated",
-      "sourcePreview": "These templates are `main.go` too, each with a common shape of application already laid out, ready t…",
+      "sourcePreview": "There are also templates with a sidebar, a tray panel, a wizard and other common shapes. See [Start …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0056-cell-01": {
-      "sourceHash": "0575f29df888a27e85b607111bd2fca420fd47432231bab2b9de8b81204ca4f2",
-      "targetHash": "697cf59a6265909aaf16f3ee980896e574bbdeffe147a3b1c5e04bb090e1ccf1",
-      "machineHash": "697cf59a6265909aaf16f3ee980896e574bbdeffe147a3b1c5e04bb090e1ccf1",
-      "machineText": "Vorlage",
+    "b0031-heading-01": {
+      "sourceHash": "a08cf344721d119e0f757aaf54fd700580be0a6f869a17c1ab669750c1bc67d6",
+      "targetHash": "232c9caabcc362e9aed69a156811652b2a3bb01652709d6f9b5071c649ce2006",
+      "machineHash": "232c9caabcc362e9aed69a156811652b2a3bb01652709d6f9b5071c649ce2006",
+      "machineText": "Erste Schritte",
       "status": "machine-translated",
-      "sourcePreview": "Template",
+      "sourcePreview": "Where to start",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0057-cell-01": {
-      "sourceHash": "1f36becc3aa7c8a8893bc0688d52b8bef91dae5528528706003bc4f45e409f96",
-      "targetHash": "e9262f007dfbc513350f9396ca3ebf7aec9535551e4f9d3bbd54ac5bd57bb71c",
-      "machineHash": "e9262f007dfbc513350f9396ca3ebf7aec9535551e4f9d3bbd54ac5bd57bb71c",
-      "machineText": "Beschreibung",
+    "b0032-text-01": {
+      "sourceHash": "1b839c04663699f3af0de121feb8d83a2eaddeb34c93df1f7a120af850942e16",
+      "targetHash": "471cf880fe2e4d30b4ba51c43f0daf4cfc6044268afd71f54f3ed3f81437982c",
+      "machineHash": "471cf880fe2e4d30b4ba51c43f0daf4cfc6044268afd71f54f3ed3f81437982c",
+      "machineText": "Lesen Sie diese Seiten in der angegebenen Reihenfolge.",
       "status": "machine-translated",
-      "sourcePreview": "What it is",
+      "sourcePreview": "Read these in order.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0058-cell-01": {
-      "sourceHash": "3c3bbdb7be771ac82acb880dace4f80574d4906227a7dce5fe2ced8433f97cc2",
-      "targetHash": "3c3bbdb7be771ac82acb880dace4f80574d4906227a7dce5fe2ced8433f97cc2",
-      "status": "protected",
-      "sourcePreview": "`fluid-sidebar`"
-    },
-    "b0059-cell-01": {
-      "sourceHash": "06076c35f5952102564e8d988c30d2b3bdfb87602e7f1bb3ad2e427eea665571",
-      "targetHash": "ce0e6e22b70f9d0b16c2611792d191bfdbfdae31b0c20dc0eb29295bd44b1147",
-      "machineHash": "ce0e6e22b70f9d0b16c2611792d191bfdbfdae31b0c20dc0eb29295bd44b1147",
-      "machineText": "Ein Standardfenster: eine Seitenleiste mit Seiten auf dem milchglasartigen Systemhintergrund neben einem einfarbigen Inhaltsbereich",
+    "b0033-text-01": {
+      "sourceHash": "8f3f8689cfd3d90b9bc1d21aa8d1588e596f8dddcc0df66c65f0b92ad7073e5a",
+      "targetHash": "c2b213d869376dc5fb0579ac70fcc91d60e85d3dca376994cbd711f2f76925d6",
+      "machineHash": "c2b213d869376dc5fb0579ac70fcc91d60e85d3dca376994cbd711f2f76925d6",
+      "machineText": "**Erste Schritte**",
       "status": "machine-translated",
-      "sourcePreview": "A standard window: a sidebar of pages on the system's frosted backdrop, beside a solid content area",
+      "sourcePreview": "**Get started**",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0060-cell-01": {
-      "sourceHash": "3cc1ea9c6bc9dc097a185f50d869ac6359e07c59307cde7f05a324a0993b07f4",
-      "targetHash": "3cc1ea9c6bc9dc097a185f50d869ac6359e07c59307cde7f05a324a0993b07f4",
-      "status": "protected",
-      "sourcePreview": "`fluid-tray`"
-    },
-    "b0061-cell-01": {
-      "sourceHash": "4559b51c162e6ac30fb92104ff424c551daab6164c40c9c887be29108b3948a4",
-      "targetHash": "a4b3697632943cd023bcb50cc05d208da5213698bbab36fcd7e046496ea3d83d",
-      "machineHash": "a4b3697632943cd023bcb50cc05d208da5213698bbab36fcd7e046496ea3d83d",
-      "machineText": "Eine Anwendung im Infobereich beziehungsweise unter macOS in der Menüleiste, deren Symbol ein kleines Panel öffnet",
+    "b0034-text-01": {
+      "sourceHash": "4763cb543c28ef8bcc3ca76304e49e887b6b8ea1efa7c7b1f7ff888e147ed6b7",
+      "targetHash": "3dd512c7000cc359f9a4345a81f728b59a8ceec154586860afedfd038f51ba67",
+      "machineHash": "3dd512c7000cc359f9a4345a81f728b59a8ceec154586860afedfd038f51ba67",
+      "machineText": "[Installation](/experimental/fluidui/install/)",
       "status": "machine-translated",
-      "sourcePreview": "An application in the system tray, or the menu bar on macOS, whose icon opens a small panel",
+      "sourcePreview": "[Install](/experimental/fluidui/install/)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0062-cell-01": {
-      "sourceHash": "9dcbaa633f9825ac051a86bb766a75c40073d45830ffd12db08803b14f42b116",
-      "targetHash": "9dcbaa633f9825ac051a86bb766a75c40073d45830ffd12db08803b14f42b116",
-      "status": "protected",
-      "sourcePreview": "`fluid-navbar`"
-    },
-    "b0063-cell-01": {
-      "sourceHash": "a5e1f010669951bdb5601510853ee3a547c760e1e46be583c397339dce5493f3",
-      "targetHash": "98e9fc117563e227068279a50360ba6997833349f2aabc840b837794bd4120d6",
-      "machineHash": "98e9fc117563e227068279a50360ba6997833349f2aabc840b837794bd4120d6",
-      "machineText": "Eine Navigationsleiste am oberen Rand, darunter eine Seitenleiste mit Seiten und die ausgewählte Seite",
-      "status": "machine-translated",
-      "sourcePreview": "A navbar across the top, over a sidebar of pages and the page you chose",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0064-cell-01": {
-      "sourceHash": "258da607b51793444b06804a3611f99fb212e3d32b80662c5de1e98066349207",
-      "targetHash": "258da607b51793444b06804a3611f99fb212e3d32b80662c5de1e98066349207",
-      "status": "protected",
-      "sourcePreview": "`fluid-list-detail`"
-    },
-    "b0065-cell-01": {
-      "sourceHash": "233c88717a8883a716bb024c54b786ddcc99acedf86caf75796541d29a4f95a6",
-      "targetHash": "d86ae80b7896a7d756db6990116fc5b2ed075840685abc43dbbc0c666f9e37d4",
-      "machineHash": "d86ae80b7896a7d756db6990116fc5b2ed075840685abc43dbbc0c666f9e37d4",
-      "machineText": "Eine Liste neben den Details des ausgewählten Eintrags, getrennt durch eine verschiebbare Trennlinie",
-      "status": "machine-translated",
-      "sourcePreview": "A list beside the chosen entry's details, with a divider you can drag",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0066-cell-01": {
-      "sourceHash": "3cfffbbaf518a7acb681d347d24c3698aab77a6ded1d265e13adadfb05ae8209",
-      "targetHash": "3cfffbbaf518a7acb681d347d24c3698aab77a6ded1d265e13adadfb05ae8209",
-      "status": "protected",
-      "sourcePreview": "`fluid-wizard`"
-    },
-    "b0067-cell-01": {
-      "sourceHash": "bc603b3c7e2858e433d6fdab4c6d86692d71b93f7d6c9ef9a3a0440b0df0e421",
-      "targetHash": "6fd4943bd728cac54f7e37adcf809087392c40e2b8d5975c6d1dee9e0d44ca54",
-      "machineHash": "6fd4943bd728cac54f7e37adcf809087392c40e2b8d5975c6d1dee9e0d44ca54",
-      "machineText": "Ein Einrichtungsassistent mit Schritten, Fortschrittsbalken sowie „Zurück“ und „Weiter“",
-      "status": "machine-translated",
-      "sourcePreview": "A setup assistant: steps, a progress bar, Back and Next",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0068-cell-01": {
-      "sourceHash": "55f3ce6b252318b7100ebe6aa28e7cdc2a87e583ef388b00904a6a16cb6c2def",
-      "targetHash": "55f3ce6b252318b7100ebe6aa28e7cdc2a87e583ef388b00904a6a16cb6c2def",
-      "status": "protected",
-      "sourcePreview": "`fluid-launcher`"
-    },
-    "b0069-cell-01": {
-      "sourceHash": "844f702ee35099204e7e4904858108d2464b3af0c4fc952ca044a2185e8a5c42",
-      "targetHash": "918db127a61da36e4438d15dcd4613885c2312f23e820d898f3b8825e548f3ee",
-      "machineHash": "918db127a61da36e4438d15dcd4613885c2312f23e820d898f3b8825e548f3ee",
-      "machineText": "Ein rahmenloser Befehlsstarter nach Art von Spotlight, der sich mit einem globalen Tastenkürzel wieder einblenden lässt",
-      "status": "machine-translated",
-      "sourcePreview": "A frameless command launcher, in the way of Spotlight, that a global shortcut brings back",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0070-text-01": {
-      "sourceHash": "5d71ce33c55c26228a97df47cf294bba2c5bc44902109599a99d13ff19c7506b",
-      "targetHash": "2d83876fadd40ca097326e36af09c863f7803bf5413a4c089d21c552ce5e6686",
-      "machineHash": "2d83876fadd40ca097326e36af09c863f7803bf5413a4c089d21c552ce5e6686",
-      "machineText": "Die README-Datei jedes Projekts erläutert, was sich wo befindet und was Sie zuerst ändern sollten.",
-      "status": "machine-translated",
-      "sourcePreview": "Each project's README says what is where and what to change first.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0071-heading-01": {
-      "sourceHash": "9553eba9e8edadd9908ac85d59ec41d6513cccb74d242b5815dfd7d18538e411",
-      "targetHash": "c1739cf552f6298205cf980efb43602ad51039f6cd2ca3ad678b1326938b35b9",
-      "machineHash": "c1739cf552f6298205cf980efb43602ad51039f6cd2ca3ad678b1326938b35b9",
-      "machineText": "Der Leitfaden",
-      "status": "machine-translated",
-      "sourcePreview": "The guide",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0072-text-01": {
-      "sourceHash": "7faad2f2f9342b412d16aea2470a27f8a7188848da56d20900370734eaa592dd",
-      "targetHash": "6f180dd8512a6a2a213cecda489c93a24051b1f0cdff10be13e1dfcb501db81c",
-      "machineHash": "6f180dd8512a6a2a213cecda489c93a24051b1f0cdff10be13e1dfcb501db81c",
-      "machineText": "Lesen Sie ihn der Reihe nach: Jede Seite baut auf der vorherigen auf.",
-      "status": "machine-translated",
-      "sourcePreview": "Read it in order: each page builds on the one before.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0073-text-01": {
+    "b0035-text-01": {
       "sourceHash": "999279793a2bf5cd44287661b90a4c5ad4a5cd2f1f4f85bf63cb53155a8052d4",
       "targetHash": "c804a3167aa46285809381e2fbdfdd7c4d7192d99277d4dd4947dabd1e87453e",
       "machineHash": "c804a3167aa46285809381e2fbdfdd7c4d7192d99277d4dd4947dabd1e87453e",
@@ -862,21 +460,117 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0074-text-01": {
-      "sourceHash": "f0790b25c8debfa690828ae3904d36937ab4f24a90baa5f501832c71a55bd6df",
-      "targetHash": "1914e3c4241c61a780ff14d8e53c6bf3d23ffc0e50374a77a75dcfe8b7692a98",
-      "machineHash": "1914e3c4241c61a780ff14d8e53c6bf3d23ffc0e50374a77a75dcfe8b7692a98",
-      "machineText": "[Eine Notizen-App erstellen](/experimental/fluidui/notes-app/)",
+    "b0036-text-01": {
+      "sourceHash": "ad51819f4535f16137c7f8ce89c2689284601952b8ebeff332a0d9213637d63d",
+      "targetHash": "58784cae09993456fd1000d491bb9d150e53873bbfb6efdeb7ccbdafa604d77e",
+      "machineHash": "58784cae09993456fd1000d491bb9d150e53873bbfb6efdeb7ccbdafa604d77e",
+      "machineText": "[Tutorial: eine Notizen-App](/tutorials/05-notes-fluidui/)",
       "status": "machine-translated",
-      "sourcePreview": "[Write a notes app](/experimental/fluidui/notes-app/)",
+      "sourcePreview": "[Tutorial: a notes app](/tutorials/05-notes-fluidui/)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0075-text-01": {
+    "b0037-text-01": {
+      "sourceHash": "1fef5f4e8596a66331b70fbb1773f6de6533b3afdc4f001d595d12a78dfce099",
+      "targetHash": "34bbf215353941b02c176161a44031bc0ced1ce110282ab38db34754247ad51e",
+      "machineHash": "34bbf215353941b02c176161a44031bc0ced1ce110282ab38db34754247ad51e",
+      "machineText": "[Funktionsweise von FluidUI](/experimental/fluidui/how-it-works/)",
+      "status": "machine-translated",
+      "sourcePreview": "[How FluidUI works](/experimental/fluidui/how-it-works/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "36f2f9ea78b0205a18c71b10673cd5c6653b7b6a3f492b46bb419f688725fda9",
+      "targetHash": "d55fda32dd29283a93d39251b82a6c579922ca927eb8df2bb298c21c224ce292",
+      "machineHash": "d55fda32dd29283a93d39251b82a6c579922ca927eb8df2bb298c21c224ce292",
+      "machineText": "**Benutzeroberfläche erstellen**",
+      "status": "machine-translated",
+      "sourcePreview": "**Build the interface**",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0039-text-01": {
+      "sourceHash": "8bb0bc21e121d95e8805144c996e0dd4cd03f608f33d4182338b789c34aec788",
+      "targetHash": "8bb0bc21e121d95e8805144c996e0dd4cd03f608f33d4182338b789c34aec788",
+      "machineHash": "8bb0bc21e121d95e8805144c996e0dd4cd03f608f33d4182338b789c34aec788",
+      "machineText": "[Layout](/experimental/fluidui/layout/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Layout](/experimental/fluidui/layout/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0040-text-01": {
+      "sourceHash": "0594dcb898331e51bc14fd0bf209e1f496bdad3bfc1469cd7725444a040f5550",
+      "targetHash": "1578df6f1c9d6a35271388aeb6b2db53e8fcab763e6bef51eb3cd5fbf17b812d",
+      "machineHash": "1578df6f1c9d6a35271388aeb6b2db53e8fcab763e6bef51eb3cd5fbf17b812d",
+      "machineText": "[Zustand und Bindung](/experimental/fluidui/state/)",
+      "status": "machine-translated",
+      "sourcePreview": "[State and binding](/experimental/fluidui/state/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0041-text-01": {
+      "sourceHash": "cc386d10f3b36d0be4685a4fbda99e8f0a43d812a7826174ad0f96ccbffc688e",
+      "targetHash": "8d471ab6a32aaf857cb49803dd623b88f68c07f086001cc7641569f73406e145",
+      "machineHash": "8d471ab6a32aaf857cb49803dd623b88f68c07f086001cc7641569f73406e145",
+      "machineText": "[Ereignisse und Aktionen](/experimental/fluidui/events/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Events and actions](/experimental/fluidui/events/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0042-text-01": {
+      "sourceHash": "6f2debec885943c4c5efd47d1234f8589aca006b163188572113225bf0defa68",
+      "targetHash": "144c4e7ad021d8de9d8d662f4256450f9d29b8aa44f1916ab7cbd83b46983760",
+      "machineHash": "144c4e7ad021d8de9d8d662f4256450f9d29b8aa44f1916ab7cbd83b46983760",
+      "machineText": "[Listen, Formulare und Daten](/experimental/fluidui/notes-app/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Lists, forms and data](/experimental/fluidui/notes-app/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0043-text-01": {
+      "sourceHash": "d0e723e41aff8e27c76f6a3e4b3504f5c3aeea8a0289c2ae53f7227912a530bd",
+      "targetHash": "7abbf474f93f5a0576ea303cbe9a70bb692fc22ee545346f2954c2452317832d",
+      "machineHash": "7abbf474f93f5a0576ea303cbe9a70bb692fc22ee545346f2954c2452317832d",
+      "machineText": "[Ansichten und Navigation](/experimental/fluidui/screens/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Screens and navigation](/experimental/fluidui/screens/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0044-text-01": {
+      "sourceHash": "d8f78e8a3e76c1ce66ff637a07f45f2b59d4e9cbcd394b9d89d497003bd803a0",
+      "targetHash": "d58dfa0515b898e0c550c2724f26c9cb556220deb556af3d53dfe65232b6d23b",
+      "machineHash": "d58dfa0515b898e0c550c2724f26c9cb556220deb556af3d53dfe65232b6d23b",
+      "machineText": "[Eigene Komponenten](/experimental/fluidui/components-in-go/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Your own components](/experimental/fluidui/components-in-go/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0045-text-01": {
       "sourceHash": "63a12eb2a668b0df8278b6a203bb0cdd8bb6acd39c63de4f5fc0efd2ab108dd3",
       "targetHash": "22be00c82da2eea4bbe13dca2b64de5694a7c64cbdbd8e770eb1bf5eeca3679e",
       "machineHash": "22be00c82da2eea4bbe13dca2b64de5694a7c64cbdbd8e770eb1bf5eeca3679e",
@@ -886,9 +580,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0076-text-01": {
+    "b0046-text-01": {
+      "sourceHash": "c3e056530cd0948fc79557d89fa5ce4076d38d2e78f019e7ec8ccbb72ba6f3c4",
+      "targetHash": "a27a685ddbf5a0a5f32c290d3e8e7372ad0fee3a5ff15efd9b4202d9a0810623",
+      "machineHash": "a27a685ddbf5a0a5f32c290d3e8e7372ad0fee3a5ff15efd9b4202d9a0810623",
+      "machineText": "**Erscheinungsbild und Bedienung**",
+      "status": "machine-translated",
+      "sourcePreview": "**Look and feel**",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0047-text-01": {
       "sourceHash": "3bb6bdb5cb38ffecfb015ab01ab80bf261a154e3e698cd9bebaa9ece42f18e6b",
       "targetHash": "8073f2d807086c8c154a033b952c4eb0178957823f514170a5529a1f11e76472",
       "machineHash": "8073f2d807086c8c154a033b952c4eb0178957823f514170a5529a1f11e76472",
@@ -898,9 +604,45 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0077-text-01": {
+    "b0048-text-01": {
+      "sourceHash": "2e3a1ccdf01615a4628dbbc94114e8425ce1e1d328d78404b3e33fe9054365cb",
+      "targetHash": "66d4f39f7bd2b49c87944d8653a4dfcd7338da6be0b5243c4ea48989113660f1",
+      "machineHash": "66d4f39f7bd2b49c87944d8653a4dfcd7338da6be0b5243c4ea48989113660f1",
+      "machineText": "[Hintergründe](/experimental/fluidui/backgrounds/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Backgrounds](/experimental/fluidui/backgrounds/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "94787c30570bc648d68c94793f19c7c018d1564630d9a61ac74bd07f92c5287d",
+      "targetHash": "f8d984c38151735eac315d98c98266f1680e0a0fa5989c0b3e6c2c467e89f456",
+      "machineHash": "f8d984c38151735eac315d98c98266f1680e0a0fa5989c0b3e6c2c467e89f456",
+      "machineText": "[Animationen](/experimental/fluidui/motion/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Motion](/experimental/fluidui/motion/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0050-text-01": {
+      "sourceHash": "5ba5977e4d21dd900310068741b07b5ec4272a8b8183909685df6c797f2cad86",
+      "targetHash": "9b9995fa48fd963214c23b76b7fb8e22a854b915e68705b87752222defb354e5",
+      "machineHash": "9b9995fa48fd963214c23b76b7fb8e22a854b915e68705b87752222defb354e5",
+      "machineText": "**Testen und veröffentlichen**",
+      "status": "machine-translated",
+      "sourcePreview": "**Test and ship**",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0051-text-01": {
       "sourceHash": "a0b763d9841b8e7d99c1f4782edc9aa965966f04a24a2f79176224d30cad8eac",
       "targetHash": "5091b16841b0d4dfd71e01f049fe53b97f232fbc02afd2575db5eb1e7ec179d9",
       "machineHash": "5091b16841b0d4dfd71e01f049fe53b97f232fbc02afd2575db5eb1e7ec179d9",
@@ -910,21 +652,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0078-text-01": {
+    "b0052-text-01": {
+      "sourceHash": "c1dc175077135a3e7aec538c1709adad5212d029d8ff53cd531de1863105a200",
+      "targetHash": "7383f8fd8670411ada55f185a2c487caf84a3d8f40973acfcdd92d6b2c69ee92",
+      "machineHash": "7383f8fd8670411ada55f185a2c487caf84a3d8f40973acfcdd92d6b2c69ee92",
+      "machineText": "[Tutorial: Entwicklung mit einem KI-Agenten](/experimental/fluidui/agent-tutorial/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Tutorial: build with an AI agent](/experimental/fluidui/agent-tutorial/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0053-text-01": {
       "sourceHash": "f170cc18c39aba9145cd0710c92379df1982d27928dd04426bcd971a3fadcd75",
-      "targetHash": "f8c3ff66ac23922ef08245300553423e55425b08137b38d8b244c26efdc303bc",
-      "machineHash": "f8c3ff66ac23922ef08245300553423e55425b08137b38d8b244c26efdc303bc",
-      "machineText": "[Erstellen und paketieren](/experimental/fluidui/build/)",
+      "targetHash": "b103c4c836d0de2043245a33cb272f3e06508de8837f3b3d409ffc0f2b3110a5",
+      "machineHash": "b103c4c836d0de2043245a33cb272f3e06508de8837f3b3d409ffc0f2b3110a5",
+      "machineText": "[Bauen und paketieren](/experimental/fluidui/build/)",
       "status": "machine-translated",
       "sourcePreview": "[Build and package](/experimental/fluidui/build/)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0079-text-01": {
+    "b0054-text-01": {
       "sourceHash": "47979d1bb5f7a3ba866ce310a472b50e191ccd619c9b2c8e1c7e002c91aa6e7a",
       "targetHash": "dd5aac21d0de9af81ace81876690cda7e13c6e9894ea0bf48e7ae24cb6624a3d",
       "machineHash": "dd5aac21d0de9af81ace81876690cda7e13c6e9894ea0bf48e7ae24cb6624a3d",
@@ -934,21 +688,69 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0080-text-01": {
-      "sourceHash": "bfbe0bfe9359fa03feca0371c64f4d6af4d15ee4b1142cb10369834a8a6de055",
-      "targetHash": "ab385e5efc41bb61e33976e883db692d04985a244175bddb272903f02915393b",
-      "machineHash": "ab385e5efc41bb61e33976e883db692d04985a244175bddb272903f02915393b",
-      "machineText": "[Befehlsreferenz](/experimental/fluidui/reference/) und [Komponenten](/experimental/fluidui/reference/components/)",
+    "b0055-text-01": {
+      "sourceHash": "a2957286c9e061f31a23017b051a0af17feb8f32691a661a6b0cd4c9de9b3333",
+      "targetHash": "a18422702bd975262d7e7737c492fc321967f70faae768627aacc969e27b29ac",
+      "machineHash": "a18422702bd975262d7e7737c492fc321967f70faae768627aacc969e27b29ac",
+      "machineText": "**Referenz**",
       "status": "machine-translated",
-      "sourcePreview": "[Command reference](/experimental/fluidui/reference/) and [components](/experimental/fluidui/referen…",
+      "sourcePreview": "**Reference**",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0081-text-01": {
+    "b0056-text-01": {
+      "sourceHash": "abe650dfeddbe37b6d87d5e0eeb26043b9356735316737b008ca619ecb886028",
+      "targetHash": "12eced3176e8f4de2cffe327b15441791341a383b0d4ebf27dd4924839040ef8",
+      "machineHash": "12eced3176e8f4de2cffe327b15441791341a383b0d4ebf27dd4924839040ef8",
+      "machineText": "[Komponentengalerie](/experimental/fluidui/components/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Component gallery](/experimental/fluidui/components/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0057-text-01": {
+      "sourceHash": "2abbee5a717a1f5849dea9408135fcb99ed95d4d8a5bfb06e700a80b79bddffe",
+      "targetHash": "b7cba162a8f42020d7d651146e1844f5e32b2082258e7c754174e9291cad63cb",
+      "machineHash": "b7cba162a8f42020d7d651146e1844f5e32b2082258e7c754174e9291cad63cb",
+      "machineText": "[Komponenten](/experimental/fluidui/reference/components/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Components](/experimental/fluidui/reference/components/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0058-text-01": {
+      "sourceHash": "948d48bc2ad7363661363a0ffbbd011e71c35e2395a630da94cf0ea5ab04434d",
+      "targetHash": "2992e71b26ec92b57441ad4491f116d467732fe956cbe8dc0ddd4be61f53df14",
+      "machineHash": "2992e71b26ec92b57441ad4491f116d467732fe956cbe8dc0ddd4be61f53df14",
+      "machineText": "[Befehle](/experimental/fluidui/reference/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Commands](/experimental/fluidui/reference/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0059-text-01": {
+      "sourceHash": "7be26365c50fa25e3d78c6249ebaf4ba26da420bcea68c2a5d6679c1dac71e80",
+      "targetHash": "408168653a5d8f15480371930682c97115305987dfaf969b0b4e2142188b0ac9",
+      "machineHash": "408168653a5d8f15480371930682c97115305987dfaf969b0b4e2142188b0ac9",
+      "machineText": "[Zustand über einen erneuten Build hinweg](/experimental/fluidui/rebuild-state/)",
+      "status": "machine-translated",
+      "sourcePreview": "[State across a rebuild](/experimental/fluidui/rebuild-state/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "b0060-text-01": {
       "sourceHash": "6e0214ce9ecc5a66c799e2110f12cd0a6efacc2090688dfe8520c8b4a164da59",
       "targetHash": "8aed61a09d910826b878223d8ac9c179910e479638636a391bbaa49e6b18739c",
       "machineHash": "8aed61a09d910826b878223d8ac9c179910e479638636a391bbaa49e6b18739c",
@@ -958,67 +760,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0082-text-01": {
-      "sourceHash": "7a73fb7d76a061c54db0a1f17d6e33555cc4997fac666e0a3a252a654d040bc2",
-      "targetHash": "bdc9452b340d42953fb0db9152e18f986aeb7561906f6cbebc4c09e5fbe6fc52",
-      "machineHash": "bdc9452b340d42953fb0db9152e18f986aeb7561906f6cbebc4c09e5fbe6fc52",
-      "machineText": "Drei Leitfäden gehen über das Tutorial hinaus: [Hintergründe](/experimental/fluidui/backgrounds/) für die Farbe, den Farbverlauf oder das Bild hinter beliebigen Elementen, [Bewegung](/experimental/fluidui/motion/), um Elemente zu animieren, sowie die [Komponentengalerie](/experimental/fluidui/components/), ein Projekt, das alle Komponenten enthält.",
-      "status": "machine-translated",
-      "sourcePreview": "Three guides go further than the tutorial: [Backgrounds](/experimental/fluidui/backgrounds/), for th…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0083-text-01": {
-      "sourceHash": "1243536a2710a5faa2da775bd13929bb5ef94688f393c939db267cb487401e58",
-      "targetHash": "939d027781cbb12208d330e414fa27108a6b6827fb05020493f28826ce74a3b0",
-      "machineHash": "939d027781cbb12208d330e414fa27108a6b6827fb05020493f28826ce74a3b0",
-      "machineText": "Als Nächstes: [Schnellstart](/experimental/fluidui/first-app/).",
-      "status": "machine-translated",
-      "sourcePreview": "Next: [Quick start](/experimental/fluidui/first-app/).",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "b0084-heading-01": {
+    "b0061-heading-01": {
       "sourceHash": "8a5a8040057c30fee143f99f814dadcc8298108e4c9aae985830e229fbc9f864",
-      "targetHash": "8325690256d066c4f77565c2b1e01ece7ae127402751ba3d6bf4d957ada7b6a2",
-      "machineHash": "8325690256d066c4f77565c2b1e01ece7ae127402751ba3d6bf4d957ada7b6a2",
-      "machineText": "Berichten Sie uns von Ihren Erfahrungen",
+      "targetHash": "643e90bf573dc78d5141a83aed722e128978b0f6166de7e66088499b7ede5687",
+      "machineHash": "643e90bf573dc78d5141a83aed722e128978b0f6166de7e66088499b7ede5687",
+      "machineText": "Teilen Sie uns Ihre Erfahrungen mit",
       "status": "machine-translated",
       "sourcePreview": "Tell us what you find",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "b0085-text-01": {
-      "sourceHash": "d5b5ce51d82dd73c3dc9b996ce067dfec43b3daee7792c704f914abdcfc7c54c",
-      "targetHash": "8baf270a5dc1b202d368102f21f1c1b8ff261a1692f7e616c1c3c4a396847bf7",
-      "machineHash": "8baf270a5dc1b202d368102f21f1c1b8ff261a1692f7e616c1c3c4a396847bf7",
-      "machineText": "FluidUI ist ein Experiment. Deshalb möchten wir wissen, wie es Ihnen damit ergeht. Schreiben Sie in der [Kategorie „Experiments“ in GitHub Discussions](https://github.com/wailsapp/wails/discussions/categories/experiments). Geben Sie an, was Sie ausprobiert haben, was passiert ist und welche Plattform Sie verwenden. Screenshots sind hilfreich. Besonders interessiert uns, an welcher Stelle dieser Leitfaden nicht mehr funktioniert hat und was Sie erstellen wollten, aber nicht konnten.",
+    "b0062-text-01": {
+      "sourceHash": "b8795126716717ccf7b423eaf1929565ce9124a05daa22cf27db0da2b61ac27c",
+      "targetHash": "b4069a5da44b91667bb5d8be11a632efae39153e9916049c3e04dd26ca448208",
+      "machineHash": "b4069a5da44b91667bb5d8be11a632efae39153e9916049c3e04dd26ca448208",
+      "machineText": "FluidUI ist ein Experiment. Deshalb möchten wir erfahren, wie es bei Ihnen funktioniert. Veröffentlichen Sie einen Beitrag in der [Kategorie „Experiments“ in GitHub Discussions](https://github.com/wailsapp/wails/discussions/categories/experiments). Beschreiben Sie, was Sie ausprobiert haben, was passiert ist und welche Plattform Sie verwenden. Screenshots sind hilfreich. Besonders interessiert uns, an welchen Stellen diese Seiten nicht mehr funktioniert haben und was Sie erstellen wollten, aber nicht konnten.",
       "status": "machine-translated",
       "sourcePreview": "FluidUI is an experiment, so we want to hear how it goes. Post in the [Experiments category on GitHu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
-    "fm-description": {
-      "sourceHash": "89748ed83b25320c459165ea908741361be22fa67421a39f0fb2ec5153f70e1b",
-      "targetHash": "67feb65793775b37f5e9b470fed4e4ef51563a78bf5033e0df49efd67e21996d",
-      "machineHash": "67feb65793775b37f5e9b470fed4e4ef51563a78bf5033e0df49efd67e21996d",
-      "machineText": "Erstellen Sie eine native Desktopanwendung in Go ohne Web-Frontend: eine einzelne Go-Datei, von der GPU gezeichnet und für einen KI-Agenten sichtbar.",
+    "b0063-text-01": {
+      "sourceHash": "d80d76d9d509f66f5dfed3cd406d0d33f6b476a7e4d1628cedd69afed4c823ac",
+      "targetHash": "adb88038106dd1a225277226a4d6111a1cb9dd818acc9953cb37411c1c8adb18",
+      "machineHash": "adb88038106dd1a225277226a4d6111a1cb9dd818acc9953cb37411c1c8adb18",
+      "machineText": "Weiter: [Installation](/experimental/fluidui/install/).",
       "status": "machine-translated",
-      "sourcePreview": "Build a native desktop application in Go with no web frontend: one Go file, drawn by the GPU, that a…",
+      "sourcePreview": "Next: [Install](/experimental/fluidui/install/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
+    },
+    "fm-description": {
+      "sourceHash": "3ec3a95848dfb870e20c774848acb87ead1b8aab4dd2eaf08cbc682b87eb6714",
+      "targetHash": "3d9084fe28709ab6d98c1929fc9d0af40861dff53af783ae37758d85a663c9f9",
+      "machineHash": "3d9084fe28709ab6d98c1929fc9d0af40861dff53af783ae37758d85a663c9f9",
+      "machineText": "Ein Go-Toolkit für native Benutzeroberflächen auf Desktops und Smartphones, die auf der GPU gezeichnet werden – ohne HTML oder JavaScript.",
+      "status": "machine-translated",
+      "sourcePreview": "A Go toolkit for native user interfaces, drawn on the GPU, with no HTML or JavaScript, on desktops a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:48Z"
     },
     "fm-title": {
       "sourceHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
@@ -1030,103 +820,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "tab0003-label-003": {
-      "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "targetHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineText": "macOS",
-      "status": "machine-translated",
-      "sourcePreview": "macOS",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "tab0003-label-004": {
-      "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "targetHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineText": "Windows",
-      "status": "machine-translated",
-      "sourcePreview": "Windows",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "tab0003-label-005": {
-      "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "targetHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineText": "Linux",
-      "status": "machine-translated",
-      "sourcePreview": "Linux",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "tab0004-label-006": {
-      "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "targetHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineText": "Windows",
-      "status": "machine-translated",
-      "sourcePreview": "Windows",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "tab0004-label-007": {
-      "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "targetHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineText": "Linux",
-      "status": "machine-translated",
-      "sourcePreview": "Linux",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "tab0005-label-008": {
-      "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "targetHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineText": "macOS",
-      "status": "machine-translated",
-      "sourcePreview": "macOS",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "tab0005-label-009": {
-      "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "targetHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineText": "Windows",
-      "status": "machine-translated",
-      "sourcePreview": "Windows",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
-    },
-    "tab0005-label-010": {
-      "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "targetHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineText": "Linux",
-      "status": "machine-translated",
-      "sourcePreview": "Linux",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:56Z"
+      "updatedAt": "2026-12-22T11:23:48Z"
     }
   }
 }

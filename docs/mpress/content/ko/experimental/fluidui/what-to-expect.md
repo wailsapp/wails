@@ -46,4 +46,4 @@ FluidUI는 실험 단계이며 파일 형식이 변경될 수 있습니다.
 `WAILS_EXP_USE_WAKE=1`이 설정된 경우에만 제공되는 `wails3 migrate`은 아직 이러한 프로젝트를 마이그레이션하지 못합니다. 네이티브 Taskfile을 사용자 지정 파일로 간주하고 그대로 유지하라고 안내합니다.
 수동으로 마이그레이션하려면 `wails3 init`로 새 프로젝트를 만든 다음, `main.go`, `views/`, 이미지, 이름 및 버전을 복사해 넣으세요.
 
-다음: [배경](/experimental/fluidui/backgrounds/).
+[FluidUI 개요](/experimental/fluidui/)로 돌아갑니다.

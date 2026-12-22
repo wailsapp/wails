@@ -1,15 +1,13 @@
 ---
-title: "Membuat aplikasi catatan"
-description: "Aplikasi catatan dalam satu berkas Go: properti, tindakan, dan daftar, lalu rekaman dalam basis data."
+title: "Daftar, formulir, dan data"
+description: "Daftar rekaman, formulir untuk mengedit satu rekaman, serta penyimpanan di disk atau dalam basis data, diperagakan melalui aplikasi catatan dalam satu berkas Go."
 slug: "experimental/fluidui/notes-app"
 sourcePath: "experimental/fluidui/notes-app.md"
 ---
 
-Ini adalah aplikasi lengkap dalam satu berkas: daftar catatan, formulir untuk mengedit salah satunya, dan JSON pada disk. Ganti seluruh isi `main.go` dengan kode ini, lalu simpan.
+Panduan ini menunjukkan bagian-bagian yang dibutuhkan oleh sebagian besar aplikasi: daftar rekaman, formulir untuk mengedit satu rekaman, dan tempat untuk menyimpannya, baik di disk maupun dalam basis data. Panduan ini menggunakan satu aplikasi utuh, yaitu aplikasi catatan dalam satu berkas, lalu menjelaskan setiap bagiannya. Ganti seluruh isi `main.go` dengan aplikasi tersebut, lalu simpan.
 
-Versi yang lebih perlahan dan bertahap membangunnya bagian demi bagian, lalu menyimpannya dalam basis data.
-Untuk mengikutinya, baca [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/). Untuk membuat
-aplikasi catatan tanpa menulis kode Go, lihat [Aplikasi catatan dari file data](/experimental/constructor/notes-app/).
+Panduan ini mengasumsikan Anda telah memahami [Status dan pengikatan](/experimental/fluidui/state/) serta [Peristiwa dan tindakan](/experimental/fluidui/events/). Jika Anda lebih suka membuat aplikasi yang sama secara bertahap, ikuti tutorial [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/). Untuk membuat aplikasi catatan tanpa menulis kode Go, lihat [Aplikasi catatan dari berkas data](/experimental/constructor/notes-app/).
 
 ## Aplikasi lengkap
 
@@ -171,39 +169,39 @@ func main() {
 
 ### Satu tipe untuk semuanya
 
-`Note` menjalankan empat fungsi: sebagai baris daftar, nilai formulir, argumen penyimpanan, dan data yang ditulis ke disk. Tidak ada penyalinan bidang dari satu bentuk ke bentuk lain.
+`Note` menjalankan empat peran: sebagai baris dalam daftar, nilai formulir, argumen penyimpanan, dan data yang ditulis ke disk. Tidak ada bidang yang disalin dari satu bentuk data ke bentuk lainnya.
 
 ### Jendela dan status
 
-`notes` adalah jendelanya, dan `window.Content` menerimanya karena jendela hanya memerlukan fungsi yang mengembalikan `Element`. `rows` menyimpan semua catatan. `current` menyimpan catatan yang sedang diedit, yaitu sebuah draf. Perubahannya diterapkan ke `rows` saat `save` dijalankan.
+`notes` adalah jendelanya, dan `window.Content` menerimanya karena sebuah fungsi yang mengembalikan `Element` sudah mencakup semua yang dibutuhkan jendela. `rows` menyimpan semua catatan. `current` menyimpan catatan yang sedang diedit, yaitu sebuah draf. Perubahannya diterapkan ke `rows` saat `save` dijalankan.
 
 ### Daftar
 
-`fluidui.List` menampilkan `rows`, dengan satu `Element` per baris. Hanya baris yang terlihat yang ada, sehingga sepuluh ribu catatan menggunakan sumber daya sebanyak catatan yang memenuhi satu layar. `Key` menentukan pengenal baris. `Select` menyalin baris yang dipilih ke `current`, sehingga menekan baris akan mengisi formulir. Nilai dengan kunci yang tidak dimiliki baris mana pun tidak memilih apa pun. Dengan cara inilah **Catatan baru** memulai catatan yang belum ada dalam daftar, dan menghapus baris akan mengosongkan `current`.
+`fluidui.List` menampilkan `rows`, dengan satu `Element` per baris. Hanya baris yang terlihat yang dibuat, sehingga sepuluh ribu catatan hanya menggunakan sumber daya sebanyak catatan yang muat di layar. `Key` menentukan identitas sebuah baris. `Select` menyalin baris yang dipilih ke `current`, sehingga menekan sebuah baris akan mengisi formulir. Nilai dengan kunci yang tidak dimiliki baris mana pun berarti tidak ada yang dipilih. Dengan cara inilah **Catatan baru** memulai catatan yang belum ada dalam daftar, dan menghapus sebuah baris akan mengosongkan `current`.
 
 ### ID
 
-Hanya elemen yang ditekan, diketikkan, atau dibaca oleh pengujian yang memiliki ID, dan ID tersebut berupa konstanta sehingga kesalahan ketik menyebabkan kompilasi gagal. Elemen lain tidak memerlukannya: jendela mengenali elemen lainnya berdasarkan posisinya, dan baris daftar berdasarkan posisinya di dalam baris.
+Hanya elemen yang ditekan, diisi, atau dibaca oleh pengujian yang memiliki ID. ID tersebut berupa konstanta, sehingga salah ketik menyebabkan kompilasi gagal. Elemen lain tidak memerlukannya: jendela mengenali elemen lainnya berdasarkan posisinya, sedangkan baris dalam daftar dikenali berdasarkan posisinya di dalam baris.
 
 ### Bidang dan nilai turunan
 
-`fluidui.FieldOf` menyajikan satu bidang dari `current` sebagai sesuatu yang dapat diikat oleh kontrol. Karena itu, mengetik di **Judul** akan mengubah `Title` tanpa mengubah `Body`. `fluidui.Computed` menurunkan sebuah nilai dan menjaganya tetap mutakhir: dalam contoh ini, jumlah catatan serta apakah formulir atau petunjuk yang ditampilkan.
+`fluidui.FieldOf` menyajikan satu bidang dari `current` sebagai sesuatu yang dapat diikat oleh kontrol. Karena itu, mengetik di **Judul** akan mengubah `Title` tanpa mengubah `Body`. `fluidui.Computed` menghasilkan nilai turunan yang selalu diperbarui: dalam contoh ini, jumlah catatan serta pilihan antara formulir dan petunjuk yang akan ditampilkan.
 
 ### Formulir dan tindakannya
 
-`fluidui.FormOf` adalah formulir untuk `current`. Cukup gunakan `Required`: tekan **Simpan** saat judul kosong, lalu bidang tersebut akan menjelaskan alasannya dan menerima fokus. Tombol terakhirnya dengan varian default akan mengirimkan formulir, sebagaimana tombol Enter dalam bidang satu baris, lalu `save` dijalankan dengan catatan sebagaimana keadaannya saat itu. Tindakan dijalankan satu per satu, secara berurutan dan di luar thread UI, sehingga `save` dan `remove` dapat membaca serta menetapkan `rows` tanpa kunci. `DoWith` dan `fluidui.With` memperlakukan **Hapus** dengan cara yang sama.
+`fluidui.FormOf` adalah formulir untuk `current`. Cukup gunakan `Required`: tekan **Simpan** saat judul kosong, lalu bidang tersebut akan menjelaskan alasannya dan menerima fokus. Tombol terakhirnya dengan varian default akan mengirimkan formulir, seperti tombol Enter pada bidang satu baris, lalu `save` dijalankan dengan catatan sebagaimana nilainya pada saat itu. Tindakan dijalankan satu per satu, secara berurutan, dan di luar utas UI. Karena itu, `save` dan `remove` dapat membaca serta menetapkan `rows` tanpa kunci. `DoWith` dan `fluidui.With` memberikan perlakuan yang sama kepada **Hapus**.
 
 ### Menyimpan ke disk
 
-`fluidui.Keep` memanggil `store` setelah setiap perubahan, di luar thread UI, sehingga antarmuka tidak pernah menunggu disk. Jika perubahan tiba saat proses penyimpanan berlangsung, hanya perubahan terbaru yang ditulis. `store` menulis berkas baru lalu mengganti namanya, sehingga kegagalan penulisan tidak menghilangkan apa pun. Simpan data di `os.UserConfigDir()`, bukan di samping aplikasi, karena aplikasi mungkin berada di lokasi yang tidak dapat ditulisi.
+`fluidui.Keep` memanggil `store` setelah setiap perubahan, di luar utas UI, sehingga antarmuka tidak pernah menunggu disk. Jika perubahan masuk saat penyimpanan sedang berlangsung, hanya perubahan terbaru yang ditulis. `store` menulis berkas baru lalu mengganti namanya, sehingga tidak ada data yang hilang jika penulisan gagal. Simpan data Anda di `os.UserConfigDir()`, bukan di samping aplikasi, karena aplikasi mungkin berada di lokasi yang tidak dapat ditulisi.
 
 ### Kesalahan
 
-Tindakan atau `Keep` yang mengembalikan kesalahan akan menampilkannya dalam toast, sehingga `store` hanya perlu menjelaskan apa yang salah. Perilaku default ini dapat diganti. `UI.OnActionError` menerima setiap kegagalan.
+Tindakan atau `Keep` yang mengembalikan kesalahan akan menampilkannya dalam notifikasi toast, sehingga `store` hanya perlu menjelaskan apa yang salah. Perilaku default ini dapat diganti. `UI.OnActionError` menerima setiap kegagalan.
 
 ## Daftar rekaman
 
-Daftar rekaman adalah `fluidui.Property` dari sebuah slice, fungsi yang membuat baris, dan `Key`. Ganti `main.go` dengan kode berikut lalu jalankan. Kode ini memiliki dua catatan dengan judul yang sama:
+Daftar rekaman adalah `fluidui.Property` dari sebuah slice, fungsi yang membuat baris, dan `Key`. Ganti `main.go` dengan kode ini lalu jalankan. Daftar tersebut berisi dua catatan dengan judul yang sama:
 
 <!-- compile: rows -->
 ```go
@@ -258,38 +256,23 @@ func main() {
 
 @image{light="/assets/fluidui/rows-light.webp" dark="/assets/fluidui/rows-dark.webp" alt="Dua rekaman dengan judul yang sama, rekaman kedua dipilih, dan bidang di bawahnya menampilkan isi serta catatan mana yang dibuka" expand}
 
-### Alasan baris memerlukan kunci
+### Mengapa baris memerlukan kunci
 
-Tekan baris kedua dan **Tepung dan mentega** akan muncul, karena `Key` menyatakan bahwa identitas sebuah baris adalah `ID`-nya, apa pun yang ditampilkannya. Inilah yang membuat penyimpanan atau penghapusan baris terpilih aman. Kunci harus unik, tidak boleh kosong, dan tidak boleh berubah saat rekaman diedit. Karena itu, gunakan ID dan jangan pernah menggunakan judul. `Select` memerlukan `Key` dan tidak akan dimulai tanpanya.
+Tekan baris kedua dan **Flour and butter** akan muncul, karena `Key` menyatakan bahwa identitas sebuah baris adalah `ID` miliknya, apa pun yang ditampilkannya. Hal inilah yang membuat penyimpanan atau penghapusan baris terpilih aman. Kunci harus unik, tidak boleh kosong, dan tidak boleh berubah saat rekaman diedit. Karena itu, gunakan ID dan jangan pernah menggunakan judul. `Select` memerlukan `Key` dan tidak akan berjalan tanpanya.
 
 ### Memilih dan membuka baris
 
-`Select` menyimpan salinan seluruh baris dalam `current`, dan salinan inilah yang diedit oleh formulir. `OnRow` dijalankan pada antrean tindakan dengan baris yang dipilih, sehingga prosesnya boleh lambat, dan menerima baris sebagaimana keadaannya saat itu.
+`Select` menyimpan salinan seluruh baris di `current`, dan salinan itulah yang diedit oleh formulir. `OnRow` dijalankan dalam antrean tindakan dengan baris yang dipilih, sehingga prosesnya boleh lambat, dan menerima baris sebagaimana nilainya pada saat itu.
 
 ### Tinggi daftar
 
-Daftar memenuhi elemen induknya kecuali Anda memberinya tinggi. Di dalam sesuatu yang dapat digulir, tidak ada tinggi yang dapat dipenuhi. Karena itu, daftar akan setinggi baris-barisnya hingga mencapai tinggi jendela, lalu menggulir sendiri sisanya.
-
-## Menggulir kembali ke atas
-
-Area gulir mempertahankan posisi offset saat kontennya berubah, sehingga halaman yang menampilkan item lain akan dimulai dari posisi terakhir item sebelumnya. Panggil `UI.ScrollTo` saat pengguna melakukan navigasi, dengan `0, 0` untuk posisi teratas. `ui` adalah `*fluidui.UI` milik jendela, yaitu bidang `UI` dari `window.View` miliknya:
-
-```go
-const pageArea = "page" // the ID given to the page's fluidui.ScrollArea
-
-nav := fluidui.NewNav("notes") // the name of the page to start on, not an ID
-nav.Watch(func(string) {
-	ui.Post(func() { _ = ui.ScrollTo(pageArea, 0, 0) })
-})
-```
-
-`ScrollToSmooth` menerima argumen yang sama, tetapi bergerak secara halus menuju posisi tersebut. Keduanya membatasi offset sesuai konten dan mengembalikan kesalahan untuk ID yang bukan area gulir.
+Daftar memenuhi elemen induknya kecuali jika Anda menetapkan tingginya. Di dalam elemen yang dapat digulir, tidak ada tinggi yang dapat dipenuhi. Karena itu, tingginya mengikuti baris-barisnya hingga setinggi jendela, lalu daftar tersebut menggulir sendiri bagian yang tersisa.
 
 ## Menyimpannya dalam basis data
 
 ### Menentukan tabel
 
-`pkg/data` menyimpan struct dalam SQLite menggunakan Go murni, sehingga tidak menambahkan pustaka C ke build. Struct tersebut merupakan skema dan tidak ada SQL, sehingga formulir, baris, dan rekaman merupakan satu nilai:
+`pkg/data` menyimpan struct dalam SQLite menggunakan Go murni, sehingga tidak menambahkan pustaka C ke hasil build. Struct tersebut menjadi skema dan tidak ada SQL, sehingga formulir, baris, dan rekaman merupakan satu nilai yang sama:
 
 ```go
 type Note struct {
@@ -302,11 +285,11 @@ db, err := data.OpenApp("notes") // data.db in the user's config folder
 if err != nil {
 	log.Fatal(err)
 }
-notes, err := data.Open[Note](db) // makes the table, or adds what is new
+store, err := data.Open[Note](db) // makes the table, or adds what is new
 if err != nil {
 	log.Fatal(err)
 }
-all, err := notes.Rows(data.OrderBy("Title")) // a live list, loaded before the window opens
+all, err := store.Rows(data.OrderBy("Title")) // a live list, loaded before the window opens
 if err != nil {
 	log.Fatal(err)
 }
@@ -314,19 +297,19 @@ if err != nil {
 
 ### Mengikatnya ke antarmuka
 
-`all` diikat seperti `Ref` lainnya, sedangkan `notes.Put` dan `notes.Delete` adalah fungsi yang diterima formulir dan tindakan, tanpa perantara:
+`all` diikat seperti `Ref` lainnya, sedangkan `store.Put` dan `store.Delete` adalah fungsi yang diterima formulir dan tindakan tanpa perantara. `fields` mewakili bidang-bidang formulir, seperti pada aplikasi lengkap di atas:
 
 ```go
 fluidui.List(all, row).ID(noteList).Key(noteID).Select(current)
-fluidui.FormOf(current, notes.Put, fields...).ID(noteForm)
-fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, notes.Delete))
+fluidui.FormOf(current, store.Put, fields...).ID(noteForm)
+fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, store.Delete))
 fluidui.Button("New note").ID(newButton).OnClick(func() { current.Set(Note{ID: data.NewID()}) })
 ```
 
-Penulisan berjalan di luar thread UI, seperti tindakan lainnya, dan daftar sudah mengikuti perubahannya saat tindakan berakhir. Kegagalan menjadi kesalahan tindakan tersebut. Berikan ID kepada draf saat Anda membuatnya, sehingga menyimpan dua kali akan memperbarui satu rekaman.
+Penulisan berjalan di luar utas UI, sebagaimana tindakan lainnya, dan daftar sudah mengikuti perubahan tersebut ketika tindakan selesai. Kegagalan menjadi kesalahan tindakan. Berikan ID kepada draf saat Anda membuatnya agar penyimpanan dua kali memperbarui satu rekaman yang sama.
 
 ### Dependensi dan penggantian nama
 
-Jalankan `go mod tidy` setelah impor pertama, yang menambahkan driver ke `go.mod`. Proyek yang tidak pernah mengimpor `pkg/data` tidak akan memuat SQLite. Untuk mengganti nama bidang, pertahankan ID-nya dengan tag yang menyimpan nama lama, seperti pada ``Heading string `data:"Title"` ``, sehingga kolom beserta nilainya tetap ada. Selebihnya tersedia di `go doc github.com/wailsapp/wails/v3/pkg/data`.
+Jalankan `go mod tidy` setelah impor pertama; perintah tersebut menambahkan driver ke `go.mod`. Proyek yang tidak pernah mengimpor `pkg/data` tidak akan menyertakan SQLite. Untuk mengganti nama sebuah bidang, pertahankan ID-nya dengan tag yang menyimpan nama lama, seperti dalam ``Heading string `data:"Title"` ``, sehingga kolom dan nilai-nilainya tetap dipertahankan. Selebihnya tersedia di `go doc github.com/wailsapp/wails/v3/pkg/data`.
 
-Berikutnya: [Jendela](/experimental/fluidui/windows/).
+Berikutnya: [Layar dan navigasi](/experimental/fluidui/screens/).

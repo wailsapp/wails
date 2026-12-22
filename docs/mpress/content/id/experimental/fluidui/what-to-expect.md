@@ -46,4 +46,4 @@ Proyek yang dibuat sebelum proyek native menggunakan Wake memiliki `Taskfile.yml
 `wails3 migrate`, yang hanya tersedia jika `WAILS_EXP_USE_WAKE=1` ditetapkan, belum dapat memigrasikan proyek semacam itu: perintah ini menganggap Taskfile native telah disesuaikan dan meminta Anda untuk mempertahankannya.
 Untuk memigrasikannya secara manual, buat proyek baru dengan `wails3 init`, lalu salin `main.go`, `views/`, gambar, serta nama dan versi Anda ke proyek tersebut.
 
-Berikutnya: [Latar belakang](/experimental/fluidui/backgrounds/).
+Kembali ke [ikhtisar FluidUI](/experimental/fluidui/).

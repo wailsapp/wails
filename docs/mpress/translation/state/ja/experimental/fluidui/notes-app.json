@@ -8,51 +8,51 @@
   "segments": {
     "a0001-alt-01": {
       "sourceHash": "326a8f5e8ec640714f363a9cf5679e42a2bde8f867fccce29bcd1f14aa1b8ea8",
-      "targetHash": "0678a22801f1794f45217d8734995b6af4d48d99d1c6a794efa1f7faf9b3836f",
-      "machineHash": "0678a22801f1794f45217d8734995b6af4d48d99d1c6a794efa1f7faf9b3836f",
-      "machineText": "3件のノートがあるノートアプリ。リストでは「買い物」が選択され、そのタイトルと本文が編集用に開かれ、「保存」ボタンと「削除」ボタンが表示されている",
+      "targetHash": "1d3698911bc58c096a2b475ff392075b2d33ed3952748a75927f774c44bf8e47",
+      "machineHash": "1d3698911bc58c096a2b475ff392075b2d33ed3952748a75927f774c44bf8e47",
+      "machineText": "3件のノートがあるノートアプリ。リストで「Groceries」が選択され、そのタイトルと本文が編集用に開かれ、「Save」ボタンと「Delete」ボタンが表示されている",
       "status": "machine-translated",
       "sourcePreview": "The notes app with three notes: Groceries chosen in the list, and its title and note open to edit wi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "a0002-alt-01": {
       "sourceHash": "cee2d318b2bff066d77d4bb270ba54798a026a5dad956598565ede92d50f3175",
-      "targetHash": "24c4c26de13aef1f06a63dc452400ce5a1f19100ae125f67381fb5538b653a6c",
-      "machineHash": "24c4c26de13aef1f06a63dc452400ce5a1f19100ae125f67381fb5538b653a6c",
-      "machineText": "同じタイトルを持つ2件のレコード。2件目が選択され、その下のフィールドに本文と、どのノートが開かれたかが表示されている",
+      "targetHash": "3238cf711834e8fce26056016dcccc9f28a0456cd6aab7f6a1ca0b427cf5a945",
+      "machineHash": "3238cf711834e8fce26056016dcccc9f28a0456cd6aab7f6a1ca0b427cf5a945",
+      "machineText": "同じタイトルを持つ2件のレコード。2件目が選択され、下のフィールドにその本文と、どのノートが開かれたかが表示されている",
       "status": "machine-translated",
       "sourcePreview": "Two records with the same title, the second chosen, and the field below showing its body and which n…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0001-text-01": {
-      "sourceHash": "de09c0a49403628e49ff5d6c2dcc4e67dbeb978d9e0eb3df2e2ce0807b15f417",
-      "targetHash": "5746bf9b431af3ab2e0fdbf303e467f572e71a3cd79f8a61994fdca444cf2b08",
-      "machineHash": "5746bf9b431af3ab2e0fdbf303e467f572e71a3cd79f8a61994fdca444cf2b08",
-      "machineText": "これは、ノートのリスト、1件を編集するフォーム、ディスク上のJSONを1つのファイルにまとめた完全なアプリケーションです。`main.go`の内容をすべてこれに置き換えて保存します。",
+      "sourceHash": "8bbec2fe01d95c53a5412257d98964079de032dd31fe20ba4afad359a573c955",
+      "targetHash": "a326ce0fe02a176056fedbbd9301562f9d6d8fc46f3c628885b11c4d65f40e95",
+      "machineHash": "a326ce0fe02a176056fedbbd9301562f9d6d8fc46f3c628885b11c4d65f40e95",
+      "machineText": "このガイドでは、ほとんどのアプリケーションに必要な要素、つまりレコードのリスト、1件を編集するフォーム、そしてそれらをディスクまたはデータベースに保存する場所を説明します。1つのファイルに収めた完全なノートアプリを使用し、その各部分を順に解説します。`main.go`の内容をすべてこれに置き換えて、保存してください。",
       "status": "machine-translated",
-      "sourcePreview": "This is a whole application in one file: a list of notes, a form to edit one, and JSON on disk. Repl…",
+      "sourcePreview": "This guide shows the parts most applications need: a list of records, a form to edit one, and somewh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0002-text-01": {
-      "sourceHash": "d930161a55bfab4a2c0674d3d9e1613b364304262c32b253ea211129cf667114",
-      "targetHash": "e36259be1f96d7b59394fa7e8dd8954c2be08c5adb46fd7acb404d76ab863187",
-      "machineHash": "e36259be1f96d7b59394fa7e8dd8954c2be08c5adb46fd7acb404d76ab863187",
-      "machineText": "よりゆっくりと進むステップ形式のバージョンでは、要素を一つずつ組み立て、データベースに保存します。\nこの手順に沿って進めるには、[FluidUI を使った Go のノートアプリ](/tutorials/05-notes-fluidui/)をお読みください。Go を書かずに\nノートアプリを作成するには、[データファイルから作るノートアプリ](/experimental/constructor/notes-app/)を参照してください。",
+      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
+      "targetHash": "6d31e9c01d629c0fefa15d93955461f24777024b1a1cc3a2b305bc39fd78c0b5",
+      "machineHash": "6d31e9c01d629c0fefa15d93955461f24777024b1a1cc3a2b305bc39fd78c0b5",
+      "machineText": "このガイドは、[状態とバインディング](/experimental/fluidui/state/)および[イベントとアクション](/experimental/fluidui/events/)を前提としています。同じアプリを段階的に作成したい場合は、チュートリアルの[FluidUIを使ったGo製ノートアプリ](/tutorials/05-notes-fluidui/)に従ってください。Goを書かずにノートアプリを作成する方法については、[データファイルから作るノートアプリ](/experimental/constructor/notes-app/)を参照してください。",
       "status": "machine-translated",
-      "sourcePreview": "A slower, step-by-step version builds it one piece at a time and stores it in a database. To follow …",
+      "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:01:25Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",
@@ -64,7 +64,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0004-heading-01": {
       "sourceHash": "977fafeeccc94a8b00863c66319eec1c8eafb7ef88fd76769aa854dc63df96d7",
@@ -76,7 +76,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0005-heading-01": {
       "sourceHash": "359e9af543d4b4eefc356eca3e9aece59eda499ea413d8af16ee54b6fc9ef04f",
@@ -88,19 +88,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0006-text-01": {
       "sourceHash": "bc74cd9eedf89fd9e6ed186068c105f89a25c8bfeee52bae598ad8eb103a580a",
-      "targetHash": "bad4d8fdabd8b33dcee6aaf1ec66b81b8e7a27c7644b4a4675cee38edf9aa872",
-      "machineHash": "bad4d8fdabd8b33dcee6aaf1ec66b81b8e7a27c7644b4a4675cee38edf9aa872",
-      "machineText": "`Note`には4つの役割があります。リストの行、フォームの値、保存処理の引数、そしてディスクに書き込まれるデータです。異なる構造の間でフィールドをコピーする必要はありません。",
+      "targetHash": "8a6d4efd6719244771d3e1c9a66242fb43f68a63e62112e9a99d57a5fe575206",
+      "machineHash": "8a6d4efd6719244771d3e1c9a66242fb43f68a63e62112e9a99d57a5fe575206",
+      "machineText": "`Note`は4つの役割を担います。リストの行、フォームの値、保存処理の引数、そしてディスクに保存されるデータです。異なるデータ構造の間でフィールドをコピーする必要はありません。",
       "status": "machine-translated",
       "sourcePreview": "`Note` does four jobs: it is a row of the list, the value of the form, the argument of the save, and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0007-heading-01": {
       "sourceHash": "0aaa26d8f110684478c2c299507ee08b7cce881a4df96bcb07c444f5025e9629",
@@ -112,19 +112,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0008-text-01": {
       "sourceHash": "5bd847fd1105fd016aa808c18611cefbbb7c9470bf4e2acb52ba8e10a198b6f3",
-      "targetHash": "d82a9df5bcc3bdc1eb3dd67c0c545af88f08466a1f1d286b9fa0bd1554fd6dd2",
-      "machineHash": "d82a9df5bcc3bdc1eb3dd67c0c545af88f08466a1f1d286b9fa0bd1554fd6dd2",
-      "machineText": "`notes`がウィンドウです。ウィンドウに必要なのは`Element`を返す関数だけなので、`window.Content`はこれを受け取ります。`rows`にはすべてのノートが保持されます。`current`には編集中の1件が下書きとして保持されます。`save`が実行されると、その変更が`rows`に反映されます。",
+      "targetHash": "7ff338357c4992eb1fe23eaa98355e415fad45cb8d72c99cbb2638d1ac8cfc56",
+      "machineHash": "7ff338357c4992eb1fe23eaa98355e415fad45cb8d72c99cbb2638d1ac8cfc56",
+      "machineText": "`notes`はウィンドウです。ウィンドウに必要なのは`Element`を返す関数だけなので、`window.Content`はこれを受け取ります。`rows`はすべてのノートを保持します。`current`は編集中の1件を下書きとして保持します。`save`が実行されると、その変更が`rows`に反映されます。",
       "status": "machine-translated",
       "sourcePreview": "`notes` is the window, and `window.Content` takes it because a function that returns an `Element` is…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0009-heading-01": {
       "sourceHash": "840178c46d1953b82c2a020983ba090b9a7f7d767a9bdd646bce9548393c2666",
@@ -136,19 +136,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0010-text-01": {
       "sourceHash": "4687e56a9b4fd6622e9a45d41e0f0321776ac3e0de109ef6e68c8c5d205629e1",
-      "targetHash": "7bd336437a9e70f9ae1ccea5b94ef2f351db2c0676ffd0c92dfcb8b1c6bcd140",
-      "machineHash": "7bd336437a9e70f9ae1ccea5b94ef2f351db2c0676ffd0c92dfcb8b1c6bcd140",
-      "machineText": "`fluidui.List`は`rows`を、1行につき1つの`Element`として表示します。存在するのは表示範囲内の行だけなので、1万件のノートでも、必要なコストは画面に表示される件数分だけです。`Key`は行を識別する値を指定します。`Select`は選択された行を`current`へコピーするため、行を押すとフォームに値が入力されます。どの行にもないキーを持つ値を指定すると、何も選択されません。この仕組みにより、**新しいノート**では、まだリストにないノートを作成できます。また、行を削除すると`current`が空になります。",
+      "targetHash": "daf05bea31587e4093f1a7089a13d64cef131d2f99a8815614fa3fea3c355be7",
+      "machineHash": "daf05bea31587e4093f1a7089a13d64cef131d2f99a8815614fa3fea3c355be7",
+      "machineText": "`fluidui.List`は`rows`を、1行につき1つの`Element`として表示します。画面内にある行だけが存在するため、1万件のノートでも画面1つ分と同程度のコストしかかかりません。`Key`は行を識別する値を指定します。`Select`は選択した行を`current`にコピーするため、行を押すとフォームに値が入ります。どの行にも存在しないキーを持つ値を指定すると、何も選択されません。**新しいノート**では、この仕組みにより、まだリストにないノートの作成を開始します。また、行を削除すると`current`が空になります。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.List` shows `rows`, one `Element` per row, and only the rows in view exist, so ten thousand…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0011-heading-01": {
       "sourceHash": "16ec2a275b9337a1b5698b91424bb95eb42cda5bed5aeb4f78f5c53b4d9ada26",
@@ -160,43 +160,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0012-text-01": {
       "sourceHash": "3342b85d561058cfae1628f490f002cd93af01b5b6205612d36fb12a44f51b8f",
-      "targetHash": "860e39a6bf128e47f54e01dc213b9031bfbf69941ab38ed7ac2135a76a36e6cc",
-      "machineHash": "860e39a6bf128e47f54e01dc213b9031bfbf69941ab38ed7ac2135a76a36e6cc",
-      "machineText": "IDを持つのは、テストで押す、入力する、または読み取る対象だけです。IDは定数なので、タイプミスがあるとコンパイルに失敗します。それ以外にIDは不要です。ウィンドウは残りの要素をその位置で、リストの行は行内の位置で特定します。",
+      "targetHash": "b32f38001ade8c72df5d4c20fca94119220db9058f806df4f52c8e9026292f19",
+      "machineHash": "b32f38001ade8c72df5d4c20fca94119220db9058f806df4f52c8e9026292f19",
+      "machineText": "IDを付けるのは、テストが押すもの、入力するもの、または読み取るものだけです。IDは定数なので、タイプミスがあればコンパイルに失敗します。それ以外には必要ありません。ウィンドウは残りの要素を配置場所で識別し、リストの行内にある要素も行内の配置場所で識別します。",
       "status": "machine-translated",
       "sourcePreview": "Only what a test presses, types into or reads has an ID, and the IDs are constants, so a typo fails …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0013-heading-01": {
       "sourceHash": "a1dac01295008d185d600c6c58674dd6828279eae4306fad353a1990ae5a3233",
-      "targetHash": "558b64583c821c31f1d0a211efcacf0d8863aa0e452920ffb4ee85e915c41b20",
-      "machineHash": "558b64583c821c31f1d0a211efcacf0d8863aa0e452920ffb4ee85e915c41b20",
-      "machineText": "フィールドと導出値",
+      "targetHash": "b506e87a5854efb7e4f80a79db230a9967ed1cafd33d65f3fa3f6922500ca15a",
+      "machineHash": "b506e87a5854efb7e4f80a79db230a9967ed1cafd33d65f3fa3f6922500ca15a",
+      "machineText": "フィールドと派生値",
       "status": "machine-translated",
       "sourcePreview": "Fields and derived values",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0014-text-01": {
       "sourceHash": "988c97b1e07890f605d8f8dda153fe4d55662cbfccbec56e6e502b070ffc5646",
-      "targetHash": "8721a0b37087ab2803c2f33caf190dd63c3b280dc75247b86cadb790fdd40a87",
-      "machineHash": "8721a0b37087ab2803c2f33caf190dd63c3b280dc75247b86cadb790fdd40a87",
-      "machineText": "`fluidui.FieldOf`は、`current`の1つのフィールドをコントロールがバインドできる形で提供します。そのため、**タイトル**に入力すると`Title`だけが変更され、`Body`は変更されません。`fluidui.Computed`は値を導出し、その値を常に最新に保ちます。ここでは、ノートの件数と、フォームとヒントのどちらを表示するかを導出します。",
+      "targetHash": "605c76cccdcd34c14a49c593faebdaeb251c02c40f9a55e6688343a764b0a217",
+      "machineHash": "605c76cccdcd34c14a49c593faebdaeb251c02c40f9a55e6688343a764b0a217",
+      "machineText": "`fluidui.FieldOf`は、`current`の1つのフィールドをコントロールがバインドできるものとして公開します。そのため、**タイトル**に入力すると`Title`だけが変更され、`Body`は変更されません。`fluidui.Computed`は値を導出し、その値を常に最新の状態に保ちます。ここでは、ノートの件数と、フォームとヒントのどちらを表示するかを導出します。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.FieldOf` presents one field of `current` as something a control can bind, so typing in **Ti…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0015-heading-01": {
       "sourceHash": "7b893bca5e57b5d36afca6062764643fc0b54c0465e560820b478ee8b034e602",
@@ -208,19 +208,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0016-text-01": {
       "sourceHash": "aa27f431bff7cb75b59ac31f533b52fa2eaa87ebbfb5bf804f6eb109415ae668",
-      "targetHash": "16d05ffe460ad22013b1167bf6b0e35b84b9d34eafeae29de374fc79e85c29d3",
-      "machineHash": "16d05ffe460ad22013b1167bf6b0e35b84b9d34eafeae29de374fc79e85c29d3",
-      "machineText": "`fluidui.FormOf`は`current`を対象とするフォームです。必要なのは`Required`だけです。タイトルが空の状態で**保存**を押すと、フィールドに理由が表示され、フォーカスが移ります。デフォルトバリアントの最後のボタンはフォームを送信します。単一行フィールドでEnterを押した場合も同様です。その時点のノートを引数として`save`が実行されます。アクションはUIスレッド外で1つずつ順番に実行されるため、`save`と`remove`はロックなしで`rows`を読み取り、設定できます。`DoWith`と`fluidui.With`により、**削除**にも同じ処理が適用されます。",
+      "targetHash": "eee00f2ed816cc5733d1016b46df799584f624fdb5bc9d3789ff345d577974c4",
+      "machineHash": "eee00f2ed816cc5733d1016b46df799584f624fdb5bc9d3789ff345d577974c4",
+      "machineText": "`fluidui.FormOf`は`current`を対象とするフォームです。必要なのは`Required`だけです。タイトルが空の状態で**保存**を押すと、フィールドに理由が表示され、そのフィールドにフォーカスが移ります。デフォルトバリアントの最後のボタンはフォームを送信します。単一行フィールドでEnterを押した場合も同様です。`save`は、その時点のノートを受け取って実行されます。アクションはUIスレッド外で、順番に1つずつ実行されるため、`save`と`remove`はロックなしで`rows`を読み取り、設定できます。`DoWith`と`fluidui.With`は、**削除**にも同じ処理を適用します。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.FormOf` is a form on `current`. `Required` is all it takes: press **Save** with an empty ti…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0017-heading-01": {
       "sourceHash": "08bde03944a1c052b4e38e20f4f3c5a8e962ff53c470d4495f587ffb8d60c9a5",
@@ -232,19 +232,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0018-text-01": {
       "sourceHash": "cf96bfabf0c57d807cd112318a0959890285fe8165d45e9b9949da1e4790c054",
-      "targetHash": "6de0e974dbfe0cb4fcc070ca07fefe9f992705545d7a3491576a78a4bd5e0a2f",
-      "machineHash": "6de0e974dbfe0cb4fcc070ca07fefe9f992705545d7a3491576a78a4bd5e0a2f",
-      "machineText": "`fluidui.Keep`は変更のたびに、UIスレッド外で`store`を呼び出すため、インターフェイスがディスク処理を待つことはありません。保存中に変更が届いた場合は、最新のものだけが書き込まれます。`store`は新しいファイルを書き込んでから名前を変更するため、書き込みに失敗しても何も失われません。保存するデータは`os.UserConfigDir()`に置いてください。アプリケーションの隣は書き込みできない場所である可能性があるため、そこには置かないでください。",
+      "targetHash": "a3621d3fe9e6b59105203cc7e7ea11d9201fcb6c48706411689233500c3b3a11",
+      "machineHash": "a3621d3fe9e6b59105203cc7e7ea11d9201fcb6c48706411689233500c3b3a11",
+      "machineText": "`fluidui.Keep`は変更のたびにUIスレッド外で`store`を呼び出すため、インターフェースがディスク処理を待つことはありません。保存中に変更が届いた場合、書き込まれるのは最新の変更だけです。`store`は新しいファイルに書き込んでから名前を変更するため、書き込みに失敗しても何も失われません。保存するデータは`os.UserConfigDir()`に置いてください。アプリケーションの隣には置かないでください。アプリケーションが書き込めない場所にある場合があります。",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.Keep` calls `store` after each change, off the UI thread, so the interface never waits for …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0019-heading-01": {
       "sourceHash": "cb702378f31507efa79a2a2c6046050bc9f578f149c88e3c0a3d9532ab4b5300",
@@ -256,19 +256,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0020-text-01": {
       "sourceHash": "71384e0e31f02afe65d53c717a0c92a4ca238c1c532c765a6a8b26f32ad21022",
-      "targetHash": "103db0be507402a8280fdd5f1c2a914bacff8a1f5aeff14076f09ac52c482096",
-      "machineHash": "103db0be507402a8280fdd5f1c2a914bacff8a1f5aeff14076f09ac52c482096",
-      "machineText": "アクションまたは`Keep`がエラーを返すと、その内容がトーストに表示されるため、`store`は何が問題だったかを示すだけで済みます。デフォルトの処理は置き換えられます。`UI.OnActionError`はすべての失敗を受け取ります。",
+      "targetHash": "72bba08e8cfb78e87fb941833d45867d1371ea027878ec55e67f904cd3d3fc61",
+      "machineHash": "72bba08e8cfb78e87fb941833d45867d1371ea027878ec55e67f904cd3d3fc61",
+      "machineText": "アクションまたは`Keep`がエラーを返すと、そのエラーがトーストに表示されるため、`store`は問題の内容を示すだけで済みます。デフォルトの処理は置き換えられます。`UI.OnActionError`はすべての失敗を受け取ります。",
       "status": "machine-translated",
       "sourcePreview": "An action or a `Keep` that returns an error shows it in a toast, so `store` only has to say what wen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0021-heading-01": {
       "sourceHash": "2146f26a62045f5817fa6d2668614db8d121dc95505a9a159cb74cd19b1c0307",
@@ -280,19 +280,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0022-text-01": {
       "sourceHash": "b31438b633aee1fbe9bf50c5ac88cdc266f0f2a6cfee117de0bd0cee9cabcc3a",
-      "targetHash": "f3a237676d5764ba17a7a1043de79e731f3b6a8ab82bdff129a4603e2b668c55",
-      "machineHash": "f3a237676d5764ba17a7a1043de79e731f3b6a8ab82bdff129a4603e2b668c55",
-      "machineText": "レコードのリストは、スライスの`fluidui.Property`、行を作成する関数、`Key`で構成されます。`main.go`を次の内容に置き換えて実行してください。同じタイトルを持つノートが2件あります。",
+      "targetHash": "c92020013e9e6319357c74ea5afa30513a3f5fae948fe41b051a943ff62e5ff1",
+      "machineHash": "c92020013e9e6319357c74ea5afa30513a3f5fae948fe41b051a943ff62e5ff1",
+      "machineText": "レコードのリストは、スライスの`fluidui.Property`、行を作成する関数、および`Key`で構成されます。`main.go`を次の内容に置き換えて実行してください。同じタイトルのノートが2件あります。",
       "status": "machine-translated",
       "sourcePreview": "A list of records is a `fluidui.Property` of a slice, a function that makes a row, and `Key`. Replac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0023-heading-01": {
       "sourceHash": "f1cd7958f8a80b346ed4a3f56c8359e25aa73d557cf11722bc04fd93e8a66421",
@@ -304,19 +304,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0024-text-01": {
       "sourceHash": "219c4584e592ab0330de609415cc1723c3cf04d30dbc72694a5b973c664a911b",
-      "targetHash": "6213a5d0c03c7d1cb3cdce866b591536493eed60a80a40092906cdcf84df8c4d",
-      "machineHash": "6213a5d0c03c7d1cb3cdce866b591536493eed60a80a40092906cdcf84df8c4d",
-      "machineText": "2行目を押すと**小麦粉とバター**が表示されます。これは、表示内容にかかわらず、行を識別するのはその`ID`であると`Key`が指定しているためです。これにより、選択した行を安全に保存または削除できます。キーは一意かつ空でない必要があり、レコードの編集中に変わってはなりません。そのため、タイトルではなく必ずIDを使用してください。`Select`には`Key`が必要であり、指定されていない場合は起動を拒否します。",
+      "targetHash": "5f1321c559949bee4b46e8e3b465c663c3bf364e47f1d41b933076b6698166ec",
+      "machineHash": "5f1321c559949bee4b46e8e3b465c663c3bf364e47f1d41b933076b6698166ec",
+      "machineText": "2行目を押すと**Flour and butter**が表示されます。これは、表示内容にかかわらず、その`ID`が行そのものであると`Key`が指定しているためです。これにより、選択した行を安全に保存または削除できます。キーは一意かつ空でない必要があり、レコードの編集中に変わってはなりません。そのため、タイトルではなく必ずIDを使用してください。`Select`には`Key`が必要であり、これがなければ起動しません。",
       "status": "machine-translated",
       "sourcePreview": "Press the second row and **Flour and butter** appears, because `Key` says that a row is its `ID`, wh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0025-heading-01": {
       "sourceHash": "75c3398aa5dfe17a05354b8999366ac7d61f4d2ca570a1b105b7aad28e5d5c1c",
@@ -328,19 +328,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0026-text-01": {
       "sourceHash": "ccf3791e6b0eb9f90101ebb47111b3bba439deb3a5c750a9c62c5cb5d3ba6e55",
-      "targetHash": "16f373d6f2fdafef4d0925710d140cac9bd48227b735b67328ff9ae35a31194e",
-      "machineHash": "16f373d6f2fdafef4d0925710d140cac9bd48227b735b67328ff9ae35a31194e",
-      "machineText": "`Select`は行全体のコピーを`current`に保持し、フォームはそのコピーを編集します。`OnRow`は、選択された行を受け取ってアクションキュー上で実行されるため、時間のかかる処理も実行できます。渡されるのは、その時点での行の状態です。",
+      "targetHash": "a0c7b14322cfc96e5b08a0f224461fac06c5c53959ee6b92aad9401192e519d3",
+      "machineHash": "a0c7b14322cfc96e5b08a0f224461fac06c5c53959ee6b92aad9401192e519d3",
+      "machineText": "`Select`は行全体のコピーを`current`に保持し、フォームはそのコピーを編集します。`OnRow`は、選択された時点の行を受け取り、アクションキューで実行されるため、時間のかかる処理も行えます。",
       "status": "machine-translated",
       "sourcePreview": "`Select` keeps a copy of the whole row in `current`, which is what a form edits. `OnRow` runs on the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0027-heading-01": {
       "sourceHash": "af5fab1cd1a25c3db4d844c38126d1910c08a89cf020dad166e2e267668fa027",
@@ -352,69 +352,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0028-text-01": {
       "sourceHash": "f9365759b7dfd2ceed70522f64411d244f2109b9ccdd1c90639234f9437ee443",
-      "targetHash": "3911ef06e48a2ef49d03e206782422782de70e10d979ba5068ae2ac216671f82",
-      "machineHash": "3911ef06e48a2ef49d03e206782422782de70e10d979ba5068ae2ac216671f82",
-      "machineText": "高さを指定しない限り、リストは親要素全体を埋めます。スクロールする要素の内側には埋めるべき高さがないため、リストの高さは行の高さの合計となります。ただしウィンドウの高さが上限で、残りはリスト自体がスクロールします。",
+      "targetHash": "2c8a872b1dfe8b8c10a2ba08744c1cc3091c94ec993b764820a9a9b02cd29754",
+      "machineHash": "2c8a872b1dfe8b8c10a2ba08744c1cc3091c94ec993b764820a9a9b02cd29754",
+      "machineText": "高さを指定しない限り、リストは親要素全体を埋めます。スクロールする要素の内側には埋めるべき高さがないため、リストの高さは行の合計に応じて、ウィンドウの高さまで伸びます。残りの部分はリスト自体がスクロールします。",
       "status": "machine-translated",
       "sourcePreview": "A list fills its parent unless you give it a height. Inside something that scrolls there is no heigh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0029-heading-01": {
-      "sourceHash": "9742048e831d04bc2abe107252c38fa5519f39fb96d7ff34b06949eae355c4bd",
-      "targetHash": "593ffc075353711693a4ac8e51a7358ed3dc041b2e68872d864003415cc8b4dc",
-      "machineHash": "593ffc075353711693a4ac8e51a7358ed3dc041b2e68872d864003415cc8b4dc",
-      "machineText": "先頭までスクロールして戻る",
-      "status": "machine-translated",
-      "sourcePreview": "Scroll back to the top",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
-    },
-    "b0030-text-01": {
-      "sourceHash": "a50abf32cd143cc042241c4ad502791e9b2b47df28ecd54501f0d709c1dd8caf",
-      "targetHash": "f695f6a8d397f0e046d92af48a6220cd5bc887c5b7ed1cc18c461e9fe3dc526e",
-      "machineHash": "f695f6a8d397f0e046d92af48a6220cd5bc887c5b7ed1cc18c461e9fe3dc526e",
-      "machineText": "スクロール領域は内容が変わってもオフセットを維持するため、別の項目を表示するページは、前の項目で最後に表示していた位置から始まります。ユーザーが移動したときに`UI.ScrollTo`を呼び出し、先頭を表す`0, 0`を渡します。`ui`は、ウィンドウの`*fluidui.UI`、つまりその`window.View`の`UI`フィールドです。",
-      "status": "machine-translated",
-      "sourcePreview": "A scroll area keeps its offset when its content changes, so a page that shows another item starts wh…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
-    },
-    "b0031-text-01": {
-      "sourceHash": "b4f60f224387ea23995d9441edb747cf004f4ffdcaa0ac5c0eae47274e0739f2",
-      "targetHash": "983313f74f062f637d7272943ea798682ef5ab1da6a1ad4e8242783c082b0e41",
-      "machineHash": "983313f74f062f637d7272943ea798682ef5ab1da6a1ad4e8242783c082b0e41",
-      "machineText": "`ScrollToSmooth`は同じ引数を取り、代わりに滑らかにその位置まで移動します。どちらもオフセットをコンテンツの範囲内に収め、スクロール領域ではないIDに対してはエラーを返します。",
-      "status": "machine-translated",
-      "sourcePreview": "`ScrollToSmooth` takes the same arguments and eases there instead. Both clamp the offset to the cont…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
-    },
-    "b0032-heading-01": {
       "sourceHash": "19f3fcb34a82daa8c90350f75ecc24fc898a991eda2bf8184039f7527d6e1f28",
-      "targetHash": "e97165ad6e456b5084883d3196936542033c289230dddf28c1fb9c932aa17272",
-      "machineHash": "e97165ad6e456b5084883d3196936542033c289230dddf28c1fb9c932aa17272",
-      "machineText": "データベースに保存する",
+      "targetHash": "5dc82480fd42c34aa1e432261272b2f5426bf8fbfa97e95e16f93a39c3da77b0",
+      "machineHash": "5dc82480fd42c34aa1e432261272b2f5426bf8fbfa97e95e16f93a39c3da77b0",
+      "machineText": "データベースへの保存",
       "status": "machine-translated",
       "sourcePreview": "Store it in a database",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
-    "b0033-heading-01": {
+    "b0030-heading-01": {
       "sourceHash": "929e39c26a10062144c6ab033144d167aee2a4d9ff341720d40347444070202f",
       "targetHash": "c7b0e03a3427beefcf85808c97e58b4a8892d989f0af38855c40f1b745a3b0b8",
       "machineHash": "c7b0e03a3427beefcf85808c97e58b4a8892d989f0af38855c40f1b745a3b0b8",
@@ -424,115 +388,115 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
-    "b0034-text-01": {
+    "b0031-text-01": {
       "sourceHash": "4adc7d4c0711a774862a5bfb40203a99b7b4fed841465e792796ea39a2462f56",
-      "targetHash": "3a532b030d4e4b893c542211080dbdb92ecdef56a2188d382269f3aa755983c9",
-      "machineHash": "3a532b030d4e4b893c542211080dbdb92ecdef56a2188d382269f3aa755983c9",
-      "machineText": "`pkg/data`はpure Goで構造体をSQLiteに保存するため、ビルドにCライブラリは追加されません。構造体自体がスキーマとなり、SQLは使用しないため、フォーム、行、レコードは1つの値になります。",
+      "targetHash": "d08e6dab6af03538b69ae254e7db975c8fc05fb6535692ac549f8e82035bd9ba",
+      "machineHash": "d08e6dab6af03538b69ae254e7db975c8fc05fb6535692ac549f8e82035bd9ba",
+      "machineText": "`pkg/data`はpure Goで構造体をSQLiteに保存するため、ビルドにCライブラリは追加されません。構造体がスキーマとなり、SQLは不要なので、フォーム、行、レコードは1つの値になります。",
       "status": "machine-translated",
       "sourcePreview": "`pkg/data` keeps structs in SQLite, in pure Go, so it adds no C library to a build. The struct is th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
-    "b0035-heading-01": {
+    "b0032-heading-01": {
       "sourceHash": "3d9dba34e7b2d2c66de17619d74e30a7995a93d2d5e2cb1ddd1cfb39b969cd8a",
-      "targetHash": "73870567e6e94d50a3801ad2f1ddb397d1ac5d595f34e759725b705468f39c01",
-      "machineHash": "73870567e6e94d50a3801ad2f1ddb397d1ac5d595f34e759725b705468f39c01",
-      "machineText": "インターフェイスにバインドする",
+      "targetHash": "ffca9f747907b5bb99fd4c890c0adc14681c5943e26cf25304be872e571999d2",
+      "machineHash": "ffca9f747907b5bb99fd4c890c0adc14681c5943e26cf25304be872e571999d2",
+      "machineText": "インターフェースにバインドする",
       "status": "machine-translated",
       "sourcePreview": "Bind it to the interface",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
-    "b0036-text-01": {
-      "sourceHash": "6b6e20b9ebd30a31eadacb8403dc2df9adad29c9f5d5e0c0d42d74d75654c27a",
-      "targetHash": "f64fe32938dc43a473fddc415eeddebb31ef47203eaa9078f067ca23871c3e0f",
-      "machineHash": "f64fe32938dc43a473fddc415eeddebb31ef47203eaa9078f067ca23871c3e0f",
-      "machineText": "`all`は他の`Ref`と同じようにバインドされます。`notes.Put`と`notes.Delete`はフォームとアクションが受け取る関数であり、その間に別の処理はありません。",
+    "b0033-text-01": {
+      "sourceHash": "b3336f7877e8e49734c6e49b87a39f01d5c1b518bd953362876c0860044436c1",
+      "targetHash": "6e3ec9c0476ef82a967d2a7db54d44c54868b8e734163a7af066c97b5f811f95",
+      "machineHash": "6e3ec9c0476ef82a967d2a7db54d44c54868b8e734163a7af066c97b5f811f95",
+      "machineText": "`all`は他の`Ref`と同じようにバインドされます。`store.Put`と`store.Delete`はフォームとアクションが直接受け取る関数であり、その間に介在するものはありません。上のアプリケーション全体と同様に、`fields`はフォームのフィールドを表します。",
       "status": "machine-translated",
-      "sourcePreview": "`all` binds as any `Ref` does, and `notes.Put` and `notes.Delete` are the functions a form and an ac…",
+      "sourcePreview": "`all` binds as any `Ref` does, and `store.Put` and `store.Delete` are the functions a form and an ac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
-    "b0037-text-01": {
+    "b0034-text-01": {
       "sourceHash": "f737c4c6a07e047e8aad90687f197d109dd89d67d347d7fd5266f6ad8916f791",
-      "targetHash": "5fd14112a0f6541613520218ec410ba470f3778ff071eaf4c7bfa84aad23c628",
-      "machineHash": "5fd14112a0f6541613520218ec410ba470f3778ff071eaf4c7bfa84aad23c628",
-      "machineText": "書き込みは他のアクションと同様にUIスレッド外で実行され、アクションが終了するまでにリストにも反映されます。失敗した場合はアクションのエラーになります。下書きを作成するときにIDを割り当てると、2回保存しても同じ1件のレコードが更新されます。",
+      "targetHash": "478548de31682111ed3c9905455801f8fe2890fabaee1d5544ddd1b8215c9cea",
+      "machineHash": "478548de31682111ed3c9905455801f8fe2890fabaee1d5544ddd1b8215c9cea",
+      "machineText": "書き込みは他のアクションと同様にUIスレッド外で実行され、アクションが終了するまでにリストにも反映されます。失敗した場合は、そのアクションのエラーになります。下書きを作成するときにIDを割り当ててください。そうすれば、2回保存しても1件のレコードが更新されます。",
       "status": "machine-translated",
       "sourcePreview": "A write runs off the UI thread, as any action does, and the list has followed it by the time the act…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
-    "b0038-heading-01": {
+    "b0035-heading-01": {
       "sourceHash": "6642902cba18e8c3d59e87bd2506d82d894fa80a119f36d82fa1d3a1e4984515",
-      "targetHash": "6825f7376a3721045e469259c6ffa92fedde35eab980f5200a5aae1d229a7230",
-      "machineHash": "6825f7376a3721045e469259c6ffa92fedde35eab980f5200a5aae1d229a7230",
-      "machineText": "依存関係と名前の変更",
+      "targetHash": "31199bce5474cdbecf95de5ab8989a6aeea6857bf7f5c9efd2307b55fc351577",
+      "machineHash": "31199bce5474cdbecf95de5ab8989a6aeea6857bf7f5c9efd2307b55fc351577",
+      "machineText": "依存関係と名前変更",
       "status": "machine-translated",
       "sourcePreview": "Dependencies and renames",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
-    "b0039-text-01": {
+    "b0036-text-01": {
       "sourceHash": "faf8f0b0cf59e03822020680d1ce4216495733992bd2d7b705fb6f40f3f6bee2",
-      "targetHash": "95f230f0ad268fc73adcecf3377045ca481861417fb1bff02d9b82dd9a2b54f3",
-      "machineHash": "95f230f0ad268fc73adcecf3377045ca481861417fb1bff02d9b82dd9a2b54f3",
-      "machineText": "最初のインポート後に`go mod tidy`を実行すると、ドライバーが`go.mod`に追加されます。`pkg/data`を一度もインポートしないプロジェクトにはSQLiteが含まれません。フィールドの名前を変更するには、``Heading string `data:\"Title\"` ``のように、古い名前を保持するタグを付けてIDを維持します。これにより、列とその値が保持されます。残りについては`go doc github.com/wailsapp/wails/v3/pkg/data`を参照してください。",
+      "targetHash": "99d7d35e23a575e2c97da87714b12e59bf50898354c373ff38f877dff2a8ff88",
+      "machineHash": "99d7d35e23a575e2c97da87714b12e59bf50898354c373ff38f877dff2a8ff88",
+      "machineText": "最初のインポート後に`go mod tidy`を実行すると、ドライバーが`go.mod`に追加されます。`pkg/data`を一度もインポートしないプロジェクトにはSQLiteは含まれません。フィールド名を変更するには、``Heading string `data:\"Title\"` ``のように、古い名前を保持するタグを指定してIDを維持してください。これにより、列とその値は保持されます。詳しくは`go doc github.com/wailsapp/wails/v3/pkg/data`を参照してください。",
       "status": "machine-translated",
       "sourcePreview": "Run `go mod tidy` after the first import, which adds the driver to `go.mod`. A project that never im…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
-    "b0040-text-01": {
-      "sourceHash": "d4674d6f12c5fee56b0efc9f925520c8c097c7e9a404a56c050ef0067cf881f6",
-      "targetHash": "96230b20c4cdccea38ccfa071dbc93248636bced90f8b9ca830559b74d28bec4",
-      "machineHash": "96230b20c4cdccea38ccfa071dbc93248636bced90f8b9ca830559b74d28bec4",
-      "machineText": "次へ：[ウィンドウ](/experimental/fluidui/windows/)。",
+    "b0037-text-01": {
+      "sourceHash": "7bb2f5878c7922d0c471e25e79e4a9c04f0d8b016f15ee4149f5e16d63881989",
+      "targetHash": "e3b3786cd2d937973dc8132612aaafa4b643ee4005a5347ab246a0da0b2e0ba7",
+      "machineHash": "e3b3786cd2d937973dc8132612aaafa4b643ee4005a5347ab246a0da0b2e0ba7",
+      "machineText": "次へ：[画面とナビゲーション](/experimental/fluidui/screens/)。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Windows](/experimental/fluidui/windows/).",
+      "sourcePreview": "Next: [Screens and navigation](/experimental/fluidui/screens/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "fm-description": {
-      "sourceHash": "2f0e0e82cced359d19fbcdbf216fb4d60e65e15bc6c23c8bb9e34f9c43aec73d",
-      "targetHash": "48d014181ef4513c42ec2349d86805119d598e0635b9ddbfd112b315e5ebaae9",
-      "machineHash": "48d014181ef4513c42ec2349d86805119d598e0635b9ddbfd112b315e5ebaae9",
-      "machineText": "1つのGoファイルで作るノートアプリ：プロパティ、アクション、リスト、そしてデータベース内のレコード。",
+      "sourceHash": "b8ae50d06535fc6b4a33ad2e0a7c41e0e50b789e6ee13157c7be40bf9a51cbd4",
+      "targetHash": "de16ab9388190c47818ec03b8087b19ee7cae8cb8aa799c4cb4fa02f388bee65",
+      "machineHash": "de16ab9388190c47818ec03b8087b19ee7cae8cb8aa799c4cb4fa02f388bee65",
+      "machineText": "レコードのリスト、1件を編集するフォーム、ディスクまたはデータベースへの保存を、1つのGoファイルで作るノートアプリを通して説明します。",
       "status": "machine-translated",
-      "sourcePreview": "A notes app in one Go file: properties, actions and lists, then records in a database.",
+      "sourcePreview": "Lists of records, a form to edit one, and storage on disk or in a database, shown with a notes app i…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     },
     "fm-title": {
-      "sourceHash": "7074f1de8b45ab06cbcee96fa053af171d8a7648dc40f1114dcddf6b2da69849",
-      "targetHash": "514f6dbaeba8de9c0e28194c7ef9f70628d27476e1f0ac32ad3faa6b9e9c84d0",
-      "machineHash": "514f6dbaeba8de9c0e28194c7ef9f70628d27476e1f0ac32ad3faa6b9e9c84d0",
-      "machineText": "ノートアプリを作成する",
+      "sourceHash": "0d6d7cf7cfb57ed8556f39023247345f978e9cdf970b7df590a6dced8a5aa3a7",
+      "targetHash": "9380a12225b856716aee78827b237cfa61761c37a635208e9ea3bbc1fe40bb92",
+      "machineHash": "9380a12225b856716aee78827b237cfa61761c37a635208e9ea3bbc1fe40bb92",
+      "machineText": "リスト、フォーム、データ",
       "status": "machine-translated",
-      "sourcePreview": "Write a notes app",
+      "sourcePreview": "Lists, forms and data",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:55:46Z"
+      "updatedAt": "2026-12-22T11:29:56Z"
     }
   }
 }

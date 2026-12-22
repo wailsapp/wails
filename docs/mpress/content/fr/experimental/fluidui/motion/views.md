@@ -161,4 +161,4 @@ Le canevas de Constructor affiche un nœud au repos afin que les animations ne g
 
 Les vues peuvent animer des filtres tels que `blur` et `brightness`, et disposent d’un effet `wipe` décrit ci-dessus. Certaines fonctionnalités ne sont disponibles que dans Go : animation de texte, `WithWipe`, variantes, glisser-déposer, chronologies, particules, verre et nuanceurs. Un nœud `go-element` peut intégrer n’importe laquelle de ces fonctionnalités dans une vue : consultez le guide des vues dans le fichier `AGENTS.md` de votre projet.
 
-Suite : [Galerie de composants](/experimental/fluidui/components/).
+Suite : [Captures d’écran et agents d’IA](/experimental/fluidui/agents/).

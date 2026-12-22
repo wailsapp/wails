@@ -77,4 +77,4 @@ Sakelar di header beralih antara tema terang dan gelap, dan jendela mengikuti pi
 
 Galeri ini menggunakan widget milik toolkit sendiri di seluruh bagiannya, sehingga widget yang Anda lihat di sini dapat Anda gunakan. `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid` dan yang serupa menjelaskan masing-masing widget.
 
-Berikutnya: [Constructor, editor visual untuk tampilan](/experimental/constructor/).
+Berikutnya: [Komponen](/experimental/fluidui/reference/components/), satu halaman untuk setiap komponen yang memuat gambar, contoh, dan API-nya.

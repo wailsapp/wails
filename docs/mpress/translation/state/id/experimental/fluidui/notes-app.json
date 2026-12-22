@@ -16,7 +16,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "a0002-alt-01": {
       "sourceHash": "cee2d318b2bff066d77d4bb270ba54798a026a5dad956598565ede92d50f3175",
@@ -28,31 +28,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0001-text-01": {
-      "sourceHash": "de09c0a49403628e49ff5d6c2dcc4e67dbeb978d9e0eb3df2e2ce0807b15f417",
-      "targetHash": "4c4b6fac0ca3a557921f9b5a588547635e910ccbe35fadc19812382907ae7ba8",
-      "machineHash": "4c4b6fac0ca3a557921f9b5a588547635e910ccbe35fadc19812382907ae7ba8",
-      "machineText": "Ini adalah aplikasi lengkap dalam satu berkas: daftar catatan, formulir untuk mengedit salah satunya, dan JSON pada disk. Ganti seluruh isi `main.go` dengan kode ini, lalu simpan.",
+      "sourceHash": "8bbec2fe01d95c53a5412257d98964079de032dd31fe20ba4afad359a573c955",
+      "targetHash": "326e7d79c05b9cda9f83dd1ed82cb991b8c513b22b5d527d54ab926940ab5ccf",
+      "machineHash": "326e7d79c05b9cda9f83dd1ed82cb991b8c513b22b5d527d54ab926940ab5ccf",
+      "machineText": "Panduan ini menunjukkan bagian-bagian yang dibutuhkan oleh sebagian besar aplikasi: daftar rekaman, formulir untuk mengedit satu rekaman, dan tempat untuk menyimpannya, baik di disk maupun dalam basis data. Panduan ini menggunakan satu aplikasi utuh, yaitu aplikasi catatan dalam satu berkas, lalu menjelaskan setiap bagiannya. Ganti seluruh isi `main.go` dengan aplikasi tersebut, lalu simpan.",
       "status": "machine-translated",
-      "sourcePreview": "This is a whole application in one file: a list of notes, a form to edit one, and JSON on disk. Repl…",
+      "sourcePreview": "This guide shows the parts most applications need: a list of records, a form to edit one, and somewh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0002-text-01": {
-      "sourceHash": "d930161a55bfab4a2c0674d3d9e1613b364304262c32b253ea211129cf667114",
-      "targetHash": "9c8baf1dcd2f38c364fc2edf8acd6bd0e8c16bcdfd1d0520db8674f005459586",
-      "machineHash": "9c8baf1dcd2f38c364fc2edf8acd6bd0e8c16bcdfd1d0520db8674f005459586",
-      "machineText": "Versi yang lebih perlahan dan bertahap membangunnya bagian demi bagian, lalu menyimpannya dalam basis data.\nUntuk mengikutinya, baca [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/). Untuk membuat\naplikasi catatan tanpa menulis kode Go, lihat [Aplikasi catatan dari file data](/experimental/constructor/notes-app/).",
+      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
+      "targetHash": "690c3d389ab78ac33161eb4bf3a7b1787a2b13fdeef24867ba80489d7917f617",
+      "machineHash": "690c3d389ab78ac33161eb4bf3a7b1787a2b13fdeef24867ba80489d7917f617",
+      "machineText": "Panduan ini mengasumsikan Anda telah memahami [Status dan pengikatan](/experimental/fluidui/state/) serta [Peristiwa dan tindakan](/experimental/fluidui/events/). Jika Anda lebih suka membuat aplikasi yang sama secara bertahap, ikuti tutorial [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/). Untuk membuat aplikasi catatan tanpa menulis kode Go, lihat [Aplikasi catatan dari berkas data](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
-      "sourcePreview": "A slower, step-by-step version builds it one piece at a time and stores it in a database. To follow …",
+      "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:01:24Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",
@@ -64,7 +64,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0004-heading-01": {
       "sourceHash": "977fafeeccc94a8b00863c66319eec1c8eafb7ef88fd76769aa854dc63df96d7",
@@ -76,7 +76,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0005-heading-01": {
       "sourceHash": "359e9af543d4b4eefc356eca3e9aece59eda499ea413d8af16ee54b6fc9ef04f",
@@ -88,19 +88,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0006-text-01": {
       "sourceHash": "bc74cd9eedf89fd9e6ed186068c105f89a25c8bfeee52bae598ad8eb103a580a",
-      "targetHash": "1af7fcd53dab82707147ed892fa1986281d41be33cb7c71cd40f05a62d63832e",
-      "machineHash": "1af7fcd53dab82707147ed892fa1986281d41be33cb7c71cd40f05a62d63832e",
-      "machineText": "`Note` menjalankan empat fungsi: sebagai baris daftar, nilai formulir, argumen penyimpanan, dan data yang ditulis ke disk. Tidak ada penyalinan bidang dari satu bentuk ke bentuk lain.",
+      "targetHash": "765f95106edc275d53482c67dd5a20de2afc13cfee91012f20f17f3085723330",
+      "machineHash": "765f95106edc275d53482c67dd5a20de2afc13cfee91012f20f17f3085723330",
+      "machineText": "`Note` menjalankan empat peran: sebagai baris dalam daftar, nilai formulir, argumen penyimpanan, dan data yang ditulis ke disk. Tidak ada bidang yang disalin dari satu bentuk data ke bentuk lainnya.",
       "status": "machine-translated",
       "sourcePreview": "`Note` does four jobs: it is a row of the list, the value of the form, the argument of the save, and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0007-heading-01": {
       "sourceHash": "0aaa26d8f110684478c2c299507ee08b7cce881a4df96bcb07c444f5025e9629",
@@ -112,19 +112,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0008-text-01": {
       "sourceHash": "5bd847fd1105fd016aa808c18611cefbbb7c9470bf4e2acb52ba8e10a198b6f3",
-      "targetHash": "31dff724182824e46a5a4f7c197f57ea88e924d15a311e09e23cc028806be07b",
-      "machineHash": "31dff724182824e46a5a4f7c197f57ea88e924d15a311e09e23cc028806be07b",
-      "machineText": "`notes` adalah jendelanya, dan `window.Content` menerimanya karena jendela hanya memerlukan fungsi yang mengembalikan `Element`. `rows` menyimpan semua catatan. `current` menyimpan catatan yang sedang diedit, yaitu sebuah draf. Perubahannya diterapkan ke `rows` saat `save` dijalankan.",
+      "targetHash": "5995e4ab94f8a8e6df2a36431873037b639e92d5fa472b04ce79c926c0af2a02",
+      "machineHash": "5995e4ab94f8a8e6df2a36431873037b639e92d5fa472b04ce79c926c0af2a02",
+      "machineText": "`notes` adalah jendelanya, dan `window.Content` menerimanya karena sebuah fungsi yang mengembalikan `Element` sudah mencakup semua yang dibutuhkan jendela. `rows` menyimpan semua catatan. `current` menyimpan catatan yang sedang diedit, yaitu sebuah draf. Perubahannya diterapkan ke `rows` saat `save` dijalankan.",
       "status": "machine-translated",
       "sourcePreview": "`notes` is the window, and `window.Content` takes it because a function that returns an `Element` is…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0009-heading-01": {
       "sourceHash": "840178c46d1953b82c2a020983ba090b9a7f7d767a9bdd646bce9548393c2666",
@@ -136,19 +136,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0010-text-01": {
       "sourceHash": "4687e56a9b4fd6622e9a45d41e0f0321776ac3e0de109ef6e68c8c5d205629e1",
-      "targetHash": "f80132914ec99b5dfcf1a4683b05821e617516f7d5de28bb7513f691ef8bc0b8",
-      "machineHash": "f80132914ec99b5dfcf1a4683b05821e617516f7d5de28bb7513f691ef8bc0b8",
-      "machineText": "`fluidui.List` menampilkan `rows`, dengan satu `Element` per baris. Hanya baris yang terlihat yang ada, sehingga sepuluh ribu catatan menggunakan sumber daya sebanyak catatan yang memenuhi satu layar. `Key` menentukan pengenal baris. `Select` menyalin baris yang dipilih ke `current`, sehingga menekan baris akan mengisi formulir. Nilai dengan kunci yang tidak dimiliki baris mana pun tidak memilih apa pun. Dengan cara inilah **Catatan baru** memulai catatan yang belum ada dalam daftar, dan menghapus baris akan mengosongkan `current`.",
+      "targetHash": "e087c490ddc59e0a3c7aeee4ee419c05e17fe77c17dff190def28671e505c6c6",
+      "machineHash": "e087c490ddc59e0a3c7aeee4ee419c05e17fe77c17dff190def28671e505c6c6",
+      "machineText": "`fluidui.List` menampilkan `rows`, dengan satu `Element` per baris. Hanya baris yang terlihat yang dibuat, sehingga sepuluh ribu catatan hanya menggunakan sumber daya sebanyak catatan yang muat di layar. `Key` menentukan identitas sebuah baris. `Select` menyalin baris yang dipilih ke `current`, sehingga menekan sebuah baris akan mengisi formulir. Nilai dengan kunci yang tidak dimiliki baris mana pun berarti tidak ada yang dipilih. Dengan cara inilah **Catatan baru** memulai catatan yang belum ada dalam daftar, dan menghapus sebuah baris akan mengosongkan `current`.",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.List` shows `rows`, one `Element` per row, and only the rows in view exist, so ten thousand…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0011-heading-01": {
       "sourceHash": "16ec2a275b9337a1b5698b91424bb95eb42cda5bed5aeb4f78f5c53b4d9ada26",
@@ -160,19 +160,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0012-text-01": {
       "sourceHash": "3342b85d561058cfae1628f490f002cd93af01b5b6205612d36fb12a44f51b8f",
-      "targetHash": "600a3c37ab80b41fc9dd2e72a1bd4bf7d7a1acd87f7d46f8848effb4ec8f6138",
-      "machineHash": "600a3c37ab80b41fc9dd2e72a1bd4bf7d7a1acd87f7d46f8848effb4ec8f6138",
-      "machineText": "Hanya elemen yang ditekan, diketikkan, atau dibaca oleh pengujian yang memiliki ID, dan ID tersebut berupa konstanta sehingga kesalahan ketik menyebabkan kompilasi gagal. Elemen lain tidak memerlukannya: jendela mengenali elemen lainnya berdasarkan posisinya, dan baris daftar berdasarkan posisinya di dalam baris.",
+      "targetHash": "1b4a45803b0ae82427baf5fbeb7ea724502156e8cfd9bd95b03af50fcaaca49e",
+      "machineHash": "1b4a45803b0ae82427baf5fbeb7ea724502156e8cfd9bd95b03af50fcaaca49e",
+      "machineText": "Hanya elemen yang ditekan, diisi, atau dibaca oleh pengujian yang memiliki ID. ID tersebut berupa konstanta, sehingga salah ketik menyebabkan kompilasi gagal. Elemen lain tidak memerlukannya: jendela mengenali elemen lainnya berdasarkan posisinya, sedangkan baris dalam daftar dikenali berdasarkan posisinya di dalam baris.",
       "status": "machine-translated",
       "sourcePreview": "Only what a test presses, types into or reads has an ID, and the IDs are constants, so a typo fails …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0013-heading-01": {
       "sourceHash": "a1dac01295008d185d600c6c58674dd6828279eae4306fad353a1990ae5a3233",
@@ -184,19 +184,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0014-text-01": {
       "sourceHash": "988c97b1e07890f605d8f8dda153fe4d55662cbfccbec56e6e502b070ffc5646",
-      "targetHash": "bb04c2c3e5376158cada98ded5077421d6c274241295baf77a00684ccde12cd8",
-      "machineHash": "bb04c2c3e5376158cada98ded5077421d6c274241295baf77a00684ccde12cd8",
-      "machineText": "`fluidui.FieldOf` menyajikan satu bidang dari `current` sebagai sesuatu yang dapat diikat oleh kontrol. Karena itu, mengetik di **Judul** akan mengubah `Title` tanpa mengubah `Body`. `fluidui.Computed` menurunkan sebuah nilai dan menjaganya tetap mutakhir: dalam contoh ini, jumlah catatan serta apakah formulir atau petunjuk yang ditampilkan.",
+      "targetHash": "75c6a39b3a089b96d4a5938fc63555edd382317d8d1284821e7834fa22498248",
+      "machineHash": "75c6a39b3a089b96d4a5938fc63555edd382317d8d1284821e7834fa22498248",
+      "machineText": "`fluidui.FieldOf` menyajikan satu bidang dari `current` sebagai sesuatu yang dapat diikat oleh kontrol. Karena itu, mengetik di **Judul** akan mengubah `Title` tanpa mengubah `Body`. `fluidui.Computed` menghasilkan nilai turunan yang selalu diperbarui: dalam contoh ini, jumlah catatan serta pilihan antara formulir dan petunjuk yang akan ditampilkan.",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.FieldOf` presents one field of `current` as something a control can bind, so typing in **Ti…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0015-heading-01": {
       "sourceHash": "7b893bca5e57b5d36afca6062764643fc0b54c0465e560820b478ee8b034e602",
@@ -208,19 +208,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0016-text-01": {
       "sourceHash": "aa27f431bff7cb75b59ac31f533b52fa2eaa87ebbfb5bf804f6eb109415ae668",
-      "targetHash": "c611fe5f2544b026cb6ce1bb86c40e60e26a81ebd318efd5662318800a69faf0",
-      "machineHash": "c611fe5f2544b026cb6ce1bb86c40e60e26a81ebd318efd5662318800a69faf0",
-      "machineText": "`fluidui.FormOf` adalah formulir untuk `current`. Cukup gunakan `Required`: tekan **Simpan** saat judul kosong, lalu bidang tersebut akan menjelaskan alasannya dan menerima fokus. Tombol terakhirnya dengan varian default akan mengirimkan formulir, sebagaimana tombol Enter dalam bidang satu baris, lalu `save` dijalankan dengan catatan sebagaimana keadaannya saat itu. Tindakan dijalankan satu per satu, secara berurutan dan di luar thread UI, sehingga `save` dan `remove` dapat membaca serta menetapkan `rows` tanpa kunci. `DoWith` dan `fluidui.With` memperlakukan **Hapus** dengan cara yang sama.",
+      "targetHash": "047853b3fc87c56999dbc48bf5956744bf347244b1ec7aa7370934f8dae562a7",
+      "machineHash": "047853b3fc87c56999dbc48bf5956744bf347244b1ec7aa7370934f8dae562a7",
+      "machineText": "`fluidui.FormOf` adalah formulir untuk `current`. Cukup gunakan `Required`: tekan **Simpan** saat judul kosong, lalu bidang tersebut akan menjelaskan alasannya dan menerima fokus. Tombol terakhirnya dengan varian default akan mengirimkan formulir, seperti tombol Enter pada bidang satu baris, lalu `save` dijalankan dengan catatan sebagaimana nilainya pada saat itu. Tindakan dijalankan satu per satu, secara berurutan, dan di luar utas UI. Karena itu, `save` dan `remove` dapat membaca serta menetapkan `rows` tanpa kunci. `DoWith` dan `fluidui.With` memberikan perlakuan yang sama kepada **Hapus**.",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.FormOf` is a form on `current`. `Required` is all it takes: press **Save** with an empty ti…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0017-heading-01": {
       "sourceHash": "08bde03944a1c052b4e38e20f4f3c5a8e962ff53c470d4495f587ffb8d60c9a5",
@@ -232,19 +232,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0018-text-01": {
       "sourceHash": "cf96bfabf0c57d807cd112318a0959890285fe8165d45e9b9949da1e4790c054",
-      "targetHash": "4b2bdeee331e97c4473c55c9550d780c2cb496b82b32da4735f77274ee4f5778",
-      "machineHash": "4b2bdeee331e97c4473c55c9550d780c2cb496b82b32da4735f77274ee4f5778",
-      "machineText": "`fluidui.Keep` memanggil `store` setelah setiap perubahan, di luar thread UI, sehingga antarmuka tidak pernah menunggu disk. Jika perubahan tiba saat proses penyimpanan berlangsung, hanya perubahan terbaru yang ditulis. `store` menulis berkas baru lalu mengganti namanya, sehingga kegagalan penulisan tidak menghilangkan apa pun. Simpan data di `os.UserConfigDir()`, bukan di samping aplikasi, karena aplikasi mungkin berada di lokasi yang tidak dapat ditulisi.",
+      "targetHash": "6b16d920d660ee6919faa2f6b6db5def4eff4c39a777a95f7061e78b09beb786",
+      "machineHash": "6b16d920d660ee6919faa2f6b6db5def4eff4c39a777a95f7061e78b09beb786",
+      "machineText": "`fluidui.Keep` memanggil `store` setelah setiap perubahan, di luar utas UI, sehingga antarmuka tidak pernah menunggu disk. Jika perubahan masuk saat penyimpanan sedang berlangsung, hanya perubahan terbaru yang ditulis. `store` menulis berkas baru lalu mengganti namanya, sehingga tidak ada data yang hilang jika penulisan gagal. Simpan data Anda di `os.UserConfigDir()`, bukan di samping aplikasi, karena aplikasi mungkin berada di lokasi yang tidak dapat ditulisi.",
       "status": "machine-translated",
       "sourcePreview": "`fluidui.Keep` calls `store` after each change, off the UI thread, so the interface never waits for …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0019-heading-01": {
       "sourceHash": "cb702378f31507efa79a2a2c6046050bc9f578f149c88e3c0a3d9532ab4b5300",
@@ -256,19 +256,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0020-text-01": {
       "sourceHash": "71384e0e31f02afe65d53c717a0c92a4ca238c1c532c765a6a8b26f32ad21022",
-      "targetHash": "2289a82eeeee8a6c40b12be4fd4f0923e0fffc926dbd4846b9b3ab4275eb3af9",
-      "machineHash": "2289a82eeeee8a6c40b12be4fd4f0923e0fffc926dbd4846b9b3ab4275eb3af9",
-      "machineText": "Tindakan atau `Keep` yang mengembalikan kesalahan akan menampilkannya dalam toast, sehingga `store` hanya perlu menjelaskan apa yang salah. Perilaku default ini dapat diganti. `UI.OnActionError` menerima setiap kegagalan.",
+      "targetHash": "38b064553c4fc8736ed9816242b07d7e06795f98cbbab7ae04ece908ef0846fc",
+      "machineHash": "38b064553c4fc8736ed9816242b07d7e06795f98cbbab7ae04ece908ef0846fc",
+      "machineText": "Tindakan atau `Keep` yang mengembalikan kesalahan akan menampilkannya dalam notifikasi toast, sehingga `store` hanya perlu menjelaskan apa yang salah. Perilaku default ini dapat diganti. `UI.OnActionError` menerima setiap kegagalan.",
       "status": "machine-translated",
       "sourcePreview": "An action or a `Keep` that returns an error shows it in a toast, so `store` only has to say what wen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0021-heading-01": {
       "sourceHash": "2146f26a62045f5817fa6d2668614db8d121dc95505a9a159cb74cd19b1c0307",
@@ -280,43 +280,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0022-text-01": {
       "sourceHash": "b31438b633aee1fbe9bf50c5ac88cdc266f0f2a6cfee117de0bd0cee9cabcc3a",
-      "targetHash": "1ec9bf57427614ea7ec606e21903f31844df7ae68dfe3db8ecf9bf169e396869",
-      "machineHash": "1ec9bf57427614ea7ec606e21903f31844df7ae68dfe3db8ecf9bf169e396869",
-      "machineText": "Daftar rekaman adalah `fluidui.Property` dari sebuah slice, fungsi yang membuat baris, dan `Key`. Ganti `main.go` dengan kode berikut lalu jalankan. Kode ini memiliki dua catatan dengan judul yang sama:",
+      "targetHash": "fc6c8e45bc36c6911a489b278e0122321dbf094a6f8c210b022b70fb1a2fcd6f",
+      "machineHash": "fc6c8e45bc36c6911a489b278e0122321dbf094a6f8c210b022b70fb1a2fcd6f",
+      "machineText": "Daftar rekaman adalah `fluidui.Property` dari sebuah slice, fungsi yang membuat baris, dan `Key`. Ganti `main.go` dengan kode ini lalu jalankan. Daftar tersebut berisi dua catatan dengan judul yang sama:",
       "status": "machine-translated",
       "sourcePreview": "A list of records is a `fluidui.Property` of a slice, a function that makes a row, and `Key`. Replac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0023-heading-01": {
       "sourceHash": "f1cd7958f8a80b346ed4a3f56c8359e25aa73d557cf11722bc04fd93e8a66421",
-      "targetHash": "479f2b8a5cbcbc3678713b23a23b8e1490a4b0caa385b90e2c7c5814898f9df3",
-      "machineHash": "479f2b8a5cbcbc3678713b23a23b8e1490a4b0caa385b90e2c7c5814898f9df3",
-      "machineText": "Alasan baris memerlukan kunci",
+      "targetHash": "80be721328474dfd5da5c054e222b89be3d053e9ae2cff616e43ec551bc9ca8f",
+      "machineHash": "80be721328474dfd5da5c054e222b89be3d053e9ae2cff616e43ec551bc9ca8f",
+      "machineText": "Mengapa baris memerlukan kunci",
       "status": "machine-translated",
       "sourcePreview": "Why rows need keys",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0024-text-01": {
       "sourceHash": "219c4584e592ab0330de609415cc1723c3cf04d30dbc72694a5b973c664a911b",
-      "targetHash": "9a2a867ab7bce92daac436f6d45cba76da261fc7f7bfe9844c7377615753738b",
-      "machineHash": "9a2a867ab7bce92daac436f6d45cba76da261fc7f7bfe9844c7377615753738b",
-      "machineText": "Tekan baris kedua dan **Tepung dan mentega** akan muncul, karena `Key` menyatakan bahwa identitas sebuah baris adalah `ID`-nya, apa pun yang ditampilkannya. Inilah yang membuat penyimpanan atau penghapusan baris terpilih aman. Kunci harus unik, tidak boleh kosong, dan tidak boleh berubah saat rekaman diedit. Karena itu, gunakan ID dan jangan pernah menggunakan judul. `Select` memerlukan `Key` dan tidak akan dimulai tanpanya.",
+      "targetHash": "1c20faa0a6df954a71eff0321e1065b570bffad1a5e5e71b947efab1407f2554",
+      "machineHash": "1c20faa0a6df954a71eff0321e1065b570bffad1a5e5e71b947efab1407f2554",
+      "machineText": "Tekan baris kedua dan **Flour and butter** akan muncul, karena `Key` menyatakan bahwa identitas sebuah baris adalah `ID` miliknya, apa pun yang ditampilkannya. Hal inilah yang membuat penyimpanan atau penghapusan baris terpilih aman. Kunci harus unik, tidak boleh kosong, dan tidak boleh berubah saat rekaman diedit. Karena itu, gunakan ID dan jangan pernah menggunakan judul. `Select` memerlukan `Key` dan tidak akan berjalan tanpanya.",
       "status": "machine-translated",
       "sourcePreview": "Press the second row and **Flour and butter** appears, because `Key` says that a row is its `ID`, wh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0025-heading-01": {
       "sourceHash": "75c3398aa5dfe17a05354b8999366ac7d61f4d2ca570a1b105b7aad28e5d5c1c",
@@ -328,19 +328,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0026-text-01": {
       "sourceHash": "ccf3791e6b0eb9f90101ebb47111b3bba439deb3a5c750a9c62c5cb5d3ba6e55",
-      "targetHash": "d093e4efde77ac8560365c2be2e7d2149926e841b9a6c87f7185f1a51f75b37a",
-      "machineHash": "d093e4efde77ac8560365c2be2e7d2149926e841b9a6c87f7185f1a51f75b37a",
-      "machineText": "`Select` menyimpan salinan seluruh baris dalam `current`, dan salinan inilah yang diedit oleh formulir. `OnRow` dijalankan pada antrean tindakan dengan baris yang dipilih, sehingga prosesnya boleh lambat, dan menerima baris sebagaimana keadaannya saat itu.",
+      "targetHash": "775cd11bd41575a57e78ff5c008ea7dbdcff92f890fd3d29b95de4339111c531",
+      "machineHash": "775cd11bd41575a57e78ff5c008ea7dbdcff92f890fd3d29b95de4339111c531",
+      "machineText": "`Select` menyimpan salinan seluruh baris di `current`, dan salinan itulah yang diedit oleh formulir. `OnRow` dijalankan dalam antrean tindakan dengan baris yang dipilih, sehingga prosesnya boleh lambat, dan menerima baris sebagaimana nilainya pada saat itu.",
       "status": "machine-translated",
       "sourcePreview": "`Select` keeps a copy of the whole row in `current`, which is what a form edits. `OnRow` runs on the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0027-heading-01": {
       "sourceHash": "af5fab1cd1a25c3db4d844c38126d1910c08a89cf020dad166e2e267668fa027",
@@ -352,57 +352,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0028-text-01": {
       "sourceHash": "f9365759b7dfd2ceed70522f64411d244f2109b9ccdd1c90639234f9437ee443",
-      "targetHash": "8b6badb7029d04ced0218c6abf5d8ca6ab277ca5ef940e4d67d9fccf69e5aab8",
-      "machineHash": "8b6badb7029d04ced0218c6abf5d8ca6ab277ca5ef940e4d67d9fccf69e5aab8",
-      "machineText": "Daftar memenuhi elemen induknya kecuali Anda memberinya tinggi. Di dalam sesuatu yang dapat digulir, tidak ada tinggi yang dapat dipenuhi. Karena itu, daftar akan setinggi baris-barisnya hingga mencapai tinggi jendela, lalu menggulir sendiri sisanya.",
+      "targetHash": "b9a1587edae7ecc6fd4a50670dc7800c7e69172443b6661e6c23cd1eb15e08f9",
+      "machineHash": "b9a1587edae7ecc6fd4a50670dc7800c7e69172443b6661e6c23cd1eb15e08f9",
+      "machineText": "Daftar memenuhi elemen induknya kecuali jika Anda menetapkan tingginya. Di dalam elemen yang dapat digulir, tidak ada tinggi yang dapat dipenuhi. Karena itu, tingginya mengikuti baris-barisnya hingga setinggi jendela, lalu daftar tersebut menggulir sendiri bagian yang tersisa.",
       "status": "machine-translated",
       "sourcePreview": "A list fills its parent unless you give it a height. Inside something that scrolls there is no heigh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "b0029-heading-01": {
-      "sourceHash": "9742048e831d04bc2abe107252c38fa5519f39fb96d7ff34b06949eae355c4bd",
-      "targetHash": "1dc4e34f872542b5ba8c93f2d023b7e926426948dc6ad4ba3456613e093e0b43",
-      "machineHash": "1dc4e34f872542b5ba8c93f2d023b7e926426948dc6ad4ba3456613e093e0b43",
-      "machineText": "Menggulir kembali ke atas",
-      "status": "machine-translated",
-      "sourcePreview": "Scroll back to the top",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
-    },
-    "b0030-text-01": {
-      "sourceHash": "a50abf32cd143cc042241c4ad502791e9b2b47df28ecd54501f0d709c1dd8caf",
-      "targetHash": "654ef0459cba6544374b85076dde2bdf1c7dbd64bf6b8be5c201b7e67fcc22d9",
-      "machineHash": "654ef0459cba6544374b85076dde2bdf1c7dbd64bf6b8be5c201b7e67fcc22d9",
-      "machineText": "Area gulir mempertahankan posisi offset saat kontennya berubah, sehingga halaman yang menampilkan item lain akan dimulai dari posisi terakhir item sebelumnya. Panggil `UI.ScrollTo` saat pengguna melakukan navigasi, dengan `0, 0` untuk posisi teratas. `ui` adalah `*fluidui.UI` milik jendela, yaitu bidang `UI` dari `window.View` miliknya:",
-      "status": "machine-translated",
-      "sourcePreview": "A scroll area keeps its offset when its content changes, so a page that shows another item starts wh…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
-    },
-    "b0031-text-01": {
-      "sourceHash": "b4f60f224387ea23995d9441edb747cf004f4ffdcaa0ac5c0eae47274e0739f2",
-      "targetHash": "2addd1e1d03d246a91408dcff55e54a033760e2baa62da02242e9345fc8d7f64",
-      "machineHash": "2addd1e1d03d246a91408dcff55e54a033760e2baa62da02242e9345fc8d7f64",
-      "machineText": "`ScrollToSmooth` menerima argumen yang sama, tetapi bergerak secara halus menuju posisi tersebut. Keduanya membatasi offset sesuai konten dan mengembalikan kesalahan untuk ID yang bukan area gulir.",
-      "status": "machine-translated",
-      "sourcePreview": "`ScrollToSmooth` takes the same arguments and eases there instead. Both clamp the offset to the cont…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
-    },
-    "b0032-heading-01": {
       "sourceHash": "19f3fcb34a82daa8c90350f75ecc24fc898a991eda2bf8184039f7527d6e1f28",
       "targetHash": "ab9735047c18a97078ffd1a5f658cece7a6c305be24b9e4ace20a0bed007ab63",
       "machineHash": "ab9735047c18a97078ffd1a5f658cece7a6c305be24b9e4ace20a0bed007ab63",
@@ -412,9 +376,9 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
-    "b0033-heading-01": {
+    "b0030-heading-01": {
       "sourceHash": "929e39c26a10062144c6ab033144d167aee2a4d9ff341720d40347444070202f",
       "targetHash": "600f04371f1437e61e44c9fe23d5c0f677776d9eb78e3696113c643bd265d7d1",
       "machineHash": "600f04371f1437e61e44c9fe23d5c0f677776d9eb78e3696113c643bd265d7d1",
@@ -424,21 +388,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
-    "b0034-text-01": {
+    "b0031-text-01": {
       "sourceHash": "4adc7d4c0711a774862a5bfb40203a99b7b4fed841465e792796ea39a2462f56",
-      "targetHash": "70953cbf9e72c9ec25c2961aa89db1c2d07ffe69d38e9419ff8fb112c9d50e4f",
-      "machineHash": "70953cbf9e72c9ec25c2961aa89db1c2d07ffe69d38e9419ff8fb112c9d50e4f",
-      "machineText": "`pkg/data` menyimpan struct dalam SQLite menggunakan Go murni, sehingga tidak menambahkan pustaka C ke build. Struct tersebut merupakan skema dan tidak ada SQL, sehingga formulir, baris, dan rekaman merupakan satu nilai:",
+      "targetHash": "58e078242fb66afd03e3b630bbd7b4f8a4d9b7257b88e33c21f06af065e93cbb",
+      "machineHash": "58e078242fb66afd03e3b630bbd7b4f8a4d9b7257b88e33c21f06af065e93cbb",
+      "machineText": "`pkg/data` menyimpan struct dalam SQLite menggunakan Go murni, sehingga tidak menambahkan pustaka C ke hasil build. Struct tersebut menjadi skema dan tidak ada SQL, sehingga formulir, baris, dan rekaman merupakan satu nilai yang sama:",
       "status": "machine-translated",
       "sourcePreview": "`pkg/data` keeps structs in SQLite, in pure Go, so it adds no C library to a build. The struct is th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
-    "b0035-heading-01": {
+    "b0032-heading-01": {
       "sourceHash": "3d9dba34e7b2d2c66de17619d74e30a7995a93d2d5e2cb1ddd1cfb39b969cd8a",
       "targetHash": "b65d6ac7b53550202586e4ada5afa57a8d037f5c59320a511cef2eab6a172b81",
       "machineHash": "b65d6ac7b53550202586e4ada5afa57a8d037f5c59320a511cef2eab6a172b81",
@@ -448,33 +412,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
-    "b0036-text-01": {
-      "sourceHash": "6b6e20b9ebd30a31eadacb8403dc2df9adad29c9f5d5e0c0d42d74d75654c27a",
-      "targetHash": "708de4afa4dfe80bfd8dc23dcba7457cf04faf8437b1ec1fd75f03c048e87071",
-      "machineHash": "708de4afa4dfe80bfd8dc23dcba7457cf04faf8437b1ec1fd75f03c048e87071",
-      "machineText": "`all` diikat seperti `Ref` lainnya, sedangkan `notes.Put` dan `notes.Delete` adalah fungsi yang diterima formulir dan tindakan, tanpa perantara:",
+    "b0033-text-01": {
+      "sourceHash": "b3336f7877e8e49734c6e49b87a39f01d5c1b518bd953362876c0860044436c1",
+      "targetHash": "bc3bc3965ccbfcb3b8b96b94a60313a264f5858bc8ccf6ef409483cb238aaa6a",
+      "machineHash": "bc3bc3965ccbfcb3b8b96b94a60313a264f5858bc8ccf6ef409483cb238aaa6a",
+      "machineText": "`all` diikat seperti `Ref` lainnya, sedangkan `store.Put` dan `store.Delete` adalah fungsi yang diterima formulir dan tindakan tanpa perantara. `fields` mewakili bidang-bidang formulir, seperti pada aplikasi lengkap di atas:",
       "status": "machine-translated",
-      "sourcePreview": "`all` binds as any `Ref` does, and `notes.Put` and `notes.Delete` are the functions a form and an ac…",
+      "sourcePreview": "`all` binds as any `Ref` does, and `store.Put` and `store.Delete` are the functions a form and an ac…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
-    "b0037-text-01": {
+    "b0034-text-01": {
       "sourceHash": "f737c4c6a07e047e8aad90687f197d109dd89d67d347d7fd5266f6ad8916f791",
-      "targetHash": "45661b3c4f1500e6ee1fe78b9c4aca057eb666bcce883e4814af5ec63c63b04d",
-      "machineHash": "45661b3c4f1500e6ee1fe78b9c4aca057eb666bcce883e4814af5ec63c63b04d",
-      "machineText": "Penulisan berjalan di luar thread UI, seperti tindakan lainnya, dan daftar sudah mengikuti perubahannya saat tindakan berakhir. Kegagalan menjadi kesalahan tindakan tersebut. Berikan ID kepada draf saat Anda membuatnya, sehingga menyimpan dua kali akan memperbarui satu rekaman.",
+      "targetHash": "b5fe0fd15319633fe5b36d57032759db96ef22f37d6d6e1351dbec2f5d2d42ee",
+      "machineHash": "b5fe0fd15319633fe5b36d57032759db96ef22f37d6d6e1351dbec2f5d2d42ee",
+      "machineText": "Penulisan berjalan di luar utas UI, sebagaimana tindakan lainnya, dan daftar sudah mengikuti perubahan tersebut ketika tindakan selesai. Kegagalan menjadi kesalahan tindakan. Berikan ID kepada draf saat Anda membuatnya agar penyimpanan dua kali memperbarui satu rekaman yang sama.",
       "status": "machine-translated",
       "sourcePreview": "A write runs off the UI thread, as any action does, and the list has followed it by the time the act…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
-    "b0038-heading-01": {
+    "b0035-heading-01": {
       "sourceHash": "6642902cba18e8c3d59e87bd2506d82d894fa80a119f36d82fa1d3a1e4984515",
       "targetHash": "d56a476f7d9a7ed26bfde4fb823c5187379cae1105b1e68b25d623a2e66e2db9",
       "machineHash": "d56a476f7d9a7ed26bfde4fb823c5187379cae1105b1e68b25d623a2e66e2db9",
@@ -484,55 +448,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
-    "b0039-text-01": {
+    "b0036-text-01": {
       "sourceHash": "faf8f0b0cf59e03822020680d1ce4216495733992bd2d7b705fb6f40f3f6bee2",
-      "targetHash": "8ce67285cc953cea183257604ba5187bb40ae97e9c72b606541f12d1c09632ff",
-      "machineHash": "8ce67285cc953cea183257604ba5187bb40ae97e9c72b606541f12d1c09632ff",
-      "machineText": "Jalankan `go mod tidy` setelah impor pertama, yang menambahkan driver ke `go.mod`. Proyek yang tidak pernah mengimpor `pkg/data` tidak akan memuat SQLite. Untuk mengganti nama bidang, pertahankan ID-nya dengan tag yang menyimpan nama lama, seperti pada ``Heading string `data:\"Title\"` ``, sehingga kolom beserta nilainya tetap ada. Selebihnya tersedia di `go doc github.com/wailsapp/wails/v3/pkg/data`.",
+      "targetHash": "a7798ce59fec745efd5300ac23479609eb4861fbc262f4ae165d2839d5fec803",
+      "machineHash": "a7798ce59fec745efd5300ac23479609eb4861fbc262f4ae165d2839d5fec803",
+      "machineText": "Jalankan `go mod tidy` setelah impor pertama; perintah tersebut menambahkan driver ke `go.mod`. Proyek yang tidak pernah mengimpor `pkg/data` tidak akan menyertakan SQLite. Untuk mengganti nama sebuah bidang, pertahankan ID-nya dengan tag yang menyimpan nama lama, seperti dalam ``Heading string `data:\"Title\"` ``, sehingga kolom dan nilai-nilainya tetap dipertahankan. Selebihnya tersedia di `go doc github.com/wailsapp/wails/v3/pkg/data`.",
       "status": "machine-translated",
       "sourcePreview": "Run `go mod tidy` after the first import, which adds the driver to `go.mod`. A project that never im…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
-    "b0040-text-01": {
-      "sourceHash": "d4674d6f12c5fee56b0efc9f925520c8c097c7e9a404a56c050ef0067cf881f6",
-      "targetHash": "8cee7ecdc53b7fed582cc3b47a8b80d253fe90772c46d41f6eb4fecf00297156",
-      "machineHash": "8cee7ecdc53b7fed582cc3b47a8b80d253fe90772c46d41f6eb4fecf00297156",
-      "machineText": "Berikutnya: [Jendela](/experimental/fluidui/windows/).",
+    "b0037-text-01": {
+      "sourceHash": "7bb2f5878c7922d0c471e25e79e4a9c04f0d8b016f15ee4149f5e16d63881989",
+      "targetHash": "f7498818079152feaa38bf6c96181b1bc30d407451c80cf05a3a9617b59cdf58",
+      "machineHash": "f7498818079152feaa38bf6c96181b1bc30d407451c80cf05a3a9617b59cdf58",
+      "machineText": "Berikutnya: [Layar dan navigasi](/experimental/fluidui/screens/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Windows](/experimental/fluidui/windows/).",
+      "sourcePreview": "Next: [Screens and navigation](/experimental/fluidui/screens/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "fm-description": {
-      "sourceHash": "2f0e0e82cced359d19fbcdbf216fb4d60e65e15bc6c23c8bb9e34f9c43aec73d",
-      "targetHash": "b441583b0d40b919af0b5e2b91438ac88bea060a9bb919c97c9529796af6880e",
-      "machineHash": "b441583b0d40b919af0b5e2b91438ac88bea060a9bb919c97c9529796af6880e",
-      "machineText": "Aplikasi catatan dalam satu berkas Go: properti, tindakan, dan daftar, lalu rekaman dalam basis data.",
+      "sourceHash": "b8ae50d06535fc6b4a33ad2e0a7c41e0e50b789e6ee13157c7be40bf9a51cbd4",
+      "targetHash": "edc8f581756f47c205290dced2fabcbb787e3636dcd207ac1eb113a63a249b0b",
+      "machineHash": "edc8f581756f47c205290dced2fabcbb787e3636dcd207ac1eb113a63a249b0b",
+      "machineText": "Daftar rekaman, formulir untuk mengedit satu rekaman, serta penyimpanan di disk atau dalam basis data, diperagakan melalui aplikasi catatan dalam satu berkas Go.",
       "status": "machine-translated",
-      "sourcePreview": "A notes app in one Go file: properties, actions and lists, then records in a database.",
+      "sourcePreview": "Lists of records, a form to edit one, and storage on disk or in a database, shown with a notes app i…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     },
     "fm-title": {
-      "sourceHash": "7074f1de8b45ab06cbcee96fa053af171d8a7648dc40f1114dcddf6b2da69849",
-      "targetHash": "b96c3e19ade215e9c2422e20fe77f3883930d8a38f3d12c5f2fc45b4835e06c4",
-      "machineHash": "b96c3e19ade215e9c2422e20fe77f3883930d8a38f3d12c5f2fc45b4835e06c4",
-      "machineText": "Membuat aplikasi catatan",
+      "sourceHash": "0d6d7cf7cfb57ed8556f39023247345f978e9cdf970b7df590a6dced8a5aa3a7",
+      "targetHash": "e3f5088feb36996fc2e77ee4f6eed23e38a171d6ac3198196e3266719c801b49",
+      "machineHash": "e3f5088feb36996fc2e77ee4f6eed23e38a171d6ac3198196e3266719c801b49",
+      "machineText": "Daftar, formulir, dan data",
       "status": "machine-translated",
-      "sourcePreview": "Write a notes app",
+      "sourcePreview": "Lists, forms and data",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:00Z"
+      "updatedAt": "2026-12-22T11:26:33Z"
     }
   }
 }

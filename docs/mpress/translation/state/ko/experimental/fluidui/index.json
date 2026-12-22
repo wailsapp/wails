@@ -8,15 +8,15 @@
   "segments": {
     "a0001-alt-01": {
       "sourceHash": "9e41fbe6e630e3fde73879f0df494f760ef2d80f7d6bd3ff3d38e13ca0585fcc",
-      "targetHash": "0d764bc7e501b072c1d948407c2851cb6a01bdebbe56a7a44c7e9072a76cba50",
-      "machineHash": "0d764bc7e501b072c1d948407c2851cb6a01bdebbe56a7a44c7e9072a76cba50",
-      "machineText": "FluidUI로 그린 영업 대시보드의 어두운 테마 화면: 통계 타일, 꺾은선형 차트, 도넛형 차트, 막대형 차트, 최근 주문 표",
+      "targetHash": "98970f05e40dedf1f1ec44a47a3c8cb8101b2ee8981ede3cea7d684c1419ff33",
+      "machineHash": "98970f05e40dedf1f1ec44a47a3c8cb8101b2ee8981ede3cea7d684c1419ff33",
+      "machineText": "FluidUI로 그린 어두운 테마의 영업 대시보드: 통계 타일, 꺾은선형 차트, 도넛형 차트, 막대형 차트, 최근 주문 표",
       "status": "machine-translated",
       "sourcePreview": "A sales dashboard drawn by FluidUI: stat tiles, a line chart, a donut chart, a bar chart and a table…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "a0002-title-01": {
       "sourceHash": "3dc9f569422dcfdadcb2c33f3eb2ee6fcebc8ba679bd63e690f9ddd0ff7c24be",
@@ -28,465 +28,213 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "a0006-alt-01": {
+    "a0003-alt-01": {
       "sourceHash": "85ea284f61e5fc09458ec3524c80826c0461f54b1e83fbf4c78c282f528c086b",
-      "targetHash": "7a35c11b697aa97e8efebcde53d798cb59b460d4e27c6566fe67974936adb893",
-      "machineHash": "7a35c11b697aa97e8efebcde53d798cb59b460d4e27c6566fe67974936adb893",
-      "machineText": "사용자가 누구인지 묻는 제목, 이름 필드, 인사하기 버튼으로 구성된 스타터 애플리케이션",
+      "targetHash": "01784cc5d085152e9be004adebe6ca2099ec128659838fa1b545b3c90c530f0f",
+      "machineHash": "01784cc5d085152e9be004adebe6ca2099ec128659838fa1b545b3c90c530f0f",
+      "machineText": "사용자가 누구인지 묻는 제목, 이름 필드, 인사하기 버튼으로 구성된 시작 애플리케이션",
       "status": "machine-translated",
       "sourcePreview": "The starter application: a heading that asks who you are, a name field and a Greet button",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0001-text-01": {
-      "sourceHash": "a43a0456bca2105c1ab1a851291597a673520d81bb2c3c34cafc576b2dc80c6b",
-      "targetHash": "df7c55c736f82d1823bb5defc65890f659f1b85cdfab5c02ad3bd997212c77b5",
-      "machineHash": "df7c55c736f82d1823bb5defc65890f659f1b85cdfab5c02ad3bd997212c77b5",
-      "machineText": "*GPU로 그린 `demo-dashboard` 예제입니다. `wails3 init -n dashboard -t demo-dashboard`를 사용하면 직접 만들 수 있습니다.*",
+      "sourceHash": "41e281bbcf67a938a5e6074222dfabf748b17805281c904bd209bd8bbe2dffc9",
+      "targetHash": "30fcce9d1a1ae7d01a65655881873efff861fcf0f0cb476b4392846ad5e7a8b3",
+      "machineHash": "30fcce9d1a1ae7d01a65655881873efff861fcf0f0cb476b4392846ad5e7a8b3",
+      "machineText": "*GPU로 그린 `demo-dashboard` 예제입니다.*",
       "status": "machine-translated",
-      "sourcePreview": "*The `demo-dashboard` example, drawn on the GPU. `wails3 init -n dashboard -t demo-dashboard` makes …",
+      "sourcePreview": "*The `demo-dashboard` example, drawn on the GPU.*",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0002-text-01": {
       "sourceHash": "a190dd6e15181b517e55d6cd2ddd119117b373a4213878df1dc85fd8a1d7e218",
-      "targetHash": "e7c2c183e64fa6bd65094f159f296af25465b4949f3e8357122e0a80f35483d3",
-      "machineHash": "e7c2c183e64fa6bd65094f159f296af25465b4949f3e8357122e0a80f35483d3",
-      "machineText": "FluidUI는 선택해서 사용하는 실험적 기능입니다. [활성화](#turn-it-on)하기 전까지 꺼져 있으며, 릴리스 간에 API와 파일 형식이 변경될 수 있습니다.",
+      "targetHash": "5a64058677ae1bd0a2541996bf66eb66e89693ede3997703e5cb5f2af04db2ca",
+      "machineHash": "5a64058677ae1bd0a2541996bf66eb66e89693ede3997703e5cb5f2af04db2ca",
+      "machineText": "FluidUI는 선택적으로 활성화하는 실험적 기능입니다. [활성화](#turn-it-on)하기 전까지는 꺼져 있으며, 릴리스 간에 API와 파일 형식이 변경될 수 있습니다.",
       "status": "machine-translated",
       "sourcePreview": "FluidUI is an opt-in experiment. It is off until you [turn it on](#turn-it-on), and its APIs and fil…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0003-text-01": {
-      "sourceHash": "25c3cab277ebdab707687273f56e2db19b1504b7b3ef1d72b3da96e12299d4c1",
-      "targetHash": "bcd8825095594c4b5ee0c0839cbe37e3700f28821fd9a5f4a589b7f1bed944c2",
-      "machineHash": "bcd8825095594c4b5ee0c0839cbe37e3700f28821fd9a5f4a589b7f1bed944c2",
-      "machineText": "FluidUI를 사용하면 웹 프런트엔드 없이 Go로 네이티브 데스크톱 애플리케이션을 빌드할 수 있습니다. 하나의 Go 파일에 전체 인터페이스를 직접 작성하면 GPU가 이를 그립니다. AI 에이전트도 같은 작업을 하고 자신이 만든 결과를 볼 수 있습니다.",
+      "sourceHash": "4e26e0a1d89eb36347ca6b983d00f2ebd153fd6a85453c0a0e022cf091f86ea6",
+      "targetHash": "3c8f7071e491cf191e8c5a79dcbb02783dfdc1fb1075a8c16ae7ded141a03d2c",
+      "machineHash": "3c8f7071e491cf191e8c5a79dcbb02783dfdc1fb1075a8c16ae7ded141a03d2c",
+      "machineText": "FluidUI는 Go로 사용자 인터페이스를 구축하는 툴킷입니다. Go 함수로 창을 정의하면 FluidUI가 GPU에서 창을 그립니다. HTML도, JavaScript도, 웹 뷰도 사용하지 않습니다.",
       "status": "machine-translated",
-      "sourcePreview": "FluidUI lets you build a native desktop application in Go with no web frontend. You write the whole …",
+      "sourcePreview": "FluidUI is a toolkit for building user interfaces in Go. You describe the window with Go functions, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0004-text-01": {
-      "sourceHash": "3d3ab89711e0d6c9af58f962b10f8c7c3f7701881180a56a9aec1533c9be76ae",
-      "targetHash": "bb18d92576caa715828215924d2f52b24b1c033ae398e128b47e97a327928aee",
-      "machineHash": "bb18d92576caa715828215924d2f52b24b1c033ae398e128b47e97a327928aee",
-      "machineText": "**이 가이드는 약 15분이 소요됩니다.** 툴킷을 설치하고, 애플리케이션을 만들고, 코드를 한 줄씩 살펴보고, 하나의 파일에 메모 앱을 작성하고, 모양을 바꾸고, 에이전트가 앱을 볼 수 있게 한 다음 빌드합니다. 일반 파일에 같은 위젯을 기술하는 Views와 이를 위한 비주얼 편집기인 [Constructor](/experimental/constructor/)는 선택 사항이며 별도의 페이지에서 설명합니다.",
+      "sourceHash": "14846f4fe746b6ca31e7331c707018b7395736eb527f3e257b2ffe0b22f3eb43",
+      "targetHash": "9ebc944366e0e5fc0ba31921cd817fa4ec296fc214f83ef4474c6f59f80fcc23",
+      "machineHash": "9ebc944366e0e5fc0ba31921cd817fa4ec296fc214f83ef4474c6f59f80fcc23",
+      "machineText": "FluidUI는 Wails v3의 일부입니다. FluidUI 창은 Wails 창이므로 메뉴, 대화 상자, 시스템 트레이, 이벤트 및 서비스가 다른 Wails 애플리케이션과 동일하게 작동합니다. 애플리케이션 전체를 Go로 작성하려는 경우 사용하세요.",
       "status": "machine-translated",
-      "sourcePreview": "**This guide takes about 15 minutes.** You will install the toolkit, create an application, read its…",
+      "sourcePreview": "It is part of Wails v3. A FluidUI window is a Wails window, so menus, dialogs, the system tray, even…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0005-heading-01": {
-      "sourceHash": "e0cdd07f6a270b8269217510822daa4ace573309134278f75f5e16ed59a3583b",
-      "targetHash": "e674f555639687ca0b8f9bff4e2f72e7caad4629a17e661a5e5d739032418939",
-      "machineHash": "e674f555639687ca0b8f9bff4e2f72e7caad4629a17e661a5e5d739032418939",
-      "machineText": "요구 사항",
+      "sourceHash": "73c0b5058d9e6197985b26be0978eccc43e877ed3808ec256217170e82fc8858",
+      "targetHash": "48eafede3d52dbf57744e6fd3924e3e54e817277fd4fc724cc6d5ed92b3d173d",
+      "machineHash": "48eafede3d52dbf57744e6fd3924e3e54e817277fd4fc724cc6d5ed92b3d173d",
+      "machineText": "작은 프로그램",
       "status": "machine-translated",
-      "sourcePreview": "Requirements",
+      "sourcePreview": "A small program",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0006-text-01": {
-      "sourceHash": "d16dca14f2336186e8b342b4509a60a375b717f2bb5830eec0499d0ee441d0ac",
-      "targetHash": "bfc23daaf5a7a9fc0f9c7495cfccb5e54556851581b9ea4c6ffa8744fad0c55c",
-      "machineHash": "bfc23daaf5a7a9fc0f9c7495cfccb5e54556851581b9ea4c6ffa8744fad0c55c",
-      "machineText": "[Go 1.26](https://go.dev/dl/) 이상과 Git이 필요합니다. Go는 필요한 최신 툴체인을 자체적으로 다운로드합니다. 패치된 Ebitengine인 렌더러와 텍스트 셰이퍼가 툴킷에 포함되어 있으므로 그 밖에 설치하거나 준비할 것은 없습니다. Go가 없으면 `wails3`에서 이를 알리고 다운로드 위치를 안내합니다. Go를 설치하고 새 터미널을 연 다음 명령을 다시 실행하세요.",
+      "sourceHash": "c4e12955a71fdd0f22234949e990d4030514f14aa5e12c7f2be3a0654b0d6d85",
+      "targetHash": "49288c439e4496ef3b89c81133ff6ed8a4408b05b51cd943ecb9bfb25eeb845a",
+      "machineHash": "49288c439e4496ef3b89c81133ff6ed8a4408b05b51cd943ecb9bfb25eeb845a",
+      "machineText": "다음은 텍스트 한 줄과 버튼 하나가 있는 창으로 구성된 완전한 애플리케이션입니다.",
       "status": "machine-translated",
-      "sourcePreview": "You need [Go 1.26](https://go.dev/dl/) or later and Git. Go downloads any newer toolchain it needs b…",
+      "sourcePreview": "This is a complete application: a window with a line of text and a button.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0007-heading-01": {
-      "sourceHash": "5c84e6b3ce5e6519b693984228970c7659d039212615ce4e804065f933fb945a",
-      "targetHash": "8e36ac97bc69d8119bf734891418152c76dace027b19177b305da569f42047a2",
-      "machineHash": "8e36ac97bc69d8119bf734891418152c76dace027b19177b305da569f42047a2",
-      "machineText": "시스템 요구 사항",
+    "b0007-text-01": {
+      "sourceHash": "492d0fb5e37db3b15ffe6e807cd0db4b00d5993c56e5b7097e473ccebb8a0bd4",
+      "targetHash": "bb4c6ab16e70a9d2cc550922240852141e320e3e3e2b18b0081ed9fe83474f12",
+      "machineHash": "bb4c6ab16e70a9d2cc550922240852141e320e3e3e2b18b0081ed9fe83474f12",
+      "machineText": "`greeting`은 창이 따르는 값인 `Property`입니다. 버튼을 누르면 속성이 변경되고 그에 따라 텍스트도 변경됩니다.",
       "status": "machine-translated",
-      "sourcePreview": "System requirements",
+      "sourcePreview": "`greeting` is a `Property`: a value the window follows. Press the button, the property changes, and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0008-text-01": {
-      "sourceHash": "08cd7091bb3105fe79764cde563044870360e201cdd520284111bfb34642bd16",
-      "targetHash": "34aba801593529e1d7221da883ea0e2831b0fd60cfc00bd6842b95704d3271c9",
-      "machineHash": "34aba801593529e1d7221da883ea0e2831b0fd60cfc00bd6842b95704d3271c9",
-      "machineText": "시스템에 추가로 필요한 항목은 다음과 같습니다.",
+    "b0008-heading-01": {
+      "sourceHash": "41a1acbef29623685b95a7897210d52f3fa609998ccc95c68f266c423277c9e2",
+      "targetHash": "aaac8b3a54648762b19e8f584e79c237b60c928ef9f9eac25f8bd1909fc36759",
+      "machineHash": "aaac8b3a54648762b19e8f584e79c237b60c928ef9f9eac25f8bd1909fc36759",
+      "machineText": "제공되는 기능",
       "status": "machine-translated",
-      "sourcePreview": "What else your system needs:",
+      "sourcePreview": "What you get",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0009-text-01": {
-      "sourceHash": "1c96c2c52c3da9e792ec417c0196b1e54c2af72a83396fca33fe56373147cdb5",
-      "targetHash": "b480f4496b37b08c5e7cc52fbd072c97d3766aefef800c4dbf6978cc6a646402",
-      "machineHash": "b480f4496b37b08c5e7cc52fbd072c97d3766aefef800c4dbf6978cc6a646402",
-      "machineText": "Xcode Command Line Tools:",
+      "sourceHash": "2ec4e5570a68b9f58dcc3b7e749d043d6ffda5155dfaa99656b70625d50f3faa",
+      "targetHash": "bc6dfcd99455a638181944fc6cd4190fff0001bb2102ab9772a1aa252cfed9b2",
+      "machineHash": "bc6dfcd99455a638181944fc6cd4190fff0001bb2102ab9772a1aa252cfed9b2",
+      "machineText": "**컴포넌트:** 버튼, 필드, 표, 목록, 차트, 대화 상자 등 다양한 컴포넌트를 제공합니다. [컴포넌트 갤러리](/experimental/fluidui/components/)를 참조하세요.",
       "status": "machine-translated",
-      "sourcePreview": "The Xcode Command Line Tools:",
+      "sourcePreview": "**Components:** buttons, fields, tables, lists, charts, dialogs and many more. See the [component ga…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0010-text-01": {
-      "sourceHash": "8cf4b29a90bee6cac6450f0b92f29e4963cb7066efceb392be5adf95fe28a2a8",
-      "targetHash": "d4795addca4c7e152b1b8e7c67d9ea3dbdd833a1f0d251b7fdbaa5d06f9df7fc",
-      "machineHash": "d4795addca4c7e152b1b8e7c67d9ea3dbdd833a1f0d251b7fdbaa5d06f9df7fc",
-      "machineText": "추가로 필요한 것이 없습니다. C 컴파일러도 필요하지 않습니다.",
+      "sourceHash": "c8c1437e0764784e375f0432dd485fce5d76dddf8fe33f00bb1fe2563215c381",
+      "targetHash": "10401a7af5fb6b25ca8aa9643e45d610cf3732b9a36721d8de2a18609febd459",
+      "machineHash": "10401a7af5fb6b25ca8aa9643e45d610cf3732b9a36721d8de2a18609febd459",
+      "machineText": "**테마:** 각각 밝은 모드와 어두운 모드를 지원하는 두 가지 디자인과 사용자 지정 색상을 제공합니다.",
       "status": "machine-translated",
-      "sourcePreview": "Nothing else. No C compiler.",
+      "sourcePreview": "**Themes:** two looks, each light and dark, and your own colours.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0011-text-01": {
-      "sourceHash": "9f657f377511758378bd26cb80a865383c64ac2cbc4bdaa6978e013aa906eef9",
-      "targetHash": "17dcc8a5164198e2f77a14260250193e87e8c813e5e399b3ebf7f1a404cab768",
-      "machineHash": "17dcc8a5164198e2f77a14260250193e87e8c813e5e399b3ebf7f1a404cab768",
-      "machineText": "C 컴파일러, `pkg-config`, GTK 4 및 WebKitGTK 6.0 개발 패키지가 필요합니다. Ubuntu 또는 Debian에서는 다음과 같이 설치합니다.",
+      "sourceHash": "bd4f16e2ae9074b783116e7230e2d936291c2d832f4cf2c6f97acc8df7705af7",
+      "targetHash": "762454c42096457779b53b5940099ff396adc72d32b241f41a836606b169d456",
+      "machineHash": "762454c42096457779b53b5940099ff396adc72d32b241f41a836606b169d456",
+      "machineText": "**모션:** 모든 요소에 등장, 퇴장, 전환 및 모핑 효과를 적용할 수 있습니다.",
       "status": "machine-translated",
-      "sourcePreview": "A C compiler, `pkg-config`, and the GTK 4 and WebKitGTK 6.0 development packages. On Ubuntu or Debia…",
+      "sourcePreview": "**Motion:** entrances, exits, transitions and morphs on any element.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0012-text-01": {
-      "sourceHash": "9d0518548975c978a6077846d060bd6849d583fb420b2711575400b4081aef6a",
-      "targetHash": "9d13cf1cfd8cb46937fdb81bedd74eb3f55b4d9d41a33764d39621c88a081ace",
-      "machineHash": "9d13cf1cfd8cb46937fdb81bedd74eb3f55b4d9d41a33764d39621c88a081ace",
-      "machineText": "`wails3 doctor`에서 사용 중인 배포판에 필요한 패키지를 확인할 수 있습니다.",
+      "sourceHash": "44cd2ca3159d6983303e042562e17c7d1dab1b0a5da4426e3fd90dd6147ba781",
+      "targetHash": "92500d04f4e86140eda07a6cdd109fc1f1d601e1fd7db1dbd394b7cb9b5a051f",
+      "machineHash": "92500d04f4e86140eda07a6cdd109fc1f1d601e1fd7db1dbd394b7cb9b5a051f",
+      "machineText": "**Constructor:** 뷰 파일로 작성된 화면을 위한 선택적 [비주얼 편집기](/experimental/constructor/)입니다.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 doctor` lists them for your distribution.",
+      "sourcePreview": "**Constructor:** an optional [visual editor](/experimental/constructor/) for screens written as view…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0013-text-01": {
-      "sourceHash": "972ccbcf09b137be9f170588c50e82707b0f8b179e45ded3a884701fee80c9b3",
-      "targetHash": "25a64af702a047b65a340d22ce23de68d961681263aefb8086dc41fb83080f25",
-      "machineHash": "25a64af702a047b65a340d22ce23de68d961681263aefb8086dc41fb83080f25",
-      "machineText": "GPU 창에는 GTK 4이 필요하므로 `wails3`는 이러한 프로젝트에서 `-tags gtk3`를 거부합니다.",
+      "sourceHash": "461d7d29b7a50d7289b07192fc1bc9c7707519dc7fca55238d532d7dcd9d7e6d",
+      "targetHash": "854128384fdbfc73ca34b95705b76910f283709279fb09ec8aa728e676548907",
+      "machineHash": "854128384fdbfc73ca34b95705b76910f283709279fb09ec8aa728e676548907",
+      "machineText": "**에이전트:** AI 에이전트가 애플리케이션의 스크린샷을 찍고 개발 중에 애플리케이션을 사용할 수 있습니다.",
       "status": "machine-translated",
-      "sourcePreview": "GPU windows need GTK 4, so `wails3` refuses `-tags gtk3` on these projects.",
+      "sourcePreview": "**Agents:** an AI agent can take a picture of your application and, while you develop it, use it.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "b0014-text-01": {
-      "sourceHash": "00e814bd43c8ffd863ff4c0b14e4167b2ad8ac8cc09ba0d06273b7a8b956d5c1",
-      "targetHash": "9555fe6018bcffd7522f44d56dd69164a70ae28212a6bbdf0af8afdb12212f50",
-      "machineHash": "9555fe6018bcffd7522f44d56dd69164a70ae28212a6bbdf0af8afdb12212f50",
-      "machineText": "`wails3 build`, `wails3 dev` 및 Constructor는 웹 프로젝트와 마찬가지로 macOS와 Linux에서는 cgo를 사용하고 Windows에서는 cgo 없이 프로젝트를 빌드합니다. 다른 시스템용 빌드는 웹 프로젝트와 같은 방식으로 작동합니다. macOS 또는 Linux에서는 Docker나 Podman을 사용하며, 컨테이너가 Windows에서 실행되지 않으므로 Windows에서는 Windows용으로만 빌드할 수 있습니다. Constructor의 **도구** 탭에 누락된 항목이 표시됩니다.",
+      "sourceHash": "7c386eb038fdcf349da42a54021ea258aee72488628accde66d616549920dad3",
+      "targetHash": "48d827698df3eb5ca9427c3c315547835ea62e47b5d491c3fb4633e18bbe28f2",
+      "machineHash": "48d827698df3eb5ca9427c3c315547835ea62e47b5d491c3fb4633e18bbe28f2",
+      "machineText": "FluidUI는 macOS, Windows, Linux뿐 아니라 데스크톱 지원보다 [더 최근에 추가된](/experimental/fluidui/mobile/) iOS와 Android에서도 실행됩니다.",
       "status": "machine-translated",
-      "sourcePreview": "`wails3 build`, `wails3 dev` and Constructor build your projects with cgo on macOS and Linux, as the…",
+      "sourcePreview": "FluidUI runs on macOS, Windows and Linux, and on iOS and Android, which are [newer than the desktop]…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0015-text-01": {
-      "sourceHash": "0340d860e25e148c165581309e5c7f33d88161ec25f21a2878a3ddebf6751461",
-      "targetHash": "1f8210136287599c1a6ab8202cef4547c4b3479429384964a8e34d57a14e1e3b",
-      "machineHash": "1f8210136287599c1a6ab8202cef4547c4b3479429384964a8e34d57a14e1e3b",
-      "machineText": "일반 `go build`도 사용할 수 있습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "A plain `go build` works too.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0016-text-01": {
-      "sourceHash": "96b5a6d679a3fa9e37070ef3c9f08966d37561ed47354aa7ab3d5eeecc290919",
-      "targetHash": "ba397c82194c40a01939d1aaf29735f8e30d62ce67414561cb52ac85b9dec39b",
-      "machineHash": "ba397c82194c40a01939d1aaf29735f8e30d62ce67414561cb52ac85b9dec39b",
-      "machineText": "C 컴파일러나 개발 패키지 없이 cgo를 사용하지 않고 빌드하려면 `wails.yaml`의 각 macOS 및 Linux 대상에 `CGO_ENABLED: \"0\"`을 설정하세요. 휴대전화는 항상 cgo로 빌드되므로 전체 빌드가 아닌 데스크톱 대상에 설정해야 합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "To build without cgo, with no C compiler or development packages, set `CGO_ENABLED: \"0\"` on each mac…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0017-text-01": {
-      "sourceHash": "115ffe70c009fca17345b300fade58dbdf2995c6924076bc6f5e7064ecd7732d",
-      "targetHash": "6bb28acb0011a1d41543661152b41075ac7dbe270dc08bbb9c5a07753f1751e8",
-      "machineHash": "6bb28acb0011a1d41543661152b41075ac7dbe270dc08bbb9c5a07753f1751e8",
-      "machineText": "그러면 해당 대상은 Go 전용 백엔드를 사용하므로 Windows를 포함한 다른 어떤 시스템에서도 컨테이너 없이 빌드하고 패키징할 수 있습니다. 생략한 대상은 계속 cgo를 사용합니다. cgo로 작성된 패키지를 가져오는 프로젝트는 이 방식으로 빌드할 수 없습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Those targets then use the Go-only backend, which builds and packages them from any other system wit…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0018-heading-01": {
-      "sourceHash": "578553d2af56fb1dc1a0f3926e5e00cecc1631610e1457a6ba6be385567f0e19",
-      "targetHash": "f2626872d04133af78393c21f9a778df02fae02bb04c33687d2127a6f9aa414e",
-      "machineHash": "f2626872d04133af78393c21f9a778df02fae02bb04c33687d2127a6f9aa414e",
-      "machineText": "휴대전화 및 태블릿",
-      "status": "machine-translated",
-      "sourcePreview": "Phones and tablets",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0019-text-01": {
-      "sourceHash": "7409b5ddf6dadb0cafd49cd9b70affe14d5c91b6f437583ec0022f1446e7b014",
-      "targetHash": "bcf80393cc153b3ce2fd54a5552f92e32618b92785f923ae67230129ac7ea19c",
-      "machineHash": "bcf80393cc153b3ce2fd54a5552f92e32618b92785f923ae67230129ac7ea19c",
-      "machineText": "선택 사항으로 휴대전화나 태블릿에서도 실행하려면 Mac의 Xcode 또는 Android SDK, NDK 및 JDK가 필요합니다. [휴대전화 및 태블릿](/experimental/fluidui/mobile/)을 참조하세요.",
-      "status": "machine-translated",
-      "sourcePreview": "To run on a phone or tablet as well, which is optional, you need Xcode on a Mac, or the Android SDK,…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0020-heading-01": {
-      "sourceHash": "44f74aa1ded7536925dfe59f4a2899281d68ab0cb0ee0ceba09e160e95473488",
-      "targetHash": "3558256a1f80d3b502d4ced3e472822ec375eee1175bd4232ef4c88983bd20a5",
-      "machineHash": "3558256a1f80d3b502d4ced3e472822ec375eee1175bd4232ef4c88983bd20a5",
-      "machineText": "설정 확인",
-      "status": "machine-translated",
-      "sourcePreview": "Check your setup",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0021-text-01": {
-      "sourceHash": "9efcc0ad18c44b1acaa2dae898c69114df960df99a0e364370f5d8ed557b4a3c",
-      "targetHash": "d858310d12368bd07147a15c37c7e45ec53a49b04eb7e63125d60ae5ae13a43c",
-      "machineHash": "d858310d12368bd07147a15c37c7e45ec53a49b04eb7e63125d60ae5ae13a43c",
-      "machineText": "`wails3 doctor`는 감지한 항목을 보여 줍니다. FluidUI 프로젝트 안에서 실행하면 웹 프로젝트에서만 사용하는 npm을 불필요한 항목으로 표시하고 준비 상태 판단에 포함하지 않습니다. 다른 곳에서 실행하면 npm도 요구합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`wails3 doctor` shows what it finds. Run it inside a FluidUI project and it marks npm, which only we…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0022-heading-01": {
-      "sourceHash": "cefa18fa07b703ff3ae1c9a242785716333a2a7ae97f37c98a6326038b520482",
-      "targetHash": "64a495d6db398d0b452e072b5f5b8acff078270fe823d606ff028ac012156535",
-      "machineHash": "64a495d6db398d0b452e072b5f5b8acff078270fe823d606ff028ac012156535",
-      "machineText": "GPU가 없는 머신",
-      "status": "machine-translated",
-      "sourcePreview": "Machines with no GPU",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0023-text-01": {
-      "sourceHash": "a06bbf38e63994cc251c4bc6d69582b9363ee5aae3e850fde20b62e71a334e05",
-      "targetHash": "ff63e03679bebe2fc093b3054ab624d073699f5952b228e3d1631aa69db3b60c",
-      "machineHash": "ff63e03679bebe2fc093b3054ab624d073699f5952b228e3d1631aa69db3b60c",
-      "machineText": "뷰는 GPU로 렌더링됩니다. GPU가 없는 Windows 또는 Linux 가상 머신에서는 사용하는 모든 터미널에서 다음 명령을 실행해야 합니다. 그렇지 않으면 애플리케이션이 시작되지 않고 그 이유를 알려 줍니다. macOS에는 소프트웨어 렌더러가 없으므로 GPU가 필요합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Views are drawn by the GPU. In a Windows or Linux virtual machine with no GPU, run this in every ter…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:25:09Z"
-    },
-    "b0024-text-01": {
-      "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "targetHash": "42ee2eb7f5afe16fbca5991d159713d7ae60ec9e476f715b51060fafa272f773",
-      "machineHash": "42ee2eb7f5afe16fbca5991d159713d7ae60ec9e476f715b51060fafa272f773",
-      "machineText": "PowerShell에서는 다음과 같이 실행합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "In PowerShell:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0025-text-01": {
-      "sourceHash": "3a451c5afb86e89b0700a7071528fa4830dd04946d7b64795d608a33d2d6fb22",
-      "targetHash": "bf48f3df5054ef7e0a610ac1928f0c4fa3d5019c75d0a3e0475d3f7b3e861b85",
-      "machineHash": "bf48f3df5054ef7e0a610ac1928f0c4fa3d5019c75d0a3e0475d3f7b3e861b85",
-      "machineText": "애플리케이션이 시작을 거부하면 Constructor의 Console에서 같은 전환 옵션을 버튼으로 제공하며, 데스크톱에서 시작한 빌드된 애플리케이션은 이를 대화 상자에 표시합니다. [빌드 및 패키징](/experimental/fluidui/build/)을 참조하세요.",
-      "status": "machine-translated",
-      "sourcePreview": "Constructor's Console offers the same switch as a button when your application refuses, and a built …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0026-heading-01": {
+    "b0015-heading-01": {
       "sourceHash": "e679ca0953315c3170645705ad8ba98d66bbd7c52ac755782172e75c37e2dad6",
-      "targetHash": "0b9ce0d77804bee044a821a43b5f6bf28dda7ff936a90cf7678510a524cc8a20",
-      "machineHash": "0b9ce0d77804bee044a821a43b5f6bf28dda7ff936a90cf7678510a524cc8a20",
-      "machineText": "활성화",
+      "targetHash": "342def2bf0012a316929b1c3a7101c74f747464ed05712ca381642beb20a127a",
+      "machineHash": "342def2bf0012a316929b1c3a7101c74f747464ed05712ca381642beb20a127a",
+      "machineText": "활성화하기",
       "status": "machine-translated",
       "sourcePreview": "Turn it on",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0027-text-01": {
-      "sourceHash": "fcab4ef91e6e2b76bd4cba55a5e6436de833d52c0064b1de9d32f41e016b906c",
-      "targetHash": "cf360412feb243102985c0f9db8130869b94c10c3a32185615dfb0b65b94e6aa",
-      "machineHash": "cf360412feb243102985c0f9db8130869b94c10c3a32185615dfb0b65b94e6aa",
-      "machineText": "FluidUI는 실험적 기능이므로 요청하기 전까지 `wails3`에서 비활성화된 상태로 둡니다. 일반적인 방식으로 `wails3`를 설치하세요.",
+    "b0016-text-01": {
+      "sourceHash": "61226377b12822c5002c0042db3a274c5c1dbe51b9a3bd743c392a3ef16f9a2b",
+      "targetHash": "679ed3484b01c4b66c3a02776c76d6ccd214daf661ba82cdefbd2a8fa9bdcb6f",
+      "machineHash": "679ed3484b01c4b66c3a02776c76d6ccd214daf661ba82cdefbd2a8fa9bdcb6f",
+      "machineText": "Go와 [설치](/experimental/fluidui/install/) `wails3`을 설치하세요. FluidUI 템플릿으로 프로젝트를 만들면 해당 프로젝트에서 FluidUI가 활성화되므로 별도로 설정할 항목은 없습니다. 환경 변수에 대해서는 [FluidUI 활성화하기](/experimental/fluidui/install/#turn-fluidui-on)를 참조하세요.",
       "status": "machine-translated",
-      "sourcePreview": "FluidUI is an experiment, so `wails3` leaves it off until you ask. Install `wails3` the usual way:",
+      "sourcePreview": "[Install](/experimental/fluidui/install/) Go and `wails3`. Making a project from a FluidUI template …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0028-text-01": {
-      "sourceHash": "629dc45c8a02c6bfc9d95adee10f0f84bce9437b586daad5961047033b162fec",
-      "targetHash": "5e5e3663ede1b72ca8d31b93ded7e2e1d618ba5593d7fe1cabcc1309e8eae87f",
-      "machineHash": "5e5e3663ede1b72ca8d31b93ded7e2e1d618ba5593d7fe1cabcc1309e8eae87f",
-      "machineText": "FluidUI 템플릿으로 프로젝트를 만들면 이 기능을 사용하도록 선택하게 됩니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Making a project from a FluidUI template is how you opt in:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0029-text-01": {
-      "sourceHash": "4f8a3892aa791bb0d22133e948654060b653ee8e82cb7e403f32c2ffdd91b28c",
-      "targetHash": "543a15a39a3076239c79c87f2ec6d97766bc3538b8199f4b34b121e22f66fd1d",
-      "machineHash": "543a15a39a3076239c79c87f2ec6d97766bc3538b8199f4b34b121e22f66fd1d",
-      "machineText": "프로젝트의 `wails.yaml`에는 해당 프로젝트가 FluidUI 프로젝트(`native: true`)라고 명시되어 있으므로 그 폴더에서는 추가 설정 없이 `wails3 build`, `wails3 dev`, `wails3 edit` 및 `wails3 constructor`가 작동합니다. FluidUI로 빌드한 애플리케이션은 어떤 컴퓨터에서든 별도 설정 없이 실행됩니다.",
-      "status": "machine-translated",
-      "sourcePreview": "The project's `wails.yaml` says it is a FluidUI project (`native: true`), so in that folder `wails3 …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0030-text-01": {
-      "sourceHash": "d69f37be5087d446f1443218a2832ba247e255044cd51cacce48d403e6b7f80d",
-      "targetHash": "0d496136573ae13aba2c1973bcbea33453c714e63e7a476ea54065d88256c613",
-      "machineHash": "0d496136573ae13aba2c1973bcbea33453c714e63e7a476ea54065d88256c613",
-      "machineText": "`wails3 constructor`는 어디서나 별도 설정 없이 작동합니다. `wails3 init -l`에서 FluidUI 템플릿을 보려면 `WAILS_EXP_FLUIDUI`를 설정하세요. Bash 또는 Zsh에서는 다음과 같이 설정합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "`wails3 constructor` works anywhere, with nothing to set. To see the FluidUI templates in `wails3 in…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0031-text-01": {
-      "sourceHash": "0e3cac693ee5d0ea58e3a9a6458946b50edd0b023e77c33aca6e30d105ab044c",
-      "targetHash": "fe96fa97d427d336ecab6f47188d62267ff1a4cf6b0bc20f92bf0bdd7c50d1c0",
-      "machineHash": "fe96fa97d427d336ecab6f47188d62267ff1a4cf6b0bc20f92bf0bdd7c50d1c0",
-      "machineText": "Windows PowerShell에서는 다음과 같이 설정합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "In PowerShell on Windows:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0032-text-01": {
-      "sourceHash": "637204b1d5720ef9445e695aff02c7ec902462abdf6012962fc4667114169f30",
-      "targetHash": "dc9f396c79e554b17a59ecfd17a64c46c39f6d06337670129492aea3ad00692a",
-      "machineHash": "dc9f396c79e554b17a59ecfd17a64c46c39f6d06337670129492aea3ad00692a",
-      "machineText": "이 값을 `0` 또는 `false`로 설정하면 프로젝트뿐 아니라 `wails3 mcp`에서도 FluidUI가 비활성화됩니다.\n단, `wails3 constructor`은 예외로 항상 FluidUI를 활성화합니다. FluidUI 프로젝트가 아니고 이 설정도 없다면 기존 프로젝트나 작업 흐름은 전혀 달라지지 않습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Setting it to `0` or `false` turns FluidUI off, in projects and for `wails3 mcp` too. `wails3 constr…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T10:33:58Z"
-    },
-    "b0033-text-01": {
-      "sourceHash": "7cfdbb8a4d94af593f610e5cbbde691736bdc6b4063d4bfc631171725d55d3e3",
-      "targetHash": "f6f1803449fb0f025c8284e20cfc3d1a591c0bbf4658a474ad852362ca182bdf",
-      "machineHash": "f6f1803449fb0f025c8284e20cfc3d1a591c0bbf4658a474ad852362ca182bdf",
-      "machineText": "FluidUI 프로젝트는 동일한 선택형 빌드 시스템인 [Wake](/experimental/yaml-builds/)로 빌드되며, `wails3`가 이를 자동으로 활성화합니다. `WAILS_EXP_USE_WAKE`를 직접 설정하지 마세요.",
-      "status": "machine-translated",
-      "sourcePreview": "FluidUI projects build with [Wake](/experimental/yaml-builds/), the same opt-in build system, and `w…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0034-heading-01": {
-      "sourceHash": "fabe999f4dc730b1da548653952a19a05172b81cfd130e297cf1587181efb469",
-      "targetHash": "873557ab7af9d0d7ee88bdd1703634febb1aadf8de7b29f12b880b2ce49ede2d",
-      "machineHash": "873557ab7af9d0d7ee88bdd1703634febb1aadf8de7b29f12b880b2ce49ede2d",
-      "machineText": "PATH 확인",
-      "status": "machine-translated",
-      "sourcePreview": "Check your PATH",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0035-text-01": {
-      "sourceHash": "d3e59df3d939d87ddf9121d111a73a2bf25d9ed43534ad4b121670455a6cb2aa",
-      "targetHash": "376d8c6ecb04a37f4b31953aa8844f55d0227bf81a012b711e93402630e234ef",
-      "machineHash": "376d8c6ecb04a37f4b31953aa8844f55d0227bf81a012b711e93402630e234ef",
-      "machineText": "Wails가 이미 설치되어 있다면 어떤 `wails3`가 실행되는지 확인하세요. `PATH`에서 앞에 있는 이전 버전은 `constructor` 또는 `edit`를 인식하지 못하며 이를 알리지도 않습니다. 아무 문제가 없는 것처럼 도움말을 출력하고 종료합니다. Go의 bin 폴더를 맨 앞에 두고 다음과 같이 확인하세요.",
-      "status": "machine-translated",
-      "sourcePreview": "If Wails is already installed, check which `wails3` runs. An older one earlier on your `PATH` does n…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0036-text-01": {
-      "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "targetHash": "42ee2eb7f5afe16fbca5991d159713d7ae60ec9e476f715b51060fafa272f773",
-      "machineHash": "42ee2eb7f5afe16fbca5991d159713d7ae60ec9e476f715b51060fafa272f773",
-      "machineText": "PowerShell에서는 다음과 같이 실행합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "In PowerShell:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0037-text-01": {
-      "sourceHash": "d7581253a3d0234a8283a05e6e8659cd31b93c2792afca449322f0c0aba86033",
-      "targetHash": "cd66fb7248da6cb19f9a3a050c2e1330c8f6189a20ab77093f71d0e7b966a99f",
-      "machineHash": "cd66fb7248da6cb19f9a3a050c2e1330c8f6189a20ab77093f71d0e7b966a99f",
-      "machineText": "`wails3`를 찾을 수 없거나 방금 설치한 버전이 아니라면 `PATH` 줄이 이 터미널에 적용되지 않은 것입니다. `which -a wails3`(PowerShell에서는 `where.exe wails3`)는 모든 사본을 시도되는 순서대로 나열합니다.",
-      "status": "machine-translated",
-      "sourcePreview": "If `wails3` is not found, or is not the one you just installed, the `PATH` line did not apply to thi…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0038-heading-01": {
+    "b0017-heading-01": {
       "sourceHash": "3ed4f68a80b5740b19d98d1ff12c621942de43ded9ef80af0f2a5919b8da08a4",
       "targetHash": "051a40972d7a0b9636d9abc1cd6035fa319177c5c8fae2cde32c5ee962557140",
       "machineHash": "051a40972d7a0b9636d9abc1cd6035fa319177c5c8fae2cde32c5ee962557140",
@@ -496,69 +244,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0039-text-01": {
-      "sourceHash": "226a8b932f9692a85120acc3f930a0ee669657c365751e0815b7cd984a346a34",
-      "targetHash": "629c27f755acb056e484f5f8016c59895bcdbbc7bf3a1a18a76b35a108c5b246",
-      "machineHash": "629c27f755acb056e484f5f8016c59895bcdbbc7bf3a1a18a76b35a108c5b246",
-      "machineText": "프로젝트를 만드세요.",
+    "b0018-text-01": {
+      "sourceHash": "1d50010992edbee5a6f32d27e3910947cb33e470894f5d2530afabd6f9f67756",
+      "targetHash": "a10c97f69bbefcfdd5bf5c18b8bf697dafa0ba2e46d80a54e3dbcec60fcf4cee",
+      "machineHash": "a10c97f69bbefcfdd5bf5c18b8bf697dafa0ba2e46d80a54e3dbcec60fcf4cee",
+      "machineText": "처음 실행할 때는 Go 모듈을 확인하고 툴킷을 컴파일하므로 1~2분 정도 걸립니다. 그런 다음 창이 열리고 사용자가 누구인지 묻습니다. 이름을 입력하고 **인사하기**를 누르세요.",
       "status": "machine-translated",
-      "sourcePreview": "Make a project:",
+      "sourcePreview": "The first time, this resolves the Go modules and compiles the toolkit, so it takes a minute or two. …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0040-heading-01": {
-      "sourceHash": "5d875e27399328ef69797ca7ae155a27079bb41acda28e8f4979ce1823cf1366",
-      "targetHash": "037f807be04448b3ed616580ace8c2c280a843b46f5d1d8abe1768708f9cb348",
-      "machineHash": "037f807be04448b3ed616580ace8c2c280a843b46f5d1d8abe1768708f9cb348",
-      "machineText": "첫 실행",
+    "b0019-text-01": {
+      "sourceHash": "3564aa8177546e0d2e57a9ba0174a5853e5db270b6c1fe52deffdbd634d5ee2f",
+      "targetHash": "4c66c8a11b4cd7da61b97c2216ed428c76afdf4ae6a876810075be7caca2d966",
+      "machineHash": "4c66c8a11b4cd7da61b97c2216ed428c76afdf4ae6a876810075be7caca2d966",
+      "machineText": "프로젝트에는 다음 파일이 있습니다.",
       "status": "machine-translated",
-      "sourcePreview": "The first run",
+      "sourcePreview": "The project has these files:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0041-text-01": {
-      "sourceHash": "d8c3e5af5e77d1f38df70671dd73269e6c55148e85a63ecdbc06786bf84e6c67",
-      "targetHash": "b771ccc475495fcba469350d3cedcfe8865fb9c7c462272d1c666b7cc66768db",
-      "machineHash": "b771ccc475495fcba469350d3cedcfe8865fb9c7c462272d1c666b7cc66768db",
-      "machineText": "처음에는 `wails3 init`가 Go 모듈을 확인하고 첫 빌드에서 툴킷을 컴파일하므로 1~2분 정도 걸립니다. 그런 다음 창이 열리고 사용자가 누구인지 묻습니다. 이름을 입력하고 **인사하기**를 누르세요. 다음 페이지에서도 사용할 수 있도록 계속 실행해 두세요.",
-      "status": "machine-translated",
-      "sourcePreview": "The first time, `wails3 init` resolves the Go modules, and the first build compiles the toolkit, so …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0042-heading-01": {
-      "sourceHash": "2a3d9a240c9206964ee7237a1d99fda05ed501a485262e18f33c446c9f735d1c",
-      "targetHash": "955c670d775d97a549c0cf6b7b6292393e26eebcd23cd17c70ce14f8ab9ab015",
-      "machineHash": "955c670d775d97a549c0cf6b7b6292393e26eebcd23cd17c70ce14f8ab9ab015",
-      "machineText": "프로젝트 파일",
-      "status": "machine-translated",
-      "sourcePreview": "Project files",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0043-text-01": {
-      "sourceHash": "03f69c8e1dd6962eac4cf798b60a11cf5868b514b6bd163cfeaac7cb6211f94b",
-      "targetHash": "303d46d8ed759af5e20d3d6749ecc01faea76ceda3b5799fda0dd26ecf37e6c9",
-      "machineHash": "303d46d8ed759af5e20d3d6749ecc01faea76ceda3b5799fda0dd26ecf37e6c9",
-      "machineText": "작업할 파일은 다음과 같습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "These are the files you will work with:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0044-cell-01": {
+    "b0020-cell-01": {
       "sourceHash": "50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e",
       "targetHash": "0c8354d0e51a08b2736d7f2f10f61d6badc76252de2609d2c7df9b8d85670187",
       "machineHash": "0c8354d0e51a08b2736d7f2f10f61d6badc76252de2609d2c7df9b8d85670187",
@@ -568,9 +280,9 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0045-cell-01": {
+    "b0021-cell-01": {
       "sourceHash": "1f36becc3aa7c8a8893bc0688d52b8bef91dae5528528706003bc4f45e409f96",
       "targetHash": "8c3f651d3083e63da64415c1d9ad8198bcaabfcdceeab546f4fa261e557b70d8",
       "machineHash": "8c3f651d3083e63da64415c1d9ad8198bcaabfcdceeab546f4fa261e557b70d8",
@@ -580,15 +292,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0046-cell-01": {
+    "b0022-cell-01": {
       "sourceHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
       "targetHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
-      "status": "protected",
-      "sourcePreview": "`main.go`"
+      "machineHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "machineText": "`main.go`",
+      "status": "machine-translated",
+      "sourcePreview": "`main.go`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0047-cell-01": {
+    "b0023-cell-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",
       "targetHash": "31e7e400122579c1a90f432c02ebcda8cb89f5fd388cb041f2df97ce131a67c9",
       "machineHash": "31e7e400122579c1a90f432c02ebcda8cb89f5fd388cb041f2df97ce131a67c9",
@@ -598,15 +316,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0048-cell-01": {
+    "b0024-cell-01": {
       "sourceHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
       "targetHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
-      "status": "protected",
-      "sourcePreview": "`AGENTS.md`"
+      "machineHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "machineText": "`AGENTS.md`",
+      "status": "machine-translated",
+      "sourcePreview": "`AGENTS.md`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0049-cell-01": {
+    "b0025-cell-01": {
       "sourceHash": "8fbc4a04607c7b40ee5f593604cae8685c4cccfd59e6782b867162529203ba2f",
       "targetHash": "40be3ad87a694dc78fb03ef0157c5bc235b0c2b78a238a93d2ee017b34f8cf7e",
       "machineHash": "40be3ad87a694dc78fb03ef0157c5bc235b0c2b78a238a93d2ee017b34f8cf7e",
@@ -616,243 +340,117 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0050-cell-01": {
+    "b0026-cell-01": {
       "sourceHash": "0722fa122524c0ffaf4f93947f5807fcdcbb6b7df75006c210a900ec3115512d",
       "targetHash": "0722fa122524c0ffaf4f93947f5807fcdcbb6b7df75006c210a900ec3115512d",
-      "status": "protected",
-      "sourcePreview": "`wails.yaml`, `build/`"
+      "machineHash": "0722fa122524c0ffaf4f93947f5807fcdcbb6b7df75006c210a900ec3115512d",
+      "machineText": "`wails.yaml`, `build/`",
+      "status": "machine-translated",
+      "sourcePreview": "`wails.yaml`, `build/`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0051-cell-01": {
+    "b0027-cell-01": {
       "sourceHash": "a390d36512ddb112bec227a22ab437201d5f4874c92f4d53a25fbb1ab934edeb",
-      "targetHash": "8ae90dc59e646527ffc3e92c7f8f45b4fc0f4a0e34313a2206961b59d917c435",
-      "machineHash": "8ae90dc59e646527ffc3e92c7f8f45b4fc0f4a0e34313a2206961b59d917c435",
-      "machineText": "빌드 및 패키징 방식과 사용하는 이미지",
+      "targetHash": "1892dccefcc07a2de5074c5543090fed85fac8c75597cdf711e152cf2bcdd37d",
+      "machineHash": "1892dccefcc07a2de5074c5543090fed85fac8c75597cdf711e152cf2bcdd37d",
+      "machineText": "빌드 및 패키징 방법과 사용하는 이미지",
       "status": "machine-translated",
       "sourcePreview": "How it builds and packages, and the pictures it uses",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0052-heading-01": {
-      "sourceHash": "90d8a75465529c792ac3116a6f03a02814ea851f2cbb451f6011609e55e4d2cb",
-      "targetHash": "3cde90509357bc1d8289d94b0617a6754a4811c65700e30f572724d172a5706d",
-      "machineHash": "3cde90509357bc1d8289d94b0617a6754a4811c65700e30f572724d172a5706d",
-      "machineText": "프로젝트 옵션",
+    "b0028-text-01": {
+      "sourceHash": "22c0c39ba3d816d6b1d309c8d0c01dd31b28cb2b13208c43768a9ad7ff84d7fa",
+      "targetHash": "45c08abeacc361a33d470232ca3e76bbee8bae1960d327bd5fcae49034b202c9",
+      "machineHash": "45c08abeacc361a33d470232ca3e76bbee8bae1960d327bd5fcae49034b202c9",
+      "machineText": "Git 저장소와 첫 번째 커밋도 생성됩니다. 이를 제외하려면 `--no-git`을 추가하고, 다른 디자인으로 시작하려면 `--look australis`을 추가하세요.",
       "status": "machine-translated",
-      "sourcePreview": "Project options",
+      "sourcePreview": "It also has a Git repository and a first commit. Add `--no-git` to leave that out, or `--look austra…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0053-text-01": {
-      "sourceHash": "ca2c325c67f7a3176d8a2b1164a90939f6f05c00d78161e88de8683fef86b256",
-      "targetHash": "8aeda3293fad354af271590258361a36a35bdda511bf116594b6fd62fcd2cb27",
-      "machineHash": "8aeda3293fad354af271590258361a36a35bdda511bf116594b6fd62fcd2cb27",
-      "machineText": "프로젝트에는 Git 저장소와 첫 번째 커밋이 포함됩니다. 이를 제외하려면 `--no-git`를 추가하고, 다른 모양으로 시작하려면 `--look australis`를 추가하세요. 나머지는 `wails3 init -l`에서 확인할 수 있습니다. `-t`가 없으면 `wails3 init`는 일반적인 Wails 웹 프런트엔드 또는 Wails 기본값에 저장한 템플릿을 만듭니다.",
-      "status": "machine-translated",
-      "sourcePreview": "The project has a Git repository and a first commit. Add `--no-git` to leave that out, and `--look a…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0054-heading-01": {
+    "b0029-heading-01": {
       "sourceHash": "e06dac2d81b6c9ae64fa81c534dbae39641f1e094b3e315dc272491137ee5a36",
-      "targetHash": "ee133e2db3b9ca72d55ec031e7d91bdb11aaed5be0e4d1fd5779d0dfce76537b",
-      "machineHash": "ee133e2db3b9ca72d55ec031e7d91bdb11aaed5be0e4d1fd5779d0dfce76537b",
-      "machineText": "레이아웃으로 시작하기",
+      "targetHash": "8166fbe5591b03b4b3023e672310da6f92e46c3340c230772c81f22de33437a1",
+      "machineHash": "8166fbe5591b03b4b3023e672310da6f92e46c3340c230772c81f22de33437a1",
+      "machineText": "레이아웃에서 시작하기",
       "status": "machine-translated",
       "sourcePreview": "Start from a layout",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0055-text-01": {
-      "sourceHash": "a5bec1916ea01e0316e5146a5ee24714b962e4afd998a392392cbc5e715ef033",
-      "targetHash": "1f9f502fe589dfefc63a798d10ef9c7b96ef0a30ddf4d0e726fdcb342ab92ac0",
-      "machineHash": "1f9f502fe589dfefc63a798d10ef9c7b96ef0a30ddf4d0e726fdcb342ab92ac0",
-      "machineText": "이 템플릿들도 `main.go`이며, 각각 공통적인 형태의 애플리케이션이 이미 배치되어 있어 내용을 채워 넣기만 하면 됩니다. 다음 `wails3 init -n hello -t fluid-sidebar` 예시처럼 `fluid-starter` 대신 템플릿을 사용하세요:",
+    "b0030-text-01": {
+      "sourceHash": "33829f522fafd988ce7bc09aa68309c9c63e5d6c9f443c932d8c0a0de66d9895",
+      "targetHash": "bfba9d297cc51928c728f5d36ed97929d589e71204eef420cfe6b2d2c129456c",
+      "machineHash": "bfba9d297cc51928c728f5d36ed97929d589e71204eef420cfe6b2d2c129456c",
+      "machineText": "사이드바, 트레이 패널, 마법사 및 기타 일반적인 형태를 갖춘 템플릿도 있습니다. [레이아웃에서 시작하기](/experimental/fluidui/reference/#start-from-a-layout)를 참조하세요.",
       "status": "machine-translated",
-      "sourcePreview": "These templates are `main.go` too, each with a common shape of application already laid out, ready t…",
+      "sourcePreview": "There are also templates with a sidebar, a tray panel, a wizard and other common shapes. See [Start …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0056-cell-01": {
-      "sourceHash": "0575f29df888a27e85b607111bd2fca420fd47432231bab2b9de8b81204ca4f2",
-      "targetHash": "203cc67e9f1085fd5bd037d66f7114e99f45e7f8bc40c69a91d209bcb09dfe05",
-      "machineHash": "203cc67e9f1085fd5bd037d66f7114e99f45e7f8bc40c69a91d209bcb09dfe05",
-      "machineText": "템플릿",
+    "b0031-heading-01": {
+      "sourceHash": "a08cf344721d119e0f757aaf54fd700580be0a6f869a17c1ab669750c1bc67d6",
+      "targetHash": "5836a03c685340bfc8f453b8f9a980a3ddd06a56ce51aad46620d7a9c8090abc",
+      "machineHash": "5836a03c685340bfc8f453b8f9a980a3ddd06a56ce51aad46620d7a9c8090abc",
+      "machineText": "시작할 위치",
       "status": "machine-translated",
-      "sourcePreview": "Template",
+      "sourcePreview": "Where to start",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0057-cell-01": {
-      "sourceHash": "1f36becc3aa7c8a8893bc0688d52b8bef91dae5528528706003bc4f45e409f96",
-      "targetHash": "8c3f651d3083e63da64415c1d9ad8198bcaabfcdceeab546f4fa261e557b70d8",
-      "machineHash": "8c3f651d3083e63da64415c1d9ad8198bcaabfcdceeab546f4fa261e557b70d8",
-      "machineText": "설명",
+    "b0032-text-01": {
+      "sourceHash": "1b839c04663699f3af0de121feb8d83a2eaddeb34c93df1f7a120af850942e16",
+      "targetHash": "34412a0bf21fe1afa6eb13bb51952eff072e982eb234753c16d0665aec818e62",
+      "machineHash": "34412a0bf21fe1afa6eb13bb51952eff072e982eb234753c16d0665aec818e62",
+      "machineText": "다음 문서를 순서대로 읽으세요.",
       "status": "machine-translated",
-      "sourcePreview": "What it is",
+      "sourcePreview": "Read these in order.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0058-cell-01": {
-      "sourceHash": "3c3bbdb7be771ac82acb880dace4f80574d4906227a7dce5fe2ced8433f97cc2",
-      "targetHash": "3c3bbdb7be771ac82acb880dace4f80574d4906227a7dce5fe2ced8433f97cc2",
-      "status": "protected",
-      "sourcePreview": "`fluid-sidebar`"
-    },
-    "b0059-cell-01": {
-      "sourceHash": "06076c35f5952102564e8d988c30d2b3bdfb87602e7f1bb3ad2e427eea665571",
-      "targetHash": "558168325484fa78cffc865d907e4dd40631e64f8e9802fc7e1677c2c347e928",
-      "machineHash": "558168325484fa78cffc865d907e4dd40631e64f8e9802fc7e1677c2c347e928",
-      "machineText": "표준 창: 시스템의 반투명 배경 위에 페이지 사이드바가 있고, 그 옆에 단색 콘텐츠 영역이 있습니다",
+    "b0033-text-01": {
+      "sourceHash": "8f3f8689cfd3d90b9bc1d21aa8d1588e596f8dddcc0df66c65f0b92ad7073e5a",
+      "targetHash": "8d27f9ea77c25fc4856fd8b8b1ce4ab05c51528bb0b7bffa7e01eaa9fbe066fa",
+      "machineHash": "8d27f9ea77c25fc4856fd8b8b1ce4ab05c51528bb0b7bffa7e01eaa9fbe066fa",
+      "machineText": "**시작하기**",
       "status": "machine-translated",
-      "sourcePreview": "A standard window: a sidebar of pages on the system's frosted backdrop, beside a solid content area",
+      "sourcePreview": "**Get started**",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0060-cell-01": {
-      "sourceHash": "3cc1ea9c6bc9dc097a185f50d869ac6359e07c59307cde7f05a324a0993b07f4",
-      "targetHash": "3cc1ea9c6bc9dc097a185f50d869ac6359e07c59307cde7f05a324a0993b07f4",
-      "status": "protected",
-      "sourcePreview": "`fluid-tray`"
-    },
-    "b0061-cell-01": {
-      "sourceHash": "4559b51c162e6ac30fb92104ff424c551daab6164c40c9c887be29108b3948a4",
-      "targetHash": "9fdf1af1017d3bc5b7c985d4c89093cf186e14b2f2692dd15035db8e37970e63",
-      "machineHash": "9fdf1af1017d3bc5b7c985d4c89093cf186e14b2f2692dd15035db8e37970e63",
-      "machineText": "시스템 트레이 또는 macOS의 메뉴 막대에서 실행되며, 아이콘을 누르면 작은 패널이 열리는 애플리케이션",
+    "b0034-text-01": {
+      "sourceHash": "4763cb543c28ef8bcc3ca76304e49e887b6b8ea1efa7c7b1f7ff888e147ed6b7",
+      "targetHash": "3a5ddad5316183d8409467bba605689ef72fa70209833b3e1e4d64000ec82819",
+      "machineHash": "3a5ddad5316183d8409467bba605689ef72fa70209833b3e1e4d64000ec82819",
+      "machineText": "[설치](/experimental/fluidui/install/)",
       "status": "machine-translated",
-      "sourcePreview": "An application in the system tray, or the menu bar on macOS, whose icon opens a small panel",
+      "sourcePreview": "[Install](/experimental/fluidui/install/)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0062-cell-01": {
-      "sourceHash": "9dcbaa633f9825ac051a86bb766a75c40073d45830ffd12db08803b14f42b116",
-      "targetHash": "9dcbaa633f9825ac051a86bb766a75c40073d45830ffd12db08803b14f42b116",
-      "status": "protected",
-      "sourcePreview": "`fluid-navbar`"
-    },
-    "b0063-cell-01": {
-      "sourceHash": "a5e1f010669951bdb5601510853ee3a547c760e1e46be583c397339dce5493f3",
-      "targetHash": "a44facf09dfbc7e522b2306fc376b228a03eef9ba17a902fc5a3b2e6ca578c3f",
-      "machineHash": "a44facf09dfbc7e522b2306fc376b228a03eef9ba17a902fc5a3b2e6ca578c3f",
-      "machineText": "상단에 탐색 모음이 있고, 그 아래에 페이지 사이드바와 선택한 페이지가 있습니다",
-      "status": "machine-translated",
-      "sourcePreview": "A navbar across the top, over a sidebar of pages and the page you chose",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0064-cell-01": {
-      "sourceHash": "258da607b51793444b06804a3611f99fb212e3d32b80662c5de1e98066349207",
-      "targetHash": "258da607b51793444b06804a3611f99fb212e3d32b80662c5de1e98066349207",
-      "status": "protected",
-      "sourcePreview": "`fluid-list-detail`"
-    },
-    "b0065-cell-01": {
-      "sourceHash": "233c88717a8883a716bb024c54b786ddcc99acedf86caf75796541d29a4f95a6",
-      "targetHash": "005b53bbda58d063f38b2eeeaff1b6496c79863662c2ed3b6c9d782cfb76dcc3",
-      "machineHash": "005b53bbda58d063f38b2eeeaff1b6496c79863662c2ed3b6c9d782cfb76dcc3",
-      "machineText": "목록과 선택한 항목의 세부 정보가 나란히 있으며, 그 사이의 구분선을 드래그할 수 있습니다",
-      "status": "machine-translated",
-      "sourcePreview": "A list beside the chosen entry's details, with a divider you can drag",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0066-cell-01": {
-      "sourceHash": "3cfffbbaf518a7acb681d347d24c3698aab77a6ded1d265e13adadfb05ae8209",
-      "targetHash": "3cfffbbaf518a7acb681d347d24c3698aab77a6ded1d265e13adadfb05ae8209",
-      "status": "protected",
-      "sourcePreview": "`fluid-wizard`"
-    },
-    "b0067-cell-01": {
-      "sourceHash": "bc603b3c7e2858e433d6fdab4c6d86692d71b93f7d6c9ef9a3a0440b0df0e421",
-      "targetHash": "bf9ecb5477ce44e520228d948fcbfe41d60034433889f2b941743a761df9c263",
-      "machineHash": "bf9ecb5477ce44e520228d948fcbfe41d60034433889f2b941743a761df9c263",
-      "machineText": "설정 도우미: 여러 단계, 진행률 표시줄, 뒤로 및 다음 버튼으로 구성됩니다",
-      "status": "machine-translated",
-      "sourcePreview": "A setup assistant: steps, a progress bar, Back and Next",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0068-cell-01": {
-      "sourceHash": "55f3ce6b252318b7100ebe6aa28e7cdc2a87e583ef388b00904a6a16cb6c2def",
-      "targetHash": "55f3ce6b252318b7100ebe6aa28e7cdc2a87e583ef388b00904a6a16cb6c2def",
-      "status": "protected",
-      "sourcePreview": "`fluid-launcher`"
-    },
-    "b0069-cell-01": {
-      "sourceHash": "844f702ee35099204e7e4904858108d2464b3af0c4fc952ca044a2185e8a5c42",
-      "targetHash": "f4f8bb5890667f047343bb279474af7e048bacb2ac21ad987be6a4429b61cb60",
-      "machineHash": "f4f8bb5890667f047343bb279474af7e048bacb2ac21ad987be6a4429b61cb60",
-      "machineText": "Spotlight와 같은 프레임 없는 명령 실행기로, 전역 단축키를 누르면 다시 나타납니다",
-      "status": "machine-translated",
-      "sourcePreview": "A frameless command launcher, in the way of Spotlight, that a global shortcut brings back",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0070-text-01": {
-      "sourceHash": "5d71ce33c55c26228a97df47cf294bba2c5bc44902109599a99d13ff19c7506b",
-      "targetHash": "a8373b1fcc0074488613b72fec8b4942b9c11927ed0a02748762839a31e3b6ad",
-      "machineHash": "a8373b1fcc0074488613b72fec8b4942b9c11927ed0a02748762839a31e3b6ad",
-      "machineText": "각 프로젝트의 README에는 무엇이 어디에 있으며 무엇부터 변경해야 하는지 설명되어 있습니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Each project's README says what is where and what to change first.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0071-heading-01": {
-      "sourceHash": "9553eba9e8edadd9908ac85d59ec41d6513cccb74d242b5815dfd7d18538e411",
-      "targetHash": "e2e1efb2ea75dbd41cb4d000a83fa7df44e52169b0618298e31bbe9330e1e97e",
-      "machineHash": "e2e1efb2ea75dbd41cb4d000a83fa7df44e52169b0618298e31bbe9330e1e97e",
-      "machineText": "가이드",
-      "status": "machine-translated",
-      "sourcePreview": "The guide",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0072-text-01": {
-      "sourceHash": "7faad2f2f9342b412d16aea2470a27f8a7188848da56d20900370734eaa592dd",
-      "targetHash": "8c9ad4c943ead45964b31010abd74b222dfdf13b9e8a1ef171aaa1bc4cb652a7",
-      "machineHash": "8c9ad4c943ead45964b31010abd74b222dfdf13b9e8a1ef171aaa1bc4cb652a7",
-      "machineText": "각 페이지가 이전 페이지의 내용을 바탕으로 이어지므로 순서대로 읽으세요.",
-      "status": "machine-translated",
-      "sourcePreview": "Read it in order: each page builds on the one before.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0073-text-01": {
+    "b0035-text-01": {
       "sourceHash": "999279793a2bf5cd44287661b90a4c5ad4a5cd2f1f4f85bf63cb53155a8052d4",
       "targetHash": "10d09d367075a2c174207cc0c5f348381566710888be2a216f5266f686254e89",
       "machineHash": "10d09d367075a2c174207cc0c5f348381566710888be2a216f5266f686254e89",
@@ -862,21 +460,117 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0074-text-01": {
-      "sourceHash": "f0790b25c8debfa690828ae3904d36937ab4f24a90baa5f501832c71a55bd6df",
-      "targetHash": "8a155de5271160630b01c682fec0ad785aca27dc1a8d3ecf0c1fe4be932234ef",
-      "machineHash": "8a155de5271160630b01c682fec0ad785aca27dc1a8d3ecf0c1fe4be932234ef",
-      "machineText": "[메모 앱 작성하기](/experimental/fluidui/notes-app/)",
+    "b0036-text-01": {
+      "sourceHash": "ad51819f4535f16137c7f8ce89c2689284601952b8ebeff332a0d9213637d63d",
+      "targetHash": "f9d8091a004907019572de8a1150acbaa695a406bad1270178211bf1265bf6ac",
+      "machineHash": "f9d8091a004907019572de8a1150acbaa695a406bad1270178211bf1265bf6ac",
+      "machineText": "[튜토리얼: 메모 앱](/tutorials/05-notes-fluidui/)",
       "status": "machine-translated",
-      "sourcePreview": "[Write a notes app](/experimental/fluidui/notes-app/)",
+      "sourcePreview": "[Tutorial: a notes app](/tutorials/05-notes-fluidui/)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0075-text-01": {
+    "b0037-text-01": {
+      "sourceHash": "1fef5f4e8596a66331b70fbb1773f6de6533b3afdc4f001d595d12a78dfce099",
+      "targetHash": "8eef71214b0b38a801d55a61cd414c88beee2ed91816b48ef922715167fc13be",
+      "machineHash": "8eef71214b0b38a801d55a61cd414c88beee2ed91816b48ef922715167fc13be",
+      "machineText": "[FluidUI의 작동 방식](/experimental/fluidui/how-it-works/)",
+      "status": "machine-translated",
+      "sourcePreview": "[How FluidUI works](/experimental/fluidui/how-it-works/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "36f2f9ea78b0205a18c71b10673cd5c6653b7b6a3f492b46bb419f688725fda9",
+      "targetHash": "40f61eb582d3c5a5efaa0756d705103c185b0585295cbdd256c1883c52750045",
+      "machineHash": "40f61eb582d3c5a5efaa0756d705103c185b0585295cbdd256c1883c52750045",
+      "machineText": "**인터페이스 구축하기**",
+      "status": "machine-translated",
+      "sourcePreview": "**Build the interface**",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0039-text-01": {
+      "sourceHash": "8bb0bc21e121d95e8805144c996e0dd4cd03f608f33d4182338b789c34aec788",
+      "targetHash": "99e3def91f78738f4c3a03d241edc7617e727c33b361fd2f6aebed1e0054eb39",
+      "machineHash": "99e3def91f78738f4c3a03d241edc7617e727c33b361fd2f6aebed1e0054eb39",
+      "machineText": "[레이아웃](/experimental/fluidui/layout/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Layout](/experimental/fluidui/layout/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0040-text-01": {
+      "sourceHash": "0594dcb898331e51bc14fd0bf209e1f496bdad3bfc1469cd7725444a040f5550",
+      "targetHash": "b642a0abd97580dfde95e91281465b692f77e5f2d10f3820106302b2a477492d",
+      "machineHash": "b642a0abd97580dfde95e91281465b692f77e5f2d10f3820106302b2a477492d",
+      "machineText": "[상태와 바인딩](/experimental/fluidui/state/)",
+      "status": "machine-translated",
+      "sourcePreview": "[State and binding](/experimental/fluidui/state/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0041-text-01": {
+      "sourceHash": "cc386d10f3b36d0be4685a4fbda99e8f0a43d812a7826174ad0f96ccbffc688e",
+      "targetHash": "9521515bd35a06190a1a40654b1d3fa955a6f679269aef31dadffcc7e2a1026f",
+      "machineHash": "9521515bd35a06190a1a40654b1d3fa955a6f679269aef31dadffcc7e2a1026f",
+      "machineText": "[이벤트와 액션](/experimental/fluidui/events/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Events and actions](/experimental/fluidui/events/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0042-text-01": {
+      "sourceHash": "6f2debec885943c4c5efd47d1234f8589aca006b163188572113225bf0defa68",
+      "targetHash": "a99b874ea0d5559212bd9241a7f19e0df2f8e07c08ae2cd836fd39ee95ea3ecf",
+      "machineHash": "a99b874ea0d5559212bd9241a7f19e0df2f8e07c08ae2cd836fd39ee95ea3ecf",
+      "machineText": "[목록, 양식 및 데이터](/experimental/fluidui/notes-app/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Lists, forms and data](/experimental/fluidui/notes-app/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0043-text-01": {
+      "sourceHash": "d0e723e41aff8e27c76f6a3e4b3504f5c3aeea8a0289c2ae53f7227912a530bd",
+      "targetHash": "c233ef9205479fed7103535c0d00531bc371f029f544d9c6844c08d2327dafcf",
+      "machineHash": "c233ef9205479fed7103535c0d00531bc371f029f544d9c6844c08d2327dafcf",
+      "machineText": "[화면과 탐색](/experimental/fluidui/screens/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Screens and navigation](/experimental/fluidui/screens/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0044-text-01": {
+      "sourceHash": "d8f78e8a3e76c1ce66ff637a07f45f2b59d4e9cbcd394b9d89d497003bd803a0",
+      "targetHash": "493b5a184c1e77e361e8775a049d45c73521845c21b368a51ae094b9518821b3",
+      "machineHash": "493b5a184c1e77e361e8775a049d45c73521845c21b368a51ae094b9518821b3",
+      "machineText": "[사용자 지정 컴포넌트](/experimental/fluidui/components-in-go/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Your own components](/experimental/fluidui/components-in-go/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0045-text-01": {
       "sourceHash": "63a12eb2a668b0df8278b6a203bb0cdd8bb6acd39c63de4f5fc0efd2ab108dd3",
       "targetHash": "f66616cbcd84b4413fdad9b65313b10acbe7b756215b943c59e69c977878889b",
       "machineHash": "f66616cbcd84b4413fdad9b65313b10acbe7b756215b943c59e69c977878889b",
@@ -886,9 +580,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0076-text-01": {
+    "b0046-text-01": {
+      "sourceHash": "c3e056530cd0948fc79557d89fa5ce4076d38d2e78f019e7ec8ccbb72ba6f3c4",
+      "targetHash": "5b0adf21f4011ad25716cad10d74803175c9979ab8ecaddc76b4ef44df0b2160",
+      "machineHash": "5b0adf21f4011ad25716cad10d74803175c9979ab8ecaddc76b4ef44df0b2160",
+      "machineText": "**디자인과 사용감**",
+      "status": "machine-translated",
+      "sourcePreview": "**Look and feel**",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0047-text-01": {
       "sourceHash": "3bb6bdb5cb38ffecfb015ab01ab80bf261a154e3e698cd9bebaa9ece42f18e6b",
       "targetHash": "eeb593d2559961b6f60436eb4bc98e7e8259b1e9b2323b142f0f388adeabb5b8",
       "machineHash": "eeb593d2559961b6f60436eb4bc98e7e8259b1e9b2323b142f0f388adeabb5b8",
@@ -898,9 +604,45 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0077-text-01": {
+    "b0048-text-01": {
+      "sourceHash": "2e3a1ccdf01615a4628dbbc94114e8425ce1e1d328d78404b3e33fe9054365cb",
+      "targetHash": "da8201f7d8c2824e73df80a13b72065d8d2dbb097bcc0e54dba8625d3f279d52",
+      "machineHash": "da8201f7d8c2824e73df80a13b72065d8d2dbb097bcc0e54dba8625d3f279d52",
+      "machineText": "[배경](/experimental/fluidui/backgrounds/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Backgrounds](/experimental/fluidui/backgrounds/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "94787c30570bc648d68c94793f19c7c018d1564630d9a61ac74bd07f92c5287d",
+      "targetHash": "3cb7d6f1834d63d3167d3e0bff835e9c6856a1f9db20863e608b42ccaf3e6466",
+      "machineHash": "3cb7d6f1834d63d3167d3e0bff835e9c6856a1f9db20863e608b42ccaf3e6466",
+      "machineText": "[모션](/experimental/fluidui/motion/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Motion](/experimental/fluidui/motion/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0050-text-01": {
+      "sourceHash": "5ba5977e4d21dd900310068741b07b5ec4272a8b8183909685df6c797f2cad86",
+      "targetHash": "09fa1c0049ca417f97cc850d72a2be003de47fcca95ab5bdf283c43864d80413",
+      "machineHash": "09fa1c0049ca417f97cc850d72a2be003de47fcca95ab5bdf283c43864d80413",
+      "machineText": "**테스트 및 배포**",
+      "status": "machine-translated",
+      "sourcePreview": "**Test and ship**",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0051-text-01": {
       "sourceHash": "a0b763d9841b8e7d99c1f4782edc9aa965966f04a24a2f79176224d30cad8eac",
       "targetHash": "4bba569f86ee78f63e0c298dc4bbd1ac232751e7eec1728141cffa19e1a16556",
       "machineHash": "4bba569f86ee78f63e0c298dc4bbd1ac232751e7eec1728141cffa19e1a16556",
@@ -910,9 +652,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0078-text-01": {
+    "b0052-text-01": {
+      "sourceHash": "c1dc175077135a3e7aec538c1709adad5212d029d8ff53cd531de1863105a200",
+      "targetHash": "be1313bb1f8e512283e09939563d547fd771a61f91452612b1b3932628a88a43",
+      "machineHash": "be1313bb1f8e512283e09939563d547fd771a61f91452612b1b3932628a88a43",
+      "machineText": "[튜토리얼: AI 에이전트로 구축하기](/experimental/fluidui/agent-tutorial/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Tutorial: build with an AI agent](/experimental/fluidui/agent-tutorial/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0053-text-01": {
       "sourceHash": "f170cc18c39aba9145cd0710c92379df1982d27928dd04426bcd971a3fadcd75",
       "targetHash": "11dc8395aca65c5104fd40d4faef14347bc5a5141b8d762765cae6a9d2c3f00a",
       "machineHash": "11dc8395aca65c5104fd40d4faef14347bc5a5141b8d762765cae6a9d2c3f00a",
@@ -922,9 +676,9 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0079-text-01": {
+    "b0054-text-01": {
       "sourceHash": "47979d1bb5f7a3ba866ce310a472b50e191ccd619c9b2c8e1c7e002c91aa6e7a",
       "targetHash": "db7e41cc9d3a91c66a214aa1959730941ed9bc1a401130f7f3bc82e0daea6fab",
       "machineHash": "db7e41cc9d3a91c66a214aa1959730941ed9bc1a401130f7f3bc82e0daea6fab",
@@ -934,21 +688,69 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0080-text-01": {
-      "sourceHash": "bfbe0bfe9359fa03feca0371c64f4d6af4d15ee4b1142cb10369834a8a6de055",
-      "targetHash": "4927783ce5d87020e95440db500ee28b73a19f08144dda06af618d1aed35ca76",
-      "machineHash": "4927783ce5d87020e95440db500ee28b73a19f08144dda06af618d1aed35ca76",
-      "machineText": "[명령어 참조](/experimental/fluidui/reference/) 및 [컴포넌트](/experimental/fluidui/reference/components/)",
+    "b0055-text-01": {
+      "sourceHash": "a2957286c9e061f31a23017b051a0af17feb8f32691a661a6b0cd4c9de9b3333",
+      "targetHash": "cdb9d5379f53dedce1ed3a21635c0a2ae48ef1ed05d7713fdcbfcd7534eebbe1",
+      "machineHash": "cdb9d5379f53dedce1ed3a21635c0a2ae48ef1ed05d7713fdcbfcd7534eebbe1",
+      "machineText": "**참조**",
       "status": "machine-translated",
-      "sourcePreview": "[Command reference](/experimental/fluidui/reference/) and [components](/experimental/fluidui/referen…",
+      "sourcePreview": "**Reference**",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0081-text-01": {
+    "b0056-text-01": {
+      "sourceHash": "abe650dfeddbe37b6d87d5e0eeb26043b9356735316737b008ca619ecb886028",
+      "targetHash": "007b1ab815f5bfc968f504d3137d04e5faa77fed07c3d215cf8cac7f8c6fe2bd",
+      "machineHash": "007b1ab815f5bfc968f504d3137d04e5faa77fed07c3d215cf8cac7f8c6fe2bd",
+      "machineText": "[컴포넌트 갤러리](/experimental/fluidui/components/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Component gallery](/experimental/fluidui/components/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0057-text-01": {
+      "sourceHash": "2abbee5a717a1f5849dea9408135fcb99ed95d4d8a5bfb06e700a80b79bddffe",
+      "targetHash": "a39243dc38df3e020e36e09a6d4284b919df9a540d87ec6aa1755ae0e60f0d6c",
+      "machineHash": "a39243dc38df3e020e36e09a6d4284b919df9a540d87ec6aa1755ae0e60f0d6c",
+      "machineText": "[컴포넌트](/experimental/fluidui/reference/components/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Components](/experimental/fluidui/reference/components/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0058-text-01": {
+      "sourceHash": "948d48bc2ad7363661363a0ffbbd011e71c35e2395a630da94cf0ea5ab04434d",
+      "targetHash": "eb119d6313965547b0ad70c6cbec6bedd75210640645a770753c43a56e0895e3",
+      "machineHash": "eb119d6313965547b0ad70c6cbec6bedd75210640645a770753c43a56e0895e3",
+      "machineText": "[명령어](/experimental/fluidui/reference/)",
+      "status": "machine-translated",
+      "sourcePreview": "[Commands](/experimental/fluidui/reference/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0059-text-01": {
+      "sourceHash": "7be26365c50fa25e3d78c6249ebaf4ba26da420bcea68c2a5d6679c1dac71e80",
+      "targetHash": "c55d7d6995586c7ce98035761e1eadb96befbe32196bd9e03bf03939ec71030e",
+      "machineHash": "c55d7d6995586c7ce98035761e1eadb96befbe32196bd9e03bf03939ec71030e",
+      "machineText": "[재빌드 후에도 상태 유지하기](/experimental/fluidui/rebuild-state/)",
+      "status": "machine-translated",
+      "sourcePreview": "[State across a rebuild](/experimental/fluidui/rebuild-state/)",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "b0060-text-01": {
       "sourceHash": "6e0214ce9ecc5a66c799e2110f12cd0a6efacc2090688dfe8520c8b4a164da59",
       "targetHash": "6111ad7e78bec99f9c78bc321f765e42667494de6afa5e8ffbe6580e398cad34",
       "machineHash": "6111ad7e78bec99f9c78bc321f765e42667494de6afa5e8ffbe6580e398cad34",
@@ -958,67 +760,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0082-text-01": {
-      "sourceHash": "7a73fb7d76a061c54db0a1f17d6e33555cc4997fac666e0a3a252a654d040bc2",
-      "targetHash": "e87ca75c851a530962dd6b9d996dc93a60da8e857b6aa31619c3d1f283ba2257",
-      "machineHash": "e87ca75c851a530962dd6b9d996dc93a60da8e857b6aa31619c3d1f283ba2257",
-      "machineText": "튜토리얼보다 더 깊이 다루는 가이드가 세 가지 있습니다. 모든 요소 뒤의 색상, 그라데이션 또는 이미지를 다루는 [배경](/experimental/fluidui/backgrounds/), 요소를 움직이는 방법을 다루는 [모션](/experimental/fluidui/motion/), 그리고 모든 컴포넌트가 포함된 프로젝트인 [컴포넌트 갤러리](/experimental/fluidui/components/)입니다.",
-      "status": "machine-translated",
-      "sourcePreview": "Three guides go further than the tutorial: [Backgrounds](/experimental/fluidui/backgrounds/), for th…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0083-text-01": {
-      "sourceHash": "1243536a2710a5faa2da775bd13929bb5ef94688f393c939db267cb487401e58",
-      "targetHash": "421df485706525fbcd5f5384272566a80f1743d5c83a13567176064b96b2e925",
-      "machineHash": "421df485706525fbcd5f5384272566a80f1743d5c83a13567176064b96b2e925",
-      "machineText": "다음: [빠른 시작](/experimental/fluidui/first-app/).",
-      "status": "machine-translated",
-      "sourcePreview": "Next: [Quick start](/experimental/fluidui/first-app/).",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "b0084-heading-01": {
+    "b0061-heading-01": {
       "sourceHash": "8a5a8040057c30fee143f99f814dadcc8298108e4c9aae985830e229fbc9f864",
-      "targetHash": "f6f8bfe9651077dd4acb46c248280aa0fba505b3c84546b89a9a30dc3a6bb50e",
-      "machineHash": "f6f8bfe9651077dd4acb46c248280aa0fba505b3c84546b89a9a30dc3a6bb50e",
-      "machineText": "발견한 내용을 알려 주세요",
+      "targetHash": "55e262be7f66932164902d67389832f43a19417e6972f1c47c0ac30cfb9d34ef",
+      "machineHash": "55e262be7f66932164902d67389832f43a19417e6972f1c47c0ac30cfb9d34ef",
+      "machineText": "발견한 내용을 알려주세요",
       "status": "machine-translated",
       "sourcePreview": "Tell us what you find",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "b0085-text-01": {
-      "sourceHash": "d5b5ce51d82dd73c3dc9b996ce067dfec43b3daee7792c704f914abdcfc7c54c",
-      "targetHash": "8625556b3f7856ceb54085c87748a476f908815ade44293f0d55c90b28b8bf35",
-      "machineHash": "8625556b3f7856ceb54085c87748a476f908815ade44293f0d55c90b28b8bf35",
-      "machineText": "FluidUI는 실험적인 프로젝트이므로 사용 경험을 듣고 싶습니다. [GitHub Discussions의 Experiments 카테고리](https://github.com/wailsapp/wails/discussions/categories/experiments)에 게시해 주세요. 무엇을 시도했고 어떤 결과가 있었는지, 사용한 플랫폼은 무엇인지 알려 주세요. 스크린샷도 도움이 됩니다. 특히 이 가이드의 어느 부분부터 제대로 작동하지 않았는지, 무엇을 만들려고 했지만 만들 수 없었는지 듣고 싶습니다.",
+    "b0062-text-01": {
+      "sourceHash": "b8795126716717ccf7b423eaf1929565ce9124a05daa22cf27db0da2b61ac27c",
+      "targetHash": "9bd365d79628a0012f65062285dd3ccff3d6883a971e200aa7377cecd8b6bf22",
+      "machineHash": "9bd365d79628a0012f65062285dd3ccff3d6883a971e200aa7377cecd8b6bf22",
+      "machineText": "FluidUI는 실험적 기능이므로 사용 경험을 듣고 싶습니다. [GitHub Discussions의 Experiments 카테고리](https://github.com/wailsapp/wails/discussions/categories/experiments)에 게시해 주세요. 무엇을 시도했고 어떤 일이 일어났는지, 어떤 플랫폼을 사용했는지 알려주세요. 스크린샷도 도움이 됩니다. 특히 이 문서의 어느 부분부터 제대로 작동하지 않았는지, 무엇을 만들려고 했지만 만들 수 없었는지 알려주시기 바랍니다.",
       "status": "machine-translated",
       "sourcePreview": "FluidUI is an experiment, so we want to hear how it goes. Post in the [Experiments category on GitHu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
-    "fm-description": {
-      "sourceHash": "89748ed83b25320c459165ea908741361be22fa67421a39f0fb2ec5153f70e1b",
-      "targetHash": "339be796b54c390dccdc05a0fbdd86b4f911447a2165b06d983614e194aad133",
-      "machineHash": "339be796b54c390dccdc05a0fbdd86b4f911447a2165b06d983614e194aad133",
-      "machineText": "웹 프런트엔드 없이 Go로 네이티브 데스크톱 애플리케이션을 빌드하세요. 하나의 Go 파일로 작성되고 GPU로 그려지며 AI 에이전트가 볼 수 있습니다.",
+    "b0063-text-01": {
+      "sourceHash": "d80d76d9d509f66f5dfed3cd406d0d33f6b476a7e4d1628cedd69afed4c823ac",
+      "targetHash": "fd59bebace54becccd59e9d753dcbffba2a0d9b1ea754e76894ae357e5df3606",
+      "machineHash": "fd59bebace54becccd59e9d753dcbffba2a0d9b1ea754e76894ae357e5df3606",
+      "machineText": "다음: [설치](/experimental/fluidui/install/).",
       "status": "machine-translated",
-      "sourcePreview": "Build a native desktop application in Go with no web frontend: one Go file, drawn by the GPU, that a…",
+      "sourcePreview": "Next: [Install](/experimental/fluidui/install/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
+    },
+    "fm-description": {
+      "sourceHash": "3ec3a95848dfb870e20c774848acb87ead1b8aab4dd2eaf08cbc682b87eb6714",
+      "targetHash": "6f629cdeffe0ea17ea4c2dad7b307248a433154efcd43294590344ec35b33100",
+      "machineHash": "6f629cdeffe0ea17ea4c2dad7b307248a433154efcd43294590344ec35b33100",
+      "machineText": "데스크톱과 휴대전화에서 HTML이나 JavaScript 없이 GPU로 그리는 네이티브 사용자 인터페이스용 Go 툴킷입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "A Go toolkit for native user interfaces, drawn on the GPU, with no HTML or JavaScript, on desktops a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:23:53Z"
     },
     "fm-title": {
       "sourceHash": "7f0ec8b99c9bd3ffcc5746fd5f99e802fec3edcec9d900fe4a3c329c0884d5ff",
@@ -1030,103 +820,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0003-label-003": {
-      "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "targetHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineText": "macOS",
-      "status": "machine-translated",
-      "sourcePreview": "macOS",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0003-label-004": {
-      "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "targetHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineText": "Windows",
-      "status": "machine-translated",
-      "sourcePreview": "Windows",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0003-label-005": {
-      "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "targetHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineText": "Linux",
-      "status": "machine-translated",
-      "sourcePreview": "Linux",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0004-label-006": {
-      "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "targetHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineText": "Windows",
-      "status": "machine-translated",
-      "sourcePreview": "Windows",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0004-label-007": {
-      "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "targetHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineText": "Linux",
-      "status": "machine-translated",
-      "sourcePreview": "Linux",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0005-label-008": {
-      "sourceHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "targetHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineHash": "aed6b7aa2a0511a9bbcaae2a10127a3139fc6494c57769b31b1a694c14483ce7",
-      "machineText": "macOS",
-      "status": "machine-translated",
-      "sourcePreview": "macOS",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0005-label-009": {
-      "sourceHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "targetHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineHash": "d598026a9cbc60505f138ce53ac78088d582100c196d0f70c7e2538d4a8d7e10",
-      "machineText": "Windows",
-      "status": "machine-translated",
-      "sourcePreview": "Windows",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
-    },
-    "tab0005-label-010": {
-      "sourceHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "targetHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineHash": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
-      "machineText": "Linux",
-      "status": "machine-translated",
-      "sourcePreview": "Linux",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:47:27Z"
+      "updatedAt": "2026-12-22T11:23:53Z"
     }
   }
 }

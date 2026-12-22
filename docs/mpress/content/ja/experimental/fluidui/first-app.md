@@ -179,4 +179,4 @@ go doc github.com/wailsapp/wails/v3/pkg/fluidui Element.BindValue
 go doc github.com/wailsapp/wails/v3/pkg/fluidui/window
 ```
 
-次へ：[メモアプリを作成する](/experimental/fluidui/notes-app/)。
+次へ：[チュートリアル：メモアプリ](/tutorials/05-notes-fluidui/)。または、先に概念を学ぶ場合は、[FluidUI の仕組み](/experimental/fluidui/how-it-works/)。

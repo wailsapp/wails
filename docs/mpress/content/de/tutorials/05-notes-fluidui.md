@@ -739,6 +739,7 @@ wails3 package
 
 ## Nächste Schritte
 
+- [Funktionsweise von FluidUI](/experimental/fluidui/how-it-works/) erläutert die in diesem Tutorial verwendeten Konzepte; die nachfolgenden Leitfäden vertiefen die einzelnen Themen.
 - Führe `wails3 docs` aus, um die Dokumentationswebsite im Browser zu öffnen
 - Der [Windows-Leitfaden](/experimental/fluidui/windows/) behandelt Menüs, Dialogfelder und den Infobereich. Diese funktionieren wie in jeder anderen Wails-Anwendung
 - Constructor, der visuelle Editor, erstellt dieselben Widgets per Drag-and-drop: Führe `wails3 constructor` aus

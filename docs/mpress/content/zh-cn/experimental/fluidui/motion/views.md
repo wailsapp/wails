@@ -161,4 +161,4 @@ Constructor 的画布会显示处于静止状态的节点，因此动效不会�
 
 视图可以为 `blur` 和 `brightness` 等滤镜添加动画，并支持上文所述的 `wipe` 效果。有些功能仅在 Go 中提供：文本动效、`WithWipe`、变体、拖动、时间线、粒子、玻璃和着色器。`go-element` 节点可以将其中任何一种功能放入视图中：请参阅项目 `AGENTS.md` 中的视图指南。
 
-下一篇：[组件库](/experimental/fluidui/components/)。
+下一步：[屏幕截图与 AI 智能体](/experimental/fluidui/agents/)。

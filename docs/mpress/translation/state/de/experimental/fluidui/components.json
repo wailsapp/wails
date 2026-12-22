@@ -439,16 +439,16 @@
       "updatedAt": "2026-12-21T21:43:11Z"
     },
     "b0026-text-01": {
-      "sourceHash": "c7ecfbd75c5a81b785eaa653b112a47df5c46652bdc9e55d2d01d6f030f04f44",
-      "targetHash": "4e2e15ac9e1bdabfaf2f759a5acc0bea09ec1d9a2e211590668655e8771c0cd6",
-      "machineHash": "4e2e15ac9e1bdabfaf2f759a5acc0bea09ec1d9a2e211590668655e8771c0cd6",
-      "machineText": "Als Nächstes: [Constructor, der visuelle Editor für Ansichten](/experimental/constructor/).",
+      "sourceHash": "7f7cf234230ec36cb8c689086f472adc3d1e7e8a624d9fba6493ba0fa7892d22",
+      "targetHash": "2c3a296f8306a0464270c5f685eb2bf86d68919c6a62a631511ae47637ba5484",
+      "machineHash": "2c3a296f8306a0464270c5f685eb2bf86d68919c6a62a631511ae47637ba5484",
+      "machineText": "Als Nächstes: [Komponenten](/experimental/fluidui/reference/components/) – für jede Komponente eine Seite mit Abbildung, Beispiel und API.",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Constructor, the visual editor for views](/experimental/constructor/).",
+      "sourcePreview": "Next: [Components](/experimental/fluidui/reference/components/), a page for each one with its pictur…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:11Z"
+      "updatedAt": "2026-12-22T11:20:59Z"
     },
     "fm-description": {
       "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",

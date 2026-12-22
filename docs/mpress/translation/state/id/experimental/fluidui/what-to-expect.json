@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-22T09:26:41Z"
     },
     "b0026-text-01": {
-      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
-      "targetHash": "b43e8e146bbafe2d913152b93722d4c4559d4cee84fda5fd6aadde18a8654d73",
-      "machineHash": "b43e8e146bbafe2d913152b93722d4c4559d4cee84fda5fd6aadde18a8654d73",
-      "machineText": "Berikutnya: [Latar belakang](/experimental/fluidui/backgrounds/).",
+      "sourceHash": "8c14455284c79d2814758dddc4a5ebaf435df6381c99c3c82b53285630e48206",
+      "targetHash": "3e44823c798683a786bebd989aab6d4c4cd501a7466157aa3b6526c8098179de",
+      "machineHash": "3e44823c798683a786bebd989aab6d4c4cd501a7466157aa3b6526c8098179de",
+      "machineText": "Kembali ke [ikhtisar FluidUI](/experimental/fluidui/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
+      "sourcePreview": "Back to the [FluidUI overview](/experimental/fluidui/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:26:24Z"
+      "updatedAt": "2026-12-22T11:28:59Z"
     },
     "fm-description": {
       "sourceHash": "58a546d5a5520fb46bc010cb092bf631e4caf83c25629bbbe2344ae12b5d647d",

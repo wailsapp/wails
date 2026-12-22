@@ -77,4 +77,4 @@ wails3 dev
 
 갤러리 전체에서 툴킷 자체 위젯을 사용하므로, 여기에 보이는 위젯을 그대로 사용할 수 있습니다. `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid` 등에서 각 위젯을 설명합니다.
 
-다음: [뷰를 위한 시각적 편집기 Constructor](/experimental/constructor/).
+다음: [컴포넌트](/experimental/fluidui/reference/components/). 각 컴포넌트의 이미지, 예제, API를 확인할 수 있습니다.

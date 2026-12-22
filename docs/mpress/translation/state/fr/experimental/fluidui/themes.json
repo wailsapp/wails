@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:29:34Z"
     },
     "b0012-text-01": {
-      "sourceHash": "d92b2d67f889e5b2e8bf39ce62df19e78af4eb47c4d072f59d042ff21ccfee7b",
-      "targetHash": "12e67ce11dba8a40338877e8f5ea9770db164212b99fb9a35a346c46d7e2ea68",
-      "machineHash": "12e67ce11dba8a40338877e8f5ea9770db164212b99fb9a35a346c46d7e2ea68",
-      "machineText": "L’animation fait partie de chaque élément, dans chaque apparence, et ne nécessite aucune configuration. Le moyen le plus rapide de tout découvrir est de parcourir une démonstration que vous pouvez consulter et dont vous pouvez copier le code ; elle tient dans un seul `main.go` :",
+      "sourceHash": "719d25b23125a9d65f31b95c929d3e6aac443c4541eb1e774ace0afc2a0f2f89",
+      "targetHash": "8645dc249b5e29637e12c0403da864cd9bcaf145320acb73232ba90251d008ef",
+      "machineHash": "8645dc249b5e29637e12c0403da864cd9bcaf145320acb73232ba90251d008ef",
+      "machineText": "L’animation est intégrée à chaque élément, dans chaque skin, et ne nécessite aucune configuration. Le moyen le plus rapide de tout découvrir est de suivre une visite guidée que vous pouvez lire et dont vous pouvez copier les exemples, accessible en une seule `main.go`. Elle couvre les préréglages 97, les animations d’entrée et de sortie, les transitions de composants et les shaders, le morphing, le texte, les particules et le verre :",
       "status": "machine-translated",
       "sourcePreview": "Animation is part of every element, in every skin, and needs no setup. The fastest way to see all of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:29:34Z"
+      "updatedAt": "2026-12-22T11:29:12Z"
     },
     "b0013-heading-01": {
       "sourceHash": "b9f9d1efb6758540c07ca8ed779c5017b999aa97649ba580aabe44819d96f6d3",
@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:29:34Z"
     },
     "b0014-text-01": {
-      "sourceHash": "d1c18d1b46cdd4a5cb4eaec7c2f78a5f7a2c4d778a202dfacecdcaa657bbd29d",
-      "targetHash": "4ca97905f168caa9b7e2e522a136e4a342724d41d766981a30f1b0fc06fc75ef",
-      "machineHash": "4ca97905f168caa9b7e2e522a136e4a342724d41d766981a30f1b0fc06fc75ef",
-      "machineText": "Elle couvre les préréglages 97, les entrées et sorties, les transitions de composants et les shaders, le morphing, le texte, les particules et le verre. Il s’agit d’un programme complet. La tuile apparaît avec un préréglage, se soulève au survol, et les boutons la masquent avec son animation de sortie ou la transforment pour lui donner une autre taille :",
+      "sourceHash": "f6684fe13c33c97bcab1978db8751cac75ebfe9d03f1ba51cbfcdd18388c41e0",
+      "targetHash": "1faef778e5141a1f9b1c55649ecb3fcb1c552acd3cac087b9b3c76b77c412547",
+      "machineHash": "1faef778e5141a1f9b1c55649ecb3fcb1c552acd3cac087b9b3c76b77c412547",
+      "machineText": "Voici un programme complet. La tuile apparaît en fondu tout en montant ; son survol la soulève, et les boutons la masquent avec son animation de sortie ou la transforment pour lui donner une autre taille :",
       "status": "machine-translated",
-      "sourcePreview": "It covers the 97 presets, enter and exit, component transitions and shaders, morphing, text, particl…",
+      "sourcePreview": "This is a whole program. The tile fades and rises in, hovering lifts it, and the buttons hide it wit…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:29:34Z"
+      "updatedAt": "2026-12-22T11:29:12Z"
     },
     "b0015-heading-01": {
       "sourceHash": "52e79fb87c3795ac2d225950a9a7038030ddf71bc267d120923e89dffcc4bc16",
@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:29:34Z"
     },
     "b0018-text-01": {
-      "sourceHash": "93e56c7a5eb3da7f82ab38c7c31afeab8d4cfeb849dca3381993ca9747cab34c",
-      "targetHash": "84b8886fd04a9d65e51e2e726b8ec08b42197ec7c472ae668f8583a148517179",
-      "machineHash": "84b8886fd04a9d65e51e2e726b8ec08b42197ec7c472ae668f8583a148517179",
-      "machineText": "À suivre : [Captures d’écran et agents d’IA](/experimental/fluidui/agents/).",
+      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
+      "targetHash": "e2b796ff75b0d6e67b1d8cd04b2c3c2937f571ec90b15bc2035d3e6ac3d47a83",
+      "machineHash": "e2b796ff75b0d6e67b1d8cd04b2c3c2937f571ec90b15bc2035d3e6ac3d47a83",
+      "machineText": "Suite : [Arrière-plans](/experimental/fluidui/backgrounds/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Screenshots and AI agents](/experimental/fluidui/agents/).",
+      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:29:34Z"
+      "updatedAt": "2026-12-22T11:29:12Z"
     },
     "fm-description": {
       "sourceHash": "3a00ce9d4e526f3f1372ff0defaaa44866d83217dbaf591868bb8c585e99d1f1",

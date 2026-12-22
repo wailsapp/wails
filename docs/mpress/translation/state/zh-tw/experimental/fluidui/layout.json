@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ed0272bf5a8ee2e48010",
+  "sourceFile": "experimental/fluidui/layout.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-text-01": {
+      "sourceHash": "16853c601ff115d70460c0cdcdabd6c6a1823dcfa611cbbf838ca612082fad7c",
+      "targetHash": "886265b7ef3a03cf9318154f898dff8b1d7c0fda822985dddc6b49b6dc98d70d",
+      "machineHash": "886265b7ef3a03cf9318154f898dff8b1d7c0fda822985dddc6b49b6dc98d70d",
+      "machineText": "FluidUI 的版面配置採用與 CSS 相同的 flexbox，但不使用樣式表。您可以將元素放入列與欄中，再呼叫其方法來設定間距和尺寸。如果尚未建立視窗，請先參閱[快速入門](/experimental/fluidui/first-app/)。",
+      "status": "machine-translated",
+      "sourcePreview": "Layout in FluidUI is flexbox, as in CSS, with no style sheet. You put elements in rows and columns, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0002-heading-01": {
+      "sourceHash": "c7d4495b55dbd5c39b76eb5b5916e537ae840b873c667781ff426e9df98c09a2",
+      "targetHash": "78e82eb3635d2e7e735a94944ba7cf9d6d0bbe6a4b3493531ebf4ce6f1b2128d",
+      "machineHash": "78e82eb3635d2e7e735a94944ba7cf9d6d0bbe6a4b3493531ebf4ce6f1b2128d",
+      "machineText": "列與欄",
+      "status": "machine-translated",
+      "sourcePreview": "Rows and columns",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0003-text-01": {
+      "sourceHash": "d750130625dbd98e5c3ba9d036db3a6558ab9d792745a92f2d6a32c4f7c7e870",
+      "targetHash": "2b48b034f42e64dd02f4f8776ec557a5c3416122203a956b2a79c5a04433cc99",
+      "machineHash": "2b48b034f42e64dd02f4f8776ec557a5c3416122203a956b2a79c5a04433cc99",
+      "machineText": "`fluidui.FlexRow`會將子元素由左至右排列，`fluidui.FlexColumn`則由上至下排列。兩者都可接受任意數量的元素，包括其他列與欄：",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.FlexRow` lays its children out from left to right, and `fluidui.FlexColumn` from top to bot…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0004-text-01": {
+      "sourceHash": "e34fa4f4b684b044c53ca80a336dfc2e239898ea070da4781e530c490e297dd4",
+      "targetHash": "76113ce2df254c1ecff454de107ab365f184eb3d4f5bf2d522bd333af07c8700",
+      "machineHash": "76113ce2df254c1ecff454de107ab365f184eb3d4f5bf2d522bd333af07c8700",
+      "machineText": "最外層元素會填滿視窗，除非您為其指定寬度或高度。",
+      "status": "machine-translated",
+      "sourcePreview": "The outermost element fills the window, unless you give it a width or height of its own.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "23b1088de89faf74e2ac53ef8d262ee72194ee308f81b1effa7eac2670f25999",
+      "targetHash": "ee747475846178cd0a0f4a5a37bd4f4ff0ca3537df2a7660ef04cf6f219f7473",
+      "machineHash": "ee747475846178cd0a0f4a5a37bd4f4ff0ca3537df2a7660ef04cf6f219f7473",
+      "machineText": "間隙與內距",
+      "status": "machine-translated",
+      "sourcePreview": "Gap and padding",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "d8daefafa9aed2a714d94455bf8abc9e9bdd46e4fa3a8202da3d9156e7c5a1be",
+      "targetHash": "b380bc9f931dae827c7a75ff632f133d9bd7faa0be4cf3b35c82740cc9e547dd",
+      "machineHash": "b380bc9f931dae827c7a75ff632f133d9bd7faa0be4cf3b35c82740cc9e547dd",
+      "machineText": "`Gap`是子元素之間的空間。`Padding`是元素邊緣內側的空間，`Margin`則是其外側的空間。尺寸使用邏輯像素，因此在高密度螢幕上看起來也相同。",
+      "status": "machine-translated",
+      "sourcePreview": "`Gap` is the space between children. `Padding` is the space inside an element's edges, and `Margin` …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "7950aca6da682a5e4cf2c039a782ba72ad0087ab1b0ae802dd4a6c9b8f4b613a",
+      "targetHash": "ae36870a4e069b1e17f0a9456aef961b7a4c448268f5f8c30d10765e36ec400e",
+      "machineHash": "ae36870a4e069b1e17f0a9456aef961b7a4c448268f5f8c30d10765e36ec400e",
+      "machineText": "`Padding`和`Margin`可接受一個值來設定所有邊、兩個值依序設定上下及左右，或四個值依序設定上、右、下、左。其他數量的值都會被忽略。`GapXY(row, column)`可為列與欄設定不同的間隙。",
+      "status": "machine-translated",
+      "sourcePreview": "`Padding` and `Margin` take one value for all sides, two for top and bottom then left and right, or …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0008-heading-01": {
+      "sourceHash": "a06e2cd324c746c911f555509dc55ab69995387912775fdce9569024c76c98ff",
+      "targetHash": "9710ba7b5c9ccfe6c363e79ac8d2fdcd14d1fff37ee30562c37686ba489b6ffa",
+      "machineHash": "9710ba7b5c9ccfe6c363e79ac8d2fdcd14d1fff37ee30562c37686ba489b6ffa",
+      "machineText": "鏈式方法與 FlexStyle",
+      "status": "machine-translated",
+      "sourcePreview": "Chain methods and FlexStyle",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0009-text-01": {
+      "sourceHash": "64ef45ec0594395703404ab574782b39f838a4693d59283757b829d8f8af521b",
+      "targetHash": "65f94e7cc4250c299e8f4a25609ba72f1ab2882437e0685e3ecfe53b1ff9b10f",
+      "machineHash": "65f94e7cc4250c299e8f4a25609ba72f1ab2882437e0685e3ecfe53b1ff9b10f",
+      "machineText": "各指南採用鏈式方法。[元件頁面](/experimental/fluidui/reference/components/)則常改用帶有`fluidui.FlexStyle`的`fluidui.NewFlex`。兩者產生的結果相同：",
+      "status": "machine-translated",
+      "sourcePreview": "The guides chain methods. The [component pages](/experimental/fluidui/reference/components/) often u…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "52a0f9b65b278850b53aad23136b5d574299e8fb92311304346d19736b7e9cce",
+      "targetHash": "22b9f0b66212809c3ad296601fe4e83e2af02aaa81ce8382de2ec55a2576cd88",
+      "machineHash": "22b9f0b66212809c3ad296601fe4e83e2af02aaa81ce8382de2ec55a2576cd88",
+      "machineText": "方法",
+      "status": "machine-translated",
+      "sourcePreview": "Method",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0011-cell-01": {
+      "sourceHash": "4f150535e36437397311e7ace4ef726c14e8c38cc91e0fdfdd99e25d5a4376ea",
+      "targetHash": "501582c5f105e2bfafee7e10119390e6767f2c59422f6781a164b857b0b420bc",
+      "machineHash": "501582c5f105e2bfafee7e10119390e6767f2c59422f6781a164b857b0b420bc",
+      "machineText": "`FlexStyle`欄位",
+      "status": "machine-translated",
+      "sourcePreview": "`FlexStyle` field",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "61126c7eaf52b3d244c2f078bf9f67f63589fcfbbfc0eb1495a27e75c3a57511",
+      "targetHash": "61126c7eaf52b3d244c2f078bf9f67f63589fcfbbfc0eb1495a27e75c3a57511",
+      "status": "protected",
+      "sourcePreview": "`FlexRow`, `FlexColumn`"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "175f3a4829e41da5836ee8fc5324234e08634273ab57fa5ed6b2e7ea83f60636",
+      "targetHash": "f9c7d20ecf860e56ecc2ef02d465a538da2ed2cc24b6e2f22f7b25d49d28c008",
+      "machineHash": "f9c7d20ecf860e56ecc2ef02d465a538da2ed2cc24b6e2f22f7b25d49d28c008",
+      "machineText": "`Direction: fluidui.Row`或`fluidui.Column`",
+      "status": "machine-translated",
+      "sourcePreview": "`Direction: fluidui.Row` or `fluidui.Column`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0014-cell-01": {
+      "sourceHash": "9f554667275ddf272ad1acdbdac96907cd2dd62081bbd210c6c52ab9491d5067",
+      "targetHash": "9f554667275ddf272ad1acdbdac96907cd2dd62081bbd210c6c52ab9491d5067",
+      "status": "protected",
+      "sourcePreview": "`Gap(12)`"
+    },
+    "b0015-cell-01": {
+      "sourceHash": "a0f94e288f4e4b6060a49a2812395b84247a0695ac0fde5d9cfc79092a8e7606",
+      "targetHash": "a0f94e288f4e4b6060a49a2812395b84247a0695ac0fde5d9cfc79092a8e7606",
+      "status": "protected",
+      "sourcePreview": "`Gap: 12`"
+    },
+    "b0016-cell-01": {
+      "sourceHash": "b9e63518f9ae38576e0fc999c7e141041d4300a9a39b1e643381757e942facb7",
+      "targetHash": "b9e63518f9ae38576e0fc999c7e141041d4300a9a39b1e643381757e942facb7",
+      "status": "protected",
+      "sourcePreview": "`Padding(24)`"
+    },
+    "b0017-cell-01": {
+      "sourceHash": "2ca46afb969f7fd08c23017ad05cb3899b5a24c617dfcc64a73509dcd18c520f",
+      "targetHash": "2ca46afb969f7fd08c23017ad05cb3899b5a24c617dfcc64a73509dcd18c520f",
+      "status": "protected",
+      "sourcePreview": "`Padding: fluidui.AllEdges(24)`"
+    },
+    "b0018-cell-01": {
+      "sourceHash": "ec57cb6363b7778a830502aef0b24c9522a626654313aa8083971aa447408b7b",
+      "targetHash": "ec57cb6363b7778a830502aef0b24c9522a626654313aa8083971aa447408b7b",
+      "status": "protected",
+      "sourcePreview": "`Align(a)`"
+    },
+    "b0019-cell-01": {
+      "sourceHash": "a29d7769aa268703b03859165d263784e9687b3e7fa0ed790512c01a58e75faf",
+      "targetHash": "a29d7769aa268703b03859165d263784e9687b3e7fa0ed790512c01a58e75faf",
+      "status": "protected",
+      "sourcePreview": "`AlignItems: a`"
+    },
+    "b0020-cell-01": {
+      "sourceHash": "30f6564c43448ebfcaa701ec99eca2134a8fd49bea1d36677d4d2c9e53c4f6a9",
+      "targetHash": "30f6564c43448ebfcaa701ec99eca2134a8fd49bea1d36677d4d2c9e53c4f6a9",
+      "status": "protected",
+      "sourcePreview": "`AlignSelf(a)`"
+    },
+    "b0021-cell-01": {
+      "sourceHash": "d1f4d461dd678ab86b1496ac09097729f26865647b55058ef2c2a2b5e615504f",
+      "targetHash": "d1f4d461dd678ab86b1496ac09097729f26865647b55058ef2c2a2b5e615504f",
+      "status": "protected",
+      "sourcePreview": "`AlignSelf: a`"
+    },
+    "b0022-cell-01": {
+      "sourceHash": "c3fece04c0627368c66b1630382aaaa3a6b8713148eea48c4832dacf4e6537d2",
+      "targetHash": "c3fece04c0627368c66b1630382aaaa3a6b8713148eea48c4832dacf4e6537d2",
+      "status": "protected",
+      "sourcePreview": "`Justify(j)`"
+    },
+    "b0023-cell-01": {
+      "sourceHash": "70f56d757324f14442019e37b34988d118f052636c3f6208293d46453183199e",
+      "targetHash": "70f56d757324f14442019e37b34988d118f052636c3f6208293d46453183199e",
+      "status": "protected",
+      "sourcePreview": "`Justify: j`"
+    },
+    "b0024-cell-01": {
+      "sourceHash": "e7e0cdcffa5121b22822e1c6f5debdac3fa082b4c6281b6c89450cf6c32982c5",
+      "targetHash": "e7e0cdcffa5121b22822e1c6f5debdac3fa082b4c6281b6c89450cf6c32982c5",
+      "status": "protected",
+      "sourcePreview": "`Wrap()`"
+    },
+    "b0025-cell-01": {
+      "sourceHash": "db686d467e5a518c11e580f6e12090a8cd03d5874d65dd7a2de0c60f93507c17",
+      "targetHash": "db686d467e5a518c11e580f6e12090a8cd03d5874d65dd7a2de0c60f93507c17",
+      "status": "protected",
+      "sourcePreview": "`Wrap: fluidui.Wrap`"
+    },
+    "b0026-cell-01": {
+      "sourceHash": "e870e5e232de49879984717da9be0ec54ad475c386bad4313e6f62ea612f583f",
+      "targetHash": "e870e5e232de49879984717da9be0ec54ad475c386bad4313e6f62ea612f583f",
+      "status": "protected",
+      "sourcePreview": "`Grow(1)`"
+    },
+    "b0027-cell-01": {
+      "sourceHash": "68c47772f9785943eb2e556dbd18ce6402b1c19ce11a77e01bceeda878a58b16",
+      "targetHash": "68c47772f9785943eb2e556dbd18ce6402b1c19ce11a77e01bceeda878a58b16",
+      "status": "protected",
+      "sourcePreview": "`Grow: 1`"
+    },
+    "b0028-cell-01": {
+      "sourceHash": "a9bd4c4f8248b53e003e4b0fe657996a37d1d2a820fea1b4518c31b5e1893d05",
+      "targetHash": "a9bd4c4f8248b53e003e4b0fe657996a37d1d2a820fea1b4518c31b5e1893d05",
+      "status": "protected",
+      "sourcePreview": "`NoShrink()`"
+    },
+    "b0029-cell-01": {
+      "sourceHash": "b58270ecd802a14ceb583a256dbb8eeeda08417e29dfccbbc50cb8e8e64bab74",
+      "targetHash": "b58270ecd802a14ceb583a256dbb8eeeda08417e29dfccbbc50cb8e8e64bab74",
+      "status": "protected",
+      "sourcePreview": "`NoShrink: true`"
+    },
+    "b0030-cell-01": {
+      "sourceHash": "1622338b3c49e0e7b3ef5200d2cd7f8cd52833600b1f467f888b5e53565372ff",
+      "targetHash": "1622338b3c49e0e7b3ef5200d2cd7f8cd52833600b1f467f888b5e53565372ff",
+      "status": "protected",
+      "sourcePreview": "`Basis(l)`, `Width(l)`, `Height(l)`"
+    },
+    "b0031-cell-01": {
+      "sourceHash": "1ca09a5c29848f9a3eb4882dab523dda6bf1242c25944afed0b14b365696d4ac",
+      "targetHash": "1ca09a5c29848f9a3eb4882dab523dda6bf1242c25944afed0b14b365696d4ac",
+      "status": "protected",
+      "sourcePreview": "`Basis: l`, `Width: l`, `Height: l`"
+    },
+    "b0032-text-01": {
+      "sourceHash": "2d07f6643f0bfc2f0c078b1e4db6cc6946d9d8f8b2d0dceadb52e102c0a9583d",
+      "targetHash": "b590038ec030e5686f2711754ca7de97b4398e974ad8d86b5aaba1540c5cd60e",
+      "machineHash": "b590038ec030e5686f2711754ca7de97b4398e974ad8d86b5aaba1540c5cd60e",
+      "machineText": "留空的`FlexStyle`表示列。`WithFlex(style)`會取代元素的完整版面配置樣式，因此未指定的欄位會被重設。若只要變更一項設定，請改用對應的方法。",
+      "status": "machine-translated",
+      "sourcePreview": "A `FlexStyle` left empty is a row. `WithFlex(style)` replaces an element's whole layout style, so fi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0033-heading-01": {
+      "sourceHash": "d6f8131140e382c4eecf7b5e9d9474e98a46de2281f48995a54f940bc6615207",
+      "targetHash": "246df7d8db841735af67be0ad56a5b830a2d2438b3d4284e3321b0512baf62fa",
+      "machineHash": "246df7d8db841735af67be0ad56a5b830a2d2438b3d4284e3321b0512baf62fa",
+      "machineText": "尺寸",
+      "status": "machine-translated",
+      "sourcePreview": "Sizing",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0034-text-01": {
+      "sourceHash": "3d6728ce20ab14e57f17937c4f6f6f8950c946f3c4a68084bd7331093ea8cbd5",
+      "targetHash": "9305783f0bf73e3ad17c55298f9d3e7d0374d1ed820046e95ffd9eea9827924a",
+      "machineHash": "9305783f0bf73e3ad17c55298f9d3e7d0374d1ed820046e95ffd9eea9827924a",
+      "machineText": "除非另有指定，元素的大小會以容納其內容所需為準。尺寸是`fluidui.Length`：",
+      "status": "machine-translated",
+      "sourcePreview": "An element is as big as its content needs, unless you say otherwise. A size is a `fluidui.Length`:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0035-text-01": {
+      "sourceHash": "0888800910c258117cda3e3e5061d832d7ba259980a9ccdc06337e13ef99d1ed",
+      "targetHash": "e607032a759c842ed770612a8f5097c326cfab307397db8a989e3e220e278acf",
+      "machineHash": "e607032a759c842ed770612a8f5097c326cfab307397db8a989e3e220e278acf",
+      "machineText": "`fluidui.Px(280)`是固定數量的邏輯像素。",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.Px(280)` is a fixed number of logical pixels.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0036-text-01": {
+      "sourceHash": "9d222c41973e77c226fa54d153221a6c089cf14b3d6887fee40f56cf15f4c254",
+      "targetHash": "17db80f026d17cb53a9fcf4d80cb780f57fae615bd073c70aff913139f994268",
+      "machineHash": "17db80f026d17cb53a9fcf4d80cb780f57fae615bd073c70aff913139f994268",
+      "machineText": "`fluidui.Percent(50)`是父元素的一半。請寫成`50`，而不是`0.5`。",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.Percent(50)` is half of the parent. Write `50`, not `0.5`.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0037-text-01": {
+      "sourceHash": "03164c88b9abee403ed2f3ba151c884c2508f259f4c3f7471a7122462578120b",
+      "targetHash": "d62230abebc5a50ad8baefe07571316deaeade26c9c1899b478fb7bb106a28fa",
+      "machineHash": "d62230abebc5a50ad8baefe07571316deaeade26c9c1899b478fb7bb106a28fa",
+      "machineText": "`fluidui.TextPx(32)`與`Px`類似，但會隨系統文字大小調整。請用它設定容納文字之控制項的高度。",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.TextPx(32)` is like `Px`, but grows with the system's text size. Use it for the height of a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "7810d97e70141fdef4f09192ede61b97c29fd77d0c2eca993fc0d22838620187",
+      "targetHash": "cdfd6b4d2ef2b84543aa24f3e53c62d40db11a43c024771a6d365e1bb415a915",
+      "machineHash": "cdfd6b4d2ef2b84543aa24f3e53c62d40db11a43c024771a6d365e1bb415a915",
+      "machineText": "將其中一種傳入`Width`、`Height`、`MinWidth`、`MaxWidth`、`MinHeight`或`MaxHeight`。此外也有簡便方法：",
+      "status": "machine-translated",
+      "sourcePreview": "Pass one to `Width`, `Height`, `MinWidth`, `MaxWidth`, `MinHeight` or `MaxHeight`. There are shortcu…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0039-cell-01": {
+      "sourceHash": "52a0f9b65b278850b53aad23136b5d574299e8fb92311304346d19736b7e9cce",
+      "targetHash": "22b9f0b66212809c3ad296601fe4e83e2af02aaa81ce8382de2ec55a2576cd88",
+      "machineHash": "22b9f0b66212809c3ad296601fe4e83e2af02aaa81ce8382de2ec55a2576cd88",
+      "machineText": "方法",
+      "status": "machine-translated",
+      "sourcePreview": "Method",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0040-cell-01": {
+      "sourceHash": "c3c25857485f013571610fea4359a139f334e1e84ebb3c827e466fc4eeca6931",
+      "targetHash": "40f6d6bab7e54cc462bb504e333949b1c44fa11d19b4492d386d660135de43ee",
+      "machineHash": "40f6d6bab7e54cc462bb504e333949b1c44fa11d19b4492d386d660135de43ee",
+      "machineText": "作用",
+      "status": "machine-translated",
+      "sourcePreview": "Does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0041-cell-01": {
+      "sourceHash": "00a715606d38b66bd6b9854a6ccfd269a17e6afb38d53a5a245f6d1320dd2ce6",
+      "targetHash": "00a715606d38b66bd6b9854a6ccfd269a17e6afb38d53a5a245f6d1320dd2ce6",
+      "status": "protected",
+      "sourcePreview": "`Size(48, 48)`"
+    },
+    "b0042-cell-01": {
+      "sourceHash": "8608f464fee0a18b31a856187d06cbe75e03ffe85d9ae4dada7e4815d6f54175",
+      "targetHash": "7e85e7c19feb76be6ce033d271def896b90b21650c2b2125ecc7b5d48c6d59ae",
+      "machineHash": "7e85e7c19feb76be6ce033d271def896b90b21650c2b2125ecc7b5d48c6d59ae",
+      "machineText": "以像素設定寬度和高度",
+      "status": "machine-translated",
+      "sourcePreview": "Sets width and height in pixels",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0043-cell-01": {
+      "sourceHash": "f906fee5c2a9551b859c146744684454c71b189b5738dbdb13bb931ff6cd6744",
+      "targetHash": "f906fee5c2a9551b859c146744684454c71b189b5738dbdb13bb931ff6cd6744",
+      "status": "protected",
+      "sourcePreview": "`Fluid()`"
+    },
+    "b0044-cell-01": {
+      "sourceHash": "a204a2df93039040db454f813cb09e702b74a56b86dba2111452cde37010ed52",
+      "targetHash": "dbe5bb7504829881e12cdf480d498ad890827a85c21f7f9e2c26b8920ff3b6df",
+      "machineHash": "dbe5bb7504829881e12cdf480d498ad890827a85c21f7f9e2c26b8920ff3b6df",
+      "machineText": "寬度為100%",
+      "status": "machine-translated",
+      "sourcePreview": "Width of 100%",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0045-cell-01": {
+      "sourceHash": "726bc6779168c2c9196472a05201fa9c0f4111d0551c5ac6625629f2d329b673",
+      "targetHash": "726bc6779168c2c9196472a05201fa9c0f4111d0551c5ac6625629f2d329b673",
+      "status": "protected",
+      "sourcePreview": "`Fill()`"
+    },
+    "b0046-cell-01": {
+      "sourceHash": "55687eb090232ac2c6253718952621bd396e6e2c4d1b89016f5f18041228f864",
+      "targetHash": "a5933584b4de5a94969574d431216d2ea5a39ae4dfab3852aa0901ca7e052ad6",
+      "machineHash": "a5933584b4de5a94969574d431216d2ea5a39ae4dfab3852aa0901ca7e052ad6",
+      "machineText": "寬度和高度為100%",
+      "status": "machine-translated",
+      "sourcePreview": "Width and height of 100%",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0047-heading-01": {
+      "sourceHash": "ee8747e20064b364e409c38b83afa165b29a16673e03af8a402a73779099ebae",
+      "targetHash": "896741e389e1c1bea8c13c5c919f7a6453be536ab1bcdbf36acda172b8141bec",
+      "machineHash": "896741e389e1c1bea8c13c5c919f7a6453be536ab1bcdbf36acda172b8141bec",
+      "machineText": "放大與縮小",
+      "status": "machine-translated",
+      "sourcePreview": "Growing and shrinking",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0048-text-01": {
+      "sourceHash": "048e22af2f59b905fb4694e617987b015a33499d842361fee1baa12a3ea76c2c",
+      "targetHash": "9d1ecf75c5161024eefcbf8481ab67447c21a7f76a4e41f9b020a27c98837012",
+      "machineHash": "9d1ecf75c5161024eefcbf8481ab67447c21a7f76a4e41f9b020a27c98837012",
+      "machineText": "在列或欄中，`Grow`會分配剩餘空間。設定為`Grow(2)`的元素獲得的空間，是設定為`Grow(1)`之元素的兩倍。`Basis`是分配空間前，元素沿列或欄方向的起始尺寸。",
+      "status": "machine-translated",
+      "sourcePreview": "In a row or column, `Grow` shares out the space left over. An element with `Grow(2)` takes twice as …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "7c976ec34d4eb6c41e6ba800105715570ca43fc1652ee91c551ddc18e032c2ba",
+      "targetHash": "c0c22f9c4a56df48cebba9885a532b2d072d50c30c3d40beb62ad12cc71a92b6",
+      "machineHash": "c0c22f9c4a56df48cebba9885a532b2d072d50c30c3d40beb62ad12cc71a92b6",
+      "machineText": "若要讓各欄無論內容為何都具有相同寬度，請將每一欄的起始尺寸設為零：",
+      "status": "machine-translated",
+      "sourcePreview": "For columns of equal width, whatever they contain, start each from nothing:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0050-text-01": {
+      "sourceHash": "cc4607e521755c84cce5330f1c9726c1856baf16f327f934aa62f2bf677dfe5e",
+      "targetHash": "8f35ec51203f60c548b79b93371504a0330e9cc28d3157dc0d25b1826a066804",
+      "machineHash": "8f35ec51203f60c548b79b93371504a0330e9cc28d3157dc0d25b1826a066804",
+      "machineText": "空間不足時，元素會縮小，甚至可縮至完全消失。因此，請在有需要之處設定`MinWidth`或`MinHeight`，或呼叫`NoShrink`讓元素維持其尺寸：",
+      "status": "machine-translated",
+      "sourcePreview": "When there is not enough room, elements shrink. They can shrink to nothing, so set `MinWidth` or `Mi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0051-heading-01": {
+      "sourceHash": "9d597870c4b3f76d88d9f88411effb8f957b507e68be43af0b001e537bee0338",
+      "targetHash": "332e9adcbbec2b234307a114c61f05bb70040e3fed8eea914529db5deccae600",
+      "machineHash": "332e9adcbbec2b234307a114c61f05bb70040e3fed8eea914529db5deccae600",
+      "machineText": "對齊",
+      "status": "machine-translated",
+      "sourcePreview": "Alignment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0052-text-01": {
+      "sourceHash": "943a603e6897f05e4d572ef4d25ca429905c9d67d9570000d7fd3b89fd99b9b9",
+      "targetHash": "572f29a975f518ad88d4281747114ce89b17c789f017bedcfbda354ec37a37e5",
+      "machineHash": "572f29a975f518ad88d4281747114ce89b17c789f017bedcfbda354ec37a37e5",
+      "machineText": "`Justify`會沿著列或欄排列子元素。`Align`則沿其交叉方向排列子元素。兩者都設定在父元素上。",
+      "status": "machine-translated",
+      "sourcePreview": "`Justify` places children along the row or column. `Align` places them across it. Both are set on th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0053-text-01": {
+      "sourceHash": "82627e15343ab9825f88f6a8f314b5a35906585463e09f5af669394bc8fc4af1",
+      "targetHash": "5b55152055a54eab4d01faf5d0e6af616845dc14982460134d2202c8d09cae68",
+      "machineHash": "5b55152055a54eab4d01faf5d0e6af616845dc14982460134d2202c8d09cae68",
+      "machineText": "`Justify`：`JustifyStart`、`JustifyCenter`、`JustifyEnd`、`SpaceBetween`、`SpaceAround`及`SpaceEvenly`。",
+      "status": "machine-translated",
+      "sourcePreview": "`Justify`: `JustifyStart`, `JustifyCenter`, `JustifyEnd`, `SpaceBetween`, `SpaceAround` and `SpaceEv…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0054-text-01": {
+      "sourceHash": "9ff6db346aabda93382afbf9277e30b340062fb8a2091cde58a3f17fde359bc1",
+      "targetHash": "d3915f9f5c8102b872ac1ed46c21fc0e7fef7184eeca701e979b0472ccef8c87",
+      "machineHash": "d3915f9f5c8102b872ac1ed46c21fc0e7fef7184eeca701e979b0472ccef8c87",
+      "machineText": "`Align`：`AlignStretch`、`AlignStart`、`AlignCenter`、`AlignEnd`及`AlignBaseline`。如果都不設定，子元素會沿交叉方向延展。",
+      "status": "machine-translated",
+      "sourcePreview": "`Align`: `AlignStretch`, `AlignStart`, `AlignCenter`, `AlignEnd` and `AlignBaseline`. If you set non…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0055-text-01": {
+      "sourceHash": "3ecad0875e9bbb67548d83ebc9712a7318ce3ff4c61e3b3ed53af30f55c3c77d",
+      "targetHash": "8399cb61a10bb024512e81b27bf74a643232f865aa74fc37b9b144f225f7ebfe",
+      "machineHash": "8399cb61a10bb024512e81b27bf74a643232f865aa74fc37b9b144f225f7ebfe",
+      "machineText": "每個名稱都位於`fluidui`套件中，例如`fluidui.SpaceBetween`。`AlignSelf`可讓單一子元素採用與其他子元素不同的設定，`Center()`則會在兩個方向上將子元素置中。",
+      "status": "machine-translated",
+      "sourcePreview": "Each name is in the `fluidui` package, as in `fluidui.SpaceBetween`. `AlignSelf` lets one child diff…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0056-heading-01": {
+      "sourceHash": "bb1999072b6ed40a8bf4d73fbfc4f260b4db5f861c511aa3ce1a4cc31686c2d1",
+      "targetHash": "e74c3e6376d83749dde206efde9e8e6a992eed57de2323f6135e0cb1d6ee6678",
+      "machineHash": "e74c3e6376d83749dde206efde9e8e6a992eed57de2323f6135e0cb1d6ee6678",
+      "machineText": "換行",
+      "status": "machine-translated",
+      "sourcePreview": "Wrapping",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0057-text-01": {
+      "sourceHash": "c6bba6de28821640456c2eb5e2ad2bec43b5f1e84d4fce60eca5c3baf08d4caa",
+      "targetHash": "0edeb6136fe90561214e5d302251a4226d047d1b9a450f01047abc539e11d659",
+      "machineHash": "0edeb6136fe90561214e5d302251a4226d047d1b9a450f01047abc539e11d659",
+      "machineText": "當子元素無法容納時，`Wrap()`可讓列接續到新的一行。為每個子元素設定`Basis`作為其偏好的寬度，並設定`Grow(1)`來填滿所在行。",
+      "status": "machine-translated",
+      "sourcePreview": "`Wrap()` lets a row carry on to a new line when its children do not fit. Give each child a `Basis`, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0058-heading-01": {
+      "sourceHash": "59fdbab8d87b0ecff74d7f56b5b532ca546c2f689f00238b9b2b49f29447b59d",
+      "targetHash": "095ebb3ec6ac8bce9341de2a7e1bcc3d52aef05174fb14895c601a142ef9eb95",
+      "machineHash": "095ebb3ec6ac8bce9341de2a7e1bcc3d52aef05174fb14895c601a142ef9eb95",
+      "machineText": "格線",
+      "status": "machine-translated",
+      "sourcePreview": "Grids",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0059-text-01": {
+      "sourceHash": "90b790cbff5dfd27e2c260aaedad758e1a5144d6e958b6c73c66a61a385fcb5a",
+      "targetHash": "ad456f90e9137688fb57d10d9a51c0bac78da73c24389d6b7ac9751369a51d69",
+      "machineHash": "ad456f90e9137688fb57d10d9a51c0bac78da73c24389d6b7ac9751369a51d69",
+      "machineText": "若要讓各列與各欄彼此對齊，請使用`fluidui.NewGrid`。指定每一欄的寬度後，子元素會依序填入儲存格：",
+      "status": "machine-translated",
+      "sourcePreview": "For rows and columns that line up with each other, use `fluidui.NewGrid`. You say how wide each colu…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0060-text-01": {
+      "sourceHash": "9a7ff90200c3f7f7d47599dadeb9cdcb12dde9593afb8efdbb12814806ed4656",
+      "targetHash": "dbb61ba667216b451103ef78b7c7f64ab079641588f547cfa2d8dcc8a56ba295",
+      "machineHash": "dbb61ba667216b451103ef78b7c7f64ab079641588f547cfa2d8dcc8a56ba295",
+      "machineText": "`FixedTrack` 表示以像素為單位的寬度，`FractionTrack` 表示剩餘空間的占比，而\n`ContentTrack` 的寬度與其內容相同。`InGrid` 會放置一個子項目。欄從 1 開始計數，\n`ColumnSpan` 若為 `-1`，則會延伸至最後一欄。",
+      "status": "machine-translated",
+      "sourcePreview": "`FixedTrack` is a width in pixels, `FractionTrack` a share of what is left, and `ContentTrack` as wi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:39:52Z"
+    },
+    "b0061-heading-01": {
+      "sourceHash": "9b97629352c7291a4658a981fc4be16a69a0212c2d1545f0cfb2e548a0de4796",
+      "targetHash": "402c742f0983dda64ad193d9d8e675790ea621167e757bbe14d19160df7f7714",
+      "machineHash": "402c742f0983dda64ad193d9d8e675790ea621167e757bbe14d19160df7f7714",
+      "machineText": "捲動",
+      "status": "machine-translated",
+      "sourcePreview": "Scrolling",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0062-text-01": {
+      "sourceHash": "b10c861cfe6330e758f59d0b56b52c5dc9f9918993c883da4f8de38e6f22c26f",
+      "targetHash": "6d0155738fcde93843c7a64caa39e6f18ee354863e4274a04f1545c3c88395d6",
+      "machineHash": "6d0155738fcde93843c7a64caa39e6f18ee354863e4274a04f1545c3c88395d6",
+      "machineText": "視窗本身不會捲動。請將可能無法完整容納的內容放入`fluidui.ScrollArea`：",
+      "status": "machine-translated",
+      "sourcePreview": "A window does not scroll by itself. Put what may not fit in a `fluidui.ScrollArea`:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0063-text-01": {
+      "sourceHash": "22cb662e8629edfeda10ec068b034adfc8a54852978710bd3d19b9b8ac9b2b75",
+      "targetHash": "4fdede2130e4883126e1ea0c5512d18773d5cffb056cd20acf75850268e5e45c",
+      "machineHash": "4fdede2130e4883126e1ea0c5512d18773d5cffb056cd20acf75850268e5e45c",
+      "machineText": "捲動區域的初始尺寸為300乘以200。請使用`Fill`、`Size`或`Height`為其設定尺寸。",
+      "status": "machine-translated",
+      "sourcePreview": "A scroll area starts at 300 by 200. Give it a size with `Fill`, `Size` or `Height`.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0064-text-01": {
+      "sourceHash": "2ccd29108aafefbd42407eed66c23a56e2ba37597a09265d8f3f7bd8fb71bffc",
+      "targetHash": "ebefb24b13d40c4dad7f90ab529e7e44bee9b469006691f660e9e524060f23fa",
+      "machineHash": "ebefb24b13d40c4dad7f90ab529e7e44bee9b469006691f660e9e524060f23fa",
+      "machineText": "在其中放入一個列或欄，再將其他所有內容附加到該列或欄。",
+      "status": "machine-translated",
+      "sourcePreview": "Put one row or column inside it, and hang everything else on that.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0065-text-01": {
+      "sourceHash": "3b809df954ad806edf0ca10c7426282af358683ec44d69f55b1234b3b14baf47",
+      "targetHash": "2df3f6705ed057468574c594b060524b389e7f48fe2ead406a41461b869423db",
+      "machineHash": "2df3f6705ed057468574c594b060524b389e7f48fe2ead406a41461b869423db",
+      "machineText": "內容只會維持其要求的寬度，因此請加入`Fluid()`以填滿區域。",
+      "status": "machine-translated",
+      "sourcePreview": "The content is only as wide as it asks to be, so add `Fluid()` to fill the area.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0066-text-01": {
+      "sourceHash": "9c9ec62166cfb269e4dc17e6dd1d796a2cf83d8cf86191e84ec475b10017949b",
+      "targetHash": "c842bcb728b41bc698702759ec34d9925253ff486e7d21a1798a66730541cf83",
+      "machineHash": "c842bcb728b41bc698702759ec34d9925253ff486e7d21a1798a66730541cf83",
+      "machineText": "若是很長的記錄清單，請使用`fluidui.List`。它會自行捲動，而且只建立可見範圍內的列：請參閱[筆記應用程式](/experimental/fluidui/notes-app/)。",
+      "status": "machine-translated",
+      "sourcePreview": "For a long list of records, use `fluidui.List`. It scrolls by itself and only builds the rows in vie…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0067-heading-01": {
+      "sourceHash": "daf3930ad35664a86aa7a59d17b4a255c3dfb0da236e511c472daf39b7966dda",
+      "targetHash": "69dd0e6da396de669dfd693a8a6d68bb23ddc08b10414e8ffc0b9d17089d5c03",
+      "machineHash": "69dd0e6da396de669dfd693a8a6d68bb23ddc08b10414e8ffc0b9d17089d5c03",
+      "machineText": "窄視窗與手機",
+      "status": "machine-translated",
+      "sourcePreview": "Narrow windows and phones",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0068-text-01": {
+      "sourceHash": "1efecebac80e114fdc2e7f3f4401c1d2f9c9b2bea0f8ece728016c8edca2973b",
+      "targetHash": "d75a5e0a7c76ab4ad61e8263def6b67561e72352d1c28dab2bb73afcde6a69ae",
+      "machineHash": "d75a5e0a7c76ab4ad61e8263def6b67561e72352d1c28dab2bb73afcde6a69ae",
+      "machineText": "相同的版面配置會在桌面電腦與手機上執行，因此請允許其換行。這個程式包含一個側邊欄，旁邊排列數張卡片。在寬視窗中，兩者會並排顯示。空間不足以同時容納兩者時，內容會移到側邊欄下方：",
+      "status": "machine-translated",
+      "sourcePreview": "The same layout runs on a desktop and a phone, so let it wrap. This program is a sidebar beside some…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0069-text-01": {
+      "sourceHash": "9ce30efbfc6a33ee80619e1624540963146044e99944244ce8fc65099b4e33bc",
+      "targetHash": "a6a12535a2088202af131f1947ea7213cf7d7700bea4ff25531796d138ba986e",
+      "machineHash": "a6a12535a2088202af131f1947ea7213cf7d7700bea4ff25531796d138ba986e",
+      "machineText": "側邊欄要求200像素，內容則要求400。當視窗寬度小於600時，`Wrap`會將兩者排成兩行。接著，`Grow`會讓兩者分別橫向延展以填滿視窗。",
+      "status": "machine-translated",
+      "sourcePreview": "The sidebar asks for 200 pixels and the content for 400. When the window has less than 600, `Wrap` p…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0070-text-01": {
+      "sourceHash": "8fafdcf06c42a2be2a9ebe3d5e8eb52ef09482a193cc14dadd76c06f59f98592",
+      "targetHash": "a083082ffa99d43d2bb22fb3a3f7856eb03b116f6be6df7e47d869f44c339883",
+      "machineHash": "a083082ffa99d43d2bb22fb3a3f7856eb03b116f6be6df7e47d869f44c339883",
+      "machineText": "在寬視窗中，內容獲得的成長空間是側邊欄的四倍。",
+      "status": "machine-translated",
+      "sourcePreview": "In a wide window the content grows four times as much as the sidebar.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0071-text-01": {
+      "sourceHash": "e1cd33efda8e9261be969dbd98de66512d9d236bbe772bf0a0d9b82f3b774092",
+      "targetHash": "596344214c13b6641ad893d2906c01a1625d31b38b2667cce5ac357c8c02b8ee",
+      "machineHash": "596344214c13b6641ad893d2906c01a1625d31b38b2667cce5ac357c8c02b8ee",
+      "machineText": "卡片也會以相同方式換行，每行顯示三張、兩張或一張。",
+      "status": "machine-translated",
+      "sourcePreview": "The cards wrap in the same way, three or two or one to a line.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0072-text-01": {
+      "sourceHash": "4819fd46c6fc89d0fc45347f46f17f381edf4845a448dc991ef84169d003dbde",
+      "targetHash": "e738d3f95376a0a177c8a5c7c5e0486b23206428aba76f997d484e3030c8407b",
+      "machineHash": "e738d3f95376a0a177c8a5c7c5e0486b23206428aba76f997d484e3030c8407b",
+      "machineText": "`MinHeight(fluidui.Percent(100))`會讓頁面高度至少與視窗相同。",
+      "status": "machine-translated",
+      "sourcePreview": "`MinHeight(fluidui.Percent(100))` makes the page at least as tall as the window.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0073-text-01": {
+      "sourceHash": "3e7275ec88f1861e9146bd2137f2d237377a401281ca428502091496f406699f",
+      "targetHash": "753a5d67aae2cebc7e0d7f65fe48464c675a018bb73d745c312ef27f9d3a237f",
+      "machineHash": "753a5d67aae2cebc7e0d7f65fe48464c675a018bb73d745c312ef27f9d3a237f",
+      "machineText": "若要在不調整視窗大小的情況下查看窄版配置，請擷取其圖片：",
+      "status": "machine-translated",
+      "sourcePreview": "To see the narrow layout without resizing a window, take a picture of it:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0074-text-01": {
+      "sourceHash": "75d6ff74f8fd85e764ef100f51bd06b889cd0787771de7292c3797d0125fedcc",
+      "targetHash": "3626f635f78c55efd11264f8c016eeaae25281593745b4532509e4c1452e4709",
+      "machineHash": "3626f635f78c55efd11264f8c016eeaae25281593745b4532509e4c1452e4709",
+      "machineText": "[手機與平板電腦](/experimental/fluidui/mobile/)說明如何在裝置上執行。",
+      "status": "machine-translated",
+      "sourcePreview": "[Phones and tablets](/experimental/fluidui/mobile/) says how to run it on a device.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "b0075-text-01": {
+      "sourceHash": "4df8deb3c30f59332a8f6a7c81b573384491431a144776219922cf64eec7c196",
+      "targetHash": "3843ac3f6a92520b077d19f6c29bb27948cf09489e0645e519bbf2d6a12a25e1",
+      "machineHash": "3843ac3f6a92520b077d19f6c29bb27948cf09489e0645e519bbf2d6a12a25e1",
+      "machineText": "下一步：[狀態與繫結](/experimental/fluidui/state/)。",
+      "status": "machine-translated",
+      "sourcePreview": "Next: [State and binding](/experimental/fluidui/state/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "fm-description": {
+      "sourceHash": "cbc3444a397ef234a23e2968ab49666187789953a6b76269a32fc4db575471d4",
+      "targetHash": "845f63f1a199cc9fa879939357643b5b8b61e3e4e2e0ebe60dfeab132ce13782",
+      "machineHash": "845f63f1a199cc9fa879939357643b5b8b61e3e4e2e0ebe60dfeab132ce13782",
+      "machineText": "配置 FluidUI 視窗：列與欄、間距、尺寸、換行、格線、捲動及窄螢幕。",
+      "status": "machine-translated",
+      "sourcePreview": "Arrange a FluidUI window: rows and columns, spacing, sizing, wrapping, grids, scrolling and narrow s…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    },
+    "fm-title": {
+      "sourceHash": "a511909161e1b84fb81b52028fc2ce79525a96b40ccda823caa4a66ee64772b5",
+      "targetHash": "b440fc2cad7faa6d57adc7003fd96b7034e220537b6e8b111c323ea30aefa986",
+      "machineHash": "b440fc2cad7faa6d57adc7003fd96b7034e220537b6e8b111c323ea30aefa986",
+      "machineText": "版面配置",
+      "status": "machine-translated",
+      "sourcePreview": "Layout",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:45Z"
+    }
+  }
+}

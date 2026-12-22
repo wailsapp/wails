@@ -161,4 +161,4 @@ Constructor 的畫布會顯示靜止狀態的節點，因此動態效果不會�
 
 檢視可以為 `blur` 和 `brightness` 等濾鏡加上動畫，也支援上述的 `wipe` 效果。有些功能僅在 Go 中提供：文字動態效果、`WithWipe`、變體、拖曳、時間軸、粒子、玻璃和著色器。`go-element` 節點可以將其中任何一項放入檢視中：請參閱專案 `AGENTS.md` 中的檢視指南。
 
-下一步：[元件庫](/experimental/fluidui/components/)。
+下一步：[螢幕截圖與 AI 代理程式](/experimental/fluidui/agents/)。

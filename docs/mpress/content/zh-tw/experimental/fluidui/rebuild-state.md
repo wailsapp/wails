@@ -122,4 +122,4 @@ count := fluidui.NewProperty(0).Named("count")
 
 使用相同的名稱，無須重新建置即可檢視及變更執行中應用程式的屬性。Constructor 的**狀態**面板會列出這些屬性：請參閱[狀態面板](/experimental/constructor/visual-editor/#the-state-panel)。AI 代理程式也能透過應用程式的工具執行相同操作：請參閱[螢幕擷取畫面與 AI 代理程式](/experimental/fluidui/agents/)。
 
-返回[快速入門](/experimental/fluidui/first-app/)。
+下一步：[已知限制](/experimental/fluidui/what-to-expect/)。

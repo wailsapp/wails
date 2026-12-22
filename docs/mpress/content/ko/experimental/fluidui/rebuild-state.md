@@ -121,4 +121,4 @@ Windows에서는 새 빌드가 시작되기 전에 실행 중인 빌드가 중�
 
 같은 이름을 사용하면 다시 빌드하지 않고도 실행 중인 애플리케이션의 속성을 확인하고 변경할 수 있습니다. Constructor의 **상태** 패널에 이러한 속성이 표시됩니다. [상태 패널](/experimental/constructor/visual-editor/#the-state-panel)을 참조하세요. AI 에이전트도 애플리케이션의 도구를 통해 같은 작업을 수행합니다. [스크린샷 및 AI 에이전트](/experimental/fluidui/agents/)를 참조하세요.
 
-[빠른 시작](/experimental/fluidui/first-app/)으로 돌아갑니다.
+다음: [알려진 제한 사항](/experimental/fluidui/what-to-expect/).

@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:37:02Z"
     },
     "b0012-text-01": {
-      "sourceHash": "d92b2d67f889e5b2e8bf39ce62df19e78af4eb47c4d072f59d042ff21ccfee7b",
-      "targetHash": "162a6a26af4fcb9b30b3a78ddb71a62fb4e140ed881d08cb96b117ab73e1de4d",
-      "machineHash": "162a6a26af4fcb9b30b3a78ddb71a62fb4e140ed881d08cb96b117ab73e1de4d",
-      "machineText": "アニメーションは、すべてのスキンのあらゆる要素に組み込まれているため、設定は不要です。全体を確認する最も手早い方法は、説明を読みながらコピーもできるツアーです。これは1つの`main.go`です。",
+      "sourceHash": "719d25b23125a9d65f31b95c929d3e6aac443c4541eb1e774ace0afc2a0f2f89",
+      "targetHash": "f0b05d82b87bf0f9637154154101c42660b3673370e5c32eabb027f746b885c7",
+      "machineHash": "f0b05d82b87bf0f9637154154101c42660b3673370e5c32eabb027f746b885c7",
+      "machineText": "アニメーションは、すべてのスキンのすべての要素に組み込まれており、設定は不要です。その全体を確認する最も手軽な方法は、読んでコードをコピーできるツアーです。これは単一の `main.go` です。97 プリセット、開始と終了、コンポーネントのトランジションとシェーダー、モーフィング、テキスト、パーティクル、ガラス効果を扱います：",
       "status": "machine-translated",
       "sourcePreview": "Animation is part of every element, in every skin, and needs no setup. The fastest way to see all of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:37:02Z"
+      "updatedAt": "2026-12-22T11:32:34Z"
     },
     "b0013-heading-01": {
       "sourceHash": "b9f9d1efb6758540c07ca8ed779c5017b999aa97649ba580aabe44819d96f6d3",
@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:37:02Z"
     },
     "b0014-text-01": {
-      "sourceHash": "d1c18d1b46cdd4a5cb4eaec7c2f78a5f7a2c4d778a202dfacecdcaa657bbd29d",
-      "targetHash": "b7b1358b19735eebe556c82aa28d5560b5ccdf8708bc10235db159e32c647852",
-      "machineHash": "b7b1358b19735eebe556c82aa28d5560b5ccdf8708bc10235db159e32c647852",
-      "machineText": "このサンプルでは、97プリセット、開始と終了、コンポーネントのトランジションとシェーダー、モーフィング、テキスト、パーティクル、ガラス効果を扱います。以下は完全なプログラムです。タイルはプリセットを使って現れ、ポインターを重ねると浮き上がります。ボタンを使うと、終了時の動きで非表示にしたり、別のサイズへモーフィングしたりできます。",
+      "sourceHash": "f6684fe13c33c97bcab1978db8751cac75ebfe9d03f1ba51cbfcdd18388c41e0",
+      "targetHash": "97d5ec4ba1b89f540b01a7b91a5acbd6c10b2cc50c8b29a3d3685ea8f7f1db5a",
+      "machineHash": "97d5ec4ba1b89f540b01a7b91a5acbd6c10b2cc50c8b29a3d3685ea8f7f1db5a",
+      "machineText": "これは完全なプログラムです。タイルはフェードしながら上昇して現れ、ホバーすると持ち上がります。ボタンを使うと、終了アニメーションでタイルを非表示にしたり、別のサイズへモーフィングしたりできます：",
       "status": "machine-translated",
-      "sourcePreview": "It covers the 97 presets, enter and exit, component transitions and shaders, morphing, text, particl…",
+      "sourcePreview": "This is a whole program. The tile fades and rises in, hovering lifts it, and the buttons hide it wit…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:37:02Z"
+      "updatedAt": "2026-12-22T11:32:34Z"
     },
     "b0015-heading-01": {
       "sourceHash": "52e79fb87c3795ac2d225950a9a7038030ddf71bc267d120923e89dffcc4bc16",
@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:37:02Z"
     },
     "b0018-text-01": {
-      "sourceHash": "93e56c7a5eb3da7f82ab38c7c31afeab8d4cfeb849dca3381993ca9747cab34c",
-      "targetHash": "7612b94376055ecc63367e11ea1775e5f57f4294dcd0bdd94b16cdaaf9c0d3e5",
-      "machineHash": "7612b94376055ecc63367e11ea1775e5f57f4294dcd0bdd94b16cdaaf9c0d3e5",
-      "machineText": "次へ：[スクリーンショットとAIエージェント](/experimental/fluidui/agents/)。",
+      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
+      "targetHash": "5371945126f7737c345f2e56c52be182fc30f059f5948bf7aeeff0da1831e84c",
+      "machineHash": "5371945126f7737c345f2e56c52be182fc30f059f5948bf7aeeff0da1831e84c",
+      "machineText": "次へ：[背景](/experimental/fluidui/backgrounds/)。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Screenshots and AI agents](/experimental/fluidui/agents/).",
+      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:37:02Z"
+      "updatedAt": "2026-12-22T11:32:34Z"
     },
     "fm-description": {
       "sourceHash": "3a00ce9d4e526f3f1372ff0defaaa44866d83217dbaf591868bb8c585e99d1f1",

@@ -156,4 +156,4 @@ Celulares e tablets não preservam nada: o aplicativo é executado no dispositiv
 
 Os mesmos nomes permitem ver e alterar as propriedades de um aplicativo em execução sem recompilá-lo. O painel **Estado** do Constructor as lista: consulte [O painel Estado](/experimental/constructor/visual-editor/#the-state-panel). Um agente de IA faz o mesmo por meio das ferramentas do aplicativo: consulte [Capturas de tela e agentes de IA](/experimental/fluidui/agents/).
 
-Voltar para [Início rápido](/experimental/fluidui/first-app/).
+A seguir: [Limitações conhecidas](/experimental/fluidui/what-to-expect/).

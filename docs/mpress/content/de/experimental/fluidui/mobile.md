@@ -130,4 +130,4 @@ Auf einem Smartphone ist `runtime.GOOS` entweder `"ios"` oder `"android"`. Eine 
 
 Ein Dialog zum Speichern einer Datei gibt auf beiden Plattformen einen Fehler zurück, und unter Android kann kein Ordner ausgewählt werden. Schreiben Sie stattdessen in den eigenen Speicher der App und bieten Sie an, das erstellte Ergebnis zu teilen.
 
-Weiter: [Befehlsreferenz](/experimental/fluidui/reference/).
+Weiter: [Komponentengalerie](/experimental/fluidui/components/).

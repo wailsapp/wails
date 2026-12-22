@@ -155,4 +155,4 @@ Ponsel dan tablet tidak mempertahankan apa pun: aplikasi berjalan di perangkat, 
 
 Nama yang sama memungkinkan Anda melihat dan mengubah properti aplikasi yang sedang berjalan tanpa melakukan build ulang. Panel **Status** di Constructor mencantumkan properti tersebut: lihat [Panel Status](/experimental/constructor/visual-editor/#the-state-panel). Agen AI melakukan hal yang sama melalui alat aplikasi: lihat [Tangkapan layar dan agen AI](/experimental/fluidui/agents/).
 
-Kembali ke [Mulai cepat](/experimental/fluidui/first-app/).
+Berikutnya: [Batasan yang diketahui](/experimental/fluidui/what-to-expect/).

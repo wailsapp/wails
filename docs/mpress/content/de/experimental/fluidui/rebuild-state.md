@@ -120,4 +120,4 @@ Auf Smartphones und Tablets wird nichts beibehalten: Die Anwendung läuft auf de
 
 Mit denselben Namen kannst du die Eigenschaften einer laufenden Anwendung ohne erneuten Build anzeigen und ändern. Sie werden in Constructors Bereich **Zustand** aufgeführt: siehe [Der Bereich „Zustand“](/experimental/constructor/visual-editor/#the-state-panel). Ein KI-Agent erledigt dasselbe über die Werkzeuge der Anwendung: siehe [Screenshots und KI-Agenten](/experimental/fluidui/agents/).
 
-Zurück zu [Schnellstart](/experimental/fluidui/first-app/).
+Weiter: [Bekannte Einschränkungen](/experimental/fluidui/what-to-expect/).

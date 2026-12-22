@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:33:34Z"
     },
     "b0012-text-01": {
-      "sourceHash": "d92b2d67f889e5b2e8bf39ce62df19e78af4eb47c4d072f59d042ff21ccfee7b",
-      "targetHash": "b69a6287340c7f0e1b5a20d749974115c05ff4180daeae758513ccba81b2f9f0",
-      "machineHash": "b69a6287340c7f0e1b5a20d749974115c05ff4180daeae758513ccba81b2f9f0",
-      "machineText": "每種外觀樣式的每個元素都內建動畫，無須設定。要查看所有動畫，最快的方法是參閱一個可閱讀並複製內容的導覽；它就是單一的`main.go`：",
+      "sourceHash": "719d25b23125a9d65f31b95c929d3e6aac443c4541eb1e774ace0afc2a0f2f89",
+      "targetHash": "c9edbd43ff5db41bfd0476bc584c8817c3640bd15e3e9c13ea06eec72f6567d2",
+      "machineHash": "c9edbd43ff5db41bfd0476bc584c8817c3640bd15e3e9c13ea06eec72f6567d2",
+      "machineText": "每個外觀中的每個元素都內建動畫，不需要任何設定。要查看所有動畫，最快的方法是閱讀並複製這份導覽；它是一個`main.go`。其中涵蓋97預設效果、進入與退出、元件轉場與著色器、變形、文字、粒子和玻璃效果：",
       "status": "machine-translated",
       "sourcePreview": "Animation is part of every element, in every skin, and needs no setup. The fastest way to see all of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:33:34Z"
+      "updatedAt": "2026-12-22T11:29:21Z"
     },
     "b0013-heading-01": {
       "sourceHash": "b9f9d1efb6758540c07ca8ed779c5017b999aa97649ba580aabe44819d96f6d3",
@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:33:34Z"
     },
     "b0014-text-01": {
-      "sourceHash": "d1c18d1b46cdd4a5cb4eaec7c2f78a5f7a2c4d778a202dfacecdcaa657bbd29d",
-      "targetHash": "bcadc1253259a6778e7d5c2ac7e69315f461510d04025552d9a5183929a20b00",
-      "machineHash": "bcadc1253259a6778e7d5c2ac7e69315f461510d04025552d9a5183929a20b00",
-      "machineText": "它涵蓋97預設效果、進入與退出、元件轉場與著色器、形變、文字、粒子及玻璃效果。以下是完整程式。圖塊會以預設效果進入，游標停留時向上浮起；按鈕則可使用退出效果將其隱藏，並將其形變為另一種尺寸：",
+      "sourceHash": "f6684fe13c33c97bcab1978db8751cac75ebfe9d03f1ba51cbfcdd18388c41e0",
+      "targetHash": "2d2ed6f58b5ec1818481400101ef51bff4ea5b46b5e47015f72e1e98e1f61ef9",
+      "machineHash": "2d2ed6f58b5ec1818481400101ef51bff4ea5b46b5e47015f72e1e98e1f61ef9",
+      "machineText": "這是一個完整的程式。圖塊會淡入並向上升起；游標停留時，圖塊會抬升；按鈕則可使用退出效果將其隱藏，或將其變形成其他大小：",
       "status": "machine-translated",
-      "sourcePreview": "It covers the 97 presets, enter and exit, component transitions and shaders, morphing, text, particl…",
+      "sourcePreview": "This is a whole program. The tile fades and rises in, hovering lifts it, and the buttons hide it wit…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:33:34Z"
+      "updatedAt": "2026-12-22T11:29:21Z"
     },
     "b0015-heading-01": {
       "sourceHash": "52e79fb87c3795ac2d225950a9a7038030ddf71bc267d120923e89dffcc4bc16",
@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:33:34Z"
     },
     "b0018-text-01": {
-      "sourceHash": "93e56c7a5eb3da7f82ab38c7c31afeab8d4cfeb849dca3381993ca9747cab34c",
-      "targetHash": "6cf0b078f8ee21bc84adfa3e366e25da9b66abd8db434beed0652c0e87cc7a5f",
-      "machineHash": "6cf0b078f8ee21bc84adfa3e366e25da9b66abd8db434beed0652c0e87cc7a5f",
-      "machineText": "下一篇：[螢幕擷取畫面與 AI 代理程式](/experimental/fluidui/agents/)。",
+      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
+      "targetHash": "73323cca655ef6fb40f94be071d6c7b24819f30af7b4c06c3e259dd81facd6c4",
+      "machineHash": "73323cca655ef6fb40f94be071d6c7b24819f30af7b4c06c3e259dd81facd6c4",
+      "machineText": "下一節：[背景](/experimental/fluidui/backgrounds/)。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Screenshots and AI agents](/experimental/fluidui/agents/).",
+      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:33:34Z"
+      "updatedAt": "2026-12-22T11:29:21Z"
     },
     "fm-description": {
       "sourceHash": "3a00ce9d4e526f3f1372ff0defaaa44866d83217dbaf591868bb8c585e99d1f1",

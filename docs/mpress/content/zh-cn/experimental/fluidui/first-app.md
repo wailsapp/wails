@@ -179,4 +179,4 @@ go doc github.com/wailsapp/wails/v3/pkg/fluidui Element.BindValue
 go doc github.com/wailsapp/wails/v3/pkg/fluidui/window
 ```
 
-下一步：[编写笔记应用](/experimental/fluidui/notes-app/)。
+下一步：阅读[教程：笔记应用](/tutorials/05-notes-fluidui/)；或者，如果想先了解相关理念，请阅读[FluidUI 的工作原理](/experimental/fluidui/how-it-works/)。

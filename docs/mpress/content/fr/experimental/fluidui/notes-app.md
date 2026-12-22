@@ -1,14 +1,13 @@
 ---
-title: "Créer une application de notes"
-description: "Une application de notes dans un seul fichier Go : propriétés, actions et listes, puis enregistrements dans une base de données."
+title: "Listes, formulaires et données"
+description: "Des listes d’enregistrements, un formulaire pour en modifier un et un stockage sur disque ou dans une base de données, illustrés par une application de notes dans un seul fichier Go."
 slug: "experimental/fluidui/notes-app"
 sourcePath: "experimental/fluidui/notes-app.md"
 ---
 
-Voici une application complète dans un seul fichier : une liste de notes, un formulaire pour en modifier une et des données JSON sur disque. Remplacez tout le contenu de `main.go` par celui-ci, puis enregistrez le fichier.
+Ce guide présente les éléments nécessaires à la plupart des applications : une liste d’enregistrements, un formulaire pour en modifier un et un emplacement où les conserver, sur disque ou dans une base de données. Il s’appuie sur une application complète, une application de notes dans un seul fichier, puis en explique chaque partie. Remplacez tout le contenu de `main.go` par celui-ci, puis enregistrez.
 
-Une version plus progressive, expliquée pas à pas, construit l’application élément par élément et stocke les données dans une base de données.
-Pour la suivre, consultez [Notes en Go avec FluidUI](/tutorials/05-notes-fluidui/). Pour créer une application de notes sans écrire de code Go, consultez [Une application de notes à partir d’un fichier de données](/experimental/constructor/notes-app/).
+Il suppose que vous connaissez [État et liaison](/experimental/fluidui/state/) et [Événements et actions](/experimental/fluidui/events/). Si vous préférez construire la même application étape par étape, suivez le tutoriel [Des notes en Go avec FluidUI](/tutorials/05-notes-fluidui/). Pour créer une application de notes sans écrire de Go, consultez [Une application de notes à partir d’un fichier de données](/experimental/constructor/notes-app/).
 
 ## L’application complète
 
@@ -164,45 +163,45 @@ func main() {
 }
 ```
 
-@image{light="/assets/fluidui/notes-light.webp" dark="/assets/fluidui/notes-dark.webp" alt="L’application de notes avec trois notes : Courses est sélectionnée dans la liste, et son titre ainsi que son contenu sont ouverts pour modification, avec les boutons Enregistrer et Supprimer" expand}
+@image{light="/assets/fluidui/notes-light.webp" dark="/assets/fluidui/notes-dark.webp" alt="L’application avec trois notes : Courses est sélectionnée dans la liste, et son titre ainsi que son contenu sont ouverts pour modification avec les boutons Enregistrer et Supprimer" expand}
 
 ## Fonctionnement de l’application de notes
 
 ### Un seul type pour tout
 
-`Note` remplit quatre rôles : il représente une ligne de la liste, la valeur du formulaire, l’argument de l’enregistrement et les données écrites sur disque. Aucun champ n’est copié d’une structure à une autre.
+`Note` remplit quatre rôles : c’est une ligne de la liste, la valeur du formulaire, l’argument de l’enregistrement et ce qui est stocké sur disque. Aucun champ n’est copié d’une structure à une autre.
 
 ### Fenêtre et état
 
-`notes` est la fenêtre, et `window.Content` la reçoit, car une fonction qui renvoie un `Element` suffit à une fenêtre. `rows` contient toutes les notes. `current` contient celle en cours de modification, qui constitue un brouillon. Toute modification de ce brouillon est répercutée dans `rows` lors de l’exécution de `save`.
+`notes` est la fenêtre, et `window.Content` la reçoit, car une fonction qui renvoie un `Element` suffit à une fenêtre. `rows` contient toutes les notes. `current` contient celle en cours de modification, qui constitue un brouillon. Toute modification apportée à celui-ci atteint `rows` lors de l’exécution de `save`.
 
 ### La liste
 
-`fluidui.List` affiche `rows`, avec un `Element` par ligne. Seules les lignes visibles existent : dix mille notes ne coûtent donc pas plus qu’un écran rempli. `Key` indique ce qui identifie une ligne. `Select` copie la ligne sélectionnée dans `current` ; cliquer sur une ligne remplit donc le formulaire. Une valeur dont la clé ne correspond à aucune ligne ne sélectionne rien. C’est ainsi que **Nouvelle note** crée une note qui ne figure pas encore dans la liste, et que la suppression d’une ligne vide `current`.
+`fluidui.List` affiche `rows`, avec un `Element` par ligne. Seules les lignes visibles existent : dix mille notes ne coûtent donc pas plus qu’un plein écran. `Key` indique ce qui identifie une ligne. `Select` copie la ligne sélectionnée dans `current` ; appuyer sur une ligne remplit donc le formulaire. Une valeur dont la clé ne correspond à aucune ligne ne sélectionne rien. C’est ainsi que **Nouvelle note** crée une note qui ne figure pas encore dans la liste, et que la suppression d’une ligne vide `current`.
 
 ### Identifiants
 
-Seuls les éléments sur lesquels un test clique, dans lesquels il saisit du texte ou dont il lit le contenu possèdent un identifiant. Ces identifiants sont des constantes : une faute de frappe empêche donc la compilation. Rien d’autre n’en a besoin : une fenêtre désigne les autres éléments par leur emplacement, et les lignes d’une liste par leur emplacement dans la ligne.
+Seuls les éléments sur lesquels un test appuie, dans lesquels il saisit du texte ou dont il lit le contenu possèdent un identifiant. Ces identifiants sont des constantes : une faute de frappe empêche donc la compilation. Aucun autre élément n’en a besoin : une fenêtre désigne les autres par leur emplacement, et les lignes d’une liste par leur emplacement dans la ligne.
 
 ### Champs et valeurs dérivées
 
-`fluidui.FieldOf` expose un champ de `current` sous une forme à laquelle un contrôle peut se lier. Ainsi, saisir du texte dans **Titre** modifie `Title` sans toucher à `Body`. `fluidui.Computed` produit une valeur dérivée qui reste à jour : ici, le nombre de notes et le choix entre l’affichage du formulaire et celui de l’indication.
+`fluidui.FieldOf` présente un champ de `current` sous une forme à laquelle un contrôle peut se lier. Ainsi, saisir du texte dans **Titre** modifie `Title` sans toucher à `Body`. `fluidui.Computed` dérive une valeur qui reste à jour : ici, le nombre de notes et le choix entre l’affichage du formulaire et celui de l’indication.
 
 ### Le formulaire et ses actions
 
-`fluidui.FormOf` est un formulaire associé à `current`. `Required` suffit : cliquez sur **Enregistrer** avec un titre vide, et le champ en indique la raison puis reçoit le focus. Le dernier bouton de la variante par défaut soumet le formulaire, tout comme la touche Entrée dans un champ sur une seule ligne, puis `save` s’exécute avec la note telle qu’elle était à cet instant. Les actions s’exécutent une par une, dans l’ordre et hors du thread de l’interface utilisateur ; `save` et `remove` peuvent donc lire et définir `rows` sans verrou. `DoWith` et `fluidui.With` appliquent le même traitement à **Supprimer**.
+`fluidui.FormOf` est un formulaire portant sur `current`. `Required` suffit : si vous appuyez sur **Enregistrer** alors que le titre est vide, le champ en indique la raison et reçoit le focus. Le dernier bouton de sa variante par défaut envoie le formulaire, tout comme la touche Entrée dans un champ sur une seule ligne, puis `save` s’exécute avec la note telle qu’elle était à cet instant. Les actions s’exécutent une par une, dans l’ordre et hors du thread de l’interface ; `save` et `remove` peuvent donc lire et définir `rows` sans verrou. `DoWith` et `fluidui.With` appliquent le même traitement à **Supprimer**.
 
 ### Enregistrement sur disque
 
-`fluidui.Keep` appelle `store` après chaque modification, hors du thread de l’interface utilisateur : l’interface n’attend donc jamais le disque. Si d’autres modifications surviennent pendant l’enregistrement, seule la plus récente est écrite. `store` écrit un nouveau fichier, puis le renomme ; un échec d’écriture ne fait donc perdre aucune donnée. Stockez les données enregistrées dans `os.UserConfigDir()`, et non à côté de l’application, qui peut se trouver dans un emplacement où elle ne peut pas écrire.
+`fluidui.Keep` appelle `store` après chaque modification, hors du thread de l’interface, afin que celle-ci n’attende jamais le disque. Si des modifications surviennent pendant l’enregistrement, seule la plus récente est écrite. `store` écrit un nouveau fichier puis le renomme : un échec d’écriture n’entraîne donc aucune perte. Conservez vos données dans `os.UserConfigDir()`, et non à côté de l’application, qui peut se trouver dans un emplacement où elle ne peut pas écrire.
 
 ### Erreurs
 
-Lorsqu’une action ou un `Keep` renvoie une erreur, celle-ci s’affiche dans une notification toast ; `store` doit donc seulement indiquer ce qui s’est mal passé. Vous pouvez remplacer le comportement par défaut. `UI.OnActionError` reçoit chaque échec.
+Lorsqu’une action ou un `Keep` renvoie une erreur, celle-ci s’affiche dans une notification toast ; `store` doit donc seulement indiquer ce qui s’est mal passé. Ce comportement par défaut peut être remplacé. `UI.OnActionError` reçoit chaque échec.
 
 ## Listes d’enregistrements
 
-Une liste d’enregistrements est un `fluidui.Property` composé d’une tranche, d’une fonction qui crée une ligne et de `Key`. Remplacez `main.go` par ce code, puis exécutez-le. Il contient deux notes portant le même titre :
+Une liste d’enregistrements est constituée d’un `fluidui.Property` portant sur une tranche, d’une fonction qui crée une ligne et de `Key`. Remplacez `main.go` par ce qui suit, puis exécutez-le. Il contient deux notes ayant le même titre :
 
 <!-- compile: rows -->
 ```go
@@ -255,40 +254,25 @@ func main() {
 }
 ```
 
-@image{light="/assets/fluidui/rows-light.webp" dark="/assets/fluidui/rows-dark.webp" alt="Deux enregistrements portant le même titre, le second étant sélectionné, avec le champ en dessous qui affiche son contenu et indique quelle note a été ouverte" expand}
+@image{light="/assets/fluidui/rows-light.webp" dark="/assets/fluidui/rows-dark.webp" alt="Deux enregistrements portant le même titre, le second étant sélectionné, et le champ situé en dessous affichant son contenu ainsi que la note qui a été ouverte" expand}
 
 ### Pourquoi les lignes ont besoin de clés
 
-Cliquez sur la deuxième ligne : **Farine et beurre** s’affiche, car `Key` indique qu’une ligne est identifiée par son `ID`, indépendamment de ce qu’elle affiche. Vous pouvez ainsi enregistrer ou supprimer la ligne sélectionnée en toute sécurité. Les clés doivent être uniques, non vides et immuables pendant la modification d’un enregistrement : utilisez donc un identifiant, jamais un titre. `Select` nécessite `Key` et refuse de démarrer sans lui.
+Appuyez sur la deuxième ligne : **Farine et beurre** apparaît, car `Key` indique qu’une ligne est définie par son `ID`, quel que soit son contenu affiché. C’est ce qui permet d’enregistrer ou de supprimer la ligne sélectionnée en toute sécurité. Les clés doivent être uniques, ne doivent pas être vides et ne doivent pas changer lors de la modification d’un enregistrement. Utilisez donc un identifiant, jamais un titre. `Select` exige `Key` et refuse de démarrer sans lui.
 
 ### Sélection et ouverture des lignes
 
-`Select` conserve dans `current` une copie de la ligne entière, que le formulaire modifie. `OnRow` s’exécute dans la file d’actions avec la ligne sélectionnée ; cette opération peut donc être lente, et la fonction reçoit la ligne telle qu’elle était au moment de la sélection.
+`Select` conserve dans `current` une copie de la ligne entière, que le formulaire modifie. `OnRow` s’exécute dans la file d’attente des actions avec la ligne sélectionnée ; il peut donc être lent et reçoit la ligne telle qu’elle était à cet instant.
 
 ### Hauteur de la liste
 
-Une liste remplit son parent, sauf si vous lui attribuez une hauteur. Dans un élément défilant, aucune hauteur n’est disponible à remplir : la liste prend donc la hauteur de ses lignes, dans la limite de celle de la fenêtre, puis fait elle-même défiler le reste.
+Une liste remplit son parent, sauf si vous lui attribuez une hauteur. Dans un élément défilable, aucune hauteur n’est disponible à remplir : la liste est donc aussi haute que ses lignes, dans la limite de la hauteur de la fenêtre, puis fait elle-même défiler le reste.
 
-## Revenir en haut par défilement
-
-Une zone de défilement conserve son décalage lorsque son contenu change. Une page qui affiche un autre élément commence donc à l’endroit où le précédent avait été laissé. Lorsque l’utilisateur navigue, appelez `UI.ScrollTo` avec `0, 0` pour revenir en haut. `ui` est le `*fluidui.UI` de la fenêtre, c’est-à-dire le champ `UI` de son `window.View` :
-
-```go
-const pageArea = "page" // the ID given to the page's fluidui.ScrollArea
-
-nav := fluidui.NewNav("notes") // the name of the page to start on, not an ID
-nav.Watch(func(string) {
-	ui.Post(func() { _ = ui.ScrollTo(pageArea, 0, 0) })
-})
-```
-
-`ScrollToSmooth` accepte les mêmes arguments, mais effectue un défilement progressif jusqu’à cette position. Les deux fonctions limitent le décalage aux bornes du contenu et renvoient une erreur si l’identifiant ne désigne pas une zone de défilement.
-
-## Stocker les données dans une base de données
+## Stockage dans une base de données
 
 ### Définir la table
 
-`pkg/data` stocke des structures dans SQLite, entièrement en Go ; aucune bibliothèque C n’est donc ajoutée à la compilation. La structure constitue le schéma et aucun SQL n’est nécessaire : le formulaire, la ligne et l’enregistrement sont donc une seule et même valeur :
+`pkg/data` conserve des structures dans SQLite, entièrement en Go, et n’ajoute donc aucune bibliothèque C à la compilation. La structure constitue le schéma et aucun SQL n’est nécessaire : le formulaire, la ligne et l’enregistrement forment ainsi une seule valeur :
 
 ```go
 type Note struct {
@@ -301,31 +285,31 @@ db, err := data.OpenApp("notes") // data.db in the user's config folder
 if err != nil {
 	log.Fatal(err)
 }
-notes, err := data.Open[Note](db) // makes the table, or adds what is new
+store, err := data.Open[Note](db) // makes the table, or adds what is new
 if err != nil {
 	log.Fatal(err)
 }
-all, err := notes.Rows(data.OrderBy("Title")) // a live list, loaded before the window opens
+all, err := store.Rows(data.OrderBy("Title")) // a live list, loaded before the window opens
 if err != nil {
 	log.Fatal(err)
 }
 ```
 
-### Lier les données à l’interface
+### Lier la base à l’interface
 
-`all` se lie comme n’importe quel `Ref`, tandis que `notes.Put` et `notes.Delete` sont directement les fonctions qu’attendent respectivement un formulaire et une action :
+`all` se lie comme n’importe quel `Ref`, tandis que `store.Put` et `store.Delete` sont directement les fonctions reçues par un formulaire et une action. `fields` représente les champs du formulaire, comme dans l’application complète ci-dessus :
 
 ```go
 fluidui.List(all, row).ID(noteList).Key(noteID).Select(current)
-fluidui.FormOf(current, notes.Put, fields...).ID(noteForm)
-fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, notes.Delete))
+fluidui.FormOf(current, store.Put, fields...).ID(noteForm)
+fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, store.Delete))
 fluidui.Button("New note").ID(newButton).OnClick(func() { current.Set(Note{ID: data.NewID()}) })
 ```
 
-Comme toute action, une écriture s’exécute hors du thread de l’interface utilisateur, et la liste est à jour lorsqu’elle se termine. Tout échec devient l’erreur de l’action. Attribuez son identifiant à un brouillon lors de sa création, afin que deux enregistrements successifs mettent à jour le même enregistrement.
+Comme toute action, une écriture s’exécute hors du thread de l’interface, et la liste est à jour lorsqu’elle se termine. Un échec devient l’erreur de l’action. Attribuez son identifiant au brouillon lors de sa création afin que deux enregistrements successifs mettent à jour le même enregistrement.
 
 ### Dépendances et renommages
 
-Après le premier import, exécutez `go mod tidy` afin d’ajouter le pilote à `go.mod`. Un projet qui n’importe jamais `pkg/data` ne contient pas SQLite. Pour renommer un champ, conservez son identifiant au moyen d’une balise contenant l’ancien nom, comme dans ``Heading string `data:"Title"` `` : la colonne et ses valeurs sont ainsi préservées. `go doc github.com/wailsapp/wails/v3/pkg/data` contient la suite.
+Exécutez `go mod tidy` après la première importation afin d’ajouter le pilote à `go.mod`. Un projet qui n’importe jamais `pkg/data` ne contient pas SQLite. Pour renommer un champ, conservez son identifiant au moyen d’une balise contenant l’ancien nom, comme dans ``Heading string `data:"Title"` `` : la colonne et ses valeurs sont alors préservées. `go doc github.com/wailsapp/wails/v3/pkg/data` contient le reste.
 
-Suite : [Fenêtres](/experimental/fluidui/windows/).
+Suite : [Écrans et navigation](/experimental/fluidui/screens/).

@@ -559,16 +559,16 @@
       "updatedAt": "2026-12-21T21:43:39Z"
     },
     "b0046-text-01": {
-      "sourceHash": "ccfbf7f291e138cf39daccc00958031d8b390bbf38ab628af74b7670d841055c",
-      "targetHash": "05039c54c6a09e08f9253f24f10660b3cf3e2fae3dd0761931c3c49b3d913abc",
-      "machineHash": "05039c54c6a09e08f9253f24f10660b3cf3e2fae3dd0761931c3c49b3d913abc",
-      "machineText": "Berikutnya: [Tulis aplikasi catatan](/experimental/fluidui/notes-app/).",
+      "sourceHash": "9d4a1539117ce4753e682fa2de1f8d6b6f98bd7c1dffaa00a6b9a0dd7905af98",
+      "targetHash": "6202f28f3f7561c5a85842183c6852e645c52629ff3bf78cad0add74764a7d12",
+      "machineHash": "6202f28f3f7561c5a85842183c6852e645c52629ff3bf78cad0add74764a7d12",
+      "machineText": "Selanjutnya: [Tutorial: aplikasi catatan](/tutorials/05-notes-fluidui/), atau, jika ingin mempelajari konsepnya terlebih dahulu, [Cara kerja FluidUI](/experimental/fluidui/how-it-works/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Write a notes app](/experimental/fluidui/notes-app/).",
+      "sourcePreview": "Next: [Tutorial: a notes app](/tutorials/05-notes-fluidui/), or, to learn the ideas first, [How Flui…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:39Z"
+      "updatedAt": "2026-12-22T11:21:56Z"
     },
     "fm-description": {
       "sourceHash": "a708579e089292c3d15b7e5e4f1bd03714a66b5739abd5d20a5ad78fcd38c4dc",

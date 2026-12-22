@@ -77,4 +77,4 @@ wails3 dev
 
 ギャラリーでは全体を通してツールキット自体のウィジェットを使用しているため、ここに表示されるウィジェットは実際に使用できます。`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid`などに、それぞれの説明があります。
 
-次へ：[Constructor：ビュー用のビジュアルエディター](/experimental/constructor/)。
+次へ: [コンポーネント](/experimental/fluidui/reference/components/)。各コンポーネントの画像、使用例、API を個別のページで確認できます。

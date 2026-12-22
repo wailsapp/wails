@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:25:37Z"
     },
     "b0012-text-01": {
-      "sourceHash": "d92b2d67f889e5b2e8bf39ce62df19e78af4eb47c4d072f59d042ff21ccfee7b",
-      "targetHash": "26216b2547cf50a0771db52dea5888def6d82924d5dd77ef41d6e972f7abba38",
-      "machineHash": "26216b2547cf50a0771db52dea5888def6d82924d5dd77ef41d6e972f7abba38",
-      "machineText": "Animasi merupakan bagian dari setiap elemen dalam setiap skin dan tidak memerlukan penyiapan. Cara tercepat untuk\nmelihat semuanya adalah melalui tur yang dapat Anda baca dan salin, yang berupa satu `main.go`:",
+      "sourceHash": "719d25b23125a9d65f31b95c929d3e6aac443c4541eb1e774ace0afc2a0f2f89",
+      "targetHash": "fc7069f682095a623a652b61532eb4bc9e72b3173e08e12cc64aeeda3bac6abb",
+      "machineHash": "fc7069f682095a623a652b61532eb4bc9e72b3173e08e12cc64aeeda3bac6abb",
+      "machineText": "Animasi merupakan bagian dari setiap elemen, dalam setiap skin, dan tidak memerlukan penyiapan. Cara tercepat untuk melihat semuanya adalah melalui tur yang dapat Anda baca dan salin, yang merupakan satu `main.go`. Tur ini mencakup preset 97, animasi masuk dan keluar, transisi komponen dan shader, morphing, teks, partikel, serta kaca:",
       "status": "machine-translated",
       "sourcePreview": "Animation is part of every element, in every skin, and needs no setup. The fastest way to see all of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:25:37Z"
+      "updatedAt": "2026-12-22T11:28:53Z"
     },
     "b0013-heading-01": {
       "sourceHash": "b9f9d1efb6758540c07ca8ed779c5017b999aa97649ba580aabe44819d96f6d3",
@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:25:37Z"
     },
     "b0014-text-01": {
-      "sourceHash": "d1c18d1b46cdd4a5cb4eaec7c2f78a5f7a2c4d778a202dfacecdcaa657bbd29d",
-      "targetHash": "e66260acbffd40510e34e1da446a30cddda3ed986e64b0431ee10ee2a9a4ddd6",
-      "machineHash": "e66260acbffd40510e34e1da446a30cddda3ed986e64b0431ee10ee2a9a4ddd6",
-      "machineText": "Contoh ini mencakup preset 97, animasi masuk dan keluar, transisi komponen dan shader, morphing, teks,\npartikel, serta kaca. Ini adalah program lengkap. Ubin masuk menggunakan preset, terangkat saat penunjuk diarahkan\nke atasnya, dan tombol dapat menyembunyikannya dengan animasi keluar serta mengubahnya ke ukuran lain melalui morphing:",
+      "sourceHash": "f6684fe13c33c97bcab1978db8751cac75ebfe9d03f1ba51cbfcdd18388c41e0",
+      "targetHash": "06b39ce450d6643ab765caccd750c5f8f9f58f1922bc03f4a8ad7713b0eb58fb",
+      "machineHash": "06b39ce450d6643ab765caccd750c5f8f9f58f1922bc03f4a8ad7713b0eb58fb",
+      "machineText": "Ini adalah program lengkap. Tile memudar sambil bergerak naik saat muncul, terangkat ketika penunjuk diarahkan ke atasnya, dan tombol menyembunyikannya dengan animasi keluarnya serta mengubahnya ke ukuran lain melalui morphing:",
       "status": "machine-translated",
-      "sourcePreview": "It covers the 97 presets, enter and exit, component transitions and shaders, morphing, text, particl…",
+      "sourcePreview": "This is a whole program. The tile fades and rises in, hovering lifts it, and the buttons hide it wit…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:25:37Z"
+      "updatedAt": "2026-12-22T11:28:53Z"
     },
     "b0015-heading-01": {
       "sourceHash": "52e79fb87c3795ac2d225950a9a7038030ddf71bc267d120923e89dffcc4bc16",
@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:25:37Z"
     },
     "b0018-text-01": {
-      "sourceHash": "93e56c7a5eb3da7f82ab38c7c31afeab8d4cfeb849dca3381993ca9747cab34c",
-      "targetHash": "f320a0fbeb886ff9b9e2f25dfce17f8db0d160c44ab57bcca8a5afbb9203b51a",
-      "machineHash": "f320a0fbeb886ff9b9e2f25dfce17f8db0d160c44ab57bcca8a5afbb9203b51a",
-      "machineText": "Berikutnya: [Tangkapan layar dan agen AI](/experimental/fluidui/agents/).",
+      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
+      "targetHash": "b43e8e146bbafe2d913152b93722d4c4559d4cee84fda5fd6aadde18a8654d73",
+      "machineHash": "b43e8e146bbafe2d913152b93722d4c4559d4cee84fda5fd6aadde18a8654d73",
+      "machineText": "Berikutnya: [Latar belakang](/experimental/fluidui/backgrounds/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Screenshots and AI agents](/experimental/fluidui/agents/).",
+      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:25:37Z"
+      "updatedAt": "2026-12-22T11:28:53Z"
     },
     "fm-description": {
       "sourceHash": "3a00ce9d4e526f3f1372ff0defaaa44866d83217dbaf591868bb8c585e99d1f1",

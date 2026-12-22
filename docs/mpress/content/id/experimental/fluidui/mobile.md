@@ -130,4 +130,4 @@ Di ponsel, `runtime.GOOS` adalah `"ios"` atau `"android"`. Berkas yang hanya bol
 
 Dialog penyimpanan berkas mengembalikan galat pada kedua platform, dan Android tidak dapat memilih folder. Sebagai gantinya, tulis ke penyimpanan aplikasi sendiri dan sediakan opsi untuk membagikan hasil yang Anda buat.
 
-Berikutnya: [Referensi perintah](/experimental/fluidui/reference/).
+Berikutnya: [Galeri komponen](/experimental/fluidui/components/).

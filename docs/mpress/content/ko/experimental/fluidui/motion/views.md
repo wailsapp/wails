@@ -161,4 +161,4 @@ Constructor의 캔버스는 노드를 정지 상태로 표시하므로 모션이
 
 뷰에서는 `blur` 및 `brightness` 같은 필터에 애니메이션을 적용할 수 있으며, 위에서 설명한 `wipe` 효과도 사용할 수 있습니다. 텍스트 모션, `WithWipe`, variants, dragging, timelines, particles, glass, shaders는 Go에서만 사용할 수 있습니다. `go-element` 노드를 사용하면 이 중 무엇이든 뷰에 넣을 수 있습니다. 프로젝트의 `AGENTS.md`에 있는 뷰 가이드를 참조하세요.
 
-다음: [컴포넌트 갤러리](/experimental/fluidui/components/).
+다음: [스크린샷 및 AI 에이전트](/experimental/fluidui/agents/).

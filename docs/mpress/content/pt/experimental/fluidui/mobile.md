@@ -134,4 +134,4 @@ Em um celular, `runtime.GOOS` é `"ios"` ou `"android"`. Um arquivo que deve ser
 
 Uma caixa de diálogo para salvar arquivo retorna um erro em ambas as plataformas, e o Android não permite escolher uma pasta. Em vez disso, grave no armazenamento do próprio aplicativo e ofereça a opção de compartilhar o que foi criado.
 
-A seguir: [Referência de comandos](/experimental/fluidui/reference/).
+Próximo: [Galeria de componentes](/experimental/fluidui/components/).

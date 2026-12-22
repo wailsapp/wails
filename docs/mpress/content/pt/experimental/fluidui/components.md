@@ -77,4 +77,4 @@ O controle no cabeçalho alterna entre os temas claro e escuro, e a janela segue
 
 A galeria usa os próprios widgets do toolkit em toda a interface; portanto, qualquer widget exibido aqui pode ser usado por você. `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid` e elementos semelhantes descrevem cada um deles.
 
-A seguir: [Constructor, o editor visual de views](/experimental/constructor/).
+A seguir: [Componentes](/experimental/fluidui/reference/components/), uma página para cada um, com sua imagem, um exemplo e sua API.

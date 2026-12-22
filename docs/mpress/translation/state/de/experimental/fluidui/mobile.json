@@ -619,16 +619,16 @@
       "updatedAt": "2026-12-21T21:45:52Z"
     },
     "b0047-text-01": {
-      "sourceHash": "cb2a16ffef580625e756755af2dcf15274b1f4bb0d1324c3cc1ef827c9cd6517",
-      "targetHash": "99a3c3aa7cbc0459e371e81138723d193d649f27f32145867e0bf6444b5cea9c",
-      "machineHash": "99a3c3aa7cbc0459e371e81138723d193d649f27f32145867e0bf6444b5cea9c",
-      "machineText": "Weiter: [Befehlsreferenz](/experimental/fluidui/reference/).",
+      "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",
+      "targetHash": "1fb16dadbe62ac65fbcfaae0275bfcef626fa8f98c25e5a7ab6a57b6135050dc",
+      "machineHash": "1fb16dadbe62ac65fbcfaae0275bfcef626fa8f98c25e5a7ab6a57b6135050dc",
+      "machineText": "Weiter: [Komponentengalerie](/experimental/fluidui/components/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Command reference](/experimental/fluidui/reference/).",
+      "sourcePreview": "Next: [Component gallery](/experimental/fluidui/components/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:45:52Z"
+      "updatedAt": "2026-12-22T11:25:34Z"
     },
     "fm-description": {
       "sourceHash": "b56dcbad7143d809edcf1ff8a3abb562d94617cfe553781bbbbac1e553f6ec2e",

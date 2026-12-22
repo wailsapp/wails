@@ -307,16 +307,16 @@
       "updatedAt": "2026-12-22T09:26:39Z"
     },
     "b0026-text-01": {
-      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
-      "targetHash": "cfe6ff13843ceefbd59ff0514b96f58de412f52b62e7a233cecd136ebbd4c768",
-      "machineHash": "cfe6ff13843ceefbd59ff0514b96f58de412f52b62e7a233cecd136ebbd4c768",
-      "machineText": "A seguir: [Planos de fundo](/experimental/fluidui/backgrounds/).",
+      "sourceHash": "8c14455284c79d2814758dddc4a5ebaf435df6381c99c3c82b53285630e48206",
+      "targetHash": "70eade72dc5cb0461faa62045b349a9344ebeb107c780f4d35101a697be14d72",
+      "machineHash": "70eade72dc5cb0461faa62045b349a9344ebeb107c780f4d35101a697be14d72",
+      "machineText": "Voltar para a [visão geral da FluidUI](/experimental/fluidui/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
+      "sourcePreview": "Back to the [FluidUI overview](/experimental/fluidui/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:26:13Z"
+      "updatedAt": "2026-12-22T11:28:49Z"
     },
     "fm-description": {
       "sourceHash": "58a546d5a5520fb46bc010cb092bf631e4caf83c25629bbbe2344ae12b5d647d",

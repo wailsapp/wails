@@ -130,4 +130,4 @@ Sur un téléphone, `runtime.GOOS` vaut `"ios"` ou `"android"`. Un fichier qui d
 
 Une boîte de dialogue d’enregistrement de fichier renvoie une erreur sur les deux plateformes, et Android ne permet pas de choisir un dossier. Écrivez plutôt dans le stockage propre à l’application et proposez de partager ce que vous avez créé.
 
-Suite : [Référence des commandes](/experimental/fluidui/reference/).
+À suivre : [Galerie de composants](/experimental/fluidui/components/).

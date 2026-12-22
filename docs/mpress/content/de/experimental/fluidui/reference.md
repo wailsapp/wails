@@ -1,6 +1,6 @@
 ---
 title: "Befehlsreferenz"
-description: "Alle wails3-Befehle für FluidUI-Projekte und die Aktualisierung."
+description: "Alle wails3-Befehle für FluidUI-Projekte und wie du FluidUI aktualisierst."
 slug: "experimental/fluidui/reference"
 sourcePath: "experimental/fluidui/reference.md"
 ---
@@ -9,23 +9,38 @@ sourcePath: "experimental/fluidui/reference.md"
 
 | Befehl | Funktion |
 | --- | --- |
-| `wails3 init -n <name> -t fluid-starter` | Erstellt ein Projekt in Go, wie unter [Anwendung erstellen](/experimental/fluidui/#create-an-application) beschrieben. Fügen Sie `--look australis` für das andere Erscheinungsbild hinzu oder `--no-git`, um das Repository wegzulassen |
-| `wails3 init -n <name> -t fluid-sidebar` | Erstellt ein Projekt aus einem Layout: `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, `fluid-wizard` oder `fluid-launcher`, wie unter [Mit einem Layout beginnen](/experimental/fluidui/#start-from-a-layout) beschrieben |
-| `wails3 init -n <name> -t fluid-motion` | Erstellt die Animationstour: eine `main.go` mit jeder Art von Animation |
+| `wails3 init -n <name> -t fluid-starter` | Erstellt ein Go-Projekt wie unter [Anwendung erstellen](/experimental/fluidui/#create-an-application). Füge `--look australis` für das andere Erscheinungsbild oder `--no-git` hinzu, um das Repository wegzulassen |
+| `wails3 init -n <name> -t fluid-sidebar` | Erstellt ein Projekt aus einem Layout: `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, `fluid-wizard` oder `fluid-launcher`, wie unter [Mit einem Layout beginnen](#mit-einem-layout-beginnen) |
+| `wails3 init -n <name> -t fluid-motion` | Erstellt die Animationstour, eine einzelne `main.go` mit allen Animationsarten |
 | `wails3 init -n <name> -t fluid-components` | Erstellt die Komponentengalerie: [jede Komponente](/experimental/fluidui/components/) live und in Go als Kopiervorlage |
-| `wails3 init -n <name> -t demo-notes` | Erstellt ein Beispiel: `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery` oder `demo-settings`. Jedes enthält Beispieldaten und eine README mit Hinweisen dazu, was Sie sich ansehen sollten |
+| `wails3 init -n <name> -t demo-notes` | Erstellt ein Beispiel: `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery` oder `demo-settings`. Jedes enthält Beispieldaten und eine README mit Hinweisen dazu, was du dir ansehen solltest |
 | `wails3 init -l --json` | Listet die Vorlagen als JSON auf |
 | `wails3 docs` | Öffnet die Wails-Dokumentation im Browser beim Leitfaden zur ersten Anwendung |
-| `wails3 dev` | Führt das Projekt wie „Run“ mit Live-Neuladen aus. Pro Projekt ist eine Ausführung möglich. Bei einer Neuerstellung bleibt der Zustand der Anwendung erhalten; `--fresh` behält nichts bei, und `n` gefolgt von der Eingabetaste startet einmal neu, ohne etwas beizubehalten: siehe [Zustand über eine Neuerstellung hinweg beibehalten](/experimental/fluidui/rebuild-state/) |
+| `wails3 dev` | Führt das Projekt wie „Run“ mit Live-Neuladen aus. Pro Projekt ist eine Ausführung möglich. Bei einem Neubau bleibt der Anwendungszustand erhalten; `--fresh` verwirft alles, und `n` gefolgt von der Eingabetaste startet einmal neu, ohne etwas beizubehalten: siehe [Zustand über einen Neubau hinweg beibehalten](/experimental/fluidui/rebuild-state/) |
 | `wails3 build` | Erstellt die Anwendung |
 | `wails3 package` | Erstellt eine `.app`, ein Installationsprogramm oder Linux-Pakete |
-| `wails3 shot` | Rendert das erste Fenster ohne sichtbares Fenster nach `shot.png`: Ein reales Fenster außerhalb des Bildschirms nimmt das Bild im Anzeigemaßstab auf dem jeweils vorhandenen Grafikgerät auf. `--out`, `--dark`, `--width` und `--height` sind optional; `--view <file>` rendert eine Ansicht, ohne das Projekt auszuführen |
-| `wails3 mcp` | Führt den MCP-Server des Projekts aus: 34-Werkzeuge einschließlich der Ansichtswerkzeuge und der `wails_data_*`-Werkzeuge, die dieselbe Funktion wie `wails3 edit data` erfüllen |
+| `wails3 shot` | Rendert das erste Fenster ohne sichtbares Fenster nach `shot.png`: Ein echtes Fenster außerhalb des Bildschirms nimmt das Bild mit der Anzeigeskalierung auf dem jeweils vorhandenen Grafikgerät auf. `--out`, `--dark`, `--width` und `--height` sind optional; `--view <file>` rendert eine Ansicht, ohne das Projekt auszuführen |
+| `wails3 mcp` | Führt den MCP-Server des Projekts aus: 34-Werkzeuge einschließlich der Ansichtswerkzeuge und der `wails_data_*`-Werkzeuge, die dasselbe wie `wails3 edit data` tun |
 
-Die Befehle für Ansichten und Constructor finden Sie unter [Constructor-Befehle](/experimental/constructor/commands/).
+Die Befehle für Ansichten und Constructor findest du unter [Constructor-Befehle](/experimental/constructor/commands/).
+
+## Mit einem Layout beginnen
+
+Auch diese Vorlagen sind jeweils eine `main.go`. Sie enthalten bereits eine gängige Anwendungsstruktur, die du nur noch ausfüllen musst. Verwende eine davon anstelle von `fluid-starter`, beispielsweise `wails3 init -n hello -t fluid-sidebar`:
+
+| Vorlage | Beschreibung |
+| --- | --- |
+| `fluid-sidebar` | Ein Standardfenster: eine Seitenleiste mit Seiten auf dem milchglasartigen Systemhintergrund neben einem einfarbigen Inhaltsbereich |
+| `fluid-tray` | Eine Anwendung im Infobereich des Systems beziehungsweise in der Menüleiste unter macOS, deren Symbol ein kleines Panel öffnet |
+| `fluid-navbar` | Eine Navigationsleiste am oberen Rand über einer Seitenleiste mit Seiten und der ausgewählten Seite |
+| `fluid-list-detail` | Eine Liste neben den Details des ausgewählten Eintrags mit einer verschiebbaren Trennlinie |
+| `fluid-wizard` | Ein Einrichtungsassistent mit Schritten, Fortschrittsanzeige sowie „Zurück“ und „Weiter“ |
+| `fluid-launcher` | Ein rahmenloser Befehlsstarter nach Art von Spotlight, den ein globales Tastenkürzel wieder einblendet |
+
+Die README jedes Projekts beschreibt, wo sich was befindet und was du zuerst ändern solltest.
 
 ## FluidUI aktualisieren
 
-Führen Sie zum Aktualisieren `go install github.com/wailsapp/wails/v3/cmd/wails3@latest` erneut aus. Der Renderer ist wie der Rest des Toolkits in der Version enthalten.
+Führe zum Aktualisieren `go install github.com/wailsapp/wails/v3/cmd/wails3@latest` erneut aus. Der Renderer ist wie der Rest des Toolkits in der Version enthalten.
 
-Weiter: [Bekannte Einschränkungen](/experimental/fluidui/what-to-expect/).
+Als Nächstes: [Zustand über einen Neubau hinweg](/experimental/fluidui/rebuild-state/).

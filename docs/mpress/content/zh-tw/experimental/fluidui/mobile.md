@@ -130,4 +130,4 @@ profiles:
 
 儲存檔案對話方塊在兩個平台上都會傳回錯誤，而且 Android 無法選擇資料夾。請改為寫入應用程式自己的儲存空間，並提供分享所建立內容的選項。
 
-下一步：[命令參考](/experimental/fluidui/reference/)。
+下一步：[元件庫](/experimental/fluidui/components/)。

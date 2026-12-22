@@ -45,4 +45,4 @@ FluidUI 是一項實驗，其檔案格式可能會變更。
 
 `wails3 migrate` 僅在設定 `WAILS_EXP_USE_WAKE=1` 時才會出現，目前還無法遷移這類專案：它會將原生 Taskfile 視為已自訂，並告知你保留該檔案。若要手動遷移，請使用 `wails3 init` 建立新專案，接著複製你的 `main.go`、`views/` 和圖片，並填入你的名稱與版本。
 
-下一篇：[背景](/experimental/fluidui/backgrounds/)。
+返回[FluidUI 概覽](/experimental/fluidui/)。

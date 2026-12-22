@@ -149,7 +149,7 @@ fluidui.NewGrid(fluidui.GridStyle{
 ```
 
 `FixedTrack` is a width in pixels, `FractionTrack` a share of what is left, and
-`ContentTrack` as wide as its content. `InGrid` places one child. Columns count from 1, and
+`ContentTrack` as wide as its content. `InGrid` places one child. Columns count from one, and
 a `ColumnSpan` of `-1` runs to the last column.
 
 ## Scrolling

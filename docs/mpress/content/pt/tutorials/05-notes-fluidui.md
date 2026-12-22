@@ -739,6 +739,7 @@ Abra o aplicativo empacotado pelo gerenciador de arquivos, adicione uma nota, fe
 
 ## Próximas etapas
 
+- [Como o FluidUI funciona](/experimental/fluidui/how-it-works/) explica os conceitos usados neste tutorial, e os guias seguintes se aprofundam em cada um deles
 - Execute `wails3 docs` para abrir o site da documentação no navegador
 - O [guia do Windows](/experimental/fluidui/windows/) aborda menus, caixas de diálogo e a bandeja do sistema, que funcionam da mesma forma que em qualquer aplicativo Wails
 - O Constructor, o editor visual, cria os mesmos widgets por meio de arrastar e soltar: execute `wails3 constructor`

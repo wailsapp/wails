@@ -1003,16 +1003,16 @@
       "updatedAt": "2026-12-21T21:52:58Z"
     },
     "b0084-text-01": {
-      "sourceHash": "c53069b39c40561995fce2d66c54255bcdb4b82121703ad14238aee2311bf405",
-      "targetHash": "04bb80636ea98b4fcd8cc1b3c0fd3e7911d6169ab9999c022668a5322d2649f6",
-      "machineHash": "04bb80636ea98b4fcd8cc1b3c0fd3e7911d6169ab9999c022668a5322d2649f6",
-      "machineText": "Вернуться к разделу [Быстрый старт](/experimental/fluidui/first-app/).",
+      "sourceHash": "c86718a4620d11631a926cf7621ba81684a166b2d1a5dab749a715f642c14c70",
+      "targetHash": "91f231e76f2e414fc5a21ba1d64429b0a324f6be8ed74dcb2fd875e1f02ff3c8",
+      "machineHash": "91f231e76f2e414fc5a21ba1d64429b0a324f6be8ed74dcb2fd875e1f02ff3c8",
+      "machineText": "Далее: [Известные ограничения](/experimental/fluidui/what-to-expect/).",
       "status": "machine-translated",
-      "sourcePreview": "Back to [Quick start](/experimental/fluidui/first-app/).",
+      "sourcePreview": "Next: [Known limits](/experimental/fluidui/what-to-expect/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:58Z"
+      "updatedAt": "2026-12-22T11:26:48Z"
     },
     "fm-description": {
       "sourceHash": "20b09d0e1e85329ad1950033cc19a2a6a3387ad328c3b826977e4e5824fcb162",

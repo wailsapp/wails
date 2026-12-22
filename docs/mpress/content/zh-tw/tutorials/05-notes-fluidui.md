@@ -739,6 +739,7 @@ wails3 package
 
 ## 後續步驟
 
+- [FluidUI 的運作方式](/experimental/fluidui/how-it-works/)說明了本教學使用的概念，後續指南則會深入探討每個概念
 - 執行`wails3 docs`，在瀏覽器中開啟文件網站
 - [Windows 指南](/experimental/fluidui/windows/)涵蓋選單、對話方塊和系統匣，其用法與任何 Wails 應用程式相同
 - 視覺化編輯器 Constructor 能以拖放方式建置相同的小工具：請執行`wails3 constructor`

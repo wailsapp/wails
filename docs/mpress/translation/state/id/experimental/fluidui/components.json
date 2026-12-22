@@ -439,16 +439,16 @@
       "updatedAt": "2026-12-21T21:42:52Z"
     },
     "b0026-text-01": {
-      "sourceHash": "c7ecfbd75c5a81b785eaa653b112a47df5c46652bdc9e55d2d01d6f030f04f44",
-      "targetHash": "bf9673c8bcac1e26619ebb0f696e553ccab780777b01b24c4b9367aedcb332af",
-      "machineHash": "bf9673c8bcac1e26619ebb0f696e553ccab780777b01b24c4b9367aedcb332af",
-      "machineText": "Berikutnya: [Constructor, editor visual untuk tampilan](/experimental/constructor/).",
+      "sourceHash": "7f7cf234230ec36cb8c689086f472adc3d1e7e8a624d9fba6493ba0fa7892d22",
+      "targetHash": "da2d0a2899c7f2f24ce8cb0fbf77986ff1faa28862265ba468fa43683d97dd56",
+      "machineHash": "da2d0a2899c7f2f24ce8cb0fbf77986ff1faa28862265ba468fa43683d97dd56",
+      "machineText": "Berikutnya: [Komponen](/experimental/fluidui/reference/components/), satu halaman untuk setiap komponen yang memuat gambar, contoh, dan API-nya.",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Constructor, the visual editor for views](/experimental/constructor/).",
+      "sourcePreview": "Next: [Components](/experimental/fluidui/reference/components/), a page for each one with its pictur…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:52Z"
+      "updatedAt": "2026-12-22T11:21:01Z"
     },
     "fm-description": {
       "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",

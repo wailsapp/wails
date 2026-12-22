@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ed0272bf5a8ee2e48010",
+  "sourceFile": "experimental/fluidui/layout.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-text-01": {
+      "sourceHash": "16853c601ff115d70460c0cdcdabd6c6a1823dcfa611cbbf838ca612082fad7c",
+      "targetHash": "44cf07f086a2f730dca6adb7c30f98dd1cbaf349108a1035705f6b0942b201ee",
+      "machineHash": "44cf07f086a2f730dca6adb7c30f98dd1cbaf349108a1035705f6b0942b201ee",
+      "machineText": "Dans FluidUI, la mise en page repose sur Flexbox, comme en CSS, mais sans feuille de style. Vous placez les éléments dans des lignes et des colonnes, puis appelez leurs méthodes pour régler leur espacement et leurs dimensions. Si vous n’avez pas encore créé de fenêtre, commencez par le [Démarrage rapide](/experimental/fluidui/first-app/).",
+      "status": "machine-translated",
+      "sourcePreview": "Layout in FluidUI is flexbox, as in CSS, with no style sheet. You put elements in rows and columns, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0002-heading-01": {
+      "sourceHash": "c7d4495b55dbd5c39b76eb5b5916e537ae840b873c667781ff426e9df98c09a2",
+      "targetHash": "467275f37f3903820fd61dc2afa67929c8403f3fb2a8937dccff22e676438bc7",
+      "machineHash": "467275f37f3903820fd61dc2afa67929c8403f3fb2a8937dccff22e676438bc7",
+      "machineText": "Lignes et colonnes",
+      "status": "machine-translated",
+      "sourcePreview": "Rows and columns",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0003-text-01": {
+      "sourceHash": "d750130625dbd98e5c3ba9d036db3a6558ab9d792745a92f2d6a32c4f7c7e870",
+      "targetHash": "e901aa86b6f3464a01708f8acc182997085697d0dc3e439367ba7fe31eec6e22",
+      "machineHash": "e901aa86b6f3464a01708f8acc182997085697d0dc3e439367ba7fe31eec6e22",
+      "machineText": "`fluidui.FlexRow` dispose ses enfants de gauche à droite, tandis que `fluidui.FlexColumn` les dispose de haut en bas. Chacun accepte un nombre quelconque d’éléments, y compris d’autres lignes et colonnes :",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.FlexRow` lays its children out from left to right, and `fluidui.FlexColumn` from top to bot…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0004-text-01": {
+      "sourceHash": "e34fa4f4b684b044c53ca80a336dfc2e239898ea070da4781e530c490e297dd4",
+      "targetHash": "8c7aeeadfdec4c9da42541e4626960c04ef9b6661e5c12b579450c8b5c87ad91",
+      "machineHash": "8c7aeeadfdec4c9da42541e4626960c04ef9b6661e5c12b579450c8b5c87ad91",
+      "machineText": "L’élément le plus externe remplit la fenêtre, sauf si vous lui attribuez sa propre largeur ou hauteur.",
+      "status": "machine-translated",
+      "sourcePreview": "The outermost element fills the window, unless you give it a width or height of its own.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "23b1088de89faf74e2ac53ef8d262ee72194ee308f81b1effa7eac2670f25999",
+      "targetHash": "d2760f14b49230d3f56933e80bbf4cf2c7708e248f60013175b634695b94e082",
+      "machineHash": "d2760f14b49230d3f56933e80bbf4cf2c7708e248f60013175b634695b94e082",
+      "machineText": "Espacement et marge intérieure",
+      "status": "machine-translated",
+      "sourcePreview": "Gap and padding",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "d8daefafa9aed2a714d94455bf8abc9e9bdd46e4fa3a8202da3d9156e7c5a1be",
+      "targetHash": "97e520f282568ab0009fd03254a84f1adaa327d9517f484682709dcb0716f251",
+      "machineHash": "97e520f282568ab0009fd03254a84f1adaa327d9517f484682709dcb0716f251",
+      "machineText": "`Gap` définit l’espace entre les enfants. `Padding` définit l’espace à l’intérieur des bords d’un élément, et `Margin` l’espace à l’extérieur. Les dimensions sont exprimées en pixels logiques ; leur apparence reste donc identique sur un écran haute densité.",
+      "status": "machine-translated",
+      "sourcePreview": "`Gap` is the space between children. `Padding` is the space inside an element's edges, and `Margin` …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "7950aca6da682a5e4cf2c039a782ba72ad0087ab1b0ae802dd4a6c9b8f4b613a",
+      "targetHash": "3d1ed456c98abacee104b0f5740fbbea265a3bda30034a68e6bddd9af56bde92",
+      "machineHash": "3d1ed456c98abacee104b0f5740fbbea265a3bda30034a68e6bddd9af56bde92",
+      "machineText": "`Padding` et `Margin` acceptent une valeur pour tous les côtés, deux valeurs pour le haut et le bas puis la gauche et la droite, ou quatre valeurs pour le haut, la droite, le bas et la gauche. Tout autre nombre de valeurs est ignoré. `GapXY(row, column)` permet de définir des espacements différents entre les lignes et entre les colonnes.",
+      "status": "machine-translated",
+      "sourcePreview": "`Padding` and `Margin` take one value for all sides, two for top and bottom then left and right, or …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0008-heading-01": {
+      "sourceHash": "a06e2cd324c746c911f555509dc55ab69995387912775fdce9569024c76c98ff",
+      "targetHash": "ff26126067df0cdf6ea85de35ffa902e8d92e51e49fd402a79f31688e433f767",
+      "machineHash": "ff26126067df0cdf6ea85de35ffa902e8d92e51e49fd402a79f31688e433f767",
+      "machineText": "Chaînage des méthodes et FlexStyle",
+      "status": "machine-translated",
+      "sourcePreview": "Chain methods and FlexStyle",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0009-text-01": {
+      "sourceHash": "64ef45ec0594395703404ab574782b39f838a4693d59283757b829d8f8af521b",
+      "targetHash": "32af870b3e474b60aa493aedd44faeff664e08769ca329b67c52f63a2d05dfd8",
+      "machineHash": "32af870b3e474b60aa493aedd44faeff664e08769ca329b67c52f63a2d05dfd8",
+      "machineText": "Les guides chaînent les méthodes. Les [pages des composants](/experimental/fluidui/reference/components/) utilisent souvent plutôt `fluidui.NewFlex` avec un `fluidui.FlexStyle`. Les deux produisent le même résultat :",
+      "status": "machine-translated",
+      "sourcePreview": "The guides chain methods. The [component pages](/experimental/fluidui/reference/components/) often u…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "52a0f9b65b278850b53aad23136b5d574299e8fb92311304346d19736b7e9cce",
+      "targetHash": "6b37faa20867508309c7d99323300e6406712f3b3d1d6c6144acdd480cebe24a",
+      "machineHash": "6b37faa20867508309c7d99323300e6406712f3b3d1d6c6144acdd480cebe24a",
+      "machineText": "Méthode",
+      "status": "machine-translated",
+      "sourcePreview": "Method",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0011-cell-01": {
+      "sourceHash": "4f150535e36437397311e7ace4ef726c14e8c38cc91e0fdfdd99e25d5a4376ea",
+      "targetHash": "ac56a81ed15bbc28bf323d60b18ff7fc65246ddefd1b51728453d046c9da0d5e",
+      "machineHash": "ac56a81ed15bbc28bf323d60b18ff7fc65246ddefd1b51728453d046c9da0d5e",
+      "machineText": "Champ de `FlexStyle`",
+      "status": "machine-translated",
+      "sourcePreview": "`FlexStyle` field",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "61126c7eaf52b3d244c2f078bf9f67f63589fcfbbfc0eb1495a27e75c3a57511",
+      "targetHash": "61126c7eaf52b3d244c2f078bf9f67f63589fcfbbfc0eb1495a27e75c3a57511",
+      "status": "protected",
+      "sourcePreview": "`FlexRow`, `FlexColumn`"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "175f3a4829e41da5836ee8fc5324234e08634273ab57fa5ed6b2e7ea83f60636",
+      "targetHash": "3d3a03ac9166146d5c6319ecdab36ea1aed7c2484e552ac2a34dcccca5a1c559",
+      "machineHash": "3d3a03ac9166146d5c6319ecdab36ea1aed7c2484e552ac2a34dcccca5a1c559",
+      "machineText": "`Direction: fluidui.Row` ou `fluidui.Column`",
+      "status": "machine-translated",
+      "sourcePreview": "`Direction: fluidui.Row` or `fluidui.Column`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0014-cell-01": {
+      "sourceHash": "9f554667275ddf272ad1acdbdac96907cd2dd62081bbd210c6c52ab9491d5067",
+      "targetHash": "9f554667275ddf272ad1acdbdac96907cd2dd62081bbd210c6c52ab9491d5067",
+      "status": "protected",
+      "sourcePreview": "`Gap(12)`"
+    },
+    "b0015-cell-01": {
+      "sourceHash": "a0f94e288f4e4b6060a49a2812395b84247a0695ac0fde5d9cfc79092a8e7606",
+      "targetHash": "a0f94e288f4e4b6060a49a2812395b84247a0695ac0fde5d9cfc79092a8e7606",
+      "status": "protected",
+      "sourcePreview": "`Gap: 12`"
+    },
+    "b0016-cell-01": {
+      "sourceHash": "b9e63518f9ae38576e0fc999c7e141041d4300a9a39b1e643381757e942facb7",
+      "targetHash": "b9e63518f9ae38576e0fc999c7e141041d4300a9a39b1e643381757e942facb7",
+      "status": "protected",
+      "sourcePreview": "`Padding(24)`"
+    },
+    "b0017-cell-01": {
+      "sourceHash": "2ca46afb969f7fd08c23017ad05cb3899b5a24c617dfcc64a73509dcd18c520f",
+      "targetHash": "2ca46afb969f7fd08c23017ad05cb3899b5a24c617dfcc64a73509dcd18c520f",
+      "status": "protected",
+      "sourcePreview": "`Padding: fluidui.AllEdges(24)`"
+    },
+    "b0018-cell-01": {
+      "sourceHash": "ec57cb6363b7778a830502aef0b24c9522a626654313aa8083971aa447408b7b",
+      "targetHash": "ec57cb6363b7778a830502aef0b24c9522a626654313aa8083971aa447408b7b",
+      "status": "protected",
+      "sourcePreview": "`Align(a)`"
+    },
+    "b0019-cell-01": {
+      "sourceHash": "a29d7769aa268703b03859165d263784e9687b3e7fa0ed790512c01a58e75faf",
+      "targetHash": "a29d7769aa268703b03859165d263784e9687b3e7fa0ed790512c01a58e75faf",
+      "status": "protected",
+      "sourcePreview": "`AlignItems: a`"
+    },
+    "b0020-cell-01": {
+      "sourceHash": "30f6564c43448ebfcaa701ec99eca2134a8fd49bea1d36677d4d2c9e53c4f6a9",
+      "targetHash": "30f6564c43448ebfcaa701ec99eca2134a8fd49bea1d36677d4d2c9e53c4f6a9",
+      "status": "protected",
+      "sourcePreview": "`AlignSelf(a)`"
+    },
+    "b0021-cell-01": {
+      "sourceHash": "d1f4d461dd678ab86b1496ac09097729f26865647b55058ef2c2a2b5e615504f",
+      "targetHash": "d1f4d461dd678ab86b1496ac09097729f26865647b55058ef2c2a2b5e615504f",
+      "status": "protected",
+      "sourcePreview": "`AlignSelf: a`"
+    },
+    "b0022-cell-01": {
+      "sourceHash": "c3fece04c0627368c66b1630382aaaa3a6b8713148eea48c4832dacf4e6537d2",
+      "targetHash": "c3fece04c0627368c66b1630382aaaa3a6b8713148eea48c4832dacf4e6537d2",
+      "status": "protected",
+      "sourcePreview": "`Justify(j)`"
+    },
+    "b0023-cell-01": {
+      "sourceHash": "70f56d757324f14442019e37b34988d118f052636c3f6208293d46453183199e",
+      "targetHash": "70f56d757324f14442019e37b34988d118f052636c3f6208293d46453183199e",
+      "status": "protected",
+      "sourcePreview": "`Justify: j`"
+    },
+    "b0024-cell-01": {
+      "sourceHash": "e7e0cdcffa5121b22822e1c6f5debdac3fa082b4c6281b6c89450cf6c32982c5",
+      "targetHash": "e7e0cdcffa5121b22822e1c6f5debdac3fa082b4c6281b6c89450cf6c32982c5",
+      "status": "protected",
+      "sourcePreview": "`Wrap()`"
+    },
+    "b0025-cell-01": {
+      "sourceHash": "db686d467e5a518c11e580f6e12090a8cd03d5874d65dd7a2de0c60f93507c17",
+      "targetHash": "db686d467e5a518c11e580f6e12090a8cd03d5874d65dd7a2de0c60f93507c17",
+      "status": "protected",
+      "sourcePreview": "`Wrap: fluidui.Wrap`"
+    },
+    "b0026-cell-01": {
+      "sourceHash": "e870e5e232de49879984717da9be0ec54ad475c386bad4313e6f62ea612f583f",
+      "targetHash": "e870e5e232de49879984717da9be0ec54ad475c386bad4313e6f62ea612f583f",
+      "status": "protected",
+      "sourcePreview": "`Grow(1)`"
+    },
+    "b0027-cell-01": {
+      "sourceHash": "68c47772f9785943eb2e556dbd18ce6402b1c19ce11a77e01bceeda878a58b16",
+      "targetHash": "68c47772f9785943eb2e556dbd18ce6402b1c19ce11a77e01bceeda878a58b16",
+      "status": "protected",
+      "sourcePreview": "`Grow: 1`"
+    },
+    "b0028-cell-01": {
+      "sourceHash": "a9bd4c4f8248b53e003e4b0fe657996a37d1d2a820fea1b4518c31b5e1893d05",
+      "targetHash": "a9bd4c4f8248b53e003e4b0fe657996a37d1d2a820fea1b4518c31b5e1893d05",
+      "status": "protected",
+      "sourcePreview": "`NoShrink()`"
+    },
+    "b0029-cell-01": {
+      "sourceHash": "b58270ecd802a14ceb583a256dbb8eeeda08417e29dfccbbc50cb8e8e64bab74",
+      "targetHash": "b58270ecd802a14ceb583a256dbb8eeeda08417e29dfccbbc50cb8e8e64bab74",
+      "status": "protected",
+      "sourcePreview": "`NoShrink: true`"
+    },
+    "b0030-cell-01": {
+      "sourceHash": "1622338b3c49e0e7b3ef5200d2cd7f8cd52833600b1f467f888b5e53565372ff",
+      "targetHash": "1622338b3c49e0e7b3ef5200d2cd7f8cd52833600b1f467f888b5e53565372ff",
+      "status": "protected",
+      "sourcePreview": "`Basis(l)`, `Width(l)`, `Height(l)`"
+    },
+    "b0031-cell-01": {
+      "sourceHash": "1ca09a5c29848f9a3eb4882dab523dda6bf1242c25944afed0b14b365696d4ac",
+      "targetHash": "1ca09a5c29848f9a3eb4882dab523dda6bf1242c25944afed0b14b365696d4ac",
+      "status": "protected",
+      "sourcePreview": "`Basis: l`, `Width: l`, `Height: l`"
+    },
+    "b0032-text-01": {
+      "sourceHash": "2d07f6643f0bfc2f0c078b1e4db6cc6946d9d8f8b2d0dceadb52e102c0a9583d",
+      "targetHash": "5f31be02044b314c6d298b28ac940be3a4124156ba04a829a061980b134a9490",
+      "machineHash": "5f31be02044b314c6d298b28ac940be3a4124156ba04a829a061980b134a9490",
+      "machineText": "Un `FlexStyle` laissé vide correspond à une ligne. `WithFlex(style)` remplace l’intégralité du style de mise en page d’un élément ; les champs omis sont donc réinitialisés. Pour ne modifier qu’un seul aspect, utilisez plutôt la méthode correspondante.",
+      "status": "machine-translated",
+      "sourcePreview": "A `FlexStyle` left empty is a row. `WithFlex(style)` replaces an element's whole layout style, so fi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0033-heading-01": {
+      "sourceHash": "d6f8131140e382c4eecf7b5e9d9474e98a46de2281f48995a54f940bc6615207",
+      "targetHash": "914182d5e25f69e140a41e919664e5d16d3a9f67414c8cb1494b8ead668cd906",
+      "machineHash": "914182d5e25f69e140a41e919664e5d16d3a9f67414c8cb1494b8ead668cd906",
+      "machineText": "Dimensions",
+      "status": "machine-translated",
+      "sourcePreview": "Sizing",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0034-text-01": {
+      "sourceHash": "3d6728ce20ab14e57f17937c4f6f6f8950c946f3c4a68084bd7331093ea8cbd5",
+      "targetHash": "70ae70902c603fd6aefc4af4cc515c57fbd85bc294ae38984442d9646ca60343",
+      "machineHash": "70ae70902c603fd6aefc4af4cc515c57fbd85bc294ae38984442d9646ca60343",
+      "machineText": "Sauf indication contraire, les dimensions d’un élément s’adaptent aux besoins de son contenu. Une dimension est un `fluidui.Length` :",
+      "status": "machine-translated",
+      "sourcePreview": "An element is as big as its content needs, unless you say otherwise. A size is a `fluidui.Length`:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0035-text-01": {
+      "sourceHash": "0888800910c258117cda3e3e5061d832d7ba259980a9ccdc06337e13ef99d1ed",
+      "targetHash": "d220d678aa932abcd988ff4e7559a778e0621d2c131f736633d06bf6d098d2f6",
+      "machineHash": "d220d678aa932abcd988ff4e7559a778e0621d2c131f736633d06bf6d098d2f6",
+      "machineText": "`fluidui.Px(280)` représente un nombre fixe de pixels logiques.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.Px(280)` is a fixed number of logical pixels.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0036-text-01": {
+      "sourceHash": "9d222c41973e77c226fa54d153221a6c089cf14b3d6887fee40f56cf15f4c254",
+      "targetHash": "69470650d180f840e4ac8d650564ed8f2582bd3a02fb9c9a42668efe22ec0086",
+      "machineHash": "69470650d180f840e4ac8d650564ed8f2582bd3a02fb9c9a42668efe22ec0086",
+      "machineText": "`fluidui.Percent(50)` représente la moitié du parent. Écrivez `50`, et non `0.5`.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.Percent(50)` is half of the parent. Write `50`, not `0.5`.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0037-text-01": {
+      "sourceHash": "03164c88b9abee403ed2f3ba151c884c2508f259f4c3f7471a7122462578120b",
+      "targetHash": "1c715126d209d802e111bcee4c935a806eca0c8de008f94567f5625b3b522738",
+      "machineHash": "1c715126d209d802e111bcee4c935a806eca0c8de008f94567f5625b3b522738",
+      "machineText": "`fluidui.TextPx(32)` fonctionne comme `Px`, mais augmente avec la taille de texte du système. Utilisez-le pour la hauteur d’un contrôle qui contient du texte.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.TextPx(32)` is like `Px`, but grows with the system's text size. Use it for the height of a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "7810d97e70141fdef4f09192ede61b97c29fd77d0c2eca993fc0d22838620187",
+      "targetHash": "1f17703af36bc006cc062e401ec5977553a3c267b2d4dc39601cfe461f216349",
+      "machineHash": "1f17703af36bc006cc062e401ec5977553a3c267b2d4dc39601cfe461f216349",
+      "machineText": "Passez-en un à `Width`, `Height`, `MinWidth`, `MaxWidth`, `MinHeight` ou `MaxHeight`. Il existe également des raccourcis :",
+      "status": "machine-translated",
+      "sourcePreview": "Pass one to `Width`, `Height`, `MinWidth`, `MaxWidth`, `MinHeight` or `MaxHeight`. There are shortcu…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0039-cell-01": {
+      "sourceHash": "52a0f9b65b278850b53aad23136b5d574299e8fb92311304346d19736b7e9cce",
+      "targetHash": "6b37faa20867508309c7d99323300e6406712f3b3d1d6c6144acdd480cebe24a",
+      "machineHash": "6b37faa20867508309c7d99323300e6406712f3b3d1d6c6144acdd480cebe24a",
+      "machineText": "Méthode",
+      "status": "machine-translated",
+      "sourcePreview": "Method",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0040-cell-01": {
+      "sourceHash": "c3c25857485f013571610fea4359a139f334e1e84ebb3c827e466fc4eeca6931",
+      "targetHash": "27a2555e059e5e1337958ec814342978376d1a936fea40354c80b2296f441a2c",
+      "machineHash": "27a2555e059e5e1337958ec814342978376d1a936fea40354c80b2296f441a2c",
+      "machineText": "Effet",
+      "status": "machine-translated",
+      "sourcePreview": "Does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0041-cell-01": {
+      "sourceHash": "00a715606d38b66bd6b9854a6ccfd269a17e6afb38d53a5a245f6d1320dd2ce6",
+      "targetHash": "00a715606d38b66bd6b9854a6ccfd269a17e6afb38d53a5a245f6d1320dd2ce6",
+      "status": "protected",
+      "sourcePreview": "`Size(48, 48)`"
+    },
+    "b0042-cell-01": {
+      "sourceHash": "8608f464fee0a18b31a856187d06cbe75e03ffe85d9ae4dada7e4815d6f54175",
+      "targetHash": "f2373283546f0a4bf84631cc2607247a16c93bc5a7857d70abc0018e436fc9cf",
+      "machineHash": "f2373283546f0a4bf84631cc2607247a16c93bc5a7857d70abc0018e436fc9cf",
+      "machineText": "Définit la largeur et la hauteur en pixels",
+      "status": "machine-translated",
+      "sourcePreview": "Sets width and height in pixels",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0043-cell-01": {
+      "sourceHash": "f906fee5c2a9551b859c146744684454c71b189b5738dbdb13bb931ff6cd6744",
+      "targetHash": "f906fee5c2a9551b859c146744684454c71b189b5738dbdb13bb931ff6cd6744",
+      "status": "protected",
+      "sourcePreview": "`Fluid()`"
+    },
+    "b0044-cell-01": {
+      "sourceHash": "a204a2df93039040db454f813cb09e702b74a56b86dba2111452cde37010ed52",
+      "targetHash": "c0ae767433aeeca595488eb9f857ce6c2e515b360b96bb24f9b0e04a6ee12ddc",
+      "machineHash": "c0ae767433aeeca595488eb9f857ce6c2e515b360b96bb24f9b0e04a6ee12ddc",
+      "machineText": "Largeur de 100 %",
+      "status": "machine-translated",
+      "sourcePreview": "Width of 100%",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0045-cell-01": {
+      "sourceHash": "726bc6779168c2c9196472a05201fa9c0f4111d0551c5ac6625629f2d329b673",
+      "targetHash": "726bc6779168c2c9196472a05201fa9c0f4111d0551c5ac6625629f2d329b673",
+      "status": "protected",
+      "sourcePreview": "`Fill()`"
+    },
+    "b0046-cell-01": {
+      "sourceHash": "55687eb090232ac2c6253718952621bd396e6e2c4d1b89016f5f18041228f864",
+      "targetHash": "4bdc30d7f29c7bc357a77be60fd1fa5ee262cb0f42c2ddda4cb6050a5c378d17",
+      "machineHash": "4bdc30d7f29c7bc357a77be60fd1fa5ee262cb0f42c2ddda4cb6050a5c378d17",
+      "machineText": "Largeur et hauteur de 100 %",
+      "status": "machine-translated",
+      "sourcePreview": "Width and height of 100%",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0047-heading-01": {
+      "sourceHash": "ee8747e20064b364e409c38b83afa165b29a16673e03af8a402a73779099ebae",
+      "targetHash": "d5a6a9007a1f33afc216d98ab30a1d2a7d8b86f546e228e500659c1fa5c879ee",
+      "machineHash": "d5a6a9007a1f33afc216d98ab30a1d2a7d8b86f546e228e500659c1fa5c879ee",
+      "machineText": "Agrandissement et réduction",
+      "status": "machine-translated",
+      "sourcePreview": "Growing and shrinking",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0048-text-01": {
+      "sourceHash": "048e22af2f59b905fb4694e617987b015a33499d842361fee1baa12a3ea76c2c",
+      "targetHash": "73e74fd4f1c2943d01a378cbc27c0b68ccc7cce6eb4d9eb866076f56c89c9870",
+      "machineHash": "73e74fd4f1c2943d01a378cbc27c0b68ccc7cce6eb4d9eb866076f56c89c9870",
+      "machineText": "Dans une ligne ou une colonne, `Grow` répartit l’espace restant. Un élément avec `Grow(2)` en reçoit deux fois plus qu’un élément avec `Grow(1)`. `Basis` définit la dimension initiale d’un élément le long de la ligne ou de la colonne, avant la répartition de l’espace.",
+      "status": "machine-translated",
+      "sourcePreview": "In a row or column, `Grow` shares out the space left over. An element with `Grow(2)` takes twice as …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "7c976ec34d4eb6c41e6ba800105715570ca43fc1652ee91c551ddc18e032c2ba",
+      "targetHash": "563e7af3432130409b525ebf4df54bd7fb4b183671d737a9b1c24123296810be",
+      "machineHash": "563e7af3432130409b525ebf4df54bd7fb4b183671d737a9b1c24123296810be",
+      "machineText": "Pour obtenir des colonnes de même largeur quel que soit leur contenu, attribuez à chacune une dimension initiale nulle :",
+      "status": "machine-translated",
+      "sourcePreview": "For columns of equal width, whatever they contain, start each from nothing:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0050-text-01": {
+      "sourceHash": "cc4607e521755c84cce5330f1c9726c1856baf16f327f934aa62f2bf677dfe5e",
+      "targetHash": "1b6966c6ccf3f22cf738bd46c1132d7eef4ff5a7d8afd9fb9effa1858f99f416",
+      "machineHash": "1b6966c6ccf3f22cf738bd46c1132d7eef4ff5a7d8afd9fb9effa1858f99f416",
+      "machineText": "Lorsque l’espace est insuffisant, les éléments rétrécissent. Ils peuvent se réduire jusqu’à disparaître ; définissez donc `MinWidth` ou `MinHeight` lorsque cela pose problème, ou appelez `NoShrink` pour conserver les dimensions d’un élément :",
+      "status": "machine-translated",
+      "sourcePreview": "When there is not enough room, elements shrink. They can shrink to nothing, so set `MinWidth` or `Mi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0051-heading-01": {
+      "sourceHash": "9d597870c4b3f76d88d9f88411effb8f957b507e68be43af0b001e537bee0338",
+      "targetHash": "973f324dffad6716c7e6b951288b2ba0f79bfd0f83abb0c77ca60546310d9275",
+      "machineHash": "973f324dffad6716c7e6b951288b2ba0f79bfd0f83abb0c77ca60546310d9275",
+      "machineText": "Alignement",
+      "status": "machine-translated",
+      "sourcePreview": "Alignment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0052-text-01": {
+      "sourceHash": "943a603e6897f05e4d572ef4d25ca429905c9d67d9570000d7fd3b89fd99b9b9",
+      "targetHash": "9710080da107ae6e835517ac28415aa839304c8a49568e484fefd2f346fdb1db",
+      "machineHash": "9710080da107ae6e835517ac28415aa839304c8a49568e484fefd2f346fdb1db",
+      "machineText": "`Justify` positionne les enfants le long de la ligne ou de la colonne. `Align` les positionne sur l’axe transversal. Ces deux propriétés se définissent sur le parent.",
+      "status": "machine-translated",
+      "sourcePreview": "`Justify` places children along the row or column. `Align` places them across it. Both are set on th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0053-text-01": {
+      "sourceHash": "82627e15343ab9825f88f6a8f314b5a35906585463e09f5af669394bc8fc4af1",
+      "targetHash": "9d5d318c22ac9cbccc53995743a48038361d2f26aeac91373530474069c6d929",
+      "machineHash": "9d5d318c22ac9cbccc53995743a48038361d2f26aeac91373530474069c6d929",
+      "machineText": "`Justify` : `JustifyStart`, `JustifyCenter`, `JustifyEnd`, `SpaceBetween`, `SpaceAround` et `SpaceEvenly`.",
+      "status": "machine-translated",
+      "sourcePreview": "`Justify`: `JustifyStart`, `JustifyCenter`, `JustifyEnd`, `SpaceBetween`, `SpaceAround` and `SpaceEv…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0054-text-01": {
+      "sourceHash": "9ff6db346aabda93382afbf9277e30b340062fb8a2091cde58a3f17fde359bc1",
+      "targetHash": "58297279e099455a91e3e92017e3134e0bfe39d31114f0855d1da7ddb0501b3d",
+      "machineHash": "58297279e099455a91e3e92017e3134e0bfe39d31114f0855d1da7ddb0501b3d",
+      "machineText": "`Align` : `AlignStretch`, `AlignStart`, `AlignCenter`, `AlignEnd` et `AlignBaseline`. Si vous n’en définissez aucun, les enfants s’étirent sur l’axe transversal.",
+      "status": "machine-translated",
+      "sourcePreview": "`Align`: `AlignStretch`, `AlignStart`, `AlignCenter`, `AlignEnd` and `AlignBaseline`. If you set non…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0055-text-01": {
+      "sourceHash": "3ecad0875e9bbb67548d83ebc9712a7318ce3ff4c61e3b3ed53af30f55c3c77d",
+      "targetHash": "1fd652d8b7a5f8ef90b7380a00ee136847996349434eb4d848f45a68475f7a67",
+      "machineHash": "1fd652d8b7a5f8ef90b7380a00ee136847996349434eb4d848f45a68475f7a67",
+      "machineText": "Chaque nom appartient au paquet `fluidui`, comme dans `fluidui.SpaceBetween`. `AlignSelf` permet à un enfant d’avoir un alignement différent des autres, tandis que `Center()` centre les enfants sur les deux axes.",
+      "status": "machine-translated",
+      "sourcePreview": "Each name is in the `fluidui` package, as in `fluidui.SpaceBetween`. `AlignSelf` lets one child diff…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0056-heading-01": {
+      "sourceHash": "bb1999072b6ed40a8bf4d73fbfc4f260b4db5f861c511aa3ce1a4cc31686c2d1",
+      "targetHash": "42a48125558ad0c12a6c9210dcfd7999dc2e31dac515e5fad200b60c676144a4",
+      "machineHash": "42a48125558ad0c12a6c9210dcfd7999dc2e31dac515e5fad200b60c676144a4",
+      "machineText": "Retour à la ligne",
+      "status": "machine-translated",
+      "sourcePreview": "Wrapping",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0057-text-01": {
+      "sourceHash": "c6bba6de28821640456c2eb5e2ad2bec43b5f1e84d4fce60eca5c3baf08d4caa",
+      "targetHash": "aa7836e12cce742d160bf07a9bb4ac4eab010515dad7dc47b933bc75873a4c49",
+      "machineHash": "aa7836e12cce742d160bf07a9bb4ac4eab010515dad7dc47b933bc75873a4c49",
+      "machineText": "`Wrap()` permet à une ligne de se poursuivre sur une nouvelle ligne lorsque ses enfants ne tiennent pas. Attribuez à chaque enfant un `Basis` correspondant à la largeur souhaitée, ainsi que `Grow(1)` pour remplir sa ligne.",
+      "status": "machine-translated",
+      "sourcePreview": "`Wrap()` lets a row carry on to a new line when its children do not fit. Give each child a `Basis`, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0058-heading-01": {
+      "sourceHash": "59fdbab8d87b0ecff74d7f56b5b532ca546c2f689f00238b9b2b49f29447b59d",
+      "targetHash": "132dc8fb3b70bd194b465a31ea50b954dd0b7611c4373d57da29da596f6ab45d",
+      "machineHash": "132dc8fb3b70bd194b465a31ea50b954dd0b7611c4373d57da29da596f6ab45d",
+      "machineText": "Grilles",
+      "status": "machine-translated",
+      "sourcePreview": "Grids",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0059-text-01": {
+      "sourceHash": "90b790cbff5dfd27e2c260aaedad758e1a5144d6e958b6c73c66a61a385fcb5a",
+      "targetHash": "25f8d41da73b38a060088f862271dddd7897700003378afcc5e7fe20c64ee32b",
+      "machineHash": "25f8d41da73b38a060088f862271dddd7897700003378afcc5e7fe20c64ee32b",
+      "machineText": "Pour créer des lignes et des colonnes alignées entre elles, utilisez `fluidui.NewGrid`. Indiquez la largeur de chaque colonne ; les enfants remplissent ensuite les cellules dans l’ordre :",
+      "status": "machine-translated",
+      "sourcePreview": "For rows and columns that line up with each other, use `fluidui.NewGrid`. You say how wide each colu…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0060-text-01": {
+      "sourceHash": "9a7ff90200c3f7f7d47599dadeb9cdcb12dde9593afb8efdbb12814806ed4656",
+      "targetHash": "b3d8610f5bce79e8ba2e650e836deac4bf0bb039ef5fb71e457aea19b1813d2c",
+      "machineHash": "b3d8610f5bce79e8ba2e650e836deac4bf0bb039ef5fb71e457aea19b1813d2c",
+      "machineText": "`FixedTrack` correspond à une largeur en pixels, `FractionTrack` à une part de l’espace restant et\n`ContentTrack` à une largeur égale à celle de son contenu. `InGrid` place un enfant. Les colonnes sont numérotées à partir de un, et\nune valeur `ColumnSpan` de `-1` s’étend jusqu’à la dernière colonne.",
+      "status": "machine-translated",
+      "sourcePreview": "`FixedTrack` is a width in pixels, `FractionTrack` a share of what is left, and `ContentTrack` as wi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:39:52Z"
+    },
+    "b0061-heading-01": {
+      "sourceHash": "9b97629352c7291a4658a981fc4be16a69a0212c2d1545f0cfb2e548a0de4796",
+      "targetHash": "da65f8c649305d33edc13afd8fafba364534621fbf84b0174a2f0e21f2bd6da0",
+      "machineHash": "da65f8c649305d33edc13afd8fafba364534621fbf84b0174a2f0e21f2bd6da0",
+      "machineText": "Défilement",
+      "status": "machine-translated",
+      "sourcePreview": "Scrolling",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0062-text-01": {
+      "sourceHash": "b10c861cfe6330e758f59d0b56b52c5dc9f9918993c883da4f8de38e6f22c26f",
+      "targetHash": "b8900a68b2e681f10225999d7b88e815713d02895864d3798bc064ec8fbe80a9",
+      "machineHash": "b8900a68b2e681f10225999d7b88e815713d02895864d3798bc064ec8fbe80a9",
+      "machineText": "Une fenêtre ne défile pas d’elle-même. Placez le contenu susceptible de ne pas tenir dans un `fluidui.ScrollArea` :",
+      "status": "machine-translated",
+      "sourcePreview": "A window does not scroll by itself. Put what may not fit in a `fluidui.ScrollArea`:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0063-text-01": {
+      "sourceHash": "22cb662e8629edfeda10ec068b034adfc8a54852978710bd3d19b9b8ac9b2b75",
+      "targetHash": "97dd99f76273057f8ad5a618d466b6dddc941bbe76631ffbbc9e556e2520ca62",
+      "machineHash": "97dd99f76273057f8ad5a618d466b6dddc941bbe76631ffbbc9e556e2520ca62",
+      "machineText": "Une zone de défilement commence avec des dimensions de 300 sur 200. Attribuez-lui des dimensions avec `Fill`, `Size` ou `Height`.",
+      "status": "machine-translated",
+      "sourcePreview": "A scroll area starts at 300 by 200. Give it a size with `Fill`, `Size` or `Height`.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0064-text-01": {
+      "sourceHash": "2ccd29108aafefbd42407eed66c23a56e2ba37597a09265d8f3f7bd8fb71bffc",
+      "targetHash": "c41b8c5378ff027d3a665fc8a4c2c20376e7be5b4390ae148f3ebd6cec356241",
+      "machineHash": "c41b8c5378ff027d3a665fc8a4c2c20376e7be5b4390ae148f3ebd6cec356241",
+      "machineText": "Placez-y une seule ligne ou colonne, puis rattachez tout le reste à celle-ci.",
+      "status": "machine-translated",
+      "sourcePreview": "Put one row or column inside it, and hang everything else on that.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0065-text-01": {
+      "sourceHash": "3b809df954ad806edf0ca10c7426282af358683ec44d69f55b1234b3b14baf47",
+      "targetHash": "fb798d9dfa9a179357161f0cf7e7342ca6c4fc7c95d12a3eab2b4e731993de8a",
+      "machineHash": "fb798d9dfa9a179357161f0cf7e7342ca6c4fc7c95d12a3eab2b4e731993de8a",
+      "machineText": "Le contenu n’occupe que la largeur qu’il demande ; ajoutez donc `Fluid()` pour qu’il remplisse la zone.",
+      "status": "machine-translated",
+      "sourcePreview": "The content is only as wide as it asks to be, so add `Fluid()` to fill the area.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0066-text-01": {
+      "sourceHash": "9c9ec62166cfb269e4dc17e6dd1d796a2cf83d8cf86191e84ec475b10017949b",
+      "targetHash": "ee0ff8a6a30501d7d5c6a446f25dcea8a34cdb320f635546e4e9730981b64865",
+      "machineHash": "ee0ff8a6a30501d7d5c6a446f25dcea8a34cdb320f635546e4e9730981b64865",
+      "machineText": "Pour une longue liste d’enregistrements, utilisez `fluidui.List`. Il défile de lui-même et ne crée que les lignes visibles : consultez l’[application de notes](/experimental/fluidui/notes-app/).",
+      "status": "machine-translated",
+      "sourcePreview": "For a long list of records, use `fluidui.List`. It scrolls by itself and only builds the rows in vie…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0067-heading-01": {
+      "sourceHash": "daf3930ad35664a86aa7a59d17b4a255c3dfb0da236e511c472daf39b7966dda",
+      "targetHash": "c5703adc02ec89d83fe9fb5ec7fd4e87651f8f39734501f6dea7fb1ea3e60c2d",
+      "machineHash": "c5703adc02ec89d83fe9fb5ec7fd4e87651f8f39734501f6dea7fb1ea3e60c2d",
+      "machineText": "Fenêtres étroites et téléphones",
+      "status": "machine-translated",
+      "sourcePreview": "Narrow windows and phones",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0068-text-01": {
+      "sourceHash": "1efecebac80e114fdc2e7f3f4401c1d2f9c9b2bea0f8ece728016c8edca2973b",
+      "targetHash": "021a09333562c9cebcefe1bd587c49d25a478840288b511149c56bac26b7e443",
+      "machineHash": "021a09333562c9cebcefe1bd587c49d25a478840288b511149c56bac26b7e443",
+      "machineText": "La même mise en page fonctionne sur un ordinateur de bureau et sur un téléphone ; autorisez-la donc à revenir à la ligne. Ce programme affiche une barre latérale à côté de plusieurs cartes. Dans une fenêtre large, les deux sont côte à côte. Lorsque l’espace est insuffisant pour les afficher ainsi, le contenu passe sous la barre latérale :",
+      "status": "machine-translated",
+      "sourcePreview": "The same layout runs on a desktop and a phone, so let it wrap. This program is a sidebar beside some…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0069-text-01": {
+      "sourceHash": "9ce30efbfc6a33ee80619e1624540963146044e99944244ce8fc65099b4e33bc",
+      "targetHash": "e985b426ff8683ae127e2c2a5275e164e0a3a369d9a2e65af8c4da40d9557c56",
+      "machineHash": "e985b426ff8683ae127e2c2a5275e164e0a3a369d9a2e65af8c4da40d9557c56",
+      "machineText": "La barre latérale demande 200 pixels et le contenu 400. Lorsque la largeur de la fenêtre est inférieure à 600, `Wrap` les place sur deux lignes. `Grow` étire alors chacun sur toute la largeur de la fenêtre.",
+      "status": "machine-translated",
+      "sourcePreview": "The sidebar asks for 200 pixels and the content for 400. When the window has less than 600, `Wrap` p…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0070-text-01": {
+      "sourceHash": "8fafdcf06c42a2be2a9ebe3d5e8eb52ef09482a193cc14dadd76c06f59f98592",
+      "targetHash": "ac5ca73e621610443459e3ab05c338ff8c0b3b0b354c71a6009d28eaf78fc462",
+      "machineHash": "ac5ca73e621610443459e3ab05c338ff8c0b3b0b354c71a6009d28eaf78fc462",
+      "machineText": "Dans une fenêtre large, le contenu s’agrandit quatre fois plus que la barre latérale.",
+      "status": "machine-translated",
+      "sourcePreview": "In a wide window the content grows four times as much as the sidebar.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0071-text-01": {
+      "sourceHash": "e1cd33efda8e9261be969dbd98de66512d9d236bbe772bf0a0d9b82f3b774092",
+      "targetHash": "5c1af1b9592a15203ad729c30494454282b7cfc3f17405f3e67273249e7b5893",
+      "machineHash": "5c1af1b9592a15203ad729c30494454282b7cfc3f17405f3e67273249e7b5893",
+      "machineText": "Les cartes reviennent à la ligne de la même manière, à raison de trois, deux ou une par ligne.",
+      "status": "machine-translated",
+      "sourcePreview": "The cards wrap in the same way, three or two or one to a line.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0072-text-01": {
+      "sourceHash": "4819fd46c6fc89d0fc45347f46f17f381edf4845a448dc991ef84169d003dbde",
+      "targetHash": "ab90a876a475f36e1261ad479d49bf2b150d277f43f6d4d30aa337d1e3adc955",
+      "machineHash": "ab90a876a475f36e1261ad479d49bf2b150d277f43f6d4d30aa337d1e3adc955",
+      "machineText": "`MinHeight(fluidui.Percent(100))` donne à la page une hauteur au moins égale à celle de la fenêtre.",
+      "status": "machine-translated",
+      "sourcePreview": "`MinHeight(fluidui.Percent(100))` makes the page at least as tall as the window.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0073-text-01": {
+      "sourceHash": "3e7275ec88f1861e9146bd2137f2d237377a401281ca428502091496f406699f",
+      "targetHash": "30492a02ff0af68bde60d6198892d87b12e41fb3e3a71940ea9393ca20a3ba47",
+      "machineHash": "30492a02ff0af68bde60d6198892d87b12e41fb3e3a71940ea9393ca20a3ba47",
+      "machineText": "Pour voir la mise en page étroite sans redimensionner une fenêtre, prenez-en une image :",
+      "status": "machine-translated",
+      "sourcePreview": "To see the narrow layout without resizing a window, take a picture of it:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0074-text-01": {
+      "sourceHash": "75d6ff74f8fd85e764ef100f51bd06b889cd0787771de7292c3797d0125fedcc",
+      "targetHash": "e099f1d1ad240e313607252ad3464756009a7d4a4484ad1658a6c0f0ff878117",
+      "machineHash": "e099f1d1ad240e313607252ad3464756009a7d4a4484ad1658a6c0f0ff878117",
+      "machineText": "La page [Téléphones et tablettes](/experimental/fluidui/mobile/) explique comment l’exécuter sur un appareil.",
+      "status": "machine-translated",
+      "sourcePreview": "[Phones and tablets](/experimental/fluidui/mobile/) says how to run it on a device.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0075-text-01": {
+      "sourceHash": "4df8deb3c30f59332a8f6a7c81b573384491431a144776219922cf64eec7c196",
+      "targetHash": "95aa27841ab0136f51916179e80daa7648216a81d093d81b0c90826b47adf459",
+      "machineHash": "95aa27841ab0136f51916179e80daa7648216a81d093d81b0c90826b47adf459",
+      "machineText": "Suite : [État et liaison](/experimental/fluidui/state/).",
+      "status": "machine-translated",
+      "sourcePreview": "Next: [State and binding](/experimental/fluidui/state/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "fm-description": {
+      "sourceHash": "cbc3444a397ef234a23e2968ab49666187789953a6b76269a32fc4db575471d4",
+      "targetHash": "a333aa9d0d1410c0b842160f3c2a81f44e4bba0d0073ba607751b345a19c0dc5",
+      "machineHash": "a333aa9d0d1410c0b842160f3c2a81f44e4bba0d0073ba607751b345a19c0dc5",
+      "machineText": "Organisez une fenêtre FluidUI : lignes et colonnes, espacement, dimensions, retour à la ligne, grilles, défilement et écrans étroits.",
+      "status": "machine-translated",
+      "sourcePreview": "Arrange a FluidUI window: rows and columns, spacing, sizing, wrapping, grids, scrolling and narrow s…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "fm-title": {
+      "sourceHash": "a511909161e1b84fb81b52028fc2ce79525a96b40ccda823caa4a66ee64772b5",
+      "targetHash": "21544e0ef07cb4e9046d9cbba11a7f4d364016dc9ce695eb4f0c8889f04cce99",
+      "machineHash": "21544e0ef07cb4e9046d9cbba11a7f4d364016dc9ce695eb4f0c8889f04cce99",
+      "machineText": "Mise en page",
+      "status": "machine-translated",
+      "sourcePreview": "Layout",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    }
+  }
+}

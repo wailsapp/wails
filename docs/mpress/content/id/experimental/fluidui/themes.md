@@ -80,8 +80,7 @@ font Inter yang disertakan. Jendela membacanya satu kali saat dibuka.
 
 ## Tambahkan gerakan
 
-Animasi merupakan bagian dari setiap elemen dalam setiap skin dan tidak memerlukan penyiapan. Cara tercepat untuk
-melihat semuanya adalah melalui tur yang dapat Anda baca dan salin, yang berupa satu `main.go`:
+Animasi merupakan bagian dari setiap elemen, dalam setiap skin, dan tidak memerlukan penyiapan. Cara tercepat untuk melihat semuanya adalah melalui tur yang dapat Anda baca dan salin, yang merupakan satu `main.go`. Tur ini mencakup preset 97, animasi masuk dan keluar, transisi komponen dan shader, morphing, teks, partikel, serta kaca:
 
 ```sh
 wails3 init -n tour -t fluid-motion
@@ -89,9 +88,7 @@ wails3 init -n tour -t fluid-motion
 
 ### Contoh lengkap
 
-Contoh ini mencakup preset 97, animasi masuk dan keluar, transisi komponen dan shader, morphing, teks,
-partikel, serta kaca. Ini adalah program lengkap. Ubin masuk menggunakan preset, terangkat saat penunjuk diarahkan
-ke atasnya, dan tombol dapat menyembunyikannya dengan animasi keluar serta mengubahnya ke ukuran lain melalui morphing:
+Ini adalah program lengkap. Tile memudar sambil bergerak naik saat muncul, terangkat ketika penunjuk diarahkan ke atasnya, dan tombol menyembunyikannya dengan animasi keluarnya serta mengubahnya ke ukuran lain melalui morphing:
 
 <!-- compile: motion -->
 ```go
@@ -166,4 +163,4 @@ mengubah komponen itu sendiri, dan kontrolnya tetap berfungsi saat komponen berg
 [Panduan gerakan](/experimental/fluidui/motion/), dan `AGENTS.md` setiap proyek memberi tahu agen cara
 menggunakannya.
 
-Berikutnya: [Tangkapan layar dan agen AI](/experimental/fluidui/agents/).
+Berikutnya: [Latar belakang](/experimental/fluidui/backgrounds/).

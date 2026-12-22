@@ -77,4 +77,4 @@ Le commutateur de l’en-tête permet de basculer entre les thèmes clair et som
 
 La galerie utilise partout les propres widgets de la boîte à outils : tout widget présenté ici est donc disponible dans vos projets. `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid` et les éléments similaires décrivent chacun d’eux.
 
-Étape suivante : [Constructor, l’éditeur visuel de vues](/experimental/constructor/).
+À suivre : [Composants](/experimental/fluidui/reference/components/), avec une page pour chacun, comprenant une illustration, un exemple et son API.

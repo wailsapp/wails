@@ -63,7 +63,7 @@ Ce réglage épaissit surtout le texte fin sur fond sombre, et un peu plus le te
 
 ## Ajouter du mouvement
 
-L’animation fait partie de chaque élément, dans chaque apparence, et ne nécessite aucune configuration. Le moyen le plus rapide de tout découvrir est de parcourir une démonstration que vous pouvez consulter et dont vous pouvez copier le code ; elle tient dans un seul `main.go` :
+L’animation est intégrée à chaque élément, dans chaque skin, et ne nécessite aucune configuration. Le moyen le plus rapide de tout découvrir est de suivre une visite guidée que vous pouvez lire et dont vous pouvez copier les exemples, accessible en une seule `main.go`. Elle couvre les préréglages 97, les animations d’entrée et de sortie, les transitions de composants et les shaders, le morphing, le texte, les particules et le verre :
 
 ```sh
 wails3 init -n tour -t fluid-motion
@@ -71,7 +71,7 @@ wails3 init -n tour -t fluid-motion
 
 ### Un exemple complet
 
-Elle couvre les préréglages 97, les entrées et sorties, les transitions de composants et les shaders, le morphing, le texte, les particules et le verre. Il s’agit d’un programme complet. La tuile apparaît avec un préréglage, se soulève au survol, et les boutons la masquent avec son animation de sortie ou la transforment pour lui donner une autre taille :
+Voici un programme complet. La tuile apparaît en fondu tout en montant ; son survol la soulève, et les boutons la masquent avec son animation de sortie ou la transforment pour lui donner une autre taille :
 
 <!-- compile: motion -->
 ```go
@@ -141,4 +141,4 @@ Le mouvement modifie ce qui est dessiné ; la mise en page et les zones de clic 
 
 `wails3 shot` indique où se termine le mouvement. Les vues JSON définissent le même mouvement dans une [clé `motion`](/experimental/constructor/more/#make-it-move-in-a-view). L’ensemble est décrit dans le [guide des animations](/experimental/fluidui/motion/), et le fichier `AGENTS.md` de chaque projet explique à un agent comment l’utiliser.
 
-À suivre : [Captures d’écran et agents d’IA](/experimental/fluidui/agents/).
+Suite : [Arrière-plans](/experimental/fluidui/backgrounds/).

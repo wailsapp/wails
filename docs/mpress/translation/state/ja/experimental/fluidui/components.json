@@ -439,16 +439,16 @@
       "updatedAt": "2026-12-21T21:46:02Z"
     },
     "b0026-text-01": {
-      "sourceHash": "c7ecfbd75c5a81b785eaa653b112a47df5c46652bdc9e55d2d01d6f030f04f44",
-      "targetHash": "a3000292211b9289e019263033ff40e2bb96f5c4b78bd21dbfd67184eba6d4af",
-      "machineHash": "a3000292211b9289e019263033ff40e2bb96f5c4b78bd21dbfd67184eba6d4af",
-      "machineText": "次へ：[Constructor：ビュー用のビジュアルエディター](/experimental/constructor/)。",
+      "sourceHash": "7f7cf234230ec36cb8c689086f472adc3d1e7e8a624d9fba6493ba0fa7892d22",
+      "targetHash": "687e42d2cbc78ebd1fc824f126b0f6b6d34faf6274d56d1df56d0266c0cb7b4b",
+      "machineHash": "687e42d2cbc78ebd1fc824f126b0f6b6d34faf6274d56d1df56d0266c0cb7b4b",
+      "machineText": "次へ: [コンポーネント](/experimental/fluidui/reference/components/)。各コンポーネントの画像、使用例、API を個別のページで確認できます。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Constructor, the visual editor for views](/experimental/constructor/).",
+      "sourcePreview": "Next: [Components](/experimental/fluidui/reference/components/), a page for each one with its pictur…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:02Z"
+      "updatedAt": "2026-12-22T11:21:09Z"
     },
     "fm-description": {
       "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",

@@ -179,4 +179,4 @@ go doc github.com/wailsapp/wails/v3/pkg/fluidui Element.BindValue
 go doc github.com/wailsapp/wails/v3/pkg/fluidui/window
 ```
 
-Berikutnya: [Tulis aplikasi catatan](/experimental/fluidui/notes-app/).
+Selanjutnya: [Tutorial: aplikasi catatan](/tutorials/05-notes-fluidui/), atau, jika ingin mempelajari konsepnya terlebih dahulu, [Cara kerja FluidUI](/experimental/fluidui/how-it-works/).

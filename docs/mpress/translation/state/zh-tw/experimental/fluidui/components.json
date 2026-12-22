@@ -439,16 +439,16 @@
       "updatedAt": "2026-12-21T21:46:06Z"
     },
     "b0026-text-01": {
-      "sourceHash": "c7ecfbd75c5a81b785eaa653b112a47df5c46652bdc9e55d2d01d6f030f04f44",
-      "targetHash": "869a266fbbfc7132af64cf0051882067e1b1f6a0b7ee015d84373e233b412514",
-      "machineHash": "869a266fbbfc7132af64cf0051882067e1b1f6a0b7ee015d84373e233b412514",
-      "machineText": "下一步：[Constructor，檢視的視覺化編輯器](/experimental/constructor/)。",
+      "sourceHash": "7f7cf234230ec36cb8c689086f472adc3d1e7e8a624d9fba6493ba0fa7892d22",
+      "targetHash": "a136f0d381110952f16092ac1d89a1298e30ee57b494d57661b95cb2df83ca7b",
+      "machineHash": "a136f0d381110952f16092ac1d89a1298e30ee57b494d57661b95cb2df83ca7b",
+      "machineText": "下一步：[元件](/experimental/fluidui/reference/components/)，其中每個元件都有專屬頁面，包含圖片、範例和 API。",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Constructor, the visual editor for views](/experimental/constructor/).",
+      "sourcePreview": "Next: [Components](/experimental/fluidui/reference/components/), a page for each one with its pictur…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:06Z"
+      "updatedAt": "2026-12-22T11:21:02Z"
     },
     "fm-description": {
       "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",

@@ -739,6 +739,7 @@ wails3 package
 
 ## 次のステップ
 
+- [FluidUI の仕組み](/experimental/fluidui/how-it-works/)では、このチュートリアルで使用した考え方を説明しています。後続のガイドでは、それぞれについてさらに詳しく解説します
 - `wails3 docs` を実行して、ブラウザーでドキュメントサイトを開きます
 - [Windows ガイド](/experimental/fluidui/windows/)では、メニュー、ダイアログ、トレイについて説明しています。これらはどの Wails アプリケーションでも同じです
 - ビジュアルエディターの Constructor では、ドラッグ＆ドロップで同じウィジェットを構築できます。`wails3 constructor` を実行してください

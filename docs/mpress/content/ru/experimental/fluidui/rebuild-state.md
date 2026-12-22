@@ -120,4 +120,4 @@ count := fluidui.NewProperty(0).Named("count")
 
 Эти же имена позволяют просматривать и изменять свойства работающего приложения без повторной сборки. Они перечислены на панели **Состояние** в Constructor: см. [Панель «Состояние»](/experimental/constructor/visual-editor/#the-state-panel). ИИ-агент выполняет те же действия с помощью инструментов приложения: см. [Снимки экрана и ИИ-агенты](/experimental/fluidui/agents/).
 
-Вернуться к разделу [Быстрый старт](/experimental/fluidui/first-app/).
+Далее: [Известные ограничения](/experimental/fluidui/what-to-expect/).

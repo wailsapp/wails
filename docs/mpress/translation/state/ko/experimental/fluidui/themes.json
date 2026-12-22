@@ -163,16 +163,16 @@
       "updatedAt": "2026-12-21T22:34:59Z"
     },
     "b0012-text-01": {
-      "sourceHash": "d92b2d67f889e5b2e8bf39ce62df19e78af4eb47c4d072f59d042ff21ccfee7b",
-      "targetHash": "12a338b1aa5d71de49d63269cc3b87bfc0a3e2f7f775799d11220b777d6b93ab",
-      "machineHash": "12a338b1aa5d71de49d63269cc3b87bfc0a3e2f7f775799d11220b777d6b93ab",
-      "machineText": "애니메이션은 모든 스킨의 모든 요소에 포함되어 있으며 설정할 필요가 없습니다. 전체 기능을 가장 빠르게 확인하려면 읽고 복사해 사용할 수 있는 둘러보기를 이용하세요. 이는 하나의 `main.go`입니다.",
+      "sourceHash": "719d25b23125a9d65f31b95c929d3e6aac443c4541eb1e774ace0afc2a0f2f89",
+      "targetHash": "9993c731ccee048be6dcba17524e4b1907f11c76cce397c922dd153571110ce9",
+      "machineHash": "9993c731ccee048be6dcba17524e4b1907f11c76cce397c922dd153571110ce9",
+      "machineText": "애니메이션은 모든 스킨의 모든 요소에 포함되어 있으며 별도의 설정이 필요하지 않습니다. 모든 기능을 가장 빠르게 확인하려면 읽고 복사해 활용할 수 있는 둘러보기를 이용하세요. 하나의 `main.go`으로 구성되어 있습니다. 여기서는 97 프리셋, 등장과 퇴장, 컴포넌트 전환과 셰이더, 모핑, 텍스트, 파티클, 글래스를 다룹니다:",
       "status": "machine-translated",
       "sourcePreview": "Animation is part of every element, in every skin, and needs no setup. The fastest way to see all of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:34:59Z"
+      "updatedAt": "2026-12-22T11:29:19Z"
     },
     "b0013-heading-01": {
       "sourceHash": "b9f9d1efb6758540c07ca8ed779c5017b999aa97649ba580aabe44819d96f6d3",
@@ -187,16 +187,16 @@
       "updatedAt": "2026-12-21T22:34:59Z"
     },
     "b0014-text-01": {
-      "sourceHash": "d1c18d1b46cdd4a5cb4eaec7c2f78a5f7a2c4d778a202dfacecdcaa657bbd29d",
-      "targetHash": "c4679011707b14e07868209f394f17eb0f93dd25e873062c0e4003ab56d47d82",
-      "machineHash": "c4679011707b14e07868209f394f17eb0f93dd25e873062c0e4003ab56d47d82",
-      "machineText": "이 예제에서는 97 프리셋, 등장과 퇴장, 컴포넌트 전환과 셰이더, 모핑, 텍스트, 파티클, 글래스를 다룹니다. 다음은 완전한 프로그램입니다. 타일은 프리셋으로 등장하고, 포인터를 올리면 떠오르며, 버튼을 누르면 퇴장 효과로 숨기거나 다른 크기로 모핑합니다.",
+      "sourceHash": "f6684fe13c33c97bcab1978db8751cac75ebfe9d03f1ba51cbfcdd18388c41e0",
+      "targetHash": "9c5bd815d67b3a8b56c1dfc1bca338522b5af0c972be03e0f89a27e9eb4f2efc",
+      "machineHash": "9c5bd815d67b3a8b56c1dfc1bca338522b5af0c972be03e0f89a27e9eb4f2efc",
+      "machineText": "다음은 완전한 프로그램입니다. 타일은 페이드 효과와 함께 위로 떠오르며 나타나고, 마우스 포인터를 올리면 위로 들립니다. 버튼을 누르면 퇴장 효과로 타일을 숨기거나 다른 크기로 모핑합니다:",
       "status": "machine-translated",
-      "sourcePreview": "It covers the 97 presets, enter and exit, component transitions and shaders, morphing, text, particl…",
+      "sourcePreview": "This is a whole program. The tile fades and rises in, hovering lifts it, and the buttons hide it wit…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:34:59Z"
+      "updatedAt": "2026-12-22T11:29:19Z"
     },
     "b0015-heading-01": {
       "sourceHash": "52e79fb87c3795ac2d225950a9a7038030ddf71bc267d120923e89dffcc4bc16",
@@ -235,16 +235,16 @@
       "updatedAt": "2026-12-21T22:34:59Z"
     },
     "b0018-text-01": {
-      "sourceHash": "93e56c7a5eb3da7f82ab38c7c31afeab8d4cfeb849dca3381993ca9747cab34c",
-      "targetHash": "67002a0e87f96af8209d941c24a433e4c24e26b704849dd0cbe77be9b5a8f261",
-      "machineHash": "67002a0e87f96af8209d941c24a433e4c24e26b704849dd0cbe77be9b5a8f261",
-      "machineText": "다음: [스크린샷과 AI 에이전트](/experimental/fluidui/agents/).",
+      "sourceHash": "5875c07b06823fce24b97db7ca352db5a0b126763d9d5d267fc4faa40e8fb48d",
+      "targetHash": "1647ff2b88a8de3fa248f89fe43e2618254656969e410fbdc17aacca46566b04",
+      "machineHash": "1647ff2b88a8de3fa248f89fe43e2618254656969e410fbdc17aacca46566b04",
+      "machineText": "다음: [배경](/experimental/fluidui/backgrounds/).",
       "status": "machine-translated",
-      "sourcePreview": "Next: [Screenshots and AI agents](/experimental/fluidui/agents/).",
+      "sourcePreview": "Next: [Backgrounds](/experimental/fluidui/backgrounds/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:34:59Z"
+      "updatedAt": "2026-12-22T11:29:19Z"
     },
     "fm-description": {
       "sourceHash": "3a00ce9d4e526f3f1372ff0defaaa44866d83217dbaf591868bb8c585e99d1f1",

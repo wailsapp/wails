@@ -77,4 +77,4 @@ wails3 dev
 
 组件库全程使用该工具包自身的微件，因此你在此处看到的微件都可以直接使用。`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid`等内容介绍了各个微件。
 
-下一步：[Constructor，视图的可视化编辑器](/experimental/constructor/)。
+接下来：[组件](/experimental/fluidui/reference/components/)，每个组件都有单独的页面，其中包含图片、示例和 API。

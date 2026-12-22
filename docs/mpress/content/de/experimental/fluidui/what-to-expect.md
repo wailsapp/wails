@@ -46,4 +46,4 @@ Ein Projekt, das erstellt wurde, bevor native Projekte Wake verwendeten, besitzt
 `wails3 migrate`, das nur vorhanden ist, wenn `WAILS_EXP_USE_WAKE=1` festgelegt ist, migriert ein solches Projekt noch nicht: Es behandelt das native Taskfile als angepasst und weist Sie an, es beizubehalten.
 Um ein Projekt manuell zu migrieren, erstellen Sie mit `wails3 init` ein neues Projekt. Kopieren Sie anschließend `main.go`, `views/` und Ihre Bilder sowie Ihren Namen und Ihre Version hinein.
 
-Weiter: [Hintergründe](/experimental/fluidui/backgrounds/).
+Zurück zur [FluidUI-Übersicht](/experimental/fluidui/).

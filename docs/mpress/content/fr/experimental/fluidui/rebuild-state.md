@@ -122,4 +122,4 @@ Sur les téléphones et les tablettes, rien n’est conservé : l’application
 
 Ces mêmes noms vous permettent d’afficher et de modifier les propriétés d’une application en cours d’exécution sans la reconstruire. Le panneau **État** de Constructor les répertorie : consultez [Le panneau État](/experimental/constructor/visual-editor/#the-state-panel). Un agent d’IA peut faire de même au moyen des outils de l’application : consultez [Captures d’écran et agents d’IA](/experimental/fluidui/agents/).
 
-Retour à [Démarrage rapide](/experimental/fluidui/first-app/).
+Suite : [Limites connues](/experimental/fluidui/what-to-expect/).

@@ -161,4 +161,4 @@ Die Arbeitsfläche von Constructor zeigt einen ruhenden Knoten, damit Animatione
 
 Views können Filter wie `blur` und `brightness` animieren und verfügen über den oben beschriebenen Effekt `wipe`. Einige Funktionen sind nur in Go verfügbar: Textanimationen, `WithWipe`, Varianten, Ziehen, Zeitleisten, Partikel, Glas und Shader. Ein `go-element`-Knoten kann jede davon in eine View einfügen. Weitere Informationen findest du im View-Leitfaden in `AGENTS.md` deines Projekts.
 
-Als Nächstes: [Komponentengalerie](/experimental/fluidui/components/).
+Weiter: [Screenshots und KI-Agenten](/experimental/fluidui/agents/).

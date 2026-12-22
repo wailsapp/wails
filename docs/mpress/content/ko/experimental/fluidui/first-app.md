@@ -179,4 +179,4 @@ go doc github.com/wailsapp/wails/v3/pkg/fluidui Element.BindValue
 go doc github.com/wailsapp/wails/v3/pkg/fluidui/window
 ```
 
-다음: [메모 앱 작성하기](/experimental/fluidui/notes-app/).
+다음: [튜토리얼: 메모 앱](/tutorials/05-notes-fluidui/)을 진행하거나, 먼저 개념을 알아보려면 [FluidUI의 작동 방식](/experimental/fluidui/how-it-works/)을 살펴보세요.

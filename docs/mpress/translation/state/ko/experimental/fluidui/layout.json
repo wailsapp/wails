@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ed0272bf5a8ee2e48010",
+  "sourceFile": "experimental/fluidui/layout.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-text-01": {
+      "sourceHash": "16853c601ff115d70460c0cdcdabd6c6a1823dcfa611cbbf838ca612082fad7c",
+      "targetHash": "7a3293b584831085a76e01b16f5b9cf41dc4687f750bb07ac403f922dbeee757",
+      "machineHash": "7a3293b584831085a76e01b16f5b9cf41dc4687f750bb07ac403f922dbeee757",
+      "machineText": "FluidUI의 레이아웃은 CSS와 마찬가지로 flexbox를 사용하지만 스타일시트는 없습니다. 요소를 행과 열에 배치하고, 요소의 메서드를 호출하여 간격과 크기를 설정합니다. 아직 창을 만들지 않았다면 [빠른 시작](/experimental/fluidui/first-app/)부터 살펴보세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Layout in FluidUI is flexbox, as in CSS, with no style sheet. You put elements in rows and columns, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0002-heading-01": {
+      "sourceHash": "c7d4495b55dbd5c39b76eb5b5916e537ae840b873c667781ff426e9df98c09a2",
+      "targetHash": "765137d3274ec99d512d15d063d710b7c358199a12a47fefd449fa2c82c2a726",
+      "machineHash": "765137d3274ec99d512d15d063d710b7c358199a12a47fefd449fa2c82c2a726",
+      "machineText": "행과 열",
+      "status": "machine-translated",
+      "sourcePreview": "Rows and columns",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0003-text-01": {
+      "sourceHash": "d750130625dbd98e5c3ba9d036db3a6558ab9d792745a92f2d6a32c4f7c7e870",
+      "targetHash": "e1af92f2c580f7cd42dc20cdd81b56cf8a1588fdaaf89a06fb773dfbc74a748a",
+      "machineHash": "e1af92f2c580f7cd42dc20cdd81b56cf8a1588fdaaf89a06fb773dfbc74a748a",
+      "machineText": "`fluidui.FlexRow`은 자식 요소를 왼쪽에서 오른쪽으로 배치하고, `fluidui.FlexColumn`은 위에서 아래로 배치합니다. 둘 다 다른 행과 열을 포함하여 원하는 수만큼 요소를 받을 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.FlexRow` lays its children out from left to right, and `fluidui.FlexColumn` from top to bot…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0004-text-01": {
+      "sourceHash": "e34fa4f4b684b044c53ca80a336dfc2e239898ea070da4781e530c490e297dd4",
+      "targetHash": "d5438d97143e08d96696ad7ade7b6b58cf189c5a814d5b507e35d5eefe2c192d",
+      "machineHash": "d5438d97143e08d96696ad7ade7b6b58cf189c5a814d5b507e35d5eefe2c192d",
+      "machineText": "가장 바깥쪽 요소는 자체 너비나 높이를 지정하지 않으면 창을 가득 채웁니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The outermost element fills the window, unless you give it a width or height of its own.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "23b1088de89faf74e2ac53ef8d262ee72194ee308f81b1effa7eac2670f25999",
+      "targetHash": "b947be80c5a25883ee6f62da1f83e5f9a9038d7f389ac416d4d293bb8b2a30a1",
+      "machineHash": "b947be80c5a25883ee6f62da1f83e5f9a9038d7f389ac416d4d293bb8b2a30a1",
+      "machineText": "간격과 안쪽 여백",
+      "status": "machine-translated",
+      "sourcePreview": "Gap and padding",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "d8daefafa9aed2a714d94455bf8abc9e9bdd46e4fa3a8202da3d9156e7c5a1be",
+      "targetHash": "c50ec2627d78bc363cb25b51c736e010cceec28da74c1a4aed5c63ca9d5ba6f0",
+      "machineHash": "c50ec2627d78bc363cb25b51c736e010cceec28da74c1a4aed5c63ca9d5ba6f0",
+      "machineText": "`Gap`은 자식 요소 사이의 공간입니다. `Padding`은 요소 테두리 안쪽의 공간이고, `Margin`은 바깥쪽의 공간입니다. 크기는 논리 픽셀 단위이므로 고밀도 화면에서도 동일하게 보입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`Gap` is the space between children. `Padding` is the space inside an element's edges, and `Margin` …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "7950aca6da682a5e4cf2c039a782ba72ad0087ab1b0ae802dd4a6c9b8f4b613a",
+      "targetHash": "d01e0eaaad5d025b307c854cfa634e8d5f2d73aaedc2b6d2e0a02183709c9623",
+      "machineHash": "d01e0eaaad5d025b307c854cfa634e8d5f2d73aaedc2b6d2e0a02183709c9623",
+      "machineText": "`Padding`과 `Margin`에는 모든 면에 적용할 값 하나, 위·아래와 왼쪽·오른쪽 순서로 적용할 값 두 개, 또는 위·오른쪽·아래·왼쪽 순서로 적용할 값 네 개를 전달합니다. 그 밖의 개수로 전달한 값은 무시됩니다. `GapXY(row, column)`은 행과 열의 간격을 서로 다르게 지정합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`Padding` and `Margin` take one value for all sides, two for top and bottom then left and right, or …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0008-heading-01": {
+      "sourceHash": "a06e2cd324c746c911f555509dc55ab69995387912775fdce9569024c76c98ff",
+      "targetHash": "09044cdc5dc5426dfa2d1593456e4e799a3d3487006d86467618ec1e970385fb",
+      "machineHash": "09044cdc5dc5426dfa2d1593456e4e799a3d3487006d86467618ec1e970385fb",
+      "machineText": "메서드 체이닝과 FlexStyle",
+      "status": "machine-translated",
+      "sourcePreview": "Chain methods and FlexStyle",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0009-text-01": {
+      "sourceHash": "64ef45ec0594395703404ab574782b39f838a4693d59283757b829d8f8af521b",
+      "targetHash": "4ef5a184880c6d956b302ca2fb81877293781b86448215829265b152ef89675e",
+      "machineHash": "4ef5a184880c6d956b302ca2fb81877293781b86448215829265b152ef89675e",
+      "machineText": "가이드에서는 메서드를 체이닝합니다. [컴포넌트 페이지](/experimental/fluidui/reference/components/)에서는 대신 `fluidui.FlexStyle`와 함께 `fluidui.NewFlex`을 사용하는 경우가 많습니다. 두 방식의 결과는 같습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The guides chain methods. The [component pages](/experimental/fluidui/reference/components/) often u…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "52a0f9b65b278850b53aad23136b5d574299e8fb92311304346d19736b7e9cce",
+      "targetHash": "ba7ce9bf910d80bf5b2f870a2059f0089187a3636cc988f6bf0e281befc61c83",
+      "machineHash": "ba7ce9bf910d80bf5b2f870a2059f0089187a3636cc988f6bf0e281befc61c83",
+      "machineText": "메서드",
+      "status": "machine-translated",
+      "sourcePreview": "Method",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0011-cell-01": {
+      "sourceHash": "4f150535e36437397311e7ace4ef726c14e8c38cc91e0fdfdd99e25d5a4376ea",
+      "targetHash": "7b3ad7826f1aab86a21a80e6229888a5b94b908341ee519cb1f177cbbc4eeefd",
+      "machineHash": "7b3ad7826f1aab86a21a80e6229888a5b94b908341ee519cb1f177cbbc4eeefd",
+      "machineText": "`FlexStyle` 필드",
+      "status": "machine-translated",
+      "sourcePreview": "`FlexStyle` field",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "61126c7eaf52b3d244c2f078bf9f67f63589fcfbbfc0eb1495a27e75c3a57511",
+      "targetHash": "61126c7eaf52b3d244c2f078bf9f67f63589fcfbbfc0eb1495a27e75c3a57511",
+      "status": "protected",
+      "sourcePreview": "`FlexRow`, `FlexColumn`"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "175f3a4829e41da5836ee8fc5324234e08634273ab57fa5ed6b2e7ea83f60636",
+      "targetHash": "0631e4ba65d0f0f014c6b10e40ef5696f5ee9b22e01ef52ac4f0fa50cae6daf0",
+      "machineHash": "0631e4ba65d0f0f014c6b10e40ef5696f5ee9b22e01ef52ac4f0fa50cae6daf0",
+      "machineText": "`Direction: fluidui.Row` 또는 `fluidui.Column`",
+      "status": "machine-translated",
+      "sourcePreview": "`Direction: fluidui.Row` or `fluidui.Column`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0014-cell-01": {
+      "sourceHash": "9f554667275ddf272ad1acdbdac96907cd2dd62081bbd210c6c52ab9491d5067",
+      "targetHash": "9f554667275ddf272ad1acdbdac96907cd2dd62081bbd210c6c52ab9491d5067",
+      "status": "protected",
+      "sourcePreview": "`Gap(12)`"
+    },
+    "b0015-cell-01": {
+      "sourceHash": "a0f94e288f4e4b6060a49a2812395b84247a0695ac0fde5d9cfc79092a8e7606",
+      "targetHash": "a0f94e288f4e4b6060a49a2812395b84247a0695ac0fde5d9cfc79092a8e7606",
+      "status": "protected",
+      "sourcePreview": "`Gap: 12`"
+    },
+    "b0016-cell-01": {
+      "sourceHash": "b9e63518f9ae38576e0fc999c7e141041d4300a9a39b1e643381757e942facb7",
+      "targetHash": "b9e63518f9ae38576e0fc999c7e141041d4300a9a39b1e643381757e942facb7",
+      "status": "protected",
+      "sourcePreview": "`Padding(24)`"
+    },
+    "b0017-cell-01": {
+      "sourceHash": "2ca46afb969f7fd08c23017ad05cb3899b5a24c617dfcc64a73509dcd18c520f",
+      "targetHash": "2ca46afb969f7fd08c23017ad05cb3899b5a24c617dfcc64a73509dcd18c520f",
+      "status": "protected",
+      "sourcePreview": "`Padding: fluidui.AllEdges(24)`"
+    },
+    "b0018-cell-01": {
+      "sourceHash": "ec57cb6363b7778a830502aef0b24c9522a626654313aa8083971aa447408b7b",
+      "targetHash": "ec57cb6363b7778a830502aef0b24c9522a626654313aa8083971aa447408b7b",
+      "status": "protected",
+      "sourcePreview": "`Align(a)`"
+    },
+    "b0019-cell-01": {
+      "sourceHash": "a29d7769aa268703b03859165d263784e9687b3e7fa0ed790512c01a58e75faf",
+      "targetHash": "a29d7769aa268703b03859165d263784e9687b3e7fa0ed790512c01a58e75faf",
+      "status": "protected",
+      "sourcePreview": "`AlignItems: a`"
+    },
+    "b0020-cell-01": {
+      "sourceHash": "30f6564c43448ebfcaa701ec99eca2134a8fd49bea1d36677d4d2c9e53c4f6a9",
+      "targetHash": "30f6564c43448ebfcaa701ec99eca2134a8fd49bea1d36677d4d2c9e53c4f6a9",
+      "status": "protected",
+      "sourcePreview": "`AlignSelf(a)`"
+    },
+    "b0021-cell-01": {
+      "sourceHash": "d1f4d461dd678ab86b1496ac09097729f26865647b55058ef2c2a2b5e615504f",
+      "targetHash": "d1f4d461dd678ab86b1496ac09097729f26865647b55058ef2c2a2b5e615504f",
+      "status": "protected",
+      "sourcePreview": "`AlignSelf: a`"
+    },
+    "b0022-cell-01": {
+      "sourceHash": "c3fece04c0627368c66b1630382aaaa3a6b8713148eea48c4832dacf4e6537d2",
+      "targetHash": "c3fece04c0627368c66b1630382aaaa3a6b8713148eea48c4832dacf4e6537d2",
+      "status": "protected",
+      "sourcePreview": "`Justify(j)`"
+    },
+    "b0023-cell-01": {
+      "sourceHash": "70f56d757324f14442019e37b34988d118f052636c3f6208293d46453183199e",
+      "targetHash": "70f56d757324f14442019e37b34988d118f052636c3f6208293d46453183199e",
+      "status": "protected",
+      "sourcePreview": "`Justify: j`"
+    },
+    "b0024-cell-01": {
+      "sourceHash": "e7e0cdcffa5121b22822e1c6f5debdac3fa082b4c6281b6c89450cf6c32982c5",
+      "targetHash": "e7e0cdcffa5121b22822e1c6f5debdac3fa082b4c6281b6c89450cf6c32982c5",
+      "status": "protected",
+      "sourcePreview": "`Wrap()`"
+    },
+    "b0025-cell-01": {
+      "sourceHash": "db686d467e5a518c11e580f6e12090a8cd03d5874d65dd7a2de0c60f93507c17",
+      "targetHash": "db686d467e5a518c11e580f6e12090a8cd03d5874d65dd7a2de0c60f93507c17",
+      "status": "protected",
+      "sourcePreview": "`Wrap: fluidui.Wrap`"
+    },
+    "b0026-cell-01": {
+      "sourceHash": "e870e5e232de49879984717da9be0ec54ad475c386bad4313e6f62ea612f583f",
+      "targetHash": "e870e5e232de49879984717da9be0ec54ad475c386bad4313e6f62ea612f583f",
+      "status": "protected",
+      "sourcePreview": "`Grow(1)`"
+    },
+    "b0027-cell-01": {
+      "sourceHash": "68c47772f9785943eb2e556dbd18ce6402b1c19ce11a77e01bceeda878a58b16",
+      "targetHash": "68c47772f9785943eb2e556dbd18ce6402b1c19ce11a77e01bceeda878a58b16",
+      "status": "protected",
+      "sourcePreview": "`Grow: 1`"
+    },
+    "b0028-cell-01": {
+      "sourceHash": "a9bd4c4f8248b53e003e4b0fe657996a37d1d2a820fea1b4518c31b5e1893d05",
+      "targetHash": "a9bd4c4f8248b53e003e4b0fe657996a37d1d2a820fea1b4518c31b5e1893d05",
+      "status": "protected",
+      "sourcePreview": "`NoShrink()`"
+    },
+    "b0029-cell-01": {
+      "sourceHash": "b58270ecd802a14ceb583a256dbb8eeeda08417e29dfccbbc50cb8e8e64bab74",
+      "targetHash": "b58270ecd802a14ceb583a256dbb8eeeda08417e29dfccbbc50cb8e8e64bab74",
+      "status": "protected",
+      "sourcePreview": "`NoShrink: true`"
+    },
+    "b0030-cell-01": {
+      "sourceHash": "1622338b3c49e0e7b3ef5200d2cd7f8cd52833600b1f467f888b5e53565372ff",
+      "targetHash": "1622338b3c49e0e7b3ef5200d2cd7f8cd52833600b1f467f888b5e53565372ff",
+      "status": "protected",
+      "sourcePreview": "`Basis(l)`, `Width(l)`, `Height(l)`"
+    },
+    "b0031-cell-01": {
+      "sourceHash": "1ca09a5c29848f9a3eb4882dab523dda6bf1242c25944afed0b14b365696d4ac",
+      "targetHash": "1ca09a5c29848f9a3eb4882dab523dda6bf1242c25944afed0b14b365696d4ac",
+      "status": "protected",
+      "sourcePreview": "`Basis: l`, `Width: l`, `Height: l`"
+    },
+    "b0032-text-01": {
+      "sourceHash": "2d07f6643f0bfc2f0c078b1e4db6cc6946d9d8f8b2d0dceadb52e102c0a9583d",
+      "targetHash": "8445ddd2965b0ca2ebda87d97180a084808ff75305b74e1b169cfca2a95d27af",
+      "machineHash": "8445ddd2965b0ca2ebda87d97180a084808ff75305b74e1b169cfca2a95d27af",
+      "machineText": "비어 있는 `FlexStyle`은 행입니다. `WithFlex(style)`은 요소의 전체 레이아웃 스타일을 교체하므로 생략한 필드는 초기화됩니다. 한 가지만 변경하려면 해당 메서드를 사용하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "A `FlexStyle` left empty is a row. `WithFlex(style)` replaces an element's whole layout style, so fi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0033-heading-01": {
+      "sourceHash": "d6f8131140e382c4eecf7b5e9d9474e98a46de2281f48995a54f940bc6615207",
+      "targetHash": "8388c8487a046ab22d4b22968bd2a883d078531eb40e51f38aa3d40414aee4a4",
+      "machineHash": "8388c8487a046ab22d4b22968bd2a883d078531eb40e51f38aa3d40414aee4a4",
+      "machineText": "크기 설정",
+      "status": "machine-translated",
+      "sourcePreview": "Sizing",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0034-text-01": {
+      "sourceHash": "3d6728ce20ab14e57f17937c4f6f6f8950c946f3c4a68084bd7331093ea8cbd5",
+      "targetHash": "877b52d8da31b2a9ddd4583a6e1c0e752f350badd8b239d5e536f6b48f2846c7",
+      "machineHash": "877b52d8da31b2a9ddd4583a6e1c0e752f350badd8b239d5e536f6b48f2846c7",
+      "machineText": "별도로 지정하지 않으면 요소의 크기는 콘텐츠에 필요한 만큼으로 정해집니다. 크기는 `fluidui.Length`입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "An element is as big as its content needs, unless you say otherwise. A size is a `fluidui.Length`:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0035-text-01": {
+      "sourceHash": "0888800910c258117cda3e3e5061d832d7ba259980a9ccdc06337e13ef99d1ed",
+      "targetHash": "ba9ddf9dee2fda934a322f314d3f11d1ddcffb01e91f5ebf2977036cd7840731",
+      "machineHash": "ba9ddf9dee2fda934a322f314d3f11d1ddcffb01e91f5ebf2977036cd7840731",
+      "machineText": "`fluidui.Px(280)`은 고정된 논리 픽셀 수입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.Px(280)` is a fixed number of logical pixels.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0036-text-01": {
+      "sourceHash": "9d222c41973e77c226fa54d153221a6c089cf14b3d6887fee40f56cf15f4c254",
+      "targetHash": "1b37893f8c6611c72804cceeaea3768146b03be0050242815bd188ac273bd275",
+      "machineHash": "1b37893f8c6611c72804cceeaea3768146b03be0050242815bd188ac273bd275",
+      "machineText": "`fluidui.Percent(50)`은 부모 크기의 절반입니다. `0.5`이 아니라 `50`을 작성하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.Percent(50)` is half of the parent. Write `50`, not `0.5`.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0037-text-01": {
+      "sourceHash": "03164c88b9abee403ed2f3ba151c884c2508f259f4c3f7471a7122462578120b",
+      "targetHash": "093df3343d4004343bfa88331b150704afc2dcd3862c193dabb06a208b3de63b",
+      "machineHash": "093df3343d4004343bfa88331b150704afc2dcd3862c193dabb06a208b3de63b",
+      "machineText": "`fluidui.TextPx(32)`은 `Px`과 비슷하지만 시스템의 텍스트 크기에 따라 커집니다. 텍스트를 포함하는 컨트롤의 높이에 사용하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "`fluidui.TextPx(32)` is like `Px`, but grows with the system's text size. Use it for the height of a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0038-text-01": {
+      "sourceHash": "7810d97e70141fdef4f09192ede61b97c29fd77d0c2eca993fc0d22838620187",
+      "targetHash": "124b837a281d7dcdfb3c13e8b6eccb223127cf6433c32056099dc117ae945c73",
+      "machineHash": "124b837a281d7dcdfb3c13e8b6eccb223127cf6433c32056099dc117ae945c73",
+      "machineText": "`Width`, `Height`, `MinWidth`, `MaxWidth`, `MinHeight` 또는 `MaxHeight`에 크기 하나를 전달하세요. 다음과 같은 단축 메서드도 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Pass one to `Width`, `Height`, `MinWidth`, `MaxWidth`, `MinHeight` or `MaxHeight`. There are shortcu…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0039-cell-01": {
+      "sourceHash": "52a0f9b65b278850b53aad23136b5d574299e8fb92311304346d19736b7e9cce",
+      "targetHash": "ba7ce9bf910d80bf5b2f870a2059f0089187a3636cc988f6bf0e281befc61c83",
+      "machineHash": "ba7ce9bf910d80bf5b2f870a2059f0089187a3636cc988f6bf0e281befc61c83",
+      "machineText": "메서드",
+      "status": "machine-translated",
+      "sourcePreview": "Method",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0040-cell-01": {
+      "sourceHash": "c3c25857485f013571610fea4359a139f334e1e84ebb3c827e466fc4eeca6931",
+      "targetHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineText": "기능",
+      "status": "machine-translated",
+      "sourcePreview": "Does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0041-cell-01": {
+      "sourceHash": "00a715606d38b66bd6b9854a6ccfd269a17e6afb38d53a5a245f6d1320dd2ce6",
+      "targetHash": "00a715606d38b66bd6b9854a6ccfd269a17e6afb38d53a5a245f6d1320dd2ce6",
+      "status": "protected",
+      "sourcePreview": "`Size(48, 48)`"
+    },
+    "b0042-cell-01": {
+      "sourceHash": "8608f464fee0a18b31a856187d06cbe75e03ffe85d9ae4dada7e4815d6f54175",
+      "targetHash": "0d9681a34894b1700a65f5ddd5a2c24f6f67cd2b9739648e087c45ece078a743",
+      "machineHash": "0d9681a34894b1700a65f5ddd5a2c24f6f67cd2b9739648e087c45ece078a743",
+      "machineText": "너비와 높이를 픽셀 단위로 설정",
+      "status": "machine-translated",
+      "sourcePreview": "Sets width and height in pixels",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0043-cell-01": {
+      "sourceHash": "f906fee5c2a9551b859c146744684454c71b189b5738dbdb13bb931ff6cd6744",
+      "targetHash": "f906fee5c2a9551b859c146744684454c71b189b5738dbdb13bb931ff6cd6744",
+      "status": "protected",
+      "sourcePreview": "`Fluid()`"
+    },
+    "b0044-cell-01": {
+      "sourceHash": "a204a2df93039040db454f813cb09e702b74a56b86dba2111452cde37010ed52",
+      "targetHash": "35a44a3407db8e9cc902fa259d77eef22508cfddfc7be2c2ca1c238510d44f1b",
+      "machineHash": "35a44a3407db8e9cc902fa259d77eef22508cfddfc7be2c2ca1c238510d44f1b",
+      "machineText": "너비를 100%로 설정",
+      "status": "machine-translated",
+      "sourcePreview": "Width of 100%",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0045-cell-01": {
+      "sourceHash": "726bc6779168c2c9196472a05201fa9c0f4111d0551c5ac6625629f2d329b673",
+      "targetHash": "726bc6779168c2c9196472a05201fa9c0f4111d0551c5ac6625629f2d329b673",
+      "status": "protected",
+      "sourcePreview": "`Fill()`"
+    },
+    "b0046-cell-01": {
+      "sourceHash": "55687eb090232ac2c6253718952621bd396e6e2c4d1b89016f5f18041228f864",
+      "targetHash": "7c7f486d38e9390099e47f19bc0640138b3a10ba62eebe0a6779dd6d05d9c118",
+      "machineHash": "7c7f486d38e9390099e47f19bc0640138b3a10ba62eebe0a6779dd6d05d9c118",
+      "machineText": "너비와 높이를 100%로 설정",
+      "status": "machine-translated",
+      "sourcePreview": "Width and height of 100%",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0047-heading-01": {
+      "sourceHash": "ee8747e20064b364e409c38b83afa165b29a16673e03af8a402a73779099ebae",
+      "targetHash": "b72d69e197831481ae4ecc22252757bc6a5f6a8048d7a2d1b25df203cc335b05",
+      "machineHash": "b72d69e197831481ae4ecc22252757bc6a5f6a8048d7a2d1b25df203cc335b05",
+      "machineText": "확장과 축소",
+      "status": "machine-translated",
+      "sourcePreview": "Growing and shrinking",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0048-text-01": {
+      "sourceHash": "048e22af2f59b905fb4694e617987b015a33499d842361fee1baa12a3ea76c2c",
+      "targetHash": "7023c96f8007b9fd64c5a4d491d73106bc297f2a822bca3ad17a3bf398d4130a",
+      "machineHash": "7023c96f8007b9fd64c5a4d491d73106bc297f2a822bca3ad17a3bf398d4130a",
+      "machineText": "행이나 열에서 `Grow`은 남은 공간을 나눠 줍니다. `Grow(2)`인 요소는 `Grow(1)`인 요소보다 그 공간을 두 배 더 차지합니다. `Basis`은 공간을 나누기 전에 행이나 열 방향을 따라 요소가 시작하는 크기입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "In a row or column, `Grow` shares out the space left over. An element with `Grow(2)` takes twice as …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0049-text-01": {
+      "sourceHash": "7c976ec34d4eb6c41e6ba800105715570ca43fc1652ee91c551ddc18e032c2ba",
+      "targetHash": "f6ca5acc2ac79e1035634282119e6ddfc64b6c375e9eaa4d98091dbe4712805c",
+      "machineHash": "f6ca5acc2ac79e1035634282119e6ddfc64b6c375e9eaa4d98091dbe4712805c",
+      "machineText": "포함된 내용과 관계없이 열의 너비를 같게 하려면 각 열의 시작 크기를 0으로 설정하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "For columns of equal width, whatever they contain, start each from nothing:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0050-text-01": {
+      "sourceHash": "cc4607e521755c84cce5330f1c9726c1856baf16f327f934aa62f2bf677dfe5e",
+      "targetHash": "8b7dd76c12dd4f9ae7503d86e23d371d0819d8cd0edb83a7e58111e682bba886",
+      "machineHash": "8b7dd76c12dd4f9ae7503d86e23d371d0819d8cd0edb83a7e58111e682bba886",
+      "machineText": "공간이 부족하면 요소가 축소됩니다. 요소는 크기가 0이 될 때까지 축소될 수 있으므로, 이를 방지해야 하는 곳에는 `MinWidth` 또는 `MinHeight`을 설정하세요. 요소의 크기를 유지하려면 `NoShrink`을 호출하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "When there is not enough room, elements shrink. They can shrink to nothing, so set `MinWidth` or `Mi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0051-heading-01": {
+      "sourceHash": "9d597870c4b3f76d88d9f88411effb8f957b507e68be43af0b001e537bee0338",
+      "targetHash": "3788952da26f77aa4d89f76d1551e58ce32b6c3986f71700fef1dc1456b76664",
+      "machineHash": "3788952da26f77aa4d89f76d1551e58ce32b6c3986f71700fef1dc1456b76664",
+      "machineText": "정렬",
+      "status": "machine-translated",
+      "sourcePreview": "Alignment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0052-text-01": {
+      "sourceHash": "943a603e6897f05e4d572ef4d25ca429905c9d67d9570000d7fd3b89fd99b9b9",
+      "targetHash": "2801ac5d14dde4add416742a89212b1536304a82782218643c658a292f59e19f",
+      "machineHash": "2801ac5d14dde4add416742a89212b1536304a82782218643c658a292f59e19f",
+      "machineText": "`Justify`은 자식 요소를 행이나 열의 진행 방향을 따라 배치합니다. `Align`은 그 방향을 가로질러 배치합니다. 둘 다 부모 요소에 설정합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`Justify` places children along the row or column. `Align` places them across it. Both are set on th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0053-text-01": {
+      "sourceHash": "82627e15343ab9825f88f6a8f314b5a35906585463e09f5af669394bc8fc4af1",
+      "targetHash": "92b0a5bfe10f0fb50fb092a5eee6bb01b402c37fb0953d434340a574a029352e",
+      "machineHash": "92b0a5bfe10f0fb50fb092a5eee6bb01b402c37fb0953d434340a574a029352e",
+      "machineText": "`Justify`: `JustifyStart`, `JustifyCenter`, `JustifyEnd`, `SpaceBetween`, `SpaceAround` 및 `SpaceEvenly`.",
+      "status": "machine-translated",
+      "sourcePreview": "`Justify`: `JustifyStart`, `JustifyCenter`, `JustifyEnd`, `SpaceBetween`, `SpaceAround` and `SpaceEv…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0054-text-01": {
+      "sourceHash": "9ff6db346aabda93382afbf9277e30b340062fb8a2091cde58a3f17fde359bc1",
+      "targetHash": "ddeeb490079afa3d531ec4587134630cc0b892fcd1b1ce9a277dfc00f5ff9ef5",
+      "machineHash": "ddeeb490079afa3d531ec4587134630cc0b892fcd1b1ce9a277dfc00f5ff9ef5",
+      "machineText": "`Align`: `AlignStretch`, `AlignStart`, `AlignCenter`, `AlignEnd` 및 `AlignBaseline`. 아무것도 설정하지 않으면 자식 요소가 가로 방향으로 늘어납니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`Align`: `AlignStretch`, `AlignStart`, `AlignCenter`, `AlignEnd` and `AlignBaseline`. If you set non…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0055-text-01": {
+      "sourceHash": "3ecad0875e9bbb67548d83ebc9712a7318ce3ff4c61e3b3ed53af30f55c3c77d",
+      "targetHash": "279ca5c4a69899cda3e70919f2b6428ca81c7b74384c2baa4ddfb061ed1662b0",
+      "machineHash": "279ca5c4a69899cda3e70919f2b6428ca81c7b74384c2baa4ddfb061ed1662b0",
+      "machineText": "각 이름은 `fluidui.SpaceBetween`에서처럼 `fluidui` 패키지에 있습니다. `AlignSelf`을 사용하면 자식 요소 하나를 다른 요소와 다르게 정렬할 수 있고, `Center()`은 자식 요소를 양방향으로 가운데 정렬합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Each name is in the `fluidui` package, as in `fluidui.SpaceBetween`. `AlignSelf` lets one child diff…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0056-heading-01": {
+      "sourceHash": "bb1999072b6ed40a8bf4d73fbfc4f260b4db5f861c511aa3ce1a4cc31686c2d1",
+      "targetHash": "e7690b294ead419a17c360b4f3379a208051fced49a027c2b9c6fe75896fdb85",
+      "machineHash": "e7690b294ead419a17c360b4f3379a208051fced49a027c2b9c6fe75896fdb85",
+      "machineText": "줄 바꿈",
+      "status": "machine-translated",
+      "sourcePreview": "Wrapping",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0057-text-01": {
+      "sourceHash": "c6bba6de28821640456c2eb5e2ad2bec43b5f1e84d4fce60eca5c3baf08d4caa",
+      "targetHash": "cd46ea965b1a5121f0da34599cbfed56b719cfb241c37de54bc7d9251eb5a5c6",
+      "machineHash": "cd46ea965b1a5121f0da34599cbfed56b719cfb241c37de54bc7d9251eb5a5c6",
+      "machineText": "`Wrap()`을 사용하면 자식 요소가 한 행에 들어가지 않을 때 다음 줄로 이어서 배치할 수 있습니다. 각 자식 요소에 원하는 너비인 `Basis`을 지정하고, 줄을 채우도록 `Grow(1)`을 지정하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "`Wrap()` lets a row carry on to a new line when its children do not fit. Give each child a `Basis`, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0058-heading-01": {
+      "sourceHash": "59fdbab8d87b0ecff74d7f56b5b532ca546c2f689f00238b9b2b49f29447b59d",
+      "targetHash": "14a173232a613b6ed6d17c6edb7235a101f205b0c28e9c675551d41dea40674d",
+      "machineHash": "14a173232a613b6ed6d17c6edb7235a101f205b0c28e9c675551d41dea40674d",
+      "machineText": "그리드",
+      "status": "machine-translated",
+      "sourcePreview": "Grids",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0059-text-01": {
+      "sourceHash": "90b790cbff5dfd27e2c260aaedad758e1a5144d6e958b6c73c66a61a385fcb5a",
+      "targetHash": "cf182b03872ba49fa6f28aa10892e37774c42e376b85573318a51eb547a1ea9f",
+      "machineHash": "cf182b03872ba49fa6f28aa10892e37774c42e376b85573318a51eb547a1ea9f",
+      "machineText": "서로 맞춰 정렬되는 행과 열에는 `fluidui.NewGrid`을 사용하세요. 각 열의 너비를 지정하면 자식 요소가 순서대로 셀을 채웁니다.",
+      "status": "machine-translated",
+      "sourcePreview": "For rows and columns that line up with each other, use `fluidui.NewGrid`. You say how wide each colu…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0060-text-01": {
+      "sourceHash": "9a7ff90200c3f7f7d47599dadeb9cdcb12dde9593afb8efdbb12814806ed4656",
+      "targetHash": "2131b0962250042b2f7c35890ca1ca6061dd9c96c03e5fdc12828f2fd6634e91",
+      "machineHash": "2131b0962250042b2f7c35890ca1ca6061dd9c96c03e5fdc12828f2fd6634e91",
+      "machineText": "`FixedTrack`은 픽셀 단위의 너비이고, `FractionTrack`은 남은 공간에서 차지할 비율이며, `ContentTrack`는 콘텐츠 너비에 맞춥니다. `InGrid`는 자식 하나를 배치합니다. 열 번호는 1부터 시작하며, `ColumnSpan`가 `-1`이면 마지막 열까지 차지합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`FixedTrack` is a width in pixels, `FractionTrack` a share of what is left, and `ContentTrack` as wi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:39:53Z"
+    },
+    "b0061-heading-01": {
+      "sourceHash": "9b97629352c7291a4658a981fc4be16a69a0212c2d1545f0cfb2e548a0de4796",
+      "targetHash": "66665db4f0c3b75db88ddc9d74eff1c39a4352c0bd20cbd2bec9d7abec772cbd",
+      "machineHash": "66665db4f0c3b75db88ddc9d74eff1c39a4352c0bd20cbd2bec9d7abec772cbd",
+      "machineText": "스크롤",
+      "status": "machine-translated",
+      "sourcePreview": "Scrolling",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0062-text-01": {
+      "sourceHash": "b10c861cfe6330e758f59d0b56b52c5dc9f9918993c883da4f8de38e6f22c26f",
+      "targetHash": "3034925631799c3d2a81d8fc4b37ed5ef0407efece75d982b24642dc43166bd4",
+      "machineHash": "3034925631799c3d2a81d8fc4b37ed5ef0407efece75d982b24642dc43166bd4",
+      "machineText": "창은 자체적으로 스크롤되지 않습니다. 공간에 들어가지 않을 수 있는 콘텐츠를 `fluidui.ScrollArea` 안에 넣으세요.",
+      "status": "machine-translated",
+      "sourcePreview": "A window does not scroll by itself. Put what may not fit in a `fluidui.ScrollArea`:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0063-text-01": {
+      "sourceHash": "22cb662e8629edfeda10ec068b034adfc8a54852978710bd3d19b9b8ac9b2b75",
+      "targetHash": "1aaca624dcd6371dcf92cb8035a62106d646ebeb54a4f8e4669b1a640f4d19f1",
+      "machineHash": "1aaca624dcd6371dcf92cb8035a62106d646ebeb54a4f8e4669b1a640f4d19f1",
+      "machineText": "스크롤 영역의 초기 크기는 300×200입니다. `Fill`, `Size` 또는 `Height`으로 크기를 지정하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "A scroll area starts at 300 by 200. Give it a size with `Fill`, `Size` or `Height`.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0064-text-01": {
+      "sourceHash": "2ccd29108aafefbd42407eed66c23a56e2ba37597a09265d8f3f7bd8fb71bffc",
+      "targetHash": "381336853f34de1d8754382bf136e33a1e6c5a3d62a9e0e47df08d1b3ee604cb",
+      "machineHash": "381336853f34de1d8754382bf136e33a1e6c5a3d62a9e0e47df08d1b3ee604cb",
+      "machineText": "그 안에 행이나 열 하나를 넣고, 나머지 모든 요소를 여기에 연결하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Put one row or column inside it, and hang everything else on that.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0065-text-01": {
+      "sourceHash": "3b809df954ad806edf0ca10c7426282af358683ec44d69f55b1234b3b14baf47",
+      "targetHash": "1157c46323c5200768030240bd0005f79fefb045af31692c0124f37b022c1363",
+      "machineHash": "1157c46323c5200768030240bd0005f79fefb045af31692c0124f37b022c1363",
+      "machineText": "콘텐츠의 너비는 요청한 만큼만 정해지므로, 영역을 채우려면 `Fluid()`을 추가하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "The content is only as wide as it asks to be, so add `Fluid()` to fill the area.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0066-text-01": {
+      "sourceHash": "9c9ec62166cfb269e4dc17e6dd1d796a2cf83d8cf86191e84ec475b10017949b",
+      "targetHash": "a780a3ab89b257c02d263712bfdda91f416b3fdb6f7778da2266c87ed4c40e37",
+      "machineHash": "a780a3ab89b257c02d263712bfdda91f416b3fdb6f7778da2266c87ed4c40e37",
+      "machineText": "긴 레코드 목록에는 `fluidui.List`을 사용하세요. 이 요소는 자체적으로 스크롤되며 화면에 보이는 행만 생성합니다. [메모 앱](/experimental/fluidui/notes-app/)을 참고하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "For a long list of records, use `fluidui.List`. It scrolls by itself and only builds the rows in vie…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0067-heading-01": {
+      "sourceHash": "daf3930ad35664a86aa7a59d17b4a255c3dfb0da236e511c472daf39b7966dda",
+      "targetHash": "0611169bf34ef169feda03611c3633740d363f4de42720acbf584e55cf71f473",
+      "machineHash": "0611169bf34ef169feda03611c3633740d363f4de42720acbf584e55cf71f473",
+      "machineText": "좁은 창과 휴대전화",
+      "status": "machine-translated",
+      "sourcePreview": "Narrow windows and phones",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0068-text-01": {
+      "sourceHash": "1efecebac80e114fdc2e7f3f4401c1d2f9c9b2bea0f8ece728016c8edca2973b",
+      "targetHash": "8ca74ca7d11385c729fe98ea6bc044326e83d0adb3697e72c54865994ec4d47e",
+      "machineHash": "8ca74ca7d11385c729fe98ea6bc044326e83d0adb3697e72c54865994ec4d47e",
+      "machineText": "같은 레이아웃이 데스크톱과 휴대전화에서 실행되므로 줄 바꿈이 가능하게 만드세요. 이 프로그램은 카드 옆에 사이드바를 배치합니다. 넓은 창에서는 둘이 나란히 표시됩니다. 둘 다 배치할 공간이 없으면 콘텐츠가 사이드바 아래로 이동합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The same layout runs on a desktop and a phone, so let it wrap. This program is a sidebar beside some…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0069-text-01": {
+      "sourceHash": "9ce30efbfc6a33ee80619e1624540963146044e99944244ce8fc65099b4e33bc",
+      "targetHash": "4ad7822b4e1b01b456f0c2cb8ae1276baa2df9d48fd021748a3fa3f0b4fd1400",
+      "machineHash": "4ad7822b4e1b01b456f0c2cb8ae1276baa2df9d48fd021748a3fa3f0b4fd1400",
+      "machineText": "사이드바는 200픽셀을 요청하고 콘텐츠는 400을 요청합니다. 창 크기가 600보다 작으면 `Wrap`이 둘을 두 줄에 배치합니다. 그러면 `Grow`이 각각을 창 너비만큼 늘립니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The sidebar asks for 200 pixels and the content for 400. When the window has less than 600, `Wrap` p…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0070-text-01": {
+      "sourceHash": "8fafdcf06c42a2be2a9ebe3d5e8eb52ef09482a193cc14dadd76c06f59f98592",
+      "targetHash": "232456ca904f5fe975c1969e2793b5b9139a30eb4a070c8f1934173f79f3c3bc",
+      "machineHash": "232456ca904f5fe975c1969e2793b5b9139a30eb4a070c8f1934173f79f3c3bc",
+      "machineText": "넓은 창에서는 콘텐츠가 사이드바보다 네 배 더 많이 확장됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "In a wide window the content grows four times as much as the sidebar.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0071-text-01": {
+      "sourceHash": "e1cd33efda8e9261be969dbd98de66512d9d236bbe772bf0a0d9b82f3b774092",
+      "targetHash": "b1ef44b8a89dfab8ff29ec1f077d382517b8a0753f5f3cff0748cf7433d3a7bd",
+      "machineHash": "b1ef44b8a89dfab8ff29ec1f077d382517b8a0753f5f3cff0748cf7433d3a7bd",
+      "machineText": "카드도 같은 방식으로 줄 바꿈되어 한 줄에 세 개, 두 개 또는 한 개씩 배치됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The cards wrap in the same way, three or two or one to a line.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0072-text-01": {
+      "sourceHash": "4819fd46c6fc89d0fc45347f46f17f381edf4845a448dc991ef84169d003dbde",
+      "targetHash": "a31d782b8806712e1e4ba39de52f1eef0daecdf35cf32caf59740e73763bd3f1",
+      "machineHash": "a31d782b8806712e1e4ba39de52f1eef0daecdf35cf32caf59740e73763bd3f1",
+      "machineText": "`MinHeight(fluidui.Percent(100))`은 페이지 높이가 최소한 창 높이만큼 되도록 합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "`MinHeight(fluidui.Percent(100))` makes the page at least as tall as the window.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0073-text-01": {
+      "sourceHash": "3e7275ec88f1861e9146bd2137f2d237377a401281ca428502091496f406699f",
+      "targetHash": "152496aff69cb8989b2cc48f3d590cc3946674b2ac53a51bc2c7c9c164fe5d07",
+      "machineHash": "152496aff69cb8989b2cc48f3d590cc3946674b2ac53a51bc2c7c9c164fe5d07",
+      "machineText": "창 크기를 조절하지 않고 좁은 레이아웃을 확인하려면 이미지를 캡처하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To see the narrow layout without resizing a window, take a picture of it:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0074-text-01": {
+      "sourceHash": "75d6ff74f8fd85e764ef100f51bd06b889cd0787771de7292c3797d0125fedcc",
+      "targetHash": "85b38bd706ffe16e49919433c1cb33c0c1cfc30fbd4fea386ac9f884455397ff",
+      "machineHash": "85b38bd706ffe16e49919433c1cb33c0c1cfc30fbd4fea386ac9f884455397ff",
+      "machineText": "기기에서 실행하는 방법은 [휴대전화와 태블릿](/experimental/fluidui/mobile/)에서 설명합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "[Phones and tablets](/experimental/fluidui/mobile/) says how to run it on a device.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "b0075-text-01": {
+      "sourceHash": "4df8deb3c30f59332a8f6a7c81b573384491431a144776219922cf64eec7c196",
+      "targetHash": "e035e7eef6ef94c5221fca6a63c29366aab60c84563fd30d3ade5c984b5f052a",
+      "machineHash": "e035e7eef6ef94c5221fca6a63c29366aab60c84563fd30d3ade5c984b5f052a",
+      "machineText": "다음: [상태와 바인딩](/experimental/fluidui/state/).",
+      "status": "machine-translated",
+      "sourcePreview": "Next: [State and binding](/experimental/fluidui/state/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "fm-description": {
+      "sourceHash": "cbc3444a397ef234a23e2968ab49666187789953a6b76269a32fc4db575471d4",
+      "targetHash": "ec45021d18d0714284bab3142f223d75940dbc7f11058fee2c604cdee33cef2e",
+      "machineHash": "ec45021d18d0714284bab3142f223d75940dbc7f11058fee2c604cdee33cef2e",
+      "machineText": "행과 열, 간격, 크기, 줄 바꿈, 그리드, 스크롤, 좁은 화면을 사용하여 FluidUI 창을 배치합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Arrange a FluidUI window: rows and columns, spacing, sizing, wrapping, grids, scrolling and narrow s…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    },
+    "fm-title": {
+      "sourceHash": "a511909161e1b84fb81b52028fc2ce79525a96b40ccda823caa4a66ee64772b5",
+      "targetHash": "76667cd9bac08343846599d68a69a4bbd836ef8f68a067af7f15c1ffb14c3924",
+      "machineHash": "76667cd9bac08343846599d68a69a4bbd836ef8f68a067af7f15c1ffb14c3924",
+      "machineText": "레이아웃",
+      "status": "machine-translated",
+      "sourcePreview": "Layout",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T11:25:40Z"
+    }
+  }
+}

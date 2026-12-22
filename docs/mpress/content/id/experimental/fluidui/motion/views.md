@@ -161,4 +161,4 @@ Kanvas Constructor menampilkan node dalam keadaan diam agar motion tidak menggan
 
 View dapat menganimasikan filter seperti `blur` dan `brightness`, serta memiliki efek `wipe` yang dijelaskan di atas. Beberapa hal hanya tersedia di Go: motion teks, `WithWipe`, varian, penyeretan, linimasa, partikel, kaca, dan shader. Node `go-element` dapat menempatkan semua itu dalam sebuah view: lihat panduan view di `AGENTS.md` proyek Anda.
 
-Berikutnya: [Galeri komponen](/experimental/fluidui/components/).
+Berikutnya: [Tangkapan layar dan agen AI](/experimental/fluidui/agents/).

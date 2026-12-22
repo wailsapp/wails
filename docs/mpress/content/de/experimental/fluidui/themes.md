@@ -63,7 +63,7 @@ Dadurch wird heller Text auf dunklem Hintergrund am stärksten verdickt, größe
 
 ## Elemente animieren
 
-Animationen sind in jedem Element und jedem Skin enthalten und müssen nicht eingerichtet werden. Am schnellsten kannst du alle Animationen in einer Tour kennenlernen, aus der du lesen und kopieren kannst. Sie besteht aus einem einzigen `main.go`:
+Animationen sind in jedem Skin Bestandteil jedes Elements und erfordern keine Einrichtung. Am schnellsten lässt sich alles in einer Tour kennenlernen, die Sie lesen und als Vorlage verwenden können: `main.go`. Sie behandelt die 97-Voreinstellungen, Ein- und Ausblenden, Komponentenübergänge und Shader, Morphing, Text, Partikel und Glas:
 
 ```sh
 wails3 init -n tour -t fluid-motion
@@ -71,7 +71,7 @@ wails3 init -n tour -t fluid-motion
 
 ### Ein vollständiges Beispiel
 
-Die Tour behandelt die 97-Voreinstellungen, Ein- und Ausblenden, Komponentenübergänge und Shader, Morphing, Text, Partikel und Glas. Dies ist ein vollständiges Programm. Die Kachel erscheint mit einer Voreinstellung, wird beim Darüberfahren angehoben und lässt sich über die Schaltflächen mit ihrer Ausgangsanimation ausblenden oder durch Morphing auf eine andere Größe bringen:
+Dies ist ein vollständiges Programm. Die Kachel wird eingeblendet und fährt nach oben; beim Darüberfahren hebt sie sich an. Mit den Schaltflächen wird sie mithilfe ihrer Ausgangsanimation ausgeblendet oder durch Morphing auf eine andere Größe gebracht:
 
 <!-- compile: motion -->
 ```go
@@ -141,4 +141,4 @@ Animationen verändern die Darstellung. Daher bleiben Layout und Klickbereiche u
 
 `wails3 shot` zeigt, wo eine Animation endet. JSON-Views definieren dieselbe Animation in einem [`motion`-Schlüssel](/experimental/constructor/more/#make-it-move-in-a-view). Eine vollständige Beschreibung findest du im [Animationsleitfaden](/experimental/fluidui/motion/). Die Datei `AGENTS.md` jedes Projekts erklärt einem Agenten, wie er sie verwendet.
 
-Weiter: [Screenshots und KI-Agenten](/experimental/fluidui/agents/).
+Weiter: [Hintergründe](/experimental/fluidui/backgrounds/).
