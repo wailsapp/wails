@@ -23,11 +23,15 @@ fluidui.FlexColumn(
 
 O elemento mais externo preenche a janela, a menos que você defina uma largura ou altura própria para ele.
 
+@image{light="/assets/fluidui/guides/layout-rows-columns-light.webp" dark="/assets/fluidui/guides/layout-rows-columns-dark.webp" alt="À esquerda, um FlexRow com as caixas 1, 2 e 3 lado a lado; à direita, um FlexColumn com as mesmas caixas empilhadas"}
+
 ## Espaçamento e preenchimento
 
 `Gap` é o espaço entre os filhos. `Padding` é o espaço dentro das bordas de um elemento, e `Margin`, o espaço fora delas. Os tamanhos são expressos em pixels lógicos, portanto têm a mesma aparência em uma tela de alta densidade.
 
 `Padding` e `Margin` aceitam um valor para todos os lados; dois valores, primeiro para as partes superior e inferior e depois para as partes esquerda e direita; ou quatro valores para as partes superior, direita, inferior e esquerda. Qualquer outra quantidade de valores é ignorada. `GapXY(row, column)` define espaçamentos diferentes para linhas e colunas.
+
+@image{light="/assets/fluidui/guides/layout-gap-padding-light.webp" dark="/assets/fluidui/guides/layout-gap-padding-dark.webp" alt="Uma linha de três caixas dentro de um contêiner sombreado: a faixa de 24 pixels ao redor delas está marcada como Padding(24), e os espaços de 12 pixels entre elas, como Gap(12)"}
 
 ## Encadeamento de métodos e FlexStyle
 
@@ -75,6 +79,8 @@ Passe um deles para `Width`, `Height`, `MinWidth`, `MaxWidth`, `MinHeight` ou `M
 | `Fluid()` | Largura de 100% |
 | `Fill()` | Largura e altura de 100% |
 
+@image{light="/assets/fluidui/guides/layout-sizing-light.webp" dark="/assets/fluidui/guides/layout-sizing-dark.webp" alt="Quatro barras no mesmo contêiner: uma com apenas a largura do rótulo, uma com 280 pixels de largura, uma com metade da largura do contêiner e uma que o preenche com Fluid()"}
+
 ## Expansão e redução
 
 Em uma linha ou coluna, `Grow` distribui o espaço restante. Um elemento com `Grow(2)` recebe o dobro desse espaço em relação a um elemento com `Grow(1)`. `Basis` é o tamanho inicial de um elemento ao longo da linha ou coluna antes da distribuição do espaço.
@@ -97,6 +103,8 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="Três linhas: duas caixas que crescem igualmente a partir de uma base zero; uma caixa ao lado de outra que cresce duas vezes mais rápido e acaba ficando mais larga; e uma caixa fixa de 120 pixels que não encolhe, ao lado de outra que cresce para ocupar o espaço restante"}
+
 ## Alinhamento
 
 `Justify` posiciona os filhos ao longo da linha ou coluna. `Align` os posiciona no eixo transversal. Ambos são definidos no elemento pai.
@@ -106,9 +114,15 @@ fluidui.FlexRow(
 
 Cada nome está no pacote `fluidui`, como em `fluidui.SpaceBetween`. `AlignSelf` permite que um filho seja diferente dos demais, e `Center()` centraliza os filhos nos dois eixos.
 
+@image{light="/assets/fluidui/guides/layout-justify-light.webp" dark="/assets/fluidui/guides/layout-justify-dark.webp" alt="Seis linhas de três caixas, distribuídas ao longo da linha por JustifyStart, JustifyCenter, JustifyEnd, SpaceBetween, SpaceAround e SpaceEvenly"}
+
+@image{light="/assets/fluidui/guides/layout-align-light.webp" dark="/assets/fluidui/guides/layout-align-dark.webp" alt="Quatro linhas com três caixas de alturas diferentes, posicionadas transversalmente à linha por AlignStretch, em que preenchem a altura da linha, AlignStart, AlignCenter e AlignEnd"}
+
 ## Quebra de linha
 
 `Wrap()` permite que uma linha continue em uma nova linha quando seus filhos não couberem. Atribua a cada filho um `Basis`, que representa a largura desejada, e `Grow(1)` para preencher sua linha.
+
+@image{light="/assets/fluidui/guides/layout-wrap-light.webp" dark="/assets/fluidui/guides/layout-wrap-dark.webp" alt="Sete caixas em uma linha com Wrap(): quatro cabem na primeira linha e três seguem para a segunda, com as caixas de cada linha crescendo para preenchê-la"}
 
 ## Grades
 
@@ -125,6 +139,8 @@ fluidui.NewGrid(fluidui.GridStyle{
 	fluidui.Button("Save").InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1}),
 ).Gap(12)
 ```
+
+@image{light="/assets/fluidui/guides/layout-grid-light.webp" dark="/assets/fluidui/guides/layout-grid-dark.webp" alt="Um formulário representado pelo exemplo de grade: os rótulos Nome e E-mail em uma coluna de 120 pixels ao lado de campos de entrada que preenchem o espaço restante e, abaixo, um botão Salvar que abrange as duas colunas"}
 
 `FixedTrack` é uma largura em pixels, `FractionTrack` é uma proporção do espaço restante e
 `ContentTrack` tem a largura do seu conteúdo. `InGrid` posiciona um filho. A contagem das colunas começa em um, e

@@ -23,11 +23,15 @@ fluidui.FlexColumn(
 
 L’élément le plus externe remplit la fenêtre, sauf si vous lui attribuez sa propre largeur ou hauteur.
 
+@image{light="/assets/fluidui/guides/layout-rows-columns-light.webp" dark="/assets/fluidui/guides/layout-rows-columns-dark.webp" alt="À gauche, un FlexRow avec les boîtes 1, 2 et 3 côte à côte ; à droite, un FlexColumn avec les mêmes boîtes superposées"}
+
 ## Espacement et marge intérieure
 
 `Gap` définit l’espace entre les enfants. `Padding` définit l’espace à l’intérieur des bords d’un élément, et `Margin` l’espace à l’extérieur. Les dimensions sont exprimées en pixels logiques ; leur apparence reste donc identique sur un écran haute densité.
 
 `Padding` et `Margin` acceptent une valeur pour tous les côtés, deux valeurs pour le haut et le bas puis la gauche et la droite, ou quatre valeurs pour le haut, la droite, le bas et la gauche. Tout autre nombre de valeurs est ignoré. `GapXY(row, column)` permet de définir des espacements différents entre les lignes et entre les colonnes.
+
+@image{light="/assets/fluidui/guides/layout-gap-padding-light.webp" dark="/assets/fluidui/guides/layout-gap-padding-dark.webp" alt="Une rangée de trois boîtes dans un conteneur ombré : la bande de 24 pixels qui les entoure est indiquée par Padding(24), et les espaces de 12 pixels entre elles par Gap(12)"}
 
 ## Chaînage des méthodes et FlexStyle
 
@@ -75,6 +79,8 @@ Passez-en un à `Width`, `Height`, `MinWidth`, `MaxWidth`, `MinHeight` ou `MaxHe
 | `Fluid()` | Largeur de 100 % |
 | `Fill()` | Largeur et hauteur de 100 % |
 
+@image{light="/assets/fluidui/guides/layout-sizing-light.webp" dark="/assets/fluidui/guides/layout-sizing-dark.webp" alt="Quatre barres dans le même conteneur : l’une a uniquement la largeur de son libellé, une autre mesure 280 pixels de large, une autre occupe la moitié de la largeur du conteneur et la dernière le remplit avec Fluid()"}
+
 ## Agrandissement et réduction
 
 Dans une ligne ou une colonne, `Grow` répartit l’espace restant. Un élément avec `Grow(2)` en reçoit deux fois plus qu’un élément avec `Grow(1)`. `Basis` définit la dimension initiale d’un élément le long de la ligne ou de la colonne, avant la répartition de l’espace.
@@ -97,6 +103,8 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="Trois lignes : deux boîtes qui s’agrandissent de manière égale à partir d’une base nulle ; une boîte à côté d’une autre qui s’agrandit deux fois plus vite et devient plus large ; et une boîte de 120 pixels, de taille fixe et qui ne rétrécit pas, à côté d’une autre qui s’agrandit pour occuper l’espace restant"}
+
 ## Alignement
 
 `Justify` positionne les enfants le long de la ligne ou de la colonne. `Align` les positionne sur l’axe transversal. Ces deux propriétés se définissent sur le parent.
@@ -106,9 +114,15 @@ fluidui.FlexRow(
 
 Chaque nom appartient au paquet `fluidui`, comme dans `fluidui.SpaceBetween`. `AlignSelf` permet à un enfant d’avoir un alignement différent des autres, tandis que `Center()` centre les enfants sur les deux axes.
 
+@image{light="/assets/fluidui/guides/layout-justify-light.webp" dark="/assets/fluidui/guides/layout-justify-dark.webp" alt="Six rangées de trois boîtes, disposées le long de la rangée par JustifyStart, JustifyCenter, JustifyEnd, SpaceBetween, SpaceAround et SpaceEvenly"}
+
+@image{light="/assets/fluidui/guides/layout-align-light.webp" dark="/assets/fluidui/guides/layout-align-dark.webp" alt="Quatre rangées de trois boîtes de hauteurs différentes, disposées transversalement dans la rangée par AlignStretch, avec lequel elles occupent toute sa hauteur, AlignStart, AlignCenter et AlignEnd"}
+
 ## Retour à la ligne
 
 `Wrap()` permet à une ligne de se poursuivre sur une nouvelle ligne lorsque ses enfants ne tiennent pas. Attribuez à chaque enfant un `Basis` correspondant à la largeur souhaitée, ainsi que `Grow(1)` pour remplir sa ligne.
+
+@image{light="/assets/fluidui/guides/layout-wrap-light.webp" dark="/assets/fluidui/guides/layout-wrap-dark.webp" alt="Sept boîtes dans une rangée avec Wrap() : quatre tiennent sur la première ligne et les trois autres passent à la deuxième, les boîtes de chaque ligne s’agrandissant pour la remplir"}
 
 ## Grilles
 
@@ -125,6 +139,8 @@ fluidui.NewGrid(fluidui.GridStyle{
 	fluidui.Button("Save").InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1}),
 ).Gap(12)
 ```
+
+@image{light="/assets/fluidui/guides/layout-grid-light.webp" dark="/assets/fluidui/guides/layout-grid-dark.webp" alt="Un formulaire produit par l’exemple de grille : les libellés Nom et E-mail dans une colonne de 120 pixels, à côté des champs de saisie qui occupent l’espace restant, puis un bouton Enregistrer couvrant les deux colonnes en dessous"}
 
 `FixedTrack` correspond à une largeur en pixels, `FractionTrack` à une part de l’espace restant et
 `ContentTrack` à une largeur égale à celle de son contenu. `InGrid` place un enfant. Les colonnes sont numérotées à partir de un, et

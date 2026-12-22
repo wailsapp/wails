@@ -23,11 +23,15 @@ fluidui.FlexColumn(
 
 Das äußerste Element füllt das Fenster aus, sofern Sie ihm keine eigene Breite oder Höhe zuweisen.
 
+@image{light="/assets/fluidui/guides/layout-rows-columns-light.webp" dark="/assets/fluidui/guides/layout-rows-columns-dark.webp" alt="Links eine FlexRow mit den Kästen 1, 2 und 3 nebeneinander; rechts eine FlexColumn mit denselben Kästen untereinander"}
+
 ## Zwischenraum und Innenabstand
 
 `Gap` ist der Abstand zwischen Kindelementen. `Padding` ist der Abstand innerhalb der Kanten eines Elements und `Margin` der Abstand außerhalb davon. Größen werden in logischen Pixeln angegeben und sehen daher auf einem hochauflösenden Bildschirm gleich aus.
 
 `Padding` und `Margin` akzeptieren einen Wert für alle Seiten, zwei Werte zuerst für oben und unten und dann für links und rechts oder vier Werte für oben, rechts, unten und links. Jede andere Anzahl von Werten wird ignoriert. Mit `GapXY(row, column)` erhalten Zeilen und Spalten unterschiedliche Zwischenräume.
+
+@image{light="/assets/fluidui/guides/layout-gap-padding-light.webp" dark="/assets/fluidui/guides/layout-gap-padding-dark.webp" alt="Eine Zeile mit drei Kästen in einem schattierten Container: Der 24 Pixel breite Rand um sie herum ist als Padding(24) und die 12 Pixel breiten Abstände zwischen ihnen sind als Gap(12) gekennzeichnet"}
 
 ## Methodenverkettung und FlexStyle
 
@@ -75,6 +79,8 @@ Ein Element ist so groß, wie es sein Inhalt erfordert, sofern Sie nichts andere
 | `Fluid()` | Breite von 100 % |
 | `Fill()` | Breite und Höhe von 100 % |
 
+@image{light="/assets/fluidui/guides/layout-sizing-light.webp" dark="/assets/fluidui/guides/layout-sizing-dark.webp" alt="Vier Balken im selben Container: einer nur so breit wie seine Beschriftung, einer 280 Pixel breit, einer halb so breit wie der Container und einer, der ihn mit Fluid() vollständig ausfüllt"}
+
 ## Vergrößern und Verkleinern
 
 In einer Zeile oder Spalte verteilt `Grow` den verbleibenden Platz. Ein Element mit `Grow(2)` erhält davon doppelt so viel wie eines mit `Grow(1)`. `Basis` ist die Ausgangsgröße eines Elements entlang der Zeile oder Spalte, bevor der Platz verteilt wird.
@@ -97,6 +103,8 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="Drei Zeilen: zwei Boxen, die ausgehend von einer Basis von null gleichmäßig wachsen; eine Box neben einer anderen, die doppelt so schnell wächst und schließlich breiter ist; sowie eine feste, 120 Pixel breite Box, die nicht schrumpft, neben einer Box, die in den verbleibenden Platz hineinwächst"}
+
 ## Ausrichtung
 
 `Justify` platziert Kindelemente entlang der Zeile oder Spalte. `Align` platziert sie quer dazu. Beide werden am Elternelement festgelegt.
@@ -106,9 +114,15 @@ fluidui.FlexRow(
 
 Jeder Name befindet sich im Paket `fluidui`, wie in `fluidui.SpaceBetween`. Mit `AlignSelf` kann sich ein Kindelement von den anderen unterscheiden, und `Center()` zentriert die Kindelemente in beiden Richtungen.
 
+@image{light="/assets/fluidui/guides/layout-justify-light.webp" dark="/assets/fluidui/guides/layout-justify-dark.webp" alt="Sechs Zeilen mit jeweils drei Kästen, die durch JustifyStart, JustifyCenter, JustifyEnd, SpaceBetween, SpaceAround und SpaceEvenly entlang der Zeile angeordnet sind"}
+
+@image{light="/assets/fluidui/guides/layout-align-light.webp" dark="/assets/fluidui/guides/layout-align-dark.webp" alt="Vier Zeilen mit jeweils drei unterschiedlich hohen Kästen, die quer zur Zeile durch AlignStretch, wobei sie deren Höhe ausfüllen, AlignStart, AlignCenter und AlignEnd angeordnet sind"}
+
 ## Umbruch
 
 Mit `Wrap()` wird eine Zeile in einer neuen Zeile fortgesetzt, wenn ihre Kindelemente nicht hineinpassen. Weisen Sie jedem Kindelement mit `Basis` seine gewünschte Breite zu und verwenden Sie `Grow(1)`, damit es seine Zeile ausfüllt.
+
+@image{light="/assets/fluidui/guides/layout-wrap-light.webp" dark="/assets/fluidui/guides/layout-wrap-dark.webp" alt="Sieben Kästen in einer Zeile mit Wrap(): Vier passen in die erste Zeile, drei werden in einer zweiten fortgesetzt; die Kästen wachsen in jeder Zeile so, dass sie diese ausfüllen"}
 
 ## Raster
 
@@ -125,6 +139,8 @@ fluidui.NewGrid(fluidui.GridStyle{
 	fluidui.Button("Save").InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1}),
 ).Gap(12)
 ```
+
+@image{light="/assets/fluidui/guides/layout-grid-light.webp" dark="/assets/fluidui/guides/layout-grid-dark.webp" alt="Ein durch das Rasterbeispiel dargestelltes Formular: die Beschriftungen Name und Email in einer 120 Pixel breiten Spalte neben Eingabefeldern, die den verbleibenden Platz ausfüllen, und darunter eine Schaltfläche Save über beide Spalten"}
 
 `FixedTrack` ist eine Breite in Pixeln, `FractionTrack` ein Anteil des verbleibenden Platzes und
 `ContentTrack` so breit wie sein Inhalt. `InGrid` platziert ein untergeordnetes Element. Die Spaltenzählung beginnt bei eins, und

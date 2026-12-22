@@ -23,11 +23,15 @@ fluidui.FlexColumn(
 
 Elemen terluar memenuhi jendela, kecuali jika Anda memberinya lebar atau tinggi tersendiri.
 
+@image{light="/assets/fluidui/guides/layout-rows-columns-light.webp" dark="/assets/fluidui/guides/layout-rows-columns-dark.webp" alt="Di sebelah kiri, FlexRow dengan kotak 1, 2, dan 3 yang berjajar berdampingan; di sebelah kanan, FlexColumn dengan kotak yang sama tersusun vertikal"}
+
 ## Celah dan pengisi
 
 `Gap` adalah ruang di antara elemen anak. `Padding` adalah ruang di sisi dalam tepi elemen, sedangkan `Margin` adalah ruang di sisi luarnya. Ukuran menggunakan piksel logis sehingga tampil sama pada layar berkepadatan tinggi.
 
 `Padding` dan `Margin` menerima satu nilai untuk semua sisi; dua nilai, masing-masing untuk atas dan bawah lalu kiri dan kanan; atau empat nilai untuk atas, kanan, bawah, dan kiri. Jumlah nilai lainnya akan diabaikan. `GapXY(row, column)` memberikan celah yang berbeda untuk baris dan kolom.
+
+@image{light="/assets/fluidui/guides/layout-gap-padding-light.webp" dark="/assets/fluidui/guides/layout-gap-padding-dark.webp" alt="Satu baris berisi tiga kotak di dalam kontainer berarsir: pita selebar 24 piksel di sekelilingnya ditandai sebagai Padding(24), sedangkan ruang selebar 12 piksel di antaranya ditandai sebagai Gap(12)"}
 
 ## Rangkaian metode dan FlexStyle
 
@@ -75,6 +79,8 @@ Teruskan satu nilai ke `Width`, `Height`, `MinWidth`, `MaxWidth`, `MinHeight`, a
 | `Fluid()` | Lebar sebesar 100% |
 | `Fill()` | Lebar dan tinggi sebesar 100% |
 
+@image{light="/assets/fluidui/guides/layout-sizing-light.webp" dark="/assets/fluidui/guides/layout-sizing-dark.webp" alt="Empat bilah dalam kontainer yang sama: satu hanya selebar labelnya, satu selebar 280 piksel, satu selebar setengah kontainer, dan satu memenuhi kontainer dengan Fluid()"}
+
 ## Membesar dan menyusut
 
 Dalam baris atau kolom, `Grow` membagikan ruang yang tersisa. Elemen dengan `Grow(2)` memperoleh dua kali lipat bagian ruang dibandingkan elemen dengan `Grow(1)`. `Basis` adalah ukuran awal elemen sepanjang baris atau kolom sebelum ruang dibagikan.
@@ -97,6 +103,8 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="Tiga baris: dua kotak yang membesar sama rata dari ukuran dasar nol; sebuah kotak di samping kotak lain yang membesar dua kali lebih cepat sehingga menjadi lebih lebar; serta kotak tetap selebar 120 piksel yang tidak menyusut, di samping kotak lain yang membesar mengisi ruang yang tersisa"}
+
 ## Perataan
 
 `Justify` menempatkan elemen anak di sepanjang baris atau kolom. `Align` menempatkannya pada sumbu melintang. Keduanya ditetapkan pada elemen induk.
@@ -106,9 +114,15 @@ fluidui.FlexRow(
 
 Setiap nama berada dalam paket `fluidui`, seperti pada `fluidui.SpaceBetween`. `AlignSelf` memungkinkan satu elemen anak memiliki perataan yang berbeda dari elemen lainnya, sedangkan `Center()` memusatkan elemen anak pada kedua sumbu.
 
+@image{light="/assets/fluidui/guides/layout-justify-light.webp" dark="/assets/fluidui/guides/layout-justify-dark.webp" alt="Enam baris yang masing-masing berisi tiga kotak, ditempatkan sepanjang baris dengan JustifyStart, JustifyCenter, JustifyEnd, SpaceBetween, SpaceAround, dan SpaceEvenly"}
+
+@image{light="/assets/fluidui/guides/layout-align-light.webp" dark="/assets/fluidui/guides/layout-align-dark.webp" alt="Empat baris yang masing-masing berisi tiga kotak dengan tinggi berbeda, ditempatkan melintang terhadap arah baris dengan AlignStretch, yang membuatnya memenuhi tinggi baris, AlignStart, AlignCenter, dan AlignEnd"}
+
 ## Pembungkusan
 
 `Wrap()` memungkinkan baris berlanjut ke baris baru saat elemen anaknya tidak muat. Berikan `Basis` kepada setiap elemen anak sebagai lebar yang diinginkannya, serta `Grow(1)` untuk memenuhi barisnya.
+
+@image{light="/assets/fluidui/guides/layout-wrap-light.webp" dark="/assets/fluidui/guides/layout-wrap-dark.webp" alt="Tujuh kotak dalam satu baris dengan Wrap(): empat kotak muat pada baris pertama dan tiga kotak berlanjut ke baris kedua; kotak-kotak pada setiap baris membesar untuk memenuhi baris tersebut"}
 
 ## Kisi
 
@@ -125,6 +139,8 @@ fluidui.NewGrid(fluidui.GridStyle{
 	fluidui.Button("Save").InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1}),
 ).Gap(12)
 ```
+
+@image{light="/assets/fluidui/guides/layout-grid-light.webp" dark="/assets/fluidui/guides/layout-grid-dark.webp" alt="Formulir yang dibuat oleh contoh grid: label Name dan Email berada dalam kolom selebar 120 piksel di samping kolom input yang mengisi ruang tersisa, dengan tombol Save membentang di kedua kolom di bawahnya"}
 
 `FixedTrack` adalah lebar dalam piksel, `FractionTrack` adalah bagian dari ruang yang tersisa, dan
 `ContentTrack` selebar kontennya. `InGrid` menempatkan satu anak. Kolom dihitung mulai dari satu, dan

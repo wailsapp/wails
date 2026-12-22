@@ -23,11 +23,15 @@ fluidui.FlexColumn(
 
 最も外側の要素は、独自の幅または高さを指定しない限り、ウィンドウ全体を埋めます。
 
+@image{light="/assets/fluidui/guides/layout-rows-columns-light.webp" dark="/assets/fluidui/guides/layout-rows-columns-dark.webp" alt="左側には、ボックス 1、2、3 を横に並べた FlexRow。右側には、同じボックスを縦に並べた FlexColumn"}
+
 ## ギャップとパディング
 
 `Gap` は子要素間の空間です。`Padding` は要素の境界の内側の空間、`Margin` はその外側の空間です。サイズには論理ピクセルを使用するため、高密度画面でも同じように表示されます。
 
 `Padding` と `Margin` には、全辺に適用する1つの値、上下と左右の順に適用する2つの値、または上、右、下、左の順に適用する4つの値を渡せます。それ以外の数の値は無視されます。`GapXY(row, column)` では、行方向と列方向に異なるギャップを指定できます。
+
+@image{light="/assets/fluidui/guides/layout-gap-padding-light.webp" dark="/assets/fluidui/guides/layout-gap-padding-dark.webp" alt="網掛けされたコンテナ内に3つのボックスを並べた行。周囲の 24 ピクセルの領域には Padding(24)、ボックス間の 12 ピクセルの間隔には Gap(12) と表示されている"}
 
 ## メソッドチェーンと FlexStyle
 
@@ -46,7 +50,7 @@ fluidui.NewFlex(fluidui.FlexStyle{
 
 | メソッド | `FlexStyle` フィールド |
 | --- | --- |
-| `FlexRow`、`FlexColumn` | `Direction: fluidui.Row` または `fluidui.Column` |
+| `FlexRow`, `FlexColumn` | `Direction: fluidui.Row` または `fluidui.Column` |
 | `Gap(12)` | `Gap: 12` |
 | `Padding(24)` | `Padding: fluidui.AllEdges(24)` |
 | `Align(a)` | `AlignItems: a` |
@@ -55,7 +59,7 @@ fluidui.NewFlex(fluidui.FlexStyle{
 | `Wrap()` | `Wrap: fluidui.Wrap` |
 | `Grow(1)` | `Grow: 1` |
 | `NoShrink()` | `NoShrink: true` |
-| `Basis(l)`、`Width(l)`、`Height(l)` | `Basis: l`、`Width: l`、`Height: l` |
+| `Basis(l)`, `Width(l)`, `Height(l)` | `Basis: l`, `Width: l`, `Height: l` |
 
 空のままにした `FlexStyle` は行になります。`WithFlex(style)` は要素のレイアウトスタイル全体を置き換えるため、省略したフィールドはリセットされます。1つだけ変更する場合は、代わりに対応するメソッドを使用してください。
 
@@ -74,6 +78,8 @@ fluidui.NewFlex(fluidui.FlexStyle{
 | `Size(48, 48)` | 幅と高さをピクセル単位で設定する |
 | `Fluid()` | 幅を 100% にする |
 | `Fill()` | 幅と高さを 100% にする |
+
+@image{light="/assets/fluidui/guides/layout-sizing-light.webp" dark="/assets/fluidui/guides/layout-sizing-dark.webp" alt="同じコンテナ内の4本のバー。幅はそれぞれ、ラベルと同じ幅、280 ピクセル、コンテナの半分、Fluid() でコンテナ全体を埋める幅になっている"}
 
 ## 拡大と縮小
 
@@ -97,6 +103,8 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="3つの行。1行目は基準サイズがゼロで均等に拡大する2つのボックス、2行目は隣のボックスの2倍の速さで拡大して最終的に幅が広くなるボックス、3行目は残りの領域まで拡大するボックスの隣にある、縮小しない固定幅 120 ピクセルのボックス"}
+
 ## 配置
 
 `Justify` は、行または列に沿って子要素を配置します。`Align` は、それと交差する方向に子要素を配置します。どちらも親要素に設定します。
@@ -106,9 +114,15 @@ fluidui.FlexRow(
 
 各名前は、`fluidui.SpaceBetween` のように `fluidui` パッケージにあります。`AlignSelf` を使うと1つの子要素だけをほかと異なる配置にでき、`Center()` を使うと子要素を両方向の中央に配置できます。
 
+@image{light="/assets/fluidui/guides/layout-justify-light.webp" dark="/assets/fluidui/guides/layout-justify-dark.webp" alt="3つのボックスを、それぞれ JustifyStart、JustifyCenter、JustifyEnd、SpaceBetween、SpaceAround、SpaceEvenly で行方向に配置した6つの行"}
+
+@image{light="/assets/fluidui/guides/layout-align-light.webp" dark="/assets/fluidui/guides/layout-align-dark.webp" alt="高さの異なる3つのボックスを行の交差方向に配置した4つの行。AlignStretch ではボックスが行の高さいっぱいに広がり、ほかは AlignStart、AlignCenter、AlignEnd で配置されている"}
+
 ## 折り返し
 
 `Wrap()` を使うと、子要素が収まらない場合に行を次の行へ折り返せます。各子要素に希望する幅として `Basis` を指定し、行を埋めるために `Grow(1)` を指定します。
+
+@image{light="/assets/fluidui/guides/layout-wrap-light.webp" dark="/assets/fluidui/guides/layout-wrap-dark.webp" alt="Wrap() を指定して7つのボックスを並べた行。最初の行に4つが収まり、残りの3つは2行目に折り返され、各行のボックスは行全体を埋めるように拡大する"}
 
 ## グリッド
 
@@ -125,6 +139,8 @@ fluidui.NewGrid(fluidui.GridStyle{
 	fluidui.Button("Save").InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1}),
 ).Gap(12)
 ```
+
+@image{light="/assets/fluidui/guides/layout-grid-light.webp" dark="/assets/fluidui/guides/layout-grid-dark.webp" alt="グリッドの例で描画されたフォーム。Name と Email のラベルは 120 ピクセル幅の列にあり、その隣には残りの領域を埋める入力欄が配置され、下には両方の列にまたがる Save ボタンがある"}
 
 `FixedTrack` はピクセル単位の幅、`FractionTrack` は残りの空間に対する配分、`ContentTrack` はコンテンツと同じ幅です。`InGrid` は1つの子要素を配置します。列は1から数え、`ColumnSpan` に `-1` を指定すると最後の列まで広がります。
 

@@ -23,11 +23,15 @@ fluidui.FlexColumn(
 
 Самый внешний элемент заполняет окно, если вы не зададите ему собственную ширину или высоту.
 
+@image{light="/assets/fluidui/guides/layout-rows-columns-light.webp" dark="/assets/fluidui/guides/layout-rows-columns-dark.webp" alt="Слева — FlexRow с расположенными рядом блоками 1, 2 и 3; справа — FlexColumn с теми же блоками, расположенными друг над другом"}
+
 ## Интервалы и внутренние отступы
 
 `Gap` — это расстояние между дочерними элементами. `Padding` — отступ внутри границ элемента, а `Margin` — снаружи. Размеры задаются в логических пикселях, поэтому на экране с высокой плотностью они выглядят так же.
 
 `Padding` и `Margin` принимают одно значение для всех сторон, два — сначала для верхней и нижней, затем для левой и правой, либо четыре — для верхней, правой, нижней и левой сторон. Любое другое количество значений игнорируется. `GapXY(row, column)` задаёт разные интервалы для строк и столбцов.
+
+@image{light="/assets/fluidui/guides/layout-gap-padding-light.webp" dark="/assets/fluidui/guides/layout-gap-padding-dark.webp" alt="Ряд из трёх блоков в затенённом контейнере: область шириной 24 пикселей вокруг них обозначена как Padding(24), а промежутки шириной 12 пикселей между ними — как Gap(12)"}
 
 ## Цепочки методов и FlexStyle
 
@@ -75,6 +79,8 @@ fluidui.NewFlex(fluidui.FlexStyle{
 | `Fluid()` | Ширина 100% |
 | `Fill()` | Ширина и высота 100% |
 
+@image{light="/assets/fluidui/guides/layout-sizing-light.webp" dark="/assets/fluidui/guides/layout-sizing-dark.webp" alt="Четыре полосы в одном контейнере: первая имеет ширину только по своей надписи, вторая — 280 пикселей, третья — половину ширины контейнера, а четвёртая заполняет его благодаря Fluid()"}
+
 ## Увеличение и уменьшение
 
 В строке или столбце `Grow` распределяет оставшееся пространство. Элемент с `Grow(2)` получает вдвое больше этого пространства, чем элемент с `Grow(1)`. `Basis` задаёт исходный размер элемента вдоль строки или столбца до распределения пространства.
@@ -97,6 +103,8 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="Три ряда: два блока, которые одинаково увеличиваются от нулевого базового размера; блок рядом с другим, который увеличивается вдвое быстрее и в итоге становится шире; и фиксированный блок шириной 120 пикселей, который не сжимается, рядом с блоком, занимающим оставшееся пространство"}
+
 ## Выравнивание
 
 `Justify` размещает дочерние элементы вдоль строки или столбца. `Align` размещает их поперёк него. Оба параметра задаются у родительского элемента.
@@ -106,9 +114,15 @@ fluidui.FlexRow(
 
 Все эти имена находятся в пакете `fluidui`, например `fluidui.SpaceBetween`. `AlignSelf` позволяет выровнять один дочерний элемент иначе, чем остальные, а `Center()` центрирует дочерние элементы в обоих направлениях.
 
+@image{light="/assets/fluidui/guides/layout-justify-light.webp" dark="/assets/fluidui/guides/layout-justify-dark.webp" alt="Шесть рядов по три блока, расположенных вдоль ряда с помощью JustifyStart, JustifyCenter, JustifyEnd, SpaceBetween, SpaceAround и SpaceEvenly"}
+
+@image{light="/assets/fluidui/guides/layout-align-light.webp" dark="/assets/fluidui/guides/layout-align-dark.webp" alt="Четыре ряда по три блока разной высоты, расположенных поперёк ряда с помощью AlignStretch, при котором они заполняют его по высоте, AlignStart, AlignCenter и AlignEnd"}
+
 ## Перенос
 
 `Wrap()` позволяет продолжить строку на новой линии, если дочерние элементы не помещаются. Задайте каждому дочернему элементу `Basis` — желаемую ширину — и `Grow(1)`, чтобы он заполнял свою линию.
+
+@image{light="/assets/fluidui/guides/layout-wrap-light.webp" dark="/assets/fluidui/guides/layout-wrap-dark.webp" alt="Семь блоков в ряду с Wrap(): четыре помещаются на первой строке, а три переносятся на вторую; блоки в каждой строке растут, полностью заполняя её"}
 
 ## Сетки
 
@@ -125,6 +139,8 @@ fluidui.NewGrid(fluidui.GridStyle{
 	fluidui.Button("Save").InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1}),
 ).Gap(12)
 ```
+
+@image{light="/assets/fluidui/guides/layout-grid-light.webp" dark="/assets/fluidui/guides/layout-grid-dark.webp" alt="Форма из примера с сеткой: подписи Name и Email находятся в столбце шириной 120 пикселей рядом с полями ввода, заполняющими оставшееся пространство, а ниже расположена кнопка Save, занимающая оба столбца"}
 
 `FixedTrack` задаёт ширину в пикселях, `FractionTrack` — долю оставшегося пространства, а `ContentTrack` — ширину по содержимому. `InGrid` размещает один дочерний элемент. Столбцы нумеруются с единицы, а `ColumnSpan` со значением `-1` растягивается до последнего столбца.
 

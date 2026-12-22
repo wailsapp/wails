@@ -119,7 +119,7 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
-@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="Three rows: two boxes that grow equally from a basis of zero; a box with Grow(1) beside one with Grow(2), twice as wide; and a fixed 120-pixel box that does not shrink beside one that grows into the rest"}
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="Three rows: two boxes that grow equally from a basis of zero; a box beside one that grows twice as fast and ends up wider; and a fixed 120-pixel box that does not shrink beside one that grows into the rest"}
 
 ## Alignment
 

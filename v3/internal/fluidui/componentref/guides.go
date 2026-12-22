@@ -17,7 +17,7 @@ func Guides() []Entry {
 		{ID: "layout-sizing", Name: "Sizing", Width: 720, Example: sizingDiagram,
 			Alt: "Four bars in the same container: one only as wide as its label, one 280 pixels wide, one half the container's width, and one filling it with Fluid()"},
 		{ID: "layout-grow", Name: "Growing and shrinking", Width: 720, Example: growDiagram,
-			Alt: "Three rows: two boxes that grow equally from a basis of zero; a box with Grow(1) beside one with Grow(2), twice as wide; and a fixed 120-pixel box that does not shrink beside one that grows into the rest"},
+			Alt: "Three rows: two boxes that grow equally from a basis of zero; a box beside one that grows twice as fast and ends up wider; and a fixed 120-pixel box that does not shrink beside one that grows into the rest"},
 		{ID: "layout-justify", Name: "Justify", Width: 720, Example: justifyDiagram,
 			Alt: "Six rows of three boxes, placed along the row by JustifyStart, JustifyCenter, JustifyEnd, SpaceBetween, SpaceAround and SpaceEvenly"},
 		{ID: "layout-align", Name: "Align", Width: 720, Example: alignDiagram,

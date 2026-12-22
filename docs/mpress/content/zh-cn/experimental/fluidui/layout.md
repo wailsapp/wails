@@ -23,11 +23,15 @@ fluidui.FlexColumn(
 
 除非为最外层元素设置了自身的宽度或高度，否则它会填满窗口。
 
+@image{light="/assets/fluidui/guides/layout-rows-columns-light.webp" dark="/assets/fluidui/guides/layout-rows-columns-dark.webp" alt="左侧是一个 FlexRow，方框 1、2 和 3 横向并排；右侧是一个 FlexColumn，相同的方框纵向依次排列"}
+
 ## 间隙与内边距
 
 `Gap`是子元素之间的间隙。`Padding`是元素边缘内侧的空间，`Margin`是边缘外侧的空间。尺寸以逻辑像素为单位，因此在高密度屏幕上看起来相同。
 
 `Padding`和`Margin`可以接受一个值，用于所有边；两个值，依次用于上下和左右；或四个值，依次用于上、右、下、左。其他数量的值都会被忽略。`GapXY(row, column)`可分别为行和列设置不同的间隙。
+
+@image{light="/assets/fluidui/guides/layout-gap-padding-light.webp" dark="/assets/fluidui/guides/layout-gap-padding-dark.webp" alt="三个方框在带底色的容器内排列成一行：四周 24 像素宽的区域标记为 Padding(24)，方框之间 12 像素宽的间距标记为 Gap(12)"}
 
 ## 链式方法与 FlexStyle
 
@@ -75,6 +79,8 @@ fluidui.NewFlex(fluidui.FlexStyle{
 | `Fluid()` | 宽度为100% |
 | `Fill()` | 宽度和高度均为100% |
 
+@image{light="/assets/fluidui/guides/layout-sizing-light.webp" dark="/assets/fluidui/guides/layout-sizing-dark.webp" alt="同一容器中有四个条块：一个宽度仅够容纳其标签，一个宽 280 像素，一个宽度为容器的一半，另一个通过 Fluid() 填满容器"}
+
 ## 伸展与收缩
 
 在行或列中，`Grow`用于分配剩余空间。设置了`Grow(2)`的元素获得的剩余空间是设置了`Grow(1)`的元素的两倍。`Basis`是在分配空间之前，元素沿行或列方向的初始尺寸。
@@ -97,6 +103,8 @@ fluidui.FlexRow(
 ).Gap(12)
 ```
 
+@image{light="/assets/fluidui/guides/layout-grow-light.webp" dark="/assets/fluidui/guides/layout-grow-dark.webp" alt="三行：两个从零基准开始等比例增长的框；一个框与另一个增长速度为其两倍、最终更宽的框并排；以及一个固定为 120 像素且不会收缩的框，与另一个增长并占据剩余空间的框并排"}
+
 ## 对齐
 
 `Justify`沿行或列方向放置子元素。`Align`则沿其交叉方向放置子元素。两者都在父元素上设置。
@@ -106,9 +114,15 @@ fluidui.FlexRow(
 
 每个名称都位于`fluidui`包中，例如`fluidui.SpaceBetween`。`AlignSelf`可让某个子元素采用不同于其他子元素的设置，`Center()`则让子元素在两个方向上都居中。
 
+@image{light="/assets/fluidui/guides/layout-justify-light.webp" dark="/assets/fluidui/guides/layout-justify-dark.webp" alt="六行布局，每行三个方框，分别通过 JustifyStart、JustifyCenter、JustifyEnd、SpaceBetween、SpaceAround 和 SpaceEvenly 沿行方向排列"}
+
+@image{light="/assets/fluidui/guides/layout-align-light.webp" dark="/assets/fluidui/guides/layout-align-dark.webp" alt="四行布局，每行三个高度不同的方框，分别通过 AlignStretch、AlignStart、AlignCenter 和 AlignEnd 沿行的交叉方向排列；使用 AlignStretch 时，方框会填满行高"}
+
 ## 换行
 
 当子元素无法容纳在一行中时，`Wrap()`允许该行继续排到新的一行。为每个子元素设置`Basis`作为其期望宽度，并设置`Grow(1)`以填满所在行。
+
+@image{light="/assets/fluidui/guides/layout-wrap-light.webp" dark="/assets/fluidui/guides/layout-wrap-dark.webp" alt="一行中有七个使用 Wrap() 的方框：第一行容纳四个，其余三个换到第二行，每一行中的方框都会增长以填满该行"}
 
 ## 网格
 
@@ -125,6 +139,8 @@ fluidui.NewGrid(fluidui.GridStyle{
 	fluidui.Button("Save").InGrid(fluidui.GridCell{Column: 1, ColumnSpan: -1}),
 ).Gap(12)
 ```
+
+@image{light="/assets/fluidui/guides/layout-grid-light.webp" dark="/assets/fluidui/guides/layout-grid-dark.webp" alt="网格示例绘制的表单：Name 和 Email 标签位于宽 120 像素的列中，旁边的输入框填满剩余空间，下方的 Save 按钮横跨两列"}
 
 `FixedTrack` 表示以像素为单位的宽度，`FractionTrack` 表示剩余空间的一个份额，`ContentTrack` 表示与其内容等宽。`InGrid` 用于放置一个子项。列从 1 开始计数，`ColumnSpan` 为 `-1` 时会延伸至最后一列。
 
