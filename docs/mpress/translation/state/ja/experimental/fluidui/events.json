@@ -8,15 +8,15 @@
   "segments": {
     "b0001-text-01": {
       "sourceHash": "1709aacdd0ee733839e35f6218b40744fb44faf7a9dc780a7d69e08b772b8d0c",
-      "targetHash": "d357ffe8f8641b89c2ccd61eb3c9c5f7d75de98498c80127882b0bdac2385483",
-      "machineHash": "d357ffe8f8641b89c2ccd61eb3c9c5f7d75de98498c80127882b0bdac2385483",
-      "machineText": "ユーザーに応答する方法は 2 つあります。`OnClick` などのハンドラーは、UI スレッド上ですぐに実行されます。`Do` に渡したアクションは、順番を待って UI スレッド外で実行されます。",
+      "targetHash": "d55a88f04ba269ad415387f54d356dcf91c3fb40ded035a0dfe08a3c04617d15",
+      "machineHash": "d55a88f04ba269ad415387f54d356dcf91c3fb40ded035a0dfe08a3c04617d15",
+      "machineText": "ユーザーに応答する方法は 2 つあります。`OnClick` などのハンドラーは UI スレッド上ですぐに実行されます。`Do` に渡したアクションは順番を待ち、UI スレッド外で実行されます。",
       "status": "machine-translated",
       "sourcePreview": "There are two ways to respond to the user. A handler such as `OnClick` runs at once, on the UI threa…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0002-cell-01": {
       "sourceHash": "88a550e0f44eff785ac7511e720ec4841b7561c3773cc16d604c499c3f4df36b",
@@ -28,7 +28,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0003-cell-01": {
       "sourceHash": "13dcc99fea5fa28b5ecc3326413cf6caef56be2da9054b3e30f2452838eb056c",
@@ -40,13 +40,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0004-cell-01": {
       "sourceHash": "fa7899e6decaee1f4fd2dbfaabf095d99c8df37933bdf41d8032fd8d27a00e88",
-      "targetHash": "fa7899e6decaee1f4fd2dbfaabf095d99c8df37933bdf41d8032fd8d27a00e88",
-      "status": "protected",
-      "sourcePreview": "`OnClick`, `OnChange`, `OnCommit`"
+      "targetHash": "dcacd9c6d0335961ad1ff616f837989617c1164d19fa775751363988cb5e07bb",
+      "machineHash": "dcacd9c6d0335961ad1ff616f837989617c1164d19fa775751363988cb5e07bb",
+      "machineText": "`OnClick`、`OnChange`、`OnCommit`",
+      "status": "machine-translated",
+      "sourcePreview": "`OnClick`, `OnChange`, `OnCommit`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0005-cell-01": {
       "sourceHash": "eeab50d83f72b74f3ca701f8ee1d91dd804eb7b935eddc7f1c1edaf1eaf2f3bd",
@@ -58,25 +64,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0006-cell-01": {
       "sourceHash": "768e126a789f6db45171679beb65b5af298fad0a68be1c471ad8d7157ee939d1",
-      "targetHash": "1c572f2e4f88af4a30b8937bb5f06c4315a892669077be72cdcb27bb7d70ca01",
-      "machineHash": "1c572f2e4f88af4a30b8937bb5f06c4315a892669077be72cdcb27bb7d70ca01",
-      "machineText": "短時間で終わる変更：プロパティの設定、何かを開く処理",
+      "targetHash": "2bce317505b91f38cee316b7224b38a4bd34d69421411d6d69480fd980e9de01",
+      "machineHash": "2bce317505b91f38cee316b7224b38a4bd34d69421411d6d69480fd980e9de01",
+      "machineText": "すぐ終わる変更：プロパティの設定、何かを開く処理",
       "status": "machine-translated",
       "sourcePreview": "quick changes: set a property, open something",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0007-cell-01": {
       "sourceHash": "48926815cccd6f831aa38ecdb6232e0a767a86b015ab104b7f087e7691054f79",
-      "targetHash": "48926815cccd6f831aa38ecdb6232e0a767a86b015ab104b7f087e7691054f79",
-      "status": "protected",
-      "sourcePreview": "`Do`, `DoWith`"
+      "targetHash": "9cde9f43c4007881fc2ddbd60e6d1ef9761ca06adda63407b46bf8ea01c8868d",
+      "machineHash": "9cde9f43c4007881fc2ddbd60e6d1ef9761ca06adda63407b46bf8ea01c8868d",
+      "machineText": "`Do`、`DoWith`",
+      "status": "machine-translated",
+      "sourcePreview": "`Do`, `DoWith`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0008-cell-01": {
       "sourceHash": "f655982a81cdea0acc229ed7251eee4e16e3023c7e8447185c3ac4327806dac3",
@@ -88,7 +100,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0009-cell-01": {
       "sourceHash": "238563b7b9bd2575ad9704b7dc826df27d7184bb3915987e4a5eb6a68919f892",
@@ -100,7 +112,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0010-text-01": {
       "sourceHash": "1f299f520d670f3754cb901219455361368686d00d5834fc2ae3a65a4b034318",
@@ -112,7 +124,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0011-heading-01": {
       "sourceHash": "215da64c783baeeb4dc8f4890410dd47a84d367c8171addc8fc87e89735e6050",
@@ -124,7 +136,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0012-text-01": {
       "sourceHash": "ee94ec67182094f731b8c2e6c007e110d1ed25a7aea9ec8831d0f239de2ff607",
@@ -136,55 +148,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0013-text-01": {
       "sourceHash": "04cac0eae12d4873e3bed6bc5ab7a73a00674828b74754d532c73d1902eb933f",
-      "targetHash": "3a366ab55da521deee8a162b074a8e956ac35b20b30b19b0ef723fd8dea9db54",
-      "machineHash": "3a366ab55da521deee8a162b074a8e956ac35b20b30b19b0ef723fd8dea9db54",
-      "machineText": "`OnChange` は値が変わるたびに実行されます。コントロールに応じて、`func(string)`、`func(bool)`、または `func(float64)` を受け取ります。タブは `func(string)`、アコーディオンは `func([]string)` を受け取ります。それ以外の型の関数を渡すと、ほとんどのコントロールでパニックが発生します。",
+      "targetHash": "f6fdce501b03271d11717490f12a40276a9f4b1e6ed93ce7f5c97bef1636db92",
+      "machineHash": "f6fdce501b03271d11717490f12a40276a9f4b1e6ed93ce7f5c97bef1636db92",
+      "machineText": "`OnChange` は値が変わるたびに実行されます。コントロールに合わせて、`func(string)`、`func(bool)`、または `func(float64)` を受け取ります。タブは `func(string)`、アコーディオンは `func([]string)` を受け取ります。それ以外の型の関数を指定すると、ほとんどのコントロールで panic が発生します。",
       "status": "machine-translated",
       "sourcePreview": "`OnChange` runs each time a value changes. It takes a `func(string)`, `func(bool)` or `func(float64)…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0014-text-01": {
       "sourceHash": "462f1b409866dd8285f9d9fba629a60b90661f7534b815462f40ccf09d683a74",
-      "targetHash": "91b79aea315e8e0fa932365dbb4e0c377af1e55b7699926c4c89a554ebb7f2ed",
-      "machineHash": "91b79aea315e8e0fa932365dbb4e0c377af1e55b7699926c4c89a554ebb7f2ed",
-      "machineText": "`OnCommit` は編集の終了時に実行されます。たとえば、単一行フィールドで Enter を押したときや、スライダーを放したときです。",
+      "targetHash": "1cf211d5258ba8e2f33f7717ce18f6f91de49890acefbffbab3169958090b930",
+      "machineHash": "1cf211d5258ba8e2f33f7717ce18f6f91de49890acefbffbab3169958090b930",
+      "machineText": "`OnCommit` は編集が終了したときに実行されます。たとえば、単一行フィールドで Enter を押したときや、スライダーを放したときです。",
       "status": "machine-translated",
       "sourcePreview": "`OnCommit` runs when editing ends: Enter in a single-line field, or letting go of a slider.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0015-text-01": {
       "sourceHash": "ea540f3f5bc28df522ff4c1ebc2515594fdbc97ab9370a04ade57bc895edb851",
-      "targetHash": "6d5f2ba59b6b30e0305afb09f94e4d5870743cbbc6bcca58a9c11f0531d1fce3",
-      "machineHash": "6d5f2ba59b6b30e0305afb09f94e4d5870743cbbc6bcca58a9c11f0531d1fce3",
-      "machineText": "一部の要素には、`OnScroll`、`OnOpenChange`、`OnFileDrop` など、固有のハンドラーがあります。リストには `OnRow` があります。`OnFileDrop` と `OnRow` はアクションキューで実行されます。",
+      "targetHash": "33d4301ba5c0745299bd4175476e4a488579ea818acfcd252085055d3634a5ec",
+      "machineHash": "33d4301ba5c0745299bd4175476e4a488579ea818acfcd252085055d3634a5ec",
+      "machineText": "一部の要素には、`OnScroll`、`OnOpenChange`、`OnFileDrop` など、要素固有のハンドラーがあります。リストには `OnRow` があります。`OnFileDrop` と `OnRow` はアクションキューで実行されます。",
       "status": "machine-translated",
       "sourcePreview": "Some elements have handlers of their own, such as `OnScroll`, `OnOpenChange` and `OnFileDrop`. A lis…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0016-text-01": {
       "sourceHash": "726d502888e50929955996fb792c1a714efd23a970d8d10284932d412eed02c6",
-      "targetHash": "de68b6bb6660c1c4a01effb5406b83777931327b2d57cefcc56514ae1140e8aa",
-      "machineHash": "de68b6bb6660c1c4a01effb5406b83777931327b2d57cefcc56514ae1140e8aa",
-      "machineText": "ハンドラーは、バインディングが新しい値を書き込む**前に**実行されます。`OnChange` では引数を使用してください。同じコントロールにバインドされたプロパティには、まだ古い値が保持されています。アクションは書き込み後に実行されるため、新しい値を読み取ります。",
+      "targetHash": "1f236c46a967ea09523905fc6c0a7a610e06a4c8b15173a729c4b74b1e792975",
+      "machineHash": "1f236c46a967ea09523905fc6c0a7a610e06a4c8b15173a729c4b74b1e792975",
+      "machineText": "ハンドラーは、**バインディングが新しい値を書き込む**前に実行されます。`OnChange` では引数を使用してください。同じコントロールにバインドされたプロパティには、まだ古い値が保持されています。アクションは書き込み後に実行されるため、新しい値を読み取ります。",
       "status": "machine-translated",
       "sourcePreview": "A handler runs **before** bindings write the new value. In `OnChange`, use the argument. A property …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0017-heading-01": {
       "sourceHash": "ff8059dc6752afdd30d275932b1d5031a2ec854b387a8c57ecc6689915293a43",
@@ -196,19 +208,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0018-text-01": {
       "sourceHash": "7eeac959acf8e90a594fac8f61b9a5414dbbf523a9098a3d3f5cde4ab4a68694",
-      "targetHash": "d3554d4ac44ec20646ce11c11ee7c775649f3c07e4fad2dbf1688a6b5b5ad390",
-      "machineHash": "d3554d4ac44ec20646ce11c11ee7c775649f3c07e4fad2dbf1688a6b5b5ad390",
-      "machineText": "`Do` は、コントロールが操作されたときに関数を実行します。たとえば、ボタンのクリック、単一行フィールドでの Enter、スライダーを放す操作、チェックボックス、スイッチ、選択コントロールなどの変更です。テキスト行のように、実行できる操作がない要素に指定するとエラーになります。",
+      "targetHash": "f31ed8c82e342a3fa851963b9077fabe63823155f2c4e057f3781eae3809dbed",
+      "machineHash": "f31ed8c82e342a3fa851963b9077fabe63823155f2c4e057f3781eae3809dbed",
+      "machineText": "`Do` は、コントロールが操作されたときに関数を実行します。たとえば、ボタンのクリック、単一行フィールドでの Enter、スライダーを放す操作、チェックボックス、スイッチ、セレクトなどの変更です。テキスト行など、実行対象のない要素に指定するとエラーになります。",
       "status": "machine-translated",
       "sourcePreview": "`Do` runs its function when the control is used: a click on a button, Enter in a single-line field, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0019-text-01": {
       "sourceHash": "0a0b9a7198bb0ec8b0aa9fa82c9f852281e80c9dfd52f03fed6135b7ddd578c6",
@@ -220,19 +232,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0020-text-01": {
       "sourceHash": "8379a66232242f643b5666c62c38d53cd32be280491475a7e7c3595d671a94f5",
-      "targetHash": "fae99d633136a8349a7333a650956332a8f5618f1fab6852b1ef367153d645b6",
-      "machineHash": "fae99d633136a8349a7333a650956332a8f5618f1fab6852b1ef367153d645b6",
-      "machineText": "アクションが 10 秒を超えて実行中の場合、「処理中」のトーストが表示されます。アクションはそのまま続行されます。",
+      "targetHash": "d496b1c263257508eef1821023bd71e152e102aba5fad1e165b85f843fddac54",
+      "machineHash": "d496b1c263257508eef1821023bd71e152e102aba5fad1e165b85f843fddac54",
+      "machineText": "アクションが 10 秒後も実行中の場合、「処理中です」というトーストが表示されます。アクションはそのまま続行されます。",
       "status": "machine-translated",
       "sourcePreview": "An action still running after 10 seconds shows a \"Still working\" toast. It carries on.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0021-text-01": {
       "sourceHash": "dbb4d72ab9c652bed7946fbfc6e59ce567042ca014a5403fd901ee66e1dd9a0f",
@@ -244,19 +256,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0022-text-01": {
       "sourceHash": "1216908add7e3e7c7992175853155532bc74099de5b33f6a5f3df614a35b7283",
-      "targetHash": "3a09162c611dd25d8cbc98e489d72e305b4c57bf188351e5c47e22f3e3df50ea",
-      "machineHash": "3a09162c611dd25d8cbc98e489d72e305b4c57bf188351e5c47e22f3e3df50ea",
-      "machineText": "アクションは実行時に値を読み取ります。その時点では、ユーザーがすでに別の内容を入力している可能性があります。`DoWith` は、ボタンが押された時点の値を受け取ります。",
+      "targetHash": "a289c4beb1e4fec30435b583b9877ca9d888774a80d28da379a814d311fc9544",
+      "machineHash": "a289c4beb1e4fec30435b583b9877ca9d888774a80d28da379a814d311fc9544",
+      "machineText": "アクションは実行時に値を読み取るため、その時点ではユーザーが別の内容を入力している可能性があります。`DoWith` は、ボタンが押された時点の値を受け取ります。",
       "status": "machine-translated",
       "sourcePreview": "An action reads its values when it runs, which may be after the user has typed something else. `DoWi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0023-heading-01": {
       "sourceHash": "f0312ab2d3acc9f520ef1b7ca73bcdd8930eb8c42fba46e27cbae337b79eb1f8",
@@ -268,19 +280,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0024-text-01": {
       "sourceHash": "0b5c9b8f85660b5cfdcdf6a921e0ce0b0d48d95a49a8e1cafd98b3b4e51ebdcb",
-      "targetHash": "58e9b875c284a95376165090ca4fc3ea3e7fe3ae52c0563db4f95e88ba0919cc",
-      "machineHash": "58e9b875c284a95376165090ca4fc3ea3e7fe3ae52c0563db4f95e88ba0919cc",
-      "machineText": "アクションや任意の goroutine から画面上の内容を変更するには、プロパティを設定します。残りはバインディングが処理します。",
+      "targetHash": "922807e0829be1135772b1d12b8c88351061ea32fb0b1ff494c8141d4bc7b7d0",
+      "machineHash": "922807e0829be1135772b1d12b8c88351061ea32fb0b1ff494c8141d4bc7b7d0",
+      "machineText": "アクションや任意の goroutine から画面上の表示を変更するには、プロパティを設定します。あとはバインディングが処理します。",
       "status": "machine-translated",
       "sourcePreview": "To change what is on screen from an action, or from any goroutine, set a property. The bindings do t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0025-text-01": {
       "sourceHash": "7fe2191ddc060829e5ca27314ab3ee8b9cb9ae9aed1e2eec9aeeb1a0a12bd7b0",
@@ -292,7 +304,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0026-text-01": {
       "sourceHash": "8e054bbebd3614dc4385819b8b32be0f150b0e4a30e807c94c5c2112e6d6a520",
@@ -304,7 +316,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0027-heading-01": {
       "sourceHash": "34d536a10c6973daf1f533743cd3ba46bfc36fcf1f9f1c40062afb222b77b5cf",
@@ -316,7 +328,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0028-text-01": {
       "sourceHash": "df6ea960d81d6af29360bcde379ae2d397d6b1f5d703aabbad9ca4e83431e11f",
@@ -328,19 +340,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0029-text-01": {
       "sourceHash": "eaab5ac4c0af54b12a3b5f5baf2e5659f62329a0d60e457aba38da5d563c1a54",
-      "targetHash": "499733f2df3fb155a4f039b9a6fd6c734559591cf71b4c0ac2dde441e484f506",
-      "machineHash": "499733f2df3fb155a4f039b9a6fd6c734559591cf71b4c0ac2dde441e484f506",
-      "machineText": "ウィンドウごとに固有のものなので、各ウィンドウに個別の変数を用意してください。",
+      "targetHash": "424856b5527cd161be5b82a320824aeb57f6d5d0c75c8f0a4c2eaab3044a5264",
+      "machineHash": "424856b5527cd161be5b82a320824aeb57f6d5d0c75c8f0a4c2eaab3044a5264",
+      "machineText": "各ウィンドウにはそれぞれ固有のものがあるため、ウィンドウごとに別の変数を用意してください。",
       "status": "machine-translated",
       "sourcePreview": "Each window has its own, so give each window its own variable.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0030-heading-01": {
       "sourceHash": "cb702378f31507efa79a2a2c6046050bc9f578f149c88e3c0a3d9532ab4b5300",
@@ -352,67 +364,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0031-text-01": {
       "sourceHash": "9216b41be900e2db5b3ecf308dba8b34aa53a0e5def95c27e345625b0d3bc663",
-      "targetHash": "86a2d95b95ae269def3120bf025e6edfe241cbc9e94d10b9574058ca8392d4da",
-      "machineHash": "86a2d95b95ae269def3120bf025e6edfe241cbc9e94d10b9574058ca8392d4da",
-      "machineText": "アクションからエラーを返すと、エラーのテキストとともに「処理に失敗しました」というタイトルのトーストがユーザーに表示されます。後続のアクションは引き続き実行されます。アクションで発生したパニックも同じ方法で報告されます。",
+      "targetHash": "ebb5145970a685690932ee4c4158defc6aa362901d35e2f3f944f052919dd009",
+      "machineHash": "ebb5145970a685690932ee4c4158defc6aa362901d35e2f3f944f052919dd009",
+      "machineText": "アクションからエラーを返すと、エラーのテキストとともに「処理に失敗しました」というタイトルのトーストがユーザーに表示されます。後続のアクションは引き続き実行されます。アクションで発生した panic も同じ方法で報告されます。",
       "status": "machine-translated",
       "sourcePreview": "Return an error from an action, and the user sees a toast titled \"That did not work\" with the error'…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0032-text-01": {
       "sourceHash": "8796adc9d41abb011f967523fe035631409fbdebdd878e949c0198966440e498",
-      "targetHash": "b8f958ced8706a3cc089a54376189cb2686cac5d8a309de6a98ac207ccaa6325",
-      "machineHash": "b8f958ced8706a3cc089a54376189cb2686cac5d8a309de6a98ac207ccaa6325",
-      "machineText": "失敗を自分で処理するには `OnActionError` を設定し、ユーザーへの通知が完了したことを示す `true` を返します。トーストを表示するには `false` を返します。ウィンドウが表示される前に設定してください。",
+      "targetHash": "79ef913d384b10af8bf707c5e9ab9439c2a31c736af9485b0fa62d8cff01c88a",
+      "machineHash": "79ef913d384b10af8bf707c5e9ab9439c2a31c736af9485b0fa62d8cff01c88a",
+      "machineText": "失敗を独自に処理するには、`OnActionError` を設定します。ユーザーへの通知が完了したことを示すには `true` を返し、トーストを表示したままにするには `false` を返します。ウィンドウが表示される前に設定してください。",
       "status": "machine-translated",
       "sourcePreview": "To handle failures yourself, set `OnActionError`, and return `true` to say you have told the user. R…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0033-text-01": {
       "sourceHash": "89ed3929ab871dfc9aa8ae30f6f117f094a49b864cd179a4560ab89a12f00a24",
-      "targetHash": "1893626a469648097fc8cfb445a63d9ef6cb1741669bcdee25344834b7706e29",
-      "machineHash": "1893626a469648097fc8cfb445a63d9ef6cb1741669bcdee25344834b7706e29",
-      "machineText": "これは任意の goroutine で実行される可能性があるため、その中ではプロパティの設定または `Post` のみを行ってください。10 秒後の報告も受け取ります。どちらの報告かは `errors.Is(failure, fluidui.ErrActionStalled)` で判別できます。",
+      "targetHash": "940c6d71b0f75440c576dc0234149dbee8e979cd6df53ab789b210e76a7dfc0a",
+      "machineHash": "940c6d71b0f75440c576dc0234149dbee8e979cd6df53ab789b210e76a7dfc0a",
+      "machineText": "これはどの goroutine でも実行される可能性があるため、その中ではプロパティの設定または `Post` のみを行ってください。10 秒後の報告も受け取ります。どちらの報告かは `errors.Is(failure, fluidui.ErrActionStalled)` で判別できます。",
       "status": "machine-translated",
       "sourcePreview": "It can run on any goroutine, so only set properties or `Post` in it. It also hears the 10-second rep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0034-text-01": {
       "sourceHash": "49ae84e13dff9b5f2146baf262fc50247ac6a487f233157f5722642f008e4da7",
-      "targetHash": "a1e590156d7989c4a1c2287d82a98a000e7086ab2ac37b3707e4898d28214d0c",
-      "machineHash": "a1e590156d7989c4a1c2287d82a98a000e7086ab2ac37b3707e4898d28214d0c",
-      "machineText": "`OnClick` などのハンドラーは何も返しません。ハンドラーの失敗はプロパティを使って表示してください。",
+      "targetHash": "ea420b8d7750fc01b46ccfe5ca2beea76f439c859b2dcdc606323946f9535090",
+      "machineHash": "ea420b8d7750fc01b46ccfe5ca2beea76f439c859b2dcdc606323946f9535090",
+      "machineText": "`OnClick` などのハンドラーは何も返しません。そこで発生した失敗はプロパティを使って表示してください。",
       "status": "machine-translated",
       "sourcePreview": "Handlers such as `OnClick` return nothing. Show their failures with a property.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0035-text-01": {
       "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
-      "targetHash": "294a0cdcc40e309e8d8022c5c9d14c2af5d49902e9c083547ac002a9fd85a029",
-      "machineHash": "294a0cdcc40e309e8d8022c5c9d14c2af5d49902e9c083547ac002a9fd85a029",
-      "machineText": "独自に開始した goroutine など、アクションではない処理でも、どの goroutine からでも安全に呼び出せる `ReportError` を使って、同じ方法でエラーを報告できます。`ui` はウィンドウの UI です。詳細は [コードからウィンドウにアクセスする](#reach-the-window-from-your-code) を参照してください。",
+      "targetHash": "9a03131ea5b7fc4194df3bd7bf9a820639a6a2e6d1fa7a2d30386e8484b3fedc",
+      "machineHash": "9a03131ea5b7fc4194df3bd7bf9a820639a6a2e6d1fa7a2d30386e8484b3fedc",
+      "machineText": "独自に起動した goroutine など、アクションではない処理でも、どの goroutine からでも安全に使用できる `ReportError` を使って同じ方法でエラーを報告できます。[コードからウィンドウにアクセスする](#reach-the-window-from-your-code)で取得した `ui` が、ウィンドウの UI です。",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:28:51Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -424,31 +436,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0037-text-01": {
       "sourceHash": "ad4166d6ce6bd5b97a49914b04f5338e0772457ae802f1cf378caec083151ded",
-      "targetHash": "612f14ab447fd8a7a95cc82b97e205b58c06e973e6d77f45bf3bd0bf6d09ae9a",
-      "machineHash": "612f14ab447fd8a7a95cc82b97e205b58c06e973e6d77f45bf3bd0bf6d09ae9a",
-      "machineText": "独自のコードを実行するショートカットを作成するには、ウィンドウのオプションに `KeyBindings` を追加します。",
+      "targetHash": "3a1b35bd9e14dd65e80bd87b372a1fdb34f75b5ba1d972556954365598f57187",
+      "machineHash": "3a1b35bd9e14dd65e80bd87b372a1fdb34f75b5ba1d972556954365598f57187",
+      "machineText": "独自のコードを実行するショートカットを設定するには、ウィンドウのオプションに `KeyBindings` を追加します。",
       "status": "machine-translated",
       "sourcePreview": "For a shortcut that runs your own code, add `KeyBindings` to the window's options:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0038-text-01": {
       "sourceHash": "a52b62d4529393f0eb0acd44800dfc0c928b5dd7a0fed0c6207c313763afe670",
-      "targetHash": "ebc3d0aa47b8c7c95774511fac177183cf533b9fa87ec8fd633b6c5f16b48823",
-      "machineHash": "ebc3d0aa47b8c7c95774511fac177183cf533b9fa87ec8fd633b6c5f16b48823",
-      "machineText": "キーバインディングは UI スレッド上ではなく、専用の goroutine で実行されます。`Enqueue` は `Do` と同じキューに処理を追加しますが、UI スレッド上で呼び出す必要があるため、`Post` を使用しています。`app.KeyBinding` とメニューアクセラレーターも使用できます。フィールドへの入力中に押されたキーは、そのフィールドに委ねられます。",
+      "targetHash": "7c90e0d891e6050b94fa5819a5bbae24b39f5bb85380848952299420b257f00c",
+      "machineHash": "7c90e0d891e6050b94fa5819a5bbae24b39f5bb85380848952299420b257f00c",
+      "machineText": "キーバインディングは UI スレッドではなく、独自の goroutine で実行されます。`Enqueue` は `Do` と同じキューに処理を追加しますが、UI スレッド上で呼び出す必要があるため、`Post` を使用しています。`app.KeyBinding` とメニューアクセラレーターも使用できます。フィールドに入力中のキーは、そのフィールドに委ねられます。",
       "status": "machine-translated",
       "sourcePreview": "A key binding runs on its own goroutine, not on the UI thread. `Enqueue` puts work on the same queue…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0039-text-01": {
       "sourceHash": "1035ed5fb6f55fdcfa0ac665a5125a0f4aab8fa5aef0d5d0cae3fa3871ef5369",
@@ -460,141 +472,177 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0040-text-01": {
       "sourceHash": "b11fc1b77a3ccc7d31a1252417c29d966f281cd9d9486529a47682c8896e1721",
-      "targetHash": "197be24c080698e3b55da7a46381b87aed689ceb198a0470e1160c0e3e139814",
-      "machineHash": "197be24c080698e3b55da7a46381b87aed689ceb198a0470e1160c0e3e139814",
-      "machineText": "開いているメニューやダイアログが最初にキーを受け取ります。フォーカスされているウィジェットがそのキーを処理する場合も同様です。Enter や Backspace などのキーに対して `true` を返すと、フォーカスされているフィールドにはそのキーが渡りません。",
+      "targetHash": "f4ee5346d2dcfa879a87e7d7c3812ec45271d42d14c3e06600b4406d8b76e6be",
+      "machineHash": "f4ee5346d2dcfa879a87e7d7c3812ec45271d42d14c3e06600b4406d8b76e6be",
+      "machineText": "開いているメニューやダイアログが最初にキーを受け取り、そのキーを処理するフォーカス中のウィジェットも先に受け取ります。Enter や Backspace などのキーに対して `true` を返すと、そのキーはフォーカス中のフィールドには渡されません。",
       "status": "machine-translated",
       "sourcePreview": "An open menu or dialog gets the key first, and so does a focused widget that handles it. Returning `…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "b0041-heading-01": {
+      "sourceHash": "b8f4affe6bbf33cbf26a93ee088347db8e255e9dd3c1f04bc6c968c2a37aa563",
+      "targetHash": "62e738f3118b0f738ad6516eb2a8f2005901593ef1cf5f9c2d06112354d24e8d",
+      "machineHash": "62e738f3118b0f738ad6516eb2a8f2005901593ef1cf5f9c2d06112354d24e8d",
+      "machineText": "Wails イベント",
+      "status": "machine-translated",
+      "sourcePreview": "Wails events",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:46:01Z"
+    },
+    "b0042-text-01": {
+      "sourceHash": "bf1d404db7c9084c87a56e547e086aefe676021bf31d4f1b1871036e18f62b63",
+      "targetHash": "13bb2632611594a99f47730e0afb343db1a58063e2eb7a8100a5acdac3437215",
+      "machineHash": "13bb2632611594a99f47730e0afb343db1a58063e2eb7a8100a5acdac3437215",
+      "machineText": "FluidUI ウィンドウでは、表示内容の変更にイベントは必要ありません。プロパティがその役割を担います。それでも、通常の Wails アプリケーションと同様に、ウィンドウ外で発生する処理には Wails イベントを使用できます。`app.Event.On` はサービス、別のウィンドウ、または Web ページからのカスタムイベントを受け取り、`OnWindowEvent` はフォーカスなど、そのウィンドウ自体のイベントを受け取ります。",
+      "status": "machine-translated",
+      "sourcePreview": "A FluidUI window does not need events to change what it shows: a property does that. Wails events ar…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:46:01Z"
+    },
+    "b0043-text-01": {
+      "sourceHash": "3b7ec92c3afb36186c6e89f2a29da79b3b8d838305caf40dd94456a1e16de0f2",
+      "targetHash": "62f5c9521f5e977a84dd5973da374208435d0daabc62365393d30d74a7acbba2",
+      "machineHash": "62f5c9521f5e977a84dd5973da374208435d0daabc62365393d30d74a7acbba2",
+      "machineText": "コールバックは UI スレッドではなく独自の goroutine で実行されるため、ここで示すように、その中でプロパティを設定するか、`Post` を使用してください。他へ通知するには、アクションまたはハンドラーから `app.Event.Emit(\"name\", data)` を呼び出します。同じアプリケーション内の Web ウィンドウもイベントを受け取ります。[Web ウィンドウと FluidUI ウィンドウを併用する](/experimental/fluidui/windows/#web-and-fluidui-windows-together)を参照してください。",
+      "status": "machine-translated",
+      "sourcePreview": "A callback runs on a goroutine of its own, not the UI thread, so set a property in it, as here, or u…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:46:01Z"
+    },
+    "b0044-heading-01": {
       "sourceHash": "0c5862bd2c55d9917f756ec78061a4e13105a939b804f2854b846ab2edd8d79a",
-      "targetHash": "f5eab25f2f4b2019a1363c50ee4922c1ac60becf0607e5dc96bab8a1ef4ec421",
-      "machineHash": "f5eab25f2f4b2019a1363c50ee4922c1ac60becf0607e5dc96bab8a1ef4ec421",
-      "machineText": "長時間の処理、進行状況、キャンセル",
+      "targetHash": "bb35423ecf154f62a9808464f6d94cff6807a4145e5fbe7ff465470310ec220b",
+      "machineHash": "bb35423ecf154f62a9808464f6d94cff6807a4145e5fbe7ff465470310ec220b",
+      "machineText": "長時間の処理、進捗、キャンセル",
       "status": "machine-translated",
       "sourcePreview": "Long work, progress and cancel",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0042-text-01": {
+    "b0045-text-01": {
       "sourceHash": "279edfa85372bdccc3a867ad75971356bc938ee0fa0c500b70a5ecafe390a2fe",
-      "targetHash": "9fdd9cd56485ad4c4113bf703bd2dbb6beb5107a2b5105477df763d8c2ffbafb",
-      "machineHash": "9fdd9cd56485ad4c4113bf703bd2dbb6beb5107a2b5105477df763d8c2ffbafb",
-      "machineText": "`fluidui.Job` は、長時間かかる処理をキャンセル可能なアクションとして実行し、その進捗を表示します。`job.Run` は `Do` 用のアクションを作成します。処理には、`job.Cancel` が終了させる `context.Context` と、0 から 1 までの `job.Progress` を設定する関数が渡されます。実行中は `job.Running` が true になります。両方をバインドしてください。",
+      "targetHash": "87ae24dfa89261ba1005723192c6238ae58ced9b72c1af57697070403d40a179",
+      "machineHash": "87ae24dfa89261ba1005723192c6238ae58ced9b72c1af57697070403d40a179",
+      "machineText": "`fluidui.Job` は、キャンセル可能で進捗を表示する長時間の処理をアクションとして実行します。`job.Run` は `Do` 用のアクションを作成します。処理には、`job.Cancel` によって終了する `context.Context` と、0 から 1 の範囲で `job.Progress` を設定する関数が渡されます。実行中は `job.Running` が true になります。両方をバインドしてください。",
       "status": "machine-translated",
       "sourcePreview": "A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is. `job.Run`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:03Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0043-text-01": {
+    "b0046-text-01": {
       "sourceHash": "b38b0133d2accf9c34466b8e074dff0d47e685d9406236033588a91aff0fd23a",
-      "targetHash": "7d25f7beadc657199c8088845041549ebb825c942310e48542cd736840aef683",
-      "machineHash": "7d25f7beadc657199c8088845041549ebb825c942310e48542cd736840aef683",
-      "machineText": "キャンセルボタンでは、必ず `OnClick` を使用してください。アクションを使用すると、停止対象の処理より後ろでキュー内の順番を待つことになります。キャンセルされたためにコンテキストのエラーを返して停止した処理は失敗とは見なされないため、トーストは表示されません。",
+      "targetHash": "21b614df34fbfee3bf901fe0a4aaf2ff1912f5fb5e30302fe33a49667b1894d0",
+      "machineHash": "21b614df34fbfee3bf901fe0a4aaf2ff1912f5fb5e30302fe33a49667b1894d0",
+      "machineText": "キャンセルボタンでは必ず `OnClick` を使用してください。アクションを使用すると、停止対象の処理より後ろでキューの順番を待つことになります。コンテキストのエラーを返すことでキャンセルにより停止した処理は失敗ではないため、トーストは表示されません。",
       "status": "machine-translated",
       "sourcePreview": "The button that cancels must use `OnClick`. An action would wait in the queue behind the work it is …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:03Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0044-text-01": {
+    "b0047-text-01": {
       "sourceHash": "28c41c26ab207aade82a416962f52fda4c538df1e9a8985c2772a48b759f3062",
-      "targetHash": "93c1e9ca672f4c4aa07974371eea66bbaf1c2ad47a1e68bbf99637199e16d697",
-      "machineHash": "93c1e9ca672f4c4aa07974371eea66bbaf1c2ad47a1e68bbf99637199e16d697",
-      "machineText": "このプログラムはファイルのエクスポートを模擬します。先にチェックボックスをオンにすると、失敗する様子を確認できます。",
+      "targetHash": "7d8933db9d4c36fb9e05be7b11f9ea9dd4097efd9a0c78d9458679faf0a4db88",
+      "machineHash": "7d8933db9d4c36fb9e05be7b11f9ea9dd4097efd9a0c78d9458679faf0a4db88",
+      "machineText": "このプログラムはファイルのエクスポートを模擬します。失敗する様子を確認するには、先にチェックボックスをオンにしてください。",
       "status": "machine-translated",
       "sourcePreview": "This program pretends to export a file. Tick the box first to see it fail.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0045-text-01": {
+    "b0048-text-01": {
       "sourceHash": "4798d0658ad5d7a5cb03d9205d5809661d06861b81b6364aa1e027c57b8a4cc7",
-      "targetHash": "287e1d4d4aa1e0ae95ad751f0056ba7edb013715efb33a2dbf195213bf422155",
-      "machineHash": "287e1d4d4aa1e0ae95ad751f0056ba7edb013715efb33a2dbf195213bf422155",
-      "machineText": "処理は UI スレッド外で実行されるため、待機している間もウィンドウは応答を維持します。",
+      "targetHash": "58dc2ee39bf514ab954c120a999161b44121a4c4ce9492a33a0eab36bd519574",
+      "machineHash": "58dc2ee39bf514ab954c120a999161b44121a4c4ce9492a33a0eab36bd519574",
+      "machineText": "処理は UI スレッド外で実行されるため、待機中もウィンドウは応答し続けます。",
       "status": "machine-translated",
       "sourcePreview": "The work runs off the UI thread, so it can wait, and the window stays live.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:03Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0046-text-01": {
+    "b0049-text-01": {
       "sourceHash": "a28858c838e28f1c0fe771b51cd5ac80db21839a5dd7d0bb419b2de95008a2e6",
-      "targetHash": "0bbcfbdfa33f19ab6e84fc5ede53599718a31d32c5d5173adb45a988fed84dfb",
-      "machineHash": "0bbcfbdfa33f19ab6e84fc5ede53599718a31d32c5d5173adb45a988fed84dfb",
-      "machineText": "`job.Running` は、処理の実行中に **キャンセル** を有効にし、`idle` は **エクスポート** を無効にします。",
+      "targetHash": "c0c38402772e8b44a731722fa71fe615627cb8668f35acc0e76076534372b459",
+      "machineHash": "c0c38402772e8b44a731722fa71fe615627cb8668f35acc0e76076534372b459",
+      "machineText": "実行中は、`job.Running` が **キャンセル** を有効にし、`idle` が **エクスポート** を無効にします。",
       "status": "machine-translated",
       "sourcePreview": "`job.Running` enables **Cancel** while it runs, and `idle` disables **Export**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:03Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0047-text-01": {
+    "b0050-text-01": {
       "sourceHash": "cf66a0e80e9270608b950a34ce1b858a819533dced7b23e7c855d94d9b9f20e9",
-      "targetHash": "dffb12da14058d1e1ec2f3d8e0bc8571dbde8251ddde23b75bcb479add372a40",
-      "machineHash": "dffb12da14058d1e1ec2f3d8e0bc8571dbde8251ddde23b75bcb479add372a40",
-      "machineText": "処理は `select` を使って待機するため、次のステップまで待たず、キャンセルを即座に検知します。",
+      "targetHash": "1eae86254af57938dba72bf2a5707d053bbdaed1724ad3619e5c38a257c3ae8e",
+      "machineHash": "1eae86254af57938dba72bf2a5707d053bbdaed1724ad3619e5c38a257c3ae8e",
+      "machineText": "処理は `select` で待機するため、次のステップを待たずにキャンセルを即座に検知します。",
       "status": "machine-translated",
       "sourcePreview": "The work waits with `select`, so it sees a cancel at once rather than after the next step.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:03Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0048-text-01": {
+    "b0051-text-01": {
       "sourceHash": "27b5f7374898df810dd601006e832083fdb2ce1b85f378c751aadf2ee76d258c",
-      "targetHash": "6fe42e9f1f0f2c3b7a75c92434fe051e44464d7d75de3d81b2feea0278ef229d",
-      "machineHash": "6fe42e9f1f0f2c3b7a75c92434fe051e44464d7d75de3d81b2feea0278ef229d",
-      "machineText": "返されたエラーはトーストとして表示されます。キャンセルの場合は表示されません。",
+      "targetHash": "539afa9b1dffd33742006c961798e81e1483e3cfce44e99a27b2e81c8107f88b",
+      "machineHash": "539afa9b1dffd33742006c961798e81e1483e3cfce44e99a27b2e81c8107f88b",
+      "machineText": "返されたエラーはトーストとして表示されます。キャンセルは表示されません。",
       "status": "machine-translated",
       "sourcePreview": "The returned error becomes a toast. A cancel does not.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:03Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0049-text-01": {
+    "b0052-text-01": {
       "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
-      "targetHash": "911339475e6bdd0935c8a9abb5a6bce991bc6cc2606d423c273b139fc4de6791",
-      "machineHash": "911339475e6bdd0935c8a9abb5a6bce991bc6cc2606d423c273b139fc4de6791",
-      "machineText": "ジョブはアクションであるため、実行中はそのウィンドウの後続アクションが待機し、10 秒が経過すると「処理中」というトーストでそのことが通知されます。そのため、`idle` は **エクスポート** を無効にします。もう一度押すと、その操作はキューで待機し、最初のエクスポートが完了した後に再度エクスポートされるためです。ウィンドウを閉じても処理はキャンセルされません。処理を停止する必要がある場合は、ウィンドウを閉じるときに `job.Cancel` を呼び出してください。",
+      "targetHash": "7e06e17bab91ce36fdf6cbc4dc32ad357c3de941c34419a628a85f6eb0e5bf04",
+      "machineHash": "7e06e17bab91ce36fdf6cbc4dc32ad357c3de941c34419a628a85f6eb0e5bf04",
+      "machineText": "ジョブはアクションであるため、実行中はウィンドウの後続アクションが待機し、10 秒後には「処理中です」というトーストでそのことが通知されます。このため、`idle` は **エクスポート** を無効にします。もう一度押すとキューで待機し、最初の処理が終わった後に再度エクスポートされるためです。ウィンドウを閉じても処理はキャンセルされません。停止させる必要がある場合は、ウィンドウが閉じるときに `job.Cancel` を呼び出してください。",
       "status": "machine-translated",
       "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:28:51Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0050-text-01": {
+    "b0053-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
-      "targetHash": "1602294618d78e948f60884460db17f60e998b58b19e58942f84ce74b9a95179",
-      "machineHash": "1602294618d78e948f60884460db17f60e998b58b19e58942f84ce74b9a95179",
-      "machineText": "ほかのアクションを滞らせるべきではない処理は、`OnClick` から開始する独自の goroutine で実行できます。そのエラーは、前述のように `ReportError` で報告してください。",
+      "targetHash": "d05a97babe496228aeeb31acdd1a9cf565d4d36c2f81c090bf9cdd55e37daf21",
+      "machineHash": "d05a97babe496228aeeb31acdd1a9cf565d4d36c2f81c090bf9cdd55e37daf21",
+      "machineText": "他のアクションを待たせるべきでない処理は、`OnClick` から起動した独自の goroutine で実行できます。エラーは前述のように `ReportError` で報告してください。",
       "status": "machine-translated",
       "sourcePreview": "Work that should not hold up other actions can go in a goroutine of your own, started from `OnClick`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:03Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
-    "b0051-text-01": {
+    "b0054-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "b7dc38c0f8c04a9407457a98f24f167f95997d02734a4c194182e3e18fe6a795",
       "machineHash": "b7dc38c0f8c04a9407457a98f24f167f95997d02734a4c194182e3e18fe6a795",
@@ -604,7 +652,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "fm-description": {
       "sourceHash": "0d32b466013fa15611893b9835648cfdc10369e32910d21f2ec6a5f38c14d219",
@@ -616,7 +664,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     },
     "fm-title": {
       "sourceHash": "197b737059c2c644e686308cb29043b4f73d703a99ad9fe0d916814c8eb5a2be",
@@ -628,7 +676,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:22:06Z"
+      "updatedAt": "2026-12-22T13:46:01Z"
     }
   }
 }

@@ -16,7 +16,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0002-cell-01": {
       "sourceHash": "88a550e0f44eff785ac7511e720ec4841b7561c3773cc16d604c499c3f4df36b",
@@ -28,7 +28,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0003-cell-01": {
       "sourceHash": "13dcc99fea5fa28b5ecc3326413cf6caef56be2da9054b3e30f2452838eb056c",
@@ -40,13 +40,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0004-cell-01": {
       "sourceHash": "fa7899e6decaee1f4fd2dbfaabf095d99c8df37933bdf41d8032fd8d27a00e88",
       "targetHash": "fa7899e6decaee1f4fd2dbfaabf095d99c8df37933bdf41d8032fd8d27a00e88",
-      "status": "protected",
-      "sourcePreview": "`OnClick`, `OnChange`, `OnCommit`"
+      "machineHash": "fa7899e6decaee1f4fd2dbfaabf095d99c8df37933bdf41d8032fd8d27a00e88",
+      "machineText": "`OnClick`, `OnChange`, `OnCommit`",
+      "status": "machine-translated",
+      "sourcePreview": "`OnClick`, `OnChange`, `OnCommit`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0005-cell-01": {
       "sourceHash": "eeab50d83f72b74f3ca701f8ee1d91dd804eb7b935eddc7f1c1edaf1eaf2f3bd",
@@ -58,7 +64,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0006-cell-01": {
       "sourceHash": "768e126a789f6db45171679beb65b5af298fad0a68be1c471ad8d7157ee939d1",
@@ -70,13 +76,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0007-cell-01": {
       "sourceHash": "48926815cccd6f831aa38ecdb6232e0a767a86b015ab104b7f087e7691054f79",
       "targetHash": "48926815cccd6f831aa38ecdb6232e0a767a86b015ab104b7f087e7691054f79",
-      "status": "protected",
-      "sourcePreview": "`Do`, `DoWith`"
+      "machineHash": "48926815cccd6f831aa38ecdb6232e0a767a86b015ab104b7f087e7691054f79",
+      "machineText": "`Do`, `DoWith`",
+      "status": "machine-translated",
+      "sourcePreview": "`Do`, `DoWith`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0008-cell-01": {
       "sourceHash": "f655982a81cdea0acc229ed7251eee4e16e3023c7e8447185c3ac4327806dac3",
@@ -88,31 +100,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0009-cell-01": {
       "sourceHash": "238563b7b9bd2575ad9704b7dc826df27d7184bb3915987e4a5eb6a68919f892",
-      "targetHash": "cda898cfbdc6f757aa8da6d86d93591cb9d1a47bba9078c295e3bc2462a2ea8d",
-      "machineHash": "cda898cfbdc6f757aa8da6d86d93591cb9d1a47bba9078c295e3bc2462a2ea8d",
-      "machineText": "블로킹될 수 있는 작업: 파일 저장, 서비스 호출",
+      "targetHash": "2420d36c7d12b287211f87b55a27d1d1d5959768147ec40a02113a9f053a2197",
+      "machineHash": "2420d36c7d12b287211f87b55a27d1d1d5959768147ec40a02113a9f053a2197",
+      "machineText": "실행을 막을 수 있는 작업: 파일 저장, 서비스 호출",
       "status": "machine-translated",
       "sourcePreview": "work that may block: saving a file, calling a service",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0010-text-01": {
       "sourceHash": "1f299f520d670f3754cb901219455361368686d00d5834fc2ae3a65a4b034318",
-      "targetHash": "5977312348909da42da9a08b8fde96b78799fa1189d8dd67dff7c2d729580b7e",
-      "machineHash": "5977312348909da42da9a08b8fde96b78799fa1189d8dd67dff7c2d729580b7e",
-      "machineText": "UI 스레드는 창을 그리고 입력을 처리합니다. 핸들러가 블로킹되면 창이 멈춥니다.",
+      "targetHash": "497f79766b1c14cfe1ffa4cf377e3a8db6aed66ed69cf454b5f1138843ede56a",
+      "machineHash": "497f79766b1c14cfe1ffa4cf377e3a8db6aed66ed69cf454b5f1138843ede56a",
+      "machineText": "UI 스레드는 창을 그리고 입력을 처리합니다. 핸들러가 실행을 막으면 창이 멈춥니다.",
       "status": "machine-translated",
       "sourcePreview": "The UI thread draws the window and handles input. A handler that blocks freezes it.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0011-heading-01": {
       "sourceHash": "215da64c783baeeb4dc8f4890410dd47a84d367c8171addc8fc87e89735e6050",
@@ -124,7 +136,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0012-text-01": {
       "sourceHash": "ee94ec67182094f731b8c2e6c007e110d1ed25a7aea9ec8831d0f239de2ff607",
@@ -136,31 +148,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0013-text-01": {
       "sourceHash": "04cac0eae12d4873e3bed6bc5ab7a73a00674828b74754d532c73d1902eb933f",
-      "targetHash": "aa68d3effd277ab5459a0b95d081723d41458f3e63d62b483a6c397216227d85",
-      "machineHash": "aa68d3effd277ab5459a0b95d081723d41458f3e63d62b483a6c397216227d85",
-      "machineText": "`OnChange`은 값이 변경될 때마다 실행됩니다. 컨트롤에 맞게 `func(string)`, `func(bool)` 또는 `func(float64)`을 받습니다. 탭은 `func(string)`을 받고 아코디언은 `func([]string)`을 받습니다. 그 외 타입의 함수는 대부분의 컨트롤에서 패닉을 일으킵니다.",
+      "targetHash": "793a855b0f57a63f1442825ba0879a3b0806e36c0a3e6fb072ce34a495c797f4",
+      "machineHash": "793a855b0f57a63f1442825ba0879a3b0806e36c0a3e6fb072ce34a495c797f4",
+      "machineText": "`OnChange`은 값이 바뀔 때마다 실행됩니다. 컨트롤에 맞는 `func(string)`, `func(bool)` 또는 `func(float64)`을 받습니다. 탭은 `func(string)`을 받고 아코디언은 `func([]string)`을 받습니다. 대부분의 컨트롤에서는 다른 타입의 함수를 사용하면 패닉이 발생합니다.",
       "status": "machine-translated",
       "sourcePreview": "`OnChange` runs each time a value changes. It takes a `func(string)`, `func(bool)` or `func(float64)…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0014-text-01": {
       "sourceHash": "462f1b409866dd8285f9d9fba629a60b90661f7534b815462f40ccf09d683a74",
-      "targetHash": "660486b5bd96795bc2f03d6fac7b090cdd428ec3514686903ada210b05e1b49c",
-      "machineHash": "660486b5bd96795bc2f03d6fac7b090cdd428ec3514686903ada210b05e1b49c",
-      "machineText": "`OnCommit`은 편집이 끝날 때 실행됩니다. 예를 들어 한 줄 필드에서 Enter를 누르거나 슬라이더를 놓을 때 실행됩니다.",
+      "targetHash": "16c94ae921efa959aee96e6be0f680ca8a04ff0b7768e3dc4ed5ba9e348f3213",
+      "machineHash": "16c94ae921efa959aee96e6be0f680ca8a04ff0b7768e3dc4ed5ba9e348f3213",
+      "machineText": "`OnCommit`은 편집이 끝날 때 실행됩니다. 한 줄 필드에서는 Enter를 누를 때, 슬라이더에서는 손을 뗄 때 실행됩니다.",
       "status": "machine-translated",
       "sourcePreview": "`OnCommit` runs when editing ends: Enter in a single-line field, or letting go of a slider.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0015-text-01": {
       "sourceHash": "ea540f3f5bc28df522ff4c1ebc2515594fdbc97ab9370a04ade57bc895edb851",
@@ -172,19 +184,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0016-text-01": {
       "sourceHash": "726d502888e50929955996fb792c1a714efd23a970d8d10284932d412eed02c6",
-      "targetHash": "4897aa49a511eb135a63a9c942653364fb31594576a54dbdbecf3928ae0390c5",
-      "machineHash": "4897aa49a511eb135a63a9c942653364fb31594576a54dbdbecf3928ae0390c5",
-      "machineText": "핸들러는 **before** 바인딩이 새 값을 쓰기 전에 실행됩니다. `OnChange`에서는 인수를 사용하세요. 같은 컨트롤에 바인딩된 속성에는 여전히 이전 값이 들어 있습니다. 액션은 쓰기 작업 후에 실행되므로 새 값을 읽습니다.",
+      "targetHash": "32f420936ffa43e0f5946fdbcd96b4eb66d7659707febca965433aabcfcd1f6e",
+      "machineHash": "32f420936ffa43e0f5946fdbcd96b4eb66d7659707febca965433aabcfcd1f6e",
+      "machineText": "핸들러는 **before** 바인딩이 새 값을 쓰기 전에 실행됩니다. `OnChange`에서는 인수를 사용하세요. 같은 컨트롤에 바인딩된 속성에는 여전히 이전 값이 들어 있습니다. 액션은 값이 기록된 뒤 실행되므로 새 값을 읽습니다.",
       "status": "machine-translated",
       "sourcePreview": "A handler runs **before** bindings write the new value. In `OnChange`, use the argument. A property …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0017-heading-01": {
       "sourceHash": "ff8059dc6752afdd30d275932b1d5031a2ec854b387a8c57ecc6689915293a43",
@@ -196,31 +208,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0018-text-01": {
       "sourceHash": "7eeac959acf8e90a594fac8f61b9a5414dbbf523a9098a3d3f5cde4ab4a68694",
-      "targetHash": "05b3377ed3c80c671effbcc72df0dfb40acff79b8f6258cb1f1b8373edf7a09f",
-      "machineHash": "05b3377ed3c80c671effbcc72df0dfb40acff79b8f6258cb1f1b8373edf7a09f",
-      "machineText": "`Do`은 컨트롤을 사용할 때 해당 함수를 실행합니다. 버튼 클릭, 한 줄 필드에서 Enter 누르기, 슬라이더 놓기 또는 체크박스, 스위치, 선택 컨트롤 등의 변경이 이에 해당합니다. 텍스트 한 줄처럼 실행할 동작이 없는 요소에 사용하면 오류가 발생합니다.",
+      "targetHash": "734aadfc8cf944d657506f993c1032509ad115eb9d7650cbc503092c3ea359ae",
+      "machineHash": "734aadfc8cf944d657506f993c1032509ad115eb9d7650cbc503092c3ea359ae",
+      "machineText": "`Do`은 컨트롤이 사용될 때 함수를 실행합니다. 버튼 클릭, 한 줄 필드에서 Enter 입력, 슬라이더에서 손 떼기, 체크박스·스위치·선택 항목 등의 변경이 이에 해당합니다. 텍스트 한 줄처럼 실행할 동작이 없는 요소에 사용하면 오류가 발생합니다.",
       "status": "machine-translated",
       "sourcePreview": "`Do` runs its function when the control is used: a click on a button, Enter in a single-line field, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0019-text-01": {
       "sourceHash": "0a0b9a7198bb0ec8b0aa9fa82c9f852281e80c9dfd52f03fed6135b7ddd578c6",
-      "targetHash": "7c9ade8250f30a42772677e787d2ef9e504a3fccb455c1aa953996972318f430",
-      "machineHash": "7c9ade8250f30a42772677e787d2ef9e504a3fccb455c1aa953996972318f430",
-      "machineText": "각 창에는 큐가 하나씩 있습니다. 액션은 발생한 순서대로 한 번에 하나씩 실행됩니다. 느린 액션이 창을 멈추게 하지는 않지만, 그 뒤의 액션은 기다립니다.",
+      "targetHash": "b6fc18e14ea85c7280efc24b1fac97ff1c720dfeb20c177de4b4462d00c0f6da",
+      "machineHash": "b6fc18e14ea85c7280efc24b1fac97ff1c720dfeb20c177de4b4462d00c0f6da",
+      "machineText": "각 창에는 큐가 하나씩 있습니다. 액션은 발생한 순서대로 한 번에 하나씩 실행됩니다. 느린 액션도 창을 멈추지는 않지만, 그 뒤의 액션은 기다립니다.",
       "status": "machine-translated",
       "sourcePreview": "Each window has one queue. Actions run one at a time, in the order they happened. A slow one does no…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0020-text-01": {
       "sourceHash": "8379a66232242f643b5666c62c38d53cd32be280491475a7e7c3595d671a94f5",
@@ -232,7 +244,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0021-text-01": {
       "sourceHash": "dbb4d72ab9c652bed7946fbfc6e59ce567042ca014a5403fd901ee66e1dd9a0f",
@@ -244,19 +256,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0022-text-01": {
       "sourceHash": "1216908add7e3e7c7992175853155532bc74099de5b33f6a5f3df614a35b7283",
-      "targetHash": "86935c88667deb3ed1d16feb30c21dc56b22641e6e59a6d9a47d2d8761326eaf",
-      "machineHash": "86935c88667deb3ed1d16feb30c21dc56b22641e6e59a6d9a47d2d8761326eaf",
-      "machineText": "액션은 실행될 때 값을 읽으므로, 그전에 사용자가 다른 내용을 입력했을 수도 있습니다. `DoWith`은 버튼을 눌렀을 당시의 값을 받습니다.",
+      "targetHash": "4f89b2b55f74dcc5147a9c343f5c608a66fb43fe2c1283bf26a15e459ce93be3",
+      "machineHash": "4f89b2b55f74dcc5147a9c343f5c608a66fb43fe2c1283bf26a15e459ce93be3",
+      "machineText": "액션은 실행될 때 값을 읽으므로, 그 시점에는 사용자가 다른 내용을 입력했을 수도 있습니다. `DoWith`은 버튼을 눌렀을 당시의 값을 받습니다.",
       "status": "machine-translated",
       "sourcePreview": "An action reads its values when it runs, which may be after the user has typed something else. `DoWi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0023-heading-01": {
       "sourceHash": "f0312ab2d3acc9f520ef1b7ca73bcdd8930eb8c42fba46e27cbae337b79eb1f8",
@@ -268,43 +280,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0024-text-01": {
       "sourceHash": "0b5c9b8f85660b5cfdcdf6a921e0ce0b0d48d95a49a8e1cafd98b3b4e51ebdcb",
-      "targetHash": "f21b7064efc76fadc79738605f6dcea844a4d4f5c7df2b1ede8119cc6bfbd77d",
-      "machineHash": "f21b7064efc76fadc79738605f6dcea844a4d4f5c7df2b1ede8119cc6bfbd77d",
-      "machineText": "액션이나 임의의 goroutine에서 화면의 내용을 변경하려면 속성을 설정하세요. 나머지는 바인딩이 처리합니다.",
+      "targetHash": "f0068cc51da01075038d1227e98a1587b04857e3da49c3a21679af12029f0e1d",
+      "machineHash": "f0068cc51da01075038d1227e98a1587b04857e3da49c3a21679af12029f0e1d",
+      "machineText": "액션이나 어떤 goroutine에서든 화면의 내용을 변경하려면 속성을 설정하세요. 나머지는 바인딩이 처리합니다.",
       "status": "machine-translated",
       "sourcePreview": "To change what is on screen from an action, or from any goroutine, set a property. The bindings do t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0025-text-01": {
       "sourceHash": "7fe2191ddc060829e5ca27314ab3ee8b9cb9ae9aed1e2eec9aeeb1a0a12bd7b0",
-      "targetHash": "b11b5dfbd48a7b633b7b71c09971278084dda4108c397019bfc6a6b710d5732d",
-      "machineHash": "b11b5dfbd48a7b633b7b71c09971278084dda4108c397019bfc6a6b710d5732d",
-      "machineText": "포커스 이동처럼 속성으로 표현할 수 없는 작업에는 `Post`을 사용하세요. 이 함수는 UI 스레드에서 함수를 실행하며, 어떤 goroutine에서든 호출할 수 있습니다.",
+      "targetHash": "e0085b59eba1efe4684af7e29e0c416a0afbfc59d26bd0266cb2262951f0ed04",
+      "machineHash": "e0085b59eba1efe4684af7e29e0c416a0afbfc59d26bd0266cb2262951f0ed04",
+      "machineText": "포커스 이동처럼 속성으로 표현할 수 없는 작업에는 `Post`을 사용하세요. 이 함수는 UI 스레드에서 함수를 실행하며 어떤 goroutine에서든 호출할 수 있습니다.",
       "status": "machine-translated",
       "sourcePreview": "For something a property cannot express, such as moving focus, use `Post`. It runs a function on the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0026-text-01": {
       "sourceHash": "8e054bbebd3614dc4385819b8b32be0f150b0e4a30e807c94c5c2112e6d6a520",
-      "targetHash": "0a3ce0692fc2902e19aa7dd6cee32df85187ef0d3766ede7289cafcfda9c978a",
-      "machineHash": "0a3ce0692fc2902e19aa7dd6cee32df85187ef0d3766ede7289cafcfda9c978a",
-      "machineText": "창이 닫히면 `Post`은 `false`을 반환합니다.",
+      "targetHash": "d32cd496490d1f74ce7dbbff04d21cbb42b57ca74d0c06a4450089d4f63dcce1",
+      "machineHash": "d32cd496490d1f74ce7dbbff04d21cbb42b57ca74d0c06a4450089d4f63dcce1",
+      "machineText": "창이 닫힌 뒤에는 `Post`이 `false`을 반환합니다.",
       "status": "machine-translated",
       "sourcePreview": "`Post` returns `false` once the window has closed.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0027-heading-01": {
       "sourceHash": "34d536a10c6973daf1f533743cd3ba46bfc36fcf1f9f1c40062afb222b77b5cf",
@@ -316,7 +328,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0028-text-01": {
       "sourceHash": "df6ea960d81d6af29360bcde379ae2d397d6b1f5d703aabbad9ca4e83431e11f",
@@ -328,19 +340,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0029-text-01": {
       "sourceHash": "eaab5ac4c0af54b12a3b5f5baf2e5659f62329a0d60e457aba38da5d563c1a54",
-      "targetHash": "887fd0b3c4e4dac4073b89bea208581758e2e4f7f13b2cc4c23ced6997b16ce5",
-      "machineHash": "887fd0b3c4e4dac4073b89bea208581758e2e4f7f13b2cc4c23ced6997b16ce5",
-      "machineText": "각 창에는 고유한 인스턴스가 있으므로 창마다 별도의 변수를 사용하세요.",
+      "targetHash": "3773fdf26327ab33675257d5334e3bdb56aa76a4826cc8c89d6d11d2bb2b32b4",
+      "machineHash": "3773fdf26327ab33675257d5334e3bdb56aa76a4826cc8c89d6d11d2bb2b32b4",
+      "machineText": "창마다 고유한 값이 있으므로 각 창에 별도의 변수를 사용하세요.",
       "status": "machine-translated",
       "sourcePreview": "Each window has its own, so give each window its own variable.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0030-heading-01": {
       "sourceHash": "cb702378f31507efa79a2a2c6046050bc9f578f149c88e3c0a3d9532ab4b5300",
@@ -352,67 +364,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0031-text-01": {
       "sourceHash": "9216b41be900e2db5b3ecf308dba8b34aa53a0e5def95c27e345625b0d3bc663",
-      "targetHash": "6f5b1cf23c0a5f4b230c3a85961d5470559cb281b0b354ea0f2dff5007a2ecc2",
-      "machineHash": "6f5b1cf23c0a5f4b230c3a85961d5470559cb281b0b354ea0f2dff5007a2ecc2",
-      "machineText": "액션에서 오류를 반환하면 오류 텍스트와 함께 \"작업을 완료하지 못했습니다\"라는 제목의 토스트가 사용자에게 표시됩니다. 이후 액션은 계속 실행됩니다. 액션에서 발생한 패닉도 같은 방식으로 보고됩니다.",
+      "targetHash": "901310f1354d1e4767c0c60da5c5a9e941e8dea9f46c074ad2161a0fc57887e3",
+      "machineHash": "901310f1354d1e4767c0c60da5c5a9e941e8dea9f46c074ad2161a0fc57887e3",
+      "machineText": "액션에서 오류를 반환하면 오류 텍스트와 함께 \"작업에 실패했습니다\"라는 제목의 토스트가 사용자에게 표시됩니다. 이후의 액션은 계속 실행됩니다. 액션에서 발생한 패닉도 같은 방식으로 보고됩니다.",
       "status": "machine-translated",
       "sourcePreview": "Return an error from an action, and the user sees a toast titled \"That did not work\" with the error'…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0032-text-01": {
       "sourceHash": "8796adc9d41abb011f967523fe035631409fbdebdd878e949c0198966440e498",
-      "targetHash": "7769b1df043b3e20fa94603c7d501cfff44266ab15c16c8f1ca487a41f899195",
-      "machineHash": "7769b1df043b3e20fa94603c7d501cfff44266ab15c16c8f1ca487a41f899195",
-      "machineText": "실패를 직접 처리하려면 `OnActionError`을 설정하고, 사용자에게 알렸음을 나타내도록 `true`을 반환하세요. 토스트를 그대로 표시하려면 `false`을 반환하세요. 창이 표시되기 전에 설정해야 합니다.",
+      "targetHash": "887bf120084e12a607e9c19a3c47c999d4cf079240757f87b4cdb442b9128f2b",
+      "machineHash": "887bf120084e12a607e9c19a3c47c999d4cf079240757f87b4cdb442b9128f2b",
+      "machineText": "실패를 직접 처리하려면 `OnActionError`을 설정하고, 사용자에게 이미 알렸음을 나타내도록 `true`을 반환하세요. 토스트를 유지하려면 `false`을 반환하세요. 창이 표시되기 전에 설정해야 합니다.",
       "status": "machine-translated",
       "sourcePreview": "To handle failures yourself, set `OnActionError`, and return `true` to say you have told the user. R…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0033-text-01": {
       "sourceHash": "89ed3929ab871dfc9aa8ae30f6f117f094a49b864cd179a4560ab89a12f00a24",
-      "targetHash": "aeb8f8fce71c832285714862a7cc11a99ee9f1dc2085ed8f0c32c242e5209277",
-      "machineHash": "aeb8f8fce71c832285714862a7cc11a99ee9f1dc2085ed8f0c32c242e5209277",
-      "machineText": "이 함수는 어떤 goroutine에서든 실행될 수 있으므로, 그 안에서는 속성을 설정하거나 `Post`만 사용하세요. 10초 후의 보고도 이 함수에 전달되며, `errors.Is(failure, fluidui.ErrActionStalled)`으로 어떤 보고인지 알 수 있습니다.",
+      "targetHash": "afa4a9bfafc28d43c6706cc5c2bc2bb32664abfda4a0072934b315bdd08c1db9",
+      "machineHash": "afa4a9bfafc28d43c6706cc5c2bc2bb32664abfda4a0072934b315bdd08c1db9",
+      "machineText": "어떤 goroutine에서든 실행될 수 있으므로 그 안에서는 속성을 설정하거나 `Post`만 사용하세요. 또한 10초 후의 보고도 전달받습니다. 어떤 보고인지 `errors.Is(failure, fluidui.ErrActionStalled)`으로 확인할 수 있습니다.",
       "status": "machine-translated",
       "sourcePreview": "It can run on any goroutine, so only set properties or `Post` in it. It also hears the 10-second rep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0034-text-01": {
       "sourceHash": "49ae84e13dff9b5f2146baf262fc50247ac6a487f233157f5722642f008e4da7",
-      "targetHash": "09f440bee366470ed7ef4f83e47315ee4a03258a67f8cd06c1cd649346dcedde",
-      "machineHash": "09f440bee366470ed7ef4f83e47315ee4a03258a67f8cd06c1cd649346dcedde",
-      "machineText": "`OnClick` 같은 핸들러는 아무것도 반환하지 않습니다. 해당 실패는 속성을 사용해 표시하세요.",
+      "targetHash": "2571e712fbf1a0bc78a8cecff7d1b80d50e3f72601ef2eb40a017cbb7b60dae0",
+      "machineHash": "2571e712fbf1a0bc78a8cecff7d1b80d50e3f72601ef2eb40a017cbb7b60dae0",
+      "machineText": "`OnClick` 같은 핸들러는 아무것도 반환하지 않습니다. 핸들러의 실패는 속성을 사용해 표시하세요.",
       "status": "machine-translated",
       "sourcePreview": "Handlers such as `OnClick` return nothing. Show their failures with a property.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0035-text-01": {
       "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
-      "targetHash": "bea742243893de1f9014032a130245728941d0c2ccd769defe8c476667158a86",
-      "machineHash": "bea742243893de1f9014032a130245728941d0c2ccd769defe8c476667158a86",
-      "machineText": "직접 시작한 고루틴처럼 액션이 아닌 작업에서도 같은 방식으로 `ReportError`을 사용해 오류를 보고할 수 있습니다. 이 메서드는 어느 고루틴에서든 안전하게 호출할 수 있습니다. `ui`는 창의 UI이며, [코드에서 창에 접근하기](#reach-the-window-from-your-code)에서 가져옵니다:",
+      "targetHash": "c804781790fc6c2b83f8807b15a92b03dbf19804057943c2d16da315264def4f",
+      "machineHash": "c804781790fc6c2b83f8807b15a92b03dbf19804057943c2d16da315264def4f",
+      "machineText": "직접 만든 goroutine처럼 액션이 아닌 작업도 어떤 goroutine에서든 안전한 `ReportError`을 사용해 같은 방식으로 오류를 보고할 수 있습니다. `ui`은 [코드에서 창에 접근하기](#reach-the-window-from-your-code)에서 설명한 창의 UI입니다.",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:28:51Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -424,57 +436,93 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0037-text-01": {
       "sourceHash": "ad4166d6ce6bd5b97a49914b04f5338e0772457ae802f1cf378caec083151ded",
-      "targetHash": "db9f6cea869e2646069b6e49b0073e56868a46e091b6559873a9d5ca34e129c2",
-      "machineHash": "db9f6cea869e2646069b6e49b0073e56868a46e091b6559873a9d5ca34e129c2",
-      "machineText": "자체 코드를 실행하는 단축키를 만들려면 창의 옵션에 `KeyBindings`을 추가하세요.",
+      "targetHash": "596c3bfa3350ad86d608f7f7101462cb031bcea32838b1d3175418e49d7d1c81",
+      "machineHash": "596c3bfa3350ad86d608f7f7101462cb031bcea32838b1d3175418e49d7d1c81",
+      "machineText": "직접 작성한 코드를 실행하는 단축키를 만들려면 창의 옵션에 `KeyBindings`을 추가하세요.",
       "status": "machine-translated",
       "sourcePreview": "For a shortcut that runs your own code, add `KeyBindings` to the window's options:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0038-text-01": {
       "sourceHash": "a52b62d4529393f0eb0acd44800dfc0c928b5dd7a0fed0c6207c313763afe670",
-      "targetHash": "e3304eb2832afe3f5032c9285dddeb71e0dc05075783e76421954bca59e69b41",
-      "machineHash": "e3304eb2832afe3f5032c9285dddeb71e0dc05075783e76421954bca59e69b41",
-      "machineText": "키 바인딩은 UI 스레드가 아니라 자체 goroutine에서 실행됩니다. `Enqueue`은 `Do`과 같은 큐에 작업을 넣으며 UI 스레드에서 호출해야 하므로 `Post`이 필요합니다. `app.KeyBinding`과 메뉴 액셀러레이터도 사용할 수 있습니다. 필드에 입력 중인 키는 해당 필드가 처리하도록 둡니다.",
+      "targetHash": "8995bbf49c02428342fd7806844397a93d75b0453bec1b50f6a97555e048f511",
+      "machineHash": "8995bbf49c02428342fd7806844397a93d75b0453bec1b50f6a97555e048f511",
+      "machineText": "키 바인딩은 UI 스레드가 아닌 자체 goroutine에서 실행됩니다. `Enqueue`은 `Do`과 같은 큐에 작업을 넣으며 UI 스레드에서 호출해야 하므로 `Post`이 필요합니다. `app.KeyBinding`과 메뉴 액셀러레이터도 사용할 수 있습니다. 필드에 입력 중인 키는 해당 필드가 처리하도록 둡니다.",
       "status": "machine-translated",
       "sourcePreview": "A key binding runs on its own goroutine, not on the UI thread. `Enqueue` puts work on the same queue…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0039-text-01": {
       "sourceHash": "1035ed5fb6f55fdcfa0ac665a5125a0f4aab8fa5aef0d5d0cae3fa3871ef5369",
-      "targetHash": "23556104256f4bb0de21780da86c23d6bc7c686ec891ac35ed0d7ae1b6c68d25",
-      "machineHash": "23556104256f4bb0de21780da86c23d6bc7c686ec891ac35ed0d7ae1b6c68d25",
-      "machineText": "`UI.OnKey`은 창의 키 바인딩보다 먼저 UI 스레드에서 키를 감지합니다. 키를 처리했으면 `true`을 반환하세요. `window.WithView`에서 설정하세요.",
+      "targetHash": "de916f6334474605a8236db4fb141f6ecb6b22476608a5538f461096b09d593f",
+      "machineHash": "de916f6334474605a8236db4fb141f6ecb6b22476608a5538f461096b09d593f",
+      "machineText": "`UI.OnKey`은 창의 키 바인딩보다 먼저 UI 스레드에서 키 입력을 받습니다. 키를 처리했으면 `true`을 반환하세요. `window.WithView`에서 설정합니다.",
       "status": "machine-translated",
       "sourcePreview": "`UI.OnKey` sees keys on the UI thread, before the window's key bindings. Return `true` when you have…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0040-text-01": {
       "sourceHash": "b11fc1b77a3ccc7d31a1252417c29d966f281cd9d9486529a47682c8896e1721",
-      "targetHash": "1bd396db0d3bbc5cf5d36c9b3c192f3cbeabc4d9ff44419abb966cafa0dc0194",
-      "machineHash": "1bd396db0d3bbc5cf5d36c9b3c192f3cbeabc4d9ff44419abb966cafa0dc0194",
-      "machineText": "열린 메뉴나 대화 상자가 키를 먼저 받고, 해당 키를 처리하는 포커스된 위젯도 먼저 받습니다. Enter나 Backspace 같은 키에 `true`을 반환하면 포커스된 필드가 그 키를 받지 못합니다.",
+      "targetHash": "600d6cd843f2de09392e1c9f67a0003b12dbcb581737b1286e6d12d8858dc8a0",
+      "machineHash": "600d6cd843f2de09392e1c9f67a0003b12dbcb581737b1286e6d12d8858dc8a0",
+      "machineText": "열린 메뉴나 대화 상자가 키를 먼저 받고, 해당 키를 처리하는 포커스된 위젯도 먼저 받습니다. Enter나 Backspace 같은 키에 대해 `true`을 반환하면 포커스된 필드가 그 키를 받지 못합니다.",
       "status": "machine-translated",
       "sourcePreview": "An open menu or dialog gets the key first, and so does a focused widget that handles it. Returning `…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "b0041-heading-01": {
+      "sourceHash": "b8f4affe6bbf33cbf26a93ee088347db8e255e9dd3c1f04bc6c968c2a37aa563",
+      "targetHash": "232c3853c4cd5a950da442ebba7c177fa782831c6e3a776cbecca17fdae25846",
+      "machineHash": "232c3853c4cd5a950da442ebba7c177fa782831c6e3a776cbecca17fdae25846",
+      "machineText": "Wails 이벤트",
+      "status": "machine-translated",
+      "sourcePreview": "Wails events",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:53Z"
+    },
+    "b0042-text-01": {
+      "sourceHash": "bf1d404db7c9084c87a56e547e086aefe676021bf31d4f1b1871036e18f62b63",
+      "targetHash": "06fdb343290bf5152ef1c9935853071e905779b1b823667748a7ea38302f245d",
+      "machineHash": "06fdb343290bf5152ef1c9935853071e905779b1b823667748a7ea38302f245d",
+      "machineText": "FluidUI 창은 표시 내용을 변경하는 데 이벤트가 필요하지 않습니다. 속성이 그 역할을 합니다. 하지만 일반적인 Wails 애플리케이션에서처럼 창 밖에서 발생하는 일을 처리할 때는 여전히 Wails 이벤트를 사용할 수 있습니다. `app.Event.On`은 서비스, 다른 창 또는 웹 페이지에서 보낸 사용자 지정 이벤트를 수신하고, `OnWindowEvent`은 포커스 같은 창 자체의 이벤트를 수신합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "A FluidUI window does not need events to change what it shows: a property does that. Wails events ar…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:53Z"
+    },
+    "b0043-text-01": {
+      "sourceHash": "3b7ec92c3afb36186c6e89f2a29da79b3b8d838305caf40dd94456a1e16de0f2",
+      "targetHash": "85fee9fc6ae6af1fe6218e2858ad2794f3c086a3ad6692a8d606c25a3ea51a8e",
+      "machineHash": "85fee9fc6ae6af1fe6218e2858ad2794f3c086a3ad6692a8d606c25a3ea51a8e",
+      "machineText": "콜백은 UI 스레드가 아닌 자체 goroutine에서 실행되므로, 이 예처럼 그 안에서 속성을 설정하거나 `Post`을 사용하세요. 다른 곳에 알리려면 액션이나 핸들러에서 `app.Event.Emit(\"name\", data)`을 호출하세요. 같은 애플리케이션의 웹 창도 이벤트를 수신합니다. [웹 창과 FluidUI 창 함께 사용하기](/experimental/fluidui/windows/#web-and-fluidui-windows-together)를 참조하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "A callback runs on a goroutine of its own, not the UI thread, so set a property in it, as here, or u…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:53Z"
+    },
+    "b0044-heading-01": {
       "sourceHash": "0c5862bd2c55d9917f756ec78061a4e13105a939b804f2854b846ab2edd8d79a",
       "targetHash": "068d38789b59fff8e167b34671bf759d608bbc5e312e9e9fb781d465a1b3bf5e",
       "machineHash": "068d38789b59fff8e167b34671bf759d608bbc5e312e9e9fb781d465a1b3bf5e",
@@ -484,57 +532,57 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0042-text-01": {
+    "b0045-text-01": {
       "sourceHash": "279edfa85372bdccc3a867ad75971356bc938ee0fa0c500b70a5ecafe390a2fe",
-      "targetHash": "3c279d36e049231fdea535e1f3a1a8e4f03cb7a992386589d11381b2113c526b",
-      "machineHash": "3c279d36e049231fdea535e1f3a1a8e4f03cb7a992386589d11381b2113c526b",
-      "machineText": "`fluidui.Job`은 오래 걸리는 작업을 취소 가능한 액션으로 실행하고 진행 정도를 표시합니다. `job.Run`은 `Do`에 사용할 액션을 만듭니다. 작업에는 `job.Cancel`이 종료시키는 `context.Context`와, `job.Progress`을 0부터 1까지의 값으로 설정하는 함수가 전달됩니다. 실행 중에는 `job.Running`이 true입니다. 둘 다 바인딩하세요.",
+      "targetHash": "244995486a0aaff99d094d552d456dc8c8358f880ff9b09bdedca367dbfa0cba",
+      "machineHash": "244995486a0aaff99d094d552d456dc8c8358f880ff9b09bdedca367dbfa0cba",
+      "machineText": "`fluidui.Job`은 장시간 작업을 취소할 수 있는 액션으로 실행하고 진행 정도를 표시합니다. `job.Run`은 `Do`에 사용할 액션을 만듭니다. 작업에는 `job.Cancel`이 종료시키는 `context.Context`과, 0부터 1까지의 `job.Progress` 값을 설정하는 함수가 전달됩니다. 실행 중에는 `job.Running`이 true입니다. 둘 다 바인딩하세요.",
       "status": "machine-translated",
       "sourcePreview": "A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is. `job.Run`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0043-text-01": {
+    "b0046-text-01": {
       "sourceHash": "b38b0133d2accf9c34466b8e074dff0d47e685d9406236033588a91aff0fd23a",
-      "targetHash": "f1baa63a5e8724afed602199fb18afebf6208853c6c28c07b3ebf025b6d37813",
-      "machineHash": "f1baa63a5e8724afed602199fb18afebf6208853c6c28c07b3ebf025b6d37813",
-      "machineText": "취소 버튼에는 반드시 `OnClick`을 사용해야 합니다. 액션을 사용하면 중지해야 할 작업의 뒤에서 큐에 대기하게 됩니다. 취소되어 중지된 작업이 컨텍스트의 오류를 반환해도 실패로 간주되지 않으므로 토스트가 표시되지 않습니다.",
+      "targetHash": "24730b141aa73d51ae3dbe883b9310ce2cc316a0cef7ffb66f1657954031c1ba",
+      "machineHash": "24730b141aa73d51ae3dbe883b9310ce2cc316a0cef7ffb66f1657954031c1ba",
+      "machineText": "취소 버튼에는 반드시 `OnClick`을 사용해야 합니다. 액션을 사용하면 중단하려는 작업 뒤에서 큐를 기다리게 됩니다. 취소되어 중단된 작업이 컨텍스트의 오류를 반환하는 경우에는 실패가 아니므로 토스트가 표시되지 않습니다.",
       "status": "machine-translated",
       "sourcePreview": "The button that cancels must use `OnClick`. An action would wait in the queue behind the work it is …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0044-text-01": {
+    "b0047-text-01": {
       "sourceHash": "28c41c26ab207aade82a416962f52fda4c538df1e9a8985c2772a48b759f3062",
-      "targetHash": "af4df985850a46e0b2b0f5d49690028e7fd6d9144ece6010008b360ebf941598",
-      "machineHash": "af4df985850a46e0b2b0f5d49690028e7fd6d9144ece6010008b360ebf941598",
-      "machineText": "이 프로그램은 파일을 내보내는 작업을 흉내 냅니다. 실패하는 모습을 보려면 먼저 확인란을 선택하세요.",
+      "targetHash": "82ab938ba26ee3d43a668e97efc55715d3ca5afb1d0225a6c509e64f537551bb",
+      "machineHash": "82ab938ba26ee3d43a668e97efc55715d3ca5afb1d0225a6c509e64f537551bb",
+      "machineText": "이 프로그램은 파일 내보내기를 흉내 냅니다. 실패하는 모습을 보려면 먼저 확인란을 선택하세요.",
       "status": "machine-translated",
       "sourcePreview": "This program pretends to export a file. Tick the box first to see it fail.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0045-text-01": {
+    "b0048-text-01": {
       "sourceHash": "4798d0658ad5d7a5cb03d9205d5809661d06861b81b6364aa1e027c57b8a4cc7",
-      "targetHash": "e6b36041be8485b735f849d1dabb58336519026307883b1e54c6bdac46e5d6b8",
-      "machineHash": "e6b36041be8485b735f849d1dabb58336519026307883b1e54c6bdac46e5d6b8",
-      "machineText": "작업은 UI 스레드 밖에서 실행되므로 대기할 수 있으며, 창은 계속 응답합니다.",
+      "targetHash": "5a83d59ce9978c278295943a42fd12d0683c35508ee0f73c32e73917c7586a03",
+      "machineHash": "5a83d59ce9978c278295943a42fd12d0683c35508ee0f73c32e73917c7586a03",
+      "machineText": "작업은 UI 스레드 밖에서 실행되므로 대기할 수 있으며 창은 계속 응답합니다.",
       "status": "machine-translated",
       "sourcePreview": "The work runs off the UI thread, so it can wait, and the window stays live.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0046-text-01": {
+    "b0049-text-01": {
       "sourceHash": "a28858c838e28f1c0fe771b51cd5ac80db21839a5dd7d0bb419b2de95008a2e6",
       "targetHash": "7af336773f1416c15643e619478412656ea8c1699460a6e1fedf0fb656bf6d02",
       "machineHash": "7af336773f1416c15643e619478412656ea8c1699460a6e1fedf0fb656bf6d02",
@@ -544,21 +592,21 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0047-text-01": {
+    "b0050-text-01": {
       "sourceHash": "cf66a0e80e9270608b950a34ce1b858a819533dced7b23e7c855d94d9b9f20e9",
-      "targetHash": "c2589873669bff805486a556938112bece6b55bf5dc5fac8b4d4051d02a00067",
-      "machineHash": "c2589873669bff805486a556938112bece6b55bf5dc5fac8b4d4051d02a00067",
-      "machineText": "작업은 `select`을 사용해 대기하므로 다음 단계가 끝난 뒤가 아니라 취소 즉시 이를 감지합니다.",
+      "targetHash": "e92d20831d4b34cc18d0d3dce5c32c7b9fec04d530b1362cc53c13ac5ded605d",
+      "machineHash": "e92d20831d4b34cc18d0d3dce5c32c7b9fec04d530b1362cc53c13ac5ded605d",
+      "machineText": "작업은 `select`으로 대기하므로 다음 단계가 끝난 뒤가 아니라 즉시 취소를 감지합니다.",
       "status": "machine-translated",
       "sourcePreview": "The work waits with `select`, so it sees a cancel at once rather than after the next step.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0048-text-01": {
+    "b0051-text-01": {
       "sourceHash": "27b5f7374898df810dd601006e832083fdb2ce1b85f378c751aadf2ee76d258c",
       "targetHash": "dd2a013ff5c0dcf9879318084276b71a55cc705d43ec38919adb9b227d8f448c",
       "machineHash": "dd2a013ff5c0dcf9879318084276b71a55cc705d43ec38919adb9b227d8f448c",
@@ -568,33 +616,33 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0049-text-01": {
+    "b0052-text-01": {
       "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
-      "targetHash": "3485daada2b7f8f305fedb3c7dc3edfdf6bae2fc573365bef93411f4fb48ef11",
-      "machineHash": "3485daada2b7f8f305fedb3c7dc3edfdf6bae2fc573365bef93411f4fb48ef11",
-      "machineText": "작업은 액션이므로 실행되는 동안 해당 창의 후속 액션은 대기하며, 10초가 지나면 \"작업이 아직 진행 중입니다\"라는 토스트 알림이 이를 알립니다. 따라서 `idle`은 **내보내기**를 비활성화합니다. 버튼을 다시 누르면 요청이 대기열에서 기다리다가 첫 번째 작업이 끝난 후 다시 내보내기 때문입니다. 창을 닫아도 작업은 취소되지 않습니다. 창이 닫힐 때 작업을 중지해야 한다면 `job.Cancel`을 호출하세요.",
+      "targetHash": "51c2880d9d8d3f55bd17e4ef921d03e3a3aaff651e41b50d14a80ad534407577",
+      "machineHash": "51c2880d9d8d3f55bd17e4ef921d03e3a3aaff651e41b50d14a80ad534407577",
+      "machineText": "작업은 액션이므로 실행 중에는 창의 후속 액션이 기다리며, 10초가 지나면 \"아직 작업 중\" 토스트가 이를 알립니다. 이 때문에 `idle`이 **내보내기**를 비활성화합니다. 버튼을 두 번 누르면 두 번째 작업은 큐에서 기다렸다가 첫 번째 작업이 끝난 뒤 다시 내보냅니다. 창을 닫아도 작업은 취소되지 않습니다. 창이 닫힐 때 작업을 중단해야 한다면 `job.Cancel`을 호출하세요.",
       "status": "machine-translated",
       "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:28:51Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0050-text-01": {
+    "b0053-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
-      "targetHash": "7e86d071efda4877df26a70944b76032a89b3ca1283d7dc4f43dc46a3bff716c",
-      "machineHash": "7e86d071efda4877df26a70944b76032a89b3ca1283d7dc4f43dc46a3bff716c",
-      "machineText": "다른 액션을 지연시키지 않아야 하는 작업은 `OnClick`에서 시작한 별도의 고루틴에 넣을 수 있습니다. 위와 같이 `ReportError`을 사용해 오류를 보고하세요.",
+      "targetHash": "89c450f41895a39aea1b9aa5fda9bb03abba570045d2a592fc2742c57d006c91",
+      "machineHash": "89c450f41895a39aea1b9aa5fda9bb03abba570045d2a592fc2742c57d006c91",
+      "machineText": "다른 액션을 지연시키지 않아야 하는 작업은 `OnClick`에서 시작한 자체 goroutine에 넣을 수 있습니다. 위와 같이 `ReportError`으로 오류를 보고하세요.",
       "status": "machine-translated",
       "sourcePreview": "Work that should not hold up other actions can go in a goroutine of your own, started from `OnClick`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:13:59Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
-    "b0051-text-01": {
+    "b0054-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "e0222355290a2e3968a721b24c03654afff982ecfaa367e84f0754e32637cb89",
       "machineHash": "e0222355290a2e3968a721b24c03654afff982ecfaa367e84f0754e32637cb89",
@@ -604,7 +652,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "fm-description": {
       "sourceHash": "0d32b466013fa15611893b9835648cfdc10369e32910d21f2ec6a5f38c14d219",
@@ -616,7 +664,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     },
     "fm-title": {
       "sourceHash": "197b737059c2c644e686308cb29043b4f73d703a99ad9fe0d916814c8eb5a2be",
@@ -628,7 +676,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:50Z"
+      "updatedAt": "2026-12-22T13:45:53Z"
     }
   }
 }

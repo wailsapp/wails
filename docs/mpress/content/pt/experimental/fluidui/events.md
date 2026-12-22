@@ -1,16 +1,16 @@
 ---
 title: "Eventos e ações"
-description: "Responda a cliques, alterações e teclas, execute trabalhos demorados fora da thread da interface e informe erros."
+description: "Responda a cliques, alterações e teclas, execute trabalhos lentos fora da thread da interface e informe erros."
 slug: "experimental/fluidui/events"
 sourcePath: "experimental/fluidui/events.md"
 ---
 
-Há duas maneiras de responder ao usuário. Um manipulador como `OnClick` é executado imediatamente na thread da interface. Uma ação fornecida a `Do` aguarda sua vez e é executada fora dessa thread.
+Há duas maneiras de responder ao usuário. Um manipulador como `OnClick` é executado imediatamente na thread da interface. Uma ação fornecida a `Do` aguarda sua vez e é executada fora dela.
 
 | | Executado em | Use para |
 | --- | --- | --- |
 | `OnClick`, `OnChange`, `OnCommit` | a thread da interface | alterações rápidas: definir uma propriedade, abrir algo |
-| `Do`, `DoWith` | a fila de ações da janela | trabalhos que podem bloquear: salvar um arquivo, chamar um serviço |
+| `Do`, `DoWith` | a fila de ações da janela | trabalho que pode bloquear: salvar um arquivo, chamar um serviço |
 
 A thread da interface desenha a janela e processa as entradas. Um manipulador que a bloqueia congela a janela.
 
@@ -26,10 +26,10 @@ fluidui.Checkbox().OnChange(func(on bool) { log.Println("ticked:", on) })
 
 - `OnClick` recebe um `func()`.
 - `OnChange` é executado sempre que um valor muda. Ele recebe um `func(string)`, `func(bool)` ou `func(float64)`, conforme o controle. Abas recebem um `func(string)`, e um acordeão recebe um `func([]string)`. Uma função de qualquer outro tipo causa panic na maioria dos controles.
-- `OnCommit` é executado quando a edição termina: ao pressionar Enter em um campo de linha única ou ao soltar um controle deslizante.
-- Alguns elementos têm seus próprios manipuladores, como `OnScroll`, `OnOpenChange` e `OnFileDrop`. Uma lista tem `OnRow`. `OnFileDrop` e `OnRow` são executados na fila de ações.
+- `OnCommit` é executado quando a edição termina: ao pressionar Enter em um campo de uma linha ou ao soltar um controle deslizante.
+- Alguns elementos têm manipuladores próprios, como `OnScroll`, `OnOpenChange` e `OnFileDrop`. Uma lista tem `OnRow`. `OnFileDrop` e `OnRow` são executados na fila de ações.
 
-Um manipulador é executado **antes** de as vinculações gravarem o novo valor. Em `OnChange`, use o argumento. Uma propriedade vinculada ao mesmo controle ainda contém o valor antigo. Uma ação é executada após a gravação, portanto lê o novo valor.
+Um manipulador é executado **antes** de os vínculos gravarem o novo valor. Em `OnChange`, use o argumento. Uma propriedade vinculada ao mesmo controle ainda contém o valor antigo. Uma ação é executada depois da gravação e, portanto, lê o novo valor.
 
 ## Ações
 
@@ -39,13 +39,13 @@ fluidui.Button("Save").Do(func() error {
 })
 ```
 
-`Do` executa sua função quando o controle é usado: ao clicar em um botão, pressionar Enter em um campo de linha única, soltar um controle deslizante ou alterar uma caixa de seleção, um interruptor, uma lista de seleção e similares. Usá-lo em um elemento que não oferece nenhuma ação, como uma linha de texto, é um erro.
+`Do` executa sua função quando o controle é usado: ao clicar em um botão, pressionar Enter em um campo de uma linha, soltar um controle deslizante ou alterar uma caixa de seleção, um interruptor, uma lista de seleção e similares. Um elemento que não oferece nenhuma ação, como uma linha de texto, causa um erro.
 
-- Cada janela tem uma fila. As ações são executadas uma de cada vez, na ordem em que ocorreram. Uma ação lenta não congela a janela, mas as ações posteriores aguardam.
-- Uma ação que ainda estiver em execução após 10 segundos exibe uma notificação temporária com o título "Ainda trabalhando". A ação continua sendo executada.
+- Cada janela tem uma fila. As ações são executadas uma por vez, na ordem em que ocorreram. Uma ação lenta não congela a janela, mas as ações que vêm depois aguardam.
+- Uma ação que ainda estiver em execução após 10 segundos exibirá uma notificação temporária "Ainda trabalhando". A ação continuará sendo executada.
 - Quando há 256 ações aguardando, novas ações são recusadas.
 
-Uma ação lê seus valores quando é executada, o que pode ocorrer depois que o usuário tiver digitado outra coisa. `DoWith` recebe o valor que existia quando o botão foi pressionado:
+Uma ação lê os valores quando é executada, possivelmente depois que o usuário já digitou outra coisa. `DoWith` recebe o valor que existia quando o botão foi pressionado:
 
 ```go
 fluidui.Button("Save").DoWith(fluidui.With(title, func(text string) error {
@@ -55,9 +55,9 @@ fluidui.Button("Save").DoWith(fluidui.With(title, func(text string) error {
 
 ## Voltar à interface
 
-Para alterar o que aparece na tela a partir de uma ação ou de qualquer goroutine, defina uma propriedade. As vinculações cuidam do restante.
+Para alterar o que aparece na tela a partir de uma ação ou de qualquer goroutine, defina uma propriedade. Os vínculos cuidam do restante.
 
-Para algo que não possa ser expresso por uma propriedade, como mover o foco, use `Post`. Ele executa uma função na thread da interface e pode ser chamado por qualquer goroutine:
+Para algo que não pode ser expresso por uma propriedade, como mover o foco, use `Post`. Ele executa uma função na thread da interface e pode ser chamado por qualquer goroutine:
 
 ```go
 ui.Post(func() { _ = ui.Focus(nameField) })
@@ -65,9 +65,9 @@ ui.Post(func() { _ = ui.Focus(nameField) })
 
 `Post` retorna `false` depois que a janela é fechada.
 
-### Acesse a janela pelo seu código
+### Acessar a janela pelo seu código
 
-`ui` é o `*fluidui.UI` da janela. `window.WithView` o fornece a você antes de a janela ser exibida:
+`ui` é o `*fluidui.UI` da janela. `window.WithView` o fornece a você antes que a janela seja exibida:
 
 ```go
 var ui *fluidui.UI
@@ -77,13 +77,13 @@ content := window.Content(form, window.WithView(func(v *window.View) {
 }))
 ```
 
-Cada janela tem o seu próprio, portanto use uma variável diferente para cada janela.
+Cada janela tem o seu próprio; portanto, dê a cada janela sua própria variável.
 
 ## Erros
 
-Retorne um erro de uma ação, e o usuário verá uma notificação temporária com o título "Isso não funcionou" e o texto do erro. As ações posteriores ainda serão executadas. Uma ação que causa panic é relatada da mesma forma.
+Retorne um erro de uma ação, e o usuário verá uma notificação temporária intitulada "Isso não funcionou" com o texto do erro. As ações posteriores ainda serão executadas. Uma ação que causa panic é informada da mesma maneira.
 
-Para tratar as falhas por conta própria, defina `OnActionError` e retorne `true` para indicar que você informou o usuário. Retorne `false` para manter a notificação temporária. Defina-o antes de a janela ser exibida:
+Para tratar as falhas por conta própria, defina `OnActionError` e retorne `true` para indicar que você avisou o usuário. Retorne `false` para manter a notificação temporária. Defina-o antes que a janela seja exibida:
 
 ```go
 window.Content(form, window.WithView(func(v *window.View) {
@@ -95,13 +95,11 @@ window.Content(form, window.WithView(func(v *window.View) {
 }))
 ```
 
-Ele pode ser executado em qualquer goroutine, portanto defina apenas propriedades ou `Post` dentro dele. Ele também recebe o aviso após 10 segundos: `errors.Is(failure, fluidui.ErrActionStalled)` informa qual dos casos ocorreu.
+Ele pode ser executado em qualquer goroutine; portanto, nele, apenas defina propriedades ou use `Post`. Ele também recebe o aviso após 10 segundos: `errors.Is(failure, fluidui.ErrActionStalled)` indica qual é o caso.
 
 Manipuladores como `OnClick` não retornam nada. Exiba suas falhas por meio de uma propriedade.
 
-Um trabalho que não seja uma ação, como uma goroutine própria, pode relatar seus erros da mesma
-forma com `ReportError`, que pode ser usado com segurança em qualquer goroutine. `ui` é a interface do usuário da janela, obtida em
-[Acesse a janela pelo seu código](#acesse-a-janela-pelo-seu-cdigo):
+Um trabalho que não seja uma ação, como uma goroutine própria, pode informar seus erros da mesma maneira com `ReportError`, que pode ser chamado com segurança por qualquer goroutine. `ui` é a interface da janela, obtida em [Acessar a janela pelo seu código](#acessar-a-janela-pelo-seu-cdigo):
 
 ```go
 go func() {
@@ -129,9 +127,9 @@ app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 })
 ```
 
-Uma vinculação de tecla é executada em sua própria goroutine, não na thread da interface. `Enqueue` coloca o trabalho na mesma fila que `Do` e deve ser chamado na thread da interface, daí o uso de `Post`. `app.KeyBinding` e os aceleradores de menu também funcionam. Uma tecla digitada em um campo é deixada para o próprio campo.
+Um vínculo de tecla é executado em sua própria goroutine, não na thread da interface. `Enqueue` coloca o trabalho na mesma fila que `Do` e deve ser chamado na thread da interface, daí o uso de `Post`. `app.KeyBinding` e aceleradores de menu também funcionam. Uma tecla digitada em um campo é deixada para o campo processar.
 
-`UI.OnKey` recebe as teclas na thread da interface antes das vinculações de teclas da janela. Retorne `true` quando tiver tratado uma delas. Defina-o em `window.WithView`:
+`UI.OnKey` recebe as teclas na thread da interface, antes dos vínculos de tecla da janela. Retorne `true` quando tiver processado uma delas. Defina-o em `window.WithView`:
 
 ```go
 v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
@@ -143,20 +141,37 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 }
 ```
 
-Um menu ou uma caixa de diálogo aberta recebe a tecla primeiro, assim como um widget em foco que a trate. Retornar `true` para uma tecla como Enter ou Backspace impede que o campo em foco a receba.
+Um menu ou uma caixa de diálogo aberta recebe a tecla primeiro, assim como um widget em foco que saiba processá-la. Retornar `true` para uma tecla como Enter ou Backspace impede que o campo em foco a receba.
 
-## Trabalhos demorados, progresso e cancelamento
+## Eventos do Wails
 
-Um `fluidui.Job` executa um trabalho demorado como uma ação que pode ser cancelada e mostra seu progresso.
-`job.Run` cria a ação para `Do`. Seu trabalho recebe um `context.Context` que `job.Cancel`
-encerra e uma função que define `job.Progress`, de 0 a 1. `job.Running` permanece verdadeiro durante a
-execução. Vincule ambos.
+Uma janela FluidUI não precisa de eventos para alterar o que exibe: uma propriedade faz isso. Os eventos do Wails continuam disponíveis para o que acontece fora da janela, como em qualquer aplicação Wails. `app.Event.On` recebe um evento personalizado de um serviço, de outra janela ou de uma página Web, e `OnWindowEvent` recebe os eventos da própria janela, como o de foco:
 
-O botão de cancelamento deve usar `OnClick`. Uma ação aguardaria na fila atrás do trabalho
-que deveria interromper. Se o trabalho for interrompido por ter sido cancelado e retornar o erro
-do contexto, isso não será uma falha e nenhuma notificação será exibida.
+```go
+status := fluidui.NewProperty("Waiting")
 
-Este programa simula a exportação de um arquivo. Marque primeiro a caixa para ver a operação falhar.
+app.Event.On("sync-finished", func(e *application.CustomEvent) {
+	status.Set("Synced")
+})
+
+w := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+	Title:   "events",
+	Content: window.Content(func() fluidui.Element { return fluidui.Text("").BindText(status) }),
+})
+w.OnWindowEvent(events.Common.WindowFocus, func(*application.WindowEvent) {
+	status.Set("Focused")
+})
+```
+
+Um callback é executado em sua própria goroutine, não na thread da interface; portanto, defina nele uma propriedade, como neste exemplo, ou use `Post`. Para avisar outros componentes, chame `app.Event.Emit("name", data)` em uma ação ou em um manipulador. Uma janela Web na mesma aplicação também recebe o evento: consulte [Janelas Web e FluidUI juntas](/experimental/fluidui/windows/#web-and-fluidui-windows-together).
+
+## Trabalho demorado, progresso e cancelamento
+
+Um `fluidui.Job` executa um trabalho demorado como uma ação que pode ser cancelada e mostra quanto já foi concluído. `job.Run` cria a ação para `Do`. Seu trabalho recebe um `context.Context` que `job.Cancel` encerra e uma função que define `job.Progress`, de 0 a 1. `job.Running` é verdadeiro enquanto o trabalho está em execução. Vincule ambos.
+
+O botão que cancela deve usar `OnClick`. Uma ação aguardaria na fila atrás do trabalho que deveria interromper. Um trabalho interrompido por cancelamento, ao retornar o erro do contexto, não é uma falha; portanto, nenhuma notificação temporária é exibida.
+
+Este programa simula a exportação de um arquivo. Marque a caixa primeiro para ver a operação falhar.
 
 <!-- compile: events -->
 ```go
@@ -231,17 +246,13 @@ func main() {
 }
 ```
 
-- O trabalho é executado fora da thread da interface do usuário, portanto pode aguardar sem que a janela deixe de responder.
+- O trabalho é executado fora da thread da interface, portanto pode aguardar enquanto a janela continua responsiva.
 - `job.Running` habilita **Cancelar** durante a execução, e `idle` desabilita **Exportar**.
-- O trabalho aguarda com `select`, portanto detecta o cancelamento imediatamente, em vez de somente após a próxima etapa.
-- O erro retornado é exibido como uma notificação. Um cancelamento não.
+- O trabalho aguarda com `select`, portanto detecta imediatamente um cancelamento, em vez de apenas após a próxima etapa.
+- O erro retornado se transforma em uma notificação temporária. Um cancelamento, não.
 
-Um job é uma ação, portanto as ações posteriores da janela aguardam enquanto ele é executado e, após dez segundos,
-uma notificação "Ainda trabalhando" informa isso. É por isso que `idle` desabilita **Exportar**: um segundo clique
-ficaria aguardando na fila e executaria a exportação novamente quando o primeiro terminasse. Fechar a janela não
-cancela o trabalho: chame `job.Cancel` quando a janela for fechada se o trabalho precisar ser interrompido.
+Um trabalho é uma ação; portanto, as ações posteriores da janela aguardam enquanto ele é executado e, após dez segundos, uma notificação temporária "Ainda trabalhando" informa essa situação. É por isso que `idle` desabilita **Exportar**: um segundo pressionamento aguardaria na fila e exportaria novamente após a conclusão do primeiro. Fechar a janela não cancela o trabalho: chame `job.Cancel` quando a janela for fechada, caso ele deva ser interrompido.
 
-O trabalho que não deve atrasar outras ações pode ser colocado em uma goroutine própria, iniciada em
-`OnClick`. Relate os erros com `ReportError`, como mostrado acima.
+Um trabalho que não deva atrasar outras ações pode ser colocado em uma goroutine própria, iniciada por `OnClick`. Informe os erros com `ReportError`, como acima.
 
 Próximo: [Listas, formulários e dados](/experimental/fluidui/notes-app/)

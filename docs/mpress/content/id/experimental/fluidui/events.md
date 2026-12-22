@@ -1,16 +1,17 @@
 ---
 title: "Peristiwa dan tindakan"
-description: "Tanggapi klik, perubahan, dan tombol, jalankan pekerjaan lambat di luar thread UI, serta laporkan kesalahan."
+description: "Tanggapi klik, perubahan, dan tombol keyboard, jalankan pekerjaan lambat di luar thread UI, serta laporkan kesalahan."
 slug: "experimental/fluidui/events"
 sourcePath: "experimental/fluidui/events.md"
 ---
 
-Ada dua cara untuk menanggapi pengguna. Handler seperti `OnClick` langsung berjalan di thread UI. Tindakan yang diberikan kepada `Do` menunggu gilirannya dan berjalan di luar thread tersebut.
+Ada dua cara untuk menanggapi pengguna. Handler seperti `OnClick` langsung berjalan di
+thread UI. Tindakan yang diberikan kepada `Do` menunggu gilirannya dan berjalan di luar thread tersebut.
 
 | | Berjalan di | Gunakan untuk |
 | --- | --- | --- |
 | `OnClick`, `OnChange`, `OnCommit` | thread UI | perubahan cepat: mengatur properti, membuka sesuatu |
-| `Do`, `DoWith` | antrean tindakan jendela | pekerjaan yang mungkin memblokir: menyimpan file, memanggil layanan |
+| `Do`, `DoWith` | antrean tindakan jendela | pekerjaan yang mungkin memblokir: menyimpan berkas, memanggil layanan |
 
 Thread UI menggambar jendela dan menangani input. Handler yang memblokir akan membuatnya tidak responsif.
 
@@ -25,11 +26,17 @@ fluidui.Checkbox().OnChange(func(on bool) { log.Println("ticked:", on) })
 ```
 
 - `OnClick` menerima `func()`.
-- `OnChange` berjalan setiap kali nilai berubah. Fungsi ini menerima `func(string)`, `func(bool)`, atau `func(float64)` sesuai dengan kontrolnya. Tab menerima `func(string)` dan akordeon menerima `func([]string)`. Fungsi dengan tipe lain menyebabkan panic pada sebagian besar kontrol.
-- `OnCommit` berjalan ketika pengeditan berakhir: saat Enter ditekan dalam kolom satu baris atau penggeser dilepaskan.
-- Beberapa elemen memiliki handler tersendiri, seperti `OnScroll`, `OnOpenChange`, dan `OnFileDrop`. Daftar memiliki `OnRow`. `OnFileDrop` dan `OnRow` berjalan dalam antrean tindakan.
+- `OnChange` berjalan setiap kali nilai berubah. Fungsi ini menerima `func(string)`, `func(bool)`, atau
+  `func(float64)` sesuai dengan kontrolnya. Tab menerima `func(string)` dan akordeon menerima
+  `func([]string)`. Fungsi bertipe lain menyebabkan panic pada sebagian besar kontrol.
+- `OnCommit` berjalan saat pengeditan berakhir: ketika Enter ditekan pada bidang satu baris, atau ketika
+  penggeser dilepas.
+- Beberapa elemen memiliki handler sendiri, seperti `OnScroll`, `OnOpenChange`, dan
+  `OnFileDrop`. Daftar memiliki `OnRow`. `OnFileDrop` dan `OnRow` berjalan di antrean tindakan.
 
-Handler berjalan **sebelum** binding menulis nilai baru. Di `OnChange`, gunakan argumennya. Properti yang terikat ke kontrol yang sama masih menyimpan nilai lama. Tindakan berjalan setelah penulisan, sehingga membaca nilai baru.
+Handler berjalan **sebelum** binding menulis nilai baru. Di `OnChange`, gunakan argumennya.
+Properti yang terikat ke kontrol yang sama masih berisi nilai lama. Tindakan berjalan setelah
+penulisan, sehingga membaca nilai baru.
 
 ## Tindakan
 
@@ -39,13 +46,17 @@ fluidui.Button("Save").Do(func() error {
 })
 ```
 
-`Do` menjalankan fungsinya ketika kontrol digunakan: tombol diklik, Enter ditekan dalam kolom satu baris, penggeser dilepaskan, atau kotak centang, sakelar, pilihan, dan sejenisnya diubah. Elemen yang tidak memiliki sesuatu untuk ditindaklanjuti, seperti sebaris teks, akan menimbulkan kesalahan.
+`Do` menjalankan fungsinya ketika kontrol digunakan: tombol diklik, Enter ditekan pada
+bidang satu baris, penggeser dilepas, atau kotak centang, sakelar, pilihan, dan sejenisnya
+diubah. Elemen yang tidak memiliki tindakan untuk dijalankan, seperti sebaris teks, merupakan kesalahan.
 
-- Setiap jendela memiliki satu antrean. Tindakan berjalan satu per satu sesuai urutan terjadinya. Tindakan yang lambat tidak membuat jendela tidak responsif, tetapi tindakan di belakangnya harus menunggu.
+- Setiap jendela memiliki satu antrean. Tindakan berjalan satu per satu sesuai urutan terjadinya. Tindakan
+yang lambat tidak membuat jendela tidak responsif, tetapi tindakan di belakangnya harus menunggu.
 - Tindakan yang masih berjalan setelah 10 detik akan menampilkan toast "Masih bekerja". Tindakan tersebut tetap berlanjut.
 - Ketika 256 tindakan sedang menunggu, tindakan baru akan ditolak.
 
-Tindakan membaca nilainya saat dijalankan, yang mungkin terjadi setelah pengguna mengetik sesuatu yang lain. `DoWith` menerima nilai sebagaimana adanya ketika tombol ditekan:
+Tindakan membaca nilainya ketika dijalankan, yang mungkin terjadi setelah pengguna mengetik sesuatu
+yang lain. `DoWith` menerima nilai sebagaimana adanya saat tombol ditekan:
 
 ```go
 fluidui.Button("Save").DoWith(fluidui.With(title, func(text string) error {
@@ -55,9 +66,11 @@ fluidui.Button("Save").DoWith(fluidui.With(title, func(text string) error {
 
 ## Kembali ke UI
 
-Untuk mengubah apa yang tampil di layar dari suatu tindakan atau goroutine mana pun, atur properti. Binding akan menangani sisanya.
+Untuk mengubah apa yang tampil di layar dari suatu tindakan atau goroutine mana pun, atur sebuah properti.
+Binding akan menangani sisanya.
 
-Untuk sesuatu yang tidak dapat dinyatakan oleh properti, seperti memindahkan fokus, gunakan `Post`. Fungsi ini menjalankan suatu fungsi di thread UI dan dapat dipanggil dari goroutine mana pun:
+Untuk sesuatu yang tidak dapat dinyatakan oleh properti, seperti memindahkan fokus, gunakan `Post`. Fungsi ini menjalankan
+sebuah fungsi di thread UI dan dapat dipanggil dari goroutine mana pun:
 
 ```go
 ui.Post(func() { _ = ui.Focus(nameField) })
@@ -67,7 +80,8 @@ ui.Post(func() { _ = ui.Focus(nameField) })
 
 ### Mengakses jendela dari kode Anda
 
-`ui` adalah `*fluidui.UI` milik jendela. `window.WithView` memberikannya kepada Anda sebelum jendela ditampilkan:
+`ui` adalah `*fluidui.UI` milik jendela. `window.WithView` memberikannya kepada Anda sebelum jendela
+ditampilkan:
 
 ```go
 var ui *fluidui.UI
@@ -77,13 +91,15 @@ content := window.Content(form, window.WithView(func(v *window.View) {
 }))
 ```
 
-Setiap jendela memilikinya sendiri, jadi berikan variabel tersendiri untuk setiap jendela.
+Setiap jendela memiliki miliknya sendiri, jadi gunakan variabel tersendiri untuk setiap jendela.
 
 ## Kesalahan
 
-Kembalikan kesalahan dari suatu tindakan, dan pengguna akan melihat toast berjudul "Tindakan tersebut gagal" beserta teks kesalahannya. Tindakan berikutnya tetap berjalan. Tindakan yang mengalami panic dilaporkan dengan cara yang sama.
+Kembalikan kesalahan dari suatu tindakan, lalu pengguna akan melihat toast berjudul "Tindakan gagal" dengan
+teks kesalahan tersebut. Tindakan berikutnya tetap berjalan. Tindakan yang mengalami panic dilaporkan dengan cara yang sama.
 
-Untuk menangani kegagalan sendiri, atur `OnActionError` dan kembalikan `true` untuk menunjukkan bahwa Anda telah memberi tahu pengguna. Kembalikan `false` untuk tetap menampilkan toast. Atur sebelum jendela ditampilkan:
+Untuk menangani kegagalan sendiri, atur `OnActionError`, lalu kembalikan `true` untuk menyatakan bahwa Anda telah memberi tahu
+pengguna. Kembalikan `false` agar toast tetap ditampilkan. Atur sebelum jendela ditampilkan:
 
 ```go
 window.Content(form, window.WithView(func(v *window.View) {
@@ -95,11 +111,14 @@ window.Content(form, window.WithView(func(v *window.View) {
 }))
 ```
 
-Fungsi tersebut dapat berjalan di goroutine mana pun, jadi di dalamnya hanya atur properti atau `Post`. Fungsi tersebut juga menerima laporan setelah 10 detik: `errors.Is(failure, fluidui.ErrActionStalled)` memberi tahu Anda laporan mana yang diterima.
+Fungsi ini dapat berjalan di goroutine mana pun, jadi di dalamnya hanya atur properti atau gunakan `Post`. Fungsi ini juga menerima
+laporan setelah 10 detik: `errors.Is(failure, fluidui.ErrActionStalled)` memberi tahu Anda jenis laporannya.
 
 Handler seperti `OnClick` tidak mengembalikan apa pun. Tampilkan kegagalannya melalui properti.
 
-Pekerjaan yang bukan tindakan, seperti goroutine yang Anda buat sendiri, dapat melaporkan kesalahannya dengan cara yang sama menggunakan `ReportError`, yang aman dipanggil dari goroutine mana pun. `ui` adalah UI jendela, yang berasal dari [Mengakses jendela dari kode Anda](#mengakses-jendela-dari-kode-anda):
+Pekerjaan yang bukan tindakan, seperti goroutine buatan Anda sendiri, dapat melaporkan kesalahannya dengan cara yang sama
+menggunakan `ReportError`, yang aman dipanggil dari goroutine mana pun. `ui` adalah UI jendela, dari
+[Mengakses jendela dari kode Anda](#mengakses-jendela-dari-kode-anda):
 
 ```go
 go func() {
@@ -109,7 +128,7 @@ go func() {
 }()
 ```
 
-## Pintasan papan ketik
+## Pintasan keyboard
 
 Untuk pintasan yang menjalankan kode Anda sendiri, tambahkan `KeyBindings` ke opsi jendela:
 
@@ -127,9 +146,13 @@ app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 })
 ```
 
-Key binding berjalan di goroutine tersendiri, bukan di thread UI. `Enqueue` memasukkan pekerjaan ke antrean yang sama dengan `Do` dan harus dipanggil di thread UI; karena itu diperlukan `Post`. `app.KeyBinding` dan akselerator menu juga dapat digunakan. Tombol yang sedang diketikkan ke dalam kolom akan diserahkan kepada kolom tersebut.
+Binding tombol keyboard berjalan di goroutine-nya sendiri, bukan di thread UI. `Enqueue` memasukkan pekerjaan ke
+antrean yang sama dengan `Do` dan harus dipanggil di thread UI, sehingga diperlukan `Post`. `app.KeyBinding`
+dan akselerator menu juga dapat digunakan. Tombol yang sedang diketikkan ke dalam bidang akan dibiarkan ditangani oleh
+bidang tersebut.
 
-`UI.OnKey` menerima tombol di thread UI sebelum key binding jendela. Kembalikan `true` setelah Anda menanganinya. Atur dalam `window.WithView`:
+`UI.OnKey` menerima tombol keyboard di thread UI sebelum binding tombol keyboard milik jendela. Kembalikan `true`
+setelah Anda menanganinya. Atur di `window.WithView`:
 
 ```go
 v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
@@ -141,15 +164,49 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 }
 ```
 
-Menu atau dialog yang terbuka menerima tombol terlebih dahulu, demikian pula widget berfokus yang menanganinya. Mengembalikan `true` untuk tombol seperti Enter atau Backspace akan mengambil tombol tersebut dari kolom yang berfokus.
+Menu atau dialog yang terbuka menerima tombol lebih dahulu, begitu pula widget terfokus yang menanganinya.
+Mengembalikan `true` untuk tombol seperti Enter atau Backspace mengambil tombol tersebut dari bidang yang terfokus.
+
+## Peristiwa Wails
+
+Jendela FluidUI tidak memerlukan peristiwa untuk mengubah apa yang ditampilkannya: properti melakukan itu. Peristiwa
+Wails tetap tersedia untuk hal-hal yang terjadi di luar jendela, seperti pada aplikasi Wails lainnya.
+`app.Event.On` menerima peristiwa khusus dari layanan, jendela lain, atau halaman web, dan
+`OnWindowEvent` menerima peristiwa milik jendela itu sendiri, seperti fokus:
+
+```go
+status := fluidui.NewProperty("Waiting")
+
+app.Event.On("sync-finished", func(e *application.CustomEvent) {
+	status.Set("Synced")
+})
+
+w := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+	Title:   "events",
+	Content: window.Content(func() fluidui.Element { return fluidui.Text("").BindText(status) }),
+})
+w.OnWindowEvent(events.Common.WindowFocus, func(*application.WindowEvent) {
+	status.Set("Focused")
+})
+```
+
+Callback berjalan di goroutine-nya sendiri, bukan di thread UI, jadi atur properti di dalamnya seperti
+pada contoh ini, atau gunakan `Post`. Untuk memberi tahu pihak lain, panggil `app.Event.Emit("name", data)` dari tindakan atau
+handler. Jendela web dalam aplikasi yang sama juga menerimanya: lihat
+[Jendela Web dan FluidUI secara bersamaan](/experimental/fluidui/windows/#web-and-fluidui-windows-together).
 
 ## Pekerjaan panjang, progres, dan pembatalan
 
-`fluidui.Job` menjalankan pekerjaan berdurasi panjang sebagai aksi yang dapat dibatalkan dan menampilkan progresnya. `job.Run` membuat aksi untuk `Do`. Pekerjaan Anda menerima `context.Context` yang akan dihentikan oleh `job.Cancel`, serta fungsi yang mengatur `job.Progress` dari 0 hingga 1. `job.Running` bernilai true selama aksi berjalan. Ikat keduanya.
+`fluidui.Job` menjalankan pekerjaan panjang sebagai tindakan yang dapat dibatalkan dan menampilkan sejauh mana progresnya.
+`job.Run` membuat tindakan untuk `Do`. Pekerjaan Anda menerima `context.Context` yang diakhiri oleh `job.Cancel`,
+serta fungsi yang mengatur `job.Progress` dari 0 hingga 1. `job.Running` bernilai true selama pekerjaan
+berjalan. Ikat keduanya.
 
-Tombol pembatalan harus menggunakan `OnClick`. Jika menggunakan aksi, aksi tersebut akan menunggu dalam antrean di belakang pekerjaan yang hendak dihentikannya. Pekerjaan yang berhenti karena dibatalkan, dengan mengembalikan error dari konteks, bukan merupakan kegagalan sehingga tidak ada toast yang ditampilkan.
+Tombol pembatalan harus menggunakan `OnClick`. Tindakan akan menunggu dalam antrean di belakang pekerjaan
+yang seharusnya dihentikannya. Pekerjaan yang berhenti karena dibatalkan dengan mengembalikan kesalahan konteks
+bukanlah kegagalan, sehingga toast tidak ditampilkan.
 
-Program ini menyimulasikan ekspor file. Centang kotaknya terlebih dahulu untuk melihat proses tersebut gagal.
+Program ini menyimulasikan ekspor berkas. Centang kotaknya terlebih dahulu untuk melihat kegagalan.
 
 <!-- compile: events -->
 ```go
@@ -224,13 +281,17 @@ func main() {
 }
 ```
 
-- Pekerjaan berjalan di luar thread UI sehingga dapat menunggu, sementara jendela tetap responsif.
-- `job.Running` mengaktifkan **Batal** selama pekerjaan berjalan, sedangkan `idle` menonaktifkan **Ekspor**.
-- Pekerjaan menunggu dengan `select` sehingga pembatalan langsung terdeteksi, bukan setelah langkah berikutnya.
-- Error yang dikembalikan ditampilkan sebagai toast. Pembatalan tidak.
+- Pekerjaan berjalan di luar thread UI, sehingga dapat menunggu dan jendela tetap responsif.
+- `job.Running` mengaktifkan **Batalkan** selama pekerjaan berjalan, dan `idle` menonaktifkan **Ekspor**.
+- Pekerjaan menunggu dengan `select`, sehingga langsung mendeteksi pembatalan alih-alih menunggu hingga setelah langkah berikutnya.
+- Kesalahan yang dikembalikan menjadi toast. Pembatalan tidak.
 
-Job adalah tindakan, sehingga tindakan berikutnya pada jendela menunggu selama job tersebut berjalan, dan setelah sepuluh detik, toast "Masih bekerja" memberi tahu pengguna mengenai hal itu. Itulah sebabnya `idle` menonaktifkan **Ekspor**: penekanan kedua akan menunggu dalam antrean lalu mengekspor lagi setelah yang pertama selesai. Menutup jendela tidak membatalkan pekerjaan tersebut: panggil `job.Cancel` ketika jendela ditutup jika pekerjaan harus dihentikan.
+Job adalah tindakan, sehingga tindakan jendela berikutnya menunggu selama job berjalan, dan setelah sepuluh detik
+toast "Masih bekerja" akan menjelaskannya. Itulah sebabnya `idle` menonaktifkan **Ekspor**: penekanan kedua
+akan menunggu dalam antrean dan mengekspor lagi setelah yang pertama selesai. Menutup jendela tidak
+membatalkan pekerjaan: panggil `job.Cancel` saat jendela ditutup jika pekerjaan harus dihentikan.
 
-Pekerjaan yang tidak boleh menghambat aksi lain dapat dijalankan dalam goroutine yang Anda buat sendiri, yang dimulai dari `OnClick`. Laporkan error-nya dengan `ReportError`, seperti di atas.
+Pekerjaan yang tidak boleh menahan tindakan lain dapat ditempatkan dalam goroutine buatan Anda sendiri, yang dimulai dari
+`OnClick`. Laporkan kesalahannya menggunakan `ReportError` seperti di atas.
 
 Berikutnya: [Daftar, formulir, dan data](/experimental/fluidui/notes-app/)

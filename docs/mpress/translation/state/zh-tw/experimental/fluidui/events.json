@@ -8,15 +8,15 @@
   "segments": {
     "b0001-text-01": {
       "sourceHash": "1709aacdd0ee733839e35f6218b40744fb44faf7a9dc780a7d69e08b772b8d0c",
-      "targetHash": "dabaa1de794bf5d162bfcb1d6a6cf6d5155807309530ac4beeed42ad635ab285",
-      "machineHash": "dabaa1de794bf5d162bfcb1d6a6cf6d5155807309530ac4beeed42ad635ab285",
-      "machineText": "回應使用者有兩種方式。像`OnClick`這樣的處理常式會立即在 UI 執行緒上執行。傳給`Do`的動作則會排隊等候，並在 UI 執行緒之外執行。",
+      "targetHash": "e671c5ddce955ed40ed1611d70c43c5a822110f5bb2ed565a378621bf121b300",
+      "machineHash": "e671c5ddce955ed40ed1611d70c43c5a822110f5bb2ed565a378621bf121b300",
+      "machineText": "回應使用者有兩種方式。像`OnClick`這樣的處理常式會立即在 UI 執行緒上執行。提供給`Do`的動作則會排隊等候，並在 UI 執行緒之外執行。",
       "status": "machine-translated",
       "sourcePreview": "There are two ways to respond to the user. A handler such as `OnClick` runs at once, on the UI threa…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0002-cell-01": {
       "sourceHash": "88a550e0f44eff785ac7511e720ec4841b7561c3773cc16d604c499c3f4df36b",
@@ -28,7 +28,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0003-cell-01": {
       "sourceHash": "13dcc99fea5fa28b5ecc3326413cf6caef56be2da9054b3e30f2452838eb056c",
@@ -40,13 +40,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0004-cell-01": {
       "sourceHash": "fa7899e6decaee1f4fd2dbfaabf095d99c8df37933bdf41d8032fd8d27a00e88",
-      "targetHash": "fa7899e6decaee1f4fd2dbfaabf095d99c8df37933bdf41d8032fd8d27a00e88",
-      "status": "protected",
-      "sourcePreview": "`OnClick`, `OnChange`, `OnCommit`"
+      "targetHash": "dcacd9c6d0335961ad1ff616f837989617c1164d19fa775751363988cb5e07bb",
+      "machineHash": "dcacd9c6d0335961ad1ff616f837989617c1164d19fa775751363988cb5e07bb",
+      "machineText": "`OnClick`、`OnChange`、`OnCommit`",
+      "status": "machine-translated",
+      "sourcePreview": "`OnClick`, `OnChange`, `OnCommit`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0005-cell-01": {
       "sourceHash": "eeab50d83f72b74f3ca701f8ee1d91dd804eb7b935eddc7f1c1edaf1eaf2f3bd",
@@ -58,7 +64,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0006-cell-01": {
       "sourceHash": "768e126a789f6db45171679beb65b5af298fad0a68be1c471ad8d7157ee939d1",
@@ -70,13 +76,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0007-cell-01": {
       "sourceHash": "48926815cccd6f831aa38ecdb6232e0a767a86b015ab104b7f087e7691054f79",
-      "targetHash": "48926815cccd6f831aa38ecdb6232e0a767a86b015ab104b7f087e7691054f79",
-      "status": "protected",
-      "sourcePreview": "`Do`, `DoWith`"
+      "targetHash": "9cde9f43c4007881fc2ddbd60e6d1ef9761ca06adda63407b46bf8ea01c8868d",
+      "machineHash": "9cde9f43c4007881fc2ddbd60e6d1ef9761ca06adda63407b46bf8ea01c8868d",
+      "machineText": "`Do`、`DoWith`",
+      "status": "machine-translated",
+      "sourcePreview": "`Do`, `DoWith`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0008-cell-01": {
       "sourceHash": "f655982a81cdea0acc229ed7251eee4e16e3023c7e8447185c3ac4327806dac3",
@@ -88,31 +100,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0009-cell-01": {
       "sourceHash": "238563b7b9bd2575ad9704b7dc826df27d7184bb3915987e4a5eb6a68919f892",
-      "targetHash": "708008116b85796422dfa046dc86ad7c5b19243237a704aae45ff15a241a23ce",
-      "machineHash": "708008116b85796422dfa046dc86ad7c5b19243237a704aae45ff15a241a23ce",
-      "machineText": "可能阻塞的工作：儲存檔案、呼叫服務",
+      "targetHash": "8eae82f488ec48a8c7e4a5c5ade75cc5bf9383f5656ba197b8da87c84b417d14",
+      "machineHash": "8eae82f488ec48a8c7e4a5c5ade75cc5bf9383f5656ba197b8da87c84b417d14",
+      "machineText": "可能造成阻塞的工作：儲存檔案、呼叫服務",
       "status": "machine-translated",
       "sourcePreview": "work that may block: saving a file, calling a service",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0010-text-01": {
       "sourceHash": "1f299f520d670f3754cb901219455361368686d00d5834fc2ae3a65a4b034318",
-      "targetHash": "dbdb8011e23c5cf198d8bae20bcd695622be2d46fc6572bc14cbcc1668be1e37",
-      "machineHash": "dbdb8011e23c5cf198d8bae20bcd695622be2d46fc6572bc14cbcc1668be1e37",
-      "machineText": "UI 執行緒負責繪製視窗並處理輸入。阻塞的處理常式會使視窗凍結。",
+      "targetHash": "a97bd42073154c7b9aaaa4a96d3647c92efc7a4b7268c14f8d002316fc2e9d7a",
+      "machineHash": "a97bd42073154c7b9aaaa4a96d3647c92efc7a4b7268c14f8d002316fc2e9d7a",
+      "machineText": "UI 執行緒負責繪製視窗及處理輸入。處理常式若造成阻塞，視窗就會凍結。",
       "status": "machine-translated",
       "sourcePreview": "The UI thread draws the window and handles input. A handler that blocks freezes it.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0011-heading-01": {
       "sourceHash": "215da64c783baeeb4dc8f4890410dd47a84d367c8171addc8fc87e89735e6050",
@@ -124,43 +136,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0012-text-01": {
       "sourceHash": "ee94ec67182094f731b8c2e6c007e110d1ed25a7aea9ec8831d0f239de2ff607",
-      "targetHash": "06dc5b87f7c16e8b87dd413c522bccdd36d7b5202410151ee501d183a685b1e3",
-      "machineHash": "06dc5b87f7c16e8b87dd413c522bccdd36d7b5202410151ee501d183a685b1e3",
-      "machineText": "`OnClick`接受`func()`。",
+      "targetHash": "fe8ec2020fbaa9678da1147d33f5a6ae7467aae888ac2109920f926af4539e94",
+      "machineHash": "fe8ec2020fbaa9678da1147d33f5a6ae7467aae888ac2109920f926af4539e94",
+      "machineText": "`OnClick`接受一個`func()`。",
       "status": "machine-translated",
       "sourcePreview": "`OnClick` takes a `func()`.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0013-text-01": {
       "sourceHash": "04cac0eae12d4873e3bed6bc5ab7a73a00674828b74754d532c73d1902eb933f",
-      "targetHash": "8626dfe7094e07d67f264e71d88f1730b94d8e99abbee78b1e1773e5003376d3",
-      "machineHash": "8626dfe7094e07d67f264e71d88f1730b94d8e99abbee78b1e1773e5003376d3",
-      "machineText": "每當值變更時，`OnChange`就會執行。它會依控制項接受`func(string)`、`func(bool)`或`func(float64)`。分頁接受`func(string)`，手風琴元件則接受`func([]string)`。對大多數控制項而言，傳入任何其他型別的函式都會引發 panic。",
+      "targetHash": "65797061fd206598db39732200fe0fa842965689b1936db9b58c7e700ad299c5",
+      "machineHash": "65797061fd206598db39732200fe0fa842965689b1936db9b58c7e700ad299c5",
+      "machineText": "每當值變更時，`OnChange`就會執行。它會依控制項接受`func(string)`、`func(bool)`或`func(float64)`。分頁接受`func(string)`，手風琴元件則接受`func([]string)`。在大多數控制項上，任何其他型別的函式都會引發 panic。",
       "status": "machine-translated",
       "sourcePreview": "`OnChange` runs each time a value changes. It takes a `func(string)`, `func(bool)` or `func(float64)…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0014-text-01": {
       "sourceHash": "462f1b409866dd8285f9d9fba629a60b90661f7534b815462f40ccf09d683a74",
-      "targetHash": "ff7449e3b62940bb195d3acc481ed127518c0f887e7efd9a42c9e90c3f00c0bd",
-      "machineHash": "ff7449e3b62940bb195d3acc481ed127518c0f887e7efd9a42c9e90c3f00c0bd",
-      "machineText": "編輯結束時會執行`OnCommit`：例如在單行欄位中按 Enter，或放開滑桿。",
+      "targetHash": "dc30ac9aecf7df074a8fb5d3fae3c89ab0eb0226568892e222ced8fc3956fd02",
+      "machineHash": "dc30ac9aecf7df074a8fb5d3fae3c89ab0eb0226568892e222ced8fc3956fd02",
+      "machineText": "編輯結束時會執行`OnCommit`：例如在單行欄位中按 Enter，或放開滑桿時。",
       "status": "machine-translated",
       "sourcePreview": "`OnCommit` runs when editing ends: Enter in a single-line field, or letting go of a slider.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0015-text-01": {
       "sourceHash": "ea540f3f5bc28df522ff4c1ebc2515594fdbc97ab9370a04ade57bc895edb851",
@@ -172,19 +184,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0016-text-01": {
       "sourceHash": "726d502888e50929955996fb792c1a714efd23a970d8d10284932d412eed02c6",
-      "targetHash": "5265b0888b65f2ea12e623ad4e1d2ace993e9aa68fdc2389ec990e1c469729e7",
-      "machineHash": "5265b0888b65f2ea12e623ad4e1d2ace993e9aa68fdc2389ec990e1c469729e7",
-      "machineText": "處理常式會在**繫結寫入新值**執行。在`OnChange`中，請使用引數。繫結至同一控制項的屬性仍保有舊值。動作會在寫入後執行，因此讀到的是新值。",
+      "targetHash": "d5b454d76aad64429158e918cbbf82b961b283ce4fcd829a31f3faa45519752b",
+      "machineHash": "d5b454d76aad64429158e918cbbf82b961b283ce4fcd829a31f3faa45519752b",
+      "machineText": "處理常式會在**繫結寫入新值**執行。在`OnChange`中，請使用引數。繫結至同一控制項的屬性仍保有舊值。動作會在寫入後執行，因此讀取到的是新值。",
       "status": "machine-translated",
       "sourcePreview": "A handler runs **before** bindings write the new value. In `OnChange`, use the argument. A property …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0017-heading-01": {
       "sourceHash": "ff8059dc6752afdd30d275932b1d5031a2ec854b387a8c57ecc6689915293a43",
@@ -196,103 +208,103 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0018-text-01": {
       "sourceHash": "7eeac959acf8e90a594fac8f61b9a5414dbbf523a9098a3d3f5cde4ab4a68694",
-      "targetHash": "ba202f594aa1df2f023122a8b474831f7c7de0978f87849cab5cb250d37324ea",
-      "machineHash": "ba202f594aa1df2f023122a8b474831f7c7de0978f87849cab5cb250d37324ea",
-      "machineText": "使用控制項時，`Do`會執行其函式：例如點擊按鈕、在單行欄位中按 Enter、放開滑桿，或變更核取方塊、開關、選取控制項等。若元素沒有可觸發動作的操作（例如一行文字），便會產生錯誤。",
+      "targetHash": "b831d8b7ae698b2f74dcf411815ae98fe939f9e9241be1613e543aec821dedb8",
+      "machineHash": "b831d8b7ae698b2f74dcf411815ae98fe939f9e9241be1613e543aec821dedb8",
+      "machineText": "使用控制項時，`Do`會執行其函式：例如按一下按鈕、在單行欄位中按 Enter、放開滑桿，或變更核取方塊、開關、選取元件等。若元素沒有可執行動作的操作（例如一行文字），便會發生錯誤。",
       "status": "machine-translated",
       "sourcePreview": "`Do` runs its function when the control is used: a click on a button, Enter in a single-line field, …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0019-text-01": {
       "sourceHash": "0a0b9a7198bb0ec8b0aa9fa82c9f852281e80c9dfd52f03fed6135b7ddd578c6",
-      "targetHash": "1a1e83f10a9ed53c9a90ae350bb4e52c96d14826b5a740a7510d7d0a68258aef",
-      "machineHash": "1a1e83f10a9ed53c9a90ae350bb4e52c96d14826b5a740a7510d7d0a68258aef",
-      "machineText": "每個視窗都有一個佇列。動作會依發生順序逐一執行。耗時動作不會使視窗凍結，但排在它後面的動作必須等候。",
+      "targetHash": "ae34646fa5f5c71ac9c3d6adf8b4af8d44b5fcf0bcec35ebb966f1da13d7383e",
+      "machineHash": "ae34646fa5f5c71ac9c3d6adf8b4af8d44b5fcf0bcec35ebb966f1da13d7383e",
+      "machineText": "每個視窗都有一個佇列。動作會依發生順序逐一執行。耗時動作不會凍結視窗，但排在後面的動作必須等待。",
       "status": "machine-translated",
       "sourcePreview": "Each window has one queue. Actions run one at a time, in the order they happened. A slow one does no…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0020-text-01": {
       "sourceHash": "8379a66232242f643b5666c62c38d53cd32be280491475a7e7c3595d671a94f5",
-      "targetHash": "fc5023234e0525ac663e7451d38086f90167907d97e1353d7a4fa9eb939eb2c7",
-      "machineHash": "fc5023234e0525ac663e7451d38086f90167907d97e1353d7a4fa9eb939eb2c7",
-      "machineText": "動作執行超過10秒後，會顯示「仍在處理」快顯通知。動作仍會繼續執行。",
+      "targetHash": "a1deb1ba6eed6af40852f34e067b88268bc7f73be488a714e1a3599e75d34030",
+      "machineHash": "a1deb1ba6eed6af40852f34e067b88268bc7f73be488a714e1a3599e75d34030",
+      "machineText": "動作執行超過10秒後，會顯示「仍在處理」的快顯通知。動作仍會繼續執行。",
       "status": "machine-translated",
       "sourcePreview": "An action still running after 10 seconds shows a \"Still working\" toast. It carries on.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0021-text-01": {
       "sourceHash": "dbb4d72ab9c652bed7946fbfc6e59ce567042ca014a5403fd901ee66e1dd9a0f",
-      "targetHash": "0338b13c3a7516bd7498ee1c6bd4ace1f66234f0f454ca33d7bda69a0d45c006",
-      "machineHash": "0338b13c3a7516bd7498ee1c6bd4ace1f66234f0f454ca33d7bda69a0d45c006",
-      "machineText": "有256個動作正在等候時，新的動作會遭到拒絕。",
+      "targetHash": "e4b965e293cd12c1d247c88b79afb77ad192cd751cc22f40af8c155c1d05dde7",
+      "machineHash": "e4b965e293cd12c1d247c88b79afb77ad192cd751cc22f40af8c155c1d05dde7",
+      "machineText": "有256個動作正在等待時，新的動作會遭到拒絕。",
       "status": "machine-translated",
       "sourcePreview": "When 256 actions are waiting, new ones are refused.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0022-text-01": {
       "sourceHash": "1216908add7e3e7c7992175853155532bc74099de5b33f6a5f3df614a35b7283",
-      "targetHash": "e0734b8fdd6a07e2cd85db3b1904e8e9d826e46c0d96c23b175814533749cb9e",
-      "machineHash": "e0734b8fdd6a07e2cd85db3b1904e8e9d826e46c0d96c23b175814533749cb9e",
-      "machineText": "動作會在實際執行時讀取值，此時使用者可能已輸入其他內容。`DoWith`會取得按下按鈕當下的值：",
+      "targetHash": "7a7045a1ccd73c14fb69a11e33d19f52778385b44834cc53c2c9d13fa9a95f61",
+      "machineHash": "7a7045a1ccd73c14fb69a11e33d19f52778385b44834cc53c2c9d13fa9a95f61",
+      "machineText": "動作會在執行時讀取值，此時使用者可能已輸入其他內容。`DoWith`會取得按下按鈕當下的值：",
       "status": "machine-translated",
       "sourcePreview": "An action reads its values when it runs, which may be after the user has typed something else. `DoWi…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0023-heading-01": {
       "sourceHash": "f0312ab2d3acc9f520ef1b7ca73bcdd8930eb8c42fba46e27cbae337b79eb1f8",
-      "targetHash": "419daca81a0d6fa6bad83aff3089ae04172c13842687b9f9c609c040d59bba6b",
-      "machineHash": "419daca81a0d6fa6bad83aff3089ae04172c13842687b9f9c609c040d59bba6b",
-      "machineText": "返回 UI",
+      "targetHash": "d4c4f71aad42c06ccc88f36eaa14ffc1a20964694c3a6f6702470ad97b50f6e9",
+      "machineHash": "d4c4f71aad42c06ccc88f36eaa14ffc1a20964694c3a6f6702470ad97b50f6e9",
+      "machineText": "回到 UI",
       "status": "machine-translated",
       "sourcePreview": "Get back to the UI",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0024-text-01": {
       "sourceHash": "0b5c9b8f85660b5cfdcdf6a921e0ce0b0d48d95a49a8e1cafd98b3b4e51ebdcb",
-      "targetHash": "9bf64b3064cd0788e99a5adeeddd87c6f5a1142eefcf662193fda47e38a34df2",
-      "machineHash": "9bf64b3064cd0788e99a5adeeddd87c6f5a1142eefcf662193fda47e38a34df2",
-      "machineText": "若要從動作或任何 goroutine 變更畫面內容，請設定屬性。其餘工作會由繫結完成。",
+      "targetHash": "1594d9a5fcd8ea0c3f8cffba541123667cf0a333d317540bcd6c8ac386372b7b",
+      "machineHash": "1594d9a5fcd8ea0c3f8cffba541123667cf0a333d317540bcd6c8ac386372b7b",
+      "machineText": "若要從動作或任何 goroutine 變更畫面上的內容，請設定屬性。其餘工作會由繫結完成。",
       "status": "machine-translated",
       "sourcePreview": "To change what is on screen from an action, or from any goroutine, set a property. The bindings do t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0025-text-01": {
       "sourceHash": "7fe2191ddc060829e5ca27314ab3ee8b9cb9ae9aed1e2eec9aeeb1a0a12bd7b0",
-      "targetHash": "dcc34b2d60e0e23c4fe9a41da592798d18e95e519805aac5d82704ca7fd2be76",
-      "machineHash": "dcc34b2d60e0e23c4fe9a41da592798d18e95e519805aac5d82704ca7fd2be76",
-      "machineText": "若要進行屬性無法表達的操作（例如移動焦點），請使用`Post`。它會在 UI 執行緒上執行函式，而且可從任何 goroutine 呼叫：",
+      "targetHash": "49f1ec3d5fc74365006ed08be252435051269b5db7bba7db60f80b070430a9a2",
+      "machineHash": "49f1ec3d5fc74365006ed08be252435051269b5db7bba7db60f80b070430a9a2",
+      "machineText": "若要執行屬性無法表達的操作（例如移動焦點），請使用`Post`。它會在 UI 執行緒上執行函式，而且可從任何 goroutine 呼叫：",
       "status": "machine-translated",
       "sourcePreview": "For something a property cannot express, such as moving focus, use `Post`. It runs a function on the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0026-text-01": {
       "sourceHash": "8e054bbebd3614dc4385819b8b32be0f150b0e4a30e807c94c5c2112e6d6a520",
@@ -304,7 +316,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0027-heading-01": {
       "sourceHash": "34d536a10c6973daf1f533743cd3ba46bfc36fcf1f9f1c40062afb222b77b5cf",
@@ -316,31 +328,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0028-text-01": {
       "sourceHash": "df6ea960d81d6af29360bcde379ae2d397d6b1f5d703aabbad9ca4e83431e11f",
-      "targetHash": "4a2f43826c678d99e504a40999309335fe4e8d2c1d3c1d9876012f8dcc7b268f",
-      "machineHash": "4a2f43826c678d99e504a40999309335fe4e8d2c1d3c1d9876012f8dcc7b268f",
-      "machineText": "`ui`是視窗的`*fluidui.UI`。`window.WithView`會在視窗顯示前將它交給你：",
+      "targetHash": "02708299db55d66542e902980d74113c69e94010a2b0cf40f24f7c070ffcc0a8",
+      "machineHash": "02708299db55d66542e902980d74113c69e94010a2b0cf40f24f7c070ffcc0a8",
+      "machineText": "`ui`是視窗的`*fluidui.UI`。`window.WithView`會在視窗顯示前將它交給您：",
       "status": "machine-translated",
       "sourcePreview": "`ui` is the window's `*fluidui.UI`. `window.WithView` hands it to you before the window shows:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0029-text-01": {
       "sourceHash": "eaab5ac4c0af54b12a3b5f5baf2e5659f62329a0d60e457aba38da5d563c1a54",
-      "targetHash": "c389d1fff3d2069302a58420327da83ca3da866080e85ecfca98618567431c81",
-      "machineHash": "c389d1fff3d2069302a58420327da83ca3da866080e85ecfca98618567431c81",
-      "machineText": "每個視窗都有自己的實例，因此請為每個視窗使用各自的變數。",
+      "targetHash": "1321fd7d48cca191fb0e84f0bdd869a19ae411c8ab6798e912b58b4999df3007",
+      "machineHash": "1321fd7d48cca191fb0e84f0bdd869a19ae411c8ab6798e912b58b4999df3007",
+      "machineText": "每個視窗都有自己的執行個體，因此請為每個視窗使用各自的變數。",
       "status": "machine-translated",
       "sourcePreview": "Each window has its own, so give each window its own variable.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0030-heading-01": {
       "sourceHash": "cb702378f31507efa79a2a2c6046050bc9f578f149c88e3c0a3d9532ab4b5300",
@@ -352,67 +364,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0031-text-01": {
       "sourceHash": "9216b41be900e2db5b3ecf308dba8b34aa53a0e5def95c27e345625b0d3bc663",
-      "targetHash": "6aec26b6cd153079e4d39b24835f635d774f76c9c392324b68ee416db00e6805",
-      "machineHash": "6aec26b6cd153079e4d39b24835f635d774f76c9c392324b68ee416db00e6805",
-      "machineText": "從動作傳回錯誤時，使用者會看到標題為「操作失敗」的快顯通知，其中包含錯誤文字。後續動作仍會執行。動作發生 panic 時，也會以相同方式回報。",
+      "targetHash": "9ab6fc07af53da3963486b257e9389527894af6076b176fb4f0f196c06f940dc",
+      "machineHash": "9ab6fc07af53da3963486b257e9389527894af6076b176fb4f0f196c06f940dc",
+      "machineText": "從動作傳回錯誤時，使用者會看到標題為「操作失敗」且包含錯誤文字的快顯通知。後續動作仍會執行。動作引發 panic 時也會以相同方式回報。",
       "status": "machine-translated",
       "sourcePreview": "Return an error from an action, and the user sees a toast titled \"That did not work\" with the error'…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0032-text-01": {
       "sourceHash": "8796adc9d41abb011f967523fe035631409fbdebdd878e949c0198966440e498",
-      "targetHash": "b1ec2847f95a87275a890910493075ac246a4d299ae7e41a0f13a22505d8707a",
-      "machineHash": "b1ec2847f95a87275a890910493075ac246a4d299ae7e41a0f13a22505d8707a",
-      "machineText": "若要自行處理失敗，請設定`OnActionError`；若已通知使用者，請傳回`true`。若要保留快顯通知，請傳回`false`。請在視窗顯示前完成設定：",
+      "targetHash": "ac2f9fd21e25df728185630d108017ba7bd8b09478c32f9db41b1f7ac2770a0e",
+      "machineHash": "ac2f9fd21e25df728185630d108017ba7bd8b09478c32f9db41b1f7ac2770a0e",
+      "machineText": "若要自行處理失敗，請設定`OnActionError`；已通知使用者時傳回`true`，若要保留快顯通知則傳回`false`。請在視窗顯示前設定：",
       "status": "machine-translated",
       "sourcePreview": "To handle failures yourself, set `OnActionError`, and return `true` to say you have told the user. R…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0033-text-01": {
       "sourceHash": "89ed3929ab871dfc9aa8ae30f6f117f094a49b864cd179a4560ab89a12f00a24",
-      "targetHash": "50216ab9b5c0d28f1f715156421a343b7b5dd27bc7f92cf3b1a631ec48c11839",
-      "machineHash": "50216ab9b5c0d28f1f715156421a343b7b5dd27bc7f92cf3b1a631ec48c11839",
-      "machineText": "它可能在任何 goroutine 上執行，因此只能在其中設定屬性或使用`Post`。它也會接收10秒的回報；`errors.Is(failure, fluidui.ErrActionStalled)`會指出回報的類型。",
+      "targetHash": "b0a80a7482849e48b83baf882aaa5e3c9b9bf3e5b98470c8d3781dfe84a16c58",
+      "machineHash": "b0a80a7482849e48b83baf882aaa5e3c9b9bf3e5b98470c8d3781dfe84a16c58",
+      "machineText": "它可能在任何 goroutine 上執行，因此其中只能設定屬性或使用`Post`。它也會收到10秒後的回報；`errors.Is(failure, fluidui.ErrActionStalled)`會指出是哪一種回報。",
       "status": "machine-translated",
       "sourcePreview": "It can run on any goroutine, so only set properties or `Post` in it. It also hears the 10-second rep…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0034-text-01": {
       "sourceHash": "49ae84e13dff9b5f2146baf262fc50247ac6a487f233157f5722642f008e4da7",
-      "targetHash": "82a4da11b3da1a2d6dfe23e1aa4f9ef95252b8965263d9b213815b1f0f9a3f99",
-      "machineHash": "82a4da11b3da1a2d6dfe23e1aa4f9ef95252b8965263d9b213815b1f0f9a3f99",
-      "machineText": "像`OnClick`這樣的處理常式不會傳回任何值。請透過屬性顯示其失敗。",
+      "targetHash": "c7f08f5877d2a57772d5385ad69157f806f5d51e6c1760327c104f6d64c8e790",
+      "machineHash": "c7f08f5877d2a57772d5385ad69157f806f5d51e6c1760327c104f6d64c8e790",
+      "machineText": "像`OnClick`這樣的處理常式不會傳回任何內容。請透過屬性顯示其失敗。",
       "status": "machine-translated",
       "sourcePreview": "Handlers such as `OnClick` return nothing. Show their failures with a property.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0035-text-01": {
       "sourceHash": "36dfc4662ac72546e076829f0158d88db2e42493abfb2e7eac80810a28000f36",
-      "targetHash": "b6d1cbd96c355c0489f471f5df928066c13c4657a0f59eecd14d537a5c7dc116",
-      "machineHash": "b6d1cbd96c355c0489f471f5df928066c13c4657a0f59eecd14d537a5c7dc116",
-      "machineText": "非動作的工作（例如您自行啟動的 goroutine）也能以相同方式透過 `ReportError` 回報錯誤；從任何 goroutine 呼叫它都很安全。`ui` 是視窗的 UI，來源請參閱[從程式碼存取視窗](#reach-the-window-from-your-code)：",
+      "targetHash": "e0a5fb89d17263751335cb28d973e4523f020e80135d663c9b59bc384aab0795",
+      "machineHash": "e0a5fb89d17263751335cb28d973e4523f020e80135d663c9b59bc384aab0795",
+      "machineText": "不是動作的工作（例如您自行建立的 goroutine）也能以相同方式使用`ReportError`回報錯誤；從任何 goroutine 呼叫它都很安全。`ui`是視窗的 UI，取得方式請參閱[從程式碼存取視窗](#reach-the-window-from-your-code)：",
       "status": "machine-translated",
       "sourcePreview": "Work that is not an action, such as a goroutine of your own, can report its errors the same way with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:28:51Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0036-heading-01": {
       "sourceHash": "e9bef0b0f3c25e6eaf3a754817a8b4f62e1c8473cb2be3e190975926dbf72d6f",
@@ -424,93 +436,129 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0037-text-01": {
       "sourceHash": "ad4166d6ce6bd5b97a49914b04f5338e0772457ae802f1cf378caec083151ded",
-      "targetHash": "ac1183e6127ed0b79252d63dfc68c41a6d9d4677b4a63bab773594869f8abd51",
-      "machineHash": "ac1183e6127ed0b79252d63dfc68c41a6d9d4677b4a63bab773594869f8abd51",
-      "machineText": "若要讓快速鍵執行自己的程式碼，請將`KeyBindings`加入視窗選項：",
+      "targetHash": "7b9dc3a316ecda223ad9b4131262d884cb403fdd16d3ff7b699b0ffcad4ac833",
+      "machineHash": "7b9dc3a316ecda223ad9b4131262d884cb403fdd16d3ff7b699b0ffcad4ac833",
+      "machineText": "若要讓快速鍵執行您自己的程式碼，請將`KeyBindings`加入視窗選項：",
       "status": "machine-translated",
       "sourcePreview": "For a shortcut that runs your own code, add `KeyBindings` to the window's options:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0038-text-01": {
       "sourceHash": "a52b62d4529393f0eb0acd44800dfc0c928b5dd7a0fed0c6207c313763afe670",
-      "targetHash": "ecf13b8bcc367d811ea445057799873cead6db2305028f53bee7a74ca8386972",
-      "machineHash": "ecf13b8bcc367d811ea445057799873cead6db2305028f53bee7a74ca8386972",
-      "machineText": "按鍵繫結會在自己的 goroutine 上執行，而非 UI 執行緒。`Enqueue`會將工作放入與`Do`相同的佇列，且必須從 UI 執行緒呼叫，因此需要`Post`。`app.KeyBinding`和選單快速鍵也同樣有效。若正在欄位中輸入按鍵，則會交由該欄位處理。",
+      "targetHash": "91effdcee29964d1e480b8be71775c68d36effe53c266effe4c7f190ac0651f8",
+      "machineHash": "91effdcee29964d1e480b8be71775c68d36effe53c266effe4c7f190ac0651f8",
+      "machineText": "按鍵繫結會在自己的 goroutine 上執行，而非 UI 執行緒。`Enqueue`會將工作放入與`Do`相同的佇列，且必須從 UI 執行緒呼叫，因此需要使用`Post`。`app.KeyBinding`和選單快速鍵也可使用。若正在欄位中輸入按鍵，則會交由該欄位處理。",
       "status": "machine-translated",
       "sourcePreview": "A key binding runs on its own goroutine, not on the UI thread. `Enqueue` puts work on the same queue…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0039-text-01": {
       "sourceHash": "1035ed5fb6f55fdcfa0ac665a5125a0f4aab8fa5aef0d5d0cae3fa3871ef5369",
-      "targetHash": "10e9dbdfd6919ab0ba3bb9d064fab745b05ea48cf0a28d9c76650eee502e1f4a",
-      "machineHash": "10e9dbdfd6919ab0ba3bb9d064fab745b05ea48cf0a28d9c76650eee502e1f4a",
-      "machineText": "`UI.OnKey`會在 UI 執行緒上、視窗的按鍵繫結之前接收按鍵。處理完按鍵後，請傳回`true`。請在`window.WithView`中設定它：",
+      "targetHash": "5b5c79a5f5453265a392df75d519c915b7399ccba1575a77447a840981cbc13d",
+      "machineHash": "5b5c79a5f5453265a392df75d519c915b7399ccba1575a77447a840981cbc13d",
+      "machineText": "`UI.OnKey`會在 UI 執行緒上先於視窗的按鍵繫結收到按鍵。處理完按鍵後，請傳回`true`。請在`window.WithView`中設定：",
       "status": "machine-translated",
       "sourcePreview": "`UI.OnKey` sees keys on the UI thread, before the window's key bindings. Return `true` when you have…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0040-text-01": {
       "sourceHash": "b11fc1b77a3ccc7d31a1252417c29d966f281cd9d9486529a47682c8896e1721",
-      "targetHash": "89eda2e193a36d76269382cb26c89313e804b375d82d81a6891d497b49be128b",
-      "machineHash": "89eda2e193a36d76269382cb26c89313e804b375d82d81a6891d497b49be128b",
-      "machineText": "開啟的選單或對話方塊會優先接收按鍵，能處理該按鍵且具有焦點的小工具也是如此。若針對 Enter 或 Backspace 等按鍵傳回`true`，就會讓具有焦點的欄位無法接收該按鍵。",
+      "targetHash": "a5d7b40cc7ded5f4e0ad027bc3ef5b394cc1b95d6d680da667f98c399ffbcba5",
+      "machineHash": "a5d7b40cc7ded5f4e0ad027bc3ef5b394cc1b95d6d680da667f98c399ffbcba5",
+      "machineText": "已開啟的選單或對話方塊會先收到按鍵，能處理該按鍵且具有焦點的小工具也是如此。對 Enter 或 Backspace 等按鍵傳回`true`，會使具有焦點的欄位無法收到該按鍵。",
       "status": "machine-translated",
       "sourcePreview": "An open menu or dialog gets the key first, and so does a focused widget that handles it. Returning `…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "b0041-heading-01": {
+      "sourceHash": "b8f4affe6bbf33cbf26a93ee088347db8e255e9dd3c1f04bc6c968c2a37aa563",
+      "targetHash": "d4d560622e2b57f7b89dd14fecdddc7a9aff0a774bbfc15a4579916fe0fe3d29",
+      "machineHash": "d4d560622e2b57f7b89dd14fecdddc7a9aff0a774bbfc15a4579916fe0fe3d29",
+      "machineText": "Wails 事件",
+      "status": "machine-translated",
+      "sourcePreview": "Wails events",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:55Z"
+    },
+    "b0042-text-01": {
+      "sourceHash": "bf1d404db7c9084c87a56e547e086aefe676021bf31d4f1b1871036e18f62b63",
+      "targetHash": "4c5db001c174745e88b69b7c038293085eaa6481a6c1dfb0e108b3e071e436ca",
+      "machineHash": "4c5db001c174745e88b69b7c038293085eaa6481a6c1dfb0e108b3e071e436ca",
+      "machineText": "FluidUI 視窗不需要透過事件變更顯示內容，使用屬性即可。Wails 事件仍可用於處理視窗之外發生的事情，就像任何 Wails 應用程式一樣。`app.Event.On`會接收來自服務、其他視窗或網頁的自訂事件，而`OnWindowEvent`會接收視窗本身的事件，例如取得焦點：",
+      "status": "machine-translated",
+      "sourcePreview": "A FluidUI window does not need events to change what it shows: a property does that. Wails events ar…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:55Z"
+    },
+    "b0043-text-01": {
+      "sourceHash": "3b7ec92c3afb36186c6e89f2a29da79b3b8d838305caf40dd94456a1e16de0f2",
+      "targetHash": "a3ec9287b03e2fb93ba19c5186ad8eb7460e97dc650e32670f3b9d817fb15234",
+      "machineHash": "a3ec9287b03e2fb93ba19c5186ad8eb7460e97dc650e32670f3b9d817fb15234",
+      "machineText": "回呼會在自己的 goroutine 上執行，而非 UI 執行緒，因此請像這裡一樣在其中設定屬性，或使用`Post`。若要通知其他接收者，請從動作或處理常式呼叫`app.Event.Emit(\"name\", data)`。同一應用程式中的 Web 視窗也會收到事件：請參閱[並用 Web 與 FluidUI 視窗](/experimental/fluidui/windows/#web-and-fluidui-windows-together)。",
+      "status": "machine-translated",
+      "sourcePreview": "A callback runs on a goroutine of its own, not the UI thread, so set a property in it, as here, or u…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T13:45:55Z"
+    },
+    "b0044-heading-01": {
       "sourceHash": "0c5862bd2c55d9917f756ec78061a4e13105a939b804f2854b846ab2edd8d79a",
-      "targetHash": "2bd0dd01dfd68e7183cee2555037500bf3cdb82980dac26bdb939a5c61398e75",
-      "machineHash": "2bd0dd01dfd68e7183cee2555037500bf3cdb82980dac26bdb939a5c61398e75",
-      "machineText": "長時間工作、進度與取消",
+      "targetHash": "38ed55aaf9610ad936a35de4a32db8f5eb2f1042760576619de03a5edd4d4558",
+      "machineHash": "38ed55aaf9610ad936a35de4a32db8f5eb2f1042760576619de03a5edd4d4558",
+      "machineText": "耗時工作、進度與取消",
       "status": "machine-translated",
       "sourcePreview": "Long work, progress and cancel",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0042-text-01": {
+    "b0045-text-01": {
       "sourceHash": "279edfa85372bdccc3a867ad75971356bc938ee0fa0c500b70a5ecafe390a2fe",
-      "targetHash": "b93fd769ad47c7bdb8bd7b9c843d662e7c6c18b77ed4b0e33d6692219d77893a",
-      "machineHash": "b93fd769ad47c7bdb8bd7b9c843d662e7c6c18b77ed4b0e33d6692219d77893a",
-      "machineText": "`fluidui.Job` 會將耗時工作當作可取消的動作執行，並顯示其進度。`job.Run` 會為 `Do` 建立動作。您的工作會取得一個 `context.Context`；`job.Cancel` 會將其結束，另有一個函式可設定 `job.Progress`，範圍從 0 到 1。執行期間，`job.Running` 為 true。請繫結兩者。",
+      "targetHash": "e55d1d815db0e55b36dda260b6323907f2ec278b327b0164c005ca145d082d14",
+      "machineHash": "e55d1d815db0e55b36dda260b6323907f2ec278b327b0164c005ca145d082d14",
+      "machineText": "`fluidui.Job`會將耗時工作當作可取消的動作執行，並顯示完成進度。`job.Run`會建立供`Do`使用的動作。您的工作會取得一個由`job.Cancel`結束的`context.Context`，以及一個用來設定`job.Progress`的函式，其值範圍為0到1。執行期間`job.Running`為 true。請繫結這兩者。",
       "status": "machine-translated",
       "sourcePreview": "A `fluidui.Job` runs long work as an action that can be cancelled and shows how far it is. `job.Run`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:00Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0043-text-01": {
+    "b0046-text-01": {
       "sourceHash": "b38b0133d2accf9c34466b8e074dff0d47e685d9406236033588a91aff0fd23a",
-      "targetHash": "e5125b319953f2e051c3bcf119c6a4a4bcd35367d380831b02f1bca71d8c6f9f",
-      "machineHash": "e5125b319953f2e051c3bcf119c6a4a4bcd35367d380831b02f1bca71d8c6f9f",
-      "machineText": "取消按鈕必須使用 `OnClick`。如果使用動作，它會在佇列中等待排在前方、原本應由它停止的工作。工作因取消而停止時，若回傳 context 的錯誤，就不算失敗，因此不會顯示快顯通知。",
+      "targetHash": "56523db8afae18cecdc98e5731fe85e6694264095d5faac0835fb69b5760d235",
+      "machineHash": "56523db8afae18cecdc98e5731fe85e6694264095d5faac0835fb69b5760d235",
+      "machineText": "取消按鈕必須使用`OnClick`。若使用動作，它會排在原本要停止的工作後方等待。工作若因取消而停止並傳回 context 的錯誤，不算失敗，因此不會顯示快顯通知。",
       "status": "machine-translated",
       "sourcePreview": "The button that cancels must use `OnClick`. An action would wait in the queue behind the work it is …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:00Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0044-text-01": {
+    "b0047-text-01": {
       "sourceHash": "28c41c26ab207aade82a416962f52fda4c538df1e9a8985c2772a48b759f3062",
       "targetHash": "6b1b8ee9ec6f746cbbf38c1633b0357fcade8084c79b24e37f17b985073a5ab5",
       "machineHash": "6b1b8ee9ec6f746cbbf38c1633b0357fcade8084c79b24e37f17b985073a5ab5",
@@ -520,9 +568,9 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0045-text-01": {
+    "b0048-text-01": {
       "sourceHash": "4798d0658ad5d7a5cb03d9205d5809661d06861b81b6364aa1e027c57b8a4cc7",
       "targetHash": "7a57f0af7cb087edc6504bba009c0a6ebe4ceaf57c5a215075c3c5edf0214d57",
       "machineHash": "7a57f0af7cb087edc6504bba009c0a6ebe4ceaf57c5a215075c3c5edf0214d57",
@@ -532,69 +580,69 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:00Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0046-text-01": {
+    "b0049-text-01": {
       "sourceHash": "a28858c838e28f1c0fe771b51cd5ac80db21839a5dd7d0bb419b2de95008a2e6",
-      "targetHash": "c16ce933363eb8074af0ff2e3ff0facdd01ba834f8473ce927d2cbc18509ed51",
-      "machineHash": "c16ce933363eb8074af0ff2e3ff0facdd01ba834f8473ce927d2cbc18509ed51",
-      "machineText": "執行期間，`job.Running` 會啟用 **取消**，而 `idle` 會停用 **匯出**。",
+      "targetHash": "b17e56b675ecdc60579fd4bf50e93ac60b5d3dbf5862e13cea6b40e965197f9b",
+      "machineHash": "b17e56b675ecdc60579fd4bf50e93ac60b5d3dbf5862e13cea6b40e965197f9b",
+      "machineText": "執行期間，`job.Running`會啟用**取消**，而`idle`會停用**匯出**。",
       "status": "machine-translated",
       "sourcePreview": "`job.Running` enables **Cancel** while it runs, and `idle` disables **Export**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:00Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0047-text-01": {
+    "b0050-text-01": {
       "sourceHash": "cf66a0e80e9270608b950a34ce1b858a819533dced7b23e7c855d94d9b9f20e9",
-      "targetHash": "225ad8b852595cf2c71ee0ba161b51bdff94988ad048a9ddd27224494884f153",
-      "machineHash": "225ad8b852595cf2c71ee0ba161b51bdff94988ad048a9ddd27224494884f153",
-      "machineText": "工作會使用 `select` 等待，因此可立即偵測到取消，而不是等到下一個步驟之後。",
+      "targetHash": "18b305bf7739ee9a1fba59a85122da23f368c2137d09d85b2af0cacade4c6105",
+      "machineHash": "18b305bf7739ee9a1fba59a85122da23f368c2137d09d85b2af0cacade4c6105",
+      "machineText": "工作會使用`select`等待，因此能立即察覺取消，而不必等到下一個步驟之後。",
       "status": "machine-translated",
       "sourcePreview": "The work waits with `select`, so it sees a cancel at once rather than after the next step.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:00Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0048-text-01": {
+    "b0051-text-01": {
       "sourceHash": "27b5f7374898df810dd601006e832083fdb2ce1b85f378c751aadf2ee76d258c",
-      "targetHash": "8501e280c8ae6355663bb1784b2cd9c2b9a82cbb88bf51a1e1d45376d888ff48",
-      "machineHash": "8501e280c8ae6355663bb1784b2cd9c2b9a82cbb88bf51a1e1d45376d888ff48",
-      "machineText": "回傳的錯誤會顯示為快顯通知；取消則不會。",
+      "targetHash": "d1ed77d48d057db8b4ce430e7c5f4ac6317a6bf084b3856a2746d3847689dd92",
+      "machineHash": "d1ed77d48d057db8b4ce430e7c5f4ac6317a6bf084b3856a2746d3847689dd92",
+      "machineText": "傳回的錯誤會成為快顯通知。取消則不會。",
       "status": "machine-translated",
       "sourcePreview": "The returned error becomes a toast. A cancel does not.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:00Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0049-text-01": {
+    "b0052-text-01": {
       "sourceHash": "8a272105ca3ffb1ab8e13a879dc812926748de5e7bf6cc5f30420f75a60b09fa",
-      "targetHash": "d08712d5912f611937143bf742c34016ca5f65a66694fded971b3ea28ca864c1",
-      "machineHash": "d08712d5912f611937143bf742c34016ca5f65a66694fded971b3ea28ca864c1",
-      "machineText": "工作是動作，因此執行期間，視窗後續的動作都會等待；十秒後會顯示「仍在處理」的快顯通知來說明狀況。因此，`idle` 會停用**匯出**：再次按下會在佇列中等待，並在第一次匯出完成後再次匯出。關閉視窗不會取消這項工作；如果視窗關閉時應停止工作，請呼叫 `job.Cancel`。",
+      "targetHash": "bb56fa7704d69258121d3cc0b3d92c5369fbd1508055e19373d4df9ba15075f6",
+      "machineHash": "bb56fa7704d69258121d3cc0b3d92c5369fbd1508055e19373d4df9ba15075f6",
+      "machineText": "作業是一個動作，因此執行期間，視窗的後續動作必須等待；十秒後還會顯示「仍在處理」的快顯通知。這就是`idle`會停用**匯出**的原因：若再次按下，第二個動作會在佇列中等待，並於第一個完成後再次匯出。關閉視窗不會取消工作；若工作應該停止，請在視窗關閉時呼叫`job.Cancel`。",
       "status": "machine-translated",
       "sourcePreview": "A job is an action, so the window's later actions wait while it runs, and after ten seconds a \"Still…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:28:51Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0050-text-01": {
+    "b0053-text-01": {
       "sourceHash": "fd523137f5cd8ec90a5e88992b1d54adf71be3f790e86584690ed51dc61ecdc3",
-      "targetHash": "5f1d637f7c3afa2269e941bd556186f25dd85b36b29b839546cde1c45ee59515",
-      "machineHash": "5f1d637f7c3afa2269e941bd556186f25dd85b36b29b839546cde1c45ee59515",
-      "machineText": "不應延誤其他動作的工作，可以放在您自行建立、從 `OnClick` 啟動的 goroutine 中。請如上所述，使用 `ReportError` 回報其錯誤。",
+      "targetHash": "4621ac828ad223ec569fcd15688780a8f3b7eb5bf0650aea06d144fd5ae0f1fe",
+      "machineHash": "4621ac828ad223ec569fcd15688780a8f3b7eb5bf0650aea06d144fd5ae0f1fe",
+      "machineText": "不應阻擋其他動作的工作，可以放入您自己的 goroutine，並從`OnClick`啟動。如上所述，請使用`ReportError`回報其錯誤。",
       "status": "machine-translated",
       "sourcePreview": "Work that should not hold up other actions can go in a goroutine of your own, started from `OnClick`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T13:14:00Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
-    "b0051-text-01": {
+    "b0054-text-01": {
       "sourceHash": "f2cf752867f78c2c2468bd577a62f571c76b17cb4d67f63bb4f8e5f3b2e4df0b",
       "targetHash": "7ecf17a009edd0091fd64bb5349e562196f7ecca5767d83d169812a9e8a959f7",
       "machineHash": "7ecf17a009edd0091fd64bb5349e562196f7ecca5767d83d169812a9e8a959f7",
@@ -604,19 +652,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "fm-description": {
       "sourceHash": "0d32b466013fa15611893b9835648cfdc10369e32910d21f2ec6a5f38c14d219",
-      "targetHash": "3b5dcb8b2e92d2afde58adbcb0c25f89461c459346941f66e7a97f1e7664c3fb",
-      "machineHash": "3b5dcb8b2e92d2afde58adbcb0c25f89461c459346941f66e7a97f1e7664c3fb",
-      "machineText": "回應點擊、變更與按鍵，在 UI 執行緒之外執行耗時工作，並回報錯誤。",
+      "targetHash": "67125aa72edb99dd33207693989654c63bbbbb39b17d8b45ce855ce87d8b1ebb",
+      "machineHash": "67125aa72edb99dd33207693989654c63bbbbb39b17d8b45ce855ce87d8b1ebb",
+      "machineText": "回應點擊、變更和按鍵，在 UI 執行緒之外執行耗時工作，並回報錯誤。",
       "status": "machine-translated",
       "sourcePreview": "Respond to clicks, changes and keys, run slow work off the UI thread, and report errors.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     },
     "fm-title": {
       "sourceHash": "197b737059c2c644e686308cb29043b4f73d703a99ad9fe0d916814c8eb5a2be",
@@ -628,7 +676,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:21:53Z"
+      "updatedAt": "2026-12-22T13:45:55Z"
     }
   }
 }

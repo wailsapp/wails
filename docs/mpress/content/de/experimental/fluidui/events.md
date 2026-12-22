@@ -9,10 +9,10 @@ Es gibt zwei Möglichkeiten, auf den Benutzer zu reagieren. Ein Handler wie `OnC
 
 | | Ausführung in | Verwendung für |
 | --- | --- | --- |
-| `OnClick`, `OnChange`, `OnCommit` | UI-Thread | schnelle Änderungen: eine Eigenschaft setzen, etwas öffnen |
-| `Do`, `DoWith` | Aktionswarteschlange des Fensters | Arbeit, die blockieren kann: eine Datei speichern, einen Dienst aufrufen |
+| `OnClick`, `OnChange`, `OnCommit` | dem UI-Thread | schnelle Änderungen: eine Eigenschaft setzen, etwas öffnen |
+| `Do`, `DoWith` | der Aktionswarteschlange des Fensters | Arbeit, die blockieren kann: eine Datei speichern, einen Dienst aufrufen |
 
-Der UI-Thread zeichnet das Fenster und verarbeitet Eingaben. Ein blockierender Handler lässt es einfrieren.
+Der UI-Thread zeichnet das Fenster und verarbeitet Eingaben. Ein blockierender Handler lässt das Fenster einfrieren.
 
 ## Handler
 
@@ -24,12 +24,12 @@ fluidui.Input().OnCommit(func(text string) { log.Println("Enter:", text) })
 fluidui.Checkbox().OnChange(func(on bool) { log.Println("ticked:", on) })
 ```
 
-- `OnClick` akzeptiert eine `func()`.
-- `OnChange` wird bei jeder Änderung eines Werts ausgeführt. Passend zum Steuerelement akzeptiert es eine `func(string)`, `func(bool)` oder `func(float64)`. Tabs akzeptieren eine `func(string)` und ein Akkordeon eine `func([]string)`. Eine Funktion eines anderen Typs löst bei den meisten Steuerelementen eine Panic aus.
-- `OnCommit` wird ausgeführt, wenn die Bearbeitung endet: bei Eingabe in einem einzeiligen Feld oder beim Loslassen eines Schiebereglers.
-- Einige Elemente haben eigene Handler, etwa `OnScroll`, `OnOpenChange` und `OnFileDrop`. Eine Liste hat `OnRow`. `OnFileDrop` und `OnRow` werden in der Aktionswarteschlange ausgeführt.
+- `OnClick` akzeptiert einen `func()`.
+- `OnChange` wird bei jeder Wertänderung ausgeführt. Passend zum Steuerelement akzeptiert es einen `func(string)`, `func(bool)` oder `func(float64)`. Tabs akzeptieren einen `func(string)` und ein Akkordeon einen `func([]string)`. Eine Funktion eines anderen Typs verursacht bei den meisten Steuerelementen eine Panic.
+- `OnCommit` wird ausgeführt, wenn die Bearbeitung endet: beim Drücken der Eingabetaste in einem einzeiligen Feld oder beim Loslassen eines Schiebereglers.
+- Einige Elemente haben eigene Handler, beispielsweise `OnScroll`, `OnOpenChange` und `OnFileDrop`. Eine Liste hat `OnRow`. `OnFileDrop` und `OnRow` werden in der Aktionswarteschlange ausgeführt.
 
-Ein Handler wird ausgeführt, **bevor** Bindungen den neuen Wert schreiben. Verwende in `OnChange` das Argument. Eine an dasselbe Steuerelement gebundene Eigenschaft enthält noch den alten Wert. Eine Aktion wird nach dem Schreiben ausgeführt und liest daher den neuen Wert.
+Ein Handler wird ausgeführt, **bevor** Bindungen den neuen Wert schreiben. Verwende in `OnChange` das Argument. Eine an dasselbe Steuerelement gebundene Eigenschaft enthält noch den alten Wert. Eine Aktion wird nach dem Schreibvorgang ausgeführt und liest daher den neuen Wert.
 
 ## Aktionen
 
@@ -39,13 +39,13 @@ fluidui.Button("Save").Do(func() error {
 })
 ```
 
-`Do` führt seine Funktion aus, wenn das Steuerelement verwendet wird: beim Klicken auf eine Schaltfläche, bei Eingabe in einem einzeiligen Feld, beim Loslassen eines Schiebereglers oder bei einer Änderung eines Kontrollkästchens, Schalters, Auswahlfelds und Ähnlichem. Ein Element ohne mögliche Aktion, etwa eine Textzeile, verursacht einen Fehler.
+`Do` führt seine Funktion aus, wenn das Steuerelement verwendet wird: bei einem Klick auf eine Schaltfläche, beim Drücken der Eingabetaste in einem einzeiligen Feld, beim Loslassen eines Schiebereglers oder bei einer Änderung an einem Kontrollkästchen, Schalter, Auswahlfeld oder Ähnlichem. Ein Element ohne ausführbare Aktion, beispielsweise eine Textzeile, verursacht einen Fehler.
 
-- Jedes Fenster hat eine Warteschlange. Aktionen werden einzeln in der Reihenfolge ausgeführt, in der sie ausgelöst wurden. Eine langsame Aktion lässt das Fenster nicht einfrieren, aber nachfolgende Aktionen müssen warten.
-- Wenn eine Aktion nach 10 Sekunden noch läuft, erscheint eine Toast-Benachrichtigung mit dem Titel „Wird noch bearbeitet“. Die Aktion wird fortgesetzt.
+- Jedes Fenster hat eine Warteschlange. Aktionen werden nacheinander in der Reihenfolge ihres Auftretens ausgeführt. Eine langsame Aktion lässt das Fenster nicht einfrieren, aber die nachfolgenden Aktionen müssen warten.
+- Bei einer Aktion, die nach 10 Sekunden noch läuft, wird eine Toastmeldung mit dem Titel „Wird noch ausgeführt“ angezeigt. Die Aktion wird fortgesetzt.
 - Wenn 256 Aktionen warten, werden neue abgelehnt.
 
-Eine Aktion liest ihre Werte erst bei ihrer Ausführung. Bis dahin kann der Benutzer bereits etwas anderes eingegeben haben. `DoWith` übernimmt den Wert so, wie er beim Drücken der Schaltfläche war:
+Eine Aktion liest ihre Werte erst bei ihrer Ausführung. Zu diesem Zeitpunkt hat der Benutzer möglicherweise bereits etwas anderes eingegeben. `DoWith` übernimmt den Wert, den er beim Drücken der Schaltfläche hatte:
 
 ```go
 fluidui.Button("Save").DoWith(fluidui.With(title, func(text string) error {
@@ -53,21 +53,21 @@ fluidui.Button("Save").DoWith(fluidui.With(title, func(text string) error {
 }))
 ```
 
-## Zurück zur Benutzeroberfläche
+## Zurück zur UI
 
-Um aus einer Aktion oder einer beliebigen Goroutine heraus den Bildschirminhalt zu ändern, setze eine Eigenschaft. Die Bindungen erledigen den Rest.
+Um die Bildschirmanzeige aus einer Aktion oder einer beliebigen Goroutine heraus zu ändern, setze eine Eigenschaft. Die Bindungen erledigen den Rest.
 
-Verwende `Post` für Vorgänge, die sich nicht durch eine Eigenschaft ausdrücken lassen, etwa das Verschieben des Fokus. Es führt eine Funktion im UI-Thread aus und kann aus jeder Goroutine aufgerufen werden:
+Verwende `Post` für Vorgänge, die sich nicht durch eine Eigenschaft ausdrücken lassen, beispielsweise das Verschieben des Fokus. Es führt eine Funktion im UI-Thread aus und kann aus jeder Goroutine aufgerufen werden:
 
 ```go
 ui.Post(func() { _ = ui.Focus(nameField) })
 ```
 
-`Post` gibt `false` zurück, sobald das Fenster geschlossen wurde.
+`Post` gibt nach dem Schließen des Fensters `false` zurück.
 
 ### Aus deinem Code auf das Fenster zugreifen
 
-`ui` ist die `*fluidui.UI` des Fensters. `window.WithView` stellt sie dir bereit, bevor das Fenster angezeigt wird:
+`ui` ist das `*fluidui.UI` des Fensters. `window.WithView` übergibt es dir, bevor das Fenster angezeigt wird:
 
 ```go
 var ui *fluidui.UI
@@ -77,13 +77,13 @@ content := window.Content(form, window.WithView(func(v *window.View) {
 }))
 ```
 
-Jedes Fenster hat eine eigene. Verwende daher für jedes Fenster eine eigene Variable.
+Jedes Fenster hat ein eigenes. Verwende daher für jedes Fenster eine eigene Variable.
 
 ## Fehler
 
-Gib aus einer Aktion einen Fehler zurück. Der Benutzer sieht dann eine Toast-Benachrichtigung mit dem Titel „Das hat nicht funktioniert“ und dem Fehlertext. Spätere Aktionen werden weiterhin ausgeführt. Eine Aktion, die eine Panic auslöst, wird auf dieselbe Weise gemeldet.
+Gib aus einer Aktion einen Fehler zurück, damit der Benutzer eine Toastmeldung mit dem Titel „Das hat nicht funktioniert“ und dem Fehlertext sieht. Nachfolgende Aktionen werden weiterhin ausgeführt. Eine Aktion, die eine Panic auslöst, wird auf dieselbe Weise gemeldet.
 
-Um Fehler selbst zu behandeln, setze `OnActionError`. Gib `true` zurück, um anzugeben, dass du den Benutzer informiert hast. Gib `false` zurück, um die Toast-Benachrichtigung beizubehalten. Setze es, bevor das Fenster angezeigt wird:
+Um Fehler selbst zu behandeln, setze `OnActionError` und gib `true` zurück, um anzugeben, dass du den Benutzer informiert hast. Gib `false` zurück, um die Toastmeldung beizubehalten. Setze es, bevor das Fenster angezeigt wird:
 
 ```go
 window.Content(form, window.WithView(func(v *window.View) {
@@ -95,11 +95,11 @@ window.Content(form, window.WithView(func(v *window.View) {
 }))
 ```
 
-Es kann in jeder Goroutine ausgeführt werden. Setze darin daher nur Eigenschaften oder verwende `Post`. Es empfängt außerdem die Meldung nach 10 Sekunden: `errors.Is(failure, fluidui.ErrActionStalled)` zeigt dir, um welche Meldung es sich handelt.
+Es kann in jeder Goroutine ausgeführt werden. Setze darin daher nur Eigenschaften oder verwende `Post`. Es empfängt auch die Meldung nach 10 Sekunden: `errors.Is(failure, fluidui.ErrActionStalled)` gibt an, um welche Meldung es sich handelt.
 
 Handler wie `OnClick` geben nichts zurück. Zeige ihre Fehler über eine Eigenschaft an.
 
-Arbeit, die keine Aktion ist, etwa eine eigene Goroutine, kann ihre Fehler auf dieselbe Weise mit `ReportError` melden; dies ist aus jeder Goroutine sicher. `ui` ist die Benutzeroberfläche des Fensters aus [Fenster aus dem eigenen Code erreichen](#aus-deinem-code-auf-das-fenster-zugreifen):
+Arbeit, die keine Aktion ist, beispielsweise eine eigene Goroutine, kann ihre Fehler auf dieselbe Weise mit `ReportError` melden. Dies ist aus jeder Goroutine sicher. `ui` ist die UI des Fensters aus [Aus deinem Code auf das Fenster zugreifen](#aus-deinem-code-auf-das-fenster-zugreifen):
 
 ```go
 go func() {
@@ -109,9 +109,9 @@ go func() {
 }()
 ```
 
-## Tastenkürzel
+## Tastenkombinationen
 
-Füge für ein Tastenkürzel, das deinen eigenen Code ausführt, `KeyBindings` zu den Optionen des Fensters hinzu:
+Füge für eine Tastenkombination, die deinen eigenen Code ausführt, `KeyBindings` zu den Optionen des Fensters hinzu:
 
 ```go
 app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
@@ -127,9 +127,9 @@ app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 })
 ```
 
-Eine Tastenbindung wird in einer eigenen Goroutine und nicht im UI-Thread ausgeführt. `Enqueue` stellt Arbeit in dieselbe Warteschlange wie `Do` und muss im UI-Thread aufgerufen werden, daher `Post`. `app.KeyBinding` und Menü-Tastenkürzel funktionieren ebenfalls. Eine Taste, die gerade in ein Feld eingegeben wird, wird dem Feld überlassen.
+Eine Tastenbindung wird in einer eigenen Goroutine und nicht im UI-Thread ausgeführt. `Enqueue` stellt Arbeit in dieselbe Warteschlange wie `Do` und muss im UI-Thread aufgerufen werden, daher `Post`. `app.KeyBinding` und Menü-Tastenkürzel funktionieren ebenfalls. Eine Taste, die zur Eingabe in ein Feld verwendet wird, bleibt dem Feld überlassen.
 
-`UI.OnKey` verarbeitet Tasten im UI-Thread vor den Tastenbindungen des Fensters. Gib `true` zurück, wenn du eine Taste behandelt hast. Setze es in `window.WithView`:
+`UI.OnKey` erfasst Tasten im UI-Thread vor den Tastenbindungen des Fensters. Gib `true` zurück, wenn du eine Taste verarbeitet hast. Setze es in `window.WithView`:
 
 ```go
 v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
@@ -141,15 +141,37 @@ v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
 }
 ```
 
-Ein geöffnetes Menü oder Dialogfeld erhält die Taste zuerst, ebenso ein fokussiertes Widget, das sie verarbeitet. Wenn du für eine Taste wie Eingabe oder Rücktaste `true` zurückgibst, entziehst du sie dem fokussierten Feld.
+Ein geöffnetes Menü oder Dialogfeld erhält die Taste zuerst, ebenso ein fokussiertes Widget, das sie verarbeitet. Wenn für eine Taste wie die Eingabe- oder Rücktaste `true` zurückgegeben wird, erhält das fokussierte Feld sie nicht.
+
+## Wails-Ereignisse
+
+Ein FluidUI-Fenster benötigt keine Ereignisse, um seine Anzeige zu ändern: Das übernimmt eine Eigenschaft. Wails-Ereignisse stehen weiterhin für Vorgänge außerhalb des Fensters zur Verfügung, wie in jeder Wails-Anwendung. `app.Event.On` empfängt ein benutzerdefiniertes Ereignis von einem Dienst, einem anderen Fenster oder einer Webseite, und `OnWindowEvent` empfängt die eigenen Ereignisse eines Fensters, beispielsweise Fokusereignisse:
+
+```go
+status := fluidui.NewProperty("Waiting")
+
+app.Event.On("sync-finished", func(e *application.CustomEvent) {
+	status.Set("Synced")
+})
+
+w := app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+	Title:   "events",
+	Content: window.Content(func() fluidui.Element { return fluidui.Text("").BindText(status) }),
+})
+w.OnWindowEvent(events.Common.WindowFocus, func(*application.WindowEvent) {
+	status.Set("Focused")
+})
+```
+
+Ein Callback wird in einer eigenen Goroutine und nicht im UI-Thread ausgeführt. Setze darin daher wie hier eine Eigenschaft oder verwende `Post`. Um andere zu benachrichtigen, rufe `app.Event.Emit("name", data)` aus einer Aktion oder einem Handler auf. Auch ein Webfenster in derselben Anwendung empfängt das Ereignis: siehe [Web- und FluidUI-Fenster gemeinsam verwenden](/experimental/fluidui/windows/#web-and-fluidui-windows-together).
 
 ## Lange Vorgänge, Fortschritt und Abbruch
 
-Ein `fluidui.Job` führt länger dauernde Arbeit als abbrechbare Aktion aus und zeigt ihren Fortschritt an. `job.Run` erstellt die Aktion für `Do`. Ihre Arbeit erhält einen `context.Context`, dessen `job.Cancel` bei einem Abbruch beendet wird, sowie eine Funktion, die `job.Progress` auf einen Wert zwischen 0 und 1 setzt. Während der Ausführung ist `job.Running` wahr. Binden Sie beide.
+Ein `fluidui.Job` führt einen langen Vorgang als abbrechbare Aktion aus und zeigt dessen Fortschritt an. `job.Run` erstellt die Aktion für `Do`. Dein Vorgang erhält einen `context.Context`, den `job.Cancel` beendet, sowie eine Funktion, die `job.Progress` auf einen Wert zwischen 0 und 1 setzt. Während der Ausführung ist `job.Running` wahr. Binde beide.
 
-Die Schaltfläche zum Abbrechen muss `OnClick` verwenden. Eine Aktion würde in der Warteschlange hinter der Arbeit warten, die sie beenden soll. Wird die Arbeit aufgrund eines Abbruchs beendet, indem sie den Fehler des Kontexts zurückgibt, gilt dies nicht als Fehlschlag. Daher wird keine Toast-Benachrichtigung angezeigt.
+Die Schaltfläche zum Abbrechen muss `OnClick` verwenden. Eine Aktion würde in der Warteschlange hinter dem Vorgang warten, den sie beenden soll. Ein Vorgang, der aufgrund eines Abbruchs durch Rückgabe des Kontextfehlers beendet wird, gilt nicht als fehlgeschlagen. Daher wird keine Toastmeldung angezeigt.
 
-Dieses Programm simuliert den Export einer Datei. Aktiviere zuerst das Kontrollkästchen, um einen Fehler auszulösen.
+Dieses Programm simuliert den Export einer Datei. Aktiviere zuerst das Kontrollkästchen, um einen Fehler zu sehen.
 
 <!-- compile: events -->
 ```go
@@ -224,13 +246,13 @@ func main() {
 }
 ```
 
-- Die Arbeit läuft außerhalb des UI-Threads. Daher kann sie warten, während das Fenster reaktionsfähig bleibt.
-- Während der Ausführung aktiviert `job.Running` die Schaltfläche **Abbrechen**, und `idle` deaktiviert die Schaltfläche **Exportieren**.
-- Die Arbeit wartet mit `select` und erkennt einen Abbruch daher sofort und nicht erst nach dem nächsten Schritt.
-- Der zurückgegebene Fehler wird als Toast-Benachrichtigung angezeigt. Bei einem Abbruch geschieht dies nicht.
+- Der Vorgang wird außerhalb des UI-Threads ausgeführt. Daher kann er warten, während das Fenster weiter reagiert.
+- `job.Running` aktiviert während der Ausführung **Abbrechen**, und `idle` deaktiviert **Exportieren**.
+- Der Vorgang wartet mit `select` und erkennt einen Abbruch daher sofort statt erst nach dem nächsten Schritt.
+- Der zurückgegebene Fehler wird als Toastmeldung angezeigt. Ein Abbruch nicht.
 
-Ein Auftrag ist eine Aktion. Daher warten spätere Aktionen des Fensters, solange er ausgeführt wird, und nach zehn Sekunden weist eine „Noch in Arbeit“-Benachrichtigung darauf hin. Deshalb deaktiviert `idle` die Option **Exportieren**: Ein zweiter Klick würde in der Warteschlange warten und nach Abschluss des ersten Exports erneut exportieren. Das Schließen des Fensters bricht die Arbeit nicht ab: Rufe beim Schließen des Fensters `job.Cancel` auf, wenn sie beendet werden soll.
+Ein Auftrag ist eine Aktion. Daher warten die nachfolgenden Aktionen des Fensters während seiner Ausführung, und nach zehn Sekunden weist eine Toastmeldung mit dem Titel „Wird noch ausgeführt“ darauf hin. Deshalb deaktiviert `idle` die Option **Exportieren**: Ein zweites Drücken würde in der Warteschlange warten und nach Abschluss des ersten Exports erneut exportieren. Das Schließen des Fensters bricht den Vorgang nicht ab. Rufe beim Schließen des Fensters `job.Cancel` auf, wenn er beendet werden soll.
 
-Arbeit, die andere Aktionen nicht aufhalten soll, kann in einer eigenen Goroutine ausgeführt werden, die aus `OnClick` gestartet wird. Melden Sie ihre Fehler wie oben mit `ReportError`.
+Arbeit, die andere Aktionen nicht aufhalten soll, kann in einer eigenen, von `OnClick` gestarteten Goroutine ausgeführt werden. Melde ihre Fehler wie oben mit `ReportError`.
 
 Weiter: [Listen, Formulare und Daten](/experimental/fluidui/notes-app/)
