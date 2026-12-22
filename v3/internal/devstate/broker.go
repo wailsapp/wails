@@ -217,10 +217,12 @@ func (b *Broker) answer(app *brokerConn) {
 		if nothingBefore {
 			reason = ""
 		}
-		app.send(message{Type: msgState, Reason: reason})
+		// The developer is told before the build is answered, as describe does,
+		// so the note is never behind what the build does with the answer.
 		if reason != "" {
 			b.notify(reason)
 		}
+		app.send(message{Type: msgState, Reason: reason})
 		return
 	}
 	var state *Snapshot
@@ -242,10 +244,10 @@ func (b *Broker) answer(app *brokerConn) {
 	if state != nil {
 		b.describe(state)
 	}
-	app.send(message{Type: msgState, State: state, Reason: reason})
 	if reason != "" {
 		b.notify(reason)
 	}
+	app.send(message{Type: msgState, State: state, Reason: reason})
 }
 
 // describe tells the developer what is being handed over, and what could not be.
