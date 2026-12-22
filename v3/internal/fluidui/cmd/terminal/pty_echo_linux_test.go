@@ -10,7 +10,9 @@ import (
 )
 
 func TestUnixPTYSetLocalEcho(t *testing.T) {
-	command := exec.Command("sh")
+	// sleep leaves the terminal alone; an interactive shell turns echo off at its
+	// prompt, which this would see when it starts first.
+	command := exec.Command("sleep", "30")
 	pty, err := startTerminal(command, 80, 24)
 	if err != nil {
 		t.Fatal(err)
