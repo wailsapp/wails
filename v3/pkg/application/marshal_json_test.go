@@ -23,6 +23,14 @@ func (s *panickingJSONService) Panics() panickingJSON { s.calls++; return panick
 
 func (s *panickingJSONService) Fails() any { s.calls++; return func() {} }
 
+type callErrorJSON struct{}
+
+func (callErrorJSON) MarshalJSON() ([]byte, error) {
+	return nil, &CallError{Kind: RuntimeError, Message: "from MarshalJSON"}
+}
+
+func (s *panickingJSONService) FailsWithCallError() callErrorJSON { s.calls++; return callErrorJSON{} }
+
 // setupMarshalTest installs an application that records panics and errors. The
 // default panic handler is fatal, so reaching it would end the test process.
 func setupMarshalTest(t *testing.T, level slog.Level) (*HTTPTransport, *panickingJSONService, *[]*PanicDetails) {
@@ -73,6 +81,7 @@ func TestCallResultThatCannotBeEncodedRejectsTheCall(t *testing.T) {
 		"panics":                    {"Panics", slog.LevelInfo, 1},
 		"panics with debug logging": {"Panics", slog.LevelDebug, 2},
 		"fails":                     {"Fails", slog.LevelInfo, 0},
+		"fails with a call error":   {"FailsWithCallError", slog.LevelInfo, 0},
 	} {
 		t.Run(name, func(t *testing.T) {
 			transport, service, panics := setupMarshalTest(t, tt.level)
@@ -84,6 +93,10 @@ func TestCallResultThatCannotBeEncodedRejectsTheCall(t *testing.T) {
 			}
 			if response.Code != http.StatusUnprocessableEntity {
 				t.Errorf("status = %d, want %d", response.Code, http.StatusUnprocessableEntity)
+			}
+			// A JSON body would be read as an error returned by the method.
+			if got := response.Header().Get("Content-Type"); got != "text/plain" {
+				t.Errorf("Content-Type = %q, want text/plain", got)
 			}
 			if !strings.Contains(response.Body.String(), "JSON") {
 				t.Errorf("body = %q, want it to explain the JSON failure", response.Body.String())

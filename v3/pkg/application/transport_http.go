@@ -376,7 +376,9 @@ func (t *HTTPTransport) json(rw http.ResponseWriter, data any) {
 	if data != nil {
 		jsonPayload, err = marshalJSON(data)
 		if err != nil {
-			t.httpError(rw, fmt.Errorf("unable to encode the response as JSON: %w", err))
+			// %v, not %w: the method itself succeeded, so a CallError returned
+			// by its result's MarshalJSON must not be reported as its error.
+			t.httpError(rw, fmt.Errorf("unable to encode the response as JSON: %v", err))
 			return
 		}
 	}
