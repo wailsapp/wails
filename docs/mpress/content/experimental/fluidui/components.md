@@ -85,4 +85,4 @@ desktop's choice until you use it.
 The gallery uses the toolkit's own widgets throughout, so a widget you see here is one you can
 use. `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDataGrid` and the like describe each one.
 
-Next: [Constructor, the visual editor for views](/experimental/constructor/).
+Next: [Components](/experimental/fluidui/reference/components/), a page for each one with its picture, an example and its API.

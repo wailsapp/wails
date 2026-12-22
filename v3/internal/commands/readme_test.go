@@ -76,7 +76,7 @@ func readmeCode(t *testing.T) map[string]string {
 	for _, match := range readmeBlock.FindAllStringSubmatch(gpuGuideText(t), -1) {
 		blocks[match[1]] = explainedMark.ReplaceAllString(match[2], "")
 	}
-	for _, name := range []string{"hello", "notes", "rows", "theme", "windows", "beyond", "motion", "background"} {
+	for _, name := range []string{"hello", "notes", "rows", "theme", "windows", "beyond", "motion", "background", "layout", "state", "events", "screens", "components"} {
 		if blocks[name] == "" {
 			t.Fatalf("the FluidUI guide has no block tagged %q, and only tagged blocks are compiled", name)
 		}
@@ -234,6 +234,12 @@ func TestReadmeCodeBuildsAndRuns(t *testing.T) {
 	write("main.go", blocks["background"])
 	goTool("build", "-o", filepath.Join(t.TempDir(), "background"), ".")
 	shot()
+
+	// The programs in the guides to building the interface.
+	for _, name := range []string{"layout", "state", "events", "screens", "components"} {
+		write("main.go", blocks[name])
+		goTool("build", "-o", filepath.Join(t.TempDir(), name), ".")
+	}
 }
 
 // readmeNotesTest presses the buttons of the guide's notes app, with no window.

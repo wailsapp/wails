@@ -161,4 +161,4 @@ Constructor's canvas shows a node at rest, so motion does not get in the way of 
 
 Views can animate filters such as `blur` and `brightness`, and have a `wipe` effect, described above. Some things are only in Go: text motion, `WithWipe`, variants, dragging, timelines, particles, glass and shaders. A `go-element` node can put any of them in a view: see the view guide in your project's `AGENTS.md`.
 
-Next: [Component gallery](/experimental/fluidui/components/).
+Next: [Screenshots and AI agents](/experimental/fluidui/agents/).

@@ -169,4 +169,4 @@ desktop needs `//go:build linux && !android`, because `android` counts as `linux
 A save-file dialog returns an error on both, and Android cannot choose a folder. Write inside
 the app's own storage instead, and offer to share what you made.
 
-Next: [Command reference](/experimental/fluidui/reference/).
+Next: [Component gallery](/experimental/fluidui/components/).

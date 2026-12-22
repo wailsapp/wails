@@ -1,16 +1,20 @@
 ---
-title: "Write a notes app"
-description: "A notes app in one Go file: properties, actions and lists, then records in a database."
+title: "Lists, forms and data"
+description: "Lists of records, a form to edit one, and storage on disk or in a database, shown with a notes app in one Go file."
 slug: "experimental/fluidui/notes-app"
 sourcePath: "experimental/fluidui/notes-app.md"
 ---
 
-This is a whole application in one file: a list of notes, a form to edit one, and JSON
-on disk. Replace everything in `main.go` with it, and save.
+This guide shows the parts most applications need: a list of records, a form to edit one,
+and somewhere to keep them, on disk or in a database. It uses one whole application, a notes
+app in one file, and then explains each part. Replace everything in `main.go` with it, and
+save.
 
-A slower, step-by-step version builds it one piece at a time and stores it in a database.
-To follow it, read [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/). To make a
-notes app without writing Go, see [A notes app from a data file](/experimental/constructor/notes-app/).
+It assumes [State and binding](/experimental/fluidui/state/) and
+[Events and actions](/experimental/fluidui/events/). If you would rather build the same app a
+step at a time, follow the tutorial, [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/).
+To make a notes app without writing Go, see
+[A notes app from a data file](/experimental/constructor/notes-app/).
 
 ## The whole application
 
@@ -300,24 +304,6 @@ A list fills its parent unless you give it a height. Inside something that scrol
 is no height to fill, so it is as tall as its rows, up to the height of the window, and
 scrolls the rest itself.
 
-## Scroll back to the top
-
-A scroll area keeps its offset when its content changes, so a page that shows another item
-starts wherever the last one was left. Call `UI.ScrollTo` when the user navigates, with
-`0, 0` for the top. `ui` is the window's `*fluidui.UI`, the `UI` field of its `window.View`:
-
-```go
-const pageArea = "page" // the ID given to the page's fluidui.ScrollArea
-
-nav := fluidui.NewNav("notes") // the name of the page to start on, not an ID
-nav.Watch(func(string) {
-	ui.Post(func() { _ = ui.ScrollTo(pageArea, 0, 0) })
-})
-```
-
-`ScrollToSmooth` takes the same arguments and eases there instead. Both clamp the offset to
-the content, and both return an error for an ID that is not a scroll area.
-
 ## Store it in a database
 
 ### Define the table
@@ -336,11 +322,11 @@ db, err := data.OpenApp("notes") // data.db in the user's config folder
 if err != nil {
 	log.Fatal(err)
 }
-notes, err := data.Open[Note](db) // makes the table, or adds what is new
+store, err := data.Open[Note](db) // makes the table, or adds what is new
 if err != nil {
 	log.Fatal(err)
 }
-all, err := notes.Rows(data.OrderBy("Title")) // a live list, loaded before the window opens
+all, err := store.Rows(data.OrderBy("Title")) // a live list, loaded before the window opens
 if err != nil {
 	log.Fatal(err)
 }
@@ -348,13 +334,14 @@ if err != nil {
 
 ### Bind it to the interface
 
-`all` binds as any `Ref` does, and `notes.Put` and `notes.Delete` are the functions a form
-and an action take, with nothing in between:
+`all` binds as any `Ref` does, and `store.Put` and `store.Delete` are the functions a form
+and an action take, with nothing in between. `fields` stands for the form's fields, as in the
+whole application above:
 
 ```go
 fluidui.List(all, row).ID(noteList).Key(noteID).Select(current)
-fluidui.FormOf(current, notes.Put, fields...).ID(noteForm)
-fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, notes.Delete))
+fluidui.FormOf(current, store.Put, fields...).ID(noteForm)
+fluidui.Button("Delete").ID(deleteButton).DoWith(fluidui.With(current, store.Delete))
 fluidui.Button("New note").ID(newButton).OnClick(func() { current.Set(Note{ID: data.NewID()}) })
 ```
 
@@ -369,4 +356,4 @@ never imports `pkg/data` does not contain SQLite. To rename a field, keep its ID
 holding the old name, as in ``Heading string `data:"Title"` ``, and the column and its values
 stay. `go doc github.com/wailsapp/wails/v3/pkg/data` has the rest.
 
-Next: [Windows](/experimental/fluidui/windows/).
+Next: [Screens and navigation](/experimental/fluidui/screens/).

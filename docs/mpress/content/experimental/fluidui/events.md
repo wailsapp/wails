@@ -1,0 +1,253 @@
+---
+title: "Events and actions"
+description: "Respond to clicks, changes and keys, run slow work off the UI thread, and report errors."
+slug: "experimental/fluidui/events"
+sourcePath: "experimental/fluidui/events.md"
+---
+
+There are two ways to respond to the user. A handler such as `OnClick` runs at once, on
+the UI thread. An action given to `Do` waits its turn and runs off it.
+
+| | Runs on | Use it for |
+| --- | --- | --- |
+| `OnClick`, `OnChange`, `OnCommit` | the UI thread | quick changes: set a property, open something |
+| `Do`, `DoWith` | the window's action queue | work that may block: saving a file, calling a service |
+
+The UI thread draws the window and handles input. A handler that blocks freezes it.
+
+## Handlers
+
+```go
+fluidui.Button("Add one").OnClick(func() { count.Set(count.Get() + 1) })
+
+fluidui.Input().OnChange(func(text string) { log.Println("typing:", text) })
+fluidui.Input().OnCommit(func(text string) { log.Println("Enter:", text) })
+fluidui.Checkbox().OnChange(func(on bool) { log.Println("ticked:", on) })
+```
+
+- `OnClick` takes a `func()`.
+- `OnChange` runs each time a value changes. It takes a `func(string)`, `func(bool)` or
+  `func(float64)`, to match the control. Tabs take a `func(string)` and an accordion a
+  `func([]string)`. A function of any other type panics on most controls.
+- `OnCommit` runs when editing ends: Enter in a single-line field, or letting go of a
+  slider.
+- Some elements have handlers of their own, such as `OnScroll`, `OnOpenChange` and
+  `OnFileDrop`. A list has `OnRow`. `OnFileDrop` and `OnRow` run on the action queue.
+
+A handler runs **before** bindings write the new value. In `OnChange`, use the argument.
+A property bound to the same control still holds the old value. An action runs after the
+write, so it reads the new one.
+
+## Actions
+
+```go
+fluidui.Button("Save").Do(func() error {
+	return saveFile(document.Get())
+})
+```
+
+`Do` runs its function when the control is used: a click on a button, Enter in a
+single-line field, letting go of a slider, or a change to a checkbox, switch, select and
+the like. An element with nothing to act on, such as a line of text, is an error.
+
+- Each window has one queue. Actions run one at a time, in the order they happened. A
+  slow one does not freeze the window, but the ones behind it wait.
+- An action still running after 10 seconds shows a "Still working" toast. It carries on.
+- When 256 actions are waiting, new ones are refused.
+
+An action reads its values when it runs, which may be after the user has typed something
+else. `DoWith` takes the value as it was when the button was pressed:
+
+```go
+fluidui.Button("Save").DoWith(fluidui.With(title, func(text string) error {
+	return saveFile(text)
+}))
+```
+
+## Get back to the UI
+
+To change what is on screen from an action, or from any goroutine, set a property. The
+bindings do the rest.
+
+For something a property cannot express, such as moving focus, use `Post`. It runs a
+function on the UI thread, and may be called from any goroutine:
+
+```go
+ui.Post(func() { _ = ui.Focus(nameField) })
+```
+
+`Post` returns `false` once the window has closed.
+
+### Reach the window from your code
+
+`ui` is the window's `*fluidui.UI`. `window.WithView` hands it to you before the window
+shows:
+
+```go
+var ui *fluidui.UI
+
+content := window.Content(form, window.WithView(func(v *window.View) {
+	ui = v.UI
+}))
+```
+
+Each window has its own, so give each window its own variable.
+
+## Errors
+
+Return an error from an action, and the user sees a toast titled "That did not work" with
+the error's text. Later actions still run. An action that panics is reported the same way.
+
+To handle failures yourself, set `OnActionError`, and return `true` to say you have told
+the user. Return `false` to keep the toast. Set it before the window shows:
+
+```go
+window.Content(form, window.WithView(func(v *window.View) {
+	v.UI.OnActionError = func(failure *fluidui.ActionError) bool {
+		log.Print(failure)
+		status.Set("Could not save: " + failure.Err.Error())
+		return true
+	}
+}))
+```
+
+It can run on any goroutine, so only set properties or `Post` in it. It also hears the
+10-second report: `errors.Is(failure, fluidui.ErrActionStalled)` tells you which it is.
+
+Handlers such as `OnClick` return nothing. Show their failures with a property.
+
+## Keyboard shortcuts
+
+For a shortcut that runs your own code, add `KeyBindings` to the window's options:
+
+```go
+app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+	Title: "form", Width: 420, Height: 220,
+	Content: content,
+	KeyBindings: map[string]func(application.Window){
+		"CmdOrCtrl+S": func(application.Window) {
+			ui.Post(func() {
+				ui.Enqueue(fluidui.Action{Name: "save", Run: save})
+			})
+		},
+	},
+})
+```
+
+A key binding runs on its own goroutine, not on the UI thread. `Enqueue` puts work on the
+same queue as `Do`, and must be called on the UI thread, hence the `Post`. `app.KeyBinding`
+and menu accelerators work too. A key that is being typed into a field is left to the
+field.
+
+`UI.OnKey` sees keys on the UI thread, before the window's key bindings. Return `true`
+when you have handled one. Set it in `window.WithView`:
+
+```go
+v.UI.OnKey = func(key fluidui.Key, mods fluidui.Modifiers) bool {
+	if key == fluidui.KeyF5 {
+		refresh.Set(true)
+		return true
+	}
+	return false
+}
+```
+
+An open menu or dialog gets the key first, and so does a focused widget that handles it.
+Returning `true` for a key such as Enter or Backspace takes it from the focused field.
+
+## Long work, progress and cancel
+
+Set properties from the action as it goes, and bind them. There is no built-in cancel:
+check a flag, or cancel a `context.Context`, from your own code. The button that cancels
+must use `OnClick`. An action would wait in the queue behind the work it is meant to stop.
+
+This program pretends to export a file. Tick the box first to see it fail.
+
+<!-- compile: events -->
+```go
+package main
+
+import (
+	"errors"
+	"log"
+	"sync/atomic"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/window"
+)
+
+const failBox = "fail"
+
+func main() {
+	busy, fail := fluidui.NewProperty(false), fluidui.NewProperty(false)
+	done := fluidui.NewProperty(0.0)
+	status := fluidui.NewProperty("Ready")
+	idle := fluidui.Computed(busy, func(b bool) bool { return !b })
+	var stop atomic.Bool
+
+	export := func() error {
+		stop.Store(false)
+		busy.Set(true)
+		defer busy.Set(false)
+		done.Set(0)
+		status.Set("Exporting")
+
+		const steps = 20
+		for step := 1; step <= steps; step++ {
+			if stop.Load() {
+				status.Set("Cancelled")
+				return nil
+			}
+			time.Sleep(200 * time.Millisecond) // the slow part
+			if step == steps/2 && fail.Get() {
+				status.Set("Failed")
+				return errors.New("the disk is full")
+			}
+			done.Set(float64(step) / steps)
+		}
+		status.Set("Exported")
+		return nil
+	}
+
+	exporter := func() fluidui.Element {
+		return fluidui.FlexColumn(
+			fluidui.Text("").BindText(status).FontSize(24),
+			fluidui.NewProgress(0).BindNumber(done).Fluid(),
+			fluidui.FlexRow(
+				fluidui.Button("Export").BindEnabled(idle).Do(export),
+				fluidui.Button("Cancel").Variant(fluidui.Outline).BindEnabled(busy).
+					OnClick(func() { stop.Store(true) }),
+			).Gap(8),
+			fluidui.FlexRow(
+				fluidui.Checkbox().ID(failBox).BindChecked(fail),
+				fluidui.NewLabel("Make it fail").For(failBox),
+			).Gap(8),
+		).Padding(24).Gap(12)
+	}
+
+	app := application.New(application.Options{
+		Name: "export",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+		Title: "export", Width: 420, Height: 260,
+		Content: window.Content(exporter),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+- `export` runs off the UI thread, so it can sleep, and the window stays live.
+- `busy` disables **Export** while it runs and enables **Cancel**.
+- `stop` is an `atomic.Bool` because two goroutines use it.
+- The returned error becomes a toast.
+
+Work that should not hold up other actions can go in a goroutine of your own, started
+from `OnClick`. Its errors are then yours to show: FluidUI only reports those from
+actions.
+
+Next: [Lists, forms and data](/experimental/fluidui/notes-app/)

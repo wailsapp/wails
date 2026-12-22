@@ -207,4 +207,4 @@ go doc github.com/wailsapp/wails/v3/pkg/fluidui Element.BindValue
 go doc github.com/wailsapp/wails/v3/pkg/fluidui/window
 ```
 
-Next: [Write a notes app](/experimental/fluidui/notes-app/).
+Next: [Tutorial: a notes app](/tutorials/05-notes-fluidui/), or, to learn the ideas first, [How FluidUI works](/experimental/fluidui/how-it-works/).

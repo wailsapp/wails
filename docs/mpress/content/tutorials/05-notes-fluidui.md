@@ -739,6 +739,7 @@ Open the packaged application from your file manager, add a note, close it and o
 
 ## Next steps
 
+- [How FluidUI works](/experimental/fluidui/how-it-works/) explains the ideas this tutorial used, and the guides after it go deeper into each one
 - Run `wails3 docs` to open the documentation website in your browser
 - The [Windows guide](/experimental/fluidui/windows/) covers menus, dialogs and the tray, which are the same as in any Wails application
 - Constructor, the visual editor, builds the same widgets with drag and drop: run `wails3 constructor`

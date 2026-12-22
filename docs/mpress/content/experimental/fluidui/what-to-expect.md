@@ -86,4 +86,4 @@ such a project across: it treats the native Taskfile as customised, and tells yo
 To move one by hand, make a new project with `wails3 init`, then copy in your `main.go`,
 `views/` and pictures, and your name and version.
 
-Next: [Backgrounds](/experimental/fluidui/backgrounds/).
+Back to the [FluidUI overview](/experimental/fluidui/).

@@ -81,7 +81,9 @@ the bundled Inter font. A window reads it once, as it opens.
 ## Make it move
 
 Animation is part of every element, in every skin, and needs no setup. The fastest way to
-see all of it is a tour you can read and copy from, which is one `main.go`:
+see all of it is a tour you can read and copy from, which is one `main.go`. It covers the 97
+presets, enter and exit, component transitions and shaders, morphing, text, particles and
+glass:
 
 ```sh
 wails3 init -n tour -t fluid-motion
@@ -89,9 +91,8 @@ wails3 init -n tour -t fluid-motion
 
 ### A whole example
 
-It covers the 97 presets, enter and exit, component transitions and shaders, morphing, text,
-particles and glass. This is a whole program. The tile enters with a preset, hovering lifts
-it, and the buttons hide it by its exit and morph it to another size:
+This is a whole program. The tile fades and rises in, hovering lifts it, and the buttons hide
+it with its exit and morph it to another size:
 
 <!-- compile: motion -->
 ```go
@@ -166,4 +167,4 @@ system's **reduce motion** setting, and with it on, everything goes straight to 
 [Motion guide](/experimental/fluidui/motion/), and each project's `AGENTS.md` tells an agent how
 to use it.
 
-Next: [Screenshots and AI agents](/experimental/fluidui/agents/).
+Next: [Backgrounds](/experimental/fluidui/backgrounds/).
