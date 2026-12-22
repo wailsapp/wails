@@ -378,3 +378,35 @@ func TestComboboxAnchorClicksAndOverlayBoundaries(t *testing.T) {
 		t.Fatal("pointer opened combobox behind the modal")
 	}
 }
+
+// On a phone, a finger that picks an option puts the keyboard away; a mouse keeps
+// focus in the input, to type again.
+func TestComboboxFingerPickDismissesTheKeyboard(t *testing.T) {
+	ui, w := comboboxFixture(t)
+	ui.SetHostTextEditing(hostKey, true)
+	if err := ui.OpenCombobox(w.ID); err != nil {
+		t.Fatal(err)
+	}
+	if err := ui.Focus(w.ID + "::input"); err != nil {
+		t.Fatal(err)
+	}
+	x, y := comboboxPoint(t, ui, w, "vue")
+	ui.TouchDown(x, y)
+	ui.TouchUp(x, y)
+	if w.Combobox.Selected != "vue" || w.Open || ui.focused != "" {
+		t.Fatalf("selected %q open %v focus %q", w.Combobox.Selected, w.Open, ui.focused)
+	}
+
+	if err := ui.OpenCombobox(w.ID); err != nil {
+		t.Fatal(err)
+	}
+	if err := ui.Focus(w.ID + "::input"); err != nil {
+		t.Fatal(err)
+	}
+	x, y = comboboxPoint(t, ui, w, "svelte")
+	ui.PointerDown(x, y)
+	ui.PointerUp(x, y)
+	if w.Combobox.Selected != "svelte" || ui.focused != w.ID+"::input" {
+		t.Fatalf("a mouse pick: selected %q focus %q", w.Combobox.Selected, ui.focused)
+	}
+}

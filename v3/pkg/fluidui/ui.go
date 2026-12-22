@@ -567,6 +567,7 @@ type UI struct {
 	wheelModifiers        Modifiers
 	wheelPrecise          bool // the scroll input being routed comes from a device that reports exact distances (a touchpad)
 	scrollTouch           *scrollTouch
+	fingerLifting         bool // the pointer release being routed is a finger's
 	outsidePointer        bool
 	dismissedTooltip      string
 	tooltipHoverAt        float64

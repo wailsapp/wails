@@ -690,6 +690,11 @@ func (ui *UI) comboboxPointerUp(x, y float64) bool {
 	w.Combobox.pressed = ""
 	if pressed != "" && ui.comboboxItemAt(w, x, y) == pressed {
 		ui.setComboboxSelection(w, pressed, true)
+		// A finger has chosen: the platform's keyboard goes, as it does after a
+		// phone's own pickers, rather than staying up over what was chosen.
+		if ui.fingerLifting && ui.hostTextEditing && w.Combobox.Selected == pressed {
+			ui.Blur()
+		}
 	}
 	return true
 }

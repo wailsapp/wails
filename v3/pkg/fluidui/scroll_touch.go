@@ -75,7 +75,9 @@ func (ui *UI) TouchUp(x, y float64) {
 			ui.PointerUp(x, y)
 		}
 	} else {
+		ui.fingerLifting = true
 		ui.PointerUp(x, y)
+		ui.fingerLifting = false
 	}
 }
 
