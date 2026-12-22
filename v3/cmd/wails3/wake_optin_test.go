@@ -50,3 +50,32 @@ func TestOnlyANativeManifestOptsItselfIn(t *testing.T) {
 		})
 	}
 }
+
+// wails3 mcp offers FluidUI's tools unless FluidUI is turned off; Constructor always
+// turns it on; other commands leave it as the environment has it.
+func TestFluidUICommandsOptIn(t *testing.T) {
+	for _, tt := range []struct {
+		command, fluidUI string
+		want             bool
+	}{
+		{"mcp", "", true},
+		{"mcp", "0", false},
+		{"mcp", "false", false},
+		{"constructor", "", true},
+		{"constructor", "0", true},
+		{"build", "", false},
+	} {
+		t.Run(tt.command+"="+tt.fluidUI, func(t *testing.T) {
+			t.Setenv(features.FluidUIEnv, tt.fluidUI)
+			if tt.fluidUI == "" {
+				if err := os.Unsetenv(features.FluidUIEnv); err != nil {
+					t.Fatal(err)
+				}
+			}
+			enableFluidUIFor(tt.command)
+			if got := features.FluidUIEnabled(); got != tt.want {
+				t.Fatalf("FluidUI enabled: %v, want %v", got, tt.want)
+			}
+		})
+	}
+}

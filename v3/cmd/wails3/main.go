@@ -48,6 +48,20 @@ func enableWakeFor(directory string) {
 	}
 }
 
+// enableFluidUIFor opts in the commands that are FluidUI's own. Constructor is
+// experimental, not opt-in: asking for it is all the asking it needs. The MCP server
+// is how an agent makes and looks at a FluidUI application, so it offers those tools
+// unless WAILS_EXP_FLUIDUI=0 turns FluidUI off. The environment carries the choice to
+// the wails3 init and builds they start.
+func enableFluidUIFor(command string) {
+	switch {
+	case command == "constructor":
+		features.EnableFluidUI()
+	case command == "mcp" && !features.FluidUIDisabled():
+		features.EnableFluidUI()
+	}
+}
+
 // nativeHere is a FluidUI project, whose packages are made by wails3 package and
 // signed by wails3 sign: for it they are not the deprecated aliases they are for
 // a web project under Wake.
@@ -57,10 +71,8 @@ func main() {
 	if directory, err := os.Getwd(); err == nil {
 		enableWakeFor(directory)
 	}
-	// Constructor is experimental, not opt-in: asking for it is all the asking it needs,
-	// and the environment carries that to the wails3 init and builds it starts.
-	if len(os.Args) > 1 && os.Args[1] == "constructor" {
-		features.EnableFluidUI()
+	if len(os.Args) > 1 {
+		enableFluidUIFor(os.Args[1])
 	}
 	var applicationArgs []string
 	os.Args, applicationArgs = detachApplicationArguments(os.Args)
