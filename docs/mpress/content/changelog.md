@@ -28,6 +28,77 @@ _/
 
 ## [Unreleased]
 
+## v3.2.0 - 2026-12-23
+
+## Added
+- generate Linux hicolor icons in [PR](https://github.com/wailsapp/wails/pull/6180) by @leaanthony
+- add AllowSingleSignOnUsingOSPrimaryAccount option for WebView2 in [PR](https://github.com/wailsapp/wails/pull/6612) by @Grantmartin2002
+- macOS windows with `MacBackdropTranslucent` can choose the material of their frosted backdrop with `Mac.TranslucentMaterial`, for example `NSVisualEffectMaterialSidebar`. in [PR](https://github.com/wailsapp/wails/pull/6648) by @taliesin-ai
+- list breaking changes in generated release notes in [PR](https://github.com/wailsapp/wails/pull/6656) by @taliesin-ai
+- wails3 update replaces the running CLI and keeps its channel in [PR](https://github.com/wailsapp/wails/pull/6702) by @taliesin-ai
+- FluidUI, a GPU-drawn native UI toolkit, and Constructor, its visual app builder and live inspector, are available as opt-in experiments; iOS and Android support and `wails3 mcp` are no longer experimental. in [PR](https://github.com/wailsapp/wails/pull/6770) by @leaanthony
+
+## Changed
+- DisableOverscroll instead of DisableBounce in [PR](https://github.com/wailsapp/wails/pull/6077) by @lethusang
+- [v3] refresh systray menus on Menu.Update in [PR](https://github.com/wailsapp/wails/pull/6314) by @johnmaguire
+- [v3/Windows] Implement SetIcon for windows in [PR](https://github.com/wailsapp/wails/pull/6502) by @hypherionmc
+- [WEP] WebView2 single sign-on with the Windows account in [PR](https://github.com/wailsapp/wails/pull/6611) by @Grantmartin2002
+
+## Fixed
+- fix two startup panics on 32-bit Windows (GOARCH=386) in [PR](https://github.com/wailsapp/wails/pull/5836) by @gilad-ch
+- offer the Fn/Globe key to the input method on macOS in [PR](https://github.com/wailsapp/wails/pull/6035) by @taliesin-ai
+- make GTK4 windows transparent when the background is not solid in [PR](https://github.com/wailsapp/wails/pull/6197) by @AlbinoGeek
+- release the single-instance lock at the start of shutdown in [PR](https://github.com/wailsapp/wails/pull/6240) by @AlbinoGeek
+- run without single instance when the session bus is unavailable instead of exiting in [PR](https://github.com/wailsapp/wails/pull/6281) by @AlbinoGeek
+- run without notifications on Linux when the session bus is unavailable in [PR](https://github.com/wailsapp/wails/pull/6282) by @AlbinoGeek
+- diagnose blocked WebKit sandbox namespaces in [PR](https://github.com/wailsapp/wails/pull/6310) by @taliesin-ai
+- open context menus below the cursor in [PR](https://github.com/wailsapp/wails/pull/6335) by @DangTAnh
+- run shutdown hooks when a signal stops server mode in [PR](https://github.com/wailsapp/wails/pull/6379) by @taliesin-ai
+- run shutdown hooks when the last window closes in [PR](https://github.com/wailsapp/wails/pull/6507) by @DangTAnh
+- detect NVIDIA's driver inside a Flatpak, whose /sys has no module/ in [PR](https://github.com/wailsapp/wails/pull/6526) by @AlbinoGeek
+- Wake now regenerates `wails_obfuscated.gen.go` when it is missing instead of restoring bindings from cache. in [PR](https://github.com/wailsapp/wails/pull/6549) by @taliesin-ai
+- prevent window centering from stealing focus in [PR](https://github.com/wailsapp/wails/pull/6557) by @MeshyIce
+- keep dropped files that follow a non-local one on GTK4 in [PR](https://github.com/wailsapp/wails/pull/6573) by @AlbinoGeek
+- pass the Linux dialog parent as unsafe.Pointer so go vet is clean in [PR](https://github.com/wailsapp/wails/pull/6574) by @AlbinoGeek
+- stop two flaky dev session tests failing on macOS in [PR](https://github.com/wailsapp/wails/pull/6579) by @AlbinoGeek
+- open http(s) links whose path or query contains a semicolon in [PR](https://github.com/wailsapp/wails/pull/6582) by @AlbinoGeek
+- fix data race between SetResizable and window event hooks in [PR](https://github.com/wailsapp/wails/pull/6601) by @xmasdev
+- keep the system tray tooltip after an icon update in [PR](https://github.com/wailsapp/wails/pull/6606) by @jasikpark
+- destroy every window synchronously when the app quits in [PR](https://github.com/wailsapp/wails/pull/6615) by @wayneforrest
+- sync timestamp_server description with published field reference in [PR](https://github.com/wailsapp/wails/pull/6617) by @taliesin-ai
+- make the WebView2 binding generator produce correct bindings in [PR](https://github.com/wailsapp/wails/pull/6627) by @taliesin-ai
+- adopt the UIScene lifecycle so apps launch on iOS 27 in [PR](https://github.com/wailsapp/wails/pull/6636) by @taliesin-ai
+- dispose the WebKitWebView when a GTK4 window closes in [PR](https://github.com/wailsapp/wails/pull/6641) by @taliesin-ai
+- load Android bindings with the Android build context in [PR](https://github.com/wailsapp/wails/pull/6642) by @taliesin-ai
+- Fixes the log message for an unknown macOS backdrop material. in [PR](https://github.com/wailsapp/wails/pull/6650) by @taliesin-ai
+- dispatch Menu.Update onto the main thread in [PR](https://github.com/wailsapp/wails/pull/6651) by @aloneangel45
+- find go and wails3 in the Xcode prebuild phase in [PR](https://github.com/wailsapp/wails/pull/6654) by @taliesin-ai
+- set window._wails.environment on Android and iOS in [PR](https://github.com/wailsapp/wails/pull/6655) by @taliesin-ai
+- rename StatusItemController to WailsStatusItemController in [PR](https://github.com/wailsapp/wails/pull/6664) by @cyriltovena
+- bump klauspost/compress and cross-spawn (release-gate Dependabot alerts) in [PR](https://github.com/wailsapp/wails/pull/6684) by @taliesin-ai
+- don't print unpublished advisory details in the public release log in [PR](https://github.com/wailsapp/wails/pull/6685) by @taliesin-ai
+- open the tray menu on left-click when the tray has no click action in [PR](https://github.com/wailsapp/wails/pull/6687) by @taliesin-ai
+- Fixes Linux packages (deb, rpm, archlinux) built by the wake pipeline. They failed with `"./build/linux/icons/16x16.png": file does not exist`. in [PR](https://github.com/wailsapp/wails/pull/6693) by @taliesin-ai
+- wails3 tool checkport uses ports 80 and 443 for URLs without a port in [PR](https://github.com/wailsapp/wails/pull/6701) by @taliesin-ai
+- reject a runtime call that panics instead of crashing the app in [PR](https://github.com/wailsapp/wails/pull/6716) by @taliesin-ai
+- guard WKWebView.inspectable with an SDK version check in [PR](https://github.com/wailsapp/wails/pull/6721) by @taliesin-ai
+- use own-property check for typed event creators in [PR](https://github.com/wailsapp/wails/pull/6722) by @taliesin-ai
+- keep the requestedExecutionLevel of the Windows manifest on update:build-assets in [PR](https://github.com/wailsapp/wails/pull/6731) by @taliesin-ai
+- name main.ts in the vanilla TypeScript template's index.html in [PR](https://github.com/wailsapp/wails/pull/6733) by @taliesin-ai
+- detect niri as a focus-follows-mouse compositor in [PR](https://github.com/wailsapp/wails/pull/6734) by @taliesin-ai
+- do not bind Backspace to the Edit role's Delete item in [PR](https://github.com/wailsapp/wails/pull/6735) by @taliesin-ai
+- apply position set on a hidden GTK4 window when it is shown in [PR](https://github.com/wailsapp/wails/pull/6736) by @taliesin-ai
+- let pages with viewport-fit=cover fill the screen in [PR](https://github.com/wailsapp/wails/pull/6738) by @taliesin-ai
+- don't delete the user's plist files on update:build-assets in [PR](https://github.com/wailsapp/wails/pull/6740) by @taliesin-ai
+- Fixes a possible crash in CGO-free macOS builds, stale pointer writes and a GTK4 web process leak in CGO-free Linux builds, and the Fn/Globe key in CGO-free macOS builds. in [PR](https://github.com/wailsapp/wails/pull/6751) by @taliesin-ai
+- Fixed the macOS web view holding back painting while a page is still loading on macOS 26 and later, which could leave a window blank or showing old content. in [PR](https://github.com/wailsapp/wails/pull/6758) by @taliesin-ai
+- return an error when a call result or event cannot be encoded as JSON in [PR](https://github.com/wailsapp/wails/pull/6763) by @leaanthony
+- do not lose large events when the page is slow to fetch them in [PR](https://github.com/wailsapp/wails/pull/6766) by @leaanthony
+- ask ShouldQuit once and allow quitting during startup in [PR](https://github.com/wailsapp/wails/pull/6767) by @leaanthony
+
+## Security
+- The updater no longer sends credentials over HTTP after a redirect from HTTPS. in [PR](https://github.com/wailsapp/wails/pull/6715) by @taliesin-ai
+
 ## v3.2.0-nightly.20261216 - 2026-12-16
 
 ## Added
