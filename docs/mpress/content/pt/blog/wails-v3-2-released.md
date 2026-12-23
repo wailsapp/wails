@@ -1,9 +1,9 @@
 ---
 title: "Wails v3.2.0: FluidUI e Constructor"
-description: "FluidUI, um kit de ferramentas de interface desenhada pela GPU para escrever todo o aplicativo em Go, e Constructor, um editor visual criado com ele. Além de suporte a celulares, wails3 mcp fora da fase experimental e 136 correções."
+description: "FluidUI, um kit de ferramentas de interface desenhada pela GPU para escrever todo o aplicativo em Go, e Constructor, um editor visual criado com ele. Além de suporte a celulares, wails3 mcp fora da fase experimental e 50 correções."
 authors: ["leaanthony"]
 tags: ["wails", "v3", "release", "fluidui", "constructor"]
-date: "2026-12-23"
+date: "2026-12-24"
 slug: "blog/wails-v3-2-released"
 image: "/assets/blog-images/v3-2-share.jpg"
 sourcePath: "blog/wails-v3-2-released.md"
@@ -196,7 +196,7 @@ A partir daí:
 
 ## Correções e melhorias desta versão
 
-Desde v3.1.0, esta versão traz **136 correções, 25 novos recursos, seis melhorias de desempenho e duas alterações de reforço da segurança**. Alguns destaques:
+Desde v3.1.0, esta versão traz **50 correções, seis novos recursos, uma correção de segurança e quatro outras alterações**. Alguns destaques:
 
 - **Linux.** Uma bandeja com menu e sem ação de clique abre o menu com um clique esquerdo [#6687](https://github.com/wailsapp/wails/pull/6687), e os menus da bandeja são atualizados em `Menu.Update` [#6314](https://github.com/wailsapp/wails/pull/6314). Aplicativos sem barramento de sessão agora são executados em vez de encerrarem [#6281](https://github.com/wailsapp/wails/pull/6281), um sandbox do WebKit bloqueado é detectado e explicado por `wails3 doctor` [#6310](https://github.com/wailsapp/wails/pull/6310), e uma posição definida em uma janela GTK4 oculta é aplicada quando ela é exibida [#6736](https://github.com/wailsapp/wails/pull/6736).
 - **Windows.** O WebView2 pode entrar com a conta do Windows [#6612](https://github.com/wailsapp/wails/pull/6612), `app.SetIcon` funciona [#6502](https://github.com/wailsapp/wails/pull/6502), os hooks de encerramento são executados quando a última janela é fechada [#6507](https://github.com/wailsapp/wails/pull/6507), e os menus de contexto abrem abaixo do cursor [#6335](https://github.com/wailsapp/wails/pull/6335).

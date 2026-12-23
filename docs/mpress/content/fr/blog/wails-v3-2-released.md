@@ -1,9 +1,9 @@
 ---
 title: "Wails v3.2.0 : FluidUI et Constructor"
-description: "FluidUI, une boîte à outils d’interface utilisateur dessinée par le GPU qui permet d’écrire toute l’application en Go, et Constructor, un éditeur visuel créé avec FluidUI. Également : la prise en charge des téléphones, la sortie de wails3 mcp du statut expérimental et 136 correctifs."
+description: "FluidUI, une boîte à outils d’interface utilisateur dessinée par le GPU qui permet d’écrire toute l’application en Go, et Constructor, un éditeur visuel créé avec FluidUI. Également : la prise en charge des téléphones, la sortie de wails3 mcp du statut expérimental et 50 correctifs."
 authors: ["leaanthony"]
 tags: ["wails", "v3", "release", "fluidui", "constructor"]
-date: "2026-12-23"
+date: "2026-12-24"
 slug: "blog/wails-v3-2-released"
 image: "/assets/blog-images/v3-2-share.jpg"
 sourcePath: "blog/wails-v3-2-released.md"
@@ -196,7 +196,7 @@ Poursuivez ensuite avec :
 
 ## Correctifs et améliorations de cette version
 
-Depuis v3.1.0, cette version apporte **136 correctifs, 25 nouvelles fonctionnalités, six améliorations des performances et deux changements de renforcement de la sécurité**. Parmi les points marquants :
+Depuis v3.1.0, cette version apporte **50 correctifs, six nouvelles fonctionnalités, un correctif de sécurité et quatre autres changements**. Parmi les points marquants :
 
 - **Linux.** Un clic gauche sur une icône de zone de notification dotée d’un menu, mais dépourvue d’action de clic, ouvre désormais ce menu [#6687](https://github.com/wailsapp/wails/pull/6687), et les menus de la zone de notification sont actualisés lors de `Menu.Update` [#6314](https://github.com/wailsapp/wails/pull/6314). Les applications s’exécutent désormais sans bus de session au lieu de se fermer [#6281](https://github.com/wailsapp/wails/pull/6281), un bac à sable WebKit bloqué est détecté et expliqué par `wails3 doctor` [#6310](https://github.com/wailsapp/wails/pull/6310), et une position définie sur une fenêtre GTK4 masquée est appliquée lorsque celle-ci s’affiche [#6736](https://github.com/wailsapp/wails/pull/6736).
 - **Windows.** WebView2 peut se connecter avec le compte Windows [#6612](https://github.com/wailsapp/wails/pull/6612), `app.SetIcon` fonctionne [#6502](https://github.com/wailsapp/wails/pull/6502), les hooks d’arrêt s’exécutent à la fermeture de la dernière fenêtre [#6507](https://github.com/wailsapp/wails/pull/6507), et les menus contextuels s’ouvrent sous le pointeur [#6335](https://github.com/wailsapp/wails/pull/6335).

@@ -1,9 +1,9 @@
 ---
 title: "Wails v3.2.0: FluidUI and Constructor"
-description: "FluidUI, a GPU-drawn UI toolkit for writing the whole application in Go, and Constructor, a visual editor built with it. Plus phones and wails3 mcp out of experimental, and 136 fixes."
+description: "FluidUI, a GPU-drawn UI toolkit for writing the whole application in Go, and Constructor, a visual editor built with it. Plus phones and wails3 mcp out of experimental, and 50 fixes."
 authors: ["leaanthony"]
 tags: ["wails", "v3", "release", "fluidui", "constructor"]
-date: "2026-12-23"
+date: "2026-12-24"
 slug: "blog/wails-v3-2-released"
 image: "/assets/blog-images/v3-2-share.jpg"
 sourcePath: "blog/wails-v3-2-released.md"
@@ -196,7 +196,7 @@ From there:
 
 ## This release's fixes and improvements
 
-Since v3.1.0, this release brings **136 fixes, 25 new features, six performance improvements and two security hardening changes**. Some of the highlights:
+Since v3.1.0, this release brings **50 fixes, six new features, a security fix and four other changes**. Some of the highlights:
 
 - **Linux.** A tray with a menu and no click action opens the menu on left-click [#6687](https://github.com/wailsapp/wails/pull/6687), and tray menus refresh on `Menu.Update` [#6314](https://github.com/wailsapp/wails/pull/6314). Apps without a session bus now run instead of exiting [#6281](https://github.com/wailsapp/wails/pull/6281), a blocked WebKit sandbox is detected and explained by `wails3 doctor` [#6310](https://github.com/wailsapp/wails/pull/6310), and a position set on a hidden GTK4 window is applied when it is shown [#6736](https://github.com/wailsapp/wails/pull/6736).
 - **Windows.** WebView2 can sign in with the Windows account [#6612](https://github.com/wailsapp/wails/pull/6612), `app.SetIcon` works [#6502](https://github.com/wailsapp/wails/pull/6502), shutdown hooks run when the last window closes [#6507](https://github.com/wailsapp/wails/pull/6507), and context menus open below the cursor [#6335](https://github.com/wailsapp/wails/pull/6335).
