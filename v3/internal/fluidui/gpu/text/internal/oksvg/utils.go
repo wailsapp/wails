@@ -24,12 +24,10 @@ func parseColorValue(v string) (uint8, error) {
 		if err != nil {
 			return 0, err
 		}
-		return uint8(n * 0xFF / 100), nil
+		return uint8(min(max(n, 0), 100) * 0xFF / 100), nil
 	}
 	n, err := strconv.Atoi(strings.TrimSpace(v))
-	if n > 255 {
-		n = 255
-	}
+	n = min(max(n, 0), 255)
 	return uint8(n), err
 }
 
