@@ -1,6 +1,6 @@
 {
   "package": "application",
-  "build": "linux && purego && !gtk3 && !android && !server",
+  "build": "linux && (purego || fluidui) && !gtk3 && !android && !server",
   "headers": [
     "gtk/gtk.h",
     "webkit/webkit.h",
