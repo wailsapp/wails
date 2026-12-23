@@ -70,18 +70,28 @@ func (r *Recorder) Add(record Record) uint64 {
 // attribute names what was running. Go cannot say which goroutine called Set, so
 // without a Cause from the caller this is a coincidence in time, and says so. An
 // event being delivered comes first: that takes microseconds, where an action may
-// run for seconds.
+// run for seconds. An action that event started comes before it, though: it may
+// already be running before the delivery ends, and its own Cause leads back to
+// the event, so the chain keeps both.
 func (r *Recorder) attribute(record *Record) {
 	if record.Cause != 0 {
 		record.Attribution = Certain
 		return
 	}
 	var candidates []uint64
-	if event := r.delivering.Load(); event != 0 {
+	event := r.delivering.Load()
+	for _, action := range slices.Backward(r.running) {
+		if event != 0 && action >= r.oldest() && r.ring[r.slot(action)].Cause == event {
+			candidates = append(candidates, action)
+		}
+	}
+	if event != 0 {
 		candidates = append(candidates, event)
 	}
 	for _, action := range slices.Backward(r.running) {
-		candidates = append(candidates, action)
+		if !slices.Contains(candidates, action) {
+			candidates = append(candidates, action)
+		}
 	}
 	if len(candidates) == 0 {
 		record.Attribution = Background

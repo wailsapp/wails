@@ -84,6 +84,13 @@ func TestAttribution(t *testing.T) {
 	delivering := r.Add(Record{Kind: KindProperty})
 	r.Delivering(0)
 	after := r.Add(Record{Kind: KindProperty})
+	// The action an event started can run before that event's delivery ends.
+	pressed := r.Add(Record{Kind: KindEvent, View: "c"})
+	r.Delivering(pressed)
+	started := r.Add(Record{Kind: KindAction, Phase: PhaseStart, View: "c", Cause: pressed})
+	early := r.Add(Record{Kind: KindProperty})
+	r.Delivering(0)
+	r.Add(Record{Kind: KindAction, Phase: PhaseEnd, Cause: started})
 	got := map[uint64]Record{}
 	for _, record := range r.Since(0, 0).Records {
 		got[record.Seq] = record
@@ -101,6 +108,7 @@ func TestAttribution(t *testing.T) {
 	check("one action", during, During, first, "a")
 	check("an event", delivering, During, event, "a")
 	check("everything finished", after, Background, 0, "")
+	check("an action the event started", early, During, started, "c", pressed)
 }
 
 func TestValues(t *testing.T) {
