@@ -626,9 +626,8 @@ func (w *windowsWebviewWindow) run() {
 		if w.parent.isDestroyed() {
 			// The window was closed, or the application quit, while WebView2 was
 			// starting. The window was not registered yet, so finish closing it.
-			w.requestCancellation.close()
+			w.destroy()
 			w.chromium.Close()
-			w32.DestroyWindow(w.hwnd)
 			getNativeApplication().unregisterWindow(w)
 			return
 		}

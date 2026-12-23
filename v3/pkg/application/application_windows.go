@@ -419,12 +419,13 @@ func (m *windowsApp) unregisterSystemTray(result *windowsSystemTray) {
 }
 
 // hasOpenWindow reports whether the application has a window that is not closed.
-// Unlike windowMap, that includes windows that have not finished starting.
+// Unlike windowMap, that includes windows that have not finished starting. It
+// does not include windows that were added but never run.
 func (m *windowsApp) hasOpenWindow() bool {
 	m.parent.windowsLock.RLock()
 	defer m.parent.windowsLock.RUnlock()
 	for _, window := range m.parent.windows {
-		if w, ok := window.(*WebviewWindow); ok && !w.isDestroyed() {
+		if w, ok := window.(*WebviewWindow); ok && w.runRequested.Load() && !w.isDestroyed() {
 			return true
 		}
 	}

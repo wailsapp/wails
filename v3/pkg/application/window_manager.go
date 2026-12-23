@@ -59,6 +59,7 @@ func (wm *WindowManager) NewWithOptions(windowOptions WebviewWindowOptions) *Web
 
 func (wm *WindowManager) addAndRun(newWindow *WebviewWindow) {
 	id := newWindow.ID()
+	newWindow.runRequested.Store(true)
 
 	wm.app.windowsLock.Lock()
 	wm.app.windows[id] = newWindow

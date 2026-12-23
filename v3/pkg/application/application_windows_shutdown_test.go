@@ -177,9 +177,11 @@ func TestClosingAWindowWhileAnotherStartsKeepsAppRunning(t *testing.T) {
 
 	asked := 0
 	starting := &WebviewWindow{id: 1}
+	starting.runRequested.Store(true)
+	onlyAdded := &WebviewWindow{id: 2}
 	app := &App{
 		options: Options{ShouldQuit: func() bool { asked++; return false }},
-		windows: map[uint]Window{1: starting},
+		windows: map[uint]Window{1: starting, 2: onlyAdded},
 	}
 	wa := &windowsApp{
 		parent:       app,

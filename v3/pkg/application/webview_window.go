@@ -211,7 +211,10 @@ type WebviewWindow struct {
 	destroyed     bool
 	destroyedLock sync.RWMutex
 	closeStarted  atomic.Bool
-	nativeClosed  atomic.Bool
+	// runRequested is set once the window is going to run, as opposed to only
+	// having been added to the window manager.
+	runRequested atomic.Bool
+	nativeClosed atomic.Bool
 
 	runtimeLoaded  bool
 	pendingJS      []string
@@ -536,6 +539,7 @@ func (w *WebviewWindow) SetSize(width, height int) Window {
 }
 
 func (w *WebviewWindow) Run() {
+	w.runRequested.Store(true)
 	if w.impl != nil {
 		return
 	}
