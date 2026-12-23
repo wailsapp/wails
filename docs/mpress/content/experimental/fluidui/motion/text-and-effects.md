@@ -5,7 +5,7 @@ slug: "experimental/fluidui/motion/text-and-effects"
 sourcePath: "experimental/fluidui/motion/text-and-effects.md"
 ---
 
-These run on the GPU, so they need one. `wails3 shot`, and a machine with no GPU, show ordinary text, and an opaque surface in place of glass.
+These run on the GPU. `wails3 shot` draws with reduced motion, so animated text shows as ordinary text, and glass is still drawn. Glass is an opaque surface when `GlassOptions.ReducedTransparency` is set, or where the renderer cannot draw a backdrop.
 
 ## Text
 

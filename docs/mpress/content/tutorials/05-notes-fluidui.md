@@ -15,7 +15,7 @@ FluidUI is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on)
 @end
 
 @note{type="tip"}
-For the finished app in one step, see [Write a notes app](/experimental/fluidui/notes-app/). To make one without writing Go, see [A notes app from a data file](/experimental/constructor/notes-app/).
+For a similar app in one step, which saves to a JSON file, see [Lists, forms and data](/experimental/fluidui/notes-app/). To make one without writing Go, see [A notes app from a data file](/experimental/constructor/notes-app/).
 
 @end
 
@@ -161,7 +161,7 @@ func main() {
 
 ![Three notes in a list](/assets/tutorials/notes-fluidui/list.png)
 
-Start at `main`, because it is the same in every Wails application. `application.New` makes the application, which owns everything that is not a window's content: its name, menus, dialogs, services and events. `app.Window` is where windows come from, and `NewFluidUIWindow` asks for one, with a title and a size. `app.Run` starts the application and returns when it quits. On macOS an application keeps running when its last window closes unless it asks not to, and the `Mac` line asks. Windows and Linux quit by themselves.
+Start at `main`, because it is the same in every Wails application. `application.New` makes the application, which owns everything that is not a window's content: its name, menus, dialogs, services and events. `app.Window` is where windows come from, and `NewFluidUIWindow` asks for one, with a title and a size. `app.Run` starts the application and runs until it quits; on macOS it does not return. On macOS an application keeps running when its last window closes unless it asks not to, and the `Mac` line asks. Windows and Linux quit by themselves.
 
 `window.Content` is what the window shows. It takes your function, which runs before the first frame and returns everything in the window.
 

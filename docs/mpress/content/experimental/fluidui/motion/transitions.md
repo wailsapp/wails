@@ -77,9 +77,9 @@ func shader() fluidui.Element {
 
 `uv` runs from 0 to 1 across the component, and `progress` from 0 when hidden to 1 when shown. `color` is the component's premultiplied colour at that point, and what you return must be premultiplied too. `params` holds the four `Parameters`, which can change without compiling anything.
 
-A shader is compiled when it is first used, which can take a moment, so the first play of a long shader can skip a few frames. `ConfigureComponentTransition` compiles it straight away and returns a compile error without changing the live effect, so call it from a button or at startup if you would rather find out early. Source is limited to 64 KiB, and up to 32 compiled shaders are kept at a time.
+A shader is compiled when it is first used, which can take a moment, so the first play of a long shader can skip a few frames. Once the window is drawing, `ConfigureComponentTransition` compiles it straight away and returns a compile error without changing the live effect, so call it from a button if you would rather find out early. A shader set while the window is still opening is checked at its first frame, and a widget whose shader fails falls back to a fade. Source is limited to 64 KiB, and up to 32 compiled shaders are kept at a time.
 
-A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so `wails3 shot` shows the component at the end of its transition.
+A shader moves pixels and nothing else. Clicks land where the layout says. `wails3 shot` draws with reduced motion, so it shows the component at the end of its transition.
 
 Shaders are only available from Go. A view file can name a built-in effect, but it has no form for a shader. See [Motion in views](/experimental/fluidui/motion/views/).
 

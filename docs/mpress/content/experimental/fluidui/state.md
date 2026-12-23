@@ -138,8 +138,8 @@ Each of these is a method on an element. It takes a `Ref` of the type shown.
 | `BindEnabled` | `bool` | any element | shows |
 | `BindVisible` | `bool` | any element; a dialog or other overlay opens and closes | shows |
 | `BindOpen` | `bool` | dialog, alert dialog, sheet, drawer, popover, hover card, collapsible, accordion | both ways |
-| `BindTitle` | `string` | dialog, alert dialog, sheet, drawer, popover, hover card | shows |
-| `BindDescription` | `string` | dialog, alert dialog, sheet, drawer, popover, hover card | shows |
+| `BindTitle` | `string` | dialog, alert dialog, sheet, popover, hover card (a drawer takes its title from `DrawerOptions`) | shows |
+| `BindDescription` | `string` | dialog, alert dialog, sheet, popover, hover card | shows |
 | `BindError` | `string` | input, textarea, date picker or time picker that is in a form; empty clears it | shows |
 | `BindImage` | `string`, an image source | image, avatar | shows |
 | `BindMorphState` | `string` | an element with morph states | shows |

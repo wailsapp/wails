@@ -12,7 +12,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 init -n <name> -t fluid-starter` | Create a project in Go, as in [Create an application](/experimental/fluidui/#create-an-application). Add `--look australis` for the other look, or `--no-git` to leave out the repository |
 | `wails3 init -n <name> -t fluid-sidebar` | Create a project from a layout: `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, `fluid-wizard` or `fluid-launcher`, as in [Start from a layout](#start-from-a-layout) |
 | `wails3 init -n <name> -t fluid-motion` | Create the motion tour, one `main.go` with every kind of animation in it |
-| `wails3 init -n <name> -t fluid-components` | Create the component gallery: [every component](/experimental/fluidui/components/), live, in Go you can copy from |
+| `wails3 init -n <name> -t fluid-components` | Create the component gallery: [a gallery of components](/experimental/fluidui/components/), live, in Go you can copy from |
 | `wails3 init -n <name> -t demo-notes` | Create an example: `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery` or `demo-settings`. Each comes with sample data and a README saying what to look at |
 | `wails3 init -l --json` | List the templates as JSON |
 | `wails3 docs` | Open the Wails documentation in a browser, at its first-application guide |

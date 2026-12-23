@@ -343,8 +343,9 @@ The corners are the element's `Radius`, or those of the panel its skin paints. C
 
 `url(file)` names a file from the view's folder. Keep pictures in the project's
 `views/assets` folder and name them as `url(assets/photo.jpg)`. That folder is embedded with
-the views, so the pictures are in the built application too. A picture anywhere else may show while
-you work on the view, but is left out of the binary.
+the views, so the pictures are in the built application too. PNG, JPEG and GIF files directly beside the
+views are bundled too. A picture anywhere else may show while you work on the view, but is
+left out of the binary.
 
 ### Size, repeat and position
 

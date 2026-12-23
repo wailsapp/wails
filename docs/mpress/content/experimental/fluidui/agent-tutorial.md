@@ -340,7 +340,7 @@ as `change`, its variant as `tone`, and the text as `period`. Each use can then 
 ### Access limits
 
 Constructor listens only on this computer, and only while the wizard or the component is
-open. It offers the component tools and nothing else. The agent does not get your mouse, your
+open. It offers the component tools and the two tutorial tools, and none that drive the window. The agent does not get your mouse, your
 keyboard or your close button.
 
 ## If something goes wrong
@@ -356,8 +356,8 @@ keyboard or your close button.
 - **Constructor's command has a port other than 8766.** Something else had 8766, so
   Constructor took a free one. Run the command it shows, which has the right port.
 
-Every tool of the first two servers is listed in
-[Screenshots and AI agents](/experimental/fluidui/agents/), and the view tools in
+The running application's tools are listed in
+[Screenshots and AI agents](/experimental/fluidui/agents/), and every `wails3 mcp` tool in
 [Work with an AI agent](/experimental/constructor/agents/).
 
 Next: [Build and package](/experimental/fluidui/build/).

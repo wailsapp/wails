@@ -11,8 +11,8 @@ app in one file, and then explains each part. Replace everything in `main.go` wi
 save.
 
 It assumes [State and binding](/experimental/fluidui/state/) and
-[Events and actions](/experimental/fluidui/events/). If you would rather build the same app a
-step at a time, follow the tutorial, [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/).
+[Events and actions](/experimental/fluidui/events/). If you would rather build a similar app a
+step at a time, with SQLite storage, follow the tutorial, [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/).
 To make a notes app without writing Go, see
 [A notes app from a data file](/experimental/constructor/notes-app/).
 

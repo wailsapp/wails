@@ -1,11 +1,11 @@
 ---
 title: "Component gallery"
-description: "Make a project with every FluidUI component in it, live, including buttons, charts, a map and a PDF viewer, and copy the Go for any of them."
+description: "Make a project with a live gallery of FluidUI components, including buttons, charts, a map and a PDF viewer, and copy the Go for any of them."
 slug: "experimental/fluidui/components"
 sourcePath: "experimental/fluidui/components.md"
 ---
 
-One template has every component in it, each one working. Make a project from it:
+One template shows many of the components, each one working. Make a project from it:
 
 ```sh
 wails3 init -n components -t fluid-components
@@ -60,13 +60,13 @@ wails3 dev
 ### Switch light and dark
 
 The switch in the header changes between light and dark, and the window follows your
-desktop's choice until you use it.
+desktop's choice. After you use it, the switch holds until the desktop's setting next changes.
 
 ## What is in it
 
 - Controls: buttons, a button that confirms only when held, toggles, sliders, a dial, inputs,
   tags, date and time, colour, menus and context menus.
-- Data: a data grid with sorting, filtering, paging and cells you can edit, a virtual grid of
+- Data: data grids with sorting, resizing, reordering and paging, and one with cells you can edit, a virtual grid of
   1,200 cards, a tree, a property list and an outline.
 - Charts: bars, a donut and a treemap, a tone curve and a relationship graph.
 - Documents: rich text you can edit, Markdown, a unified diff, a terminal and a PDF viewer.

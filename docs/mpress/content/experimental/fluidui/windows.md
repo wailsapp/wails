@@ -103,9 +103,10 @@ on the web, so leave room for them: about 28 pixels at the top, or 52 with a too
 
 ### See-through windows
 
-A see-through window is `BackgroundType: application.BackgroundTypeTranslucent` or
-`Transparent`, and on macOS `Mac.Backdrop`, which can be Liquid Glass, and on Windows
-`Windows.BackdropType`, for Mica and Acrylic. The page stops being painted, so the backdrop
+On Windows and Linux a see-through window is `BackgroundType:
+application.BackgroundTypeTranslucent` or `Transparent`, and on Windows
+`Windows.BackdropType` picks Mica or Acrylic. On macOS `BackgroundType` is not what counts:
+`Mac.Backdrop`, which can be Liquid Glass, makes it see-through. The page stops being painted, so the backdrop
 shows, and your widgets and text are drawn on it as usual. This is the theme's `Background`: it
 is cleared unless your theme gives it some transparency of its own, which then tints the
 backdrop. Paint what should stay solid, such as a content area, with `fluidui.ColorCard`.
