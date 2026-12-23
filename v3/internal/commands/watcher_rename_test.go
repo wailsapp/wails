@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -137,5 +138,79 @@ func TestWatcherRebuildsOnSave(t *testing.T) {
 			time.Sleep(1500 * time.Millisecond)
 			assert.Equal(t, before, starts(), "this change must not rebuild")
 		})
+	}
+}
+
+// TestWatcherFollowsReplacedFilesInWebProjects runs Watcher for a web project and
+// saves by replacing the file, as sed -i and JetBrains do (#6777). The event map is
+// global and only ever widened, so the check runs in a process of its own, where no
+// other test has widened it first.
+func TestWatcherFollowsReplacedFilesInWebProjects(t *testing.T) {
+	executable, err := os.Executable()
+	require.NoError(t, err)
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	child := exec.Command(executable, "-test.run=^TestWatcherWebProjectChild$", "-test.v")
+	child.Env = append(os.Environ(), "WATCHER_WEB_PROJECT="+root)
+	output, err := child.CombinedOutput()
+	require.NoError(t, err, "%s", output)
+	require.Contains(t, string(output), "--- PASS: TestWatcherWebProjectChild", "%s", output)
+}
+
+// TestWatcherWebProjectChild is the process TestWatcherFollowsReplacedFilesInWebProjects
+// starts.
+func TestWatcherWebProjectChild(t *testing.T) {
+	root := os.Getenv("WATCHER_WEB_PROJECT")
+	if root == "" {
+		t.Skip("run by TestWatcherFollowsReplacedFilesInWebProjects")
+	}
+	executable, err := os.Executable()
+	require.NoError(t, err)
+	t.Chdir(root)
+	log := filepath.Join(root, "starts.log")
+	t.Setenv("WATCHER_HELPER_LOG", log)
+
+	// A web project: build/config.yml without native: true, and no manifest.
+	config := fmt.Sprintf(`dev_mode:
+  root_path: .
+  log_level: error
+  debounce: 100
+  ignore:
+    dir: [bin]
+    watched_extension: ["*.go"]
+  executes:
+    - command: [%q, "-test.run=^TestWatcherHelperProcess$"]
+      type: primary
+      exit_policy: ignore
+`, executable)
+	require.NoError(t, os.MkdirAll(filepath.Join(root, "build"), 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(root, "build", "config.yml"), []byte(config), 0o644))
+	require.NoError(t, os.WriteFile(filepath.Join(root, "main.go"), []byte("package main\n"), 0o644))
+	require.False(t, nativeProject(defaultProjectConfig))
+	// As in TestWatcherRebuildsOnSave: FSEvents can report these files' creation late.
+	time.Sleep(2 * time.Second)
+
+	stop := make(chan struct{})
+	done := make(chan error, 1)
+	go func() { done <- Watcher(&WatcherOptions{Config: "build/config.yml", stop: stop}) }()
+
+	starts := func() int {
+		data, _ := os.ReadFile(log)
+		return strings.Count(string(data), "started")
+	}
+	require.Eventually(t, func() bool { return starts() > 0 }, 10*time.Second, 20*time.Millisecond, "the program did not start")
+	time.Sleep(300 * time.Millisecond)
+	before := starts()
+
+	require.NoError(t, os.WriteFile("main.go.tmp", []byte("package main // saved\n"), 0o644))
+	require.NoError(t, os.Rename("main.go.tmp", "main.go"))
+	assert.Eventually(t, func() bool { return starts() > before }, 5*time.Second, 20*time.Millisecond, "a save that replaces the file did not rebuild")
+
+	close(stop)
+	select {
+	case err := <-done:
+		require.NoError(t, err)
+	case <-time.After(15 * time.Second):
+		t.Fatal("Watcher did not stop")
 	}
 }
