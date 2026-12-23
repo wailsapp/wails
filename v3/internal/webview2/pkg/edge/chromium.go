@@ -229,6 +229,12 @@ func (e *Chromium) Embed(hwnd uintptr) bool {
 	return true
 }
 
+// Fatal reports err and exits, as Embed does. It is for callers that use
+// EmbedWithError because only some of its failures are fatal to them.
+func (e *Chromium) Fatal(err error) {
+	e.errorCallback(err)
+}
+
 // EmbedWithError creates a controller without terminating the process on failure.
 // Use a fresh Chromium on the UI thread; a failed instance cannot be reused.
 func (e *Chromium) EmbedWithError(hwnd uintptr) (err error) {

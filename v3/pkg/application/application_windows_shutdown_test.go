@@ -9,6 +9,7 @@ import (
 	"runtime"
 	"sync/atomic"
 	"testing"
+	"unsafe"
 
 	"github.com/wailsapp/wails/v3/pkg/w32"
 )
@@ -107,5 +108,55 @@ func TestUnregisterLastWindowRunsShutdown(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// Destroying the main thread window quits the application again. That must not
+// ask ShouldQuit again: it used to be called more than 30 times (#6645).
+func TestQuitAsksShouldQuitOnce(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+	previous := globalApplication
+	defer func() { globalApplication = previous }()
+
+	asked, hooks := 0, 0
+	app := &App{
+		ctx:    context.Background(),
+		cancel: func() {},
+		Logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
+		options: Options{
+			ShouldQuit: func() bool { asked++; return asked > 1 },
+			Windows:    WindowsOptions{WndClass: "WailsQuitTest"},
+		},
+	}
+	wa := &windowsApp{
+		parent:    app,
+		instance:  w32.GetModuleHandle(""),
+		windowMap: make(map[w32.HWND]*windowsWebviewWindow),
+	}
+	app.impl = wa
+	globalApplication = app
+	wa.init()
+	defer user32.NewProc("UnregisterClassW").Call(uintptr(unsafe.Pointer(wa.windowClass.ClassName)), uintptr(wa.instance))
+	wa.initMainLoop()
+	app.OnShutdown(func() { hooks++ })
+
+	app.Quit()
+	if asked != 1 || hooks != 0 || !w32.IsWindow(wa.mainThreadWindowHWND) {
+		t.Fatalf("after a refused quit: asked %d times, %d hooks ran, window exists: %v",
+			asked, hooks, w32.IsWindow(wa.mainThreadWindowHWND))
+	}
+
+	app.Quit()
+	var msg w32.MSG
+	quit := false
+	for w32.PeekMessage(&msg, 0, 0, 0, w32.PM_REMOVE) {
+		quit = quit || msg.Message == w32.WM_QUIT
+	}
+	if asked != 2 || hooks != 1 {
+		t.Errorf("after an accepted quit: asked %d times in total, want 2; %d hooks ran, want 1", asked, hooks)
+	}
+	if !quit || w32.IsWindow(wa.mainThreadWindowHWND) {
+		t.Errorf("WM_QUIT posted: %v, main thread window still exists: %v", quit, w32.IsWindow(wa.mainThreadWindowHWND))
 	}
 }

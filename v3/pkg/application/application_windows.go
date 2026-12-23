@@ -57,6 +57,9 @@ type windowsApp struct {
 	// Restart taskbar flag
 	restartingTaskbar atomic.Bool
 
+	// Set once the quit has been accepted. Main thread only.
+	quitting bool
+
 	// Last used icon from SetIcon, if any
 	currentIcon w32.HICON
 }
@@ -241,9 +244,12 @@ func (m *windowsApp) run() error {
 }
 
 func (m *windowsApp) destroy() {
-	if !globalApplication.shouldQuit() {
+	// Closing the last window and destroying the main thread window both quit
+	// the application, so this is called again while it is running.
+	if m.quitting || !globalApplication.shouldQuit() {
 		return
 	}
+	m.quitting = true
 	globalApplication.cleanup()
 
 	// Release icons, if any
