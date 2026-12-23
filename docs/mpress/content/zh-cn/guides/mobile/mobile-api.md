@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="实验性功能"}
-移动端支持尚处于实验阶段，未来版本中可能会发生变化。
-
-@end
-
 原生移动端功能通过以下两种方式提供：
 
 - **平台专用管理器**——`application.IOS`（位于`//go:build ios`文件中）和`application.Android`（位于`//go:build android`文件中）。所有平台特定功能都应使用这些管理器。有关各平台提供的完整 API，请参阅[iOS](/guides/mobile/ios/)和[Android](/guides/mobile/android/)参考文档。

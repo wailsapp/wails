@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "0e81956092a547b96fef",
+  "sourceFile": "experimental/fluidui/reference/components/skeleton.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "8266876e93be10243fde722fdc49f2d1af24dbe9547608bf69fe4eb3a285a6a0",
+      "machineHash": "8266876e93be10243fde722fdc49f2d1af24dbe9547608bf69fe4eb3a285a6a0",
+      "machineText": "위 그림을 그린 코드입니다. `Element`을 반환하며, 이를 받는 창 트리의 어느 위치에나 배치할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "targetHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "machineHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "machineText": "NewSkeleton",
+      "status": "machine-translated",
+      "sourcePreview": "NewSkeleton",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "b6e0638578916dac72179d408bb60f00ef5248a5015cbd594bb9da7fe09484b4",
+      "targetHash": "9e0ea6a13ab8497152f4fd49b78a0d3a050f1e410226bdc5a23fb826dfd00c55",
+      "machineHash": "9e0ea6a13ab8497152f4fd49b78a0d3a050f1e410226bdc5a23fb826dfd00c55",
+      "machineText": "터미널에서 이 API를 읽으려면 위 이름 중 하나를 사용하여 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    },
+    "fm-description": {
+      "sourceHash": "1507e9d70c796f83c3eb8f648bbd77f18dff82c92ae087562a3c657df636908c",
+      "targetHash": "48adb3fb323e29d4a977b9940ab2a4392bc1697c23fdc0df744d76acbc7f8ff7",
+      "machineHash": "48adb3fb323e29d4a977b9940ab2a4392bc1697c23fdc0df744d76acbc7f8ff7",
+      "machineText": "스켈레톤은 아직 로드 중인 콘텐츠의 자리를 차지하는 연한 회색 블록으로, 콘텐츠가 표시될 때 페이지가 갑자기 움직이지 않도록 합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "A skeleton is a soft grey block that holds the place of content still loading, so the page does not …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    },
+    "fm-title": {
+      "sourceHash": "ea5f6bdc79b884c397d6163ed999deafd3908d8c928097911d4085a99ef1b575",
+      "targetHash": "88f2b9e7b7234e97bce1e31cba3441ff72eeb75042fa90ca0d81b829e40ead16",
+      "machineHash": "88f2b9e7b7234e97bce1e31cba3441ff72eeb75042fa90ca0d81b829e40ead16",
+      "machineText": "스켈레톤",
+      "status": "machine-translated",
+      "sourcePreview": "Skeleton",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "72c7e4a532d5c3d2c784211233b542848950c5569dd71b9e914058c4df4d1d94",
+      "targetHash": "5be9082a3dfa83ac7cd277c9dfe2b42c0e5b9ee6e13b313974061ef9c3582d1a",
+      "machineHash": "5be9082a3dfa83ac7cd277c9dfe2b42c0e5b9ee6e13b313974061ef9c3582d1a",
+      "machineText": "길이가 서로 다른 회색 막대 두 개 옆에 회색 원이 있는 모습으로, 제목과 부제목이 포함된 아바타의 윤곽",
+      "status": "machine-translated",
+      "sourcePreview": "A grey circle with two grey bars of different lengths beside it, the outline of an avatar with a tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "72c7e4a532d5c3d2c784211233b542848950c5569dd71b9e914058c4df4d1d94",
+      "targetHash": "5be9082a3dfa83ac7cd277c9dfe2b42c0e5b9ee6e13b313974061ef9c3582d1a",
+      "machineHash": "5be9082a3dfa83ac7cd277c9dfe2b42c0e5b9ee6e13b313974061ef9c3582d1a",
+      "machineText": "길이가 서로 다른 회색 막대 두 개 옆에 회색 원이 있는 모습으로, 제목과 부제목이 포함된 아바타의 윤곽",
+      "status": "machine-translated",
+      "sourcePreview": "A grey circle with two grey bars of different lengths beside it, the outline of an avatar with a tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:27:11Z"
+    }
+  }
+}

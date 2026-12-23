@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "985c56d560bbc1db46a9",
+  "sourceFile": "experimental/fluidui/reference/components/separator.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "0b682f399fab817f6f4e22b398b0b30f412e79c67511667ea601a8ae6acb2995",
+      "machineHash": "0b682f399fab817f6f4e22b398b0b30f412e79c67511667ea601a8ae6acb2995",
+      "machineText": "위 그림을 그리는 데 사용한 코드입니다. 이 코드는 `Element`을 반환하며, 창 트리에서 이를 받는 곳이라면 어디에든 배치할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "targetHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "machineHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "machineText": "NewSeparator",
+      "status": "machine-translated",
+      "sourcePreview": "NewSeparator",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "3efe40f391e755e287abe2eb8d2ed9c0975e00d5b1d6577ba9b9e8e644a03a92",
+      "targetHash": "dc99ac7143c39ee49ae6e2e910fab0ac8f12623afbefdb8ef535fd64eecfad68",
+      "machineHash": "dc99ac7143c39ee49ae6e2e910fab0ac8f12623afbefdb8ef535fd64eecfad68",
+      "machineText": "터미널에서 이 API를 읽으려면 위에 나온 이름 중 하나와 함께 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator`, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    },
+    "fm-description": {
+      "sourceHash": "b45abeb8523c71075f783e29bf907f3e593c8e8e0474421b48ad463c3342f913",
+      "targetHash": "4a2fa57bce2d15c02a1374b5c816ae6d68db525e52add51b418649e92c5c365e",
+      "machineHash": "4a2fa57bce2d15c02a1374b5c816ae6d68db525e52add51b418649e92c5c365e",
+      "machineText": "구분선은 열을 가로질러 콘텐츠를 나누거나 행에서 인접한 항목 사이를 나누는 가는 선입니다. 가로로 표시하려면 높이를 1픽셀로 지정하고, 항목 사이에 세로로 표시하려면 너비를 1픽셀로 지정한 뒤 높이를 설정하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "A separator is a thin line that divides content, across a column or between neighbours in a row. Giv…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    },
+    "fm-title": {
+      "sourceHash": "be237eda7fff4fd3596647c9665e5ec5f502602c74167b939b587a2abcbda156",
+      "targetHash": "d9488fcb2def80e5d54ab61bbb21203b08d5484c74e39c151aecc09d48993dd2",
+      "machineHash": "d9488fcb2def80e5d54ab61bbb21203b08d5484c74e39c151aecc09d48993dd2",
+      "machineText": "구분선",
+      "status": "machine-translated",
+      "sourcePreview": "Separator",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "377d6cf85e5c1ad3660ccea71c3c7c473df3c2d73540f20d6ed0056000d39591",
+      "targetHash": "371c7ec3ca880819c76576b77d5ee9ef78f7edabc91a5d6c912ecb5cc9f3eb7e",
+      "machineHash": "371c7ec3ca880819c76576b77d5ee9ef78f7edabc91a5d6c912ecb5cc9f3eb7e",
+      "machineText": "제목과 태그라인, 가로선, 그리고 그 아래에 짧은 세로선으로 구분된 Docs, Source, Blog 링크 세 개",
+      "status": "machine-translated",
+      "sourcePreview": "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "377d6cf85e5c1ad3660ccea71c3c7c473df3c2d73540f20d6ed0056000d39591",
+      "targetHash": "371c7ec3ca880819c76576b77d5ee9ef78f7edabc91a5d6c912ecb5cc9f3eb7e",
+      "machineHash": "371c7ec3ca880819c76576b77d5ee9ef78f7edabc91a5d6c912ecb5cc9f3eb7e",
+      "machineText": "제목과 태그라인, 가로선, 그리고 그 아래에 짧은 세로선으로 구분된 Docs, Source, Blog 링크 세 개",
+      "status": "machine-translated",
+      "sourcePreview": "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:25:40Z"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "0e81956092a547b96fef",
+  "sourceFile": "experimental/fluidui/reference/components/skeleton.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineText": "示例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "45c74196a8d5ec7ef2b08c184c26e728225ecd1d71f17ff2948019b16988bc3a",
+      "machineHash": "45c74196a8d5ec7ef2b08c184c26e728225ecd1d71f17ff2948019b16988bc3a",
+      "machineText": "以下代码绘制了上图。它返回一个`Element`，可将其放在窗口树中任何接受该类型的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "targetHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "machineHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "machineText": "NewSkeleton",
+      "status": "machine-translated",
+      "sourcePreview": "NewSkeleton",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "b6e0638578916dac72179d408bb60f00ef5248a5015cbd594bb9da7fe09484b4",
+      "targetHash": "ed3ff44e5b374c40937b49c74fe099471338e2176f25810e05bc65dfc2693305",
+      "machineHash": "ed3ff44e5b374c40937b49c74fe099471338e2176f25810e05bc65dfc2693305",
+      "machineText": "要在终端中阅读此 API，请使用上面的任意名称运行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    },
+    "fm-description": {
+      "sourceHash": "1507e9d70c796f83c3eb8f648bbd77f18dff82c92ae087562a3c657df636908c",
+      "targetHash": "c017716bed5dd035716751b3ff9d10ba6d528cf6c002a725d191dd36bd4f0a0d",
+      "machineHash": "c017716bed5dd035716751b3ff9d10ba6d528cf6c002a725d191dd36bd4f0a0d",
+      "machineText": "骨架屏是一个柔和的灰色块，用于为仍在加载的内容预留位置，避免内容出现时页面发生跳动。",
+      "status": "machine-translated",
+      "sourcePreview": "A skeleton is a soft grey block that holds the place of content still loading, so the page does not …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    },
+    "fm-title": {
+      "sourceHash": "ea5f6bdc79b884c397d6163ed999deafd3908d8c928097911d4085a99ef1b575",
+      "targetHash": "76f59696529a636cb4305633a5efd8a8cfdc6c31fd22d08093d454cdae43d8f1",
+      "machineHash": "76f59696529a636cb4305633a5efd8a8cfdc6c31fd22d08093d454cdae43d8f1",
+      "machineText": "骨架屏",
+      "status": "machine-translated",
+      "sourcePreview": "Skeleton",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "72c7e4a532d5c3d2c784211233b542848950c5569dd71b9e914058c4df4d1d94",
+      "targetHash": "4aa4521f048808b7bfdc4d41bf9b050145d7b06a2aa895b41c3fcfd12f10cdd2",
+      "machineHash": "4aa4521f048808b7bfdc4d41bf9b050145d7b06a2aa895b41c3fcfd12f10cdd2",
+      "machineText": "一个灰色圆形，旁边有两个长度不同的灰色条，勾勒出带标题和副标题的头像轮廓",
+      "status": "machine-translated",
+      "sourcePreview": "A grey circle with two grey bars of different lengths beside it, the outline of an avatar with a tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "72c7e4a532d5c3d2c784211233b542848950c5569dd71b9e914058c4df4d1d94",
+      "targetHash": "4aa4521f048808b7bfdc4d41bf9b050145d7b06a2aa895b41c3fcfd12f10cdd2",
+      "machineHash": "4aa4521f048808b7bfdc4d41bf9b050145d7b06a2aa895b41c3fcfd12f10cdd2",
+      "machineText": "一个灰色圆形，旁边有两个长度不同的灰色条，勾勒出带标题和副标题的头像轮廓",
+      "status": "machine-translated",
+      "sourcePreview": "A grey circle with two grey bars of different lengths beside it, the outline of an avatar with a tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:45Z"
+    }
+  }
+}

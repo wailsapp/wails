@@ -21,7 +21,7 @@ Le contrat de compatibilité de la version v3.0.0 couvre les applications de bur
 | macOS | Intel et Apple Silicon | Versions de macOS et de WebKit indiquées dans le guide d’installation |
 | Linux | amd64 et arm64 | GTK4 + WebKitGTK 6.0 par défaut ; GTK3 + WebKit2GTK 4.1 reste une option héritée `-tags gtk3` jusqu’à la version v3.0.x incluse et est supprimé dans la version v3.1 |
 
-Pour le développement, toutes les cibles nécessitent Go 1.26 ou une version ultérieure. La prise en charge d’Android et d’iOS reste expérimentale et ne fait pas partie du contrat de compatibilité stable pour les environnements de bureau.
+Toutes les cibles nécessitent Go 1.26 ou une version ultérieure pour le développement. Android et iOS sont pris en charge à partir de v3.2.0.
 
 ## Comment contribuer
 

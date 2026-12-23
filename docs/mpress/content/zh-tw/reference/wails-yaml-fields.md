@@ -14,8 +14,9 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `android.comments` | `string` | 否 |  | `"value"` | `ios,android` | 其他套件中繼資料註解。 |
 | `android.company` | `string` | 否 |  | `"value"` | `ios,android` | 公司或組織名稱。 |
 | `android.display_name` | `string` | 否 |  | `"Example App"` | `ios,android` | 行動平台顯示的名稱。 |
-| `android.icon` | `string` | 否 |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | 由使用者擁有、相對於專案的圖示檔案。 |
-| `android.manifest` | `string` | 否 |  | `"assets/manifest.xml"` | `windows,android` | 由使用者擁有、相對於專案的平台或套件資訊清單。 |
+| `android.formats` | `list(string)` | 否 |  | `["nsis"]` | `windows,darwin,linux,ios,android` | 針對此設定檔目標所產生的成品格式，或由 wails3 package 針對此平台所產生的成品格式。 |
+| `android.icon` | `string` | 否 |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | 相對於專案的使用者自有圖示檔案。 |
+| `android.manifest` | `string` | 否 |  | `"assets/manifest.xml"` | `windows,android` | 相對於專案的使用者自有平台或套件資訊清單。 |
 | `android.minimum_sdk` | `integer` | 否 |  | `24` | `android` | 支援的最低 Android SDK 層級。 |
 | `android.signing` | `object` | 否 |  | `{}` |  | 平台簽署設定。 |
 | `android.signing.certificate` | `string` | 否 |  | `"signing/upload.jks"` |  | 相對於專案的 Android 簽署金鑰庫檔案。 |
@@ -23,21 +24,21 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `android.signing.entitlements` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此欄位。 |
 | `android.signing.identity` | `string` | 否 |  | `"upload"` |  | 省略 key_alias 時使用的 Android 簽署金鑰別名。 |
 | `android.signing.key_alias` | `string` | 否 |  | `"upload"` |  | Android 簽署金鑰的別名。 |
-| `android.signing.provisioning_profile` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此欄位。 |
-| `android.signing.thumbprint` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此欄位。 |
-| `android.signing.timestamp_server` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此欄位。 |
+| `android.signing.provisioning_profile` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
+| `android.signing.thumbprint` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
+| `android.signing.timestamp_server` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項。 |
 | `android.target_sdk` | `integer` | 否 |  | `1` | `android` | 應用程式以此 Android SDK 層級為目標。 |
 | `android.version_code` | `integer` | 否 |  | `1` | `android` | 單調遞增的 Android 發行版本號碼。 |
 | `android.version_name` | `string` | 否 |  | `"1.0.0"` | `android` | 人類可讀的 Android 發行版本。 |
 | `binaries` | `map(object)` | 否 |  | `{}` |  | 與應用程式一併封裝的其他專案可執行檔。 |
 | `binaries["binary"].commit_symbol` | `string` | 否 |  | `"value"` |  | 透過連結器旗標接收應用程式 Git 修訂版本的完整限定 Go 字串變數。 |
-| `binaries["binary"].compiler_flags` | `list(string)` | 否 |  | `["all=-l"]` |  | 其他 Go 編譯器旗標。 |
+| `binaries["binary"].compiler_flags` | `list(string)` | 否 |  | `["all=-l"]` |  | 額外的 Go 編譯器旗標。 |
 | `binaries["binary"].environment` | `map(string)` | 否 |  | `{RELEASE: "true"}` |  | 新增至此作業的環境變數。 |
 | `binaries["binary"].kind` | `string` | 否 |  | `"value"` |  | 可執行檔種類：gui、cli 或 server；伴隨程式預設為 cli。 |
 | `binaries["binary"].ldflags` | `list(string)` | 否 |  | `["-X example/build.version=1.0.0"]` |  | 其他 Go 連結器旗標。 |
 | `binaries["binary"].package` | `string` | 否 |  | `"value"` |  | 包含一個 Go main 套件、相對於專案的目錄。 |
-| `binaries["binary"].tags` | `list(string)` | 否 |  | `["value"]` |  | 其他 Go 建置標籤。 |
-| `binaries["binary"].upx_level` | `integer` | 否 |  | `1` |  | 選用的 UPX 壓縮強度：0表示停用，或設為1至9；在 macOS 和開發期間會略過。 |
+| `binaries["binary"].tags` | `list(string)` | 否 |  | `["value"]` |  | 額外的 Go 建置標籤。 |
+| `binaries["binary"].upx_level` | `integer` | 否 |  | `1` |  | 選用的 UPX 壓縮強度；0 表示停用，或設為 1 至 9；在 macOS 與開發環境中會略過。 |
 | `build` | `object` | 否 |  | `{}` |  | 原生正式環境建置設定。 |
 | `build.compiler_flags` | `list(string)` | 否 | `[]` | `["all=-l"]` |  | 其他 Go 編譯器旗標。 |
 | `build.environment` | `map(string)` | 否 | `{}` | `{RELEASE: "true"}` |  | 新增至此作業的環境變數。 |
@@ -54,9 +55,10 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `darwin.build_number` | `integer` | 否 |  | `1` | `windows,darwin,linux,ios` | 平台建置編號。 |
 | `darwin.capabilities` | `list(string)` | 否 |  | `["internetClient"]` | `windows,darwin,linux,ios` | 應用程式要求的原生平台功能。 |
 | `darwin.cf_bundle_icon_name` | `string` | 否 |  | `"AppIcon"` | `darwin,ios` | Apple 資產目錄圖示集名稱。 |
-| `darwin.icon` | `string` | 否 |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | 相對於專案的使用者自有圖示檔案。 |
+| `darwin.formats` | `list(string)` | 否 |  | `["nsis"]` | `windows,darwin,linux,ios,android` | 針對此設定檔目標所產生的成品格式，或由 wails3 package 針對此平台所產生的成品格式。 |
+| `darwin.icon` | `string` | 否 |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | 由使用者擁有、相對於專案的圖示檔案。 |
 | `darwin.identifier` | `string` | 否 |  | `"com.example.app"` | `windows,darwin,linux` | 反向網域應用程式識別碼。 |
-| `darwin.info_plist` | `string` | 否 |  | `"assets/Info.plist"` | `darwin,ios` | 使用者自有的 Apple Info.plist 檔案。 |
+| `darwin.info_plist` | `string` | 否 |  | `"assets/Info.plist"` | `darwin,ios` | 使用者擁有的 Apple Info.plist 檔案。 |
 | `darwin.microphone_usage_description` | `string` | 否 |  | `"value"` | `darwin` | macOS 麥克風權限文字；若未設定使用者自有的權利檔案，則會產生音訊輸入權利。 |
 | `darwin.minimum_version` | `string` | 否 |  | `"12.0"` | `windows,darwin,linux,ios` | 支援的最低作業系統版本。 |
 | `darwin.notarization` | `object` | 否 |  | `{}` | `darwin` | macOS 公證設定。 |
@@ -71,16 +73,16 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `darwin.signing.entitlements` | `string` | 否 |  | `"signing/entitlements.plist"` |  | 相對於專案的 Apple 權利檔案。 |
 | `darwin.signing.identity` | `string` | 否 |  | `"Developer ID Application: Example"` |  | 來自鑰匙圈的 macOS 程式碼簽署身分識別；若要進行可攜式臨時簽署，請使用 -，或設定已匯出的憑證。 |
 | `darwin.signing.key_alias` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項。 |
-| `darwin.signing.provisioning_profile` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項。 |
+| `darwin.signing.provisioning_profile` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
 | `darwin.signing.thumbprint` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項。 |
 | `darwin.signing.timestamp_server` | `string` | 否 |  | `"https://timestamp.example.com"` |  | 用於可攜式憑證簽署的 RFC 3161 時間戳記 URL；經公證的憑證簽章需要此項。 |
 | `dev` | `object` | 否 |  | `{}` |  | 開發建置與監看器設定。 |
-| `dev.args` | `list(string)` | 否 |  | `["value"]` |  | 不經 shell 展開而傳遞的開發應用程式引數；桌面平台與 iOS 支援此功能。Android 要求使用空清單。 |
+| `dev.args` | `list(string)` | 否 |  | `["value"]` |  | 傳入開發版應用程式且不經 shell 展開的引數；支援桌面平台與 iOS。Android 要求使用空清單。 |
 | `dev.debounce_ms` | `integer` | 否 | `250` | `250` |  | 用於合併開發檔案變更的延遲時間。 |
 | `dev.exclude` | `list(string)` | 否 | `[".git",".wails","bin","node_modules","frontend/dist"]` | `["node_modules"]` |  | 開發監看器的排除模式。 |
 | `dev.grace_period_ms` | `integer` | 否 | `1500` | `1500` |  | 允許開發程序正常停止的時間。 |
 | `dev.log_level` | `string` | 否 | `warn` | `"info"` |  | 開發記錄的詳細程度。 |
-| `dev.tags` | `list(string)` | 否 | `[]` | `[]` |  | 額外的 Go 建置標籤。 |
+| `dev.tags` | `list(string)` | 否 | `[]` | `[]` |  | 其他 Go 建置標籤。 |
 | `dev.use_git_ignore` | `boolean` | 否 | `true` | `true` |  | 將 .gitignore 規則套用至開發監看器。 |
 | `dev.watch` | `list(string)` | 否 | `["**/*.go","wails.yaml"]` | `["**/*.go", "wails.yaml"]` |  | 開發監看器的包含模式。 |
 | `file_associations` | `map(object)` | 否 |  | `{}` |  | 具名檔案關聯註冊。 |
@@ -119,14 +121,15 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `ios.bundle_id` | `string` | 否 |  | `"com.example.app"` | `ios` | iOS 套件識別碼。 |
 | `ios.capabilities` | `list(string)` | 否 |  | `["internetClient"]` | `windows,darwin,linux,ios` | 應用程式要求的原生平台功能。 |
 | `ios.cf_bundle_icon_name` | `string` | 否 |  | `"AppIcon"` | `darwin,ios` | Apple 資產目錄圖示集名稱。 |
-| `ios.comments` | `string` | 否 |  | `"value"` | `ios,android` | 其他套件中繼資料註解。 |
+| `ios.comments` | `string` | 否 |  | `"value"` | `ios,android` | 額外的套件中繼資料註解。 |
 | `ios.company` | `string` | 否 |  | `"value"` | `ios,android` | 公司或組織名稱。 |
 | `ios.display_name` | `string` | 否 |  | `"Example App"` | `ios,android` | 行動平台顯示的名稱。 |
+| `ios.formats` | `list(string)` | 否 |  | `["nsis"]` | `windows,darwin,linux,ios,android` | 針對此設定檔目標所產生的成品格式，或由 wails3 package 針對此平台所產生的成品格式。 |
 | `ios.icon` | `string` | 否 |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | 相對於專案的使用者自有圖示檔案。 |
-| `ios.info_plist` | `string` | 否 |  | `"assets/Info.plist"` | `darwin,ios` | 使用者擁有的 Apple Info.plist 檔案。 |
+| `ios.info_plist` | `string` | 否 |  | `"assets/Info.plist"` | `darwin,ios` | 使用者自有的 Apple Info.plist 檔案。 |
 | `ios.minimum_version` | `string` | 否 |  | `"12.0"` | `windows,darwin,linux,ios` | 支援的最低作業系統版本。 |
 | `ios.signing` | `object` | 否 |  | `{}` |  | 平台簽署設定。 |
-| `ios.signing.certificate` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
+| `ios.signing.certificate` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項。 |
 | `ios.signing.credential` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
 | `ios.signing.entitlements` | `string` | 否 |  | `"signing/entitlements.plist"` |  | 相對於專案的 Apple 權利檔案。 |
 | `ios.signing.identity` | `string` | 否 |  | `"Apple Development: Example"` |  | 來自 macOS 鑰匙圈的 Apple 程式碼簽署身分。 |
@@ -135,9 +138,10 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `ios.signing.thumbprint` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
 | `ios.signing.timestamp_server` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
 | `linux` | `object` | 否 |  | `{}` |  | Linux 平台設定。 |
-| `linux.build_number` | `integer` | 否 |  | `1` | `windows,darwin,linux,ios` | 平台組建編號。 |
+| `linux.build_number` | `integer` | 否 |  | `1` | `windows,darwin,linux,ios` | 平台建置編號。 |
 | `linux.capabilities` | `list(string)` | 否 |  | `["internetClient"]` | `windows,darwin,linux,ios` | 應用程式要求的原生平台功能。 |
 | `linux.desktop_entry` | `string` | 否 |  | `"assets/app.desktop"` | `linux` | 使用者擁有的 Linux 桌面項目檔案。 |
+| `linux.formats` | `list(string)` | 否 |  | `["nsis"]` | `windows,darwin,linux,ios,android` | 針對此設定檔目標所產生的成品格式，或由 wails3 package 針對此平台所產生的成品格式。 |
 | `linux.icon` | `string` | 否 |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | 使用者擁有、相對於專案的圖示檔案。 |
 | `linux.identifier` | `string` | 否 |  | `"com.example.app"` | `windows,darwin,linux` | 反向網域格式的應用程式識別碼。 |
 | `linux.minimum_version` | `string` | 否 |  | `"12.0"` | `windows,darwin,linux,ios` | 支援的最低作業系統版本。 |
@@ -147,24 +151,28 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `linux.signing.credential` | `string` | 否 |  | `"LINUX_SIGNING_PASSPHRASE"` |  | 選用的環境變數，其中包含已匯出私密金鑰的複雜密碼；若金鑰未加密，請省略此項。 |
 | `linux.signing.entitlements` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
 | `linux.signing.identity` | `string` | 否 |  | `"builder"` |  | DEB 簽署角色；預設為 builder。Arch 的分離式簽署器不使用此項目。 |
-| `linux.signing.key_alias` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
-| `linux.signing.provisioning_profile` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
+| `linux.signing.key_alias` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項。 |
+| `linux.signing.provisioning_profile` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此欄位。 |
 | `linux.signing.thumbprint` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
-| `linux.signing.timestamp_server` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項。 |
+| `linux.signing.timestamp_server` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
 | `packages` | `map(object)` | 否 |  | `{}` |  | 具名套件格式設定。 |
 | `packages["format"].background` | `string` | 否 |  | `"assets/dmg-background.png"` | `dmg` | 使用者擁有的 DMG 背景影像。 |
 | `packages["format"].categories` | `list(string)` | 否 |  | `["Development"]` | `appimage` | 桌面選單類別。 |
 | `packages["format"].checksum` | `boolean` | 否 |  | `true` | `appimage` | 在 AppImage 旁一併發佈 SHA-256 總和檢查碼。 |
+| `packages["format"].compression` | `string` | 否 |  | `"lzma"` | `nsis` | NSIS 壓縮方式：zlib、bzip2 或 lzma。預設為 zlib，亦即 NSIS 本身的預設值。 |
 | `packages["format"].defines` | `map(string)` | 否 |  | `{KEY: value}` | `nsis` | 常值自訂 NSIS 前置處理器定義；Wails 擁有的名稱為保留名稱。 |
 | `packages["format"].dependencies` | `list(string)` | 否 |  | `["libgtk-4-1"]` | `deb,rpm,archlinux,void` | 原生套件相依性。 |
 | `packages["format"].desktop_entry` | `string` | 否 |  | `"assets/app.desktop"` | `appimage` | 使用者擁有的 Linux 桌面項目檔案。 |
 | `packages["format"].file_icon` | `string` | 否 |  | `"assets/file.icns"` | `dmg` | 使用者擁有的 DMG 檔案圖示。 |
 | `packages["format"].files` | `map(string)` | 否 |  | `{License.pdf: LICENSE.pdf}` | `dmg` | 複製到 DMG 中、以目的地名稱為鍵的使用者自有檔案。 |
 | `packages["format"].gtk_version` | `integer` | 否 |  | `1` | `appimage` | GTK 執行階段設定檔：3 或 4。預設採用 GUI 可執行檔的建置標籤，包括隨附程式；匯入的 CGo 程式庫必須與其一致。 |
-| `packages["format"].icon` | `string` | 否 |  | `"assets/appicon.png"` | `appimage` | 相對於專案、由使用者擁有的圖示檔案。 |
+| `packages["format"].icon` | `string` | 否 |  | `"assets/appicon.png"` | `appimage` | 由使用者擁有、相對於專案的圖示檔案。 |
+| `packages["format"].install_directory` | `string` | 否 |  | `"Acme\\Notes"` | `nsis` | NSIS 的預設安裝資料夾；依 install_scope 而定，位於 Program Files 或使用者的 Programs 資料夾下。 |
 | `packages["format"].install_scope` | `string` | 否 |  | `"user"` | `nsis` | NSIS 安裝範圍。 |
+| `packages["format"].language` | `string` | 否 |  | `"Welsh"` | `nsis` | NSIS 安裝程式語言：其中一個 NSIS 語言檔案的名稱。 |
+| `packages["format"].license` | `string` | 否 |  | `"build/windows/eula.txt"` | `nsis` | 相對於專案的 .txt 或 .rtf 授權條款檔案，NSIS 安裝程式會要求使用者接受其內容。 |
 | `packages["format"].maintainer` | `string` | 否 |  | `"Example <release@example.com>"` | `deb,rpm,archlinux,void` | 原生 Linux 套件維護者。 |
-| `packages["format"].manifest` | `string` | 否 |  | `"assets/manifest.xml"` | `msix` | 相對於專案的使用者自有平台或套件資訊清單。 |
+| `packages["format"].manifest` | `string` | 否 |  | `"assets/manifest.xml"` | `msix` | 由使用者擁有、相對於專案的平台或套件資訊清單。 |
 | `packages["format"].post_install` | `string` | 否 |  | `"packaging/postinstall.sh"` | `deb,rpm,archlinux,void` | 相對於專案的 Linux 安裝後指令碼。 |
 | `packages["format"].post_remove` | `string` | 否 |  | `"packaging/postremove.sh"` | `deb,rpm,archlinux,void` | 相對於專案的 Linux 移除後指令碼。 |
 | `packages["format"].pre_install` | `string` | 否 |  | `"packaging/preinstall.sh"` | `deb,rpm,archlinux,void` | 相對於專案的 Linux 安裝前指令碼。 |
@@ -173,33 +181,36 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `packages["format"].runtime_path` | `string` | 否 |  | `"value"` | `appimage` | 相對於專案的 AppImage type-2 執行階段 ELF；預設下載已固定版本且通過總和檢查碼驗證的目標執行階段。 |
 | `packages["format"].runtime_root` | `string` | 否 |  | `"value"` | `appimage` | 相對於專案的目標 Linux 根檔案系統，其中包含 GTK/WebKit 程式庫和已編譯的資源快取；預設為 Linux 主機的根檔案系統。 |
 | `packages["format"].section` | `string` | 否 |  | `"utils"` | `deb,rpm,archlinux,void` | Linux 套件軟體庫區段。 |
+| `packages["format"].shortcuts` | `string` | 否 |  | `"start_menu"` | `nsis` | NSIS 捷徑：both、start_menu、desktop 或 none。預設為 both。 |
 | `packages["format"].template` | `string` | 否 |  | `"packaging/package.tmpl"` | `nsis,dmg,deb,rpm,archlinux` | 完全取代套件範本的使用者自有範本。 |
 | `packages["format"].update_info` | `string` | 否 |  | `"value"` | `appimage` | AppImage 更新資訊字串；會以 Go 產生相符的 zsync 附屬檔案。 |
 | `packages["format"].volume_icon` | `string` | 否 |  | `"assets/volume.icns"` | `dmg` | 使用者擁有的 DMG 卷宗圖示。 |
+| `packages["format"].webview2` | `string` | 否 |  | `"skip"` | `nsis` | NSIS 的 WebView2 處理方式：install 會在執行階段缺少時啟動安裝程序，skip 則不予納入。預設為 install。原生專案沒有 WebView。 |
 | `packages["format"].window_height` | `integer` | 否 |  | `1` | `dmg` | DMG Finder 視窗高度（像素）。 |
 | `packages["format"].window_width` | `integer` | 否 |  | `1` | `dmg` | DMG Finder 視窗寬度（像素）。 |
 | `profiles` | `map(object)` | 否 |  | `{}` |  | 具名的正式環境建置設定檔。 |
 | `profiles["profile"].targets` | `map(object)` | 是 |  | `{}` |  | 具名的目標覆寫設定。 |
 | `profiles["profile"].targets["target"].destination` | `string` | 否 |  | `"device"` |  | 行動裝置建置目的地。 |
-| `profiles["profile"].targets["target"].formats` | `list(string)` | 否 |  | `["nsis"]` |  | 為此設定檔目標產生的成品格式。 |
+| `profiles["profile"].targets["target"].formats` | `list(string)` | 否 |  | `["nsis"]` |  | 針對此設定檔目標所產生的成品格式，或由 wails3 package 針對此平台所產生的成品格式。 |
 | `profiles["profile"].targets["target"].notarize` | `boolean` | 否 |  | `true` |  | 對產生的成品進行公證。 |
 | `profiles["profile"].targets["target"].sign` | `boolean` | 否 |  | `true` |  | 簽署產生的成品。 |
 | `project` | `object` | 是 |  | `{}` |  | 專案識別資訊與中繼資料。 |
 | `project.binary_name` | `string` | 否 | `$project.name.slug` | `"my-app"` |  | 原生可執行檔的基本名稱。 |
-| `project.build_number` | `integer` | 否 | `1` | `1` |  | 平台建置編號。 |
-| `project.comments` | `string` | 否 |  | `"value"` |  | 額外的套件中繼資料註解。 |
+| `project.build_number` | `integer` | 否 | `1` | `1` |  | 平台組建編號。 |
+| `project.comments` | `string` | 否 |  | `"value"` |  | 其他套件中繼資料註解。 |
 | `project.commit_symbol` | `string` | 否 |  | `"value"` |  | 透過連結器旗標接收應用程式 Git 修訂版本的完整限定 Go 字串變數。 |
 | `project.company` | `string` | 否 |  | `"value"` |  | 公司或組織名稱。 |
 | `project.copyright` | `string` | 否 |  | `"value"` |  | 嵌入成品中的著作權聲明。 |
 | `project.description` | `string` | 否 |  | `"value"` |  | 人類可讀的說明。 |
-| `project.icon` | `string` | 否 |  | `"assets/appicon.png"` |  | 相對於專案的使用者自有圖示檔案。 |
+| `project.icon` | `string` | 否 |  | `"assets/appicon.png"` |  | 相對於專案、由使用者擁有的圖示檔案。 |
 | `project.identifier` | `string` | 是 |  | `"com.example.app"` |  | 反向網域應用程式識別碼。 |
 | `project.kind` | `string` | 否 | `gui` | `"gui"` |  | 可執行檔類型：gui、cli 或 server；伴隨程式預設為 cli。 |
 | `project.name` | `string` | 是 |  | `"value"` |  | 穩定的專案或註冊名稱。 |
+| `project.native` | `boolean` | 否 | `false` | `false` |  | 應用程式由 Wails 工具組繪製，且沒有 Web 前端。因此，Wake 不需要選擇加入，會產生檢視，並對 macOS 應用程式進行臨時簽署。 |
 | `project.package` | `string` | 否 | `.` | `"."` |  | 包含一個 Go main 套件、相對於專案的目錄。 |
 | `project.product_name` | `string` | 是 |  | `"value"` |  | 人類可讀的產品名稱。 |
 | `project.supported_platforms` | `list(string)` | 否 |  | `["linux"]` |  | 此專案支援的平台；留空表示允許所有平台。 |
-| `project.upx_level` | `integer` | 否 | `0` | `0` |  | 選用的 UPX 壓縮強度；0 表示停用，或設為 1 至 9；在 macOS 與開發環境中會略過。 |
+| `project.upx_level` | `integer` | 否 | `0` | `0` |  | 選用的 UPX 壓縮強度：0表示停用，或設為1至9；在 macOS 和開發期間會略過。 |
 | `project.version` | `string` | 否 |  | `"value"` |  | 資訊清單或應用程式版本。 |
 | `project.version_file` | `string` | 否 |  | `"value"` |  | 宣告應用程式版本的 Go 原始碼檔案；須與 version_symbol 搭配使用。 |
 | `project.version_symbol` | `string` | 否 |  | `"value"` |  | 用來取代專案版本常值的靜態 Go 字串宣告。 |
@@ -212,9 +223,9 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `run.tags` | `list(string)` | 否 |  | `["value"]` |  | 額外的 Go 建置標籤。 |
 | `targets` | `map(object)` | 否 |  | `{}` |  | 具名的目標覆寫設定。 |
 | `targets["target"].build_number` | `integer` | 否 |  | `1` |  | 平台建置編號。 |
-| `targets["target"].compiler_flags` | `list(string)` | 否 |  | `["all=-l"]` |  | 額外的 Go 編譯器旗標。 |
+| `targets["target"].compiler_flags` | `list(string)` | 否 |  | `["all=-l"]` |  | 其他 Go 編譯器旗標。 |
 | `targets["target"].dev` | `object` | 否 |  | `{}` |  | 開發建置與監看程式設定。 |
-| `targets["target"].dev.args` | `list(string)` | 否 |  | `["value"]` |  | 傳入開發版應用程式且不經 shell 展開的引數；支援桌面平台與 iOS。Android 要求使用空清單。 |
+| `targets["target"].dev.args` | `list(string)` | 否 |  | `["value"]` |  | 不經 shell 展開而傳遞的開發應用程式引數；桌面平台與 iOS 支援此功能。Android 要求使用空清單。 |
 | `targets["target"].environment` | `map(string)` | 否 |  | `{RELEASE: "true"}` |  | 新增至此作業的環境變數。 |
 | `targets["target"].garble_args` | `list(string)` | 否 |  | `["-literals"]` |  | 傳給 garble 的額外引數。 |
 | `targets["target"].ldflags` | `list(string)` | 否 |  | `["-X example/build.version=1.0.0"]` |  | 額外的 Go 連結器旗標。 |
@@ -230,7 +241,8 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `windows` | `object` | 否 |  | `{}` |  | Windows 平台設定。 |
 | `windows.build_number` | `integer` | 否 |  | `1` | `windows,darwin,linux,ios` | 平台建置編號。 |
 | `windows.capabilities` | `list(string)` | 否 |  | `["internetClient"]` | `windows,darwin,linux,ios` | 應用程式要求的原生平台功能。 |
-| `windows.icon` | `string` | 否 |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | 由使用者擁有、相對於專案的圖示檔案。 |
+| `windows.formats` | `list(string)` | 否 |  | `["nsis"]` | `windows,darwin,linux,ios,android` | 針對此設定檔目標所產生的成品格式，或由 wails3 package 針對此平台所產生的成品格式。 |
+| `windows.icon` | `string` | 否 |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | 相對於專案的使用者自有圖示檔案。 |
 | `windows.identifier` | `string` | 否 |  | `"com.example.app"` | `windows,darwin,linux` | 反向網域應用程式識別碼。 |
 | `windows.manifest` | `string` | 否 |  | `"assets/manifest.xml"` | `windows,android` | 由使用者擁有、相對於專案的平台或套件資訊清單。 |
 | `windows.minimum_version` | `string` | 否 |  | `"12.0"` | `windows,darwin,linux,ios` | 支援的最低作業系統版本。 |
@@ -239,9 +251,9 @@ description: "Wails v3 YAML 資訊清單中產生的欄位、型別、預設值�
 | `windows.signing` | `object` | 否 |  | `{}` |  | 平台簽署設定。 |
 | `windows.signing.certificate` | `string` | 否 |  | `"signing/windows.pfx"` |  | 相對於專案、已匯出的 RSA PFX 身分識別，用於在任何桌面主機上進行可攜式 PE/MSIX 簽署。支援 AES/PBKDF2 和 3DES；Windows 原生 SignTool 可處理 RC2 匯出檔。也可改為設定指紋。 |
 | `windows.signing.credential` | `string` | 否 |  | `"WINDOWS_SIGNING_PASSWORD"` |  | 包含 PFX 憑證密碼的環境變數名稱；切勿填入密碼本身。 |
-| `windows.signing.entitlements` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
-| `windows.signing.identity` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項。 |
+| `windows.signing.entitlements` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此欄位。 |
+| `windows.signing.identity` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
 | `windows.signing.key_alias` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
-| `windows.signing.provisioning_profile` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此項目。 |
+| `windows.signing.provisioning_profile` | `string` | 否 |  | `""` |  | 此平台的簽署作業不使用此欄位。 |
 | `windows.signing.thumbprint` | `string` | 否 |  | `"0123456789ABCDEF"` |  | Windows 憑證存放區中憑證的指紋；需要具備 SignTool 的 Windows。 |
 | `windows.signing.timestamp_server` | `string` | 否 |  | `"https://timestamp.example.com"` |  | RFC 3161 時間戳記服務 URL；預設為`http://timestamp.digicert.com`。系統會驗證時間戳記簽章和信任鏈。 |

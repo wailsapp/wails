@@ -37,7 +37,7 @@ v3.0.0 をリリースした際、私たちは毎週新しいマイナーバー�
 
 これは、このツールキットで再構築した `wails3 setup` です。Web 版のウィザードと同じステップ、テキスト、動作を備え、ネイティブに描画されています。
 
-@image{light="/assets/screenshots/gpu-ui/setup-welcome-light.png" dark="/assets/screenshots/gpu-ui/setup-welcome-dark.png" alt="GPU UI ツールキットで描画された wails3 セットアップウィザードの Welcome ステップ。Wails のロゴ、Let's Start ボタン、7 つのセットアップ段階を一覧表示するサイドバーがあります。" expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="FluidUI ツールキットで描画された wails3 セットアップウィザードの Welcome ステップ。Wails のロゴ、Let's Start ボタン、7 つのセットアップ段階を一覧表示するサイドバーがあります。" expand}
 
 *API は非常に柔軟なので、GPU アプリを Web アプリとまったく同じ見た目にできます。*
 

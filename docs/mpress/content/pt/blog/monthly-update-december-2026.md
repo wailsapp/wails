@@ -37,7 +37,7 @@ Com ele, você cria um aplicativo desktop nativo inteiramente em Go, sem fronten
 
 Veja o `wails3 setup` reconstruído com o kit de ferramentas. Ele tem as mesmas etapas, textos e comportamento do assistente web, desenhados nativamente:
 
-@image{light="/assets/screenshots/gpu-ui/setup-welcome-light.png" dark="/assets/screenshots/gpu-ui/setup-welcome-dark.png" alt="A etapa Welcome do assistente de configuração do wails3 desenhada pelo kit de ferramentas de UI para GPU, com o logotipo do Wails, um botão Let's Start e uma barra lateral que lista as sete etapas da configuração." expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="A etapa Welcome do assistente de configuração do wails3 desenhada pelo kit de ferramentas de UI para GPU, com o logotipo do Wails, um botão Let's Start e uma barra lateral que lista as sete etapas da configuração." expand}
 
 *A API é tão flexível que você pode deixar seus apps de GPU exatamente iguais aos seus apps web.*
 
