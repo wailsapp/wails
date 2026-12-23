@@ -345,7 +345,7 @@ func (w *Window) WndProc(msg uint32, wparam, lparam uintptr) uintptr {
 		// Focus went elsewhere; do not replay the old request later.
 		w.deferredFocus.cancel()
 	case wmRetryDeferredFocus:
-		w.restoreDeferredFocus()
+		w.handleRetryDeferredFocus(wparam)
 	}
 
 	return result

@@ -37,8 +37,9 @@ func moveWebViewFocus(controller webViewFocusController, logf func(format string
 // It is only accessed from the window thread (WndProc and the WM_SETFOCUS
 // handler it dispatches).
 type focusDeferral struct {
-	pending  bool
-	rechecks int
+	pending    bool
+	rechecks   int
+	generation uint32
 }
 
 // maxFocusRechecks bounds how many times a deferred request may ask for a
@@ -56,6 +57,9 @@ const wmRetryDeferredFocus = w32.WM_APP + 0x51
 // request records a WM_SETFOCUS and reports whether the WebView should be
 // focused immediately. While the window is disabled the request is kept.
 func (d *focusDeferral) request(enabled bool) bool {
+	// Re-check messages posted for an earlier request belong to a past
+	// generation and must not count against this one.
+	d.generation++
 	if !enabled {
 		// A modal dialog disables the window it owns, but Windows can still
 		// deliver WM_SETFOCUS to that window before re-enabling it.
@@ -115,6 +119,15 @@ func (d *focusDeferral) recheckAfterRetry(enabled, focused, foreground bool) boo
 func (d *focusDeferral) cancel() {
 	d.pending = false
 	d.rechecks = 0
+	d.generation++
+}
+
+// isCurrent reports whether a posted re-check message belongs to the current
+// request. A message posted before request or cancel carries an older
+// generation and is ignored, so it cannot consume the re-check budget of a
+// request that started after it was posted.
+func (d *focusDeferral) isCurrent(generation uint32) bool {
+	return d.generation == generation
 }
 
 // isInactiveActivation reports whether a WM_ACTIVATE wParam describes the
@@ -149,10 +162,18 @@ func (w *Window) restoreDeferredFocus() {
 	if w.deferredFocus.recheckAfterRetry(enabled, focused, foreground) {
 		// The foreground window can lag behind the activation messages. Check
 		// again after the current message has been dispatched.
-		if !w32.PostMessage(w.Handle(), wmRetryDeferredFocus, 0, 0) {
+		if !w32.PostMessage(w.Handle(), wmRetryDeferredFocus, uintptr(w.deferredFocus.generation), 0) {
 			log.Printf("Unable to post deferred WebView focus re-check")
 			w.deferredFocus.cancel()
 		}
+	}
+}
+
+// handleRetryDeferredFocus handles a posted re-check message. A message that
+// belongs to an earlier request is ignored.
+func (w *Window) handleRetryDeferredFocus(generation uintptr) {
+	if w.deferredFocus.isCurrent(uint32(generation)) {
+		w.restoreDeferredFocus()
 	}
 }
 

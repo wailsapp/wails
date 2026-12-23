@@ -218,6 +218,62 @@ func TestFocusDeferralRechecksAreBounded(t *testing.T) {
 	}
 }
 
+func TestFocusDeferralStaleRechecksAreIgnored(t *testing.T) {
+	var d focusDeferral
+	if d.request(false) {
+		t.Fatal("focus request for a disabled window was forwarded")
+	}
+	posted := d.generation
+	if !d.recheckAfterRetry(true, true, false) {
+		t.Fatal("re-check was not requested")
+	}
+	if !d.isCurrent(posted) {
+		t.Fatal("re-check message posted for the current request does not match")
+	}
+
+	// A message posted before cancel belongs to a past generation.
+	d.cancel()
+	if d.isCurrent(posted) {
+		t.Fatal("re-check message from before cancel still matches")
+	}
+
+	// A new request starts a new generation; the older message must not
+	// consume its re-check budget.
+	d.request(false)
+	if d.isCurrent(posted) {
+		t.Fatal("re-check message from a previous request still matches a new request")
+	}
+	if !d.isCurrent(d.generation) {
+		t.Fatal("re-check message posted for the new request does not match")
+	}
+
+	// An enabled focus request also supersedes messages from the past.
+	current := d.generation
+	if !d.request(true) {
+		t.Fatal("focus request for an enabled window was deferred")
+	}
+	if d.isCurrent(current) {
+		t.Fatal("re-check message from before an enabled focus request still matches")
+	}
+}
+
+func TestHandleRetryDeferredFocusIgnoresStaleGeneration(t *testing.T) {
+	w := &Window{}
+	if w.deferredFocus.request(false) {
+		t.Fatal("focus request for a disabled window was forwarded")
+	}
+	stale := w.deferredFocus.generation
+	w.deferredFocus.cancel()
+
+	// The fake window has no HWND, so a message that reached
+	// restoreDeferredFocus would call into the Win32 checks. The stale
+	// generation must be rejected before that.
+	w.handleRetryDeferredFocus(uintptr(stale))
+	if w.deferredFocus.pending {
+		t.Fatal("stale re-check message changed the deferred request")
+	}
+}
+
 func TestFocusWebViewWithoutControllerIsNoOp(t *testing.T) {
 	w := &Window{}
 	w.focusWebView()
