@@ -84,7 +84,6 @@ var (
 	gtk_overlay_set_measure_overlay func(uintptr, uintptr, int32)
 	gtk_window_get_child            func(uintptr) uintptr
 	gtk_widget_get_visible          func(uintptr) int32
-	gtk_widget_get_parent           func(uintptr) uintptr
 	gtk_widget_get_first_child      func(uintptr) uintptr
 	gtk_widget_get_next_sibling     func(uintptr) uintptr
 	gtk_widget_allocate             func(uintptr, int32, int32, int32, uintptr)
@@ -154,7 +153,7 @@ var embeddedWebViews = sync.OnceValue(func() error {
 		{&gtk_overlay_add_overlay, libGtk, "gtk_overlay_add_overlay"},
 		{&gtk_overlay_set_measure_overlay, libGtk, "gtk_overlay_set_measure_overlay"},
 		{&gtk_window_get_child, libGtk, "gtk_window_get_child"}, {&gtk_widget_get_visible, libGtk, "gtk_widget_get_visible"},
-		{&gtk_widget_get_parent, libGtk, "gtk_widget_get_parent"}, {&gtk_widget_get_first_child, libGtk, "gtk_widget_get_first_child"},
+		{&gtk_widget_get_first_child, libGtk, "gtk_widget_get_first_child"},
 		{&gtk_widget_get_next_sibling, libGtk, "gtk_widget_get_next_sibling"}, {&gtk_widget_allocate, libGtk, "gtk_widget_allocate"},
 		{&gtk_widget_set_can_target, libGtk, "gtk_widget_set_can_target"}, {&gtk_widget_set_overflow, libGtk, "gtk_widget_set_overflow"},
 		{&gtk_widget_compute_point, libGtk, "gtk_widget_compute_point"}, {&gtk_widget_contains, libGtk, "gtk_widget_contains"},
