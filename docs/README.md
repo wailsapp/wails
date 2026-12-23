@@ -91,6 +91,38 @@ Do the same for `tray`, `navbar`, `list-detail`, `wizard` and `launcher`. Under
 saying so; for its picture, remove the `said.Set` line in `refused` in the generated
 `main.go` first, so it shows its usual hint.
 
+## Blog posts and videos
+
+A post is a Markdown file in `docs/mpress/content/blog/`, and the blog index is made
+from them, so there is nothing else to list it in. Copy the front matter of a recent
+post, such as `wails-v3-released.md`: `title`, `description`, `authors`, `tags`,
+`date`, `slug` (`blog/<file name>`), `sourcePath` and, for the picture shown when the
+post is shared, `image`. Pictures go in `static/assets/blog-images/`. Posts are
+translated like any other page.
+
+A video goes in `static/assets/videos/` as an AV1 file and an H.264 file, which a
+browser that cannot play AV1 uses instead, and a poster, which shows before it plays:
+
+```sh
+ffmpeg -i source.mov -vf "fps=60,scale=1920:-2:flags=lanczos" -pix_fmt yuv420p \
+  -c:v libsvtav1 -preset 5 -crf 36 -g 240 -an -movflags +faststart name-av1.mp4
+ffmpeg -i source.mov -vf "fps=60,scale=1920:-2:flags=lanczos" -pix_fmt yuv420p \
+  -c:v libx264 -preset slow -crf 24 -profile:v high -an -movflags +faststart name-h264.mp4
+ffmpeg -ss 5 -i name-h264.mp4 -frames:v 1 -c:v libwebp -quality 82 name-poster.webp
+```
+
+Keep the frame rate and size of a screen recording unless it is larger than 1920
+pixels wide: a Retina recording is scaled down, and its variable frame rate made a
+steady 60. For a video with sound, use `-c:a aac -b:a 160k` in place of `-an`. To cut
+one, add `-ss <start> -t <length>` before `-i`. Then show it with:
+
+```text
+@video{src="/assets/videos/name-av1.mp4, /assets/videos/name-h264.mp4" poster="/assets/videos/name-poster.webp" title="What it shows" width="1920" height="1080"}
+```
+
+Give `width` and `height` as the video's own size: without them it is taken to be
+1280 by 720. The player still scales to the page.
+
 ## Site configuration
 
 The root `mpress.yaml` points to `docs/mpress/content`, static assets, and CSS.
