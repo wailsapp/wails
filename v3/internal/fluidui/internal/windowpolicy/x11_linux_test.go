@@ -44,12 +44,20 @@ func TestAnchorOwnedWindowsAndTolerateDestroyedWindow(t *testing.T) {
 			t.Fatalf("XCB request error %d", code)
 		}
 	}
+	// A fresh X server without a window manager has no _NET_WM_PID atom until a client
+	// creates it, and c.atom only looks atoms up, so create it here.
+	reply := c.reply(c.api.InternAtom(c.handle, 0, uint16(len("_NET_WM_PID")), "_NET_WM_PID"), c.api.AtomReply)
+	if reply == nil {
+		t.Fatal("creating the _NET_WM_PID atom failed")
+	}
+	pidAtom := *(*uint32)(unsafe.Add(reply, 8))
+	c.api.Free(reply)
 	owned, other := generate(c.handle), generate(c.handle)
 	for i, window := range []uint32{owned, other} {
 		check(create(c.handle, 0, window, c.root, 0, 0, 100, 100, 0, 1, 0, 0, nil))
 		defer func() { check(destroy(c.handle, window)) }()
 		pid := uint32(os.Getpid() + i)
-		check(property(c.handle, 0, window, c.atom("_NET_WM_PID"), 6, 32, 1, &pid))
+		check(property(c.handle, 0, window, pidAtom, 6, 32, 1, &pid))
 	}
 	found, err := AnchorTopLeft(os.Getpid())
 	if err != nil || !found {
