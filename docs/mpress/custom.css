@@ -484,3 +484,10 @@ pre, code { tab-size: 4; -moz-tab-size: 4; }
 /* A portrait video, such as a phone recording, is no taller than the screen: stretched to
    the column's width it would run far past it. */
 .docs-page .mpress-video video { width: auto; max-width: 100%; max-height: 85vh; margin-inline: auto; }
+
+/* Side-by-side pictures in a post: @columns with one @column each. Pictures of windows
+   carry their own window frame and shadow, so the page's background does not swallow them. */
+.blog-article-page .mpress-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin-block: 1.25rem; }
+.blog-article-page .mpress-column > p { margin-block: 0 .5rem; }
+.blog-article-page .mpress-columns img { max-width: 100%; height: auto; }
+@media (max-width: 560px) { .blog-article-page .mpress-columns { grid-template-columns: minmax(0, 1fr); } }

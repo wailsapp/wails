@@ -19,11 +19,11 @@ links to this guide through **Contributing → Documentation** in its sidebar.
 
 ## Preview and validate
 
-Install the [pinned M-Press v1.0.35 release](https://github.com/leaanthony/mpress/releases/tag/v1.0.35)
+Install the [pinned M-Press v1.0.38 release](https://github.com/leaanthony/mpress/releases/tag/v1.0.38)
 from a release archive, or use Go:
 
 ```sh
-go install github.com/leaanthony/mpress/cmd/mpress@v1.0.35
+go install github.com/leaanthony/mpress/cmd/mpress@v1.0.38
 ```
 
 From the repository root:
@@ -99,6 +99,19 @@ post, such as `wails-v3-released.md`: `title`, `description`, `authors`, `tags`,
 `date`, `slug` (`blog/<file name>`), `sourcePath` and, for the picture shown when the
 post is shared, `image`. Pictures go in `static/assets/blog-images/`. Posts are
 translated like any other page.
+
+To put two pictures side by side in a post, give each its own `@column` inside
+`@columns`. `custom.css` lays them out in two columns, stacked on a phone. A carousel
+shows one picture at a time, so use it for a set, not for two to compare.
+
+Give a picture a caption with `@image`'s `caption` attribute, not a line of text under
+it: the caption is centred under the picture and translated with the page. The alt text
+still describes the picture, so give both.
+
+A screenshot of a window has the same background as the page, so in a post give it a
+window frame: `wails3 shot` draws the content alone. The v3.2.0 post's pictures in
+`static/assets/blog-images/v3-2-*` have a macOS frame, a title bar with the traffic
+lights, or for a frameless window only the rounded corners, and a shadow.
 
 A video goes in `static/assets/videos/` as an AV1 file and an H.264 file, which a
 browser that cannot play AV1 uses instead, and a poster, which shows before it plays:
