@@ -1,11 +1,8 @@
 ---
-title: YAML builds
-description: Configure and run the experimental Wails v3 native build system with one wails.yaml file.
-sidebar:
-  order: 2
-  badge:
-    text: Experimental
-    variant: caution
+title: "Configure builds with wails.yaml"
+description: "Configure and run the experimental Wails v3 native build system with one wails.yaml file."
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="Experimental preview"}
@@ -43,6 +40,11 @@ re-enabling Wake and never fall back to Taskfiles.
 Without the variable, YAML build/dev routing and YAML project generation are
 disabled, and `migrate`, `config` and `eject` commands are unavailable.
 Projects that have not migrated continue through the separate embedded Task runtime.
+
+A [FluidUI](/experimental/fluidui/) project, with `native: true` in its `wails.yaml`,
+opts in by itself and needs no variable. Its stock Windows installer is built in Go, so
+it needs no `makensis`. NSIS is needed only for an installer script of your own, NSIS
+defines, or an installer language other than English.
 
 ## Configure a project
 
@@ -121,6 +123,11 @@ wails3 build --targets darwin/universal --formats dmg
 
 The second command combines both macOS architectures and creates an unsigned
 DMG using Go. It can run on any supported desktop host.
+
+iOS and Android always build with cgo, so a project that also builds for phones sets
+`CGO_ENABLED: "0"` in the `environment` of each desktop target under `targets:`
+instead, for example `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+A target's environment replaces the build environment.
 
 The resolved mode is selected independently for each executable. A declared
 `build.environment.CGO_ENABLED`, target environment or binary environment
@@ -239,7 +246,7 @@ targets only; it does not apply to development sessions or mobile packaging.
 
 Unsigned package creation has a different host/tool requirement from signing:
 
-IPA payloads and macOS notarization ZIPs are written in Go, retaining bundle
+IPA payloads and macOS notarisation ZIPs are written in Go, retaining bundle
 paths, executable permissions and relative symlinks. Neither operation needs
 an external `zip` or `ditto` executable. These archives contain the application
 files rather than Finder metadata or resource forks; macOS signing already
@@ -249,7 +256,7 @@ removes that metadata because it invalidates signed bundles.
 | --- | --- | --- |
 | Windows MSIX | Windows, macOS or Linux; Go writer, no Windows SDK required. | Go signing with an exported RSA PFX on any desktop host; certificate-store/provider identities require Windows SignTool. |
 | Windows NSIS installer | Windows, macOS or Linux; host-native `makensis` required. | Go PE signing with an exported RSA PFX on any desktop host; certificate-store/provider identities require Windows SignTool. |
-| macOS app and DMG | Windows, macOS or Linux; Go assembly, universal-binary merge and portable DMG writer. | Go signing with an exported RSA PKCS#12 identity, or ad-hoc signing; keychain identities retain macOS tools. API-key notarization and ticket stapling run in Go. |
+| macOS app and DMG | Windows, macOS or Linux; Go assembly, universal-binary merge and portable DMG writer. | Go signing with an exported RSA PKCS#12 identity, or ad-hoc signing; keychain identities retain macOS tools. API-key notarisation and ticket stapling run in Go. |
 | Linux DEB, RPM, Arch and Void | Windows, macOS or Linux; native Go package writers. | Exported OpenPGP keys use the native DEB/RPM/Arch signer. Legacy DEB/RPM key IDs require external tools. Void output is unsigned. |
 | Linux AppImage | Windows, macOS or Linux; Go deployment and SquashFS writer, plus a target AppImage runtime. GUI cross-packaging requires a supplied Linux runtime tree. | No built-in AppImage signing flow. |
 
@@ -269,10 +276,10 @@ is exported from a keychain automatically. Thin and universal executables,
 nested app bundles, frameworks and DMGs have passed Apple's strict native
 signature checks, including tamper rejection, using generated test identities.
 
-For notarization, an exported Developer ID identity also needs a compatible
+For notarisation, an exported Developer ID identity also needs a compatible
 RFC 3161 `darwin.signing.timestamp_server`. The shared verifier accepts its
 supported SHA-2 timestamp profiles and rejects unsupported legacy algorithms.
-An ad-hoc signature cannot be notarized. Native certificate-format validation
+An ad-hoc signature cannot be notarised. Native certificate-format validation
 is separate from real Developer ID trust and Apple's acceptance of a submission.
 
 The Go stapler authenticates Apple's ticket signature and verifies that it
@@ -338,7 +345,7 @@ Void dependencies accept bare package names such as `gtk4`, normalised to
 `gtk4>=0`; explicit version comparisons and complete `name-version_revision`
 values are preserved. Use Void package names rather than library filenames.
 
-DEB, RPM and Arch signing can use exported armored or binary OpenPGP private
+DEB, RPM and Arch signing can use exported armoured or binary OpenPGP private
 keys on any supported desktop host, without GnuPG, `dpkg-sig` or `rpmsign`.
 Configure `linux.signing.certificate` with the key file and `credential` with
 the name of its passphrase environment variable. DEB and RPM embed signatures;
@@ -352,7 +359,7 @@ unreadable or invalid key files fail rather than falling back to a keyring.
 DEB signatures retain the `dpkg-sig` package-signature format; this does not
 replace signing an apt repository's release metadata.
 
-To create an Arch package and detached signature, use an exported armored PGP
+To create an Arch package and detached signature, use an exported armoured PGP
 private-key file and optionally name a passphrase environment variable:
 
 ```yaml
@@ -393,7 +400,7 @@ entitlements file is supplied, the audio-input entitlement. Custom plist and
 entitlements sources remain unchanged. An exported RSA PKCS#12 identity uses
 Go signing on every desktop host; `identity: "-"` selects portable ad-hoc
 signing. Keychain identities continue to use `codesign` on macOS. Ticket
-stapling runs in Go. Notarization submission can use an existing macOS notary
+stapling runs in Go. Notarisation submission can use an existing macOS notary
 keychain profile, or App Store Connect team API credentials:
 
 ```yaml
@@ -428,7 +435,7 @@ Windows or macOS. Keychain profiles still require macOS and `notarytool`.
 
 Portable certificate signing supports RSA identities in AES/PBKDF2 or legacy
 3DES PKCS#12 files. RC2-encrypted exports must be re-exported with a supported
-cipher. Notarized portable signatures require an explicit SHA-2 RFC 3161
+cipher. Notarised portable signatures require an explicit SHA-2 RFC 3161
 timestamp service; the Go verifier rejects legacy SHA-1 timestamp signatures.
 The ticket service follows Apple's observed protocol and pins Apple Root G3;
 Gatekeeper remains the authority for distribution trust and revocation.
@@ -443,6 +450,7 @@ During `wails3 dev`, enter a command followed by Enter:
 | Command | Action |
 | --- | --- |
 | `r` | Force a rebuild and restart, including an unchanged backend. |
+| `n` | Rebuild and restart with none of the application's state kept. For FluidUI projects on desktop targets. |
 | `b` | Regenerate bindings and rebuild. |
 | `f` | Restart the frontend. |
 | `c` | Clear the terminal. |
@@ -646,7 +654,9 @@ This creates `wails.ejected.yaml`. It never rewrites active configuration.
 ## Compatibility window
 
 `wails3 package` and `wails3 sign` are deprecated aliases for the same planner;
-new automation should use `wails3 build` with a profile or formats. Rollout is
+new automation should use `wails3 build` with a profile or formats. A
+[FluidUI](/experimental/fluidui/) project is the exception: there `wails3 package`
+makes the formats `wails.yaml` lists for this computer, and `wails3 sign` signs them. Rollout is
 release-gated: the first release makes YAML the new-project path, the following
 release warns on legacy Taskfile routing, and the next removes Taskfile
 execution together with the aliases. Each transition requires the native-host

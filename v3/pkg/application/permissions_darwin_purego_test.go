@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 const mediaCapturePermissionSelector = "webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:"
@@ -160,7 +161,7 @@ func TestMediaCapturePermissionDecisionHandler(t *testing.T) {
 			}
 
 			got := -1
-			block := objc.NewBlock(func(b objc.Block, decision int) {
+			block := objcblock.New(func(b objc.Block, decision int) {
 				got = decision
 			})
 			defer block.Release()

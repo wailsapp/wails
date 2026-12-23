@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "320db077ea2d50b81ce0",
+  "sourceFile": "experimental/fluidui/reference/components/checkbox.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "ba57feb9062da208252408e65aac255e920955984f2cd0cb1252b3007e9b825a",
+      "machineHash": "ba57feb9062da208252408e65aac255e920955984f2cd0cb1252b3007e9b825a",
+      "machineText": "Voici le code qui a produit l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre accepte ce type d’élément.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "targetHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "machineHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "machineText": "NewCheckbox",
+      "status": "machine-translated",
+      "sourcePreview": "NewCheckbox",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "targetHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "machineHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "machineText": "CheckboxProps",
+      "status": "machine-translated",
+      "sourcePreview": "CheckboxProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "380108d98d9e2993e1d3c2b55567e77f6f7ac5b22d4dacbfb078d1250a40affd",
+      "targetHash": "4d258ad9ec11fe5261edec496b905981508dcfa5c9f5949f30a2a93fe2e3eabf",
+      "machineHash": "4d258ad9ec11fe5261edec496b905981508dcfa5c9f5949f30a2a93fe2e3eabf",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCheckbox` en utilisant l’un des noms ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCheckbox`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "fm-description": {
+      "sourceHash": "32e82c9c50dbfd85fda8c2632201e2405ad1dd33d2943374c2eb394430687be4",
+      "targetHash": "f51969add05c90afab89516c867b4872ecbf6453b9b65dfabb9883488900d8e7",
+      "machineHash": "f51969add05c90afab89516c867b4872ecbf6453b9b65dfabb9883488900d8e7",
+      "machineText": "Une case à cocher représente un choix activé ou désactivé. Elle peut également être dans un état indéterminé lorsque seule une partie des enfants d’un élément parent est sélectionnée.",
+      "status": "machine-translated",
+      "sourcePreview": "A checkbox is an on or off choice. It can also be indeterminate, for a parent whose children are onl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "fm-title": {
+      "sourceHash": "d103a1380b8c77c3335f5b246ef1716cfb0f303006739296030aeea7a9f88279",
+      "targetHash": "04a65049814d5414dcb7ddf238a14cd6220c4610b0845878066524d243e78886",
+      "machineHash": "04a65049814d5414dcb7ddf238a14cd6220c4610b0845878066524d243e78886",
+      "machineText": "Case à cocher",
+      "status": "machine-translated",
+      "sourcePreview": "Checkbox",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "13527b391093b3ea0c48c2063f7934acb50a4d8825764f69987668301ce55617",
+      "targetHash": "69dcb29ecee1ea438ddb10ab37f875225e85335e1ed027d67afd77c9751bdad6",
+      "machineHash": "69dcb29ecee1ea438ddb10ab37f875225e85335e1ed027d67afd77c9751bdad6",
+      "machineText": "Trois cases à cocher avec libellé : « Accepter les conditions générales » non cochée, « M’envoyer les actualités du produit » cochée et « Tout sélectionner » avec un tiret indiquant un état indéterminé, au-dessus d’un bouton « Continuer » grisé",
+      "status": "machine-translated",
+      "sourcePreview": "Three labelled checkboxes: Accept the terms and conditions unchecked, Send me product news checked, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "13527b391093b3ea0c48c2063f7934acb50a4d8825764f69987668301ce55617",
+      "targetHash": "69dcb29ecee1ea438ddb10ab37f875225e85335e1ed027d67afd77c9751bdad6",
+      "machineHash": "69dcb29ecee1ea438ddb10ab37f875225e85335e1ed027d67afd77c9751bdad6",
+      "machineText": "Trois cases à cocher avec libellé : « Accepter les conditions générales » non cochée, « M’envoyer les actualités du produit » cochée et « Tout sélectionner » avec un tiret indiquant un état indéterminé, au-dessus d’un bouton « Continuer » grisé",
+      "status": "machine-translated",
+      "sourcePreview": "Three labelled checkboxes: Accept the terms and conditions unchecked, Send me product news checked, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:59:57Z"
+    }
+  }
+}

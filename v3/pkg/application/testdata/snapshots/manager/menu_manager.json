@@ -1,0 +1,4 @@
+[
+  "app.setApplicationMenu([{\"label\":\"A\",\"type\":\"text\"}])",
+  "app.showAboutDialog(\"Harness\", \"desc\", 2)"
+]

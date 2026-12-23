@@ -1,0 +1,46 @@
+package main
+
+import (
+	"log"
+
+	"{{.ModulePath}}/views"
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/view"
+)
+
+func main() {
+	settings := &views.Settings{}
+	bindings := view.NewBindings()
+	views.Register(bindings, settings)
+	page, err := view.LoadView(views.Files, "settings.view.json", bindings)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// The view does what the model asks for, and the model knows nothing of windows.
+	settings.ApplyLook = func(family, mode string) error {
+		switch mode {
+		case "Light":
+			page.SetAppearance(view.AppearanceLight)
+		case "Dark":
+			page.SetAppearance(view.AppearanceDark)
+		default:
+			page.SetAppearance(view.AppearanceSystem)
+		}
+		return page.SetFamily(family)
+	}
+	if err := settings.Open(); err != nil {
+		log.Print(err)
+	}
+
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+		Content: view.Content(page, view.OnError(func(err error) { log.Print(err) })),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

@@ -233,6 +233,7 @@ func TestPrebuiltFlagsRequireManifestAndReachPipeline(t *testing.T) {
 }
 
 func TestPrebuiltRejectsNonExecutableAndUnsafeInputs(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	handler := &manifestHandler{root: root}
 	spec := pipeline.PrebuiltSpec{Source: "input", Output: ".wails/imported", Target: pipeline.Target{OS: "linux", Arch: "amd64"}}

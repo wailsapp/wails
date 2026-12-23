@@ -2,6 +2,7 @@ package application
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"slices"
 	"strconv"
@@ -83,10 +84,14 @@ func NewMessageProcessor(logger *slog.Logger) *MessageProcessor {
 }
 
 func (m *MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *RuntimeRequest) (resp any, err error) {
+	// A panic while serving a runtime call must reject that call, not end the
+	// application: this runs on goroutines with nothing else to recover it, and
+	// the default panic handler is fatal. Bound methods do the same (#5037).
+	// recover only works when called directly by the deferred function.
 	defer func() {
-		if handlePanic() {
-			// TODO: return panic error itself?
-			err = errs.NewInvalidRuntimeCallErrorf("runtime panic detected!")
+		if e := recover(); e != nil {
+			reportRecoveredPanic("runtime call", e)
+			resp, err = nil, errs.NewInvalidRuntimeCallErrorf("runtime panic detected!")
 		}
 	}()
 	targetWindow, nameOrID := m.getTargetWindow(req)
@@ -132,6 +137,25 @@ func (m *MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *Ru
 	default:
 		return nil, errs.NewInvalidRuntimeCallErrorf("unknown object %d", req.Object)
 	}
+}
+
+// reportRecoveredPanic hands a recovered panic to the PanicHandler, or logs it
+// when none is registered. Call it directly from the deferred function.
+func reportRecoveredPanic(source string, recovered any) {
+	if globalApplication == nil {
+		return
+	}
+	panicErr, ok := recovered.(error)
+	if !ok {
+		panicErr = fmt.Errorf("%v", recovered)
+	}
+	// Skip this function and the deferred closure, leaving the panic site.
+	stackTrace := getStackTrace(3, 0)
+	if handler := globalApplication.options.PanicHandler; handler != nil {
+		handler(newPanicDetails(panicErr, stackTrace))
+		return
+	}
+	globalApplication.error("panic in %s: %s\n%s", source, panicErr, stackTrace)
 }
 
 func (m *MessageProcessor) getTargetWindow(req *RuntimeRequest) (Window, string) {

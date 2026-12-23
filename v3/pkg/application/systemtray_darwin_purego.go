@@ -27,6 +27,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // macosSystemTrayNative is the purego backend's per-tray native state.
@@ -135,7 +136,7 @@ func statusItemClickedIMP(self objc.ID, cmd objc.SEL, sender objc.ID) {
 
 // menuWillOpenIMP backs the NSMenuDelegate menuWillOpen:. It marks the tray
 // menu as on screen so Menu.Clear keeps retired item IDs resolvable (#4719).
-// Port of -[StatusItemController menuWillOpen:] (systemtray_darwin.m).
+// Port of -[WailsStatusItemController menuWillOpen:] (systemtray_darwin.m).
 func menuWillOpenIMP(self objc.ID, cmd objc.SEL, menu objc.ID) {
 	s := lookupSystrayController(self)
 	if s == nil {
@@ -146,7 +147,7 @@ func menuWillOpenIMP(self objc.ID, cmd objc.SEL, menu objc.ID) {
 
 // menuDidCloseIMP backs the NSMenuDelegate menuDidClose:. It detaches the menu
 // from the status item so subsequent clicks invoke the action handler again.
-// Order matches -[StatusItemController menuDidClose:]: the displayed callback
+// Order matches -[WailsStatusItemController menuDidClose:]: the displayed callback
 // runs first, then the status item menu and the menu delegate are cleared.
 func menuDidCloseIMP(self objc.ID, cmd objc.SEL, menu objc.ID) {
 	s := lookupSystrayController(self)
@@ -200,7 +201,7 @@ func (s *macosSystemTray) createStatusItem() id {
 	// Install a local event monitor that fires BEFORE the button processes the
 	// mouse-down. When the pre-click callback says "show menu" we temporarily
 	// set statusItem.menu so the button enters native menu tracking.
-	handler := objc.NewBlock(func(_ objc.Block, event objc.ID) objc.ID {
+	handler := objcblock.New(func(_ objc.Block, event objc.ID) objc.ID {
 		ev := id(event)
 		if ev.send("window").ptr() != button.send("window").ptr() {
 			return event
@@ -357,7 +358,7 @@ func (s *macosSystemTray) applyIcon(icon []byte) {
 // menu-tracking run loop inside the real click's sendAction, and would make
 // OpenMenu() block until the menu is dismissed.
 func (s *macosSystemTray) showMenu() {
-	block := objc.NewBlock(func(objc.Block) {
+	block := objcblock.New(func(objc.Block) {
 		if s.nsStatusItem == nil || s.nsMenu == nil {
 			return
 		}

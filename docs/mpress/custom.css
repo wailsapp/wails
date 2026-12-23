@@ -452,3 +452,42 @@ html[data-theme="light"] .docs-page .mpress-admonition-danger { --notice: hsl(33
 }
 .blog-article-page .blog-article { max-width: 820px; }
 .blog-article-page .blog-article-body > p { max-width: none; }
+
+/* A screenshot comes as a pair, its address ending ?theme=dark or ?theme=light, and the
+   page shows the one that matches the theme it is in, the system's included. */
+html[data-theme="light"] img[src$="?theme=dark"],
+html[data-theme="dark"] img[src$="?theme=light"] { display: none; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] img[src$="?theme=light"],
+  html:not([data-theme]) img[src$="?theme=light"] { display: none; }
+}
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] img[src$="?theme=dark"],
+  html:not([data-theme]) img[src$="?theme=dark"] { display: none; }
+}
+
+/* Go is indented with tabs: show them four columns wide, as editors do. */
+pre, code { tab-size: 4; -moz-tab-size: 4; }
+
+/* A component's picture in the reference, shown larger than life: as wide as it is, up to
+   the text column. One wider than the column, or than a phone's screen, shrinks to fit it,
+   so none of it is cut off. */
+.docs-page figure.component-shot {
+  margin: 1.5rem 0;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.docs-page figure.component-shot img { max-width: 100%; height: auto; vertical-align: top; }
+
+/* A portrait video, such as a phone recording, is no taller than the screen: stretched to
+   the column's width it would run far past it. */
+.docs-page .mpress-video video { width: auto; max-width: 100%; max-height: 85vh; margin-inline: auto; }
+
+/* Side-by-side pictures in a post: @columns with one @column each. Pictures of windows
+   carry their own window frame and shadow, so the page's background does not swallow them. */
+.blog-article-page .mpress-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin-block: 1.25rem; }
+.blog-article-page .mpress-column > p { margin-block: 0 .5rem; }
+.blog-article-page .mpress-columns img { max-width: 100%; height: auto; }
+@media (max-width: 560px) { .blog-article-page .mpress-columns { grid-template-columns: minmax(0, 1fr); } }

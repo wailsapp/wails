@@ -1,0 +1,31 @@
+package textinput
+
+func DeferredActivationMatchesForAudit(target Target) bool {
+	return theTextInputImpl.activation.target == target && theTextInputImpl.activation.valid != nil && theTextInputImpl.activation.valid()
+}
+
+func FreezeDeferredActivationForAudit() {
+	t := &theTextInputImpl
+	t.pendingActivation = t.activation
+	t.events.selectTarget(t.activation.target)
+}
+func ConsumeDeferredActivationForAudit() bool {
+	_, ok := theTextInputImpl.takeDeferredActivation()
+	return ok
+}
+func PendingDOMEditForAudit(on bool) {
+	e := theTextInputImpl.events
+	e.m.Lock()
+	defer e.m.Unlock()
+	if on {
+		e.queuedStates = append(e.queuedStates, textInputState{})
+	} else {
+		e.queuedStates = nil
+	}
+}
+
+func ConfigureDeferredActivation(target Target, valid func() bool) {
+	theTextInputImpl.configureDeferredActivation(target, valid)
+}
+func CancelDeferredActivation(target Target)      { theTextInputImpl.cancelDeferred(target) }
+func ComposerHasSessionForAudit(c *Composer) bool { return c.s != nil }

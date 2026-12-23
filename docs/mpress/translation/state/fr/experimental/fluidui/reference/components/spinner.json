@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "8a123241f9f0a9113bda",
+  "sourceFile": "experimental/fluidui/reference/components/spinner.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "cef1b66c4320739fe49d93887bbc136215c51d5b6dab909d4e39e02c03bb2671",
+      "machineHash": "cef1b66c4320739fe49d93887bbc136215c51d5b6dab909d4e39e02c03bb2671",
+      "machineText": "Voici le code qui a généré l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre en accepte un.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "targetHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "machineHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "machineText": "NewSpinner",
+      "status": "machine-translated",
+      "sourcePreview": "NewSpinner",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "c7d936e5e9b9d6ff47c2d2c8f6ee56cbd58b507dd5bfbb0786f73d2c9fed3b60",
+      "targetHash": "c6968d8e7dbb7479e3acbf7582577636e5064e34132fc82e2cee6215a087bb33",
+      "machineHash": "c6968d8e7dbb7479e3acbf7582577636e5064e34132fc82e2cee6215a087bb33",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSpinner` avec l’un des noms ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSpinner`, wi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    },
+    "fm-description": {
+      "sourceHash": "c1b0ac255783569f89f3aeb508e604476172abfbf797180f5dd841654a3d08bf",
+      "targetHash": "74370becfd3d84223c22b0ccd1cfeb1397359e2339967b41630022018cb192ab",
+      "machineHash": "74370becfd3d84223c22b0ccd1cfeb1397359e2339967b41630022018cb192ab",
+      "machineText": "Un indicateur d’activité est un arc tournant qui signale qu’une opération est en cours lorsque vous ne pouvez pas en indiquer l’avancement. Pour une progression connue, utilisez une barre de progression.",
+      "status": "machine-translated",
+      "sourcePreview": "A spinner is a turning arc that shows something is working when you cannot say how far along it is. …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    },
+    "fm-title": {
+      "sourceHash": "fd1172cfe3d279b894b52b76cd13a3e47850a6e1b007c319bdaf46be5466d446",
+      "targetHash": "b1907216fe5448fc1336da339a01ffce0edd53eb3898ab8a6a16f7976e155939",
+      "machineHash": "b1907216fe5448fc1336da339a01ffce0edd53eb3898ab8a6a16f7976e155939",
+      "machineText": "Indicateur d’activité",
+      "status": "machine-translated",
+      "sourcePreview": "Spinner",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "11608c28951f02e30e85fd70797c0c9734690371dc00ef4b003712c1191836c3",
+      "targetHash": "e699703eed6f5b2ba6b9a52c03768799ad0c047de186559f48b12019adedeade",
+      "machineHash": "e699703eed6f5b2ba6b9a52c03768799ad0c047de186559f48b12019adedeade",
+      "machineText": "Un petit indicateur d’activité à côté du texte Synchronisation de votre bibliothèque",
+      "status": "machine-translated",
+      "sourcePreview": "A small spinner beside the text Syncing your library",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "11608c28951f02e30e85fd70797c0c9734690371dc00ef4b003712c1191836c3",
+      "targetHash": "e699703eed6f5b2ba6b9a52c03768799ad0c047de186559f48b12019adedeade",
+      "machineHash": "e699703eed6f5b2ba6b9a52c03768799ad0c047de186559f48b12019adedeade",
+      "machineText": "Un petit indicateur d’activité à côté du texte Synchronisation de votre bibliothèque",
+      "status": "machine-translated",
+      "sourcePreview": "A small spinner beside the text Syncing your library",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:27Z"
+    }
+  }
+}

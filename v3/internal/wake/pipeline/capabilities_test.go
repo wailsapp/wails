@@ -81,7 +81,7 @@ func TestCapabilityRegistryOwnsDeterministicOutputNames(t *testing.T) {
 		"nsis":      "dist/example-installer.exe",
 		"msix":      "dist/example.msix",
 		"dmg":       "dist/example.dmg",
-		"appimage":  "dist/example-arm64.AppImage",
+		"appimage":  "dist/example-1.2.3-arm64.AppImage",
 		"deb":       "dist/example_1.2.3_arm64.deb",
 		"rpm":       "dist/example-1.2.3.arm64.rpm",
 		"archlinux": "dist/example-1.2.3-arm64.pkg.tar.zst",

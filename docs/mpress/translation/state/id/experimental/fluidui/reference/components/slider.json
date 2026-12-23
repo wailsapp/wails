@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "84574d42822ae8ce59fc",
+  "sourceFile": "experimental/fluidui/reference/components/slider.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "63e7396b626f1487bc9783969b03a87a82128a92caa1ecd49a8a2e24f176fcac",
+      "machineHash": "63e7396b626f1487bc9783969b03a87a82128a92caa1ecd49a8a2e24f176fcac",
+      "machineText": "Berikut adalah kode yang menggambar gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di mana pun pada struktur jendela yang menerima nilai tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "targetHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "machineHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "machineText": "NewSlider",
+      "status": "machine-translated",
+      "sourcePreview": "NewSlider",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "targetHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "machineHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "machineText": "SliderProps",
+      "status": "machine-translated",
+      "sourcePreview": "SliderProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "bb8d9a9cc8eabc5c72d16c9a6ac9408240021479ca2f3613dacc5c57be41a304",
+      "targetHash": "ffe8db8cfb4fce586fdbfd321a04766db69ffdd75a3b11cb1d0987d7a90349e1",
+      "machineHash": "ffe8db8cfb4fce586fdbfd321a04766db69ffdd75a3b11cb1d0987d7a90349e1",
+      "machineText": "SliderProps menggunakan rentang 0..100 jika kedua batas bernilai nol. Nilai default Step adalah 1.",
+      "status": "machine-translated",
+      "sourcePreview": "SliderProps uses a 0..100 range when both bounds are zero. Step defaults to 1.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "b6c0fe605769984c1c2949a3dd9f350863b9d1b5590fe307da0b50d9217474d0",
+      "targetHash": "a9e95e418a150aa3629b88192f55510069ce941fc99bba3693c6f542d962fb64",
+      "machineHash": "a9e95e418a150aa3629b88192f55510069ce941fc99bba3693c6f542d962fb64",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider`, wit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "fm-description": {
+      "sourceHash": "ab97dd5b45f3b44c63817c619f9520191abf79af4f9ee67b452348fdacc23521",
+      "targetHash": "7c8075a5452581a1948c52c82cc2403bf98604c4706768d63a881fa1ce147434",
+      "machineHash": "7c8075a5452581a1948c52c82cc2403bf98604c4706768d63a881fa1ce147434",
+      "machineText": "Penggeser memilih angka dalam suatu rentang dengan menyeret tombol geser atau menggunakan tombol panah. Nilainya dapat disesuaikan ke kelipatan langkah terdekat.",
+      "status": "machine-translated",
+      "sourcePreview": "A slider picks a number in a range by dragging a thumb or with the arrow keys. It can snap to a step…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "fm-title": {
+      "sourceHash": "14f34284b05437cd1539814a91cab6305cfe6b78f93f5a3e59c74dcdd8e3c695",
+      "targetHash": "fbd47e53b7fd6bf0a9fa5e34b977c248aaa0c76df0ea1cf903696ddc67d095c8",
+      "machineHash": "fbd47e53b7fd6bf0a9fa5e34b977c248aaa0c76df0ea1cf903696ddc67d095c8",
+      "machineText": "Penggeser",
+      "status": "machine-translated",
+      "sourcePreview": "Slider",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "1c7e670af7842716ecceac7bc59e0e4d67cedc0beeb1fcc26ac18c493c07494f",
+      "machineHash": "1c7e670af7842716ecceac7bc59e0e4d67cedc0beeb1fcc26ac18c493c07494f",
+      "machineText": "Dua penggeser horizontal, yang pertama berada pada 40 dari 100 dengan teks Volume: 40 di bawahnya, sedangkan yang kedua berada sedikit sebelum sepertiga pertama lintasannya",
+      "status": "machine-translated",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "1c7e670af7842716ecceac7bc59e0e4d67cedc0beeb1fcc26ac18c493c07494f",
+      "machineHash": "1c7e670af7842716ecceac7bc59e0e4d67cedc0beeb1fcc26ac18c493c07494f",
+      "machineText": "Dua penggeser horizontal, yang pertama berada pada 40 dari 100 dengan teks Volume: 40 di bawahnya, sedangkan yang kedua berada sedikit sebelum sepertiga pertama lintasannya",
+      "status": "machine-translated",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:29Z"
+    }
+  }
+}

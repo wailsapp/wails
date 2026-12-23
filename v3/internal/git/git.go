@@ -215,3 +215,32 @@ func RemoteAdd(dir, name, url string) error {
 func AddAll(dir string) error {
 	return run("-C", dir, "add", ".")
 }
+
+// InsideWorkTree reports whether dir is already part of a repository.
+// ConfigValue reads a Git setting as dir sees it. It is empty when Git is missing
+// or the setting is not set.
+func ConfigValue(dir, key string) string {
+	value, err := output("-C", dir, "config", "--get", key)
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(value)
+}
+
+func InsideWorkTree(dir string) bool {
+	out, err := output("-C", dir, "rev-parse", "--is-inside-work-tree")
+	return err == nil && strings.TrimSpace(out) == "true"
+}
+
+// Commit records what is staged. A clean machine has no identity, so a fallback
+// fills in for whichever part is missing. This is the tool's commit rather than
+// the user's work, so hooks and signing, which can stop one, are not involved.
+func Commit(dir, message string) error {
+	args := []string{"-C", dir}
+	for name, fallback := range map[string]string{"user.name": "Wails", "user.email": "wails@localhost"} {
+		if value, err := output("-C", dir, "config", name); err != nil || value == "" {
+			args = append(args, "-c", name+"="+fallback)
+		}
+	}
+	return run(append(args, "-c", "commit.gpgsign=false", "commit", "--quiet", "--no-verify", "-m", message)...)
+}

@@ -111,8 +111,13 @@ func NewPasteAndMatchStyleMenuItem() *MenuItem {
 }
 
 func NewDeleteMenuItem() *MenuItem {
-	result := NewMenuItem("Delete").
-		SetAccelerator("backspace")
+	result := NewMenuItem("Delete")
+	// On Linux, GTK gives a bound key to the menu before the webview sees it.
+	// WebKit's Delete command removes only a selection, so a bound Backspace
+	// does nothing at a caret. Leave Backspace to the page there.
+	if runtime.GOOS != "linux" {
+		result.SetAccelerator("backspace")
+	}
 
 	if runtime.GOOS != "darwin" {
 		result.OnClick(func(ctx *Context) {

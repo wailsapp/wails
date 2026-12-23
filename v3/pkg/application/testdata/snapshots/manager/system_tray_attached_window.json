@@ -1,0 +1,26 @@
+{
+  "01 toggle shows": [
+    "tray:1.positionWindow(\"main\", 5)",
+    "window:main.show()",
+    "window:main.focus()"
+  ],
+  "02 toggle hides": [
+    "window:main.hide()"
+  ],
+  "03 default click shows": [
+    "tray:1.positionWindow(\"main\", 5)",
+    "window:main.show()",
+    "window:main.focus()"
+  ],
+  "04 default click hides": [
+    "window:main.hide()"
+  ],
+  "05 show": [
+    "tray:1.positionWindow(\"main\", 5)",
+    "window:main.show()",
+    "window:main.focus()"
+  ],
+  "06 hide": [
+    "window:main.hide()"
+  ]
+}

@@ -177,6 +177,10 @@ type WebviewWindow struct {
 	// a partially configured notch window.
 	notchWindow *notchWindowConfig
 
+	// neverRun is set on what NewFluidUIWindow returns for a window that could not open,
+	// so that nothing can bring it up as an empty webview.
+	neverRun bool
+
 	eventListeners     map[uint][]*WindowEventListener
 	eventListenersLock sync.RWMutex
 	eventHooks         map[uint][]*WindowEventListener
@@ -211,6 +215,10 @@ type WebviewWindow struct {
 	destroyed     bool
 	destroyedLock sync.RWMutex
 	closeStarted  atomic.Bool
+	// runRequested is set once the window is going to run, as opposed to only
+	// having been added to the window manager.
+	runRequested atomic.Bool
+	nativeClosed atomic.Bool
 
 	runtimeLoaded  bool
 	pendingJS      []string
@@ -218,6 +226,11 @@ type WebviewWindow struct {
 
 	// unconditionallyClose marks the window to be unconditionally closed (atomic)
 	unconditionallyClose uint32
+	nativeClosing        atomic.Bool
+
+	// resizableLock guards options.DisableResize. SetResizable is called from
+	// the runtime message goroutine while window event hooks read the option.
+	resizableLock sync.RWMutex
 
 	savedMinWidth    int
 	savedMinHeight   int
@@ -293,6 +306,41 @@ func (w *WebviewWindow) onApplicationEvent(
 	w.addCancellationFunction(cancelFn)
 }
 
+// closeNow destroys the window on the spot: marks it destroyed, shuts down its
+// native window (and webview) and removes it from the window manager. It is the
+// default WindowClosing listener's work. Safe to call more than once; only the
+// first call does anything.
+func (w *WebviewWindow) closeNow() {
+	if !w.closeStarted.CompareAndSwap(false, true) {
+		return
+	}
+	w.closeAfterNativeContent()
+}
+
+// finishCloseOnMainThread is closeNow for App.cleanup, which already holds the
+// main thread. A user close may be under way at the same moment: it has claimed
+// the window, but its InvokeSync steps are queued behind cleanup and are dropped
+// when the main-thread window is destroyed. So instead of skipping a window
+// whose close has started, run every step here. Each one is safe to repeat, and
+// closeNative sends the native close only once.
+func (w *WebviewWindow) finishCloseOnMainThread() {
+	w.closeStarted.Store(true)
+	atomic.StoreUint32(&w.unconditionallyClose, 1)
+	w.markAsDestroyed()
+	w.closeNative()
+	globalApplication.Window.Remove(w.id)
+}
+
+// closeNative shuts the native window (and its webview) down, once. Both close
+// paths go through it so that a close in progress and cleanup never send the
+// native window two closes.
+func (w *WebviewWindow) closeNative() {
+	if w.impl == nil || !w.nativeClosed.CompareAndSwap(false, true) {
+		return
+	}
+	w.impl.close()
+}
+
 func (w *WebviewWindow) markAsDestroyed() {
 	w.destroyedLock.Lock()
 	w.destroyed = true
@@ -302,8 +350,8 @@ func (w *WebviewWindow) markAsDestroyed() {
 	// lock order between it and eventQueueMu is always one-way.
 	w.closeEventQueue()
 
-	// Anything parked for this window will never be fetched now. TTL would
-	// eventually reclaim it, but the window is gone, so release immediately.
+	// Anything parked for this window will never be fetched now, so release it.
+	// The queue is closed first, so nothing more can be parked after this.
 	if globalApplication != nil && globalApplication.eventPayloads != nil {
 		globalApplication.eventPayloads.dropWindow(w.id)
 	}
@@ -377,13 +425,7 @@ func NewWindow(options WebviewWindowOptions) *WebviewWindow {
 
 	// Listen for window closing events and de
 	result.OnWindowEvent(events.Common.WindowClosing, func(event *WindowEvent) {
-		if !result.closeStarted.CompareAndSwap(false, true) {
-			return
-		}
-		atomic.StoreUint32(&result.unconditionallyClose, 1)
-		InvokeSync(result.markAsDestroyed)
-		InvokeSync(result.impl.close)
-		globalApplication.Window.Remove(result.id)
+		result.closeNow()
 	})
 
 	// Process keybindings
@@ -499,10 +541,15 @@ func (w *WebviewWindow) SetSize(width, height int) Window {
 }
 
 func (w *WebviewWindow) Run() {
+	// A FluidUI window that could not open never runs, nor counts as open.
+	if w.neverRun {
+		return
+	}
+	w.runRequested.Store(true)
 	if w.impl != nil {
 		return
 	}
-	w.impl = newWindowImpl(w)
+	w.impl = makeWindowImpl(w)
 
 	// On Linux GTK4, we must wait for the application to be activated
 	// before creating windows with gtk_application_window_new()
@@ -550,6 +597,9 @@ func (w *WebviewWindow) Hide() Window {
 }
 
 func (w *WebviewWindow) SetURL(s string) Window {
+	if w.webOnly("SetURL") {
+		return w
+	}
 	url, _ := assetserver.GetStartURL(s)
 	w.options.URL = url
 	if w.impl != nil {
@@ -569,6 +619,9 @@ func (w *WebviewWindow) GetBorderSizes() *LRTB {
 
 // SetZoom sets the zoom level of the window.
 func (w *WebviewWindow) SetZoom(magnification float64) Window {
+	if w.webOnly("SetZoom") {
+		return w
+	}
 	w.options.Zoom = magnification
 	if w.impl != nil {
 		InvokeSync(func() {
@@ -580,6 +633,9 @@ func (w *WebviewWindow) SetZoom(magnification float64) Window {
 
 // GetZoom returns the current zoom level of the window.
 func (w *WebviewWindow) GetZoom() float64 {
+	if w.webOnly("GetZoom") {
+		return 1
+	}
 	if w.impl != nil {
 		return InvokeSyncWithResult(w.impl.getZoom)
 	}
@@ -588,7 +644,9 @@ func (w *WebviewWindow) GetZoom() float64 {
 
 // SetResizable sets whether the window is resizable.
 func (w *WebviewWindow) SetResizable(b bool) Window {
+	w.resizableLock.Lock()
 	w.options.DisableResize = !b
+	w.resizableLock.Unlock()
 	if w.impl != nil {
 		InvokeSync(func() {
 			w.impl.setResizable(b)
@@ -610,6 +668,8 @@ func (w *WebviewWindow) SetContentProtection(b bool) Window {
 
 // Resizable returns true if the window is resizable.
 func (w *WebviewWindow) Resizable() bool {
+	w.resizableLock.RLock()
+	defer w.resizableLock.RUnlock()
 	return !w.options.DisableResize
 }
 
@@ -699,6 +759,9 @@ func (w *WebviewWindow) SetMaxSize(maxWidth, maxHeight int) Window {
 
 // ExecJS executes the given javascript in the context of the window.
 func (w *WebviewWindow) ExecJS(js string) {
+	if w.webOnly("ExecJS") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -833,6 +896,10 @@ func (w *WebviewWindow) IsFullscreen() bool {
 
 // SetBackgroundColour sets the background colour of the window
 func (w *WebviewWindow) SetBackgroundColour(colour RGBA) Window {
+	if w.options.NativeContent != nil && colour.Alpha == 255 {
+		// The page is drawn over it, so only a see-through page lets it show.
+		w.webOnlyNote("SetBackgroundColour")
+	}
 	w.options.BackgroundColour = colour
 	if w.impl != nil {
 		InvokeSync(func() {
@@ -880,17 +947,20 @@ func (w *WebviewWindow) HandleMessage(message string) {
 	case message == "wails:runtime:ready":
 		notifyDevRuntimeReady()
 		w.emit(events.Common.WindowRuntimeReady)
-		w.pendingJSMutex.Lock()
-		w.runtimeLoaded = true
-		pending := w.pendingJS
-		w.pendingJS = nil
-		w.pendingJSMutex.Unlock()
-		w.SetResizable(!w.options.DisableResize)
-		for _, js := range pending {
-			InvokeSync(func() {
+		w.SetResizable(w.Resizable())
+		// Do this in one main-thread step. The event queue also drains there,
+		// so a newer event cannot run between the ones that were waiting.
+		InvokeSync(func() {
+			w.pendingJSMutex.Lock()
+			w.runtimeLoaded = true
+			pending := w.pendingJS
+			w.pendingJS = nil
+			w.pendingJSMutex.Unlock()
+			for _, js := range pending {
 				w.impl.execJS(js)
-			})
-		}
+			}
+		})
+		w.releaseStalePayloads()
 	case strings.HasPrefix(message, "wails:event:emit:"):
 		// Forward an event from a page that can't reach the modern HTTP
 		// runtime (e.g. an InitialHTML pop-up loaded with `baseURL:nil`
@@ -1200,6 +1270,9 @@ func (w *WebviewWindow) destroy() {
 
 // Reload reloads the page assets
 func (w *WebviewWindow) Reload() {
+	if w.webOnly("Reload") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1208,6 +1281,9 @@ func (w *WebviewWindow) Reload() {
 
 // ForceReload forces the window to reload the page assets
 func (w *WebviewWindow) ForceReload() {
+	if w.webOnly("ForceReload") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1253,6 +1329,9 @@ func (w *WebviewWindow) ToggleFrameless() {
 }
 
 func (w *WebviewWindow) OpenDevTools() {
+	if w.webOnly("OpenDevTools") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1261,6 +1340,9 @@ func (w *WebviewWindow) OpenDevTools() {
 
 // ZoomReset resets the zoom level of the webview content to 100%
 func (w *WebviewWindow) ZoomReset() Window {
+	if w.webOnly("ZoomReset") {
+		return w
+	}
 	if w.impl != nil {
 		InvokeSync(w.impl.zoomReset)
 	}
@@ -1269,6 +1351,9 @@ func (w *WebviewWindow) ZoomReset() Window {
 
 // ZoomIn increases the zoom level of the webview content
 func (w *WebviewWindow) ZoomIn() {
+	if w.webOnly("ZoomIn") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1277,6 +1362,9 @@ func (w *WebviewWindow) ZoomIn() {
 
 // ZoomOut decreases the zoom level of the webview content
 func (w *WebviewWindow) ZoomOut() {
+	if w.webOnly("ZoomOut") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1302,6 +1390,9 @@ func (w *WebviewWindow) Zoom() {
 
 // SetHTML sets the HTML of the window to the given html string.
 func (w *WebviewWindow) SetHTML(html string) Window {
+	if w.webOnly("SetHTML") {
+		return w
+	}
 	w.options.HTML = html
 	if w.impl != nil {
 		InvokeSync(func() {
@@ -1452,9 +1543,9 @@ func (w *WebviewWindow) SetFrameless(frameless bool) Window {
 
 // Event delivery templates.
 //
-// All three keep the existing guard against the runtime not being mounted yet
+// They all keep the existing guard against the runtime not being mounted yet
 // (during page reload WindowLoadFinished can fire before dispatchWailsEvent
-// exists), and all three call the same public dispatchWailsEvent entry point,
+// exists), and events all go through the same public dispatchWailsEvent entry point,
 // so no runtime JS or third-party page code has to change.
 // Whether an event can be delivered synchronously depends on whether an
 // earlier event for the same window is still being fetched. That decision is
@@ -1477,44 +1568,76 @@ const (
 
 	// ref: the payload is parked host-side; fetch it over the asset server
 	// rather than passing it through evaluateJavaScript. Creating w.__eq is
-	// what makes every subsequent event for this window queue behind it.
+	// what makes every subsequent event for this window queue behind it. A
+	// failure is logged, because the event it carried is lost.
 	refEventJS = "if(window._wails&&window._wails.dispatchWailsEvent){var w=window._wails;" +
 		"w.__eq=(w.__eq||Promise.resolve()).then(function(){" +
-		"return fetch(%q,{cache:'no-store'}).then(function(r){return r.json();})" +
-		".then(function(e){w.dispatchWailsEvent(e);});}).catch(function(){});}"
+		"return fetch(%q,{cache:'no-store'})" +
+		".then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})" +
+		".then(function(e){w.dispatchWailsEvent(e);});})" +
+		".catch(function(e){console.error('[Wails] Failed to deliver an event:',e);});}"
+
+	// release: fetches an empty payload in turn. See releaseStalePayloads.
+	releasePayloadsJS = "if(window._wails&&window._wails.dispatchWailsEvent){var w=window._wails;" +
+		"w.__eq=(w.__eq||Promise.resolve()).then(function(){return fetch(%q,{cache:'no-store'});})" +
+		".catch(function(){});}"
 )
 
+// releaseStalePayloads frees payloads left behind by the page that was loaded
+// before this one. The next large event would do that too, but if the store is
+// full there never is one, as every large event is then sent inline.
+//
+// Some of what is parked may be for the new page, so this parks an empty payload
+// and has the page fetch it in turn. take discards everything older.
+func (w *WebviewWindow) releaseStalePayloads() {
+	store := globalApplication.eventPayloads
+	if store == nil || !store.hasParked(w.id) {
+		return
+	}
+	w.enqueueEvent(func() string {
+		id, ok := store.put(w.id, nil)
+		if !ok {
+			return ""
+		}
+		return fmt.Sprintf(releasePayloadsJS, eventPayloadPath+id)
+	})
+}
+
 func (w *WebviewWindow) DispatchWailsEvent(event *CustomEvent) {
+	if native := w.options.NativeContent; native != nil {
+		if native.Event != nil {
+			native.Event(event)
+		}
+		return
+	}
+
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
 
 	payload := event.ToJSON()
+	if payload == "" {
+		// The event could not be encoded, and ToJSON has reported why.
+		return
+	}
 
 	// Large payloads are delivered by reference. Splicing them into the eval
 	// source makes WebKit transfer them out-of-line via shared memory, and the
 	// host process retains ownership of those regions while the app keeps
 	// emitting — 100 ev/s of 1 MB events reached 11.5 GB before this change.
 	// See event_payload_store.go for the measurements.
-	if len(payload) > maxInlineEventPayload {
-		if store := globalApplication.eventPayloads; store != nil {
-			if id, ok := store.put(w.id, []byte(payload)); ok {
-				if w.enqueueEventJS(fmt.Sprintf(refEventJS, eventPayloadPath+id)) {
-					return
+	w.enqueueEvent(func() string {
+		if len(payload) > maxInlineEventPayload {
+			if store := globalApplication.eventPayloads; store != nil {
+				if id, ok := store.put(w.id, []byte(payload)); ok {
+					return fmt.Sprintf(refEventJS, eventPayloadPath+id)
 				}
-				// The window closed between put and enqueue, so nothing will
-				// ever fetch this. dropWindow has already run by then and
-				// cannot see it, so reclaim it here rather than leaving it for
-				// the TTL sweep.
-				store.take(id, w.id)
-				return
 			}
+			// Store unavailable, full, or shutting down: fall back to inline. This
+			// event pays the out-of-line retention cost, which beats dropping it.
 		}
-		// Store unavailable, full, or shutting down: fall back to inline. This
-		// event pays the out-of-line retention cost, which beats dropping it.
-	}
-
-	w.enqueueEventJS(fmt.Sprintf(inlineEventJS, payload))
+		return fmt.Sprintf(inlineEventJS, payload)
+	})
 }
 
 // eventQueueCapacity bounds how many events may be waiting for the UI thread
@@ -1555,9 +1678,16 @@ const eventQueueCapacity = 64
 // order events are added is the order one drainer emits them, whichever thread
 // each came from.
 //
-// Returns false when the queue has been closed because the window is going
-// away, so a caller that has already parked a payload can reclaim it.
+// Returns false when the queue has been closed because the window is going away.
 func (w *WebviewWindow) enqueueEventJS(js string) bool {
+	return w.enqueueEvent(func() string { return js })
+}
+
+// enqueueEvent is enqueueEventJS for JavaScript that is built once the event has
+// its place in the queue. build runs with eventQueueMu held, so payloads are
+// parked in the order the page will fetch them, which eventPayloadStore.take
+// relies on, and are never parked for a window whose queue has closed.
+func (w *WebviewWindow) enqueueEvent(build func() string) bool {
 	// Whether we are on the UI thread decides if we may block below, so it must
 	// be read before taking the queue lock.
 	onMainThread := globalApplication != nil &&
@@ -1581,7 +1711,7 @@ func (w *WebviewWindow) enqueueEventJS(js string) bool {
 		return false
 	}
 
-	w.eventQueue = append(w.eventQueue, js)
+	w.eventQueue = append(w.eventQueue, build())
 	if n := len(w.eventQueue); n > w.eventQueueHigh {
 		w.eventQueueHigh = n
 	}
@@ -1751,6 +1881,9 @@ func (w *WebviewWindow) startDrag() error {
 }
 
 func (w *WebviewWindow) Print() error {
+	if w.webOnly("Print") {
+		return ErrNoWebContent
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return nil
 	}
@@ -1792,6 +1925,44 @@ func (w *WebviewWindow) processKeyBinding(acceleratorString string) bool {
 	}
 
 	return globalApplication.KeyBinding.Process(acceleratorString, w)
+}
+
+// ProcessKeyBinding runs what accelerator is bound to in this window, if anything, and
+// reports whether it is. It is for a window whose NativeContent hears the keyboard
+// itself, so its keys never reach the webview's handlers. The binding runs on a
+// goroutine of its own, so a dialog it opens cannot hold up the caller's frame.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
+func (w *WebviewWindow) ProcessKeyBinding(accelerator string) bool {
+	parsed, err := parseAccelerator(accelerator)
+	if err != nil {
+		return false
+	}
+	key := parsed.String()
+	stored := globalApplication.KeyBinding.stored(key)
+	ownBound := w.boundOwnKey(key)
+	if !ownBound && !globalApplication.KeyBinding.bound(stored, w) {
+		return false
+	}
+	go func() {
+		defer handlePanic()
+		if ownBound {
+			w.processKeyBinding(key)
+		} else {
+			globalApplication.KeyBinding.Process(stored, w)
+		}
+	}()
+	return true
+}
+
+func (w *WebviewWindow) boundOwnKey(accelerator string) bool {
+	w.menuBindingsLock.RLock()
+	menu := w.menuBindings[accelerator] != nil
+	w.menuBindingsLock.RUnlock()
+	w.keyBindingsLock.RLock()
+	own := w.keyBindings[accelerator] != nil
+	w.keyBindingsLock.RUnlock()
+	return menu || own
 }
 
 func (w *WebviewWindow) HandleKeyEvent(acceleratorString string) {
@@ -1869,50 +2040,63 @@ func (w *WebviewWindow) SetIgnoreMouseEvents(ignore bool) Window {
 	return w
 }
 
+// editContent gives an Edit menu's command to the content of a window that has its own,
+// and reports whether the window has. Such a window has no web page to run it in.
+func (w *WebviewWindow) editContent(action EditAction) bool {
+	native := w.options.NativeContent
+	if native == nil {
+		return false
+	}
+	if native.Edit != nil {
+		native.Edit(action)
+	}
+	return true
+}
+
 func (w *WebviewWindow) cut() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditCut) {
 		return
 	}
 	w.impl.cut()
 }
 
 func (w *WebviewWindow) copy() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditCopy) {
 		return
 	}
 	w.impl.copy()
 }
 
 func (w *WebviewWindow) paste() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditPaste) {
 		return
 	}
 	w.impl.paste()
 }
 
 func (w *WebviewWindow) selectAll() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditSelectAll) {
 		return
 	}
 	w.impl.selectAll()
 }
 
 func (w *WebviewWindow) undo() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditUndo) {
 		return
 	}
 	w.impl.undo()
 }
 
 func (w *WebviewWindow) delete() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditDelete) {
 		return
 	}
 	w.impl.delete()
 }
 
 func (w *WebviewWindow) redo() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditRedo) {
 		return
 	}
 	w.impl.redo()
@@ -2039,4 +2223,22 @@ func (w *WebviewWindow) SnapAssist() {
 		return
 	}
 	InvokeSync(w.impl.snapAssist)
+}
+
+// closeAfterNativeContent keeps the platform window alive until GPU work joins.
+func (w *WebviewWindow) closeAfterNativeContent() {
+	finish := func() {
+		atomic.StoreUint32(&w.unconditionallyClose, 1)
+		InvokeSync(w.markAsDestroyed)
+		InvokeSync(w.closeNative)
+		globalApplication.Window.Remove(w.id)
+	}
+	if native := w.options.NativeContent; native != nil && native.Close != nil {
+		if w.nativeClosing.Swap(true) {
+			return
+		}
+		native.Close(finish)
+		return
+	}
+	finish()
 }

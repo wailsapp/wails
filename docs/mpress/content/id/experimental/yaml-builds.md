@@ -1,11 +1,8 @@
 ---
-title: "Build YAML"
+title: "Konfigurasikan build dengan wails.yaml"
 description: "Konfigurasikan dan jalankan sistem build native Wails v3 eksperimental dengan satu file wails.yaml."
-sidebar:
-  order: 2
-  badge:
-    text: "Eksperimental"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="Pratinjau eksperimental"}
@@ -31,6 +28,8 @@ $env:WAILS_EXP_USE_WAKE = '1'
 
 Variabel ini mengaktifkan fitur berdasarkan keberadaannya: nilai kosong sekalipun atau `false` akan mengaktifkannya. Hapus variabel tersebut (`unset WAILS_EXP_USE_WAKE` di Bash/Zsh atau `Remove-Item Env:WAILS_EXP_USE_WAKE` di PowerShell) untuk menonaktifkan eksperimen. Setelah `wails.yaml` aktif, perintah mengharuskan Wake diaktifkan kembali dan tidak pernah kembali menggunakan Taskfile.
 Tanpa variabel tersebut, perutean build/dev YAML dan pembuatan proyek YAML dinonaktifkan, serta perintah `migrate`, `config`, dan `eject` tidak tersedia. Proyek yang belum dimigrasikan tetap diproses melalui runtime Task tertanam yang terpisah.
+
+Proyek [FluidUI](/experimental/fluidui/) yang menyertakan `native: true` dalam `wails.yaml`-nya akan ikut serta secara otomatis dan tidak memerlukan variabel. Penginstal Windows bawaannya dibuat dengan Go sehingga tidak memerlukan `makensis`. NSIS hanya diperlukan untuk skrip penginstal buatan Anda sendiri, definisi NSIS, atau bahasa penginstal selain bahasa Inggris.
 
 ## Mengonfigurasi proyek
 
@@ -100,6 +99,11 @@ wails3 build --targets darwin/universal --formats dmg
 
 Perintah kedua menggabungkan kedua arsitektur macOS dan membuat DMG tanpa tanda tangan menggunakan Go. Perintah ini dapat dijalankan pada host desktop apa pun yang didukung.
 
+iOS dan Android selalu di-build dengan cgo. Oleh karena itu, proyek yang juga di-build untuk ponsel menetapkan
+`CGO_ENABLED: "0"` dalam `environment` untuk setiap target desktop di bawah `targets:`,
+misalnya `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+Lingkungan target menggantikan lingkungan build.
+
 Mode hasil resolusi dipilih secara independen untuk setiap executable. `build.environment.CGO_ENABLED` yang dideklarasikan, lingkungan target, atau lingkungan biner menggantikan nilai terminal yang menjalankan perintah. Jika tidak, tag `purego` yang dipilih secara eksplisit, program CLI/server, atau target Windows menggunakan `0` secara default; program GUI macOS dan Linux menggunakan `1` secara default. `--plan --json` melaporkan compiler, mode CGo, dan tag hasil resolusi untuk setiap executable. Kompilasi silang membuat file target; menjalankan target desktop yang tidak kompatibel tetap memerlukan host yang sesuai.
 
 Dengan `CGO_ENABLED=1`, Wake terlebih dahulu menggunakan toolchain native yang kompatibel atau cross-compiler `CC` yang dikonfigurasi, kemudian Zig untuk build silang Windows jika tersedia, lalu fallback Docker/Podman yang sudah ada jika didukung. `CC` yang ditetapkan secara eksplisit harus menyediakan compiler target, pustaka, dan sysroot; Zig saja tidak menyediakan sysroot GTK/WebKit Linux. Pemaketan dan penandatanganan mungkin memerlukan alat tambahan seperti dijelaskan di bawah. Target seluler memerlukan CGo dan SDK platformnya.
@@ -165,13 +169,17 @@ Mode ini melewatkan instalasi/build frontend, binding, kompilasi Go, UPX, serta 
 
 Pembuatan paket tanpa tanda tangan memiliki persyaratan host/alat yang berbeda dari penandatanganan:
 
-Payload IPA dan ZIP notarisasi macOS ditulis dengan Go, dengan mempertahankan jalur bundle, izin executable, dan symlink relatif. Kedua operasi tersebut tidak memerlukan executable `zip` atau `ditto` eksternal. Arsip ini berisi file aplikasi, bukan metadata Finder atau resource fork; penandatanganan macOS memang sudah menghapus metadata tersebut karena metadata itu membuat bundle yang ditandatangani menjadi tidak valid.
+Payload IPA dan ZIP notarisasi macOS dibuat dengan Go, dengan mempertahankan jalur
+bundle, izin eksekusi, dan symlink relatif. Kedua operasi tersebut tidak memerlukan
+eksekutabel `zip` atau `ditto` eksternal. Arsip ini berisi file aplikasi,
+bukan metadata Finder atau resource fork; penandatanganan macOS sudah menghapus
+metadata tersebut karena metadata itu membuat bundle yang ditandatangani menjadi tidak valid.
 
 | Output | Host dan alat pembuatan | Penandatanganan |
 | --- | --- | --- |
 | MSIX Windows | Windows, macOS, atau Linux; penulis Go, tidak memerlukan Windows SDK. | Penandatanganan dengan Go menggunakan PFX RSA yang diekspor pada host desktop apa pun; identitas dari penyimpanan sertifikat/penyedia memerlukan Windows SignTool. |
 | Penginstal NSIS Windows | Windows, macOS, atau Linux; memerlukan `makensis` native host. | Penandatanganan PE dengan Go menggunakan PFX RSA yang diekspor pada host desktop apa pun; identitas dari penyimpanan sertifikat/penyedia memerlukan Windows SignTool. |
-| Aplikasi macOS dan DMG | Windows, macOS, atau Linux; penyusunan dengan Go, penggabungan biner universal, dan penulis DMG portabel. | Penandatanganan dengan Go menggunakan identitas PKCS#12 RSA yang diekspor, atau penandatanganan ad hoc; identitas keychain tetap menggunakan alat macOS. Notarisasi dengan kunci API dan penempelan tiket dijalankan dengan Go. |
+| Aplikasi macOS dan DMG | Windows, macOS, atau Linux; penyusunan dengan Go, penggabungan biner universal, dan penulis DMG portabel. | Penandatanganan dengan Go menggunakan identitas RSA PKCS#12 yang diekspor, atau penandatanganan ad-hoc; identitas keychain tetap menggunakan alat macOS. Notarisasi dengan kunci API dan penyematan tiket dijalankan dengan Go. |
 | DEB, RPM, Arch, dan Void Linux | Windows, macOS, atau Linux; penulis paket Go native. | Kunci OpenPGP yang diekspor menggunakan penanda tangan bawaan DEB/RPM/Arch. ID kunci DEB/RPM lama memerlukan alat eksternal. Output Void tidak ditandatangani. |
 | AppImage Linux | Windows, macOS, atau Linux; deployment dengan Go dan penulis SquashFS, ditambah runtime AppImage target. Pemaketan silang GUI memerlukan pohon runtime Linux yang disediakan. | Tidak ada alur bawaan untuk menandatangani AppImage. |
 
@@ -179,7 +187,11 @@ Untuk DMG yang ditandatangani, Wake biasanya menandatangani salinan privat aplik
 
 Untuk penandatanganan Apple portabel, tetapkan `darwin.signing.identity: "-"` untuk tanda tangan ad hoc, atau gunakan `darwin.signing.certificate` untuk identitas PKCS#12 RSA yang diekspor. `darwin.signing.credential` menentukan nama variabel lingkungan kata sandinya. Tanda tangan sertifikat menggunakan implementasi PFX/CMS Go bersama; tidak ada kunci privat yang diekspor secara otomatis dari keychain. Executable tipis dan universal, bundle aplikasi bertingkat, framework, serta DMG telah lolos pemeriksaan tanda tangan native Apple yang ketat, termasuk penolakan terhadap manipulasi, menggunakan identitas pengujian yang dibuat.
 
-Untuk notarisasi, identitas Developer ID yang diekspor juga memerlukan 3161 `darwin.signing.timestamp_server` RFC yang kompatibel. Verifikator bersama menerima profil stempel waktu SHA-2 yang didukungnya dan menolak algoritma lama yang tidak didukung. Tanda tangan ad hoc tidak dapat dinotarisasi. Validasi format sertifikat native terpisah dari kepercayaan Developer ID yang sebenarnya dan penerimaan kiriman oleh Apple.
+Untuk notarisasi, identitas Developer ID yang diekspor juga memerlukan
+`darwin.signing.timestamp_server` RFC 3161 yang kompatibel. Verifikator bersama menerima
+profil stempel waktu SHA-2 yang didukungnya dan menolak algoritma lama yang tidak didukung.
+Tanda tangan ad-hoc tidak dapat dinotarisasi. Validasi format sertifikat secara native
+berbeda dari kepercayaan Developer ID yang sebenarnya dan penerimaan pengajuan oleh Apple.
 
 Penempel Go mengautentikasi tanda tangan tiket Apple dan memverifikasi bahwa tiket tersebut mencakup setiap arsitektur sebelum menempelkannya ke salinan privat. Penempel ini menggunakan protokol pengiriman tiket yang diamati, yang tidak dipublikasikan Apple sebagai API yang didukung. Ini tidak menggantikan pemeriksaan pencabutan terkini oleh Gatekeeper. Output aplikasi dan DMG yang ditandatangani telah lolos pemeriksaan native `stapler validate` dan pemeriksaan tanda tangan yang ketat.
 
@@ -196,11 +208,17 @@ Tetapkan `packages.appimage.update_info` untuk meminta file zsync dan `packages.
 
 Paket Arch mempertahankan prarilis dalam metadata paket native. Misalnya, `1.2.3-beta.2` menjadi `1.2.3beta.2-1`, yang diurutkan sebelum rilis final. Dependensi Void menerima nama paket tanpa keterangan tambahan seperti `gtk4`, yang dinormalisasi menjadi `gtk4>=0`; perbandingan versi eksplisit dan nilai `name-version_revision` lengkap dipertahankan. Gunakan nama paket Void, bukan nama file pustaka.
 
-Penandatanganan DEB, RPM, dan Arch dapat menggunakan kunci privat OpenPGP armored atau biner yang diekspor pada host desktop apa pun yang didukung, tanpa GnuPG, `dpkg-sig`, atau `rpmsign`. Konfigurasikan `linux.signing.certificate` dengan file kunci dan `credential` dengan nama variabel lingkungan frasa sandinya. DEB dan RPM menyematkan tanda tangan; Arch menerbitkan tanda tangan terpisah. Kunci privat hanya dibaca pada langkah penandatanganan dan tidak disalin ke aset paket maupun artefak cache yang dapat digunakan kembali.
+Penandatanganan DEB, RPM, dan Arch dapat menggunakan kunci privat OpenPGP berformat
+armoured atau biner yang diekspor pada host desktop apa pun yang didukung, tanpa GnuPG, `dpkg-sig`, atau `rpmsign`.
+Konfigurasikan `linux.signing.certificate` dengan file kunci dan `credential` dengan
+nama variabel lingkungan yang berisi frasa sandinya. DEB dan RPM menyematkan tanda tangan;
+Arch menerbitkan tanda tangan terpisah. Kunci privat hanya dibaca oleh langkah penandatanganan
+dan tidak disalin ke aset paket atau artefak cache yang dapat digunakan kembali.
 
 Konfigurasi DEB/RPM yang sudah ada dan memuat pengidentifikasi kunci GnuPG polos tetap menggunakan penanda tangan eksternal. Untuk menghapus dependensi tersebut, ekspor kunci rahasia dan konfigurasikan jalurnya sebagai gantinya. Gunakan jalur seperti `./signing/release.asc`; file kunci yang tidak ada, tidak dapat dibaca, atau tidak valid akan menyebabkan kegagalan, bukan fallback ke keyring. Tanda tangan DEB tetap menggunakan format tanda tangan paket `dpkg-sig`; ini tidak menggantikan penandatanganan metadata rilis repositori apt.
 
-Untuk membuat paket Arch dan tanda tangan terpisah, gunakan file kunci privat PGP berformat armored yang telah diekspor dan, jika perlu, tentukan nama variabel lingkungan untuk frasa sandi:
+Untuk membuat paket Arch dan tanda tangan terpisah, gunakan file kunci privat PGP
+berformat armoured yang diekspor dan, secara opsional, tentukan nama variabel lingkungan untuk frasa sandi:
 
 ```yaml
 version: 3
@@ -226,7 +244,14 @@ profiles:
 
 Tetapkan variabel lingkungan bernama tersebut melalui lingkungan lokal atau penyimpanan rahasia CI Anda, lalu jalankan `wails3 build release`. Hilangkan `credential` untuk kunci yang tidak dienkripsi. Penanda tangan Go berjalan di setiap host desktop yang didukung dan tidak memerlukan GPG. Penanda tangan ini menerbitkan `.pkg.tar.zst` asli dan file `.pkg.tar.zst.sig` di lokasi yang sama; keduanya dicatat secara terpisah dalam tanda terima artefak. Isi kunci tidak ditempatkan di area staging atau disimpan dalam cache build. Tanda tangan dan penerbitannya tidak pernah digunakan kembali dari cache. Jika penandatanganan gagal, pasangan yang diterbitkan sebelumnya tetap dipertahankan. Jika penginstalan salah satu file gagal, penerbitan akan mengembalikan kedua file ke keadaan sebelumnya. Hal ini tidak membuat dua operasi penggantian nama pada sistem file menjadi atomik bagi pembaca konkuren.
 
-Bundle aplikasi macOS menyertakan program pendamping. Tetapkan `darwin.microphone_usage_description` untuk menambahkan teks penggunaan dan, jika tidak ada file entitlement khusus yang disediakan, entitlement input audio. Sumber plist dan entitlement khusus tetap tidak berubah. Identitas PKCS#12 RSA yang diekspor menggunakan penandatanganan Go pada setiap host desktop; `identity: "-"` memilih penandatanganan ad hoc portabel. Identitas keychain tetap menggunakan `codesign` di macOS. Penempelan tiket dijalankan dengan Go. Pengiriman notarisasi dapat menggunakan profil keychain notaris macOS yang sudah ada, atau kredensial API tim App Store Connect:
+Bundle aplikasi macOS menyertakan program pendamping. Tetapkan
+`darwin.microphone_usage_description` untuk menambahkan teks penggunaan dan, jika tidak ada file
+entitlement khusus yang diberikan, entitlement input audio. Sumber plist dan
+entitlement khusus tetap tidak berubah. Identitas RSA PKCS#12 yang diekspor menggunakan
+penandatanganan dengan Go pada setiap host desktop; `identity: "-"` memilih penandatanganan
+ad-hoc portabel. Identitas keychain tetap menggunakan `codesign` di macOS. Penyematan
+tiket dijalankan dengan Go. Pengajuan notarisasi dapat menggunakan profil keychain notaris
+macOS yang sudah ada, atau kredensial API tim App Store Connect:
 
 ```yaml
 version: 3
@@ -248,7 +273,12 @@ darwin:
 
 Mode API mengirimkan, mengunggah, dan melakukan polling dari Go tanpa `notarytool`. Tetapkan ketiga kolom dan hilangkan `credential`; jangan simpan kunci privat dalam kontrol versi. Kunci hanya dibaca pada saat penandatanganan dan tidak disalin ke aset yang dihasilkan ataupun cache. Mode ini mendukung kunci API tim dan arsip hingga 5 GiB; unggahan multipart dan kunci API individual belum diimplementasikan. Kiriman yang ditolak tetap menyimpan ID kiriman dan menyimpan log diagnostik Apple ke file sementara privat yang jalurnya dilaporkan dalam pesan kesalahan. Kiriman yang dibatalkan atau ditolak tidak menggantikan output yang sebelumnya telah dipublikasikan. Setelah diterima, Wake mengambil dan memverifikasi tiket Apple, lalu menempelkannya dengan Go. Dengan identitas yang diekspor dan kredensial API tim, penandatanganan, pengiriman, serta penempelan dapat dijalankan di Linux, Windows, atau macOS. Profil keychain tetap memerlukan macOS dan `notarytool`.
 
-Penandatanganan sertifikat portabel mendukung identitas RSA dalam file PKCS#12 AES/PBKDF2 atau 3DES lama. Ekspor yang dienkripsi dengan RC2 harus diekspor ulang menggunakan cipher yang didukung. Tanda tangan portabel yang dinotarisasi memerlukan layanan stempel waktu SHA-2 RFC 3161 yang ditentukan secara eksplisit; verifikator Go menolak tanda tangan stempel waktu SHA-1 lama. Layanan tiket mengikuti protokol Apple yang diamati dan menyematkan Apple Root G3; Gatekeeper tetap menjadi otoritas untuk kepercayaan distribusi dan pencabutan.
+Penandatanganan sertifikat portabel mendukung identitas RSA dalam file PKCS#12
+AES/PBKDF2 atau 3DES lama. Ekspor yang dienkripsi dengan RC2 harus diekspor ulang menggunakan
+cipher yang didukung. Tanda tangan portabel yang dinotarisasi memerlukan layanan stempel waktu
+RFC 3161 SHA-2 yang ditentukan secara eksplisit; verifikator Go menolak tanda tangan stempel waktu
+SHA-1 lama. Layanan tiket mengikuti protokol Apple yang telah diamati dan menyematkan
+Apple Root G3; Gatekeeper tetap menjadi otoritas untuk kepercayaan distribusi dan pencabutan.
 
 Output yang ditandatangani tetap mempertahankan ekstensi platformnya, misalnya
 `notes.signed.app` dan `notes.signed.dmg`.
@@ -260,6 +290,7 @@ Selama `wails3 dev` berjalan, masukkan perintah lalu tekan Enter:
 | Perintah | Tindakan |
 | --- | --- |
 | `r` | Paksa build ulang dan mulai ulang, termasuk backend yang tidak berubah. |
+| `n` | Bangun ulang dan mulai ulang tanpa mempertahankan status aplikasi apa pun. Untuk proyek FluidUI dengan target desktop. |
 | `b` | Buat ulang binding dan lakukan build ulang. |
 | `f` | Mulai ulang frontend. |
 | `c` | Bersihkan terminal. |
@@ -418,11 +449,13 @@ Tindakan ini membuat `wails.ejected.yaml`. Tindakan ini tidak pernah menulis ula
 ## Periode kompatibilitas
 
 `wails3 package` dan `wails3 sign` adalah alias usang untuk perencana yang sama;
-otomatisasi baru sebaiknya menggunakan `wails3 build` dengan profil atau format. Peluncurannya
-dibatasi oleh rilis: rilis pertama menjadikan YAML sebagai jalur untuk proyek baru, rilis berikutnya
-memperingatkan tentang perutean Taskfile lama, dan rilis selanjutnya menghapus eksekusi Taskfile
+automatisasi baru harus menggunakan `wails3 build` dengan profil atau format. Proyek
+[FluidUI](/experimental/fluidui/) merupakan pengecualian: dalam proyek tersebut, `wails3 package`
+membuat format yang tercantum dalam `wails.yaml` untuk komputer ini, dan `wails3 sign` menandatanganinya. Peluncuran
+bertahap dibatasi oleh rilis: rilis pertama menjadikan YAML sebagai jalur untuk proyek baru, rilis berikutnya
+memberikan peringatan tentang perutean Taskfile lama, dan rilis setelahnya menghapus eksekusi Taskfile
 beserta alias tersebut. Setiap transisi mengharuskan matriks pengujian penerimaan host native
-untuk rilis tersebut lulus.
+untuk rilis tersebut berstatus lulus.
 
 Lihat referensi kolom [`wails.yaml` yang dihasilkan](/reference/wails-yaml-fields/)
 untuk setiap kolom, tipe, nilai default, dan aturan penerapan.

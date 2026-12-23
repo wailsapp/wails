@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "84574d42822ae8ce59fc",
+  "sourceFile": "experimental/fluidui/reference/components/slider.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineText": "示例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "45c74196a8d5ec7ef2b08c184c26e728225ecd1d71f17ff2948019b16988bc3a",
+      "machineHash": "45c74196a8d5ec7ef2b08c184c26e728225ecd1d71f17ff2948019b16988bc3a",
+      "machineText": "以下代码绘制了上图。它返回一个`Element`，可将其放在窗口树中任何接受该类型的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "targetHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "machineHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "machineText": "NewSlider",
+      "status": "machine-translated",
+      "sourcePreview": "NewSlider",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "targetHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "machineHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "machineText": "SliderProps",
+      "status": "machine-translated",
+      "sourcePreview": "SliderProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "bb8d9a9cc8eabc5c72d16c9a6ac9408240021479ca2f3613dacc5c57be41a304",
+      "targetHash": "e74129fb18eb540b2e6054ec7cc24f12bd6dc20c05edf53d605b13ced78e70f6",
+      "machineHash": "e74129fb18eb540b2e6054ec7cc24f12bd6dc20c05edf53d605b13ced78e70f6",
+      "machineText": "当上下限均为零时，SliderProps 使用 0..100 范围。Step 的默认值为1。",
+      "status": "machine-translated",
+      "sourcePreview": "SliderProps uses a 0..100 range when both bounds are zero. Step defaults to 1.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "b6c0fe605769984c1c2949a3dd9f350863b9d1b5590fe307da0b50d9217474d0",
+      "targetHash": "f32fe85494529c660cedfb0aec39f771c4c55a05b31d35dbced8366f16955017",
+      "machineHash": "f32fe85494529c660cedfb0aec39f771c4c55a05b31d35dbced8366f16955017",
+      "machineText": "要在终端中查看此 API，请运行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider`，并使用上面的任意名称。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider`, wit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "fm-description": {
+      "sourceHash": "ab97dd5b45f3b44c63817c619f9520191abf79af4f9ee67b452348fdacc23521",
+      "targetHash": "56b0d4ca83bce51dcc4340673dd3acbc93993939a2118d144b69f1d5ae0ffd42",
+      "machineHash": "56b0d4ca83bce51dcc4340673dd3acbc93993939a2118d144b69f1d5ae0ffd42",
+      "machineText": "滑块可通过拖动滑块手柄或使用方向键在一定范围内选择数值，并可按步长吸附。",
+      "status": "machine-translated",
+      "sourcePreview": "A slider picks a number in a range by dragging a thumb or with the arrow keys. It can snap to a step…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "fm-title": {
+      "sourceHash": "14f34284b05437cd1539814a91cab6305cfe6b78f93f5a3e59c74dcdd8e3c695",
+      "targetHash": "a7c3e94cbb35a809e33e298fd19880a4276d5aa6ea209926614c772fe6c589e3",
+      "machineHash": "a7c3e94cbb35a809e33e298fd19880a4276d5aa6ea209926614c772fe6c589e3",
+      "machineText": "滑块",
+      "status": "machine-translated",
+      "sourcePreview": "Slider",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "633d8f3cd18a6ca28e066ac9d392730f5bc7e2b47dd50af77c223c477459e05d",
+      "machineHash": "633d8f3cd18a6ca28e066ac9d392730f5bc7e2b47dd50af77c223c477459e05d",
+      "machineText": "两个水平滑块：第一个位于 100 范围内的 40 处，其下方显示“音量：40”；第二个位于其轨道前三分之一处稍偏前的位置",
+      "status": "machine-translated",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "633d8f3cd18a6ca28e066ac9d392730f5bc7e2b47dd50af77c223c477459e05d",
+      "machineHash": "633d8f3cd18a6ca28e066ac9d392730f5bc7e2b47dd50af77c223c477459e05d",
+      "machineText": "两个水平滑块：第一个位于 100 范围内的 40 处，其下方显示“音量：40”；第二个位于其轨道前三分之一处稍偏前的位置",
+      "status": "machine-translated",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:59Z"
+    }
+  }
+}

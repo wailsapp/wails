@@ -30,6 +30,11 @@ extern unsigned int nextWindowID;
 @property (nonatomic, strong) WailsSchemeHandler *schemeHandler;
 @property (nonatomic, strong) WailsMessageHandler *messageHandler;
 @property (nonatomic, assign) unsigned int windowID;
+// nativeContent is a window drawn by native content, such as a GPU toolkit, with no
+// WKWebView. contentView is where that content goes: the view controller keeps it in
+// the safe area, as it does the web view.
+@property (nonatomic, assign) BOOL nativeContent;
+@property (nonatomic, strong) UIView *contentView;
 - (void)enableNativeTabs:(BOOL)enabled;
 - (void)selectNativeTabIndex:(NSInteger)index;
 @property (nonatomic, strong) UITabBar *tabBar;
@@ -40,10 +45,12 @@ extern unsigned int nextWindowID;
 // C-callable bridge used by Go
 unsigned int ios_create_webview(void);
 void* ios_create_webview_with_id(unsigned int wailsID);
+void* ios_create_native_content_with_id(unsigned int wailsID);
 void ios_execute_javascript(unsigned int windowID, const char* js);
 void ios_window_exec_js(void* viewController, const char* js);
 void ios_window_load_url(void* viewController, const char* url);
 void ios_window_set_html(void* viewController, const char* html);
+void ios_window_add_runtime_script(void* viewController, const char* js);
 unsigned int ios_window_get_id(void* viewController);
 void ios_window_release_handle(void* viewController);
 

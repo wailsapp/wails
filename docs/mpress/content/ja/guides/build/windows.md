@@ -36,6 +36,39 @@ MSIX には、`makeappx.exe`（Windows SDK）またはスタンドアロンの M
 
 @end
 
+## インストーラーのオプション
+
+Wake プロジェクトでは、`wails.yaml`または Constructor の Deploy ステージでインストーラーのオプションを設定します。
+
+```yaml
+packages:
+  nsis:
+    install_scope: user        # machine or user
+    language: Welsh            # one of NSIS's language files
+    license: build/eula.txt    # a .txt or .rtf that has to be accepted
+    install_directory: Acme\Notes # under Program Files, or the user's Programs folder
+    shortcuts: start_menu      # both, start_menu, desktop or none
+    compression: lzma          # zlib, bzip2 or lzma
+    webview2: skip             # install or skip
+```
+
+## すべてのプロジェクトに適用するデフォルト値
+
+プロジェクトで省略した値には`~/.config/wails/defaults.yaml`の値が使用されます。プロジェクトで値を設定した場合は、空の値であっても、その設定が優先されます。このファイルの`targets`セクションには形式ごとのブロックがあり、すべての Linux パッケージに共通する設定には`linux`があります。
+
+```yaml
+targets:
+  nsis:
+    install_scope: user
+    language: Welsh
+  dmg:
+    window_width: 640
+  linux:
+    maintainer: Ada <ada@example.com>
+```
+
+`wails3 build --plan --json`には各値の取得元が表示されます。デフォルトファイルから取得した値については、操作の`origins`にそのデフォルトファイルが示されます。デフォルト内のパスはフルパスで指定する必要があります。シークレットはここには保存されません。署名用パスワードはキーチェーンまたは環境に保持されます。
+
 ## インストーラーのカスタマイズ
 
 NSIS の設定は `build/windows/nsis/project.nsi` にあります。このファイルを編集すると、次の項目をカスタマイズできます。
@@ -117,7 +150,7 @@ winget install NSIS.NSIS
 
 ### SmartScreen の警告
 
-実行可能ファイルが署名されていません。上記の[コード署名](#heading-1)を参照してください。
+実行可能ファイルが署名されていません。上記の[コード署名](#heading-3)を参照してください。
 
 ### WebView2 が見つからない
 

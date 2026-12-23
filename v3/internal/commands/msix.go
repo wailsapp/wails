@@ -2,6 +2,7 @@ package commands
 
 import (
 	"bytes"
+	"context"
 	"embed"
 	"fmt"
 	"image"
@@ -15,6 +16,7 @@ import (
 	"text/template"
 
 	"github.com/wailsapp/wails/v3/internal/flags"
+	"github.com/wailsapp/wails/v3/internal/windowspackage"
 	"golang.org/x/image/draw"
 	"gopkg.in/yaml.v3"
 )
@@ -43,13 +45,19 @@ type MSIXOptions struct {
 func ToolMSIX(options *flags.ToolMSIX) error {
 	DisableFooter = true
 
-	if manifestHostOS != "windows" {
-		return fmt.Errorf("MSIX packaging is only supported on Windows")
-	}
+	// A native project's package is written and signed in Go on any system. Other
+	// projects are packaged as they always were, with MakeAppx on Windows.
+	writeInGo := nativeProject(defaultProjectConfig) && !options.UseMsixPackagingTool
 
-	// Check if required tools are installed
-	if err := checkMSIXTools(options); err != nil {
-		return err
+	if !writeInGo {
+		if manifestHostOS != "windows" {
+			return fmt.Errorf("MSIX packaging is only supported on Windows")
+		}
+
+		// Check if required tools are installed
+		if err := checkMSIXTools(options); err != nil {
+			return err
+		}
 	}
 
 	// Load project configuration
@@ -93,6 +101,9 @@ func ToolMSIX(options *flags.ToolMSIX) error {
 	}
 
 	// Create MSIX package
+	if writeInGo {
+		return createMSIXWithGo(context.Background(), &msixOptions)
+	}
 	if msixOptions.UseMsixPackagingTool {
 		return createMSIXWithPackagingTool(&msixOptions)
 	} else if msixOptions.UseMakeAppx {
@@ -538,7 +549,7 @@ func copyFile(src, dst string, mode os.FileMode) (err error) {
 // InstallMSIXTools installs the required tools for MSIX packaging
 func InstallMSIXTools() error {
 	// Check if running on Windows
-	if runtime.GOOS != "windows" {
+	if manifestHostOS != "windows" {
 		return fmt.Errorf("MSIX packaging is only supported on Windows")
 	}
 
@@ -572,5 +583,31 @@ func InstallMSIXTools() error {
 	}
 
 	fmt.Println("MSIX packaging tools installation initiated. Please complete the installation process in the opened windows.")
+	return nil
+}
+
+// createMSIXWithGo writes the package with Go's ZIP, XML and SHA-256, as Wake's
+// packaging does, and signs it with Go's Authenticode when given a certificate: no
+// MakeAppx, signtool or Windows.
+func createMSIXWithGo(ctx context.Context, options *MSIXOptions) error {
+	stage, err := os.MkdirTemp("", "wails-msix-")
+	if err != nil {
+		return fmt.Errorf("error creating temporary directory: %w", err)
+	}
+	defer os.RemoveAll(stage)
+	if err := createMSIXPackageStructure(options, stage); err != nil {
+		return fmt.Errorf("error creating MSIX package structure: %w", err)
+	}
+	if err := windowspackage.Create(ctx, windowspackage.Options{Directory: stage, Output: options.OutputPath}); err != nil {
+		return fmt.Errorf("error creating MSIX package: %w", err)
+	}
+	if options.CertificatePath != "" {
+		if err := signWindowsBuiltin(ctx, &flags.Sign{Input: options.OutputPath, Certificate: options.CertificatePath}, options.CertificatePassword); err != nil {
+			return fmt.Errorf("error signing MSIX package: %w", err)
+		}
+	} else {
+		fmt.Println("The package is unsigned: Windows installs it only once it is signed with a certificate it trusts. Pass --cert to sign it.")
+	}
+	fmt.Printf("MSIX package created successfully: %s\n", options.OutputPath)
 	return nil
 }

@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-As tags são encaminhadas como `EXTRA_TAGS` para o Taskfile subjacente. Definir `WAILS_PUREGO=1` adiciona a tag `purego` a `build`, `package` e `dev` sem uma flag; consulte [compilações sem CGO](/experimental/#cgo-free-builds-purego).
+As tags são encaminhadas como `EXTRA_TAGS` para o Taskfile subjacente. Definir `WAILS_PUREGO=1` adiciona a tag `purego` a `build`, `package` e `dev` sem uma flag; consulte [Compilações sem CGO](/experimental/purego/).
 
 @note{type="info"}
 Isso equivale a executar `wails3 task build`, que executa a tarefa `build` no Taskfile principal do projeto. Todas as variáveis da CLI passadas para `build` são encaminhadas para a tarefa subjacente. Você pode personalizar o processo de compilação editando o arquivo `Taskfile.yml`.
@@ -496,7 +496,8 @@ Os comandos de ferramentas fornecem utilitários para desenvolvimento e depuraç
 
 ### `tool checkport`
 
-Verifica se uma porta está aberta. Útil para testar se o vite está em execução.
+Verifica se uma porta TCP está aberta. Útil para testar se o Vite está em execução.
+URLs HTTP e HTTPS usam as portas 80 e 443, a menos que uma porta seja informada explicitamente.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Opção | Descrição | Padrão |
 | --- | --- | --- |
-| `-port` | Porta a verificar | `9245` |
-| `-host` | Host a verificar | `localhost` |
+| `-u` | URL a verificar |  |
+| `-h` | Host a verificar | `localhost` |
+| `-p` | Porta a verificar (obrigatória sem `-u`) |  |
 
 ### `tool watcher`
 
@@ -661,7 +663,23 @@ wails3 tool has-cc
 
 ## Comandos de atualização
 
-Os comandos de atualização ajudam a gerenciar e atualizar os recursos do projeto. Todos eles usam o comando-base: `wails3 update <command>`.
+Os comandos de atualização gerenciam a instalação da CLI e os ativos do projeto.
+
+### `update`
+
+Atualiza a CLI em execução no local, inclusive em instalações fora do diretório padrão de binários do Go.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+Por padrão, versões estáveis recebem atualizações estáveis. Versões com um sufixo de pré-lançamento (incluindo builds beta, RC e de desenvolvimento) recebem, por padrão, atualizações nightly, que usam a tag `vX.Y.0-nightly.DATE` mais recente. Os dois sinalizadores de canal não podem ser combinados. A troca explícita de canal pode instalar uma versão anterior; as atualizações automáticas nunca fazem downgrade. Se um canal estiver indisponível, ocorrerá um erro sem alterar a CLI instalada.
+
+O comando requer o Go e acesso de gravação ao diretório de instalação da CLI. Ele compila um substituto em um diretório temporário ao lado do executável, preserva as permissões e então substitui o original. Quando iniciado por meio de um link simbólico, ele atualiza o destino desse link. Em caso de falha na compilação, o executável original permanece intacto. No Windows, durante a substituição, a imagem em execução é renomeada e retirada do caminho; se a instalação do novo binário falhar, a operação é revertida. Um backup bloqueado é removido por uma atualização posterior.
+
+Isso atualiza a instalação da CLI. Atualize separadamente a dependência do Wails no seu projeto quando necessário. Os subcomandos `update cli` e `update build-assets` continuam disponíveis.
 
 ### `update cli`
 
@@ -716,7 +734,7 @@ Os comandos utilitários oferecem atalhos úteis para tarefas comuns. Use esses 
 
 ### `docs`
 
-Abre a documentação do Wails no navegador padrão.
+Abre o site da documentação no navegador padrão. Não aceita flags nem disponibiliza a documentação em seu computador.
 
 ```bash
 wails3 docs
@@ -732,7 +750,7 @@ wails3 releasenotes [flags]
 
 #### Opções
 
-| Flag | Descrição | Padrão |
+| Sinalizador | Flag | Padrão |
 | --- | --- | --- |
 | `-v` | Versão cujas notas de versão serão exibidas |  |
 | `-n` | Desativar a saída colorida | `false` |

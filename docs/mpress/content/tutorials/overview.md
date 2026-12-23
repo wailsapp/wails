@@ -9,7 +9,7 @@ Choose a guided lesson when you want to learn Wails by building something. Each 
 
 If this is your first visit, complete [Installation](/quick-start/installation/) and [Your First App](/quick-start/first-app/) first.
 
-## Choose a Tutorial
+## Choose a tutorial
 
 After your first app, follow the desktop lessons in this order:
 
@@ -19,8 +19,9 @@ After your first app, follow the desktop lessons in this order:
 | [TODO list](/tutorials/02-todo-vanilla/) | Creating, updating and deleting application data |
 | [Notes app](/tutorials/03-notes-vanilla/) | Using native dialogs and saving data to files |
 | [Self-updating app](/tutorials/04-self-update-a-wails-app/) | Checking and applying updates from GitHub Releases |
+| [Notes in Go with FluidUI](/tutorials/05-notes-fluidui/) | Writing a whole application in Go with no web frontend, drawn by the GPU and stored in SQLite (experimental) |
 
-For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/). Mobile support is experimental.
+For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/).
 
 If you're working on an existing app and need to complete a particular task, choose a [how-to guide](/quick-start/next-steps/#features) instead. For design background, use [Core Concepts](/concepts/architecture/).
 
@@ -29,11 +30,11 @@ Complete the [Go Tour](https://go.dev/tour/) before starting tutorials.
 
 @end
 
-## QR Code Service
+## QR code service
 
 ![QR Code Example](/assets/qr1.png)
 
-Learn the fundamentals of Wails services by building a QR code generator. This tutorial introduces you to the core concepts of organizing your application logic into reusable services.
+Learn the fundamentals of Wails services by building a QR code generator. This tutorial introduces you to the core concepts of organising your application logic into reusable services.
 
 **What you'll learn:**
 
@@ -41,7 +42,7 @@ Learn the fundamentals of Wails services by building a QR code generator. This t
 - Managing external Go dependencies
 - Binding Go methods to your frontend
 - Passing data between Go and JavaScript
-- Organizing code for maintainability
+- Organising code for maintainability
 
 **Best for:** First-time Wails users who want to understand the service architecture
 
@@ -51,7 +52,7 @@ Learn the fundamentals of Wails services by building a QR code generator. This t
 
 ---
 
-### TODO List
+### TODO list
 
 ![TODO List Application](/assets/todo-app.png)
 
@@ -99,7 +100,7 @@ Build an Apple Notes-style application with native file dialogs and auto-save fu
 
 ---
 
-### Self-Updating Wails App
+### Self-updating Wails app
 
 Add in-app self-updates to a Wails application from a fresh `wails3 init` through signed release verification and the helper-mode binary swap. Uses GitHub Releases as the update source.
 

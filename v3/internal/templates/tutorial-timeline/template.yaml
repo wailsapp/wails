@@ -1,0 +1,11 @@
+name: See what your app did
+shortname: tutorial-timeline
+title: See what your app did
+author: Wails
+description: A counter page whose button runs a Go action and updates a line of text.
+helpurl: https://v3.wails.io/experimental/constructor/
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: views/home.view.json
+tutorial: true

@@ -21,7 +21,7 @@ v3.0.0 相容性承諾涵蓋桌面應用程式：
 | macOS | Intel 與 Apple Silicon | 安裝指南中記載的 macOS 與 WebKit 版本 |
 | Linux | amd64 與 arm64 | 預設使用 GTK4 + WebKitGTK 6.0；GTK3 + WebKit2GTK 4.1在 v3.0.x 期間仍是`-tags gtk3`舊版選項，並於 v3.1 移除 |
 
-所有目標平台的開發作業都需要 Go 1.26 或更新版本。Android 與 iOS 支援仍處於實驗階段，不屬於穩定版桌面平台相容性承諾的範圍。
+所有目標平台的開發皆需要 Go 1.26 或更新版本。Android 和 iOS 自 v3.2.0 起受到支援。
 
 ## 如何參與貢獻
 

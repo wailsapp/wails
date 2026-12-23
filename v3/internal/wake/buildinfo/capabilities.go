@@ -107,7 +107,7 @@ func (c FormatCapability) OutputPath(directory, binaryName, version, arch string
 	case outputNSIS:
 		return filepath.ToSlash(base + "-installer.exe")
 	case outputAppImage:
-		return filepath.ToSlash(base + "-" + arch + ".AppImage")
+		return filepath.ToSlash(base + "-" + version + "-" + arch + ".AppImage")
 	case outputDeb:
 		return filepath.ToSlash(base + "_" + version + "_" + arch + ".deb")
 	case outputRPM:

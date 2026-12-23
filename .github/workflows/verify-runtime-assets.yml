@@ -19,6 +19,10 @@ on:
         type: string
   pull_request:
     branches: [master, 'releases/**']
+  # "Bundled runtime matches source" is a required check on master, so the
+  # merge queue must post it. Merge groups always run the full verification.
+  merge_group:
+    types: [checks_requested]
 
 permissions:
   contents: read

@@ -1,0 +1,2 @@
+{"platform":"linux","arch":"amd64","linux":{"gtk4_available":true,"gtk3_available":false,"webkitgtk_6_available":false,"webkit2gtk_4_1_available":false,"recommended":"none"}}
+{"platform":"darwin","arch":"arm64"}

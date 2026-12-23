@@ -19,8 +19,9 @@ Depois de criar sua primeira aplicação, siga as aulas para desktop nesta ordem
 | [Lista de tarefas](/tutorials/02-todo-vanilla/) | Criação, atualização e exclusão de dados da aplicação |
 | [Aplicação de notas](/tutorials/03-notes-vanilla/) | Uso de caixas de diálogo nativas e salvamento de dados em arquivos |
 | [Aplicação com atualização automática](/tutorials/04-self-update-a-wails-app/) | Verificação e aplicação de atualizações do GitHub Releases |
+| [Notas em Go com FluidUI](/tutorials/05-notes-fluidui/) | Desenvolvimento de um aplicativo completo em Go, sem frontend web, renderizado pela GPU e armazenado no SQLite (experimental) |
 
-Para uma aula opcional sobre dispositivos móveis, siga [Sua primeira aplicação móvel](/guides/mobile/first-mobile-app/). O suporte a dispositivos móveis é experimental.
+Para uma lição opcional sobre dispositivos móveis, siga [Seu primeiro aplicativo móvel](/guides/mobile/first-mobile-app/).
 
 Se você estiver trabalhando em uma aplicação existente e precisar concluir uma tarefa específica, escolha um [guia prático](/quick-start/next-steps/#features). Para conhecer os fundamentos de design, consulte [Conceitos fundamentais](/concepts/architecture/).
 
@@ -29,11 +30,11 @@ Conclua o [Tour de Go](https://go.dev/tour/) antes de começar os tutoriais.
 
 @end
 
-## Serviço de código QR
+## Serviço de QR Code
 
 ![Exemplo de código QR](/assets/qr1.png)
 
-Aprenda os fundamentos dos serviços do Wails criando um gerador de códigos QR. Este tutorial apresenta os conceitos essenciais para organizar a lógica da sua aplicação em serviços reutilizáveis.
+Aprenda os fundamentos dos serviços do Wails criando um gerador de QR Code. Este tutorial apresenta os principais conceitos para organizar a lógica da sua aplicação em serviços reutilizáveis.
 
 **O que você aprenderá:**
 
@@ -99,7 +100,7 @@ Crie uma aplicação no estilo do Apple Notes, com caixas de diálogo nativas pa
 
 ---
 
-### Aplicação Wails com atualização automática
+### Aplicativo Wails com atualização automática
 
 Adicione atualizações automáticas dentro da aplicação a uma aplicação Wails, começando com um `wails3 init` novo, passando pela verificação assinada de versões e chegando à substituição do binário no modo auxiliar. Usa o GitHub Releases como fonte das atualizações.
 

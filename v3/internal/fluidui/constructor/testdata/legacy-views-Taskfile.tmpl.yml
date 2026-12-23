@@ -1,0 +1,146 @@
+version: '3'
+
+includes:
+  common: ./build/Taskfile.yml
+  windows: ./build/windows/Taskfile.yml
+  darwin: ./build/darwin/Taskfile.yml
+  linux: ./build/linux/Taskfile.yml
+
+vars:
+  APP_NAME: "{{.BinaryName}}"
+  BIN_DIR: bin
+  GOOS: {{`'{{.GOOS | default OS}}'`}}
+  # Views draw natively, so installers skip WebView2. Remove this if a view embeds a web page.
+  WEBVIEW2: none
+
+# The C in the toolkit and in Go's runtime must target the same macOS as the link. Left
+# to itself clang targets the macOS it runs on, and every object file gets a linker
+# warning. 13.0 is what current Go builds for: a lower one gets the warning for Go's own.
+env:
+  CGO_CFLAGS: {{`'{{if eq OS "darwin"}}-mmacosx-version-min=13.0{{else}}{{.CGO_CFLAGS}}{{end}}'`}}
+  CGO_LDFLAGS: {{`'{{if eq OS "darwin"}}-mmacosx-version-min=13.0{{else}}{{.CGO_LDFLAGS}}{{end}}'`}}
+  MACOSX_DEPLOYMENT_TARGET: {{`'{{if eq OS "darwin"}}13.0{{else}}{{.MACOSX_DEPLOYMENT_TARGET}}{{end}}'`}}
+
+tasks:
+  sync:
+    desc: Regenerate views/views_gen.go and the manifest from Go source
+    cmds:
+      - wails3 edit sync
+  build:
+    desc: Build the application
+    cmds:
+      # Packaging writes this file too, so that the two make the same application. On
+      # Windows that takes its task as well as its flags: the icon and the manifest are
+      # linked in, and the application has no console.
+      - task: {{`'{{if eq .GOOS "windows"}}windows:build{{else}}build:binary{{end}}'`}}
+  build:binary:
+    internal: true
+    deps: [sync]
+    cmds:
+      - go build -tags production{{`{{if .EXTRA_TAGS}},{{.EXTRA_TAGS}}{{end}}`}} -trimpath -buildvcs=false -ldflags="-w -s" -o bin/{{.BinaryName}}{{"{{exeExt}}"}} .
+  prepare:
+    desc: Compile for development, so a mistake is reported while the application keeps running
+    deps: [sync]
+    cmds:
+      - go build{{`{{if .EXTRA_TAGS}} -tags {{.EXTRA_TAGS}}{{end}}`}} -o bin/{{.BinaryName}}-dev{{"{{exeExt}}"}} .
+  run:
+    desc: Run the application, following the files in views/
+    env:
+      WAILS_FLUIDUI_DIR: views
+    cmds:
+      # wails3 dev has just compiled it. Compiling here too would run beside the build a
+      # second save starts, and starting a program that is being written fails on Windows.
+      - task: {{`'{{if .WAILS_DEV_WINDOW_STATE}}prepared{{else}}prepare{{end}}'`}}
+      # Windows cannot delete a program that is running, so go build moves it aside. It
+      # has stopped by now.
+      - cmd: cmd /c "if exist bin\\{{.BinaryName}}-dev.exe~ del /q bin\\{{.BinaryName}}-dev.exe~"
+        platforms: [windows]
+      - ./bin/{{.BinaryName}}-dev{{"{{exeExt}}"}}
+  prepared:
+    internal: true
+  edit:
+    desc: Edit the views in Constructor
+    cmds:
+      - wails3 edit
+  test:
+    cmds:
+      - go test ./...
+  package:
+    desc: Package the application so you can hand it to someone
+    cmds:
+      # Only this platform's: the rest are not what is being packaged, and in a
+      # project under version control they would show up as changes.
+      - task: common:update:build-assets
+        vars:
+          ONLY: {{`'{{.GOOS}}'`}}
+      - task: {{`'package:{{.GOOS}}'`}}
+  package:none:
+    internal: true
+  package:darwin:
+    internal: true
+    vars:
+      FORMATS:
+        sh: wails3 tool package-formats
+    cmds:
+      - task: darwin:package
+      - {{`'echo "Packaged {{.BIN_DIR}}/{{.APP_NAME}}.app"'`}}
+      - task: {{`'package:{{if contains "dmg" .FORMATS}}darwin:dmg{{else}}none{{end}}'`}}
+  package:darwin:dmg:
+    internal: true
+    cmds:
+      - task: darwin:create:dmg
+        vars:
+          # The disk image shows the app's own icon, as the volume inside it does.
+          DMG_FILE_ICON: build/darwin/icons.icns
+      - {{`'echo "Packaged {{.BIN_DIR}}/{{.APP_NAME}}.dmg"'`}}
+  package:windows:
+    internal: true
+    vars:
+      FORMATS:
+        sh: wails3 tool package-formats
+      HAS_MAKENSIS:
+        sh: wails3 tool has makensis
+    cmds:
+      - task: {{`'package:windows:{{if not (contains "nsis" .FORMATS)}}plain{{else if eq .HAS_MAKENSIS "true"}}installer{{else}}exe{{end}}'`}}
+  package:windows:installer:
+    internal: true
+    cmds:
+      - task: windows:package
+      - {{`'echo "Packaged the installer in {{.BIN_DIR}}"'`}}
+  package:windows:plain:
+    internal: true
+    cmds:
+      - task: windows:build
+      - {{`'echo "Packaged {{.BIN_DIR}}/{{.APP_NAME}}.exe"'`}}
+  package:windows:exe:
+    internal: true
+    cmds:
+      - task: windows:build
+      - {{`'echo "makensis not found, so there is no installer. {{.BIN_DIR}}/{{.APP_NAME}}.exe runs on its own: hand that over, or install NSIS and add it to PATH (Windows: winget install NSIS.NSIS, macOS: brew install makensis, Linux: apt install nsis) and package again."'`}}
+  package:linux:
+    internal: true
+    vars:
+      FORMATS:
+        sh: wails3 tool package-formats
+    cmds:
+      - task: linux:build
+      # build/linux/desktop carries the product name from build/config.yml.
+      - {{`'cp build/linux/desktop "build/linux/{{.APP_NAME}}.desktop"'`}}
+      - task: {{`'{{if contains "deb" .FORMATS}}linux:generate:deb{{else}}package:none{{end}}'`}}
+      - task: {{`'{{if contains "rpm" .FORMATS}}linux:generate:rpm{{else}}package:none{{end}}'`}}
+      - task: {{`'{{if contains "archlinux" .FORMATS}}linux:generate:aur{{else}}package:none{{end}}'`}}
+      - task: {{`'package:linux:appimage:{{if not (contains "appimage" .FORMATS)}}none{{else if eq OS "linux"}}try{{else}}skip{{end}}'`}}
+      - {{`'echo "Packaged {{.APP_NAME}} in {{.BIN_DIR}}"'`}}
+  package:linux:appimage:none:
+    internal: true
+  package:linux:appimage:try:
+    internal: true
+    cmds:
+      # The packages above are already usable, so a failure here only costs the AppImage.
+      - {{`>-
+        wails3 task linux:create:appimage ARCH={{.ARCH | default ARCH}}{{if .EXTRA_TAGS}} EXTRA_TAGS={{.EXTRA_TAGS}}{{end}}
+        || echo "No AppImage: the step above failed. It downloads linuxdeploy from GitHub, so check your connection, and it needs the GTK 4 and WebKitGTK development packages. The packages in {{.BIN_DIR}} are ready to use."`}}
+  package:linux:appimage:skip:
+    internal: true
+    cmds:
+      - echo "No AppImage, as those can only be built on Linux."

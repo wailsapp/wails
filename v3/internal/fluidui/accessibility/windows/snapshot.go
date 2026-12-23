@@ -1,0 +1,195 @@
+package windows
+
+import (
+	"fmt"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"math"
+	"slices"
+)
+
+type snapshot struct {
+	nodes    map[fluidui.AccessibilityID]fluidui.AccessibilityNode
+	children map[fluidui.AccessibilityID][]fluidui.AccessibilityID
+	order    []fluidui.AccessibilityID
+}
+
+func emptySnapshot() *snapshot {
+	return &snapshot{nodes: make(map[fluidui.AccessibilityID]fluidui.AccessibilityNode), children: make(map[fluidui.AccessibilityID][]fluidui.AccessibilityID)}
+}
+
+func makeSnapshot(nodes []fluidui.AccessibilityNode) (*snapshot, error) {
+	s := emptySnapshot()
+	for _, n := range nodes {
+		if err := n.Scroll.Validate(); err != nil {
+			return nil, err
+		}
+		if err := n.Text.Validate(); err != nil {
+			return nil, err
+		}
+		_, duplicate := s.nodes[n.ID]
+		_, parent := s.nodes[n.Parent]
+		if n.ID == 0 || duplicate || n.Parent != 0 && !parent {
+			return nil, fmt.Errorf("invalid accessibility ID or parent for %q", n.WidgetID)
+		}
+		if controlType(n.Role) == 0 {
+			return nil, fmt.Errorf("unsupported accessibility role %q", n.Role)
+		}
+		for _, r := range []fluidui.Rect{n.Bounds, n.VisibleBounds} {
+			if !finite(r.X, r.Y, r.W, r.H) || r.W < 0 || r.H < 0 {
+				return nil, fmt.Errorf("invalid accessibility bounds for %q", n.WidgetID)
+			}
+		}
+		for i, b := range []fluidui.AccessibilityBoolean{n.Checked, n.Pressed, n.Expanded, n.Selected} {
+			mixedCheckbox := i == 0 && n.Role == fluidui.AccessibilityCheckbox && b == fluidui.AccessibilityMixed
+			if b != "" && b != fluidui.AccessibilityFalse && b != fluidui.AccessibilityTrue && !mixedCheckbox {
+				return nil, fmt.Errorf("invalid accessibility state for %q", n.WidgetID)
+			}
+		}
+		if r := n.Range; r != nil {
+			if !finite(r.Min, r.Max, r.Value) || r.Max < r.Min || r.Value < r.Min || r.Value > r.Max {
+				return nil, fmt.Errorf("invalid accessibility range for %q", n.WidgetID)
+			}
+			copy := *r
+			n.Range = &copy
+		}
+		s.nodes[n.ID] = n.Clone()
+		s.children[n.Parent] = append(s.children[n.Parent], n.ID)
+		s.order = append(s.order, n.ID)
+	}
+	return s, nil
+}
+
+func finite(values ...float64) bool {
+	for _, v := range values {
+		if math.IsNaN(v) || math.IsInf(v, 0) {
+			return false
+		}
+	}
+	return true
+}
+
+func booleanState(b fluidui.AccessibilityBoolean) int32 {
+	if b == fluidui.AccessibilityTrue {
+		return 1
+	}
+	return 0
+}
+
+func toggleState(n fluidui.AccessibilityNode) int32 {
+	if n.Pressed != "" {
+		return booleanState(n.Pressed)
+	}
+	if n.Checked == fluidui.AccessibilityMixed {
+		return 2 // ToggleState_Indeterminate.
+	}
+	return booleanState(n.Checked)
+}
+
+var controlTypes = map[fluidui.AccessibilityRole]int32{
+	fluidui.AccessibilityTextField:        50004,
+	fluidui.AccessibilityTextArea:         50004,
+	fluidui.AccessibilityTab:              50019,
+	fluidui.AccessibilityRadioGroup:       50026,
+	fluidui.AccessibilityTabList:          50018,
+	fluidui.AccessibilityTabPanel:         50026,
+	fluidui.AccessibilityDialog:           50032,
+	fluidui.AccessibilityAlert:            50026,
+	fluidui.AccessibilityMenu:             50009,
+	fluidui.AccessibilityMenuItem:         50011,
+	fluidui.AccessibilityMenuItemCheckbox: 50011,
+	fluidui.AccessibilityMenuItemRadio:    50011,
+	fluidui.AccessibilityComboBox:         50003,
+	fluidui.AccessibilityList:             50008,
+	fluidui.AccessibilityListItem:         50007,
+	fluidui.AccessibilityTree:             50023,
+	fluidui.AccessibilityTreeItem:         50024,
+	fluidui.AccessibilityTable:            50036,
+	fluidui.AccessibilityRow:              50029,
+	fluidui.AccessibilityCell:             50029,
+	fluidui.AccessibilityColumnHeader:     50035,
+	fluidui.AccessibilityGrid:             50028,
+	fluidui.AccessibilityLink:             50005,
+	fluidui.AccessibilityImage:            50006,
+	fluidui.AccessibilitySeparator:        50038,
+	fluidui.AccessibilityButton:           50000,
+	fluidui.AccessibilityCheckbox:         50002,
+	fluidui.AccessibilitySwitch:           50002,
+	fluidui.AccessibilityProgress:         50012,
+	fluidui.AccessibilityRadio:            50013,
+	fluidui.AccessibilitySlider:           50015,
+	fluidui.AccessibilitySpinButton:       50016,
+	fluidui.AccessibilityText:             50020,
+	fluidui.AccessibilityGroup:            50026,
+}
+
+func controlType(role fluidui.AccessibilityRole) int32 {
+	return controlTypes[role]
+}
+
+func (s *snapshot) navigate(id fluidui.AccessibilityID, direction uint32) (fluidui.AccessibilityID, bool) {
+	switch direction {
+	case 0: // Parent: ID zero is the synthetic HWND fragment root.
+		if id == 0 {
+			return 0, false
+		}
+		return s.nodes[id].Parent, true
+	case 1, 2: // NextSibling / PreviousSibling.
+		if id == 0 {
+			return 0, false
+		}
+		siblings := s.children[s.nodes[id].Parent]
+		i := slices.Index(siblings, id)
+		if direction == 1 {
+			i++
+		} else {
+			i--
+		}
+		if i >= 0 && i < len(siblings) {
+			return siblings[i], true
+		}
+	case 3, 4: // FirstChild / LastChild.
+		children := s.children[id]
+		if len(children) != 0 {
+			if direction == 3 {
+				return children[0], true
+			}
+			return children[len(children)-1], true
+		}
+	}
+	return 0, false
+}
+
+func (s *snapshot) hit(x, y float64) (fluidui.AccessibilityID, bool) {
+	// Snapshot order follows paint/reading order; a descendant or later sibling
+	// wins over its ancestor. VisibleBounds excludes rectangular clipping.
+	for i := len(s.order) - 1; i >= 0; i-- {
+		n := s.nodes[s.order[i]]
+		r := n.VisibleBounds
+		if !n.Offscreen && r.W > 0 && r.H > 0 && x >= r.X && y >= r.Y && x < r.X+r.W && y < r.Y+r.H {
+			return n.ID, true
+		}
+	}
+	return 0, false
+}
+
+func (s *snapshot) focused() (fluidui.AccessibilityID, bool) {
+	for _, id := range s.order {
+		n := s.nodes[id]
+		if n.Focused && !n.Disabled && n.Actions&fluidui.AccessibilityFocus != 0 {
+			return id, true
+		}
+	}
+	return 0, false
+}
+
+func sameStructure(a, b *snapshot) bool {
+	if !slices.Equal(a.order, b.order) {
+		return false
+	}
+	for id, n := range a.nodes {
+		if n.Parent != b.nodes[id].Parent {
+			return false
+		}
+	}
+	return true
+}

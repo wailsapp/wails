@@ -1,4 +1,4 @@
-//go:build linux && cgo && !gtk3 && !android && !server && !purego
+//go:build linux && cgo && !gtk3 && !android && !server && !purego && !fluidui
 
 package application
 
@@ -691,7 +691,7 @@ func getScreenByIndex(display *C.GdkDisplay, index int) *Screen {
 	return &Screen{
 		ID:          fmt.Sprintf("%d", index),
 		Name:        C.GoString(name),
-		IsPrimary:   index == 0,
+		IsPrimary:   index == primaryMonitorIndex(display),
 		ScaleFactor: float32(scaleFactor),
 		X:           x,
 		Y:           y,
@@ -747,10 +747,34 @@ func widgetSetVisible(widget pointer, hidden bool) {
 	C.gtk_widget_set_visible((*C.GtkWidget)(widget), C.gboolean(btoi(!hidden)))
 }
 
-func (w *linuxWebviewWindow) close() {
+// releaseWebview disposes the webview of a window that closes. GTK3's
+// gtk_widget_destroy disposed the child widgets, which closed the WebKit page
+// and stopped its web process. GTK4's gtk_window_destroy does not, and
+// windowNew keeps a reference to the window, so the WebKitWebView and its web
+// process stayed alive. Dispose the webview here to do what GTK3 did. See #6505.
+func (w *linuxWebviewWindow) releaseWebview() {
+	if w.webview == nil {
+		return
+	}
+	webview := (*C.GtkWidget)(w.webview)
+	w.webview = nil
 	// Stop active loads before destroying the view so outstanding custom
 	// scheme requests release their native references and cancel their handlers.
-	C.webkit_web_view_stop_loading(C.webkit_web_view((*C.GtkWidget)(w.webview)))
+	C.webkit_web_view_stop_loading(C.webkit_web_view(webview))
+	// The window holds a strong reference to its focus widget, which is the
+	// webview once the page has had focus. Only disposing the window drops it.
+	C.gtk_window_set_focus(w.gtkWindow(), nil)
+	C.gtk_window_set_default_widget(w.gtkWindow(), nil)
+	C.g_object_ref(C.gpointer(webview))
+	if parent := C.gtk_widget_get_parent(webview); parent != nil {
+		C.gtk_box_remove((*C.GtkBox)(unsafe.Pointer(parent)), webview)
+	}
+	C.g_object_run_dispose((*C.GObject)(unsafe.Pointer(webview)))
+	C.g_object_unref(C.gpointer(webview))
+}
+
+func (w *linuxWebviewWindow) close() {
+	w.releaseWebview()
 	C.gtk_window_destroy(w.gtkWindow())
 	getNativeApplication().unregisterWindow(windowPointer(w.window))
 }
@@ -764,6 +788,9 @@ func (w *linuxWebviewWindow) disableDND() {
 }
 
 func (w *linuxWebviewWindow) execJS(js string) {
+	if w.webview == nil {
+		return
+	}
 	InvokeAsync(func() {
 		value := C.CString(js)
 		defer C.free(unsafe.Pointer(value))
@@ -895,9 +922,7 @@ func (w *linuxWebviewWindow) destroy() {
 		// GTK4: Different menu destruction
 		w.gtkmenu = nil
 	}
-	// Stop active loads before destroying the view so outstanding custom
-	// scheme requests release their native references and cancel their handlers.
-	C.webkit_web_view_stop_loading(C.webkit_web_view((*C.GtkWidget)(w.webview)))
+	w.releaseWebview()
 	C.gtk_window_destroy(w.gtkWindow())
 }
 
@@ -977,7 +1002,13 @@ func (w *linuxWebviewWindow) getScreen() (*Screen, error) {
 func (w *linuxWebviewWindow) getCurrentMonitorGeometry() (x int, y int, width int, height int, scaleFactor float64) {
 	monitor := w.getCurrentMonitor()
 	if monitor == nil {
-		return -1, -1, -1, -1, 1
+		// A hidden or not-yet-mapped window has no surface, so it has no
+		// monitor. Use the primary monitor so Center works before it maps.
+		screen, err := getPrimaryScreen()
+		if err != nil {
+			return -1, -1, -1, -1, 1
+		}
+		return screen.X, screen.Y, screen.Size.Width, screen.Size.Height, float64(screen.ScaleFactor)
 	}
 	var result C.GdkRectangle
 	C.gdk_monitor_get_geometry(monitor, &result)
@@ -1065,12 +1096,20 @@ func setWindowMenuActions(window pointer, enabled bool) {
 }
 
 func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy) (window, webview, vbox, menubar pointer) {
+	return windowNewContent(application, menu, menuStyle, windowId, gpuPolicy, false)
+}
+
+func windowNewContent(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy, native bool) (window, webview, vbox, menubar pointer) {
 	window = pointer(C.gtk_application_window_new((*C.GtkApplication)(application)))
 	C.g_object_ref_sink(C.gpointer(window))
 
 	C.attach_action_group_to_widget((*C.GtkWidget)(window))
 
-	webview = windowNewWebview(windowId, gpuPolicy)
+	if !native {
+		webview = windowNewWebview(windowId, gpuPolicy)
+	} else {
+		C.dispatchOnMainThreadAtDefaultPriority()
+	}
 	vbox = pointer(C.gtk_box_new(C.GTK_ORIENTATION_VERTICAL, 0))
 	name := C.CString("webview-box")
 	defer C.free(unsafe.Pointer(name))
@@ -1082,9 +1121,11 @@ func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, wind
 		menubar = windowAttachMenuBar(window, vbox, menu, menuStyle)
 	}
 
-	C.gtk_box_append((*C.GtkBox)(vbox), (*C.GtkWidget)(webview))
-	C.gtk_widget_set_vexpand((*C.GtkWidget)(webview), C.gboolean(1))
-	C.gtk_widget_set_hexpand((*C.GtkWidget)(webview), C.gboolean(1))
+	if webview != nil {
+		C.gtk_box_append((*C.GtkBox)(vbox), (*C.GtkWidget)(webview))
+		C.gtk_widget_set_vexpand((*C.GtkWidget)(webview), C.gboolean(1))
+		C.gtk_widget_set_hexpand((*C.GtkWidget)(webview), C.gboolean(1))
+	}
 	return
 }
 
@@ -1217,10 +1258,12 @@ func (w *linuxWebviewWindow) webKitWebView() *C.WebKitWebView {
 
 func (w *linuxWebviewWindow) present() {
 	C.gtk_window_present(w.gtkWindow())
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
-	if !w.parent.options.Frameless {
+	// Frameless native windows still need a title for task switchers and accessibility.
+	if !w.parent.options.Frameless || w.parent.options.NativeContent != nil {
 		cTitle := C.CString(title)
 		C.gtk_window_set_title(w.gtkWindow(), cTitle)
 		C.free(unsafe.Pointer(cTitle))
@@ -1229,6 +1272,19 @@ func (w *linuxWebviewWindow) setTitle(title string) {
 
 func (w *linuxWebviewWindow) setSize(width, height int) {
 	C.gtk_window_set_default_size(w.gtkWindow(), C.int(width), C.int(height))
+}
+
+// windowClearBackground lets what is behind a window show through where its content
+// draws nothing. GTK4 does this with style, not a visual.
+func windowClearBackground(window pointer) {
+	C.window_clear_background((*C.GtkWindow)(window))
+}
+
+// naturalHeight is how tall a widget wants to be.
+func naturalHeight(widget pointer) int {
+	var natural C.int
+	C.gtk_widget_measure((*C.GtkWidget)(widget), C.GTK_ORIENTATION_VERTICAL, -1, nil, &natural, nil, nil)
+	return int(natural)
 }
 
 func (w *linuxWebviewWindow) setDefaultSize(width int, height int) {
@@ -1241,8 +1297,31 @@ func (w *linuxWebviewWindow) setResizable(resizable bool) {
 }
 
 func (w *linuxWebviewWindow) move(x, y int) {
-	// C-side GDK_IS_X11_DISPLAY check handles X11 vs Wayland correctly,
-	// including XWayland and GDK_BACKEND=x11 scenarios.
+	if w.window == nilPointer {
+		return
+	}
+	// GTK4 has no gtk_window_move on Wayland or before the window surface
+	// exists. A position set on a hidden or not-yet-mapped window must wait
+	// until the window is shown. The C-side GDK_IS_X11_DISPLAY check handles
+	// X11 vs Wayland correctly, including XWayland and GDK_BACKEND=x11.
+	if !widgetIsVisible(w.window) {
+		w.pendingX, w.pendingY = x, y
+		w.hasPendingPosition = true
+		return
+	}
+	w.hasPendingPosition = false
+	C.window_move_x11(w.gtkWindow(), C.int(x), C.int(y))
+}
+
+// applyPendingPosition moves the window to the position stored by move() while
+// the window was hidden. The show paths call it after gtk_window_present, so
+// the move reaches the window manager after the map request.
+func (w *linuxWebviewWindow) applyPendingPosition() {
+	if !w.hasPendingPosition || w.window == nilPointer || w.parent.isDestroyed() {
+		return
+	}
+	x, y := w.pendingX, w.pendingY
+	w.hasPendingPosition = false
 	C.window_move_x11(w.gtkWindow(), C.int(x), C.int(y))
 }
 
@@ -1263,6 +1342,10 @@ func (w *linuxWebviewWindow) unmaximise() {
 	C.gtk_window_unmaximize(w.gtkWindow())
 }
 
+func (w *linuxWebviewWindow) showInactive() {
+	C.window_show_inactive(w.gtkWindow())
+}
+
 func (w *linuxWebviewWindow) windowShow() {
 	if w.gtkWidget() == nil {
 		return
@@ -1270,6 +1353,7 @@ func (w *linuxWebviewWindow) windowShow() {
 	C.gtk_window_present(w.gtkWindow())
 	// Re-apply always-on-top state now that the surface exists.
 	C.window_apply_pending_always_on_top(w.gtkWindow())
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setAlwaysOnTop(alwaysOnTop bool) {
@@ -1312,6 +1396,26 @@ func (w *linuxWebviewWindow) setFrameless(frameless bool) {
 
 	w.execJS(fmt.Sprintf("if(window._wails&&window._wails.flags)window._wails.flags.frameless=%v;", frameless))
 }
+
+func (w *linuxWebviewWindow) setTransparent() {
+	display := C.gdk_display_get_default()
+	if display == nil {
+		return
+	}
+	transparentWindowCSS.Do(func() {
+		provider := C.gtk_css_provider_new()
+		css := C.CString("window.wails-transparent { background: transparent; }")
+		defer C.free(unsafe.Pointer(css))
+		C.gtk_css_provider_load_from_string(provider, css)
+		C.gtk_style_context_add_provider_for_display(display, (*C.GtkStyleProvider)(unsafe.Pointer(provider)), C.GTK_STYLE_PROVIDER_PRIORITY_APPLICATION)
+		C.g_object_unref(C.gpointer(provider))
+	})
+	className := C.CString("wails-transparent")
+	defer C.free(unsafe.Pointer(className))
+	C.gtk_widget_add_css_class(w.gtkWidget(), className)
+}
+
+var transparentWindowCSS sync.Once
 
 func (w *linuxWebviewWindow) setBackgroundColour(colour RGBA) {
 	rgba := C.GdkRGBA{C.float(colour.Red) / 255.0, C.float(colour.Green) / 255.0, C.float(colour.Blue) / 255.0, C.float(colour.Alpha) / 255.0}
@@ -1414,6 +1518,9 @@ func (w *linuxWebviewWindow) setupSignalHandlers(emit func(e events.WindowEventT
 	winID := C.uintptr_t(w.parent.ID())
 
 	C.setupWindowEventControllers(w.gtkWindow(), (*C.GtkWidget)(w.webview), winID)
+	if w.webview == nil {
+		return
+	}
 
 	wv := unsafe.Pointer(w.webview)
 	C.signal_connect(wv, c.String("load-changed"), C.handleLoadChanged, winID)
@@ -1482,6 +1589,24 @@ func handleSurfaceStateChanged(object *C.GObject, _ *C.GParamSpec, data C.uintpt
 	for _, eventType := range stateEvents {
 		processWindowEvent(C.uint(data), C.uint(eventType))
 	}
+}
+
+func (w *linuxWebviewWindow) fitFrameWhenShown() {
+	C.window_notify_framed(w.gtkWindow(), C.uintptr_t(w.parent.id))
+}
+
+//export handleWindowFramed
+func handleWindowFramed(data C.uintptr_t) { windowFramed(uint(data)) }
+
+// windowX11Frame is the size of a mapped window's content, the size of that with the
+// window manager's frame, and the work area of its monitor. Only X11 can tell.
+func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int, workArea Rect, ok bool) {
+	var w, h, fw, fh C.int
+	var area C.GdkRectangle
+	if C.window_x11_frame((*C.GtkWindow)(window), &w, &h, &fw, &fh, &area) == 0 {
+		return 0, 0, 0, 0, Rect{}, false
+	}
+	return int(w), int(h), int(fw), int(fh), Rect{X: int(area.x), Y: int(area.y), Width: int(area.width), Height: int(area.height)}, true
 }
 
 //export handleFocusEnter
@@ -1947,69 +2072,33 @@ func runQuestionDialog(parent pointer, options *MessageDialog) int {
 func getPrimaryScreen() (*Screen, error) {
 	display := C.gdk_display_get_default()
 	monitors := C.gdk_display_get_monitors(display)
-	if monitors == nil {
+	if monitors == nil || C.g_list_model_get_n_items(monitors) == 0 {
 		return nil, fmt.Errorf("no monitors found")
 	}
-	count := C.g_list_model_get_n_items(monitors)
-	if count == 0 {
-		return nil, fmt.Errorf("no monitors found")
-	}
-	monitor := (*C.GdkMonitor)(C.g_list_model_get_item(monitors, 0))
-	if monitor == nil {
+	screen := getScreenByIndex(display, primaryMonitorIndex(display))
+	if screen == nil {
 		return nil, fmt.Errorf("failed to get primary monitor")
 	}
-	defer C.g_object_unref(C.gpointer(monitor))
+	return screen, nil
+}
 
-	var geometry C.GdkRectangle
-	C.gdk_monitor_get_geometry(monitor, &geometry)
-	// Use gdk_monitor_get_scale (GTK 4.14+) for fractional scaling support
-	scaleFactor := float64(C.gdk_monitor_get_scale(monitor))
-	name := C.gdk_monitor_get_model(monitor)
-
-	// GTK4's gdk_monitor_get_geometry returns logical (DIP) coordinates.
-	// PhysicalBounds needs physical pixel dimensions for proper DPI scaling.
-	x := int(geometry.x)
-	y := int(geometry.y)
-	width := int(geometry.width)
-	height := int(geometry.height)
-
-	return &Screen{
-		ID:        "0",
-		Name:      C.GoString(name),
-		IsPrimary: true,
-		X:         x,
-		Y:         y,
-		Size: Size{
-			Height: height,
-			Width:  width,
-		},
-		Bounds: Rect{
-			X:      x,
-			Y:      y,
-			Height: height,
-			Width:  width,
-		},
-		ScaleFactor: float32(scaleFactor),
-		WorkArea: Rect{
-			X:      x,
-			Y:      y,
-			Height: height,
-			Width:  width,
-		},
-		PhysicalBounds: Rect{
-			X:      int(float64(x) * scaleFactor),
-			Y:      int(float64(y) * scaleFactor),
-			Height: int(float64(height) * scaleFactor),
-			Width:  int(float64(width) * scaleFactor),
-		},
-		PhysicalWorkArea: Rect{
-			X:      int(float64(x) * scaleFactor),
-			Y:      int(float64(y) * scaleFactor),
-			Height: int(float64(height) * scaleFactor),
-			Width:  int(float64(width) * scaleFactor),
-		},
-		Rotation: 0.0,
-	}, nil
+// primaryMonitorIndex is the place of the primary monitor in GDK's list. GDK
+// does not move it to the front if the user makes another monitor primary. Only
+// X11 has a primary monitor; elsewhere the first one counts.
+func primaryMonitorIndex(display *C.GdkDisplay) int {
+	primary := C.primary_monitor_x11(display)
+	if primary == nil {
+		return 0
+	}
+	monitors := C.gdk_display_get_monitors(display)
+	for i := range int(C.g_list_model_get_n_items(monitors)) {
+		monitor := C.g_list_model_get_item(monitors, C.guint(i))
+		C.g_object_unref(monitor)
+		if (*C.GdkMonitor)(monitor) == primary {
+			return i
+		}
+	}
+	return 0
 }
 
 func openDevTools(wv pointer) {

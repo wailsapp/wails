@@ -1,0 +1,10 @@
+module {{.ModulePath}}
+
+go 1.26.0
+
+require github.com/wailsapp/wails/v3 {{.WailsVersion}}
+{{- if .LocalModulePath}}
+
+// This wails3 was built from a Wails checkout, so the project builds against it.
+replace github.com/wailsapp/wails/v3 => {{printf "%q" (printf "%sv3" .LocalModulePath)}}
+{{- end}}

@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -561,7 +561,7 @@ func getScreenByIndex(display uintptr, index int) *Screen {
 		return nil
 	}
 	defer g_object_unref(monitor)
-	return buildScreen(fmt.Sprintf("%d", index), monitor, index == 0)
+	return buildScreen(fmt.Sprintf("%d", index), monitor, index == primaryMonitorIndex(display))
 }
 
 func getScreens(app pointer) ([]*Screen, error) {
@@ -584,8 +584,33 @@ func widgetSetVisible(widget pointer, hidden bool) {
 	gtk_widget_set_visible(uintptr(widget), gbool(!hidden))
 }
 
+// releaseWebview disposes the webview of a window that closes. GTK4's
+// gtk_window_destroy does not dispose the child widgets, and windowNew keeps a
+// reference to the window, so the WebKitWebView and its processes would stay
+// alive. See #6505.
+func (w *linuxWebviewWindow) releaseWebview() {
+	webview := uintptr(w.webview)
+	if webview == 0 {
+		return
+	}
+	w.webview = nilPointer
+	// Stop active loads before destroying the view so outstanding custom
+	// scheme requests release their native references and cancel their handlers.
+	webkit_web_view_stop_loading(webview)
+	// The window holds a strong reference to its focus widget, which is the
+	// webview once the page has had focus. Only disposing the window drops it.
+	gtk_window_set_focus(uintptr(w.window), 0)
+	gtk_window_set_default_widget(uintptr(w.window), 0)
+	g_object_ref(webview)
+	if parent := gtk_widget_get_parent(webview); parent != 0 {
+		gtk_box_remove(parent, webview)
+	}
+	g_object_run_dispose(webview)
+	g_object_unref(webview)
+}
+
 func (w *linuxWebviewWindow) close() {
-	webkit_web_view_stop_loading(uintptr(w.webview))
+	w.releaseWebview()
 	gtk_window_destroy(uintptr(w.window))
 	getNativeApplication().unregisterWindow(windowPointer(w.window))
 }
@@ -599,6 +624,9 @@ func (w *linuxWebviewWindow) disableDND() {
 }
 
 func (w *linuxWebviewWindow) execJS(js string) {
+	if w.webview == nilPointer {
+		return
+	}
 	InvokeAsync(func() {
 		script := cString(js)
 		defer g_free(script)
@@ -668,12 +696,12 @@ func getMousePosition() (int, int, *Screen) {
 }
 
 func (w *linuxWebviewWindow) destroy() {
-	webkit_web_view_stop_loading(uintptr(w.webview))
 	w.parent.markAsDestroyed()
 	if w.gtkmenu != nilPointer {
 		// GTK4: Different menu destruction
 		w.gtkmenu = nilPointer
 	}
+	w.releaseWebview()
 	gtk_window_destroy(uintptr(w.window))
 }
 
@@ -705,7 +733,13 @@ func (w *linuxWebviewWindow) getScreen() (*Screen, error) {
 func (w *linuxWebviewWindow) getCurrentMonitorGeometry() (x int, y int, width int, height int, scaleFactor float64) {
 	monitor := w.getCurrentMonitor()
 	if monitor == 0 {
-		return -1, -1, -1, -1, 1
+		// A hidden or not-yet-mapped window has no surface, so it has no
+		// monitor. Use the primary monitor so Center works before it maps.
+		screen, err := getPrimaryScreen()
+		if err != nil {
+			return -1, -1, -1, -1, 1
+		}
+		return screen.X, screen.Y, screen.Size.Width, screen.Size.Height, float64(screen.ScaleFactor)
 	}
 	geometry := monitorGeometry(monitor)
 	scaleFactor = monitorScale(monitor)
@@ -781,12 +815,20 @@ func setWindowMenuActions(window pointer, enabled bool) {
 }
 
 func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy) (window, webview, vbox, menubar pointer) {
+	return windowNewContent(application, menu, menuStyle, windowId, gpuPolicy, false)
+}
+
+func windowNewContent(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy, native bool) (window, webview, vbox, menubar pointer) {
 	window = pointer(gtk_application_window_new(uintptr(application)))
 	g_object_ref_sink(uintptr(window))
 
 	attachActionGroupToWidget(uintptr(window))
 
-	webview = windowNewWebview(windowId, gpuPolicy)
+	if !native {
+		webview = windowNewWebview(windowId, gpuPolicy)
+	} else {
+		dispatchPriority.Store(gPriorityDefault)
+	}
 	vbox = pointer(gtk_box_new(gtkOrientationVertical, 0))
 	gtk_widget_set_name(uintptr(vbox), "webview-box")
 
@@ -796,9 +838,11 @@ func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, wind
 		menubar = windowAttachMenuBar(window, vbox, menu, menuStyle)
 	}
 
-	gtk_box_append(uintptr(vbox), uintptr(webview))
-	gtk_widget_set_vexpand(uintptr(webview), 1)
-	gtk_widget_set_hexpand(uintptr(webview), 1)
+	if webview != nilPointer {
+		gtk_box_append(uintptr(vbox), uintptr(webview))
+		gtk_widget_set_vexpand(uintptr(webview), 1)
+		gtk_widget_set_hexpand(uintptr(webview), 1)
+	}
 	return
 }
 
@@ -834,6 +878,7 @@ func unregisterMenuItemAccelerator(itemId uint) {
 }
 
 func windowNewWebview(parentId uint, gpuPolicy WebviewGpuPolicy) pointer {
+	requireWebKit()
 	manager := webkit_user_content_manager_new()
 	shim := webkit_user_script_new(linuxBlobBodyFetchShimJS, 0, 0, 0, 0)
 	webkit_user_content_manager_add_script(manager, shim)
@@ -898,10 +943,12 @@ func (w *linuxWebviewWindow) webKitWebView() uintptr {
 
 func (w *linuxWebviewWindow) present() {
 	gtk_window_present(uintptr(w.window))
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
-	if !w.parent.options.Frameless {
+	// Frameless native windows still need a title for task switchers and accessibility.
+	if !w.parent.options.Frameless || w.parent.options.NativeContent != nil {
 		gtk_window_set_title(uintptr(w.window), title)
 	}
 }
@@ -920,8 +967,32 @@ func (w *linuxWebviewWindow) setResizable(resizable bool) {
 }
 
 func (w *linuxWebviewWindow) move(x, y int) {
-	// The GDK_IS_X11_DISPLAY-equivalent check inside handles X11 vs Wayland
-	// correctly, including XWayland and GDK_BACKEND=x11 scenarios.
+	if w.window == nilPointer {
+		return
+	}
+	// GTK4 has no gtk_window_move on Wayland or before the window surface
+	// exists. A position set on a hidden or not-yet-mapped window must wait
+	// until the window is shown. The GDK_IS_X11_DISPLAY-equivalent check
+	// inside handles X11 vs Wayland correctly, including XWayland and
+	// GDK_BACKEND=x11 scenarios.
+	if !widgetIsVisible(w.window) {
+		w.pendingX, w.pendingY = x, y
+		w.hasPendingPosition = true
+		return
+	}
+	w.hasPendingPosition = false
+	windowMoveX11(uintptr(w.window), x, y)
+}
+
+// applyPendingPosition moves the window to the position stored by move() while
+// the window was hidden. The show paths call it after gtk_window_present, so
+// the move reaches the window manager after the map request.
+func (w *linuxWebviewWindow) applyPendingPosition() {
+	if !w.hasPendingPosition || w.window == nilPointer || w.parent.isDestroyed() {
+		return
+	}
+	x, y := w.pendingX, w.pendingY
+	w.hasPendingPosition = false
 	windowMoveX11(uintptr(w.window), x, y)
 }
 
@@ -946,6 +1017,7 @@ func (w *linuxWebviewWindow) windowShow() {
 	gtk_window_present(uintptr(w.window))
 	// Re-apply always-on-top state now that the surface exists.
 	windowApplyPendingAlwaysOnTop(uintptr(w.window))
+	w.applyPendingPosition()
 }
 
 func (w *linuxWebviewWindow) setAlwaysOnTop(alwaysOnTop bool) {
@@ -980,6 +1052,22 @@ func (w *linuxWebviewWindow) setFrameless(frameless bool) {
 
 	w.execJS(fmt.Sprintf("if(window._wails&&window._wails.flags)window._wails.flags.frameless=%v;", frameless))
 }
+
+func (w *linuxWebviewWindow) setTransparent() {
+	display := gdk_display_get_default()
+	if display == 0 {
+		return
+	}
+	transparentWindowCSS.Do(func() {
+		provider := gtk_css_provider_new()
+		gtk_css_provider_load_from_data(provider, "window.wails-transparent { background: transparent; }", -1)
+		gtk_style_context_add_provider_for_display(display, provider, 600)
+		g_object_unref(provider)
+	})
+	gtk_widget_add_css_class(uintptr(w.window), "wails-transparent")
+}
+
+var transparentWindowCSS sync.Once
 
 func (w *linuxWebviewWindow) setBackgroundColour(colour RGBA) {
 	rgba := gdkRGBA{
@@ -1069,6 +1157,9 @@ func (w *linuxWebviewWindow) setupSignalHandlers(emit func(e events.WindowEventT
 	winID := uintptr(w.parent.ID())
 
 	setupWindowEventControllers(uintptr(w.window), uintptr(w.webview), winID)
+	if w.webview == nilPointer {
+		return
+	}
 
 	signalConnect(uintptr(w.webview), "load-changed", handleLoadChangedPtr, winID)
 	signalConnect(uintptr(w.webview), "permission-request", handlePermissionRequestPtr, winID)
@@ -1236,20 +1327,33 @@ func runQuestionDialog(parent pointer, options *MessageDialog) int {
 func getPrimaryScreen() (*Screen, error) {
 	display := gdk_display_get_default()
 	monitors := gdk_display_get_monitors(display)
-	if monitors == 0 {
+	if monitors == 0 || g_list_model_get_n_items(monitors) == 0 {
 		return nil, fmt.Errorf("no monitors found")
 	}
-	count := g_list_model_get_n_items(monitors)
-	if count == 0 {
-		return nil, fmt.Errorf("no monitors found")
-	}
-	monitor := g_list_model_get_item(monitors, 0)
-	if monitor == 0 {
+	screen := getScreenByIndex(display, primaryMonitorIndex(display))
+	if screen == nil {
 		return nil, fmt.Errorf("failed to get primary monitor")
 	}
-	defer g_object_unref(monitor)
+	return screen, nil
+}
 
-	return buildScreen("0", monitor, true), nil
+// primaryMonitorIndex is the place of the primary monitor in GDK's list. GDK
+// does not move it to the front if the user makes another monitor primary. Only
+// X11 has a primary monitor; elsewhere the first one counts.
+func primaryMonitorIndex(display uintptr) int {
+	if !isX11Display(display) || _native_gdk_x11_display_get_primary_monitor == nil {
+		return 0
+	}
+	primary := gdk_x11_display_get_primary_monitor(display)
+	monitors := gdk_display_get_monitors(display)
+	for i := range int(g_list_model_get_n_items(monitors)) {
+		monitor := g_list_model_get_item(monitors, uint32(i))
+		g_object_unref(monitor)
+		if monitor == primary {
+			return i
+		}
+	}
+	return 0
 }
 
 func openDevTools(wv pointer) {

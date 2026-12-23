@@ -269,7 +269,7 @@ require (
 **업데이트:**
 
 ```bash
-go get github.com/wailsapp/wails/v3@v3.0.0
+go get github.com/wailsapp/wails/v3@latest
 go mod tidy
 ```
 
@@ -683,7 +683,7 @@ wails3 generate bindings
 
 **Q: v2과 v3을 함께 실행할 수 있나요?** A: 예. 서로 다른 import 경로를 사용합니다.
 
-**Q: v3은 프로덕션 환경에서 사용할 준비가 되었나요?** Wails v3.0.0은 Windows, macOS, Linux용 데스크톱 애플리케이션의 안정 버전입니다. Android 및 iOS 지원은 여전히 실험 단계이며 안정적인 데스크톱 호환성 계약에 포함되지 않습니다.
+**Q: v3은(는) 프로덕션 환경에서 사용할 준비가 되었나요?** Wails v3.0.0은(는) Windows, macOS 및 Linux용 데스크톱 애플리케이션을 위한 안정화 릴리스입니다. Android와 iOS는 v3.2.0부터 지원됩니다.
 
 **Q: v2은 계속 유지보수되나요?** A: 예. v2에는 중요 업데이트가 제공됩니다.
 

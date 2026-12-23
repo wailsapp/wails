@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -30,12 +31,17 @@ import (
 	"github.com/wailsapp/wails/v3/internal/dev"
 	"github.com/wailsapp/wails/v3/internal/flags"
 	"github.com/wailsapp/wails/v3/internal/installerbuild"
+	"github.com/wailsapp/wails/v3/internal/nsis"
 	"github.com/wailsapp/wails/v3/internal/packagesign"
 	"github.com/wailsapp/wails/v3/internal/report"
 	"github.com/wailsapp/wails/v3/internal/report/pulse"
+	"github.com/wailsapp/wails/v3/internal/setupbuild"
 	"github.com/wailsapp/wails/v3/internal/signingconfig"
+	"github.com/wailsapp/wails/v3/internal/targetconfig"
 	"github.com/wailsapp/wails/v3/internal/term"
 	"github.com/wailsapp/wails/v3/internal/version"
+	"github.com/wailsapp/wails/v3/internal/viewgen"
+	"github.com/wailsapp/wails/v3/internal/wake/events"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"github.com/wailsapp/wails/v3/internal/wake/packagetemplate"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
@@ -56,8 +62,12 @@ type manifestRunOptions struct {
 	Formats                             []string
 	Environment                         []string
 	Development, Force, Obfuscated      bool
+	Debug                               bool // with Development: built for a debugger
 	Tags                                []string
 	GarbleArgs                          []string
+	// Hook hears everything that happens in the build. With none, a tool that asked
+	// for the wire protocol gets it on stdout.
+	Hook events.Hook
 }
 
 type manifestPipelineRun = dev.BuildResult
@@ -91,9 +101,13 @@ type manifestPlanCompiler struct {
 type manifestPlanOperation struct {
 	ID        string               `json:"id"`
 	Kind      string               `json:"kind"`
+	Label     string               `json:"label,omitempty"`
+	Target    string               `json:"target,omitempty"`
+	Format    string               `json:"format,omitempty"`
 	Stage     string               `json:"stage"`
 	Scope     string               `json:"scope"`
 	Decision  string               `json:"decision"`
+	Reason    string               `json:"reason,omitempty"`
 	Cache     string               `json:"cache"`
 	DependsOn []string             `json:"depends_on,omitempty"`
 	Output    string               `json:"output,omitempty"`
@@ -131,10 +145,18 @@ func runManifestPipelineResult(options manifestRunOptions) (manifestPipelineRun,
 	if err != nil {
 		return manifestPipelineRun{}, err
 	}
+	hook := options.Hook
+	if hook == nil && wireRequested() {
+		hook = events.Emitter(os.Stdout)
+	}
 	var reporter report.Reporter
-	if output := dev.OutputFrom(options.Context); output != nil {
+	switch output := dev.OutputFrom(options.Context); {
+	case output != nil:
 		reporter = output.BuildReporter(dev.Generation(options.Context))
-	} else {
+	case hook != nil:
+		// The hook is told everything, and has the terminal to itself.
+		reporter = report.Nop{}
+	default:
 		reporter = pulse.New(os.Stdout, report.Normal)
 		term.Header(strings.ToUpper(options.Verb[:1]) + options.Verb[1:])
 	}
@@ -144,8 +166,10 @@ func runManifestPipelineResult(options manifestRunOptions) (manifestPipelineRun,
 		var cancel context.CancelFunc
 		ctx, cancel = signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 		defer cancel()
+		ctx, cancel = cancelOnStdinEnd(ctx)
+		defer cancel()
 	}
-	results, err := (pipeline.Executor{Handler: &manifestHandler{root: root, config: loaded.Config, environment: options.Environment}}).Execute(ctx, plan, pipeline.ExecuteOptions{Root: root, Workers: options.Jobs, Force: options.Force, Reporter: reporter})
+	results, err := (pipeline.Executor{Handler: &manifestHandler{root: root, config: loaded.Config, environment: options.Environment}}).Execute(ctx, plan, pipeline.ExecuteOptions{Root: root, Workers: options.Jobs, Force: options.Force, Reporter: reporter, Hook: hook})
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
 			reporter.BuildCanceled(time.Since(started))
@@ -225,7 +249,15 @@ func resolveManifestPlanWithOperations(options manifestRunOptions, operations ma
 			signingTargets = []string{chooseString(options.TargetOS != "", options.TargetOS, runtime.GOOS)}
 		}
 	}
-	resolved, err := signingconfig.ApplyDefaults(loaded.Config, signingTargets...)
+	resolved := loaded.Config
+	// The user's defaults for deploy targets are for native projects.
+	if resolved.Project.Native {
+		resolved, err = targetconfig.ApplyDefaults(resolved)
+		if err != nil {
+			return "", nil, pipeline.Plan{}, err
+		}
+	}
+	resolved, err = signingconfig.ApplyDefaults(resolved, signingTargets...)
 	if err != nil {
 		return "", nil, pipeline.Plan{}, err
 	}
@@ -233,7 +265,7 @@ func resolveManifestPlanWithOperations(options manifestRunOptions, operations ma
 	loadedCopy.Config = resolved
 	loaded = &loadedCopy
 	environment := environmentValues(mergeEnvironment(os.Environ(), options.Environment))
-	plan, err := operations.plan(loaded.Config, pipeline.Request{SkipBuild: options.SkipBuild, CGOEnabled: environment["CGO_ENABLED"], CC: environment["CC"], Binaries: options.Binaries, SkipFrontend: options.SkipFrontend, SkipBindings: options.SkipBindings, Verb: options.Verb, TargetOS: options.TargetOS, TargetArch: options.TargetArch, Targets: options.Targets, Formats: options.Formats, Development: options.Development, ExtraTags: options.Tags, GarbleArgs: options.GarbleArgs, Obfuscated: options.Obfuscated})
+	plan, err := operations.plan(loaded.Config, pipeline.Request{SkipBuild: options.SkipBuild, CGOEnabled: environment["CGO_ENABLED"], CC: environment["CC"], Binaries: options.Binaries, SkipFrontend: options.SkipFrontend, SkipBindings: options.SkipBindings, Verb: options.Verb, TargetOS: options.TargetOS, TargetArch: options.TargetArch, Targets: options.Targets, Formats: options.Formats, Development: options.Development, Debug: options.Debug, ExtraTags: options.Tags, GarbleArgs: options.GarbleArgs, Obfuscated: options.Obfuscated})
 	if err != nil {
 		return "", nil, pipeline.Plan{}, err
 	}
@@ -307,9 +339,10 @@ func planOutput(plan pipeline.Plan, inspections ...pipeline.Inspection) manifest
 			decision = "cache-check"
 		}
 		var inputs []manifestPlanInput
+		reason := ""
 		if len(inspections) != 0 {
 			if inspected, ok := inspections[0].Operations[node.Key]; ok {
-				decision = inspected.Decision
+				decision, reason = inspected.Decision, inspected.Reason
 				inputs = make([]manifestPlanInput, len(inspected.Inputs))
 				for index, input := range inspected.Inputs {
 					inputs[index] = manifestPlanInput{Label: input.Label, Snapshot: input.Digest}
@@ -326,7 +359,8 @@ func planOutput(plan pipeline.Plan, inspections ...pipeline.Inspection) manifest
 			stage = string(spec.Phase)
 			output = spec.ScopeOutput
 		}
-		result.Operations = append(result.Operations, manifestPlanOperation{ID: key, Kind: string(node.Kind), Stage: stage, Scope: string(node.Scope), Decision: decision, Cache: string(node.Cache), DependsOn: dependencies, Output: output, Origins: origins, Inputs: inputs})
+		step := pipeline.StepOf(node)
+		result.Operations = append(result.Operations, manifestPlanOperation{ID: key, Kind: string(node.Kind), Label: step.Label, Target: step.Target, Format: step.Format, Stage: stage, Scope: string(node.Scope), Decision: decision, Reason: reason, Cache: string(node.Cache), DependsOn: dependencies, Output: output, Origins: origins, Inputs: inputs})
 	}
 	for _, root := range plan.Artifacts {
 		if artifact, ok := planArtifact(plan.Nodes[root]); ok {
@@ -343,6 +377,9 @@ func formatPlanOrigin(origin manifest.Origin) string {
 	}
 	if origin.Range.Filename == "" {
 		return string(origin.Kind)
+	}
+	if origin.Kind == manifest.OriginGlobal {
+		return "global:" + filepath.ToSlash(origin.Range.Filename)
 	}
 	return fmt.Sprintf("%s:%d:%d", filepath.ToSlash(origin.Range.Filename), origin.Range.StartLine, origin.Range.StartColumn)
 }
@@ -397,7 +434,7 @@ func planStage(kind pipeline.NodeKind) string {
 	switch kind {
 	case pipeline.InstallFrontendDependencies:
 		return "prepare"
-	case pipeline.GenerateBindings, pipeline.GeneratePlatformAssets:
+	case pipeline.GenerateBindings, pipeline.GenerateViews, pipeline.GeneratePlatformAssets:
 		return "generate"
 	case pipeline.BuildFrontend:
 		return "frontend"
@@ -532,6 +569,9 @@ func (h *manifestHandler) Identity(ctx context.Context, node pipeline.Node) (str
 		if err != nil {
 			return "", err
 		}
+		if err := h.nativePackageSkip(spec); err != nil {
+			return "", err
+		}
 		if spec.Format == "appimage" {
 			options, err := h.appImageOptions(spec)
 			if err != nil {
@@ -539,6 +579,10 @@ func (h *manifestHandler) Identity(ctx context.Context, node pipeline.Node) (str
 			}
 			externalIdentity, err = manifestAppImageIdentity(options, ctx)
 			if err != nil {
+				// Its runtime is downloaded, and the other packages need no such thing.
+				if spec.Project.Native && ctx.Err() == nil {
+					return "", pipeline.Skip("Could not be made. " + err.Error())
+				}
 				return "", fmt.Errorf("AppImage runtime identity: %w", err)
 			}
 		}
@@ -578,9 +622,79 @@ func (h *manifestHandler) Identity(ctx context.Context, node pipeline.Node) (str
 	return "wails-" + version.String() + ":" + string(node.Kind) + "|" + identity + "|external:" + externalIdentity + "|env:" + relevantEnvironment(node, h.environment) + hookRoot, nil
 }
 
+// nativePackageSkip stands a native project's package down when this computer cannot
+// make it: an installer with nothing to compile it, or an AppImage with no Linux to
+// gather a runtime from. winget installs NSIS off PATH, so it is looked for there too.
+func nativePackageSkip(spec pipeline.PackageSpec) error { return nativePackageSkipIn("", spec) }
+
+func (h *manifestHandler) nativePackageSkip(spec pipeline.PackageSpec) error {
+	return nativePackageSkipIn(h.root, spec)
+}
+
+// nativePackageSkipIn is nativePackageSkip for the project in root, whose installer
+// script it can read. A Windows installer is made in Go unless the project asks for
+// what only NSIS does; then it is NSIS's, and stands down without it.
+func nativePackageSkipIn(root string, spec pipeline.PackageSpec) error {
+	if spec.Project.Native && spec.Format == "appimage" && spec.GTKVersion != 0 && spec.Config.RuntimeRoot == "" && (manifestHostOS != "linux" || runtime.GOARCH != spec.TargetArch) {
+		return pipeline.Skip(needsLinux)
+	}
+	if !spec.Project.Native || spec.Format != "nsis" {
+		return nil
+	}
+	reason := nsisOnly(root, spec)
+	if reason == "" {
+		return nil
+	}
+	if folder := nsis.Folder(); folder != "" {
+		os.Setenv("PATH", folder+string(os.PathListSeparator)+os.Getenv("PATH"))
+	}
+	if _, err := exec.LookPath("makensis"); err != nil {
+		return pipeline.Skip(needsNSISBecause(reason))
+	}
+	return nil
+}
+
+// nsisOnly is why a project's installer has to be compiled by NSIS, or "" when the Go
+// installer does it: that does what the stock script does, and nothing a project
+// adds to NSIS. Wake generates the stock script each time, so a script of the
+// project's own comes only as packages.nsis.template.
+func nsisOnly(_ string, spec pipeline.PackageSpec) string {
+	if !pipeline.NSISRequired(spec.Config) {
+		return ""
+	}
+	switch {
+	case spec.Config.Template != "":
+		return "the project has an installer script of its own"
+	case len(spec.Config.Defines) > 0:
+		return "the project sets NSIS defines"
+	case spec.Config.Language != "" && !strings.EqualFold(spec.Config.Language, "English"):
+		return "its installer is in " + spec.Config.Language
+	}
+	return ""
+}
+
+// WouldSkip lets a plan show a step that will stand down.
+func (h *manifestHandler) WouldSkip(node pipeline.Node) string {
+	spec, ok := node.Spec.(pipeline.PackageSpec)
+	if !ok {
+		return ""
+	}
+	var stoodDown *pipeline.SkipError
+	if errors.As(h.nativePackageSkip(spec), &stoodDown) {
+		return stoodDown.Reason
+	}
+	return ""
+}
+
 func (h *manifestHandler) packageToolPaths(ctx context.Context, spec pipeline.PackageSpec) ([]string, error) {
 	if spec.Format != "nsis" {
 		return nil, nil
+	}
+	if err := h.nativePackageSkip(spec); err != nil {
+		return nil, err
+	}
+	if spec.Project.Native && nsisOnly(h.root, spec) == "" {
+		return nil, nil // the Go installer: Go is all it takes
 	}
 	path, err := exec.LookPath("makensis")
 	if err != nil {
@@ -705,6 +819,12 @@ func (h *manifestHandler) Run(ctx context.Context, node pipeline.Node) (pipeline
 			return pipeline.RunResult{}, err
 		}
 		return h.bindings(spec, node.Output)
+	case pipeline.GenerateViews:
+		spec, err := manifestNodeSpec[pipeline.ViewsSpec](node)
+		if err != nil {
+			return pipeline.RunResult{}, err
+		}
+		return h.views(spec)
 	case pipeline.BuildFrontend:
 		spec, err := manifestNodeSpec[pipeline.FrontendSpec](node)
 		if err != nil {
@@ -1034,6 +1154,22 @@ func (h *manifestHandler) install(ctx context.Context, s pipeline.InstallSpec) (
 	}
 	output, err := runPackageManager(ctx, directory, declaredEnvironment(h.environment, s.Environment), s.Manager, args...)
 	return pipeline.RunResult{Detail: output}, err
+}
+
+// views keeps views_gen.go and the manifest true to the project's view files, which
+// is what wails3 edit sync does, and brings in what data objects need.
+func (h *manifestHandler) views(s pipeline.ViewsSpec) (pipeline.RunResult, error) {
+	written, err := viewgen.Sync(filepath.Join(h.root, s.Directory))
+	if err != nil {
+		return pipeline.RunResult{}, err
+	}
+	if err := bringInDatabase(h.root); err != nil {
+		return pipeline.RunResult{}, err
+	}
+	if len(written) == 0 {
+		return pipeline.RunResult{}, nil
+	}
+	return pipeline.RunResult{Detail: "Updated " + strings.Join(written, ", ")}, nil
 }
 
 func (h *manifestHandler) bindings(s pipeline.BindingsSpec, output string) (pipeline.RunResult, error) {
@@ -1490,7 +1626,7 @@ func (h *manifestHandler) assets(s pipeline.AssetsSpec) (pipeline.RunResult, err
 		return pipeline.RunResult{}, err
 	}
 	defer os.RemoveAll(tmp)
-	options := &BuildAssetsOptions{Dir: tmp, Name: s.Project.Name, BinaryName: s.Project.BinaryName, ProductName: s.Project.ProductName, ProductDescription: s.Project.Description, ProductVersion: s.Project.Version, ProductCompany: s.Project.CompanyName, ProductIdentifier: s.Project.Identifier, ProductCopyright: s.Project.Copyright, ProductComments: s.Project.Comments, Silent: true, Typescript: h.config.Frontend.Bindings.TypeScript, UseInterfaces: h.config.Frontend.Bindings.Interfaces}
+	options := &BuildAssetsOptions{Native: s.Project.Native, Dir: tmp, Name: s.Project.Name, BinaryName: s.Project.BinaryName, ProductName: s.Project.ProductName, ProductDescription: s.Project.Description, ProductVersion: s.Project.Version, ProductCompany: s.Project.CompanyName, ProductIdentifier: s.Project.Identifier, ProductCopyright: s.Project.Copyright, ProductComments: writtenComments(s.Project.Native, s.Project.Comments), Silent: true, Typescript: h.config.Frontend.Bindings.TypeScript, UseInterfaces: h.config.Frontend.Bindings.Interfaces}
 	if err := GenerateBuildAssets(options); err != nil {
 		return pipeline.RunResult{}, err
 	}
@@ -1520,7 +1656,7 @@ func (h *manifestHandler) assets(s pipeline.AssetsSpec) (pipeline.RunResult, err
 		ProductName: s.Project.ProductName, ProductDescription: s.Project.Description,
 		ProductVersion: s.Project.Version, ProductCompany: s.Project.CompanyName,
 		ProductIdentifier: s.Project.Identifier, ProductCopyright: s.Project.Copyright,
-		ProductComments: s.Project.Comments,
+		ProductComments: writtenComments(s.Project.Native, s.Project.Comments),
 	}); err != nil {
 		return pipeline.RunResult{}, err
 	}
@@ -2128,27 +2264,41 @@ func (h *manifestHandler) dmgOptionsWithRead(s pipeline.PackageSpec, readFile fu
 			return nil, fmt.Errorf("parse rendered DMG template: %w", err)
 		}
 	}
-	for key, value := range map[string]string{
-		"background": s.Config.Background, "volume_icon": s.Config.VolumeIcon, "file_icon": s.Config.FileIcon,
-	} {
-		if value != "" {
-			values[key] = value
+	// The manifest cannot name a template and anything else, so with a template what
+	// is here came from the person's defaults. A template is the project's word on how
+	// the window looks, which a default for every project does not change: its size and
+	// background are the template's alone, and a default fills in only an icon or the
+	// files the template leaves out.
+	designed := s.Config.Template != ""
+	fill := func(key string, value any, look bool) {
+		if _, has := values[key]; has && designed || designed && look {
+			return
 		}
+		values[key] = value
+	}
+	if s.Config.Background != "" {
+		fill("background", s.Config.Background, true)
+	}
+	if s.Config.VolumeIcon != "" {
+		fill("volume_icon", s.Config.VolumeIcon, false)
+	}
+	if s.Config.FileIcon != "" {
+		fill("file_icon", s.Config.FileIcon, false)
 	}
 	if len(s.Config.Files) > 0 {
-		values["files"] = encodeDMGFiles(s.Config.Files)
+		fill("files", encodeDMGFiles(s.Config.Files), false)
 	}
 	if s.Config.WindowWidth != 0 {
-		values["window_width"] = s.Config.WindowWidth
+		fill("window_width", s.Config.WindowWidth, true)
 	}
 	if s.Config.WindowHeight != 0 {
-		values["window_height"] = s.Config.WindowHeight
+		fill("window_height", s.Config.WindowHeight, true)
 	}
 	resolve := func(field, name, value string) (string, error) {
 		if value == "" {
 			return "", nil
 		}
-		source, err := existingPathInsideProject(h.root, value)
+		source, err := h.packagePath(s, value)
 		if err != nil {
 			return "", fmt.Errorf("DMG %s: %w", field, err)
 		}
@@ -2169,6 +2319,23 @@ func (h *manifestHandler) dmgOptionsWithRead(s pipeline.PackageSpec, readFile fu
 	fileIcon, err := resolve("file_icon", "file-icon", packageStringOption(values, "file_icon", ""))
 	if err != nil {
 		return nil, err
+	}
+	// A native project has the one icon: the disk image shows it, as its volume does.
+	// It is generated, so it is not one of the project's own paths.
+	if s.Project.Native {
+		generated := filepath.Join(h.root, filepath.FromSlash(s.Assets), "darwin", "icons.icns")
+		for _, icon := range []struct {
+			chosen *string
+			name   string
+		}{{&volumeIcon, "volume-icon.icns"}, {&fileIcon, "file-icon.icns"}} {
+			if *icon.chosen != "" {
+				continue
+			}
+			*icon.chosen = filepath.Join("resources", icon.name)
+			if err := copyManifestPath(generated, filepath.Join(staged, *icon.chosen)); err != nil {
+				return nil, fmt.Errorf("DMG icon: %w", err)
+			}
+		}
 	}
 	var files []string
 	if value := packageStringOption(values, "files", ""); value != "" {
@@ -2206,7 +2373,7 @@ func (h *manifestHandler) dmgOptionsWithRead(s pipeline.PackageSpec, readFile fu
 		files[index] = name + "=" + ownedPath(relative)
 	}
 	return &flags.ToolPackage{
-		Format: "dmg", ExecutableName: s.Project.BinaryName,
+		Format: "dmg", ExecutableName: s.Project.BundleName(),
 		Out:             filepath.Dir(filepath.Join(h.root, s.Output)),
 		BackgroundImage: ownedPath(background),
 		DmgVolumeIcon:   ownedPath(volumeIcon),
@@ -2214,7 +2381,24 @@ func (h *manifestHandler) dmgOptionsWithRead(s pipeline.PackageSpec, readFile fu
 		DmgFiles:        strings.Join(files, ","),
 		DmgWindowWidth:  packageIntOption(values, "window_width", 540),
 		DmgWindowHeight: packageIntOption(values, "window_height", 380),
+		DmgIconSize:     packageIntOption(values, "icon_size", 0),
+		DmgTextSize:     packageIntOption(values, "text_size", 0),
+		// A design places each icon by its centre. One it leaves out goes where it
+		// always has.
+		DmgAppPosition:          dmgPosition(values, "app_x", "app_y"),
+		DmgApplicationsPosition: dmgPosition(values, "applications_x", "applications_y"),
+		DmgBackgroundColor:      packageStringOption(values, "background_color", ""),
 	}, nil
+}
+
+// dmgPosition is an icon's place in a design, as tool package takes it.
+func dmgPosition(values map[string]any, x, y string) string {
+	_, hasX := values[x]
+	_, hasY := values[y]
+	if !hasX || !hasY {
+		return ""
+	}
+	return fmt.Sprintf("%d,%d", packageIntOption(values, x, 0), packageIntOption(values, y, 0))
 }
 
 func (h *manifestHandler) packageApp(ctx context.Context, s pipeline.PackageSpec) (pipeline.RunResult, error) {
@@ -2247,6 +2431,9 @@ func (h *manifestHandler) packageApp(ctx context.Context, s pipeline.PackageSpec
 }
 
 func (h *manifestHandler) packageAppImage(ctx context.Context, s pipeline.PackageSpec) (pipeline.RunResult, error) {
+	if err := h.nativePackageSkip(s); err != nil {
+		return pipeline.RunResult{}, err
+	}
 	desktop, icon, buildDir, err := h.prepareAppImageInputs(s)
 	if err != nil {
 		return pipeline.RunResult{}, err
@@ -2257,6 +2444,11 @@ func (h *manifestHandler) packageAppImage(ctx context.Context, s pipeline.Packag
 	}
 	options.DesktopFile, options.Icon, options.WorkDir = desktop, icon, buildDir
 	if err := manifestAppImageCreate(ctx, options); err != nil {
+		// The other packages are already usable, so in a native project a failure
+		// here costs only the AppImage.
+		if s.Project.Native && ctx.Err() == nil {
+			return pipeline.RunResult{}, pipeline.Skip("Could not be made. " + err.Error())
+		}
 		return pipeline.RunResult{}, err
 	}
 	if s.Config.Checksum {
@@ -2388,6 +2580,11 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 		config["section"] = s.Config.Section
 	}
 	setLinuxPackageDependencies(config, s)
+	// The template lists the hicolor icons by their path in the project
+	// (./build/linux/icons/NxN.png). The project's own files are packaged when
+	// it has them all; otherwise all of them are generated from appicon.png
+	// and staged in the workspace.
+	var hicolorIcons []map[string]any
 	if contents, ok := config["contents"].([]any); ok {
 		for _, raw := range contents {
 			entry, ok := raw.(map[string]any)
@@ -2403,7 +2600,35 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 				entry["src"] = filepath.Join(assets, "appicon.png")
 			case strings.HasSuffix(source, ".desktop"):
 				entry["src"] = desktop
+			case strings.Contains(filepath.ToSlash(source), "linux/icons/") && isLinuxIconFilename(filepath.Base(source)):
+				hicolorIcons = append(hicolorIcons, entry)
 			}
+		}
+	}
+	generateIcons := false
+	for _, entry := range hicolorIcons {
+		source, _ := entry["src"].(string)
+		own := filepath.Join(h.root, filepath.FromSlash(source))
+		// Check every icon, so an error on a later one is not hidden by an
+		// earlier missing one.
+		info, err := os.Stat(own)
+		switch {
+		case errors.Is(err, fs.ErrNotExist):
+			generateIcons = true
+		case err != nil:
+			return "", fmt.Errorf("linux icon %s: %w", source, err)
+		case !info.Mode().IsRegular():
+			generateIcons = true
+		}
+	}
+	var generatedIcons []string
+	for _, entry := range hicolorIcons {
+		source, _ := entry["src"].(string)
+		if generateIcons {
+			generatedIcons = append(generatedIcons, filepath.Base(source))
+			entry["src"] = filepath.Join(workspace, "icons", filepath.Base(source))
+		} else {
+			entry["src"] = filepath.Join(h.root, filepath.FromSlash(source))
 		}
 	}
 	appendCompanionPackageContents(config, h.root, s.Companions)
@@ -2428,6 +2653,9 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 			}
 		} else if generateErr := generateDotDesktop(&DotDesktopOptions{OutputFile: stagedDesktop, Type: "Application", Name: s.Project.ProductName, Exec: s.Project.BinaryName, Icon: s.Project.BinaryName, Comment: s.Project.Description, Categories: "Utility;", Version: "1.0"}); generateErr != nil {
 			return generateErr
+		}
+		if err := generateLinuxHicolorIcons(assets, filepath.Join(staged, "icons"), generatedIcons); err != nil {
+			return err
 		}
 		if len(configuredScripts) > 0 {
 			scripts, _ := config["scripts"].(map[string]any)
@@ -2466,7 +2694,46 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 	return configPath, err
 }
 
+// generateLinuxHicolorIcons makes the named hicolor icons (such as
+// 16x16.png) in dir from the generated appicon.png.
+func generateLinuxHicolorIcons(assets, dir string, names []string) error {
+	if len(names) == 0 {
+		return nil
+	}
+	sizes := make([]int, 0, len(names))
+	for _, name := range names {
+		size, err := strconv.Atoi(strings.SplitN(name, "x", 2)[0])
+		if err != nil {
+			return fmt.Errorf("linux icon %s: %w", name, err)
+		}
+		sizes = append(sizes, size)
+	}
+	icon, err := os.ReadFile(filepath.Join(assets, "appicon.png"))
+	if err != nil {
+		return fmt.Errorf("linux icons: %w", err)
+	}
+	return generateLinuxIcons(icon, sizes, dir)
+}
+
 func (h *manifestHandler) packageNSIS(ctx context.Context, s pipeline.PackageSpec) (pipeline.RunResult, error) {
+	if err := h.nativePackageSkip(s); err != nil {
+		return pipeline.RunResult{}, err
+	}
+	// Only a FluidUI project's installer is made in Go; a web project's is NSIS's, as before.
+	if s.Project.Native && nsisOnly(h.root, s) == "" {
+		result, err := h.packageSetup(ctx, s)
+		if !errors.Is(err, setupbuild.ErrNoGoInstaller) {
+			return result, err
+		}
+		// A project on a toolkit from before the Go installer makes it with NSIS, as it
+		// did then, or goes without it.
+		if _, look := exec.LookPath("makensis"); look != nil {
+			if s.Project.Native {
+				return pipeline.RunResult{}, pipeline.Skip(needsNSISBecause("the project's toolkit is older than the Go installer"))
+			}
+			return pipeline.RunResult{}, fmt.Errorf("nsis packaging requires makensis: %w", err)
+		}
+	}
 	dir, _, err := h.prepareNSISWorkspace(s)
 	if err != nil {
 		return pipeline.RunResult{}, err
@@ -2475,7 +2742,13 @@ func (h *manifestHandler) packageNSIS(ctx context.Context, s pipeline.PackageSpe
 	if err != nil {
 		return pipeline.RunResult{}, err
 	}
-	options := installerbuild.Options{Script: filepath.Join(dir, "project.nsi"), Output: filepath.Join(h.root, s.Output), Arch: s.TargetArch, Scope: s.Config.InstallScope, Primary: installerbuild.File{Name: s.Project.BinaryName + ".exe", Path: filepath.Join(h.root, s.Binary)}, Version: &info, Defines: s.Config.Defines, SkipWebView2: !packageUsesWebView(s)}
+	options := installerbuild.Options{Script: filepath.Join(dir, "project.nsi"), Output: filepath.Join(h.root, s.Output), Arch: s.TargetArch, Scope: s.Config.InstallScope, Primary: installerbuild.File{Name: s.Project.BinaryName + ".exe", Path: filepath.Join(h.root, s.Binary)}, Version: &info, Defines: s.Config.Defines, SkipWebView2: !packageNeedsWebView2(s), Language: s.Config.Language, InstallDirectory: s.Config.Directory, Shortcuts: s.Config.Shortcuts, Compression: s.Config.Compression}
+	if s.Config.License != "" {
+		options.License, err = h.packagePath(s, s.Config.License)
+		if err != nil {
+			return pipeline.RunResult{}, fmt.Errorf("package nsis license: %w", err)
+		}
+	}
 	for _, binary := range s.Companions {
 		options.Companions = append(options.Companions, installerbuild.File{Name: binary.Name, Path: filepath.Join(h.root, binary.Path)})
 	}
@@ -2503,6 +2776,33 @@ func packageUsesWebView(spec pipeline.PackageSpec) bool {
 	return false
 }
 
+// needsNSIS says what a native project's installer needs. A Pipeline shows the first
+// sentence on the step, and the Console the rest.
+const needsNSIS = "Needs NSIS. There is no installer, and the .exe runs on its own: hand that over, or install NSIS (Windows: winget install NSIS.NSIS, macOS: brew install makensis, Linux: apt install nsis) and package again."
+
+// needsNSISBecause is needsNSIS for a project whose installer only NSIS can make.
+func needsNSISBecause(reason string) string {
+	return strings.Replace(needsNSIS, "Needs NSIS. ", "Needs NSIS. The Go installer makes the stock installer, and "+reason+". ", 1)
+}
+
+// needsLinux is why a native project has no AppImage on another system.
+const needsLinux = "Needs Linux. An AppImage brings GTK with it, which has to come from the Linux it is built on: package there, or set packages.appimage.runtime_root."
+
+// packageNeedsWebView2 is packageUsesWebView for an installer: views are drawn by
+// the toolkit, so a native one has no web runtime to bootstrap.
+func packageNeedsWebView2(spec pipeline.PackageSpec) bool {
+	return !spec.Project.Native && spec.Config.WebView2 != "skip" && packageUsesWebView(spec)
+}
+
+// packagePath is a file a package takes in: one of the project's, or one the user's
+// own defaults name, which may be anywhere.
+func (h *manifestHandler) packagePath(s pipeline.PackageSpec, value string) (string, error) {
+	if slices.Contains(s.Config.GlobalPaths, value) {
+		return filepath.EvalSymlinks(value)
+	}
+	return existingPathInsideProject(h.root, value)
+}
+
 func (h *manifestHandler) prepareNSISWorkspace(s pipeline.PackageSpec) (dir, packageRoot string, err error) {
 	packageRoot = h.packageWorkspace(s)
 	dir = filepath.Join(packageRoot, "assets", "windows", "nsis")
@@ -2521,7 +2821,7 @@ func (h *manifestHandler) prepareNSISWorkspace(s pipeline.PackageSpec) (dir, pac
 		if err := os.MkdirAll(filepath.Join(staged, "bin"), 0o755); err != nil {
 			return err
 		}
-		if packageUsesWebView(s) {
+		if packageNeedsWebView2(s) {
 			return GenerateWebView2Bootstrapper(&GenerateWebView2Options{Directory: stagedDir})
 		}
 		return nil
@@ -2679,7 +2979,9 @@ func (h *manifestHandler) packageIOS(ctx context.Context, s pipeline.PackageSpec
 	defer os.RemoveAll(stagedWorkspace)
 	executable := filepath.Join(stagedWorkspace, s.Project.BinaryName)
 	mainM := filepath.Join(h.root, s.Assets, "ios", "xcode", "main", "main.m")
-	frameworks := []string{"Foundation", "UIKit", "WebKit", "Security", "CoreFoundation", "UniformTypeIdentifiers", "LocalAuthentication", "UserNotifications", "AVFoundation", "CoreLocation", "CoreMotion", "SystemConfiguration"}
+	// A c-archive carries no link flags, so this is every framework the archive's cgo
+	// asks for: the application's, and Metal and QuartzCore for a GPU window.
+	frameworks := []string{"Foundation", "UIKit", "WebKit", "Security", "CoreFoundation", "UniformTypeIdentifiers", "LocalAuthentication", "UserNotifications", "AVFoundation", "CoreHaptics", "CoreLocation", "CoreMotion", "SystemConfiguration", "Network", "QuartzCore", "CoreGraphics", "Metal"}
 	args := []string{"-sdk", sdk, "clang", "-target", target, "-isysroot", sdkPath}
 	for _, framework := range frameworks {
 		args = append(args, "-framework", framework)
@@ -2830,6 +3132,9 @@ func (h *manifestHandler) sign(ctx context.Context, s pipeline.SignSpec) (pipeli
 	if !s.Config.Enabled {
 		return pipeline.RunResult{}, fmt.Errorf("signing is not enabled for %s", s.TargetOS)
 	}
+	if s.Output != "" {
+		return h.sealApplication(ctx, s)
+	}
 	if s.TargetOS == "windows" {
 		return h.signWindowsPackage(ctx, s)
 	}
@@ -2921,6 +3226,19 @@ func (h *manifestHandler) sign(ctx context.Context, s pipeline.SignSpec) (pipeli
 	return pipeline.RunResult{}, err
 }
 
+// sealApplication signs a copy of an app under the folder its name must stay in.
+func (h *manifestHandler) sealApplication(ctx context.Context, s pipeline.SignSpec) (pipeline.RunResult, error) {
+	input, err := existingArtifactPathInsideProject(h.root, s.Input)
+	if err != nil {
+		return pipeline.RunResult{}, err
+	}
+	output := filepath.Join(h.root, filepath.FromSlash(s.Output))
+	if err := os.MkdirAll(filepath.Dir(output), 0o755); err != nil {
+		return pipeline.RunResult{}, err
+	}
+	return pipeline.RunResult{}, signPortableApple(ctx, &flags.Sign{Input: input, Output: output, Identity: s.Config.Identity})
+}
+
 func runManifestCommand(ctx context.Context, dir string, extraEnv []string, name string, args ...string) (string, error) {
 	return runManifestCommandWithEnvironment(ctx, dir, mergeEnvironment(os.Environ(), extraEnv), name, args...)
 }
@@ -2934,8 +3252,15 @@ func runManifestCommandWithEnvironment(ctx context.Context, dir string, environm
 	cmd.Env = environment
 	cmd.WaitDelay = 5 * time.Second
 	var output bytes.Buffer
-	cmd.Stdout = &output
-	cmd.Stderr = &output
+	var sink io.Writer = &output
+	if line := events.OutputFrom(ctx); line != nil {
+		// A hook hears each line as it is printed, tagged with its step.
+		lines := events.NewLineWriter(line)
+		defer lines.Close()
+		sink = io.MultiWriter(&output, lines)
+	}
+	cmd.Stdout = sink
+	cmd.Stderr = sink
 	cleanup, err := startManifestOwnedProcess(cmd)
 	if err != nil {
 		return "", err
@@ -3183,3 +3508,12 @@ func findAndMovePackage(dir, name, format, expected string) error {
 }
 
 var _ = runtime.GOOS
+
+// writtenComments is a project's comments, unless they are the words wails3 init used to
+// put there for want of any, which would then be shown in Finder.
+func writtenComments(native bool, comments string) string {
+	if native && comments == "This is a comment" {
+		return ""
+	}
+	return comments
+}

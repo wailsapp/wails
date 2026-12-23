@@ -1,0 +1,214 @@
+{
+  "dialogs": [
+    {
+      "kind": "message",
+      "attachedTo": "main"
+    },
+    {
+      "kind": "message",
+      "attachedTo": "main"
+    },
+    {
+      "kind": "message",
+      "attachedTo": "main"
+    },
+    {
+      "kind": "message",
+      "attachedTo": ""
+    },
+    {
+      "kind": "open",
+      "attachedTo": "main",
+      "options": {
+        "button": "Go",
+        "directories": false,
+        "directory": "/d",
+        "files": true,
+        "message": "",
+        "multiple": false,
+        "title": "Open"
+      }
+    },
+    {
+      "kind": "open",
+      "attachedTo": "",
+      "options": {
+        "button": "",
+        "directories": true,
+        "directory": "",
+        "files": false,
+        "message": "",
+        "multiple": true,
+        "title": ""
+      }
+    },
+    {
+      "kind": "save",
+      "attachedTo": "main",
+      "options": {
+        "directory": "/d",
+        "filename": "f.txt",
+        "message": "",
+        "title": "Save"
+      }
+    },
+    {
+      "kind": "save",
+      "attachedTo": "",
+      "options": {
+        "directory": "",
+        "filename": "",
+        "message": "",
+        "title": ""
+      }
+    }
+  ],
+  "replies": [
+    {
+      "name": "info",
+      "method": 0,
+      "args": "{\"Title\":\"T\",\"Message\":\"M\",\"Buttons\":[{\"Label\":\"Yes\",\"IsDefault\":true},{\"Label\":\"No\",\"IsCancel\":true}]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "Yes",
+        "calls": [
+          "dialog:message.show(0, \"T\", \"M\", [\"Yes\",\"No\"])"
+        ]
+      }
+    },
+    {
+      "name": "warning",
+      "method": 1,
+      "args": "{\"Title\":\"T\",\"Buttons\":[{\"Label\":\"Yes\",\"IsDefault\":true},{\"Label\":\"No\",\"IsCancel\":true}]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "Yes",
+        "calls": [
+          "dialog:message.show(2, \"T\", \"\", [\"Yes\",\"No\"])"
+        ]
+      }
+    },
+    {
+      "name": "error",
+      "method": 2,
+      "args": "{\"Buttons\":[{\"Label\":\"Yes\",\"IsDefault\":true},{\"Label\":\"No\",\"IsCancel\":true}]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "Yes",
+        "calls": [
+          "dialog:message.show(3, \"\", \"\", [\"Yes\",\"No\"])"
+        ]
+      }
+    },
+    {
+      "name": "question detached",
+      "method": 3,
+      "args": "{\"Detached\":true,\"Buttons\":[{\"Label\":\"Yes\",\"IsDefault\":true},{\"Label\":\"No\",\"IsCancel\":true}]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "Yes",
+        "calls": [
+          "dialog:message.show(1, \"\", \"\", [\"Yes\",\"No\"])"
+        ]
+      }
+    },
+    {
+      "name": "message bad args",
+      "method": 0,
+      "args": "{\"Title\":1}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid dialog call: error parsing dialog options: <json error>"
+      }
+    },
+    {
+      "name": "open single",
+      "method": 4,
+      "args": "{\"CanChooseFiles\":true,\"Title\":\"Open\",\"Directory\":\"/d\",\"ButtonText\":\"Go\",\"Filters\":[{\"DisplayName\":\"Go\",\"Pattern\":\"*.go\"}]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "/a",
+        "calls": [
+          "dialog:open.show(\"Open\", false, [{\"DisplayName\":\"Go\",\"Pattern\":\"*.go\"}])"
+        ]
+      }
+    },
+    {
+      "name": "open multiple detached",
+      "method": 4,
+      "args": "{\"AllowsMultipleSelection\":true,\"CanChooseDirectories\":true,\"Detached\":true}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": [
+          "/a",
+          "/b"
+        ],
+        "calls": [
+          "dialog:open.show(\"\", true, null)"
+        ]
+      }
+    },
+    {
+      "name": "open bad args",
+      "method": 4,
+      "args": "{\"Title\":1}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid dialog call: error parsing dialog options: <json error>"
+      }
+    },
+    {
+      "name": "save",
+      "method": 5,
+      "args": "{\"Filename\":\"f.txt\",\"Title\":\"Save\",\"Directory\":\"/d\",\"Filters\":[{\"DisplayName\":\"Text\",\"Pattern\":\"*.txt\"}]}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "/a",
+        "calls": [
+          "dialog:save.show(\"Save\", \"f.txt\", [{\"DisplayName\":\"Text\",\"Pattern\":\"*.txt\"}])"
+        ]
+      }
+    },
+    {
+      "name": "save detached",
+      "method": 5,
+      "args": "{\"Detached\":true}",
+      "reply": {
+        "status": 200,
+        "contentType": "text/plain",
+        "body": "/a",
+        "calls": [
+          "dialog:save.show(\"\", \"\", null)"
+        ]
+      }
+    },
+    {
+      "name": "save bad args",
+      "method": 5,
+      "args": "{\"Title\":1}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid dialog call: error parsing dialog options: <json error>"
+      }
+    },
+    {
+      "name": "unknown",
+      "method": 99,
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid dialog call: unknown method: 99"
+      }
+    }
+  ]
+}

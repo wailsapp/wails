@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-タグは `EXTRA_TAGS` として基盤の Taskfile に渡されます。`WAILS_PUREGO=1` を設定すると、フラグを指定しなくても `build`、`package`、`dev` に `purego` タグが追加されます。[CGO を使用しないビルド](/experimental/#cgo-free-builds-purego)を参照してください。
+タグは `EXTRA_TAGS` として基盤の Taskfile に転送されます。`WAILS_PUREGO=1` を設定すると、フラグを指定しなくても `build`、`package`、`dev` に `purego` タグが追加されます。詳しくは、[CGO を使用しないビルド](/experimental/purego/)を参照してください。
 
 @note{type="info"}
 これは`wails3 task build`を実行するのと同等で、プロジェクトのメイン Taskfile にある`build`タスクを実行します。`build`に渡した CLI 変数は、基盤となるタスクに転送されます。`Taskfile.yml`ファイルを編集して、ビルド処理をカスタマイズできます。
@@ -496,7 +496,8 @@ wails3 service init [flags]
 
 ### `tool checkport`
 
-ポートが開いているかどうかを確認します。vite が実行中かどうかをテストする際に便利です。
+TCP ポートが開いているかどうかを確認します。Vite が実行中かどうかをテストする際に便利です。
+ポートが明示されていない場合、HTTP と HTTPS の URL ではそれぞれポート 80 と 443 を使用します。
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | フラグ | 説明 | デフォルト |
 | --- | --- | --- |
-| `-port` | 確認するポート | `9245` |
-| `-host` | 確認するホスト | `localhost` |
+| `-u` | 確認する URL |  |
+| `-h` | 確認するホスト | `localhost` |
+| `-p` | 確認するポート（`-u` を指定しない場合は必須） |  |
 
 ### `tool watcher`
 
@@ -661,7 +663,23 @@ wails3 tool has-cc
 
 ## 更新コマンド
 
-更新コマンドは、プロジェクトアセットの管理と更新に使用します。すべての更新コマンドは、ベースコマンド`wails3 update <command>`を使用します。
+update コマンドは、CLI のインストールとプロジェクトアセットを管理します。
+
+### `update`
+
+デフォルトの Go バイナリディレクトリ外にインストールされている場合も含め、実行中の CLI をその場で更新します。
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+安定版では、デフォルトで安定版更新が使用されます。プレリリース接尾辞が付いたバージョン（ベータ版、RC、開発ビルドを含む）では、最新の `vX.Y.0-nightly.DATE` タグを使用するナイトリー更新がデフォルトになります。2 つのチャンネルフラグを同時に指定することはできません。チャンネルを明示的に切り替えると、現在より古いバージョンがインストールされることがありますが、自動更新ではダウングレードされません。指定したチャンネルが利用できない場合、インストール済みの CLI は変更されず、エラーになります。
+
+このコマンドを使用するには、Go と CLI のインストールディレクトリへの書き込み権限が必要です。実行可能ファイルと同じ場所に一時ディレクトリを作成して代替バイナリをビルドし、権限を保持したまま元のファイルを置き換えます。シンボリックリンク経由で起動した場合は、そのリンク先を更新します。ビルドに失敗しても、元の実行可能ファイルは変更されません。Windows では、実行中のイメージを別名に変更してから置き換え、新しいバイナリのインストールに失敗した場合はロールバックします。ロックされているバックアップは、次回の更新時に削除されます。
+
+これは CLI のインストールを更新します。必要に応じて、プロジェクトの Wails 依存関係は別途更新してください。`update cli` および `update build-assets` サブコマンドも引き続き使用できます。
 
 ### `update cli`
 
@@ -716,7 +734,7 @@ wails3 update build-assets [flags]
 
 ### `docs`
 
-デフォルトのブラウザーで Wails のドキュメントを開きます。
+既定のブラウザーでドキュメント Web サイトを開きます。フラグは受け付けず、コンピューター上でドキュメントを配信することもありません。
 
 ```bash
 wails3 docs

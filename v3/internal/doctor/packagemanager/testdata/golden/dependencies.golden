@@ -1,0 +1,5 @@
+{Name:a-second PackageName:installed-alt Installed:true InstallCommand:get installed-alt Version:2 Optional:false External:false}
+{Name:b-missing PackageName:missing Installed:false InstallCommand:get missing Version:1 Optional:true External:false}
+{Name:c-none PackageName: Installed:false InstallCommand:get absent2 Version: Optional:false External:false}
+{Name:d-empty PackageName: Installed:false InstallCommand: Version: Optional:false External:false}
+{Name:npm PackageName:installed-npm Installed:true InstallCommand:get installed-npm Version:10.0.0 Optional:false External:true}

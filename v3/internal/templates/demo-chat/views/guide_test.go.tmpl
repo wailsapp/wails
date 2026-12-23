@@ -1,0 +1,23 @@
+package views
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestGuideAnswers(t *testing.T) {
+	guide, err := OpenGuide()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for question, want := range map[string]string{
+		"What does a kingfisher eat?":  "small fish",
+		"where do puffin nest":         "sea cliffs",
+		"Which birds live by rivers?":  "Kingfisher",
+		"What is the capital of Peru?": "not in it",
+	} {
+		if got := guide.Answer(question); !strings.Contains(got, want) {
+			t.Errorf("%q: %s", question, got)
+		}
+	}
+}

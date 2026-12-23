@@ -1,0 +1,487 @@
+{
+  "browser": "151.0.7922.71",
+  "mode": "software CPU; GPU compositing, GL and software GL rasterizer disabled",
+  "fontSHA256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+  "states": [
+    {
+      "size": 11,
+      "weight": 400,
+      "text": "AV Wails Settings",
+      "width": 90.59375
+    },
+    {
+      "size": 11,
+      "weight": 400,
+      "text": "Find your flow.",
+      "width": 76.28125
+    },
+    {
+      "size": 11,
+      "weight": 400,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 244.5
+    },
+    {
+      "size": 11,
+      "weight": 400,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 1873.65625
+    },
+    {
+      "size": 11,
+      "weight": 500,
+      "text": "AV Wails Settings",
+      "width": 91.984375
+    },
+    {
+      "size": 11,
+      "weight": 500,
+      "text": "Find your flow.",
+      "width": 77.234375
+    },
+    {
+      "size": 11,
+      "weight": 500,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 247.84375
+    },
+    {
+      "size": 11,
+      "weight": 500,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 1898.25
+    },
+    {
+      "size": 11,
+      "weight": 600,
+      "text": "AV Wails Settings",
+      "width": 93.328125
+    },
+    {
+      "size": 11,
+      "weight": 600,
+      "text": "Find your flow.",
+      "width": 78.171875
+    },
+    {
+      "size": 11,
+      "weight": 600,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 251.15625
+    },
+    {
+      "size": 11,
+      "weight": 600,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 1921.984375
+    },
+    {
+      "size": 11,
+      "weight": 700,
+      "text": "AV Wails Settings",
+      "width": 94.703125
+    },
+    {
+      "size": 11,
+      "weight": 700,
+      "text": "Find your flow.",
+      "width": 79.109375
+    },
+    {
+      "size": 11,
+      "weight": 700,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 254.4375
+    },
+    {
+      "size": 11,
+      "weight": 700,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 1945.921875
+    },
+    {
+      "size": 14,
+      "weight": 400,
+      "text": "AV Wails Settings",
+      "width": 115.296875
+    },
+    {
+      "size": 14,
+      "weight": 400,
+      "text": "Find your flow.",
+      "width": 97.09375
+    },
+    {
+      "size": 14,
+      "weight": 400,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 311.171875
+    },
+    {
+      "size": 14,
+      "weight": 400,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 2384.65625
+    },
+    {
+      "size": 14,
+      "weight": 500,
+      "text": "AV Wails Settings",
+      "width": 117.078125
+    },
+    {
+      "size": 14,
+      "weight": 500,
+      "text": "Find your flow.",
+      "width": 98.28125
+    },
+    {
+      "size": 14,
+      "weight": 500,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 315.4375
+    },
+    {
+      "size": 14,
+      "weight": 500,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 2415.953125
+    },
+    {
+      "size": 14,
+      "weight": 600,
+      "text": "AV Wails Settings",
+      "width": 118.78125
+    },
+    {
+      "size": 14,
+      "weight": 600,
+      "text": "Find your flow.",
+      "width": 99.5
+    },
+    {
+      "size": 14,
+      "weight": 600,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 319.640625
+    },
+    {
+      "size": 14,
+      "weight": 600,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 2446.15625
+    },
+    {
+      "size": 14,
+      "weight": 700,
+      "text": "AV Wails Settings",
+      "width": 120.53125
+    },
+    {
+      "size": 14,
+      "weight": 700,
+      "text": "Find your flow.",
+      "width": 100.671875
+    },
+    {
+      "size": 14,
+      "weight": 700,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 323.828125
+    },
+    {
+      "size": 14,
+      "weight": 700,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 2476.640625
+    },
+    {
+      "size": 14.5,
+      "weight": 400,
+      "text": "AV Wails Settings",
+      "width": 119.140625
+    },
+    {
+      "size": 14.5,
+      "weight": 400,
+      "text": "Find your flow.",
+      "width": 100.265625
+    },
+    {
+      "size": 14.5,
+      "weight": 400,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 321.453125
+    },
+    {
+      "size": 14.5,
+      "weight": 400,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 2463.9375
+    },
+    {
+      "size": 14.5,
+      "weight": 500,
+      "text": "AV Wails Settings",
+      "width": 120.96875
+    },
+    {
+      "size": 14.5,
+      "weight": 500,
+      "text": "Find your flow.",
+      "width": 101.53125
+    },
+    {
+      "size": 14.5,
+      "weight": 500,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 325.859375
+    },
+    {
+      "size": 14.5,
+      "weight": 500,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 2496.21875
+    },
+    {
+      "size": 14.5,
+      "weight": 600,
+      "text": "AV Wails Settings",
+      "width": 122.796875
+    },
+    {
+      "size": 14.5,
+      "weight": 600,
+      "text": "Find your flow.",
+      "width": 102.8125
+    },
+    {
+      "size": 14.5,
+      "weight": 600,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 330.296875
+    },
+    {
+      "size": 14.5,
+      "weight": 600,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 2528.640625
+    },
+    {
+      "size": 14.5,
+      "weight": 700,
+      "text": "AV Wails Settings",
+      "width": 124.640625
+    },
+    {
+      "size": 14.5,
+      "weight": 700,
+      "text": "Find your flow.",
+      "width": 104.078125
+    },
+    {
+      "size": 14.5,
+      "weight": 700,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 334.75
+    },
+    {
+      "size": 14.5,
+      "weight": 700,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 2561.203125
+    },
+    {
+      "size": 20,
+      "weight": 400,
+      "text": "AV Wails Settings",
+      "width": 160.09375
+    },
+    {
+      "size": 20,
+      "weight": 400,
+      "text": "Find your flow.",
+      "width": 133.953125
+    },
+    {
+      "size": 20,
+      "weight": 400,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 430.21875
+    },
+    {
+      "size": 20,
+      "weight": 400,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 3310.09375
+    },
+    {
+      "size": 20,
+      "weight": 500,
+      "text": "AV Wails Settings",
+      "width": 163.015625
+    },
+    {
+      "size": 20,
+      "weight": 500,
+      "text": "Find your flow.",
+      "width": 136.125
+    },
+    {
+      "size": 20,
+      "weight": 500,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 437.390625
+    },
+    {
+      "size": 20,
+      "weight": 500,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 3362.9375
+    },
+    {
+      "size": 20,
+      "weight": 600,
+      "text": "AV Wails Settings",
+      "width": 165.90625
+    },
+    {
+      "size": 20,
+      "weight": 600,
+      "text": "Find your flow.",
+      "width": 138.296875
+    },
+    {
+      "size": 20,
+      "weight": 600,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 444.4375
+    },
+    {
+      "size": 20,
+      "weight": 600,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 3415.1875
+    },
+    {
+      "size": 20,
+      "weight": 700,
+      "text": "AV Wails Settings",
+      "width": 168.796875
+    },
+    {
+      "size": 20,
+      "weight": 700,
+      "text": "Find your flow.",
+      "width": 140.46875
+    },
+    {
+      "size": 20,
+      "weight": 700,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 451.546875
+    },
+    {
+      "size": 20,
+      "weight": 700,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 3467.625
+    },
+    {
+      "size": 32,
+      "weight": 400,
+      "text": "AV Wails Settings",
+      "width": 241.375
+    },
+    {
+      "size": 32,
+      "weight": 400,
+      "text": "Find your flow.",
+      "width": 199.15625
+    },
+    {
+      "size": 32,
+      "weight": 400,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 642.609375
+    },
+    {
+      "size": 32,
+      "weight": 400,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 4987.5
+    },
+    {
+      "size": 32,
+      "weight": 500,
+      "text": "AV Wails Settings",
+      "width": 247.3125
+    },
+    {
+      "size": 32,
+      "weight": 500,
+      "text": "Find your flow.",
+      "width": 204.125
+    },
+    {
+      "size": 32,
+      "weight": 500,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 657.4375
+    },
+    {
+      "size": 32,
+      "weight": 500,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 5098.671875
+    },
+    {
+      "size": 32,
+      "weight": 600,
+      "text": "AV Wails Settings",
+      "width": 253.28125
+    },
+    {
+      "size": 32,
+      "weight": 600,
+      "text": "Find your flow.",
+      "width": 209.03125
+    },
+    {
+      "size": 32,
+      "weight": 600,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 672.296875
+    },
+    {
+      "size": 32,
+      "weight": 600,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 5210.140625
+    },
+    {
+      "size": 32,
+      "weight": 700,
+      "text": "AV Wails Settings",
+      "width": 259.21875
+    },
+    {
+      "size": 32,
+      "weight": 700,
+      "text": "Find your flow.",
+      "width": 213.96875
+    },
+    {
+      "size": 32,
+      "weight": 700,
+      "text": "Small labels: antialiasing, kerning, and spacing.",
+      "width": 687.125
+    },
+    {
+      "size": 32,
+      "weight": 700,
+      "text": "AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings AV Wails Settings ",
+      "width": 5321.3125
+    }
+  ]
+}

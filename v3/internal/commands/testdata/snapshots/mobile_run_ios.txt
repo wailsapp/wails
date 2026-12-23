@@ -1,0 +1,25 @@
+## simulator
+xcrun simctl bootstatus DEV -b
+PlistBuddy -c Print :CFBundleIdentifier /out/app.app/Info.plist
+xcrun simctl install DEV /out/app.app
+xcrun simctl launch --console --terminate-running-process DEV com.example.ios one
+xcrun simctl terminate DEV com.example.ios
+error: exit status 1
+## device
+PlistBuddy -c Print :CFBundleIdentifier /out/app.app/Info.plist
+xcrun devicectl device install app --device DEV /out/app.app
+xcrun devicectl device process launch --device DEV --terminate-existing --console --environment-variables {"KEY":"va lue"} com.example.ios one
+error: exit status 1
+## simulator install fails
+xcrun simctl bootstatus DEV -b
+PlistBuddy -c Print :CFBundleIdentifier /out/app.app/Info.plist
+xcrun simctl install DEV /out/app.app
+xcrun simctl terminate DEV com.example.ios
+error: install iOS application: xcrun deploy: xcrun broke: exit status 1
+## no bundle identifier
+xcrun simctl bootstatus DEV -b
+PlistBuddy -c Print :CFBundleIdentifier /out/app.app/Info.plist
+error: read iOS application identifier: <tools>/PlistBuddy deploy: : exit status 1
+## build fails
+xcrun simctl bootstatus DEV -b
+error: assert.AnError general error for testing

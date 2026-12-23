@@ -38,8 +38,9 @@ func TestGenerator(t *testing.T) {
 	tests := make([]*testParams, 1<<3)
 	for i := range tests {
 		options := &flags.GenerateBindingsOptions{
-			ModelsFilename: "models",
-			IndexFilename:  "index",
+			BuildFlagsString: testBuildFlags(),
+			ModelsFilename:   "models",
+			IndexFilename:    "index",
 
 			UseBundledRuntime: true,
 

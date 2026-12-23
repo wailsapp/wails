@@ -128,7 +128,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+      - run: go install github.com/wailsapp/wails/v3/cmd/wails3@latest
       - run: wails3 generate bindings -f '-tags=server'
       - run: npm ci
         working-directory: frontend

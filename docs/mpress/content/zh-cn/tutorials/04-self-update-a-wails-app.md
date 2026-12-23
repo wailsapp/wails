@@ -17,7 +17,7 @@ sourcePath: "tutorials/04-self-update-a-wails-app.md"
 
 @note{type="tip" title="前提条件"}
 - Go 1.26或更高版本
-- 已安装`wails3` CLI（`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`）
+- 已安装`wails3` CLI（`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`）
 - 一个你可以向其推送发布版本的 GitHub 仓库
 - 熟悉[二维码服务教程](/tutorials/01-creating-a-service/)会有所帮助，但并非必需
 

@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "name": "Gallery",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Gallery",
+      "title": "Gallery",
+      "width": 1120,
+      "height": 740,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "14px",
+          "padding": "20px",
+          "scroll": false
+        },
+        "events": {
+          "load": "gallery.load"
+        },
+        "children": [
+          {
+            "id": "top",
+            "type": "row",
+            "props": {
+              "gap": "14px"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Gallery"
+                }
+              },
+              {
+                "id": "count",
+                "type": "badge",
+                "props": {
+                  "text": "12 of 12",
+                  "variant": "secondary"
+                },
+                "bindings": {
+                  "text": {
+                    "source": "gallery.count",
+                    "mode": "oneWay"
+                  }
+                }
+              },
+              {
+                "id": "album",
+                "type": "toggle-group",
+                "props": {
+                  "options": [
+                    "All",
+                    "Mountains",
+                    "Coast",
+                    "Night",
+                    "Favourites"
+                  ],
+                  "size": "sm",
+                  "value": "All",
+                  "variant": "outline"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "gallery.album",
+                    "mode": "twoWay"
+                  }
+                },
+                "events": {
+                  "change": "gallery.filter"
+                }
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "search",
+                "type": "search",
+                "props": {
+                  "placeholder": "Search"
+                },
+                "style": {
+                  "width": "210px"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "gallery.search",
+                    "mode": "twoWay"
+                  }
+                },
+                "events": {
+                  "change": "gallery.filter"
+                }
+              }
+            ]
+          },
+          {
+            "id": "main-row",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "16px"
+            },
+            "style": {
+              "flex-grow": "1"
+            },
+            "children": [
+              {
+                "id": "grid",
+                "type": "go-element",
+                "props": {
+                  "slot": "gallery.grid"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                }
+              },
+              {
+                "id": "details",
+                "type": "card",
+                "props": {
+                  "gap": "12px",
+                  "padding": "14px"
+                },
+                "style": {
+                  "width": "300px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInRight",
+                    "duration": 0.3
+                  }
+                },
+                "children": [
+                  {
+                    "id": "preview",
+                    "type": "image",
+                    "props": {
+                      "alt": "Ember range",
+                      "fit": "cover",
+                      "rounded": true,
+                      "src": "assets/gallery/ember-range.jpg"
+                    },
+                    "style": {
+                      "height": "200px",
+                      "width": "100%"
+                    },
+                    "bindings": {
+                      "src": {
+                        "source": "gallery.current.file",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "name",
+                    "type": "heading",
+                    "props": {
+                      "level": 4,
+                      "text": "Ember range"
+                    },
+                    "bindings": {
+                      "text": {
+                        "source": "gallery.current.title",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "album-line",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px",
+                      "justify": "between"
+                    },
+                    "children": [
+                      {
+                        "id": "album-line-label",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Album"
+                        }
+                      },
+                      {
+                        "id": "album-line-value",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Mountains"
+                        },
+                        "bindings": {
+                          "text": {
+                            "source": "gallery.current.album",
+                            "mode": "oneWay"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "place-line",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px",
+                      "justify": "between"
+                    },
+                    "children": [
+                      {
+                        "id": "place-line-label",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Place"
+                        }
+                      },
+                      {
+                        "id": "place-line-value",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Red Hills"
+                        },
+                        "bindings": {
+                          "text": {
+                            "source": "gallery.current.place",
+                            "mode": "oneWay"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "taken-line",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px",
+                      "justify": "between"
+                    },
+                    "children": [
+                      {
+                        "id": "taken-line-label",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Taken"
+                        }
+                      },
+                      {
+                        "id": "taken-line-value",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "29 Aug 2026"
+                        },
+                        "bindings": {
+                          "text": {
+                            "source": "gallery.current.taken",
+                            "mode": "oneWay"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "actions",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "favourite",
+                        "type": "toggle",
+                        "props": {
+                          "icon": "star",
+                          "label": "Favourite",
+                          "size": "sm",
+                          "variant": "outline"
+                        },
+                        "bindings": {
+                          "checked": {
+                            "source": "gallery.favourite",
+                            "mode": "twoWay"
+                          }
+                        },
+                        "events": {
+                          "change": "gallery.favoured"
+                        }
+                      },
+                      {
+                        "id": "enlarge",
+                        "type": "button",
+                        "props": {
+                          "icon": "maximize",
+                          "label": "Enlarge",
+                          "size": "sm",
+                          "variant": "secondary"
+                        },
+                        "events": {
+                          "click": "gallery.enlarge"
+                        },
+                        "motion": {
+                          "tap": {
+                            "scale": 0.96
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "strip-label",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "size": "sm",
+                      "text": "More from this album"
+                    }
+                  },
+                  {
+                    "id": "strip",
+                    "type": "list",
+                    "props": {
+                      "rowKey": "id",
+                      "sampleRows": [
+                        {
+                          "file": "assets/gallery/first-light.jpg",
+                          "id": "first-light",
+                          "place": "The Long Ridge",
+                          "title": "First light"
+                        },
+                        {
+                          "file": "assets/gallery/high-pass.jpg",
+                          "id": "high-pass",
+                          "place": "Col of Winds",
+                          "title": "High pass"
+                        },
+                        {
+                          "file": "assets/gallery/green-valley.jpg",
+                          "id": "green-valley",
+                          "place": "Vale of Ash",
+                          "title": "Green valley"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "flex-grow": "1",
+                      "min-height": "0px"
+                    },
+                    "bindings": {
+                      "rows": {
+                        "source": "gallery.others",
+                        "mode": "oneWay"
+                      }
+                    },
+                    "events": {
+                      "click": "gallery.show"
+                    },
+                    "children": [
+                      {
+                        "id": "strip-row",
+                        "type": "row",
+                        "props": {
+                          "gap": "10px"
+                        },
+                        "children": [
+                          {
+                            "id": "strip-picture",
+                            "type": "image",
+                            "props": {
+                              "alt": "{row.title}",
+                              "fit": "cover",
+                              "rounded": true,
+                              "src": "{row.file}"
+                            },
+                            "style": {
+                              "height": "44px",
+                              "width": "64px"
+                            }
+                          },
+                          {
+                            "id": "strip-words",
+                            "type": "column",
+                            "props": {
+                              "gap": "2px"
+                            },
+                            "children": [
+                              {
+                                "id": "strip-title",
+                                "type": "text",
+                                "props": {
+                                  "size": "sm",
+                                  "text": "{row.title}",
+                                  "weight": "medium"
+                                }
+                              },
+                              {
+                                "id": "strip-place",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "sm",
+                                  "text": "{row.place}"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "viewer",
+            "type": "dialog",
+            "props": {
+              "description": "",
+              "size": "lg",
+              "title": "Picture"
+            },
+            "bindings": {
+              "open": {
+                "source": "gallery.enlarged",
+                "mode": "twoWay"
+              }
+            },
+            "children": [
+              {
+                "id": "large",
+                "type": "image",
+                "props": {
+                  "alt": "Ember range",
+                  "fit": "cover",
+                  "rounded": true,
+                  "src": "assets/gallery/ember-range.jpg"
+                },
+                "style": {
+                  "height": "500px",
+                  "width": "100%"
+                },
+                "bindings": {
+                  "src": {
+                    "source": "gallery.current.file",
+                    "mode": "oneWay"
+                  }
+                }
+              },
+              {
+                "id": "viewer-bar",
+                "type": "row",
+                "props": {
+                  "gap": "8px",
+                  "justify": "between"
+                },
+                "children": [
+                  {
+                    "id": "viewer-title",
+                    "type": "text",
+                    "props": {
+                      "text": "Ember range",
+                      "weight": "medium"
+                    },
+                    "bindings": {
+                      "text": {
+                        "source": "gallery.current.title",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "viewer-buttons",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "previous",
+                        "type": "iconbutton",
+                        "props": {
+                          "icon": "chevron-left",
+                          "title": "Previous",
+                          "variant": "outline"
+                        },
+                        "events": {
+                          "click": "gallery.previous"
+                        }
+                      },
+                      {
+                        "id": "next",
+                        "type": "iconbutton",
+                        "props": {
+                          "icon": "chevron-right",
+                          "title": "Next",
+                          "variant": "outline"
+                        },
+                        "events": {
+                          "click": "gallery.next"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

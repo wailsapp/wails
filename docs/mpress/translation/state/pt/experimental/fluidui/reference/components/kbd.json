@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "76cce232a8f56ee3bead",
+  "sourceFile": "experimental/fluidui/reference/components/kbd.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "pt",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "6af3ef6ba0a16ed4ddc4ee69436b2029ac0ed2cf60d054bcbcda3cd46eea4016",
+      "machineHash": "6af3ef6ba0a16ed4ddc4ee69436b2029ac0ed2cf60d054bcbcda3cd46eea4016",
+      "machineText": "Exemplo",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "60a561eb64668897b19a0060aef35600df94c21c04d4d2c219f4a8afb2f53fc6",
+      "machineHash": "60a561eb64668897b19a0060aef35600df94c21c04d4d2c219f4a8afb2f53fc6",
+      "machineText": "Este é o código que desenhou a imagem acima. Ele retorna um `Element`, que você pode inserir em qualquer lugar em que a árvore de uma janela aceite um.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "targetHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "machineHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "machineText": "NewKbd",
+      "status": "machine-translated",
+      "sourcePreview": "NewKbd",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "988ba664d2e342d17c68af32e3dc4b218d59f616a29cb1869bb9aa23c800d42d",
+      "targetHash": "4d71900d10c1b93fb3df3686726278ed5b8d07258d255d0516829eccb399f18f",
+      "machineHash": "4d71900d10c1b93fb3df3686726278ed5b8d07258d255d0516829eccb399f18f",
+      "machineText": "Para consultar esta API em um terminal, execute `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewKbd` com qualquer nome acima.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewKbd`, with a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    },
+    "fm-description": {
+      "sourceHash": "0ebf35b9e4c9f25467ee8d27f7af0a5f37eabd99762e8bb16e546458b52aa9a6",
+      "targetHash": "ef8134bf85cf767f9e5c603e9b9082d17a1ba9f7e5e0fdd73c44ed571a59d82a",
+      "machineHash": "ef8134bf85cf767f9e5c603e9b9082d17a1ba9f7e5e0fdd73c44ed571a59d82a",
+      "machineText": "Kbd desenha a superfície de uma tecla, permitindo que textos de ajuda e menus exibam um atalho como as teclas que uma pessoa pressiona. Use um Kbd para cada tecla.",
+      "status": "machine-translated",
+      "sourcePreview": "Kbd draws a key cap, so help text and menus can show a shortcut as the keys a person presses. Use on…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    },
+    "fm-title": {
+      "sourceHash": "0d2f7adba7f944b701a335cbc3546aa33d5ab9cffe47552d64f674e5922b6488",
+      "targetHash": "31034c1e22387f1076b8da17a97042b096536f7a8724f1c1e2dff5f6e9658da6",
+      "machineHash": "31034c1e22387f1076b8da17a97042b096536f7a8724f1c1e2dff5f6e9658da6",
+      "machineText": "Tecla do teclado",
+      "status": "machine-translated",
+      "sourcePreview": "Keyboard key",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "fb8a2bbc29d548f9a64ed30108fdf9afb21bb3d0f4828ba54b8cc6ae82c3163a",
+      "targetHash": "481b497f52aba71b4d9c5885f7e05be5f82bc98e74e7a825bd24faa7aaf65491",
+      "machineHash": "481b497f52aba71b4d9c5885f7e05be5f82bc98e74e7a825bd24faa7aaf65491",
+      "machineText": "Duas linhas de texto, cada uma seguida por superfícies de teclas: Salvar com Ctrl e S, e Paleta de comandos com as teclas Command, Shift e P",
+      "status": "machine-translated",
+      "sourcePreview": "Two lines of text each followed by key caps: Save with Ctrl and S, and Command palette with the comm…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "fb8a2bbc29d548f9a64ed30108fdf9afb21bb3d0f4828ba54b8cc6ae82c3163a",
+      "targetHash": "481b497f52aba71b4d9c5885f7e05be5f82bc98e74e7a825bd24faa7aaf65491",
+      "machineHash": "481b497f52aba71b4d9c5885f7e05be5f82bc98e74e7a825bd24faa7aaf65491",
+      "machineText": "Duas linhas de texto, cada uma seguida por superfícies de teclas: Salvar com Ctrl e S, e Paleta de comandos com as teclas Command, Shift e P",
+      "status": "machine-translated",
+      "sourcePreview": "Two lines of text each followed by key caps: Save with Ctrl and S, and Command palette with the comm…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:42Z"
+    }
+  }
+}

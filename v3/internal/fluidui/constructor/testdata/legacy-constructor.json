@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "name": "Legacy notes",
+  "config": {
+    "productName": "Legacy notes",
+    "companyName": "Example",
+    "productIdentifier": "com.example.legacynotes",
+    "version": "1.2.3",
+    "fileAssociations": [
+      ".txt"
+    ],
+    "urlSchemes": [
+      "notes"
+    ],
+    "platforms": [
+      "macos",
+      "linux"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "bundleExtra": [
+        1,
+        false,
+        "x"
+      ]
+    }
+  },
+  "database": {
+    "futureSchema": {
+      "revision": 9007199254740993
+    },
+    "tables": [
+      {
+        "id": "notes",
+        "label": "Notes",
+        "futureTable": [
+          1,
+          false,
+          "x"
+        ],
+        "columns": [
+          {
+            "name": "title",
+            "type": "text",
+            "required": true,
+            "unique": true,
+            "futureColumn": {
+              "opaque": true
+            }
+          },
+          {
+            "name": "done",
+            "type": "boolean"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "notes:new",
+      "description": "Start a note.",
+      "source": "declared"
+    },
+    {
+      "name": "notes:changed",
+      "dataType": "map[string]any",
+      "source": "declared"
+    }
+  ],
+  "futureProjectField": {
+    "revision": 9007199254740993,
+    "note": "kept \u003cas\u003e written \u0026 unchanged"
+  },
+  "menus": [
+    {
+      "id": "main",
+      "name": "Application menu",
+      "kind": "app",
+      "items": [
+        {
+          "id": "file",
+          "type": "submenu",
+          "label": "File",
+          "items": [
+            {
+              "id": "new",
+              "type": "item",
+              "label": "New note",
+              "accelerator": "CmdOrCtrl+N",
+              "event": "notes:new"
+            },
+            {
+              "id": "sep",
+              "type": "separator"
+            },
+            {
+              "id": "quit",
+              "type": "role",
+              "role": "quit",
+              "futureMenuField": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "name": "Save on click",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "node": "save",
+          "dom": "click"
+        }
+      },
+      "conditions": [
+        {
+          "type": "equals",
+          "left": "${event.kind}",
+          "right": "1e+06",
+          "futureCondition": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "a1",
+          "type": "service.call",
+          "params": {
+            "service": "Notes",
+            "method": "Save"
+          }
+        },
+        {
+          "id": "a2",
+          "type": "dialog.message",
+          "params": {
+            "kind": "question",
+            "message": "Share?"
+          },
+          "then": [
+            {
+              "id": "a3",
+              "type": "event.emit",
+              "params": {
+                "name": "notes:changed"
+              }
+            }
+          ],
+          "else": [
+            {
+              "id": "a4",
+              "type": "log",
+              "params": {
+                "message": "skipped"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Kept although nothing generates from it.",
+      "futureRuleField": {
+        "nested": [
+          1,
+          2.50,
+          3e2
+        ]
+      }
+    },
+    {
+      "id": "r2",
+      "name": "Menu new",
+      "enabled": false,
+      "trigger": {
+        "type": "menu",
+        "params": {
+          "item": "new"
+        }
+      },
+      "actions": []
+    }
+  ],
+  "services": [
+    {
+      "id": "Notes",
+      "name": "Notes",
+      "methods": [
+        {
+          "name": "Save"
+        }
+      ],
+      "body": "return query()"
+    }
+  ],
+  "theme": {
+    "mode": "auto",
+    "accent": "#3b82f6",
+    "font": "system",
+    "radius": 10,
+    "density": "comfortable"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Notes",
+      "title": "Legacy notes",
+      "width": 900,
+      "height": 620,
+      "kind": "main",
+      "resizable": true,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "children": [
+          {
+            "id": "title",
+            "type": "text",
+            "props": {
+              "text": "Notes"
+            }
+          },
+          {
+            "id": "save",
+            "type": "button",
+            "props": {
+              "label": "Save"
+            }
+          },
+          {
+            "id": "rows",
+            "type": "table",
+            "props": {
+              "source": "notes"
+            },
+            "futureNodeField": {
+              "opaque": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

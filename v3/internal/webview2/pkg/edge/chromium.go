@@ -80,18 +80,20 @@ type Chromium struct {
 	compositionHost        *compositionHost
 
 	// Settings
-	Debug                         bool
-	DataPath                      string
-	BrowserPath                   string
-	AdditionalBrowserArgs         []string
-	NonClientRegionSupportEnabled bool
-	CompositionControllerEnabled  bool
+	Debug                                  bool
+	DataPath                               string
+	BrowserPath                            string
+	AdditionalBrowserArgs                  []string
+	AllowSingleSignOnUsingOSPrimaryAccount bool
+	NonClientRegionSupportEnabled          bool
+	CompositionControllerEnabled           bool
 
 	// permissions
 	permissions      map[CoreWebView2PermissionKind]CoreWebView2PermissionState
 	globalPermission *CoreWebView2PermissionState
 
 	// Callbacks
+	NavigationPolicy                         func(string) bool
 	MessageCallback                          func(message string, sender *ICoreWebView2, args *ICoreWebView2WebMessageReceivedEventArgs)
 	MessageWithAdditionalObjectsCallback     func(message string, sender *ICoreWebView2, args *ICoreWebView2WebMessageReceivedEventArgs)
 	WebResourceRequestedCallback             func(request *ICoreWebView2WebResourceRequest, args *ICoreWebView2WebResourceRequestedEventArgs)
@@ -228,6 +230,12 @@ func (e *Chromium) Embed(hwnd uintptr) bool {
 	return true
 }
 
+// Fatal reports err and exits, as Embed does. It is for callers that use
+// EmbedWithError because only some of its failures are fatal to them.
+func (e *Chromium) Fatal(err error) {
+	e.errorCallback(err)
+}
+
 // EmbedWithError creates a controller without terminating the process on failure.
 // Use a fresh Chromium on the UI thread; a failed instance cannot be reused.
 func (e *Chromium) EmbedWithError(hwnd uintptr) (err error) {
@@ -261,7 +269,7 @@ func (e *Chromium) EmbedWithError(hwnd uintptr) (err error) {
 		return fmt.Errorf("error getting Webview2 runtime version: %w", err)
 	}
 	browserArgs := strings.Join(e.AdditionalBrowserArgs, " ")
-	if err := createCoreWebView2EnvironmentWithOptions(e.BrowserPath, dataPath, e.envCompleted, browserArgs); err != nil {
+	if err := createCoreWebView2EnvironmentWithOptions(e.BrowserPath, dataPath, e.envCompleted, browserArgs, e.AllowSingleSignOnUsingOSPrimaryAccount); err != nil {
 		return fmt.Errorf("error calling Webview2Loader: %w", err)
 	}
 
@@ -984,7 +992,10 @@ func boolToInt(input bool) int {
 	return 0
 }
 
-func (e *Chromium) NavigationStarting(sender *ICoreWebView2, _ *IUnknown) uintptr {
+func (e *Chromium) NavigationStarting(sender *ICoreWebView2, args *IUnknown) uintptr {
+	if !e.shuttingDown && !e.allowEmbeddedNavigation(args) {
+		return 0
+	}
 	if !e.shuttingDown && e.NavigationStartingCallback != nil {
 		e.NavigationStartingCallback(sender)
 	}

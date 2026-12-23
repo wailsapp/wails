@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | Varian TUI yang lebih baru dari `doctor`. |
 | `wails3 version` | Cetak versi CLI. |
 | `wails3 releasenotes` | Cetak catatan rilis terbaru. |
-| `wails3 docs` | Buka situs dokumentasi di peramban Anda. |
+| `wails3 docs` | Buka situs web dokumentasi di browser Anda. |
 | `wails3 sponsor` | Buka halaman sponsor. |
 
 ## Pembuatan
@@ -54,7 +54,17 @@ wails3 <command> --help
 
 ## Pembaruan
 
-`wails3 update <subcommand>`:
+`wails3 update` memperbarui CLI yang sedang berjalan secara langsung. Perintah ini mempertahankan instalasi stabil pada rilis stabil dan instalasi prarilis/dev pada kanal nightly. Go toolchain dan akses tulis ke direktori instalasi diperlukan.
+
+| Perintah | Deskripsi |
+| --- | --- |
+| `update` | Instal versi terbaru pada kanal stabil/nightly saat ini. |
+| `update -nightly` | Beralih ke versi nightly terbaru. |
+| `update -stable` | Beralih ke versi stabil terbaru. |
+
+Opsi peralihan kanal tidak dapat digunakan secara bersamaan. Beralih kanal dapat menginstal versi yang lebih rendah. Jika kanal yang diminta tidak memiliki rilis, perintah akan melaporkan kesalahan. Proses pembaruan mengikuti symlink, mempertahankan izin eksekusi, dan hanya mengganti berkas biner setelah build berhasil. Di Windows, image yang sedang berjalan diganti namanya dan disisihkan selama proses penggantian; cadangan mungkin tetap ada hingga pembaruan berikutnya dapat menghapusnya.
+
+Subperintah pembaruan tambahan:
 
 | Subperintah | Deskripsi |
 | --- | --- |

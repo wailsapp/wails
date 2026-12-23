@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict'
+
+export async function checkTooltipInteractions(page, url, cases, results) {
+  await page.setViewportSize({width:320, height:300})
+  for (const fixture of cases) {
+    await page.goto(url+'&case='+encodeURIComponent(fixture.name))
+    await page.locator('[data-id="first"]').waitFor()
+    const popup = page.locator('[data-id="first-popup"]')
+    for (const [index, step] of fixture.steps.entries()) {
+      await page.mouse.move(step.x, step.y)
+      if (index === 0) await popup.waitFor()
+      // Let pointer-grace React effects and portal removal settle.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      const open = await popup.count() > 0
+      results.push({name:fixture.name, step:index, open})
+      assert.equal(open, step.open, `${fixture.name} pointer step ${index}`)
+      if (index === 4) {
+        await page.mouse.click(step.x, step.y)
+        assert.equal(await popup.count(), 1, 'clicking tooltip text retains it')
+        assert.equal(await page.locator('[data-id="clicks"]').textContent(), '0', 'tooltip prevents click-through')
+      }
+    }
+  }
+  await page.goto(url+'&case=top&disable-hover=1')
+  await page.locator('[data-id="first"]').hover()
+  const popup = page.locator('[data-id="first-popup"]')
+  await popup.waitFor()
+  await page.mouse.move(160,125)
+  await popup.waitFor({state:'hidden'})
+  results.push({name:'disable-hover', open:false})
+
+  await page.goto(url+'&case=top&dialog=1')
+  await page.locator('[data-id="first"]').focus()
+  await popup.waitFor()
+  await page.keyboard.press('Escape')
+  await popup.waitFor({state:'hidden'})
+  assert.equal(await page.locator('[data-id="dialog"]').count(),1,'first Escape retains the parent dialog')
+  await page.keyboard.press('Escape')
+  await page.locator('[data-id="dialog"]').waitFor({state:'hidden'})
+  results.push({name:'nested-dialog-escape', passed:true})
+
+  await page.clock.install({time: new Date('2026-01-01T00:00:00Z')})
+  await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'))
+  await page.goto(url+'&case=top&timing=1&delay=200')
+  const first = page.locator('[data-id="first"]')
+  await first.waitFor()
+  await page.mouse.move(160,145)
+  await page.clock.runFor(199)
+  assert.equal(await popup.count(),0,'opening delay has not elapsed')
+  await page.clock.runFor(1)
+  assert.equal(await popup.count(),1,'opening delay elapsed')
+  await page.mouse.move(290,200)
+  await page.clock.runFor(1)
+  await page.mouse.move(295,205)
+  await page.clock.runFor(1)
+  await page.mouse.move(250,245)
+  await page.clock.runFor(1)
+  assert.equal(await page.locator('[data-id="second-popup"]').count(),1,'shared provider skips next opening delay')
+  await page.mouse.move(60,280)
+  await page.clock.runFor(1)
+  await page.mouse.move(55,285)
+  await page.clock.runFor(1)
+  assert.equal(await page.locator('[data-id="second-popup"]').count(),0,'pointer departure closes the second tooltip')
+  await page.clock.runFor(301)
+  await page.mouse.move(160,145)
+  await page.clock.runFor(199)
+  assert.equal(await popup.count(),0,'skip-delay interval expired')
+  await page.clock.runFor(1)
+  assert.equal(await popup.count(),1,'normal delay restored')
+  await page.keyboard.press('Escape')
+  await page.clock.runFor(1)
+  assert.equal(await popup.count(),0,'Escape dismisses tooltip')
+  await first.focus()
+  await page.clock.runFor(1)
+  assert.equal(await popup.count(),1,'keyboard focus opens immediately')
+  results.push({name:'delay-skip-expiry-focus', passed:true})
+  await page.clock.resume()
+}

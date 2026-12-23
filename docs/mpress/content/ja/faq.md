@@ -18,7 +18,7 @@ Wails は、Go と Web 技術を使用してデスクトップアプリケーシ
 | Windows | AMD64 および ARM64。[WebView2 ランタイム](https://developer.microsoft.com/microsoft-edge/webview2/)を使用します。 |
 | macOS | Intel では 10.15 以降（アプリケーションのターゲットは 10.13 以降に設定可能）、Apple Silicon では 11.0 以降。ユニバーサルバイナリもサポートしています。 |
 | Linux | AMD64 および ARM64。デフォルトのスタックは GTK4 と WebKitGTK 6.0 です（Ubuntu 24.04 以降、Debian 13 以降、Fedora 40 以降、および同等のディストリビューション）。Ubuntu 22.04、Debian 12、RHEL 9 など、WebKit2GTK 4.1 のみを提供するディストリビューションは、レガシーの `-tags gtk3` ビルド（v3.1 まで提供）でサポートされます。WebKit2GTK 4.0 のみを提供するディストリビューションはサポートされません。[Linux ビルドガイド](/guides/build/linux/)を参照してください。 |
-| iOS および Android | 試験的サポートです。[モバイルガイド](/guides/mobile/)を参照してください。 |
+| iOS および Android | v3.2.0 以降でサポートされています。[モバイルガイド](/guides/mobile/)を参照してください。 |
 
 [サーバービルド](/guides/server-build/)を使用して、アプリケーションを通常の Web アプリとして配信することもできます。
 
@@ -34,7 +34,7 @@ Wails は、Go と Web 技術を使用してデスクトップアプリケーシ
 
 ### Wails v3 は本番環境で使用できますか？
 
-Wails v3.0.0 は、Windows、macOS、Linux 向けデスクトップアプリケーションの安定版リリースです。Android と iOS のサポートは引き続き試験的であり、安定版デスクトップの互換性保証の対象外です。[プロジェクトステータスページ](/status/)を参照してください。
+Wails v3.0.0 は、Windows、macOS、Linux 向けデスクトップアプリケーションの安定版です。Android と iOS は v3.2.0 以降でサポートされています。[プロジェクトのステータスページ](/status/)を参照してください。
 
 ## 開発
 
@@ -187,7 +187,7 @@ wails3 doctor
 
 1. `go mod tidy`
 2. `cd frontend && npm install`（`node_modules` がないことが最も一般的な原因です）
-3. CLI を更新します：`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. CLI を更新します：`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. Linux では、GTK/WebKit パッケージが不足していないか `wails3 doctor` で確認してください
 
 ### バインディングが見つからない、または古い

@@ -1,0 +1,255 @@
+[
+  {
+    "name": "ltr-week-0",
+    "direction": "ltr",
+    "weekStartsOn": 0,
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "disabled": [],
+    "keys": [
+      {
+        "key": "ArrowLeft",
+        "shift": false,
+        "want": "2026-10-14"
+      },
+      {
+        "key": "ArrowRight",
+        "shift": false,
+        "want": "2026-10-15"
+      },
+      {
+        "key": "ArrowDown",
+        "shift": false,
+        "want": "2026-10-22"
+      },
+      {
+        "key": "ArrowUp",
+        "shift": false,
+        "want": "2026-10-15"
+      },
+      {
+        "key": "Home",
+        "shift": false,
+        "want": "2026-10-11"
+      },
+      {
+        "key": "End",
+        "shift": false,
+        "want": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "name": "ltr-week-1",
+    "direction": "ltr",
+    "weekStartsOn": 1,
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "disabled": [],
+    "keys": [
+      {
+        "key": "ArrowLeft",
+        "shift": false,
+        "want": "2026-10-14"
+      },
+      {
+        "key": "ArrowRight",
+        "shift": false,
+        "want": "2026-10-15"
+      },
+      {
+        "key": "ArrowDown",
+        "shift": false,
+        "want": "2026-10-22"
+      },
+      {
+        "key": "ArrowUp",
+        "shift": false,
+        "want": "2026-10-15"
+      },
+      {
+        "key": "Home",
+        "shift": false,
+        "want": "2026-10-12"
+      },
+      {
+        "key": "End",
+        "shift": false,
+        "want": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "name": "rtl-week-0",
+    "direction": "rtl",
+    "weekStartsOn": 0,
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "disabled": [],
+    "keys": [
+      {
+        "key": "ArrowLeft",
+        "shift": false,
+        "want": "2026-10-16"
+      },
+      {
+        "key": "ArrowRight",
+        "shift": false,
+        "want": "2026-10-15"
+      },
+      {
+        "key": "ArrowDown",
+        "shift": false,
+        "want": "2026-10-22"
+      },
+      {
+        "key": "ArrowUp",
+        "shift": false,
+        "want": "2026-10-15"
+      },
+      {
+        "key": "Home",
+        "shift": false,
+        "want": "2026-10-11"
+      },
+      {
+        "key": "End",
+        "shift": false,
+        "want": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "name": "rtl-week-1",
+    "direction": "rtl",
+    "weekStartsOn": 1,
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "disabled": [],
+    "keys": [
+      {
+        "key": "ArrowLeft",
+        "shift": false,
+        "want": "2026-10-16"
+      },
+      {
+        "key": "ArrowRight",
+        "shift": false,
+        "want": "2026-10-15"
+      },
+      {
+        "key": "ArrowDown",
+        "shift": false,
+        "want": "2026-10-22"
+      },
+      {
+        "key": "ArrowUp",
+        "shift": false,
+        "want": "2026-10-15"
+      },
+      {
+        "key": "Home",
+        "shift": false,
+        "want": "2026-10-12"
+      },
+      {
+        "key": "End",
+        "shift": false,
+        "want": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "name": "rtl-disabled-boundary",
+    "direction": "rtl",
+    "weekStartsOn": 1,
+    "month": "2026-10-01",
+    "selected": "2026-10-30",
+    "disabled": [
+      "2026-10-31",
+      "2026-11-01"
+    ],
+    "keys": [
+      {
+        "key": "ArrowLeft",
+        "shift": false,
+        "want": "2026-11-02"
+      },
+      {
+        "key": "ArrowRight",
+        "shift": false,
+        "want": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "name": "rtl-shift-leap",
+    "direction": "rtl",
+    "weekStartsOn": 1,
+    "month": "2024-01-01",
+    "selected": "2024-01-31",
+    "disabled": [],
+    "keys": [
+      {
+        "key": "ArrowLeft",
+        "shift": true,
+        "want": "2024-02-29"
+      },
+      {
+        "key": "ArrowDown",
+        "shift": true,
+        "want": "2025-02-28"
+      },
+      {
+        "key": "ArrowUp",
+        "shift": true,
+        "want": "2024-02-28"
+      },
+      {
+        "key": "ArrowRight",
+        "shift": true,
+        "want": "2024-01-28"
+      },
+      {
+        "key": "PageDown",
+        "shift": false,
+        "want": "2024-02-28"
+      },
+      {
+        "key": "PageUp",
+        "shift": true,
+        "want": "2023-02-28"
+      }
+    ]
+  },
+  {
+    "name": "ltr-shift-leap",
+    "direction": "ltr",
+    "weekStartsOn": 0,
+    "month": "2024-01-01",
+    "selected": "2024-01-31",
+    "disabled": [],
+    "keys": [
+      {
+        "key": "ArrowRight",
+        "shift": true,
+        "want": "2024-02-29"
+      },
+      {
+        "key": "ArrowDown",
+        "shift": true,
+        "want": "2025-02-28"
+      },
+      {
+        "key": "ArrowUp",
+        "shift": true,
+        "want": "2024-02-28"
+      },
+      {
+        "key": "ArrowLeft",
+        "shift": true,
+        "want": "2024-01-28"
+      }
+    ]
+  }
+]

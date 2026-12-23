@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "c9f6632b6ac02c805aa7",
+  "sourceFile": "experimental/constructor/views.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "a0001-alt-01": {
+      "sourceHash": "3a9efa62c2a1f9c91974f8676855835c2b4128433dd48e8e0d162520fcf751e2",
+      "targetHash": "c80773070b07786a1b153c539fdef95e26406fdb8a48e9cae1680668fad543a8",
+      "machineHash": "c80773070b07786a1b153c539fdef95e26406fdb8a48e9cae1680668fad543a8",
+      "machineText": "在 Constructor 的“代码”阶段打开 preferences.view.json：视图的 JSON 显示在项目文件旁边",
+      "status": "machine-translated",
+      "sourcePreview": "preferences.view.json open in Constructor's Code stage: the view's JSON, with the project's files be…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0001-text-01": {
+      "sourceHash": "91145d93b1d2b98b1751c2a4901483b324c14dc9f4a689b39da7f09303d83d50",
+      "targetHash": "7ab7ad8c16016681079e3bff89bd130a0567874dc4773efd36fe23cf2b578e38",
+      "machineHash": "7ab7ad8c16016681079e3bff89bd130a0567874dc4773efd36fe23cf2b578e38",
+      "machineText": "视图是描述界面的纯文本文件。它会编译为与 Go 代码相同的部件；保存后，正在运行的应用程序无需编译便会重新绘制视图。本节使用你通过 Constructor 创建的项目。",
+      "status": "machine-translated",
+      "sourcePreview": "A view is a plain file that describes a screen. It compiles to the same widgets as your Go, and the …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0002-heading-01": {
+      "sourceHash": "4ba0797e80a7cf918bd2b51d3fb4f27f60fb52781933b0dd1e2683c0dc853a53",
+      "targetHash": "bd3ceb53b5adde55575a858796386a5032356d57a762d97a484dc7ee0fac25b4",
+      "machineHash": "bd3ceb53b5adde55575a858796386a5032356d57a762d97a484dc7ee0fac25b4",
+      "machineText": "项目中的文件",
+      "status": "machine-translated",
+      "sourcePreview": "The files in a project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0003-text-01": {
+      "sourceHash": "96bac971c87402619ab6aa55ccb82bd97e49f42a043930b648c4eef4a0c2b931",
+      "targetHash": "77f9497cc9010ccfc757334d607ba261282a74518d3cf7cf332af92e7d8498fc",
+      "machineHash": "77f9497cc9010ccfc757334d607ba261282a74518d3cf7cf332af92e7d8498fc",
+      "machineText": "浏览一下这个项目。你将使用以下文件：",
+      "status": "machine-translated",
+      "sourcePreview": "Have a look around the project. These are the files you will work with:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0004-cell-01": {
+      "sourceHash": "50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e",
+      "targetHash": "39932f24fe11a6baf55145a8ea05e1abd8f773d4a98a0785ca27183f2ececedb",
+      "machineHash": "39932f24fe11a6baf55145a8ea05e1abd8f773d4a98a0785ca27183f2ececedb",
+      "machineText": "文件",
+      "status": "machine-translated",
+      "sourcePreview": "File",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0005-cell-01": {
+      "sourceHash": "1f36becc3aa7c8a8893bc0688d52b8bef91dae5528528706003bc4f45e409f96",
+      "targetHash": "05b36669c4ad9a73e6a79e10ae97bdec1a313ea498fcac491e3c0fd3a1c1ab13",
+      "machineHash": "05b36669c4ad9a73e6a79e10ae97bdec1a313ea498fcac491e3c0fd3a1c1ab13",
+      "machineText": "用途",
+      "status": "machine-translated",
+      "sourcePreview": "What it is",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0006-cell-01": {
+      "sourceHash": "c63c94799cb13e3ff1c988ab479a712f663cd8b8ea6d071b0d67978fe0983223",
+      "targetHash": "c63c94799cb13e3ff1c988ab479a712f663cd8b8ea6d071b0d67978fe0983223",
+      "status": "protected",
+      "sourcePreview": "`views/preferences.view.json`"
+    },
+    "b0007-cell-01": {
+      "sourceHash": "8a92b2601fb0c3adbcfff3279211f9004a0b62010b822d589da71d3eaf4b89ac",
+      "targetHash": "ab247524a979205bd00e6fd0c40a26730bc35b2e1fee3706196f895047432003",
+      "machineHash": "ab247524a979205bd00e6fd0c40a26730bc35b2e1fee3706196f895047432003",
+      "machineText": "用户界面",
+      "status": "machine-translated",
+      "sourcePreview": "The interface",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0008-cell-01": {
+      "sourceHash": "a8a66fcfdd98371adf409d2f325c1e9dfd42d2730399168acd6b3a704e9f55eb",
+      "targetHash": "a8a66fcfdd98371adf409d2f325c1e9dfd42d2730399168acd6b3a704e9f55eb",
+      "status": "protected",
+      "sourcePreview": "`views/preferences.go`"
+    },
+    "b0009-cell-01": {
+      "sourceHash": "288d8f2f42e65862dbf45bb1b15a03b096f2b3a82ab047df696b8991e99627be",
+      "targetHash": "7de3d84d2fdcf71cf44941953fb98f2a5d5e40616e0ac45c4437c8a86cbfdc5f",
+      "machineHash": "7de3d84d2fdcf71cf44941953fb98f2a5d5e40616e0ac45c4437c8a86cbfdc5f",
+      "machineText": "界面背后的状态和操作",
+      "status": "machine-translated",
+      "sourcePreview": "The state and actions behind it",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "targetHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "status": "protected",
+      "sourcePreview": "`main.go`"
+    },
+    "b0011-cell-01": {
+      "sourceHash": "276d63bf4a7b7a727c03e4f321f6d3a9ac84b884399d594f65af106d78f9f66b",
+      "targetHash": "197d42ccc0ee7a9c47651a98b6ddb461605b9d9004811d6e7494ae1cc78401a1",
+      "machineHash": "197d42ccc0ee7a9c47651a98b6ddb461605b9d9004811d6e7494ae1cc78401a1",
+      "machineText": "启动应用程序并打开窗口",
+      "status": "machine-translated",
+      "sourcePreview": "Starts the application and opens the window",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "targetHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "status": "protected",
+      "sourcePreview": "`AGENTS.md`"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "8fbc4a04607c7b40ee5f593604cae8685c4cccfd59e6782b867162529203ba2f",
+      "targetHash": "f277188dd79c5f0da471c8948c42d3e16ae8ecaff7233843d5e5b56e17349fc9",
+      "machineHash": "f277188dd79c5f0da471c8948c42d3e16ae8ecaff7233843d5e5b56e17349fc9",
+      "machineText": "供项目 AI 智能体使用的说明",
+      "status": "machine-translated",
+      "sourcePreview": "Instructions for AI agents working on the project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0014-text-01": {
+      "sourceHash": "eb6afdba4deea9b52fd4466e03611ec86bc338787537c2a3f4a361b821c98285",
+      "targetHash": "83bb8f44f1586a5fabdbe6182d29a9976668e687d21e982469f9ba780f585454",
+      "machineHash": "83bb8f44f1586a5fabdbe6182d29a9976668e687d21e982469f9ba780f585454",
+      "machineText": "`views/`中的其他所有内容都是生成的。",
+      "status": "machine-translated",
+      "sourcePreview": "Everything else in `views/` is generated.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0015-heading-01": {
+      "sourceHash": "f79d106a72f264b48ead21a58f38071528436212a5ad241f17aa3b943c9486d6",
+      "targetHash": "e0c2daec6b179bcdb17cdbf408f29268b3507f8fc87f891c3e866c7843d3daec",
+      "machineHash": "e0c2daec6b179bcdb17cdbf408f29268b3507f8fc87f891c3e866c7843d3daec",
+      "machineText": "在运行时更改",
+      "status": "machine-translated",
+      "sourcePreview": "Change it while it runs",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0016-text-01": {
+      "sourceHash": "31a5a0c2af46380530db67e01cdb5978e810d714ee954bf628a87fcd9694ec7e",
+      "targetHash": "62420bc18f8969be8f43245d450e20752dec5417a171e7ed6905963b80b568de",
+      "machineHash": "62420bc18f8969be8f43245d450e20752dec5417a171e7ed6905963b80b568de",
+      "machineText": "让应用程序保持运行。在编辑器中打开`views/preferences.view.json`，找到标题并修改其文本：",
+      "status": "machine-translated",
+      "sourcePreview": "Leave the application running. Open `views/preferences.view.json` in your editor, find the heading a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0017-text-01": {
+      "sourceHash": "a072a3342e8d46784ec100500cb16529d30a4f447e706d0aab093ddf07a893e0",
+      "targetHash": "4959121024270dfcd88b610554837b6fb683dce8e8aed7ec8acea751fafc8366",
+      "machineHash": "4959121024270dfcd88b610554837b6fb683dce8e8aed7ec8acea751fafc8366",
+      "machineText": "保存。窗口会立即更新，无需编译；你在表单中输入的内容仍会保留，因为状态存储在 Go 中，只重新绘制了视图。更改 Go 代码会重启应用程序，而应用程序原先保存的大部分内容都会恢复，具体请参阅[在重新构建后保留状态](/experimental/fluidui/rebuild-state/)。",
+      "status": "machine-translated",
+      "sourcePreview": "Save. The window updates straight away, with no compile, and what you typed into the form stays ther…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0018-heading-01": {
+      "sourceHash": "104ee10b8c620dd1ffab3b2af7bc99c370fa86543c91fd769a99ddc1a10bc1d5",
+      "targetHash": "c0f99ac1b5a7d245508b4cb11be85cf33751d5bee1f15bb6f32f42069f6c60c0",
+      "machineHash": "c0f99ac1b5a7d245508b4cb11be85cf33751d5bee1f15bb6f32f42069f6c60c0",
+      "machineText": "制造一个错误",
+      "status": "machine-translated",
+      "sourcePreview": "Make a mistake",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0019-text-01": {
+      "sourceHash": "f77adeb83b6657a772ae8f4f5f5016621da614bbc96ab9ed0fd21809f2cec17a",
+      "targetHash": "12eb07c391e953dd4f5b3702039cc5e43f3e517068a6c2708edaaf9d20813164",
+      "machineHash": "12eb07c391e953dd4f5b3702039cc5e43f3e517068a6c2708edaaf9d20813164",
+      "machineText": "现在制造一个错误：将`\"heading\"`更改为`\"headng\"`并保存。窗口会保留上一个正常版本，并显示出错原因。修复错误后再次保存。",
+      "status": "machine-translated",
+      "sourcePreview": "Now make a mistake: change `\"heading\"` to `\"headng\"` and save. The window keeps the last good versio…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "b0020-text-01": {
+      "sourceHash": "a0d7468fb585f61ea12e6ff37d04248c4744c02c8180c2b2c256f25ded48e745",
+      "targetHash": "3a60f5ebdde4460a21697becee9f37963a5afe034926e59e6020174cb653017c",
+      "machineHash": "3a60f5ebdde4460a21697becee9f37963a5afe034926e59e6020174cb653017c",
+      "machineText": "下一步：[将视图连接到 Go](/experimental/constructor/go/)。",
+      "status": "machine-translated",
+      "sourcePreview": "Next: [Connect views to Go](/experimental/constructor/go/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "fm-description": {
+      "sourceHash": "94e7e27fa9a42145cbb9cdb4ed0ea2f500e68e987f292d033190aa470a5c26d0",
+      "targetHash": "a3e4d6dae05f18e718ede2e198f16bbae373cbd92b9e4c3dfecfe7a4b64fe978",
+      "machineHash": "a3e4d6dae05f18e718ede2e198f16bbae373cbd92b9e4c3dfecfe7a4b64fe978",
+      "machineText": "视图是用纯 JSON 文件描述的界面，由与 Go 中的 FluidUI 相同的部件构成，并且可以在应用程序运行时更改。",
+      "status": "machine-translated",
+      "sourcePreview": "Views are screens described in plain JSON files, made of the same widgets as FluidUI in Go, and chan…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    },
+    "fm-title": {
+      "sourceHash": "d0984c675df9b32305f7832c830f3a9b3de0abdb32c2af05835d20103faf3605",
+      "targetHash": "97873847b757f427ec64aebabd0c0f2005de4472d3c54a532b6fefc6e563cfae",
+      "machineHash": "97873847b757f427ec64aebabd0c0f2005de4472d3c54a532b6fefc6e563cfae",
+      "machineText": "查看文件",
+      "status": "machine-translated",
+      "sourcePreview": "View files",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:37:53Z"
+    }
+  }
+}

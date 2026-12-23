@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "name": "List and detail",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "List and detail",
+      "title": "List and detail",
+      "width": 860,
+      "height": 560,
+      "root": {
+        "id": "split",
+        "type": "page",
+        "props": {
+          "gap": "0px",
+          "padding": "0px",
+          "scroll": false
+        },
+        "style": {
+          "flex-direction": "row"
+        },
+        "children": [
+          {
+            "id": "list-pane",
+            "type": "sidebar",
+            "props": {
+              "gap": "4px",
+              "padding": "12px",
+              "width": "290px"
+            },
+            "children": [
+              {
+                "id": "list-title",
+                "type": "text",
+                "props": {
+                  "text": "Contacts",
+                  "weight": "semibold"
+                }
+              },
+              {
+                "id": "row0",
+                "type": "button",
+                "props": {
+                  "label": "Ada Lovelace",
+                  "variant": "secondary"
+                }
+              },
+              {
+                "id": "row1",
+                "type": "button",
+                "props": {
+                  "label": "Grace Hopper",
+                  "variant": "ghost"
+                }
+              },
+              {
+                "id": "row2",
+                "type": "button",
+                "props": {
+                  "label": "Alan Turing",
+                  "variant": "ghost"
+                }
+              },
+              {
+                "id": "row3",
+                "type": "button",
+                "props": {
+                  "label": "Katherine Johnson",
+                  "variant": "ghost"
+                }
+              },
+              {
+                "id": "row4",
+                "type": "button",
+                "props": {
+                  "label": "Edsger Dijkstra",
+                  "variant": "ghost"
+                }
+              }
+            ]
+          },
+          {
+            "id": "detail-pane",
+            "type": "column",
+            "props": {
+              "gap": "8px",
+              "padding": "24px"
+            },
+            "style": {
+              "flex-basis": "0px",
+              "flex-grow": "1",
+              "min-width": "0px"
+            },
+            "children": [
+              {
+                "id": "name",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Ada Lovelace"
+                }
+              },
+              {
+                "id": "role",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "text": "Analyst"
+                }
+              },
+              {
+                "id": "rule",
+                "type": "divider"
+              },
+              {
+                "id": "email",
+                "type": "row",
+                "props": {
+                  "gap": "24px"
+                },
+                "children": [
+                  {
+                    "id": "email-label",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "Email"
+                    }
+                  },
+                  {
+                    "id": "email-value",
+                    "type": "text",
+                    "props": {
+                      "text": "ada@example.com"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "phone",
+                "type": "row",
+                "props": {
+                  "gap": "24px"
+                },
+                "children": [
+                  {
+                    "id": "phone-label",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "Phone"
+                    }
+                  },
+                  {
+                    "id": "phone-value",
+                    "type": "text",
+                    "props": {
+                      "text": "+44 20 7946 0001"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
