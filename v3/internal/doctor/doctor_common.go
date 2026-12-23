@@ -17,29 +17,25 @@ const notNeededNative = "[Not needed for this native project] "
 
 // checkCommonDependencies records shared dependencies without clearing earlier failures.
 func checkCommonDependencies(result map[string]string, ok *bool, native bool) {
-	// Check for npm
-	npmVersion := []byte("Not Installed. Requires npm >= 7.0.0")
-	npmVersion, err := exec.Command("npm", "-v").Output()
-	if err != nil {
-		if native {
-			npmVersion = []byte(notNeededNative + "not installed. Only web frontends use npm")
-		} else {
+	// npm is looked for as a command, wherever it was installed from. When it is
+	// missing, a row the package manager check left is kept: it says how to install it.
+	output, err := exec.Command("npm", "-v").Output()
+	switch {
+	case err != nil && native:
+		result["npm"] = notNeededNative + "not installed. Only web frontends use npm"
+	case err != nil:
+		*ok = false
+		if result["npm"] == "" {
+			result["npm"] = "not installed. Requires npm >= 7.0.0"
+		}
+	default:
+		npmVersion := string(bytes.TrimSpace(output))
+		if major, _ := strconv.Atoi(strings.Split(npmVersion, ".")[0]); major < 7 {
 			*ok = false
+			npmVersion += ". Installed, but requires npm >= 7.0.0"
 		}
-	} else {
-		npmVersion = bytes.TrimSpace(npmVersion)
-		// Check that it's at least version 7 by converting first byte to int and checking if it's >= 7
-		// Parse the semver string
-		semver := strings.Split(string(npmVersion), ".")
-		if len(semver) > 0 {
-			major, _ := strconv.Atoi(semver[0])
-			if major < 7 {
-				*ok = false
-				npmVersion = append(npmVersion, []byte(". Installed, but requires npm >= 7.0.0")...)
-			}
-		}
+		result["npm"] = npmVersion
 	}
-	result["npm"] = string(npmVersion)
 
 	// Check for Docker (optional - used for macOS cross-compilation from Linux)
 	checkDocker(result)

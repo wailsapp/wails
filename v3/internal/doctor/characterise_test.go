@@ -170,6 +170,44 @@ func TestModernNpmKeepsMissingDependencies(t *testing.T) {
 	}
 }
 
+// aptAllButNpm is an apt that has every package but npm.
+const aptAllButNpm = `case "$3" in
+npm) ;;
+*) echo "$3/stable 1.0 amd64 [installed]";;
+esac`
+
+// npm that runs counts, wherever it came from: here the package manager does not
+// have it, as with nvm, Volta, Homebrew or a Node.js download (#6779).
+func TestNpmOnPathCountsWithoutThePackage(t *testing.T) {
+	sandbox(t, usernssandbox.Result{})
+	bin := newPath(t)
+	stub(t, bin, "apt", aptAllButNpm)
+	stub(t, bin, "npm", "echo 10.0.0")
+	result, ok := map[string]string{}, true
+	checkPlatformDependencies(result, &ok, false)
+	if !ok {
+		t.Errorf("not ready:\n%s", dumpMap(result, ""))
+	}
+	if result["npm"] != "10.0.0" {
+		t.Errorf("npm = %q", result["npm"])
+	}
+}
+
+// Without npm, its row still says why the system is not ready, and how to fix it.
+func TestMissingNpmKeepsTheInstallCommand(t *testing.T) {
+	sandbox(t, usernssandbox.Result{})
+	bin := newPath(t)
+	stub(t, bin, "apt", aptAllButNpm)
+	result, ok := map[string]string{}, true
+	checkPlatformDependencies(result, &ok, false)
+	if ok {
+		t.Error("ready without npm")
+	}
+	if want := "not installed. Install with: sudo apt install npm"; result["npm"] != want {
+		t.Errorf("npm = %q, want %q", result["npm"], want)
+	}
+}
+
 func TestPlatformDependenciesWithoutPackageManagerPanics(t *testing.T) {
 	newPath(t)
 	defer func() {
