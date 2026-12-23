@@ -501,6 +501,11 @@ func (w *windowsWebviewWindow) newChromium() *edge.Chromium {
 }
 
 func (w *windowsWebviewWindow) run() {
+	// Creating one window handles messages, so the application can quit while
+	// others are still waiting to be created.
+	if getNativeApplication().quitting {
+		return
+	}
 
 	options := w.parent.options
 
@@ -618,6 +623,15 @@ func (w *windowsWebviewWindow) run() {
 	}
 
 	if !w.setupChromium(false) {
+		if w.closedWhileStarting() {
+			// The window was closed, or the application quit, while WebView2 was
+			// starting. The window was not registered yet, so finish closing it.
+			w.destroy()
+			w.chromium.Close()
+			globalApplication.Window.Remove(w.parent.id)
+			getNativeApplication().unregisterWindow(w)
+			return
+		}
 		globalApplication.fatal("unable to initialise WebView2 for window %q", options.Title)
 		return
 	}
@@ -975,6 +989,13 @@ func (w *windowsWebviewWindow) setRelativePosition(x int, y int) {
 	pos.X += (screen.WorkArea.X - screen.X)
 	pos.Y += (screen.WorkArea.Y - screen.Y)
 	w.setPosition(pos.X, pos.Y)
+}
+
+// closedWhileStarting reports whether the window was closed before it was
+// registered. Until then Windows handles a click on the close button itself and
+// destroys the window without telling us.
+func (w *windowsWebviewWindow) closedWhileStarting() bool {
+	return w.parent.isDestroyed() || !w32.IsWindow(w.hwnd)
 }
 
 func (w *windowsWebviewWindow) destroy() {
@@ -2639,12 +2660,18 @@ func (w *windowsWebviewWindow) setupChromium(recovering bool) (ready bool) {
 	chromium.MoveFocusRequestedCallback = w.moveFocusRequested
 	chromium.ProcessFailedCallback = w.processFailed
 
-	if recovering {
-		if err := chromium.EmbedWithError(w.hwnd); err != nil {
+	err = chromium.EmbedWithError(w.hwnd)
+	// Embedding handles messages, so the window may have been closed meanwhile.
+	// That aborts it, which is not a WebView2 failure.
+	if !recovering && w.closedWhileStarting() {
+		return false
+	}
+	if err != nil {
+		if recovering {
 			globalApplication.error("webview2: controller recovery failed: %v", err)
-			return false
+		} else {
+			chromium.Fatal(err)
 		}
-	} else if !chromium.Embed(w.hwnd) {
 		return false
 	}
 
