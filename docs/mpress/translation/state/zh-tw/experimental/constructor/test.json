@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T22:42:40Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "3618e455584938e218e4aa48863b5961007747b9eada7e990e433de5b4604ee6",
-      "machineHash": "3618e455584938e218e4aa48863b5961007747b9eada7e990e433de5b4604ee6",
-      "machineText": "應用程式的視窗大小是在「設計」中設定。選取視窗，然後在「偵測器」中選擇**檢視區預設**，範圍從「精簡桌面 · 800 × 600」到「手機 · 390 × 844」及「平板電腦 · 820 × 1180」，也可以輸入寬度與高度。**旋轉方向**會將兩者對調。視窗大小以邏輯像素為單位。",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "a7ae6757c3045b4666fab964d5d8465b7281077541d9f70db9604044e9b4414d",
+      "machineHash": "a7ae6757c3045b4666fab964d5d8465b7281077541d9f70db9604044e9b4414d",
+      "machineText": "應用程式的視窗大小是在 Design 中設定的。開啟 Inspector 的**Project**分頁，然後選擇一個**Viewport preset**，可選範圍從「Compact desktop · 800 × 600」到「Phone · 390 × 844」和「Tablet · 820 × 1180」，也可以輸入寬度和高度。**Rotate orientation**會對調兩者。\n視窗大小以邏輯像素為單位。",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:42:40Z"
+      "updatedAt": "2026-12-23T00:35:44Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T22:55:40Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "afd4d4e22efb09117b3e91ad39dc5a8456fd763d1999b6b8d1f2951d92d16d30",
-      "machineHash": "afd4d4e22efb09117b3e91ad39dc5a8456fd763d1999b6b8d1f2951d92d16d30",
-      "machineText": "应用程序的窗口尺寸在“设计”中设置。选择窗口，然后在检查器中选择一个**视口预设**，可选范围包括“紧凑型桌面 · 800 × 600”、“手机 · 390 × 844”和“平板电脑 · 820 × 1180”；也可以输入宽度和高度。**旋转方向**会将二者互换。窗口尺寸以逻辑像素为单位。",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "781d2200d753d2a4010040d14de31b4fd2775854c503fafe023601c6de2d5002",
+      "machineHash": "781d2200d753d2a4010040d14de31b4fd2775854c503fafe023601c6de2d5002",
+      "machineText": "应用程序的窗口大小在 Design 中设置。打开检查器的**项目**选项卡，然后选择一个**视口预设**，例如“紧凑型桌面 · 800 × 600”、“手机 · 390 × 844”或“平板电脑 · 820 × 1180”；也可以输入宽度和高度。**旋转方向**会交换这两个值。\n窗口大小以逻辑像素为单位。",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:55:40Z"
+      "updatedAt": "2026-12-23T00:33:57Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

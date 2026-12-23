@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-12-21T21:41:52Z"
     },
     "b0104-text-01": {
-      "sourceHash": "27938a9b32c123b1e77b98890e1d9d14f62a676b9aa260ef07a38f08a0319ac7",
-      "targetHash": "71f0818402c8968ae7ffb5f782033b3b68b0b0e68477ba7700192bc1371fe2f1",
-      "machineHash": "71f0818402c8968ae7ffb5f782033b3b68b0b0e68477ba7700192bc1371fe2f1",
-      "machineText": "Constructor 仅监听这台计算机，并且只在向导或组件处于打开状态时监听。它只提供组件工具，不提供其他功能。代理无法控制你的鼠标、键盘或关闭按钮。",
+      "sourceHash": "f3eacf6e601ddde4baa1a0fcc8e43fdf4af74b82ea75407d3e2cf4d0286b4ae6",
+      "targetHash": "213036f6ebb998944961554d879dcfad553b8f0b9b2da50fdc0bcfa0283c863e",
+      "machineHash": "213036f6ebb998944961554d879dcfad553b8f0b9b2da50fdc0bcfa0283c863e",
+      "machineText": "Constructor 仅在本机上侦听，并且仅在向导或组件打开时侦听。它提供组件工具和两个教程工具，不提供任何用于操控窗口的工具。智能体无法使用你的鼠标、键盘或关闭按钮。",
       "status": "machine-translated",
       "sourcePreview": "Constructor listens only on this computer, and only while the wizard or the component is open. It of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:41:52Z"
+      "updatedAt": "2026-12-23T00:34:41Z"
     },
     "b0105-heading-01": {
       "sourceHash": "1a766f8f96efa4185fafbc67f9f582b292238974c64d2ffc599ee5a8f8012988",
@@ -1291,16 +1291,16 @@
       "updatedAt": "2026-12-21T21:41:52Z"
     },
     "b0111-text-01": {
-      "sourceHash": "0c9110cfbdec493b99d145cd8ddf48b83bfbe4979d8a66d95335dc0df3f9cb7b",
-      "targetHash": "b462c0722127ca058d9b782162ae9b7ecabce165a0bb1d4f677843d78ae866bc",
-      "machineHash": "b462c0722127ca058d9b782162ae9b7ecabce165a0bb1d4f677843d78ae866bc",
-      "machineText": "前两个服务器的所有工具均列在[屏幕截图和 AI 代理](/experimental/fluidui/agents/)中；视图工具则列在[使用 AI 代理](/experimental/constructor/agents/)中。",
+      "sourceHash": "83df6fd369c31990506e986b66647ca7239757e3dbc9ef80d8f7c2b06bfdb775",
+      "targetHash": "b105bc853b4cb579646d7c4a439ced3a7766a75c70a8a41ceb0e84596ae1d798",
+      "machineHash": "b105bc853b4cb579646d7c4a439ced3a7766a75c70a8a41ceb0e84596ae1d798",
+      "machineText": "正在运行的应用程序所提供的工具列在\n[屏幕截图和 AI 智能体](/experimental/fluidui/agents/)中，以及\n[使用 AI 智能体](/experimental/constructor/agents/)中的每个`wails3 mcp`工具。",
       "status": "machine-translated",
-      "sourcePreview": "Every tool of the first two servers is listed in [Screenshots and AI agents](/experimental/fluidui/a…",
+      "sourcePreview": "The running application's tools are listed in [Screenshots and AI agents](/experimental/fluidui/agen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:41:52Z"
+      "updatedAt": "2026-12-23T00:34:41Z"
     },
     "b0112-text-01": {
       "sourceHash": "dbafc229df687190f3332f7df135180dcaaca153fa1ef16864705ee82df18a71",

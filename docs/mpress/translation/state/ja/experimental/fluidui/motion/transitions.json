@@ -481,28 +481,28 @@
       "updatedAt": "2026-12-21T21:53:30Z"
     },
     "b0044-text-01": {
-      "sourceHash": "5bb387055e3ca4f33d76cc93c7a4f49cf09fa98c75208db90c18ed5cf5973fd7",
-      "targetHash": "7f565c1723b4dfc6401840aaba71e384daa1248bc9f5903c0ded482b18a1c84e",
-      "machineHash": "7f565c1723b4dfc6401840aaba71e384daa1248bc9f5903c0ded482b18a1c84e",
-      "machineText": "シェーダーは初回使用時にコンパイルされます。コンパイルには少し時間がかかることがあるため、長いシェーダーの初回再生では数フレームが欠落する場合があります。`ConfigureComponentTransition`はシェーダーを直ちにコンパイルし、動作中のエフェクトを変更せずにコンパイルエラーを返します。早い段階でエラーを確認したい場合は、ボタンから、または起動時に呼び出してください。ソースの上限は64 KiBで、同時に保持されるコンパイル済みシェーダーは最大32個です。",
+      "sourceHash": "8b2291935427ec18c3682e6ea782c41a517af59f251653fa20c3795da26d492b",
+      "targetHash": "071f7cde655bd6b06a372f8260aae665e87334839a4ac93fb5f53a05f4b34d87",
+      "machineHash": "071f7cde655bd6b06a372f8260aae665e87334839a4ac93fb5f53a05f4b34d87",
+      "machineText": "シェーダーは初回使用時にコンパイルされます。コンパイルには少し時間がかかることがあるため、長いシェーダーの初回再生では数フレームがスキップされる場合があります。ウィンドウの描画開始後は、`ConfigureComponentTransition` がシェーダーを即座にコンパイルし、コンパイルエラーが発生しても現在適用中のエフェクトを変更せずにエラーを返します。早めにエラーを確認したい場合は、ボタンから呼び出してください。ウィンドウが開いている途中で設定されたシェーダーは最初のフレームで検証され、シェーダーに失敗したウィジェットはフェードにフォールバックします。ソースの上限は 64 KiB で、同時に保持されるコンパイル済みシェーダーは最大 32 個です。",
       "status": "machine-translated",
       "sourcePreview": "A shader is compiled when it is first used, which can take a moment, so the first play of a long sha…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:53:30Z"
+      "updatedAt": "2026-12-23T00:30:42Z"
     },
     "b0045-text-01": {
-      "sourceHash": "e440af4fd8cd330ccd004264276aa90a76e9710a83475e386acbb7ca1b266ea1",
-      "targetHash": "7e37a64e04ade19e25e13b88840c5fd7488f88b09f002e8574db523af4ccb4ce",
-      "machineHash": "7e37a64e04ade19e25e13b88840c5fd7488f88b09f002e8574db523af4ccb4ce",
-      "machineText": "シェーダーが動かすのはピクセルだけです。クリックはレイアウトで定義された位置に到達します。シェーダーには GPU が必要なため、`wails3 shot`ではトランジション終了時の状態でコンポーネントが表示されます。",
+      "sourceHash": "3aec27f7f3e2c84004835416ca9b19a9ef04ab717c7c3ea42c00b88be07c0512",
+      "targetHash": "e1ad9036e56b912165b4e5a586b503a802a1bc1125216443e726bcb5b2c379cd",
+      "machineHash": "e1ad9036e56b912165b4e5a586b503a802a1bc1125216443e726bcb5b2c379cd",
+      "machineText": "シェーダーが移動するのはピクセルだけで、それ以外には影響しません。クリックはレイアウトで定められた位置に作用します。`wails3 shot` はモーションを抑えて描画するため、トランジション終了時のコンポーネントを表示します。",
       "status": "machine-translated",
-      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so …",
+      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. `wails3 shot` draws with …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:53:30Z"
+      "updatedAt": "2026-12-23T00:30:42Z"
     },
     "b0046-text-01": {
       "sourceHash": "a136e6c97b4c863b0fcb58c4b0a5edaccebf9832f000d9c8978d3b68e108fd9e",

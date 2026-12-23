@@ -5,7 +5,7 @@ slug: "experimental/fluidui/motion/text-and-effects"
 sourcePath: "experimental/fluidui/motion/text-and-effects.md"
 ---
 
-これらは GPU 上で動作するため、GPU が必要です。`wails3 shot`の場合と、GPU を搭載していないマシンでは、通常のテキストが表示され、ガラスの代わりに不透明なサーフェスが表示されます。
+これらは GPU 上で実行されます。`wails3 shot` では動きを抑えて描画するため、アニメーションテキストは通常のテキストとして表示されますが、ガラスは引き続き描画されます。`GlassOptions.ReducedTransparency` が設定されている場合、またはレンダラーが背景を描画できない環境では、ガラスは不透明なサーフェスになります。
 
 ## テキスト
 

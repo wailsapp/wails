@@ -1,11 +1,11 @@
 ---
 title: "Galeria de componentes"
-description: "Crie um projeto com todos os componentes do FluidUI em funcionamento, incluindo botões, gráficos, um mapa e um visualizador de PDF, e copie o código Go de qualquer um deles."
+description: "Crie um projeto com uma galeria interativa de componentes do FluidUI, incluindo botões, gráficos, um mapa e um visualizador de PDF, e copie o código Go de qualquer um deles."
 slug: "experimental/fluidui/components"
 sourcePath: "experimental/fluidui/components.md"
 ---
 
-Um único modelo reúne todos os componentes, cada um em funcionamento. Crie um projeto a partir dele:
+Um modelo apresenta muitos dos componentes, todos funcionais. Crie um projeto a partir dele:
 
 ```sh
 wails3 init -n components -t fluid-components
@@ -59,12 +59,13 @@ wails3 dev
 
 ### Alterne entre os temas claro e escuro
 
-O controle no cabeçalho alterna entre os temas claro e escuro, e a janela segue a configuração da área de trabalho até que você use esse controle.
+O seletor no cabeçalho alterna entre os temas claro e escuro, e a janela acompanha a configuração do seu ambiente de trabalho. Depois que você usa o seletor, a escolha permanece até a próxima alteração da configuração do ambiente de trabalho.
 
 ## O que está incluído
 
 - Controles: botões, um botão que só confirma ao ser mantido pressionado, controles de alternância, controles deslizantes, um seletor giratório, campos de entrada, tags, data e hora, cor, menus e menus de contexto.
-- Dados: uma grade de dados com ordenação, filtragem, paginação e células editáveis, uma grade virtual com 1,200 cartões, uma árvore, uma lista de propriedades e uma estrutura de tópicos.
+- Dados: grades de dados com ordenação, redimensionamento, reordenação e paginação, incluindo uma com células editáveis; uma grade virtual de
+  1,200 cartões; uma árvore; uma lista de propriedades; e uma estrutura de tópicos.
 - Gráficos: barras, uma rosca e um mapa de árvore, uma curva de tons e um grafo de relacionamentos.
 - Documentos: rich text editável, Markdown, um diff unificado, um terminal e um visualizador de PDF.
 - Layout: painéis encaixáveis que podem ser separados ao arrastá-los e depois reencaixados, um layout em grade, pilhas de cartões e caixas de diálogo.

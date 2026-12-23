@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-12-21T21:39:30Z"
     },
     "b0104-text-01": {
-      "sourceHash": "27938a9b32c123b1e77b98890e1d9d14f62a676b9aa260ef07a38f08a0319ac7",
-      "targetHash": "8f85fc6fb7d59d693bef90413b93dddfb76174a8beddb2f00383358720b04733",
-      "machineHash": "8f85fc6fb7d59d693bef90413b93dddfb76174a8beddb2f00383358720b04733",
-      "machineText": "O Constructor escuta apenas neste computador e somente enquanto o assistente ou o componente está aberto. Ele oferece as ferramentas do componente e nada mais. O agente não obtém acesso ao mouse, ao teclado nem ao botão de fechar.",
+      "sourceHash": "f3eacf6e601ddde4baa1a0fcc8e43fdf4af74b82ea75407d3e2cf4d0286b4ae6",
+      "targetHash": "59537375f585ee37c89150294796e29322d1cbb5247e9ee9ee31456893d85968",
+      "machineHash": "59537375f585ee37c89150294796e29322d1cbb5247e9ee9ee31456893d85968",
+      "machineText": "O Constructor escuta apenas neste computador e somente enquanto o assistente ou o componente está aberto. Ele oferece as ferramentas de componentes e as duas ferramentas do tutorial, mas nenhuma ferramenta que controle a janela. O agente não tem acesso ao seu mouse, ao seu teclado nem ao botão de fechar.",
       "status": "machine-translated",
       "sourcePreview": "Constructor listens only on this computer, and only while the wizard or the component is open. It of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:39:30Z"
+      "updatedAt": "2026-12-23T00:27:13Z"
     },
     "b0105-heading-01": {
       "sourceHash": "1a766f8f96efa4185fafbc67f9f582b292238974c64d2ffc599ee5a8f8012988",
@@ -1291,16 +1291,16 @@
       "updatedAt": "2026-12-21T21:39:30Z"
     },
     "b0111-text-01": {
-      "sourceHash": "0c9110cfbdec493b99d145cd8ddf48b83bfbe4979d8a66d95335dc0df3f9cb7b",
-      "targetHash": "c5599be65549a125b9ac4d4306a146e4be2beca88110da3f04c84c1bf1cc843b",
-      "machineHash": "c5599be65549a125b9ac4d4306a146e4be2beca88110da3f04c84c1bf1cc843b",
-      "machineText": "Todas as ferramentas dos dois primeiros servidores estão listadas em [Capturas de tela e agentes de IA](/experimental/fluidui/agents/), e as ferramentas de views estão em [Trabalhar com um agente de IA](/experimental/constructor/agents/).",
+      "sourceHash": "83df6fd369c31990506e986b66647ca7239757e3dbc9ef80d8f7c2b06bfdb775",
+      "targetHash": "1e918ca1760242996ef7eafa6023d2438ab5ac8b277e3e4c6d7531f7401d67bc",
+      "machineHash": "1e918ca1760242996ef7eafa6023d2438ab5ac8b277e3e4c6d7531f7401d67bc",
+      "machineText": "As ferramentas do aplicativo em execução estão listadas em\n[Capturas de tela e agentes de IA](/experimental/fluidui/agents/), assim como todas as ferramentas `wails3 mcp` em\n[Trabalhar com um agente de IA](/experimental/constructor/agents/).",
       "status": "machine-translated",
-      "sourcePreview": "Every tool of the first two servers is listed in [Screenshots and AI agents](/experimental/fluidui/a…",
+      "sourcePreview": "The running application's tools are listed in [Screenshots and AI agents](/experimental/fluidui/agen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:39:30Z"
+      "updatedAt": "2026-12-23T00:27:13Z"
     },
     "b0112-text-01": {
       "sourceHash": "dbafc229df687190f3332f7df135180dcaaca153fa1ef16864705ee82df18a71",

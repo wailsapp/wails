@@ -116,8 +116,8 @@ choice := fluidui.Mapped(mode,
 | `BindEnabled` | `bool` | 任意の要素 | 表示 |
 | `BindVisible` | `bool` | 任意の要素。ダイアログまたはその他のオーバーレイが開閉される | 表示 |
 | `BindOpen` | `bool` | ダイアログ、アラートダイアログ、シート、ドロワー、ポップオーバー、ホバーカード、折りたたみ、アコーディオン | 双方向 |
-| `BindTitle` | `string` | ダイアログ、アラートダイアログ、シート、ドロワー、ポップオーバー、ホバーカード | 表示 |
-| `BindDescription` | `string` | ダイアログ、アラートダイアログ、シート、ドロワー、ポップオーバー、ホバーカード | 表示 |
+| `BindTitle` | `string` | ダイアログ、アラートダイアログ、シート、ポップオーバー、ホバーカード（ドロワーのタイトルは`DrawerOptions`から取得） | 表示 |
+| `BindDescription` | `string` | ダイアログ、アラートダイアログ、シート、ポップオーバー、ホバーカード | 表示 |
 | `BindError` | `string` | フォーム内の入力、テキストエリア、日付選択、または時刻選択。空の値を指定するとクリアされる | 表示 |
 | `BindImage` | 画像ソースである `string` | 画像、アバター | 表示 |
 | `BindMorphState` | `string` | モーフ状態を持つ要素 | 表示 |

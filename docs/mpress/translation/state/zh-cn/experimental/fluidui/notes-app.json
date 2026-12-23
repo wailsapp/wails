@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-22T11:26:18Z"
     },
     "b0002-text-01": {
-      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
-      "targetHash": "68a81fe4ea1929e46c4d61b1b82d27eea2e0bde2ed6ae84c4a333338d89c29a1",
-      "machineHash": "68a81fe4ea1929e46c4d61b1b82d27eea2e0bde2ed6ae84c4a333338d89c29a1",
-      "machineText": "本指南假定你已了解[状态和绑定](/experimental/fluidui/state/)以及[事件和操作](/experimental/fluidui/events/)。如果你更愿意逐步构建同一个应用，请按照教程[使用 Go 和 FluidUI 构建笔记应用](/tutorials/05-notes-fluidui/)操作。要在不编写 Go 的情况下创建笔记应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。",
+      "sourceHash": "2ed9bce0c78889c30b8557b371203aa61dd62fbb967409feac3498022f852aa0",
+      "targetHash": "d11467051e0fa40fe6cfce17f763016c1a4ccbd57d5a516fab7d2269f517d501",
+      "machineHash": "d11467051e0fa40fe6cfce17f763016c1a4ccbd57d5a516fab7d2269f517d501",
+      "machineText": "本文假定你已了解[状态与绑定](/experimental/fluidui/state/)和[事件与操作](/experimental/fluidui/events/)。如果你更愿意使用 SQLite 存储逐步构建类似的应用，请按照教程[使用 Go 和 FluidUI 构建笔记应用](/tutorials/05-notes-fluidui/)进行操作。\n要在不编写 Go 代码的情况下创建笔记应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。",
       "status": "machine-translated",
       "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:26:18Z"
+      "updatedAt": "2026-12-23T00:35:01Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

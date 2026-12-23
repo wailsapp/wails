@@ -175,28 +175,28 @@
       "updatedAt": "2026-12-21T21:39:09Z"
     },
     "b0014-text-01": {
-      "sourceHash": "0356433435ef134b234bd98b53c2e6026579846e6647eddbfbfb6f199fba08b0",
-      "targetHash": "103ee710032602b759b6e40703785a8461af96cd2612a4f0c4eacde413fd5bf2",
-      "machineHash": "103ee710032602b759b6e40703785a8461af96cd2612a4f0c4eacde413fd5bf2",
-      "machineText": "**Отладка**, пока ничего не запущено.",
+      "sourceHash": "c107b6779de2be7c1e28e312b8a6c9aedbe79aa67e057527253df8707d9269e7",
+      "targetHash": "7ba7eaafa4c8dbd7565a8c39210720fa130439f4b9ad71d89288c1adfe2c2396",
+      "machineHash": "7ba7eaafa4c8dbd7565a8c39210720fa130439f4b9ad71d89288c1adfe2c2396",
+      "machineText": "**Отладка**, пока приложение не запущено, кроме этапа «Развёртывание».",
       "status": "machine-translated",
-      "sourcePreview": "**Debug**, while nothing runs.",
+      "sourcePreview": "**Debug**, while nothing runs, except on Deploy.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:39:09Z"
+      "updatedAt": "2026-12-23T00:28:04Z"
     },
     "b0015-text-01": {
-      "sourceHash": "e563cca692ec45560e2b3602b987f0697f2ee7c2c76ee62f8ac3f629d4fb4a03",
-      "targetHash": "7b0c269f90361c12176f9c57954fafdbe4202d51c8c5dc8910cf3a306a6c6053",
-      "machineHash": "7b0c269f90361c12176f9c57954fafdbe4202d51c8c5dc8910cf3a306a6c6053",
-      "machineText": "**Перезапустить с нуля**, пока приложение работает: останавливает его и запускает снова с очищенным состоянием.",
+      "sourceHash": "dc2c40d469242dee5051c404e5386a8bf976e628ecf0aba28a42a3d755a24635",
+      "targetHash": "50a6f74942bc0faf991d7f4d43f917d7baf958f0d370353a62b3fe7eb7b1ac04",
+      "machineHash": "50a6f74942bc0faf991d7f4d43f917d7baf958f0d370353a62b3fe7eb7b1ac04",
+      "machineText": "**Перезапустить с чистого состояния**, пока приложение запущено, кроме этапа «Развёртывание»: эта команда останавливает приложение и запускает его снова\n    со сброшенным состоянием.",
       "status": "machine-translated",
-      "sourcePreview": "**Restart fresh**, while the application runs, which stops it and starts it again with its state cle…",
+      "sourcePreview": "**Restart fresh**, while the application runs, except on Deploy, which stops it and starts it again …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:39:09Z"
+      "updatedAt": "2026-12-23T00:28:04Z"
     },
     "b0016-text-01": {
       "sourceHash": "ff8a4b37e7f42ca0e3c262dbe17c7e7dbc619d86101d5d9a631ce38013649657",
@@ -679,16 +679,16 @@
       "updatedAt": "2026-12-21T21:39:09Z"
     },
     "b0056-text-01": {
-      "sourceHash": "8d684451424e59c91fc919817a8bbbe323b34e2667dfae05fb2e9bd6c93fd32c",
-      "targetHash": "76e59eaad9bfed1cfd2067c28cd2c090965cdd2d8105b1d00c1753028823f580",
-      "machineHash": "76e59eaad9bfed1cfd2067c28cd2c090965cdd2d8105b1d00c1753028823f580",
-      "machineText": "Меню группы позволяет сделать её плавающей, развернуть на всю область (Ctrl+Shift+Enter, ⌘⇧Enter в macOS), включить **Автоскрытие**, чтобы она сворачивалась в полоску до тех пор, пока не понадобится, или открыть её в отдельном окне. Клавиша Escape скрывает развёрнутую полоску и выводит группу из полноэкранного режима.",
+      "sourceHash": "a9ba5bb0d30b2fe9b065c4fb4b66d7bd23b2d2b39f9dfb4a3b9809a73e086405",
+      "targetHash": "a68f067b982e93779386d422f8ea2cff00c18bae264b0b9592a3761452f8f445",
+      "machineHash": "a68f067b982e93779386d422f8ea2cff00c18bae264b0b9592a3761452f8f445",
+      "machineText": "В меню группы можно сделать её плавающей, развернуть на максимум (Ctrl+Shift+Enter, ⌘⇧Enter в macOS) или включить\n  **Автоскрытие**, чтобы она сворачивалась в полосу, пока не понадобится. Клавиша Escape скрывает раскрытую полосу и выводит группу из развёрнутого состояния.",
       "status": "machine-translated",
       "sourcePreview": "A group's menu can float it, maximise it (Ctrl+Shift+Enter, ⌘⇧Enter on macOS), set it to **Auto-hide…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:39:09Z"
+      "updatedAt": "2026-12-23T00:28:04Z"
     },
     "b0057-text-01": {
       "sourceHash": "40178022822e9d223e4368f525380688f9b885da759e534b7d0e3b7aba9d3104",

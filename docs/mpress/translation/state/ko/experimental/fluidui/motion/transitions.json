@@ -481,28 +481,28 @@
       "updatedAt": "2026-12-21T21:52:21Z"
     },
     "b0044-text-01": {
-      "sourceHash": "5bb387055e3ca4f33d76cc93c7a4f49cf09fa98c75208db90c18ed5cf5973fd7",
-      "targetHash": "fcfeee3943858af3ab9ea5eef9117d3b186a92fc9c3a8c09b819888dd1aeb739",
-      "machineHash": "fcfeee3943858af3ab9ea5eef9117d3b186a92fc9c3a8c09b819888dd1aeb739",
-      "machineText": "셰이더는 처음 사용할 때 컴파일되며 시간이 다소 걸릴 수 있으므로, 실행 시간이 긴 셰이더를 처음 재생할 때 몇 프레임을 건너뛸 수 있습니다. `ConfigureComponentTransition`은 셰이더를 즉시 컴파일하고, 현재 적용 중인 효과를 변경하지 않은 채 컴파일 오류를 반환합니다. 오류를 미리 확인하려면 버튼에서 또는 시작 시 이 메서드를 호출하세요. 소스는 64KiB로 제한되며, 컴파일된 셰이더는 한 번에 최대 32개까지 유지됩니다.",
+      "sourceHash": "8b2291935427ec18c3682e6ea782c41a517af59f251653fa20c3795da26d492b",
+      "targetHash": "02518e216594229b4108c5adc2e86259b5d18b257f762c88a788c0438b2a50bd",
+      "machineHash": "02518e216594229b4108c5adc2e86259b5d18b257f762c88a788c0438b2a50bd",
+      "machineText": "셰이더는 처음 사용할 때 컴파일되며, 이 작업에는 잠시 시간이 걸릴 수 있으므로 긴 셰이더를 처음 재생할 때 몇 프레임을 건너뛸 수 있습니다. 창이 그려지기 시작한 뒤에는 `ConfigureComponentTransition`가 셰이더를 즉시 컴파일하고, 컴파일 오류가 발생하면 현재 적용 중인 효과를 변경하지 않은 채 오류를 반환합니다. 따라서 오류를 미리 확인하려면 버튼에서 호출하세요. 창이 아직 열리는 중에 설정된 셰이더는 첫 프레임에서 검사되며, 셰이더에 오류가 발생한 위젯은 페이드 효과로 대체됩니다. 소스 크기는 64 KiB로 제한되며, 컴파일된 셰이더는 한 번에 최대 32개까지 유지됩니다.",
       "status": "machine-translated",
       "sourcePreview": "A shader is compiled when it is first used, which can take a moment, so the first play of a long sha…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:21Z"
+      "updatedAt": "2026-12-23T00:32:41Z"
     },
     "b0045-text-01": {
-      "sourceHash": "e440af4fd8cd330ccd004264276aa90a76e9710a83475e386acbb7ca1b266ea1",
-      "targetHash": "b15211f70952ae1df552d90d0c3fea1e9e9442ef01b14b1835c7206cd3d09e15",
-      "machineHash": "b15211f70952ae1df552d90d0c3fea1e9e9442ef01b14b1835c7206cd3d09e15",
-      "machineText": "셰이더는 픽셀만 이동시키며 다른 것은 변경하지 않습니다. 클릭은 레이아웃에 정의된 위치에 적용됩니다. 셰이더에는 GPU가 필요하므로, `wails3 shot`은 트랜지션이 끝난 상태로 컴포넌트를 표시합니다.",
+      "sourceHash": "3aec27f7f3e2c84004835416ca9b19a9ef04ab717c7c3ea42c00b88be07c0512",
+      "targetHash": "6a82c9f4e2aa1444284ecc8e182d10b99ae85130d00d388dfa0351bb22d9ada3",
+      "machineHash": "6a82c9f4e2aa1444284ecc8e182d10b99ae85130d00d388dfa0351bb22d9ada3",
+      "machineText": "셰이더는 픽셀만 이동하며 그 밖의 것은 변경하지 않습니다. 클릭은 레이아웃에 지정된 위치에 전달됩니다. `wails3 shot`는 모션을 줄여 그리므로 구성 요소를 전환이 끝난 상태로 표시합니다.",
       "status": "machine-translated",
-      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so …",
+      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. `wails3 shot` draws with …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:21Z"
+      "updatedAt": "2026-12-23T00:32:41Z"
     },
     "b0046-text-01": {
       "sourceHash": "a136e6c97b4c863b0fcb58c4b0a5edaccebf9832f000d9c8978d3b68e108fd9e",

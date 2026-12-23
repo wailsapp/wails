@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:45:31Z"
     },
     "b0001-text-01": {
-      "sourceHash": "0e7dbd55ccb9d201c7739af5b81eefe9379718ca1982c4e2fdd60f5e1fa57f68",
-      "targetHash": "7031fa487c825167522c25c93f6c0e0f60de3a5ce491d0de58c393e410550b35",
-      "machineHash": "7031fa487c825167522c25c93f6c0e0f60de3a5ce491d0de58c393e410550b35",
-      "machineText": "모든 컴포넌트가 실제로 작동하는 하나의 템플릿에 포함되어 있습니다. 이 템플릿으로 프로젝트를 만드세요.",
+      "sourceHash": "d2cc49307d45219045a8ed6361c21cd5e878804f5e1c7b930d2279fc7c0f2187",
+      "targetHash": "aee6eadfb52a6d2e013b319f554e1c848e3ff1840dcd16254c644382ede875b2",
+      "machineHash": "aee6eadfb52a6d2e013b319f554e1c848e3ff1840dcd16254c644382ede875b2",
+      "machineText": "한 템플릿에서 여러 컴포넌트가 실제로 작동하는 모습을 볼 수 있습니다. 이 템플릿으로 프로젝트를 만드세요:",
       "status": "machine-translated",
-      "sourcePreview": "One template has every component in it, each one working. Make a project from it:",
+      "sourcePreview": "One template shows many of the components, each one working. Make a project from it:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:45:31Z"
+      "updatedAt": "2026-12-23T00:32:20Z"
     },
     "b0002-heading-01": {
       "sourceHash": "36462eaae34ce6b70f9e6bad0ed522167162ba0d72702435d72dd33b57cf5a11",
@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:45:31Z"
     },
     "b0014-text-01": {
-      "sourceHash": "e6e7e858e4f90b2efdc01682f93316b4041f24e5cc78bbea0c1ff4fe819a635f",
-      "targetHash": "a32dedf7249e0c9ef370ba206350ad6d29232796bc6471fd23c3eeee0460d533",
-      "machineHash": "a32dedf7249e0c9ef370ba206350ad6d29232796bc6471fd23c3eeee0460d533",
-      "machineText": "헤더의 스위치로 라이트 모드와 다크 모드를 전환할 수 있습니다. 스위치를 사용하기 전까지 창은 데스크톱의 설정을 따릅니다.",
+      "sourceHash": "be9395f9287695f53f2fecd9271b95190f43f0d2baa436537175289fb73e3ad0",
+      "targetHash": "c35d920035e468043ce429ea9317a806ee0c31980c9adc76818ebfe39edf35d7",
+      "machineHash": "c35d920035e468043ce429ea9317a806ee0c31980c9adc76818ebfe39edf35d7",
+      "machineText": "헤더의 스위치로 라이트 모드와 다크 모드를 전환할 수 있으며, 창은 데스크톱의 설정을 따릅니다. 스위치를 한 번 사용하면 데스크톱 설정이 다음에 변경될 때까지 선택한 모드가 유지됩니다.",
       "status": "machine-translated",
       "sourcePreview": "The switch in the header changes between light and dark, and the window follows your desktop's choic…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:45:31Z"
+      "updatedAt": "2026-12-23T00:32:20Z"
     },
     "b0015-heading-01": {
       "sourceHash": "49e48fafe4019ce21e8062515663c343cb6170a3f47ef684c27f78beeede1581",
@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:45:31Z"
     },
     "b0017-text-01": {
-      "sourceHash": "edf330b47194a24619e4e62fc2777f8d2c0b51065810fee933aad49e5e503c4c",
-      "targetHash": "9ad483394fc33186a588fb8ada1b8cda39b42bdae27ec4da944437336f782efa",
-      "machineHash": "9ad483394fc33186a588fb8ada1b8cda39b42bdae27ec4da944437336f782efa",
-      "machineText": "데이터: 정렬, 필터링, 페이지 나누기와 편집 가능한 셀을 지원하는 데이터 그리드, 1,200개 카드의 가상 그리드, 트리, 속성 목록과 개요.",
+      "sourceHash": "28a73ed57f9aa095ee0c3530a9fe445f2d2af2c9f346cce13284c0d158a41be9",
+      "targetHash": "6e87d50531239909e8ecb969742bab7271fcb9a3cd10791685908c9257789269",
+      "machineHash": "6e87d50531239909e8ecb969742bab7271fcb9a3cd10791685908c9257789269",
+      "machineText": "데이터: 정렬, 크기 조절, 순서 변경 및 페이지 이동을 지원하는 데이터 그리드와 셀을 편집할 수 있는 데이터 그리드, 1,200개의 카드가 있는 가상 그리드, 트리, 속성 목록 및 개요.",
       "status": "machine-translated",
-      "sourcePreview": "Data: a data grid with sorting, filtering, paging and cells you can edit, a virtual grid of 1,200 ca…",
+      "sourcePreview": "Data: data grids with sorting, resizing, reordering and paging, and one with cells you can edit, a v…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:45:31Z"
+      "updatedAt": "2026-12-23T00:32:20Z"
     },
     "b0018-text-01": {
       "sourceHash": "3400ff366454340f4b6166736b5d6e9913b21609151001aee068729a8c6ae720",
@@ -451,16 +451,16 @@
       "updatedAt": "2026-12-22T11:21:01Z"
     },
     "fm-description": {
-      "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",
-      "targetHash": "7db45890bd7fdcd42234734dc4566156f4fa77986838b5d907951f3e0012c1b2",
-      "machineHash": "7db45890bd7fdcd42234734dc4566156f4fa77986838b5d907951f3e0012c1b2",
-      "machineText": "버튼, 차트, 지도, PDF 뷰어를 비롯한 모든 FluidUI 컴포넌트가 실제로 작동하는 프로젝트를 만들고, 원하는 컴포넌트의 Go 코드를 복사하세요.",
+      "sourceHash": "27bba26769ae3558b788790b8d0bdaaad2bbd082b78616a1cbfe2a70a69f0c3e",
+      "targetHash": "e55df04aabe79629f1b65f127146b24aaffcbed54e665142e4d5cc561cc53f82",
+      "machineHash": "e55df04aabe79629f1b65f127146b24aaffcbed54e665142e4d5cc561cc53f82",
+      "machineText": "버튼, 차트, 지도, PDF 뷰어를 비롯한 FluidUI 컴포넌트의 라이브 갤러리가 포함된 프로젝트를 만들고, 원하는 컴포넌트의 Go 코드를 복사하세요.",
       "status": "machine-translated",
-      "sourcePreview": "Make a project with every FluidUI component in it, live, including buttons, charts, a map and a PDF …",
+      "sourcePreview": "Make a project with a live gallery of FluidUI components, including buttons, charts, a map and a PDF…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:45:31Z"
+      "updatedAt": "2026-12-23T00:32:20Z"
     },
     "fm-title": {
       "sourceHash": "2ea6ab7820b65e5074c8cd3d86d5117dd30686654bf3ee2399cd0bed252a30e6",

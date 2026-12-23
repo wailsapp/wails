@@ -1,11 +1,11 @@
 ---
 title: "Galerie de composants"
-description: "Créez un projet réunissant tous les composants FluidUI fonctionnels, notamment des boutons, des graphiques, une carte et une visionneuse PDF, puis copiez le code Go de celui qui vous intéresse."
+description: "Créez un projet comportant une galerie interactive de composants FluidUI, notamment des boutons, des graphiques, une carte et une visionneuse PDF, puis copiez le code Go de n’importe lequel d’entre eux."
 slug: "experimental/fluidui/components"
 sourcePath: "experimental/fluidui/components.md"
 ---
 
-Un modèle réunit tous les composants, chacun étant fonctionnel. Créez un projet à partir de ce modèle :
+Un modèle présente de nombreux composants, tous fonctionnels. Créez un projet à partir de ce modèle :
 
 ```sh
 wails3 init -n components -t fluid-components
@@ -59,12 +59,13 @@ wails3 dev
 
 ### Basculer entre les thèmes clair et sombre
 
-Le commutateur de l’en-tête permet de basculer entre les thèmes clair et sombre. Tant que vous ne l’utilisez pas, la fenêtre suit le choix de votre environnement de bureau.
+Le commutateur dans l’en-tête permet de basculer entre les thèmes clair et sombre, tandis que la fenêtre suit le choix de votre environnement de bureau. Après utilisation, le commutateur conserve votre choix jusqu’au prochain changement du paramètre de l’environnement de bureau.
 
 ## Ce que contient le modèle
 
 - Contrôles : boutons, bouton qui ne confirme qu’après avoir été maintenu, commutateurs, curseurs, cadran, champs de saisie, étiquettes, date et heure, couleur, menus et menus contextuels.
-- Données : grille de données avec tri, filtrage, pagination et cellules modifiables, grille virtuelle de 1,200 cartes, arbre, liste de propriétés et arborescence.
+- Données : des grilles de données avec tri, redimensionnement, réorganisation et pagination, dont une avec des cellules modifiables, une grille virtuelle de
+  1,200 cartes, une arborescence, une liste de propriétés et un plan.
 - Graphiques : barres, anneau et carte proportionnelle, courbe de tonalité et graphe de relations.
 - Documents : texte enrichi modifiable, Markdown, diff unifié, terminal et visionneuse PDF.
 - Disposition : panneaux ancrables que vous pouvez détacher et réancrer, disposition en grille, piles de cartes et boîtes de dialogue.

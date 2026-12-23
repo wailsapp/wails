@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T22:29:57Z"
     },
     "b0014-text-01": {
-      "sourceHash": "1219d1ca71a2454ace4b9326a02db3ec48742b32d0ece426fffd09dfae9fa775",
-      "targetHash": "bfa7f7d1126fa374300145479fd0aa9a05e5ae8d401298ed208e8610c8c226a5",
-      "machineHash": "bfa7f7d1126fa374300145479fd0aa9a05e5ae8d401298ed208e8610c8c226a5",
-      "machineText": "透明窗口可使用`BackgroundType: application.BackgroundTypeTranslucent`或`Transparent`；在 macOS 上还可使用`Mac.Backdrop`，其中可以采用 Liquid Glass；在 Windows 上则可使用`Windows.BackdropType`，以采用 Mica 和 Acrylic。页面将停止绘制，从而显示背板，而小部件和文本仍像往常一样绘制在其上。这里使用的是主题的`Background`：除非主题自身为其指定了一定透明度，否则它会被清除；如果指定了透明度，则会为背板着色。对于内容区域等应保持不透明的部分，请使用`fluidui.ColorCard`进行绘制。",
+      "sourceHash": "1891c7124c39a0a8f93c33fa3b08cdbecd4d23c7e4473ade629557cc57c91dc8",
+      "targetHash": "c94e6ee513243058675103aa7d672a749c0ed818b638addc141cb73857819c3a",
+      "machineHash": "c94e6ee513243058675103aa7d672a749c0ed818b638addc141cb73857819c3a",
+      "machineText": "在 Windows 和 Linux 上，透视窗口由`BackgroundType:\napplication.BackgroundTypeTranslucent`或`Transparent`实现；在 Windows 上，`Windows.BackdropType`用于选择 Mica 或 Acrylic。在 macOS 上，`BackgroundType`并不起决定作用：真正让窗口透视的是`Mac.Backdrop`，它可以是 Liquid Glass。页面将停止绘制，因而显露出背景，而你的微件和文本仍会照常绘制在背景之上。这就是主题的`Background`：除非主题本身为其设置了一定的透明度，否则它会被清除；如果设置了透明度，则会为背景着色。对于内容区域等应保持不透明的部分，请使用`fluidui.ColorCard`进行绘制。",
       "status": "machine-translated",
-      "sourcePreview": "A see-through window is `BackgroundType: application.BackgroundTypeTranslucent` or `Transparent`, an…",
+      "sourcePreview": "On Windows and Linux a see-through window is `BackgroundType: application.BackgroundTypeTranslucent`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:29:57Z"
+      "updatedAt": "2026-12-23T00:34:54Z"
     },
     "b0015-heading-01": {
       "sourceHash": "75e33005ca33c35cfcee047dd849a8693976b036f83a8d71427a53020f5d83f5",

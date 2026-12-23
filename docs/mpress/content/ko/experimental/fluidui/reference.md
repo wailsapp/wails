@@ -12,7 +12,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 init -n <name> -t fluid-starter` | [애플리케이션 만들기](/experimental/fluidui/#create-an-application)에서처럼 Go 프로젝트를 만듭니다. 다른 모양을 사용하려면 `--look australis`를 추가하고, 저장소를 만들지 않으려면 `--no-git`를 추가하세요. |
 | `wails3 init -n <name> -t fluid-sidebar` | [레이아웃으로 시작하기](#-)에서처럼 `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, `fluid-wizard` 또는 `fluid-launcher` 레이아웃으로 프로젝트를 만듭니다. |
 | `wails3 init -n <name> -t fluid-motion` | 모든 종류의 애니메이션이 포함된 `main.go` 하나로 모션 둘러보기를 만듭니다. |
-| `wails3 init -n <name> -t fluid-components` | 복사하여 사용할 수 있도록 Go로 구현된 [모든 컴포넌트](/experimental/fluidui/components/)를 실제로 실행해 볼 수 있는 컴포넌트 갤러리를 만듭니다. |
+| `wails3 init -n <name> -t fluid-components` | 컴포넌트 갤러리를 만듭니다. Go에서 복사해 사용할 수 있는 [컴포넌트 갤러리](/experimental/fluidui/components/)를 실시간으로 확인할 수 있습니다. |
 | `wails3 init -n <name> -t demo-notes` | `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery` 또는 `demo-settings` 예제를 만듭니다. 각 예제에는 샘플 데이터와 살펴볼 부분을 설명하는 README가 포함됩니다. |
 | `wails3 init -l --json` | 템플릿 목록을 JSON으로 표시합니다. |
 | `wails3 docs` | 브라우저에서 Wails 문서의 첫 애플리케이션 가이드를 엽니다. |

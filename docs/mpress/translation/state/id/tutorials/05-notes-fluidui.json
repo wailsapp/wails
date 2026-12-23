@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T22:28:28Z"
     },
     "b0004-text-01": {
-      "sourceHash": "2604fc44eb9d028966ef529f0769003002c819834ad39e07aa2e255177e6e4bf",
-      "targetHash": "04ae57e8a3033bcb3def1f04657e6d8c7ddd557791bcf5f8e7c2f603d630e2c2",
-      "machineHash": "04ae57e8a3033bcb3def1f04657e6d8c7ddd557791bcf5f8e7c2f603d630e2c2",
-      "machineText": "Untuk membuat aplikasi jadi dalam satu langkah, lihat [Membuat aplikasi catatan](/experimental/fluidui/notes-app/). Untuk membuatnya tanpa menulis kode Go, lihat [Aplikasi catatan dari berkas data](/experimental/constructor/notes-app/).",
+      "sourceHash": "87550b22c73fab564e3e7d62f8c6b96373233e300dc30cad8d89a530de4ce02a",
+      "targetHash": "5263b8596a1f3a79a1655f74faf2aa594a2e254a7a36d4d240b719b92f346a5e",
+      "machineHash": "5263b8596a1f3a79a1655f74faf2aa594a2e254a7a36d4d240b719b92f346a5e",
+      "machineText": "Untuk aplikasi serupa yang dibuat dalam satu langkah dan menyimpan data ke file JSON, lihat [Daftar, formulir, dan data](/experimental/fluidui/notes-app/). Untuk membuatnya tanpa menulis kode Go, lihat [Aplikasi catatan dari file data](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
-      "sourcePreview": "For the finished app in one step, see [Write a notes app](/experimental/fluidui/notes-app/). To make…",
+      "sourcePreview": "For a similar app in one step, which saves to a JSON file, see [Lists, forms and data](/experimental…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:02:38Z"
+      "updatedAt": "2026-12-23T00:38:44Z"
     },
     "b0005-heading-01": {
       "sourceHash": "24b33c20c5e1fdcc8bf60a465a0f3b0980f8e90ed2675d4443a111cf4ad69627",
@@ -463,16 +463,16 @@
       "updatedAt": "2026-12-21T22:28:28Z"
     },
     "b0035-text-01": {
-      "sourceHash": "77a7cf734b1182448eacab273a192fcf56698e59960727a35c308f668b0a6a80",
-      "targetHash": "4eb6f9115dc52e33a0e6da09ad77c6a243c72194c19cea3ab639e21623ce84e9",
-      "machineHash": "4eb6f9115dc52e33a0e6da09ad77c6a243c72194c19cea3ab639e21623ce84e9",
-      "machineText": "Mulailah dari `main` karena bagian ini sama di setiap aplikasi Wails. `application.New` membuat aplikasi yang memiliki segala sesuatu selain konten window: nama, menu, dialog, layanan, dan event. `app.Window` adalah sumber pembuatan window, sedangkan `NewFluidUIWindow` meminta satu window dengan judul dan ukuran. `app.Run` memulai aplikasi dan kembali ketika aplikasi ditutup. Di macOS, aplikasi tetap berjalan setelah window terakhirnya ditutup kecuali diminta untuk berhenti, dan baris `Mac` mengajukan permintaan tersebut. Di Windows dan Linux, aplikasi berhenti dengan sendirinya.",
+      "sourceHash": "d44ac6c6bd737ad5ac62f99bbdcc65773411d020ba132d07cdd8135b2f06cb18",
+      "targetHash": "5e87ae03185c14bca2153063a98b5111f23d780bea8ea3071761bb50a992cc25",
+      "machineHash": "5e87ae03185c14bca2153063a98b5111f23d780bea8ea3071761bb50a992cc25",
+      "machineText": "Mulailah dari `main` karena bagian ini sama di setiap aplikasi Wails. `application.New` membuat aplikasi yang memiliki segala sesuatu selain konten jendela: nama, menu, dialog, layanan, dan event-nya. `app.Window` adalah sumber pembuatan jendela, dan `NewFluidUIWindow` meminta satu jendela dengan judul dan ukuran tertentu. `app.Run` memulai aplikasi dan menjalankannya hingga aplikasi berhenti; di macOS, fungsi ini tidak pernah mengembalikan kontrol. Di macOS, aplikasi tetap berjalan ketika jendela terakhirnya ditutup kecuali aplikasi meminta sebaliknya, dan baris `Mac` menyatakan permintaan tersebut. Di Windows dan Linux, aplikasi berhenti dengan sendirinya.",
       "status": "machine-translated",
       "sourcePreview": "Start at `main`, because it is the same in every Wails application. `application.New` makes the appl…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:28Z"
+      "updatedAt": "2026-12-23T00:38:44Z"
     },
     "b0036-text-01": {
       "sourceHash": "e70f5f5d5ac4c09643fc3af8cf29c8ac3badfd71aa96f20804d79c433a40a840",

@@ -12,7 +12,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 init -n <name> -t fluid-starter` | 使用 Go 创建项目，具体操作参见[创建应用程序](/experimental/fluidui/#create-an-application)。添加`--look australis`可使用另一种外观，添加`--no-git`则不创建代码仓库 |
 | `wails3 init -n <name> -t fluid-sidebar` | 从布局创建项目：`fluid-sidebar`、`fluid-tray`、`fluid-navbar`、`fluid-list-detail`、`fluid-wizard`或`fluid-launcher`，具体操作参见[从布局开始](#heading-1) |
 | `wails3 init -n <name> -t fluid-motion` | 创建动效导览：一个包含各种动画的`main.go` |
-| `wails3 init -n <name> -t fluid-components` | 创建组件库：以实时方式展示[所有组件](/experimental/fluidui/components/)，并提供可复制的 Go 代码 |
+| `wails3 init -n <name> -t fluid-components` | 创建组件库：[一个实时组件展示库](/experimental/fluidui/components/)，其中包含可供复制的 Go 代码 |
 | `wails3 init -n <name> -t demo-notes` | 创建示例：`demo-notes`、`demo-tasks`、`demo-dashboard`、`demo-chat`、`demo-gallery`或`demo-settings`。每个示例都附带样例数据和一份说明重点内容的 README |
 | `wails3 init -l --json` | 以 JSON 格式列出模板 |
 | `wails3 docs` | 在浏览器中打开 Wails 文档的首个应用程序指南 |

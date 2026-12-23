@@ -12,7 +12,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 init -n <name> -t fluid-starter` | [アプリケーションを作成する](/experimental/fluidui/#create-an-application)と同様に、Go でプロジェクトを作成します。別の外観にするには `--look australis` を追加し、リポジトリを作成しない場合は `--no-git` を追加します |
 | `wails3 init -n <name> -t fluid-sidebar` | [レイアウトから始める](#heading-1)と同様に、`fluid-sidebar`、`fluid-tray`、`fluid-navbar`、`fluid-list-detail`、`fluid-wizard`、または `fluid-launcher` のレイアウトからプロジェクトを作成します |
 | `wails3 init -n <name> -t fluid-motion` | あらゆる種類のアニメーションを収録した 1 つの `main.go` として、モーションツアーを作成します |
-| `wails3 init -n <name> -t fluid-components` | コンポーネントギャラリーを作成します。Go で動作する[すべてのコンポーネント](/experimental/fluidui/components/)が収録されており、コードをコピーできます |
+| `wails3 init -n <name> -t fluid-components` | コンポーネントギャラリーを作成します。[コンポーネントのギャラリー](/experimental/fluidui/components/)を実際に動かしながら確認でき、Go コードをコピーして利用できます |
 | `wails3 init -n <name> -t demo-notes` | `demo-notes`、`demo-tasks`、`demo-dashboard`、`demo-chat`、`demo-gallery`、または `demo-settings` のサンプルを作成します。それぞれにサンプルデータと、確認すべき箇所を説明する README が付属します |
 | `wails3 init -l --json` | テンプレートを JSON 形式で一覧表示します |
 | `wails3 docs` | Wails ドキュメントの最初のアプリケーションに関するガイドをブラウザーで開きます |

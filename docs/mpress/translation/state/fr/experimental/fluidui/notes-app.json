@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-22T11:26:47Z"
     },
     "b0002-text-01": {
-      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
-      "targetHash": "1d070beb5730f60a344d25d224100a1690d2032d5b4e6c0b157f67a4e5af4655",
-      "machineHash": "1d070beb5730f60a344d25d224100a1690d2032d5b4e6c0b157f67a4e5af4655",
-      "machineText": "Il suppose que vous connaissez [État et liaison](/experimental/fluidui/state/) et [Événements et actions](/experimental/fluidui/events/). Si vous préférez construire la même application étape par étape, suivez le tutoriel [Des notes en Go avec FluidUI](/tutorials/05-notes-fluidui/). Pour créer une application de notes sans écrire de Go, consultez [Une application de notes à partir d’un fichier de données](/experimental/constructor/notes-app/).",
+      "sourceHash": "2ed9bce0c78889c30b8557b371203aa61dd62fbb967409feac3498022f852aa0",
+      "targetHash": "e997c047742e1ea054224ad578aae3c70bffcbdf61b590bb8de0d180890dbfaa",
+      "machineHash": "e997c047742e1ea054224ad578aae3c70bffcbdf61b590bb8de0d180890dbfaa",
+      "machineText": "Ce guide suppose que vous connaissez [État et liaison](/experimental/fluidui/state/) ainsi que\n[Événements et actions](/experimental/fluidui/events/). Si vous préférez créer progressivement une application similaire avec un stockage SQLite, suivez le tutoriel [Notes en Go avec FluidUI](/tutorials/05-notes-fluidui/).\nPour créer une application de notes sans écrire de code Go, consultez\n[Une application de notes à partir d’un fichier de données](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
       "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:26:47Z"
+      "updatedAt": "2026-12-23T00:24:07Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

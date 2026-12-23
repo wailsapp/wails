@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-22T11:26:34Z"
     },
     "b0002-text-01": {
-      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
-      "targetHash": "b7baf4772da12514440b4ca056fbe71565c54cfd304beac1725ca8bc57f87b62",
-      "machineHash": "b7baf4772da12514440b4ca056fbe71565c54cfd304beac1725ca8bc57f87b62",
-      "machineText": "Vorausgesetzt werden [Zustand und Bindung](/experimental/fluidui/state/) sowie [Ereignisse und Aktionen](/experimental/fluidui/events/). Wenn du dieselbe App lieber schrittweise erstellen möchtest, folge dem Tutorial [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/). Wie du eine Notiz-App ohne Go-Code erstellst, erfährst du unter [Eine Notiz-App aus einer Datendatei](/experimental/constructor/notes-app/).",
+      "sourceHash": "2ed9bce0c78889c30b8557b371203aa61dd62fbb967409feac3498022f852aa0",
+      "targetHash": "3b4ca6cfd805febfb8d4bc4f8a733dcd55c94cabcebbc3d0bec17c384fa4713c",
+      "machineHash": "3b4ca6cfd805febfb8d4bc4f8a733dcd55c94cabcebbc3d0bec17c384fa4713c",
+      "machineText": "Vorausgesetzt werden [Zustand und Bindung](/experimental/fluidui/state/) sowie\n[Ereignisse und Aktionen](/experimental/fluidui/events/). Wenn Sie eine ähnliche Anwendung lieber Schritt für Schritt mit SQLite-Speicherung erstellen möchten, folgen Sie dem Tutorial [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/).\nWie Sie eine Notizen-App erstellen, ohne Go-Code zu schreiben, erfahren Sie unter\n[Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
       "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:26:34Z"
+      "updatedAt": "2026-12-23T00:25:49Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

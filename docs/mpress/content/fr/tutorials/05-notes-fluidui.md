@@ -15,7 +15,7 @@ FluidUI est une fonctionnalité expérimentale facultative. [Activez-la](/experi
 @end
 
 @note{type="tip"}
-Pour obtenir l’application terminée en une seule étape, consultez [Créer une application de notes](/experimental/fluidui/notes-app/). Pour en créer une sans écrire de code Go, consultez [Une application de notes à partir d’un fichier de données](/experimental/constructor/notes-app/).
+Pour créer en une seule étape une application similaire qui enregistre les données dans un fichier JSON, consultez [Listes, formulaires et données](/experimental/fluidui/notes-app/). Pour en créer une sans écrire de code Go, consultez [Une application de notes à partir d’un fichier de données](/experimental/constructor/notes-app/).
 
 @end
 
@@ -161,7 +161,7 @@ func main() {
 
 ![Trois notes dans une liste](/assets/tutorials/notes-fluidui/list.png)
 
-Commencez par `main`, car cette partie est identique dans toutes les applications Wails. `application.New` crée l’application, qui possède tout ce qui ne relève pas du contenu d’une fenêtre : son nom, ses menus, ses boîtes de dialogue, ses services et ses événements. Les fenêtres proviennent de `app.Window` et `NewFluidUIWindow` en demande une avec un titre et une taille. `app.Run` démarre l’application et rend la main lorsqu’elle se ferme. Sous macOS, une application continue de s’exécuter après la fermeture de sa dernière fenêtre, sauf indication contraire ; la ligne `Mac` fournit cette indication. Sous Windows et Linux, l’application se ferme d’elle-même.
+Commencez par `main`, car cette partie est identique dans toutes les applications Wails. `application.New` crée l’application, qui gère tout ce qui ne relève pas du contenu d’une fenêtre : son nom, ses menus, ses boîtes de dialogue, ses services et ses événements. `app.Window` permet de créer des fenêtres, et `NewFluidUIWindow` en crée une avec un titre et des dimensions. `app.Run` démarre l’application et s’exécute jusqu’à ce qu’elle se ferme ; sous macOS, cet appel ne retourne pas. Sous macOS, une application continue de s’exécuter après la fermeture de sa dernière fenêtre, sauf si elle demande le contraire, ce que fait la ligne `Mac`. Sous Windows et Linux, l’application se ferme d’elle-même.
 
 `window.Content` correspond à ce que la fenêtre affiche. Il reçoit votre fonction, qui s’exécute avant la première image et renvoie tout le contenu de la fenêtre.
 

@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-12-21T21:42:06Z"
     },
     "b0104-text-01": {
-      "sourceHash": "27938a9b32c123b1e77b98890e1d9d14f62a676b9aa260ef07a38f08a0319ac7",
-      "targetHash": "8c0b2819089a7f52c2d809b95bdd794bb97479a2b4caf7278e381692a1f08d34",
-      "machineHash": "8c0b2819089a7f52c2d809b95bdd794bb97479a2b4caf7278e381692a1f08d34",
-      "machineText": "Constructor는 이 컴퓨터에서만, 마법사나 컴포넌트가 열려 있는 동안에만 수신 대기합니다. 컴포넌트 도구만 제공하며 그 밖의 기능은 제공하지 않습니다. 에이전트는 사용자의 마우스, 키보드 또는 닫기 버튼을 제어할 수 없습니다.",
+      "sourceHash": "f3eacf6e601ddde4baa1a0fcc8e43fdf4af74b82ea75407d3e2cf4d0286b4ae6",
+      "targetHash": "4d3122e1d4e04e95006803e5858f9bc6d366b57725e4714d3806acbfdc1c6e1d",
+      "machineHash": "4d3122e1d4e04e95006803e5858f9bc6d366b57725e4714d3806acbfdc1c6e1d",
+      "machineText": "Constructor는 이 컴퓨터에서만, 그리고 마법사나 컴포넌트가 열려 있는 동안에만 수신 대기합니다. 컴포넌트 도구와 두 가지 튜토리얼 도구만 제공하며, 창을 조작하는 도구는 제공하지 않습니다. 에이전트는 사용자의 마우스, 키보드 또는 닫기 버튼에 접근할 수 없습니다.",
       "status": "machine-translated",
       "sourcePreview": "Constructor listens only on this computer, and only while the wizard or the component is open. It of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:06Z"
+      "updatedAt": "2026-12-23T00:32:56Z"
     },
     "b0105-heading-01": {
       "sourceHash": "1a766f8f96efa4185fafbc67f9f582b292238974c64d2ffc599ee5a8f8012988",
@@ -1291,16 +1291,16 @@
       "updatedAt": "2026-12-21T21:42:06Z"
     },
     "b0111-text-01": {
-      "sourceHash": "0c9110cfbdec493b99d145cd8ddf48b83bfbe4979d8a66d95335dc0df3f9cb7b",
-      "targetHash": "61dbc2f8f992041dd9d82408b5d958de90e25bea1d30a9854d8c9d08e1422332",
-      "machineHash": "61dbc2f8f992041dd9d82408b5d958de90e25bea1d30a9854d8c9d08e1422332",
-      "machineText": "처음 두 서버의 모든 도구는 [스크린샷 및 AI 에이전트](/experimental/fluidui/agents/)에, 뷰 도구는 [AI 에이전트와 작업하기](/experimental/constructor/agents/)에 나열되어 있습니다.",
+      "sourceHash": "83df6fd369c31990506e986b66647ca7239757e3dbc9ef80d8f7c2b06bfdb775",
+      "targetHash": "7592bbaacc7b09296aae397fe0171fe3749503f5cbe5664ef52717c30d1d95c2",
+      "machineHash": "7592bbaacc7b09296aae397fe0171fe3749503f5cbe5664ef52717c30d1d95c2",
+      "machineText": "실행 중인 애플리케이션의 도구는\n[스크린샷 및 AI 에이전트](/experimental/fluidui/agents/)와 [AI 에이전트와 작업하기](/experimental/constructor/agents/)의 모든 `wails3 mcp` 도구에 나와 있습니다.",
       "status": "machine-translated",
-      "sourcePreview": "Every tool of the first two servers is listed in [Screenshots and AI agents](/experimental/fluidui/a…",
+      "sourcePreview": "The running application's tools are listed in [Screenshots and AI agents](/experimental/fluidui/agen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:06Z"
+      "updatedAt": "2026-12-23T00:32:56Z"
     },
     "b0112-text-01": {
       "sourceHash": "dbafc229df687190f3332f7df135180dcaaca153fa1ef16864705ee82df18a71",

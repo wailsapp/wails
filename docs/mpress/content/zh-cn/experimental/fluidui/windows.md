@@ -82,7 +82,8 @@ func main() {
 
 ### 透明窗口
 
-透明窗口可使用`BackgroundType: application.BackgroundTypeTranslucent`或`Transparent`；在 macOS 上还可使用`Mac.Backdrop`，其中可以采用 Liquid Glass；在 Windows 上则可使用`Windows.BackdropType`，以采用 Mica 和 Acrylic。页面将停止绘制，从而显示背板，而小部件和文本仍像往常一样绘制在其上。这里使用的是主题的`Background`：除非主题自身为其指定了一定透明度，否则它会被清除；如果指定了透明度，则会为背板着色。对于内容区域等应保持不透明的部分，请使用`fluidui.ColorCard`进行绘制。
+在 Windows 和 Linux 上，透视窗口由`BackgroundType:
+application.BackgroundTypeTranslucent`或`Transparent`实现；在 Windows 上，`Windows.BackdropType`用于选择 Mica 或 Acrylic。在 macOS 上，`BackgroundType`并不起决定作用：真正让窗口透视的是`Mac.Backdrop`，它可以是 Liquid Glass。页面将停止绘制，因而显露出背景，而你的微件和文本仍会照常绘制在背景之上。这就是主题的`Background`：除非主题本身为其设置了一定的透明度，否则它会被清除；如果设置了透明度，则会为背景着色。对于内容区域等应保持不透明的部分，请使用`fluidui.ColorCard`进行绘制。
 
 ### 侧边栏
 

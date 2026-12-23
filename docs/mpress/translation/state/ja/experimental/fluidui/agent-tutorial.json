@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-12-21T21:42:15Z"
     },
     "b0104-text-01": {
-      "sourceHash": "27938a9b32c123b1e77b98890e1d9d14f62a676b9aa260ef07a38f08a0319ac7",
-      "targetHash": "2f6c14a373851b7802dcafcf74e7023cd37de1fc30b90f0d01cc72bb094744fd",
-      "machineHash": "2f6c14a373851b7802dcafcf74e7023cd37de1fc30b90f0d01cc72bb094744fd",
-      "machineText": "Constructor はこのコンピューター上でのみ、ウィザードまたはコンポーネントを開いている間だけ待ち受けます。提供されるのはコンポーネント用ツールだけです。エージェントは、マウス、キーボード、閉じるボタンにはアクセスできません。",
+      "sourceHash": "f3eacf6e601ddde4baa1a0fcc8e43fdf4af74b82ea75407d3e2cf4d0286b4ae6",
+      "targetHash": "d31ce7578bc824b3217790f3eae41153411ee8ddce71ae2a04c850be997ecfe8",
+      "machineHash": "d31ce7578bc824b3217790f3eae41153411ee8ddce71ae2a04c850be997ecfe8",
+      "machineText": "Constructor は、このコンピューター上で、ウィザードまたはコンポーネントが開いている間だけ待ち受けます。提供されるのはコンポーネント用ツールと2つのチュートリアル用ツールだけで、ウィンドウを操作するツールは提供されません。エージェントは、マウス、キーボード、閉じるボタンにはアクセスできません。",
       "status": "machine-translated",
       "sourcePreview": "Constructor listens only on this computer, and only while the wizard or the component is open. It of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:15Z"
+      "updatedAt": "2026-12-23T00:30:58Z"
     },
     "b0105-heading-01": {
       "sourceHash": "1a766f8f96efa4185fafbc67f9f582b292238974c64d2ffc599ee5a8f8012988",
@@ -1291,16 +1291,16 @@
       "updatedAt": "2026-12-21T21:42:15Z"
     },
     "b0111-text-01": {
-      "sourceHash": "0c9110cfbdec493b99d145cd8ddf48b83bfbe4979d8a66d95335dc0df3f9cb7b",
-      "targetHash": "ba7e158f11556031cc6a393146ff9b84f4994cf11144f64eeee24d9c289d1aef",
-      "machineHash": "ba7e158f11556031cc6a393146ff9b84f4994cf11144f64eeee24d9c289d1aef",
-      "machineText": "最初の2つのサーバーの全ツールは [スクリーンショットと AI エージェント](/experimental/fluidui/agents/)に、ビューツールは [AI エージェントを利用する](/experimental/constructor/agents/)に一覧表示されています。",
+      "sourceHash": "83df6fd369c31990506e986b66647ca7239757e3dbc9ef80d8f7c2b06bfdb775",
+      "targetHash": "0ca3dc1e48649822d131659903306ac4c43a3b4676db84e080c9cb6b47cc3efe",
+      "machineHash": "0ca3dc1e48649822d131659903306ac4c43a3b4676db84e080c9cb6b47cc3efe",
+      "machineText": "実行中のアプリケーションで使用できるツールについては、[スクリーンショットと AI エージェント](/experimental/fluidui/agents/)、および[AI エージェントと連携する](/experimental/constructor/agents/)の各 `wails3 mcp` ツールを参照してください。",
       "status": "machine-translated",
-      "sourcePreview": "Every tool of the first two servers is listed in [Screenshots and AI agents](/experimental/fluidui/a…",
+      "sourcePreview": "The running application's tools are listed in [Screenshots and AI agents](/experimental/fluidui/agen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:15Z"
+      "updatedAt": "2026-12-23T00:30:58Z"
     },
     "b0112-text-01": {
       "sourceHash": "dbafc229df687190f3332f7df135180dcaaca153fa1ef16864705ee82df18a71",

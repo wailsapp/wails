@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T22:30:43Z"
     },
     "b0014-text-01": {
-      "sourceHash": "1219d1ca71a2454ace4b9326a02db3ec48742b32d0ece426fffd09dfae9fa775",
-      "targetHash": "1946c056af9b4fbc7bb7f228bb9644d4cd5017ed5c5707502e9b9aaf01b6df34",
-      "machineHash": "1946c056af9b4fbc7bb7f228bb9644d4cd5017ed5c5707502e9b9aaf01b6df34",
-      "machineText": "Ein transparentes Fenster ist `BackgroundType: application.BackgroundTypeTranslucent` oder `Transparent`, unter macOS außerdem `Mac.Backdrop`, das Liquid Glass sein kann, und unter Windows `Windows.BackdropType` für Mica und Acrylic. Die Seite wird nicht mehr gezeichnet, sodass der Hintergrund sichtbar wird; Ihre Widgets und Texte werden wie gewohnt darauf dargestellt. Dabei handelt es sich um `Background` des Designs: Es wird transparent, sofern ihm Ihr Design nicht eine eigene Transparenz zuweist, die den Hintergrund dann einfärbt. Zeichnen Sie Bereiche, die deckend bleiben sollen, etwa einen Inhaltsbereich, mit `fluidui.ColorCard`.",
+      "sourceHash": "1891c7124c39a0a8f93c33fa3b08cdbecd4d23c7e4473ade629557cc57c91dc8",
+      "targetHash": "595e8e5aa5ec2f6fba24ee8746baa935e3df3268bf8953cfcd74dfe041eecae0",
+      "machineHash": "595e8e5aa5ec2f6fba24ee8746baa935e3df3268bf8953cfcd74dfe041eecae0",
+      "machineText": "Unter Windows und Linux wird ein Fenster mit `BackgroundType:\napplication.BackgroundTypeTranslucent` oder `Transparent` transparent; unter Windows wählt `Windows.BackdropType` Mica oder Acrylic aus. Unter macOS ist nicht `BackgroundType` entscheidend: `Mac.Backdrop`, das Liquid Glass sein kann, macht das Fenster transparent. Die Seite wird nicht mehr gezeichnet, sodass der Hintergrund durchscheint; Ihre Widgets und Texte werden wie gewohnt darauf gezeichnet. Dabei handelt es sich um `Background` des Themes: Diese Fläche wird transparent dargestellt, sofern Ihr Theme ihr nicht selbst eine gewisse Deckkraft verleiht, die dann den Hintergrund einfärbt. Zeichnen Sie Bereiche, die deckend bleiben sollen, etwa einen Inhaltsbereich, mit `fluidui.ColorCard`.",
       "status": "machine-translated",
-      "sourcePreview": "A see-through window is `BackgroundType: application.BackgroundTypeTranslucent` or `Transparent`, an…",
+      "sourcePreview": "On Windows and Linux a see-through window is `BackgroundType: application.BackgroundTypeTranslucent`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:30:43Z"
+      "updatedAt": "2026-12-23T00:25:42Z"
     },
     "b0015-heading-01": {
       "sourceHash": "75e33005ca33c35cfcee047dd849a8693976b036f83a8d71427a53020f5d83f5",

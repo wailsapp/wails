@@ -59,6 +59,7 @@ Run은 애플리케이션의 동작도 기록합니다. Console 옆의 **Timelin
 
 ## 창 크기 시험
 
-애플리케이션 창 크기는 Design에서 설정합니다. 창을 선택한 다음 Inspector에서 "Compact desktop · 800 × 600", "Phone · 390 × 844", "Tablet · 820 × 1180" 등의 **Viewport preset**을 선택하거나 너비와 높이를 입력합니다. **Rotate orientation**은 너비와 높이를 서로 바꿉니다. 창 크기의 단위는 논리 픽셀입니다.
+애플리케이션 창 크기는 Design에서 설정합니다. Inspector의 **프로젝트** 탭을 열고 "컴팩트 데스크톱 · 800 × 600", "휴대전화 · 390 × 844", "태블릿 · 820 × 1180" 중에서 **뷰포트 프리셋**을 선택하거나 너비와 높이를 입력합니다. **방향 회전**을 사용하면 두 값이 서로 바뀝니다.
+창 크기의 단위는 논리적 픽셀입니다.
 
 다음: [Build, package and sign](/experimental/constructor/deploy/).

@@ -116,8 +116,8 @@ Masing-masing berikut ini merupakan metode pada suatu elemen. Metode tersebut me
 | `BindEnabled` | `bool` | elemen apa pun | menampilkan |
 | `BindVisible` | `bool` | elemen apa pun; dialog atau overlay lain dibuka dan ditutup | menampilkan |
 | `BindOpen` | `bool` | dialog, dialog peringatan, sheet, drawer, popover, kartu hover, elemen yang dapat diciutkan, akordeon | dua arah |
-| `BindTitle` | `string` | dialog, dialog peringatan, sheet, drawer, popover, kartu hover | menampilkan |
-| `BindDescription` | `string` | dialog, dialog peringatan, sheet, drawer, popover, kartu hover | menampilkan |
+| `BindTitle` | `string` | dialog, dialog peringatan, lembar, popover, kartu saat diarahkan (drawer mengambil judulnya dari `DrawerOptions`) | menampilkan |
+| `BindDescription` | `string` | dialog, dialog peringatan, lembar, popover, kartu saat diarahkan | menampilkan |
 | `BindError` | `string` | input, area teks, pemilih tanggal, atau pemilih waktu yang berada dalam formulir; nilai kosong akan menghapusnya | menampilkan |
 | `BindImage` | `string`, sumber gambar | gambar, avatar | menampilkan |
 | `BindMorphState` | `string` | elemen dengan status morph | menampilkan |

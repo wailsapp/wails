@@ -481,28 +481,28 @@
       "updatedAt": "2026-12-21T21:52:53Z"
     },
     "b0044-text-01": {
-      "sourceHash": "5bb387055e3ca4f33d76cc93c7a4f49cf09fa98c75208db90c18ed5cf5973fd7",
-      "targetHash": "f7e0029443cbf3d8633fef0c9a0391a729d1dd49b7d3347b292481e29a0cb3bc",
-      "machineHash": "f7e0029443cbf3d8633fef0c9a0391a729d1dd49b7d3347b292481e29a0cb3bc",
-      "machineText": "著色器會在第一次使用時編譯，這可能需要一些時間，因此首次播放較長的著色器時可能會跳過幾個影格。`ConfigureComponentTransition`會立即編譯著色器，並在不變更執行中效果的情況下傳回編譯錯誤；若希望及早發現問題，請透過按鈕或在啟動時呼叫它。原始碼上限為64 KiB，且同一時間最多保留32個已編譯的著色器。",
+      "sourceHash": "8b2291935427ec18c3682e6ea782c41a517af59f251653fa20c3795da26d492b",
+      "targetHash": "c87c8210637ebbfc5764b6de8eed832547310da86b00363b9c65423b52e9bf7b",
+      "machineHash": "c87c8210637ebbfc5764b6de8eed832547310da86b00363b9c65423b52e9bf7b",
+      "machineText": "著色器會在首次使用時編譯，這可能需要一點時間，因此較長的著色器首次播放時可能會略過幾個畫格。視窗開始繪製後，`ConfigureComponentTransition` 會立即編譯著色器；若發生編譯錯誤，則會傳回錯誤而不變更目前生效的效果，因此若想提早發現問題，可從按鈕呼叫它。若在視窗仍在開啟時設定著色器，系統會在第一個畫格檢查它；若小工具的著色器失敗，則會回退為淡入淡出效果。原始碼大小上限為 64 KiB，且同一時間最多保留 32 個已編譯的著色器。",
       "status": "machine-translated",
       "sourcePreview": "A shader is compiled when it is first used, which can take a moment, so the first play of a long sha…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:53Z"
+      "updatedAt": "2026-12-23T00:36:13Z"
     },
     "b0045-text-01": {
-      "sourceHash": "e440af4fd8cd330ccd004264276aa90a76e9710a83475e386acbb7ca1b266ea1",
-      "targetHash": "74ae0b34bcde3c7a96c572b60020b1b1f8590d026cd323f0224e2612336eb872",
-      "machineHash": "74ae0b34bcde3c7a96c572b60020b1b1f8590d026cd323f0224e2612336eb872",
-      "machineText": "著色器只會移動像素，不會改變其他任何內容。點擊位置仍以版面配置為準。著色器需要 GPU，因此`wails3 shot`會以轉場結束時的狀態顯示元件。",
+      "sourceHash": "3aec27f7f3e2c84004835416ca9b19a9ef04ab717c7c3ea42c00b88be07c0512",
+      "targetHash": "289c5d70e0cb59d150b4dee8747c522086d1f012c0d0f856bb92d5ef0d21bdd1",
+      "machineHash": "289c5d70e0cb59d150b4dee8747c522086d1f012c0d0f856bb92d5ef0d21bdd1",
+      "machineText": "著色器只會移動像素，不會改變其他任何內容。點擊位置仍以版面配置為準。`wails3 shot` 會以減少動態效果的方式繪製，因此會顯示元件完成轉場後的狀態。",
       "status": "machine-translated",
-      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so …",
+      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. `wails3 shot` draws with …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:53Z"
+      "updatedAt": "2026-12-23T00:36:13Z"
     },
     "b0046-text-01": {
       "sourceHash": "a136e6c97b4c863b0fcb58c4b0a5edaccebf9832f000d9c8978d3b68e108fd9e",

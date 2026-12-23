@@ -77,9 +77,9 @@ func shader() fluidui.Element {
 
 `uv` bergerak dari 0 ke 1 melintasi komponen, sedangkan `progress` bergerak dari 0 saat tersembunyi ke 1 saat ditampilkan. `color` adalah warna komponen yang telah dipraperkalikan pada titik tersebut, dan nilai yang Anda kembalikan juga harus dipraperkalikan. `params` menyimpan empat `Parameters`, yang dapat berubah tanpa mengompilasi apa pun.
 
-Shader dikompilasi saat pertama kali digunakan, dan proses ini dapat memerlukan waktu sejenak. Karena itu, pemutaran pertama shader yang panjang dapat melewatkan beberapa frame. `ConfigureComponentTransition` langsung mengompilasinya dan mengembalikan galat kompilasi tanpa mengubah efek yang aktif. Jadi, panggil fungsi tersebut dari tombol atau saat aplikasi dimulai jika Anda ingin mengetahui galat lebih awal. Ukuran kode sumber dibatasi hingga 64 KiB, dan maksimal 32 shader terkompilasi disimpan pada satu waktu.
+Shader dikompilasi saat pertama kali digunakan, yang dapat memerlukan waktu sesaat, sehingga pemutaran pertama shader yang panjang dapat melewatkan beberapa frame. Setelah jendela mulai menggambar, `ConfigureComponentTransition` langsung mengompilasinya dan mengembalikan galat kompilasi tanpa mengubah efek yang sedang aktif, jadi panggil fungsi tersebut dari sebuah tombol jika Anda lebih suka mengetahui galat lebih awal. Shader yang ditetapkan saat jendela masih dibuka akan diperiksa pada frame pertamanya, dan widget yang shader-nya gagal akan kembali menggunakan efek fade. Ukuran sumber dibatasi hingga 64 KiB, dan maksimal 32 shader terkompilasi disimpan pada satu waktu.
 
-Shader hanya memindahkan piksel. Klik tetap diterima di posisi yang ditentukan oleh tata letak. Shader memerlukan GPU, sehingga `wails3 shot` menampilkan komponen pada keadaan akhir transisinya.
+Shader hanya memindahkan piksel dan tidak melakukan hal lain. Klik diterima di lokasi yang ditentukan oleh tata letak. `wails3 shot` menggambar dengan gerakan yang dikurangi, sehingga komponen ditampilkan pada akhir transisinya.
 
 Shader hanya tersedia dari Go. File tampilan dapat menyebutkan efek bawaan, tetapi tidak menyediakan bentuk untuk shader. Lihat [Gerakan dalam tampilan](/experimental/fluidui/motion/views/).
 

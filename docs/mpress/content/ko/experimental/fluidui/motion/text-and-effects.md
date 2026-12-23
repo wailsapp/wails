@@ -5,7 +5,7 @@ slug: "experimental/fluidui/motion/text-and-effects"
 sourcePath: "experimental/fluidui/motion/text-and-effects.md"
 ---
 
-이 기능들은 GPU에서 실행되므로 GPU가 필요합니다. `wails3 shot` 및 GPU가 없는 컴퓨터에서는 일반 텍스트를 표시하고 유리 대신 불투명한 표면을 표시합니다.
+이 효과들은 GPU에서 실행됩니다. `wails3 shot`은 모션을 줄여 그리므로 애니메이션 텍스트가 일반 텍스트로 표시되며, 글라스 효과는 그대로 그려집니다. `GlassOptions.ReducedTransparency`이 설정되어 있거나 렌더러가 배경을 그릴 수 없는 경우, 글라스는 불투명한 표면으로 표시됩니다.
 
 ## 텍스트
 

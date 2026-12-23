@@ -116,8 +116,8 @@ Chacune des méthodes suivantes appartient à un élément. Elle accepte une `Re
 | `BindEnabled` | `bool` | tout élément | affichage |
 | `BindVisible` | `bool` | tout élément ; une boîte de dialogue ou une autre superposition s’ouvre et se ferme | affichage |
 | `BindOpen` | `bool` | boîte de dialogue, boîte de dialogue d’alerte, panneau, tiroir, fenêtre contextuelle, carte au survol, élément réductible, accordéon | bidirectionnel |
-| `BindTitle` | `string` | boîte de dialogue, boîte de dialogue d’alerte, panneau, tiroir, fenêtre contextuelle, carte au survol | affichage |
-| `BindDescription` | `string` | boîte de dialogue, boîte de dialogue d’alerte, panneau, tiroir, fenêtre contextuelle, carte au survol | affichage |
+| `BindTitle` | `string` | boîte de dialogue, boîte de dialogue d’alerte, feuille, fenêtre contextuelle, carte au survol (un tiroir reprend le titre de `DrawerOptions`) | affichage |
+| `BindDescription` | `string` | boîte de dialogue, boîte de dialogue d’alerte, feuille, fenêtre contextuelle, carte au survol | affichage |
 | `BindError` | `string` | champ de saisie, zone de texte, sélecteur de date ou sélecteur d’heure appartenant à un formulaire ; une valeur vide l’efface | affichage |
 | `BindImage` | `string`, une source d’image | image, avatar | affichage |
 | `BindMorphState` | `string` | un élément doté d’états de morphing | affichage |

@@ -24,8 +24,8 @@ A barra superior é a barra de título da janela; portanto, arraste qualquer par
 - **O seletor de janelas**, ao lado da marca, quando o projeto tem mais de uma janela.
 - **À direita**, da esquerda para a direita:
   - **Executar**, que se transforma em **Parar** enquanto o aplicativo está em execução.
-  - **Depurar**, enquanto nada está em execução.
-  - **Reiniciar do zero**, enquanto o aplicativo está em execução, para interrompê-lo e iniciá-lo novamente com o estado limpo.
+  - **Depurar**, quando nada estiver em execução, exceto em Implantar.
+  - **Reiniciar do zero**, enquanto o aplicativo estiver em execução, exceto em Implantar, que o interrompe e o inicia novamente com o estado limpo.
   - Em Teste, **Mostrar aplicativo**, que traz para a frente a janela do aplicativo em execução.
   - **Salvar tudo**, que fica esmaecido quando não há nada para salvar.
   - **Aparência**: Sistema, Claro ou Escuro.
@@ -64,7 +64,7 @@ Cada estágio mantém sua própria disposição, e um projeto é aberto no está
 
 - Arraste uma guia para movê-la para outro grupo ou para a borda de um grupo a fim de dividi-lo.
 - O botão **×** de uma guia a fecha. O botão da lista de guias do grupo, **Reabrir uma guia…**, lista as guias abertas e restaura as que foram fechadas.
-- O menu de um grupo permite fazê-lo flutuar, maximizá-lo (Ctrl+Shift+Enter, ⌘⇧Enter no macOS), defini-lo como **Ocultar automaticamente**, para que seja recolhido em uma faixa até você precisar dele, ou abri-lo em uma janela própria. Escape recolhe uma faixa aberta e sai de um grupo maximizado.
+- O menu de um grupo permite torná-lo flutuante, maximizá-lo (Ctrl+Shift+Enter; ⌘⇧Enter no macOS) ou defini-lo como **Ocultar automaticamente**, para que ele se recolha em uma faixa até ser necessário. A tecla Escape oculta uma faixa expandida e sai de um grupo maximizado.
 - **Redefinir layout**, no menu Mais, restaura a disposição original do estágio atual.
 
 ## Onde o Constructor armazena os itens

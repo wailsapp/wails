@@ -331,7 +331,11 @@ Dans une vue JSON, `background` accepte les mêmes valeurs que son équivalent C
 
 ### Images dans une vue
 
-`url(file)` désigne un fichier situé dans le dossier de la vue. Placez les images dans le dossier `views/assets` du projet et désignez-les sous la forme `url(assets/photo.jpg)`. Ce dossier est intégré avec les vues ; les images sont donc également présentes dans l’application compilée. Une image située ailleurs peut s’afficher pendant que vous travaillez sur la vue, mais elle est exclue du binaire.
+`url(file)` désigne un fichier du dossier de la vue. Placez les images dans le dossier
+`views/assets` du projet et référencez-les sous la forme `url(assets/photo.jpg)`. Ce dossier est intégré avec
+les vues, de sorte que les images figurent également dans l’application compilée. Les fichiers PNG, JPEG et GIF placés directement à côté des
+vues sont eux aussi inclus. Une image située ailleurs peut s’afficher pendant que vous travaillez sur la vue, mais elle
+n’est pas incluse dans le binaire.
 
 ### Taille, répétition et position
 

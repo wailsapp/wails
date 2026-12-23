@@ -116,8 +116,8 @@ Cada um destes é um método de um elemento. Ele recebe uma `Ref` do tipo indica
 | `BindEnabled` | `bool` | qualquer elemento | exibe |
 | `BindVisible` | `bool` | qualquer elemento; uma caixa de diálogo ou outra sobreposição abre e fecha | exibe |
 | `BindOpen` | `bool` | caixa de diálogo, caixa de diálogo de alerta, painel, gaveta, popover, cartão ao passar o cursor, elemento recolhível, sanfona | nos dois sentidos |
-| `BindTitle` | `string` | caixa de diálogo, caixa de diálogo de alerta, painel, gaveta, popover, cartão ao passar o cursor | exibe |
-| `BindDescription` | `string` | caixa de diálogo, caixa de diálogo de alerta, painel, gaveta, popover, cartão ao passar o cursor | exibe |
+| `BindTitle` | `string` | caixa de diálogo, caixa de diálogo de alerta, painel, popover, cartão exibido ao passar o cursor (um drawer obtém seu título de `DrawerOptions`) | exibe |
+| `BindDescription` | `string` | caixa de diálogo, caixa de diálogo de alerta, painel, popover, cartão exibido ao passar o cursor | exibe |
 | `BindError` | `string` | campo de entrada, área de texto, seletor de data ou seletor de hora que esteja em um formulário; um valor vazio o limpa | exibe |
 | `BindImage` | `string`, uma fonte de imagem | imagem, avatar | exibe |
 | `BindMorphState` | `string` | um elemento com estados de transformação | exibe |

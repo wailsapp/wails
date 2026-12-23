@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-22T11:26:54Z"
     },
     "b0002-text-01": {
-      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
-      "targetHash": "9f8e07835d9d33dcc4d0db78436fbaa3dd8ce7bbc9f863fc87d06d3be12edafa",
-      "machineHash": "9f8e07835d9d33dcc4d0db78436fbaa3dd8ce7bbc9f863fc87d06d3be12edafa",
-      "machineText": "本指南假設你已閱讀[狀態與繫結](/experimental/fluidui/state/)和[事件與動作](/experimental/fluidui/events/)。如果你想逐步建置同一個應用程式，請依照教學[使用 Go 與 FluidUI 製作筆記應用程式](/tutorials/05-notes-fluidui/)操作。若要在不撰寫 Go 的情況下製作筆記應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。",
+      "sourceHash": "2ed9bce0c78889c30b8557b371203aa61dd62fbb967409feac3498022f852aa0",
+      "targetHash": "0f9bcde73bb65aff7e10e68460f38181ff2fa764d33f89e237a5824533c9f734",
+      "machineHash": "0f9bcde73bb65aff7e10e68460f38181ff2fa764d33f89e237a5824533c9f734",
+      "machineText": "本文假設你已閱讀[狀態與繫結](/experimental/fluidui/state/)和\n[事件與動作](/experimental/fluidui/events/)。如果你想逐步建置使用 SQLite 儲存資料的類似應用程式，請依照教學[使用 Go 與 FluidUI 建置筆記應用程式](/tutorials/05-notes-fluidui/)操作。\n若要在不撰寫 Go 程式碼的情況下建立筆記應用程式，請參閱\n[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。",
       "status": "machine-translated",
       "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:26:54Z"
+      "updatedAt": "2026-12-23T00:36:50Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

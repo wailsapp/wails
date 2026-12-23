@@ -77,9 +77,9 @@ func shader() fluidui.Element {
 
 `uv` verläuft über die Komponente von 0 bis 1 und `progress` von 0 im ausgeblendeten Zustand bis 1 im eingeblendeten Zustand. `color` ist die vormultiplizierte Farbe der Komponente an diesem Punkt; auch der zurückgegebene Wert muss vormultipliziert sein. `params` enthält die vier `Parameters`, die sich ändern lassen, ohne etwas zu kompilieren.
 
-Ein Shader wird bei seiner ersten Verwendung kompiliert. Das kann einen Moment dauern, sodass bei der ersten Wiedergabe eines langen Shaders einige Frames übersprungen werden können. `ConfigureComponentTransition` kompiliert ihn sofort und gibt einen Kompilierungsfehler zurück, ohne den laufenden Effekt zu ändern. Rufe die Funktion daher über eine Schaltfläche oder beim Start auf, wenn du Fehler lieber frühzeitig erkennen möchtest. Der Quelltext ist auf 64 KiB begrenzt und es werden jeweils bis zu 32 kompilierte Shader vorgehalten.
+Ein Shader wird bei seiner ersten Verwendung kompiliert. Das kann einen Moment dauern, sodass bei der ersten Wiedergabe eines langen Shaders einige Frames übersprungen werden können. Sobald das Fenster gerendert wird, kompiliert `ConfigureComponentTransition` ihn sofort und gibt einen Kompilierungsfehler zurück, ohne den aktiven Effekt zu ändern. Rufen Sie die Funktion daher über eine Schaltfläche auf, wenn Sie Fehler lieber frühzeitig erkennen möchten. Ein Shader, der gesetzt wird, während sich das Fenster noch öffnet, wird beim ersten Frame geprüft. Schlägt der Shader eines Widgets fehl, wird ersatzweise ein Überblendeffekt verwendet. Der Quelltext ist auf 64 KiB begrenzt, und es werden gleichzeitig bis zu 32 kompilierte Shader vorgehalten.
 
-Ein Shader verschiebt Pixel und sonst nichts. Klicks treffen die vom Layout festgelegten Positionen. Ein Shader benötigt eine GPU, daher zeigt `wails3 shot` die Komponente im Endzustand ihres Übergangs an.
+Ein Shader verschiebt Pixel und nichts anderes. Klicks werden dort registriert, wo es das Layout vorgibt. `wails3 shot` rendert mit reduzierter Bewegung und zeigt die Komponente daher am Ende ihres Übergangs an.
 
 Shader sind nur über Go verfügbar. Eine View-Datei kann einen integrierten Effekt angeben, bietet jedoch keine Möglichkeit, einen Shader zu definieren. Siehe [Bewegung in Views](/experimental/fluidui/motion/views/).
 

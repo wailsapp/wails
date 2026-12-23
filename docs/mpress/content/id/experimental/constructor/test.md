@@ -57,6 +57,7 @@ Jika Anda menyimpan saat eksekusi dijeda, aplikasi harus melanjutkan eksekusi ag
 
 ## Mencoba ukuran
 
-Ukuran jendela aplikasi diatur dalam Desain. Pilih jendelanya, lalu di Inspektur pilih **Preset viewport**, mulai dari "Desktop ringkas · 800 × 600" hingga "Ponsel · 390 × 844" dan "Tablet · 820 × 1180", atau ketik lebar dan tinggi. **Putar orientasi** menukar keduanya. Ukuran jendela dinyatakan dalam piksel logis.
+Ukuran jendela aplikasi diatur di Design. Buka tab **Project** di Inspector, lalu pilih **Viewport preset**, mulai dari "Compact desktop · 800 × 600" hingga "Phone · 390 × 844" dan "Tablet · 820 × 1180", atau masukkan lebar dan tinggi. **Rotate orientation** akan menukar keduanya.
+Ukuran jendela dinyatakan dalam piksel logis.
 
 Berikutnya: [Bangun, paketkan, dan tanda tangani](/experimental/constructor/deploy/).

@@ -15,7 +15,7 @@ O FluidUI é um recurso experimental opcional. [Ative-o](/experimental/fluidui/#
 @end
 
 @note{type="tip"}
-Para criar o aplicativo completo em uma única etapa, consulte [Criar um aplicativo de notas](/experimental/fluidui/notes-app/). Para criá-lo sem escrever código Go, consulte [Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).
+Para ver um aplicativo semelhante criado em uma única etapa, que salva os dados em um arquivo JSON, consulte [Listas, formulários e dados](/experimental/fluidui/notes-app/). Para criar um sem escrever código Go, consulte [Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).
 
 @end
 
@@ -161,7 +161,7 @@ func main() {
 
 ![Três notas em uma lista](/assets/tutorials/notes-fluidui/list.png)
 
-Comece por `main`, pois ele é igual em todos os aplicativos Wails. `application.New` cria o aplicativo, que controla tudo o que não é o conteúdo de uma janela: nome, menus, caixas de diálogo, serviços e eventos. As janelas vêm de `app.Window`, e `NewFluidUIWindow` solicita uma delas, com título e tamanho. `app.Run` inicia o aplicativo e retorna quando ele é encerrado. No macOS, um aplicativo continua em execução quando sua última janela é fechada, a menos que solicite o contrário, e a linha `Mac` faz essa solicitação. No Windows e no Linux, ele é encerrado automaticamente.
+Comece por `main`, pois essa parte é igual em todos os aplicativos Wails. `application.New` cria o aplicativo, que contém tudo o que não faz parte do conteúdo de uma janela: nome, menus, caixas de diálogo, serviços e eventos. `app.Window` é a origem das janelas, e `NewFluidUIWindow` solicita uma delas, com título e tamanho. `app.Run` inicia o aplicativo e permanece em execução até que ele seja encerrado; no macOS, essa chamada não retorna. No macOS, um aplicativo continua em execução quando sua última janela é fechada, a menos que solicite o contrário, e a linha `Mac` faz essa solicitação. No Windows e no Linux, o aplicativo é encerrado automaticamente.
 
 `window.Content` é o que a janela exibe. Ele recebe sua função, que é executada antes do primeiro quadro e retorna tudo o que aparece na janela.
 

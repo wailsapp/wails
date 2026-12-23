@@ -1,11 +1,11 @@
 ---
 title: "Galeri komponen"
-description: "Buat proyek yang memuat dan menjalankan semua komponen FluidUI, termasuk tombol, bagan, peta, dan penampil PDF, lalu salin kode Go untuk komponen mana pun."
+description: "Buat proyek dengan galeri langsung komponen FluidUI, termasuk tombol, bagan, peta, dan penampil PDF, lalu salin kode Go untuk komponen mana pun."
 slug: "experimental/fluidui/components"
 sourcePath: "experimental/fluidui/components.md"
 ---
 
-Satu templat memuat semua komponen dan masing-masing dapat digunakan. Buat proyek dari templat tersebut:
+Satu templat menampilkan banyak komponen yang semuanya berfungsi. Buat proyek dari templat tersebut:
 
 ```sh
 wails3 init -n components -t fluid-components
@@ -59,12 +59,13 @@ wails3 dev
 
 ### Beralih antara tema terang dan gelap
 
-Sakelar di header beralih antara tema terang dan gelap, dan jendela mengikuti pilihan desktop Anda sampai Anda menggunakan sakelar tersebut.
+Sakelar di header beralih antara tema terang dan gelap, sedangkan jendela mengikuti pilihan desktop Anda. Setelah Anda menggunakannya, pilihan sakelar tetap berlaku hingga pengaturan desktop berubah lagi.
 
 ## Yang tersedia di dalamnya
 
 - Kontrol: tombol, tombol yang hanya mengonfirmasi saat ditahan, sakelar, penggeser, kenop putar, input, tag, tanggal dan waktu, warna, menu, serta menu konteks.
-- Data: grid data dengan pengurutan, pemfilteran, paginasi, dan sel yang dapat Anda edit; grid virtual berisi 1,200 kartu; pohon; daftar properti; serta kerangka.
+- Data: grid data dengan fitur pengurutan, pengubahan ukuran, pengubahan urutan, dan paginasi; grid data dengan sel yang dapat Anda edit; grid virtual berisi
+  1,200 kartu; pohon; daftar properti; dan kerangka.
 - Bagan: batang, donat, peta pohon, kurva rona, dan graf relasi.
 - Dokumen: teks kaya yang dapat Anda edit, Markdown, diff terpadu, terminal, dan penampil PDF.
 - Tata letak: panel tertambat yang dapat Anda pisahkan dengan menyeretnya dan pasang kembali, tata letak grid, tumpukan kartu, serta dialog.

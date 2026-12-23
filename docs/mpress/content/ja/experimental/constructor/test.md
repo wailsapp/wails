@@ -57,6 +57,7 @@ Run は、アプリケーションの動作も記録します。Console の横�
 
 ## サイズを試す
 
-アプリケーションのウィンドウサイズは Design で設定します。ウィンドウを選択し、Inspector で「Compact desktop · 800 × 600」から「Phone · 390 × 844」「Tablet · 820 × 1180」までの **Viewport preset** を選ぶか、幅と高さを入力します。**Rotate orientation** を使用すると、幅と高さが入れ替わります。ウィンドウサイズの単位は論理ピクセルです。
+アプリケーションのウィンドウサイズは Design で設定します。Inspector の **プロジェクト** タブを開き、"Compact desktop · 800 × 600"、"Phone · 390 × 844"、"Tablet · 820 × 1180" のいずれかの **ビューポートプリセット** を選択するか、幅と高さを入力します。**画面の向きを回転**すると、幅と高さが入れ替わります。
+ウィンドウサイズの単位は論理ピクセルです。
 
 次へ：[Build, package and sign](/experimental/constructor/deploy/)。

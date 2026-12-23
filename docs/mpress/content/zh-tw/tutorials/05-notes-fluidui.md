@@ -15,7 +15,7 @@ FluidUI 是一項可選用的實驗性功能。請先[啟用它](/experimental/f
 @end
 
 @note{type="tip"}
-若要一步完成應用程式，請參閱[撰寫筆記應用程式](/experimental/fluidui/notes-app/)。若要在不撰寫 Go 程式碼的情況下建立應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。
+如需一步完成、將資料儲存到 JSON 檔案的類似應用程式，請參閱[清單、表單與資料](/experimental/fluidui/notes-app/)。如需在不撰寫 Go 程式碼的情況下建立應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。
 
 @end
 
@@ -161,7 +161,7 @@ func main() {
 
 ![清單中的三則筆記](/assets/tutorials/notes-fluidui/list.png)
 
-從`main`開始，因為每個 Wails 應用程式都相同。`application.New`會建立應用程式；凡是不屬於視窗內容的項目都由它掌管，包括名稱、選單、對話方塊、服務和事件。視窗來自`app.Window`，而`NewFluidUIWindow`會要求建立一個具有標題及尺寸的視窗。`app.Run`會啟動應用程式，並在應用程式結束時返回。在 macOS 上，除非應用程式明確要求不要如此，否則關閉最後一個視窗後仍會繼續執行；`Mac`這一行便提出該要求。Windows 和 Linux 上則會自行結束。
+請從`main`開始，因為每個 Wails 應用程式都採用相同的方式。`application.New`會建立應用程式；應用程式擁有視窗內容以外的一切，包括名稱、選單、對話方塊、服務與事件。視窗由`app.Window`建立，而`NewFluidUIWindow`會要求建立一個具有標題與尺寸的視窗。`app.Run`會啟動應用程式，並持續執行直到應用程式結束；在 macOS 上，它不會傳回。在 macOS 上，除非應用程式另有要求，否則關閉最後一個視窗後仍會繼續執行，而`Mac`這一行就是提出該要求。Windows 與 Linux 則會自行結束。
 
 `window.Content`就是視窗顯示的內容。它接受你的函式；該函式會在第一個畫格之前執行，並傳回視窗中的所有內容。
 

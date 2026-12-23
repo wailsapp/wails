@@ -1,11 +1,11 @@
 ---
 title: "Komponentengalerie"
-description: "Erstelle ein Projekt, das alle FluidUI-Komponenten funktionsfähig enthält, darunter Schaltflächen, Diagramme, eine Karte und einen PDF-Betrachter, und kopiere den Go-Code einer beliebigen Komponente."
+description: "Erstellen Sie ein Projekt mit einer interaktiven Galerie von FluidUI-Komponenten, darunter Schaltflächen, Diagramme, eine Karte und ein PDF-Betrachter, und kopieren Sie den Go-Code für eine beliebige Komponente."
 slug: "experimental/fluidui/components"
 sourcePath: "experimental/fluidui/components.md"
 ---
 
-Eine Vorlage enthält alle Komponenten in funktionsfähiger Form. Erstelle daraus ein Projekt:
+Eine Vorlage zeigt viele der Komponenten in funktionsfähiger Form. Erstellen Sie daraus ein Projekt:
 
 ```sh
 wails3 init -n components -t fluid-components
@@ -59,12 +59,13 @@ wails3 dev
 
 ### Zwischen hellem und dunklem Modus wechseln
 
-Der Umschalter in der Kopfzeile wechselt zwischen dem hellen und dunklen Modus. Bis du ihn verwendest, übernimmt das Fenster die Einstellung deines Desktops.
+Mit dem Schalter in der Kopfzeile wechseln Sie zwischen dem hellen und dem dunklen Design; das Fenster übernimmt dabei die Einstellung Ihres Desktops. Nachdem Sie den Schalter betätigt haben, bleibt Ihre Auswahl bestehen, bis sich die Desktop-Einstellung das nächste Mal ändert.
 
 ## Enthaltene Komponenten
 
 - Steuerelemente: Schaltflächen, eine nur durch Gedrückthalten bestätigende Schaltfläche, Umschalter, Schieberegler, ein Drehregler, Eingabefelder, Schlagwörter, Datum und Uhrzeit, Farbe, Menüs und Kontextmenüs.
-- Daten: ein Datenraster mit Sortierung, Filterung, Seitennavigation und bearbeitbaren Zellen, ein virtuelles Raster mit 1,200 Karten, ein Baum, eine Eigenschaftenliste und eine Gliederung.
+- Daten: Datengrids mit Sortierung, Größenänderung, Umordnung und Seitennavigation sowie eines mit bearbeitbaren Zellen, ein virtuelles Grid mit
+  1,200 Karten, eine Baumansicht, eine Eigenschaftenliste und eine Gliederung.
 - Diagramme: Balken, ein Ringdiagramm und eine Treemap, eine Tonwertkurve und ein Beziehungsgraph.
 - Dokumente: bearbeitbarer Rich Text, Markdown, ein vereinheitlichter Diff, ein Terminal und ein PDF-Betrachter.
 - Layout: andockbare Bereiche, die du auseinanderziehen und wieder zusammensetzen kannst, ein Rasterlayout, Kartenstapel und Dialoge.

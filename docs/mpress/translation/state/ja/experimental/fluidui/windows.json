@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T22:39:09Z"
     },
     "b0014-text-01": {
-      "sourceHash": "1219d1ca71a2454ace4b9326a02db3ec48742b32d0ece426fffd09dfae9fa775",
-      "targetHash": "166c6393ad87a4c7311fe9c100c68d342e53846330eab9ba01c95fbb7c5cd8b0",
-      "machineHash": "166c6393ad87a4c7311fe9c100c68d342e53846330eab9ba01c95fbb7c5cd8b0",
-      "machineText": "透過ウィンドウは `BackgroundType: application.BackgroundTypeTranslucent` または `Transparent` です。さらに macOS では Liquid Glass にできる `Mac.Backdrop`、Windows では Mica と Acrylic 用の `Windows.BackdropType` があります。ページの描画が停止して背面が見えるようになり、その上にウィジェットとテキストが通常どおり描画されます。これはテーマの `Background` です。テーマ自体に透明度を設定していない限りクリアされ、設定している場合はその色が背面に重なります。コンテンツ領域など、不透明なままにする部分は `fluidui.ColorCard` で塗りつぶしてください。",
+      "sourceHash": "1891c7124c39a0a8f93c33fa3b08cdbecd4d23c7e4473ade629557cc57c91dc8",
+      "targetHash": "367b54849dc17b5a6392ef0e0dd398a3963ab598fa03f220c0bbe74261c7773a",
+      "machineHash": "367b54849dc17b5a6392ef0e0dd398a3963ab598fa03f220c0bbe74261c7773a",
+      "machineText": "Windows と Linux では、シースルーウィンドウは `BackgroundType:\napplication.BackgroundTypeTranslucent` または `Transparent` で実現し、Windows では\n`Windows.BackdropType` によって Mica または Acrylic を選択します。macOS で重要なのは `BackgroundType` ではありません。Liquid Glass にもできる\n`Mac.Backdrop` がウィンドウをシースルーにします。ページの描画が停止するため背後の背景が見えるようになり、その上にウィジェットやテキストが通常どおり描画されます。これはテーマの `Background` です。テーマ自体で透明度を指定していない限りクリアされ、指定している場合はその色が背後の背景に重なります。コンテンツ領域など、不透明なままにする部分は `fluidui.ColorCard` で塗りつぶしてください。",
       "status": "machine-translated",
-      "sourcePreview": "A see-through window is `BackgroundType: application.BackgroundTypeTranslucent` or `Transparent`, an…",
+      "sourcePreview": "On Windows and Linux a see-through window is `BackgroundType: application.BackgroundTypeTranslucent`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:39:09Z"
+      "updatedAt": "2026-12-23T00:31:18Z"
     },
     "b0015-heading-01": {
       "sourceHash": "75e33005ca33c35cfcee047dd849a8693976b036f83a8d71427a53020f5d83f5",

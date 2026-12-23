@@ -77,9 +77,9 @@ func shader() fluidui.Element {
 
 Sur toute l’étendue du composant, `uv` va de 0 à 1, tandis que `progress` va de 0 lorsque le composant est masqué à 1 lorsqu’il est affiché. `color` est la couleur prémultipliée du composant à cet endroit ; la valeur renvoyée doit également être prémultipliée. `params` contient les quatre `Parameters`, qui peuvent changer sans aucune compilation.
 
-Un shader est compilé lors de sa première utilisation, ce qui peut prendre un moment ; la première exécution d’un shader long peut donc sauter quelques images. `ConfigureComponentTransition` le compile immédiatement et renvoie une erreur de compilation sans modifier l’effet actif : appelez cette fonction depuis un bouton ou au démarrage si vous préférez détecter l’erreur au plus tôt. Le code source est limité à 64 Kio, et jusqu’à 32 shaders compilés sont conservés simultanément.
+Un shader est compilé lors de sa première utilisation, ce qui peut prendre un moment. La première exécution d’un shader long peut donc sauter quelques images. Une fois que la fenêtre commence à s’afficher, `ConfigureComponentTransition` le compile immédiatement et renvoie toute erreur de compilation sans modifier l’effet actif. Appelez-le donc depuis un bouton si vous préférez détecter l’erreur au plus tôt. Un shader défini pendant l’ouverture de la fenêtre est vérifié à la première image. Si le shader d’un widget échoue, celui-ci utilise un fondu à la place. La source est limitée à 64 Kio et jusqu’à 32 shaders compilés sont conservés simultanément.
 
-Un shader déplace des pixels, rien d’autre. Les clics sont reçus aux emplacements définis par la mise en page. Comme un shader nécessite un GPU, `wails3 shot` affiche le composant dans son état de fin de transition.
+Un shader déplace uniquement des pixels. Les clics sont reçus à l’emplacement défini par la mise en page. `wails3 shot` effectue le rendu avec des animations réduites et affiche donc le composant à la fin de sa transition.
 
 Les shaders sont uniquement disponibles depuis Go. Un fichier de vue peut nommer un effet intégré, mais ne dispose d’aucune syntaxe pour définir un shader. Consultez [Mouvement dans les vues](/experimental/fluidui/motion/views/).
 

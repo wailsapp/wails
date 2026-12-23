@@ -50,8 +50,8 @@ You need Go, Node.js with npm for the starter frontend, and the
 for your computer. Start from a directory where you want the new project folder
 to be created. You also need a browser for the wizard.
 
-Use `wails3` v3.1.0 or later, which has the Wake project creation screens described
-here:
+The Wake project creation screens described here are in the latest release of the
+CLI. Install it:
 
 ```sh
 go install github.com/wailsapp/wails/v3/cmd/wails3@latest

@@ -7,7 +7,10 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 Dieser Leitfaden zeigt die Bestandteile, die die meisten Anwendungen benötigen: eine Liste mit Datensätzen, ein Formular zum Bearbeiten eines Datensatzes und einen Speicherort dafür – auf einem Datenträger oder in einer Datenbank. Dazu verwendet er eine vollständige Anwendung, eine Notiz-App in einer einzigen Datei, und erläutert anschließend jeden Teil. Ersetze den gesamten Inhalt von `main.go` damit und speichere die Datei.
 
-Vorausgesetzt werden [Zustand und Bindung](/experimental/fluidui/state/) sowie [Ereignisse und Aktionen](/experimental/fluidui/events/). Wenn du dieselbe App lieber schrittweise erstellen möchtest, folge dem Tutorial [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/). Wie du eine Notiz-App ohne Go-Code erstellst, erfährst du unter [Eine Notiz-App aus einer Datendatei](/experimental/constructor/notes-app/).
+Vorausgesetzt werden [Zustand und Bindung](/experimental/fluidui/state/) sowie
+[Ereignisse und Aktionen](/experimental/fluidui/events/). Wenn Sie eine ähnliche Anwendung lieber Schritt für Schritt mit SQLite-Speicherung erstellen möchten, folgen Sie dem Tutorial [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/).
+Wie Sie eine Notizen-App erstellen, ohne Go-Code zu schreiben, erfahren Sie unter
+[Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).
 
 ## Die vollständige Anwendung
 

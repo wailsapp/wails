@@ -118,13 +118,6 @@ untuk mengetahui penyebabnya.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Halaman Deploy: hasil yang dibuat oleh Package, dengan Build dan Package di bagian bawah panel, serta Pipeline" expand}
 
-Setelah salah satunya selesai, Console menawarkan **Open built app** untuk menjalankannya, dan baris status menunjukkan
-file yang dimaksud: setelah Package, AppImage di Linux, `.app` di macOS, dan `.exe`
-di Windows. Aplikasi berjalan seperti salinan milik pelanggan, tanpa pengaturan rendering perangkat lunak milik Constructor,
-sehingga pada komputer tanpa GPU Anda akan melihat dialog milik aplikasi itu sendiri. **Reveal** memilihnya
-di pengelola file. Package juga mencantumkan semua hasil yang dibuatnya, masing-masing dengan **Open** dan **Reveal**.
-Open pada `.deb` atau `.rpm` menyerahkannya kepada program yang memasang format tersebut. Hasil build dari Run tetap
-berada di `.wails/` dan tidak masuk dalam daftar. Hanya satu perintah yang berjalan pada satu waktu, sehingga saat aplikasi sedang
-berjalan, Build dan Package menawarkan untuk menghentikannya terlebih dahulu.
+Setelah salah satunya selesai, Konsol menyediakan **Buka aplikasi hasil build** untuk menjalankannya, dan baris status menunjukkan file yang dimaksud: setelah Package, AppImage di Linux, `.app` di macOS, dan `.exe` di Windows. Jika sesi ini menggunakan rendering perangkat lunak, aplikasi juga akan menggunakannya, sehingga komputer yang sudah diketahui tidak memiliki GPU tidak akan menanyakannya lagi. Jika tidak, aplikasi berjalan sebagaimana salinan milik pelanggan. **Tampilkan** memilihnya di pengelola file. Package juga mencantumkan semua yang dihasilkannya, masing-masing dengan **Buka** dan **Tampilkan**. Buka pada `.deb` atau `.rpm` menyerahkannya ke aplikasi apa pun yang memasang jenis file tersebut. Hasil build dari Run tetap berada di `.wails/` dan tidak masuk dalam daftar. Hanya satu perintah yang berjalan pada satu waktu, jadi saat aplikasi sedang berjalan, Build dan Package menawarkan untuk menghentikannya terlebih dahulu.
 
 Berikutnya: [Perintah Constructor](/experimental/constructor/commands/).

@@ -57,6 +57,9 @@ Se você salvar durante uma pausa, o aplicativo precisará continuar a execuçã
 
 ## Testar um tamanho
 
-O tamanho da janela do aplicativo é definido em Design. Selecione a janela e, no Inspetor, escolha uma **Predefinição de viewport**, desde "Desktop compacto · 800 × 600" até "Telefone · 390 × 844" e "Tablet · 820 × 1180", ou digite uma largura e uma altura. **Girar orientação** troca esses valores. Os tamanhos das janelas são expressos em pixels lógicos.
+O tamanho da janela do aplicativo é definido no Design. Abra a guia **Projeto** do Inspector e
+escolha uma **predefinição de viewport**, de "Desktop compacto · 800 × 600" a "Telefone · 390 × 844"
+e "Tablet · 820 × 1180", ou digite uma largura e uma altura. **Girar orientação** troca esses valores.
+Os tamanhos das janelas são expressos em pixels lógicos.
 
 A seguir: [Compilar, empacotar e assinar](/experimental/constructor/deploy/).

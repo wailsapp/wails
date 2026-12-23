@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T21:38:17Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "0b792b6a1bbb624cd6a90962f8811dae21ac71a1da9598ba075450ce1efc9e04",
-      "machineHash": "0b792b6a1bbb624cd6a90962f8811dae21ac71a1da9598ba075450ce1efc9e04",
-      "machineText": "애플리케이션 창 크기는 Design에서 설정합니다. 창을 선택한 다음 Inspector에서 \"Compact desktop · 800 × 600\", \"Phone · 390 × 844\", \"Tablet · 820 × 1180\" 등의 **Viewport preset**을 선택하거나 너비와 높이를 입력합니다. **Rotate orientation**은 너비와 높이를 서로 바꿉니다. 창 크기의 단위는 논리 픽셀입니다.",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "6662d6e613ba59f3423be37e40d3901c777f28be4227a451b802c9356a87a192",
+      "machineHash": "6662d6e613ba59f3423be37e40d3901c777f28be4227a451b802c9356a87a192",
+      "machineText": "애플리케이션 창 크기는 Design에서 설정합니다. Inspector의 **프로젝트** 탭을 열고 \"컴팩트 데스크톱 · 800 × 600\", \"휴대전화 · 390 × 844\", \"태블릿 · 820 × 1180\" 중에서 **뷰포트 프리셋**을 선택하거나 너비와 높이를 입력합니다. **방향 회전**을 사용하면 두 값이 서로 바뀝니다.\n창 크기의 단위는 논리적 픽셀입니다.",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:38:17Z"
+      "updatedAt": "2026-12-23T00:32:10Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

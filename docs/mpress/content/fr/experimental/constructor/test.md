@@ -57,6 +57,7 @@ Si vous enregistrez pendant une pause, l’application doit reprendre son exécu
 
 ## Essayer une taille
 
-La taille de la fenêtre de l’application se définit dans Design. Sélectionnez la fenêtre puis, dans l’Inspecteur, choisissez un **Préréglage de fenêtre d’affichage**, de « Bureau compact · 800 × 600 » à « Téléphone · 390 × 844 » et « Tablette · 820 × 1180 », ou saisissez une largeur et une hauteur. **Faire pivoter l’orientation** permute ces dimensions. Les tailles de fenêtre sont exprimées en pixels logiques.
+La taille de la fenêtre de l’application se définit dans Design. Ouvrez l’onglet **Projet** de l’Inspector et choisissez un **préréglage de fenêtre d’affichage**, de « Bureau compact · 800 × 600 » à « Téléphone · 390 × 844 » et « Tablette · 820 × 1180 », ou saisissez une largeur et une hauteur. **Pivoter l’orientation** permute ces dimensions.
+Les dimensions des fenêtres sont exprimées en pixels logiques.
 
 Étape suivante : [Compiler, empaqueter et signer](/experimental/constructor/deploy/).

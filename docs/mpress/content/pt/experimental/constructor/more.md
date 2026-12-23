@@ -117,13 +117,6 @@ para saber o motivo.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="A página Deploy: o que Package produz, com Build e Package na parte inferior do painel, e o Pipeline" expand}
 
-Quando um deles termina, o Console oferece **Abrir aplicativo compilado** para executá-lo, e a linha de status informa
-qual foi o arquivo: após Package, o AppImage no Linux, o `.app` no macOS e o `.exe`
-no Windows. Ele é executado como seria a cópia de um cliente, sem a configuração de renderização por software do Constructor;
-portanto, em uma máquina sem GPU, você verá a caixa de diálogo do próprio aplicativo. **Mostrar** o seleciona
-em um gerenciador de arquivos. Package também lista tudo o que produziu, com **Abrir** e **Mostrar** para
-cada item. Usar Abrir em um `.deb` ou `.rpm` o encaminha ao programa responsável por instalar esse tipo de arquivo. O que Run compila permanece
-em `.wails/`, fora da lista. Apenas um comando é executado por vez; portanto, enquanto o aplicativo estiver
-em execução, Build e Package oferecerão a opção de interrompê-lo primeiro.
+Quando um deles termina, o Console oferece **Abrir aplicativo compilado** para executá-lo, e a linha de status informa qual era o arquivo: depois de usar Package, o AppImage no Linux, o `.app` no macOS e o `.exe` no Windows. Se esta sessão usar renderização por software, o aplicativo também a usará, para que um computador já identificado como sem GPU não pergunte novamente. Caso contrário, ele será executado como seria a cópia de um cliente. **Revelar** seleciona o arquivo em um gerenciador de arquivos. Package também lista tudo o que produziu, com **Abrir** e **Revelar** para cada item. A opção Abrir em um `.deb` ou `.rpm` o encaminha ao programa responsável por instalar esses arquivos. O que Run compila permanece em `.wails/`, fora da lista. Apenas um comando é executado por vez; portanto, enquanto o aplicativo estiver em execução, Build e Package oferecem a opção de interrompê-lo primeiro.
 
 Próximo: [Comandos do Constructor](/experimental/constructor/commands/).

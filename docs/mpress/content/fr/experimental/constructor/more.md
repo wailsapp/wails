@@ -118,13 +118,6 @@ pour en connaître la raison.
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Page Deploy : ce que produit Package, avec Build et Package en bas du panneau, ainsi que la Pipeline" expand}
 
-Lorsqu’une commande se termine, la Console propose **Ouvrir l’application générée** pour l’exécuter, et la ligne d’état indique
-de quel fichier il s’agit : après Package, l’AppImage sous Linux, le fichier `.app` sous macOS et le fichier `.exe`
-sous Windows. Elle s’exécute comme le ferait la copie d’un client, sans le réglage de rendu logiciel de Constructor ;
-sur une machine dépourvue de GPU, vous voyez donc la propre boîte de dialogue de l’application. **Afficher** le sélectionne
-dans un gestionnaire de fichiers. Package répertorie également tout ce qu’il a produit, avec **Ouvrir** et **Afficher** pour
-chaque élément. L’action Ouvrir sur un fichier `.deb` ou `.rpm` le transmet au programme chargé d’installer ce type de fichier. Ce que Run génère reste
-dans `.wails/` et ne figure pas dans la liste. Une seule commande peut s’exécuter à la fois ; tant que l’application est
-en cours d’exécution, Build et Package proposent donc de l’arrêter d’abord.
+Lorsqu’une opération se termine, la console propose **Ouvrir l’application compilée** pour l’exécuter, et la ligne d’état indique de quel fichier il s’agit : après l’empaquetage, c’est l’AppImage sous Linux, le `.app` sous macOS et le `.exe` sous Windows. Si cette session utilise le rendu logiciel, l’application en bénéficie également ; un ordinateur déjà identifié comme dépourvu de GPU n’affiche donc pas une nouvelle demande. Sinon, elle s’exécute comme le ferait la copie d’un client. **Afficher** sélectionne le fichier dans un gestionnaire de fichiers. L’empaquetage répertorie également tous les fichiers qu’il a produits, avec les actions **Ouvrir** et **Afficher** pour chacun. L’action Ouvrir sur un fichier `.deb` ou `.rpm` le transmet au programme chargé d’installer ce type de fichier. Ce que l’exécution compile reste dans `.wails/` et ne figure pas dans la liste. Une seule commande s’exécute à la fois : tant que l’application fonctionne, les actions Compiler et Empaqueter proposent donc de l’arrêter au préalable.
 
 Suite : [Commandes de Constructor](/experimental/constructor/commands/).

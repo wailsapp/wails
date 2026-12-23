@@ -279,7 +279,7 @@ Use it twice on the home view, for Visits 1,204 and Sign-ups 87, and show me.
 
 ### アクセス制限
 
-Constructor はこのコンピューター上でのみ、ウィザードまたはコンポーネントを開いている間だけ待ち受けます。提供されるのはコンポーネント用ツールだけです。エージェントは、マウス、キーボード、閉じるボタンにはアクセスできません。
+Constructor は、このコンピューター上で、ウィザードまたはコンポーネントが開いている間だけ待ち受けます。提供されるのはコンポーネント用ツールと2つのチュートリアル用ツールだけで、ウィンドウを操作するツールは提供されません。エージェントは、マウス、キーボード、閉じるボタンにはアクセスできません。
 
 ## 問題が発生した場合
 
@@ -289,6 +289,6 @@ Constructor はこのコンピューター上でのみ、ウィザードまた�
 - **仮想マシンで画像が表示されない。** `wails3 shot` には GPU は不要です。Windows または Linux で `wails3 dev` を使用する場合は、`WAILS_FLUIDUI_SOFTWARE=1` を設定してください。
 - **Constructor のコマンドで 8766 以外のポートが指定されている。** 8766 がほかで使用されていたため、Constructor は空いているポートを使用しました。正しいポートが指定された、画面に表示されているコマンドを実行してください。
 
-最初の2つのサーバーの全ツールは [スクリーンショットと AI エージェント](/experimental/fluidui/agents/)に、ビューツールは [AI エージェントを利用する](/experimental/constructor/agents/)に一覧表示されています。
+実行中のアプリケーションで使用できるツールについては、[スクリーンショットと AI エージェント](/experimental/fluidui/agents/)、および[AI エージェントと連携する](/experimental/constructor/agents/)の各 `wails3 mcp` ツールを参照してください。
 
 次へ：[ビルドとパッケージ化](/experimental/fluidui/build/)。

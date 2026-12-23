@@ -279,7 +279,7 @@ Use it twice on the home view, for Visits 1,204 and Sign-ups 87, and show me.
 
 ### 存取限制
 
-Constructor 只在這台電腦上監聽，而且僅在精靈或元件開啟時監聽。它只提供元件工具，不提供其他功能。代理程式無法控制您的滑鼠、鍵盤或關閉按鈕。
+Constructor 僅在這台電腦上監聽，而且只會在精靈或元件開啟時監聽。它提供元件工具和兩個教學課程工具，但不提供任何可操控視窗的工具。代理程式無法使用您的滑鼠、鍵盤或關閉按鈕。
 
 ## 如果發生問題
 
@@ -289,6 +289,7 @@ Constructor 只在這台電腦上監聽，而且僅在精靈或元件開啟時�
 - **虛擬機器中沒有畫面。** `wails3 shot`不需要 GPU。在 Windows 或 Linux 上使用`wails3 dev`時，請設定`WAILS_FLUIDUI_SOFTWARE=1`。
 - <strong>Constructor 的命令使用的連接埠不是8766。</strong>已有其他程式占用8766，因此 Constructor 改用可用的連接埠。請執行它所顯示的命令，其中包含正確的連接埠。
 
-前兩個伺服器的所有工具都列在[螢幕擷取畫面與 AI 代理程式](/experimental/fluidui/agents/)中，而 view 工具則列在[與 AI 代理程式協作](/experimental/constructor/agents/)中。
+執行中應用程式的工具列於
+[螢幕擷取畫面與 AI 代理程式](/experimental/fluidui/agents/)，以及[使用 AI 代理程式](/experimental/constructor/agents/)中的每個`wails3 mcp`工具。
 
 下一步：[建置與封裝](/experimental/fluidui/build/)。

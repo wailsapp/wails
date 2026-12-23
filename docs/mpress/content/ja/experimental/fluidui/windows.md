@@ -83,7 +83,10 @@ func main() {
 
 ### 透過ウィンドウ
 
-透過ウィンドウは `BackgroundType: application.BackgroundTypeTranslucent` または `Transparent` です。さらに macOS では Liquid Glass にできる `Mac.Backdrop`、Windows では Mica と Acrylic 用の `Windows.BackdropType` があります。ページの描画が停止して背面が見えるようになり、その上にウィジェットとテキストが通常どおり描画されます。これはテーマの `Background` です。テーマ自体に透明度を設定していない限りクリアされ、設定している場合はその色が背面に重なります。コンテンツ領域など、不透明なままにする部分は `fluidui.ColorCard` で塗りつぶしてください。
+Windows と Linux では、シースルーウィンドウは `BackgroundType:
+application.BackgroundTypeTranslucent` または `Transparent` で実現し、Windows では
+`Windows.BackdropType` によって Mica または Acrylic を選択します。macOS で重要なのは `BackgroundType` ではありません。Liquid Glass にもできる
+`Mac.Backdrop` がウィンドウをシースルーにします。ページの描画が停止するため背後の背景が見えるようになり、その上にウィジェットやテキストが通常どおり描画されます。これはテーマの `Background` です。テーマ自体で透明度を指定していない限りクリアされ、指定している場合はその色が背後の背景に重なります。コンテンツ領域など、不透明なままにする部分は `fluidui.ColorCard` で塗りつぶしてください。
 
 ### サイドバー
 

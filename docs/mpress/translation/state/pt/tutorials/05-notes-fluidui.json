@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T22:28:12Z"
     },
     "b0004-text-01": {
-      "sourceHash": "2604fc44eb9d028966ef529f0769003002c819834ad39e07aa2e255177e6e4bf",
-      "targetHash": "3074cccc524ea49365eca5c80352131f01df0b79bfa250673dff4bfe72f249e5",
-      "machineHash": "3074cccc524ea49365eca5c80352131f01df0b79bfa250673dff4bfe72f249e5",
-      "machineText": "Para criar o aplicativo completo em uma única etapa, consulte [Criar um aplicativo de notas](/experimental/fluidui/notes-app/). Para criá-lo sem escrever código Go, consulte [Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).",
+      "sourceHash": "87550b22c73fab564e3e7d62f8c6b96373233e300dc30cad8d89a530de4ce02a",
+      "targetHash": "3fe906dfa0d7bd0a8b44a343f57e4cd74d5d6a130094eaf543e731878a253be5",
+      "machineHash": "3fe906dfa0d7bd0a8b44a343f57e4cd74d5d6a130094eaf543e731878a253be5",
+      "machineText": "Para ver um aplicativo semelhante criado em uma única etapa, que salva os dados em um arquivo JSON, consulte [Listas, formulários e dados](/experimental/fluidui/notes-app/). Para criar um sem escrever código Go, consulte [Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
-      "sourcePreview": "For the finished app in one step, see [Write a notes app](/experimental/fluidui/notes-app/). To make…",
+      "sourcePreview": "For a similar app in one step, which saves to a JSON file, see [Lists, forms and data](/experimental…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:02:36Z"
+      "updatedAt": "2026-12-23T00:27:44Z"
     },
     "b0005-heading-01": {
       "sourceHash": "24b33c20c5e1fdcc8bf60a465a0f3b0980f8e90ed2675d4443a111cf4ad69627",
@@ -463,16 +463,16 @@
       "updatedAt": "2026-12-21T22:28:12Z"
     },
     "b0035-text-01": {
-      "sourceHash": "77a7cf734b1182448eacab273a192fcf56698e59960727a35c308f668b0a6a80",
-      "targetHash": "e3dae67b34208f0034f9281eeeb2a0d0f6e84291bfce556b56b8dbb90a77bc4d",
-      "machineHash": "e3dae67b34208f0034f9281eeeb2a0d0f6e84291bfce556b56b8dbb90a77bc4d",
-      "machineText": "Comece por `main`, pois ele é igual em todos os aplicativos Wails. `application.New` cria o aplicativo, que controla tudo o que não é o conteúdo de uma janela: nome, menus, caixas de diálogo, serviços e eventos. As janelas vêm de `app.Window`, e `NewFluidUIWindow` solicita uma delas, com título e tamanho. `app.Run` inicia o aplicativo e retorna quando ele é encerrado. No macOS, um aplicativo continua em execução quando sua última janela é fechada, a menos que solicite o contrário, e a linha `Mac` faz essa solicitação. No Windows e no Linux, ele é encerrado automaticamente.",
+      "sourceHash": "d44ac6c6bd737ad5ac62f99bbdcc65773411d020ba132d07cdd8135b2f06cb18",
+      "targetHash": "8a7fd76d5952bc90880c880a2592e8a7b7dbbdc4347b9b7ccb6b1c44bd11198d",
+      "machineHash": "8a7fd76d5952bc90880c880a2592e8a7b7dbbdc4347b9b7ccb6b1c44bd11198d",
+      "machineText": "Comece por `main`, pois essa parte é igual em todos os aplicativos Wails. `application.New` cria o aplicativo, que contém tudo o que não faz parte do conteúdo de uma janela: nome, menus, caixas de diálogo, serviços e eventos. `app.Window` é a origem das janelas, e `NewFluidUIWindow` solicita uma delas, com título e tamanho. `app.Run` inicia o aplicativo e permanece em execução até que ele seja encerrado; no macOS, essa chamada não retorna. No macOS, um aplicativo continua em execução quando sua última janela é fechada, a menos que solicite o contrário, e a linha `Mac` faz essa solicitação. No Windows e no Linux, o aplicativo é encerrado automaticamente.",
       "status": "machine-translated",
       "sourcePreview": "Start at `main`, because it is the same in every Wails application. `application.New` makes the appl…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:28:12Z"
+      "updatedAt": "2026-12-23T00:27:44Z"
     },
     "b0036-text-01": {
       "sourceHash": "e70f5f5d5ac4c09643fc3af8cf29c8ac3badfd71aa96f20804d79c433a40a840",

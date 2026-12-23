@@ -116,8 +116,8 @@ choice := fluidui.Mapped(mode,
 | `BindEnabled` | `bool` | 任意元素 | 显示 |
 | `BindVisible` | `bool` | 任意元素；打开和关闭对话框或其他叠加层 | 显示 |
 | `BindOpen` | `bool` | 对话框、警告对话框、面板、抽屉、弹出框、悬停卡片、可折叠区域、手风琴 | 双向 |
-| `BindTitle` | `string` | 对话框、警告对话框、面板、抽屉、弹出框、悬停卡片 | 显示 |
-| `BindDescription` | `string` | 对话框、警告对话框、面板、抽屉、弹出框、悬停卡片 | 显示 |
+| `BindTitle` | `string` | 对话框、警告对话框、工作表、弹出框、悬停卡片（抽屉的标题取自`DrawerOptions`） | 显示 |
+| `BindDescription` | `string` | 对话框、警告对话框、工作表、弹出框、悬停卡片 | 显示 |
 | `BindError` | `string` | 表单中的输入框、文本区域、日期选择器或时间选择器；空值会将其清除 | 显示 |
 | `BindImage` | `string`，即图像源 | 图像、头像 | 显示 |
 | `BindMorphState` | `string` | 具有变形状态的元素 | 显示 |

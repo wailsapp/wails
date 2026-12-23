@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-22T11:26:42Z"
     },
     "b0002-text-01": {
-      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
-      "targetHash": "bed0e0ba1c76fa6b5bf0a3f7dab5f73f82c723fccc73c06f6148d8877178f75e",
-      "machineHash": "bed0e0ba1c76fa6b5bf0a3f7dab5f73f82c723fccc73c06f6148d8877178f75e",
-      "machineText": "Предполагается, что вы знакомы с разделами [Состояние и привязка](/experimental/fluidui/state/) и [События и действия](/experimental/fluidui/events/). Если вы предпочитаете создавать то же приложение поэтапно, следуйте учебному руководству [Заметки на Go с FluidUI](/tutorials/05-notes-fluidui/). Чтобы создать приложение для заметок без написания кода на Go, см. [Приложение для заметок из файла данных](/experimental/constructor/notes-app/).",
+      "sourceHash": "2ed9bce0c78889c30b8557b371203aa61dd62fbb967409feac3498022f852aa0",
+      "targetHash": "594f1670190f38a738dd3640318e51d970e0bcca5b9ad6fccd3775773bad3555",
+      "machineHash": "594f1670190f38a738dd3640318e51d970e0bcca5b9ad6fccd3775773bad3555",
+      "machineText": "Предполагается, что вы уже знакомы с разделами [«Состояние и привязка»](/experimental/fluidui/state/) и\n[«События и действия»](/experimental/fluidui/events/). Если вы предпочитаете создавать похожее приложение пошагово и хранить данные в SQLite, следуйте руководству [«Заметки на Go с FluidUI»](/tutorials/05-notes-fluidui/).\nЧтобы создать приложение для заметок без написания кода на Go, см.\n[«Приложение для заметок из файла данных»](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
       "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:26:42Z"
+      "updatedAt": "2026-12-23T00:29:26Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

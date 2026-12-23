@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T21:36:43Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "27a93d05506c5919f04ae1d40087b8f11ffec0d924e79da4a1aeb19f348fc557",
-      "machineHash": "27a93d05506c5919f04ae1d40087b8f11ffec0d924e79da4a1aeb19f348fc557",
-      "machineText": "La taille de la fenêtre de l’application se définit dans Design. Sélectionnez la fenêtre puis, dans l’Inspecteur, choisissez un **Préréglage de fenêtre d’affichage**, de « Bureau compact · 800 × 600 » à « Téléphone · 390 × 844 » et « Tablette · 820 × 1180 », ou saisissez une largeur et une hauteur. **Faire pivoter l’orientation** permute ces dimensions. Les tailles de fenêtre sont exprimées en pixels logiques.",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "f1d5e0ab30d9fa82947ec45ccc155d5dd106abcfc044ed757ae6eb5659ce6369",
+      "machineHash": "f1d5e0ab30d9fa82947ec45ccc155d5dd106abcfc044ed757ae6eb5659ce6369",
+      "machineText": "La taille de la fenêtre de l’application se définit dans Design. Ouvrez l’onglet **Projet** de l’Inspector et choisissez un **préréglage de fenêtre d’affichage**, de « Bureau compact · 800 × 600 » à « Téléphone · 390 × 844 » et « Tablette · 820 × 1180 », ou saisissez une largeur et une hauteur. **Pivoter l’orientation** permute ces dimensions.\nLes dimensions des fenêtres sont exprimées en pixels logiques.",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:36:43Z"
+      "updatedAt": "2026-12-23T00:23:03Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

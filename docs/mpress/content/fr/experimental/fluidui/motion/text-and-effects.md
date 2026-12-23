@@ -5,7 +5,7 @@ slug: "experimental/fluidui/motion/text-and-effects"
 sourcePath: "experimental/fluidui/motion/text-and-effects.md"
 ---
 
-Ces effets s’exécutent sur le GPU et en nécessitent donc un. `wails3 shot` et une machine sans GPU affichent du texte ordinaire et remplacent le verre par une surface opaque.
+Ces effets sont exécutés sur le GPU. `wails3 shot` utilise des animations réduites : le texte animé s’affiche donc comme du texte ordinaire, tandis que le verre reste affiché. Le verre est une surface opaque lorsque `GlassOptions.ReducedTransparency` est défini ou lorsque le moteur de rendu ne peut pas dessiner d’arrière-plan.
 
 ## Texte
 

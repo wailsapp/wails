@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-22T11:29:56Z"
     },
     "b0002-text-01": {
-      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
-      "targetHash": "6d31e9c01d629c0fefa15d93955461f24777024b1a1cc3a2b305bc39fd78c0b5",
-      "machineHash": "6d31e9c01d629c0fefa15d93955461f24777024b1a1cc3a2b305bc39fd78c0b5",
-      "machineText": "このガイドは、[状態とバインディング](/experimental/fluidui/state/)および[イベントとアクション](/experimental/fluidui/events/)を前提としています。同じアプリを段階的に作成したい場合は、チュートリアルの[FluidUIを使ったGo製ノートアプリ](/tutorials/05-notes-fluidui/)に従ってください。Goを書かずにノートアプリを作成する方法については、[データファイルから作るノートアプリ](/experimental/constructor/notes-app/)を参照してください。",
+      "sourceHash": "2ed9bce0c78889c30b8557b371203aa61dd62fbb967409feac3498022f852aa0",
+      "targetHash": "f82b7fbd44075a41f103b907bcbf4fbb6300601a792dfdca8d084ea08d20d20c",
+      "machineHash": "f82b7fbd44075a41f103b907bcbf4fbb6300601a792dfdca8d084ea08d20d20c",
+      "machineText": "このガイドは、[状態とバインディング](/experimental/fluidui/state/)および\n[イベントとアクション](/experimental/fluidui/events/)の内容を理解していることを前提としています。SQLite ストレージを使用して同様のアプリを\n手順に沿って構築したい場合は、チュートリアル「[FluidUI を使用した Go によるノートアプリ](/tutorials/05-notes-fluidui/)」を参照してください。\nGo コードを書かずにノートアプリを作成する方法については、\n「[データファイルから作成するノートアプリ](/experimental/constructor/notes-app/)」を参照してください。",
       "status": "machine-translated",
       "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:29:56Z"
+      "updatedAt": "2026-12-23T00:31:26Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

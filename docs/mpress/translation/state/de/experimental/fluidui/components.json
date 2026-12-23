@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:43:11Z"
     },
     "b0001-text-01": {
-      "sourceHash": "0e7dbd55ccb9d201c7739af5b81eefe9379718ca1982c4e2fdd60f5e1fa57f68",
-      "targetHash": "1b6d4caa03bb169f6dfc3b56c23f82c01574492271462a85e423b1d48698c56a",
-      "machineHash": "1b6d4caa03bb169f6dfc3b56c23f82c01574492271462a85e423b1d48698c56a",
-      "machineText": "Eine Vorlage enthält alle Komponenten in funktionsfähiger Form. Erstelle daraus ein Projekt:",
+      "sourceHash": "d2cc49307d45219045a8ed6361c21cd5e878804f5e1c7b930d2279fc7c0f2187",
+      "targetHash": "0fcd4742efd4240cfc361160476caf985ee27bc3b5e5ea75c81ea64a19f83ae3",
+      "machineHash": "0fcd4742efd4240cfc361160476caf985ee27bc3b5e5ea75c81ea64a19f83ae3",
+      "machineText": "Eine Vorlage zeigt viele der Komponenten in funktionsfähiger Form. Erstellen Sie daraus ein Projekt:",
       "status": "machine-translated",
-      "sourcePreview": "One template has every component in it, each one working. Make a project from it:",
+      "sourcePreview": "One template shows many of the components, each one working. Make a project from it:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:11Z"
+      "updatedAt": "2026-12-23T00:24:53Z"
     },
     "b0002-heading-01": {
       "sourceHash": "36462eaae34ce6b70f9e6bad0ed522167162ba0d72702435d72dd33b57cf5a11",
@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:43:11Z"
     },
     "b0014-text-01": {
-      "sourceHash": "e6e7e858e4f90b2efdc01682f93316b4041f24e5cc78bbea0c1ff4fe819a635f",
-      "targetHash": "3dc6d43a8b7ab187f050d141e0aa8ccefb889a9e65c9aaca5053a164ef91e5aa",
-      "machineHash": "3dc6d43a8b7ab187f050d141e0aa8ccefb889a9e65c9aaca5053a164ef91e5aa",
-      "machineText": "Der Umschalter in der Kopfzeile wechselt zwischen dem hellen und dunklen Modus. Bis du ihn verwendest, übernimmt das Fenster die Einstellung deines Desktops.",
+      "sourceHash": "be9395f9287695f53f2fecd9271b95190f43f0d2baa436537175289fb73e3ad0",
+      "targetHash": "8a15addfe2fb4983716efb0be0d3a4ed168a0a52471f1ac126035b84c81c0adc",
+      "machineHash": "8a15addfe2fb4983716efb0be0d3a4ed168a0a52471f1ac126035b84c81c0adc",
+      "machineText": "Mit dem Schalter in der Kopfzeile wechseln Sie zwischen dem hellen und dem dunklen Design; das Fenster übernimmt dabei die Einstellung Ihres Desktops. Nachdem Sie den Schalter betätigt haben, bleibt Ihre Auswahl bestehen, bis sich die Desktop-Einstellung das nächste Mal ändert.",
       "status": "machine-translated",
       "sourcePreview": "The switch in the header changes between light and dark, and the window follows your desktop's choic…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:11Z"
+      "updatedAt": "2026-12-23T00:24:53Z"
     },
     "b0015-heading-01": {
       "sourceHash": "49e48fafe4019ce21e8062515663c343cb6170a3f47ef684c27f78beeede1581",
@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:43:11Z"
     },
     "b0017-text-01": {
-      "sourceHash": "edf330b47194a24619e4e62fc2777f8d2c0b51065810fee933aad49e5e503c4c",
-      "targetHash": "b1b02cf5b398bb2a8a92439f85b264b3aafcfb9f21825155c54194de6bc908e6",
-      "machineHash": "b1b02cf5b398bb2a8a92439f85b264b3aafcfb9f21825155c54194de6bc908e6",
-      "machineText": "Daten: ein Datenraster mit Sortierung, Filterung, Seitennavigation und bearbeitbaren Zellen, ein virtuelles Raster mit 1,200 Karten, ein Baum, eine Eigenschaftenliste und eine Gliederung.",
+      "sourceHash": "28a73ed57f9aa095ee0c3530a9fe445f2d2af2c9f346cce13284c0d158a41be9",
+      "targetHash": "9ebe809666ecda403f608d12a307f5b2f9caed5d4b20d3bd1dc526e1868208c3",
+      "machineHash": "9ebe809666ecda403f608d12a307f5b2f9caed5d4b20d3bd1dc526e1868208c3",
+      "machineText": "Daten: Datengrids mit Sortierung, Größenänderung, Umordnung und Seitennavigation sowie eines mit bearbeitbaren Zellen, ein virtuelles Grid mit\n  1,200 Karten, eine Baumansicht, eine Eigenschaftenliste und eine Gliederung.",
       "status": "machine-translated",
-      "sourcePreview": "Data: a data grid with sorting, filtering, paging and cells you can edit, a virtual grid of 1,200 ca…",
+      "sourcePreview": "Data: data grids with sorting, resizing, reordering and paging, and one with cells you can edit, a v…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:11Z"
+      "updatedAt": "2026-12-23T00:24:53Z"
     },
     "b0018-text-01": {
       "sourceHash": "3400ff366454340f4b6166736b5d6e9913b21609151001aee068729a8c6ae720",
@@ -451,16 +451,16 @@
       "updatedAt": "2026-12-22T11:20:59Z"
     },
     "fm-description": {
-      "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",
-      "targetHash": "eaa463b44c23da4c2a93a147f466250ec7b2cc8f2d04e53d11ff894c6b5d2635",
-      "machineHash": "eaa463b44c23da4c2a93a147f466250ec7b2cc8f2d04e53d11ff894c6b5d2635",
-      "machineText": "Erstelle ein Projekt, das alle FluidUI-Komponenten funktionsfähig enthält, darunter Schaltflächen, Diagramme, eine Karte und einen PDF-Betrachter, und kopiere den Go-Code einer beliebigen Komponente.",
+      "sourceHash": "27bba26769ae3558b788790b8d0bdaaad2bbd082b78616a1cbfe2a70a69f0c3e",
+      "targetHash": "8e0c0e93904316a924eede0e2a6194a8d1f5658c08e0b63e5874ac475a669b41",
+      "machineHash": "8e0c0e93904316a924eede0e2a6194a8d1f5658c08e0b63e5874ac475a669b41",
+      "machineText": "Erstellen Sie ein Projekt mit einer interaktiven Galerie von FluidUI-Komponenten, darunter Schaltflächen, Diagramme, eine Karte und ein PDF-Betrachter, und kopieren Sie den Go-Code für eine beliebige Komponente.",
       "status": "machine-translated",
-      "sourcePreview": "Make a project with every FluidUI component in it, live, including buttons, charts, a map and a PDF …",
+      "sourcePreview": "Make a project with a live gallery of FluidUI components, including buttons, charts, a map and a PDF…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:11Z"
+      "updatedAt": "2026-12-23T00:24:53Z"
     },
     "fm-title": {
       "sourceHash": "2ea6ab7820b65e5074c8cd3d86d5117dd30686654bf3ee2399cd0bed252a30e6",

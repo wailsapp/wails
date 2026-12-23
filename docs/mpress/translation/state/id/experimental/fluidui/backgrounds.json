@@ -607,16 +607,16 @@
       "updatedAt": "2026-12-21T21:41:44Z"
     },
     "b0039-text-01": {
-      "sourceHash": "94f40ecc9ac04832ff67e2355ce82705b02dc80e4e3041144fcd7a2af6752cab",
-      "targetHash": "37174b78eb979521d8c1531018c1d1d802e6ba92e0aaed91cf14f53c5ab35cfd",
-      "machineHash": "37174b78eb979521d8c1531018c1d1d802e6ba92e0aaed91cf14f53c5ab35cfd",
-      "machineText": "`url(file)` merujuk ke berkas dalam folder tampilan. Simpan gambar di folder `views/assets` proyek dan rujuk sebagai `url(assets/photo.jpg)`. Folder tersebut disematkan bersama tampilan, sehingga gambarnya juga tersedia dalam aplikasi hasil build. Gambar di lokasi lain mungkin terlihat saat Anda mengerjakan tampilan, tetapi tidak disertakan dalam biner.",
+      "sourceHash": "e2b2705612da59aa3b6679024c1249ad8330975ac4f70f3e00871630ace8beed",
+      "targetHash": "7c220d65a4ff491b852cc99f2930702528bb6a37605079bdf64a50e9c750aa53",
+      "machineHash": "7c220d65a4ff491b852cc99f2930702528bb6a37605079bdf64a50e9c750aa53",
+      "machineText": "`url(file)` menentukan nama file dari folder tampilan. Simpan gambar di folder\n`views/assets` milik proyek dan beri nama sebagai `url(assets/photo.jpg)`. Folder tersebut disematkan bersama\ntampilan, sehingga gambar juga tersedia dalam aplikasi hasil build. File PNG, JPEG, dan GIF yang berada tepat di samping\ntampilan juga disertakan. Gambar di lokasi lain mungkin ditampilkan saat Anda mengerjakan tampilan, tetapi\ntidak disertakan dalam berkas biner.",
       "status": "machine-translated",
       "sourcePreview": "`url(file)` names a file from the view's folder. Keep pictures in the project's `views/assets` folde…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:41:44Z"
+      "updatedAt": "2026-12-23T00:38:05Z"
     },
     "b0040-heading-01": {
       "sourceHash": "85de3c73e2c087c23aa92259f15df7c30b333bc2ae0bd16b70776523da94ca6d",

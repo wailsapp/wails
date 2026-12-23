@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T22:32:17Z"
     },
     "b0014-text-01": {
-      "sourceHash": "1219d1ca71a2454ace4b9326a02db3ec48742b32d0ece426fffd09dfae9fa775",
-      "targetHash": "afe6c51db5422a970e591455dc518ecf2a727bfc578c4175410a43720a6697fe",
-      "machineHash": "afe6c51db5422a970e591455dc518ecf2a727bfc578c4175410a43720a6697fe",
-      "machineText": "Прозрачное окно задаётся с помощью `BackgroundType: application.BackgroundTypeTranslucent` или `Transparent`, а в macOS — также `Mac.Backdrop`, которое может использовать Liquid Glass, и в Windows — `Windows.BackdropType` для Mica и Acrylic. Фон страницы перестаёт отрисовываться, поэтому становится видна подложка, а виджеты и текст рисуются на ней как обычно. Это `Background` темы: оно очищается, если только тема не задаёт ему собственную прозрачность, которая в таком случае тонирует подложку. Области, которые должны оставаться непрозрачными, например область содержимого, закрасьте с помощью `fluidui.ColorCard`.",
+      "sourceHash": "1891c7124c39a0a8f93c33fa3b08cdbecd4d23c7e4473ade629557cc57c91dc8",
+      "targetHash": "8c2910f16f9b9fe50325c21cd9b8144c774c518c066ce2895b977cf477da0f8d",
+      "machineHash": "8c2910f16f9b9fe50325c21cd9b8144c774c518c066ce2895b977cf477da0f8d",
+      "machineText": "В Windows и Linux прозрачность окна задаётся с помощью `BackgroundType:\napplication.BackgroundTypeTranslucent` или `Transparent`, а в Windows\n`Windows.BackdropType` выбирает эффект Mica или Acrylic. В macOS значение имеет не `BackgroundType`, а\n`Mac.Backdrop`, который может использовать Liquid Glass и делает окно прозрачным. Страница перестаёт отрисовывать фон, поэтому\nстановится видна подложка, а виджеты и текст отображаются поверх неё как обычно. Это `Background` темы: он\nстановится прозрачным, если только тема не задаёт ему собственную частичную прозрачность, которая в таком случае тонирует\nподложку. Области, которые должны оставаться непрозрачными, например область содержимого, закрасьте с помощью `fluidui.ColorCard`.",
       "status": "machine-translated",
-      "sourcePreview": "A see-through window is `BackgroundType: application.BackgroundTypeTranslucent` or `Transparent`, an…",
+      "sourcePreview": "On Windows and Linux a see-through window is `BackgroundType: application.BackgroundTypeTranslucent`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:32:17Z"
+      "updatedAt": "2026-12-23T00:29:19Z"
     },
     "b0015-heading-01": {
       "sourceHash": "75e33005ca33c35cfcee047dd849a8693976b036f83a8d71427a53020f5d83f5",

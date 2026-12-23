@@ -15,7 +15,7 @@ FluidUI ist ein optionales Experiment. [Aktivieren Sie es](/experimental/fluidui
 @end
 
 @note{type="tip"}
-Die fertige App in einem einzigen Schritt erstellen Sie unter [Eine Notizen-App schreiben](/experimental/fluidui/notes-app/). Wie Sie eine solche App ohne Go-Code erstellen, erfahren Sie unter [Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).
+Eine ähnliche Anwendung, die in einem einzigen Schritt erstellt wird und ihre Daten in einer JSON-Datei speichert, findest du unter [Listen, Formulare und Daten](/experimental/fluidui/notes-app/). Wie du eine Anwendung ohne Go-Code erstellst, erfährst du unter [Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).
 
 @end
 
@@ -161,7 +161,7 @@ func main() {
 
 ![Drei Notizen in einer Liste](/assets/tutorials/notes-fluidui/list.png)
 
-Beginnen Sie bei `main`, da dies in jeder Wails-Anwendung gleich ist. `application.New` erstellt die Anwendung. Ihr gehört alles, was nicht zum Inhalt eines Fensters zählt: Name, Menüs, Dialoge, Dienste und Ereignisse. Fenster stammen aus `app.Window`, und `NewFluidUIWindow` fordert eines mit einem Titel und einer Größe an. `app.Run` startet die Anwendung und kehrt zurück, wenn sie beendet wird. Unter macOS läuft eine Anwendung nach dem Schließen ihres letzten Fensters weiter, sofern sie nicht ausdrücklich etwas anderes anfordert. Die Zeile `Mac` stellt diese Anforderung. Unter Windows und Linux wird die Anwendung von selbst beendet.
+Beginne bei `main`, denn dieser Teil ist in jeder Wails-Anwendung gleich. `application.New` erstellt die Anwendung. Ihr gehört alles, was nicht zum Inhalt eines Fensters gehört: Name, Menüs, Dialoge, Dienste und Ereignisse. `app.Window` stellt Fenster bereit, und `NewFluidUIWindow` fordert eines mit Titel und Größe an. `app.Run` startet die Anwendung und läuft, bis sie beendet wird; unter macOS kehrt der Aufruf nicht zurück. Unter macOS läuft eine Anwendung nach dem Schließen ihres letzten Fensters weiter, sofern sie nicht ausdrücklich ein anderes Verhalten anfordert; genau das bewirkt die Zeile `Mac`. Unter Windows und Linux wird die Anwendung selbstständig beendet.
 
 `window.Content` bestimmt, was das Fenster anzeigt. Es erhält Ihre Funktion, die vor dem ersten Frame ausgeführt wird und den gesamten Fensterinhalt zurückgibt.
 

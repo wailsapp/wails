@@ -279,7 +279,7 @@ Pour le badge, l’agent place un `badge` et un `text` atténué sur une même l
 
 ### Limites d’accès
 
-Constructor écoute uniquement sur cet ordinateur, et seulement tant que l’assistant ou le composant est ouvert. Il fournit les outils du composant, et rien d’autre. L’agent n’a accès ni à votre souris, ni à votre clavier, ni à votre bouton de fermeture.
+Constructor écoute uniquement sur cet ordinateur, et seulement tant que l’assistant ou le composant est ouvert. Il propose les outils de composant et les deux outils du tutoriel, mais aucun outil permettant de piloter la fenêtre. L’agent n’a accès ni à votre souris, ni à votre clavier, ni à votre bouton de fermeture.
 
 ## En cas de problème
 
@@ -289,6 +289,6 @@ Constructor écoute uniquement sur cet ordinateur, et seulement tant que l’ass
 - **Aucune image dans une machine virtuelle.** `wails3 shot` ne nécessite aucun GPU. Pour `wails3 dev` sous Windows ou Linux, définissez `WAILS_FLUIDUI_SOFTWARE=1`.
 - **La commande de Constructor utilise un autre port que 8766.** Un autre processus utilisait déjà 8766 ; Constructor en a donc choisi un de libre. Exécutez la commande affichée, qui contient le bon port.
 
-Tous les outils des deux premiers serveurs sont répertoriés dans [Captures d’écran et agents d’IA](/experimental/fluidui/agents/), et les outils de vues dans [Travailler avec un agent d’IA](/experimental/constructor/agents/).
+Les outils de l’application en cours d’exécution sont répertoriés dans [Captures d’écran et agents d’IA](/experimental/fluidui/agents/), ainsi que chaque outil `wails3 mcp` présenté dans [Travailler avec un agent d’IA](/experimental/constructor/agents/).
 
 Étape suivante : [Compiler et empaqueter](/experimental/fluidui/build/).

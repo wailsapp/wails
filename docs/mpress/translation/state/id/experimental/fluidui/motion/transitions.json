@@ -481,28 +481,28 @@
       "updatedAt": "2026-12-21T21:49:00Z"
     },
     "b0044-text-01": {
-      "sourceHash": "5bb387055e3ca4f33d76cc93c7a4f49cf09fa98c75208db90c18ed5cf5973fd7",
-      "targetHash": "bb0b796a84638e969d7e7ded6cb10c87c118c986ee0f217e84b9b13bb2894fcc",
-      "machineHash": "bb0b796a84638e969d7e7ded6cb10c87c118c986ee0f217e84b9b13bb2894fcc",
-      "machineText": "Shader dikompilasi saat pertama kali digunakan, dan proses ini dapat memerlukan waktu sejenak. Karena itu, pemutaran pertama shader yang panjang dapat melewatkan beberapa frame. `ConfigureComponentTransition` langsung mengompilasinya dan mengembalikan galat kompilasi tanpa mengubah efek yang aktif. Jadi, panggil fungsi tersebut dari tombol atau saat aplikasi dimulai jika Anda ingin mengetahui galat lebih awal. Ukuran kode sumber dibatasi hingga 64 KiB, dan maksimal 32 shader terkompilasi disimpan pada satu waktu.",
+      "sourceHash": "8b2291935427ec18c3682e6ea782c41a517af59f251653fa20c3795da26d492b",
+      "targetHash": "e59922e25e0946c393fd4dae2e6741e11018babe041613ae34d31a71f15686d5",
+      "machineHash": "e59922e25e0946c393fd4dae2e6741e11018babe041613ae34d31a71f15686d5",
+      "machineText": "Shader dikompilasi saat pertama kali digunakan, yang dapat memerlukan waktu sesaat, sehingga pemutaran pertama shader yang panjang dapat melewatkan beberapa frame. Setelah jendela mulai menggambar, `ConfigureComponentTransition` langsung mengompilasinya dan mengembalikan galat kompilasi tanpa mengubah efek yang sedang aktif, jadi panggil fungsi tersebut dari sebuah tombol jika Anda lebih suka mengetahui galat lebih awal. Shader yang ditetapkan saat jendela masih dibuka akan diperiksa pada frame pertamanya, dan widget yang shader-nya gagal akan kembali menggunakan efek fade. Ukuran sumber dibatasi hingga 64 KiB, dan maksimal 32 shader terkompilasi disimpan pada satu waktu.",
       "status": "machine-translated",
       "sourcePreview": "A shader is compiled when it is first used, which can take a moment, so the first play of a long sha…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:49:00Z"
+      "updatedAt": "2026-12-23T00:37:57Z"
     },
     "b0045-text-01": {
-      "sourceHash": "e440af4fd8cd330ccd004264276aa90a76e9710a83475e386acbb7ca1b266ea1",
-      "targetHash": "178e3d511332e70b16982a6031444362e0cbaa0c021fbd85947e7e7cdd01159a",
-      "machineHash": "178e3d511332e70b16982a6031444362e0cbaa0c021fbd85947e7e7cdd01159a",
-      "machineText": "Shader hanya memindahkan piksel. Klik tetap diterima di posisi yang ditentukan oleh tata letak. Shader memerlukan GPU, sehingga `wails3 shot` menampilkan komponen pada keadaan akhir transisinya.",
+      "sourceHash": "3aec27f7f3e2c84004835416ca9b19a9ef04ab717c7c3ea42c00b88be07c0512",
+      "targetHash": "ed9f7df8807528c25675cdd0a5645547af462df13547ae371c3b834b5b6caa55",
+      "machineHash": "ed9f7df8807528c25675cdd0a5645547af462df13547ae371c3b834b5b6caa55",
+      "machineText": "Shader hanya memindahkan piksel dan tidak melakukan hal lain. Klik diterima di lokasi yang ditentukan oleh tata letak. `wails3 shot` menggambar dengan gerakan yang dikurangi, sehingga komponen ditampilkan pada akhir transisinya.",
       "status": "machine-translated",
-      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so …",
+      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. `wails3 shot` draws with …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:49:00Z"
+      "updatedAt": "2026-12-23T00:37:57Z"
     },
     "b0046-text-01": {
       "sourceHash": "a136e6c97b4c863b0fcb58c4b0a5edaccebf9832f000d9c8978d3b68e108fd9e",

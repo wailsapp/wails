@@ -7,7 +7,11 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 이 가이드에서는 대부분의 애플리케이션에 필요한 요소인 레코드 목록, 레코드 하나를 편집하는 폼, 그리고 이를 디스크나 데이터베이스에 보관할 저장소를 보여 줍니다. 하나의 파일로 작성된 완전한 메모 앱을 먼저 제시한 다음 각 부분을 설명합니다. `main.go`의 모든 내용을 이것으로 바꾸고 저장하세요.
 
-이 가이드에서는 [상태 및 바인딩](/experimental/fluidui/state/)과 [이벤트 및 액션](/experimental/fluidui/events/)을 이해하고 있다고 가정합니다. 같은 앱을 단계별로 만들고 싶다면 [FluidUI를 사용해 Go로 메모 앱 만들기](/tutorials/05-notes-fluidui/) 튜토리얼을 따라 하세요. Go 코드를 작성하지 않고 메모 앱을 만들려면 [데이터 파일로 메모 앱 만들기](/experimental/constructor/notes-app/)를 참조하세요.
+이 가이드는 [상태와 바인딩](/experimental/fluidui/state/) 및
+[이벤트와 액션](/experimental/fluidui/events/)을 이해하고 있다고 가정합니다. SQLite 저장소를 사용하는 비슷한 앱을
+단계별로 빌드하려면 [FluidUI를 사용하여 Go로 메모 앱 만들기](/tutorials/05-notes-fluidui/) 튜토리얼을 따라 진행하세요.
+Go 코드를 작성하지 않고 메모 앱을 만들려면
+[데이터 파일로 메모 앱 만들기](/experimental/constructor/notes-app/)를 참조하세요.
 
 ## 전체 애플리케이션
 

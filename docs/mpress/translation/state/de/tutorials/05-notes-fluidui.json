@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T22:31:45Z"
     },
     "b0004-text-01": {
-      "sourceHash": "2604fc44eb9d028966ef529f0769003002c819834ad39e07aa2e255177e6e4bf",
-      "targetHash": "174a52879c1d0d12d160de3f88863f353ee49c97f5b281cb69e4f30f7e6c19b0",
-      "machineHash": "174a52879c1d0d12d160de3f88863f353ee49c97f5b281cb69e4f30f7e6c19b0",
-      "machineText": "Die fertige App in einem einzigen Schritt erstellen Sie unter [Eine Notizen-App schreiben](/experimental/fluidui/notes-app/). Wie Sie eine solche App ohne Go-Code erstellen, erfahren Sie unter [Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).",
+      "sourceHash": "87550b22c73fab564e3e7d62f8c6b96373233e300dc30cad8d89a530de4ce02a",
+      "targetHash": "0a4b3adbf9b59458ec43e558c25811c51bc0889ef1cddffd1be8c30ba7d5b3f3",
+      "machineHash": "0a4b3adbf9b59458ec43e558c25811c51bc0889ef1cddffd1be8c30ba7d5b3f3",
+      "machineText": "Eine ähnliche Anwendung, die in einem einzigen Schritt erstellt wird und ihre Daten in einer JSON-Datei speichert, findest du unter [Listen, Formulare und Daten](/experimental/fluidui/notes-app/). Wie du eine Anwendung ohne Go-Code erstellst, erfährst du unter [Eine Notizen-App aus einer Datendatei](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
-      "sourcePreview": "For the finished app in one step, see [Write a notes app](/experimental/fluidui/notes-app/). To make…",
+      "sourcePreview": "For a similar app in one step, which saves to a JSON file, see [Lists, forms and data](/experimental…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:02:33Z"
+      "updatedAt": "2026-12-23T00:25:59Z"
     },
     "b0005-heading-01": {
       "sourceHash": "24b33c20c5e1fdcc8bf60a465a0f3b0980f8e90ed2675d4443a111cf4ad69627",
@@ -463,16 +463,16 @@
       "updatedAt": "2026-12-21T22:31:45Z"
     },
     "b0035-text-01": {
-      "sourceHash": "77a7cf734b1182448eacab273a192fcf56698e59960727a35c308f668b0a6a80",
-      "targetHash": "3453eb4621660f8217b830012cf398d2aa9ed07232a1544f0decd8c6886a1b94",
-      "machineHash": "3453eb4621660f8217b830012cf398d2aa9ed07232a1544f0decd8c6886a1b94",
-      "machineText": "Beginnen Sie bei `main`, da dies in jeder Wails-Anwendung gleich ist. `application.New` erstellt die Anwendung. Ihr gehört alles, was nicht zum Inhalt eines Fensters zählt: Name, Menüs, Dialoge, Dienste und Ereignisse. Fenster stammen aus `app.Window`, und `NewFluidUIWindow` fordert eines mit einem Titel und einer Größe an. `app.Run` startet die Anwendung und kehrt zurück, wenn sie beendet wird. Unter macOS läuft eine Anwendung nach dem Schließen ihres letzten Fensters weiter, sofern sie nicht ausdrücklich etwas anderes anfordert. Die Zeile `Mac` stellt diese Anforderung. Unter Windows und Linux wird die Anwendung von selbst beendet.",
+      "sourceHash": "d44ac6c6bd737ad5ac62f99bbdcc65773411d020ba132d07cdd8135b2f06cb18",
+      "targetHash": "87e400362ceb088930c0aedd6e1403aea105fd7d4dddf746335d51ba48f24a8b",
+      "machineHash": "87e400362ceb088930c0aedd6e1403aea105fd7d4dddf746335d51ba48f24a8b",
+      "machineText": "Beginne bei `main`, denn dieser Teil ist in jeder Wails-Anwendung gleich. `application.New` erstellt die Anwendung. Ihr gehört alles, was nicht zum Inhalt eines Fensters gehört: Name, Menüs, Dialoge, Dienste und Ereignisse. `app.Window` stellt Fenster bereit, und `NewFluidUIWindow` fordert eines mit Titel und Größe an. `app.Run` startet die Anwendung und läuft, bis sie beendet wird; unter macOS kehrt der Aufruf nicht zurück. Unter macOS läuft eine Anwendung nach dem Schließen ihres letzten Fensters weiter, sofern sie nicht ausdrücklich ein anderes Verhalten anfordert; genau das bewirkt die Zeile `Mac`. Unter Windows und Linux wird die Anwendung selbstständig beendet.",
       "status": "machine-translated",
       "sourcePreview": "Start at `main`, because it is the same in every Wails application. `application.New` makes the appl…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:31:45Z"
+      "updatedAt": "2026-12-23T00:25:59Z"
     },
     "b0036-text-01": {
       "sourceHash": "e70f5f5d5ac4c09643fc3af8cf29c8ac3badfd71aa96f20804d79c433a40a840",

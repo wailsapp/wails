@@ -12,7 +12,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 init -n <name> -t fluid-starter` | Создаёт проект на Go, как описано в разделе [Создание приложения](/experimental/fluidui/#create-an-application). Добавьте `--look australis`, чтобы выбрать другое оформление, или `--no-git`, чтобы не создавать репозиторий |
 | `wails3 init -n <name> -t fluid-sidebar` | Создаёт проект из макета: `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, `fluid-wizard` или `fluid-launcher`, как описано в разделе [Начало работы с макетом](#---) |
 | `wails3 init -n <name> -t fluid-motion` | Создаёт обзор анимации — один `main.go` со всеми видами анимации |
-| `wails3 init -n <name> -t fluid-components` | Создаёт галерею компонентов: [все компоненты](/experimental/fluidui/components/) в работающем виде на Go, откуда их можно копировать |
+| `wails3 init -n <name> -t fluid-components` | Создайте галерею компонентов: [галерею компонентов](/experimental/fluidui/components/), работающую в реальном времени, с примерами на Go, которые можно копировать |
 | `wails3 init -n <name> -t demo-notes` | Создаёт пример: `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery` или `demo-settings`. Каждый пример содержит демонстрационные данные и README с указанием, на что обратить внимание |
 | `wails3 init -l --json` | Выводит список шаблонов в формате JSON |
 | `wails3 docs` | Открывает в браузере документацию Wails на странице руководства по созданию первого приложения |

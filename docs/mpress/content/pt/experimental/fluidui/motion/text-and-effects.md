@@ -5,7 +5,7 @@ slug: "experimental/fluidui/motion/text-and-effects"
 sourcePath: "experimental/fluidui/motion/text-and-effects.md"
 ---
 
-Esses recursos são executados na GPU, portanto precisam de uma. `wails3 shot` e uma máquina sem GPU exibem texto comum e uma superfície opaca no lugar do vidro.
+Esses efeitos são executados na GPU. `wails3 shot` renderiza com movimento reduzido; portanto, o texto animado é exibido como texto comum, e o vidro continua sendo renderizado. O vidro é uma superfície opaca quando `GlassOptions.ReducedTransparency` está definido ou quando o renderizador não consegue renderizar um plano de fundo.
 
 ## Texto
 

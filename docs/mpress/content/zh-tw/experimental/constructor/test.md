@@ -59,6 +59,7 @@ sourcePath: "experimental/constructor/test.md"
 
 ## 試用不同尺寸
 
-應用程式的視窗大小是在「設計」中設定。選取視窗，然後在「偵測器」中選擇**檢視區預設**，範圍從「精簡桌面 · 800 × 600」到「手機 · 390 × 844」及「平板電腦 · 820 × 1180」，也可以輸入寬度與高度。**旋轉方向**會將兩者對調。視窗大小以邏輯像素為單位。
+應用程式的視窗大小是在 Design 中設定的。開啟 Inspector 的**Project**分頁，然後選擇一個**Viewport preset**，可選範圍從「Compact desktop · 800 × 600」到「Phone · 390 × 844」和「Tablet · 820 × 1180」，也可以輸入寬度和高度。**Rotate orientation**會對調兩者。
+視窗大小以邏輯像素為單位。
 
 下一步：[建置、封裝與簽署](/experimental/constructor/deploy/)。

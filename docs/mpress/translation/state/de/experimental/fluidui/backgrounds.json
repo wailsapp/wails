@@ -607,16 +607,16 @@
       "updatedAt": "2026-12-21T21:42:01Z"
     },
     "b0039-text-01": {
-      "sourceHash": "94f40ecc9ac04832ff67e2355ce82705b02dc80e4e3041144fcd7a2af6752cab",
-      "targetHash": "d1dc24174b5bb721d3e7c60dd76920520fbf55aab47642333676b6916e3dd8bc",
-      "machineHash": "d1dc24174b5bb721d3e7c60dd76920520fbf55aab47642333676b6916e3dd8bc",
-      "machineText": "`url(file)` benennt eine Datei aus dem Ordner der View. Speichern Sie Bilder im Ordner `views/assets` des Projekts und benennen Sie sie als `url(assets/photo.jpg)`. Dieser Ordner wird zusammen mit den Views eingebettet, sodass die Bilder auch in der gebauten Anwendung enthalten sind. Ein Bild an einem anderen Speicherort kann während der Arbeit an der View angezeigt werden, wird aber nicht in die Binärdatei aufgenommen.",
+      "sourceHash": "e2b2705612da59aa3b6679024c1249ad8330975ac4f70f3e00871630ace8beed",
+      "targetHash": "611627d259361dcd89c66b8bd80c36b106d70cb05ee64ca867608ac56e3111fa",
+      "machineHash": "611627d259361dcd89c66b8bd80c36b106d70cb05ee64ca867608ac56e3111fa",
+      "machineText": "`url(file)` bezeichnet eine Datei aus dem Ordner der View. Speichern Sie Bilder im Ordner\n`views/assets` des Projekts und referenzieren Sie sie als `url(assets/photo.jpg)`. Dieser Ordner wird zusammen mit\nden Views eingebettet, sodass die Bilder auch in der erstellten Anwendung enthalten sind. PNG-, JPEG- und GIF-Dateien, die direkt neben den\nViews liegen, werden ebenfalls gebündelt. Ein Bild an einem anderen Speicherort wird möglicherweise angezeigt, während Sie an der View arbeiten,\naber nicht in die Binärdatei aufgenommen.",
       "status": "machine-translated",
       "sourcePreview": "`url(file)` names a file from the view's folder. Keep pictures in the project's `views/assets` folde…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:01Z"
+      "updatedAt": "2026-12-23T00:25:22Z"
     },
     "b0040-heading-01": {
       "sourceHash": "85de3c73e2c087c23aa92259f15df7c30b333bc2ae0bd16b70776523da94ca6d",

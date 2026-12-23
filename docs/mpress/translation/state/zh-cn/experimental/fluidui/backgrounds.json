@@ -607,16 +607,16 @@
       "updatedAt": "2026-12-21T21:43:50Z"
     },
     "b0039-text-01": {
-      "sourceHash": "94f40ecc9ac04832ff67e2355ce82705b02dc80e4e3041144fcd7a2af6752cab",
-      "targetHash": "e77249c087872e26117a97b0356054134d3c3addd6fc91a916e22b39f04d9e35",
-      "machineHash": "e77249c087872e26117a97b0356054134d3c3addd6fc91a916e22b39f04d9e35",
-      "machineText": "`url(file)`指定视图文件夹中的文件。请将图片放在项目的`views/assets`文件夹中，并以`url(assets/photo.jpg)`形式引用。该文件夹会与视图一起嵌入，因此构建后的应用中也会包含这些图片。位于其他位置的图片在你处理视图时可能会显示，但不会包含在二进制文件中。",
+      "sourceHash": "e2b2705612da59aa3b6679024c1249ad8330975ac4f70f3e00871630ace8beed",
+      "targetHash": "bcef4ec7b0e2c9070e097bf49b46812d7ebcb559a79ec063a27996d42220a76e",
+      "machineHash": "bcef4ec7b0e2c9070e097bf49b46812d7ebcb559a79ec063a27996d42220a76e",
+      "machineText": "`url(file)` 指定视图文件夹中的一个文件。请将图片放在项目的 `views/assets` 文件夹中，并以 `url(assets/photo.jpg)` 的形式指定。该文件夹会与视图一起嵌入，因此构建后的应用程序中也包含这些图片。与视图直接位于同一目录中的 PNG、JPEG 和 GIF 文件也会被打包。位于其他位置的图片在你编辑视图时可能会显示，但不会包含在二进制文件中。",
       "status": "machine-translated",
       "sourcePreview": "`url(file)` names a file from the view's folder. Keep pictures in the project's `views/assets` folde…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:50Z"
+      "updatedAt": "2026-12-23T00:34:34Z"
     },
     "b0040-heading-01": {
       "sourceHash": "85de3c73e2c087c23aa92259f15df7c30b333bc2ae0bd16b70776523da94ca6d",

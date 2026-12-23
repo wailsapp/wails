@@ -331,7 +331,11 @@ Dalam tampilan JSON, `background` menerima nilai yang sama dengan CSS untuk warn
 
 ### Gambar dalam tampilan
 
-`url(file)` merujuk ke berkas dalam folder tampilan. Simpan gambar di folder `views/assets` proyek dan rujuk sebagai `url(assets/photo.jpg)`. Folder tersebut disematkan bersama tampilan, sehingga gambarnya juga tersedia dalam aplikasi hasil build. Gambar di lokasi lain mungkin terlihat saat Anda mengerjakan tampilan, tetapi tidak disertakan dalam biner.
+`url(file)` menentukan nama file dari folder tampilan. Simpan gambar di folder
+`views/assets` milik proyek dan beri nama sebagai `url(assets/photo.jpg)`. Folder tersebut disematkan bersama
+tampilan, sehingga gambar juga tersedia dalam aplikasi hasil build. File PNG, JPEG, dan GIF yang berada tepat di samping
+tampilan juga disertakan. Gambar di lokasi lain mungkin ditampilkan saat Anda mengerjakan tampilan, tetapi
+tidak disertakan dalam berkas biner.
 
 ### Ukuran, pengulangan, dan posisi
 

@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T21:50:31Z"
     },
     "b0001-text-01": {
-      "sourceHash": "8659ccff7a86f6449247ec1308bb09d59e160335c724421eef9deec4ebf6015a",
-      "targetHash": "4f31e6817b10a5f116de271c9ad0cc20d5d58ef87d32638961dff676253a47d3",
-      "machineHash": "4f31e6817b10a5f116de271c9ad0cc20d5d58ef87d32638961dff676253a47d3",
-      "machineText": "这些效果在 GPU 上运行，因此需要 GPU。`wails3 shot`以及没有 GPU 的计算机将显示普通文本，并以不透明表面代替玻璃效果。",
+      "sourceHash": "bd93c06be1909e9ffeaaca99a52d44768fe7fd0c0bd335522d1b48def082afa8",
+      "targetHash": "83513e4c800ec7313be3d1e0d4589abc1210248cb2c6c56cbaef143e13a39487",
+      "machineHash": "83513e4c800ec7313be3d1e0d4589abc1210248cb2c6c56cbaef143e13a39487",
+      "machineText": "这些效果在 GPU 上运行。`wails3 shot` 会以减少动态效果的方式绘制，因此动画文本将显示为普通文本，而玻璃效果仍会绘制。设置 `GlassOptions.ReducedTransparency` 时，或渲染器无法绘制背景时，玻璃效果将呈现为不透明表面。",
       "status": "machine-translated",
-      "sourcePreview": "These run on the GPU, so they need one. `wails3 shot`, and a machine with no GPU, show ordinary text…",
+      "sourcePreview": "These run on the GPU. `wails3 shot` draws with reduced motion, so animated text shows as ordinary te…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:50:31Z"
+      "updatedAt": "2026-12-23T00:34:18Z"
     },
     "b0002-heading-01": {
       "sourceHash": "71988c4d8e0803ba4519f0b2864c1331c14a1890bf8694e251379177bfedb5c3",

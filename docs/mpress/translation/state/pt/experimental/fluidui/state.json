@@ -865,16 +865,16 @@
       "sourcePreview": "`string`"
     },
     "b0085-cell-01": {
-      "sourceHash": "d44b98c6993a487e05a2ee6c9e00c28d63dd43bd650dd731a275104b0aaf55e9",
-      "targetHash": "aaa88af25a05e905696cd380da94279bf5abea75c47060972823f9044e64a879",
-      "machineHash": "aaa88af25a05e905696cd380da94279bf5abea75c47060972823f9044e64a879",
-      "machineText": "caixa de diálogo, caixa de diálogo de alerta, painel, gaveta, popover, cartão ao passar o cursor",
+      "sourceHash": "33659d43cdedb0bd65787928b8d2da089bbb8d74e6db0da981d7bf62dd7767bc",
+      "targetHash": "2809f97bc160ce20020929adecf9663a1d99cd3297b735b90266767581984169",
+      "machineHash": "2809f97bc160ce20020929adecf9663a1d99cd3297b735b90266767581984169",
+      "machineText": "caixa de diálogo, caixa de diálogo de alerta, painel, popover, cartão exibido ao passar o cursor (um drawer obtém seu título de `DrawerOptions`)",
       "status": "machine-translated",
-      "sourcePreview": "dialog, alert dialog, sheet, drawer, popover, hover card",
+      "sourcePreview": "dialog, alert dialog, sheet, popover, hover card (a drawer takes its title from `DrawerOptions`)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:28:35Z"
+      "updatedAt": "2026-12-23T00:27:19Z"
     },
     "b0086-cell-01": {
       "sourceHash": "c093955cebfac85b136d4eb53ac1968f90c9197bc992cb1befd365ec3f2a9649",
@@ -901,16 +901,16 @@
       "sourcePreview": "`string`"
     },
     "b0089-cell-01": {
-      "sourceHash": "d44b98c6993a487e05a2ee6c9e00c28d63dd43bd650dd731a275104b0aaf55e9",
-      "targetHash": "aaa88af25a05e905696cd380da94279bf5abea75c47060972823f9044e64a879",
-      "machineHash": "aaa88af25a05e905696cd380da94279bf5abea75c47060972823f9044e64a879",
-      "machineText": "caixa de diálogo, caixa de diálogo de alerta, painel, gaveta, popover, cartão ao passar o cursor",
+      "sourceHash": "eb87031fd5d242b48f1d27c26e48121ba5866edd547783a119c0ecb369b6e168",
+      "targetHash": "78c9f2ebca785646b89a5d5ef770e671b9d0b0428265f6ebc436942cbf05257b",
+      "machineHash": "78c9f2ebca785646b89a5d5ef770e671b9d0b0428265f6ebc436942cbf05257b",
+      "machineText": "caixa de diálogo, caixa de diálogo de alerta, painel, popover, cartão exibido ao passar o cursor",
       "status": "machine-translated",
-      "sourcePreview": "dialog, alert dialog, sheet, drawer, popover, hover card",
+      "sourcePreview": "dialog, alert dialog, sheet, popover, hover card",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:28:35Z"
+      "updatedAt": "2026-12-23T00:27:19Z"
     },
     "b0090-cell-01": {
       "sourceHash": "c093955cebfac85b136d4eb53ac1968f90c9197bc992cb1befd365ec3f2a9649",

@@ -82,7 +82,8 @@ Uma janela sem barra de título para arrastar, ou com a barra oculta, é movida 
 
 ### Janelas transparentes
 
-Uma janela transparente usa `BackgroundType: application.BackgroundTypeTranslucent` ou `Transparent`; no macOS, também `Mac.Backdrop`, que pode ser Liquid Glass; e, no Windows, `Windows.BackdropType`, para Mica e Acrylic. A página deixa de ser pintada, permitindo que o plano de fundo apareça, e os widgets e textos são desenhados sobre ele normalmente. Esse é o `Background` do tema: ele é limpo, a menos que o próprio tema lhe atribua alguma transparência, que então colore o plano de fundo. Pinte com `fluidui.ColorCard` o que deve permanecer opaco, como uma área de conteúdo.
+No Windows e no Linux, uma janela transparente é `BackgroundType:
+application.BackgroundTypeTranslucent` ou `Transparent`; no Windows, `Windows.BackdropType` seleciona Mica ou Acrylic. No macOS, `BackgroundType` não é o que importa: `Mac.Backdrop`, que pode ser Liquid Glass, torna a janela transparente. A página deixa de ser pintada, permitindo que o plano de fundo apareça, e seus widgets e textos são desenhados sobre ele normalmente. Esse é o `Background` do tema: ele fica transparente, a menos que seu tema lhe aplique alguma transparência própria, que então colore o plano de fundo. Pinte com `fluidui.ColorCard` o que deve permanecer opaco, como uma área de conteúdo.
 
 ### Barras laterais
 

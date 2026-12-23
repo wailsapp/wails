@@ -481,28 +481,28 @@
       "updatedAt": "2026-12-21T21:51:02Z"
     },
     "b0044-text-01": {
-      "sourceHash": "5bb387055e3ca4f33d76cc93c7a4f49cf09fa98c75208db90c18ed5cf5973fd7",
-      "targetHash": "5afd7d226891985fb863390b708f838f8cd561534b3bea4cc697e070d6913dda",
-      "machineHash": "5afd7d226891985fb863390b708f838f8cd561534b3bea4cc697e070d6913dda",
-      "machineText": "着色器会在首次使用时编译，这可能需要片刻，因此较长的着色器首次播放时可能会跳过几帧。`ConfigureComponentTransition`会立即编译着色器，并在发生编译错误时返回错误而不更改活动效果；如果希望尽早发现问题，请通过按钮调用它，或在启动时调用。源代码大小不得超过64 KiB，并且同一时间最多保留32个已编译的着色器。",
+      "sourceHash": "8b2291935427ec18c3682e6ea782c41a517af59f251653fa20c3795da26d492b",
+      "targetHash": "bb0605544335fc4443fdc599835ab70669945f07b2ca5adec6627bcc270fa3f3",
+      "machineHash": "bb0605544335fc4443fdc599835ab70669945f07b2ca5adec6627bcc270fa3f3",
+      "machineText": "着色器会在首次使用时编译，这可能需要一点时间，因此较长的着色器首次播放时可能会跳过几帧。窗口开始绘制后，`ConfigureComponentTransition` 会立即编译着色器，并在发生编译错误时返回错误而不更改当前生效的效果；如果希望尽早发现问题，可以通过按钮调用它。若在窗口仍处于打开过程中设置着色器，则会在第一帧检查它；着色器失败的微件会回退为淡入淡出效果。源代码大小不得超过 64 KiB，并且同时最多保留 32 个已编译的着色器。",
       "status": "machine-translated",
       "sourcePreview": "A shader is compiled when it is first used, which can take a moment, so the first play of a long sha…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:02Z"
+      "updatedAt": "2026-12-23T00:34:27Z"
     },
     "b0045-text-01": {
-      "sourceHash": "e440af4fd8cd330ccd004264276aa90a76e9710a83475e386acbb7ca1b266ea1",
-      "targetHash": "b7f37027b4bf59eacc87c41b7c13db716d61629be1b39f62bcd4c75359f08ca0",
-      "machineHash": "b7f37027b4bf59eacc87c41b7c13db716d61629be1b39f62bcd4c75359f08ca0",
-      "machineText": "着色器只会移动像素，不会改变其他任何内容。点击位置仍以布局为准。着色器需要 GPU，因此`wails3 shot`会以过渡结束时的状态显示组件。",
+      "sourceHash": "3aec27f7f3e2c84004835416ca9b19a9ef04ab717c7c3ea42c00b88be07c0512",
+      "targetHash": "4d762a486c4df4e0b34236e66a0dbbd1aab2d71f88b3e4dc0d123bddbfc787c6",
+      "machineHash": "4d762a486c4df4e0b34236e66a0dbbd1aab2d71f88b3e4dc0d123bddbfc787c6",
+      "machineText": "着色器只会移动像素，不会改变其他任何内容。点击位置仍以布局为准。`wails3 shot` 会在启用减少动态效果时进行绘制，因此会显示组件过渡结束时的状态。",
       "status": "machine-translated",
-      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so …",
+      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. `wails3 shot` draws with …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:51:02Z"
+      "updatedAt": "2026-12-23T00:34:27Z"
     },
     "b0046-text-01": {
       "sourceHash": "a136e6c97b4c863b0fcb58c4b0a5edaccebf9832f000d9c8978d3b68e108fd9e",

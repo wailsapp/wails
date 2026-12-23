@@ -24,8 +24,8 @@ Bilah atas merupakan bilah judul jendela, jadi seret bagian kosong mana pun untu
 - **Pemilih jendela**, di samping merek, saat proyek memiliki lebih dari satu jendela.
 - **Di sebelah kanan**, dari kiri ke kanan:
   - **Run**, yang berubah menjadi **Stop** selama aplikasi berjalan.
-  - **Debug**, saat tidak ada proses yang berjalan.
-  - **Restart fresh**, selama aplikasi berjalan, untuk menghentikannya lalu memulainya kembali dengan status yang telah dikosongkan.
+  - **Debug**, saat tidak ada yang berjalan, kecuali pada Deploy.
+  - **Mulai ulang dari awal**, saat aplikasi berjalan, kecuali pada Deploy, yang akan menghentikan lalu menjalankannya kembali dengan statusnya dikosongkan.
   - Pada Test, **Show app**, yang membawa jendela aplikasi yang sedang berjalan ke depan.
   - **Save all**, yang diredupkan jika tidak ada yang perlu disimpan.
   - **Appearance**: System, Light, atau Dark.
@@ -64,7 +64,7 @@ Setiap tahap menyimpan tata letaknya sendiri, dan proyek dibuka pada tahap yang 
 
 - Seret tab untuk memindahkannya ke grup lain, atau ke tepi grup untuk membagi grup tersebut.
 - Tombol **×** pada tab akan menutupnya. Tombol daftar tab milik grup, **Reopen a tab…**, mencantumkan tab yang terbuka dan membuka kembali tab yang telah ditutup.
-- Menu grup dapat membuatnya mengambang, memaksimalkannya (Ctrl+Shift+Enter, ⌘⇧Enter di macOS), mengaturnya ke **Auto-hide** agar terlipat menjadi bilah sampai Anda membutuhkannya, atau membukanya di jendela tersendiri. Escape menyembunyikan kembali bilah yang ditampilkan dan keluar dari grup yang dimaksimalkan.
+- Menu grup dapat membuatnya mengambang, memaksimalkannya (Ctrl+Shift+Enter, ⌘⇧Enter di macOS), atau mengaturnya ke **Sembunyikan otomatis** agar grup dilipat menjadi bilah hingga Anda memerlukannya. Escape menyembunyikan kembali bilah yang ditampilkan dan keluar dari grup yang dimaksimalkan.
 - **Reset layout**, di menu More, mengembalikan tahap saat ini ke tata letak awalnya.
 
 ## Tempat Constructor menyimpan berbagai hal

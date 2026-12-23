@@ -84,6 +84,6 @@ Deploy 패널 아래쪽의 Build와 Package는 각각 `wails3 build`과 `wails3 
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy 페이지: Package가 생성하는 항목, 패널 아래쪽의 Build와 Package, 그리고 Pipeline" expand}
 
-작업이 완료되면 Console에 실행을 위한 **Open built app**이 표시되고, 상태 줄에는 실행할 파일이 나타납니다. Package 후에는 Linux의 AppImage, macOS의 `.app`, Windows의 `.exe`입니다. 고객에게 제공되는 사본과 같은 방식으로 Constructor의 소프트웨어 렌더링 설정 없이 실행되므로 GPU가 없는 컴퓨터에서는 애플리케이션 자체 대화 상자가 표시됩니다. **Reveal**은 파일 관리자에서 해당 파일을 선택합니다. Package는 생성한 모든 항목도 나열하며, 각 항목에 **Open**과 **Reveal**이 제공됩니다. `.deb` 또는 `.rpm`에서 Open을 누르면 해당 형식을 설치하는 프로그램으로 넘깁니다. Run으로 빌드한 결과는 목록 밖의 `.wails/`에 남습니다. 한 번에 하나의 명령만 실행되므로 애플리케이션 실행 중에 Build나 Package를 선택하면 먼저 애플리케이션을 중지할지 묻습니다.
+작업 하나가 완료되면 Console에 이를 실행할 수 있는 **빌드된 앱 열기**가 표시되고, 상태 표시줄에는 해당 파일이 무엇인지 나타납니다. Package 실행 후에는 Linux의 AppImage, macOS의 `.app`, Windows의 `.exe`입니다. 이 세션에서 소프트웨어 렌더링을 사용하면 애플리케이션에도 같은 설정이 적용되므로, GPU가 없는 것으로 이미 확인된 컴퓨터에서는 다시 묻지 않습니다. 그렇지 않으면 고객에게 배포된 사본과 동일하게 실행됩니다. **표시**를 누르면 파일 관리자에서 해당 파일이 선택됩니다. Package는 생성한 모든 항목도 나열하며, 각 항목에 **열기**와 **표시**를 제공합니다. `.deb` 또는 `.rpm`에서 열기를 선택하면 해당 형식을 설치하는 프로그램으로 전달됩니다. Run이 빌드한 결과물은 목록에 포함되지 않고 `.wails/`에 유지됩니다. 한 번에 하나의 명령만 실행되므로 애플리케이션이 실행 중일 때 Build와 Package를 선택하면 먼저 애플리케이션을 중지할지 묻습니다.
 
 다음: [Constructor 명령](/experimental/constructor/commands/).

@@ -116,8 +116,8 @@ choice := fluidui.Mapped(mode,
 | `BindEnabled` | `bool` | 모든 요소 | 표시 |
 | `BindVisible` | `bool` | 모든 요소. 대화 상자 또는 다른 오버레이가 열리고 닫힘 | 표시 |
 | `BindOpen` | `bool` | 대화 상자, 경고 대화 상자, 시트, 드로어, 팝오버, 호버 카드, 접이식 영역, 아코디언 | 양방향 |
-| `BindTitle` | `string` | 대화 상자, 경고 대화 상자, 시트, 드로어, 팝오버, 호버 카드 | 표시 |
-| `BindDescription` | `string` | 대화 상자, 경고 대화 상자, 시트, 드로어, 팝오버, 호버 카드 | 표시 |
+| `BindTitle` | `string` | 대화 상자, 경고 대화 상자, 시트, 팝오버, 호버 카드(드로어는 `DrawerOptions`에서 제목을 가져옵니다) | 표시 |
+| `BindDescription` | `string` | 대화 상자, 경고 대화 상자, 시트, 팝오버, 호버 카드 | 표시 |
 | `BindError` | `string` | 폼 안의 입력, 텍스트 영역, 날짜 선택기 또는 시간 선택기. 빈 값은 내용을 지움 | 표시 |
 | `BindImage` | 이미지 소스인 `string` | 이미지, 아바타 | 표시 |
 | `BindMorphState` | `string` | 모프 상태가 있는 요소 | 표시 |

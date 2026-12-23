@@ -12,7 +12,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 init -n <name> -t fluid-starter` | Buat proyek dalam Go, seperti pada [Membuat aplikasi](/experimental/fluidui/#create-an-application). Tambahkan `--look australis` untuk tampilan lainnya, atau `--no-git` untuk tidak menyertakan repositori |
 | `wails3 init -n <name> -t fluid-sidebar` | Buat proyek dari tata letak: `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, `fluid-wizard`, atau `fluid-launcher`, seperti pada [Memulai dari tata letak](#memulai-dari-tata-letak) |
 | `wails3 init -n <name> -t fluid-motion` | Buat tur gerakan, yaitu satu `main.go` yang memuat setiap jenis animasi |
-| `wails3 init -n <name> -t fluid-components` | Buat galeri komponen: [setiap komponen](/experimental/fluidui/components/) yang aktif, dalam Go, dan dapat Anda salin |
+| `wails3 init -n <name> -t fluid-components` | Buat galeri komponen: [galeri komponen](/experimental/fluidui/components/) aktif yang dapat Anda salin dalam Go |
 | `wails3 init -n <name> -t demo-notes` | Buat contoh: `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery`, atau `demo-settings`. Masing-masing dilengkapi data contoh dan README yang menjelaskan hal-hal yang perlu diperhatikan |
 | `wails3 init -l --json` | Tampilkan daftar templat sebagai JSON |
 | `wails3 docs` | Buka dokumentasi Wails di browser pada panduan aplikasi pertamanya |

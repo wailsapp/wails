@@ -77,9 +77,9 @@ func shader() fluidui.Element {
 
 `uv` varia de 0 a 1 ao longo do componente, e `progress` varia de 0 quando oculto a 1 quando exibido. `color` é a cor pré-multiplicada do componente nesse ponto, e o valor retornado também deve ser pré-multiplicado. `params` contém os quatro `Parameters`, que podem mudar sem que nada seja compilado.
 
-Um shader é compilado na primeira vez que é usado, o que pode levar algum tempo; portanto, a primeira execução de um shader longo pode pular alguns quadros. `ConfigureComponentTransition` o compila imediatamente e retorna um erro de compilação sem alterar o efeito ativo; portanto, chame-o a partir de um botão ou durante a inicialização se preferir detectar o problema mais cedo. O código-fonte é limitado a 64 KiB, e até 32 shaders compilados são mantidos por vez.
+Um shader é compilado quando usado pela primeira vez, o que pode levar alguns instantes. Por isso, a primeira execução de um shader longo pode pular alguns quadros. Depois que a janela começa a ser renderizada, `ConfigureComponentTransition` o compila imediatamente e retorna um erro de compilação sem alterar o efeito ativo; portanto, chame-o por meio de um botão se preferir descobrir o erro com antecedência. Um shader definido enquanto a janela ainda está abrindo é verificado no primeiro quadro, e um widget cujo shader falha volta a usar um esmaecimento. O código-fonte é limitado a 64 KiB, e até 32 shaders compilados são mantidos por vez.
 
-Um shader move pixels e nada mais. Os cliques são registrados onde o layout determina. Um shader precisa de uma GPU, portanto `wails3 shot` exibe o componente no fim da transição.
+Um shader move pixels e nada mais. Os cliques são registrados onde o layout determina. `wails3 shot` renderiza com movimento reduzido e, portanto, mostra o componente no fim da transição.
 
 Os shaders só estão disponíveis no Go. Um arquivo de view pode indicar um efeito integrado, mas não oferece uma forma de definir um shader. Consulte [Movimento em views](/experimental/fluidui/motion/views/).
 

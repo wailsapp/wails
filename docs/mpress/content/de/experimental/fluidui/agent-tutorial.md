@@ -279,7 +279,7 @@ Für das Badge ordnet der Agent ein `badge` und ein dezent dargestelltes `text` 
 
 ### Zugriffsbeschränkungen
 
-Constructor lauscht nur auf diesem Computer und nur, solange der Assistent oder die Komponente geöffnet ist. Er stellt ausschließlich die Komponenten-Tools bereit. Der Agent erhält keinen Zugriff auf Ihre Maus, Ihre Tastatur oder Ihre Schaltfläche zum Schließen.
+Constructor lauscht nur auf diesem Computer und nur, solange der Assistent oder die Komponente geöffnet ist. Er stellt die Komponentenwerkzeuge und die beiden Tutorial-Werkzeuge bereit, jedoch keine Werkzeuge zur Steuerung des Fensters. Der Agent erhält keinen Zugriff auf Ihre Maus, Ihre Tastatur oder Ihre Schaltfläche zum Schließen.
 
 ## Bei Problemen
 
@@ -289,6 +289,6 @@ Constructor lauscht nur auf diesem Computer und nur, solange der Assistent oder 
 - **Kein Bild in einer virtuellen Maschine.** `wails3 shot` benötigt keine GPU. Legen Sie für `wails3 dev` unter Windows oder Linux `WAILS_FLUIDUI_SOFTWARE=1` fest.
 - **Der Befehl von Constructor verwendet einen anderen Port als 8766.** 8766 war bereits durch einen anderen Prozess belegt, daher hat Constructor einen freien Port gewählt. Führen Sie den angezeigten Befehl aus; er enthält den richtigen Port.
 
-Alle Tools der ersten beiden Server sind unter [Screenshots und KI-Agenten](/experimental/fluidui/agents/) aufgeführt, die View-Tools unter [Mit einem KI-Agenten arbeiten](/experimental/constructor/agents/).
+Die Werkzeuge der laufenden Anwendung sind unter [Screenshots und KI-Agenten](/experimental/fluidui/agents/) sowie für jedes `wails3 mcp`-Werkzeug unter [Mit einem KI-Agenten arbeiten](/experimental/constructor/agents/) aufgeführt.
 
 Weiter: [Erstellen und paketieren](/experimental/fluidui/build/).

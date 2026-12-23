@@ -82,7 +82,13 @@ func main() {
 
 ### 투명 창
 
-투명 창은 `BackgroundType: application.BackgroundTypeTranslucent` 또는 `Transparent`을 사용하며, macOS에서는 Liquid Glass가 될 수 있는 `Mac.Backdrop`을, Windows에서는 Mica와 Acrylic을 위한 `Windows.BackdropType`을 사용할 수 있습니다. 페이지 그리기가 중단되어 배경 효과가 드러나며, 위젯과 텍스트는 평소처럼 그 위에 그려집니다. 이것은 테마의 `Background`입니다. 테마 자체에 투명도가 지정되어 있지 않으면 이 색상은 지워지고, 투명도가 지정되어 있으면 배경 효과에 해당 색조가 입혀집니다. 콘텐츠 영역처럼 불투명하게 유지할 부분은 `fluidui.ColorCard`으로 칠하세요.
+Windows와 Linux에서는 창을 투명하게 만들려면 `BackgroundType:
+application.BackgroundTypeTranslucent` 또는 `Transparent`을 사용하며, Windows에서는
+`Windows.BackdropType`로 Mica 또는 Acrylic을 선택합니다. macOS에서는 `BackgroundType`이 중요한 것이 아니라,
+Liquid Glass로 설정할 수도 있는 `Mac.Backdrop`가 창을 투명하게 만듭니다. 페이지 배경은 더 이상 그려지지 않아 뒤쪽 배경이 드러나며,
+위젯과 텍스트는 평소처럼 그 위에 렌더링됩니다. 이것이 테마의 `Background`입니다. 테마 자체에서 투명도를 지정하지 않으면
+이 값은 지워지고, 투명도를 지정하면 뒤쪽 배경에 해당 색조가 입혀집니다. 콘텐츠 영역처럼 불투명하게 유지해야 하는 부분은
+`fluidui.ColorCard`으로 칠하세요.
 
 ### 사이드바
 

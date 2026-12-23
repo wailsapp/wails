@@ -331,7 +331,11 @@ Die Ecken entsprechen dem `Radius` des Elements oder denen des vom Skin gezeichn
 
 ### Bilder in einer View
 
-`url(file)` benennt eine Datei aus dem Ordner der View. Speichern Sie Bilder im Ordner `views/assets` des Projekts und benennen Sie sie als `url(assets/photo.jpg)`. Dieser Ordner wird zusammen mit den Views eingebettet, sodass die Bilder auch in der gebauten Anwendung enthalten sind. Ein Bild an einem anderen Speicherort kann während der Arbeit an der View angezeigt werden, wird aber nicht in die Binärdatei aufgenommen.
+`url(file)` bezeichnet eine Datei aus dem Ordner der View. Speichern Sie Bilder im Ordner
+`views/assets` des Projekts und referenzieren Sie sie als `url(assets/photo.jpg)`. Dieser Ordner wird zusammen mit
+den Views eingebettet, sodass die Bilder auch in der erstellten Anwendung enthalten sind. PNG-, JPEG- und GIF-Dateien, die direkt neben den
+Views liegen, werden ebenfalls gebündelt. Ein Bild an einem anderen Speicherort wird möglicherweise angezeigt, während Sie an der View arbeiten,
+aber nicht in die Binärdatei aufgenommen.
 
 ### Größe, Wiederholung und Position
 

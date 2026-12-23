@@ -5,7 +5,7 @@ slug: "experimental/fluidui/motion/text-and-effects"
 sourcePath: "experimental/fluidui/motion/text-and-effects.md"
 ---
 
-这些效果在 GPU 上运行，因此需要 GPU。`wails3 shot`以及没有 GPU 的计算机将显示普通文本，并以不透明表面代替玻璃效果。
+这些效果在 GPU 上运行。`wails3 shot` 会以减少动态效果的方式绘制，因此动画文本将显示为普通文本，而玻璃效果仍会绘制。设置 `GlassOptions.ReducedTransparency` 时，或渲染器无法绘制背景时，玻璃效果将呈现为不透明表面。
 
 ## 文本
 

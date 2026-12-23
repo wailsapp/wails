@@ -12,7 +12,7 @@ sourcePath: "experimental/fluidui/reference.md"
 | `wails3 init -n <name> -t fluid-starter` | Créez un projet en Go, comme dans [Créer une application](/experimental/fluidui/#create-an-application). Ajoutez `--look australis` pour obtenir l’autre apparence, ou `--no-git` pour ne pas créer le dépôt |
 | `wails3 init -n <name> -t fluid-sidebar` | Créez un projet à partir d’une disposition : `fluid-sidebar`, `fluid-tray`, `fluid-navbar`, `fluid-list-detail`, `fluid-wizard` ou `fluid-launcher`, comme dans [Partir d’une disposition](#partir-dune-disposition) |
 | `wails3 init -n <name> -t fluid-motion` | Créez la visite guidée des animations, un seul `main.go` qui regroupe tous les types d’animations |
-| `wails3 init -n <name> -t fluid-components` | Créez la galerie de composants : [tous les composants](/experimental/fluidui/components/), fonctionnels et écrits en Go, que vous pouvez copier |
+| `wails3 init -n <name> -t fluid-components` | Créez la galerie de composants : [une galerie de composants](/experimental/fluidui/components/) interactive, écrite en Go, dont vous pouvez copier le code |
 | `wails3 init -n <name> -t demo-notes` | Créez un exemple : `demo-notes`, `demo-tasks`, `demo-dashboard`, `demo-chat`, `demo-gallery` ou `demo-settings`. Chacun contient des exemples de données et un README qui indique les éléments à examiner |
 | `wails3 init -l --json` | Répertoriez les modèles au format JSON |
 | `wails3 docs` | Ouvrez la documentation de Wails dans un navigateur, à la page du guide de création d’une première application |

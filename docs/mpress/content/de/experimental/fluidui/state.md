@@ -116,8 +116,8 @@ Jede dieser Methoden gehört zu einem Element. Sie akzeptiert eine `Ref` des ang
 | `BindEnabled` | `bool` | beliebiges Element | zeigt an |
 | `BindVisible` | `bool` | beliebiges Element; ein Dialog oder ein anderes Overlay wird geöffnet und geschlossen | zeigt an |
 | `BindOpen` | `bool` | Dialog, Warndialog, Sheet, Drawer, Popover, Hover-Karte, ausklappbarer Bereich, Akkordeon | bidirektional |
-| `BindTitle` | `string` | Dialog, Warndialog, Sheet, Drawer, Popover, Hover-Karte | zeigt an |
-| `BindDescription` | `string` | Dialog, Warndialog, Sheet, Drawer, Popover, Hover-Karte | zeigt an |
+| `BindTitle` | `string` | Dialog, Warndialog, Sheet, Popover, Hover-Karte (ein Drawer übernimmt seinen Titel von `DrawerOptions`) | zeigt an |
+| `BindDescription` | `string` | Dialog, Warndialog, Sheet, Popover, Hover-Karte | zeigt an |
 | `BindError` | `string` | Eingabefeld, Textbereich, Datums- oder Zeitauswahl in einem Formular; ein leerer Wert löscht den Inhalt | zeigt an |
 | `BindImage` | `string`, eine Bildquelle | Bild, Avatar | zeigt an |
 | `BindMorphState` | `string` | ein Element mit Morph-Zuständen | zeigt an |

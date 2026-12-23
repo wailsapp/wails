@@ -481,28 +481,28 @@
       "updatedAt": "2026-12-21T21:50:00Z"
     },
     "b0044-text-01": {
-      "sourceHash": "5bb387055e3ca4f33d76cc93c7a4f49cf09fa98c75208db90c18ed5cf5973fd7",
-      "targetHash": "f77f72cbe09947fcc66c4f1a02b7f9439a952cb8f2a546b99f956a150064feae",
-      "machineHash": "f77f72cbe09947fcc66c4f1a02b7f9439a952cb8f2a546b99f956a150064feae",
-      "machineText": "Шейдер компилируется при первом использовании, что может занять некоторое время, поэтому при первом воспроизведении длительной шейдерной анимации могут быть пропущены несколько кадров. `ConfigureComponentTransition` немедленно компилирует шейдер и возвращает ошибку компиляции, не изменяя активный эффект. Если вы предпочитаете обнаруживать ошибки заранее, вызывайте этот метод по нажатию кнопки или при запуске. Размер исходного кода ограничен 64 КиБ, а одновременно хранится не более 32 скомпилированных шейдеров.",
+      "sourceHash": "8b2291935427ec18c3682e6ea782c41a517af59f251653fa20c3795da26d492b",
+      "targetHash": "c6553f31b54b8ccb8ed2816abfb6847522e0cd0d795f99773cd7fa54e1794e5b",
+      "machineHash": "c6553f31b54b8ccb8ed2816abfb6847522e0cd0d795f99773cd7fa54e1794e5b",
+      "machineText": "Шейдер компилируется при первом использовании, что может занять некоторое время, поэтому при первом воспроизведении длительного шейдера могут быть пропущены несколько кадров. После того как окно начнёт отрисовываться, `ConfigureComponentTransition` сразу же компилирует шейдер и возвращает ошибку компиляции, не изменяя активный эффект, поэтому вызывайте эту функцию по нажатию кнопки, если хотите выявить ошибку заранее. Шейдер, заданный во время открытия окна, проверяется при отрисовке первого кадра; если компиляция шейдера виджета завершается с ошибкой, вместо него используется плавное появление или исчезновение. Размер исходного кода ограничен 64 КиБ, а одновременно хранится до 32 скомпилированных шейдеров.",
       "status": "machine-translated",
       "sourcePreview": "A shader is compiled when it is first used, which can take a moment, so the first play of a long sha…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:50:00Z"
+      "updatedAt": "2026-12-23T00:28:47Z"
     },
     "b0045-text-01": {
-      "sourceHash": "e440af4fd8cd330ccd004264276aa90a76e9710a83475e386acbb7ca1b266ea1",
-      "targetHash": "3a94c777f97bcabf35e17ec1df8ce334fa6f23004f86cd92576015c46b1992d9",
-      "machineHash": "3a94c777f97bcabf35e17ec1df8ce334fa6f23004f86cd92576015c46b1992d9",
-      "machineText": "Шейдер перемещает только пиксели. Координаты щелчков определяются макетом. Для работы шейдера требуется GPU, поэтому `wails3 shot` отображает компонент в состоянии, соответствующем завершённому переходу.",
+      "sourceHash": "3aec27f7f3e2c84004835416ca9b19a9ef04ab717c7c3ea42c00b88be07c0512",
+      "targetHash": "edd99583b8012dd25dfcdb5f6d4e0afdfccd0fd63bc0141d8b16766c6a944456",
+      "machineHash": "edd99583b8012dd25dfcdb5f6d4e0afdfccd0fd63bc0141d8b16766c6a944456",
+      "machineText": "Шейдер перемещает только пиксели и больше ничего. Область обработки щелчков остаётся там, где её определяет компоновка. `wails3 shot` выполняет отрисовку с уменьшенным движением, поэтому компонент отображается в конечном состоянии перехода.",
       "status": "machine-translated",
-      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so …",
+      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. `wails3 shot` draws with …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:50:00Z"
+      "updatedAt": "2026-12-23T00:28:47Z"
     },
     "b0046-text-01": {
       "sourceHash": "a136e6c97b4c863b0fcb58c4b0a5edaccebf9832f000d9c8978d3b68e108fd9e",

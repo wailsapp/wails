@@ -7,7 +7,11 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 Panduan ini menunjukkan bagian-bagian yang dibutuhkan oleh sebagian besar aplikasi: daftar rekaman, formulir untuk mengedit satu rekaman, dan tempat untuk menyimpannya, baik di disk maupun dalam basis data. Panduan ini menggunakan satu aplikasi utuh, yaitu aplikasi catatan dalam satu berkas, lalu menjelaskan setiap bagiannya. Ganti seluruh isi `main.go` dengan aplikasi tersebut, lalu simpan.
 
-Panduan ini mengasumsikan Anda telah memahami [Status dan pengikatan](/experimental/fluidui/state/) serta [Peristiwa dan tindakan](/experimental/fluidui/events/). Jika Anda lebih suka membuat aplikasi yang sama secara bertahap, ikuti tutorial [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/). Untuk membuat aplikasi catatan tanpa menulis kode Go, lihat [Aplikasi catatan dari berkas data](/experimental/constructor/notes-app/).
+Panduan ini mengasumsikan Anda telah memahami [State dan binding](/experimental/fluidui/state/) serta
+[Event dan action](/experimental/fluidui/events/). Jika Anda lebih suka membuat aplikasi serupa secara
+bertahap dengan penyimpanan SQLite, ikuti tutorial [Catatan di Go dengan FluidUI](/tutorials/05-notes-fluidui/).
+Untuk membuat aplikasi catatan tanpa menulis kode Go, lihat
+[Aplikasi catatan dari file data](/experimental/constructor/notes-app/).
 
 ## Aplikasi lengkap
 

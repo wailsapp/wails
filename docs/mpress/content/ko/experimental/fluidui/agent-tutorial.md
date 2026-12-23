@@ -313,7 +313,7 @@ Use it twice on the home view, for Visits 1,204 and Sign-ups 87, and show me.
 
 ### 접근 제한
 
-Constructor는 이 컴퓨터에서만, 마법사나 컴포넌트가 열려 있는 동안에만 수신 대기합니다. 컴포넌트 도구만 제공하며 그 밖의 기능은 제공하지 않습니다. 에이전트는 사용자의 마우스, 키보드 또는 닫기 버튼을 제어할 수 없습니다.
+Constructor는 이 컴퓨터에서만, 그리고 마법사나 컴포넌트가 열려 있는 동안에만 수신 대기합니다. 컴포넌트 도구와 두 가지 튜토리얼 도구만 제공하며, 창을 조작하는 도구는 제공하지 않습니다. 에이전트는 사용자의 마우스, 키보드 또는 닫기 버튼에 접근할 수 없습니다.
 
 ## 문제가 발생한 경우
 
@@ -323,6 +323,7 @@ Constructor는 이 컴퓨터에서만, 마법사나 컴포넌트가 열려 있�
 - **가상 머신에서 화면이 표시되지 않습니다.** `wails3 shot`에는 GPU가 필요하지 않습니다. Windows 또는 Linux에서 `wails3 dev`을 사용하려면 `WAILS_FLUIDUI_SOFTWARE=1`을 설정하세요.
 - **Constructor의 명령에 8766이 아닌 포트가 있습니다.** 다른 항목이 8766을 사용 중이어서 Constructor가 사용 가능한 포트를 선택한 것입니다. 올바른 포트가 포함된, Constructor에 표시되는 명령을 실행하세요.
 
-처음 두 서버의 모든 도구는 [스크린샷 및 AI 에이전트](/experimental/fluidui/agents/)에, 뷰 도구는 [AI 에이전트와 작업하기](/experimental/constructor/agents/)에 나열되어 있습니다.
+실행 중인 애플리케이션의 도구는
+[스크린샷 및 AI 에이전트](/experimental/fluidui/agents/)와 [AI 에이전트와 작업하기](/experimental/constructor/agents/)의 모든 `wails3 mcp` 도구에 나와 있습니다.
 
 다음: [빌드 및 패키징](/experimental/fluidui/build/).

@@ -7,7 +7,10 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 Este guia mostra os elementos de que a maioria dos aplicativos precisa: uma lista de registros, um formulário para editar um deles e um local para armazená-los, em disco ou em um banco de dados. Ele apresenta um aplicativo completo — um aplicativo de notas em um único arquivo — e depois explica cada parte. Substitua todo o conteúdo de `main.go` por ele e salve.
 
-Ele pressupõe a leitura de [Estado e vinculação](/experimental/fluidui/state/) e [Eventos e ações](/experimental/fluidui/events/). Se preferir criar o mesmo aplicativo passo a passo, siga o tutorial [Notas em Go com FluidUI](/tutorials/05-notes-fluidui/). Para criar um aplicativo de notas sem escrever Go, consulte [Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).
+Pressupõe-se que você já conheça [Estado e vinculação](/experimental/fluidui/state/) e
+[Eventos e ações](/experimental/fluidui/events/). Se preferir criar um aplicativo semelhante passo a passo, com armazenamento SQLite, siga o tutorial [Notas em Go com FluidUI](/tutorials/05-notes-fluidui/).
+Para criar um aplicativo de notas sem escrever código Go, consulte
+[Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).
 
 ## O aplicativo completo
 

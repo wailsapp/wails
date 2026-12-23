@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T21:36:41Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "f7166589294d3f0745fed560757ce8af91229be594a4e024b94058f3ead1f762",
-      "machineHash": "f7166589294d3f0745fed560757ce8af91229be594a4e024b94058f3ead1f762",
-      "machineText": "Размер окна приложения задаётся на этапе «Дизайн». Выберите окно, затем в инспекторе выберите **Предустановку области просмотра** — от «Компактный рабочий стол · 800 × 600» до «Телефон · 390 × 844» и «Планшет · 820 × 1180» — либо введите ширину и высоту. Кнопка **Сменить ориентацию** меняет их местами. Размеры окна указываются в логических пикселях.",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "b03b19eb3873418f527b24cfa0de1d144efab73716a240293ac471e189915472",
+      "machineHash": "b03b19eb3873418f527b24cfa0de1d144efab73716a240293ac471e189915472",
+      "machineText": "Размер окна приложения задаётся в режиме Design. Откройте в Inspector вкладку **Проект** и\nвыберите **предустановленный размер области просмотра**: от «Компактный рабочий стол · 800 × 600» до «Телефон · 390 × 844»\nи «Планшет · 820 × 1180» — либо введите ширину и высоту. Кнопка **Изменить ориентацию** меняет их местами.\nРазмеры окна указаны в логических пикселях.",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:36:41Z"
+      "updatedAt": "2026-12-23T00:28:13Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

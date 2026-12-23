@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T22:36:56Z"
     },
     "b0014-text-01": {
-      "sourceHash": "1219d1ca71a2454ace4b9326a02db3ec48742b32d0ece426fffd09dfae9fa775",
-      "targetHash": "9003c1fd3b8520c0d071e597e66371ab5d3cc679af6f9027e897a4ca896334a0",
-      "machineHash": "9003c1fd3b8520c0d071e597e66371ab5d3cc679af6f9027e897a4ca896334a0",
-      "machineText": "투명 창은 `BackgroundType: application.BackgroundTypeTranslucent` 또는 `Transparent`을 사용하며, macOS에서는 Liquid Glass가 될 수 있는 `Mac.Backdrop`을, Windows에서는 Mica와 Acrylic을 위한 `Windows.BackdropType`을 사용할 수 있습니다. 페이지 그리기가 중단되어 배경 효과가 드러나며, 위젯과 텍스트는 평소처럼 그 위에 그려집니다. 이것은 테마의 `Background`입니다. 테마 자체에 투명도가 지정되어 있지 않으면 이 색상은 지워지고, 투명도가 지정되어 있으면 배경 효과에 해당 색조가 입혀집니다. 콘텐츠 영역처럼 불투명하게 유지할 부분은 `fluidui.ColorCard`으로 칠하세요.",
+      "sourceHash": "1891c7124c39a0a8f93c33fa3b08cdbecd4d23c7e4473ade629557cc57c91dc8",
+      "targetHash": "75f1d5149866144f09be8d5b8add268acd1f021f1972bf38555b3829922c5a4d",
+      "machineHash": "75f1d5149866144f09be8d5b8add268acd1f021f1972bf38555b3829922c5a4d",
+      "machineText": "Windows와 Linux에서는 창을 투명하게 만들려면 `BackgroundType:\napplication.BackgroundTypeTranslucent` 또는 `Transparent`을 사용하며, Windows에서는\n`Windows.BackdropType`로 Mica 또는 Acrylic을 선택합니다. macOS에서는 `BackgroundType`이 중요한 것이 아니라,\nLiquid Glass로 설정할 수도 있는 `Mac.Backdrop`가 창을 투명하게 만듭니다. 페이지 배경은 더 이상 그려지지 않아 뒤쪽 배경이 드러나며,\n위젯과 텍스트는 평소처럼 그 위에 렌더링됩니다. 이것이 테마의 `Background`입니다. 테마 자체에서 투명도를 지정하지 않으면\n이 값은 지워지고, 투명도를 지정하면 뒤쪽 배경에 해당 색조가 입혀집니다. 콘텐츠 영역처럼 불투명하게 유지해야 하는 부분은\n`fluidui.ColorCard`으로 칠하세요.",
       "status": "machine-translated",
-      "sourcePreview": "A see-through window is `BackgroundType: application.BackgroundTypeTranslucent` or `Transparent`, an…",
+      "sourcePreview": "On Windows and Linux a see-through window is `BackgroundType: application.BackgroundTypeTranslucent`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:36:56Z"
+      "updatedAt": "2026-12-23T00:33:11Z"
     },
     "b0015-heading-01": {
       "sourceHash": "75e33005ca33c35cfcee047dd849a8693976b036f83a8d71427a53020f5d83f5",

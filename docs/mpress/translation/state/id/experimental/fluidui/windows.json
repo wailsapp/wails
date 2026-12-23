@@ -223,16 +223,16 @@
       "updatedAt": "2026-12-21T22:27:28Z"
     },
     "b0014-text-01": {
-      "sourceHash": "1219d1ca71a2454ace4b9326a02db3ec48742b32d0ece426fffd09dfae9fa775",
-      "targetHash": "0e339bf5d8065d9139e19028779748698cae1168883241faa5080e60300e1300",
-      "machineHash": "0e339bf5d8065d9139e19028779748698cae1168883241faa5080e60300e1300",
-      "machineText": "Jendela tembus pandang menggunakan `BackgroundType: application.BackgroundTypeTranslucent` atau `Transparent`; di macOS juga menggunakan `Mac.Backdrop`, yang dapat berupa Liquid Glass; dan di Windows menggunakan `Windows.BackdropType` untuk Mica dan Acrylic. Halaman tidak lagi digambar sehingga latar di belakangnya terlihat, sementara widget dan teks Anda digambar di atasnya seperti biasa. Ini adalah `Background` milik tema: latar tersebut dikosongkan kecuali jika tema Anda memberikan transparansinya sendiri, yang kemudian memberi rona pada latar di belakangnya. Gambar bagian yang harus tetap solid, seperti area konten, dengan `fluidui.ColorCard`.",
+      "sourceHash": "1891c7124c39a0a8f93c33fa3b08cdbecd4d23c7e4473ade629557cc57c91dc8",
+      "targetHash": "c77bab15836542fc2c2bd80c41009182c3c6fd833e2339d134160f518b65d41f",
+      "machineHash": "c77bab15836542fc2c2bd80c41009182c3c6fd833e2339d134160f518b65d41f",
+      "machineText": "Di Windows dan Linux, jendela tembus pandang menggunakan `BackgroundType:\napplication.BackgroundTypeTranslucent` atau `Transparent`, sedangkan di Windows\n`Windows.BackdropType` memilih Mica atau Acrylic. Di macOS, `BackgroundType` bukanlah yang menentukan:\n`Mac.Backdrop`, yang dapat berupa Liquid Glass, membuat jendela menjadi tembus pandang. Halaman tidak lagi dicat sehingga latar belakang terlihat, sementara widget dan teks Anda digambar di atasnya seperti biasa. Ini adalah `Background` milik tema: properti tersebut dikosongkan kecuali tema Anda memberinya transparansi tersendiri, yang kemudian memberi rona pada latar belakang. Cat bagian yang harus tetap solid, seperti area konten, dengan `fluidui.ColorCard`.",
       "status": "machine-translated",
-      "sourcePreview": "A see-through window is `BackgroundType: application.BackgroundTypeTranslucent` or `Transparent`, an…",
+      "sourcePreview": "On Windows and Linux a see-through window is `BackgroundType: application.BackgroundTypeTranslucent`…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:27:28Z"
+      "updatedAt": "2026-12-23T00:38:27Z"
     },
     "b0015-heading-01": {
       "sourceHash": "75e33005ca33c35cfcee047dd849a8693976b036f83a8d71427a53020f5d83f5",

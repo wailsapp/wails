@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T21:36:28Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "418a43b320d4d1e9345cf4e939d4fc1b23469ca2056d59a11c97610537fd34a6",
-      "machineHash": "418a43b320d4d1e9345cf4e939d4fc1b23469ca2056d59a11c97610537fd34a6",
-      "machineText": "Die Fenstergröße der Anwendung wird unter „Design“ festgelegt. Wähle das Fenster aus und lege im Inspektor eine **Ansichtsbereich-Voreinstellung** fest – von „Kompakter Desktop · 800 × 600“ über „Smartphone · 390 × 844“ bis „Tablet · 820 × 1180“ – oder gib eine Breite und Höhe ein. **Ausrichtung drehen** vertauscht die beiden Werte. Fenstergrößen werden in logischen Pixeln angegeben.",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "2017f583d288b77865a3666600fccce9a1eee970d3a51aa55573fc1ad0b19470",
+      "machineHash": "2017f583d288b77865a3666600fccce9a1eee970d3a51aa55573fc1ad0b19470",
+      "machineText": "Die Fenstergröße der Anwendung wird in Design festgelegt. Öffnen Sie im Inspector die Registerkarte **Projekt** und\nwählen Sie eine **Viewport-Voreinstellung** aus – von „Kompakter Desktop · 800 × 600“ über „Smartphone · 390 × 844“ bis\n„Tablet · 820 × 1180“ – oder geben Sie Breite und Höhe ein. **Ausrichtung drehen** vertauscht die beiden Werte.\nFenstergrößen werden in logischen Pixeln angegeben.",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:36:28Z"
+      "updatedAt": "2026-12-23T00:24:44Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

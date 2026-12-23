@@ -7,7 +7,8 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 本指南展示大多数应用所需的部分：记录列表、用于编辑单条记录的表单，以及在磁盘或数据库中保存这些记录的位置。指南先给出一个完整的应用，即写在单个文件中的笔记应用，然后逐一说明各个部分。用它替换 `main.go` 中的所有内容，然后保存。
 
-本指南假定你已了解[状态和绑定](/experimental/fluidui/state/)以及[事件和操作](/experimental/fluidui/events/)。如果你更愿意逐步构建同一个应用，请按照教程[使用 Go 和 FluidUI 构建笔记应用](/tutorials/05-notes-fluidui/)操作。要在不编写 Go 的情况下创建笔记应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。
+本文假定你已了解[状态与绑定](/experimental/fluidui/state/)和[事件与操作](/experimental/fluidui/events/)。如果你更愿意使用 SQLite 存储逐步构建类似的应用，请按照教程[使用 Go 和 FluidUI 构建笔记应用](/tutorials/05-notes-fluidui/)进行操作。
+要在不编写 Go 代码的情况下创建笔记应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。
 
 ## 完整应用
 

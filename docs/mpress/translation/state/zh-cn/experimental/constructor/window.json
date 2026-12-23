@@ -175,28 +175,28 @@
       "updatedAt": "2026-12-21T23:21:18Z"
     },
     "b0014-text-01": {
-      "sourceHash": "0356433435ef134b234bd98b53c2e6026579846e6647eddbfbfb6f199fba08b0",
-      "targetHash": "18a22e187632a456d0256c694c6a05d93b7d46510d01a23fc99413773547a9e9",
-      "machineHash": "18a22e187632a456d0256c694c6a05d93b7d46510d01a23fc99413773547a9e9",
-      "machineText": "未运行任何内容时显示**调试**。",
+      "sourceHash": "c107b6779de2be7c1e28e312b8a6c9aedbe79aa67e057527253df8707d9269e7",
+      "targetHash": "3fa4861feab109648518a1a98ffa5366de900bfa56b5de6ffcb2debddc596ebb",
+      "machineHash": "3fa4861feab109648518a1a98ffa5366de900bfa56b5de6ffcb2debddc596ebb",
+      "machineText": "**调试**，未运行任何内容时可用，但“部署”阶段除外。",
       "status": "machine-translated",
-      "sourcePreview": "**Debug**, while nothing runs.",
+      "sourcePreview": "**Debug**, while nothing runs, except on Deploy.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T23:21:18Z"
+      "updatedAt": "2026-12-23T00:33:49Z"
     },
     "b0015-text-01": {
-      "sourceHash": "e563cca692ec45560e2b3602b987f0697f2ee7c2c76ee62f8ac3f629d4fb4a03",
-      "targetHash": "10379bbea02f0c34720cc47e3d1cb1558b8484443ad838d19ce9633ad545829d",
-      "machineHash": "10379bbea02f0c34720cc47e3d1cb1558b8484443ad838d19ce9633ad545829d",
-      "machineText": "应用程序运行时显示**全新重启**；它会停止应用程序、清除其状态，然后重新启动。",
+      "sourceHash": "dc2c40d469242dee5051c404e5386a8bf976e628ecf0aba28a42a3d755a24635",
+      "targetHash": "f3977a8f184a5b2f606066a829a5c46dc7973c05e8c068b84014aa9eb8780516",
+      "machineHash": "f3977a8f184a5b2f606066a829a5c46dc7973c05e8c068b84014aa9eb8780516",
+      "machineText": "**全新重启**，应用程序运行时可用，但“部署”阶段除外；在该阶段，此操作会停止应用程序，清除其状态，然后重新启动。",
       "status": "machine-translated",
-      "sourcePreview": "**Restart fresh**, while the application runs, which stops it and starts it again with its state cle…",
+      "sourcePreview": "**Restart fresh**, while the application runs, except on Deploy, which stops it and starts it again …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T23:21:18Z"
+      "updatedAt": "2026-12-23T00:33:49Z"
     },
     "b0016-text-01": {
       "sourceHash": "ff8a4b37e7f42ca0e3c262dbe17c7e7dbc619d86101d5d9a631ce38013649657",
@@ -679,16 +679,16 @@
       "updatedAt": "2026-12-21T23:21:18Z"
     },
     "b0056-text-01": {
-      "sourceHash": "8d684451424e59c91fc919817a8bbbe323b34e2667dfae05fb2e9bd6c93fd32c",
-      "targetHash": "51cdd292d36da916dd3b1052715b686beba0b6f5ec15874b921c480153df36a9",
-      "machineHash": "51cdd292d36da916dd3b1052715b686beba0b6f5ec15874b921c480153df36a9",
-      "machineText": "组菜单可将该组设为浮动、将其最大化（Ctrl+Shift+Enter；macOS 上为⌘⇧Enter）、将其设为**自动隐藏**以便在不需要时折叠为窄条，或在独立窗口中打开。按 Escape 可收起已展开的窄条，或退出组的最大化状态。",
+      "sourceHash": "a9ba5bb0d30b2fe9b065c4fb4b66d7bd23b2d2b39f9dfb4a3b9809a73e086405",
+      "targetHash": "0b5f4cb7a58f942430956b978eeae803d76aa8149a8cbcbb236430db00a1cb23",
+      "machineHash": "0b5f4cb7a58f942430956b978eeae803d76aa8149a8cbcbb236430db00a1cb23",
+      "machineText": "通过组菜单，可以让该组浮动、将其最大化（Ctrl+Shift+Enter；macOS 上为 ⌘⇧Enter），或将其设为**自动隐藏**，使其收起为条带，直到你需要使用它。按 Escape 可收起已展开的条带，也可退出组的最大化状态。",
       "status": "machine-translated",
       "sourcePreview": "A group's menu can float it, maximise it (Ctrl+Shift+Enter, ⌘⇧Enter on macOS), set it to **Auto-hide…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T23:21:18Z"
+      "updatedAt": "2026-12-23T00:33:49Z"
     },
     "b0057-text-01": {
       "sourceHash": "40178022822e9d223e4368f525380688f9b885da759e534b7d0e3b7aba9d3104",

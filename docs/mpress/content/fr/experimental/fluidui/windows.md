@@ -82,7 +82,8 @@ Une fenêtre dépourvue de barre de titre à saisir, ou dont la barre de titre e
 
 ### Fenêtres transparentes
 
-Une fenêtre transparente utilise `BackgroundType: application.BackgroundTypeTranslucent` ou `Transparent`, ainsi que `Mac.Backdrop` sous macOS, qui peut employer Liquid Glass, et `Windows.BackdropType` sous Windows, pour Mica et Acrylic. La page cesse d’être peinte, ce qui laisse apparaître l’arrière-plan, tandis que vos widgets et votre texte sont dessinés dessus normalement. Il s’agit du `Background` du thème : il est effacé, sauf si votre thème lui attribue sa propre transparence, laquelle teinte alors l’arrière-plan. Peignez les zones qui doivent rester opaques, comme une zone de contenu, avec `fluidui.ColorCard`.
+Sous Windows et Linux, une fenêtre transparente utilise `BackgroundType:
+application.BackgroundTypeTranslucent` ou `Transparent`. Sous Windows, `Windows.BackdropType` sélectionne Mica ou Acrylic. Sous macOS, `BackgroundType` n’est pas déterminant : c’est `Mac.Backdrop`, qui peut être Liquid Glass, qui rend la fenêtre transparente. La page n’est alors plus peinte, ce qui laisse apparaître l’arrière-plan, tandis que vos widgets et votre texte y sont dessinés normalement. Il s’agit de la propriété `Background` du thème : elle est effacée, sauf si votre thème lui confère sa propre transparence, qui teinte alors l’arrière-plan. Peignez les éléments qui doivent rester opaques, comme une zone de contenu, avec `fluidui.ColorCard`.
 
 ### Barres latérales
 

@@ -271,16 +271,16 @@
       "updatedAt": "2026-12-21T21:34:16Z"
     },
     "b0020-text-01": {
-      "sourceHash": "98c2cae370a63cb124f06f1fe3b7936c74d8d16c18e89feeb1b67139b663c1aa",
-      "targetHash": "0f57b72cb82c1926d250a9e4f3e9c317ee702f4d76e838846d18302e1d92f621",
-      "machineHash": "0f57b72cb82c1926d250a9e4f3e9c317ee702f4d76e838846d18302e1d92f621",
-      "machineText": "任一命令完成後，「主控台」會提供**開啟已建置的應用程式**以執行它，狀態列則會指出所執行的檔案：在「封裝」後，Linux 上是 AppImage，macOS 上是`.app`，Windows 上則是`.exe`。它會像客戶的副本一樣執行，不採用 Constructor 的軟體算繪設定，因此在沒有 GPU 的電腦上，你會看到應用程式本身的對話方塊。**顯示位置**會在檔案管理員中選取該檔案。「封裝」也會列出其建立的所有內容，每個項目都有**開啟**和**顯示位置**。對`.deb`或`.rpm`使用「開啟」時，會將其交給負責安裝這類檔案的程式。由「執行」建置的內容會留在`.wails/`中，不會出現在清單內。一次只能執行一個命令，因此當應用程式正在執行時，「建置」和「封裝」會先詢問是否要停止它。",
+      "sourceHash": "a1cbf88615d3d42fba727acb1891acf4aa53632b63fc60a148f7749d7a20f9ad",
+      "targetHash": "e36ebb564d90f549abe203f7d90da790fc3ce83dc0f1f895ef6036391334a631",
+      "machineHash": "e36ebb564d90f549abe203f7d90da790fc3ce83dc0f1f895ef6036391334a631",
+      "machineText": "其中一項完成後，主控台會提供**開啟建置完成的應用程式**來執行它，狀態列則會指出該檔案為何：Package 完成後，在 Linux 上是 AppImage，在 macOS 上是`.app`，在 Windows 上則是`.exe`。如果這個工作階段使用軟體算繪，應用程式也會使用它，因此已知沒有 GPU 的電腦不會再次詢問。否則，它的執行方式會與客戶取得的副本相同。**顯示所在位置**會在檔案管理員中選取該檔案。Package 也會列出它建立的所有項目，且每個項目都有**開啟**和**顯示所在位置**。對`.deb`或`.rpm`執行「開啟」時，會將它交給負責安裝該類檔案的程式處理。Run 建置的內容會留在`.wails/`中，不會出現在清單裡。同一時間只能執行一個命令，因此應用程式執行期間，Build 和 Package 會先詢問是否要停止它。",
       "status": "machine-translated",
       "sourcePreview": "When one finishes, the Console offers **Open built app** to run it, and the status line says which f…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:34:16Z"
+      "updatedAt": "2026-12-23T00:35:24Z"
     },
     "b0021-text-01": {
       "sourceHash": "4a258cab3c2227a388948299ea2b93b1d2944290a5a1dac145b3730469b0fff5",

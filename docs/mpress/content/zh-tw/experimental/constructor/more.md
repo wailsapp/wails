@@ -83,6 +83,6 @@ wails3 edit import shadcn ../my-app/src > conversion.json
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="「部署」頁面：「封裝」所產生的內容、面板底部的「建置」與「封裝」，以及「管線」" expand}
 
-任一命令完成後，「主控台」會提供**開啟已建置的應用程式**以執行它，狀態列則會指出所執行的檔案：在「封裝」後，Linux 上是 AppImage，macOS 上是`.app`，Windows 上則是`.exe`。它會像客戶的副本一樣執行，不採用 Constructor 的軟體算繪設定，因此在沒有 GPU 的電腦上，你會看到應用程式本身的對話方塊。**顯示位置**會在檔案管理員中選取該檔案。「封裝」也會列出其建立的所有內容，每個項目都有**開啟**和**顯示位置**。對`.deb`或`.rpm`使用「開啟」時，會將其交給負責安裝這類檔案的程式。由「執行」建置的內容會留在`.wails/`中，不會出現在清單內。一次只能執行一個命令，因此當應用程式正在執行時，「建置」和「封裝」會先詢問是否要停止它。
+其中一項完成後，主控台會提供**開啟建置完成的應用程式**來執行它，狀態列則會指出該檔案為何：Package 完成後，在 Linux 上是 AppImage，在 macOS 上是`.app`，在 Windows 上則是`.exe`。如果這個工作階段使用軟體算繪，應用程式也會使用它，因此已知沒有 GPU 的電腦不會再次詢問。否則，它的執行方式會與客戶取得的副本相同。**顯示所在位置**會在檔案管理員中選取該檔案。Package 也會列出它建立的所有項目，且每個項目都有**開啟**和**顯示所在位置**。對`.deb`或`.rpm`執行「開啟」時，會將它交給負責安裝該類檔案的程式處理。Run 建置的內容會留在`.wails/`中，不會出現在清單裡。同一時間只能執行一個命令，因此應用程式執行期間，Build 和 Package 會先詢問是否要停止它。
 
 下一篇：[Constructor 命令](/experimental/constructor/commands/)。

@@ -271,16 +271,16 @@
       "updatedAt": "2026-12-21T21:33:52Z"
     },
     "b0020-text-01": {
-      "sourceHash": "98c2cae370a63cb124f06f1fe3b7936c74d8d16c18e89feeb1b67139b663c1aa",
-      "targetHash": "c2d0c163e0155dee4aec3e7e595dc472fca950d13280f9ad68b2b21234d70f67",
-      "machineHash": "c2d0c163e0155dee4aec3e7e595dc472fca950d13280f9ad68b2b21234d70f67",
-      "machineText": "Setelah salah satunya selesai, Console menawarkan **Open built app** untuk menjalankannya, dan baris status menunjukkan\nfile yang dimaksud: setelah Package, AppImage di Linux, `.app` di macOS, dan `.exe`\ndi Windows. Aplikasi berjalan seperti salinan milik pelanggan, tanpa pengaturan rendering perangkat lunak milik Constructor,\nsehingga pada komputer tanpa GPU Anda akan melihat dialog milik aplikasi itu sendiri. **Reveal** memilihnya\ndi pengelola file. Package juga mencantumkan semua hasil yang dibuatnya, masing-masing dengan **Open** dan **Reveal**.\nOpen pada `.deb` atau `.rpm` menyerahkannya kepada program yang memasang format tersebut. Hasil build dari Run tetap\nberada di `.wails/` dan tidak masuk dalam daftar. Hanya satu perintah yang berjalan pada satu waktu, sehingga saat aplikasi sedang\nberjalan, Build dan Package menawarkan untuk menghentikannya terlebih dahulu.",
+      "sourceHash": "a1cbf88615d3d42fba727acb1891acf4aa53632b63fc60a148f7749d7a20f9ad",
+      "targetHash": "9bf668a4347e15d9551f7c792f93acc55e27dd0cf5fd8357355146ceace5bafc",
+      "machineHash": "9bf668a4347e15d9551f7c792f93acc55e27dd0cf5fd8357355146ceace5bafc",
+      "machineText": "Setelah salah satunya selesai, Konsol menyediakan **Buka aplikasi hasil build** untuk menjalankannya, dan baris status menunjukkan file yang dimaksud: setelah Package, AppImage di Linux, `.app` di macOS, dan `.exe` di Windows. Jika sesi ini menggunakan rendering perangkat lunak, aplikasi juga akan menggunakannya, sehingga komputer yang sudah diketahui tidak memiliki GPU tidak akan menanyakannya lagi. Jika tidak, aplikasi berjalan sebagaimana salinan milik pelanggan. **Tampilkan** memilihnya di pengelola file. Package juga mencantumkan semua yang dihasilkannya, masing-masing dengan **Buka** dan **Tampilkan**. Buka pada `.deb` atau `.rpm` menyerahkannya ke aplikasi apa pun yang memasang jenis file tersebut. Hasil build dari Run tetap berada di `.wails/` dan tidak masuk dalam daftar. Hanya satu perintah yang berjalan pada satu waktu, jadi saat aplikasi sedang berjalan, Build dan Package menawarkan untuk menghentikannya terlebih dahulu.",
       "status": "machine-translated",
       "sourcePreview": "When one finishes, the Console offers **Open built app** to run it, and the status line says which f…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:52Z"
+      "updatedAt": "2026-12-23T00:37:12Z"
     },
     "b0021-text-01": {
       "sourceHash": "4a258cab3c2227a388948299ea2b93b1d2944290a5a1dac145b3730469b0fff5",

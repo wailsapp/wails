@@ -15,7 +15,7 @@ FluidUI adalah eksperimen yang harus diaktifkan secara khusus. [Aktifkan fitur i
 @end
 
 @note{type="tip"}
-Untuk membuat aplikasi jadi dalam satu langkah, lihat [Membuat aplikasi catatan](/experimental/fluidui/notes-app/). Untuk membuatnya tanpa menulis kode Go, lihat [Aplikasi catatan dari berkas data](/experimental/constructor/notes-app/).
+Untuk aplikasi serupa yang dibuat dalam satu langkah dan menyimpan data ke file JSON, lihat [Daftar, formulir, dan data](/experimental/fluidui/notes-app/). Untuk membuatnya tanpa menulis kode Go, lihat [Aplikasi catatan dari file data](/experimental/constructor/notes-app/).
 
 @end
 
@@ -161,7 +161,7 @@ func main() {
 
 ![Tiga catatan dalam daftar](/assets/tutorials/notes-fluidui/list.png)
 
-Mulailah dari `main` karena bagian ini sama di setiap aplikasi Wails. `application.New` membuat aplikasi yang memiliki segala sesuatu selain konten window: nama, menu, dialog, layanan, dan event. `app.Window` adalah sumber pembuatan window, sedangkan `NewFluidUIWindow` meminta satu window dengan judul dan ukuran. `app.Run` memulai aplikasi dan kembali ketika aplikasi ditutup. Di macOS, aplikasi tetap berjalan setelah window terakhirnya ditutup kecuali diminta untuk berhenti, dan baris `Mac` mengajukan permintaan tersebut. Di Windows dan Linux, aplikasi berhenti dengan sendirinya.
+Mulailah dari `main` karena bagian ini sama di setiap aplikasi Wails. `application.New` membuat aplikasi yang memiliki segala sesuatu selain konten jendela: nama, menu, dialog, layanan, dan event-nya. `app.Window` adalah sumber pembuatan jendela, dan `NewFluidUIWindow` meminta satu jendela dengan judul dan ukuran tertentu. `app.Run` memulai aplikasi dan menjalankannya hingga aplikasi berhenti; di macOS, fungsi ini tidak pernah mengembalikan kontrol. Di macOS, aplikasi tetap berjalan ketika jendela terakhirnya ditutup kecuali aplikasi meminta sebaliknya, dan baris `Mac` menyatakan permintaan tersebut. Di Windows dan Linux, aplikasi berhenti dengan sendirinya.
 
 `window.Content` adalah tampilan yang ditunjukkan oleh window. Fungsi ini menerima fungsi Anda, yang berjalan sebelum frame pertama dan mengembalikan seluruh isi window.
 

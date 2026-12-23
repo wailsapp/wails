@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:46:06Z"
     },
     "b0001-text-01": {
-      "sourceHash": "0e7dbd55ccb9d201c7739af5b81eefe9379718ca1982c4e2fdd60f5e1fa57f68",
-      "targetHash": "8e1df5596c54eb48da17515a87989702100b1237800c0a26d6bb9a844563948a",
-      "machineHash": "8e1df5596c54eb48da17515a87989702100b1237800c0a26d6bb9a844563948a",
-      "machineText": "有一個範本包含所有元件，而且每個元件都能實際運作。使用它建立專案：",
+      "sourceHash": "d2cc49307d45219045a8ed6361c21cd5e878804f5e1c7b930d2279fc7c0f2187",
+      "targetHash": "890e6f8774b7dd7b991078569cb27c967476d03ac3b4d8d5ffea1033119c0c60",
+      "machineHash": "890e6f8774b7dd7b991078569cb27c967476d03ac3b4d8d5ffea1033119c0c60",
+      "machineText": "有一個範本展示了許多元件，而且每個元件都能實際運作。使用此範本建立專案：",
       "status": "machine-translated",
-      "sourcePreview": "One template has every component in it, each one working. Make a project from it:",
+      "sourcePreview": "One template shows many of the components, each one working. Make a project from it:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:06Z"
+      "updatedAt": "2026-12-23T00:35:52Z"
     },
     "b0002-heading-01": {
       "sourceHash": "36462eaae34ce6b70f9e6bad0ed522167162ba0d72702435d72dd33b57cf5a11",
@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:46:06Z"
     },
     "b0014-text-01": {
-      "sourceHash": "e6e7e858e4f90b2efdc01682f93316b4041f24e5cc78bbea0c1ff4fe819a635f",
-      "targetHash": "98128496084ca836c579b0392cc98649f99b12eb071a53b0492c36906cc7d0b6",
-      "machineHash": "98128496084ca836c579b0392cc98649f99b12eb071a53b0492c36906cc7d0b6",
-      "machineText": "頁首的切換開關可在淺色與深色模式之間切換；在你使用它之前，視窗會依循桌面的設定。",
+      "sourceHash": "be9395f9287695f53f2fecd9271b95190f43f0d2baa436537175289fb73e3ad0",
+      "targetHash": "08d5efa45ac4502e34b3f8534be0d9018926d8bdf6ee3bfcbe66fb1e3b43de91",
+      "machineHash": "08d5efa45ac4502e34b3f8534be0d9018926d8bdf6ee3bfcbe66fb1e3b43de91",
+      "machineText": "頁首中的切換開關可在淺色與深色模式之間切換，而視窗會跟隨桌面的設定。使用此開關後，它會維持所選模式，直到桌面設定下次變更為止。",
       "status": "machine-translated",
       "sourcePreview": "The switch in the header changes between light and dark, and the window follows your desktop's choic…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:06Z"
+      "updatedAt": "2026-12-23T00:35:52Z"
     },
     "b0015-heading-01": {
       "sourceHash": "49e48fafe4019ce21e8062515663c343cb6170a3f47ef684c27f78beeede1581",
@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:46:06Z"
     },
     "b0017-text-01": {
-      "sourceHash": "edf330b47194a24619e4e62fc2777f8d2c0b51065810fee933aad49e5e503c4c",
-      "targetHash": "2adde6706c30a400d5deb09b02d7fc732e0f97466c52626aad8d8df56a0b2a3a",
-      "machineHash": "2adde6706c30a400d5deb09b02d7fc732e0f97466c52626aad8d8df56a0b2a3a",
-      "machineText": "資料：支援排序、篩選、分頁且儲存格可編輯的資料網格、包含1,200張卡片的虛擬網格、樹狀檢視、屬性清單和大綱。",
+      "sourceHash": "28a73ed57f9aa095ee0c3530a9fe445f2d2af2c9f346cce13284c0d158a41be9",
+      "targetHash": "16ea5d3daa09353819fb7cf10ca6846c895814f335ed50bb536a2dbe29a0862f",
+      "machineHash": "16ea5d3daa09353819fb7cf10ca6846c895814f335ed50bb536a2dbe29a0862f",
+      "machineText": "資料：支援排序、調整大小、重新排序及分頁的資料格，以及儲存格可編輯的資料格、包含 1,200 張卡片的虛擬格線、樹狀結構、屬性清單和大綱。",
       "status": "machine-translated",
-      "sourcePreview": "Data: a data grid with sorting, filtering, paging and cells you can edit, a virtual grid of 1,200 ca…",
+      "sourcePreview": "Data: data grids with sorting, resizing, reordering and paging, and one with cells you can edit, a v…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:06Z"
+      "updatedAt": "2026-12-23T00:35:52Z"
     },
     "b0018-text-01": {
       "sourceHash": "3400ff366454340f4b6166736b5d6e9913b21609151001aee068729a8c6ae720",
@@ -451,16 +451,16 @@
       "updatedAt": "2026-12-22T11:21:02Z"
     },
     "fm-description": {
-      "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",
-      "targetHash": "0ed77a829b1512480bcc250649be042e99704a091466515f5b223bec2886dad0",
-      "machineHash": "0ed77a829b1512480bcc250649be042e99704a091466515f5b223bec2886dad0",
-      "machineText": "建立一個即時呈現所有 FluidUI 元件的專案，包括按鈕、圖表、地圖和 PDF 檢視器，並可複製任何元件的 Go 程式碼。",
+      "sourceHash": "27bba26769ae3558b788790b8d0bdaaad2bbd082b78616a1cbfe2a70a69f0c3e",
+      "targetHash": "fdc7d8c382bba1b41331492baa3684142264853c44f18427fdc2f7944996065f",
+      "machineHash": "fdc7d8c382bba1b41331492baa3684142264853c44f18427fdc2f7944996065f",
+      "machineText": "建立一個包含即時 FluidUI 元件展示庫的專案，其中包括按鈕、圖表、地圖和 PDF 檢視器，並可複製其中任何元件的 Go 程式碼。",
       "status": "machine-translated",
-      "sourcePreview": "Make a project with every FluidUI component in it, live, including buttons, charts, a map and a PDF …",
+      "sourcePreview": "Make a project with a live gallery of FluidUI components, including buttons, charts, a map and a PDF…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:06Z"
+      "updatedAt": "2026-12-23T00:35:52Z"
     },
     "fm-title": {
       "sourceHash": "2ea6ab7820b65e5074c8cd3d86d5117dd30686654bf3ee2399cd0bed252a30e6",

@@ -82,7 +82,8 @@ Ein Fenster ohne greifbare oder mit ausgeblendeter Titelleiste lässt sich über
 
 ### Transparente Fenster
 
-Ein transparentes Fenster ist `BackgroundType: application.BackgroundTypeTranslucent` oder `Transparent`, unter macOS außerdem `Mac.Backdrop`, das Liquid Glass sein kann, und unter Windows `Windows.BackdropType` für Mica und Acrylic. Die Seite wird nicht mehr gezeichnet, sodass der Hintergrund sichtbar wird; Ihre Widgets und Texte werden wie gewohnt darauf dargestellt. Dabei handelt es sich um `Background` des Designs: Es wird transparent, sofern ihm Ihr Design nicht eine eigene Transparenz zuweist, die den Hintergrund dann einfärbt. Zeichnen Sie Bereiche, die deckend bleiben sollen, etwa einen Inhaltsbereich, mit `fluidui.ColorCard`.
+Unter Windows und Linux wird ein Fenster mit `BackgroundType:
+application.BackgroundTypeTranslucent` oder `Transparent` transparent; unter Windows wählt `Windows.BackdropType` Mica oder Acrylic aus. Unter macOS ist nicht `BackgroundType` entscheidend: `Mac.Backdrop`, das Liquid Glass sein kann, macht das Fenster transparent. Die Seite wird nicht mehr gezeichnet, sodass der Hintergrund durchscheint; Ihre Widgets und Texte werden wie gewohnt darauf gezeichnet. Dabei handelt es sich um `Background` des Themes: Diese Fläche wird transparent dargestellt, sofern Ihr Theme ihr nicht selbst eine gewisse Deckkraft verleiht, die dann den Hintergrund einfärbt. Zeichnen Sie Bereiche, die deckend bleiben sollen, etwa einen Inhaltsbereich, mit `fluidui.ColorCard`.
 
 ### Seitenleisten
 

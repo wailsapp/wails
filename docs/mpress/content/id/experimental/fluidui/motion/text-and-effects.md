@@ -5,7 +5,7 @@ slug: "experimental/fluidui/motion/text-and-effects"
 sourcePath: "experimental/fluidui/motion/text-and-effects.md"
 ---
 
-Semua efek ini berjalan di GPU, sehingga memerlukan GPU. `wails3 shot` dan mesin tanpa GPU menampilkan teks biasa serta permukaan buram sebagai pengganti kaca.
+Efek ini dijalankan di GPU. `wails3 shot` menggambar dengan gerakan yang dikurangi, sehingga teks animasi ditampilkan sebagai teks biasa, sedangkan kaca tetap digambar. Kaca menjadi permukaan buram saat `GlassOptions.ReducedTransparency` ditetapkan, atau ketika perender tidak dapat menggambar latar belakang.
 
 ## Teks
 

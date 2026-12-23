@@ -15,7 +15,7 @@ FluidUI는 선택해서 사용하는 실험적 기능입니다. 이 튜토리얼
 @end
 
 @note{type="tip"}
-한 단계로 완성된 앱을 만들려면 [메모 앱 작성하기](/experimental/fluidui/notes-app/)를 참조하세요. Go 코드를 작성하지 않고 만들려면 [데이터 파일로 메모 앱 만들기](/experimental/constructor/notes-app/)를 참조하세요.
+한 단계로 만들 수 있고 JSON 파일에 저장하는 비슷한 앱은 [목록, 폼 및 데이터](/experimental/fluidui/notes-app/)를 참조하세요. Go 코드를 작성하지 않고 만들려면 [데이터 파일로 만드는 메모 앱](/experimental/constructor/notes-app/)을 참조하세요.
 
 @end
 
@@ -161,7 +161,7 @@ func main() {
 
 ![목록에 표시된 메모 세 개](/assets/tutorials/notes-fluidui/list.png)
 
-모든 Wails 애플리케이션에서 동일하므로 `main`부터 살펴보겠습니다. `application.New`은 애플리케이션을 만듭니다. 애플리케이션은 이름, 메뉴, 대화 상자, 서비스 및 이벤트처럼 창의 콘텐츠가 아닌 모든 것을 소유합니다. `app.Window`에서는 창을 생성하며, `NewFluidUIWindow`은 제목과 크기를 지정해 창 하나를 요청합니다. `app.Run`는 애플리케이션을 시작하고 애플리케이션이 종료되면 반환합니다. macOS에서는 별도로 종료하도록 요청하지 않는 한 마지막 창을 닫아도 애플리케이션이 계속 실행되며, `Mac` 줄에서 종료를 요청합니다. Windows와 Linux에서는 자동으로 종료됩니다.
+`main`부터 살펴보세요. 모든 Wails 애플리케이션에서 동일하기 때문입니다. `application.New`은 애플리케이션을 만듭니다. 이 애플리케이션은 이름, 메뉴, 대화 상자, 서비스, 이벤트처럼 창의 콘텐츠가 아닌 모든 것을 소유합니다. 창은 `app.Window`에서 생성되며, `NewFluidUIWindow`은 제목과 크기를 지정해 창 하나를 요청합니다. `app.Run`은 애플리케이션을 시작하고 종료될 때까지 실행합니다. macOS에서는 반환하지 않습니다. macOS에서는 별도로 종료하도록 요청하지 않는 한 마지막 창이 닫혀도 애플리케이션이 계속 실행되며, `Mac` 줄이 종료를 요청합니다. Windows와 Linux에서는 자동으로 종료됩니다.
 
 `window.Content`은 창에 표시되는 내용입니다. 첫 프레임 전에 실행되어 창의 모든 콘텐츠를 반환하는 함수를 받습니다.
 

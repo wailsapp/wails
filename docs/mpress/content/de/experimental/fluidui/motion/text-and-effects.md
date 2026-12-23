@@ -5,7 +5,7 @@ slug: "experimental/fluidui/motion/text-and-effects"
 sourcePath: "experimental/fluidui/motion/text-and-effects.md"
 ---
 
-Diese Effekte werden auf der GPU ausgeführt und benötigen daher eine GPU. Bei `wails3 shot` und auf Rechnern ohne GPU werden stattdessen gewöhnlicher Text und eine undurchsichtige Oberfläche anstelle von Glas angezeigt.
+Diese Effekte werden auf der GPU ausgeführt. `wails3 shot` rendert mit reduzierter Bewegung, sodass animierter Text als gewöhnlicher Text erscheint; Glas wird weiterhin dargestellt. Glas ist eine undurchsichtige Oberfläche, wenn `GlassOptions.ReducedTransparency` gesetzt ist oder der Renderer keinen Hintergrund darstellen kann.
 
 ## Text
 

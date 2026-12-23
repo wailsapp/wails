@@ -15,7 +15,7 @@ FluidUI 是一项需要主动启用的实验性功能。请先[将其启用](/ex
 @end
 
 @note{type="tip"}
-要一步获得完整应用，请参阅[编写笔记应用](/experimental/fluidui/notes-app/)。要在不编写 Go 代码的情况下创建笔记应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。
+如需查看一步完成、将数据保存到 JSON 文件的类似应用，请参阅[列表、表单和数据](/experimental/fluidui/notes-app/)。如需在不编写 Go 代码的情况下创建此类应用，请参阅[从数据文件创建笔记应用](/experimental/constructor/notes-app/)。
 
 @end
 
@@ -161,7 +161,7 @@ func main() {
 
 ![列表中的三条笔记](/assets/tutorials/notes-fluidui/list.png)
 
-从`main`开始，因为每个 Wails 应用都采用相同方式。`application.New`创建应用；应用拥有窗口内容以外的一切，包括名称、菜单、对话框、服务和事件。窗口由`app.Window`创建，而`NewFluidUIWindow`会请求创建一个带标题和尺寸的窗口。`app.Run`启动应用，并在应用退出时返回。在 macOS 上，除非应用明确要求退出，否则关闭最后一个窗口后应用仍会继续运行，而`Mac`这一行提出了该要求。Windows 和 Linux 上的应用会自行退出。
+从`main`开始，因为每个 Wails 应用都采用相同的方式。`application.New`用于创建应用；应用拥有窗口内容以外的一切，包括名称、菜单、对话框、服务和事件。窗口由`app.Window`创建，而`NewFluidUIWindow`会请求创建一个具有指定标题和尺寸的窗口。`app.Run`启动应用，并持续运行直至应用退出；在 macOS 上，它不会返回。在 macOS 上，除非应用明确要求不这样做，否则关闭最后一个窗口后应用仍会继续运行，而`Mac`所在的代码行就是提出该要求。Windows 和 Linux 上的应用会自行退出。
 
 窗口显示的内容由`window.Content`定义。它接收你的函数；该函数会在第一帧之前运行，并返回窗口中的所有内容。
 

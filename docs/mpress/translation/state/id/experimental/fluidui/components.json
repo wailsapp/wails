@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:42:52Z"
     },
     "b0001-text-01": {
-      "sourceHash": "0e7dbd55ccb9d201c7739af5b81eefe9379718ca1982c4e2fdd60f5e1fa57f68",
-      "targetHash": "b58b30051f0e811153ef7524c3ffd8e3d0e6cdbe372e4ce243273f76260d4138",
-      "machineHash": "b58b30051f0e811153ef7524c3ffd8e3d0e6cdbe372e4ce243273f76260d4138",
-      "machineText": "Satu templat memuat semua komponen dan masing-masing dapat digunakan. Buat proyek dari templat tersebut:",
+      "sourceHash": "d2cc49307d45219045a8ed6361c21cd5e878804f5e1c7b930d2279fc7c0f2187",
+      "targetHash": "2c17554f4bbb4b77d497274ca36051f0850caf86528e011bcb6f4aa6d7201331",
+      "machineHash": "2c17554f4bbb4b77d497274ca36051f0850caf86528e011bcb6f4aa6d7201331",
+      "machineText": "Satu templat menampilkan banyak komponen yang semuanya berfungsi. Buat proyek dari templat tersebut:",
       "status": "machine-translated",
-      "sourcePreview": "One template has every component in it, each one working. Make a project from it:",
+      "sourcePreview": "One template shows many of the components, each one working. Make a project from it:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:52Z"
+      "updatedAt": "2026-12-23T00:37:37Z"
     },
     "b0002-heading-01": {
       "sourceHash": "36462eaae34ce6b70f9e6bad0ed522167162ba0d72702435d72dd33b57cf5a11",
@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:42:52Z"
     },
     "b0014-text-01": {
-      "sourceHash": "e6e7e858e4f90b2efdc01682f93316b4041f24e5cc78bbea0c1ff4fe819a635f",
-      "targetHash": "93939dd2b8c6d165f23ccf95f8a8d422dc1e184f129d2d38a573edfa19e152a0",
-      "machineHash": "93939dd2b8c6d165f23ccf95f8a8d422dc1e184f129d2d38a573edfa19e152a0",
-      "machineText": "Sakelar di header beralih antara tema terang dan gelap, dan jendela mengikuti pilihan desktop Anda sampai Anda menggunakan sakelar tersebut.",
+      "sourceHash": "be9395f9287695f53f2fecd9271b95190f43f0d2baa436537175289fb73e3ad0",
+      "targetHash": "aa84f06b32a01e3c7d0c30085ae087b8b497797c1248645e798625b86f42e85d",
+      "machineHash": "aa84f06b32a01e3c7d0c30085ae087b8b497797c1248645e798625b86f42e85d",
+      "machineText": "Sakelar di header beralih antara tema terang dan gelap, sedangkan jendela mengikuti pilihan desktop Anda. Setelah Anda menggunakannya, pilihan sakelar tetap berlaku hingga pengaturan desktop berubah lagi.",
       "status": "machine-translated",
       "sourcePreview": "The switch in the header changes between light and dark, and the window follows your desktop's choic…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:52Z"
+      "updatedAt": "2026-12-23T00:37:37Z"
     },
     "b0015-heading-01": {
       "sourceHash": "49e48fafe4019ce21e8062515663c343cb6170a3f47ef684c27f78beeede1581",
@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:42:52Z"
     },
     "b0017-text-01": {
-      "sourceHash": "edf330b47194a24619e4e62fc2777f8d2c0b51065810fee933aad49e5e503c4c",
-      "targetHash": "d514d082be35c790c41bfa9e10e91d6aac5721a80d1b3ba9c0ee208aab95cb67",
-      "machineHash": "d514d082be35c790c41bfa9e10e91d6aac5721a80d1b3ba9c0ee208aab95cb67",
-      "machineText": "Data: grid data dengan pengurutan, pemfilteran, paginasi, dan sel yang dapat Anda edit; grid virtual berisi 1,200 kartu; pohon; daftar properti; serta kerangka.",
+      "sourceHash": "28a73ed57f9aa095ee0c3530a9fe445f2d2af2c9f346cce13284c0d158a41be9",
+      "targetHash": "c965c599ed3f184f7763d825411122f7b539b232965ae6cb6d852f6c97913e56",
+      "machineHash": "c965c599ed3f184f7763d825411122f7b539b232965ae6cb6d852f6c97913e56",
+      "machineText": "Data: grid data dengan fitur pengurutan, pengubahan ukuran, pengubahan urutan, dan paginasi; grid data dengan sel yang dapat Anda edit; grid virtual berisi\n  1,200 kartu; pohon; daftar properti; dan kerangka.",
       "status": "machine-translated",
-      "sourcePreview": "Data: a data grid with sorting, filtering, paging and cells you can edit, a virtual grid of 1,200 ca…",
+      "sourcePreview": "Data: data grids with sorting, resizing, reordering and paging, and one with cells you can edit, a v…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:52Z"
+      "updatedAt": "2026-12-23T00:37:37Z"
     },
     "b0018-text-01": {
       "sourceHash": "3400ff366454340f4b6166736b5d6e9913b21609151001aee068729a8c6ae720",
@@ -451,16 +451,16 @@
       "updatedAt": "2026-12-22T11:21:01Z"
     },
     "fm-description": {
-      "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",
-      "targetHash": "063e916af5308097b4292a0ed58ca39ae0f0ac6bbd746c899a067c2f3c24fbd2",
-      "machineHash": "063e916af5308097b4292a0ed58ca39ae0f0ac6bbd746c899a067c2f3c24fbd2",
-      "machineText": "Buat proyek yang memuat dan menjalankan semua komponen FluidUI, termasuk tombol, bagan, peta, dan penampil PDF, lalu salin kode Go untuk komponen mana pun.",
+      "sourceHash": "27bba26769ae3558b788790b8d0bdaaad2bbd082b78616a1cbfe2a70a69f0c3e",
+      "targetHash": "55efb7bb21ac427c9d2375fff231ed63367125e0e820fe783517871fe2d4d660",
+      "machineHash": "55efb7bb21ac427c9d2375fff231ed63367125e0e820fe783517871fe2d4d660",
+      "machineText": "Buat proyek dengan galeri langsung komponen FluidUI, termasuk tombol, bagan, peta, dan penampil PDF, lalu salin kode Go untuk komponen mana pun.",
       "status": "machine-translated",
-      "sourcePreview": "Make a project with every FluidUI component in it, live, including buttons, charts, a map and a PDF …",
+      "sourcePreview": "Make a project with a live gallery of FluidUI components, including buttons, charts, a map and a PDF…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:52Z"
+      "updatedAt": "2026-12-23T00:37:37Z"
     },
     "fm-title": {
       "sourceHash": "2ea6ab7820b65e5074c8cd3d86d5117dd30686654bf3ee2399cd0bed252a30e6",

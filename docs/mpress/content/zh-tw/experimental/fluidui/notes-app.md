@@ -7,7 +7,10 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 本指南示範大多數應用程式需要的部分：記錄清單、編輯單筆記錄的表單，以及在磁碟或資料庫中保存這些記錄的位置。指南先提供一個完整的應用程式，也就是單一檔案中的筆記應用程式，再逐一說明各部分。請用它取代`main.go`中的所有內容，然後儲存。
 
-本指南假設你已閱讀[狀態與繫結](/experimental/fluidui/state/)和[事件與動作](/experimental/fluidui/events/)。如果你想逐步建置同一個應用程式，請依照教學[使用 Go 與 FluidUI 製作筆記應用程式](/tutorials/05-notes-fluidui/)操作。若要在不撰寫 Go 的情況下製作筆記應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。
+本文假設你已閱讀[狀態與繫結](/experimental/fluidui/state/)和
+[事件與動作](/experimental/fluidui/events/)。如果你想逐步建置使用 SQLite 儲存資料的類似應用程式，請依照教學[使用 Go 與 FluidUI 建置筆記應用程式](/tutorials/05-notes-fluidui/)操作。
+若要在不撰寫 Go 程式碼的情況下建立筆記應用程式，請參閱
+[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。
 
 ## 完整的應用程式
 

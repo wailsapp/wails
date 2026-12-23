@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T22:40:24Z"
     },
     "b0004-text-01": {
-      "sourceHash": "2604fc44eb9d028966ef529f0769003002c819834ad39e07aa2e255177e6e4bf",
-      "targetHash": "a9ebcab4b975806cf5411b025896cebc0ef1edfebd1d5da4573bf8afbb70e994",
-      "machineHash": "a9ebcab4b975806cf5411b025896cebc0ef1edfebd1d5da4573bf8afbb70e994",
-      "machineText": "完成済みのアプリを一度に作成するには、[メモアプリを作成する](/experimental/fluidui/notes-app/)を参照してください。Go コードを書かずに作成するには、[データファイルからメモアプリを作成する](/experimental/constructor/notes-app/)を参照してください。",
+      "sourceHash": "87550b22c73fab564e3e7d62f8c6b96373233e300dc30cad8d89a530de4ce02a",
+      "targetHash": "00593bb6bbbd91d69528ee1574bc518e215b8c8ef76c53fd564db333e30e3bd5",
+      "machineHash": "00593bb6bbbd91d69528ee1574bc518e215b8c8ef76c53fd564db333e30e3bd5",
+      "machineText": "JSON ファイルに保存する同様のアプリを一度に作成する方法については、[リスト、フォーム、データ](/experimental/fluidui/notes-app/)を参照してください。Go を書かずに作成する方法については、[データファイルから作るノートアプリ](/experimental/constructor/notes-app/)を参照してください。",
       "status": "machine-translated",
-      "sourcePreview": "For the finished app in one step, see [Write a notes app](/experimental/fluidui/notes-app/). To make…",
+      "sourcePreview": "For a similar app in one step, which saves to a JSON file, see [Lists, forms and data](/experimental…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:02:42Z"
+      "updatedAt": "2026-12-23T00:31:37Z"
     },
     "b0005-heading-01": {
       "sourceHash": "24b33c20c5e1fdcc8bf60a465a0f3b0980f8e90ed2675d4443a111cf4ad69627",
@@ -463,16 +463,16 @@
       "updatedAt": "2026-12-21T22:40:24Z"
     },
     "b0035-text-01": {
-      "sourceHash": "77a7cf734b1182448eacab273a192fcf56698e59960727a35c308f668b0a6a80",
-      "targetHash": "4ca3d560d5fc3d5389ea4195b3bb4d2bfcc471aab6929d59cda8ba204e096c77",
-      "machineHash": "4ca3d560d5fc3d5389ea4195b3bb4d2bfcc471aab6929d59cda8ba204e096c77",
-      "machineText": "すべての Wails アプリケーションで共通する`main`から見ていきましょう。`application.New`はアプリケーションを作成します。アプリケーションは、名前、メニュー、ダイアログ、サービス、イベントなど、ウィンドウのコンテンツ以外のすべてを所有します。ウィンドウは`app.Window`から作成し、`NewFluidUIWindow`でタイトルとサイズを指定して 1 つ作成します。`app.Run`はアプリケーションを起動し、終了すると戻ります。macOS では、明示的に終了するよう指定しない限り、最後のウィンドウを閉じてもアプリケーションは動作し続けます。`Mac`の行が、その終了を指定しています。Windows と Linux では自動的に終了します。",
+      "sourceHash": "d44ac6c6bd737ad5ac62f99bbdcc65773411d020ba132d07cdd8135b2f06cb18",
+      "targetHash": "cd0db60a0e333aadd93fc2e38c0eef163896882cdd1b05c3b5b4ca86052f601d",
+      "machineHash": "cd0db60a0e333aadd93fc2e38c0eef163896882cdd1b05c3b5b4ca86052f601d",
+      "machineText": "`main`から始めてください。これは、すべての Wails アプリケーションで共通です。`application.New`はアプリケーションを作成します。アプリケーションは、ウィンドウのコンテンツ以外のすべて、つまり名前、メニュー、ダイアログ、サービス、イベントを管理します。ウィンドウは`app.Window`から作成し、`NewFluidUIWindow`でタイトルとサイズを指定してウィンドウを1つ要求します。`app.Run`はアプリケーションを起動し、終了するまで実行します。macOS では、この処理から戻りません。macOS では、アプリケーションが停止するように指定しない限り、最後のウィンドウを閉じても実行が継続します。その指定を行うのが`Mac`の行です。Windows と Linux では自動的に終了します。",
       "status": "machine-translated",
       "sourcePreview": "Start at `main`, because it is the same in every Wails application. `application.New` makes the appl…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:40:24Z"
+      "updatedAt": "2026-12-23T00:31:37Z"
     },
     "b0036-text-01": {
       "sourceHash": "e70f5f5d5ac4c09643fc3af8cf29c8ac3badfd71aa96f20804d79c433a40a840",

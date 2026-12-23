@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T21:52:52Z"
     },
     "b0001-text-01": {
-      "sourceHash": "8659ccff7a86f6449247ec1308bb09d59e160335c724421eef9deec4ebf6015a",
-      "targetHash": "0504f22835ef083d775d084c7b655bfbd72c19f9a8bff306ee9672f1f9c9409e",
-      "machineHash": "0504f22835ef083d775d084c7b655bfbd72c19f9a8bff306ee9672f1f9c9409e",
-      "machineText": "これらは GPU 上で動作するため、GPU が必要です。`wails3 shot`の場合と、GPU を搭載していないマシンでは、通常のテキストが表示され、ガラスの代わりに不透明なサーフェスが表示されます。",
+      "sourceHash": "bd93c06be1909e9ffeaaca99a52d44768fe7fd0c0bd335522d1b48def082afa8",
+      "targetHash": "a9d83c19c87480d290a250c6d71600f74285fde683d7e58a618ec40268c6448a",
+      "machineHash": "a9d83c19c87480d290a250c6d71600f74285fde683d7e58a618ec40268c6448a",
+      "machineText": "これらは GPU 上で実行されます。`wails3 shot` では動きを抑えて描画するため、アニメーションテキストは通常のテキストとして表示されますが、ガラスは引き続き描画されます。`GlassOptions.ReducedTransparency` が設定されている場合、またはレンダラーが背景を描画できない環境では、ガラスは不透明なサーフェスになります。",
       "status": "machine-translated",
-      "sourcePreview": "These run on the GPU, so they need one. `wails3 shot`, and a machine with no GPU, show ordinary text…",
+      "sourcePreview": "These run on the GPU. `wails3 shot` draws with reduced motion, so animated text shows as ordinary te…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:52:52Z"
+      "updatedAt": "2026-12-23T00:30:32Z"
     },
     "b0002-heading-01": {
       "sourceHash": "71988c4d8e0803ba4519f0b2864c1331c14a1890bf8694e251379177bfedb5c3",

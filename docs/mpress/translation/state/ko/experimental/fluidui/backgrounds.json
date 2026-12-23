@@ -607,16 +607,16 @@
       "updatedAt": "2026-12-21T21:44:15Z"
     },
     "b0039-text-01": {
-      "sourceHash": "94f40ecc9ac04832ff67e2355ce82705b02dc80e4e3041144fcd7a2af6752cab",
-      "targetHash": "a76488c158de21fc2fbb65e103cfefdf28fecab9d94d50bcd5b73edca2378f8e",
-      "machineHash": "a76488c158de21fc2fbb65e103cfefdf28fecab9d94d50bcd5b73edca2378f8e",
-      "machineText": "`url(file)`은 뷰 폴더에 있는 파일을 지정합니다. 사진은 프로젝트의 `views/assets` 폴더에 보관하고 `url(assets/photo.jpg)` 형식으로 지정하세요. 이 폴더는 뷰와 함께 내장되므로 사진도 빌드된 애플리케이션에 포함됩니다. 다른 위치에 있는 사진은 뷰에서 작업하는 동안 표시될 수 있지만 바이너리에는 포함되지 않습니다.",
+      "sourceHash": "e2b2705612da59aa3b6679024c1249ad8330975ac4f70f3e00871630ace8beed",
+      "targetHash": "e9cb58a6b4bb4be83ffdfe8ae1bf7c63a9526361b1f6c78d9f225280f7214ed6",
+      "machineHash": "e9cb58a6b4bb4be83ffdfe8ae1bf7c63a9526361b1f6c78d9f225280f7214ed6",
+      "machineText": "`url(file)`은 뷰 폴더에 있는 파일을 지정합니다. 그림은 프로젝트의 `views/assets` 폴더에 보관하고 `url(assets/photo.jpg)` 형식으로 지정하세요. 이 폴더는 뷰와 함께 임베드되므로 빌드된 애플리케이션에도 그림이 포함됩니다. 뷰와 같은 위치에 바로 있는 PNG, JPEG, GIF 파일도 번들에 포함됩니다. 그 밖의 위치에 있는 그림은 뷰에서 작업하는 동안 표시될 수 있지만 바이너리에는 포함되지 않습니다.",
       "status": "machine-translated",
       "sourcePreview": "`url(file)` names a file from the view's folder. Keep pictures in the project's `views/assets` folde…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:15Z"
+      "updatedAt": "2026-12-23T00:32:49Z"
     },
     "b0040-heading-01": {
       "sourceHash": "85de3c73e2c087c23aa92259f15df7c30b333bc2ae0bd16b70776523da94ca6d",

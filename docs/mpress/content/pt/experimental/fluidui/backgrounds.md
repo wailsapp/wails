@@ -331,7 +331,11 @@ Em uma view JSON, `background` aceita os mesmos valores que a propriedade corres
 
 ### Imagens em uma view
 
-`url(file)` especifica um arquivo da pasta da view. Mantenha as imagens na pasta `views/assets` do projeto e faça referência a elas como `url(assets/photo.jpg)`. Essa pasta é incorporada junto com as views; portanto, as imagens também ficam no aplicativo compilado. Uma imagem em qualquer outro lugar pode aparecer enquanto você trabalha na view, mas fica de fora do binário.
+`url(file)` indica um arquivo da pasta da view. Mantenha as imagens na pasta
+`views/assets` do projeto e referencie-as como `url(assets/photo.jpg)`. Essa pasta é incorporada junto com
+as views, portanto as imagens também ficam disponíveis no aplicativo compilado. Arquivos PNG, JPEG e GIF localizados diretamente ao lado das
+views também são incluídos. Uma imagem em qualquer outro local pode aparecer enquanto você trabalha na view, mas
+não é incluída no binário.
 
 ### Tamanho, repetição e posição
 

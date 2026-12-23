@@ -481,28 +481,28 @@
       "updatedAt": "2026-12-21T21:49:49Z"
     },
     "b0044-text-01": {
-      "sourceHash": "5bb387055e3ca4f33d76cc93c7a4f49cf09fa98c75208db90c18ed5cf5973fd7",
-      "targetHash": "d0fc2648218bdc9ea495803573d4b604e24afae7c05a799abf9e83627be84b5a",
-      "machineHash": "d0fc2648218bdc9ea495803573d4b604e24afae7c05a799abf9e83627be84b5a",
-      "machineText": "Ein Shader wird bei seiner ersten Verwendung kompiliert. Das kann einen Moment dauern, sodass bei der ersten Wiedergabe eines langen Shaders einige Frames übersprungen werden können. `ConfigureComponentTransition` kompiliert ihn sofort und gibt einen Kompilierungsfehler zurück, ohne den laufenden Effekt zu ändern. Rufe die Funktion daher über eine Schaltfläche oder beim Start auf, wenn du Fehler lieber frühzeitig erkennen möchtest. Der Quelltext ist auf 64 KiB begrenzt und es werden jeweils bis zu 32 kompilierte Shader vorgehalten.",
+      "sourceHash": "8b2291935427ec18c3682e6ea782c41a517af59f251653fa20c3795da26d492b",
+      "targetHash": "c953bc93d662d6b8281e96c1969dfda8b1ec7d04b8848651671e0f4dbabc45dc",
+      "machineHash": "c953bc93d662d6b8281e96c1969dfda8b1ec7d04b8848651671e0f4dbabc45dc",
+      "machineText": "Ein Shader wird bei seiner ersten Verwendung kompiliert. Das kann einen Moment dauern, sodass bei der ersten Wiedergabe eines langen Shaders einige Frames übersprungen werden können. Sobald das Fenster gerendert wird, kompiliert `ConfigureComponentTransition` ihn sofort und gibt einen Kompilierungsfehler zurück, ohne den aktiven Effekt zu ändern. Rufen Sie die Funktion daher über eine Schaltfläche auf, wenn Sie Fehler lieber frühzeitig erkennen möchten. Ein Shader, der gesetzt wird, während sich das Fenster noch öffnet, wird beim ersten Frame geprüft. Schlägt der Shader eines Widgets fehl, wird ersatzweise ein Überblendeffekt verwendet. Der Quelltext ist auf 64 KiB begrenzt, und es werden gleichzeitig bis zu 32 kompilierte Shader vorgehalten.",
       "status": "machine-translated",
       "sourcePreview": "A shader is compiled when it is first used, which can take a moment, so the first play of a long sha…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:49:49Z"
+      "updatedAt": "2026-12-23T00:25:15Z"
     },
     "b0045-text-01": {
-      "sourceHash": "e440af4fd8cd330ccd004264276aa90a76e9710a83475e386acbb7ca1b266ea1",
-      "targetHash": "e7c2ba2fdfe36a7e01a35009aba8f9098f3681acabfc776ba1d6d2c90ca64088",
-      "machineHash": "e7c2ba2fdfe36a7e01a35009aba8f9098f3681acabfc776ba1d6d2c90ca64088",
-      "machineText": "Ein Shader verschiebt Pixel und sonst nichts. Klicks treffen die vom Layout festgelegten Positionen. Ein Shader benötigt eine GPU, daher zeigt `wails3 shot` die Komponente im Endzustand ihres Übergangs an.",
+      "sourceHash": "3aec27f7f3e2c84004835416ca9b19a9ef04ab717c7c3ea42c00b88be07c0512",
+      "targetHash": "c3676a4bd37ebe2733f490e983fd10323ae1f1d1b72941e72418d8f7d1ba5ad5",
+      "machineHash": "c3676a4bd37ebe2733f490e983fd10323ae1f1d1b72941e72418d8f7d1ba5ad5",
+      "machineText": "Ein Shader verschiebt Pixel und nichts anderes. Klicks werden dort registriert, wo es das Layout vorgibt. `wails3 shot` rendert mit reduzierter Bewegung und zeigt die Komponente daher am Ende ihres Übergangs an.",
       "status": "machine-translated",
-      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. A shader needs a GPU, so …",
+      "sourcePreview": "A shader moves pixels and nothing else. Clicks land where the layout says. `wails3 shot` draws with …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:49:49Z"
+      "updatedAt": "2026-12-23T00:25:15Z"
     },
     "b0046-text-01": {
       "sourceHash": "a136e6c97b4c863b0fcb58c4b0a5edaccebf9832f000d9c8978d3b68e108fd9e",

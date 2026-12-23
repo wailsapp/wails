@@ -279,7 +279,7 @@ Use it twice on the home view, for Visits 1,204 and Sign-ups 87, and show me.
 
 ### 访问限制
 
-Constructor 仅监听这台计算机，并且只在向导或组件处于打开状态时监听。它只提供组件工具，不提供其他功能。代理无法控制你的鼠标、键盘或关闭按钮。
+Constructor 仅在本机上侦听，并且仅在向导或组件打开时侦听。它提供组件工具和两个教程工具，不提供任何用于操控窗口的工具。智能体无法使用你的鼠标、键盘或关闭按钮。
 
 ## 出现问题时
 
@@ -289,6 +289,8 @@ Constructor 仅监听这台计算机，并且只在向导或组件处于打开�
 - **虚拟机中没有画面。** `wails3 shot`不需要 GPU。要在 Windows 或 Linux 上使用`wails3 dev`，请设置`WAILS_FLUIDUI_SOFTWARE=1`。
 - <strong>Constructor 命令中的端口不是8766。</strong>其他程序已占用8766，因此 Constructor 选择了一个空闲端口。请运行它显示的命令，其中包含正确的端口。
 
-前两个服务器的所有工具均列在[屏幕截图和 AI 代理](/experimental/fluidui/agents/)中；视图工具则列在[使用 AI 代理](/experimental/constructor/agents/)中。
+正在运行的应用程序所提供的工具列在
+[屏幕截图和 AI 智能体](/experimental/fluidui/agents/)中，以及
+[使用 AI 智能体](/experimental/constructor/agents/)中的每个`wails3 mcp`工具。
 
 下一篇：[构建和打包](/experimental/fluidui/build/)。

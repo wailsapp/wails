@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T21:36:14Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "109bc64f21a05d0eb88a9459631fbe257e0fca43bf4891e88c99bc35e2129613",
-      "machineHash": "109bc64f21a05d0eb88a9459631fbe257e0fca43bf4891e88c99bc35e2129613",
-      "machineText": "O tamanho da janela do aplicativo é definido em Design. Selecione a janela e, no Inspetor, escolha uma **Predefinição de viewport**, desde \"Desktop compacto · 800 × 600\" até \"Telefone · 390 × 844\" e \"Tablet · 820 × 1180\", ou digite uma largura e uma altura. **Girar orientação** troca esses valores. Os tamanhos das janelas são expressos em pixels lógicos.",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "db144171a3d416fba8e87beb88cf7b21e34ba0520a9d51c1f1082b8f5b8cd68e",
+      "machineHash": "db144171a3d416fba8e87beb88cf7b21e34ba0520a9d51c1f1082b8f5b8cd68e",
+      "machineText": "O tamanho da janela do aplicativo é definido no Design. Abra a guia **Projeto** do Inspector e\nescolha uma **predefinição de viewport**, de \"Desktop compacto · 800 × 600\" a \"Telefone · 390 × 844\"\ne \"Tablet · 820 × 1180\", ou digite uma largura e uma altura. **Girar orientação** troca esses valores.\nOs tamanhos das janelas são expressos em pixels lógicos.",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:36:14Z"
+      "updatedAt": "2026-12-23T00:26:28Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

@@ -279,7 +279,7 @@ Untuk lencana tersebut, agen menempatkan `badge` dan `text` yang diredupkan dala
 
 ### Batas akses
 
-Constructor hanya mendengarkan di komputer ini dan hanya selama wizard atau komponen terbuka. Constructor hanya menyediakan alat komponen. Agen tidak memperoleh akses ke mouse, papan ketik, atau tombol tutup Anda.
+Constructor hanya mendengarkan koneksi di komputer ini, dan hanya saat wizard atau komponen terbuka. Constructor menyediakan alat komponen dan dua alat tutorial, tetapi tidak menyediakan alat untuk mengendalikan jendela. Agen tidak mendapatkan akses ke tetikus, papan ketik, atau tombol tutup Anda.
 
 ## Jika terjadi masalah
 
@@ -290,6 +290,8 @@ Constructor hanya mendengarkan di komputer ini dan hanya selama wizard atau komp
   atau Linux, tetapkan `WAILS_FLUIDUI_SOFTWARE=1`.
 - **Perintah Constructor menggunakan port selain 8766.** Port 8766 telah digunakan oleh proses lain, sehingga Constructor memilih port yang tersedia. Jalankan perintah yang ditampilkannya karena perintah tersebut menggunakan port yang benar.
 
-Semua alat dari dua server pertama tercantum dalam [Tangkapan layar dan agen AI](/experimental/fluidui/agents/), sedangkan alat view tercantum dalam [Bekerja dengan agen AI](/experimental/constructor/agents/).
+Alat aplikasi yang sedang berjalan tercantum di
+[Tangkapan layar dan agen AI](/experimental/fluidui/agents/), serta setiap alat `wails3 mcp` di
+[Bekerja dengan agen AI](/experimental/constructor/agents/).
 
 Berikutnya: [Bangun dan kemas](/experimental/fluidui/build/).

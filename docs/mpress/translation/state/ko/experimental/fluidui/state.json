@@ -865,16 +865,16 @@
       "sourcePreview": "`string`"
     },
     "b0085-cell-01": {
-      "sourceHash": "d44b98c6993a487e05a2ee6c9e00c28d63dd43bd650dd731a275104b0aaf55e9",
-      "targetHash": "3b66a952de3ba56c9c9c251b0291856c1e9b6f193066b9cdb73251633c9dc5c5",
-      "machineHash": "3b66a952de3ba56c9c9c251b0291856c1e9b6f193066b9cdb73251633c9dc5c5",
-      "machineText": "대화 상자, 경고 대화 상자, 시트, 드로어, 팝오버, 호버 카드",
+      "sourceHash": "33659d43cdedb0bd65787928b8d2da089bbb8d74e6db0da981d7bf62dd7767bc",
+      "targetHash": "1e262634eec927fe1098ef15f9f534466a21dfbf54df84e242c030bb650a85c4",
+      "machineHash": "1e262634eec927fe1098ef15f9f534466a21dfbf54df84e242c030bb650a85c4",
+      "machineText": "대화 상자, 경고 대화 상자, 시트, 팝오버, 호버 카드(드로어는 `DrawerOptions`에서 제목을 가져옵니다)",
       "status": "machine-translated",
-      "sourcePreview": "dialog, alert dialog, sheet, drawer, popover, hover card",
+      "sourcePreview": "dialog, alert dialog, sheet, popover, hover card (a drawer takes its title from `DrawerOptions`)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:29:10Z"
+      "updatedAt": "2026-12-23T00:33:03Z"
     },
     "b0086-cell-01": {
       "sourceHash": "c093955cebfac85b136d4eb53ac1968f90c9197bc992cb1befd365ec3f2a9649",
@@ -901,16 +901,16 @@
       "sourcePreview": "`string`"
     },
     "b0089-cell-01": {
-      "sourceHash": "d44b98c6993a487e05a2ee6c9e00c28d63dd43bd650dd731a275104b0aaf55e9",
-      "targetHash": "3b66a952de3ba56c9c9c251b0291856c1e9b6f193066b9cdb73251633c9dc5c5",
-      "machineHash": "3b66a952de3ba56c9c9c251b0291856c1e9b6f193066b9cdb73251633c9dc5c5",
-      "machineText": "대화 상자, 경고 대화 상자, 시트, 드로어, 팝오버, 호버 카드",
+      "sourceHash": "eb87031fd5d242b48f1d27c26e48121ba5866edd547783a119c0ecb369b6e168",
+      "targetHash": "2bb0f746077a39950a54ef746ddae1d823450a6422098fe95d9d21e6f9e4f006",
+      "machineHash": "2bb0f746077a39950a54ef746ddae1d823450a6422098fe95d9d21e6f9e4f006",
+      "machineText": "대화 상자, 경고 대화 상자, 시트, 팝오버, 호버 카드",
       "status": "machine-translated",
-      "sourcePreview": "dialog, alert dialog, sheet, drawer, popover, hover card",
+      "sourcePreview": "dialog, alert dialog, sheet, popover, hover card",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:29:10Z"
+      "updatedAt": "2026-12-23T00:33:03Z"
     },
     "b0090-cell-01": {
       "sourceHash": "c093955cebfac85b136d4eb53ac1968f90c9197bc992cb1befd365ec3f2a9649",

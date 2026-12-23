@@ -279,7 +279,7 @@ Para o selo, ele coloca um `badge` e um `text` com estilo discreto em uma linha 
 
 ### Limites de acesso
 
-O Constructor escuta apenas neste computador e somente enquanto o assistente ou o componente está aberto. Ele oferece as ferramentas do componente e nada mais. O agente não obtém acesso ao mouse, ao teclado nem ao botão de fechar.
+O Constructor escuta apenas neste computador e somente enquanto o assistente ou o componente está aberto. Ele oferece as ferramentas de componentes e as duas ferramentas do tutorial, mas nenhuma ferramenta que controle a janela. O agente não tem acesso ao seu mouse, ao seu teclado nem ao botão de fechar.
 
 ## Se algo der errado
 
@@ -290,6 +290,8 @@ O Constructor escuta apenas neste computador e somente enquanto o assistente ou 
   ou Linux, defina `WAILS_FLUIDUI_SOFTWARE=1`.
 - **O comando do Constructor usa uma porta diferente de 8766.** Algo já estava usando 8766, então o Constructor escolheu uma porta livre. Execute o comando exibido, que contém a porta correta.
 
-Todas as ferramentas dos dois primeiros servidores estão listadas em [Capturas de tela e agentes de IA](/experimental/fluidui/agents/), e as ferramentas de views estão em [Trabalhar com um agente de IA](/experimental/constructor/agents/).
+As ferramentas do aplicativo em execução estão listadas em
+[Capturas de tela e agentes de IA](/experimental/fluidui/agents/), assim como todas as ferramentas `wails3 mcp` em
+[Trabalhar com um agente de IA](/experimental/constructor/agents/).
 
 Próximo: [Compilar e empacotar](/experimental/fluidui/build/).

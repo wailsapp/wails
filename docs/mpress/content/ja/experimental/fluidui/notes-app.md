@@ -7,7 +7,11 @@ sourcePath: "experimental/fluidui/notes-app.md"
 
 このガイドでは、ほとんどのアプリケーションに必要な要素、つまりレコードのリスト、1件を編集するフォーム、そしてそれらをディスクまたはデータベースに保存する場所を説明します。1つのファイルに収めた完全なノートアプリを使用し、その各部分を順に解説します。`main.go`の内容をすべてこれに置き換えて、保存してください。
 
-このガイドは、[状態とバインディング](/experimental/fluidui/state/)および[イベントとアクション](/experimental/fluidui/events/)を前提としています。同じアプリを段階的に作成したい場合は、チュートリアルの[FluidUIを使ったGo製ノートアプリ](/tutorials/05-notes-fluidui/)に従ってください。Goを書かずにノートアプリを作成する方法については、[データファイルから作るノートアプリ](/experimental/constructor/notes-app/)を参照してください。
+このガイドは、[状態とバインディング](/experimental/fluidui/state/)および
+[イベントとアクション](/experimental/fluidui/events/)の内容を理解していることを前提としています。SQLite ストレージを使用して同様のアプリを
+手順に沿って構築したい場合は、チュートリアル「[FluidUI を使用した Go によるノートアプリ](/tutorials/05-notes-fluidui/)」を参照してください。
+Go コードを書かずにノートアプリを作成する方法については、
+「[データファイルから作成するノートアプリ](/experimental/constructor/notes-app/)」を参照してください。
 
 ## アプリケーション全体
 

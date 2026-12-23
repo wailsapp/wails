@@ -82,7 +82,10 @@ Jendela tanpa bilah judul yang dapat diseret, atau dengan bilah judul tersembuny
 
 ### Jendela tembus pandang
 
-Jendela tembus pandang menggunakan `BackgroundType: application.BackgroundTypeTranslucent` atau `Transparent`; di macOS juga menggunakan `Mac.Backdrop`, yang dapat berupa Liquid Glass; dan di Windows menggunakan `Windows.BackdropType` untuk Mica dan Acrylic. Halaman tidak lagi digambar sehingga latar di belakangnya terlihat, sementara widget dan teks Anda digambar di atasnya seperti biasa. Ini adalah `Background` milik tema: latar tersebut dikosongkan kecuali jika tema Anda memberikan transparansinya sendiri, yang kemudian memberi rona pada latar di belakangnya. Gambar bagian yang harus tetap solid, seperti area konten, dengan `fluidui.ColorCard`.
+Di Windows dan Linux, jendela tembus pandang menggunakan `BackgroundType:
+application.BackgroundTypeTranslucent` atau `Transparent`, sedangkan di Windows
+`Windows.BackdropType` memilih Mica atau Acrylic. Di macOS, `BackgroundType` bukanlah yang menentukan:
+`Mac.Backdrop`, yang dapat berupa Liquid Glass, membuat jendela menjadi tembus pandang. Halaman tidak lagi dicat sehingga latar belakang terlihat, sementara widget dan teks Anda digambar di atasnya seperti biasa. Ini adalah `Background` milik tema: properti tersebut dikosongkan kecuali tema Anda memberinya transparansi tersendiri, yang kemudian memberi rona pada latar belakang. Cat bagian yang harus tetap solid, seperti area konten, dengan `fluidui.ColorCard`.
 
 ### Bilah samping
 

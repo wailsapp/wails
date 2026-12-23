@@ -607,16 +607,16 @@
       "updatedAt": "2026-12-21T21:44:50Z"
     },
     "b0039-text-01": {
-      "sourceHash": "94f40ecc9ac04832ff67e2355ce82705b02dc80e4e3041144fcd7a2af6752cab",
-      "targetHash": "2b7a504623d4c585369097e55bedab83d3f7db690cde0482e55d0078b260853c",
-      "machineHash": "2b7a504623d4c585369097e55bedab83d3f7db690cde0482e55d0078b260853c",
-      "machineText": "`url(file)`指定檢視資料夾中的檔案。請將圖片放在專案的`views/assets`資料夾中，並以`url(assets/photo.jpg)`的形式指定。該資料夾會與檢視一同嵌入，因此建置完成的應用程式也會包含這些圖片。位於其他位置的圖片可能會在您處理檢視時顯示，但不會包含在二進位檔中。",
+      "sourceHash": "e2b2705612da59aa3b6679024c1249ad8330975ac4f70f3e00871630ace8beed",
+      "targetHash": "c7e917b1dfc5c4af94e1a6043ab40ce38a17df456dc3dfaab69888864ea44d81",
+      "machineHash": "c7e917b1dfc5c4af94e1a6043ab40ce38a17df456dc3dfaab69888864ea44d81",
+      "machineText": "`url(file)` 用來指定檢視資料夾中的檔案。請將圖片放在專案的\n`views/assets` 資料夾中，並以 `url(assets/photo.jpg)` 的形式指定。該資料夾會與檢視一起嵌入，因此建置後的應用程式也會包含這些圖片。直接放在檢視旁的 PNG、JPEG 和 GIF 檔案也會一併封裝。位於其他位置的圖片可能會在您處理檢視時顯示，但不會納入二進位檔。",
       "status": "machine-translated",
       "sourcePreview": "`url(file)` names a file from the view's folder. Keep pictures in the project's `views/assets` folde…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:44:50Z"
+      "updatedAt": "2026-12-23T00:36:20Z"
     },
     "b0040-heading-01": {
       "sourceHash": "85de3c73e2c087c23aa92259f15df7c30b333bc2ae0bd16b70776523da94ca6d",

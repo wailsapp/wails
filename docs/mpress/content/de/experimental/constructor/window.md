@@ -24,8 +24,8 @@ Die obere Leiste ist zugleich die Titelleiste des Fensters. Ziehen Sie an einer 
 - **Die Fensterauswahl** neben der Marke, wenn das Projekt mehr als ein Fenster enthält.
 - **Rechts**, von links nach rechts:
   - **Ausführen**; während die Anwendung ausgeführt wird, wird daraus **Beenden**.
-  - **Debuggen**, solange nichts ausgeführt wird.
-  - **Neu starten**, während die Anwendung ausgeführt wird. Dadurch wird sie beendet und mit zurückgesetztem Zustand erneut gestartet.
+  - **Debuggen**, solange nichts ausgeführt wird, außer in „Bereitstellen“.
+  - **Neu starten**, während die Anwendung ausgeführt wird, außer in „Bereitstellen“. Dort wird sie beendet und mit zurückgesetztem Zustand erneut gestartet.
   - In der Phase Test: **Anwendung anzeigen**. Dadurch wird das Fenster der laufenden Anwendung in den Vordergrund gebracht.
   - **Alles speichern**; ist abgeblendet, wenn nichts zu speichern ist.
   - **Darstellung**: System, Hell oder Dunkel.
@@ -64,7 +64,7 @@ Jede Phase behält ihre eigene Anordnung bei. Ein Projekt wird in der Phase geö
 
 - Ziehen Sie eine Registerkarte in eine andere Gruppe, um sie dorthin zu verschieben, oder an den Rand einer Gruppe, um diese zu teilen.
 - Mit **×** schließen Sie eine Registerkarte. Die Schaltfläche für die Registerkartenliste der Gruppe, **Registerkarte erneut öffnen…**, führt die geöffneten Registerkarten auf und stellt geschlossene wieder her.
-- Über das Menü einer Gruppe können Sie sie schwebend anzeigen, maximieren (Ctrl+Shift+Enter, ⌘⇧Enter unter macOS), auf **Automatisch ausblenden** setzen, sodass sie bis zur Verwendung zu einer Leiste eingeklappt wird, oder in einem eigenen Fenster öffnen. Mit Escape blenden Sie eine ausgeklappte Leiste wieder aus und verlassen eine maximierte Gruppe.
+- Über das Menü einer Gruppe kannst du sie schwebend anzeigen, maximieren (Ctrl+Shift+Enter, ⌘⇧Enter unter macOS) oder auf **Automatisch ausblenden** setzen, sodass sie zu einer Leiste eingeklappt wird, bis du sie benötigst. Mit Escape blendest du eine ausgeklappte Leiste wieder aus und beendest die maximierte Ansicht einer Gruppe.
 - **Layout zurücksetzen** im Menü Mehr setzt die aktuelle Phase auf ihr ursprüngliches Layout zurück.
 
 ## Wo Constructor Daten speichert

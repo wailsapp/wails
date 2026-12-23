@@ -175,28 +175,28 @@
       "updatedAt": "2026-12-21T21:38:33Z"
     },
     "b0014-text-01": {
-      "sourceHash": "0356433435ef134b234bd98b53c2e6026579846e6647eddbfbfb6f199fba08b0",
-      "targetHash": "ae3cc629cddcd6adc9853d9344043ed8796f98b22955290dd23e4be1840f4a59",
-      "machineHash": "ae3cc629cddcd6adc9853d9344043ed8796f98b22955290dd23e4be1840f4a59",
-      "machineText": "**Depurar**, enquanto nada está em execução.",
+      "sourceHash": "c107b6779de2be7c1e28e312b8a6c9aedbe79aa67e057527253df8707d9269e7",
+      "targetHash": "fcacc46287589180e54570f1ac6e61684859db02755bb89228bf11b66e6db8b9",
+      "machineHash": "fcacc46287589180e54570f1ac6e61684859db02755bb89228bf11b66e6db8b9",
+      "machineText": "**Depurar**, quando nada estiver em execução, exceto em Implantar.",
       "status": "machine-translated",
-      "sourcePreview": "**Debug**, while nothing runs.",
+      "sourcePreview": "**Debug**, while nothing runs, except on Deploy.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:38:33Z"
+      "updatedAt": "2026-12-23T00:26:19Z"
     },
     "b0015-text-01": {
-      "sourceHash": "e563cca692ec45560e2b3602b987f0697f2ee7c2c76ee62f8ac3f629d4fb4a03",
-      "targetHash": "e74ebab63ece16e16bb71de2e59b91a7020d02f81c4dfced281856398ed069e1",
-      "machineHash": "e74ebab63ece16e16bb71de2e59b91a7020d02f81c4dfced281856398ed069e1",
-      "machineText": "**Reiniciar do zero**, enquanto o aplicativo está em execução, para interrompê-lo e iniciá-lo novamente com o estado limpo.",
+      "sourceHash": "dc2c40d469242dee5051c404e5386a8bf976e628ecf0aba28a42a3d755a24635",
+      "targetHash": "b5e962722204a9c0b41559971565a576bb7aa9bbf02259528e27ce10ae1d30e7",
+      "machineHash": "b5e962722204a9c0b41559971565a576bb7aa9bbf02259528e27ce10ae1d30e7",
+      "machineText": "**Reiniciar do zero**, enquanto o aplicativo estiver em execução, exceto em Implantar, que o interrompe e o inicia novamente com o estado limpo.",
       "status": "machine-translated",
-      "sourcePreview": "**Restart fresh**, while the application runs, which stops it and starts it again with its state cle…",
+      "sourcePreview": "**Restart fresh**, while the application runs, except on Deploy, which stops it and starts it again …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:38:33Z"
+      "updatedAt": "2026-12-23T00:26:19Z"
     },
     "b0016-text-01": {
       "sourceHash": "ff8a4b37e7f42ca0e3c262dbe17c7e7dbc619d86101d5d9a631ce38013649657",
@@ -679,16 +679,16 @@
       "updatedAt": "2026-12-21T21:38:33Z"
     },
     "b0056-text-01": {
-      "sourceHash": "8d684451424e59c91fc919817a8bbbe323b34e2667dfae05fb2e9bd6c93fd32c",
-      "targetHash": "d692c899b31bcd2e976d92cb16747864dc8426ffdbd5579c85c6da889526886d",
-      "machineHash": "d692c899b31bcd2e976d92cb16747864dc8426ffdbd5579c85c6da889526886d",
-      "machineText": "O menu de um grupo permite fazê-lo flutuar, maximizá-lo (Ctrl+Shift+Enter, ⌘⇧Enter no macOS), defini-lo como **Ocultar automaticamente**, para que seja recolhido em uma faixa até você precisar dele, ou abri-lo em uma janela própria. Escape recolhe uma faixa aberta e sai de um grupo maximizado.",
+      "sourceHash": "a9ba5bb0d30b2fe9b065c4fb4b66d7bd23b2d2b39f9dfb4a3b9809a73e086405",
+      "targetHash": "ac6e55cc3b996dad5baf89722a39b6b05de9b248f9c2eba6757c5a20eb72e80b",
+      "machineHash": "ac6e55cc3b996dad5baf89722a39b6b05de9b248f9c2eba6757c5a20eb72e80b",
+      "machineText": "O menu de um grupo permite torná-lo flutuante, maximizá-lo (Ctrl+Shift+Enter; ⌘⇧Enter no macOS) ou defini-lo como **Ocultar automaticamente**, para que ele se recolha em uma faixa até ser necessário. A tecla Escape oculta uma faixa expandida e sai de um grupo maximizado.",
       "status": "machine-translated",
       "sourcePreview": "A group's menu can float it, maximise it (Ctrl+Shift+Enter, ⌘⇧Enter on macOS), set it to **Auto-hide…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:38:33Z"
+      "updatedAt": "2026-12-23T00:26:19Z"
     },
     "b0057-text-01": {
       "sourceHash": "40178022822e9d223e4368f525380688f9b885da759e534b7d0e3b7aba9d3104",

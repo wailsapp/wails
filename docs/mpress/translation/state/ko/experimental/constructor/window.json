@@ -175,28 +175,28 @@
       "updatedAt": "2026-12-21T21:41:01Z"
     },
     "b0014-text-01": {
-      "sourceHash": "0356433435ef134b234bd98b53c2e6026579846e6647eddbfbfb6f199fba08b0",
-      "targetHash": "4e05cd18dc7a43cae4003688e938d00d7814d2338475590f0cf45eb7105f5778",
-      "machineHash": "4e05cd18dc7a43cae4003688e938d00d7814d2338475590f0cf45eb7105f5778",
-      "machineText": "아무것도 실행되지 않을 때 표시되는 **Debug**.",
+      "sourceHash": "c107b6779de2be7c1e28e312b8a6c9aedbe79aa67e057527253df8707d9269e7",
+      "targetHash": "b0e45742e76251536cc5df0925c38bb5000547ccec977ae09226c8eedca40369",
+      "machineHash": "b0e45742e76251536cc5df0925c38bb5000547ccec977ae09226c8eedca40369",
+      "machineText": "Deploy를 제외하고 아무것도 실행 중이지 않을 때 표시되는 **디버그**.",
       "status": "machine-translated",
-      "sourcePreview": "**Debug**, while nothing runs.",
+      "sourcePreview": "**Debug**, while nothing runs, except on Deploy.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:41:01Z"
+      "updatedAt": "2026-12-23T00:32:01Z"
     },
     "b0015-text-01": {
-      "sourceHash": "e563cca692ec45560e2b3602b987f0697f2ee7c2c76ee62f8ac3f629d4fb4a03",
-      "targetHash": "10fc63cca5cbcfaa6c919383977a09f0fab5ef1cc26b6cf1dc2835a232838235",
-      "machineHash": "10fc63cca5cbcfaa6c919383977a09f0fab5ef1cc26b6cf1dc2835a232838235",
-      "machineText": "애플리케이션이 실행되는 동안 표시되는 **Restart fresh**. 애플리케이션을 중지하고 상태를 지운 뒤 다시 시작합니다.",
+      "sourceHash": "dc2c40d469242dee5051c404e5386a8bf976e628ecf0aba28a42a3d755a24635",
+      "targetHash": "91721c1f20f60e6677f3deddcaeb6b9b899cd36bd25cf01ecdb8d750aa29fc1a",
+      "machineHash": "91721c1f20f60e6677f3deddcaeb6b9b899cd36bd25cf01ecdb8d750aa29fc1a",
+      "machineText": "Deploy를 제외하고 애플리케이션이 실행 중일 때 표시되는 **새로 다시 시작**. 애플리케이션을 중지한 다음 상태를 지우고 다시 시작합니다.",
       "status": "machine-translated",
-      "sourcePreview": "**Restart fresh**, while the application runs, which stops it and starts it again with its state cle…",
+      "sourcePreview": "**Restart fresh**, while the application runs, except on Deploy, which stops it and starts it again …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:41:01Z"
+      "updatedAt": "2026-12-23T00:32:01Z"
     },
     "b0016-text-01": {
       "sourceHash": "ff8a4b37e7f42ca0e3c262dbe17c7e7dbc619d86101d5d9a631ce38013649657",
@@ -679,16 +679,16 @@
       "updatedAt": "2026-12-21T21:41:01Z"
     },
     "b0056-text-01": {
-      "sourceHash": "8d684451424e59c91fc919817a8bbbe323b34e2667dfae05fb2e9bd6c93fd32c",
-      "targetHash": "2fe315010d888798ae3bea62c3a6feaf39d240b0291e73a7ef530d7c9e5b534a",
-      "machineHash": "2fe315010d888798ae3bea62c3a6feaf39d240b0291e73a7ef530d7c9e5b534a",
-      "machineText": "그룹 메뉴에서 그룹을 플로팅하거나 최대화(Ctrl+Shift+Enter, macOS에서는 ⌘⇧Enter)할 수 있습니다. 또한 필요할 때까지 스트립으로 접어 두는 **Auto-hide**를 설정하거나 별도의 창에서 열 수 있습니다. Escape를 누르면 펼쳐진 스트립이 닫히고 최대화된 그룹에서 나갑니다.",
+      "sourceHash": "a9ba5bb0d30b2fe9b065c4fb4b66d7bd23b2d2b39f9dfb4a3b9809a73e086405",
+      "targetHash": "a8fcfd2721834625b8f5ab7e844ac948ef720cad5dfab96c13a24834ed4b1681",
+      "machineHash": "a8fcfd2721834625b8f5ab7e844ac948ef720cad5dfab96c13a24834ed4b1681",
+      "machineText": "그룹 메뉴에서는 그룹을 플로팅하거나 최대화할 수 있으며(Ctrl+Shift+Enter, macOS에서는 ⌘⇧Enter), **자동 숨기기**로 설정해 필요할 때까지 스트립으로 접어 둘 수 있습니다. Escape를 누르면 펼쳐진 스트립을 숨기고 최대화된 그룹에서 나갑니다.",
       "status": "machine-translated",
       "sourcePreview": "A group's menu can float it, maximise it (Ctrl+Shift+Enter, ⌘⇧Enter on macOS), set it to **Auto-hide…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:41:01Z"
+      "updatedAt": "2026-12-23T00:32:01Z"
     },
     "b0057-text-01": {
       "sourceHash": "40178022822e9d223e4368f525380688f9b885da759e534b7d0e3b7aba9d3104",

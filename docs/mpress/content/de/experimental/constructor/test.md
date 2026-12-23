@@ -57,6 +57,9 @@ Wenn du bei angehaltener Ausführung speicherst, muss die Anwendung weiterlaufen
 
 ## Eine Größe ausprobieren
 
-Die Fenstergröße der Anwendung wird unter „Design“ festgelegt. Wähle das Fenster aus und lege im Inspektor eine **Ansichtsbereich-Voreinstellung** fest – von „Kompakter Desktop · 800 × 600“ über „Smartphone · 390 × 844“ bis „Tablet · 820 × 1180“ – oder gib eine Breite und Höhe ein. **Ausrichtung drehen** vertauscht die beiden Werte. Fenstergrößen werden in logischen Pixeln angegeben.
+Die Fenstergröße der Anwendung wird in Design festgelegt. Öffnen Sie im Inspector die Registerkarte **Projekt** und
+wählen Sie eine **Viewport-Voreinstellung** aus – von „Kompakter Desktop · 800 × 600“ über „Smartphone · 390 × 844“ bis
+„Tablet · 820 × 1180“ – oder geben Sie Breite und Höhe ein. **Ausrichtung drehen** vertauscht die beiden Werte.
+Fenstergrößen werden in logischen Pixeln angegeben.
 
 Als Nächstes: [Erstellen, paketieren und signieren](/experimental/constructor/deploy/).

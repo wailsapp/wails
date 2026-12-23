@@ -83,7 +83,8 @@ func main() {
 
 ### 透明視窗
 
-透明視窗使用`BackgroundType: application.BackgroundTypeTranslucent`或`Transparent`；在 macOS 上使用`Mac.Backdrop`，可呈現 Liquid Glass；在 Windows 上則使用`Windows.BackdropType`，可呈現 Mica 和 Acrylic。頁面會停止繪製，讓背板顯現，而小工具和文字仍照常繪製在其上。這就是佈景主題的`Background`：除非你的佈景主題本身為它設定了一定程度的透明度，否則它會被清除；若有設定，則會為背板著色。應保持不透明的部分（例如內容區域）請使用`fluidui.ColorCard`繪製。
+在 Windows 和 Linux 上，透視視窗使用`BackgroundType:
+application.BackgroundTypeTranslucent`或`Transparent`；在 Windows 上，`Windows.BackdropType`可選擇 Mica 或 Acrylic。在 macOS 上，`BackgroundType`並非關鍵；讓視窗透視的是`Mac.Backdrop`，其可設為 Liquid Glass。頁面會停止繪製，因此背景可透顯出來，而小工具和文字仍會照常繪製於其上。這就是佈景主題的`Background`：除非佈景主題本身為其提供一定的透明度，否則會被清除；若有透明度，便會為背景染色。應保持不透明的部分（例如內容區域），請使用`fluidui.ColorCard`繪製。
 
 ### 側邊欄
 

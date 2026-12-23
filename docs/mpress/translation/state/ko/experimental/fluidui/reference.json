@@ -211,16 +211,16 @@
       "updatedAt": "2026-12-22T11:27:37Z"
     },
     "b0011-cell-01": {
-      "sourceHash": "d826f36206ee6e6b439883b669824db7eb0026a8db5dd9a3d4d04f3f0169afc9",
-      "targetHash": "58f8b02167ee4f0b8a854dc7fe2772791fda218b8de647d0d32c62404f9d264e",
-      "machineHash": "58f8b02167ee4f0b8a854dc7fe2772791fda218b8de647d0d32c62404f9d264e",
-      "machineText": "복사하여 사용할 수 있도록 Go로 구현된 [모든 컴포넌트](/experimental/fluidui/components/)를 실제로 실행해 볼 수 있는 컴포넌트 갤러리를 만듭니다.",
+      "sourceHash": "07ecae520facac62060d7200206ccbdb815db4b5e6b1d8766b22710dce975189",
+      "targetHash": "29363819cdd08920b33f547a43835bc10727555681d785760891f8a6d6c264b6",
+      "machineHash": "29363819cdd08920b33f547a43835bc10727555681d785760891f8a6d6c264b6",
+      "machineText": "컴포넌트 갤러리를 만듭니다. Go에서 복사해 사용할 수 있는 [컴포넌트 갤러리](/experimental/fluidui/components/)를 실시간으로 확인할 수 있습니다.",
       "status": "machine-translated",
-      "sourcePreview": "Create the component gallery: [every component](/experimental/fluidui/components/), live, in Go you …",
+      "sourcePreview": "Create the component gallery: [a gallery of components](/experimental/fluidui/components/), live, in…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:27:37Z"
+      "updatedAt": "2026-12-23T00:32:26Z"
     },
     "b0012-cell-01": {
       "sourceHash": "3bd2e13ec20082dc4f25beaa5adaa678cf9a401d716ada169e769d5f5c8f5ced",

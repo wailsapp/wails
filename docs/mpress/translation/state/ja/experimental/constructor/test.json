@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T21:38:12Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "e1700b743ca6733c952923d9d7fa9f56dfebcb241014c8c4fdf51b53a3d7f6e0",
-      "machineHash": "e1700b743ca6733c952923d9d7fa9f56dfebcb241014c8c4fdf51b53a3d7f6e0",
-      "machineText": "アプリケーションのウィンドウサイズは Design で設定します。ウィンドウを選択し、Inspector で「Compact desktop · 800 × 600」から「Phone · 390 × 844」「Tablet · 820 × 1180」までの **Viewport preset** を選ぶか、幅と高さを入力します。**Rotate orientation** を使用すると、幅と高さが入れ替わります。ウィンドウサイズの単位は論理ピクセルです。",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "0753b4cdfd3bc86635fc761713150bda69f56156e0dd59add5bd9f54d3ecae03",
+      "machineHash": "0753b4cdfd3bc86635fc761713150bda69f56156e0dd59add5bd9f54d3ecae03",
+      "machineText": "アプリケーションのウィンドウサイズは Design で設定します。Inspector の **プロジェクト** タブを開き、\"Compact desktop · 800 × 600\"、\"Phone · 390 × 844\"、\"Tablet · 820 × 1180\" のいずれかの **ビューポートプリセット** を選択するか、幅と高さを入力します。**画面の向きを回転**すると、幅と高さが入れ替わります。\nウィンドウサイズの単位は論理ピクセルです。",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:38:12Z"
+      "updatedAt": "2026-12-23T00:30:10Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

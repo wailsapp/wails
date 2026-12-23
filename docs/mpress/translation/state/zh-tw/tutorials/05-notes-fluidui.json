@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T22:36:39Z"
     },
     "b0004-text-01": {
-      "sourceHash": "2604fc44eb9d028966ef529f0769003002c819834ad39e07aa2e255177e6e4bf",
-      "targetHash": "7d3c7a703e491dde04e5bfe16daef8090c560a5d3481edd16e296771fc15e6c0",
-      "machineHash": "7d3c7a703e491dde04e5bfe16daef8090c560a5d3481edd16e296771fc15e6c0",
-      "machineText": "若要一步完成應用程式，請參閱[撰寫筆記應用程式](/experimental/fluidui/notes-app/)。若要在不撰寫 Go 程式碼的情況下建立應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。",
+      "sourceHash": "87550b22c73fab564e3e7d62f8c6b96373233e300dc30cad8d89a530de4ce02a",
+      "targetHash": "f03234b5bcb7e6393e224743cf596b61b49d76e6554c44eb39d97d2930309023",
+      "machineHash": "f03234b5bcb7e6393e224743cf596b61b49d76e6554c44eb39d97d2930309023",
+      "machineText": "如需一步完成、將資料儲存到 JSON 檔案的類似應用程式，請參閱[清單、表單與資料](/experimental/fluidui/notes-app/)。如需在不撰寫 Go 程式碼的情況下建立應用程式，請參閱[從資料檔案建立筆記應用程式](/experimental/constructor/notes-app/)。",
       "status": "machine-translated",
-      "sourcePreview": "For the finished app in one step, see [Write a notes app](/experimental/fluidui/notes-app/). To make…",
+      "sourcePreview": "For a similar app in one step, which saves to a JSON file, see [Lists, forms and data](/experimental…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:02:34Z"
+      "updatedAt": "2026-12-23T00:37:01Z"
     },
     "b0005-heading-01": {
       "sourceHash": "24b33c20c5e1fdcc8bf60a465a0f3b0980f8e90ed2675d4443a111cf4ad69627",
@@ -463,16 +463,16 @@
       "updatedAt": "2026-12-21T22:36:39Z"
     },
     "b0035-text-01": {
-      "sourceHash": "77a7cf734b1182448eacab273a192fcf56698e59960727a35c308f668b0a6a80",
-      "targetHash": "4f875bdcaae38c969b3f9d7024358a1a38c9c37f2b0b30d8f44a6bba4f2cbc33",
-      "machineHash": "4f875bdcaae38c969b3f9d7024358a1a38c9c37f2b0b30d8f44a6bba4f2cbc33",
-      "machineText": "從`main`開始，因為每個 Wails 應用程式都相同。`application.New`會建立應用程式；凡是不屬於視窗內容的項目都由它掌管，包括名稱、選單、對話方塊、服務和事件。視窗來自`app.Window`，而`NewFluidUIWindow`會要求建立一個具有標題及尺寸的視窗。`app.Run`會啟動應用程式，並在應用程式結束時返回。在 macOS 上，除非應用程式明確要求不要如此，否則關閉最後一個視窗後仍會繼續執行；`Mac`這一行便提出該要求。Windows 和 Linux 上則會自行結束。",
+      "sourceHash": "d44ac6c6bd737ad5ac62f99bbdcc65773411d020ba132d07cdd8135b2f06cb18",
+      "targetHash": "2a95606d954ddcbc8b3145cce44e819d832f82c4ddcdca07c5d86b8cd61c6476",
+      "machineHash": "2a95606d954ddcbc8b3145cce44e819d832f82c4ddcdca07c5d86b8cd61c6476",
+      "machineText": "請從`main`開始，因為每個 Wails 應用程式都採用相同的方式。`application.New`會建立應用程式；應用程式擁有視窗內容以外的一切，包括名稱、選單、對話方塊、服務與事件。視窗由`app.Window`建立，而`NewFluidUIWindow`會要求建立一個具有標題與尺寸的視窗。`app.Run`會啟動應用程式，並持續執行直到應用程式結束；在 macOS 上，它不會傳回。在 macOS 上，除非應用程式另有要求，否則關閉最後一個視窗後仍會繼續執行，而`Mac`這一行就是提出該要求。Windows 與 Linux 則會自行結束。",
       "status": "machine-translated",
       "sourcePreview": "Start at `main`, because it is the same in every Wails application. `application.New` makes the appl…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:36:39Z"
+      "updatedAt": "2026-12-23T00:37:01Z"
     },
     "b0036-text-01": {
       "sourceHash": "e70f5f5d5ac4c09643fc3af8cf29c8ac3badfd71aa96f20804d79c433a40a840",

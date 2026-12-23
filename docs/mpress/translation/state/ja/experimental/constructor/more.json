@@ -271,16 +271,16 @@
       "updatedAt": "2026-12-21T21:34:38Z"
     },
     "b0020-text-01": {
-      "sourceHash": "98c2cae370a63cb124f06f1fe3b7936c74d8d16c18e89feeb1b67139b663c1aa",
-      "targetHash": "4a036265d57de2950eb6bc049ced0abc7e429008bdfbd539e1ebd2179f4db7e2",
-      "machineHash": "4a036265d57de2950eb6bc049ced0abc7e429008bdfbd539e1ebd2179f4db7e2",
-      "machineText": "いずれかが完了すると、Console に**Open built app**が表示され、ビルドしたアプリケーションを実行できます。ステータス行には、\n実行対象のファイルが示されます。Package の実行後は、Linux では AppImage、macOS では`.app`、Windows では`.exe`です。\nこれは利用者のコピーと同じように、Constructor のソフトウェアレンダリング設定を使用せずに実行されるため、GPU のないマシンでは\nアプリケーション固有のダイアログが表示されます。**Reveal**を選ぶと、ファイルマネージャーでそのファイルが選択されます。\nPackage では、生成されたすべてのファイルも一覧表示され、各ファイルに**Open**と**Reveal**があります。\n`.deb`または`.rpm`で Open を選ぶと、その形式をインストールするプログラムに渡されます。Run がビルドしたものは\n`.wails/`に残り、一覧には表示されません。同時に実行できるコマンドは 1 つだけなので、アプリケーションの実行中に\nBuild または Package を選ぶと、先にアプリケーションを停止するよう求められます。",
+      "sourceHash": "a1cbf88615d3d42fba727acb1891acf4aa53632b63fc60a148f7749d7a20f9ad",
+      "targetHash": "e5ea40edab14dfedae4b93de4aeb89db48a8fa42346a4b20152e1732b4988658",
+      "machineHash": "e5ea40edab14dfedae4b93de4aeb89db48a8fa42346a4b20152e1732b4988658",
+      "machineText": "処理が完了すると、Console に **ビルドしたアプリを開く** が表示され、実行できます。ステータス行には対象のファイルも表示されます。Package の実行後は、Linux では AppImage、macOS では `.app`、Windows では `.exe` です。このセッションでソフトウェアレンダリングを使用している場合、その設定はアプリケーションにも適用されるため、GPU がないことがすでに判明しているコンピューターでは再確認されません。それ以外の場合は、顧客の環境にあるアプリケーションと同じように実行されます。**表示** を選択すると、ファイルマネージャー内でそのファイルが選択されます。Package では生成されたすべてのファイルも一覧表示され、それぞれに **開く** と **表示** が用意されています。`.deb` または `.rpm` で「開く」を選択すると、その形式をインストールするアプリケーションに渡されます。Run でビルドしたものは一覧には表示されず、`.wails/` に保存されます。同時に実行できるコマンドは1つだけなので、アプリケーションの実行中に Build または Package を選択すると、先にアプリケーションを停止するよう促されます。",
       "status": "machine-translated",
       "sourcePreview": "When one finishes, the Console offers **Open built app** to run it, and the status line says which f…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:34:38Z"
+      "updatedAt": "2026-12-23T00:29:50Z"
     },
     "b0021-text-01": {
       "sourceHash": "4a258cab3c2227a388948299ea2b93b1d2944290a5a1dac145b3730469b0fff5",

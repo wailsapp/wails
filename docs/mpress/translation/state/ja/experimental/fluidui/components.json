@@ -139,16 +139,16 @@
       "updatedAt": "2026-12-21T21:46:02Z"
     },
     "b0001-text-01": {
-      "sourceHash": "0e7dbd55ccb9d201c7739af5b81eefe9379718ca1982c4e2fdd60f5e1fa57f68",
-      "targetHash": "c2b17a781baaf6c58c1a7b07662e6efadf739ae3ebc78f492a50bf2fdded52a0",
-      "machineHash": "c2b17a781baaf6c58c1a7b07662e6efadf739ae3ebc78f492a50bf2fdded52a0",
-      "machineText": "すべてのコンポーネントが動作する状態で含まれているテンプレートが用意されています。このテンプレートからプロジェクトを作成します。",
+      "sourceHash": "d2cc49307d45219045a8ed6361c21cd5e878804f5e1c7b930d2279fc7c0f2187",
+      "targetHash": "ecc1b028916578991f682e2514b82d7849923afe7d886df80b717cf32ab5da8f",
+      "machineHash": "ecc1b028916578991f682e2514b82d7849923afe7d886df80b717cf32ab5da8f",
+      "machineText": "1 つのテンプレートで、実際に動作する多数のコンポーネントを確認できます。このテンプレートからプロジェクトを作成します。",
       "status": "machine-translated",
-      "sourcePreview": "One template has every component in it, each one working. Make a project from it:",
+      "sourcePreview": "One template shows many of the components, each one working. Make a project from it:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:02Z"
+      "updatedAt": "2026-12-23T00:30:19Z"
     },
     "b0002-heading-01": {
       "sourceHash": "36462eaae34ce6b70f9e6bad0ed522167162ba0d72702435d72dd33b57cf5a11",
@@ -295,16 +295,16 @@
       "updatedAt": "2026-12-21T21:46:02Z"
     },
     "b0014-text-01": {
-      "sourceHash": "e6e7e858e4f90b2efdc01682f93316b4041f24e5cc78bbea0c1ff4fe819a635f",
-      "targetHash": "e57adf420931a29a16e3f884583051ff25bc565dee356d3d68ec2c78f78b76f1",
-      "machineHash": "e57adf420931a29a16e3f884583051ff25bc565dee356d3d68ec2c78f78b76f1",
-      "machineText": "ヘッダーのスイッチでライトとダークを切り替えられます。このスイッチを操作するまでは、ウィンドウはデスクトップの設定に従います。",
+      "sourceHash": "be9395f9287695f53f2fecd9271b95190f43f0d2baa436537175289fb73e3ad0",
+      "targetHash": "138243449eadff50f310bfb3ac589ed4805432671fad1b4498e828a4a519ed26",
+      "machineHash": "138243449eadff50f310bfb3ac589ed4805432671fad1b4498e828a4a519ed26",
+      "machineText": "ヘッダーのスイッチでライトモードとダークモードを切り替えられ、ウィンドウはデスクトップの設定に従います。スイッチを操作した後は、デスクトップの設定が次に変更されるまで、選択したモードが維持されます。",
       "status": "machine-translated",
       "sourcePreview": "The switch in the header changes between light and dark, and the window follows your desktop's choic…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:02Z"
+      "updatedAt": "2026-12-23T00:30:19Z"
     },
     "b0015-heading-01": {
       "sourceHash": "49e48fafe4019ce21e8062515663c343cb6170a3f47ef684c27f78beeede1581",
@@ -331,16 +331,16 @@
       "updatedAt": "2026-12-21T21:46:02Z"
     },
     "b0017-text-01": {
-      "sourceHash": "edf330b47194a24619e4e62fc2777f8d2c0b51065810fee933aad49e5e503c4c",
-      "targetHash": "9882eb5e4c7bfbff729acf32120f8d8276f741e9b9d1f4baa0415b8bb83208c5",
-      "machineHash": "9882eb5e4c7bfbff729acf32120f8d8276f741e9b9d1f4baa0415b8bb83208c5",
-      "machineText": "データ：並べ替え、フィルタリング、ページング、セル編集に対応したデータグリッド、1,200枚のカードを表示する仮想グリッド、ツリー、プロパティリスト、アウトライン。",
+      "sourceHash": "28a73ed57f9aa095ee0c3530a9fe445f2d2af2c9f346cce13284c0d158a41be9",
+      "targetHash": "72add86b788bf2ba68c5a713dd21b93317285ad219d7dcc22f5016e10dff5857",
+      "machineHash": "72add86b788bf2ba68c5a713dd21b93317285ad219d7dcc22f5016e10dff5857",
+      "machineText": "データ：並べ替え、サイズ変更、順序変更、ページングに対応したデータグリッドと、セルを編集できるデータグリッド、1,200 枚のカードを表示する仮想グリッド、ツリー、プロパティリスト、アウトライン。",
       "status": "machine-translated",
-      "sourcePreview": "Data: a data grid with sorting, filtering, paging and cells you can edit, a virtual grid of 1,200 ca…",
+      "sourcePreview": "Data: data grids with sorting, resizing, reordering and paging, and one with cells you can edit, a v…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:02Z"
+      "updatedAt": "2026-12-23T00:30:19Z"
     },
     "b0018-text-01": {
       "sourceHash": "3400ff366454340f4b6166736b5d6e9913b21609151001aee068729a8c6ae720",
@@ -451,16 +451,16 @@
       "updatedAt": "2026-12-22T11:21:09Z"
     },
     "fm-description": {
-      "sourceHash": "7b2c4d56307a27b298665260f86eeeca14137c57f6967414ad4d6a0e622ea22b",
-      "targetHash": "865a65f3167f96eec3eadf5e5c08a42d8a92d3a955724d265c7f6a88565a80c9",
-      "machineHash": "865a65f3167f96eec3eadf5e5c08a42d8a92d3a955724d265c7f6a88565a80c9",
-      "machineText": "ボタン、チャート、地図、PDF ビューアーなど、動作するすべての FluidUI コンポーネントを含むプロジェクトを作成し、どのコンポーネントについても Go コードをコピーできます。",
+      "sourceHash": "27bba26769ae3558b788790b8d0bdaaad2bbd082b78616a1cbfe2a70a69f0c3e",
+      "targetHash": "f2b75fd068b91da36e387e9b97ccb9b8ba3b9f4dd5072a0c1890a12eccf4e996",
+      "machineHash": "f2b75fd068b91da36e387e9b97ccb9b8ba3b9f4dd5072a0c1890a12eccf4e996",
+      "machineText": "ボタン、チャート、地図、PDF ビューアーなどの FluidUI コンポーネントを実際に操作できるギャラリーを備えたプロジェクトを作成し、任意のコンポーネントの Go コードをコピーできます。",
       "status": "machine-translated",
-      "sourcePreview": "Make a project with every FluidUI component in it, live, including buttons, charts, a map and a PDF …",
+      "sourcePreview": "Make a project with a live gallery of FluidUI components, including buttons, charts, a map and a PDF…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:46:02Z"
+      "updatedAt": "2026-12-23T00:30:19Z"
     },
     "fm-title": {
       "sourceHash": "2ea6ab7820b65e5074c8cd3d86d5117dd30686654bf3ee2399cd0bed252a30e6",

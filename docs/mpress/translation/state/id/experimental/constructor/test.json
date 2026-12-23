@@ -487,16 +487,16 @@
       "updatedAt": "2026-12-21T21:36:24Z"
     },
     "b0040-text-01": {
-      "sourceHash": "a558dd229cf8c235173df1bc25ee157c75cbd980957290dff01b756346293c08",
-      "targetHash": "0ae98f1e87b0c9c92c6e6cfb9df6d806d59d943c31e480d0864dcbd88b28d180",
-      "machineHash": "0ae98f1e87b0c9c92c6e6cfb9df6d806d59d943c31e480d0864dcbd88b28d180",
-      "machineText": "Ukuran jendela aplikasi diatur dalam Desain. Pilih jendelanya, lalu di Inspektur pilih **Preset viewport**, mulai dari \"Desktop ringkas · 800 × 600\" hingga \"Ponsel · 390 × 844\" dan \"Tablet · 820 × 1180\", atau ketik lebar dan tinggi. **Putar orientasi** menukar keduanya. Ukuran jendela dinyatakan dalam piksel logis.",
+      "sourceHash": "d3a18e0cea89a794d3bd310c0db2f979bb785d8af035542be5799fdea1c21ce7",
+      "targetHash": "14b6d91f7b0f84b7889ecfe32799d9cfebea34af86a5880b6af6ab02ce98ed1a",
+      "machineHash": "14b6d91f7b0f84b7889ecfe32799d9cfebea34af86a5880b6af6ab02ce98ed1a",
+      "machineText": "Ukuran jendela aplikasi diatur di Design. Buka tab **Project** di Inspector, lalu pilih **Viewport preset**, mulai dari \"Compact desktop · 800 × 600\" hingga \"Phone · 390 × 844\" dan \"Tablet · 820 × 1180\", atau masukkan lebar dan tinggi. **Rotate orientation** akan menukar keduanya.\nUkuran jendela dinyatakan dalam piksel logis.",
       "status": "machine-translated",
-      "sourcePreview": "The application's window size is set in Design. Select the window and, in the Inspector, choose a **…",
+      "sourcePreview": "The application's window size is set in Design. Open the Inspector's **Project** tab and choose a **…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:36:24Z"
+      "updatedAt": "2026-12-23T00:37:30Z"
     },
     "b0041-text-01": {
       "sourceHash": "ec669c23bdc10ddb2906cf5f331c1d52e948d4d82403ad5b80b29528ec56aeda",

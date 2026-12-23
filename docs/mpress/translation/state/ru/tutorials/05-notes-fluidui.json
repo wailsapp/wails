@@ -91,16 +91,16 @@
       "updatedAt": "2026-12-21T22:33:20Z"
     },
     "b0004-text-01": {
-      "sourceHash": "2604fc44eb9d028966ef529f0769003002c819834ad39e07aa2e255177e6e4bf",
-      "targetHash": "e1cf57079a00393328d017644e0c5856aab893caac7d575529807b6f95938d89",
-      "machineHash": "e1cf57079a00393328d017644e0c5856aab893caac7d575529807b6f95938d89",
-      "machineText": "Чтобы создать готовое приложение за один шаг, см. [«Создание приложения для заметок»](/experimental/fluidui/notes-app/). Чтобы создать его без написания кода на Go, см. [«Приложение для заметок из файла данных»](/experimental/constructor/notes-app/).",
+      "sourceHash": "87550b22c73fab564e3e7d62f8c6b96373233e300dc30cad8d89a530de4ce02a",
+      "targetHash": "80eb24acb67650780e704ed33fc9fe1c8f61dd1bf282ec7d4537b1e6ac9de693",
+      "machineHash": "80eb24acb67650780e704ed33fc9fe1c8f61dd1bf282ec7d4537b1e6ac9de693",
+      "machineText": "Описание похожего приложения, создаваемого за один шаг и сохраняющего данные в файл JSON, см. в разделе [«Списки, формы и данные»](/experimental/fluidui/notes-app/). Чтобы создать такое приложение без написания кода на Go, см. раздел [«Приложение для заметок из файла данных»](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
-      "sourcePreview": "For the finished app in one step, see [Write a notes app](/experimental/fluidui/notes-app/). To make…",
+      "sourcePreview": "For a similar app in one step, which saves to a JSON file, see [Lists, forms and data](/experimental…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T09:02:36Z"
+      "updatedAt": "2026-12-23T00:29:37Z"
     },
     "b0005-heading-01": {
       "sourceHash": "24b33c20c5e1fdcc8bf60a465a0f3b0980f8e90ed2675d4443a111cf4ad69627",
@@ -463,16 +463,16 @@
       "updatedAt": "2026-12-21T22:33:20Z"
     },
     "b0035-text-01": {
-      "sourceHash": "77a7cf734b1182448eacab273a192fcf56698e59960727a35c308f668b0a6a80",
-      "targetHash": "f291d63720e4dd9de2322565dcd45ca4fd72256e5b50a61ad96994e43c3c1770",
-      "machineHash": "f291d63720e4dd9de2322565dcd45ca4fd72256e5b50a61ad96994e43c3c1770",
-      "machineText": "Начните с `main`, поскольку эта часть одинакова во всех приложениях Wails. `application.New` создаёт приложение, которому принадлежит всё, что не относится к содержимому окна: имя, меню, диалоговые окна, службы и события. Окна создаются через `app.Window`, а `NewFluidUIWindow` запрашивает одно окно с заданными заголовком и размером. `app.Run` запускает приложение и возвращает управление после его завершения. В macOS приложение продолжает работать после закрытия последнего окна, если явно не указано обратное; строка `Mac` задаёт такое поведение. В Windows и Linux приложение завершается автоматически.",
+      "sourceHash": "d44ac6c6bd737ad5ac62f99bbdcc65773411d020ba132d07cdd8135b2f06cb18",
+      "targetHash": "4bda4c4c143c790d4312060dc1665cf7b1bde5753eea91ca1af3bbd885b2606e",
+      "machineHash": "4bda4c4c143c790d4312060dc1665cf7b1bde5753eea91ca1af3bbd885b2606e",
+      "machineText": "Начните с `main`, поскольку эта часть одинакова во всех приложениях Wails. `application.New` создаёт приложение, которому принадлежит всё, что не относится к содержимому окна: имя приложения, меню, диалоговые окна, сервисы и события. Окна создаются с помощью `app.Window`, а `NewFluidUIWindow` запрашивает создание одного окна с заданными заголовком и размером. `app.Run` запускает приложение, которое работает до завершения; в macOS этот вызов не возвращает управление. В macOS приложение продолжает работать после закрытия последнего окна, если не указано обратное; строка `Mac` как раз указывает завершить работу. В Windows и Linux приложение завершается автоматически.",
       "status": "machine-translated",
       "sourcePreview": "Start at `main`, because it is the same in every Wails application. `application.New` makes the appl…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T22:33:20Z"
+      "updatedAt": "2026-12-23T00:29:37Z"
     },
     "b0036-text-01": {
       "sourceHash": "e70f5f5d5ac4c09643fc3af8cf29c8ac3badfd71aa96f20804d79c433a40a840",

@@ -1207,16 +1207,16 @@
       "updatedAt": "2026-12-21T21:39:43Z"
     },
     "b0104-text-01": {
-      "sourceHash": "27938a9b32c123b1e77b98890e1d9d14f62a676b9aa260ef07a38f08a0319ac7",
-      "targetHash": "b00fb9f3d813d8207f156e6deb238ca493041f4f9fc0b536326de17286f4488a",
-      "machineHash": "b00fb9f3d813d8207f156e6deb238ca493041f4f9fc0b536326de17286f4488a",
-      "machineText": "Constructor hanya mendengarkan di komputer ini dan hanya selama wizard atau komponen terbuka. Constructor hanya menyediakan alat komponen. Agen tidak memperoleh akses ke mouse, papan ketik, atau tombol tutup Anda.",
+      "sourceHash": "f3eacf6e601ddde4baa1a0fcc8e43fdf4af74b82ea75407d3e2cf4d0286b4ae6",
+      "targetHash": "ad0a3af56c28431e642c5dd5d11967aaf19a44d8d857861a8dc68dcea98960c1",
+      "machineHash": "ad0a3af56c28431e642c5dd5d11967aaf19a44d8d857861a8dc68dcea98960c1",
+      "machineText": "Constructor hanya mendengarkan koneksi di komputer ini, dan hanya saat wizard atau komponen terbuka. Constructor menyediakan alat komponen dan dua alat tutorial, tetapi tidak menyediakan alat untuk mengendalikan jendela. Agen tidak mendapatkan akses ke tetikus, papan ketik, atau tombol tutup Anda.",
       "status": "machine-translated",
       "sourcePreview": "Constructor listens only on this computer, and only while the wizard or the component is open. It of…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:39:43Z"
+      "updatedAt": "2026-12-23T00:38:12Z"
     },
     "b0105-heading-01": {
       "sourceHash": "1a766f8f96efa4185fafbc67f9f582b292238974c64d2ffc599ee5a8f8012988",
@@ -1291,16 +1291,16 @@
       "updatedAt": "2026-12-21T21:39:43Z"
     },
     "b0111-text-01": {
-      "sourceHash": "0c9110cfbdec493b99d145cd8ddf48b83bfbe4979d8a66d95335dc0df3f9cb7b",
-      "targetHash": "ea4a687fa4f6b11e382889d3f3834c1b6e86c8ff2e9df9dfd7d7f5228dd369f7",
-      "machineHash": "ea4a687fa4f6b11e382889d3f3834c1b6e86c8ff2e9df9dfd7d7f5228dd369f7",
-      "machineText": "Semua alat dari dua server pertama tercantum dalam [Tangkapan layar dan agen AI](/experimental/fluidui/agents/), sedangkan alat view tercantum dalam [Bekerja dengan agen AI](/experimental/constructor/agents/).",
+      "sourceHash": "83df6fd369c31990506e986b66647ca7239757e3dbc9ef80d8f7c2b06bfdb775",
+      "targetHash": "031922854b51b0ec2173113e191cd390add40cd7697217a942664e9a35f82339",
+      "machineHash": "031922854b51b0ec2173113e191cd390add40cd7697217a942664e9a35f82339",
+      "machineText": "Alat aplikasi yang sedang berjalan tercantum di\n[Tangkapan layar dan agen AI](/experimental/fluidui/agents/), serta setiap alat `wails3 mcp` di\n[Bekerja dengan agen AI](/experimental/constructor/agents/).",
       "status": "machine-translated",
-      "sourcePreview": "Every tool of the first two servers is listed in [Screenshots and AI agents](/experimental/fluidui/a…",
+      "sourcePreview": "The running application's tools are listed in [Screenshots and AI agents](/experimental/fluidui/agen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:39:43Z"
+      "updatedAt": "2026-12-23T00:38:12Z"
     },
     "b0112-text-01": {
       "sourceHash": "dbafc229df687190f3332f7df135180dcaaca153fa1ef16864705ee82df18a71",

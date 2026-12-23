@@ -43,16 +43,16 @@
       "updatedAt": "2026-12-22T11:26:27Z"
     },
     "b0002-text-01": {
-      "sourceHash": "a23153393000ebd9925c77853399f128221535439560b60bb6d533776fe46481",
-      "targetHash": "588050dc5c7e0a1d4726720fd7f05b65be443d9d2303d25810c4f5fe395f81ae",
-      "machineHash": "588050dc5c7e0a1d4726720fd7f05b65be443d9d2303d25810c4f5fe395f81ae",
-      "machineText": "Ele pressupõe a leitura de [Estado e vinculação](/experimental/fluidui/state/) e [Eventos e ações](/experimental/fluidui/events/). Se preferir criar o mesmo aplicativo passo a passo, siga o tutorial [Notas em Go com FluidUI](/tutorials/05-notes-fluidui/). Para criar um aplicativo de notas sem escrever Go, consulte [Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).",
+      "sourceHash": "2ed9bce0c78889c30b8557b371203aa61dd62fbb967409feac3498022f852aa0",
+      "targetHash": "8cc34ad1a7feb79eccebbe30dff12828812117b58843fabb4f5384f07dd70cc1",
+      "machineHash": "8cc34ad1a7feb79eccebbe30dff12828812117b58843fabb4f5384f07dd70cc1",
+      "machineText": "Pressupõe-se que você já conheça [Estado e vinculação](/experimental/fluidui/state/) e\n[Eventos e ações](/experimental/fluidui/events/). Se preferir criar um aplicativo semelhante passo a passo, com armazenamento SQLite, siga o tutorial [Notas em Go com FluidUI](/tutorials/05-notes-fluidui/).\nPara criar um aplicativo de notas sem escrever código Go, consulte\n[Um aplicativo de notas a partir de um arquivo de dados](/experimental/constructor/notes-app/).",
       "status": "machine-translated",
       "sourcePreview": "It assumes [State and binding](/experimental/fluidui/state/) and [Events and actions](/experimental/…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-22T11:26:27Z"
+      "updatedAt": "2026-12-23T00:27:34Z"
     },
     "b0003-heading-01": {
       "sourceHash": "53bdfa3bba532ccd7cd475c06c9b71d82832a527973c7e296483d11fc10c8837",

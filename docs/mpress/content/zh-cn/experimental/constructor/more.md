@@ -83,6 +83,6 @@ Deploy 面板底部的 Build 和 Package 分别是`wails3 build`和`wails3 packa
 
 @image{light="/assets/constructor/deploy-light.webp" dark="/assets/constructor/deploy-dark.webp" alt="Deploy 页面：Package 的产物、面板底部的 Build 和 Package，以及 Pipeline" expand}
 
-任一命令完成后，Console 会提供**Open built app**以运行构建结果，状态行则会显示对应的文件：执行 Package 后，在 Linux 上是 AppImage，在 macOS 上是`.app`，在 Windows 上是`.exe`。它的运行方式与客户获得的副本相同，不采用 Constructor 的软件渲染设置，因此在没有 GPU 的计算机上，你会看到应用程序自己的对话框。**Reveal**会在文件管理器中选中该文件。Package 还会列出它创建的所有内容，并为每一项提供**Open**和**Reveal**。对`.deb`或`.rpm`执行 Open，会将其交给相应的安装程序处理。Run 的构建产物保留在`.wails/`中，不会出现在列表里。一次只能运行一条命令，因此当应用程序正在运行时，Build 和 Package 会先询问是否停止它。
+任务完成后，控制台会提供**打开已构建的应用**以运行它，状态行则会显示具体文件：执行 Package 后，Linux 上为 AppImage，macOS 上为`.app`，Windows 上为`.exe`。如果本次会话使用软件渲染，应用也会沿用该设置，因此已知没有 GPU 的计算机不会再次询问。否则，应用会像客户的副本一样运行。**在文件夹中显示**会在文件管理器中选中该文件。Package 还会列出它生成的所有文件，并为每个文件提供**打开**和**在文件夹中显示**。对`.deb`或`.rpm`执行“打开”时，会将其交给相应的安装程序处理。Run 构建的内容保存在`.wails/`中，不会出现在该列表里。一次只能运行一条命令，因此应用运行期间，Build 和 Package 会先提示停止它。
 
 下一步：[Constructor 命令](/experimental/constructor/commands/)。

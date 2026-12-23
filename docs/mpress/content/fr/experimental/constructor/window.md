@@ -24,8 +24,8 @@ La barre supérieure sert de barre de titre à la fenêtre : faites glisser n�
 - **Le sélecteur de fenêtre**, à côté de la marque, lorsque le projet comporte plusieurs fenêtres.
 - **À droite**, de gauche à droite :
   - **Exécuter**, qui devient **Arrêter** pendant l’exécution de l’application.
-  - **Déboguer**, lorsqu’aucune exécution n’est en cours.
-  - **Redémarrer à neuf**, pendant l’exécution de l’application : arrête celle-ci, efface son état, puis la redémarre.
+  - **Déboguer**, tant que rien n’est en cours d’exécution, sauf dans Déployer.
+  - **Redémarrer à neuf**, pendant l’exécution de l’application, sauf dans Déployer, où cette action l’arrête, efface son état, puis la redémarre.
   - Dans Test, **Afficher l’application** place au premier plan la fenêtre de l’application en cours d’exécution.
   - **Tout enregistrer**, grisé lorsqu’il n’y a rien à enregistrer.
   - **Apparence** : Système, Clair ou Sombre.
@@ -64,7 +64,7 @@ Chaque étape conserve sa propre disposition, et un projet s’ouvre à l’éta
 
 - Faites glisser un onglet pour le déplacer vers un autre groupe, ou vers le bord d’un groupe pour le fractionner.
 - Le bouton **×** d’un onglet le ferme. Le bouton de liste des onglets du groupe, **Rouvrir un onglet…**, répertorie les onglets ouverts et permet de rétablir ceux qui ont été fermés.
-- Le menu d’un groupe permet de le rendre flottant, de l’agrandir (Ctrl+Shift+Enter, ⌘⇧Enter sous macOS), d’activer **Masquage automatique** pour le replier en une bande jusqu’à ce que vous en ayez besoin, ou de l’ouvrir dans sa propre fenêtre. La touche Escape masque une bande déployée et quitte un groupe agrandi.
+- Le menu d’un groupe permet de le rendre flottant, de l’agrandir au maximum (Ctrl+Shift+Enter, ⌘⇧Enter sous macOS) ou d’activer **Masquage automatique** afin de le replier sous forme de bande jusqu’à ce que vous en ayez besoin. La touche Échap masque une bande déployée et permet de quitter un groupe agrandi.
 - Dans le menu Plus, **Réinitialiser la disposition** rétablit la disposition initiale de l’étape actuelle.
 
 ## Emplacement des données de Constructor
