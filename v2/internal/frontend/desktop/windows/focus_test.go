@@ -312,3 +312,48 @@ func TestHandleSetFocusDefersWhileWindowIsDisabled(t *testing.T) {
 		t.Fatal("focus for a disabled window was not deferred")
 	}
 }
+
+func TestFocusIsInWindow(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
+	className, err := syscall.UTF16PtrFromString("STATIC")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Hidden windows so the test never takes keyboard focus from the user.
+	parent := w32.CreateWindowEx(0, className, nil, w32.WS_POPUP, 0, 0, 10, 10, 0, 0, 0, nil)
+	if parent == 0 {
+		t.Fatal("failed to create parent test window")
+	}
+	defer w32.DestroyWindow(parent)
+	child := w32.CreateWindowEx(0, className, nil, w32.WS_CHILD, 0, 0, 10, 10, parent, 0, 0, nil)
+	if child == 0 {
+		t.Fatal("failed to create child test window")
+	}
+	defer w32.DestroyWindow(child)
+	other := w32.CreateWindowEx(0, className, nil, w32.WS_POPUP, 0, 0, 10, 10, 0, 0, 0, nil)
+	if other == 0 {
+		t.Fatal("failed to create unrelated test window")
+	}
+	defer w32.DestroyWindow(other)
+
+	tests := []struct {
+		name          string
+		window, focus w32.HWND
+		want          bool
+	}{
+		{name: "host window itself holds focus", window: parent, focus: parent, want: true},
+		{name: "a child window holds focus", window: parent, focus: child, want: true},
+		{name: "another top-level window holds focus", window: parent, focus: other, want: false},
+		{name: "no focus", window: parent, focus: 0, want: false},
+		{name: "no window", window: 0, focus: parent, want: false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := focusIsInWindow(tt.window, tt.focus); got != tt.want {
+				t.Errorf("focusIsInWindow(%v, %v) = %v, want %v", tt.window, tt.focus, got, tt.want)
+			}
+		})
+	}
+}

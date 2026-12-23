@@ -75,12 +75,11 @@ func (d *focusDeferral) request(enabled bool) bool {
 // retry reports whether a deferred request can be honoured now. enabled,
 // focused and foreground describe the host window at the time of the call.
 //
-// A request is dropped once focus has moved to another window so that it
-// cannot pull focus back later. It is kept while the window is focused but
-// not yet the foreground window, because the foreground window can still be
-// the dialog that is closing. focused means the host window itself holds
-// focus; if one of its children already has it, the WebView already has it
-// too and clearing the request is correct.
+// A request is dropped once focus has moved to another top-level window so
+// that it cannot pull focus back later. It is kept while the host window (or
+// one of its child windows, such as the WebView2 controller) holds focus but
+// the host is not yet the foreground window, because the foreground window
+// can still be the dialog that is closing.
 func (d *focusDeferral) retry(enabled, focused, foreground bool) bool {
 	if !d.pending || !enabled {
 		return false
@@ -137,6 +136,21 @@ func isInactiveActivation(wparam uintptr) bool {
 	return w32.LOWORD(uint32(wparam)) == w32.WA_INACTIVE
 }
 
+// gaRoot is GA_ROOT: the root window of the given window's tree.
+const gaRoot = 2
+
+// focusIsInWindow reports whether keyboard focus belongs to the host window:
+// either the window itself holds focus or one of its child windows does (for
+// example the WebView2 controller after a modal dialog closes). Focus on
+// another top-level window means focus moved away and must not be pulled
+// back.
+func focusIsInWindow(window, focus w32.HWND) bool {
+	if window == 0 || focus == 0 {
+		return false
+	}
+	return focus == window || w32.GetAncestor(focus, gaRoot) == window
+}
+
 // handleSetFocus forwards a WM_SETFOCUS to the WebView. A request that
 // arrives while the window is disabled is deferred until the window is
 // enabled and focused again.
@@ -153,7 +167,7 @@ func (w *Window) handleSetFocus() {
 // was still catching up.
 func (w *Window) restoreDeferredFocus() {
 	enabled := w32.IsWindowEnabled(w.Handle())
-	focused := w32.GetFocus() == w.Handle()
+	focused := focusIsInWindow(w.Handle(), w32.GetFocus())
 	foreground := w32.GetForegroundWindow() == w.Handle()
 	if w.deferredFocus.retry(enabled, focused, foreground) {
 		w.focusWebView()
