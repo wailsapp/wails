@@ -189,3 +189,15 @@ func TestQuietViewsPollWhateverTheDisplayCanDo(t *testing.T) {
 		t.Fatalf("a view waiting for input became %v", got)
 	}
 }
+
+// Anchoring the window to its top-left corner is best-effort: when the X server
+// cannot be reached, the shared layout must still run.
+func TestHostedResizeLaysOutWhenAnchoringFails(t *testing.T) {
+	t.Setenv("DISPLAY", ":65000")
+	g, counter, _ := newViewLayoutTest(t)
+	var hosted gpu.Game = g
+	hosted.Layout(640, 480)
+	if counter.calls != 1 {
+		t.Fatalf("layouts=%d after a resize, want 1", counter.calls)
+	}
+}

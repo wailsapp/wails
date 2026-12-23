@@ -593,13 +593,11 @@ func (g *Stage) Layout(outsideWidth, outsideHeight int) (int, int) {
 	g.touchSync.busy = true
 	defer g.leaveTouchOperation()
 
+	// Anchoring only keeps resized pixels from jumping, so a failure (such as a busy
+	// X server refusing the connection) is retried on the next layout, not fatal.
 	if !g.windowAnchored {
 		anchored, err := windowpolicy.AnchorTopLeft(os.Getpid())
-		if err != nil {
-			g.layoutError = err
-			return g.Width, g.Height
-		}
-		g.windowAnchored = anchored
+		g.windowAnchored = err == nil && anchored
 	}
 	return g.layout(outsideWidth, outsideHeight)
 }
