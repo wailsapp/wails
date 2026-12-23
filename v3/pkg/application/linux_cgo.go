@@ -747,12 +747,34 @@ func widgetSetVisible(widget pointer, hidden bool) {
 	C.gtk_widget_set_visible((*C.GtkWidget)(widget), C.gboolean(btoi(!hidden)))
 }
 
-func (w *linuxWebviewWindow) close() {
+// releaseWebview disposes the webview of a window that closes. GTK3's
+// gtk_widget_destroy disposed the child widgets, which closed the WebKit page
+// and stopped its web process. GTK4's gtk_window_destroy does not, and
+// windowNew keeps a reference to the window, so the WebKitWebView and its web
+// process stayed alive. Dispose the webview here to do what GTK3 did. See #6505.
+func (w *linuxWebviewWindow) releaseWebview() {
+	if w.webview == nil {
+		return
+	}
+	webview := (*C.GtkWidget)(w.webview)
+	w.webview = nil
 	// Stop active loads before destroying the view so outstanding custom
 	// scheme requests release their native references and cancel their handlers.
-	if w.webview != nil {
-		C.webkit_web_view_stop_loading(C.webkit_web_view((*C.GtkWidget)(w.webview)))
+	C.webkit_web_view_stop_loading(C.webkit_web_view(webview))
+	// The window holds a strong reference to its focus widget, which is the
+	// webview once the page has had focus. Only disposing the window drops it.
+	C.gtk_window_set_focus(w.gtkWindow(), nil)
+	C.gtk_window_set_default_widget(w.gtkWindow(), nil)
+	C.g_object_ref(C.gpointer(webview))
+	if parent := C.gtk_widget_get_parent(webview); parent != nil {
+		C.gtk_box_remove((*C.GtkBox)(unsafe.Pointer(parent)), webview)
 	}
+	C.g_object_run_dispose((*C.GObject)(unsafe.Pointer(webview)))
+	C.g_object_unref(C.gpointer(webview))
+}
+
+func (w *linuxWebviewWindow) close() {
+	w.releaseWebview()
 	C.gtk_window_destroy(w.gtkWindow())
 	getNativeApplication().unregisterWindow(windowPointer(w.window))
 }
@@ -900,11 +922,7 @@ func (w *linuxWebviewWindow) destroy() {
 		// GTK4: Different menu destruction
 		w.gtkmenu = nil
 	}
-	// Stop active loads before destroying the view so outstanding custom
-	// scheme requests release their native references and cancel their handlers.
-	if w.webview != nil {
-		C.webkit_web_view_stop_loading(C.webkit_web_view((*C.GtkWidget)(w.webview)))
-	}
+	w.releaseWebview()
 	C.gtk_window_destroy(w.gtkWindow())
 }
 

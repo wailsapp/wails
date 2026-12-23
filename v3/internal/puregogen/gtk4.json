@@ -215,6 +215,10 @@
       "library": "libGObject"
     },
     {
+      "name": "g_object_run_dispose",
+      "library": "libGObject"
+    },
+    {
       "name": "g_object_set_data",
       "library": "libGObject",
       "strings": [
@@ -539,6 +543,10 @@
       "library": "libGtk"
     },
     {
+      "name": "gtk_box_remove",
+      "library": "libGtk"
+    },
+    {
       "name": "gtk_button_new_with_label",
       "library": "libGtk",
       "strings": [
@@ -859,6 +867,10 @@
       "library": "libGtk"
     },
     {
+      "name": "gtk_widget_get_parent",
+      "library": "libGtk"
+    },
+    {
       "name": "gtk_widget_get_realized",
       "library": "libGtk"
     },
@@ -1008,6 +1020,10 @@
     },
     {
       "name": "gtk_window_set_default_widget",
+      "library": "libGtk"
+    },
+    {
+      "name": "gtk_window_set_focus",
       "library": "libGtk"
     },
     {

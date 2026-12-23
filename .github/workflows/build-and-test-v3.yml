@@ -278,6 +278,19 @@ jobs:
         # FluidUI's packages have their own job (test_fluidui): their tests alone take minutes.
         run: go test -v -timeout 10m $(go list ./... | grep -Ev '/fluidui(/|$)')
 
+      - name: Run tests (mac, purego)
+        if: matrix.os == 'macos-latest'
+        env:
+          CGO_ENABLED: "0"
+        working-directory: v3
+        run: |
+          go run ./internal/puregocheck -tags purego resolve
+          go run ./internal/puregocheck -tags purego,private_mac_apis resolve
+          go run ./internal/puregocheck -tags purego,production resolve
+          go test -tags purego -timeout 10m ./pkg/application ./internal/assetserver/webview ./internal/objcblock ./pkg/services/dock ./pkg/services/notifications
+          go build -tags purego -o "$RUNNER_TEMP/wails-parity" ./tests/purego
+          GOGC=1 "$RUNNER_TEMP/wails-parity"
+
       - name: Run tests (windows)
         if: matrix.os == 'windows-latest'
         shell: bash

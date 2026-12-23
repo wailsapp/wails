@@ -179,9 +179,9 @@
       "method": 0,
       "args": "{\"call-id\":\"c1\",\"methodName\":\"github.com/wailsapp/wails/v3/pkg/application.ipcService.Unmarshalable\",\"args\":[]}",
       "reply": {
-        "status": 200,
-        "contentType": "application/json",
-        "body": ""
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "unable to encode the response as JSON: <json error>"
       }
     },
     {

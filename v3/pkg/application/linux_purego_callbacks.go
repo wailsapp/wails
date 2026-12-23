@@ -10,6 +10,7 @@ package application
 // call/window/item).
 
 import (
+	"runtime"
 	"sync"
 	"sync/atomic"
 	"unsafe"
@@ -852,6 +853,11 @@ var onFileDialogSaveFinishPtr = purego.NewCallback(func(source, res, data uintpt
 
 func finishSingleFile(finish func(uintptr, uintptr, uintptr) uintptr, source, res uintptr, requestID uint) {
 	var gerr uintptr
+	// finish is a func value, so uintptrescapes does not apply: pin gerr to
+	// keep it on the heap, where a stack move cannot leave C writing to it.
+	var pinner runtime.Pinner
+	pinner.Pin(&gerr)
+	defer pinner.Unpin()
 	file := finish(source, res, uintptr(unsafe.Pointer(&gerr)))
 	switch {
 	case gerr != 0:
@@ -868,6 +874,11 @@ func finishSingleFile(finish func(uintptr, uintptr, uintptr) uintptr, source, re
 
 func finishMultipleFiles(finish func(uintptr, uintptr, uintptr) uintptr, source, res uintptr, requestID uint) {
 	var gerr uintptr
+	// finish is a func value, so uintptrescapes does not apply: pin gerr to
+	// keep it on the heap, where a stack move cannot leave C writing to it.
+	var pinner runtime.Pinner
+	pinner.Pin(&gerr)
+	defer pinner.Unpin()
 	files := finish(source, res, uintptr(unsafe.Pointer(&gerr)))
 	switch {
 	case gerr != 0:
@@ -1672,6 +1683,13 @@ func windowGetPositionX11(window uintptr) (int, int) {
 	root := xDefaultRootWindow(xdisplay)
 	var absX, absY int32
 	var child uintptr
+	// Pinned so that C writes to the heap: a stack move during the call would
+	// otherwise leave it with a stale address.
+	var pinner runtime.Pinner
+	pinner.Pin(&absX)
+	pinner.Pin(&absY)
+	pinner.Pin(&child)
+	defer pinner.Unpin()
 	if xTranslateCoordinates(xdisplay, xwindow, root, 0, 0,
 		uintptr(unsafe.Pointer(&absX)), uintptr(unsafe.Pointer(&absY)),
 		uintptr(unsafe.Pointer(&child))) != 0 {
@@ -1726,6 +1744,9 @@ func windowSendAlwaysOnTopX11(window uintptr, alwaysOnTop bool) {
 	xev.dataL[1] = int64(netWmStateAbove)
 	xev.dataL[3] = 1 // source: normal application
 
+	var pinner runtime.Pinner
+	pinner.Pin(&xev)
+	defer pinner.Unpin()
 	xSendEvent(xdisplay, root, 0, substructureRedirectMask|substructureNotifyMask,
 		uintptr(unsafe.Pointer(&xev)))
 	if xFlush != nil {

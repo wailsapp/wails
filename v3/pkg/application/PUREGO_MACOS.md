@@ -30,7 +30,8 @@ libSystem/CoreFoundation/Security.
   created at runtime with `objc.RegisterClass`; their methods are Go closures
   (IMPs) that push onto the same channels the cgo `//export` callbacks used.
 - The main-thread dispatcher uses libdispatch (`dispatch_async` onto
-  `_dispatch_main_q`) with an `objc.NewBlock`.
+  `_dispatch_main_q`) with a block from `internal/objcblock`. Use
+  `objcblock.New`, never `objc.NewBlock`: see that package for why.
 
 ## Verified working (CGO_ENABLED=0)
 
