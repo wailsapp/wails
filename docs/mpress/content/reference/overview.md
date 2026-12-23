@@ -256,11 +256,11 @@ These APIs are stable and safe for production use:
 
 Only APIs explicitly documented as experimental are outside the stable desktop compatibility contract:
 
-- Android support
-- iOS support
+- FluidUI and Constructor
+- CGO-free builds (purego)
 - Other APIs explicitly marked experimental
 
-Experimental APIs are marked in documentation.
+Experimental APIs are marked in documentation and listed under [Experimental features](/experimental/). Android and iOS are supported from v3.2.0.
 
 ## Getting Help
 
