@@ -21,7 +21,16 @@ type GlobalDefaults struct {
 
 	// Code signing configuration (optional)
 	Signing SigningDefaults `json:"signing,omitempty" yaml:"signing,omitempty"`
+
+	// Targets holds a default for what a project may set for a deploy target,
+	// section by section: targets.nsis.language, targets.linux.maintainer. A map
+	// rather than fields, so that a value written by a newer Wails survives Save.
+	// internal/deploytargets says what each one means. Nothing secret goes here.
+	Targets TargetDefaults `json:"targets,omitempty" yaml:"targets,omitempty"`
 }
+
+// TargetDefaults is the targets section: its sections, and their values.
+type TargetDefaults map[string]map[string]any
 
 // AuthorDefaults contains the author's information
 type AuthorDefaults struct {
@@ -160,7 +169,7 @@ func Save(defaults GlobalDefaults) error {
 		return err
 	}
 
-	return os.WriteFile(path, data, 0644)
+	return writeAtomic(path, data)
 }
 
 // GenerateCopyright generates a copyright string from the template

@@ -1,0 +1,11 @@
+name: List and detail
+shortname: fluid-list-detail
+title: List and detail
+author: Wails
+description: "A list on the left and the chosen entry's details on the right, with a divider you can drag. Comes with a few contacts to replace with your own."
+helpurl: https://v3.wails.io/experimental/fluidui/
+version: v0.0.1
+wailsVersion: 3
+native: true
+layout: true
+preview: ../_previews/fluid-list-detail/list-detail.view.json

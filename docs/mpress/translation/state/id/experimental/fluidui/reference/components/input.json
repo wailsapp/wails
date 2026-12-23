@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "8297bea57320700e0e91",
+  "sourceFile": "experimental/fluidui/reference/components/input.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "7aa449f96e9a9c61b58cf6a38d655cc7f957de39ff1eb7e23d44cfd78d6cbe80",
+      "machineHash": "7aa449f96e9a9c61b58cf6a38d655cc7f957de39ff1eb7e23d44cfd78d6cbe80",
+      "machineText": "Berikut adalah kode yang menggambar gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di mana saja dalam hierarki jendela yang menerima nilai tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "targetHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "machineHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "machineText": "NewInput",
+      "status": "machine-translated",
+      "sourcePreview": "NewInput",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "targetHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "machineHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "machineText": "InputProps",
+      "status": "machine-translated",
+      "sourcePreview": "InputProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "d0659dc4eb18580f6d3f3c8f649252ada5f6680b6c9fcb063aa5b2a1fc4764d0",
+      "targetHash": "9d806c251a8a1f556251583a6fb2329a9e080474d76c5e56929d35db211f318d",
+      "machineHash": "9d806c251a8a1f556251583a6fb2329a9e080474d76c5e56929d35db211f318d",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInput` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInput`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "fm-description": {
+      "sourceHash": "2222f745b51ab30b51432b1f2bc8544478c5f1c089f7a4f2dc295eda7c796a1e",
+      "targetHash": "94af3b76a02d556914b064791ce7b9ee8a47dfb0d2a46235bac58f64771a8fb4",
+      "machineHash": "94af3b76a02d556914b064791ce7b9ee8a47dfb0d2a46235bac58f64771a8fb4",
+      "machineText": "Input adalah bidang teks satu baris. Komponen ini melaporkan setiap perubahan, dapat menampilkan teks contoh, dan dapat ditandai sebagai tidak valid.",
+      "status": "machine-translated",
+      "sourcePreview": "An input is a single-line text field. It reports every change, can show a placeholder, and can be ma…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "fm-title": {
+      "sourceHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+      "targetHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+      "machineHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+      "machineText": "Input",
+      "status": "machine-translated",
+      "sourcePreview": "Input",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "57bf802106a3a5581b204edbb2dbd1ac9a0186d1df01bffe3d1c8ffa8e0a99d1",
+      "targetHash": "086e749160b21839c3ecfef538eeaca8c83792503a5da8d31e5ae7a10a4f51b3",
+      "machineHash": "086e749160b21839c3ecfef538eeaca8c83792503a5da8d31e5ae7a10a4f51b3",
+      "machineText": "Input teks berlabel Nama Anda dengan teks contoh Ada Lovelace, baris sapaan di bawahnya, dan input berlabel Email yang berisi ada@example dengan garis tepi merah sebagai penanda bahwa input tersebut tidak valid",
+      "status": "machine-translated",
+      "sourcePreview": "A text input labelled Your name with the placeholder Ada Lovelace, a greeting line under it, and a l…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "57bf802106a3a5581b204edbb2dbd1ac9a0186d1df01bffe3d1c8ffa8e0a99d1",
+      "targetHash": "086e749160b21839c3ecfef538eeaca8c83792503a5da8d31e5ae7a10a4f51b3",
+      "machineHash": "086e749160b21839c3ecfef538eeaca8c83792503a5da8d31e5ae7a10a4f51b3",
+      "machineText": "Input teks berlabel Nama Anda dengan teks contoh Ada Lovelace, baris sapaan di bawahnya, dan input berlabel Email yang berisi ada@example dengan garis tepi merah sebagai penanda bahwa input tersebut tidak valid",
+      "status": "machine-translated",
+      "sourcePreview": "A text input labelled Your name with the placeholder Ada Lovelace, a greeting line under it, and a l…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:23Z"
+    }
+  }
+}

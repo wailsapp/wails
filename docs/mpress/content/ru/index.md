@@ -119,7 +119,7 @@ sourcePath: "index.md"
 
 @terminal{frame="macos" prompt="none"}
 # 1. Install the Wails CLI
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 
 # 2. Run the setup wizard (experimental)
 wails3 setup
@@ -190,7 +190,7 @@ wails3 task android:run  # run your existing app on Android Emulator
 Далее: [создайте полноценное приложение](/tutorials/03-notes-vanilla/), изучите [примеры](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples) или ознакомьтесь со [справочником API](/reference/application/). Переходите с v2? См. [руководство по обновлению](/migration/v2-to-v3/).
 
 @note{type="info" title="Wails v3.0.0"}
-Wails v3.0.0 — стабильный выпуск для настольных приложений под Windows, macOS и Linux. Поддержка Android и iOS остаётся экспериментальной и не входит в гарантии совместимости стабильной версии для настольных платформ.
+Wails v3.0.0 — стабильная версия для настольных приложений на Windows, macOS и Linux. Поддержка Android и iOS доступна начиная с v3.2.0.
 
 @end
 

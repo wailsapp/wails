@@ -3,6 +3,7 @@ package commands
 import (
 	"bytes"
 	"crypto/sha256"
+	"embed"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -1010,14 +1011,21 @@ func loadStockTaskVariants(role string) []*wakeast.Taskfile {
 		}
 		return result
 	}
-	data, err := buildAssets.ReadFile(filepath.ToSlash(filepath.Join("build_assets", role, "Taskfile.yml")))
-	if err != nil {
-		return nil
+	// A web project's Taskfile is the one in build_assets; a FluidUI project's, where it differs, is the overlay's.
+	var result []*wakeast.Taskfile
+	for _, source := range []struct {
+		files embed.FS
+		dir   string
+	}{{buildAssets, "build_assets"}, {fluidUIBuildAssets, "_build_assets_fluidui"}} {
+		data, err := source.files.ReadFile(filepath.ToSlash(filepath.Join(source.dir, role, "Taskfile.yml")))
+		if err != nil {
+			continue
+		}
+		if tasks := parseStockTaskfile(data); tasks != nil {
+			result = append(result, tasks)
+		}
 	}
-	if tasks := parseStockTaskfile(data); tasks != nil {
-		return []*wakeast.Taskfile{tasks}
-	}
-	return nil
+	return result
 }
 
 func parseStockTasks(data []byte) map[string]*wakeast.Task {

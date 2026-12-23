@@ -74,20 +74,20 @@ func TestCharInitBuildManifest(t *testing.T) {
 	options := charInitOptions(t)
 	options.ProjectName = "app"
 	require.NoError(t, os.MkdirAll(options.ProjectDir, 0o755))
-	require.NoError(t, initialiseTemplateBuildManifest(options))
+	require.NoError(t, initialiseTemplateBuildManifest(options, false))
 	require.True(t, manifest.Exists(options.ProjectDir))
 	// A second pass updates the manifest that is already there.
-	require.NoError(t, initialiseTemplateBuildManifest(options))
+	require.NoError(t, initialiseTemplateBuildManifest(options, false))
 
 	broken := charInitOptions(t)
 	broken.ProjectName, broken.Quiet = "app", false
 	charWrite(t, filepath.Join(broken.ProjectDir, "Taskfile.yml"), "version: '3'\ntasks: [\n")
-	assert.ErrorContains(t, initialiseTemplateBuildManifest(broken), "analyse community template Taskfile")
+	assert.ErrorContains(t, initialiseTemplateBuildManifest(broken, false), "analyse community template Taskfile")
 
 	custom := charInitOptions(t)
 	custom.ProjectName, custom.Quiet = "app", false
 	charWrite(t, filepath.Join(custom.ProjectDir, "Taskfile.yml"), "version: '3'\ntasks:\n  build:\n    cmds:\n      - echo custom\n")
-	require.NoError(t, initialiseTemplateBuildManifest(custom))
+	require.NoError(t, initialiseTemplateBuildManifest(custom, false))
 	assert.False(t, manifest.Exists(custom.ProjectDir))
 	assert.FileExists(t, filepath.Join(custom.ProjectDir, manifest.MigratedFilename))
 }

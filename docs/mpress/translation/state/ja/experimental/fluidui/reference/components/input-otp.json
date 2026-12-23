@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "fbee7cb17ab6dbab9f28",
+  "sourceFile": "experimental/fluidui/reference/components/input-otp.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "status": "adopted",
+      "sourcePreview": "Example",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "8d7de2d551a1e88fdf974dcea82f0512f6074d0ddd82d70a291a6511a0c34fdd",
+      "status": "adopted",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "status": "adopted",
+      "sourcePreview": "API",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "6ed5af396681562ae5e7868a315f0fa2f2092622ebb04b30bfaa25b633d4e58a",
+      "targetHash": "6ed5af396681562ae5e7868a315f0fa2f2092622ebb04b30bfaa25b633d4e58a",
+      "status": "adopted",
+      "sourcePreview": "NewInputOTP",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "7a0db25f3b60e7a656963dcfcab6466d2d26f4b6948b7e9fc25a605fd0243217",
+      "targetHash": "7a0db25f3b60e7a656963dcfcab6466d2d26f4b6948b7e9fc25a605fd0243217",
+      "status": "adopted",
+      "sourcePreview": "InputOTPProps",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "d7aba29604601ab366c1dc866d70a4e70e0510386a1801a96e6799c869c71ed3",
+      "targetHash": "d7aba29604601ab366c1dc866d70a4e70e0510386a1801a96e6799c869c71ed3",
+      "status": "adopted",
+      "sourcePreview": "InputOTPOptions",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0007-text-01": {
+      "sourceHash": "8576a304a634b4dfe0f66ed3642fac61ae3aecf841ab8cb22a453de8dd9ed0b5",
+      "targetHash": "b841e7e1244cc92f028977b586b567e410f09d589a60a92b67c6c2df7f5720ca",
+      "status": "adopted",
+      "sourcePreview": "InputOTPOptions configures a single editable value displayed in fixed slots. MaxLength defaults to s…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0008-text-01": {
+      "sourceHash": "1d8876cd2eb6add0092afa018fd50a87d26426c385057c3415e07a7202d45014",
+      "targetHash": "385800faab4ee0982c42302c51a6f663c7a800c0ecd6a6aa576cde00614807e5",
+      "status": "adopted",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInputOTP`, w…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-description": {
+      "sourceHash": "3001c8158b96869f97d4b9514d755e64eca52de37e9c7b381a30c422ce9d6d15",
+      "targetHash": "b802581a0d70c2a92cdb9461339de9b620d684cdc22e7056c0a27444a7fd2841",
+      "status": "adopted",
+      "sourcePreview": "An input OTP collects a short code one character at a time in separate cells, with automatic focus m…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-title": {
+      "sourceHash": "5cb6a26c9695b5906cbbcecb117c7a8b684ceef62c0e47e7aef521c2abe80f28",
+      "targetHash": "25ba461d07263ffba443c6e79f74f0ed080d72e15fdcf31d06c53ff5039911dc",
+      "status": "adopted",
+      "sourcePreview": "Input OTP",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-001": {
+      "sourceHash": "8e7cdaf0a1726dfde2b8795f5964ee1bd8e5a7bd83f606ee3aad62defd8e3c9a",
+      "targetHash": "4e11e5ad0d5d75768ff19d928c54c36f9c659d25a5e1ed5bd9e34b6cb850ccd7",
+      "status": "adopted",
+      "sourcePreview": "Six code cells in two groups of three, the first three holding 4, 2 and 8, above the line Enter the …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-002": {
+      "sourceHash": "8e7cdaf0a1726dfde2b8795f5964ee1bd8e5a7bd83f606ee3aad62defd8e3c9a",
+      "targetHash": "4e11e5ad0d5d75768ff19d928c54c36f9c659d25a5e1ed5bd9e34b6cb850ccd7",
+      "status": "adopted",
+      "sourcePreview": "Six code cells in two groups of three, the first three holding 4, 2 and 8, above the line Enter the …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    }
+  }
+}

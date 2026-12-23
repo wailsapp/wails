@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-Les balises sont transmises au Taskfile sous la forme `EXTRA_TAGS`. Définir `WAILS_PUREGO=1` ajoute, sans indicateur, la balise `purego` à `build`, `package` et `dev` ; consultez [Compilations sans CGO](/experimental/#cgo-free-builds-purego).
+Les tags sont transmis au Taskfile sous-jacent sous la forme `EXTRA_TAGS`. Définir `WAILS_PUREGO=1` ajoute le tag `purego` à `build`, `package` et `dev` sans indicateur ; consultez [les builds sans CGO](/experimental/purego/).
 
 @note{type="info"}
 Cela revient à exécuter `wails3 task build`, qui lance la tâche `build` du Taskfile principal du projet. Toutes les variables de la CLI transmises à `build` sont transférées à la tâche sous-jacente. Vous pouvez personnaliser le processus de compilation en modifiant le fichier `Taskfile.yml`.
@@ -496,7 +496,8 @@ Les commandes d’outils fournissent des utilitaires de développement et de dé
 
 ### `tool checkport`
 
-Vérifie si un port est ouvert. Utile pour vérifier si vite est en cours d’exécution.
+Vérifie si un port TCP est ouvert. Utile pour vérifier si Vite est en cours d’exécution.
+Les URL HTTP et HTTPS utilisent les ports 80 et 443, sauf si un port est indiqué explicitement.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Option | Description | Valeur par défaut |
 | --- | --- | --- |
-| `-port` | Port à vérifier | `9245` |
-| `-host` | Hôte à vérifier | `localhost` |
+| `-u` | URL à vérifier |  |
+| `-h` | Hôte à vérifier | `localhost` |
+| `-p` | Port à vérifier (obligatoire sans `-u`) |  |
 
 ### `tool watcher`
 
@@ -661,7 +663,23 @@ wails3 tool has-cc
 
 ## Commandes de mise à jour
 
-Les commandes de mise à jour permettent de gérer et d’actualiser les ressources du projet. Toutes utilisent la commande de base : `wails3 update <command>`.
+Les commandes de mise à jour gèrent l’installation de la CLI et les ressources du projet.
+
+### `update`
+
+Met à jour la CLI en cours d’exécution sur place, y compris lorsqu’elle est installée en dehors du répertoire par défaut des binaires Go.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+Les versions stables utilisent par défaut les mises à jour stables. Les versions comportant un suffixe de préversion (notamment les versions bêta, RC et de développement) utilisent par défaut les mises à jour nightly, qui emploient la dernière étiquette `vX.Y.0-nightly.DATE`. Les deux options de canal ne peuvent pas être combinées. Un changement explicite de canal peut installer une version antérieure ; les mises à jour automatiques ne rétrogradent jamais la version. Si un canal n’est pas disponible, une erreur est renvoyée sans modifier la CLI installée.
+
+Cette commande nécessite Go et un accès en écriture au répertoire d’installation de la CLI. Elle compile un exécutable de remplacement dans un répertoire temporaire situé à côté de l’exécutable, conserve les autorisations, puis remplace l’original. Si elle est lancée par l’intermédiaire d’un lien symbolique, elle met à jour la cible de celui-ci. En cas d’échec de la compilation, l’exécutable d’origine reste intact. Sous Windows, le remplacement commence par renommer l’image en cours d’exécution et restaure celle-ci si l’installation du nouveau binaire échoue ; une sauvegarde verrouillée est supprimée lors d’une mise à jour ultérieure.
+
+Cette opération met à jour l’installation de la CLI. Mettez à jour séparément la dépendance Wails de votre projet lorsque cela est nécessaire. Les sous-commandes `update cli` et `update build-assets` restent disponibles.
 
 ### `update cli`
 
@@ -716,7 +734,7 @@ Les commandes utilitaires fournissent des raccourcis pratiques pour les tâches 
 
 ### `docs`
 
-Ouvre la documentation de Wails dans votre navigateur par défaut.
+Ouvre le site de documentation dans votre navigateur par défaut. Cette commande n’accepte aucune option et n’héberge pas la documentation sur votre ordinateur.
 
 ```bash
 wails3 docs
@@ -732,7 +750,7 @@ wails3 releasenotes [flags]
 
 #### Options
 
-| Indicateur | Description | Valeur par défaut |
+| Option | Description | Valeur par défaut |
 | --- | --- | --- |
 | `-v` | Version dont les notes de publication doivent être affichées |  |
 | `-n` | Désactiver la sortie en couleur | `false` |

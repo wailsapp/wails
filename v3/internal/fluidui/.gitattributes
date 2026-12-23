@@ -1,0 +1,9 @@
+# Preserve upstream Unicode bytes for the generator's pinned SHA-256 checks.
+# Two upstream comment lines intentionally include trailing spaces.
+reference/upstream/unicode-17.0.0/*.txt -text whitespace=-blank-at-eol
+# Retain the upstream font license's recorded bytes, including comment spacing.
+testdata/fonts/NotoSansArabic-OFL.txt -text whitespace=-blank-at-eol
+# Unified-diff context prefixes intentionally precede source tabs and blank lines.
+integrations/asmr/patches/*.patch whitespace=-blank-at-eol,-space-before-tab
+# PDF cross-reference rows have byte-counted trailing spaces.
+internal/catalogueexamples/sample.pdf binary

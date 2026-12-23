@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "84574d42822ae8ce59fc",
+  "sourceFile": "experimental/fluidui/reference/components/slider.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineText": "Beispiel",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "9eb748ed9b6737be01170ccb0be5a3333761003a9a877acd3618576c5a379068",
+      "machineHash": "9eb748ed9b6737be01170ccb0be5a3333761003a9a877acd3618576c5a379068",
+      "machineText": "Dieser Code hat die obige Abbildung gezeichnet. Er gibt ein `Element` zurück, das Sie überall dort einsetzen können, wo der Baum eines Fensters ein solches Element akzeptiert.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "targetHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "machineHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "machineText": "NewSlider",
+      "status": "machine-translated",
+      "sourcePreview": "NewSlider",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "targetHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "machineHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "machineText": "SliderProps",
+      "status": "machine-translated",
+      "sourcePreview": "SliderProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "bb8d9a9cc8eabc5c72d16c9a6ac9408240021479ca2f3613dacc5c57be41a304",
+      "targetHash": "56a6b05e831c97754df2fd2622c37aefcba3cc7dffae38ca8f04c9dfb86bfe16",
+      "machineHash": "56a6b05e831c97754df2fd2622c37aefcba3cc7dffae38ca8f04c9dfb86bfe16",
+      "machineText": "SliderProps verwendet den Bereich 0..100, wenn beide Grenzen null sind. Der Standardwert für Step ist 1.",
+      "status": "machine-translated",
+      "sourcePreview": "SliderProps uses a 0..100 range when both bounds are zero. Step defaults to 1.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "b6c0fe605769984c1c2949a3dd9f350863b9d1b5590fe307da0b50d9217474d0",
+      "targetHash": "d4c02d858daa70b78dd5cb5e63fdacca0711ae19a7bd3c44fefeb41838523f5a",
+      "machineHash": "d4c02d858daa70b78dd5cb5e63fdacca0711ae19a7bd3c44fefeb41838523f5a",
+      "machineText": "Um diese API in einem Terminal anzuzeigen, führen Sie `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider` mit einem beliebigen der oben genannten Namen aus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider`, wit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "fm-description": {
+      "sourceHash": "ab97dd5b45f3b44c63817c619f9520191abf79af4f9ee67b452348fdacc23521",
+      "targetHash": "781f2a8c3e184bd876958273e086b1719ee3f795f7af5a2cd2c9c8ffeff87754",
+      "machineHash": "781f2a8c3e184bd876958273e086b1719ee3f795f7af5a2cd2c9c8ffeff87754",
+      "machineText": "Mit einem Schieberegler lässt sich durch Ziehen des Griffs oder mit den Pfeiltasten eine Zahl innerhalb eines Bereichs auswählen. Er kann in festgelegten Schritten einrasten.",
+      "status": "machine-translated",
+      "sourcePreview": "A slider picks a number in a range by dragging a thumb or with the arrow keys. It can snap to a step…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "fm-title": {
+      "sourceHash": "14f34284b05437cd1539814a91cab6305cfe6b78f93f5a3e59c74dcdd8e3c695",
+      "targetHash": "84028533a329f2753b24e8f4ba9b484bad1a3891195ef6e916ccf1dfe90adc88",
+      "machineHash": "84028533a329f2753b24e8f4ba9b484bad1a3891195ef6e916ccf1dfe90adc88",
+      "machineText": "Schieberegler",
+      "status": "machine-translated",
+      "sourcePreview": "Slider",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "fb19e491e0f877a74f7ddf2a7968c22d483cdc3b89b2af33cf3981a683a8a7b7",
+      "machineHash": "fb19e491e0f877a74f7ddf2a7968c22d483cdc3b89b2af33cf3981a683a8a7b7",
+      "machineText": "Zwei horizontale Schieberegler: Der erste steht bei 40 von 100, darunter die Zeile „Lautstärke: 40“. Der zweite steht etwas unterhalb des ersten Drittels seiner Spur.",
+      "status": "machine-translated",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "fb19e491e0f877a74f7ddf2a7968c22d483cdc3b89b2af33cf3981a683a8a7b7",
+      "machineHash": "fb19e491e0f877a74f7ddf2a7968c22d483cdc3b89b2af33cf3981a683a8a7b7",
+      "machineText": "Zwei horizontale Schieberegler: Der erste steht bei 40 von 100, darunter die Zeile „Lautstärke: 40“. Der zweite steht etwas unterhalb des ersten Drittels seiner Spur.",
+      "status": "machine-translated",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:14Z"
+    }
+  }
+}

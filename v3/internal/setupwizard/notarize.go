@@ -254,24 +254,30 @@ func (w *Wizard) watchNotarizeJob(job *notarizeJob) {
 }
 
 // completeNotarizeJob persists the profile the terminal window just created.
+//
+// The credentials are in the keychain either way, but a job the user has
+// cancelled is no longer the wizard's to record: a later run may already have
+// written different defaults. The job's lock is held from the check through the
+// save to the final state, so a Cancel, which finishes the job under that lock,
+// happens wholly before (nothing is saved) or wholly after (the job is done).
 func (w *Wizard) completeNotarizeJob(job *notarizeJob) {
-	// The credentials are in the keychain either way, but a job the user has
-	// cancelled is no longer the wizard's to record: a later run may already
-	// have written different defaults.
-	if state, _ := job.snapshot(); state != notarizeStateRunning {
+	defaultsMu.Lock()
+	defer defaultsMu.Unlock()
+	job.mu.Lock()
+	defer job.mu.Unlock()
+	if job.state != notarizeStateRunning {
 		return
 	}
-
 	defs, err := LoadGlobalDefaults()
 	if err != nil {
-		job.finish(notarizeStateFailed, "Profile created but failed to load defaults: "+err.Error())
+		job.state, job.err = notarizeStateFailed, "Profile created but failed to load defaults: "+err.Error()
 		return
 	}
 	defs.Signing.Darwin.KeychainProfile = job.profileName
 	defs.Signing.Darwin.TeamID = job.teamID
 	if err := SaveGlobalDefaults(defs); err != nil {
-		job.finish(notarizeStateFailed, "Profile created but failed to save defaults: "+err.Error())
+		job.state, job.err = notarizeStateFailed, "Profile created but failed to save defaults: "+err.Error()
 		return
 	}
-	job.finish(notarizeStateSucceeded, "")
+	job.state, job.err = notarizeStateSucceeded, ""
 }

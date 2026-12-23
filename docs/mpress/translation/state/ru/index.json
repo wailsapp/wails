@@ -439,16 +439,16 @@
       "updatedAt": "2026-11-03T00:34:16Z"
     },
     "b0036-text-01": {
-      "sourceHash": "e71c5003918d5eed1a1279b95c4db66b7729caedb58db6e6720671487865f072",
-      "targetHash": "6e05c2ea7c9048887331e8a94a0da2be9d40793e26a7d07a6665a2fba38373f7",
-      "machineHash": "6e05c2ea7c9048887331e8a94a0da2be9d40793e26a7d07a6665a2fba38373f7",
-      "machineText": "Wails v3.0.0 — стабильный выпуск для настольных приложений под Windows, macOS и Linux. Поддержка Android и iOS остаётся экспериментальной и не входит в гарантии совместимости стабильной версии для настольных платформ.",
+      "sourceHash": "d5756d90d94733a490f389153f740b279ba9895a3cee7c7199d2577653c54f13",
+      "targetHash": "235a91cd59e5894147cc6d671ea3d56b1651319448c03476cab6f656a5670851",
+      "machineHash": "235a91cd59e5894147cc6d671ea3d56b1651319448c03476cab6f656a5670851",
+      "machineText": "Wails v3.0.0 — стабильная версия для настольных приложений на Windows, macOS и Linux. Поддержка Android и iOS доступна начиная с v3.2.0.",
       "status": "machine-translated",
       "sourcePreview": "Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:34:16Z"
+      "updatedAt": "2026-12-22T09:02:12Z"
     },
     "b0037-text-01": {
       "sourceHash": "b5a3d9e461c3f6459dfa58742dc2bfc15fbd9cb8fb663eb060e255b209ea70ae",

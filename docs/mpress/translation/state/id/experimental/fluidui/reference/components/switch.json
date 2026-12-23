@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "9ff14cbdc7c04788eca6",
+  "sourceFile": "experimental/fluidui/reference/components/switch.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "14db200adf199bbcc463e689596da33a49dd690449d24b27a25f09d887e14037",
+      "machineHash": "14db200adf199bbcc463e689596da33a49dd690449d24b27a25f09d887e14037",
+      "machineText": "Berikut adalah kode yang menggambar gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di mana pun pada hierarki jendela yang menerima nilai tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "targetHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "machineHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "machineText": "NewSwitch",
+      "status": "machine-translated",
+      "sourcePreview": "NewSwitch",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "targetHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "machineHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "machineText": "SwitchProps",
+      "status": "machine-translated",
+      "sourcePreview": "SwitchProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "f5aab51c1169db1a7b6f3d6e09219b66ef3dd775f4eccb91e35ff23df6afca56",
+      "targetHash": "8629f50a5f76e399b89ddb2b8455a8f88a01ddd7f42edba948bbb2d66cbf1466",
+      "machineHash": "8629f50a5f76e399b89ddb2b8455a8f88a01ddd7f42edba948bbb2d66cbf1466",
+      "machineText": "SwitchProps adalah props untuk Switch, yaitu sakelar aktif/nonaktif bagi suatu pengaturan. Props ini merupakan CheckboxProps, sehingga Checked, Disabled, Invalid, dan OnChange memiliki arti yang sama; sakelar mengabaikan Indeterminate.",
+      "status": "machine-translated",
+      "sourcePreview": "SwitchProps are the props of a Switch, the on/off switch for a setting. They are CheckboxProps, so C…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ed5a6dba237de94f206fca1ff98396846b72e92f4c1fd0b6fcf64e3f12750634",
+      "targetHash": "62173bbe73c5f8bb7ea143f96396626099b4045b73c8d9d09eb9d2eb47e867ec",
+      "machineHash": "62173bbe73c5f8bb7ea143f96396626099b4045b73c8d9d09eb9d2eb47e867ec",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSwitch` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSwitch`, wit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "fm-description": {
+      "sourceHash": "b670a7952b908c305c9907698674d734feb37e928364252965514e804cf5d777",
+      "targetHash": "e690417fa0084c93f3627cf07245ad8bf07f99db8ffb714d19312eeda123051f",
+      "machineHash": "e690417fa0084c93f3627cf07245ad8bf07f99db8ffb714d19312eeda123051f",
+      "machineText": "Sakelar adalah pengaturan aktif atau nonaktif yang langsung berlaku, seperti sakelar lampu.",
+      "status": "machine-translated",
+      "sourcePreview": "A switch is an on or off setting that takes effect right away, like a light switch.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "fm-title": {
+      "sourceHash": "39921a740bf2b67802a2042e1f87e9dec566131c2458aba5683e2827ced0d2c3",
+      "targetHash": "b6bf12e370d169db949b765eba066ab0c9eb82bf2dbad26ce04222308b2f1d7f",
+      "machineHash": "b6bf12e370d169db949b765eba066ab0c9eb82bf2dbad26ce04222308b2f1d7f",
+      "machineText": "Sakelar",
+      "status": "machine-translated",
+      "sourcePreview": "Switch",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "fd8a98b20e70295e11e89fa6729260904aec47090fae09d72c1c49cf2d3de511",
+      "targetHash": "89416fddfdb37f043489bc97d6dcc54bfe9d9691f86cb4b5048eeca06448fe12",
+      "machineHash": "89416fddfdb37f043489bc97d6dcc54bfe9d9691f86cb4b5048eeca06448fe12",
+      "machineText": "Sakelar berlabel Mode pesawat dalam keadaan nonaktif, baris yang menyatakan Mode pesawat nonaktif, dan sakelar kedua berlabel Wi-Fi dalam keadaan aktif",
+      "status": "machine-translated",
+      "sourcePreview": "A switch labelled Airplane mode that is off, the line Airplane mode is off, and a second switch labe…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "fd8a98b20e70295e11e89fa6729260904aec47090fae09d72c1c49cf2d3de511",
+      "targetHash": "89416fddfdb37f043489bc97d6dcc54bfe9d9691f86cb4b5048eeca06448fe12",
+      "machineHash": "89416fddfdb37f043489bc97d6dcc54bfe9d9691f86cb4b5048eeca06448fe12",
+      "machineText": "Sakelar berlabel Mode pesawat dalam keadaan nonaktif, baris yang menyatakan Mode pesawat nonaktif, dan sakelar kedua berlabel Wi-Fi dalam keadaan aktif",
+      "status": "machine-translated",
+      "sourcePreview": "A switch labelled Airplane mode that is off, the line Airplane mode is off, and a second switch labe…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:19:21Z"
+    }
+  }
+}

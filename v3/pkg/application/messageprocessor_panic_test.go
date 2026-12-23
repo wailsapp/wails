@@ -8,8 +8,14 @@ import (
 	"testing"
 )
 
-// panickingWindow panics on any method call: the embedded Window is nil.
+// panickingWindow panics when the runtime call reads its width. It raises a
+// Go panic rather than calling through the nil embedded Window: on Windows a
+// nil dereference is a hardware exception, and dispatching one on the
+// subtest's small starting goroutine stack can crash the whole test binary
+// ("exception dispatched below goroutine stack bottom").
 type panickingWindow struct{ Window }
+
+func (panickingWindow) Width() int { panic("panickingWindow.Width") }
 
 func TestRuntimeCallRecoversPanic(t *testing.T) {
 	var handled []*PanicDetails

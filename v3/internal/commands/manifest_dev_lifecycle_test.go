@@ -5,6 +5,7 @@ package commands
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net"
 	"net/http"
 	"os"
@@ -348,27 +349,16 @@ esac
 	})
 
 	t.Run("watcher registration", func(t *testing.T) {
-		if os.Geteuid() == 0 {
-			t.Skip("permission failure requires an unprivileged user")
+		fixture := newManifestDevStartupFixture(t, manifestDevHoldingMain, manifestDevWorkingNPM)
+		ops := productionManifestDevOps()
+		ops.startWatches = func(string, manifest.Config) (*manifestWatchSet, error) {
+			return nil, errors.New("watch project: refused")
 		}
-		fixture := newManifestDevStartupFixture(t, manifestDevHoldingMain, `#!/bin/sh
-set -eu
-case "${1:-}:${2:-}" in
-  install:) mkdir -p node_modules ;;
-  run:build) mkdir -p dist; printf 'dev\n' > dist/index.html ;;
-  run:dev) mkdir -p ../sealed; chmod 000 ../sealed; exec "$WAILS_TEST_HELPER" -test.run='^TestManifestDevFrontendHelper$' ;;
-  *) exit 2 ;;
-esac
-`)
-		sealed := filepath.Join(fixture.root, "sealed")
-		t.Cleanup(func() { _ = os.Chmod(sealed, 0o755) })
-		err := runManifestDevContext(t.Context(), &DevOptions{VitePort: fixture.port})
+		err := runManifestDevContextWithOps(t.Context(), &DevOptions{VitePort: fixture.port}, ops)
 		assert.ErrorContains(t, err, "watch project")
-		for _, path := range []string{fixture.frontendLog, fixture.backendLog} {
-			for _, pid := range manifestDevLoggedPIDs(t, path) {
-				waitForManifestDevCondition(t, 5*time.Second, func() bool { return !manifestDevProcessAlive(pid) })
-			}
-		}
+		// The watcher comes first, so a session that cannot watch starts nothing.
+		assert.Empty(t, manifestDevLoggedPIDs(t, fixture.frontendLog))
+		assert.Empty(t, manifestDevLoggedPIDs(t, fixture.backendLog))
 	})
 }
 
@@ -534,11 +524,12 @@ func TestManifestDevReportsUnexpectedOwnedProcessExit(t *testing.T) {
 			time.Sleep(manifestBackendReadinessDelay + 100*time.Millisecond)
 			backendPID := manifestDevLoggedPIDs(t, fixture.backendLog)[0]
 			frontendPID := manifestDevLoggedPIDs(t, fixture.frontendLog)[0]
-			pid := frontendPID
+			pid, signal := frontendPID, syscall.SIGTERM
 			if processName == "backend" {
-				pid = backendPID
+				// An application that stops cleanly has been closed, not crashed.
+				pid, signal = backendPID, syscall.SIGKILL
 			}
-			require.NoError(t, syscall.Kill(pid, syscall.SIGTERM))
+			require.NoError(t, syscall.Kill(pid, signal))
 
 			select {
 			case err := <-done:

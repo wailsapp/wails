@@ -37,7 +37,7 @@ It lets you build a native desktop application entirely in Go, with no web front
 
 Here's `wails3 setup` rebuilt with the toolkit. It has the same steps, text and behaviour as the web wizard, drawn natively:
 
-@image{light="/assets/screenshots/gpu-ui/setup-welcome-light.png" dark="/assets/screenshots/gpu-ui/setup-welcome-dark.png" alt="The Welcome step of the wails3 setup wizard drawn by the GPU UI toolkit, with the Wails logo, a Let's Start button and a sidebar listing the seven setup stages." expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="The Welcome step of the wails3 setup wizard drawn by the FluidUI toolkit, with the Wails logo, a Let's Start button and a sidebar listing the seven setup stages." expand}
 
 *The API is so flexible, you can make your GPU apps look just like your web ones.*
 

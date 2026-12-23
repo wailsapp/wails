@@ -1,0 +1,15 @@
+[
+ {"name":"top","anchor":{"X":120,"Y":130,"W":80,"H":30},"options":{},"want":{"X":110,"Y":92,"W":100,"H":28},"side":"top","arrow":true},
+ {"name":"bottom","anchor":{"X":120,"Y":130,"W":80,"H":30},"options":{"Side":"bottom"},"want":{"X":110,"Y":170,"W":100,"H":28},"side":"bottom","arrow":true},
+ {"name":"left","anchor":{"X":120,"Y":130,"W":80,"H":30},"options":{"Side":"left"},"want":{"X":10,"Y":131,"W":100,"H":28},"side":"left","arrow":true},
+ {"name":"right","anchor":{"X":120,"Y":130,"W":80,"H":30},"options":{"Side":"right"},"want":{"X":210,"Y":131,"W":100,"H":28},"side":"right","arrow":true},
+ {"name":"top-flips","anchor":{"X":120,"Y":5,"W":80,"H":30},"options":{},"want":{"X":110,"Y":45,"W":100,"H":28},"side":"bottom","arrow":true},
+ {"name":"bottom-flips","anchor":{"X":120,"Y":270,"W":80,"H":20},"options":{"Side":"bottom"},"want":{"X":110,"Y":232,"W":100,"H":28},"side":"top","arrow":true},
+ {"name":"left-flips","anchor":{"X":5,"Y":130,"W":40,"H":30},"options":{"Side":"left"},"want":{"X":55,"Y":131,"W":100,"H":28},"side":"right","arrow":true},
+ {"name":"right-flips","anchor":{"X":285,"Y":130,"W":30,"H":30},"options":{"Side":"right"},"want":{"X":175,"Y":131,"W":100,"H":28},"side":"left","arrow":true},
+ {"name":"shift","anchor":{"X":0,"Y":130,"W":40,"H":30},"options":{"CollisionPadding":8},"want":{"X":8,"Y":92,"W":100,"H":28},"side":"top","arrow":true},
+ {"name":"shift-hides-arrow","anchor":{"X":300,"Y":130,"W":20,"H":30},"options":{"CollisionPadding":8},"want":{"X":212,"Y":92,"W":100,"H":28},"side":"top","arrow":false},
+ {"name":"rtl-start","anchor":{"X":120,"Y":130,"W":80,"H":30},"direction":"rtl","options":{"Align":"start"},"want":{"X":100,"Y":92,"W":100,"H":28},"side":"top","arrow":true},
+ {"name":"offsets","anchor":{"X":120,"Y":130,"W":80,"H":30},"options":{"Side":"right","Align":"start","SideOffset":6,"AlignOffset":7},"want":{"X":216,"Y":137,"W":100,"H":28},"side":"right","arrow":true},
+ {"name":"no-collisions","anchor":{"X":0,"Y":5,"W":40,"H":30},"options":{"DisableCollisions":true},"want":{"X":-30,"Y":-33,"W":100,"H":28},"side":"top","arrow":true}
+]

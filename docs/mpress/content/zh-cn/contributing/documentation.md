@@ -24,15 +24,15 @@ Wails v3使用**M-Press**将 Markdown 转换为此文档站点。你可以修正
 
 ### 下载可执行文件
 
-打开[最新稳定版 M-Press 发布页面](https://github.com/leaanthony/mpress/releases/tag/v1.0.34)，或在下方下载对应的归档文件。ARM64 包括 Apple Silicon；AMD64 是常见的 Intel/AMD PC 架构。
+打开[最新稳定版 M-Press 发布页面](https://github.com/leaanthony/mpress/releases/tag/v1.0.38)，或在下方下载对应的归档文件。ARM64 包括 Apple Silicon；AMD64 是常见的 Intel/AMD PC 架构。
 
 | 计算机 | AMD64 / Intel | ARM64 / Apple Silicon |
 | --- | --- | --- |
-| macOS | [mpress-darwin-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-darwin-amd64.tar.gz) | [mpress-darwin-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-darwin-arm64.tar.gz) |
-| Linux | [mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-linux-amd64.tar.gz) | [mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-linux-arm64.tar.gz) |
-| Windows | [mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-windows-amd64.zip) | [mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-windows-arm64.zip) |
+| macOS | [mpress-darwin-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-darwin-amd64.tar.gz) | [mpress-darwin-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-darwin-arm64.tar.gz) |
+| Linux | [mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-linux-amd64.tar.gz) | [mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-linux-arm64.tar.gz) |
+| Windows | [mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-windows-amd64.zip) | [mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-windows-arm64.zip) |
 
-从同一发布版本下载[checksums.txt](https://github.com/leaanthony/mpress/releases/download/v1.0.34/checksums.txt)。在下载目录中计算归档文件的 SHA-256 哈希值，并与`checksums.txt`中该文件名对应的行进行比较：
+从同一发布版本下载[checksums.txt](https://github.com/leaanthony/mpress/releases/download/v1.0.38/checksums.txt)。在下载目录中计算归档文件的 SHA-256 哈希值，并与`checksums.txt`中该文件名对应的行进行比较：
 
 @tabs
 [macOS]
@@ -101,7 +101,7 @@ mpress version
 如果你已经在使用 Go，也可以改为构建最新稳定版。查看其`go.mod`以确定所需的工具链；Go 的自动工具链选择功能可能会下载该工具链。本次文档编写所用的发布版本需要 Go 1.26.11 或更高版本。
 
 ```sh
-go install github.com/leaanthony/mpress/cmd/mpress@v1.0.34
+go install github.com/leaanthony/mpress/cmd/mpress@v1.0.38
 mpress version
 ```
 

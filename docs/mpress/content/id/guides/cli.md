@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-Tag diteruskan sebagai `EXTRA_TAGS` ke Taskfile yang mendasarinya. Menetapkan `WAILS_PUREGO=1` akan menambahkan tag `purego` ke `build`, `package`, dan `dev` tanpa flag; lihat [build tanpa CGO](/experimental/#cgo-free-builds-purego).
+Tag diteruskan sebagai `EXTRA_TAGS` ke Taskfile yang mendasarinya. Menetapkan `WAILS_PUREGO=1` akan menambahkan tag `purego` ke `build`, `package`, dan `dev` tanpa flag; lihat [Build tanpa CGO](/experimental/purego/).
 
 @note{type="info"}
 Ini setara dengan menjalankan `wails3 task build`, yang akan menjalankan tugas `build` dalam Taskfile utama proyek. Semua variabel CLI yang diberikan kepada `build` diteruskan ke tugas yang mendasarinya. Anda dapat menyesuaikan proses build dengan mengedit file `Taskfile.yml`.
@@ -496,7 +496,8 @@ Perintah alat menyediakan utilitas untuk pengembangan dan penelusuran kesalahan.
 
 ### `tool checkport`
 
-Memeriksa apakah suatu port terbuka. Berguna untuk menguji apakah vite sedang berjalan.
+Memeriksa apakah suatu port TCP terbuka. Berguna untuk menguji apakah Vite sedang berjalan.
+URL HTTP dan HTTPS menggunakan port 80 dan 443 kecuali port dinyatakan secara eksplisit.
 
 ```bash
 wails3 tool checkport [flags]
@@ -506,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Flag | Deskripsi | Default |
 | --- | --- | --- |
-| `-port` | Port yang akan diperiksa | `9245` |
-| `-host` | Host yang akan diperiksa | `localhost` |
+| `-u` | URL yang akan diperiksa |  |
+| `-h` | Host yang akan diperiksa | `localhost` |
+| `-p` | Port yang akan diperiksa (wajib jika tanpa `-u`) |  |
 
 ### `tool watcher`
 
@@ -663,7 +665,23 @@ wails3 tool has-cc
 
 ## Perintah Pembaruan
 
-Perintah pembaruan membantu mengelola dan memperbarui aset proyek. Semua perintah pembaruan menggunakan perintah dasar: `wails3 update <command>`.
+Perintah pembaruan mengelola instalasi CLI dan aset proyek.
+
+### `update`
+
+Memperbarui CLI yang sedang berjalan secara langsung, termasuk instalasi di luar direktori biner Go default.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+Versi stabil secara default menggunakan pembaruan stabil. Versi dengan sufiks prarilis (termasuk build beta, RC, dan dev) secara default menggunakan pembaruan nightly, yang memakai tag `vX.Y.0-nightly.DATE` terbaru. Kedua flag kanal tidak dapat digabungkan. Beralih kanal secara eksplisit dapat menginstal versi yang lebih rendah; pembaruan otomatis tidak pernah menurunkan versi. Kanal yang tidak tersedia menghasilkan galat tanpa mengubah CLI yang terinstal.
+
+Perintah ini memerlukan Go dan akses tulis ke direktori instalasi CLI. Perintah ini membuat pengganti dalam direktori sementara di samping berkas yang dapat dieksekusi, mempertahankan izin, lalu mengganti berkas asli. Jika dijalankan melalui symlink, perintah ini memperbarui target symlink tersebut. Build yang gagal tidak mengubah berkas asli yang dapat dieksekusi. Di Windows, proses penggantian mengubah nama image yang sedang berjalan, lalu melakukan rollback jika instalasi biner baru gagal; cadangan yang terkunci akan dibersihkan oleh pembaruan berikutnya.
+
+Tindakan ini memperbarui instalasi CLI. Perbarui dependensi Wails proyek Anda secara terpisah bila diperlukan. Subperintah `update cli` dan `update build-assets` tetap tersedia.
 
 ### `update cli`
 
@@ -718,7 +736,7 @@ Perintah utilitas menyediakan pintasan praktis untuk tugas umum. Gunakan perinta
 
 ### `docs`
 
-Membuka dokumentasi Wails di peramban bawaan Anda.
+Membuka situs web dokumentasi di peramban default Anda. Perintah ini tidak menerima flag dan tidak menyajikan dokumentasi dari komputer Anda.
 
 ```bash
 wails3 docs
@@ -734,7 +752,7 @@ wails3 releasenotes [flags]
 
 #### Flag
 
-| Flag | Deskripsi | Bawaan |
+| Flag | Flag | Default |
 | --- | --- | --- |
 | `-v` | Versi yang catatan rilisnya akan ditampilkan |  |
 | `-n` | Nonaktifkan keluaran berwarna | `false` |

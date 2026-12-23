@@ -1,0 +1,47 @@
+package main
+
+import (
+	"log"
+
+	"{{.ModulePath}}/views"
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/view"
+)
+
+func main() {
+	preferences := &views.Preferences{}
+	if err := preferences.Open(); err != nil {
+		log.Print(err)
+	}
+
+	bindings := view.NewBindings()
+	views.Register(bindings, preferences)
+	page, err := view.LoadView(views.Files, "preferences.view.json", bindings)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	appearance := func(choice string) {
+		switch choice {
+		case "light":
+			page.SetAppearance(view.AppearanceLight)
+		case "dark":
+			page.SetAppearance(view.AppearanceDark)
+		default:
+			page.SetAppearance(view.AppearanceSystem)
+		}
+	}
+	appearance(preferences.Appearance.Get())
+	preferences.Appearance.Watch(appearance)
+
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+		Content: view.Content(page, view.OnError(func(err error) { log.Print(err) })),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

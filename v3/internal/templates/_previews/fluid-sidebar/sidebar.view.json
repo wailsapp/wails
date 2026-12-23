@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "name": "Translucent sidebar",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Translucent sidebar",
+      "title": "Translucent sidebar",
+      "width": 900,
+      "height": 600,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "0px",
+          "padding": "0px",
+          "scroll": false
+        },
+        "style": {
+          "flex-direction": "row"
+        },
+        "children": [
+          {
+            "id": "sidebar",
+            "type": "sidebar",
+            "props": {
+              "gap": "6px",
+              "padding": "12px",
+              "width": "220px"
+            },
+            "children": [
+              {
+                "id": "sidebar-title",
+                "type": "heading",
+                "props": {
+                  "level": 4,
+                  "text": "Sidebar"
+                }
+              },
+              {
+                "id": "sidebar-home",
+                "type": "button",
+                "props": {
+                  "label": "Home",
+                  "variant": "secondary"
+                }
+              },
+              {
+                "id": "sidebar-projects",
+                "type": "button",
+                "props": {
+                  "label": "Projects",
+                  "variant": "ghost"
+                }
+              },
+              {
+                "id": "sidebar-settings",
+                "type": "button",
+                "props": {
+                  "label": "Settings",
+                  "variant": "ghost"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pane",
+            "type": "column",
+            "props": {
+              "gap": "8px",
+              "padding": "32px"
+            },
+            "style": {
+              "flex-basis": "0px",
+              "flex-grow": "1",
+              "min-width": "0px"
+            },
+            "children": [
+              {
+                "id": "home-title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Home"
+                }
+              },
+              {
+                "id": "home-body",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "text": "Start here. Each item in the sidebar shows its own page."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

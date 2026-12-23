@@ -1,0 +1,87 @@
+[
+  {
+    "label": "Slide 2",
+    "size": 14,
+    "weight": 500,
+    "phase": 0.3125,
+    "lineHeight": 17.5
+  },
+  {
+    "label": "Direction · Settings",
+    "size": 14,
+    "weight": 500,
+    "phase": 0,
+    "lineHeight": 17.5
+  },
+  {
+    "label": "AV Wails Settings",
+    "size": 20,
+    "weight": 500,
+    "phase": 0.25,
+    "lineHeight": 25.0
+  },
+  {
+    "label": "Native GPU rendering",
+    "size": 36,
+    "weight": 600,
+    "phase": 0.5,
+    "lineHeight": 45.0
+  },
+  {
+    "label": "Small labels 0123456789",
+    "size": 11,
+    "weight": 400,
+    "phase": 0.75,
+    "lineHeight": 13.75
+  },
+  {
+    "label": "Medium labels 0123456789",
+    "size": 16,
+    "weight": 400,
+    "phase": 0.25,
+    "lineHeight": 20.0
+  },
+  {
+    "label": "Bold labels 0123456789",
+    "size": 14,
+    "weight": 700,
+    "phase": 0.5,
+    "lineHeight": 17.5
+  },
+  {
+    "label": "Ångström · office · é · AV",
+    "size": 18,
+    "weight": 400,
+    "phase": 0.75,
+    "lineHeight": 22.5
+  },
+  {
+    "label": "Fractional font size",
+    "size": 14.5,
+    "weight": 500,
+    "phase": 0.125,
+    "lineHeight": 18.125
+  },
+  {
+    "label": "日本語 が 日本語",
+    "size": 18,
+    "weight": 400,
+    "phase": 0.25,
+    "lineHeight": 22.5
+  },
+  {
+    "label": "مرحبا بالعالم",
+    "size": 20,
+    "weight": 400,
+    "phase": 0.5,
+    "lineHeight": 25.0
+  },
+  {
+    "label": "Translucent Wails text",
+    "size": 14,
+    "weight": 500,
+    "phase": 0.75,
+    "opacity": 0.57,
+    "lineHeight": 17.5
+  }
+]

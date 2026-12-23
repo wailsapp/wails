@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="試験的機能"}
-モバイル対応は試験段階であり、今後のリリースで変更される可能性があります。
-
-@end
-
 ネイティブモバイル機能は、次の 2 つの方法で公開されます。
 
 - **プラットフォーム別マネージャー** — `//go:build ios` ファイル内の `application.IOS` と、`//go:build android` ファイル内の `application.Android`。プラットフォーム固有の処理には、これらを使用してください。プラットフォーム別 API の全体については、[iOS](/guides/mobile/ios/) および [Android](/guides/mobile/android/) のリファレンスを参照してください。

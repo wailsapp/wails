@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | Neuere TUI-Variante von `doctor`. |
 | `wails3 version` | Gibt die CLI-Version aus. |
 | `wails3 releasenotes` | Gibt die aktuellen Versionshinweise aus. |
-| `wails3 docs` | Öffnet die Dokumentationswebsite im Browser. |
+| `wails3 docs` | Öffnen Sie die Dokumentationswebsite in Ihrem Browser. |
 | `wails3 sponsor` | Öffnet die Sponsorenseite. |
 
 ## Generierung
@@ -54,7 +54,17 @@ wails3 <command> --help
 
 ## Aktualisierung
 
-`wails3 update <subcommand>`:
+`wails3 update` aktualisiert die laufende CLI direkt. Stabile Installationen verbleiben auf stabilen Releases, während Vorabversions- und Entwicklungsinstallationen im Nightly-Kanal verbleiben. Eine Go-Toolchain und Schreibzugriff auf das Installationsverzeichnis sind erforderlich.
+
+| Befehl | Beschreibung |
+| --- | --- |
+| `update` | Die neueste Version im aktuellen Stable-/Nightly-Kanal installieren. |
+| `update -nightly` | Zur neuesten Nightly-Version wechseln. |
+| `update -stable` | Zur neuesten stabilen Version wechseln. |
+
+Die Optionen für den Kanalwechsel schließen einander aus. Beim Wechsel des Kanals wird möglicherweise eine niedrigere Version installiert. Wenn im angeforderten Kanal kein Release verfügbar ist, meldet der Befehl einen Fehler. Das Update folgt symbolischen Links, behält die Ausführungsberechtigungen bei und ersetzt die Binärdatei erst nach einem erfolgreichen Build. Unter Windows wird das laufende Programmabbild während des Ersetzens umbenannt und beiseitegelegt; eine Sicherung kann bestehen bleiben, bis sie bei einem späteren Update entfernt werden kann.
+
+Weitere Update-Unterbefehle:
 
 | Unterbefehl | Beschreibung |
 | --- | --- |

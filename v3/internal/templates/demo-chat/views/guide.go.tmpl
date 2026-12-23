@@ -1,0 +1,91 @@
+package views
+
+import (
+	"encoding/json"
+	"fmt"
+	"slices"
+	"strings"
+)
+
+// Bird is one entry in the guide, and one row of the side list.
+type Bird struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	Habitat string `json:"habitat"`
+	Food    string `json:"food"`
+	Size    string `json:"size"`
+	Season  string `json:"season"`
+	Song    string `json:"song"`
+	Note    string `json:"note"`
+}
+
+// Guide is the local data source: everything Chat knows comes from one JSON file,
+// so no account or network is involved. Answer is a keyword search. To talk to a
+// real model instead, change Answer and leave the rest of the project alone.
+type Guide struct {
+	Birds []Bird
+}
+
+// OpenGuide reads the bundled data.
+func OpenGuide() (*Guide, error) {
+	source, err := Files.ReadFile("assets/birds.json")
+	if err != nil {
+		return nil, err
+	}
+	guide := &Guide{}
+	return guide, json.Unmarshal(source, &guide.Birds)
+}
+
+// topics are the words that say which part of an entry a question is about.
+var topics = []struct {
+	words []string
+	field func(Bird) string
+}{
+	{[]string{"eat", "food", "feed", "diet", "hunt"}, func(b Bird) string { return b.Food }},
+	{[]string{"where", "live", "habitat", "find", "nest"}, func(b Bird) string { return b.Habitat }},
+	{[]string{"big", "size", "long", "large", "small", "weigh"}, func(b Bird) string { return b.Size }},
+	{[]string{"when", "season", "month", "winter", "summer", "migrate"}, func(b Bird) string { return b.Season }},
+	{[]string{"sing", "song", "sound", "call", "hear"}, func(b Bird) string { return b.Song }},
+}
+
+// Answer finds what the guide says about a question.
+func (g *Guide) Answer(question string) string {
+	asked := strings.ToLower(question)
+	for _, bird := range g.Birds {
+		if !strings.Contains(asked, strings.ToLower(bird.Name)) {
+			continue
+		}
+		for _, topic := range topics {
+			if mentions(asked, topic.words) {
+				return topic.field(bird)
+			}
+		}
+		return fmt.Sprintf("%s %s %s", bird.Note, bird.Habitat, bird.Food)
+	}
+	return g.search(asked)
+}
+
+// search looks for the entries that mention what was asked, when no bird was named.
+func (g *Guide) search(asked string) string {
+	var found []string
+	for _, word := range strings.FieldsFunc(asked, func(r rune) bool { return !('a' <= r && r <= 'z') }) {
+		if len(word) < 5 {
+			continue
+		}
+		word = strings.TrimSuffix(word, "s")
+		for _, bird := range g.Birds {
+			text := strings.ToLower(bird.Habitat + " " + bird.Food + " " + bird.Season + " " + bird.Song)
+			if strings.Contains(text, word) && !slices.Contains(found, bird.Name) {
+				found = append(found, bird.Name)
+			}
+		}
+	}
+	if len(found) == 0 {
+		return "I only know what is in this guide, and that is not in it. Try naming a bird, or ask about a place or a food, such as rivers, woodland or insects."
+	}
+	return "The guide mentions that for: " + strings.Join(found, ", ") + ". Choose one on the left to read more."
+}
+
+func mentions(text string, words []string) bool {
+	return slices.ContainsFunc(words, func(word string) bool { return strings.Contains(text, word) })
+}

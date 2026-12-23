@@ -1,0 +1,346 @@
+{
+ "days": [
+  {
+   "day": "8 Oct",
+   "weekday": "Thu",
+   "revenue": 3083,
+   "last": 3090,
+   "orders": 77,
+   "visitors": 2379
+  },
+  {
+   "day": "9 Oct",
+   "weekday": "Fri",
+   "revenue": 3230,
+   "last": 3149,
+   "orders": 74,
+   "visitors": 2297
+  },
+  {
+   "day": "10 Oct",
+   "weekday": "Sat",
+   "revenue": 4232,
+   "last": 4030,
+   "orders": 98,
+   "visitors": 2991
+  },
+  {
+   "day": "11 Oct",
+   "weekday": "Sun",
+   "revenue": 4169,
+   "last": 4043,
+   "orders": 101,
+   "visitors": 3021
+  },
+  {
+   "day": "12 Oct",
+   "weekday": "Mon",
+   "revenue": 3709,
+   "last": 3288,
+   "orders": 90,
+   "visitors": 2818
+  },
+  {
+   "day": "13 Oct",
+   "weekday": "Tue",
+   "revenue": 3466,
+   "last": 2951,
+   "orders": 83,
+   "visitors": 2467
+  },
+  {
+   "day": "14 Oct",
+   "weekday": "Wed",
+   "revenue": 3504,
+   "last": 2979,
+   "orders": 80,
+   "visitors": 2471
+  },
+  {
+   "day": "15 Oct",
+   "weekday": "Thu",
+   "revenue": 3591,
+   "last": 3123,
+   "orders": 86,
+   "visitors": 2700
+  },
+  {
+   "day": "16 Oct",
+   "weekday": "Fri",
+   "revenue": 3586,
+   "last": 3020,
+   "orders": 85,
+   "visitors": 2582
+  },
+  {
+   "day": "17 Oct",
+   "weekday": "Sat",
+   "revenue": 4610,
+   "last": 3826,
+   "orders": 112,
+   "visitors": 3522
+  },
+  {
+   "day": "18 Oct",
+   "weekday": "Sun",
+   "revenue": 4303,
+   "last": 3560,
+   "orders": 101,
+   "visitors": 3028
+  },
+  {
+   "day": "19 Oct",
+   "weekday": "Mon",
+   "revenue": 3547,
+   "last": 2890,
+   "orders": 87,
+   "visitors": 2670
+  },
+  {
+   "day": "20 Oct",
+   "weekday": "Tue",
+   "revenue": 3585,
+   "last": 3063,
+   "orders": 81,
+   "visitors": 2441
+  },
+  {
+   "day": "21 Oct",
+   "weekday": "Wed",
+   "revenue": 3559,
+   "last": 2995,
+   "orders": 89,
+   "visitors": 2734
+  },
+  {
+   "day": "22 Oct",
+   "weekday": "Thu",
+   "revenue": 3278,
+   "last": 3120,
+   "orders": 80,
+   "visitors": 2425
+  },
+  {
+   "day": "23 Oct",
+   "weekday": "Fri",
+   "revenue": 3337,
+   "last": 3113,
+   "orders": 83,
+   "visitors": 2635
+  },
+  {
+   "day": "24 Oct",
+   "weekday": "Sat",
+   "revenue": 4327,
+   "last": 3998,
+   "orders": 100,
+   "visitors": 2994
+  },
+  {
+   "day": "25 Oct",
+   "weekday": "Sun",
+   "revenue": 4715,
+   "last": 4097,
+   "orders": 113,
+   "visitors": 3490
+  },
+  {
+   "day": "26 Oct",
+   "weekday": "Mon",
+   "revenue": 3711,
+   "last": 3522,
+   "orders": 85,
+   "visitors": 2669
+  },
+  {
+   "day": "27 Oct",
+   "weekday": "Tue",
+   "revenue": 3833,
+   "last": 3494,
+   "orders": 89,
+   "visitors": 2704
+  },
+  {
+   "day": "28 Oct",
+   "weekday": "Wed",
+   "revenue": 4289,
+   "last": 3667,
+   "orders": 101,
+   "visitors": 3223
+  },
+  {
+   "day": "29 Oct",
+   "weekday": "Thu",
+   "revenue": 4153,
+   "last": 3561,
+   "orders": 102,
+   "visitors": 3196
+  },
+  {
+   "day": "30 Oct",
+   "weekday": "Fri",
+   "revenue": 4230,
+   "last": 3751,
+   "orders": 98,
+   "visitors": 2980
+  },
+  {
+   "day": "31 Oct",
+   "weekday": "Sat",
+   "revenue": 5673,
+   "last": 4408,
+   "orders": 133,
+   "visitors": 4021
+  },
+  {
+   "day": "1 Nov",
+   "weekday": "Sun",
+   "revenue": 5491,
+   "last": 4435,
+   "orders": 129,
+   "visitors": 4023
+  },
+  {
+   "day": "2 Nov",
+   "weekday": "Mon",
+   "revenue": 4479,
+   "last": 3457,
+   "orders": 110,
+   "visitors": 3406
+  },
+  {
+   "day": "3 Nov",
+   "weekday": "Tue",
+   "revenue": 4532,
+   "last": 3531,
+   "orders": 105,
+   "visitors": 3172
+  },
+  {
+   "day": "4 Nov",
+   "weekday": "Wed",
+   "revenue": 4604,
+   "last": 3463,
+   "orders": 108,
+   "visitors": 3274
+  },
+  {
+   "day": "5 Nov",
+   "weekday": "Thu",
+   "revenue": 4478,
+   "last": 3463,
+   "orders": 104,
+   "visitors": 3332
+  },
+  {
+   "day": "6 Nov",
+   "weekday": "Fri",
+   "revenue": 4458,
+   "last": 3337,
+   "orders": 106,
+   "visitors": 3191
+  }
+ ],
+ "channels": [
+  {
+   "name": "Direct",
+   "share": 38
+  },
+  {
+   "name": "Search",
+   "share": 31
+  },
+  {
+   "name": "Email",
+   "share": 18
+  },
+  {
+   "name": "Social",
+   "share": 13
+  }
+ ],
+ "regions": [
+  {
+   "name": "UK",
+   "revenue": 31800
+  },
+  {
+   "name": "IE",
+   "revenue": 9400
+  },
+  {
+   "name": "FR",
+   "revenue": 14200
+  },
+  {
+   "name": "DE",
+   "revenue": 18700
+  },
+  {
+   "name": "ES",
+   "revenue": 7600
+  }
+ ],
+ "orders": [
+  {
+   "customer": "Maya Okafor",
+   "item": "Linen apron",
+   "amount": 34
+  },
+  {
+   "customer": "Tom Rees",
+   "item": "Enamel mugs, pair",
+   "amount": 28
+  },
+  {
+   "customer": "Ines Duarte",
+   "item": "Oak chopping board",
+   "amount": 62
+  },
+  {
+   "customer": "Sam Whitlock",
+   "item": "Stoneware bowl set",
+   "amount": 85
+  },
+  {
+   "customer": "Priya Nair",
+   "item": "Beeswax candles",
+   "amount": 19
+  },
+  {
+   "customer": "Leo Martin",
+   "item": "Cast iron skillet",
+   "amount": 74
+  },
+  {
+   "customer": "Hanna Berg",
+   "item": "Wool throw",
+   "amount": 120
+  },
+  {
+   "customer": "Owen Price",
+   "item": "Coffee dripper",
+   "amount": 36
+  },
+  {
+   "customer": "Clara Rossi",
+   "item": "Tea towels, three",
+   "amount": 24
+  },
+  {
+   "customer": "Noah Green",
+   "item": "Bread tin",
+   "amount": 31
+  },
+  {
+   "customer": "Aisha Khan",
+   "item": "Ceramic vase",
+   "amount": 58
+  },
+  {
+   "customer": "Ben Carter",
+   "item": "Copper kettle",
+   "amount": 96
+  }
+ ]
+}

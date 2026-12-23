@@ -90,6 +90,7 @@ func TestMacOSOutputRejectsLegacyMarker(t *testing.T) {
 }
 
 func TestOutputLinkRejectsFileTarget(t *testing.T) {
+	needSymlinks(t)
 	if runtime.GOOS == "windows" {
 		t.Skip("symlink permissions vary on Windows")
 	}

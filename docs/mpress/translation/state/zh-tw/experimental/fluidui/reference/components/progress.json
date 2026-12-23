@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "d89e6be143b7552ad068",
+  "sourceFile": "experimental/fluidui/reference/components/progress.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineText": "範例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "35287affafc400ea15839486540460c85c5a5a8fa2a7c153c3e8d71c3ec1933d",
+      "machineHash": "35287affafc400ea15839486540460c85c5a5a8fa2a7c153c3e8d71c3ec1933d",
+      "machineText": "這是繪製上圖的程式碼。它會傳回 `Element`，您可以將其放在視窗樹中任何接受此型別的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "targetHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "machineHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "machineText": "NewProgress",
+      "status": "machine-translated",
+      "sourcePreview": "NewProgress",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "93fde6a9438651227c3e558c3ef192d0f1384958f08453c7027d6c8f43d0fab0",
+      "targetHash": "a779119bfac8d255e8d7e12fa7a2f5e4cb1f10330ecf8af7ce0508e6aef32289",
+      "machineHash": "a779119bfac8d255e8d7e12fa7a2f5e4cb1f10330ecf8af7ce0508e6aef32289",
+      "machineText": "NewProgress 以 0（尚未開始）到 1（完成）之間的值顯示工作的完成程度。隨著工作進行變更 Widget.Value，或使用 BindNumber 將其繫結。",
+      "status": "machine-translated",
+      "sourcePreview": "NewProgress shows how far a task has got, as value from 0 (nothing) to 1 (done). Change Widget.Value…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "c7248fcb6570880b8979224da63936cb41cdd33598d746be4089b113daa5173e",
+      "targetHash": "400bacd833b4fabf471da4f2c0c9b719311d73e7adb4dbeb820448eb88459b76",
+      "machineHash": "400bacd833b4fabf471da4f2c0c9b719311d73e7adb4dbeb820448eb88459b76",
+      "machineText": "若要在終端機中閱讀此 API，請執行 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewProgress`，並使用上方任一名稱。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewProgress`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "fm-description": {
+      "sourceHash": "0150124638e90507155a6a0725b5d7593c58b954381a7883134f7a38cf1c26f7",
+      "targetHash": "6999bd697b60b2c3d53b9809e489d981e8b2dbd18b655fc4032879cfcb76623e",
+      "machineHash": "6999bd697b60b2c3d53b9809e489d981e8b2dbd18b655fc4032879cfcb76623e",
+      "machineText": "進度列以 0 到 1 之間的比例顯示工作完成的程度。隨著工作進行變更其 Widget.Value，或將其繫結至數字。",
+      "status": "machine-translated",
+      "sourcePreview": "A progress bar shows how far along a task is, as a fraction from 0 to 1. Change its Widget.Value as …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "fm-title": {
+      "sourceHash": "4664827f8e89019280ba99cd889f9ea31eaeecf6fc1bb7541c4a0e546685599f",
+      "targetHash": "c1864e40ee248bda7394a37b8ddcbd8279444c2bdaa0de1d765792bbfa65a4fa",
+      "machineHash": "c1864e40ee248bda7394a37b8ddcbd8279444c2bdaa0de1d765792bbfa65a4fa",
+      "machineText": "進度",
+      "status": "machine-translated",
+      "sourcePreview": "Progress",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "3af7a6b086087df457fe4afcd676e3ba242679d72c01280bab346b35b5dadc2a",
+      "targetHash": "76fb73873c57fda8914220fceb0c038c0a566a817a2b3158eded498820186272",
+      "machineHash": "76fb73873c57fda8914220fceb0c038c0a566a817a2b3158eded498820186272",
+      "machineText": "兩個附有說明文字的進度列：正在上傳照片，進度為 60%，已填滿一部分；備份完成，已填滿至末端",
+      "status": "machine-translated",
+      "sourcePreview": "Two progress bars with captions: Uploading photos at 60 percent, partly filled, and Backup complete,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "3af7a6b086087df457fe4afcd676e3ba242679d72c01280bab346b35b5dadc2a",
+      "targetHash": "76fb73873c57fda8914220fceb0c038c0a566a817a2b3158eded498820186272",
+      "machineHash": "76fb73873c57fda8914220fceb0c038c0a566a817a2b3158eded498820186272",
+      "machineText": "兩個附有說明文字的進度列：正在上傳照片，進度為 60%，已填滿一部分；備份完成，已填滿至末端",
+      "status": "machine-translated",
+      "sourcePreview": "Two progress bars with captions: Uploading photos at 60 percent, partly filled, and Backup complete,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:28Z"
+    }
+  }
+}

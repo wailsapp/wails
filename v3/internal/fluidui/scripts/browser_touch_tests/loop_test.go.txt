@@ -1,0 +1,32 @@
+package stage
+
+import (
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"os"
+	"testing"
+)
+
+func TestMain(m *testing.M) {
+	g := &touchAuditLoop{tests: m}
+	if err := gpu.RunGame(g); err != nil {
+		panic(err)
+	}
+	os.Exit(g.code)
+}
+
+type touchAuditLoop struct {
+	tests *testing.M
+	ran   bool
+	code  int
+}
+
+func (g *touchAuditLoop) Update() error {
+	if g.ran {
+		return gpu.Termination
+	}
+	g.ran = true
+	g.code = g.tests.Run()
+	return nil
+}
+func (*touchAuditLoop) Draw(*gpu.Image)         {}
+func (*touchAuditLoop) Layout(int, int) (int, int) { return 160, 120 }

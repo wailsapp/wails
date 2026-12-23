@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ac3b68727eedf6e46fbd",
+  "sourceFile": "experimental/fluidui/reference/components/breadcrumb.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "eba508374ca41fdc146a8f30fa3b6ec785e7fc2a8155cb7ae10111e9118747b6",
+      "machineHash": "eba508374ca41fdc146a8f30fa3b6ec785e7fc2a8155cb7ae10111e9118747b6",
+      "machineText": "Voici le code qui a généré l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre accepte ce type d’élément.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "targetHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineText": "NewBreadcrumb",
+      "status": "machine-translated",
+      "sourcePreview": "NewBreadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "targetHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineText": "BreadcrumbProps",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "targetHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineText": "BreadcrumbItem",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbItem",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "7bd8774e191ad4bb2f1a7404599f9ff1bb17f2a7b674355316943be8c72e2780",
+      "targetHash": "4cf0f61910a04ffab6a0cc04546e5d6b5c43a46fb4915edffbd5927f8bb2eeec",
+      "machineHash": "4cf0f61910a04ffab6a0cc04546e5d6b5c43a46fb4915edffbd5927f8bb2eeec",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb` avec l’un des noms ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "fm-description": {
+      "sourceHash": "6688d8f918514d7b2abb798bf0f3bf7b57572d5153b59f564b9df4bb159237e7",
+      "targetHash": "d427d95277fd0dd9f3dfd8b286e775bd00347b8bb51b8c57841b1ecfc990eb5c",
+      "machineHash": "d427d95277fd0dd9f3dfd8b286e775bd00347b8bb51b8c57841b1ecfc990eb5c",
+      "machineText": "Un fil d’Ariane indique la position de l’utilisateur dans une hiérarchie sous la forme d’une suite de liens et lui permet de remonter dans celle-ci. L’élément marqué « Actuel » correspond à la page actuelle.",
+      "status": "machine-translated",
+      "sourcePreview": "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T10:34:12Z"
+    },
+    "fm-title": {
+      "sourceHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",
+      "targetHash": "729d5d0dea80f0a85c21660e937e746a251337a9afe0311a177b89d8eb7bf765",
+      "machineHash": "729d5d0dea80f0a85c21660e937e746a251337a9afe0311a177b89d8eb7bf765",
+      "machineText": "Fil d’Ariane",
+      "status": "machine-translated",
+      "sourcePreview": "Breadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "4fadacfa2802050fe51cf25fa84564c36a65a652989652700d5f90ee8236df22",
+      "machineHash": "4fadacfa2802050fe51cf25fa84564c36a65a652989652700d5f90ee8236df22",
+      "machineText": "Un fil d’Ariane affichant Accueil, Composants et Fil d’Ariane, séparés par des chevrons, le dernier élément étant en gras, au-dessus d’une ligne invitant à cliquer sur un élément du fil",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "4fadacfa2802050fe51cf25fa84564c36a65a652989652700d5f90ee8236df22",
+      "machineHash": "4fadacfa2802050fe51cf25fa84564c36a65a652989652700d5f90ee8236df22",
+      "machineText": "Un fil d’Ariane affichant Accueil, Composants et Fil d’Ariane, séparés par des chevrons, le dernier élément étant en gras, au-dessus d’une ligne invitant à cliquer sur un élément du fil",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:16Z"
+    }
+  }
+}

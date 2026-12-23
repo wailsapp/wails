@@ -20,6 +20,10 @@ on:
         description: Run every platform and template check
         type: boolean
         default: true
+  # The merge queue runs the full suite on exactly what will land, so pull
+  # requests from maintainers can use quick CI.
+  merge_group:
+    types: [checks_requested]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     # The branch ruleset requiring "v3 Build Results" covers master and
@@ -36,9 +40,12 @@ concurrency:
 
 jobs:
   # The workflow runs on every PR so that "v3 Build Results" always reports and
-  # can be a required check. Maintainer PRs get quick CI; other PRs and releases
-  # get the full suite. The test jobs only run when v3 changed; otherwise
-  # they are skipped and the results job passes.
+  # can be a required check. PRs into the default branch from authors with
+  # write access get quick CI; the merge queue, other PRs and every PR into
+  # releases/** (which cannot use a merge queue) get the full suite, so
+  # nothing merges without it. Manual and workflow_call runs get the
+  # full suite unless they pass full: false. The test jobs only run when v3
+  # changed; otherwise they are skipped and the results job passes.
   changes:
     name: Detect v3 changes
     runs-on: ubuntu-latest
@@ -53,45 +60,62 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      - name: Choose CI scope from PR author permissions
+      - name: Choose CI scope
         id: scope
         uses: actions/github-script@v7
         env:
           REQUEST_FULL: ${{ inputs.full }}
         with:
           script: |
-            if (context.eventName !== 'pull_request') {
-              core.setOutput('full', process.env.REQUEST_FULL === 'true');
-              return;
+            let full;
+            if (context.eventName === 'merge_group') {
+              full = true;
+            } else if (context.eventName !== 'pull_request') {
+              full = process.env.REQUEST_FULL !== 'false';
+            } else if (context.payload.pull_request.base.ref !== context.payload.repository.default_branch) {
+              // Merge queues only cover the default branch, so PRs into
+              // releases/** must pass the full suite before merging.
+              full = true;
+            } else {
+              // The author decides eligibility, never the actor who reruns CI.
+              let maintainer = false;
+              try {
+                const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                  ...context.repo,
+                  username: context.payload.pull_request.user.login,
+                });
+                maintainer = ['admin', 'maintain', 'write'].includes(data.permission);
+              } catch (error) {
+                core.warning(`Cannot verify maintainer permissions; running full CI: ${error.message}`);
+              }
+              full = !maintainer;
             }
-            // The author decides eligibility, never the actor who reruns CI.
-            let maintainer = false;
-            try {
-              const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
-                ...context.repo,
-                username: context.payload.pull_request.user.login,
-              });
-              maintainer = ['admin', 'maintain', 'write'].includes(data.permission);
-            } catch (error) {
-              core.warning(`Cannot verify maintainer permissions; running full CI: ${error.message}`);
-            }
-            core.setOutput('full', !maintainer);
-            core.info(maintainer ? 'Maintainer PR: quick CI' : 'Third-party PR: full CI');
+            core.setOutput('full', full);
+            core.info(full ? 'Full CI' : 'Quick CI');
 
       - name: Check for changes under v3/
         id: diff
-        # The checked-out PR merge commit has the base branch as its first
-        # parent, so this lists exactly what the PR changes. The diff runs
-        # outside the condition so a git failure fails the step instead of
-        # reading as "no v3 changes".
+        # A PR's checked-out merge commit has the base branch as its first
+        # parent. A merge group is compared with the base it was built on,
+        # which can be several commits back. The diff runs outside the
+        # condition so a git failure fails the step instead of reading as
+        # "no v3 changes".
         env:
           EVENT_NAME: ${{ github.event_name }}
+          MERGE_GROUP_BASE: ${{ github.event.merge_group.base_sha }}
         run: |
-          if [[ "$EVENT_NAME" != pull_request ]]; then
-            echo "v3=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          files="$(git diff --name-only HEAD^1 HEAD)"
+          case "$EVENT_NAME" in
+            pull_request) base=HEAD^1 ;;
+            merge_group)
+              git fetch --no-tags --depth=1 origin "$MERGE_GROUP_BASE"
+              base="$MERGE_GROUP_BASE"
+              ;;
+            *)
+              echo "v3=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
+          files="$(git diff --name-only "$base" HEAD)"
           if grep -qE '^(v3/|\.github/workflows/(build-and-test|cross-compile-test|gtk3-menu-test|msix-smoke)-v3\.yml$|\.github/scripts/prune-runner-apt-sources\.sh$)' <<< "$files"; then
             echo "v3=true" >> "$GITHUB_OUTPUT"
           else
@@ -181,7 +205,8 @@ jobs:
     name: Run Go Tests v3
     needs: [changes, test_js]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    # The slowest runs take about 21 minutes; leave room for a slow runner.
+    timeout-minutes: 45
     env:
       # Fail on a Go version mismatch instead of silently downloading a toolchain.
       GOTOOLCHAIN: local
@@ -251,25 +276,40 @@ jobs:
         env:
           CGO_LDFLAGS: -framework UniformTypeIdentifiers -mmacosx-version-min=10.13
         working-directory: v3
-        run: go test -v -timeout 10m ./...
+        # FluidUI's packages have their own job (test_fluidui): their tests alone take minutes.
+        run: go test -v -timeout 20m $(go list ./... | grep -Ev '/fluidui(/|$)')
+
+      - name: Run tests (mac, purego)
+        if: matrix.os == 'macos-latest'
+        env:
+          CGO_ENABLED: "0"
+        working-directory: v3
+        run: |
+          go run ./internal/puregocheck -tags purego resolve
+          go run ./internal/puregocheck -tags purego,private_mac_apis resolve
+          go run ./internal/puregocheck -tags purego,production resolve
+          go test -tags purego -timeout 20m ./pkg/application ./internal/assetserver/webview ./internal/objcblock ./pkg/services/dock ./pkg/services/notifications
+          go build -tags purego -o "$RUNNER_TEMP/wails-parity" ./tests/purego
+          GOGC=1 "$RUNNER_TEMP/wails-parity"
 
       - name: Run tests (windows)
         if: matrix.os == 'windows-latest'
+        shell: bash
         working-directory: v3
-        run: go test -v -timeout 10m ./...
+        run: go test -v -timeout 20m $(go list ./... | grep -Ev '/fluidui(/|$)')
 
       - name: Run tests (ubuntu) - GTK4 default
         if: matrix.os == 'ubuntu-latest'
         working-directory: v3
         # Skip service tests that hang in CI due to GTK4 display requirements
-        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" go test -v -timeout 10m -skip "TestService" ./...
+        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" go test -v -timeout 20m -skip "TestService" $(go list ./... | grep -Ev '/fluidui(/|$)')
 
       - name: Run tests (ubuntu) - GTK3 legacy
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
         working-directory: v3
         # Service lifecycle tests require a stable live GTK window/display and
         # are already covered by the platform-specific test suites.
-        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" go test -tags gtk3 -v -timeout 10m -skip "TestService" ./...
+        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" go test -tags gtk3 -v -timeout 20m -skip "TestService" $(go list ./... | grep -Ev '/fluidui(/|$)')
 
       - name: Build server mode for every target
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
@@ -288,16 +328,82 @@ jobs:
       - name: Run tests (ubuntu) - server mode
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
         working-directory: v3
-        run: go test -tags server -v -timeout 10m ./pkg/application
+        run: go test -tags server -v -timeout 20m ./pkg/application
 
       - name: Typecheck binding generator output
         working-directory: v3
         run: task generator:test:check
 
+  # FluidUI is an opt-in experiment with a large test suite of its own, so it runs apart from
+  # the general Go tests above (which leave /fluidui packages out). The GPU is Mesa's llvmpipe
+  # software renderer on a virtual display; FLUIDUI_NATIVE_TESTS turns on the tests that draw
+  # on a real device, and WAILS_FLUIDUI_SOFTWARE allows the software device for them.
+  #
+  # The suite is too long for one runner, so it runs in shards (see fluidui-tests.sh).
+  test_fluidui:
+    name: Run FluidUI Tests (${{ matrix.shard }})
+    needs: [changes, test_js]
+    if: needs.changes.outputs.v3 == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [constructor, gpu, stage-1, stage-2, rest]
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Install linux dependencies
+        run: |
+          ./.github/scripts/prune-runner-apt-sources.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-4-dev libwebkitgtk-6.0-dev libwayland-dev build-essential pkg-config xvfb x11-xserver-utils at-spi2-core xdg-desktop-portal-gtk mesa-utils libgl1-mesa-dri libegl1 libgles2 libxkbcommon-dev libxcursor-dev libxrandr-dev libxinerama-dev libxi-dev
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+          cache: true
+          cache-dependency-path: |
+            v3/go.sum
+
+      - name: Retrieve runtime build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: runtime-build-artifacts
+          path: v3/internal/runtime/desktop/@wailsio/runtime/
+
+      - name: Build the FluidUI browser demo (js/wasm)
+        if: matrix.shard == 'rest'
+        working-directory: v3
+        env:
+          GOOS: js
+          GOARCH: wasm
+          CGO_ENABLED: "0"
+        run: go build -o /dev/null ./internal/fluidui/cmd/fluidui-web
+
+      - name: Run FluidUI tests (Xvfb, Mesa llvmpipe)
+        working-directory: v3
+        env:
+          # The CJK fallback font is downloaded and verified on first use.
+          FLUIDUI_FETCH_FONTS: "1"
+          FLUIDUI_NATIVE_TESTS: "1"
+          WAILS_FLUIDUI_SOFTWARE: "1"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          GALLIUM_DRIVER: llvmpipe
+        # internal/fluidui/stage's native tests each run in a GPU frame of their own (see its
+        # TestMain), which keeps the package's peak memory well under a runner's 16 GB.
+        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" ../.github/scripts/fluidui-tests.sh ${{ matrix.shard }} -timeout 30m
+
   cleanup:
     name: Cleanup build artifacts
     if: always()
-    needs: [test_js, test_go, test_templates]
+    needs: [test_js, test_go, test_fluidui, test_templates]
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -433,7 +539,7 @@ jobs:
     runs-on: ubuntu-latest
     name: v3 Build Results
     permissions: {}
-    needs: [changes, test_go, test_js, test_templates, test_mac_private_apis, cross-compile, gtk3-menus, msix]
+    needs: [changes, test_go, test_fluidui, test_js, test_templates, test_mac_private_apis, cross-compile, gtk3-menus, msix]
     steps:
       - run: |
           # A failed change check would skip every test job, so it must pass.
@@ -445,7 +551,7 @@ jobs:
             echo "No v3 changes"
             exit 0
           fi
-          for result in "${{ needs.test_go.result }}" "${{ needs.test_js.result }}"; do
+          for result in "${{ needs.test_go.result }}" "${{ needs.test_fluidui.result }}" "${{ needs.test_js.result }}"; do
             [[ "$result" == success ]] || exit 1
           done
           for result in "${{ needs.test_templates.result }}" "${{ needs.test_mac_private_apis.result }}" "${{ needs.cross-compile.result }}" "${{ needs.gtk3-menus.result }}" "${{ needs.msix.result }}"; do

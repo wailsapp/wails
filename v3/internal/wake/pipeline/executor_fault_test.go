@@ -274,7 +274,7 @@ func TestRunNodePropagatesEveryHandlerAndCacheFailure(t *testing.T) {
 	reporter := &failureReporter{}
 
 	run := func(handler *faultExecutorHandler, store *faultExecutorCache, node Node, actionKey func(string, any, []string, []string) (string, error), force bool) (Result, error) {
-		return (Executor{Handler: handler}).runNode(t.Context(), store, cacheMu, node, nil, force, reporter, actionKey)
+		return (Executor{Handler: handler}).runNode(t.Context(), t.TempDir(), store, cacheMu, node, nil, force, reporter, nil, actionKey)
 	}
 	handler := &faultExecutorHandler{identity: "tool-v1"}
 	store := &faultExecutorCache{}
@@ -374,16 +374,6 @@ func TestExecutorReportsSaveFailuresAndRecursiveDependencyBlocking(t *testing.T)
 	node := Node{Key: "work", Kind: CompileApplication, Spec: CompileSpec{}, Cache: CacheNever}
 	_, err := (Executor{Handler: &faultExecutorHandler{}, operations: operations}).Execute(t.Context(), faultExecutorPlan(node), ExecuteOptions{Root: t.TempDir(), Workers: 1})
 	require.ErrorIs(t, err, want)
-
-	finished := 0
-	failed := map[NodeKey]error{}
-	blocked := map[NodeKey]bool{}
-	indegree := map[NodeKey]int{"child": 1, "grandchild": 1}
-	markBlocked("root", map[NodeKey][]NodeKey{"root": {"child"}, "child": {"grandchild"}}, indegree, blocked, failed, &finished)
-	assert.Equal(t, 2, finished)
-	assert.True(t, blocked["child"])
-	assert.True(t, blocked["grandchild"])
-	assert.ErrorContains(t, failed["grandchild"], "blocked")
 }
 
 func TestExecutorCancellationReleasesCPUAndMemoryWaiters(t *testing.T) {

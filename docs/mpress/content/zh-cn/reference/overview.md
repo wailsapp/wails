@@ -19,7 +19,7 @@ sourcePath: "reference/overview.md"
 - [前端运行时](/reference/frontend-runtime/) - 前端运行时 API
 - [CLI 命令概览](/reference/cli/) - 按用途分组的命令；[标志和示例](/guides/cli/)提供各个命令的详细信息
 - [更新清单协议](/reference/update-manifest/) - 更新元数据和验证字段
-- [移动端 API](/guides/mobile/mobile-api/) - 实验性移动端 API
+- [移动端 API](/guides/mobile/mobile-api/) - 移动端 API
 
 ## API 约定
 

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "bdb9b474b6e6b54c960a",
+  "sourceFile": "experimental/fluidui/reference/components/empty.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "cef1b66c4320739fe49d93887bbc136215c51d5b6dab909d4e39e02c03bb2671",
+      "machineHash": "cef1b66c4320739fe49d93887bbc136215c51d5b6dab909d4e39e02c03bb2671",
+      "machineText": "Voici le code qui a généré l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre en accepte un.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "targetHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "machineHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "machineText": "NewEmpty",
+      "status": "machine-translated",
+      "sourcePreview": "NewEmpty",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "targetHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "machineHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "machineText": "EmptyProps",
+      "status": "machine-translated",
+      "sourcePreview": "EmptyProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "82b8f121555a7ed6c6d7ba492ccdb8dbbce0e7fd087ebed1b405e23f13c06420",
+      "targetHash": "6f9e4f8fd687f02f5280902d47019270dad9d3b51bb7caee2602e8fa8f1a8210",
+      "machineHash": "6f9e4f8fd687f02f5280902d47019270dad9d3b51bb7caee2602e8fa8f1a8210",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewEmpty` avec l’un des noms ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewEmpty`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "fm-description": {
+      "sourceHash": "62e14142d67a80a2ea14bef69975018e41b5e709ac21beed14d7b4e5d41149a0",
+      "targetHash": "d61e52faa169805566971730d9cb85627775b9946e01e9305da1373aa877ecb0",
+      "machineHash": "d61e52faa169805566971730d9cb85627775b9946e01e9305da1373aa877ecb0",
+      "machineText": "Un état vide occupe un espace qui ne contient encore rien, indique ce qui manque et explique comment y remédier. Associez-le à un bouton qui lance la première action.",
+      "status": "machine-translated",
+      "sourcePreview": "An empty state fills a space that has nothing in it yet, saying what is missing and what to do about…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "fm-title": {
+      "sourceHash": "b725568f17565cd943857a7613339696e7026a0047501f066eaa0095c784dfd3",
+      "targetHash": "ede1eceb8288238d8864a6d9642a0f276f5811dc2344f444c0da106017104fcc",
+      "machineHash": "ede1eceb8288238d8864a6d9642a0f276f5811dc2344f444c0da106017104fcc",
+      "machineText": "État vide",
+      "status": "machine-translated",
+      "sourcePreview": "Empty state",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "3f80ed8d28992f5b98d9a11205d72f66f0a50ae2bb9efde3c531138ad0845f2b",
+      "targetHash": "c31ad4fceb46f7724fccb97bd636dfe7f8954143cb808cfd3d0b3bf900f6c947",
+      "machineHash": "c31ad4fceb46f7724fccb97bd636dfe7f8954143cb808cfd3d0b3bf900f6c947",
+      "machineText": "Une icône de dossier au-dessus du titre Aucun projet pour le moment, une ligne de description et un bouton Créer un projet, le tout centré",
+      "status": "machine-translated",
+      "sourcePreview": "A folder icon over the title No projects yet, a line of description and a Create project button, cen…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "3f80ed8d28992f5b98d9a11205d72f66f0a50ae2bb9efde3c531138ad0845f2b",
+      "targetHash": "c31ad4fceb46f7724fccb97bd636dfe7f8954143cb808cfd3d0b3bf900f6c947",
+      "machineHash": "c31ad4fceb46f7724fccb97bd636dfe7f8954143cb808cfd3d0b3bf900f6c947",
+      "machineText": "Une icône de dossier au-dessus du titre Aucun projet pour le moment, une ligne de description et un bouton Créer un projet, le tout centré",
+      "status": "machine-translated",
+      "sourcePreview": "A folder icon over the title No projects yet, a line of description and a Create project button, cen…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:05:20Z"
+    }
+  }
+}

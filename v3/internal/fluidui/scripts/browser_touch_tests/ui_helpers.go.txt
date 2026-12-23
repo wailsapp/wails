@@ -1,0 +1,8 @@
+package ui
+
+
+func (u *UserInterface) AuditInvokeTouchEnd() {
+	if browserTouchEnd != nil {
+		browserTouchEnd()
+	}
+}

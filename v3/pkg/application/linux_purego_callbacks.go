@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -10,7 +10,9 @@ package application
 // call/window/item).
 
 import (
+	"runtime"
 	"sync"
+	"sync/atomic"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -76,8 +78,18 @@ var dispatchCallbackPtr = purego.NewCallback(func(data uintptr) uintptr {
 	return gSourceRemove
 })
 
+// dispatchPriority is the priority of main-thread dispatch: g_idle_add's, until an
+// application has native content. Native GPU frame clocks can keep GTK's redraw
+// priority continuously ready, and window commands and shutdown must not wait for an
+// idle frame, so then it is G_PRIORITY_DEFAULT.
+var dispatchPriority atomic.Int32
+
+const gPriorityDefaultIdle = 200
+
+func init() { dispatchPriority.Store(gPriorityDefaultIdle) }
+
 func dispatchOnMainThread(id uint) {
-	g_idle_add(dispatchCallbackPtr, uintptr(id))
+	g_idle_add_full(dispatchPriority.Load(), dispatchCallbackPtr, uintptr(id), 0)
 }
 
 // Signal handling (SA_ONSTACK fix, port of install_signal_handlers)
@@ -323,6 +335,10 @@ func setupWindowEventControllers(window, webview uintptr, winID uintptr) {
 	gtk_widget_add_controller(window, focusController)
 	signalConnect(focusController, "enter", handleFocusEnterPtr, winID)
 	signalConnect(focusController, "leave", handleFocusLeavePtr, winID)
+
+	if webview == 0 {
+		return
+	}
 
 	// Click gesture for webview (button press/release)
 	clickGesture := gtk_gesture_click_new()
@@ -837,6 +853,11 @@ var onFileDialogSaveFinishPtr = purego.NewCallback(func(source, res, data uintpt
 
 func finishSingleFile(finish func(uintptr, uintptr, uintptr) uintptr, source, res uintptr, requestID uint) {
 	var gerr uintptr
+	// finish is a func value, so uintptrescapes does not apply: pin gerr to
+	// keep it on the heap, where a stack move cannot leave C writing to it.
+	var pinner runtime.Pinner
+	pinner.Pin(&gerr)
+	defer pinner.Unpin()
 	file := finish(source, res, uintptr(unsafe.Pointer(&gerr)))
 	switch {
 	case gerr != 0:
@@ -853,6 +874,11 @@ func finishSingleFile(finish func(uintptr, uintptr, uintptr) uintptr, source, re
 
 func finishMultipleFiles(finish func(uintptr, uintptr, uintptr) uintptr, source, res uintptr, requestID uint) {
 	var gerr uintptr
+	// finish is a func value, so uintptrescapes does not apply: pin gerr to
+	// keep it on the heap, where a stack move cannot leave C writing to it.
+	var pinner runtime.Pinner
+	pinner.Pin(&gerr)
+	defer pinner.Unpin()
 	files := finish(source, res, uintptr(unsafe.Pointer(&gerr)))
 	switch {
 	case gerr != 0:
@@ -1657,6 +1683,13 @@ func windowGetPositionX11(window uintptr) (int, int) {
 	root := xDefaultRootWindow(xdisplay)
 	var absX, absY int32
 	var child uintptr
+	// Pinned so that C writes to the heap: a stack move during the call would
+	// otherwise leave it with a stale address.
+	var pinner runtime.Pinner
+	pinner.Pin(&absX)
+	pinner.Pin(&absY)
+	pinner.Pin(&child)
+	defer pinner.Unpin()
 	if xTranslateCoordinates(xdisplay, xwindow, root, 0, 0,
 		uintptr(unsafe.Pointer(&absX)), uintptr(unsafe.Pointer(&absY)),
 		uintptr(unsafe.Pointer(&child))) != 0 {
@@ -1711,6 +1744,9 @@ func windowSendAlwaysOnTopX11(window uintptr, alwaysOnTop bool) {
 	xev.dataL[1] = int64(netWmStateAbove)
 	xev.dataL[3] = 1 // source: normal application
 
+	var pinner runtime.Pinner
+	pinner.Pin(&xev)
+	defer pinner.Unpin()
 	xSendEvent(xdisplay, root, 0, substructureRedirectMask|substructureNotifyMask,
 		uintptr(unsafe.Pointer(&xev)))
 	if xFlush != nil {

@@ -257,3 +257,11 @@ func TestHeadlessIPCApplicationDispatch(t *testing.T) {
 	bare.Show()
 	bare.SetIcon(nil)
 }
+
+// A quit check must not need the window manager, which a bare App lacks.
+func TestShouldQuitWithoutWindowManager(t *testing.T) {
+	app := &App{}
+	if !app.shouldQuit() {
+		t.Fatal("an application with no windows should quit")
+	}
+}

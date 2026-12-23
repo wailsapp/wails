@@ -10,3 +10,5 @@ internal/puregogen/testdata/** text=auto eol=lf
 internal/s/testdata/** text=auto eol=lf
 internal/term/testdata/** text=auto eol=lf
 pkg/events/testdata/** text=auto eol=lf
+# Recordings of the public API, compared line by line.
+pkg/fluidui/testdata/*.txt text eol=lf

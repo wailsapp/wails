@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "8297bea57320700e0e91",
+  "sourceFile": "experimental/fluidui/reference/components/input.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "1a0e11e88939c928c666a0c4fc6882b2d86327e3bc0ce4c98cf3a456136c8bc2",
+      "machineHash": "1a0e11e88939c928c666a0c4fc6882b2d86327e3bc0ce4c98cf3a456136c8bc2",
+      "machineText": "위 그림을 그린 코드입니다. 이 코드는 `Element`을 반환하며, 창 트리에서 이를 받는 곳이라면 어디에든 넣을 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "targetHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "machineHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "machineText": "NewInput",
+      "status": "machine-translated",
+      "sourcePreview": "NewInput",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "targetHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "machineHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "machineText": "InputProps",
+      "status": "machine-translated",
+      "sourcePreview": "InputProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "d0659dc4eb18580f6d3f3c8f649252ada5f6680b6c9fcb063aa5b2a1fc4764d0",
+      "targetHash": "78a643b896f324d3aab1597d6d92389a4a2240ad88cef7ae04d3a8ec0f19075e",
+      "machineHash": "78a643b896f324d3aab1597d6d92389a4a2240ad88cef7ae04d3a8ec0f19075e",
+      "machineText": "터미널에서 이 API를 읽으려면 위 이름 중 하나를 사용하여 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInput`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInput`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "fm-description": {
+      "sourceHash": "2222f745b51ab30b51432b1f2bc8544478c5f1c089f7a4f2dc295eda7c796a1e",
+      "targetHash": "0e6060764d974bb984748b317d77ed939c040c85366cc6c124f584d32ff88474",
+      "machineHash": "0e6060764d974bb984748b317d77ed939c040c85366cc6c124f584d32ff88474",
+      "machineText": "입력 필드는 한 줄짜리 텍스트 필드입니다. 모든 변경 사항을 보고하며, 플레이스홀더를 표시할 수 있고, 유효하지 않은 상태로 표시할 수도 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "An input is a single-line text field. It reports every change, can show a placeholder, and can be ma…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "fm-title": {
+      "sourceHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+      "targetHash": "3aab4cbf9a4f7acaeb3a73c57a196224ff1063ac7b073bc91ecdde839801985c",
+      "machineHash": "3aab4cbf9a4f7acaeb3a73c57a196224ff1063ac7b073bc91ecdde839801985c",
+      "machineText": "입력 필드",
+      "status": "machine-translated",
+      "sourcePreview": "Input",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "57bf802106a3a5581b204edbb2dbd1ac9a0186d1df01bffe3d1c8ffa8e0a99d1",
+      "targetHash": "2b66c3712e07d556ef8a1a74f9dd31e4a32eb4c7da556e5626ab70838d9001c4",
+      "machineHash": "2b66c3712e07d556ef8a1a74f9dd31e4a32eb4c7da556e5626ab70838d9001c4",
+      "machineText": "Your name 레이블과 Ada Lovelace 플레이스홀더가 있는 텍스트 입력 필드, 그 아래의 인사말 한 줄, 그리고 ada@example이 입력되어 있고 유효하지 않음을 나타내는 빨간색 테두리가 있는 Email 레이블의 입력 필드",
+      "status": "machine-translated",
+      "sourcePreview": "A text input labelled Your name with the placeholder Ada Lovelace, a greeting line under it, and a l…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "57bf802106a3a5581b204edbb2dbd1ac9a0186d1df01bffe3d1c8ffa8e0a99d1",
+      "targetHash": "2b66c3712e07d556ef8a1a74f9dd31e4a32eb4c7da556e5626ab70838d9001c4",
+      "machineHash": "2b66c3712e07d556ef8a1a74f9dd31e4a32eb4c7da556e5626ab70838d9001c4",
+      "machineText": "Your name 레이블과 Ada Lovelace 플레이스홀더가 있는 텍스트 입력 필드, 그 아래의 인사말 한 줄, 그리고 ada@example이 입력되어 있고 유효하지 않음을 나타내는 빨간색 테두리가 있는 Email 레이블의 입력 필드",
+      "status": "machine-translated",
+      "sourcePreview": "A text input labelled Your name with the placeholder Ada Lovelace, a greeting line under it, and a l…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:49Z"
+    }
+  }
+}

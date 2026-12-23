@@ -188,9 +188,12 @@ void ios_runtime_set_inspectable_enabled(bool enabled) {
     g_disableInspectable = !enabled;
     forEachViewController(^(WailsViewController *vc){
         BOOL inspectorOn = enabled ? YES : NO;
+#if defined(__IPHONE_16_4) && __IPHONE_OS_VERSION_MAX_ALLOWED >= 160400
         if (@available(iOS 16.4, *)) {
             vc.webView.inspectable = inspectorOn;
-        } else {
+        } else
+#endif
+        {
             @try { [vc.webView setValue:@(inspectorOn) forKey:@"inspectable"]; } @catch (__unused NSException *e) {}
         }
     });

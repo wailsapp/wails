@@ -1,0 +1,42 @@
+# {{.ProjectName}}
+
+A small notes application: search on the left, an editor on the right, and a Save that
+writes to disk. Wails draws it with the GPU, with no web frontend. It starts with six
+sample notes, so there is something to look at straight away.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `views/notes.view.json` is the whole layout. `views/notes.go` is the state and actions.
+  Open the project in Constructor with `wails3 constructor` and the Connections graph
+  shows what is wired to what.
+- `Note` in `views/notes.go` is one struct for the row, the draft and the record on disk.
+  The list binds `rows` to `Notes.Shown` and `selected` to `Notes.Current`, and the title
+  and text fields bind to `notes.current.title` and `notes.current.body`.
+- `views/components/note-row.component.json` is a custom component with no compile. Move
+  the date under the title while `wails3 dev` runs and the list follows, keeping its state.
+- `sampleRows` on the list is what the canvas shows in place of real rows.
+- `Unsaved` appears and leaves through its `motion` key, driven by the `Dirty` property.
+- Notes are saved to `notes.json` in your configuration folder. `views/assets/sample-notes.json`
+  is what a first run starts from.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project with cgo on macOS and Linux, as a plain
+`go build` does: on Linux that needs a C compiler and the GTK 4 and WebKitGTK 6.0
+development packages, which `wails3 doctor` lists. To build without cgo, set
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo. The settings in `.vscode/`
+and `.zed/` give gopls the experimental `fluidui` tag, so the editor works without those
+packages too. For another editor, give gopls `buildFlags` of `-tags=fluidui`.

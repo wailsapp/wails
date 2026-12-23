@@ -305,6 +305,11 @@ func (l *mgrLock) release()                 { l.released++ }
 func (l *mgrLock) notify(data string) error { l.sent = append(l.sent, data); return nil }
 
 func TestHeadlessMgrSingleInstanceNotify(t *testing.T) {
+	const launchURL = "wails-test://opened"
+	original := launchURLCapture
+	launchURLCapture = func() string { return launchURL }
+	t.Cleanup(func() { launchURLCapture = original })
+
 	lock := &mgrLock{}
 	options := &SingleInstanceOptions{AdditionalData: map[string]string{"k": "v"}}
 	manager := &singleInstanceManager{options: options, lock: lock}
@@ -329,7 +334,13 @@ func TestHeadlessMgrSingleInstanceNotify(t *testing.T) {
 		t.Fatal(err)
 	}
 	wd, _ := os.Getwd()
-	if data.WorkingDir != wd || data.AdditionalData["k"] != "v" || len(data.Args) < len(os.Args) {
+	if data.WorkingDir != wd || data.AdditionalData["k"] != "v" || len(data.Args) != len(os.Args)+1 {
 		t.Errorf("data = %+v", data)
+	}
+	if len(data.Args) == 0 {
+		t.Fatal("Args is empty")
+	}
+	if got := data.Args[len(data.Args)-1]; got != launchURL {
+		t.Errorf("last arg = %q, want %q", got, launchURL)
 	}
 }

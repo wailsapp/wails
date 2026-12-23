@@ -1,0 +1,100 @@
+[
+  {
+    "name": "paint-half",
+    "kind": "paint",
+    "alphas": [
+      0.5
+    ]
+  },
+  {
+    "name": "paint-hover",
+    "kind": "paint",
+    "alphas": [
+      0.9
+    ]
+  },
+  {
+    "name": "paint-nested",
+    "kind": "paint",
+    "alphas": [
+      0.6,
+      0.9
+    ]
+  },
+  {
+    "name": "paint-deep",
+    "kind": "paint",
+    "alphas": [
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9
+    ]
+  },
+  {
+    "name": "paint-tiny",
+    "kind": "paint",
+    "alphas": [
+      0.0029
+    ]
+  },
+  {
+    "name": "paint-near-opaque",
+    "kind": "paint",
+    "alphas": [
+      0.9985
+    ]
+  },
+  {
+    "name": "group-half",
+    "kind": "group",
+    "alphas": [
+      0.5
+    ]
+  },
+  {
+    "name": "group-fraction",
+    "kind": "group",
+    "alphas": [
+      0.123456
+    ]
+  },
+  {
+    "name": "group-nested",
+    "kind": "group",
+    "alphas": [
+      0.6,
+      0.9
+    ]
+  },
+  {
+    "name": "group-deep",
+    "kind": "group",
+    "alphas": [
+      0.9,
+      0.9,
+      0.9,
+      0.9
+    ]
+  },
+  {
+    "name": "premultiplied16",
+    "kind": "rgba64",
+    "alphas": [
+      1
+    ]
+  },
+  {
+    "name": "straight16",
+    "kind": "nrgba64",
+    "alphas": [
+      1
+    ]
+  }
+]

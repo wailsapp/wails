@@ -1,0 +1,130 @@
+//go:build (windows && !server) || darwin || (linux && (cgo || purego || fluidui) && !gtk3 && !android && !server) || (android && cgo)
+
+package wailsui
+
+import (
+	"context"
+	"runtime/trace"
+
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+)
+
+type semanticBridge interface {
+	DrainActions(fluidui.AccessibilityProvider) int
+	Publish([]fluidui.AccessibilityNode) error
+}
+
+type accessibleGame struct {
+	gpu.Game
+	bridge            semanticBridge
+	provider          fluidui.AccessibilityProvider
+	publishedProvider fluidui.AccessibilityProvider
+	dispatch          func(func())
+	published         bool
+	sourceID          uint64
+	version           uint64
+	announced         uint64
+	invocations       fluidui.AccessibilityInvocationPublication
+}
+
+func (g *accessibleGame) Update() error {
+	if err := g.beginInvocations(); err != nil {
+		return err
+	}
+	if g.bridge.DrainActions(g.provider) > 0 {
+		g.Invalidate()
+	}
+	if err := g.Game.Update(); err != nil {
+		return err
+	}
+	return g.publishAccessibility()
+}
+
+func (g *accessibleGame) publishAccessibility() error {
+	if trace.IsEnabled() {
+		defer trace.StartRegion(context.Background(), "fluidui.semantics").End()
+	}
+	version, reusable := accessibilitySnapshotVersion(g.Game, g.provider)
+	sourceID := accessibilityEventSourceID(g.provider)
+	publish := !g.published || !reusable || version != g.version || sourceID != g.sourceID
+	if settling, ok := g.provider.(interface{ AccessibilitySettling() bool }); ok && g.published && sourceID == g.sourceID && settling.AccessibilitySettling() {
+		publish = false
+	}
+	var nodes []fluidui.AccessibilityNode
+	if publish {
+		nodes = g.provider.AccessibilityTree()
+	}
+	previousAnnouncements, announcements := g.announcementBatches(sourceID)
+	publishInvocations := g.captureInvocations()
+	var err error
+	// Keep native geometry current even when the UI's tree is unchanged.
+	g.dispatch(func() {
+		if publishInvocations != nil {
+			if err = publishInvocations(); err != nil {
+				return
+			}
+		}
+		if err = g.deliverAnnouncements(previousAnnouncements); err != nil {
+			return
+		}
+		if publish {
+			region := trace.StartRegion(context.Background(), "fluidui.publish")
+			err = g.bridge.Publish(nodes)
+			region.End()
+			if err != nil {
+				return
+			}
+			if sourceID != g.sourceID {
+				g.announced = 0
+			}
+			g.published, g.version, g.sourceID = true, version, sourceID
+			g.publishedProvider = g.provider
+		} else if geometry, ok := g.bridge.(interface{ RefreshGeometry() error }); ok {
+			if err = geometry.RefreshGeometry(); err != nil {
+				return
+			}
+		}
+		if sink, ok := g.bridge.(interface {
+			PublishAnnouncements([]fluidui.AccessibilityAnnouncement) error
+		}); ok && len(announcements) > 0 {
+			if err = sink.PublishAnnouncements(announcements); err == nil {
+				g.announced = announcements[len(announcements)-1].Sequence
+			}
+		}
+	})
+	return err
+}
+
+// Preserve Ebitengine's optional interfaces; dropping FinalScreenDrawer would
+// silently replace the GPU renderer's Retina presentation path.
+func (g *accessibleGame) DrawFinalScreen(screen gpu.FinalScreen, offscreen *gpu.Image, m gpu.GeoM) {
+	if painter, ok := g.Game.(gpu.FinalScreenDrawer); ok {
+		painter.DrawFinalScreen(screen, offscreen, m)
+		return
+	}
+	gpu.DefaultDrawFinalScreen(screen, offscreen, m)
+}
+func (g *accessibleGame) LayoutF(w, h float64) (float64, float64) {
+	if layout, ok := g.Game.(gpu.LayoutFer); ok {
+		return layout.LayoutF(w, h)
+	}
+	width, height := g.Game.Layout(int(w), int(h))
+	return float64(width), float64(height)
+}
+
+// DrawDirectlyToScreen preserves the renderer's physical-pixel presentation path.
+func (g *accessibleGame) DrawDirectlyToScreen() bool {
+	if direct, ok := g.Game.(interface{ DrawDirectlyToScreen() bool }); ok {
+		return direct.DrawDirectlyToScreen()
+	}
+	return false
+}
+
+// closeAccessibility drops a failed update's producer references without
+// publishing commands during teardown. The native close remains platform-owned.
+func (g *accessibleGame) closeAccessibility(close func() error) error {
+	g.invocations = fluidui.AccessibilityInvocationPublication{}
+	g.publishedProvider = nil
+	return close()
+}

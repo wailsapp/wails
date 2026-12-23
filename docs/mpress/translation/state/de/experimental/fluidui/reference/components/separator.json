@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "985c56d560bbc1db46a9",
+  "sourceFile": "experimental/fluidui/reference/components/separator.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineText": "Beispiel",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "10eafd6ba58a177db685f27b7d27f25e867cfac5b435f8e78d289738bd7333b5",
+      "machineHash": "10eafd6ba58a177db685f27b7d27f25e867cfac5b435f8e78d289738bd7333b5",
+      "machineText": "Dies ist der Code, mit dem die Abbildung oben erstellt wurde. Er gibt ein `Element` zurück, das Sie überall dort einfügen können, wo die Baumstruktur eines Fensters ein solches Element akzeptiert.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "targetHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "machineHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "machineText": "NewSeparator",
+      "status": "machine-translated",
+      "sourcePreview": "NewSeparator",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "3efe40f391e755e287abe2eb8d2ed9c0975e00d5b1d6577ba9b9e8e644a03a92",
+      "targetHash": "4e5cea12c5908def9337f1fa6f4de3f41b779651bba23b2c008db30a1d589396",
+      "machineHash": "4e5cea12c5908def9337f1fa6f4de3f41b779651bba23b2c008db30a1d589396",
+      "machineText": "Um diese API in einem Terminal zu lesen, führen Sie `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator` mit einem beliebigen der oben genannten Namen aus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator`, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    },
+    "fm-description": {
+      "sourceHash": "b45abeb8523c71075f783e29bf907f3e593c8e8e0474421b48ad463c3342f913",
+      "targetHash": "c738a4813112ffb93b3f0694456e92720885f4a1b0ecfc19a2ee9d75f7da12c3",
+      "machineHash": "c738a4813112ffb93b3f0694456e92720885f4a1b0ecfc19a2ee9d75f7da12c3",
+      "machineText": "Eine Trennlinie ist eine dünne Linie, die Inhalte innerhalb einer Spalte oder zwischen benachbarten Elementen in einer Zeile voneinander trennt. Legen Sie ihre Höhe auf ein Pixel fest, damit sie horizontal verläuft, oder ihre Breite auf ein Pixel und eine Höhe, damit sie zwischen Elementen steht.",
+      "status": "machine-translated",
+      "sourcePreview": "A separator is a thin line that divides content, across a column or between neighbours in a row. Giv…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    },
+    "fm-title": {
+      "sourceHash": "be237eda7fff4fd3596647c9665e5ec5f502602c74167b939b587a2abcbda156",
+      "targetHash": "e3c12783f177c2d4c6d6517f0b937b654e1c0e9beef822d0e6ca5dfe904c115c",
+      "machineHash": "e3c12783f177c2d4c6d6517f0b937b654e1c0e9beef822d0e6ca5dfe904c115c",
+      "machineText": "Trennlinie",
+      "status": "machine-translated",
+      "sourcePreview": "Separator",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "377d6cf85e5c1ad3660ccea71c3c7c473df3c2d73540f20d6ed0056000d39591",
+      "targetHash": "7f861d314974a545e8e3bffceb3fcfe0ee7a7e1d2f6a846580d48b54fecda31b",
+      "machineHash": "7f861d314974a545e8e3bffceb3fcfe0ee7a7e1d2f6a846580d48b54fecda31b",
+      "machineText": "Eine Überschrift mit Unterzeile, eine horizontale Linie und darunter die drei Links „Dokumentation“, „Quellcode“ und „Blog“, die durch kurze vertikale Linien getrennt sind",
+      "status": "machine-translated",
+      "sourcePreview": "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "377d6cf85e5c1ad3660ccea71c3c7c473df3c2d73540f20d6ed0056000d39591",
+      "targetHash": "7f861d314974a545e8e3bffceb3fcfe0ee7a7e1d2f6a846580d48b54fecda31b",
+      "machineHash": "7f861d314974a545e8e3bffceb3fcfe0ee7a7e1d2f6a846580d48b54fecda31b",
+      "machineText": "Eine Überschrift mit Unterzeile, eine horizontale Linie und darunter die drei Links „Dokumentation“, „Quellcode“ und „Blog“, die durch kurze vertikale Linien getrennt sind",
+      "status": "machine-translated",
+      "sourcePreview": "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:20:14Z"
+    }
+  }
+}

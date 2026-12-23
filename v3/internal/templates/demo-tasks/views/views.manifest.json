@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "board.adding",
+      "type": "bool"
+    },
+    {
+      "name": "board.doing",
+      "type": "[]Task",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "due",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "board.doingCount",
+      "type": "string"
+    },
+    {
+      "name": "board.done",
+      "type": "[]Task",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "due",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "board.doneCount",
+      "type": "string"
+    },
+    {
+      "name": "board.filter",
+      "type": "string"
+    },
+    {
+      "name": "board.newDue",
+      "type": "string"
+    },
+    {
+      "name": "board.newLabel",
+      "type": "string"
+    },
+    {
+      "name": "board.newTitle",
+      "type": "string"
+    },
+    {
+      "name": "board.progress",
+      "type": "float64"
+    },
+    {
+      "name": "board.summary",
+      "type": "string"
+    },
+    {
+      "name": "board.todo",
+      "type": "[]Task",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "due",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "board.todoCount",
+      "type": "string"
+    }
+  ],
+  "actions": [
+    "board.add",
+    "board.clear",
+    "board.close",
+    "board.filtered",
+    "board.load",
+    "board.open"
+  ],
+  "slots": [
+    "board.todoCards",
+    "board.doingCards",
+    "board.doneCards"
+  ],
+  "structs": [
+    {
+      "name": "Task",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "due",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

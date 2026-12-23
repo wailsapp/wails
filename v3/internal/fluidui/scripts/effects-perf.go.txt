@@ -1,0 +1,72 @@
+// Diagnostic harness: copy to a scratch .go file, build from the repo root.
+// No pixel readback; optional Metal timestamp collection comes from a Go overlay.
+package main
+
+import (
+ "encoding/json"
+ "flag"
+ "log"
+ "os"
+ "time"
+
+ "github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+ "github.com/wailsapp/wails/v3/pkg/fluidui"
+ "github.com/wailsapp/wails/v3/internal/fluidui/stage"
+ "github.com/wailsapp/wails/v3/internal/fluidui/gpudraw"
+)
+
+func main() {
+ mode := flag.String("mode", "animated", "animated or idle")
+ output := flag.String("output", "", "CPU samples and backend submission counts JSON")
+ frames := flag.Int("frames", 1080, "update count; default leaves time for the 14-second GPU collector")
+ flag.Parse()
+ if (*mode != "animated" && *mode != "idle") || *output == "" || *frames < 180 { log.Fatal("require mode animated/idle, output path and at least 180 frames") }
+ const width,height,scale = 772,900,2
+ b,err := gpudraw.New(width*scale,height*scale,scale,"assets/Inter.ttf")
+ if err != nil { log.Fatal(err) }
+ r,err := fluidui.NewGPURenderer(width*scale,height*scale,scale,fluidui.NeutralLight(),b)
+ if err != nil { log.Fatal(err) }
+ defer r.Close()
+ ui,paint := fluidui.FlexGallery(r.Theme)
+ fluidui.MeasureWidget = r.MeasureWidget
+ fluidui.ReducedMotion = true
+ if err := fluidui.Layout(fluidui.Rect{W:width,H:height}); err != nil { log.Fatal(err) }
+ if err := fluidui.ScrollTo("body",0,1e6); err != nil { log.Fatal(err) }
+ fluidui.ReducedMotion = *mode == "idle"
+ gpu.SetWindowSize(width,height)
+ gpu.SetWindowTitle("FluidUI effects measurement")
+ gpu.SetVsyncEnabled(true)
+ gpu.SetRunnableOnUnfocused(true)
+ game := &stage.Stage{UI:ui,Renderer:r,Paint:paint,Width:width,Height:height,FrameLimit:*frames,PaintOnDemand:true,GPUFrame:func() *gpu.Image { return b.Image() }}
+ tick:=0
+ click:=func(id string) {
+  box,ok:=fluidui.Bounds(id)
+  if !ok { log.Fatal("missing fixture ",id) }
+  x,y:=box.X+box.W/2,box.Y+box.H/2
+  fluidui.PointerDown(x,y); fluidui.PointerUp(x,y)
+ }
+ game.Tick=func() bool {
+  tick++
+  if tick==120 { b.ResetStats() }
+  if *mode=="idle" || tick%90!=0 { return false }
+  click("effects-tilt")
+  tabs:=[]string{"Overview","Activity","Details"}
+  click("effects-tab-"+tabs[(tick/90)%3])
+  return true
+ }
+ samples:=make([]stage.FrameMetrics,0,*frames*2)
+ game.FrameObserver=func(f stage.FrameMetrics) { if f.Update>=120 { samples=append(samples,f) } }
+ started:=time.Now()
+ if err := gpu.RunGame(game); err != nil { log.Fatal(err) }
+ report:=struct {
+  Mode string
+  ElapsedSeconds float64
+  Width,Height,Scale int
+  WarmupUpdates int
+  Stats gpudraw.Stats
+  Frames []stage.FrameMetrics
+ }{*mode,time.Since(started).Seconds(),width,height,scale,120,b.Stats(),samples}
+ data,err:=json.MarshalIndent(report,"","  ")
+ if err != nil { log.Fatal(err) }
+ if err:=os.WriteFile(*output,data,0644); err != nil { log.Fatal(err) }
+}

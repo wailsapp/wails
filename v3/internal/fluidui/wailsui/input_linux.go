@@ -1,0 +1,75 @@
+//go:build linux && (cgo || purego || fluidui) && !gtk3 && !android && !server
+
+package wailsui
+
+import "github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+
+func (s *surface) key(keyval, state uint32, down bool) {
+	defer s.schedule.wake()
+	// GDK's state mask describes the state before this modifier transition.
+	// Correct it before synthesizing the shared modifier keys, so releasing
+	// right Ctrl/Shift cannot leave the corresponding left key stuck down.
+	mask := linuxModifierMask(keyval)
+	if down {
+		state |= mask
+	} else {
+		state &^= mask
+	}
+	// The masks are GDK_SHIFT_MASK, GDK_CONTROL_MASK, GDK_ALT_MASK and GDK_SUPER_MASK.
+	for _, modifier := range []struct {
+		mask uint32
+		key  gpu.Key
+	}{
+		{1 << 0, gpu.KeyShiftLeft}, {1 << 2, gpu.KeyControlLeft},
+		{1 << 3, gpu.KeyAltLeft}, {1 << 26, gpu.KeyMetaLeft},
+	} {
+		s.input = append(s.input, gpu.HostInput{Kind: "key", Key: int(modifier.key), Down: state&modifier.mask != 0})
+	}
+	if key, ok := linuxKey(keyvalToLower(keyval)); ok {
+		s.input = append(s.input, gpu.HostInput{Kind: "key", Key: int(key), Down: down})
+	}
+}
+
+func linuxModifierMask(keyval uint32) uint32 {
+	switch keyval {
+	case 0xffe1, 0xffe2:
+		return 1 << 0
+	case 0xffe3, 0xffe4:
+		return 1 << 2
+	case 0xffe9, 0xffea:
+		return 1 << 3
+	case 0xffeb, 0xffec:
+		return 1 << 26
+	default:
+		return 0
+	}
+}
+
+func linuxKey(keyval uint32) (gpu.Key, bool) {
+	if keyval >= 'a' && keyval <= 'z' {
+		return gpu.KeyA + gpu.Key(keyval-'a'), true
+	}
+	if keyval >= '0' && keyval <= '9' {
+		return gpu.KeyDigit0 + gpu.Key(keyval-'0'), true
+	}
+	if keyval >= 0xffbe && keyval <= 0xffd5 {
+		return gpu.KeyF1 + gpu.Key(keyval-0xffbe), true
+	}
+	key, ok := linuxKeys[keyval]
+	return key, ok
+}
+
+var linuxKeys = map[uint32]gpu.Key{
+	0xff08: gpu.KeyBackspace, 0xff09: gpu.KeyTab, 0xfe20: gpu.KeyTab, 0xff0d: gpu.KeyEnter, 0xff1b: gpu.KeyEscape,
+	0xff50: gpu.KeyHome, 0xff51: gpu.KeyArrowLeft, 0xff52: gpu.KeyArrowUp, 0xff53: gpu.KeyArrowRight, 0xff54: gpu.KeyArrowDown,
+	0xff55: gpu.KeyPageUp, 0xff56: gpu.KeyPageDown, 0xff57: gpu.KeyEnd, 0xff63: gpu.KeyInsert, 0xffff: gpu.KeyDelete,
+	0xffe1: gpu.KeyShiftLeft, 0xffe2: gpu.KeyShiftRight, 0xffe3: gpu.KeyControlLeft, 0xffe4: gpu.KeyControlRight,
+	0xffe9: gpu.KeyAltLeft, 0xffea: gpu.KeyAltRight, 0xffeb: gpu.KeyMetaLeft, 0xffec: gpu.KeyMetaRight,
+	' ': gpu.KeySpace, '-': gpu.KeyMinus, '=': gpu.KeyEqual, '[': gpu.KeyBracketLeft, ']': gpu.KeyBracketRight,
+	'\\': gpu.KeyBackslash, ';': gpu.KeySemicolon, '\'': gpu.KeyQuote, '`': gpu.KeyBackquote,
+	',': gpu.KeyComma, '.': gpu.KeyPeriod, '/': gpu.KeySlash,
+	0xff8d: gpu.KeyNumpadEnter, 0xffaa: gpu.KeyNumpadMultiply, 0xffab: gpu.KeyNumpadAdd, 0xffad: gpu.KeyNumpadSubtract,
+	0xffae: gpu.KeyNumpadDecimal, 0xffaf: gpu.KeyNumpadDivide,
+	0xffb0: gpu.KeyNumpad0, 0xffb1: gpu.KeyNumpad1, 0xffb2: gpu.KeyNumpad2, 0xffb3: gpu.KeyNumpad3, 0xffb4: gpu.KeyNumpad4,
+	0xffb5: gpu.KeyNumpad5, 0xffb6: gpu.KeyNumpad6, 0xffb7: gpu.KeyNumpad7, 0xffb8: gpu.KeyNumpad8, 0xffb9: gpu.KeyNumpad9,
+}

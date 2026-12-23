@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "8297bea57320700e0e91",
+  "sourceFile": "experimental/fluidui/reference/components/input.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineText": "示例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "d7be68ec7f8664f31ba98c842e7f0a10d309dbf8dedce656d97c8269f5430b48",
+      "machineHash": "d7be68ec7f8664f31ba98c842e7f0a10d309dbf8dedce656d97c8269f5430b48",
+      "machineText": "这是绘制上图的代码。它返回一个`Element`，可放在窗口树中任何接受该类型值的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "targetHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "machineHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "machineText": "NewInput",
+      "status": "machine-translated",
+      "sourcePreview": "NewInput",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "targetHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "machineHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "machineText": "InputProps",
+      "status": "machine-translated",
+      "sourcePreview": "InputProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "d0659dc4eb18580f6d3f3c8f649252ada5f6680b6c9fcb063aa5b2a1fc4764d0",
+      "targetHash": "636a362e44cdca83a8f94e976773a3e2ea0c24e259affe4f90ddcd6a7cff5824",
+      "machineHash": "636a362e44cdca83a8f94e976773a3e2ea0c24e259affe4f90ddcd6a7cff5824",
+      "machineText": "要在终端中阅读此 API，请使用上方任一名称运行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInput`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInput`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "fm-description": {
+      "sourceHash": "2222f745b51ab30b51432b1f2bc8544478c5f1c089f7a4f2dc295eda7c796a1e",
+      "targetHash": "5f9cae6f3471e2e24c51fb212f32578b06ed242b16bd2480206d5bada440704b",
+      "machineHash": "5f9cae6f3471e2e24c51fb212f32578b06ed242b16bd2480206d5bada440704b",
+      "machineText": "输入框是单行文本字段。它会报告每次更改，可以显示占位文本，也可以标记为无效。",
+      "status": "machine-translated",
+      "sourcePreview": "An input is a single-line text field. It reports every change, can show a placeholder, and can be ma…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "fm-title": {
+      "sourceHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+      "targetHash": "8a5dcce3a97056c6dba477b5e0b2a4014dfe22c77e7b3ac13a356f6be9e6d25b",
+      "machineHash": "8a5dcce3a97056c6dba477b5e0b2a4014dfe22c77e7b3ac13a356f6be9e6d25b",
+      "machineText": "输入框",
+      "status": "machine-translated",
+      "sourcePreview": "Input",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "57bf802106a3a5581b204edbb2dbd1ac9a0186d1df01bffe3d1c8ffa8e0a99d1",
+      "targetHash": "025e05f8b748b50c566b95c07bb4cf5ba2f248bc35f86a6ffd88adc13176f7b4",
+      "machineHash": "025e05f8b748b50c566b95c07bb4cf5ba2f248bc35f86a6ffd88adc13176f7b4",
+      "machineText": "一个标签为“您的姓名”、占位文本为“Ada Lovelace”的文本输入框，其下方有一行问候语；另有一个标签为“电子邮件”、内容为 ada@example 的输入框，以红色轮廓标示为无效",
+      "status": "machine-translated",
+      "sourcePreview": "A text input labelled Your name with the placeholder Ada Lovelace, a greeting line under it, and a l…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "57bf802106a3a5581b204edbb2dbd1ac9a0186d1df01bffe3d1c8ffa8e0a99d1",
+      "targetHash": "025e05f8b748b50c566b95c07bb4cf5ba2f248bc35f86a6ffd88adc13176f7b4",
+      "machineHash": "025e05f8b748b50c566b95c07bb4cf5ba2f248bc35f86a6ffd88adc13176f7b4",
+      "machineText": "一个标签为“您的姓名”、占位文本为“Ada Lovelace”的文本输入框，其下方有一行问候语；另有一个标签为“电子邮件”、内容为 ada@example 的输入框，以红色轮廓标示为无效",
+      "status": "machine-translated",
+      "sourcePreview": "A text input labelled Your name with the placeholder Ada Lovelace, a greeting line under it, and a l…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:10:39Z"
+    }
+  }
+}

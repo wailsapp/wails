@@ -87,6 +87,7 @@ type SystemTray struct {
 	darkModeIcon []byte
 	iconPosition IconPosition
 
+	clickHandlerLock        sync.RWMutex // guards clickHandler
 	clickHandler            func()
 	rightClickHandler       func()
 	doubleClickHandler      func()
@@ -158,9 +159,11 @@ func (s *SystemTray) applySmartDefaults() {
 	hasWindow := s.attachedWindow.Window != nil
 	hasMenu := s.menu != nil
 
+	s.clickHandlerLock.Lock()
 	if s.clickHandler == nil && hasWindow {
 		s.clickHandler = s.ToggleWindow
 	}
+	s.clickHandlerLock.Unlock()
 
 	if s.rightClickHandler == nil && hasMenu {
 		s.rightClickHandler = s.ShowMenu
@@ -322,8 +325,21 @@ func (s *SystemTray) destroy() {
 	s.impl.destroy()
 }
 
+func (s *SystemTray) currentClickHandler() func() {
+	s.clickHandlerLock.RLock()
+	defer s.clickHandlerLock.RUnlock()
+	return s.clickHandler
+}
+
 func (s *SystemTray) OnClick(handler func()) *SystemTray {
+	s.clickHandlerLock.Lock()
 	s.clickHandler = handler
+	s.clickHandlerLock.Unlock()
+	// Linux tells the desktop whether a click opens the menu instead. OnClick
+	// does not wait for that, so a service can call it while it shuts down.
+	if impl, ok := s.impl.(interface{ clickHandlerChanged() }); ok {
+		InvokeAsync(impl.clickHandlerChanged)
+	}
 	return s
 }
 

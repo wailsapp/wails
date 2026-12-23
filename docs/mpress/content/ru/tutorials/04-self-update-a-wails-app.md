@@ -17,7 +17,7 @@ sourcePath: "tutorials/04-self-update-a-wails-app.md"
 
 @note{type="tip" title="Предварительные требования"}
 - Go 1.26 или новее
-- Установленный CLI `wails3` (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- Установленный CLI `wails3` (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - Репозиторий GitHub, в котором вы можете публиковать выпуски
 - Знакомство с [руководством по сервису QR-кодов](/tutorials/01-creating-a-service/) будет полезно, но не обязательно
 

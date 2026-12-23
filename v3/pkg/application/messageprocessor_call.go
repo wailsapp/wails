@@ -3,6 +3,7 @@ package application
 import (
 	"context"
 	"errors"
+	"log/slog"
 
 	"encoding/json"
 
@@ -126,8 +127,12 @@ func (m *MessageProcessor) processCallMethod(ctx context.Context, req *RuntimeRe
 		jsonArgs, _ := json.Marshal(options.Args)
 		var result any
 		defer func() {
-			var jsonResult []byte
-			jsonResult, _ = json.Marshal(result)
+			// Encoding the result is only for the log, so skip it when the
+			// message would be dropped.
+			if !m.logger.Enabled(ctx, slog.LevelDebug) {
+				return
+			}
+			jsonResult, _ := marshalJSON(result)
 			m.Debug("Binding call complete:", "id", *callID, "method", boundMethod, "args", string(jsonArgs), "result", string(jsonResult))
 		}()
 

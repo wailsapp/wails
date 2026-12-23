@@ -18,6 +18,7 @@ import (
 	"github.com/muesli/termenv"
 	"github.com/pterm/pterm"
 	"github.com/wailsapp/wails/v3/internal/defaults"
+	"github.com/wailsapp/wails/v3/internal/usernssandbox"
 )
 
 func dumpMap(m map[string]string, scrub string) string {
@@ -98,7 +99,7 @@ esac`
 			t.Setenv("HOME", root)
 			c.setup(t, bin, root)
 			result, ok := map[string]string{}, true
-			checkCommonDependencies(result, &ok)
+			checkCommonDependencies(result, &ok, false)
 			fmt.Fprintf(&out, "[%s] ok=%t\n%s", c.name, ok, dumpMap(result, root))
 		})
 	}
@@ -111,27 +112,61 @@ libgtk-4-dev) echo "libgtk-4-dev/stable 4.8 amd64";;
 pkg-config) echo "pkg-config/stable 1.8 amd64 [installed]";;
 esac`
 
+// sandbox makes the WebKit sandbox check answer res on every machine.
+func sandbox(t *testing.T, res usernssandbox.Result) {
+	t.Helper()
+	old := webKitSandbox
+	webKitSandbox = func() usernssandbox.Result { return res }
+	t.Cleanup(func() { webKitSandbox = old })
+}
+
+func TestWebKitSandboxInReport(t *testing.T) {
+	const key = "WebKit sandbox (bwrap)"
+	for _, c := range []struct {
+		name string
+		res  usernssandbox.Result
+		ok   bool
+		want string
+	}{
+		{"fine", usernssandbox.Result{}, true, ""},
+		{"blocked", usernssandbox.Result{Status: usernssandbox.Blocked, ProbeOutput: "Permission denied"}, false, "user namespaces blocked: "},
+		{"unknown", usernssandbox.Result{Status: usernssandbox.Unknown, Reasons: []string{"a limit"}}, true, "[Warning] "},
+		{"disabled", usernssandbox.Result{SandboxDisabled: true}, true, "[Warning] " + usernssandbox.DisableEnvVar},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			sandbox(t, c.res)
+			result, ok := map[string]string{}, true
+			checkWebKitSandbox(result, &ok)
+			got, said := result[key]
+			if ok != c.ok || said != (c.want != "") || !strings.HasPrefix(got, c.want) {
+				t.Errorf("ok=%t %q", ok, got)
+			}
+		})
+	}
+}
+
 func TestPlatformDependenciesGolden(t *testing.T) {
+	sandbox(t, usernssandbox.Result{})
 	bin := newPath(t)
 	stub(t, bin, "apt", aptStub)
 	result, ok := map[string]string{}, true
-	checkPlatformDependencies(result, &ok)
+	checkPlatformDependencies(result, &ok, false)
 	golden(t, "platform-dependencies", fmt.Sprintf("ok=%t\n%s", ok, dumpMap(result, "")))
 }
 
-// Current behaviour: a modern npm sets ok back to true even though required
-// system packages are missing.
-func TestModernNpmOverridesMissingDependencies(t *testing.T) {
+// A modern npm does not hide that required system packages are missing.
+func TestModernNpmKeepsMissingDependencies(t *testing.T) {
+	sandbox(t, usernssandbox.Result{})
 	bin := newPath(t)
 	stub(t, bin, "apt", aptStub)
 	stub(t, bin, "npm", "echo 10.0.0")
 	result, ok := map[string]string{}, true
-	checkPlatformDependencies(result, &ok)
+	checkPlatformDependencies(result, &ok, false)
 	if !strings.HasPrefix(result["gtk4"], "not installed.") {
 		t.Fatalf("gtk4 = %q", result["gtk4"])
 	}
-	if !ok {
-		t.Error("behaviour changed: missing dependency is now preserved in ok")
+	if ok {
+		t.Error("a missing dependency is reported as ready")
 	}
 }
 
@@ -143,7 +178,7 @@ func TestPlatformDependenciesWithoutPackageManagerPanics(t *testing.T) {
 		}
 	}()
 	ok := true
-	checkPlatformDependencies(map[string]string{}, &ok)
+	checkPlatformDependencies(map[string]string{}, &ok, false)
 }
 
 func TestLinuxInfo(t *testing.T) {
@@ -325,6 +360,7 @@ func TestRenderReportGolden(t *testing.T) {
 }
 
 func TestRunJSONOutput(t *testing.T) {
+	sandbox(t, usernssandbox.Result{})
 	bin := newPath(t)
 	stub(t, bin, "apt", aptStub)
 	var runErr error

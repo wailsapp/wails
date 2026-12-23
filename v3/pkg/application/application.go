@@ -14,6 +14,8 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
@@ -469,6 +471,9 @@ type App struct {
 	runLock    sync.Mutex
 	pendingRun []runnable
 
+	// gpuWindowFailure is why a GPU window could not open before Run. runLock guards it.
+	gpuWindowFailure error
+
 	bindings *Bindings
 
 	// platform app
@@ -513,8 +518,14 @@ type App struct {
 
 	// Shutdown
 	performingShutdown  bool
+	nativeQuitPending   atomic.Bool
+	nativeQuitReady     atomic.Bool
+	exitError           atomic.Pointer[error] // set by QuitWithError
 	shutdownLock        sync.Mutex
 	serviceShutdownLock sync.Mutex
+	// cleanupRunning is held for the whole of the cleanup that won the race to start, so a caller that lost it
+	// can wait for the shutdown tasks to finish (see waitForCleanup).
+	cleanupRunning sync.Mutex
 
 	// Shutdown tasks are run when the application is shutting down.
 	// They are run in the order they are added and run on the main thread.
@@ -665,10 +676,16 @@ func (a *App) Run() error {
 	}
 	// Block further service registrations.
 	a.starting = true
+	failure := a.gpuWindowFailure
 	a.runLock.Unlock()
 
 	// Ensure application context is cancelled in case of failures.
 	defer a.cancel()
+
+	// A GPU window that could not open has nobody else to tell.
+	if failure != nil {
+		return failure
+	}
 
 	// Call post-create hooks
 	err := a.preRun()
@@ -769,10 +786,29 @@ func (a *App) Run() error {
 		// No need to hold the lock here because
 		//   - a.pendingRun may only change while a.running is false.
 		//   - runnables are scheduled asynchronously anyway.
+		// Windows with native content start one at a time, in the order they were made.
+		// Each in a goroutine of its own would race, and on a screen that stacks them the
+		// one made last could come up behind the others. Web windows and everything else
+		// start concurrently, as they always have.
+		var windows []*WebviewWindow
 		for _, pending := range a.pendingRun {
+			if window, ok := pending.(*WebviewWindow); ok && window.options.NativeContent != nil {
+				windows = append(windows, window)
+				continue
+			}
 			go func() {
 				defer handlePanic()
 				pending.Run()
+			}()
+		}
+		if len(windows) > 0 {
+			go func() {
+				for _, window := range windows {
+					func() {
+						defer handlePanic()
+						window.Run()
+					}()
+				}
 			}()
 		}
 		a.pendingRun = nil
@@ -963,6 +999,8 @@ func (a *App) cleanup() {
 	}
 	a.cancel() // Cancel app context before running shutdown hooks.
 	a.performingShutdown = true
+	a.cleanupRunning.Lock()
+	defer a.cleanupRunning.Unlock()
 	a.shutdownLock.Unlock()
 
 	// Before the shutdown hooks, which may take a while: an instance launched
@@ -996,7 +1034,15 @@ func (a *App) cleanup() {
 		if a.options.PostShutdown != nil {
 			a.options.PostShutdown()
 		}
+		a.exitIfFailed()
 	})
+}
+
+// waitForCleanup blocks until a cleanup already started elsewhere has finished. It must be called after
+// cleanup, never from inside a shutdown task.
+func (a *App) waitForCleanup() {
+	a.cleanupRunning.Lock()
+	a.cleanupRunning.Unlock()
 }
 
 // closeAllWindows destroys every window synchronously, then empties the window
@@ -1030,6 +1076,30 @@ func (a *App) closeAllWindows() {
 func (a *App) Quit() {
 	if a.impl != nil {
 		InvokeSync(a.impl.destroy)
+	}
+}
+
+// quitWithErrorTimeout bounds the shutdown of an application that has failed: a
+// window that will not stop must not leave a broken process running in silence.
+const quitWithErrorTimeout = 3 * time.Second
+
+// QuitWithError ends an application that cannot go on. Everything shuts down as
+// for Quit, then err is printed to stderr, so it is the last thing the user sees,
+// and the process exits with status 1. Only the first call has any effect.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
+func (a *App) QuitWithError(err error) {
+	if !a.exitError.CompareAndSwap(nil, &err) {
+		return
+	}
+	time.AfterFunc(quitWithErrorTimeout, a.exitIfFailed)
+	a.Quit()
+}
+
+func (a *App) exitIfFailed() {
+	if err := a.exitError.Load(); err != nil {
+		fmt.Fprintln(os.Stderr, *err)
+		os.Exit(1)
 	}
 }
 
@@ -1113,8 +1183,36 @@ func (a *App) handleWindowKeyEvent(event *windowKeyEvent) {
 }
 
 func (a *App) shouldQuit() bool {
-	if a.options.ShouldQuit != nil {
-		return a.options.ShouldQuit()
+	if a.nativeQuitReady.Load() {
+		return true
 	}
-	return true
+	if a.options.ShouldQuit != nil && !a.options.ShouldQuit() {
+		return false
+	}
+	// Read the windows directly: the quit check also runs when no window manager exists.
+	var pending []*NativeContentOptions
+	a.windowsLock.RLock()
+	for _, window := range a.windows {
+		if w, ok := window.(*WebviewWindow); ok && !w.isDestroyed() && w.options.NativeContent != nil && w.options.NativeContent.Close != nil {
+			pending = append(pending, w.options.NativeContent)
+		}
+	}
+	a.windowsLock.RUnlock()
+	if len(pending) == 0 {
+		return true
+	}
+	if !a.nativeQuitPending.Swap(true) {
+		// Keep the Cocoa event loop dispatching until native renderers join.
+		go func() {
+			var joined sync.WaitGroup
+			joined.Add(len(pending))
+			for _, native := range pending {
+				native.Close(joined.Done)
+			}
+			joined.Wait()
+			a.nativeQuitReady.Store(true)
+			a.Quit()
+		}()
+	}
+	return false
 }

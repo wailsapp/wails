@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -34,6 +34,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/wailsapp/wails/v3/internal/gtk4lib"
 )
 
 type windowPointer uintptr
@@ -81,36 +82,61 @@ var (
 	libSoup    uintptr // libsoup-3.0
 
 	linuxLibsErr error
+	// webKitErr is why there can be no webview: WebKitGTK, its JavaScriptCore or libsoup
+	// could not be loaded. An application whose windows are all GPU windows runs without
+	// them, so this is reported only when a webview is made.
+	webKitErr error
 )
 
-// soname candidates per library, most specific first. The unversioned name is
-// tried last: it usually only exists when -dev packages are installed.
-var linuxLibCandidates = []struct {
+type linuxLibCandidate struct {
 	handle  *uintptr
-	install string // human hint: Debian/Ubuntu package (others named in error)
-	names   []string
-}{
-	{&libGLib, "libglib2.0-0", []string{"libglib-2.0.so.0", "libglib-2.0.so"}},
-	{&libGObject, "libglib2.0-0", []string{"libgobject-2.0.so.0", "libgobject-2.0.so"}},
-	{&libGio, "libglib2.0-0", []string{"libgio-2.0.so.0", "libgio-2.0.so"}},
-	{&libGtk, "libgtk-4-1", []string{"libgtk-4.so.1", "libgtk-4.so"}},
-	{&libWebKit, "libwebkitgtk-6.0-4", []string{"libwebkitgtk-6.0.so.4", "libwebkitgtk-6.0.so"}},
-	{&libJSC, "libjavascriptcoregtk-6.0-1", []string{"libjavascriptcoregtk-6.0.so.1", "libjavascriptcoregtk-6.0.so"}},
-	{&libSoup, "libsoup-3.0-0", []string{"libsoup-3.0.so.0", "libsoup-3.0.so"}},
+	library gtk4lib.Library
 }
 
-func dlopenFirst(names []string) (uintptr, []string) {
-	var errs []string
-	for _, name := range names {
-		handle, err := purego.Dlopen(name, purego.RTLD_NOW|purego.RTLD_GLOBAL)
-		if err == nil && handle != 0 {
-			return handle, nil
+// The libraries every application needs, in the order their handles are needed.
+var linuxLibCandidates = []linuxLibCandidate{
+	{&libGLib, gtk4lib.GLib}, {&libGObject, gtk4lib.GObject}, {&libGio, gtk4lib.Gio}, {&libGtk, gtk4lib.Gtk},
+}
+
+// webLibCandidates are what a webview needs, and nothing else does.
+var webLibCandidates = []linuxLibCandidate{
+	{&libWebKit, gtk4lib.WebKit}, {&libJSC, gtk4lib.JSC}, {&libSoup, gtk4lib.Soup},
+}
+
+// openLibraries opens each candidate it can, and lists those it cannot.
+func openLibraries(candidates []linuxLibCandidate) (missing []string) {
+	for _, lib := range candidates {
+		handle, errs := lib.library.Open()
+		if handle == 0 {
+			detail := ""
+			if len(errs) > 0 {
+				detail = " (" + errs[len(errs)-1] + ")"
+			}
+			missing = append(missing,
+				fmt.Sprintf("  %s [Debian/Ubuntu package: %s]%s", lib.library.Names[0], lib.library.Install, detail))
+			continue
 		}
-		if err != nil {
-			errs = append(errs, err.Error())
-		}
+		*lib.handle = handle
 	}
-	return 0, errs
+	return missing
+}
+
+// webKitMissing is the error for a webview made without WebKitGTK.
+func webKitMissing(missing []string) error {
+	return fmt.Errorf("a webview needs WebKitGTK 6.0, but the following libraries could not be loaded:\n%s\n"+
+		"An application with only GPU windows does not need them. For a webview, install them via your distribution's package manager, e.g.\n"+
+		"  Debian/Ubuntu: sudo apt install libwebkitgtk-6.0-4\n"+
+		"  Fedora:        sudo dnf install webkitgtk6.0\n"+
+		"  Arch:          sudo pacman -S webkitgtk-6.0",
+		strings.Join(missing, "\n"))
+}
+
+// requireWebKit stops the application when it makes a webview with no WebKitGTK to make
+// it with, saying what to install, instead of crashing in an unbound call.
+func requireWebKit() {
+	if webKitErr != nil {
+		Fatal("%v", webKitErr)
+	}
 }
 
 // missingSymbols accumulates required symbols that failed to resolve, so the
@@ -157,31 +183,23 @@ func haveSymbol(lib uintptr, name string) bool {
 // thread; a failure is recorded in linuxLibsErr and reported from appNew with
 // an actionable message instead of panicking at import time.
 func loadLinuxLibraries() error {
-	var missingLibs []string
-	for _, lib := range linuxLibCandidates {
-		handle, errs := dlopenFirst(lib.names)
-		if handle == 0 {
-			detail := ""
-			if len(errs) > 0 {
-				detail = " (" + errs[len(errs)-1] + ")"
-			}
-			missingLibs = append(missingLibs,
-				fmt.Sprintf("  %s [Debian/Ubuntu package: %s]%s", lib.names[0], lib.install, detail))
-			continue
-		}
-		*lib.handle = handle
-	}
-	if len(missingLibs) > 0 {
-		return fmt.Errorf("this application requires GTK4 and WebKitGTK 6.0 at runtime, "+
+	if missingLibs := openLibraries(linuxLibCandidates); len(missingLibs) > 0 {
+		return fmt.Errorf("this application requires GTK4 at runtime, "+
 			"but the following libraries could not be loaded:\n%s\n"+
 			"Install them via your distribution's package manager, e.g.\n"+
-			"  Debian/Ubuntu: sudo apt install libgtk-4-1 libwebkitgtk-6.0-4\n"+
-			"  Fedora:        sudo dnf install gtk4 webkitgtk6.0\n"+
-			"  Arch:          sudo pacman -S gtk4 webkitgtk-6.0",
+			"  Debian/Ubuntu: sudo apt install libgtk-4-1\n"+
+			"  Fedora:        sudo dnf install gtk4\n"+
+			"  Arch:          sudo pacman -S gtk4",
 			strings.Join(missingLibs, "\n"))
+	}
+	if missingWeb := openLibraries(webLibCandidates); len(missingWeb) > 0 {
+		// Leave all three out together: what a webview binds from one, it uses with the others.
+		libWebKit, libJSC, libSoup = 0, 0, 0
+		webKitErr = webKitMissing(missingWeb)
 	}
 
 	registerGeneratedNativeFunctions()
+	registerNativeContentFunctions()
 
 	if len(missingSymbols) > 0 {
 		return fmt.Errorf("the installed GTK4/WebKitGTK libraries are missing required symbols: %s\n"+

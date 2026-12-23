@@ -50,7 +50,7 @@ frontend/public/puppertino/puppertino.css 8f864fae02c929c6
 frontend/public/style.css b67495d0b3075a9d
 frontend/public/wails.png b3ee321dfb0a156c
 frontend/vite.config.js f103a9bbe6e3ec20
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
@@ -73,7 +73,7 @@ frontend/src/main.tsx 03a975cd48403a07
 frontend/src/vite-env.d.ts 65996936fbb04291
 frontend/tsconfig.json 05a2c8ba5d548f14
 frontend/vite.config.ts 2088d90f4b537704
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
@@ -96,7 +96,7 @@ frontend/src/main.jsx 2d7ff0174599e696
 frontend/src/vite-env.d.ts 65996936fbb04291
 frontend/tsconfig.json 79bb35e20db44a56
 frontend/vite.config.js 2088d90f4b537704
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
@@ -120,7 +120,7 @@ frontend/src/vite-env.d.ts cc9c01ab82cd866d
 frontend/svelte.config.js a7e0a6ef9b206009
 frontend/tsconfig.json 1c002ac28f5e68f2
 frontend/vite.config.ts 69d3e53e1691a131
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
@@ -144,7 +144,7 @@ frontend/src/vite-env.d.ts cc9c01ab82cd866d
 frontend/svelte.config.js a7e0a6ef9b206009
 frontend/tsconfig.json 79bb35e20db44a56
 frontend/vite.config.js 69d3e53e1691a131
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
@@ -153,7 +153,7 @@ main.go e61a14e981e7ba7c
 	"install_vanilla": `README.md 6277847d0ae328e3
 Taskfile.yml 7417a86e85ac7b06
 frontend/Inter Font License.txt 6e6410f2892d6181
-frontend/index.html 3fd84d1179bb1170
+frontend/index.html d2e639c8a179b01f
 frontend/npmrc 15f75ddd2ccf5181
 frontend/package.json 646af82fcfb0768a
 frontend/public/Inter-Medium.ttf 2e4695c2c1ca3505
@@ -166,7 +166,7 @@ frontend/src/main.ts c620169920347562
 frontend/src/vite-env.d.ts 65996936fbb04291
 frontend/tsconfig.json 99f02dbdf3396a95
 frontend/vite.config.ts f103a9bbe6e3ec20
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
@@ -187,7 +187,7 @@ frontend/public/wails.png b3ee321dfb0a156c
 frontend/src/main.js 8da59d38e09d3c56
 frontend/tsconfig.json c931564c24d7325b
 frontend/vite.config.js f103a9bbe6e3ec20
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
@@ -212,7 +212,7 @@ frontend/src/main.ts 50cb9f18b1c71157
 frontend/src/vite-env.d.ts 65996936fbb04291
 frontend/tsconfig.json 1c5deb59fed26d07
 frontend/vite.config.ts 000e02d7d52637e8
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
@@ -237,7 +237,7 @@ frontend/src/main.js 50cb9f18b1c71157
 frontend/src/vite-env.d.ts 65996936fbb04291
 frontend/tsconfig.json 79bb35e20db44a56
 frontend/vite.config.js 000e02d7d52637e8
-gitignore 88c720f2682f77a1
+gitignore e72e35215de63e56
 go.mod -
 go.sum -
 greetservice.go b56c06fc93302fc6
