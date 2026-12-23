@@ -353,9 +353,12 @@ func TestNotes(t *testing.T) {
 			// The app replaces the file as the test reads it. Windows refuses both while
 			// the other has the file, unless the reader shares it as readShared does,
 			// and even then an open can meet the moment of replacing: look again.
-			// The app's own rename fails too if it meets this read, and the save is lost,
-			// so on Windows read only while no save is in flight: the app writes
-			// notes.json.tmp first and renames it over notes.json last.
+			// The app's own rename fails too if it meets this read, and the save is lost.
+			// The app writes notes.json.tmp first and renames it over notes.json last, so
+			// on Windows skip a look while that file exists. A save that starts after the
+			// check can still meet the read, but its write comes before its rename, and
+			// the read is shorter. Nothing public waits for Keep, so this is as close as
+			// a test of the guide's app can get.
 			if runtime.GOOS == "windows" {
 				if _, err := os.Stat(file + ".tmp"); err == nil {
 					return false
