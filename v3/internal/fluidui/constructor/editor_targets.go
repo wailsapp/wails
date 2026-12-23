@@ -352,7 +352,7 @@ func (e *Editor) targetPageWidgets(target deploytargets.Target, numbers *[]fluid
 		}
 	}
 	if facts.configPath != "" && !facts.wake {
-		defs = append(defs, deployNote("target:task-note", targetsForm, "This project builds with a Taskfile, which uses only what is not greyed out here. wails3 migrate moves it to Wake.", deployMuted))
+		defs = append(defs, deployNote("target:task-note", targetsForm, "This project builds with a Taskfile, which uses only what is not greyed out here. A new project from wails3 init builds with Wake.", deployMuted))
 	}
 	if target.ID != runtime.GOOS && !target.Mobile {
 		defs = append(defs, e.crossPackageWidgets(target, facts)...)

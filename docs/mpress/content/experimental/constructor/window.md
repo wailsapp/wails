@@ -29,8 +29,8 @@ The top bar is the window's title bar, so drag any empty part of it to move the 
 - **The window picker**, beside the brand, when the project has more than one window.
 - **On the right**, from left to right:
   - **Run**, which becomes **Stop** while the application runs.
-  - **Debug**, while nothing runs.
-  - **Restart fresh**, while the application runs, which stops it and starts it again
+  - **Debug**, while nothing runs, except on Deploy.
+  - **Restart fresh**, while the application runs, except on Deploy, which stops it and starts it again
     with its state cleared.
   - On Test, **Show app**, which brings the running application's window forward.
   - **Save all**, which is dimmed when there is nothing to save.
@@ -83,8 +83,7 @@ Each stage keeps its own arrangement, and a project opens in the stage you left 
 - A tab's **×** closes it. The group's tab-list button, **Reopen a tab…**, lists the open
   tabs and brings back closed ones.
 - A group's menu can float it, maximise it (Ctrl+Shift+Enter, ⌘⇧Enter on macOS), set it
-  to **Auto-hide**, so that it folds to a strip until you need it, or open it in a window
-  of its own. Escape puts a revealed strip away, and leaves a maximised group.
+  to **Auto-hide**, so that it folds to a strip until you need it. Escape puts a revealed strip away, and leaves a maximised group.
 - **Reset layout**, in the More menu, puts the current stage back as it came.
 
 ## Where Constructor keeps things

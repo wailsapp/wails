@@ -50,20 +50,18 @@ You need Go, Node.js with npm for the starter frontend, and the
 for your computer. Start from a directory where you want the new project folder
 to be created. You also need a browser for the wizard.
 
-Use a CLI and framework revision that include this preview. Installing the
-stable `v3.0.0` CLI does not add the Wake project creation screens described here.
-Install the development CLI from `master`:
+Use `wails3` v3.1.0 or later, which has the Wake project creation screens described
+here:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@master
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 wails3 version
 ```
 
 Make sure the Go executable directory is on `PATH`; the
 [installation guide](/getting-started/installation/) explains this. Later in
-the tutorial, you will point the application's Go dependency at `master` too.
-Both commands track the moving `master` branch. For reproducible builds, use
-the same tested commit for the CLI and framework.
+the tutorial, you will point the application's Go dependency at the same release.
+For reproducible builds, use the same version for the CLI and framework.
 
 ### Enable Wake in your terminal
 
@@ -205,7 +203,7 @@ return to the terminal. Wait for project creation to finish, then run:
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@master
+go get github.com/wailsapp/wails/v3@latest
 ```
 
 You should now have `main.go`, a Go module, a `frontend` directory and a native

@@ -84,7 +84,7 @@ breakpoints are off until the rebuilt application starts.
 
 ## Try a size
 
-The application's window size is set in Design. Select the window and, in the Inspector,
+The application's window size is set in Design. Open the Inspector's **Project** tab and
 choose a **Viewport preset**, from "Compact desktop · 800 × 600" to "Phone · 390 × 844"
 and "Tablet · 820 × 1180", or type a width and height. **Rotate orientation** swaps them.
 Window sizes are in logical pixels.

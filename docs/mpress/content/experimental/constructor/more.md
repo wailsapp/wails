@@ -120,8 +120,9 @@ to read why.
 
 When one finishes, the Console offers **Open built app** to run it, and the status line says
 which file that was: after Package, the AppImage on Linux, the `.app` on macOS and the `.exe`
-on Windows. It runs as a customer's copy would, without Constructor's software rendering
-setting, so on a machine with no GPU you see the application's own dialog. **Reveal** selects
+on Windows. If this session uses software rendering, the application gets it too, so a computer
+already known to have no GPU does not ask again. Otherwise it runs as a customer's copy
+would. **Reveal** selects
 it in a file manager. Package also lists everything it made, with **Open** and **Reveal** for
 each. Open on a `.deb` or `.rpm` hands it to whatever installs those. What Run builds stays
 in `.wails/`, out of the list. One command runs at a time, so while the application is

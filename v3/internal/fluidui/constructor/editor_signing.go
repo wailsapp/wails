@@ -163,7 +163,7 @@ func (e *Editor) signWidgets(list, section, configPath, system string) []*fluidu
 	row := packageFormat{label: "Sign", icon: lucide.ShieldCheck, tip: "Sign what Package makes, so that it opens on someone else's computer"}
 	defs := []*fluidui.Widget{formatDivider(id+":divider", list)}
 	if !wakeConfig(configPath) {
-		only := &fluidui.Widget{ID: id + ":wake", Kind: fluidui.TextKind, Text: "Wake only", Size: 11, Tone: fluidui.ToneMuted, Tooltip: "In this project wails3 sign signs the app. wails3 migrate moves it to Wake", Flex: &fluidui.FlexStyle{NoShrink: true}}
+		only := &fluidui.Widget{ID: id + ":wake", Kind: fluidui.TextKind, Text: "Wake only", Size: 11, Tone: fluidui.ToneMuted, Tooltip: "In this project wails3 sign signs the app. A new project from wails3 init builds with Wake", Flex: &fluidui.FlexStyle{NoShrink: true}}
 		return append(defs, formatRow(id, list, row, "", only, e.openRow(id, system))...)
 	}
 	on, gap := signingOn(configPath), signGap(system, e.readTargetFacts())

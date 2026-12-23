@@ -75,7 +75,7 @@ func (e *Editor) phoneLead(target deploytargets.Target, facts targetFacts) ([]*f
 	case facts.configPath == "":
 		return lead, true
 	case !facts.wake:
-		return append(lead, deployNote("target:phone-note", targetsForm, target.Label+" builds with Wake, and this project builds with a Taskfile. wails3 migrate moves it to Wake.", deployMuted)), true
+		return append(lead, deployNote("target:phone-note", targetsForm, target.Label+" builds with Wake, and this project builds with a Taskfile. A new project from wails3 init builds with Wake.", deployMuted)), true
 	case !projectHasTarget(facts.configPath, target.ID):
 		return append(lead, e.addPhoneWidgets(target, facts)...), true
 	}
