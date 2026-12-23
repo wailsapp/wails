@@ -4,7 +4,6 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"sync"
-	"time"
 )
 
 // Oversized Go→JS events are not spliced into the JavaScript source passed to
@@ -40,16 +39,6 @@ const (
 	// costing a round trip rather than correctness.
 	maxInlineEventPayload = 8192
 
-	// eventPayloadTTL bounds how long an unfetched payload is held. A page
-	// reload or a window close between dispatch and fetch would otherwise
-	// strand it forever — which would just move the leak into Go.
-	eventPayloadTTL = 30 * time.Second
-
-	// eventPayloadSweep is deliberately shorter than the TTL. Sweeping once per
-	// TTL would let an entry created just after a sweep survive until the one
-	// after that, holding it for nearly twice the documented bound.
-	eventPayloadSweep = eventPayloadTTL / 4
-
 	// eventPayloadStoreMaxBytes caps total parked bytes. On overflow the caller
 	// falls back to inline delivery: that event then pays the out-of-line
 	// retention cost, which is strictly better than dropping it or letting the
@@ -77,30 +66,36 @@ func isHexString(s string) bool {
 type parkedEventPayload struct {
 	data     []byte
 	windowID uint
-	created  time.Time
 }
 
 // eventPayloadStore holds oversized event payloads awaiting a one-shot fetch
 // from the webview.
+//
+// Payloads do not expire. A page fetches them one at a time, in order, so a slow
+// listener can leave one waiting for any length of time, and discarding it would
+// lose the event (#6619). An entry leaves when it is fetched, when a later one
+// for the same window is fetched (see take), when its window closes, or when the
+// application shuts down. eventPayloadStoreMaxBytes bounds the total.
 type eventPayloadStore struct {
-	mu      sync.Mutex
-	items   map[string]parkedEventPayload
-	bytes   int
-	closed  bool // guarded by mu; put refuses once shutdown has begun
-	janitor sync.Once
-	once    sync.Once // guards close of stop, so repeated close is safe
-	stop    chan struct{}
+	mu     sync.Mutex
+	items  map[string]parkedEventPayload
+	order  map[uint][]string // ids parked for each window, oldest first
+	bytes  int
+	closed bool // guarded by mu; put refuses once shutdown has begun
 }
 
 func newEventPayloadStore() *eventPayloadStore {
 	return &eventPayloadStore{
 		items: make(map[string]parkedEventPayload),
-		stop:  make(chan struct{}),
+		order: make(map[uint][]string),
 	}
 }
 
 // put parks a payload and returns its id. ok is false when the store is full,
 // in which case the caller must fall back to inline delivery.
+//
+// Payloads for a window must be parked in the order the page will fetch them:
+// take relies on it.
 func (s *eventPayloadStore) put(windowID uint, data []byte) (id string, ok bool) {
 	var buf [16]byte
 	if _, err := rand.Read(buf[:]); err != nil {
@@ -111,24 +106,26 @@ func (s *eventPayloadStore) put(windowID uint, data []byte) (id string, ok bool)
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	// Refuse once shutdown has begun. Storing here afterwards would strand the
-	// payload: the reaper is gone, so nothing would ever expire it.
+	// Refuse once shutdown has begun: close has already cleared the store.
 	if s.closed {
 		return "", false
 	}
 	if s.bytes+len(data) > eventPayloadStoreMaxBytes {
 		return "", false
 	}
-	s.items[id] = parkedEventPayload{data: data, windowID: windowID, created: time.Now()}
+	s.items[id] = parkedEventPayload{data: data, windowID: windowID}
+	s.order[windowID] = append(s.order[windowID], id)
 	s.bytes += len(data)
-
-	s.janitor.Do(func() { go s.reap() })
 	return id, true
 }
 
 // take returns the payload for id exactly once. windowID must match the window
 // the payload was dispatched to; a zero windowID skips the check, for platforms
 // that do not tag asset requests with a window id.
+//
+// It also discards everything parked earlier for that window. A page fetches in
+// order, one at a time, so anything older was meant for a page that has since
+// been reloaded or navigated away from, and will never be fetched.
 func (s *eventPayloadStore) take(id string, windowID uint) ([]byte, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -140,8 +137,21 @@ func (s *eventPayloadStore) take(id string, windowID uint) ([]byte, bool) {
 	if windowID != 0 && item.windowID != windowID {
 		return nil, false
 	}
-	delete(s.items, id)
-	s.bytes -= len(item.data)
+
+	order := s.order[item.windowID]
+	for i, parked := range order {
+		s.bytes -= len(s.items[parked].data)
+		delete(s.items, parked)
+		if parked == id {
+			order = order[i+1:]
+			break
+		}
+	}
+	if len(order) == 0 {
+		delete(s.order, item.windowID)
+	} else {
+		s.order[item.windowID] = order
+	}
 	return item.data, true
 }
 
@@ -149,44 +159,20 @@ func (s *eventPayloadStore) take(id string, windowID uint) ([]byte, bool) {
 func (s *eventPayloadStore) dropWindow(windowID uint) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	for id, item := range s.items {
-		if item.windowID == windowID {
-			delete(s.items, id)
-			s.bytes -= len(item.data)
-		}
+	for _, id := range s.order[windowID] {
+		s.bytes -= len(s.items[id].data)
+		delete(s.items, id)
 	}
+	delete(s.order, windowID)
 }
 
-func (s *eventPayloadStore) reap() {
-	ticker := time.NewTicker(eventPayloadSweep)
-	defer ticker.Stop()
-	for {
-		select {
-		case <-s.stop:
-			return
-		case now := <-ticker.C:
-			s.mu.Lock()
-			for id, item := range s.items {
-				// Expired once the deadline is reached, not strictly past it.
-				if !item.created.Add(eventPayloadTTL).After(now) {
-					delete(s.items, id)
-					s.bytes -= len(item.data)
-				}
-			}
-			s.mu.Unlock()
-		}
-	}
-}
-
-// close stops the reaper and refuses further payloads. Safe to call more than
-// once and concurrently with put.
+// close discards everything parked and refuses further payloads. Safe to call
+// more than once and concurrently with put.
 func (s *eventPayloadStore) close() {
 	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.closed = true
 	s.items = map[string]parkedEventPayload{}
+	s.order = map[uint][]string{}
 	s.bytes = 0
-	s.mu.Unlock()
-
-	s.janitor.Do(func() {}) // consume the Once so reap can never start later
-	s.once.Do(func() { close(s.stop) })
 }

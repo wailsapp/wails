@@ -3,6 +3,7 @@ package application
 import (
 	"fmt"
 	"strings"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -347,5 +348,47 @@ func TestOrphanedPayloadIsReclaimedWhenQueueRefuses(t *testing.T) {
 
 	if parked != 0 || bytes != 0 {
 		t.Errorf("payload left stranded in the store: %d entries, %d bytes", parked, bytes)
+	}
+}
+
+// readyWindowImpl adds what the runtime:ready handler needs to stubWindowImpl.
+type readyWindowImpl struct{ *stubWindowImpl }
+
+func (readyWindowImpl) setResizable(bool) {}
+
+// Scripts that waited for the page to load must all run before an event emitted
+// while they are being flushed. eventPayloadStore.take discards payloads older
+// than the one fetched, so an overtaken event would be lost, not just late.
+func TestEventDoesNotOvertakeScriptsWaitingForTheRuntime(t *testing.T) {
+	probe, win, restore := newOrderingProbe(t)
+	defer restore()
+	probe.onMain.Store(false)
+	impl := win.impl.(*stubWindowImpl)
+	win.impl = readyWindowImpl{impl}
+	win.runtimeLoaded = false
+	win.pendingJS = []string{"first", "second"}
+
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		win.HandleMessage("wails:runtime:ready")
+	}()
+
+	emitted := false
+	deadline := time.Now().Add(10 * time.Second)
+	for len(impl.delivered()) < 3 {
+		if time.Now().After(deadline) {
+			t.Fatalf("delivered %v", impl.delivered())
+		}
+		probe.runPending()
+		if !emitted && len(impl.delivered()) > 0 {
+			emitted = true
+			win.enqueueEventJS("newer")
+		}
+		time.Sleep(time.Millisecond)
+	}
+	<-done
+	if got := impl.delivered(); !slices.Equal(got, []string{"first", "second", "newer"}) {
+		t.Errorf("delivered %v, want the waiting scripts first", got)
 	}
 }
