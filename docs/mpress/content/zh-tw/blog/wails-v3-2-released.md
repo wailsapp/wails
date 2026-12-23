@@ -1,9 +1,9 @@
 ---
 title: "Wails v3.2.0：FluidUI 與 Constructor"
-description: "FluidUI 是一套以 GPU 繪製的 UI 工具組，可讓您完全使用 Go 編寫整個應用程式；Constructor 則是以 FluidUI 建置的視覺化編輯器。此外，手機支援與 wails3 mcp 也已脫離實驗階段，並包含 136 項修正。"
+description: "FluidUI 是一套以 GPU 繪製的 UI 工具組，可讓您完全使用 Go 編寫整個應用程式；Constructor 則是以 FluidUI 建置的視覺化編輯器。此外，手機支援與 wails3 mcp 也已脫離實驗階段，並包含 50 項修正。"
 authors: ["leaanthony"]
 tags: ["wails", "v3", "release", "fluidui", "constructor"]
-date: "2026-12-23"
+date: "2026-12-24"
 slug: "blog/wails-v3-2-released"
 image: "/assets/blog-images/v3-2-share.jpg"
 sourcePath: "blog/wails-v3-2-released.md"
@@ -196,7 +196,7 @@ wails3 dev
 
 ## 此版本的修正與改進
 
-自v3.1.0以來，此版本帶來了**136項修正、25項新功能、六項效能改進，以及兩項安全性強化變更**。部分重點如下：
+自v3.1.0以來，此版本帶來了**50項修正、六項新功能、一項安全性修正，以及四項其他變更**。部分重點如下：
 
 - <strong>Linux。</strong>對具有選單但未設定點擊動作的系統匣圖示按一下滑鼠左鍵，現在會開啟選單[#6687](https://github.com/wailsapp/wails/pull/6687)；系統匣選單也會在`Menu.Update`時重新整理[#6314](https://github.com/wailsapp/wails/pull/6314)。沒有工作階段匯流排的應用程式現在會繼續執行，而不是結束[#6281](https://github.com/wailsapp/wails/pull/6281)；`wails3 doctor`會偵測並說明 WebKit 沙箱遭封鎖的情況[#6310](https://github.com/wailsapp/wails/pull/6310)；為隱藏的 GTK4 視窗設定的位置，現在會在顯示視窗時套用[#6736](https://github.com/wailsapp/wails/pull/6736)。
 - <strong>Windows。</strong>WebView2 可使用 Windows 帳戶登入[#6612](https://github.com/wailsapp/wails/pull/6612)；`app.SetIcon`現在可以正常運作[#6502](https://github.com/wailsapp/wails/pull/6502)；最後一個視窗關閉時會執行關機掛鉤[#6507](https://github.com/wailsapp/wails/pull/6507)；快顯功能表則會在游標下方開啟[#6335](https://github.com/wailsapp/wails/pull/6335)。

@@ -1,9 +1,9 @@
 ---
 title: "Wails v3.2.0: FluidUI와 Constructor"
-description: "애플리케이션 전체를 Go로 작성할 수 있는 GPU 렌더링 UI 툴킷 FluidUI와 이를 사용해 만든 비주얼 편집기 Constructor를 소개합니다. 또한 휴대전화 지원과 실험 단계를 벗어난 wails3 mcp, 그리고 136개의 수정 사항을 담았습니다."
+description: "애플리케이션 전체를 Go로 작성할 수 있는 GPU 렌더링 UI 툴킷 FluidUI와 이를 사용해 만든 비주얼 편집기 Constructor를 소개합니다. 또한 휴대전화 지원과 실험 단계를 벗어난 wails3 mcp, 그리고 50개의 수정 사항을 담았습니다."
 authors: ["leaanthony"]
 tags: ["wails", "v3", "release", "fluidui", "constructor"]
-date: "2026-12-23"
+date: "2026-12-24"
 slug: "blog/wails-v3-2-released"
 image: "/assets/blog-images/v3-2-share.jpg"
 sourcePath: "blog/wails-v3-2-released.md"
@@ -196,7 +196,7 @@ wails3 dev
 
 ## 이번 릴리스의 수정 및 개선 사항
 
-v3.1.0 이후 이번 릴리스에는 **136개의 수정 사항, 25개의 새로운 기능, 성능 개선 6건, 보안 강화 변경 2건이 포함되었습니다**. 주요 내용은 다음과 같습니다.
+v3.1.0 이후 이번 릴리스에는 **50개의 수정 사항, 6개의 새로운 기능, 보안 수정 1건, 기타 변경 4건이 포함되었습니다**. 주요 내용은 다음과 같습니다.
 
 - **Linux.** 메뉴가 있고 클릭 액션은 없는 트레이를 왼쪽 클릭하면 메뉴가 열리며 [#6687](https://github.com/wailsapp/wails/pull/6687), `Menu.Update` 시 트레이 메뉴가 새로 고쳐집니다 [#6314](https://github.com/wailsapp/wails/pull/6314). 이제 세션 버스가 없는 앱도 종료되지 않고 실행되며 [#6281](https://github.com/wailsapp/wails/pull/6281), WebKit 샌드박스가 차단되면 `wails3 doctor`이 이를 감지하고 설명합니다 [#6310](https://github.com/wailsapp/wails/pull/6310). 숨겨진 GTK4 창에 설정한 위치는 창이 표시될 때 적용됩니다 [#6736](https://github.com/wailsapp/wails/pull/6736).
 - **Windows.** WebView2에서 Windows 계정으로 로그인할 수 있고 [#6612](https://github.com/wailsapp/wails/pull/6612), `app.SetIcon`이 작동하며 [#6502](https://github.com/wailsapp/wails/pull/6502), 마지막 창이 닫히면 종료 훅이 실행됩니다 [#6507](https://github.com/wailsapp/wails/pull/6507). 컨텍스트 메뉴는 커서 아래에서 열립니다 [#6335](https://github.com/wailsapp/wails/pull/6335).

@@ -1,9 +1,9 @@
 ---
 title: "Wails v3.2.0: FluidUI und Constructor"
-description: "FluidUI, ein GPU-gerendertes UI-Toolkit, mit dem die gesamte Anwendung in Go geschrieben wird, und Constructor, ein damit entwickelter visueller Editor. Außerdem verlassen Smartphones und wails3 mcp den experimentellen Status, hinzu kommen 136 Fehlerkorrekturen."
+description: "FluidUI, ein GPU-gerendertes UI-Toolkit, mit dem die gesamte Anwendung in Go geschrieben wird, und Constructor, ein damit entwickelter visueller Editor. Außerdem verlassen Smartphones und wails3 mcp den experimentellen Status, hinzu kommen 50 Fehlerkorrekturen."
 authors: ["leaanthony"]
 tags: ["wails", "v3", "release", "fluidui", "constructor"]
-date: "2026-12-23"
+date: "2026-12-24"
 slug: "blog/wails-v3-2-released"
 image: "/assets/blog-images/v3-2-share.jpg"
 sourcePath: "blog/wails-v3-2-released.md"
@@ -196,7 +196,7 @@ Von dort aus:
 
 ## Fehlerbehebungen und Verbesserungen in diesem Release
 
-Seit v3.1.0 enthält dieses Release **136 Fehlerbehebungen, 25 neue Funktionen, sechs Leistungsverbesserungen und zwei Änderungen zur Sicherheitshärtung**. Einige der wichtigsten Änderungen:
+Seit v3.1.0 enthält dieses Release **50 Fehlerbehebungen, sechs neue Funktionen, eine Sicherheitskorrektur und vier weitere Änderungen**. Einige der wichtigsten Änderungen:
 
 - **Linux.** Ein Tray-Icon mit Menü, aber ohne Klickaktion, öffnet das Menü bei einem Linksklick [#6687](https://github.com/wailsapp/wails/pull/6687), und Tray-Menüs werden bei `Menu.Update` aktualisiert [#6314](https://github.com/wailsapp/wails/pull/6314). Anwendungen ohne Session-Bus werden jetzt ausgeführt, statt sich zu beenden [#6281](https://github.com/wailsapp/wails/pull/6281). Eine blockierte WebKit-Sandbox wird erkannt und von `wails3 doctor` erläutert [#6310](https://github.com/wailsapp/wails/pull/6310). Außerdem wird eine für ein verborgenes GTK4-Fenster festgelegte Position beim Anzeigen des Fensters angewendet [#6736](https://github.com/wailsapp/wails/pull/6736).
 - **Windows.** WebView2 kann sich mit dem Windows-Konto anmelden [#6612](https://github.com/wailsapp/wails/pull/6612), `app.SetIcon` funktioniert [#6502](https://github.com/wailsapp/wails/pull/6502), Shutdown-Hooks werden beim Schließen des letzten Fensters ausgeführt [#6507](https://github.com/wailsapp/wails/pull/6507) und Kontextmenüs öffnen sich unterhalb des Mauszeigers [#6335](https://github.com/wailsapp/wails/pull/6335).

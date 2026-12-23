@@ -1,9 +1,9 @@
 ---
 title: "Wails v3.2.0：FluidUI と Constructor"
-description: "アプリケーション全体を Go で記述できる、GPU 描画の UI ツールキット FluidUI と、それを使って構築されたビジュアルエディター Constructor。さらに、スマートフォン対応と wails3 mcp の実験段階からの移行、および 136 件の修正。"
+description: "アプリケーション全体を Go で記述できる、GPU 描画の UI ツールキット FluidUI と、それを使って構築されたビジュアルエディター Constructor。さらに、スマートフォン対応と wails3 mcp の実験段階からの移行、および 50 件の修正。"
 authors: ["leaanthony"]
 tags: ["wails", "v3", "release", "fluidui", "constructor"]
-date: "2026-12-23"
+date: "2026-12-24"
 slug: "blog/wails-v3-2-released"
 image: "/assets/blog-images/v3-2-share.jpg"
 sourcePath: "blog/wails-v3-2-released.md"
@@ -196,7 +196,7 @@ wails3 dev
 
 ## このリリースの修正と改善
 
-v3.1.0以降、このリリースには**136件の修正、25件の新機能、6 件のパフォーマンス改善、2 件のセキュリティ強化**が含まれています。主な変更は次のとおりです。
+v3.1.0以降、このリリースには**50件の修正、6件の新機能、1件のセキュリティ修正、その他4件の変更**が含まれています。主な変更は次のとおりです。
 
 - **Linux。** メニューがありクリックアクションがないトレイでは、左クリックでメニューが開くようになりました[#6687](https://github.com/wailsapp/wails/pull/6687)。また、トレイメニューが`Menu.Update`時に更新されるようになりました[#6314](https://github.com/wailsapp/wails/pull/6314)。セッションバスがないアプリは終了せずに実行されるようになり[#6281](https://github.com/wailsapp/wails/pull/6281)、WebKit サンドボックスがブロックされている場合は`wails3 doctor`によって検出され、説明が表示されます[#6310](https://github.com/wailsapp/wails/pull/6310)。さらに、非表示の GTK4 ウィンドウに設定した位置が、表示時に適用されるようになりました[#6736](https://github.com/wailsapp/wails/pull/6736)。
 - **Windows。** WebView2 で Windows アカウントを使ってサインインできるようになり[#6612](https://github.com/wailsapp/wails/pull/6612)、`app.SetIcon`が機能するようになりました[#6502](https://github.com/wailsapp/wails/pull/6502)。最後のウィンドウを閉じるとシャットダウンフックが実行されるようになり[#6507](https://github.com/wailsapp/wails/pull/6507)、コンテキストメニューがカーソルの下に開くようになりました[#6335](https://github.com/wailsapp/wails/pull/6335)。

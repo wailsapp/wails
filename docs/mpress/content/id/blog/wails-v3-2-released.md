@@ -1,9 +1,9 @@
 ---
 title: "Wails v3.2.0: FluidUI dan Constructor"
-description: "FluidUI, toolkit UI yang digambar GPU untuk menulis seluruh aplikasi dalam Go, dan Constructor, editor visual yang dibuat dengannya. Ditambah dukungan ponsel dan wails3 mcp yang keluar dari status eksperimental, serta 136 perbaikan."
+description: "FluidUI, toolkit UI yang digambar GPU untuk menulis seluruh aplikasi dalam Go, dan Constructor, editor visual yang dibuat dengannya. Ditambah dukungan ponsel dan wails3 mcp yang keluar dari status eksperimental, serta 50 perbaikan."
 authors: ["leaanthony"]
 tags: ["wails", "v3", "release", "fluidui", "constructor"]
-date: "2026-12-23"
+date: "2026-12-24"
 slug: "blog/wails-v3-2-released"
 image: "/assets/blog-images/v3-2-share.jpg"
 sourcePath: "blog/wails-v3-2-released.md"
@@ -196,7 +196,7 @@ Dari sana:
 
 ## Perbaikan dan peningkatan dalam rilis ini
 
-Sejak v3.1.0, rilis ini menghadirkan **136 perbaikan, 25 fitur baru, enam peningkatan performa, dan dua perubahan penguatan keamanan**. Beberapa sorotannya:
+Sejak v3.1.0, rilis ini menghadirkan **50 perbaikan, enam fitur baru, satu perbaikan keamanan, dan empat perubahan lainnya**. Beberapa sorotannya:
 
 - **Linux.** Tray yang memiliki menu tanpa tindakan klik akan membuka menu tersebut saat diklik kiri [#6687](https://github.com/wailsapp/wails/pull/6687), dan menu tray diperbarui saat `Menu.Update` [#6314](https://github.com/wailsapp/wails/pull/6314). Aplikasi tanpa bus sesi kini berjalan alih-alih keluar [#6281](https://github.com/wailsapp/wails/pull/6281), sandbox WebKit yang diblokir akan terdeteksi dan dijelaskan oleh `wails3 doctor` [#6310](https://github.com/wailsapp/wails/pull/6310), dan posisi yang ditetapkan pada jendela GTK4 tersembunyi akan diterapkan saat jendela tersebut ditampilkan [#6736](https://github.com/wailsapp/wails/pull/6736).
 - **Windows.** WebView2 dapat masuk menggunakan akun Windows [#6612](https://github.com/wailsapp/wails/pull/6612), `app.SetIcon` berfungsi [#6502](https://github.com/wailsapp/wails/pull/6502), hook shutdown dijalankan saat jendela terakhir ditutup [#6507](https://github.com/wailsapp/wails/pull/6507), dan menu konteks terbuka di bawah kursor [#6335](https://github.com/wailsapp/wails/pull/6335).
