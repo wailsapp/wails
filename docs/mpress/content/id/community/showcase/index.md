@@ -29,6 +29,7 @@ Lihat bagian [Cara menambahkan proyek saya ke etalase](#cara-menambahkan-proyek-
 <a class="mpress-showcase-card" href="/community/showcase/mollywallet/"><img src="/assets/showcase-images/mollywallet.webp" alt="Tangkapan layar Molly Wallet" loading="lazy"><span>Molly Wallet</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/october/"><img src="/assets/showcase-images/october.webp" alt="Tangkapan layar October" loading="lazy"><span>October</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/optimus/"><img src="/assets/showcase-images/optimus.webp" alt="Tangkapan layar Optimus" loading="lazy"><span>Optimus</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/clipsync/"><img src="/assets/showcase-images/clipsync-demo.gif" alt="Demo ClipSync" loading="lazy"><span>ClipSync</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/portfall/"><img src="/assets/showcase-images/portfall.webp" alt="Tangkapan layar Portfall" loading="lazy"><span>Portfall</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/redisviewer/"><img src="/assets/showcase-images/redisviewer-overview1.webp" alt="Tangkapan layar Redis Viewer" loading="lazy"><span>Redis Viewer</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/resizem/"><img src="/assets/showcase-images/resizem.webp" alt="Tangkapan layar Resizem" loading="lazy"><span>Resizem</span></a>
