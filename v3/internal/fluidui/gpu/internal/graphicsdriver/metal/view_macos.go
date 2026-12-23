@@ -24,6 +24,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/cocoa"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/graphicsdriver/metal/ca"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/graphicsdriver/metal/mtl"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 const kCVReturnSuccess = 0
@@ -191,7 +192,7 @@ func (v *view) presentDrawable(cb mtl.CommandBuffer, d ca.MetalDrawable) {
 		if !d.CanAddPresentedHandler() {
 			return
 		}
-		v.presentedHandler = objc.NewBlock(func(block objc.Block, drawable objc.ID) {
+		v.presentedHandler = objcblock.New(func(block objc.Block, drawable objc.ID) {
 			v.queuedPresents.Add(-1)
 		})
 	})

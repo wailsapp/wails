@@ -51,6 +51,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/graphicsdriver"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/graphicsdriver/metal"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/graphicsdriver/opengl"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 type graphicsDriverCreatorImpl struct {
@@ -146,7 +147,7 @@ func (u *UserInterface) RunOnMainThread(f func()) {
 		f()
 		return
 	}
-	b := objc.NewBlock(func(_ objc.Block) {
+	b := objcblock.New(func(_ objc.Block) {
 		f()
 	})
 	defer b.Release()

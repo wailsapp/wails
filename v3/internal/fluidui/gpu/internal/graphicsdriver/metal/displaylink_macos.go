@@ -28,6 +28,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/cocoa"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/graphicsdriver/metal/ca"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 func (v *view) initDisplayLink() error {
@@ -184,7 +185,7 @@ func (v *view) updateMetalDisplayLink() {
 		}
 
 		done := make(chan struct{})
-		b := objc.NewBlock(func(block objc.Block) {
+		b := objcblock.New(func(block objc.Block) {
 			dl.Invalidate()
 			dl.Release()
 			close(done)
@@ -218,7 +219,7 @@ func (v *view) updateMetalDisplayLink() {
 	}
 
 	ch := make(chan uintptr)
-	b := objc.NewBlock(func(block objc.Block) {
+	b := objcblock.New(func(block objc.Block) {
 		dl := ca.NewMetalDisplayLink(v.ml)
 		dl.SetDelegate(v.metalDisplayLinkDelegate)
 		dl.AddToRunLoop(v.metalDisplayLinkRunLoop, cocoa.NSDefaultRunLoopMode)

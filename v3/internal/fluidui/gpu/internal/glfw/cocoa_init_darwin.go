@@ -12,6 +12,7 @@ import (
 	"github.com/ebitengine/purego/objc"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/cocoa"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // cfString creates a CFStringRef from a Go string. The caller is responsible for releasing it.
@@ -547,7 +548,7 @@ func platformInit() error {
 
 	// Add a local monitor for keyUp events to work around Cocoa swallowing
 	// key-up events when the menu bar is active.
-	keyUpBlock := objc.NewBlock(func(_ objc.Block, event objc.ID) objc.ID {
+	keyUpBlock := objcblock.New(func(_ objc.Block, event objc.ID) objc.ID {
 		if uintptr(event.Send(sel_modifierFlags))&NSEventModifierFlagCommand != 0 {
 			app := objc.ID(class_NSApplication).Send(sel_sharedApplication)
 			app.Send(sel_keyWindow).Send(sel_sendEvent, event)

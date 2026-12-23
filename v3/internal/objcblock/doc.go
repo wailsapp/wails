@@ -1,5 +1,5 @@
 // Package objcblock creates Objective-C blocks backed by Go functions, for the
-// purego macOS backend.
+// purego macOS backend and FluidUI's purego code on macOS and iOS.
 //
 // Use New instead of purego's objc.NewBlock. NewBlock keeps the block template on
 // the goroutine stack and passes its address to _Block_copy as an integer, so
