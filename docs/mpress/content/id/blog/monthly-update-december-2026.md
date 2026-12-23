@@ -37,7 +37,7 @@ Toolkit ini memungkinkan Anda membangun aplikasi desktop native sepenuhnya denga
 
 Berikut `wails3 setup` yang dibangun ulang dengan toolkit ini. Langkah, teks, dan perilakunya sama dengan wizard web, tetapi digambar secara native:
 
-@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="Langkah Welcome pada wizard penyiapan wails3 yang digambar oleh toolkit UI GPU, dengan logo Wails, tombol Let's Start, dan bilah samping yang mencantumkan tujuh tahap penyiapan." expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="Langkah Welcome pada wizard penyiapan wails3 yang digambar oleh toolkit FluidUI, dengan logo Wails, tombol Let's Start, dan bilah samping yang mencantumkan tujuh tahap penyiapan." expand}
 
 *API-nya sangat fleksibel sehingga Anda dapat membuat aplikasi GPU terlihat persis seperti aplikasi web Anda.*
 

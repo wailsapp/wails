@@ -37,7 +37,7 @@ Elle vous permet de créer une application de bureau native entièrement en Go, 
 
 Voici `wails3 setup` reconstruit avec la boîte à outils. Il reprend les mêmes étapes, les mêmes textes et le même comportement que l’assistant web, avec un rendu natif :
 
-@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="L’étape d’accueil de l’assistant de configuration wails3 dessinée par la boîte à outils d’interface GPU, avec le logo Wails, un bouton Let's Start et une barre latérale listant les sept étapes de configuration." expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="L’étape d’accueil de l’assistant de configuration wails3 dessinée par la boîte à outils FluidUI, avec le logo Wails, un bouton Let's Start et une barre latérale listant les sept étapes de configuration." expand}
 
 *L’API est si flexible que vous pouvez donner à vos applications GPU exactement le même aspect qu’à vos applications web.*
 
