@@ -337,12 +337,18 @@ jobs:
   # the general Go tests above (which leave /fluidui packages out). The GPU is Mesa's llvmpipe
   # software renderer on a virtual display; FLUIDUI_NATIVE_TESTS turns on the tests that draw
   # on a real device, and WAILS_FLUIDUI_SOFTWARE allows the software device for them.
+  #
+  # The suite is too long for one runner, so it runs in shards (see fluidui-tests.sh).
   test_fluidui:
-    name: Run FluidUI Tests
+    name: Run FluidUI Tests (${{ matrix.shard }})
     needs: [changes, test_js]
     if: needs.changes.outputs.v3 == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [constructor, gpu, stage-1, stage-2, rest]
     env:
       GOTOOLCHAIN: local
     steps:
@@ -372,6 +378,7 @@ jobs:
           path: v3/internal/runtime/desktop/@wailsio/runtime/
 
       - name: Build the FluidUI browser demo (js/wasm)
+        if: matrix.shard == 'rest'
         working-directory: v3
         env:
           GOOS: js
@@ -388,10 +395,9 @@ jobs:
           WAILS_FLUIDUI_SOFTWARE: "1"
           LIBGL_ALWAYS_SOFTWARE: "1"
           GALLIUM_DRIVER: llvmpipe
-        # One native run covers every FluidUI package. internal/fluidui/stage's native tests
-        # each run in a GPU frame of their own (see its TestMain), which keeps the package's
-        # peak memory well under a runner's 16 GB.
-        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" go test -timeout 25m ./pkg/fluidui/... ./internal/fluidui/...
+        # internal/fluidui/stage's native tests each run in a GPU frame of their own (see its
+        # TestMain), which keeps the package's peak memory well under a runner's 16 GB.
+        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" ../.github/scripts/fluidui-tests.sh ${{ matrix.shard }} -timeout 30m
 
   cleanup:
     name: Cleanup build artifacts
