@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T21:33:27Z"
     },
     "b0001-text-01": {
-      "sourceHash": "27470cff0fd5416a71e3786f3635ea6672b295683048673a580572fd132a231d",
-      "targetHash": "2fe033499e38d18be75ff2778d54d25f5247cc69d17e0c6fd98219cb78679c55",
-      "machineHash": "2fe033499e38d18be75ff2778d54d25f5247cc69d17e0c6fd98219cb78679c55",
-      "machineText": "Constructor는 선택적으로 사용하는 실험적 기능입니다. 먼저 [활성화](/experimental/fluidui/#turn-it-on)하고, 릴리스마다 파일 형식이 변경될 수 있음을 염두에 두십시오.",
+      "sourceHash": "5a3ed1c33509f8df59092a49e82026dfebb7e42073b1b47ba6a3761b0fbc1a4b",
+      "targetHash": "89ad223b1c31dec59450f254e3300fe22f95f769cde808fc8b9e61232302dabb",
+      "machineHash": "89ad223b1c31dec59450f254e3300fe22f95f769cde808fc8b9e61232302dabb",
+      "machineText": "Constructor는 실험 단계이므로 릴리스마다 파일 형식이 변경될 수 있습니다. 먼저 활성화할 것은 없습니다. `wails3 constructor`가 자체적으로, 그리고 자신이 만드는 프로젝트에서 FluidUI를 활성화합니다.",
       "status": "machine-translated",
-      "sourcePreview": "Constructor is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) first, and expe…",
+      "sourcePreview": "Constructor is an experiment, so expect the file formats to change between releases. There is nothin…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:27Z"
+      "updatedAt": "2026-12-23T04:20:02Z"
     },
     "b0002-text-01": {
       "sourceHash": "28ecc0eae6d2a5a38eb707fef4480ac35203e0e47aaa2fe146c0848449f5ae17",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-22T03:16:49Z"
     },
     "b0003-text-01": {
-      "sourceHash": "31f57424e1116ef1ba361bbc3b420de79030b560c3e91d9fd9c06ad25c6ded5d",
-      "targetHash": "e14fa5ba9c4a61d6505b79177b0232d5501318a8fead4bd56b3236200df670c5",
-      "machineHash": "e14fa5ba9c4a61d6505b79177b0232d5501318a8fead4bd56b3236200df670c5",
-      "machineText": "시작하기 전에 FluidUI 페이지의 [활성화](/experimental/fluidui/#turn-it-on) 안내를 따르십시오. 이 페이지에서는 [애플리케이션 만들기](/experimental/fluidui/#create-an-application)에서 만든 `hello` 프로젝트가 옆에 준비되어 있다고 가정하며, 해당 페이지의 [명령어](/experimental/constructor/commands/)와 [예상 결과](/experimental/fluidui/what-to-expect/)도 여기에서 똑같이 적용됩니다.",
+      "sourceHash": "f35fd0dda691be1be7400daf86de816fe3aced3195489eed420b5c22ef8cbdfa",
+      "targetHash": "1adc6d90abb9f31012a43f6b1c35ed52b32d37b69ce178ff9e1d8b4d6ec9da29",
+      "machineHash": "1adc6d90abb9f31012a43f6b1c35ed52b32d37b69ce178ff9e1d8b4d6ec9da29",
+      "machineText": "이 페이지에서는 [애플리케이션 만들기](/experimental/fluidui/#create-an-application)에서 만든 `hello` 프로젝트가 준비되어 있으며, 해당 페이지의 [명령어](/experimental/constructor/commands/)와 [예상 결과](/experimental/fluidui/what-to-expect/)가 여기에도 적용된다고 가정합니다.",
       "status": "machine-translated",
-      "sourcePreview": "Before you start, follow [Turn it on](/experimental/fluidui/#turn-it-on) on the FluidUI page. This p…",
+      "sourcePreview": "This page assumes the `hello` project from [Create an application](/experimental/fluidui/#create-an-…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:27Z"
+      "updatedAt": "2026-12-23T04:20:02Z"
     },
     "b0004-heading-01": {
       "sourceHash": "bc0cb5cd68a47b12fd3e46e8131081831defbb1d229e7dab755c8870f7ef72ca",

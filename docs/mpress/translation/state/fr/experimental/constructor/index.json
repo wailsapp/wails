@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T21:33:16Z"
     },
     "b0001-text-01": {
-      "sourceHash": "27470cff0fd5416a71e3786f3635ea6672b295683048673a580572fd132a231d",
-      "targetHash": "fbceea7509e45bba022b7d8c508304ca220b38a3dccac0f949014633011c85ea",
-      "machineHash": "fbceea7509e45bba022b7d8c508304ca220b38a3dccac0f949014633011c85ea",
-      "machineText": "Constructor est une fonctionnalité expérimentale facultative. Commencez par [l’activer](/experimental/fluidui/#turn-it-on) et attendez-vous à ce que les formats de fichiers changent d’une version à l’autre.",
+      "sourceHash": "5a3ed1c33509f8df59092a49e82026dfebb7e42073b1b47ba6a3761b0fbc1a4b",
+      "targetHash": "4403385936ca85bae9f660b4106a7d2891958f366e27e9a84310e1f931608567",
+      "machineHash": "4403385936ca85bae9f660b4106a7d2891958f366e27e9a84310e1f931608567",
+      "machineText": "Constructor est expérimental : attendez-vous donc à ce que les formats de fichiers changent d’une version à l’autre. Vous n’avez rien à activer au préalable : `wails3 constructor` active FluidUI pour lui-même et pour les projets qu’il crée.",
       "status": "machine-translated",
-      "sourcePreview": "Constructor is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) first, and expe…",
+      "sourcePreview": "Constructor is an experiment, so expect the file formats to change between releases. There is nothin…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:16Z"
+      "updatedAt": "2026-12-23T04:19:18Z"
     },
     "b0002-text-01": {
       "sourceHash": "28ecc0eae6d2a5a38eb707fef4480ac35203e0e47aaa2fe146c0848449f5ae17",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-22T03:16:50Z"
     },
     "b0003-text-01": {
-      "sourceHash": "31f57424e1116ef1ba361bbc3b420de79030b560c3e91d9fd9c06ad25c6ded5d",
-      "targetHash": "bb547a60db02eeb9411ffa7f1106188b2dac60fac6f16bf22e9061e9c5262e40",
-      "machineHash": "bb547a60db02eeb9411ffa7f1106188b2dac60fac6f16bf22e9061e9c5262e40",
-      "machineText": "Avant de commencer, suivez la procédure [Activez-la](/experimental/fluidui/#turn-it-on) sur la page FluidUI. Cette page suppose que vous avez à portée de main le projet `hello` de la section [Créer une application](/experimental/fluidui/#create-an-application) ; les [commandes](/experimental/constructor/commands/) et les indications sur [ce qui vous attend](/experimental/fluidui/what-to-expect/) qui y figurent s’appliquent également ici.",
+      "sourceHash": "f35fd0dda691be1be7400daf86de816fe3aced3195489eed420b5c22ef8cbdfa",
+      "targetHash": "49e3130e1ff44ec1d16b6bae774998b6065e04d74617b781eb3ef00b6ae8ddca",
+      "machineHash": "49e3130e1ff44ec1d16b6bae774998b6065e04d74617b781eb3ef00b6ae8ddca",
+      "machineText": "Cette page suppose que vous avez à portée de main le projet `hello` de la section [Créer une application](/experimental/fluidui/#create-an-application). Les [commandes](/experimental/constructor/commands/) et les indications sur [ce à quoi vous attendre](/experimental/fluidui/what-to-expect/) qui y figurent s’appliquent également ici.",
       "status": "machine-translated",
-      "sourcePreview": "Before you start, follow [Turn it on](/experimental/fluidui/#turn-it-on) on the FluidUI page. This p…",
+      "sourcePreview": "This page assumes the `hello` project from [Create an application](/experimental/fluidui/#create-an-…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:16Z"
+      "updatedAt": "2026-12-23T04:19:18Z"
     },
     "b0004-heading-01": {
       "sourceHash": "bc0cb5cd68a47b12fd3e46e8131081831defbb1d229e7dab755c8870f7ef72ca",

@@ -6,14 +6,14 @@ sourcePath: "experimental/constructor/index.md"
 ---
 
 @note{type="caution" title="試験的機能"}
-Constructor はオプトイン方式の試験的機能です。まず[有効にして](/experimental/fluidui/#turn-it-on)ください。また、リリース間でファイル形式が変更される可能性があります。
+Constructor は実験的な機能であるため、リリース間でファイル形式が変更される可能性があります。事前に有効化するものはありません。`wails3 constructor` は、それ自体と作成するプロジェクトの両方で FluidUI を有効にします。
 
 @end
 
 Constructor はビュー用のビジュアルエディターです。ビューとはプレーンな JSON ファイルで記述された画面であり、Go で記述された [FluidUI](/experimental/fluidui/) アプリケーションと同じウィジェットで構成されます。
 Constructor は、コンピューター上の Go、gopls、デバッガーを使用するため、macOS、Windows、Linux で動作します。Constructor で作成したアプリケーションは、[スマートフォンやタブレット](/experimental/fluidui/mobile/)でも実行できます。
 
-始める前に、FluidUI のページにある[有効にする](/experimental/fluidui/#turn-it-on)手順に従ってください。このページでは、[アプリケーションを作成する](/experimental/fluidui/#create-an-application)で作成した `hello` プロジェクトを手元に用意していることを前提としています。また、そこに記載された[コマンド](/experimental/constructor/commands/)と[想定される動作](/experimental/fluidui/what-to-expect/)は、ここでも同様に当てはまります。
+このページでは、[アプリケーションを作成する](/experimental/fluidui/#create-an-application)で作成した `hello` プロジェクトが手元にあることを前提としています。また、そこに記載されている[コマンド](/experimental/constructor/commands/)と[想定される動作](/experimental/fluidui/what-to-expect/)も、ここで同様に適用されます。
 
 ## Constructor を開く
 

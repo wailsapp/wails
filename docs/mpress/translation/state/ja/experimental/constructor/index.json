@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T21:33:42Z"
     },
     "b0001-text-01": {
-      "sourceHash": "27470cff0fd5416a71e3786f3635ea6672b295683048673a580572fd132a231d",
-      "targetHash": "220c1227b6d3003f5e65e7c891c0928dc2d38370bfa10609a721888be42a288c",
-      "machineHash": "220c1227b6d3003f5e65e7c891c0928dc2d38370bfa10609a721888be42a288c",
-      "machineText": "Constructor はオプトイン方式の試験的機能です。まず[有効にして](/experimental/fluidui/#turn-it-on)ください。また、リリース間でファイル形式が変更される可能性があります。",
+      "sourceHash": "5a3ed1c33509f8df59092a49e82026dfebb7e42073b1b47ba6a3761b0fbc1a4b",
+      "targetHash": "9f2c9c59b6811fb3e99c3d6208a2ddc5b031c18e15de0f2897b5afa407ee6793",
+      "machineHash": "9f2c9c59b6811fb3e99c3d6208a2ddc5b031c18e15de0f2897b5afa407ee6793",
+      "machineText": "Constructor は実験的な機能であるため、リリース間でファイル形式が変更される可能性があります。事前に有効化するものはありません。`wails3 constructor` は、それ自体と作成するプロジェクトの両方で FluidUI を有効にします。",
       "status": "machine-translated",
-      "sourcePreview": "Constructor is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) first, and expe…",
+      "sourcePreview": "Constructor is an experiment, so expect the file formats to change between releases. There is nothin…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:42Z"
+      "updatedAt": "2026-12-23T04:19:51Z"
     },
     "b0002-text-01": {
       "sourceHash": "28ecc0eae6d2a5a38eb707fef4480ac35203e0e47aaa2fe146c0848449f5ae17",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-22T03:16:49Z"
     },
     "b0003-text-01": {
-      "sourceHash": "31f57424e1116ef1ba361bbc3b420de79030b560c3e91d9fd9c06ad25c6ded5d",
-      "targetHash": "c075b525f126e60a4579c72770d3bca52583f98efb2ec9739f505c47b6c53d7c",
-      "machineHash": "c075b525f126e60a4579c72770d3bca52583f98efb2ec9739f505c47b6c53d7c",
-      "machineText": "始める前に、FluidUI のページにある[有効にする](/experimental/fluidui/#turn-it-on)手順に従ってください。このページでは、[アプリケーションを作成する](/experimental/fluidui/#create-an-application)で作成した `hello` プロジェクトを手元に用意していることを前提としています。また、そこに記載された[コマンド](/experimental/constructor/commands/)と[想定される動作](/experimental/fluidui/what-to-expect/)は、ここでも同様に当てはまります。",
+      "sourceHash": "f35fd0dda691be1be7400daf86de816fe3aced3195489eed420b5c22ef8cbdfa",
+      "targetHash": "31bf4c08d148341a7dad68d5509e3cba120794646857e3fa574caa9f7d212a03",
+      "machineHash": "31bf4c08d148341a7dad68d5509e3cba120794646857e3fa574caa9f7d212a03",
+      "machineText": "このページでは、[アプリケーションを作成する](/experimental/fluidui/#create-an-application)で作成した `hello` プロジェクトが手元にあることを前提としています。また、そこに記載されている[コマンド](/experimental/constructor/commands/)と[想定される動作](/experimental/fluidui/what-to-expect/)も、ここで同様に適用されます。",
       "status": "machine-translated",
-      "sourcePreview": "Before you start, follow [Turn it on](/experimental/fluidui/#turn-it-on) on the FluidUI page. This p…",
+      "sourcePreview": "This page assumes the `hello` project from [Create an application](/experimental/fluidui/#create-an-…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:42Z"
+      "updatedAt": "2026-12-23T04:19:51Z"
     },
     "b0004-heading-01": {
       "sourceHash": "bc0cb5cd68a47b12fd3e46e8131081831defbb1d229e7dab755c8870f7ef72ca",

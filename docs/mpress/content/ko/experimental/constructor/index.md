@@ -6,14 +6,14 @@ sourcePath: "experimental/constructor/index.md"
 ---
 
 @note{type="caution" title="실험적 기능"}
-Constructor는 선택적으로 사용하는 실험적 기능입니다. 먼저 [활성화](/experimental/fluidui/#turn-it-on)하고, 릴리스마다 파일 형식이 변경될 수 있음을 염두에 두십시오.
+Constructor는 실험 단계이므로 릴리스마다 파일 형식이 변경될 수 있습니다. 먼저 활성화할 것은 없습니다. `wails3 constructor`가 자체적으로, 그리고 자신이 만드는 프로젝트에서 FluidUI를 활성화합니다.
 
 @end
 
 Constructor는 뷰를 위한 시각적 편집기입니다. 뷰는 일반 JSON 파일로 기술된 화면이며, Go로 작성된 [FluidUI](/experimental/fluidui/) 애플리케이션과 동일한 위젯으로 구성됩니다.
 Constructor는 컴퓨터에 설치된 Go, gopls 및 디버거를 사용하므로 macOS, Windows 및 Linux에서 실행됩니다. Constructor로 만든 애플리케이션은 [휴대전화와 태블릿](/experimental/fluidui/mobile/)에서도 실행할 수 있습니다.
 
-시작하기 전에 FluidUI 페이지의 [활성화](/experimental/fluidui/#turn-it-on) 안내를 따르십시오. 이 페이지에서는 [애플리케이션 만들기](/experimental/fluidui/#create-an-application)에서 만든 `hello` 프로젝트가 옆에 준비되어 있다고 가정하며, 해당 페이지의 [명령어](/experimental/constructor/commands/)와 [예상 결과](/experimental/fluidui/what-to-expect/)도 여기에서 똑같이 적용됩니다.
+이 페이지에서는 [애플리케이션 만들기](/experimental/fluidui/#create-an-application)에서 만든 `hello` 프로젝트가 준비되어 있으며, 해당 페이지의 [명령어](/experimental/constructor/commands/)와 [예상 결과](/experimental/fluidui/what-to-expect/)가 여기에도 적용된다고 가정합니다.
 
 ## Constructor 열기
 

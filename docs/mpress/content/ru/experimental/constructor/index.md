@@ -6,14 +6,14 @@ sourcePath: "experimental/constructor/index.md"
 ---
 
 @note{type="caution" title="Экспериментальная функция"}
-Constructor — экспериментальная функция, которую нужно включить явно. Сначала [включите её](/experimental/fluidui/#turn-it-on) и учитывайте, что форматы файлов могут меняться между выпусками.
+Constructor — экспериментальный инструмент, поэтому форматы файлов могут меняться между выпусками. Предварительно ничего включать не нужно: `wails3 constructor` самостоятельно включает FluidUI для себя и создаваемых проектов.
 
 @end
 
 Constructor — это визуальный редактор представлений: экранов, описанных обычными JSON-файлами и состоящих из тех же виджетов, что и приложения [FluidUI](/experimental/fluidui/), написанные на Go.
 Он работает в macOS, Windows и Linux, поскольку использует Go, gopls и отладчик на вашем компьютере. Созданные в нём приложения также могут работать на [телефонах и планшетах](/experimental/fluidui/mobile/).
 
-Прежде чем начать, выполните инструкции [Включение](/experimental/fluidui/#turn-it-on) на странице FluidUI. Здесь предполагается, что рядом с вами открыт проект `hello` из раздела [Создание приложения](/experimental/fluidui/#create-an-application); приведённые там [команды](/experimental/constructor/commands/) и описание того, [чего следует ожидать](/experimental/fluidui/what-to-expect/), применимы и здесь.
+На этой странице предполагается, что проект `hello` из раздела [«Создание приложения»](/experimental/fluidui/#create-an-application) находится рядом с вами, а приведённые там [команды](/experimental/constructor/commands/) и сведения о том, [чего ожидать](/experimental/fluidui/what-to-expect/), применимы и здесь.
 
 ## Открытие Constructor
 

@@ -55,16 +55,16 @@
       "updatedAt": "2026-12-21T21:33:23Z"
     },
     "b0001-text-01": {
-      "sourceHash": "27470cff0fd5416a71e3786f3635ea6672b295683048673a580572fd132a231d",
-      "targetHash": "49e59bafeb6bb08c5e95b93a8021a2cc2a5545fa3b7ea5ed1058f64a43f034c1",
-      "machineHash": "49e59bafeb6bb08c5e95b93a8021a2cc2a5545fa3b7ea5ed1058f64a43f034c1",
-      "machineText": "Constructor 是一項須自行啟用的實驗性功能。請先[將其開啟](/experimental/fluidui/#turn-it-on)，並預期檔案格式會隨版本變更。",
+      "sourceHash": "5a3ed1c33509f8df59092a49e82026dfebb7e42073b1b47ba6a3761b0fbc1a4b",
+      "targetHash": "7b0f11a9a4da5dd0d7f394465bb7235bfd8c36d7498aabc2aed9a1c90b82b449",
+      "machineHash": "7b0f11a9a4da5dd0d7f394465bb7235bfd8c36d7498aabc2aed9a1c90b82b449",
+      "machineText": "Constructor 目前仍是實驗性功能，因此各版本之間的檔案格式可能會變更。無須事先啟用任何功能：`wails3 constructor`會為自身及其建立的專案啟用 FluidUI。",
       "status": "machine-translated",
-      "sourcePreview": "Constructor is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) first, and expe…",
+      "sourcePreview": "Constructor is an experiment, so expect the file formats to change between releases. There is nothin…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:23Z"
+      "updatedAt": "2026-12-23T04:20:17Z"
     },
     "b0002-text-01": {
       "sourceHash": "28ecc0eae6d2a5a38eb707fef4480ac35203e0e47aaa2fe146c0848449f5ae17",
@@ -79,16 +79,16 @@
       "updatedAt": "2026-12-22T03:16:50Z"
     },
     "b0003-text-01": {
-      "sourceHash": "31f57424e1116ef1ba361bbc3b420de79030b560c3e91d9fd9c06ad25c6ded5d",
-      "targetHash": "b71ddcac6fde982de771084fd5a460da7beb75df5bfeb5df497bf30db466a6d7",
-      "machineHash": "b71ddcac6fde982de771084fd5a460da7beb75df5bfeb5df497bf30db466a6d7",
-      "machineText": "開始之前，請依照 FluidUI 頁面中的[將其開啟](/experimental/fluidui/#turn-it-on)操作。本頁假設你已備妥[建立應用程式](/experimental/fluidui/#create-an-application)中的`hello`專案；該頁的[命令](/experimental/constructor/commands/)和[預期結果](/experimental/fluidui/what-to-expect/)也適用於此處。",
+      "sourceHash": "f35fd0dda691be1be7400daf86de816fe3aced3195489eed420b5c22ef8cbdfa",
+      "targetHash": "d237871e04da52a5cd0632e1d2aad8feef64eeb26b07fda59bc9e123b6c46409",
+      "machineHash": "d237871e04da52a5cd0632e1d2aad8feef64eeb26b07fda59bc9e123b6c46409",
+      "machineText": "本頁假設您身邊已有[建立應用程式](/experimental/fluidui/#create-an-application)中的`hello`專案；其中的[命令](/experimental/constructor/commands/)和[預期結果](/experimental/fluidui/what-to-expect/)也同樣適用於此處。",
       "status": "machine-translated",
-      "sourcePreview": "Before you start, follow [Turn it on](/experimental/fluidui/#turn-it-on) on the FluidUI page. This p…",
+      "sourcePreview": "This page assumes the `hello` project from [Create an application](/experimental/fluidui/#create-an-…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:33:23Z"
+      "updatedAt": "2026-12-23T04:20:17Z"
     },
     "b0004-heading-01": {
       "sourceHash": "bc0cb5cd68a47b12fd3e46e8131081831defbb1d229e7dab755c8870f7ef72ca",

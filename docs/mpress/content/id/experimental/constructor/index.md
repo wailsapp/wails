@@ -6,7 +6,7 @@ sourcePath: "experimental/constructor/index.md"
 ---
 
 @note{type="caution" title="Eksperimental"}
-Constructor adalah eksperimen yang harus diaktifkan secara khusus. [Aktifkan](/experimental/fluidui/#turn-it-on) terlebih dahulu, dan bersiaplah menghadapi perubahan format file antar-rilis.
+Constructor masih bersifat eksperimental, jadi format filenya mungkin berubah antar-rilis. Tidak ada yang perlu diaktifkan terlebih dahulu: `wails3 constructor` mengaktifkan FluidUI untuk dirinya sendiri dan untuk proyek yang dibuatnya.
 
 @end
 
@@ -15,7 +15,7 @@ widget yang sama seperti aplikasi [FluidUI](/experimental/fluidui/) yang ditulis
 Constructor berjalan di macOS, Windows, dan Linux karena menggunakan Go, gopls, serta debugger di
 komputer Anda. Aplikasi yang dibuatnya juga dapat berjalan di [ponsel dan tablet](/experimental/fluidui/mobile/).
 
-Sebelum memulai, ikuti petunjuk [Aktifkan](/experimental/fluidui/#turn-it-on) di halaman FluidUI. Halaman ini mengasumsikan proyek `hello` dari [Buat aplikasi](/experimental/fluidui/#create-an-application) tersedia di samping Anda; [perintah](/experimental/constructor/commands/) dan [hasil yang diharapkan](/experimental/fluidui/what-to-expect/) di halaman tersebut juga berlaku di sini.
+Halaman ini mengasumsikan bahwa proyek `hello` dari [Membuat aplikasi](/experimental/fluidui/#create-an-application) tersedia di sisi Anda, dan [perintah](/experimental/constructor/commands/) serta [hal yang dapat diharapkan](/experimental/fluidui/what-to-expect/) yang dijelaskan di sana juga berlaku di sini.
 
 ## Buka Constructor
 

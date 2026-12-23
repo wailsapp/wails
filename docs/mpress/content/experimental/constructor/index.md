@@ -6,8 +6,9 @@ sourcePath: "experimental/constructor/index.md"
 ---
 
 @note{type="caution" title="Experimental"}
-Constructor is an opt-in experiment. [Turn it on](/experimental/fluidui/#turn-it-on) first,
-and expect the file formats to change between releases.
+Constructor is an experiment, so expect the file formats to change between releases. There is
+nothing to turn on first: `wails3 constructor` turns FluidUI on for itself and for the
+projects it makes.
 
 @end
 
@@ -16,7 +17,6 @@ the same widgets as [FluidUI](/experimental/fluidui/) applications written in Go
 It runs on macOS, Windows and Linux, because it uses Go, gopls and a debugger on your
 computer. The applications it makes can also run on [phones and tablets](/experimental/fluidui/mobile/).
 
-Before you start, follow [Turn it on](/experimental/fluidui/#turn-it-on) on the FluidUI page.
 This page assumes the `hello` project from
 [Create an application](/experimental/fluidui/#create-an-application) is beside you, and
 the [commands](/experimental/constructor/commands/) and

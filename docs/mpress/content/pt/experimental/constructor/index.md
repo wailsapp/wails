@@ -6,14 +6,14 @@ sourcePath: "experimental/constructor/index.md"
 ---
 
 @note{type="caution" title="Experimental"}
-O Constructor é um recurso experimental que precisa ser habilitado. Primeiro, [ative-o](/experimental/fluidui/#turn-it-on) e esteja preparado para mudanças nos formatos de arquivo entre versões.
+O Constructor é experimental, portanto espere que os formatos de arquivo mudem entre as versões. Não é necessário ativar nada antes: `wails3 constructor` ativa o FluidUI para si mesmo e para os projetos que cria.
 
 @end
 
 O Constructor é o editor visual de views: telas descritas em arquivos JSON simples, compostas pelos mesmos widgets usados em aplicativos [FluidUI](/experimental/fluidui/) escritos em Go.
 Ele é executado no macOS, Windows e Linux, pois usa o Go, o gopls e um depurador instalados no seu computador. Os aplicativos que ele cria também podem ser executados em [celulares e tablets](/experimental/fluidui/mobile/).
 
-Antes de começar, siga as instruções em [Ative-o](/experimental/fluidui/#turn-it-on) na página do FluidUI. Esta página pressupõe que você tenha ao lado o projeto `hello` de [Criar um aplicativo](/experimental/fluidui/#create-an-application); os [comandos](/experimental/constructor/commands/) e [o que esperar](/experimental/fluidui/what-to-expect/) descritos lá também se aplicam aqui.
+Esta página pressupõe que o projeto `hello` de [Criar uma aplicação](/experimental/fluidui/#create-an-application) esteja ao seu lado e que os [comandos](/experimental/constructor/commands/) e [o que esperar](/experimental/fluidui/what-to-expect/) descritos lá também se apliquem aqui.
 
 ## Abrir o Constructor
 
