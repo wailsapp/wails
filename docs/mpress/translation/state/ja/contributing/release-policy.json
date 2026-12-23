@@ -1070,6 +1070,18 @@
       "updatedAt": "2026-10-26T09:26:53Z"
     },
     "b0099-text-01": {
+      "sourceHash": "f289a0bd633ee9ca59ef8e98171e8a4bab0e15c900f7001fd15a0e5e22afc7f1",
+      "targetHash": "0b9c11371f1f6fe49ede06ea88233cb604d2091cf964a242c58e49b8b93ab09f",
+      "machineHash": "0b9c11371f1f6fe49ede06ea88233cb604d2091cf964a242c58e49b8b93ab09f",
+      "machineText": "**`master` からの`release_version`。** `channel: fortnightly` も設定してください。リリースの種類と、その GitHub および npm のフラグはバージョンによって決まりますが、リリースの公開方法はチャンネルによって決まります。`fortnightly` はテスト済みのコミットにタグを付けてから、バージョンフィールドを `master` に同期します。デフォルトの `nightly` は、先にバージョンを上げるコミットを `master` にプッシュし、そのコミットにタグを付けます。",
+      "status": "machine-translated",
+      "sourcePreview": "**`release_version` from `master`.** Set `channel: fortnightly` too. The version decides the release…",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-23T20:03:59Z"
+    },
+    "b0100-text-01": {
       "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
       "targetHash": "c607433b359a0eee0bb3b1ecf4b19796a2d9c807aba176a61e751cff56e43efa",
       "machineHash": "c607433b359a0eee0bb3b1ecf4b19796a2d9c807aba176a61e751cff56e43efa",
@@ -1081,7 +1093,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-02T10:01:49Z"
     },
-    "b0100-heading-01": {
+    "b0101-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
       "targetHash": "3507384ffd032f9058bffe37ac8b1834e677ae18869a30d45b7c2444ae3818dd",
       "machineHash": "3507384ffd032f9058bffe37ac8b1834e677ae18869a30d45b7c2444ae3818dd",
@@ -1093,7 +1105,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0101-text-01": {
+    "b0102-text-01": {
       "sourceHash": "46cd787deae3d3cb2fb6700efe592d73f3b530a811204fb70a746ae9691c6c35",
       "targetHash": "f09303750cd2770a8658ed948d3f32e199318d3ad39328a9e49e41cc51cfec28",
       "machineHash": "f09303750cd2770a8658ed948d3f32e199318d3ad39328a9e49e41cc51cfec28",
@@ -1105,7 +1117,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0102-text-01": {
+    "b0103-text-01": {
       "sourceHash": "b433b6538f65bd9e6024a7f44c1dd52ef9ae7c9b6b3b3f6a940630236357fed8",
       "targetHash": "898e49fc661d78817365e5f17004c05266e4324f079d33ed3131227a6aed1047",
       "machineHash": "898e49fc661d78817365e5f17004c05266e4324f079d33ed3131227a6aed1047",
@@ -1117,7 +1129,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0103-text-01": {
+    "b0104-text-01": {
       "sourceHash": "566fc02588ae918d4e7e3642d45c3a4774e9a90ca851b16b4fc29d63f764a253",
       "targetHash": "cf0133244382956e31895f5c382082751ebee3d5aaa644f6dfc5f623ce013b68",
       "machineHash": "cf0133244382956e31895f5c382082751ebee3d5aaa644f6dfc5f623ce013b68",
@@ -1129,7 +1141,67 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0104-heading-01": {
+    "b0105-text-01": {
+      "sourceHash": "0a6020c4f5206e39be8e7b850c064c085b14dbd3545af4ab611372d7909f8df2",
+      "targetHash": "700ffbad5f77c55d764c23c8b580b918e2cf20f586e41db518f5f071359e25a2",
+      "machineHash": "700ffbad5f77c55d764c23c8b580b918e2cf20f586e41db518f5f071359e25a2",
+      "machineText": "ドライランはコミット、プッシュ、タグ付けのいずれよりも前に停止するため、本番実行のプッシュが受け付けられるかどうかは確認できません。",
+      "status": "machine-translated",
+      "sourcePreview": "A dry run stops before any commit, push or tag, so it can't show whether a live run's pushes will be…",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-23T20:03:59Z"
+    },
+    "b0106-text-01": {
+      "sourceHash": "017061171156d589bc710af128e4c5b9e2308040881b12d98990fe987b4df986",
+      "targetHash": "10e1aa551fa8c8450b2b6e1f487cbfc5ff6721fde80526f3b93145f971bfaa40",
+      "machineHash": "10e1aa551fa8c8450b2b6e1f487cbfc5ff6721fde80526f3b93145f971bfaa40",
+      "machineText": "**`master` へのプッシュ。** `master` はマージキュー経由の変更しか受け付けないため、ワークフローからこのブランチへのプッシュはすべて拒否されます。",
+      "status": "machine-translated",
+      "sourcePreview": "**Pushes to `master`.** `master` accepts changes only through the merge queue, so every push the wor…",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-23T20:03:59Z"
+    },
+    "b0107-text-01": {
+      "sourceHash": "77c866ab1da61efad526b5d6efee040015ebc9adcb3a04af19ea999707310c15",
+      "targetHash": "e650d416bafec40b5065c818d6a71b01f543096d58e17cd1c26a107166c15935",
+      "machineHash": "e650d416bafec40b5065c818d6a71b01f543096d58e17cd1c26a107166c15935",
+      "machineText": "`nightly` の場合、プッシュはタグ付けより前に行われるため、実行は CI の後に失敗し、何もタグ付けされません。これは自動のナイトリーリリースにも当てはまります。",
+      "status": "machine-translated",
+      "sourcePreview": "On `nightly`, the push comes before the tag, so the run fails after its CI with nothing tagged. This…",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-23T20:03:59Z"
+    },
+    "b0108-text-01": {
+      "sourceHash": "e5d14623fb595decf3735e55ad96a955c425e2727e821d9043374fc831b922d6",
+      "targetHash": "ae00bce0b274ddf8a7503674cd40487ec689552337eabf6fbf74f59a960a0ce3",
+      "machineHash": "ae00bce0b274ddf8a7503674cd40487ec689552337eabf6fbf74f59a960a0ce3",
+      "machineText": "`fortnightly` では、プッシュはタグと GitHub リリースの後に行われる最後のステップです。代わりに、バージョン同期はプルリクエストとして取り込んでください。`master` から作成したブランチで、ワークフローの「Sync release commit back to master」ステップにあるコマンドを実行し、コミットメッセージ `chore(v3): sync version to vX.Y.0` を付けてコミットします。",
+      "status": "machine-translated",
+      "sourcePreview": "On `fortnightly`, the push is the last step, after the tag and the GitHub release. Land the version …",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-23T20:05:55Z"
+    },
+    "b0109-text-01": {
+      "sourceHash": "44008fd9276e91e52d667f4987503b00aff98b86d526792054ca4ae55239b6ae",
+      "targetHash": "46ac22907a3e1e42abbd74e52fb409d0066bd3c5f32fcf21f1fef493b14431d1",
+      "machineHash": "46ac22907a3e1e42abbd74e52fb409d0066bd3c5f32fcf21f1fef493b14431d1",
+      "machineText": "ワークフローがマージキューを通じて`master`を更新できるようになるまで、nightly は自動でも手動でも公開できません。`master`から手動でリリースする際に`release_version`を設定する場合は、`channel: fortnightly`を使用しなければなりません。`release_version`がない場合は`fortnightly`が自らマイナーバージョンを上げるため、nightly の代わりとして使用しないでください。",
+      "status": "machine-translated",
+      "sourcePreview": "Until the workflow can update `master` through the merge queue, no nightly can be published, automat…",
+      "provider": "claude",
+      "model": "claude-sonnet-5-6",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-23T20:15:27Z"
+    },
+    "b0110-heading-01": {
       "sourceHash": "7e023a5ff750309e3acf0b318e974eae0f335f79ff6c8d68bbbf62bb884011de",
       "targetHash": "16cce714f533e439e9a5ad611c49b1b6bb749b4cc9043ce0c659898d5c154ddd",
       "machineHash": "16cce714f533e439e9a5ad611c49b1b6bb749b4cc9043ce0c659898d5c154ddd",
@@ -1141,7 +1213,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0105-text-01": {
+    "b0111-text-01": {
       "sourceHash": "ef4501f629fd4ca3e13ee4af56174b41cfcabff1e20caa292a986ae8d6889912",
       "targetHash": "605b32394fabcb017dfd1bb66963041f916b11c31a06b4ab8f559b8e20bc5fd2",
       "machineHash": "605b32394fabcb017dfd1bb66963041f916b11c31a06b4ab8f559b8e20bc5fd2",
@@ -1153,7 +1225,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-01T22:48:42Z"
     },
-    "b0106-text-01": {
+    "b0112-text-01": {
       "sourceHash": "8f4b33ede29bbcf3adbad39b32938a2a3a4dea86f772a98e6311d2ad56fde43c",
       "targetHash": "b824156da672d02d5c41772973616a5452b4c0d676efa1153d1225efcdaf37f9",
       "machineHash": "b824156da672d02d5c41772973616a5452b4c0d676efa1153d1225efcdaf37f9",
@@ -1165,7 +1237,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0107-text-01": {
+    "b0113-text-01": {
       "sourceHash": "20fa8abb96feeac33ceab8762c0b328b292a88fca3eda7adab10c0fbbb70af75",
       "targetHash": "f0a416862ecf9b7c9df1ee4f8397e23405bd40d6663f68bdbf7508bb16bf821b",
       "machineHash": "f0a416862ecf9b7c9df1ee4f8397e23405bd40d6663f68bdbf7508bb16bf821b",
@@ -1177,7 +1249,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-01T22:48:42Z"
     },
-    "b0108-text-01": {
+    "b0114-text-01": {
       "sourceHash": "62b47b4238afd8b1b2292b0de411636878afd323b81131dd746f989356984979",
       "targetHash": "037f197d7e82706ae81e39489a81a292a15e82987d3f126b2de14e3d4ffd289f",
       "machineHash": "037f197d7e82706ae81e39489a81a292a15e82987d3f126b2de14e3d4ffd289f",
@@ -1189,7 +1261,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-02T23:47:13Z"
     },
-    "b0109-text-01": {
+    "b0115-text-01": {
       "sourceHash": "1b385bd81a0263a3996e77d7af193864863b8545051d9ba54afb80eb1eeb1660",
       "targetHash": "caa13172f892b4c402f12f5ea1289d929d5f07c63858cecc3a0e7ac2c2b7ee9b",
       "machineHash": "caa13172f892b4c402f12f5ea1289d929d5f07c63858cecc3a0e7ac2c2b7ee9b",
@@ -1201,7 +1273,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0110-text-01": {
+    "b0116-text-01": {
       "sourceHash": "04f729654c2f200141012d7a1d1928866c1f70790a4adc1f6f4d085b42df617a",
       "targetHash": "7f03fc20684e581e4142f57fe186496e1024e55462cdcd746342e54c418b8a56",
       "machineHash": "7f03fc20684e581e4142f57fe186496e1024e55462cdcd746342e54c418b8a56",
@@ -1213,7 +1285,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T09:26:53Z"
     },
-    "b0111-text-01": {
+    "b0117-text-01": {
       "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
       "targetHash": "48e0a3742559f35f071b320f864ef9d7b83acb4a621a3f53d697fd33eb50e08e",
       "machineHash": "48e0a3742559f35f071b320f864ef9d7b83acb4a621a3f53d697fd33eb50e08e",
@@ -1225,7 +1297,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-02T10:01:49Z"
     },
-    "b0112-text-01": {
+    "b0118-text-01": {
       "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
       "targetHash": "bf783fd22176eee53cc3010d530d3353918c3e34b5551329aa58b7d34f5492d8",
       "machineHash": "bf783fd22176eee53cc3010d530d3353918c3e34b5551329aa58b7d34f5492d8",
@@ -1237,7 +1309,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-02T10:01:49Z"
     },
-    "b0113-text-01": {
+    "b0119-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",
       "targetHash": "12568cf3511c50022249231162f235e482b4d672e84b6294933fb0cb0670f607",
       "machineHash": "12568cf3511c50022249231162f235e482b4d672e84b6294933fb0cb0670f607",
@@ -1249,7 +1321,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0114-heading-01": {
+    "b0120-heading-01": {
       "sourceHash": "45ca56d179d4788c55ba9f7653b376d62e7faa738e92259e3d4f6f5c1b554f28",
       "targetHash": "a2985b39c545d2fc7ff63e9f03c7a6e924972d272a9543fabb9797ed42c84cfa",
       "machineHash": "a2985b39c545d2fc7ff63e9f03c7a6e924972d272a9543fabb9797ed42c84cfa",
@@ -1261,7 +1333,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0115-text-01": {
+    "b0121-text-01": {
       "sourceHash": "239d095e3eab3d3240f005d8aea6a63d24238069b666ebe030dcc76354dab0a3",
       "targetHash": "5c758db3734c8adcb49f83cdbf434275f6ac4027e16bd353b2573f173aa24b00",
       "machineHash": "5c758db3734c8adcb49f83cdbf434275f6ac4027e16bd353b2573f173aa24b00",
@@ -1273,7 +1345,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0116-text-01": {
+    "b0122-text-01": {
       "sourceHash": "7efc45d3526a6ee61cf87af02f9928a976368c3834994b19febbbe85da3d4d0b",
       "targetHash": "022d4ffea703e4720929f43f17d0ba7ef821fe5bdad14fb5034ca54c3d4d3569",
       "machineHash": "022d4ffea703e4720929f43f17d0ba7ef821fe5bdad14fb5034ca54c3d4d3569",

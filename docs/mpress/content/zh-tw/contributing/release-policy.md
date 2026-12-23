@@ -72,6 +72,7 @@ CLI、Go 模組與 npm 套件`@wailsio/runtime`採用**相同版本**，取自`v
 - **雙週（自動）**：雪梨時間每隔一個星期日的20:00。GitHub cron 僅支援 UTC，且無法表達「每隔一週」，因此兩個 cron（UTC 09:00與10:00）每個星期日都會執行。只有當雪梨時間為20:00（已考量夏令時間），且當天星期日距離`FORTNIGHTLY_ANCHOR_SYDNEY`（2026年12月6日）恰為整數個雙週時，守衛作業才會繼續執行。雙週發布會通過發布閘門，選取最新的綠燈提交，遞增次版本號，並在不修改變更日誌的情況下為該提交建立標籤。接著它只更新`master`上的版本欄位（`version.txt`與執行階段套件版本），因此所選提交之後才合併的相依套件與鎖定檔更新都會保留。npm 從標籤發布，而不是從`master`發布。
 - <strong>手動。</strong>執行工作流程時使用`channel`、`dry_run`（預設開啟），並可選擇使用`release_version`。試執行會輸出版本、類型、GitHub 旗標、npm dist-tag 與版本資訊，而不會變更 GitHub 或 npm。
 - <strong>GA 或修補版本。</strong>設定`release_version`（`v3.0.0`、`v3.1.1`）。較舊版本線的修補版本也可以設定`ref: releases/...`；其發布提交會以 cherry-pick 方式帶回`master`。
+- <strong>從 `master` 使用 `release_version`。</strong>也要設定 `channel: fortnightly`。版本決定發行類型及其 GitHub 和 npm 旗標，但頻道決定發行版本的發布方式：`fortnightly` 會為經過測試的提交加上標籤，然後將版本欄位同步到 `master`；`nightly`（預設值）會先將版本號遞增提交推送到 `master`，再為該提交加上標籤。
 
 本機試執行：`cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`；`go run release.go --print-policy v3.2.0-nightly.20261102`會顯示推導出的旗標。
 
@@ -80,6 +81,14 @@ CLI、Go 模組與 npm 套件`@wailsio/runtime`採用**相同版本**，取自`v
 - 自動產生的版本必須嚴格大於所有現有標籤（依語意化版本順序，預發行版小於正式版），否則工具會拒絕執行。
 - 同一時間只能執行一個發行作業（共用並行群組）。
 - npm 發布由發行**標籤**觸發，並建置該標籤所指向的提交。
+- 試執行會在任何提交、推送或加上標籤之前停止，因此無法得知正式執行時的推送是否會被接受。
+
+**推送到 `master`。**`master` 僅接受透過合併佇列進行的變更，因此工作流程對它的每一次推送都會遭到拒絕：
+
+- 使用 `nightly` 時，推送發生在加上標籤之前，因此執行會在其 CI 之後失敗，且不會加上任何標籤。這也適用於自動執行的每夜版。
+- 在`fortnightly`上，推送是最後一個步驟，排在建立標籤和 GitHub release 之後。請改以 pull request 的方式合併版本同步：在從`master`建立的分支上，執行工作流程「Sync release commit back to master」步驟中的指令，並以訊息`chore(v3): sync version to vX.Y.0`提交。
+
+在此工作流程能透過合併佇列更新`master`之前，無法發布任何每夜版（nightly），不論是自動還是手動。從`master`進行手動發布時，若設定了`release_version`，就必須使用`channel: fortnightly`。若未使用`release_version`，`fortnightly`會自行遞增次版本號，因此請勿用它來代替每夜版。
 
 ## 發行閘門
 

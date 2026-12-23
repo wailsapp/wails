@@ -72,6 +72,7 @@ Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/ni
 - **Fortnightly (automatic)** at 20:00 Sydney time, every second Sunday. GitHub cron is UTC-only and cannot express "every other week", so two crons (09:00 and 10:00 UTC) run every Sunday and a guard job proceeds only when it is 20:00 in Sydney (DST-aware) on a Sunday a whole number of fortnights after `FORTNIGHTLY_ANCHOR_SYDNEY` (6 December 2026). The fortnightly release passes the release gate, selects the newest green commit, bumps the minor, tags that commit without touching the changelog, then updates only the version fields on `master` (`version.txt` and the runtime package versions), so dependency and lockfile updates merged after the selected commit are kept. npm publishes from the tag, not from `master`.
 - **Manual.** Run the workflow with `channel`, `dry_run` (default on) and optionally `release_version`. A dry run prints version, kind, GitHub flags, npm dist-tag and notes without touching GitHub or npm.
 - **GA or hotfix.** Set `release_version` (`v3.0.0`, `v3.1.1`). A hotfix for an older line can also set `ref: releases/...`; its release commit is cherry-picked back to `master`.
+- **`release_version` from `master`.** Set `channel: fortnightly` too. The version decides the release kind and its GitHub and npm flags, but the channel decides how the release is published: `fortnightly` tags the tested commit, then syncs the version fields to `master`; `nightly`, the default, pushes a version-bump commit to `master` first and tags that.
 
 Local dry run: `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`; `go run release.go --print-policy v3.2.0-nightly.20261102` shows the derived flags.
 
@@ -80,6 +81,14 @@ Local dry run: `cd v3/tasks/release && go run release.go --dry-run --channel for
 - An automatic version must be strictly greater (semver order, pre-release < release) than every existing tag, or the tool refuses.
 - One release job at a time (shared concurrency group).
 - npm publishing is triggered by the release **tag** and builds the tagged commit.
+- A dry run stops before any commit, push or tag, so it can't show whether a live run's pushes will be accepted.
+
+**Pushes to `master`.** `master` accepts changes only through the merge queue, so every push the workflow makes to it is rejected:
+
+- On `nightly`, the push comes before the tag, so the run fails after its CI with nothing tagged. This applies to the automatic nightly too.
+- On `fortnightly`, the push is the last step, after the tag and the GitHub release. Land the version sync as a pull request instead: run the commands from the workflow's "Sync release commit back to master" step on a branch from `master`, and commit with the message `chore(v3): sync version to vX.Y.0`.
+
+Until the workflow can update `master` through the merge queue, no nightly can be published, automatic or manual. A manual release from `master` that sets `release_version` must use `channel: fortnightly`. Without `release_version`, `fortnightly` bumps the minor version itself, so don't use it to stand in for a nightly.
 
 ## Release gate
 
