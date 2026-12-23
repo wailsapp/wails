@@ -127,16 +127,16 @@
       "updatedAt": "2026-12-21T21:43:09Z"
     },
     "b0009-text-01": {
-      "sourceHash": "fef244759d37a6e722b4fa6a076973929974721ec633b90fc443c80de405ede6",
-      "targetHash": "336bd94df9e057d245874925fda04d0849cad2a148266ebd987213319369e800",
-      "machineHash": "336bd94df9e057d245874925fda04d0849cad2a148266ebd987213319369e800",
-      "machineText": "실행 중인 애플리케이션도 사용하려면 에이전트가 접근할 수 있는 루프백 주소가 필요합니다.",
+      "sourceHash": "5c4fca54efd8f4a0be6a23dcdc27861c530ef8cd95dc3ea679a09fb013da337c",
+      "targetHash": "15fb1bba62e6c79eb6269d826204c0db4f610d76fc0cb206ef6c6e67f78852d4",
+      "machineHash": "15fb1bba62e6c79eb6269d826204c0db4f610d76fc0cb206ef6c6e67f78852d4",
+      "machineText": "실행 중인 애플리케이션도 사용하려면 에이전트가 해당 애플리케이션에 연결할 수 있는 루프백 주소가 필요합니다.\n이 주소는 데스크톱용이며, iOS 앱은 루프백 주소를 제공하지 않습니다.",
       "status": "machine-translated",
-      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on:",
+      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on. This is fo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:09Z"
+      "updatedAt": "2026-12-23T01:07:33Z"
     },
     "b0010-text-01": {
       "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",

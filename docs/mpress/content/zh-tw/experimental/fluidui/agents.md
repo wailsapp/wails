@@ -38,7 +38,7 @@ codex mcp add wails -- wails3 mcp       # Codex
 
 ## 使用執行中的應用程式
 
-若也要使用執行中的應用程式，代理程式需要一個可連線的回送位址：
+若還要使用執行中的應用程式，代理程式需要一個可用來連線的回送位址。這僅適用於桌面端：iOS 應用程式不會提供此位址。
 
 @tabs{sync-key="platform"}
 [macOS]

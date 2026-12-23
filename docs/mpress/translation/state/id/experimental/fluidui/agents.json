@@ -127,16 +127,16 @@
       "updatedAt": "2026-12-21T21:40:42Z"
     },
     "b0009-text-01": {
-      "sourceHash": "fef244759d37a6e722b4fa6a076973929974721ec633b90fc443c80de405ede6",
-      "targetHash": "381c20b0b062aca6e1e00b48bb4057581700d63b0a6591c77019ce68b0097e9b",
-      "machineHash": "381c20b0b062aca6e1e00b48bb4057581700d63b0a6591c77019ce68b0097e9b",
-      "machineText": "Agar juga dapat menggunakan aplikasi yang sedang berjalan, agen memerlukan alamat loopback untuk mengaksesnya:",
+      "sourceHash": "5c4fca54efd8f4a0be6a23dcdc27861c530ef8cd95dc3ea679a09fb013da337c",
+      "targetHash": "164afe19ca1f4136a9a2b15e274f5b4983ceeb25a395eb468d5f69ed1537b587",
+      "machineHash": "164afe19ca1f4136a9a2b15e274f5b4983ceeb25a395eb468d5f69ed1537b587",
+      "machineText": "Untuk menggunakan aplikasi yang sedang berjalan, agen juga memerlukan alamat loopback untuk mengaksesnya.\nAlamat ini ditujukan untuk aplikasi desktop: aplikasi iOS tidak menyediakannya.",
       "status": "machine-translated",
-      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on:",
+      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on. This is fo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:40:42Z"
+      "updatedAt": "2026-12-23T01:08:08Z"
     },
     "b0010-text-01": {
       "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",

@@ -121,6 +121,7 @@ Une fois la signature iOS ci-dessus configurée, `wails3 package --profile appst
 
 - **Passage au premier plan et à l’arrière-plan :** rien n’est dessiné lorsque l’application est en arrière-plan, puis elle reprend là où elle en était. Sous Android, Retour place l’application en arrière-plan, comme Accueil. Une application iOS ne se ferme pas.
 - **Aucun effet** pour la taille et la position des fenêtres, les barres de titre, les curseurs et les menus ; seule la première fenêtre est affichée. Une vue web système intégrée à une fenêtre FluidUI ne s’affiche pas encore.
+- **Aucun serveur d’agent sur iOS :** `WAILS_FLUIDUI_MCP` n’est pas proposé par une application iOS ; un agent ne peut donc ni l’inspecter ni la piloter. Utilisez-le sur l’ordinateur avec le même `main.go`.
 
 ## Partager un même main.go avec la version pour ordinateur
 

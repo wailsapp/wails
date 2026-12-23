@@ -51,7 +51,8 @@ As demais estão em [Trabalhe com um agente de IA](/experimental/constructor/age
 
 ## Use o aplicativo em execução
 
-Para também usar o aplicativo em execução, um agente precisa de um endereço de loopback pelo qual possa acessá-lo:
+Para usar também o aplicativo em execução, um agente precisa de um endereço de loopback para acessá-lo.
+Isso se aplica ao desktop: um aplicativo para iOS não disponibiliza esse endereço.
 
 @tabs{sync-key="platform"}
 [macOS]

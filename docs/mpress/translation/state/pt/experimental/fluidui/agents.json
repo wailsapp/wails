@@ -127,16 +127,16 @@
       "updatedAt": "2026-12-21T21:40:30Z"
     },
     "b0009-text-01": {
-      "sourceHash": "fef244759d37a6e722b4fa6a076973929974721ec633b90fc443c80de405ede6",
-      "targetHash": "533409bc1e8b9758804894fcf32d35312ffec42b4b341e07c22863bc9467b295",
-      "machineHash": "533409bc1e8b9758804894fcf32d35312ffec42b4b341e07c22863bc9467b295",
-      "machineText": "Para também usar o aplicativo em execução, um agente precisa de um endereço de loopback pelo qual possa acessá-lo:",
+      "sourceHash": "5c4fca54efd8f4a0be6a23dcdc27861c530ef8cd95dc3ea679a09fb013da337c",
+      "targetHash": "ad880c5eacfc38a725afe6ac28f2ac8daf51ed2aec3fde5eaeb60415b0eb613f",
+      "machineHash": "ad880c5eacfc38a725afe6ac28f2ac8daf51ed2aec3fde5eaeb60415b0eb613f",
+      "machineText": "Para usar também o aplicativo em execução, um agente precisa de um endereço de loopback para acessá-lo.\nIsso se aplica ao desktop: um aplicativo para iOS não disponibiliza esse endereço.",
       "status": "machine-translated",
-      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on:",
+      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on. This is fo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:40:30Z"
+      "updatedAt": "2026-12-23T01:06:57Z"
     },
     "b0010-text-01": {
       "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",

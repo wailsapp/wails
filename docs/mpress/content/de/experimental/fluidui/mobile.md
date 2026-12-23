@@ -121,6 +121,7 @@ Wenn die oben beschriebene iOS-Signierung eingerichtet ist, erstellt `wails3 pac
 
 - **Wechsel zwischen Vorder- und Hintergrund:** Während sich die App im Hintergrund befindet, wird nichts gezeichnet. Anschließend wird sie an derselben Stelle fortgesetzt. Unter Android verschiebt „Zurück“ die App ebenso wie „Home“ in den Hintergrund. Eine iOS-App wird nicht beendet.
 - **Ohne Wirkung** sind Fenstergröße und -position, Titelleisten, Cursor und Menüs; außerdem wird nur das erste Fenster angezeigt. Eine System-WebView innerhalb eines FluidUI-Fensters wird noch nicht angezeigt.
+- **Kein Agent-Server unter iOS:** Eine iOS-App stellt `WAILS_FLUIDUI_MCP` nicht bereit, daher kann ein Agent sie weder untersuchen noch steuern. Verwenden Sie den Agent-Server auf dem Desktop mit derselben `main.go`.
 
 ## Eine main.go gemeinsam mit dem Desktop verwenden
 

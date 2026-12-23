@@ -51,7 +51,8 @@ Les autres sont présentés dans [Travailler avec un agent d’IA](/experimental
 
 ## Utiliser l’application en cours d’exécution
 
-Pour utiliser également l’application en cours d’exécution, un agent doit pouvoir la joindre à une adresse de bouclage :
+Pour utiliser également l’application en cours d’exécution, un agent doit disposer d’une adresse de bouclage permettant de la joindre.
+Cela concerne l’application de bureau : une application iOS n’en fournit pas.
 
 @tabs{sync-key="platform"}
 [macOS]

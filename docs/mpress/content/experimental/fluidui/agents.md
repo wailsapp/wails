@@ -51,7 +51,8 @@ The rest are in [Work with an AI agent](/experimental/constructor/agents/).
 
 ## Use the running application
 
-To use the running application as well, an agent needs a loopback address to reach it on:
+To use the running application as well, an agent needs a loopback address to reach it on.
+This is for the desktop: an iOS app does not serve one.
 
 @tabs{sync-key="platform"}
 [macOS]

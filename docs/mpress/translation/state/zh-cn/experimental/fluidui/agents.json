@@ -127,16 +127,16 @@
       "updatedAt": "2026-12-21T21:42:49Z"
     },
     "b0009-text-01": {
-      "sourceHash": "fef244759d37a6e722b4fa6a076973929974721ec633b90fc443c80de405ede6",
-      "targetHash": "c45770024d8901cf0a20570438058b0aa95b91e39fb372caa59d3489b2ac726f",
-      "machineHash": "c45770024d8901cf0a20570438058b0aa95b91e39fb372caa59d3489b2ac726f",
-      "machineText": "若还要使用正在运行的应用程序，智能体需要一个可访问该应用程序的环回地址：",
+      "sourceHash": "5c4fca54efd8f4a0be6a23dcdc27861c530ef8cd95dc3ea679a09fb013da337c",
+      "targetHash": "456d1bf4a6fc4b6f1611c28550cbedb53c39c83d7c05279f389ba8f7cbf09162",
+      "machineHash": "456d1bf4a6fc4b6f1611c28550cbedb53c39c83d7c05279f389ba8f7cbf09162",
+      "machineText": "若还要使用正在运行的应用程序，智能体需要通过一个环回地址访问它。\n此地址仅适用于桌面应用程序；iOS 应用程序不提供该地址。",
       "status": "machine-translated",
-      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on:",
+      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on. This is fo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:42:49Z"
+      "updatedAt": "2026-12-23T01:07:45Z"
     },
     "b0010-text-01": {
       "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",

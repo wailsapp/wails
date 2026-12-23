@@ -157,6 +157,8 @@ With the iOS signing above in place, `wails3 package --profile appstore` makes a
   does not quit.
 - **Nothing happens** for window size and position, title bars, cursors and menus, and only
   the first window is shown. A system web view inside a FluidUI window does not show yet.
+- **No agent server on iOS:** `WAILS_FLUIDUI_MCP` is not served by an iOS app, so an agent
+  cannot inspect or drive one. Use it on the desktop with the same `main.go`.
 
 ## Share one main.go with the desktop
 

@@ -50,7 +50,8 @@ Die übrigen Werkzeuge werden unter [Mit einem KI-Agenten arbeiten](/experimenta
 
 ## Laufende Anwendung verwenden
 
-Damit ein Agent auch die laufende Anwendung verwenden kann, benötigt er eine Loopback-Adresse, unter der sie erreichbar ist:
+Um auch die laufende Anwendung zu verwenden, benötigt ein Agent eine Loopback-Adresse, über die er sie erreichen kann.
+Dies gilt für die Desktop-Anwendung: Eine iOS-App stellt keine solche Adresse bereit.
 
 @tabs{sync-key="platform"}
 [macOS]

@@ -570,7 +570,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:31Z"
     },
-    "b0043-heading-01": {
+    "b0043-text-01": {
+      "sourceHash": "fb3fcb22ae1d4c7296d028a12921e232a539bd7fe1297c7f6b1047b7354d8634",
+      "targetHash": "ce2c6f59c06601e490ecd1c12b02bfaa21a37dd0a03d1ca2720fae4abc736c74",
+      "machineHash": "ce2c6f59c06601e490ecd1c12b02bfaa21a37dd0a03d1ca2720fae4abc736c74",
+      "machineText": "\u003cstrong\u003eiOS 上没有代理服务器：\u003c/strong\u003eiOS 应用不提供 `WAILS_FLUIDUI_MCP`，因此代理无法检查或操控该应用。请在桌面端使用相同的 `main.go`。",
+      "status": "machine-translated",
+      "sourcePreview": "**No agent server on iOS:** `WAILS_FLUIDUI_MCP` is not served by an iOS app, so an agent cannot insp…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-23T01:07:39Z"
+    },
+    "b0044-heading-01": {
       "sourceHash": "e45b0cd4a1deef834a79f6dba6afaa372c0f11c6857e08f9da9bfdea84f58e3d",
       "targetHash": "5d1c0085e10ac6b9248b9d64e6fcde32f16f5c47ffce35866eb353f8a771c5d1",
       "machineHash": "5d1c0085e10ac6b9248b9d64e6fcde32f16f5c47ffce35866eb353f8a771c5d1",
@@ -582,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:31Z"
     },
-    "b0044-text-01": {
+    "b0045-text-01": {
       "sourceHash": "67a7aec2f103c0da83d7d4c9bcf0c9019f30f096439270280a37ad3cab3951c6",
       "targetHash": "765ae7c7bd60b844dd7d43d881704245276ab9a7520b7e0f5a787b2241f231bd",
       "machineHash": "765ae7c7bd60b844dd7d43d881704245276ab9a7520b7e0f5a787b2241f231bd",
@@ -594,7 +606,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:31Z"
     },
-    "b0045-heading-01": {
+    "b0046-heading-01": {
       "sourceHash": "3c379e3d35d97f093cdc32019b38cb41e0b6be3989549faaac268adb92b37eec",
       "targetHash": "186ce7e5bdd0423968d1e8a9811dbe04c51b8c0e005e9e399d5b0bef70b48c2c",
       "machineHash": "186ce7e5bdd0423968d1e8a9811dbe04c51b8c0e005e9e399d5b0bef70b48c2c",
@@ -606,7 +618,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:31Z"
     },
-    "b0046-text-01": {
+    "b0047-text-01": {
       "sourceHash": "33f35a4759c7cc5a5ddd57fa4358a765a68d9b37c90552db4369042b7a36a15b",
       "targetHash": "419f3bdd07813c148de835075894efde520d12995a423657f2f40374e1dbfa21",
       "machineHash": "419f3bdd07813c148de835075894efde520d12995a423657f2f40374e1dbfa21",
@@ -618,7 +630,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-12-21T21:47:31Z"
     },
-    "b0047-text-01": {
+    "b0048-text-01": {
       "sourceHash": "5750b4023903c8302f6724e540211130f108aa8b7fdfb9c025dc1a90b7b0761a",
       "targetHash": "a702da6e8cfe4abb25b93bf6747dfa70ec6aad81f635ad5a302eb69aaebd6074",
       "machineHash": "a702da6e8cfe4abb25b93bf6747dfa70ec6aad81f635ad5a302eb69aaebd6074",

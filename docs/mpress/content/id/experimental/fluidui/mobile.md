@@ -121,6 +121,7 @@ Setelah penandatanganan iOS di atas disiapkan, `wails3 package --profile appstor
 
 - **Masuk dan keluar dari latar belakang:** tidak ada yang digambar saat aplikasi berada di latar belakang, dan aplikasi melanjutkan dari keadaan sebelumnya. Di Android, tombol Kembali mengirim aplikasi ke latar belakang, seperti tombol Beranda. Aplikasi iOS tidak ditutup.
 - **Tidak ada efek** untuk ukuran dan posisi jendela, bilah judul, kursor, serta menu, dan hanya jendela pertama yang ditampilkan. Tampilan web sistem di dalam jendela FluidUI juga belum ditampilkan.
+- **Tidak ada server agen di iOS:** `WAILS_FLUIDUI_MCP` tidak disajikan oleh aplikasi iOS, sehingga agen tidak dapat memeriksa atau mengendalikannya. Gunakan server tersebut di desktop dengan `main.go` yang sama.
 
 ## Gunakan satu main.go untuk ponsel dan desktop
 

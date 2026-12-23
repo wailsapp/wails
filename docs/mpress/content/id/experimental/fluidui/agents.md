@@ -51,7 +51,8 @@ Alat lainnya dijelaskan dalam [Bekerja dengan agen AI](/experimental/constructor
 
 ## Gunakan aplikasi yang sedang berjalan
 
-Agar juga dapat menggunakan aplikasi yang sedang berjalan, agen memerlukan alamat loopback untuk mengaksesnya:
+Untuk menggunakan aplikasi yang sedang berjalan, agen juga memerlukan alamat loopback untuk mengaksesnya.
+Alamat ini ditujukan untuk aplikasi desktop: aplikasi iOS tidak menyediakannya.
 
 @tabs{sync-key="platform"}
 [macOS]

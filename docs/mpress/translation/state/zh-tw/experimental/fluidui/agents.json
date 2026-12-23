@@ -127,16 +127,16 @@
       "updatedAt": "2026-12-21T21:43:42Z"
     },
     "b0009-text-01": {
-      "sourceHash": "fef244759d37a6e722b4fa6a076973929974721ec633b90fc443c80de405ede6",
-      "targetHash": "e6ff113628883ea78698ee70b1c108dd11a8c9f1c65ff2bcf18bd422d8a6f290",
-      "machineHash": "e6ff113628883ea78698ee70b1c108dd11a8c9f1c65ff2bcf18bd422d8a6f290",
-      "machineText": "若也要使用執行中的應用程式，代理程式需要一個可連線的回送位址：",
+      "sourceHash": "5c4fca54efd8f4a0be6a23dcdc27861c530ef8cd95dc3ea679a09fb013da337c",
+      "targetHash": "2028b8d89572287aa1517d3967abb2fe8a0ff0461d8925fcbda236b80940c5e7",
+      "machineHash": "2028b8d89572287aa1517d3967abb2fe8a0ff0461d8925fcbda236b80940c5e7",
+      "machineText": "若還要使用執行中的應用程式，代理程式需要一個可用來連線的回送位址。這僅適用於桌面端：iOS 應用程式不會提供此位址。",
       "status": "machine-translated",
-      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on:",
+      "sourcePreview": "To use the running application as well, an agent needs a loopback address to reach it on. This is fo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-12-21T21:43:42Z"
+      "updatedAt": "2026-12-23T01:07:57Z"
     },
     "b0010-text-01": {
       "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",

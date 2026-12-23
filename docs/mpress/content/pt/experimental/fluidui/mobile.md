@@ -125,6 +125,7 @@ Com a assinatura do iOS configurada conforme descrito acima, `wails3 package --p
 
 - **Entrar e sair:** nada é desenhado enquanto o aplicativo está em segundo plano, e ele retoma do ponto em que estava. No Android, Voltar envia o aplicativo para segundo plano, assim como Início. Um aplicativo iOS não é encerrado.
 - **Nada acontece** com o tamanho e a posição da janela, barras de título, cursores e menus, e apenas a primeira janela é exibida. Uma web view do sistema dentro de uma janela do FluidUI ainda não é exibida.
+- **Nenhum servidor de agentes no iOS:** `WAILS_FLUIDUI_MCP` não é disponibilizado por um aplicativo iOS, portanto um agente não pode inspecioná-lo nem controlá-lo. Use-o no desktop com o mesmo `main.go`.
 
 ## Compartilhar um único main.go com a versão para desktop
 
