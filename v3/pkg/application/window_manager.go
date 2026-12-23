@@ -59,7 +59,6 @@ func (wm *WindowManager) NewWithOptions(windowOptions WebviewWindowOptions) *Web
 
 func (wm *WindowManager) addAndRun(newWindow *WebviewWindow) {
 	id := newWindow.ID()
-	newWindow.runRequested.Store(true)
 
 	wm.app.windowsLock.Lock()
 	wm.app.windows[id] = newWindow
@@ -69,6 +68,8 @@ func (wm *WindowManager) addAndRun(newWindow *WebviewWindow) {
 		hook(newWindow)
 	}
 
+	// Set after the callbacks: if one panics, the window never runs.
+	newWindow.runRequested.Store(true)
 	wm.app.runOrDeferToAppRun(newWindow)
 }
 
