@@ -159,7 +159,8 @@ func TestNativeInitUsesLookAndModule(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(string(module), "module example.com/hello\n") {
+	// A Windows checkout with core.autocrlf gives the templates CRLF line endings.
+	if !strings.HasPrefix(strings.ReplaceAll(string(module), "\r\n", "\n"), "module example.com/hello\n") {
 		t.Fatalf("go.mod:\n%s", module)
 	}
 }
@@ -272,7 +273,7 @@ func TestGoTemplateNamesItsModuleFromTheProject(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(string(module), "module notes-app\n") {
+	if !strings.HasPrefix(strings.ReplaceAll(string(module), "\r\n", "\n"), "module notes-app\n") {
 		t.Fatalf("go.mod:\n%s", module)
 	}
 	if _, err := os.Stat(filepath.Join(project, "main.go")); err != nil {

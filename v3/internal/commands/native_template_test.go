@@ -124,7 +124,7 @@ func TestWebBuildAssetsKeepFrontendSteps(t *testing.T) {
 	}
 	if common, err := os.ReadFile(filepath.Join(dir, "Taskfile.yml")); err != nil {
 		t.Fatal(err)
-	} else if !strings.Contains(string(common), "wails3 generate icons -input appicon.png -macfilename darwin/icons.icns -windowsfilename windows/icon.ico -iconcomposerinput appicon.icon -macassetdir darwin -linuxoutputdir linux/icons -linuxsizes 16,32,48,64,128,256,512\n") {
+	} else if !strings.Contains(strings.ReplaceAll(string(common), "\r\n", "\n"), "wails3 generate icons -input appicon.png -macfilename darwin/icons.icns -windowsfilename windows/icon.ico -iconcomposerinput appicon.icon -macassetdir darwin -linuxoutputdir linux/icons -linuxsizes 16,32,48,64,128,256,512\n") {
 		t.Fatalf("a web project's icons changed:\n%s", common)
 	}
 	taskfile, err := os.ReadFile(filepath.Join(dir, "Taskfile.yml"))
@@ -132,7 +132,7 @@ func TestWebBuildAssetsKeepFrontendSteps(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, name := range []string{"install:frontend:deps:", "generate:bindings:", "dev:frontend:", "build:server:", "ios:run:device:"} {
-		if !strings.Contains(string(taskfile), "  "+name+"\n") {
+		if !strings.Contains(strings.ReplaceAll(string(taskfile), "\r\n", "\n"), "  "+name+"\n") {
 			t.Errorf("web Taskfile lost %s", name)
 		}
 	}
