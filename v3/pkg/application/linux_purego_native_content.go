@@ -25,8 +25,8 @@ var (
 	g_signal_handler_disconnect func(uintptr, uint64)
 
 	// Only a GTK built with its X11 backend has these.
-	gdk_x11_surface_set_user_time func(uintptr, uint32)
-	gdk_x11_monitor_get_workarea  func(uintptr, *gdkRectangle)
+	_native_gdk_x11_surface_set_user_time func(uintptr, uint32)
+	_native_gdk_x11_monitor_get_workarea  func(uintptr, *gdkRectangle)
 
 	// Xlib, where GDK has loaded it. See resolveX11Funcs.
 	xGetWindowProperty func(display, window, property uintptr, offset, length int64, remove int32, kind uintptr, actualKind *uintptr, format *int32, count, remaining *uint64, data *uintptr) int32
@@ -42,8 +42,8 @@ func registerNativeContentFunctions() {
 	register(&g_timeout_add, libGLib, "g_timeout_add")
 	register(&g_idle_add_full, libGLib, "g_idle_add_full")
 	register(&g_signal_handler_disconnect, libGObject, "g_signal_handler_disconnect")
-	registerOptional(&gdk_x11_surface_set_user_time, libGtk, "gdk_x11_surface_set_user_time")
-	registerOptional(&gdk_x11_monitor_get_workarea, libGtk, "gdk_x11_monitor_get_workarea")
+	registerOptional(&_native_gdk_x11_surface_set_user_time, libGtk, "gdk_x11_surface_set_user_time")
+	registerOptional(&_native_gdk_x11_monitor_get_workarea, libGtk, "gdk_x11_monitor_get_workarea")
 }
 
 const (
@@ -81,8 +81,8 @@ func naturalHeight(widget pointer) int {
 func (w *linuxWebviewWindow) showInactive() {
 	window := uintptr(w.window)
 	gtk_widget_realize(window)
-	if surface := toplevelForWindow(window); surface != 0 && gdk_x11_surface_set_user_time != nil && isX11Instance(surface, "GdkX11Surface") {
-		gdk_x11_surface_set_user_time(surface, 0)
+	if surface := toplevelForWindow(window); surface != 0 && _native_gdk_x11_surface_set_user_time != nil && isX11Instance(surface, "GdkX11Surface") {
+		_native_gdk_x11_surface_set_user_time(surface, 0)
 	}
 	gtk_widget_set_visible(window, 1)
 	windowApplyPendingAlwaysOnTop(window)
@@ -106,11 +106,11 @@ func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int,
 		return
 	}
 	monitor := gdk_display_get_monitor_at_surface(display, surface)
-	if monitor == 0 || gdk_x11_monitor_get_workarea == nil || !isX11Instance(monitor, "GdkX11Monitor") {
+	if monitor == 0 || _native_gdk_x11_monitor_get_workarea == nil || !isX11Instance(monitor, "GdkX11Monitor") {
 		return
 	}
 	var area gdkRectangle
-	gdk_x11_monitor_get_workarea(monitor, &area)
+	_native_gdk_x11_monitor_get_workarea(monitor, &area)
 	workArea = Rect{X: int(area.x), Y: int(area.y), Width: int(area.width), Height: int(area.height)}
 	width, height = int(gdk_surface_get_width(surface)), int(gdk_surface_get_height(surface))
 	frameWidth, frameHeight = width, height
