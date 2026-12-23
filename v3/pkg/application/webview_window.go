@@ -934,6 +934,7 @@ func (w *WebviewWindow) HandleMessage(message string) {
 				w.impl.execJS(js)
 			}
 		})
+		w.releaseStalePayloads()
 	case strings.HasPrefix(message, "wails:event:emit:"):
 		// Forward an event from a page that can't reach the modern HTTP
 		// runtime (e.g. an InitialHTML pop-up loaded with `baseURL:nil`
@@ -1495,9 +1496,9 @@ func (w *WebviewWindow) SetFrameless(frameless bool) Window {
 
 // Event delivery templates.
 //
-// All three keep the existing guard against the runtime not being mounted yet
+// They all keep the existing guard against the runtime not being mounted yet
 // (during page reload WindowLoadFinished can fire before dispatchWailsEvent
-// exists), and all three call the same public dispatchWailsEvent entry point,
+// exists), and events all go through the same public dispatchWailsEvent entry point,
 // so no runtime JS or third-party page code has to change.
 // Whether an event can be delivered synchronously depends on whether an
 // earlier event for the same window is still being fetched. That decision is
@@ -1528,7 +1529,32 @@ const (
 		".then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})" +
 		".then(function(e){w.dispatchWailsEvent(e);});})" +
 		".catch(function(e){console.error('[Wails] Failed to deliver an event:',e);});}"
+
+	// release: fetches an empty payload in turn. See releaseStalePayloads.
+	releasePayloadsJS = "if(window._wails&&window._wails.dispatchWailsEvent){var w=window._wails;" +
+		"w.__eq=(w.__eq||Promise.resolve()).then(function(){return fetch(%q,{cache:'no-store'});})" +
+		".catch(function(){});}"
 )
+
+// releaseStalePayloads frees payloads left behind by the page that was loaded
+// before this one. The next large event would do that too, but if the store is
+// full there never is one, as every large event is then sent inline.
+//
+// Some of what is parked may be for the new page, so this parks an empty payload
+// and has the page fetch it in turn. take discards everything older.
+func (w *WebviewWindow) releaseStalePayloads() {
+	store := globalApplication.eventPayloads
+	if store == nil || !store.hasParked(w.id) {
+		return
+	}
+	w.enqueueEvent(func() string {
+		id, ok := store.put(w.id, nil)
+		if !ok {
+			return ""
+		}
+		return fmt.Sprintf(releasePayloadsJS, eventPayloadPath+id)
+	})
+}
 
 func (w *WebviewWindow) DispatchWailsEvent(event *CustomEvent) {
 	if w.impl == nil || w.isDestroyed() {

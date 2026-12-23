@@ -155,6 +155,13 @@ func (s *eventPayloadStore) take(id string, windowID uint) ([]byte, bool) {
 	return item.data, true
 }
 
+// hasParked reports whether anything is parked for a window.
+func (s *eventPayloadStore) hasParked(windowID uint) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return len(s.order[windowID]) > 0
+}
+
 // dropWindow discards anything parked for a window that is going away.
 func (s *eventPayloadStore) dropWindow(windowID uint) {
 	s.mu.Lock()

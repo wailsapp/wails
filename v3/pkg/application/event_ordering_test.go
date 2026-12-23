@@ -2,8 +2,9 @@ package application
 
 import (
 	"fmt"
-	"strings"
+	"runtime"
 	"slices"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -351,22 +352,61 @@ func TestOrphanedPayloadIsReclaimedWhenQueueRefuses(t *testing.T) {
 	}
 }
 
+// goroutineID identifies the calling goroutine, so that a test can treat one
+// goroutine as the UI thread. A shared flag would apply to every goroutine that
+// happens to look while it is set.
+func goroutineID() string {
+	buf := make([]byte, 64)
+	return strings.Fields(string(buf[:runtime.Stack(buf, false)]))[1]
+}
+
+type oneThreadApp struct {
+	threadProbeApp
+	mainID string
+}
+
+func (a *oneThreadApp) isOnMainThread() bool { return goroutineID() == a.mainID }
+
 // readyWindowImpl adds what the runtime:ready handler needs to stubWindowImpl.
-type readyWindowImpl struct{ *stubWindowImpl }
+type readyWindowImpl struct {
+	*stubWindowImpl
+	onExec func(js string)
+}
 
 func (readyWindowImpl) setResizable(bool) {}
+
+func (r readyWindowImpl) execJS(js string) {
+	r.stubWindowImpl.execJS(js)
+	r.onExec(js)
+}
 
 // Scripts that waited for the page to load must all run before an event emitted
 // while they are being flushed. eventPayloadStore.take discards payloads older
 // than the one fetched, so an overtaken event would be lost, not just late.
 func TestEventDoesNotOvertakeScriptsWaitingForTheRuntime(t *testing.T) {
-	probe, win, restore := newOrderingProbe(t)
-	defer restore()
-	probe.onMain.Store(false)
-	impl := win.impl.(*stubWindowImpl)
-	win.impl = readyWindowImpl{impl}
-	win.runtimeLoaded = false
-	win.pendingJS = []string{"first", "second"}
+	drainWindowEvents() // the handler sends one, and earlier tests may have filled the channel
+	defer drainWindowEvents()
+
+	app := &oneThreadApp{mainID: goroutineID()}
+	previous := globalApplication
+	defer func() { globalApplication = previous }()
+	globalApplication = &App{impl: app}
+
+	impl := &stubWindowImpl{}
+	win := &WebviewWindow{id: 1, pendingJS: []string{"first", "second"}}
+	win.impl = readyWindowImpl{impl, func(js string) {
+		if js != "first" {
+			return
+		}
+		// Emit from another goroutine while the first script is still running,
+		// so the event is always queued before the second script can be.
+		emitted := make(chan struct{})
+		go func() {
+			defer close(emitted)
+			win.enqueueEventJS("newer")
+		}()
+		<-emitted
+	}}
 
 	done := make(chan struct{})
 	go func() {
@@ -374,17 +414,12 @@ func TestEventDoesNotOvertakeScriptsWaitingForTheRuntime(t *testing.T) {
 		win.HandleMessage("wails:runtime:ready")
 	}()
 
-	emitted := false
 	deadline := time.Now().Add(10 * time.Second)
 	for len(impl.delivered()) < 3 {
 		if time.Now().After(deadline) {
 			t.Fatalf("delivered %v", impl.delivered())
 		}
-		probe.runPending()
-		if !emitted && len(impl.delivered()) > 0 {
-			emitted = true
-			win.enqueueEventJS("newer")
-		}
+		app.runPending()
 		time.Sleep(time.Millisecond)
 	}
 	<-done
