@@ -623,11 +623,12 @@ func (w *windowsWebviewWindow) run() {
 	}
 
 	if !w.setupChromium(false) {
-		if w.parent.isDestroyed() {
+		if w.closedWhileStarting() {
 			// The window was closed, or the application quit, while WebView2 was
 			// starting. The window was not registered yet, so finish closing it.
 			w.destroy()
 			w.chromium.Close()
+			globalApplication.Window.Remove(w.parent.id)
 			getNativeApplication().unregisterWindow(w)
 			return
 		}
@@ -988,6 +989,13 @@ func (w *windowsWebviewWindow) setRelativePosition(x int, y int) {
 	pos.X += (screen.WorkArea.X - screen.X)
 	pos.Y += (screen.WorkArea.Y - screen.Y)
 	w.setPosition(pos.X, pos.Y)
+}
+
+// closedWhileStarting reports whether the window was closed before it was
+// registered. Until then Windows handles a click on the close button itself and
+// destroys the window without telling us.
+func (w *windowsWebviewWindow) closedWhileStarting() bool {
+	return w.parent.isDestroyed() || !w32.IsWindow(w.hwnd)
 }
 
 func (w *windowsWebviewWindow) destroy() {
@@ -2655,7 +2663,7 @@ func (w *windowsWebviewWindow) setupChromium(recovering bool) (ready bool) {
 	err = chromium.EmbedWithError(w.hwnd)
 	// Embedding handles messages, so the window may have been closed meanwhile.
 	// That aborts it, which is not a WebView2 failure.
-	if !recovering && w.parent.isDestroyed() {
+	if !recovering && w.closedWhileStarting() {
 		return false
 	}
 	if err != nil {
