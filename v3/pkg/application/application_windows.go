@@ -60,6 +60,9 @@ type windowsApp struct {
 	// Set once the quit has been accepted. Main thread only.
 	quitting bool
 
+	// Set while ShouldQuit runs. Main thread only.
+	askingToQuit bool
+
 	// Last used icon from SetIcon, if any
 	currentIcon w32.HICON
 }
@@ -246,7 +249,9 @@ func (m *windowsApp) run() error {
 func (m *windowsApp) destroy() {
 	// Closing the last window and destroying the main thread window both quit
 	// the application, so this is called again while it is running.
-	if m.quitting || !globalApplication.shouldQuit() {
+	// ShouldQuit may show a dialog, which handles messages, so it can also be
+	// called again while it is still asking.
+	if m.quitting || m.askingToQuit || !m.askToQuit() {
 		return
 	}
 	m.quitting = true
@@ -262,6 +267,12 @@ func (m *windowsApp) destroy() {
 	w32.DestroyWindow(m.mainThreadWindowHWND)
 	// Post a quit message to the main thread
 	w32.PostQuitMessage(0)
+}
+
+func (m *windowsApp) askToQuit() bool {
+	m.askingToQuit = true
+	defer func() { m.askingToQuit = false }()
+	return globalApplication.shouldQuit()
 }
 
 func (m *windowsApp) init() {
@@ -407,13 +418,26 @@ func (m *windowsApp) unregisterSystemTray(result *windowsSystemTray) {
 	delete(m.systrayMap, result.hwnd)
 }
 
+// hasOpenWindow reports whether the application has a window that is not closed.
+// Unlike windowMap, that includes windows that have not finished starting.
+func (m *windowsApp) hasOpenWindow() bool {
+	m.parent.windowsLock.RLock()
+	defer m.parent.windowsLock.RUnlock()
+	for _, window := range m.parent.windows {
+		if w, ok := window.(*WebviewWindow); ok && !w.isDestroyed() {
+			return true
+		}
+	}
+	return false
+}
+
 func (m *windowsApp) unregisterWindow(w *windowsWebviewWindow) {
 	m.windowMapLock.Lock()
 	delete(m.windowMap, w.hwnd)
 	m.windowMapLock.Unlock()
 
 	// If this was the last window...
-	if len(m.windowMap) == 0 && !m.parent.options.Windows.DisableQuitOnLastWindowClosed {
+	if len(m.windowMap) == 0 && !m.hasOpenWindow() && !m.parent.options.Windows.DisableQuitOnLastWindowClosed {
 		// Quit through destroy so the shutdown hooks run, matching Linux.
 		m.destroy()
 	}

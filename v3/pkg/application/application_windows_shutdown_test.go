@@ -125,8 +125,14 @@ func TestQuitAsksShouldQuitOnce(t *testing.T) {
 		cancel: func() {},
 		Logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
 		options: Options{
-			ShouldQuit: func() bool { asked++; return asked > 1 },
-			Windows:    WindowsOptions{WndClass: "WailsQuitTest"},
+			ShouldQuit: func() bool {
+				asked++
+				if asked < 10 {
+					globalApplication.Quit() // as if requested while a dialog is open
+				}
+				return asked > 1
+			},
+			Windows: WindowsOptions{WndClass: "WailsQuitTest"},
 		},
 	}
 	wa := &windowsApp{
@@ -158,5 +164,38 @@ func TestQuitAsksShouldQuitOnce(t *testing.T) {
 	}
 	if !quit || w32.IsWindow(wa.mainThreadWindowHWND) {
 		t.Errorf("WM_QUIT posted: %v, main thread window still exists: %v", quit, w32.IsWindow(wa.mainThreadWindowHWND))
+	}
+}
+
+// A window that has not finished starting is not in windowMap, but it counts:
+// closing another window must not quit the application.
+func TestClosingAWindowWhileAnotherStartsKeepsAppRunning(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+	previous := globalApplication
+	defer func() { globalApplication = previous }()
+
+	asked := 0
+	starting := &WebviewWindow{id: 1}
+	app := &App{
+		options: Options{ShouldQuit: func() bool { asked++; return false }},
+		windows: map[uint]Window{1: starting},
+	}
+	wa := &windowsApp{
+		parent:       app,
+		windowMap:    make(map[w32.HWND]*windowsWebviewWindow),
+		mainThreadID: w32.GetCurrentThreadId(),
+	}
+	app.impl = wa
+	globalApplication = app
+
+	wa.unregisterWindow(&windowsWebviewWindow{hwnd: 1})
+	if asked != 0 {
+		t.Error("tried to quit while a window was starting")
+	}
+	starting.markAsDestroyed()
+	wa.unregisterWindow(&windowsWebviewWindow{hwnd: 2})
+	if asked != 1 {
+		t.Errorf("asked to quit %d times after the last window closed, want 1", asked)
 	}
 }
