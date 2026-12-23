@@ -345,8 +345,8 @@ func (w *WebviewWindow) markAsDestroyed() {
 	// lock order between it and eventQueueMu is always one-way.
 	w.closeEventQueue()
 
-	// Anything parked for this window will never be fetched now. TTL would
-	// eventually reclaim it, but the window is gone, so release immediately.
+	// Anything parked for this window will never be fetched now, so release it.
+	// The queue is closed first, so nothing more can be parked after this.
 	if globalApplication != nil && globalApplication.eventPayloads != nil {
 		globalApplication.eventPayloads.dropWindow(w.id)
 	}
@@ -921,17 +921,20 @@ func (w *WebviewWindow) HandleMessage(message string) {
 	case message == "wails:runtime:ready":
 		notifyDevRuntimeReady()
 		w.emit(events.Common.WindowRuntimeReady)
-		w.pendingJSMutex.Lock()
-		w.runtimeLoaded = true
-		pending := w.pendingJS
-		w.pendingJS = nil
-		w.pendingJSMutex.Unlock()
 		w.SetResizable(w.Resizable())
-		for _, js := range pending {
-			InvokeSync(func() {
+		// Do this in one main-thread step. The event queue also drains there,
+		// so a newer event cannot run between the ones that were waiting.
+		InvokeSync(func() {
+			w.pendingJSMutex.Lock()
+			w.runtimeLoaded = true
+			pending := w.pendingJS
+			w.pendingJS = nil
+			w.pendingJSMutex.Unlock()
+			for _, js := range pending {
 				w.impl.execJS(js)
-			})
-		}
+			}
+		})
+		w.releaseStalePayloads()
 	case strings.HasPrefix(message, "wails:event:emit:"):
 		// Forward an event from a page that can't reach the modern HTTP
 		// runtime (e.g. an InitialHTML pop-up loaded with `baseURL:nil`
@@ -1493,9 +1496,9 @@ func (w *WebviewWindow) SetFrameless(frameless bool) Window {
 
 // Event delivery templates.
 //
-// All three keep the existing guard against the runtime not being mounted yet
+// They all keep the existing guard against the runtime not being mounted yet
 // (during page reload WindowLoadFinished can fire before dispatchWailsEvent
-// exists), and all three call the same public dispatchWailsEvent entry point,
+// exists), and events all go through the same public dispatchWailsEvent entry point,
 // so no runtime JS or third-party page code has to change.
 // Whether an event can be delivered synchronously depends on whether an
 // earlier event for the same window is still being fetched. That decision is
@@ -1518,12 +1521,40 @@ const (
 
 	// ref: the payload is parked host-side; fetch it over the asset server
 	// rather than passing it through evaluateJavaScript. Creating w.__eq is
-	// what makes every subsequent event for this window queue behind it.
+	// what makes every subsequent event for this window queue behind it. A
+	// failure is logged, because the event it carried is lost.
 	refEventJS = "if(window._wails&&window._wails.dispatchWailsEvent){var w=window._wails;" +
 		"w.__eq=(w.__eq||Promise.resolve()).then(function(){" +
-		"return fetch(%q,{cache:'no-store'}).then(function(r){return r.json();})" +
-		".then(function(e){w.dispatchWailsEvent(e);});}).catch(function(){});}"
+		"return fetch(%q,{cache:'no-store'})" +
+		".then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})" +
+		".then(function(e){w.dispatchWailsEvent(e);});})" +
+		".catch(function(e){console.error('[Wails] Failed to deliver an event:',e);});}"
+
+	// release: fetches an empty payload in turn. See releaseStalePayloads.
+	releasePayloadsJS = "if(window._wails&&window._wails.dispatchWailsEvent){var w=window._wails;" +
+		"w.__eq=(w.__eq||Promise.resolve()).then(function(){return fetch(%q,{cache:'no-store'});})" +
+		".catch(function(){});}"
 )
+
+// releaseStalePayloads frees payloads left behind by the page that was loaded
+// before this one. The next large event would do that too, but if the store is
+// full there never is one, as every large event is then sent inline.
+//
+// Some of what is parked may be for the new page, so this parks an empty payload
+// and has the page fetch it in turn. take discards everything older.
+func (w *WebviewWindow) releaseStalePayloads() {
+	store := globalApplication.eventPayloads
+	if store == nil || !store.hasParked(w.id) {
+		return
+	}
+	w.enqueueEvent(func() string {
+		id, ok := store.put(w.id, nil)
+		if !ok {
+			return ""
+		}
+		return fmt.Sprintf(releasePayloadsJS, eventPayloadPath+id)
+	})
+}
 
 func (w *WebviewWindow) DispatchWailsEvent(event *CustomEvent) {
 	if w.impl == nil || w.isDestroyed() {
@@ -1541,25 +1572,18 @@ func (w *WebviewWindow) DispatchWailsEvent(event *CustomEvent) {
 	// host process retains ownership of those regions while the app keeps
 	// emitting — 100 ev/s of 1 MB events reached 11.5 GB before this change.
 	// See event_payload_store.go for the measurements.
-	if len(payload) > maxInlineEventPayload {
-		if store := globalApplication.eventPayloads; store != nil {
-			if id, ok := store.put(w.id, []byte(payload)); ok {
-				if w.enqueueEventJS(fmt.Sprintf(refEventJS, eventPayloadPath+id)) {
-					return
+	w.enqueueEvent(func() string {
+		if len(payload) > maxInlineEventPayload {
+			if store := globalApplication.eventPayloads; store != nil {
+				if id, ok := store.put(w.id, []byte(payload)); ok {
+					return fmt.Sprintf(refEventJS, eventPayloadPath+id)
 				}
-				// The window closed between put and enqueue, so nothing will
-				// ever fetch this. dropWindow has already run by then and
-				// cannot see it, so reclaim it here rather than leaving it for
-				// the TTL sweep.
-				store.take(id, w.id)
-				return
 			}
+			// Store unavailable, full, or shutting down: fall back to inline. This
+			// event pays the out-of-line retention cost, which beats dropping it.
 		}
-		// Store unavailable, full, or shutting down: fall back to inline. This
-		// event pays the out-of-line retention cost, which beats dropping it.
-	}
-
-	w.enqueueEventJS(fmt.Sprintf(inlineEventJS, payload))
+		return fmt.Sprintf(inlineEventJS, payload)
+	})
 }
 
 // eventQueueCapacity bounds how many events may be waiting for the UI thread
@@ -1600,9 +1624,16 @@ const eventQueueCapacity = 64
 // order events are added is the order one drainer emits them, whichever thread
 // each came from.
 //
-// Returns false when the queue has been closed because the window is going
-// away, so a caller that has already parked a payload can reclaim it.
+// Returns false when the queue has been closed because the window is going away.
 func (w *WebviewWindow) enqueueEventJS(js string) bool {
+	return w.enqueueEvent(func() string { return js })
+}
+
+// enqueueEvent is enqueueEventJS for JavaScript that is built once the event has
+// its place in the queue. build runs with eventQueueMu held, so payloads are
+// parked in the order the page will fetch them, which eventPayloadStore.take
+// relies on, and are never parked for a window whose queue has closed.
+func (w *WebviewWindow) enqueueEvent(build func() string) bool {
 	// Whether we are on the UI thread decides if we may block below, so it must
 	// be read before taking the queue lock.
 	onMainThread := globalApplication != nil &&
@@ -1626,7 +1657,7 @@ func (w *WebviewWindow) enqueueEventJS(js string) bool {
 		return false
 	}
 
-	w.eventQueue = append(w.eventQueue, js)
+	w.eventQueue = append(w.eventQueue, build())
 	if n := len(w.eventQueue); n > w.eventQueueHigh {
 		w.eventQueueHigh = n
 	}
